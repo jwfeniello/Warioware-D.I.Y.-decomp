@@ -310,3 +310,11 @@ usa	ov030	func_ov030_0224a2ac	0x224a2ac	arm	84	ov030_0224a2ac_usa_DWCi_Ndi_respo
 usa	main	func_0201f248	0x201f248	arm	168	main_0201f248_usa_return_path
 usa	ov030	func_ov030_02245930	0x2245930	arm	200	ov030_02245930_usa_return_path
 usa	ov030	func_ov030_02245000	0x2245000	arm	136	ov030_02245000_usa_DWC_Acc_CreateFriendKey
+usa	main	func_0208c3b0	0x208c3b0	arm	32	main_0208c3b0_usa_NNS_SndPlayerSetTrackPitch
+usa	main	func_0208c3d0	0x208c3d0	arm	32	main_0208c3d0_usa_NNS_SndPlayerSetTrackPan
+usa	main	func_02076704	0x2076704	arm	108	main_02076704_usa_compare_order
+usa	main	func_02076770	0x2076770	arm	104	main_02076770_usa_sakeGetFileUploadURL
+usa	ov030	func_ov030_02246a78	0x2246a78	arm	84	ov030_02246a78_usa_deleteStrList
+usa	ov030	func_ov030_02246d38	0x2246d38	arm	120	ov030_02246d38_usa_NHTTP_DestroyResponse
+usa	ov030	func_ov030_02247218	0x2247218	arm	104	ov030_02247218_usa_NHTTPi_strnicmp
+usa	ov030	func_ov030_02248c08	0x2248c08	arm	132	ov030_02248c08_usa_NHTTPi_compareToken
