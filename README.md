@@ -8,6 +8,10 @@ A matching decompilation of the Nintendo DS game, focused on the USA release (UO
 
 The recovered C and C++ code is in [src](src). Use the [function index](functions.tsv) to find a routine by ROM address or overlay.
 
+## Progress
+
+The latest USA development build matches **46.71% of ARM9 function bytes** (1,024,052 of 2,192,410), across 7,718 functions. The 50% milestone is 72,153 bytes away.
+
 ## Build
 
 With the USA ROM extracted into `extract/usa` and the project toolchain installed, run:
