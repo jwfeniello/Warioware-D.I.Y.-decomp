@@ -1,0 +1,6 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02041490	0x2041490	arm	264	main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls
+usa	main	func_02077458	0x2077458	arm	116	main_02077458_usa_m2c_consensus_access_sweep_sp2p4_deref_s32_s
+usa	main	func_020774cc	0x20774cc	arm	116	main_020774cc_usa_m2c_consensus_access_sweep_sp2p4_deref_s32_s
+usa	main	func_02077540	0x2077540	arm	116	main_02077540_usa_m2c_consensus_access_sweep_sp2p4_deref_s32_s
+usa	ov027	func_ov027_021df97c	0x21df97c	arm	124	ov027_021df97c_usa_m2c_consensus_access_sweep_sp2p4_deref_u8_s

@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov019	func_ov019_021fd558	0x21fd558	arm	88	ov019_021fd558_usa_m2c_consensus_sweep_dsi12_natural_o2p

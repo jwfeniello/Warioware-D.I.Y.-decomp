@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov023	func_ov023_021ecc08	0x21ecc08	arm	972	ov023_021ecc08_usa_fields
+usa	ov020	func_ov020_021deef0	0x21deef0	arm	776	ov020_021deef0_usa_fields
+usa	ov026	func_ov026_021ebe70	0x21ebe70	arm	400	ov026_021ebe70_usa_fields

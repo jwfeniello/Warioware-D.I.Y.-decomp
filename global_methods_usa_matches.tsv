@@ -1,0 +1,6 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov019	func_ov019_021df03c	0x21df03c	arm	2300	ov019_021df03c_usa_global_method
+usa	ov017	func_ov017_021df070	0x21df070	arm	2340	ov017_021df070_usa_global_method
+usa	ov019	func_ov019_021df938	0x21df938	arm	2308	ov019_021df938_usa_global_method
+usa	ov017	func_ov017_021f6b84	0x21f6b84	arm	1100	ov017_021f6b84_usa_global_method
+usa	ov004	func_ov004_021e5fcc	0x21e5fcc	arm	144	ov004_021e5fcc_usa_global_method

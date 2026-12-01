@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov017	func_ov017_021f51f4	0x21f51f4	arm	712	ov017_021f51f4_usa_recovered

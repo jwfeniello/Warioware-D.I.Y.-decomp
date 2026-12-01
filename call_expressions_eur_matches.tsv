@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+eur	main	func_0200d9f8	0x200d9f8	arm	268	main_0200d9f8_eur_calls

@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+eur	main	func_02043810	0x2043810	arm	212	main_02043810_eur_parameter_types

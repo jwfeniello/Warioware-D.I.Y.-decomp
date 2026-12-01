@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov030	func_ov030_0220e204	0x220e204	arm	80	ov030_0220e204_usa_ghidra_dwarf_proto

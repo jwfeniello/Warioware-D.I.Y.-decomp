@@ -1,0 +1,302 @@
+"""Compile C and rebuild both original ROMs with every verified function replaced."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+from pathlib import Path
+import struct
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from elftools.elf.elffile import ELFFile
+from modules import ROOT, modules
+
+HEADER = """/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned short u16;
+typedef short s16;
+typedef unsigned char u8;
+typedef signed char s8;
+
+"""
+HASHES = {"usa":"0bb4eac0d9227db2739a4534abea71dc443f0e56e8a65ab861d2a3a9e6ee0bdc",
+          "eur":"7d35fd5f26cdeffb85375d6327daeac63fc75191064b24db806134ae94e37316"}
+
+def mw_version(filename):
+    for marker,version in (("_sp1p5_","2.0/sp1p5"),("_dsi12_","dsi/1.2p2"),("_cw12_","1.2/sp4")):
+        if marker in filename:
+            return version
+    return "2.0/sp2p4"
+
+def mw_optimization(filename):
+    for marker, flag in (("_o2p_", "-O2,p"), ("_o3p_", "-O3,p"), ("_o1p_", "-O1,p"),
+                         ("_o2s_", "-O2,s"), ("size_", "-O4,s")):
+        if marker in filename:
+            return flag
+    return "-O4,p"
+
+BACKEND_PROFILES={
+    "arm7":["-proc","arm7tdmi"],"arm9":["-proc","arm9tdmi"],
+    "ulocal":["-char","unsigned"],"lifetimes":["-opt","nolifetimes"],
+    "copyprop":["-opt","noprop"],"invariants":["-opt","noloop"],
+    "common":["-opt","nocse"],"strength":["-opt","nostrength"],
+    "unusedstores":["-opt","nodeadstore"],"nointer":["-nointerworking"],
+}
+
+def backend_flags(filename):
+    return next((flags for name,flags in BACKEND_PROFILES.items() if "_backend_"+name+"_" in filename),[])
+
+def compile_c(source, mode, output,quiet=False):
+    if source.name.startswith("mw_"):
+        cw = ROOT / "tools/cw/mwccarm"
+        language = "c++" if source.suffix == ".cpp" else "c99"
+        flags = ["-proc", "arm946e", "-lang", language, "-enum", "int", "-interworking", mw_optimization(source.name)]
+        if "_typed_" in source.name:
+            flags.extend(["-gccext,on","-char","signed","-inline","on,noauto"])
+        flags.extend(backend_flags(source.name))
+        if mode == "thumb":
+            flags.append("-thumb")
+        env = dict(os.environ, LM_LICENSE_FILE=str(cw / "license.dat"))
+        subprocess.run([str(cw / mw_version(source.name) / "mwccarm.exe"), *flags, "-c", str(source), "-o", str(output)],
+                       env=env, check=True,capture_output=quiet)
+        return output
+    zig = ROOT / "tools/python/ziglang/zig.exe"
+    target = ("thumb" if mode == "thumb" else "arm") + "-freestanding-eabi"
+    subprocess.run([str(zig), "cc", "-target", target, "-mcpu=arm946e_s", "-O2", "-ffreestanding",
+                    "-fno-stack-protector", "-fno-strict-aliasing", "-ffunction-sections", "-g0",
+                    "-c", str(source), "-o", str(output)], check=True,capture_output=quiet)
+    return output
+
+def functions_in_object(path):
+    result = {}
+    with path.open("rb") as f:
+        elf = ELFFile(f)
+        reloc = {s["sh_info"] for s in elf.iter_sections()
+                 if s["sh_type"] in ("SHT_REL", "SHT_RELA") and s.num_relocations()}
+        for sym in elf.get_section_by_name(".symtab").iter_symbols():
+            idx = sym["st_shndx"]
+            if sym["st_info"]["type"] == "STT_FUNC" and idx not in reloc:
+                start = sym["st_value"] & ~1
+                result[sym.name] = elf.get_section(idx).data()[start:start + sym["st_size"]]
+    return result
+
+def address_functions(path):
+    """Extract Metrowerks code plus explicit call/address relocations."""
+    result = {}
+    with path.open("rb") as f:
+        elf = ELFFile(f)
+        symbols = list(elf.get_section_by_name(".symtab").iter_symbols())
+        text_sections={s["st_shndx"] for s in symbols if s["st_info"]["type"]=="STT_FUNC"}
+        relocs = {}
+        for section in elf.iter_sections():
+            if section["sh_type"] not in ("SHT_RELA","SHT_REL") or section["sh_info"] not in text_sections:
+                continue
+            if section["sh_type"] == "SHT_RELA":
+                relocs[section["sh_info"]] = [(r["r_offset"],r["r_info_type"],
+                    symbols[r["r_info_sym"]].name,r["r_addend"]) for r in section.iter_relocations()]
+            else:
+                # Clang emits ARM ELF REL. The signed branch addend lives in the instruction.
+                raw=elf.get_section(section["sh_info"]).data()
+                records=[]
+                for r in section.iter_relocations():
+                    off,kind=r["r_offset"],r["r_info_type"]
+                    word=int.from_bytes(raw[off:off+4],"little")
+                    if kind in (1,28,29):
+                        immediate=word & 0xffffff
+                        addend=((immediate ^ 0x800000)-0x800000)*4
+                        kind=1
+                    elif kind==2:
+                        addend=(word ^ 0x80000000)-0x80000000
+                    else:
+                        # Unsupported implicit addends are never eligible for a match.
+                        kind,addend=-1,0
+                    records.append((off,kind,symbols[r["r_info_sym"]].name,addend))
+                relocs[section["sh_info"]]=records
+        for sym in symbols:
+            idx = sym["st_shndx"]
+            if sym["st_info"]["type"] != "STT_FUNC" or not sym["st_size"] or not isinstance(idx,int):
+                continue
+            off = sym["st_value"] & ~1
+            length = sym["st_size"]
+            data = elf.get_section(idx).data()[off:off+length]
+            result[sym.name] = data, [(o-off,k,t,a) for o,k,t,a in relocs.get(idx,[]) if off <= o < off+length]
+    return result
+
+def resolve_at(obj, address):
+    data, relocs = obj
+    code = bytearray(data)
+    for off, kind, symbol, addend in relocs:
+        target_name=re.fullmatch(r"target_([0-9a-f]{8})(?:_a\d+)?(?:_pair)?",symbol)
+        if not target_name:
+            return None
+        target = int(target_name[1],16)
+        value = target + addend
+        if kind == 1:
+            delta = (value & ~1) - (address+off)
+            if not -(1<<25) <= delta < (1<<25):
+                return None
+            word = struct.unpack_from("<I",code,off)[0]
+            opcode = word & 0xff000000
+            if target & 1:
+                if opcode != 0xeb000000:
+                    return None
+                opcode = 0xfa000000 | ((delta & 2)<<23)
+            elif delta & 3:
+                return None
+            value = opcode | ((delta>>2) & 0xffffff)
+        elif kind == 10:
+            # Thumb-1 BL / BLX encodes a signed 23-bit displacement in two halfwords.
+            pc = address + off
+            if not target & 1:
+                pc &= ~3
+            delta = ((target & ~1) + addend) - pc
+            if delta & 1 or not -(1<<22) <= delta < (1<<22):
+                return None
+            low = 0xf800 if target & 1 else 0xe800
+            struct.pack_into("<HH",code,off,0xf000|((delta>>12)&0x7ff),low|((delta>>1)&0x7ff))
+            continue
+        elif kind != 2:
+            return None
+        struct.pack_into("<I",code,off,value & 0xffffffff)
+    return bytes(code)
+
+def rom_offsets(rom, parts):
+    arm9, _, _, length = struct.unpack_from("<4I", rom, 0x20)
+    fat = struct.unpack_from("<I", rom, 0x48)[0]
+    ovtable, ovsize = struct.unpack_from("<II", rom, 0x50)
+    result = {"main":arm9}
+    for i in range(ovtable, ovtable + ovsize, 32):
+        overlay, _, _, _, _, _, file_id, _ = struct.unpack_from("<8I", rom, i)
+        result[f"ov{overlay:03}"] = struct.unpack_from("<I", rom, fat + file_id * 8)[0]
+    for name in ("itcm","dtcm"):
+        block = parts[name].data
+        offset = rom.find(block, arm9, arm9 + length)
+        if offset >= 0 and rom.find(block, offset + 1, arm9 + length) < 0:
+            result[name] = offset
+    return result
+
+def compile_catalog(out,include_transfers=True):
+    functions = {}
+    addressed = {}
+    paths = sorted(path for path in (ROOT / "src").rglob("*") if path.suffix in (".c", ".cpp"))
+    assert len(paths)==len({p.stem for p in paths})
+    # Generated CodeWarrior translation units are self-contained. Hash both
+    # the build inputs and the resulting ELF before reusing a previous object.
+    cache_file=out/"compile-cache.json"
+    old=json.loads(cache_file.read_text()) if cache_file.is_file() else {}
+    updated={}
+    versions={mw_version(p.name) for p in paths if p.name.startswith("mw_")}
+    fingerprints={}
+    for version in versions:
+        folder=ROOT/"tools/cw/mwccarm"/version
+        digest=hashlib.sha256(Path(__file__).read_bytes())
+        for binary in [folder/"mwccarm.exe",*sorted(folder.glob("*.dll"))]:
+            digest.update(binary.read_bytes())
+        fingerprints[version]=digest.digest()
+    def compile_one(path):
+        mode = path.stem.rsplit("_", 1)[-1]
+        if mode not in ("arm","thumb"):
+            raise ValueError(path)
+        obj=out/(path.stem+".o")
+        source=path.read_bytes()
+        previous=old.get(path.name,[])
+        cacheable=path.name.startswith("mw_") and not re.search(rb"(?m)^\s*#\s*(?:include|import)|\b__(?:DATE|TIME|TIMESTAMP)__\b",source)
+        if cacheable:
+            key=hashlib.sha256(fingerprints[mw_version(path.name)]+path.name.encode()+source).hexdigest()
+        if not (cacheable and len(previous)==2 and previous[0]==key and obj.is_file()
+                and hashlib.sha256(obj.read_bytes()).hexdigest()==previous[1]):
+            compile_c(path, mode, obj)
+        if cacheable:
+            updated[path.name]=[key,hashlib.sha256(obj.read_bytes()).hexdigest()]
+        if path.name == "mw_calls_array_exception_handlers_arm.cpp":
+            from exception_ranges import compiled_ranges
+            return {}, compiled_ranges(obj)
+        if path.name.startswith("mw_calls_static_") and "_globalinit_" in path.name:
+            from static_tables import compiled_initializer,initializer_name,verify_table_data
+            selected=compiled_initializer(obj)
+            if selected is None or not verify_table_data(obj,initializer_name(path)):
+                raise ValueError(f"Cannot verify generated initializer tables in {path}")
+            return {},{initializer_name(path):selected}
+        if path.name.startswith(("mw_calls","clang_calls")):
+            from runtime_calls import bind_runtime
+            return {}, {n:bind_runtime(n,o) for n,o in address_functions(obj).items()}
+        return functions_in_object(obj), {}
+    with ThreadPoolExecutor(4) as pool:
+        for plain, relocated in pool.map(compile_one, paths):
+            functions.update(plain)
+            addressed.update(relocated)
+    cache_file.with_suffix(".tmp").write_text(json.dumps(updated))
+    cache_file.with_suffix(".tmp").replace(cache_file)
+    from sdk_matches import compile_matched
+    addressed.update(compile_matched())
+    if include_transfers:
+        from transfer_matches import aliases
+        addressed.update(aliases(functions,addressed))
+    return functions, addressed
+
+def match_rows():
+    rows = []
+    for path in sorted(ROOT.glob("*_matches.tsv")):
+        with path.open(newline="") as f:
+            rows.extend(csv.DictReader(f, delimiter="\t"))
+    return rows
+
+def verify(write_rom,catalog=None,rows=None,regions=None):
+    out = ROOT / "build/matching"
+    out.mkdir(parents=True, exist_ok=True)
+    if rows is None:
+        rows=match_rows()
+    functions, addressed = catalog if catalog is not None else compile_catalog(out)
+    stats = {}
+    for region in regions or HASHES:
+        expected_hash=HASHES[region]
+        rom = bytearray((ROOT / "orig" / region / "game.nds").read_bytes())
+        assert hashlib.sha256(rom).hexdigest() == expected_hash, f"Wrong {region} input ROM"
+        parts = {m.name:m for m in modules(region)}
+        offsets = rom_offsets(rom, parts)
+        extents = {(m.name, n, a, mode, size) for m in parts.values() for n,mode,size,a in m.symbols}
+        count = total = stubs = 0
+        claimed = {}
+        for row in rows:
+            if row["region"] != region:
+                continue
+            name, addr = row["module"], int(row["address"], 16)
+            size = int(row["size"])
+            assert (name,row["symbol"],addr,row["mode"],size) in extents, row
+            impl = row["implementation"]
+            data = resolve_at(addressed[impl],addr) if impl in addressed else functions[impl]
+            offset = offsets[name] + addr - parts[name].base
+            assert len(data) == size and rom[offset:offset+size] == data, row
+            claimed.setdefault(name, []).append((addr, addr+size))
+            rom[offset:offset+size] = data
+            count += 1
+            total += size
+            stubs += data in (bytes.fromhex("1eff2fe1"), bytes.fromhex("7047"))
+        for ranges in claimed.values():
+            ranges.sort()
+            assert all(a[1] <= b[0] for a,b in zip(ranges,ranges[1:])), "Overlapping ranges"
+        assert hashlib.sha256(rom).hexdigest() == expected_hash
+        if write_rom:
+            (out / (region + ".nds")).write_bytes(rom)
+        stats[region] = dict(matched_functions=count, matched_bytes=total, return_stubs=stubs,
+                             detected_functions=len(extents), sha256=expected_hash)
+        denominator = 0
+        for part in parts.values():
+            end = 0
+            for start,length in sorted((a,s) for _,_,s,a in part.symbols):
+                denominator += max(0,start+length-max(start,end))
+                end = max(end,start+length)
+        stats[region]["detected_function_bytes"] = denominator
+        stats[region]["byte_coverage_percent"] = round(100*total/denominator,5)
+    progress=out / "progress.json"
+    previous=json.loads(progress.read_text()) if regions and progress.exists() else {}
+    progress.write_text(json.dumps({**previous,**stats}, indent=2) + "\n")
+    print(json.dumps(stats, indent=2))
+    return (functions,addressed),rows
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--write-rom", action="store_true")
+    verify(p.parse_args().write_rom)

@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+eur	main	func_02037f64	0x2037f64	arm	224	main_02037f64_eur_layout
+eur	ov000	func_ov000_021e287c	0x21e287c	arm	512	ov000_021e287c_eur_layout
+eur	ov005	func_ov005_021e516c	0x21e516c	arm	176	ov005_021e516c_eur_layout

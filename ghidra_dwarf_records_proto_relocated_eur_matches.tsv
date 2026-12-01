@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+eur	ov005	func_ov005_022034b4	0x22034b4	arm	220	ov005_022034b4_eur_ghidra_dwarf_records_proto_relocated

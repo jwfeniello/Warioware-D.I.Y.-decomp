@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov019	func_ov019_021fe924	0x21fe924	arm	472	ov019_021fe924_usa_m2c_stackargs_integers_sweep_sp2p4_boolean

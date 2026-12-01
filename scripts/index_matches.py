@@ -1,0 +1,55 @@
+"""Generate a searchable source index for both regions from the verified manifests."""
+import csv
+import json
+import re
+from modules import ROOT
+
+def index(records=None):
+    locations = {}
+    for path in (ROOT/"src").rglob("*"):
+        if path.suffix not in (".c",".cpp"):
+            continue
+        if path.name=="mw_calls_array_exception_handlers_arm.cpp":
+            from exception_ranges import source_links
+            locations.update(source_links(path))
+            continue
+        if path.name=="mw_calls_imenu_destructors_arm.cpp":
+            from adjusting_destructors import TARGETS
+            line=next(i for i,s in enumerate(path.read_text().splitlines(),1) if "virtual ~IMenuBase();" in s)
+            for name in TARGETS:locations[name]=path.relative_to(ROOT).as_posix()+"#L"+str(line)
+            continue
+        if path.name.startswith("mw_calls_static_") and "_globalinit_" in path.name:
+            from static_tables import initializer_name
+            locations[initializer_name(path)]=path.relative_to(ROOT).as_posix()+"#L1"
+            continue
+        for line_num,line in enumerate(path.read_text().splitlines(),1):
+            m=re.search(r"\b((?:main|itcm|dtcm|ov\d+)_[0-9a-f]{8}_(?:usa|eur)\w*)\s*\(",line)
+            if m:
+                locations[m[1]]=str(path.relative_to(ROOT).as_posix())+"#L"+str(line_num)
+    rows=[]
+    for sdk in (ROOT/"sdk_sources.json",ROOT/"gamespy_sources.json"):
+        if sdk.exists():
+            for name,info in json.loads(sdk.read_text()).items():
+                source=info["source"]
+                if info["version"]=="aletheia-layout":
+                    source=source.replace("tools/aletheia/","sdk_layouts/aletheia/",1)
+                if info["version"].endswith("+ds-source"):
+                    source=source.replace("tools/","sdk_layouts/ds-source/",1)
+                locations[name]=source+"#"+info["function"]
+    transfers=ROOT/"transfer_sources.json"
+    if transfers.exists():
+        for name,info in json.loads(transfers.read_text()).items():
+            locations[name]=locations[info["source"]]
+    if records is None:
+        from verify import match_rows
+        records=match_rows()
+    for row in records:
+        rows.append([row[k] for k in ("region","module","address","mode","size","symbol","implementation")]+[locations[row["implementation"]]])
+    rows.sort(key=lambda row:(row[0],-int(row[4]),row[1],row[2]))
+    with (ROOT/"functions.tsv").open("w",newline="") as f:
+        w=csv.writer(f,delimiter="\t")
+        w.writerow(("region","module","address","mode","bytes","symbol","implementation","source"))
+        w.writerows(rows)
+
+if __name__=="__main__":
+    index()

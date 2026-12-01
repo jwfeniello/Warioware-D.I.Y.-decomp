@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov017	func_ov017_021fe324	0x21fe324	arm	84	ov017_021fe324_usa_ghidra_stack_proto

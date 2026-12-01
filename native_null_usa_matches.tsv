@@ -1,0 +1,14 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov002	func_ov002_021e5704	0x21e5704	arm	268	ov002_021e5704_usa_native_null
+usa	ov005	func_ov005_021ea190	0x21ea190	arm	92	ov005_021ea190_usa_native_null
+usa	ov005	func_ov005_021fc050	0x21fc050	arm	140	ov005_021fc050_usa_native_null
+usa	ov017	func_ov017_021f3944	0x21f3944	arm	180	ov017_021f3944_usa_native_null
+usa	ov017	func_ov017_021f8b90	0x21f8b90	arm	116	ov017_021f8b90_usa_native_null
+usa	ov019	func_ov019_021efb48	0x21efb48	arm	224	ov019_021efb48_usa_native_null
+usa	main	func_02045cf8	0x2045cf8	arm	44	main_02045cf8_usa_native_null
+usa	ov002	func_ov002_021e5390	0x21e5390	arm	80	ov002_021e5390_usa_native_null
+usa	ov002	func_ov002_021e5458	0x21e5458	arm	84	ov002_021e5458_usa_native_null
+usa	ov002	func_ov002_021e55fc	0x21e55fc	arm	84	ov002_021e55fc_usa_native_null
+usa	ov005	func_ov005_021fb8d0	0x21fb8d0	arm	60	ov005_021fb8d0_usa_native_null
+usa	ov005	func_ov005_021fc6c4	0x21fc6c4	arm	88	ov005_021fc6c4_usa_native_null
+usa	ov009	func_ov009_021dfd54	0x21dfd54	arm	60	ov009_021dfd54_usa_native_null

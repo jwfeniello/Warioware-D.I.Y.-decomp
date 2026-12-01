@@ -1,0 +1,8 @@
+region	module	symbol	address	mode	size	implementation
+eur	main	func_02042074	0x2042074	arm	268	main_02042074_eur_typed_bounded_names
+eur	main	func_0209c768	0x209c768	arm	84	main_0209c768_eur_typed_bounded_names
+eur	ov005	func_ov005_021fd4cc	0x21fd4cc	arm	120	ov005_021fd4cc_eur_typed_bounded_names
+eur	ov016	func_ov016_021e1e40	0x21e1e40	arm	72	ov016_021e1e40_eur_typed_bounded_names
+eur	ov016	func_ov016_021e1de0	0x21e1de0	arm	96	ov016_021e1de0_eur_typed_bounded_names
+eur	ov018	func_ov018_021e6634	0x21e6634	arm	124	ov018_021e6634_eur_typed_bounded_names
+eur	ov054	func_ov054_0223b3ec	0x223b3ec	arm	164	ov054_0223b3ec_eur_typed_bounded_names

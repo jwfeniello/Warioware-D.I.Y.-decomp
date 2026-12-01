@@ -1,0 +1,9 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov013	func_ov013_021e1f64	0x21e1f64	arm	224	ov013_021e1f64_usa_linear_guards
+usa	ov017	func_ov017_021fde64	0x21fde64	arm	168	ov017_021fde64_usa_linear_guards
+usa	ov019	func_ov019_021f1960	0x21f1960	arm	132	ov019_021f1960_usa_linear_guards
+usa	itcm	func_01ff8a38	0x1ff8a38	arm	120	itcm_01ff8a38_usa_linear_guards
+usa	ov017	func_ov017_021fb258	0x21fb258	arm	88	ov017_021fb258_usa_linear_guards
+usa	ov002	func_ov002_021ec65c	0x21ec65c	arm	76	ov002_021ec65c_usa_linear_guards
+usa	main	func_02047940	0x2047940	arm	44	main_02047940_usa_linear_guards
+usa	ov005	func_ov005_021fb094	0x21fb094	arm	40	ov005_021fb094_usa_linear_guards

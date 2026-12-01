@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02013704	0x2013704	arm	284	main_02013704_usa_entries

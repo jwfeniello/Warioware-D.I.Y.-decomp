@@ -1,0 +1,5 @@
+region	module	symbol	address	mode	size	implementation
+eur	ov013	func_ov013_021e2b18	0x21e2b18	arm	112	ov013_021e2b18_eur_linear
+eur	ov015	func_ov015_021e1a40	0x21e1a40	arm	112	ov015_021e1a40_eur_linear
+eur	ov004	func_ov004_021ea8fc	0x21ea8fc	arm	92	ov004_021ea8fc_eur_linear
+eur	main	func_0200f634	0x200f634	arm	40	main_0200f634_eur_linear

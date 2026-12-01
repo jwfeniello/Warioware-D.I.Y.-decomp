@@ -1,0 +1,143 @@
+/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned short u16;
+typedef short s16;
+typedef unsigned char u8;
+typedef signed char s8;
+
+typedef long long s64;
+typedef unsigned long long u64;
+typedef float f32;
+typedef double f64;
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+typedef s64 M2C_UNK64;
+#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+
+
+ target_02090bf0();
+ target_02090cd0();
+extern u16 target_021d45a0;
+extern u16 target_021d45a2;
+extern u16 target_021d45a4;
+extern u16 target_021d45a6;
+extern u16 target_021d45a8;
+extern u16 target_021d45aa;
+extern u16 target_021d45ac;
+extern u16 target_021d45ae;
+extern u16 target_021d45b0;
+extern u16 target_021d45b2;
+extern u16 target_021d45b4;
+extern u16 target_021d45b6;
+extern u16 target_021d45b8;
+
+void main_02090dfc_usa_m2c(void) {
+    *(s32 *)0x04000000 &= ~0x80000000;
+    target_02090cd0(&target_021d45b0);
+}
+
+void main_02090ca8_usa_m2c(void) {
+    *(s32 *)0x04001000 &= ~0x80000000;
+    target_02090bf0(&target_021d45b8);
+}
+
+void main_02090dd8_usa_m2c(void) {
+    *(s32 *)0x04000000 &= ~0x40000000;
+    target_02090cd0(&target_021d45ae);
+}
+
+void main_02090e98_usa_m2c(void) {
+    target_02090cd0(&target_021d45b4);
+}
+
+void main_02090e84_usa_m2c(void) {
+    target_02090cd0(&target_021d45b2);
+}
+
+void main_02090ed4_usa_m2c(void) {
+    *(s32 *)0x04001000 &= ~0x80000000;
+    target_02090cd0(&target_021d45b8);
+}
+
+u16 main_02090f2c_usa_m2c(void) {
+    return M2C_FIELD(&target_021d45a0, u16 *, 0x14);
+}
+
+void main_02090e20_usa_m2c(void) {
+    target_02090cd0(&target_021d45a8);
+}
+
+void main_02090e5c_usa_m2c(void) {
+    target_02090cd0(&target_021d45a6);
+}
+
+void main_02090dc4_usa_m2c(void) {
+    target_02090cd0(&target_021d45a4);
+}
+
+void main_02090db0_usa_m2c(void) {
+    target_02090cd0(&target_021d45a2);
+}
+
+u16 main_02090f1c_usa_m2c(void) {
+    return M2C_FIELD(&target_021d45a0, u16 *, 0x12);
+}
+
+void main_02091460_usa_m2c(void *arg0, s32 arg1) {
+    s32 temp_r2;
+    u16 temp_r3;
+
+    temp_r3 = M2C_FIELD(arg0, u16 *, 0);
+    temp_r2 = temp_r3 & 0xC0;
+    if (arg1 < 0) {
+        if (temp_r2 == 0x80) {
+            M2C_FIELD(arg0, u16 *, 0) = (u16) ((temp_r3 & ~0xC0) | 0xC0);
+        }
+        M2C_FIELD(arg0, s16 *, 4) = (s16) (0 - arg1);
+        return;
+    }
+    if (temp_r2 == 0xC0) {
+        M2C_FIELD(arg0, u16 *, 0) = (u16) ((temp_r3 & ~0xC0) | 0x80);
+    }
+    M2C_FIELD(arg0, s16 *, 4) = (s16) arg1;
+}
+
+u16 main_02090efc_usa_m2c(void) {
+    return M2C_FIELD(&target_021d45a0, u16 *, 2);
+}
+
+void main_02090eac_usa_m2c(void) {
+    *(s32 *)0x04001000 &= ~0x40000000;
+    target_02090cd0(&target_021d45b6);
+}
+
+void main_02090e48_usa_m2c(void) {
+    target_02090cd0(&target_021d45ac);
+}
+
+void main_02091418_usa_m2c(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    M2C_FIELD(arg0, s16 *, 2) = (s16) (arg3 | (arg4 << 8));
+    if (arg5 < 0) {
+        M2C_FIELD(arg0, s16 *, 0) = (s16) (arg1 | 0xC0 | (arg2 << 8));
+        M2C_FIELD(arg0, s16 *, 4) = (s16) (0 - arg5);
+        return;
+    }
+    M2C_FIELD(arg0, s16 *, 0) = (s16) (arg1 | 0x80 | (arg2 << 8));
+    M2C_FIELD(arg0, s16 *, 4) = (s16) arg5;
+}
+
+void main_02090e34_usa_m2c(void) {
+    target_02090cd0(&target_021d45aa);
+}
+
+void main_02090e70_usa_m2c(void) {
+    target_02090cd0(&target_021d45a0);
+}
+
+u16 main_02090f0c_usa_m2c(void) {
+    return M2C_FIELD(&target_021d45a0, u16 *, 4);
+}
+

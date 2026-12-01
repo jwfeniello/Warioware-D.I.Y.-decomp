@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov007	func_ov007_021e2058	0x21e2058	arm	60	ov007_021e2058_usa_null_callbacks

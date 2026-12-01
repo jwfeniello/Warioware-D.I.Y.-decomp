@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0209b210	0x209b210	arm	56	main_0209b210_usa_family
+usa	main	func_020ad0a4	0x20ad0a4	arm	20	main_020ad0a4_usa_family

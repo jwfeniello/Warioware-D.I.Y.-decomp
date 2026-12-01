@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_020122f0	0x20122f0	arm	136	main_020122f0_usa_ghidra_virtual
+usa	itcm	func_01ff9d5c	0x1ff9d5c	arm	172	itcm_01ff9d5c_usa_ghidra_virtual

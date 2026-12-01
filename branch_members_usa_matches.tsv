@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02013b30	0x2013b30	arm	112	main_02013b30_usa_branches
+usa	main	func_02034728	0x2034728	arm	412	main_02034728_usa_branches
+usa	main	func_02013bf0	0x2013bf0	arm	128	main_02013bf0_usa_branches

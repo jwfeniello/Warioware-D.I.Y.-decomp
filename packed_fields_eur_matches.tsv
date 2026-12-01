@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+eur	ov005	func_ov005_021f2fa0	0x21f2fa0	arm	372	ov005_021f2fa0_eur_packed

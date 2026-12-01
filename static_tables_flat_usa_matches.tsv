@@ -1,0 +1,7 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov011	__sinit_ov011_021e5a54	0x21e5a54	arm	188	ov011_021e5a54_usa_flat_globalinit
+usa	ov013	__sinit_ov013_021e32ac	0x21e32ac	arm	380	ov013_021e32ac_usa_flat_globalinit
+usa	ov017	__sinit_ov017_02202228	0x2202228	arm	952	ov017_02202228_usa_flat_globalinit
+usa	ov007	__sinit_ov007_021e4dc0	0x21e4dc0	arm	1176	ov007_021e4dc0_usa_flat_globalinit
+usa	ov004	__sinit_ov004_021ea97c	0x21ea97c	arm	2788	ov004_021ea97c_usa_flat_globalinit
+usa	ov019	__sinit_ov019_0220a75c	0x220a75c	arm	3704	ov019_0220a75c_usa_flat_globalinit

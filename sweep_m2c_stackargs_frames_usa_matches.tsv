@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0200ab8c	0x200ab8c	arm	116	main_0200ab8c_usa_m2c_stackargs_sweep_sp2p4_frame_40c
+usa	main	func_02040e78	0x2040e78	arm	288	main_02040e78_usa_m2c_stackargs_sweep_sp2p4_frame_118_s
+usa	main	func_0205c2c4	0x205c2c4	arm	364	main_0205c2c4_usa_m2c_stackargs_sweep_sp2p4_frame_408

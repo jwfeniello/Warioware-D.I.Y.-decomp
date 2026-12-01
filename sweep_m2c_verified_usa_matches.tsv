@@ -1,0 +1,6 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov026	func_ov026_021eaef0	0x21eaef0	arm	164	ov026_021eaef0_usa_m2c_verified_sweep_sp2p4_byte
+usa	ov030	func_ov030_0220f598	0x220f598	arm	152	ov030_0220f598_usa_m2c_verified_sweep_sp2p4_natural
+usa	ov030	func_ov030_0220ffec	0x220ffec	arm	88	ov030_0220ffec_usa_m2c_verified_sweep_sp2p4_natural
+usa	ov030	func_ov030_02213a8c	0x2213a8c	arm	76	ov030_02213a8c_usa_m2c_verified_sweep_sp2p4_natural
+usa	ov030	func_ov030_02216230	0x2216230	arm	140	ov030_02216230_usa_m2c_verified_sweep_sp2p4_natural

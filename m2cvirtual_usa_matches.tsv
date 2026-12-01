@@ -1,0 +1,9 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov004	func_ov004_021e3f28	0x21e3f28	arm	616	ov004_021e3f28_usa_m2cvirtual
+usa	main	func_02040ad0	0x2040ad0	arm	164	main_02040ad0_usa_m2cvirtual
+usa	main	func_0200e208	0x200e208	arm	96	main_0200e208_usa_m2cvirtual
+usa	main	func_0201c868	0x201c868	arm	128	main_0201c868_usa_m2cvirtual
+usa	main	func_020188dc	0x20188dc	arm	88	main_020188dc_usa_m2cvirtual
+usa	main	func_020186dc	0x20186dc	arm	100	main_020186dc_usa_m2cvirtual
+usa	main	func_02018864	0x2018864	arm	120	main_02018864_usa_m2cvirtual
+usa	main	func_02040a8c	0x2040a8c	arm	68	main_02040a8c_usa_m2cvirtual

@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+eur	main	func_02024af0	0x2024af0	arm	108	main_02024af0_eur_ghidra_stack
+eur	main	func_02024b5c	0x2024b5c	arm	100	main_02024b5c_eur_ghidra_stack

@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov005	func_ov005_021effe0	0x21effe0	arm	156	ov005_021effe0_usa_compiler_settings

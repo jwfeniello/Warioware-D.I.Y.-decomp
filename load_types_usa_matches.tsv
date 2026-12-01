@@ -1,0 +1,8 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0200f3f0	0x200f3f0	arm	264	main_0200f3f0_usa_loadtypes
+usa	ov016	func_ov016_021e2a0c	0x21e2a0c	arm	176	ov016_021e2a0c_usa_loadtypes
+usa	main	func_02026d78	0x2026d78	arm	128	main_02026d78_usa_loadtypes
+usa	main	func_0202dee0	0x202dee0	arm	124	main_0202dee0_usa_loadtypes
+usa	main	func_0204656c	0x204656c	arm	180	main_0204656c_usa_loadtypes
+usa	ov019	func_ov019_021f8fe4	0x21f8fe4	arm	168	ov019_021f8fe4_usa_loadtypes
+usa	main	func_0209bc84	0x209bc84	arm	96	main_0209bc84_usa_loadtypes

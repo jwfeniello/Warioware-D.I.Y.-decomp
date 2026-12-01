@@ -1,0 +1,5 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov005	func_ov005_021fd338	0x21fd338	arm	232	ov005_021fd338_usa_nested
+usa	ov005	func_ov005_021f8ae4	0x21f8ae4	arm	116	ov005_021f8ae4_usa_nested
+usa	ov005	func_ov005_021f9064	0x21f9064	arm	96	ov005_021f9064_usa_nested
+usa	ov005	func_ov005_02203284	0x2203284	arm	108	ov005_02203284_usa_nested

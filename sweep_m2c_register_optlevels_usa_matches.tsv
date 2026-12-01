@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov030	func_ov030_022171ec	0x22171ec	arm	368	ov030_022171ec_usa_m2c_register_sweep_sp2p4_natural_o2p

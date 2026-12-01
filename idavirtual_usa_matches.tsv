@@ -1,0 +1,6 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02011230	0x2011230	arm	92	main_02011230_usa_idavirtual
+usa	main	func_02032e20	0x2032e20	arm	112	main_02032e20_usa_idavirtual
+usa	itcm	func_01ffdb48	0x1ffdb48	arm	148	itcm_01ffdb48_usa_idavirtual
+usa	ov018	func_ov018_021ed404	0x21ed404	arm	124	ov018_021ed404_usa_idavirtual
+usa	ov020	func_ov020_021e0c7c	0x21e0c7c	arm	248	ov020_021e0c7c_usa_idavirtual

@@ -1,0 +1,16 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_020199c0	0x20199c0	arm	60	main_020199c0_usa_m2c_register
+usa	main	func_0204f4e0	0x204f4e0	arm	32	main_0204f4e0_usa_m2c_register
+usa	main	func_0205508c	0x205508c	arm	144	main_0205508c_usa_m2c_register
+usa	main	func_0205a414	0x205a414	arm	64	main_0205a414_usa_m2c_register
+usa	main	func_0205a3fc	0x205a3fc	arm	24	main_0205a3fc_usa_m2c_register
+usa	main	func_0205a3dc	0x205a3dc	arm	32	main_0205a3dc_usa_m2c_register
+usa	main	func_0205ea88	0x205ea88	arm	168	main_0205ea88_usa_m2c_register
+usa	ov004	func_ov004_021e27e0	0x21e27e0	arm	344	ov004_021e27e0_usa_m2c_register
+usa	ov004	func_ov004_021e657c	0x21e657c	arm	608	ov004_021e657c_usa_m2c_register
+usa	ov030	func_ov030_0223d204	0x223d204	arm	32	ov030_0223d204_usa_m2c_register
+usa	ov030	func_ov030_0223d224	0x223d224	arm	36	ov030_0223d224_usa_m2c_register
+usa	ov030	func_ov030_0223d248	0x223d248	arm	32	ov030_0223d248_usa_m2c_register
+usa	ov030	func_ov030_0223d0e4	0x223d0e4	arm	208	ov030_0223d0e4_usa_m2c_register
+usa	ov030	func_ov030_0223d1e0	0x223d1e0	arm	36	ov030_0223d1e0_usa_m2c_register
+usa	ov030	func_ov030_0223df34	0x223df34	arm	52	ov030_0223df34_usa_m2c_register

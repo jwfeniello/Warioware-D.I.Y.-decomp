@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov030	func_ov030_02215f40	0x2215f40	arm	284	ov030_02215f40_usa_compiled_candidate
+usa	main	func_0200289c	0x200289c	arm	124	main_0200289c_usa_compiled_candidate

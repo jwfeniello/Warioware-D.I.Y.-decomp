@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov028	__sinit_ov028_021df9dc	0x21df9dc	arm	124	ov028_021df9dc_usa_globalinit

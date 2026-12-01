@@ -1,0 +1,8 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02009bc8	0x2009bc8	arm	72	main_02009bc8_usa_typed_bounded_dwarf
+usa	main	func_0209bb44	0x209bb44	arm	84	main_0209bb44_usa_typed_bounded_dwarf
+usa	ov020	func_ov020_021e5384	0x21e5384	arm	92	ov020_021e5384_usa_typed_bounded_dwarf
+usa	ov021	func_ov021_021eab70	0x21eab70	arm	344	ov021_021eab70_usa_typed_bounded_dwarf
+usa	ov025	func_ov025_021ef858	0x21ef858	arm	236	ov025_021ef858_usa_typed_bounded_dwarf
+usa	ov025	func_ov025_021ef734	0x21ef734	arm	292	ov025_021ef734_usa_typed_bounded_dwarf
+usa	ov025	func_ov025_021ef5d0	0x21ef5d0	arm	356	ov025_021ef5d0_usa_typed_bounded_dwarf

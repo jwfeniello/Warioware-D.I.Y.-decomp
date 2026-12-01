@@ -1,0 +1,7 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov005	func_ov005_022021d4	0x22021d4	arm	220	ov005_022021d4_usa_ghidra_dwarf_records_proto_relocated
+usa	main	func_0200ac60	0x200ac60	arm	292	main_0200ac60_usa_ghidra_dwarf_records_proto_relocated
+usa	main	func_0201d3a0	0x201d3a0	arm	76	main_0201d3a0_usa_ghidra_dwarf_records_proto_relocated
+usa	main	func_0201ff60	0x201ff60	arm	36	main_0201ff60_usa_ghidra_dwarf_records_proto_relocated
+usa	ov021	func_ov021_021e8c54	0x21e8c54	arm	1144	ov021_021e8c54_usa_ghidra_dwarf_records_proto_relocated
+usa	ov025	func_ov025_021e8c64	0x21e8c64	arm	1408	ov025_021e8c64_usa_ghidra_dwarf_records_proto_relocated

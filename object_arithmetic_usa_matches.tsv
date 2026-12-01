@@ -1,0 +1,7 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov004	func_ov004_021e57ac	0x21e57ac	arm	380	ov004_021e57ac_usa_arithmetic
+usa	ov003	func_ov003_021df18c	0x21df18c	arm	216	ov003_021df18c_usa_arithmetic
+usa	main	func_0201cce4	0x201cce4	arm	172	main_0201cce4_usa_arithmetic
+usa	ov005	func_ov005_02201cac	0x2201cac	arm	164	ov005_02201cac_usa_arithmetic
+usa	ov007	func_ov007_021e3020	0x21e3020	arm	144	ov007_021e3020_usa_arithmetic
+usa	ov027	func_ov027_021e1280	0x21e1280	arm	144	ov027_021e1280_usa_arithmetic

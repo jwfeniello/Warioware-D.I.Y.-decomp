@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+eur	ov004	func_ov004_021e7b50	0x21e7b50	arm	160	ov004_021e7b50_eur_width

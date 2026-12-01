@@ -1,0 +1,12 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov005	func_ov005_021f2424	0x21f2424	arm	140	ov005_021f2424_usa_m2c_composed
+usa	ov005	func_ov005_021ef0e0	0x21ef0e0	arm	120	ov005_021ef0e0_usa_m2c_composed
+usa	ov016	func_ov016_021de4e0	0x21de4e0	arm	840	ov016_021de4e0_usa_m2c_stackargs_composed
+usa	main	func_020716f4	0x20716f4	arm	160	main_020716f4_usa_m2c_consensus_composed
+usa	main	func_02030054	0x2030054	arm	232	main_02030054_usa_m2c_composed
+usa	ov005	func_ov005_021e8d68	0x21e8d68	arm	100	ov005_021e8d68_usa_m2c_composed
+usa	ov001	func_ov001_021dfbe4	0x21dfbe4	arm	260	ov001_021dfbe4_usa_m2c_composed
+usa	main	func_02094164	0x2094164	arm	168	main_02094164_usa_m2c_composed
+usa	ov005	func_ov005_02203614	0x2203614	arm	220	ov005_02203614_usa_m2c_callsite_size_composed
+usa	ov005	func_ov005_021e75dc	0x21e75dc	arm	168	ov005_021e75dc_usa_m2c_callsite_size_composed
+usa	ov005	func_ov005_021e7bc4	0x21e7bc4	arm	148	ov005_021e7bc4_usa_m2c_consensus_size_composed

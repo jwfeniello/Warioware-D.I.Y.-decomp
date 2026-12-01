@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_020b5f70	0x20b5f70	arm	176	main_020b5f70_usa_array_runtime

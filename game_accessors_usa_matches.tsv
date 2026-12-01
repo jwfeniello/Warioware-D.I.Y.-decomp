@@ -1,0 +1,10 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0202a224	0x202a224	arm	60	main_0202a224_usa_game_accessor
+usa	main	func_0202a260	0x202a260	arm	60	main_0202a260_usa_game_accessor
+usa	main	func_0202d3c4	0x202d3c4	arm	36	main_0202d3c4_usa_game_accessor
+usa	main	func_02028600	0x2028600	arm	44	main_02028600_usa_game_accessor
+usa	main	func_0202a478	0x202a478	arm	20	main_0202a478_usa_game_accessor
+usa	main	func_0202a48c	0x202a48c	arm	20	main_0202a48c_usa_game_accessor
+usa	main	func_0202a4a0	0x202a4a0	arm	20	main_0202a4a0_usa_game_accessor
+usa	main	func_02031538	0x2031538	arm	20	main_02031538_usa_game_accessor
+usa	main	func_0203154c	0x203154c	arm	20	main_0203154c_usa_game_accessor

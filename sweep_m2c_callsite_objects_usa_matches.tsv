@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov005	func_ov005_021ee9ec	0x21ee9ec	arm	180	ov005_021ee9ec_usa_m2c_callsite_objects_sweep_sp2p4_both_s

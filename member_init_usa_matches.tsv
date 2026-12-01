@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov003	__sinit_ov003_021df8f0	0x21df8f0	arm	256	ov003_021df8f0_usa_member_init
+usa	ov020	__sinit_ov020_021e773c	0x21e773c	arm	152	ov020_021e773c_usa_member_init

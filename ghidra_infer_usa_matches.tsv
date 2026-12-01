@@ -1,0 +1,12 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02007e4c	0x2007e4c	arm	100	main_02007e4c_usa_ghidra_infer
+usa	main	func_0200d75c	0x200d75c	arm	48	main_0200d75c_usa_ghidra_infer
+usa	main	func_0200d78c	0x200d78c	arm	48	main_0200d78c_usa_ghidra_infer
+usa	main	func_020268cc	0x20268cc	arm	48	main_020268cc_usa_ghidra_infer
+usa	main	func_02026894	0x2026894	arm	56	main_02026894_usa_ghidra_infer
+usa	main	func_02026844	0x2026844	arm	40	main_02026844_usa_ghidra_infer
+usa	main	func_0204f2b4	0x204f2b4	arm	52	main_0204f2b4_usa_ghidra_infer
+usa	main	func_0209b9ac	0x209b9ac	arm	68	main_0209b9ac_usa_ghidra_infer
+usa	ov005	func_ov005_021efa98	0x21efa98	arm	80	ov005_021efa98_usa_ghidra_infer
+usa	ov018	func_ov018_021e7334	0x21e7334	arm	132	ov018_021e7334_usa_ghidra_infer
+usa	ov018	func_ov018_021e7528	0x21e7528	arm	132	ov018_021e7528_usa_ghidra_infer

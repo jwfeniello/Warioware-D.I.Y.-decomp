@@ -1,0 +1,116 @@
+/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned short u16;
+typedef short s16;
+typedef unsigned char u8;
+typedef signed char s8;
+
+typedef long long s64;
+typedef unsigned long long u64;
+typedef float f32;
+typedef double f64;
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+typedef s64 M2C_UNK64;
+#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#define NULL 0
+#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
+    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
+}
+static inline s32 MULT_HI(s32 a, s32 b) {
+    return (s32)((u64)((s64)a * b) >> 32);
+}
+static inline u32 MULTU_HI(u32 a, u32 b) {
+    return (u32)(((u64)a * b) >> 32);
+}
+#define CLZ(value) __clz(value)
+
+struct Data_func_02008fac_arg2 {
+    u8 padding_0[4];
+    u32 field_4;
+    u16 field_8;
+};
+struct Data_func_0200a90c_arg0 {
+    u8 padding_0[12];
+    s32 field_c;
+    s32 field_10;
+    u16 field_14;
+};
+struct Data_func_0200aa6c_arg0 {
+    u8 padding_0[120];
+    s16 field_78;
+};
+struct Data_func_0200ea20_arg0 {
+    u8 padding_0[32];
+    u8 field_20;
+    u8 field_21;
+};
+struct Data_func_ov025_021ed17c_arg0 {
+    u8 padding_0[266740];
+    u32 field_411f4;
+    u8 padding_411f8[15848];
+    u8 field_44fe0;
+    u8 padding_44fe1[25];
+    u8 field_44ffa;
+};
+struct Data_func_ov025_021ed61c_arg0 {
+    u8 padding_0[282618];
+    u8 field_44ffa;
+};
+#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+extern M2C_UNK target_021a0af8;
+extern M2C_UNK target_021a0b48;
+void target_02005ba4(void *, s32);
+void target_02008fac(void *, s32, struct Data_func_02008fac_arg2 *);
+void target_0200a90c(struct Data_func_0200a90c_arg0 *);
+void target_0200aa6c(struct Data_func_0200aa6c_arg0 *, s32);
+void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
+void target_021e42ec(void *, void *);
+void target_021efc74(void *);
+
+void ov025_021ed17c_usa_m2c_records_members_sweep_sp2p4_natural(struct Data_func_ov025_021ed17c_arg0 *arg0, s32 arg1) {
+    s32 temp_r4;
+
+    temp_r4 = arg1 >> 0xC;
+    target_021efc74(arg0);
+    if (temp_r4 >= 6) {
+        target_0200ea20((struct Data_func_0200ea20_arg0 *) &arg0->padding_411f8[0x26E4], 1);
+        target_0200a90c((struct Data_func_0200a90c_arg0 *) &arg0->padding_411f8[0x27AC]);
+    }
+    if ((arg0->field_44fe0 != 0) && (temp_r4 >= 6)) {
+        target_02008fac(&target_021a0af8, 0, (struct Data_func_02008fac_arg2 *) &arg0->padding_411f8[0x15D4]);
+        target_02008fac(&target_021a0b48, 0, (struct Data_func_02008fac_arg2 *) (&arg0->padding_0[0x7E0] + 0x42000));
+        arg0->field_44fe0 = 0;
+    }
+    if (temp_r4 < 0x4C) {
+        return;
+    }
+    target_0200aa6c((struct Data_func_0200aa6c_arg0 *) &arg0->padding_411f8[0x1C2C], (s32) (s16) (arg0->field_411f4 + 0x21));
+    if (arg0->field_44ffa != 0) {
+        return;
+    }
+    target_02005ba4(&arg0->padding_0[0xFF0] + 0x44000, 0x11E);
+    target_021e42ec(arg0, &arg0->padding_0[0xFF0] + 0x44000);
+    arg0->field_44ffa = 1;
+}
+
+void ov025_021ed61c_usa_m2c_records_members_sweep_sp2p4_natural(struct Data_func_ov025_021ed61c_arg0 *arg0, s32 arg1) {
+    s32 temp_r5;
+
+    temp_r5 = arg1 >> 0xC;
+    if ((arg0->field_44ffa == 0) && (temp_r5 >= 0x6E)) {
+        target_02005ba4(&arg0->padding_0[0xFF0] + 0x44000, 0x11D);
+        target_021e42ec(arg0, &arg0->padding_0[0xFF0] + 0x44000);
+        arg0->field_44ffa = 1;
+    }
+    if (temp_r5 < 0x15) {
+        return;
+    }
+    target_0200ea20((struct Data_func_0200ea20_arg0 *) &arg0->padding_0[0x438DC], 1);
+    target_0200a90c((struct Data_func_0200a90c_arg0 *) &arg0->padding_0[0x439A4]);
+}
+

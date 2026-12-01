@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov019	func_ov019_021e7da8	0x21e7da8	arm	368	ov019_021e7da8_usa_m2c_records_members_objects_sweep_sp2p4_args_s

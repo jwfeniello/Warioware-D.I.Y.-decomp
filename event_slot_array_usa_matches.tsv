@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov012	func_ov012_021de4e0	0x21de4e0	arm	1988	ov012_021de4e0_usa_event_array

@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0202d090	0x202d090	arm	248	main_0202d090_usa_typed_bounded_records

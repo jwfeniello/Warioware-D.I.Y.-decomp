@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02021f9c	0x2021f9c	arm	88	main_02021f9c_usa_related_entry
+usa	main	func_0201a67c	0x201a67c	arm	96	main_0201a67c_usa_related_entry

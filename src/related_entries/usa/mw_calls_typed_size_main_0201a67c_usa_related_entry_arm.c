@@ -1,0 +1,18 @@
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+u16 target_02019234(u16 value);
+
+void main_0201a67c_usa_related_entry(const u16 *source, u16 *destination, int reverseBytes) {
+    u32 result;
+
+    if (reverseBytes) {
+        *destination = *destination & ~0xf000;
+        u16 field = (u16)((u32)*source << 28 >> 24);
+        result = *destination | target_02019234(field);
+    } else {
+        *destination = *destination & ~0xf0;
+        result = *destination | ((u32)*source << 28 >> 24);
+    }
+    *destination = result;
+}

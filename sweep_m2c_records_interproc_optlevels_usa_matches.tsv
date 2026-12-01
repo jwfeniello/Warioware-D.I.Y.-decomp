@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov017	func_ov017_021ec058	0x21ec058	arm	180	ov017_021ec058_usa_m2c_records_interproc_sweep_sp2p4_natural_o2p

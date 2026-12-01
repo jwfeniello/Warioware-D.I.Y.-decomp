@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0203d4b8	0x203d4b8	arm	60	main_0203d4b8_usa_packed

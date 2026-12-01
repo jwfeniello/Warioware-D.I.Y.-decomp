@@ -1,0 +1,13 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov024	func_ov024_021ecd7c	0x21ecd7c	arm	444	ov024_021ecd7c_usa_flowtables
+usa	ov024	func_ov024_021ed8fc	0x21ed8fc	arm	372	ov024_021ed8fc_usa_flowtables
+usa	ov024	func_ov024_021ec170	0x21ec170	arm	332	ov024_021ec170_usa_flowtables
+usa	main	func_0201f498	0x201f498	arm	168	main_0201f498_usa_flowtables
+usa	main	func_0201cf74	0x201cf74	arm	84	main_0201cf74_usa_flowtables
+usa	main	func_0201cf28	0x201cf28	arm	76	main_0201cf28_usa_flowtables
+usa	main	func_020318e8	0x20318e8	arm	124	main_020318e8_usa_flowtables
+usa	ov005	func_ov005_02202ae0	0x2202ae0	arm	116	ov005_02202ae0_usa_flowtables
+usa	main	func_0203187c	0x203187c	arm	108	main_0203187c_usa_flowtables
+usa	main	func_020308d8	0x20308d8	arm	60	main_020308d8_usa_flowtables
+usa	main	func_020321e8	0x20321e8	arm	60	main_020321e8_usa_flowtables
+usa	main	func_02032054	0x2032054	arm	60	main_02032054_usa_flowtables

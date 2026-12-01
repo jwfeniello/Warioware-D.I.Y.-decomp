@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov024	func_ov024_021ed560	0x21ed560	arm	736	ov024_021ed560_usa_compiler_levels
+usa	ov002	func_ov002_021eae70	0x21eae70	arm	312	ov002_021eae70_usa_compiler_levels

@@ -1,0 +1,36 @@
+struct Event {
+    char reserved[12];
+    int position;
+};
+struct Handler {};
+typedef void (Handler::*Callback)(Event *);
+struct State {
+    char reserved_0[0x130];
+    short x, y;
+    unsigned short width, height;
+    char reserved_138[8];
+    int parameter;
+    char reserved_144[0x10];
+    Handler *receiver;
+    Callback callbacks[3];
+    char reserved_170[0x2c];
+    Event event;
+    char reserved_1ac[0x4c];
+    Callback active;
+};
+extern "C" void target_02037f5c(State *, int, int, int, int, int, const void *, int);
+extern "C" void target_0200ea20(Event *, int);
+extern "C" const char target_021a0ae4[];
+extern "C" const Callback target_020bfc00;
+extern "C" void main_020363dc_usa_member_event(State *state) {
+    int step = (state->event.position >> 12) + 1;
+    int half = (state->width >= state->height ? state->width : state->height) / 2;
+    target_02037f5c(state, half-step, state->x, state->y, state->width, state->height, target_021a0ae4, state->parameter);
+    if (step-1 == half) {
+        target_0200ea20(&state->event, 0);
+        state->active = target_020bfc00;
+        if (state->callbacks[1]) {
+            (state->receiver->*state->callbacks[1])(&state->event);
+        }
+    }
+}

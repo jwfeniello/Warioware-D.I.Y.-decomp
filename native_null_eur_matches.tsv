@@ -1,0 +1,5 @@
+region	module	symbol	address	mode	size	implementation
+eur	ov005	func_ov005_02201790	0x2201790	arm	244	ov005_02201790_eur_native_null
+eur	ov017	func_ov017_021f4660	0x21f4660	arm	180	ov017_021f4660_eur_native_null
+eur	ov017	func_ov017_021f98ac	0x21f98ac	arm	116	ov017_021f98ac_eur_native_null
+eur	ov019	func_ov019_021f0848	0x21f0848	arm	224	ov019_021f0848_eur_native_null

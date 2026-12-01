@@ -1,0 +1,9 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_020b5f14	0x20b5f14	arm	72	main_020b5f14_usa_exception_range
+usa	main	func_020b5f5c	0x20b5f5c	arm	20	main_020b5f5c_usa_exception_range
+eur	main	func_020b6b38	0x20b6b38	arm	72	main_020b6b38_eur_exception_range
+eur	main	func_020b6b80	0x20b6b80	arm	20	main_020b6b80_eur_exception_range
+usa	main	func_020b6020	0x20b6020	arm	72	main_020b6020_usa_exception_range
+usa	main	func_020b6068	0x20b6068	arm	20	main_020b6068_usa_exception_range
+eur	main	func_020b6c44	0x20b6c44	arm	72	main_020b6c44_eur_exception_range
+eur	main	func_020b6c8c	0x20b6c8c	arm	20	main_020b6c8c_eur_exception_range

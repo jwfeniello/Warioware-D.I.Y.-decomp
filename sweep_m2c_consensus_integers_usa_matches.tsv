@@ -1,0 +1,5 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0200d840	0x200d840	arm	220	main_0200d840_usa_m2c_consensus_integers_sweep_sp2p4_cast_implicit
+usa	main	func_0200f4f8	0x200f4f8	arm	40	main_0200f4f8_usa_m2c_consensus_integers_sweep_sp2p4_cast_implicit
+usa	main	func_020262cc	0x20262cc	arm	32	main_020262cc_usa_m2c_consensus_integers_sweep_sp2p4_boolean
+usa	ov019	func_ov019_021fd060	0x21fd060	arm	528	ov019_021fd060_usa_m2c_consensus_integers_sweep_sp2p4_boolean

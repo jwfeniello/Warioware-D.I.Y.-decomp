@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0203a4a8	0x203a4a8	arm	16	_ZThn56_N9IMenuBaseD0Ev
+usa	main	func_0203a4b8	0x203a4b8	arm	16	_ZThn56_N9IMenuBaseD1Ev

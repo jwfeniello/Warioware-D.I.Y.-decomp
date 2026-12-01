@@ -1,0 +1,9 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov002	func_ov002_021ec6a8	0x21ec6a8	arm	52	ov002_021ec6a8_usa_ghidra_widths
+usa	ov010	func_ov010_021e0018	0x21e0018	arm	40	ov010_021e0018_usa_ghidra_widths
+usa	ov012	func_ov012_021e9e10	0x21e9e10	arm	84	ov012_021e9e10_usa_ghidra_widths
+usa	ov012	func_ov012_021e9e64	0x21e9e64	arm	88	ov012_021e9e64_usa_ghidra_widths
+usa	ov012	func_ov012_021e9ffc	0x21e9ffc	arm	84	ov012_021e9ffc_usa_ghidra_widths
+usa	ov012	func_ov012_021e9f10	0x21e9f10	arm	84	ov012_021e9f10_usa_ghidra_widths
+usa	ov012	func_ov012_021e9f64	0x21e9f64	arm	84	ov012_021e9f64_usa_ghidra_widths
+usa	ov012	func_ov012_021e9ebc	0x21e9ebc	arm	84	ov012_021e9ebc_usa_ghidra_widths

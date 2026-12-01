@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov005	func_ov005_02201084	0x2201084	arm	72	ov005_02201084_usa_m2c_consensus_bulk_sweep_sp2p4_value_0

@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0203c72c	0x203c72c	arm	180	main_0203c72c_usa_boundedarrays

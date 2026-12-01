@@ -1,0 +1,6 @@
+region	module	symbol	address	mode	size	implementation
+eur	main	func_02021f7c	0x2021f7c	arm	76	main_02021f7c_eur_m2c_records_sweep_sp2p4_natural
+eur	main	func_02021fc8	0x2021fc8	arm	88	main_02021fc8_eur_m2c_records_sweep_sp2p4_natural
+eur	main	func_02022020	0x2022020	arm	88	main_02022020_eur_m2c_records_sweep_sp2p4_natural
+eur	main	func_020220d0	0x20220d0	arm	80	main_020220d0_eur_m2c_records_sweep_sp2p4_natural
+eur	ov005	func_ov005_021fe3d0	0x21fe3d0	arm	172	ov005_021fe3d0_eur_m2c_records_sweep_sp2p4_natural_s

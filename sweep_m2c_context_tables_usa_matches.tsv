@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02042604	0x2042604	arm	56	main_02042604_usa_m2c_context_tables_sweep_sp2p4_array0
+usa	ov018	func_ov018_021f44b0	0x21f44b0	arm	96	ov018_021f44b0_usa_m2c_context_tables_sweep_sp2p4_array0_s
+usa	ov024	func_ov024_021ef6ec	0x21ef6ec	arm	92	ov024_021ef6ec_usa_m2c_context_tables_sweep_sp2p4_array0

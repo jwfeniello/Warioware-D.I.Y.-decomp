@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_020423c8	0x20423c8	arm	44	main_020423c8_usa_coord_state
+usa	main	func_020423f4	0x20423f4	arm	44	main_020423f4_usa_coord_state
+usa	main	func_02038880	0x2038880	arm	124	main_02038880_usa_coord_state

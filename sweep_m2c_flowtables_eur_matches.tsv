@@ -1,0 +1,5 @@
+region	module	symbol	address	mode	size	implementation
+eur	main	func_020313f8	0x20313f8	arm	60	main_020313f8_eur_m2c_flowtables_sweep_sp2p4_loop0_s
+eur	main	func_020315b8	0x20315b8	arm	64	main_020315b8_eur_m2c_flowtables_sweep_sp2p4_loop0_s
+eur	main	func_02032b74	0x2032b74	arm	60	main_02032b74_eur_m2c_flowtables_sweep_sp2p4_loop0_s
+eur	main	func_02032d08	0x2032d08	arm	60	main_02032d08_eur_m2c_flowtables_sweep_sp2p4_loop0_s

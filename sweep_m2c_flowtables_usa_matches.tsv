@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02030a98	0x2030a98	arm	64	main_02030a98_usa_m2c_flowtables_sweep_sp2p4_loop0_s

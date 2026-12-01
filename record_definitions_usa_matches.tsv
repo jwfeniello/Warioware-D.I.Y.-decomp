@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov030	func_ov030_0220d9d0	0x220d9d0	arm	272	ov030_0220d9d0_usa_record_member

@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02020c24	0x2020c24	arm	84	main_02020c24_usa_typed_bounded_names
+usa	main	func_02066fe0	0x2066fe0	arm	60	main_02066fe0_usa_typed_bounded_names
+usa	ov030	func_ov030_02241f84	0x2241f84	arm	244	ov030_02241f84_usa_typed_bounded_names

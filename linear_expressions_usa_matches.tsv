@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov030	func_ov030_0220e088	0x220e088	arm	52	ov030_0220e088_usa_linear_expressions

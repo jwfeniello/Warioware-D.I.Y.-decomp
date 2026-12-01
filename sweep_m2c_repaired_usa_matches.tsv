@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02062cfc	0x2062cfc	arm	464	main_02062cfc_usa_m2c_repaired_sweep_sp2p4_byte

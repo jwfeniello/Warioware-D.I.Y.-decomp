@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov030	func_ov030_02215a34	0x2215a34	arm	252	ov030_02215a34_usa_switch_edges

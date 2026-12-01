@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov002	func_ov002_021e54e0	0x21e54e0	arm	92	ov002_021e54e0_usa_pair_copies
+usa	ov012	func_ov012_021e9324	0x21e9324	arm	356	ov012_021e9324_usa_pair_copies
+usa	ov018	func_ov018_021e919c	0x21e919c	arm	288	ov018_021e919c_usa_pair_copies

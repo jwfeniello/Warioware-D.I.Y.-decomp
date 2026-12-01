@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+eur	ov005	func_ov005_021e60dc	0x21e60dc	arm	348	ov005_021e60dc_eur_m2c_stackargs_objects_sweep_sp2p4_both_s
+eur	ov005	func_ov005_021fa75c	0x21fa75c	arm	336	ov005_021fa75c_eur_m2c_stackargs_objects_sweep_sp2p4_both_s

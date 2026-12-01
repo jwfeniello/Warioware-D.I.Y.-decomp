@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov030	func_ov030_0220d6a8	0x220d6a8	arm	236	ov030_0220d6a8_usa_stack

@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02007b0c	0x2007b0c	arm	160	main_02007b0c_usa_m2c_integers_sweep_sp2p4_args_implicit
+usa	main	func_0200f144	0x200f144	arm	76	main_0200f144_usa_m2c_integers_sweep_sp2p4_args_implicit

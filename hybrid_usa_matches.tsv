@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0200bd84	0x200bd84	arm	284	main_0200bd84_usa_hybrid
+usa	main	func_02029620	0x2029620	arm	76	main_02029620_usa_hybrid
+usa	ov004	func_ov004_021e38d4	0x21e38d4	arm	152	ov004_021e38d4_usa_hybrid

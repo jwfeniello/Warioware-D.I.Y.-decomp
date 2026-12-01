@@ -1,0 +1,8 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_020060e8	0x20060e8	arm	224	main_020060e8_usa_pointees
+usa	ov030	func_ov030_0223f1a4	0x223f1a4	arm	212	ov030_0223f1a4_usa_pointees
+usa	ov018	func_ov018_021e7768	0x21e7768	arm	84	ov018_021e7768_usa_pointees
+usa	ov019	func_ov019_021e9a38	0x21e9a38	arm	120	ov019_021e9a38_usa_pointees
+usa	main	func_02030708	0x2030708	arm	84	main_02030708_usa_pointees
+usa	ov017	func_ov017_021ea130	0x21ea130	arm	148	ov017_021ea130_usa_pointees
+usa	ov016	func_ov016_021e37c4	0x21e37c4	arm	204	ov016_021e37c4_usa_pointees

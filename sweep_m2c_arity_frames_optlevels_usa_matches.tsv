@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov017	func_ov017_021e93ec	0x21e93ec	arm	96	ov017_021e93ec_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p
+usa	ov017	func_ov017_021e944c	0x21e944c	arm	96	ov017_021e944c_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p

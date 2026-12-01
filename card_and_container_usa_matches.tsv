@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_020030c8	0x20030c8	arm	32	main_020030c8_usa_card_command
+usa	main	func_02003068	0x2003068	arm	56	main_02003068_usa_card_response
+usa	main	func_0201168c	0x201168c	arm	24	main_0201168c_usa_entry_at

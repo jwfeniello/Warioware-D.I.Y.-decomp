@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov008	func_ov008_021e2210	0x21e2210	arm	372	ov008_021e2210_usa_field_method_members

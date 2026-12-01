@@ -1,0 +1,7 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_02042c28	0x2042c28	arm	212	main_02042c28_usa_parameter_types
+usa	main	func_0200f274	0x200f274	arm	88	main_0200f274_usa_parameter_types
+usa	ov026	func_ov026_021ec6f0	0x21ec6f0	arm	144	ov026_021ec6f0_usa_parameter_types
+usa	ov030	func_ov030_0220cf60	0x220cf60	arm	200	ov030_0220cf60_usa_parameter_types
+usa	itcm	func_01ffd884	0x1ffd884	arm	112	itcm_01ffd884_usa_parameter_types
+usa	main	func_0200f190	0x200f190	arm	228	main_0200f190_usa_parameter_types

@@ -1,0 +1,4753 @@
+{
+  "main_02050330_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/darray.c",
+    "function": "ArrayGrow",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsirealloc": 33889848
+    }
+  },
+  "main_02050b10_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/hashtable.c",
+    "function": "TableMapSafe2",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayMapBackwards2": 33883872
+    }
+  },
+  "main_02051288_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsPlatformUtil.c",
+    "function": "current_time",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "OS_GetTick": 34165368,
+      "_ll_udiv": 34294564
+    }
+  },
+  "main_0205191c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsPlatformUtil.c",
+    "function": "B64Decode",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "QuartToTrip": 33888296,
+      "memset": 34248916,
+      "alternateEncoding": 34321060,
+      "urlSafeEncodeing": 34321064,
+      "defaultEncoding": 34321068
+    }
+  },
+  "main_02052714_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsCrypt.c",
+    "function": "gsiCryptRSAGeneratePad",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33886856,
+      "Util_RandSeed": 33888232,
+      "Util_RandInt": 33888260
+    }
+  },
+  "main_0205276c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsCrypt.c",
+    "function": "gsCryptRSAPKCS1EncryptBuffer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsiCryptRSAGeneratePad": 33892116,
+      "memcpy": 34248808,
+      "gsLargeIntSetFromMemoryStream": 33897828,
+      "gsLargeIntPowerMod": 33895756,
+      "gsLargeIntWriteToMemoryStream": 33897896
+    }
+  },
+  "main_020529a0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsLargeInt.c",
+    "function": "gsiLargeIntAdd",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsiLargeIntTimerEnter": 33892412,
+      "memcpy": 34248808,
+      "gsiLargeIntTimerExit": 33892492
+    }
+  },
+  "main_02052ae0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsLargeInt.c",
+    "function": "gsiLargeIntSub",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsiLargeIntTimerEnter": 33892412,
+      "gsiLargeIntTimerExit": 33892492
+    }
+  },
+  "main_02052bec_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsLargeInt.c",
+    "function": "gsiLargeIntMult",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsiLargeIntTimerEnter": 33892412,
+      "gsiLargeIntTimerExit": 33892492,
+      "memcpy": 34248808
+    }
+  },
+  "main_020539d4_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsLargeInt.c",
+    "function": "gsiLargeIntMultM",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsiLargeIntMult": 33893356,
+      "memset": 34248916,
+      "gsiLargeIntCompare": 33892576,
+      "gsiLargeIntSub": 33893088,
+      "memcpy": 34248808
+    }
+  },
+  "main_02053e04_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsRC4.c",
+    "function": "RC4Init",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "swap_byte": 33897968,
+      "_s32_div_f": 34294668
+    }
+  },
+  "main_02053e90_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsRC4.c",
+    "function": "RC4Encrypt",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "swap_byte": 33897968
+    }
+  },
+  "main_02053f98_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsSHA1.c",
+    "function": "SHA1Result",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SHA1PadMessage": 33899336
+    }
+  },
+  "main_02054030_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsSHA1.c",
+    "function": "SHA1Input",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SHA1ProcessMessageBlock": 33898740
+    }
+  },
+  "main_020540f4_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsSHA1.c",
+    "function": "SHA1ProcessMessageBlock",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "@9201": 34321072
+    }
+  },
+  "main_02054348_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsSHA1.c",
+    "function": "SHA1PadMessage",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SHA1ProcessMessageBlock": 33898740
+    }
+  },
+  "main_02054708_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsStringUtil.c",
+    "function": "_ReadUCS2CharFromUTF8String",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_02054954_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsStringUtil.c",
+    "function": "UTF8ToUCS2StringLen",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "_ReadUCS2CharFromUTF8String": 33900296
+    }
+  },
+  "main_02054ad0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpClosedRoutingCB",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "ArrayLength": 33883172,
+      "ArrayNth": 33883180,
+      "gt2GetRemoteIP": 34002376,
+      "gt2GetRemotePort": 34002384,
+      "ArraySearch": 33883628,
+      "ArrayDeleteAt": 33883552,
+      "gsUdpRemotePeerCompare2": 33901124
+    }
+  },
+  "main_02054be8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpConnectedRoutingCB",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "gt2GetRemoteIP": 34002376,
+      "gt2GetRemotePort": 34002384,
+      "ArraySearch": 33883628,
+      "ArrayDeleteAt": 33883552,
+      "ArrayLength": 33883172,
+      "ArrayNth": 33883180,
+      "gsUdpRemotePeerCompare": 33901080
+    }
+  },
+  "main_02054e00_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpPingRoutingCB",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "ArrayLength": 33883172,
+      "ArrayNth": 33883180,
+      "gt2GetRemoteIP": 34002376,
+      "gt2GetRemotePort": 34002384
+    }
+  },
+  "main_02054ec0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpReceivedRoutingCB",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "ArraySearch": 33883628,
+      "ArrayNth": 33883180,
+      "gt2GetRemoteIP": 34002376,
+      "gt2GetRemotePort": 34002384,
+      "gsUdpMsgHandlerCompare2": 33901056
+    }
+  },
+  "main_02055048_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpConnAttemptCB",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "ArrayAppend": 33883224,
+      "ArraySearch": 33883628,
+      "gt2Accept": 34001572,
+      "gt2Reject": 34001584,
+      "ArrayLength": 33883172,
+      "ArrayRemoveAt": 33883464,
+      "gsUdpMsgHandlerCompare": 33901040,
+      "gsUdpClosedRoutingCB": 33901264,
+      "gsUdpConnectedRoutingCB": 33901544,
+      "gsUdpPingRoutingCB": 33902080,
+      "gsUdpReceivedRoutingCB": 33902272
+    }
+  },
+  "main_02055198_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineInitialize",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "gt2AddressToString": 34012588,
+      "gt2CreateSocket": 34001452,
+      "ArrayNew": 33883012,
+      "gt2SetUnrecognizedMessageCallback": 34002440,
+      "gt2Listen": 34001560,
+      "gt2GetLocalIP": 34002392,
+      "gt2GetLocalPort": 34002400,
+      "gsUdpSocketError": 33901148,
+      "gsUdpMsgHandlerFree": 33901024,
+      "gsUdpUnrecognizedMsgCB": 33902568,
+      "gsUdpConnAttemptCB": 33902664
+    }
+  },
+  "main_020552f4_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineGetPeerState",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "ArraySearch": 33883628,
+      "ArrayNth": 33883180,
+      "gt2GetConnectionState": 34002336,
+      "gsUdpRemotePeerCompare": 33901080
+    }
+  },
+  "main_02055398_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineStartTalkingToPeer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "ArraySearch": 33883628,
+      "ArrayNth": 33883180,
+      "gt2GetConnectionState": 34002336,
+      "ArrayAppend": 33883224,
+      "gt2AddressToString": 34012588,
+      "gt2Connect": 34001596,
+      "ArrayLength": 33883172,
+      "gsUdpRemotePeerCompare": 33901080,
+      "gsUdpMsgHandlerCompare": 33901040,
+      "gsUdpClosedRoutingCB": 33901264,
+      "gsUdpConnectedRoutingCB": 33901544,
+      "gsUdpPingRoutingCB": 33902080,
+      "gsUdpReceivedRoutingCB": 33902272
+    }
+  },
+  "main_020555c4_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineSendMessage",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "ArraySearch": 33883628,
+      "gt2AddressToString": 34012588,
+      "ArrayNth": 33883180,
+      "gt2GetOutgoingBufferSize": 34002408,
+      "gsimalloc": 33889824,
+      "memcpy": 34248808,
+      "gt2Send": 34001976,
+      "gsifree": 33889872,
+      "gsUdpRemotePeerCompare": 33901080
+    }
+  },
+  "main_02055788_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineAddMsgHandler",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "ArrayNew": 33883012,
+      "ArrayAppend": 33883224
+    }
+  },
+  "main_02055898_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineRemoveMsgHandler",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "ArraySearch": 33883628,
+      "ArrayDeleteAt": 33883552,
+      "gsUdpMsgHandlerCompare2": 33901056
+    }
+  },
+  "main_02055970_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineNoApp",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012
+    }
+  },
+  "main_020559cc_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineGetPeerOutBufferFreeSpace",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33901012,
+      "ArraySearch": 33883628,
+      "ArrayNth": 33883180,
+      "gt2GetOutgoingBufferFreeSpace": 34002416,
+      "gsUdpRemotePeerCompare": 33901080
+    }
+  },
+  "main_02055a70_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsXmlCreateStreamWriter",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33889824,
+      "strlen": 34258992,
+      "gsiXmlUtilWriteString": 33910704,
+      "gsifree": 33889872,
+      "gsiXmlUtilWriteChar": 33910628,
+      "@10836": 34361320,
+      "GS_XML_SOAP_DEFAULT_NAMESPACES": 34361104,
+      "@10837": 34361328,
+      "@10838": 34361388
+    }
+  },
+  "main_0205669c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsiXmlUtilDecodeString",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strncmp": 34259624,
+      "strchr": 34259676,
+      "sscanf": 34239452,
+      "atoi": 34266312,
+      "memmove": 34248840,
+      "memset": 34248916,
+      "@11145": 34361452,
+      "@11146": 34361460,
+      "@11147": 34361468,
+      "@11148": 34361476,
+      "@11149": 34361484,
+      "@11150": 34361492,
+      "@11151": 34361496,
+      "@11152": 34361504
+    }
+  },
+  "main_02056b3c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsXmlWriteStringElement",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34258992,
+      "gsXmlWriteOpenTag": 33909288,
+      "gsiXmlUtilWriteXmlSafeString": 33910968,
+      "gsXmlWriteCloseTag": 33909416
+    }
+  },
+  "main_02057258_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsXmlMoveToNext",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33883172,
+      "ArrayNth": 33883180,
+      "gsiXmlUtilTagMatches": 33912936
+    }
+  },
+  "main_020572cc_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsXmlMoveToChild",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33883172,
+      "ArrayNth": 33883180,
+      "gsiXmlUtilTagMatches": 33912936
+    }
+  },
+  "main_02057868_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsiXmlUtilTagMatches",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34258992,
+      "strchr": 34259676,
+      "strncmp": 34259624
+    }
+  },
+  "main_02057b40_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpBuffer.c",
+    "function": "ghiAppendDataToBuffer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34258992,
+      "ghiResizeBuffer": 33913220,
+      "memcpy": 34248808
+    }
+  },
+  "main_02057c40_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpBuffer.c",
+    "function": "ghiEncryptDataToBuffer",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiAppendDataToBuffer": 33913664,
+      "strlen": 34258992,
+      "ghiResizeBuffer": 33913220
+    }
+  },
+  "main_02057e34_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpBuffer.c",
+    "function": "ghiAppendCharToBuffer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiResizeBuffer": 33913220
+    }
+  },
+  "main_02058190_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpCommon.c",
+    "function": "ghiDecryptReceivedData",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiResizeBuffer": 33913220,
+      "ghiResetBuffer": 33914664,
+      "memmove": 34248840
+    }
+  },
+  "main_020582d0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpCommon.c",
+    "function": "ghiDoReceive",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33886856,
+      "recv": 33885452,
+      "GOAGetLastError": 33885720,
+      ".data": 34361608
+    }
+  },
+  "main_020583d8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpCommon.c",
+    "function": "ghiDoSend",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "send": 33885520,
+      "GOAGetLastError": 33885720
+    }
+  },
+  "main_02058544_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpConnection.c",
+    "function": "ghiFindFreeSlot",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "gsirealloc": 33889848,
+      "gsimalloc": 33889824,
+      "gsifree": 33889872,
+      ".bss": 35445356
+    }
+  },
+  "main_02058630_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpConnection.c",
+    "function": "ghiNewConnection",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiLock": 33915272,
+      "ghiFindFreeSlot": 33916228,
+      "ghiUnlock": 33915276,
+      "memset": 34248916,
+      "ghiInitBuffer": 33913284,
+      "ghiFreeConnection": 33916900,
+      ".bss": 35445356
+    }
+  },
+  "main_02058c54_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorWriteNBOLength",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "memcpy": 34248808
+    }
+  },
+  "main_02058cb0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorReadNBOLength",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiReadDataFromBufferFixed": 33914940
+    }
+  },
+  "main_02058e0c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorGenerateEncryptionKeys",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SHA1Reset": 33898288,
+      "SHA1Input": 33898544,
+      "SHA1Result": 33898392,
+      "MD5Init": 34112144,
+      "MD5Update": 34112156,
+      "MD5Final": 34112168,
+      "RC4Init": 33897988,
+      "@10273": 34361640,
+      "@10274": 34361644,
+      "@10275": 34361648,
+      "@10276": 34361652
+    }
+  },
+  "main_0205958c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorSslEncryptFunc",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "memcpy": 34248808,
+      "MD5Init": 34112144,
+      "MD5Update": 34112156,
+      "MD5Final": 34112168,
+      "RC4Encrypt": 33898128,
+      "ghiEncryptorWriteNBOLength": 33918036,
+      "@10394": 34361660,
+      "@10395": 34361712,
+      "@10396": 34361716
+    }
+  },
+  "main_0205979c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorSslDecryptFunc",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "memcpy": 34248808,
+      "RC4Encrypt": 33898128,
+      "ghiInitReadOnlyBuffer": 33913520,
+      "ghiEncryptorProcessSSLHandshake": 33921488
+    }
+  },
+  "main_020599d0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorProcessSSLHandshake",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiReadDataFromBufferFixed": 33914940,
+      "ghiEncryptorReadNBOLength": 33918128,
+      "MD5Update": 34112156,
+      "SHA1Input": 33898544,
+      "ghiEncryptorParseASN1Sequence": 33918232,
+      "memcmp": 34249024,
+      "gsLargeIntSetFromMemoryStream": 33897828,
+      "ghiCertificateChainIsValid": 33921480,
+      "ghiResizeBuffer": 33913220,
+      "current_time": 33886856,
+      "Util_RandSeed": 33888232,
+      "Util_RandInt": 33888260,
+      "ghiEncryptorWriteNBOLength": 33918036,
+      "gsCryptRSAEncryptBuffer": 33892192,
+      "ghiEncryptorGenerateEncryptionKeys": 33918476,
+      "MD5Final": 34112168,
+      "SHA1Result": 33898392,
+      "MD5Init": 34112144,
+      "SHA1Reset": 33898288,
+      "RC4Encrypt": 33898128,
+      "gsSslRsaOid": 34321088,
+      "@10680": 34361768,
+      "@10335": 34361660,
+      "@10337": 34361716
+    }
+  },
+  "main_0205a9c8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpMain.c",
+    "function": "ghiHandleStatus",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_0205ac9c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpMain.c",
+    "function": "ghttpGetExA",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghttpStartup": 33926124,
+      "ghiNewConnection": 33916464,
+      "goastrdup": 33886728,
+      "ghiFreeConnection": 33916900,
+      "ghiInitFixedBuffer": 33913424,
+      "ghiInitBuffer": 33913284,
+      "ghiPostInitState": 33929348,
+      "ghiProcessConnection": 33925764,
+      "msleep": 33886944,
+      ".bss": 35445372
+    }
+  },
+  "main_0205ae9c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpMain.c",
+    "function": "ghttpPostExA",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghttpStartup": 33926124,
+      "ghiNewConnection": 33916464,
+      "goastrdup": 33886728,
+      "ghiFreeConnection": 33916900,
+      "ghiPostInitState": 33929348,
+      "ghiProcessConnection": 33925764,
+      "msleep": 33886944,
+      ".bss": 35445372
+    }
+  },
+  "main_0205b260_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostAddFileFromMemory",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "goastrdup": 33886728,
+      "gsifree": 33889872,
+      "ArrayAppend": 33883224
+    }
+  },
+  "main_0205b3d8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostGetNoFilesContentLength",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33883172,
+      "ArrayNth": 33883180,
+      "strlen": 34258992,
+      "gsXmlWriterGetDataLength": 33906212
+    }
+  },
+  "main_0205b470_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostGetHasFilesContentLength",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34258992,
+      "ArrayLength": 33883172,
+      "ArrayNth": 33883180,
+      "gsXmlWriterGetDataLength": 33906212,
+      ".bss": 35445376,
+      "@10656": 34362012,
+      "@10657": 34362052,
+      "@10658": 34362060
+    }
+  },
+  "main_0205b884_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostInitState",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33883172,
+      "ArrayNew": 33883012,
+      "ArrayNth": 33883180,
+      "ghiPostStateInit": 33929144,
+      "ghiPostStateCleanup": 33929288,
+      "ArrayFree": 33883100,
+      "ArrayAppend": 33883224,
+      "ghiPostGetContentLength": 33929096
+    }
+  },
+  "main_0205ba40_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostStringStateDoPosting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strchr": 34259676,
+      "ghiAppendCharToBuffer": 33914420,
+      "ghiAppendDataToBuffer": 33913664,
+      "ghiTrySendThenBuffer": 33916012,
+      "ghiSendBufferedData": 33914696,
+      "ghiResetBuffer": 33914664,
+      ".rodata": 34321116,
+      "@10765": 34362104,
+      "@10511": 34361804
+    }
+  },
+  "main_0205bd18_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostFileDiskStateDoPosting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "fread": 34245072,
+      "ghiTrySendThenBuffer": 33916012
+    }
+  },
+  "main_0205be6c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostFileMemoryStateDoPosting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiDoSend": 33915864,
+      "ghiTrySendThenBuffer": 33916012
+    }
+  },
+  "main_0205c048_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostStateDoPosting",
+    "version": "2.0/sp2p4+transport-retail",
+    "mode": "arm",
+    "bindings": {
+      "sprintf": 34158816,
+      "strlen": 34258992,
+      "gsXmlWriterGetDataLength": 33906212,
+      "strcpy": 34259020,
+      "ghiTrySendThenBuffer": 33916012,
+      "ghiResetBuffer": 33914664,
+      "ghiEncryptDataToBuffer": 33913920,
+      "ghiSendBufferedData": 33914696,
+      "ghiPostStringStateDoPosting": 33929792,
+      "ghiPostXmlStateDoPosting": 33930188,
+      "ghiPostFileDiskStateDoPosting": 33930520,
+      "ghiPostFileMemoryStateDoPosting": 33930860,
+      "@11008": 34362124,
+      "@11009": 34362128,
+      "@11010": 34362136,
+      "@11011": 34362176,
+      "@11012": 34362220,
+      "@10655": 34362052,
+      "@10656": 34362060,
+      "@11013": 34362268
+    }
+  },
+  "main_0205c70c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostDoPosting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33883172,
+      "ghiSendBufferedData": 33914696,
+      "ghiResetBuffer": 33914664,
+      "strlen": 34258992,
+      "ghiTrySendThenBuffer": 33916012,
+      "ArrayNth": 33883180,
+      "ghiPostStateDoPosting": 33931336,
+      "ghiEncryptDataToBuffer": 33913920,
+      "@11080": 34362352,
+      "@11082": 34362356
+    }
+  },
+  "main_0205c910_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiParseURL",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strncmp": 34259624,
+      "strcspn": 34259736,
+      "goastrdup": 33886728,
+      "atoi": 34266312,
+      "strchr": 34259676,
+      "@10438": 34362400,
+      "@10439": 34362408,
+      "@10440": 34362420,
+      "@10441": 34362424
+    }
+  },
+  "main_0205cb28_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDoHostLookup",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiCallProgressCallback": 33915104,
+      "inet_addr": 33885692,
+      "gsiStartResolvingHostname": 33886624,
+      "ghiProxyAddress": 35445352
+    }
+  },
+  "main_0205cc80_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDoConnecting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "socket": 33885220,
+      "GOAGetLastError": 33885720,
+      "SetSockBlocking": 33885984,
+      "SetReceiveBufferSize": 33886048,
+      "connect": 33885376,
+      "GSISocketSelect": 33885736,
+      "ghiCallProgressCallback": 33915104,
+      "ghiThrottleBufferSize": 34361612,
+      "ghiProxyAddress": 35445352,
+      "ghiProxyPort": 35445348
+    }
+  },
+  "main_0205d054_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDoSendingRequest",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiAppendDataToBuffer": 33913664,
+      "ghiAppendHeaderToBuffer": 33914292,
+      "ghiAppendCharToBuffer": 33914420,
+      "ghiAppendIntToBuffer": 33914608,
+      "strstr": 34259928,
+      "sprintf": 34158816,
+      "ghiPostGetContentType": 33928064,
+      "ghiEncryptDataToBuffer": 33913920,
+      "ghiResetBuffer": 33914664,
+      "ghiSendBufferedData": 33914696,
+      "ghiCallProgressCallback": 33915104,
+      "@10539": 34362428,
+      "@10540": 34362436,
+      "@10541": 34362444,
+      "ghiProxyAddress": 35445352,
+      "@10542": 34362452,
+      "@10543": 34362464,
+      "@10544": 34362472,
+      "@10545": 34362480,
+      "@10546": 34362484,
+      "@10547": 34362496,
+      "@10548": 34362512,
+      "@10549": 34362524,
+      "@10550": 34362536,
+      "@10551": 34362544,
+      "@10552": 34362548,
+      "@10553": 34362564
+    }
+  },
+  "main_0205d32c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDoPosting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiPostDoPosting": 33933068,
+      "ghiPostCleanupState": 33929672,
+      "GSISocketSelect": 33885736,
+      "ghiCallProgressCallback": 33915104,
+      "ghiCallPostCallback": 33915184
+    }
+  },
+  "main_0205d4bc_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiParseStatus",
+    "version": "2.0/sp2p4+msl",
+    "mode": "arm",
+    "bindings": {
+      "sscanf": 34239452,
+      "@10756": 34362580,
+      "__ctype_map": 34342356
+    }
+  },
+  "main_0205d5b8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDoReceivingStatus",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiDoReceive": 33915600,
+      "ghiAppendDataToBuffer": 33913664,
+      "ghiDecryptReceivedData": 33915280,
+      "strstr": 34259928,
+      "ghiParseStatus": 33936572,
+      "ghiResetBuffer": 33914664,
+      "ghiCallProgressCallback": 33915104,
+      "GOAGetLastError": 33885720,
+      "@10545": 34362480
+    }
+  },
+  "main_0205d760_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDeliverIncomingFileData",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiAppendDataToBuffer": 33913664,
+      "ghiCallProgressCallback": 33915104
+    }
+  },
+  "main_0205d89c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiProcessIncomingFileData",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strchr": 34259676,
+      "ghiAppendToChunkHeaderBuffer": 33937480,
+      "ghiParseChunkSize": 33937440,
+      "ghiDeliverIncomingFileData": 33937248
+    }
+  },
+  "main_0205e490_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gp.c",
+    "function": "gpSendBuddyRequestA",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiSetErrorString": 33992324,
+      "strzcpy": 33991400,
+      "gpiAppendStringToBuffer": 33953728,
+      "gpiAppendIntToBuffer": 33953776,
+      "@11730": 34362720,
+      "@11902": 34362768,
+      "@11903": 34362784,
+      "@11904": 34362796,
+      "@11905": 34362808,
+      "@11906": 34362824,
+      "@11907": 34362836
+    }
+  },
+  "main_0205edc8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gp.c",
+    "function": "gpGetLoginTicket",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_0205ee14_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpi.c",
+    "function": "gpiInitialize",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33889824,
+      "memset": 34248916,
+      "gpiInitProfiles": 33978780,
+      "gsifree": 33889872,
+      "gpiReset": 33943448,
+      "gpiDestroy": 33943360,
+      "SocketStartUp": 33886848,
+      "current_time": 33886856,
+      "srand": 34258540
+    }
+  },
+  "main_0205ef98_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpi.c",
+    "function": "gpiReset",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsifree": 33889872,
+      "gpiStatusInfoKeysDestroy": 33970456,
+      "gpiStatusInfoKeysInit": 33970384,
+      "gpiDestroy": 33943360,
+      "gpiRemoveOperation": 33973028,
+      "gpiProfileMap": 33980000,
+      "gpiResetProfile": 33943416
+    }
+  },
+  "main_0205f754_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuddy.c",
+    "function": "gpiProcessRecvBuddyMessage",
+    "version": "2.0/sp2p4+gp12-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "gpiValueForKey": 33991648,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "atoi": 34266312,
+      "time": 33886572,
+      "gsimalloc": 33889824,
+      "gpiSetErrorString": 33992324,
+      "strlen": 34258992,
+      "strcpy": 34259020,
+      "gpiAddCallback": 33955836,
+      "gpiProfileListAdd": 33979220,
+      "strstr": 34259928,
+      "gsifree": 33889872,
+      "goastrdup": 33886728,
+      "strzcpy": 33991400,
+      "gpiRemoveBuddyStatusInfo": 33980244,
+      "gpiSendBuddyMessage": 33950900,
+      "@10980": 34363204,
+      "@10981": 34363212,
+      "@10982": 34363260,
+      "@10983": 34363264,
+      "@10984": 34363272,
+      "@10985": 34363288,
+      "@10986": 34363296,
+      "@10989": 34363308,
+      "@10990": 34363312,
+      "@10991": 34363320,
+      "@10992": 34363328,
+      "@10993": 34363336,
+      "@10994": 34363340,
+      "@10995": 34363348,
+      "@10996": 34363352
+    }
+  },
+  "main_02060384_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuddy.c",
+    "function": "gpiProcessRecvBuddyStatusInfo",
+    "version": "2.0/sp2p4+gp12-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "time": 33886572,
+      "gpiValueForKey": 33991648,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "atoi": 34266312,
+      "gpiProfileListAdd": 33979220,
+      "gpiSetErrorString": 33992324,
+      "gsimalloc": 33889824,
+      "memset": 34248916,
+      "gpiRemoveBuddyStatus": 33980192,
+      "ArrayNew": 33883012,
+      "gsifree": 33889872,
+      "goastrdup": 33886728,
+      "gpiAddCallback": 33955836,
+      "@11077": 34363356,
+      "@10981": 34363212,
+      "@10984": 34363272,
+      "gpiStatusInfoKeyFree": 33970340,
+      "@11079": 34363368,
+      "@11080": 34363376,
+      "@11081": 34363384,
+      "@11082": 34363392,
+      "@11083": 34363404,
+      "@11084": 34363416,
+      "@11085": 34363424,
+      "@11086": 34363432,
+      "@11087": 34363444,
+      "@11088": 34363456,
+      "@11089": 34363468,
+      "@11090": 34363480,
+      "@11091": 34363492,
+      "@11092": 34363504
+    }
+  },
+  "main_02060e3c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuddy.c",
+    "function": "gpiBuddyHandleKeyRequest",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiSaveKeysToBuffer": 33970960,
+      "gpiSendBuddyMessage": 33950900,
+      "strcmp": 34259348,
+      "gsifree": 33889872,
+      "@11136": 34363524
+    }
+  },
+  "main_020616a4_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuffer.c",
+    "function": "gpiAppendCharToBuffer",
+    "version": "2.0/sp2p4+gp12-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "gsirealloc": 33889848,
+      "gpiSetErrorString": 33992324,
+      "@10557": 34363620
+    }
+  },
+  "main_0206171c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuffer.c",
+    "function": "gpiAppendStringToBufferLen",
+    "version": "2.0/sp2p4+gp12-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "gsirealloc": 33889848,
+      "gpiSetErrorString": 33992324,
+      "memcpy": 34248808,
+      "@10557": 34363620
+    }
+  },
+  "main_02061828_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuffer.c",
+    "function": "gpiSendData",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "send": 33885520,
+      "GOAGetLastError": 33885720,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "@10553": 34363640
+    }
+  },
+  "main_02061ffc_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiCallback.c",
+    "function": "gpiAddCallback",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33889824,
+      "gpiSetErrorString": 33992324,
+      "@10355": 34363744
+    }
+  },
+  "main_020620a0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiCallback.c",
+    "function": "gpiCallCallback",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsifree": 33889872,
+      "gpiDeleteBuddy": 33952824
+    }
+  },
+  "main_02062338_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiCallback.c",
+    "function": "gpiProcessCallbacks",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiCallCallback": 33956000
+    }
+  },
+  "main_02062488_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiConnect.c",
+    "function": "gpiStartConnect",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strncpy": 34259220,
+      "gsUdpEngineIsInitialized": 33902984,
+      "gsUdpEngineInitialize": 33903000,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "gsUdpEngineGetLocalPort": 33904492,
+      "gsUdpEngineAddMsgHandler": 33904520,
+      "socket": 33885220,
+      "SetSockBlocking": 33885984,
+      "inet_addr": 33885692,
+      "SOC_GetHostByName": 34059328,
+      "connect": 33885376,
+      "GOAGetLastError": 33885720,
+      "@10621": 34363888,
+      "@10622": 34363900,
+      "gpiPeerLeftCallback": 33977908,
+      "gpiPeerPingReplyCallback": 33978244,
+      "gpiPeerMessageCallback": 33977948,
+      "gpiPeerAcceptedCallback": 33978196,
+      "@10623": 34363940,
+      "@10624": 34363984,
+      "@10625": 34364024,
+      "GPConnectionManagerHostname": 34363760,
+      "@10626": 34364076,
+      "@10627": 34364128
+    }
+  },
+  "main_020629e8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiConnect.c",
+    "function": "gpiSendLogin",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "randomString": 33956896,
+      "strlen": 34258992,
+      "MD5Digest": 33885120,
+      "sprintf": 34158816,
+      "gpiFindProfileByUser": 33979896,
+      "gpiAppendStringToBuffer": 33953728,
+      "gpiAppendIntToBuffer": 33953776,
+      "@10685": 34364204,
+      "@10686": 34364208,
+      "@10687": 34364212,
+      "@10688": 34364220,
+      "@10689": 34364228,
+      "@10690": 34364244,
+      "@10691": 34364296,
+      "@10692": 34364304,
+      "@10693": 34364316,
+      "@10694": 34364328,
+      "@10695": 34364344,
+      "@10696": 34364352,
+      "@10697": 34364356,
+      "@10698": 34364368,
+      "@10699": 34364380,
+      "@10700": 34364392,
+      "@10701": 34364404,
+      "@10702": 34364416,
+      "@10703": 34364424,
+      "@10704": 34364436,
+      "__GSIACGamename": 35444728,
+      "@10705": 34364448,
+      "@10706": 34364464,
+      "@10707": 34364480,
+      "@10708": 34364488,
+      "@10709": 34364496
+    }
+  },
+  "main_02062e20_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiConnect.c",
+    "function": "gpiSendNewuser",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiEncodeString": 33992344,
+      "gpiAppendStringToBuffer": 33953728,
+      "gpiAppendIntToBuffer": 33953776,
+      "strlen": 34258992,
+      "Util_RandSeed": 33888232,
+      "Util_RandInt": 33888260,
+      "B64Encode": 33889040,
+      "@10722": 34364504,
+      "@10723": 34364516,
+      "@10724": 34364524,
+      "@10725": 34364532,
+      "@10703": 34364424,
+      "@10704": 34364436,
+      "__GSIACGamename": 35444728,
+      "@10705": 34364448,
+      "@10694": 34364328,
+      "@10726": 34364548,
+      "@10699": 34364380,
+      "@10708": 34364488,
+      "@10709": 34364496
+    }
+  },
+  "main_02063068_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiConnect.c",
+    "function": "gpiProcessConnect",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiCheckForError": 33991432,
+      "gpiRemoveProfileByID": 33979728,
+      "gpiValueForKey": 33991648,
+      "atoi": 34266312,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "strncmp": 34259624,
+      "gpiSendNewuser": 33959456,
+      "gpiSendLogin": 33958376,
+      "sprintf": 34158816,
+      "strlen": 34258992,
+      "MD5Digest": 33885120,
+      "memcmp": 34249024,
+      "gpiProfileListAdd": 33979220,
+      "gsimalloc": 33889824,
+      "gpiSetErrorString": 33992324,
+      "memset": 34248916,
+      "strzcpy": 33991400,
+      "gpiAddCallback": 33955836,
+      "gpiRemoveOperation": 33973028,
+      "@10800": 34364560,
+      "@10801": 34364568,
+      "@10802": 34364576,
+      "@10692": 34364304,
+      "@10803": 34364624,
+      "@10697": 34364356,
+      "@10804": 34364632,
+      "@10698": 34364368,
+      "@10805": 34364680,
+      "@10806": 34364688,
+      "@10694": 34364328,
+      "@10807": 34364700,
+      "@10685": 34364204,
+      "@10686": 34364208,
+      "@10687": 34364212,
+      "@10688": 34364220,
+      "@10689": 34364228,
+      "@10690": 34364244,
+      "@10808": 34364708,
+      "@10809": 34364716,
+      "@10651": 34364188
+    }
+  },
+  "main_02063eb8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiInfo.c",
+    "function": "gpiProcessGetInfo",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiCheckForError": 33991432,
+      "strncmp": 34259624,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "gpiValueForKey": 33991648,
+      "atoi": 34266312,
+      "gpiGetProfile": 33979396,
+      "atof": 34264944,
+      "_fflt": 34287376,
+      "gpiIntToDate": 33963088,
+      "gpiProfileListAdd": 33979220,
+      "gsifree": 33889872,
+      "goastrdup": 33886728,
+      "gpiSetInfoCache": 33969920,
+      "gsimalloc": 33889824,
+      "gpiSetErrorString": 33992324,
+      "gpiInfoCacheToArg": 33963200,
+      "gpiAddCallback": 33955836,
+      "gpiRemoveOperation": 33973028,
+      "@11175": 34364828,
+      "@11176": 34364836,
+      "@11177": 34364884,
+      "@11178": 34364896,
+      "@11179": 34364904,
+      "@11180": 34364920,
+      "@11181": 34364928,
+      "@11182": 34364940,
+      "@11183": 34364952,
+      "@11184": 34364964,
+      "@11185": 34364976,
+      "@11186": 34364988,
+      "@11187": 34365004,
+      "@11189": 34365012,
+      "@11191": 34365020,
+      "@11192": 34365028,
+      "@11193": 34365040,
+      "@11194": 34365048,
+      "@11195": 34365056,
+      "@11196": 34365064,
+      "@11197": 34365072,
+      "@11198": 34365080,
+      "@11199": 34365088,
+      "@11200": 34365096,
+      "@11201": 34365104,
+      "@11202": 34365112,
+      "@11203": 34365120,
+      "@11204": 34365128,
+      "@11205": 34365136,
+      "@11206": 34365144
+    }
+  },
+  "main_02064cdc_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiInfo.c",
+    "function": "gpiSetInfos",
+    "version": "2.0/sp2p4+gp12-msl",
+    "mode": "arm",
+    "bindings": {
+      "gpiSetErrorString": 33992324,
+      "strzcpy": 33991400,
+      "gpiSendLocalInfo": 33965964,
+      "_strlwr": 33886780,
+      "gpiSendUserInfo": 33966028,
+      "gpiEncodeString": 33992344,
+      "strlen": 34258992,
+      "atoi": 34266312,
+      "gpiSetInfoi": 33966092,
+      "@11568": 34365416,
+      "@11303": 34364896,
+      "@11304": 34364904,
+      "@11305": 34364920,
+      "@11569": 34365432,
+      "@11306": 34364928,
+      "@11307": 34364940,
+      "@11309": 34364964,
+      "@11310": 34364976,
+      "@11570": 34365448,
+      "@11311": 34364988,
+      "__upper_map": 34342228,
+      "@11435": 34365248,
+      "@11436": 34365252,
+      "@11437": 34365256,
+      "@11318": 34365040,
+      "@11308": 34364952,
+      "@11571": 34365472,
+      "@11572": 34365492,
+      "@11573": 34365512,
+      "@11320": 34365056,
+      "@11321": 34365064,
+      "@11322": 34365072,
+      "@11323": 34365080,
+      "@11324": 34365088,
+      "@11325": 34365096,
+      "@11326": 34365104,
+      "@11327": 34365112,
+      "@11447": 34365400
+    }
+  },
+  "main_02065b10_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiKeys.c",
+    "function": "gpiSaveKeysToBuffer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33883172,
+      "sprintf": 34158816,
+      "ArrayNth": 33883180,
+      "strlen": 34258992,
+      "gsimalloc": 33889824,
+      "gpiSetErrorString": 33992324,
+      "strcat": 34259300,
+      "B64Encode": 33889040,
+      "@10451": 34365612,
+      "@10309": 34365556,
+      "@10452": 34365624
+    }
+  },
+  "main_020663fc_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiOperation.c",
+    "function": "gpiProcessOperation",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiProcessConnect": 33960040,
+      "gpiProcessNewProfile": 33978868,
+      "gpiProcessDeleteProfle": 33979456,
+      "gpiProcessGetInfo": 33963704,
+      "gpiProcessRegisterUniqueNick": 33990880,
+      "gpiProcessRegisterCdKey": 33991140
+    }
+  },
+  "main_02066488_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiProcessPeerInitiatingConnection",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiPeerStartConnect": 33976988,
+      "gsUdpEngineGetPeerState": 33903348,
+      "gpiGetProfile": 33979396,
+      "gpiSetErrorString": 33992324,
+      "gpiAppendStringToBuffer": 33953728,
+      "gpiAppendIntToBuffer": 33953776,
+      "gsifree": 33889872,
+      "gpiCanFreeProfile": 33980344,
+      "gpiRemoveProfile": 33979780,
+      "strstr": 34259928,
+      "strncmp": 34259624,
+      "gpiPeerGetSig": 33976888,
+      "gpiSendBufferToPeer": 33954936,
+      "@10885": 34365644,
+      "@10886": 34365672,
+      "@10887": 34365680,
+      "@10888": 34365688,
+      "@10889": 34365696,
+      "@10890": 34365704,
+      "@10891": 34365712,
+      "@10893": 34365720,
+      "@10894": 34365756,
+      "@10895": 34365764
+    }
+  },
+  "main_02066e30_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiCheckTimedOutPeerOperations",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33886856,
+      "gsimalloc": 33889824,
+      "gpiAddCallback": 33955836,
+      "gpiPeerRemoveOp": 33978320
+    }
+  },
+  "main_0206708c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiProcessPeers",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineThink": 33904388,
+      "gpiRemovePeer": 33976256,
+      "gpiProcessPeer": 33976056,
+      "time": 33886572
+    }
+  },
+  "main_02067118_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiGetPeerByProfile",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_02067148_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiGetPeerByAddr",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_02067634_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiPeerLeftCallback",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiGetPeerByAddr": 33976648
+    }
+  },
+  "main_0206765c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiPeerMessageCallback",
+    "version": "2.0/sp2p4+gp12-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "gpiGetPeerByAddr": 33976648,
+      "gpiAddPeer": 33976748,
+      "gsirealloc": 33889848,
+      "gsifree": 33889872,
+      "gpiSetErrorString": 33992324,
+      "gpiCallErrorCallback": 33955700,
+      "memcpy": 34248808,
+      "@11052": 34365804
+    }
+  },
+  "main_020677d0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiPeerRemoveOp",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsifree": 33889872
+    }
+  },
+  "main_02067ff8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiSearch.c",
+    "function": "gpiStartProfileSearch",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33889824,
+      "gpiSetErrorString": 33992324,
+      "socket": 33885220,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "SetSockBlocking": 33885984,
+      "SOC_GetHostByName": 34059328,
+      "connect": 33885376,
+      "GOAGetLastError": 33885720,
+      "current_time": 33886856,
+      "@11186": 34366096,
+      "@11187": 34366112,
+      "@11188": 34366152,
+      "GPSearchManagerHostname": 34366032,
+      "@11189": 34366204,
+      "@11190": 34366252
+    }
+  },
+  "main_020681d4_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiSearch.c",
+    "function": "gpiInitSearchData",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33889824,
+      "gpiSetErrorString": 33992324,
+      "memset": 34248916,
+      "@11186": 34366096
+    }
+  },
+  "main_02068314_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiSearch.c",
+    "function": "gpiProfileSearch",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiSetErrorString": 33992324,
+      "gpiInitSearchData": 33980884,
+      "strzcpy": 33991400,
+      "_strlwr": 33886780,
+      "gpiStartSearch": 33981060,
+      "@11243": 34366292
+    }
+  },
+  "main_0206856c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiSearch.c",
+    "function": "gpiProcessSearch",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33886856,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "gpiSendFromBuffer": 33954700,
+      "gpiCheckSocketConnect": 33991756,
+      "gpiAppendStringToBuffer": 33953728,
+      "gpiAppendIntToBuffer": 33953776,
+      "gpiEncodeString": 33992344,
+      "gpiRecvToBuffer": 33954364,
+      "strstr": 34259928,
+      "gpiCheckForError": 33991432,
+      "gpiReadKeyAndValue": 33991952,
+      "strcmp": 34259348,
+      "gsirealloc": 33889848,
+      "gpiSetErrorString": 33992324,
+      "memset": 34248916,
+      "atoi": 34266312,
+      "strzcpy": 33991400,
+      "gpiProfileSearch": 33981204,
+      "gsifree": 33889872,
+      "@11745": 34366312,
+      "@11746": 34366336,
+      "@11747": 34366340,
+      "@11748": 34366384,
+      "@11749": 34366396,
+      "@11750": 34366408,
+      "@11751": 34366420,
+      "@11752": 34366436,
+      "@11753": 34366448,
+      "@11754": 34366456,
+      "@11755": 34366472,
+      "@11756": 34366480,
+      "@11757": 34366492,
+      "@11758": 34366504,
+      "@11759": 34366516,
+      "@11760": 34366524,
+      "@11761": 34366532,
+      "@11762": 34366540,
+      "@11763": 34366552,
+      "@11764": 34366564,
+      "@11765": 34366576,
+      "@11766": 34366584,
+      "@11767": 34366596,
+      "@11768": 34366608,
+      "@11769": 34366616,
+      "@11770": 34366628,
+      "@11771": 34366644,
+      "@11772": 34366656,
+      "@11773": 34366664,
+      "@11774": 34366668,
+      "@11775": 34366684,
+      "@11776": 34366700,
+      "__GSIACGamename": 35444728,
+      "@11777": 34366712,
+      "@11778": 34366720,
+      "@11779": 34366764,
+      "@11780": 34366772,
+      "@11781": 34366780,
+      "@11782": 34366784,
+      "@11186": 34366096,
+      "@11783": 34366788,
+      "@11784": 34366796,
+      "@11785": 34366808,
+      "@11786": 34366820,
+      "@11787": 34366832,
+      "@11788": 34366840,
+      "@11789": 34366880,
+      "@11790": 34366884,
+      "gsimalloc": 33889824,
+      "gpiAddCallback": 33955836,
+      "strcpy": 34259020,
+      "gpiValueForKey": 33991648,
+      "msleep": 33886944,
+      "@11792": 34366888,
+      "@11793": 34366896,
+      "@11794": 34366904,
+      "@11796": 34366908,
+      "@11797": 34366916,
+      "@11798": 34366928,
+      "@11799": 34366932,
+      "@11800": 34366940,
+      "@11801": 34366944,
+      "@11802": 34366952,
+      "@11803": 34366960,
+      "@11805": 34366964,
+      "@11806": 34366972,
+      "@11807": 34366980,
+      "@11808": 34366992,
+      "@11810": 34367000,
+      "@11811": 34367004
+    }
+  },
+  "main_0206a6a0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiSearch.c",
+    "function": "gpiProcessSearches",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33889824,
+      "gpiSetErrorString": 33992324,
+      "gpiProcessSearch": 33981804,
+      "gpiRemoveOperation": 33973028,
+      "gsifree": 33889872,
+      "@11186": 34366096
+    }
+  },
+  "main_0206a8e0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiUnique.c",
+    "function": "gpiProcessRegisterUniqueNick",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiCheckForError": 33991432,
+      "strncmp": 34259624,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "gsimalloc": 33889824,
+      "gpiSetErrorString": 33992324,
+      "gpiAddCallback": 33955836,
+      "gpiRemoveOperation": 33973028,
+      "@10312": 34367060,
+      "@10313": 34367068,
+      "@10314": 34367116
+    }
+  },
+  "main_0206a9e4_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiUnique.c",
+    "function": "gpiProcessRegisterCdKey",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiCheckForError": 33991432,
+      "strncmp": 34259624,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "gsimalloc": 33889824,
+      "gpiSetErrorString": 33992324,
+      "gpiAddCallback": 33955836,
+      "gpiRemoveOperation": 33973028,
+      "@10354": 34367132,
+      "@10313": 34367068,
+      "@10314": 34367116
+    }
+  },
+  "main_0206abe0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiUtility.c",
+    "function": "gpiValueForKey",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strstr": 34259928,
+      "strlen": 34258992
+    }
+  },
+  "main_0206ac4c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiUtility.c",
+    "function": "gpiCheckSocketConnect",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "GSISocketSelect": 33885736,
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "@10414": 34367176
+    }
+  },
+  "main_0206ad10_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiUtility.c",
+    "function": "gpiReadKeyAndValue",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiSetError": 33992288,
+      "gpiCallErrorCallback": 33955700,
+      "@10445": 34367232
+    }
+  },
+  "main_0206c070_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/gstats/gstats.c",
+    "function": "TeamOpFloat",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "GetTeamIndex": 33996416,
+      "sprintf": 34158816,
+      "ServerOpFloat": 33996616,
+      "@11191": 34367480
+    }
+  },
+  "main_0206c188_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/gstats/gstats.c",
+    "function": "PlayerOpFloat",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "GetPlayerIndex": 33996464,
+      "sprintf": 34158816,
+      "ServerOpFloat": 33996616,
+      "@11212": 34367488
+    }
+  },
+  "main_0206d438_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/gt2/gt2Main.c",
+    "function": "gt2Send",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gti2MessageCheck": 34013112,
+      "ArrayLength": 33883172,
+      "gti2SendFilterCallback": 33999348,
+      "gti2Send": 34010212
+    }
+  },
+  "main_0206fa90_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/gt2/gt2Socket.c",
+    "function": "gti2SocketSend",
+    "version": "2.0/sp2p4+transport-retail",
+    "mode": "arm",
+    "bindings": {
+      "gti2MessageCheck": 34013112,
+      "CanSendOnSocket": 33886156,
+      "sendto": 33885540,
+      "GOAGetLastError": 33885720,
+      "gti2HandleConnectionReset": 34007124,
+      "gti2HandleHostUnreachable": 34007380,
+      "gti2SocketError": 34012528,
+      "gti2SocketFindConnection": 34010340,
+      "gti2DumpCallback": 33999748
+    }
+  },
+  "main_0207083c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/NATify.c",
+    "function": "GetLocalIP",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "getlocalhost": 33886196,
+      "IsPrivateIP": 33886336
+    }
+  },
+  "main_020708a0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/NATify.c",
+    "function": "GetLocalPort",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "getsockname": 33885648
+    }
+  },
+  "main_02070ad0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "SendInitPackets",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "GetLocalIP": 34015292,
+      "strcpy": 34259020,
+      "strlen": 34258992,
+      "SendPacket": 34015208,
+      "GetLocalPort": 34015392,
+      "current_time": 33886856,
+      "NNMagicData": 34367576,
+      "__GSIACGamename": 35444728,
+      ".bss": 35447124
+    }
+  },
+  "main_02070d48_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "SendPingPacket",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "SendPacket": 34015208,
+      "current_time": 33886856,
+      "NNMagicData": 34367576
+    }
+  },
+  "main_02070e68_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "CheckNatifyStatus",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33886856,
+      "NatifyThink": 34014180,
+      "DetermineNatType": 34014192,
+      "closesocket": 33885240,
+      ".bss": 35447124,
+      "nat": 35447168,
+      ".data": 34367564
+    }
+  },
+  "main_02070ff0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "ResolveServers",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ResolveServer": 34017200,
+      ".bss": 35447124,
+      "@9924": 34367592,
+      "@9925": 34367620,
+      "@9926": 34367648
+    }
+  },
+  "main_02071098_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "NNBeginNegotiationWithSocket",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ResolveServers": 34017264,
+      "AddNegotiator": 34014880,
+      "socket": 33885220,
+      "RemoveNegotiator": 34015024,
+      "SendInitPackets": 34015952,
+      "__GSIACResult": 35444724
+    }
+  },
+  "main_020711a0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "NegotiateThink",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "CheckNatifyStatus": 34016872,
+      "RemoveNegotiator": 34015024,
+      "CanReceiveOnSocket": 33886116,
+      "recvfrom": 33885472,
+      "NNProcessData": 34019396,
+      "current_time": 33886856,
+      "StartReport": 34015784,
+      "SendInitPackets": 34015952,
+      "SendPingPacket": 34016584,
+      "NNCancel": 34017640,
+      "SendReportPacket": 34015444,
+      ".bss": 35447124,
+      ".data": 34367564,
+      "indata$9458": 35447384
+    }
+  },
+  "main_020714d4_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "SendConnectAck",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SendPacket": 34015208,
+      "NNMagicData": 34367576
+    }
+  },
+  "main_020715a0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "ProcessConnectPacket",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SendConnectAck": 34018516,
+      "StartReport": 34015784,
+      "SendPingPacket": 34016584
+    }
+  },
+  "main_02071650_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "ProcessPingPacket",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SendPingPacket": 34016584,
+      "current_time": 33886856
+    }
+  },
+  "main_020716f0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "ProcessInitPacket",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33886856,
+      "SendPacket": 34015208,
+      "NNCancel": 34017640
+    }
+  },
+  "main_02071844_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "NNProcessData",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "CheckMagic": 34015172,
+      "FindNegotiatorForCookie": 34014776,
+      "ProcessConnectPacket": 34018720,
+      "ProcessPingPacket": 34018896,
+      "ProcessInitPacket": 34019056
+    }
+  },
+  "main_020719a4_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr2_init_socketA",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33889824,
+      "current_time": 33886856,
+      "srand": 34258540,
+      "strcpy": 34259020,
+      "rand": 34258488,
+      "memset": 34248916,
+      "enum_local_ips": 34021224,
+      "sprintf": 34158816,
+      "get_sockaddrin": 34021340,
+      "static_qr2_rec": 34367680,
+      "qr2_hostname": 35447920,
+      "@10454": 34371156
+    }
+  },
+  "main_02072468_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr_build_partial_query_reply",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "qr2_buffer_addA": 34021116,
+      "@10801": 34371276,
+      "qr2_registered_key_list": 34371740,
+      "@10802": 34371284
+    }
+  },
+  "main_02072724_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr_build_split_query_reply",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "qr2_buffer_addA": 34021116,
+      "@10866": 34371288,
+      "qr2_registered_key_list": 34371740
+    }
+  },
+  "main_020729d8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr_process_query",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "qr_build_split_query_reply": 34023204,
+      "sendto": 33885540,
+      "qr_build_query_reply": 34023116
+    }
+  },
+  "main_02072cf8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr2_process_ip_verify",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33886856,
+      "qr2_buffer_add_int": 34021064,
+      "rand": 34258488
+    }
+  },
+  "main_02072e6c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr2_check_ip_verify",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_02073370_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "send_heartbeat",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "qr_add_packet_header": 34022120,
+      "sprintf": 34158816,
+      "qr2_buffer_addA": 34021116,
+      "SOC_InetNtoA": 34060384,
+      "qr2_buffer_add_int": 34021064,
+      "memcpy": 34248808,
+      "qr_build_query_reply": 34023116,
+      "sendto": 33885540,
+      "current_time": 33886856,
+      ".bss": 35447896,
+      "@11094": 34371308,
+      "local_ip_list": 35447900,
+      "@11095": 34371320,
+      "@11096": 34371332,
+      "@11097": 34371340,
+      "@11098": 34371344,
+      "@11099": 34371348,
+      "@11100": 34371364,
+      "@11101": 34371376,
+      "@11102": 34371388
+    }
+  },
+  "main_020739f0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_queryengine.c",
+    "function": "QEStartQuery",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33886856,
+      "sendto": 33885540,
+      "FIFOAddRear": 34027784,
+      "@10041": 34372756,
+      "@10042": 34372772
+    }
+  },
+  "main_02073d00_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_queryengine.c",
+    "function": "ParseSingleQR2Reply",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "atoi": 34266312,
+      "FIFORemove": 34027888,
+      "QEStartQuery": 34028016,
+      "NTSLengthSB": 34034180,
+      "qr2_internal_is_master_only_key": 34026996,
+      "SBServerAddKeyValue": 34030404,
+      "strncmp": 34259624,
+      "SBServerParseQR2FullKeysSplit": 34031756,
+      "SBServerParseQR2FullKeysSingle": 34031264,
+      "current_time": 33886856,
+      "qr2_registered_key_list": 34371740,
+      "@10115": 34372784
+    }
+  },
+  "main_0207488c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_server.c",
+    "function": "SBServerParseQR2FullKeysSplit",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "NTSLengthSB": 34034180,
+      "strlen": 34258992,
+      "strncasecmp": 34284396,
+      "qr2_internal_is_master_only_key": 34026996,
+      "SBServerAddKeyValue": 34030404,
+      "sprintf": 34158816,
+      "@10548": 34372844,
+      "@10493": 34372836
+    }
+  },
+  "main_02074cb4_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverbrowsing.c",
+    "function": "ServerBrowserBeginUpdate2",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34258992,
+      "sprintf": 34158816,
+      "SBQueryEngineAddQueryKey": 34030120,
+      "SBServerListConnectAndQuery": 34035544,
+      "msleep": 33886944,
+      "ServerBrowserThink": 34033336,
+      "qr2_registered_key_list": 34371740,
+      "@10247": 34372856
+    }
+  },
+  "main_020752f0_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_server.c",
+    "function": "StringHash",
+    "version": "2.0/sp2p4+msl",
+    "mode": "arm",
+    "bindings": {
+      "_u32_div_f": 34295192,
+      "__lower_map": 34342100
+    }
+  },
+  "main_02075348_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverlist.c",
+    "function": "ServerListConnect",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "StringHash": 34034416,
+      "strcpy": 34259020,
+      "sprintf": 34158816,
+      "inet_addr": 33885692,
+      "SOC_GetHostByName": 34059328,
+      "socket": 33885220,
+      "connect": 33885376,
+      "closesocket": 33885240,
+      ".bss": 35448252,
+      "@11143": 34372884
+    }
+  },
+  "main_02075758_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverlist.c",
+    "function": "SBServerListConnectAndQuery",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34258992,
+      "ServerListConnect": 34034504,
+      "SetupListChallenge": 34035144,
+      "BufferAddByte": 34034884,
+      "BufferAddIntLE": 34035004,
+      "BufferAddNTS": 34034804,
+      "BufferAddData": 34035092,
+      "BufferAddInt": 34034920,
+      "send": 33885520,
+      "SBServerListDisconnect": 34036284,
+      "gsimalloc": 33889824,
+      "@10935": 34372880
+    }
+  },
+  "main_02075d6c_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverlist.c",
+    "function": "ParseServer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SBServerSetFlags": 34032712,
+      "SBServerSetPrivateAddr": 34032720,
+      "SBServerSetICMPIP": 34032732,
+      "ArrayLength": 33883172,
+      "ArrayNth": 33883180,
+      "SBServerAddIntKeyValue": 34030468,
+      "SBServerAddKeyValue": 34030404,
+      "strlen": 34258992,
+      "SBServerGetState": 34032748,
+      "SBServerSetState": 34032740
+    }
+  },
+  "main_02077408_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/sake/sakeMain.c",
+    "function": "sakeiGetHeaderValueInt",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strstr": 34259928,
+      "strlen": 34258992,
+      "sscanf": 34239452,
+      "@9988": 34373092
+    }
+  },
+  "main_02077a44_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/sake/sakeRequestModify.c",
+    "function": "sakeiValidateRequestFields",
+    "version": "2.0/sp2p4+sake9",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_02077afc_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/sake/sakeRequestModify.c",
+    "function": "sakeiFillSoapRequestFieldValues",
+    "version": "2.0/sp2p4+transport-retail",
+    "mode": "arm",
+    "bindings": {
+      "gsXmlWriteOpenTag": 33909288,
+      "gsXmlWriteStringElement": 33909564,
+      "gsXmlWriteIntElement": 33909956,
+      "gsXmlWriteCloseTag": 33909416,
+      "gsXmlWriteFloatElement": 33910088,
+      "gsXmlWriteUnicodeStringElement": 33909732,
+      "gsXmlWriteDateTimeElement": 33910416,
+      "gsXmlWriteBase64BinaryElement": 33910232,
+      "@9830": 34374016,
+      "@9831": 34374020,
+      "@9834": 34374048,
+      "@9835": 34374056,
+      "@9832": 34374028,
+      "@9833": 34374040,
+      "@9836": 34374068,
+      "@9837": 34374080,
+      "@9838": 34374092,
+      "@9839": 34374104,
+      "@9840": 34374124,
+      "@9841": 34374144,
+      "@9842": 34374160,
+      "@9843": 34374180
+    }
+  },
+  "main_020781d8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/sake/sakeRequestRead.c",
+    "function": "sakeiReadOutputRecords",
+    "version": "2.0/sp2p4+sake9",
+    "mode": "arm",
+    "bindings": {
+      "gsXmlMoveToChild": 33911500,
+      "gsXmlCountChildren": 33913084,
+      "gsimalloc": 33889824,
+      "memset": 34248916,
+      "gsXmlMoveToNext": 33911384,
+      "gsXmlReadChildAsInt": 33912232,
+      "gsXmlReadChildAsFloat": 33912736,
+      "gsXmlReadChildAsString": 33911656,
+      "UTF8ToUCS2StringAlloc": 33900828,
+      "strcmp": 34259348,
+      "gsXmlReadChildAsDateTimeElement": 33912428,
+      "gsXmlReadChildAsBase64Binary": 33911968,
+      "gsifree": 33889872,
+      "@10219": 34374912,
+      "@10220": 34374920,
+      "@10221": 34374940,
+      "@10223": 34374964,
+      "@10228": 34375028,
+      "@10222": 34374952,
+      "@10224": 34374972,
+      "@10225": 34374984,
+      "@10226": 34374996,
+      "@10227": 34375008,
+      "@10229": 34375032,
+      "@10230": 34375052,
+      "@10231": 34375068,
+      "@10232": 34375076,
+      "@10233": 34375096
+    }
+  },
+  "ov054_02229ef8_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsPlatformUtil.c",
+    "function": "current_time",
+    "version": "2.0/sp2p4",
+    "mode": "thumb",
+    "bindings": {
+      "OS_GetTick": 34165368,
+      "_ll_udiv": 34294564
+    }
+  },
+  "main_0204f70c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/darray.c",
+    "function": "ArrayGrow",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsirealloc": 33886740
+    }
+  },
+  "main_02050664_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsPlatformUtil.c",
+    "function": "current_time",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "OS_GetTick": 34162260,
+      "_ll_udiv": 34291456
+    }
+  },
+  "main_02050cf8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsPlatformUtil.c",
+    "function": "B64Decode",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "QuartToTrip": 33885188,
+      "memset": 34245808,
+      "alternateEncoding": 34317752,
+      "urlSafeEncodeing": 34317756,
+      "defaultEncoding": 34317760
+    }
+  },
+  "main_02051af0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsCrypt.c",
+    "function": "gsiCryptRSAGeneratePad",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33883748,
+      "Util_RandSeed": 33885124,
+      "Util_RandInt": 33885152
+    }
+  },
+  "main_02051b48_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsCrypt.c",
+    "function": "gsCryptRSAPKCS1EncryptBuffer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsiCryptRSAGeneratePad": 33889008,
+      "memcpy": 34245700,
+      "gsLargeIntSetFromMemoryStream": 33894720,
+      "gsLargeIntPowerMod": 33892648,
+      "gsLargeIntWriteToMemoryStream": 33894788
+    }
+  },
+  "main_02051d7c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsLargeInt.c",
+    "function": "gsiLargeIntAdd",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsiLargeIntTimerEnter": 33889304,
+      "memcpy": 34245700,
+      "gsiLargeIntTimerExit": 33889384
+    }
+  },
+  "main_02051ebc_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsLargeInt.c",
+    "function": "gsiLargeIntSub",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsiLargeIntTimerEnter": 33889304,
+      "gsiLargeIntTimerExit": 33889384
+    }
+  },
+  "main_02051fc8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsLargeInt.c",
+    "function": "gsiLargeIntMult",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsiLargeIntTimerEnter": 33889304,
+      "gsiLargeIntTimerExit": 33889384,
+      "memcpy": 34245700
+    }
+  },
+  "main_02052db0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsLargeInt.c",
+    "function": "gsiLargeIntMultM",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsiLargeIntMult": 33890248,
+      "memset": 34245808,
+      "gsiLargeIntCompare": 33889468,
+      "gsiLargeIntSub": 33889980,
+      "memcpy": 34245700
+    }
+  },
+  "main_020531e0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsRC4.c",
+    "function": "RC4Init",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "swap_byte": 33894860,
+      "_s32_div_f": 34291560
+    }
+  },
+  "main_0205326c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsRC4.c",
+    "function": "RC4Encrypt",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "swap_byte": 33894860
+    }
+  },
+  "main_02053374_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsSHA1.c",
+    "function": "SHA1Result",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SHA1PadMessage": 33896228
+    }
+  },
+  "main_0205340c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsSHA1.c",
+    "function": "SHA1Input",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SHA1ProcessMessageBlock": 33895632
+    }
+  },
+  "main_020534d0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsSHA1.c",
+    "function": "SHA1ProcessMessageBlock",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "@9201": 34317764
+    }
+  },
+  "main_02053724_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsSHA1.c",
+    "function": "SHA1PadMessage",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SHA1ProcessMessageBlock": 33895632
+    }
+  },
+  "main_02053ae4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsStringUtil.c",
+    "function": "_ReadUCS2CharFromUTF8String",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_02053d30_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsStringUtil.c",
+    "function": "UTF8ToUCS2StringLen",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "_ReadUCS2CharFromUTF8String": 33897188
+    }
+  },
+  "main_02053eac_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpClosedRoutingCB",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "ArrayLength": 33880064,
+      "ArrayNth": 33880072,
+      "gt2GetRemoteIP": 33999268,
+      "gt2GetRemotePort": 33999276,
+      "ArraySearch": 33880520,
+      "ArrayDeleteAt": 33880444,
+      "gsUdpRemotePeerCompare2": 33898016
+    }
+  },
+  "main_02053fc4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpConnectedRoutingCB",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "gt2GetRemoteIP": 33999268,
+      "gt2GetRemotePort": 33999276,
+      "ArraySearch": 33880520,
+      "ArrayDeleteAt": 33880444,
+      "ArrayLength": 33880064,
+      "ArrayNth": 33880072,
+      "gsUdpRemotePeerCompare": 33897972
+    }
+  },
+  "main_020541dc_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpPingRoutingCB",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "ArrayLength": 33880064,
+      "ArrayNth": 33880072,
+      "gt2GetRemoteIP": 33999268,
+      "gt2GetRemotePort": 33999276
+    }
+  },
+  "main_0205429c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpReceivedRoutingCB",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "ArraySearch": 33880520,
+      "ArrayNth": 33880072,
+      "gt2GetRemoteIP": 33999268,
+      "gt2GetRemotePort": 33999276,
+      "gsUdpMsgHandlerCompare2": 33897948
+    }
+  },
+  "main_02054424_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpConnAttemptCB",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "ArrayAppend": 33880116,
+      "ArraySearch": 33880520,
+      "gt2Accept": 33998464,
+      "gt2Reject": 33998476,
+      "ArrayLength": 33880064,
+      "ArrayRemoveAt": 33880356,
+      "gsUdpMsgHandlerCompare": 33897932,
+      "gsUdpClosedRoutingCB": 33898156,
+      "gsUdpConnectedRoutingCB": 33898436,
+      "gsUdpPingRoutingCB": 33898972,
+      "gsUdpReceivedRoutingCB": 33899164
+    }
+  },
+  "main_02054574_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineInitialize",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "gt2AddressToString": 34009480,
+      "gt2CreateSocket": 33998344,
+      "ArrayNew": 33879904,
+      "gt2SetUnrecognizedMessageCallback": 33999332,
+      "gt2Listen": 33998452,
+      "gt2GetLocalIP": 33999284,
+      "gt2GetLocalPort": 33999292,
+      "gsUdpSocketError": 33898040,
+      "gsUdpMsgHandlerFree": 33897916,
+      "gsUdpUnrecognizedMsgCB": 33899460,
+      "gsUdpConnAttemptCB": 33899556
+    }
+  },
+  "main_020546d0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineGetPeerState",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "ArraySearch": 33880520,
+      "ArrayNth": 33880072,
+      "gt2GetConnectionState": 33999228,
+      "gsUdpRemotePeerCompare": 33897972
+    }
+  },
+  "main_02054774_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineStartTalkingToPeer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "ArraySearch": 33880520,
+      "ArrayNth": 33880072,
+      "gt2GetConnectionState": 33999228,
+      "ArrayAppend": 33880116,
+      "gt2AddressToString": 34009480,
+      "gt2Connect": 33998488,
+      "ArrayLength": 33880064,
+      "gsUdpRemotePeerCompare": 33897972,
+      "gsUdpMsgHandlerCompare": 33897932,
+      "gsUdpClosedRoutingCB": 33898156,
+      "gsUdpConnectedRoutingCB": 33898436,
+      "gsUdpPingRoutingCB": 33898972,
+      "gsUdpReceivedRoutingCB": 33899164
+    }
+  },
+  "main_020549a0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineSendMessage",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "ArraySearch": 33880520,
+      "gt2AddressToString": 34009480,
+      "ArrayNth": 33880072,
+      "gt2GetOutgoingBufferSize": 33999300,
+      "gsimalloc": 33886716,
+      "memcpy": 34245700,
+      "gt2Send": 33998868,
+      "gsifree": 33886764,
+      "gsUdpRemotePeerCompare": 33897972
+    }
+  },
+  "main_02054b64_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineAddMsgHandler",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "ArrayNew": 33879904,
+      "ArrayAppend": 33880116
+    }
+  },
+  "main_02054c74_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineRemoveMsgHandler",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "ArraySearch": 33880520,
+      "ArrayDeleteAt": 33880444,
+      "gsUdpMsgHandlerCompare2": 33897948
+    }
+  },
+  "main_02054d4c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineNoApp",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904
+    }
+  },
+  "main_02054da8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsUdpEngine.c",
+    "function": "gsUdpEngineGetPeerOutBufferFreeSpace",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineGetEngine": 33897904,
+      "ArraySearch": 33880520,
+      "ArrayNth": 33880072,
+      "gt2GetOutgoingBufferFreeSpace": 33999308,
+      "gsUdpRemotePeerCompare": 33897972
+    }
+  },
+  "main_02054e4c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsXmlCreateStreamWriter",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33886716,
+      "strlen": 34255884,
+      "gsiXmlUtilWriteString": 33907596,
+      "gsifree": 33886764,
+      "gsiXmlUtilWriteChar": 33907520,
+      "@10836": 34357976,
+      "GS_XML_SOAP_DEFAULT_NAMESPACES": 34357760,
+      "@10837": 34357984,
+      "@10838": 34358044
+    }
+  },
+  "main_02055a78_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsiXmlUtilDecodeString",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strncmp": 34256516,
+      "strchr": 34256568,
+      "sscanf": 34236344,
+      "atoi": 34263204,
+      "memmove": 34245732,
+      "memset": 34245808,
+      "@11145": 34358108,
+      "@11146": 34358116,
+      "@11147": 34358124,
+      "@11148": 34358132,
+      "@11149": 34358140,
+      "@11150": 34358148,
+      "@11151": 34358152,
+      "@11152": 34358160
+    }
+  },
+  "main_02055f18_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsXmlWriteStringElement",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34255884,
+      "gsXmlWriteOpenTag": 33906180,
+      "gsiXmlUtilWriteXmlSafeString": 33907860,
+      "gsXmlWriteCloseTag": 33906308
+    }
+  },
+  "main_02056634_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsXmlMoveToNext",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33880064,
+      "ArrayNth": 33880072,
+      "gsiXmlUtilTagMatches": 33909828
+    }
+  },
+  "main_020566a8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsXmlMoveToChild",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33880064,
+      "ArrayNth": 33880072,
+      "gsiXmlUtilTagMatches": 33909828
+    }
+  },
+  "main_02056c44_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsXML.c",
+    "function": "gsiXmlUtilTagMatches",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34255884,
+      "strchr": 34256568,
+      "strncmp": 34256516
+    }
+  },
+  "main_02056f1c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpBuffer.c",
+    "function": "ghiAppendDataToBuffer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34255884,
+      "ghiResizeBuffer": 33910112,
+      "memcpy": 34245700
+    }
+  },
+  "main_0205701c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpBuffer.c",
+    "function": "ghiEncryptDataToBuffer",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiAppendDataToBuffer": 33910556,
+      "strlen": 34255884,
+      "ghiResizeBuffer": 33910112
+    }
+  },
+  "main_02057210_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpBuffer.c",
+    "function": "ghiAppendCharToBuffer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiResizeBuffer": 33910112
+    }
+  },
+  "main_0205756c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpCommon.c",
+    "function": "ghiDecryptReceivedData",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiResizeBuffer": 33910112,
+      "ghiResetBuffer": 33911556,
+      "memmove": 34245732
+    }
+  },
+  "main_020576ac_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpCommon.c",
+    "function": "ghiDoReceive",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33883748,
+      "recv": 33882344,
+      "GOAGetLastError": 33882612,
+      ".data": 34358264
+    }
+  },
+  "main_020577b4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpCommon.c",
+    "function": "ghiDoSend",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "send": 33882412,
+      "GOAGetLastError": 33882612
+    }
+  },
+  "main_02057920_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpConnection.c",
+    "function": "ghiFindFreeSlot",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "gsirealloc": 33886740,
+      "gsimalloc": 33886716,
+      "gsifree": 33886764,
+      ".bss": 35442028
+    }
+  },
+  "main_02057a0c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpConnection.c",
+    "function": "ghiNewConnection",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiLock": 33912164,
+      "ghiFindFreeSlot": 33913120,
+      "ghiUnlock": 33912168,
+      "memset": 34245808,
+      "ghiInitBuffer": 33910176,
+      "ghiFreeConnection": 33913792,
+      ".bss": 35442028
+    }
+  },
+  "main_02058030_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorWriteNBOLength",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "memcpy": 34245700
+    }
+  },
+  "main_0205808c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorReadNBOLength",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiReadDataFromBufferFixed": 33911832
+    }
+  },
+  "main_020581e8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorGenerateEncryptionKeys",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SHA1Reset": 33895180,
+      "SHA1Input": 33895436,
+      "SHA1Result": 33895284,
+      "MD5Init": 34109036,
+      "MD5Update": 34109048,
+      "MD5Final": 34109060,
+      "RC4Init": 33894880,
+      "@10273": 34358296,
+      "@10274": 34358300,
+      "@10275": 34358304,
+      "@10276": 34358308
+    }
+  },
+  "main_02058968_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorSslEncryptFunc",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "memcpy": 34245700,
+      "MD5Init": 34109036,
+      "MD5Update": 34109048,
+      "MD5Final": 34109060,
+      "RC4Encrypt": 33895020,
+      "ghiEncryptorWriteNBOLength": 33914928,
+      "@10394": 34358316,
+      "@10395": 34358368,
+      "@10396": 34358372
+    }
+  },
+  "main_02058b78_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorSslDecryptFunc",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "memcpy": 34245700,
+      "RC4Encrypt": 33895020,
+      "ghiInitReadOnlyBuffer": 33910412,
+      "ghiEncryptorProcessSSLHandshake": 33918380
+    }
+  },
+  "main_02058dac_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c",
+    "function": "ghiEncryptorProcessSSLHandshake",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiReadDataFromBufferFixed": 33911832,
+      "ghiEncryptorReadNBOLength": 33915020,
+      "MD5Update": 34109048,
+      "SHA1Input": 33895436,
+      "ghiEncryptorParseASN1Sequence": 33915124,
+      "memcmp": 34245916,
+      "gsLargeIntSetFromMemoryStream": 33894720,
+      "ghiCertificateChainIsValid": 33918372,
+      "ghiResizeBuffer": 33910112,
+      "current_time": 33883748,
+      "Util_RandSeed": 33885124,
+      "Util_RandInt": 33885152,
+      "ghiEncryptorWriteNBOLength": 33914928,
+      "gsCryptRSAEncryptBuffer": 33889084,
+      "ghiEncryptorGenerateEncryptionKeys": 33915368,
+      "MD5Final": 34109060,
+      "SHA1Result": 33895284,
+      "MD5Init": 34109036,
+      "SHA1Reset": 33895180,
+      "RC4Encrypt": 33895020,
+      "gsSslRsaOid": 34317780,
+      "@10680": 34358424,
+      "@10335": 34358316,
+      "@10337": 34358372
+    }
+  },
+  "main_02059da4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpMain.c",
+    "function": "ghiHandleStatus",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_0205a078_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpMain.c",
+    "function": "ghttpGetExA",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghttpStartup": 33923016,
+      "ghiNewConnection": 33913356,
+      "goastrdup": 33883620,
+      "ghiFreeConnection": 33913792,
+      "ghiInitFixedBuffer": 33910316,
+      "ghiInitBuffer": 33910176,
+      "ghiPostInitState": 33926240,
+      "ghiProcessConnection": 33922656,
+      "msleep": 33883836,
+      ".bss": 35442044
+    }
+  },
+  "main_0205a278_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpMain.c",
+    "function": "ghttpPostExA",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghttpStartup": 33923016,
+      "ghiNewConnection": 33913356,
+      "goastrdup": 33883620,
+      "ghiFreeConnection": 33913792,
+      "ghiPostInitState": 33926240,
+      "ghiProcessConnection": 33922656,
+      "msleep": 33883836,
+      ".bss": 35442044
+    }
+  },
+  "main_0205a63c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostAddFileFromMemory",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "goastrdup": 33883620,
+      "gsifree": 33886764,
+      "ArrayAppend": 33880116
+    }
+  },
+  "main_0205a7b4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostGetNoFilesContentLength",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33880064,
+      "ArrayNth": 33880072,
+      "strlen": 34255884,
+      "gsXmlWriterGetDataLength": 33903104
+    }
+  },
+  "main_0205a84c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostGetHasFilesContentLength",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34255884,
+      "ArrayLength": 33880064,
+      "ArrayNth": 33880072,
+      "gsXmlWriterGetDataLength": 33903104,
+      ".bss": 35442048,
+      "@10656": 34358668,
+      "@10657": 34358708,
+      "@10658": 34358716
+    }
+  },
+  "main_0205ac60_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostInitState",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33880064,
+      "ArrayNew": 33879904,
+      "ArrayNth": 33880072,
+      "ghiPostStateInit": 33926036,
+      "ghiPostStateCleanup": 33926180,
+      "ArrayFree": 33879992,
+      "ArrayAppend": 33880116,
+      "ghiPostGetContentLength": 33925988
+    }
+  },
+  "main_0205ae1c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostStringStateDoPosting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strchr": 34256568,
+      "ghiAppendCharToBuffer": 33911312,
+      "ghiAppendDataToBuffer": 33910556,
+      "ghiTrySendThenBuffer": 33912904,
+      "ghiSendBufferedData": 33911588,
+      "ghiResetBuffer": 33911556,
+      ".rodata": 34317808,
+      "@10765": 34358760,
+      "@10511": 34358460
+    }
+  },
+  "main_0205b0f4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostFileDiskStateDoPosting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "fread": 34241964,
+      "ghiTrySendThenBuffer": 33912904
+    }
+  },
+  "main_0205b248_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostFileMemoryStateDoPosting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiDoSend": 33912756,
+      "ghiTrySendThenBuffer": 33912904
+    }
+  },
+  "main_0205b424_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostStateDoPosting",
+    "version": "2.0/sp2p4+transport-retail",
+    "mode": "arm",
+    "bindings": {
+      "sprintf": 34155708,
+      "strlen": 34255884,
+      "gsXmlWriterGetDataLength": 33903104,
+      "strcpy": 34255912,
+      "ghiTrySendThenBuffer": 33912904,
+      "ghiResetBuffer": 33911556,
+      "ghiEncryptDataToBuffer": 33910812,
+      "ghiSendBufferedData": 33911588,
+      "ghiPostStringStateDoPosting": 33926684,
+      "ghiPostXmlStateDoPosting": 33927080,
+      "ghiPostFileDiskStateDoPosting": 33927412,
+      "ghiPostFileMemoryStateDoPosting": 33927752,
+      "@11008": 34358780,
+      "@11009": 34358784,
+      "@11010": 34358792,
+      "@11011": 34358832,
+      "@11012": 34358876,
+      "@10655": 34358708,
+      "@10656": 34358716,
+      "@11013": 34358924
+    }
+  },
+  "main_0205bae8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c",
+    "function": "ghiPostDoPosting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33880064,
+      "ghiSendBufferedData": 33911588,
+      "ghiResetBuffer": 33911556,
+      "strlen": 34255884,
+      "ghiTrySendThenBuffer": 33912904,
+      "ArrayNth": 33880072,
+      "ghiPostStateDoPosting": 33928228,
+      "ghiEncryptDataToBuffer": 33910812,
+      "@11080": 34359008,
+      "@11082": 34359012
+    }
+  },
+  "main_0205bcec_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiParseURL",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strncmp": 34256516,
+      "strcspn": 34256628,
+      "goastrdup": 33883620,
+      "atoi": 34263204,
+      "strchr": 34256568,
+      "@10438": 34359056,
+      "@10439": 34359064,
+      "@10440": 34359076,
+      "@10441": 34359080
+    }
+  },
+  "main_0205bf04_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDoHostLookup",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiCallProgressCallback": 33911996,
+      "inet_addr": 33882584,
+      "gsiStartResolvingHostname": 33883516,
+      "ghiProxyAddress": 35442024
+    }
+  },
+  "main_0205c05c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDoConnecting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "socket": 33882112,
+      "GOAGetLastError": 33882612,
+      "SetSockBlocking": 33882876,
+      "SetReceiveBufferSize": 33882940,
+      "connect": 33882268,
+      "GSISocketSelect": 33882628,
+      "ghiCallProgressCallback": 33911996,
+      "ghiThrottleBufferSize": 34358268,
+      "ghiProxyAddress": 35442024,
+      "ghiProxyPort": 35442020
+    }
+  },
+  "main_0205c430_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDoSendingRequest",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiAppendDataToBuffer": 33910556,
+      "ghiAppendHeaderToBuffer": 33911184,
+      "ghiAppendCharToBuffer": 33911312,
+      "ghiAppendIntToBuffer": 33911500,
+      "strstr": 34256820,
+      "sprintf": 34155708,
+      "ghiPostGetContentType": 33924956,
+      "ghiEncryptDataToBuffer": 33910812,
+      "ghiResetBuffer": 33911556,
+      "ghiSendBufferedData": 33911588,
+      "ghiCallProgressCallback": 33911996,
+      "@10539": 34359084,
+      "@10540": 34359092,
+      "@10541": 34359100,
+      "ghiProxyAddress": 35442024,
+      "@10542": 34359108,
+      "@10543": 34359120,
+      "@10544": 34359128,
+      "@10545": 34359136,
+      "@10546": 34359140,
+      "@10547": 34359152,
+      "@10548": 34359168,
+      "@10549": 34359180,
+      "@10550": 34359192,
+      "@10551": 34359200,
+      "@10552": 34359204,
+      "@10553": 34359220
+    }
+  },
+  "main_0205c708_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDoPosting",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiPostDoPosting": 33929960,
+      "ghiPostCleanupState": 33926564,
+      "GSISocketSelect": 33882628,
+      "ghiCallProgressCallback": 33911996,
+      "ghiCallPostCallback": 33912076
+    }
+  },
+  "main_0205c898_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiParseStatus",
+    "version": "2.0/sp2p4+msl",
+    "mode": "arm",
+    "bindings": {
+      "sscanf": 34236344,
+      "@10756": 34359236,
+      "__ctype_map": 34339048
+    }
+  },
+  "main_0205c994_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDoReceivingStatus",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "ghiDoReceive": 33912492,
+      "ghiAppendDataToBuffer": 33910556,
+      "ghiDecryptReceivedData": 33912172,
+      "strstr": 34256820,
+      "ghiParseStatus": 33933464,
+      "ghiResetBuffer": 33911556,
+      "ghiCallProgressCallback": 33911996,
+      "GOAGetLastError": 33882612,
+      "@10545": 34359136
+    }
+  },
+  "main_0205cb3c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiDeliverIncomingFileData",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ghiAppendDataToBuffer": 33910556,
+      "ghiCallProgressCallback": 33911996
+    }
+  },
+  "main_0205cc78_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c",
+    "function": "ghiProcessIncomingFileData",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strchr": 34256568,
+      "ghiAppendToChunkHeaderBuffer": 33934372,
+      "ghiParseChunkSize": 33934332,
+      "ghiDeliverIncomingFileData": 33934140
+    }
+  },
+  "main_0205d86c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gp.c",
+    "function": "gpSendBuddyRequestA",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiSetErrorString": 33989216,
+      "strzcpy": 33988292,
+      "gpiAppendStringToBuffer": 33950620,
+      "gpiAppendIntToBuffer": 33950668,
+      "@11730": 34359376,
+      "@11902": 34359424,
+      "@11903": 34359440,
+      "@11904": 34359452,
+      "@11905": 34359464,
+      "@11906": 34359480,
+      "@11907": 34359492
+    }
+  },
+  "main_0205e1a4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gp.c",
+    "function": "gpGetLoginTicket",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_0205e1f0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpi.c",
+    "function": "gpiInitialize",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33886716,
+      "memset": 34245808,
+      "gpiInitProfiles": 33975672,
+      "gsifree": 33886764,
+      "gpiReset": 33940340,
+      "gpiDestroy": 33940252,
+      "SocketStartUp": 33883740,
+      "current_time": 33883748,
+      "srand": 34255432
+    }
+  },
+  "main_0205e374_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpi.c",
+    "function": "gpiReset",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsifree": 33886764,
+      "gpiStatusInfoKeysDestroy": 33967348,
+      "gpiStatusInfoKeysInit": 33967276,
+      "gpiDestroy": 33940252,
+      "gpiRemoveOperation": 33969920,
+      "gpiProfileMap": 33976892,
+      "gpiResetProfile": 33940308
+    }
+  },
+  "main_0205eb30_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuddy.c",
+    "function": "gpiProcessRecvBuddyMessage",
+    "version": "2.0/sp2p4+gp12-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "gpiValueForKey": 33988540,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "atoi": 34263204,
+      "time": 33883464,
+      "gsimalloc": 33886716,
+      "gpiSetErrorString": 33989216,
+      "strlen": 34255884,
+      "strcpy": 34255912,
+      "gpiAddCallback": 33952728,
+      "gpiProfileListAdd": 33976112,
+      "strstr": 34256820,
+      "gsifree": 33886764,
+      "goastrdup": 33883620,
+      "strzcpy": 33988292,
+      "gpiRemoveBuddyStatusInfo": 33977136,
+      "gpiSendBuddyMessage": 33947792,
+      "@10980": 34359860,
+      "@10981": 34359868,
+      "@10982": 34359916,
+      "@10983": 34359920,
+      "@10984": 34359928,
+      "@10985": 34359944,
+      "@10986": 34359952,
+      "@10989": 34359964,
+      "@10990": 34359968,
+      "@10991": 34359976,
+      "@10992": 34359984,
+      "@10993": 34359992,
+      "@10994": 34359996,
+      "@10995": 34360004,
+      "@10996": 34360008
+    }
+  },
+  "main_0205f760_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuddy.c",
+    "function": "gpiProcessRecvBuddyStatusInfo",
+    "version": "2.0/sp2p4+gp12-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "time": 33883464,
+      "gpiValueForKey": 33988540,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "atoi": 34263204,
+      "gpiProfileListAdd": 33976112,
+      "gpiSetErrorString": 33989216,
+      "gsimalloc": 33886716,
+      "memset": 34245808,
+      "gpiRemoveBuddyStatus": 33977084,
+      "ArrayNew": 33879904,
+      "gsifree": 33886764,
+      "goastrdup": 33883620,
+      "gpiAddCallback": 33952728,
+      "@11077": 34360012,
+      "@10981": 34359868,
+      "@10984": 34359928,
+      "gpiStatusInfoKeyFree": 33967232,
+      "@11079": 34360024,
+      "@11080": 34360032,
+      "@11081": 34360040,
+      "@11082": 34360048,
+      "@11083": 34360060,
+      "@11084": 34360072,
+      "@11085": 34360080,
+      "@11086": 34360088,
+      "@11087": 34360100,
+      "@11088": 34360112,
+      "@11089": 34360124,
+      "@11090": 34360136,
+      "@11091": 34360148,
+      "@11092": 34360160
+    }
+  },
+  "main_02060218_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuddy.c",
+    "function": "gpiBuddyHandleKeyRequest",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiSaveKeysToBuffer": 33967852,
+      "gpiSendBuddyMessage": 33947792,
+      "strcmp": 34256240,
+      "gsifree": 33886764,
+      "@11136": 34360180
+    }
+  },
+  "main_02060a80_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuffer.c",
+    "function": "gpiAppendCharToBuffer",
+    "version": "2.0/sp2p4+gp12-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "gsirealloc": 33886740,
+      "gpiSetErrorString": 33989216,
+      "@10557": 34360276
+    }
+  },
+  "main_02060af8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuffer.c",
+    "function": "gpiAppendStringToBufferLen",
+    "version": "2.0/sp2p4+gp12-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "gsirealloc": 33886740,
+      "gpiSetErrorString": 33989216,
+      "memcpy": 34245700,
+      "@10557": 34360276
+    }
+  },
+  "main_02060c04_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiBuffer.c",
+    "function": "gpiSendData",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "send": 33882412,
+      "GOAGetLastError": 33882612,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "@10553": 34360296
+    }
+  },
+  "main_020613d8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiCallback.c",
+    "function": "gpiAddCallback",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33886716,
+      "gpiSetErrorString": 33989216,
+      "@10355": 34360400
+    }
+  },
+  "main_0206147c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiCallback.c",
+    "function": "gpiCallCallback",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsifree": 33886764,
+      "gpiDeleteBuddy": 33949716
+    }
+  },
+  "main_02061714_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiCallback.c",
+    "function": "gpiProcessCallbacks",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiCallCallback": 33952892
+    }
+  },
+  "main_02061864_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiConnect.c",
+    "function": "gpiStartConnect",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strncpy": 34256112,
+      "gsUdpEngineIsInitialized": 33899876,
+      "gsUdpEngineInitialize": 33899892,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "gsUdpEngineGetLocalPort": 33901384,
+      "gsUdpEngineAddMsgHandler": 33901412,
+      "socket": 33882112,
+      "SetSockBlocking": 33882876,
+      "inet_addr": 33882584,
+      "SOC_GetHostByName": 34056220,
+      "connect": 33882268,
+      "GOAGetLastError": 33882612,
+      "@10621": 34360544,
+      "@10622": 34360556,
+      "gpiPeerLeftCallback": 33974800,
+      "gpiPeerPingReplyCallback": 33975136,
+      "gpiPeerMessageCallback": 33974840,
+      "gpiPeerAcceptedCallback": 33975088,
+      "@10623": 34360596,
+      "@10624": 34360640,
+      "@10625": 34360680,
+      "GPConnectionManagerHostname": 34360416,
+      "@10626": 34360732,
+      "@10627": 34360784
+    }
+  },
+  "main_02061dc4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiConnect.c",
+    "function": "gpiSendLogin",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "randomString": 33953788,
+      "strlen": 34255884,
+      "MD5Digest": 33882012,
+      "sprintf": 34155708,
+      "gpiFindProfileByUser": 33976788,
+      "gpiAppendStringToBuffer": 33950620,
+      "gpiAppendIntToBuffer": 33950668,
+      "@10685": 34360860,
+      "@10686": 34360864,
+      "@10687": 34360868,
+      "@10688": 34360876,
+      "@10689": 34360884,
+      "@10690": 34360900,
+      "@10691": 34360952,
+      "@10692": 34360960,
+      "@10693": 34360972,
+      "@10694": 34360984,
+      "@10695": 34361000,
+      "@10696": 34361008,
+      "@10697": 34361012,
+      "@10698": 34361024,
+      "@10699": 34361036,
+      "@10700": 34361048,
+      "@10701": 34361060,
+      "@10702": 34361072,
+      "@10703": 34361080,
+      "@10704": 34361092,
+      "__GSIACGamename": 35441400,
+      "@10705": 34361104,
+      "@10706": 34361120,
+      "@10707": 34361136,
+      "@10708": 34361144,
+      "@10709": 34361152
+    }
+  },
+  "main_020621fc_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiConnect.c",
+    "function": "gpiSendNewuser",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiEncodeString": 33989236,
+      "gpiAppendStringToBuffer": 33950620,
+      "gpiAppendIntToBuffer": 33950668,
+      "strlen": 34255884,
+      "Util_RandSeed": 33885124,
+      "Util_RandInt": 33885152,
+      "B64Encode": 33885932,
+      "@10722": 34361160,
+      "@10723": 34361172,
+      "@10724": 34361180,
+      "@10725": 34361188,
+      "@10703": 34361080,
+      "@10704": 34361092,
+      "__GSIACGamename": 35441400,
+      "@10705": 34361104,
+      "@10694": 34360984,
+      "@10726": 34361204,
+      "@10699": 34361036,
+      "@10708": 34361144,
+      "@10709": 34361152
+    }
+  },
+  "main_02062444_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiConnect.c",
+    "function": "gpiProcessConnect",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiCheckForError": 33988324,
+      "gpiRemoveProfileByID": 33976620,
+      "gpiValueForKey": 33988540,
+      "atoi": 34263204,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "strncmp": 34256516,
+      "gpiSendNewuser": 33956348,
+      "gpiSendLogin": 33955268,
+      "sprintf": 34155708,
+      "strlen": 34255884,
+      "MD5Digest": 33882012,
+      "memcmp": 34245916,
+      "gpiProfileListAdd": 33976112,
+      "gsimalloc": 33886716,
+      "gpiSetErrorString": 33989216,
+      "memset": 34245808,
+      "strzcpy": 33988292,
+      "gpiAddCallback": 33952728,
+      "gpiRemoveOperation": 33969920,
+      "@10800": 34361216,
+      "@10801": 34361224,
+      "@10802": 34361232,
+      "@10692": 34360960,
+      "@10803": 34361280,
+      "@10697": 34361012,
+      "@10804": 34361288,
+      "@10698": 34361024,
+      "@10805": 34361336,
+      "@10806": 34361344,
+      "@10694": 34360984,
+      "@10807": 34361356,
+      "@10685": 34360860,
+      "@10686": 34360864,
+      "@10687": 34360868,
+      "@10688": 34360876,
+      "@10689": 34360884,
+      "@10690": 34360900,
+      "@10808": 34361364,
+      "@10809": 34361372,
+      "@10651": 34360844
+    }
+  },
+  "main_02063294_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiInfo.c",
+    "function": "gpiProcessGetInfo",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiCheckForError": 33988324,
+      "strncmp": 34256516,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "gpiValueForKey": 33988540,
+      "atoi": 34263204,
+      "gpiGetProfile": 33976288,
+      "atof": 34261836,
+      "_fflt": 34284268,
+      "gpiIntToDate": 33959980,
+      "gpiProfileListAdd": 33976112,
+      "gsifree": 33886764,
+      "goastrdup": 33883620,
+      "gpiSetInfoCache": 33966812,
+      "gsimalloc": 33886716,
+      "gpiSetErrorString": 33989216,
+      "gpiInfoCacheToArg": 33960092,
+      "gpiAddCallback": 33952728,
+      "gpiRemoveOperation": 33969920,
+      "@11175": 34361484,
+      "@11176": 34361492,
+      "@11177": 34361540,
+      "@11178": 34361552,
+      "@11179": 34361560,
+      "@11180": 34361576,
+      "@11181": 34361584,
+      "@11182": 34361596,
+      "@11183": 34361608,
+      "@11184": 34361620,
+      "@11185": 34361632,
+      "@11186": 34361644,
+      "@11187": 34361660,
+      "@11189": 34361668,
+      "@11191": 34361676,
+      "@11192": 34361684,
+      "@11193": 34361696,
+      "@11194": 34361704,
+      "@11195": 34361712,
+      "@11196": 34361720,
+      "@11197": 34361728,
+      "@11198": 34361736,
+      "@11199": 34361744,
+      "@11200": 34361752,
+      "@11201": 34361760,
+      "@11202": 34361768,
+      "@11203": 34361776,
+      "@11204": 34361784,
+      "@11205": 34361792,
+      "@11206": 34361800
+    }
+  },
+  "main_020640b8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiInfo.c",
+    "function": "gpiSetInfos",
+    "version": "2.0/sp2p4+gp12-msl",
+    "mode": "arm",
+    "bindings": {
+      "gpiSetErrorString": 33989216,
+      "strzcpy": 33988292,
+      "gpiSendLocalInfo": 33962856,
+      "_strlwr": 33883672,
+      "gpiSendUserInfo": 33962920,
+      "gpiEncodeString": 33989236,
+      "strlen": 34255884,
+      "atoi": 34263204,
+      "gpiSetInfoi": 33962984,
+      "@11568": 34362072,
+      "@11303": 34361552,
+      "@11304": 34361560,
+      "@11305": 34361576,
+      "@11569": 34362088,
+      "@11306": 34361584,
+      "@11307": 34361596,
+      "@11309": 34361620,
+      "@11310": 34361632,
+      "@11570": 34362104,
+      "@11311": 34361644,
+      "__upper_map": 34338920,
+      "@11435": 34361904,
+      "@11436": 34361908,
+      "@11437": 34361912,
+      "@11318": 34361696,
+      "@11308": 34361608,
+      "@11571": 34362128,
+      "@11572": 34362148,
+      "@11573": 34362168,
+      "@11320": 34361712,
+      "@11321": 34361720,
+      "@11322": 34361728,
+      "@11323": 34361736,
+      "@11324": 34361744,
+      "@11325": 34361752,
+      "@11326": 34361760,
+      "@11327": 34361768,
+      "@11447": 34362056
+    }
+  },
+  "main_02064eec_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiKeys.c",
+    "function": "gpiSaveKeysToBuffer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ArrayLength": 33880064,
+      "sprintf": 34155708,
+      "ArrayNth": 33880072,
+      "strlen": 34255884,
+      "gsimalloc": 33886716,
+      "gpiSetErrorString": 33989216,
+      "strcat": 34256192,
+      "B64Encode": 33885932,
+      "@10451": 34362268,
+      "@10309": 34362212,
+      "@10452": 34362280
+    }
+  },
+  "main_020657d8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiOperation.c",
+    "function": "gpiProcessOperation",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiProcessConnect": 33956932,
+      "gpiProcessNewProfile": 33975760,
+      "gpiProcessDeleteProfle": 33976348,
+      "gpiProcessGetInfo": 33960596,
+      "gpiProcessRegisterUniqueNick": 33987772,
+      "gpiProcessRegisterCdKey": 33988032
+    }
+  },
+  "main_02065864_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiProcessPeerInitiatingConnection",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiPeerStartConnect": 33973880,
+      "gsUdpEngineGetPeerState": 33900240,
+      "gpiGetProfile": 33976288,
+      "gpiSetErrorString": 33989216,
+      "gpiAppendStringToBuffer": 33950620,
+      "gpiAppendIntToBuffer": 33950668,
+      "gsifree": 33886764,
+      "gpiCanFreeProfile": 33977236,
+      "gpiRemoveProfile": 33976672,
+      "strstr": 34256820,
+      "strncmp": 34256516,
+      "gpiPeerGetSig": 33973780,
+      "gpiSendBufferToPeer": 33951828,
+      "@10885": 34362300,
+      "@10886": 34362328,
+      "@10887": 34362336,
+      "@10888": 34362344,
+      "@10889": 34362352,
+      "@10890": 34362360,
+      "@10891": 34362368,
+      "@10893": 34362376,
+      "@10894": 34362412,
+      "@10895": 34362420
+    }
+  },
+  "main_0206620c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiCheckTimedOutPeerOperations",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33883748,
+      "gsimalloc": 33886716,
+      "gpiAddCallback": 33952728,
+      "gpiPeerRemoveOp": 33975212
+    }
+  },
+  "main_02066468_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiProcessPeers",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsUdpEngineThink": 33901280,
+      "gpiRemovePeer": 33973148,
+      "gpiProcessPeer": 33972948,
+      "time": 33883464
+    }
+  },
+  "main_020664f4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiGetPeerByProfile",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_02066524_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiGetPeerByAddr",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_02066a10_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiPeerLeftCallback",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiGetPeerByAddr": 33973540
+    }
+  },
+  "main_02066a38_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiPeerMessageCallback",
+    "version": "2.0/sp2p4+gp12-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "gpiGetPeerByAddr": 33973540,
+      "gpiAddPeer": 33973640,
+      "gsirealloc": 33886740,
+      "gsifree": 33886764,
+      "gpiSetErrorString": 33989216,
+      "gpiCallErrorCallback": 33952592,
+      "memcpy": 34245700,
+      "@11052": 34362460
+    }
+  },
+  "main_02066bac_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiPeer.c",
+    "function": "gpiPeerRemoveOp",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gsifree": 33886764
+    }
+  },
+  "main_020673d4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiSearch.c",
+    "function": "gpiStartProfileSearch",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33886716,
+      "gpiSetErrorString": 33989216,
+      "socket": 33882112,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "SetSockBlocking": 33882876,
+      "SOC_GetHostByName": 34056220,
+      "connect": 33882268,
+      "GOAGetLastError": 33882612,
+      "current_time": 33883748,
+      "@11186": 34362752,
+      "@11187": 34362768,
+      "@11188": 34362808,
+      "GPSearchManagerHostname": 34362688,
+      "@11189": 34362860,
+      "@11190": 34362908
+    }
+  },
+  "main_020675b0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiSearch.c",
+    "function": "gpiInitSearchData",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33886716,
+      "gpiSetErrorString": 33989216,
+      "memset": 34245808,
+      "@11186": 34362752
+    }
+  },
+  "main_020676f0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiSearch.c",
+    "function": "gpiProfileSearch",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gpiSetErrorString": 33989216,
+      "gpiInitSearchData": 33977776,
+      "strzcpy": 33988292,
+      "_strlwr": 33883672,
+      "gpiStartSearch": 33977952,
+      "@11243": 34362948
+    }
+  },
+  "main_02067948_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiSearch.c",
+    "function": "gpiProcessSearch",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33883748,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "gpiSendFromBuffer": 33951592,
+      "gpiCheckSocketConnect": 33988648,
+      "gpiAppendStringToBuffer": 33950620,
+      "gpiAppendIntToBuffer": 33950668,
+      "gpiEncodeString": 33989236,
+      "gpiRecvToBuffer": 33951256,
+      "strstr": 34256820,
+      "gpiCheckForError": 33988324,
+      "gpiReadKeyAndValue": 33988844,
+      "strcmp": 34256240,
+      "gsirealloc": 33886740,
+      "gpiSetErrorString": 33989216,
+      "memset": 34245808,
+      "atoi": 34263204,
+      "strzcpy": 33988292,
+      "gpiProfileSearch": 33978096,
+      "gsifree": 33886764,
+      "@11745": 34362968,
+      "@11746": 34362992,
+      "@11747": 34362996,
+      "@11748": 34363040,
+      "@11749": 34363052,
+      "@11750": 34363064,
+      "@11751": 34363076,
+      "@11752": 34363092,
+      "@11753": 34363104,
+      "@11754": 34363112,
+      "@11755": 34363128,
+      "@11756": 34363136,
+      "@11757": 34363148,
+      "@11758": 34363160,
+      "@11759": 34363172,
+      "@11760": 34363180,
+      "@11761": 34363188,
+      "@11762": 34363196,
+      "@11763": 34363208,
+      "@11764": 34363220,
+      "@11765": 34363232,
+      "@11766": 34363240,
+      "@11767": 34363252,
+      "@11768": 34363264,
+      "@11769": 34363272,
+      "@11770": 34363284,
+      "@11771": 34363300,
+      "@11772": 34363312,
+      "@11773": 34363320,
+      "@11774": 34363324,
+      "@11775": 34363340,
+      "@11776": 34363356,
+      "__GSIACGamename": 35441400,
+      "@11777": 34363368,
+      "@11778": 34363376,
+      "@11779": 34363420,
+      "@11780": 34363428,
+      "@11781": 34363436,
+      "@11782": 34363440,
+      "@11186": 34362752,
+      "@11783": 34363444,
+      "@11784": 34363452,
+      "@11785": 34363464,
+      "@11786": 34363476,
+      "@11787": 34363488,
+      "@11788": 34363496,
+      "@11789": 34363536,
+      "@11790": 34363540,
+      "gsimalloc": 33886716,
+      "gpiAddCallback": 33952728,
+      "strcpy": 34255912,
+      "gpiValueForKey": 33988540,
+      "msleep": 33883836,
+      "@11792": 34363544,
+      "@11793": 34363552,
+      "@11794": 34363560,
+      "@11796": 34363564,
+      "@11797": 34363572,
+      "@11798": 34363584,
+      "@11799": 34363588,
+      "@11800": 34363596,
+      "@11801": 34363600,
+      "@11802": 34363608,
+      "@11803": 34363616,
+      "@11805": 34363620,
+      "@11806": 34363628,
+      "@11807": 34363636,
+      "@11808": 34363648,
+      "@11810": 34363656,
+      "@11811": 34363660
+    }
+  },
+  "main_02069a7c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiSearch.c",
+    "function": "gpiProcessSearches",
+    "version": "2.0/sp2p4+gp12",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33886716,
+      "gpiSetErrorString": 33989216,
+      "gpiProcessSearch": 33978696,
+      "gpiRemoveOperation": 33969920,
+      "gsifree": 33886764,
+      "@11186": 34362752
+    }
+  },
+  "main_02069cbc_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiUnique.c",
+    "function": "gpiProcessRegisterUniqueNick",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiCheckForError": 33988324,
+      "strncmp": 34256516,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "gsimalloc": 33886716,
+      "gpiSetErrorString": 33989216,
+      "gpiAddCallback": 33952728,
+      "gpiRemoveOperation": 33969920,
+      "@10312": 34363716,
+      "@10313": 34363724,
+      "@10314": 34363772
+    }
+  },
+  "main_02069dc0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiUnique.c",
+    "function": "gpiProcessRegisterCdKey",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiCheckForError": 33988324,
+      "strncmp": 34256516,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "gsimalloc": 33886716,
+      "gpiSetErrorString": 33989216,
+      "gpiAddCallback": 33952728,
+      "gpiRemoveOperation": 33969920,
+      "@10354": 34363788,
+      "@10313": 34363724,
+      "@10314": 34363772
+    }
+  },
+  "main_02069fbc_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiUtility.c",
+    "function": "gpiValueForKey",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strstr": 34256820,
+      "strlen": 34255884
+    }
+  },
+  "main_0206a028_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiUtility.c",
+    "function": "gpiCheckSocketConnect",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "GSISocketSelect": 33882628,
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "@10414": 34363832
+    }
+  },
+  "main_0206a0ec_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/GP/gpiUtility.c",
+    "function": "gpiReadKeyAndValue",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gpiSetError": 33989180,
+      "gpiCallErrorCallback": 33952592,
+      "@10445": 34363888
+    }
+  },
+  "main_0206b44c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/gstats/gstats.c",
+    "function": "TeamOpFloat",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "GetTeamIndex": 33993308,
+      "sprintf": 34155708,
+      "ServerOpFloat": 33993508,
+      "@11191": 34364136
+    }
+  },
+  "main_0206b564_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/gstats/gstats.c",
+    "function": "PlayerOpFloat",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "GetPlayerIndex": 33993356,
+      "sprintf": 34155708,
+      "ServerOpFloat": 33993508,
+      "@11212": 34364144
+    }
+  },
+  "main_0206c814_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/gt2/gt2Main.c",
+    "function": "gt2Send",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "gti2MessageCheck": 34010004,
+      "ArrayLength": 33880064,
+      "gti2SendFilterCallback": 33996240,
+      "gti2Send": 34007104
+    }
+  },
+  "main_0206ee6c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/gt2/gt2Socket.c",
+    "function": "gti2SocketSend",
+    "version": "2.0/sp2p4+transport-retail",
+    "mode": "arm",
+    "bindings": {
+      "gti2MessageCheck": 34010004,
+      "CanSendOnSocket": 33883048,
+      "sendto": 33882432,
+      "GOAGetLastError": 33882612,
+      "gti2HandleConnectionReset": 34004016,
+      "gti2HandleHostUnreachable": 34004272,
+      "gti2SocketError": 34009420,
+      "gti2SocketFindConnection": 34007232,
+      "gti2DumpCallback": 33996640
+    }
+  },
+  "main_0206fc18_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/NATify.c",
+    "function": "GetLocalIP",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "getlocalhost": 33883088,
+      "IsPrivateIP": 33883228
+    }
+  },
+  "main_0206fc7c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/NATify.c",
+    "function": "GetLocalPort",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "getsockname": 33882540
+    }
+  },
+  "main_0206feac_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "SendInitPackets",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "GetLocalIP": 34012184,
+      "strcpy": 34255912,
+      "strlen": 34255884,
+      "SendPacket": 34012100,
+      "GetLocalPort": 34012284,
+      "current_time": 33883748,
+      "NNMagicData": 34364232,
+      "__GSIACGamename": 35441400,
+      ".bss": 35443796
+    }
+  },
+  "main_02070124_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "SendPingPacket",
+    "version": "2.0/sp2p4+transport",
+    "mode": "arm",
+    "bindings": {
+      "SendPacket": 34012100,
+      "current_time": 33883748,
+      "NNMagicData": 34364232
+    }
+  },
+  "main_02070244_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "CheckNatifyStatus",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33883748,
+      "NatifyThink": 34011072,
+      "DetermineNatType": 34011084,
+      "closesocket": 33882132,
+      ".bss": 35443796,
+      "nat": 35443840,
+      ".data": 34364220
+    }
+  },
+  "main_020703cc_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "ResolveServers",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ResolveServer": 34014092,
+      ".bss": 35443796,
+      "@9924": 34364248,
+      "@9925": 34364276,
+      "@9926": 34364304
+    }
+  },
+  "main_02070474_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "NNBeginNegotiationWithSocket",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "ResolveServers": 34014156,
+      "AddNegotiator": 34011772,
+      "socket": 33882112,
+      "RemoveNegotiator": 34011916,
+      "SendInitPackets": 34012844,
+      "__GSIACResult": 35441396
+    }
+  },
+  "main_0207057c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "NegotiateThink",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "CheckNatifyStatus": 34013764,
+      "RemoveNegotiator": 34011916,
+      "CanReceiveOnSocket": 33883008,
+      "recvfrom": 33882364,
+      "NNProcessData": 34016288,
+      "current_time": 33883748,
+      "StartReport": 34012676,
+      "SendInitPackets": 34012844,
+      "SendPingPacket": 34013476,
+      "NNCancel": 34014532,
+      "SendReportPacket": 34012336,
+      ".bss": 35443796,
+      ".data": 34364220,
+      "indata$9458": 35444056
+    }
+  },
+  "main_020708b0_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "SendConnectAck",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SendPacket": 34012100,
+      "NNMagicData": 34364232
+    }
+  },
+  "main_0207097c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "ProcessConnectPacket",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SendConnectAck": 34015408,
+      "StartReport": 34012676,
+      "SendPingPacket": 34013476
+    }
+  },
+  "main_02070a2c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "ProcessPingPacket",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SendPingPacket": 34013476,
+      "current_time": 33883748
+    }
+  },
+  "main_02070acc_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "ProcessInitPacket",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33883748,
+      "SendPacket": 34012100,
+      "NNCancel": 34014532
+    }
+  },
+  "main_02070c20_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/natneg/natneg.c",
+    "function": "NNProcessData",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "CheckMagic": 34012064,
+      "FindNegotiatorForCookie": 34011668,
+      "ProcessConnectPacket": 34015612,
+      "ProcessPingPacket": 34015788,
+      "ProcessInitPacket": 34015948
+    }
+  },
+  "main_02070d80_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr2_init_socketA",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "gsimalloc": 33886716,
+      "current_time": 33883748,
+      "srand": 34255432,
+      "strcpy": 34255912,
+      "rand": 34255380,
+      "memset": 34245808,
+      "enum_local_ips": 34018116,
+      "sprintf": 34155708,
+      "get_sockaddrin": 34018232,
+      "static_qr2_rec": 34364336,
+      "qr2_hostname": 35444592,
+      "@10454": 34367812
+    }
+  },
+  "main_02071844_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr_build_partial_query_reply",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "qr2_buffer_addA": 34018008,
+      "@10801": 34367932,
+      "qr2_registered_key_list": 34368396,
+      "@10802": 34367940
+    }
+  },
+  "main_02071b00_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr_build_split_query_reply",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "qr2_buffer_addA": 34018008,
+      "@10866": 34367944,
+      "qr2_registered_key_list": 34368396
+    }
+  },
+  "main_02071db4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr_process_query",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "qr_build_split_query_reply": 34020096,
+      "sendto": 33882432,
+      "qr_build_query_reply": 34020008
+    }
+  },
+  "main_020720d4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr2_process_ip_verify",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33883748,
+      "qr2_buffer_add_int": 34017956,
+      "rand": 34255380
+    }
+  },
+  "main_02072248_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "qr2_check_ip_verify",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_0207274c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/qr2/qr2.c",
+    "function": "send_heartbeat",
+    "version": "2.0/sp2p4+transport-classic-msl",
+    "mode": "arm",
+    "bindings": {
+      "qr_add_packet_header": 34019012,
+      "sprintf": 34155708,
+      "qr2_buffer_addA": 34018008,
+      "SOC_InetNtoA": 34057276,
+      "qr2_buffer_add_int": 34017956,
+      "memcpy": 34245700,
+      "qr_build_query_reply": 34020008,
+      "sendto": 33882432,
+      "current_time": 33883748,
+      ".bss": 35444568,
+      "@11094": 34367964,
+      "local_ip_list": 35444572,
+      "@11095": 34367976,
+      "@11096": 34367988,
+      "@11097": 34367996,
+      "@11098": 34368000,
+      "@11099": 34368004,
+      "@11100": 34368020,
+      "@11101": 34368032,
+      "@11102": 34368044
+    }
+  },
+  "main_02072dcc_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_queryengine.c",
+    "function": "QEStartQuery",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "current_time": 33883748,
+      "sendto": 33882432,
+      "FIFOAddRear": 34024676,
+      "@10041": 34369412,
+      "@10042": 34369428
+    }
+  },
+  "main_020730dc_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_queryengine.c",
+    "function": "ParseSingleQR2Reply",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "atoi": 34263204,
+      "FIFORemove": 34024780,
+      "QEStartQuery": 34024908,
+      "NTSLengthSB": 34031072,
+      "qr2_internal_is_master_only_key": 34023888,
+      "SBServerAddKeyValue": 34027296,
+      "strncmp": 34256516,
+      "SBServerParseQR2FullKeysSplit": 34028648,
+      "SBServerParseQR2FullKeysSingle": 34028156,
+      "current_time": 33883748,
+      "qr2_registered_key_list": 34368396,
+      "@10115": 34369440
+    }
+  },
+  "main_02073c68_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_server.c",
+    "function": "SBServerParseQR2FullKeysSplit",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "NTSLengthSB": 34031072,
+      "strlen": 34255884,
+      "strncasecmp": 34281288,
+      "qr2_internal_is_master_only_key": 34023888,
+      "SBServerAddKeyValue": 34027296,
+      "sprintf": 34155708,
+      "@10548": 34369500,
+      "@10493": 34369492
+    }
+  },
+  "main_02074090_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverbrowsing.c",
+    "function": "ServerBrowserBeginUpdate2",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34255884,
+      "sprintf": 34155708,
+      "SBQueryEngineAddQueryKey": 34027012,
+      "SBServerListConnectAndQuery": 34032436,
+      "msleep": 33883836,
+      "ServerBrowserThink": 34030228,
+      "qr2_registered_key_list": 34368396,
+      "@10247": 34369512
+    }
+  },
+  "main_020746cc_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_server.c",
+    "function": "StringHash",
+    "version": "2.0/sp2p4+msl",
+    "mode": "arm",
+    "bindings": {
+      "_u32_div_f": 34292084,
+      "__lower_map": 34338792
+    }
+  },
+  "main_02074724_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverlist.c",
+    "function": "ServerListConnect",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "StringHash": 34031308,
+      "strcpy": 34255912,
+      "sprintf": 34155708,
+      "inet_addr": 33882584,
+      "SOC_GetHostByName": 34056220,
+      "socket": 33882112,
+      "connect": 33882268,
+      "closesocket": 33882132,
+      ".bss": 35444924,
+      "@11143": 34369540
+    }
+  },
+  "main_02074b34_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverlist.c",
+    "function": "SBServerListConnectAndQuery",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strlen": 34255884,
+      "ServerListConnect": 34031396,
+      "SetupListChallenge": 34032036,
+      "BufferAddByte": 34031776,
+      "BufferAddIntLE": 34031896,
+      "BufferAddNTS": 34031696,
+      "BufferAddData": 34031984,
+      "BufferAddInt": 34031812,
+      "send": 33882412,
+      "SBServerListDisconnect": 34033176,
+      "gsimalloc": 33886716,
+      "@10935": 34369536
+    }
+  },
+  "main_02075148_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverlist.c",
+    "function": "ParseServer",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "SBServerSetFlags": 34029604,
+      "SBServerSetPrivateAddr": 34029612,
+      "SBServerSetICMPIP": 34029624,
+      "ArrayLength": 33880064,
+      "ArrayNth": 33880072,
+      "SBServerAddIntKeyValue": 34027360,
+      "SBServerAddKeyValue": 34027296,
+      "strlen": 34255884,
+      "SBServerGetState": 34029640,
+      "SBServerSetState": 34029632
+    }
+  },
+  "main_020767e4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/sake/sakeMain.c",
+    "function": "sakeiGetHeaderValueInt",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      "strstr": 34256820,
+      "strlen": 34255884,
+      "sscanf": 34236344,
+      "@9988": 34369748
+    }
+  },
+  "main_02076e20_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/sake/sakeRequestModify.c",
+    "function": "sakeiValidateRequestFields",
+    "version": "2.0/sp2p4+sake9",
+    "mode": "arm",
+    "bindings": {}
+  },
+  "main_02076ed8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/sake/sakeRequestModify.c",
+    "function": "sakeiFillSoapRequestFieldValues",
+    "version": "2.0/sp2p4+transport-retail",
+    "mode": "arm",
+    "bindings": {
+      "gsXmlWriteOpenTag": 33906180,
+      "gsXmlWriteStringElement": 33906456,
+      "gsXmlWriteIntElement": 33906848,
+      "gsXmlWriteCloseTag": 33906308,
+      "gsXmlWriteFloatElement": 33906980,
+      "gsXmlWriteUnicodeStringElement": 33906624,
+      "gsXmlWriteDateTimeElement": 33907308,
+      "gsXmlWriteBase64BinaryElement": 33907124,
+      "@9830": 34370672,
+      "@9831": 34370676,
+      "@9834": 34370704,
+      "@9835": 34370712,
+      "@9832": 34370684,
+      "@9833": 34370696,
+      "@9836": 34370724,
+      "@9837": 34370736,
+      "@9838": 34370748,
+      "@9839": 34370760,
+      "@9840": 34370780,
+      "@9841": 34370800,
+      "@9842": 34370816,
+      "@9843": 34370836
+    }
+  },
+  "main_020775b4_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/sake/sakeRequestRead.c",
+    "function": "sakeiReadOutputRecords",
+    "version": "2.0/sp2p4+sake9",
+    "mode": "arm",
+    "bindings": {
+      "gsXmlMoveToChild": 33908392,
+      "gsXmlCountChildren": 33909976,
+      "gsimalloc": 33886716,
+      "memset": 34245808,
+      "gsXmlMoveToNext": 33908276,
+      "gsXmlReadChildAsInt": 33909124,
+      "gsXmlReadChildAsFloat": 33909628,
+      "gsXmlReadChildAsString": 33908548,
+      "UTF8ToUCS2StringAlloc": 33897720,
+      "strcmp": 34256240,
+      "gsXmlReadChildAsDateTimeElement": 33909320,
+      "gsXmlReadChildAsBase64Binary": 33908860,
+      "gsifree": 33886764,
+      "@10219": 34371568,
+      "@10220": 34371576,
+      "@10221": 34371596,
+      "@10223": 34371620,
+      "@10228": 34371684,
+      "@10222": 34371608,
+      "@10224": 34371628,
+      "@10225": 34371640,
+      "@10226": 34371652,
+      "@10227": 34371664,
+      "@10229": 34371688,
+      "@10230": 34371708,
+      "@10231": 34371724,
+      "@10232": 34371732,
+      "@10233": 34371752
+    }
+  },
+  "ov030_022291f8_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/common/gsPlatformUtil.c",
+    "function": "current_time",
+    "version": "2.0/sp2p4",
+    "mode": "thumb",
+    "bindings": {
+      "OS_GetTick": 34162260,
+      "_ll_udiv": 34291456
+    }
+  },
+  "main_02051e38_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/nonport.c",
+    "function": "gsirealloc",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      ".data": 35444604
+    },
+    "preprocessed": true
+  },
+  "main_02051e50_eur_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/nonport.c",
+    "function": "gsifree",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      ".data": 35444604
+    },
+    "preprocessed": true
+  },
+  "main_02051214_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/nonport.c",
+    "function": "gsirealloc",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      ".data": 35441276
+    },
+    "preprocessed": true
+  },
+  "main_0205122c_usa_gamespy": {
+    "source": "tools/GameSpy/src/GameSpy/nonport.c",
+    "function": "gsifree",
+    "version": "2.0/sp2p4",
+    "mode": "arm",
+    "bindings": {
+      ".data": 35441276
+    },
+    "preprocessed": true
+  }
+}

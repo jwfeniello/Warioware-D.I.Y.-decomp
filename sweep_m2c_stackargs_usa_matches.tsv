@@ -1,0 +1,2 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_020168f8	0x20168f8	arm	184	main_020168f8_usa_m2c_stackargs_sweep_sp2p4_natural_s

@@ -1,0 +1,14 @@
+/orig/
+/extract/
+/asm/
+/build/
+/tools/
+/ida/
+__pycache__/
+*.log
+*.nds
+*.zip
+*.i64
+*.o
+*.elf
+

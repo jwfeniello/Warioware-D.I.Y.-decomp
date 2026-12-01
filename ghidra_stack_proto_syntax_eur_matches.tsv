@@ -1,0 +1,3 @@
+region	module	symbol	address	mode	size	implementation
+eur	ov054	func_ov054_0220edbc	0x220edbc	arm	104	ov054_0220edbc_eur_ghidra_stack_proto_syntax
+eur	ov054	func_ov054_02246dc8	0x2246dc8	arm	124	ov054_02246dc8_eur_ghidra_stack_proto_syntax

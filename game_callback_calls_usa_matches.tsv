@@ -1,0 +1,4 @@
+region	module	symbol	address	mode	size	implementation
+usa	ov002	func_ov002_021e4984	0x21e4984	arm	60	ov002_021e4984_usa_game_callback
+usa	ov016	func_ov016_021e1fcc	0x21e1fcc	arm	76	ov016_021e1fcc_usa_game_callback
+usa	ov005	func_ov005_021fc584	0x21fc584	arm	116	ov005_021fc584_usa_game_callback
