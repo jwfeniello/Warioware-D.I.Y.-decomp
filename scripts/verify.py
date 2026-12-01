@@ -25,7 +25,7 @@ HASHES = {"usa":"0bb4eac0d9227db2739a4534abea71dc443f0e56e8a65ab861d2a3a9e6ee0bd
           "eur":"7d35fd5f26cdeffb85375d6327daeac63fc75191064b24db806134ae94e37316"}
 
 def mw_version(filename):
-    for marker,version in (("_sp1p5_","2.0/sp1p5"),("_dsi12_","dsi/1.2p2"),("_cw12_","1.2/sp4")):
+    for marker,version in (("_sp1p2_","2.0/sp1p2"),("_sp2p3_","2.0/sp2p3"),("_sp1p5_","2.0/sp1p5"),("_dsi12_","dsi/1.2p2"),("_cw12_","1.2/sp4")):
         if marker in filename:
             return version
     return "2.0/sp2p4"

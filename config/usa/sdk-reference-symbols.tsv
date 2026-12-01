@@ -651,10 +651,6 @@ main	0x209b748	148	PMi_CommonCallback	pm.o	NitroSDK-4_2-patch-plus9-20090511.zip
 main	0x209b748	148	PMi_CommonCallback	pm.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libspi_TS0.a
 main	0x209b748	148	PMi_CommonCallback	pm.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libspi_TS100.a
 main	0x209b748	148	PMi_CommonCallback	pm.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libspi_TS200.a
-main	0x209b7dc	192	PMi_TryToSendPxiDataTillSuccess	pm.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libspi.a
-main	0x209b7dc	192	PMi_TryToSendPxiDataTillSuccess	pm.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libspi_TS0.a
-main	0x209b7dc	192	PMi_TryToSendPxiDataTillSuccess	pm.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libspi_TS100.a
-main	0x209b7dc	192	PMi_TryToSendPxiDataTillSuccess	pm.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libspi_TS200.a
 main	0x209ccf0	24	MicWaitBusy	mic.o	NitroSDK-4_2-20071210.zip	NitroSDK/lib/ARM9-TS/Release/libspi.a
 main	0x209ccf0	24	MicWaitBusy	mic.o	NitroSDK-4_2-20071210.zip	NitroSDK/lib/ARM9-TS/Release/libspi.thumb.a
 main	0x209ccf0	24	MicWaitBusy	mic.o	NitroSDK-4_2-20071210.zip	NitroSDK/lib/ARM9-TS/Release/libspi_TS0.a
@@ -684,7 +680,6 @@ ov030	0x220dbc0	96	MakeAroundList	makelist.o	NitroDWC-3_1-plus6-20090131.zip	Nit
 ov030	0x220dc20	236	MakeStealthList	makelist.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220dd0c	264	MakeUserList	makelist.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220de14	144	MakeDifferChannelList	makelist.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
-ov030	0x220dfc4	196	DWCi_AC_SearchAP	search.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220e588	196	NextSearchCheck	search.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220ec50	136	CheckSetDNS	test.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220f124	360	db64	shop_usb.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
@@ -720,8 +715,6 @@ ov030	0x223e494	812	DWCi_WINlInitEx	window.o	NitroDWC-3_1-plus6-20090131.zip	Nit
 ov030	0x223eb30	424	disp	window.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2242ab8	296	taskFade	effect.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2243a1c	260	readKey	input.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x2244004	104	DWCi_TPlGet	input.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x224406c	124	DWCi_IPTlCheckFold	input.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2244974	276	DWCi_TSKlInit	task.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2245a7c	280	addHdrList	nhttp_control.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
 ov030	0x2245d60	180	NHTTPi_setReqQueue	nhttp_list.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
