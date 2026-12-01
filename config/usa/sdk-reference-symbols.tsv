@@ -677,7 +677,6 @@ ov030	0x220d074	108	UpDateList	beacon.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC
 ov030	0x220d0e0	240	SortList	beacon.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220d4d4	412	GetConnectType	connect.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220dbc0	96	MakeAroundList	makelist.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
-ov030	0x220dc20	236	MakeStealthList	makelist.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220dd0c	264	MakeUserList	makelist.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220de14	144	MakeDifferChannelList	makelist.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220e588	196	NextSearchCheck	search.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
