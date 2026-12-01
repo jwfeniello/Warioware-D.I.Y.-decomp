@@ -14,7 +14,7 @@ from modules import ROOT,modules
 from m2c_matches import COLUMNS,compile_subset,emit,prepare
 from m2c_sweep import EXTRA,byte_addresses
 from verify import match_rows,resolve_at
-from verify import mw_optimization
+from verify import backend_flags, mw_optimization
 from compiler_feedback import opt_tag
 
 def distance(data,original,mode):
@@ -65,7 +65,7 @@ def reloc_distance(data,original,mode,addr):
 
 def score_batch(path,structs,items,mode):
     flag=mw_optimization(path.name)
-    objs=compile_subset(path,structs,items,mode,[flag,*EXTRA])
+    objs=compile_subset(path,structs,items,mode,[flag,*EXTRA,*backend_flags(path.name)])
     for ident,obj in objs.items():
         row,source,decls,wanted=items[ident]
         output=resolve_at(obj,int(row[3],16))

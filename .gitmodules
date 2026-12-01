@@ -1,0 +1,33 @@
+[submodule "tools/GameSpy"]
+	path = tools/GameSpy
+	url = https://github.com/nitrocaster/GameSpy.git
+[submodule "tools/NitroDWC"]
+	path = tools/NitroDWC
+	url = https://github.com/ntrtwl/NitroDWC.git
+[submodule "tools/NitroSDK"]
+	path = tools/NitroSDK
+	url = https://github.com/ntrtwl/NitroSDK.git
+[submodule "tools/NitroSystem"]
+	path = tools/NitroSystem
+	url = https://github.com/ntrtwl/NitroSystem.git
+[submodule "tools/NitroWiFi"]
+	path = tools/NitroWiFi
+	url = https://github.com/ntrtwl/NitroWiFi.git
+[submodule "tools/aletheia"]
+	path = tools/aletheia
+	url = https://github.com/Project-Holon/aletheia.git
+[submodule "tools/awds"]
+	path = tools/awds
+	url = https://github.com/sturmds/advance-wars-dual-strike-decomp.git
+[submodule "tools/khdays"]
+	path = tools/khdays
+	url = https://github.com/Yokimitsuro/khdays-decomp.git
+[submodule "tools/pokebw2"]
+	path = tools/pokebw2
+	url = https://github.com/fuddlesworth/pokebw2.git
+[submodule "tools/pokediamond"]
+	path = tools/pokediamond
+	url = https://github.com/pret/pokediamond.git
+[submodule "tools/sonicrush"]
+	path = tools/sonicrush
+	url = https://github.com/RushRE/SonicRushAdventure-Decomp.git

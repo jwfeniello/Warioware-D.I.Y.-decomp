@@ -11,8 +11,8 @@ from collections import defaultdict
 from pathlib import Path
 
 from modules import ROOT, modules
-from verify import HASHES, address_functions, compile_c, functions_in_object, resolve_at
-from runtime_calls import bind_runtime
+from verify import HASHES, verify, resolve_at
+from index_matches import index as write_index
 
 
 def arm_object(path, entries):
@@ -55,10 +55,11 @@ def sha(data):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--checkout", type=Path, default=ROOT)
     ap.add_argument("--objdiff", required=True, type=Path)
     args = ap.parse_args()
-    checkout = args.checkout.resolve()
+    checkout = ROOT
+    (plain,reloc), records = verify(False, regions=["usa"])
+    write_index(records)
     assert sha((ROOT/"orig/usa/game.nds").read_bytes()) == HASHES["usa"]
     index = checkout/"functions.tsv"
     with index.open(newline="", encoding="utf8") as stream:
@@ -70,8 +71,8 @@ def main():
         for symbol, mode, size, addr in m.symbols:
             row = rows.get((m.name,addr))
             key = row["source"].split("#")[0] if row else ""
-            if not key.startswith("src/") or not (checkout/key).is_file():
-                key = ""
+            if row and (not key or not (checkout/key).is_file()):
+                raise ValueError(f"Missing source for {symbol}: {key}")
             raw = m.data[addr-m.base:addr-m.base+size]
             groups[key].append((m.name, symbol, mode, raw, addr, row["implementation"] if row else ""))
     cli = args.objdiff.resolve()
@@ -80,22 +81,13 @@ def main():
         missing=defaultdict(list)
         units=[]
         for i,(source,entries) in enumerate(sorted(groups.items())):
-            plain,reloc={},{}
-            if source:
-                path=checkout/source
-                mode=path.stem.rsplit("_",1)[-1]
-                if mode in ("arm","thumb"):
-                    # Recompile the actual public source for independent measurement.
-                    obj=work/"compiled.o"
-                    compile_c(path,mode,obj,quiet=True)
-                    plain=functions_in_object(obj)
-                    if path.name.startswith(("mw_calls","clang_calls")):
-                        reloc={name:bind_runtime(name,item) for name,item in address_functions(obj).items()}
             targets=[];bases=[]
             for mod,sym,mode,raw,addr,impl in entries:
                 compiled=resolve_at(reloc[impl],addr) if impl in reloc else plain.get(impl)
                 name=f"{mod}_{addr:08x}"
-                if compiled is None or compiled!=raw:
+                if source and compiled != raw:
+                    raise ValueError(f"Compiled bytes differ for {name} in {source}")
+                if not source:
                     missing[(mod,mode)].append((name,mode,raw))
                     continue
                 targets.append((name,mode,raw))

@@ -35,7 +35,7 @@ def main():
         source = meta.get("source_path")
         if source:
             path = (ROOT / source).resolve()
-            check(path.is_relative_to(ROOT/"src") and path.is_file(), f"Missing source {source}")
+            check(any(path.is_relative_to(ROOT/d) for d in ("src", "sdk_layouts", "tools")) and path.is_file(), f"Missing source {source}")
             digest = hashlib.sha256(path.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
             check(stamps.get(source)==digest, f"Regenerate the objdiff snapshot for {source}")
             sources.add(source)

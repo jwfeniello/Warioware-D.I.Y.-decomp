@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Fetch pinned SDK and middleware sources
+        run: python3 scripts/checkout_report_sources.py
       - name: Check objdiff measurements against the USA source and symbols
         run: python3 scripts/publish_usa_report.py
       - uses: actions/upload-artifact@v4

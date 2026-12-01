@@ -21,8 +21,8 @@ REPOS = {
 def fetch():
     for name,(repo,commit) in REPOS.items():
         directory=ROOT/"tools"/name
-        if not directory.exists():
-            directory.mkdir(parents=True)
+        if not (directory/".git").exists():
+            directory.mkdir(parents=True,exist_ok=True)
             subprocess.run(["git","init","-q",directory],check=True)
             subprocess.run(["git","-C",directory,"remote","add","origin",f"https://github.com/{repo}.git"],check=True)
             subprocess.run(["git","-C",directory,"fetch","-q","--depth=1","origin",commit],check=True)

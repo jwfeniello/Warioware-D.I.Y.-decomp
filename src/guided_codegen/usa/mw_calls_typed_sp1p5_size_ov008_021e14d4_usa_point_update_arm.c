@@ -1,0 +1,216 @@
+/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned short u16;
+typedef short s16;
+typedef unsigned char u8;
+typedef signed char s8;
+
+typedef long long s64;
+typedef unsigned long long u64;
+typedef float f32;
+typedef double f64;
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+typedef s64 M2C_UNK64;
+#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#define NULL 0
+#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
+    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
+}
+static inline s32 MULT_HI(s32 a, s32 b) {
+    return (s32)((u64)((s64)a * b) >> 32);
+}
+static inline u32 MULTU_HI(u32 a, u32 b) {
+    return (u32)(((u64)a * b) >> 32);
+}
+#define CLZ(value) __clz(value)
+
+#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+extern M2C_UNK target_020bfc00;
+extern M2C_UNK target_020c94f4;
+extern M2C_UNK target_020ca010;
+extern M2C_UNK target_0219f010;
+extern M2C_UNK target_0219f920;
+extern M2C_UNK target_021a0a6c;
+extern M2C_UNK target_021a0ae4;
+extern M2C_UNK target_021a0af8;
+extern M2C_UNK target_021a0b20;
+extern M2C_UNK target_021a0b34;
+extern M2C_UNK target_021a0b48;
+extern M2C_UNK target_021a0b5c;
+extern M2C_UNK target_021a2d24;
+extern M2C_UNK target_021a2d4c;
+extern M2C_UNK target_021a2d5f;
+extern M2C_UNK target_021a33da;
+extern M2C_UNK target_021b5d24;
+extern M2C_UNK target_021b5e14;
+extern M2C_UNK target_021c3d24;
+extern M2C_UNK target_021cad24;
+extern M2C_UNK target_021cb854;
+extern M2C_UNK target_021e5540;
+extern M2C_UNK target_021e56d0;
+extern M2C_UNK target_021e56dc;
+extern M2C_UNK target_021e56f4;
+extern M2C_UNK target_021e5700;
+extern M2C_UNK target_021e5da6;
+extern M2C_UNK target_021e5da8;
+extern M2C_UNK target_021e63a4;
+extern M2C_UNK target_021e63b0;
+extern M2C_UNK target_021e63c0;
+extern M2C_UNK target_021e63d0;
+extern M2C_UNK target_021e6448;
+extern M2C_UNK target_021e6458;
+extern M2C_UNK target_021e6468;
+extern M2C_UNK target_021e6474;
+extern M2C_UNK target_021e64c4;
+extern M2C_UNK target_021e64d4;
+extern s16 target_020c0b5c;
+extern s16 target_021a2b78;
+extern s32 target_01ff82f0();
+extern s32 target_01ff8364();
+extern s32 target_01ff8540();
+extern s32 target_0200136c();
+extern s32 target_0200274c();
+extern s32 target_02003b50();
+extern s32 target_02003e9c();
+extern s32 target_02005b84();
+extern s32 target_02005ba4();
+extern s32 target_02005bb0();
+extern s32 target_02005f30();
+extern s32 target_02005f8c();
+extern s32 target_0200604c();
+extern s32 target_020075e0();
+extern s32 target_02007a58();
+extern s32 target_02007eb0();
+extern s32 target_02007f08();
+extern s32 target_020085c0();
+extern s32 target_020088e0();
+extern s32 target_02008c18();
+extern s32 target_02008c44();
+extern s32 target_02008d08();
+extern s32 target_02008dec();
+extern s32 target_02008e20();
+extern s32 target_02008fe0();
+extern s32 target_02009380();
+extern s32 target_02009b20();
+extern s32 target_02009b8c();
+extern s32 target_0200aa2c();
+extern s32 target_0200aff0();
+extern s32 target_0200b288();
+extern s32 target_0200b360();
+extern s32 target_0200c2e0();
+extern s32 target_0200c390();
+extern s32 target_0200c3cc();
+extern s32 target_0200d730();
+extern s32 target_0200d75c();
+extern s32 target_0200d814();
+extern s32 target_0200d840();
+extern s32 target_0200e47c();
+extern s32 target_0200e4a4();
+extern s32 target_0200e560();
+extern s32 target_0200ea20();
+extern s32 target_0200ee2c();
+extern s32 target_0200ef44();
+extern s32 target_0200ef78();
+extern s32 target_0200f084();
+extern s32 target_0200f144();
+extern s32 target_0200f274();
+extern s32 target_0200f3b4();
+extern s32 target_0200f5e0();
+extern s32 target_0200f610();
+extern s32 target_0200f640();
+extern s32 target_0200f67c();
+extern s32 target_02010eb0();
+extern s32 target_020114b0();
+extern s32 target_020118bc();
+extern s32 target_02011960();
+extern s32 target_02012198();
+extern s32 target_020176c4();
+extern s32 target_0202a3dc();
+extern s32 target_0202a3f0();
+extern s32 target_0202b244();
+extern s32 target_0202b26c();
+extern s32 target_0202b2c0();
+extern s32 target_0202be60();
+extern s32 target_0202c25c();
+extern s32 target_0202d410();
+extern s32 target_0202da58();
+extern s32 target_0202e7c0();
+extern s32 target_0202e96c();
+extern s32 target_02031ebc();
+extern s32 target_02031f18();
+extern s32 target_020320d0();
+extern s32 target_020320e8();
+extern s32 target_02035678();
+extern s32 target_02035ad4();
+extern s32 target_020378f8();
+extern s32 target_02037bd4();
+extern s32 target_02038ca0();
+extern s32 target_02038cf0();
+extern s32 target_02038d04();
+extern s32 target_02038de4();
+extern s32 target_02039d4c();
+extern s32 target_02039df4();
+extern s32 target_0203ac8c();
+extern s32 target_0203b2e8();
+extern s32 target_020955c4();
+extern s32 target_020956d8();
+extern s32 target_021a0ad0;
+extern s32 target_021a2760;
+extern s32 target_021a2bb4;
+extern s32 target_021a2bec;
+extern s32 target_021a2bf0;
+extern s32 target_021a2c24;
+extern s32 target_021a2c34;
+extern s32 target_021a5850;
+extern s32 target_021dfc30();
+extern s32 target_021dfd6c();
+extern s32 target_021e2464();
+extern s32 target_021e2b20();
+extern s32 target_021e2c6c();
+extern s32 target_021e2d8c();
+extern s32 target_021e2f18();
+extern s32 target_021e3118();
+extern s32 target_021e3244();
+extern s32 target_021e3578();
+extern s32 target_021e37c8;
+extern s32 target_021e39c8;
+extern s32 target_021e3e48;
+extern s32 target_021e46c8;
+extern s32 target_021e5b64;
+extern s32 target_021e5c64;
+extern s32 target_021e5da4;
+extern s32 target_021e6064;
+extern s32 target_021e63e0;
+extern s32 target_021e63f0;
+extern s32 target_021e6400;
+extern s32 target_021e6410;
+extern s32 target_021e6420;
+extern s32 target_021e6434;
+extern s32 target_021e6488;
+extern s32 target_021e649c;
+extern s32 target_021e64b0;
+extern s32 target_021e6514;
+extern void *target_021cb850;
+
+void ov008_021e14d4_usa_point_update(void *arg0, void *arg1) {
+    M2C_UNK outgoing_8;
+    M2C_UNK outgoing_4;
+    s32 outgoing_0;
+    s32 temp_r1;
+
+    outgoing_0 = 0;
+    target_02037bd4((s32) arg0, arg1, 0U, 1, outgoing_0);
+    target_0200f274(arg0 + 0x38, 8U);
+    {
+        struct Point { s32 x, y; } point;
+        point.x = VOL_FIELD(&target_021e5540, s32 *, 0x138);
+        point.y = VOL_FIELD(&target_021e5540, s32 *, 0x13C) - 0x70;
+        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0xEC)) = point;
+    }
+    VOL_FIELD(arg0, u8 *, 0xCB0) = (u8) (VOL_FIELD(arg0, u8 *, 0xCB0) & ~1);
+}
