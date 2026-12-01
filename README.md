@@ -10,7 +10,7 @@ The recovered C and C++ code is in [src](src). Use the [function index](function
 
 ## Progress
 
-The latest USA development build matches **47.08% of ARM9 function bytes** (1,032,172 of 2,192,410), across 7,780 functions. The 50% milestone is 64,033 bytes away.
+The latest USA development build matches **47.47% of ARM9 function bytes** (1,040,808 of 2,192,410), across 7,838 functions. The 50% milestone is 55,397 bytes away.
 
 ## Build
 
