@@ -302,3 +302,11 @@ usa	main	func_0204f410	0x204f410	arm	100	main_0204f410_usa_object_setup
 usa	ov030	func_ov030_0224606c	0x224606c	arm	92	ov030_0224606c_usa_setupGetcharFromHdrRecvBuf
 usa	ov030	func_ov030_02233234	0x2233234	arm	76	ov030_02233234_usa_dispFocus
 usa	ov019	func_ov019_021fd3ac	0x21fd3ac	arm	316	ov019_021fd3ac_usa_grid_bounds
+usa	ov030	func_ov030_02246c4c	0x2246c4c	arm	84	ov030_02246c4c_usa_NHTTPi_cancelAllRequests
+usa	ov030	func_ov030_02245e14	0x2245e14	arm	88	ov030_02245e14_usa_NHTTPi_findReqQueue
+usa	ov030	func_ov030_02249e18	0x2249e18	arm	708	ov030_02249e18_usa_DWCi_NdGetFileListAsync
+usa	ov030	func_ov030_02249488	0x2249488	arm	256	ov030_02249488_usa_DWCi_Ndi_getApInfo
+usa	ov030	func_ov030_0224a2ac	0x224a2ac	arm	84	ov030_0224a2ac_usa_DWCi_Ndi_response_count
+usa	main	func_0201f248	0x201f248	arm	168	main_0201f248_usa_return_path
+usa	ov030	func_ov030_02245930	0x2245930	arm	200	ov030_02245930_usa_return_path
+usa	ov030	func_ov030_02245000	0x2245000	arm	136	ov030_02245000_usa_DWC_Acc_CreateFriendKey

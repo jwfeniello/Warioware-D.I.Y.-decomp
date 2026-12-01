@@ -8,11 +8,11 @@ The full build uses the pinned Git submodules below. The function index records 
 | [NitroDWC](https://github.com/ntrtwl/NitroDWC/tree/9136bfa0bf3a5123ce560e6cd47017456e4c130b) | 314 | 62,280 |
 | [NitroSDK](https://github.com/ntrtwl/NitroSDK/tree/1302d791946b31809527a343b2c5d84f1c85111d) | 396 | 72,896 |
 | [NitroSystem](https://github.com/ntrtwl/NitroSystem/tree/d636fb5d2b212e8736f09859fff447be2bd0ac85) | 154 | 27,188 |
-| [NitroWiFi](https://github.com/ntrtwl/NitroWiFi/tree/9b762d812906b941d9e2d35cf16be7a44586a884) | 140 | 30,200 |
+| [NitroWiFi](https://github.com/ntrtwl/NitroWiFi/tree/9b762d812906b941d9e2d35cf16be7a44586a884) | 141 | 30,916 |
 | [aletheia](https://github.com/Project-Holon/aletheia/tree/47a6f2793f623d0ee27a646a9f88ac803ace7aec) | 36 | 3,180 |
 | [awds](https://github.com/sturmds/advance-wars-dual-strike-decomp/tree/47864817dc01b491422fe6e9f02c8be6752efa7e) | 1 | 52 |
 | [khdays](https://github.com/Yokimitsuro/khdays-decomp/tree/93535afd7ca082f3d856bbf1cadae65be16d44ba) | 9 | 2,112 |
-| [pokebw2](https://github.com/fuddlesworth/pokebw2/tree/0d9be105b563c48dbff260a1e8d2e127f91ae35b) | 772 | 191,026 |
+| [pokebw2](https://github.com/fuddlesworth/pokebw2/tree/0d9be105b563c48dbff260a1e8d2e127f91ae35b) | 774 | 191,228 |
 | [pokediamond](https://github.com/pret/pokediamond/tree/b623abef1b4dfe204ca50aab42447ac00c134290) | 1 | 92 |
 | [sonicrush](https://github.com/RushRE/SonicRushAdventure-Decomp/tree/fb9b7e4dd9b5babbc114d6165f0279352bd11ecc) | 3 | 1,928 |
 

@@ -10300,6 +10300,18 @@
     "source": "tools/NitroWiFi/libraries/cps/src/network.c",
     "version": "2.0/sp2p4+variadic"
   },
+  "main_0207d94c_usa_sdk": {
+    "bindings": {
+      ".bss": 35445572,
+      "MI_CpuCopy8": 34166488,
+      "OS_GetTick": 34162260,
+      "fragtable": 35446380
+    },
+    "function": "check_frag",
+    "mode": "arm",
+    "source": "tools/NitroWiFi/libraries/cps/src/network.c",
+    "version": "2.0/sp1p2+variadic"
+  },
   "main_0207d9a4_eur_sdk": {
     "bindings": {
       ".bss": 35448900,
@@ -22929,6 +22941,31 @@
     "source": "tools/NitroSDK/libraries/spi/src/mic.c",
     "version": "2.0/sp1p5"
   },
+  "main_0209bd10_usa_sdk": {
+    "bindings": {
+      "CTRDG_IsExisting": 34232820,
+      "OS_DisableInterrupts": 34163564,
+      "OS_DisableIrqMask": 34154572,
+      "OS_Halt": 34164432,
+      "OS_IsTickAvailable": 34162140,
+      "OS_RestoreInterrupts": 34163584,
+      "OS_SetIrqMask": 34154480,
+      "OS_SpinWait": 34163676,
+      "PM_ForceToPowerOff": 34192356,
+      "PM_GetBackLight": 34192516,
+      "PM_GetLCDPower": 34194004,
+      "PM_SetBackLight": 34192144,
+      "PMi_ExecuteList": 34194304,
+      "PMi_SendSleepStart": 34191516,
+      "PMi_SetLCDPower": 34193436,
+      "PMi_SetLED": 34191956,
+      "pmState": 35481292
+    },
+    "function": "PM_GoSleepMode",
+    "mode": "arm",
+    "source": "tools/NitroSDK/libraries/spi/src/pm.c",
+    "version": "2.0/sp1p2+pm-plus9"
+  },
   "main_0209be6c_eur_sdk": {
     "bindings": {
       ".bss": 35484588,
@@ -32941,6 +32978,28 @@
     "mode": "thumb",
     "source": "tools/pokebw2/lib/dwcutil/src/atermset.c",
     "version": "2.0/sp1p5"
+  },
+  "ov030_02228834_usa_sdk": {
+    "bindings": {
+      "MD5Transform": 35817729,
+      "MD5_memcpy": 35819937
+    },
+    "function": "MY_MD5Update",
+    "mode": "thumb",
+    "source": "tools/pokebw2/lib/dwcutil/src/atermset.c",
+    "version": "2.0/sp1p2"
+  },
+  "ov030_022288ac_usa_sdk": {
+    "bindings": {
+      "Encode": 35819849,
+      "MD5_memset": 35819961,
+      "MY_MD5Update": 35817525,
+      "PADDING": 35981948
+    },
+    "function": "MY_MD5Final",
+    "mode": "thumb",
+    "source": "tools/pokebw2/lib/dwcutil/src/atermset.c",
+    "version": "2.0/sp1p2"
   },
   "ov030_02228900_usa_sdk": {
     "bindings": {

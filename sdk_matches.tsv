@@ -3880,3 +3880,7 @@ usa	ov030	func_ov030_02224eb4	0x2224eb4	thumb	12	ov030_02224eb4_usa_sdk
 usa	ov030	func_ov030_022450a8	0x22450a8	arm	68	ov030_022450a8_usa_sdk
 usa	main	func_0208425c	0x208425c	arm	480	main_0208425c_usa_sdk
 usa	ov030	func_ov030_02248fcc	0x2248fcc	arm	248	ov030_02248fcc_usa_sdk
+usa	ov030	func_ov030_02228834	0x2228834	thumb	118	ov030_02228834_usa_sdk
+usa	ov030	func_ov030_022288ac	0x22288ac	thumb	84	ov030_022288ac_usa_sdk
+usa	main	func_0207d94c	0x207d94c	arm	716	main_0207d94c_usa_sdk
+usa	main	func_0209bd10	0x209bd10	arm	780	main_0209bd10_usa_sdk

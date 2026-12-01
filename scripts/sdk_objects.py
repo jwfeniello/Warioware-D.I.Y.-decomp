@@ -108,6 +108,17 @@ def build(source,mode="arm",version="2.0/sp2p4",force=False,debug=False,command_
         profile=profile.removeprefix("gp12").removeprefix("-")
         source=gp_source(source,classic=profile.startswith("classic"))
         profile=profile.removeprefix("classic").removeprefix("-")
+    if profile=="pm-plus9":
+        from gamespy_revision import stage
+        if source != ROOT/"tools/NitroSDK/libraries/spi/src/pm.c":
+            raise ValueError(source)
+        text=source.read_text()
+        start=text.index("void PM_GoSleepMode (")
+        end=text.index("\n#define PMi_WAIT_FRAME",start)
+        replacement=(ROOT/"sdk_layouts/nitrosdk/pm_sleep.c").read_text()
+        includes.insert(0,source.parent)
+        source=stage(ROOT/"build/sdk-variants/pm-plus9/pm.c",text[:start]+replacement+text[end:])
+        profile=""
     if profile=="wifiui":
         from gamespy_revision import stage
         if library!="pokebw2" or rel.parts[1]!="dwcutilui":raise ValueError(source)

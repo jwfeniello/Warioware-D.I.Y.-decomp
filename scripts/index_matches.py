@@ -31,6 +31,8 @@ def index(records=None):
         if sdk.exists():
             for name,info in json.loads(sdk.read_text()).items():
                 source=info["source"]
+                if info["version"].endswith("+pm-plus9"):
+                    source="sdk_layouts/nitrosdk/pm_sleep.c"
                 if info["version"]=="aletheia-layout":
                     source=source.replace("tools/aletheia/","sdk_layouts/aletheia/",1)
                 if info["version"].endswith("+ds-source"):
