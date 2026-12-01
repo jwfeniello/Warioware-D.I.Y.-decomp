@@ -1,0 +1,21 @@
+name: USA objdiff report
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check objdiff measurements against the USA source and symbols
+        run: python3 scripts/publish_usa_report.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UORE_report
+          path: build/usa/report.json
+          if-no-files-found: error
