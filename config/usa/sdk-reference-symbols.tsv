@@ -776,7 +776,6 @@ ov030	0x220f124	360	db64	shop_usb.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib
 ov030	0x220f2a0	748	WDSScanCallback	wds.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcac.a
 ov030	0x220f920	824	DWC_AC_ProcessGetWDSInfo	nintendospot.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcac.a
 ov030	0x2210bc4	688	DWC_Auth_GetCalInfoFromWiFiInfo	dwc_cal.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
-ov030	0x2211658	796	DWCi_Http_Thread	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x2211a28	192	DWCi_Http_WriteBasicHeader	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2211a28	192	DWCi_Http_WriteBasicHeader	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2211bc4	268	DWC_Http_Add_PostBase64Item	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a

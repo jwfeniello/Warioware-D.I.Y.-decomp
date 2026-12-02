@@ -522,3 +522,4 @@ usa	ov030	func_ov030_0221a554	0x221a554	arm	596	ov030_0221a554_usa_RecvAuthMessa
 usa	ov030	func_ov030_02210514	0x2210514	arm	472	ov030_02210514_usa_AuthParseHttp
 usa	ov030	func_ov030_02213d40	0x2213d40	arm	212	ov030_02213d40_usa_SvlProcess
 usa	ov030	func_ov030_02213e14	0x2213e14	arm	584	ov030_02213e14_usa_SvlParseHttp
+usa	ov030	func_ov030_02211658	0x2211658	arm	796	ov030_02211658_usa_HttpThread
