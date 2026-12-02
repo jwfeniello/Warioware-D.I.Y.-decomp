@@ -551,3 +551,8 @@ usa	ov022	func_ov022_021eae48	0x21eae48	arm	332	ov022_021eae48_usa_InitSceneSpri
 usa	ov024	func_ov024_021ef100	0x21ef100	arm	128	ov024_021ef100_usa_SelectPrimaryResource
 usa	ov024	func_ov024_021ef3c0	0x21ef3c0	arm	136	ov024_021ef3c0_usa_SelectPrimaryEntry
 usa	ov024	func_ov024_021ef448	0x21ef448	arm	136	ov024_021ef448_usa_SelectSecondaryEntry
+usa	ov020	func_ov020_021e2fb0	0x21e2fb0	arm	100	ov020_021e2fb0_usa_AdvanceScenePosition
+usa	ov020	func_ov020_021e2f4c	0x21e2f4c	arm	100	ov020_021e2f4c_usa_AdvanceLoopingScenePosition
+usa	ov020	func_ov020_021e118c	0x21e118c	arm	100	ov020_021e118c_usa_AdvanceAlternateScenePosition
+usa	ov018	func_ov018_021f4ca0	0x21f4ca0	arm	64	ov018_021f4ca0_usa_SetSoundSlotParameter
+usa	ov018	func_ov018_021f4ce0	0x21f4ce0	arm	64	ov018_021f4ce0_usa_SetSoundSlotSelection
