@@ -1148,3 +1148,12 @@ usa	main	func_0200fab4	0x200fab4	arm	188	main_0200fab4_usa_ConfigureWidgetPriori
 usa	main	func_02010b08	0x2010b08	arm	216	main_02010b08_usa_SortThreeWidgets
 usa	main	func_02010028	0x2010028	arm	28	main_02010028_usa_InitializeReverseWidgetEnd
 usa	main	func_0200fef8	0x200fef8	arm	168	main_0200fef8_usa_UpdateChildWidgetsWithTime
+usa	main	func_0201153c	0x201153c	arm	336	main_0201153c_usa_FindHitChildWidget
+usa	main	func_0201e46c	0x201e46c	arm	60	main_0201e46c_usa_HasChannelEntries
+usa	main	func_0201e4a8	0x201e4a8	arm	52	main_0201e4a8_usa_HasChannelRequest
+usa	main	func_0201ef4c	0x201ef4c	arm	40	main_0201ef4c_usa_ReadChannelStateFlag
+usa	main	func_0201f020	0x201f020	arm	40	main_0201f020_usa_LatchChannelFlag
+usa	main	func_0201ebe0	0x201ebe0	arm	68	main_0201ebe0_usa_UpdateChannelPendingFlag
+usa	main	func_0201e908	0x201e908	arm	120	main_0201e908_usa_ClearChannelEntries
+usa	main	func_0201ef74	0x201ef74	arm	104	main_0201ef74_usa_RequestChannelState
+usa	main	func_0201ce94	0x201ce94	arm	148	main_0201ce94_usa_DispatchChannelEntry
