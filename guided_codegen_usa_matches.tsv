@@ -1140,3 +1140,6 @@ usa	main	func_020014bc	0x20014bc	arm	192	main_020014bc_usa_UpdatePositivePriorit
 usa	main	func_02001604	0x2001604	arm	192	main_02001604_usa_UpdateNonpositivePriorityChildren
 usa	main	func_02002e78	0x2002e78	arm	132	main_02002e78_usa_ReadCardResponseWords
 usa	main	func_02003178	0x2003178	arm	252	main_02003178_usa_PrepareCardTransfer
+usa	main	func_0200ffb8	0x200ffb8	arm	40	main_0200ffb8_usa_InitializeReverseResourceCursor
+usa	main	func_0200c574	0x200c574	arm	160	main_0200c574_usa_InterpolateCosineEnvelope
+usa	main	func_0200c614	0x200c614	arm	172	main_0200c614_usa_InterpolateSquaredPhaseEnvelope
