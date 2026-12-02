@@ -8489,6 +8489,7 @@ usa	main	0x2075558	arm	1068	func_02075558	main_02075558_usa_sdk	tools/pokebw2/li
 usa	ov030	0x2220b54	arm	1068	func_ov030_02220b54	ov030_02220b54_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_ProcessOptMinComp
 usa	main	0x2082d44	arm	1052	func_02082d44	main_02082d44_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/md5.c#CPSi_md5_block
 usa	main	0x2019254	arm	1048	func_02019254	main_02019254_usa_DecodeRecordBlock	src/guided_codegen/usa/mw_calls_typed_size_main_02019254_usa_DecodeRecordBlock_arm.cpp#L23
+usa	main	0x202df5c	arm	1044	func_0202df5c	main_0202df5c_usa_IsMicrogameObjectReferenced	src/guided_codegen/usa/mw_calls_typed_size_main_0202df5c_usa_IsMicrogameObjectReferenced_arm.cpp#L12
 usa	ov017	0x21e94ac	arm	1028	func_ov017_021e94ac	ov017_021e94ac_usa_recovered_types	src/guided_codegen/usa/mw_calls_typed_ov017_021e94ac_usa_recovered_types_arm.c#L156
 usa	ov023	0x21e8a2c	arm	1028	func_ov023_021e8a2c	ov023_021e8a2c_usa_recovered_operand	src/guided_codegen/usa/mw_calls_typed_o2p_ov023_021e8a2c_usa_recovered_operand_arm.c#L976
 usa	ov025	0x21e8864	arm	1024	func_ov025_021e8864	ov025_021e8864_usa_deleting	src/destructor_pairs/usa/mw_calls_typed_ov025_021e8864_usa_deleting_arm.c#L72
@@ -12023,7 +12024,9 @@ usa	main	0x201b0d4	arm	100	func_0201b0d4	main_0201b0d4_usa_ghidra	src/ghidra/usa
 usa	main	0x201be58	arm	100	func_0201be58	main_0201be58_usa_m2c_sweep_sp2p4_frame_18_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_frames_main_00760_arm.c#L91
 usa	main	0x201dc84	arm	100	func_0201dc84	main_0201dc84_usa_ghidra_stack	src/ghidra_stack/usa/mw_calls_typed_ghidra_main_0201dc84_usa_ghidra_stack_arm.c#L62
 usa	main	0x2020d9c	arm	100	func_02020d9c	main_02020d9c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00960_arm.c#L88
+usa	main	0x2021e3c	arm	100	func_02021e3c	main_02021e3c_usa_CopySessionEntries	src/guided_codegen/usa/mw_calls_typed_size_main_02021e3c_usa_CopySessionEntries_arm.cpp#L7
 usa	main	0x2022154	arm	100	func_02022154	main_02022154_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01000_arm.c#L111
+usa	main	0x2022e04	arm	100	func_02022e04	main_02022e04_usa_IsSessionModeReady	src/guided_codegen/usa/mw_calls_typed_size_main_02022e04_usa_IsSessionModeReady_arm.cpp#L7
 usa	main	0x202453c	arm	100	func_0202453c	main_0202453c_usa_backend	src/backend/usa/mw_calls_typed_backend_ulocal_main_0202453c_usa_backend_arm.c#L61
 usa	main	0x2024a88	arm	100	func_02024a88	main_02024a88_usa_ghidra_stack	src/ghidra_stack/usa/mw_calls_typed_ghidra_main_02024a88_usa_ghidra_stack_arm.c#L63
 usa	main	0x202695c	arm	100	func_0202695c	main_0202695c_usa_InitLidState	src/guided_codegen/usa/mw_calls_typed_size_main_0202695c_usa_InitLidState_arm.cpp#L10

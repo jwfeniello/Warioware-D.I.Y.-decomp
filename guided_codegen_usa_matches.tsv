@@ -1165,3 +1165,6 @@ usa	main	func_0201e300	0x201e300	arm	304	main_0201e300_usa_QueueChannelTransitio
 usa	main	func_0201e050	0x201e050	arm	284	main_0201e050_usa_SelectMatchingChannelPeer
 usa	main	func_0201d52c	0x201d52c	arm	116	main_0201d52c_usa_LookupChannelCallback
 usa	main	func_0201e4dc	0x201e4dc	arm	1068	main_0201e4dc_usa_UpdateChannelState
+usa	main	func_02021e3c	0x2021e3c	arm	100	main_02021e3c_usa_CopySessionEntries
+usa	main	func_02022e04	0x2022e04	arm	100	main_02022e04_usa_IsSessionModeReady
+usa	main	func_0202df5c	0x202df5c	arm	1044	main_0202df5c_usa_IsMicrogameObjectReferenced
