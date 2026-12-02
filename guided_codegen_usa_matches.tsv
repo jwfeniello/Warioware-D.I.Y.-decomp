@@ -1216,3 +1216,4 @@ usa	ov014	func_ov014_021dfc24	0x21dfc24	arm	264	ov014_021dfc24_usa_ReleaseSceneR
 usa	ov008	func_ov008_021dfc30	0x21dfc30	arm	316	ov008_021dfc30_usa_ReleaseSceneResources
 usa	ov002	func_ov002_021e1964	0x21e1964	arm	500	ov002_021e1964_usa_ReleaseSceneResources
 usa	ov024	func_ov024_021eed68	0x21eed68	arm	512	ov024_021eed68_usa_ReleaseScenePanelResources
+usa	ov012	func_ov012_021e1ae8	0x21e1ae8	arm	244	ov012_021e1ae8_usa_ShowSceneConfirmation
