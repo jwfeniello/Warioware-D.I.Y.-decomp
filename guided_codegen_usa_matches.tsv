@@ -968,3 +968,7 @@ usa	main	func_0202e688	0x202e688	arm	160	main_0202e688_usa_InitTrackEntries
 usa	main	func_0202e804	0x202e804	arm	360	main_0202e804_usa_RebuildObjectOrder
 usa	main	func_02030328	0x2030328	arm	116	main_02030328_usa_ClearGameObject
 usa	main	func_0202f5a8	0x202f5a8	arm	64	main_0202f5a8_usa_CopyRuleEntries
+usa	main	func_0202e96c	0x202e96c	arm	236	main_0202e96c_usa_InitMicrogameArchive
+usa	main	func_0202ce24	0x202ce24	arm	276	main_0202ce24_usa_DrawScaledObjectFrame
+usa	main	func_0202d44c	0x202d44c	arm	452	main_0202d44c_usa_FormatTwoLineText
+usa	main	func_0202d610	0x202d610	arm	116	main_0202d610_usa_WriteRuleBits
