@@ -859,3 +859,11 @@ usa	main	func_0203724c	0x203724c	arm	256	main_0203724c_usa_DrawPromptMessage
 usa	ov005	func_ov005_02201974	0x2201974	arm	232	ov005_02201974_usa_DrawSceneText
 usa	ov005	func_ov005_021fc840	0x21fc840	arm	168	ov005_021fc840_usa_DrawSceneText
 usa	ov005	func_ov005_021f5970	0x21f5970	arm	248	ov005_021f5970_usa_DrawSceneText
+usa	ov019	func_ov019_021f17e0	0x21f17e0	arm	236	ov019_021f17e0_usa_DrawSpriteLabel
+usa	ov019	func_ov019_021f884c	0x21f884c	arm	276	ov019_021f884c_usa_DrawSceneMessage
+usa	ov019	func_ov019_021f19e4	0x21f19e4	arm	296	ov019_021f19e4_usa_DrawSceneMessage
+usa	main	func_020175e4	0x20175e4	arm	200	main_020175e4_usa_DrawOrientedText
+usa	ov006	func_ov006_021e116c	0x21e116c	arm	268	ov006_021e116c_usa_DrawSpriteLabel
+usa	main	func_0200bf04	0x200bf04	arm	208	main_0200bf04_usa_DrawOrientedTaggedText
+usa	main	func_02039bd8	0x2039bd8	arm	324	main_02039bd8_usa_DrawRemappedSpriteText
+usa	main	func_02039198	0x2039198	arm	396	main_02039198_usa_DrawNextMessageGlyph
