@@ -1021,3 +1021,12 @@ usa	main	func_02001590	0x2001590	arm	116	main_02001590_usa_ErasePointerVectorIte
 usa	main	func_02002c8c	0x2002c8c	arm	100	main_02002c8c_usa_WriteCardCommand
 usa	main	func_02003314	0x2003314	arm	100	main_02003314_usa_PollCardTransfer
 usa	main	func_0200e2b8	0x200e2b8	arm	140	main_0200e2b8_usa_HitTestTouchPoint
+usa	main	func_0200fdd8	0x200fdd8	arm	172	main_0200fdd8_usa_FindHitWidget
+usa	main	func_02010cb4	0x2010cb4	arm	176	main_02010cb4_usa_UpdateWidgetChildren
+usa	main	func_02010d64	0x2010d64	arm	128	main_02010d64_usa_DispatchWidgetChildren
+usa	main	func_02010de4	0x2010de4	arm	104	main_02010de4_usa_DrawWidgetChildren
+usa	main	func_020112ec	0x20112ec	arm	116	main_020112ec_usa_EraseWidgetVectorItem
+usa	main	func_020121c8	0x20121c8	arm	184	main_020121c8_usa_ApplyWidgetWaveOffsets
+usa	main	func_0201128c	0x201128c	arm	96	main_0201128c_usa_RemoveWidgetAt
+usa	main	func_02012280	0x2012280	arm	112	main_02012280_usa_DeleteWidgetAt
+usa	main	func_02011c68	0x2011c68	arm	96	main_02011c68_usa_AttachWidgetWithCallbacks
