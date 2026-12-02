@@ -1,0 +1,40 @@
+#include "src/guided_codegen/usa/ov023_scene_layers.h"
+extern "C" void ov023_021ed7c4_usa_ApplySceneLayerStep(u8 *scene, int frame,
+                                                       Step *steps, int count) {
+  for (int i = 0; i < count; i++) {
+    Step *step = steps + i;
+    if (frame <= step->end) {
+      {
+        int image = step->primary;
+        if (image < 0) {
+          target_020c94f4.primary &= ~4;
+          *(int *)(scene + 0x45004) = -1;
+        } else if (*(int *)(scene + 0x45004) != image) {
+          target_02007b0c(target_021a0a6c + 12 * target_02007eb0(20),
+                          target_021efb2c[target_021eec6c[image].tiles], 0);
+          target_02008a28(22, target_021eff90[target_021eec6c[image].image], 0,
+                          1);
+          target_02008fac(target_021a0af8, 0, scene + 0x428f4 + image * 20);
+          target_020c94f4.primary |= 4;
+          *(int *)(scene + 0x45004) = image;
+        }
+      }
+      {
+        int image = step->secondary;
+        if (image < 0) {
+          target_020c94f4.secondary &= ~4;
+          *(int *)(scene + 0x45008) = -1;
+        } else if (*(int *)(scene + 0x45008) != image) {
+          target_02007b0c(target_021a0a6c + 12 * target_02007eb0(36),
+                          target_021efb2c[target_021eea04[image].tiles], 0);
+          target_02008a28(38, target_021eff90[target_021eea04[image].image], 0,
+                          1);
+          target_02008fac(target_021a0b48, 0, scene + 0x42d18 + image * 20);
+          target_020c94f4.secondary |= 4;
+          *(int *)(scene + 0x45008) = image;
+        }
+      }
+      return;
+    }
+  }
+}
