@@ -1098,3 +1098,17 @@ usa	main	func_02024d68	0x2024d68	arm	76	main_02024d68_usa_ApplyLookupResult
 usa	main	func_02023280	0x2023280	arm	396	main_02023280_usa_RunQueuedStateTransitions
 usa	main	func_02024aec	0x2024aec	arm	188	main_02024aec_usa_AreEntriesEquivalent
 usa	main	func_02024db4	0x2024db4	arm	248	main_02024db4_usa_SetUniqueEntry
+usa	main	func_02024bf8	0x2024bf8	arm	368	main_02024bf8_usa_FindOrInsertEntry
+usa	main	func_02024900	0x2024900	arm	180	main_02024900_usa_RefreshLocalEntry
+usa	main	func_020240dc	0x20240dc	arm	908	main_020240dc_usa_UpdateConnectionStages
+usa	main	func_02023684	0x2023684	arm	748	main_02023684_usa_ClassifyConnectionError
+usa	main	func_02025fe8	0x2025fe8	arm	168	main_02025fe8_usa_CopyResultValues
+usa	main	func_02026130	0x2026130	arm	124	main_02026130_usa_RunBackgroundWorker
+usa	main	func_02025334	0x2025334	arm	748	main_02025334_usa_UpdatePendingOperation
+usa	main	func_02025da4	0x2025da4	arm	580	main_02025da4_usa_UpdateBackgroundOperation
+usa	main	func_0202695c	0x202695c	arm	100	main_0202695c_usa_InitLidState
+usa	main	func_020269c0	0x20269c0	arm	288	main_020269c0_usa_UpdateLidState
+usa	main	func_02026ae0	0x2026ae0	arm	164	main_02026ae0_usa_EnterLidSleep
+usa	main	func_02026c6c	0x2026c6c	arm	268	main_02026c6c_usa_HandleOpenLid
+usa	main	func_02027794	0x2027794	arm	844	main_02027794_usa_LoadSceneOverlays
+usa	main	func_0202740c	0x202740c	arm	904	main_0202740c_usa_UnloadSceneOverlays
