@@ -1364,3 +1364,5 @@ usa	ov019	func_ov019_021feafc	0x21feafc	arm	3532	ov019_021feafc_usa_LoadEditorAc
 usa	ov019	func_ov019_021fe0d0	0x21fe0d0	arm	1700	ov019_021fe0d0_usa_LoadEditorChoiceGrid
 usa	ov019	func_ov019_021ffb18	0x21ffb18	arm	836	ov019_021ffb18_usa_ShowEditorActionChoiceHelp
 usa	ov019	func_ov019_021ff8c8	0x21ff8c8	arm	592	ov019_021ff8c8_usa_RefreshEditorActionFocus
+usa	ov019	func_ov019_02203a44	0x2203a44	arm	492	ov019_02203a44_usa_ConfigureEditorCursor
+usa	ov019	func_ov019_021fd5b0	0x21fd5b0	arm	1496	ov019_021fd5b0_usa_RefreshEditorObjectToolbar

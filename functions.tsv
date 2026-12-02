@@ -8444,6 +8444,7 @@ usa	ov012	0x21df2ac	arm	1552	func_ov012_021df2ac	ov012_021df2ac_usa_m2c_consensu
 usa	ov012	0x21deca4	arm	1544	func_ov012_021deca4	ov012_021deca4_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov012_00000_arm.c#L49
 usa	ov019	0x21ffe5c	arm	1520	func_ov019_021ffe5c	ov019_021ffe5c_usa_recovered_types	src/guided_codegen/usa/mw_calls_typed_o2p_ov019_021ffe5c_usa_recovered_types_arm.c#L3499
 usa	ov019	0x2201284	arm	1504	func_ov019_02201284	ov019_02201284_usa_LoadEditorRegionBounds	src/guided_codegen/usa/mw_calls_typed_size_ov019_02201284_usa_LoadEditorRegionBounds_arm.cpp#L38
+usa	ov019	0x21fd5b0	arm	1496	func_ov019_021fd5b0	ov019_021fd5b0_usa_RefreshEditorObjectToolbar	src/guided_codegen/usa/mw_calls_typed_ov019_021fd5b0_usa_RefreshEditorObjectToolbar_arm.cpp#L28
 usa	main	0x2055260	arm	1472	func_02055260	main_02055260_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsXML.c#gsiXmlUtilParseElement
 usa	ov004	0x21dee3c	arm	1472	func_ov004_021dee3c	ov004_021dee3c_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov004_00000_arm.c#L68
 usa	main	0x20a8e0c	arm	1424	func_020a8e0c	main_020a8e0c_usa_sdk	tools/pokebw2/lib/msl/src/printf.c#parse_format
@@ -8824,6 +8825,7 @@ usa	main	0x200189c	arm	492	func_0200189c	main_0200189c_usa_AttachChildToVector	s
 usa	main	0x20676f0	arm	492	func_020676f0	main_020676f0_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiSearch.c#gpiProfileSearch
 usa	main	0x2073a7c	arm	492	func_02073a7c	main_02073a7c_usa_sdk	tools/pokebw2/lib/dwc/src/serverbrowsing/sb_server.c#SBServerParseQR2FullKeysSingle
 usa	main	0x209ad38	arm	492	func_0209ad38	main_0209ad38_usa_sdk	tools/NitroSDK/libraries/spi/src/tp.c#TP_CalcCalibrateParam
+usa	ov019	0x2203a44	arm	492	func_ov019_02203a44	ov019_02203a44_usa_ConfigureEditorCursor	src/guided_codegen/usa/mw_calls_typed_o2p_ov019_02203a44_usa_ConfigureEditorCursor_arm.cpp#L12
 usa	ov025	0x21ecf90	arm	492	func_ov025_021ecf90	ov025_021ecf90_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov025_00000_arm.c#L132
 usa	main	0x20a882c	arm	488	func_020a882c	main_020a882c_usa_sdk	tools/pokebw2/lib/msl/src/file_pos.c#_fseek
 usa	ov005	0x21f17ec	arm	488	func_ov005_021f17ec	ov005_021f17ec_usa_ast	src/ast_permuter/usa/mw_calls_typed_size_ov005_021f17ec_usa_ast_arm.c#L93
