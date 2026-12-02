@@ -1206,3 +1206,4 @@ usa	ov018	func_ov018_021ed3c8	0x21ed3c8	arm	60	ov018_021ed3c8_usa_IsSoundPattern
 usa	ov013	func_ov013_021e0828	0x21e0828	arm	176	ov013_021e0828_usa_ResetSceneControls
 usa	ov008	func_ov008_021e0474	0x21e0474	arm	140	ov008_021e0474_usa_ResetSceneControls
 usa	ov012	func_ov012_021e3e90	0x21e3e90	arm	144	ov012_021e3e90_usa_ResetSceneControls
+usa	ov005	func_ov005_021fe554	0x21fe554	arm	244	ov005_021fe554_usa_ShowSceneCallbackPrompt
