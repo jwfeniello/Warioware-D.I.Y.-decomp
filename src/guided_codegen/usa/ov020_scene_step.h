@@ -1,6 +1,17 @@
 #ifndef OV020_SCENE_STEP_H
 #define OV020_SCENE_STEP_H
 
+union ScenePoint {
+  struct {
+    int x, y;
+  };
+  int xy[2];
+};
+struct ScenePositions {
+  ScenePoint positions[32];
+};
+extern "C" ScenePositions target_021e77e0;
+
 struct SceneStepObject {
   virtual void slot0();
   virtual void slot1();
@@ -53,11 +64,11 @@ struct SceneStepObject {
   virtual void slot48();
   virtual void slot49();
   virtual void slot50();
-  virtual void slot51();
+  virtual void slot51(int);
   virtual void slot52();
   virtual void slot53();
   virtual void slot54();
-  virtual void slot55();
+  virtual void slot55(int);
   virtual void slot56();
   virtual void slot57();
   virtual void slot58();
@@ -71,7 +82,7 @@ struct SceneStepObject {
   virtual void slot66();
   virtual void slot67(int);
   virtual void slot68();
-  virtual void slot69();
+  virtual void slot69(int);
   virtual void slot70();
   virtual void slot71();
   virtual void slot72();
