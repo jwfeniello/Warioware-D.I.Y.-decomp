@@ -8559,6 +8559,7 @@ usa	main	0x208607c	arm	740	func_0208607c	main_0208607c_usa_sdk	tools/NitroWiFi/l
 usa	ov005	0x21f43c0	arm	740	func_ov005_021f43c0	ov005_021f43c0_usa_m2c_bulk_sweep_sp2p4_value_0_init_17_4_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_bulk_ov005_00480_arm.c#L60
 usa	main	0x2050878	arm	736	func_02050878	main_02050878_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsPlatformUtil.c#gsiDateToSeconds
 usa	ov024	0x21ed560	arm	736	func_ov024_021ed560	ov024_021ed560_usa_compiler_levels	src/backend/usa/mw_calls_typed_compiler_levels_o2p_ov024_021ed560_usa_compiler_levels_arm.c#L49
+usa	ov030	0x22191a8	arm	736	func_ov030_022191a8	ov030_022191a8_usa_FriendProcess	src/guided_codegen/usa/mw_calls_typed_o3p_ov030_022191a8_usa_FriendProcess_arm.cpp#L39
 usa	main	0x205c430	arm	728	func_0205c430	main_0205c430_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c#ghiDoSendingRequest
 usa	main	0x2075148	arm	728	func_02075148	main_02075148_usa_gamespy	tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverlist.c#ParseServer
 usa	ov008	0x21de4e0	arm	728	func_ov008_021de4e0	ov008_021de4e0_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov008_00000_arm.c#L75
