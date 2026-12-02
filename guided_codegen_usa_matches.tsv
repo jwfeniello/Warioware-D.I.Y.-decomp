@@ -1030,3 +1030,12 @@ usa	main	func_020121c8	0x20121c8	arm	184	main_020121c8_usa_ApplyWidgetWaveOffset
 usa	main	func_0201128c	0x201128c	arm	96	main_0201128c_usa_RemoveWidgetAt
 usa	main	func_02012280	0x2012280	arm	112	main_02012280_usa_DeleteWidgetAt
 usa	main	func_02011c68	0x2011c68	arm	96	main_02011c68_usa_AttachWidgetWithCallbacks
+usa	main	func_02011dbc	0x2011dbc	arm	32	main_02011dbc_usa_SetWidgetHandler
+usa	main	func_02013a84	0x2013a84	arm	100	main_02013a84_usa_FillCanvasRectangle
+usa	main	func_0201318c	0x201318c	arm	144	main_0201318c_usa_SampleCanvasBrush
+usa	main	func_02014218	0x2014218	arm	132	main_02014218_usa_InitCanvasShapeBounds
+usa	main	func_02014a08	0x2014a08	arm	132	main_02014a08_usa_InitAlternateCanvasShapeBounds
+usa	main	func_0201308c	0x201308c	arm	256	main_0201308c_usa_BlitCanvasBrush
+usa	main	func_02016d7c	0x2016d7c	arm	204	main_02016d7c_usa_GetSpriteTileOffset
+usa	main	func_02016e48	0x2016e48	arm	176	main_02016e48_usa_GetMainSpriteTileOffset
+usa	main	func_02016ef8	0x2016ef8	arm	180	main_02016ef8_usa_GetSubSpriteTileOffset
