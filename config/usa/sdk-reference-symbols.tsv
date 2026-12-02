@@ -800,7 +800,6 @@ ov030	0x22141e4	360	DWC_Auth_Base64Decode	util_base64.o	NitroDWC-3_1-plus6-20090
 ov030	0x221605c	468	DWC_GetInetStatus	dwc_connectinet.	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/build/libraries/base/lib/ARM9-TS/Release/libdwcbase.a
 ov030	0x221605c	468	DWC_GetInetStatus	dwc_connectinet.	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcbase.a
 ov030	0x221a324	560	DWCi_GPGetInfoCallback_RecvBuddyRequest	dwc_friend.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/build/libraries/base/lib/ARM9-TS/Rom/libdwcbase.a
-ov030	0x221a554	596	DWCi_GPGetInfoCallback_RecvAuthMessage	dwc_friend.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/build/libraries/base/lib/ARM9-TS/Rom/libdwcbase.a
 ov030	0x221e518	832	DWCi_CheckResvCommand	dwc_match.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/build/libraries/base/lib/ARM9-TS/Rom/libdwcbase.a
 ov030	0x221ec50	712	DWCi_SendResvCommandToFriend	dwc_match.o	NitroDWC-3_1-plus-20080708.zip	NitroDWC/lib/ARM9-TS/Release/libdwcbase.a
 ov030	0x221ec50	712	DWCi_SendResvCommandToFriend	dwc_match.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcbase.a

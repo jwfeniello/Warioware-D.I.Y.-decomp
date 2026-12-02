@@ -518,3 +518,4 @@ usa	ov030	func_ov030_0222da90	0x222da90	arm	200	ov030_0222da90_usa_InitGame
 usa	ov030	func_ov030_02217e68	0x2217e68	arm	344	ov030_02217e68_usa_RecvBuddyMessage
 usa	ov030	func_ov030_0221a7e4	0x221a7e4	arm	488	ov030_0221a7e4_usa_GetReverseBuddiesCallback
 usa	ov030	func_ov030_022191a8	0x22191a8	arm	736	ov030_022191a8_usa_FriendProcess
+usa	ov030	func_ov030_0221a554	0x221a554	arm	596	ov030_0221a554_usa_RecvAuthMessageInfo
