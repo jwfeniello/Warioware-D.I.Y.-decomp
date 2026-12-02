@@ -8405,6 +8405,7 @@ usa	ov019	0x21de4e0	arm	2908	func_ov019_021de4e0	ov019_021de4e0_usa_m2c_sweep_sp
 usa	ov004	0x21ea97c	arm	2788	__sinit_ov004_021ea97c	ov004_021ea97c_usa_flat_globalinit	src/static_tables/usa/mw_calls_static_ov004_021ea97c_usa_flat_globalinit_arm.cpp#L1
 usa	ov030	0x221adbc	arm	2716	func_ov030_0221adbc	ov030_0221adbc_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_MatchProcess
 usa	ov030	0x2222f34	thumb	2584	func_ov030_02222f34	ov030_02222f34_usa_sdk	tools/pokebw2/lib/dwcutil/src/aoss.c#AOSS_Init_old
+usa	main	0x2028c98	arm	2440	func_02028c98	main_02028c98_usa_UpdateUnlockFlags	src/guided_codegen/usa/mw_calls_typed_size_main_02028c98_usa_UpdateUnlockFlags_arm.cpp#L29
 usa	ov017	0x21df994	arm	2348	func_ov017_021df994	ov017_021df994_usa_deleting	src/destructor_pairs/usa/mw_calls_typed_size_ov017_021df994_usa_deleting_arm.cpp#L91
 usa	ov017	0x21df070	arm	2340	func_ov017_021df070	ov017_021df070_usa_global_method	src/global_methods/usa/mw_calls_typed_size_ov017_021df070_usa_global_method_arm.cpp#L90
 usa	ov019	0x21df938	arm	2308	func_ov019_021df938	ov019_021df938_usa_global_method	src/global_methods/usa/mw_calls_typed_ov019_021df938_usa_global_method_arm.cpp#L84
@@ -8442,6 +8443,7 @@ usa	ov019	0x21ffe5c	arm	1520	func_ov019_021ffe5c	ov019_021ffe5c_usa_recovered_ty
 usa	main	0x2055260	arm	1472	func_02055260	main_02055260_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsXML.c#gsiXmlUtilParseElement
 usa	ov004	0x21dee3c	arm	1472	func_ov004_021dee3c	ov004_021dee3c_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov004_00000_arm.c#L68
 usa	main	0x20a8e0c	arm	1424	func_020a8e0c	main_020a8e0c_usa_sdk	tools/pokebw2/lib/msl/src/printf.c#parse_format
+usa	main	0x2026e10	arm	1416	func_02026e10	main_02026e10_usa_CreateScene	src/guided_codegen/usa/mw_calls_typed_size_main_02026e10_usa_CreateScene_arm.cpp#L27
 usa	ov025	0x21e8c64	arm	1408	func_ov025_021e8c64	ov025_021e8c64_usa_ghidra_dwarf_records_proto_relocated	src/ghidra_dwarf_records_proto_relocated/usa/mw_calls_typed_ghidra_o2p_ov025_021e8c64_usa_ghidra_dwarf_records_proto_relocated_arm.c#L166
 usa	ov030	0x22464ec	arm	1380	func_ov030_022464ec	ov030_022464ec_usa_HttpCreateRequest	src/guided_codegen/usa/mw_calls_typed_ov030_022464ec_usa_HttpCreateRequest_arm.cpp#L30
 usa	main	0x209c720	arm	1360	func_0209c720	main_0209c720_usa_sdk	tools/NitroSDK/libraries/rtc/src/external.c#RtcCommonCallback
@@ -8909,6 +8911,7 @@ usa	ov030	0x22394ac	arm	420	func_ov030_022394ac	ov030_022394ac_usa_m2c_sweep_sp2
 usa	ov006	0x21df89c	arm	416	func_ov006_021df89c	ov006_021df89c_usa_m2c_consensus_sweep_sp2p4_aggregate	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov006_00000_arm.c#L76
 usa	ov021	0x21e98c8	arm	416	func_ov021_021e98c8	ov021_021e98c8_usa_m2c_consensus_tables_sweep_sp2p4_array5_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_consensus_tables_ov021_00000_arm.c#L76
 usa	ov030	0x22157d0	arm	416	func_ov030_022157d0	ov030_022157d0_usa_sdk	tools/NitroDWC/libraries/bm/src/util_wifiidtool.c#DWCi_AUTH_RemakeWiFiID
+usa	main	0x2027d34	arm	412	func_02027d34	main_02027d34_usa_RunSceneLoop	src/guided_codegen/usa/mw_calls_typed_size_main_02027d34_usa_RunSceneLoop_arm.cpp#L41
 usa	main	0x2034728	arm	412	func_02034728	main_02034728_usa_branches	src/object_expressions/usa/mw_calls_typed_main_02034728_usa_branches_arm.c#L35
 usa	main	0x208abbc	arm	412	func_0208abbc	main_0208abbc_usa_sdk	tools/NitroSystem/libraries/g2d/src/g2d_CharCanvas.c#ClearAreaLine
 usa	ov000	0x21de508	arm	412	func_ov000_021de508	ov000_021de508_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov000_00000_arm.c#L40
@@ -9104,6 +9107,8 @@ usa	ov022	0x21eaf94	arm	344	func_ov022_021eaf94	ov022_021eaf94_usa_UpdateFrameRe
 usa	ov030	0x2217e68	arm	344	func_ov030_02217e68	ov030_02217e68_usa_RecvBuddyMessage	src/guided_codegen/usa/mw_calls_typed_ov030_02217e68_usa_RecvBuddyMessage_arm.cpp#L12
 usa	ov030	0x223e0f4	arm	344	func_ov030_0223e0f4	ov030_0223e0f4_usa_sdk	sdk_layouts/ds-source/pokebw2/lib/dwcutilui/src/usbap.c#scanFirst
 usa	main	0x2015528	arm	340	func_02015528	main_02015528_usa_recovered_operand	src/guided_codegen/usa/mw_calls_typed_size_main_02015528_usa_recovered_operand_arm.c#L67
+usa	main	0x2029f7c	arm	340	func_02029f7c	main_02029f7c_usa_UnlockNextEntryRow	src/guided_codegen/usa/mw_calls_typed_size_main_02029f7c_usa_UnlockNextEntryRow_arm.cpp#L7
+usa	main	0x202a0d0	arm	340	func_0202a0d0	main_0202a0d0_usa_UnlockNextAlternateRow	src/guided_codegen/usa/mw_calls_typed_size_main_0202a0d0_usa_UnlockNextAlternateRow_arm.cpp#L7
 usa	main	0x2034480	arm	340	func_02034480	main_02034480_usa_UpdateScenePalettes	src/guided_codegen/usa/mw_calls_typed_size_main_02034480_usa_UpdateScenePalettes_arm.cpp#L15
 usa	main	0x205b0f4	arm	340	func_0205b0f4	main_0205b0f4_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c#ghiPostFileDiskStateDoPosting
 usa	main	0x2070acc	arm	340	func_02070acc	main_02070acc_usa_gamespy	tools/GameSpy/src/GameSpy/natneg/natneg.c#ProcessInitPacket
@@ -9236,6 +9241,7 @@ usa	ov018	0x21f706c	arm	304	func_ov018_021f706c	ov018_021f706c_usa_refined	src/r
 usa	ov018	0x21f8ac0	arm	304	func_ov018_021f8ac0	ov018_021f8ac0_usa_m2c_objects_sweep_sp2p4_args_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_objects_ov018_00320_arm.c#L53
 usa	ov019	0x21fc9c0	arm	304	func_ov019_021fc9c0	ov019_021fc9c0_usa_call	src/mw_calls_arm.c#L6915
 usa	ov030	0x223a0ec	arm	304	func_ov030_0223a0ec	ov030_0223a0ec_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetselectway.c#endScene2
+usa	main	0x20288c4	arm	300	func_020288c4	main_020288c4_usa_FindUnusedGroupId	src/guided_codegen/usa/mw_calls_typed_size_main_020288c4_usa_FindUnusedGroupId_arm.cpp#L16
 usa	main	0x2030520	arm	300	func_02030520	main_02030520_usa_ClearObjectRule	src/guided_codegen/usa/mw_calls_typed_size_main_02030520_usa_ClearObjectRule_arm.cpp#L14
 usa	main	0x20383e8	arm	300	func_020383e8	main_020383e8_usa_ConfigurePromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_020383e8_usa_ConfigurePromptWindow_arm.cpp#L3
 usa	main	0x20475ac	arm	300	func_020475ac	main_020475ac_usa_WaitForScriptConditions	src/guided_codegen/usa/mw_calls_typed_size_main_020475ac_usa_WaitForScriptConditions_arm.cpp#L8
@@ -9303,6 +9309,7 @@ usa	ov030	0x2226518	thumb	292	func_ov030_02226518	ov030_02226518_usa_sdk	tools/p
 usa	ov030	0x2239bb0	arm	292	func_ov030_02239bb0	ov030_02239bb0_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetselectway.c#DWCi_SceneSetSelectWay
 usa	main	0x2019744	arm	288	func_02019744	main_02019744_usa_affine	src/object_expressions/usa/mw_calls_typed_size_main_02019744_usa_affine_arm.c#L70
 usa	main	0x20269c0	arm	288	func_020269c0	main_020269c0_usa_UpdateLidState	src/guided_codegen/usa/mw_calls_typed_size_main_020269c0_usa_UpdateLidState_arm.cpp#L18
+usa	main	0x202862c	arm	288	func_0202862c	main_0202862c_usa_InitializeSaveData	src/guided_codegen/usa/mw_calls_typed_size_main_0202862c_usa_InitializeSaveData_arm.cpp#L12
 usa	main	0x2040e78	arm	288	func_02040e78	main_02040e78_usa_m2c_stackargs_sweep_sp2p4_frame_118_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_stackargs_frames_main_01840_arm.c#L40
 usa	main	0x204a028	arm	288	func_0204a028	main_0204a028_usa_BranchOnPointInSlot	src/guided_codegen/usa/mw_calls_typed_size_main_0204a028_usa_BranchOnPointInSlot_arm.cpp#L20
 usa	main	0x2070124	arm	288	func_02070124	main_02070124_usa_gamespy	tools/GameSpy/src/GameSpy/natneg/natneg.c#SendPingPacket
@@ -9435,6 +9442,7 @@ usa	ov030	0x2232984	arm	268	func_ov030_02232984	ov030_02232984_usa_sdk	tools/pok
 usa	ov030	0x2246db0	arm	268	func_ov030_02246db0	ov030_02246db0_usa_GetHeaderValue	src/guided_codegen/usa/mw_calls_typed_ov030_02246db0_usa_GetHeaderValue_arm.cpp#L27
 usa	main	0x200f3f0	arm	264	func_0200f3f0	main_0200f3f0_usa_loadtypes	src/load_types/usa/mw_calls_typed_size_main_0200f3f0_usa_loadtypes_arm.c#L36
 usa	main	0x201f840	arm	264	func_0201f840	main_0201f840_usa_table_scans	src/guided_codegen/usa/mw_calls_typed_o2p_main_0201f840_usa_table_scans_arm.c#L335
+usa	main	0x20296a8	arm	264	func_020296a8	main_020296a8_usa_ApplyUnlockRewards	src/guided_codegen/usa/mw_calls_typed_size_main_020296a8_usa_ApplyUnlockRewards_arm.cpp#L15
 usa	main	0x2032e90	arm	264	func_02032e90	main_02032e90_usa_IsSpritePixelOpaque	src/guided_codegen/usa/mw_calls_typed_size_main_02032e90_usa_IsSpritePixelOpaque_arm.cpp#L3
 usa	main	0x2041490	arm	264	func_02041490	main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_access_main_01840_arm.c#L43
 usa	main	0x204b594	arm	264	func_0204b594	main_0204b594_usa_RunTimedSceneAction	src/guided_codegen/usa/mw_calls_typed_size_main_0204b594_usa_RunTimedSceneAction_arm.cpp#L28
@@ -10235,6 +10243,7 @@ usa	main	0x20121c8	arm	184	func_020121c8	main_020121c8_usa_ApplyWidgetWaveOffset
 usa	main	0x2015e9c	arm	184	func_02015e9c	main_02015e9c_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_main_00600_arm.c#L34
 usa	main	0x20168f8	arm	184	func_020168f8	main_020168f8_usa_m2c_stackargs_sweep_sp2p4_natural_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_stackargs_main_00600_arm.c#L38
 usa	main	0x201f980	arm	184	func_0201f980	main_0201f980_usa_m2c	src/m2c/usa/mw_calls_m2c_size_usa_main_00880_arm.c#L39
+usa	main	0x202a6d0	arm	184	func_0202a6d0	main_0202a6d0_usa_AddCollectedItem	src/guided_codegen/usa/mw_calls_typed_size_main_0202a6d0_usa_AddCollectedItem_arm.cpp#L3
 usa	main	0x202c1a4	arm	184	func_0202c1a4	main_0202c1a4_usa_call	src/mw_calls_extended_arm.c#L1531
 usa	main	0x20322c4	arm	184	func_020322c4	main_020322c4_usa_InitSceneSprite	src/guided_codegen/usa/mw_calls_typed_size_main_020322c4_usa_InitSceneSprite_arm.cpp#L10
 usa	main	0x203a2dc	arm	184	func_0203a2dc	main_0203a2dc_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01720_arm.c#L42
@@ -10940,6 +10949,7 @@ usa	main	0x20114b0	arm	140	func_020114b0	main_020114b0_usa_cppvirtual	src/virtua
 usa	main	0x2012b90	arm	140	func_02012b90	main_02012b90_usa_call	src/mw_calls_extended_arm.c#L1213
 usa	main	0x201bbc4	arm	140	func_0201bbc4	main_0201bbc4_usa_QueueOpenChannelRecord	src/guided_codegen/usa/mw_calls_typed_size_main_0201bbc4_usa_QueueOpenChannelRecord_arm.cpp#L12
 usa	main	0x2020b98	arm	140	func_02020b98	main_02020b98_usa_typed	src/typed/usa/mw_calls_typed_main_usa_480_1_arm.c#L39
+usa	main	0x2027c88	arm	140	func_02027c88	main_02027c88_usa_AdvanceSceneFrame	src/guided_codegen/usa/mw_calls_typed_size_main_02027c88_usa_AdvanceSceneFrame_arm.cpp#L19
 usa	main	0x202a29c	arm	140	func_0202a29c	main_0202a29c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01280_arm.c#L23
 usa	main	0x202a350	arm	140	func_0202a350	main_0202a350_usa_m2c	src/m2c/usa/mw_calls_m2c_size_usa_main_01280_arm.c#L23
 usa	main	0x20531e0	arm	140	func_020531e0	main_020531e0_usa_gamespy	tools/GameSpy/src/GameSpy/common/gsRC4.c#RC4Init
@@ -11312,6 +11322,7 @@ usa	main	0x201ae58	arm	124	func_0201ae58	main_0201ae58_usa_indexed_structs	src/g
 usa	main	0x201af2c	arm	124	func_0201af2c	main_0201af2c_usa_RemoveMarkedChannelEntries	src/guided_codegen/usa/mw_calls_typed_size_main_0201af2c_usa_RemoveMarkedChannelEntries_arm.cpp#L8
 usa	main	0x2022d3c	arm	124	func_02022d3c	main_02022d3c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01000_arm.c#L77
 usa	main	0x2026130	arm	124	func_02026130	main_02026130_usa_RunBackgroundWorker	src/guided_codegen/usa/mw_calls_typed_size_main_02026130_usa_RunBackgroundWorker_arm.cpp#L17
+usa	main	0x2027ae0	arm	124	func_02027ae0	main_02027ae0_usa_AllocateSceneMemory	src/guided_codegen/usa/mw_calls_typed_size_main_02027ae0_usa_AllocateSceneMemory_arm.cpp#L19
 usa	main	0x202c2e8	arm	124	func_0202c2e8	main_0202c2e8_usa_AdvancePreviewPage	src/guided_codegen/usa/mw_calls_typed_size_main_0202c2e8_usa_AdvancePreviewPage_arm.cpp#L11
 usa	main	0x202dee0	arm	124	func_0202dee0	main_0202dee0_usa_loadtypes	src/load_types/usa/mw_calls_typed_size_main_0202dee0_usa_loadtypes_arm.c#L43
 usa	main	0x2031200	arm	124	func_02031200	main_02031200_usa_ast	src/ast_permuter/usa/mw_calls_typed_main_02031200_arm.c#L63
@@ -12373,6 +12384,8 @@ usa	main	0x2025620	arm	88	func_02025620	main_02025620_usa_m2c	src/m2c/usa/mw_cal
 usa	main	0x2025878	arm	88	func_02025878	main_02025878_usa_m2c_consensus_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_01080_arm.c#L34
 usa	main	0x20258d0	arm	88	func_020258d0	main_020258d0_usa_m2c_consensus_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_01080_arm.c#L43
 usa	main	0x2025ac0	arm	88	func_02025ac0	main_02025ac0_usa_m2c_consensus_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_01120_arm.c#L70
+usa	main	0x2027b5c	arm	88	func_02027b5c	main_02027b5c_usa_FreeSceneMemory	src/guided_codegen/usa/mw_calls_typed_size_main_02027b5c_usa_FreeSceneMemory_arm.cpp#L19
+usa	main	0x2027ff8	arm	88	func_02027ff8	main_02027ff8_usa_AttachSceneResource	src/guided_codegen/usa/mw_calls_typed_size_main_02027ff8_usa_AttachSceneResource_arm.cpp#L9
 usa	main	0x202dde8	arm	88	func_0202dde8	main_0202dde8_usa_call	src/mw_calls_size_arm.c#L552
 usa	main	0x20306b0	arm	88	func_020306b0	main_020306b0_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01440_arm.c#L98
 usa	main	0x203099c	arm	88	func_0203099c	main_0203099c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01440_arm.c#L47
@@ -12861,6 +12874,7 @@ usa	main	0x2024d68	arm	76	func_02024d68	main_02024d68_usa_ApplyLookupResult	src/
 usa	main	0x2025928	arm	76	func_02025928	main_02025928_usa_m2c_consensus_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_01080_arm.c#L52
 usa	main	0x2026910	arm	76	func_02026910	main_02026910_usa_ghidra	src/ghidra/usa/mw_calls_typed_ghidra_main_02026910_usa_ghidra_arm.c#L61
 usa	main	0x20285b4	arm	76	func_020285b4	main_020285b4_usa_body	src/mw_structured_arm.c#L579
+usa	main	0x20289f0	arm	76	func_020289f0	main_020289f0_usa_FillEmptyGroupSlots	src/guided_codegen/usa/mw_calls_typed_size_main_020289f0_usa_FillEmptyGroupSlots_arm.cpp#L16
 usa	main	0x2029620	arm	76	func_02029620	main_02029620_usa_hybrid	src/hybrid/usa/mw_calls_typed_size_main_02029620_usa_hybrid_arm.c#L35
 usa	main	0x202c4e0	arm	76	func_0202c4e0	main_0202c4e0_usa_call	src/mw_calls_extended_arm.c#L1568
 usa	main	0x202da58	arm	76	func_0202da58	main_0202da58_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01400_arm.c#L24
@@ -13554,6 +13568,7 @@ usa	main	0x20224a0	arm	60	func_020224a0	main_020224a0_usa_body	src/mw_structured
 usa	main	0x2025148	arm	60	func_02025148	main_02025148_usa_ast	src/ast_permuter/usa/mw_calls_typed_main_02025148_usa_ast_arm.c#L35
 usa	main	0x2028250	arm	60	func_02028250	main_02028250_usa	src/leaf_arm.c#L346
 usa	main	0x202966c	arm	60	func_0202966c	main_0202966c_usa_call	src/mw_calls_size_arm.c#L388
+usa	main	0x2029f40	arm	60	func_02029f40	main_02029f40_usa_CountActiveRowEntries	src/guided_codegen/usa/mw_calls_typed_size_main_02029f40_usa_CountActiveRowEntries_arm.cpp#L7
 usa	main	0x202a224	arm	60	func_0202a224	main_0202a224_usa_game_accessor	src/game_accessors/usa/mw_calls_typed_size_main_0202a224_usa_game_accessor_arm.c#L5
 usa	main	0x202a260	arm	60	func_0202a260	main_0202a260_usa_game_accessor	src/game_accessors/usa/mw_calls_typed_size_main_0202a260_usa_game_accessor_arm.c#L5
 usa	main	0x202d410	arm	60	func_0202d410	main_0202d410_usa_body	src/mw_structured_arm.c#L782
