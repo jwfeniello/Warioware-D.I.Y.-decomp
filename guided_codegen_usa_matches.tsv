@@ -1349,3 +1349,5 @@ usa	ov005	func_ov005_021ec0f0	0x21ec0f0	arm	344	ov005_021ec0f0_usa_CompleteTrans
 usa	ov005	func_ov005_021ec2e0	0x21ec2e0	arm	608	ov005_021ec2e0_usa_ReadTransferQueryResults
 usa	ov005	func_ov005_021ec540	0x21ec540	arm	748	ov005_021ec540_usa_ReadTransferPageResults
 usa	ov005	func_ov005_021ed7dc	0x21ed7dc	arm	676	ov005_021ed7dc_usa_UpdateTransferSlotActions
+usa	ov005	func_ov005_021eed24	0x21eed24	arm	312	ov005_021eed24_usa_PreviewTransferPair
+usa	ov005	func_ov005_021f2860	0x21f2860	arm	748	ov005_021f2860_usa_SetTransferBrowserVisibility
