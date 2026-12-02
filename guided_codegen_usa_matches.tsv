@@ -926,3 +926,6 @@ usa	main	func_0204ca2c	0x204ca2c	arm	152	main_0204ca2c_usa_ClearScriptObjectSlot
 usa	main	func_020495b0	0x20495b0	arm	260	main_020495b0_usa_ReadTouchSampleToScriptVariables
 usa	main	func_02049a80	0x2049a80	arm	244	main_02049a80_usa_AssignScriptVariable
 usa	main	func_0204cf50	0x204cf50	arm	144	main_0204cf50_usa_GetScriptInputEvent
+usa	main	func_0204b3d4	0x204b3d4	arm	448	main_0204b3d4_usa_DispatchSceneSlotCommand
+usa	main	func_020496b4	0x20496b4	arm	436	main_020496b4_usa_ReadSceneValuesToScriptVariables
+usa	main	func_0204c030	0x204c030	arm	1076	main_0204c030_usa_ConfigureScriptSceneAction
