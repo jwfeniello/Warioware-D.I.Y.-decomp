@@ -14,4 +14,11 @@ void target_0200ea20(u8 *sprite, int visible);
 void target_02034430(u8 *control, int value);
 void target_02204164(u8 *editor, EditorPoint position);
 }
+class EditorControl {
+public:
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void setState(int);
+};
 #endif

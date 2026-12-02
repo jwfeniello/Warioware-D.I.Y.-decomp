@@ -1,0 +1,11 @@
+#include "src/guided_codegen/usa/ov019_editor_panel.h"
+extern "C" void ov019_021ea030_usa_ResetEditorControlPosition(u8 *editor) {
+  *(int *)(editor + 0xf6b0) = 0;
+  if (*(int *)(editor + 0xf37c) >= 0x8000) {
+    *(int *)(editor + 0xf37c) = 0;
+    EditorPoint p = {target_0220b5e0[201].x, target_0220b5e0[201].y - 112};
+    *(EditorPoint *)(editor + 0xf3cc) = p;
+    ((EditorControl *)(editor + 0xf370))->setState(0);
+    editor[0xf7bc] = 0;
+  }
+}

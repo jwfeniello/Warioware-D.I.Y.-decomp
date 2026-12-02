@@ -1,0 +1,9 @@
+#include "src/guided_codegen/usa/ov019_editor_panel.h"
+extern "C" void ov019_021ea970_usa_ToggleEditorControlPosition(u8 *editor) {
+  if (*(int *)(editor + 0xf7f4) >= 0x10000 && *(int *)(editor + 0xfc94)) {
+    editor[0xfe11] = !editor[0xfe11];
+    EditorPoint p = {target_0220b5e0[189].x, target_0220b5e0[189].y - 112};
+    *(EditorPoint *)(editor + 0xf844) = p;
+    ((EditorControl *)(editor + 0xf7e8))->setState(0);
+  }
+}
