@@ -18,12 +18,14 @@ extern "C" void ov017_021fb87c_usa_RestoreGraphicsSelectionPanel(u8 *self) {
                   target_02031018(target_021cad24.cursor, target_021a2ba4,
                                   *(int *)(self + 0xfbd0)));
   {
-    EditorPoint p = {target_02205524[94].x, target_02205524[94].y - 112};
-    *(EditorPoint *)(self + 0x1b208) = p;
+    MemberCallbackRecord p = {target_02205524[94].functionAddress,
+                              target_02205524[94].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(self + 0x1b208) = p;
   }
   {
-    EditorPoint p = {target_02205524[44].x, target_02205524[44].y - 112};
-    *(EditorPoint *)(self + 0x1b210) = p;
+    MemberCallbackRecord p = {target_02205524[44].functionAddress,
+                              target_02205524[44].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(self + 0x1b210) = p;
   }
   target_021fd698(self, 0);
 }

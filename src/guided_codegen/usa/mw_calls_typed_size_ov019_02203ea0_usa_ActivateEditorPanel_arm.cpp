@@ -16,8 +16,9 @@ extern "C" void ov019_02203ea0_usa_ActivateEditorPanel(u8 *editor) {
   target_0200ea20(editor + 0x117f0, 0);
   target_02204164(editor, target_020bfc00);
   {
-    EditorPoint p = {target_0220b5e0[32].x, target_0220b5e0[32].y - 112};
-    *(EditorPoint *)(editor + 0xec5c) = p;
+    MemberCallbackRecord p = {target_0220b5e0[32].functionAddress,
+                              target_0220b5e0[32].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0xec5c) = p;
   }
   target_0200ea20(editor + 0xec00, 1);
   target_01ff82f0(editor + 0x25c8, 24, 16);

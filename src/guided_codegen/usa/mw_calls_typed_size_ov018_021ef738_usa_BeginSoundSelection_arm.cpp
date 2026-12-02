@@ -11,8 +11,9 @@ extern "C" void ov018_021ef738_usa_BeginSoundSelection(u8 *editor,
   target_02037bd4(editor, control, 0, 1, 0);
   target_02012198(editor + 0x1bc84, 2, 16, 1, 1);
   {
-    SoundPoint p = {target_0220a244[68].x, target_0220a244[68].y - 112};
-    *(SoundPoint *)(editor + 0x1bd38) = p;
+    MemberCallbackRecord p = {target_0220a244[68].functionAddress,
+                              target_0220a244[68].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0x1bd38) = p;
   }
   u8 *selection = target_021a2c1c;
   int index = target_021a2c20;

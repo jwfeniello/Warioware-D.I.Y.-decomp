@@ -9,8 +9,9 @@ extern "C" void ov017_021eeb70_usa_SwitchGraphicsSelectionSlot(u8 *editor,
                                                                u8 *control) {
   target_02037cf8(editor, control, editor[0x1cda4] ? 1 : 2, 0);
   {
-    Point p = {target_02202600[124].x, target_02202600[124].y - 112};
-    *(Point *)(control + 0xa4) = p;
+    MemberCallbackRecord p = {target_02202600[124].functionAddress,
+                              target_02202600[124].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(control + 0xa4) = p;
   }
   *(int *)(editor + 0x1dd40) = !*(int *)(editor + 0x1dd40);
   if (target_021a2c94 == 1) {

@@ -19,8 +19,9 @@ extern "C" void ov017_021e9c0c_usa_ActivateGraphicsTool(u8 *editor,
   target_02037cf8(editor, control, 0, 1000);
   editor[0x1cda1] = 1;
   {
-    Point p = {target_02202600[14].x, target_02202600[14].y - 112};
-    *(Point *)(editor + 0x94) = p;
+    MemberCallbackRecord p = {target_02202600[14].functionAddress,
+                              target_02202600[14].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0x94) = p;
   }
   target_0200ea20(editor + 0x1cab0, 1);
   target_0200aa2c(editor + 0x1cb78, 105);
@@ -32,8 +33,9 @@ extern "C" void ov017_021e9c0c_usa_ActivateGraphicsTool(u8 *editor,
     owner += 56;
   *(u8 **)(editor + 0x1cc78) = owner;
   {
-    Point p = {target_02202600[7].x, target_02202600[7].y - 112};
-    *(Point *)(editor + 0x1cc7c) = p;
+    MemberCallbackRecord p = {target_02202600[7].functionAddress,
+                              target_02202600[7].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0x1cc7c) = p;
   }
   target_0200aa2c(editor + 0x1cce8, 105);
 }

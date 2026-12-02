@@ -12,8 +12,9 @@ extern "C" void ov017_021fc6c0_usa_ActivateGraphicsSelectionPanel(u8 *self,
   target_0200ee2c(self + 0x1a978, 1);
   target_0200f274(self + 0x38, 8);
   {
-    EditorPoint p = {target_02205524[29].x, target_02205524[29].y - 112};
-    *(EditorPoint *)(self + 0xec) = p;
+    MemberCallbackRecord p = {target_02205524[29].functionAddress,
+                              target_02205524[29].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(self + 0xec) = p;
   }
   self[0x58] |= 128;
   target_0200ee2c(self + 0x88b8, 0);

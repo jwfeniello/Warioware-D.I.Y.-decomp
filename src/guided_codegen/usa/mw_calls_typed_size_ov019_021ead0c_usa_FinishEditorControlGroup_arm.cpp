@@ -13,8 +13,9 @@ extern "C" void ov019_021ead0c_usa_FinishEditorControlGroup(u8 *editor,
   if (*(int *)(control + 12) >=
       (target_022089f0[*(int *)(editor + 0x2b75c)] << 12)) {
     *(int *)(editor + 0x10ff4) = 0;
-    EditorPoint p = {target_0220b5e0[183].x, target_0220b5e0[183].y - 112};
-    *(EditorPoint *)(editor + 0x11044) = p;
+    MemberCallbackRecord p = {target_0220b5e0[183].functionAddress,
+                              target_0220b5e0[183].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0x11044) = p;
     target_0200ea20(editor + 0x110c0, 0);
     target_0200ea20(editor + 0x11230, 0);
     target_0200ea20(editor + 0x113a0, 0);

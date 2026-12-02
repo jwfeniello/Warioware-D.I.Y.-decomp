@@ -10,8 +10,9 @@ extern "C" void ov019_021ea7a4_usa_AdvanceEditorControlPosition(u8 *editor) {
         (*(int *)(editor + 0x2b810) == 0 || *(int *)(editor + 0x2b810) == 2))
       *(int *)(editor + 0xfc94) = 1;
     *(int *)(editor + 0xf7f4) = 0;
-    EditorPoint p = {target_0220b5e0[192].x, target_0220b5e0[192].y - 112};
-    *(EditorPoint *)(editor + 0xf844) = p;
+    MemberCallbackRecord p = {target_0220b5e0[192].functionAddress,
+                              target_0220b5e0[192].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0xf844) = p;
     ((EditorControl *)(editor + 0xf7e8))->setState(0);
   }
 }

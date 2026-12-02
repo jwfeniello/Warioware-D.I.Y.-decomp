@@ -27,7 +27,8 @@ extern "C" void ov017_021e9d64_usa_ActivateGraphicsTool(u8 *editor,
                       *(int *)(editor + 0x1dd40) * 128,
                   value, target_0220550c);
   {
-    Point p = {target_02202600[59].x, target_02202600[59].y - 112};
-    *(Point *)(editor + 0x94) = p;
+    MemberCallbackRecord p = {target_02202600[59].functionAddress,
+                              target_02202600[59].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0x94) = p;
   }
 }

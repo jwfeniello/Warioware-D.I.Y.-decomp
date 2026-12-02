@@ -8,9 +8,10 @@ extern "C" void ov017_021faa70_usa_ResetGraphicsToolControls(u8 *self,
   self[0x58] |= 128;
   target_0200f274(self + 0x38, 8);
   {
-    EditorPoint p = {target_02205524[55].x, target_02205524[55].y - 112};
-    *(EditorPoint *)(self + 0xec) = p;
+    MemberCallbackRecord p = {target_02205524[55].functionAddress,
+                              target_02205524[55].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(self + 0xec) = p;
   }
-  *(EditorPoint *)(self + 0x8e3c) = target_020bfc00;
+  *(MemberCallbackRecord *)(self + 0x8e3c) = target_020bfc00;
   target_02005be0(self + 0x2670, 0);
 }

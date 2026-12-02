@@ -1,15 +1,16 @@
 
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 extern "C" {
-extern SoundPoint target_020bfc00, target_0220c3dc[], target_0220c434;
+extern MemberCallbackRecord target_020bfc00, target_0220c3dc[], target_0220c434;
 extern u8 target_020c0544[], target_020c165c[], target_021a2760[];
 u8 *target_020b6384(u8 *, u8 *, u8 *, int);
 int target_0200c3cc(u8 *, int);
 void target_021f99f8(u8 *),
     target_02038880(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
                     int, int, int, int, int, int),
-    target_02038290(u8 *, u8 *, SoundPoint, SoundPoint, SoundPoint, SoundPoint,
-                    SoundPoint),
+    target_02038290(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord),
     target_0200ea20(u8 *, int), target_02011960(u8 *, int, int);
 }
 extern "C" void ov018_021f95d0_usa_OpenSoundOptions(u8 *panel) {

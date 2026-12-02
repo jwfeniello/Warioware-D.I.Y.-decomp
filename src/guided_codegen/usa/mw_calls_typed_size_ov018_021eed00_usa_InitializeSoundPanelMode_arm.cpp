@@ -13,8 +13,9 @@ extern "C" void ov018_021eed00_usa_InitializeSoundPanelMode(u8 *editor,
   target_02039814(editor, target_0200c3cc(target_021a2760, 0x170009));
   target_02011960(editor + 0xaa7c, 2, 0);
   {
-    SoundPoint p = {target_0220a244[36].x, target_0220a244[36].y - 112};
-    *(SoundPoint *)(editor + 0xaae8) = p;
+    MemberCallbackRecord p = {target_0220a244[36].functionAddress,
+                              target_0220a244[36].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0xaae8) = p;
   }
   target_021f5fec(editor);
   target_021f6df4(editor, 0, 0);

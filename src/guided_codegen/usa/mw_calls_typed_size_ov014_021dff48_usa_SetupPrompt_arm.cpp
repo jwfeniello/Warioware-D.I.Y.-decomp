@@ -1,15 +1,15 @@
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
-extern Point target_021e2c00[];
+extern MemberCallbackRecord target_021e2c00[];
 }
 extern "C" void ov014_021dff48_usa_SetupPrompt(u8 *editor, u8 *control) {
   target_02037bd4(editor, control, 0, 1, 0);
   target_020388fc(editor, editor + 0x2604,
                   target_0200c3cc(target_021a2760, 0x1a0007), 640, 1, 11, 12,
                   20);
-  Point pos0;
+  MemberCallbackRecord pos0;
   pos0 = target_021e2c00[44];
-  pos0.y -= 112;
+  pos0.encodedThisAdjustment -= 112;
   target_02038290(editor, 0, pos0, target_020bfc00, target_020bfc00,
                   target_020bfc00, target_020bfc00);
 }

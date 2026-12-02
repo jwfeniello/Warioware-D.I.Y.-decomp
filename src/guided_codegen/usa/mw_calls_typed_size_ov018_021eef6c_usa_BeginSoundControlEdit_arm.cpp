@@ -13,12 +13,14 @@ extern "C" void ov018_021eef6c_usa_BeginSoundControlEdit(u8 *editor,
   if (!target_021f79c0(editor, control))
     return;
   {
-    SoundPoint p = {target_0220a244[22].x, target_0220a244[22].y - 112};
-    *(SoundPoint *)(control + 0x74) = p;
+    MemberCallbackRecord p = {target_0220a244[22].functionAddress,
+                              target_0220a244[22].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(control + 0x74) = p;
   }
   {
-    SoundPoint p = {target_0220a244[73].x, target_0220a244[73].y - 112};
-    *(SoundPoint *)(control + 0x5c) = p;
+    MemberCallbackRecord p = {target_0220a244[73].functionAddress,
+                              target_0220a244[73].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(control + 0x5c) = p;
   }
   target_02011960(editor + 0xb6d4, 0, 1);
   target_02039814(editor, target_0200c3cc(target_021a2760, 0x17000a));

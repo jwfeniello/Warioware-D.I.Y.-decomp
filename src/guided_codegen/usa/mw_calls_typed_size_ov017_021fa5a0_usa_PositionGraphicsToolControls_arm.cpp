@@ -9,7 +9,8 @@ extern "C" void ov017_021fa5a0_usa_PositionGraphicsToolControls(u8 *self,
   self[0x58] |= 128;
   target_0200f274(self + 0x38, 8);
   {
-    EditorPoint p = {target_02205524[1].x, target_02205524[1].y - 112};
-    *(EditorPoint *)(self + 0xec) = p;
+    MemberCallbackRecord p = {target_02205524[1].functionAddress,
+                              target_02205524[1].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(self + 0xec) = p;
   }
 }

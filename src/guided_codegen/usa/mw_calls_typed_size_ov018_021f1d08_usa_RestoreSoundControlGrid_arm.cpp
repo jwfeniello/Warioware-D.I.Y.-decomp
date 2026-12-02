@@ -9,7 +9,8 @@ extern short target_0220ad1c[];
 int target_0200c3cc(u8 *, int);
 void target_02038880(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
                      int, int, int, int, int, int),
-    target_0203812c(u8 *, u8 *, SoundPoint, SoundPoint, SoundPoint, SoundPoint),
+    target_0203812c(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord, MemberCallbackRecord),
     target_0200aa2c(u8 *, int), target_0200ea20(u8 *, int),
     target_0200f084(u8 *, short, short, int, int);
 }
@@ -17,15 +18,15 @@ extern "C" void ov018_021f1d08_usa_RestoreSoundControlGrid(u8 *editor) {
   target_02038880(editor, 1, 0, 30, 21, 9, 2, 12, 2, editor + 0x2500,
                   target_0200c3cc(target_021a2760, 0x160009), 544, 0, 1, 2, 11,
                   12);
-  SoundPoint p97, p45, p44, p43;
+  MemberCallbackRecord p97, p45, p44, p43;
   p43 = target_0220a244[43];
-  p43.y -= 112;
+  p43.encodedThisAdjustment -= 112;
   p44 = target_0220a244[44];
-  p44.y -= 112;
+  p44.encodedThisAdjustment -= 112;
   p45 = target_0220a244[45];
-  p45.y -= 112;
+  p45.encodedThisAdjustment -= 112;
   p97 = target_0220a244[97];
-  p97.y -= 112;
+  p97.encodedThisAdjustment -= 112;
   target_0203812c(editor, editor + 0x1904c, p97, p45, p44, p43);
   editor[0x1c5d0] = 1;
   editor[0x1c5d1] = 1;

@@ -14,8 +14,9 @@ extern "C" void ov019_021e9040_usa_SelectEditorControl(u8 *editor,
   target_0200f144(editor + 0x207d8, control, 8, 4);
   *(int *)(editor + 0xf37c) = 0;
   target_0200ea20(editor + 0xf370, 0);
-  EditorPoint p = {target_0220b5e0[96].x, target_0220b5e0[96].y - 112};
-  *(EditorPoint *)(editor + 0xf3cc) = p;
+  MemberCallbackRecord p = {target_0220b5e0[96].functionAddress,
+                            target_0220b5e0[96].encodedThisAdjustment - 112};
+  *(MemberCallbackRecord *)(editor + 0xf3cc) = p;
   target_02005ba4(editor + 0x29d8, 14);
   target_02039d3c(editor);
 }

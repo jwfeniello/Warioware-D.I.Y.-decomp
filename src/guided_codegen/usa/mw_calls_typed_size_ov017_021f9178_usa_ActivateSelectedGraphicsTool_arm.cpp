@@ -9,7 +9,8 @@ extern "C" void ov017_021f9178_usa_ActivateSelectedGraphicsTool(u8 *self,
   target_0200ee5c(self + 0xa280, 0, target_020bfc00);
   target_02012198(self + 0xf7d8, 2, 16, 1, 1);
   {
-    EditorPoint p = {target_02205524[82].x, target_02205524[82].y - 112};
-    *(EditorPoint *)(self + 0xf88c) = p;
+    MemberCallbackRecord p = {target_02205524[82].functionAddress,
+                              target_02205524[82].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(self + 0xf88c) = p;
   }
 }

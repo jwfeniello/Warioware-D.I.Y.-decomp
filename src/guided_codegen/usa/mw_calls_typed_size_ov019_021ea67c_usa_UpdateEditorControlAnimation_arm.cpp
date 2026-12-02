@@ -16,8 +16,9 @@ extern "C" void ov019_021ea67c_usa_UpdateEditorControlAnimation(u8 *editor) {
                     (short)(*(int *)(editor + 0x2b844) / 4096));
     target_0200ea20(editor + 0xf370, 1);
     *(int *)(editor + 0xf37c) = 0;
-    EditorPoint p = {target_0220b5e0[194].x, target_0220b5e0[194].y - 112};
-    *(EditorPoint *)(editor + 0xf3cc) = p;
+    MemberCallbackRecord p = {target_0220b5e0[194].functionAddress,
+                              target_0220b5e0[194].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0xf3cc) = p;
     ((EditorControl *)(editor + 0xf370))->setState(0);
   }
 }

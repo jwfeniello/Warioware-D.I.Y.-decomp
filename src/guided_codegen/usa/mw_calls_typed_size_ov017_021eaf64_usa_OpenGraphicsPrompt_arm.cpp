@@ -1,14 +1,15 @@
 
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
 extern "C" {
-extern Point target_020bfc00;
+extern MemberCallbackRecord target_020bfc00;
 extern u8 target_021a2760[], target_021cad24[];
 extern int target_021a2bcc, target_021a2c8c;
 int target_020310a4(u8 *, int, int), target_0200c3cc(u8 *, int);
 void target_02037c78(u8 *, u8 *, int), target_02005ba4(u8 *, int),
     target_02038880(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
                     int, int, int, int, int, int),
-    target_0203812c(u8 *, u8 *, Point, Point, Point, Point),
+    target_0203812c(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord, MemberCallbackRecord),
     target_0200ef44(u8 *, short, short), target_021f4334(u8 *),
     target_02005be0(u8 *, int), target_02005bbc(u8 *, short),
     target_021eca38(u8 *);
@@ -29,13 +30,13 @@ extern "C" void ov017_021eaf64_usa_OpenGraphicsPrompt(u8 *editor, u8 *control) {
   target_02038880(editor, 6, 4, 20, 16, 7, 6, 18, 2, editor + 0x2b00,
                   target_0200c3cc(target_021a2760, 0xe0013), 512, 0, 1, 2, 11,
                   12);
-  Point p43, p42, p41;
+  MemberCallbackRecord p43, p42, p41;
   p41 = target_02202600[41];
-  p41.y -= 112;
+  p41.encodedThisAdjustment -= 112;
   p42 = target_02202600[42];
-  p42.y -= 112;
+  p42.encodedThisAdjustment -= 112;
   p43 = target_02202600[43];
-  p43.y -= 112;
+  p43.encodedThisAdjustment -= 112;
   target_0203812c(editor, editor + 0x13f30, p43, p42, target_020bfc00, p41);
   target_021eca38(editor);
   target_0200ef44(editor + 0x14738,

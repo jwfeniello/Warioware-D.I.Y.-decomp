@@ -16,8 +16,9 @@ extern "C" void ov019_0220484c_usa_AnimateEditorPanel(u8 *editor) {
   target_0200d75c(editor + 0xec24, 16, -1, -12, 56, 0);
   target_0200d75c(editor + 0xec24, 28, -1, -12, 56, 0);
   {
-    EditorPoint p = {target_0220b5e0[30].x, target_0220b5e0[30].y - 112};
-    *(EditorPoint *)(editor + 0xecb4) = p;
+    MemberCallbackRecord p = {target_0220b5e0[30].functionAddress,
+                              target_0220b5e0[30].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0xecb4) = p;
   }
   editor[0x2b854] = !editor[0x2b854];
 }

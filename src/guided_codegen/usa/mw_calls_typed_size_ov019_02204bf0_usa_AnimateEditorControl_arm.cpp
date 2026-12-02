@@ -13,7 +13,8 @@ extern "C" void ov019_02204bf0_usa_AnimateEditorControl(u8 *editor) {
   target_0200d78c(editor + 0xecfc, 20, -1, -12, -192, 4, 1);
   target_0200d78c(editor + 0xecfc, 28, -1, -12, 0, 0, 1);
   {
-    EditorPoint p = {target_0220b5e0[68].x, target_0220b5e0[68].y - 112};
-    *(EditorPoint *)(editor + 0xed34) = p;
+    MemberCallbackRecord p = {target_0220b5e0[68].functionAddress,
+                              target_0220b5e0[68].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0xed34) = p;
   }
 }

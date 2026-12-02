@@ -14,12 +14,14 @@ extern "C" void ov019_022032e4_usa_ShowSlidingEditorControl(u8 *editor,
     target_0200ef44(control, 0, (short)(reverse ? 0 + 192 : 0 - 192));
   target_0200f084(control, 0, 0, 8, 4);
   {
-    EditorPoint p = {target_0220b5e0[45].x, target_0220b5e0[45].y - 112};
-    *(EditorPoint *)(control + 0x5c) = p;
+    MemberCallbackRecord p = {target_0220b5e0[45].functionAddress,
+                              target_0220b5e0[45].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(control + 0x5c) = p;
   }
   {
-    EditorPoint p = {target_0220b5e0[44].x, target_0220b5e0[44].y - 112};
-    *(EditorPoint *)(control + 0xb4) = p;
+    MemberCallbackRecord p = {target_0220b5e0[44].functionAddress,
+                              target_0220b5e0[44].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(control + 0xb4) = p;
   }
   target_0200ea20(control, 1);
   target_0200e814(control);

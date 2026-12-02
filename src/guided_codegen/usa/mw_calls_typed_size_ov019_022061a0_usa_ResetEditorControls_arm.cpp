@@ -7,8 +7,9 @@ extern "C" void ov019_022061a0_usa_ResetEditorControls(u8 *editor) {
   *(int *)(editor + 0x2b75c) = -1;
   *(int *)(editor + 0x10ff4) = 0;
   {
-    EditorPoint p = {target_0220b5e0[59].x, target_0220b5e0[59].y - 112};
-    *(EditorPoint *)(editor + 0x11044) = p;
+    MemberCallbackRecord p = {target_0220b5e0[59].functionAddress,
+                              target_0220b5e0[59].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0x11044) = p;
   }
   target_0200ea20(editor + 0x110c0, 0);
   target_0200ea20(editor + 0x11230, 0);

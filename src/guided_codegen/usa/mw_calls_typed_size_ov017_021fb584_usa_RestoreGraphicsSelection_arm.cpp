@@ -17,7 +17,8 @@ extern "C" void ov017_021fb584_usa_RestoreGraphicsSelection(u8 *self,
   self[0x58] |= 128;
   target_0200f274(self + 0x38, 8);
   {
-    EditorPoint p = {target_02205524[99].x, target_02205524[99].y - 112};
-    *(EditorPoint *)(self + 0xec) = p;
+    MemberCallbackRecord p = {target_02205524[99].functionAddress,
+                              target_02205524[99].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(self + 0xec) = p;
   }
 }

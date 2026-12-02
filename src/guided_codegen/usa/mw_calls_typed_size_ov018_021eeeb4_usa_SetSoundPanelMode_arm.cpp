@@ -9,8 +9,9 @@ void target_021f43fc(u8 *);
 extern "C" void ov018_021eeeb4_usa_SetSoundPanelMode(u8 *editor, u8 *control) {
   target_02037bd4(editor, control, 1, 1, 0);
   target_02039814(editor, target_0200c3cc(target_021a2760, 1507332));
-  SoundPoint p = {target_0220a244[75].x, target_0220a244[75].y - 112};
-  *(SoundPoint *)(control + 0x6c) = p;
+  MemberCallbackRecord p = {target_0220a244[75].functionAddress,
+                            target_0220a244[75].encodedThisAdjustment - 112};
+  *(MemberCallbackRecord *)(control + 0x6c) = p;
   target_021f66a4(editor, 0);
   editor[0xda40] |= 4;
   *(int *)(editor + 0xdb08) = 0;

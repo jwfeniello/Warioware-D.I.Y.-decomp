@@ -9,7 +9,8 @@ extern "C" void ov017_021f944c_usa_ResetSelectedGraphicsTool(u8 *self) {
   target_021a2ba4 = -1;
   target_02012198(self + 0xf7d8, 2, 16, 1, 1);
   {
-    EditorPoint p = {target_02205524[79].x, target_02205524[79].y - 112};
-    *(EditorPoint *)(self + 0xf88c) = p;
+    MemberCallbackRecord p = {target_02205524[79].functionAddress,
+                              target_02205524[79].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(self + 0xf88c) = p;
   }
 }

@@ -15,11 +15,13 @@ extern "C" void ov019_02202ecc_usa_SlideEditorControl(u8 *editor, u8 *control) {
   target_0200ef44(control, x, y);
   target_0200f084(control, (short)(x - 256), y, 7, 2);
   {
-    EditorPoint p = {target_0220b5e0[57].x, target_0220b5e0[57].y - 112};
-    *(EditorPoint *)(control + 0x5c) = p;
+    MemberCallbackRecord p = {target_0220b5e0[57].functionAddress,
+                              target_0220b5e0[57].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(control + 0x5c) = p;
   }
   {
-    EditorPoint p = {target_0220b5e0[56].x, target_0220b5e0[56].y - 112};
-    *(EditorPoint *)(control + 0xb4) = p;
+    MemberCallbackRecord p = {target_0220b5e0[56].functionAddress,
+                              target_0220b5e0[56].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(control + 0xb4) = p;
   }
 }

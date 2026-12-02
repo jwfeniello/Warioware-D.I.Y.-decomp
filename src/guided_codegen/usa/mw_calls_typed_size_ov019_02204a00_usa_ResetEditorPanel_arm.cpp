@@ -14,9 +14,9 @@ void target_0200d75c(u8 *, int, int, int, int, int);
 }
 extern "C" void ov019_02204a00_usa_ResetEditorPanel(u8 *editor) {
   target_020c94f4.mode = 5;
-  *(EditorPoint *)(editor + 0xf3cc) = target_020bfc00;
-  *(EditorPoint *)(editor + 0xf844) = target_020bfc00;
-  *(EditorPoint *)(editor + 0x11044) = target_020bfc00;
+  *(MemberCallbackRecord *)(editor + 0xf3cc) = target_020bfc00;
+  *(MemberCallbackRecord *)(editor + 0xf844) = target_020bfc00;
+  *(MemberCallbackRecord *)(editor + 0x11044) = target_020bfc00;
   target_02034430(editor + 0x5ed08, 0);
   target_0200ea20(editor + 0xf370, 0);
   target_0200ea20(editor + 0xf7e8, 0);
@@ -32,12 +32,14 @@ extern "C" void ov019_02204a00_usa_ResetEditorPanel(u8 *editor) {
   target_0200d75c(editor + 0xec24, 8, -1, -12, 0, 0);
   target_0200d75c(editor + 0xec24, 20, -1, -12, 0, 0);
   {
-    EditorPoint p = {target_0220b5e0[8].x, target_0220b5e0[8].y - 112};
-    *(EditorPoint *)(editor + 0xecb4) = p;
+    MemberCallbackRecord p = {target_0220b5e0[8].functionAddress,
+                              target_0220b5e0[8].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0xecb4) = p;
   }
   {
-    EditorPoint p = {target_0220b5e0[157].x, target_0220b5e0[157].y - 112};
-    *(EditorPoint *)(editor + 0xec5c) = p;
+    MemberCallbackRecord p = {target_0220b5e0[157].functionAddress,
+                              target_0220b5e0[157].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)(editor + 0xec5c) = p;
   }
   editor[0x2b854] = !editor[0x2b854];
 }
