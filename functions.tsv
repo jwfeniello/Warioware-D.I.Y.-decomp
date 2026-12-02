@@ -10939,6 +10939,7 @@ usa	main	0x20122f0	arm	136	func_020122f0	main_020122f0_usa_ghidra_virtual	src/gh
 usa	main	0x20220cc	arm	136	func_020220cc	main_020220cc_usa_m2c_sweep_sp2p4_frame_18	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_frames_main_01000_arm.c#L33
 usa	main	0x202bd54	arm	136	func_0202bd54	main_0202bd54_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01320_arm.c#L69
 usa	main	0x2033198	arm	136	func_02033198	main_02033198_usa_ast	src/ast_permuter/usa/mw_calls_typed_size_main_02033198_usa_ast_arm.c#L37
+usa	main	0x2034f04	arm	136	func_02034f04	main_02034f04_usa_JumpToScriptLabel	src/guided_codegen/usa/mw_calls_typed_size_main_02034f04_usa_JumpToScriptLabel_arm.cpp#L12
 usa	main	0x2035ad4	arm	136	func_02035ad4	main_02035ad4_usa_cppvirtual	src/virtual_cpp/usa/mw_calls_typed_main_02035ad4_usa_cppvirtual_arm.cpp#L74
 usa	main	0x2046ca8	arm	136	func_02046ca8	main_02046ca8_usa_ast	src/ast_permuter/usa/mw_calls_typed_main_02046ca8_usa_ast_arm.c#L68
 usa	main	0x20499f8	arm	136	func_020499f8	main_020499f8_usa_context	src/m2c_context/usa/mw_calls_m2c_context_size_usa_main_02000_arm.c#L33
@@ -11214,6 +11215,7 @@ usa	main	0x2004f60	arm	124	func_02004f60	main_02004f60_usa_m2c_sweep_sp2p4_byte_
 usa	main	0x2012a90	arm	124	func_02012a90	main_02012a90_usa_call	src/mw_calls_extended_arm.c#L1148
 usa	main	0x201ae58	arm	124	func_0201ae58	main_0201ae58_usa_indexed_structs	src/guided_codegen/usa/mw_calls_size_main_0201ae58_usa_indexed_structs_arm.c#L46
 usa	main	0x2022d3c	arm	124	func_02022d3c	main_02022d3c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01000_arm.c#L77
+usa	main	0x202c2e8	arm	124	func_0202c2e8	main_0202c2e8_usa_AdvancePreviewPage	src/guided_codegen/usa/mw_calls_typed_size_main_0202c2e8_usa_AdvancePreviewPage_arm.cpp#L11
 usa	main	0x202dee0	arm	124	func_0202dee0	main_0202dee0_usa_loadtypes	src/load_types/usa/mw_calls_typed_size_main_0202dee0_usa_loadtypes_arm.c#L43
 usa	main	0x2031200	arm	124	func_02031200	main_02031200_usa_ast	src/ast_permuter/usa/mw_calls_typed_main_02031200_arm.c#L63
 usa	main	0x20318e8	arm	124	func_020318e8	main_020318e8_usa_flowtables	src/object_expressions/usa/mw_calls_typed_size_main_020318e8_usa_flowtables_arm.c#L36
@@ -12432,6 +12434,7 @@ usa	main	0x2028114	arm	84	func_02028114	main_02028114_usa_m2c_globals_sweep_sp2p
 usa	main	0x2028198	arm	84	func_02028198	main_02028198_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01240_arm.c#L86
 usa	main	0x2028870	arm	84	func_02028870	main_02028870_usa_call	src/mw_calls_size_arm.c#L374
 usa	main	0x202b26c	arm	84	func_0202b26c	main_0202b26c_usa_call	src/mw_calls_arm.c#L2715
+usa	main	0x202c408	arm	84	func_0202c408	main_0202c408_usa_TogglePreviewSlot	src/guided_codegen/usa/mw_calls_typed_size_main_0202c408_usa_TogglePreviewSlot_arm.cpp#L13
 usa	main	0x202c45c	arm	84	func_0202c45c	main_0202c45c_usa_typed	src/typed/usa/mw_calls_typed_main_usa_660_1_arm.c#L40
 usa	main	0x202d188	arm	84	func_0202d188	main_0202d188_usa_typed_bounded	src/typed_bounded/usa/mw_calls_typed_bounded_main_usa_540_2_arm.c#L58
 usa	main	0x202d1dc	arm	84	func_0202d1dc	main_0202d1dc_usa_typed_bounded	src/typed_bounded/usa/mw_calls_typed_bounded_main_usa_540_2_arm.c#L73
@@ -13229,9 +13232,11 @@ usa	main	0x202e54c	arm	64	func_0202e54c	main_0202e54c_usa_m2c	src/m2c/usa/mw_cal
 usa	main	0x202ea58	arm	64	func_0202ea58	main_0202ea58_usa_call	src/mw_calls_arm.c#L2809
 usa	main	0x202f5a8	arm	64	func_0202f5a8	main_0202f5a8_usa_CopyRuleEntries	src/guided_codegen/usa/mw_calls_typed_size_main_0202f5a8_usa_CopyRuleEntries_arm.cpp#L13
 usa	main	0x2030784	arm	64	func_02030784	main_02030784_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01440_arm.c#L78
+usa	main	0x20309f4	arm	64	func_020309f4	main_020309f4_usa_IsGameTrackInUse	src/guided_codegen/usa/mw_calls_typed_size_main_020309f4_usa_IsGameTrackInUse_arm.cpp#L11
 usa	main	0x2030a98	arm	64	func_02030a98	main_02030a98_usa_m2c_flowtables_sweep_sp2p4_loop0_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_flowtables_main_01440_arm.c#L61
 usa	main	0x2030d0c	arm	64	func_02030d0c	main_02030d0c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01440_arm.c#L68
 usa	main	0x203127c	arm	64	func_0203127c	main_0203127c_usa_ast	src/ast_permuter/usa/mw_calls_typed_o2p_main_0203127c_usa_ast_arm.c#L95
+usa	main	0x2032090	arm	64	func_02032090	main_02032090_usa_IsRecordTrackInUse	src/guided_codegen/usa/mw_calls_typed_size_main_02032090_usa_IsRecordTrackInUse_arm.cpp#L10
 usa	main	0x2032f98	arm	64	func_02032f98	main_02032f98_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_main_01520_arm.c#L23
 usa	main	0x2033ed4	arm	64	func_02033ed4	main_02033ed4_usa_call	src/mw_calls_arm.c#L3027
 usa	main	0x20346e8	arm	64	func_020346e8	main_020346e8_usa_body	src/mw_structured_arm.c#L897

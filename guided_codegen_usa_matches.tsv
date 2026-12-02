@@ -975,3 +975,8 @@ usa	main	func_0202d610	0x202d610	arm	116	main_0202d610_usa_WriteRuleBits
 usa	main	func_0202c054	0x202c054	arm	336	main_0202c054_usa_UpdatePreviewWorker
 usa	main	func_02033f84	0x2033f84	arm	408	main_02033f84_usa_StartMicrogameSceneEffect
 usa	main	func_020338b8	0x20338b8	arm	116	main_020338b8_usa_SetSceneChildUpdateRate
+usa	main	func_02034f04	0x2034f04	arm	136	main_02034f04_usa_JumpToScriptLabel
+usa	main	func_020309f4	0x20309f4	arm	64	main_020309f4_usa_IsGameTrackInUse
+usa	main	func_02032090	0x2032090	arm	64	main_02032090_usa_IsRecordTrackInUse
+usa	main	func_0202c408	0x202c408	arm	84	main_0202c408_usa_TogglePreviewSlot
+usa	main	func_0202c2e8	0x202c2e8	arm	124	main_0202c2e8_usa_AdvancePreviewPage
