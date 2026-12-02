@@ -1157,3 +1157,11 @@ usa	main	func_0201ebe0	0x201ebe0	arm	68	main_0201ebe0_usa_UpdateChannelPendingFl
 usa	main	func_0201e908	0x201e908	arm	120	main_0201e908_usa_ClearChannelEntries
 usa	main	func_0201ef74	0x201ef74	arm	104	main_0201ef74_usa_RequestChannelState
 usa	main	func_0201ce94	0x201ce94	arm	148	main_0201ce94_usa_DispatchChannelEntry
+usa	main	func_0201db08	0x201db08	arm	156	main_0201db08_usa_DrainChannelAndReset
+usa	main	func_0201d820	0x201d820	arm	172	main_0201d820_usa_SelectChannelTransferSize
+usa	main	func_0201edc4	0x201edc4	arm	88	main_0201edc4_usa_AppendChannelEntry
+usa	main	func_0201ee1c	0x201ee1c	arm	212	main_0201ee1c_usa_AdvanceChannelEntry
+usa	main	func_0201e300	0x201e300	arm	304	main_0201e300_usa_QueueChannelTransition
+usa	main	func_0201e050	0x201e050	arm	284	main_0201e050_usa_SelectMatchingChannelPeer
+usa	main	func_0201d52c	0x201d52c	arm	116	main_0201d52c_usa_LookupChannelCallback
+usa	main	func_0201e4dc	0x201e4dc	arm	1068	main_0201e4dc_usa_UpdateChannelState
