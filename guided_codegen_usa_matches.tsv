@@ -563,3 +563,6 @@ usa	ov020	func_ov020_021e3fbc	0x21e3fbc	arm	120	ov020_021e3fbc_usa_ResetNextScen
 usa	ov020	func_ov020_021e1d5c	0x21e1d5c	arm	200	ov020_021e1d5c_usa_UpdateOffsetScenePosition
 usa	ov020	func_ov020_021e25c0	0x21e25c0	arm	220	ov020_021e25c0_usa_UpdateScenePositionLimit
 usa	ov020	func_ov020_021e2e28	0x21e2e28	arm	292	ov020_021e2e28_usa_UpdateLoopingSceneResources
+usa	ov020	func_ov020_021e1e24	0x21e1e24	arm	508	ov020_021e1e24_usa_UpdateSceneTransitionState
+usa	ov020	func_ov020_021e1a74	0x21e1a74	arm	744	ov020_021e1a74_usa_UpdateSceneSequence
+usa	ov020	func_ov020_021e3cc0	0x21e3cc0	arm	764	ov020_021e3cc0_usa_StartSceneRound

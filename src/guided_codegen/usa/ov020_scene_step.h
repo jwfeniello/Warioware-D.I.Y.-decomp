@@ -66,11 +66,11 @@ struct SceneStepObject {
   virtual void slot50();
   virtual void slot51(int);
   virtual void slot52();
-  virtual void slot53();
+  virtual void slot53(int);
   virtual void slot54();
   virtual void slot55(int);
   virtual void slot56();
-  virtual void slot57();
+  virtual void slot57(int);
   virtual void slot58();
   virtual void slot59();
   virtual void slot60();

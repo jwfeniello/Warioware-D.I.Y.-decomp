@@ -8553,11 +8553,13 @@ usa	ov020	0x21deef0	arm	776	func_ov020_021deef0	ov020_021deef0_usa_fields	src/ob
 usa	ov030	0x2214f28	arm	776	func_ov030_02214f28	ov030_02214f28_usa_sdk	tools/NitroDWC/libraries/bm/src/dwc_bm_init.c#DWC_BM_Init
 usa	main	0x206d934	arm	764	func_0206d934	main_0206d934_usa_sdk	tools/pokebw2/lib/dwc/src/gt2/gt2Message.c#gti2HandleMessage
 usa	main	0x20a95e8	arm	764	func_020a95e8	main_020a95e8_usa_sdk	tools/pokebw2/lib/msl/src/printf.c#longlong2str
+usa	ov020	0x21e3cc0	arm	764	func_ov020_021e3cc0	ov020_021e3cc0_usa_StartSceneRound	src/guided_codegen/usa/mw_calls_typed_size_ov020_021e3cc0_usa_StartSceneRound_arm.cpp#L25
 usa	main	0x208b2b4	arm	760	func_0208b2b4	main_0208b2b4_usa_sdk	tools/NitroSystem/libraries/g2d/src/g2d_CharCanvas.c#NNS_G2dArrangeOBJ1D
 usa	ov030	0x2236060	arm	756	func_ov030_02236060	ov030_02236060_usa_narrow_args	src/narrow_args/usa/mw_calls_typed_size_ov030_02236060_usa_narrow_args_arm.c#L63
 usa	ov030	0x223731c	arm	752	func_ov030_0223731c	ov030_0223731c_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetlist.c#moveFocus
 usa	main	0x2055a78	arm	748	func_02055a78	main_02055a78_usa_gamespy	tools/GameSpy/src/GameSpy/common/gsXML.c#gsiXmlUtilDecodeString
 usa	ov030	0x221ce50	arm	748	func_ov030_0221ce50	ov030_0221ce50_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_NNStartupAsync
+usa	ov020	0x21e1a74	arm	744	func_ov020_021e1a74	ov020_021e1a74_usa_UpdateSceneSequence	src/guided_codegen/usa/mw_calls_typed_size_ov020_021e1a74_usa_UpdateSceneSequence_arm.cpp#L11
 usa	ov030	0x222ae5c	arm	744	func_ov030_0222ae5c	ov030_0222ae5c_usa_sdk	tools/pokebw2/lib/dwcutilui/src/keyboard.c#touchRelease
 usa	main	0x208607c	arm	740	func_0208607c	main_0208607c_usa_sdk	tools/NitroWiFi/libraries/wcm/src/system.c#WcmWmcbScanEx
 usa	ov005	0x21f43c0	arm	740	func_ov005_021f43c0	ov005_021f43c0_usa_m2c_bulk_sweep_sp2p4_value_0_init_17_4_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_bulk_ov005_00480_arm.c#L60
@@ -8710,6 +8712,7 @@ usa	main	0x2061bc8	arm	508	func_02061bc8	main_02061bc8_usa_sdk	tools/pokebw2/lib
 usa	main	0x2099f84	arm	508	func_02099f84	main_02099f84_usa_sdk	tools/khdays/libs/nitro/dgt/calls/DGT_Hash2GetDigest.c#DGT_Hash2GetDigest
 usa	ov018	0x21f8d38	arm	508	func_ov018_021f8d38	ov018_021f8d38_usa_m2c_stackargs_objects_sweep_sp2p4_args_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_stackargs_objects_ov018_00320_arm.c#L61
 usa	ov019	0x21f0574	arm	508	func_ov019_021f0574	ov019_021f0574_usa_embedded_dispatch	src/guided_codegen/usa/mw_calls_typed_o2p_ov019_021f0574_usa_embedded_dispatch_arm.cpp#L617
+usa	ov020	0x21e1e24	arm	508	func_ov020_021e1e24	ov020_021e1e24_usa_UpdateSceneTransitionState	src/guided_codegen/usa/mw_calls_typed_size_ov020_021e1e24_usa_UpdateSceneTransitionState_arm.cpp#L17
 usa	ov030	0x221cbec	arm	508	func_ov030_0221cbec	ov030_0221cbec_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_SBUpdateAsync
 usa	ov030	0x2232b20	arm	508	func_ov030_02232b20	ov030_02232b20_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetaplist.c#endScene2
 usa	ov030	0x223538c	arm	508	func_ov030_0223538c	ov030_0223538c_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetlist.c#DWCUtilAddressSettings_Init
