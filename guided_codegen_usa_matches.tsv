@@ -1054,3 +1054,14 @@ usa	main	func_0201463c	0x201463c	arm	972	main_0201463c_usa_StepInsetBrushEllipse
 usa	main	func_020169b0	0x20169b0	arm	972	main_020169b0_usa_DrawTileGraphicToLayers
 usa	main	func_02017ab4	0x2017ab4	arm	172	main_02017ab4_usa_InitWaveCurve
 usa	main	func_02017f24	0x2017f24	arm	348	main_02017f24_usa_UpdateSampledValue
+usa	main	func_020152f8	0x20152f8	arm	560	main_020152f8_usa_InitCanvasEffectBuffers
+usa	main	func_02018578	0x2018578	arm	96	main_02018578_usa_CopyBoundedBytes
+usa	main	func_02018c8c	0x2018c8c	arm	216	main_02018c8c_usa_WriteIndexedBlock
+usa	main	func_02018a20	0x2018a20	arm	272	main_02018a20_usa_AppendIndexedBlock
+usa	main	func_020199fc	0x20199fc	arm	384	main_020199fc_usa_RegisterChannelItem
+usa	main	func_0201a75c	0x201a75c	arm	256	main_0201a75c_usa_SetChannelActive
+usa	main	func_0201a040	0x201a040	arm	200	main_0201a040_usa_ResetChannelSlots
+usa	main	func_02019c64	0x2019c64	arm	428	main_02019c64_usa_RegisterPendingChannelItem
+usa	main	func_02019e60	0x2019e60	arm	260	main_02019e60_usa_InitChannelBuffers
+usa	main	func_02018df4	0x2018df4	arm	1088	main_02018df4_usa_EncodeRecordBlock
+usa	main	func_02019254	0x2019254	arm	1048	main_02019254_usa_DecodeRecordBlock
