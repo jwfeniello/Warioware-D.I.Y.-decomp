@@ -9527,6 +9527,7 @@ usa	ov030	0x2215230	arm	256	func_ov030_02215230	ov030_02215230_usa_sdk	tools/Nit
 usa	ov030	0x221fce8	arm	256	func_ov030_0221fce8	ov030_0221fce8_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_RestartFromCancel
 usa	ov030	0x2249488	arm	256	func_ov030_02249488	ov030_02249488_usa_DWCi_Ndi_getApInfo	src/guided_codegen/usa/mw_calls_typed_ov030_02249488_usa_DWCi_Ndi_getApInfo_arm.c#L38
 usa	itcm	0x1ff8540	arm	252	func_01ff8540	itcm_01ff8540_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_itcm_00000_arm.c#L42
+usa	main	0x2003178	arm	252	func_02003178	main_02003178_usa_PrepareCardTransfer	src/guided_codegen/usa/mw_calls_typed_size_main_02003178_usa_PrepareCardTransfer_arm.cpp#L15
 usa	main	0x200aeac	arm	252	func_0200aeac	main_0200aeac_usa_FlushSpriteImageUploads	src/guided_codegen/usa/mw_calls_typed_o2s_main_0200aeac_usa_FlushSpriteImageUploads_arm.cpp#L33
 usa	main	0x202daa4	arm	252	func_0202daa4	main_0202daa4_usa_call	src/mw_calls_size_arm.c#L518
 usa	main	0x2048cbc	arm	252	func_02048cbc	main_02048cbc_usa_ReadSlotCoordinates	src/guided_codegen/usa/mw_calls_typed_size_main_02048cbc_usa_ReadSlotCoordinates_arm.cpp#L3
@@ -10128,6 +10129,8 @@ usa	ov030	0x2237694	arm	196	func_ov030_02237694	ov030_02237694_usa_sdk	tools/pok
 usa	ov030	0x22452dc	arm	196	func_ov030_022452dc	ov030_022452dc_usa_sdk	tools/NitroDWC/libraries/account/src/dwc_account.c#DWCi_Acc_CreateTempLoginId
 usa	ov030	0x2226c54	thumb	194	func_ov030_02226c54	ov030_02226c54_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#SetFrameData
 usa	itcm	0x1ff8230	arm	192	func_01ff8230	itcm_01ff8230_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_itcm_00000_arm.c#L71
+usa	main	0x20014bc	arm	192	func_020014bc	main_020014bc_usa_UpdatePositivePriorityChildren	src/guided_codegen/usa/mw_calls_typed_size_main_020014bc_usa_UpdatePositivePriorityChildren_arm.cpp#L29
+usa	main	0x2001604	arm	192	func_02001604	main_02001604_usa_UpdateNonpositivePriorityChildren	src/guided_codegen/usa/mw_calls_typed_size_main_02001604_usa_UpdateNonpositivePriorityChildren_arm.cpp#L30
 usa	main	0x200b678	arm	192	func_0200b678	main_0200b678_usa_MeasureTextLine	src/guided_codegen/usa/mw_calls_typed_size_main_0200b678_usa_MeasureTextLine_arm.cpp#L12
 usa	main	0x200f084	arm	192	func_0200f084	main_0200f084_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_main_00440_arm.c#L47
 usa	main	0x20163fc	arm	192	func_020163fc	main_020163fc_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_main_00600_arm.c#L73
@@ -10178,6 +10181,7 @@ usa	ov030	0x22432e8	arm	192	func_ov030_022432e8	ov030_022432e8_usa_sdk	tools/pok
 usa	ov030	0x2244424	arm	192	func_ov030_02244424	ov030_02244424_usa_sdk	tools/pokebw2/lib/dwcutilui/src/objvram.c#DWCi_OVRlInit
 usa	ov030	0x224b160	arm	192	func_ov030_0224b160	ov030_0224b160_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_ov030_01760_arm.c#L41
 usa	itcm	0x1ffd0e0	arm	188	func_01ffd0e0	itcm_01ffd0e0_usa_range_fields	src/guided_codegen/usa/mw_calls_typed_itcm_01ffd0e0_usa_range_fields_arm.c#L35
+usa	main	0x2001248	arm	188	func_02001248	main_02001248_usa_ReadFileIntoBuffer	src/guided_codegen/usa/mw_calls_typed_size_main_02001248_usa_ReadFileIntoBuffer_arm.cpp#L15
 usa	main	0x2009d54	arm	188	func_02009d54	main_02009d54_usa_GetBackgroundMapAddress	src/guided_codegen/usa/mw_calls_typed_size_main_02009d54_usa_GetBackgroundMapAddress_arm.cpp#L12
 usa	main	0x200db7c	arm	188	func_0200db7c	main_0200db7c_usa_GetKeyframeVectorCapacity	src/guided_codegen/usa/mw_calls_typed_size_main_0200db7c_usa_GetKeyframeVectorCapacity_arm.cpp#L10
 usa	main	0x201c0ac	arm	188	func_0201c0ac	main_0201c0ac_usa_RemoveMatchingChannelRecords	src/guided_codegen/usa/mw_calls_typed_size_main_0201c0ac_usa_RemoveMatchingChannelRecords_arm.cpp#L13
@@ -11034,6 +11038,7 @@ usa	ov030	0x2246b44	arm	140	func_ov030_02246b44	ov030_02246b44_usa_ast	src/ast_p
 usa	ov030	0x224740c	arm	140	func_ov030_0224740c	ov030_0224740c_usa_ast	src/ast_permuter/usa/mw_calls_typed_ov030_0224740c_usa_ast_arm.c#L61
 usa	ov030	0x2249588	arm	140	func_ov030_02249588	ov030_02249588_usa_compiler_versions	src/backend/usa/mw_calls_typed_compiler_versions_cw12_ov030_02249588_usa_compiler_versions_arm.c#L53
 usa	main	0x20016c4	arm	136	func_020016c4	main_020016c4_usa_virtual_method	src/guided_codegen/usa/mw_calls_typed_o1p_backend_ulocal_main_020016c4_usa_virtual_method_arm.cpp#L12
+usa	main	0x2002918	arm	136	func_02002918	main_02002918_usa_QueueDmaCopy	src/guided_codegen/usa/mw_calls_typed_size_main_02002918_usa_QueueDmaCopy_arm.cpp#L15
 usa	main	0x20038a0	arm	136	func_020038a0	main_020038a0_usa_refined	src/refined/usa/mw_calls_typed_main_020038a0_usa_refined_arm.c#L38
 usa	main	0x2008e38	arm	136	func_02008e38	main_02008e38_usa_operand_width	src/guided_codegen/usa/mw_calls_typed_size_main_02008e38_usa_operand_width_arm.c#L36
 usa	main	0x200b9d8	arm	136	func_0200b9d8	main_0200b9d8_usa_operand_width	src/guided_codegen/usa/mw_calls_typed_o1p_main_0200b9d8_usa_operand_width_arm.c#L102
@@ -11119,6 +11124,7 @@ usa	ov030	0x2243f14	arm	136	func_ov030_02243f14	ov030_02243f14_usa_m2c	src/m2c/u
 usa	ov030	0x2245000	arm	136	func_ov030_02245000	ov030_02245000_usa_DWC_Acc_CreateFriendKey	src/guided_codegen/usa/mw_calls_typed_ov030_02245000_usa_DWC_Acc_CreateFriendKey_arm.c#L39
 usa	ov030	0x2245888	arm	136	func_ov030_02245888	ov030_02245888_usa_sdk	tools/NitroDWC/libraries/account/src/dwc_account.c#DWC_ReportFriendData
 usa	itcm	0x1ff88b4	arm	132	func_01ff88b4	itcm_01ff88b4_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_itcm_00000_arm.c#L55
+usa	main	0x2002e78	arm	132	func_02002e78	main_02002e78_usa_ReadCardResponseWords	src/guided_codegen/usa/mw_calls_typed_size_main_02002e78_usa_ReadCardResponseWords_arm.cpp#L11
 usa	main	0x200aa84	arm	132	func_0200aa84	main_0200aa84_usa_GetSpriteTileNumber	src/guided_codegen/usa/mw_calls_typed_size_main_0200aa84_usa_GetSpriteTileNumber_arm.cpp#L16
 usa	main	0x200ab08	arm	132	func_0200ab08	main_0200ab08_usa_related_routine	src/guided_codegen/usa/mw_calls_typed_size_main_0200ab08_usa_related_routine_arm.c#L36
 usa	main	0x200f2cc	arm	132	func_0200f2cc	main_0200f2cc_usa_m2c_consensus_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_00440_arm.c#L32
@@ -14602,6 +14608,7 @@ usa	ov030	0x224a300	arm	44	func_ov030_0224a300	ov030_0224a300_usa_ast	src/ast_pe
 usa	ov030	0x224a668	arm	44	func_ov030_0224a668	ov030_0224a668_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov030_01720_arm.c#L49
 usa	ov030	0x2229174	thumb	42	func_ov030_02229174	ov030_02229174_usa_sdk	tools/pokebw2/lib/dwc/src/gamespy/md5c.c#Decode
 usa	main	0x2001490	arm	40	func_02001490	main_02001490_usa_cppvirtual	src/virtual_cpp/usa/mw_calls_typed_main_02001490_usa_cppvirtual_arm.cpp#L69
+usa	main	0x20017e4	arm	40	func_020017e4	main_020017e4_usa_InitializeReverseEnd	src/guided_codegen/usa/mw_calls_typed_size_main_020017e4_usa_InitializeReverseEnd_arm.cpp#L11
 usa	main	0x2006c70	arm	40	func_02006c70	main_02006c70_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00200_arm.c#L78
 usa	main	0x2007558	arm	40	func_02007558	main_02007558_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00200_arm.c#L68
 usa	main	0x200796c	arm	40	func_0200796c	main_0200796c_usa_call	src/mw_calls_extended_arm.c#L997
@@ -15320,6 +15327,7 @@ usa	itcm	0x1ff87cc	arm	28	func_01ff87cc	itcm_01ff87cc_usa_m2c	src/m2c/usa/mw_cal
 usa	itcm	0x1ff8898	arm	28	func_01ff8898	itcm_01ff8898_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_itcm_00000_arm.c#L117
 usa	itcm	0x1ff8938	arm	28	func_01ff8938	itcm_01ff8938_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_itcm_00000_arm.c#L94
 usa	main	0x2001140	arm	28	func_02001140	main_02001140_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00000_arm.c#L60
+usa	main	0x2001840	arm	28	func_02001840	main_02001840_usa_InitializeReverseCursor	src/guided_codegen/usa/mw_calls_typed_size_main_02001840_usa_InitializeReverseCursor_arm.cpp#L12
 usa	main	0x2001c34	arm	28	func_02001c34	main_02001c34_usa	src/leaf_arm.c#L38
 usa	main	0x2001e58	arm	28	func_02001e58	main_02001e58_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_main_00040_arm.c#L23
 usa	main	0x200267c	arm	28	func_0200267c	main_0200267c_usa_call	src/mw_calls_extended_arm.c#L837

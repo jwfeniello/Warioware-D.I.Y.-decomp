@@ -1132,3 +1132,11 @@ usa	main	func_0200ad84	0x200ad84	arm	296	main_0200ad84_usa_ApplyOamAndFlushImage
 usa	main	func_020172b0	0x20172b0	arm	128	main_020172b0_usa_UpdateVisibleTrack
 usa	ov026	func_ov026_021ebc74	0x21ebc74	arm	56	ov026_021ebc74_usa_SelectTimedEntry
 usa	main	func_02080830	0x2080830	arm	108	main_02080830_usa_CompareWildcardPattern
+usa	main	func_020017e4	0x20017e4	arm	40	main_020017e4_usa_InitializeReverseEnd
+usa	main	func_02002918	0x2002918	arm	136	main_02002918_usa_QueueDmaCopy
+usa	main	func_02001840	0x2001840	arm	28	main_02001840_usa_InitializeReverseCursor
+usa	main	func_02001248	0x2001248	arm	188	main_02001248_usa_ReadFileIntoBuffer
+usa	main	func_020014bc	0x20014bc	arm	192	main_020014bc_usa_UpdatePositivePriorityChildren
+usa	main	func_02001604	0x2001604	arm	192	main_02001604_usa_UpdateNonpositivePriorityChildren
+usa	main	func_02002e78	0x2002e78	arm	132	main_02002e78_usa_ReadCardResponseWords
+usa	main	func_02003178	0x2003178	arm	252	main_02003178_usa_PrepareCardTransfer
