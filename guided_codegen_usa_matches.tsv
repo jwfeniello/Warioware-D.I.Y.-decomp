@@ -542,3 +542,7 @@ usa	ov030	func_ov030_0223cadc	0x223cadc	arm	220	ov030_0223cadc_usa_SaveNetworkPr
 usa	ov030	func_ov030_02232d1c	0x2232d1c	arm	168	ov030_02232d1c_usa_DrawAccessPointInfo
 usa	ov030	func_ov030_02244974	0x2244974	arm	276	ov030_02244974_usa_InitTaskPools
 usa	ov030	func_ov030_0220f920	0x220f920	arm	824	ov030_0220f920_usa_ProcessWdsInfo
+usa	ov030	func_ov030_0223e494	0x223e494	arm	812	ov030_0223e494_usa_InitSetupWindow
+usa	ov017	func_ov017_021fdc98	0x21fdc98	arm	148	ov017_021fdc98_usa_UpdateEditorControlPair
+usa	ov017	func_ov017_021fe008	0x21fe008	arm	148	ov017_021fe008_usa_UpdateSecondaryControlPair
+usa	ov018	func_ov018_021ef800	0x21ef800	arm	136	ov018_021ef800_usa_SelectAvailableSlot

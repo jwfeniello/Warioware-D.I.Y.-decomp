@@ -817,8 +817,6 @@ ov030	0x223c3ac	468	renewInfo	search.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/
 ov030	0x223c3ac	468	renewInfo	search.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x223e24c	268	scanWait	usbap.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x223e24c	268	scanWait	usbap.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x223e494	812	DWCi_WINlInitEx	window.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x223e494	812	DWCi_WINlInitEx	window.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x223eb30	424	disp	window.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x223eb30	424	disp	window.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x223f03c	288	DWCi_MOV_MBP_Init	dwc_mov_mbp.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcutil.a
