@@ -1,0 +1,15 @@
+#include "src/guided_codegen/usa/ov017_graphics_controls.h"
+extern "C" void ov017_021f944c_usa_ResetSelectedGraphicsTool(u8 *self) {
+  target_021a2ba0 = *(int *)(self + 0xfbd0);
+  *(int *)(self + 0xfbcc) =
+      target_0203127c(target_021cad24.cursor, target_021a2c64);
+  self[0xcb0] &= ~1;
+  target_0200ee5c(self + 0x9ec8, 0, target_020bfc00);
+  target_0200ee5c(self + 0xa280, 0, target_020bfc00);
+  target_021a2ba4 = -1;
+  target_02012198(self + 0xf7d8, 2, 16, 1, 1);
+  {
+    EditorPoint p = {target_02205524[79].x, target_02205524[79].y - 112};
+    *(EditorPoint *)(self + 0xf88c) = p;
+  }
+}

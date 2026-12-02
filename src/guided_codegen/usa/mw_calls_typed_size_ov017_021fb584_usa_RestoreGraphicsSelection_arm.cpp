@@ -1,0 +1,23 @@
+#include "src/guided_codegen/usa/ov017_graphics_controls.h"
+extern "C" {
+void target_021fe5a8(u8 *);
+}
+extern "C" void ov017_021fb584_usa_RestoreGraphicsSelection(u8 *self,
+                                                            u8 *item) {
+  target_02037bd4(self, item, 0, 1, 0);
+  target_0200ee5c(self + 0xc84, 0, target_020bfc00);
+  target_0200f084(self + 0x35b0, 0, 0, 8, 4);
+  target_0200ee5c(self + 0x9ec8, 0, target_020bfc00);
+  target_0200ee5c(self + 0xa280, 0, target_020bfc00);
+  target_0200f084(self + 0xa918, 0, 0, 8, 4);
+  *(int *)(self + 0xfbd0) = target_021a2ba0 = *(int *)(self + 0xfbc4);
+  *(int *)(self + 0xfbc4) = -1;
+  target_021fe5a8(self);
+  target_0200ee2c(self + 0x32d0, 1);
+  self[0x58] |= 128;
+  target_0200f274(self + 0x38, 8);
+  {
+    EditorPoint p = {target_02205524[99].x, target_02205524[99].y - 112};
+    *(EditorPoint *)(self + 0xec) = p;
+  }
+}
