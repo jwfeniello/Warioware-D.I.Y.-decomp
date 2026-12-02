@@ -523,3 +523,9 @@ usa	ov030	func_ov030_02210514	0x2210514	arm	472	ov030_02210514_usa_AuthParseHttp
 usa	ov030	func_ov030_02213d40	0x2213d40	arm	212	ov030_02213d40_usa_SvlProcess
 usa	ov030	func_ov030_02213e14	0x2213e14	arm	584	ov030_02213e14_usa_SvlParseHttp
 usa	ov030	func_ov030_02211658	0x2211658	arm	796	ov030_02211658_usa_HttpThread
+usa	ov030	func_ov030_02246ebc	0x2246ebc	arm	260	ov030_02246ebc_usa_GetHeaderField
+usa	ov030	func_ov030_02246db0	0x2246db0	arm	268	ov030_02246db0_usa_GetHeaderValue
+usa	ov030	func_ov030_02245d60	0x2245d60	arm	180	ov030_02245d60_usa_SetRequestQueue
+usa	ov030	func_ov030_02246144	0x2246144	arm	208	ov030_02246144_usa_FindNextHeaderLine
+usa	ov030	func_ov030_02246284	0x2246284	arm	208	ov030_02246284_usa_CompareHeaderToken
+usa	ov030	func_ov030_02247358	0x2247358	arm	180	ov030_02247358_usa_SaveBuffer
