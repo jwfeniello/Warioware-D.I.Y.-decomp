@@ -8829,6 +8829,7 @@ usa	ov006	0x21de8b0	arm	452	func_ov006_021de8b0	ov006_021de8b0_usa_m2c_consensus
 usa	ov019	0x2205014	arm	452	func_ov019_02205014	ov019_02205014_usa_m2c_objects_sweep_sp2p4_args	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_objects_ov019_00280_arm.c#L53
 usa	ov030	0x221d1f8	arm	452	func_ov030_0221d1f8	ov030_0221d1f8_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_SendMatchCommand
 usa	ov030	0x224a0dc	arm	452	func_ov030_0224a0dc	ov030_0224a0dc_usa_recovered_operand	src/guided_codegen/usa/mw_calls_typed_ov030_0224a0dc_usa_recovered_operand_arm.c#L46
+usa	main	0x200cb10	arm	448	func_0200cb10	main_0200cb10_usa_EvaluateAnimationCurve	src/guided_codegen/usa/mw_calls_typed_size_main_0200cb10_usa_EvaluateAnimationCurve_arm.cpp#L13
 usa	main	0x204b3d4	arm	448	func_0204b3d4	main_0204b3d4_usa_DispatchSceneSlotCommand	src/guided_codegen/usa/mw_calls_typed_size_main_0204b3d4_usa_DispatchSceneSlotCommand_arm.cpp#L10
 usa	main	0x20afb38	arm	448	func_020afb38	main_020afb38_usa_sdk	tools/pokebw2/lib/msl/src/math/s_floor.c#floor
 usa	ov006	0x21dfa3c	arm	448	func_ov006_021dfa3c	ov006_021dfa3c_usa_copies	src/object_expressions/usa/mw_calls_typed_size_ov006_021dfa3c_usa_copies_arm.c#L58
@@ -10128,6 +10129,7 @@ usa	ov030	0x2244424	arm	192	func_ov030_02244424	ov030_02244424_usa_sdk	tools/pok
 usa	ov030	0x224b160	arm	192	func_ov030_0224b160	ov030_0224b160_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_ov030_01760_arm.c#L41
 usa	itcm	0x1ffd0e0	arm	188	func_01ffd0e0	itcm_01ffd0e0_usa_range_fields	src/guided_codegen/usa/mw_calls_typed_itcm_01ffd0e0_usa_range_fields_arm.c#L35
 usa	main	0x2009d54	arm	188	func_02009d54	main_02009d54_usa_GetBackgroundMapAddress	src/guided_codegen/usa/mw_calls_typed_size_main_02009d54_usa_GetBackgroundMapAddress_arm.cpp#L12
+usa	main	0x200db7c	arm	188	func_0200db7c	main_0200db7c_usa_GetKeyframeVectorCapacity	src/guided_codegen/usa/mw_calls_typed_size_main_0200db7c_usa_GetKeyframeVectorCapacity_arm.cpp#L10
 usa	main	0x2024fd8	arm	188	func_02024fd8	main_02024fd8_usa_m2c	src/m2c/usa/mw_calls_m2c_size_usa_main_01080_arm.c#L23
 usa	main	0x2027f3c	arm	188	func_02027f3c	main_02027f3c_usa_shared	src/ghidra/eur/mw_calls_typed_ghidra_main_020289b0_eur_ghidra_arm.c#L83
 usa	main	0x202eca8	arm	188	func_0202eca8	main_0202eca8_usa_typed_values	src/guided_codegen/usa/mw_calls_typed_o2p_main_0202eca8_usa_typed_values_arm.c#L95
@@ -10184,6 +10186,7 @@ usa	ov030	0x223367c	arm	188	func_ov030_0223367c	ov030_0223367c_usa_m2c	src/m2c/u
 usa	ov030	0x22341fc	arm	188	func_ov030_022341fc	ov030_022341fc_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov030_01000_arm.c#L69
 usa	ov030	0x2238110	arm	188	func_ov030_02238110	ov030_02238110_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov030_01080_arm.c#L206
 usa	itcm	0x1ffd368	arm	184	func_01ffd368	itcm_01ffd368_usa_m2c_consensus_tables_sweep_sp2p4_array1	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_tables_itcm_00040_arm.c#L59
+usa	main	0x2001d1c	arm	184	func_02001d1c	main_02001d1c_usa_GetPointerVectorCapacity	src/guided_codegen/usa/mw_calls_typed_size_main_02001d1c_usa_GetPointerVectorCapacity_arm.cpp#L10
 usa	main	0x2009c9c	arm	184	func_02009c9c	main_02009c9c_usa_GetBackgroundLayerIndex	src/guided_codegen/usa/mw_calls_typed_size_main_02009c9c_usa_GetBackgroundLayerIndex_arm.cpp#L1
 usa	main	0x200f954	arm	184	func_0200f954	main_0200f954_usa_lines	src/line_matches/usa/mw_calls_typed_main_0200f954_usa_lines_arm.c#L62
 usa	main	0x2015e9c	arm	184	func_02015e9c	main_02015e9c_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_main_00600_arm.c#L34
@@ -10236,6 +10239,7 @@ usa	ov030	0x222f1c0	arm	184	func_ov030_0222f1c0	ov030_0222f1c0_usa_context	src/m
 usa	ov030	0x2230a24	arm	184	func_ov030_02230a24	ov030_02230a24_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_ov030_00880_arm.c#L59
 usa	ov030	0x223b15c	arm	184	func_ov030_0223b15c	ov030_0223b15c_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_ov030_01240_arm.c#L32
 usa	main	0x20021d4	arm	180	func_020021d4	main_020021d4_usa_embedded_dispatch	src/guided_codegen/usa/mw_calls_typed_size_main_020021d4_usa_embedded_dispatch_arm.cpp#L70
+usa	main	0x2007600	arm	180	func_02007600	main_02007600_usa_RetryDeviceTransfer	src/guided_codegen/usa/mw_calls_typed_size_main_02007600_usa_RetryDeviceTransfer_arm.cpp#L9
 usa	main	0x2007bac	arm	180	func_02007bac	main_02007bac_usa_related_routine	src/guided_codegen/usa/mw_calls_typed_main_02007bac_usa_related_routine_arm.c#L43
 usa	main	0x2023f94	arm	180	func_02023f94	main_02023f94_usa_recovered_types	src/guided_codegen/usa/mw_calls_size_main_02023f94_usa_recovered_types_arm.c#L49
 usa	main	0x202c7a0	arm	180	func_0202c7a0	main_0202c7a0_usa_m2c_sweep_sp2p4_natural_o2p	src/sweep/usa/mw_calls_typed_sweep_sp2p4_o2p_usa_m2c_optlevels_main_01360_arm.c#L80
@@ -10390,7 +10394,9 @@ usa	ov027	0x21e1030	arm	172	func_ov027_021e1030	ov027_021e1030_usa_point_update	
 usa	ov030	0x2219488	arm	172	func_ov030_02219488	ov030_02219488_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_ov030_00280_arm.c#L59
 usa	ov030	0x222d3ec	arm	172	func_ov030_0222d3ec	ov030_0222d3ec_usa_sdk	tools/pokebw2/lib/dwcutilui/src/keyboard10.c#moveFocus
 usa	ov030	0x224323c	arm	172	func_ov030_0224323c	ov030_0224323c_usa_sdk	tools/pokebw2/lib/dwcutilui/src/font.c#DWCi_FNTlDrawStringEx
+usa	main	0x2005bf8	arm	168	func_02005bf8	main_02005bf8_usa_InitSoundManager	src/guided_codegen/usa/mw_calls_typed_size_main_02005bf8_usa_InitSoundManager_arm.cpp#L8
 usa	main	0x2005cb4	arm	168	func_02005cb4	main_02005cb4_usa_ast	src/ast_permuter/usa/mw_calls_typed_size_main_02005cb4_arm.c#L45
+usa	main	0x200cd1c	arm	168	func_0200cd1c	main_0200cd1c_usa_InitAnimationTrack	src/guided_codegen/usa/mw_calls_typed_size_main_0200cd1c_usa_InitAnimationTrack_arm.cpp#L16
 usa	main	0x200fc9c	arm	168	func_0200fc9c	main_0200fc9c_usa_recovered_types	src/guided_codegen/usa/mw_calls_size_main_0200fc9c_usa_recovered_types_arm.c#L29
 usa	main	0x201f248	arm	168	func_0201f248	main_0201f248_usa_return_path	src/guided_codegen/usa/mw_calls_typed_o2p_main_0201f248_usa_return_path_arm.c#L58
 usa	main	0x201f498	arm	168	func_0201f498	main_0201f498_usa_flowtables	src/object_expressions/usa/mw_calls_typed_size_main_0201f498_usa_flowtables_arm.c#L39
@@ -10867,6 +10873,7 @@ usa	itcm	0x1ff8740	arm	140	func_01ff8740	itcm_01ff8740_usa_m2c	src/m2c/usa/mw_ca
 usa	main	0x2008fe0	arm	140	func_02008fe0	main_02008fe0_usa_CopyTilemap	src/guided_codegen/usa/mw_calls_typed_size_main_02008fe0_usa_CopyTilemap_arm.cpp#L12
 usa	main	0x2009770	arm	140	func_02009770	main_02009770_usa_FillTilemapSequence	src/guided_codegen/usa/mw_calls_typed_size_main_02009770_usa_FillTilemapSequence_arm.cpp#L12
 usa	main	0x2009c10	arm	140	func_02009c10	main_02009c10_usa_call	src/mw_calls_arm.c#L1892
+usa	main	0x200e2b8	arm	140	func_0200e2b8	main_0200e2b8_usa_HitTestTouchPoint	src/guided_codegen/usa/mw_calls_typed_o2s_main_0200e2b8_usa_HitTestTouchPoint_arm.cpp#L23
 usa	main	0x20114b0	arm	140	func_020114b0	main_020114b0_usa_cppvirtual	src/virtual_cpp/usa/mw_calls_typed_size_main_020114b0_usa_cppvirtual_arm.cpp#L76
 usa	main	0x2012b90	arm	140	func_02012b90	main_02012b90_usa_call	src/mw_calls_extended_arm.c#L1213
 usa	main	0x2020b98	arm	140	func_02020b98	main_02020b98_usa_typed	src/typed/usa/mw_calls_typed_main_usa_480_1_arm.c#L39
@@ -11412,6 +11419,7 @@ usa	ov030	0x2246acc	arm	120	func_ov030_02246acc	ov030_02246acc_usa_recovered_ope
 usa	ov030	0x2246d38	arm	120	func_ov030_02246d38	ov030_02246d38_usa_NHTTP_DestroyResponse	src/guided_codegen/usa/mw_calls_typed_ov030_02246d38_usa_NHTTP_DestroyResponse_arm.c#L42
 usa	ov030	0x2228834	thumb	118	func_ov030_02228834	ov030_02228834_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#MY_MD5Update
 usa	itcm	0x1ff82f0	arm	116	func_01ff82f0	itcm_01ff82f0_usa_ast	src/ast_permuter/usa/mw_calls_typed_itcm_01ff82f0_usa_ast_arm.c#L36
+usa	main	0x2001590	arm	116	func_02001590	main_02001590_usa_ErasePointerVectorItem	src/guided_codegen/usa/mw_calls_typed_size_main_02001590_usa_ErasePointerVectorItem_arm.cpp#L13
 usa	main	0x2002784	arm	116	func_02002784	main_02002784_usa_call	src/mw_calls_arm.c#L1579
 usa	main	0x200ab8c	arm	116	func_0200ab8c	main_0200ab8c_usa_m2c_stackargs_sweep_sp2p4_frame_40c	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_stackargs_frames_main_00320_arm.c#L36
 usa	main	0x200c6c0	arm	116	func_0200c6c0	main_0200c6c0_usa_game_expression	src/game_expressions/usa/mw_calls_typed_main_0200c6c0_usa_game_expression_arm.c#L62
@@ -11764,6 +11772,8 @@ usa	ov030	0x22453a0	arm	108	func_ov030_022453a0	ov030_022453a0_usa_sdk	tools/Nit
 usa	ov030	0x224b70c	arm	108	func_ov030_0224b70c	ov030_0224b70c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov030_01760_arm.c#L34
 usa	itcm	0x1ff8954	arm	104	func_01ff8954	itcm_01ff8954_usa_call	src/mw_calls_arm.c#L5342
 usa	main	0x2003110	arm	104	func_02003110	main_02003110_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00120_arm.c#L39
+usa	main	0x2005ec8	arm	104	func_02005ec8	main_02005ec8_usa_UpdateSoundVolumeFade	src/guided_codegen/usa/mw_calls_typed_size_main_02005ec8_usa_UpdateSoundVolumeFade_arm.cpp#L8
+usa	main	0x2007780	arm	104	func_02007780	main_02007780_usa_AcquireDeviceLock	src/guided_codegen/usa/mw_calls_typed_size_main_02007780_usa_AcquireDeviceLock_arm.cpp#L10
 usa	main	0x200e7ac	arm	104	func_0200e7ac	main_0200e7ac_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00440_arm.c#L43
 usa	main	0x201aaec	arm	104	func_0201aaec	main_0201aaec_usa_m2c_records_members_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_records_members_main_00720_arm.c#L58
 usa	main	0x201bd80	arm	104	func_0201bd80	main_0201bd80_usa_m2c_sweep_sp2p4_frame_18_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_frames_main_00760_arm.c#L32
@@ -11884,6 +11894,8 @@ usa	ov030	0x22454d8	arm	104	func_ov030_022454d8	ov030_022454d8_usa_sdk	tools/Nit
 usa	ov030	0x2247218	arm	104	func_ov030_02247218	ov030_02247218_usa_NHTTPi_strnicmp	src/guided_codegen/usa/mw_calls_typed_ov030_02247218_usa_NHTTPi_strnicmp_arm.c#L32
 usa	ov030	0x22488d4	arm	104	func_ov030_022488d4	ov030_022488d4_usa_sdk	tools/pokebw2/lib/dwc/src/nhttp/nhttp_stdlib.c#NHTTPi_getUrlEncodedSize
 usa	itcm	0x1ffe194	arm	100	func_01ffe194	itcm_01ffe194_usa_sdk	tools/NitroSDK/libraries/mi/src/mi_dma.c#MIi_DmaSetParams_wait_noInt
+usa	main	0x2002c8c	arm	100	func_02002c8c	main_02002c8c_usa_WriteCardCommand	src/guided_codegen/usa/mw_calls_typed_size_main_02002c8c_usa_WriteCardCommand_arm.cpp#L3
+usa	main	0x2003314	arm	100	func_02003314	main_02003314_usa_PollCardTransfer	src/guided_codegen/usa/mw_calls_typed_size_main_02003314_usa_PollCardTransfer_arm.cpp#L7
 usa	main	0x2005950	arm	100	func_02005950	main_02005950_usa_value_pairs	src/guided_codegen/usa/mw_calls_typed_size_main_02005950_usa_value_pairs_arm.c#L115
 usa	main	0x2005d5c	arm	100	func_02005d5c	main_02005d5c_usa_call	src/mw_calls_size_arm.c#L154
 usa	main	0x2005fb0	arm	100	func_02005fb0	main_02005fb0_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00200_arm.c#L34
@@ -12001,6 +12013,7 @@ usa	ov030	0x22430c8	arm	100	func_ov030_022430c8	ov030_022430c8_usa_call	src/mw_c
 usa	ov030	0x2224b74	thumb	98	func_ov030_02224b74	ov030_02224b74_usa_sdk	tools/pokebw2/lib/dwcutil/src/aoss.c#RC4init
 usa	main	0x2005ae8	arm	96	func_02005ae8	main_02005ae8_usa_recovered_types	src/guided_codegen/usa/mw_calls_typed_size_main_02005ae8_usa_recovered_types_arm.c#L81
 usa	main	0x2005e68	arm	96	func_02005e68	main_02005e68_usa_ast	src/ast_permuter/usa/mw_calls_typed_sp1p5_o2p_main_02005e68_usa_ast_arm.c#L63
+usa	main	0x2007580	arm	96	func_02007580	main_02007580_usa_WaitForDeviceWorker	src/guided_codegen/usa/mw_calls_typed_size_main_02007580_usa_WaitForDeviceWorker_arm.cpp#L10
 usa	main	0x200967c	arm	96	func_0200967c	main_0200967c_usa_cache_types	src/cache_types/usa/mw_calls_typed_main_0200967c_usa_cache_types_arm.c#L42
 usa	main	0x200b618	arm	96	func_0200b618	main_0200b618_usa_HasTextMarker	src/guided_codegen/usa/mw_calls_typed_size_main_0200b618_usa_HasTextMarker_arm.cpp#L8
 usa	main	0x200bfd4	arm	96	func_0200bfd4	main_0200bfd4_usa_call	src/mw_calls_size_arm.c#L291
@@ -13431,6 +13444,7 @@ usa	main	0x200d4b4	arm	60	func_0200d4b4	main_0200d4b4_usa_flag_updates	src/guide
 usa	main	0x200d6f4	arm	60	func_0200d6f4	main_0200d6f4_usa_body	src/mw_structured_arm.c#L118
 usa	main	0x200dc94	arm	60	func_0200dc94	main_0200dc94_usa_cppvirtual	src/virtual_cpp/usa/mw_calls_typed_main_0200dc94_usa_cppvirtual_arm.cpp#L65
 usa	main	0x200dcd0	arm	60	func_0200dcd0	main_0200dcd0_usa_cppvirtual	src/virtual_cpp/usa/mw_calls_typed_main_0200dcd0_usa_cppvirtual_arm.cpp#L65
+usa	main	0x200ee5c	arm	60	func_0200ee5c	main_0200ee5c_usa_SetAnimationCallback	src/guided_codegen/usa/mw_calls_typed_size_main_0200ee5c_usa_SetAnimationCallback_arm.cpp#L10
 usa	main	0x200ee98	arm	60	func_0200ee98	main_0200ee98_usa_typed	src/typed/usa/mw_calls_typed_main_usa_180_1_arm.c#L44
 usa	main	0x200f3b4	arm	60	func_0200f3b4	main_0200f3b4_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00440_arm.c#L79
 usa	main	0x200f5a4	arm	60	func_0200f5a4	main_0200f5a4_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00480_arm.c#L31

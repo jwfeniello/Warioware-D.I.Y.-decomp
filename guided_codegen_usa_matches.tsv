@@ -1007,3 +1007,17 @@ usa	main	func_0200aeac	0x200aeac	arm	252	main_0200aeac_usa_FlushSpriteImageUploa
 usa	main	func_0200c084	0x200c084	arm	256	main_0200c084_usa_ExpandTextMarkers
 usa	main	func_02008ac0	0x2008ac0	arm	344	main_02008ac0_usa_GetGraphicsTileBase
 usa	main	func_0200c8a8	0x200c8a8	arm	424	main_0200c8a8_usa_InterpolateBounceOut
+usa	main	func_0200cb10	0x200cb10	arm	448	main_0200cb10_usa_EvaluateAnimationCurve
+usa	main	func_0200cd1c	0x200cd1c	arm	168	main_0200cd1c_usa_InitAnimationTrack
+usa	main	func_02005ec8	0x2005ec8	arm	104	main_02005ec8_usa_UpdateSoundVolumeFade
+usa	main	func_02005bf8	0x2005bf8	arm	168	main_02005bf8_usa_InitSoundManager
+usa	main	func_02007780	0x2007780	arm	104	main_02007780_usa_AcquireDeviceLock
+usa	main	func_02007580	0x2007580	arm	96	main_02007580_usa_WaitForDeviceWorker
+usa	main	func_02007600	0x2007600	arm	180	main_02007600_usa_RetryDeviceTransfer
+usa	main	func_0200ee5c	0x200ee5c	arm	60	main_0200ee5c_usa_SetAnimationCallback
+usa	main	func_0200db7c	0x200db7c	arm	188	main_0200db7c_usa_GetKeyframeVectorCapacity
+usa	main	func_02001d1c	0x2001d1c	arm	184	main_02001d1c_usa_GetPointerVectorCapacity
+usa	main	func_02001590	0x2001590	arm	116	main_02001590_usa_ErasePointerVectorItem
+usa	main	func_02002c8c	0x2002c8c	arm	100	main_02002c8c_usa_WriteCardCommand
+usa	main	func_02003314	0x2003314	arm	100	main_02003314_usa_PollCardTransfer
+usa	main	func_0200e2b8	0x200e2b8	arm	140	main_0200e2b8_usa_HitTestTouchPoint
