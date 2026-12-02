@@ -8418,6 +8418,7 @@ usa	main	0x20aa648	arm	2084	func_020aa648	main_020aa648_usa_sdk	tools/pokebw2/li
 usa	main	0x2063294	arm	2028	func_02063294	main_02063294_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiInfo.c#gpiProcessGetInfo
 usa	main	0x20640b8	arm	2024	func_020640b8	main_020640b8_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiInfo.c#gpiSetInfos
 usa	ov012	0x21de4e0	arm	1988	func_ov012_021de4e0	ov012_021de4e0_usa_event_array	src/array_runtime/usa/mw_calls_typed_size_ov012_021de4e0_usa_event_array_arm.c#L89
+usa	ov020	0x21e269c	arm	1932	func_ov020_021e269c	ov020_021e269c_usa_ShowRoundScores	src/guided_codegen/usa/mw_calls_typed_size_ov020_021e269c_usa_ShowRoundScores_arm.cpp#L14
 usa	main	0x20a9ee4	arm	1892	func_020a9ee4	main_020a9ee4_usa_sdk	tools/pokebw2/lib/msl/src/printf.c#float2str
 usa	main	0x20297b0	arm	1884	func_020297b0	main_020297b0_usa_ast	src/ast_permuter/usa/mw_calls_typed_main_020297b0_usa_ast_arm.c#L37
 usa	ov018	0x21f66a4	arm	1872	func_ov018_021f66a4	ov018_021f66a4_usa_recovered_operand	src/guided_codegen/usa/mw_calls_typed_o2s_backend_common_ov018_021f66a4_usa_recovered_operand_arm.c#L134
@@ -8452,6 +8453,7 @@ usa	main	0x204700c	arm	1236	func_0204700c	main_0204700c_usa_recovered_types	src/
 usa	main	0x2063be8	arm	1232	func_02063be8	main_02063be8_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiInfo.c#gpiSetInfoi
 usa	ov018	0x21e0fa0	arm	1212	func_ov018_021e0fa0	ov018_021e0fa0_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov018_00000_arm.c#L132
 usa	ov018	0x21e0aec	arm	1204	func_ov018_021e0aec	ov018_021e0aec_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov018_00000_arm.c#L51
+usa	ov020	0x21e2020	arm	1192	func_ov020_021e2020	ov020_021e2020_usa_FinishTimedSceneRound	src/guided_codegen/usa/mw_calls_typed_size_ov020_021e2020_usa_FinishTimedSceneRound_arm.cpp#L14
 usa	main	0x20a0d58	arm	1184	func_020a0d58	main_020a0d58_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_parent.c#MBi_CommParentCallback
 usa	ov002	0x21df304	arm	1176	func_ov002_021df304	ov002_021df304_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov002_00000_arm.c#L126
 usa	ov007	0x21e4dc0	arm	1176	__sinit_ov007_021e4dc0	ov007_021e4dc0_usa_flat_globalinit	src/static_tables/usa/mw_calls_static_ov007_021e4dc0_usa_flat_globalinit_arm.cpp#L1

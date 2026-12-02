@@ -566,3 +566,5 @@ usa	ov020	func_ov020_021e2e28	0x21e2e28	arm	292	ov020_021e2e28_usa_UpdateLooping
 usa	ov020	func_ov020_021e1e24	0x21e1e24	arm	508	ov020_021e1e24_usa_UpdateSceneTransitionState
 usa	ov020	func_ov020_021e1a74	0x21e1a74	arm	744	ov020_021e1a74_usa_UpdateSceneSequence
 usa	ov020	func_ov020_021e3cc0	0x21e3cc0	arm	764	ov020_021e3cc0_usa_StartSceneRound
+usa	ov020	func_ov020_021e2020	0x21e2020	arm	1192	ov020_021e2020_usa_FinishTimedSceneRound
+usa	ov020	func_ov020_021e269c	0x21e269c	arm	1932	ov020_021e269c_usa_ShowRoundScores
