@@ -546,3 +546,5 @@ usa	ov030	func_ov030_0223e494	0x223e494	arm	812	ov030_0223e494_usa_InitSetupWind
 usa	ov017	func_ov017_021fdc98	0x21fdc98	arm	148	ov017_021fdc98_usa_UpdateEditorControlPair
 usa	ov017	func_ov017_021fe008	0x21fe008	arm	148	ov017_021fe008_usa_UpdateSecondaryControlPair
 usa	ov018	func_ov018_021ef800	0x21ef800	arm	136	ov018_021ef800_usa_SelectAvailableSlot
+usa	ov026	func_ov026_021eb064	0x21eb064	arm	228	ov026_021eb064_usa_ApplySceneResources
+usa	ov022	func_ov022_021eae48	0x21eae48	arm	332	ov022_021eae48_usa_InitSceneSprites
