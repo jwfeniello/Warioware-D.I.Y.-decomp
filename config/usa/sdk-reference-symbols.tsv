@@ -723,10 +723,8 @@ main	0x209ccf0	24	RtcWaitBusy	external.o	NitroSDK-2_0_rc3-patch-plus1-20041210.z
 main	0x209ccf0	24	RtcWaitBusy	external.o	NitroSDK-4_2-20071210.zip	NitroSDK/lib/ARM9-TS/Release/librtc.a
 main	0x209ccf0	24	RtcWaitBusy	external.o	NitroSDK-4_2-20071210.zip	NitroSDK/lib/ARM9-TS/Release/librtc.thumb.a
 main	0x20a8200	688	__fwrite	direct_io.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_A_LE.a
-main	0x20a8c64	76	memmove	mem.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a
 main	0x20a8cf0	44	__memrchr	mem.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a
 main	0x20a98e4	1244	double2hex	printf.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a
-main	0x20a9dc0	292	round_decimal	printf.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_A_LE.a
 main	0x20aaedc	280	printf	printf.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a
 main	0x20ab2dc	304	raise	signal.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_A_LE.a
 main	0x20ab820	4684	__strtold	strtold.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_A_LE.a
@@ -742,15 +740,9 @@ main	0x20b48b8	20	sys_writec	semihosted_conso	CodeWarrior_DS-2_0-sp2-patch3-2008
 main	0x20b48cc	20	sys_readc	semihosted_conso	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
 main	0x20b48e0	16	sys_exit	semihosted_conso	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
 main	0x20b4c00	28	_Z13CurrentActionPK14ActionIterator	exceptionhandler	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_Ai_LE.a
-main	0x20b4c1c	904	_Z10NextActionP14ActionIterator	exceptionhandler	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
-main	0x20b5854	340	_Z23FindMostRecentExceptionP12ThrowContextP13ExceptionInfo	exceptionhandler	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
 main	0x20b5a2c	168	__unexpected	exceptionhandler	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
 main	0x20b5ad8	96	_Z16HandleUnexpectedP12ThrowContextP13ExceptionInfoP16ex_specificationPc	exceptionhandler	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
-main	0x20b5b38	476	_Z20FindExceptionHandlerP12ThrowContextP13ExceptionInfoPl	exceptionhandler	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
-main	0x20b5d70	236	_Z14__ThrowHandlerP12ThrowContext	exceptionhandler	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
 main	0x20b6154	560	_ZN25@unnamed@cxxabi_rtti_cpp@13ClassTreeWalkEPKhPKN10__cxxabiv117__class_type_infoEPNS_19ClassTreeWalkResultE	cxxabi_rtti.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
-main	0x20b6384	208	__dynamic_cast	cxxabi_rtti.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
-main	0x20b64bc	432	__throw_catch_compare	mwexception.o	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
 main	0x20b67b8	48	_Z17__TransferControlP12ThrowContextP13ExceptionInfoPc	exceptionhandler	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
 main	0x20b67e8	72	__throw	exceptionhandler	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
 main	0x20b6830	76	__rethrow	exceptionhandler	CodeWarrior_DS-2_0-sp2-patch3-20080610.zip	20080610_cw_ds_2.0_sp2_Buildtools_Patch3/ARM_EABI_Support/Runtime/Runtime_ARM/Runtime_NITRO/Lib/NITRO_Runtime_A_LE.a
@@ -784,7 +776,6 @@ ov030	0x220e340	296	SearchDifferChannel	search.o	NitroDWC-2_2-plus8-20080630.zip
 ov030	0x220e468	288	SearchStealth	search.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcac.a
 ov030	0x220e588	196	NextSearchCheck	search.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220e588	196	NextSearchCheck	search.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
-ov030	0x220e794	136	DWCi_AC_Start	start.o	NitroDWC-1_2-patch-plus4-20060825.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcac.a
 ov030	0x220e97c	144	GetIPAddress	test.o	NitroDWC-1_2-patch-plus4-20060825.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcac.a
 ov030	0x220ec50	136	CheckSetDNS	test.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220ec50	136	CheckSetDNS	test.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
@@ -795,7 +786,6 @@ ov030	0x220f920	824	DWC_AC_ProcessGetWDSInfo	nintendospot.o	NitroDWC-3_1-plus6-2
 ov030	0x220fd88	292	DWC_Auth_Create	dwc_auth.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x2210514	472	DWCi_Auth_ParseHttp	dwc_auth.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x2210bc4	688	DWC_Auth_GetCalInfoFromWiFiInfo	dwc_cal.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
-ov030	0x22111c0	284	DWC_Http_Create	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x2211658	796	DWCi_Http_Thread	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x2211a28	192	DWCi_Http_WriteBasicHeader	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2211a28	192	DWCi_Http_WriteBasicHeader	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
@@ -803,7 +793,6 @@ ov030	0x2211bc4	268	DWC_Http_Add_PostBase64Item	dwc_http.o	NitroDWC-2_2-plus8-20
 ov030	0x2211bc4	268	DWC_Http_Add_PostBase64Item	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2211d64	88	DWCi_Http_AllocBuffer	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2211d64	88	DWCi_Http_AllocBuffer	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
-ov030	0x2211ff8	340	DWCi_Http_AddResult	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x221214c	672	DWC_Http_ParseResult	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x221214c	672	DWC_Http_ParseResult	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2212444	84	DWC_Http_GetBase64DecodedResult	dwc_http.o	NitroDWC-1_2-patch-plus4-20060825.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a

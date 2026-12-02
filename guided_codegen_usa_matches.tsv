@@ -489,3 +489,14 @@ usa	main	func_020b4a08	0x20b4a08	arm	140	main_020b4a08_usa_DecodeUnsignedNumber
 usa	main	func_020b4a94	0x20b4a94	arm	100	main_020b4a94_usa_BinarySearch
 usa	main	func_020b4af8	0x20b4af8	arm	264	main_020b4af8_usa_FindExceptionRecord
 usa	main	func_020b59a8	0x20b59a8	arm	132	main_020b59a8_usa_IsInSpecification
+usa	main	func_020b5854	0x20b5854	arm	340	main_020b5854_usa_FindMostRecentException
+usa	main	func_020a8c64	0x20a8c64	arm	76	main_020a8c64_usa_memmove
+usa	main	func_020b5d70	0x20b5d70	arm	236	main_020b5d70_usa_ThrowHandler
+usa	main	func_020b6384	0x20b6384	arm	208	main_020b6384_usa_DynamicCast
+usa	main	func_020b5b38	0x20b5b38	arm	476	main_020b5b38_usa_FindExceptionHandler
+usa	main	func_020b64bc	0x20b64bc	arm	432	main_020b64bc_usa_ThrowCatchCompare
+usa	main	func_020a9dc0	0x20a9dc0	arm	292	main_020a9dc0_usa_RoundDecimal
+usa	main	func_020b4c1c	0x20b4c1c	arm	904	main_020b4c1c_usa_NextAction
+usa	ov030	func_ov030_0220e794	0x220e794	arm	136	ov030_0220e794_usa_DWCi_AC_Start
+usa	ov030	func_ov030_02211ff8	0x2211ff8	arm	340	ov030_02211ff8_usa_DWCi_Http_AddResult
+usa	ov030	func_ov030_022111c0	0x22111c0	arm	284	ov030_022111c0_usa_DWC_Http_Create
