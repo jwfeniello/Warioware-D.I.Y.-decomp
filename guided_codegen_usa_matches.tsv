@@ -1147,3 +1147,4 @@ usa	main	func_0200c404	0x200c404	arm	180	main_0200c404_usa_CopyUppercaseMessage
 usa	main	func_0200fab4	0x200fab4	arm	188	main_0200fab4_usa_ConfigureWidgetPriority
 usa	main	func_02010b08	0x2010b08	arm	216	main_02010b08_usa_SortThreeWidgets
 usa	main	func_02010028	0x2010028	arm	28	main_02010028_usa_InitializeReverseWidgetEnd
+usa	main	func_0200fef8	0x200fef8	arm	168	main_0200fef8_usa_UpdateChildWidgetsWithTime
