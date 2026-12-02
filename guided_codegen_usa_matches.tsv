@@ -915,3 +915,14 @@ usa	main	func_0204b69c	0x204b69c	arm	244	main_0204b69c_usa_SetSceneOption
 usa	main	func_0204b594	0x204b594	arm	264	main_0204b594_usa_RunTimedSceneAction
 usa	main	func_02048e68	0x2048e68	arm	508	main_02048e68_usa_ShowScriptMessage
 usa	main	func_0204cac4	0x204cac4	arm	976	main_0204cac4_usa_ShowScriptChoice
+usa	main	func_02048254	0x2048254	arm	724	main_02048254_usa_SelectScriptObjectAtPoint
+usa	main	func_02047e20	0x2047e20	arm	684	main_02047e20_usa_RunWindowTransition
+usa	main	func_0204c618	0x204c618	arm	188	main_0204c618_usa_ApplyScriptObjectPosition
+usa	main	func_02048200	0x2048200	arm	84	main_02048200_usa_MoveScriptWindow
+usa	main	func_02047db4	0x2047db4	arm	108	main_02047db4_usa_MoveScriptPanel
+usa	main	func_02047860	0x2047860	arm	224	main_02047860_usa_MoveSceneScriptObject
+usa	main	func_02048130	0x2048130	arm	208	main_02048130_usa_SetScriptWindowParameters
+usa	main	func_0204ca2c	0x204ca2c	arm	152	main_0204ca2c_usa_ClearScriptObjectSlot
+usa	main	func_020495b0	0x20495b0	arm	260	main_020495b0_usa_ReadTouchSampleToScriptVariables
+usa	main	func_02049a80	0x2049a80	arm	244	main_02049a80_usa_AssignScriptVariable
+usa	main	func_0204cf50	0x204cf50	arm	144	main_0204cf50_usa_GetScriptInputEvent
