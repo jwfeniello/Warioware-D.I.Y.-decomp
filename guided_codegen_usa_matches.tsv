@@ -568,3 +568,9 @@ usa	ov020	func_ov020_021e1a74	0x21e1a74	arm	744	ov020_021e1a74_usa_UpdateSceneSe
 usa	ov020	func_ov020_021e3cc0	0x21e3cc0	arm	764	ov020_021e3cc0_usa_StartSceneRound
 usa	ov020	func_ov020_021e2020	0x21e2020	arm	1192	ov020_021e2020_usa_FinishTimedSceneRound
 usa	ov020	func_ov020_021e269c	0x21e269c	arm	1932	ov020_021e269c_usa_ShowRoundScores
+usa	ov020	func_ov020_021e4794	0x21e4794	arm	220	ov020_021e4794_usa_InsertRoundScore
+usa	ov020	func_ov020_021e3014	0x21e3014	arm	244	ov020_021e3014_usa_UpdateSceneSpriteScale
+usa	ov020	func_ov020_021e4fc8	0x21e4fc8	arm	228	ov020_021e4fc8_usa_ShouldFinishRound
+usa	ov020	func_ov020_021e40cc	0x21e40cc	arm	224	ov020_021e40cc_usa_CommitSceneProgress
+usa	ov020	func_ov020_021e6f9c	0x21e6f9c	arm	348	ov020_021e6f9c_usa_SelectUnlockedRoundEntry
+usa	ov020	func_ov020_021e70f8	0x21e70f8	arm	316	ov020_021e70f8_usa_SelectFastRoundEntry
