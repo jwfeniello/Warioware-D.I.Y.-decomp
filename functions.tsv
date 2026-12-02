@@ -9259,6 +9259,7 @@ usa	ov018	0x21e6170	arm	300	func_ov018_021e6170	ov018_021e6170_usa_ConfigureSele
 usa	ov028	0x21de67c	arm	300	func_ov028_021de67c	ov028_021de67c_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov028_00000_arm.c#L45
 usa	ov030	0x222ebc0	arm	300	func_ov030_0222ebc0	ov030_0222ebc0_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenemenu.c#input
 usa	ov030	0x2240124	arm	300	func_ov030_02240124	ov030_02240124_usa_sdk	tools/pokebw2/lib/dwcutil/src/dwc_mov_wh.c#DWCi_MOV_WH_StateOutStartParentMP
+usa	main	0x200ad84	arm	296	func_0200ad84	main_0200ad84_usa_ApplyOamAndFlushImageUploads	src/guided_codegen/usa/mw_calls_typed_size_main_0200ad84_usa_ApplyOamAndFlushImageUploads_arm.cpp#L33
 usa	main	0x2012c1c	arm	296	func_02012c1c	main_02012c1c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00560_arm.c#L58
 usa	main	0x205429c	arm	296	func_0205429c	main_0205429c_usa_gamespy	tools/GameSpy/src/GameSpy/common/gsUdpEngine.c#gsUdpReceivedRoutingCB
 usa	main	0x2057dc8	arm	296	func_02057dc8	main_02057dc8_usa_m2c_abi_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_02360_arm.c#L103
@@ -9307,6 +9308,7 @@ usa	ov030	0x220c894	arm	292	func_ov030_0220c894	ov030_0220c894_usa_m2c_abi_sweep
 usa	ov030	0x220fd88	arm	292	func_ov030_0220fd88	ov030_0220fd88_usa_DWC_Auth_Create	src/guided_codegen/usa/mw_calls_typed_ov030_0220fd88_usa_DWC_Auth_Create_arm.cpp#L15
 usa	ov030	0x2226518	thumb	292	func_ov030_02226518	ov030_02226518_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#ConnectAP
 usa	ov030	0x2239bb0	arm	292	func_ov030_02239bb0	ov030_02239bb0_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetselectway.c#DWCi_SceneSetSelectWay
+usa	main	0x20029a0	arm	288	func_020029a0	main_020029a0_usa_ProcessDmaQueue	src/guided_codegen/usa/mw_calls_typed_size_main_020029a0_usa_ProcessDmaQueue_arm.cpp#L26
 usa	main	0x2019744	arm	288	func_02019744	main_02019744_usa_affine	src/object_expressions/usa/mw_calls_typed_size_main_02019744_usa_affine_arm.c#L70
 usa	main	0x20269c0	arm	288	func_020269c0	main_020269c0_usa_UpdateLidState	src/guided_codegen/usa/mw_calls_typed_size_main_020269c0_usa_UpdateLidState_arm.cpp#L18
 usa	main	0x202862c	arm	288	func_0202862c	main_0202862c_usa_InitializeSaveData	src/guided_codegen/usa/mw_calls_typed_size_main_0202862c_usa_InitializeSaveData_arm.cpp#L12

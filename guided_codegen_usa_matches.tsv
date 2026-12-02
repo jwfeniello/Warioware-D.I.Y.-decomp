@@ -1127,3 +1127,5 @@ usa	main	func_02029f7c	0x2029f7c	arm	340	main_02029f7c_usa_UnlockNextEntryRow
 usa	main	func_0202a0d0	0x202a0d0	arm	340	main_0202a0d0_usa_UnlockNextAlternateRow
 usa	main	func_0202a6d0	0x202a6d0	arm	184	main_0202a6d0_usa_AddCollectedItem
 usa	main	func_020296a8	0x20296a8	arm	264	main_020296a8_usa_ApplyUnlockRewards
+usa	main	func_020029a0	0x20029a0	arm	288	main_020029a0_usa_ProcessDmaQueue
+usa	main	func_0200ad84	0x200ad84	arm	296	main_0200ad84_usa_ApplyOamAndFlushImageUploads
