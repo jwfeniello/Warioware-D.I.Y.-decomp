@@ -1051,3 +1051,6 @@ usa	main	func_02013918	0x2013918	arm	364	main_02013918_usa_StepCanvasBrushOutlin
 usa	main	func_02014a8c	0x2014a8c	arm	720	main_02014a8c_usa_StepFilledPatternEllipse
 usa	main	func_0201429c	0x201429c	arm	928	main_0201429c_usa_StepBrushEllipse
 usa	main	func_0201463c	0x201463c	arm	972	main_0201463c_usa_StepInsetBrushEllipse
+usa	main	func_020169b0	0x20169b0	arm	972	main_020169b0_usa_DrawTileGraphicToLayers
+usa	main	func_02017ab4	0x2017ab4	arm	172	main_02017ab4_usa_InitWaveCurve
+usa	main	func_02017f24	0x2017f24	arm	348	main_02017f24_usa_UpdateSampledValue
