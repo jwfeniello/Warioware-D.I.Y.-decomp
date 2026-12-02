@@ -706,3 +706,6 @@ usa	ov017	func_ov017_021f37f0	0x21f37f0	arm	156	ov017_021f37f0_usa_UpdateGraphic
 usa	ov017	func_ov017_021ec238	0x21ec238	arm	412	ov017_021ec238_usa_RenderGraphicsSelectionFrames
 usa	main	func_0200ea20	0x200ea20	arm	72	main_0200ea20_usa_SetControlVisibility
 usa	main	func_02029f0c	0x2029f0c	arm	52	main_02029f0c_usa_CountOccupiedEntries
+usa	main	func_0202d79c	0x202d79c	arm	316	main_0202d79c_usa_register_locals
+usa	ov018	func_ov018_021ea214	0x21ea214	arm	316	ov018_021ea214_usa_register_locals
+usa	ov019	func_ov019_02205fc4	0x2205fc4	arm	476	ov019_02205fc4_usa_register_locals
