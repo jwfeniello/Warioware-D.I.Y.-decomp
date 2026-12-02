@@ -8399,6 +8399,7 @@ usa	ov025	0x21eb2b0	arm	3884	func_ov025_021eb2b0	ov025_021eb2b0_usa_SetExtendedS
 usa	ov030	0x2212880	arm	3860	func_ov030_02212880	ov030_02212880_usa_sdk	tools/pokebw2/lib/dwc/src/auth/dwc_conntest.c#DWCi_Netcheck_Thread
 usa	ov030	0x221d634	arm	3812	func_ov030_0221d634	ov030_0221d634_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_ProcessRecvMatchCommand
 usa	ov019	0x220a75c	arm	3704	__sinit_ov019_0220a75c	ov019_0220a75c_usa_flat_globalinit	src/static_tables/usa/mw_calls_static_ov019_0220a75c_usa_flat_globalinit_arm.cpp#L1
+usa	ov019	0x21feafc	arm	3532	func_ov019_021feafc	ov019_021feafc_usa_LoadEditorActionChoices	src/guided_codegen/usa/mw_calls_typed_size_ov019_021feafc_usa_LoadEditorActionChoices_arm.cpp#L41
 usa	main	0x205eb30	arm	3120	func_0205eb30	main_0205eb30_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiBuddy.c#gpiProcessRecvBuddyMessage
 usa	main	0x20aecb8	arm	3004	func_020aecb8	main_020aecb8_usa_sdk	tools/pokebw2/lib/msl/src/math/k_rem_pio2.c#__kernel_rem_pio2
 usa	ov019	0x21de4e0	arm	2908	func_ov019_021de4e0	ov019_021de4e0_usa_m2c_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov019_00000_arm.c#L50
@@ -8408,6 +8409,7 @@ usa	ov030	0x2222f34	thumb	2584	func_ov030_02222f34	ov030_02222f34_usa_sdk	tools/
 usa	main	0x2028c98	arm	2440	func_02028c98	main_02028c98_usa_UpdateUnlockFlags	src/guided_codegen/usa/mw_calls_typed_size_main_02028c98_usa_UpdateUnlockFlags_arm.cpp#L29
 usa	ov017	0x21df994	arm	2348	func_ov017_021df994	ov017_021df994_usa_deleting	src/destructor_pairs/usa/mw_calls_typed_size_ov017_021df994_usa_deleting_arm.cpp#L91
 usa	ov017	0x21df070	arm	2340	func_ov017_021df070	ov017_021df070_usa_global_method	src/global_methods/usa/mw_calls_typed_size_ov017_021df070_usa_global_method_arm.cpp#L90
+usa	ov019	0x22008d0	arm	2320	func_ov019_022008d0	ov019_022008d0_usa_LoadEditorObjectPosition	src/guided_codegen/usa/mw_calls_typed_size_ov019_022008d0_usa_LoadEditorObjectPosition_arm.cpp#L58
 usa	ov019	0x21df938	arm	2308	func_ov019_021df938	ov019_021df938_usa_global_method	src/global_methods/usa/mw_calls_typed_ov019_021df938_usa_global_method_arm.cpp#L84
 usa	ov019	0x21df03c	arm	2300	func_ov019_021df03c	ov019_021df03c_usa_global_method	src/global_methods/usa/mw_calls_typed_ov019_021df03c_usa_global_method_arm.cpp#L90
 usa	main	0x20a7054	arm	2172	func_020a7054	main_020a7054_usa_sdk	tools/NitroSDK/libraries/std/src/std_sprintf.c#STD_TVSNPrintf
@@ -8431,6 +8433,7 @@ usa	main	0x2062444	arm	1748	func_02062444	main_02062444_usa_gamespy	tools/GameSp
 usa	main	0x20ae2d0	arm	1736	func_020ae2d0	main_020ae2d0_usa_sdk	tools/pokebw2/lib/msl/src/math/e_rem_pio2.c#__ieee754_rem_pio2
 usa	ov030	0x221f404	arm	1736	func_ov030_0221f404	ov030_0221f404_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_PostProcessConnection
 usa	main	0x205b424	arm	1732	func_0205b424	main_0205b424_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c#ghiPostStateDoPosting
+usa	ov019	0x21fe0d0	arm	1700	func_ov019_021fe0d0	ov019_021fe0d0_usa_LoadEditorChoiceGrid	src/guided_codegen/usa/mw_calls_typed_size_ov019_021fe0d0_usa_LoadEditorChoiceGrid_arm.cpp#L48
 usa	ov018	0x21e039c	arm	1688	func_ov018_021e039c	ov018_021e039c_usa_guided	src/guided_codegen/usa/mw_calls_typed_size_ov018_021e039c_usa_guided_arm.c#L66
 usa	ov005	0x21e026c	arm	1684	func_ov005_021e026c	ov005_021e026c_usa_m2c_consensus_sweep_sp2p4_this_all	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov005_00000_arm.c#L191
 usa	ov005	0x21dfbe0	arm	1676	func_ov005_021dfbe0	ov005_021dfbe0_usa_m2c_consensus_sweep_sp2p4_this_all	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov005_00000_arm.c#L77

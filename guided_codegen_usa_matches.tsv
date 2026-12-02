@@ -1359,3 +1359,6 @@ usa	ov019	func_ov019_022036f0	0x22036f0	arm	296	ov019_022036f0_usa_ShowEditorIte
 usa	ov019	func_ov019_0220044c	0x220044c	arm	584	ov019_0220044c_usa_LoadEditorFramePicker
 usa	ov019	func_ov019_02201284	0x2201284	arm	1504	ov019_02201284_usa_LoadEditorRegionBounds
 usa	ov019	func_ov019_02201d1c	0x2201d1c	arm	796	ov019_02201d1c_usa_LoadEditorRegionMode
+usa	ov019	func_ov019_022008d0	0x22008d0	arm	2320	ov019_022008d0_usa_LoadEditorObjectPosition
+usa	ov019	func_ov019_021feafc	0x21feafc	arm	3532	ov019_021feafc_usa_LoadEditorActionChoices
+usa	ov019	func_ov019_021fe0d0	0x21fe0d0	arm	1700	ov019_021fe0d0_usa_LoadEditorChoiceGrid
