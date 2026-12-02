@@ -1039,3 +1039,15 @@ usa	main	func_0201308c	0x201308c	arm	256	main_0201308c_usa_BlitCanvasBrush
 usa	main	func_02016d7c	0x2016d7c	arm	204	main_02016d7c_usa_GetSpriteTileOffset
 usa	main	func_02016e48	0x2016e48	arm	176	main_02016e48_usa_GetMainSpriteTileOffset
 usa	main	func_02016ef8	0x2016ef8	arm	180	main_02016ef8_usa_GetSubSpriteTileOffset
+usa	main	func_02012dc8	0x2012dc8	arm	116	main_02012dc8_usa_DrawPatternPixel
+usa	main	func_02012f54	0x2012f54	arm	312	main_02012f54_usa_SprayCanvasBrush
+usa	main	func_0201321c	0x201321c	arm	260	main_0201321c_usa_DrawCanvasLine
+usa	main	func_02013320	0x2013320	arm	248	main_02013320_usa_DrawCanvasPatternLine
+usa	main	func_02013418	0x2013418	arm	260	main_02013418_usa_DrawCanvasBrushLine
+usa	main	func_0201351c	0x201351c	arm	276	main_0201351c_usa_DrawDashedCanvasLine
+usa	main	func_02017760	0x2017760	arm	200	main_02017760_usa_InitSampleBuffer
+usa	main	func_02012e3c	0x2012e3c	arm	280	main_02012e3c_usa_StampCanvasBrush
+usa	main	func_02013918	0x2013918	arm	364	main_02013918_usa_StepCanvasBrushOutline
+usa	main	func_02014a8c	0x2014a8c	arm	720	main_02014a8c_usa_StepFilledPatternEllipse
+usa	main	func_0201429c	0x201429c	arm	928	main_0201429c_usa_StepBrushEllipse
+usa	main	func_0201463c	0x201463c	arm	972	main_0201463c_usa_StepInsetBrushEllipse
