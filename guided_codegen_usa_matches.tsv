@@ -770,3 +770,15 @@ usa	ov005	func_ov005_021feae4	0x21feae4	arm	248	ov005_021feae4_usa_SetupScenePro
 usa	ov005	func_ov005_021e8368	0x21e8368	arm	164	ov005_021e8368_usa_SetupScenePrompt
 usa	main	func_0203822c	0x203822c	arm	100	main_0203822c_usa_ConfigurePromptPositions
 usa	main	func_02038a28	0x2038a28	arm	144	main_02038a28_usa_ConfigurePromptPositions
+usa	ov012	func_ov012_021e2bc4	0x21e2bc4	arm	144	ov012_021e2bc4_usa_SetupPanelState
+usa	ov012	func_ov012_021e61e0	0x21e61e0	arm	220	ov012_021e61e0_usa_SetupPanelState
+usa	ov014	func_ov014_021dfdd8	0x21dfdd8	arm	248	ov014_021dfdd8_usa_SetupPanelState
+usa	ov014	func_ov014_021e0200	0x21e0200	arm	252	ov014_021e0200_usa_SetupPanelState
+usa	ov005	func_ov005_021e6388	0x21e6388	arm	260	ov005_021e6388_usa_SetupScenePrompt
+usa	ov005	func_ov005_021e9930	0x21e9930	arm	240	ov005_021e9930_usa_SetupScenePrompt
+usa	ov005	func_ov005_021eee5c	0x21eee5c	arm	240	ov005_021eee5c_usa_SetupScenePrompt
+usa	ov005	func_ov005_021ed704	0x21ed704	arm	216	ov005_021ed704_usa_SetupScenePrompt
+usa	ov005	func_ov005_021f3398	0x21f3398	arm	220	ov005_021f3398_usa_SetupScenePrompt
+usa	ov005	func_ov005_021ee638	0x21ee638	arm	252	ov005_021ee638_usa_SetupScenePrompt
+usa	ov005	func_ov005_021eeaa0	0x21eeaa0	arm	288	ov005_021eeaa0_usa_SetupScenePrompt
+usa	ov005	func_ov005_021f654c	0x21f654c	arm	276	ov005_021f654c_usa_SetupScenePrompt
