@@ -834,3 +834,11 @@ usa	ov005	func_ov005_021fe4c8	0x21fe4c8	arm	140	ov005_021fe4c8_usa_UpdateControl
 usa	ov014	func_ov014_021e102c	0x21e102c	arm	228	ov014_021e102c_usa_UpdateControlCallbacks
 usa	ov016	func_ov016_021e13c4	0x21e13c4	arm	192	ov016_021e13c4_usa_UpdateControlCallbacks
 usa	ov016	func_ov016_021e25f0	0x21e25f0	arm	152	ov016_021e25f0_usa_UpdateControlCallbacks
+usa	ov012	func_ov012_021e2688	0x21e2688	arm	364	ov012_021e2688_usa_ConfigureSelectionPrompt
+usa	main	func_02036278	0x2036278	arm	356	main_02036278_usa_OpenPromptWindow
+usa	main	func_02036d64	0x2036d64	arm	304	main_02036d64_usa_OpenPromptWindow
+usa	main	func_02036f60	0x2036f60	arm	304	main_02036f60_usa_OpenPromptWindow
+usa	main	func_02037090	0x2037090	arm	240	main_02037090_usa_OpenPromptWindow
+usa	main	func_02036574	0x2036574	arm	356	main_02036574_usa_OpenPromptWindow
+usa	main	func_020366d8	0x20366d8	arm	404	main_020366d8_usa_OpenPromptWindow
+usa	ov017	func_ov017_021f97ac	0x21f97ac	arm	408	ov017_021f97ac_usa_ConfigureGraphicsPrompt

@@ -8889,9 +8889,11 @@ usa	main	0x20a17c8	arm	408	func_020a17c8	main_020a17c8_usa_sdk	tools/NitroSDK/li
 usa	ov005	0x22022e4	arm	408	func_ov005_022022e4	ov005_022022e4_usa_m2c_records_members_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_records_members_ov005_00760_arm.c#L146
 usa	ov017	0x21ea54c	arm	408	func_ov017_021ea54c	ov017_021ea54c_usa_ConfigureSelectionPrompt	src/guided_codegen/usa/mw_calls_typed_o2p_ov017_021ea54c_usa_ConfigureSelectionPrompt_arm.cpp#L19
 usa	ov017	0x21ef5c4	arm	408	func_ov017_021ef5c4	ov017_021ef5c4_usa_m2c_stackargs_sweep_sp2p4_natural_o2p	src/sweep/usa/mw_calls_typed_sweep_sp2p4_o2p_usa_m2c_stackargs_optlevels_ov017_00160_arm.c#L39
+usa	ov017	0x21f97ac	arm	408	func_ov017_021f97ac	ov017_021f97ac_usa_ConfigureGraphicsPrompt	src/guided_codegen/usa/mw_calls_typed_size_ov017_021f97ac_usa_ConfigureGraphicsPrompt_arm.cpp#L10
 usa	ov025	0x21ef388	arm	408	func_ov025_021ef388	ov025_021ef388_usa_FinishSceneScroll	src/guided_codegen/usa/mw_calls_typed_size_ov025_021ef388_usa_FinishSceneScroll_arm.cpp#L16
 usa	ov030	0x22220b8	arm	408	func_ov030_022220b8	ov030_022220b8_usa_TransportProcess	src/guided_codegen/usa/mw_calls_typed_ov030_022220b8_usa_TransportProcess_arm.cpp#L16
 usa	ov030	0x223c644	arm	408	func_ov030_0223c644	ov030_0223c644_usa_sdk	tools/pokebw2/lib/dwcutilui/src/setting.c#DWCi_SETTINGlSetWep
+usa	main	0x20366d8	arm	404	func_020366d8	main_020366d8_usa_OpenPromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_020366d8_usa_OpenPromptWindow_arm.cpp#L2
 usa	main	0x2071db4	arm	404	func_02071db4	main_02071db4_usa_gamespy	tools/GameSpy/src/GameSpy/qr2/qr2.c#qr_process_query
 usa	main	0x2073340	arm	404	func_02073340	main_02073340_usa_sdk	tools/pokebw2/lib/dwc/src/serverbrowsing/sb_queryengine.c#ProcessIncomingReplies
 usa	main	0x2082170	arm	404	func_02082170	main_02082170_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/ssl.c#send_client_hello
@@ -8985,6 +8987,7 @@ usa	ov030	0x22171ec	arm	368	func_ov030_022171ec	ov030_022171ec_usa_m2c_register_
 usa	ov030	0x223ff1c	arm	368	func_ov030_0223ff1c	ov030_0223ff1c_usa_sdk	tools/pokebw2/lib/dwcutil/src/dwc_mov_wh.c#DWCi_MOV_WH_StateOutStartParent
 usa	main	0x205c2c4	arm	364	func_0205c2c4	main_0205c2c4_usa_m2c_stackargs_sweep_sp2p4_frame_408	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_stackargs_frames_main_02400_arm.c#L40
 usa	ov001	0x21de6d8	arm	364	func_ov001_021de6d8	ov001_021de6d8_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov001_00000_arm.c#L44
+usa	ov012	0x21e2688	arm	364	func_ov012_021e2688	ov012_021e2688_usa_ConfigureSelectionPrompt	src/guided_codegen/usa/mw_calls_typed_size_ov012_021e2688_usa_ConfigureSelectionPrompt_arm.cpp#L16
 usa	ov017	0x21ec4b4	arm	364	func_ov017_021ec4b4	ov017_021ec4b4_usa_local_context	src/guided_codegen/usa/mw_calls_typed_o2s_ov017_021ec4b4_usa_local_context_arm.c#L1744
 usa	ov019	0x2202ad0	arm	364	func_ov019_02202ad0	ov019_02202ad0_usa_ConfigureSelectionPrompt	src/guided_codegen/usa/mw_calls_typed_o2p_ov019_02202ad0_usa_ConfigureSelectionPrompt_arm.cpp#L18
 usa	ov030	0x220cc54	arm	364	func_ov030_0220cc54	ov030_0220cc54_usa_GetBeacon	src/guided_codegen/usa/mw_calls_typed_ov030_0220cc54_usa_GetBeacon_arm.cpp#L9
@@ -8998,6 +9001,8 @@ usa	ov017	0x21ecbbc	arm	360	func_ov017_021ecbbc	ov017_021ecbbc_usa_m2c_records_s
 usa	ov030	0x223ced8	arm	360	func_ov030_0223ced8	ov030_0223ced8_usa_sdk	tools/pokebw2/lib/dwcutilui/src/setting.c#write
 usa	ov030	0x2241a28	arm	360	func_ov030_02241a28	ov030_02241a28_usa_sdk	tools/pokebw2/lib/dwcutil/src/dwc_moveid.c#Parent_StepDataShare
 usa	main	0x2021090	arm	356	func_02021090	main_02021090_usa_scene_event	src/guided_codegen/usa/mw_calls_typed_size_main_02021090_usa_scene_event_arm.cpp#L3
+usa	main	0x2036278	arm	356	func_02036278	main_02036278_usa_OpenPromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_02036278_usa_OpenPromptWindow_arm.cpp#L2
+usa	main	0x2036574	arm	356	func_02036574	main_02036574_usa_OpenPromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_02036574_usa_OpenPromptWindow_arm.cpp#L2
 usa	main	0x208c514	arm	356	func_0208c514	main_0208c514_usa_sdk	tools/NitroSystem/libraries/snd/src/player.c#NNSi_SndPlayerMain
 usa	main	0x20a3084	arm	356	func_020a3084	main_020a3084_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_gameinfo.c#MBi_SendFixedBeacon
 usa	main	0x20a54bc	arm	356	func_020a54bc	main_020a54bc_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_task.c#MBi_SetTask
@@ -9154,6 +9159,8 @@ usa	ov028	0x21de7a8	arm	308	func_ov028_021de7a8	ov028_021de7a8_usa_m2c_consensus
 usa	ov030	0x2233548	arm	308	func_ov030_02233548	ov030_02233548_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetedit32.c#DWCi_SceneSetEdit32
 usa	ov030	0x22392b8	arm	308	func_ov030_022392b8	ov030_022392b8_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetselectap.c#button
 usa	main	0x203553c	arm	304	func_0203553c	main_0203553c_usa_ast	src/ast_permuter/usa/mw_calls_typed_main_0203553c_usa_ast_arm.c#L72
+usa	main	0x2036d64	arm	304	func_02036d64	main_02036d64_usa_OpenPromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_02036d64_usa_OpenPromptWindow_arm.cpp#L2
+usa	main	0x2036f60	arm	304	func_02036f60	main_02036f60_usa_OpenPromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_02036f60_usa_OpenPromptWindow_arm.cpp#L2
 usa	main	0x2074090	arm	304	func_02074090	main_02074090_usa_gamespy	tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverbrowsing.c#ServerBrowserBeginUpdate2
 usa	main	0x2075420	arm	304	func_02075420	main_02075420_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_02880_arm.c#L72
 usa	main	0x20799a0	arm	304	func_020799a0	main_020799a0_usa_sdk	tools/NitroWiFi/libraries/soc/src/socl_write.c#SOCLi_WriteCallBack
@@ -9501,6 +9508,7 @@ usa	main	0x20084d0	arm	240	func_020084d0	main_020084d0_usa_m2c	src/m2c/usa/mw_ca
 usa	main	0x20085d4	arm	240	func_020085d4	main_020085d4_usa_m2c	src/m2c/usa/mw_calls_m2c_size_usa_main_00240_arm.c#L26
 usa	main	0x20086d8	arm	240	func_020086d8	main_020086d8_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00240_arm.c#L78
 usa	main	0x200a90c	arm	240	func_0200a90c	main_0200a90c_usa_graphics_arguments	src/guided_codegen/usa/mw_calls_typed_main_0200a90c_usa_graphics_arguments_arm.c#L114
+usa	main	0x2037090	arm	240	func_02037090	main_02037090_usa_OpenPromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_02037090_usa_OpenPromptWindow_arm.cpp#L2
 usa	main	0x204647c	arm	240	func_0204647c	main_0204647c_usa_typed	src/typed/usa/mw_calls_typed_size_main_usa_1020_1_arm.c#L43
 usa	main	0x2084e64	arm	240	func_02084e64	main_02084e64_usa_sdk	tools/NitroWiFi/libraries/wcm/src/system.c#WCM_CleanupAsync
 usa	main	0x2087d94	arm	240	func_02087d94	main_02087d94_usa_sdk	tools/NitroSystem/libraries/fnd/src/expheap.c#RecycleRegion
