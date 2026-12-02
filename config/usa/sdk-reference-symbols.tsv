@@ -758,7 +758,6 @@ ov030	0x220d074	108	UpDateList	beacon.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC
 ov030	0x220d074	108	UpDateList	beacon.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220d0e0	240	SortList	beacon.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220d0e0	240	SortList	beacon.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
-ov030	0x220d398	316	ConnectAP	connect.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcac.a
 ov030	0x220d4d4	412	GetConnectType	connect.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220d4d4	412	GetConnectType	connect.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220dbc0	96	MakeAroundList	makelist.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
@@ -806,8 +805,6 @@ ov030	0x222cc60	496	touch	keyboard10.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/
 ov030	0x222cc60	496	touch	keyboard10.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x222d038	608	disp	keyboard10.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x222d038	608	disp	keyboard10.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x222fa8c	412	initGraphics	sceneoptmenu.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x222fa8c	412	initGraphics	sceneoptmenu.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2232280	372	getCharName	scenesetaplist.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2232280	372	getCharName	scenesetaplist.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2232d1c	168	drawApInfo	scenesetaplist.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
@@ -852,8 +849,6 @@ ov030	0x2248ab4	152	NHTTPi_strToInt	nhttp_token.o	NitroDWC-2_2-plus8-20080630.zi
 ov030	0x2248ab4	152	NHTTPi_strToInt	nhttp_token.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
 ov030	0x2248b4c	188	NHTTPi_intToStr	nhttp_token.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
 ov030	0x2248b4c	188	NHTTPi_intToStr	nhttp_token.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
-ov030	0x22490c4	296	DWCi_Ndi_decodeBASE64	dwci_nd_base64.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
-ov030	0x22490c4	296	DWCi_Ndi_decodeBASE64	dwci_nd_base64.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
 ov030	0x2249638	816	req_callback	dwci_nd_fileapi.	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
 ov030	0x2249638	816	req_callback	dwci_nd_fileapi.	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
 ov030	0x2249994	936	setupHttp	dwci_nd_fileapi.	NitroDWC-3_1-plus-20080708.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a

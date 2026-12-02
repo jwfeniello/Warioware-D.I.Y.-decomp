@@ -1,0 +1,46 @@
+typedef unsigned char u8;
+typedef unsigned long long u64;
+extern "C" {
+int target_020856c0();
+int target_0220d670(u8 *);
+int target_0220d68c(u8 *);
+void target_02085190(u8 *, u8 *, int);
+u64 target_02094654();
+}
+extern "C" int ov030_0220d398_usa_ConnectAP(u8 *state) {
+  int offset;
+  u8 *base;
+  int phase = target_020856c0();
+  base = state + 0x470;
+  offset = state[0xd13] * 0xc0;
+  if (phase == 3) {
+    int flags = target_0220d670(state);
+    if (++state[0xd15] > 3) {
+      state[0xd15] = 0;
+      (state + state[0xd13] * 4)[0x444] = 1;
+      return 9;
+    }
+    if (state[0xd15] != 1) {
+      if (state[0xd14] == 1) {
+        state[0xd0b] &= ~12;
+      } else if (state[0xd14] == 2) {
+        state[0xd15] = 0;
+        (state + state[0xd13] * 4)[0x444] = 3;
+        return 9;
+      } else if (state[0xd14] == 3) {
+        state[0xd15] = 0;
+        (state + state[0xd13] * 4)[0x444] = 4;
+        return 9;
+      } else if (state[0xd15] == 3) {
+        state[0xd0b] &= ~12;
+      }
+    }
+    target_02085190(base + offset, state + 0xcb8,
+                    flags | target_0220d68c(state));
+  } else if (phase == 9) {
+    state[0xd15] = 0;
+    *(u64 *)(state + 0xcb0) = target_02094654();
+    return 10;
+  }
+  return 8;
+}
