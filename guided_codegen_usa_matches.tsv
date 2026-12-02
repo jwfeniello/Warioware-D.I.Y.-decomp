@@ -1346,3 +1346,6 @@ usa	ov005	func_ov005_021eb764	0x21eb764	arm	556	ov005_021eb764_usa_SetTransferMo
 usa	ov005	func_ov005_021ebdc4	0x21ebdc4	arm	400	ov005_021ebdc4_usa_EnumerateTransferEntries
 usa	ov005	func_ov005_021ebf54	0x21ebf54	arm	304	ov005_021ebf54_usa_RequestTransferRecordPage
 usa	ov005	func_ov005_021ec0f0	0x21ec0f0	arm	344	ov005_021ec0f0_usa_CompleteTransferModeSelection
+usa	ov005	func_ov005_021ec2e0	0x21ec2e0	arm	608	ov005_021ec2e0_usa_ReadTransferQueryResults
+usa	ov005	func_ov005_021ec540	0x21ec540	arm	748	ov005_021ec540_usa_ReadTransferPageResults
+usa	ov005	func_ov005_021ed7dc	0x21ed7dc	arm	676	ov005_021ed7dc_usa_UpdateTransferSlotActions
