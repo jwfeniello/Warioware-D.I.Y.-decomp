@@ -10645,6 +10645,8 @@ usa	ov019	0x21f7f14	arm	136	func_ov019_021f7f14	ov019_021f7f14_usa_m2c	src/m2c/u
 usa	ov019	0x21f825c	arm	136	func_ov019_021f825c	ov019_021f825c_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_ov019_00160_arm.c#L38
 usa	ov019	0x21f8464	arm	136	func_ov019_021f8464	ov019_021f8464_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov019_00200_arm.c#L50
 usa	ov019	0x21f84ec	arm	136	func_ov019_021f84ec	ov019_021f84ec_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov019_00200_arm.c#L41
+usa	ov024	0x21ef3c0	arm	136	func_ov024_021ef3c0	ov024_021ef3c0_usa_SelectPrimaryEntry	src/guided_codegen/usa/mw_calls_typed_size_ov024_021ef3c0_usa_SelectPrimaryEntry_arm.cpp#L16
+usa	ov024	0x21ef448	arm	136	func_ov024_021ef448	ov024_021ef448_usa_SelectSecondaryEntry	src/guided_codegen/usa/mw_calls_typed_size_ov024_021ef448_usa_SelectSecondaryEntry_arm.cpp#L23
 usa	ov030	0x220d794	arm	136	func_ov030_0220d794	ov030_0220d794_usa_sdk	tools/pokebw2/lib/dwc/src/ac/dwc_ac_cleanup.c#DWCi_AC_CloseNetwork
 usa	ov030	0x220e794	arm	136	func_ov030_0220e794	ov030_0220e794_usa_DWCi_AC_Start	src/guided_codegen/usa/mw_calls_typed_ov030_0220e794_usa_DWCi_AC_Start_arm.cpp#L6
 usa	ov030	0x2211cd0	arm	136	func_ov030_02211cd0	ov030_02211cd0_usa_sdk	tools/pokebw2/lib/dwc/src/auth/dwc_http_client.c#DWC_Http_Add_Body
@@ -10830,6 +10832,7 @@ usa	ov018	0x21efac8	arm	128	func_ov018_021efac8	ov018_021efac8_usa_m2c_sweep_sp2
 usa	ov018	0x21f02ac	arm	128	func_ov018_021f02ac	ov018_021f02ac_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov018_00200_arm.c#L51
 usa	ov018	0x21f9494	arm	128	func_ov018_021f9494	ov018_021f9494_usa_member_update	src/guided_codegen/usa/mw_calls_typed_size_ov018_021f9494_usa_member_update_arm.cpp#L10
 usa	ov020	0x21e57ac	arm	128	func_ov020_021e57ac	ov020_021e57ac_usa_m2c	src/m2c/usa/mw_calls_m2c_size_usa_ov020_00080_arm.c#L78
+usa	ov024	0x21ef100	arm	128	func_ov024_021ef100	ov024_021ef100_usa_SelectPrimaryResource	src/guided_codegen/usa/mw_calls_typed_size_ov024_021ef100_usa_SelectPrimaryResource_arm.cpp#L16
 usa	ov030	0x2215330	arm	128	func_ov030_02215330	ov030_02215330_usa_sdk	tools/NitroDWC/libraries/bm/src/dwc_bm_init.c#init
 usa	ov030	0x2220418	arm	128	func_ov030_02220418	ov030_02220418_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_SendCancelMatchSynCommand
 usa	ov030	0x22224c4	arm	128	func_ov030_022224c4	ov030_022224c4_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_transport.c#DWCs_HandleUnreliableMessage
