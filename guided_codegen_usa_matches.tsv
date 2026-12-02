@@ -1129,3 +1129,4 @@ usa	main	func_0202a6d0	0x202a6d0	arm	184	main_0202a6d0_usa_AddCollectedItem
 usa	main	func_020296a8	0x20296a8	arm	264	main_020296a8_usa_ApplyUnlockRewards
 usa	main	func_020029a0	0x20029a0	arm	288	main_020029a0_usa_ProcessDmaQueue
 usa	main	func_0200ad84	0x200ad84	arm	296	main_0200ad84_usa_ApplyOamAndFlushImageUploads
+usa	main	func_020172b0	0x20172b0	arm	128	main_020172b0_usa_UpdateVisibleTrack

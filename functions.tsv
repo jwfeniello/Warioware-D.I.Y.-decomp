@@ -11225,6 +11225,7 @@ usa	ov030	0x224bab4	arm	132	func_ov030_0224bab4	ov030_0224bab4_usa_body	src/mw_s
 usa	main	0x2010d64	arm	128	func_02010d64	main_02010d64_usa_DispatchWidgetChildren	src/guided_codegen/usa/mw_calls_typed_size_main_02010d64_usa_DispatchWidgetChildren_arm.cpp#L3
 usa	main	0x2011d3c	arm	128	func_02011d3c	main_02011d3c_usa_angr	src/angr/usa/mw_calls_typed_size_main_02011d3c_usa_angr_arm.c#L58
 usa	main	0x2013bf0	arm	128	func_02013bf0	main_02013bf0_usa_branches	src/object_expressions/usa/mw_calls_typed_main_02013bf0_usa_branches_arm.c#L35
+usa	main	0x20172b0	arm	128	func_020172b0	main_020172b0_usa_UpdateVisibleTrack	src/guided_codegen/usa/mw_calls_typed_size_main_020172b0_usa_UpdateVisibleTrack_arm.cpp#L9
 usa	main	0x2018410	arm	128	func_02018410	main_02018410_usa_recovered_types	src/guided_codegen/usa/mw_calls_typed_size_main_02018410_usa_recovered_types_arm.c#L116
 usa	main	0x201c868	arm	128	func_0201c868	main_0201c868_usa_m2cvirtual	src/virtual_cpp/usa/mw_calls_typed_main_0201c868_usa_m2cvirtual_arm.cpp#L49
 usa	main	0x201fb20	arm	128	func_0201fb20	main_0201fb20_usa_m2c	src/m2c/usa/mw_calls_m2c_size_usa_main_00920_arm.c#L26
