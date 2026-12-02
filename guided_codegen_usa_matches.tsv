@@ -1168,3 +1168,9 @@ usa	main	func_0201e4dc	0x201e4dc	arm	1068	main_0201e4dc_usa_UpdateChannelState
 usa	main	func_02021e3c	0x2021e3c	arm	100	main_02021e3c_usa_CopySessionEntries
 usa	main	func_02022e04	0x2022e04	arm	100	main_02022e04_usa_IsSessionModeReady
 usa	main	func_0202df5c	0x202df5c	arm	1044	main_0202df5c_usa_IsMicrogameObjectReferenced
+usa	main	func_0202ff04	0x202ff04	arm	336	main_0202ff04_usa_CopyMicrogameObjectRules
+usa	ov017	func_ov017_021f1b04	0x21f1b04	arm	156	ov017_021f1b04_usa_SwapGraphicsEditorBuffers
+usa	ov017	func_ov017_021ee4b4	0x21ee4b4	arm	216	ov017_021ee4b4_usa_UpdateEditorHorizontalGuide
+usa	ov017	func_ov017_021ed8f8	0x21ed8f8	arm	244	ov017_021ed8f8_usa_SelectObjectAnimationMode
+usa	ov017	func_ov017_021f5854	0x21f5854	arm	144	ov017_021f5854_usa_IsGraphicsLayerCovered
+usa	ov017	func_ov017_021f9e10	0x21f9e10	arm	256	ov017_021f9e10_usa_UpdateAnimationFrameHighlight
