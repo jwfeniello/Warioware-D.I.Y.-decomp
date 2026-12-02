@@ -13016,6 +13016,9 @@ usa	ov017	0x21fe200	arm	76	func_ov017_021fe200	ov017_021fe200_usa_call	src/mw_ca
 usa	ov017	0x21ff7a4	arm	76	func_ov017_021ff7a4	ov017_021ff7a4_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_ov017_00360_arm.c#L29
 usa	ov018	0x21f332c	arm	76	func_ov018_021f332c	ov018_021f332c_usa_call	src/mw_calls_arm.c#L6750
 usa	ov018	0x21f4464	arm	76	func_ov018_021f4464	ov018_021f4464_usa_call	src/mw_calls_arm.c#L6761
+usa	ov018	0x21f4d60	arm	76	func_ov018_021f4d60	ov018_021f4d60_usa_ApplySoundPatternFirstValues	src/guided_codegen/usa/mw_calls_typed_o2s_ov018_021f4d60_usa_ApplySoundPatternFirstValues_arm.cpp#L4
+usa	ov018	0x21f4dac	arm	76	func_ov018_021f4dac	ov018_021f4dac_usa_ApplySoundPatternSecondValues	src/guided_codegen/usa/mw_calls_typed_o2s_ov018_021f4dac_usa_ApplySoundPatternSecondValues_arm.cpp#L4
+usa	ov018	0x21f4df8	arm	76	func_ov018_021f4df8	ov018_021f4df8_usa_ApplySoundPatternThirdValues	src/guided_codegen/usa/mw_calls_typed_o2s_ov018_021f4df8_usa_ApplySoundPatternThirdValues_arm.cpp#L4
 usa	ov018	0x21f7a8c	arm	76	func_ov018_021f7a8c	ov018_021f7a8c_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_ov018_00280_arm.c#L24
 usa	ov018	0x21f9514	arm	76	func_ov018_021f9514	ov018_021f9514_usa_m2c_consensus_sweep_sp2p4_aggregate	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov018_00320_arm.c#L64
 usa	ov018	0x21f9cf4	arm	76	func_ov018_021f9cf4	ov018_021f9cf4_usa_cache_types	src/cache_types/usa/mw_calls_typed_o2p_ov018_021f9cf4_usa_cache_types_arm.c#L126
@@ -13180,6 +13183,7 @@ usa	ov018	0x21e145c	arm	72	func_ov018_021e145c	ov018_021e145c_usa_m2c	src/m2c/us
 usa	ov018	0x21e262c	arm	72	func_ov018_021e262c	ov018_021e262c_usa_call	src/mw_calls_arm.c#L6610
 usa	ov018	0x21e2674	arm	72	func_ov018_021e2674	ov018_021e2674_usa_call	src/mw_calls_arm.c#L6620
 usa	ov018	0x21e9894	arm	72	func_ov018_021e9894	ov018_021e9894_usa_m2c_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov018_00080_arm.c#L25
+usa	ov018	0x21f7958	arm	72	func_ov018_021f7958	ov018_021f7958_usa_HasActiveSoundPattern	src/guided_codegen/usa/mw_calls_typed_size_ov018_021f7958_usa_HasActiveSoundPattern_arm.cpp#L7
 usa	ov018	0x21f8528	arm	72	func_ov018_021f8528	ov018_021f8528_usa_cppvirtual	src/virtual_cpp/usa/mw_calls_typed_ov018_021f8528_usa_cppvirtual_arm.cpp#L70
 usa	ov019	0x21f80b0	arm	72	func_ov019_021f80b0	ov019_021f80b0_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov019_00160_arm.c#L111
 usa	ov021	0x21eaa80	arm	72	func_ov021_021eaa80	ov021_021eaa80_usa_call	src/mw_calls_extended_arm.c#L3091
@@ -14825,6 +14829,7 @@ usa	ov017	0x21f76b4	arm	40	func_ov017_021f76b4	ov017_021f76b4_usa_call	src/mw_ca
 usa	ov017	0x21ff77c	arm	40	func_ov017_021ff77c	ov017_021ff77c_usa_ghidra	src/ghidra/usa/mw_calls_typed_ghidra_ov017_021ff77c_usa_ghidra_arm.c#L56
 usa	ov018	0x21e25dc	arm	40	func_ov018_021e25dc	ov018_021e25dc_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov018_00000_arm.c#L59
 usa	ov018	0x21e2604	arm	40	func_ov018_021e2604	ov018_021e2604_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov018_00000_arm.c#L39
+usa	ov018	0x21e272c	arm	40	func_ov018_021e272c	ov018_021e272c_usa_ResetSoundPanelVisibility	src/guided_codegen/usa/mw_calls_typed_size_ov018_021e272c_usa_ResetSoundPanelVisibility_arm.cpp#L4
 usa	ov018	0x21e6d90	arm	40	func_ov018_021e6d90	ov017_021e5dbc_usa_call	src/mw_calls_arm.c#L6347
 usa	ov018	0x21e77bc	arm	40	func_ov018_021e77bc	ov018_021e77bc_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov018_00080_arm.c#L27
 usa	ov018	0x21ebfec	arm	40	func_ov018_021ebfec	ov018_021ebfec_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov018_00120_arm.c#L109
@@ -15034,6 +15039,7 @@ usa	ov015	0x21dfb78	arm	36	func_ov015_021dfb78	ov015_021dfb78_usa_call	src/mw_ca
 usa	ov016	0x21e2948	arm	36	func_ov016_021e2948	ov016_021e2948_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov016_00040_arm.c#L23
 usa	ov017	0x21ef00c	arm	36	func_ov017_021ef00c	ov017_021ef00c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov017_00160_arm.c#L39
 usa	ov018	0x21e9718	arm	36	func_ov018_021e9718	ov018_021e9718_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov018_00080_arm.c#L42
+usa	ov018	0x21ebfc8	arm	36	func_ov018_021ebfc8	ov018_021ebfc8_usa_SetSoundPanelButtonState	src/guided_codegen/usa/mw_calls_typed_size_ov018_021ebfc8_usa_SetSoundPanelButtonState_arm.cpp#L4
 usa	ov018	0x21f3378	arm	36	func_ov018_021f3378	ov018_021f3378_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov018_00240_arm.c#L49
 usa	ov018	0x21f8a9c	arm	36	func_ov018_021f8a9c	ov018_021f8a9c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov018_00320_arm.c#L48
 usa	ov019	0x21e809c	arm	36	func_ov019_021e809c	ov019_021e809c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov019_00040_arm.c#L40
@@ -15271,6 +15277,7 @@ usa	ov017	0x21f5cb8	arm	32	func_ov017_021f5cb8	ov017_021f5cb8_usa_m2c	src/m2c/us
 usa	ov017	0x21f8c04	arm	32	func_ov017_021f8c04	ov017_021f8c04_usa_call	src/mw_calls_arm.c#L6557
 usa	ov017	0x21f9df0	arm	32	func_ov017_021f9df0	ov017_021f9df0_usa_call	src/mw_calls_arm.c#L6568
 usa	ov017	0x21fb984	arm	32	func_ov017_021fb984	ov017_021fb984_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov017_00280_arm.c#L38
+usa	ov018	0x21ebf10	arm	32	func_ov018_021ebf10	ov018_021ebf10_usa_SetSoundPanelVisible	src/guided_codegen/usa/mw_calls_typed_size_ov018_021ebf10_usa_SetSoundPanelVisible_arm.cpp#L4
 usa	ov018	0x21f79a0	arm	32	func_ov018_021f79a0	ov018_021f79a0_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov018_00280_arm.c#L48
 usa	ov019	0x21e0250	arm	32	func_ov019_021e0250	ov019_021e0250_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov019_00000_arm.c#L168
 usa	ov019	0x21e029c	arm	32	func_ov019_021e029c	ov019_021e029c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov019_00000_arm.c#L160
