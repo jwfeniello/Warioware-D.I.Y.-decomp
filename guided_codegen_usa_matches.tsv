@@ -1351,3 +1351,5 @@ usa	ov005	func_ov005_021ec540	0x21ec540	arm	748	ov005_021ec540_usa_ReadTransferP
 usa	ov005	func_ov005_021ed7dc	0x21ed7dc	arm	676	ov005_021ed7dc_usa_UpdateTransferSlotActions
 usa	ov005	func_ov005_021eed24	0x21eed24	arm	312	ov005_021eed24_usa_PreviewTransferPair
 usa	ov005	func_ov005_021f2860	0x21f2860	arm	748	ov005_021f2860_usa_SetTransferBrowserVisibility
+usa	ov019	func_ov019_0220197c	0x220197c	arm	660	ov019_0220197c_usa_RefreshEditorCoordinateControls
+usa	ov019	func_ov019_02203818	0x2203818	arm	520	ov019_02203818_usa_PositionEditorList
