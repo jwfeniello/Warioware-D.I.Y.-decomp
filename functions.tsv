@@ -9095,6 +9095,7 @@ usa	ov024	0x21ec170	arm	332	func_ov024_021ec170	ov024_021ec170_usa_flowtables	sr
 usa	ov024	0x21eda70	arm	332	func_ov024_021eda70	ov024_021eda70_usa_m2c_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov024_00000_arm.c#L29
 usa	ov030	0x2219dd0	arm	332	func_ov030_02219dd0	ov030_02219dd0_usa_recovered_locals	src/guided_codegen/usa/mw_calls_typed_o2p_ov030_02219dd0_usa_recovered_locals_arm.c#L59
 usa	ov030	0x2233280	arm	332	func_ov030_02233280	ov030_02233280_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetaplist.c#moveFocus
+usa	main	0x2046ad8	arm	328	func_02046ad8	main_02046ad8_usa_InitPromptSprite	src/guided_codegen/usa/mw_calls_typed_size_main_02046ad8_usa_InitPromptSprite_arm.cpp#L13
 usa	main	0x20514c0	arm	328	func_020514c0	main_020514c0_usa_sdk	tools/NitroDWC/libraries/gs/available.c#GSIAvailableCheckThink
 usa	main	0x2078d0c	arm	328	func_02078d0c	main_02078d0c_usa_sdk	tools/NitroWiFi/libraries/soc/src/socl_read.c#SOCL_ReadFrom
 usa	main	0x20990d8	arm	328	func_020990d8	main_020990d8_usa_sdk	tools/NitroSDK/libraries/fs/src/fs_rom.c#FSi_InitRom
@@ -9911,6 +9912,7 @@ usa	ov030	0x223c150	arm	204	func_ov030_0223c150	ov030_0223c150_usa_sdk	tools/pok
 usa	main	0x20175e4	arm	200	func_020175e4	main_020175e4_usa_DrawOrientedText	src/guided_codegen/usa/mw_calls_typed_size_main_020175e4_usa_DrawOrientedText_arm.cpp#L4
 usa	main	0x203c0dc	arm	200	func_0203c0dc	main_0203c0dc_usa_completion_callback	src/guided_codegen/usa/mw_calls_typed_size_main_0203c0dc_usa_completion_callback_arm.cpp#L3
 usa	main	0x2041740	arm	200	func_02041740	main_02041740_usa_DrawOffsetText	src/guided_codegen/usa/mw_calls_typed_size_main_02041740_usa_DrawOffsetText_arm.cpp#L10
+usa	main	0x204674c	arm	200	func_0204674c	main_0204674c_usa_SetScanlineWindowBounds	src/guided_codegen/usa/mw_calls_typed_size_main_0204674c_usa_SetScanlineWindowBounds_arm.cpp#L5
 usa	main	0x2046830	arm	200	func_02046830	main_02046830_usa_m2c	src/m2c/usa/mw_calls_m2c_size_usa_main_01960_arm.c#L23
 usa	main	0x2053858	arm	200	func_02053858	main_02053858_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_02240_arm.c#L45
 usa	main	0x2056b7c	arm	200	func_02056b7c	main_02056b7c_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsXML.c#gsXmlReadChildAsFloat
@@ -10629,6 +10631,7 @@ usa	main	0x200fd44	arm	148	func_0200fd44	main_0200fd44_usa_m2c	src/m2c/usa/mw_ca
 usa	main	0x201ce00	arm	148	func_0201ce00	main_0201ce00_usa_call_args	src/restored_args/usa/mw_calls_size_main_0201ce00_usa_call_args_arm.c#L45
 usa	main	0x202b1b0	arm	148	func_0202b1b0	main_0202b1b0_usa_m2c_sweep_sp2p4_natural_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_main_01320_arm.c#L24
 usa	main	0x203c970	arm	148	func_0203c970	main_0203c970_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_01760_arm.c#L45
+usa	main	0x20435b8	arm	148	func_020435b8	main_020435b8_usa_InitMessageWindow	src/guided_codegen/usa/mw_calls_typed_size_main_020435b8_usa_InitMessageWindow_arm.cpp#L8
 usa	main	0x2055e84	arm	148	func_02055e84	main_02055e84_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_02280_arm.c#L88
 usa	main	0x2056c44	arm	148	func_02056c44	main_02056c44_usa_gamespy	tools/GameSpy/src/GameSpy/common/gsXML.c#gsiXmlUtilTagMatches
 usa	main	0x20577b4	arm	148	func_020577b4	main_020577b4_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpCommon.c#ghiDoSend
@@ -11445,6 +11448,7 @@ usa	main	0x2033f14	arm	112	func_02033f14	main_02033f14_usa_narrow_args	src/narro
 usa	main	0x2034fbc	arm	112	func_02034fbc	main_02034fbc_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_01600_arm.c#L44
 usa	main	0x203cd60	arm	112	func_0203cd60	main_0203cd60_usa_related_routine	src/guided_codegen/usa/mw_calls_typed_size_main_0203cd60_usa_related_routine_arm.c#L37
 usa	main	0x20409b4	arm	112	func_020409b4	main_020409b4_usa_cppvirtual	src/virtual_cpp/usa/mw_calls_typed_main_020409b4_usa_cppvirtual_arm.cpp#L86
+usa	main	0x2042a60	arm	112	func_02042a60	main_02042a60_usa_SetBackgroundTileRegion	src/guided_codegen/usa/mw_calls_typed_size_main_02042a60_usa_SetBackgroundTileRegion_arm.cpp#L9
 usa	main	0x204bce4	arm	112	func_0204bce4	main_0204bce4_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_02040_arm.c#L78
 usa	main	0x2053be8	arm	112	func_02053be8	main_02053be8_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_02240_arm.c#L49
 usa	main	0x206302c	arm	112	func_0206302c	main_0206302c_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiInfo.c#gpiIntToDate

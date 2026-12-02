@@ -883,3 +883,7 @@ usa	main	func_0200b788	0x200b788	arm	76	main_0200b788_usa_CountTextLines
 usa	main	func_02042fa0	0x2042fa0	arm	332	main_02042fa0_usa_MeasureMessageWidth
 usa	main	func_020430ec	0x20430ec	arm	244	main_020430ec_usa_CountMessageLines
 usa	main	func_02042ebc	0x2042ebc	arm	228	main_02042ebc_usa_ReadMessageGlyph
+usa	main	func_020435b8	0x20435b8	arm	148	main_020435b8_usa_InitMessageWindow
+usa	main	func_02042a60	0x2042a60	arm	112	main_02042a60_usa_SetBackgroundTileRegion
+usa	main	func_0204674c	0x204674c	arm	200	main_0204674c_usa_SetScanlineWindowBounds
+usa	main	func_02046ad8	0x2046ad8	arm	328	main_02046ad8_usa_InitPromptSprite
