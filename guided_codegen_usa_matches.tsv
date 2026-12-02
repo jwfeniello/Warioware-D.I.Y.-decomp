@@ -929,3 +929,11 @@ usa	main	func_0204cf50	0x204cf50	arm	144	main_0204cf50_usa_GetScriptInputEvent
 usa	main	func_0204b3d4	0x204b3d4	arm	448	main_0204b3d4_usa_DispatchSceneSlotCommand
 usa	main	func_020496b4	0x20496b4	arm	436	main_020496b4_usa_ReadSceneValuesToScriptVariables
 usa	main	func_0204c030	0x204c030	arm	1076	main_0204c030_usa_ConfigureScriptSceneAction
+usa	main	func_02051770	0x2051770	arm	292	main_02051770_usa_gsCoreTaskThink
+usa	main	func_0204e84c	0x204e84c	arm	348	main_0204e84c_usa_ShowSceneProgressPrompt
+usa	main	func_0204ed34	0x204ed34	arm	436	main_0204ed34_usa_BindSceneScriptControls
+usa	main	func_0204eee8	0x204eee8	arm	972	main_0204eee8_usa_ConfigureSceneEntrySprites
+usa	main	func_020406dc	0x20406dc	arm	312	main_020406dc_usa_InitSceneControl
+usa	main	func_02040814	0x2040814	arm	312	main_02040814_usa_InitSceneControlBase
+usa	main	func_02040d04	0x2040d04	arm	372	main_02040d04_usa_ApplyLayerScrollAndClip
+usa	main	func_0204128c	0x204128c	arm	516	main_0204128c_usa_ConfigureSceneControlText

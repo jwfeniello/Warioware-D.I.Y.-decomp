@@ -53,8 +53,6 @@ main	0x2000954	28	OSi_CpuClear32	os_reset.o	NitroSDK-4_2-patch-plus9-20090511.zi
 main	0x2000954	28	OSi_CpuClear32	os_reset.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libos_TS200.a
 main	0x2000954	28	OSi_CpuClear32	os_reset.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libos_TS200.thumb.a
 main	0x20503d0	140	getlocalhost	nonport.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgscommon.a
-main	0x2051770	292	gsCoreTaskThink	gscore.o	NitroDWC-3_1-plus-20080708.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgscommon.a
-main	0x2051770	292	gsCoreTaskThink	gscore.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgscommon.a
 main	0x2058728	520	ghttpEncryptorSslInitFunc	ghttpencryption.	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Rom/libdwcgsghttp.a
 main	0x205afa8	332	ghiPostXmlStateDoPosting	ghttppost.o	NitroDWC-3_1-plus-20080708.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgsghttp.a
 main	0x205afa8	332	ghiPostXmlStateDoPosting	ghttppost.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgsghttp.a

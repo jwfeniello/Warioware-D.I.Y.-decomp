@@ -1,0 +1,56 @@
+struct CoreTask {
+  unsigned reserved, timeout, startTime, pad[2];
+  int running, canceled, padding;
+  void *data;
+  unsigned reserved2[3];
+  int (*cleanup)(void *);
+  int (*think)(void *);
+};
+struct CoreManager {
+  unsigned pad[4];
+  unsigned char queueLock[24];
+  CoreTask *tasks[40];
+};
+extern "C" {
+CoreManager *target_02051608();
+unsigned target_02050664();
+void target_02051a64(CoreTask *), target_02051740(CoreTask *, int),
+    target_0205052c(void *), target_02050538(void *),
+    target_0205122c(CoreTask *);
+}
+
+extern "C" int main_02051770_usa_gsCoreTaskThink(CoreTask *task) {
+  CoreManager *core = target_02051608();
+  int result = 0;
+  if (!task)
+    return 4;
+  if (task->running && task->think)
+    result = task->think(task->data);
+  if (!task->canceled && result == 1) {
+    if (task->timeout && target_02050664() - task->startTime > task->timeout) {
+      target_02051a64(task);
+      target_02051740(task, 3);
+    }
+  } else if (result != 1) {
+    int cleanup = 1;
+    if (task->running) {
+      target_02051740(task, result);
+      task->running = 0;
+    }
+    if (task->cleanup)
+      cleanup = task->cleanup(task->data);
+    if (cleanup) {
+      target_0205052c(core->queueLock);
+      for (int i = 0; i < 40; i++) {
+        if (core->tasks[i] == task) {
+          core->tasks[i] = 0;
+          target_0205122c(task);
+          break;
+        }
+      }
+      target_02050538(core->queueLock);
+      return 4;
+    }
+  }
+  return 1;
+}
