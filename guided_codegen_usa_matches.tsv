@@ -532,3 +532,4 @@ usa	ov030	func_ov030_02247358	0x2247358	arm	180	ov030_02247358_usa_SaveBuffer
 usa	ov030	func_ov030_02246ca0	0x2246ca0	arm	152	ov030_02246ca0_usa_ResolveHostname
 usa	ov030	func_ov030_02248dc4	0x2248dc4	arm	208	ov030_02248dc4_usa_SetDownloadAttribute
 usa	ov030	func_ov030_02249238	0x2249238	arm	424	ov030_02249238_usa_DownloadStartup
+usa	ov030	func_ov030_022464ec	0x22464ec	arm	1380	ov030_022464ec_usa_HttpCreateRequest

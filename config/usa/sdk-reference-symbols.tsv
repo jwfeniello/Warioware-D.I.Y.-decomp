@@ -843,8 +843,6 @@ ov030	0x2244974	276	DWCi_TSKlInit	task.o	NitroDWC-2_2-plus8-20080630.zip	NitroDW
 ov030	0x2244974	276	DWCi_TSKlInit	task.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2245a7c	280	addHdrList	nhttp_control.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
 ov030	0x2245a7c	280	addHdrList	nhttp_control.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
-ov030	0x22464ec	1380	NHTTP_CreateRequest	nhttp_request.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
-ov030	0x22464ec	1380	NHTTP_CreateRequest	nhttp_request.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
 ov030	0x22472b8	160	NHTTP_GetProgress	nhttp_thread.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
 ov030	0x22472b8	160	NHTTP_GetProgress	nhttp_thread.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
 ov030	0x22475d4	4864	NHTTPi_CommThreadProc	nhttp_thread.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcnhttp.a
