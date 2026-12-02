@@ -11775,6 +11775,7 @@ usa	main	0x20783b0	arm	108	func_020783b0	main_020783b0_usa_m2c	src/m2c/usa/mw_ca
 usa	main	0x207a9a8	arm	108	func_0207a9a8	main_0207a9a8_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_03080_arm.c#L63
 usa	main	0x207f5e0	arm	108	func_0207f5e0	main_0207f5e0_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#dhcp_release_server
 usa	main	0x207ffa4	arm	108	func_0207ffa4	main_0207ffa4_usa_sdk	tools/aletheia/src/matched/ov_sdk/ov009_func_021601CC.c#make_dn
+usa	main	0x2080830	arm	108	func_02080830	main_02080830_usa_CompareWildcardPattern	src/guided_codegen/usa/mw_calls_typed_size_main_02080830_usa_CompareWildcardPattern_arm.cpp#L2
 usa	main	0x20819c0	arm	108	func_020819c0	main_020819c0_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_03240_arm.c#L107
 usa	main	0x2083c38	arm	108	func_02083c38	main_02083c38_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/ssl_rc4.c#CPSi_rc4_crypt
 usa	main	0x2086f64	arm	108	func_02086f64	main_02086f64_usa_call	src/mw_calls_arm.c#L4288
@@ -13873,6 +13874,7 @@ usa	ov018	0x21f0e2c	arm	56	func_ov018_021f0e2c	ov018_021f0e2c_usa_m2c_consensus_
 usa	ov018	0x21f4ac0	arm	56	func_ov018_021f4ac0	ov018_021f4ac0_usa_m2c_consensus_sweep_sp2p4_aggregate	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov018_00240_arm.c#L43
 usa	ov019	0x21e02bc	arm	56	func_ov019_021e02bc	ov019_021e02bc_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_ov019_00000_arm.c#L30
 usa	ov019	0x21effb0	arm	56	func_ov019_021effb0	ov019_021effb0_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov019_00120_arm.c#L25
+usa	ov026	0x21ebc74	arm	56	func_ov026_021ebc74	ov026_021ebc74_usa_SelectTimedEntry	src/guided_codegen/usa/mw_calls_typed_size_ov026_021ebc74_usa_SelectTimedEntry_arm.cpp#L5
 usa	ov027	0x21deb74	arm	56	func_ov027_021deb74	ov027_021deb74_usa_m2c_sweep_dsi12_natural	src/sweep/usa/mw_calls_typed_sweep_dsi12_usa_m2c_ov027_00000_arm.c#L27
 usa	ov030	0x220cb7c	arm	56	func_ov030_0220cb7c	ov030_0220cb7c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov030_00000_arm.c#L113
 usa	ov030	0x220ecd8	arm	56	func_ov030_0220ecd8	ov030_0220ecd8_usa_sdk	tools/pokebw2/lib/dwc/src/ac/dwc_ac_wepkey.c#DWCi_AC_CheckNintendoShopAP

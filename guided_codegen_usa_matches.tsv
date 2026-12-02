@@ -1130,3 +1130,5 @@ usa	main	func_020296a8	0x20296a8	arm	264	main_020296a8_usa_ApplyUnlockRewards
 usa	main	func_020029a0	0x20029a0	arm	288	main_020029a0_usa_ProcessDmaQueue
 usa	main	func_0200ad84	0x200ad84	arm	296	main_0200ad84_usa_ApplyOamAndFlushImageUploads
 usa	main	func_020172b0	0x20172b0	arm	128	main_020172b0_usa_UpdateVisibleTrack
+usa	ov026	func_ov026_021ebc74	0x21ebc74	arm	56	ov026_021ebc74_usa_SelectTimedEntry
+usa	main	func_02080830	0x2080830	arm	108	main_02080830_usa_CompareWildcardPattern
