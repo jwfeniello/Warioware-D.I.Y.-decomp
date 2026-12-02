@@ -1002,3 +1002,8 @@ usa	main	func_0200b0d8	0x200b0d8	arm	196	main_0200b0d8_usa_LoadSceneResourceFile
 usa	main	func_0200b1c0	0x200b1c0	arm	200	main_0200b1c0_usa_LoadSceneResourceMemory
 usa	main	func_0200c2e0	0x200c2e0	arm	176	main_0200c2e0_usa_LoadMessageBank
 usa	main	func_0200c184	0x200c184	arm	204	main_0200c184_usa_BuildTextPrefix
+usa	main	func_0200aa84	0x200aa84	arm	132	main_0200aa84_usa_GetSpriteTileNumber
+usa	main	func_0200aeac	0x200aeac	arm	252	main_0200aeac_usa_FlushSpriteImageUploads
+usa	main	func_0200c084	0x200c084	arm	256	main_0200c084_usa_ExpandTextMarkers
+usa	main	func_02008ac0	0x2008ac0	arm	344	main_02008ac0_usa_GetGraphicsTileBase
+usa	main	func_0200c8a8	0x200c8a8	arm	424	main_0200c8a8_usa_InterpolateBounceOut
