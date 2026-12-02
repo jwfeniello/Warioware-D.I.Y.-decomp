@@ -1,0 +1,34 @@
+
+typedef unsigned char u8;
+struct Display {
+  u8 p[16];
+  unsigned primary;
+  u8 p2[0x124];
+  unsigned secondary;
+};
+extern "C" {
+extern Display target_020c94f4;
+extern int target_021efe28[], target_021efe78[];
+extern u8 target_021a0af8[], target_021a0b48[];
+void target_02008a28(int, int, int, int), target_02008fac(u8 *, int, u8 *);
+}
+extern "C" void ov025_021eafc0_usa_SetSceneTransitionFrames(u8 *scene,
+                                                            int time) {
+  if (time < 0 || time > 10 << 12)
+    return;
+  int frame = time >> 12;
+  if (frame >= 10)
+    frame = 9;
+  target_02008a28(22, target_021efe28[frame], 0, 1);
+  if (scene[0x44fe0])
+    target_02008fac(target_021a0af8, 0, scene + 0x4259c + frame * 20);
+  else
+    target_02008fac(target_021a0af8, 0, scene + 0x4240c + frame * 20);
+  target_02008a28(38, target_021efe78[frame], 0, 1);
+  if (scene[0x44fe0])
+    target_02008fac(target_021a0b48, 0, scene + 0x42664 + frame * 20);
+  else
+    target_02008fac(target_021a0b48, 0, scene + 0x424d4 + frame * 20);
+  target_020c94f4.primary &= ~2;
+  target_020c94f4.secondary &= ~2;
+}
