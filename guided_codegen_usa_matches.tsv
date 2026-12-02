@@ -867,3 +867,16 @@ usa	ov006	func_ov006_021e116c	0x21e116c	arm	268	ov006_021e116c_usa_DrawSpriteLab
 usa	main	func_0200bf04	0x200bf04	arm	208	main_0200bf04_usa_DrawOrientedTaggedText
 usa	main	func_02039bd8	0x2039bd8	arm	324	main_02039bd8_usa_DrawRemappedSpriteText
 usa	main	func_02039198	0x2039198	arm	396	main_02039198_usa_DrawNextMessageGlyph
+usa	ov001	func_ov001_021dfd54	0x21dfd54	arm	368	ov001_021dfd54_usa_DrawBackgroundMessage
+usa	ov016	func_ov016_021e3bec	0x21e3bec	arm	512	ov016_021e3bec_usa_DrawWrappedMessage
+usa	ov019	func_ov019_021f6c60	0x21f6c60	arm	276	ov019_021f6c60_usa_DrawMenuLabels
+usa	ov019	func_ov019_021f6d74	0x21f6d74	arm	276	ov019_021f6d74_usa_DrawMenuLabels
+usa	ov019	func_ov019_021f7084	0x21f7084	arm	260	ov019_021f7084_usa_DrawMenuLabels
+usa	ov019	func_ov019_021f7188	0x21f7188	arm	372	ov019_021f7188_usa_DrawMenuRowMessages
+usa	ov019	func_ov019_021f6a54	0x21f6a54	arm	524	ov019_021f6a54_usa_DrawMenuRowMessages
+usa	main	func_02041740	0x2041740	arm	200	main_02041740_usa_DrawOffsetText
+usa	main	func_02041598	0x2041598	arm	280	main_02041598_usa_DrawAlignedSpriteLabel
+usa	ov004	func_ov004_021dea48	0x21dea48	arm	244	ov004_021dea48_usa_DrawCenteredLabel
+usa	ov004	func_ov004_021deb3c	0x21deb3c	arm	328	ov004_021deb3c_usa_DrawCachedSpriteLabel
+usa	ov009	func_ov009_021e0dcc	0x21e0dcc	arm	292	ov009_021e0dcc_usa_DrawTaggedEntryLabel
+usa	main	func_0200b788	0x200b788	arm	76	main_0200b788_usa_CountTextLines
