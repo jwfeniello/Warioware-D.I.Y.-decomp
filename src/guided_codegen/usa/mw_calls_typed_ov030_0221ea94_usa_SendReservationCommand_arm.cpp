@@ -1,0 +1,44 @@
+typedef unsigned char u8;
+typedef unsigned long long u64;
+extern "C" u64 target_02094654(), target_020b3f00(u64, u64);
+extern "C" u8 *target_02221b20();
+extern "C" u8 target_02250898[];
+extern "C" int target_02074314(int, int), target_020737f8(int, void *, int),
+    target_020738a0(int), target_020738a8(int),
+    target_0221d1f8(int, int, int, int, void *, int);
+extern "C" int ov030_0221ea94_usa_SendReservationCommand(int id, int force) {
+  int data[3], length;
+  if (force || (!(*(int *)(target_02221b20() + 0x1c)) &&
+                !(*(unsigned short *)(target_02221b20() + 0x1a)))) {
+    (*(int *)(target_02221b20() + 0x1bc)) = 1;
+    (*(u64 *)(target_02221b20() + 0x1c0)) = target_02094654();
+    (*(int *)(target_02221b20() + 0xf4)) = id;
+    (*(int *)(target_02221b20() + 0x204)) = 0;
+    return 0;
+  }
+  if ((*(u8 *)(target_02221b20() + 0x15)) == 0) {
+    int server = target_02074314((*(int *)(target_02221b20() + 0xe4)), 0);
+    (*(int *)(target_02221b20() + 0xf4)) =
+        target_020737f8(server, target_02250898, 0);
+    (*(int *)(target_02221b20() + 0x24)) = target_020738a0(server);
+    (*(unsigned short *)(target_02221b20() + 0xa4)) = target_020738a8(server);
+    (*(int *)(target_02221b20() + 0x204)) =
+        (*(int *)(target_02221b20() + 0xf4));
+    length = 1;
+  } else {
+    if ((*(u8 *)(target_02221b20() + 0x15)) == 1)
+      (*(int *)(target_02221b20() + 0xf4)) = id;
+    (*(int *)(target_02221b20() + 0x204)) = id;
+    data[1] = (*(int *)(target_02221b20() + 0x1c));
+    data[2] = (*(unsigned short *)(target_02221b20() + 0x1a));
+    length = 3;
+  }
+  (*(int *)(target_02221b20() + 0x1c8)) = 6000;
+  (*(u64 *)(target_02221b20() + 0x1cc)) = target_02094654();
+  (*(int *)(target_02221b20() + 0x1bc)) = 0;
+  int command = (*(int *)(target_02221b20() + 0x208)) ? 11 : 1;
+  data[0] = (*(u8 *)(target_02221b20() + 0x15));
+  return target_0221d1f8(command, id, (*(int *)(target_02221b20() + 0x24)),
+                         (*(unsigned short *)(target_02221b20() + 0xa4)), data,
+                         length);
+}
