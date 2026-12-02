@@ -1,0 +1,18 @@
+
+typedef unsigned char u8;
+extern "C" {
+void target_0200ea20(u8 *, int);
+extern short target_02200a6a[], target_02200a6c[];
+}
+struct XY {
+  short x, y;
+};
+extern "C" void ov017_021f3650_usa_PositionGraphicsToolCursor(u8 *editor) {
+  int index = *(short *)(editor + 0x1de08);
+  short x = target_02200a6a[index * 32] + 128;
+  short y = target_02200a6c[index * 32] + 16;
+  XY p = {x, y};
+  *(XY *)(editor + 0x8cf4) = p;
+  target_0200ea20(editor + 0x8ce0,
+                  *(int *)(editor + 0x1de10) == *(int *)(editor + 0x1de0c));
+}
