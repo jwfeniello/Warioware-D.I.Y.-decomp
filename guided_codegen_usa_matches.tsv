@@ -1368,3 +1368,4 @@ usa	ov019	func_ov019_02203a44	0x2203a44	arm	492	ov019_02203a44_usa_ConfigureEdit
 usa	ov019	func_ov019_021fd5b0	0x21fd5b0	arm	1496	ov019_021fd5b0_usa_RefreshEditorObjectToolbar
 usa	ov019	func_ov019_02206698	0x2206698	arm	64	ov019_02206698_usa_IsEditorModeAvailable
 usa	ov019	func_ov019_02204984	0x2204984	arm	124	ov019_02204984_usa_TransitionEditorMode
+usa	ov019	func_ov019_022051d8	0x22051d8	arm	2064	ov019_022051d8_usa_RestoreEditorModeControls

@@ -8419,6 +8419,7 @@ usa	ov030	0x2228900	thumb	2120	func_ov030_02228900	ov030_02228900_usa_sdk	tools/
 usa	main	0x20a3eb0	arm	2092	func_020a3eb0	main_020a3eb0_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_wm_base.c#MBi_ChildCallback
 usa	ov006	0x21debac	arm	2088	func_ov006_021debac	ov006_021debac_usa_register_args	src/register_call_args/usa/mw_calls_typed_size_ov006_021debac_usa_register_args_arm.c#L518
 usa	main	0x20aa648	arm	2084	func_020aa648	main_020aa648_usa_sdk	tools/pokebw2/lib/msl/src/printf.c#__pformatter
+usa	ov019	0x22051d8	arm	2064	func_ov019_022051d8	ov019_022051d8_usa_RestoreEditorModeControls	src/guided_codegen/usa/mw_calls_typed_size_ov019_022051d8_usa_RestoreEditorModeControls_arm.cpp#L68
 usa	main	0x2063294	arm	2028	func_02063294	main_02063294_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiInfo.c#gpiProcessGetInfo
 usa	main	0x20640b8	arm	2024	func_020640b8	main_020640b8_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiInfo.c#gpiSetInfos
 usa	ov012	0x21de4e0	arm	1988	func_ov012_021de4e0	ov012_021de4e0_usa_event_array	src/array_runtime/usa/mw_calls_typed_size_ov012_021de4e0_usa_event_array_arm.c#L89
