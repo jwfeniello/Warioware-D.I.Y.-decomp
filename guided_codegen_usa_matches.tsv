@@ -937,3 +937,16 @@ usa	main	func_020406dc	0x20406dc	arm	312	main_020406dc_usa_InitSceneControl
 usa	main	func_02040814	0x2040814	arm	312	main_02040814_usa_InitSceneControlBase
 usa	main	func_02040d04	0x2040d04	arm	372	main_02040d04_usa_ApplyLayerScrollAndClip
 usa	main	func_0204128c	0x204128c	arm	516	main_0204128c_usa_ConfigureSceneControlText
+usa	main	func_020456c8	0x20456c8	arm	404	main_020456c8_usa_SetScenePanelState
+usa	main	func_02034cdc	0x2034cdc	arm	272	main_02034cdc_usa_SelectScriptForSceneLevel
+usa	main	func_02034480	0x2034480	arm	340	main_02034480_usa_UpdateScenePalettes
+usa	main	func_02034190	0x2034190	arm	540	main_02034190_usa_BuildObjectAnimationTiles
+usa	main	func_02030914	0x2030914	arm	80	main_02030914_usa_HasBackgroundPixels
+usa	main	func_02031964	0x2031964	arm	268	main_02031964_usa_CopyNameWithCyclingSuffix
+usa	main	func_02031a70	0x2031a70	arm	268	main_02031a70_usa_CopyNameWithAlternateSuffix
+usa	main	func_02031b7c	0x2031b7c	arm	168	main_02031b7c_usa_CheckObjectOrder
+usa	main	func_02031118	0x2031118	arm	112	main_02031118_usa_FirstObjectFrameTile
+usa	main	func_02031678	0x2031678	arm	176	main_02031678_usa_BuildGamePreviewTiles
+usa	main	func_02030de4	0x2030de4	arm	364	main_02030de4_usa_HasExtendedRuleTime
+usa	main	func_02030b3c	0x2030b3c	arm	464	main_02030b3c_usa_ObjectRulesReferenceValue
+usa	main	func_02030520	0x2030520	arm	300	main_02030520_usa_ClearObjectRule
