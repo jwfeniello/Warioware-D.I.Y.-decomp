@@ -8496,6 +8496,7 @@ usa	main	0x20acb5c	arm	1000	func_020acb5c	main_020acb5c_usa_sdk	tools/pokebw2/li
 usa	ov030	0x22216bc	arm	996	func_ov030_022216bc	ov030_022216bc_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_NNCompletedCallback
 usa	ov030	0x2227478	thumb	996	func_ov030_02227478	ov030_02227478_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#AutoConfigThreadEx
 usa	ov019	0x2204474	arm	984	func_ov019_02204474	ov019_02204474_usa_recovered_operand	src/guided_codegen/usa/mw_calls_typed_size_ov019_02204474_usa_recovered_operand_arm.c#L217
+usa	main	0x204cac4	arm	976	func_0204cac4	main_0204cac4_usa_ShowScriptChoice	src/guided_codegen/usa/mw_calls_typed_size_main_0204cac4_usa_ShowScriptChoice_arm.cpp#L14
 usa	ov023	0x21ecc08	arm	972	func_ov023_021ecc08	ov023_021ecc08_usa_fields	src/object_expressions/usa/mw_calls_typed_size_ov023_021ecc08_usa_fields_arm.c#L65
 usa	ov030	0x2228094	thumb	956	func_ov030_02228094	ov030_02228094_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#rijndaelEncrypt
 usa	ov030	0x2228450	thumb	956	func_ov030_02228450	ov030_02228450_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#rijndaelDecrypt
@@ -8563,6 +8564,7 @@ usa	ov030	0x2214f28	arm	776	func_ov030_02214f28	ov030_02214f28_usa_sdk	tools/Nit
 usa	main	0x206d934	arm	764	func_0206d934	main_0206d934_usa_sdk	tools/pokebw2/lib/dwc/src/gt2/gt2Message.c#gti2HandleMessage
 usa	main	0x20a95e8	arm	764	func_020a95e8	main_020a95e8_usa_sdk	tools/pokebw2/lib/msl/src/printf.c#longlong2str
 usa	ov020	0x21e3cc0	arm	764	func_ov020_021e3cc0	ov020_021e3cc0_usa_StartSceneRound	src/guided_codegen/usa/mw_calls_typed_size_ov020_021e3cc0_usa_StartSceneRound_arm.cpp#L25
+usa	main	0x20492b8	arm	760	func_020492b8	main_020492b8_usa_PlayScriptedTouchGesture	src/guided_codegen/usa/mw_calls_typed_size_main_020492b8_usa_PlayScriptedTouchGesture_arm.cpp#L13
 usa	main	0x208b2b4	arm	760	func_0208b2b4	main_0208b2b4_usa_sdk	tools/NitroSystem/libraries/g2d/src/g2d_CharCanvas.c#NNS_G2dArrangeOBJ1D
 usa	ov030	0x2236060	arm	756	func_ov030_02236060	ov030_02236060_usa_narrow_args	src/narrow_args/usa/mw_calls_typed_size_ov030_02236060_usa_narrow_args_arm.c#L63
 usa	ov030	0x223731c	arm	752	func_ov030_0223731c	ov030_0223731c_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetlist.c#moveFocus
@@ -8731,6 +8733,7 @@ usa	ov000	0x21e1b7c	arm	512	func_ov000_021e1b7c	ov000_021e1b7c_usa_shared	src/ob
 usa	ov002	0x21e812c	arm	512	func_ov002_021e812c	ov002_021e812c_usa_cache_types	src/cache_types/usa/mw_calls_typed_sp1p5_o2p_ov002_021e812c_usa_cache_types_arm.c#L134
 usa	ov016	0x21e3bec	arm	512	func_ov016_021e3bec	ov016_021e3bec_usa_DrawWrappedMessage	src/guided_codegen/usa/mw_calls_typed_size_ov016_021e3bec_usa_DrawWrappedMessage_arm.cpp#L14
 usa	ov030	0x22206bc	arm	512	func_ov030_022206bc	ov030_022206bc_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_ProcessCancelMatchSynTimeout
+usa	main	0x2048e68	arm	508	func_02048e68	main_02048e68_usa_ShowScriptMessage	src/guided_codegen/usa/mw_calls_typed_size_main_02048e68_usa_ShowScriptMessage_arm.cpp#L10
 usa	main	0x2061bc8	arm	508	func_02061bc8	main_02061bc8_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiConnect.c#gpiConnect
 usa	main	0x2099f84	arm	508	func_02099f84	main_02099f84_usa_sdk	tools/khdays/libs/nitro/dgt/calls/DGT_Hash2GetDigest.c#DGT_Hash2GetDigest
 usa	ov005	0x21e7728	arm	508	func_ov005_021e7728	ov005_021e7728_usa_UpdateControlCallbacks	src/guided_codegen/usa/mw_calls_typed_size_ov005_021e7728_usa_UpdateControlCallbacks_arm.cpp#L20
@@ -8914,6 +8917,7 @@ usa	ov030	0x2227f04	thumb	400	func_ov030_02227f04	ov030_02227f04_usa_sdk	tools/p
 usa	main	0x2023ab0	arm	396	func_02023ab0	main_02023ab0_usa_ast	src/ast_permuter/usa/mw_calls_typed_size_main_02023ab0_usa_ast_arm.c#L39
 usa	main	0x2039198	arm	396	func_02039198	main_02039198_usa_DrawNextMessageGlyph	src/guided_codegen/usa/mw_calls_typed_size_main_02039198_usa_DrawNextMessageGlyph_arm.cpp#L29
 usa	main	0x2041068	arm	396	func_02041068	main_02041068_usa_lines	src/line_matches/usa/mw_calls_typed_size_main_02041068_usa_lines_arm.c#L70
+usa	main	0x2049b74	arm	396	func_02049b74	main_02049b74_usa_EvaluateIntegerCommand	src/guided_codegen/usa/mw_calls_typed_size_main_02049b74_usa_EvaluateIntegerCommand_arm.cpp#L6
 usa	main	0x205ae1c	arm	396	func_0205ae1c	main_0205ae1c_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpPost.c#ghiPostStringStateDoPosting
 usa	main	0x207edb0	arm	396	func_0207edb0	main_0207edb0_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#dhcp_setcommon
 usa	main	0x209d6ac	arm	396	func_0209d6ac	main_0209d6ac_usa_sdk	tools/NitroSDK/libraries/card/src/card_rom.c#CARDi_TryReadCardDma
@@ -8981,6 +8985,7 @@ usa	ov019	0x21f7188	arm	372	func_ov019_021f7188	ov019_021f7188_usa_DrawMenuRowMe
 usa	ov024	0x21ed8fc	arm	372	func_ov024_021ed8fc	ov024_021ed8fc_usa_flowtables	src/object_expressions/usa/mw_calls_typed_size_ov024_021ed8fc_usa_flowtables_arm.c#L50
 usa	ov028	0x21de508	arm	372	func_ov028_021de508	ov028_021de508_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov028_00000_arm.c#L48
 usa	ov030	0x2234088	arm	372	func_ov030_02234088	ov030_02234088_usa_sdk	tools/pokebw2/lib/dwcutilui/src/sceneseteditaddress.c#DWCi_SceneSetEditAddress
+usa	main	0x2049148	arm	368	func_02049148	main_02049148_usa_PlayRecordedInput	src/guided_codegen/usa/mw_calls_typed_size_main_02049148_usa_PlayRecordedInput_arm.cpp#L14
 usa	main	0x2055820	arm	368	func_02055820	main_02055820_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsXML.c#gsiXmlUtilParseName
 usa	main	0x205e918	arm	368	func_0205e918	main_0205e918_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpi.c#gpiProcess
 usa	main	0x209f698	arm	368	func_0209f698	main_0209f698_usa_sdk	tools/NitroSDK/libraries/wm/src/wm_mp.c#WMi_StartMP
@@ -9008,6 +9013,7 @@ usa	ov030	0x2241a28	arm	360	func_ov030_02241a28	ov030_02241a28_usa_sdk	tools/pok
 usa	main	0x2021090	arm	356	func_02021090	main_02021090_usa_scene_event	src/guided_codegen/usa/mw_calls_typed_size_main_02021090_usa_scene_event_arm.cpp#L3
 usa	main	0x2036278	arm	356	func_02036278	main_02036278_usa_OpenPromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_02036278_usa_OpenPromptWindow_arm.cpp#L2
 usa	main	0x2036574	arm	356	func_02036574	main_02036574_usa_OpenPromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_02036574_usa_OpenPromptWindow_arm.cpp#L2
+usa	main	0x2049d00	arm	356	func_02049d00	main_02049d00_usa_BranchOnIntegerComparison	src/guided_codegen/usa/mw_calls_typed_size_main_02049d00_usa_BranchOnIntegerComparison_arm.cpp#L6
 usa	main	0x208c514	arm	356	func_0208c514	main_0208c514_usa_sdk	tools/NitroSystem/libraries/snd/src/player.c#NNSi_SndPlayerMain
 usa	main	0x20a3084	arm	356	func_020a3084	main_020a3084_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_gameinfo.c#MBi_SendFixedBeacon
 usa	main	0x20a54bc	arm	356	func_020a54bc	main_020a54bc_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_task.c#MBi_SetTask
@@ -9042,6 +9048,7 @@ usa	ov030	0x2222b78	arm	348	func_ov030_02222b78	ov030_02222b78_usa_sdk	tools/Nit
 usa	ov030	0x223e968	arm	348	func_ov030_0223e968	ov030_0223e968_usa_sdk	tools/pokebw2/lib/dwcutilui/src/window.c#taskMain
 usa	ov030	0x224222c	arm	348	func_ov030_0224222c	ov030_0224222c_usa_sdk	tools/pokebw2/lib/dwcutilui/src/cell.c#DWCi_CELLlForm
 usa	main	0x2014d5c	arm	344	func_02014d5c	main_02014d5c_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_00600_arm.c#L38
+usa	main	0x2048528	arm	344	func_02048528	main_02048528_usa_SetScriptSlotFlags	src/guided_codegen/usa/mw_calls_typed_size_main_02048528_usa_SetScriptSlotFlags_arm.cpp#L6
 usa	main	0x2082018	arm	344	func_02082018	main_02082018_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/ssl.c#send_change_cipher_spec_and_finished
 usa	main	0x209ec90	arm	344	func_0209ec90	main_0209ec90_usa_sdk	tools/NitroSDK/libraries/wm/src/wm_sync.c#WM_GetOtherElements
 usa	ov004	0x21e27e0	arm	344	func_ov004_021e27e0	ov004_021e27e0_usa_m2c_register	src/m2c_register/usa/mw_calls_m2c_register_usa_ov004_00000_arm.c#L25
@@ -9182,6 +9189,7 @@ usa	ov018	0x21f8ac0	arm	304	func_ov018_021f8ac0	ov018_021f8ac0_usa_m2c_objects_s
 usa	ov019	0x21fc9c0	arm	304	func_ov019_021fc9c0	ov019_021fc9c0_usa_call	src/mw_calls_arm.c#L6915
 usa	ov030	0x223a0ec	arm	304	func_ov030_0223a0ec	ov030_0223a0ec_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetselectway.c#endScene2
 usa	main	0x20383e8	arm	300	func_020383e8	main_020383e8_usa_ConfigurePromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_020383e8_usa_ConfigurePromptWindow_arm.cpp#L3
+usa	main	0x20475ac	arm	300	func_020475ac	main_020475ac_usa_WaitForScriptConditions	src/guided_codegen/usa/mw_calls_typed_size_main_020475ac_usa_WaitForScriptConditions_arm.cpp#L8
 usa	main	0x205e1f0	arm	300	func_0205e1f0	main_0205e1f0_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpi.c#gpiInitialize
 usa	main	0x2074724	arm	300	func_02074724	main_02074724_usa_gamespy	tools/GameSpy/src/GameSpy/serverbrowsing/sb_serverlist.c#ServerListConnect
 usa	main	0x20947f0	arm	300	func_020947f0	main_020947f0_usa_sdk	tools/NitroSDK/libraries/os/src/os_alarm.c#OSi_InsertAlarm
@@ -9244,6 +9252,7 @@ usa	ov030	0x2226518	thumb	292	func_ov030_02226518	ov030_02226518_usa_sdk	tools/p
 usa	ov030	0x2239bb0	arm	292	func_ov030_02239bb0	ov030_02239bb0_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetselectway.c#DWCi_SceneSetSelectWay
 usa	main	0x2019744	arm	288	func_02019744	main_02019744_usa_affine	src/object_expressions/usa/mw_calls_typed_size_main_02019744_usa_affine_arm.c#L70
 usa	main	0x2040e78	arm	288	func_02040e78	main_02040e78_usa_m2c_stackargs_sweep_sp2p4_frame_118_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_stackargs_frames_main_01840_arm.c#L40
+usa	main	0x204a028	arm	288	func_0204a028	main_0204a028_usa_BranchOnPointInSlot	src/guided_codegen/usa/mw_calls_typed_size_main_0204a028_usa_BranchOnPointInSlot_arm.cpp#L20
 usa	main	0x2070124	arm	288	func_02070124	main_02070124_usa_gamespy	tools/GameSpy/src/GameSpy/natneg/natneg.c#SendPingPacket
 usa	main	0x207d620	arm	288	func_0207d620	main_0207d620_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#dispatch_tcp
 usa	main	0x208579c	arm	288	func_0208579c	main_0208579c_usa_sdk	tools/NitroWiFi/libraries/wcm/src/system.c#WcmConfigure
@@ -9365,6 +9374,7 @@ usa	ov030	0x2246db0	arm	268	func_ov030_02246db0	ov030_02246db0_usa_GetHeaderValu
 usa	main	0x200f3f0	arm	264	func_0200f3f0	main_0200f3f0_usa_loadtypes	src/load_types/usa/mw_calls_typed_size_main_0200f3f0_usa_loadtypes_arm.c#L36
 usa	main	0x201f840	arm	264	func_0201f840	main_0201f840_usa_table_scans	src/guided_codegen/usa/mw_calls_typed_o2p_main_0201f840_usa_table_scans_arm.c#L335
 usa	main	0x2041490	arm	264	func_02041490	main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_access_main_01840_arm.c#L43
+usa	main	0x204b594	arm	264	func_0204b594	main_0204b594_usa_RunTimedSceneAction	src/guided_codegen/usa/mw_calls_typed_size_main_0204b594_usa_RunTimedSceneAction_arm.cpp#L7
 usa	main	0x205687c	arm	264	func_0205687c	main_0205687c_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsXML.c#gsXmlReadChildAsBase64Binary
 usa	main	0x20576ac	arm	264	func_020576ac	main_020576ac_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpCommon.c#ghiDoReceive
 usa	main	0x206b7b4	arm	264	func_0206b7b4	main_0206b7b4_usa_sdk	tools/NitroDWC/libraries/gs/gt2/gt2Auth.c#gti2GetResponse
@@ -9414,6 +9424,7 @@ usa	main	0x200e360	arm	256	func_0200e360	main_0200e360_usa_dispatch_events	src/g
 usa	main	0x203724c	arm	256	func_0203724c	main_0203724c_usa_DrawPromptMessage	src/guided_codegen/usa/mw_calls_typed_size_main_0203724c_usa_DrawPromptMessage_arm.cpp#L28
 usa	main	0x203812c	arm	256	func_0203812c	main_0203812c_usa_ConfigurePromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_0203812c_usa_ConfigurePromptWindow_arm.cpp#L3
 usa	main	0x203fd00	arm	256	func_0203fd00	main_0203fd00_usa_m2c_abi_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_01800_arm.c#L40
+usa	main	0x2049e64	arm	256	func_02049e64	main_02049e64_usa_BranchOnInputState	src/guided_codegen/usa/mw_calls_typed_size_main_02049e64_usa_BranchOnInputState_arm.cpp#L8
 usa	main	0x2056f1c	arm	256	func_02056f1c	main_02056f1c_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpBuffer.c#ghiAppendDataToBuffer
 usa	main	0x2060ce8	arm	256	func_02060ce8	main_02060ce8_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiBuffer.c#gpiSendOrBufferStringLen
 usa	main	0x2066678	arm	256	func_02066678	main_02066678_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiPeer.c#gpiPeerStartConnect
@@ -9437,6 +9448,7 @@ usa	ov030	0x221fce8	arm	256	func_ov030_0221fce8	ov030_0221fce8_usa_sdk	tools/Nit
 usa	ov030	0x2249488	arm	256	func_ov030_02249488	ov030_02249488_usa_DWCi_Ndi_getApInfo	src/guided_codegen/usa/mw_calls_typed_ov030_02249488_usa_DWCi_Ndi_getApInfo_arm.c#L38
 usa	itcm	0x1ff8540	arm	252	func_01ff8540	itcm_01ff8540_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_itcm_00000_arm.c#L42
 usa	main	0x202daa4	arm	252	func_0202daa4	main_0202daa4_usa_call	src/mw_calls_size_arm.c#L518
+usa	main	0x2048cbc	arm	252	func_02048cbc	main_02048cbc_usa_ReadSlotCoordinates	src/guided_codegen/usa/mw_calls_typed_size_main_02048cbc_usa_ReadSlotCoordinates_arm.cpp#L3
 usa	main	0x205c898	arm	252	func_0205c898	main_0205c898_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c#ghiParseStatus
 usa	main	0x206cb14	arm	252	func_0206cb14	main_0206cb14_usa_sdk	tools/NitroDWC/libraries/gs/gt2/gt2Message.c#gti2HandleESN
 usa	main	0x2078940	arm	252	func_02078940	main_02078940_usa_sdk	tools/NitroWiFi/libraries/soc/src/socl_create.c#SOCLi_InitSocket
@@ -9501,6 +9513,7 @@ usa	ov030	0x22316a8	arm	248	func_ov030_022316a8	ov030_022316a8_usa_context	src/m
 usa	ov030	0x223f610	arm	248	func_ov030_0223f610	ov030_0223f610_usa_sdk	tools/pokebw2/lib/dwcutil/src/dwc_mov_mbp.c#DWCi_MOV_MBP_StartRebootAll
 usa	ov030	0x2248fcc	arm	248	func_ov030_02248fcc	ov030_02248fcc_usa_sdk	tools/aletheia/src/matched/ov_sdk/ov114_func_021C60C8.c#DWCi_Ndi_encodeBASE64
 usa	main	0x20430ec	arm	244	func_020430ec	main_020430ec_usa_CountMessageLines	src/guided_codegen/usa/mw_calls_typed_size_main_020430ec_usa_CountMessageLines_arm.cpp#L10
+usa	main	0x204b69c	arm	244	func_0204b69c	main_0204b69c_usa_SetSceneOption	src/guided_codegen/usa/mw_calls_typed_size_main_0204b69c_usa_SetSceneOption_arm.cpp#L5
 usa	main	0x2057324	arm	244	func_02057324	main_02057324_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_02320_arm.c#L56
 usa	main	0x20580f4	arm	244	func_020580f4	main_020580f4_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_02360_arm.c#L58
 usa	main	0x206b168	arm	244	func_0206b168	main_0206b168_usa_sdk	tools/pokebw2/lib/dwc/src/gstats/gstats.c#ClosePendingCallbacks
@@ -9561,6 +9574,7 @@ usa	ov030	0x2242540	arm	240	func_ov030_02242540	ov030_02242540_usa_sdk	tools/pok
 usa	ov030	0x22447c4	arm	240	func_ov030_022447c4	ov030_022447c4_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov030_01520_arm.c#L231
 usa	main	0x2038514	arm	236	func_02038514	main_02038514_usa_ConfigurePromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_02038514_usa_ConfigurePromptWindow_arm.cpp#L4
 usa	main	0x2038600	arm	236	func_02038600	main_02038600_usa_ConfigurePromptWindow	src/guided_codegen/usa/mw_calls_typed_size_main_02038600_usa_ConfigurePromptWindow_arm.cpp#L4
+usa	main	0x204c52c	arm	236	func_0204c52c	main_0204c52c_usa_ReadScriptBoolean	src/guided_codegen/usa/mw_calls_typed_size_main_0204c52c_usa_ReadScriptBoolean_arm.cpp#L3
 usa	main	0x204d67c	arm	236	func_0204d67c	main_0204d67c_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_02080_arm.c#L65
 usa	main	0x2057920	arm	236	func_02057920	main_02057920_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpConnection.c#ghiFindFreeSlot
 usa	main	0x2060f68	arm	236	func_02060f68	main_02060f68_usa_refined	src/refined/usa/mw_calls_typed_main_02060f68_usa_refined_arm.c#L36
@@ -9739,6 +9753,7 @@ usa	main	0x200efac	arm	216	func_0200efac	main_0200efac_usa_calls	src/call_expres
 usa	main	0x2028b90	arm	216	func_02028b90	main_02028b90_usa_m2c	src/m2c/usa/mw_calls_m2c_size_usa_main_01280_arm.c#L44
 usa	main	0x20376c4	arm	216	func_020376c4	main_020376c4_usa_DrawSpriteText	src/guided_codegen/usa/mw_calls_typed_size_main_020376c4_usa_DrawSpriteText_arm.cpp#L17
 usa	main	0x203c5c4	arm	216	func_0203c5c4	main_0203c5c4_usa_ast	src/ast_permuter/usa/mw_calls_typed_o2p_main_0203c5c4_usa_ast_arm.c#L1599
+usa	main	0x204a338	arm	216	func_0204a338	main_0204a338_usa_BranchOnSceneSelection	src/guided_codegen/usa/mw_calls_typed_size_main_0204a338_usa_BranchOnSceneSelection_arm.cpp#L7
 usa	main	0x2057848	arm	216	func_02057848	main_02057848_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_02320_arm.c#L34
 usa	main	0x2064adc	arm	216	func_02064adc	main_02064adc_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiInfo.c#gpiSetInfoCache
 usa	main	0x2065db8	arm	216	func_02065db8	main_02065db8_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiPeer.c#gpiPeerSendMessages
@@ -9870,6 +9885,7 @@ usa	ov030	0x2248dc4	arm	208	func_ov030_02248dc4	ov030_02248dc4_usa_SetDownloadAt
 usa	main	0x200b7d4	arm	204	func_0200b7d4	main_0200b7d4_usa_m2c_consensus_control_sweep_sp2p4_default_last_19	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_control_main_00360_arm.c#L35
 usa	main	0x2031da4	arm	204	func_02031da4	main_02031da4_usa_layout_values	src/guided_codegen/usa/mw_calls_typed_o2p_main_02031da4_usa_layout_values_arm.c#L80
 usa	main	0x20334c4	arm	204	func_020334c4	main_020334c4_usa_palette_setup	src/guided_codegen/usa/mw_calls_typed_size_main_020334c4_usa_palette_setup_arm.c#L76
+usa	main	0x20474e0	arm	204	func_020474e0	main_020474e0_usa_ConfigureScriptAnimation	src/guided_codegen/usa/mw_calls_typed_size_main_020474e0_usa_ConfigureScriptAnimation_arm.cpp#L6
 usa	main	0x2060704	arm	204	func_02060704	main_02060704_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiBuddy.c#gpiAuthBuddyRequest
 usa	main	0x2064bb4	arm	204	func_02064bb4	main_02064bb4_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiInfo.c#gpiFreeInfoCache
 usa	main	0x206639c	arm	204	func_0206639c	main_0206639c_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_02520_arm.c#L44
@@ -9971,6 +9987,7 @@ usa	main	0x202c600	arm	196	func_0202c600	main_0202c600_usa_m2c_stackargs_sweep_s
 usa	main	0x2033400	arm	196	func_02033400	main_02033400_usa_ghidra_stack	src/ghidra_stack/usa/mw_calls_typed_ghidra_main_02033400_usa_ghidra_stack_arm.c#L68
 usa	main	0x203378c	arm	196	func_0203378c	main_0203378c_usa_ast	src/ast_permuter/usa/mw_calls_typed_sp1p5_o2p_main_0203378c_usa_ast_arm.c#L97
 usa	main	0x203d7c8	arm	196	func_0203d7c8	main_0203d7c8_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01800_arm.c#L48
+usa	main	0x2049f64	arm	196	func_02049f64	main_02049f64_usa_BranchOnSlotState	src/guided_codegen/usa/mw_calls_typed_size_main_02049f64_usa_BranchOnSlotState_arm.cpp#L3
 usa	main	0x204bdcc	arm	196	func_0204bdcc	main_0204bdcc_usa_ast	src/ast_permuter/usa/mw_calls_typed_sp1p5_size_main_0204bdcc_usa_ast_arm.c#L130
 usa	main	0x205340c	arm	196	func_0205340c	main_0205340c_usa_gamespy	tools/GameSpy/src/GameSpy/common/gsSHA1.c#SHA1Input
 usa	main	0x2056984	arm	196	func_02056984	main_02056984_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsXML.c#gsXmlReadChildAsInt
@@ -10065,6 +10082,8 @@ usa	main	0x2027f3c	arm	188	func_02027f3c	main_02027f3c_usa_shared	src/ghidra/eur
 usa	main	0x202eca8	arm	188	func_0202eca8	main_0202eca8_usa_typed_values	src/guided_codegen/usa/mw_calls_typed_o2p_main_0202eca8_usa_typed_values_arm.c#L95
 usa	main	0x2033344	arm	188	func_02033344	main_02033344_usa_ghidra	src/ghidra/usa/mw_calls_typed_ghidra_main_02033344_usa_ghidra_arm.c#L62
 usa	main	0x203d70c	arm	188	func_0203d70c	main_0203d70c_usa_typed	src/typed/usa/mw_calls_typed_main_usa_900_1_arm.c#L43
+usa	main	0x204a560	arm	188	func_0204a560	main_0204a560_usa_BranchOnSceneValue	src/guided_codegen/usa/mw_calls_typed_size_main_0204a560_usa_BranchOnSceneValue_arm.cpp#L5
+usa	main	0x204b83c	arm	188	func_0204b83c	main_0204b83c_usa_ApplyCommandAtPosition	src/guided_codegen/usa/mw_calls_typed_size_main_0204b83c_usa_ApplyCommandAtPosition_arm.cpp#L8
 usa	main	0x204c6d4	arm	188	func_0204c6d4	main_0204c6d4_usa_typed_values	src/guided_codegen/usa/mw_calls_typed_size_main_0204c6d4_usa_typed_values_arm.c#L39
 usa	main	0x204c790	arm	188	func_0204c790	main_0204c790_usa_typed_values	src/guided_codegen/usa/mw_calls_typed_size_main_0204c790_usa_typed_values_arm.c#L39
 usa	main	0x204c84c	arm	188	func_0204c84c	main_0204c84c_usa_typed_values	src/guided_codegen/usa/mw_calls_typed_size_main_0204c84c_usa_typed_values_arm.c#L39
@@ -10122,6 +10141,7 @@ usa	main	0x203a2dc	arm	184	func_0203a2dc	main_0203a2dc_usa_m2c	src/m2c/usa/mw_ca
 usa	main	0x203c024	arm	184	func_0203c024	main_0203c024_usa_callback_state	src/guided_codegen/usa/mw_calls_typed_size_main_0203c024_usa_callback_state_arm.cpp#L10
 usa	main	0x20400f8	arm	184	func_020400f8	main_020400f8_usa_layout	src/object_expressions/usa/mw_calls_typed_size_main_020400f8_usa_layout_arm.c#L41
 usa	main	0x2044b0c	arm	184	func_02044b0c	main_02044b0c_usa_m2c_records_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_records_main_01920_arm.c#L78
+usa	main	0x204be90	arm	184	func_0204be90	main_0204be90_usa_RunTimedSceneCommand	src/guided_codegen/usa/mw_calls_typed_size_main_0204be90_usa_RunTimedSceneCommand_arm.cpp#L7
 usa	main	0x204f9c8	arm	184	func_0204f9c8	main_0204f9c8_usa_sdk	tools/NitroDWC/libraries/gs/darray.c#ArraySearch
 usa	main	0x2051408	arm	184	func_02051408	main_02051408_usa_sdk	tools/NitroDWC/libraries/gs/available.c#HandlePacket
 usa	main	0x20561b4	arm	184	func_020561b4	main_020561b4_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsXML.c#gsXmlWriteBase64BinaryElement
@@ -10265,6 +10285,7 @@ usa	main	0x202570c	arm	172	func_0202570c	main_0202570c_usa_m2c_abi_sweep_sp2p4_n
 usa	main	0x20387d4	arm	172	func_020387d4	main_020387d4_usa_point_update	src/guided_codegen/usa/mw_calls_typed_main_020387d4_usa_point_update_arm.c#L40
 usa	main	0x2038bbc	arm	172	func_02038bbc	main_02038bbc_usa_DrawPromptText	src/guided_codegen/usa/mw_calls_typed_size_main_02038bbc_usa_DrawPromptText_arm.cpp#L28
 usa	main	0x2046980	arm	172	func_02046980	main_02046980_usa_m2c_sweep_dsi12_volatile_s	src/sweep/usa/mw_calls_typed_sweep_dsi12_size_usa_m2c_main_01960_arm.c#L23
+usa	main	0x204b790	arm	172	func_0204b790	main_0204b790_usa_SetSceneScriptParameters	src/guided_codegen/usa/mw_calls_typed_size_main_0204b790_usa_SetSceneScriptParameters_arm.cpp#L7
 usa	main	0x206cca0	arm	172	func_0206cca0	main_0206cca0_usa_sdk	tools/NitroDWC/libraries/gs/gt2/gt2Message.c#gti2HandleAppReliable
 usa	main	0x2070fc8	arm	172	func_02070fc8	main_02070fc8_usa_sdk	tools/NitroDWC/libraries/gs/qr2/qr2.c#qr2_check_queries
 usa	main	0x2073f78	arm	172	func_02073f78	main_02073f78_usa_sdk	tools/pokebw2/lib/dwc/src/serverbrowsing/sb_server.c#SBAllocServer
@@ -10316,6 +10337,9 @@ usa	main	0x200fc9c	arm	168	func_0200fc9c	main_0200fc9c_usa_recovered_types	src/g
 usa	main	0x201f248	arm	168	func_0201f248	main_0201f248_usa_return_path	src/guided_codegen/usa/mw_calls_typed_o2p_main_0201f248_usa_return_path_arm.c#L58
 usa	main	0x201f498	arm	168	func_0201f498	main_0201f498_usa_flowtables	src/object_expressions/usa/mw_calls_typed_size_main_0201f498_usa_flowtables_arm.c#L39
 usa	main	0x2038340	arm	168	func_02038340	main_02038340_usa_ConfigurePromptActions	src/guided_codegen/usa/mw_calls_typed_size_main_02038340_usa_ConfigurePromptActions_arm.cpp#L3
+usa	main	0x204a290	arm	168	func_0204a290	main_0204a290_usa_BranchOnSceneValue	src/guided_codegen/usa/mw_calls_typed_size_main_0204a290_usa_BranchOnSceneValue_arm.cpp#L5
+usa	main	0x204a410	arm	168	func_0204a410	main_0204a410_usa_BranchOnSceneValue	src/guided_codegen/usa/mw_calls_typed_size_main_0204a410_usa_BranchOnSceneValue_arm.cpp#L5
+usa	main	0x204a4b8	arm	168	func_0204a4b8	main_0204a4b8_usa_BranchOnSceneValue	src/guided_codegen/usa/mw_calls_typed_size_main_0204a4b8_usa_BranchOnSceneValue_arm.cpp#L5
 usa	main	0x204bf48	arm	168	func_0204bf48	main_0204bf48_usa_m2c_abi_sweep_sp2p4_natural_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_abi_main_02040_arm.c#L38
 usa	main	0x2051894	arm	168	func_02051894	main_02051894_usa_call_order	src/guided_codegen/usa/mw_calls_typed_size_main_02051894_usa_call_order_arm.c#L40
 usa	main	0x2054c74	arm	168	func_02054c74	main_02054c74_usa_gamespy	tools/GameSpy/src/GameSpy/common/gsUdpEngine.c#gsUdpEngineRemoveMsgHandler
@@ -10384,6 +10408,8 @@ usa	main	0x202c364	arm	164	func_0202c364	main_0202c364_usa_call	src/mw_calls_siz
 usa	main	0x202cfec	arm	164	func_0202cfec	main_0202cfec_usa_m2c_sweep_sp2p4_frame_30_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_frames_main_01360_arm.c#L59
 usa	main	0x20307fc	arm	164	func_020307fc	main_020307fc_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01440_arm.c#L49
 usa	main	0x2040ad0	arm	164	func_02040ad0	main_02040ad0_usa_m2cvirtual	src/virtual_cpp/usa/mw_calls_typed_main_02040ad0_usa_m2cvirtual_arm.cpp#L64
+usa	main	0x204a148	arm	164	func_0204a148	main_0204a148_usa_BranchOnSceneValue	src/guided_codegen/usa/mw_calls_typed_size_main_0204a148_usa_BranchOnSceneValue_arm.cpp#L6
+usa	main	0x204a1ec	arm	164	func_0204a1ec	main_0204a1ec_usa_BranchOnSceneValue	src/guided_codegen/usa/mw_calls_typed_size_main_0204a1ec_usa_BranchOnSceneValue_arm.cpp#L6
 usa	main	0x204d0bc	arm	164	func_0204d0bc	main_0204d0bc_usa_field_access	src/guided_codegen/usa/mw_calls_typed_size_main_0204d0bc_usa_field_access_arm.c#L289
 usa	main	0x20546d0	arm	164	func_020546d0	main_020546d0_usa_gamespy	tools/GameSpy/src/GameSpy/common/gsUdpEngine.c#gsUdpEngineGetPeerState
 usa	main	0x2060af8	arm	164	func_02060af8	main_02060af8_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiBuffer.c#gpiAppendStringToBufferLen
@@ -11797,6 +11823,7 @@ usa	main	0x2024a88	arm	100	func_02024a88	main_02024a88_usa_ghidra_stack	src/ghid
 usa	main	0x2030a34	arm	100	func_02030a34	main_02030a34_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01440_arm.c#L69
 usa	main	0x203822c	arm	100	func_0203822c	main_0203822c_usa_ConfigurePromptCallbacks	src/guided_codegen/usa/mw_calls_typed_size_main_0203822c_usa_ConfigurePromptPositions_arm.cpp#L6
 usa	main	0x2044d28	arm	100	func_02044d28	main_02044d28_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_01920_arm.c#L35
+usa	main	0x20480cc	arm	100	func_020480cc	main_020480cc_usa_SetWindowCoordinates	src/guided_codegen/usa/mw_calls_typed_size_main_020480cc_usa_SetWindowCoordinates_arm.cpp#L7
 usa	main	0x204f410	arm	100	func_0204f410	main_0204f410_usa_object_setup	src/guided_codegen/usa/mw_calls_typed_size_main_0204f410_usa_object_setup_arm.c#L37
 usa	main	0x204fb90	arm	100	func_0204fb90	main_0204fb90_usa_sdk	tools/NitroDWC/libraries/gs/darray.c#mybsearch
 usa	main	0x2057d64	arm	100	func_02057d64	main_02057d64_usa_sdk	tools/pokebw2/lib/dwc/src/ghttp/ghttpConnection.c#ghiEnumConnections
@@ -12987,6 +13014,7 @@ usa	main	0x20402fc	arm	68	func_020402fc	main_020402fc_usa_m2c_abi_sweep_sp2p4_na
 usa	main	0x2040a8c	arm	68	func_02040a8c	main_02040a8c_usa_m2cvirtual	src/virtual_cpp/usa/mw_calls_typed_main_02040a8c_usa_m2cvirtual_arm.cpp#L63
 usa	main	0x2040c04	arm	68	func_02040c04	main_02040c04_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01840_arm.c#L28
 usa	main	0x20411f4	arm	68	func_020411f4	main_020411f4_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_01840_arm.c#L36
+usa	main	0x2049104	arm	68	func_02049104	main_02049104_usa_SetScriptFlag	src/guided_codegen/usa/mw_calls_typed_size_main_02049104_usa_SetScriptFlag_arm.cpp#L6
 usa	main	0x20498c0	arm	68	func_020498c0	main_020498c0_usa_callback	src/guided_codegen/usa/mw_calls_typed_size_main_020498c0_usa_callback_arm.cpp#L4
 usa	main	0x204995c	arm	68	func_0204995c	main_0204995c_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_02000_arm.c#L26
 usa	main	0x204ec60	arm	68	func_0204ec60	main_0204ec60_usa_call	src/mw_calls_extended_arm.c#L1948
