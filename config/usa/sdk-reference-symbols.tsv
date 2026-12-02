@@ -54,7 +54,6 @@ main	0x2000954	28	OSi_CpuClear32	os_reset.o	NitroSDK-4_2-patch-plus9-20090511.zi
 main	0x20503d0	140	getlocalhost	nonport.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgscommon.a
 main	0x2051628	280	gsCoreInitialize	gscore.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgscommon.a
 main	0x2051770	292	gsCoreTaskThink	gscore.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgscommon.a
-main	0x2051894	168	gsCoreThink	gscore.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgscommon.a
 main	0x205afa8	332	ghiPostXmlStateDoPosting	ghttppost.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgsghttp.a
 main	0x2062b8c	368	gpiDisconnectCleanupProfile	gpiconnect.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgsgp.a
 main	0x2066f30	176	gpiProfileListAdd	gpiprofile.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgsgp.a
