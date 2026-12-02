@@ -773,7 +773,6 @@ ov030	0x220ec50	136	CheckSetDNS	test.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/
 ov030	0x220f124	360	db64	shop_usb.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220f124	360	db64	shop_usb.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220f2a0	748	WDSScanCallback	wds.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcac.a
-ov030	0x220f920	824	DWC_AC_ProcessGetWDSInfo	nintendospot.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcac.a
 ov030	0x2210bc4	688	DWC_Auth_GetCalInfoFromWiFiInfo	dwc_cal.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x2211a28	192	DWCi_Http_WriteBasicHeader	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2211a28	192	DWCi_Http_WriteBasicHeader	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
@@ -807,8 +806,6 @@ ov030	0x222d038	608	disp	keyboard10.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/l
 ov030	0x222d038	608	disp	keyboard10.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2232280	372	getCharName	scenesetaplist.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2232280	372	getCharName	scenesetaplist.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x2232d1c	168	drawApInfo	scenesetaplist.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x2232d1c	168	drawApInfo	scenesetaplist.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2234b8c	340	isCorrect	sceneseteditaddr	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2234b8c	340	isCorrect	sceneseteditaddr	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2234dec	884	drawMessage	sceneseterror.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
@@ -832,8 +829,6 @@ ov030	0x2242ab8	296	taskFade	effect.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/l
 ov030	0x2243a1c	260	readKey	input.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2243a1c	260	readKey	input.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x22444e4	376	DWCi_OVRlAlloc	objvram.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcutil.a
-ov030	0x2244974	276	DWCi_TSKlInit	task.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x2244974	276	DWCi_TSKlInit	task.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x2245a7c	280	addHdrList	nhttp_control.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
 ov030	0x2245a7c	280	addHdrList	nhttp_control.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a
 ov030	0x22472b8	160	NHTTP_GetProgress	nhttp_thread.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnhttp.a

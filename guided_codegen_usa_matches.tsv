@@ -539,3 +539,6 @@ usa	ov030	func_ov030_0222fa8c	0x222fa8c	arm	412	ov030_0222fa8c_usa_InitGraphicsP
 usa	ov030	func_ov030_0224a32c	0x224a32c	arm	644	ov030_0224a32c_usa_DownloadResponseList
 usa	ov030	func_ov030_0223c9fc	0x223c9fc	arm	224	ov030_0223c9fc_usa_LoadNetworkProfile
 usa	ov030	func_ov030_0223cadc	0x223cadc	arm	220	ov030_0223cadc_usa_SaveNetworkProfile
+usa	ov030	func_ov030_02232d1c	0x2232d1c	arm	168	ov030_02232d1c_usa_DrawAccessPointInfo
+usa	ov030	func_ov030_02244974	0x2244974	arm	276	ov030_02244974_usa_InitTaskPools
+usa	ov030	func_ov030_0220f920	0x220f920	arm	824	ov030_0220f920_usa_ProcessWdsInfo
