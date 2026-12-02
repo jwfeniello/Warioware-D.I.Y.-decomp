@@ -950,3 +950,9 @@ usa	main	func_02031678	0x2031678	arm	176	main_02031678_usa_BuildGamePreviewTiles
 usa	main	func_02030de4	0x2030de4	arm	364	main_02030de4_usa_HasExtendedRuleTime
 usa	main	func_02030b3c	0x2030b3c	arm	464	main_02030b3c_usa_ObjectRulesReferenceValue
 usa	main	func_02030520	0x2030520	arm	300	main_02030520_usa_ClearObjectRule
+usa	main	func_02032e90	0x2032e90	arm	264	main_02032e90_usa_IsSpritePixelOpaque
+usa	main	func_02032c98	0x2032c98	arm	248	main_02032c98_usa_SetSpriteAttributes
+usa	main	func_020322c4	0x20322c4	arm	184	main_020322c4_usa_InitSceneSprite
+usa	main	func_0203392c	0x203392c	arm	372	main_0203392c_usa_UpdateSceneFlashAndShake
+usa	main	func_02033aa0	0x2033aa0	arm	104	main_02033aa0_usa_SetSceneObjectOrder
+usa	main	func_02033068	0x2033068	arm	216	main_02033068_usa_PositionObjectSpriteOverlays
