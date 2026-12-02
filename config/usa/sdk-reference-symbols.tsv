@@ -52,7 +52,6 @@ main	0x2000954	28	OSi_CpuClear32	os_reset.o	NitroSDK-4_2-patch-plus9-20090511.zi
 main	0x2000954	28	OSi_CpuClear32	os_reset.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libos_TS200.a
 main	0x2000954	28	OSi_CpuClear32	os_reset.o	NitroSDK-4_2-patch-plus9-20090511.zip	NitroSDK-4_2-patch-plus9-090511/NitroSDK/lib/ARM9-TS/Release/libos_TS200.thumb.a
 main	0x20503d0	140	getlocalhost	nonport.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgscommon.a
-main	0x2051628	280	gsCoreInitialize	gscore.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgscommon.a
 main	0x2051770	292	gsCoreTaskThink	gscore.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgscommon.a
 main	0x205afa8	332	ghiPostXmlStateDoPosting	ghttppost.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgsghttp.a
 main	0x2062b8c	368	gpiDisconnectCleanupProfile	gpiconnect.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/gamespy/ARM9-TS/Release/libdwcgsgp.a
@@ -684,7 +683,6 @@ ov030	0x220f124	360	db64	shop_usb.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib
 ov030	0x2211a28	192	DWCi_Http_WriteBasicHeader	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2211bc4	268	DWC_Http_Add_PostBase64Item	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2211d64	88	DWCi_Http_AllocBuffer	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
-ov030	0x2211dfc	168	DWCi_Http_ReallocBuffer	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x221214c	672	DWC_Http_ParseResult	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2212444	84	DWC_Http_GetBase64DecodedResult	dwc_http.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2212560	224	DWC_Netcheck_Create	dwc_netcheck.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a

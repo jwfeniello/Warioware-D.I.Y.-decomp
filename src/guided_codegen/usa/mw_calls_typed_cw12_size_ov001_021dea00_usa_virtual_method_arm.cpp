@@ -1,0 +1,15 @@
+typedef unsigned char u8;
+struct Component {
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void slot3(int);
+};
+extern "C" u8 target_020c94f4[];
+extern "C" void ov001_021dea00_usa_virtual_method(Component *obj) {
+  u8 *self = (u8 *)obj;
+  ((Component *)(self + 56))
+      ->slot3(*(int *)((self + (*(int **)self)[-3]) + 28));
+  int value = (short)(*(short *)(self + 0x3f40) + *(short *)(self + 0x3f64));
+  *(int *)(target_020c94f4 + 0x1dc) = -(value - 48);
+}
