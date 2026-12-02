@@ -1,10 +1,5 @@
-#include "src/guided_codegen/usa/text_direction.h"
-struct TagCallbackInfo {
-  TextCanvas canvas;
-  const char *next;
-  int x, y, color;
-  void *context;
-};
+#include "src/guided_codegen/usa/message_command.h"
+
 extern "C" {
 void target_0208b098(CharCanvas *, u8 *, int, int, int),
     target_01ff87cc(u8 *, int, int);

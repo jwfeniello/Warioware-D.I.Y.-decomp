@@ -880,3 +880,6 @@ usa	ov004	func_ov004_021dea48	0x21dea48	arm	244	ov004_021dea48_usa_DrawCenteredL
 usa	ov004	func_ov004_021deb3c	0x21deb3c	arm	328	ov004_021deb3c_usa_DrawCachedSpriteLabel
 usa	ov009	func_ov009_021e0dcc	0x21e0dcc	arm	292	ov009_021e0dcc_usa_DrawTaggedEntryLabel
 usa	main	func_0200b788	0x200b788	arm	76	main_0200b788_usa_CountTextLines
+usa	main	func_02042fa0	0x2042fa0	arm	332	main_02042fa0_usa_MeasureMessageWidth
+usa	main	func_020430ec	0x20430ec	arm	244	main_020430ec_usa_CountMessageLines
+usa	main	func_02042ebc	0x2042ebc	arm	228	main_02042ebc_usa_ReadMessageGlyph

@@ -8729,7 +8729,7 @@ usa	main	0x2052538	arm	512	func_02052538	main_02052538_usa_sdk	tools/pokebw2/lib
 usa	main	0x2076954	arm	512	func_02076954	main_02076954_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_02920_arm.c#L88
 usa	ov000	0x21e1b7c	arm	512	func_ov000_021e1b7c	ov000_021e1b7c_usa_shared	src/object_expressions/eur/mw_calls_typed_size_ov000_021e287c_eur_layout_arm.c#L70
 usa	ov002	0x21e812c	arm	512	func_ov002_021e812c	ov002_021e812c_usa_cache_types	src/cache_types/usa/mw_calls_typed_sp1p5_o2p_ov002_021e812c_usa_cache_types_arm.c#L134
-usa	ov016	0x21e3bec	arm	512	func_ov016_021e3bec	ov016_021e3bec_usa_DrawWrappedMessage	src/guided_codegen/usa/mw_calls_typed_size_ov016_021e3bec_usa_DrawWrappedMessage_arm.cpp#L19
+usa	ov016	0x21e3bec	arm	512	func_ov016_021e3bec	ov016_021e3bec_usa_DrawWrappedMessage	src/guided_codegen/usa/mw_calls_typed_size_ov016_021e3bec_usa_DrawWrappedMessage_arm.cpp#L14
 usa	ov030	0x22206bc	arm	512	func_ov030_022206bc	ov030_022206bc_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_ProcessCancelMatchSynTimeout
 usa	main	0x2061bc8	arm	508	func_02061bc8	main_02061bc8_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiConnect.c#gpiConnect
 usa	main	0x2099f84	arm	508	func_02099f84	main_02099f84_usa_sdk	tools/khdays/libs/nitro/dgt/calls/DGT_Hash2GetDigest.c#DGT_Hash2GetDigest
@@ -9080,6 +9080,7 @@ usa	main	0x209021c	arm	336	func_0209021c	main_0209021c_usa_sdk	tools/NitroSDK/li
 usa	main	0x209f354	arm	336	func_0209f354	main_0209f354_usa_sdk	tools/NitroSDK/libraries/wm/src/wm_standard.c#WM_StartScanEx
 usa	ov005	0x21f9440	arm	336	func_ov005_021f9440	ov005_021f9440_usa_m2c_stackargs_objects_sweep_sp2p4_both_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_stackargs_objects_ov005_00560_arm.c#L48
 usa	ov017	0x21fd548	arm	336	func_ov017_021fd548	ov017_021fd548_usa_typed	src/typed/usa/mw_calls_typed_ov017_usa_240_1_arm.c#L45
+usa	main	0x2042fa0	arm	332	func_02042fa0	main_02042fa0_usa_MeasureMessageWidth	src/guided_codegen/usa/mw_calls_typed_size_main_02042fa0_usa_MeasureMessageWidth_arm.cpp#L10
 usa	main	0x2056494	arm	332	func_02056494	main_02056494_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsXML.c#gsiXmlUtilWriteXmlSafeString
 usa	main	0x20845d0	arm	332	func_020845d0	main_020845d0_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/biginteger.c#CPSi_big_modinv
 usa	main	0x208fbc4	arm	332	func_0208fbc4	main_0208fbc4_usa_sdk	tools/NitroSDK/libraries/gx/src/gx.c#GX_Init
@@ -9498,6 +9499,7 @@ usa	ov030	0x222966c	arm	248	func_ov030_0222966c	ov030_0222966c_usa_sdk	tools/pok
 usa	ov030	0x22316a8	arm	248	func_ov030_022316a8	ov030_022316a8_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_ov030_00920_arm.c#L35
 usa	ov030	0x223f610	arm	248	func_ov030_0223f610	ov030_0223f610_usa_sdk	tools/pokebw2/lib/dwcutil/src/dwc_mov_mbp.c#DWCi_MOV_MBP_StartRebootAll
 usa	ov030	0x2248fcc	arm	248	func_ov030_02248fcc	ov030_02248fcc_usa_sdk	tools/aletheia/src/matched/ov_sdk/ov114_func_021C60C8.c#DWCi_Ndi_encodeBASE64
+usa	main	0x20430ec	arm	244	func_020430ec	main_020430ec_usa_CountMessageLines	src/guided_codegen/usa/mw_calls_typed_size_main_020430ec_usa_CountMessageLines_arm.cpp#L10
 usa	main	0x2057324	arm	244	func_02057324	main_02057324_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_02320_arm.c#L56
 usa	main	0x20580f4	arm	244	func_020580f4	main_020580f4_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_02360_arm.c#L58
 usa	main	0x206b168	arm	244	func_0206b168	main_0206b168_usa_sdk	tools/pokebw2/lib/dwc/src/gstats/gstats.c#ClosePendingCallbacks
@@ -9617,6 +9619,7 @@ usa	ov030	0x2240848	arm	232	func_ov030_02240848	ov030_02240848_usa_SelectChannel
 usa	main	0x200f190	arm	228	func_0200f190	main_0200f190_usa_parameter_types	src/parameter_types/usa/mw_calls_typed_o2p_main_0200f190_usa_parameter_types_arm.c#L95
 usa	main	0x201bfc8	arm	228	func_0201bfc8	main_0201bfc8_usa_lines	src/line_matches/usa/mw_calls_typed_size_main_0201bfc8_usa_lines_arm.c#L66
 usa	main	0x202878c	arm	228	func_0202878c	main_0202878c_usa_ast	src/ast_permuter/usa/mw_calls_typed_size_main_0202878c_usa_ast_arm.c#L1322
+usa	main	0x2042ebc	arm	228	func_02042ebc	main_02042ebc_usa_ReadMessageGlyph	src/guided_codegen/usa/mw_calls_typed_size_main_02042ebc_usa_ReadMessageGlyph_arm.cpp#L5
 usa	main	0x2043fe8	arm	228	func_02043fe8	main_02043fe8_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_main_01920_arm.c#L54
 usa	main	0x204d598	arm	228	func_0204d598	main_0204d598_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_main_02080_arm.c#L46
 usa	main	0x206ad78	arm	228	func_0206ad78	main_0206ad78_usa_sdk	tools/NitroDWC/libraries/gs/gstats/gstats.c#ProcessGetData
