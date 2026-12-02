@@ -1,0 +1,8 @@
+typedef unsigned char u8;struct Receiver {};typedef void (Receiver::*Callback)(void *); extern "C" u8 target_021a5d24[],target_021a2d24[],target_020c1bf4[]; extern "C" Callback target_020bfc00; extern "C" int target_0202c054(void*,void*),target_0202bef8(void*,void*,int,int,int,int);
+extern "C" void main_0203efcc_usa_callback_request(u8 *self){
+ u8 *context=target_021a5d24;if(!target_0202c054(target_021a2d24,context))return;
+ *(Callback *)(self+0x8938)=target_020bfc00;
+ if(!target_0202bef8(target_021a2d24,context,*(int *)(self+0x9984),*(int *)(self+0x9988),*(int *)(self+0x9990),*(int *)(self+0x99e0)))return;
+ *(Callback *)(self+0x8938)=*(Callback *)(target_020c1bf4+0x78);
+ if((*(Callback *)(self+0x99c0)) && *(Receiver **)(self+0x58)) ((*(Receiver **)(self+0x58))->*(*(Callback *)(self+0x99c0)))(self);
+}
