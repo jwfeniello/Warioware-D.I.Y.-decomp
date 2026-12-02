@@ -998,3 +998,7 @@ usa	main	func_0200b4f0	0x200b4f0	arm	84	main_0200b4f0_usa_CountTextCharacters
 usa	main	func_0200b618	0x200b618	arm	96	main_0200b618_usa_HasTextMarker
 usa	main	func_0200b574	0x200b574	arm	164	main_0200b574_usa_CopyTextUntilMarker
 usa	main	func_0200b678	0x200b678	arm	192	main_0200b678_usa_MeasureTextLine
+usa	main	func_0200b0d8	0x200b0d8	arm	196	main_0200b0d8_usa_LoadSceneResourceFile
+usa	main	func_0200b1c0	0x200b1c0	arm	200	main_0200b1c0_usa_LoadSceneResourceMemory
+usa	main	func_0200c2e0	0x200c2e0	arm	176	main_0200c2e0_usa_LoadMessageBank
+usa	main	func_0200c184	0x200c184	arm	204	main_0200c184_usa_BuildTextPrefix
