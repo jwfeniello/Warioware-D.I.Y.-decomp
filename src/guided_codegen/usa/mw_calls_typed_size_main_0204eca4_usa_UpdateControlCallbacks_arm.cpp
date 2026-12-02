@@ -1,0 +1,15 @@
+#include "src/guided_codegen/usa/prompt_positions.h"
+extern "C" {
+extern u8 target_020c28d0[];
+}
+extern "C" void main_0204eca4_usa_UpdateControlCallbacks(u8 *editor,
+                                                         u8 *control) {
+  *(MemberCallbackRecord *)(control + 0xb4) = target_020bfc00;
+  {
+    MemberCallbackRecord callback =
+        *(MemberCallbackRecord *)(target_020c28d0 + 0x30);
+    callback.encodedThisAdjustment -= 112;
+    *(MemberCallbackRecord *)(editor + 0x94) = callback;
+  }
+  *(int *)(editor + 0xc05c) = -1;
+}
