@@ -818,10 +818,6 @@ ov030	0x2238fe0	264	initObj	scenesetselectap	NitroDWC-2_2-plus8-20080630.zip	Nit
 ov030	0x2238fe0	264	initObj	scenesetselectap	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x223c3ac	468	renewInfo	search.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x223c3ac	468	renewInfo	search.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x223c9fc	224	DWCi_SETTINGlSetSetting	setting.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x223c9fc	224	DWCi_SETTINGlSetSetting	setting.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x223cadc	220	DWCi_SETTINGlSet	setting.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
-ov030	0x223cadc	220	DWCi_SETTINGlSet	setting.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x223e24c	268	scanWait	usbap.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x223e24c	268	scanWait	usbap.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
 ov030	0x223e494	812	DWCi_WINlInitEx	window.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcutil.a
@@ -853,8 +849,6 @@ ov030	0x2249638	816	req_callback	dwci_nd_fileapi.	NitroDWC-2_2-plus8-20080630.zi
 ov030	0x2249638	816	req_callback	dwci_nd_fileapi.	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
 ov030	0x2249994	936	setupHttp	dwci_nd_fileapi.	NitroDWC-3_1-plus-20080708.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
 ov030	0x2249994	936	setupHttp	dwci_nd_fileapi.	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
-ov030	0x224a32c	644	DWCi_Ndi_response_list	dwci_nd_filelist	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
-ov030	0x224a32c	644	DWCi_Ndi_response_list	dwci_nd_filelist	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
 ov030	0x224a764	216	DWCi_Ndi_intToStrFigure	dwci_nd_string.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
 ov030	0x224a764	216	DWCi_Ndi_intToStrFigure	dwci_nd_string.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcnd.a
 ov030	0x224aa44	172	DWC_GdbCreateRecordAsync	dwc_gdb.o	NitroDWC-3_1-plus-20080708.zip	NitroDWC/lib/ARM9-TS/Release/libdwcgdb.a

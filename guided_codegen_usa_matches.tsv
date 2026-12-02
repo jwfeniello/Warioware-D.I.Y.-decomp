@@ -536,3 +536,6 @@ usa	ov030	func_ov030_022464ec	0x22464ec	arm	1380	ov030_022464ec_usa_HttpCreateRe
 usa	ov030	func_ov030_022490c4	0x22490c4	arm	296	ov030_022490c4_usa_DownloadDecodeBase64
 usa	ov030	func_ov030_0220d398	0x220d398	arm	316	ov030_0220d398_usa_ConnectAP
 usa	ov030	func_ov030_0222fa8c	0x222fa8c	arm	412	ov030_0222fa8c_usa_InitGraphicsPalette
+usa	ov030	func_ov030_0224a32c	0x224a32c	arm	644	ov030_0224a32c_usa_DownloadResponseList
+usa	ov030	func_ov030_0223c9fc	0x223c9fc	arm	224	ov030_0223c9fc_usa_LoadNetworkProfile
+usa	ov030	func_ov030_0223cadc	0x223cadc	arm	220	ov030_0223cadc_usa_SaveNetworkProfile
