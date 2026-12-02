@@ -1,6 +1,6 @@
 typedef unsigned char u8;
 extern "C" {
-int target_02030a34(u8 *, int), target_020313b4(u8 *);
+int target_02030a34(u8 *, int, int), target_020313b4(u8 *);
 void target_0202d610(u8 *, int, int, int);
 }
 struct OrderTable {
@@ -14,7 +14,7 @@ struct OrderData {
 extern "C" void main_02030520_usa_ClearObjectRule(u8 *game, int obj, int rule) {
   if (obj < 0 || obj >= 15 || rule < 0 || rule >= 6)
     return;
-  if (!target_02030a34(game, obj))
+  if (!target_02030a34(game, obj, rule))
     return;
   if (rule == 0) {
     int i;

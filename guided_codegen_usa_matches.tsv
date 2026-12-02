@@ -956,3 +956,10 @@ usa	main	func_020322c4	0x20322c4	arm	184	main_020322c4_usa_InitSceneSprite
 usa	main	func_0203392c	0x203392c	arm	372	main_0203392c_usa_UpdateSceneFlashAndShake
 usa	main	func_02033aa0	0x2033aa0	arm	104	main_02033aa0_usa_SetSceneObjectOrder
 usa	main	func_02033068	0x2033068	arm	216	main_02033068_usa_PositionObjectSpriteOverlays
+usa	main	func_02033c84	0x2033c84	arm	592	main_02033c84_usa_PlayMicrogameMusicStep
+usa	main	func_0202d690	0x202d690	arm	104	main_0202d690_usa_ReadRuleBits
+usa	main	func_0202d6f8	0x202d6f8	arm	104	main_0202d6f8_usa_ReadSignedRuleBits
+usa	main	func_0202de9c	0x202de9c	arm	68	main_0202de9c_usa_CountPackedEntries
+usa	main	func_0202dc20	0x202dc20	arm	204	main_0202dc20_usa_RemoveRuleTrigger
+usa	main	func_0202dd00	0x202dd00	arm	232	main_0202dd00_usa_RemoveRuleAction
+usa	main	func_0203013c	0x203013c	arm	292	main_0203013c_usa_CopyObjectRuleAction
