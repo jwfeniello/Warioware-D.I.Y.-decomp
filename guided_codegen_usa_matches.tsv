@@ -972,3 +972,6 @@ usa	main	func_0202e96c	0x202e96c	arm	236	main_0202e96c_usa_InitMicrogameArchive
 usa	main	func_0202ce24	0x202ce24	arm	276	main_0202ce24_usa_DrawScaledObjectFrame
 usa	main	func_0202d44c	0x202d44c	arm	452	main_0202d44c_usa_FormatTwoLineText
 usa	main	func_0202d610	0x202d610	arm	116	main_0202d610_usa_WriteRuleBits
+usa	main	func_0202c054	0x202c054	arm	336	main_0202c054_usa_UpdatePreviewWorker
+usa	main	func_02033f84	0x2033f84	arm	408	main_02033f84_usa_StartMicrogameSceneEffect
+usa	main	func_020338b8	0x20338b8	arm	116	main_020338b8_usa_SetSceneChildUpdateRate

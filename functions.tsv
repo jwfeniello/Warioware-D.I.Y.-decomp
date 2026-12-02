@@ -8900,6 +8900,7 @@ usa	ov030	0x222ce9c	arm	412	func_ov030_0222ce9c	ov030_0222ce9c_usa_sdk	tools/pok
 usa	ov030	0x222fa8c	arm	412	func_ov030_0222fa8c	ov030_0222fa8c_usa_InitGraphicsPalette	src/guided_codegen/usa/mw_calls_typed_ov030_0222fa8c_usa_InitGraphicsPalette_arm.cpp#L36
 usa	ov030	0x2236414	arm	412	func_ov030_02236414	ov030_02236414_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetlist.c#DWCUtilAddressSettings_DrawRowText
 usa	ov030	0x2243b20	arm	412	func_ov030_02243b20	ov030_02243b20_usa_sdk	tools/pokebw2/lib/dwcutilui/src/input.c#readTouch
+usa	main	0x2033f84	arm	408	func_02033f84	main_02033f84_usa_StartMicrogameSceneEffect	src/guided_codegen/usa/mw_calls_typed_size_main_02033f84_usa_StartMicrogameSceneEffect_arm.cpp#L22
 usa	main	0x20858bc	arm	408	func_020858bc	main_020858bc_usa_sdk	tools/NitroWiFi/libraries/wcm/src/system.c#WcmEditScanExParam
 usa	main	0x208a744	arm	408	func_0208a744	main_0208a744_usa_sdk	tools/NitroSystem/libraries/g2d/src/g2d_CharCanvas.c#DrawGlyphLine
 usa	main	0x20a17c8	arm	408	func_020a17c8	main_020a17c8_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_parent.c#MBi_CommParentSendDLFileInfo
@@ -9095,6 +9096,7 @@ usa	ov030	0x2232084	arm	340	func_ov030_02232084	ov030_02232084_usa_sdk	tools/pok
 usa	ov030	0x22365b0	arm	340	func_ov030_022365b0	ov030_022365b0_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetlist.c#DWCUtilAddressSettings_DrawRowMarks
 usa	ov030	0x223689c	arm	340	func_ov030_0223689c	ov030_0223689c_usa_sdk	sdk_layouts/ds-source/pokebw2/lib/dwcutilui/src/scenesetlist.c#DWCUtilAddressSettings_DrawString
 usa	ov030	0x2224294	thumb	338	func_ov030_02224294	ov030_02224294_usa_sdk	tools/pokebw2/lib/dwcutil/src/aoss.c#GetWEPData
+usa	main	0x202c054	arm	336	func_0202c054	main_0202c054_usa_UpdatePreviewWorker	src/guided_codegen/usa/mw_calls_typed_size_main_0202c054_usa_UpdatePreviewWorker_arm.cpp#L10
 usa	main	0x203e504	arm	336	func_0203e504	main_0203e504_usa_state_callback	src/guided_codegen/usa/mw_calls_typed_size_main_0203e504_usa_state_callback_arm.cpp#L3
 usa	main	0x2057bc0	arm	336	func_02057bc0	main_02057bc0_usa_m2c_abi_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_02360_arm.c#L48
 usa	main	0x205a278	arm	336	func_0205a278	main_0205a278_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpMain.c#ghttpPostExA
@@ -11398,6 +11400,7 @@ usa	main	0x20259e0	arm	116	func_020259e0	main_020259e0_usa_m2c_consensus_sweep_s
 usa	main	0x202d610	arm	116	func_0202d610	main_0202d610_usa_WriteRuleBits	src/guided_codegen/usa/mw_calls_typed_size_main_0202d610_usa_WriteRuleBits_arm.cpp#L3
 usa	main	0x2030328	arm	116	func_02030328	main_02030328_usa_ClearGameObject	src/guided_codegen/usa/mw_calls_typed_size_main_02030328_usa_ClearGameObject_arm.cpp#L7
 usa	main	0x2031f18	arm	116	func_02031f18	main_02031f18_usa_call	src/mw_calls_extended_arm.c#L1586
+usa	main	0x20338b8	arm	116	func_020338b8	main_020338b8_usa_SetSceneChildUpdateRate	src/guided_codegen/usa/mw_calls_typed_size_main_020338b8_usa_SetSceneChildUpdateRate_arm.cpp#L8
 usa	main	0x2033bd8	arm	116	func_02033bd8	main_02033bd8_usa_call	src/mw_calls_extended_arm.c#L1601
 usa	main	0x2038b48	arm	116	func_02038b48	main_02038b48_usa_call	src/mw_calls_arm.c#L3080
 usa	main	0x2038de4	arm	116	func_02038de4	main_02038de4_usa_call	src/mw_calls_extended_arm.c#L1832
