@@ -1,0 +1,20 @@
+typedef unsigned char u8;
+extern "C" {
+extern u8 target_021a2760[];
+u8 *target_0200c3cc(u8 *, int);
+}
+
+extern "C" int main_0203cba8_usa_ConvertMessageCharacter(u8 *, u8 *ch) {
+  u8 *from = target_0200c3cc(target_021a2760, 35);
+  u8 *to = target_0200c3cc(target_021a2760, 34);
+  for (int i = 0; from[i]; i += 3) {
+    u8 *entry = from + i;
+    if (ch[0] == entry[0] && ch[1] == entry[1] && ch[2] == entry[2]) {
+      ch[0] = to[i + 0];
+      ch[1] = to[i + 1];
+      ch[2] = to[i + 2];
+      return 1;
+    }
+  }
+  return 0;
+}
