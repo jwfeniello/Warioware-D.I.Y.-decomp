@@ -8638,6 +8638,7 @@ usa	ov008	0x21de7b8	arm	588	func_ov008_021de7b8	ov008_021de7b8_usa_m2c_consensus
 usa	ov026	0x21e8080	arm	588	func_ov026_021e8080	ov026_021e8080_usa_m2c_records_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_records_ov026_00000_arm.c#L104
 usa	main	0x20621fc	arm	584	func_020621fc	main_020621fc_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiConnect.c#gpiSendNewuser
 usa	main	0x206f7cc	arm	584	func_0206f7cc	main_0206f7cc_usa_sdk	tools/pokebw2/lib/dwc/src/natneg/NATify.c#DetermineNatType
+usa	ov030	0x2213e14	arm	584	func_ov030_02213e14	ov030_02213e14_usa_SvlParseHttp	src/guided_codegen/usa/mw_calls_typed_ov030_02213e14_usa_SvlParseHttp_arm.cpp#L14
 usa	ov030	0x221b94c	arm	584	func_ov030_0221b94c	ov030_0221b94c_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_GT2ConnectAttemptCallback
 usa	main	0x2065b74	arm	580	func_02065b74	main_02065b74_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiPeer.c#gpiProcessPeerAcceptingConnection
 usa	main	0x206e8f8	arm	580	func_0206e8f8	main_0206e8f8_usa_sdk	tools/pokebw2/lib/dwc/src/gt2/gt2Socket.c#gti2CreateSocket
@@ -8750,6 +8751,7 @@ usa	main	0x2090518	arm	472	func_02090518	main_02090518_usa_sdk	tools/NitroSDK/li
 usa	ov018	0x21f92bc	arm	472	func_ov018_021f92bc	ov018_021f92bc_usa_m2c_stackargs_objects_sweep_sp2p4_both_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_stackargs_objects_ov018_00320_arm.c#L182
 usa	ov019	0x21fe924	arm	472	func_ov019_021fe924	ov019_021fe924_usa_m2c_stackargs_integers_sweep_sp2p4_boolean	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_stackargs_integers_ov019_00240_arm.c#L39
 usa	ov022	0x21e8250	arm	472	func_ov022_021e8250	ov022_021e8250_usa_ghidra	src/ghidra/usa/mw_calls_typed_ghidra_ov022_021e8250_usa_ghidra_arm.c#L71
+usa	ov030	0x2210514	arm	472	func_ov030_02210514	ov030_02210514_usa_AuthParseHttp	src/guided_codegen/usa/mw_calls_typed_ov030_02210514_usa_AuthParseHttp_arm.cpp#L13
 usa	ov030	0x2227068	thumb	468	func_ov030_02227068	ov030_02227068_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#GetWLanSetElement
 usa	main	0x2062cfc	arm	464	func_02062cfc	main_02062cfc_usa_m2c_repaired_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_repaired_main_02480_arm.c#L52
 usa	ov022	0x21e8080	arm	464	func_ov022_021e8080	ov022_021e8080_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov022_00000_arm.c#L36
@@ -9604,6 +9606,7 @@ usa	ov019	0x21f0770	arm	212	func_ov019_021f0770	ov019_021f0770_usa_ast	src/ast_p
 usa	ov019	0x21fd270	arm	212	func_ov019_021fd270	ov019_021fd270_usa_layout_values	src/guided_codegen/usa/mw_calls_typed_o2p_ov019_021fd270_usa_layout_values_arm.c#L78
 usa	ov019	0x2204f40	arm	212	func_ov019_02204f40	ov019_02204f40_usa_point_update	src/guided_codegen/usa/mw_calls_typed_size_ov019_02204f40_usa_point_update_arm.c#L1338
 usa	ov023	0x21ecafc	arm	212	func_ov023_021ecafc	ov023_021ecafc_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov023_00000_arm.c#L29
+usa	ov030	0x2213d40	arm	212	func_ov030_02213d40	ov030_02213d40_usa_SvlProcess	src/guided_codegen/usa/mw_calls_typed_ov030_02213d40_usa_SvlProcess_arm.cpp#L9
 usa	ov030	0x221fc14	arm	212	func_ov030_0221fc14	ov030_0221fc14_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_InvalidateReservation
 usa	ov030	0x2226da0	thumb	212	func_ov030_02226da0	ov030_02226da0_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#IsSearchCommand
 usa	ov030	0x2229cf4	arm	212	func_ov030_02229cf4	ov030_02229cf4_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov030_00640_arm.c#L70

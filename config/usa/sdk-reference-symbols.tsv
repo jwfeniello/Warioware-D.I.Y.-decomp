@@ -775,7 +775,6 @@ ov030	0x220f124	360	db64	shop_usb.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib
 ov030	0x220f124	360	db64	shop_usb.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcac.a
 ov030	0x220f2a0	748	WDSScanCallback	wds.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcac.a
 ov030	0x220f920	824	DWC_AC_ProcessGetWDSInfo	nintendospot.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcac.a
-ov030	0x2210514	472	DWCi_Auth_ParseHttp	dwc_auth.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x2210bc4	688	DWC_Auth_GetCalInfoFromWiFiInfo	dwc_cal.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x2211658	796	DWCi_Http_Thread	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x2211a28	192	DWCi_Http_WriteBasicHeader	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
@@ -791,9 +790,6 @@ ov030	0x2212444	84	DWC_Http_GetBase64DecodedResult	dwc_http.o	NitroDWC-3_1-plus6
 ov030	0x22124d8	136	DWCi_Http_DestroyResult	dwc_http.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Rom/libdwcauth.a
 ov030	0x2212560	224	DWC_Netcheck_Create	dwc_netcheck.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x2212560	224	DWC_Netcheck_Create	dwc_netcheck.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
-ov030	0x2213d40	212	DWC_Svl_Process	dwc_svl.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
-ov030	0x2213d40	212	DWC_Svl_Process	dwc_svl.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
-ov030	0x2213e14	584	DWCi_Svl_ParseHttp	dwc_svl.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x221405c	392	DWC_Auth_Base64Encode	util_base64.o	NitroDWC-2_2-plus8-20080630.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x221405c	392	DWC_Auth_Base64Encode	util_base64.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
 ov030	0x22141e4	360	DWC_Auth_Base64Decode	util_base64.o	NitroDWC-3_1-plus6-20090131.zip	NitroDWC/lib/ARM9-TS/Release/libdwcauth.a
