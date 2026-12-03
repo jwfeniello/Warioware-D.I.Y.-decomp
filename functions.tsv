@@ -9480,6 +9480,7 @@ usa	main	0x209725c	arm	280	func_0209725c	main_0209725c_usa_sdk	tools/NitroSDK/li
 usa	main	0x20a52dc	arm	280	func_020a52dc	main_020a52dc_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_task.c#MBi_TaskThread
 usa	ov005	0x21f8b58	arm	280	func_ov005_021f8b58	ov005_021f8b58_usa_CommitSavedEntryText	src/guided_codegen/usa/mw_calls_typed_size_ov005_021f8b58_usa_CommitSavedEntryText_arm.cpp#L14
 usa	ov007	0x21e0d60	arm	280	func_ov007_021e0d60	ov007_021e0d60_usa_relations	src/object_expressions/usa/mw_calls_typed_size_ov007_021e0d60_usa_relations_arm.c#L67
+usa	ov013	0x21e0430	arm	280	func_ov013_021e0430	ov013_021e0430_usa_ShowSceneConfirmation	src/guided_codegen/usa/mw_calls_typed_size_ov013_021e0430_usa_ShowSceneConfirmation_arm.cpp#L15
 usa	ov030	0x2216a24	arm	280	func_ov030_02216a24	ov030_02216a24_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_nd.c#DWC_NdInitAsync
 usa	ov030	0x221d3bc	arm	280	func_ov030_0221d3bc	ov030_0221d3bc_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_SendSBMsgCommand
 usa	ov030	0x2243580	arm	280	func_ov030_02243580	ov030_02243580_usa_sdk	tools/pokebw2/lib/dwcutilui/src/graphics.c#DWCi_GXlSetWndPosition
