@@ -8637,6 +8637,7 @@ usa	ov030	0x2249e18	arm	708	func_ov030_02249e18	ov030_02249e18_usa_DWCi_NdGetFil
 usa	ov018	0x21e81d0	arm	704	func_ov018_021e81d0	ov018_021e81d0_usa_menu_arguments	src/guided_codegen/usa/mw_calls_typed_o2p_ov018_021e81d0_usa_menu_arguments_arm.c#L490
 usa	ov019	0x21fde10	arm	704	func_ov019_021fde10	ov019_021fde10_usa_menu_arguments	src/guided_codegen/usa/mw_calls_typed_size_ov019_021fde10_usa_menu_arguments_arm.c#L363
 usa	main	0x2085dc0	arm	700	func_02085dc0	main_02085dc0_usa_sdk	tools/NitroWiFi/libraries/wcm/src/system.c#WcmWmcbCommon
+usa	ov016	0x21e0c18	arm	696	func_ov016_021e0c18	ov016_021e0c18_usa_CommitSceneRecordSelections	src/guided_codegen/usa/mw_calls_typed_size_ov016_021e0c18_usa_CommitSceneRecordSelections_arm.cpp#L14
 usa	ov030	0x2225650	thumb	696	func_ov030_02225650	ov030_02225650_usa_sdk	tools/pokebw2/lib/dwcutil/src/apc.c#APCi_Notify
 usa	ov030	0x2227c4c	thumb	696	func_ov030_02227c4c	ov030_02227c4c_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#rijndaelKeySetupEnc
 usa	main	0x2071b00	arm	692	func_02071b00	main_02071b00_usa_gamespy	tools/GameSpy/src/GameSpy/qr2/qr2.c#qr_build_split_query_reply
@@ -11005,6 +11006,7 @@ usa	ov019	0x21fc764	arm	156	func_ov019_021fc764	ov019_021fc764_usa_m2c_stackargs
 usa	ov020	0x21e4870	arm	156	func_ov020_021e4870	ov020_021e4870_usa_early_reads	src/guided_codegen/usa/mw_calls_typed_o2p_ov020_021e4870_usa_early_reads_arm.c#L147
 usa	ov020	0x21e4c80	arm	156	func_ov020_021e4c80	ov020_021e4c80_usa_typed_bounded	src/typed_bounded/usa/mw_calls_typed_bounded_size_ov020_usa_0_2_arm.c#L52
 usa	ov021	0x21e966c	arm	156	func_ov021_021e966c	ov021_021e966c_usa_m2c	src/m2c/usa/mw_calls_m2c_size_usa_ov021_00000_arm.c#L24
+usa	ov027	0x21df8e0	arm	156	func_ov027_021df8e0	ov027_021df8e0_usa_SelectNextSceneItem	src/guided_codegen/usa/mw_calls_typed_size_ov027_021df8e0_usa_SelectNextSceneItem_arm.cpp#L8
 usa	ov030	0x220f770	arm	156	func_ov030_0220f770	ov030_0220f770_usa_sdk	tools/pokebw2/lib/dwc/src/wds/wds.c#WDS_GetApInfoByIndex
 usa	ov030	0x22187e4	arm	156	func_ov030_022187e4	ov030_022187e4_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_login.c#DWCi_GPConnect
 usa	ov030	0x221cb50	arm	156	func_ov030_0221cb50	ov030_0221cb50_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_CloseMatching

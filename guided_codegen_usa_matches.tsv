@@ -1518,3 +1518,5 @@ usa	ov016	func_ov016_021e0a94	0x21e0a94	arm	388	ov016_021e0a94_usa_DispatchScene
 usa	ov016	func_ov016_021e242c	0x21e242c	arm	392	ov016_021e242c_usa_ShowSceneRecordMessage
 usa	ov016	func_ov016_021e1484	0x21e1484	arm	424	ov016_021e1484_usa_InitializeScenePulseLayers
 usa	ov016	func_ov016_021e1694	0x21e1694	arm	468	ov016_021e1694_usa_RestoreSceneWidgetPriorities
+usa	ov027	func_ov027_021df8e0	0x21df8e0	arm	156	ov027_021df8e0_usa_SelectNextSceneItem
+usa	ov016	func_ov016_021e0c18	0x21e0c18	arm	696	ov016_021e0c18_usa_CommitSceneRecordSelections
