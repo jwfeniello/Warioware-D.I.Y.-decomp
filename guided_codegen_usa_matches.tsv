@@ -1871,3 +1871,4 @@ usa	ov023	func_ov023_021e9218	0x21e9218	arm	1580	ov023_021e9218_usa_AnimateStage
 usa	ov005	func_ov005_021f7ecc	0x21f7ecc	arm	132	ov005_021f7ecc_usa_SelectTransferListWidget
 usa	ov005	func_ov005_021f1684	0x21f1684	arm	148	ov005_021f1684_usa_SelectTransferModeCallback
 usa	ov005	func_ov005_021fafc0	0x21fafc0	arm	96	ov005_021fafc0_usa_IsTransferPanelTransitionComplete
+usa	ov018	func_ov018_021dfe80	0x21dfe80	arm	236	ov018_021dfe80_usa_RefreshSongEditorTileStrip
