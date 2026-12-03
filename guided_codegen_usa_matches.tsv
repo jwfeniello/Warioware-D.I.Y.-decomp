@@ -1589,3 +1589,5 @@ usa	ov002	func_ov002_021e832c	0x21e832c	arm	548	ov002_021e832c_usa_UpdateMenuEnt
 usa	ov002	func_ov002_021e9494	0x21e9494	arm	532	ov002_021e9494_usa_UpdateSelectedEntryActions
 usa	ov002	func_ov002_021ea33c	0x21ea33c	arm	484	ov002_021ea33c_usa_RefreshEntryActionVisibility
 usa	ov002	func_ov002_021e27d4	0x21e27d4	arm	468	ov002_021e27d4_usa_HighlightSelectedMenuMode
+usa	ov002	func_ov002_021ec888	0x21ec888	arm	448	ov002_021ec888_usa_AdvanceMenuMusicSequence
+usa	ov002	func_ov002_021eca48	0x21eca48	arm	272	ov002_021eca48_usa_ConfigureMenuMusicTrack
