@@ -1877,3 +1877,5 @@ usa	ov005	func_ov005_021ffc6c	0x21ffc6c	arm	368	ov005_021ffc6c_usa_UpdateTransfe
 usa	ov005	func_ov005_021fbe44	0x21fbe44	arm	448	ov005_021fbe44_usa_ChangeTransferPanel
 usa	ov026	func_ov026_021e97a4	0x21e97a4	arm	528	ov026_021e97a4_usa_UpdateStageBackgroundFrames
 usa	ov026	func_ov026_021eb854	0x21eb854	arm	368	ov026_021eb854_usa_UpdateStageScoreDigits
+usa	ov026	func_ov026_021ea388	0x21ea388	arm	540	ov026_021ea388_usa_InitializeStagePlayerMarkers
+usa	ov026	func_ov026_021eb9d0	0x21eb9d0	arm	676	ov026_021eb9d0_usa_AlignStageScoreDigits
