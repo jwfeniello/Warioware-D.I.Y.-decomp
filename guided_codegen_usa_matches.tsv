@@ -1381,3 +1381,5 @@ usa	ov019	func_ov019_021e608c	0x21e608c	arm	544	ov019_021e608c_usa_CopyEditorRec
 usa	ov019	func_ov019_021fb778	0x21fb778	arm	596	ov019_021fb778_usa_UpdateEditorTimelineCounter
 usa	ov019	func_ov019_021e9d6c	0x21e9d6c	arm	460	ov019_021e9d6c_usa_ScrollEditorObjectPreview
 usa	ov019	func_ov019_021f1108	0x21f1108	arm	340	ov019_021f1108_usa_RefreshEditorObjectOrder
+usa	ov019	func_ov019_021e922c	0x21e922c	arm	396	ov019_021e922c_usa_SetEditorPlaybackSpeed
+usa	ov019	func_ov019_021e88ec	0x21e88ec	arm	516	ov019_021e88ec_usa_SelectEditorRecordSlot

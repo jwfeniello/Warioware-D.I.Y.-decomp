@@ -8796,6 +8796,7 @@ usa	main	0x20817bc	arm	516	func_020817bc	main_020817bc_usa_sdk	tools/pokebw2/lib
 usa	main	0x2084c60	arm	516	func_02084c60	main_02084c60_usa_sdk	tools/NitroWiFi/libraries/wcm/src/system.c#WCM_StartupAsync
 usa	main	0x2085190	arm	516	func_02085190	main_02085190_usa_sdk	tools/NitroWiFi/libraries/wcm/src/system.c#WCM_ConnectAsync
 usa	main	0x2088df0	arm	516	func_02088df0	main_02088df0_usa_sdk	tools/NitroSystem/libraries/g2d/src/g2d_OAM.c#NNS_G2dApplyOamManagerToHW
+usa	ov019	0x21e88ec	arm	516	func_ov019_021e88ec	ov019_021e88ec_usa_SelectEditorRecordSlot	src/guided_codegen/usa/mw_calls_typed_size_ov019_021e88ec_usa_SelectEditorRecordSlot_arm.cpp#L14
 usa	ov030	0x222f5c8	arm	516	func_ov030_0222f5c8	ov030_0222f5c8_usa_sdk	tools/pokebw2/lib/dwcutilui/src/sceneoptinfo.c#DWCUtilInfoMenu_DrawConsoleInfo
 usa	main	0x2052538	arm	512	func_02052538	main_02052538_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsLargeInt.c#gsiLargeIntSubDivide
 usa	main	0x2076954	arm	512	func_02076954	main_02076954_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_02920_arm.c#L88
@@ -9032,6 +9033,7 @@ usa	main	0x209d6ac	arm	396	func_0209d6ac	main_0209d6ac_usa_sdk	tools/NitroSDK/li
 usa	main	0x20a4e20	arm	396	func_020a4e20	main_020a4e20_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_wm_base.c#MB_DisconnectChild
 usa	ov017	0x21fcf48	arm	396	func_ov017_021fcf48	ov017_021fcf48_usa_UpdateObjectAnimationFrame	src/guided_codegen/usa/mw_calls_typed_size_ov017_021fcf48_usa_UpdateObjectAnimationFrame_arm.cpp#L15
 usa	ov018	0x21f3af0	arm	396	func_ov018_021f3af0	ov018_021f3af0_usa_display_update	src/guided_codegen/usa/mw_calls_typed_ov018_021f3af0_usa_display_update_arm.c#L157
+usa	ov019	0x21e922c	arm	396	func_ov019_021e922c	ov019_021e922c_usa_SetEditorPlaybackSpeed	src/guided_codegen/usa/mw_calls_typed_size_ov019_021e922c_usa_SetEditorPlaybackSpeed_arm.cpp#L26
 usa	ov019	0x21e9ab0	arm	396	func_ov019_021e9ab0	ov019_021e9ab0_usa_indexed_loops	src/guided_codegen/usa/mw_calls_typed_size_ov019_021e9ab0_usa_indexed_loops_arm.c#L37
 usa	ov021	0x21e90e4	arm	396	func_ov021_021e90e4	ov021_021e90e4_usa_ReloadSceneResources	src/guided_codegen/usa/mw_calls_typed_size_ov021_021e90e4_usa_ReloadSceneResources_arm.cpp#L34
 usa	ov030	0x2229988	arm	396	func_ov030_02229988	ov030_02229988_usa_sdk	tools/pokebw2/lib/dwcutilui/src/button.c#taskMain
