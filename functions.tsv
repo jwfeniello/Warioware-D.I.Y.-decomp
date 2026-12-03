@@ -8860,6 +8860,7 @@ usa	main	0x20978c0	arm	484	func_020978c0	main_020978c0_usa_sdk	tools/NitroSDK/li
 usa	main	0x209de0c	arm	484	func_0209de0c	main_0209de0c_usa_sdk	tools/khdays/libs/nitro/wm/calls/Ov105_WmInitCore.c#Ov105_WmInitCore
 usa	main	0x20a4744	arm	484	func_020a4744	main_020a4744_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_wm_base.c#MB_Init
 usa	main	0x20a4b04	arm	484	func_020a4b04	main_020a4b04_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_wm_base.c#MBi_StartParentCore
+usa	ov002	0x21e3584	arm	484	func_ov002_021e3584	ov002_021e3584_usa_FocusSelectedMenuSlot	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e3584_usa_FocusSelectedMenuSlot_arm.cpp#L17
 usa	ov023	0x21ed7c4	arm	484	func_ov023_021ed7c4	ov023_021ed7c4_usa_ApplySceneLayerStep	src/guided_codegen/usa/mw_calls_typed_size_ov023_021ed7c4_usa_ApplySceneLayerStep_arm.cpp#L2
 usa	ov023	0x21edde4	arm	484	func_ov023_021edde4	ov023_021edde4_usa_ApplySceneLayerStep	src/guided_codegen/usa/mw_calls_typed_size_ov023_021edde4_usa_ApplySceneLayerStep_arm.cpp#L2
 usa	main	0x208425c	arm	480	func_0208425c	main_0208425c_usa_sdk	tools/aletheia/src/matched/ov_sdk/ov009_func_021644D0.c#CPSi_big_div
@@ -9308,6 +9309,7 @@ usa	main	0x2079314	arm	324	func_02079314	main_02079314_usa_sdk	tools/NitroWiFi/l
 usa	main	0x207c640	arm	324	func_0207c640	main_0207c640_usa_sdk	tools/pokebw2/lib/nitrowifi/src/cps/cps.c#dispatch_arp
 usa	main	0x208283c	arm	324	func_0208283c	main_0208283c_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/ssl.c#try_fill_record
 usa	main	0x2098ac0	arm	324	func_02098ac0	main_02098ac0_usa_sdk	tools/NitroSDK/libraries/fs/src/fs_file.c#FSi_FindPath
+usa	ov002	0x21e59cc	arm	324	func_ov002_021e59cc	ov002_021e59cc_usa_AnimateMenuSlotTransition	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e59cc_usa_AnimateMenuSlotTransition_arm.cpp#L12
 usa	ov005	0x21ed5c0	arm	324	func_ov005_021ed5c0	ov005_021ed5c0_usa_OpenSelectedTransferEntry	src/guided_codegen/usa/mw_calls_typed_size_ov005_021ed5c0_usa_OpenSelectedTransferEntry_arm.cpp#L23
 usa	ov018	0x21de6f0	arm	324	func_ov018_021de6f0	ov018_021de6f0_usa_m2c_consensus_sweep_sp2p4_aggregate	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov018_00000_arm.c#L52
 usa	ov018	0x21f41a4	arm	324	func_ov018_021f41a4	ov018_021f41a4_usa_PlayChannelPatternPreview	src/guided_codegen/usa/mw_calls_typed_size_ov018_021f41a4_usa_PlayChannelPatternPreview_arm.cpp#L19
