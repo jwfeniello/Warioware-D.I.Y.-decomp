@@ -1563,3 +1563,5 @@ usa	ov002	func_ov002_021e1b58	0x21e1b58	arm	208	ov002_021e1b58_usa_ActivateMenuC
 usa	ov002	func_ov002_021e1c28	0x21e1c28	arm	132	ov002_021e1c28_usa_UpdateMenuCursorSelection
 usa	ov002	func_ov002_021e2d5c	0x21e2d5c	arm	208	ov002_021e2d5c_usa_RefreshAvailableMenuControls
 usa	ov002	func_ov002_021eb9d4	0x21eb9d4	arm	160	ov002_021eb9d4_usa_RefreshMenuEntryTextTables
+usa	ov002	func_ov002_021eb87c	0x21eb87c	arm	256	ov002_021eb87c_usa_RankMenuEntriesByScore
+usa	ov002	func_ov002_021eba74	0x21eba74	arm	268	ov002_021eba74_usa_BuildTopFiveMenuEntries
