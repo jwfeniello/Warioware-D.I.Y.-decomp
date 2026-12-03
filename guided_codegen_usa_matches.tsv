@@ -1786,3 +1786,4 @@ usa	ov018	func_ov018_021f3d84	0x21f3d84	arm	1056	ov018_021f3d84_usa_UpdateArrang
 usa	ov018	func_ov018_021f0c54	0x21f0c54	arm	472	ov018_021f0c54_usa_DropArrangementEndMarker
 usa	ov018	func_ov018_021f0820	0x21f0820	arm	524	ov018_021f0820_usa_GrabArrangementEndMarker
 usa	ov018	func_ov018_021f0a2c	0x21f0a2c	arm	552	ov018_021f0a2c_usa_DragArrangementEndMarker
+usa	ov018	func_ov018_021f032c	0x21f032c	arm	1268	ov018_021f032c_usa_SelectArrangementBar

@@ -8464,6 +8464,7 @@ usa	main	0x20581e8	arm	1344	func_020581e8	main_020581e8_usa_gamespy	tools/GameSp
 usa	ov024	0x21e8e14	arm	1324	func_ov024_021e8e14	ov024_021e8e14_usa_recovered_operand	src/guided_codegen/usa/mw_calls_typed_o2p_ov024_021e8e14_usa_recovered_operand_arm.c#L1581
 usa	main	0x20775b4	arm	1320	func_020775b4	main_020775b4_usa_gamespy	tools/GameSpy/src/GameSpy/sake/sakeRequestRead.c#sakeiReadOutputRecords
 usa	main	0x204aebc	arm	1304	func_0204aebc	main_0204aebc_usa_PrepareScriptSceneData	src/guided_codegen/usa/mw_calls_typed_size_main_0204aebc_usa_PrepareScriptSceneData_arm.cpp#L33
+usa	ov018	0x21f032c	arm	1268	func_ov018_021f032c	ov018_021f032c_usa_SelectArrangementBar	src/guided_codegen/usa/mw_calls_typed_size_ov018_021f032c_usa_SelectArrangementBar_arm.cpp#L45
 usa	ov019	0x21f3ae0	arm	1268	func_ov019_021f3ae0	ov019_021f3ae0_usa_editor_text	src/guided_codegen/usa/mw_calls_typed_size_ov019_021f3ae0_usa_editor_text_arm.c#L59
 usa	main	0x2080090	arm	1264	func_02080090	main_02080090_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/ssl.c#cert_item
 usa	ov017	0x21f669c	arm	1256	func_ov017_021f669c	ov017_021f669c_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov017_00240_arm.c#L43
