@@ -9001,6 +9001,7 @@ usa	ov030	0x2249238	arm	424	func_ov030_02249238	ov030_02249238_usa_DownloadStart
 usa	main	0x2047a08	arm	420	func_02047a08	main_02047a08_usa_recovered_operand	src/guided_codegen/usa/mw_calls_typed_sp1p5_o2s_main_02047a08_usa_recovered_operand_arm.c#L80
 usa	main	0x2064938	arm	420	func_02064938	main_02064938_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiInfo.c#gpiGetInfo
 usa	main	0x2098298	arm	420	func_02098298	main_02098298_usa_sdk	tools/NitroSDK/libraries/fs/src/fs_archive.c#FSi_SendCommand
+usa	ov002	0x21e7ba8	arm	420	func_ov002_021e7ba8	ov002_021e7ba8_usa_SelectFourOptionMenuEntry	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e7ba8_usa_SelectFourOptionMenuEntry_arm.cpp#L25
 usa	ov002	0x21e7f88	arm	420	func_ov002_021e7f88	ov002_021e7f88_usa_SelectSingleMenuOption	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e7f88_usa_SelectSingleMenuOption_arm.cpp#L23
 usa	ov018	0x21f374c	arm	420	func_ov018_021f374c	ov018_021f374c_usa_recovered_operand	src/guided_codegen/usa/mw_calls_typed_o2p_ov018_021f374c_usa_recovered_operand_arm.c#L44
 usa	ov024	0x21ebfcc	arm	420	func_ov024_021ebfcc	ov024_021ebfcc_usa_ast	src/ast_permuter/usa/mw_calls_typed_size_ov024_021ebfcc_usa_ast_arm.c#L46
