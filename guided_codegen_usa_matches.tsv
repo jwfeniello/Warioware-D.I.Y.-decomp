@@ -1779,3 +1779,5 @@ usa	ov018	func_ov018_021f2d5c	0x21f2d5c	arm	348	ov018_021f2d5c_usa_RefreshSoundC
 usa	ov018	func_ov018_021f1f28	0x21f1f28	arm	172	ov018_021f1f28_usa_ResetPanelCursorPositions
 usa	ov005	func_ov005_021f77a0	0x21f77a0	arm	176	ov005_021f77a0_usa_RepeatTransferPageScroll
 usa	ov002	func_ov002_021e7200	0x21e7200	arm	160	ov002_021e7200_usa_LoadMenuPanelTiles
+usa	ov018	func_ov018_021fad88	0x21fad88	arm	104	ov018_021fad88_usa_GetScaleNotePitch
+usa	ov018	func_ov018_021eb2a8	0x21eb2a8	arm	252	ov018_021eb2a8_usa_RefreshTrackVolumeSprite
