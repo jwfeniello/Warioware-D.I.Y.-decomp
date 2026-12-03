@@ -1810,3 +1810,6 @@ usa	ov004	func_ov004_021e5c2c	0x21e5c2c	arm	216	ov004_021e5c2c_usa_SetUpMenuList
 usa	ov004	func_ov004_021e6a6c	0x21e6a6c	arm	224	ov004_021e6a6c_usa_StartMenuSlotTransition
 usa	ov004	func_ov004_021e5928	0x21e5928	arm	292	ov004_021e5928_usa_ShowMenuPageLabel
 usa	ov004	func_ov004_021e375c	0x21e375c	arm	136	ov004_021e375c_usa_ReadMenuSlotStates
+usa	ov004	func_ov004_021e8964	0x21e8964	arm	308	ov004_021e8964_usa_LoadMenuTransitionScreen
+usa	ov019	func_ov019_021f6e88	0x21f6e88	arm	140	ov019_021f6e88_usa_RefreshEditorObjectNames
+usa	ov019	func_ov019_021f9654	0x21f9654	arm	208	ov019_021f9654_usa_RefreshAnimationFrameControls
