@@ -1754,3 +1754,6 @@ usa	ov005	func_ov005_021f5a68	0x21f5a68	arm	196	ov005_021f5a68_usa_SetTransferRe
 usa	ov005	func_ov005_021f5b2c	0x21f5b2c	arm	60	ov005_021f5b2c_usa_SelectTransferRecordIndex
 usa	ov005	func_ov005_021f6414	0x21f6414	arm	184	ov005_021f6414_usa_LoadTransferRecordPayload
 usa	ov005	func_ov005_021f5bb4	0x21f5bb4	arm	164	ov005_021f5bb4_usa_GetTransferRecordData
+usa	ov018	func_ov018_021e7260	0x21e7260	arm	212	ov018_021e7260_usa_PreviewSoundTrackSetting
+usa	ov018	func_ov018_021e7450	0x21e7450	arm	216	ov018_021e7450_usa_PreviewSoundTrackSetting
+usa	ov018	func_ov018_021e7094	0x21e7094	arm	272	ov018_021e7094_usa_PreviewTrackInstrument
