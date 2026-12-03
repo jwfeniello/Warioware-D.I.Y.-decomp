@@ -1838,3 +1838,5 @@ usa	ov005	func_ov005_021e3f78	0x21e3f78	arm	452	ov005_021e3f78_usa_SetUpTransfer
 usa	ov005	func_ov005_021f8304	0x21f8304	arm	428	ov005_021f8304_usa_RefreshTransferSlotActions
 usa	ov004	func_ov004_021e98b8	0x21e98b8	arm	836	ov004_021e98b8_usa_AdvanceTimedMenuSequence
 usa	ov004	func_ov004_021e9490	0x21e9490	arm	856	ov004_021e9490_usa_AnimateMenuPageTransition
+usa	ov004	func_ov004_021e634c	0x21e634c	arm	300	ov004_021e634c_usa_PositionMenuListCursor
+usa	ov005	func_ov005_021ed528	0x21ed528	arm	92	ov005_021ed528_usa_GetTransferRecordInPair
