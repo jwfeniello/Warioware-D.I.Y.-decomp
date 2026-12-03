@@ -1769,3 +1769,5 @@ usa	ov018	func_ov018_021ef088	0x21ef088	arm	320	ov018_021ef088_usa_DragTempoSlid
 usa	ov013	func_ov013_021e0110	0x21e0110	arm	500	ov013_021e0110_usa_SelectPreviewScenePage
 usa	ov013	func_ov013_021e06a0	0x21e06a0	arm	228	ov013_021e06a0_usa_ResetPreviewPlayback
 usa	ov013	func_ov013_021e08d8	0x21e08d8	arm	312	ov013_021e08d8_usa_ActivatePreviewPageButton
+usa	ov010	func_ov010_021df4a0	0x21df4a0	arm	452	ov010_021df4a0_usa_SelectSceneGridEntry
+usa	ov010	func_ov010_021dfa3c	0x21dfa3c	arm	1420	ov010_021dfa3c_usa_ShowSceneGridEntryDetails
