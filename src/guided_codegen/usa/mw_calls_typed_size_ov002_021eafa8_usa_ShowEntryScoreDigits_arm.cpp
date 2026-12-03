@@ -1,12 +1,11 @@
+#include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
-struct Pair {
-  int v[2];
-};
+
 struct Slots {
   int slot[3];
 };
 extern "C" {
-extern Pair target_020bfc00;
+extern MemberCallbackRecord target_020bfc00;
 extern Slots target_021ed2ac;
 extern int target_021a2c60, target_021a2cc4;
 extern u8 target_021a2d24[];
@@ -15,7 +14,7 @@ void target_0200ea20(u8 *, int), target_021e65f4(u8 *, u8 *, int),
 }
 
 extern "C" void ov002_021eafa8_usa_ShowEntryScoreDigits(u8 *scene, int show) {
-  *(Pair *)(scene + 0x1620c) = target_020bfc00;
+  *(MemberCallbackRecord *)(scene + 0x1620c) = target_020bfc00;
   if (!target_021a2c60) {
     target_0200ea20(scene + 0x161b0, 1);
     target_021e65f4(scene, scene + 0x161b0, show);

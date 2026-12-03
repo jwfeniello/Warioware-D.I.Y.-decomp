@@ -1,14 +1,13 @@
+#include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
-struct Pair {
-  int v[2];
-};
+
 struct Flags {
   u8 a : 1, b : 1, pushed : 1, ready : 1, pending : 1, c : 2, hidden : 1;
 };
 extern "C" {
 extern int target_021a2c60;
 extern u8 target_021a2d24[];
-extern Pair target_021ef7c0[];
+extern MemberCallbackRecord target_021ef7c0[];
 void target_021e97e8(u8 *, int, int), target_02011960(u8 *, int, int),
     target_021ecc44(u8 *, int), target_0200f274(u8 *, int),
     target_0204263c(u8 *), target_0200ea20(u8 *, int);
@@ -35,9 +34,9 @@ extern "C" void ov002_021e2b00_usa_PrepareSelectedEntryPanel(u8 *scene) {
   u8 *data = target_021a2d24 + 0x3000;
   if (data && target_0202da58(data)) {
     target_0200f274(scene + 0xfebc, 1);
-    Pair p = target_021ef7c0[115];
-    p.v[1] -= 112;
-    *(Pair *)(scene + 0xff70) = p;
+    MemberCallbackRecord p = target_021ef7c0[115];
+    p.encodedThisAdjustment -= 112;
+    *(MemberCallbackRecord *)(scene + 0xff70) = p;
   }
   target_0204263c(scene + 0x12854);
   target_0200ea20(scene + 0x1107c, 0);

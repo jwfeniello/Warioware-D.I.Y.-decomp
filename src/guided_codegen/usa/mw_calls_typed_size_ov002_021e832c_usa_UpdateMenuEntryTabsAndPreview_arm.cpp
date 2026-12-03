@@ -1,16 +1,15 @@
+#include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
-struct Point {
-  int v[2];
-};
+
 struct Flags {
   u8 other : 2, pressed : 1, ready : 1, low : 3, open : 1;
 };
 extern "C" {
-extern Point target_020bfc00;
+extern MemberCallbackRecord target_020bfc00;
 extern int target_021a2c7c, target_021a2cc0, target_021a2cc4;
 void target_02011960(u8 *, int, int), target_021e471c(u8 *, u8 *),
-    target_021e9fe4(u8 *, int, int, Point), target_0204263c(u8 *),
-    target_021e6574(u8 *), target_021e5c04(u8 *, int),
+    target_021e9fe4(u8 *, int, int, MemberCallbackRecord),
+    target_0204263c(u8 *), target_021e6574(u8 *), target_021e5c04(u8 *, int),
     target_0200ee2c(u8 *, int), target_0200ea20(u8 *, int);
 signed char *target_021eb42c(u8 *, int, int, int);
 }

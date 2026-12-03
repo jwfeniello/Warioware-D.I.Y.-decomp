@@ -1,9 +1,8 @@
+#include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
-struct Point {
-  int v[2];
-};
+
 extern "C" {
-extern Point target_021ef7c0[];
+extern MemberCallbackRecord target_021ef7c0[];
 extern int target_021a2c7c, target_021a2cc4;
 void target_021e66b0(u8 *, u8 *, int), target_0200f144(u8 *, u8 *, int, int),
     target_02011960(u8 *, int, int), target_0200ef78(u8 *, u8 *),
@@ -26,9 +25,9 @@ extern "C" void ov002_021e2114_usa_SelectMenuEntryTab(u8 *scene, u8 *widget) {
   target_0200d814(anim);
   target_0200d75c(anim, 0, -1, 256, 0, 4);
   target_0200d75c(anim, 8, -1, 0, 0, 0);
-  Point pos = target_021ef7c0[17];
-  pos.v[1] -= 112;
-  *(Point *)(scene + 0x90c0) = pos;
+  MemberCallbackRecord callback = target_021ef7c0[17];
+  callback.encodedThisAdjustment -= 112;
+  *(MemberCallbackRecord *)(scene + 0x90c0) = callback;
   target_021e832c(scene, 0);
   target_021e8550(scene);
 }

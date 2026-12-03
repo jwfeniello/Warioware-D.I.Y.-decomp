@@ -1,7 +1,6 @@
+#include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
-struct Pair {
-  int v[2];
-};
+
 struct Flags {
   u8 unused : 4, pending : 1, open : 1, transition : 1, locked : 1;
 };
@@ -9,7 +8,7 @@ struct Mode {
   u8 active : 1, flip : 1, unused : 6;
 };
 extern "C" {
-extern Pair target_020bfc00, target_021ef7c0[];
+extern MemberCallbackRecord target_020bfc00, target_021ef7c0[];
 extern int target_020c94f4[], target_020c0b64;
 extern u8 target_021a2d24[];
 void target_021eafa8(u8 *, int), target_0200ea20(u8 *, int),
@@ -31,9 +30,9 @@ extern "C" void ov002_021e5ce4_usa_RefreshMenuPanelLayout(u8 *scene) {
   }
   target_02041bbc(scene + 0x12854, ((Mode *)(scene + 0x2dc53))->flip);
   target_02042694(scene + 0x12854);
-  Pair p = target_021ef7c0[28];
-  p.v[1] -= 112;
-  *(Pair *)(scene + 0x12b08) = p;
+  MemberCallbackRecord p = target_021ef7c0[28];
+  p.encodedThisAdjustment -= 112;
+  *(MemberCallbackRecord *)(scene + 0x12b08) = p;
   *(short *)(scene + 0x15f0a) = 192 * ((Mode *)(scene + 0x2dc53))->flip;
   *(short *)(scene + 0x1607a) = 192 * ((Mode *)(scene + 0x2dc53))->flip;
   if (!((Flags *)(scene + 0x2dc52))->locked)
