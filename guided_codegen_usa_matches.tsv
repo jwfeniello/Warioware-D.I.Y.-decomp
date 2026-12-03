@@ -1861,3 +1861,4 @@ usa	ov019	func_ov019_0220843c	0x220843c	arm	228	ov019_0220843c_usa_CheckLessonOb
 usa	ov019	func_ov019_0220867c	0x220867c	arm	268	ov019_0220867c_usa_CheckLessonPairedObjectRules
 usa	ov005	func_ov005_021fb90c	0x21fb90c	arm	184	ov005_021fb90c_usa_ActivateTransferPanelCallbacks
 usa	ov019	func_ov019_02208520	0x2208520	arm	348	ov019_02208520_usa_CheckLessonExclusiveObjectRules
+usa	ov019	func_ov019_02208788	0x2208788	arm	396	ov019_02208788_usa_CheckLessonAlternatingObjectRules
