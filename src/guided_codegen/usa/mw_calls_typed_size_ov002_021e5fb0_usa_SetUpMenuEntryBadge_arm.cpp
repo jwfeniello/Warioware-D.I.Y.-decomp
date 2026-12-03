@@ -1,0 +1,41 @@
+typedef unsigned char u8;
+struct Flags {
+  u8 unused : 4, pending : 1, open : 1, transition : 1, locked : 1;
+};
+struct Pair {
+  int v[2];
+};
+extern "C" {
+extern int target_020c94f4[], target_021a2cc4;
+extern Pair target_021ef7c0[];
+extern u8 target_021a5a97[];
+void target_021e69a8(u8 *, int, int, int), target_021de5a8(u8 *, int),
+    target_0200ea20(u8 *, int), target_02042694(u8 *),
+    target_02011960(u8 *, int, int), target_021eafa8(u8 *, int);
+int target_021ec6dc(u8 *, int);
+}
+
+extern "C" void ov002_021e5fb0_usa_SetUpMenuEntryBadge(u8 *scene) {
+  target_020c94f4[131] = 255;
+  target_020c94f4[133] = 256;
+  target_020c94f4[122] = -32;
+  target_020c94f4[143] = 0;
+  target_021e69a8(scene, 7, 1, 0);
+  target_021de5a8(scene + 0x170e8, target_021a2cc4);
+  target_0200ea20(scene + 0x170e8, 1);
+  target_02042694(scene + 0x170e8);
+  Pair p = target_021ef7c0[62];
+  p.v[1] -= 112;
+  *(Pair *)(scene + 0x1739c) = p;
+  int available = target_021ec6dc(scene, target_021a2cc4) != -1;
+  if (available) {
+    target_02011960(scene + 0x176b8, 0,
+                    target_021a5a97[target_021ec6dc(scene, target_021a2cc4)]);
+    target_0200ea20(scene + 0x176b8, 1);
+  } else
+    target_0200ea20(scene + 0x176b8, 0);
+  if (!((Flags *)(scene + 0x2dc52))->locked)
+    target_021eafa8(scene, 1);
+  ((Flags *)(scene + 0x2dc52))->open = 0;
+  ((Flags *)(scene + 0x2dc52))->transition = 0;
+}
