@@ -1644,3 +1644,6 @@ usa	ov017	func_ov017_021f952c	0x21f952c	arm	640	ov017_021f952c_usa_OpenFrameCopy
 usa	ov017	func_ov017_021ff4e0	0x21ff4e0	arm	432	ov017_021ff4e0_usa_ShowObjectAnimationFrames
 usa	ov017	func_ov017_021fdd2c	0x21fdd2c	arm	312	ov017_021fdd2c_usa_RenderResizedAnimationFrames
 usa	ov017	func_ov017_021fd7f8	0x21fd7f8	arm	640	ov017_021fd7f8_usa_OpenFrameSizePicker
+usa	ov017	func_ov017_021ec6c8	0x21ec6c8	arm	460	ov017_021ec6c8_usa_PasteSelectedGraphicsFrame
+usa	ov017	func_ov017_021ed660	0x21ed660	arm	496	ov017_021ed660_usa_SelectGraphicsEditorHint
+usa	ov017	func_ov017_021ee58c	0x21ee58c	arm	472	ov017_021ee58c_usa_ScrollGraphicsEditorCursor
