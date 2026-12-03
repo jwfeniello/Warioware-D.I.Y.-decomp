@@ -1371,3 +1371,4 @@ usa	ov019	func_ov019_02204984	0x2204984	arm	124	ov019_02204984_usa_TransitionEdi
 usa	ov019	func_ov019_022051d8	0x22051d8	arm	2064	ov019_022051d8_usa_RestoreEditorModeControls
 usa	ov019	func_ov019_02202038	0x2202038	arm	2712	ov019_02202038_usa_LoadEditorRecordTimeline
 usa	ov019	func_ov019_021fae68	0x21fae68	arm	1224	ov019_021fae68_usa_RefreshEditorRecordButtons
+usa	ov019	func_ov019_021e4714	0x21e4714	arm	1228	ov019_021e4714_usa_SuspendEditorPanelControls
