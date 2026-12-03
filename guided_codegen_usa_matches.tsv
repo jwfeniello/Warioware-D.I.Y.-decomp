@@ -1698,3 +1698,6 @@ usa	ov007	func_ov007_021e2554	0x21e2554	arm	248	ov007_021e2554_usa_SetRecordPlay
 usa	ov007	func_ov007_021e1e5c	0x21e1e5c	arm	288	ov007_021e1e5c_usa_StartRecordListPageScroll
 usa	ov007	func_ov007_021e1f7c	0x21e1f7c	arm	220	ov007_021e1f7c_usa_RepeatRecordListPageScroll
 usa	ov007	func_ov007_021e1d68	0x21e1d68	arm	244	ov007_021e1d68_usa_ReleaseRecordListDrag
+usa	ov007	func_ov007_021e3360	0x21e3360	arm	264	ov007_021e3360_usa_AssignVisibleRecordRows
+usa	ov007	func_ov007_021e3b00	0x21e3b00	arm	228	ov007_021e3b00_usa_SizeRecordListScrollThumb
+usa	ov007	func_ov007_021e3468	0x21e3468	arm	472	ov007_021e3468_usa_UpdateRecordPlaybackClock
