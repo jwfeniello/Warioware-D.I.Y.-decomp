@@ -1511,3 +1511,5 @@ usa	ov016	func_ov016_021e3358	0x21e3358	arm	280	ov016_021e3358_usa_UpdateSceneSe
 usa	ov016	func_ov016_021e05c4	0x21e05c4	arm	208	ov016_021e05c4_usa_SelectFourCharacterLabel
 usa	ov016	func_ov016_021deecc	0x21deecc	arm	160	ov016_021deecc_usa_AdvanceSceneScrollPosition
 usa	ov016	func_ov016_021e3684	0x21e3684	arm	320	ov016_021e3684_usa_RefreshScenePaletteWidgets
+usa	ov016	func_ov016_021e2d30	0x21e2d30	arm	328	ov016_021e2d30_usa_AnimateSceneWidgetExit
+usa	ov016	func_ov016_021e2abc	0x21e2abc	arm	344	ov016_021e2abc_usa_InitializeSceneSelectionWidgets
