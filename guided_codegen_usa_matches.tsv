@@ -1879,3 +1879,4 @@ usa	ov026	func_ov026_021e97a4	0x21e97a4	arm	528	ov026_021e97a4_usa_UpdateStageBa
 usa	ov026	func_ov026_021eb854	0x21eb854	arm	368	ov026_021eb854_usa_UpdateStageScoreDigits
 usa	ov026	func_ov026_021ea388	0x21ea388	arm	540	ov026_021ea388_usa_InitializeStagePlayerMarkers
 usa	ov026	func_ov026_021eb9d0	0x21eb9d0	arm	676	ov026_021eb9d0_usa_AlignStageScoreDigits
+usa	ov018	func_ov018_021dee6c	0x21dee6c	arm	184	ov018_021dee6c_usa_CopySoundTrackIcon
