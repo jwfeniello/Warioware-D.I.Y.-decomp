@@ -1757,3 +1757,5 @@ usa	ov005	func_ov005_021f5bb4	0x21f5bb4	arm	164	ov005_021f5bb4_usa_GetTransferRe
 usa	ov018	func_ov018_021e7260	0x21e7260	arm	212	ov018_021e7260_usa_PreviewSoundTrackSetting
 usa	ov018	func_ov018_021e7450	0x21e7450	arm	216	ov018_021e7450_usa_PreviewSoundTrackSetting
 usa	ov018	func_ov018_021e7094	0x21e7094	arm	272	ov018_021e7094_usa_PreviewTrackInstrument
+usa	ov011	func_ov011_021e1a54	0x21e1a54	arm	564	ov011_021e1a54_usa_SetTargetMotionMode
+usa	ov011	func_ov011_021e20c4	0x21e20c4	arm	564	ov011_021e20c4_usa_SpawnTargetBurstParticles
