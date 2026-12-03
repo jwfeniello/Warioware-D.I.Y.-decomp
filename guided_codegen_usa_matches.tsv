@@ -1375,3 +1375,4 @@ usa	ov019	func_ov019_021e4714	0x21e4714	arm	1228	ov019_021e4714_usa_SuspendEdito
 usa	ov019	func_ov019_021e630c	0x21e630c	arm	4576	ov019_021e630c_usa_CommitEditorActionChanges
 usa	ov019	func_ov019_021f920c	0x21f920c	arm	576	ov019_021f920c_usa_LoadEditorComparisonPreview
 usa	ov019	func_ov019_021f944c	0x21f944c	arm	520	ov019_021f944c_usa_LoadEditorObjectPreview
+usa	ov019	func_ov019_021ec05c	0x21ec05c	arm	2996	ov019_021ec05c_usa_OpenEditorModePanel
