@@ -9544,6 +9544,7 @@ usa	main	0x2086704	arm	272	func_02086704	main_02086704_usa_sdk	tools/NitroWiFi/l
 usa	main	0x208eca8	arm	272	func_0208eca8	main_0208eca8_usa_sdk	tools/NitroSystem/libraries/snd/src/sndarc_stream.c#NNSi_SndArcStrmMain
 usa	main	0x2096424	arm	272	func_02096424	main_02096424_usa_sdk	tools/NitroSDK/libraries/snd/src/snd_command.c#SND_RecvCommandReply
 usa	main	0x209d294	arm	272	func_0209d294	main_0209d294_usa_sdk	tools/NitroSDK/libraries/card/src/card_common.c#CARDi_InitCommon
+usa	ov005	0x21ed248	arm	272	func_ov005_021ed248	ov005_021ed248_usa_FinishTransferSpriteAnimation	src/guided_codegen/usa/mw_calls_typed_size_ov005_021ed248_usa_FinishTransferSpriteAnimation_arm.cpp#L23
 usa	ov005	0x2200e60	arm	272	func_ov005_02200e60	ov005_02200e60_usa_AdvanceTimedTransferPrompt	src/guided_codegen/usa/mw_calls_typed_size_ov005_02200e60_usa_AdvanceTimedTransferPrompt_arm.cpp#L12
 usa	ov008	0x21e0e6c	arm	272	func_ov008_021e0e6c	ov008_021e0e6c_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov008_00000_arm.c#L121
 usa	ov017	0x21f5a00	arm	272	func_ov017_021f5a00	ov017_021f5a00_usa_LoadGraphicsSelectionFrames	src/guided_codegen/usa/mw_calls_typed_size_ov017_021f5a00_usa_LoadGraphicsSelectionFrames_arm.cpp#L12
