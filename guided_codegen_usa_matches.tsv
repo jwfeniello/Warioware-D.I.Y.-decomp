@@ -1539,3 +1539,4 @@ usa	ov027	func_ov027_021e0c74	0x21e0c74	arm	456	ov027_021e0c74_usa_PlaySceneInst
 usa	ov027	func_ov027_021dfd40	0x21dfd40	arm	424	ov027_021dfd40_usa_DragPlaybackPitchSlider
 usa	ov014	func_ov014_021e03d4	0x21e03d4	arm	356	ov014_021e03d4_usa_ActivateSelectedRecordTab
 usa	ov014	func_ov014_021e0788	0x21e0788	arm	328	ov014_021e0788_usa_HighlightAvailableRecordSlot
+usa	ov014	func_ov014_021e0ae8	0x21e0ae8	arm	424	ov014_021e0ae8_usa_OpenRecordSlotPicker
