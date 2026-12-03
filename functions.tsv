@@ -8820,6 +8820,7 @@ usa	main	0x2084c60	arm	516	func_02084c60	main_02084c60_usa_sdk	tools/NitroWiFi/l
 usa	main	0x2085190	arm	516	func_02085190	main_02085190_usa_sdk	tools/NitroWiFi/libraries/wcm/src/system.c#WCM_ConnectAsync
 usa	main	0x2088df0	arm	516	func_02088df0	main_02088df0_usa_sdk	tools/NitroSystem/libraries/g2d/src/g2d_OAM.c#NNS_G2dApplyOamManagerToHW
 usa	ov017	0x21f9248	arm	516	func_ov017_021f9248	ov017_021f9248_usa_ConfirmAnimationRecordSlot	src/guided_codegen/usa/mw_calls_typed_size_ov017_021f9248_usa_ConfirmAnimationRecordSlot_arm.cpp#L17
+usa	ov017	0x21fae0c	arm	516	func_ov017_021fae0c	ov017_021fae0c_usa_OpenObjectFrameCopyPrompt	src/guided_codegen/usa/mw_calls_typed_size_ov017_021fae0c_usa_OpenObjectFrameCopyPrompt_arm.cpp#L26
 usa	ov019	0x21e88ec	arm	516	func_ov019_021e88ec	ov019_021e88ec_usa_SelectEditorRecordSlot	src/guided_codegen/usa/mw_calls_typed_size_ov019_021e88ec_usa_SelectEditorRecordSlot_arm.cpp#L14
 usa	ov030	0x222f5c8	arm	516	func_ov030_0222f5c8	ov030_0222f5c8_usa_sdk	tools/pokebw2/lib/dwcutilui/src/sceneoptinfo.c#DWCUtilInfoMenu_DrawConsoleInfo
 usa	main	0x2052538	arm	512	func_02052538	main_02052538_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsLargeInt.c#gsiLargeIntSubDivide
@@ -9143,6 +9144,7 @@ usa	main	0x20a2754	arm	376	func_020a2754	main_020a2754_usa_sdk	tools/NitroSDK/li
 usa	ov002	0x21e7088	arm	376	func_ov002_021e7088	ov002_021e7088_usa_typed_bounded	src/typed_bounded/usa/mw_calls_typed_bounded_ov002_usa_60_2_arm.c#L64
 usa	ov005	0x21fdff0	arm	376	func_ov005_021fdff0	ov005_021fdff0_usa_HandleTransferChannelResult	src/guided_codegen/usa/mw_calls_typed_size_ov005_021fdff0_usa_HandleTransferChannelResult_arm.cpp#L13
 usa	ov017	0x21f605c	arm	376	func_ov017_021f605c	ov017_021f605c_usa_LoadGraphicsEditorBuffers	src/guided_codegen/usa/mw_calls_typed_size_ov017_021f605c_usa_LoadGraphicsEditorBuffers_arm.cpp#L9
+usa	ov017	0x21fa8dc	arm	376	func_ov017_021fa8dc	ov017_021fa8dc_usa_DragFrameResizeCursor	src/guided_codegen/usa/mw_calls_typed_size_ov017_021fa8dc_usa_DragFrameResizeCursor_arm.cpp#L19
 usa	ov018	0x21f2be4	arm	376	func_ov018_021f2be4	ov018_021f2be4_usa_switch_mode	src/guided_codegen/usa/mw_calls_typed_size_ov018_021f2be4_usa_switch_mode_arm.c#L38
 usa	ov030	0x22252ec	thumb	376	func_ov030_022252ec	ov030_022252ec_usa_sdk	tools/pokebw2/lib/dwcutil/src/aosslink.c#AOSSi_WLANGetBSSList
 usa	ov030	0x2232dc4	arm	376	func_ov030_02232dc4	ov030_02232dc4_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetaplist.c#drawAp
