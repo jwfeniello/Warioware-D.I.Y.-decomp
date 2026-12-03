@@ -8524,6 +8524,7 @@ usa	ov023	0x21ecc08	arm	972	func_ov023_021ecc08	ov023_021ecc08_usa_fields	src/ob
 usa	ov030	0x2228094	thumb	956	func_ov030_02228094	ov030_02228094_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#rijndaelEncrypt
 usa	ov030	0x2228450	thumb	956	func_ov030_02228450	ov030_02228450_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#rijndaelDecrypt
 usa	main	0x2065218	arm	952	func_02065218	main_02065218_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiOperation.c#gpiFailedOpCallback
+usa	ov002	0x21e9c2c	arm	952	func_ov002_021e9c2c	ov002_021e9c2c_usa_SetMenuActionButtons	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e9c2c_usa_SetMenuActionButtons_arm.cpp#L15
 usa	ov017	0x2202228	arm	952	__sinit_ov017_02202228	ov017_02202228_usa_flat_globalinit	src/static_tables/usa/mw_calls_static_ov017_02202228_usa_flat_globalinit_arm.cpp#L1
 usa	main	0x203d8a4	arm	948	func_0203d8a4	main_0203d8a4_usa_InitializeTextKeyboardControls	src/guided_codegen/usa/mw_calls_typed_size_main_0203d8a4_usa_InitializeTextKeyboardControls_arm.cpp#L17
 usa	main	0x2099a2c	arm	948	func_02099a2c	main_02099a2c_usa_sdk	tools/pokebw2/lib/nitro/src/math/math_md5.c#md5_transform
@@ -8552,6 +8553,7 @@ usa	main	0x2076ed8	arm	868	func_02076ed8	main_02076ed8_usa_gamespy	tools/GameSpy
 usa	main	0x2089b5c	arm	868	func_02089b5c	main_02089b5c_usa_sdk	tools/NitroSystem/libraries/g2d/src/g2d_CellAnimation.c#NNS_G2dMakeCellToOams
 usa	ov030	0x222a590	arm	868	func_ov030_0222a590	ov030_0222a590_usa_sdk	tools/pokebw2/lib/dwcutilui/src/keyboard.c#DWCi_KBlInit
 usa	ov011	0x21de508	arm	860	func_ov011_021de508	ov011_021de508_usa_recovered_types	src/guided_codegen/usa/mw_calls_typed_size_ov011_021de508_usa_recovered_types_arm.c#L50
+usa	ov002	0x21e9fe4	arm	856	func_ov002_021e9fe4	ov002_021e9fe4_usa_SetMenuSecondaryActionButtons	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e9fe4_usa_SetMenuSecondaryActionButtons_arm.cpp#L22
 usa	main	0x207f13c	arm	848	func_0207f13c	main_0207f13c_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#dhcp_analyze_response
 usa	main	0x2003b50	arm	844	func_02003b50	main_02003b50_usa_m2c_sweep_sp2p4_frame_18	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_frames_main_00120_arm.c#L30
 usa	main	0x2027794	arm	844	func_02027794	main_02027794_usa_LoadSceneOverlays	src/guided_codegen/usa/mw_calls_typed_size_main_02027794_usa_LoadSceneOverlays_arm.cpp#L38
