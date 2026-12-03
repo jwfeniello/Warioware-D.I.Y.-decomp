@@ -8392,6 +8392,7 @@ eur	ov054	0x224b31c	arm	4	func_ov054_0224b31c	main_02000aac_usa	src/leaf_arm.c#L
 eur	ov054	0x2225c38	thumb	2	func_ov054_02225c38	ov030_02224f38_usa	src/leaf_thumb.c#L9
 usa	main	0x2067948	arm	8500	func_02067948	main_02067948_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiSearch.c#gpiProcessSearch
 usa	ov019	0x21ecc10	arm	4872	func_ov019_021ecc10	ov019_021ecc10_usa_editor_setup	src/guided_codegen/usa/mw_calls_typed_ov019_021ecc10_usa_editor_setup_arm.c#L506
+usa	ov019	0x21e630c	arm	4576	func_ov019_021e630c	ov019_021e630c_usa_CommitEditorActionChanges	src/guided_codegen/usa/mw_calls_typed_size_ov019_021e630c_usa_CommitEditorActionChanges_arm.cpp#L66
 usa	main	0x20ad148	arm	4488	func_020ad148	main_020ad148_usa_sdk	tools/pokebw2/lib/msl/src/math/e_pow.c#__ieee754_pow
 usa	main	0x2058dac	arm	4088	func_02058dac	main_02058dac_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c#ghiEncryptorProcessSSLHandshake
 usa	main	0x204d808	arm	3980	func_0204d808	main_0204d808_usa_scene_point	src/guided_codegen/usa/mw_calls_typed_size_main_0204d808_usa_scene_point_arm.c#L377
