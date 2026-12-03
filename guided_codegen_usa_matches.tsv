@@ -1713,3 +1713,5 @@ usa	ov020	func_ov020_021e54ac	0x21e54ac	arm	768	ov020_021e54ac_usa_SelectRoundEn
 usa	ov020	func_ov020_021e582c	0x21e582c	arm	768	ov020_021e582c_usa_SelectPresetRoundEntry
 usa	ov020	func_ov020_021e5bf8	0x21e5bf8	arm	768	ov020_021e5bf8_usa_SelectPresetRoundEntry
 usa	ov020	func_ov020_021e5fc4	0x21e5fc4	arm	768	ov020_021e5fc4_usa_SelectPresetRoundEntry
+usa	ov020	func_ov020_021e6390	0x21e6390	arm	748	ov020_021e6390_usa_SelectBankRoundEntry
+usa	ov020	func_ov020_021e667c	0x21e667c	arm	2040	ov020_021e667c_usa_SelectAllPresetRoundEntry
