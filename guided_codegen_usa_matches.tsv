@@ -1478,3 +1478,5 @@ usa	ov005	func_ov005_021fdc7c	0x21fdc7c	arm	256	ov005_021fdc7c_usa_UpdateActiveT
 usa	ov005	func_ov005_021fea1c	0x21fea1c	arm	200	ov005_021fea1c_usa_CheckTransferChoiceResult
 usa	ov005	func_ov005_021fda48	0x21fda48	arm	148	ov005_021fda48_usa_SelectAvailableTransferChannel
 usa	ov005	func_ov005_021ed248	0x21ed248	arm	272	ov005_021ed248_usa_FinishTransferSpriteAnimation
+usa	ov005	func_ov005_021e49f4	0x21e49f4	arm	204	ov005_021e49f4_usa_OpenTransferModePrompt
+usa	ov005	func_ov005_021eb3ec	0x21eb3ec	arm	200	ov005_021eb3ec_usa_AdvanceTransferRecord
