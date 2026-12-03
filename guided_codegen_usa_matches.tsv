@@ -1596,3 +1596,4 @@ usa	ov012	func_ov012_021e5ff8	0x21e5ff8	arm	324	ov012_021e5ff8_usa_AnimateSelect
 usa	ov012	func_ov012_021e4108	0x21e4108	arm	304	ov012_021e4108_usa_OpenSavedModeSelector
 usa	ov012	func_ov012_021e2da4	0x21e2da4	arm	496	ov012_021e2da4_usa_AnimateCreationModePanels
 usa	ov012	func_ov012_021e3198	0x21e3198	arm	404	ov012_021e3198_usa_SelectFirstAvailableCreationSlot
+usa	ov002	func_ov002_021e6104	0x21e6104	arm	608	ov002_021e6104_usa_AnimateMenuTileExit
