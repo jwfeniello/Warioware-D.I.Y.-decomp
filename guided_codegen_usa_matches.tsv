@@ -1866,3 +1866,5 @@ usa	ov002	func_ov002_021e1e38	0x21e1e38	arm	668	ov002_021e1e38_usa_SlideToAdjace
 usa	ov002	func_ov002_021dfe30	0x21dfe30	arm	320	ov002_021dfe30_usa_UpdateMenuPageScroll
 usa	ov005	func_ov005_021f9d50	0x21f9d50	arm	584	ov005_021f9d50_usa_ConfigureTransferSelectionBindings
 usa	ov005	func_ov005_021f9888	0x21f9888	arm	844	ov005_021f9888_usa_ConfirmTransferRecordSlot
+usa	ov005	func_ov005_021e5a34	0x21e5a34	arm	228	ov005_021e5a34_usa_ReadTransferSelectionAndReply
+usa	ov023	func_ov023_021e9218	0x21e9218	arm	1580	ov023_021e9218_usa_AnimateStageEndingSprites

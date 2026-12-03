@@ -8445,6 +8445,7 @@ usa	ov005	0x21e026c	arm	1684	func_ov005_021e026c	ov005_021e026c_usa_m2c_consensu
 usa	ov005	0x21dfbe0	arm	1676	func_ov005_021dfbe0	ov005_021dfbe0_usa_m2c_consensus_sweep_sp2p4_this_all	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov005_00000_arm.c#L77
 usa	main	0x2083398	arm	1672	func_02083398	main_02083398_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/sha1.c#CPSi_sha1_block
 usa	ov002	0x21df79c	arm	1652	func_ov002_021df79c	ov002_021df79c_usa_shop_state	src/guided_codegen/usa/mw_calls_typed_o2s_ov002_021df79c_usa_shop_state_arm.c#L2678
+usa	ov023	0x21e9218	arm	1580	func_ov023_021e9218	ov023_021e9218_usa_AnimateStageEndingSprites	src/guided_codegen/usa/mw_calls_typed_size_ov023_021e9218_usa_AnimateStageEndingSprites_arm.cpp#L34
 usa	main	0x20b0f78	arm	1572	func_020b0f78	main_020b0f78_usa_sdk	tools/pokebw2/lib/msl/src/ansi_fp.c#__dec2num
 usa	ov012	0x21df2ac	arm	1552	func_ov012_021df2ac	ov012_021df2ac_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov012_00000_arm.c#L147
 usa	ov012	0x21deca4	arm	1544	func_ov012_021deca4	ov012_021deca4_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov012_00000_arm.c#L49
@@ -10195,6 +10196,7 @@ usa	main	0x20760a4	arm	228	func_020760a4	main_020760a4_usa_sdk	tools/pokebw2/lib
 usa	main	0x207c784	arm	228	func_0207c784	main_0207c784_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#reply_icmp
 usa	main	0x2080728	arm	228	func_02080728	main_02080728_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/ssl.c#auth_cert
 usa	main	0x209e9d8	arm	228	func_0209e9d8	main_0209e9d8_usa_sdk	tools/NitroSDK/libraries/wm/src/wm_sync.c#WM_ReadMPData
+usa	ov005	0x21e5a34	arm	228	func_ov005_021e5a34	ov005_021e5a34_usa_ReadTransferSelectionAndReply	src/guided_codegen/usa/mw_calls_typed_size_ov005_021e5a34_usa_ReadTransferSelectionAndReply_arm.cpp#L9
 usa	ov005	0x21fe694	arm	228	func_ov005_021fe694	ov005_021fe694_usa_OpenTransferStatusPrompt	src/guided_codegen/usa/mw_calls_typed_size_ov005_021fe694_usa_OpenTransferStatusPrompt_arm.cpp#L23
 usa	ov007	0x21e2140	arm	228	func_ov007_021e2140	ov007_021e2140_usa_DragRecordVolumeSlider	src/guided_codegen/usa/mw_calls_typed_size_ov007_021e2140_usa_DragRecordVolumeSlider_arm.cpp#L8
 usa	ov007	0x21e3b00	arm	228	func_ov007_021e3b00	ov007_021e3b00_usa_SizeRecordListScrollThumb	src/guided_codegen/usa/mw_calls_typed_size_ov007_021e3b00_usa_SizeRecordListScrollThumb_arm.cpp#L8
