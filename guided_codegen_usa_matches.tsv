@@ -1532,3 +1532,7 @@ usa	ov027	func_ov027_021e1310	0x21e1310	arm	212	ov027_021e1310_usa_RefreshSigned
 usa	ov027	func_ov027_021e04c4	0x21e04c4	arm	212	ov027_021e04c4_usa_PlaySelectedSoundPreview
 usa	ov027	func_ov027_021e0140	0x21e0140	arm	228	ov027_021e0140_usa_SelectAudioPlaybackMode
 usa	ov027	func_ov027_021e0224	0x21e0224	arm	344	ov027_021e0224_usa_ChangeSoundPreviewBank
+usa	ov027	func_ov027_021e0740	0x21e0740	arm	280	ov027_021e0740_usa_BeginTouchDialInput
+usa	ov027	func_ov027_021e0858	0x21e0858	arm	148	ov027_021e0858_usa_UpdateTouchDialAngle
+usa	ov027	func_ov027_021e0e3c	0x21e0e3c	arm	412	ov027_021e0e3c_usa_PlaySceneSequenceVoice
+usa	ov027	func_ov027_021e0c74	0x21e0c74	arm	456	ov027_021e0c74_usa_PlaySceneInstrumentVoice
