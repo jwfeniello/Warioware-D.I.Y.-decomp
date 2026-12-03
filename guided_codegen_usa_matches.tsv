@@ -1689,3 +1689,4 @@ usa	ov024	func_ov024_021ecb6c	0x21ecb6c	arm	528	ov024_021ecb6c_usa_PositionScene
 usa	ov024	func_ov024_021ef180	0x21ef180	arm	128	ov024_021ef180_usa_SelectLowerBackgroundLayer
 usa	ov024	func_ov024_021ef2e0	0x21ef2e0	arm	224	ov024_021ef2e0_usa_UpdateLowerBackgroundLayer
 usa	ov026	func_ov026_021ebcac	0x21ebcac	arm	452	ov026_021ebcac_usa_ShowSceneActorsAndBackgrounds
+usa	ov012	func_ov012_021e75e4	0x21e75e4	arm	664	ov012_021e75e4_usa_RenderObjectThumbnail
