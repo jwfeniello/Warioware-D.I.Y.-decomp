@@ -1585,3 +1585,6 @@ usa	ov002	func_ov002_021e2b00	0x21e2b00	arm	344	ov002_021e2b00_usa_PrepareSelect
 usa	ov002	func_ov002_021e3198	0x21e3198	arm	416	ov002_021e3198_usa_OpenMenuEntryLayer
 usa	ov002	func_ov002_021e59cc	0x21e59cc	arm	324	ov002_021e59cc_usa_AnimateMenuSlotTransition
 usa	ov002	func_ov002_021e3584	0x21e3584	arm	484	ov002_021e3584_usa_FocusSelectedMenuSlot
+usa	ov002	func_ov002_021e832c	0x21e832c	arm	548	ov002_021e832c_usa_UpdateMenuEntryTabsAndPreview
+usa	ov002	func_ov002_021e9494	0x21e9494	arm	532	ov002_021e9494_usa_UpdateSelectedEntryActions
+usa	ov002	func_ov002_021ea33c	0x21ea33c	arm	484	ov002_021ea33c_usa_RefreshEntryActionVisibility
