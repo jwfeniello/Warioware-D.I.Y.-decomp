@@ -1833,3 +1833,4 @@ usa	ov004	func_ov004_021e7068	0x21e7068	arm	624	ov004_021e7068_usa_SelectMenuSto
 usa	ov004	func_ov004_021e8618	0x21e8618	arm	480	ov004_021e8618_usa_AdvanceMenuListScroll
 usa	ov004	func_ov004_021e77b0	0x21e77b0	arm	452	ov004_021e77b0_usa_CheckMenuRecordLimit
 usa	ov004	func_ov004_021e3b8c	0x21e3b8c	arm	680	ov004_021e3b8c_usa_CheckMenuStorageNotifications
+usa	ov004	func_ov004_021e20bc	0x21e20bc	arm	1412	ov004_021e20bc_usa_ConfigureMenuDisplayMode
