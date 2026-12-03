@@ -1373,3 +1373,5 @@ usa	ov019	func_ov019_02202038	0x2202038	arm	2712	ov019_02202038_usa_LoadEditorRe
 usa	ov019	func_ov019_021fae68	0x21fae68	arm	1224	ov019_021fae68_usa_RefreshEditorRecordButtons
 usa	ov019	func_ov019_021e4714	0x21e4714	arm	1228	ov019_021e4714_usa_SuspendEditorPanelControls
 usa	ov019	func_ov019_021e630c	0x21e630c	arm	4576	ov019_021e630c_usa_CommitEditorActionChanges
+usa	ov019	func_ov019_021f920c	0x21f920c	arm	576	ov019_021f920c_usa_LoadEditorComparisonPreview
+usa	ov019	func_ov019_021f944c	0x21f944c	arm	520	ov019_021f944c_usa_LoadEditorObjectPreview
