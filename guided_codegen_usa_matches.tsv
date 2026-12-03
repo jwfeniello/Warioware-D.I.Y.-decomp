@@ -1633,3 +1633,5 @@ usa	ov017	func_ov017_021f8e94	0x21f8e94	arm	344	ov017_021f8e94_usa_BeginObjectFr
 usa	ov017	func_ov017_021f8fec	0x21f8fec	arm	396	ov017_021f8fec_usa_AnimateFrameCreationCost
 usa	ov017	func_ov017_021f8c24	0x21f8c24	arm	552	ov017_021f8c24_usa_SelectObjectFrameSlot
 usa	ov017	func_ov017_021fa038	0x21fa038	arm	520	ov017_021fa038_usa_OpenFrameCopyGrid
+usa	ov017	func_ov017_021fa240	0x21fa240	arm	328	ov017_021fa240_usa_SelectFrameCopySource
+usa	ov017	func_ov017_021fa388	0x21fa388	arm	536	ov017_021fa388_usa_ConfirmFrameCopySize
