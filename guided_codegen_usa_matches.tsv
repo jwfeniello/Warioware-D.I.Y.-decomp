@@ -1545,3 +1545,6 @@ usa	ov029	func_ov029_021f2b58	0x21f2b58	arm	160	ov029_021f2b58_usa_ComputeCombin
 usa	ov029	func_ov029_021f2a8c	0x21f2a8c	arm	36	ov029_021f2a8c_usa_IndexOfHighestRating
 usa	ov029	func_ov029_021f26e0	0x21f26e0	arm	260	ov029_021f26e0_usa_RollRecordRatingBonus
 usa	ov029	func_ov029_021f2800	0x21f2800	arm	624	ov029_021f2800_usa_CalculateRecordRating
+usa	ov001	func_ov001_021df868	0x21df868	arm	260	ov001_021df868_usa_OpenAvailableMenuOption
+usa	ov001	func_ov001_021df634	0x21df634	arm	564	ov001_021df634_usa_SwitchMenuOption
+usa	ov001	func_ov001_021e014c	0x21e014c	arm	412	ov001_021e014c_usa_DisplayMenuDateAndTime

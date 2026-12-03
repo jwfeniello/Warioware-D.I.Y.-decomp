@@ -8739,6 +8739,7 @@ usa	main	0x2074b34	arm	572	func_02074b34	main_02074b34_usa_gamespy	tools/GameSpy
 usa	ov019	0x2200694	arm	572	func_ov019_02200694	ov019_02200694_usa_LoadEditorOptionFields	src/guided_codegen/usa/mw_calls_typed_size_ov019_02200694_usa_LoadEditorOptionFields_arm.cpp#L33
 usa	ov026	0x21e82cc	arm	572	func_ov026_021e82cc	ov026_021e82cc_usa_ghidra	src/ghidra/usa/mw_calls_typed_ghidra_ov026_021e82cc_usa_ghidra_arm.c#L71
 usa	main	0x205de24	arm	564	func_0205de24	main_0205de24_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gp.c#gpSetStatusA
+usa	ov001	0x21df634	arm	564	func_ov001_021df634	ov001_021df634_usa_SwitchMenuOption	src/guided_codegen/usa/mw_calls_typed_size_ov001_021df634_usa_SwitchMenuOption_arm.cpp#L17
 usa	ov018	0x21e59b0	arm	564	func_ov018_021e59b0	ov018_021e59b0_usa_ShowSoundSelectionPrompt	src/guided_codegen/usa/mw_calls_typed_size_ov018_021e59b0_usa_ShowSoundSelectionPrompt_arm.cpp#L17
 usa	main	0x20152f8	arm	560	func_020152f8	main_020152f8_usa_InitCanvasEffectBuffers	src/guided_codegen/usa/mw_calls_typed_size_main_020152f8_usa_InitCanvasEffectBuffers_arm.cpp#L18
 usa	main	0x2042078	arm	560	func_02042078	main_02042078_usa_ast	src/ast_permuter/usa/mw_calls_typed_main_02042078_usa_ast_arm.c#L190
@@ -9005,6 +9006,7 @@ usa	main	0x2027d34	arm	412	func_02027d34	main_02027d34_usa_RunSceneLoop	src/guid
 usa	main	0x2034728	arm	412	func_02034728	main_02034728_usa_branches	src/object_expressions/usa/mw_calls_typed_main_02034728_usa_branches_arm.c#L35
 usa	main	0x208abbc	arm	412	func_0208abbc	main_0208abbc_usa_sdk	tools/NitroSystem/libraries/g2d/src/g2d_CharCanvas.c#ClearAreaLine
 usa	ov000	0x21de508	arm	412	func_ov000_021de508	ov000_021de508_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov000_00000_arm.c#L40
+usa	ov001	0x21e014c	arm	412	func_ov001_021e014c	ov001_021e014c_usa_DisplayMenuDateAndTime	src/guided_codegen/usa/mw_calls_typed_size_ov001_021e014c_usa_DisplayMenuDateAndTime_arm.cpp#L14
 usa	ov017	0x21ec238	arm	412	func_ov017_021ec238	ov017_021ec238_usa_RenderGraphicsSelectionFrames	src/guided_codegen/usa/mw_calls_typed_size_ov017_021ec238_usa_RenderGraphicsSelectionFrames_arm.cpp#L34
 usa	ov027	0x21e0e3c	arm	412	func_ov027_021e0e3c	ov027_021e0e3c_usa_PlaySceneSequenceVoice	src/guided_codegen/usa/mw_calls_typed_size_ov027_021e0e3c_usa_PlaySceneSequenceVoice_arm.cpp#L12
 usa	ov030	0x221ab70	arm	412	func_ov030_0221ab70	ov030_0221ab70_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_QR2Startup
@@ -9663,6 +9665,7 @@ usa	main	0x207af34	arm	260	func_0207af34	main_0207af34_usa_sdk	tools/NitroWiFi/l
 usa	main	0x208deb8	arm	260	func_0208deb8	main_0208deb8_usa_sdk	tools/NitroSystem/libraries/snd/src/sndarc_loader.c#NNSi_SndArcLoadGroup
 usa	main	0x2093ee8	arm	260	func_02093ee8	main_02093ee8_usa_sdk	tools/NitroSDK/libraries/os/src/os_arena.c#OS_InitArena
 usa	main	0x209b414	arm	260	func_0209b414	main_0209b414_usa_sdk	tools/NitroSDK/libraries/spi/src/mic.c#MicStartAutoSampling
+usa	ov001	0x21df868	arm	260	func_ov001_021df868	ov001_021df868_usa_OpenAvailableMenuOption	src/guided_codegen/usa/mw_calls_typed_size_ov001_021df868_usa_OpenAvailableMenuOption_arm.cpp#L12
 usa	ov001	0x21dfbe4	arm	260	func_ov001_021dfbe4	ov001_021dfbe4_usa_m2c_composed	src/composed/usa/mw_calls_typed_composed_usa_m2c_ov001_00000_arm.c#L51
 usa	ov004	0x21e6478	arm	260	func_ov004_021e6478	ov004_021e6478_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov004_00040_arm.c#L38
 usa	ov005	0x21e6388	arm	260	func_ov005_021e6388	ov005_021e6388_usa_SetupScenePrompt	src/guided_codegen/usa/mw_calls_typed_size_ov005_021e6388_usa_SetupScenePrompt_arm.cpp#L9
