@@ -1817,3 +1817,7 @@ usa	ov017	func_ov017_021fd148	0x21fd148	arm	1024	ov017_021fd148_usa_PopulateObje
 usa	ov017	func_ov017_021fdf0c	0x21fdf0c	arm	252	ov017_021fdf0c_usa_RefreshObjectSlotIcons
 usa	ov004	func_ov004_021e5d04	0x21e5d04	arm	712	ov004_021e5d04_usa_DrawMenuRecordPage
 usa	ov004	func_ov004_021e6170	0x21e6170	arm	476	ov004_021e6170_usa_SetUpMenuScrollBarSegments
+usa	ov004	func_ov004_021e4a68	0x21e4a68	arm	412	ov004_021e4a68_usa_DrawMenuRecordThumbnail
+usa	ov004	func_ov004_021e5214	0x21e5214	arm	676	ov004_021e5214_usa_DrawMenuRecordListRows
+usa	ov004	func_ov004_021ea290	0x21ea290	arm	436	ov004_021ea290_usa_SetMenuZoomTransition
+usa	ov004	func_ov004_021e45d8	0x21e45d8	arm	396	ov004_021e45d8_usa_UpdateMenuZoomTransition
