@@ -8701,6 +8701,7 @@ usa	ov017	0x21e8c9c	arm	600	func_ov017_021e8c9c	ov017_021e8c9c_usa_ShowGraphicsM
 usa	main	0x20534d0	arm	596	func_020534d0	main_020534d0_usa_gamespy	tools/GameSpy/src/GameSpy/common/gsSHA1.c#SHA1ProcessMessageBlock
 usa	main	0x209fc8c	arm	596	func_0209fc8c	main_0209fc8c_usa_sdk	tools/NitroSDK/libraries/wm/src/wm_ds.c#WM_StartDataSharing
 usa	ov008	0x21dea04	arm	596	func_ov008_021dea04	ov008_021dea04_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov008_00000_arm.c#L86
+usa	ov019	0x21fb778	arm	596	func_ov019_021fb778	ov019_021fb778_usa_UpdateEditorTimelineCounter	src/guided_codegen/usa/mw_calls_typed_size_ov019_021fb778_usa_UpdateEditorTimelineCounter_arm.cpp#L9
 usa	ov030	0x221a554	arm	596	func_ov030_0221a554	ov030_0221a554_usa_RecvAuthMessageInfo	src/guided_codegen/usa/mw_calls_typed_ov030_0221a554_usa_RecvAuthMessageInfo_arm.cpp#L30
 usa	ov030	0x22324c0	arm	596	func_ov030_022324c0	ov030_022324c0_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetaplist.c#input
 usa	main	0x2033c84	arm	592	func_02033c84	main_02033c84_usa_PlayMicrogameMusicStep	src/guided_codegen/usa/mw_calls_typed_size_main_02033c84_usa_PlayMicrogameMusicStep_arm.cpp#L13
@@ -8888,6 +8889,7 @@ usa	main	0x205a078	arm	460	func_0205a078	main_0205a078_usa_gamespy	tools/GameSpy
 usa	main	0x20810d0	arm	460	func_020810d0	main_020810d0_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/ssl.c#create_key_block
 usa	main	0x208f390	arm	460	func_0208f390	main_0208f390_usa_sdk	tools/NitroSystem/libraries/snd/src/output_effect.c#HeadphoneProc
 usa	ov012	0x21e45a8	arm	460	func_ov012_021e45a8	ov012_021e45a8_usa_m2c_consensus_control_sweep_sp2p4_indexed_0_0_do_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_consensus_control_ov012_00040_arm.c#L54
+usa	ov019	0x21e9d6c	arm	460	func_ov019_021e9d6c	ov019_021e9d6c_usa_ScrollEditorObjectPreview	src/guided_codegen/usa/mw_calls_typed_size_ov019_021e9d6c_usa_ScrollEditorObjectPreview_arm.cpp#L12
 usa	ov030	0x2218880	arm	460	func_ov030_02218880	ov030_02218880_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_login.c#DWCi_RemoteLogin
 usa	ov030	0x22266a0	thumb	460	func_ov030_022266a0	ov030_022266a0_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#CheckAccessPoint
 usa	main	0x20419f4	arm	456	func_020419f4	main_020419f4_usa_m2c_consensus_abi_sweep_sp2p4_natural_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_consensus_abi_main_01840_arm.c#L49
@@ -9203,6 +9205,7 @@ usa	ov005	0x21fdd7c	arm	340	func_ov005_021fdd7c	ov005_021fdd7c_usa_OpenSceneText
 usa	ov005	0x21fe2e0	arm	340	func_ov005_021fe2e0	ov005_021fe2e0_usa_OpenSceneTextOptions	src/guided_codegen/usa/mw_calls_typed_size_ov005_021fe2e0_usa_OpenSceneTextOptions_arm.cpp#L14
 usa	ov016	0x21e2688	arm	340	func_ov016_021e2688	ov016_021e2688_usa_point_update	src/guided_codegen/usa/mw_calls_typed_o2s_ov016_021e2688_usa_point_update_arm.c#L1302
 usa	ov018	0x21f6550	arm	340	func_ov018_021f6550	ov018_021f6550_usa_SelectSoundPattern	src/guided_codegen/usa/mw_calls_typed_size_ov018_021f6550_usa_SelectSoundPattern_arm.cpp#L12
+usa	ov019	0x21f1108	arm	340	func_ov019_021f1108	ov019_021f1108_usa_RefreshEditorObjectOrder	src/guided_codegen/usa/mw_calls_typed_size_ov019_021f1108_usa_RefreshEditorObjectOrder_arm.cpp#L11
 usa	ov030	0x2211ea4	arm	340	func_ov030_02211ea4	ov030_02211ea4_usa_sdk	tools/pokebw2/lib/dwc/src/auth/dwc_http_client.c#DWCi_Http_SetHostinfo
 usa	ov030	0x2211ff8	arm	340	func_ov030_02211ff8	ov030_02211ff8_usa_DWCi_Http_AddResult	src/guided_codegen/usa/mw_calls_typed_ov030_02211ff8_usa_DWCi_Http_AddResult_arm.cpp#L15
 usa	ov030	0x2232084	arm	340	func_ov030_02232084	ov030_02232084_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetaplist.c#initGraphics
