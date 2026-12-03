@@ -1797,3 +1797,5 @@ usa	ov018	func_ov018_021fa0c8	0x21fa0c8	arm	248	ov018_021fa0c8_usa_CopyPresetMel
 usa	ov018	func_ov018_021fa1c0	0x21fa1c0	arm	236	ov018_021fa1c0_usa_CopyPresetBass
 usa	ov018	func_ov018_021fab04	0x21fab04	arm	320	ov018_021fab04_usa_FindMatchingGeneratorPhrases
 usa	ov018	func_ov018_021f7338	0x21f7338	arm	240	ov018_021f7338_usa_SetDefaultMusicControlPositions
+usa	ov019	func_ov019_021fb548	0x21fb548	arm	204	ov019_021fb548_usa_UpdateFrameSelectionControls
+usa	ov019	func_ov019_021f8960	0x21f8960	arm	132	ov019_021f8960_usa_InitializeEditorOverlayWidgets
