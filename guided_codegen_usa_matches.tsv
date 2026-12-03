@@ -1840,3 +1840,5 @@ usa	ov004	func_ov004_021e98b8	0x21e98b8	arm	836	ov004_021e98b8_usa_AdvanceTimedM
 usa	ov004	func_ov004_021e9490	0x21e9490	arm	856	ov004_021e9490_usa_AnimateMenuPageTransition
 usa	ov004	func_ov004_021e634c	0x21e634c	arm	300	ov004_021e634c_usa_PositionMenuListCursor
 usa	ov005	func_ov005_021ed528	0x21ed528	arm	92	ov005_021ed528_usa_GetTransferRecordInPair
+usa	ov005	func_ov005_021e0c84	0x21e0c84	arm	404	ov005_021e0c84_usa_InitializeTransferSceneRecords
+usa	ov018	func_ov018_021de4fc	0x21de4fc	arm	280	ov018_021de4fc_usa_PlayInstrumentPatternPreview
