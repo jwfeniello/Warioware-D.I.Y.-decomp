@@ -1731,3 +1731,5 @@ usa	ov005	func_ov005_021f0b54	0x21f0b54	arm	48	ov005_021f0b54_usa_GetTransferCol
 usa	ov005	func_ov005_021f0a24	0x21f0a24	arm	56	ov005_021f0a24_usa_GetTransferColumn0A24
 usa	ov005	func_ov005_021f0b84	0x21f0b84	arm	56	ov005_021f0b84_usa_GetTransferColumn0B84
 usa	ov005	func_ov005_021f0bbc	0x21f0bbc	arm	52	ov005_021f0bbc_usa_GetTransferColumn0BBC
+usa	ov005	func_ov005_021f2d08	0x21f2d08	arm	72	ov005_021f2d08_usa_IsTransferRecordScrolling
+usa	ov005	func_ov005_021f2b4c	0x21f2b4c	arm	444	ov005_021f2b4c_usa_UpdateTransferRecordScroll
