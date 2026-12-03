@@ -9807,6 +9807,7 @@ usa	main	0x206dfc4	arm	244	func_0206dfc4	main_0206dfc4_usa_sdk	tools/pokebw2/lib
 usa	main	0x20995d8	arm	244	func_020995d8	main_020995d8_usa_sdk	tools/NitroSDK/libraries/fs/src/fs_overlay.c#FS_StartOverlay
 usa	main	0x20a0474	arm	244	func_020a0474	main_020a0474_usa_sdk	tools/NitroSDK/libraries/wm/src/wm_ds.c#WmDataSharingReceiveCallback_Child
 usa	ov000	0x21e1a88	arm	244	func_ov000_021e1a88	ov000_021e1a88_usa_m2c_consensus_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov000_00000_arm.c#L100
+usa	ov002	0x21e9b38	arm	244	func_ov002_021e9b38	ov002_021e9b38_usa_SetPairedWidgetVisibility	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e9b38_usa_SetPairedWidgetVisibility_arm.cpp#L13
 usa	ov004	0x21dea48	arm	244	func_ov004_021dea48	ov004_021dea48_usa_DrawCenteredLabel	src/guided_codegen/usa/mw_calls_typed_size_ov004_021dea48_usa_DrawCenteredLabel_arm.cpp#L3
 usa	ov004	0x21e2fcc	arm	244	func_ov004_021e2fcc	ov004_021e2fcc_usa_ghidra	src/ghidra/usa/mw_calls_typed_ghidra_ov004_021e2fcc_usa_ghidra_arm.c#L71
 usa	ov005	0x21f0680	arm	244	func_ov005_021f0680	ov005_021f0680_usa_DrawTransferTimeRemaining	src/guided_codegen/usa/mw_calls_typed_size_ov005_021f0680_usa_DrawTransferTimeRemaining_arm.cpp#L16
@@ -11005,6 +11006,7 @@ usa	main	0x2093ab4	arm	156	func_02093ab4	main_02093ab4_usa_sdk	tools/NitroSDK/li
 usa	main	0x20988c0	arm	156	func_020988c0	main_020988c0_usa_sdk	tools/NitroSDK/libraries/fs/src/fs_archive.c#FS_SuspendArchive
 usa	main	0x20b04cc	arm	156	func_020b04cc	main_020b04cc_usa_sdk	tools/pokebw2/lib/msl/src/ansi_fp.c#__str2dec
 usa	ov002	0x21e2250	arm	156	func_ov002_021e2250	ov002_021e2250_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov002_00000_arm.c#L29
+usa	ov002	0x21e29a8	arm	156	func_ov002_021e29a8	ov002_021e29a8_usa_ApplySelectedWidgetMode	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e29a8_usa_ApplySelectedWidgetMode_arm.cpp#L11
 usa	ov002	0x21e65f4	arm	156	func_ov002_021e65f4	ov002_021e65f4_usa_call	src/mw_calls_size_arm.c#L716
 usa	ov004	0x21e735c	arm	156	func_ov004_021e735c	ov004_021e735c_usa_m2c_consensus_sweep_sp2p4_natural_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_consensus_ov004_00080_arm.c#L37
 usa	ov004	0x21e73f8	arm	156	func_ov004_021e73f8	ov004_021e73f8_usa_m2c_consensus_sweep_sp2p4_natural_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_consensus_ov004_00080_arm.c#L48
@@ -11081,6 +11083,8 @@ usa	main	0x209d984	arm	152	func_0209d984	main_0209d984_usa_sdk	tools/NitroSDK/li
 usa	main	0x20a4998	arm	152	func_020a4998	main_020a4998_usa_context	src/m2c_context/usa/mw_calls_m2c_context_usa_main_04320_arm.c#L26
 usa	main	0x20a5244	arm	152	func_020a5244	main_020a5244_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_cache.c#MBi_ReadFromCache
 usa	main	0x20acf44	arm	152	func_020acf44	main_020acf44_usa_sdk	tools/pokebw2/lib/msl/src/strtoul.c#strtoul
+usa	ov002	0x21e7668	arm	152	func_ov002_021e7668	ov002_021e7668_usa_ShowSceneSelectionControls	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e7668_usa_ShowSceneSelectionControls_arm.cpp#L12
+usa	ov002	0x21e8fe4	arm	152	func_ov002_021e8fe4	ov002_021e8fe4_usa_SetSceneTransitionMode	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e8fe4_usa_SetSceneTransitionMode_arm.cpp#L14
 usa	ov002	0x21eb1ec	arm	152	func_ov002_021eb1ec	ov002_021eb1ec_usa_call	src/mw_calls_extended_arm.c#L2465
 usa	ov004	0x21e38d4	arm	152	func_ov004_021e38d4	ov004_021e38d4_usa_hybrid	src/hybrid/usa/mw_calls_typed_size_ov004_021e38d4_usa_hybrid_arm.c#L42
 usa	ov005	0x21e9d5c	arm	152	func_ov005_021e9d5c	ov005_021e9d5c_usa_coord_pairs	src/guided_codegen/usa/mw_calls_typed_size_ov005_021e9d5c_usa_coord_pairs_arm.c#L75
