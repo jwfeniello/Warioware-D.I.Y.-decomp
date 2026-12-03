@@ -1,0 +1,56 @@
+typedef unsigned char u8;
+struct Pair {
+  int v[2];
+};
+extern "C" {
+extern u8 target_021a2d24[], target_021cad24[];
+extern int target_021a2c04, target_021a2be0, target_021a2b94, target_021a2c7c,
+    target_021a2cc4;
+extern Pair target_021ef7c0[];
+int target_0202da58(u8 *), target_0202a48c(u8 *, int, int),
+    target_021ec65c(u8 *);
+void target_02037bd4(u8 *, int, int, int, int),
+    target_021e63c8(u8 *, Pair, int), target_0202a478(u8 *, int, int, int),
+    target_020401b0(u8 *);
+}
+extern "C" int target_021ec6a8(u8 *);
+struct Flags {
+  u8 active : 1, flip : 1, other : 6;
+};
+extern "C" {
+void target_021eae70(u8 *, int), target_0200f274(u8 *, int),
+    target_0204263c(u8 *);
+}
+struct Ready {
+  u8 rest : 3, ready : 1, more : 4;
+};
+extern "C" {
+extern Pair target_020bfc00;
+extern u8 target_021a2b68;
+extern int target_021a2c60;
+void target_021ec7e4(u8 *), target_02042790(u8 *, u8 *),
+    target_0200ee2c(u8 *, int);
+int target_02040094(u8 *, int);
+}
+
+extern "C" void ov002_021e2ee8_usa_RefreshMenuPanelWhenReady(u8 *scene,
+                                                             u8 *widget) {
+  int count = *(int *)(scene + 0x2dc70);
+  if (count || !((Ready *)(scene + 0x2dc52))->ready || !scene[0x12a18]) {
+    if (count)
+      --*(int *)(scene + 0x2dc70);
+    return;
+  }
+  *(Pair *)(widget + 92) = target_020bfc00;
+  if (target_021a2b68 && !((Flags *)(scene + 0x2dc53))->active)
+    target_021ec7e4(scene);
+  if (target_021a2c04 == 0) {
+    target_02042790(scene + 0x12854, target_021a2d24 + 0x3000);
+    if (target_021a2c60 == 1)
+      target_0200ee2c(
+          scene + 0x10104,
+          !target_02040094(scene + 0x18128, *(int *)(scene + 0x21ab8)));
+    else
+      target_0200ee2c(scene + 0x10104, 1);
+  }
+}
