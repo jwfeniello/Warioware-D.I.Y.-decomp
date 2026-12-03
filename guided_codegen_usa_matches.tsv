@@ -1628,3 +1628,7 @@ usa	ov017	func_ov017_021fecd4	0x21fecd4	arm	540	ov017_021fecd4_usa_ConfigureObje
 usa	ov017	func_ov017_021f1ba0	0x21f1ba0	arm	364	ov017_021f1ba0_usa_ApplySelectionRectangle
 usa	ov017	func_ov017_021e9b2c	0x21e9b2c	arm	224	ov017_021e9b2c_usa_FillGraphicsEditorLayer
 usa	ov017	func_ov017_021eb18c	0x21eb18c	arm	308	ov017_021eb18c_usa_ToggleEditorAnimationMode
+usa	ov017	func_ov017_021f8a0c	0x21f8a0c	arm	388	ov017_021f8a0c_usa_OpenObjectFrameEditor
+usa	ov017	func_ov017_021f8e94	0x21f8e94	arm	344	ov017_021f8e94_usa_BeginObjectFrameCreation
+usa	ov017	func_ov017_021f8fec	0x21f8fec	arm	396	ov017_021f8fec_usa_AnimateFrameCreationCost
+usa	ov017	func_ov017_021f8c24	0x21f8c24	arm	552	ov017_021f8c24_usa_SelectObjectFrameSlot
