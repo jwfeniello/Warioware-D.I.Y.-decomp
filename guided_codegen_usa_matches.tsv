@@ -1686,3 +1686,5 @@ usa	ov021	func_ov021_021ea12c	0x21ea12c	arm	616	ov021_021ea12c_usa_UpdateAlterna
 usa	ov024	func_ov024_021ecf38	0x21ecf38	arm	612	ov024_021ecf38_usa_AdvanceSceneSelectionEntrance
 usa	ov024	func_ov024_021ed19c	0x21ed19c	arm	672	ov024_021ed19c_usa_AdvanceSceneSelectionExit
 usa	ov024	func_ov024_021ecb6c	0x21ecb6c	arm	528	ov024_021ecb6c_usa_PositionSceneSelectionActors
+usa	ov024	func_ov024_021ef180	0x21ef180	arm	128	ov024_021ef180_usa_SelectLowerBackgroundLayer
+usa	ov024	func_ov024_021ef2e0	0x21ef2e0	arm	224	ov024_021ef2e0_usa_UpdateLowerBackgroundLayer

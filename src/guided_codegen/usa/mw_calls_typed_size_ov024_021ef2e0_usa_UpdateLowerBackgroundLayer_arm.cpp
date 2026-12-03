@@ -1,0 +1,34 @@
+
+typedef unsigned char u8;
+struct Display {
+  u8 p[16];
+  unsigned primary;
+  u8 p2[0x124];
+  unsigned secondary;
+};
+extern "C" {
+extern Display target_020c94f4;
+const int extern target_021ef9a8[];
+int extern target_021f111c[];
+extern u8 target_021a0b48[];
+void target_02008a28(int, int, int, int), target_02008fac(u8 *, int, u8 *);
+}
+
+extern "C" void ov024_021ef2e0_usa_UpdateLowerBackgroundLayer(u8 *scene,
+                                                              int frame) {
+  if (!frame)
+    frame += *(int *)(scene + 0x4475c);
+  if (frame >= 12 && frame <= 16)
+    frame += 5 * *(int *)(scene + 0x4475c);
+  if (*(int *)(scene + 0x44764) != -1 && *(int *)(scene + 0x44764) == frame)
+    return;
+  if (frame < 0) {
+    target_020c94f4.secondary &= ~4;
+    *(int *)(scene + 0x44764) = -1;
+    return;
+  }
+  target_020c94f4.secondary |= 4;
+  target_02008a28(38, target_021f111c[target_021ef9a8[frame]], 0, 1);
+  target_02008fac(target_021a0b48, 0, scene + 0x42750 + frame * 20);
+  *(int *)(scene + 0x44764) = frame;
+}
