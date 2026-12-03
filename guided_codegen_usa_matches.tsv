@@ -1670,3 +1670,7 @@ usa	ov015	func_ov015_021e1860	0x21e1860	arm	244	ov015_021e1860_usa_RenderRulePre
 usa	ov015	func_ov015_021e02a4	0x21e02a4	arm	140	ov015_021e02a4_usa_ApplySelectedRuleFrame
 usa	ov023	func_ov023_021e9fd0	0x21e9fd0	arm	516	ov023_021e9fd0_usa_ArrangeStageTokens
 usa	ov023	func_ov023_021ea784	0x21ea784	arm	636	ov023_021ea784_usa_StartStageKeyframeTrack
+usa	ov023	func_ov023_021eb554	0x21eb554	arm	644	ov023_021eb554_usa_StartStageWaveTrack
+usa	ov023	func_ov023_021eb904	0x21eb904	arm	680	ov023_021eb904_usa_ShuffleStageSequence
+usa	ov023	func_ov023_021ec55c	0x21ec55c	arm	1440	ov023_021ec55c_usa_StartStageGroupEntrance
+usa	ov023	func_ov023_021eadc0	0x21eadc0	arm	1792	ov023_021eadc0_usa_StartStageParadeTracks
