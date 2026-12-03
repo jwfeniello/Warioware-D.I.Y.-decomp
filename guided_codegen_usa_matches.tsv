@@ -1513,3 +1513,6 @@ usa	ov016	func_ov016_021deecc	0x21deecc	arm	160	ov016_021deecc_usa_AdvanceSceneS
 usa	ov016	func_ov016_021e3684	0x21e3684	arm	320	ov016_021e3684_usa_RefreshScenePaletteWidgets
 usa	ov016	func_ov016_021e2d30	0x21e2d30	arm	328	ov016_021e2d30_usa_AnimateSceneWidgetExit
 usa	ov016	func_ov016_021e2abc	0x21e2abc	arm	344	ov016_021e2abc_usa_InitializeSceneSelectionWidgets
+usa	ov016	func_ov016_021e0810	0x21e0810	arm	372	ov016_021e0810_usa_UpdateSceneRecordProgress
+usa	ov016	func_ov016_021e0a94	0x21e0a94	arm	388	ov016_021e0a94_usa_DispatchSceneRecordAction
+usa	ov016	func_ov016_021e242c	0x21e242c	arm	392	ov016_021e242c_usa_ShowSceneRecordMessage
