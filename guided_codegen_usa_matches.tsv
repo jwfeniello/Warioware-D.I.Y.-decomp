@@ -1641,3 +1641,4 @@ usa	ov017	func_ov017_021fabe4	0x21fabe4	arm	552	ov017_021fabe4_usa_MoveFrameResi
 usa	ov017	func_ov017_021fa8dc	0x21fa8dc	arm	376	ov017_021fa8dc_usa_DragFrameResizeCursor
 usa	ov017	func_ov017_021fae0c	0x21fae0c	arm	516	ov017_021fae0c_usa_OpenObjectFrameCopyPrompt
 usa	ov017	func_ov017_021f952c	0x21f952c	arm	640	ov017_021f952c_usa_OpenFrameCopyConfirmation
+usa	ov017	func_ov017_021ff4e0	0x21ff4e0	arm	432	ov017_021ff4e0_usa_ShowObjectAnimationFrames
