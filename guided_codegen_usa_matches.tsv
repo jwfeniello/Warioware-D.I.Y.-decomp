@@ -1743,3 +1743,5 @@ usa	ov007	func_ov007_021e1a48	0x21e1a48	arm	316	ov007_021e1a48_usa_StartRecordSc
 usa	ov005	func_ov005_021f73f4	0x21f73f4	arm	388	ov005_021f73f4_usa_DragTransferScrollThumb
 usa	ov005	func_ov005_021f7578	0x21f7578	arm	300	ov005_021f7578_usa_ReleaseTransferScrollThumb
 usa	ov005	func_ov005_021f76a4	0x21f76a4	arm	252	ov005_021f76a4_usa_PageTransferScrollAtTouch
+usa	ov007	func_ov007_021e1b84	0x21e1b84	arm	484	ov007_021e1b84_usa_DragRecordScrollThumb
+usa	ov021	func_ov021_021e9270	0x21e9270	arm	488	ov021_021e9270_usa_InitializeStageIndicators
