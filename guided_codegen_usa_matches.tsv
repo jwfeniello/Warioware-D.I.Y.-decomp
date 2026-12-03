@@ -1805,3 +1805,8 @@ usa	ov004	func_ov004_021e9fa8	0x21e9fa8	arm	252	ov004_021e9fa8_usa_SetUpMenuTran
 usa	ov004	func_ov004_021e8a98	0x21e8a98	arm	232	ov004_021e8a98_usa_HandleMenuTransitionChoice
 usa	ov004	func_ov004_021e7b70	0x21e7b70	arm	144	ov004_021e7b70_usa_BeginMenuSlotTracking
 usa	ov004	func_ov004_021e7f0c	0x21e7f0c	arm	164	ov004_021e7f0c_usa_SelectAvailableMenuSlot
+usa	ov004	func_ov004_021e605c	0x21e605c	arm	208	ov004_021e605c_usa_SetUpMenuSlotLabel
+usa	ov004	func_ov004_021e5c2c	0x21e5c2c	arm	216	ov004_021e5c2c_usa_SetUpMenuListLabel
+usa	ov004	func_ov004_021e6a6c	0x21e6a6c	arm	224	ov004_021e6a6c_usa_StartMenuSlotTransition
+usa	ov004	func_ov004_021e5928	0x21e5928	arm	292	ov004_021e5928_usa_ShowMenuPageLabel
+usa	ov004	func_ov004_021e375c	0x21e375c	arm	136	ov004_021e375c_usa_ReadMenuSlotStates
