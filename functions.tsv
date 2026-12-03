@@ -9332,6 +9332,7 @@ usa	main	0x2076b54	arm	316	func_02076b54	main_02076b54_usa_sdk	tools/pokebw2/lib
 usa	main	0x207bc0c	arm	316	func_0207bc0c	main_0207bc0c_usa_sdk	tools/pokebw2/lib/nitrowifi/src/cps/cps.c#reg_arpcache
 usa	main	0x207c1e8	arm	316	func_0207c1e8	main_0207c1e8_usa_sdk	tools/pokebw2/lib/nitrowifi/src/cps/cps.c#send_udp
 usa	main	0x207cd80	arm	316	func_0207cd80	main_0207cd80_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#tcp_send_rst
+usa	ov002	0x21e2114	arm	316	func_ov002_021e2114	ov002_021e2114_usa_SelectMenuEntryTab	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e2114_usa_SelectMenuEntryTab_arm.cpp#L14
 usa	ov008	0x21dfc30	arm	316	func_ov008_021dfc30	ov008_021dfc30_usa_ReleaseSceneResources	src/guided_codegen/usa/mw_calls_typed_size_ov008_021dfc30_usa_ReleaseSceneResources_arm.cpp#L20
 usa	ov012	0x21e7014	arm	316	func_ov012_021e7014	ov012_021e7014_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_ov012_00080_arm.c#L49
 usa	ov017	0x21e7fa8	arm	316	func_ov017_021e7fa8	ov017_021e7fa8_usa_m2c_records_members_sweep_sp2p4_natural_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_records_members_ov017_00040_arm.c#L171
@@ -9479,6 +9480,7 @@ usa	main	0x204a028	arm	288	func_0204a028	main_0204a028_usa_BranchOnPointInSlot	s
 usa	main	0x2070124	arm	288	func_02070124	main_02070124_usa_gamespy	tools/GameSpy/src/GameSpy/natneg/natneg.c#SendPingPacket
 usa	main	0x207d620	arm	288	func_0207d620	main_0207d620_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#dispatch_tcp
 usa	main	0x208579c	arm	288	func_0208579c	main_0208579c_usa_sdk	tools/NitroWiFi/libraries/wcm/src/system.c#WcmConfigure
+usa	ov002	0x21eafa8	arm	288	func_ov002_021eafa8	ov002_021eafa8_usa_ShowEntryScoreDigits	src/guided_codegen/usa/mw_calls_typed_size_ov002_021eafa8_usa_ShowEntryScoreDigits_arm.cpp#L17
 usa	ov004	0x21e4f64	arm	288	func_ov004_021e4f64	ov004_021e4f64_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov004_00040_arm.c#L25
 usa	ov005	0x21e7444	arm	288	func_ov005_021e7444	ov005_021e7444_usa_HandleTransferMenuSelection	src/guided_codegen/usa/mw_calls_typed_size_ov005_021e7444_usa_HandleTransferMenuSelection_arm.cpp#L23
 usa	ov005	0x21eeaa0	arm	288	func_ov005_021eeaa0	ov005_021eeaa0_usa_SetupScenePrompt	src/guided_codegen/usa/mw_calls_typed_size_ov005_021eeaa0_usa_SetupScenePrompt_arm.cpp#L12
