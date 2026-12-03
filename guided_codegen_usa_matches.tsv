@@ -1677,3 +1677,5 @@ usa	ov023	func_ov023_021eadc0	0x21eadc0	arm	1792	ov023_021eadc0_usa_StartStagePa
 usa	ov023	func_ov023_021eaa00	0x21eaa00	arm	280	ov023_021eaa00_usa_AnimateStageTokens
 usa	ov023	func_ov023_021edba4	0x21edba4	arm	576	ov023_021edba4_usa_ApplyStageBackgroundCue
 usa	ov023	func_ov023_021e8e30	0x21e8e30	arm	988	ov023_021e8e30_usa_InitializeStageSceneWidgets
+usa	ov018	func_ov018_021e01e4	0x21e01e4	arm	440	ov018_021e01e4_usa_StartPanelScrollTracks
+usa	ov025	func_ov025_021ea85c	0x21ea85c	arm	1068	ov025_021ea85c_usa_StartCuedSpriteTrack

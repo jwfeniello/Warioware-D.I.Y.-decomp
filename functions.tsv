@@ -8501,6 +8501,7 @@ usa	ov018	0x21ec4d4	arm	1076	func_ov018_021ec4d4	ov018_021ec4d4_usa_m2c_abi_swee
 usa	ov019	0x220672c	arm	1076	func_ov019_0220672c	ov019_0220672c_usa_recovered_types	src/guided_codegen/usa/mw_calls_typed_size_ov019_0220672c_usa_recovered_types_arm.c#L48
 usa	main	0x201e4dc	arm	1068	func_0201e4dc	main_0201e4dc_usa_UpdateChannelState	src/guided_codegen/usa/mw_calls_typed_size_main_0201e4dc_usa_UpdateChannelState_arm.cpp#L32
 usa	main	0x2075558	arm	1068	func_02075558	main_02075558_usa_sdk	tools/pokebw2/lib/dwc/src/serverbrowsing/sb_serverlist.c#ProcessMainListData
+usa	ov025	0x21ea85c	arm	1068	func_ov025_021ea85c	ov025_021ea85c_usa_StartCuedSpriteTrack	src/guided_codegen/usa/mw_calls_typed_size_ov025_021ea85c_usa_StartCuedSpriteTrack_arm.cpp#L19
 usa	ov030	0x2220b54	arm	1068	func_ov030_02220b54	ov030_02220b54_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_ProcessOptMinComp
 usa	main	0x2082d44	arm	1052	func_02082d44	main_02082d44_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/md5.c#CPSi_md5_block
 usa	main	0x2019254	arm	1048	func_02019254	main_02019254_usa_DecodeRecordBlock	src/guided_codegen/usa/mw_calls_typed_size_main_02019254_usa_DecodeRecordBlock_arm.cpp#L23
@@ -8988,6 +8989,7 @@ usa	ov026	0x21eac84	arm	444	func_ov026_021eac84	ov026_021eac84_usa_SetSceneSprit
 usa	ov030	0x221ea94	arm	444	func_ov030_0221ea94	ov030_0221ea94_usa_SendReservationCommand	src/guided_codegen/usa/mw_calls_typed_ov030_0221ea94_usa_SendReservationCommand_arm.cpp#L9
 usa	main	0x208f860	arm	440	func_0208f860	main_0208f860_usa_sdk	tools/NitroSDK/libraries/fx/src/fx_atan.c#FX_Atan2
 usa	main	0x209a214	arm	440	func_0209a214	main_0209a214_usa_sdk	tools/NitroSDK/libraries/dgt/src/hmac.c#HmacCalc
+usa	ov018	0x21e01e4	arm	440	func_ov018_021e01e4	ov018_021e01e4_usa_StartPanelScrollTracks	src/guided_codegen/usa/mw_calls_typed_size_ov018_021e01e4_usa_StartPanelScrollTracks_arm.cpp#L17
 usa	ov019	0x21e38b0	arm	440	func_ov019_021e38b0	ov019_021e38b0_usa_point_update	src/guided_codegen/usa/mw_calls_typed_o2p_ov019_021e38b0_usa_point_update_arm.c#L5278
 usa	ov019	0x21ef94c	arm	440	func_ov019_021ef94c	ov019_021ef94c_usa_m2c_consensus_sweep_sp2p4_aggregate	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov019_00080_arm.c#L89
 usa	ov023	0x21eab18	arm	440	func_ov023_021eab18	ov023_021eab18_usa_cache_types	src/cache_types/usa/mw_calls_typed_size_ov023_021eab18_usa_cache_types_arm.c#L114
