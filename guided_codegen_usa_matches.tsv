@@ -1766,3 +1766,6 @@ usa	ov018	func_ov018_021eb994	0x21eb994	arm	468	ov018_021eb994_usa_PlayMelodicTr
 usa	ov018	func_ov018_021ec0dc	0x21ec0dc	arm	520	ov018_021ec0dc_usa_StartAnimatedSoundNotes
 usa	ov018	func_ov018_021eb670	0x21eb670	arm	804	ov018_021eb670_usa_SelectMusicEditorTrack
 usa	ov018	func_ov018_021ef088	0x21ef088	arm	320	ov018_021ef088_usa_DragTempoSlider
+usa	ov013	func_ov013_021e0110	0x21e0110	arm	500	ov013_021e0110_usa_SelectPreviewScenePage
+usa	ov013	func_ov013_021e06a0	0x21e06a0	arm	228	ov013_021e06a0_usa_ResetPreviewPlayback
+usa	ov013	func_ov013_021e08d8	0x21e08d8	arm	312	ov013_021e08d8_usa_ActivatePreviewPageButton

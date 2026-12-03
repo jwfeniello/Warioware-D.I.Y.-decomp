@@ -1,0 +1,54 @@
+typedef unsigned char u8;
+struct Widget {
+  u8 pad[0x164];
+  unsigned short low : 10, priority : 2, top : 4;
+  u8 tail[14];
+};
+extern "C" {
+extern u8 target_021a0ad0[], target_021a2760[];
+void target_02008fac(u8 *, int, void *), target_0200ea20(u8 *, int),
+    target_02017330(u8 *), target_021e1684(u8 *);
+int target_021e2044(u8 *);
+u8 *target_0200c3cc(u8 *, int);
+}
+static inline void setWidgetPriority(Widget *w, int value) {
+  w->priority = (u8)value;
+}
+
+extern "C" void ov013_021e0110_usa_SelectPreviewScenePage(u8 *s) {
+  *(int *)(s + 0x18624) = *(short *)(s + 0x265e);
+  for (int i = 0; i < 2; ++i) {
+    int sel = *(int *)(s + 0x18624);
+    Widget *w = ((Widget *)(s + 0x2670)) + i;
+    setWidgetPriority(w, i != sel);
+  }
+  target_02008fac(target_021a0ad0, 0, s + 0x2528 + *(int *)(s + 0x18624) * 20);
+  switch (*(int *)(s + 0x18624)) {
+  case 0:
+    target_0200ea20(s + 0x2ff0, 1);
+    target_0200ea20(s + 0x5798, 0);
+    target_0200ea20(s + 0x6ff0, 1);
+    if (target_021e2044(s)) {
+      target_0200ea20(s + 0x5b50, 1);
+      target_0200ea20(s + 0x5d98, 0);
+    } else {
+      target_0200ea20(s + 0x5b50, 0);
+      target_0200ea20(s + 0x5d98, 1);
+    }
+    target_0200ea20(s + 0x6150, 0);
+    *(u8 **)(s + 0x2324) = target_0200c3cc(target_021a2760, 0xd0001);
+    break;
+  case 1:
+    target_0200ea20(s + 0x2ff0, 0);
+    target_0200ea20(s + 0x5798, 1);
+    target_0200ea20(s + 0x6ff0, 0);
+    target_0200ea20(s + 0x5b50, 0);
+    target_0200ea20(s + 0x5d98, 0);
+    target_0200ea20(s + 0x6150, 1);
+    *(u8 **)(s + 0x2324) = target_0200c3cc(target_021a2760, 0xd0000);
+    break;
+  }
+  target_02017330(s + 0x22e4);
+  s[0x2334] = 1;
+  target_021e1684(s);
+}
