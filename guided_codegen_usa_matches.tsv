@@ -1390,3 +1390,8 @@ usa	ov014	func_ov014_021e0084	0x21e0084	arm	380	ov014_021e0084_usa_ShowRecordCon
 usa	ov002	func_ov002_021e4300	0x21e4300	arm	328	ov002_021e4300_usa_ShowShopRecordResult
 usa	ov012	func_ov012_021e332c	0x21e332c	arm	396	ov012_021e332c_usa_ConfirmEditorRecordSlot
 usa	ov017	func_ov017_021f9248	0x21f9248	arm	516	ov017_021f9248_usa_ConfirmAnimationRecordSlot
+usa	ov004	func_ov004_021e4c04	0x21e4c04	arm	48	ov004_021e4c04_usa_SetSelectedItemFlag
+usa	ov005	func_ov005_02202b54	0x2202b54	arm	60	ov005_02202b54_usa_IsTransferWidgetActive
+usa	ov005	func_ov005_02202b90	0x2202b90	arm	60	ov005_02202b90_usa_IsTransferWidgetInactive
+usa	ov005	func_ov005_021efb34	0x21efb34	arm	68	ov005_021efb34_usa_HasTransferRecordName
+usa	ov005	func_ov005_021efb78	0x21efb78	arm	68	ov005_021efb78_usa_HasTransferRecordName
