@@ -1674,3 +1674,6 @@ usa	ov023	func_ov023_021eb554	0x21eb554	arm	644	ov023_021eb554_usa_StartStageWav
 usa	ov023	func_ov023_021eb904	0x21eb904	arm	680	ov023_021eb904_usa_ShuffleStageSequence
 usa	ov023	func_ov023_021ec55c	0x21ec55c	arm	1440	ov023_021ec55c_usa_StartStageGroupEntrance
 usa	ov023	func_ov023_021eadc0	0x21eadc0	arm	1792	ov023_021eadc0_usa_StartStageParadeTracks
+usa	ov023	func_ov023_021eaa00	0x21eaa00	arm	280	ov023_021eaa00_usa_AnimateStageTokens
+usa	ov023	func_ov023_021edba4	0x21edba4	arm	576	ov023_021edba4_usa_ApplyStageBackgroundCue
+usa	ov023	func_ov023_021e8e30	0x21e8e30	arm	988	ov023_021e8e30_usa_InitializeStageSceneWidgets
