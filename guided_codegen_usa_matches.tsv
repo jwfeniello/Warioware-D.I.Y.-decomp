@@ -1531,3 +1531,4 @@ usa	ov014	func_ov014_021e1c78	0x21e1c78	arm	352	ov014_021e1c78_usa_SelectRecordT
 usa	ov027	func_ov027_021e1310	0x21e1310	arm	212	ov027_021e1310_usa_RefreshSignedLevelIndicator
 usa	ov027	func_ov027_021e04c4	0x21e04c4	arm	212	ov027_021e04c4_usa_PlaySelectedSoundPreview
 usa	ov027	func_ov027_021e0140	0x21e0140	arm	228	ov027_021e0140_usa_SelectAudioPlaybackMode
+usa	ov027	func_ov027_021e0224	0x21e0224	arm	344	ov027_021e0224_usa_ChangeSoundPreviewBank
