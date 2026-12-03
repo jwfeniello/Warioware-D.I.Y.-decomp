@@ -10,7 +10,7 @@ The recovered C and C++ code is in [src](src). Use the [function index](function
 
 ## Progress
 
-The USA build matches **61.83%** of ARM9 function bytes (1,355,554 of 2,192,410), across 8,986 functions.
+The USA build matches **61.89%** of ARM9 function bytes (1,356,778 of 2,192,410), across 8,987 functions.
 The [progress report](https://github.com/jwfeniello/Warioware-D.I.Y.-decomp/actions/workflows/usa-report.yml) includes game code and the [SDK and middleware sources](docs/libraries.md).
 
 ## Build
