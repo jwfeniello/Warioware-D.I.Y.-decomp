@@ -8678,6 +8678,7 @@ usa	ov030	0x221bb94	arm	644	func_ov030_0221bb94	ov030_0221bb94_usa_sdk	tools/Nit
 usa	ov030	0x224a32c	arm	644	func_ov030_0224a32c	ov030_0224a32c_usa_DownloadResponseList	src/guided_codegen/usa/mw_calls_typed_ov030_0224a32c_usa_DownloadResponseList_arm.cpp#L24
 usa	main	0x209a6dc	arm	640	func_0209a6dc	main_0209a6dc_usa_sdk	tools/NitroSDK/libraries/spi/src/tp.c#TPi_TpCallback
 usa	ov017	0x21f952c	arm	640	func_ov017_021f952c	ov017_021f952c_usa_OpenFrameCopyConfirmation	src/guided_codegen/usa/mw_calls_typed_size_ov017_021f952c_usa_OpenFrameCopyConfirmation_arm.cpp#L26
+usa	ov017	0x21fd7f8	arm	640	func_ov017_021fd7f8	ov017_021fd7f8_usa_OpenFrameSizePicker	src/guided_codegen/usa/mw_calls_typed_size_ov017_021fd7f8_usa_OpenFrameSizePicker_arm.cpp#L19
 usa	ov030	0x221735c	arm	640	func_ov030_0221735c	ov030_0221735c_usa_ProcessFriendsMatch	src/guided_codegen/usa/mw_calls_typed_ov030_0221735c_usa_ProcessFriendsMatch_arm.cpp#L11
 usa	ov030	0x2235870	arm	640	func_ov030_02235870	ov030_02235870_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov030_01040_arm.c#L73
 usa	main	0x20af874	arm	636	func_020af874	main_020af874_usa_sdk	tools/pokebw2/lib/msl/src/math/k_sin.c#__kernel_sin
