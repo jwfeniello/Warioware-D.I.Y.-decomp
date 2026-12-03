@@ -1792,3 +1792,6 @@ usa	ov018	func_ov018_021fa498	0x21fa498	arm	272	ov018_021fa498_usa_ChooseGenerat
 usa	ov018	func_ov018_021fa330	0x21fa330	arm	360	ov018_021fa330_usa_TransposeGeneratedNotes
 usa	ov018	func_ov018_021f7b48	0x21f7b48	arm	600	ov018_021f7b48_usa_InitializeSongGenerator
 usa	ov018	func_ov018_021f7fec	0x21f7fec	arm	1340	ov018_021f7fec_usa_SetUpSongGeneratorControls
+usa	ov018	func_ov018_021faf94	0x21faf94	arm	356	ov018_021faf94_usa_ChooseGeneratorChordTone
+usa	ov018	func_ov018_021fa0c8	0x21fa0c8	arm	248	ov018_021fa0c8_usa_CopyPresetMelody
+usa	ov018	func_ov018_021fa1c0	0x21fa1c0	arm	236	ov018_021fa1c0_usa_CopyPresetBass
