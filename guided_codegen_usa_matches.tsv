@@ -1824,3 +1824,6 @@ usa	ov004	func_ov004_021e45d8	0x21e45d8	arm	396	ov004_021e45d8_usa_UpdateMenuZoo
 usa	ov004	func_ov004_021e2640	0x21e2640	arm	416	ov004_021e2640_usa_ResetMenuModeWidgets
 usa	ov004	func_ov004_021e42a4	0x21e42a4	arm	820	ov004_021e42a4_usa_DrawMenuStorageOptions
 usa	ov019	func_ov019_021e31d0	0x21e31d0	arm	316	ov019_021e31d0_usa_SetEditorPanelInputDisabled
+usa	ov000	func_ov000_021e126c	0x21e126c	arm	336	ov000_021e126c_usa_ShowTimedIntroCaption
+usa	ov012	func_ov012_021e2acc	0x21e2acc	arm	248	ov012_021e2acc_usa_ResetCreationPreviewControls
+usa	ov004	func_ov004_021e33e0	0x21e33e0	arm	892	ov004_021e33e0_usa_LoadMenuTextCollections
