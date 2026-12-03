@@ -1601,3 +1601,5 @@ usa	ov002	func_ov002_021e7d4c	0x21e7d4c	arm	572	ov002_021e7d4c_usa_SelectMenuCat
 usa	ov002	func_ov002_021e7f88	0x21e7f88	arm	420	ov002_021e7f88_usa_SelectSingleMenuOption
 usa	ov002	func_ov002_021e7ba8	0x21e7ba8	arm	420	ov002_021e7ba8_usa_SelectFourOptionMenuEntry
 usa	ov002	func_ov002_021e77a8	0x21e77a8	arm	268	ov002_021e77a8_usa_ShowPendingMenuNotification
+usa	ov002	func_ov002_021ea950	0x21ea950	arm	412	ov002_021ea950_usa_DisplayMenuStatRows
+usa	ov002	func_ov002_021eb0c8	0x21eb0c8	arm	292	ov002_021eb0c8_usa_DisplayMenuNumber
