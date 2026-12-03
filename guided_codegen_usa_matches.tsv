@@ -1635,3 +1635,4 @@ usa	ov017	func_ov017_021f8c24	0x21f8c24	arm	552	ov017_021f8c24_usa_SelectObjectF
 usa	ov017	func_ov017_021fa038	0x21fa038	arm	520	ov017_021fa038_usa_OpenFrameCopyGrid
 usa	ov017	func_ov017_021fa240	0x21fa240	arm	328	ov017_021fa240_usa_SelectFrameCopySource
 usa	ov017	func_ov017_021fa388	0x21fa388	arm	536	ov017_021fa388_usa_ConfirmFrameCopySize
+usa	ov017	func_ov017_021fb010	0x21fb010	arm	584	ov017_021fb010_usa_CopyAnimationBetweenObjects

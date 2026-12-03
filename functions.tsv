@@ -8726,6 +8726,7 @@ usa	ov020	0x21e7234	arm	588	func_ov020_021e7234	ov020_021e7234_usa_SelectMixedRo
 usa	ov026	0x21e8080	arm	588	func_ov026_021e8080	ov026_021e8080_usa_m2c_records_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_records_ov026_00000_arm.c#L104
 usa	main	0x20621fc	arm	584	func_020621fc	main_020621fc_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiConnect.c#gpiSendNewuser
 usa	main	0x206f7cc	arm	584	func_0206f7cc	main_0206f7cc_usa_sdk	tools/pokebw2/lib/dwc/src/natneg/NATify.c#DetermineNatType
+usa	ov017	0x21fb010	arm	584	func_ov017_021fb010	ov017_021fb010_usa_CopyAnimationBetweenObjects	src/guided_codegen/usa/mw_calls_typed_size_ov017_021fb010_usa_CopyAnimationBetweenObjects_arm.cpp#L25
 usa	ov019	0x220044c	arm	584	func_ov019_0220044c	ov019_0220044c_usa_LoadEditorFramePicker	src/guided_codegen/usa/mw_calls_typed_size_ov019_0220044c_usa_LoadEditorFramePicker_arm.cpp#L37
 usa	ov030	0x2213e14	arm	584	func_ov030_02213e14	ov030_02213e14_usa_SvlParseHttp	src/guided_codegen/usa/mw_calls_typed_ov030_02213e14_usa_SvlParseHttp_arm.cpp#L14
 usa	ov030	0x221b94c	arm	584	func_ov030_0221b94c	ov030_0221b94c_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_GT2ConnectAttemptCallback
