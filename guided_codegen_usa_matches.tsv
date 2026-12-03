@@ -1690,3 +1690,6 @@ usa	ov024	func_ov024_021ef180	0x21ef180	arm	128	ov024_021ef180_usa_SelectLowerBa
 usa	ov024	func_ov024_021ef2e0	0x21ef2e0	arm	224	ov024_021ef2e0_usa_UpdateLowerBackgroundLayer
 usa	ov026	func_ov026_021ebcac	0x21ebcac	arm	452	ov026_021ebcac_usa_ShowSceneActorsAndBackgrounds
 usa	ov012	func_ov012_021e75e4	0x21e75e4	arm	664	ov012_021e75e4_usa_RenderObjectThumbnail
+usa	ov007	func_ov007_021e2a44	0x21e2a44	arm	368	ov007_021e2a44_usa_PlayRecordSequenceVoice
+usa	ov007	func_ov007_021e28b0	0x21e28b0	arm	404	ov007_021e28b0_usa_PlayRecordInstrumentVoice
+usa	ov007	func_ov007_021e2140	0x21e2140	arm	228	ov007_021e2140_usa_DragRecordVolumeSlider

@@ -1,0 +1,45 @@
+typedef unsigned char u8;
+extern "C" {
+extern u8 *target_021cb850, target_021e41f8[], target_0219f010[];
+extern signed char target_021e41f0[];
+void target_02011960(u8 *, int, int),
+    target_0208e9f8(u8 *, int, int, int, int, int), target_0208c368(u8 *, int),
+    target_0208c3d0(u8 *, int, int), target_0208c3f0(u8 *, int),
+    target_0208c3b0(u8 *, int, int);
+int target_020346b8(int, int), target_02034698(int, int);
+}
+
+struct Editor {
+  u8 pad[0x11fb0];
+  u8 *record;
+};
+
+extern "C" void ov007_021e2a44_usa_PlayRecordSequenceVoice(u8 *s, int track,
+                                                           int sequence,
+                                                           int note) {
+  u8 strength;
+  u8 pan;
+
+  u8 *voice = (*(u8 **)(s + 0x11fb0)) + 0x107 + track * 0x114;
+  strength = voice[0x104];
+  u8 level = (target_021e41f8[strength] * (*(int *)(s + 0x11f34))) >> 12;
+  pan = voice[0x109];
+  if (level) {
+    if (pan <= 2)
+      target_02011960(s + 0xaa84, 0, 1);
+    if (pan >= 2)
+      target_02011960(s + 0xabf4, 0, 1);
+  }
+  if (strength)
+    *(int *)(s + 0x11f50) = strength << 12;
+  if (*(int *)(s + 0x11f50) > 16384)
+    *(int *)(s + 0x11f50) = 16384;
+  if (target_0219f010[208]) {
+    target_0208e9f8(s + 0xf348, sequence, -1, -1, 6, note + voice[0x10e] * 14);
+    target_0208c368(s + 0xf348, level);
+    target_0208c3d0(s + 0xf348, 65535, target_021e41f0[pan]);
+    int tempo = ((*(u8 **)(s + 0x11fb0)))[257];
+    tempo = tempo == -1 ? 120 : tempo * 10 + 60;
+    target_0208c3f0(s + 0xf348, (unsigned short)((tempo << 8) / 120));
+  }
+}
