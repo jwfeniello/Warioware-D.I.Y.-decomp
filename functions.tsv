@@ -8661,6 +8661,7 @@ usa	ov030	0x221a080	arm	676	func_ov030_0221a080	ov030_0221a080_usa_sdk	tools/pok
 usa	main	0x20440cc	arm	672	func_020440cc	main_020440cc_usa_InitializeWidgetGroups	src/guided_codegen/usa/mw_calls_typed_size_main_020440cc_usa_InitializeWidgetGroups_arm.cpp#L27
 usa	main	0x204b8f8	arm	672	func_0204b8f8	main_0204b8f8_usa_stores	src/object_expressions/usa/mw_calls_typed_size_main_0204b8f8_usa_stores_arm.c#L43
 usa	ov011	0x21e3190	arm	672	func_ov011_021e3190	ov011_021e3190_usa_recovered_types	src/guided_codegen/usa/mw_calls_typed_ov011_021e3190_usa_recovered_types_arm.c#L68
+usa	ov024	0x21ed19c	arm	672	func_ov024_021ed19c	ov024_021ed19c_usa_AdvanceSceneSelectionExit	src/guided_codegen/usa/mw_calls_typed_size_ov024_021ed19c_usa_AdvanceSceneSelectionExit_arm.cpp#L28
 usa	ov030	0x222e200	arm	672	func_ov030_0222e200	ov030_0222e200_usa_sdk	tools/pokebw2/lib/dwcutilui/src/move.c#taskFramework
 usa	main	0x20a1a04	arm	668	func_020a1a04	main_020a1a04_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_parent.c#MBi_CommParentSendBlock
 usa	main	0x206147c	arm	664	func_0206147c	main_0206147c_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiCallback.c#gpiCallCallback
@@ -8712,6 +8713,7 @@ usa	ov030	0x2213ad8	arm	616	func_ov030_02213ad8	ov030_02213ad8_usa_sdk	tools/pok
 usa	main	0x2071844	arm	612	func_02071844	main_02071844_usa_gamespy	tools/GameSpy/src/GameSpy/qr2/qr2.c#qr_build_partial_query_reply
 usa	main	0x20863d8	arm	612	func_020863d8	main_020863d8_usa_sdk	tools/NitroWiFi/libraries/wcm/src/system.c#WcmWmcbConnect
 usa	ov012	0x21e787c	arm	612	func_ov012_021e787c	ov012_021e787c_usa_DrawCreationModeBackgrounds	src/guided_codegen/usa/mw_calls_typed_size_ov012_021e787c_usa_DrawCreationModeBackgrounds_arm.cpp#L16
+usa	ov024	0x21ecf38	arm	612	func_ov024_021ecf38	ov024_021ecf38_usa_AdvanceSceneSelectionEntrance	src/guided_codegen/usa/mw_calls_typed_size_ov024_021ecf38_usa_AdvanceSceneSelectionEntrance_arm.cpp#L28
 usa	ov002	0x21e6104	arm	608	func_ov002_021e6104	ov002_021e6104_usa_AnimateMenuTileExit	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e6104_usa_AnimateMenuTileExit_arm.cpp#L18
 usa	ov004	0x21e657c	arm	608	func_ov004_021e657c	ov004_021e657c_usa_m2c_register	src/m2c_register/usa/mw_calls_m2c_register_size_usa_ov004_00040_arm.c#L28
 usa	ov005	0x21ec2e0	arm	608	func_ov005_021ec2e0	ov005_021ec2e0_usa_ReadTransferQueryResults	src/guided_codegen/usa/mw_calls_typed_size_ov005_021ec2e0_usa_ReadTransferQueryResults_arm.cpp#L33
@@ -8813,6 +8815,7 @@ usa	ov017	0x21fca90	arm	528	func_ov017_021fca90	ov017_021fca90_usa_AnimateObject
 usa	ov019	0x21eb648	arm	528	func_ov019_021eb648	ov019_021eb648_usa_recovered_types	src/guided_codegen/usa/mw_calls_typed_ov019_021eb648_usa_recovered_types_arm.c#L89
 usa	ov019	0x21fd060	arm	528	func_ov019_021fd060	ov019_021fd060_usa_m2c_consensus_integers_sweep_sp2p4_boolean	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_integers_ov019_00200_arm.c#L40
 usa	ov024	0x21ec710	arm	528	func_ov024_021ec710	ov024_021ec710_usa_m2c_consensus_tables_sweep_sp2p4_array5	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_tables_ov024_00000_arm.c#L93
+usa	ov024	0x21ecb6c	arm	528	func_ov024_021ecb6c	ov024_021ecb6c_usa_PositionSceneSelectionActors	src/guided_codegen/usa/mw_calls_typed_size_ov024_021ecb6c_usa_PositionSceneSelectionActors_arm.cpp#L11
 usa	ov030	0x2236a88	arm	528	func_ov030_02236a88	ov030_02236a88_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetlist.c#setOffset
 usa	main	0x207d740	arm	524	func_0207d740	main_0207d740_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#dispatch_udp
 usa	main	0x2084844	arm	524	func_02084844	main_02084844_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/biginteger.c#CPSi_big_montpower
