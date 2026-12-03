@@ -1591,3 +1591,4 @@ usa	ov002	func_ov002_021ea33c	0x21ea33c	arm	484	ov002_021ea33c_usa_RefreshEntryA
 usa	ov002	func_ov002_021e27d4	0x21e27d4	arm	468	ov002_021e27d4_usa_HighlightSelectedMenuMode
 usa	ov002	func_ov002_021ec888	0x21ec888	arm	448	ov002_021ec888_usa_AdvanceMenuMusicSequence
 usa	ov002	func_ov002_021eca48	0x21eca48	arm	272	ov002_021eca48_usa_ConfigureMenuMusicTrack
+usa	ov012	func_ov012_021e4f44	0x21e4f44	arm	392	ov012_021e4f44_usa_CheckSelectedSlotsCapacity

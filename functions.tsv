@@ -9077,6 +9077,7 @@ usa	main	0x205cc78	arm	392	func_0205cc78	main_0205cc78_usa_gamespy	tools/GameSpy
 usa	main	0x2060090	arm	392	func_02060090	main_02060090_usa_sdk	tools/pokebw2/lib/dwc/src/gp/gpiBuddy.c#gpiSendBuddyMessage
 usa	main	0x2087284	arm	392	func_02087284	main_02087284_usa_sdk	tools/NitroWiFi/libraries/wcm/src/cpsif.c#WCM_SendDCFDataEx
 usa	main	0x208f208	arm	392	func_0208f208	main_0208f208_usa_sdk	tools/NitroSystem/libraries/snd/src/output_effect.c#SurroundProc
+usa	ov012	0x21e4f44	arm	392	func_ov012_021e4f44	ov012_021e4f44_usa_CheckSelectedSlotsCapacity	src/guided_codegen/usa/mw_calls_typed_size_ov012_021e4f44_usa_CheckSelectedSlotsCapacity_arm.cpp#L21
 usa	ov016	0x21e242c	arm	392	func_ov016_021e242c	ov016_021e242c_usa_ShowSceneRecordMessage	src/guided_codegen/usa/mw_calls_typed_size_ov016_021e242c_usa_ShowSceneRecordMessage_arm.cpp#L16
 usa	ov017	0x21ef840	arm	392	func_ov017_021ef840	ov017_021ef840_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov017_00160_arm.c#L64
 usa	ov017	0x21fbe48	arm	392	func_ov017_021fbe48	ov017_021fbe48_usa_CommitEditedName	src/guided_codegen/usa/mw_calls_typed_size_ov017_021fbe48_usa_CommitEditedName_arm.cpp#L22
