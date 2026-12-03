@@ -1612,3 +1612,5 @@ usa	ov012	func_ov012_021e9768	0x21e9768	arm	284	ov012_021e9768_usa_UpdateCreatio
 usa	ov012	func_ov012_021e9bf4	0x21e9bf4	arm	204	ov012_021e9bf4_usa_StartSongTrackPreview
 usa	ov012	func_ov012_021e904c	0x21e904c	arm	256	ov012_021e904c_usa_PositionSongPreviewCursor
 usa	ov012	func_ov012_021e95a0	0x21e95a0	arm	456	ov012_021e95a0_usa_UpdateSlotCountDigits
+usa	ov012	func_ov012_021e9884	0x21e9884	arm	652	ov012_021e9884_usa_RefreshCreationModeScreen
+usa	ov012	func_ov012_021e787c	0x21e787c	arm	612	ov012_021e787c_usa_DrawCreationModeBackgrounds
