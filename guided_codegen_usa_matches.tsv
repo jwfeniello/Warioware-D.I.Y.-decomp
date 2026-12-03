@@ -1376,3 +1376,5 @@ usa	ov019	func_ov019_021e630c	0x21e630c	arm	4576	ov019_021e630c_usa_CommitEditor
 usa	ov019	func_ov019_021f920c	0x21f920c	arm	576	ov019_021f920c_usa_LoadEditorComparisonPreview
 usa	ov019	func_ov019_021f944c	0x21f944c	arm	520	ov019_021f944c_usa_LoadEditorObjectPreview
 usa	ov019	func_ov019_021ec05c	0x21ec05c	arm	2996	ov019_021ec05c_usa_OpenEditorModePanel
+usa	ov019	func_ov019_021e42c0	0x21e42c0	arm	828	ov019_021e42c0_usa_RefreshEditorPlaybackControls
+usa	ov019	func_ov019_021e608c	0x21e608c	arm	544	ov019_021e608c_usa_CopyEditorRecordSlot
