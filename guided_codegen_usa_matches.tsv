@@ -1647,3 +1647,4 @@ usa	ov017	func_ov017_021fd7f8	0x21fd7f8	arm	640	ov017_021fd7f8_usa_OpenFrameSize
 usa	ov017	func_ov017_021ec6c8	0x21ec6c8	arm	460	ov017_021ec6c8_usa_PasteSelectedGraphicsFrame
 usa	ov017	func_ov017_021ed660	0x21ed660	arm	496	ov017_021ed660_usa_SelectGraphicsEditorHint
 usa	ov017	func_ov017_021ee58c	0x21ee58c	arm	472	ov017_021ee58c_usa_ScrollGraphicsEditorCursor
+usa	ov017	func_ov017_021eed38	0x21eed38	arm	456	ov017_021eed38_usa_DrawGraphicsEditorHintText
