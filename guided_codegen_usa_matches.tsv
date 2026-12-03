@@ -1488,3 +1488,5 @@ usa	ov005	func_ov005_021de52c	0x21de52c	arm	124	ov005_021de52c_usa_DaysInTransfe
 usa	ov005	func_ov005_021de5a8	0x21de5a8	arm	460	ov005_021de5a8_usa_DaysBetweenTransferDates
 usa	ov005	func_ov005_021dea28	0x21dea28	arm	128	ov005_021dea28_usa_ParseTransferRecordNumber
 usa	ov005	func_ov005_021dee44	0x21dee44	arm	184	ov005_021dee44_usa_InitializeTransferStateFields
+usa	ov005	func_ov005_021f00d8	0x21f00d8	arm	248	ov005_021f00d8_usa_UpdateTransferRecordBuffers
+usa	ov005	func_ov005_021f0680	0x21f0680	arm	244	ov005_021f0680_usa_DrawTransferTimeRemaining
