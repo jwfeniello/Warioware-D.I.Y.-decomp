@@ -1425,3 +1425,7 @@ usa	ov006	func_ov006_021e1278	0x21e1278	arm	132	ov006_021e1278_usa_LoadSceneProf
 usa	ov006	func_ov006_021e0174	0x21e0174	arm	200	ov006_021e0174_usa_UpdateAveragedSceneMeter
 usa	ov006	func_ov006_021e0ac0	0x21e0ac0	arm	176	ov006_021e0ac0_usa_ShowProfileMenuPrompt
 usa	ov006	func_ov006_021e0e64	0x21e0e64	arm	292	ov006_021e0e64_usa_SelectProfileMenuItem
+usa	ov006	func_ov006_021dfbfc	0x21dfbfc	arm	488	ov006_021dfbfc_usa_OpenProfileSettings
+usa	ov006	func_ov006_021df6c0	0x21df6c0	arm	476	ov006_021df6c0_usa_DispatchProfileSelection
+usa	ov006	func_ov006_021e0940	0x21e0940	arm	372	ov006_021e0940_usa_CheckProfileDialAlignment
+usa	ov006	func_ov006_021e06c4	0x21e06c4	arm	464	ov006_021e06c4_usa_OpenProfileDialPrompt
