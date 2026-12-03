@@ -1748,3 +1748,4 @@ usa	ov021	func_ov021_021e9270	0x21e9270	arm	488	ov021_021e9270_usa_InitializeSta
 usa	ov005	func_ov005_021f36bc	0x21f36bc	arm	212	ov005_021f36bc_usa_SelectTransferPromptRow
 usa	ov005	func_ov005_021f355c	0x21f355c	arm	352	ov005_021f355c_usa_OpenSelectedTransferItemPrompt
 usa	ov005	func_ov005_021f38dc	0x21f38dc	arm	216	ov005_021f38dc_usa_SelectTransferRecordFilter
+usa	ov005	func_ov005_021f39b4	0x21f39b4	arm	280	ov005_021f39b4_usa_OpenTransferRecordConfirmation
