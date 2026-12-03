@@ -1480,3 +1480,4 @@ usa	ov005	func_ov005_021fda48	0x21fda48	arm	148	ov005_021fda48_usa_SelectAvailab
 usa	ov005	func_ov005_021ed248	0x21ed248	arm	272	ov005_021ed248_usa_FinishTransferSpriteAnimation
 usa	ov005	func_ov005_021e49f4	0x21e49f4	arm	204	ov005_021e49f4_usa_OpenTransferModePrompt
 usa	ov005	func_ov005_021eb3ec	0x21eb3ec	arm	200	ov005_021eb3ec_usa_AdvanceTransferRecord
+usa	ov005	func_ov005_021eab08	0x21eab08	arm	260	ov005_021eab08_usa_ReadTransferResultFields
