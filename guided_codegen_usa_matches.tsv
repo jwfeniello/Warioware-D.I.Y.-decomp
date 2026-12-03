@@ -1662,3 +1662,5 @@ usa	ov008	func_ov008_021e18d0	0x21e18d0	arm	280	ov008_021e18d0_usa_CopyRecordInt
 usa	ov008	func_ov008_021e1f98	0x21e1f98	arm	260	ov008_021e1f98_usa_CloseRecordSlotDialog
 usa	ov008	func_ov008_021e0500	0x21e0500	arm	528	ov008_021e0500_usa_OpenRecordSlotScreen
 usa	ov008	func_ov008_021e0744	0x21e0744	arm	412	ov008_021e0744_usa_ActivateRecordSlotSelection
+usa	ov006	func_ov006_021dff2c	0x21dff2c	arm	584	ov006_021dff2c_usa_OpenProfileEntryScreen
+usa	ov006	func_ov006_021df47c	0x21df47c	arm	488	ov006_021df47c_usa_OpenProfileSelectionScreen
