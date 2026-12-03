@@ -1581,3 +1581,5 @@ usa	ov002	func_ov002_021e5e4c	0x21e5e4c	arm	356	ov002_021e5e4c_usa_PositionMenuE
 usa	ov002	func_ov002_021e5fb0	0x21e5fb0	arm	340	ov002_021e5fb0_usa_SetUpMenuEntryBadge
 usa	ov002	func_ov002_021eafa8	0x21eafa8	arm	288	ov002_021eafa8_usa_ShowEntryScoreDigits
 usa	ov002	func_ov002_021e2114	0x21e2114	arm	316	ov002_021e2114_usa_SelectMenuEntryTab
+usa	ov002	func_ov002_021e2b00	0x21e2b00	arm	344	ov002_021e2b00_usa_PrepareSelectedEntryPanel
+usa	ov002	func_ov002_021e3198	0x21e3198	arm	416	ov002_021e3198_usa_OpenMenuEntryLayer
