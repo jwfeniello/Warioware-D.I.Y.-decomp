@@ -1773,3 +1773,4 @@ usa	ov010	func_ov010_021df4a0	0x21df4a0	arm	452	ov010_021df4a0_usa_SelectSceneGr
 usa	ov010	func_ov010_021dfa3c	0x21dfa3c	arm	1420	ov010_021dfa3c_usa_ShowSceneGridEntryDetails
 usa	ov018	func_ov018_021f178c	0x21f178c	arm	360	ov018_021f178c_usa_MoveArrangementPattern
 usa	ov018	func_ov018_021f1934	0x21f1934	arm	816	ov018_021f1934_usa_AnimatePatternPlaybackButton
+usa	ov018	func_ov018_021f3c7c	0x21f3c7c	arm	264	ov018_021f3c7c_usa_RefreshArrangementStripPositions
