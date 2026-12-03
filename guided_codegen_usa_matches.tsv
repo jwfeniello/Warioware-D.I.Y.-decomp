@@ -1745,3 +1745,6 @@ usa	ov005	func_ov005_021f7578	0x21f7578	arm	300	ov005_021f7578_usa_ReleaseTransf
 usa	ov005	func_ov005_021f76a4	0x21f76a4	arm	252	ov005_021f76a4_usa_PageTransferScrollAtTouch
 usa	ov007	func_ov007_021e1b84	0x21e1b84	arm	484	ov007_021e1b84_usa_DragRecordScrollThumb
 usa	ov021	func_ov021_021e9270	0x21e9270	arm	488	ov021_021e9270_usa_InitializeStageIndicators
+usa	ov005	func_ov005_021f36bc	0x21f36bc	arm	212	ov005_021f36bc_usa_SelectTransferPromptRow
+usa	ov005	func_ov005_021f355c	0x21f355c	arm	352	ov005_021f355c_usa_OpenSelectedTransferItemPrompt
+usa	ov005	func_ov005_021f38dc	0x21f38dc	arm	216	ov005_021f38dc_usa_SelectTransferRecordFilter
