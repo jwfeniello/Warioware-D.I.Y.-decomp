@@ -1783,3 +1783,6 @@ usa	ov018	func_ov018_021fad88	0x21fad88	arm	104	ov018_021fad88_usa_GetScaleNoteP
 usa	ov018	func_ov018_021eb2a8	0x21eb2a8	arm	252	ov018_021eb2a8_usa_RefreshTrackVolumeSprite
 usa	ov018	func_ov018_021ea6a8	0x21ea6a8	arm	324	ov018_021ea6a8_usa_RefreshDrumColumnNotes
 usa	ov018	func_ov018_021f3d84	0x21f3d84	arm	1056	ov018_021f3d84_usa_UpdateArrangementPreviewPlayback
+usa	ov018	func_ov018_021f0c54	0x21f0c54	arm	472	ov018_021f0c54_usa_DropArrangementEndMarker
+usa	ov018	func_ov018_021f0820	0x21f0820	arm	524	ov018_021f0820_usa_GrabArrangementEndMarker
+usa	ov018	func_ov018_021f0a2c	0x21f0a2c	arm	552	ov018_021f0a2c_usa_DragArrangementEndMarker
