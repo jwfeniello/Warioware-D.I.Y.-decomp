@@ -1550,3 +1550,4 @@ usa	ov001	func_ov001_021df634	0x21df634	arm	564	ov001_021df634_usa_SwitchMenuOpt
 usa	ov001	func_ov001_021e014c	0x21e014c	arm	412	ov001_021e014c_usa_DisplayMenuDateAndTime
 usa	ov028	func_ov028_021df664	0x21df664	arm	476	ov028_021df664_usa_SetRecordLabelsAndPalettes
 usa	ov014	func_ov014_021e1e3c	0x21e1e3c	arm	272	ov014_021e1e3c_usa_DrawSelectedRecordPreview
+usa	ov002	func_ov002_021e9ab0	0x21e9ab0	arm	136	ov002_021e9ab0_usa_ResetWidgetPosition

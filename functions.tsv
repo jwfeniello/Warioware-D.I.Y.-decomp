@@ -11398,6 +11398,7 @@ usa	main	0x20971d4	arm	136	func_020971d4	main_020971d4_usa_sdk	tools/NitroSDK/li
 usa	main	0x209ba88	arm	136	func_0209ba88	main_0209ba88_usa_sdk	tools/aletheia/src/matched/arm9_sdk/PM_SetBackLightAsync.c#PM_SetBackLightAsync
 usa	main	0x20a7d24	arm	136	func_020a7d24	main_020a7d24_usa_sdk	tools/pokebw2/lib/msl/src/buffer_io.c#__flush_buffer
 usa	main	0x20a860c	arm	136	func_020a860c	main_020a860c_usa_sdk	tools/khdays/libs/msl/c/calls/StrNCaseCmp.c#StrNCaseCmp
+usa	ov002	0x21e9ab0	arm	136	func_ov002_021e9ab0	ov002_021e9ab0_usa_ResetWidgetPosition	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e9ab0_usa_ResetWidgetPosition_arm.cpp#L14
 usa	ov004	0x21de6b0	arm	136	func_ov004_021de6b0	ov004_021de6b0_usa_call	src/mw_calls_size_arm.c#L745
 usa	ov004	0x21e4c34	arm	136	func_ov004_021e4c34	ov004_021e4c34_usa_call	src/mw_calls_arm.c#L5624
 usa	ov004	0x21e8098	arm	136	func_ov004_021e8098	ov004_021e8098_usa_point_sound	src/guided_codegen/usa/mw_calls_typed_sp1p5_size_ov004_021e8098_usa_point_sound_arm.c#L38
