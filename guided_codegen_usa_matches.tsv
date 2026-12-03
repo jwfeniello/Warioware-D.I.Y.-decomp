@@ -1506,3 +1506,5 @@ usa	ov016	func_ov016_021e2140	0x21e2140	arm	144	ov016_021e2140_usa_StartWidgetPa
 usa	ov016	func_ov016_021e21d0	0x21e21d0	arm	152	ov016_021e21d0_usa_SlideWidgetPairOffscreen
 usa	ov016	func_ov016_021e2268	0x21e2268	arm	220	ov016_021e2268_usa_FinishWidgetPairTransition
 usa	ov016	func_ov016_021e0694	0x21e0694	arm	276	ov016_021e0694_usa_InitializeSelectedSceneRecord
+usa	ov016	func_ov016_021e4064	0x21e4064	arm	200	ov016_021e4064_usa_ConfigureSceneDisplayWindow
+usa	ov016	func_ov016_021e3358	0x21e3358	arm	280	ov016_021e3358_usa_UpdateSceneSelectionWidget
