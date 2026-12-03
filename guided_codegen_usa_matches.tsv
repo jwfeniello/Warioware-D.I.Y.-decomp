@@ -1523,3 +1523,6 @@ usa	ov016	func_ov016_021e0c18	0x21e0c18	arm	696	ov016_021e0c18_usa_CommitSceneRe
 usa	ov016	func_ov016_021ded48	0x21ded48	arm	388	ov016_021ded48_usa_EnterRecordSelectionScene
 usa	ov014	func_ov014_021e0ea8	0x21e0ea8	arm	196	ov014_021e0ea8_usa_FinishSceneRecordSwitch
 usa	ov014	func_ov014_021dee1c	0x21dee1c	arm	228	ov014_021dee1c_usa_RestoreSceneRecordOnEntry
+usa	ov016	func_ov016_021e1d6c	0x21e1d6c	arm	472	ov016_021e1d6c_usa_CloseSceneWidgetPulse
+usa	ov016	func_ov016_021e1b58	0x21e1b58	arm	468	ov016_021e1b58_usa_StartSceneWidgetPulse
+usa	ov016	func_ov016_021e18f0	0x21e18f0	arm	616	ov016_021e18f0_usa_PlayTimedWidgetSequence
