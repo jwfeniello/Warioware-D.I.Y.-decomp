@@ -1788,3 +1788,6 @@ usa	ov018	func_ov018_021f0820	0x21f0820	arm	524	ov018_021f0820_usa_GrabArrangeme
 usa	ov018	func_ov018_021f0a2c	0x21f0a2c	arm	552	ov018_021f0a2c_usa_DragArrangementEndMarker
 usa	ov018	func_ov018_021f032c	0x21f032c	arm	1268	ov018_021f032c_usa_SelectArrangementBar
 usa	ov018	func_ov018_021f635c	0x21f635c	arm	500	ov018_021f635c_usa_UpdateArrangementPlayhead
+usa	ov018	func_ov018_021fa498	0x21fa498	arm	272	ov018_021fa498_usa_ChooseGeneratorPhrase
+usa	ov018	func_ov018_021fa330	0x21fa330	arm	360	ov018_021fa330_usa_TransposeGeneratedNotes
+usa	ov018	func_ov018_021f7b48	0x21f7b48	arm	600	ov018_021f7b48_usa_InitializeSongGenerator
