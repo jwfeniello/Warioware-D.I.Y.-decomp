@@ -8686,6 +8686,7 @@ usa	main	0x200910c	arm	628	func_0200910c	main_0200910c_usa_DrawTiledWindow	src/g
 usa	main	0x207c324	arm	628	func_0207c324	main_0207c324_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#send_tcp
 usa	ov030	0x2236c98	arm	628	func_ov030_02236c98	ov030_02236c98_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetlist.c#isPush
 usa	ov017	0x21e675c	arm	624	func_ov017_021e675c	ov017_021e675c_usa_variable_lifetimes	src/guided_codegen/usa/mw_calls_typed_sp1p5_size_ov017_021e675c_usa_variable_lifetimes_arm.c#L137
+usa	ov029	0x21f2800	arm	624	func_ov029_021f2800	ov029_021f2800_usa_CalculateRecordRating	src/guided_codegen/usa/mw_calls_typed_size_ov029_021f2800_usa_CalculateRecordRating_arm.cpp#L14
 usa	ov030	0x22201a8	arm	624	func_ov030_022201a8	ov030_022201a8_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_ProcessMatchSynTimeout
 usa	ov030	0x2232714	arm	624	func_ov030_02232714	ov030_02232714_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetaplist.c#draw
 usa	main	0x2060814	arm	620	func_02060814	main_02060814_usa_m2c_abi_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_02440_arm.c#L49
@@ -9675,6 +9676,7 @@ usa	ov015	0x21e0834	arm	260	func_ov015_021e0834	ov015_021e0834_usa_ShowSceneProm
 usa	ov019	0x21f7084	arm	260	func_ov019_021f7084	ov019_021f7084_usa_DrawMenuLabels	src/guided_codegen/usa/mw_calls_typed_size_ov019_021f7084_usa_DrawMenuLabels_arm.cpp#L4
 usa	ov025	0x21eac88	arm	260	func_ov025_021eac88	ov025_021eac88_usa_UpdateTimedSceneScroll	src/guided_codegen/usa/mw_calls_typed_size_ov025_021eac88_usa_UpdateTimedSceneScroll_arm.cpp#L10
 usa	ov025	0x21ed17c	arm	260	func_ov025_021ed17c	ov025_021ed17c_usa_m2c_records_members_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_records_members_ov025_00000_arm.c#L75
+usa	ov029	0x21f26e0	arm	260	func_ov029_021f26e0	ov029_021f26e0_usa_RollRecordRatingBonus	src/guided_codegen/usa/mw_calls_typed_size_ov029_021f26e0_usa_RollRecordRatingBonus_arm.cpp#L11
 usa	ov030	0x220edb8	arm	260	func_ov030_0220edb8	ov030_0220edb8_usa_sdk	tools/pokebw2/lib/dwc/src/ac/dwc_ac_wepkey.c#decodeSSID
 usa	ov030	0x2233b20	arm	260	func_ov030_02233b20	ov030_02233b20_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetedit32.c#endScene3
 usa	ov030	0x2236798	arm	260	func_ov030_02236798	ov030_02236798_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetlist.c#DWCUtilAddressSettings_ShowMark
@@ -10805,6 +10807,7 @@ usa	ov019	0x220323c	arm	168	func_ov019_0220323c	ov019_0220323c_usa_two_points	sr
 usa	ov023	0x21ea234	arm	168	func_ov023_021ea234	ov023_021ea234_usa_m2c_sweep_sp2p4_byte_s	src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_ov023_00000_arm.c#L26
 usa	ov025	0x21ed8c4	arm	168	func_ov025_021ed8c4	ov025_021ed8c4_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov025_00000_arm.c#L30
 usa	ov026	0x21e95f0	arm	168	func_ov026_021e95f0	ov026_021e95f0_usa_UpdateSceneTimeline	src/guided_codegen/usa/mw_calls_typed_size_ov026_021e95f0_usa_UpdateSceneTimeline_arm.cpp#L6
+usa	ov029	0x21f2ab0	arm	168	func_ov029_021f2ab0	ov029_021f2ab0_usa_ComputeWeightedRecordRating	src/guided_codegen/usa/mw_calls_typed_size_ov029_021f2ab0_usa_ComputeWeightedRecordRating_arm.cpp#L7
 usa	ov030	0x220cac4	arm	168	func_ov030_0220cac4	ov030_0220cac4_usa_cache_types	src/cache_types/usa/mw_calls_typed_o2p_ov030_0220cac4_usa_cache_types_arm.c#L40
 usa	ov030	0x2211dfc	arm	168	func_ov030_02211dfc	ov030_02211dfc_usa_field_widths	src/guided_codegen/usa/mw_calls_typed_o2p_ov030_02211dfc_usa_field_widths_arm.c#L64
 usa	ov030	0x22176e4	arm	168	func_ov030_022176e4	ov030_022176e4_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_main.c#DWC_UpdateServersAsync
@@ -10958,6 +10961,7 @@ usa	ov019	0x2206288	arm	160	func_ov019_02206288	ov019_02206288_usa_m2c_consensus
 usa	ov021	0x21ecd9c	arm	160	func_ov021_021ecd9c	ov021_021ecd9c_usa_m2c_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov021_00000_arm.c#L49
 usa	ov022	0x21ea404	arm	160	func_ov022_021ea404	ov022_021ea404_usa_UpdateFrameResources	src/guided_codegen/usa/mw_calls_typed_size_ov022_021ea404_usa_UpdateFrameResources_arm.cpp#L7
 usa	ov022	0x21eada8	arm	160	func_ov022_021eada8	ov022_021eada8_usa_UpdateFrameResources	src/guided_codegen/usa/mw_calls_typed_size_ov022_021eada8_usa_UpdateFrameResources_arm.cpp#L6
+usa	ov029	0x21f2b58	arm	160	func_ov029_021f2b58	ov029_021f2b58_usa_ComputeCombinedRecordRating	src/guided_codegen/usa/mw_calls_typed_size_ov029_021f2b58_usa_ComputeCombinedRecordRating_arm.cpp#L7
 usa	ov030	0x2223d38	thumb	160	func_ov030_02223d38	ov030_02223d38_usa_m2c_sweep_sp2p4_byte	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_ov030_00480_thumb.c#L27
 usa	ov030	0x2237758	arm	160	func_ov030_02237758	ov030_02237758_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetlist.c#isCorrect
 usa	ov030	0x223a49c	arm	160	func_ov030_0223a49c	ov030_0223a49c_usa_m2c_sweep_sp2p4_frame_10	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_frames_ov030_01160_arm.c#L38
@@ -15412,6 +15416,7 @@ usa	ov023	0x21ea210	arm	36	func_ov023_021ea210	ov023_021ea210_usa_m2c	src/m2c/us
 usa	ov024	0x21ec2bc	arm	36	func_ov024_021ec2bc	ov024_021ec2bc_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_ov024_00000_arm.c#L30
 usa	ov026	0x21e9698	arm	36	func_ov026_021e9698	ov026_021e9698_usa_shared	src/m2c/usa/mw_calls_m2c_usa_ov023_00000_arm.c#L33
 usa	ov027	0x21e100c	arm	36	func_ov027_021e100c	ov027_021e100c_usa_call	src/mw_calls_arm.c#L7040
+usa	ov029	0x21f2a8c	arm	36	func_ov029_021f2a8c	ov029_021f2a8c_usa_IndexOfHighestRating	src/guided_codegen/usa/mw_calls_typed_size_ov029_021f2a8c_usa_IndexOfHighestRating_arm.cpp#L7
 usa	ov030	0x220ca8c	arm	36	func_ov030_0220ca8c	ov030_0220ca8c_usa_call	src/mw_calls_arm.c#L7101
 usa	ov030	0x220d8f4	arm	36	func_ov030_0220d8f4	ov030_0220d8f4_usa_call	src/mw_calls_arm.c#L7150
 usa	ov030	0x220e770	arm	36	func_ov030_0220e770	ov030_0220e770_usa_ghidra	src/ghidra/usa/mw_calls_typed_ghidra_ov030_0220e770_usa_ghidra_arm.c#L62
