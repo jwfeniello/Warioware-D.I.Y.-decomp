@@ -1437,3 +1437,5 @@ usa	ov009	func_ov009_021dfc48	0x21dfc48	arm	268	ov009_021dfc48_usa_RepeatScrollB
 usa	ov009	func_ov009_021dfaf4	0x21dfaf4	arm	340	ov009_021dfaf4_usa_PageScrollBarAtTouch
 usa	ov009	func_ov009_021dfd90	0x21dfd90	arm	240	ov009_021dfd90_usa_BeginScrollBarDrag
 usa	ov009	func_ov009_021dfe80	0x21dfe80	arm	224	ov009_021dfe80_usa_UpdateScrollBarDrag
+usa	ov009	func_ov009_021de9fc	0x21de9fc	arm	256	ov009_021de9fc_usa_UpdateMenuListScroll
+usa	ov009	func_ov009_021e0bc0	0x21e0bc0	arm	524	ov009_021e0bc0_usa_RefreshMenuListEntrySprites
