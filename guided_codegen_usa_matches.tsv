@@ -1668,3 +1668,4 @@ usa	ov015	func_ov015_021e15c8	0x21e15c8	arm	288	ov015_021e15c8_usa_RenderRuleFra
 usa	ov015	func_ov015_021e16e8	0x21e16e8	arm	236	ov015_021e16e8_usa_SampleRuleBackgroundPreview
 usa	ov015	func_ov015_021e1860	0x21e1860	arm	244	ov015_021e1860_usa_RenderRulePreviewLayers
 usa	ov015	func_ov015_021e02a4	0x21e02a4	arm	140	ov015_021e02a4_usa_ApplySelectedRuleFrame
+usa	ov023	func_ov023_021e9fd0	0x21e9fd0	arm	516	ov023_021e9fd0_usa_ArrangeStageTokens
