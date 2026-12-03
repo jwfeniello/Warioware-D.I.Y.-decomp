@@ -1705,3 +1705,5 @@ usa	ov007	func_ov007_021e39ac	0x21e39ac	arm	340	ov007_021e39ac_usa_BuildRecordBa
 usa	ov007	func_ov007_021e3be4	0x21e3be4	arm	204	ov007_021e3be4_usa_BuildRecordPlayOrder
 usa	ov007	func_ov007_021e04d8	0x21e04d8	arm	272	ov007_021e04d8_usa_ToggleRecordShuffle
 usa	ov018	func_ov018_021e6db8	0x21e6db8	arm	240	ov018_021e6db8_usa_DismissSoundPanelControls
+usa	ov012	func_ov012_021e1bdc	0x21e1bdc	arm	168	ov012_021e1bdc_usa_ResetSceneControlsAndCountUses
+usa	ov018	func_ov018_021e24e4	0x21e24e4	arm	248	ov018_021e24e4_usa_OpenSoundEditorPrompt
