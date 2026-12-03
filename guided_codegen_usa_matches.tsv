@@ -1795,3 +1795,4 @@ usa	ov018	func_ov018_021f7fec	0x21f7fec	arm	1340	ov018_021f7fec_usa_SetUpSongGen
 usa	ov018	func_ov018_021faf94	0x21faf94	arm	356	ov018_021faf94_usa_ChooseGeneratorChordTone
 usa	ov018	func_ov018_021fa0c8	0x21fa0c8	arm	248	ov018_021fa0c8_usa_CopyPresetMelody
 usa	ov018	func_ov018_021fa1c0	0x21fa1c0	arm	236	ov018_021fa1c0_usa_CopyPresetBass
+usa	ov018	func_ov018_021fab04	0x21fab04	arm	320	ov018_021fab04_usa_FindMatchingGeneratorPhrases
