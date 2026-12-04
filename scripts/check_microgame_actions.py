@@ -152,6 +152,9 @@ def check(mods, recovered, seed):
                 for off in range(8, 0x68, 4):
                     word(state + off, rng.randrange(0x100000))
                 word(state + 0x18, 5 if k == 3 else k)
+                if k % 2 == 0:
+                    word(state + 0x48, 0)
+                    word(state + 0x4C, 0)
                 word(state + 0x54, j % 4)
                 word(state + 0x1C, j % 4)
                 word(state + 0x20, rng.randrange(15))
@@ -202,6 +205,7 @@ def check(mods, recovered, seed):
         (1, []),
         (3, [2]),
         (4, [2, 1, 10, 20, 70, 90, 2]),
+        (4, [3, 1, 10, 20, 70, 90, 2]),
         (5, [3, 99, 70, 3]),
         (9, []),
     ]:
@@ -231,4 +235,10 @@ if __name__ == "__main__":
         a: compile_routine(SYMBOL, a, "nonmatching"),
         0x1FFD420: compile_routine(attached, 0x1FFD420, "guided_codegen"),
     }
+    patches[0x01FFD948] = compile_routine(
+        "itcm_01ffd948_usa_StartMicrogameBoundedMotion", 0x01FFD948, "nonmatching"
+    )
+    patches[0x01FFD5A8] = compile_routine(
+        "itcm_01ffd5a8_usa_PlaceMicrogameObjectInRegion", 0x01FFD5A8, "nonmatching"
+    )
     check(mods, patches, args.seed)
