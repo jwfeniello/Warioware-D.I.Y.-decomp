@@ -1,0 +1,132 @@
+"""Compare reconstructed scene routines with retail using deterministic helper returns."""
+
+import random
+import re
+from pathlib import Path
+from struct import unpack
+from tempfile import TemporaryDirectory
+from unicorn import Uc, UC_ARCH_ARM, UC_MODE_ARM, UC_HOOK_BLOCK, UC_HOOK_MEM_WRITE
+from unicorn.arm_const import (
+    UC_ARM_REG_R0,
+    UC_ARM_REG_R1,
+    UC_ARM_REG_R2,
+    UC_ARM_REG_R3,
+    UC_ARM_REG_SP,
+    UC_ARM_REG_LR,
+    UC_ARM_REG_PC,
+)
+from modules import ROOT, modules
+from verify import compile_c, address_functions, resolve_at
+from runtime_calls import bind_runtime
+
+BASE = 0x1FF0000
+SCENE = 0x2400000
+STACK = 0x3000000
+END = STACK + 0x10000
+REGS = (UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3)
+
+
+def arities(source):
+    result = {}
+    for m in re.finditer(r"target_([0-9a-f]{8})\s*\(([^;{}]*?)\)\s*[,;]", source):
+        params = m[2]
+        if "(" in params and "(*" not in params.replace(" ", ""):
+            continue
+        if (
+            not re.match(r"\s*(void|int|unsigned|const|short|u8|s32|char)\b", params)
+            and params.strip()
+        ):
+            continue
+        n = 0 if params.strip() in ("", "void") else params.count(",") + 1
+        result.setdefault(int(m[1], 16), n)
+    return result
+
+
+def execute(code, address, image, args, calls, returns, seed):
+    u = Uc(UC_ARCH_ARM, UC_MODE_ARM)
+    u.mem_map(BASE, len(image))
+    u.mem_write(BASE, image)
+    u.mem_write(address, code)
+    u.mem_map(STACK, 0x11000)
+    writes = {}
+    trace = []
+
+    def write(cpu, access, ptr, size, value, user):
+        if ptr < STACK:
+            for i in range(size):
+                writes[ptr + i] = (value >> (8 * i)) & 255
+
+    def block(cpu, pc, size, user):
+        if pc in calls:
+            n = calls[pc]
+            values = [u.reg_read(r) for r in REGS[:n]]
+            if n > 4:
+                values.extend(
+                    unpack(
+                        "<" + "I" * (n - 4),
+                        u.mem_read(u.reg_read(UC_ARM_REG_SP), 4 * (n - 4)),
+                    )
+                )
+            if any(STACK <= v < END for v in values):
+                raise ValueError("stack argument needs a typed fixture")
+            trace.append((pc, values, dict(writes)))
+            u.reg_write(REGS[0], (seed + len(trace) * 23) & 255)
+            u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR))
+        elif not address <= pc < address + len(code):
+            raise ValueError(f"unknown helper {pc:#x}")
+
+    u.hook_add(UC_HOOK_BLOCK, block)
+    u.hook_add(UC_HOOK_MEM_WRITE, write)
+    for reg, value in zip(REGS, args):
+        u.reg_write(reg, value)
+    u.reg_write(UC_ARM_REG_LR, END)
+    u.reg_write(UC_ARM_REG_SP, END)
+    u.emu_start(address, END, count=12000)
+    if u.reg_read(UC_ARM_REG_PC) != END or u.reg_read(UC_ARM_REG_SP) != END:
+        raise ValueError("bad return")
+    return trace, writes, u.reg_read(REGS[0]) if returns else None
+
+
+def check(source, mods):
+    symbol = source.stem.removeprefix("mw_calls_typed_size_").removesuffix("_arm")
+    overlay, addr, *_ = symbol.split("_")
+    address = int(addr, 16)
+    mod = mods[overlay]
+    text = source.read_text()
+    signature = re.search(
+        r'extern "C"\s+([\w *]+?)\s*\b' + symbol + r"\s*\(([^)]*)\)", text
+    )
+    returns = signature[1].strip() != "void"
+    calls = arities(text[: signature.start()])
+    size = next(n for _, _, n, a in mod.symbols if a == address)
+    retail = mod.data[address - mod.base : address - mod.base + size]
+    with TemporaryDirectory() as d:
+        obj = compile_c(source, "arm", Path(d) / "scene.o", True)
+        rebuilt = resolve_at(
+            bind_runtime(symbol, address_functions(obj)[symbol]), address
+        )
+    if bytes(retail) == bytes(rebuilt):
+        print("BYTE-IDENTICAL", symbol)
+    for seed in range(8):
+        image = bytearray(random.Random(seed).randbytes(0x480000))
+        if seed == 0:
+            for region in (mods["main"], mod):
+                off = region.base - BASE
+                image[off : off + len(region.data)] = region.data
+        image = bytes(image)
+        args = [
+            SCENE + i * 0x10000 if "*" in p else seed
+            for i, p in enumerate(signature[2].split(","))
+        ]
+        obs = execute(retail, address, image, args, calls, returns, seed)
+        if not obs[0] and not obs[1] and not returns:
+            raise ValueError("empty fixture")
+        if obs != execute(rebuilt, address, image, args, calls, returns, seed):
+            raise ValueError(f"difference seed {seed}")
+    return size
+
+
+if __name__ == "__main__":
+    mods = {m.name: m for m in modules("usa")}
+    for p in sorted((ROOT / "src/nonmatching/usa/scene").glob("*.cpp")):
+        print(p.name, check(p, mods), flush=True)

@@ -1,0 +1,21 @@
+typedef unsigned char u8;
+extern "C" {
+extern u8 target_0220c2f6[], target_0220c2f7[], target_021a0ad0[];
+extern short target_0220c2f2[], target_0220c2f4[];
+int target_0200967c(u8 *, int, int);
+void target_02008ec0(u8 *, int, int, int, int, int),
+    target_0200906c(u8 *, int, int, int, int, u8 *, int, int);
+}
+
+extern "C" void ov019_021f86e0_usa_DrawRuleIconTiles(u8 *s, int i) {
+  int left, top, hh, y, hw, x;
+  x = target_0220c2f2[i * 32];
+  hw = target_0220c2f6[i * 64];
+  hh = target_0220c2f7[i * 64];
+  y = target_0220c2f4[i * 32];
+  left = (x - hw) / 8;
+  top = (y - hh) / 8;
+  int tile = target_0200967c(s + 0x2938, 8, 8);
+  target_02008ec0(target_021a0ad0, left, top, (x + hw + 7) / 8 - left,
+                  (y + hh + 7) / 8 - top, tile);
+}

@@ -14,9 +14,9 @@ The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_0
 
 The USA build matches **71.84%** of ARM9 function bytes (1,575,062 of 2,192,410), across 9,553 functions.
 
-Fuzzy-only coverage adds **0.66%** (14,560 original function bytes across 14 functions). The action dispatcher accounts for 2,064 bytes and the object-in-rectangle hit test accounts for 400. Region placement adds 732 bytes and bounded motion adds 512. Ten overlay callback-table initializers add 10,852 bytes. The functional checks below compare each routine with retail.
+Fuzzy-only coverage adds **0.91%** (19,884 original function bytes across 33 functions). The action dispatcher accounts for 2,064 bytes and the object-in-rectangle hit test accounts for 400. Region placement adds 732 bytes and bounded motion adds 512. Ten overlay callback-table initializers add 10,852 bytes. Nineteen scene, menu, and editor routines add 5,324 bytes. The functional checks below compare each routine with retail.
 
-Combined coverage is **72.51%** (1,589,622 of 2,192,410 bytes across 9,567 functions). Each function counts once. The attached-object position update already counts toward the byte-matched total.
+Combined coverage is **72.75%** (1,594,946 of 2,192,410 bytes across 9,586 functions). Each function counts once. The attached-object position update already counts toward the byte-matched total.
 
 The [progress report](https://github.com/jwfeniello/Warioware-D.I.Y.-decomp/actions/workflows/usa-report.yml) includes game code and the [SDK and middleware sources](docs/libraries.md).
 
@@ -40,6 +40,7 @@ python -m pip install unicorn==2.1.4
 python scripts/check_microgame_actions.py
 python scripts/check_microgame_rectangle.py
 python scripts/check_callback_tables.py
+python scripts/check_scene_routines.py
 ```
 
 The check compares runtime memory and helper calls. The dispatcher, region placement, bounded motion, and attached-object position update are rebuilt together. Movement helpers run against a synthetic game record. The effect callback is stubbed. The rectangle check compares object hit tests against retail and a pixel-by-pixel reference. Use `--seed` to vary the inputs.
