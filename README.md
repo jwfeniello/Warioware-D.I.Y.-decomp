@@ -13,6 +13,11 @@ The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_0
 ## Progress
 
 The USA build matches **71.84%** of ARM9 function bytes (1,575,062 of 2,192,410), across 9,553 functions.
+
+Fuzzy-only coverage adds **0.11%** (2,464 original function bytes across 2 functions). The action dispatcher accounts for 2,064 bytes and the object-in-rectangle hit test accounts for 400. Both have retail behavior comparisons under Functional checks.
+
+Combined coverage is **71.95%** (1,577,526 of 2,192,410 bytes across 9,555 functions). Each function counts once. The attached-object position update already counts toward the byte-matched total.
+
 The [progress report](https://github.com/jwfeniello/Warioware-D.I.Y.-decomp/actions/workflows/usa-report.yml) includes game code and the [SDK and middleware sources](docs/libraries.md).
 
 ## Build
