@@ -187,8 +187,9 @@ def check(source, mods):
     )
     returns = signature[1].strip() != "void"
     declarations = text[: signature.start()]
-    math_fixture = source.parent.name == "records"
-    structured = source.parent.name in ("structured", "records")
+    varied = source.parent.name == "varied"
+    math_fixture = varied or source.parent.name == "records"
+    structured = source.parent.name in ("structured", "records", "varied")
     pointer_returns = set()
     if structured:
         for include in re.findall(r'^#include "([^"]+)"', declarations, re.M):
@@ -198,6 +199,28 @@ def check(source, mods):
             for a in re.findall(r"\*\s*target_([0-9a-f]{8})\s*\(", declarations)
         }
     calls = arities(declarations)
+    if varied:
+        # Some older drafts use variadic declarations. Compare the arguments actually supplied.
+        for match in re.finditer(
+            r"target_([0-9a-f]{8})\s*\(\s*\.\.\.\s*\)", declarations
+        ):
+            target = int(match[1], 16)
+            counts = set()
+            for call in re.finditer(
+                r"target_" + match[1] + r"\s*\(", text[signature.end() :]
+            ):
+                tail = text[signature.end() + call.end() :]
+                depth = 0
+                n = int(not tail.lstrip().startswith(")"))
+                for ch in tail:
+                    if ch == ")" and not depth:
+                        break
+                    if ch == "," and not depth:
+                        n += 1
+                    depth += int(ch == "(") - int(ch == ")")
+                counts.add(n)
+            if len(counts) == 1:
+                calls[target] = counts.pop()
     size = next(n for _, _, n, a in mod.symbols if a == address)
     retail = mod.data[address - mod.base : address - mod.base + size]
     with TemporaryDirectory() as d:
@@ -211,7 +234,9 @@ def check(source, mods):
     menu = symbol == "ov004_021dff88_usa_LoadMenuBackgroundAssets"
     backgrounds = symbol == "ov002_021e69a8_usa_LoadMenuScreenBackgrounds"
     actors = symbol == "ov023_021e9844_usa_InitializeStageActorWidgets"
-    for seed in range(72 if backgrounds else 88 if menu else 16 if structured else 8):
+    for seed in range(
+        72 if backgrounds else 88 if menu else 32 if varied else 16 if structured else 8
+    ):
         image = (
             bytearray(0x480000)
             if structured
@@ -255,6 +280,28 @@ def check(source, mods):
             image[start - BASE : stop - BASE] = main.data[
                 start - main.base : stop - main.base
             ]
+        if varied:
+            # Preserve overlay lookup tables and vary runtime fields separately.
+            start = mod.base - BASE
+            image[start : start + len(mod.data)] = mod.data
+            values = (0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 24, 31, 32, 64, 128)
+            rng = random.Random(seed)
+            fields = set(
+                int(x, 0)
+                for x in re.findall(
+                    r"(?:s|scene|arg0)\s*\+\s*(0[xX][a-fA-F0-9]+|[0-9]+)", text
+                )
+            )
+            for off in sorted(fields):
+                if 0 <= off < 0x60000 and off % 4 == 0:
+                    pack_into(
+                        "<I",
+                        image,
+                        SCENE - BASE + off,
+                        rng.choice(values) if seed >= 4 else seed,
+                    )
+            pack_into("<I", image, SCENE - BASE, SCENE + 0x50010)
+            pack_into("<I", image, SCENE - BASE + 0x50004, 0)
         image = bytes(image)
         args = [
             SCENE + i * 0x10000 if "*" in p else seed
@@ -305,7 +352,7 @@ def check(source, mods):
             math_fixture,
         )
         if (
-            source.parent.name not in ("branches", "structured", "records")
+            source.parent.name not in ("branches", "structured", "records", "varied")
             and not obs[0]
             and not obs[1]
             and not returns
@@ -323,7 +370,7 @@ def check(source, mods):
             math_fixture=math_fixture,
         ):
             raise ValueError(f"difference seed {seed}")
-    if source.parent.name in ("branches", "structured", "records"):
+    if source.parent.name in ("branches", "structured", "records", "varied"):
         check_paths(retail, address, visited)
     if menu:
         check_paths(
