@@ -1,0 +1,32 @@
+typedef unsigned char u8;
+struct Widget {
+  u8 data[368];
+};
+typedef void (*Draw)(u8 *, int, int, int, int, int);
+extern "C" {
+extern int target_021a2b80, target_021a2bd0;
+void target_01ff87cc(u8 *, int, int), target_021ede64(u8 *, Widget *);
+}
+
+extern "C" void ov005_021ee064_usa_SelectTransferGridWidget(u8 *s,
+                                                            Widget *selected,
+                                                            int column) {
+  int row = -1;
+  int i = 0;
+  int first = column + 14;
+  for (; i < 2; i++) {
+    if (selected == ((Widget *)(s + 0x6e74)) + (first + i * 3)) {
+      row = i;
+      break;
+    }
+  }
+  if (row < 0 || row >= 2)
+    return;
+  if (target_021a2b80 == column && target_021a2bd0 == row)
+    return;
+  (*(Draw **)(s + 0x28c14))[2](s + 0x28c00, 0, 96, 0, 160, 16);
+  target_01ff87cc(s + 0x28bd8, 22, 32);
+  target_021a2b80 = column;
+  target_021a2bd0 = row;
+  target_021ede64(s, selected);
+}

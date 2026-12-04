@@ -38,6 +38,7 @@ def mw_optimization(filename):
     return "-O4,p"
 
 BACKEND_PROFILES={
+    "arm7ej":["-proc","arm7ej"],
     "arm7":["-proc","arm7tdmi"],"arm9":["-proc","arm9tdmi"],
     "ulocal":["-char","unsigned"],"lifetimes":["-opt","nolifetimes"],
     "copyprop":["-opt","noprop"],"invariants":["-opt","noloop"],
