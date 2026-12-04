@@ -1,0 +1,39 @@
+typedef unsigned char u8;
+struct Surface {
+  u8 pad[12];
+  int tilesPerRow;
+  u8 misc[4];
+  unsigned short expanded, unused;
+  int left, right, top, bottom;
+};
+extern "C" u8 *target_020080c8(Surface *, int, int);
+
+extern "C" void itcm_01ff8d74_usa_ExtractSurfacePixelMask(Surface *s, u8 *out,
+                                                          int color) {
+  const int left = s->left / 8, right = s->right / 8;
+  const int top = s->top / 8, bottom = s->bottom / 8;
+  u8 *pixels = target_020080c8(s, s->left, s->top);
+  const int tileBytes = s->expanded ? 64 : 32;
+  for (int y = top; y < bottom; ++y) {
+    for (int x = left; x < right; ++x) {
+      for (int row = 0; row < 8; ++row) {
+        unsigned mask = 0;
+        for (int bit = 0; bit < 8; ++bit) {
+          unsigned set;
+          if (s->expanded)
+            set = (*pixels++ == color);
+          else {
+            // The packed path tests bit zero and selects alternating output
+            // bits by color.
+            set = (*pixels & 1) && color == ((bit & 1) ? 240 : 15);
+            if (bit & 1)
+              ++pixels;
+          }
+          mask = (mask << 1) | set;
+        }
+        *out++ = mask;
+      }
+    }
+    pixels += (s->tilesPerRow - (right - left)) * tileBytes;
+  }
+}

@@ -47,7 +47,16 @@ def arities(source):
 
 
 def execute(
-    code, address, image, args, calls, returns, seed, visited=None, pointer_returns=()
+    code,
+    address,
+    image,
+    args,
+    calls,
+    returns,
+    seed,
+    visited=None,
+    pointer_returns=(),
+    math_fixture=False,
 ):
     u = Uc(UC_ARCH_ARM, UC_MODE_ARM)
     u.mem_map(BASE, len(image))
@@ -63,6 +72,8 @@ def execute(
                 writes[ptr + i] = (value >> (8 * i)) & 255
 
     def block(cpu, pc, size, user):
+        if math_fixture and 0x020B3C00 <= pc < 0x020B4358:
+            return
         if pc in calls:
             n = calls[pc]
             values = [u.reg_read(r) for r in REGS[:n]]
@@ -117,7 +128,7 @@ def execute(
     return trace, writes, u.reg_read(REGS[0]) if returns else None
 
 
-def check_paths(code, address, visited):
+def check_paths(code, address, visited, jump_tables=None):
     from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM
 
     decoder = Cs(CS_ARCH_ARM, CS_MODE_ARM)
@@ -160,6 +171,8 @@ def check_paths(code, address, visited):
         if "pc" in ins.op_str.split(",")[0] and ins.mnemonic.startswith(
             ("add", "ldr", "mov")
         ):
+            if jump_tables and pc in jump_tables and destinations == jump_tables[pc]:
+                continue
             raise ValueError("indirect branch requires a dedicated fixture")
 
 
@@ -174,7 +187,8 @@ def check(source, mods):
     )
     returns = signature[1].strip() != "void"
     declarations = text[: signature.start()]
-    structured = source.parent.name == "structured"
+    math_fixture = source.parent.name == "records"
+    structured = source.parent.name in ("structured", "records")
     pointer_returns = set()
     if structured:
         for include in re.findall(r'^#include "([^"]+)"', declarations, re.M):
@@ -194,7 +208,10 @@ def check(source, mods):
     if bytes(retail) == bytes(rebuilt):
         print("BYTE-IDENTICAL", symbol)
     visited = set()
-    for seed in range(16 if structured else 8):
+    menu = symbol == "ov004_021dff88_usa_LoadMenuBackgroundAssets"
+    backgrounds = symbol == "ov002_021e69a8_usa_LoadMenuScreenBackgrounds"
+    actors = symbol == "ov023_021e9844_usa_InitializeStageActorWidgets"
+    for seed in range(72 if backgrounds else 88 if menu else 16 if structured else 8):
         image = (
             bytearray(0x480000)
             if structured
@@ -217,16 +234,78 @@ def check(source, mods):
                 pack_into("<I", image, ptr - BASE, SCENE + 0x20000 + (ptr & 0xFFC))
             if symbol.endswith("QueueTransferChannelRequest"):
                 pack_into("<I", image, SCENE - BASE + 0x28E7C, SCENE + 0x40000)
+        if math_fixture:
+            # Vary adjacent selector and flag fields independently.
+            words = [(seed + j) % 5 for j in range(17)]
+            pattern = pack("<17I", *words)
+            image[SCENE - BASE :] = (
+                pattern * ((len(image) - (SCENE - BASE)) // len(pattern) + 1)
+            )[: len(image) - (SCENE - BASE)]
+            for delta in re.findall(
+                r"\*\s*\(\s*(?:u8|void|char)\s*\*\s*\*\s*\)\s*\(\s*(?:s|scene)\s*\+\s*(0x[0-9a-fA-F]+|[0-9]+)\s*\)",
+                text,
+            ):
+                off = int(delta, 0)
+                if off < 0x50000:
+                    pack_into(
+                        "<I", image, SCENE - BASE + off, SCENE + 0x50000 + (off & 0xFFC)
+                    )
+            main = mods["main"]
+            start, stop = 0x020B3C00, 0x020B4358
+            image[start - BASE : stop - BASE] = main.data[
+                start - main.base : stop - main.base
+            ]
         image = bytes(image)
         args = [
             SCENE + i * 0x10000 if "*" in p else seed
             for i, p in enumerate(signature[2].split(","))
         ]
+        if menu:
+            mode, variation = divmod(seed, 8)
+            args = [SCENE, mode]
+            image = bytearray(image)
+            image[0x021A2D24 - BASE + 0x2B23] = variation % 2
+            image[0x021A2B71 - BASE] = variation % 4
+            pack_into("<H", image, 0x021A2B76 - BASE, variation % 4)
+            image[SCENE - BASE + 0x2B38 : SCENE - BASE + 0x2B3B] = bytes(
+                (
+                    9 if variation >= 4 else 0,
+                    9 if (variation & 4 or variation == 2) else 0,
+                    9 if variation & 4 else 0,
+                )
+            )
+            image = bytes(image)
+        if backgrounds:
+            page, variant = divmod(seed, 8)
+            args = [SCENE, page, variant & 1, (variant >> 1) & 1]
+            image = bytearray(image)
+            image[SCENE - BASE + 0x2DC53] = 8 if variant & 4 else 0
+            pack_into("<I", image, 0x021A2BDC - BASE, variant % 3)
+            image = bytes(image)
+        if actors:
+            image = bytearray(image)
+            for index in range(256):
+                pack_into(
+                    "<I",
+                    image,
+                    0x021A0A6C - BASE + 12 * index + 4,
+                    SCENE + 0x51000 + index * 4,
+                )
+            image = bytes(image)
         obs = execute(
-            retail, address, image, args, calls, returns, seed, visited, pointer_returns
+            retail,
+            address,
+            image,
+            args,
+            calls,
+            returns,
+            seed,
+            visited,
+            pointer_returns,
+            math_fixture,
         )
         if (
-            source.parent.name not in ("branches", "structured")
+            source.parent.name not in ("branches", "structured", "records")
             and not obs[0]
             and not obs[1]
             and not returns
@@ -241,9 +320,26 @@ def check(source, mods):
             returns,
             seed,
             pointer_returns=pointer_returns,
+            math_fixture=math_fixture,
         ):
             raise ValueError(f"difference seed {seed}")
-    if source.parent.name in ("branches", "structured"):
+    if source.parent.name in ("branches", "structured", "records"):
+        check_paths(retail, address, visited)
+    if menu:
+        check_paths(
+            retail,
+            address,
+            visited,
+            {0x021DFFD0: set(range(0x021DFFD4, 0x021E0000, 4))},
+        )
+    if backgrounds:
+        check_paths(
+            retail,
+            address,
+            visited,
+            {pc: set(range(pc + 4, pc + 40, 4)) for pc in (0x21E69DC, 0x21E6C34)},
+        )
+    if actors:
         check_paths(retail, address, visited)
     return size
 

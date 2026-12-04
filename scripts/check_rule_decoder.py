@@ -33,8 +33,8 @@ def run(mods, code, runtime, game):
         u.mem_map(address, size)
     for m in mods:
         u.mem_write(m.base, m.data)
-    if code is not None:
-        u.mem_write(ENTRY, code)
+    for address, routine in (code or {}).items():
+        u.mem_write(address, routine)
     u.mem_write(RUNTIME, runtime)
     u.mem_write(GAME, game)
     calls = []
@@ -42,7 +42,8 @@ def run(mods, code, runtime, game):
     def stub(cpu, pc, size, user):
         args = tuple(u.reg_read(r) for r in regs[: HELPERS[pc]])
         calls.append((pc, args))
-        u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR))
+        if pc not in (0x1FF90E4, 0x1FF94C8, 0x1FFABD0):
+            u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR))
 
     for pc in HELPERS:
         u.hook_add(UC_HOOK_CODE, stub, begin=pc, end=pc)
@@ -65,6 +66,12 @@ def main():
         ENTRY,
         "nonmatching",
     )
+    rebuilt = {ENTRY: rebuilt}
+    for address, symbol in [
+        (0x1FFABD0, "itcm_01ffabd0_usa_InitializeMicrogameObject"),
+        (0x1FF94C8, "itcm_01ff94c8_usa_FindAnimationContactBounds"),
+    ]:
+        rebuilt[address] = compile_routine(symbol, address, "nonmatching")
     for seed in range(18):
         rng = random.Random(seed)
         game = bytearray(rng.randbytes(0x10000))
@@ -83,6 +90,9 @@ def main():
                             game[off] = (
                                 game[off] & 240 | (seed + obj + rule + slot) % limit
                             )
+        for obj in range(15):
+            game[0xB104 + obj * 0x88] = (obj + seed) % 4
+            game[0xB105 + obj * 0x88] = int((obj + seed) % 5 != 0)
         runtime = bytearray(rng.randbytes(0x34000))
         runtime[0x2779C:0x277C0] = pack(
             "<QQQIII", seed + 1, 0x5D588B656C078965, 0x269EC3, 0, 0, 0
