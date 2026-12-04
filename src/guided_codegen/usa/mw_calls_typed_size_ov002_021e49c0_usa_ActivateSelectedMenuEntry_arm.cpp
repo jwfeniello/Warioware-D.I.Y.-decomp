@@ -1,0 +1,53 @@
+enum EntryKind { EntryKindZero, EntryKindNonzero };
+typedef unsigned char u8;
+struct Point {
+  int v[2];
+};
+struct Flags {
+  u8 low : 7, open : 1;
+};
+extern "C" {
+extern Point target_020bfc00, target_021ef7c0[];
+extern int target_021a2c7c, target_021a2cc0, target_021a2cc4, target_021a2c04;
+extern u8 target_021a2d24[], target_021a5d24[];
+signed char *target_021eb42c(u8 *, int, int, int);
+int target_0202bff0(u8 *, u8 *, int, int, int);
+void target_0200f274(u8 *, int), target_021e5c04(u8 *, int),
+    target_0200ee2c(u8 *, int), target_0200ea20(u8 *, int);
+}
+
+static inline int getEntryKind(int v) {
+  return (int)(v == 0 ? EntryKindZero : EntryKindNonzero);
+}
+
+extern "C" void ov002_021e49c0_usa_ActivateSelectedMenuEntry(u8 *scene,
+                                                             u8 *widget) {
+  if (!widget)
+    return;
+  *(Point *)(widget + 92) = target_020bfc00;
+  scene[0x2dc53] &= ~1;
+  scene[0x2dc52] |= 16;
+  signed char *entry =
+      target_021eb42c(scene, target_021a2c7c, target_021a2cc0, target_021a2cc4);
+  if (!entry || entry[1] == -1)
+    return;
+  if (target_0202bff0(target_021a2d24, target_021a5d24, target_021a2c04,
+                      getEntryKind(entry[0]), entry[1])) {
+    {
+      Point p = target_021ef7c0[77];
+      p.v[1] -= 112;
+      *(Point *)(widget + 92) = p;
+    }
+    target_0200f274(scene + 0x6954, 1);
+    {
+      Point p = target_021ef7c0[76];
+      p.v[1] -= 112;
+      *(Point *)(scene + 0x6a08) = p;
+    }
+  } else {
+    if (((Flags *)(scene + 0x2dc52))->open)
+      target_021e5c04(scene, 0);
+    target_0200ee2c(scene + 0x10f0c, 0);
+    target_0200ea20(scene + 0xadfc, 0);
+  }
+}

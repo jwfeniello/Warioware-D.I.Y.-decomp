@@ -9330,6 +9330,7 @@ usa	main	0x2049d00	arm	356	func_02049d00	main_02049d00_usa_BranchOnIntegerCompar
 usa	main	0x208c514	arm	356	func_0208c514	main_0208c514_usa_sdk	tools/NitroSystem/libraries/snd/src/player.c#NNSi_SndPlayerMain
 usa	main	0x20a3084	arm	356	func_020a3084	main_020a3084_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_gameinfo.c#MBi_SendFixedBeacon
 usa	main	0x20a54bc	arm	356	func_020a54bc	main_020a54bc_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_task.c#MBi_SetTask
+usa	ov002	0x21e49c0	arm	356	func_ov002_021e49c0	ov002_021e49c0_usa_ActivateSelectedMenuEntry	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e49c0_usa_ActivateSelectedMenuEntry_arm.cpp#L23
 usa	ov002	0x21e5e4c	arm	356	func_ov002_021e5e4c	ov002_021e5e4c_usa_SetEntryDetailPanelCallback	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e5e4c_usa_SetEntryDetailPanelCallback_arm.cpp#L20
 usa	ov002	0x21e8bb0	arm	356	func_ov002_021e8bb0	ov002_021e8bb0_usa_guided	src/guided_codegen/usa/mw_calls_typed_size_ov002_021e8bb0_usa_guided_arm.c#L64
 usa	ov005	0x21e452c	arm	356	func_ov005_021e452c	ov005_021e452c_usa_stack_layout	src/guided_codegen/usa/mw_calls_typed_size_ov005_021e452c_usa_stack_layout_arm.c#L2735
