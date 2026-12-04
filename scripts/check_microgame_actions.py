@@ -16,13 +16,17 @@ SYMBOL = "itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions"
 a = 0x01FFB8AC
 
 
-def compile_dispatcher():
+def compile_routine(symbol, address, directory):
     source = (
-        ROOT / "src/nonmatching/usa" / ("mw_calls_typed_size_" + SYMBOL + "_arm.cpp")
+        ROOT
+        / "src"
+        / directory
+        / "usa"
+        / ("mw_calls_typed_size_" + symbol + "_arm.cpp")
     )
     with TemporaryDirectory() as folder:
         obj = compile_c(source, "arm", Path(folder) / "dispatcher.o", True)
-        return resolve_at(bind_runtime(SYMBOL, address_functions(obj)[SYMBOL]), a)
+        return resolve_at(bind_runtime(symbol, address_functions(obj)[symbol]), address)
 
 
 R = 0x3000000
@@ -45,7 +49,7 @@ counts = {
 }
 
 
-def execute(mods, code, mem, obj, rule):
+def execute(mods, patches, mem, obj, rule):
     m = mods["itcm"]
     u = Uc(UC_ARCH_ARM, UC_MODE_ARM)
     u.mem_map(0x1FF0000, 0x100000)
@@ -55,7 +59,9 @@ def execute(mods, code, mem, obj, rule):
     u.mem_map(0x4000000, 0x1000)
     u.mem_write(mods["main"].base, bytes(mods["main"].data))
     u.mem_write(m.base, bytes(m.data))
-    u.mem_write(a, code)
+    u.mem_map(0x3900000, 0x20000)
+    for address, code in patches.items():
+        u.mem_write(address, code)
     u.mem_write(R, bytes(mem))
     u.mem_write(display, pack("<I", display + 0x100))
     u.mem_write(display + 0x148, pack("<I", effect))
@@ -72,7 +78,7 @@ def execute(mods, code, mem, obj, rule):
                 )
             )
         calls.append((address, tuple(args)))
-        if address in (0x1FF80B4, 0x20B3F68, 0x208F860, 0x1FF909C, 0x1FFD420):
+        if address != effect:
             return
         u.reg_write(regs[0], 0)
         u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR))
@@ -111,13 +117,13 @@ def execute(mods, code, mem, obj, rule):
     u.reg_write(UC_ARM_REG_LR, end)
     for reg, val in zip(regs, [R, obj, rule]):
         u.reg_write(reg, val)
-    u.emu_start(a, end, count=8000)
+    u.emu_start(a, end, count=100000)
     if u.reg_read(UC_ARM_REG_PC) != end or u.reg_read(UC_ARM_REG_SP) != ST + 0xFF80:
         raise RuntimeError("Dispatcher failed to return with its stack restored")
     return u.mem_read(R, N), calls
 
 
-def check(mods, rom, recovered, seed):
+def check(mods, recovered, seed):
     rng = random.Random(seed)
     serial = 0
 
@@ -134,6 +140,7 @@ def check(mods, rom, recovered, seed):
             mem[0x2779C : 0x2779C + 24] = pack(
                 "<QQQ", 9371 + serial, 0x5D588B656C078965, 0x269EC3
             )
+            word(0, 0x3900000)
             word(4, display)
             word(0x3C, 100 + k)
             mem[0x29] = k % 2
@@ -145,6 +152,8 @@ def check(mods, rom, recovered, seed):
                 for off in range(8, 0x68, 4):
                     word(state + off, rng.randrange(0x100000))
                 word(state + 0x18, 5 if k == 3 else k)
+                word(state + 0x54, j % 4)
+                word(state + 0x1C, j % 4)
                 word(state + 0x20, rng.randrange(15))
             actions = [(0, 0, [0] * 10)] * 6
             if seq is None:
@@ -154,7 +163,7 @@ def check(mods, rom, recovered, seed):
             for i, (kind, mode, pars) in enumerate(actions):
                 off = 0x2BB84 + obj * 0x6C0 + rule * 0x120 + i * 48
                 mem[off : off + 48] = pack("<12i", kind, mode, *pars)
-            expected = execute(mods, rom, mem, obj, rule)
+            expected = execute(mods, {}, mem, obj, rule)
             actual = execute(mods, recovered, mem, obj, rule)
             if expected != actual:
                 offset = next(
@@ -217,6 +226,9 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=753)
     args = parser.parse_args()
     mods = {m.name: m for m in modules("usa") if m.name in {"main", "itcm"}}
-    itcm = mods["itcm"]
-    offset = a - itcm.base
-    check(mods, itcm.data[offset : offset + 2064], compile_dispatcher(), args.seed)
+    attached = "itcm_01ffd420_usa_UpdateAttachedObjectPositions"
+    patches = {
+        a: compile_routine(SYMBOL, a, "nonmatching"),
+        0x1FFD420: compile_routine(attached, 0x1FFD420, "guided_codegen"),
+    }
+    check(mods, patches, args.seed)

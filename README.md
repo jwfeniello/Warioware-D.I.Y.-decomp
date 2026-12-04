@@ -36,4 +36,4 @@ python scripts/check_microgame_actions.py
 python scripts/check_microgame_rectangle.py
 ```
 
-The check compares runtime memory and helper calls. Two movement helpers and the effect callback are stubbed. The rectangle check compares object hit tests against retail and a pixel-by-pixel reference. Use `--seed` to vary the inputs.
+The check compares runtime memory and helper calls. The dispatcher and attached-object position update are rebuilt together. Movement helpers run against a synthetic game record. The effect callback is stubbed. The rectangle check compares object hit tests against retail and a pixel-by-pixel reference. Use `--seed` to vary the inputs.
