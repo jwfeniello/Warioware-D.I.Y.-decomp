@@ -12,7 +12,7 @@ The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_0
 
 ## Progress
 
-The USA build matches **71.57%** of ARM9 function bytes (1,569,022 of 2,192,410), across 9,552 functions.
+The USA build matches **71.84%** of ARM9 function bytes (1,575,062 of 2,192,410), across 9,553 functions.
 The [progress report](https://github.com/jwfeniello/Warioware-D.I.Y.-decomp/actions/workflows/usa-report.yml) includes game code and the [SDK and middleware sources](docs/libraries.md).
 
 ## Build

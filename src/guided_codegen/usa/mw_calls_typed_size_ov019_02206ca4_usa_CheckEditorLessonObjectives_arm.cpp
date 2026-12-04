@@ -1,3 +1,4 @@
+#pragma always_inline on
 // Check the active tutorial objective against the current editor records.
 typedef unsigned int u32;
 typedef int s32;
@@ -37,6 +38,50 @@ void target_021e06b4(void *);
 static inline short boundLow(short v, short l) { return v < l ? l : v; }
 static inline short boundHigh(short v, short h) { return v > h ? h : v; }
 
+static inline int checkLesson14Placement(int records);
+static inline int checkLesson14Placement(int records) {
+  if (target_021e389c(target_0202d690(records + 0xA8, 0x44, 2), 0U, 2U) == 1) {
+    return 0;
+  }
+  if (target_021e389c(target_0202d690(records + 0xA8, 0, 4), 0U, 7U) != 1) {
+    return 0;
+  }
+  if (target_021e389c(target_0202d690(records + 0xA8, 4, 4), 0U, 5U) != 2) {
+    return 0;
+  }
+  if (target_021e389c(target_0202d690(records + 0xA8, 8, 4), 0U, 1U) != 0) {
+    return 0;
+  }
+  if (target_021e389c(target_0202d690(records + 0xa8, 12, 3), 0, 1) == 0) {
+    short x = (s16)target_0202d6f8(records + 0xa8, 22, 10);
+    short y = (s16)target_0202d6f8(records + 0xa8, 32, 10);
+    if (x <= -16)
+      return 1;
+    if (y <= -16)
+      return 1;
+    if (x >= 208)
+      return 1;
+    if (y >= 144)
+      return 1;
+  } else if (target_021e389c(target_0202d690(records + 0xa8, 12, 3), 0, 1) ==
+             1) {
+    short x1 = (s16)target_0202d6f8(records + 0xa8, 22, 10);
+    short y1 = (s16)target_0202d6f8(records + 0xa8, 32, 10);
+    short x2 = (s16)target_0202d6f8(records + 0xa8, 42, 10);
+    short y2 = (s16)target_0202d6f8(records + 0xa8, 52, 10);
+    int x = (x1 + x2) / 2;
+    if (x < -16)
+      return 1;
+    int y = (y1 + y2) / 2;
+    if (y < -16)
+      return 1;
+    if (x >= 208)
+      return 1;
+    if (y >= 144)
+      return 1;
+  }
+  return 0;
+}
 extern "C" int ov019_02206ca4_usa_CheckEditorLessonObjectives(u8 *editor) {
   s16 originalBottom;
   s16 originalLeft;
@@ -289,48 +334,7 @@ extern "C" int ov019_02206ca4_usa_CheckEditorLessonObjectives(u8 *editor) {
     }
     return var_r0_12;
   case 14:
-    if (target_021e389c(target_0202d690(records + 0xA8, 0x44, 2), 0U, 2U) ==
-        1) {
-      return 0;
-    }
-    if (target_021e389c(target_0202d690(records + 0xA8, 0, 4), 0U, 7U) != 1) {
-      return 0;
-    }
-    if (target_021e389c(target_0202d690(records + 0xA8, 4, 4), 0U, 5U) != 2) {
-      return 0;
-    }
-    if (target_021e389c(target_0202d690(records + 0xA8, 8, 4), 0U, 1U) != 0) {
-      return 0;
-    }
-    if (target_021e389c(target_0202d690(records + 0xa8, 12, 3), 0, 1) == 0) {
-      short x = (s16)target_0202d6f8(records + 0xa8, 22, 10);
-      short y = (s16)target_0202d6f8(records + 0xa8, 32, 10);
-      if (x <= -16)
-        return 1;
-      if (y <= -16)
-        return 1;
-      if (x >= 208)
-        return 1;
-      if (y >= 144)
-        return 1;
-    } else if (target_021e389c(target_0202d690(records + 0xa8, 12, 3), 0, 1) ==
-               1) {
-      short x1 = (s16)target_0202d6f8(records + 0xa8, 22, 10);
-      short y1 = (s16)target_0202d6f8(records + 0xa8, 32, 10);
-      short x2 = (s16)target_0202d6f8(records + 0xa8, 42, 10);
-      short y2 = (s16)target_0202d6f8(records + 0xa8, 52, 10);
-      int x = (x1 + x2) / 2;
-      if (x < -16)
-        return 1;
-      int y = (y1 + y2) / 2;
-      if (y < -16)
-        return 1;
-      if (x >= 208)
-        return 1;
-      if (y >= 144)
-        return 1;
-    }
-    return 0;
+    return checkLesson14Placement(records);
   case 15:
     if (target_021e389c(target_0202d690(records + 0x378, 0x44, 2), 0U, 2U) ==
         1) {
