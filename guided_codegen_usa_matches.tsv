@@ -1885,3 +1885,6 @@ usa	ov002	func_ov002_021de5a8	0x21de5a8	arm	636	ov002_021de5a8_usa_DrawMenuEntry
 usa	itcm	func_01ffc0bc	0x1ffc0bc	arm	236	itcm_01ffc0bc_usa_EvaluateMicrogameWinConditions
 usa	itcm	func_01ffb374	0x1ffb374	arm	396	itcm_01ffb374_usa_RunMicrogameObjectRules
 usa	itcm	func_01ffd420	0x1ffd420	arm	224	itcm_01ffd420_usa_UpdateAttachedObjectPositions
+usa	itcm	func_01ff93bc	0x1ff93bc	arm	268	itcm_01ff93bc_usa_BuildAnimationContactMasks
+usa	itcm	func_01ff9260	0x1ff9260	arm	348	itcm_01ff9260_usa_BuildFrameContactMask
+usa	itcm	func_01ffd500	0x1ffd500	arm	168	itcm_01ffd500_usa_FindMicrogameObjectContact
