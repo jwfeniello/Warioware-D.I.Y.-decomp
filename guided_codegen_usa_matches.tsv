@@ -1896,3 +1896,8 @@ usa	itcm	func_01ff80d8	0x1ff80d8	arm	100	itcm_01ff80d8_usa_AverageMicrogameRando
 usa	itcm	func_01ff9700	0x1ff9700	arm	240	itcm_01ff9700_usa_TestObjectPixelAtPoint
 usa	itcm	func_01ffb108	0x1ffb108	arm	620	itcm_01ffb108_usa_AdvanceMicrogameSimulation
 usa	itcm	func_01ffae8c	0x1ffae8c	arm	636	itcm_01ffae8c_usa_UpdateMicrogameInputAndSimulation
+usa	itcm	func_01ffb500	0x1ffb500	arm	940	itcm_01ffb500_usa_CheckMicrogameRuleTriggers
+usa	itcm	func_01ffdcbc	0x1ffdcbc	arm	168	itcm_01ffdcbc_usa_SubmitMicrogameObjectPosition
+usa	itcm	func_01ffdbdc	0x1ffdbdc	arm	224	itcm_01ffdbdc_usa_DrawMicrogameObjectFrame
+usa	itcm	func_01ff8ab0	0x1ff8ab0	arm	276	itcm_01ff8ab0_usa_ReadPackedTileRegion
+usa	itcm	func_01ff8bc4	0x1ff8bc4	arm	268	itcm_01ff8bc4_usa_WritePackedTileRegion
