@@ -1901,3 +1901,5 @@ usa	itcm	func_01ffdcbc	0x1ffdcbc	arm	168	itcm_01ffdcbc_usa_SubmitMicrogameObject
 usa	itcm	func_01ffdbdc	0x1ffdbdc	arm	224	itcm_01ffdbdc_usa_DrawMicrogameObjectFrame
 usa	itcm	func_01ff8ab0	0x1ff8ab0	arm	276	itcm_01ff8ab0_usa_ReadPackedTileRegion
 usa	itcm	func_01ff8bc4	0x1ff8bc4	arm	268	itcm_01ff8bc4_usa_WritePackedTileRegion
+usa	itcm	func_01ff84c8	0x1ff84c8	arm	120	itcm_01ff84c8_usa_CopySurfacePixelRegion
+usa	main	func_02003e9c	0x2003e9c	arm	3272	main_02003e9c_usa_ApplyDisplaySettings

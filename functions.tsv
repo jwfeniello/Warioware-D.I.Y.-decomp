@@ -8401,6 +8401,7 @@ usa	ov030	0x2212880	arm	3860	func_ov030_02212880	ov030_02212880_usa_sdk	tools/po
 usa	ov030	0x221d634	arm	3812	func_ov030_0221d634	ov030_0221d634_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_ProcessRecvMatchCommand
 usa	ov019	0x220a75c	arm	3704	__sinit_ov019_0220a75c	ov019_0220a75c_usa_flat_globalinit	src/static_tables/usa/mw_calls_static_ov019_0220a75c_usa_flat_globalinit_arm.cpp#L1
 usa	ov019	0x21feafc	arm	3532	func_ov019_021feafc	ov019_021feafc_usa_LoadEditorActionChoices	src/guided_codegen/usa/mw_calls_typed_size_ov019_021feafc_usa_LoadEditorActionChoices_arm.cpp#L41
+usa	main	0x2003e9c	arm	3272	func_02003e9c	main_02003e9c_usa_ApplyDisplaySettings	src/guided_codegen/usa/mw_calls_typed_size_main_02003e9c_usa_ApplyDisplaySettings_arm.cpp#L194
 usa	main	0x205eb30	arm	3120	func_0205eb30	main_0205eb30_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiBuddy.c#gpiProcessRecvBuddyMessage
 usa	main	0x20aecb8	arm	3004	func_020aecb8	main_020aecb8_usa_sdk	tools/pokebw2/lib/msl/src/math/k_rem_pio2.c#__kernel_rem_pio2
 usa	ov019	0x21ec05c	arm	2996	func_ov019_021ec05c	ov019_021ec05c_usa_OpenEditorModePanel	src/guided_codegen/usa/mw_calls_typed_size_ov019_021ec05c_usa_OpenEditorModePanel_arm.cpp#L82
@@ -12091,6 +12092,7 @@ usa	ov030	0x2246bd0	arm	124	func_ov030_02246bd0	ov030_02246bd0_usa_ast	src/ast_p
 usa	ov030	0x22470dc	arm	124	func_ov030_022470dc	ov030_022470dc_usa_cache_types	src/cache_types/usa/mw_calls_typed_ov030_022470dc_usa_cache_types_arm.c#L40
 usa	ov030	0x2249d9c	arm	124	func_ov030_02249d9c	ov030_02249d9c_usa_m2c_abi_sweep_sp2p4_natural	src/sweep/usa/mw_calls_typed_sweep_sp2p4_usa_m2c_abi_ov030_01720_arm.c#L38
 usa	ov030	0x2224cdc	thumb	122	func_ov030_02224cdc	ov030_02224cdc_usa_sdk	tools/pokebw2/lib/dwcutil/src/aoss.c#CryptSeqNo
+usa	itcm	0x1ff84c8	arm	120	func_01ff84c8	itcm_01ff84c8_usa_CopySurfacePixelRegion	src/guided_codegen/usa/mw_calls_typed_size_itcm_01ff84c8_usa_CopySurfacePixelRegion_arm.cpp#L7
 usa	itcm	0x1ff8a38	arm	120	func_01ff8a38	itcm_01ff8a38_usa_linear_guards	src/linear_gameplay/usa/mw_calls_typed_itcm_01ff8a38_usa_linear_guards_arm.c#L35
 usa	main	0x2001174	arm	120	func_02001174	main_02001174_usa_m2c	src/m2c/usa/mw_calls_m2c_usa_main_00000_arm.c#L25
 usa	main	0x20076b4	arm	120	func_020076b4	main_020076b4_usa_condition	src/guided_codegen/usa/mw_calls_typed_o2p_main_020076b4_usa_condition_arm.c#L205
