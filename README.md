@@ -25,3 +25,14 @@ python scripts/batch.py --region usa --link
 ```
 
 The rebuilt ROM is written to `build/matching/usa.nds`.
+
+## Functional checks
+
+With the same USA extract and toolchain, run the action dispatcher against the retail ARM code on generated microgame rules.
+
+```sh
+python -m pip install unicorn==2.1.4
+python scripts/check_microgame_actions.py
+```
+
+The check compares runtime memory and helper calls. Movement and effect callbacks are stubbed. Use `--seed` to vary the inputs.
