@@ -1904,3 +1904,6 @@ usa	itcm	func_01ff8bc4	0x1ff8bc4	arm	268	itcm_01ff8bc4_usa_WritePackedTileRegion
 usa	itcm	func_01ff84c8	0x1ff84c8	arm	120	itcm_01ff84c8_usa_CopySurfacePixelRegion
 usa	main	func_02003e9c	0x2003e9c	arm	3272	main_02003e9c_usa_ApplyDisplaySettings
 usa	ov002	func_ov002_021e49c0	0x21e49c0	arm	356	ov002_021e49c0_usa_ActivateSelectedMenuEntry
+usa	ov019	func_ov019_021e5250	0x21e5250	arm	1516	ov019_021e5250_usa_MoveEditorRuleEarlier
+usa	ov019	func_ov019_021e5970	0x21e5970	arm	1512	ov019_021e5970_usa_MoveEditorRuleLater
+usa	itcm	func_01ffd19c	0x1ffd19c	arm	284	itcm_01ffd19c_usa_UpdateMicrogameRuleContacts
