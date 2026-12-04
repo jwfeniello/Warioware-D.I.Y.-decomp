@@ -39,12 +39,14 @@ void target_020263c8(void *), target_02004d94(void *), target_020029a0(void *),
 }
 
 extern "C" void main_02027d34_usa_RunSceneLoop(SceneLoop *scene) {
+  enum { ResetButtons = 0x30c, OneFrame = 1 << 12 };
   for (;;) {
     if (target_021a2b3c.reset && !target_021a2b3c.active &&
-        scene->resetEnabled && (*(int *)target_020c975c & 0x30c) == 0x30c) {
+        scene->resetEnabled && (*(int *)target_020c975c & ResetButtons) == ResetButtons) {
       *(volatile u8 *)(target_020c975c + 0x78) = 1;
       *(volatile int *)(target_020c94f4 + 0xc) = -16;
       *(int *)(target_020c94f4 + 0x134) = -16;
+      // Wait for VBlank before stopping DMA on channels 0 and 1.
       target_02094be8();
       target_0209528c(0);
       target_0209528c(1);
@@ -54,11 +56,13 @@ extern "C" void main_02027d34_usa_RunSceneLoop(SceneLoop *scene) {
       target_02027f3c(scene, 0);
     }
     if (!target_021a2b3c.active || !target_021a2b3c.paused)
-      scene->update(4096);
+      scene->update(OneFrame);
+    // Drawing and frame services also run while scene updates are paused.
     scene->draw();
     if (target_020263a8()) {
       target_020263c8(target_020263a8());
     }
+    // Synchronize display, palette, background and sprite updates to VBlank.
     scene->needsService = 1;
     target_02094be8();
     target_02004d94(target_020c94f4);
@@ -72,8 +76,8 @@ extern "C" void main_02027d34_usa_RunSceneLoop(SceneLoop *scene) {
     target_02004e3c(target_020c975c);
     if (target_021a2b34)
       target_0201dc48(target_021a2b34);
-    target_020269c0(&target_021a2b3c);
+    target_020269c0(&target_021a2b3c);  // Update the lid state.
     target_02005070(target_020c97d8);
-    target_02005ec8(target_020ca010);
+    target_02005ec8(target_020ca010);  // Advance the sound volume fade.
   }
 }

@@ -1880,3 +1880,7 @@ usa	ov026	func_ov026_021eb854	0x21eb854	arm	368	ov026_021eb854_usa_UpdateStageSc
 usa	ov026	func_ov026_021ea388	0x21ea388	arm	540	ov026_021ea388_usa_InitializeStagePlayerMarkers
 usa	ov026	func_ov026_021eb9d0	0x21eb9d0	arm	676	ov026_021eb9d0_usa_AlignStageScoreDigits
 usa	ov018	func_ov018_021dee6c	0x21dee6c	arm	184	ov018_021dee6c_usa_CopySoundTrackIcon
+usa	ov005	func_ov005_021ede64	0x21ede64	arm	512	ov005_021ede64_usa_FocusTransferRecordEntry
+usa	ov002	func_ov002_021de5a8	0x21de5a8	arm	636	ov002_021de5a8_usa_DrawMenuEntryPreview
+usa	itcm	func_01ffc0bc	0x1ffc0bc	arm	236	itcm_01ffc0bc_usa_EvaluateMicrogameWinConditions
+usa	itcm	func_01ffb374	0x1ffb374	arm	396	itcm_01ffb374_usa_RunMicrogameObjectRules
