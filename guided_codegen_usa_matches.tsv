@@ -1907,3 +1907,5 @@ usa	ov002	func_ov002_021e49c0	0x21e49c0	arm	356	ov002_021e49c0_usa_ActivateSelec
 usa	ov019	func_ov019_021e5250	0x21e5250	arm	1516	ov019_021e5250_usa_MoveEditorRuleEarlier
 usa	ov019	func_ov019_021e5970	0x21e5970	arm	1512	ov019_021e5970_usa_MoveEditorRuleLater
 usa	itcm	func_01ffd19c	0x1ffd19c	arm	284	itcm_01ffd19c_usa_UpdateMicrogameRuleContacts
+usa	ov018	func_ov018_021f8678	0x21f8678	arm	1060	ov018_021f8678_usa_ComposeGeneratedSong
+usa	main	func_02046f10	0x2046f10	arm	252	main_02046f10_usa_UpdateScriptInterpreter

@@ -8512,6 +8512,7 @@ usa	main	0x201e4dc	arm	1068	func_0201e4dc	main_0201e4dc_usa_UpdateChannelState	s
 usa	main	0x2075558	arm	1068	func_02075558	main_02075558_usa_sdk	tools/pokebw2/lib/dwc/src/serverbrowsing/sb_serverlist.c#ProcessMainListData
 usa	ov025	0x21ea85c	arm	1068	func_ov025_021ea85c	ov025_021ea85c_usa_StartCuedSpriteTrack	src/guided_codegen/usa/mw_calls_typed_size_ov025_021ea85c_usa_StartCuedSpriteTrack_arm.cpp#L19
 usa	ov030	0x2220b54	arm	1068	func_ov030_02220b54	ov030_02220b54_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_ProcessOptMinComp
+usa	ov018	0x21f8678	arm	1060	func_ov018_021f8678	ov018_021f8678_usa_ComposeGeneratedSong	src/guided_codegen/usa/mw_calls_typed_size_ov018_021f8678_usa_ComposeGeneratedSong_arm.cpp#L19
 usa	ov018	0x21f3d84	arm	1056	func_ov018_021f3d84	ov018_021f3d84_usa_UpdateArrangementPreviewPlayback	src/guided_codegen/usa/mw_calls_typed_size_ov018_021f3d84_usa_UpdateArrangementPreviewPlayback_arm.cpp#L19
 usa	main	0x2082d44	arm	1052	func_02082d44	main_02082d44_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/md5.c#CPSi_md5_block
 usa	main	0x2019254	arm	1048	func_02019254	main_02019254_usa_DecodeRecordBlock	src/guided_codegen/usa/mw_calls_typed_size_main_02019254_usa_DecodeRecordBlock_arm.cpp#L23
@@ -9968,6 +9969,7 @@ usa	itcm	0x1ff8540	arm	252	func_01ff8540	itcm_01ff8540_usa_m2c_abi_sweep_sp2p4_n
 usa	main	0x2003178	arm	252	func_02003178	main_02003178_usa_PrepareCardTransfer	src/guided_codegen/usa/mw_calls_typed_size_main_02003178_usa_PrepareCardTransfer_arm.cpp#L15
 usa	main	0x200aeac	arm	252	func_0200aeac	main_0200aeac_usa_FlushSpriteImageUploads	src/guided_codegen/usa/mw_calls_typed_o2s_main_0200aeac_usa_FlushSpriteImageUploads_arm.cpp#L33
 usa	main	0x202daa4	arm	252	func_0202daa4	main_0202daa4_usa_call	src/mw_calls_size_arm.c#L518
+usa	main	0x2046f10	arm	252	func_02046f10	main_02046f10_usa_UpdateScriptInterpreter	src/guided_codegen/usa/mw_calls_typed_size_main_02046f10_usa_UpdateScriptInterpreter_arm.cpp#L16
 usa	main	0x2048cbc	arm	252	func_02048cbc	main_02048cbc_usa_ReadSlotCoordinates	src/guided_codegen/usa/mw_calls_typed_size_main_02048cbc_usa_ReadSlotCoordinates_arm.cpp#L3
 usa	main	0x205c898	arm	252	func_0205c898	main_0205c898_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpProcess.c#ghiParseStatus
 usa	main	0x206cb14	arm	252	func_0206cb14	main_0206cb14_usa_sdk	tools/NitroDWC/libraries/gs/gt2/gt2Message.c#gti2HandleESN
