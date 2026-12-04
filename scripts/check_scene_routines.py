@@ -1,5 +1,6 @@
 """Compare reconstructed scene routines with retail using deterministic helper returns."""
 
+from unicorn import UC_HOOK_CODE
 import random
 import re
 from pathlib import Path
@@ -42,7 +43,7 @@ def arities(source):
     return result
 
 
-def execute(code, address, image, args, calls, returns, seed):
+def execute(code, address, image, args, calls, returns, seed, visited=None):
     u = Uc(UC_ARCH_ARM, UC_MODE_ARM)
     u.mem_map(BASE, len(image))
     u.mem_write(BASE, image)
@@ -69,12 +70,30 @@ def execute(code, address, image, args, calls, returns, seed):
                 )
             if any(STACK <= v < END for v in values):
                 raise ValueError("stack argument needs a typed fixture")
+            if len(trace) >= 500 or len(writes) > 4096:
+                raise ValueError("fixture exceeds comparison limits")
             trace.append((pc, values, dict(writes)))
-            u.reg_write(REGS[0], (seed + len(trace) * 23) & 255)
+            u.reg_write(
+                REGS[0],
+                (
+                    0
+                    if seed == 1
+                    else (1 if seed == 2 else (seed + len(trace) * 23) & 255)
+                ),
+            )
             u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR))
         elif not address <= pc < address + len(code):
             raise ValueError(f"unknown helper {pc:#x}")
 
+    last = [None]
+
+    def step(cpu, pc, size, user):
+        if last[0] is not None:
+            visited.add((last[0], pc))
+        last[0] = pc
+
+    if visited is not None:
+        u.hook_add(UC_HOOK_CODE, step)
     u.hook_add(UC_HOOK_BLOCK, block)
     u.hook_add(UC_HOOK_MEM_WRITE, write)
     for reg, value in zip(REGS, args):
@@ -84,7 +103,55 @@ def execute(code, address, image, args, calls, returns, seed):
     u.emu_start(address, END, count=12000)
     if u.reg_read(UC_ARM_REG_PC) != END or u.reg_read(UC_ARM_REG_SP) != END:
         raise ValueError("bad return")
+    if visited is not None:
+        visited.add((last[0], END))
     return trace, writes, u.reg_read(REGS[0]) if returns else None
+
+
+def check_paths(code, address, visited):
+    from capstone import Cs, CS_ARCH_ARM, CS_MODE_ARM
+
+    decoder = Cs(CS_ARCH_ARM, CS_MODE_ARM)
+    successors = {}
+    for pc, destination in visited:
+        if address <= pc < address + len(code):
+            successors.setdefault(pc, set()).add(destination)
+    for pc, destinations in successors.items():
+        off = pc - address
+        ins = next(decoder.disasm(code[off : off + 4], pc))
+        if ins.mnemonic in {
+            "b" + cond
+            for cond in (
+                "eq",
+                "ne",
+                "hs",
+                "lo",
+                "mi",
+                "pl",
+                "vs",
+                "vc",
+                "hi",
+                "ls",
+                "ge",
+                "lt",
+                "gt",
+                "le",
+            )
+        }:
+            target = int(ins.op_str.removeprefix("#"), 0)
+            if {target, pc + 4} != destinations:
+                raise ValueError(f"unexercised branch at {pc:#x}")
+        if (
+            ins.mnemonic.startswith(("bx", "pop"))
+            and ins.mnemonic not in ("bx", "pop")
+            and ("pc" in ins.op_str or "lr" in ins.op_str)
+            and len(destinations) < 2
+        ):
+            raise ValueError(f"unexercised conditional return at {pc:#x}")
+        if "pc" in ins.op_str.split(",")[0] and ins.mnemonic.startswith(
+            ("add", "ldr", "mov")
+        ):
+            raise ValueError("indirect branch requires a dedicated fixture")
 
 
 def check(source, mods):
@@ -107,8 +174,11 @@ def check(source, mods):
         )
     if bytes(retail) == bytes(rebuilt):
         print("BYTE-IDENTICAL", symbol)
+    visited = set()
     for seed in range(8):
         image = bytearray(random.Random(seed).randbytes(0x480000))
+        if seed in (1, 2):
+            image[:] = bytes([seed - 1]) * len(image)
         if seed == 0:
             for region in (mods["main"], mod):
                 off = region.base - BASE
@@ -118,15 +188,22 @@ def check(source, mods):
             SCENE + i * 0x10000 if "*" in p else seed
             for i, p in enumerate(signature[2].split(","))
         ]
-        obs = execute(retail, address, image, args, calls, returns, seed)
-        if not obs[0] and not obs[1] and not returns:
+        obs = execute(retail, address, image, args, calls, returns, seed, visited)
+        if (
+            source.parent.name != "branches"
+            and not obs[0]
+            and not obs[1]
+            and not returns
+        ):
             raise ValueError("empty fixture")
         if obs != execute(rebuilt, address, image, args, calls, returns, seed):
             raise ValueError(f"difference seed {seed}")
+    if source.parent.name == "branches":
+        check_paths(retail, address, visited)
     return size
 
 
 if __name__ == "__main__":
     mods = {m.name: m for m in modules("usa")}
-    for p in sorted((ROOT / "src/nonmatching/usa/scene").glob("*.cpp")):
+    for p in sorted((ROOT / "src/nonmatching/usa/scene").rglob("*.cpp")):
         print(p.name, check(p, mods), flush=True)
