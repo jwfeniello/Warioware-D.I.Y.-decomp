@@ -1884,3 +1884,4 @@ usa	ov005	func_ov005_021ede64	0x21ede64	arm	512	ov005_021ede64_usa_FocusTransfer
 usa	ov002	func_ov002_021de5a8	0x21de5a8	arm	636	ov002_021de5a8_usa_DrawMenuEntryPreview
 usa	itcm	func_01ffc0bc	0x1ffc0bc	arm	236	itcm_01ffc0bc_usa_EvaluateMicrogameWinConditions
 usa	itcm	func_01ffb374	0x1ffb374	arm	396	itcm_01ffb374_usa_RunMicrogameObjectRules
+usa	itcm	func_01ffd420	0x1ffd420	arm	224	itcm_01ffd420_usa_UpdateAttachedObjectPositions
