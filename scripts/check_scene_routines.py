@@ -4,7 +4,7 @@ from unicorn import UC_HOOK_CODE
 import random
 import re
 from pathlib import Path
-from struct import unpack
+from struct import pack, pack_into, unpack
 from tempfile import TemporaryDirectory
 from unicorn import Uc, UC_ARCH_ARM, UC_MODE_ARM, UC_HOOK_BLOCK, UC_HOOK_MEM_WRITE
 from unicorn.arm_const import (
@@ -34,7 +34,10 @@ def arities(source):
         if "(" in params and "(*" not in params.replace(" ", ""):
             continue
         if (
-            not re.match(r"\s*(void|int|unsigned|const|short|u8|s32|char)\b", params)
+            not re.match(
+                r"\s*(?:[A-Za-z_]\w*\s*\*|(?:void|int|unsigned|const|short|u8|s32|char)\b)",
+                params,
+            )
             and params.strip()
         ):
             continue
@@ -43,7 +46,9 @@ def arities(source):
     return result
 
 
-def execute(code, address, image, args, calls, returns, seed, visited=None):
+def execute(
+    code, address, image, args, calls, returns, seed, visited=None, pointer_returns=()
+):
     u = Uc(UC_ARCH_ARM, UC_MODE_ARM)
     u.mem_map(BASE, len(image))
     u.mem_write(BASE, image)
@@ -81,6 +86,8 @@ def execute(code, address, image, args, calls, returns, seed, visited=None):
                     else (1 if seed == 2 else (seed + len(trace) * 23) & 255)
                 ),
             )
+            if pc in pointer_returns:
+                u.reg_write(REGS[0], SCENE + 0x40000 + (pc & 0xFFC))
             u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR))
         elif not address <= pc < address + len(code):
             raise ValueError(f"unknown helper {pc:#x}")
@@ -98,6 +105,8 @@ def execute(code, address, image, args, calls, returns, seed, visited=None):
     u.hook_add(UC_HOOK_MEM_WRITE, write)
     for reg, value in zip(REGS, args):
         u.reg_write(reg, value)
+    if len(args) > 4:
+        u.mem_write(END, pack("<" + "I" * len(args[4:]), *args[4:]))
     u.reg_write(UC_ARM_REG_LR, END)
     u.reg_write(UC_ARM_REG_SP, END)
     u.emu_start(address, END, count=12000)
@@ -164,7 +173,17 @@ def check(source, mods):
         r'extern "C"\s+([\w *]+?)\s*\b' + symbol + r"\s*\(([^)]*)\)", text
     )
     returns = signature[1].strip() != "void"
-    calls = arities(text[: signature.start()])
+    declarations = text[: signature.start()]
+    structured = source.parent.name == "structured"
+    pointer_returns = set()
+    if structured:
+        for include in re.findall(r'^#include "([^"]+)"', declarations, re.M):
+            declarations += "\n" + (ROOT / include).read_text()
+        pointer_returns = {
+            int(a, 16)
+            for a in re.findall(r"\*\s*target_([0-9a-f]{8})\s*\(", declarations)
+        }
+    calls = arities(declarations)
     size = next(n for _, _, n, a in mod.symbols if a == address)
     retail = mod.data[address - mod.base : address - mod.base + size]
     with TemporaryDirectory() as d:
@@ -175,30 +194,56 @@ def check(source, mods):
     if bytes(retail) == bytes(rebuilt):
         print("BYTE-IDENTICAL", symbol)
     visited = set()
-    for seed in range(8):
-        image = bytearray(random.Random(seed).randbytes(0x480000))
+    for seed in range(16 if structured else 8):
+        image = (
+            bytearray(0x480000)
+            if structured
+            else bytearray(random.Random(seed).randbytes(0x480000))
+        )
         if seed in (1, 2):
             image[:] = bytes([seed - 1]) * len(image)
         if seed == 0:
             for region in (mods["main"], mod):
                 off = region.base - BASE
                 image[off : off + len(region.data)] = region.data
+        if structured:
+            # Small integer fields exercise state selectors, counters and flags.
+            word = seed % 8
+            image[:] = pack("<I", word) * (len(image) // 4)
+            for a in re.findall(
+                r"extern\s+[^;{}()]*?\*\s*target_([0-9a-f]{8})\s*;", declarations
+            ):
+                ptr = int(a, 16)
+                pack_into("<I", image, ptr - BASE, SCENE + 0x20000 + (ptr & 0xFFC))
+            if symbol.endswith("QueueTransferChannelRequest"):
+                pack_into("<I", image, SCENE - BASE + 0x28E7C, SCENE + 0x40000)
         image = bytes(image)
         args = [
             SCENE + i * 0x10000 if "*" in p else seed
             for i, p in enumerate(signature[2].split(","))
         ]
-        obs = execute(retail, address, image, args, calls, returns, seed, visited)
+        obs = execute(
+            retail, address, image, args, calls, returns, seed, visited, pointer_returns
+        )
         if (
-            source.parent.name != "branches"
+            source.parent.name not in ("branches", "structured")
             and not obs[0]
             and not obs[1]
             and not returns
         ):
             raise ValueError("empty fixture")
-        if obs != execute(rebuilt, address, image, args, calls, returns, seed):
+        if obs != execute(
+            rebuilt,
+            address,
+            image,
+            args,
+            calls,
+            returns,
+            seed,
+            pointer_returns=pointer_returns,
+        ):
             raise ValueError(f"difference seed {seed}")
-    if source.parent.name == "branches":
+    if source.parent.name in ("branches", "structured"):
         check_paths(retail, address, visited)
     return size
 
