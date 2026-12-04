@@ -8,6 +8,8 @@ A matching decompilation of the Nintendo DS game, focused on the USA release (UO
 
 The recovered C and C++ code is in [src](src). Use the [function index](functions.tsv) to find a routine by ROM address or overlay.
 
+The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions_arm.cpp) shows how rules move objects, change switches, play animations, and queue sounds. Matching is in progress.
+
 ## Progress
 
 The USA build matches **70.91%** of ARM9 function bytes (1,554,614 of 2,192,410), across 9,520 functions.
