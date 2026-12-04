@@ -1888,3 +1888,11 @@ usa	itcm	func_01ffd420	0x1ffd420	arm	224	itcm_01ffd420_usa_UpdateAttachedObjectP
 usa	itcm	func_01ff93bc	0x1ff93bc	arm	268	itcm_01ff93bc_usa_BuildAnimationContactMasks
 usa	itcm	func_01ff9260	0x1ff9260	arm	348	itcm_01ff9260_usa_BuildFrameContactMask
 usa	itcm	func_01ffd500	0x1ffd500	arm	168	itcm_01ffd500_usa_FindMicrogameObjectContact
+usa	itcm	func_01ff96b8	0x1ff96b8	arm	72	itcm_01ff96b8_usa_UpdateRuleContactEdge
+usa	itcm	func_01ff909c	0x1ff909c	arm	48	itcm_01ff909c_usa_ComputeObjectVectorLength
+usa	itcm	func_01ff813c	0x1ff813c	arm	60	itcm_01ff813c_usa_SeedMicrogameRandomState
+usa	itcm	func_01ff8024	0x1ff8024	arm	108	itcm_01ff8024_usa_NextMicrogameRandomValue
+usa	itcm	func_01ff80d8	0x1ff80d8	arm	100	itcm_01ff80d8_usa_AverageMicrogameRandomRange
+usa	itcm	func_01ff9700	0x1ff9700	arm	240	itcm_01ff9700_usa_TestObjectPixelAtPoint
+usa	itcm	func_01ffb108	0x1ffb108	arm	620	itcm_01ffb108_usa_AdvanceMicrogameSimulation
+usa	itcm	func_01ffae8c	0x1ffae8c	arm	636	itcm_01ffae8c_usa_UpdateMicrogameInputAndSimulation
