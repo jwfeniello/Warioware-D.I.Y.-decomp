@@ -33,6 +33,7 @@ With the same USA extract and toolchain, run the action dispatcher against the r
 ```sh
 python -m pip install unicorn==2.1.4
 python scripts/check_microgame_actions.py
+python scripts/check_microgame_rectangle.py
 ```
 
-The check compares runtime memory and helper calls. Movement and effect callbacks are stubbed. Use `--seed` to vary the inputs.
+The check compares runtime memory and helper calls. Two movement helpers and the effect callback are stubbed. The rectangle check compares object hit tests against retail and a pixel-by-pixel reference. Use `--seed` to vary the inputs.

@@ -72,7 +72,7 @@ def execute(mods, code, mem, obj, rule):
                 )
             )
         calls.append((address, tuple(args)))
-        if address in (0x1FF80B4, 0x20B3F68, 0x208F860, 0x1FF909C):
+        if address in (0x1FF80B4, 0x20B3F68, 0x208F860, 0x1FF909C, 0x1FFD420):
             return
         u.reg_write(regs[0], 0)
         u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR))
