@@ -6,8 +6,8 @@ Every detected USA (UORE) ARM9 function now has either byte-matched source or be
 
 | Coverage | Original function bytes | Functions |
 | --- | ---: | ---: |
-| Byte-matched | 1,633,762 (74.52%) | 9,774 |
-| Fuzzy-only | 558,648 (25.48%) | 537 |
+| Byte-matched | 1,653,338 (75.41%) | 9,806 |
+| Fuzzy-only | 539,072 (24.59%) | 505 |
 | Combined | 2,192,410 (100.00%) | 10,311 |
 
 The denominator is 2,192,410 original function bytes. These percentages measure code size, not gameplay features. The Europe build and the ARM7 binary are outside this count.
@@ -49,6 +49,7 @@ Limits worth knowing:
 - **Unchecked paths:** coverage shows what each function's cases reached. Some branches are unreached, for example paths that need a callee to write specific stub data.
 - **Weaker strength:** several functions passed only at reduced stack-snapshot strength, recorded as `fill` and `snapshot` in the manifest.
 - **Uninitialized values:** a few match retail behavior that reads uninitialized values, or depend on matching retail's stack layout. Their sources say so in comments.
+- **Indirect calls:** for calls through function pointers or vtables, the callee is unknown, so only `r0` is compared. A wrong later argument to an indirect call can pass undetected; one such error (the draw callback in `main 0x02017370`) was found during byte matching and fixed.
 - **Leftover registers:** many sources pass a value retail leaves in a register from earlier code, written as an explicit argument. The comparison treated that register as a callee input. Later checks show some of these registers are not real inputs, so those arguments are harmless but artificial.
 
 ## How to continue
