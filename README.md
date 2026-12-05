@@ -14,13 +14,13 @@ The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_0
 
 | USA ARM9 coverage | Original function bytes | Functions |
 | --- | ---: | ---: |
-| Byte-matched | 1,596,734 (72.83%) | 9,665 |
-| Fuzzy-only | 595,676 (27.17%) | 646 |
+| Byte-matched | 1,607,770 (73.33%) | 9,725 |
+| Fuzzy-only | 584,640 (26.67%) | 586 |
 | **Combined** | **2,192,410 (100.00%)** | **10,311** |
 
 The denominator is 2,192,410 original function bytes. Each function counts once. Run `python scripts/count_usa_coverage.py` to reproduce the totals.
 
-- **Byte-matched** functions compile to the exact retail bytes. `scripts/verify.py` splices them into the original ROM and checks the SHA-256. 99 of them are assembly: NitroSDK routines that are `asm` in the SDK sources, CodeWarrior's floating-point and exception runtime, a linker veneer, and five compiler-emitted fragments (four epilogue tails and one exception landing pad) that the symbol list splits off as separate entries. These are listed in `asm_usa_matches.tsv`, with sources in [src/asm/usa](src/asm/usa). Fuzzy sources later tuned to identical bytes are in [src/exact/usa](src/exact/usa) and `exact_usa_matches.tsv`.
+- **Byte-matched** functions compile to the exact retail bytes. `scripts/verify.py` splices them into the original ROM and checks the SHA-256. 120 of them are assembly: NitroSDK and NitroWiFi routines that are `asm` in the SDK sources (found by matching instruction sequences with `scripts/find_sdk_asm.py`), CodeWarrior's floating-point and exception runtime, a linker veneer, and five compiler-emitted fragments (four epilogue tails and one exception landing pad) that the symbol list splits off as separate entries. These are listed in `asm_usa_matches.tsv`, with sources in [src/asm/usa](src/asm/usa). Fuzzy sources later tuned to identical bytes are in [src/exact/usa](src/exact/usa) and `exact_usa_matches.tsv`.
 - **Fuzzy-only** functions are C or C++ that behaves like retail but compiles to different bytes. They are not used in the ROM build. Most are in [src/nonmatching/usa/differential](src/nonmatching/usa/differential), listed in `differential_usa.tsv` with their case counts, retail code coverage and comparison strength. One function is accepted below the coverage gate, with its reason recorded in `differential_exceptions_usa.tsv`.
 
 Fuzzy matches are behavioral evidence for each function on its own, not proof that the whole game runs from source.

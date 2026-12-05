@@ -69,11 +69,31 @@ SPLIT_FRAGMENTS = {
 SDK_ASM = {
     ("main", 0x02094BDC): "OS_SpinWait (libraries/os/src/os_system.c)",
     ("itcm", 0x01FFDEDC): "OS_IrqHandler (libraries/os/src/os_irqHandler.c)",
+    # Placed between the other MIi_Cpu* routines in mi_memory.c source order.
+    ("main", 0x020954F0): "MIi_CpuCopy16 (libraries/mi/src/mi_memory.c)",
+    ("main", 0x020955C4): "MIi_CpuCopyFast (libraries/mi/src/mi_memory.c)",
     # CodeWarrior C++ exception runtime: save or restore raw registers and sp.
     ("main", 0x020B67B8): "CodeWarrior exception runtime register restore",
     ("main", 0x020B67E8): "CodeWarrior exception runtime register save",
     ("main", 0x020B6830): "CodeWarrior exception runtime register save",
 }
+
+
+_SDK_FOUND = None
+
+
+def sdk_asm_candidates():
+    """Matches found by scripts/find_sdk_asm.py: retail code whose instruction
+    sequence matches an `asm` function in the SDK sources."""
+    global _SDK_FOUND
+    if _SDK_FOUND is None:
+        _SDK_FOUND = {}
+        path = ROOT / "build/sdk_asm_candidates_usa.tsv"
+        if path.exists():
+            import csv
+            for row in csv.DictReader(path.open(encoding="utf-8"), delimiter="\t"):
+                _SDK_FOUND[(row["module"], int(row["address"], 16))] = f"{row['sdk_function']} ({row['source']})"
+    return _SDK_FOUND
 
 
 def eligible(module, address, size, thumb):
@@ -83,6 +103,9 @@ def eligible(module, address, size, thumb):
         return "fragment " + SPLIT_FRAGMENTS[(module, address)]
     if (module, address) in SDK_ASM:
         return "sdk asm " + SDK_ASM[(module, address)]
+    found = sdk_asm_candidates().get((module, address))
+    if found:
+        return "sdk asm " + found
     code = differential.image_bytes(module, address, size)
     # Linker veneer: load a far target from the next word and branch to it.
     if not thumb and size == 12 and code[3] == 0xE5 and code[7] == 0xE1 and code[4:6] in (b"\x11\xff", b"\x1c\xff"):

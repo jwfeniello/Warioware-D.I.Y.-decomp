@@ -1,4 +1,4 @@
-﻿# WarioWare: D.I.Y. decompilation handoff
+# WarioWare: D.I.Y. decompilation handoff
 
 ## Where work stopped
 
@@ -6,8 +6,8 @@ Every detected USA (UORE) ARM9 function now has either byte-matched source or be
 
 | Coverage | Original function bytes | Functions |
 | --- | ---: | ---: |
-| Byte-matched | 1,596,734 (72.83%) | 9,665 |
-| Fuzzy-only | 595,676 (27.17%) | 646 |
+| Byte-matched | 1,607,770 (73.33%) | 9,725 |
+| Fuzzy-only | 584,640 (26.67%) | 586 |
 | Combined | 2,192,410 (100.00%) | 10,311 |
 
 The denominator is 2,192,410 original function bytes. These percentages measure code size, not gameplay features. The Europe build and the ARM7 binary are outside this count.
@@ -15,7 +15,7 @@ The denominator is 2,192,410 original function bytes. These percentages measure 
 What each category means:
 
 - **Byte-matched** sources compile to the retail bytes. `scripts/verify.py` splices them into the original ROM and checks the SHA-256.
-  - 99 of them are assembly, listed in `asm_usa_matches.tsv`. They are NitroSDK routines that are `asm` in the SDK sources, the CodeWarrior floating-point and exception runtime, and a linker veneer.
+  - 120 of them are assembly, listed in `asm_usa_matches.tsv`. They are NitroSDK routines that are `asm` in the SDK sources, the CodeWarrior floating-point and exception runtime, and a linker veneer.
   - Five more are compiler-emitted fragments: four epilogue tails and one exception landing pad that the symbol list splits off as separate entries. They are transcribed and labeled as not real functions.
   - Fuzzy sources later tuned to identical bytes are in `src/exact/usa` and `exact_usa_matches.tsv`.
 - **Fuzzy-only** sources are C or C++ that behaves like retail but compiles differently. They are not used in the ROM build, and several compile larger than their retail slot. `differential_usa.tsv` records each one's case count, retail code coverage and comparison strength.

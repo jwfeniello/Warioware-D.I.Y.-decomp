@@ -1,3 +1,0 @@
-typedef unsigned char u8;struct Pair{int v[2];};extern "C"{extern u8 target_020c94f4[];short target_0200eed4(u8*),target_0200eeec(u8*);}
-
-extern "C" void ov002_021e5650_usa_SetWidgetSlideOrigin_v0(void*,u8* widget){*(int*)(((u8*)target_020c94f4)+16)|=12;((Pair*)(((u8*)target_020c94f4)+172))->v[0]=-target_0200eed4(widget);((Pair*)(((u8*)target_020c94f4)+172))->v[1]=-target_0200eeec(widget);*((Pair*)(Pair*)(((u8*)target_020c94f4)+140))=*((Pair*)(((u8*)target_020c94f4)+172));switch(widget[188]){case 7:((Pair*)(Pair*)(((u8*)target_020c94f4)+140))->v[1]-=192;break;case 8:((Pair*)(Pair*)(((u8*)target_020c94f4)+140))->v[1]+=192;break;case 9:((Pair*)(Pair*)(((u8*)target_020c94f4)+140))->v[0]-=256;break;case 10:((Pair*)(Pair*)(((u8*)target_020c94f4)+140))->v[0]+=256;break;}}

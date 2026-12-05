@@ -50,7 +50,31 @@ def main():
         writer = csv.DictWriter(stream, FIELDS, delimiter="\t")
         writer.writeheader()
         writer.writerows(rows)
+    drop_fuzzy({(r["module"], int(r["address"], 16)) for r in rows})
     print(added, "added,", len(rows), "assembly matches in total")
+
+
+def drop_fuzzy(exact):
+    """Remove fuzzy sources for functions that are now byte-matched."""
+    path = ROOT / "differential_usa.tsv"
+    fuzzy = list(csv.DictReader(path.open(encoding="utf-8"), delimiter="\t"))
+    kept = []
+    for row in fuzzy:
+        if (row["module"], int(row["address"], 16)) in exact:
+            for file in (ROOT / row["source"], differential.setup_path(ROOT / row["source"])):
+                if file.exists():
+                    file.unlink()
+            print("dropped fuzzy", row["module"], row["address"])
+        else:
+            kept.append(row)
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, list(fuzzy[0].keys()), delimiter="\t")
+        writer.writeheader()
+        writer.writerows(kept)
+    for module, address in exact:
+        for other in (ROOT / "src/nonmatching/usa").glob(f"mw_calls_typed_size_{module}_{address:08x}_usa_*"):
+            other.unlink()
+            print("dropped fuzzy", other.name)
 
 
 if __name__ == "__main__":
