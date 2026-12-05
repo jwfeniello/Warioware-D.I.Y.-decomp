@@ -72,7 +72,7 @@ def drop_fuzzy(exact):
         writer.writeheader()
         writer.writerows(kept)
     for module, address in exact:
-        for other in (ROOT / "src/nonmatching/usa").glob(f"mw_calls_typed_size_{module}_{address:08x}_usa_*"):
+        for other in (ROOT / "src/nonmatching/usa").rglob(f"mw_calls_typed_size_{module}_{address:08x}_usa_*"):
             other.unlink()
             print("dropped fuzzy", other.name)
 

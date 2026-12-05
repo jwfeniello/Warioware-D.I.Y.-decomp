@@ -1,0 +1,5 @@
+struct Receiver{unsigned char base[56];};struct Parent{int entry;};struct Scene:Receiver,Parent{};typedef void(Scene::*Action)();typedef void(Parent::*Callback)();
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;extern "C"{extern u8 target_021a4d24[],target_021a2d24[];extern Action target_02205fa0[];extern MemberCallbackRecord target_02206188,target_020bfc00;void target_0220185c(u8*,int,int,int),target_0200f274(u8*,int),target_0220276c(u8*,MemberCallbackRecord,int,int,int),target_021fc004(u8*,int,MemberCallbackRecord);}
+
+extern "C" void ov005_021e4224_usa_SetUpTransferMenuPrompt_v0(u8* s){if(*(int*)(s+0x25e0)<1){target_0220185c(s,0,0,0);target_0220185c(s,1,0,0);*(u8**)(s+0x2684)=(u8*)(Parent*)(Scene*)s;target_0200f274(s+0x262c,8);*(Callback*)(s+0x26e0)=static_cast<Callback>(target_02205fa0[62]);s[0x264c]|=128;}else{u8*p=target_021a2d24;if(target_021a4d24[0xb1f]!=2){p[0x2b1f]=2;p[0x28b08]=1;}target_0220276c(s,target_02206188,1,0,1);target_021fc004(s,0,target_020bfc00);s[0x3218]&=~1;}}

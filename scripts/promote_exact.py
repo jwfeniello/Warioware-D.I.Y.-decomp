@@ -75,7 +75,7 @@ def main():
                 continue
             kept.append(row)
         fuzzy = kept
-        for other in (ROOT / "src/nonmatching/usa").glob(f"mw_calls_typed_size_{module}_{address:08x}_usa_*"):
+        for other in (ROOT / "src/nonmatching/usa").rglob(f"mw_calls_typed_size_{module}_{address:08x}_usa_*"):
             other.unlink()
         print("exact:", destination.relative_to(ROOT).as_posix(), relative or "")
     with MANIFEST.open("w", newline="", encoding="utf-8") as stream:
