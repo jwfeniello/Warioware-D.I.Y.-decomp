@@ -1,0 +1,79 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+typedef int s32;
+
+#define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
+
+extern "C" void target_02037bd4(void *, int, int, int, int);
+extern "C" void target_02037cf8(void *, int, int, int);
+extern "C" void target_021f1dd4(void *);
+extern "C" void target_021f4ea4(void *);
+extern "C" int target_02088374(int, u16);
+extern "C" int target_0204f2b4(int);
+extern "C" void target_0200d814(void *, int, int, int);
+extern "C" void target_0200d78c(void *, int, int, int, int, int, int);
+extern "C" void target_021eeca0(void *, u8 *);
+extern "C" u8 target_02202600[];
+
+extern "C" void ov017_021ecd24_usa_Function(u8 *self, int arg) {
+  target_02037bd4(self, arg, 0, 1, 0);
+  s16 mode = *(s16 *)(self + 0x2c62);
+  if (mode == 6)
+    target_02037cf8(self, arg, 1, 0);
+  else if (mode == 7)
+    target_02037cf8(self, arg, 2, 0);
+  else
+    target_02037cf8(self, arg, 0, 0);
+  target_021f1dd4(self);
+  target_021f4ea4(self);
+  I32(self, 0x1cd94) = 0;
+  u8 *d = self + 0x1d000;
+  mode = *(s16 *)(self + 0x2c62);
+  u8 flag = d[0xdfc];
+  int v = I32(d, 0xe00);
+  if (mode == 6) {
+    flag = d[0xe18];
+    v = I32(d, 0xe1c);
+  } else if (mode == 7) {
+    flag = d[0xe2c];
+    v = I32(d, 0xe30);
+  }
+  int pos = v * 4;
+  s16 a, b;
+  int offx, offy;
+  if (flag == 0) {
+    a = (s16)(pos + 0x4a);
+    b = (s16)(pos + 0x48);
+    offx = 0x220;
+    offy = 0x224;
+  } else {
+    a = (s16)(pos + 0x49);
+    b = (s16)(pos + 0x47);
+    offx = 0x368;
+    offy = 0x36c;
+  }
+  u16 glyph =
+      (u16)target_0204f2b4(target_02088374(I32(self, 0x24d4), (u16)a));
+  for (int k = 0; k < 2; k++) {
+    u8 *w = k == 0 ? self + 0x11990 : self + 0xdd08;
+    // The clear routine saves r3 on entry; it still holds the table value on
+    // the first pass and the previous call's zero on the second.
+    target_0200d814(w + 0x24, 0, 0, k == 0 ? v : 0);
+    target_0200d78c(w + 0x24, 0, a, 0, 0, 0, 1);
+    target_0200d78c(w + 0x24, 8, -1, 0, 0, 0, 9);
+    target_0200d78c(w + 0x24, glyph, b, 0, 0, 0, 1);
+    if (k == 1) {
+      target_021eeca0(self, w);
+      I32(w, 0xa4) = I32(target_02202600, offx);
+      I32(w, 0xa8) = I32(target_02202600, offy) - 0x70;
+    }
+  }
+  mode = *(s16 *)(self + 0x2c62);
+  if (mode == 6)
+    d[0xe18] = d[0xe18] == 0;
+  else if (mode == 7)
+    d[0xe2c] = d[0xe2c] == 0;
+  else
+    d[0xdfc] = d[0xdfc] == 0;
+}

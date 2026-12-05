@@ -14,10 +14,12 @@ def main():
             if row and row[0] == "usa"
         ]
     fuzzy = []
-    for path in sorted((ROOT / "src/nonmatching/usa").rglob("*.cpp")):
+    for path in sorted((ROOT / "src/nonmatching/usa").rglob("*.c*")):
         match = re.fullmatch(
-            r"mw_calls_typed_size_(main|itcm|ov\d+)_(\w{8})_usa_(\w+)_arm", path.stem
+            r"mw_calls_typed_size_(main|itcm|ov\d+)_(\w{8})_usa_(\w+)_(?:arm|thumb)", path.stem
         )
+        if path.suffix not in (".c", ".cpp"):
+            continue
         if not match:
             raise ValueError(f"unrecognized source {path}")
         fuzzy.append((match[1], int(match[2], 16)))

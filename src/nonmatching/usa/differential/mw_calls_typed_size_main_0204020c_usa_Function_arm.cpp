@@ -1,0 +1,31 @@
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+#define U32(p, o) (*(u32 *)((u8 *)(p) + (o)))
+
+extern "C" {
+extern u8 target_020c1bf4[];
+extern u8 target_021a2d24[];
+void target_0202c010(void *);
+
+int main_0204020c_usa_Function(u8 *obj) {
+  u8 *o = obj + 0x8000;
+  u32 lo = U32(o, 0x938);
+  u32 hi = U32(o, 0x93c);
+  int ne;
+  if (lo != U32(target_020c1bf4, 0x28)) {
+    ne = 1;
+  } else {
+    int t = 0;
+    if (hi != U32(target_020c1bf4, 0x2c) && lo != 0)
+      t = 1;
+    ne = t;
+  }
+  if (ne)
+    return 0;
+  target_0202c010(target_021a2d24);
+  U32(o, 0x938) = U32(target_020c1bf4, 0x58);
+  U32(o, 0x93c) = U32(target_020c1bf4, 0x5c);
+  return 1;
+}
+}

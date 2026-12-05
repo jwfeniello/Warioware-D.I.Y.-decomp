@@ -1,0 +1,3 @@
+typedef unsigned char u8;extern "C"{extern u8 target_021a5d24[],target_021a2d24[];int target_0202bddc(u8*,u8*,int,int,int);}
+
+extern "C" int ov002_021ebb80_usa_CopyMenuRecordText(void*,u8* entry,int group,int slot){if(!entry)return 0;int id=(signed char)entry[1];if(id!=-1){u8* record=target_021a5d24;if(target_0202bddc(target_021a2d24,record,group,slot,id)){{record[52]=0;u8* src=record+28;if((int)src){for(int i=0;i<25;i++)(entry+i)[4]=*src++;}}{record[90]=0;u8* src=record+72;if((int)src){for(int i=0;i<19;i++)(entry+i)[29]=*src++;}}}else return 1;}return 0;}

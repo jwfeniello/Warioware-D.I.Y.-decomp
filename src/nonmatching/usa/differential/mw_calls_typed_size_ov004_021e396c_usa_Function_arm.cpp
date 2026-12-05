@@ -1,0 +1,82 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern "C" u8 target_021a2d24[];
+extern "C" u8 target_021a2b6d[];
+extern "C" u8 target_021a2b64[];
+extern "C" u8 target_021a2b6f[];
+extern "C" u8 target_021a2b6c[];
+extern "C" u8 target_021eb480[];
+extern "C" void target_0200ea20(void *a, s32 b);
+extern "C" s32 target_0202a4b4(void *a, s32 b, s32 c);
+extern "C" void target_0202a4a0(void *a, s32 b, s32 c, s32 d);
+extern "C" void target_020463c0(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
+
+#define B(x) (*(u8 *)(x))
+#define W(x) (*(u32 *)(x))
+#define S(x) (*(s32 *)(x))
+
+extern "C" void ov004_021e396c_usa_Function(u8 *p, u8 *q, void *r)
+{
+    if (S(p + 0x2b50) == 0) {
+        return;
+    }
+    u8 *g = target_021a2d24;
+    if ((B(q + 0x2c) & 1) == 0) {
+        target_0200ea20(r, (B(p + 0x24b4) >> 3) & 1);
+    }
+    if (((B(p + 0x24b4) >> 2) & 1) == 0) {
+        return;
+    }
+    switch (S(p + 0x2b50)) {
+    case 1:
+        W(g + 0x2b2c) |= 0x10000;
+        break;
+    case 2:
+        if (target_0202a4b4(g, 1, 0) == 0) {
+            target_0202a4a0(g, 1, 0, 1);
+        }
+        break;
+    case 3:
+        if (target_0202a4b4(g, 2, 0) == 0) {
+            target_0202a4a0(g, 2, 0, 1);
+        }
+        break;
+    case 5:
+        if (B(g + 0x6b6) == 0) {
+            B(g + 0x6b6) = 1;
+        }
+        B(target_021a2b6d) = 1;
+        break;
+    case 6:
+        if (B(g + 0x6b7) == 0) {
+            B(g + 0x6b7) = 1;
+        }
+        B(target_021a2b64) = 1;
+        break;
+    case 7:
+        if (B(g + 0x6b8) == 0) {
+            B(g + 0x6b8) = 1;
+        }
+        B(target_021a2b6f) = 1;
+        break;
+    case 8:
+        B(target_021a2b6c) = 1;
+        if (B(g + 0x2b23) == 0) {
+            B(g + 0x2b23) = 1;
+        }
+        break;
+    case 11:
+        W(g + 0x2b2c) |= 0x400;
+        break;
+    }
+    B(p + 0x3c74) = (S(p + 0x2b50) == 4) ? 4 : 0;
+    s32 x = S(target_021eb480 + 0x2c0);
+    s32 y = S(target_021eb480 + 0x2c4) - 0x70;
+    S(p + 0x3c6c) = x;
+    S(p + 0x3c70) = y;
+    target_020463c0(p + 0x3bb8, 2, 0x10, -1, x, y);
+    S(p + 0x2b50) = 0;
+}

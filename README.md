@@ -14,11 +14,16 @@ The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_0
 
 | USA ARM9 coverage | Original function bytes | Functions |
 | --- | ---: | ---: |
-| Byte-matched | 1,575,062 (71.84%) | 9,553 |
-| Fuzzy-only | 69,332 (3.16%) | 105 |
-| **Combined** | **1,644,394 (75.0039%)** | **9,658** |
+| Byte-matched | 1,596,734 (72.83%) | 9,665 |
+| Fuzzy-only | 595,676 (27.17%) | 646 |
+| **Combined** | **2,192,410 (100.00%)** | **10,311** |
 
-The denominator is 2,192,410 original function bytes. Fuzzy-only counts rebuilt functions with retail behavior comparisons. Each function counts once. Run `python scripts/count_usa_coverage.py` to reproduce the totals.
+The denominator is 2,192,410 original function bytes. Each function counts once. Run `python scripts/count_usa_coverage.py` to reproduce the totals.
+
+- **Byte-matched** functions compile to the exact retail bytes. `scripts/verify.py` splices them into the original ROM and checks the SHA-256. 99 of them are assembly: NitroSDK routines that are `asm` in the SDK sources, CodeWarrior's floating-point and exception runtime, a linker veneer, and five compiler-emitted fragments (four epilogue tails and one exception landing pad) that the symbol list splits off as separate entries. These are listed in `asm_usa_matches.tsv`, with sources in [src/asm/usa](src/asm/usa). Fuzzy sources later tuned to identical bytes are in [src/exact/usa](src/exact/usa) and `exact_usa_matches.tsv`.
+- **Fuzzy-only** functions are C or C++ that behaves like retail but compiles to different bytes. They are not used in the ROM build. Most are in [src/nonmatching/usa/differential](src/nonmatching/usa/differential), listed in `differential_usa.tsv` with their case counts, retail code coverage and comparison strength. One function is accepted below the coverage gate, with its reason recorded in `differential_exceptions_usa.tsv`.
+
+Fuzzy matches are behavioral evidence for each function on its own, not proof that the whole game runs from source.
 
 The [progress report](https://github.com/jwfeniello/Warioware-D.I.Y.-decomp/actions/workflows/usa-report.yml) includes game code and the [SDK and middleware sources](docs/libraries.md).
 
@@ -49,8 +54,33 @@ python scripts/check_scene_routines.py
 python scripts/check_canvas_ellipse.py
 python scripts/check_save_load.py
 python scripts/check_music_edits.py
+python scripts/check_arrangement_drop.py
 python scripts/check_ending.py
 python scripts/check_scrolling_background.py
 ```
 
 The checks compare memory, return values, and helper calls on generated inputs. Object collision tests also compare against a pixel-by-pixel reference. Save I/O, rendering, and other external calls use fixtures where needed. The dispatcher accepts `--seed` to vary its inputs.
+
+### Generic retail comparison
+
+Every source in `differential_usa.tsv` is re-checked with:
+
+```sh
+python scripts/check_differential.py --workers 3
+```
+
+[`scripts/differential.py`](scripts/differential.py) runs retail and rebuilt code side by side in Unicorn on seeded random machine states:
+
+- Module images are loaded, and other memory is filled lazily with the same seeded data for both copies.
+- Every call out of the function is answered by a recording stub. Stubs fill any stack buffer passed to them identically on both sides.
+- A case passes when both copies make the same calls with the same arguments (only registers the real callee reads, found by running each callee's retail code and cached in `build/callee_inputs_usa.json`), leave the same bytes outside their frames, restore saved registers and return the same value.
+- Results record how much of the retail code the cases reached. Each result also records the comparison strength: stub buffer fill size and bytes of stack data compared at each call.
+- A source can have a setup file at `setups/<same name>.py` that shapes inputs and callee results to reach guarded code. Setups never weaken the comparison.
+
+Working tools:
+
+- `scripts/try_differential.py <source> [--promote]` tests one source and adds it to the fuzzy set.
+- `scripts/disasm_usa.py <module> <address>` prints retail disassembly.
+- `scripts/diff_exact.py <source>` shows instruction-level differences from retail when tuning a fuzzy source toward a byte match.
+- `scripts/promote_exact.py <source>` moves a source that now compiles to identical bytes into the byte-matched set; run `verify.py` and `index_matches.py` afterwards.
+- `scripts/asm_transcribe.py` and `scripts/install_asm_matches.py` produce the assembly matches. They accept only routines with assembly-only instructions, the CodeWarrior runtime, or an explicit SDK allowlist.

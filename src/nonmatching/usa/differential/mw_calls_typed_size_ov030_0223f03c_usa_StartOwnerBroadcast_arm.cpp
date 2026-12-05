@@ -1,0 +1,58 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+// Firmware owner profile, as filled by the SDK.
+struct OwnerInfo {
+    u8 language;
+    u8 favoriteColor;
+    u8 birthMonth;
+    u8 birthDay;
+    u16 nickname[11];
+    u16 nicknameLength;
+    u16 comment[26];
+    u16 commentLength;
+};
+
+// Profile record handed to the wireless layer.
+struct BroadcastProfile {
+    u8 color;
+    u8 nameLength;
+    u16 name[10];
+};
+
+struct Settings {
+    u16 values[7];
+};
+
+extern "C" {
+extern u8 *target_022557c0;
+void target_02094ca8(OwnerInfo *);
+void target_020956d8(const void *, void *, unsigned);
+int target_020a4744(void *, BroadcastProfile *, int, int, int);
+void target_02094ec0(void);
+void target_020a4998(int, int);
+void target_020a0b04(void *);
+void target_0223fa70(int);
+void target_0223f74c(void);
+}
+
+extern "C" void ov030_0223f03c_usa_StartOwnerBroadcast(int a, int b) {
+    Settings settings;
+    BroadcastProfile profile;
+    OwnerInfo owner;
+    target_02094ca8(&owner);
+    profile.color = (profile.color & ~0xf) | (owner.favoriteColor & 0xf);
+    profile.nameLength = owner.nicknameLength;
+    target_020956d8(owner.nickname, profile.name, owner.nicknameLength * 2);
+    profile.color &= ~0xf0;
+    u8 *state = target_022557c0;
+    for (int i = 0; i < 7; ++i)
+        settings.values[i] = 0;
+    *(Settings *)state = settings;
+    *(u8 **)(state + 0x1b140) = state + 0x10040;
+    if (target_020a4744(*(u8 **)(target_022557c0 + 0x1b140), &profile, a, b, 2))
+        target_02094ec0();
+    target_020a4998(0x100, 1);
+    target_020a0b04((void *)target_0223f74c);
+    target_0223fa70(1);
+}

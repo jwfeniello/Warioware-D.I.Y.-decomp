@@ -1,0 +1,78 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef int s32;
+typedef short s16;
+
+typedef void (*VFn)(void *obj, void *data, void *owner);
+
+extern "C" {
+extern u8 target_0220a098[];
+extern u8 target_0220a0a4[];
+extern u8 target_0220a0b8[];
+extern u8 target_02208ad8[];
+extern u8 target_022094d8[];
+extern u8 target_021fb130[];
+extern u8 target_02207820[];
+void target_0200136c(void *p);
+void target_01ff82f0(void *p, int a, int b);
+void target_01ff8540(void *p, void *s, int a, int b);
+void target_020118bc(void *p, int a, int b, int c);
+void target_02010eb0(void *p, void *q);
+void target_0200ea20(void *p, int on);
+}
+
+#define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
+
+extern "C" void ov018_021de834_usa_InitWidgets(u8 *self, int a1, int a2, int a3, u16 a5)
+{
+    int i;
+    s16 v;
+    u8 *base;
+    u8 *obj;
+
+    target_0200136c(target_0220a098);
+    target_01ff82f0(self + 0xd8, 2, 2);
+    for (i = 0; i < 14; i++)
+        target_01ff82f0(self + 0x150 + i * 0x28, 2, 2);
+    target_01ff8540(self + 0x100, target_0220a0a4, 0, 1);
+    target_01ff8540(self + 0x128, target_0220a0b8, 0, 1);
+
+    v = (s16)(a5 - 0x41);
+    base = self + 0x458;
+    for (i = 0; i < 40; i++) {
+        obj = base + i * 0x170;
+        target_020118bc(obj, a1, a2, a3);
+        FLD(self + i * 0x170, 0x5c6, s16) = v;
+        (*(VFn *)(*(u8 **)obj + 0x38))(obj, target_02208ad8 + i * 64, self);
+        target_02010eb0(self + 0x380, obj);
+    }
+    for (i = 1; i <= 6; i++) FLD(self + i * 0x170, 0x514, u8) = 6 - i;
+    for (i = 10; i <= 17; i++) FLD(self + i * 0x170, 0x514, u8) = i - 10;
+    for (i = 23; i <= 34; i++) FLD(self + i * 0x170, 0x514, u8) = target_021fb130[i - 23];
+
+    FLD(self, 0x3d8, u8 *) = self;
+    FLD(self, 0x3dc, u32) = FLD(target_02207820, 0x2b0, u32);
+    FLD(self, 0x3e0, u32) = FLD(target_02207820, 0x2b4, u32);
+    FLD(self, 0xea8, u8) &= ~1;
+    FLD(self, 0x3b38, u8) &= ~1;
+
+    base = self + 0x3eb0;
+    for (i = 0; i < 47; i++) {
+        obj = base + i * 0x170;
+        target_020118bc(obj, a1, a2, a3);
+        FLD(self + i * 0x170, 0x401e, s16) = v;
+        (*(VFn *)(*(u8 **)obj + 0x38))(obj, target_022094d8 + i * 64, self);
+        target_02010eb0(self + 0x3dd8, obj);
+    }
+    for (i = 1; i <= 8; i++) FLD(self + i * 0x170, 0x3f6c, u8) = i - 1;
+    for (i = 14; i <= 27; i++) FLD(self + i * 0x170, 0x3f6c, u8) = i - 14;
+    for (i = 28; i <= 41; i++) {
+        u16 *p = &FLD(base + i * 0x170, 0x164, u16);
+        *p = (*p & ~0xc00) | 0xc00;
+    }
+    FLD(self, 0x7fa0, u8) &= ~1;
+    target_02010eb0(self, self + 0x380);
+    target_02010eb0(self, self + 0x3dd8);
+    target_0200ea20(self, 0);
+}

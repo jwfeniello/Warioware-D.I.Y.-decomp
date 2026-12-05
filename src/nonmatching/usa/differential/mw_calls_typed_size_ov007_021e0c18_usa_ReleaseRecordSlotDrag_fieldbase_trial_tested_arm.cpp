@@ -1,0 +1,4 @@
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;typedef MemberCallbackRecord CB;extern "C"{extern CB target_020bfc00;extern short*target_021e5478[];extern short target_021e5c00[];void target_02005bb0(u8*,int),target_02005ba4(u8*,int),target_0200f084(u8*,short,short,int,int);}
+
+extern "C" void ov007_021e0c18_usa_ReleaseRecordSlotDrag_v0(u8*s,u8*w){int index=w[0xbc]-1;*(CB*)(w+0x74)=target_020bfc00;*(CB*)(w+0x5c)=target_020bfc00;short y=target_021e5c00[34];int*record=(int*)(s+0xf368+index*12);u8* fieldBase=s+0xf3d8;target_0200f084(w,target_021e5478[*(int*)(fieldBase)-1][*record],y,8,4);target_0200f084(s+0x4fb4,target_021e5478[*(int*)(fieldBase)-1][*record],y,8,4);for(int i=0;i<10;++i){int id=*(int*)(s+i*12+0xf368);if(id>=0)(s+(i+1)*368)[0x40c2]=id+1;}(s+(index+1)*368)[0x40c2]=0;target_02005bb0(s+0xf358,8);target_02005ba4(s+0xf350,240);}

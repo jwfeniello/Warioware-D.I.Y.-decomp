@@ -1,0 +1,3 @@
+typedef unsigned short u16;struct Palette{int pad;u16* colors;};
+
+extern "C" void main_02007c60_usa_LightenPaletteColors(Palette* dest,int start,int count,Palette* source,int scale){u16* out=dest->colors+start;u16* in=source?source->colors:out;for(int i=0;i<count;i++){int c=*in++;int g=(31-((c>>5)&31))*scale/32;int r=(31-(c&31))*scale/32;int b=(31-((c>>10)&31))*scale/32;r=31-r;b=31-b;g=31-g;*out++=(r&31)|(((b&31)<<10)|((g&31)<<5));}}

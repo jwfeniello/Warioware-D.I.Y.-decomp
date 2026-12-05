@@ -1,0 +1,4 @@
+#include "src/guided_codegen/usa/prompt_positions.h"
+typedef MemberCallbackRecord CB;struct W{u8 pad[0x164];unsigned short low:12,palette:4;u8 tail[10];};extern "C"{extern CB target_0220a244[];extern u8*target_021a2c1c;extern int target_021a2bfc;void target_02039864(u8*),target_0200f274(u8*,int),target_02038ca0(u8*,u8*,int);int target_021ed3c8(u8*,int);}
+
+extern "C" void ov018_021ef460_usa_ShowPatternSlotSelection_v0(u8*s,u8*w){target_02037bd4(s,w,0,1,0);target_02039864(s);*(int*)(s+0x1c604)=target_021a2bfc;target_0200f274(s+56,8);CB cb=target_0220a244[31];cb.encodedThisAdjustment-=112;*(CB*)(s+236)=cb;s[88]|=128;target_02038ca0(s,s+0x24d8,target_0200c3cc(target_021a2760,0x16000d));for(int i=0;i<target_021a2c1c[6];++i){if(i==*(int*)(s+0x1c604))((W*)(s+0xe66c))[i+25].palette=1;else if(!target_021ed3c8(target_021a2c1c,i))((W*)(s+0xe66c))[i+25].palette=0;else ((W*)(s+0xe66c))[i+25].palette=2;}}

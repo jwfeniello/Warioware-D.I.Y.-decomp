@@ -1,0 +1,14 @@
+region	module	symbol	address	mode	size	implementation
+usa	main	func_0209b680	0x209b680	arm	48	main_0209b680_usa_InvokePendingCallback
+usa	ov005	func_ov005_021fc768	0x21fc768	arm	216	ov005_021fc768_usa_DrawSceneText_v0
+usa	ov006	func_ov006_021e0ce4	0x21e0ce4	arm	104	ov006_021e0ce4_usa_FinishProfileMenu_v0
+usa	ov030	func_ov030_02212444	0x2212444	arm	84	ov030_02212444_usa_RecoveredRoutine
+usa	main	func_020265e0	0x20265e0	arm	36	main_020265e0_usa_Function
+usa	ov005	func_ov005_021f57c4	0x21f57c4	arm	428	ov005_021f57c4_usa_UpdateTransferRecordDigits
+usa	ov005	func_ov005_021ff3b8	0x21ff3b8	arm	348	ov005_021ff3b8_usa_InitializeTransferChannel_v0
+usa	main	func_02005dc0	0x2005dc0	arm	168	main_02005dc0_usa_AllocateWorkBuffers
+usa	ov004	func_ov004_021e6fc4	0x21e6fc4	arm	164	ov004_021e6fc4_usa_ClearSelectedMenuSlot
+usa	main	func_020a8cf0	0x20a8cf0	arm	44	main_020a8cf0_usa_MemRChr
+usa	main	func_020b1630	0x20b1630	arm	20	main_020b1630_usa_angr
+usa	main	func_0203d36c	0x203d36c	arm	276	main_0203d36c_usa_scoped_locals_v0
+usa	ov013	func_ov013_021e1cf0	0x21e1cf0	arm	20	ov013_021e1cf0_usa_RunSequence

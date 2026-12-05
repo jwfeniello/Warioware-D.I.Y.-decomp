@@ -1,0 +1,62 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned short u16;
+typedef short s16;
+typedef unsigned char u8;
+
+#define F8(b, o) (*(u8 *)((u8 *)(b) + (o)))
+#define S32(b, o) (*(s32 *)((u8 *)(b) + (o)))
+#define PTR(b, o) (*(u8 **)((u8 *)(b) + (o)))
+#define SCENE (self + 0x7bc8)
+#define ENTRY(i) (self + 0x5db98 + (i) * 0x118)
+#define ITEM_A(i) (self + 0x9468 + (i) * 0x170)
+#define ITEM_B(i) (self + 0x7ed8 + (i) * 0x170)
+
+typedef void (*VFunc)(void *);
+
+extern "C" {
+extern void *target_021cb850;
+void target_01ff9d5c(void *p);
+void target_0200ea20(void *p, s32 v);
+void target_021e9c3c(void *self);
+void target_02010eb0(void *scene, void *node);
+s32 target_02030a34(void *p, s32 i, s32 z);
+s32 target_020313b4(void *p);
+s32 target_02031618(void *p, s32 i);
+s32 target_02030fec(void *p, s32 i);
+void target_0200aa2c(void *p, s32 v);
+void target_02033068(void *p);
+
+void ov019_021fcaf0_usa_Function(u8 *self)
+{
+    s32 i, n;
+
+    PTR(self, 0x2b9a0) = self + 0x5db80;
+    target_01ff9d5c(self + 0x2b99c);
+    target_0200ea20(self + 0x6d28, 0);
+    target_021e9c3c(self);
+    ((VFunc)(*(void ***)SCENE)[0x48 / 4])(SCENE);
+    target_02010eb0(SCENE, self + 0x7ca0);
+    for (i = 0; i < 0xf; i++) {
+        if (target_02030a34(target_021cb850, i, 0) == 0)
+            target_02010eb0(SCENE, ENTRY(i));
+    }
+    for (n = target_020313b4(target_021cb850) - 1; n >= 0; n--) {
+        s32 k = target_02031618(target_021cb850, n);
+        u8 *e = ENTRY(k);
+        u8 *a = ITEM_A(k);
+        u8 *b = ITEM_B(k);
+        PTR(e, 0x104) = a;
+        PTR(e, 0x108) = b;
+        target_02010eb0(SCENE, e);
+        target_0200aa2c(b + 0xc8, (s16)(target_02030fec(target_021cb850, k) + 0x51));
+        target_0200ea20(a, F8(self, 0x2b74c));
+        target_02010eb0(SCENE, b);
+    }
+    target_02010eb0(SCENE, self + 0x7d68);
+    for (n = target_020313b4(target_021cb850) - 1; n >= 0; n--)
+        target_02010eb0(SCENE, ITEM_A(target_02031618(target_021cb850, n)));
+    for (i = 0; i < 0xf; i++)
+        target_02033068(ENTRY(i));
+}
+}

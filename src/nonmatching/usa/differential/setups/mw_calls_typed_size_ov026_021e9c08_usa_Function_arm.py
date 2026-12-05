@@ -1,0 +1,13 @@
+import struct
+from unicorn.arm_const import UC_ARM_REG_R0
+
+
+def setup(run, rng, put):
+    self = run.u.reg_read(UC_ARM_REG_R0)
+    put(self + 0x43e66, bytes([rng.choice([0, 1, rng.randrange(256)])]))
+    put(self + 0x411f4, struct.pack("<i", rng.choice([0, 1, 2, 3, 4, 5, -1])))
+
+
+returns = {
+    0x021e428c: lambda rng: rng.choice([0, 1]),
+}

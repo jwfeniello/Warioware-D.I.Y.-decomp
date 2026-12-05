@@ -1,0 +1,104 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+
+extern "C" {
+int target_02031458(u8 *, int, int);
+int target_0202ed94(u8 *, int, int);
+void target_02031a70(u8 *, u8 *, u8 *, int);
+int target_020318e8(u8 *, u8 *, int, int);
+int target_02030fec(u8 *, int);
+int target_0202e5f0(u8 *, int);
+void target_0202e5d4(u8 *, int, int);
+// Block copy; the comparator treats r3 as read (conditional ldm), so the
+// value retail leaves there is passed too.
+void target_020955c4(u8 *, u8 *, unsigned int, int);
+int target_0202eed8(u8 *, int, int);
+u8 *target_0200811c(u8 *, int, int, int);
+}
+
+// Slots: 15 groups of 0x88 bytes at 0xb104; each group holds 4 entries of
+// 0x1c bytes at +0x1b (tile count at +0x16, tile indices at +0x17..).
+// Tiles: 128-byte 4bpp cells at 0x3104.
+extern "C" int main_0202f5e8_usa_Function(u8 *s, int a, int b, int c, int d,
+                                         u8 flag, int dx, int dy) {
+  if (a < 0 || a >= 15)
+    return 0;
+  if (b < 0 || b >= 15)
+    return 0;
+  if (c < 0 || c >= 4)
+    return 0;
+  if (d < 0 || d >= 4)
+    return 0;
+  if (!target_02031458(s, a, c))
+    return 0;
+  if (!target_0202ed94(s, b, d))
+    return 0;
+  int ga = a * 0x88, gb = b * 0x88;
+  int ec = c * 0x1c, ed = d * 0x1c;
+  u8 *dst = s + 0xb11f + gb + ed;
+  u8 *src = s + 0xb11f + ga + ec;
+  if (a == b)
+    target_02031a70(s, src, dst, flag);
+  else
+    target_02031a70(s, src, dst, 0);
+  if (flag) {
+    for (int i = 0; i < 4; i++) {
+      if (target_020318e8(s, s + 0xb11f + gb + ed, b, d))
+        target_02031a70(s, s + 0xb11f + gb + ed, dst, 1);
+    }
+  }
+  int ka = target_02030fec(s, a);
+  int kb = target_02030fec(s, b);
+  target_0202e5d4(s + 0xb104 + gb, d, target_0202e5f0(s + 0xb104 + ga, c));
+  u8 *tiles = s + 0x3104;
+  u8 *sa = s + ga + ec + 0xb000;
+  u8 *sb = s + gb + ed + 0xb000;
+  if (ka == kb) {
+    int n = s[0xb104 + ga] + 1;
+    target_020955c4(tiles + sa[0x11b] * 128, tiles + sb[0x11b] * 128,
+                    (u16)(n * n) << 7, sb[0x11b]);
+    for (int i = 1; i < sa[0x11a]; i++) {
+      if (!target_0202eed8(s, b, d))
+        return 0;
+      n = s[0xb104 + ga] + 1;
+      target_020955c4(tiles + sa[0x11b + i] * 128, tiles + sb[0x11b + i] * 128,
+                      (u16)(n * n) << 7, (int)(s + ga + ec + i));
+    }
+  } else {
+    for (int i = 0; i < sa[0x11a]; i++) {
+      if (i != 0 && !target_0202eed8(s, b, d))
+        return 0;
+      int srcSize = (s[0xb104 + ga] + 1) * 16;
+      int dstSize = (s[0xb104 + gb] + 1) * 16;
+      u8 *srcTile = tiles + sa[0x11b + i] * 128;
+      u8 *dstTile = tiles + sb[0x11b + i] * 128;
+      int srcStride = srcSize / 8;
+      int dstStride = dstSize / 8;
+      for (int y = 0; y < dstSize; y++) {
+        int sy = y + dy;
+        if (sy < 0)
+          continue;
+        if (sy >= srcSize)
+          break;
+        for (int x = 0; x < dstSize; x++) {
+          int sx = x + dx;
+          if (sx < 0)
+            continue;
+          if (sx >= srcSize)
+            break;
+          int pix;
+          if (sx & 1)
+            pix = (u8)(*target_0200811c(srcTile, sx, sy, srcStride) >> 4);
+          else
+            pix = *target_0200811c(srcTile, sx, sy, srcStride) & 0xf;
+          u8 *p = target_0200811c(dstTile, x, y, dstStride);
+          if (x & 1)
+            *p = (*p & 0xf) | (pix << 4);
+          else
+            *p = (*p & 0xf0) | pix;
+        }
+      }
+    }
+  }
+  return 1;
+}

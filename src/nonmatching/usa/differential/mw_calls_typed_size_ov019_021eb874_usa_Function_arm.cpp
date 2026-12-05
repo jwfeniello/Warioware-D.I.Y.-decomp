@@ -1,0 +1,153 @@
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned int u32;
+typedef int s32;
+
+extern "C" {
+extern u8 target_020c975c[];
+extern u8 target_021a2760[];
+void target_022011e0(u8 *o, int v);
+u32 target_0200c3cc(u8 *p, u32 id);
+void target_02038ca0(u8 *o, u8 *p, u32 v);
+void target_021fd3ac(u8 *o);
+void target_02005bbc(u8 *p, int v);
+void target_02005ba4(u8 *p, int v);
+void target_02005be0(u8 *p, int v);
+void target_01ffd8f4(u8 *p, s32 idx, s32 x, s32 y);
+void target_01ffdcbc(u8 *p, s32 a, s32 b, int c);
+void target_021f908c(u8 *o);
+void target_021fc8a0(u8 *o);
+}
+
+#define B(off) (*(u8 *)(o + (off)))
+#define W(off) (*(s32 *)(o + (off)))
+#define H(off) (*(s16 *)(o + (off)))
+
+#define PAD_ON (target_020c975c[0x78] != 0)
+#define PAD_HELD (PAD_ON ? *(u32 *)(target_020c975c + 0) : 0)
+#define PAD_TRIG (PAD_ON ? *(u32 *)(target_020c975c + 8) : 0)
+
+/* keep the pair (a, b) inside [-0x1ff, 0x1ff] by shifting both by the overshoot of `chk` */
+#define SHIFT_LOW(chk, a, b)                                                      \
+    if (H(chk) < -0x1ff) {                                                        \
+        s32 d = -0x1ff - H(chk);                                                  \
+        H(a) = H(a) + d;                                                          \
+        H(b) = H(b) + d;                                                          \
+    }
+#define SHIFT_HIGH(chk, a, b)                                                     \
+    if (H(chk) > 0x1ff) {                                                         \
+        s32 d = 0x1ff - H(chk);                                                   \
+        H(a) = H(a) + d;                                                          \
+        H(b) = H(b) + d;                                                          \
+    }
+#define OBJ_AT(off) (*(s32 *)(o + W(0x2b768) * 0x2a14 + (off)))
+
+extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
+{
+    if (B(0x2b854) != 0)
+        return;
+    if (B(0x58) & 0x80)
+        return;
+    if (ev[0x20] & 0x80)
+        return;
+    if (!(ev[0x20] & 0x08))
+        return;
+    if (ev[0x21] & 0x40)
+        return;
+
+    if (W(0x2b828) >= 0)
+        W(0x2b828)++;
+    if (W(0x2b828) == 0x78)
+        target_022011e0(o, 1);
+
+    if (B(0x2b82c) == 0) {
+        if (W(0x2b828) >= 0x1e0) {
+            W(0x2b828) = -1;
+            target_02038ca0(o, o + 0x2528, target_0200c3cc(target_021a2760, 0x140097));
+        }
+    } else {
+        if (W(0x2b828) == -1)
+            W(0x2b828) = 0x78;
+        if (W(0x2b828) > 0x78) {
+            W(0x2b828) = 0x78;
+            target_022011e0(o, 1);
+        }
+    }
+
+    s16 x0 = H(0x2b82e);
+    s16 y0 = H(0x2b830);
+    s16 x1 = H(0x2b832);
+    s16 y1 = H(0x2b834);
+    s16 nx0 = x0, ny0 = y0;
+    u32 trig = PAD_TRIG;
+    int step = (PAD_HELD & 0x300) ? 8 : 1;
+
+    if ((trig & 0x40) || (trig & 0x400)) {
+        ny0 = (s16)(ny0 - step);
+        y1 = (s16)(y1 - step);
+    }
+    if ((trig & 0x80) || (trig & 0x2)) {
+        ny0 = (s16)(ny0 + step);
+        y1 = (s16)(y1 + step);
+    }
+    if ((trig & 0x10) || (trig & 0x1)) {
+        nx0 = (s16)(nx0 + step);
+        x1 = (s16)(x1 + step);
+    }
+    if ((trig & 0x20) || (trig & 0x800)) {
+        nx0 = (s16)(nx0 - step);
+        x1 = (s16)(x1 - step);
+    }
+    H(0x2b82e) = nx0;
+    H(0x2b830) = ny0;
+    H(0x2b832) = x1;
+    H(0x2b834) = y1;
+    if (step == 8)
+        target_021fd3ac(o);
+
+    SHIFT_LOW(0x2b82e, 0x2b82e, 0x2b832)
+    SHIFT_LOW(0x2b832, 0x2b82e, 0x2b832)
+    SHIFT_HIGH(0x2b82e, 0x2b82e, 0x2b832)
+    SHIFT_HIGH(0x2b832, 0x2b82e, 0x2b832)
+    SHIFT_LOW(0x2b830, 0x2b830, 0x2b834)
+    SHIFT_LOW(0x2b834, 0x2b830, 0x2b834)
+    SHIFT_HIGH(0x2b830, 0x2b830, 0x2b834)
+    SHIFT_HIGH(0x2b834, 0x2b830, 0x2b834)
+
+    if (B(0x2b82c) != 0) {
+        if (H(0x2b82e) != x0 || H(0x2b830) != y0 || (PAD_HELD & 0xcf3)) {
+            B(0x2b83e) = 1;
+            target_02005bbc(o + 0x29e0, 0x32);
+            s32 st = W(0x2b730);
+            if (st == 9 || st == 0x2d) {
+                u8 *obj = o + 0x2b9ec + W(0x2b768) * 0x2a14;
+                target_01ffd8f4(o + 0x2b99c, W(0x2b768),
+                                *(s32 *)(obj + 8) + ((H(0x2b82e) - x0) << 12),
+                                *(s32 *)(obj + 0xc) + ((H(0x2b830) - y0) << 12));
+                target_01ffdcbc(o + 0x2b99c, W(0x2b768), W(0x2b7f4), 0);
+            } else if (st == 0x33) {
+                OBJ_AT(0x2ba20) = H(0x2b82e);
+                OBJ_AT(0x2ba24) = H(0x2b830);
+                OBJ_AT(0x2ba28) = H(0x2b832);
+                OBJ_AT(0x2ba2c) = H(0x2b834);
+            }
+        } else {
+            if (B(0x2b83e) != 0) {
+                if (W(0x2b730) != 0x16)
+                    target_021f908c(o);
+                B(0x2b83e) = 0;
+            }
+            if (B(0x29e4) != 0)
+                target_02005ba4(o + 0x29d8, 0x33);
+            target_02005be0(o + 0x29e0, 0);
+        }
+    } else {
+        target_02005be0(o + 0x29e0, 0);
+    }
+
+    if (PAD_HELD != 0)
+        return;
+    if (B(0xcb0) & 1)
+        return;
+    target_021fc8a0(o);
+}

@@ -1,0 +1,42 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+
+struct Message;
+struct Message {
+    s32 (*func)(Message *);
+    u8 *owner;
+    void *thread;
+};
+
+extern "C" void target_02093b50(void *, Message **, int);
+extern "C" u32 target_02094b6c(void);
+extern "C" void target_020937b0(void);
+extern "C" void target_02093a10(void *, int, int);
+extern "C" void target_0209397c(void *, s32, int);
+extern "C" void target_02078590(Message *);
+extern "C" void target_020937e4(void);
+extern "C" void target_02094b80(u32);
+
+extern "C" void main_020786d0_usa_Function(void *queue)
+{
+    Message *msg;
+    for (;;) {
+        s32 r;
+        u32 irq;
+        target_02093b50(queue, &msg, 1);
+        if (msg == 0)
+            return;
+        r = msg->func(msg);
+        irq = target_02094b6c();
+        target_020937b0();
+        target_02093a10(queue, 0, 0);
+        if (msg->owner)
+            *(s32 *)(msg->owner + 0x6c) = r;
+        if (msg->thread)
+            target_0209397c(msg->thread, r, 0);
+        target_02078590(msg);
+        target_020937e4();
+        target_02094b80(irq);
+    }
+}
