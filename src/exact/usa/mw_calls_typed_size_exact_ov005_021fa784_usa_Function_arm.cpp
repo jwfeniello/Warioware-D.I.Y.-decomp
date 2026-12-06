@@ -14,13 +14,15 @@ extern "C" u8 target_020c94f4[];
 extern "C" u8 target_021a0ad0[];
 extern "C" int target_021a2bd8;
 
-#define G(o) I32(target_020c94f4, o)
+#define G(o) I32(g, o)
 
 extern "C" void ov005_021fa784_usa_Function(u8 *self, int kind) {
+  u8 *g = target_020c94f4;
+  u8 *bg = target_021a0ad0;
   int mask = 0, anim = 0, flash = 0, after = 0, tone = 0xd;
-  u8 shown[8];
-  u8 enabled[8];
   u8 *slots[8];
+  u8 enabled[8];
+  u8 shown[8];
   for (int i = 0; i < 8; i++) {
     slots[i] = 0;
     enabled[i] = 0;
@@ -42,7 +44,7 @@ extern "C" void ov005_021fa784_usa_Function(u8 *self, int kind) {
   I32(self, 0x28d20)++;
   I32(self, 0x28d18) = kind;
   shown[1] = 1;
-  u8 *b = self + 0x28000;
+#define b (self + 0x28000)
   switch (kind) {
   case 0:
     slots[0] = b + 0x8f4;
@@ -112,15 +114,15 @@ extern "C" void ov005_021fa784_usa_Function(u8 *self, int kind) {
     mask = 7;
     break;
   case 12:
+    mask = 0xf;
     G(0x48) = 5;
     G(0x34) = 1;
     flash = 1;
+    slots[0] = b + 0x8f4;
     if (self[0x25ab] != 0)
       slots[3] = b + 0xad4;
     else
       slots[3] = b + 0xae8;
-    slots[0] = b + 0x8f4;
-    mask = 0xf;
     shown[2] = 1;
     G(0x68) = 0;
     G(0x70) = 1;
@@ -128,16 +130,13 @@ extern "C" void ov005_021fa784_usa_Function(u8 *self, int kind) {
     G(0x64) = 3;
     break;
   case 13:
+    mask = 0xf;
+    slots[0] = b + 0x8f4;
     G(0x34) = 1;
     G(0x4c) = 1;
-    if (target_021a2bd8 == 0)
-      slots[3] = b + 0x9e4;
-    else
-      slots[3] = b + 0x9f8;
+    slots[3] = target_021a2bd8 == 0 ? b + 0x9e4 : b + 0x9f8;
     anim = 1;
-    slots[0] = b + 0x8f4;
     slots[2] = b + 0xb74;
-    mask = 0xf;
     target_021fb90c(self, 1);
     G(0x68) = 0;
     G(0x6c) = 1;
@@ -160,12 +159,17 @@ extern "C" void ov005_021fa784_usa_Function(u8 *self, int kind) {
   case 17:
   case 18:
     mask = 0xf;
-    if (kind == 16)
+    switch (kind) {
+    case 16:
       slots[0] = b + 0xa0c;
-    else if (kind == 17)
+      break;
+    case 17:
       slots[0] = b + 0xa34;
-    else if (kind == 18)
+      break;
+    case 18:
       slots[0] = b + 0xa5c;
+      break;
+    }
     anim = 1;
     slots[2] = b + 0xb74;
     shown[3] = 1;
@@ -221,7 +225,7 @@ extern "C" void ov005_021fa784_usa_Function(u8 *self, int kind) {
   if (mask & 8)
     enabled[3] = 1;
   if (mask & 2)
-    target_02008e20(target_021a0ad0 + 0x14, 0);
+    target_02008e20(bg + 0x14, 0);
   if (anim) {
     b[0xb84] = 1;
     target_02008e20(b + 0xb74, 0);

@@ -60,13 +60,13 @@ extern u8 target_021e007c[];
 extern u8 target_021e0088[];
 extern u8 target_021dfda8[];
 extern u8 target_021df570[];
-extern u32 target_020bfc00[];
+extern const u32 target_020bfc00[];
 extern s32 target_021a2cbc;
 extern u8 target_021dfdaa[];
 extern u8 target_021dfdac[];
 extern u8 target_021a4d24[];
 extern u32 target_021a5850;
-extern u8 target_021cad24[];
+struct Sys { u8 pad[0xb08]; u8 dirty; }; extern Sys target_021cad24;
 extern u8 target_020ca010[];
 }
 
@@ -74,7 +74,11 @@ extern u8 target_020ca010[];
 #define B(off) (*(u8 *)(self + (off)))
 #define H(off) (*(s16 *)(self + (off)))
 #define W(off) (*(u32 *)(self + (off)))
-#define OWNER (self ? self + 0x38 : (u8 *)0)
+
+struct OwnerPad { u8 pad[0x38]; };
+struct OwnerBase { u8 x; };
+struct OwnerSelf : OwnerPad, OwnerBase {};
+#define OWNER ((u8 *)static_cast<OwnerBase *>((OwnerSelf *)self))
 #define LOAD_ANIM(id, data) target_02007a58(target_021a0a6c + target_02007eb0(id) * 12, data, 0)
 #define DIGIT(off, v) target_0200aa2c(self + (off), (s16)((v) + 0x38))
 #define MODE B(0x4c64)
@@ -176,14 +180,14 @@ extern "C" void ov003_021de7e4_usa_InitializeCalendarScene(u8 *self)
     }
 
     if (MODE == 0 && (*(u32 *)(target_021a4d24 + 0xb2c) & 0x40000) == 0) {
-        target_021a5850 |= 0x40000;
-        target_021cad24[0xb08] = 1;
+        *(u32 *)(target_021a4d24 + 0xb2c) |= 0x40000;
+        target_021cad24.dirty = 1;
         target_021defdc(self);
     } else {
         target_021df3c0(self);
     }
 
-    if (target_021cad24[0xb08])
+    if (target_021cad24.dirty)
         target_0202c25c(SAVE);
 
     target_0200131c(target_0202d3c4(), &year, &month, &mday, &wday);

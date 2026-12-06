@@ -11,15 +11,14 @@ extern "C" int target_020a7c48(int v);
 extern "C" int target_0208f6d8(int a, int b);
 
 extern "C" u32 main_020180a4_usa_EstimateMode(u8 *self, u32 n) {
-    u8 votes[0x20];
     u8 near[0x20];
+    u8 votes[0x20];
     int vals[0x20];
     if (*(u32 *)(self + 0x2c) < n)
         return 0;
     int nonzero = 0;
     int leading = 0;
-    u32 i, j;
-    for (i = 0; i < n; i++) {
+    for (u32 i = 0; i < n; i++) {
         int v = *target_02018080(self + 0xc, i);
         vals[i] = v;
         if (v != 0)
@@ -32,13 +31,12 @@ extern "C" u32 main_020180a4_usa_EstimateMode(u8 *self, u32 n) {
     if (leading >= 3)
         return 0;
     u32 best = 0;
-    for (i = 0; i < n; i++) {
-        int v = vals[i];
+    for (u32 i = 0; i < n; i++) {
         near[i] = 0;
-        if (v == 0)
+        if (vals[i] == 0)
             continue;
-        for (j = 0; j < n; j++) {
-            if (i != j && target_020a7c48(v - vals[j]) <= 1)
+        for (u32 j = 0; j < n; j++) {
+            if (i != j && target_020a7c48(vals[i] - vals[j]) <= 1)
                 near[i]++;
         }
         if (near[i] != 0 && (int)i < 2)
@@ -49,39 +47,40 @@ extern "C" u32 main_020180a4_usa_EstimateMode(u8 *self, u32 n) {
     if (best == 0) {
         int sum = 0;
         int count = 0;
-        for (i = 0; i < n; i++) {
+        for (u32 i = 0; i < n; i++) {
             if (vals[i] != 0) {
                 sum += vals[i];
                 count++;
             }
         }
-        if (count == 0)
+        if (count != 0)
+            target_0208f6d8((sum << 12) + 0x800, count << 12);
+        else
             return 0;
-        target_0208f6d8((sum << 12) + 0x800, count << 12);
     } else {
         int low = 0x100;
-        for (i = 0; i < n; i++) {
+        for (u32 i = 0; i < n; i++) {
             if (near[i] == best && vals[i] < low)
                 low = vals[i];
         }
-        for (i = 0; i < n; i++) {
+        for (u32 i = 0; i < n; i++) {
             if (target_020a7c48(vals[i] - low) > 1)
                 vals[i] = 0;
         }
     }
     u32 top = 0;
     int result = 0;
-    for (i = 0; i < n; i++) {
-        int v = vals[i];
+    for (u32 i = 0; i < n; i++) {
         votes[i] = 0;
-        if (v == 0)
+        if (vals[i] == 0)
             continue;
-        for (j = i + 1; j < n; j++) {
-            if (v == vals[j])
+        int v = vals[i];
+        for (u32 j = i + 1; j < n; j++) {
+            if (vals[i] == vals[j])
                 votes[i]++;
         }
         if (votes[i] != 0)
-            votes[i] = votes[i] + (n - i);
+            votes[i] += n - i;
         if (votes[i] > top) {
             top = votes[i];
             result = v;

@@ -38,6 +38,18 @@ struct Elem {
     Inner inner;
 };
 
+#pragma always_inline on
+struct Pair { u32 v[2]; };
+struct Tail {
+    s32 f990;
+    s32 f994;
+    s32 f998;
+    u8 pad[0x9a8 - 0x99c];
+    s32 f9a8;
+    s32 f9ac;
+};
+#define TAIL(self) ((Tail *)((self) + 0x9990))
+
 extern "C" void main_0203dca8_usa_Function(u8 *self, u8 *obj)
 {
     s32 idx = obj[0xbc];
@@ -47,8 +59,8 @@ extern "C" void main_0203dca8_usa_Function(u8 *self, u8 *obj)
         return;
     }
     s32 rem = idx % 0x12;
-    s32 a = target_020402fc(self, rem, quot);
-    s32 b = target_02040340(self, rem, quot);
+    s32 a = target_020402fc(self, rem, idx / 0x12);
+    s32 b = target_02040340(self, rem, idx / 0x12);
     for (s32 i = 0; i < 0x5b; i++) {
         self[0x100 + i * 0x174] = i + 3;
         ((Elem *)(self + 0xe8))[i].inner.flags &= ~0xc00;
@@ -61,7 +73,7 @@ extern "C" void main_0203dca8_usa_Function(u8 *self, u8 *obj)
             F(obj, s16, 0x14) = 0;
             F(obj, s16, 0x16) = 0;
         } else {
-            s32 y = -target_0200eeec(parent);
+            s16 y = -target_0200eeec(parent);
             s32 x = -target_0200eed4(F(obj, u8 *, 8));
             F(obj, s16, 0x14) = x;
             F(obj, s16, 0x16) = y;
@@ -70,10 +82,8 @@ extern "C" void main_0203dca8_usa_Function(u8 *self, u8 *obj)
         s32 px = target_02005950(target_020c97d8, c)[0];
         s32 py = target_02005950(target_020c97d8, c)[1];
         target_0200e560(obj, px, py);
-        F(obj, u32, 0x5c) = F(target_020c1bf4, u32, 0xc0);
-        F(obj, u32, 0x60) = F(target_020c1bf4, u32, 0xc4);
-        F(obj, u32, 0xb4) = F(target_020bfc00, u32, 0);
-        F(obj, u32, 0xb8) = F(target_020bfc00, u32, 4);
+        F(obj, Pair, 0x5c) = F(target_020c1bf4, Pair, 0xc0);
+        F(obj, Pair, 0xb4) = F(target_020bfc00, Pair, 0);
         u8 *p = obj;
         if (p != 0) {
             p = target_020b6384(p, target_020c0544, target_020c0588, -1);
@@ -84,15 +94,15 @@ extern "C" void main_0203dca8_usa_Function(u8 *self, u8 *obj)
         target_02005bbc(self + 0x99b8, 0xe9);
     }
     target_0203ff2c(self, idx);
-    F(self, s32, 0x99a8) = 0;
-    F(self, s32, 0x99ac) = 0;
+    TAIL(self)->f9a8 = 0;
+    TAIL(self)->f9ac = 0;
     target_0200ea20(self + 0x96a4, 0);
-    if (F(self, s32, 0x9990) == idx) {
-        F(self, s32, 0x99a8) = 2;
+    if (TAIL(self)->f990 == idx) {
+        TAIL(self)->f9a8 = 2;
         return;
     }
-    F(self, s32, 0x9990) = idx;
-    F(self, s32, 0x9994) = idx;
+    TAIL(self)->f990 = idx;
+    TAIL(self)->f994 = idx;
     target_0203ed90(self);
     target_02005ba4(self + 0xc0, 0xe);
 }
