@@ -29,7 +29,7 @@ extern "C" void target_01ff8540(...);
 extern "C" void target_020085c0(...);
 extern "C" void target_021de834(...);
 extern "C" void target_020114b0(...);
-extern "C" void target_02010eb0(...);
+extern "C" s32 target_02010eb0(...);
 extern "C" s32 target_02046d6c(...);
 extern "C" void target_02039d9c(...);
 extern "C" void target_02045e50(...);
@@ -111,19 +111,32 @@ extern "C" s32 target_021a2c24;
 extern "C" u8 target_020bfc00[];
 extern "C" u8 target_020ca010[];
 
+struct V2 { s32 w[2]; };
+struct Gadget {
+    virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
+    virtual void m4(); virtual void m5(); virtual void m6(); virtual void m7();
+    virtual void m8(); virtual void m9(); virtual void m10(); virtual void m11();
+    virtual void m12(); virtual void m13();
+    virtual void Attach(void *, u8 *);
+};
+struct Head { u8 pad[0x38]; };
+struct Part { u8 data[4]; };
+struct Scene : Head, Part {};
+#pragma always_inline on
+
 #define P(o) (s + (o))
 #define W(o) (*(s32 *)(s + (o)))
 #define H(o) (*(u16 *)(s + (o)))
 #define B(o) (*(u8 *)(s + (o)))
 #define GW(g, o) (*(s32 *)((g) + (o)))
-#define SUB38 (s != 0 ? s + 0x38 : (u8 *)0)
+#define SUB38 ((u8 *)static_cast<Part *>((Scene *)s))
 #define RES0 W(0x24d0)
 #define RES1 W(0x24d4)
 #define LOAD_ANIM(a, b, c, d) target_020114b0(P(a), P(b), c, d, SUB38, RES0, RES1, 0)
 #define VCALL(obj, off) (*(VFn *)(*(u8 **)(obj) + (off)))
 #define LOAD_PAL(id, name) target_02007a58(target_021a0a6c + target_02007eb0(id) * 0xc, name, 0)
 #define NO_EXTRA_FLAGS (target_021a2b6b == 0 && target_021a2b75 == 0 && B(0x1c9e4) == 0)
-#define SLOT(n) (P(0xe66c) + (n) * 0x170)
+#define SLOT(n) (((u8 (*)[0x170])P(0xe66c))[n])
 
 extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
 {
@@ -162,9 +175,14 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
     target_0200aff0(0x20, target_0220c30c, 0, 1);
     target_02009b20(target_021a0ad0);
     target_02008ddc(target_021a0b5c, 3, 0);
-    for (i = 0; i < 8; i++) {
-        target_021a0ad0[0x10 + i * 0x14] = 1;
-    }
+    target_021a0ad0[0x10] = 1;
+    target_021a0ad0[0x24] = 1;
+    target_021a0ad0[0x38] = 1;
+    target_021a0ad0[0x4c] = 1;
+    target_021a0ad0[0x60] = 1;
+    target_021a0ad0[0x74] = 1;
+    target_021a0ad0[0x88] = 1;
+    target_021a0ad0[0x9c] = 1;
     target_02008e20(target_021a0ae4, 0);
     target_02008e20(target_021a0af8, 0);
     target_02008e20(target_021a0b0c, 0);
@@ -203,10 +221,15 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
     target_021de834(P(0x25a8), RES0, RES1, 0, 0x29);
     *(u8 **)P(0x2600) = SUB38;
     g = target_0220a244;
-    W(0xa824) = GW(g, 0x290);
-    W(0xa828) = GW(g, 0x294) - 0x70;
-    W(0xa82c) = GW(g, 0x288);
-    W(0xa830) = GW(g, 0x28c) - 0x70;
+    {
+        V2 a, b;
+        a.w[0] = GW(g, 0x290);
+        a.w[1] = GW(g, 0x294) - 0x70;
+        *(V2 *)P(0xa824) = a;
+        b.w[0] = GW(g, 0x288);
+        b.w[1] = GW(g, 0x28c) - 0x70;
+        *(V2 *)P(0xa82c) = b;
+    }
     *(u8 **)P(0xa810) = target_021a2c1c;
     W(0xa814) = 0;
     W(0xa818) = 0;
@@ -254,7 +277,7 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
         target_02045e50(P(0x1bed0));
         *(u8 **)P(0x1bf28) = SUB38;
         target_020118bc(P(0x1bd60), RES0, RES1, 0);
-        VCALL(P(0x1bd60), 0x38)(P(0x1bd60), target_021fefec, SUB38);
+        ((Gadget *)P(0x1bd60))->Attach(target_021fefec, SUB38);
         target_0200ea20(P(0x1bd60), 0);
         B(0x1bd78) = 1;
         target_02046ca8(P(0x1c2c0), RES0, RES1, 0, 0);
@@ -293,10 +316,10 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
         } else {
             target_02011960(P(0xb114), 0, 2);
         }
-        if (NO_EXTRA_FLAGS) {
-            target_0200aa2c(P(0xdc4c), 0x91);
-        } else {
+        if (!NO_EXTRA_FLAGS) {
             target_0200aa2c(P(0xdc4c), 0x92);
+        } else {
+            target_0200aa2c(P(0xdc4c), 0x91);
         }
     } else {
         target_0200ea20(P(0xda14), 1);
@@ -305,7 +328,7 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
             target_02011960(P(0xb114), 0, 4);
         }
         H(0xd5d8) = 0xa2;
-        H(0xd5da) = (u16)(0xa2 - 0xb7);
+        H(0xd5da) = H(0xd5d8) - 0xb7;
         if (!NO_EXTRA_FLAGS) {
             target_0200aa2c(P(0xdadc), 0x8f);
         }
@@ -331,10 +354,9 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
 
     if (target_021a2c24 == 1 || target_021f7928(s) != 0) {
         for (i = 0; i < target_021a2c1c[6]; i++) {
-            if (target_021ed3c8(target_021a2c1c, i) == 0) {
+            if (target_021ed3c8(*(u8 *volatile *)&target_021a2c1c, i) == 0) {
                 u8 *e = s + i * 0x170 + 0x10000;
-                *(s32 *)(e + 0xac8) = *(s32 *)target_020bfc00;
-                *(s32 *)(e + 0xacc) = *(s32 *)(target_020bfc00 + 4);
+                *(V2 *)(e + 0xac8) = *(V2 *)target_020bfc00;
                 target_0200aa2c(SLOT(i + 0x19) + 0xc8, 0x151);
             }
         }
@@ -375,8 +397,12 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
     target_0200ea20(P(0xad5c), 0);
     target_021f7338(s);
     g = target_0220a244;
-    W(0x1bb70) = GW(g, 0x280);
-    W(0x1bb74) = GW(g, 0x284) - 0x70;
+    {
+        V2 c;
+        c.w[0] = GW(g, 0x280);
+        c.w[1] = GW(g, 0x284) - 0x70;
+        *(V2 *)P(0x1bb70) = c;
+    }
     B(0xcddc) &= ~0x20;
     B(0x1314c) &= ~0x20;
     B(0x186f4) &= ~0x20;
@@ -386,6 +412,5 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
     target_02008e20(target_021a0b5c, 0);
     target_0200604c(target_020ca010, 0x1d);
     target_02012198(P(0x1bc84), 1, 0x10, 1, 1);
-    W(0x1bd38) = *(s32 *)target_020bfc00;
-    W(0x1bd3c) = *(s32 *)(target_020bfc00 + 4);
+    *(V2 *)P(0x1bd38) = *(V2 *)target_020bfc00;
 }

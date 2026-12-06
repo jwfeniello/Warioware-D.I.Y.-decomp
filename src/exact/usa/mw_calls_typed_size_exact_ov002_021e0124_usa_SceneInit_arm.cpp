@@ -52,7 +52,7 @@ void target_0200f5a4(u8 *, s32);
 void target_020118bc(u8 *, u32, u32, s32);
 void target_0200aa2c(u8 *, s32);
 void target_021e194c(u8 *, s32, s32);
-void target_02010eb0(u8 *, u8 *);
+int target_02010eb0(u8 *, u8 *);
 void target_0203d88c(u8 *, u32, u32, s32);
 void target_0200f4f8(u8 *, s32);
 void target_0200f5e0(u8 *, s32);
@@ -140,20 +140,32 @@ extern u8 target_020ca010[];
 #define W32(o) (*(u32 *)(p + (o)))
 #define G8(g, o) (*(u8 *)((g) + (o)))
 #define G32(g, o) (*(u32 *)((g) + (o)))
-#define OWN ((u8 *)(p != 0 ? p + 0x38 : 0))
+struct Rec40 { s16 a, x, y; u8 pad[0x3a]; };
+struct Ent { u8 b[0x18]; u8 flag; u8 rest[0x157]; };
+struct SceneL { u8 pad[0xd5a4]; Ent ents[0x16]; };
+struct Head { u8 pad[0x38]; };
+struct Owner { int dummy; };
+struct Scene : Head, Owner {};
+struct Attr2 { u16 low : 10, mid : 2, high : 4; };
+struct Bits3 { u8 lo : 3, b3 : 1; };
+struct VS { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); };
+struct Bits8 { u8 all; };
+struct BF8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct Bit0 { u8 b : 1; };
+#define OWN ((u8 *)static_cast<Owner *>((Scene *)p))
 #define INIT(a, b, tbl, n, res) \
     target_020114b0(p + (a), p + (b), (tbl), (n), OWN, W32(res), W32((res) + 4), 0)
-#define POS(dst, src) \
-    W32(dst) = G32(target_021ef7c0, src); \
-    W32((dst) + 4) = G32(target_021ef7c0, (src) + 4) - 0x70
+#pragma always_inline on
+struct Vec2 { s32 x, y; };
+#define POS(dst, src)     { Vec2 t_ = *(Vec2 *)(target_021ef7c0 + (src)); t_.y -= 0x70; *(Vec2 *)(p + (dst)) = t_; }
 #define ADDOBJ(o) target_02010eb0(p + 0x38, p + (o))
 
 extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
 {
-    s32 i;
+
     u32 saved;
     u8 v;
-    s32 flag;
+    u8 flag;
 
     target_021e1964(p);
     target_02035678(p);
@@ -207,7 +219,7 @@ extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
     target_0200aff0(0x10, target_021f2474, 0, 1);
     target_0200aff0(0x10, target_021f2484, 0x18000, 1);
     target_0200aff0(0x20, target_021f2498, 0, 1);
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         target_01ff8540(p + 0x24f8 + i * 0x28, target_021ed31c[i], 0, 1);
         target_01ff8540(p + 0x2598 + i * 0x28, target_021ed33c[i], 0, 1);
     }
@@ -229,7 +241,7 @@ extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
     G8(target_021a0ad0, 0x74) = 1;
     G8(target_021a0ad0, 0x9c) = 1;
     G8(target_021a0ad0, 0x88) = 1;
-    for (i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++) {
         target_02009380(p + 0x26b0 + i * 0x14,
                         target_021ed3f0[i + (target_021a2c60 == 2 ? 4 : 0)], 0, 0);
     }
@@ -251,9 +263,9 @@ extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
     W32(0x27b4) = (u32)OWN;
     target_0200efac(p + 0x275c, 0, -0xc0, 0x10, 2);
     target_0200e360(p + 0x275c);
-    for (i = 0; i <= 4; i++) {
-        u16 *h = (u16 *)(p + 0x2834 + i * 0x170 + 0x164);
-        *h = (u16)((*h & ~0xc00) | 0x400);
+    for (s32 i = 0; i <= 4; i++) {
+        u8 *e = p + 0x2834 + i * 0x170;
+        ((Attr2 *)(e + 0x164))->mid = 1;
     }
 
     INIT(0x1107c, 0x11154, target_021ee09c, 0x10, 0x24e0);
@@ -269,11 +281,11 @@ extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
     target_02042b3c(p + 0x12854, p + 0x130d0);
     target_02042b54(p + 0x12854, p + 0x12f60);
     target_02042bc4(p + 0x12854, p + 0x13240, p + 0x133b0, p + 0x13520);
-    for (i = 0; i < 0xf; i++)
+    for (s32 i = 0; i < 0xf; i++)
         target_02042b6c(p + 0x12854, i, p + 0x12b10 + (i + 8) * 0x170);
-    for (i = 0; i < 6; i++)
+    for (s32 i = 0; i < 6; i++)
         target_02042b98(p + 0x12854, i, p + 0x12b10 + (i + 0x17) * 0x170);
-    for (i = 0; i < 6; i++)
+    for (s32 i = 0; i < 6; i++)
         target_02042bf4(p + 0x12854, i, p + 0x12b10 + (i + 0x1d) * 0x170);
     target_02042c20(p + 0x12854, p + 0x15d60);
     H16(0x1288c) = 0x100;
@@ -308,13 +320,13 @@ extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
     POS(0x3e30, 0x1c8);
 
     INIT(0x3e8c, 0x3f64, target_021f088c, 9, 0x24d0);
-    for (i = 0; i < 4; i++)
-        B8(0x4750 + i * 0x170) = (u8)i;
+    for (s32 i = 0; i < 4; i++)
+        (*(u8 *)(p + i * 0x170 + 0x4750)) = (u8)i;
     W32(0x3ee4) = (u32)OWN;
 
     INIT(0x4c54, 0x4d2c, target_021f0dcc, 0x10, 0x24d0);
-    for (i = 0; i < 3; i++)
-        B8(0x53a8 + i * 0x170) = (u8)i;
+    for (s32 i = 0; i < 3; i++)
+        (*(u8 *)(p + i * 0x170 + 0x53a8)) = (u8)i;
     W32(0x4cac) = (u32)OWN;
     target_0200f5a4(p + 0x62bc, 0x20);
 
@@ -327,22 +339,21 @@ extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
 
     INIT(0x6b9c, 0x6c74, target_021f170c, 0x19, 0x24d0);
     W32(0x6bf4) = (u32)OWN;
-    for (i = 0; i < 3; i++)
-        B8(0x7180 + i * 0x170) = (u8)i;
+    for (s32 i = 0; i < 3; i++)
+        (*(u8 *)(p + i * 0x170 + 0x7180)) = (u8)i;
 
     INIT(0x9064, 0x913c, target_021f11cc, 0x15, 0x24d0);
     W32(0x90bc) = (u32)OWN;
 
-    INIT(0xaf6c, 0xb044, target_021f1d4c, 0x1a, 0x24d0);
-    for (i = 0; i < 0x16; i++) {
-        u8 *o = p + 0xd5a4 + i * 0x170;
-        target_020118bc(o, W32(0x24d0), W32(0x24d4), 0);
-        target_0200aa2c(o + 0xc8, 0x70);
-        target_0200ea20(o, 0);
-        B8(0xd5bc + i * 0x170) = 1;
-        target_021e194c(o, *(s16 *)(target_021f1d4c + i * 0x40 + 2),
-                        *(s16 *)(target_021f1d4c + i * 0x40 + 4));
-        target_02010eb0(p + 0xaf6c, o);
+    INIT(0xaf6c, 0xb044, (void *)target_021f1d4c, 0x1a, 0x24d0);
+    for (s32 i = 0; i < 0x16; i++) {
+        s32 off = i * 0x170;
+        target_020118bc((u8 *)((SceneL *)p)->ents + off, W32(0x24d0), W32(0x24d4), 0);
+        target_0200aa2c((u8 *)((SceneL *)p)->ents + off + 0xc8, 0x70);
+        target_0200ea20((u8 *)((SceneL *)p)->ents + off, 0);
+        *(p + off + 0xd5bc) = 1;
+        target_021e194c((u8 *)((SceneL *)p)->ents + off, ((Rec40 *)target_021f1d4c)[i].x, ((Rec40 *)target_021f1d4c)[i].y);
+        target_02010eb0(p + 0xaf6c, (u8 *)((SceneL *)p)->ents + off);
     }
     W32(0xafc4) = (u32)OWN;
 
@@ -350,24 +361,23 @@ extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
         flag = 1;
     else
         flag = 0;
-    v = (u8)((B8(0x2dc53) & ~8) | (flag << 3));
-    B8(0x2dc53) = v;
-    if ((v & 8) == 0) {
-        for (i = 0; i <= 8; i++) {
-            S16(0xb058 + i * 0x170) += 0x10;
-            S16(0xd5b8 + i * 0x170) += 0x10;
+    ((Bits3 *)(p + 0x2dc53))->b3 = flag;
+    if (((Bits3 *)(p + 0x2dc53))->b3 == 0) {
+        for (s32 i = 0; i <= 8; i++) {
+            (*(s16 *)(p + i * 0x170 + 0xb058)) += 0x10;
+            (*(s16 *)(p + i * 0x170 + 0xd5b8)) += 0x10;
         }
         S16(0xd2d8) += 0x10;
-        for (i = 9; i <= 0x11; i++) {
-            S16(0xb058 + i * 0x170) -= 0x10;
-            S16(0xd5b8 + i * 0x170) -= 0x10;
+        for (s32 i = 9; i <= 0x11; i++) {
+            (*(s16 *)(p + i * 0x170 + 0xb058)) -= 0x10;
+            (*(s16 *)(p + i * 0x170 + 0xd5b8)) -= 0x10;
         }
         S16(0xd168) -= 0x10;
-        for (i = 0x12; i <= 0x15; i++) {
+        for (s32 i = 0x12; i <= 0x15; i++) {
             target_0200ea20(p + 0xb044 + i * 0x170, 0);
-            S16(0xb05a + i * 0x170) -= 0xc0;
+            (*(s16 *)(p + i * 0x170 + 0xb05a)) -= 0xc0;
             target_0200ea20(p + 0xd5a4 + i * 0x170, 0);
-            S16(0xd5ba + i * 0x170) -= 0xc0;
+            (*(s16 *)(p + i * 0x170 + 0xd5ba)) -= 0xc0;
         }
         target_0200ea20(p + 0xd434, 0);
         S16(0xd44a) -= 0xc0;
@@ -453,7 +463,7 @@ extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
 
     target_021e751c(p);
     W32(0x220e4) = (u32)OWN;
-    B8(0x220ad) = (u8)((B8(0x220ad) & ~1) | 1);
+    ((Bit0 *)(p + 0x220ad))->b = 1;
     target_02043688(p + 0x23e8);
     target_02043aa0(p + 0x23e8, 0x18);
     target_02008e20(target_021a0b48, 0);
@@ -468,11 +478,9 @@ extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
     G32(target_020c94f4, 0x60) = saved;
     target_02003e9c(target_020c94f4);
 
-    v = B8(0x2dc52);
-    v = (u8)((v | 0x20) & ~0x40);
-    B8(0x2dc52) = v;
-    v = (u8)(v & ~0x80);
-    B8(0x2dc52) = v;
+    ((BF8 *)(p + 0x2dc52))->b5 = 1;
+    ((BF8 *)(p + 0x2dc52))->b6 = 0;
+    ((BF8 *)(p + 0x2dc52))->b7 = 0;
     W32(0x2dc70) = 0;
     W32(0x2dc74) = 0;
     B8(0x2dc52) = (u8)(B8(0x2dc52) | 4);
@@ -498,19 +506,19 @@ extern "C" void ov002_021e0124_usa_SceneInit(u8 *p)
         H16(0x223b0) = 0x300;
         POS(0x225c0, 0x1e0);
         POS(0x225c8, 0x40);
-        (*(VFn0 *)(*(u8 **)p + 0x40))(p);
+        ((VS *)p)->v16();
     }
 
     target_021eb2c8(p, 0x1000, 0x1000, 1);
-    if (target_021a2c60 == 1) {
-        target_0200604c(target_020ca010, 0x14);
-        target_02005f30(target_020ca010, 0x170);
-    } else {
+    if (target_021a2c60 != 1) {
         if (target_021a2b68 != 0 && target_020c0b64 == 4) {
             G8(target_0219f010, 0xd3) = 1;
             G32(target_0219f010, 0xd4) = 0;
         }
         target_0200604c(target_020ca010, 0xc);
         target_02005f30(target_020ca010, 0x151);
+    } else {
+        target_0200604c(target_020ca010, 0x14);
+        target_02005f30(target_020ca010, 0x170);
     }
 }

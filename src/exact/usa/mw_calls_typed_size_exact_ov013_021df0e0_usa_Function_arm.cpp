@@ -1,3 +1,4 @@
+#pragma always_inline on
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -25,8 +26,9 @@ void target_01ff8540(void *a, void *b, int c, int d);
 void target_020085c0(int a, int b);
 void target_02011ddc(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
 void target_020114b0(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
-void target_02011dbc(void *a, void *b, int x, int y);
-void target_02010eb0(void *a, void *b);
+struct Vec2 { int x, y; };
+void target_02011dbc(void *a, void *b, Vec2 v);
+int target_02010eb0(void *a, void *b);
 int target_02046d6c(void *a);
 void target_02039d9c(u8 *self);
 void target_02045e50(void *a);
@@ -41,7 +43,7 @@ void target_0200aa2c(void *a, int b);
 int target_02039a64(u8 *self, void *b, void *c, int d);
 int target_021dff98(void *a, int b);
 void target_02011960(void *a, int b, int c);
-void target_0200f3b4(void *a, int b, int c, void *d, int e, int f);
+void target_0200f3b4(void *a, int b, int c, void *d, Vec2 v);
 void target_021e1df0(u8 *self);
 void target_021e1f64(u8 *self);
 void target_021e1e60(u8 *self);
@@ -53,7 +55,6 @@ void target_02005f30(void *a, int b);
 void target_02012198(void *a, int b, int c, int d, int e);
 
 extern u8 target_021a2760[];
-extern u8 target_020c94f4[];
 extern s32 target_021a2c24;
 extern u8 target_021e4224[];
 extern u8 target_021a0a6c[];
@@ -91,7 +92,7 @@ extern u8 target_021e3440[];
 extern u8 target_021e216c[];
 extern u8 *target_021cb850;
 extern u8 target_021cad24[];
-extern s32 target_020bfc00[];
+extern Vec2 target_020bfc00;
 extern u8 target_021a2b5e;
 extern u8 target_020ca010[];
 }
@@ -101,7 +102,16 @@ extern u8 target_020ca010[];
 #define H(o) (*(u16 *)(self + (o)))
 #define SH(o) (*(s16 *)(self + (o)))
 #define B(o) (*(u8 *)(self + (o)))
-#define BASE (self ? self + 0x38 : (u8 *)0)
+struct Pair { u32 v[2]; };
+struct Attr2 { u16 low : 10, mid : 2, high : 4; };
+struct Spr174 { u8 pad[0x164]; Attr2 a; u8 pad2[0xe]; };
+struct Hd38 { u8 pad[0x38]; u8 list[4]; };
+struct ObjList { void Add(void *o) { target_02010eb0(this, o); } };
+struct Bit0 { u8 b : 1; };
+struct Head { u8 pad[0x38]; };
+struct Owner { int dummy; };
+struct Scene : Head, Owner {};
+#define BASE ((u8 *)static_cast<Owner *>((Scene *)self))
 #define G32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
 #define LOAD_A(o) target_02007a58(target_021a0a6c + target_02007eb0(o) * 12, \
@@ -111,26 +121,47 @@ extern u8 target_020ca010[];
 
 #define INIT_SPR(a, b, tbl, n) target_020114b0(F(a), F(b), tbl, n, BASE, W(0x24d0), W(0x24d4), 0)
 
+struct Gfx {
+    u8 p0[0x10]; s32 f10; u8 p14[0x130-0x14]; s32 f130; u8 p134[4]; s32 f138;
+    u8 p13c[0x14c-0x13c]; s32 f14c; u8 p150[8]; s32 f158; u8 p15c[0x188-0x15c];
+    s32 f188; u8 p18c[4]; s32 f190;
+};
+extern "C" Gfx target_020c94f4;
+static inline void SetupGfx(Gfx *g)
+{
+    g->f130 = 0;
+    g->f188 = 1;
+    g->f14c = 1;
+    g->f158 = 4;
+    g->f190 = 1;
+    g->f10 = 0x17;
+    g->f138 = 0x13;
+    if (target_021a2c24 == 1)
+        g->f138 &= ~2;
+}
+static inline void AddA(u8 *list, u8 *obj) { target_02010eb0(list, obj); }
+static inline void AddB(u8 *obj, u8 *list) { target_02010eb0(list, obj); }
+static inline void AddC(u8 *self, int o) { target_02010eb0(self + 0x38, self + o); }
 extern "C" void ov013_021df0e0_usa_Function(u8 *self)
 {
-    int i;
     u8 *g;
 
     target_021dffd4(self);
     target_02035678(self);
     target_0200c2e0(target_021a2760, 0xc);
     target_0200c2e0(target_021a2760, 0xd);
-    target_02003b50(target_020c94f4);
-    G32(target_020c94f4, 0x130) = 0;
-    G32(target_020c94f4, 0x188) = 1;
-    G32(target_020c94f4, 0x14c) = 1;
-    G32(target_020c94f4, 0x158) = 4;
-    G32(target_020c94f4, 0x190) = 1;
-    G32(target_020c94f4, 0x10) = 0x17;
-    G32(target_020c94f4, 0x138) = 0x13;
+    target_02003b50(&target_020c94f4);
+
+    target_020c94f4.f130 = 0;
+    target_020c94f4.f188 = 1;
+    target_020c94f4.f14c = 1;
+    target_020c94f4.f158 = 4;
+    target_020c94f4.f190 = 1;
+    target_020c94f4.f10 = 0x17;
+    target_020c94f4.f138 = 0x13;
     if (target_021a2c24 == 1)
-        G32(target_020c94f4, 0x138) = 0x13 & ~2;
-    target_02003e9c(target_020c94f4);
+        target_020c94f4.f138 &= ~2;
+    target_02003e9c(&target_020c94f4);
     target_0200136c(target_021e4224);
 
     LOAD_A(0x14);
@@ -144,8 +175,14 @@ extern "C" void ov013_021df0e0_usa_Function(u8 *self)
 
     target_02009b20(target_021a0ad0);
     target_02008ddc(target_021a0b34, 3, 0);
-    for (i = 0; i < 8; i++)
-        target_021a0ad0[0x10 + i * 0x14] = 1;
+    target_021a0ad0[0x10] = 1;
+    target_021a0ad0[0x24] = 1;
+    target_021a0ad0[0x38] = 1;
+    target_021a0ad0[0x4c] = 1;
+    target_021a0ad0[0x60] = 1;
+    target_021a0ad0[0x74] = 1;
+    target_021a0ad0[0x88] = 1;
+    target_021a0ad0[0x9c] = 1;
     target_02008e20(target_021a0ae4, 0);
     target_02008e20(target_021a0af8, 0);
     target_02008e20(target_021a0b0c, 0);
@@ -157,7 +194,7 @@ extern "C" void ov013_021df0e0_usa_Function(u8 *self)
     target_021a0ad0[0x10] = 1;
     target_021a0ad0[0x60] = 1;
 
-    for (i = 0; i < 2; i++)
+    for (int i = 0; i < 2; i++)
         target_02009380(F(0x2528) + i * 0x14, target_021e3460[i], 0, 0);
 
     W(0x24c8) = target_0200b288(F(0x24d0), target_021e4278, 0);
@@ -188,8 +225,13 @@ extern "C" void ov013_021df0e0_usa_Function(u8 *self)
     INIT_SPR(0x7968, 0x7a40, target_021e25ac, 0x34);
     INIT_SPR(0x6ff0, 0x70c8, target_021e222c, 6);
 
-    target_02011dbc(F(0x2588), BASE, G32(target_021e3440, 0xf8),
-                    G32(target_021e3440, 0xfc) - 0x70);
+    {
+        Vec2 v;
+        v.x = G32(target_021e3440, 0xf8);
+        v.y = G32(target_021e3440, 0xfc) - 0x70;
+        Vec2 *vp = &v;
+        target_02011dbc(F(0x2588), BASE, *vp);
+    }
 
     target_02010eb0(F(0x38), F(0x2588));
     target_02010eb0(F(0x38), F(0x2958));
@@ -240,10 +282,8 @@ extern "C" void ov013_021df0e0_usa_Function(u8 *self)
     target_0200ea20(F(0xcfd8), 0);
     target_02011cc8(F(0x2588), (s16)W(0x18624));
 
-    for (i = 0; i < 2; i++) {
-        u16 *p = (u16 *)(F(0x2670) + i * 0x174 + 0x164);
-        int bit = (i != W(0x18624)) ? 1 : 0;
-        *p = (u16)((*p & ~0xc00) | ((u32)((bit & 0xff) << 30) >> 20));
+    for (int i = 0; i < 2; i++) {
+        ((Spr174 *)F(0x2670))[i].a.mid = (u8)((i != W(0x18624)) ? 1 : 0);
     }
 
     if (target_021e2044(self)) {
@@ -261,72 +301,79 @@ extern "C" void ov013_021df0e0_usa_Function(u8 *self)
     *(u8 **)F(0xc558) = BASE;
     target_0200ea20(F(0xc500), 0);
     *(u8 **)F(0xc6e8) = BASE;
-    B(0xc6b1) |= 1;
+    ((Bit0 *)F(0xc6b1))->b = 1;
 
+    int i;
+    u8 *e;
+    u8 **gp = &target_021cb850;
     for (i = 0x17; i >= 0; i--) {
-        u8 *e = F(0x7a40) + (i + 0x18) * 0x170;
+        e = F(0x7a40) + (i + 0x18) * 0x170;
         target_0200aa2c(e + 0xc8, (s16)(i + 0xac));
-        if (target_02039a64(self, target_021cb850 + 0x107 + i * 0x114, e + 0xc8, 0) == 0) {
+        if (target_02039a64(self, (*gp) + 0x107 + i * 0x114, e + 0xc8, 0) == 0) {
             target_0200aa2c(e + 0xc8, 0xaa);
-            g = target_021cb850;
+            g = (*gp);
             if (i >= g[0x102]) {
                 target_0200ea20(F(0x30c8) + i * 0x170, 0);
             } else if (target_021dff98(g + 0x100, i) == 0) {
-                u8 *o = F(0x30c8) + i * 0x170;
-                if (i != 0)
+                if (i != 0) {
+                    u8 *o = F(0x30c8) + i * 0x170;
                     target_0200aa2c(o + 0xc8, 0x63);
-                else
+                } else {
+                    u8 *o = F(0x30c8) + i * 0x170;
                     target_0200aa2c(o + 0xc8, 0x64);
+                }
             }
         }
     }
 
-    if (target_021cb850[0x102] != 0) {
-        SH(0x6bb4) = *(s16 *)(self + (target_021cb850[0x102] + 0x17) * 0x170 + 0x7a54) + 0xd;
-        SH(0x6bb6) = *(s16 *)(self + (target_021cb850[0x102] + 0x17) * 0x170 + 0x7a56) - 0x20;
+    if ((*gp)[0x102] != 0) {
+        SH(0x6bb4) = *(s16 *)(self + ((*gp)[0x102] + 0x17) * 0x170 + 0x7a54) + 0xd;
+        SH(0x6bb6) = *(s16 *)(self + ((*gp)[0x102] + 0x17) * 0x170 + 0x7a56) - 0x20;
     }
-    target_0200aa2c(F(0xc2e8), (s16)(target_021cb850[0x101] + 0x65));
-    if (target_021cb850[0x100] != 0) {
+    target_0200aa2c(F(0xc2e8), (s16)((*gp)[0x101] + 0x65));
+    if ((*gp)[0x100] != 0) {
         target_0200aa2c(F(0xc458), 0x78);
         target_02011960(F(0x6d10), 0, 3);
     } else {
         target_0200ea20(F(0xc390), 0);
     }
 
-    if (target_021a2c24 == 3) {
-        target_0200aa2c(F(0x6988), 0x46);
-    } else {
+    if (target_021a2c24 != 3) {
         int v;
-        if (target_021a2c24 == 1)
-            v = 2;
-        else
+        if (target_021a2c24 != 1)
             v = G32(target_021cad24, 0xb34);
+        else
+            v = 2;
         target_02011960(F(0x68c0), 0, v);
+    } else {
+        target_0200aa2c(F(0x6988), 0x46);
     }
     B(0x6dee) = 1;
-    target_0200f3b4(F(0x6470), 0x48, 8, BASE, target_020bfc00[0], target_020bfc00[1]);
+    target_0200f3b4(F(0x6470), 0x48, 8, BASE, target_020bfc00);
     target_021e1df0(self);
     target_021e1f64(self);
     target_021e1e60(self);
 
-    for (i = 0; i < 0x18; i++) {
-        u16 *a = (u16 *)(F(0x7a40) + (i + 0x18) * 0x170 + 0x164);
-        u16 *b = (u16 *)(F(0x30c8) + i * 0x170 + 0x164);
-        if (i >= target_021cb850[0x102]) {
-            *a = (u16)((*a & ~0xf000) | 0x2000);
-            *b = (u16)((*b & ~0xf000) | 0x2000);
+    for (int i = 0; i < 0x18; i++) {
+        if (i >= (*gp)[0x102]) {
+            u8 *a = F(0x7a40) + (i + 0x18) * 0x170;
+            u8 *b = F(0x30c8) + i * 0x170;
+            ((Attr2 *)(a + 0x164))->high = 2;
+            ((Attr2 *)(b + 0x164))->high = 2;
         } else {
-            *a = (u16)(*a & ~0xf000);
-            *b = (u16)(*b & ~0xf000);
+            u8 *a = F(0x7a40) + (i + 0x18) * 0x170;
+            u8 *b = F(0x30c8) + i * 0x170;
+            ((Attr2 *)(a + 0x164))->high = 0;
+            ((Attr2 *)(b + 0x164))->high = 0;
         }
     }
 
     target_02011960(F(0x6a30), 0, target_021a2c24);
     target_021e1684(self);
     target_020346e8(F(0x1862c), 0);
-    W(0x18630) = target_021cb850[0x100];
+    W(0x18630) = (*gp)[0x100];
     {
-        int v = target_021cb850[0x101];
+        int v = (*gp)[0x101];
         W(0x18634) = (v == -1) ? 0x78 : v * 10 + 0x3c;
     }
 
@@ -337,9 +384,8 @@ extern "C" void ov013_021df0e0_usa_Function(u8 *self)
     }
     if (target_021a2c24 == 3) {
         target_0200ea20(F(0x6470), 0);
-        G32(target_020c94f4, 0x138) &= ~2;
+        target_020c94f4.f138 &= ~2;
     }
     target_02012198(F(0xc690), 1, 0x10, 1, 1);
-    W(0xc744) = target_020bfc00[0];
-    W(0xc748) = target_020bfc00[1];
+    *(Pair *)F(0xc744) = *(Pair *)&target_020bfc00;
 }

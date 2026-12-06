@@ -315,3 +315,9 @@ usa	itcm	func_01ffd948	0x1ffd948	arm	512	itcm_01ffd948_usa_StartMicrogameBounded
 usa	ov011	func_ov011_021deca4	0x21deca4	arm	3068	ov011_021deca4_usa_Function
 usa	ov002	func_ov002_021ebc28	0x21ebc28	arm	244	ov002_021ebc28_usa_CollectScoredMenuEntries_v0
 usa	ov005	func_ov005_021de888	0x21de888	arm	416	ov005_021de888_usa_ParseTransferDate
+usa	ov007	func_ov007_021e08f4	0x21e08f4	arm	804	ov007_021e08f4_usa_field_method_indexed_raw
+usa	ov002	func_ov002_021e0124	0x21e0124	arm	6184	ov002_021e0124_usa_SceneInit
+usa	ov004	func_ov004_021e2938	0x21e2938	arm	1684	ov004_021e2938_usa_ConfigureMenuWidgetGroups
+usa	ov013	func_ov013_021df0e0	0x21df0e0	arm	3768	ov013_021df0e0_usa_Function
+usa	ov018	func_ov018_021ed9a0	0x21ed9a0	arm	4508	ov018_021ed9a0_usa_Function
+usa	ov024	func_ov024_021eb46c	0x21eb46c	arm	2912	ov024_021eb46c_usa_field_method_indexed_raw
