@@ -6,8 +6,8 @@ Every detected USA (UORE) ARM9 function now has either byte-matched source or be
 
 | Coverage | Original function bytes | Functions |
 | --- | ---: | ---: |
-| Byte-matched | 1,726,990 (78.77%) | 9,929 |
-| Fuzzy-only | 465,420 (21.23%) | 378 |
+| Byte-matched | 1,739,838 (79.36%) | 9,948 |
+| Fuzzy-only | 452,572 (20.64%) | 359 |
 | Combined | 2,192,410 (100.00%) | 10,307 |
 
 The denominator is 2,192,410 original function bytes. These percentages measure code size, not gameplay features. The Europe build and the ARM7 binary are outside this count.

@@ -68,62 +68,57 @@ struct Object_0219f120 {
     void method_02095540(s32, s32);
 };
 extern "C" Object_0219f120 target_0219f120;
-extern "C" int main_02006d1c_usa_global_method_raw(undefined *arg0,uint arg1,undefined *arg2,uint arg3)
-
+extern "C" int main_02006d1c_usa_global_method_raw(u8 *arg0, u32 arg1, u8 *arg2, u32 arg3)
 {
-  uint uVar1;
-  int iVar2;
-  uint arg2_00;
-  
-  if (arg0[0x10d0] == '\0') {
+  u32 off;
+  if (arg0[0x10d0] == 0) {
     return 0;
   }
   target_02093be4(arg0 + 0x10d4);
-  uVar1 = arg1 & 0x1ff;
-  if (uVar1 != 0) {
-    target_0219f120.method_02093df0((s32)(0x200));
-    iVar2 = target_02007600(arg0,(undefined *)((u32)(&target_0219f120)),arg1 & 0xfffffe00,0x200);
-    if (iVar2 == 0) {
+  off = arg1 << 23;
+  off >>= 23;
+  if (off != 0) {
+    u32 base = (arg1 >> 9);
+    base = (u32)(s32)base * 512;
+    target_0219f120.method_02093df0(0x200);
+    if (target_02007600(arg0, &target_0219f120, base, 0x200) == 0) {
       target_02093c68(arg0 + 0x10d4);
       return 0;
     }
-    arg2_00 = 0x200 - uVar1;
-    if (arg3 < 0x200 - uVar1) {
-      arg2_00 = arg3;
+    u32 n = 0x200 - off;
+    if (arg3 < n) {
+      n = arg3;
     }
-    target_02095540((undefined *)(uVar1 + ((u32)(&target_0219f120))),arg2,arg2_00);
-    arg3 = arg3 - arg2_00;
-    arg1 = arg1 + arg2_00;
-    arg2 = arg2 + arg2_00;
+    target_02095540((u8 *)&target_0219f120 + off, arg2, n);
+    arg3 -= n;
+    arg1 += n;
+    arg2 += n;
   }
-  if ((arg3 & 0x1ff) == 0) {
-    if (arg3 != 0) {
-      target_02093df0((int)arg2,arg3);
-      iVar2 = target_02007600(arg0,arg2,arg1,arg3);
-      if (iVar2 == 0) {
-        target_02093c68(arg0 + 0x10d4);
-        return 0;
-      }
-    }
-  }
-  else {
-    for (; arg3 != 0; arg3 = arg3 - 0x200) {
-      target_0219f120.method_02093df0((s32)(0x200));
-      iVar2 = target_02007600(arg0,(undefined *)((u32)(&target_0219f120)),arg1,0x200);
-      if (iVar2 == 0) {
+  u32 rem = arg3 << 23;
+  rem = (u32)(s32)(rem >> 23);
+  if (rem != 0) {
+    while (arg3 != 0) {
+      target_0219f120.method_02093df0(0x200);
+      if (target_02007600(arg0, &target_0219f120, arg1, 0x200) == 0) {
         target_02093c68(arg0 + 0x10d4);
         return 0;
       }
       if (arg3 < 0x200) {
-        target_0219f120.method_02095540((s32)(arg2), (s32)(arg3));
+        target_0219f120.method_02095540((s32)arg2, (s32)arg3);
         break;
       }
-      target_0219f120.method_02095540((s32)(arg2), (s32)(0x200));
-      arg1 = arg1 + 0x200;
-      arg2 = arg2 + 0x200;
+      target_0219f120.method_02095540((s32)arg2, 0x200);
+      arg3 -= 0x200;
+      arg1 += 0x200;
+      arg2 += 0x200;
+    }
+  } else if (arg3 != 0) {
+    target_02093df0(arg2, arg3);
+    if (target_02007600(arg0, arg2, arg1, arg3) == 0) {
+      target_02093c68(arg0 + 0x10d4);
+      return 0;
     }
   }
   target_02093c68(arg0 + 0x10d4);
   return 1;
 }
-

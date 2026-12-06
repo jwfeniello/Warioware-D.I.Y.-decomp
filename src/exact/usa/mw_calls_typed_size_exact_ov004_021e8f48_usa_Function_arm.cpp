@@ -19,13 +19,15 @@ extern "C" s32 target_0200eeec(void *obj);
 extern "C" void target_021e4eb4(void *p, void *obj, s32 a, s32 b, s32 c);
 extern "C" void target_021de8ec(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 
-struct Obj;
-struct ObjVt {
-    void *slots[7];
-    void (*fn1c)(Obj *self);
-};
 struct Obj {
-    ObjVt *vt;
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void fn1c();
 };
 
 #define B(x) (*(u8 *)(x))
@@ -45,20 +47,13 @@ struct Obj {
         target_02005bbc(p + 0x128, 0x2e);                        \
     } while (0)
 
-#define SHOW(p, obj, idx, kind, sel)                                         \
-    do {                                                                     \
-        s32 o_;                                                              \
-        if ((sel) == 0) {                                                    \
-            o_ = 0x24e0;                                                     \
-        } else if ((sel) == 1) {                                             \
-            o_ = 0x24f8;                                                     \
-        } else if ((sel) == 2) {                                             \
-            o_ = 0x2518;                                                     \
-        } else {                                                             \
-            break;                                                           \
-        }                                                                    \
-        target_021de8ec(p + 0x3160, 0x14, 4, S(p + (idx) * 4 + o_), 8, 4, 6, kind); \
-    } while (0)
+#define SHOW1(p, idx, kind, o) target_021de8ec(p + 0x3160, 0x14, 4, S(p + (idx) * 4 + o), 8, 4, 6, kind)
+#define SHOW(p, obj, idx, kind, sel)                 \
+    switch (sel) {                                   \
+    case 0: SHOW1(p, idx, kind, 0x24e0); break;      \
+    case 1: SHOW1(p, idx, kind, 0x24f8); break;      \
+    case 2: SHOW1(p, idx, kind, 0x2518); break;      \
+    }
 
 extern "C" void ov004_021e8f48_usa_Function(u8 *p, Obj *obj)
 {
@@ -83,7 +78,7 @@ extern "C" void ov004_021e8f48_usa_Function(u8 *p, Obj *obj)
         }
         s32 prod = f * (SH(o + 0x16) - 0x32);
         s32 r = target_021ea4b8(p, mode);
-        H(p + 0x23ad2) = (u16)((s16)(-4 - (prod >> 12)) + ((s32)((u32)r << 21) >> 16));
+        H(p + 0x23ad2) = (u16)((s16)(r << 5) + (s16)(-4 - (prod >> 12)));
         s32 w = SH(p + 0x23ad2);
         if (w <= -0x24) {
             SET_TILT(p, 1);
@@ -133,5 +128,5 @@ extern "C" void ov004_021e8f48_usa_Function(u8 *p, Obj *obj)
             S(p + 0x2b4c) = 2;
         }
     }
-    obj->vt->fn1c(obj);
+    obj->fn1c();
 }
