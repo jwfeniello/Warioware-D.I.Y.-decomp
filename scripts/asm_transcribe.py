@@ -75,6 +75,8 @@ SDK_ASM = {
     ("main", 0x0209561C): "MI_CpuFill8 (libraries/mi/src/mi_memory.c)",
     ("main", 0x020956D8): "MI_CpuCopy8 (libraries/mi/src/mi_memory.c)",
     ("main", 0x02092C0C): "OS_GetLockID (libraries/os/src/os_spinLock.c)",
+    ("main", 0x02094A10): "OSi_AlarmHandler (libraries/os/src/os_alarm.c)",
+    ("main", 0x02094428): "OSi_GetAndDisplayContext (libraries/os/src/os_exception.c)",
     # Prebuilt SDK assembly object, declared in libraries/dgt/include/sha1_asm.h.
     ("main", 0x0209A3E0): "DGTi_hash2_arm4_small (libraries/dgt, sha1_asm.h)",
     # CodeWarrior C++ exception runtime: save or restore raw registers and sp.

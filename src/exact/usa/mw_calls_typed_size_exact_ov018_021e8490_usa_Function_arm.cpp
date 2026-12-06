@@ -11,6 +11,7 @@ typedef signed char s8;
 #define FS16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 #define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
+struct Bits { u8 a : 6; u8 b : 1; };
 extern "C" s32 target_021ec084(void *);
 extern "C" u16 *target_02005950(void *, s32);
 extern "C" s32 target_021e6d90(void *, s32);
@@ -25,10 +26,13 @@ extern "C" void target_021eac94(void *);
 extern "C" void target_021e8754(void *, void *);
 extern "C" u8 target_020c97d8[];
 extern "C" s32 target_021a2c48;
-extern "C" u8 *target_021a2c50;
+struct RowT { u8 pad[7]; s8 g1[4][32]; s8 g2[4][32]; u8 rest[0x114-0x107]; };
+extern "C" RowT *target_021a2c50;
 extern "C" s32 target_021a2bac;
+#pragma always_inline on
+inline s8 *RowGroup2(RowT *rows, s32 i) { return rows[target_021a2bac].g2[i]; }
+typedef u8 Row[0x114];
 
-#define SLOT(i, c) (target_021a2c50 + target_021a2bac * 0x114 + ((i) << 5) + (c))
 
 extern "C" void ov018_021e8490_usa_Function(u8 *a, u8 *b)
 {
@@ -38,11 +42,11 @@ extern "C" void ov018_021e8490_usa_Function(u8 *a, u8 *b)
 #define v8 t[2]
 #define vc t[3]
     s32 id, diff, r;
-    s32 hit, i, key;
+    s32 hit, key, i;
 
     if (target_021ec084(a) != 0)
         return;
-    if ((F8(a, 0x4b8d) >> 6) & 1)
+    if (((Bits *)(a + 0x4b8d))->b)
         return;
     id = F8(b, 0x1e);
     diff = FS16(b, 0x10);
@@ -60,26 +64,26 @@ extern "C" void ov018_021e8490_usa_Function(u8 *a, u8 *b)
             target_021de4e0(&v4, 0, 0x18);
             key = v4;
             target_021de4e0(&vc, 0, 0x1f);
-            if (key == *(s8 *)(SLOT(target_021a2c48, vc) + 7)) {
+            if (key == target_021a2c50[target_021a2bac].g1[target_021a2c48][vc]) {
                 target_02005ba4(a + 0x2347c, 0x57);
-                if (F8(a, 0x2b770) == 0) {
+                if (a[0x2b770] == 0) {
                     target_021e973c(a);
-                    F8(a, 0x2b770) = 1;
+                    a[0x2b770] = 1;
                 }
-                *(s8 *)(SLOT(target_021a2c48, vc) + 7) = -1;
+                target_021a2c50[target_021a2bac].g1[target_021a2c48][vc] = -1;
             }
         } else {
             v0 = target_020b3f68(0x4e - r, 0xb);
             target_021de4e0(&v0, 0, 0xd);
-            key = v0;
-            for (i = 0; i < 4; i++) {
-                if (key != -1 && key == *(s8 *)(SLOT(i, vc) + 0x87)) {
-                    if (F8(a, 0x2b770) == 0) {
+            s32 k2 = v0;
+            for (int i = 0; i < 4; i++) {
+                if (k2 != -1 && k2 == RowGroup2(target_021a2c50, i)[vc]) {
+                    if (a[0x2b770] == 0) {
                         target_021e973c(a);
-                        F8(a, 0x2b770) = 1;
+                        a[0x2b770] = 1;
                     }
+                    RowGroup2(target_021a2c50, i)[vc] = -1;
                     hit = 1;
-                    *(s8 *)(SLOT(i, vc) + 0x87) = -1;
                 }
             }
             if (hit) {

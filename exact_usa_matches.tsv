@@ -286,3 +286,15 @@ usa	main	func_02044578	0x2044578	arm	1332	main_02044578_usa_Function
 usa	ov017	func_ov017_021f0180	0x21f0180	arm	3024	ov017_021f0180_usa_Function
 usa	ov017	func_ov017_021e53e4	0x21e53e4	arm	2520	ov017_021e53e4_usa_Function
 usa	ov017	func_ov017_021e495c	0x21e495c	arm	1684	ov017_021e495c_usa_field_method_indexed_raw
+usa	ov007	func_ov007_021e0e78	0x21e0e78	arm	624	ov007_021e0e78_usa_Function
+usa	ov011	func_ov011_021e0b74	0x21e0b74	arm	2172	ov011_021e0b74_usa_Function
+usa	ov005	func_ov005_021f09b0	0x21f09b0	arm	68	ov005_021f09b0_usa_GetTransferColumn09B0_v0
+usa	ov005	func_ov005_021f0cf0	0x21f0cf0	arm	72	ov005_021f0cf0_usa_GetTransferBankColumn0CF0
+usa	ov005	func_ov005_021f031c	0x21f031c	arm	868	ov005_021f031c_usa_DrawTransferRecordDates_v0
+usa	ov018	func_ov018_021e8490	0x21e8490	arm	708	ov018_021e8490_usa_Function
+usa	itcm	func_01ffabd0	0x1ffabd0	arm	676	itcm_01ffabd0_usa_InitializeMicrogameObject
+usa	ov013	func_ov013_021ded40	0x21ded40	arm	736	ov013_021ded40_usa_Function
+usa	ov019	func_ov019_021fb330	0x21fb330	arm	536	ov019_021fb330_usa_RefreshEditorObjectAnimationSlots
+usa	main	func_02007d10	0x2007d10	arm	152	main_02007d10_usa_ScalePaletteColors
+usa	main	func_02044e04	0x2044e04	arm	1168	main_02044e04_usa_Function
+usa	ov018	func_ov018_021f0e64	0x21f0e64	arm	1044	ov018_021f0e64_usa_DragArrangementPattern_v0

@@ -16,7 +16,7 @@ void target_02005ba4(u8 *, int);
 void target_0200ea20(u8 *);
 void target_021e16f4(u8 *);
 void target_021e1f7c(u8 *, int);
-void target_021e20c4(u8 *, int, int, int);
+void target_021e20c4(u8 *, short, short, int);
 void target_021e18b0(u8 *, int, int);
 void target_021e17ac(u8 *, int, int, int);
 }
@@ -26,11 +26,38 @@ struct Entry {
         f38, f3c, f40, kind, f48, f4c, f50;
 };
 
-#define G(o) (*(int *)(s + (o)))
-#define OBJ(n) (s + 0x287c + (n) * 0x170)
+struct Obj {
+    u8 pad0[0x14];
+    short x, y;
+    u8 pad18[0x38 - 0x18];
+    short ox, oy;
+    u8 pad3c[0xc8 - 0x3c];
+    u8 anim[0x164 - 0xc8];
+    u16 flagsLo : 12;
+    u16 alpha : 4;
+    u8 pad166[0x170 - 0x166];
+};
+struct Scene {
+    u8 pad0[0x287c];
+    Obj objs[18];
+    u8 pad425c[0x14958 - 0x425c];
+    int f14958;
+    u8 pad1495c[0x1496c - 0x1495c];
+    Entry ent[6];
+    int mode;
+    u8 pad14b68[0x14b84 - 0x14b68];
+    int count;
+    int total;
+    u8 pad14b8c[0x15090 - 0x14b8c];
+    int f15090, f15094, f15098, f1509c, f150a0;
+    u8 pad150a4[0x150c0 - 0x150a4];
+    u8 snd[4];
+};
+#define OBJ(n) ((u8 *)&S->objs[n])
 
-extern "C" void ov011_021e0b74_usa_Function(u8 *s, int i) {
-    Entry *e = (Entry *)(s + 0x1496c + i * 0x54);
+extern "C" void ov011_021e0b74_usa_Function(Scene *S, int i) {
+    u8 *s = (u8 *)S;
+    Entry *e = &S->ent[i];
     e->f10++;
     if (e->f50) {
         if (e->kind == 6 && e->t < e->f3c - 0x3c) {
@@ -48,10 +75,10 @@ extern "C" void ov011_021e0b74_usa_Function(u8 *s, int i) {
         int v = ++e->f18;
         if (v > 16) {
             u16 a = (u16)((v - 16) / 2 + 8);
-            u8 *o = OBJ(i + 12) + 0x100;
             if (a > 15)
                 a = 15;
-            *(u16 *)(o + 0x64) = (u16)((*(u16 *)(o + 0x64) & ~0xf000) | (a << 12));
+            Obj *o = &S->objs[i + 12];
+            o->alpha = a;
         }
     }
 
@@ -72,7 +99,7 @@ extern "C" void ov011_021e0b74_usa_Function(u8 *s, int i) {
             e->y = e->f28;
             e->state = 2;
             e->t = 0;
-            if (G(0x14b64) == 1)
+            if (S->mode == 1)
                 target_021e1a54(s, i);
         }
         break;
@@ -86,10 +113,10 @@ extern "C" void ov011_021e0b74_usa_Function(u8 *s, int i) {
                 e->state = 3;
                 e->t = 0;
             }
-            if (G(0x14b64) == 1)
+            if (S->mode == 1)
                 target_021e1c88(s, i);
         } else {
-            if (G(0x14b64) == 1)
+            if (S->mode == 1)
                 target_021e1fd0(s, i);
         }
         break;
@@ -111,18 +138,21 @@ extern "C" void ov011_021e0b74_usa_Function(u8 *s, int i) {
     target_021e13f0(s, i, e->x, (short)e->y);
     if (!target_020059d8(target_020c97d8))
         return;
-    if (G(0x14958) > 0xd2000)
+    if (S->f14958 > 0xd2000)
         return;
     if (e->state != 2)
         return;
-    int tx = *target_020059b4(target_020c97d8);
+    int hx, hy, tx;
+    u8 *o;
+    tx = *target_020059b4(target_020c97d8);
     int ty = target_020059b4(target_020c97d8)[1];
-    u8 *o = OBJ(i);
-    short hx = (short)(*(short *)(s + 0x2890 + i * 0x170) + *(short *)(o + 0x38));
-    short hy = (short)(*(short *)(s + 0x2892 + i * 0x170) + *(short *)(o + 0x3a));
+    o = OBJ(i);
+    short py = S->objs[i].y, px = S->objs[i].x;
+    hx = (short)(px + ((Obj *)o)->ox);
+    hy = (short)(py + ((Obj *)o)->oy);
     int dx = tx - hx;
     int dy = ty - hy;
-    switch (e->kind) {
+    switch (S->ent[i].kind) {
     case 0:
         if (dx > 10 || dx < -10 || dy > 10 || dy < -10)
             return;
@@ -149,8 +179,8 @@ extern "C" void ov011_021e0b74_usa_Function(u8 *s, int i) {
         break;
     case 6: {
         int miss = 0;
-        if (e->t < e->f3c - 0x3c && e->state == 2) {
-            int r = e->f10 % 100;
+        if (S->ent[i].t < S->ent[i].f3c - 0x3c && S->ent[i].state == 2) {
+            int r = S->ent[i].f10 % 100;
             if (r < 45)
                 miss = 1;
             if (r > 85)
@@ -167,50 +197,49 @@ extern "C" void ov011_021e0b74_usa_Function(u8 *s, int i) {
         if (dx > 56 || dx < -56 || dy > 24 || dy < -32)
             return;
         if (miss) {
-            target_02005ba4(s + 0x150c0, 0x142);
+            target_02005ba4(S->snd, 0x142);
             return;
         }
         break;
     }
     }
 
-    if (e->f50 == 0)
+    if (S->ent[i].f50 == 0)
         return;
-    if (--e->f50 > 0) {
-        if (e->kind == 5)
-            target_02005ba4(s + 0x150c0, 0x13f);
-        else if (e->kind == 6)
-            target_02005ba4(s + 0x150c0, 0x141);
-        return;
+    if (--S->ent[i].f50 <= 0) {
+        S->ent[i].f50 = 0;
+        target_0200ea20(o);
+        target_0200aa2c(OBJ(i + 6) + 0xc8, (short)(S->ent[i].kind % 5 + 0x38));
+        Obj *q = &S->objs[i + 12];
+        q->alpha = 7;
+        int old = S->count;
+        S->count = old + 1;
+        S->total++;
+        if (S->count > 999)
+            S->count = 999;
+        target_021e16f4(s);
+        if (S->count / 10 != old / 10) {
+            S->f15094 = S->f15090 + 1;
+            S->f15098 = 0;
+            if (S->f15094 >= 3)
+                S->f15094 = 0;
+            int v = S->f150a0 + 1;
+            S->f1509c = v;
+            if (v >= 13)
+                S->f1509c = 13;
+        }
+        if (S->mode == 1)
+            target_021e1f7c(s, i);
+        target_021e20c4(s, hx, hy, S->ent[i].kind);
+        if ((unsigned)(S->ent[i].kind - 5) <= 1)
+            target_021e18b0(s, S->objs[i].x,
+                            S->objs[i].y);
+        else
+            target_021e17ac(s, S->objs[i].x,
+                            S->objs[i].y, 0);
+    } else if (S->ent[i].kind == 5) {
+        target_02005ba4(S->snd, 0x13f);
+    } else if (S->ent[i].kind == 6) {
+        target_02005ba4(S->snd, 0x141);
     }
-    e->f50 = 0;
-    target_0200ea20(o);
-    target_0200aa2c(OBJ(i + 6) + 0xc8, (short)(e->kind % 5 + 0x38));
-    u8 *q = OBJ(i + 12) + 0x100;
-    *(u16 *)(q + 0x64) = (u16)((*(u16 *)(q + 0x64) & ~0xf000) | 0x7000);
-    int old = G(0x14b84);
-    G(0x14b84) = old + 1;
-    G(0x14b88)++;
-    if (G(0x14b84) > 999)
-        G(0x14b84) = 999;
-    target_021e16f4(s);
-    if (G(0x14b84) / 10 != old / 10) {
-        G(0x15094) = G(0x15090) + 1;
-        G(0x15098) = 0;
-        if (G(0x15094) >= 3)
-            G(0x15094) = 0;
-        int v = G(0x150a0) + 1;
-        G(0x1509c) = v;
-        if (v >= 13)
-            G(0x1509c) = 13;
-    }
-    if (G(0x14b64) == 1)
-        target_021e1f7c(s, i);
-    target_021e20c4(s, hx, hy, e->kind);
-    if ((unsigned)(e->kind - 5) <= 1)
-        target_021e18b0(s, *(short *)(s + 0x2890 + i * 0x170),
-                        *(short *)(s + 0x2892 + i * 0x170));
-    else
-        target_021e17ac(s, *(short *)(s + 0x2890 + i * 0x170),
-                        *(short *)(s + 0x2892 + i * 0x170), 0);
 }
