@@ -321,3 +321,15 @@ usa	ov004	func_ov004_021e2938	0x21e2938	arm	1684	ov004_021e2938_usa_ConfigureMen
 usa	ov013	func_ov013_021df0e0	0x21df0e0	arm	3768	ov013_021df0e0_usa_Function
 usa	ov018	func_ov018_021ed9a0	0x21ed9a0	arm	4508	ov018_021ed9a0_usa_Function
 usa	ov024	func_ov024_021eb46c	0x21eb46c	arm	2912	ov024_021eb46c_usa_field_method_indexed_raw
+usa	ov004	func_ov004_021dff88	0x21dff88	arm	3524	ov004_021dff88_usa_LoadMenuBackgroundAssets
+usa	ov007	func_ov007_021de960	0x21de960	arm	668	ov007_021de960_usa_DestroySceneResources
+usa	ov007	func_ov007_021debfc	0x21debfc	arm	676	ov007_021debfc_usa_DestroySceneResources
+usa	ov015	func_ov015_021dee74	0x21dee74	arm	3100	ov015_021dee74_usa_Function
+usa	main	func_02022510	0x2022510	arm	164	main_02022510_usa_CopySessionRecord
+usa	ov020	func_ov020_021e32fc	0x21e32fc	arm	2500	ov020_021e32fc_usa_SetupSceneObjects
+usa	main	func_0201c4c0	0x201c4c0	arm	452	main_0201c4c0_usa_ProcessSendResults
+usa	main	func_0201c6ac	0x201c6ac	arm	220	main_0201c6ac_usa_ReleaseChannelSlot
+usa	ov009	func_ov009_021df65c	0x21df65c	arm	320	ov009_021df65c_usa_SelectTouchedListEntry_v0
+usa	main	func_020065ac	0x20065ac	arm	220	main_020065ac_usa_Function
+usa	main	func_020312bc	0x20312bc	arm	160	main_020312bc_usa_FindEndOfObjectTiles
+usa	ov022	func_ov022_021e87b8	0x21e87b8	arm	812	ov022_021e87b8_usa_InitializeBackgroundAndSpriteGroup
