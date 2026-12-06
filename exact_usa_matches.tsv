@@ -279,3 +279,10 @@ usa	ov009	func_ov009_021e06fc	0x21e06fc	arm	1220	ov009_021e06fc_usa_Function
 usa	main	func_02015f54	0x2015f54	arm	912	main_02015f54_usa_Function
 usa	ov021	func_ov021_021ea394	0x21ea394	arm	1428	ov021_021ea394_usa_Function
 usa	ov021	func_ov021_021e9b64	0x21e9b64	arm	1148	ov021_021e9b64_usa_Function
+usa	ov002	func_ov002_021e907c	0x21e907c	arm	1048	ov002_021e907c_usa_OpenRecordTileMenu
+usa	ov011	func_ov011_021e2b54	0x21e2b54	arm	1596	ov011_021e2b54_usa_UpdateScrollingBackground
+usa	ov019	func_ov019_021e4be0	0x21e4be0	arm	1648	ov019_021e4be0_usa_Function
+usa	main	func_02044578	0x2044578	arm	1332	main_02044578_usa_Function
+usa	ov017	func_ov017_021f0180	0x21f0180	arm	3024	ov017_021f0180_usa_Function
+usa	ov017	func_ov017_021e53e4	0x21e53e4	arm	2520	ov017_021e53e4_usa_Function
+usa	ov017	func_ov017_021e495c	0x21e495c	arm	1684	ov017_021e495c_usa_field_method_indexed_raw
