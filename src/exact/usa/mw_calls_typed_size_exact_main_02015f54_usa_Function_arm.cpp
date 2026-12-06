@@ -18,9 +18,10 @@ struct Vec16 {
 };
 
 extern "C" int main_02015f54_usa_Function(u8 *s) {
-  int w = I32(s, 0xc);
-  int half = I32(s, 0x40) >> 1;
-  int done = 0;
+  u8 done;
+  int half;
+  int w;
+  w = I32(s, 0xc); half = I32(s, 0x40) >> 1; done = 0;
   u8 *p0 = target_02012d9c(I32(s, 0x6c), I32(s, 0x18), I32(s, 0x30), w);
   u8 *p3 = target_02012d9c(I32(s, 0x6c), I32(s, 0x1c) - 1,
                            (I32(s, 0x24) - 1) - (I32(s, 0x30) - I32(s, 0x20)), w);
@@ -28,18 +29,16 @@ extern "C" int main_02015f54_usa_Function(u8 *s) {
   int dy = y - I32(s, 0x54);
   int my = (I32(s, 0x24) - 1) - (y - I32(s, 0x20));
   int t = (I32(s, 0x60) << 10) * 3;
-  int rr = FX_MUL(t, t);
   while (y < I32(s, 0x38)) {
     int base = -dy * (half + 1);
     u8 *p1 = p0 + I32(s, 0x48) - 0x39;
     u8 *p2 = p3 - (I32(s, 0x48) - 0x39);
     int mx = I32(s, 0x1c) - 1;
+    int dx = I32(s, 0x18) - I32(s, 0x50);
     int x = I32(s, 0x18);
-    int dx = x - I32(s, 0x50);
     if (x <= I32(s, 0x50)) {
-      int dy2 = (dy + 1) * (dy + 1);
-      do {
-        int r2 = rr + ((dx + 1) * (dx + 1) + dy2);
+      while (x <= I32(s, 0x50)) {
+        int r2 = FX_MUL(t, t) + ((dx + 1) * (dx + 1) + (dy + 1) * (dy + 1));
         int ox = FX_MUL(((Vec16 *)I32(s, 0x64))[base - dx].x, r2);
         int oy = FX_MUL(((Vec16 *)I32(s, 0x64))[base - dx].y, r2);
         int sx = x - (ox >> 12);
@@ -57,16 +56,16 @@ extern "C" int main_02015f54_usa_Function(u8 *s) {
         p1--;
         p2++;
         p3--;
-        mx--;
+
         if ((x & 7) == 7) {
           p0 += 0x38;
           p1 -= 0x38;
           p2 += 0x38;
           p3 -= 0x38;
         }
-        x++;
+        x++; mx--;
         dx++;
-      } while (x <= I32(s, 0x50));
+      }
     }
     int st = I32(s, 0x48);
     int adj = -(st / 2 - 1);
@@ -80,12 +79,7 @@ extern "C" int main_02015f54_usa_Function(u8 *s) {
     my--;
     dy++;
   }
-  int end = I32(s, 0x38);
-  if (end >= I32(s, 0x54) + 1) {
-    end = I32(s, 0x20);
-    done = 1;
-  }
-  I32(s, 0x30) = end;
+  int end = I32(s, 0x38); if (end >= I32(s, 0x54) + 1) { done = 1; I32(s, 0x30) = I32(s, 0x20); } else I32(s, 0x30) = end;
   int lim = I32(s, 0x54) + 1;
   int v = I32(s, 0x30) + I32(s, 0x4c);
   if (v > lim)
@@ -94,7 +88,7 @@ extern "C" int main_02015f54_usa_Function(u8 *s) {
   if (done) {
     target_020955c4(I32(s, 0x70), I32(s, 4), I32(s, 8));
     u32 c = I32(s, 0x78);
-    target_02095568(c | ((c << 16) | (c << 24) | (c << 8)), I32(s, 0x70),
+    target_02095568(c | ((c << 24) | (c << 16) | (c << 8)), I32(s, 0x70),
                     I32(s, 8));
     I32(s, 0x60)++;
   }

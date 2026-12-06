@@ -274,3 +274,8 @@ usa	main	func_0200e9b4	0x200e9b4	arm	108	main_0200e9b4_usa_NotifyAnimationEnd
 usa	main	func_02024efc	0x2024efc	arm	220	main_02024efc_usa_CompactEntryList
 usa	ov005	func_ov005_021fc8ec	0x21fc8ec	arm	576	ov005_021fc8ec_usa_SelectTransferDialogSprites_v0
 usa	ov027	func_ov027_021e10dc	0x21e10dc	arm	152	ov027_021e10dc_usa_ResetSelectionWidgetPositions
+usa	main	func_020123a0	0x20123a0	arm	1120	main_020123a0_usa_BuildTextGlyphs
+usa	ov009	func_ov009_021e06fc	0x21e06fc	arm	1220	ov009_021e06fc_usa_Function
+usa	main	func_02015f54	0x2015f54	arm	912	main_02015f54_usa_Function
+usa	ov021	func_ov021_021ea394	0x21ea394	arm	1428	ov021_021ea394_usa_Function
+usa	ov021	func_ov021_021e9b64	0x21e9b64	arm	1148	ov021_021e9b64_usa_Function
