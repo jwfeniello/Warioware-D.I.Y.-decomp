@@ -14,12 +14,14 @@ int target_0202ccb8(u8 *img, int x, int y, int d);
 extern int target_021a2c94;
 }
 
+struct Obj { u8 pad[0xc8]; u8 f[0xac]; };
+
 #define K ((target_021a2c94 == 2 || target_021a2c94 == 5) ? 1 : 2)
 #define ROW (*(u32 *)(self + 0x1ddf4))
 #define HALF (*(u32 *)(self + 0x2534))
 
 #define BODY(GETA)                                                            \
-    for (i = 0; i < 14; i++) {                                                \
+    do {                                                \
         u8 *bg = self + 0x2664 + i * 0x28;                                    \
         int x, y;                                                             \
         target_01ff82f0(bg, 2, 2);                                            \
@@ -38,14 +40,16 @@ extern int target_021a2c94;
             }                                                                 \
         }                                                                     \
         target_01ff87cc(bg, 0x38,                                             \
-                        target_0200aa84(self + 0x6634 + i * 0x174 + 0xc8) << 7); \
-    }
+                        target_0200aa84(&((Obj *)(self + 0x6634) + i)->f[0]) << 7); \
+    } while (++i < 14);
 
 extern "C" void ov017_021f20c4_usa_Function(u8 *self)
 {
     int i;
+    int k = K;
 
-    if (ROW < (HALF >> 1) - K) {
+    i = 0;
+    if (ROW < (HALF >> 1) - k) {
         BODY(target_01ff8a38(self + 0x2524, x + (i << 4), y + (int)(ROW << 4)));
     } else {
         BODY(target_0202ccb8(*(u8 **)(self + 0x251c) +

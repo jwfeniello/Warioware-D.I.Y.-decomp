@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-extern s16 target_020ba9c0[];
+extern const s16 target_020ba9c0[];
 extern s32 target_022089dc[];
 void target_021ea514(s32 *p, s32 lo, s32 hi);
 void target_0200e560(u8 *p, s16 x, s16 y);

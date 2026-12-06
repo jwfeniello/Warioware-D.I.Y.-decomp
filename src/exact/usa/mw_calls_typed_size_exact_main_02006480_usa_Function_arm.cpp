@@ -8,11 +8,11 @@ u32 target_020b4174(u32 num, u32 den);
 s32 target_020b3f68(s32 num, s32 den);
 }
 
-#define F32(p, off) (*(u32 *)((u8 *)(p) + (off)))
-#define F8(p, off) (*(u8 *)((u8 *)(p) + (off)))
+struct State { u32 counter; u8 vol; u8 pad[7]; u32 *rate; };
 
-extern "C" void main_02006480_usa_Function(s16 *left, s16 *right, u32 count, int skip, u8 *state)
+extern "C" void main_02006480_usa_Function(s16 *left, s16 *right, u32 count, int skip, void *arg)
 {
+    State *state;
     u32 period;
     u32 *rate;
     u32 pos;
@@ -22,27 +22,28 @@ extern "C" void main_02006480_usa_Function(s16 *left, s16 *right, u32 count, int
     int atMid;
     u32 half;
     u32 start;
-    u32 i;
+    int i;
 
     if (skip != 0)
         return;
+    state = (State *)arg;
     if (state == 0)
         return;
     period = 15;
-    rate = *(u32 **)(state + 0xc);
+    rate = state->rate;
     if (rate != 0 && *rate != 0)
         period = target_020b4174(*rate * 60, 1000) + 1;
-    F32(state, 0) = F32(state, 0) + 1;
-    if (F32(state, 0) >= period * 2)
-        F32(state, 0) = 0;
-    pos = F32(state, 0);
-    mix = target_020b3f68(F8(state, 4) << 11, 0x7f);
+    state->counter = state->counter + 1;
+    if (state->counter >= period * 2)
+        state->counter = 0;
+    pos = state->counter;
+    mix = target_020b3f68(state->vol << 11, 0x7f);
     atEnd = (pos == period * 2 - 1);
     atMid = (pos == period - 1);
     gain = (pos < period) ? 0x1000 : mix;
-    half = count >> 1;
-    start = half - 0x80;
-    for (i = 0; i < half; i++) {
+    count >>= 1;
+    start = count - 0x80;
+    for (i = 0; i < count; i++) {
         if ((atEnd || atMid) && i > start) {
             u32 k = i - start;
             if (atMid)
