@@ -94,9 +94,6 @@ usa	main	func_020b67b8	0x20b67b8	arm	48	main_020b67b8_usa_asm
 usa	main	func_020b67e8	0x20b67e8	arm	72	main_020b67e8_usa_asm
 usa	main	func_020b6830	0x20b6830	arm	76	main_020b6830_usa_runtime__rethrow
 usa	main	func_02078778	0x2078778	arm	8	main_02078778_usa_asm
-usa	main	func_020ab20c	0x20ab20c	arm	8	main_020ab20c_usa_asm
-usa	main	func_020b1860	0x20b1860	arm	12	main_020b1860_usa_asm
-usa	main	func_020b186c	0x20b186c	arm	8	main_020b186c_usa_asm
 usa	main	func_020b584c	0x20b584c	arm	8	main_020b584c_usa_asm
 usa	main	func_02000954	0x2000954	arm	28	main_02000954_usa_asm
 usa	main	func_02085cb8	0x2085cb8	arm	44	main_02085cb8_usa_asm

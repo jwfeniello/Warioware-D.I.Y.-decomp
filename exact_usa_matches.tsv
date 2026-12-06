@@ -244,3 +244,14 @@ usa	main	func_0200e56c	0x200e56c	arm	576	main_0200e56c_usa_embedded_dispatch
 usa	main	func_0202fd88	0x202fd88	arm	276	main_0202fd88_usa_Function
 usa	ov019	func_ov019_021ea204	0x21ea204	arm	784	ov019_021ea204_usa_AdvanceEditorMotionPathPreview
 usa	main	func_02041be4	0x2041be4	arm	1172	main_02041be4_usa_Function
+usa	ov005	func_ov005_0220374c	0x220374c	arm	212	ov005_0220374c_usa_DispatchActiveTransferChildren
+usa	main	func_0201034c	0x201034c	arm	976	main_0201034c_usa_QuickSort
+usa	main	func_020416b0	0x20416b0	arm	144	main_020416b0_usa_Function
+usa	ov007	func_ov007_021e0c18	0x21e0c18	arm	328	ov007_021e0c18_usa_ReleaseRecordSlotDrag_v0
+usa	ov005	func_ov005_021fb390	0x21fb390	arm	768	ov005_021fb390_usa_Function
+usa	ov005	func_ov005_021f096c	0x21f096c	arm	68	ov005_021f096c_usa_angr
+usa	main	func_02092fe8	0x2092fe8	arm	328	main_02092fe8_usa_linear_guards
+usa	ov012	func_ov012_021e545c	0x21e545c	arm	776	ov012_021e545c_usa_Function
+usa	main	func_020ab0b0	0x20ab0b0	arm	356	main_020ab0b0_usa_QSort
+usa	main	func_020b01ec	0x20b01ec	arm	80	main_020b01ec_usa_angr
+usa	main	func_020b1834	0x20b1834	arm	64	main_020b1834_usa_angr

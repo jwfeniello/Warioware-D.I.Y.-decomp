@@ -212,7 +212,6 @@ usa	main	func_020a5fd8	0x20a5fd8	arm	20	main_020a5fd8_usa
 usa	main	func_020a7c60	0x20a7c60	arm	4	main_02000aac_usa
 usa	main	func_020a7c64	0x20a7c64	arm	4	main_02000aac_usa
 usa	main	func_020ab248	0x20ab248	arm	16	main_020ab248_usa
-usa	main	func_020b0238	0x20b0238	arm	4	main_02000aac_usa
 usa	main	func_020b1760	0x20b1760	arm	4	main_02000aac_usa
 usa	main	func_020b17f8	0x20b17f8	arm	4	main_02000aac_usa
 usa	main	func_020b18a8	0x20b18a8	arm	4	main_02000aac_usa

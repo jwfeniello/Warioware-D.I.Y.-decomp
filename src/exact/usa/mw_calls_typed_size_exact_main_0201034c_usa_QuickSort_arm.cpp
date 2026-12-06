@@ -17,6 +17,9 @@ void target_02010af4(u32 *, u32 *);
 void target_0201071c(Iter, Iter, Compare *);
 }
 
+#pragma always_inline on
+static inline bool LessR(const Iter &a, const Iter &b) { return a.p < b.p; }
+
 extern "C" void main_0201034c_usa_QuickSort(Iter first, Iter last,
                                             Compare comp) {
   for (;;) {
@@ -63,14 +66,15 @@ extern "C" void main_0201034c_usa_QuickSort(Iter first, Iter last,
     if (i.p == first.p) {
       target_02010af4(i.p, piv.p);
       ++i.p;
-      j.p = last.p - 1;
+      j = last;
+      --j.p;
       if (!comp(*first.p, *j.p)) {
         while (i.p != last.p && !comp(*first.p, *i.p))
           ++i.p;
         if (i.p < j.p)
           target_02010af4(i.p, j.p);
       }
-      if (i.p < j.p) {
+      if (LessR(i, j)) {
         for (;;) {
           while (!comp(*first.p, *i.p))
             ++i.p;

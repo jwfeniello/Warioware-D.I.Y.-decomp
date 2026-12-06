@@ -2,6 +2,7 @@
 import re
 HELPERS={
     "__rethrow":(0x020b6830,0x020b7454),
+    "__unexpected":(0x020b5a2c,0x020b6650),
     "__end__catch":(0x020b5e5c,0x020b6a80),
     "__ptmf_null":(0x020bfc00,0x020c08ec),
     "__cxa_vec_ctor":(0x020b5f70,0x020b6b94),

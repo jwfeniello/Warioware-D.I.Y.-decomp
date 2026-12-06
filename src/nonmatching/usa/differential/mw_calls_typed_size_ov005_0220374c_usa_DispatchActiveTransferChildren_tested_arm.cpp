@@ -1,4 +1,0 @@
-#include "src/guided_codegen/usa/widget_children.h"
-struct Cursor{Item** p;Cursor(Item** start):p(start){}Cursor(const Cursor& other):p(other.p){}};struct Reverse{Item** unused;Cursor current;Reverse(Cursor p):current(p){}};
-
-extern "C" void ov005_0220374c_usa_DispatchActiveTransferChildren(Collection* owner){if(!owner->flags.visible||!owner->state.active)return;target_0200dffc(owner);Reverse it=Cursor(owner->list+*(int*)((char*)owner+204));while((it.current.p!=Reverse(Cursor(owner->list)).current.p)?1:0){Collection* child=(Collection*)*target_0200fff4((Iterator*)&it);if(child->flags.visible&&child->state.active){Item* item=*target_0200fff4((Iterator*)&it);item->methods[7](item);}--it.current.p;}}

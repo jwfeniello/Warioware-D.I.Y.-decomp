@@ -3,9 +3,9 @@ typedef signed short s16;
 typedef signed int s32;
 
 extern "C" {
-extern u8 target_020b802c[];
-extern s16 target_020b805c[];
-extern s16 target_020b8086[];
+extern const u8 target_020b802c[];
+extern const s16 target_020b805c[];
+extern const s16 target_020b8086[];
 void target_0202d44c(void *, void *);
 void target_020ab428(void *);
 void target_02041740(void *, void *, int, int, int, int, int, int, int);
