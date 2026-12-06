@@ -29,7 +29,10 @@ void target_0200f610(u8 *, s32);
 void target_0200ef78(u8 *, u8 *);
 s32 target_02039df4(void);
 void target_02011960(u8 *, s32, s32);
-void target_0200f3b4(u8 *, s32, s32, u8 *, s32, s32);
+struct Bit0_ { u8 b0 : 1; };
+struct Bit7_ { u8 lo : 7; u8 b7 : 1; };
+union Rec_ { struct { s32 f, adj; }; s32 w[2]; };
+void target_0200f3b4(u8 *, s32, s32, u8 *, unsigned long long);
 void target_020118bc(u8 *, s32, s32, s32);
 void target_0200ea20(u8 *, s32);
 void target_02010eb0(u8 *, u8 *);
@@ -74,15 +77,18 @@ extern u8 target_021e39c8[];
 extern u8 target_021e3e48[];
 extern u8 target_021e46c8[];
 extern u8 target_021e37c8[];
-extern u8 target_020bfc00[];
+extern Rec_ target_020bfc00;
 extern s32 target_021a2c34;
-extern u8 target_021e5540[];
+struct G5540_ { u8 pad[0x178]; Rec_ rec; };
+extern G5540_ target_021e5540;
 extern s32 target_021a2bec;
-extern u8 target_021a2d24[];
+struct G2d24_ { u8 pad[0x6b6]; u8 f6b6, f6b7, f6b8; };
+extern G2d24_ target_021a2d24;
 }
 
 #define W(o) (*(s32 *)(a + (o)))
-#define P38(a) ((a) ? (a) + 0x38 : (a))
+struct Base0_{u8 b[0x38];};struct Base1_{u8 c;};struct Derived_:Base0_,Base1_{};
+#define P38(a) ((u8 *)static_cast<Base1_ *>((Derived_ *)(a)))
 
 extern "C" void ov008_021df038_usa_Function(u8 *a)
 {
@@ -154,14 +160,14 @@ extern "C" void ov008_021df038_usa_Function(u8 *a)
     target_0200f5e0(a + 0x2492c, 0x30);
 
     *(u8 **)(a + 0x24af4) = P38(a);
-    W(0x24af8) = *(s32 *)(target_020bfc00 + 0);
-    W(0x24afc) = *(s32 *)(target_020bfc00 + 4);
+    *(Rec_ *)(a + 0x24af8) = target_020bfc00;
     target_0200ef78(a + 0x22b94, a + 0x22744 + target_021a2c34 * 0x170);
     target_02011960(a + 0x232c4, 0, target_02039df4());
     {
-        s32 x = *(s32 *)(target_021e5540 + 0x178);
-        s32 y = *(s32 *)(target_021e5540 + 0x17c) - 0x70;
-        target_0200f3b4(a + 0x2464c, 0x48, 8, P38(a), x, y);
+        Rec_ r = target_021e5540.rec;
+        r.adj -= 0x70;
+        Rec_ *rp = &r;
+        target_0200f3b4(a + 0x2464c, 0x48, 8, P38(a), *(unsigned long long *)rp);
     }
     target_0200ef78(a + 0x24e54, a + 0x24b74 + target_021a2bec * 0x170);
     target_020118bc(a + 0x2f8b4, W(0x224d0), W(0x224d4), 0);
@@ -170,7 +176,7 @@ extern "C" void ov008_021df038_usa_Function(u8 *a)
     *(u8 **)(a + 0x2f90c) = P38(a);
     target_0200ea20(a + 0x2f8b4, 0);
     *(u8 **)(a + 0x2fa9c) = P38(a);
-    a[0x2fa65] |= 1;
+    ((Bit0_ *)(a + 0x2fa65))->b0 = 1;
 
     target_02010eb0(a + 0x38, a + 0x2266c);
     target_02010eb0(a + 0x38, a + 0x23714);
@@ -197,8 +203,7 @@ extern "C" void ov008_021df038_usa_Function(u8 *a)
     target_0200ea20(a + 0x2eb84, 0);
     target_0200ea20(a + 0x2f7dc, 0);
     target_02012198(a + 0x2fa44, 1, 0x10, 1, 1);
-    W(0x2faf8) = *(s32 *)(target_020bfc00 + 0);
-    W(0x2fafc) = *(s32 *)(target_020bfc00 + 4);
+    *(Rec_ *)(a + 0x2faf8) = target_020bfc00;
     target_0203ac8c(a + 0x2fb50, 0x370, 0xc, 0x68, 0x34);
     *(u8 **)(a + 0x2fba8) = P38(a);
     target_0200ea20(a + 0x2fb50, 0);
@@ -223,12 +228,13 @@ extern "C" void ov008_021df038_usa_Function(u8 *a)
     target_021e2b20(a, a + 0x22a24, target_0200c3cc(target_021a2760, 0x30013));
     target_021e2b20(a, a + 0x228b4, target_0200c3cc(target_021a2760, 0x30014));
 
-    target_02011960(a + 0x22744, target_021a2d24[0x6b6] == 0, 0);
-    target_02011960(a + 0x228b4, target_021a2d24[0x6b7] == 0, 0);
-    target_02011960(a + 0x22a24, target_021a2d24[0x6b8] == 0, 0);
-    a[0x22764] = (a[0x22764] & 0x7f) | ((target_021a2d24[0x6b6] == 0) << 7);
-    a[0x228d4] = (a[0x228d4] & 0x7f) | ((target_021a2d24[0x6b7] == 0) << 7);
-    a[0x22a44] = (a[0x22a44] & 0x7f) | ((target_021a2d24[0x6b8] == 0) << 7);
+    G2d24_ *g = (G2d24_ *)((u8 *)&target_021a2d24 + 0);
+    target_02011960(a + 0x22744, g->f6b6 == 0, 0);
+    target_02011960(a + 0x228b4, g->f6b7 == 0, 0);
+    target_02011960(a + 0x22a24, g->f6b8 == 0, 0);
+    ((Bit7_ *)(a + 0x22764))->b7 = g->f6b6 == 0;
+    ((Bit7_ *)(a + 0x228d4))->b7 = g->f6b7 == 0;
+    ((Bit7_ *)(a + 0x22a44))->b7 = g->f6b8 == 0;
 
     for (s32 i = 0; i < 4; i++)
         target_01ff82f0(a + 0x22550 + i * 0x28, 0xc, 8);

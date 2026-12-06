@@ -49,7 +49,7 @@ from unicorn.arm_const import (
 )
 import capstone
 from modules import modules
-from verify import compile_c, address_functions, resolve_at
+from verify import compile_c, address_functions, resolve_at, module_memory
 from runtime_calls import bind_runtime
 
 PAGE = 0x1000
@@ -124,6 +124,12 @@ def function_table(module):
                     table[a] = (a + size, mode == "thumb")
         _FUNCTIONS[module] = table
     return _FUNCTIONS[module]
+
+
+@lru_cache(maxsize=None)
+def module_image(module):
+    """The USA module itself (base, data), for checks that must stay inside it."""
+    return next(m for m in modules("usa") if m.name == module)
 
 
 def image_bytes(module, address, size):
@@ -650,7 +656,9 @@ def compile_candidate(path, module, address, thumb, allow_asm=False, place=None)
     place = address if place is None else place
     own = f"target_{place:08x}"
     relocations = [(o, k, own if s == symbol else s, a) for o, k, s, a in relocations]
-    code = resolve_at((data, relocations), place)
+    # Literals naming the file's own constant data resolve to the retail word at the
+    # same position, only when retail holds identical bytes there (see verify.resolve_at).
+    code = resolve_at((data, relocations), place, module_memory(module_image(module)), address)
     if code is None:
         return None, "unresolved reference"
     return (symbol, code), None

@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from modules import ROOT, modules
-from verify import compile_c, address_functions, resolve_at
+from verify import compile_c, address_functions, resolve_at, module_memory
 from runtime_calls import bind_runtime
 import differential
 
@@ -35,7 +35,9 @@ def exact_bytes(path, module, address, mode):
     names = [n for n in functions if n.startswith(key)]
     if len(names) != 1:
         return None
-    code = resolve_at(bind_runtime(names[0], functions[names[0]]), address)
+    # Literals naming the file's own constant data resolve only to identical retail data.
+    code = resolve_at(bind_runtime(names[0], functions[names[0]]), address,
+                      module_memory(differential.module_image(module)))
     return (names[0], code) if code is not None else None
 
 

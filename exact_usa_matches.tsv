@@ -298,3 +298,10 @@ usa	ov019	func_ov019_021fb330	0x21fb330	arm	536	ov019_021fb330_usa_RefreshEditor
 usa	main	func_02007d10	0x2007d10	arm	152	main_02007d10_usa_ScalePaletteColors
 usa	main	func_02044e04	0x2044e04	arm	1168	main_02044e04_usa_Function
 usa	ov018	func_ov018_021f0e64	0x21f0e64	arm	1044	ov018_021f0e64_usa_DragArrangementPattern_v0
+usa	ov008	func_ov008_021df038	0x21df038	arm	3064	ov008_021df038_usa_Function
+usa	ov005	func_ov005_021ff5e0	0x21ff5e0	arm	180	ov005_021ff5e0_usa_QueueTransferChannelRequest
+usa	ov019	func_ov019_021f8a94	0x21f8a94	arm	912	ov019_021f8a94_usa_field_method_members_raw
+usa	main	func_0201d954	0x201d954	arm	416	main_0201d954_usa_AllocChannelBuffers
+usa	ov019	func_ov019_021e86a4	0x21e86a4	arm	136	ov019_021e86a4_usa_ApplyEditorObjectOrder
+usa	ov020	func_ov020_021e3108	0x21e3108	arm	416	ov020_021e3108_usa_ConfigureSceneDisplay
+usa	ov018	func_ov018_021eb550	0x21eb550	arm	288	ov018_021eb550_usa_RemoveDuplicateDrumNotes

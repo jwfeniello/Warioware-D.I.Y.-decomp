@@ -83,6 +83,68 @@ def functions_in_object(path):
                 result[sym.name] = elf.get_section(idx).data()[start:start + sym["st_size"]]
     return result
 
+class LocalData(str):
+    """A relocation target defined in the compiled file's own data (.rodata/.data).
+
+    Compares and behaves exactly like the symbol name ("@11", ".rodata", ...),
+    so every existing use of the name is unchanged, but also carries the bytes
+    the object holds at the referenced offset. resolve_at only uses them when
+    given retail memory, to check the retail word points at identical bytes."""
+    def __new__(cls, name, data):
+        value = super().__new__(cls, name)
+        value.data = data
+        return value
+
+    def __reduce__(self):
+        return LocalData, (str(self), self.data)
+
+def local_data_targets(elf, symbols, text_sections):
+    """Map (symbol index, addend) of code relocations into the file's own initialised,
+    non-executable sections to the bytes referenced there. The extent runs to the next
+    offset any code relocation references in that section (or the section end), at
+    least 4 bytes, and covers the whole referenced object. Regions that themselves
+    contain relocations (pointers) are left out, since their bytes prove nothing."""
+    refs, data_relocs = {}, {}
+    for section in elf.iter_sections():
+        if section["sh_type"] not in ("SHT_RELA","SHT_REL"):
+            continue
+        target = section["sh_info"]
+        for r in section.iter_relocations():
+            if target in text_sections:
+                if r["r_info_type"] != 2:  # only R_ARM_ABS32 literal words
+                    continue
+                sym = symbols[r["r_info_sym"]]
+                if section["sh_type"] == "SHT_RELA":
+                    addend = r["r_addend"]
+                else:
+                    word = int.from_bytes(elf.get_section(target).data()[r["r_offset"]:r["r_offset"]+4],"little")
+                    addend = (word ^ 0x80000000)-0x80000000
+                if isinstance(sym["st_shndx"],int):
+                    refs.setdefault(sym["st_shndx"],set()).add(sym["st_value"]+addend)
+            else:
+                data_relocs.setdefault(target,[]).append(r["r_offset"])
+    result = {}
+    for index, sym in enumerate(symbols):
+        idx = sym["st_shndx"]
+        if not isinstance(idx,int) or idx in text_sections or idx not in refs:
+            continue
+        section = elf.get_section(idx)
+        if section["sh_type"] != "SHT_PROGBITS" or section["sh_flags"] & 4:  # SHF_EXECINSTR
+            continue
+        data = section.data()
+        for offset in refs[idx]:
+            start = offset
+            if not sym["st_value"] <= start < len(data):
+                continue
+            end = min([o for o in refs[idx] if o > start] + [len(data)])
+            if sym["st_info"]["type"] == "STT_OBJECT":
+                end = max(end, sym["st_value"] + sym["st_size"])
+            end = min(len(data), max(end, start + 4))
+            if any(start - 3 <= o < end for o in data_relocs.get(idx,[])):
+                continue
+            result[index, offset - sym["st_value"]] = data[start:end]
+    return result
+
 def address_functions(path):
     """Extract Metrowerks code plus explicit call/address relocations."""
     result = {}
@@ -90,13 +152,18 @@ def address_functions(path):
         elf = ELFFile(f)
         symbols = list(elf.get_section_by_name(".symtab").iter_symbols())
         text_sections={s["st_shndx"] for s in symbols if s["st_info"]["type"]=="STT_FUNC"}
+        local = local_data_targets(elf, symbols, text_sections)
+        def name(index, addend):
+            sym = symbols[index].name
+            return LocalData(sym, local[index, addend]) if (index, addend) in local else sym
         relocs = {}
         for section in elf.iter_sections():
             if section["sh_type"] not in ("SHT_RELA","SHT_REL") or section["sh_info"] not in text_sections:
                 continue
             if section["sh_type"] == "SHT_RELA":
                 relocs[section["sh_info"]] = [(r["r_offset"],r["r_info_type"],
-                    symbols[r["r_info_sym"]].name,r["r_addend"]) for r in section.iter_relocations()]
+                    name(r["r_info_sym"],r["r_addend"]) if r["r_info_type"]==2 else symbols[r["r_info_sym"]].name,
+                    r["r_addend"]) for r in section.iter_relocations()]
             else:
                 # Clang emits ARM ELF REL. The signed branch addend lives in the instruction.
                 raw=elf.get_section(section["sh_info"]).data()
@@ -113,7 +180,7 @@ def address_functions(path):
                     else:
                         # Unsupported implicit addends are never eligible for a match.
                         kind,addend=-1,0
-                    records.append((off,kind,symbols[r["r_info_sym"]].name,addend))
+                    records.append((off,kind,name(r["r_info_sym"],addend) if kind==2 else symbols[r["r_info_sym"]].name,addend))
                 relocs[section["sh_info"]]=records
         for sym in symbols:
             idx = sym["st_shndx"]
@@ -125,11 +192,29 @@ def address_functions(path):
             result[sym.name] = data, [(o-off,k,t,a) for o,k,t,a in relocs.get(idx,[]) if off <= o < off+length]
     return result
 
-def resolve_at(obj, address):
+def module_memory(part):
+    """Read retail bytes of one module (anything with .base and .data), or None outside it."""
+    def read(address, size):
+        start = address - part.base
+        return bytes(part.data[start:start+size]) if 0 <= start and start+size <= len(part.data) else None
+    return read
+
+def resolve_at(obj, address, memory=None, origin=None):
+    """Relocate a function's code to address. memory(address, size) reads the retail
+    module and origin is the retail function address (default: address); with them a
+    literal word pointing at the file's own data (LocalData) resolves to the retail
+    word at the same position, but only if retail holds identical bytes there."""
     data, relocs = obj
     code = bytearray(data)
     for off, kind, symbol, addend in relocs:
         target_name=re.fullmatch(r"target_([0-9a-f]{8})(?:_a\d+)?(?:_pair)?",symbol)
+        if not target_name and kind == 2 and memory and isinstance(symbol, LocalData):
+            word = memory((address if origin is None else origin) + off, 4)
+            pointer = word and struct.unpack("<I", word)[0]
+            if not pointer or memory(pointer, len(symbol.data)) != symbol.data:
+                return None
+            struct.pack_into("<I", code, off, pointer)
+            continue
         if not target_name:
             return None
         target = int(target_name[1],16)
@@ -267,7 +352,7 @@ def verify(write_rom,catalog=None,rows=None,regions=None):
             size = int(row["size"])
             assert (name,row["symbol"],addr,row["mode"],size) in extents, row
             impl = row["implementation"]
-            data = resolve_at(addressed[impl],addr) if impl in addressed else functions[impl]
+            data = resolve_at(addressed[impl],addr,module_memory(parts[name])) if impl in addressed else functions[impl]
             offset = offsets[name] + addr - parts[name].base
             assert len(data) == size and rom[offset:offset+size] == data, row
             claimed.setdefault(name, []).append((addr, addr+size))
