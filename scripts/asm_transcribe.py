@@ -74,6 +74,9 @@ SDK_ASM = {
     ("main", 0x020955C4): "MIi_CpuCopyFast (libraries/mi/src/mi_memory.c)",
     ("main", 0x0209561C): "MI_CpuFill8 (libraries/mi/src/mi_memory.c)",
     ("main", 0x020956D8): "MI_CpuCopy8 (libraries/mi/src/mi_memory.c)",
+    ("main", 0x02092C0C): "OS_GetLockID (libraries/os/src/os_spinLock.c)",
+    # Prebuilt SDK assembly object, declared in libraries/dgt/include/sha1_asm.h.
+    ("main", 0x0209A3E0): "DGTi_hash2_arm4_small (libraries/dgt, sha1_asm.h)",
     # CodeWarrior C++ exception runtime: save or restore raw registers and sp.
     ("main", 0x020B67B8): "CodeWarrior exception runtime register restore",
     ("main", 0x020B67E8): "CodeWarrior exception runtime register save",
@@ -142,6 +145,9 @@ def transcribe(module, address, literal=False):
             at = ((insn.address + (4 if thumb else 8)) & ~3) + (int(match[2], 0) if match[2] else 0)
             if address <= at <= end - 4:
                 pools[at] = int.from_bytes(code[at - address : at - address + 4], "little")
+            elif not literal:
+                # A literal outside the routine cannot be written as `ldr rX, =value`.
+                return None
     labels = set()
     for insn in decoded.values():
         if insn.mnemonic.startswith("b") and insn.op_str.startswith("#"):

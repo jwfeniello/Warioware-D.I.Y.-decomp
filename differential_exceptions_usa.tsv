@@ -1,2 +1,1 @@
 module	address	coverage	reason
-main	0x020b5a2c	0.238	75% of the function is a C++ catch landing pad reachable only through exception unwinding, which the comparison cannot drive; every reachable path matched

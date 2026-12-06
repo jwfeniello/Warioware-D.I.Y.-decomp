@@ -68,80 +68,79 @@ extern "C" void target_02093df0(...);
 extern "C" void target_02095568(...);
 
 struct Object_0219f120 {
+    u8 data[0x800];
     void method_0200355c(s32, s32, s32);
     void method_02093df0(s32);
 };
 extern "C" Object_0219f120 target_0219f120;
-extern "C" int main_02006f38_usa_global_method_raw(undefined *arg0,uint arg1,uint arg2)
 
-{
-  uint uVar1;
-  int iVar2;
-  uint arg2_00;
-  
-  if (arg0[0x10d0] == '\0') {
-    return 0;
-  }
-  target_02093be4(arg0 + 0x10d4);
-  uVar1 = arg1 & 0x7ff;
-  if (uVar1 != 0) {
-    target_0219f120.method_02093df0((s32)(0x800));
-    iVar2 = target_02007600(arg0,(undefined *)((u32)(&target_0219f120)),arg1 & 0xfffff800,0x800);
-    if (iVar2 == 0) {
-      target_02093c68(arg0 + 0x10d4);
-      return 0;
-    }
-    arg2_00 = uVar1;
-    if (arg2 < uVar1) {
-      arg2_00 = arg2;
-    }
-    target_02095568(0,(undefined *)(0x219f920 - uVar1),arg2_00);
-    iVar2 = target_020076b4(arg0);
-    if (iVar2 == 0) {
-      target_02093c68(arg0 + 0x10d4);
-      return 0;
-    }
-    target_02007780(arg0);
-    target_0219f120.method_0200355c((s32)(arg1 & 0xfffff800), (s32)(0x800), (s32)(-1));
-    target_02092b9c((ushort)*(undefined4 *)(arg0 + 0x10cc));
-    arg2 = arg2 - arg2_00;
-    arg1 = arg1 + arg2_00;
-  }
-  target_02095568(0,(undefined *)((u32)(&target_0219f120)),0x800);
-  do {
-    if (arg2 == 0) {
-code_r0x02007170:
-      target_02093c68(arg0 + 0x10d4);
-      return 1;
-    }
-    if (arg2 < 0x800) {
-      target_0219f120.method_02093df0((s32)(0x800));
-      iVar2 = target_02007600(arg0,(undefined *)((u32)(&target_0219f120)),arg1,0x800);
-      if (iVar2 == 0) {
-        target_02093c68(arg0 + 0x10d4);
+struct Reader {
+    u8 pad[0x10cc];
+    u32 id;
+    u8 open;
+    u8 pad10d1[3];
+    u8 lock[4];
+};
+
+extern "C" int main_02006f38_usa_global_method_raw(Reader *self, u32 pos, u32 size) {
+    if (!self->open)
         return 0;
-      }
-      target_02095568(0,(undefined *)((u32)(&target_0219f120)),arg2);
-      iVar2 = target_020076b4(arg0);
-      if (iVar2 == 0) {
-        target_02093c68(arg0 + 0x10d4);
-        return 0;
-      }
-      target_02007780(arg0);
-      target_0219f120.method_0200355c((s32)(arg1), (s32)(0x800), (s32)(-1));
-      target_02092b9c((ushort)*(undefined4 *)(arg0 + 0x10cc));
-      goto code_r0x02007170;
+    target_02093be4(self->lock);
+    u32 off = pos << 21;
+    off >>= 21;
+    if (off != 0) {
+        u32 base = pos / 0x800;
+        base *= 0x800;
+        target_0219f120.method_02093df0(0x800);
+        if (target_02007600(self, &target_0219f120, base, 0x800) == 0) {
+            target_02093c68(self->lock);
+            return 0;
+        }
+        u32 n = off;
+        if (size < off)
+            n = size;
+        target_02095568(0, &target_0219f120.data[0x800 - off], n);
+        if (target_020076b4(self) != 0) {
+            target_02007780(self);
+            target_0219f120.method_0200355c(base, 0x800, -1);
+            target_02092b9c((u16)self->id);
+        } else {
+            target_02093c68(self->lock);
+            return 0;
+        }
+        size -= n;
+        pos += n;
     }
-    iVar2 = target_020076b4(arg0);
-    if (iVar2 == 0) {
-      target_02093c68(arg0 + 0x10d4);
-      return 0;
+    target_02095568(0, &target_0219f120, 0x800);
+    while (size != 0) {
+        if (size < 0x800) {
+            target_0219f120.method_02093df0(0x800);
+            if (target_02007600(self, &target_0219f120, pos, 0x800) == 0) {
+                target_02093c68(self->lock);
+                return 0;
+            }
+            target_02095568(0, &target_0219f120, size);
+            if (target_020076b4(self) != 0) {
+                target_02007780(self);
+                target_0219f120.method_0200355c(pos, 0x800, -1);
+                target_02092b9c((u16)self->id);
+            } else {
+                target_02093c68(self->lock);
+                return 0;
+            }
+            break;
+        }
+        if (target_020076b4(self) != 0) {
+            target_02007780(self);
+            target_0219f120.method_0200355c(pos, 0x800, -1);
+            target_02092b9c((u16)self->id);
+        } else {
+            target_02093c68(self->lock);
+            return 0;
+        }
+        size -= 0x800;
+        pos += 0x800;
     }
-    target_02007780(arg0);
-    target_0219f120.method_0200355c((s32)(arg1), (s32)(0x800), (s32)(-1));
-    target_02092b9c((ushort)*(undefined4 *)(arg0 + 0x10cc));
-    arg2 = arg2 - 0x800;
-    arg1 = arg1 + 0x800;
-  } while( true );
+    target_02093c68(self->lock);
+    return 1;
 }
-

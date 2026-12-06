@@ -121,3 +121,5 @@ usa	main	func_020954f0	0x20954f0	arm	52	main_020954f0_usa_asm
 usa	main	func_020955c4	0x20955c4	arm	88	main_020955c4_usa_asm
 usa	main	func_0209561c	0x209561c	arm	188	main_0209561c_usa_asm
 usa	main	func_020956d8	0x20956d8	arm	384	main_020956d8_usa_asm
+usa	main	func_02092c0c	0x2092c0c	arm	104	main_02092c0c_usa_asm
+usa	main	func_0209a3e0	0x209a3e0	arm	640	main_0209a3e0_usa_asm

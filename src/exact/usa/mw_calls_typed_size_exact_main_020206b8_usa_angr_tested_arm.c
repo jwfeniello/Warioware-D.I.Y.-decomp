@@ -47,69 +47,34 @@ typedef struct st_20206b8_0 {
 } st_20206b8_0;
 
 
-extern int target_0201eef0();
-extern int target_0201ef1c();
-extern int target_0201ef74();
-extern int target_0201f248();
+extern int target_0201eef0(unsigned int, int);
+extern int target_0201ef1c(unsigned int, int);
+extern int target_0201ef74(unsigned int, int, unsigned int, st_20206b8_0 *);
+extern int target_0201f248(unsigned int, int, unsigned int, void *, void *);
 
-void main_020206b8_usa_angr(unsigned int a0, st_20206b8_0 *a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8, unsigned int a9, unsigned int a10, unsigned int a11)
+void main_020206b8_usa_angr(unsigned int a0, st_20206b8_0 *a1, unsigned int a2)
 {
-    unsigned int v2;  
-    unsigned int v0;  
-    unsigned int v1;  
-
     if (a1->field_2)
     {
         target_0201ef74(a0, 5, a2, a1);
         target_0201ef1c(a0, 11);
         return;
     }
-    v2 = a1->field_8;
-    if (7 >= (int)v2)
+    switch (a1->field_8)
     {
-        if ((int)v2 >= 7)
-        {
-            target_0201f248(a0, 1, a1->field_10, &a1[1].field_2, &a1->field_a, a3, v0, v1, a4, a5, a6, a7, a8, a9, a10, a11);
-            return;
-        }
-        else if (2 < (int)v2)
-        {
-            return;
-        }
-        else if ((int)v2 < 0)
-        {
-            return;
-        }
-        else if (v2)
-        {
-            return;
-        }
-        else
-        {
-            target_0201eef0(a0, 9);
-            return;
-        }
-    }
-    else
-    {
-        if (9 >= (int)v2)
-        {
-            if (v2 == 9)
-            {
-                target_0201f248(a0, 0, a1->field_10, NULL, NULL, a3, v0, v1, a4, a5, a6, a7, a8, a9, a10, a11);
-                return;
-            }
-            return;
-        }
-        else
-        {
-            if (v2 == 26)
-            {
-                target_0201f248(a0, 0, a1->field_10, NULL, NULL, a3, v0, v1, a4, a5, a6, a7, a8, a9, a10, a11);
-                return;
-            }
-            return;
-        }
+    case 7:
+        target_0201f248(a0, 1, a1->field_10, &a1[1].field_2, &a1->field_a);
+        break;
+    case 9:
+        target_0201f248(a0, 0, a1->field_10, NULL, NULL);
+        break;
+    case 26:
+        target_0201f248(a0, 0, a1->field_10, NULL, NULL);
+        break;
+    case 0:
+        target_0201eef0(a0, 9);
+        break;
+    case 2:
+        break;
     }
 }
-

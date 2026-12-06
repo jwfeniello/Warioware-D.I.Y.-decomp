@@ -14,8 +14,8 @@ The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_0
 
 | USA ARM9 coverage | Original function bytes | Functions |
 | --- | ---: | ---: |
-| Byte-matched | 1,687,058 (76.95%) | 9,866 |
-| Fuzzy-only | 505,352 (23.05%) | 445 |
+| Byte-matched | 1,704,186 (77.73%) | 9,888 |
+| Fuzzy-only | 488,224 (22.27%) | 423 |
 | **Combined** | **2,192,410 (100.00%)** | **10,311** |
 
 The denominator is 2,192,410 original function bytes. Each function counts once. Run `python scripts/count_usa_coverage.py` to reproduce the totals.
