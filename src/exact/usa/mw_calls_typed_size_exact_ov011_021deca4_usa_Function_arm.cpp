@@ -53,7 +53,10 @@ extern u8 target_021e5b20[];
 #define W(o) (*(s32 *)(t + (o)))
 #define H(o) (*(u16 *)(t + (o)))
 #define VB (*(s32 *)(t + (*(s32 **)t)[-3] + 0x1c))
-#define VCALL(o) do { u8 *obj_ = t + (o); ((VFunc)((*(void ***)obj_)[3]))(obj_, VB); } while (0)
+struct Pos { s32 x, y; };
+struct Pos2 { s32 v[2]; };
+struct VObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(s32); };
+#define VCALL(o) ((VObj *)(t + (o)))->v3(VB)
 #define COMMIT() target_02001c50(t + 0x1494c, VB)
 #define TIME W(0x14958)
 #define SPEED W(0x150a8)
@@ -67,14 +70,14 @@ extern "C" void ov011_021deca4_usa_Function(u8 *t)
         VCALL(0x1418c);
         VCALL(0x255c);
         VCALL(0x146b4);
-        return;
-    }
+    } else {
 
     COMMIT();
     W(0x14968) = 0;
-    if (*(u16 *)(target_020059b4(target_020c97d8) + 4) != 0) {
-        u32 x = *(u16 *)(target_020059b4(target_020c97d8) + 0);
-        u32 y = *(u16 *)(target_020059b4(target_020c97d8) + 2);
+    s32 down = *(u16 *)(target_020059b4(target_020c97d8) + 4) != 0;
+    if (down) {
+        u16 x = *(u16 *)(target_020059b4(target_020c97d8) + 0);
+        u16 y = *(u16 *)(target_020059b4(target_020c97d8) + 2);
         target_021e19d8(t, (s16)x, (s16)y);
         if (W(0x14bf8) != -1) {
             s32 sx = (s32)(x + W(0x14bf8)) / 2;
@@ -89,7 +92,7 @@ extern "C" void ov011_021deca4_usa_Function(u8 *t)
         if (px > 0x7f)
             px = 0x7f;
         target_0208c3d0(t + 0x150c8, 0xffff, px);
-        s32 py = (0x60 - (s32)y) * 8;
+        s32 py = -(s32)(y - 0x60) * 8;
         if (py < -0x8000)
             py = -0x8000;
         if (py > 0x7fff)
@@ -152,11 +155,13 @@ extern "C" void ov011_021deca4_usa_Function(u8 *t)
     case 4: {
         if (TIME > 0xd2000)
             target_021e14b8(t);
-        s32 all = W(0x14b64) != 0;
+        s32 all = 1;
         s32 i;
+        if (W(0x14b64) == 0)
+            all = 0;
         for (i = 0; i < W(0x14b64); i++) {
             target_021e0b74(t, i);
-            if (W(0x149bc + i * 0x54) != 0)
+            if (*(s32 *)(t + i * 0x54 + 0x149bc) != 0)
                 all = 0;
         }
         if (all) {
@@ -170,7 +175,7 @@ extern "C" void ov011_021deca4_usa_Function(u8 *t)
         if (TIME < 0xf0000)
             break;
         for (i = 0; i < W(0x14b64); i++) {
-            if (W(0x149bc + i * 0x54) != 0) {
+            if (*(s32 *)(t + i * 0x54 + 0x149bc) != 0) {
                 W(0x14b88) = 0;
                 t[0x14b8c] = 0;
             }
@@ -287,14 +292,16 @@ extern "C" void ov011_021deca4_usa_Function(u8 *t)
         }
         break;
     }
+    case 9:
+        break;
     case 8:
         if (TIME > 0x1e0000) {
             target_02005f8c(target_020ca010, 0x10);
             target_02012198(t + 0x146b4, 2, 0x10, 1, 1);
-            s32 a = *(s32 *)(target_021e5b20 + 0x38);
-            s32 b = *(s32 *)(target_021e5b20 + 0x3c) - 0x70;
-            W(0x14768) = a;
-            W(0x1476c) = b;
+            Pos2 p;
+            p.v[0] = *(s32 *)(target_021e5b20 + 0x38);
+            p.v[1] = *(s32 *)(target_021e5b20 + 0x3c) - 0x70;
+            *(Pos2 *)(t + 0x14768) = p;
             W(0x14950) = 9;
             COMMIT();
         }
@@ -304,4 +311,5 @@ extern "C" void ov011_021deca4_usa_Function(u8 *t)
     target_021e22f8(t);
     target_021e18fc(t);
     VCALL(0x38);
+    }
 }

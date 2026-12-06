@@ -16,7 +16,6 @@ main	0x020312bc	160	src/nonmatching/usa/differential/mw_calls_typed_size_main_02
 ov030	0x02248ab4	152	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_02248ab4_usa_StringToInt_tested_arm.cpp	200	200	0	0	0.658	64	32
 ov030	0x022472b8	160	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_022472b8_usa_linear_guards_tested_arm.c	200	175	0	25	0.950	64	32
 ov002	0x021ebb80	168	src/nonmatching/usa/differential/mw_calls_typed_size_ov002_021ebb80_usa_CopyMenuRecordText_tested_arm.cpp	200	200	0	0	0.952	64	32
-main	0x02007c60	176	src/nonmatching/usa/differential/mw_calls_typed_size_main_02007c60_usa_LightenPaletteColors_tested_arm.cpp	200	135	0	65	1.000	64	32
 main	0x020113c4	184	src/nonmatching/usa/differential/mw_calls_typed_size_main_020113c4_usa_CopyWidgetVector_tested_arm.cpp	200	174	0	26	1.000	64	0
 ov030	0x0220c70c	184	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_0220c70c_usa_narrow_args_tested_arm.c	200	189	0	11	1.000	64	32
 ov030	0x02248b4c	188	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_02248b4c_usa_IntToString_tested_arm.cpp	200	189	0	11	0.915	64	32
@@ -27,7 +26,6 @@ ov030	0x02240564	216	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_
 main	0x02030404	236	src/nonmatching/usa/differential/mw_calls_typed_size_main_02030404_usa_RemoveObjectAnimationFrame_tested_arm.cpp	200	200	0	0	1.000	64	32
 ov030	0x022489cc	232	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_022489cc_usa_StringToHex_tested_arm.cpp	200	200	0	0	0.862	64	32
 ov006	0x021e044c	240	src/nonmatching/usa/differential/mw_calls_typed_size_ov006_021e044c_usa_CommitProfileSettings_reorder_trial_tested_arm.cpp	200	200	0	0	0.900	64	32
-ov002	0x021ebc28	244	src/nonmatching/usa/differential/mw_calls_typed_size_ov002_021ebc28_usa_CollectScoredMenuEntries_trial_tested_arm.cpp	200	173	0	27	0.984	64	32
 ov030	0x02243a1c	260	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_02243a1c_usa_ReadMenuKeys_tested_arm.cpp	200	200	0	0	0.923	64	32
 ov005	0x021f543c	264	src/nonmatching/usa/differential/mw_calls_typed_size_ov005_021f543c_usa_SortTransferRecordsByKey_tested_arm.cpp	200	107	0	93	0.985	64	32
 ov030	0x02238fe0	264	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_02238fe0_usa_InitProfileSprites_tested_arm.cpp	200	200	0	0	0.955	64	32
@@ -61,19 +59,16 @@ ov012	0x021e51d0	380	src/nonmatching/usa/differential/mw_calls_typed_size_ov012_
 main	0x0202f00c	412	src/nonmatching/usa/differential/mw_calls_typed_size_main_0202f00c_usa_DuplicateMicrogameObject_tested_arm.cpp	80	80	0	0	1.000	64	32
 ov005	0x021ef43c	384	src/nonmatching/usa/differential/mw_calls_typed_size_ov005_021ef43c_usa_CopySelectedMenuRecord_reorder_trial_tested_arm.cpp	80	80	0	0	0.875	64	32
 main	0x0201ec24	416	src/nonmatching/usa/differential/mw_calls_typed_size_main_0201ec24_usa_RunChannelHandlers_tested_arm.cpp	80	74	0	6	0.663	64	32
-ov005	0x021de888	416	src/nonmatching/usa/differential/mw_calls_typed_size_ov005_021de888_usa_ParseTransferDate_tested_arm.cpp	80	61	0	19	0.981	64	8
 ov030	0x02234b8c	340	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_02234b8c_usa_ValidateIpAddressMask_arm.cpp	80	80	0	0	0.647	64	32
 ov019	0x021fe774	432	src/nonmatching/usa/differential/mw_calls_typed_size_ov019_021fe774_usa_RefreshEditorItemFocus_nearprofiles_trial_tested_arm.cpp	80	80	0	0	0.676	64	32
 ov030	0x0223eb30	424	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_0223eb30_usa_SetLayoutScroll_arm.cpp	80	72	0	8	0.934	64	32
 main	0x02043d54	440	src/nonmatching/usa/differential/mw_calls_typed_size_main_02043d54_usa_ConstructPanel_tested_arm.cpp	80	74	0	6	0.973	64	8
 ov005	0x021e3c58	448	src/nonmatching/usa/differential/mw_calls_typed_size_ov005_021e3c58_usa_InspectRelease_tested_arm.cpp	80	73	0	7	0.982	64	32
 ov012	0x021e5844	468	src/nonmatching/usa/differential/mw_calls_typed_size_ov012_021e5844_usa_OpenCreationNamePrompt_knownproto_trial_tested_arm.cpp	80	80	0	0	0.940	64	32
-ov012	0x021e6b84	488	src/nonmatching/usa/differential/mw_calls_typed_size_ov012_021e6b84_usa_ChooseCreationMenuDestination_hybridvars_trial_tested_arm.cpp	80	80	0	0	0.852	64	32
 main	0x02041808	492	src/nonmatching/usa/differential/mw_calls_typed_size_main_02041808_usa_SetLetterAndNumberSprites_tested_arm.cpp	80	80	0	0	0.992	64	32
 main	0x0203359c	496	src/nonmatching/usa/differential/mw_calls_typed_size_main_0203359c_usa_AnimateSceneChildSprites_tested_arm.cpp	80	77	3	0	0.976	64	32
 main	0x0202ea98	500	src/nonmatching/usa/differential/mw_calls_typed_size_main_0202ea98_usa_CreateMicrogameObject_tested_arm.cpp	80	80	0	0	0.992	64	32
 main	0x0203ed90	504	src/nonmatching/usa/differential/mw_calls_typed_size_main_0203ed90_usa_request_transition_tested_arm.cpp	80	79	0	1	0.690	64	32
-ov018	0x021dfc94	492	src/nonmatching/usa/differential/mw_calls_typed_size_ov018_021dfc94_usa_AdvanceInstrumentDemoPlayback_knownproto_trial_tested_arm.cpp	80	80	0	0	0.967	64	32
 main	0x02009fbc	1368	src/nonmatching/usa/differential/mw_calls_typed_size_main_02009fbc_usa_Function_arm.cpp	80	78	2	0	0.988	64	32
 ov002	0x021e8dd8	524	src/nonmatching/usa/differential/mw_calls_typed_size_ov002_021e8dd8_usa_DrawMenuRecordTextRow_sampled_fields_trial_tested_arm.cpp	80	80	0	0	0.908	64	32
 main	0x0201567c	1336	src/nonmatching/usa/differential/mw_calls_typed_size_main_0201567c_usa_Function_arm.cpp	80	52	19	9	0.991	64	32
@@ -145,7 +140,6 @@ ov014	0x021defd8	3148	src/nonmatching/usa/differential/mw_calls_typed_size_ov014
 ov015	0x021dee74	3100	src/nonmatching/usa/differential/mw_calls_typed_size_ov015_021dee74_usa_Function_arm.cpp	80	80	0	0	0.911	64	32
 ov001	0x021deaa4	2760	src/nonmatching/usa/differential/mw_calls_typed_size_ov001_021deaa4_usa_Function_arm.cpp	80	80	0	0	0.883	64	32
 ov019	0x021fbc8c	2776	src/nonmatching/usa/differential/mw_calls_typed_size_ov019_021fbc8c_usa_Function_arm.cpp	80	80	0	0	0.991	64	32
-ov011	0x021deca4	3068	src/nonmatching/usa/differential/mw_calls_typed_size_ov011_021deca4_usa_Function_arm.cpp	80	80	0	0	0.827	64	32
 ov005	0x021df008	2928	src/nonmatching/usa/differential/mw_calls_typed_size_ov005_021df008_usa_Function_arm.cpp	80	74	0	6	0.980	64	32
 ov027	0x021dece0	2976	src/nonmatching/usa/differential/mw_calls_typed_size_ov027_021dece0_usa_Function_arm.cpp	80	77	0	3	0.952	64	32
 ov020	0x021e11f0	1932	src/nonmatching/usa/differential/mw_calls_typed_size_ov020_021e11f0_usa_embedded_dispatch_tested_arm.cpp	80	70	0	10	0.745	64	32
@@ -248,7 +242,6 @@ ov018	0x021eaa44	592	src/nonmatching/usa/differential/mw_calls_typed_size_ov018_
 ov019	0x021f0858	760	src/nonmatching/usa/differential/mw_calls_typed_size_ov019_021f0858_usa_Function_arm.cpp	80	80	0	0	0.984	64	32
 ov018	0x021f1fd4	2392	src/nonmatching/usa/differential/mw_calls_typed_size_ov018_021f1fd4_usa_Function_arm.cpp	80	80	0	0	0.968	64	32
 ov019	0x021f2d64	1664	src/nonmatching/usa/differential/mw_calls_typed_size_ov019_021f2d64_usa_Function_arm.cpp	80	80	0	0	0.954	64	32
-ov019	0x021fcaf0	512	src/nonmatching/usa/differential/mw_calls_typed_size_ov019_021fcaf0_usa_Function_arm.cpp	80	80	0	0	0.984	64	32
 ov030	0x022141e4	360	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_022141e4_usa_DecodeBase64_arm.cpp	80	67	0	13	0.867	64	32
 ov030	0x0221605c	468	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_0221605c_usa_Function_arm.cpp	80	80	0	0	0.983	64	32
 ov030	0x0222b1a4	516	src/nonmatching/usa/differential/mw_calls_typed_size_ov030_0222b1a4_usa_Function_arm.cpp	80	80	0	0	0.876	64	32
