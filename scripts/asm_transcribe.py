@@ -72,6 +72,8 @@ SDK_ASM = {
     # Placed between the other MIi_Cpu* routines in mi_memory.c source order.
     ("main", 0x020954F0): "MIi_CpuCopy16 (libraries/mi/src/mi_memory.c)",
     ("main", 0x020955C4): "MIi_CpuCopyFast (libraries/mi/src/mi_memory.c)",
+    ("main", 0x0209561C): "MI_CpuFill8 (libraries/mi/src/mi_memory.c)",
+    ("main", 0x020956D8): "MI_CpuCopy8 (libraries/mi/src/mi_memory.c)",
     # CodeWarrior C++ exception runtime: save or restore raw registers and sp.
     ("main", 0x020B67B8): "CodeWarrior exception runtime register restore",
     ("main", 0x020B67E8): "CodeWarrior exception runtime register save",
