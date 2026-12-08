@@ -34,33 +34,29 @@ extern "C" int ov030_0221e518_usa_Function(int id, int a, int b, int mode, int f
         }
         // fall through
     case 0: {
-        int ok = 0;
         if (mode == target_02221b20()[0x15] && target_02221b20()[0x1a9] == 0) {
             g = target_02221b20();
             h = target_02221b20();
             if (g[0x14] != h[0x16]) {
-                if (target_02221b20()[0x17] == 0) {
-                    ok = 1;
-                } else {
-                    g = target_02221b20();
-                    h = target_02221b20();
-                    if (I32(g, 0x20) != I32(h, 0x200))
-                        ok = 1;
-                }
-            }
-        }
-        if (!ok) {
-            result = 3;
-            if (target_02221b20()[0x15] == 0 &&
-                I32(I32(target_02221b20(), 0x10), 0xb4) == 0 &&
-                target_02221b20()[0x17] != 0) {
+                if (target_02221b20()[0x17] == 0)
+                    goto proceed;
                 g = target_02221b20();
                 h = target_02221b20();
-                if (I32(g, 0x20) == I32(h, 0x200))
-                    target_02071188(I32(target_02221b20(), 0x10));
+                if (I32(g, 0x20) != I32(h, 0x200))
+                    goto proceed;
             }
-            break;
         }
+        result = 3;
+        if (target_02221b20()[0x15] == 0 &&
+            I32(I32(target_02221b20(), 0x10), 0xb4) == 0 &&
+            target_02221b20()[0x17] != 0) {
+            g = target_02221b20();
+            h = target_02221b20();
+            if (I32(g, 0x20) == I32(h, 0x200))
+                target_02071188(I32(target_02221b20(), 0x10));
+        }
+        break;
+    proceed:
         if ((I32(target_02221b20(), 0x1a0) != 3 && I32(target_02221b20(), 0x1a0) != 4) ||
             (I32(target_02221b20(), 0x1c) == 0 && U16(target_02221b20(), 0x1a) == 0) ||
             (a == 0 && b == 0)) {

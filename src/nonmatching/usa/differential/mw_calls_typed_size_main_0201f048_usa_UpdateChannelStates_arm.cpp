@@ -10,7 +10,7 @@ extern "C" void target_0201de24(u8 *, u32);
 
 extern "C" void main_0201f048_usa_UpdateChannelStates(u8 *s)
 {
-    u8 b[16], a[16], prev[16];
+    u8 prev[16], a[16], b[16];
     u32 i;
     u32 irq = target_02094b6c();
     for (i = 0; i < 16; i++) {
@@ -27,19 +27,17 @@ extern "C" void main_0201f048_usa_UpdateChannelStates(u8 *s)
         target_02019fe8(LINK(s), target_0201e18c(s));
     for (i = 0; i < 16; i++) {
         if (a[i] == 0 && b[i] == 0) continue;
+        u8 *r = REC(s, i);
         int on = prev[i];
         if (on != 0 && b[i] != 0) {
             on = 0;
-            target_0201a75c(LINK(s), i, 0);
+            target_0201a75c(LINK(s), i, on);
         } else if (on == 0 && a[i] != 0) {
             on = 1;
-            target_0201a75c(LINK(s), i, 1);
+            target_0201a75c(LINK(s), i, on);
         }
-        if (on == 0) {
-            if (REC(s, i)[0] != 0) target_0201a75c(LINK(s), i, 1);
-        } else {
-            if (REC(s, i)[0] == 0) target_0201a75c(LINK(s), i, 1);
-        }
-        if (s[0x23c3] != 0 && s[0x1a61] == 0 && REC(s, i)[0] != 0) target_0201de24(s, i);
+        if (on == 0 && r[0] != 0) target_0201a75c(LINK(s), i, 1);
+        else if (on != 0 && r[0] == 0) target_0201a75c(LINK(s), i, 1);
+        if (s[0x23c3] != 0 && s[0x1a61] == 0 && r[0] != 0) target_0201de24(s, i);
     }
 }

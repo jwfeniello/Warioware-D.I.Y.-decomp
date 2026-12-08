@@ -1,4 +1,4 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+﻿/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,19 +32,34 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 extern void target_02095540(u32, u32, u32);
 
-void ov030_0220d074_usa_linear_guards(s32 arg0, void * arg1, u8 arg2, void * arg3) {
-    u16 value0;
-    u8 value1;
-    u8 value2;
-    value0 = *(u16 *)((((u32)arg1) + 0x2));
-    if (((u32)((value0 & 2)) == (u32)(0))) {
-    }
-    value1 = *(u8 *)((((((u32)arg3) + 0x444) + (arg0 << 2)) + 0x2));
-    if (((u32)((((((u32)((value0 & 2)) == (u32)(0)) ? (((s32)(value0) >> 2) + 0x19) : ((s32)(value0) >> 2)) & 0xffu) & 0xffu)) > (u32)(value1))) {
-        *(u8 *)((((((u32)arg3) + 0x444) + (arg0 << 2)) + 0x2)) = (((((u32)((value0 & 2)) == (u32)(0)) ? (((s32)(value0) >> 2) + 0x19) : ((s32)(value0) >> 2)) & 0xffu) & 0xffu);
-        *(u8 *)((((((u32)arg3) + 0x444) + (arg0 << 2)) + 0x3)) = (((*(u8 *)((((((u32)arg3) + 0x444) + (arg0 << 2)) + 0x3))) & ~ 0x7fu) | (arg2 & 0x7fu));
-    }
-    target_02095540(((u32)arg1), ((((u32)arg3) + 0x470) + (arg0 * 0xc0u)), 0xc0u);
-    return;
+typedef struct Entry {
+    u8 a;
+    u8 b;
+    u8 level;
+    u8 kind : 7;
+    u8 flag : 1;
+} Entry;
+
+typedef struct Obj {
+    u8 pad[0x444];
+    Entry entries[11];
+    u8 data[16][0xc0];
+} Obj;
+
+#pragma always_inline on
+static inline u8 GetLevel(u16 v) {
+    return ((v & 2) == 0) ? (u8)((v >> 2) + 0x19) : (u8)(v >> 2);
 }
 
+void ov030_0220d074_usa_linear_guards(s32 arg0, void * arg1, u8 arg2, Obj * arg3) {
+    u16 value0 = *(u16 *)((u8 *)arg1 + 2);
+    Entry *e = &arg3->entries[arg0];
+    u8 *dst = arg3->data[0];
+    u32 off = arg0 * 0xc0;
+    u8 level = GetLevel(value0);
+    if (level > e->level) {
+        e->level = level;
+        e->kind = arg2;
+    }
+    target_02095540((u32)arg1, (u32)(dst + off), 0xc0);
+}

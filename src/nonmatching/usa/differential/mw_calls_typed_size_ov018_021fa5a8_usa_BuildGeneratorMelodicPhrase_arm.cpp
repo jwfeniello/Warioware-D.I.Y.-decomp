@@ -41,7 +41,7 @@ u32 target_01ff8024(void *rng);
 s8 target_021faf94(Generator *s, Chord chord, int previous, int last);
 int target_021fadf0(Generator *s, int note);
 int target_021fac44(Generator *s, int note, int target, int range);
-int target_021fab04(Generator *s, int *out, int max, int root, u8 remaining, s8 degree, int position);
+int target_021fab04(Generator *s, int *out, int max, u8 root, u8 remaining, s8 degree, int position);
 s8 target_021fad88(Generator *s, int base, int degree);
 s8 target_021facec(Generator *s, int previous, int note, int range);
 }
@@ -84,12 +84,13 @@ extern "C" int ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase(Generator *s, Chor
 
     int tonic = root % 12;
 
-    while (s->count < length) {
+    for (;;) {
+        if (s->count >= length) break;
         /* frame order as in retail: chosen at sp+0x54, candidates right above it */
-        int lists[1 + 128 + 128];
-        int *chosen = lists + 1;
-        int *candidates = lists + 1 + 128;
-        lists[0] = -1; /* retail keeps its -1 constant in the slot just below chosen[] */
+        int lists[2 + 128 + 128];
+        int *chosen = lists + 2;
+        int *candidates = lists + 2 + 128;
+        lists[1] = -1; /* retail keeps its -1 constant in the slot just below chosen[] */
         int last = s->notes[s->count - 1];
         int degree = (target_021fadf0(s, last) + 7 - scale) % 7 + 1;
         u8 remaining = (u8)(length - (s->count - 1));
@@ -135,7 +136,8 @@ extern "C" int ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase(Generator *s, Chor
             if (s->count >= 2 && s->notes[s->count - 1] == s->notes[s->count - 2])
                 repeated = 1;
         } else {
-            while (s->count < length) {
+            for (;;) {
+        if (s->count >= length) break;
                 s->notes[s->count] = s->notes[s->count - 1];
                 s->count++;
             }

@@ -29,6 +29,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
+struct Big { u8 pad[0x422F4]; s32 a0, b0, pad2[2], a1, b1; };
 struct Data_func_02007b0c_arg1 {
     u8 padding_0[8];
     u32 field_8;
@@ -66,7 +67,8 @@ struct Data_func_020118bc_arg0 {
     u32 field_e4;
 };
 extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_021a0a6c;
+struct E12 { u8 b[12]; };
+extern struct E12 target_021a0a6c[];
 extern M2C_UNK target_021a0ad0;
 extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021a0b48;
@@ -96,16 +98,16 @@ void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
 void target_0200b1c0(void *, s32, u32 *, s32, u8);
 void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
 void target_02010eb0(struct Data_func_02010eb0_arg0 *, void *);
-void target_020118bc(struct Data_func_020118bc_arg0 *, s32, s32, s32);
+void target_020118bc(void *, s32, s32, s32);
 
 void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
     struct ObjectArray_arg0_43e9c_170_3 { u8 before[278172]; u8 items[3][368]; };
     u8 outgoing_0;
+    u16 temp_r7;
     s32 temp_r9;
+    s32 var_r0;
     s32 var_r7;
     s32 var_r8;
-    u16 temp_r7;
-    u16 var_r0;
     void *temp_r1;
     void *temp_r6;
 
@@ -128,8 +130,8 @@ void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
     target_02008ddc(&target_021a0ae4, 3, 0);
     M2C_FIELD(&target_020c94f4, s32 *, 0x14C) = 1;
     target_02008ddc(&target_021a0b34, 3, 0);
-    target_02007a58((0xC * target_02007eb0(0x14)) + (s32) &target_021a0a6c, &target_021f096c, 0);
-    target_02007a58((0xC * target_02007eb0(0x24)) + (s32) &target_021a0a6c, &target_021f096c, 0);
+    target_02007a58((s32)&target_021a0a6c[target_02007eb0(0x14)], &target_021f096c, 0);
+    target_02007a58((s32)&target_021a0a6c[target_02007eb0(0x24)], &target_021f096c, 0);
     target_02008a28(0x35, &target_021f0e10, 0, 1);
     target_020088e0(0x16, &target_021f097c, 0, 0);
     target_020088e0(0x26, &target_021f097c, 0, 0);
@@ -144,57 +146,56 @@ void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
     target_0200b1c0(&target_021a0b70, 0x10, &target_021f1858, 0, outgoing_0);
     outgoing_0 = 1;
     target_0200b1c0(&target_021a0b70, 0x20, &target_021f3310, 0, outgoing_0);
-    target_02007b0c((struct Data_func_02007b0c_arg0 *) ((0xC * target_02007eb0(0x18)) + (s32) &target_021a0a6c), &target_021f0a4c, 0);
-    target_02007b0c((struct Data_func_02007b0c_arg0 *) ((0xC * target_02007eb0(0x28)) + (s32) &target_021a0a6c), &target_021f0a4c, 0);
-    target_020118bc(arg0 + 0x42ECC, M2C_FIELD(arg0, s32 *, 0x422F4), M2C_FIELD(arg0, s32 *, 0x422F8), 0);
+    target_02007b0c((struct Data_func_02007b0c_arg0 *) &target_021a0a6c[target_02007eb0(0x18)], &target_021f0a4c, 0);
+    target_02007b0c((struct Data_func_02007b0c_arg0 *) &target_021a0a6c[target_02007eb0(0x28)], &target_021f0a4c, 0);
+    target_020118bc(arg0 + 0x42ECC, ((struct Big *)arg0)->a0, ((struct Big *)arg0)->b0, 0);
     M2C_FIELD(arg0, s16 *, 0x43038) = 0x18;
     target_0200aa2c(arg0 + 0x42F94, 4);
     M2C_FIELD(arg0, s16 *, 0x42EE0) = 0;
     M2C_FIELD(arg0, s16 *, 0x42EE2) = 0;
     target_0200ea20(arg0 + 0x42ECC, 0);
-    target_020118bc(arg0 + 0x4348C, M2C_FIELD(arg0, s32 *, 0x422F4), M2C_FIELD(arg0, s32 *, 0x422F8), 0);
+    target_020118bc(arg0 + 0x4348C, ((struct Big *)arg0)->a0, ((struct Big *)arg0)->b0, 0);
     M2C_FIELD(arg0, s16 *, 0x435F8) = 0x18;
     target_0200ea20(arg0 + 0x4348C, 0);
-    target_020118bc(arg0 + 0x438DC, M2C_FIELD(arg0, s32 *, 0x422F4), M2C_FIELD(arg0, s32 *, 0x422F8), 0);
+    target_020118bc(arg0 + 0x438DC, ((struct Big *)arg0)->a0, ((struct Big *)arg0)->b0, 0);
     M2C_FIELD(arg0, s16 *, 0x43A48) = 0x18;
     target_0200ea20(arg0 + 0x438DC, 0);
-    var_r8 = 0;
     if (target_021a2c6c != NULL) {
         var_r0 = *target_021a2c6c;
     } else {
         var_r0 = 0;
     }
     temp_r7 = var_r0;
-    temp_r6 = arg0 + 0x43E9C;
+    var_r8 = 0;
     do {
         temp_r9 = var_r8 * 0x170;
-        target_020118bc(temp_r6 + temp_r9, M2C_FIELD(arg0, s32 *, 0x422F4), M2C_FIELD(arg0, s32 *, 0x422F8), 0);
+        target_020118bc((void *)((u8 *)arg0 + 0x43E9C + temp_r9), ((struct Big *)arg0)->a0, ((struct Big *)arg0)->b0, 0);
         temp_r1 = arg0 + temp_r9;
         M2C_FIELD(temp_r1, s16 *, 0x44008) = 0x18;
         M2C_FIELD(temp_r1, s16 *, 0x43EB0) = (s16) ((var_r8 * 8) + 0x8E);
         M2C_FIELD(temp_r1, s16 *, 0x43EB2) = 0x5C;
-        target_0200ea20(temp_r6 + temp_r9, 0);
+        target_0200ea20((void *)((u8 *)arg0 + 0x43E9C + temp_r9), 0);
         var_r8 += 1;
     } while (var_r8 < 3);
     target_0200aa2c(arg0 + 0x43F64, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68((s32) temp_r7, 0x64), 0xA)) + 0x16));
     target_0200aa2c(arg0 + 0x440D4, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68((s32) temp_r7, 0xA), 0xA)) + 0x16));
     target_0200aa2c(arg0 + 0x44244, (s16) (SECOND_REG(target_020b3f68_pair((s32) temp_r7, 0xA)) + 0x16));
-    target_020118bc(arg0 + 0x43D2C, M2C_FIELD(arg0, s32 *, 0x42304), M2C_FIELD(arg0, s32 *, 0x42308), 0);
+    target_020118bc(arg0 + 0x43D2C, ((struct Big *)arg0)->a1, ((struct Big *)arg0)->b1, 0);
     M2C_FIELD(arg0, s16 *, 0x43E98) = 0x28;
     target_0200ea20(arg0 + 0x43D2C, 0);
-    target_020118bc(arg0 + 0x42D5C, M2C_FIELD(arg0, s32 *, 0x42304), M2C_FIELD(arg0, s32 *, 0x42308), 0);
+    target_020118bc(arg0 + 0x42D5C, ((struct Big *)arg0)->a1, ((struct Big *)arg0)->b1, 0);
     M2C_FIELD(arg0, s16 *, 0x42EC8) = 0x28;
     target_0200aa2c(arg0 + 0x42E24, 0x1C);
     M2C_FIELD(arg0, s16 *, 0x42D70) = 0x78;
     M2C_FIELD(arg0, s16 *, 0x42D72) = 0x14;
     target_0200ea20(arg0 + 0x42D5C, 0);
-    target_020118bc(arg0 + 0x43A4C, M2C_FIELD(arg0, s32 *, 0x42304), M2C_FIELD(arg0, s32 *, 0x42308), 0);
+    target_020118bc(arg0 + 0x43A4C, ((struct Big *)arg0)->a1, ((struct Big *)arg0)->b1, 0);
     M2C_FIELD(arg0, s16 *, 0x43BB8) = 0x28;
     target_0200aa2c(arg0 + 0x43B14, 0x16);
     M2C_FIELD(arg0, s16 *, 0x43A60) = 0x30;
     M2C_FIELD(arg0, s16 *, 0x43A62) = 0x14;
     target_0200ea20(arg0 + 0x43A4C, 0);
-    target_020118bc(arg0 + 0x43BBC, M2C_FIELD(arg0, s32 *, 0x42304), M2C_FIELD(arg0, s32 *, 0x42308), 0);
+    target_020118bc(arg0 + 0x43BBC, ((struct Big *)arg0)->a1, ((struct Big *)arg0)->b1, 0);
     M2C_FIELD(arg0, s16 *, 0x43D28) = 0x28;
     target_0200aa2c(arg0 + 0x43C84, 0x17);
     M2C_FIELD(arg0, s16 *, 0x43BD0) = 0x60;

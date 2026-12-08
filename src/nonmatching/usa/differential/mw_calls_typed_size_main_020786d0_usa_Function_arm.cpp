@@ -24,18 +24,20 @@ extern "C" void main_020786d0_usa_Function(void *queue)
     for (;;) {
         s32 r;
         u32 irq;
+        Message *m;
         target_02093b50(queue, &msg, 1);
-        if (msg == 0)
+        m = msg;
+        if (m == 0)
             return;
-        r = msg->func(msg);
+        r = m->func(m);
         irq = target_02094b6c();
         target_020937b0();
         target_02093a10(queue, 0, 0);
-        if (msg->owner)
-            *(s32 *)(msg->owner + 0x6c) = r;
-        if (msg->thread)
-            target_0209397c(msg->thread, r, 0);
-        target_02078590(msg);
+        if (m->owner)
+            *(s32 *)(m->owner + 0x6c) = r;
+        if (m->thread)
+            target_0209397c(m->thread, r, 0);
+        target_02078590(m);
         target_020937e4();
         target_02094b80(irq);
     }

@@ -11,6 +11,8 @@ void target_0200ea20(u8 *sprite, int visible);
 int target_0200c4b8(int t, int t0, int t1, int v0, int v1);
 }
 
+static inline short SinIdx(int a) { return target_020ba9c0[a >> 4][0]; }
+
 #define S16(p, off) (*(short *)((p) + (off)))
 
 extern "C" void ov023_021eb7d8_usa_UpdateTravelingSceneSprite(u8 *scene, int time)
@@ -30,10 +32,10 @@ extern "C" void ov023_021eb7d8_usa_UpdateTravelingSceneSprite(u8 *scene, int tim
 
     if (frame >= 32 && frame <= 100) {
         int x = target_0200c4b8(frame, 32, 100, 272, -32);
-        int angle = (frame << 10) % 65536;
+        int angle = frame << 10; angle %= 65536; const short *e = target_020ba9c0[angle >> 4];
         target_0200ea20(scene + 0x44314, 1);
+        S16(scene, 0x4432a) = ((e[0] * 256) >> 16) + 97;
         S16(scene, 0x44328) = x;
-        S16(scene, 0x4432a) = (target_020ba9c0[angle >> 4][0] >> 8) + 97;
     } else {
         target_0200ea20(scene + 0x44314, 0);
     }

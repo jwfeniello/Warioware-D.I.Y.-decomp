@@ -9,10 +9,7 @@ struct Widget {
 extern "C" {
 extern u8 target_021ee4c8[];
 extern u8 target_022426a4[];
-extern u8 target_021ee106[];
 extern u8 target_0223e3d0[];
-extern u8 target_021ee14a[];
-extern u8 target_021ee148[];
 extern u8 target_0223e594[];
 extern u8 target_021a0ae4[];
 extern u8 target_021a0af8[];
@@ -20,9 +17,17 @@ extern u8 target_021a0b34[];
 extern u8 target_02215d3c[];
 extern u8 target_021a0b70[];
 extern u8 target_021ee708[];
-extern u8 target_020c94f4[];
+struct DisplayState {
+  u8 pad0[0x10]; s32 main_ctrl; u8 pad14[0x104];
+  s32 main_blend; s32 main_targets; u8 pad120[0xc]; s32 main_brightness; u8 pad130[8];
+  s32 sub_ctrl; u8 pad13c[0x104];
+  s32 sub_blend; s32 sub_targets; u8 pad248[0xc]; s32 sub_brightness;
+};
+extern DisplayState target_020c94f4;
 extern u8 target_02241b28[];
-extern u8 target_021ee104[];
+struct TablePos { short x, y; };
+extern TablePos target_021ee104[];
+extern TablePos target_021ee148[];
 extern u8 target_02243f7c[];
 extern u8 target_0223e4d4[];
 extern u8 target_020c97d8[];
@@ -44,7 +49,7 @@ int target_020059d8(u8 *), target_02007eb0(int),
 
 extern "C" void ov023_021ebbac_usa_AnimateEndingCharacterSequence(u8 *s,
                                                                   int time) {
-  u8 *display = target_020c94f4;
+  s32 brightness;
   s32 temp_r0;
   s32 temp_r0_2;
   s32 temp_r0_3;
@@ -58,14 +63,13 @@ extern "C" void ov023_021ebbac_usa_AnimateEndingCharacterSequence(u8 *s,
   s32 temp_r5;
   s32 temp_r5_2;
   s32 temp_r8;
-  u8 *temp_r9;
-  s32 brightness;
   s32 var_r8;
   s32 var_r8_2;
   s32 var_r8_3;
   s32 var_r8_4;
   s32 special;
   u32 temp_r1;
+  u8 *temp_r9;
 
   temp_r3 = *(s32 *)(s + 0x45784);
   frame = time >> 0xC;
@@ -111,20 +115,7 @@ extern "C" void ov023_021ebbac_usa_AnimateEndingCharacterSequence(u8 *s,
           break;
         }
         temp_r0_3 = *(int *)(s + 0x46034 + ((*(s32 *)(s + 0x46030) - 1) * 4));
-        special = temp_r0_3 == 1;
-        if (temp_r0_3 != 1) {
-          special = temp_r0_3 == 4;
-          if (temp_r0_3 != 4) {
-            special = temp_r0_3 == 6;
-            if (temp_r0_3 != 6) {
-              special = temp_r0_3 == 9;
-              if (temp_r0_3 != 9) {
-                special = temp_r0_3 == 0xE;
-              }
-            }
-          }
-        }
-        if (special) {
+        if (temp_r0_3 == 1 || temp_r0_3 == 4 || temp_r0_3 == 6 || temp_r0_3 == 9 || temp_r0_3 == 0xE) {
           target_0200aa6c(s + 0x45F88, 4);
         } else {
           target_0200aa6c(s + 0x45F88, 3);
@@ -132,9 +123,9 @@ extern "C" void ov023_021ebbac_usa_AnimateEndingCharacterSequence(u8 *s,
       } else {
         target_0200aa2c(s + 0x45CA8,
                         (s16)(*(int *)(s + 0x46034 + (temp_r2 * 4)) + 0xA));
-        temp_r8 = *(int *)(s + 0x46034 + (*(s32 *)(s + 0x4578C) * 4)) * 4;
-        *(s16 *)(s + 0x45BF4) = (s16) * (short *)(target_021ee104 + temp_r8);
-        *(s16 *)(s + 0x45BF6) = (s16) * (short *)(target_021ee106 + temp_r8);
+        temp_r8 = *(int *)(s + 0x46034 + (*(s32 *)(s + 0x4578C) * 4));
+        *(s16 *)(s + 0x45BF4) = target_021ee104[temp_r8].x;
+        *(s16 *)(s + 0x45BF6) = target_021ee104[temp_r8].y;
         temp_r0_4 = *(int *)(s + 0x46034 + (*(s32 *)(s + 0x4578C) * 4));
         if ((temp_r0_4 != 1) && (temp_r0_4 != 4) && (temp_r0_4 != 6) &&
             (temp_r0_4 != 9) && (temp_r0_4 != 0xE)) {
@@ -147,9 +138,9 @@ extern "C" void ov023_021ebbac_usa_AnimateEndingCharacterSequence(u8 *s,
           s + 0x45E18,
           (s16)(*(int *)(s + 0x46034 + ((*(s32 *)(s + 0x4578C) - 1) * 4)) +
                 0xA));
-      temp_r3_2 = *(int *)(s + 0x46034 + ((*(s32 *)(s + 0x4578C) - 1) * 4)) * 4;
-      *(s16 *)(s + 0x45D64) = (s16) * (target_021ee148 + temp_r3_2);
-      *(s16 *)(s + 0x45D66) = (s16) * (target_021ee14a + temp_r3_2);
+      temp_r3_2 = *(int *)(s + 0x46034 + ((*(s32 *)(s + 0x4578C) - 1) * 4));
+      *(s16 *)(s + 0x45D64) = target_021ee148[temp_r3_2].x;
+      *(s16 *)(s + 0x45D66) = target_021ee148[temp_r3_2].y;
       target_0200ea20(s + 0x45D50, 1);
     } else {
       target_0200ea20(s + 0x45D50, 0);
@@ -198,8 +189,10 @@ extern "C" void ov023_021ebbac_usa_AnimateEndingCharacterSequence(u8 *s,
       target_0200ea20(s + 0x44E94, 0);
       target_0200aa2c(s + 0x45858, 0);
       target_0200ea20(s + 0x45790, 0);
-      *(s32 *)(display + 0x10) = (*(s32 *)(display + 0x10) | 6);
-      *(s32 *)(display + 0x138) = (*(s32 *)(display + 0x138) | 6);
+      {
+        target_020c94f4.main_ctrl |= 6;
+        target_020c94f4.sub_ctrl |= 6;
+      }
       target_02007b0c(((0xC * target_02007eb0(0x14)) + target_021a0a6c),
                       target_0223e3d0, 0);
       target_02007b0c(((0xC * target_02007eb0(0x24)) + target_021a0a6c),
@@ -227,9 +220,9 @@ extern "C" void ov023_021ebbac_usa_AnimateEndingCharacterSequence(u8 *s,
       *(s16 *)(s + 0x45A86) = 0x8D;
       target_0200ea20(s + 0x45A70, 0);
       target_0200aa2c(s + 0x45CA8, (s16)(*(s32 *)(s + 0x46034) + 0xA));
-      temp_r3_3 = *(s32 *)(s + 0x46034) * 4;
-      *(s16 *)(s + 0x45BF4) = (s16) * (short *)(target_021ee104 + temp_r3_3);
-      *(s16 *)(s + 0x45BF6) = (s16) * (short *)(target_021ee106 + temp_r3_3);
+      temp_r3_3 = *(s32 *)(s + 0x46034);
+      *(s16 *)(s + 0x45BF4) = target_021ee104[temp_r3_3].x;
+      *(s16 *)(s + 0x45BF6) = target_021ee104[temp_r3_3].y;
       *(s16 *)(s + 0x45BF4) = 0x87;
       *(s16 *)(s + 0x45BF6) = 0x60;
       target_0200ea20(s + 0x45BE0, 1);
@@ -253,21 +246,15 @@ extern "C" void ov023_021ebbac_usa_AnimateEndingCharacterSequence(u8 *s,
         target_0200ea20(((var_r8_3 * 0x170) + (s + 0x43344)), 1);
         var_r8_3 += 1;
       } while (var_r8_3 < 3);
-      var_r8_4 = 0;
-    loop_62:
-      if (var_r8_4 < target_021a2c44) {
+      for (var_r8_4 = 0; var_r8_4 < target_021a2c44; var_r8_4++) {
         temp_r9 = (var_r8_4 * 0x170) + (s + 0x43794);
         target_0200ea20(temp_r9, 1);
         if (var_r8_4 < *(s32 *)(s + 0x411F4)) {
           target_0200aa2c(temp_r9 + 0xC8, 0xB);
         }
-        temp_r1 = (target_021a2c44 - 1) * 0x30;
         target_021e920c(temp_r9,
-                        (s16)((var_r8_4 * 0x30) +
-                              (0x80 - ((temp_r1 + (temp_r1 >> 0x1F)) >> 1))),
+                        (s16)(var_r8_4 * 0x30 + (0x80 - (target_021a2c44 - 1) * 0x30 / 2)),
                         0x5E);
-        var_r8_4 += 1;
-        goto loop_62;
       }
       target_0200ea20(s + 0x44E94, 1);
       target_02007b0c(((0xC * target_02007eb0(0x18)) + target_021a0a6c),
@@ -277,6 +264,8 @@ extern "C" void ov023_021ebbac_usa_AnimateEndingCharacterSequence(u8 *s,
       *(s32 *)(s + 0x45784) = 2;
     }
     break;
+  case 2:
+    break;
   }
   if (brightness > 0) {
     brightness = 0;
@@ -284,10 +273,10 @@ extern "C" void ov023_021ebbac_usa_AnimateEndingCharacterSequence(u8 *s,
   if (brightness < -0x10) {
     brightness = -0x10;
   }
-  *(s32 *)(display + 0x118) = 2;
-  *(s32 *)(display + 0x11C) = 0x16;
-  *(s32 *)(display + 0x12C) = brightness;
-  *(s32 *)(display + 0x240) = 2;
-  *(s32 *)(display + 0x244) = 0x16;
-  *(s32 *)(display + 0x254) = brightness;
+  target_020c94f4.main_blend = 2;
+  target_020c94f4.main_targets = 0x16;
+  target_020c94f4.main_brightness = brightness;
+  target_020c94f4.sub_blend = 2;
+  target_020c94f4.sub_targets = 0x16;
+  target_020c94f4.sub_brightness = brightness;
 }

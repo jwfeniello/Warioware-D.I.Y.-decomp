@@ -5,8 +5,8 @@ extern int target_020c0b70;
 int target_02007eb0(int), target_020b3f68(int, int);
 void target_02007b0c(void *, void *, int), target_021ef5d0(void *),
     target_0200ea20(void *, int), target_0200aa6c(void *, int),
-    target_0200d814(void *),
-    target_0200d75c(void *, unsigned short, int, int, int, int);
+    target_0200d814(void *);
+int target_0200d75c(void *, unsigned short, int, int, int, int);
 }
 
 extern "C" void ov025_021ec908_usa_StartSceneSpriteTracks(u8 *scene) {

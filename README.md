@@ -83,4 +83,5 @@ Working tools:
 - `scripts/disasm_usa.py <module> <address>` prints retail disassembly.
 - `scripts/diff_exact.py <source>` shows instruction-level differences from retail when tuning a fuzzy source toward a byte match.
 - `scripts/promote_exact.py <source>` moves a source that now compiles to identical bytes into the byte-matched set; run `verify.py` and `index_matches.py` afterwards.
+- `scripts/build_fuzzy_rom.py` builds `build/matching/usa_fuzzy.nds`, a ROM that runs every fuzzy source that fits its retail slot (298 of 300; two small networking helpers still compile 8 bytes too large) and reports the rest. It boots and plays, but it is not part of the verified build.
 - `scripts/asm_transcribe.py` and `scripts/install_asm_matches.py` produce the assembly matches. They accept only routines with assembly-only instructions, the CodeWarrior runtime, or an explicit SDK allowlist.

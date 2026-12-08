@@ -4,74 +4,126 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 
-#define F8(b, o) (*(u8 *)((u8 *)(b) + (o)))
-#define F16(b, o) (*(u16 *)((u8 *)(b) + (o)))
-#define S16(b, o) (*(s16 *)((u8 *)(b) + (o)))
-#define S32(b, o) (*(s32 *)((u8 *)(b) + (o)))
+struct Obj {
+    u8 pad0[0x10];
+    s16 baseY;
+    u8 pad12[0x1e - 0x12];
+    u8 index;
+    u8 pad1f[2];
+    u8 bits0 : 6;
+    u8 visible : 1;
+    u8 bits7 : 1;
+    u8 pad22[0x54 - 0x22];
+    s16 offsetX;
+    s16 offsetY;
+};
+
+struct Rec {
+    u8 pad0[0x58];
+    s32 x;
+    s32 y;
+    u8 pad60[0x84 - 0x60];
+    s32 left;
+    s32 top;
+    s32 right;
+    s32 bottom;
+    u8 pad94[0x2a14 - 0x94];
+};
+
+struct Sub {
+    Rec recs[16];
+};
+
+struct Self {
+    u8 pad0[0x2b730];
+    s32 mode;
+    u8 pad2b734[0x2b768 - 0x2b734];
+    s32 current;
+    u8 pad2b76c[0x2b7f4 - 0x2b76c];
+    s32 value;
+    u8 pad2b7f8[0x2b82c - 0x2b7f8];
+    u8 enabled;
+    u8 pad2b82d;
+    s16 left;
+    s16 top;
+    s16 right;
+    s16 bottom;
+    s16 baseLeft;
+    s16 baseTop;
+    s16 baseRight;
+    s16 baseBottom;
+    u8 attached;
+    u8 pad2b83f[0x2b99c - 0x2b83f];
+    Sub sub;
+};
+
 #define G_FLAGS() (target_020c975c[0x78] ? *(u32 *)target_020c975c : 0u)
 
 extern "C" {
 extern u8 target_020c975c[];
 extern u8 target_020c97d8[];
-s32 target_0200e268(void *obj);
-s32 target_0200e290(void *obj);
+s32 target_0200e268(Obj *obj);
+s32 target_0200e290(Obj *obj);
 u16 *target_02005950(void *table, s32 index);
-s32 target_021f0b50(void *obj, s32 index);
-void target_021fd3ac(void *self);
-void target_01ffd8f4(void *p, s32 idx, s32 x, s32 y);
-void target_01ffdcbc(void *p, s32 idx, s32 v, s32 z);
-void target_02039d3c(void *self);
+s32 target_021f0b50(Obj *obj, s32 index);
+void target_021fd3ac(Self *self);
+void target_01ffd8f4(Sub *p, s32 idx, s32 x, s32 y);
+void target_01ffdcbc(Sub *p, s32 idx, s32 v, s32 z);
+void target_02039d3c(Self *self);
 
-void ov019_021f0858_usa_Function(u8 *self, u8 *obj)
+void ov019_021f0858_usa_Function(Self *self, Obj *obj)
 {
-    if (!(obj[0x21] & 0x40) || F8(self, 0x2b82c) == 0)
+    if (!obj->visible || self->enabled == 0)
         return;
-    if (F8(self, 0x2b83e) == 0) {
-        S16(self, 0x2b832) = target_0200e268(obj) + 0x60;
-        S16(self, 0x2b834) = target_0200e290(obj) + 0x40;
+    if (self->attached == 0) {
+        self->right = target_0200e268(obj) + 0x60;
+        self->bottom = target_0200e290(obj) + 0x40;
         if (G_FLAGS() & 0x300)
             target_021fd3ac(self);
     } else {
-        s32 idx = obj[0x1e];
         s32 a, b;
-        a = S16(obj, 0x54);
-        b = S16(obj, 0x10);
-        S16(self, 0x2b82e) = S16(self, 0x2b836) + (s16)(*target_02005950(target_020c97d8, idx) - b) - a;
-        a = S16(obj, 0x54);
-        b = S16(obj, 0x10);
-        S16(self, 0x2b832) = S16(self, 0x2b83a) + (s16)(*target_02005950(target_020c97d8, idx) - b) - a;
-        a = S16(obj, 0x56);
-        S16(self, 0x2b830) = S16(self, 0x2b838) + target_021f0b50(obj, idx) - a;
-        a = S16(obj, 0x56);
-        S16(self, 0x2b834) = S16(self, 0x2b83c) + target_021f0b50(obj, idx) - a;
+        s32 idx = obj->index;
+        a = obj->offsetX;
+        b = obj->baseY;
+        self->left = self->baseLeft + (s16)(*target_02005950(target_020c97d8, idx) - b) - a;
+        a = obj->offsetX;
+        b = obj->baseY;
+        self->right = self->baseRight + (s16)(*target_02005950(target_020c97d8, idx) - b) - a;
+        a = obj->offsetY;
+        self->top = self->baseTop + target_021f0b50(obj, idx) - a;
+        a = obj->offsetY;
+        self->bottom = self->baseBottom + target_021f0b50(obj, idx) - a;
         if (G_FLAGS() & 0x300) {
-            s32 x = S16(self, 0x2b82e);
-            s32 y = S16(self, 0x2b830);
+            s32 x = self->left;
+            s32 y = self->top;
             s32 d = (s16)((x + 4) & ~7) - x;
-            S16(self, 0x2b82e) = x + d;
-            S16(self, 0x2b832) = S16(self, 0x2b832) + d;
+            self->left = x + d;
+            self->right = self->right + d;
             s32 e = (s16)((y + 4) & ~7) - y;
-            S16(self, 0x2b830) = S16(self, 0x2b830) + e;
-            S16(self, 0x2b834) = S16(self, 0x2b834) + e;
+            self->top = self->top + e;
+            self->bottom = self->bottom + e;
         }
-        s32 m = S32(self, 0x2b730);
-        if (m == 9 || m == 0x2d) {
+        switch (self->mode) {
+        case 9:
+        case 0x2d: {
             u16 *p = target_02005950(target_020c97d8, idx);
             u16 *q = target_02005950(target_020c97d8, idx + 1);
             s32 dy = (s32)((u32)(p[1] - q[1]) << 16);
-            s32 y = S32(self, S32(self, 0x2b768) * 0x2a14 + 0x2b9f8);
+            s32 y = self->sub.recs[self->current].y;
             p = target_02005950(target_020c97d8, idx);
             q = target_02005950(target_020c97d8, idx + 1);
             s32 dx = (s32)((u32)(p[0] - q[0]) << 16);
-            s32 n = S32(self, 0x2b768);
-            target_01ffd8f4(self + 0x2b99c, n,
-                S32(self, n * 0x2a14 + 0x2b9f4) + (dx >> 4), y + (dy >> 4));
-            target_01ffdcbc(self + 0x2b99c, S32(self, 0x2b768), S32(self, 0x2b7f4), 0);
-        } else if (m == 0x33) {
-            S32(self, S32(self, 0x2b768) * 0x2a14 + 0x2ba20) = S16(self, 0x2b82e);
-            S32(self, S32(self, 0x2b768) * 0x2a14 + 0x2ba24) = S16(self, 0x2b830);
-            S32(self, S32(self, 0x2b768) * 0x2a14 + 0x2ba28) = S16(self, 0x2b832);
-            S32(self, S32(self, 0x2b768) * 0x2a14 + 0x2ba2c) = S16(self, 0x2b834);
+            target_01ffd8f4(&self->sub, self->current,
+                self->sub.recs[self->current].x + (dx >> 4), y + (dy >> 4));
+            target_01ffdcbc(&self->sub, self->current, self->value, 0);
+            break;
+        }
+        case 0x33:
+            self->sub.recs[self->current].left = self->left;
+            self->sub.recs[self->current].top = self->top;
+            self->sub.recs[self->current].right = self->right;
+            self->sub.recs[self->current].bottom = self->bottom;
+            break;
         }
     }
     target_02039d3c(self);

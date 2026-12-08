@@ -42,7 +42,7 @@ typedef void (*VFunc)(void *, int);
 #define SLOT(n, j, k) (*(s32 *)(DATA + (n) * 0xa8 + (j) * 0x38 + (k) * 0x1c + 0x1100))
 
 extern "C" void ov005_021fee74_usa_Function(u8 *self, int b) {
-  int none, i, j, k, n, anim, show, active, label, xoff, mode, vis, r;
+  int i, j, k, n, anim, active, none, show, label, xoff, mode, vis, r;
   u8 *spr, *icon, *s;
   char buf[0x13];
   ((VFunc *)*(u8 **)(self + 0x28c14))[1](self + 0x28c00, 0);
@@ -103,9 +103,8 @@ extern "C" void ov005_021fee74_usa_Function(u8 *self, int b) {
     {
       int y = H(spr, 0x16) - 5;
       int x = H(spr, 0x14);
-      Color c = target_02037360(W(0x28c1c));
       target_0208b9cc(self + 0x28c18, x + xoff, y, mode, buf,
-                      target_0200b8a0, 0, c);
+                      target_0200b8a0, 0, target_02037360(W(0x28c1c)));
     }
     icon = self + 0xa274 + i * 0x170;
     if (anim >= 0)
@@ -115,12 +114,10 @@ extern "C" void ov005_021fee74_usa_Function(u8 *self, int b) {
     for (j = 0; j < 3; j++) {
       for (k = 0; k < 2; k++) {
         u8 *o = self + 0xb804 + i * 0x8a0 + j * 0x2e0 + k * 0x170;
-        vis = (none && active && SLOT(n, j, k) != 0) ? 1 : 0;
+        vis = 0; if (none && active && SLOT(n, j, k) != 0) vis = 1;
         target_0200ea20(o, vis);
-        if (none)
-          r = SLOT(n, j, k) != 0;
-        else
-          r = 0;
+        r = 0;
+        if (none) r = SLOT(n, j, k) != 0;
         if (r != 0)
           r = target_02202ae0(self, j,
                               DATA + 0x31c8 + n * 0x600 + j * 0x200 + k * 0x100,

@@ -11,7 +11,7 @@ struct Cue {
 extern "C" {
 extern Cue target_021eff84[];
 extern Cue target_021f00c4[];
-extern u8 target_020c94f4[];
+
 extern u8 target_020c97d8[];
 extern u8 target_021a0a6c[];
 extern u8 target_021a0b70[];
@@ -45,6 +45,27 @@ void target_0200d814(u8 *p);
 void target_0200d75c(u8 *p, int a, int b, int c, int d, int e);
 }
 
+struct Disp {
+    u8 pad10[0x10];
+    int f10;
+    u8 padc8[0xb4];
+    int fc8;
+    u8 pad118[0x4c];
+    int f118;
+    int f11c;
+    u8 pad12c[0xc];
+    int f12c;
+    u8 pad138[0x8];
+    int f138;
+    u8 pad1f0[0xb4];
+    int f1f0;
+    u8 pad240[0x4c];
+    int f240;
+    int f244;
+    u8 pad254[0xc];
+    int f254;
+};
+extern "C" Disp target_020c94f4;
 #define I32(p, off) (*(int *)((p) + (off)))
 #define S16(p, off) (*(short *)((p) + (off)))
 #define SLOT(id) (target_021a0a6c + target_02007eb0(id) * 12)
@@ -67,6 +88,7 @@ void target_0200d75c(u8 *p, int a, int b, int c, int d, int e);
 extern "C" void ov024_021edbbc_usa_UpdateResultsSequence(u8 *self, int time)
 {
     int frame = time >> 12;
+    int t;
     int fade = 0;
     int i;
 
@@ -77,7 +99,7 @@ extern "C" void ov024_021edbbc_usa_UpdateResultsSequence(u8 *self, int time)
             fade = -((frame - 0x6e) << 3);
         break;
     case 1: {
-        int t = frame - 0x76;
+        t = frame - 0x76;
         if (self[0x45bc8] == 0 && target_020059d8(target_020c97d8) != 0) {
             self[0x45bc8] = 1;
             target_02005ba4(self + 0x462fc, 0x12f);
@@ -103,7 +125,7 @@ extern "C" void ov024_021edbbc_usa_UpdateResultsSequence(u8 *self, int time)
         break;
     }
     case 2: {
-        int t = frame - 0x166;
+        t = frame - 0x166;
         APPLY_CUES(self, target_021f00c4, t);
         break;
     }
@@ -112,10 +134,10 @@ extern "C" void ov024_021edbbc_usa_UpdateResultsSequence(u8 *self, int time)
     switch (I32(self, 0x45bc4)) {
     case 0:
         if (frame >= 0x76) {
-            I32(target_020c94f4, 0x10) &= ~2;
-            I32(target_020c94f4, 0x138) &= ~2;
-            I32(target_020c94f4, 0xc8) = 0;
-            I32(target_020c94f4, 0x1f0) = 0;
+            target_020c94f4.f10 &= ~2;
+            target_020c94f4.f138 &= ~2;
+            target_020c94f4.fc8 = 0;
+            target_020c94f4.f1f0 = 0;
             target_02007b0c(SLOT(0x18), target_0221c9f0, 0);
             target_0200b1c0(target_021a0b70, 0x10, target_0221d488, 0, 1);
             target_02007b0c(SLOT(0x14), target_0221c9f0, 0);
@@ -177,16 +199,18 @@ extern "C" void ov024_021edbbc_usa_UpdateResultsSequence(u8 *self, int time)
             target_02005b84(self + 0x411c8, 0x204);
         }
         break;
+    case 2:
+        break;
     }
 
     if (fade > 0)
         fade = 0;
     if (fade < -16)
         fade = -16;
-    I32(target_020c94f4, 0x118) = 2;
-    I32(target_020c94f4, 0x11c) = 0x16;
-    I32(target_020c94f4, 0x12c) = fade;
-    I32(target_020c94f4, 0x240) = 2;
-    I32(target_020c94f4, 0x244) = 0x16;
-    I32(target_020c94f4, 0x254) = fade;
+    target_020c94f4.f118 = 2;
+    target_020c94f4.f11c = 0x16;
+    target_020c94f4.f12c = fade;
+    target_020c94f4.f240 = 2;
+    target_020c94f4.f244 = 0x16;
+    target_020c94f4.f254 = fade;
 }

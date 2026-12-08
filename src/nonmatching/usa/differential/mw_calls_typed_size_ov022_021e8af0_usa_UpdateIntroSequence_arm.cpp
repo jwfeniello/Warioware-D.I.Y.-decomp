@@ -7,7 +7,7 @@ typedef unsigned int u32;
 struct StepEntry { s32 limit; s32 a; s32 b; };
 
 extern "C" {
-extern u8 target_020c94f4[];
+extern s32 target_020c94f4[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0ae4[];
 extern u8 target_021a0b48[];
@@ -31,17 +31,25 @@ void target_02007b0c(void *, void *, s32);
 void target_02005b84(void *, s32);
 }
 
-#define G(o) (*(s32 *)(target_020c94f4 + (o)))
+#define G(o) (target_020c94f4[(o) / 4])
 #define W(o) (*(s32 *)(base + (o)))
 #define H(o) (*(s16 *)(base + (o)))
 #define P(o) ((void *)(base + (o)))
 
 extern "C" s32 ov022_021e8af0_usa_UpdateIntroSequence(u8 *base, s32 time)
 {
-    s32 t = time >> 12;
-    s32 off = 0;
-    s32 mode = 0x16;
+    s32 t;
+    s32 sel;
+    s32 mode;
+    s32 i;
     s32 d;
+    s32 arg;
+    s32 q;
+    s32 v;
+    s32 off;
+    t = time >> 12;
+    off = 0;
+    mode = 0x16;
 
     switch (W(0x442d0)) {
     case 0:
@@ -104,7 +112,6 @@ extern "C" s32 ov022_021e8af0_usa_UpdateIntroSequence(u8 *base, s32 time)
             target_02008fac(target_021a0af8, 0, P(0x42514));
         }
         if (t >= 0x1eb && t <= 0x21c) {
-            s32 v, q;
             W(0x442d4) = target_0200c4b8(t, 0x1eb, 0x21c, 0xc0000, 0);
             G(0x10) |= 2;
             v = W(0x442d4) >> 12;
@@ -114,9 +121,8 @@ extern "C" s32 ov022_021e8af0_usa_UpdateIntroSequence(u8 *base, s32 time)
         }
         break;
     case 5: {
-        s32 i;
-        s32 sel = 0;
-        s32 arg = 0;
+        arg = 0;
+        sel = 0;
         for (i = 0; i < 9; i++) {
             if (t - 0x294 <= target_021eb6b8[i].limit) {
                 arg = target_021eb6b8[i].a;
@@ -228,6 +234,8 @@ extern "C" s32 ov022_021e8af0_usa_UpdateIntroSequence(u8 *base, s32 time)
             G(0x138) &= ~2;
             target_02005b84(P(0x411c8), 0x180);
         }
+        break;
+    case 5:
         break;
     }
 

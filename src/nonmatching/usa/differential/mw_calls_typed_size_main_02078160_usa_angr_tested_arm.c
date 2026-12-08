@@ -39,48 +39,27 @@ typedef _Bool bool;
 
 
 
-char * main_02078160_usa_angr(char *a0, char *iter, int a2, char *a3)
+unsigned char *main_02078160_usa_angr(unsigned char *a0, const unsigned char *iter, int n, unsigned char *out)
 {
-    char *v0;  
-    unsigned int v1;  
-    char *v10;  
-    unsigned int v2;  
-    unsigned int v3;  
-    int v4;  
-    int i;  
-    int v6;  
-    char v7;  
-    char v8;  
-    unsigned int v9;  
-
-    v0 = a0 + 4;
-    v1 = 0x1000000 + *a0 * 0x1000000;
-    v2 = a0[1] * 0x1000000;
-    v3 = v0[v1 >> 24];
-    v4 = a2 - 1;
-    if (a2 - 1 >= 0)
-    {
-        do
-        {
-            i = v4;
-            v2 += v3 * 0x1000000;
-            v6 = i - 1;
-            v7 = v0[v2 >> 24];
-            v8 = *iter;
-            iter += 1;
-            v0[v1 >> 24] = v7;
-            v0[v2 >> 24] = v3;
-            v1 += 0x1000000;
-            v9 = v0[v1 >> 24];
-            v10 = a3 + 1;
-            *a3 = v8 ^ v0[v3 + v7 & 0xff];
-            v3 = v9;
-            v4 = v6;
-            a3 = v10;
-        } while (1 <= i);
+    unsigned char *S = a0 + 4;
+    unsigned char x = a0[0] + 1;
+    unsigned char y = a0[1];
+    unsigned char sx = S[x];
+    while (--n >= 0) {
+        unsigned char sy;
+        unsigned char k;
+        unsigned char t;
+        y += sx;
+        sy = S[y];
+        k = *iter++;
+        S[x] = sy;
+        S[y] = sx;
+        t = S[(unsigned char)(sx + sy)];
+        x++;
+        sx = S[x];
+        *out++ = k ^ t;
     }
-    *(v0 - 4) = v1 - 0x1000000 >> 24;
-    *(v0 - 3) = v2 >> 24;
-    return v0;
+    S[-4] = x - 1;
+    S[-3] = y;
+    return S;
 }
-

@@ -5,7 +5,7 @@ extern "C"{int target_02031458(u8*,int,int),target_0202ed94(u8*,int,int),target_
 extern "C" int main_0202faa0_usa_CopyMicrogameObjectAnimation(u8*dest,u8*source,int from,int to,int fromAnim,int toAnim){
 if(!source)return 0;if(from<0||from>=15)return 0;if(to<0||to>=15)return 0;if(fromAnim<0||fromAnim>=4)return 0;if(toAnim<0||toAnim>=4)return 0;
 if(!target_02031458(source,from,fromAnim))return 0;if(!target_0202ed94(dest,to,toAnim))return 0;
-int so=from*0x88,d=to*0x88,sa=fromAnim*0x1c,da=toAnim*0x1c;
+int so=from*0x88,d=to*0x88,da=toAnim*0x1c,sa=fromAnim*0x1c;
 target_02031a70(dest,source+0xb11f+so+sa,dest+0xb11f+d+da,0);
 {int pass=0;if(pass<4){do{if(target_020318e8(dest,source+0xb11f+d+da,to,toAnim))target_02031a70(dest,source+0xb11f+d+da,dest+0xb11f+d+da,1);++pass;}while(pass<4);}}
 int sourceSize=target_02030fec(source,from),destSize=target_02030fec(dest,to);

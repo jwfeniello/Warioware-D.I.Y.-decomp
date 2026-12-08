@@ -40,9 +40,9 @@ extern const u16 target_020bf8e8[];
 
 // x / 100 by the reciprocal multiply; `low` receives the product's low word,
 // which is what is left in r2 afterwards.
-#define DIV100(x, low)                                                           (low = (int)(0x51eb851fLL * (x)),                                               ((int)((0x51eb851fLL * (x)) >> 32) >> 5) + ((unsigned)(x) >> 31))
+#define DIV100(x, low) (low = (int)((long long)(x) * (long long)0x51eb851f), ((int)(((long long)(x) * (long long)0x51eb851f) >> 32) >> 5) + ((unsigned)(x) >> 31))
 
-#define IS_SPACE(c) (((c) < 0 || (c) >= 0x80) ? 0 : (target_020bf8e8[c] & 0x100))
+#define IS_SPACE(c) ((unsigned)(c) < 0x80 ? (target_020bf8e8[c] & 0x100) : 0)
 
 extern "C" void main_0205ce00_usa_ReceiveHeaders(u8 *s) {
   int crlf = 1;

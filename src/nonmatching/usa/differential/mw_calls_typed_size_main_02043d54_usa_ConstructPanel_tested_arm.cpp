@@ -26,12 +26,7 @@ target_0200c034(editor+0x1390);
 *(u8*)(editor+0x13f1)=0;
 *(u8*)(editor+0x13f2)=24;
 *(u8*)(editor+0x13f3)=0;
-editor[0x1400]&=~1;
-editor[0x1400]&=~2;
-editor[0x1400]&=~4;
-editor[0x1400]&=~8;
-editor[0x1400]&=~16;
-editor[0x1400]&=~32;
+{u8 v=editor[0x1400];v&=~1;v&=~2;editor[0x1400]=v;v&=~4;v&=~8;editor[0x1400]=v;v&=~16;v&=~32;editor[0x1400]=v;}
 *(int*)(editor+0x13dc)=-1;
 *(int*)(editor+0x13e0)=-1;
 *(int*)(editor+0x13e4)=0;

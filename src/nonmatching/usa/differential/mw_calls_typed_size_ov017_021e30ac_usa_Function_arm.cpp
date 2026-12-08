@@ -52,18 +52,93 @@ extern "C" s32 target_021a2c88;
 extern "C" s32 target_021a2c8c;
 extern "C" s32 target_021cb850;
 
+struct Self {
+    u8 pad_0[0x44];
+    u32 f_44;
+    u8 pad_48[0x10];
+    u8 lo_58 : 7; u8 bit7_58 : 1;
+    u8 pad_59[0x8e17];
+    u8 lo_8e70 : 7; u8 bit7_8e70 : 1;
+    u8 pad_8e71[0x2917];
+    u8 lo_b788 : 3; u8 bit3_b788 : 1; u8 hi_b788 : 4;
+    u8 pad_b789[0x16f];
+    u8 lo_b8f8 : 3; u8 bit3_b8f8 : 1; u8 hi_b8f8 : 4;
+    u8 pad_b8f9[0x16f];
+    u8 lo_ba68 : 3; u8 bit3_ba68 : 1; u8 hi_ba68 : 4;
+    u8 pad_ba69[0x16f];
+    u8 lo_bbd8 : 3; u8 bit3_bbd8 : 1; u8 hi_bbd8 : 4;
+    u8 pad_bbd9[0x8e5f];
+    u8 lo_14a38 : 3; u8 bit3_14a38 : 1; u8 hi_14a38 : 4;
+    u8 pad_14a39[0x74bb];
+    s32 f_1bef4;
+    u8 pad_1bef8[0xe9c];
+    s32 f_1cd94;
+    u8 pad_1cd98[0x4];
+    u8 f_1cd9c;
+    u8 f_1cd9d;
+    u8 f_1cd9e;
+    u8 pad_1cd9f[0x6];
+    u8 f_1cda5;
+    u8 pad_1cda6[0x1];
+    u8 f_1cda7;
+    u8 pad_1cda8[0x1];
+    u8 f_1cda9;
+    u8 f_1cdaa;
+    u8 pad_1cdab[0x1d];
+    s32 f_1cdc8;
+    u8 pad_1cdcc[0x4];
+    s32 f_1cdd0;
+    u8 pad_1cdd4[0xf6c];
+    s32 f_1dd40;
+    s32 f_1dd44;
+    s32 f_1dd48;
+    s32 f_1dd4c;
+    s32 f_1dd50;
+    u8 pad_1dd54[0x8];
+    s32 f_1dd5c;
+    s32 f_1dd60;
+    s32 f_1dd64;
+    s32 f_1dd68;
+    u8 pad_1dd6c[0x8];
+    s32 f_1dd74;
+    s32 f_1dd78;
+    s32 f_1dd7c;
+    s32 f_1dd80;
+    s32 f_1dd84;
+    u8 pad_1dd88[0x10];
+    s32 f_1dd98;
+    u8 pad_1dd9c[0x4];
+    s32 f_1dda0;
+    s32 f_1dda4;
+    s32 f_1dda8;
+    s32 f_1ddac;
+    u8 pad_1ddb0[0x1c];
+    s32 f_1ddcc;
+    s32 f_1ddd0;
+    u8 pad_1ddd4[0x8];
+    s32 f_1dddc;
+    s32 f_1dde0;
+    s32 f_1dde4;
+    s32 f_1dde8;
+    u8 f_1ddec;
+    u8 pad_1dded[0x3];
+    s32 f_1ddf0;
+    u8 pad_1ddf4[0x44];
+    s32 f_1de38;
+    u8 pad_1de3c[0x14];
+    u16 f_1de50;
+    u16 f_1de52;
+    u8 pad_1de54[0x6000];
+    u8 f_23e54;
+    u8 f_23e55;
+    u8 f_23e56;
+};
 #define P ((u8 *)self)
-#define W(o) (*(s32 *)(P + (o)))
-#define UW(o) (*(u32 *)(P + (o)))
-#define B(o) (*(u8 *)(P + (o)))
-#define H(o) (*(u16 *)(P + (o)))
-#define BIT3(o) ((B(o) >> 3) & 1)
-#define BIT7(o) ((B(o) >> 7) & 1)
 #define VFN(obj, off) (*(s32 (**)(void *))(*(u8 **)(obj) + (off)))
 #define VBASE_1C() (*(s32 *)(P + *(s32 *)(*(u8 **)P - 0xc) + 0x1c))
 #define GIDX target_021a2c88
 #define LAYER(g) (P + 0x1d240 + ((g) << 7))
-#define SRC_LAYER(g) (P + 0x1ce40 + ((g) << 8) + (W(0x1dd40) << 7))
+#define SRC_LAYER(g) (P + 0x1ce40 + ((g) << 8) + ((S->f_1dd40) << 7))
 #define DST_BUF() (*(u8 **)(P + (GIDX << 7) + 0x1d244))
 #define DST_LEN() (*(u32 *)(P + (GIDX << 7) + 0x1d248))
 
@@ -97,7 +172,7 @@ extern "C" s32 target_021cb850;
     do {                                                                    \
         u8 *_r = *(u8 **)(target_021cad24 + 0xb2c) + 0xb104 + target_021a2bcc * 0x88; \
         r3v = (u32)(s32)*(s8 *)(_r + (slot));                               \
-        L.v = (s8)(W(field) + *(s8 *)(_r + (slot)));                          \
+        L.v = (s8)((field) + *(s8 *)(_r + (slot)));                          \
         target_021e4680(&L.v, (lo), (hi));                                    \
         *(s8 *)(_r + (slot)) = L.v;                                           \
         target_021f3ae8(self, 0);                                           \
@@ -111,28 +186,29 @@ extern "C" s32 target_021cb850;
 
 extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
 {
-    /* r3v mirrors the retail r3 leftover: 02039d4c reads r3 on one path. */
+    Self *S = (Self *)self;
+    /* r3v is a dead leftover (02039d4c reads only r1); kept to limit edits. */
     u32 r3v = a3;
     s32 dx, dy;
     s32 up, down, right, left;
     s32 state;
     struct { s32 pad0; s8 v2; s8 v; s16 pad; s32 frame; } L;
 
-    if (B(0x1ddec) != 0) {
-        B(0x1ddec) = 0;
-        target_021f1524(self, W(0x1ddf0));
+    if ((S->f_1ddec) != 0) {
+        (S->f_1ddec) = 0;
+        target_021f1524(self, (S->f_1ddf0));
     }
     {
         u8 *obj = P + 0x38;
         (*(void (**)(void *, s32))(*(u8 **)obj + 0xc))(obj, VBASE_1C());
     }
-    W(0x1cdc8)++;
+    (S->f_1cdc8)++;
 
-    if (BIT3(0x14a38)) {
+    if ((S->bit3_14a38)) {
         s32 bank = target_0200aa84(P + 0xf420);
-        s32 page = (UW(0x44) >> 14) & 0xf;
-        if (page != W(0x1cdd0)) {
-            W(0x1cdd0) = page;
+        s32 page = ((S->f_44) >> 14) & 0xf;
+        if (page != (S->f_1cdd0)) {
+            (S->f_1cdd0) = page;
             LOAD_TILES(page, bank);
         }
         return;
@@ -140,13 +216,13 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
 
     dx = 0;
     dy = 0;
-    if (W(0x1bef4) == 0) {
+    if ((S->f_1bef4) == 0) {
         u32 keys = target_020c975c[0x78] != 0 ? *(u32 *)target_020c975c : 0;
         s32 ystill, xstill;
         s32 a, b, c, d;
         s32 oldx, oldy;
 
-        if (!BIT7(0x58) && !BIT7(0x8e70)) {
+        if (!(S->bit7_58) && !(S->bit7_8e70)) {
             if ((keys & 0x40) || (keys & 0x400))
                 dy--;
             if ((keys & 0x80) || (keys & 2))
@@ -157,43 +233,43 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
                 dx--;
         }
         ystill = dy == 0;
-        up = ystill && W(0x1dd80) == -1;
-        down = ystill && W(0x1dd80) == 1;
+        up = ystill && (S->f_1dd80) == -1;
+        down = ystill && (S->f_1dd80) == 1;
         xstill = dx == 0;
-        right = xstill && W(0x1dd7c) == 1;
-        left = xstill && W(0x1dd7c) == -1;
+        right = xstill && (S->f_1dd7c) == 1;
+        left = xstill && (S->f_1dd7c) == -1;
 
-        state = W(0x1cd94);
+        state = (S->f_1cd94);
         if (IS_SCROLL_STATE(state)) {
-            if (W(0x1dd7c) != 0 || W(0x1dd80) != 0) {
-                if ((s32)(target_020b4174(W(0x1cdc8), W(0x1dd84) / 2) >> 32) == 0) {
-                    if (W(0x1dd64) != W(0x1dd4c)) {
-                        W(0x1dd7c) = 0;
-                        W(0x1dd4c) = W(0x1dd64);
+            if ((S->f_1dd7c) != 0 || (S->f_1dd80) != 0) {
+                if ((s32)(target_020b4174((S->f_1cdc8), (S->f_1dd84) / 2) >> 32) == 0) {
+                    if ((S->f_1dd64) != (S->f_1dd4c)) {
+                        (S->f_1dd7c) = 0;
+                        (S->f_1dd4c) = (S->f_1dd64);
                     }
-                    if (W(0x1dd68) != W(0x1dd50)) {
-                        W(0x1dd80) = 0;
-                        W(0x1dd50) = W(0x1dd68);
+                    if ((S->f_1dd68) != (S->f_1dd50)) {
+                        (S->f_1dd80) = 0;
+                        (S->f_1dd50) = (S->f_1dd68);
                     }
                     if (dx == 0)
-                        dx += W(0x1dd7c);
+                        dx += (S->f_1dd7c);
                     if (dy == 0)
-                        dy += W(0x1dd80);
+                        dy += (S->f_1dd80);
                 }
             }
         } else {
-            W(0x1dd7c) = 0;
-            W(0x1dd80) = 0;
+            (S->f_1dd7c) = 0;
+            (S->f_1dd80) = 0;
         }
 
-        if (!BIT7(0x58) && !BIT7(0x8e70)) {
-            if (!BIT3(0xb788) && dy < 0)
+        if (!(S->bit7_58) && !(S->bit7_8e70)) {
+            if (!(S->bit3_b788) && dy < 0)
                 dy = 0;
-            if (!BIT3(0xb8f8) && dy > 0)
+            if (!(S->bit3_b8f8) && dy > 0)
                 dy = 0;
-            if (!BIT3(0xbbd8) && dx > 0)
+            if (!(S->bit3_bbd8) && dx > 0)
                 dx = 0;
-            if (!BIT3(0xba68) && dx < 0)
+            if (!(S->bit3_ba68) && dx < 0)
                 dx = 0;
         }
         if (dx != 0 || dy != 0) {
@@ -206,8 +282,8 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         target_02011960(P + 0xb8d8, 0, 0);
         target_02011960(P + 0xbbb8, 0, 0);
         target_02011960(P + 0xba48, 0, 0);
-        dx += W(0x1dd74);
-        dy += W(0x1dd78);
+        dx += (S->f_1dd74);
+        dy += (S->f_1dd78);
         if (dy < 0 || up)
             target_02011960(P + 0xb768, 0, 1);
         if (dy > 0 || down)
@@ -216,33 +292,33 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
             target_02011960(P + 0xbbb8, 0, 1);
         if (dx < 0 || left)
             target_02011960(P + 0xba48, 0, 1);
-        if (W(0x1dd7c) != 0 || W(0x1dd80) != 0 || dx != 0 || dy != 0)
+        if ((S->f_1dd7c) != 0 || (S->f_1dd80) != 0 || dx != 0 || dy != 0)
             target_02005bbc(P + 0x2b7c, 0xa7);
 
-        oldx = W(0x1dd64);
-        oldy = W(0x1dd68);
-        W(0x1dd4c) += dx;
-        W(0x1dd50) += dy;
-        a = BIT3(0xb788) ? 1 : 0;
-        b = BIT3(0xb8f8) ? 1 : 0;
-        c = BIT3(0xbbd8) ? 1 : 0;
-        d = BIT3(0xba68) ? 1 : 0;
+        oldx = (S->f_1dd64);
+        oldy = (S->f_1dd68);
+        (S->f_1dd4c) += dx;
+        (S->f_1dd50) += dy;
+        a = (S->bit3_b788) ? 1 : 0;
+        b = (S->bit3_b8f8) ? 1 : 0;
+        c = (S->bit3_bbd8) ? 1 : 0;
+        d = (S->bit3_ba68) ? 1 : 0;
         target_021f180c(self);
-        if (a != (BIT3(0xb788) ? 1 : 0) || b != (BIT3(0xb8f8) ? 1 : 0) ||
-            c != (BIT3(0xbbd8) ? 1 : 0) || d != (BIT3(0xba68) ? 1 : 0))
+        if (a != ((S->bit3_b788) ? 1 : 0) || b != ((S->bit3_b8f8) ? 1 : 0) ||
+            c != ((S->bit3_bbd8) ? 1 : 0) || d != ((S->bit3_ba68) ? 1 : 0))
             target_021f2d0c(self);
-        if (oldx == W(0x1dd64) && oldy == W(0x1dd68))
+        if (oldx == (S->f_1dd64) && oldy == (S->f_1dd68))
             target_02005be0(P + 0x2b7c, 0);
 
         if (target_021a2c94 == 1) {
-            if (W(0x1dde4) != 0) {
-                SLIDER(0x1dde4, 0x85, -0x60, 0x60, 0xd500, 0xd670);
+            if ((S->f_1dde4) != 0) {
+                SLIDER(S->f_1dde4, 0x85, -0x60, 0x60, 0xd500, 0xd670);
             }
             r3v = (u32)(P + 0x1d000);
-            if (W(0x1dde8) != 0) {
+            if ((S->f_1dde8) != 0) {
                 u8 *_r = *(u8 **)(target_021cad24 + 0xb2c) + 0xb104 + target_021a2bcc * 0x88;
-                L.v2 = (s8)(W(0x1dde8) + *(s8 *)(_r + 0x86));
-                r3v = W(0x1dde8) + *(s8 *)(_r + 0x86);
+                L.v2 = (s8)((S->f_1dde8) + *(s8 *)(_r + 0x86));
+                r3v = (S->f_1dde8) + *(s8 *)(_r + 0x86);
                 *(s8 *)(_r + 0x86) = (s8)r3v;
                 target_021e4680(&L.v2, -0x40, 0x40);
                 *(s8 *)(_r + 0x86) = L.v2;
@@ -254,17 +330,17 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
                 if (L.v2 == -0x40 || L.v2 == 0x40)
                     target_02005be0(P + 0x2b84, 0);
             }
-            if (W(0x1dde4) != 0 || W(0x1dde8) != 0)
+            if ((S->f_1dde4) != 0 || (S->f_1dde8) != 0)
                 target_021f2b74(self);
             target_021f3a64(self);
         }
 
-        state = W(0x1cd94);
+        state = (S->f_1cd94);
         if (state == 3) {
             u8 *obj = P + 0x1b970;
             if (VFN(obj, 0x2c)(obj) != 0) {
                 target_02005bbc(P + 0x2b6c, 0xb6);
-                target_02012f54(SRC_LAYER(GIDX), W(0x1dda8), W(0x1ddac), 0);
+                target_02012f54(SRC_LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), 0);
                 r3v = 0;
             } else {
                 target_02005be0(P + 0x2b6c, 0);
@@ -275,7 +351,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
                 s32 t;
                 target_02005bbc(P + 0x2b6c, 0xb6);
                 t = target_021f5de8(self);
-                target_02012f54(SRC_LAYER(GIDX), W(0x1dda8), W(0x1ddac), t);
+                target_02012f54(SRC_LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), t);
                 r3v = t;
             } else {
                 target_02005be0(P + 0x2b6c, 0);
@@ -283,78 +359,78 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         }
     }
 
-    state = W(0x1cd94);
+    state = (S->f_1cd94);
     if (state == 5 || state == 6) {
-        if (B(0x1cd9e) != 0 || target_021a2c94 == 1 || B(0x23e55) != 0) {
+        if ((S->f_1cd9e) != 0 || target_021a2c94 == 1 || (S->f_23e55) != 0) {
             s32 my, mx;
-            B(0x1cd9e) = 0;
+            (S->f_1cd9e) = 0;
             target_02012c1c(LAYER(GIDX), SRC_LAYER(GIDX));
-            my = W(0x1dda4);
-            if (my > W(0x1ddac))
-                my = W(0x1ddac);
-            mx = W(0x1dda0);
-            if (mx > W(0x1dda8))
-                mx = W(0x1dda8);
-            target_0201308c(LAYER(GIDX), W(0x1ddcc) + mx + (H(0x1de50) >> 1),
-                            W(0x1ddd0) + my + (H(0x1de52) >> 1), W(0x1ddd0) + my);
-            r3v = W(0x1ddd0) + my;
+            my = (S->f_1dda4);
+            if (my > (S->f_1ddac))
+                my = (S->f_1ddac);
+            mx = (S->f_1dda0);
+            if (mx > (S->f_1dda8))
+                mx = (S->f_1dda8);
+            target_0201308c(LAYER(GIDX), (S->f_1ddcc) + mx + ((S->f_1de50) >> 1),
+                            (S->f_1ddd0) + my + ((S->f_1de52) >> 1), (S->f_1ddd0) + my);
+            r3v = (S->f_1ddd0) + my;
         }
     } else {
         target_02012c1c(LAYER(GIDX), SRC_LAYER(GIDX));
         r3v = (u32)(P + 0x1ce40);
     }
 
-    state = W(0x1cd94);
+    state = (S->f_1cd94);
     if (IS_SCROLL_STATE(state)) {
-        s32 zoom = W(0x1dd84);
-        s32 w = zoom * W(0x1dd5c);
-        s32 h = zoom * W(0x1dd60);
+        s32 zoom = (S->f_1dd84);
+        s32 w = zoom * (S->f_1dd5c);
+        s32 h = zoom * (S->f_1dd60);
         s32 vw, vh;
-        if (w > W(0x1dddc))
-            w = W(0x1dddc);
-        if (h > W(0x1dde0))
-            h = W(0x1dde0);
+        if (w > (S->f_1dddc))
+            w = (S->f_1dddc);
+        if (h > (S->f_1dde0))
+            h = (S->f_1dde0);
         vw = target_020b3f68(w, zoom);
         vh = target_020b3f68(h, zoom);
         if (state == 6) {
-            W(0x1ddcc) += dx;
-            W(0x1ddd0) += dy;
+            (S->f_1ddcc) += dx;
+            (S->f_1ddd0) += dy;
             if (dx != 0 || dy != 0) {
                 s32 my, mx;
                 target_02012c1c(LAYER(GIDX), SRC_LAYER(GIDX));
-                my = W(0x1dda4);
-                if (my > W(0x1ddac))
-                    my = W(0x1ddac);
-                mx = W(0x1dda0);
-                if (mx > W(0x1dda8))
-                    mx = W(0x1dda8);
-                target_0201308c(LAYER(GIDX), W(0x1ddcc) + mx + (H(0x1de50) >> 1),
-                                W(0x1ddd0) + my + (H(0x1de52) >> 1), H(0x1de52));
-                r3v = H(0x1de52);
+                my = (S->f_1dda4);
+                if (my > (S->f_1ddac))
+                    my = (S->f_1ddac);
+                mx = (S->f_1dda0);
+                if (mx > (S->f_1dda8))
+                    mx = (S->f_1dda8);
+                target_0201308c(LAYER(GIDX), (S->f_1ddcc) + mx + ((S->f_1de50) >> 1),
+                                (S->f_1ddd0) + my + ((S->f_1de52) >> 1), (S->f_1de52));
+                r3v = (S->f_1de52);
             }
         } else {
             s32 cx, cy;
-            W(0x1dda8) += dx;
-            W(0x1ddac) += dy;
-            cx = W(0x1dd64);
+            (S->f_1dda8) += dx;
+            (S->f_1ddac) += dy;
+            cx = (S->f_1dd64);
             target_021e4664(P + 0x1dda8, cx - vw / 2, cx + vw / 2 - 1);
-            cy = W(0x1dd68);
+            cy = (S->f_1dd68);
             target_021e4664(P + 0x1ddac, cy - vh / 2, cy + vh / 2 - 1);
             r3v = cy + vh / 2;
         }
     }
 
     target_021f6358(self);
-    L.frame = W(0x1cdc8);
-    switch (W(0x1cd94)) {
+    L.frame = (S->f_1cdc8);
+    switch ((S->f_1cd94)) {
     case 2: {
         u32 hh, hw;
         s32 x, y;
-        target_0201308c(LAYER(GIDX), W(0x1dda8), W(0x1ddac), GIDX);
-        hh = H(0x1de52) >> 1;
-        hw = H(0x1de50) >> 1;
-        y = W(0x1ddac);
-        x = W(0x1dda8);
+        target_0201308c(LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), GIDX);
+        hh = (S->f_1de52) >> 1;
+        hw = (S->f_1de50) >> 1;
+        y = (S->f_1ddac);
+        x = (S->f_1dda8);
         target_02013820(LAYER(GIDX), x - hw - 1, y - hh - 1, x + hw, y + hh, 1, 0xc, &L.frame);
         r3v = x + hw;
         break;
@@ -362,10 +438,10 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
     case 0x11: {
         u32 hs;
         s32 x, y;
-        target_0201308c(LAYER(GIDX), W(0x1dda8), W(0x1ddac), GIDX);
-        hs = target_021ff8d4[W(0x1de38)] >> 1;
-        y = W(0x1ddac);
-        x = W(0x1dda8);
+        target_0201308c(LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), GIDX);
+        hs = target_021ff8d4[(S->f_1de38)] >> 1;
+        y = (S->f_1ddac);
+        x = (S->f_1dda8);
         target_02013820(LAYER(GIDX), x - hs - 1, y - hs - 1, x + hs, y + hs, 1, 0xc, &L.frame);
         r3v = x + hs;
         break;
@@ -373,53 +449,53 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
     case 8:
     case 9:
     case 10:
-        target_0201351c(LAYER(GIDX), W(0x1dda0), W(0x1dda4), W(0x1dda8), W(0x1ddac), 1, 0xc, &L.frame);
-        r3v = W(0x1dda8);
+        target_0201351c(LAYER(GIDX), (S->f_1dda0), (S->f_1dda4), (S->f_1dda8), (S->f_1ddac), 1, 0xc, &L.frame);
+        r3v = (S->f_1dda8);
         break;
     case 5:
     case 6: {
-        s32 oy = W(0x1ddd0);
-        s32 ox = W(0x1ddcc);
-        target_02013820(LAYER(GIDX), W(0x1dda0) + ox, W(0x1dda4) + oy, W(0x1dda8) + ox,
-                        W(0x1ddac) + oy, 5, 0xe, &L.frame);
-        r3v = W(0x1dda8) + ox;
+        s32 oy = (S->f_1ddd0);
+        s32 ox = (S->f_1ddcc);
+        target_02013820(LAYER(GIDX), (S->f_1dda0) + ox, (S->f_1dda4) + oy, (S->f_1dda8) + ox,
+                        (S->f_1ddac) + oy, 5, 0xe, &L.frame);
+        r3v = (S->f_1dda8) + ox;
         break;
     }
     case 4:
     case 11:
     case 12:
     case 13:
-        target_02013820(LAYER(GIDX), W(0x1dda0), W(0x1dda4), W(0x1dda8), W(0x1ddac), 1, 0xc, &L.frame);
-        r3v = W(0x1dda8);
+        target_02013820(LAYER(GIDX), (S->f_1dda0), (S->f_1dda4), (S->f_1dda8), (S->f_1ddac), 1, 0xc, &L.frame);
+        r3v = (S->f_1dda8);
         break;
     case 14:
     case 15:
     case 16:
-        target_02013c70(LAYER(GIDX), W(0x1dda0), W(0x1dda4), W(0x1dda8), W(0x1ddac), 1, 0xc, &L.frame);
-        r3v = W(0x1dda8);
+        target_02013c70(LAYER(GIDX), (S->f_1dda0), (S->f_1dda4), (S->f_1dda8), (S->f_1ddac), 1, 0xc, &L.frame);
+        r3v = (S->f_1dda8);
         break;
     }
 
-    if (B(0x23e54) == 0) {
+    if ((S->f_23e54) == 0) {
         s32 m, n, lim;
         target_02012c1c(P + 0x1d440 + (GIDX << 7), LAYER(GIDX));
-        m = W(0x1dde0);
-        if (m < W(0x1dddc))
-            m = W(0x1dddc);
-        n = W(0x1dd60);
-        if (n < W(0x1dd5c))
-            n = W(0x1dd5c);
+        m = (S->f_1dde0);
+        if (m < (S->f_1dddc))
+            m = (S->f_1dddc);
+        n = (S->f_1dd60);
+        if (n < (S->f_1dd5c))
+            n = (S->f_1dd5c);
         r3v = m;
         lim = target_020b3f68(m << 12, n);
-        if (W(0x1dd98) > lim) {
-            if (B(0x1cd9c) == 0 || B(0x1cd9d) != 0 || B(0x1cda7) == 0) {
+        if ((S->f_1dd98) > lim) {
+            if ((S->f_1cd9c) == 0 || (S->f_1cd9d) != 0 || (S->f_1cda7) == 0) {
                 s32 scale, ry, rx, cy, cx;
-                L.frame = (u32)W(0x1cdc8) >> 1;
-                scale = W(0x1dd98);
-                ry = target_020b3f68((W(0x1dde0) / 2) << 12, scale);
-                cy = W(0x1dd68);
-                rx = target_020b3f68((W(0x1dddc) / 2) << 12, scale);
-                cx = W(0x1dd64);
+                L.frame = (u32)(S->f_1cdc8) >> 1;
+                scale = (S->f_1dd98);
+                ry = target_020b3f68(((S->f_1dde0) / 2) << 12, scale);
+                cy = (S->f_1dd68);
+                rx = target_020b3f68(((S->f_1dddc) / 2) << 12, scale);
+                cx = (S->f_1dd64);
                 target_02013820(P + 0x1d440 + (GIDX << 7), cx - rx, cy - ry, cx + rx - 1, cy + ry - 1, 5,
                                 3, &L.frame);
                 r3v = cx + rx - 1;
@@ -428,18 +504,18 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
     }
 
     {
-        u8 busy = B(0x1cd9c);
-        if (busy == 0 && B(0x23e55) != 0) {
+        u8 busy = (S->f_1cd9c);
+        if (busy == 0 && (S->f_23e55) != 0) {
             COPY_HI(*(u8 **)(P + 0x1d944));
-        } else if (busy != 0 && B(0x23e56) != 0) {
+        } else if (busy != 0 && (S->f_23e56) != 0) {
             COPY_HI(*(u8 **)(P + 0x1d944));
-        } else if (B(0x1cdaa) != 0 && busy == 0 && target_021a2c94 == 1 &&
+        } else if ((S->f_1cdaa) != 0 && busy == 0 && target_021a2c94 == 1 &&
                    target_02031458(target_021cb850, target_021a2bcc, target_021a2c8c) >= 2) {
             s32 prev = GIDX - 1;
             if (prev < 0)
                 prev = target_02031458(target_021cb850, target_021a2bcc, target_021a2c8c) - 1;
-            COPY_HI(*(u8 **)(P + (prev << 8) + (W(0x1dd40) << 7) + 0x1ce44));
-        } else if (B(0x1cda9) != 0 && B(0x1cd9c) == 0) {
+            COPY_HI(*(u8 **)(P + (prev << 8) + ((S->f_1dd40) << 7) + 0x1ce44));
+        } else if ((S->f_1cda9) != 0 && (S->f_1cd9c) == 0) {
             u8 *_s = *(u8 **)(P + 0x1d8c4);
             u8 *_d = DST_BUF();
             if (_s != 0 && _d != 0) {
@@ -472,22 +548,22 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
     target_020378f8(self, 0x20, VBASE_1C());
     target_021f15a0(self);
 
-    if (B(0x1cda5) == 0) {
+    if ((S->f_1cda5) == 0) {
         *(s32 *)(target_020c94f4 + 0x68) = 0;
         *(s32 *)(target_020c94f4 + 0xbc) = 0;
         *(s32 *)(target_020c94f4 + 0xc0) = 0;
     } else {
         *(s32 *)(target_020c94f4 + 0x68) = 2;
-        *(s32 *)(target_020c94f4 + 0xbc) = W(0x1dd64) * W(0x1dd84) - W(0x1dd44);
-        *(s32 *)(target_020c94f4 + 0xc0) = W(0x1dd68) * W(0x1dd84) - W(0x1dd48);
-        r3v = W(0x1dd68);
+        *(s32 *)(target_020c94f4 + 0xbc) = (S->f_1dd64) * (S->f_1dd84) - (S->f_1dd44);
+        *(s32 *)(target_020c94f4 + 0xc0) = (S->f_1dd68) * (S->f_1dd84) - (S->f_1dd48);
+        r3v = (S->f_1dd68);
     }
 
-    if (B(0x1cd9c) != 0 || target_021a2c94 == 1 || target_021a2c94 == 4) {
-        s32 page = (UW(0x44) >> 14) & 0xf;
-        if (page != W(0x1cdd0)) {
+    if ((S->f_1cd9c) != 0 || target_021a2c94 == 1 || target_021a2c94 == 4) {
+        s32 page = ((S->f_44) >> 14) & 0xf;
+        if (page != (S->f_1cdd0)) {
             s32 bank;
-            W(0x1cdd0) = page;
+            (S->f_1cdd0) = page;
             bank = target_0200aa84(P + 0xf420);
             LOAD_TILES(page, bank);
             r3v = (bank << 7) + 0x400;
@@ -508,5 +584,5 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         }
         break;
     }
-    target_02039d4c(self, (target_021a2c94 == 2 || target_021a2c94 == 5) ? 2 : 0, 0, r3v);
+    target_02039d4c(self, (target_021a2c94 == 2 || target_021a2c94 == 5) ? 2 : 0, 0);
 }

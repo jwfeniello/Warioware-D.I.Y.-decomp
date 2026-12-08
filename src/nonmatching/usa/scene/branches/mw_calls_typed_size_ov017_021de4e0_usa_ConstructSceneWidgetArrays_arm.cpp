@@ -29,8 +29,7 @@ void target_021f605c(u8 *);
 }
 
 extern "C" u8 *ov017_021de4e0_usa_ConstructSceneWidgetArrays(u8 *s) {
-  int var_r2;
-  u8 *temp_r0, *temp_r5, *var_r5, *var_r6;
+  u8 *temp_r5, *var_r5, *var_r6;
   target_0200138c(s + 0x23E5C);
   target_02035084(s, target_02202c28);
   *(u8 **)(s + 0) = target_02203358;
@@ -157,7 +156,6 @@ extern "C" u8 *ov017_021de4e0_usa_ConstructSceneWidgetArrays(u8 *s) {
   target_02012a90(s + 0x1D8C0);
   target_020b5f70((s + 0x1D940), 4, 0x80, target_02012a90, target_02012b0c);
   target_020b5f70((s + 0x1DB40), 4, 0x80, target_02012a90, target_02012b0c);
-  var_r2 = 0;
   *(int *)(s + 0x24C8) = 0;
   *(int *)(s + 0x24CC) = 0;
   *(int *)(s + 0x24D0) = 0;
@@ -170,11 +168,9 @@ extern "C" u8 *ov017_021de4e0_usa_ConstructSceneWidgetArrays(u8 *s) {
   *(int *)(s + 0x24EC) = 0;
   *(int *)(s + 0x24F0) = 0;
   *(int *)(s + 0x24F4) = 0;
-  do {
-    temp_r0 = s + (var_r2 * 4) + 0x2000;
-    var_r2 += 1;
-    *(int *)(temp_r0 + 0x4F8) = 0;
-  } while (var_r2 < 3);
+  *(int *)(s + 0x24F8) = 0;
+  *(int *)(s + 0x24FC) = 0;
+  *(int *)(s + 0x2500) = 0;
   *(int *)(s + 0x251C) = 0;
   *(int *)(s + 0x2520) = 0;
   *(int *)(s + 0x1CD90) = 0;
