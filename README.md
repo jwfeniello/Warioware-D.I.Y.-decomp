@@ -38,6 +38,16 @@ python scripts/batch.py --region usa --link
 
 The rebuilt ROM is written to `build/matching/usa.nds`.
 
+## Playable build from source
+
+The game runs on recovered source. `scripts/build_fuzzy_rom.py` takes the retail ROM and replaces the code of every function with code compiled from this repository:
+
+- 10,007 functions compile to the exact retail bytes (the verified build).
+- 298 of the 300 fuzzy functions compile to code that behaves like retail and fits in the retail function's space, so they are spliced in too.
+- Only two small networking helpers (`main 0x0208422c` and `main 0x02084240`, 48 bytes in all) still run retail code; CodeWarrior compiles them 8 bytes too large.
+
+![The game running from the source build in melonDS: boot screen, D.I.Y. Shop, a microgame starting and the shop's game list](docs/screenshots.png)
+
 ## Functional checks
 
 With the same USA extract and toolchain, run the retail comparisons locally.
