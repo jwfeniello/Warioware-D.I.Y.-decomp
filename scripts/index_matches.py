@@ -45,7 +45,11 @@ def index(records=None):
     if records is None:
         from verify import match_rows
         records=match_rows()
+    from modules import modules as load_modules
+    current = {(region, m.name, a): n for region in ("usa", "eur") for m in load_modules(region) for n, _, _, a in m.symbols}
     for row in records:
+        # Take names from symbols.txt so renames show up without touching match records.
+        row = dict(row, symbol=current.get((row["region"], row["module"], int(row["address"], 16)), row["symbol"]))
         rows.append([row[k] for k in ("region","module","address","mode","size","symbol","implementation")]+[locations[row["implementation"]]])
     rows.sort(key=lambda row:(row[0],-int(row[4]),row[1],row[2]))
     with (ROOT/"functions.tsv").open("w",newline="") as f:
