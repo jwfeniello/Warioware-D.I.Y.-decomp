@@ -1,5 +1,5 @@
 """Apply function names (module address Name per line) to the USA symbols.txt files.
-Only replaces placeholder func_ names; duplicate names get an _<address> suffix."""
+Only replaces placeholder func_ names unless --rename; duplicate names get an _<address> suffix."""
 import re, sys, collections
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ def main(path):
             nonlocal applied
             name, rest, addr = mo.group(1), mo.group(2), int(mo.group(3), 16)
             new = wanted[m].get(addr)
-            if not new or not name.startswith('func_'): return mo.group(0)
+            if not new or not (name.startswith('func_') or RENAME): return mo.group(0)
             if count[new] > 1 or taken[new]: new = f'{new}_{addr:08x}'
             applied += 1
             return new + rest
@@ -36,4 +36,5 @@ def main(path):
         f.write_text(text)
     print('applied', applied)
 
+RENAME = '--rename' in sys.argv  # also replace existing (structural) names
 main(sys.argv[1])

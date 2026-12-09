@@ -5,6 +5,6 @@ ClampS8_021f2a70 kind:function(arm,size=0x1c) addr:0x021f2a70
 IndexOfHighestRating kind:function(arm,size=0x24) addr:0x021f2a8c
 ComputeWeightedRecordRating kind:function(arm,size=0xa8) addr:0x021f2ab0
 ComputeCombinedRecordRating kind:function(arm,size=0xa0) addr:0x021f2b58
-func_ov029_021f2bf8 kind:function(arm,size=0x34) addr:0x021f2bf8
+SetRatingMeterProgress kind:function(arm,size=0x34) addr:0x021f2bf8
 data_ov029_021f2c2c kind:data(any) addr:0x021f2c2c
 data_ov029_021f2c80 kind:data(any) addr:0x021f2c80
