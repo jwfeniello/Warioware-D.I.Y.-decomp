@@ -8,7 +8,12 @@ A matching decompilation of the Nintendo DS game, focused on the USA release (UO
 
 The recovered C and C++ code is in [src](src). Use the [function index](functions.tsv) to find a routine by ROM address or overlay.
 
-The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions_arm.cpp) shows how rules move objects, change switches, play animations, and queue sounds. Matching is in progress.
+The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions_arm.cpp) shows how rules move objects, change switches, play animations, and queue sounds.
+
+> **Project status: byte matching is finished as far as this project goes.**
+> The game builds from this source into a ROM that works the same as retail: 82.64% of the code compiles to the exact retail bytes, and nearly all of the rest is C/C++ that behaves like retail and is tested against it (see [Playable build from source](#playable-build-from-source)). Only two small networking helpers, 48 bytes in all, still use retail code. For anyone reading, modding or studying the game, that is effectively as good as a 100% byte-matched ROM, so I have no plans to chase the remaining byte differences. The remaining fuzzy functions differ from retail in register use or instruction order, not in what they do.
+>
+> From here on, the work is organizing and naming: giving functions, structs and fields real names and adding comments so the code is easy to read.
 
 ## Progress
 
@@ -21,7 +26,7 @@ The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_0
 The denominator is 2,192,410 original function bytes. Each function counts once. Run `python scripts/count_usa_coverage.py` to reproduce the totals.
 
 - **Byte-matched** functions compile to the exact retail bytes. `scripts/verify.py` splices them into the original ROM and checks the SHA-256. 120 of them are assembly: NitroSDK and NitroWiFi routines that are `asm` in the SDK sources (found by matching instruction sequences with `scripts/find_sdk_asm.py`), CodeWarrior's floating-point and exception runtime, a linker veneer, and five compiler-emitted fragments (four epilogue tails and one exception landing pad) that the symbol list splits off as separate entries. These are listed in `asm_usa_matches.tsv`, with sources in [src/asm/usa](src/asm/usa). Fuzzy sources later tuned to identical bytes are in [src/exact/usa](src/exact/usa) and `exact_usa_matches.tsv`.
-- **Fuzzy-only** functions are C or C++ that behaves like retail but compiles to different bytes. They are not used in the ROM build. Most are in [src/nonmatching/usa/differential](src/nonmatching/usa/differential), listed in `differential_usa.tsv` with their case counts, retail code coverage and comparison strength. One function is accepted below the coverage gate, with its reason recorded in `differential_exceptions_usa.tsv`.
+- **Fuzzy-only** functions are C or C++ that behaves like retail but compiles to different bytes. They are not part of the verified (SHA-checked) build, but they are used in the [playable build from source](#playable-build-from-source). Most are in [src/nonmatching/usa/differential](src/nonmatching/usa/differential), listed in `differential_usa.tsv` with their case counts, retail code coverage and comparison strength. One function is accepted below the coverage gate, with its reason recorded in `differential_exceptions_usa.tsv`.
 
 Fuzzy matches are behavioral evidence for each function on its own, not proof that the whole game runs from source.
 

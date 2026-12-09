@@ -19,7 +19,7 @@ def source_text(spec, impl):
         i = next((k for k, l in enumerate(lines) if impl in l or anchor in l), 0)
     out = []
     depth = 0; seen = False
-    for l in lines[i:i + 120]:
+    for l in lines[i:i + 90]:
         out.append(l); depth += l.count('{') - l.count('}'); seen |= '{' in l
         if seen and depth <= 0: break
     return '\n'.join(out)
