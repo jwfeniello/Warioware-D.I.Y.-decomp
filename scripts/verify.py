@@ -342,7 +342,8 @@ def verify(write_rom,catalog=None,rows=None,regions=None):
         assert hashlib.sha256(rom).hexdigest() == expected_hash, f"Wrong {region} input ROM"
         parts = {m.name:m for m in modules(region)}
         offsets = rom_offsets(rom, parts)
-        extents = {(m.name, n, a, mode, size) for m in parts.values() for n,mode,size,a in m.symbols}
+        # Functions are identified by address; names in symbols.txt may be refined later.
+        extents = {(m.name, a, mode, size): n for m in parts.values() for n,mode,size,a in m.symbols}
         count = total = stubs = 0
         claimed = {}
         for row in rows:
@@ -350,7 +351,8 @@ def verify(write_rom,catalog=None,rows=None,regions=None):
                 continue
             name, addr = row["module"], int(row["address"], 16)
             size = int(row["size"])
-            assert (name,row["symbol"],addr,row["mode"],size) in extents, row
+            assert (name,addr,row["mode"],size) in extents, row
+            row["symbol"] = extents[(name,addr,row["mode"],size)]
             impl = row["implementation"]
             data = resolve_at(addressed[impl],addr,module_memory(parts[name])) if impl in addressed else functions[impl]
             offset = offsets[name] + addr - parts[name].base
