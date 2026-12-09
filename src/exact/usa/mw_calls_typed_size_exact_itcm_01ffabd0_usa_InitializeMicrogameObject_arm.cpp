@@ -1,68 +1,134 @@
+// Puts one microgame object into its starting state when a microgame begins.
+//
+// Rule 0 of every object holds its start settings, decoded by
+// DecodeMicrogameRulesAndInitializeObjects: action 0 is the starting
+// animation and action 1 the starting position. This routine applies them,
+// then rolls the random delays used by "after a random time" conditions.
+//
+// This source compiles to the exact retail bytes, so its shape is fixed; names
+// are given through the macros below, which expand to the original expressions.
+
 typedef unsigned char u8;
 #define FIELD(p, n) (*(int *)((p) + (n)))
+
+// Microgame runtime layout (offsets from the runtime base `s`):
+//   0x00     u8 *game          loaded microgame data
+//   0x50     objects[15]       0x2a14 bytes each (see MicrogameObject below)
+//   0x2779c  random generator state
+//   0x27804  conditions[15][6 rules][6]   decoded, 8 ints each
+//   0x2bb84  actions[15][6 rules][6]      decoded, 12 ints each
+#define OBJECT_SIZE 0x2a14
+#define CONDITIONS_PER_OBJECT 0x480
+#define ACTIONS_PER_OBJECT 0x6c0
+#define RANDOM_STATE 0x2779c
+
+// Indexing the runtime by OBJECT_SIZE gives a pointer 0x50 bytes *before* the
+// object, so object fields appear at (their offset + 0x50).
+//   +0x50 active       +0x55 animationFlag  +0x56 animationEnded
+//   +0x58 x            +0x5c y              (20.12 fixed point)
+//   +0x60 offsetX      +0x64 offsetY        (from the parent when attached)
+//   +0x68 motion       (0 = free, 1 = attached to a parent object)
+//   +0x70 parent
+//   +0xa4 art          +0xa8 playback       +0xac rate      +0xb0 frame
+//   +0x2944 randomDelay[6 rules][6 conditions]
 #define OBJ (s + off)
-#define CFG(n) FIELD(((u8 *)s + id * 0x6c0), n)
-struct Obj { u8 b[0x2a14]; };
+struct Obj { u8 b[OBJECT_SIZE]; };
+
+// Rule 0 of this object, read as ints at runtime offsets.
+#define CFG(n) FIELD(((u8 *)s + id * ACTIONS_PER_OBJECT), n)
+#define START_ART           0x2bb8c   // action 0 args[0]
+#define START_PLAYBACK      0x2bb90   // action 0 args[1]
+#define START_RATE          0x2bb94   // action 0 args[2]
+#define START_PLACEMENT     0x2bbb8   // action 1 mode: 0 = placed, 1 = attached
+#define START_POSITION_KIND 0x2bbbc   // 0 = fixed point, 1 = random in an area
+#define START_RANDOM_KIND   0x2bbc0   // which random placement style
+#define START_PARENT        0x2bbc4
+#define START_X             0x2bbc8
+#define START_Y             0x2bbcc
+#define START_X2            0x2bbd0
+#define START_Y2            0x2bbd4
+
+// Condition fields (conditions[id][rule][i], at runtime offsets).
+#define CONDITION_KIND      0x27804
+#define CONDITION_MODE      0x27808
+#define CONDITION_LOW       0x2780c
+#define CONDITION_HIGH      0x27810
+#define CONDITION_TIME      2         // kind: time has passed
+#define TIME_RANDOM         1         // mode: a random time between low and high
+
 extern "C" {
 int target_02030964(u8 *, int), target_02030a34(u8 *, int, int),
     target_01ff80b4(u8 *, int, int);
 void target_01ffd420(u8 *, int, int),
     target_01ffd5a8(u8 *, int, int, int, int, int, int, int);
 }
+#define IsObjectDefined target_02030964          // (game, object)
+#define RuleHasActions target_02030a34           // (game, object, rule)
+#define RandomRange target_01ff80b4              // (random, low, high), inclusive
+#define UpdateAttachedObjectPositions target_01ffd420
+#define PlaceMicrogameObjectInRegion target_01ffd5a8
 
 extern "C" void itcm_01ffabd0_usa_InitializeMicrogameObject(u8 *s, int id) {
   int nv;
-  int off = id * 0x2a14;
-  (s + 0x50)[off] = 0;
-  if (id < 0 || id >= 15 || !target_02030964(*(u8 **)s, id) ||
-      !target_02030a34(*(u8 **)s, id, 0))
+  int off = id * OBJECT_SIZE;
+  (s + 0x50)[off] = 0;  // inactive unless the object exists and has a start rule
+  if (id < 0 || id >= 15 || !IsObjectDefined(*(u8 **)s, id) ||
+      !RuleHasActions(*(u8 **)s, id, 0))
     return;
   (s + 0x50)[off] = 1;
   u8 *obj = ((Obj *)s)[id].b;
-  FIELD(obj, 0xa4) = CFG(0x2bb8c);
-  FIELD(obj, 0xa8) = CFG(0x2bb90);
-  FIELD(obj, 0xac) = CFG(0x2bb94);
+  // Starting animation.
+  FIELD(obj, 0xa4) = CFG(START_ART);
+  FIELD(obj, 0xa8) = CFG(START_PLAYBACK);
+  FIELD(obj, 0xac) = CFG(START_RATE);
   obj[0x55] = 0;
   obj[0x56] = 0;
   FIELD(obj, 0xb0) = 0;
   nv = off;
-  switch (CFG(0x2bbb8)) {
+  // Starting position.
+  switch (CFG(START_PLACEMENT)) {
   case 0: {
-    int x = CFG(0x2bbc8), y = CFG(0x2bbcc), x2 = CFG(0x2bbd0),
-        y2 = CFG(0x2bbd4);
+    int x = CFG(START_X), y = CFG(START_Y), x2 = CFG(START_X2),
+        y2 = CFG(START_Y2);
     FIELD(OBJ, 0x68) = 0;
-    switch (CFG(0x2bbbc)) {
+    switch (CFG(START_POSITION_KIND)) {
     case 0:
       FIELD(OBJ, 0x58) = x << 12;
       FIELD(OBJ, 0x5c) = y << 12;
-      target_01ffd420(s, id, 0);
+      UpdateAttachedObjectPositions(s, id, 0);
       break;
     case 1:
-      switch (CFG(0x2bbc0)) {
+      switch (CFG(START_RANDOM_KIND)) {
       case 0:
-        target_01ffd5a8(s, id, x, y, x2, y2, 1, 24);
+        PlaceMicrogameObjectInRegion(s, id, x, y, x2, y2, 1, 24);
         break;
       case 1:
-        target_01ffd5a8(s, id, x, y, x2, y2, 0, 24);
+        PlaceMicrogameObjectInRegion(s, id, x, y, x2, y2, 0, 24);
         break;
       }
-      target_01ffd420(s, id, 0);
+      UpdateAttachedObjectPositions(s, id, 0);
       break;
     }
     break;
   }
   case 1:
+    // Attached: the position follows the parent; offsets are stored relative
+    // to (96, 64). The 0x10000000 placeholder is overwritten once the
+    // position is computed from the parent.
     FIELD(obj, 0x68) = 1;
-    FIELD(obj, 0x70) = CFG(0x2bbc4);
+    FIELD(obj, 0x70) = CFG(START_PARENT);
     FIELD(obj, 0x58) = 0x10000000;
     FIELD(obj, 0x5c) = 0x10000000;
-    FIELD(obj, 0x60) = (CFG(0x2bbc8) - 96) << 12;
-    FIELD(obj, 0x64) = (CFG(0x2bbcc) - 64) << 12;
+    FIELD(obj, 0x60) = (CFG(START_X) - 96) << 12;
+    FIELD(obj, 0x64) = (CFG(START_Y) - 64) << 12;
     break;
   }
+  // Roll the delay for every "after a random time" condition of rules 1-5.
+  // The same delays are rolled six times over (pass); only the last roll is
+  // kept, but each one advances the random generator, as in retail.
   int rule, pass;
   u8 *o = s + nv;
-  u8 *bb = s + id * 0x480;
+  u8 *bb = s + id * CONDITIONS_PER_OBJECT;
   for (rule = 1; rule < 6; ++rule) {
     if (o[0x50]) {
       u8 *tb = bb + rule * 192;
@@ -70,8 +136,10 @@ extern "C" void itcm_01ffabd0_usa_InitializeMicrogameObject(u8 *s, int id) {
       for (pass = 0; pass < 6; ++pass)
         for (int i = 0; i < 6; ++i) {
           u8 *t = tb + i * 32;
-          switch (FIELD(t, 0x27804)) { case 2: if (FIELD(t, 0x27808) == 1) {
-          int low = FIELD(t, 0x2780c), high = FIELD(t, 0x27810);
+          switch (FIELD(t, CONDITION_KIND)) { case CONDITION_TIME: if (FIELD(t, CONDITION_MODE) == TIME_RANDOM) {
+          int low = FIELD(t, CONDITION_LOW), high = FIELD(t, CONDITION_HIGH);
+          // Delays cannot exceed the microgame's length (game byte 0xe605:
+          // 0 = short, 1 = long).
           switch ((*(u8 **)s)[0xe605]) {
           case 0:
             if (low > 32)
@@ -87,7 +155,7 @@ extern "C" void itcm_01ffabd0_usa_InitializeMicrogameObject(u8 *s, int id) {
             break;
           }
           FIELD(ob + i * 4, 0x2944) =
-              target_01ff80b4(s + 0x2779c, low, high); } }
+              RandomRange(s + RANDOM_STATE, low, high); } }
         }
     }
   }

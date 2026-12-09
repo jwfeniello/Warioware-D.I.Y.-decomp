@@ -24,6 +24,11 @@ def compile_routine(symbol, address, directory):
         / "usa"
         / ("mw_calls_typed_size_" + symbol + "_arm.cpp")
     )
+    if not source.exists():
+        # Routines later tuned to the exact retail bytes move to src/exact.
+        exact = ROOT / "src/exact/usa" / ("mw_calls_typed_size_exact_" + symbol + "_arm.cpp")
+        if exact.exists():
+            source = exact
     with TemporaryDirectory() as folder:
         obj = compile_c(source, "arm", Path(folder) / "dispatcher.o", True)
         return resolve_at(bind_runtime(symbol, address_functions(obj)[symbol]), address)
