@@ -14,6 +14,8 @@ The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_0
 > The game builds from this source into a ROM that works the same as retail: 82.64% of the code compiles to the exact retail bytes, and nearly all of the rest is C/C++ that behaves like retail and is tested against it (see [Playable build from source](#playable-build-from-source)). Only two small networking helpers, 48 bytes in all, still use retail code. For anyone reading, modding or studying the game, that is effectively as good as a 100% byte-matched ROM, so I have no plans to chase the remaining byte differences. The remaining fuzzy functions differ from retail in register use or instruction order, not in what they do.
 >
 > From here on, the work is organizing and naming: giving functions, structs and fields real names and adding comments so the code is easy to read.
+>
+> Every USA game function now has a name in the symbol tables (`config/usa/arm9/**/symbols.txt`, mirrored in `functions.tsv`). Most are first-pass names. The microgame engine (itcm) and the three editors have had a careful pass, with a one-line description and a confidence rating for each larger function in [docs/function_notes_usa.tsv](docs/function_notes_usa.tsv). The editors are ov017 (graphics), ov018 (music, including the song arrangement screen) and ov019 (microgame rules).
 
 ## Progress
 
