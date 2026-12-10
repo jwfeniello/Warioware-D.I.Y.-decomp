@@ -218,6 +218,15 @@ static void before_read(u32 addr) {
 // ---- writes ----
 void card_control_write(void);  // card.c
 
+// DMA control words as they were before the write being handled: a channel
+// starts only when its enable bit goes from 0 to 1 (the SDK's MI_StopDma
+// first clears the timing bits with the channel still enabled, which must
+// not start it again as an immediate transfer).
+static u32 dma_cnt_before[4];
+static void save_dma_cnt(void) {
+    for (int ch = 0; ch < 4; ++ch) dma_cnt_before[ch] = R32(0xb8 + ch * 12);
+}
+
 static void after_write(u32 addr, u32 old_if) {
     u32 off = addr - IO_BASE;
     if (addr >= FIFO_BASE) {
@@ -226,7 +235,8 @@ static void after_write(u32 addr, u32 old_if) {
         return;
     }
     if (off >= 0xb0 && off < 0xe0) {
-        dma_run((off - 0xb0) / 12, 0);
+        int ch = (off - 0xb0) / 12;
+        if (!(dma_cnt_before[ch] & 0x80000000u)) dma_run(ch, 0);
     } else if (off >= 0x100 && off < 0x110) {
         for (int i = 0; i < 4; ++i) {
             u16 control = R16(0x102 + 4 * i), reload = R16(0x100 + 4 * i);
@@ -280,6 +290,7 @@ static void io_store(u32 addr, u32 value, int size) {
     u32 old_if = io_if;
     u32 off = addr - IO_BASE;
     u8 *s = slot(addr);
+    save_dma_cnt();
     if (size == 4) *(u32 *)s = value; else if (size == 2) *(u16 *)s = (u16)value; else *s = (u8)value;
     if (addr < FIFO_BASE && off >= 0x214 && off < 0x218) {  // IF: write 1 to acknowledge
         u32 written = (u32)value << ((off & 3) * 8);
@@ -417,6 +428,7 @@ static LONG CALLBACK fault(EXCEPTION_POINTERS *e) {
         u8 *real = (u8 *)DSPTR(addr), *s = slot(addr);
         int wrote = memcmp(real, s, 4) != 0;
         u32 old_if = io_if;
+        save_dma_cnt();
         memcpy(io_shadow, DSPTR(IO_BASE), sizeof io_shadow);
         memcpy(fifo_shadow, DSPTR(FIFO_BASE), sizeof fifo_shadow);
         stepping = 0;

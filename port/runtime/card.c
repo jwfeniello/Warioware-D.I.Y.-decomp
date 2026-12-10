@@ -15,6 +15,12 @@ const u32 card_chip_id = 0x00000fc2;
 static u8 buffer[0x4000];
 static u32 buffer_len, buffer_pos;
 static int dma_channel = -1;
+// WWDIY_CARDTRACE=1 logs commands other than page reads, 2 everything.
+static int card_trace(void) {
+    static int t = -1;
+    if (t < 0) { const char *e = getenv("WWDIY_CARDTRACE"); t = e ? (e[0] == '2' ? 2 : 1) : 0; }
+    return t;
+}
 
 int card_load(const char *path) {
     FILE *f = fopen(path, "rb");
@@ -37,6 +43,8 @@ static void finish(void) {
 static void transfer_dma(void) {
     u32 base = IO + 0xb0 + dma_channel * 12;
     u32 dst = DS32(base + 4), cnt = DS32(base + 8);
+    if (card_trace() == 2)
+        port_log("card xfer dst %08x cnt %08x len %u first %08x cmd %02x", dst, cnt, buffer_len, *(u32 *)buffer, DS8(IO + 0x1a8));
     for (u32 i = 0; i + 4 <= buffer_len; i += 4) {
         DS32(dst) = *(u32 *)(buffer + i);
         if ((cnt >> 21 & 3) != 2) dst += 4;
@@ -110,9 +118,7 @@ void card_control_write(void) {
     buffer_len = blocks == 0 ? 0 : blocks == 7 ? 4 : 0x100u << blocks;
     buffer_pos = 0;
     writing = 0;
-    static int trace = -1;
-    if (trace < 0) trace = getenv("WWDIY_CARDTRACE") != 0;
-    if (trace && cmd[0] != 0xb7) port_log("card cmd %02x %08x ctrl %08x window %08x status %02x", cmd[0], addr, ctrl, nand_window, nand_status);
+    if (card_trace() && (cmd[0] != 0xb7 || card_trace() == 2)) port_log("card cmd %02x %08x ctrl %08x window %08x status %02x", cmd[0], addr, ctrl, nand_window, nand_status);
     switch (cmd[0]) {
     case 0xb7:
         if (nand_window) addr = nand_window + (addr & 0x1ffff);
@@ -166,6 +172,8 @@ void card_write_data(u32 w) {
 
 void card_dma_start(int channel) {
     dma_channel = channel;
+    if (card_trace() == 2)
+        port_log("card dma %d dst %08x ctrl %08x pos %u len %u", channel, DS32(IO + 0xb0 + channel * 12 + 4), DS32(IO + 0x1a4), buffer_pos, buffer_len);
     if ((DS32(IO + 0x1a4) & 0x80000000u) && buffer_pos < buffer_len) transfer_dma();
 }
 

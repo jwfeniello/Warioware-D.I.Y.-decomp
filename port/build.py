@@ -542,7 +542,7 @@ def function_unit(f):
         # only the retail code knows. The interpreter runs it exactly.
         return None, 'call drops arguments (runs in the interpreter)'
     text = prelude + '\n' + body + '\n'
-    if f.path.suffix == '.cpp' and re.search(r'->\*|\)\s*\.\*|&\s*[A-Za-z_]\w*::\w+', body):
+    if f.path.suffix == '.cpp' and re.search(r'::\s*\*|->\*|\)\s*\.\*|&\s*[A-Za-z_]\w*::\w+', text):
         # Pointers to members: CodeWarrior uses the ARM C++ ABI layout (the
         # virtual flag in the adjustment word), x86 Itanium another, and the
         # game's tables hold ARM-layout values. The interpreter runs these.

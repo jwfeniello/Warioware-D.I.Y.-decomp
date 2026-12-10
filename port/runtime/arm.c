@@ -95,6 +95,14 @@ static void branch(Arm *s, u32 target, int link) {
         s->r[15] = SENTINEL;
         return;
     }
+    {
+        static u32 cw = 1, last;
+        if (cw == 1) { const char *w = getenv("WWDIY_CHANGE"); cw = w ? (u32)strtoul(w, 0, 16) : 0; if (cw) last = DS32(cw); }
+        if (cw && DS32(cw) != last) {
+            port_log("change %08x: %08x -> %08x before branch %08x from pc %08x lr %08x", cw, last, DS32(cw), target, s->r[15], s->r[14]);
+            last = DS32(cw);
+        }
+    }
     const PortFunc *f = port_find(target & ~1u);
     if (arm_calltrace_on && f && (link || s->r[14] == s->r[15] + 4 || 1)) {
         if (link) count_call(target & ~1u);
@@ -368,6 +376,11 @@ static void exec_arm(Arm *s, u32 op) {
             u32 val = rd == 15 ? pc + 12 : s->r[rd];
             if (byte) DS8(addr) = (u8)val;
             else DS32(addr & ~3u) = val;
+            {
+                static u32 wwatch = 1;
+                if (wwatch == 1) { const char *w = getenv("WWDIY_WATCH"); wwatch = w ? (u32)strtoul(w, 0, 16) : 0; }
+                if (wwatch && (addr & ~3u) == wwatch) port_log("watch %08x = %08x at pc %08x lr %08x", wwatch, val, pc, s->r[14]);
+            }
             if (!pre || wb) s->r[rn] = pre ? addr : newbase;
         }
         DONE((void)0);

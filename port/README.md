@@ -51,3 +51,27 @@ are Windows fibers driven by the SDK's own scheduler (`runtime/os.c`). The
 ARM7's services answer over the IPC FIFO (`runtime/arm7.c`): sound through
 Nintendo's ARM7 sound driver (`snd7.dll` from the player build), touch panel,
 power management, RTC and card backup.
+
+## Debugging
+
+Environment variables (addresses in hex):
+
+- `WWDIY_SAVE=path` uses another save file; `-` starts with no save and
+  writes none, so runs are repeatable.
+- `WWDIY_INTERP=spec` runs functions in the interpreter instead of natively:
+  a comma-separated list of `rLO-HI` address ranges, `0xADDR` functions and
+  module numbers (0 main, 1 ITCM, 2 DTCM, 3+N overlay N). Bisecting over it
+  finds a native function that behaves differently from the retail code.
+- `WWDIY_CALLTRACE=LO-HI` counts interpreted calls between those frames;
+  `WWDIY_ARGTRACE=ADDR` (with call tracing on) logs the arguments of each
+  call to ADDR.
+- `WWDIY_WATCH=ADDR` logs interpreted stores to a word;
+  `WWDIY_CHANGE=ADDR` logs at the next interpreted branch whenever the word
+  has changed, whoever wrote it.
+- `WWDIY_CARDTRACE=1` logs card commands (2: also page reads and DMA).
+- `WWDIY_OVDUMP=dir` writes each overlay's image as it starts;
+  `WWDIY_PEEK=ADDR` logs a word at each overlay start.
+
+`--script file` plays `frame tap X Y N` / `frame shot` lines; `--shots
+prefix` names the screenshots, `--frames N` stops, `-v` logs overlays and
+per-frame state.
