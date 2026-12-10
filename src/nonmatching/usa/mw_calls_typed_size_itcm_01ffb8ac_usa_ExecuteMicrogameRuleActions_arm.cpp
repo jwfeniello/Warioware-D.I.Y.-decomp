@@ -5,9 +5,7 @@
 // flips their switches, changes animations, ends the microgame as a loss,
 // queues sounds and triggers screen effects.
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned long long MaskRow;
+#include "wwdiy/microgame.h"
 
 enum ActionKind {
   MoveObject = 1,
@@ -27,102 +25,6 @@ enum MoveMode {
   MoveInArea,     // wander inside a rectangle
   FollowObject    // chase another object
 };
-
-// Values of MicrogameObject::motion.
-enum Motion {
-  Still = 0,
-  Attached,
-  Travelling,
-  Wandering,
-  Following,
-  Locked = 5      // ignores MoveObject actions
-};
-
-struct ContactMask {
-  MaskRow rows[64];
-};
-
-// One microgame object (0x2a14 bytes). Positions are 20.12 fixed point.
-struct MicrogameObject {
-  u8 active, tapped, reserved2, switchOn, previousSwitch, animationFlag,
-      animationEnded, reserved7;
-  int x, y;                    // 0x08: centre
-  int offsetX, offsetY;        // 0x10: from the parent when attached/following
-  int motion;                  // 0x18: see Motion
-  int speed;                   // 0x1c: index into the speed table
-  int parent;                  // 0x20
-  int targetX, targetY;        // 0x24: whole pixels
-  int movementArgs[6];         // 0x2c: MoveInArea arguments
-  u16 angle, reserved46;       // 0x44: 0x10000 = full turn
-  int velocityX, velocityY;    // 0x48
-  int index;                   // 0x50: object number (0-14)
-  int art, playback, rate, frame, elapsed;  // 0x54: animation state
-  u8 animationTiming[0x88];
-  ContactMask masks[4][5];
-  u8 reserved28f0[4];
-  int randomDelay[6][6];
-  u8 reserved2984[0x90];
-};
-
-// A decoded action: kind, mode plus up to ten arguments.
-struct RuleAction {
-  int kind, mode, args[10];
-};
-
-// The screen object that plays effects; only the slot used here is named.
-struct Display {
-  virtual void slot0();
-  virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
-  virtual void slot6();
-  virtual void slot7();
-  virtual void slot8();
-  virtual void slot9();
-  virtual void slot10();
-  virtual void slot11();
-  virtual void slot12();
-  virtual void slot13();
-  virtual void slot14();
-  virtual void slot15();
-  virtual void slot16();
-  virtual void slot17();
-  virtual void effect(int, int);
-};
-
-// Eight sound events fit in the queue. The count keeps rising and wraps
-// around the slots.
-struct SoundQueue {
-  int count, soundIds[8], x[8];
-};
-
-// The state of a running microgame (only the parts used here are named).
-struct MicrogameRuntime {
-  u8 *game;                          // 0x00
-  Display *display;                  // 0x04
-  u8 reserved08[0x1f];
-  u8 effectShown;                    // 0x27: set by effect 3
-  u8 reserved28;
-  u8 onceEffectPlayed;               // 0x29: effect 2 plays only once
-  u8 reserved2a[0x12];
-  int effectArgument;                // 0x3c
-  u8 won, lost, reserved42, loseRequested;  // 0x40
-  u8 reserved44[0xc];
-  MicrogameObject objects[15];       // 0x50
-  u8 reserved2777c[0x20];
-  u8 random[0x24];                   // 0x2779c
-  SoundQueue sounds;                 // 0x277c0
-  u8 conditions[15][6][6][32];       // 0x27804
-  RuleAction actions[15][6][6];      // 0x2bb84: [object][rule][slot]
-};
-
-#define OFFSET_OF(type, field) ((int)&((type *)0)->field)
-typedef char CheckObjectSize[sizeof(MicrogameObject) == 0x2a14 ? 1 : -1];
-typedef char CheckLost[OFFSET_OF(MicrogameRuntime, lost) == 0x41 ? 1 : -1];
-typedef char CheckSounds[OFFSET_OF(MicrogameRuntime, sounds) == 0x277c0 ? 1 : -1];
-typedef char CheckActions[OFFSET_OF(MicrogameRuntime, actions) == 0x2bb84 ? 1 : -1];
 
 extern "C" {
 int target_01ff80b4(u8 *, int, int), target_020b3f68(int, int),
@@ -167,7 +69,7 @@ extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
     int *args = action->args;
     switch (action->kind) {
     case MoveObject:
-      if (object->motion == Locked)
+      if (object->motion == MOTION_LOCKED)
         break;
       switch (action->mode) {
       case Travel: {
@@ -241,7 +143,7 @@ extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
                        object->targetX - wholePixels(object->x)));
           break;
         }
-        object->motion = Travelling;
+        object->motion = MOTION_TRAVELLING;
         object->speed = args[9];
         int dx = object->targetX - wholePixels(object->x),
             dy = object->targetY - wholePixels(object->y);
@@ -252,7 +154,7 @@ extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
       }
       case Place: {
         int x = args[4], y = args[5], x2 = args[6], y2 = args[7];
-        object->motion = Still;
+        object->motion = MOTION_STILL;
         switch (args[0]) {
         case 0:
           switch (args[1]) {
@@ -273,7 +175,7 @@ extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
           }
           break;
         case 1: {  // attach to another object
-          object->motion = Attached;
+          object->motion = MOTION_ATTACHED;
           object->parent = args[3];
           MicrogameObject *parent = &runtime->objects[object->parent];
           object->offsetX = (args[4] - 96) << 12;
@@ -290,8 +192,8 @@ extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
       }
       case SwapPositions: {
         MicrogameObject *other = &runtime->objects[args[0]];
-        object->motion = Still;
-        other->motion = Still;
+        object->motion = MOTION_STILL;
+        other->motion = MOTION_STILL;
         int x = object->x, y = object->y;
         object->x = other->x;
         object->y = other->y;
@@ -304,14 +206,14 @@ extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
         break;
       }
       case MoveInArea:
-        object->motion = Wandering;
+        object->motion = MOTION_WANDERING;
         for (int i = 0; i < 6; ++i)
           object->movementArgs[i] = args[i];
         object->speed = args[6];
         StartMicrogameBoundedMotion(runtime, objectId);
         break;
       case FollowObject: {
-        object->motion = Following;
+        object->motion = MOTION_FOLLOWING;
         object->parent = args[0];
         object->offsetX = (args[1] - 96) << 12;
         object->offsetY = (args[2] - 64) << 12;
@@ -326,7 +228,7 @@ extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
         break;
       }
       case Stop:
-        object->motion = Still;
+        object->motion = MOTION_STILL;
         object->velocityX = 0;
         object->velocityY = 0;
         break;

@@ -8,19 +8,20 @@
 // This source compiles to the exact retail bytes, so its shape is fixed; names
 // are given through the macros below, which expand to the original expressions.
 
-typedef unsigned char u8;
+#include "wwdiy/microgame.h"
+
 #define FIELD(p, n) (*(int *)((p) + (n)))
 
 // Microgame runtime layout (offsets from the runtime base `s`):
 //   0x00     u8 *game          loaded microgame data
-//   0x50     objects[15]       0x2a14 bytes each (see MicrogameObject below)
+//   0x50     objects[15]       0x2a14 bytes each (MicrogameObject in wwdiy/microgame.h)
 //   0x2779c  random generator state
 //   0x27804  conditions[15][6 rules][6]   decoded, 8 ints each
 //   0x2bb84  actions[15][6 rules][6]      decoded, 12 ints each
-#define OBJECT_SIZE 0x2a14
-#define CONDITIONS_PER_OBJECT 0x480
-#define ACTIONS_PER_OBJECT 0x6c0
-#define RANDOM_STATE 0x2779c
+#define OBJECT_SIZE sizeof(MicrogameObject)
+#define CONDITIONS_PER_OBJECT sizeof(((MicrogameRuntime *)0)->conditions[0])
+#define ACTIONS_PER_OBJECT sizeof(((MicrogameRuntime *)0)->actions[0])
+#define RANDOM_STATE OFFSET_OF(MicrogameRuntime, random)
 
 // Indexing the runtime by OBJECT_SIZE gives a pointer 0x50 bytes *before* the
 // object, so object fields appear at (their offset + 0x50).
@@ -36,25 +37,27 @@ struct Obj { u8 b[OBJECT_SIZE]; };
 
 // Rule 0 of this object, read as ints at runtime offsets.
 #define CFG(n) FIELD(((u8 *)s + id * ACTIONS_PER_OBJECT), n)
-#define START_ART           0x2bb8c   // action 0 args[0]
-#define START_PLAYBACK      0x2bb90   // action 0 args[1]
-#define START_RATE          0x2bb94   // action 0 args[2]
-#define START_PLACEMENT     0x2bbb8   // action 1 mode: 0 = placed, 1 = attached
-#define START_POSITION_KIND 0x2bbbc   // 0 = fixed point, 1 = random in an area
-#define START_RANDOM_KIND   0x2bbc0   // which random placement style
-#define START_PARENT        0x2bbc4
-#define START_X             0x2bbc8
-#define START_Y             0x2bbcc
-#define START_X2            0x2bbd0
-#define START_Y2            0x2bbd4
+// Rule 0 of object 0 as runtime offsets; CFG() adds the object.
+#define START_ACTION(slot, member) OFFSET_OF(MicrogameRuntime, actions[0][0][slot].member)
+#define START_ART           START_ACTION(0, args[0])  // action 0 args[0]
+#define START_PLAYBACK      START_ACTION(0, args[1])  // action 0 args[1]
+#define START_RATE          START_ACTION(0, args[2])  // action 0 args[2]
+#define START_PLACEMENT     START_ACTION(1, mode)  // action 1 mode: 0 = placed, 1 = attached
+#define START_POSITION_KIND START_ACTION(1, args[0])  // 0 = fixed point, 1 = random in an area
+#define START_RANDOM_KIND   START_ACTION(1, args[1])  // which random placement style
+#define START_PARENT        START_ACTION(1, args[2])
+#define START_X             START_ACTION(1, args[3])
+#define START_Y             START_ACTION(1, args[4])
+#define START_X2            START_ACTION(1, args[5])
+#define START_Y2            START_ACTION(1, args[6])
 
 // Condition fields (conditions[id][rule][i], at runtime offsets).
-#define CONDITION_KIND      0x27804
-#define CONDITION_MODE      0x27808
-#define CONDITION_LOW       0x2780c
-#define CONDITION_HIGH      0x27810
-#define CONDITION_TIME      2         // kind: time has passed
-#define TIME_RANDOM         1         // mode: a random time between low and high
+#define CONDITION_KIND      OFFSET_OF(MicrogameRuntime, conditions[0][0][0].kind)
+#define CONDITION_MODE      OFFSET_OF(MicrogameRuntime, conditions[0][0][0].args[0])
+#define CONDITION_LOW       OFFSET_OF(MicrogameRuntime, conditions[0][0][0].args[1])
+#define CONDITION_HIGH      OFFSET_OF(MicrogameRuntime, conditions[0][0][0].args[2])
+#define CONDITION_TIME      2  // kind: time has passed
+#define TIME_RANDOM         1  // mode: a random time between low and high
 
 extern "C" {
 int target_02030964(u8 *, int), target_02030a34(u8 *, int, int),

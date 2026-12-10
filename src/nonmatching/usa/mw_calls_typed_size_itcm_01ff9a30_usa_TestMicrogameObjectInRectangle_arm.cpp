@@ -5,31 +5,7 @@
 // pixels, one u64 per row, bit 0 at the left. Columns outside the rectangle
 // are shifted out of each row before testing it.
 
-typedef unsigned char u8;
-typedef unsigned long long MaskRow;
-
-// One frame of an object's contact mask.
-struct ContactMask {
-    MaskRow rows[64];
-};
-
-// The fields of a microgame object this routine reads (0x2a14 bytes in all).
-// Positions are 20.12 fixed point.
-struct MicrogameObject {
-    u8 header[8];
-    int x, y;                      // 0x08: centre of the object
-    u8 motionState[0x40];
-    int index;                     // 0x50: object number in the microgame (0-14)
-    int art;                       // 0x54: which of the object's 4 arts is shown
-    u8 animationState[8];
-    int frame;                     // 0x60: current frame of that art (0-3)
-    u8 animationTiming[0x8c];
-    ContactMask masks[4][5];       // 0xf0: [art][frame]; frame 4 is all frames ORed
-};
-
-#define OFFSET_OF(type, field) ((int)&((type *)0)->field)
-typedef char CheckIndexOffset[OFFSET_OF(MicrogameObject, index) == 0x50 ? 1 : -1];
-typedef char CheckMaskOffset[OFFSET_OF(MicrogameObject, masks) == 0xf0 ? 1 : -1];
+#include "wwdiy/microgame.h"
 
 // Size class of an object (0 = 16x16 ... 3 = 64x64), from the microgame data.
 extern "C" int target_02030fec(u8 *game, int objectIndex);

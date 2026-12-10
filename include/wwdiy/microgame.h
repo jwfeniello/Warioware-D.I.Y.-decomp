@@ -28,7 +28,7 @@ enum Motion {
     MOTION_TRAVELLING = 2,  // moves towards targetX/targetY
     MOTION_WANDERING = 3,
     MOTION_FOLLOWING = 4,
-    MOTION_LOCKED = 5
+    MOTION_LOCKED = 5       // ignores MoveObject actions
 };
 
 // One microgame object (0x2a14 bytes).
@@ -38,9 +38,11 @@ typedef struct MicrogameObject {
     int x, y;                      // 0x08: centre
     int offsetX, offsetY;          // 0x10: from the parent when attached
     int motion;                    // 0x18: enum Motion
-    int speed, parent, targetX, targetY;
-    int movementArgs[6];           // 0x2c
-    u16 angle, reserved46;         // 0x44
+    int speed;                     // 0x1c: index into the speed table
+    int parent;                    // 0x20
+    int targetX, targetY;          // 0x24: whole pixels
+    int movementArgs[6];           // 0x2c: MoveInArea arguments
+    u16 angle, reserved46;         // 0x44: 0x10000 = full turn
     int velocityX, velocityY;      // 0x48
     int index;                     // 0x50: object number (0-14)
     int art, playback, rate, frame, elapsed;  // 0x54
@@ -75,15 +77,44 @@ typedef struct NibblePair {
     int low, high;
 } NibblePair;
 
-// Sounds queued by actions this frame, with the x position of their source.
+// Sounds queued by actions, with the x position of their source. The count
+// keeps rising and wraps around the eight slots.
 typedef struct SoundQueue {
     int count, soundIds[8], x[8];
 } SoundQueue;
 
+#ifdef __cplusplus
+// The screen object that plays microgame effects; only the slot used by the
+// engine is named.
+struct Display {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void slot11();
+    virtual void slot12();
+    virtual void slot13();
+    virtual void slot14();
+    virtual void slot15();
+    virtual void slot16();
+    virtual void slot17();
+    virtual void effect(int kind, int argument);  // slot 18
+};
+#else
+typedef struct Display Display;
+#endif
+
 // The state of a running microgame.
 typedef struct MicrogameRuntime {
     u8 *game;                                // 0x00: loaded microgame data
-    void *display;                           // 0x04: vtable slot 18 shows an effect
+    Display *display;                        // 0x04
     int clock[2];                            // 0x08: microgame timer
     u8 reserved10[0x17];
     u8 effectShown;                          // 0x27
