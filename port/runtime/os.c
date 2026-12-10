@@ -27,6 +27,7 @@ typedef struct {
     u32 ctx;
     void *fiber;
     int fresh;
+    u32 trace[8];  // return addresses when it last switched away (debugging)
 } ContextFiber;
 
 static ContextFiber fibers[64];
@@ -81,7 +82,31 @@ int HLE_FN(OS_SaveContext)(u32 ctx) {
     f->fiber = GetCurrentFiber();
     f->fresh = 0;
     DS32(ctx + CTX_CPSR) = os_cpsr;
+    if (port_verbose) {
+        // Remember where this thread stopped (return addresses into game code).
+        u32 *sp = (u32 *)__builtin_frame_address(0);
+        int n = 0;
+        extern u32 game_code_lo_, game_code_hi_;
+        u32 *top = (u32 *)((NT_TIB *)NtCurrentTeb())->StackBase;
+        for (int i = 0; sp + i < top && n < 8; ++i)
+            if (sp[i] >= game_code_lo_ && sp[i] < game_code_hi_) f->trace[n++] = sp[i];
+        while (n < 8) f->trace[n++] = 0;
+    }
     return 0;
+}
+
+void os_dump_threads(void) {
+    int describe(u32 pc, char *out, size_t n);
+    for (int i = 0; i < 64; ++i) {
+        if (!fibers[i].ctx || !fibers[i].trace[0]) continue;
+        char line[1024] = "", name[300];
+        for (int k = 0; k < 5 && fibers[i].trace[k]; ++k) {
+            describe(fibers[i].trace[k], name, sizeof name);
+            strncat(line, " < ", sizeof line - strlen(line) - 1);
+            strncat(line, name, sizeof line - strlen(line) - 1);
+        }
+        port_log("  thread %08x waits in%s", fibers[i].ctx, line);
+    }
 }
 
 void HLE_FN(OS_LoadContext)(u32 ctx) {

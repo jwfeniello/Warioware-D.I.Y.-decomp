@@ -7,6 +7,7 @@
 #include "ds.h"
 
 #define SENTINEL 0xfffffff0u
+volatile u32 arm_current_pc;
 
 typedef struct {
     u32 r[16];
@@ -70,7 +71,8 @@ static void branch(Arm *s, u32 target, int link) {
         return;
     }
     const PortFunc *f = port_find(target & ~1u);
-    int interp_here = f ? f->kind == FN_INTERP : (port_containing(target & ~1u) != 0);
+    int port_is_interp(const PortFunc *f);
+    int interp_here = f ? port_is_interp(f) : (port_containing(target & ~1u) != 0);
     if (interp_here) {
         s->t = target & 1;
         s->r[15] = target & ~1u;
@@ -412,10 +414,13 @@ u64 arm_run(u32 addr, const u32 *args, int nargs) {
     s.t = addr & 1;
     s.r[15] = addr & ~1u;
     if (s.t) port_fatal("interpreter: Thumb code at %08x is not supported", addr);
+    u32 saved_pc = arm_current_pc;
     while (s.r[15] != SENTINEL) {
         if (s.t) port_fatal("interpreter: switched to Thumb at %08x", s.r[15]);
+        arm_current_pc = s.r[15];
         exec_arm(&s, rd32(s.r[15]));
     }
+    arm_current_pc = saved_pc;
     return (u64)s.r[1] << 32 | s.r[0];
 }
 

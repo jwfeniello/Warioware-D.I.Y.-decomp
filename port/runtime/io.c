@@ -131,13 +131,15 @@ static void sqrt_update(void) {
 // ---- DMA ----
 void card_dma_start(int channel);  // card.c
 
-static void dma_run(int ch) {
+static void dma_run(int ch, int at_vblank) {
     u32 base = 0xb0 + ch * 12;
     u32 cnt = R32(base + 8);
     if (!(cnt & 0x80000000u)) return;
     u32 timing = cnt >> 27 & 7;
     if (timing == 5) { card_dma_start(ch); return; }  // waits for the card
-    if (timing != 0) return;  // V/H-blank or display-synchronised: done at once is close enough for 2D loads
+    if (timing == 1 && !at_vblank) return;  // runs at the next vertical blank (io_vblank)
+    // H-blank, display-synchronised and the rest: at once, which is close
+    // enough for the 2D uploads the game makes with them.
     u32 src = R32(base), dst = R32(base + 4);
     // Below 0x02000000 is ITCM and its mirrors (the SDK's dummy DMA uses 0).
     if (src < 0x02000000) src = 0x01ff8000 + (src & 0x7fff);
@@ -224,7 +226,7 @@ static void after_write(u32 addr, u32 old_if) {
         return;
     }
     if (off >= 0xb0 && off < 0xe0) {
-        dma_run((off - 0xb0) / 12);
+        dma_run((off - 0xb0) / 12, 0);
     } else if (off >= 0x100 && off < 0x110) {
         for (int i = 0; i < 4; ++i) {
             u16 control = R16(0x102 + 4 * i), reload = R16(0x100 + 4 * i);
@@ -388,9 +390,16 @@ static LONG CALLBACK fault(EXCEPTION_POINTERS *e) {
         u32 addr = (u32)e->ExceptionRecord->ExceptionInformation[1];
         int inside = (addr >= IO_BASE && addr < IO_BASE + IO_PAGES * 0x1000) || (addr >= FIFO_BASE && addr < FIFO_BASE + 0x1000);
         if (!inside) return EXCEPTION_CONTINUE_SEARCH;
-        if (trace < 0) trace = getenv("WWDIY_IOTRACE") != 0;
-        if (trace) port_log("io %s %08x at eip %08lx", e->ExceptionRecord->ExceptionInformation[0] ? "write" : "read", addr,
-                            e->ContextRecord->Eip);
+        if (trace < 0) trace = getenv("WWDIY_IOTRACE") ? atoi(getenv("WWDIY_IOTRACE")) : 0;
+        static u32 trace_addr = 1;
+        if (trace_addr == 1) trace_addr = getenv("WWDIY_IOTRACE_ADDR") ? (u32)strtoul(getenv("WWDIY_IOTRACE_ADDR"), 0, 16) : 0;
+        if (trace && (!trace_addr || (addr & ~3u) == (trace_addr & ~3u))) {
+            int describe(u32 pc, char *out, size_t n);
+            char where[300] = "?";
+            if (trace > 1) describe(e->ContextRecord->Eip, where, sizeof where);
+            port_log("io %s %08x at eip %08lx %s", e->ExceptionRecord->ExceptionInformation[0] ? "write" : "read", addr,
+                     e->ContextRecord->Eip, where);
+        }
         if (emulate(e->ContextRecord, addr)) return EXCEPTION_CONTINUE_EXECUTION;
         // Anything else: run it on the real page, filled from the storage.
         if (stepping) port_fatal("nested I/O access at %08x", addr);
@@ -446,4 +455,6 @@ void io_raise_irq(u32 mask) { io_if |= mask; }
 // Called by the host at the start of each frame's vertical blank.
 void io_vblank(void) {
     if (R16(4) & 8) io_if |= 1;
+    for (int ch = 0; ch < 4; ++ch)
+        if ((R32(0xb8 + ch * 12) >> 27 & 7) == 1) dma_run(ch, 1);
 }

@@ -33,15 +33,21 @@ void HLE_FN(MIi_CpuCopyFast)(const void *src, void *dst, u32 size) { memmove(dst
 void HLE_FN(MI_CpuFill8)(void *dst, u8 data, u32 size) { memset(dst, data, size); }
 void HLE_FN(MI_CpuCopy8)(const void *src, void *dst, u32 size) { memmove(dst, src, size); }
 
+// LZ77 as the SDK reads it: type 0x10, or the extended 0x11 format with
+// longer runs (MI_UncompressLZ8 accepts both).
 static void lz10(const u8 *src, u8 *dst) {
+    int ex = src[0] == 0x11;
     u32 size = src[1] | src[2] << 8 | src[3] << 16, out = 0;
     src += 4;
     while (out < size) {
         u8 flags = *src++;
         for (int b = 0; b < 8 && out < size; ++b) {
             if (flags & (0x80 >> b)) {
-                u32 len = (src[0] >> 4) + 3, disp = ((src[0] & 15) << 8 | src[1]) + 1;
-                src += 2;
+                u32 len, disp;
+                if (!ex) { len = (src[0] >> 4) + 3; disp = ((src[0] & 15) << 8 | src[1]) + 1; src += 2; }
+                else if ((src[0] >> 4) == 0) { len = ((src[0] & 15) << 4 | src[1] >> 4) + 0x11; disp = ((src[1] & 15) << 8 | src[2]) + 1; src += 3; }
+                else if ((src[0] >> 4) == 1) { len = ((src[0] & 15) << 12 | src[1] << 4 | src[2] >> 4) + 0x111; disp = ((src[2] & 15) << 8 | src[3]) + 1; src += 4; }
+                else { len = (src[0] >> 4) + 1; disp = ((src[0] & 15) << 8 | src[1]) + 1; src += 2; }
                 while (len-- && out < size) { dst[out] = dst[out - disp]; ++out; }
             } else {
                 dst[out++] = *src++;

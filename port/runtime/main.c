@@ -12,6 +12,8 @@
 #include "port_symbols.h"
 
 int port_verbose;
+void port_backtrace(u32 esp);
+int describe(u32 pc, char *out, size_t n);
 static volatile u64 watchdog_frames;
 extern volatile int os_irq_injected;
 extern int os_irq_mode;
@@ -89,10 +91,34 @@ static const PortFunc *search(u32 addr, int containing) {
 const PortFunc *port_find(u32 addr) { return search(addr & ~1u, 0); }
 const PortFunc *port_containing(u32 addr) { return search(addr & ~1u, 1); }
 
+// WWDIY_INTERP="4,0x021deaa4": run these modules (small numbers) or
+// functions (addresses) in the interpreter, to compare against native code.
+int port_is_interp(const PortFunc *f) {
+    if (f->kind == FN_INTERP) return 1;
+    static char spec[1024];
+    static int loaded_spec = -1;
+    if (loaded_spec < 0) {
+        const char *s = getenv("WWDIY_INTERP");
+        loaded_spec = s != 0;
+        if (s) snprintf(spec, sizeof spec, ",%s,", s);
+    }
+    if (!loaded_spec || f->kind != FN_NATIVE) return 0;
+    // Ranges: r<lo>-<hi> (hex DS addresses), e.g. r02000000-02050000.
+    for (const char *r = strstr(spec, ",r"); r; r = strstr(r + 1, ",r")) {
+        unsigned lo = 0, hi = 0;
+        if (sscanf(r + 2, "%x-%x", &lo, &hi) == 2 && f->addr >= lo && f->addr < hi) return 1;
+    }
+    char key[32];
+    snprintf(key, sizeof key, ",%d,", f->module);
+    if (strstr(spec, key)) return 1;
+    snprintf(key, sizeof key, ",0x%08x,", f->addr);
+    return strstr(spec, key) != 0;
+}
+
 void *port_native(u32 addr) {
     if (addr < 0x01ff8000 || addr >= 0x02800000) return DSPTR(addr);  // a native pointer
     const PortFunc *f = port_find(addr);
-    if (f && f->kind != FN_INTERP) return f->native;
+    if (f && !port_is_interp(f)) return f->native;
     return DSPTR(addr);  // the trampoline (interpreter or native)
 }
 
@@ -141,13 +167,61 @@ void port_install_module(int module) {
             u32 o = at - SHADOW_BASE;
             if (!shadow_mark[o >> 2]) { *(u32 *)(shadow + (o & ~3u)) = DS32(at & ~3u); shadow_mark[o >> 2] = 1; }
             DS8(at) = 0xc3;
-        } else if (f->kind == FN_INTERP) patch(at, 0xe8, (void *)interp_thunk);  // call: thunk sees the address
+        } else if (port_is_interp(f)) patch(at, 0xe8, (void *)interp_thunk);  // call: thunk sees the address
         else patch(at, 0xe9, f->native);                                 // jmp
     }
     install_entries(module);
 }
 
 void port_unload_module(int module) { loaded[module] = 0; }
+
+static void *(*alloc_native)(u32, u32, u32, u32);
+static void (*free_native)(u32, u32, u32, u32);
+// Outstanding allocations (debugging leaks): pointer, size, caller.
+static struct { u32 p, size, caller; } live[8192];
+static int live_n;
+static u64 live_bytes;
+void alloc_report(void) {
+    port_log("heap debug: %d blocks, %llu bytes outstanding", live_n, (unsigned long long)live_bytes);
+    // Totals per caller, largest first (simple selection).
+    static u32 callers[256], totals[256];
+    int nc = 0;
+    for (int i = 0; i < live_n; ++i) {
+        int k = 0;
+        while (k < nc && callers[k] != live[i].caller) ++k;
+        if (k == nc && nc < 256) { callers[nc] = live[i].caller; totals[nc++] = 0; }
+        if (k < nc) totals[k] += live[i].size;
+    }
+    for (int r = 0; r < 6; ++r) {
+        int best = -1;
+        for (int k = 0; k < nc; ++k) if (totals[k] && (best < 0 || totals[k] > totals[best])) best = k;
+        if (best < 0) break;
+        char name[300] = "?";
+        describe(callers[best], name, sizeof name);
+        port_log("   %8u bytes from %s", totals[best], name);
+        totals[best] = 0;
+    }
+}
+static void free_debug(u32 p, u32 b, u32 c, u32 d) {
+    for (int i = 0; i < live_n; ++i)
+        if (live[i].p == p) { live_bytes -= live[i].size; live[i] = live[--live_n]; break; }
+    free_native(p, b, c, d);
+}
+static void *alloc_debug(u32 size, u32 b, u32 c, u32 d) {
+    void *p = alloc_native(size, b, c, d);
+    if (p && live_n < 8192) {
+        live[live_n].p = (u32)(uintptr_t)p;
+        live[live_n].size = size;
+        live[live_n].caller = (u32)(uintptr_t)__builtin_return_address(0);
+        ++live_n;
+        live_bytes += size;
+    }
+    if (!p) {
+        port_log("allocation of %u bytes (%x) failed", size, b);
+        port_backtrace((u32)(uintptr_t)__builtin_frame_address(0));
+    }
+    return p;
+}
 
 extern const u32 port_entries[][2];
 extern const int port_entry_count;
@@ -281,6 +355,56 @@ static void dump_bmp(const char *path) {
 
 enum { CYCLES_PER_FRAME = 560190, VBLANK_START = 192 * 2130 };
 
+// Scripted input for headless runs, one event per line:
+//   <frame> tap <x> <y> [frames]     touch the lower screen
+//   <frame> key <A|B|X|Y|L|R|START|SELECT|UP|DOWN|LEFT|RIGHT> [frames]
+//   <frame> shot                     save a screenshot (--shots prefix)
+typedef struct { u64 frame; int kind, x, y, len; u16 key; } Event;
+static Event script[512];
+static int script_count;
+static const char *shot_prefix;
+static void dump_bmp(const char *path);
+
+static void load_script(const char *path) {
+    FILE *f = fopen(path, "r");
+    if (!f) port_fatal("cannot read script %s", path);
+    char line[256];
+    static const char *names[] = {"A", "B", "SELECT", "START", "RIGHT", "LEFT", "UP", "DOWN", "R", "L", "X", "Y"};
+    while (fgets(line, sizeof line, f) && script_count < 512) {
+        Event e = {0};
+        char what[32] = "", arg[32] = "";
+        unsigned long long fr;
+        if (sscanf(line, "%llu %31s", &fr, what) < 2) continue;
+        e.frame = fr;
+        e.len = 4;
+        if (!strcmp(what, "tap")) { e.kind = 1; sscanf(line, "%*u %*s %d %d %d", &e.x, &e.y, &e.len); }
+        else if (!strcmp(what, "key")) {
+            e.kind = 2;
+            sscanf(line, "%*u %*s %31s %d", arg, &e.len);
+            for (int i = 0; i < 12; ++i) if (!strcmp(arg, names[i])) e.key = (u16)(1u << i);
+        } else if (!strcmp(what, "shot")) e.kind = 3;
+        script[script_count++] = e;
+    }
+    fclose(f);
+}
+
+static void run_script(u64 n) {
+    for (int i = 0; i < script_count; ++i) {
+        Event *e = &script[i];
+        if (e->kind == 1) {
+            if (n == e->frame) { host_touch = 1; host_touch_x = e->x; host_touch_y = e->y; }
+            if (n == e->frame + (u64)e->len) host_touch = 0;
+        } else if (e->kind == 2) {
+            if (n == e->frame) host_keys |= e->key;
+            if (n == e->frame + (u64)e->len) host_keys &= ~e->key;
+        } else if (e->kind == 3 && n == e->frame && shot_prefix) {
+            char path[512];
+            snprintf(path, sizeof path, "%s%06llu.bmp", shot_prefix, (unsigned long long)n);
+            dump_bmp(path);
+        }
+    }
+}
+
 // Run the hardware for one frame, giving the CPU back whenever an interrupt
 // it can take is pending.
 static u64 frame_count;
@@ -313,6 +437,7 @@ static void run_frame(void) {
     }
     ++frame_count;
     watchdog_frames = frame_count;
+    if (getenv("WWDIY_ALLOCDEBUG") && frame_count % 300 == 0) { void alloc_report(void); alloc_report(); }
     {
         extern int ppu_debug, ppu_opaque[2][5];
         ppu_debug = port_verbose;
@@ -333,6 +458,35 @@ static void run_frame(void) {
         port_log("  opaque pixels A: %d %d %d %d obj %d | B: %d %d %d %d obj %d", ppu_opaque[0][0], ppu_opaque[0][1],
                  ppu_opaque[0][2], ppu_opaque[0][3], ppu_opaque[0][4], ppu_opaque[1][0], ppu_opaque[1][1], ppu_opaque[1][2],
                  ppu_opaque[1][3], ppu_opaque[1][4]);
+        port_log("  A: DISPCNT %08x BG %04x %04x %04x %04x BLD %04x %04x %04x | B: DISPCNT %08x BG %04x %04x %04x %04x BLD %04x %04x %04x",
+                 io_read(0x04000000, 4), io_read(0x04000008, 2), io_read(0x0400000a, 2), io_read(0x0400000c, 2), io_read(0x0400000e, 2),
+                 io_read(0x04000050, 2), io_read(0x04000052, 2), io_read(0x04000054, 2),
+                 io_read(0x04001000, 4), io_read(0x04001008, 2), io_read(0x0400100a, 2), io_read(0x0400100c, 2), io_read(0x0400100e, 2),
+                 io_read(0x04001050, 2), io_read(0x04001052, 2), io_read(0x04001054, 2));
+        if (getenv("WWDIY_OAM")) {
+            for (int i = 0; i < 128; ++i) {
+                u32 a = 0x07000000 + 8 * i;
+                if ((DS16(a) & 0x300) == 0x200) continue;
+                port_log("    oam %3d: %04x %04x %04x", i, DS16(a), DS16(a + 2), DS16(a + 4));
+            }
+        }
+        port_log("  arenas lo: main %08x ex %08x itcm %08x dtcm %08x | hi: main %08x ex %08x itcm %08x dtcm %08x",
+                 DS32(0x027ffda0), DS32(0x027ffda4), DS32(0x027ffda8), DS32(0x027ffdac),
+                 DS32(0x027ffdc4), DS32(0x027ffdc8), DS32(0x027ffdcc), DS32(0x027ffdd0));
+        {
+            u32 tp = 0x021d6674, bufs = DS32(tp + 16), idx = DS16(tp + 12);
+            port_log("  touch gate 021a2b3c: %02x %02x %02x %02x %02x %02x %02x %02x", DS8(0x021a2b3c), DS8(0x021a2b3d),
+                     DS8(0x021a2b3e), DS8(0x021a2b3f), DS8(0x021a2b40), DS8(0x021a2b41), DS8(0x021a2b42), DS8(0x021a2b43));
+            u32 tt = 0x020c97d8;
+            port_log("  touch tracker: cur %d count %d latest %u,%u touch %u valid %u pressed %u released %u paused %u idle %d",
+                     (s32)DS32(tt), (s32)DS32(tt + 4), DS16(tt + 0x808), DS16(tt + 0x80a), DS16(tt + 0x80c), DS16(tt + 0x80e),
+                     DS8(tt + 0x810), DS8(tt + 0x811), DS8(tt + 0x812), (s32)DS32(tt + 0x818));
+            port_log("  tp: state %u index %u bufs %08x size %u calib %u err %x cmd %x | latest %04x %04x %04x %04x | sys %08x",
+                     DS16(tp + 50), idx, bufs, DS16(tp + 20), DS16(tp + 48), DS16(tp + 52), DS16(tp + 54),
+                     bufs ? DS16(bufs + idx * 8) : 0, bufs ? DS16(bufs + idx * 8 + 2) : 0, bufs ? DS16(bufs + idx * 8 + 4) : 0,
+                     bufs ? DS16(bufs + idx * 8 + 6) : 0, DS32(0x027fffaa));
+        }
+        { void os_dump_threads(void); os_dump_threads(); }
         port_log("  VRAMCNT %08x %08x BG0CNT %04x BG0 ofs %04x,%04x | nonzero words: BG %d OBJ %d, visible OAM %d, palette %d",
                  io_read(0x04000240, 4), io_read(0x04000244, 4), io_read(0x04000008, 2), io_read(0x04000010, 2),
                  io_read(0x04000012, 2), bg, obj, oam, pal);
@@ -352,7 +506,7 @@ const PortFunc *native_owner(u32 pc) {
 #include <dbghelp.h>
 // The function containing a native address, from the PDB (all game and
 // library functions are public symbols there).
-static int describe(u32 pc, char *out, size_t n) {
+int describe(u32 pc, char *out, size_t n) {
     static int ready;
     if (!ready) {
         char dir[MAX_PATH];
@@ -401,13 +555,18 @@ static LONG CALLBACK crash(EXCEPTION_POINTERS *e) {
     describe(pc, name, sizeof name);
     fprintf(stderr, "crash %08lx at %08x %s, address %08lx\n", code, pc, name,
             (unsigned long)e->ExceptionRecord->ExceptionInformation[1]);
+    extern volatile u32 arm_current_pc;
+    if (arm_current_pc) {
+        const PortFunc *g = port_containing(arm_current_pc);
+        fprintf(stderr, "  interpreter at %08x (%s +%x)\n", arm_current_pc, g ? g->name : "?", g ? arm_current_pc - g->addr : 0);
+    }
     port_backtrace(e->ContextRecord->Esp);
     fflush(stderr);
     ExitProcess(3);
     return EXCEPTION_CONTINUE_SEARCH;
 }
 
-static int describe(u32 pc, char *out, size_t n);
+int describe(u32 pc, char *out, size_t n);
 void port_backtrace(u32 esp);
 
 // If no frame finishes for a few seconds, report where the CPU is spinning.
@@ -447,7 +606,9 @@ static DWORD WINAPI watchdog(void *unused) {
 extern volatile int os_irq_injected;
 extern int os_irq_mode;
 void irq_inject_entry(void);
-static u32 game_code_lo, game_code_hi;
+u32 game_code_lo_, game_code_hi_;
+#define game_code_lo game_code_lo_
+#define game_code_hi game_code_hi_
 static DWORD WINAPI preempt(void *unused) {
     (void)unused;
     for (;;) {
@@ -483,6 +644,8 @@ int main(int argc, char **argv) {
     for (int i = 1; i < argc; ++i) {
         if (!strcmp(argv[i], "--frames") && i + 1 < argc) frames = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--dump") && i + 1 < argc) dump = argv[++i];
+        else if (!strcmp(argv[i], "--script") && i + 1 < argc) load_script(argv[++i]);
+        else if (!strcmp(argv[i], "--shots") && i + 1 < argc) shot_prefix = argv[++i];
         else if (!strcmp(argv[i], "-v")) port_verbose = 1;
         else if (!strcmp(argv[i], "-vv")) port_verbose = 2;
         else rom_path = argv[i];
@@ -497,6 +660,12 @@ int main(int argc, char **argv) {
     boot_load();
     port_log("boot: ARM9 loaded");
     port_install_module(MOD_MAIN);
+    if (getenv("WWDIY_ALLOCDEBUG")) {
+        alloc_native = (void *(*)(u32, u32, u32, u32))port_find(0x02002730)->native;
+        patch(0x02002730, 0xe9, (void *)alloc_debug);
+        free_native = (void (*)(u32, u32, u32, u32))port_find(0x0200274c)->native;
+        patch(0x0200274c, 0xe9, (void *)free_debug);
+    }
     port_install_module(MOD_ITCM);
     port_install_module(MOD_DTCM);
     if (getenv("WWDIY_PEEK")) {
@@ -539,6 +708,7 @@ int main(int argc, char **argv) {
     QueryPerformanceFrequency(&freq);
     QueryPerformanceCounter(&last);
     for (u64 n = 0; frames < 0 || (s64)n < frames; ++n) {
+        run_script(n);
         if (window) {
             MSG msg;
             while (PeekMessageA(&msg, 0, 0, 0, PM_REMOVE)) {
@@ -561,5 +731,21 @@ int main(int argc, char **argv) {
         }
     }
     if (dump) dump_bmp(dump);
+    if (getenv("WWDIY_MEMDUMP")) {
+        // VRAM windows, palettes, OAM and registers, for offline inspection.
+        FILE *f = fopen(getenv("WWDIY_MEMDUMP"), "wb");
+        if (f) {
+            extern u8 io_shadow[];
+            fwrite(DSPTR(0x06000000), 1, 0x80000, f);
+            fwrite(DSPTR(0x06200000), 1, 0x20000, f);
+            fwrite(DSPTR(0x06400000), 1, 0x40000, f);
+            fwrite(DSPTR(0x06600000), 1, 0x20000, f);
+            fwrite(DSPTR(0x05000000), 1, 0x800, f);
+            fwrite(DSPTR(0x07000000), 1, 0x800, f);
+            fwrite(io_shadow, 1, 0x2000, f);
+            fwrite(DSPTR(0x02000000), 1, 0x400000, f);
+            fclose(f);
+        }
+    }
     return 0;
 }

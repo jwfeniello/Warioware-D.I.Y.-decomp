@@ -251,6 +251,63 @@ def widen_return(text, name):
     return text
 
 
+def tail_return(text, name, cpp=False):
+    """A function decompiled as `void` whose last statement is a call: on ARM
+    its caller still receives that call's result in r0 (a tail call), and
+    callers rely on it. Return the call's result."""
+    pattern = re.compile(r'\bvoid\s+(' + re.escape(name) + r'\s*\()')
+    for d in re.finditer(r'\b' + re.escape(name) + r'\s*\(', text):
+        end = _paren_end(text, d.end() - 1)
+        k = end
+        while 0 <= k < len(text) and text[k] in ' \t\r\n':
+            k += 1
+        if end < 0 or k >= len(text) or text[k] != '{':
+            continue
+        if not re.search(r'\bvoid\s+$', text[:d.start()]):
+            return text
+        close = _block_end(text, k) - 1  # the closing brace
+        body = text[k + 1:close].rstrip()
+        if not body.endswith(';'):
+            return text
+        start = max(body.rfind(';', 0, len(body) - 1), body.rfind('{'), body.rfind('}')) + 1
+        last = body[start:-1].strip()
+        if not re.fullmatch(r'(?:\([^()]*\)\s*)?target_[0-9a-f]{8}\s*\(.*\)', last, re.S):
+            return text
+        # Call through a pointer typed to return int: whatever the callee is
+        # declared as, what it leaves in EAX is what our caller receives.
+        call = re.match(r'(?:\([^()]*\)\s*)?(target_[0-9a-f]{8})\s*(\(.*\))', last, re.S)
+        typed = '(int (*)(...))' if cpp else '(int (*)())'
+        new_body = body[:start] + f'\n  return ({typed}{call.group(1)}){call.group(2)};'
+        text = text[:k + 1] + new_body + '\n' + text[close:]
+        return pattern.sub(r'int \1', text)
+    return text
+
+
+def widen_declarations(prelude):
+    """The same for the prototypes a source declares for the functions it
+    calls: a `u8 bytes` parameter in a decompiled prototype would truncate a
+    value the ARM code passes whole (a 0x800-byte copy became 0 bytes)."""
+    out, pos = [], 0
+    for m in re.finditer(r'\btarget_[0-9a-f]{8}\s*\(', prelude):
+        if m.start() < pos:
+            continue
+        end = _paren_end(prelude, m.end() - 1)
+        if end < 0:
+            continue
+        params = split_args(prelude[m.end():end - 1])
+        new = []
+        for p in params:
+            if '*' in p or '[' in p or '(' in p or not p:
+                new.append(p)
+                continue
+            p2 = re.sub(NARROW_UNSIGNED, 'unsigned int', p)
+            new.append(re.sub(NARROW_SIGNED, 'int', p2))
+        out.append(prelude[pos:m.end()] + ', '.join(new) + ')')
+        pos = end
+    out.append(prelude[pos:])
+    return ''.join(out)
+
+
 def widen_params(body, impl):
     """A parameter is a whole ARM register: MWCC leaves extending a narrow
     argument to the caller and never truncates it again, and decompiled
@@ -274,7 +331,7 @@ def widen_params(body, impl):
     return body[:m.end()] + ', '.join(out) + body[end - 1:]
 
 
-def fill_passthrough(prelude, body, own_params, cpp):
+def fill_passthrough(prelude, body, own_params, cpp, dropped=None):
     """ARM passes r0-r3 through untouched: decompiled code often calls a
     function with fewer arguments than it takes, relying on the caller's own
     arguments still being in those registers. Spell them out."""
@@ -293,6 +350,8 @@ def fill_passthrough(prelude, body, own_params, cpp):
         if end < 0:
             continue
         args = split_args(body[m.end():end - 1])
+        if known is not None and len(args) < known and dropped is not None:
+            dropped.append(m.group(1))
         if len(args) >= arity:
             continue
         # A missing argument is whatever the caller itself received in that
@@ -329,9 +388,17 @@ def function_unit(f):
         prelude, body = found
     body = widen_params(body, f.impl)
     prelude = widen_params(prelude, f.impl)
+    prelude = widen_declarations(prelude)
     own = definition_params(body, f.impl)
-    prelude, body = fill_passthrough(prelude, body, own if isinstance(own, list) else [], f.path.suffix == '.cpp')
+    dropped = []
+    prelude, body = fill_passthrough(prelude, body, own if isinstance(own, list) else [], f.path.suffix == '.cpp', dropped)
+    if dropped and not os.environ.get('PORT_GUESS_ARGS'):
+        # The argument lives in a register the C does not say how it was
+        # set (r0 often holds something the caller loaded just before):
+        # only the retail code knows. The interpreter runs it exactly.
+        return None, 'call drops arguments (runs in the interpreter)'
     text = prelude + '\n' + body + '\n'
+    text = tail_return(text, f.impl, f.path.suffix == '.cpp')
     text = widen_return(text, f.impl)
     # Hardware registers: MWCC re-reads them in a polling loop either way, but
     # a native compiler would hoist a plain load out of it.

@@ -226,10 +226,11 @@ void arm7_receive(u32 word) {
 
 // Once per frame, besides sound: buttons and touch-panel auto-sampling.
 void arm7_input_frame(void) {
-    u16 xy = 0x08;                     // active low: debug button up
-    if (!(host_keys & 1024)) xy |= 1;  // X up
-    if (!(host_keys & 2048)) xy |= 2;  // Y up
-    if (!host_touch) xy |= 0x40;       // pen up
+    // As the ARM7 stores them, already in KEYINPUT's layout (the game ORs
+    // this into KEYINPUT): X bit 10, Y bit 11, debug bit 13; 1 = released.
+    u16 xy = 1u << 13;
+    if (!(host_keys & 1024)) xy |= 1u << 10;
+    if (!(host_keys & 2048)) xy |= 1u << 11;
     DS16(0x027fffa8) = xy;
     if (tp_auto)
         for (int i = 0; i < tp_per_frame; ++i) {

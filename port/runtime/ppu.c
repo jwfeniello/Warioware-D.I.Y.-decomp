@@ -1,5 +1,6 @@
 // The DS 2D graphics engines (A and B), drawn once per frame from the real
 // VRAM, palette, OAM and registers the game wrote. Written from GBATEK.
+#include <stdlib.h>
 #include <string.h>
 #include "ds.h"
 extern u8 io_shadow[];
@@ -50,7 +51,7 @@ void vram_cnt_write(int b, u8 cnt) {
     u32 size = bank_size[b];
     if (bank_addr[b]) {
         memcpy(store[b], DSPTR(bank_addr[b]), size);
-        memset(DSPTR(bank_addr[b]), 0, size);
+        if (getenv("WWDIY_VRAMZERO")) memset(DSPTR(bank_addr[b]), 0, size);
     }
     bank_cnt[b] = cnt;
     bank_addr[b] = bank_location(b, cnt);
