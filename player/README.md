@@ -35,8 +35,27 @@ Two porting details are handled in `build.py`: `#pragma pack(4)` in
 DS), and a few m2c call sites that relied on ARM registers passing through
 unchanged get their arguments spelled out (`PASSTHROUGH`).
 
+## Sound
+
+Sound runs through the same code as on the DS, natively:
+
+| Layer | Source | How we know it is right |
+| --- | --- | --- |
+| Microgame music and effects (`PlayMicrogameMusicStep`, `SetSoundPlayerPanFromPosition`, the OK/NG voices) | the decomp (`src/`) | it is the game's code |
+| NitroSystem sound archive player, SDK sound commands (ARM9) | Nintendo's NITRO-System 2007-11-26 and NitroSDK 4.2 plus 9 sources | the versions this game links |
+| Sound driver: sequencer, envelopes, LFO, channels (ARM7) | `tools/NitroSDK/libraries/snd/src/ARM7` + the SDK's shared files | `player/sound/check_arm7_driver.py`: all 100 driver functions the game links are byte-identical to the game's ARM7 code (the ROM's ARM7 binary is the official `mongoose_sub` component) |
+| Sound chip (16 channels, PCM/ADPCM/PSG/noise, timers, volume/pan, 10-bit mix) | `player/sound/chip.c`, written from GBATEK | the only part modelled rather than taken from the game |
+
+The two CPUs' halves talk through direct calls instead of the PXI FIFO; the
+driver runs on the DS's exact schedule (every 0xAA8 OS ticks = 170.5
+samples at 32728 Hz). Audio is the sound archive from your ROM
+(`extract/usa/files/Sound/DSMIO_NTR_Sound_US.sdat`).
+
+Building the sound needs the official SDK archives (set `WWDIY_SDK_ARCHIVE`,
+default `D:/TWL-SDK-Archive/download`); they are unpacked into `build/sdk`
+and never committed. `--wav out.wav` records a headless run's audio.
+
 ## Not yet
 
-Sound and music, screen effects, the bottom screen, and the intro/outro
-around a microgame. Headless testing: `--frames N [--dump out.bmp] [--seed S]`,
+Screen effects, the bottom screen, and the intro/outro around a microgame. Headless testing: `--frames N [--dump out.bmp] [--seed S]`,
 with `WWDIY_TAPS=n` for random taps and `WWDIY_DEBUG=1` for object state.

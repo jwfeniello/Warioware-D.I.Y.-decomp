@@ -23,10 +23,19 @@ ZIG = ROOT / 'tools/python/ziglang/zig.exe'
 TARGET = 'x86-windows-gnu'
 
 # Engine entry points the host calls.
-ROOTS = [('itcm', 0x01ffae8c), ('itcm', 0x01ff9e48), ('itcm', 0x01ff9ccc), ('main', 0x020346c0)]
+ROOTS = [('itcm', 0x01ffae8c), ('itcm', 0x01ff9e48), ('itcm', 0x01ff9ccc), ('main', 0x020346c0),
+         # The microgame screen's sound methods (Display slots 15-17, 19, 20).
+         ('main', 0x02033c84), ('main', 0x02033ed4), ('main', 0x02033f14), ('main', 0x0203411c),
+         ('main', 0x02034144)]
+# Library code starts here in main; calls into it go to Nintendo's libraries
+# (sound) or to platform.c instead of the decomp.
+LIBRARY = 0x02088000
 # Library routines supplied by host/platform.c instead of the decomp.
 HOST = {0x020b3f68, 0x020b4174, 0x0209561c, 0x020b68d0, 0x020a7c48, 0x0208f860, 0x02032284,
-        0x02095568, 0x020a8c44}
+        0x02095568, 0x020a8c44,
+        0x02005ba4}  # PlaySoundEffect: m2c lost its arguments; host.cpp has it
+# Our symbol names that differ from the NitroSystem API name.
+LIBRARY_NAMES = {'SndPlayerSetTrackPan': 'NNS_SndPlayerSetTrackPan'}
 # Behaviour-checked (not byte-matching) sources for functions without an exact one.
 EXTRA = {
     0x01ff90e4: 'src/nonmatching/usa/scene/branches/mw_calls_typed_size_itcm_01ff90e4_usa_ResetMicrogameObjectState_arm.cpp',
@@ -60,7 +69,7 @@ def closure(parts, names):
         if k in seen:
             continue
         seen.add(k)
-        if k[1] not in HOST:
+        if k[1] not in HOST and not (k[0] == 'main' and k[1] >= LIBRARY):
             stack.extend(graph.get(k, ()))
     return sorted(k for k in seen if k[1] not in HOST)
 
@@ -96,6 +105,10 @@ def main():
     funcs = closure(parts, names)
     impl_of, units = {}, []
     for mod, a in funcs:
+        if mod == 'main' and a >= LIBRARY:
+            name = names[(mod, a)]
+            impl_of[a] = LIBRARY_NAMES.get(name, name)
+            continue
         if a in EXTRA:
             path = ROOT / EXTRA[a]
             impl = re.search(r'((?:itcm|main)_[0-9a-f]{8}_usa_\w+)\s*\(', path.read_text()).group(1)
@@ -125,6 +138,10 @@ def main():
         for old, new in PASSTHROUGH.get(impl, ()):
             assert old in text, (impl, old)
             text = text.replace(old, new)
+        # Some matching sources call an alias (target_XXXXXXXX_aNNN) of a
+        # function to steer the compiler; natively it is the function itself.
+        text = re.sub(r'^.*extern [^;]*target_[0-9a-f]{8}_a\d+\(.*\n', '', text, flags=re.M)
+        text = re.sub(r'(target_[0-9a-f]{8})_a\d+', r'\1', text)
         text = fake_io(text)
         data_refs |= set(re.findall(r'target_([0-9a-f]{8})', text))
         unit = gen / f'{impl}{path.suffix}'
@@ -156,6 +173,9 @@ def main():
     (gen / 'rom_data.c').write_text('\n'.join(data) + '\n')
     jobs.append(gen / 'rom_data.c')
     jobs += [ROOT / 'player/platform.c', ROOT / 'player/host.cpp']
+    sys.path.insert(0, str(ROOT / 'player/sound'))
+    import build_sound
+    sound_objs = build_sound.build()
     flags = ['-target', TARGET, '-O1', '-w', '-fwrapv', '-fno-strict-aliasing', '-fsigned-char',
              '-D__clz=__builtin_clz', '-Wno-error=implicit-int', '-Wno-error=implicit-function-declaration', '-Wno-error=int-conversion', '-Wno-error=incompatible-pointer-types', f'-I{ROOT / "include"}', f'-I{ROOT / "player"}', f'-I{ROOT}', *defines]
     objs = []
@@ -176,8 +196,10 @@ def main():
                 sys.exit(f'compile failed: {obj}\n{err}')
             objs.append(obj)
     exe = OUT / 'wwdiy_player.exe'
-    r = subprocess.run([str(ZIG), 'c++', '-target', TARGET, *map(str, objs), '-o', str(exe),
-                        '-lgdi32', '-luser32', '-lwinmm'],
+    # Loaded above 0x02000000: the SDK sound code tells command-list pointers
+    # from small messages by comparing against the DS main memory base.
+    r = subprocess.run([str(ZIG), 'c++', '-target', TARGET, *map(str, objs), *map(str, sound_objs),
+                        '-o', str(exe), '-lgdi32', '-luser32', '-lwinmm', '-Wl,--image-base=0x20000000'],
                        capture_output=True, text=True)
     if r.returncode:
         sys.exit('link failed:\n' + r.stderr[-4000:])

@@ -26,8 +26,22 @@ int target_020313b4(u8 *game);                               // active object co
 int target_02031618(u8 *game, int i);                        // object by draw order
 int target_02030964(u8 *game, int object);                   // object exists
 int target_02030a34(u8 *game, int object, int rule);         // rule has actions
-int target_02030964(u8 *game, int object);                   // object exists
-int target_02030a34(u8 *game, int object, int rule);         // rule has actions
+// The microgame screen's sound methods (decompiled; Display slots 15-20).
+void target_02033c84(u8 *scene, int step, int tempo, int mirror);  // PlayMicrogameMusicStep
+void target_02033ed4(u8 *scene);                             // fade out the music players
+void target_02033f14(u8 *scene, int sound, int x);           // play an action's sound effect
+void target_0203411c(u8 *scene);                             // win jingle
+void target_02034144(u8 *scene);                             // lose jingle
+extern unsigned char target_0219f010[];                      // game settings (+0xd0: sound on)
+// Native sound stack (player/sound).
+int snd_host_init(const char *sdat, const char *wav);
+void snd_host_frame(void), snd_host_output(void), snd_host_close(void);
+int NNS_SndArcPlayerStartSeq(void *handle, int seq);
+// PlaySoundEffect(handle, seq): a one-instruction wrapper in the game.
+void target_02005ba4(void *handle, int seq) {
+    int ok = NNS_SndArcPlayerStartSeq(handle, seq);
+    if (getenv("WWDIY_DEBUG")) printf("start sequence %d -> %d\n", seq, ok);
+}
 // Palettes from the ROM (GPBaseB/GPBaseO.NCLR), written by build.py.
 extern unsigned short wwdiy_palette_bg[16], wwdiy_palette_obj[16];
 }
@@ -59,6 +73,18 @@ void Display::lost() {}
 
 struct Sprite { int art, frame, x, y; };
 
+// The fields of the game's microgame screen object that its sound methods
+// use (see ConstructSceneRecordWidget): sound enabled at 0x1184, the game
+// data at 4, sound handles at 0x1098-0x10d7, jingle sequences at 0x1180.
+static u8 scene[0x1200];
+static void initScene(u8 *game) {
+    memset(scene, 0, sizeof scene);
+    *(u8 **)(scene + 4) = game;
+    *(short *)(scene + 0x1180) = 0xbc;
+    *(short *)(scene + 0x1182) = 0xbd;
+    scene[0x1184] = 1;
+}
+
 struct HostDisplay : Display {
     Sprite sprites[15];
     int mouseDown = 0, mouseX = -1, mouseY = -1;
@@ -71,9 +97,11 @@ struct HostDisplay : Display {
     int touched() override { return mouseDown; }
     int touchX() override { return mouseX; }
     int touchY() override { return mouseY; }
-    void timeout() override { finished = 1; }
-    void won() override { result = 1; }
-    void lost() override { result = -1; }
+    void update(int step, int tempo, int mirror) override { target_02033c84(scene, step, tempo, mirror); }
+    void timeout() override { finished = 1; target_02033ed4(scene); }
+    void playSound(int sound, int x) override { target_02033f14(scene, sound, x); }
+    void won() override { result = 1; target_0203411c(scene); }
+    void lost() override { result = -1; target_02034144(scene); }
 };
 
 static unsigned lz11(const u8 *src, size_t n, std::vector<u8> &out) {
@@ -134,13 +162,20 @@ struct Player {
         rt->tempo = 0x78;  // as ConstructMicrogameRuntime
         rt->beat = rt->firstBeat = -1;
         rt->game = game.data();
+        initScene(game.data());
         display = HostDisplay();
         rt->display = &display;
         target_01ff9ccc(rt, seed);
         target_01ff9e48(rt);
     }
 
-    void step() { if (!display.finished) target_01ffae8c(rt); }
+    // One 60 Hz frame: the engine, then the sound library's frame work
+    // (NNS_SndMain), then that frame's audio.
+    void step() {
+        if (!display.finished) target_01ffae8c(rt);
+        snd_host_frame();
+        snd_host_output();
+    }
 
     void render() {
         u8 *g = game.data();
@@ -224,12 +259,25 @@ int main(int argc, char **argv) {
         return 1;
     }
     int frames = -1;
-    const char *dump = nullptr;
+    const char *dump = nullptr, *wav = nullptr, *sdat = nullptr;
     for (int i = 2; i + 1 < argc; ++i) {
         if (!strcmp(argv[i], "--frames")) frames = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--wav")) wav = argv[++i];
+        else if (!strcmp(argv[i], "--sdat")) sdat = argv[++i];
         else if (!strcmp(argv[i], "--dump")) dump = argv[++i];
         else if (!strcmp(argv[i], "--seed")) seed = atoi(argv[++i]);
     }
+    // Sound: the ROM's sound archive, by default from the extracted ROM.
+    char path[MAX_PATH];
+    if (!sdat) {
+        GetModuleFileNameA(0, path, MAX_PATH);
+        char *slash = strrchr(path, '\\');
+        strcpy(slash ? slash + 1 : path, "..\\..\\extract\\usa\\files\\Sound\\DSMIO_NTR_Sound_US.sdat");
+        sdat = path;
+    }
+    target_0219f010[0xd0] = 1;  // sound enabled
+    bool sound = snd_host_init(sdat, frames >= 0 ? wav : nullptr);
+    if (!sound) fputs("no sound (sound archive or snd7.dll not found)\n", stderr);
     player.start(seed);
     if (frames >= 0) {  // headless run for testing
         // WWDIY_TAPS=n: tap a random point for a few frames every n frames.
@@ -245,6 +293,7 @@ int main(int argc, char **argv) {
             }
             player.step();
         }
+        snd_host_close();
         player.render();
         if (dump) writeBmp(dump);
         printf("frames %d beat %d won %d lost %d finished %d\n", frames, player.rt->beat, player.rt->won,
@@ -287,6 +336,7 @@ int main(int argc, char **argv) {
         carry += (double)(now.QuadPart - last.QuadPart) / freq.QuadPart * 60.0;
         last = now;
         if (carry > 4) carry = 4;
+        if (sound) carry = 1;  // audio output paces the game (it blocks when ahead)
         while (carry >= 1) { player.step(); carry -= 1; }
         player.render();
         title(w);
