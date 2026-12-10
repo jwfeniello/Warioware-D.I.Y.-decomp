@@ -675,6 +675,37 @@ static DWORD WINAPI preempt(void *unused) {
     return 0;
 }
 
+// The ROM when none is given: game.nds next to the executable, then any .nds
+// there, then the repository's orig/usa/game.nds, then ask with a file dialog.
+static const char *find_rom(void) {
+    static char path[MAX_PATH];
+    char dir[MAX_PATH];
+    DWORD n = GetModuleFileNameA(0, dir, sizeof dir);
+    while (n && dir[n - 1] != 0x5c && dir[n - 1] != '/') --n;
+    dir[n] = 0;
+    snprintf(path, sizeof path, "%sgame.nds", dir);
+    if (GetFileAttributesA(path) != INVALID_FILE_ATTRIBUTES) return path;
+    WIN32_FIND_DATAA fd;
+    snprintf(path, sizeof path, "%s*.nds", dir);
+    HANDLE h = FindFirstFileA(path, &fd);
+    if (h != INVALID_HANDLE_VALUE) {
+        FindClose(h);
+        snprintf(path, sizeof path, "%s%s", dir, fd.cFileName);
+        return path;
+    }
+    if (GetFileAttributesA("orig/usa/game.nds") != INVALID_FILE_ATTRIBUTES) return "orig/usa/game.nds";
+    OPENFILENAMEA ofn;
+    memset(&ofn, 0, sizeof ofn);
+    path[0] = 0;
+    ofn.lStructSize = sizeof ofn;
+    ofn.lpstrFilter = "Nintendo DS ROM (*.nds)\0*.nds\0All files\0*.*\0";
+    ofn.lpstrFile = path;
+    ofn.nMaxFile = sizeof path;
+    ofn.lpstrTitle = "Choose your WarioWare: D.I.Y. (USA) ROM";
+    ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST;
+    return GetOpenFileNameA(&ofn) ? path : 0;
+}
+
 int main(int argc, char **argv) {
     setvbuf(stderr, 0, _IONBF, 0);
     DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &main_thread, 0, FALSE, DUPLICATE_SAME_ACCESS);
@@ -682,7 +713,7 @@ int main(int argc, char **argv) {
     AddVectoredExceptionHandler(0, crash);
     ULONG guarantee = 64 * 1024;
     SetThreadStackGuarantee(&guarantee);
-    const char *rom_path = "orig/usa/game.nds";
+    const char *rom_path = 0;
     int frames = -1;
     const char *dump = 0;
     for (int i = 1; i < argc; ++i) {
@@ -694,8 +725,22 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "-vv")) port_verbose = 2;
         else rom_path = argv[i];
     }
+    if (!rom_path) rom_path = find_rom();
+    if (!rom_path) return 1;
     port_rom_path = rom_path;
-    if (!card_load(rom_path)) { fprintf(stderr, "cannot read %s\n", rom_path); return 1; }
+    if (!card_load(rom_path)) {
+        char msg[MAX_PATH + 64];
+        snprintf(msg, sizeof msg, "Cannot read %s", rom_path);
+        fprintf(stderr, "%s\n", msg);
+        MessageBoxA(0, msg, "WarioWare: D.I.Y.", MB_ICONERROR);
+        return 1;
+    }
+    if (rom_size < 0x200 || memcmp(rom + 0xc, "UORE", 4)) {
+        // The code is compiled from the USA cartridge: other versions differ.
+        MessageBoxA(0, "This is not the USA version of WarioWare: D.I.Y. (game code UORE).\nThis build only runs the USA ROM.",
+                    "WarioWare: D.I.Y.", MB_ICONERROR);
+        return 1;
+    }
     port_log("boot: rom %u bytes", rom_size);
     void card_init_nand(void);
     card_init_nand();
