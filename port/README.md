@@ -69,6 +69,9 @@ Environment variables (addresses in hex):
   `WWDIY_CHANGE=ADDR` logs at the next interpreted branch whenever the word
   has changed, whoever wrote it.
 - `WWDIY_CARDTRACE=1` logs card commands (2: also page reads and DMA).
+- `WWDIY_EFFECT=frame:effect,...` starts a microgame screen effect (0
+  flash, 1 shake, 2 confetti, 3 freeze) on the running scene through the
+  game's own `StartMicrogameSceneEffect`.
 - `WWDIY_OVDUMP=dir` writes each overlay's image as it starts;
   `WWDIY_PEEK=ADDR` logs a word at each overlay start.
 

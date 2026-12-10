@@ -424,7 +424,7 @@ static void run_script(u64 n) {
 
 // Run the hardware for one frame, giving the CPU back whenever an interrupt
 // it can take is pending.
-static u64 frame_count;
+u64 frame_count;
 static void run_frame(void) {
     u64 frame_base = frame_count * CYCLES_PER_FRAME;
     u64 vblank = frame_base + VBLANK_START, end = frame_base + CYCLES_PER_FRAME;
@@ -461,6 +461,25 @@ static void run_frame(void) {
         if (lo == -1) { lo = -2; const char *c = getenv("WWDIY_CALLTRACE"); if (c) sscanf(c, "%d-%d", &lo, &hi); }
         if ((int)frame_count == lo) arm_calltrace_on = 1;
         if ((int)frame_count == hi) { arm_calltrace_on = 0; arm_calltrace_dump(); }
+    }
+    {
+        // WWDIY_EFFECT=frame:effect[,...]: start a microgame screen effect
+        // (0 flash, 1 shake, 2 confetti, 3 freeze) on the running scene,
+        // through the game's own StartMicrogameSceneEffect.
+        static const char *spec = (const char *)1;
+        if (spec == (const char *)1) spec = getenv("WWDIY_EFFECT");
+        for (const char *p = spec; p && *p;) {
+            unsigned f = 0, e = 0;
+            if (sscanf(p, "%u:%u", &f, &e) == 2 && f == frame_count) {
+                u32 scene = 0;
+                for (u32 a = 0x02240000; a < 0x023e0000; a += 4)  // the heap
+                    if (DS32(a) == 0x020c0ea0u) { scene = a; break; }
+                port_log("effect %u on scene %08x at frame %u", e, scene, f);
+                if (scene) ((void (*)(u32, u32, u32))port_native(0x02033f84))(scene, e, 60);
+            }
+            p = strchr(p, ',');
+            if (p) ++p;
+        }
     }
     if (getenv("WWDIY_ALLOCDEBUG") && frame_count % 300 == 0) { void alloc_report(void); alloc_report(); }
     {

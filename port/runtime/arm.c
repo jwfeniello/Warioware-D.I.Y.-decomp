@@ -473,8 +473,14 @@ u64 arm_run(u32 addr, const u32 *args, int nargs) {
 
 // Entry from native code: the trampoline at a DS address is `call
 // interp_thunk`, so the thunk knows which function was called (see thunk.s).
+extern u64 frame_count;
 u64 interp_entry(u32 return_address, const u32 *args) {
     u32 addr = return_address - 5;
     if (port_verbose > 1) { const PortFunc *f = port_find(addr); port_log("interp %08x %s", addr, f ? f->name : "?"); }
+    {
+        static u32 watch = 1;
+        if (watch == 1) { const char *w = getenv("WWDIY_ARGTRACE"); watch = w ? (u32)strtoul(w, 0, 16) : 0; }
+        if (watch == addr) port_log("args %08x: %08x %08x %08x %08x (from native) frame %llu", addr, args[0], args[1], args[2], args[3], (unsigned long long)frame_count);
+    }
     return arm_run(addr, args, 12);
 }
