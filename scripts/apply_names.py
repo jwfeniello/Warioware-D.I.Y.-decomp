@@ -29,7 +29,7 @@ def main(path):
             name, rest, addr = mo.group(1), mo.group(2), int(mo.group(3), 16)
             new = wanted[m].get(addr)
             if not new or not (name.startswith('func_') or RENAME): return mo.group(0)
-            if count[new] > 1 or taken[new]: new = f'{new}_{addr:08x}'
+            if count[new] > 1 or taken[new] - (name == new): new = f'{new}_{addr:08x}'
             applied += 1
             return new + rest
         text = re.sub(r'^(\S+)( kind:function\S* addr:(0x[0-9a-f]+).*)$', sub, text, flags=re.M)

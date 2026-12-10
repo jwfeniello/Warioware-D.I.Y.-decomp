@@ -3,7 +3,7 @@ function they branch to, as `module address Name` lines for apply_names.py --ren
 import re, struct
 from modules import modules
 
-STRUCTURAL = re.compile(r'(DoNothing|TailCall\w*|\w*Thunk\w*|CallMainThunk|CallWithArg\d*|CallGlobalManager|Forward\w*)(_[0-9a-f]{8})?$')
+STRUCTURAL = re.compile(r'(DoNothing|TailCall\w*|\w*Thunk\w*|CallMainThunk|CallWithArg\d*|CallGlobal\w*|CallMember\w*|CallVirtual\w*|Forward\w*)(_[0-9a-f]{8})?$')
 PLACEHOLDER = re.compile(r'(func_|__sinit)|' + STRUCTURAL.pattern)
 
 def branch_targets(m, addr, size, mode):
@@ -29,11 +29,14 @@ main_like = [m for m in parts if m.name in ('main', 'itcm', 'dtcm')]
 for m in parts:
     names = {a: n for n, _, _, a in m.symbols}
     for n, mode, size, a in m.symbols:
-        if not STRUCTURAL.match(n) or n.startswith('DoNothing') or size > 32: continue
+        if not (STRUCTURAL.match(n) or n.startswith(('Thunk_', 'Call_'))) or n.startswith('DoNothing') or size > 48: continue
         ts = set(branch_targets(m, a, size, mode))
         if len(ts) != 1: continue
         t = ts.pop()
-        target = names.get(t) or next((x for p in main_like for x, _, _, b in p.symbols if b == t), None)
+        lo, hi = m.base, m.base + len(m.data)
+        target = (names.get(t) if lo <= t < hi else None) or next((x for p in main_like for x, _, _, b in p.symbols if b == t), None)
         if target and not PLACEHOLDER.match(target):
             base = re.sub(r'_[0-9a-f]{8}$', '', target)
-            print(m.name, f'{a:08x}', ('Thunk_' if 'Thunk' in n else 'Call_') + base)
+            new = ('Thunk_' if 'Thunk' in n else 'Call_') + base
+            if re.sub(r'_[0-9a-f]{8}$', '', n) != new:
+                print(m.name, f'{a:08x}', new)

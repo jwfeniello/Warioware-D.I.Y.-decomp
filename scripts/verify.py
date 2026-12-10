@@ -53,7 +53,8 @@ def compile_c(source, mode, output,quiet=False):
     if source.name.startswith("mw_"):
         cw = ROOT / "tools/cw/mwccarm"
         language = "c++" if source.suffix == ".cpp" else "c99"
-        flags = ["-proc", "arm946e", "-lang", language, "-enum", "int", "-interworking", mw_optimization(source.name)]
+        flags = ["-proc", "arm946e", "-lang", language, "-enum", "int", "-interworking", mw_optimization(source.name),
+                 "-i", str(ROOT / "include")]
         if "_typed_" in source.name:
             flags.extend(["-gccext,on","-char","signed","-inline","on,noauto"])
         flags.extend(backend_flags(source.name))
