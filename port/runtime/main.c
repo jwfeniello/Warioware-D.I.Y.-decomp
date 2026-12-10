@@ -155,13 +155,17 @@ static void install_entries(int module);
 
 void port_install_module(int module) {
     loaded[module] = 1;
-    // Fresh code was loaded: forget any old shadow for its range.
+    // Fresh code was loaded: forget any old shadow over its whole span
+    // (another overlay may have had trampolines among this one's data).
+    u32 lo = ~0u, hi = 0;
     for (int i = 0; i < port_func_count; ++i) {
         const PortFunc *f = &port_funcs[i];
         if (f->module != module) continue;
-        u32 o = f->addr - SHADOW_BASE;
-        if (o < SHADOW_SIZE) memset(shadow_mark + (o >> 2), 0, (f->size + 3) / 4 + 2);
+        if (f->addr < lo) lo = f->addr;
+        if (f->addr + f->size > hi) hi = f->addr + f->size;
     }
+    if (module >= MOD_OVERLAY && lo < hi && lo - SHADOW_BASE < SHADOW_SIZE && hi - SHADOW_BASE <= SHADOW_SIZE)
+        memset(shadow_mark + ((lo - SHADOW_BASE) >> 2), 0, ((hi - lo) >> 2) + 2);
     for (int i = 0; i < port_func_count; ++i) {
         const PortFunc *f = &port_funcs[i];
         if (f->module != module) continue;
@@ -176,7 +180,17 @@ void port_install_module(int module) {
     install_entries(module);
 }
 
-void port_unload_module(int module) { loaded[module] = 0; }
+void port_unload_module(int module) {
+    loaded[module] = 0;
+    // Its code is about to be replaced (overlays share addresses): the
+    // original bytes saved under its trampolines no longer apply.
+    for (int i = 0; i < port_func_count; ++i) {
+        const PortFunc *f = &port_funcs[i];
+        if (f->module != module) continue;
+        u32 o = f->addr - SHADOW_BASE;
+        if (o < SHADOW_SIZE) memset(shadow_mark + (o >> 2), 0, 3);
+    }
+}
 
 static void *(*alloc_native)(u32, u32, u32, u32);
 static void (*free_native)(u32, u32, u32, u32);
@@ -440,6 +454,14 @@ static void run_frame(void) {
     }
     ++frame_count;
     watchdog_frames = frame_count;
+    {
+        static int lo = -1, hi;
+        extern int arm_calltrace_on;
+        void arm_calltrace_dump(void);
+        if (lo == -1) { lo = -2; const char *c = getenv("WWDIY_CALLTRACE"); if (c) sscanf(c, "%d-%d", &lo, &hi); }
+        if ((int)frame_count == lo) arm_calltrace_on = 1;
+        if ((int)frame_count == hi) { arm_calltrace_on = 0; arm_calltrace_dump(); }
+    }
     if (getenv("WWDIY_ALLOCDEBUG") && frame_count % 300 == 0) { void alloc_report(void); alloc_report(); }
     {
         extern int ppu_debug, ppu_opaque[2][5];

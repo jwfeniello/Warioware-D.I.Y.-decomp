@@ -59,6 +59,7 @@ class Func:
 
 def gather():
     parts = {m.name: m for m in modules('usa') if m.name not in SKIP_MODULES}
+    PARTS.update(parts)
     index = {(r['module'], int(r['address'], 16)): r
              for r in csv.DictReader(open(ROOT / 'functions.tsv'), delimiter='\t') if r['region'] == 'usa'}
     sdk = {k: v for k, v in json.loads((ROOT / 'sdk_sources.json').read_text()).items() if '_usa_' in k}
@@ -223,6 +224,95 @@ NARROW_SIGNED = r'\b(?:signed\s+char|short|char|s8|s16|int8_t|int16_t|sbyte)\b(?
 
 NARROW_RET = (r'\b((?:unsigned\s+char|unsigned\s+short|signed\s+char|char|short|u8|u16|s8|s16|uint8_t|uint16_t|'
               r'int8_t|int16_t|unsigned\s+short\s+int|short\s+int))\s+')
+
+
+PARTS = {}  # module name -> module (base, data): the retail code
+
+
+def keeps_r0(f):
+    """True if the retail ARM code of `f` is a leaf that never writes r0, so
+    its callers get their own first argument back (CodeWarrior constructors
+    return `this` this way; the C is often written `void`)."""
+    m = PARTS.get(f.module)
+    if not m or f.mode != 'arm' or not f.size:
+        return False
+    o = f.addr - m.base
+    if o < 0 or o + f.size > len(m.data):
+        return False
+    for k in range(o, o + f.size, 4):
+        w = struct.unpack_from('<I', m.data, k)[0]
+        cond = w >> 28
+        if cond == 0xf:
+            return False                      # blx imm and other unconditionals
+        if (w & 0x0e000000) == 0x0a000000:
+            if w & 0x01000000:
+                return False                  # bl: a call
+            continue                          # b
+        if (w & 0x0ffffff0) == 0x012fff10:
+            if (w & 15) != 14:
+                return False                  # bx to anything but lr
+            continue
+        if (w & 0x0ffffff0) == 0x012fff30:
+            return False                      # blx reg
+        if (w & 0x0e000000) == 0x08000000:    # ldm/stm
+            if (w & 0x00100000) and (w & 1):
+                return False
+            continue
+        if (w & 0x0c000000) == 0x04000000:    # ldr/str
+            if (w & 0x00100000) and (w >> 12 & 15) == 0:
+                return False
+            if (w & 0x00200000) and (w >> 16 & 15) == 0:
+                return False                  # writeback to r0
+            if not (w & 0x01000000) and (w >> 16 & 15) == 0:
+                return False                  # post-indexed base r0
+            continue
+        if (w & 0x0e000090) == 0x00000090 and (w & 0x60):  # ldrh/strh/ldrsb/ldrsh
+            if (w & 0x00100000) and (w >> 12 & 15) == 0:
+                return False
+            if ((w & 0x00200000) or not (w & 0x01000000)) and (w >> 16 & 15) == 0:
+                return False
+            continue
+        if (w & 0x0fc000f0) == 0x00000090 or (w & 0x0f8000f0) == 0x00800090:  # mul/mla, long mul
+            if (w >> 16 & 15) == 0 or ((w & 0x00800000) and (w >> 12 & 15) == 0):
+                return False
+            continue
+        if (w & 0x0c000000) == 0x00000000:    # data processing
+            opc = w >> 21 & 15
+            if 8 <= opc <= 11:
+                continue                      # tst/teq/cmp/cmn
+            if (w >> 12 & 15) == 0:
+                return False
+            continue
+        if (w & 0x0e000000) == 0x0c000000 or (w & 0x0f000000) == 0x0e000000:
+            if (w & 0x0f100010) == 0x0e100010 and (w >> 12 & 15) == 0:
+                return False                  # mrc to r0
+            continue
+        return False                          # anything unrecognised
+    return True
+
+
+def return_this(text, f, cpp):
+    """A `void` definition of a function that hands its first argument back
+    (see keeps_r0) returns it."""
+    m = re.search(r'(extern\s+"C"\s+)?\bvoid\s+' + re.escape(f.impl) + r'\s*\(', text)
+    if not m:
+        return text
+    end = _paren_end(text, m.end() - 1)
+    k = end
+    while 0 <= k < len(text) and text[k].isspace():
+        k += 1
+    if end < 0 or k >= len(text) or text[k] != '{':
+        return text
+    names = definition_params(text, f.impl)
+    if not isinstance(names, list) or not names:
+        return text
+    params = text[m.end():end - 1]
+    body_name = f.impl + '__body'
+    text = text[:m.start()] + 'static void ' + body_name + '(' + params + ')' + text[end:]
+    text = re.sub(r'\b' + re.escape(f.impl) + r'(?=\s*\()', body_name, text)
+    nl = chr(10)
+    text += nl + ('extern "C" ' if cpp else '') + 'int ' + f.impl + '(' + params + ') { ' + body_name + '(' + ', '.join(names) + '); return (int)(unsigned long)(' + names[0] + '); }' + nl
+    return text
 
 
 def widen_return(text, name):
@@ -452,8 +542,15 @@ def function_unit(f):
         # only the retail code knows. The interpreter runs it exactly.
         return None, 'call drops arguments (runs in the interpreter)'
     text = prelude + '\n' + body + '\n'
+    if f.path.suffix == '.cpp' and re.search(r'->\*|\)\s*\.\*|&\s*[A-Za-z_]\w*::\w+', body):
+        # Pointers to members: CodeWarrior uses the ARM C++ ABI layout (the
+        # virtual flag in the adjustment word), x86 Itanium another, and the
+        # game's tables hold ARM-layout values. The interpreter runs these.
+        return None, 'pointer to member (runs in the interpreter)'
     text = widen_declarations(text)
     text = tail_return(text, f.impl, f.path.suffix == '.cpp')
+    if keeps_r0(f):
+        text = return_this(text, f, f.path.suffix == '.cpp')
     text = widen_return(text, f.impl)
     # Hardware registers: MWCC re-reads them in a polling loop either way, but
     # a native compiler would hoist a plain load out of it.

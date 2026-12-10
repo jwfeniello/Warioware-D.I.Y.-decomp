@@ -4,6 +4,7 @@
 // (DS addresses are real addresses in this process) and calls out to native
 // code whenever it branches to a function that has one.
 #include <string.h>
+#include <stdlib.h>
 #include "ds.h"
 
 #define SENTINEL 0xfffffff0u
@@ -65,12 +66,45 @@ static void call_native(Arm *s, void *fn) {
 // Decide where execution goes after a branch to `target`. Returns 1 if the
 // interpreter keeps running ARM code there, 0 if it called native code (and
 // set pc to the return address) - or the sentinel, to stop.
+// Call histogram (WWDIY_CALLTRACE=<first>-<last frame>): every branch from
+// interpreted code to a function start is counted while it is on.
+int arm_calltrace_on;
+static struct { u32 addr, n; } calls[1 << 14];
+static void count_call(u32 addr) {
+    u32 h = (addr >> 2) * 2654435761u >> 18;
+    for (;; h = (h + 1) & ((1 << 14) - 1)) {
+        if (calls[h].addr == addr) { ++calls[h].n; return; }
+        if (!calls[h].addr) { calls[h].addr = addr; calls[h].n = 1; return; }
+    }
+}
+static int by_count(const void *a, const void *b) {
+    u32 x = ((const u32 *)a)[1], y = ((const u32 *)b)[1];
+    return x < y ? 1 : x > y ? -1 : 0;
+}
+void arm_calltrace_dump(void) {
+    qsort(calls, 1 << 14, sizeof calls[0], by_count);
+    for (int i = 0; i < (1 << 14) && calls[i].n; ++i) {
+        const PortFunc *f = port_find(calls[i].addr);
+        port_log("calls %8u %08x %s", calls[i].n, calls[i].addr, f && f->name ? f->name : "?");
+    }
+    memset(calls, 0, sizeof calls);
+}
+
 static void branch(Arm *s, u32 target, int link) {
     if (target == SENTINEL || target == (SENTINEL | 1)) {
         s->r[15] = SENTINEL;
         return;
     }
     const PortFunc *f = port_find(target & ~1u);
+    if (arm_calltrace_on && f && (link || s->r[14] == s->r[15] + 4 || 1)) {
+        if (link) count_call(target & ~1u);
+        static u32 watch = 1;
+        if (watch == 1) { const char *w = getenv("WWDIY_ARGTRACE"); watch = w ? (u32)strtoul(w, 0, 16) : 0; }
+        if (watch == (target & ~1u)) {
+            const u32 *sp = (const u32 *)DSPTR(s->r[13]);
+            port_log("args %08x: %08x %08x %08x %08x | %08x %08x %08x lr %08x", watch, s->r[0], s->r[1], s->r[2], s->r[3], sp[0], sp[1], sp[2], s->r[14]);
+        }
+    }
     int port_is_interp(const PortFunc *f);
     int interp_here = f ? port_is_interp(f) : (port_containing(target & ~1u) != 0);
     if (interp_here) {

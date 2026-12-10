@@ -143,15 +143,20 @@ static char save_path[MAX_PATH];
 static void save_open(u32 size) {
     if (save_data && save_size >= size) return;
     if (!save_path[0]) {
-        snprintf(save_path, sizeof save_path, "%s", port_rom_path);
-        char *dot = strrchr(save_path, '.');
-        strcpy(dot ? dot : save_path + strlen(save_path), ".backup");
+        const char *env = getenv("WWDIY_SAVE");  // see card.c
+        if (env && !strcmp(env, "-")) strcpy(save_path, "-");
+        else if (env) snprintf(save_path, sizeof save_path, "%s.backup", env);
+        else {
+            snprintf(save_path, sizeof save_path, "%s", port_rom_path);
+            char *dot = strrchr(save_path, '.');
+            strcpy(dot ? dot : save_path + strlen(save_path), ".backup");
+        }
     }
     u8 *p = (u8 *)malloc(size);
     memset(p, 0xff, size);
     if (save_data) memcpy(p, save_data, save_size);
     else {
-        FILE *f = fopen(save_path, "rb");
+        FILE *f = strcmp(save_path, "-") ? fopen(save_path, "rb") : 0;
         if (f) { size_t n = fread(p, 1, size, f); fclose(f); port_log("save: %s (%u bytes)", save_path, (u32)n); }
     }
     free(save_data);
@@ -160,6 +165,7 @@ static void save_open(u32 size) {
 }
 
 static void save_flush(void) {
+    if (!strcmp(save_path, "-")) return;
     FILE *f = fopen(save_path, "wb");
     if (f) { fwrite(save_data, 1, save_size, f); fclose(f); }
 }

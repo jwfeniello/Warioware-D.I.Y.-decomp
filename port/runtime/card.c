@@ -64,9 +64,16 @@ static int writing;
 void card_init_nand(void) {
     nand_base = (u32)*(u16 *)(rom + 0x96) << 17;
     if (!nand_base || nand_base >= rom_size) return;
-    snprintf(save_path, sizeof save_path, "%s", port_rom_path);
-    char *dot = strrchr(save_path, '.');
-    strcpy(dot ? dot : save_path + strlen(save_path), ".sav");
+    // WWDIY_SAVE names the save file instead; "-" runs without one (a
+    // repeatable run: nothing is read, nothing written).
+    const char *env = getenv("WWDIY_SAVE");
+    if (env && !strcmp(env, "-")) return;
+    if (env) snprintf(save_path, sizeof save_path, "%s", env);
+    else {
+        snprintf(save_path, sizeof save_path, "%s", port_rom_path);
+        char *dot = strrchr(save_path, '.');
+        strcpy(dot ? dot : save_path + strlen(save_path), ".sav");
+    }
     FILE *f = fopen(save_path, "rb");
     if (f) {
         size_t n = fread(rom + nand_base, 1, rom_size - nand_base, f);
@@ -78,6 +85,7 @@ void card_init_nand(void) {
 static void nand_commit(void) {
     if (!nand_page || !nand_written || nand_page < nand_base || nand_page + 0x800 > rom_size) return;
     memcpy(rom + nand_page, nand_buffer, 0x800);
+    if (!save_path[0]) return;
     FILE *f = fopen(save_path, "r+b");
     if (!f) f = fopen(save_path, "w+b");
     if (!f) return;

@@ -25,7 +25,7 @@ OUT = ROOT / 'build/port'
 ZIG = ROOT / 'tools/python/ziglang/zig.exe'
 TARGET = 'x86-windows-gnu'
 MODULE_ID = {'main': 0, 'itcm': 1, 'dtcm': 2}
-TARGET_RE = re.compile(r'target_([0-9a-f]{8})')
+TARGET_RE = re.compile(r'(?:target|method)_([0-9a-f]{8})')
 # Standard C names the library code also uses: the host C library serves them
 # (same behaviour), so they are not redirected to the game's copies.
 LIBC = set('''memcpy memmove memset memcmp memchr strlen strcpy strncpy strcmp strncmp strcat strncat strchr
