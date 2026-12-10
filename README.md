@@ -17,6 +17,9 @@ The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_0
 >
 > Every USA game function now has a name in the symbol tables (`config/usa/arm9/**/symbols.txt`, mirrored in `functions.tsv`). Most are first-pass names. The microgame engine (itcm) and the three editors have had a careful pass, with a one-line description and a confidence rating for each larger function in [docs/function_notes_usa.tsv](docs/function_notes_usa.tsv). The editors are ov017 (graphics), ov018 (music, including the song arrangement screen) and ov019 (microgame rules).
 
+
+> **Native player:** [`player/`](player/README.md) builds a Windows program that plays microgames by compiling the decompiled engine natively (no emulator): `python player/build.py`, then run `build/player/wwdiy_player.exe` on a `.GP` microgame from your own ROM.
+
 ## Progress
 
 | USA ARM9 coverage | Original function bytes | Functions |

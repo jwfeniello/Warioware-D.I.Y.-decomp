@@ -11,7 +11,14 @@
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned long long MaskRow;
+typedef unsigned long long u64;
+typedef u64 MaskRow;
+
+// 64-bit values are 4-byte aligned on the DS (CodeWarrior); keep that layout
+// when the engine is compiled natively (e.g. the PC player).
+#ifndef __MWERKS__
+#pragma pack(push, 4)
+#endif
 
 #define OFFSET_OF(type, field) ((int)&((type *)0)->field)
 #define WWDIY_CHECK(name, condition) typedef char name[(condition) ? 1 : -1]
@@ -34,7 +41,7 @@ enum Motion {
 // The engine's random generator: a 64-bit linear congruential generator, or
 // a fixed sequence (for replays and tests) when `sequence` is set.
 typedef struct RandomState {
-    unsigned long long state, multiplier, increment;
+    u64 state, multiplier, increment;
     unsigned *sequence;
     int count, index;
 } RandomState;
@@ -257,4 +264,7 @@ WWDIY_CHECK(CheckSavedRuleSize, sizeof(SavedRule) == GAME_RULE_SIZE);
 WWDIY_CHECK(CheckSavedObjectSize, sizeof(SavedObjectRules) == GAME_RULES_PER_OBJECT);
 WWDIY_CHECK(CheckSavedWinOffset, GAME_RULES + OFFSET_OF(SavedRules, winConditions) == GAME_WIN_CONDITIONS);
 
+#ifndef __MWERKS__
+#pragma pack(pop)
+#endif
 #endif
