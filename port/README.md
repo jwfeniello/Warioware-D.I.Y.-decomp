@@ -1,0 +1,53 @@
+# Native port
+
+Runs WarioWare: D.I.Y. on Windows from this repository's decompiled source:
+every ARM9 function of the game, and of the Nintendo libraries it links, is
+compiled as native x86 code. There is no CPU emulator in the normal path.
+
+```
+python port/build.py
+build/port/wwdiy.exe orig/usa/game.nds
+```
+
+Mouse = stylus (lower screen), arrows = D-pad, X = A, Z = B, S = X, A = Y,
+Enter = Start, Shift = Select, Q/W = L/R. The save file is written next to
+the ROM (`game.sav`).
+
+## How it works
+
+**Same addresses as the DS.** `pe_reserve.py` makes the executable reserve
+0x01ff8000-0x07001000, so main memory, the TCMs, I/O, palettes, VRAM and OAM
+exist at their DS addresses. The runtime loads the ARM9 image from the ROM
+there, as the DS boot code does, so the game's data, vtables, function-pointer
+tables and heap work unchanged.
+
+**One native function per DS function.** `build.py` compiles each function's
+decompiled source (byte-matching where available, otherwise the
+behaviour-checked version) on its own. Every `target_XXXXXXXX` reference in
+the sources becomes an absolute symbol at that DS address, and at each
+function's DS address the runtime writes a jump to its native code. A call
+through a pointer, a vtable or a direct reference therefore lands in native
+code whichever way it is made. Overlays get their jumps when the SDK starts
+them (`runtime/overlay.c`).
+
+**Nintendo's libraries from the reconstructions.** Library functions come
+from the library sources under `tools/` that byte-match the cartridge, each
+file compiled whole. `port_link.py` points their globals and statics at the
+cartridge's addresses (from `sdk_sources.json` and the Metrowerks objects), so
+library and game share state exactly as on the DS.
+
+**What is not native.** A small ARM interpreter (`runtime/arm.c`) runs, from
+the retail code itself, the functions that have no native build: hand-written
+assembly, networking code that has no source, and the few decompiled sources
+that do not compile natively. Routines that are assembly on the DS and touch
+the CPU itself (thread contexts, interrupt bits, Halt, BIOS calls, memory
+copies, caches) are replaced by native code in `runtime/` (`HLE_FN`).
+
+**Hardware.** `runtime/io.c` keeps the I/O page inaccessible and handles each
+access in a fault handler: timers, VCOUNT, the divider and square root, DMA,
+VRAM bank mapping, the IPC FIFO and the game card's command protocol. Threads
+are Windows fibers driven by the SDK's own scheduler (`runtime/os.c`). The
+2D engines are drawn from VRAM, OAM and registers (`runtime/ppu.c`). The
+ARM7's services answer over the IPC FIFO (`runtime/arm7.c`): sound through
+Nintendo's ARM7 sound driver (`snd7.dll` from the player build), touch panel,
+power management, RTC and card backup.

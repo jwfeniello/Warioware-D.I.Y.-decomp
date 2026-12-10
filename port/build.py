@@ -1,0 +1,478 @@
+"""Build the native port: every ARM9 function of the game, compiled for x86.
+
+The DS memory map is reproduced inside the executable (see pe_reserve.py), so
+the game's data, vtables and heap live at their original addresses. Each
+decompiled function is compiled natively; every `target_XXXXXXXX` reference
+becomes an absolute symbol at that DS address, and the runtime writes a jump
+to the native code at each function's DS address. Nintendo's library code
+comes from the library reconstructions under tools/ (the same files that
+byte-match the cartridge), compiled whole, with their globals rebound to the
+retail addresses recorded in sdk_sources.json.
+
+    python port/build.py           -> build/port/wwdiy.exe
+"""
+import csv, hashlib, json, os, re, struct, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.append(str(ROOT / 'port'))
+_argv, sys.argv = sys.argv, sys.argv[:1]
+from modules import modules
+import importlib.util
+_spec = importlib.util.spec_from_file_location('player_build', ROOT / 'player/build.py')
+player_build = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(player_build)  # function_text, PASSTHROUGH
+sys.argv = _argv
+
+OUT = ROOT / 'build/port'
+ZIG = ROOT / 'tools/python/ziglang/zig.exe'
+TARGET = 'x86-windows-gnu'
+SKIP_MODULES = {'ov030'}  # DS Download Play client (Thumb networking); not ported
+COMMON = ['-target', TARGET, '-O1', '-w', '-fno-auto-import', '-mno-ms-bitfields', '-fno-omit-frame-pointer',
+          '-include', str(ROOT / 'port/include/ds_abi.h'), '-fwrapv', '-fno-strict-aliasing', '-fsigned-char', '-msse2',
+          '-mfpmath=sse', '-fno-builtin', '-ffunction-sections', '-fdata-sections',
+          '-D__clz=__builtin_clz', '-Dvirtual=virtual __attribute__((cdecl))',
+          '-Wno-error=implicit-int', '-Wno-error=implicit-function-declaration', '-Wno-error=int-conversion',
+          '-Wno-error=incompatible-pointer-types', '-Wno-error=return-type']
+
+
+# Library files define globals the link stage moves to their retail addresses
+# (often only 4-byte aligned): no SSE, so no aligned vector stores to them.
+LIB_FLAGS = ['-mno-sse', '-mno-sse2']
+
+
+def common_for(flags):
+    if '-mno-sse' in flags:  # a later -mno-sse does not undo -msse2
+        return [f for f in COMMON if f not in ('-msse2', '-mfpmath=sse')]
+    return COMMON
+
+
+class Func:
+    __slots__ = ('module', 'addr', 'mode', 'size', 'name', 'kind', 'impl', 'path', 'unit')
+
+    def __init__(self, module, addr, mode, size, name):
+        self.module, self.addr, self.mode, self.size, self.name = module, addr, mode, size, name
+        self.kind = self.impl = self.path = self.unit = None
+
+
+def gather():
+    parts = {m.name: m for m in modules('usa') if m.name not in SKIP_MODULES}
+    index = {(r['module'], int(r['address'], 16)): r
+             for r in csv.DictReader(open(ROOT / 'functions.tsv'), delimiter='\t') if r['region'] == 'usa'}
+    sdk = {k: v for k, v in json.loads((ROOT / 'sdk_sources.json').read_text()).items() if '_usa_' in k}
+    nonmatching = {}
+    for p in (ROOT / 'src/nonmatching/usa').rglob('*_usa_*'):
+        m = re.search(r'_(main|itcm|ov\d{3})_([0-9a-f]{8})_usa_', p.name)
+        if m:
+            nonmatching.setdefault((m.group(1), int(m.group(2), 16)), p)
+    funcs = []
+    for part in parts.values():
+        for name, mode, size, addr in part.symbols:
+            f = Func(part.name, addr, mode, size, name)
+            key = f'{part.name}_{addr:08x}_usa_sdk'
+            row = index.get((part.name, addr))
+            if key in sdk:
+                f.kind, f.impl, f.path = 'library', sdk[key]['function'], sdk[key]
+            elif row and row['implementation'] and not row['source'].startswith('tools/'):
+                f.kind, f.impl, f.path = 'function', row['implementation'], ROOT / row['source'].split('#')[0]
+            elif (part.name, addr) in nonmatching:
+                p = nonmatching[(part.name, addr)]
+                m = re.search(rf'({part.name}_{addr:08x}_usa_\w+)\s*\(', p.read_text(errors='replace'))
+                if m:
+                    f.kind, f.impl, f.path = 'function', m.group(1), p
+            if f.kind == 'function' and (f.path.parts[-3:-1] == ('asm', 'usa') or
+                                         re.search(r'\basm\s+\w[\w\s*]*\b' + re.escape(f.impl) + r'\s*\(', f.path.read_text(errors='replace'))):
+                f.kind = 'asm'
+            if f.kind is None:
+                f.kind = 'missing'
+            funcs.append(f)
+    return parts, funcs
+
+
+def cached_compile(text, suffix, flags, name):
+    """Compile `text` natively; objects are cached by content and flags."""
+    if suffix == '.cpp':
+        # MinGW's i386 C++ ABI passes `this` in ECX and has the callee pop
+        # (thiscall); the game calls member functions by DS address like any
+        # other function. Cygwin's i386 ABI (same objects and mangling) uses
+        # plain cdecl for members.
+        flags = flags + ['-Xclang', '-triple', '-Xclang', 'i686-pc-windows-cygnus']
+    key = hashlib.sha1((text + '\0' + suffix + '\0' + ' '.join(common_for(flags) + flags)).encode()).hexdigest()[:16]
+    obj = OUT / 'obj' / f'{name}.{key}.o'
+    if obj.exists():
+        return obj, None
+    src = OUT / 'src' / f'{name}{suffix}'
+    src.parent.mkdir(parents=True, exist_ok=True)
+    for attempt in range(5):  # Windows sometimes refuses a write briefly (scanners)
+        try:
+            src.write_text(text, encoding='latin-1')
+            break
+        except OSError:
+            import time
+            time.sleep(0.5)
+    lang = ['c++', '-std=gnu++14'] if suffix == '.cpp' else ['cc', '-std=gnu89']
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run([str(ZIG), lang[0], lang[1], *common_for(flags), *flags, '-c', str(src), '-o', str(obj)],
+                       capture_output=True, text=True, encoding='latin-1')
+    if r.returncode:
+        return None, r.stderr[-2500:]
+    return obj, None
+
+
+def _paren_end(text, i):
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == '(':
+            depth += 1
+        elif text[j] == ')':
+            depth -= 1
+            if not depth:
+                return j + 1
+    return -1
+
+
+def extract_definition(text, impl):
+    """(prelude, definition) for `impl`, for files the line-based extractor
+    cannot read (several definitions on a line). Other function bodies in the
+    prelude become prototypes."""
+    for m in re.finditer(r'\b' + re.escape(impl) + r'\s*\(', text):
+        end = _paren_end(text, m.end() - 1)
+        k = end
+        while 0 <= k < len(text) and text[k] in ' \t\r\n':
+            k += 1
+        if end < 0 or k >= len(text) or text[k] != '{':
+            continue
+        start = max(text.rfind(c, 0, m.start()) for c in ';}\n') + 1
+        body = text[start:_block_end(text, k)]
+        prelude, pos, out = text[:start], 0, []
+        for b in re.finditer(r'\)\s*\{', prelude):
+            if b.start() < pos:
+                continue
+            close = _block_end(prelude, b.end() - 1)
+            out.append(prelude[pos:b.start() + 1] + ';')
+            pos = close
+        out.append(prelude[pos:])
+        return ''.join(out), body
+    return None
+
+
+def split_args(s):
+    """Top-level comma-separated pieces of an argument or parameter list."""
+    parts, depth, cur = [], 0, ''
+    for ch in s:
+        if ch in '([{':
+            depth += 1
+        elif ch in ')]}':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            parts.append(cur)
+            cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        parts.append(cur)
+    return [p.strip() for p in parts]
+
+
+def definition_params(text, impl):
+    """Parameter names of `impl`'s definition in `text` (None if not found,
+    or the string '...' for a variadic function)."""
+    for m in re.finditer(r'\b' + re.escape(impl) + r'\s*\(', text):
+        end = _paren_end(text, m.end() - 1)
+        k = end
+        while 0 <= k < len(text) and text[k] in ' \t\r\n':
+            k += 1
+        if end < 0 or k >= len(text) or text[k] != '{':
+            continue
+        params = split_args(text[m.end():end - 1])
+        if params in ([], ['void']):
+            return []
+        if any(p == '...' for p in params):
+            return '...'
+        names = []
+        for p in params:
+            fp = re.search(r'\(\s*\*\s*(\w+)\s*\)', p)
+            ident = re.findall(r'[A-Za-z_]\w*', p)
+            names.append(fp.group(1) if fp else (ident[-1] if ident else '0'))
+        return names
+    return None
+
+
+ARITY = {}  # DS address -> parameter count of the decompiled definition
+HLE_NAMES = sorted({n for p in (ROOT / 'port/runtime').glob('*.c')
+                    for n in re.findall(r'HLE_FN\((\w+)\)', p.read_text(encoding='latin-1')) if n != 'name'})
+
+
+def remove_definition(text, name):
+    """Turn the definition of `name` into a declaration."""
+    for m in re.finditer(r'\b' + re.escape(name) + r'\s*\(', text):
+        end = _paren_end(text, m.end() - 1)
+        k = end
+        while 0 <= k < len(text) and text[k] in ' \t\r\n':
+            k += 1
+        if end < 0 or k >= len(text) or text[k] != '{':
+            continue
+        return text[:end] + ';' + text[_block_end(text, k):]
+    return text
+
+NARROW_UNSIGNED = r'\b(?:unsigned\s+char|unsigned\s+short|u8|u16|uint8_t|uint16_t|byte|ushort|undefined1|undefined2)\b'
+NARROW_SIGNED = r'\b(?:signed\s+char|short|char|s8|s16|int8_t|int16_t|sbyte)\b(?!\s*\*)'
+
+
+def widen_params(body, impl):
+    """A parameter is a whole ARM register: MWCC leaves extending a narrow
+    argument to the caller and never truncates it again, and decompiled
+    callers sometimes pass more than the declared type holds. Give narrow
+    scalar parameters the full register width."""
+    m = re.search(r'\b' + re.escape(impl) + r'\s*\(', body)
+    if not m:
+        return body
+    end = _paren_end(body, m.end() - 1)
+    if end < 0:
+        return body
+    params = split_args(body[m.end():end - 1])
+    out = []
+    for p in params:
+        if '*' in p or '[' in p or '(' in p:
+            out.append(p)
+            continue
+        p2 = re.sub(NARROW_UNSIGNED, 'unsigned int', p)
+        p2 = re.sub(NARROW_SIGNED, 'int', p2)
+        out.append(p2)
+    return body[:m.end()] + ', '.join(out) + body[end - 1:]
+
+
+def fill_passthrough(prelude, body, own_params, cpp):
+    """ARM passes r0-r3 through untouched: decompiled code often calls a
+    function with fewer arguments than it takes, relying on the caller's own
+    arguments still being in those registers. Spell them out."""
+    patched = set()
+    out, pos = [], 0
+    for m in re.finditer(r'\btarget_([0-9a-f]{8})\s*\(', body):
+        if m.start() < pos:
+            continue
+        # r0-r3 always reach the callee on ARM, and decompiled signatures are
+        # not reliable about how many it uses: pass at least four.
+        # (C++ sources declare typed prototypes, often in shared headers:
+        # there, only fill up to the callee's own parameter count.)
+        known = ARITY.get(int(m.group(1), 16))
+        arity = (known if known is not None else 0) if cpp else max(known or 0, 4)
+        end = _paren_end(body, m.end() - 1)
+        if end < 0:
+            continue
+        args = split_args(body[m.end():end - 1])
+        if len(args) >= arity:
+            continue
+        # A missing argument is whatever the caller itself received in that
+        # position (the untouched register on ARM): read from its frame.
+        extra = [own_params[i] if own_params and i < len(own_params) else f'WWDIY_PT({i})' for i in range(len(args), arity)]
+        out.append(body[pos:end - 1] + (', ' if args else '') + ', '.join(extra) + ')')
+        pos = end
+        patched.add(m.group(1))
+    if not patched:
+        return prelude, body
+    prelude = '#define WWDIY_PT(i) (((unsigned int *)__builtin_frame_address(0))[2 + (i)])\n' + prelude
+    out.append(body[pos:])
+    body = ''.join(out)
+    # Their declarations must accept the arguments: make them unprototyped
+    # (C) or variadic (C++).
+    for a in patched:
+        prelude = re.sub(r'(\btarget_' + a + r')\s*\([^()]*\)(?=\s*[;,])', r'\1(...)' if cpp else r'\1()', prelude)
+    return prelude, body
+
+
+def function_unit(f):
+    source = f.path.read_text(errors='replace')
+    if not re.search(r'\b' + re.escape(f.impl) + r'\s*\(', source):
+        # A source shared with the other region names the function for that
+        # region: use its one definition under our name.
+        defs = set(re.findall(r'\b((?:main|itcm|ov\d{3})_[0-9a-f]{8}_(?:usa|eur)_\w+)\s*\([^;{]*\)\s*\{', source))
+        if len(defs) == 1:
+            source = re.sub(r'\b' + re.escape(defs.pop()) + r'\b', f.impl, source)
+    lines = source.splitlines()
+    try:
+        prelude, body = player_build.function_text(lines, f.impl)
+        prelude, body = '\n'.join(prelude), '\n'.join(body)
+    except StopIteration:
+        found = extract_definition(source, f.impl)
+        if not found:
+            return None, 'definition not found'
+        prelude, body = found
+    body = widen_params(body, f.impl)
+    prelude = widen_params(prelude, f.impl)
+    own = definition_params(body, f.impl)
+    prelude, body = fill_passthrough(prelude, body, own if isinstance(own, list) else [], f.path.suffix == '.cpp')
+    text = prelude + '\n' + body + '\n'
+    # Hardware registers: MWCC re-reads them in a polling loop either way, but
+    # a native compiler would hoist a plain load out of it.
+    text = re.sub(r'\(\s*((?:const\s+)?(?:unsigned\s+|signed\s+)?[A-Za-z_]\w*)\s*\*\s*\)\s*(\(?\s*0x0?4[0-9a-fA-F]{6}[uU]?)',
+                  r'(volatile \1 *)\2', text)
+    for old, new in player_build.PASSTHROUGH.get(f.impl, ()):
+        text = text.replace(old, new)
+    text = re.sub(r'^.*extern [^;]*target_[0-9a-f]{8}_a\d+\(.*\n', '', text, flags=re.M)
+    text = re.sub(r'(target_[0-9a-f]{8})_a\d+', r'\1', text)
+    flags = [f'-I{ROOT / "include"}', f'-I{ROOT}', f'-I{ROOT / "port/include"}']
+    return cached_compile(text, f.path.suffix, flags, f.impl)
+
+
+def library_flags(info):
+    """Native flags and staged source for a library reconstruction unit."""
+    from sdk_objects import build as sdk_build
+    args, env, source = sdk_build(ROOT / info['source'], info['mode'], info['version'], compile_inputs=True)
+    flags = [f'-I{ROOT / "port/include/sdk"}']
+    it = iter(args[1:])
+    for a in it:
+        a = str(a)
+        if a.startswith('-D'):
+            flags.append(a)
+        elif a == '-i':
+            flags.append(f'-I{next(it)}')
+        elif a in ('-prefix', '-include'):
+            flags += ['-include', str(next(it))]
+    # Assembly in the sources is removed after preprocessing (strip_asm);
+    # those routines run in the interpreter or the runtime instead.
+    flags += ['-DSDK_PORT', '-DSDK_ASSERT(x)=', '-DSDK_ASSERTMSG(...)=', '-DSDK_NULL_ASSERT(x)=',
+              '-DSDK_MINMAX_ASSERT(...)=', '-DSDK_ALIGN4_ASSERT(x)=', '-DSDK_ALIGN2_ASSERT(x)=',
+              '-DSDK_ASSERT_ON_COMPILE(...)=', '-DSDK_WARNING(...)=', '-DPLATFORM_INTRINSIC_FUNCTION_BIT_CLZ32=__builtin_clz']
+    return Path(source), flags
+
+
+def _block_end(text, i):
+    """Index after the brace block starting at text[i] == '{'."""
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == '{':
+            depth += 1
+        elif text[j] == '}':
+            depth -= 1
+            if not depth:
+                return j + 1
+    return len(text)
+
+
+def strip_asm(text):
+    """Remove CodeWarrior assembly from preprocessed C.
+
+    `asm T f(...) { ... }` becomes the prototype `T f(...);` (the routine is
+    supplied by the interpreter or the runtime); an `asm { clz a, b }` block
+    becomes the builtin; any other inline block traps if it is ever reached.
+    """
+    out, pos = [], 0
+    for m in re.finditer(r'\b(?:asm|__asm)\b', text):
+        if m.start() < pos:
+            continue
+        k = m.end()
+        while k < len(text) and text[k] in ' \t\r\n':
+            k += 1
+        if k < len(text) and text[k] == '(':
+            continue  # GCC-style asm(...) statement: leave to the compiler
+        if k < len(text) and text[k] == '{':
+            end = _block_end(text, k)
+            body = text[k + 1:end - 1].strip()
+            clz = re.fullmatch(r'clz\s+(\w+)\s*,\s*(\w+)\s*;?', body)
+            repl = f'{clz[1]} = {clz[2]} ? __builtin_clz({clz[2]}) : 32;' if clz else '__builtin_trap();'
+            out.append(text[pos:m.start()] + repl)
+            pos = end
+            continue
+        brace = text.find('{', k)
+        semi = text.find(';', k)
+        if brace < 0 or (0 <= semi < brace):
+            continue  # a declaration such as `asm void f(void);`
+        out.append(text[pos:m.start()] + text[k:brace].rstrip() + ';\n')
+        pos = _block_end(text, brace)
+    out.append(text[pos:])
+    return ''.join(out)
+
+
+def main():
+    parts, funcs = gather()
+    from collections import Counter
+    print('functions:', Counter(f.kind for f in funcs))
+    jobs = [f for f in funcs if f.kind == 'function']
+    texts = {}
+    for f in jobs:
+        if f.path not in texts:
+            texts[f.path] = f.path.read_text(errors='replace')
+        params = definition_params(texts[f.path], f.impl)
+        if isinstance(params, list):
+            ARITY.setdefault(f.addr, len(params))
+    print('parameter counts:', len(ARITY))
+    # Library units: one per (source, version), compiled whole.
+    # One object per library source file (the same file is matched under
+    # several compiler versions; natively they are the same code).
+    by_file = {}
+    for f in funcs:
+        if f.kind == 'library':
+            by_file.setdefault(f.path['source'], []).append(f)
+    units = {}
+    for source, fs in by_file.items():
+        version = Counter((f.path['version'], f.path['mode']) for f in fs).most_common(1)[0][0]
+        rep = next(f for f in fs if (f.path['version'], f.path['mode']) == version)
+        for f in fs:
+            f.path = dict(f.path, unit_version=version)
+        units[(source, *version)] = fs
+        units[(source, *version)].sort(key=lambda f: f is not rep)
+    print('library units:', len(units))
+    failures = {}
+
+    def run_function(f):
+        obj, err = function_unit(f)
+        return f, obj, err
+
+    def run_unit(key):
+        info = units[key][0].path
+        try:
+            source, flags = library_flags(info)
+        except Exception as e:  # noqa: BLE001
+            return key, None, f'flags: {e}'
+        name = re.sub(r'\W', '_', f'{key[0]}_{key[1]}_{key[2]}')
+        flags = [f'-I{source.parent}', *flags]
+        pre = OUT / 'pre' / f'{name}.i'
+        pre.parent.mkdir(parents=True, exist_ok=True)
+        if not (os.environ.get('PORT_FAST') and pre.exists()):
+            r = subprocess.run([str(ZIG), 'cc', *COMMON, '-std=gnu89', *flags, '-E', '-P', str(source), '-o', str(pre)],
+                               capture_output=True, text=True, encoding='latin-1')
+            if r.returncode:
+                return key, None, 'preprocess: ' + r.stderr[-2000:]
+        text = strip_asm(pre.read_text(encoding='latin-1'))
+        # Routines the runtime replaces (HLE_FN): drop the library's own
+        # definition so that every call, including calls from the same file,
+        # reaches the replacement.
+        for hle_name in HLE_NAMES:
+            if hle_name in text:
+                text = remove_definition(text, hle_name)
+                text = re.sub(r'\bstatic\s+(?:inline\s+|__inline\s+)?([^;{}()=]*?\b' + re.escape(hle_name) + r'\s*\()',
+                              r'\1', text)
+        # Functions the cartridge has at their own address must stay ordinary
+        # global functions: clang may inline away, or change the calling
+        # convention of, a static one, and other code reaches them by address.
+        for f in units[key]:
+            text = re.sub(r'\bstatic\s+(?:inline\s+|__inline\s+)?([^;{}()=]*?\b' + re.escape(f.impl) + r'\s*\()',
+                          r'\1', text)
+        obj, err = cached_compile(text, '.c', LIB_FLAGS, name)
+        return key, obj, err
+
+    limit = int(os.environ.get('PORT_LIMIT', '0')) or None
+    with ThreadPoolExecutor(int(os.environ.get('PORT_JOBS', '4'))) as pool:
+        done = 0
+        for f, obj, err in pool.map(run_function, jobs[:limit]):
+            done += 1
+            if err:
+                failures[f'{f.module} {f.addr:08x} {f.impl}'] = err
+            f.unit = obj
+        for key, obj, err in pool.map(run_unit, list(units)[:limit]):
+            if err:
+                failures['unit ' + ' '.join(key)] = err
+            for f in units[key]:
+                f.unit = obj
+    (OUT / 'failures.txt').write_text(''.join(f'=== {k}\n{v}\n' for k, v in sorted(failures.items())),
+                                      encoding='latin-1')
+    print('compiled; failures:', len(failures))
+    import port_link
+    port_link.link(parts, funcs, units)
+
+
+if __name__ == '__main__':
+    main()
