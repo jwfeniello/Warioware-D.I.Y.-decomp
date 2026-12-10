@@ -1,38 +1,45 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct SaveUnlocks {
-  u8 reserved[0x2c31];
-  u8 flag[120];
-};
+// Advances every unlock at stage 1 or 2 by two stages. An unlock tied to a
+// reward bank also grants a random unowned reward of that bank (18 rewards
+// per bank, group 1), stamps the day, and advances two more stages.
+// Returns whether any reward was granted.
+#include "wwdiy/save.h"
+
+#define RewardBankOfUnlock target_020b7c88  // bank per unlock, -1 for none
+#define SaveRandom target_01ffe200
+#define MemClear target_020b68d0
+#define NextMicrogameRandomValue target_01ff8024
+#define GetLatestDate target_0202d3c4
 extern "C" {
-extern signed char target_020b7c88[];
-extern u8 target_01ffe200[];
-void target_020b68d0(void *, unsigned);
-unsigned target_01ff8024(void *);
-u16 target_0202d3c4();
+extern signed char RewardBankOfUnlock[];
+extern u8 SaveRandom[];
+void MemClear(void *, unsigned);
+unsigned NextMicrogameRandomValue(void *);
+u16 GetLatestDate();
 }
 
-extern "C" int main_020296a8_usa_ApplyUnlockRewards(u8 *save) {
+#define REWARDS_PER_BANK 18
+
+extern "C" int main_020296a8_usa_ApplyUnlockRewards(SaveRecord *save) {
   int changed = 0;
   for (int i = 0; i < 120; ++i) {
-    u8 stage = (save + i)[0x2c31];
-    if ((u8)(stage + 255) <= 1) {
+    u8 stage = save->unlockStage[i];
+    if ((u8)(stage + 255) <= 1) {  // stage 1 or 2
       stage += 2;
-      int bank = target_020b7c88[i];
+      int bank = RewardBankOfUnlock[i];
       int count = 0;
-      (save + i)[0x2c31] = stage;
+      save->unlockStage[i] = stage;
       if (bank != -1) {
-        u8 choices[18];
-        target_020b68d0(choices, 18);
-        for (int j = 0; j < 18; ++j) {
-          if (!(save + bank * 18 + j)[0x9af])
-            choices[count++] = j + bank * 18;
+        u8 choices[REWARDS_PER_BANK];
+        MemClear(choices, REWARDS_PER_BANK);
+        for (int j = 0; j < REWARDS_PER_BANK; ++j) {
+          if (!save->rewardOwned[1][bank * REWARDS_PER_BANK + j])
+            choices[count++] = j + bank * REWARDS_PER_BANK;
         }
         if (count) {
-          (save + i)[0x2c31] = stage + 2;
-          int pick = choices[target_01ff8024(target_01ffe200) % count];
-          (save + pick)[0x9af] = 1;
-          ((u16 *)(save + 0x291a))[pick] = target_0202d3c4();
+          save->unlockStage[i] = stage + 2;
+          int pick = choices[NextMicrogameRandomValue(SaveRandom) % count];
+          save->rewardOwned[1][pick] = 1;
+          save->obtainedDay[1][pick] = GetLatestDate();
           changed = 1;
         }
       }

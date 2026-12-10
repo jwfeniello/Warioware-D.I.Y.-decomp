@@ -1,20 +1,23 @@
-typedef unsigned char u8;
+// Adds item `item` (1-based) to the collection. Fails if it is already
+// owned, the collection is full, or ten items were already collected today
+// (unless `ignoreLimit`).
+#include "wwdiy/save.h"
 
-extern "C" int main_0202a6d0_usa_AddCollectedItem(u8 *save, int item,
+extern "C" int main_0202a6d0_usa_AddCollectedItem(SaveRecord *save, int item,
                                                   int ignoreLimit) {
   if (item - 1 < 0)
     return 0;
-  if (!ignoreLimit && save[0x2d7e] >= 10)
+  if (!ignoreLimit && save->itemsToday >= 10)
     return 0;
-  u8 count = save[0x2b30];
+  u8 count = save->collectedCount;
   if (count >= 128)
     return 0;
   for (int i = 0; i < count; ++i)
-    if ((save + i)[0x2b31] == item - 1)
+    if (save->collectedOrder[i] == item - 1)
       return 0;
-  (save + (item - 1))[0x2bb1] = 1;
-  (save + save[0x2b30])[0x2b31] = item - 1;
-  ++save[0x2b30];
-  ++save[0x2d7e];
+  save->collectedOwned[item - 1] = 1;
+  save->collectedOrder[save->collectedCount] = item - 1;
+  ++save->collectedCount;
+  ++save->itemsToday;
   return 1;
 }

@@ -1,41 +1,53 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+// Resets the save record to a new game, keeping the write sequence and the
+// lifetime counters.
+#include "wwdiy/save.h"
+
+#define MemFill32 target_02095568
+#define MemCopyBytes target_020a8c44
+#define ReadMacAddress target_02094c8c
+#define GetLatestDate target_0202d3c4
+#define GetCurrentDayNumber target_0202d37c
+#define NextMicrogameRandomValue target_01ff8024
+#define SaveMagic target_020b7c80
+#define SaveRandom target_01ffe200
+#define MenuEntryCounts target_020c0df0
 extern "C" {
-void target_02095568(int, void *, unsigned),
-    target_020a8c44(void *, const void *, int), target_02094c8c(void *);
-u16 target_0202d3c4(), target_0202d37c();
-unsigned target_01ff8024(void *);
-extern u8 target_020b7c80[], target_01ffe200[];
-extern volatile int target_020c0df0[];
+void MemFill32(int, void *, unsigned), MemCopyBytes(void *, const void *, int),
+    ReadMacAddress(void *);
+u16 GetLatestDate(), GetCurrentDayNumber();
+unsigned NextMicrogameRandomValue(void *);
+extern u8 SaveMagic[], SaveRandom[];
+extern volatile int MenuEntryCounts[];  // [1], [2]: secondary, primary row widths
 }
 
-extern "C" void main_0202862c_usa_InitializeSaveData(u8 *save) {
-  unsigned retained = *(unsigned *)(save + 20),
-           first = *(unsigned *)(save + 0x6bc),
-           second = *(unsigned *)(save + 0x6c0),
-           third = *(unsigned *)(save + 0x6c4);
-  target_02095568(0, save, 0x3000);
-  *(unsigned *)save = 14;
-  *(unsigned *)(save + 20) = retained;
-  *(unsigned *)(save + 0x6bc) = first;
-  *(unsigned *)(save + 0x6c0) = second;
-  *(unsigned *)(save + 0x6c4) = third;
-  target_020a8c44(save + 8, target_020b7c80, 8);
+extern "C" void main_0202862c_usa_InitializeSaveData(SaveRecord *save) {
+  unsigned retained = save->sequence,
+           first = save->lifetimeCounters.words[0],
+           second = save->lifetimeCounters.words[1],
+           third = save->lifetimeCounters.words[2];
+  MemFill32(0, save, SAVE_RECORD_SIZE);
+  save->version = SAVE_VERSION;
+  save->sequence = retained;
+  save->lifetimeCounters.words[0] = first;
+  save->lifetimeCounters.words[1] = second;
+  save->lifetimeCounters.words[2] = third;
+  MemCopyBytes(save->magic, SaveMagic, 8);
   for (int i = 0; i < 8; ++i)
-    ((signed char *)save + i)[0x18] = -1;
-  *(u16 *)(save + 0x54) = target_0202d3c4();
-  *(unsigned *)(save + 0x50) = target_01ff8024(target_01ffe200);
-  target_02094c8c(save + 0x56);
-  u16 value = target_0202d37c();
-  *(u16 *)(save + 0x26) = value;
-  *(u16 *)(save + 0x2cda) = value;
-  save[0x2cd8] = 1;
-  if (save[0x2cd8] > 99)
-    save[0x2cd8] = 99;
-  save[0x2b21] = 1;
-  save[0x2b22] = 1;
-  for (int i = 0; i < target_020c0df0[2]; ++i)
-    (save + i)[0xa6d] = 1;
-  for (int i = 0; i < target_020c0df0[1]; ++i)
-    (save + i)[0xa94] = 1;
+    ((signed char *)save->unknown0018)[i] = -1;
+  save->createdDay = GetLatestDate();
+  save->saveId = NextMicrogameRandomValue(SaveRandom);
+  ReadMacAddress(save->ownerMac);
+  u16 value = GetCurrentDayNumber();
+  save->saveDay = value;
+  save->lastDay = value;
+  save->dayCount = 1;
+  if (save->dayCount > 99)
+    save->dayCount = 99;
+  save->progressFlags[5] = 1;
+  save->progressFlags[6] = 1;
+  // The first row of each menu starts unlocked.
+  for (int i = 0; i < MenuEntryCounts[2]; ++i)
+    save->entryStatusPrimary[i] = 1;
+  for (int i = 0; i < MenuEntryCounts[1]; ++i)
+    save->entryStatusSecondary[i] = 1;
 }

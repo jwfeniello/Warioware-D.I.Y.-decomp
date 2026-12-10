@@ -1,32 +1,40 @@
-typedef unsigned char u8;
+// Unlocks the next row of primary menu entries: the first row always, a later
+// row once every entry of the row before it is complete (status 3).
+// Returns 1 when a later row was unlocked.
+#include "wwdiy/save.h"
+
+#define MenuEntryCounts target_020c0df0  // [0] secondary total, [1] its row width,
+                                         // [2] primary row width, [3] its total
+#define GetMenuSlotStatePrimary target_0202a4d8
 extern "C" {
-extern int target_020c0df0[];
-int target_0202a4d8(u8 *, int, int), target_0202a4fc(u8 *, int, int);
+extern int MenuEntryCounts[];
+int GetMenuSlotStatePrimary(SaveRecord *, int group, int entry);
 }
 
-extern "C" int main_02029f7c_usa_UnlockNextEntryRow(u8 *save) {
-  int total = target_020c0df0[3];
+extern "C" int main_02029f7c_usa_UnlockNextEntryRow(SaveRecord *save) {
+  int total = MenuEntryCounts[3];
   int i;
+  // The first locked entry decides the row.
   for (i = 0; i < total; ++i)
-    if (!(save + i)[0xa6d])
+    if (!save->entryStatusPrimary[i])
       break;
-  int width = target_020c0df0[2];
+  int width = MenuEntryCounts[2];
   int row = i / width;
   if (row == 0) {
-    for (int i = 0; i < target_020c0df0[2]; ++i)
-      if (!target_0202a4d8(save, 0, row * target_020c0df0[2] + i))
-        (save + i + row * target_020c0df0[2])[0xa6d] = 1;
+    for (int i = 0; i < MenuEntryCounts[2]; ++i)
+      if (!GetMenuSlotStatePrimary(save, 0, row * MenuEntryCounts[2] + i))
+        save->entryStatusPrimary[i + row * MenuEntryCounts[2]] = 1;
   } else if (row < total / width) {
     int complete = 1;
-    for (int j = 0; j < target_020c0df0[2]; ++j)
-      if (target_0202a4d8(save, 0, (row - 1) * target_020c0df0[2] + j) != 3) {
+    for (int j = 0; j < MenuEntryCounts[2]; ++j)
+      if (GetMenuSlotStatePrimary(save, 0, (row - 1) * MenuEntryCounts[2] + j) != 3) {
         complete = 0;
         break;
       }
     if (complete) {
-      for (int i = 0; i < target_020c0df0[2]; ++i)
-        if (!target_0202a4d8(save, 0, row * target_020c0df0[2] + i))
-          (save + i + row * target_020c0df0[2])[0xa6d] = 1;
+      for (int i = 0; i < MenuEntryCounts[2]; ++i)
+        if (!GetMenuSlotStatePrimary(save, 0, row * MenuEntryCounts[2] + i))
+          save->entryStatusPrimary[i + row * MenuEntryCounts[2]] = 1;
       return 1;
     }
   }

@@ -1,14 +1,15 @@
+// Counts the first 90 rewards of a group that are obtained but not done.
+#include "wwdiy/save.h"
 
-typedef unsigned char u8;
-extern "C" int main_02029f0c_usa_CountOccupiedEntries(u8 *base, int row) {
+extern "C" int main_02029f0c_usa_CountOccupiedEntries(SaveRecord *save, int group) {
   int count;
   int i;
   u8 *items;
-  items = base + row * 95;
+  items = (u8 *)save + group * sizeof(save->rewardOwned[0]);
   count = 0;
   i = 0;
   do {
-    int value = (items + i)[0x950];
+    int value = (items + i)[OFFSET_OF(SaveRecord, rewardOwned)];
     ++i;
     if (value != 0 && value != 3)
       ++count;
