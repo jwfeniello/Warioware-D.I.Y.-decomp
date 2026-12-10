@@ -238,13 +238,16 @@ static void after_write(u32 addr, u32 old_if) {
         int ch = (off - 0xb0) / 12;
         if (!(dma_cnt_before[ch] & 0x80000000u)) dma_run(ch, 0);
     } else if (off >= 0x100 && off < 0x110) {
-        for (int i = 0; i < 4; ++i) {
-            u16 control = R16(0x102 + 4 * i), reload = R16(0x100 + 4 * i);
-            Timer *t = &timers[i];
-            if ((control & 0x80) && !(t->control & 0x80)) { t->start = emu_cycles; timer_next_irq[i] = 0; }
-            t->reload = reload;
-            t->control = control;
-        }
+        // Only the timer written changes, and its reload only when the
+        // reload half was written: the other slots hold the counter values
+        // last read, not reloads (taking those shortened the tick timer's
+        // period at random, flooding the game with overflow interrupts).
+        int i = (off - 0x100) / 4;
+        Timer *t = &timers[i];
+        u16 control = R16(0x102 + 4 * i);
+        if (!(off & 2)) t->reload = R16(0x100 + 4 * i);
+        if ((control & 0x80) && !(t->control & 0x80)) { t->start = emu_cycles; timer_next_irq[i] = 0; }
+        t->control = control;
     } else if (off >= 0x188 && off < 0x18c) {
         arm7_receive(R32(0x188));
     } else if (off >= 0x184 && off < 0x186) {
