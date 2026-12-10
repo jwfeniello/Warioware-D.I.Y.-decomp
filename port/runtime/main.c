@@ -761,7 +761,40 @@ int main(int argc, char **argv) {
                 DispatchMessageA(&msg);
             }
         }
-        run_frame();
+        {
+            extern unsigned card_page_reads;
+            static int ft = -1;
+            if (ft < 0) ft = getenv("WWDIY_FRAMETIME") != 0;
+            LARGE_INTEGER a, b;
+            extern unsigned io_fault_count, io_step_count, os_switch_count;
+            unsigned reads = card_page_reads, faults = io_fault_count, steps = io_step_count, sw = os_switch_count;
+            QueryPerformanceCounter(&a);
+            run_frame();
+            QueryPerformanceCounter(&b);
+            if (window) {
+                // FPS counter in the title: frames shown per second, and the
+                // average and worst time the emulation took per frame.
+                static LARGE_INTEGER since;
+                static int shown;
+                static double busy, worst;
+                double ms = (b.QuadPart - a.QuadPart) * 1000.0 / freq.QuadPart;
+                if (!since.QuadPart) since = b;
+                ++shown;
+                busy += ms;
+                if (ms > worst) worst = ms;
+                double secs = (double)(b.QuadPart - since.QuadPart) / freq.QuadPart;
+                if (secs >= 1.0) {
+                    char title[160];
+                    snprintf(title, sizeof title, "WarioWare: D.I.Y. (native) - %.1f fps | frame %.1f ms avg, %.1f ms max | #%llu",
+                             shown / secs, busy / shown, worst, (unsigned long long)n);
+                    SetWindowTextA(window, title);
+                    since = b;
+                    shown = 0;
+                    busy = worst = 0;
+                }
+            }
+            if (ft) port_log("frametime %llu %.2f ms reads %u faults %u steps %u switches %u", (unsigned long long)n, (b.QuadPart - a.QuadPart) * 1000.0 / freq.QuadPart, card_page_reads - reads, io_fault_count - faults, io_step_count - steps, os_switch_count - sw);
+        }
         if (window) {
             InvalidateRect(window, 0, FALSE);
             // Pace to 59.83 Hz.

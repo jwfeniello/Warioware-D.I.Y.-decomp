@@ -395,6 +395,7 @@ static void protect(int open) {
     VirtualProtect(DSPTR(FIFO_BASE), 0x1000, open ? PAGE_READWRITE : PAGE_NOACCESS, &old);
 }
 
+unsigned io_fault_count, io_step_count;  // timing logs
 static LONG CALLBACK fault(EXCEPTION_POINTERS *e) {
     DWORD code = e->ExceptionRecord->ExceptionCode;
     if (code == EXCEPTION_ACCESS_VIOLATION) {
@@ -411,7 +412,9 @@ static LONG CALLBACK fault(EXCEPTION_POINTERS *e) {
             port_log("io %s %08x at eip %08lx %s", e->ExceptionRecord->ExceptionInformation[0] ? "write" : "read", addr,
                      e->ContextRecord->Eip, where);
         }
+        ++io_fault_count;
         if (emulate(e->ContextRecord, addr)) return EXCEPTION_CONTINUE_EXECUTION;
+        ++io_step_count;
         // Anything else: run it on the real page, filled from the storage.
         if (stepping) port_fatal("nested I/O access at %08x", addr);
         if (!e->ExceptionRecord->ExceptionInformation[0]) before_read(addr);

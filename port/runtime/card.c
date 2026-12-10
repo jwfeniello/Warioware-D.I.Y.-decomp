@@ -15,6 +15,7 @@ const u32 card_chip_id = 0x00000fc2;
 static u8 buffer[0x4000];
 static u32 buffer_len, buffer_pos;
 static int dma_channel = -1;
+unsigned card_page_reads;  // page reads so far (frame pacing, timing logs)
 // WWDIY_CARDTRACE=1 logs commands other than page reads, 2 everything.
 static int card_trace(void) {
     static int t = -1;
@@ -121,6 +122,7 @@ void card_control_write(void) {
     if (card_trace() && (cmd[0] != 0xb7 || card_trace() == 2)) port_log("card cmd %02x %08x ctrl %08x window %08x status %02x", cmd[0], addr, ctrl, nand_window, nand_status);
     switch (cmd[0]) {
     case 0xb7:
+        ++card_page_reads;
         if (nand_window) addr = nand_window + (addr & 0x1ffff);
         else if (addr < 0x8000) addr = 0x8000 + (addr & 0x1ff);
         for (u32 i = 0; i < buffer_len; ++i) buffer[i] = addr + i < rom_size ? rom[addr + i] : 0xff;
@@ -186,4 +188,49 @@ u32 card_read_data(void) {
         if (buffer_pos >= buffer_len) finish();
     }
     return w;
+}
+
+// ---- CARDi_ReadCard (the SDK's CPU page read) ----
+// The SDK polls ROMCTRL and reads the data port word by word: about 270 I/O
+// faults per 512-byte page, several seconds for a microgame's data. This is
+// the same loop on the emulated card directly (card_rom.c, NITRO SDK 2.0).
+#define HLE_FN(name) hle_##name
+enum { CARD_COMMON = 0x021d67c0, CC_SRC = 0x1c, CC_DST = 0x20, CC_LEN = 0x24 };  // cardi_common
+enum { RS_CTRL = 4, RS_CACHE_PAGE = 8, RS_CACHE_BUF = 0x20 };                   // CARDRomStat
+
+void HLE_FN(CARDi_ReadCard)(u32 p) {
+    for (;;) {
+        u32 src = DS32(CARD_COMMON + CC_SRC) & ~511u, dst;
+        if (src != DS32(CARD_COMMON + CC_SRC) || (DS32(CARD_COMMON + CC_DST) & 3) || DS32(CARD_COMMON + CC_LEN) < 512) {
+            dst = p + RS_CACHE_BUF;
+            DS32(p + RS_CACHE_PAGE) = src;
+        } else {
+            dst = DS32(CARD_COMMON + CC_DST);
+        }
+        // CARDi_SetRomOp(0xB7000000 | src >> 8, src << 24), then start.
+        u32 cmd1 = 0xb7000000u | src >> 8, cmd2 = src << 24;
+        DS8(IO + 0x1a1) = 0xc0;
+        for (int i = 0; i < 4; ++i) {
+            DS8(IO + 0x1a8 + i) = (u8)(cmd1 >> (24 - 8 * i));
+            DS8(IO + 0x1ac + i) = (u8)(cmd2 >> (24 - 8 * i));
+        }
+        DS32(IO + 0x1a4) = DS32(p + RS_CTRL);
+        card_control_write();
+        for (u32 pos = 0;;) {
+            u32 ctrl = DS32(IO + 0x1a4);
+            if (ctrl & 0x00800000u) {
+                u32 data = card_read_data();
+                if (pos < 512) { DS32(dst + pos) = data; pos += 4; }
+            }
+            if (!(ctrl & 0x80000000u)) break;
+        }
+        if (dst == DS32(CARD_COMMON + CC_DST)) {  // CARDi_OnReadPageDirect
+            DS32(CARD_COMMON + CC_SRC) += 512;
+            DS32(CARD_COMMON + CC_DST) += 512;
+            DS32(CARD_COMMON + CC_LEN) -= 512;
+            if (!DS32(CARD_COMMON + CC_LEN)) break;
+        } else if (!((u32 (*)(u32))port_native(0x0209d49c))(p)) {  // CARDi_ReadFromCache
+            break;
+        }
+    }
 }

@@ -13,6 +13,7 @@
 #include <windows.h>
 #include <string.h>
 #include "ds.h"
+unsigned os_switch_count;  // thread switches (timing logs)
 #include "port_symbols.h"
 
 #define HLE_FN(name) hle_##name
@@ -118,7 +119,7 @@ void HLE_FN(OS_LoadContext)(u32 ctx) {
     }
     os_cpsr = DS32(ctx + CTX_CPSR);
     if (port_verbose > 1) port_log("load context %08x fiber %p (from %p)", ctx, f->fiber, GetCurrentFiber());
-    if (f->fiber != GetCurrentFiber()) SwitchToFiber(f->fiber);
+    if (f->fiber != GetCurrentFiber()) { ++os_switch_count; SwitchToFiber(f->fiber); }
 }
 
 // ---- interrupt enable bits ----
