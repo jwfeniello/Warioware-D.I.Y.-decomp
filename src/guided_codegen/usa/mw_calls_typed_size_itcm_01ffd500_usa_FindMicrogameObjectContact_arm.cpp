@@ -1,29 +1,31 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct Object {
-  u8 prefix[8];
-  int x, y;
-  u8 pad[0x2a14 - 16];
-};
+// Finds an object touching `object`, skipping objects linked to it by the
+// rule flags and objects parked off screen. Stores its index in `found`.
+#include "wwdiy/microgame.h"
+
+#define IsObjectSlotUsed target_02030964
+#define TestMicrogameObjectOverlap target_01ff97f0
 extern "C" {
-int target_02030964(u8 *, int), target_01ff97f0(Object *, u8 *, Object *, int);
+int IsObjectSlotUsed(u8 *game, int object),
+    TestMicrogameObjectOverlap(MicrogameObject *, u8 *game, MicrogameObject *, int);
 }
 
-extern "C" int itcm_01ffd500_usa_FindMicrogameObjectContact(u8 *runtime,
+#define OFF_SCREEN 0x10000000
+
+extern "C" int itcm_01ffd500_usa_FindMicrogameObjectContact(MicrogameRuntime *runtime,
                                                             int object,
                                                             int *found) {
   int mask = 1 << object;
-  Object *objects = (Object *)(runtime + 0x50);
-  Object *subject = &objects[object];
+  MicrogameObject *objects = runtime->objects;
+  MicrogameObject *subject = &objects[object];
   for (int i = 0; i < 15; ++i) {
-    if (*(u16 *)(runtime + 2 * i + 0x2777c) & mask)
+    if (runtime->ruleFlags[i] & mask)
       continue;
-    if (!target_02030964(*(u8 **)runtime, i))
+    if (!IsObjectSlotUsed(runtime->game, i))
       continue;
-    Object *other = &objects[i];
-    if (other->x == 0x10000000 || other->y == 0x10000000)
+    MicrogameObject *other = &objects[i];
+    if (other->x == OFF_SCREEN || other->y == OFF_SCREEN)
       continue;
-    if (target_01ff97f0(subject, *(u8 **)runtime, other, 0)) {
+    if (TestMicrogameObjectOverlap(subject, runtime->game, other, 0)) {
       if (found)
         *found = i;
       return 1;

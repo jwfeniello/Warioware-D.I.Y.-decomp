@@ -1,13 +1,15 @@
-typedef unsigned char u8;
+// Records whether contact condition `condition` of `rule` holds now, and
+// flags the tick on which the contact begins.
+#include "wwdiy/microgame.h"
 
-extern "C" void itcm_01ff96b8_usa_UpdateRuleContactEdge(u8 *s, int rule,
-                                                        int trigger,
+extern "C" void itcm_01ff96b8_usa_UpdateRuleContactEdge(MicrogameObject *s, int rule,
+                                                        int condition,
                                                         unsigned status) {
-  u8 *start = s + 0x8c + rule * 6;
-  start[trigger] = 0;
-  if ((s + rule * 6 + trigger)[0x68] != status) {
-    (s + 0x68 + rule * 6)[trigger] = status;
-    if ((s + 0x68 + rule * 6)[trigger])
-      *(signed char *)(start + trigger) = status;
+  u8 *started = s->touchStarted[rule];
+  started[condition] = 0;
+  if (s->touching[rule][condition] != status) {
+    s->touching[rule][condition] = status;
+    if (s->touching[rule][condition])
+      *(signed char *)(started + condition) = status;
   }
 }

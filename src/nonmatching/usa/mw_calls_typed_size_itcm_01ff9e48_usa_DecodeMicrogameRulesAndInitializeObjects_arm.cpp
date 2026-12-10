@@ -49,9 +49,9 @@ itcm_01ff9e48_usa_DecodeMicrogameRulesAndInitializeObjects(u8 *bytes) {
     deferred[i] = 0;
   MI_CpuFill8(runtime->conditions, 0, sizeof(runtime->conditions));
   MI_CpuFill8(runtime->actions, 0, sizeof(runtime->actions));
-  // Retail clears 0x120 bytes at the actions again rather than `pairs`;
-  // the pairs are all overwritten below anyway.
-  MI_CpuFill8(runtime->actions, 0, sizeof(runtime->pairs));
+  // Retail clears 0x120 bytes at the actions again rather than the win
+  // conditions; they are all overwritten below anyway.
+  MI_CpuFill8(runtime->actions, 0, sizeof(runtime->winConditions));
 
   for (int object = 0; object < 15; ++object) {
     u8 *objectRules = game + GAME_RULES + object * GAME_RULES_PER_OBJECT;
@@ -212,10 +212,10 @@ itcm_01ff9e48_usa_DecodeMicrogameRulesAndInitializeObjects(u8 *bytes) {
 
   for (int group = 0; group < 6; ++group)
     for (int i = 0; i < 6; ++i) {
-      NibblePair *out = &runtime->pairs[group][i];
-      u8 *record = game + GAME_PAIRS + group * 6 + i;
-      out->low = ReadRuleBits(record, 0, 4);
-      out->high = ReadRuleBits(record, 4, 4);
+      WinCondition *out = &runtime->winConditions[group][i];
+      u8 *record = game + GAME_WIN_CONDITIONS + group * 6 + i;
+      out->kind = ReadRuleBits(record, 0, 4);
+      out->object = ReadRuleBits(record, 4, 4);
     }
 
   for (int i = 0; i < 15; ++i) {

@@ -1,89 +1,82 @@
-typedef unsigned char u8;
-struct Display {
-  virtual void slot0();
-  virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
-  virtual void slot6();
-  virtual void slot7();
-  virtual void tick(int);
-  virtual void slot9();
-  virtual void slot10();
-  virtual void slot11();
-  virtual int touched();
-  virtual int touchX();
-  virtual int touchY();
-  virtual void slot15();
-  virtual void slot16();
-  virtual void emit(int, int);
-};
-extern "C" {
-int target_020b3f68(int, int), target_01ffd2b8(u8 *), target_020313b4(u8 *),
-    target_02031618(u8 *, int), target_01ff9700(u8 *, u8 *, int, int);
-void target_01ffb108(u8 *, int);
-}
-struct PendingEvents {
-  int count, id[8], x[8];
-};
+// One frame of a running microgame: convert the tempo to elapsed ticks, find
+// the object under the stylus, advance the simulation, and play the sounds
+// that actions queued. The play area is 192 x 128 and may be mirrored.
+#include "wwdiy/microgame.h"
 
-extern "C" void itcm_01ffae8c_usa_UpdateMicrogameInputAndSimulation(u8 *s) {
-  if (s[0x25])
+#define _s32_div_f target_020b3f68
+#define IsMicrogameTimeUp target_01ffd2b8
+#define CountActiveMicrogameObjects target_020313b4
+#define GetMicrogameObjectSlotOrder target_02031618
+#define TestObjectPixelAtPoint target_01ff9700
+#define AdvanceMicrogameSimulation target_01ffb108
+extern "C" {
+int _s32_div_f(int, int), IsMicrogameTimeUp(MicrogameRuntime *),
+    CountActiveMicrogameObjects(u8 *game),
+    GetMicrogameObjectSlotOrder(u8 *game, int i),
+    TestObjectPixelAtPoint(MicrogameObject *, u8 *game, int x, int y);
+void AdvanceMicrogameSimulation(MicrogameRuntime *, int elapsed);
+}
+
+#define PLAY_WIDTH 192
+#define PLAY_HEIGHT 128
+
+extern "C" void itcm_01ffae8c_usa_UpdateMicrogameInputAndSimulation(MicrogameRuntime *s) {
+  if (s->paused)
     return;
-  int dt = target_020b3f68((*(int *)(s + 0x3c)) << 12, 120);
-  if (s[0x40] || s[0x41])
-    (*(int *)(s + 0x30)) += dt;
-  if (target_01ffd2b8(s)) {
-    (*(int *)(s + 0x2c)) += dt;
-    (*(Display **)(s + 4))->tick(4096);
+  // Each frame advances tempo / 120 ticks (20.12 fixed point).
+  int dt = _s32_div_f(s->tempo << 12, 120);
+  if (s->won || s->lost)
+    s->timeAfterResult += dt;
+  if (IsMicrogameTimeUp(s)) {
+    s->time += dt;
+    s->display->tick(4096);
     return;
   }
-  if ((*(Display **)(s + 4))->touched()) {
-    for (int i = 0; i < target_020313b4(*(u8 **)s); ++i) {
-      int object = target_02031618(*(u8 **)s, i);
-      u8 *state = s + 0x50 + object * 0x2a14;
-      if (!state[0])
+  if (s->display->touched()) {
+    // Tap the topmost object whose pixels are under the stylus.
+    for (int i = 0; i < CountActiveMicrogameObjects(s->game); ++i) {
+      int object = GetMicrogameObjectSlotOrder(s->game, i);
+      MicrogameObject *state = &s->objects[object];
+      if (!state->active)
         continue;
-      int y = (*(Display **)(s + 4))->touchY();
-      if (s[0x45])
-        y = 128 - y;
-      int x = (*(Display **)(s + 4))->touchX();
-      if (s[0x44])
-        x = 192 - x;
-      if (target_01ff9700(state, *(u8 **)s, x, y)) {
-        state[1] = 1;
+      int y = s->display->touchY();
+      if (s->flipY)
+        y = PLAY_HEIGHT - y;
+      int x = s->display->touchX();
+      if (s->flipX)
+        x = PLAY_WIDTH - x;
+      if (TestObjectPixelAtPoint(state, s->game, x, y)) {
+        state->tapped = 1;
         break;
       }
     }
-    if ((*(Display **)(s + 4))->touchX() >= 0 &&
-        (*(Display **)(s + 4))->touchX() < 192 &&
-        (*(Display **)(s + 4))->touchY() >= 0 &&
-        (*(Display **)(s + 4))->touchY() < 128)
-      s[0x28] = 1;
+    if (s->display->touchX() >= 0 && s->display->touchX() < PLAY_WIDTH &&
+        s->display->touchY() >= 0 && s->display->touchY() < PLAY_HEIGHT)
+      s->screenTouched = 1;
   }
-  target_01ffb108(s, dt);
-  if ((*(int *)(s + 0x277c0)) < 8) {
-    for (int i = 0; i < (*(int *)(s + 0x277c0)); ++i) {
+  AdvanceMicrogameSimulation(s, dt);
+  // Play the queued sounds, oldest first once the queue has wrapped.
+  if (s->sounds.count < 8) {
+    for (int i = 0; i < s->sounds.count; ++i) {
       int x;
-      if (s[0x44])
-        x = 192 - (*(int *)(s + i * 4 + 0x277e4));
+      if (s->flipX)
+        x = PLAY_WIDTH - s->sounds.x[i];
       else
-        x = *(int *)(s + i * 4 + 0x277e4);
-      int event = ((PendingEvents *)(s + 0x277c0))->id[i];
-      (*(Display **)(s + 4))->emit(event, x);
+        x = s->sounds.x[i];
+      int sound = s->sounds.soundIds[i];
+      s->display->playSound(sound, x);
     }
   } else {
     for (int j = 0; j < 8; ++j) {
-      int i = (j + (*(int *)(s + 0x277c0))) % 8;
+      int i = (j + s->sounds.count) % 8;
       int x;
-      if (s[0x44])
-        x = 192 - (*(int *)(s + i * 4 + 0x277e4));
+      if (s->flipX)
+        x = PLAY_WIDTH - s->sounds.x[i];
       else
-        x = *(int *)(s + i * 4 + 0x277e4);
-      int event = ((PendingEvents *)(s + 0x277c0))->id[i];
-      (*(Display **)(s + 4))->emit(event, x);
+        x = s->sounds.x[i];
+      int sound = s->sounds.soundIds[i];
+      s->display->playSound(sound, x);
     }
   }
-  (*(int *)(s + 0x277c0)) = 0;
+  s->sounds.count = 0;
 }

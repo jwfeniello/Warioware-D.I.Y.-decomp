@@ -1,20 +1,22 @@
-typedef unsigned char u8;
-extern "C" void itcm_01ffc0bc_usa_EvaluateMicrogameWinConditions(u8 *runtime) {
-  enum { SwitchOn = 1, SwitchOff = 2 };
-  if (runtime[0x40] || runtime[0x41])
+// Wins the microgame once every condition of any one group holds (see
+// WinCondition). Does nothing after the result is decided.
+#include "wwdiy/microgame.h"
+
+extern "C" void itcm_01ffc0bc_usa_EvaluateMicrogameWinConditions(MicrogameRuntime *runtime) {
+  if (runtime->won || runtime->lost)
     return;
   for (int group = 0; group < 6; ++group) {
     int pass = 1;
     for (int i = 0; i < 6; ++i) {
-      u8 *entry = runtime + group * 48 + i * 8;
-      int kind = *(int *)(entry + 0x320c4), object = *(int *)(entry + 0x320c8);
+      int kind = runtime->winConditions[group][i].kind,
+          object = runtime->winConditions[group][i].object;
       switch (kind) {
-      case SwitchOn:
-        if (object >= 0 && object < 15 && !runtime[object * 0x2a14 + 0x53])
+      case WIN_SWITCH_ON:
+        if (object >= 0 && object < 15 && !runtime->objects[object].switchOn)
           pass = 0;
         break;
-      case SwitchOff:
-        if (object >= 0 && object < 15 && runtime[object * 0x2a14 + 0x53])
+      case WIN_SWITCH_OFF:
+        if (object >= 0 && object < 15 && runtime->objects[object].switchOn)
           pass = 0;
         break;
       default:
@@ -26,10 +28,9 @@ extern "C" void itcm_01ffc0bc_usa_EvaluateMicrogameWinConditions(u8 *runtime) {
       if (!pass)
         break;
     }
-    // Any satisfied group sets both the win state and its transition flag.
     if (pass) {
-      runtime[0x40] = 1;
-      runtime[0x42] = 1;
+      runtime->won = 1;
+      runtime->wonThisTick = 1;
     }
   }
 }

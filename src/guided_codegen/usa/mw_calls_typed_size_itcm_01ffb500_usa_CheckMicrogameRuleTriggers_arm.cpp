@@ -1,64 +1,64 @@
-typedef unsigned char u8;
-enum TriggerKind {
-  TriggerTouch = 1,
-  TriggerTime = 2,
-  TriggerContact = 3,
-  TriggerObjectSwitch = 4,
-  TriggerAnimation = 5,
-  TriggerGameOutcome = 6
-};
-struct Trigger {
-  int kind, mode, value, extra[5];
-};
+// Returns whether every condition of one rule of an object holds this tick.
+#include "wwdiy/microgame.h"
+
+// The object's fields are reached through `base`, its address less the
+// offset of `objects`, so that offset folds into each access as in retail.
+#define OBJECT ((MicrogameObject *)(base + OFFSET_OF(MicrogameRuntime, objects)))
+// Likewise for this rule's row of a per-rule table: `row` is `base` advanced
+// by the rule index times the row size.
+#define ROW(row, table) (row + OFFSET_OF(MicrogameRuntime, objects[0].table))
+
+#define UpdateMicrogameRuleContacts target_01ffd19c
+#define _s32_div_f target_020b3f68
 extern "C" {
-void target_01ffd19c(u8 *, int, int);
-int target_020b3f68(int, int);
+void UpdateMicrogameRuleContacts(MicrogameRuntime *, int object, int rule);
+int _s32_div_f(int, int);
 }
 
-extern "C" int itcm_01ffb500_usa_CheckMicrogameRuleTriggers(u8 *runtime,
+extern "C" int itcm_01ffb500_usa_CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
                                                             int firstTick,
                                                             int objectIndex,
                                                             int ruleIndex) {
   int slot;
-  Trigger *trigger;
-  u8 *state;
-  u8 *contactStates;
-  u8 *randomTriggerTimes;
-  Trigger *triggers;
+  RuleCondition *condition;
+  u8 *base;
+  u8 *contactRow;
+  u8 *delayRow;
+  RuleCondition *conditions;
   int passed;
-  triggers =
-      (Trigger *)(runtime + 0x27804 + objectIndex * 0x480 + ruleIndex * 192);
-  if (!triggers->kind)
+  conditions = runtime->conditions[objectIndex][ruleIndex];
+  if (!conditions->kind)
     return 0;
-  target_01ffd19c(runtime, objectIndex, ruleIndex);
-  state = runtime + objectIndex * 0x2a14;
-  randomTriggerTimes = state + ruleIndex * 24;
-  contactStates = state + ruleIndex * 6;
+  UpdateMicrogameRuleContacts(runtime, objectIndex, ruleIndex);
+  base = (u8 *)runtime + objectIndex * sizeof(MicrogameObject);
+  delayRow = base + ruleIndex * sizeof(OBJECT->randomDelay[0]);
+  contactRow = base + ruleIndex * sizeof(OBJECT->touching[0]);
   passed = 0;
   for (slot = 0; slot < 6; ++slot) {
-    trigger = &triggers[slot];
-    switch (trigger->kind) {
+    condition = &conditions[slot];
+    switch (condition->kind) {
 
-    case TriggerTouch:
+    case CONDITION_TOUCH:
       if (!firstTick)
         return 0;
-      switch (trigger->mode) {
+      switch (condition->args[0]) {
       case 0:
-        if (!state[0x51])
+        if (!OBJECT->tapped)
           return 0;
         break;
       case 1:
-        if (!runtime[0x28])
+        if (!runtime->screenTouched)
           return 0;
         break;
       }
       break;
-    case TriggerTime: {
-      int now = target_020b3f68(*(int *)(runtime + 0x2c) * 2, 15) / 4096;
-      switch (trigger->mode) {
+    case CONDITION_TIME: {
+      int now = _s32_div_f(runtime->time * 2, 15) / 4096;
+      switch (condition->args[0]) {
       case 0: {
-        int when = trigger->value;
-        switch ((*(u8 **)runtime)[0xe605]) {
+        // A fixed beat, capped to the length of the microgame.
+        int when = condition->args[1];
+        switch (runtime->game[GAME_LENGTH_SETTING]) {
         case 0:
           if (when > 32)
             when = 32;
@@ -68,15 +68,15 @@ extern "C" int itcm_01ffb500_usa_CheckMicrogameRuleTriggers(u8 *runtime,
             when = 64;
           break;
         }
-        if (when <= *(int *)(runtime + 0x48))
+        if (when <= runtime->beat)
           return 0;
         if (when > now)
           return 0;
         break;
       }
       case 1: {
-        int when = *(int *)(randomTriggerTimes + slot * 4 + 0x2944);
-        if (when <= *(int *)(runtime + 0x48))
+        int when = *(int *)(ROW(delayRow + slot * 4, randomDelay));
+        if (when <= runtime->beat)
           return 0;
         if (when > now)
           return 0;
@@ -85,80 +85,80 @@ extern "C" int itcm_01ffb500_usa_CheckMicrogameRuleTriggers(u8 *runtime,
       }
       break;
     }
-    case TriggerContact:
-      switch (trigger->mode) {
+    case CONDITION_CONTACT:
+      switch (condition->args[0]) {
       case 0:
-        if (!(contactStates + slot)[0xdc])
+        if (!ROW(contactRow + slot, touchStarted)[0])
           return 0;
         break;
       case 1:
-        if (!(contactStates + slot)[0xb8])
+        if (!ROW(contactRow + slot, touching)[0])
           return 0;
         break;
       }
       break;
-    case TriggerObjectSwitch:
-      if (trigger->mode != -1) {
-        switch (trigger->value) {
-        case 0:
-          if (!(runtime + trigger->mode * 0x2a14)[0x53])
+    case CONDITION_SWITCH:
+      if (condition->args[0] != -1) {
+        switch (condition->args[1]) {
+        case 0:  // turned on this tick
+          if (!runtime->objects[condition->args[0]].switchOn)
             return 0;
-          if ((runtime + trigger->mode * 0x2a14)[0x54])
-            return 0;
-          break;
-        case 1:
-          if (!(runtime + trigger->mode * 0x2a14)[0x53])
+          if (runtime->objects[condition->args[0]].previousSwitch)
             return 0;
           break;
-        case 2:
-          if ((runtime + trigger->mode * 0x2a14)[0x53])
-            return 0;
-          if (!(runtime + trigger->mode * 0x2a14)[0x54])
+        case 1:  // on
+          if (!runtime->objects[condition->args[0]].switchOn)
             return 0;
           break;
-        case 3:
-          if ((runtime + trigger->mode * 0x2a14)[0x53])
+        case 2:  // turned off this tick
+          if (runtime->objects[condition->args[0]].switchOn)
+            return 0;
+          if (!runtime->objects[condition->args[0]].previousSwitch)
+            return 0;
+          break;
+        case 3:  // off
+          if (runtime->objects[condition->args[0]].switchOn)
             return 0;
           break;
         }
       }
       break;
-    case TriggerAnimation:
-      switch (trigger->mode) {
+    case CONDITION_ANIMATION:
+      switch (condition->args[0]) {
       case 0:
-        if (*(int *)(state + 0xa4) != trigger->value)
+        if (OBJECT->art != condition->args[1])
           return 0;
         break;
       case 1:
-        if (!state[0x56])
+        if (!OBJECT->animationEnded)
           return 0;
         break;
       }
       break;
-    case TriggerGameOutcome:
-      switch (trigger->mode) {
+    case CONDITION_OUTCOME:
+      switch (condition->args[0]) {
       case 0:
-        if (!runtime[0x42])
+        if (!runtime->wonThisTick)
           return 0;
         break;
       case 1:
-        if (!runtime[0x43])
+        if (!runtime->lostThisTick)
           return 0;
         break;
       case 2:
-        if (!runtime[0x40])
+        if (!runtime->won)
           return 0;
         break;
       case 3:
-        if (!runtime[0x41])
+        if (!runtime->lost)
           return 0;
         break;
       case 4:
-        if (runtime[0x40])
+        if (runtime->won)
           return 0;
         break;
       case 5:
-        if (runtime[0x41])
+        if (runtime->lost)
           return 0;
         break;
       }

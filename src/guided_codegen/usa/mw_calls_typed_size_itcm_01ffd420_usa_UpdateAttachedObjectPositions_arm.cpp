@@ -1,13 +1,15 @@
-typedef unsigned char u8;
-struct ObjectState {
-  u8 pad[8];
-  int x, y, offsetX, offsetY, mode, unused, parent;
-};
+// Moves every object attached to `parent` along with it, then the objects
+// attached to those. `visited` guards against attachment loops.
+#include "wwdiy/microgame.h"
+
+#define UpdateAttachedObjectPositions target_01ffd420
+#define MemClear target_020b68d0
 extern "C" {
-void target_01ffd420(u8 *, int, u8 *), target_020b68d0(void *, int);
+void UpdateAttachedObjectPositions(MicrogameRuntime *, int, u8 *),
+    MemClear(void *, int);
 }
 
-extern "C" void itcm_01ffd420_usa_UpdateAttachedObjectPositions(u8 *runtime,
+extern "C" void itcm_01ffd420_usa_UpdateAttachedObjectPositions(MicrogameRuntime *runtime,
                                                                 int parent,
                                                                 u8 *visited) {
   int i;
@@ -18,27 +20,25 @@ extern "C" void itcm_01ffd420_usa_UpdateAttachedObjectPositions(u8 *runtime,
       continue;
     if (i == parent)
       continue;
-    u8 *child = runtime + i * 0x2a14;
-    u8 *source = runtime + parent * 0x2a14;
-    if (!child[0x50])
+    if (!runtime->objects[i].active)
       continue;
-    switch (*(int *)(child + 0x68)) {
-    case 1:
+    switch (runtime->objects[i].motion) {
+    case MOTION_ATTACHED:
       break;
     default:
       continue;
     }
-    if (parent != *(int *)(child + 0x70))
+    if (parent != runtime->objects[i].parent)
       continue;
-    *(int *)(child + 0x58) = *(int *)(source + 0x58) + *(int *)(child + 0x60);
-    *(int *)(child + 0x5c) = *(int *)(source + 0x5c) + *(int *)(child + 0x64);
+    runtime->objects[i].x = runtime->objects[parent].x + runtime->objects[i].offsetX;
+    runtime->objects[i].y = runtime->objects[parent].y + runtime->objects[i].offsetY;
     if (visited)
-      target_01ffd420(runtime, i, visited);
+      UpdateAttachedObjectPositions(runtime, i, visited);
     else {
       u8 seen[15];
-      target_020b68d0(seen, 15);
+      MemClear(seen, 15);
       seen[parent] = 1;
-      target_01ffd420(runtime, i, seen);
+      UpdateAttachedObjectPositions(runtime, i, seen);
     }
   }
 }

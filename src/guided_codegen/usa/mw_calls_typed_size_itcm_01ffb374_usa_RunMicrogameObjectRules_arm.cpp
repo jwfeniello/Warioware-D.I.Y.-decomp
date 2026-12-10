@@ -1,45 +1,55 @@
-typedef unsigned char u8;
+// One rule pass: test every object's rule triggers, then run the actions of
+// the rules that fired, then check the win conditions.
+#include "wwdiy/microgame.h"
+
+#define CheckMicrogameRuleTriggers target_01ffb500
+#define ExecuteMicrogameRuleActions target_01ffb8ac
+#define EvaluateMicrogameWinConditions target_01ffc0bc
+#define DrawMicrogameObjectFrame target_01ffdbdc
+#define PropagateObjectRuleFlags target_01ffde6c
 extern "C" {
-int target_01ffb500(u8 *, int, int, int);
-void target_01ffb8ac(u8 *, int, int), target_01ffc0bc(u8 *),
-    target_01ffdbdc(u8 *, int), target_01ffde6c(u8 *, int, int);
+int CheckMicrogameRuleTriggers(MicrogameRuntime *, int first, int object, int rule);
+void ExecuteMicrogameRuleActions(MicrogameRuntime *, int object, int rule),
+    EvaluateMicrogameWinConditions(MicrogameRuntime *),
+    DrawMicrogameObjectFrame(MicrogameRuntime *, int object),
+    PropagateObjectRuleFlags(MicrogameRuntime *, int object, int flagObject);
 }
 
-extern "C" void itcm_01ffb374_usa_RunMicrogameObjectRules(u8 *runtime,
+extern "C" void itcm_01ffb374_usa_RunMicrogameObjectRules(MicrogameRuntime *runtime,
                                                           int tick) {
   // Sample all triggers before any object can change another object's switch.
+  // Rule 0 holds the starting state and has no trigger.
   u8 triggered[15][6];
   for (int obj = 0; obj < 15; ++obj) {
     int rule;
-    if ((runtime + obj * 0x2a14)[0x50]) {
+    if (runtime->objects[obj].active) {
       for (rule = 1; rule < 6; ++rule)
-        triggered[obj][rule] = target_01ffb500(runtime, tick, obj, rule);
-      *(short *)(runtime + obj * 0x2a14 + 0x2940) = 0;
+        triggered[obj][rule] = CheckMicrogameRuleTriggers(runtime, tick, obj, rule);
+      runtime->objects[obj].hitFlags = 0;
     }
   }
-  runtime[0x42] = 0;
-  runtime[0x43] = 0;
-  runtime[0x28] = 0;
+  runtime->wonThisTick = 0;
+  runtime->lostThisTick = 0;
+  runtime->screenTouched = 0;
   for (int i = 0; i < 15; ++i) {
-    u8 *state = runtime + i * 0x2a14;
-    state[0x54] = state[0x53];
-    state[0x51] = 0;
-    state[0x52] = 0;
+    runtime->objects[i].previousSwitch = runtime->objects[i].switchOn;
+    runtime->objects[i].tapped = 0;
+    runtime->objects[i].reserved2 = 0;
   }
-  if (!runtime[0x26]) {
+  if (!runtime->wasFrozen) {
     for (int obj = 0; obj < 15; ++obj) {
-      if (!(runtime + obj * 0x2a14)[0x50])
+      if (!runtime->objects[obj].active)
         continue;
       for (int rule = 1; rule < 6; ++rule)
         if (triggered[obj][rule])
-          target_01ffb8ac(runtime, obj, rule);
+          ExecuteMicrogameRuleActions(runtime, obj, rule);
     }
   }
-  target_01ffc0bc(runtime);  // Evaluate win conditions after actions run.
+  EvaluateMicrogameWinConditions(runtime);
   for (int i = 0; i < 15; ++i)
-    target_01ffdbdc(runtime, i);
+    DrawMicrogameObjectFrame(runtime, i);
   for (int i = 0; i < 15; ++i)
-    *(short *)(runtime + i * 2 + 0x2777c) = 1 << i;
+    runtime->ruleFlags[i] = 1 << i;
   for (int i = 0; i < 15; ++i)
-    target_01ffde6c(runtime, i, i);
+    PropagateObjectRuleFlags(runtime, i, i);
 }

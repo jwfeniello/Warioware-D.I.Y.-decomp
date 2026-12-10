@@ -1,48 +1,54 @@
-typedef unsigned char u8;
-enum ContactShape { ObjectContact, RectangleContact };
-struct Trigger {
-  int kind, mode, otherIndex, x1, y1, x2, y2, shape;
-};
+// Updates the contact state of every contact condition of one rule.
+#include "wwdiy/microgame.h"
+
+#define TestMicrogameObjectOverlap target_01ff97f0
+#define TestMicrogameObjectInRectangle target_01ff9a30
+#define UpdateRuleContactEdge target_01ff96b8
 extern "C" {
-int target_01ff97f0(u8 *, u8 *, u8 *, int),
-    target_01ff9a30(u8 *, u8 *, int, int, int, int);
-void target_01ff96b8(u8 *, int, int, int);
+int TestMicrogameObjectOverlap(MicrogameObject *, u8 *game, MicrogameObject *, int),
+    TestMicrogameObjectInRectangle(MicrogameObject *, u8 *game, int x1, int y1,
+                                   int x2, int y2);
+void UpdateRuleContactEdge(MicrogameObject *, int rule, int condition, int status);
 }
 
-extern "C" void itcm_01ffd19c_usa_UpdateMicrogameRuleContacts(u8 *runtime,
+enum ContactShape { ContactObject, ContactRectangle };
+
+extern "C" void itcm_01ffd19c_usa_UpdateMicrogameRuleContacts(MicrogameRuntime *runtime,
                                                               int objectIndex,
                                                               int ruleIndex) {
-  u8 *objects;
+  MicrogameObject *objects;
   int offset;
-  u8 *current;
+  MicrogameObject *current;
   int slot;
-  Trigger *trigger;
-  Trigger *triggers;
-  objects = runtime + 0x50;
-  offset = objectIndex * 0x2a14;
-  current = objects + offset;
-  triggers =
-      (Trigger *)(runtime + 0x27804 + objectIndex * 0x480 + ruleIndex * 192);
+  RuleCondition *condition;
+  RuleCondition *conditions;
+  objects = runtime->objects;
+  offset = objectIndex * sizeof(MicrogameObject);
+  current = (MicrogameObject *)((u8 *)objects + offset);
+  conditions = runtime->conditions[objectIndex][ruleIndex];
   for (slot = 0; slot < 6; ++slot) {
-    trigger = &triggers[slot];
-    if (!trigger->kind)
+    condition = &conditions[slot];
+    if (!condition->kind)
       break;
-    if (trigger->kind == 3) {
-      switch (trigger->shape) {
-      case ObjectContact: {
-        int otherIndex = trigger->otherIndex; // A linked-object contact can
-                                              // also satisfy this trigger.
-        int hit = target_01ff97f0(current, *(u8 **)runtime,
-                                  (runtime + 0x50) + otherIndex * 0x2a14, 0) ||
-                  ((*(unsigned short *)(runtime + offset + 0x2940) >>
-                    trigger->otherIndex) == 1);
-        target_01ff96b8(current, ruleIndex, slot, hit);
+    if (condition->kind == CONDITION_CONTACT) {
+      switch (condition->args[6]) {
+      case ContactObject: {
+        // A hit recorded in the object's hit flags also counts.
+        int other = condition->args[1];
+        int hit = TestMicrogameObjectOverlap(current, runtime->game,
+                                             &runtime->objects[other], 0) ||
+                  ((*(u16 *)((u8 *)runtime + offset +
+                             OFFSET_OF(MicrogameRuntime, objects[0].hitFlags)) >>
+                    condition->args[1]) == 1);
+        UpdateRuleContactEdge(current, ruleIndex, slot, hit);
         break;
       }
-      case RectangleContact:
-        target_01ff96b8(current, ruleIndex, slot,
-                        target_01ff9a30(current, *(u8 **)runtime, trigger->x1,
-                                        trigger->y1, trigger->x2, trigger->y2));
+      case ContactRectangle:
+        UpdateRuleContactEdge(current, ruleIndex, slot,
+                              TestMicrogameObjectInRectangle(
+                                  current, runtime->game, condition->args[2],
+                                  condition->args[3], condition->args[4],
+                                  condition->args[5]));
         break;
       }
     }

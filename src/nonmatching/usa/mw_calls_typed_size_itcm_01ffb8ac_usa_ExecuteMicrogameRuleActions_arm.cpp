@@ -247,7 +247,7 @@ extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
     case LoseMicrogame:
       if (!runtime->won && !runtime->lost) {
         runtime->lost = 1;
-        runtime->loseRequested = 1;
+        runtime->lostThisTick = 1;
       }
       break;
     case SetAnimation:
@@ -287,17 +287,17 @@ extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
       switch (action->mode) {
       case 0:
       case 1:
-        runtime->display->effect(action->mode, runtime->effectArgument);
+        runtime->display->effect(action->mode, runtime->tempo);
         break;
       case 2:
         if (!runtime->onceEffectPlayed) {
-          runtime->display->effect(action->mode, runtime->effectArgument);
+          runtime->display->effect(action->mode, runtime->tempo);
           runtime->onceEffectPlayed = 1;
         }
         break;
       case 3:
-        runtime->display->effect(action->mode, runtime->effectArgument);
-        runtime->effectShown = 1;
+        runtime->display->effect(action->mode, runtime->tempo);
+        runtime->frozen = 1;
         break;
       }
       break;

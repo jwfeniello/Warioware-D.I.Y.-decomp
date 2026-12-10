@@ -1,93 +1,85 @@
-typedef unsigned char u8;
-struct Display {
-  virtual void slot0();
-  virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
-  virtual void slot6();
-  virtual void slot7();
-  virtual void tick(int);
-  virtual void slot9();
-  virtual void slot10();
-  virtual void slot11();
-  virtual void slot12();
-  virtual void slot13();
-  virtual void slot14();
-  virtual void update(int, int, int);
-  virtual void timeout();
-  virtual void slot17();
-  virtual void slot18();
-  virtual void won();
-  virtual void lost();
-};
+// Runs the microgame for `elapsed` (20.12) ticks: rules, animation, timing,
+// and the end of the game when time runs out.
+#include "wwdiy/microgame.h"
+
+#define IsMicrogameTimeUp target_01ffd2b8
+#define _s32_div_f target_020b3f68
+#define RunMicrogameObjectRules target_01ffb374
+#define UpdateMicrogameObjectAnimations target_01ffc1a8
+#define UpdateAllMicrogameObjects target_01ffc2a0
+#define DrawMicrogameObjectFrame target_01ffdbdc
+#define UpdateAttachedObjectPositions target_01ffd420
+#define StepMicrogameSimulation target_020348c4
 extern "C" {
-int target_01ffd2b8(u8 *), target_020b3f68(int, int);
-void target_01ffb374(u8 *, int), target_01ffc1a8(u8 *, int),
-    target_01ffc2a0(u8 *), target_01ffdbdc(u8 *, int),
-    target_01ffd420(u8 *, int, u8 *), target_020348c4(u8 *, int);
+int IsMicrogameTimeUp(MicrogameRuntime *), _s32_div_f(int, int);
+void RunMicrogameObjectRules(MicrogameRuntime *, int first),
+    UpdateMicrogameObjectAnimations(MicrogameRuntime *, int elapsed),
+    UpdateAllMicrogameObjects(MicrogameRuntime *),
+    DrawMicrogameObjectFrame(MicrogameRuntime *, int object),
+    UpdateAttachedObjectPositions(MicrogameRuntime *, int object, u8 *),
+    StepMicrogameSimulation(int *clock, int elapsed);
 }
 
-extern "C" void itcm_01ffb108_usa_AdvanceMicrogameSimulation(u8 *s,
+#define TICK 4096
+
+extern "C" void itcm_01ffb108_usa_AdvanceMicrogameSimulation(MicrogameRuntime *s,
                                                              int elapsed) {
-  (*(int *)(s + 0x34)) += elapsed;
+  s->tickRemainder += elapsed;
   int first = 1;
-  while ((*(int *)(s + 0x34)) >= 4096) {
-    s[0x26] = s[0x27];
-    if (s[0x40] || s[0x41])
-      (*(int *)(s + 0x30)) += elapsed;
-    if (target_01ffd2b8(s)) {
-      (*(int *)(s + 0x2c)) += elapsed;
-      (*(int *)(s + 0x34)) -= 4096;
+  while (s->tickRemainder >= TICK) {
+    s->wasFrozen = s->frozen;
+    if (s->won || s->lost)
+      s->timeAfterResult += elapsed;
+    if (IsMicrogameTimeUp(s)) {
+      s->time += elapsed;
+      s->tickRemainder -= TICK;
       continue;
     }
-    target_01ffb374(s, first);
-    (*(int *)(s + 0x48)) = target_020b3f68((*(int *)(s + 0x2c)) * 2, 15) / 4096;
+    RunMicrogameObjectRules(s, first);
+    s->beat = _s32_div_f(s->time * 2, 15) / TICK;
     if (first) {
       first = 0;
-      (*(int *)(s + 0x4c)) = (*(int *)(s + 0x48));
+      s->firstBeat = s->beat;
     }
-    (*(int *)(s + 0x2c)) += 4096;
-    if (target_01ffd2b8(s))
-      (*(Display **)(s + 4))->timeout();
-    else if (s[0x20])
-      (*(Display **)(s + 4))
-          ->update((*(int *)(s + 0x14)), (*(int *)(s + 0x3c)), s[0x44]);
-    if (!s[0x26]) {
-      target_01ffc1a8(s, 4096);
-      target_01ffc2a0(s);
+    s->time += TICK;
+    if (IsMicrogameTimeUp(s))
+      s->display->timeout();
+    else if (s->sendUpdates)
+      s->display->update(s->displaySetting, s->tempo, s->flipX);
+    if (!s->wasFrozen) {
+      UpdateMicrogameObjectAnimations(s, TICK);
+      UpdateAllMicrogameObjects(s);
     }
     for (int i = 0; i < 15; ++i)
-      target_01ffdbdc(s, i);
-    (*(Display **)(s + 4))->tick(4096);
-    if (target_01ffd2b8(s)) {
-      target_01ffb374(s, 0);
-      if (!s[0x40] && !s[0x41]) {
-        s[0x41] = 1;
-        s[0x43] = 1;
+      DrawMicrogameObjectFrame(s, i);
+    s->display->tick(TICK);
+    if (IsMicrogameTimeUp(s)) {
+      // Last tick: run the rules once more, and lose if nothing was decided.
+      RunMicrogameObjectRules(s, 0);
+      if (!s->won && !s->lost) {
+        s->lost = 1;
+        s->lostThisTick = 1;
       }
       for (int i = 0; i < 15; ++i) {
-        u8 *obj = s + i * 0x2a14;
-        if (obj[0x50])
-          switch (*(int *)(obj + 0x68)) {
-          case 0:
-          case 2:
-          case 3:
-          case 4:
-          case 5:
-            target_01ffd420(s, i, 0);
+        if (s->objects[i].active)
+          switch (s->objects[i].motion) {
+          case MOTION_STILL:
+          case MOTION_TRAVELLING:
+          case MOTION_WANDERING:
+          case MOTION_FOLLOWING:
+          case MOTION_LOCKED:
+            UpdateAttachedObjectPositions(s, i, 0);
             break;
           }
       }
       for (int i = 0; i < 15; ++i)
-        target_01ffdbdc(s, i);
+        DrawMicrogameObjectFrame(s, i);
     }
-    (*(int *)(s + 0x34)) -= 4096;
-    target_020348c4(s + 8, 4096);
-    if (s[0x42])
-      (*(Display **)(s + 4))->won();
-    if (s[0x43])
-      (*(Display **)(s + 4))->lost();
+    s->tickRemainder -= TICK;
+    StepMicrogameSimulation(s->clock, TICK);
+    if (s->wonThisTick)
+      s->display->won();
+    if (s->lostThisTick)
+      s->display->lost();
   }
 }

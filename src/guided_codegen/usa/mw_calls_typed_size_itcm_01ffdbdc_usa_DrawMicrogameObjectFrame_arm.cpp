@@ -1,35 +1,24 @@
-typedef unsigned char u8;
-struct Renderer {
-  virtual void slot0();
-  virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
-  virtual void slot6();
-  virtual void slot7();
-  virtual void slot8();
-  virtual void slot9();
-  virtual void render(int, int, int, int, int, int);
-};
+// Sends one object's current frame and screen position to the display, or
+// hides it if the object is inactive.
+#include "wwdiy/microgame.h"
 
-extern "C" void itcm_01ffdbdc_usa_DrawMicrogameObjectFrame(u8 *s, int obj) {
-  u8 *state = s + obj * 0x2a14;
-  if (state[0x50]) {
+extern "C" void itcm_01ffdbdc_usa_DrawMicrogameObjectFrame(MicrogameRuntime *s, int obj) {
+  if (s->objects[obj].active) {
     int anim, frame, sw, y, x, px, py;
-    anim = *(int *)(state + 0xa4);
-    frame = *(int *)(state + 0xb0);
-    sw = state[0x53];
-    px = *(int *)(state + 0x58) + 0x10000000;
-    py = *(int *)(state + 0x5c) + 0x10000000;
+    anim = s->objects[obj].art;
+    frame = s->objects[obj].frame;
+    sw = s->objects[obj].switchOn;
+    // 20.12 to whole pixels, rounding towards minus infinity.
+    px = s->objects[obj].x + 0x10000000;
+    py = s->objects[obj].y + 0x10000000;
     x = (short)(px / 4096 - 65536);
     y = (short)(py / 4096 - 65536);
-    if (s[0x45])
+    if (s->flipY)
       y = 128 - y;
-    if (s[0x44])
+    if (s->flipX)
       x = 192 - x;
-    (*(Renderer **)(s + 4))->render(obj, anim, frame, (short)x, (short)y, sw);
+    s->display->drawObject(obj, anim, frame, (short)x, (short)y, sw);
   } else {
-    (*(Renderer **)(s + 4))->render(obj, -1, 0, 0, 0, 0);
+    s->display->drawObject(obj, -1, 0, 0, 0, 0);
   }
 }
