@@ -53,6 +53,10 @@ struct EntryScratch {
     SavedAction savedAction;
 };
 
+// The rule being edited is worked on as a copy inside the scene, then
+// written back to the game data.
+static inline SavedRule *editingRule(u8 *scene) { return (SavedRule *)(scene + 0x2b770); }
+
 // Rule items: conditions are items 0-5, actions items 6-11.
 #define FIRST_ACTION_ITEM 6
 #endif

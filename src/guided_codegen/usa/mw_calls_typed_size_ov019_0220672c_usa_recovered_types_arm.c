@@ -1,167 +1,140 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+// Prepares the template microgame for a rule editor lesson: disables the
+// condition or action the lesson asks the player to make (the 2-bit field at
+// bits 52-53 of a condition or 68-69 of an action set to 1 disables it).
+#include "wwdiy/microgame.h"
 
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
+#define AppState target_021cad24
+#define WriteRuleBits target_0202d610
+extern int AppState;
+void WriteRuleBits(u8 *record, int bit, int width, unsigned value);
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern M2C_UNK target_021cad24;
-s32 target_01ffd2b8(void **);
-s32 target_0202d6f8(s32, s32, s32);
-s32 target_0220843c(void);
-s32 target_02208520(void);
-s32 target_0220867c(void);
-s32 target_02208788(void);
-u32 target_0202d690(s32, s32, s32);
-u32 target_021e389c(u32, u32, u32);
-void target_01ff9e08(void *);
-void target_01ff9e28(void *);
-void target_01ffae8c(void **);
-void target_0202d610(s32, s32, s32, s32);
-void target_0208c29c(s32);
+#define LESSON_NUMBER (*(int *)((u8 *)&AppState + 0xb54))  // 0-based
+#define EDITED_GAME (*(u8 **)((u8 *)&AppState + 0xb2c))
+
+// Byte addresses within the packed rules (see SavedRules).
+#define CONDITION(object, rule, slot)     (rules + (object) * GAME_RULES_PER_OBJECT + (rule) * GAME_RULE_SIZE + (slot) * GAME_CONDITION_SIZE)
+#define ACTION(object, rule, slot)     (rules + (object) * GAME_RULES_PER_OBJECT + (rule) * GAME_RULE_SIZE +      6 * GAME_CONDITION_SIZE + (slot) * GAME_ACTION_SIZE)
+#define DisableCondition(object, rule, slot) WriteRuleBits(CONDITION(object, rule, slot), 52, 2, 1)
+#define DisableAction(object, rule, slot) WriteRuleBits(ACTION(object, rule, slot), 68, 2, 1)
+#define ClearAction(object, rule, slot) WriteRuleBits(ACTION(object, rule, slot), 0, 4, 0)  // kind = none
 
 void ov019_0220672c_usa_recovered_types(void) {
-    s32 temp_r4;
-    s32 var_r8;
-    s32 var_r9;
-    u32 temp_r1;
+    u8 *rules;
+    int group;
+    int slot;
+    unsigned lesson;
 
-    temp_r1 = M2C_FIELD(&target_021cad24, s32 *, 0xB54) + 1;
-    temp_r4 = M2C_FIELD(&target_021cad24, s32 *, 0xB2C) + 0xBB89;
-    switch (temp_r1) {
+    lesson = LESSON_NUMBER + 1;
+    rules = EDITED_GAME + GAME_RULES;
+    switch (lesson) {
     case 1:
-        target_0202d610(temp_r4 + 0xF0, 0x34, 2, 1);
+        DisableCondition(0, 2, 0);
         return;
     case 2:
-        target_0202d610(temp_r4 + 0xF0, 0x34, 2, 1);
+        DisableCondition(0, 2, 0);
         return;
     case 3:
-        target_0202d610(temp_r4 + 0x78, 0x34, 2, 1);
+        DisableCondition(0, 1, 0);
         return;
     case 4:
-        target_0202d610(temp_r4 + 0x78, 0x34, 2, 1);
+        DisableCondition(0, 1, 0);
         return;
     case 5:
-        target_0202d610(temp_r4 + 0x3C0, 0x34, 2, 1);
+        DisableCondition(1, 2, 0);
         return;
     case 6:
-        target_0202d610(temp_r4 + 0x138, 0x44, 2, 1);
+        DisableAction(0, 2, 2);
         return;
     case 7:
-        target_0202d610(temp_r4 + 0xA8, 0x44, 2, 1);
+        DisableAction(0, 1, 0);
         return;
     case 8:
     case 16:
     case 24:
     case 32:
-        var_r8 = 0;
-        M2C_FIELD((temp_r4 + 0x2000), s8 *, 0xA90) = 1;
+        // Clear every win condition.
+        group = 0;
+        rules[0x2a90] = 1;  // game byte 0xe619
         do {
-            var_r9 = 0;
-loop_45:
-            target_0202d610((u8 *)((var_r8 * 6) + (temp_r4 + 0x2A30)) + var_r9, 0, 4, 0);
-            var_r9 += 1;
-            if (var_r9 < 6) {
-                goto loop_45;
+            slot = 0;
+        clear_slot:
+            WriteRuleBits(rules + GAME_WIN_CONDITIONS - GAME_RULES + group * 6 + slot, 0, 4, 0);
+            slot += 1;
+            if (slot < 6) {
+                goto clear_slot;
             }
-            var_r8 += 1;
-        } while (var_r8 < 6);
+            group += 1;
+        } while (group < 6);
         return;
     case 9:
-        target_0202d610(temp_r4 + 0xF0, 0x34, 2, 1);
+        DisableCondition(0, 2, 0);
         return;
     case 10:
-        target_0202d610(temp_r4 + 0xF0, 0x34, 2, 1);
+        DisableCondition(0, 2, 0);
         return;
     case 11:
-        target_0202d610(temp_r4 + 0x348, 0x34, 2, 1);
+        DisableCondition(1, 1, 0);
         return;
     case 12:
-        target_0202d610(temp_r4 + 0x350, 0x34, 2, 1);
+        DisableCondition(1, 1, 1);
         return;
     case 13:
-        target_0202d610(temp_r4 + 0xF8, 0x34, 2, 1);
+        DisableCondition(0, 2, 1);
         return;
     case 14:
-        target_0202d610(temp_r4 + 0xA8, 0x44, 2, 1);
+        DisableAction(0, 1, 0);
         return;
     case 15:
-        target_0202d610(temp_r4 + 0x378, 0x44, 2, 1);
+        DisableAction(1, 1, 0);
         return;
     case 17:
-        target_0202d610(temp_r4 + 0x1E8, 0x34, 2, 1);
+        DisableCondition(0, 4, 1);
         return;
     case 18:
-        target_0202d610(temp_r4 + 0xF0, 0x34, 2, 1);
+        DisableCondition(0, 2, 0);
         return;
     case 19:
-        target_0202d610(temp_r4 + 0x80, 0x34, 2, 1);
+        DisableCondition(0, 1, 1);
         return;
     case 20:
-        target_0202d610(temp_r4 + 0xA8, 0x44, 2, 1);
+        DisableAction(0, 1, 0);
         return;
     case 21:
-        target_0202d610(temp_r4 + 0x30, 0x44, 2, 1);
-        target_0202d610(temp_r4 + 0x3C, 0x44, 2, 1);
-        target_0202d610(temp_r4 + 0x30, 0, 4, 0);
-        target_0202d610(temp_r4 + 0x3C, 0, 4, 0);
+        DisableAction(0, 0, 0);
+        DisableAction(0, 0, 1);
+        ClearAction(0, 0, 0);
+        ClearAction(0, 0, 1);
         return;
     case 22:
-        target_0202d610(temp_r4 + 0xA8, 0x44, 2, 1);
+        DisableAction(0, 1, 0);
         return;
     case 23:
-        target_0202d610(temp_r4 + 0xA8, 0x44, 2, 1);
+        DisableAction(0, 1, 0);
         return;
     case 25:
-        target_0202d610(temp_r4 + 0x258, 0x34, 2, 1);
+        DisableCondition(0, 5, 0);
         return;
     case 26:
-        target_0202d610(temp_r4 + 0x260, 0x34, 2, 1);
+        DisableCondition(0, 5, 1);
         return;
     case 27:
-        target_0202d610(temp_r4 + 0x80, 0x34, 2, 1);
+        DisableCondition(0, 1, 1);
         return;
     case 28:
-        target_0202d610(temp_r4 + 0x710, 0x34, 2, 1);
+        DisableCondition(2, 3, 1);
         return;
     case 29:
-        target_0202d610(temp_r4 + 0x300, 0x44, 2, 1);
-        target_0202d610(temp_r4 + 0x30C, 0x44, 2, 1);
-        target_0202d610(temp_r4 + 0x300, 0, 4, 0);
-        target_0202d610(temp_r4 + 0x30C, 0, 4, 0);
-        M2C_FIELD((temp_r4 + 0x2000), s8 *, 0xA6D) = 0;
+        DisableAction(1, 0, 0);
+        DisableAction(1, 0, 1);
+        ClearAction(1, 0, 0);
+        ClearAction(1, 0, 1);
+        rules[0x2a6d] = 0;  // game byte 0xe5f6
         return;
     case 30:
-        target_0202d610(temp_r4 + 0x3F0, 0x44, 2, 1);
+        DisableAction(1, 2, 0);
         return;
     case 31:
-        target_0202d610(temp_r4 + 0xA8, 0x44, 2, 1);
-        return;
+        DisableAction(0, 1, 0);
         return;
     default:
         return;

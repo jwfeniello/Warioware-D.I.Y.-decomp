@@ -225,7 +225,10 @@ WWDIY_CHECK(CheckRuntimeWinConditions, OFFSET_OF(MicrogameRuntime, winConditions
 #define GAME_LENGTH_SETTING 0xe605     // 0 short, 1 long
 
 // The packed rule tables as stored at GAME_RULES. Conditions and actions are
-// little-endian bit fields, unpacked by DecodeMicrogameRulesAndInitializeObjects.
+// little-endian bit fields read with ReadRuleBits: bits 0-3 hold the kind
+// (ConditionKind / ActionKind) and the rest depend on it; see
+// DecodeMicrogameRulesAndInitializeObjects for every field. A 2-bit field set
+// to 1 disables an entry: bits 52-53 of a condition, bits 68-69 of an action.
 typedef struct SavedCondition {
     u8 bits[GAME_CONDITION_SIZE];
 } SavedCondition;
