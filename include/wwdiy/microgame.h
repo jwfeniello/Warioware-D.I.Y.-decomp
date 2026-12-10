@@ -224,4 +224,34 @@ WWDIY_CHECK(CheckRuntimeWinConditions, OFFSET_OF(MicrogameRuntime, winConditions
 #define GAME_WIN_CONDITIONS 0xe5b9  // 6 groups of 6 bytes
 #define GAME_LENGTH_SETTING 0xe605     // 0 short, 1 long
 
+// The packed rule tables as stored at GAME_RULES. Conditions and actions are
+// little-endian bit fields, unpacked by DecodeMicrogameRulesAndInitializeObjects.
+typedef struct SavedCondition {
+    u8 bits[GAME_CONDITION_SIZE];
+} SavedCondition;
+typedef struct SavedAction {
+    u8 bits[GAME_ACTION_SIZE];
+} SavedAction;
+typedef struct SavedRule {
+    SavedCondition conditions[6];  // empty in rule 0
+    SavedAction actions[6];
+} SavedRule;
+typedef struct SavedObjectRules {
+    SavedRule rules[6];
+} SavedObjectRules;
+typedef struct SavedWinCondition {
+    u8 bits;                       // kind in the low nibble, object in the high
+} SavedWinCondition;
+typedef struct SavedWinConditionGroup {
+    SavedWinCondition conditions[6];
+} SavedWinConditionGroup;
+typedef struct SavedRules {
+    SavedObjectRules objects[15];
+    SavedWinConditionGroup winConditions[6];
+} SavedRules;
+
+WWDIY_CHECK(CheckSavedRuleSize, sizeof(SavedRule) == GAME_RULE_SIZE);
+WWDIY_CHECK(CheckSavedObjectSize, sizeof(SavedObjectRules) == GAME_RULES_PER_OBJECT);
+WWDIY_CHECK(CheckSavedWinOffset, GAME_RULES + OFFSET_OF(SavedRules, winConditions) == GAME_WIN_CONDITIONS);
+
 #endif
