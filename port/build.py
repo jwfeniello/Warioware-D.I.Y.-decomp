@@ -308,6 +308,54 @@ def widen_declarations(prelude):
     return ''.join(out)
 
 
+def narrow_on_entry(text, name):
+    """For the libraries, whose types are Nintendo's own: a narrow parameter
+    arrives as a full register and the function narrows it itself. Decompiled
+    callers sometimes pass a wider value than the retail caller did (which
+    narrowed it before the call); a native callee would trust its caller to
+    have done so. Declarations get the full-width type to match."""
+    out, pos, changed = [], 0, False
+    for m in re.finditer(r'\b' + re.escape(name) + r'\s*\(', text):
+        if m.start() < pos:
+            continue
+        end = _paren_end(text, m.end() - 1)
+        if end < 0:
+            continue
+        params = split_args(text[m.end():end - 1])
+        k = end
+        while k < len(text) and text[k] in ' \t\r\n':
+            k += 1
+        is_def = k < len(text) and text[k] == '{'
+        new, prologue = [], []
+        for p in params:
+            narrow = re.search(NARROW_UNSIGNED, p) or re.search(NARROW_SIGNED, p)
+            if '*' in p or '[' in p or '(' in p or not narrow:
+                new.append(p)
+                continue
+            wide = 'unsigned int' if re.search(NARROW_UNSIGNED, p) else 'int'
+            ident = re.findall(r'[A-Za-z_]\w*', p)
+            pname = ident[-1] if ident and ident[-1] not in ('u8', 'u16', 's8', 's16', 'char', 'short') else None
+            if is_def and pname:
+                new.append(f'{wide} {pname}__wide')
+                prologue.append(f'{p} = ({narrow.group(0)}){pname}__wide;')
+            else:
+                new.append(re.sub(NARROW_SIGNED, 'int', re.sub(NARROW_UNSIGNED, 'unsigned int', p)))
+        if new == params:
+            continue
+        changed = True
+        head = text[pos:m.end()] + ', '.join(new) + ')'
+        if is_def and prologue:
+            out.append(head + text[end:k + 1] + ' ' + ' '.join(prologue))
+            pos = k + 1
+        else:
+            out.append(head)
+            pos = end
+    if not changed:
+        return text
+    out.append(text[pos:])
+    return ''.join(out)
+
+
 def widen_params(body, impl):
     """A parameter is a whole ARM register: MWCC leaves extending a narrow
     argument to the caller and never truncates it again, and decompiled
@@ -386,6 +434,12 @@ def function_unit(f):
         if not found:
             return None, 'definition not found'
         prelude, body = found
+    # Aliases (target_XXXXXXXX_aNNN steer MWCC; natively they are the
+    # function itself) go first, so every rewrite below sees plain names.
+    alias_decl = re.compile(r'^.*extern [^;]*target_[0-9a-f]{8}_a\d+\(.*\n?', re.M)
+    prelude, body = alias_decl.sub('', prelude), alias_decl.sub('', body)
+    prelude = re.sub(r'(target_[0-9a-f]{8})_a\d+', r'\1', prelude)
+    body = re.sub(r'(target_[0-9a-f]{8})_a\d+', r'\1', body)
     body = widen_params(body, f.impl)
     prelude = widen_params(prelude, f.impl)
     prelude = widen_declarations(prelude)
@@ -398,6 +452,7 @@ def function_unit(f):
         # only the retail code knows. The interpreter runs it exactly.
         return None, 'call drops arguments (runs in the interpreter)'
     text = prelude + '\n' + body + '\n'
+    text = widen_declarations(text)
     text = tail_return(text, f.impl, f.path.suffix == '.cpp')
     text = widen_return(text, f.impl)
     # Hardware registers: MWCC re-reads them in a polling loop either way, but
@@ -545,6 +600,7 @@ def main():
         # convention of, a static one, and other code reaches them by address.
         for f in units[key]:
             text = widen_return(text, f.impl)
+            text = narrow_on_entry(text, f.impl)
             text = re.sub(r'\bstatic\s+(?:inline\s+|__inline\s+)?([^;{}()=]*?\b' + re.escape(f.impl) + r'\s*\()',
                           r'\1', text)
         obj, err = cached_compile(text, '.c', LIB_FLAGS, name)

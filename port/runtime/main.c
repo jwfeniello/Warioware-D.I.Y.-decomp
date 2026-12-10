@@ -95,12 +95,15 @@ const PortFunc *port_containing(u32 addr) { return search(addr & ~1u, 1); }
 // functions (addresses) in the interpreter, to compare against native code.
 int port_is_interp(const PortFunc *f) {
     if (f->kind == FN_INTERP) return 1;
-    static char spec[1024];
+    static char *spec;
     static int loaded_spec = -1;
     if (loaded_spec < 0) {
         const char *s = getenv("WWDIY_INTERP");
         loaded_spec = s != 0;
-        if (s) snprintf(spec, sizeof spec, ",%s,", s);
+        if (s) {
+            spec = (char *)malloc(strlen(s) + 3);
+            sprintf(spec, ",%s,", s);
+        }
     }
     if (!loaded_spec || f->kind != FN_NATIVE) return 0;
     // Ranges: r<lo>-<hi> (hex DS addresses), e.g. r02000000-02050000.
