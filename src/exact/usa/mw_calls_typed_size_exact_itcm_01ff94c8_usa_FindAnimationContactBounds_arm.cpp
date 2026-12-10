@@ -1,52 +1,43 @@
-typedef unsigned char u8;
-typedef unsigned long long Mask;
-extern "C" int target_02030fec(u8 *, int);
+// Measures the empty margins around each art's all-frames contact mask, used
+// to keep objects inside the screen. An empty mask gets zero margins.
+#include "wwdiy/microgame.h"
 
-struct AnimObject {
-  u8 pad0[0x50];
-  int frame;
-  u8 pad54[0xb0 - 0x54];
-  int right[4];
-  int left[4];
-  int top[4];
-  int bottom[4];
-  u8 padf0[0x8f0 - 0xf0];
-  Mask rows[4][0x140];
-};
+#define GetObjectAnimationByte target_02030fec
+extern "C" int GetObjectAnimationByte(u8 *game, int object);  // size: (n + 1) * 16 px
 
-extern "C" void itcm_01ff94c8_usa_FindAnimationContactBounds(AnimObject *object,
+extern "C" void itcm_01ff94c8_usa_FindAnimationContactBounds(MicrogameObject *object,
                                                              u8 *game) {
-  int size = (target_02030fec(game, object->frame) + 1) * 16;
+  int size = (GetObjectAnimationByte(game, object->index) + 1) * 16;
   for (int anim = 0; anim < 4; ++anim) {
-    Mask *rows = object->rows[anim];
-    for (object->top[anim] = 0; object->top[anim] < size; ++object->top[anim]) {
-      if (rows[object->top[anim]])
+    MaskRow *rows = object->masks[anim][4].rows;
+    for (object->contactTop[anim] = 0; object->contactTop[anim] < size; ++object->contactTop[anim]) {
+      if (rows[object->contactTop[anim]])
         break;
     }
-    for (object->bottom[anim] = 0; object->bottom[anim] < 64; ++object->bottom[anim]) {
-      if (rows[size - object->bottom[anim] - 1])
+    for (object->contactBottom[anim] = 0; object->contactBottom[anim] < 64; ++object->contactBottom[anim]) {
+      if (rows[size - object->contactBottom[anim] - 1])
         break;
     }
-    Mask columns = 0;
+    MaskRow columns = 0;
     for (int y = 0; y < size; ++y)
       columns |= rows[y];
-    Mask work = columns;
-    for (object->left[anim] = 0; object->left[anim] < size; ++object->left[anim]) {
+    MaskRow work = columns;
+    for (object->contactLeft[anim] = 0; object->contactLeft[anim] < size; ++object->contactLeft[anim]) {
       if (columns & 1)
         break;
       columns >>= 1;
     }
     work = work << (64 - size);
-    for (object->right[anim] = 0; object->right[anim] < size; ++object->right[anim]) {
+    for (object->contactRight[anim] = 0; object->contactRight[anim] < size; ++object->contactRight[anim]) {
       if (work & (1ULL << 63))
         break;
       work <<= 1;
     }
-    if (size == object->top[anim]) {
-      object->top[anim] = 0;
-      object->bottom[anim] = 0;
-      object->left[anim] = 0;
-      object->right[anim] = 0;
+    if (size == object->contactTop[anim]) {
+      object->contactTop[anim] = 0;
+      object->contactBottom[anim] = 0;
+      object->contactLeft[anim] = 0;
+      object->contactRight[anim] = 0;
     }
   }
 }

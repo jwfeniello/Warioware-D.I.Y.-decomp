@@ -11,7 +11,7 @@
 extern "C" {
 int target_0202d690(u8 *, int, int), target_0202d6f8(u8 *, int, int),
     target_0202de40(u8 *), target_020322b0(int, int, int);
-unsigned target_01ff8024(u8 *);
+unsigned target_01ff8024(RandomState *);
 void target_020346e8(int *, int), target_0209561c(void *, int, int),
     target_01ff90e4(MicrogameObject *), target_01ff93bc(MicrogameObject *, u8 *),
     target_01ff94c8(MicrogameObject *, u8 *), target_01ffabd0(MicrogameRuntime *, int),
@@ -230,7 +230,7 @@ itcm_01ff9e48_usa_DecodeMicrogameRulesAndInitializeObjects(u8 *bytes) {
   for (int i = 0; i < 15; ++i)
     order[i] = i;
   for (int i = 14; i > 0; --i) {
-    int j = NextRandom(runtime->random) % (i + 1);
+    int j = NextRandom(&runtime->random) % (i + 1);
     int tmp = order[i];
     order[i] = order[j];
     order[j] = tmp;

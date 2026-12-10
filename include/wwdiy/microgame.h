@@ -31,6 +31,27 @@ enum Motion {
     MOTION_LOCKED = 5       // ignores MoveObject actions
 };
 
+// The engine's random generator: a 64-bit linear congruential generator, or
+// a fixed sequence (for replays and tests) when `sequence` is set.
+typedef struct RandomState {
+    unsigned long long state, multiplier, increment;
+    unsigned *sequence;
+    int count, index;
+} RandomState;
+
+// Indexes into MicrogameObject.movementArgs.
+enum MovementArg {
+    MOVE_MODE = 0,         // movement pattern within the area
+    MOVE_STYLE = 1,
+    MOVE_AREA_LEFT = 2,    // area the object moves in, whole pixels
+    MOVE_AREA_TOP = 3,
+    MOVE_AREA_RIGHT = 4,
+    MOVE_AREA_BOTTOM = 5
+};
+
+// Positions are 20.12; objects parked off screen sit at this value.
+#define OFF_SCREEN 0x10000000
+
 // One microgame object (0x2a14 bytes).
 typedef struct MicrogameObject {
     u8 active, tapped, reserved2, switchOn, previousSwitch, animationFlag,
@@ -41,14 +62,15 @@ typedef struct MicrogameObject {
     int speed;                     // 0x1c: index into the speed table
     int parent;                    // 0x20
     int targetX, targetY;          // 0x24: whole pixels
-    int movementArgs[6];           // 0x2c: MoveInArea arguments
+    int movementArgs[6];           // 0x2c: MoveInArea arguments (MOVE_*)
     u16 angle, reserved46;         // 0x44: 0x10000 = full turn
     int velocityX, velocityY;      // 0x48
     int index;                     // 0x50: object number (0-14)
     int art, playback, rate, frame, elapsed;  // 0x54
     u8 touching[6][6];             // 0x68: [rule][condition] contact now
     u8 touchStarted[6][6];         // 0x8c: contact began this tick
-    u8 reservedB0[0x40];
+    // 0xb0: pixel margins of the art's contact mask (all frames), per art
+    int contactRight[4], contactLeft[4], contactTop[4], contactBottom[4];
     ContactMask masks[4][5];       // 0xf0: [art][frame]; frame 4 is all frames ORed
     u16 hitFlags, reserved28f2;    // 0x28f0: cleared before each rule pass
     int randomDelay[6][6];         // 0x28f4: rolled delay per rule and condition
@@ -59,6 +81,7 @@ WWDIY_CHECK(CheckObjectSize, sizeof(MicrogameObject) == 0x2a14);
 WWDIY_CHECK(CheckObjectIndex, OFFSET_OF(MicrogameObject, index) == 0x50);
 WWDIY_CHECK(CheckObjectFrame, OFFSET_OF(MicrogameObject, frame) == 0x60);
 WWDIY_CHECK(CheckObjectTouching, OFFSET_OF(MicrogameObject, touching) == 0x68);
+WWDIY_CHECK(CheckObjectBounds, OFFSET_OF(MicrogameObject, contactRight) == 0xb0);
 WWDIY_CHECK(CheckObjectMasks, OFFSET_OF(MicrogameObject, masks) == 0xf0);
 WWDIY_CHECK(CheckObjectHits, OFFSET_OF(MicrogameObject, hitFlags) == 0x28f0);
 WWDIY_CHECK(CheckObjectDelay, OFFSET_OF(MicrogameObject, randomDelay) == 0x28f4);
@@ -169,7 +192,7 @@ typedef struct MicrogameRuntime {
     MicrogameObject objects[15];             // 0x50
     u16 ruleFlags[15];                       // 0x2777c: one bit per object
     u8 reserved2779a[2];
-    u8 random[0x24];                         // 0x2779c: random generator state
+    RandomState random;                      // 0x2779c
     SoundQueue sounds;                       // 0x277c0
     RuleCondition conditions[15][6][6];      // 0x27804: [object][rule][slot]
     RuleAction actions[15][6][6];            // 0x2bb84: [object][rule][slot]

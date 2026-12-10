@@ -1,18 +1,21 @@
+// Returns the length of the vector (x, y) using the DS hardware square root
+// unit: write x*x + y*y as a 64-bit value, then wait for the result.
 typedef unsigned short u16;
 typedef unsigned u32;
-struct RootRegisters {
+struct SqrtRegisters {  // 0x040002b0
   u16 control, pad;
   u32 result, low, high;
 };
-extern "C" int target_02032284();
-static inline void setSquaredLength(int length) {
-  volatile RootRegisters *regs = (volatile RootRegisters *)0x40002b0;
-  regs->control = 1;
-  regs->low = (u32)length;
-  regs->high = (int)length >> 31;
+#define WaitSqrtResult target_02032284
+extern "C" int WaitSqrtResult();
+static inline void startSquareRoot(int value) {
+  volatile SqrtRegisters *regs = (volatile SqrtRegisters *)0x40002b0;
+  regs->control = 1;  // 64-bit input
+  regs->low = (u32)value;
+  regs->high = (int)value >> 31;
 }
 
 extern "C" int itcm_01ff909c_usa_ComputeObjectVectorLength(int x, int y) {
-  setSquaredLength(x * x + y * y);
-  return target_02032284();
+  startSquareRoot(x * x + y * y);
+  return WaitSqrtResult();
 }

@@ -9,8 +9,6 @@ int IsObjectSlotUsed(u8 *game, int object),
     TestMicrogameObjectOverlap(MicrogameObject *, u8 *game, MicrogameObject *, int);
 }
 
-#define OFF_SCREEN 0x10000000
-
 extern "C" int itcm_01ffd500_usa_FindMicrogameObjectContact(MicrogameRuntime *runtime,
                                                             int object,
                                                             int *found) {

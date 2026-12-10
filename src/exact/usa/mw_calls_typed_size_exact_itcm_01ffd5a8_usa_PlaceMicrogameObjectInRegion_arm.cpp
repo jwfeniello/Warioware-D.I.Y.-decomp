@@ -1,80 +1,64 @@
-typedef unsigned char u8;
+// Places an object at a random spot of the area (x1, y1)-(x2, y2), keeping
+// its visible pixels inside. Unless `unrestricted`, tries up to `attempts`
+// spots for one that touches no other object, falling back to the spot
+// farthest from the others.
+#include "wwdiy/microgame.h"
 
-struct Obj {
-  u8 pad0[8];
-  int px, py;
-  u8 pad1[0x34 - 0x10];
-  int rx1, ry1, rx2, ry2;
-  u8 pad2[0x48 - 0x44];
-  int vx, vy;
-  u8 pad3[0x54 - 0x50];
-  int kind;
-  u8 pad4[0xb0 - 0x58];
-  int adj[4][4];
-  u8 pad5[0x2a14 - 0xf0];
-};
-
-struct Rng {
-  u8 state[4];
-};
-
-struct Game {
-  u8 *ctx;
-  u8 pad[0x4c];
-  Obj objs[14];
-  u8 pad2[0x2779c - (0x50 + 14 * 0x2a14)];
-  Rng rng;
-};
-
+#define GetObjectAnimationByte target_02030fec
+#define IsObjectSlotUsed target_02030964
+#define RandomRange target_01ff80b4
+#define TestMicrogameObjectOverlap target_01ff97f0
 extern "C" {
-int target_02030fec(u8 *, int), target_02030964(u8 *, int),
-    target_01ff80b4(Rng *, int, int), target_01ff97f0(Obj *, u8 *, Obj *, int);
+int GetObjectAnimationByte(u8 *game, int object),  // size: (n + 1) * 16 px
+    IsObjectSlotUsed(u8 *game, int object),
+    RandomRange(RandomState *, int low, int high),  // inclusive
+    TestMicrogameObjectOverlap(MicrogameObject *, u8 *game, MicrogameObject *, int);
 }
-static inline int pixel(int pos) { return (pos + 0x10000000) / 4096 - 65536; }
+static inline int pixel(int pos) { return (pos + OFF_SCREEN) / 4096 - 65536; }
 
-
-extern "C" void itcm_01ffd5a8_usa_PlaceMicrogameObjectInRegion(Game *s, int id,
+extern "C" void itcm_01ffd5a8_usa_PlaceMicrogameObjectInRegion(MicrogameRuntime *s, int id,
                                                                int x1, int y1,
                                                                int x2, int y2,
                                                                bool unrestricted,
                                                                int attempts) {
-  Obj *obj = &s->objs[id];
-  obj->rx1 = x1;
-  obj->ry1 = y1;
-  obj->rx2 = x2;
-  obj->ry2 = y2;
-  int side = (target_02030fec(s->ctx, id) + 1) * 16;
-  int kind = s->objs[id].kind;
-  x1 = x1 + side / 2 - s->objs[id].adj[1][kind];
-  x2 = x2 - side / 2 + s->objs[id].adj[0][kind] + 1;
-  y1 = y1 + side / 2 - s->objs[id].adj[2][kind];
-  y2 = y2 - side / 2 + s->objs[id].adj[3][kind] + 1;
+  MicrogameObject *obj = &s->objects[id];
+  obj->movementArgs[MOVE_AREA_LEFT] = x1;
+  obj->movementArgs[MOVE_AREA_TOP] = y1;
+  obj->movementArgs[MOVE_AREA_RIGHT] = x2;
+  obj->movementArgs[MOVE_AREA_BOTTOM] = y2;
+  // Shrink the area by half the art size, less the art's empty margins.
+  int side = (GetObjectAnimationByte(s->game, id) + 1) * 16;
+  int art = s->objects[id].art;
+  x1 = x1 + side / 2 - s->objects[id].contactLeft[art];
+  x2 = x2 - side / 2 + s->objects[id].contactRight[art] + 1;
+  y1 = y1 + side / 2 - s->objects[id].contactTop[art];
+  y2 = y2 - side / 2 + s->objects[id].contactBottom[art] + 1;
   if (x1 > x2)
     x1 = x2 = (x1 + x2) / 2;
   if (y1 > y2)
     y1 = y2 = (y1 + y2) / 2;
   int x = 0, y = 0;
   if (unrestricted) {
-    x = target_01ff80b4(&s->rng, x1, x2);
-    y = target_01ff80b4(&s->rng, y1, y2);
+    x = RandomRange(&s->random, x1, x2);
+    y = RandomRange(&s->random, y1, y2);
   } else {
     int best = 0;
     for (int n = 0; n < attempts; ++n) {
-      int cx = target_01ff80b4(&s->rng, x1, x2);
-      int cy = target_01ff80b4(&s->rng, y1, y2);
+      int cx = RandomRange(&s->random, x1, x2);
+      int cy = RandomRange(&s->random, y1, y2);
       int nearest = 4096;
-      s->objs[id].px = cx << 12;
-      s->objs[id].py = cy << 12;
+      s->objects[id].x = cx << 12;
+      s->objects[id].y = cy << 12;
       bool overlap = false;
       for (int i = 0; i < 15; ++i) {
-        if (id == i || !target_02030964(s->ctx, i))
+        if (id == i || !IsObjectSlotUsed(s->game, i))
           continue;
-        Obj *other = &s->objs[i];
-        if (other->px == 0x10000000 || other->py == 0x10000000)
+        MicrogameObject *other = &s->objects[i];
+        if (other->x == OFF_SCREEN || other->y == OFF_SCREEN)
           continue;
-        if (target_01ff97f0(&s->objs[id], s->ctx, other, 1))
+        if (TestMicrogameObjectOverlap(&s->objects[id], s->game, other, 1))
           overlap = true;
-        int dx = cx - pixel(other->px), dy = cy - pixel(other->py);
+        int dx = cx - pixel(other->x), dy = cy - pixel(other->y);
         int dist = dx * dx + dy * dy;
         if (dist < nearest)
           nearest = dist;
@@ -91,8 +75,8 @@ extern "C" void itcm_01ffd5a8_usa_PlaceMicrogameObjectInRegion(Game *s, int id,
       }
     }
   }
-  s->objs[id].px = x << 12;
-  s->objs[id].py = y << 12;
-  s->objs[id].vx = 0;
-  s->objs[id].vy = 0;
+  s->objects[id].x = x << 12;
+  s->objects[id].y = y << 12;
+  s->objects[id].velocityX = 0;
+  s->objects[id].velocityY = 0;
 }

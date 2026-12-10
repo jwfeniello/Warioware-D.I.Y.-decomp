@@ -1,23 +1,28 @@
-typedef unsigned char u8;
-typedef unsigned long long Mask;
+// Builds the 64x64 contact mask of one animation frame: one bit per pixel
+// that is not transparent (colour 0). The art is 4-bit tiles of 8x8 pixels.
+#include "wwdiy/microgame.h"
+
+#define GetObjectFrameTiles target_020314c0
+#define GetObjectAnimationByte target_02030fec
 extern "C" {
-u8 *target_020314c0(u8 *, int, int, int);
-int target_02030fec(u8 *, int);
+u8 *GetObjectFrameTiles(u8 *game, int object, int art, int frame);
+int GetObjectAnimationByte(u8 *game, int object);  // size: (n + 1) * 16 px
 }
 
-extern "C" void itcm_01ff9260_usa_BuildFrameContactMask(u8 *object, u8 *game,
+extern "C" void itcm_01ff9260_usa_BuildFrameContactMask(MicrogameObject *object, u8 *game,
                                                         int anim, int frame) {
-  Mask *rows = (Mask *)(object + 0xf0 + anim * 0xa00 + frame * 512);
+  MaskRow *rows = object->masks[anim][frame].rows;
   for (int i = 0; i < 64; ++i)
     rows[i] = 0;
-  u8 *pixels = target_020314c0(game, *(int *)(object + 0x50), anim, frame);
+  u8 *pixels = GetObjectFrameTiles(game, object->index, anim, frame);
   if (!pixels)
     return;
-  int tiles = (target_02030fec(game, *(int *)(object + 0x50)) + 1) * 2;
+  int tiles = (GetObjectAnimationByte(game, object->index) + 1) * 2;
   for (int y = 0; y < tiles; ++y) {
     for (int x = 0; x < tiles; ++x) {
       u8 *p = pixels + 32 * (x + y * tiles);
       for (int line = 0; line < 8; ++line) {
+        // Byte x of the row holds the eight pixels of this tile line.
         u8 *out = (u8 *)&rows[y * 8 + line] + x;
         if (p[0] & 15)
           *out |= 1;

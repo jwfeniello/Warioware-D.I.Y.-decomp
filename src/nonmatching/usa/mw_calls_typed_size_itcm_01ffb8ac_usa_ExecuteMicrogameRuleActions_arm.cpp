@@ -27,7 +27,7 @@ enum MoveMode {
 };
 
 extern "C" {
-int target_01ff80b4(u8 *, int, int), target_020b3f68(int, int),
+int target_01ff80b4(RandomState *, int, int), target_020b3f68(int, int),
     target_0208f860(int, int), target_01ff909c(int, int);
 void target_01ffd5a8(MicrogameRuntime *, int, int, int, int, int, int, int),
     target_01ffd420(MicrogameRuntime *, int, int),
@@ -106,7 +106,7 @@ extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
         case 1: {
           int direction = args[8];
           if (args[5] == 1)
-            direction = RandomRange(runtime->random, 0, 7);
+            direction = RandomRange(&runtime->random, 0, 7);
           // A target 4096 pixels away stands in for "keep going".
           switch (direction) {
           case 1:
