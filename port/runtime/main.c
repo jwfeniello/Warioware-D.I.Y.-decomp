@@ -304,6 +304,7 @@ static void run_frame(void) {
             arm7_frame();
         }
         if (io_ime && (io_ie & io_if)) {
+            if (port_verbose > 1) port_log("host: resume %p", halted_fiber);
             SwitchToFiber(halted_fiber);  // the halted CPU takes the interrupt
             os_reap_fibers();
             continue;
@@ -312,12 +313,29 @@ static void run_frame(void) {
     }
     ++frame_count;
     watchdog_frames = frame_count;
+    {
+        extern int ppu_debug, ppu_opaque[2][5];
+        ppu_debug = port_verbose;
+        if (frame_count % 60 == 59) memset(ppu_opaque, 0, sizeof ppu_opaque);
+    }
     if (port_verbose && frame_count % 60 == 0) {
         io_open_for_host(1);
         port_log("frame %llu: DISPCNT %08x/%08x POWCNT %04x IME %u IE %08x IF %08x DISPSTAT %04x MB %04x/%04x",
                  (unsigned long long)frame_count, io_read(0x04000000, 4), io_read(0x04001000, 4), io_read(0x04000304, 2), io_ime, io_ie,
                  io_if, io_read(0x04000004, 2), io_read(0x0400006c, 2), io_read(0x0400106c, 2));
         io_open_for_host(0);
+        int bg = 0, obj = 0, oam = 0, pal = 0;
+        for (u32 a = 0x06000000; a < 0x06080000; a += 4) bg += DS32(a) != 0;
+        for (u32 a = 0x06400000; a < 0x06440000; a += 4) obj += DS32(a) != 0;
+        for (u32 a = 0x07000000; a < 0x07000400; a += 8) oam += (DS16(a) & 0x300) != 0x200;
+        for (u32 a = 0x05000000; a < 0x05000800; a += 2) pal += DS16(a) != 0;
+        extern int ppu_debug, ppu_opaque[2][5];
+        port_log("  opaque pixels A: %d %d %d %d obj %d | B: %d %d %d %d obj %d", ppu_opaque[0][0], ppu_opaque[0][1],
+                 ppu_opaque[0][2], ppu_opaque[0][3], ppu_opaque[0][4], ppu_opaque[1][0], ppu_opaque[1][1], ppu_opaque[1][2],
+                 ppu_opaque[1][3], ppu_opaque[1][4]);
+        port_log("  VRAMCNT %08x %08x BG0CNT %04x BG0 ofs %04x,%04x | nonzero words: BG %d OBJ %d, visible OAM %d, palette %d",
+                 io_read(0x04000240, 4), io_read(0x04000244, 4), io_read(0x04000008, 2), io_read(0x04000010, 2),
+                 io_read(0x04000012, 2), bg, obj, oam, pal);
     }
 }
 

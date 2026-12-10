@@ -93,12 +93,12 @@ def gather():
 
 def cached_compile(text, suffix, flags, name):
     """Compile `text` natively; objects are cached by content and flags."""
-    if suffix == '.cpp':
-        # MinGW's i386 C++ ABI passes `this` in ECX and has the callee pop
-        # (thiscall); the game calls member functions by DS address like any
-        # other function. Cygwin's i386 ABI (same objects and mangling) uses
-        # plain cdecl for members.
-        flags = flags + ['-Xclang', '-triple', '-Xclang', 'i686-pc-windows-cygnus']
+    # The Cygwin i386 ABI (same COFF objects and mangling as MinGW) rather
+    # than MinGW's: member functions are plain cdecl (MinGW passes `this` in
+    # ECX and has the callee pop), and narrow return values are extended by
+    # the callee as on ARM (decompiled callers often read a u16 result as an
+    # int). The game calls everything by DS address, so one ABI must hold.
+    flags = flags + ['-Xclang', '-triple', '-Xclang', 'i686-pc-windows-cygnus']
     key = hashlib.sha1((text + '\0' + suffix + '\0' + ' '.join(common_for(flags) + flags)).encode()).hexdigest()[:16]
     obj = OUT / 'obj' / f'{name}.{key}.o'
     if obj.exists():
@@ -221,6 +221,36 @@ NARROW_UNSIGNED = r'\b(?:unsigned\s+char|unsigned\s+short|u8|u16|uint8_t|uint16_
 NARROW_SIGNED = r'\b(?:signed\s+char|short|char|s8|s16|int8_t|int16_t|sbyte)\b(?!\s*\*)'
 
 
+NARROW_RET = (r'\b((?:unsigned\s+char|unsigned\s+short|signed\s+char|char|short|u8|u16|s8|s16|uint8_t|uint16_t|'
+              r'int8_t|int16_t|unsigned\s+short\s+int|short\s+int))\s+')
+
+
+def widen_return(text, name):
+    """On ARM a function returns a narrow value extended to the full register,
+    and decompiled callers often read it as an int. Return the full width:
+    every declaration of `name` returns int, and the definition's returns
+    narrow first."""
+    pattern = re.compile(NARROW_RET + r'(' + re.escape(name) + r'\s*\()')
+    m = pattern.search(text)
+    if not m:
+        return text
+    narrow = m.group(1)
+    wide = 'unsigned int' if re.match(r'unsigned|u8|u16|uint', narrow) else 'int'
+    text = pattern.sub(lambda mm: wide + ' ' + mm.group(2), text)
+    # The definition's body: cast every returned value to the narrow type.
+    for d in re.finditer(r'\b' + re.escape(name) + r'\s*\(', text):
+        end = _paren_end(text, d.end() - 1)
+        k = end
+        while 0 <= k < len(text) and text[k] in ' \t\r\n':
+            k += 1
+        if end < 0 or k >= len(text) or text[k] != '{':
+            continue
+        close = _block_end(text, k)
+        body = re.sub(r'\breturn\s+([^;]+);', lambda r: f'return ({narrow})({r.group(1)});', text[k:close])
+        return text[:k] + body + text[close:]
+    return text
+
+
 def widen_params(body, impl):
     """A parameter is a whole ARM register: MWCC leaves extending a narrow
     argument to the caller and never truncates it again, and decompiled
@@ -285,12 +315,9 @@ def fill_passthrough(prelude, body, own_params, cpp):
 
 def function_unit(f):
     source = f.path.read_text(errors='replace')
-    if not re.search(r'\b' + re.escape(f.impl) + r'\s*\(', source):
-        # A source shared with the other region names the function for that
-        # region: use its one definition under our name.
-        defs = set(re.findall(r'\b((?:main|itcm|ov\d{3})_[0-9a-f]{8}_(?:usa|eur)_\w+)\s*\([^;{]*\)\s*\{', source))
-        if len(defs) == 1:
-            source = re.sub(r'\b' + re.escape(defs.pop()) + r'\b', f.impl, source)
+    # (Some USA entries point at a source written for the European build; its
+    # target_ addresses are European, so such a function is left to the
+    # interpreter rather than compiled.)
     lines = source.splitlines()
     try:
         prelude, body = player_build.function_text(lines, f.impl)
@@ -305,6 +332,7 @@ def function_unit(f):
     own = definition_params(body, f.impl)
     prelude, body = fill_passthrough(prelude, body, own if isinstance(own, list) else [], f.path.suffix == '.cpp')
     text = prelude + '\n' + body + '\n'
+    text = widen_return(text, f.impl)
     # Hardware registers: MWCC re-reads them in a polling loop either way, but
     # a native compiler would hoist a plain load out of it.
     text = re.sub(r'\(\s*((?:const\s+)?(?:unsigned\s+|signed\s+)?[A-Za-z_]\w*)\s*\*\s*\)\s*(\(?\s*0x0?4[0-9a-fA-F]{6}[uU]?)',
@@ -449,6 +477,7 @@ def main():
         # global functions: clang may inline away, or change the calling
         # convention of, a static one, and other code reaches them by address.
         for f in units[key]:
+            text = widen_return(text, f.impl)
             text = re.sub(r'\bstatic\s+(?:inline\s+|__inline\s+)?([^;{}()=]*?\b' + re.escape(f.impl) + r'\s*\()',
                           r'\1', text)
         obj, err = cached_compile(text, '.c', LIB_FLAGS, name)

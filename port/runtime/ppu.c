@@ -284,6 +284,9 @@ static u16 brighten(u16 c, int evy, int up) {
     return (u16)(ch[0] | ch[1] << 5 | ch[2] << 10);
 }
 
+int ppu_debug;
+int ppu_opaque[2][5];
+
 static void render_engine(Engine *g, u32 *out) {
     g->dispcnt = R32(g, 0);
     u32 mode = g->dispcnt >> 16 & 3;
@@ -322,6 +325,12 @@ static void render_engine(Engine *g, u32 *out) {
             else draw_affine_bg(g, b, y, &bgl[b], kind == 2);
         }
         if (g->dispcnt & 0x1000) draw_objs(g, y, &objl, objwin);
+        if (ppu_debug) {
+            for (int x = 0; x < 256; ++x) {
+                for (int b = 0; b < 4; ++b) ppu_opaque[g->e][b] += bgl[b].prio[x] != 4;
+                ppu_opaque[g->e][4] += objl.prio[x] != 4;
+            }
+        }
         u16 backdrop = bg_pal(g, 0);
         for (int x = 0; x < 256; ++x) {
             int enable = 0x3f;

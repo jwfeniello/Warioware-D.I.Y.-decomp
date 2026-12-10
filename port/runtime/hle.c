@@ -67,7 +67,7 @@ void HLE_FN(WaitByLoop)(s32 n) { emu_cycles += (u64)n * 4; }
 u32 HLE_FN(IsDebugger)(void) { return 0; }
 s32 HLE_FN(Div)(s32 n, s32 d) { return d ? n / d : 0; }
 s32 HLE_FN(Mod)(s32 n, s32 d) { return d ? n % d : n; }
-u16 HLE_FN(Sqrt)(u32 v) {
+u32 HLE_FN(Sqrt)(u32 v) {
     u32 r = 0, bit = 1u << 30;
     while (bit > v) bit >>= 2;
     while (bit) {
@@ -89,7 +89,7 @@ void HLE_FN(CpuSet)(const void *src, void *dst, u32 control) {
     }
 }
 void HLE_FN(CpuFastSet)(const void *src, void *dst, u32 control) { HLE_FN(CpuSet)(src, dst, control | 1u << 26); }
-u16 HLE_FN(GetCRC16)(u32 crc, const void *data, u32 size) {
+u32 HLE_FN(GetCRC16)(u32 crc, const void *data, u32 size) {
     static const u16 val[8] = {0xc0c1, 0xc181, 0xc301, 0xc601, 0xcc01, 0xd801, 0xf001, 0xa001};
     const u8 *p = data;
     for (u32 i = 0; i < size; ++i) {

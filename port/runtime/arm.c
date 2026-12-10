@@ -400,7 +400,7 @@ static void exec_arm(Arm *s, u32 op) {
 u64 arm_run(u32 addr, const u32 *args, int nargs) {
     Arm s;
     memset(&s, 0, sizeof s);
-    static const int STACK_WORDS = 4096;
+    static const int STACK_WORDS = 65536;  // 256 KB of ARM stack per entry (fiber stacks are 16 MB)
     u32 *stack = (u32 *)__builtin_alloca(STACK_WORDS * 4);
     u32 *sp = stack + STACK_WORDS - 32;
     int extra = nargs > 4 ? nargs - 4 : 0;

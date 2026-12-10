@@ -43,15 +43,15 @@ static ContextFiber *fiber_slot(u32 ctx) {
     return 0;
 }
 
+// A context re-initialised for a new thread leaves its old fiber behind. It
+// is never deleted: it may be the fiber that halted, or be suspended inside a
+// call that the scheduler will not resume; a few stacks of address space are
+// the price of never switching to freed memory.
 static void retire(void *fiber) {
-    if (fiber && fiber != GetCurrentFiber() && fiber != host_fiber) DeleteFiber(fiber);
-    else if (fiber && zombie_count < 64) zombies[zombie_count++] = fiber;
+    if (fiber && zombie_count < 64) zombies[zombie_count++] = fiber;
 }
 
-void os_reap_fibers(void) {  // from the host fiber
-    for (int i = 0; i < zombie_count; ++i) DeleteFiber(zombies[i]);
-    zombie_count = 0;
-}
+void os_reap_fibers(void) {}
 
 static void WINAPI thread_entry(void *param) {
     ULONG guarantee = 64 * 1024;
@@ -92,6 +92,7 @@ void HLE_FN(OS_LoadContext)(u32 ctx) {
         f->fresh = 0;
     }
     os_cpsr = DS32(ctx + CTX_CPSR);
+    if (port_verbose > 1) port_log("load context %08x fiber %p (from %p)", ctx, f->fiber, GetCurrentFiber());
     if (f->fiber != GetCurrentFiber()) SwitchToFiber(f->fiber);
 }
 
@@ -188,6 +189,7 @@ void HLE_FN(OS_Halt)(void) {
         port_backtrace((u32)(uintptr_t)__builtin_frame_address(0));
     }
     halted_fiber = GetCurrentFiber();
+    if (port_verbose > 1) port_log("halt: fiber %p to host %p", halted_fiber, host_fiber);
     SwitchToFiber(host_fiber);
     maybe_deliver();
 }
