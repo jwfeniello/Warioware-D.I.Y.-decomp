@@ -13,8 +13,11 @@ void port_unload_module(int module);
 // size, static initialiser table start and end, file id, flags).
 enum { OV_ID = 0, OV_RAM = 4, OV_SINIT = 0x10, OV_SINIT_END = 0x14 };
 
+int port_overlay_active[128];  // which overlays are running (for host-side features)
+
 void HLE_FN(FS_StartOverlay)(u32 info) {
     u32 id = DS32(info + OV_ID);
+    if (id < 128) port_overlay_active[id] = 1;
     if (port_verbose) port_log("overlay %u start at %08x", id, DS32(info + OV_RAM));
     port_install_module(MOD_OVERLAY + (int)id);
     {
@@ -42,5 +45,6 @@ void HLE_FN(FS_StartOverlay)(u32 info) {
 void HLE_FN(FS_EndOverlay)(u32 info) {
     u32 id = DS32(info + OV_ID);
     if (port_verbose) port_log("overlay %u end", id);
+    if (id < 128) port_overlay_active[id] = 0;
     port_unload_module(MOD_OVERLAY + (int)id);
 }

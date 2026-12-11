@@ -13,6 +13,19 @@ Mouse = stylus (lower screen), arrows = D-pad, X = A, Z = B, S = X, A = Y,
 Enter = Start, Shift = Select, Q/W = L/R. The save file is written next to
 the ROM (`game.sav`).
 
+**MIDI import.** Drop a `.mid` file on the window while a song is open in the
+music editor (tap Make on a record's song screen, or open a microgame's
+music). On a record it replaces the whole song: tempo, length and up to 24
+patterns of 8 beats. On a microgame it fills the pattern with the first 8 beats. The
+notes are quantized to 16ths, chords are split across the 4 melodic tracks,
+each track is moved by octaves into its instrument's range, General MIDI
+programs choose the instruments and channel 10 becomes the rhythm track. The
+editor redraws when you scroll or switch tracks; save in the game to keep it.
+`scripts/diy_music.py tomid` exports the game's songs to MIDI, with text tags
+that keep the exact D.I.Y. instruments on re-import. The format is in
+[docs/diy_music_format.md](../docs/diy_music_format.md). F9 writes a RAM and
+screen snapshot (`wwdiy-snapshot-*.bin/.txt`) next to the executable.
+
 ## How it works
 
 **Same addresses as the DS.** `pe_reserve.py` makes the executable reserve
@@ -72,6 +85,8 @@ Environment variables (addresses in hex):
 - `WWDIY_EFFECT=frame:effect,...` starts a microgame screen effect (0
   flash, 1 shake, 2 confetti, 3 freeze) on the running scene through the
   game's own `StartMicrogameSceneEffect`.
+- `WWDIY_MIDI=frame:path` imports a MIDI file at that frame, as if it had
+  been dropped on the window.
 - `WWDIY_OVDUMP=dir` writes each overlay's image as it starts;
   `WWDIY_PEEK=ADDR` logs a word at each overlay start.
 

@@ -4,6 +4,7 @@
 //
 //   wwdiy.exe [rom.nds]
 #include <windows.h>
+#include <shellapi.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -313,6 +314,14 @@ static u32 screen_top[256 * 192], screen_bottom[256 * 192];
 static HWND window;
 enum { SCALE = 2 };
 
+// Host requests handled between frames, while the game is halted.
+static char pending_midi[1024];
+static int pending_snapshot;
+static char status_text[300];
+static double status_until;
+int midi_import(const char *path, char *msg, size_t msgn);
+void snapshot_write(const char *dir, const u32 *top, const u32 *bottom);
+
 u16 host_keyinput(void) { return (u16)(~host_keys & 0x3ff); }
 
 static const struct { int vk; u16 bit; } keymap[] = {
@@ -338,7 +347,14 @@ static LRESULT CALLBACK wndproc(HWND w, UINT m, WPARAM wp, LPARAM lp) {
                 if (m == WM_KEYDOWN) host_keys |= keymap[i].bit; else host_keys &= ~keymap[i].bit;
             }
         if (wp == VK_ESCAPE) PostQuitMessage(0);
+        if (wp == VK_F9 && m == WM_KEYDOWN) pending_snapshot = 1;
         return 0;
+    case WM_DROPFILES: {
+        HDROP drop = (HDROP)wp;
+        DragQueryFileA(drop, 0, pending_midi, sizeof pending_midi);
+        DragFinish(drop);
+        return 0;
+    }
     case WM_PAINT: {
         PAINTSTRUCT ps;
         HDC dc = BeginPaint(w, &ps);
@@ -790,6 +806,7 @@ int main(int argc, char **argv) {
         AdjustWindowRect(&r, style, FALSE);
         window = CreateWindowA("wwdiy", "WarioWare: D.I.Y. (native)", style, CW_USEDEFAULT, CW_USEDEFAULT,
                                r.right - r.left, r.bottom - r.top, 0, 0, wc.hInstance, 0);
+        DragAcceptFiles(window, TRUE);
     }
     // First run: the CPU starts at the game's entry.
     SwitchToFiber(halted_fiber);
@@ -815,6 +832,35 @@ int main(int argc, char **argv) {
             unsigned reads = card_page_reads, faults = io_fault_count, steps = io_step_count, sw = os_switch_count;
             QueryPerformanceCounter(&a);
             run_frame();
+            {
+                // WWDIY_MIDI=frame:path imports a MIDI file at that frame (for scripted runs).
+                static const char *mspec = (const char *)1;
+                if (mspec == (const char *)1) mspec = getenv("WWDIY_MIDI");
+                unsigned mf;
+                if (mspec && sscanf(mspec, "%u:", &mf) == 1 && mf == n) snprintf(pending_midi, sizeof pending_midi, "%s", strchr(mspec, ':') + 1);
+            }
+            if (pending_midi[0] || pending_snapshot) {
+                char dir[MAX_PATH];
+                DWORD len = GetModuleFileNameA(0, dir, sizeof dir);
+                while (len && dir[len - 1] != 0x5c && dir[len - 1] != '/') --len;
+                dir[len] = 0;
+                if (pending_snapshot) {
+                    snapshot_write(dir, screen_top, screen_bottom);
+                    snprintf(status_text, sizeof status_text, "snapshot saved next to wwdiy.exe");
+                }
+                if (pending_midi[0]) {
+                    char msg[300];
+                    int ok = midi_import(pending_midi, msg, sizeof msg);
+                    port_log("midi import: %s", msg);
+                    snprintf(status_text, sizeof status_text, "%s", ok ? msg : "MIDI import failed");
+                    if (!ok && window) MessageBoxA(window, msg, "MIDI import", MB_ICONWARNING);
+                }
+                pending_midi[0] = 0;
+                pending_snapshot = 0;
+                LARGE_INTEGER t;
+                QueryPerformanceCounter(&t);
+                status_until = (double)t.QuadPart / freq.QuadPart + 8.0;
+            }
             QueryPerformanceCounter(&b);
             if (window) {
                 // FPS counter in the title: frames shown per second, and the
@@ -829,9 +875,11 @@ int main(int argc, char **argv) {
                 if (ms > worst) worst = ms;
                 double secs = (double)(b.QuadPart - since.QuadPart) / freq.QuadPart;
                 if (secs >= 1.0) {
-                    char title[160];
+                    char title[512];
                     snprintf(title, sizeof title, "WarioWare: D.I.Y. (native) - %.1f fps | frame %.1f ms avg, %.1f ms max | #%llu",
                              shown / secs, busy / shown, worst, (unsigned long long)n);
+                    if (status_text[0] && (double)b.QuadPart / freq.QuadPart < status_until)
+                        snprintf(title, sizeof title, "WarioWare: D.I.Y. (native) - %s", status_text);
                     SetWindowTextA(window, title);
                     since = b;
                     shown = 0;

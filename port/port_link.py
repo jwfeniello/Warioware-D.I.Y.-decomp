@@ -358,7 +358,7 @@ def link(parts, funcs, units):
 
     def run_link(extra):
         rsp.write_text('\n'.join(f'"{p.as_posix()}"' for p in sorted(objects) + robjs + [o] + extra))
-        return subprocess.run([str(ZIG), 'cc', '-target', TARGET, f'@{rsp}', '-o', str(exe), '-lgdi32', '-luser32', '-ldbghelp', '-lcomdlg32',
+        return subprocess.run([str(ZIG), 'cc', '-target', TARGET, f'@{rsp}', '-o', str(exe), '-lgdi32', '-luser32', '-ldbghelp', '-lcomdlg32', '-lshell32',
                                '-lwinmm', '-Wl,--image-base=0x00400000'], capture_output=True, text=True)
 
     r = run_link([])
