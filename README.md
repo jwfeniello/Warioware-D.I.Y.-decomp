@@ -20,6 +20,8 @@ The [microgame action dispatcher](src/nonmatching/usa/mw_calls_typed_size_itcm_0
 
 > **Native player:** [`player/`](player/README.md) builds a Windows program that plays microgames by compiling the decompiled engine natively (no emulator): `python player/build.py`, then run `build/player/wwdiy_player.exe` on a `.GP` microgame from your own ROM.
 
+> **Native port (work in progress):** [`port/`](port/README.md) runs the whole game on Windows. The game's code is compiled from this source to native x86, but the DS hardware underneath it is still emulated in software: the 2D graphics engines, timers, DMA, the game card and the sound driver. About 24% of the ARM9 code runs from the retail code in a small ARM interpreter: about a quarter of that is Nintendo's networking libraries, and the rest is functions whose decompiled C doesn't compile cleanly for x86 yet. 3D, the microphone and Wi-Fi aren't supported yet. The goal is to replace the emulated hardware with SDL/OpenGL by reimplementing Nintendo's graphics, sound and input libraries on top of it. The port is separate from the decomp: the decomp's accuracy is measured by byte-matching against the retail ROM, not by the port.
+
 ## Progress
 
 | USA ARM9 coverage | Original function bytes | Functions |
@@ -34,6 +36,8 @@ The denominator is 2,192,410 original function bytes. Each function counts once.
 - **Fuzzy-only** functions are C or C++ that behaves like retail but compiles to different bytes. They are not part of the verified (SHA-checked) build, but they are used in the [playable build from source](#playable-build-from-source). Most are in [src/nonmatching/usa/differential](src/nonmatching/usa/differential), listed in `differential_usa.tsv` with their case counts, retail code coverage and comparison strength. One function is accepted below the coverage gate, with its reason recorded in `differential_exceptions_usa.tsv`.
 
 Fuzzy matches are behavioral evidence for each function on its own, not proof that the whole game runs from source.
+
+**Scope.** The decomp covers the ARM9 processor, which runs the game. The ARM7 side (sound, touch panel, power, Wi-Fi) is Nintendo's standard system component and is not decompiled. **`src/asm/usa` is not undecompiled game code:** it holds only the 120 routines that were written in assembly in the original sources (NitroSDK/NitroWiFi `asm` routines and CodeWarrior's runtime, plus the five compiler fragments above), and all of them byte-match. Apart from the two 48-byte networking helpers mentioned above, every function has C/C++ or original-assembly source. The `asm/` folder a local build produces is a generated disassembly of the whole ROM, used only as reference.
 
 The [progress report](https://github.com/jwfeniello/Warioware-D.I.Y.-decomp/actions/workflows/usa-report.yml) includes game code and the [SDK and middleware sources](docs/libraries.md).
 

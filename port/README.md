@@ -1,8 +1,15 @@
 # Native port
 
-Runs WarioWare: D.I.Y. on Windows from this repository's decompiled source:
-every ARM9 function of the game, and of the Nintendo libraries it links, is
-compiled as native x86 code. There is no CPU emulator in the normal path.
+Runs WarioWare: D.I.Y. on Windows from this repository's decompiled source.
+Each ARM9 function of the game, and of the Nintendo libraries it links, is
+compiled as native x86 code where its source compiles cleanly for x86: in
+the current build that is 6,947 functions (about 76% of the code). The other
+1,525 (about 24%; about a quarter of that is Nintendo's networking
+libraries) run from the retail code in a small ARM interpreter. The DS hardware is emulated in
+software: the 2D engines, timers, DMA, the game card and the sound driver.
+3D, the microphone and Wi-Fi are not supported yet. The long-term goal is to
+replace the emulated hardware with SDL/OpenGL, by reimplementing the
+graphics, sound and input libraries on top of it.
 
 ```
 python port/build.py
@@ -51,10 +58,12 @@ library and game share state exactly as on the DS.
 
 **What is not native.** A small ARM interpreter (`runtime/arm.c`) runs, from
 the retail code itself, the functions that have no native build: hand-written
-assembly, networking code that has no source, and the few decompiled sources
-that do not compile natively. Routines that are assembly on the DS and touch
-the CPU itself (thread contexts, interrupt bits, Halt, BIOS calls, memory
-copies, caches) are replaced by native code in `runtime/` (`HLE_FN`).
+assembly, networking code that has no source, and decompiled sources that do
+not compile natively yet (mostly calls whose arguments the C gets wrong, and
+C++ pointers to members, whose layout differs between ARM and x86). Routines
+that are assembly on the DS and touch the CPU itself (thread contexts,
+interrupt bits, Halt, BIOS calls, memory copies, caches) are replaced by
+native code in `runtime/` (`HLE_FN`).
 
 **Hardware.** `runtime/io.c` keeps the I/O page inaccessible and handles each
 access in a fault handler: timers, VCOUNT, the divider and square root, DMA,
