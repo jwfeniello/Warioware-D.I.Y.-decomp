@@ -6,37 +6,38 @@
 #define gMusicSong target_021a2c1c
 #define IsArrangementMode5 target_021f7928
 #define SetArrangementStripSpritePosition target_021f4464
-#define SetSpriteAnimationIndex target_0200aa2c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SelectSoundPanelLayout target_021f75bc
-#define DrawGlyphToImageBuffer target_02039a64
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music.h"
 extern "C" {
-extern u8 *gMusicSong, target_0220b5dc[], target_0220b5de[];
+extern MusicSong *gMusicSong;
+extern u8 target_0220b5dc[];
 int IsArrangementMode5(u8 *), IsArrangementModeAtMost2(u8 *);
 short GetArrangementBarX(u8 *, int);
-void SetControlVisibility(void *, int), SetArrangementStripSpritePosition(u8 *, int, short, short),
-    SetSpriteAnimationIndex(void *, short),
-    MoveWidgetToAbsolutePositionAlt(void *, short, short, int, int), SelectSoundPanelLayout(u8 *, int);
-int DrawGlyphToImageBuffer(u8 *, u8 *, void *, int);
+void SetControlVisibility(void *, int), SetArrangementStripSpritePosition(u8 *, int, short, short);
 }
 
-extern "C" void RefreshArrangementStripPositions(u8 *s) {
-  if (IsArrangementMode5(s)) {
-    SetControlVisibility(s + 0xaecc, 0);
-    SetControlVisibility(s + 0xa834, 0);
-    if (!IsArrangementModeAtMost2(s))
-      SetControlVisibility(s + 0x186d4, 0);
+/* Shows three controls (the third only when IsArrangementModeAtMost2 is
+ * false), or hides them in mode 5. Then, for every slot, sets the short at
+ * +0x16 of widget `slot` in the array at 0xe66c from the bar's y position and
+ * moves the slot's strip sprite. */
+extern "C" void RefreshArrangementStripPositions(u8 *editor) {
+  if (IsArrangementMode5(editor)) {
+    SetControlVisibility(editor + 0xaecc, 0);
+    SetControlVisibility(editor + 0xa834, 0);
+    if (!IsArrangementModeAtMost2(editor))
+      SetControlVisibility(editor + 0x186d4, 0);
   } else {
-    SetControlVisibility(s + 0xaecc, 1);
-    SetControlVisibility(s + 0xa834, 1);
-    if (!IsArrangementModeAtMost2(s))
-      SetControlVisibility(s + 0x186d4, 1);
+    SetControlVisibility(editor + 0xaecc, 1);
+    SetControlVisibility(editor + 0xa834, 1);
+    if (!IsArrangementModeAtMost2(editor))
+      SetControlVisibility(editor + 0x186d4, 1);
   }
-  for (int i = 0; i < gMusicSong[6]; ++i) {
-    *(short *)(s + i * 368 + 0xe682) = GetArrangementBarX(s, i) - 20;
-    short y = GetArrangementBarX(s, i);
-    SetArrangementStripSpritePosition(s, i, *(short *)(target_0220b5dc + i * 64 + 0x642), y);
+  /* (u8): retail reads the slot count unsigned. */
+  for (int slot = 0; slot < (u8)gMusicSong->pattern_slots; ++slot) {
+    *(short *)(editor + slot * 368 + 0xe682) = GetArrangementBarX(editor, slot) - 20;
+    short y = GetArrangementBarX(editor, slot);
+    /* x of widget id slot + 25 (the table read as target_0220b5de elsewhere). */
+    SetArrangementStripSpritePosition(editor, slot, *(short *)(target_0220b5dc + slot * 64 + 0x642), y);
   }
 }

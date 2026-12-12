@@ -155,7 +155,7 @@ ov018	0x021e9080	ScrollScorePageRight	medium	Increments the score page (clamped 
 ov018	0x021e919c	ScrollScorePageLeft	medium	Decrements the score page (clamped to 0), drops an out-of-range selection, and redraws grid, notes, highlight and playhead; stops the scroll callback at 0.
 ov018	0x021e92bc	AnimateTrackSliderTowardValue	low	Steps a track setting knob widget by 2 toward the current track's stored value, updating its animation frame and applying the scaled value to the track.
 ov018	0x021e94b0	AnimateTilemapRevealStep	medium	Per-frame callback that copies a growing-width tilemap strip and, once full width (0x18), shows a control and clears its own callback.
-ov018	0x021e9918	BackupSongNoteData	medium	Copies the current song record's 4x32-byte note rows and 128-byte block into the editor's backup buffer.
+ov018	0x021e9918	RestoreSongNoteBackup	high	Copies the note rows and drum rows of the editor's saved pattern copy (+0x2BCE5) back into the pattern being edited (MemCopyAsm takes source first).
 ov018	0x021e9fbc	RevertPendingScoreEdit	low	If no pending edit flag, calls the normal handler; otherwise restores the 0x114-byte backup record, shows a message, clears the selection; then sets the track tab sprite.
 ov018	0x021ea0ec	ClearScoreSelection	medium	Stops the preview sound, resets selection range (-1/0/0), restores control visibility, hides highlight and sets edit mode 4.
 ov018	0x021ea214	ConfigureScoreTouchRegion	low	Fills the global touch/window config with default score bounds and adjusts it for the current tool mode (e.g. selection range bounds in mode 2).
@@ -164,7 +164,7 @@ ov018	0x021eaf3c	UpdateNoteSelectionHighlight_021eaf3c	high	Positions/sizes the 
 ov018	0x021eb0cc	UpdateTrackIndicatorSprite	low	Chooses an indicator sprite animation and Y position depending on a global flag and editor state (track row vs default position).
 ov018	0x021eb160	UpdatePlayheadSprites	medium	Computes playhead/position-marker X coordinates from the playback position (and page) and shows the marker when position is non-negative.
 ov018	0x021eb444	HideScoreControlsWhileBusy	low	When the editor-busy check is true, hides several score controls/sprites and resets their state.
-ov018	0x021ebce4	ApplyTrackInstrumentToChannel	medium	Looks up the track's (or drum track's) instrument in a table and applies it to that track's sound channel handle.
+ov018	0x021ebce4	ApplyTrackVolumeToChannel	high	Applies the edited pattern's volume for the track (or the rhythm track) to that track's sound handle.
 ov018	0x021ec314	RestoreScoreScreenGraphics	low	Re-uploads the score background, clears two callbacks and a flag, and toggles two controls' visibility.
 ov018	0x021ec3a4	DeleteSoundEditorWidgetGroup	medium	Deleting destructor for a widget-group object: destroys sound handles, widget arrays and lists, then frees it.
 ov018	0x021ec4d4	ConstructSongArrangementScene	medium	Constructor for the song/pattern arrangement scene: sets vtables, constructs graphics, sound handles and widget arrays, and zeroes state.
@@ -189,7 +189,7 @@ ov018	0x021f3698	UpdateTempoIndexDigits	low	Shows the current tempo-selection by
 ov018	0x021f374c	UpdatePlaybackTimeDigits	medium	Shows the elapsed playback time as M:SS digit sprites (clamped to the song length), or blanks them when the song is empty or playback is at the end.
 ov018	0x021f38f0	UpdateSongLengthTimeDigits	medium	Shows the total song length from ComputeRecordTempoValue as M:SS digit sprites, or blanks them when the song is empty.
 ov018	0x021f3af0	RefreshArrangementBarControls_021f3af0	medium	Updates the visibility and animation states of the arrangement-bar buttons based on mode, whether the selected pattern is inactive, and whether the bar is editable.
-ov018	0x021f42e8	StartSongRecordPreview	medium	When sound is enabled, starts the sequence player on a song record's track with the record's instrument, pan and volume tables and the current tempo, then shows the preview icon.
+ov018	0x021f42e8	PlayArrangementDrumPreview	high	When sound is enabled, plays one drum (kit*14 + drum in the drum archive) of a song pattern with the pattern's rhythm volume and pan at the current tempo.
 ov018	0x021f4584	SaveSongUndoSnapshot	medium	Copies the live song data (0x19E7 halfwords) into the undo buffer, restarts the undo-button animation, sets its sprite and marks undo as available.
 ov018	0x021f4620	SaveSongUndoSnapshotNoAnim	medium	Same as SaveSongUndoSnapshot but does not restart the undo-button animation timer.
 ov018	0x021f46b4	SaveSongUndoSnapshotFromSource	medium	Saves an undo snapshot from either the alternate song buffer (when flag +0x2244B is set) or the live song data, then updates the undo button.

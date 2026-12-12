@@ -9,21 +9,25 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music.h"
 
 extern s32 gMusicEditPatternIndex;
 extern s32 gMusicEditTrack;
-extern s32 gMusicEditSong;
-void  SetWidgetTextFromTable(void *, void *, s32, s32);
+extern MusicSong *gMusicEditSong;
+void SetWidgetTextFromTable(void *, void *, s32, s32);
 
-void SetMusicSettingAndApply(void *arg0, s32 arg1) {
-    u32 var_r2;
+/* Stores the instrument in the editor's byte at 0x2b728 as the edited
+ * track's instrument in the edited pattern (the drum kit for the rhythm
+ * track), then sets `widget`'s text from the table entry for it (0x30 is
+ * added for the rhythm track, probably because drum kits follow the 48
+ * instruments in the table). */
+void SetMusicSettingAndApply(u8 *editor, void *widget) {
+    u32 instrument;
 
-    var_r2 = M2C_FIELD(arg0, u8 *, 0x2B728);
-    M2C_FIELD(((u8 *)(((gMusicEditPatternIndex * 0x114) + gMusicEditSong)) + (s32)(gMusicEditTrack)), u8 *, 0x111) = var_r2;
+    instrument = editor[0x2B728];
+    gMusicEditSong->patterns[gMusicEditPatternIndex].instrument[gMusicEditTrack] = instrument;
     if (gMusicEditTrack == 4) {
-        var_r2 += 0x30;
+        instrument += 0x30;
     }
-    SetWidgetTextFromTable(arg0, (void *) arg1, (s32) var_r2, gMusicEditTrack);
+    SetWidgetTextFromTable(editor, widget, (s32)instrument, gMusicEditTrack);
 }
-

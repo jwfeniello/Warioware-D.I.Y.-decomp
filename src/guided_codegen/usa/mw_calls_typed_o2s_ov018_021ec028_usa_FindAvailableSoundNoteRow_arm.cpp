@@ -3,27 +3,24 @@
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
 /* NAMES END */
-typedef signed char s8;
-struct Pattern {
-  s8 bytes[276];
-};
-struct Song {
-  s8 header[7];
-  Pattern patterns[1];
-};
+#include "wwdiy/music.h"
 extern "C" {
-extern Song *gMusicEditSong;
+extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex;
 }
 
-extern "C" int FindAvailableSoundNoteRow(void *, int column,
-                                                            int value) {
-  s8 *pat = (s8 *)gMusicEditSong + 7 + gMusicEditPatternIndex * 276;
-  for (int i = 0; i < 4; ++i) {
-    int addr = column + (int)pat;
-    int entry = ((s8 *)addr + i * 32)[128];
-    if (entry == -1 || value == entry)
-      return i;
+/* Returns the first rhythm row at `step` of the pattern being edited that is
+ * empty or already holds `drum`, or -1 when all four rows hold other drums. */
+extern "C" int FindAvailableSoundNoteRow(void *, int step,
+                                                            int drum) {
+  signed char *pattern = (signed char *)&gMusicEditSong->patterns[gMusicEditPatternIndex];
+  for (int row = 0; row < MUSIC_DRUM_ROWS; ++row) {
+    /* pattern->drums[row][step]. The integer address sum is needed to match
+     * the retail code; pointer forms compile differently. */
+    int addr = step + (int)pattern;
+    int entry = ((signed char *)addr + row * MUSIC_STEPS)[MUSIC_PATTERN_DRUMS_OFFSET];
+    if (entry == MUSIC_NO_NOTE || drum == entry)
+      return row;
   }
   return -1;
 }

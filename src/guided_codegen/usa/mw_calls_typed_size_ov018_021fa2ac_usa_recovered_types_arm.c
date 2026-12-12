@@ -6,32 +6,33 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef signed char s8;
+#include "wwdiy/music.h"
 
-typedef unsigned int uint;
-typedef unsigned char uchar;
-typedef int bool;
-
-struct Data_func_ov018_021fa2ac_arg0 {
-    u8 padding_0[13583];
-    u8 field_350f;
+/* The song generator's state (see ComposeGeneratedSong). */
+struct Composer {
+    u8 padding_0[0x350f];
+    u8 pattern_count_x4;    /* 0x350f number of patterns * 4 */
     u8 padding_3510[9];
-    s8 field_3519;
+    s8 preset;              /* 0x3519 preset chosen for style 5 */
     u8 padding_351a[114];
-    u8 * field_358c;
+    /* 0x358c Rhythm presets, 0x84 bytes each: drum kit, rhythm volume,
+     * 2 unused bytes, then the MUSIC_DRUM_ROWS * MUSIC_STEPS drum hits. */
+    u8 *rhythm_presets;
 };
-extern void MemCopyAsm(void *, u32, u32);
+extern void MemCopyAsm(const void *source, void *destination, u32 size);
 
-void CopyGeneratedPatternToSongRecords(struct Data_func_ov018_021fa2ac_arg0 *arg0,int arg1)
-
+/* Copies the chosen rhythm preset (drum kit, rhythm volume and drum hits)
+ * into each of the generated patterns. */
+void CopyGeneratedPatternToSongRecords(struct Composer *composer, MusicPattern *patterns)
 {
-  int iVar1;
-  int iVar2;
-  
-  for (iVar1 = 0; iVar1 < (int)(uint)((unsigned int)arg0->field_350f >> 2); iVar1 = iVar1 + 1) {
-    iVar2 = iVar1 * 0x114 + arg1;
-    *(uchar *)(iVar2 + 0x104) = arg0->field_358c[arg0->field_3519 * 0x84 + 1];
-    *(uchar *)(iVar2 + 0x10e) = arg0->field_358c[arg0->field_3519 * 0x84];
-    MemCopyAsm(arg0->field_358c + arg0->field_3519 * 0x84 + 4,iVar2 + 0x80,0x80);
+  int i;
+  MusicPattern *pattern;
+
+  /* The unsigned shift matches retail. */
+  for (i = 0; i < (int)((u32)composer->pattern_count_x4 >> 2); i++) {
+    pattern = &patterns[i];
+    pattern->volume[4] = composer->rhythm_presets[composer->preset * 0x84 + 1];
+    pattern->drum_kit = composer->rhythm_presets[composer->preset * 0x84];
+    MemCopyAsm(composer->rhythm_presets + composer->preset * 0x84 + 4, pattern->drums, sizeof(pattern->drums));
   }
-  return;
 }

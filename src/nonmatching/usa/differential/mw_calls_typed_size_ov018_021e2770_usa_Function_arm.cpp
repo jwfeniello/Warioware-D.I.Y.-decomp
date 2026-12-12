@@ -5,12 +5,12 @@
 #define LoadScreenTilemap target_02009380
 #define gMusicEditTrack target_021a2c48
 #define gMusicEditPatternIndex target_021a2bac
+#define gMusicEditSong target_021a2c50
 #define SetEntryAnimation target_02011960
 #define StartWidgetMotionDefault target_0200d75c
 #define LoadBgPaletteSlot target_020085c0
 #define SetControlOffsetY target_0200f53c
 #define SetControlOffsetX target_0200f520
-#define gMusicEditSong target_021a2c50
 #define gMessageBank target_021a2760
 #define SetWidgetPositionY target_0200f610
 #define AttachSpriteWidgetToVector target_020114b0
@@ -85,11 +85,12 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
+#include "wwdiy/music.h"
 
 extern "C" {
-extern u8 *gMusicEditSong;
-extern u8 *target_021a2be8;
-extern s32 target_021a2be4;
+extern MusicSong *gMusicEditSong;
+extern u8 *target_021a2be8; /* file buffer the default song lives in */
+extern s32 target_021a2be4; /* pattern to copy the track from, or -1 */
 extern s32 gMusicEditTrack;
 extern s32 gMusicEditPatternIndex;
 extern s32 target_021a2c40;
@@ -231,77 +232,95 @@ s32 CheckFileExistsWhenIdle(...);
 
 typedef void (*VFunc)(u8 *, u8 *, u8 *);
 
-#define W(o) (*(s32 *)(p + (o)))
-#define WP(o) (*(u8 **)(p + (o)))
-#define H(o) (*(s16 *)(p + (o)))
-#define B(o) (*(u8 *)(p + (o)))
+#define W(o) (*(s32 *)(editor + (o)))
+#define WP(o) (*(u8 **)(editor + (o)))
+#define H(o) (*(s16 *)(editor + (o)))
+#define B(o) (*(u8 *)(editor + (o)))
 #define GW(o) (*(s32 *)(target_02207820 + (o)))
 #define CAST(x) ((x) != 0 ? (x) + 0x38 : (u8 *)0)
 #define INIT(o) SetSpriteAnimParams((o), W(0x24d0), W(0x24d4), 0)
-#define VCALL(o, t) ((VFunc)(*(u8 ***)(o))[0x38 / 4])((o), (t), CAST(p))
-#define ROW(g) (gMusicEditSong + (g) * 0x114)
+#define VCALL(o, t) ((VFunc)(*(u8 ***)(o))[0x38 / 4])((o), (t), CAST(editor))
+/* Byte `offset` of pattern `index` of gMusicEditSong, addressed from the
+ * start of the song (offsets include MUSIC_SONG_PATTERNS_OFFSET). The retail
+ * code computes the addresses in this order; the member forms
+ * (gMusicEditSong->patterns[index].notes[track][step]) compile differently. */
+#define PATTERN_BYTE(index, offset) (((u8 *)gMusicEditSong + (index) * sizeof(MusicPattern))[offset])
+#define NOTE_OFFSET(track, step) ((track) * MUSIC_STEPS + (step) + MUSIC_SONG_PATTERNS_OFFSET)
+#define DRUM_OFFSET(row, step)     ((row) * MUSIC_STEPS + (step) + MUSIC_SONG_PATTERNS_OFFSET + MUSIC_PATTERN_DRUMS_OFFSET)
+#define TRACK_OFFSET(field, track) ((track) + MUSIC_SONG_PATTERNS_OFFSET + (field))
 
 /* Loop: init, virtual setup from table, append to list (02010eb0). */
 #define LOOP_ADD(base, stride, n, tbl, list)                                  \
     for (i = 0; i < (n); i++) {                                               \
-        u8 *o = p + (base) + i * (stride);                                    \
+        u8 *o = editor + (base) + i * (stride);                                    \
         INIT(o);                                                              \
         VCALL(o, (tbl) + i * 64);                                             \
-        AttachChildToVector_02010eb0(p + (list), o);                                       \
+        AttachChildToVector_02010eb0(editor + (list), o);                                       \
     }
 
 /* Same, clearing bit 0x20 of byte 0x20 before appending. */
 #define LOOP_ADD_CLR(base, stride, n, tbl, list)                              \
     for (i = 0; i < (n); i++) {                                               \
-        u8 *o = p + (base) + i * (stride);                                    \
+        u8 *o = editor + (base) + i * (stride);                                    \
         INIT(o);                                                              \
         VCALL(o, (tbl) + i * 64);                                             \
         o[0x20] &= ~0x20;                                                     \
-        AttachChildToVector_02010eb0(p + (list), o);                                       \
+        AttachChildToVector_02010eb0(editor + (list), o);                                       \
     }
 
 /* Loop of 0x174-sized items added with 02011c68. */
 #define LOOP_C68(base, n, tbl, list, extra)                                   \
     for (i = 0; i < (n); i++) {                                               \
-        u8 *o = p + (base) + i * 0x174;                                       \
+        u8 *o = editor + (base) + i * 0x174;                                       \
         INIT(o);                                                              \
         VCALL(o, (tbl) + i * 64);                                             \
         extra;                                                                \
-        AttachWidgetWithCallbacks(p + (list), o, 1, 0, 0);                              \
+        AttachWidgetWithCallbacks(editor + (list), o, 1, 0, 0);                              \
     }
 
-extern "C" void ov018_021e2770_usa_Function(u8 *p)
+/* Sets up the pattern editor scene: loads its messages, graphics and
+ * widgets, timing (from the song's option and tempo globals), microphone
+ * sampler and script controls, then draws the score. When target_021a2be4
+ * is a pattern index, the current track's notes (all four drum rows for the
+ * rhythm track), volume, pan and instrument are first copied from that
+ * pattern into the pattern being edited. */
+extern "C" void ov018_021e2770_usa_Function(u8 *editor)
 {
     s32 i;
     s32 j;
 
-    ReleaseSoundEditorResources_021e47a4(p);
-    InitializeScenePromptControls(p);
+    ReleaseSoundEditorResources_021e47a4(editor);
+    InitializeScenePromptControls(editor);
     LoadMessageBank(gMessageBank, 0x12);
     LoadMessageBank(gMessageBank, 0x13);
     if (gMusicEditSong == 0) {
+        /* Default: song + 7 is +0xB961 of the buffer, where a microgame
+         * file keeps its one pattern (docs/diy_music_format.md). */
         u8 *v = *(u8 **)(target_021cad24 + 0xb2c);
         target_021a2be8 = v;
-        gMusicEditSong = v + 0xb95a;
+        gMusicEditSong = (MusicSong *)(v + 0xb95a);
     }
     if (target_021a2be4 >= 0) {
-        CopyTrackSettingsFromEditor(p);
+        CopyTrackSettingsFromEditor(editor);
         if (gMusicEditTrack != 4) {
             for (i = 0; i < 0x20; i++) {
-                ROW(gMusicEditPatternIndex)[gMusicEditTrack * 32 + i + 7] =
-                    (s8)ROW(target_021a2be4)[gMusicEditTrack * 32 + i + 7];
+                PATTERN_BYTE(gMusicEditPatternIndex, NOTE_OFFSET(gMusicEditTrack, i)) =
+                    PATTERN_BYTE(target_021a2be4, NOTE_OFFSET(gMusicEditTrack, i));
             }
         } else {
             for (j = 0; j < 4; j++) {
                 for (i = 0; i < 0x20; i++) {
-                    ROW(gMusicEditPatternIndex)[j * 32 + i + 0x87] =
-                        (s8)ROW(target_021a2be4)[j * 32 + i + 0x87];
+                    PATTERN_BYTE(gMusicEditPatternIndex, DRUM_OFFSET(j, i)) =
+                        PATTERN_BYTE(target_021a2be4, DRUM_OFFSET(j, i));
                 }
             }
         }
-        ROW(gMusicEditPatternIndex)[gMusicEditTrack + 0x107] = ROW(target_021a2be4)[gMusicEditTrack + 0x107];
-        ROW(gMusicEditPatternIndex)[gMusicEditTrack + 0x10c] = ROW(target_021a2be4)[gMusicEditTrack + 0x10c];
-        ROW(gMusicEditPatternIndex)[gMusicEditTrack + 0x111] = ROW(target_021a2be4)[gMusicEditTrack + 0x111];
+        PATTERN_BYTE(gMusicEditPatternIndex, TRACK_OFFSET(MUSIC_PATTERN_VOLUME_OFFSET, gMusicEditTrack)) =
+            PATTERN_BYTE(target_021a2be4, TRACK_OFFSET(MUSIC_PATTERN_VOLUME_OFFSET, gMusicEditTrack));
+        PATTERN_BYTE(gMusicEditPatternIndex, TRACK_OFFSET(MUSIC_PATTERN_PAN_OFFSET, gMusicEditTrack)) =
+            PATTERN_BYTE(target_021a2be4, TRACK_OFFSET(MUSIC_PATTERN_PAN_OFFSET, gMusicEditTrack));
+        PATTERN_BYTE(gMusicEditPatternIndex, TRACK_OFFSET(MUSIC_PATTERN_INSTRUMENT_OFFSET, gMusicEditTrack)) =
+            PATTERN_BYTE(target_021a2be4, TRACK_OFFSET(MUSIC_PATTERN_INSTRUMENT_OFFSET, gMusicEditTrack));
     }
 
     {
@@ -318,9 +337,9 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
         *(s32 *)(q + 0x70) = 0;
         *(s32 *)(q + 0x244) = 0xf;
         B(0x2b768) = 0;
-        *(s32 *)(q + 0x124) = *(s8 *)(p + 0x2b768);
-        *(s32 *)(q + 0x128) = 0x10 - *(s8 *)(p + 0x2b768);
-        *(s32 *)(q + 0x254) = *(s8 *)(p + 0x2b768);
+        *(s32 *)(q + 0x124) = *(s8 *)(editor + 0x2b768);
+        *(s32 *)(q + 0x128) = 0x10 - *(s8 *)(editor + 0x2b768);
+        *(s32 *)(q + 0x254) = *(s8 *)(editor + 0x2b768);
         ApplyDisplaySettings(q);
     }
 
@@ -335,10 +354,10 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     LoadScreenTilemap(target_021a0b20, target_0220a0f4, 0, 0);
     LoadSceneCharResource(0x10, target_0220a100, 0, 1);
     LoadSceneCharResource(0x20, target_0220a110, 0, 1);
-    W(0x24c8) = LoadAndRegisterPaletteFile(p + 0x24d0, target_0220a120, 1);
-    W(0x24cc) = LoadAndRegisterTextureFile(p + 0x24d4, target_0220a130, 1);
-    W(0x24d8) = LoadAndRegisterPaletteFile(p + 0x24e0, target_0220a140, 1);
-    W(0x24dc) = LoadAndRegisterTextureFile(p + 0x24e4, target_0220a150, 1);
+    W(0x24c8) = LoadAndRegisterPaletteFile(editor + 0x24d0, target_0220a120, 1);
+    W(0x24cc) = LoadAndRegisterTextureFile(editor + 0x24d4, target_0220a130, 1);
+    W(0x24d8) = LoadAndRegisterPaletteFile(editor + 0x24e0, target_0220a140, 1);
+    W(0x24dc) = LoadAndRegisterTextureFile(editor + 0x24e4, target_0220a150, 1);
     target_021a0ad0[0x10] = 1;
     target_021a0ad0[0x24] = 1;
     target_021a0ad0[0x38] = 1;
@@ -346,52 +365,52 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     target_021a0ad0[0x74] = 1;
     target_021a0ad0[0x88] = 1;
     FillTilemapRange(target_021a0ae4, 0);
-    LoadScreenTilemap(p + 0x2524, target_0220a160, 0, 0);
-    LoadScreenTilemap(p + 0x2538, target_0220a16c, 0, 0);
-    LoadScreenTilemap(p + 0x254c, target_0220a178, 0, 0);
-    LoadScreenTilemap(p + 0x2560, target_0220a184, 0, 0);
-    LoadScreenTilemap(p + 0x2574, target_0220a194, 0, 0);
-    LoadScreenTilemap(p + 0x2588, target_0220a1a4, 0, 0);
-    LoadScreenTilemap(p + 0x259c, target_0220a1b4, 0, 0);
-    LoadScreenTilemap(p + 0x25b0, target_0220a1c4, 0, 0);
-    LoadScreenTilemap(p + 0x25c4, target_0220a1d4, 0, 0);
-    LoadScreenTilemap(p + 0x25d8, target_0220a1e8, 0, 0);
+    LoadScreenTilemap(editor + 0x2524, target_0220a160, 0, 0);
+    LoadScreenTilemap(editor + 0x2538, target_0220a16c, 0, 0);
+    LoadScreenTilemap(editor + 0x254c, target_0220a178, 0, 0);
+    LoadScreenTilemap(editor + 0x2560, target_0220a184, 0, 0);
+    LoadScreenTilemap(editor + 0x2574, target_0220a194, 0, 0);
+    LoadScreenTilemap(editor + 0x2588, target_0220a1a4, 0, 0);
+    LoadScreenTilemap(editor + 0x259c, target_0220a1b4, 0, 0);
+    LoadScreenTilemap(editor + 0x25b0, target_0220a1c4, 0, 0);
+    LoadScreenTilemap(editor + 0x25c4, target_0220a1d4, 0, 0);
+    LoadScreenTilemap(editor + 0x25d8, target_0220a1e8, 0, 0);
     LoadTwoResources(target_0220a1fc);
-    LoadScreenTilemap(p + 0x24e8, target_0220a208, 0, 0);
-    LoadScreenTilemap(p + 0x24fc, target_0220a21c, 0, 0);
-    LoadScreenTilemap(p + 0x2510, target_0220a230, 0, 0);
+    LoadScreenTilemap(editor + 0x24e8, target_0220a208, 0, 0);
+    LoadScreenTilemap(editor + 0x24fc, target_0220a21c, 0, 0);
+    LoadScreenTilemap(editor + 0x2510, target_0220a230, 0, 0);
     LoadSceneCommonResources();
 
     LOOP_C68(0x26d4, 4, target_021fb398, 0x25ec, SetControlOffsetY(o, 0x20));
-    SetWidgetHandler(p + 0x25ec, CAST(p), GW(0x268), GW(0x26c) - 0x70);
-    SetControlOffsetY(p + 0x25ec, 0x20);
-    SetAnimationActive(p + 0x2b30, gMusicEditTrack != 4);
-    SeekControlAnimationToEnd(p + 0x2b30);
+    SetWidgetHandler(editor + 0x25ec, CAST(editor), GW(0x268), GW(0x26c) - 0x70);
+    SetControlOffsetY(editor + 0x25ec, 0x20);
+    SetAnimationActive(editor + 0x2b30, gMusicEditTrack != 4);
+    SeekControlAnimationToEnd(editor + 0x2b30);
 
     LOOP_C68(0x2d8c, 2, target_021fb318, 0x2ca4, (void)0);
-    SetWidgetHandler(p + 0x2ca4, CAST(p), GW(0x260), GW(0x264) - 0x70);
-    SetWidgetPositionY(p + 0x2ca4, 0x20);
-    SetControlOffsetY(p + 0x2d8c, 0x20);
-    SetControlOffsetY(p + 0x2f00, 0x20);
+    SetWidgetHandler(editor + 0x2ca4, CAST(editor), GW(0x260), GW(0x264) - 0x70);
+    SetWidgetPositionY(editor + 0x2ca4, 0x20);
+    SetControlOffsetY(editor + 0x2d8c, 0x20);
+    SetControlOffsetY(editor + 0x2f00, 0x20);
 
     LOOP_ADD(0x314c, 0x170, 0xd, target_02208798, 0x3074);
-    SetControlOffsetX(p + 0x359c, 0x30);
-    SetControlOffsetX(p + 0x387c, 0x30);
-    SetControlOffsetX(p + 0x370c, 0x30);
-    StartSlideInDiagonal(p + 0x314c, 0x20);
-    SetScrollXY(p + 0x32bc, 0x20);
-    StartSlideInDiagonal(p + 0x342c, 0x20);
-    SetControlOffsetX(p + 0x39ec, 0x30);
-    SetControlOffsetX(p + 0x3ccc, 0x30);
-    SetWidgetPositionY(p + 0x3fac, 0x20);
-    SetWidgetPositionY(p + 0x411c, 0x20);
-    SetWidgetPositionY(p + 0x428c, 0x20);
-    SetControlOffsetY(p + 0x3b5c, 0x20);
-    SetControlVisibility(p + 0x39ec, target_020c0b60 == -1);
-    SetControlVisibility(p + 0x3b5c, target_020c0b60 != -1);
+    SetControlOffsetX(editor + 0x359c, 0x30);
+    SetControlOffsetX(editor + 0x387c, 0x30);
+    SetControlOffsetX(editor + 0x370c, 0x30);
+    StartSlideInDiagonal(editor + 0x314c, 0x20);
+    SetScrollXY(editor + 0x32bc, 0x20);
+    StartSlideInDiagonal(editor + 0x342c, 0x20);
+    SetControlOffsetX(editor + 0x39ec, 0x30);
+    SetControlOffsetX(editor + 0x3ccc, 0x30);
+    SetWidgetPositionY(editor + 0x3fac, 0x20);
+    SetWidgetPositionY(editor + 0x411c, 0x20);
+    SetWidgetPositionY(editor + 0x428c, 0x20);
+    SetControlOffsetY(editor + 0x3b5c, 0x20);
+    SetControlVisibility(editor + 0x39ec, target_020c0b60 == -1);
+    SetControlVisibility(editor + 0x3b5c, target_020c0b60 != -1);
 
     LOOP_ADD(0x44d4, 0x170, 4, target_02208158, 0x43fc);
-    SetEntryAnimation(p + 0x47b4, target_020c0b57 == 0, 0);
+    SetEntryAnimation(editor + 0x47b4, target_020c0b57 == 0, 0);
 
     LOOP_ADD(0x4b6c, 0x170, 5, target_02208258, 0x4a94);
     W(0x4bf8) = GW(0x258);
@@ -399,12 +418,12 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     W(0x4c00) = GW(0x250);
     W(0x4c04) = GW(0x254) - 0x70;
     B(0x4b8c) |= 0x80;
-    SetControlVisibility(p + 0x4cdc, 0);
+    SetControlVisibility(editor + 0x4cdc, 0);
     {
         s16 y = (s16)(0x46 - W(0x2b774) * 13);
-        u8 *o4 = p + 0x4b6c;
-        u8 *o5 = p + 0x4e4c;
-        u8 *o6 = p + 0x4cdc;
+        u8 *o4 = editor + 0x4b6c;
+        u8 *o5 = editor + 0x4e4c;
+        u8 *o6 = editor + 0x4cdc;
         o4[0x2c] |= 1;
         o5[0x2c] |= 1;
         o6[0x2c] |= 1;
@@ -416,65 +435,65 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
         StartWidgetMotionDefault(o6 + 0x24, 8, -1, 0, (s32)y, 0);
     }
 
-    AttachSpriteWidgetToVector(p + 0x529c, p + 0x5374, target_021fb498, 7, CAST(p), W(0x24e0), W(0x24e4), 0);
+    AttachSpriteWidgetToVector(editor + 0x529c, editor + 0x5374, target_021fb498, 7, CAST(editor), W(0x24e0), W(0x24e4), 0);
     B(0x52bc) &= ~0x20;
-    SetEntryAnimation(p + 0x57c4, 0, target_021a2c24);
-    SetControlVisibility(p + 0x5934, target_020c0b60 != -1);
-    SetControlVisibility(p + 0x5aa4, target_021a2c40 == 1);
-    SetControlVisibility(p + 0x5c14, target_020c0b60 != -1);
+    SetEntryAnimation(editor + 0x57c4, 0, target_021a2c24);
+    SetControlVisibility(editor + 0x5934, target_020c0b60 != -1);
+    SetControlVisibility(editor + 0x5aa4, target_021a2c40 == 1);
+    SetControlVisibility(editor + 0x5c14, target_020c0b60 != -1);
     if (gMusicEditPatternIndex != -1)
-        SetEntryAnimation(p + 0x5934, 0, gMusicEditPatternIndex);
+        SetEntryAnimation(editor + 0x5934, 0, gMusicEditPatternIndex);
     if (target_021a2c40 != -1)
-        SetEntryAnimation(p + 0x5aa4, 0, target_021a2c40);
+        SetEntryAnimation(editor + 0x5aa4, 0, target_021a2c40);
     if (target_020c0b60 != -1)
-        SetEntryAnimation(p + 0x5c14, 0, target_020c0b60);
+        SetEntryAnimation(editor + 0x5c14, 0, target_020c0b60);
 
-    AttachSpriteWidgetToVector(p + 0x5d84, p + 0x5e5c, target_021fb198, 2, CAST(p), W(0x24d0), W(0x24d4), 0);
+    AttachSpriteWidgetToVector(editor + 0x5d84, editor + 0x5e5c, target_021fb198, 2, CAST(editor), W(0x24d0), W(0x24d4), 0);
     B(0x5da4) |= 0x80;
-    SetControlVisibility(p + 0x5e5c, 0);
-    AttachSpriteWidgetToVector(p + 0x613c, p + 0x6214, target_021fc1f8, 0x36, CAST(p), W(0x24e0), W(0x24e4), 0);
+    SetControlVisibility(editor + 0x5e5c, 0);
+    AttachSpriteWidgetToVector(editor + 0x613c, editor + 0x6214, target_021fc1f8, 0x36, CAST(editor), W(0x24e0), W(0x24e4), 0);
     B(0x615c) |= 0x80;
-    SetControlVisibility(p + 0x6664, 0);
-    SetControlVisibility(p + 0xa884, 1);
+    SetControlVisibility(editor + 0x6664, 0);
+    SetControlVisibility(editor + 0xa884, 1);
     H(0x63be) = (s16)(gMusicEditTrack * 0x18);
-    SetEntryAnimation(p + 0x64f4, 0, target_021a2c40 == 1 ? 3 : 0);
+    SetEntryAnimation(editor + 0x64f4, 0, target_021a2c40 == 1 ? 3 : 0);
     B(0x615c) &= ~0x20;
     B(0x5da4) &= ~0x20;
-    StartSlideInFromLeft(p + 0xae44, 0x20, 8, CAST(p), target_020bfc00[0], target_020bfc00[1]);
+    StartSlideInFromLeft(editor + 0xae44, 0x20, 8, CAST(editor), target_020bfc00[0], target_020bfc00[1]);
 
     LOOP_ADD_CLR(0xb08c, 0x170, 0x80, target_021fcf78, 0xafb4);
     LOOP_ADD_CLR(0x16964, 0x170, 8, target_021fb658, 0x1688c);
-    SetScrollY(p + 0x1688c, 0x20);
-    AttachChildToVector_02010eb0(p + 0xafb4, p + 0x1688c);
+    SetScrollY(editor + 0x1688c, 0x20);
+    AttachChildToVector_02010eb0(editor + 0xafb4, editor + 0x1688c);
     B(0xafd4) |= 0x80;
     H(0xafc8) = (s16)(0x78 - W(0x2b74c) * 12);
     H(0xafca) = 0x54;
     B(0xafd4) &= ~0x20;
 
     for (i = 0; i < 0x20; i++) {
-        u8 *o = p + 0x175bc + i * 0x170;
+        u8 *o = editor + 0x175bc + i * 0x170;
         INIT(o);
         H(i * 0x170 + 0x175d0) = H(i * 0x170 + 0xb0a0);
         o[0x20] &= ~0x10;
         o[0x20] &= ~0x20;
-        AttachChildToVector_02010eb0(p + 0x174e4, o);
+        AttachChildToVector_02010eb0(editor + 0x174e4, o);
     }
-    SetControlVisibility(p + 0x174e4, 0);
+    SetControlVisibility(editor + 0x174e4, 0);
     H(0x174f8) = (s16)(0x78 - W(0x2b74c) * 12);
     H(0x174fa) = 0x54;
 
     LOOP_ADD(0x1a494, 0x170, 2, target_021fb218, 0x1a3bc);
-    SetControlVisibility(p + 0x1a3bc, 0);
+    SetControlVisibility(editor + 0x1a3bc, 0);
     LOOP_ADD(0x1a84c, 0x170, 2, target_021fb298, 0x1a774);
-    SetControlVisibility(p + 0x1a774, 0);
+    SetControlVisibility(editor + 0x1a774, 0);
     LOOP_ADD(0x1ac04, 0x170, 10, target_021fba78, 0x1ab2c);
-    SetControlVisibility(p + 0x1ab2c, 0);
+    SetControlVisibility(editor + 0x1ab2c, 0);
 
     H(0x21c20) = 0x78;
     H(0x21c22) = 0x54;
     H(0x21c26) = 0x60;
     H(0x21c28) = 0x4c;
-    WP(0x21c64) = CAST(p);
+    WP(0x21c64) = CAST(editor);
     W(0x21c78) = GW(0x248);
     W(0x21c7c) = GW(0x24c) - 0x70;
     W(0x21c90) = GW(0x240);
@@ -492,7 +511,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     H(0x21cea) = 0x54;
     H(0x21cee) = 8;
     H(0x21cf0) = 0x4c;
-    WP(0x21d2c) = CAST(p);
+    WP(0x21d2c) = CAST(editor);
     W(0x21d40) = GW(0x218);
     W(0x21d44) = GW(0x21c) - 0x70;
     W(0x21d58) = GW(0x210);
@@ -504,106 +523,106 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     B(0x21cf5) |= 8;
 
     for (i = 0; i < 0x19; i++) {
-        u8 *o = p + 0x1d034 + i * 0x170;
+        u8 *o = editor + 0x1d034 + i * 0x170;
         u8 k;
         INIT(o);
         k = target_021fb13c[i];
         SetSpritePosition_021dee60(o, (s32)(s16)(k >= 3 ? -4 : 0), (s32)(s16)(0x48 - i * 6));
         SetSpriteAnimationIndex(o + 0xc8, (s32)(s16)(k * 2 + 0xf8));
-        AttachChildToVector_02010eb0(p + 0x1cf5c, o);
+        AttachChildToVector_02010eb0(editor + 0x1cf5c, o);
     }
     H(0x1cf70) = 0x10;
     H(0x1cf72) = 0x54;
-    SetControlVisibility(p + 0x1cf5c, 1);
+    SetControlVisibility(editor + 0x1cf5c, 1);
     B(0x1cf7c) |= 0x80;
 
     for (i = 0; i < 10; i++) {
-        u8 *o = p + 0x1f4fc + i * 0x170;
+        u8 *o = editor + 0x1f4fc + i * 0x170;
         INIT(o);
-        AttachChildToVector_02010eb0(p + 0x1f424, o);
+        AttachChildToVector_02010eb0(editor + 0x1f424, o);
     }
-    SetControlVisibility(p + 0x1f424, 0);
+    SetControlVisibility(editor + 0x1f424, 0);
 
     for (i = 0; i < 0xe; i++) {
-        u8 *o = p + 0x1bb3c + i * 0x170;
+        u8 *o = editor + 0x1bb3c + i * 0x170;
         INIT(o);
         H(i * 0x170 + 0x1bb50) = 0;
         H(i * 0x170 + 0x1bb52) = (s16)(0x48 - i * 11);
         SetSpriteAnimationIndex(o + 0xc8, (s32)(s16)(i + 0x53));
-        AttachChildToVector_02010eb0(p + 0x1ba64, o);
+        AttachChildToVector_02010eb0(editor + 0x1ba64, o);
     }
     H(0x1ba78) = 0x10;
     H(0x1ba7a) = 0x54;
-    SetControlVisibility(p + 0x1ba64, 0);
+    SetControlVisibility(editor + 0x1ba64, 0);
     B(0x1ba84) |= 0x80;
 
     LOOP_ADD(0x20434, 0x170, 8, target_02208398, 0x2035c);
     for (i = 2; i <= 6; i++)
         B(i * 0x170 + 0x204f0) = (u8)(i - 2);
-    SetControlVisibility(p + 0x2035c, 0);
+    SetControlVisibility(editor + 0x2035c, 0);
 
     LOOP_ADD(0x2108c, 0x170, 8, target_02208598, 0x20fb4);
     for (i = 2; i <= 6; i++)
         B(i * 0x170 + 0x21148) = (u8)(i - 2);
-    SetControlVisibility(p + 0x20fb4, 0);
+    SetControlVisibility(editor + 0x20fb4, 0);
 
     W(0x21258) = GW(0xe8);
     W(0x2125c) = GW(0xec) - 0x70;
-    INIT(p + 0x21d9c);
+    INIT(editor + 0x21d9c);
     B(0x21dbc) |= 0x80;
-    SetControlVisibility(p + 0x21d9c, 0);
-    INIT(p + 0x2207c);
-    SetControlVisibility(p + 0x2207c, 0);
-    WP(0x220d4) = CAST(p);
+    SetControlVisibility(editor + 0x21d9c, 0);
+    INIT(editor + 0x2207c);
+    SetControlVisibility(editor + 0x2207c, 0);
+    WP(0x220d4) = CAST(editor);
     H(0x221e8) = 0x38;
     W(0x22120) = GW(0x1f8);
     W(0x22124) = GW(0x1fc) - 0x70;
 
     for (j = 0; j < 2; j++) {
         for (i = 0; i < 3; i++) {
-            u8 *o = p + 0x221ec + j * 0x4a4 + i * 0x18c;
+            u8 *o = editor + 0x221ec + j * 0x4a4 + i * 0x18c;
             INIT(o);
             SetSpriteAnimationIndex(o + 0xc8, (s32)(s16)(i + 0x3b));
             o[0xdf] |= 1;
             if (j == 1)
                 *(u16 *)(o + 0x164) |= 0xc00;
-            AttachChildToVector_02010eb0(p + 0x1ab2c, o);
+            AttachChildToVector_02010eb0(editor + 0x1ab2c, o);
         }
     }
 
-    WP(0x22b8c) = CAST(p);
+    WP(0x22b8c) = CAST(editor);
     B(0x22b55) |= 1;
-    InitWidgets(p + 0x234b4, W(0x24d0), W(0x24d4), 0, 0x41);
-    WP(0x2350c) = CAST(p);
+    InitWidgets(editor + 0x234b4, W(0x24d0), W(0x24d4), 0, 0x41);
+    WP(0x2350c) = CAST(editor);
     W(0x2b730) = GW(0x1f0);
     W(0x2b734) = GW(0x1f4) - 0x70;
     W(0x2b738) = GW(0x1e8);
     W(0x2b73c) = GW(0x1ec) - 0x70;
-    WP(0x2b71c) = gMusicEditSong;
+    WP(0x2b71c) = (u8 *)gMusicEditSong;
     W(0x2b720) = gMusicEditPatternIndex;
     W(0x2b724) = gMusicEditTrack;
     H(0x2be8c) = 1;
-    InitCanvasSurface(p + 0x2be78, 0x18, 0x13);
-    FillBufferRange(p + 0x2be78, 0);
-    InitPreviewDescriptor(p + 0x2be6c, p + 0x2be78, 0x17, 2);
-    DrawTileGraphicToLayers(p + 0x2be6c, 3, 1, 0, 1, 0, 0);
-    SetupSpriteTileOffset(p + 0x2be6c);
-    InitializePromptTextLayers(p, GetMessageString(gMessageBank, 0x13006e), 1, 1);
+    InitCanvasSurface(editor + 0x2be78, 0x18, 0x13);
+    FillBufferRange(editor + 0x2be78, 0);
+    InitPreviewDescriptor(editor + 0x2be6c, editor + 0x2be78, 0x17, 2);
+    DrawTileGraphicToLayers(editor + 0x2be6c, 3, 1, 0, 1, 0, 0);
+    SetupSpriteTileOffset(editor + 0x2be6c);
+    InitializePromptTextLayers(editor, GetMessageString(gMessageBank, 0x13006e), 1, 1);
     if (target_021a2c24 != 3) {
-        SetPromptTextImmediate(p, GetMessageString(gMessageBank, 0x13006b));
+        SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x13006b));
     } else {
-        ResetPromptText(p);
-        HideElementAtD4C(p);
-        InitSceneSubobjectD4C(p);
-        SetControlVisibility(p + 0xacd4, 0);
-        SetAnimationActive(p + 0xae44, 0);
-        SeekControlAnimationToEnd(p + 0xae44);
+        ResetPromptText(editor);
+        HideElementAtD4C(editor);
+        InitSceneSubobjectD4C(editor);
+        SetControlVisibility(editor + 0xacd4, 0);
+        SetAnimationActive(editor + 0xae44, 0);
+        SeekControlAnimationToEnd(editor + 0xae44);
     }
-    if (IsSoundSlotEnabled(p) != 0) {
-        HideElementAtD4C(p);
-        InitSceneSubobjectD4C(p);
+    if (IsSoundSlotEnabled(editor) != 0) {
+        HideElementAtD4C(editor);
+        InitSceneSubobjectD4C(editor);
     }
-    SetSongGeneratorParams(p + 0x2cfb4, W(0x24d0), W(0x24d4), 0, 0x13e);
+    SetSongGeneratorParams(editor + 0x2cfb4, W(0x24d0), W(0x24d4), 0, 0x13e);
     W(0x304a0) = GW(0xd8);
     W(0x304a4) = GW(0xdc) - 0x70;
     W(0x304a8) = GW(0x1d0);
@@ -612,7 +631,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     W(0x304b4) = GW(0x1dc) - 0x70;
     W(0x304b8) = GW(0x1c8);
     W(0x304bc) = GW(0x1cc) - 0x70;
-    InitTempoTiming(p + 0x2be4c, 0);
+    InitTempoTiming(editor + 0x2be4c, 0);
     {
         s32 v = target_021a2c40;
         if (v == -1)
@@ -621,56 +640,56 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
         v = target_020c0b60;
         W(0x2be54) = (v != -1) ? v * 10 + 0x3c : 0x78;
     }
-    InitMicSampler(p + 0x2bf78);
+    InitMicSampler(editor + 0x2bf78);
 
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x529c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x5d84);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x613c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x21c0c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x25ec);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x2ca4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x3074);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x174e4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0xafb4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x4a94);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x21cd4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x1ba64);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x1cf5c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x1f424);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x21d9c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x19c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x43fc);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x234b4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x2035c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x20fb4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x2cfb4);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x1a3bc);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x1a774);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x1ab2c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x2207c);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x23000);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0xedc);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x22c10);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x22b34);
-    AttachChildToVector_02010eb0(p + 0x38, p + 0x23170);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x529c);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x5d84);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x613c);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x21c0c);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x25ec);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x2ca4);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x3074);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x174e4);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0xafb4);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x4a94);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x21cd4);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1ba64);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1cf5c);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1f424);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x21d9c);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x19c);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x43fc);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x234b4);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x2035c);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x20fb4);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x2cfb4);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1a3bc);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1a774);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x1ab2c);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x2207c);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x23000);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0xedc);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x22c10);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x22b34);
+    AttachChildToVector_02010eb0(editor + 0x38, editor + 0x23170);
 
-    if (CheckScriptSceneReady(p + 0x23170) != 0) {
-        u8 *o = p + 0x23000;
-        InitSceneScriptControls(p);
-        HideControlAndRefresh(p + 0x22c10);
-        WP(0x22c68) = CAST(p);
+    if (CheckScriptSceneReady(editor + 0x23170) != 0) {
+        u8 *o = editor + 0x23000;
+        InitSceneScriptControls(editor);
+        HideControlAndRefresh(editor + 0x22c10);
+        WP(0x22c68) = CAST(editor);
         INIT(o);
         VCALL(o, target_021fb158);
         SetControlVisibility(o, 0);
         B(0x23018) = 1;
-        InitSceneScriptSpriteControl(p + 0x23170, W(0x24d0), W(0x24d4), 0, 0x3e);
-        WP(0x231c8) = CAST(p);
-        WP(0x23288) = p + 0x22b34;
-        WP(0x2328c) = p + 0xedc;
-        WP(0x23290) = p + 0x23000;
-        WP(0x23294) = p + 0x22c10;
-        WP(0x23284) = p + 0x19c;
-        WP(0x23280) = p + 0x24fc;
+        InitSceneScriptSpriteControl(editor + 0x23170, W(0x24d0), W(0x24d4), 0, 0x3e);
+        WP(0x231c8) = CAST(editor);
+        WP(0x23288) = editor + 0x22b34;
+        WP(0x2328c) = editor + 0xedc;
+        WP(0x23290) = editor + 0x23000;
+        WP(0x23294) = editor + 0x22c10;
+        WP(0x23284) = editor + 0x19c;
+        WP(0x23280) = editor + 0x24fc;
         H(0x23248) = 0x300;
         W(0x23450) = GW(0x3a8);
         W(0x23454) = GW(0x3ac) - 0x70;
@@ -682,7 +701,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     LoadBgPaletteSlot(0x17, 0);
     LoadBgPaletteSlot(0x17, 1);
     LoadBgPaletteSlot(0x24, 0);
-    ConfigureScoreTouchRegion(p);
+    ConfigureScoreTouchRegion(editor);
     {
         u8 *q = target_020c94f4;
         *(s32 *)(q + 0x1fc) = 0;
@@ -702,29 +721,29 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
         *(s32 *)(q + 0x23c) = 3;
         *(s32 *)(q + 0x240) = 2;
     }
-    SelectNodeEntry(p + 0x25ec, 0);
-    SelectNodeEntry(p + 0x2ca4, 0);
+    SelectNodeEntry(editor + 0x25ec, 0);
+    SelectNodeEntry(editor + 0x2ca4, 0);
     W(0x2b720) = gMusicEditPatternIndex;
     W(0x2b724) = gMusicEditTrack;
-    CopySoundTrackIcon(p + 0x234b4, p + 0x359c);
-    UploadDrumPreviewTiles(p + 0x234b4);
+    CopySoundTrackIcon(editor + 0x234b4, editor + 0x359c);
+    UploadDrumPreviewTiles(editor + 0x234b4);
     {
         u8 *b = target_021a2be8;
         b[0x34] = 0;
-        DrawSpriteText_0203753c(p + 0x5654, b + 0x1c);
+        DrawSpriteText_0203753c(editor + 0x5654, b + 0x1c);
     }
-    LoadScoreBackgroundForTrack(p);
-    RefreshScoreNoteSprites(p);
-    target_021eaa44(p);
-    target_021eac94(p);
-    UpdateTrackSelectorSprite(p);
-    SetMusicSettingSpriteFrame107(p, 0);
-    SetMusicSettingSpriteFrame10C(p, 0);
-    SetMusicCursorPosition(p);
-    UpdateNoteSelectionHighlight_021eaf3c(p);
-    HideScoreControlsWhileBusy(p);
-    UpdateTrackIndicatorSprite(p);
-    ShowControlWithParams(p + 0x22b34, 1, 0x10, 1, 1);
+    LoadScoreBackgroundForTrack(editor);
+    RefreshScoreNoteSprites(editor);
+    target_021eaa44(editor);
+    target_021eac94(editor);
+    UpdateTrackSelectorSprite(editor);
+    SetMusicSettingSpriteFrame107(editor, 0);
+    SetMusicSettingSpriteFrame10C(editor, 0);
+    SetMusicCursorPosition(editor);
+    UpdateNoteSelectionHighlight_021eaf3c(editor);
+    HideScoreControlsWhileBusy(editor);
+    UpdateTrackIndicatorSprite(editor);
+    ShowControlWithParams(editor + 0x22b34, 1, 0x10, 1, 1);
     W(0x22be8) = target_020bfc00[0];
     W(0x22bec) = target_020bfc00[1];
     CheckFileExistsWhenIdle(target_020ca010, 0x1d);

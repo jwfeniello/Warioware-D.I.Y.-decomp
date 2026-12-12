@@ -4,14 +4,13 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMusicEditPatternIndex target_021a2bac
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
+#include "wwdiy/music.h"
 
 #define F8(p, o) (*(u8 *)((u8 *)(p) + (o)))
-#define FS8(p, o) (*(s8 *)((u8 *)(p) + (o)))
 #define FS16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 #define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
@@ -20,39 +19,56 @@ extern "C" void SetSpriteAnimationIndex(void *, s32);
 extern "C" s32 gMusicEditTrack;
 extern "C" s32 gMusicEditPatternIndex;
 
-extern "C" void ov018_021eaa44_usa_Function(u8 *a)
+/* The editor holds a song at +0x2b77a (its patterns start at +0x2b781).
+ * Notes are addressed byte-wise in this order to match the retail code;
+ * ((MusicSong *)(editor + EDITOR_SONG))->patterns[...] compiles differently. */
+#define EDITOR_SONG 0x2b77a
+#define SONG_NOTE(editor, track, step) \
+    (*(s8 *)((editor) + gMusicEditPatternIndex * sizeof(MusicPattern) + ((track) << 5) + (step) + EDITOR_SONG + MUSIC_SONG_PATTERNS_OFFSET))
+#define SONG_DRUM0(editor, step) \
+    (*(s8 *)((editor) + gMusicEditPatternIndex * sizeof(MusicPattern) + (step) + EDITOR_SONG + MUSIC_SONG_PATTERNS_OFFSET + MUSIC_PATTERN_DRUMS_OFFSET))
+
+#define NOTE_WIDGETS 0x175bc /* 32 widgets of 0x170 bytes: x at +0x14, y at +0x16 */
+#define WIDGET_SIZE 0x170
+
+/* Shows a sprite per step of the edited track, taken from the editor's own
+ * song at +0x2b77a rather than gMusicEditSong: hidden where the step has no
+ * note. Sprites whose flag bit 3 is set are also given the track's animation
+ * (or the drum's, from drum row 0), placed at the note's height and hidden
+ * when they lie more than 96 pixels from the score's scroll position. */
+extern "C" void ov018_021eaa44_usa_Function(u8 *editor)
 {
-    s32 base = FS16(a, 0xafc8) - 0x78;
-    s32 i, v;
-    u8 *o;
+    s32 scroll = FS16(editor, 0xafc8) - 120;
+    s32 step, note;
+    u8 *w;
 
     if (gMusicEditTrack != 4) {
-        for (i = 0; i < 0x20; i++) {
-            v = FS8(a + gMusicEditPatternIndex * 0x114 + (gMusicEditTrack << 5) + i, 0x2b781);
-            o = a + 0x175bc + i * 0x170;
-            SetControlVisibility(o, v != -1);
-            if ((F8(o, 0x20) >> 3) & 1) {
-                SetSpriteAnimationIndex(o + 0xc8, (s16)(gMusicEditTrack + 0x100));
-                FS16(a + i * 0x170, 0x175d2) = -v * 6 + 0x48;
-                if (base + FS16(a + i * 0x170, 0x175d0) < -0x60)
-                    SetControlVisibility(o, 0);
-                if (base + FS16(a + i * 0x170, 0x175d0) > 0x60)
-                    SetControlVisibility(o, 0);
+        for (step = 0; step < MUSIC_STEPS; step++) {
+            note = SONG_NOTE(editor, gMusicEditTrack, step);
+            w = editor + NOTE_WIDGETS + step * WIDGET_SIZE;
+            SetControlVisibility(w, note != MUSIC_NO_NOTE);
+            if ((F8(w, 0x20) >> 3) & 1) {
+                SetSpriteAnimationIndex(w + 200, (s16)(gMusicEditTrack + 0x100));
+                FS16(editor + step * WIDGET_SIZE, NOTE_WIDGETS + 0x16) = -note * 6 + 72;
+                if (scroll + FS16(editor + step * WIDGET_SIZE, NOTE_WIDGETS + 0x14) < -96)
+                    SetControlVisibility(w, 0);
+                if (scroll + FS16(editor + step * WIDGET_SIZE, NOTE_WIDGETS + 0x14) > 96)
+                    SetControlVisibility(w, 0);
             }
         }
     } else {
-        for (i = 0; i < 0x20; i++) {
-            o = a + 0x175bc + i * 0x170;
-            v = FS8(a + gMusicEditPatternIndex * 0x114 + i, 0x2b801);
-            SetControlVisibility(o, v != -1);
-            if ((F8(o, 0x20) >> 3) & 1) {
-                SetSpriteAnimationIndex(o + 0xc8, (s16)(v + 0x98));
-                F32(o, 0xf4) = 0;
-                FS16(a + i * 0x170, 0x175d2) = -v * 11 + 0x48;
-                if (base + FS16(a + i * 0x170, 0x175d0) < -0x60)
-                    SetControlVisibility(o, 0);
-                if (base + FS16(a + i * 0x170, 0x175d0) > 0x60)
-                    SetControlVisibility(o, 0);
+        for (step = 0; step < MUSIC_STEPS; step++) {
+            w = editor + NOTE_WIDGETS + step * WIDGET_SIZE;
+            note = SONG_DRUM0(editor, step);
+            SetControlVisibility(w, note != MUSIC_NO_NOTE);
+            if ((F8(w, 0x20) >> 3) & 1) {
+                SetSpriteAnimationIndex(w + 200, (s16)(note + 0x98));
+                F32(w, 0xf4) = 0;
+                FS16(editor + step * WIDGET_SIZE, NOTE_WIDGETS + 0x16) = -note * 11 + 72;
+                if (scroll + FS16(editor + step * WIDGET_SIZE, NOTE_WIDGETS + 0x14) < -96)
+                    SetControlVisibility(w, 0);
+                if (scroll + FS16(editor + step * WIDGET_SIZE, NOTE_WIDGETS + 0x14) > 96)
+                    SetControlVisibility(w, 0);
             }
         }
     }

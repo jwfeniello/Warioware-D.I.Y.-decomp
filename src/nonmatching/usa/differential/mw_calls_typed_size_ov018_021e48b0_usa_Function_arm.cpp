@@ -60,34 +60,119 @@ void HideScoreControlsWhileBusy(Self *self);
 void ResetEditorIdleTimer(Self *self);
 }
 
-struct Flag{u8 on:1;u8 rest:7;};
+/* Bit 0 of a control's flags byte at +0x2c. The flN fields below are named
+ * after their offset; each belongs to the control 0x2c bytes earlier. */
+struct Flag {
+    u8 on : 1;
+    u8 rest : 7;
+};
 #pragma always_inline on
-struct Pos{int v[2];};
-struct Sub{u8 pad[0x2c];Flag fl;};
-struct Panel{u8 b[0x3b8];};
-struct Widget{u8 pad[0x164];unsigned short low:10,priority:2,high:4;u8 tail[10];};
-struct Self{u8 pad0[0x44];int f44;u8 pad1[0x4c];Pos pos;u8 pad2[0x257c];Flag fl2618;u8 pad3[0xa9];s16 kind;s16 mode;u8 pad4[0x60a];Flag fl2cd0;u8 pad5[0xa9];s16 kind2;u8 pad6[0x56c];Flag fl32e8;u8 pad7[0x16f];Flag fl3458;u8 pad8[0x16f];Flag fl35c8;u8 pad9[0x16f];Flag fl3738;u8 pad10[0x16f];Flag fl38a8;u8 pad11[0x16f];Flag fl3a18;u8 pad12[0x16f];Flag fl3b88;u8 pad13[0x16f];Flag fl3cf8;u8 pad14[0x16f];Flag fl3e68;u8 pad15[0x16f];Flag fl3fd8;u8 pad16[0x16f];Flag fl4148;u8 pad17[0x16f];Flag fl42b8;u8 pad18[0x38f];u8* table;u8 pad19[0x520];Sub sub;u8 pad20[0x64f3];Widget widgets[0x7f];u8 pad21[0x19c];Flag fl168b8;u8 pad22[0x3b03];Panel panels[3];u8 pad23[0x1085c];int f2b740;int f2b744;s16 f2b748;u8 padend[0x8b6];};
+/* A pointer to member function, as stored by CodeWarrior: the function and
+ * the adjustment to `this`. An array, because two named fields copy in a
+ * different order than the retail code. */
+struct Callback {
+    int words[2];
+};
+struct Sub {
+    u8 pad[0x2c];
+    Flag fl;
+};
+struct Panel {
+    u8 b[0x3b8];
+};
+/* A 368-byte control with a 2-bit priority field at +0x164. */
+struct Widget {
+    u8 pad[0x164];
+    unsigned short low : 10, priority : 2, high : 4;
+    u8 tail[10];
+};
+/* The music editor (0x2c000 bytes). */
+struct Self {
+    u8 pad0[0x44];
+    int f44;
+    u8 pad1[0x4c];
+    Callback callback;  /* 0x94 */
+    u8 pad2[0x257c];
+    Flag fl2618;        /* list control at 0x25ec */
+    u8 pad3[0xa9];
+    s16 choice;         /* 0x26c2: entry chosen in the list at 0x25ec */
+    s16 mode;           /* 0x26c4 */
+    u8 pad4[0x60a];
+    Flag fl2cd0;        /* list control at 0x2ca4 */
+    u8 pad5[0xa9];
+    s16 choice2;        /* 0x2d7a: entry chosen in the list at 0x2ca4 */
+    u8 pad6[0x56c];
+    Flag fl32e8;
+    u8 pad7[0x16f];
+    Flag fl3458;
+    u8 pad8[0x16f];
+    Flag fl35c8;
+    u8 pad9[0x16f];
+    Flag fl3738;
+    u8 pad10[0x16f];
+    Flag fl38a8;
+    u8 pad11[0x16f];
+    Flag fl3a18;
+    u8 pad12[0x16f];
+    Flag fl3b88;
+    u8 pad13[0x16f];
+    Flag fl3cf8;
+    u8 pad14[0x16f];
+    Flag fl3e68;
+    u8 pad15[0x16f];
+    Flag fl3fd8;
+    u8 pad16[0x16f];
+    Flag fl4148;
+    u8 pad17[0x16f];
+    Flag fl42b8;
+    u8 pad18[0x38f];
+    u8 *table;          /* 0x4648 */
+    u8 pad19[0x520];
+    Sub sub;            /* 0x4b6c */
+    u8 pad20[0x64f3];
+    Widget widgets[0x7f]; /* 0xb08c: the score's note sprites */
+    u8 pad21[0x19c];
+    Flag fl168b8;
+    u8 pad22[0x3b03];
+    Panel panels[3];    /* 0x1a3bc */
+    u8 pad23[0x1085c];
+    int f2b740;
+    int editMode;       /* 0x2b744 */
+    s16 lastChoice;     /* 0x2b748: set to `choice` */
+    u8 padend[0x8b6];
+};
 
 #define A(off) ((u8 *)self + (off))
+
+/* Applies the entry chosen in the list at 0x25ec (or, for entry 2, in the
+ * list at 0x2ca4): shows its prompt (or loads a resource when editMode is 2),
+ * plays sound 5, animates the widget at 0x2207c, sets the flag bits of a
+ * row of controls, resets the callback at 0x94 and the widgets' priority.
+ * If `mode` is 3 it also resets tempo timing and master volume. Entries 2
+ * and 3 then set up their own controls; any other entry is stored in
+ * lastChoice. */
 extern "C" void ov018_021e48b0_usa_Function(Self *self)
 {
-    s32 v;
-    s16 kind;
+    s32 entry;
+    s16 choice;
     int i;
 
-    v = GetEntryAt(A(0x25ec), self->kind);
-    if (self->kind == 2)
-        v = GetEntryAt(A(0x2ca4), self->kind2);
-    if (self->f2b744 != 2) {
-        SetPromptTextFromTable(self, v, 0);
-        self->f2b744 = 0;
+    entry = GetEntryAt(A(0x25ec), self->choice);
+    if (self->choice == 2)
+        entry = GetEntryAt(A(0x2ca4), self->choice2);
+    if (self->editMode != 2) {
+        SetPromptTextFromTable(self, entry, 0);
+        self->editMode = 0;
     } else {
-        LoadResourceAtOffset(self, v, 0);
+        LoadResourceAtOffset(self, entry, 0);
     }
     PlaySoundEffect(A(0x2347c), 5);
     SetEntryAnimation(A(0x342c), 0, 0);
     {
-    UpdateWidgetMotionAnimation(A(0x2207c), ((s16 *)(target_021fb398 + self->kind * 64))[4], ((s16 *)(target_021fb398 + self->kind * 64))[1], (s16)(((s16 *)(target_021fb398 + self->kind * 64))[2] + 0xc0), target_021fcef8[1], target_021fcef8[2]);
+    UpdateWidgetMotionAnimation(A(0x2207c), ((s16 *)(target_021fb398 + self->choice * 64))[4],
+                                ((s16 *)(target_021fb398 + self->choice * 64))[1],
+                                (s16)(((s16 *)(target_021fb398 + self->choice * 64))[2] + 0xc0),
+                                target_021fcef8[1], target_021fcef8[2]);
     }
     self->fl3fd8.on = 0;
     self->fl4148.on = 0;
@@ -100,7 +185,7 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     SetControlVisibility(self->panels[1].b, 0);
     SetControlVisibility(self->panels[2].b, 0);
 
-    self->pos = *(Pos *)target_020bfc00;
+    self->callback = *(Callback *)target_020bfc00;
     Sub *f = &self->sub;
     if (f->fl.on) {
         self->fl35c8.on = 1;
@@ -125,10 +210,10 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
         DrawPromptWindowFrame(self);
     }
 
-    kind = self->kind;
-    switch (kind) {
+    choice = self->choice;
+    switch (choice) {
     case 2:
-        GetEntryAt(A(0x2ca4), self->kind2);
+        GetEntryAt(A(0x2ca4), self->choice2);
         self->fl2618.on = 0;
         self->fl2cd0.on = 1;
         self->fl32e8.on = 0;
@@ -148,16 +233,16 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
         UpdatePlayheadSprites(self);
         if ((u32)(self->f2b740 - 1) <= 1)
             SelectInstrumentEditingTab(self, A(0x44d4));
-        SetPromptTextFromTable(self, v, 0);
+        SetPromptTextFromTable(self, entry, 0);
         self->table = target_02207dc4;
         SetEntryAnimation(A(0x4644), 2, 0);
         SetControlVisibility(self->panels[0].b, 0);
         DrawPromptWindowFrame(self);
         self->f44 = 0;
         {
-        Pos p = *(Pos *)(target_02207820 + 0x398);
-        p.v[1] -= 0x70;
-        self->pos = p;
+        Callback cb = *(Callback *)(target_02207820 + 0x398);
+        cb.words[1] -= 0x70;
+        self->callback = cb;
         }
         self->fl2618.on = 0;
         SetControlVisibility(A(0x2b30), 0);
@@ -178,7 +263,7 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
             { Widget *w = &self->widgets[i]; w->priority = 1; }
         break;
     default:
-        self->f2b748 = kind;
+        self->lastChoice = choice;
     }
     HideScoreControlsWhileBusy(self);
     ResetEditorIdleTimer(self);

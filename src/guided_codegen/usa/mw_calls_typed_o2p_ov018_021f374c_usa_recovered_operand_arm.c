@@ -4,8 +4,8 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMusicSong target_021a2c1c
 #define _s32_div_f target_020b3f68
-#define ComputeTempoScaledTime target_021f7588_a2525204430
 #define ComputeRecordTempoValue target_02031e90_a2
+#define ComputeTempoScaledTime target_021f7588_a2525204430
 #define GetCurrentSoundSelectionByte target_021f78a0_a2
 /* NAMES END */
 typedef unsigned int u32;
@@ -13,11 +13,13 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned long long u64;
+#include "wwdiy/music.h"
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 
+/* _s32_div_f returns the quotient in r0 and the remainder in r1. */
 extern u64 target_020b3f68_pair();
-extern void *gMusicSong;
+extern MusicSong *gMusicSong;
 s32  target_020b3f68_a3(s32, s32, s32);
 s32 _s32_div_f(s32, s32);
 s32 ComputeTempoScaledTime(void *);
@@ -27,49 +29,62 @@ u8 target_02031e90(void *);
 u8 target_021f78a0(void *);
 void SetSpriteAnimationIndex(void *, s16);
 
-void UpdatePlaybackTimeDigits(void *arg0) {
-    s32 var_r4;
-    s32 temp_r1;
-    s32 temp_r5;
-    s32 var_r1;
-    s32 var_r1_2;
-    s16 temp_r4;
-    s32 var_r6;
-    u8 temp_r0;
-    u8 temp_r0_2;
-    u8 temp_r2;
+/* Three digit sprites (0x170 bytes apart) of the playback time display. */
+#define TIME_MINUTES_SPRITE 0x18874
+#define TIME_TENS_SPRITE 0x189E4
+#define TIME_SECONDS_SPRITE 0x18B54
+#define DIGIT_ANIM_0 0x185     /* animation index of digit 0; 1-9 follow */
+#define DIGIT_ANIM_BLANK 0x18F /* shown when there is no time to display */
 
-    var_r4 = ComputeTempoScaledTime(arg0);
-    temp_r0 = target_021f78a0(arg0);
-    if (temp_r0 == -1U) {
-        var_r1 = 0x78;
+/* Shows the playback time as m:ss on three digit sprites. Both the playback
+ * position (editor +0x1C5F8) and the song length (pattern_count * 0xF0000)
+ * are scaled by 120 / BPM, BPM = 60 + 10 * tempo (120 when the tempo byte
+ * is 0xFF). The digits are blanked when the song has no patterns or the
+ * position has reached the end. The time is clamped to
+ * ComputeRecordTempoValue(gMusicSong), probably the song length in seconds. */
+void UpdatePlaybackTimeDigits(u8 *editor) {
+    s32 seconds;
+    s32 song_end;
+    s32 position;
+    s32 bpm;
+    s32 bpm_2;
+    s16 remainder;
+    s32 at_end;
+    u8 tempo;
+    u8 tempo_2;
+    u8 pattern_count;
+
+    seconds = ComputeTempoScaledTime(editor);
+    tempo = target_021f78a0(editor);
+    if (tempo == -1U) {
+        bpm = 120;
     } else {
-        var_r1 = (temp_r0 * 0xA) + 0x3C;
+        bpm = (tempo * 10) + 60;
     }
-    temp_r5 = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x1C5F8), var_r1) * 0x78;
-    temp_r0_2 = GetCurrentSoundSelectionByte(arg0, 0x78);
-    temp_r2 = M2C_FIELD(gMusicSong, u8 *, 2);
-    if (temp_r0_2 == -1U) {
-        var_r1_2 = 0x78;
+    position = _s32_div_f(M2C_FIELD(editor, s32 *, 0x1C5F8), bpm) * 120;
+    tempo_2 = GetCurrentSoundSelectionByte(editor, 120);
+    pattern_count = (u8)gMusicSong->pattern_count;
+    if (tempo_2 == -1U) {
+        bpm_2 = 120;
     } else {
-        var_r1_2 = (temp_r0_2 * 0xA) + 0x3C;
+        bpm_2 = (tempo_2 * 10) + 60;
     }
-    var_r6 = 0;
-    temp_r1 = target_020b3f68_a3(temp_r2 * 0xF0000, var_r1_2, (s32) temp_r2) * 0x78;
-    if (temp_r5 >= temp_r1) {
-        var_r6 = 1;
+    at_end = 0;
+    song_end = target_020b3f68_a3(pattern_count * 0xF0000, bpm_2, (s32) pattern_count) * 120;
+    if (position >= song_end) {
+        at_end = 1;
     }
-    if (var_r4 > (s32) ComputeRecordTempoValue(gMusicSong, temp_r1)) {
-        var_r4 = (s32) target_02031e90(gMusicSong);
+    if (seconds > (s32) ComputeRecordTempoValue(gMusicSong, song_end)) {
+        seconds = (s32) target_02031e90(gMusicSong);
     }
-    if ((M2C_FIELD(gMusicSong, u8 *, 2) == 0) || (var_r6 != 0)) {
-        SetSpriteAnimationIndex(arg0 + 0x18874, 0x18F);
-        SetSpriteAnimationIndex(arg0 + 0x189E4, 0x18F);
-        SetSpriteAnimationIndex(arg0 + 0x18B54, 0x18F);
+    if (((u8)gMusicSong->pattern_count == 0) || (at_end != 0)) {
+        SetSpriteAnimationIndex(editor + TIME_MINUTES_SPRITE, DIGIT_ANIM_BLANK);
+        SetSpriteAnimationIndex(editor + TIME_TENS_SPRITE, DIGIT_ANIM_BLANK);
+        SetSpriteAnimationIndex(editor + TIME_SECONDS_SPRITE, DIGIT_ANIM_BLANK);
         return;
     }
-    SetSpriteAnimationIndex(arg0 + 0x18874, (s16) ((s16) _s32_div_f(var_r4, 0x3C) + 0x185));
-    temp_r4 = (s16) SECOND_REG(target_020b3f68_pair(var_r4, 0x3C));
-    SetSpriteAnimationIndex(arg0 + 0x189E4, (s16) (_s32_div_f((s32) temp_r4, 0xA) + 0x185));
-    SetSpriteAnimationIndex(arg0 + 0x18B54, (s16) (SECOND_REG(target_020b3f68_pair((s32) temp_r4, 0xA)) + 0x185));
+    SetSpriteAnimationIndex(editor + TIME_MINUTES_SPRITE, (s16) ((s16) _s32_div_f(seconds, 60) + DIGIT_ANIM_0));
+    remainder = (s16) SECOND_REG(target_020b3f68_pair(seconds, 60)); /* seconds % 60 */
+    SetSpriteAnimationIndex(editor + TIME_TENS_SPRITE, (s16) (_s32_div_f((s32) remainder, 10) + DIGIT_ANIM_0));
+    SetSpriteAnimationIndex(editor + TIME_SECONDS_SPRITE, (s16) (SECOND_REG(target_020b3f68_pair((s32) remainder, 10)) + DIGIT_ANIM_0));
 }

@@ -3,8 +3,8 @@
 #define RefreshArrangementBarControls_021f3af0 ov018_021f3af0_usa_display_update
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
-#define IsSoundPatternInactive_021ed3c8 target_021ed3c8
 #define IsSoundOptionFlag4Clear target_021f79c0
+#define IsSoundPatternInactive_021ed3c8 target_021ed3c8
 #define IsArrangementBarEditable target_021f7a8c
 #define gMusicSong target_021a2c1c
 /* NAMES END */
@@ -24,43 +24,51 @@ extern u8 target_021a2c24[];
 extern void SetControlVisibility();
 extern void SetEntryAnimation();
 
-void RefreshArrangementBarControls_021f3af0(int param_1)
+/* Refreshes the arrangement bar controls of the sound editor (passed as an
+ * int address). When target_021a2c24 is 1: control +0xb844 is shown only if
+ * pattern target_021a2bfc is inactive, +0xb6d4 and +0xbbfc get animation 2
+ * and the other bar controls are hidden. Otherwise +0xb6d4 gets animation 2
+ * when IsSoundOptionFlag4Clear returns 0, and if bar target_021a2bfc is not
+ * editable the bar controls are hidden (+0xbbfc animation 2), else +0xbbfc
+ * gets animation 0. */
+void RefreshArrangementBarControls_021f3af0(int editor)
 
 {
-  bool bVar1;
-  int iVar2;
+  bool inactive;
+  int result; /* a call result, or an animation index */
   
   if ((*(s32 *)target_021a2c24) == 1) {
-    bVar1 = IsSoundPatternInactive_021ed3c8((*(s32 *)gMusicSong),(*(s32 *)target_021a2bfc));
-    if (bVar1) {
-      SetControlVisibility(param_1 + 0xb844,1);
+    inactive = IsSoundPatternInactive_021ed3c8((*(s32 *)gMusicSong),(*(s32 *)target_021a2bfc));
+    if (inactive) {
+      SetControlVisibility(editor + 0xb844,1);
     }
     else {
-      SetControlVisibility(param_1 + 0xb844,0);
+      SetControlVisibility(editor + 0xb844,0);
     }
-    *(byte *)(param_1 + 0xb134) = *(byte *)(param_1 + 0xb134) | 0x80;
-    SetEntryAnimation((void *)(param_1 + 0xb6d4),0,2);
-    SetControlVisibility(param_1 + 0xb91c,0);
-    SetControlVisibility(param_1 + 0xba8c,0);
-    if((*(s32 *)target_021a2c24)!=1)iVar2=0;else iVar2=2;
-    SetEntryAnimation((void *)(param_1 + 0xbbfc),0,iVar2);
-    SetControlVisibility(param_1 + 0xbe44,0);
-    SetControlVisibility(param_1 + 0xbfb4,0);
+    /* Bit 0x80 of byte 0x20 of control +0xb114; probably hides it. */
+    *(byte *)(editor + 0xb134) = *(byte *)(editor + 0xb134) | 0x80;
+    SetEntryAnimation((void *)(editor + 0xb6d4),0,2);
+    SetControlVisibility(editor + 0xb91c,0);
+    SetControlVisibility(editor + 0xba8c,0);
+    if((*(s32 *)target_021a2c24)!=1)result=0;else result=2;
+    SetEntryAnimation((void *)(editor + 0xbbfc),0,result);
+    SetControlVisibility(editor + 0xbe44,0);
+    SetControlVisibility(editor + 0xbfb4,0);
     return;
   }
-  iVar2 = IsSoundOptionFlag4Clear(param_1);
-  if (iVar2 == 0) {
-    SetEntryAnimation((void *)(param_1 + 0xb6d4),0,2);
+  result = IsSoundOptionFlag4Clear(editor);
+  if (result == 0) {
+    SetEntryAnimation((void *)(editor + 0xb6d4),0,2);
   }
-  iVar2 = IsArrangementBarEditable(param_1,(*(s32 *)target_021a2bfc));
-  if (iVar2 == 0) {
-    SetControlVisibility(param_1 + 0xb91c,0);
-    SetControlVisibility(param_1 + 0xba8c,0);
-    SetEntryAnimation((void *)(param_1 + 0xbbfc),0,2);
-    SetControlVisibility(param_1 + 0xbe44,0);
-    SetControlVisibility(param_1 + 0xbfb4,0);
+  result = IsArrangementBarEditable(editor,(*(s32 *)target_021a2bfc));
+  if (result == 0) {
+    SetControlVisibility(editor + 0xb91c,0);
+    SetControlVisibility(editor + 0xba8c,0);
+    SetEntryAnimation((void *)(editor + 0xbbfc),0,2);
+    SetControlVisibility(editor + 0xbe44,0);
+    SetControlVisibility(editor + 0xbfb4,0);
     return;
   }
-  SetEntryAnimation((void *)(param_1 + 0xbbfc),0,0);
+  SetEntryAnimation((void *)(editor + 0xbbfc),0,0);
   return;
 }

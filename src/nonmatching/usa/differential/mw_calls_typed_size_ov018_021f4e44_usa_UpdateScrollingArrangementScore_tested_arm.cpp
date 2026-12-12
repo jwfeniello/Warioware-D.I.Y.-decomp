@@ -7,14 +7,135 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define UpdateTrackPlayMarker target_021f706c
 /* NAMES END */
-typedef unsigned char u8;struct W{u8 before[200],image[168];};struct Marks{short lane[5];};extern "C"{extern const Marks target_021fefb0;extern const short target_021fef9c[];extern const int target_021fefbc[];extern u8 *gMusicSong,target_020c94f4[];int IsArrangementMode1(u8*),IsArrangementMode5(u8*);void SetSpriteAnimationIndex(void*,short),SetControlVisibility(void*,int),UpdateTrackPlayMarker(u8*,int,short,int);}
-#define I(o) (*(int*)(s+(o)))
-#define S(o) (*(short*)(s+(o)))
-#define scroll (*(int*)(target_020c94f4+0x1f4))
-#define count(s) (IsArrangementMode1(s)?gMusicSong[2]:gMusicSong[6])
+typedef unsigned char u8;
+#include "wwdiy/music.h"
 
-extern "C" void UpdateScrollingArrangementScore(u8*s){int t=I(0x1c600);int bar=t/0xf0000;if(bar>=count(s)){bar=0;t=0;}int next=bar+1;if(next>=count(s))next=0;int prev=bar-1;if(IsArrangementMode1(s)||IsArrangementMode5(s)){if(prev<0)prev=gMusicSong[2]-1;if(prev<=0)prev=0;}else if(prev<0)prev=gMusicSong[6]-1;
-int x=(t-bar*0xf0000)*192/0xf0000;if(S(0xda28)<128){int pos=x-scroll;if(pos>128)pos=128;S(0xda28)=pos;S(0xdb98)=pos;S(0xdd08)=pos-1;}else scroll=x-128;
-I(0x20a4c)=bar;I(0x20a50)=prev;I(0x20a54)=0;I(0x20a58)=next;I(0x20a5c)=0;I(0x20a60)=-scroll;
-int left=15-scroll;int first;if(left<=24)first=bar*8;else{first=prev*8;left-=192;}while(left<24){first++;left+=24;}
-Marks marks=target_021fefb0;for(int col=0;col<11;++col){short cx=col*24+left;for(int lane=0;lane<5;++lane){int slot=lane*11+col,step=col+first;int bars=count(s);if(!bars)bars=1;if(step>=(bar+1)*8&&step>=bars*8){first=-col;step=col+first;}int notes=(s+lane*192+step)[0x1c620];W*w=&((W*)(s+0x13204))[slot];if(notes){SetSpriteAnimationIndex(w->image,notes+target_021fef9c[lane]);SetControlVisibility(w,1);}else SetControlVisibility(w,0);*(short*)(s+slot*368+0x13218)=cx;*(short*)(s+slot*368+0x1321a)=lane*20+70;((u8*)w)[222]=1;for(int bit=0;bit<4;++bit){if(notes&(1<<bit)){if(bit+step*4==I(0x1c5f0)&&marks.lane[lane]==-1)marks.lane[lane]=target_021fefbc[bit]+cx;}else if(s[0x1c5d0]&&bit+step*4==I(0x1c5f0)&&I(0x1c5cc)==1)s[0x1c5d3]=1;}}}int active=0;for(int i=0;i<5;++i)if((s+(i+11)*368)[0xceb4]&8)active=1;for(int i=0;i<5;++i)UpdateTrackPlayMarker(s,i,marks.lane[i],active);}
+/* A 368-byte control; its sprite image starts at +200. */
+struct Widget {
+  u8 before[200], image[168];
+};
+struct Marks {
+  short lane[5];
+};
+extern "C" {
+extern const Marks target_021fefb0;    /* initial marker x per lane */
+extern const short target_021fef9c[];  /* first animation per lane */
+extern const int target_021fefbc[];    /* x offset per step of a beat */
+extern MusicSong *gMusicSong;
+extern u8 target_020c94f4[];
+int IsArrangementMode1(u8 *);
+int IsArrangementMode5(u8 *);
+void SetSpriteAnimationIndex(void *, short);
+void SetControlVisibility(void *, int);
+void UpdateTrackPlayMarker(u8 *, int, short, int);
+}
+
+#define INT_AT(o) (*(int *)(scene + (o)))
+#define SHORT_AT(o) (*(short *)(scene + (o)))
+#define scroll (*(int *)(target_020c94f4 + 0x1f4))
+/* Patterns in the arrangement: the played count in mode 1, else all slots. */
+#define PATTERN_COUNT(scene) \
+  (IsArrangementMode1(scene) ? (u8)gMusicSong->pattern_count : (u8)gMusicSong->pattern_slots)
+
+#define PATTERN_TIME 0xf0000  /* playback time units per pattern */
+#define PATTERN_WIDTH 192     /* pixels per pattern (8 beats of 24) */
+#define BEAT_WIDTH 24
+#define COLUMNS 11
+#define LANES 5               /* 4 melodic tracks + rhythm */
+
+/* Scrolls the arrangement view to the playback time at 0x1c600: works out the
+ * current, previous and next pattern (stored at 0x20a4c..), moves the
+ * cursor sprites at 0xda28 (probably the play cursor) until they reach x 128,
+ * after which the view scrolls instead,
+ * then lays out an 11-column by 5-lane grid of beat sprites from the beat
+ * masks at 0x1c620 and places each lane's play marker. */
+extern "C" void UpdateScrollingArrangementScore(u8 *scene) {
+  int time = INT_AT(0x1c600);
+  int bar = time / PATTERN_TIME;
+  if (bar >= PATTERN_COUNT(scene)) {
+    bar = 0;
+    time = 0;
+  }
+  int next = bar + 1;
+  if (next >= PATTERN_COUNT(scene))
+    next = 0;
+  int prev = bar - 1;
+  if (IsArrangementMode1(scene) || IsArrangementMode5(scene)) {
+    if (prev < 0)
+      prev = (u8)gMusicSong->pattern_count - 1;
+    if (prev <= 0)
+      prev = 0;
+  } else if (prev < 0)
+    prev = (u8)gMusicSong->pattern_slots - 1;
+
+  int x = (time - bar * PATTERN_TIME) * PATTERN_WIDTH / PATTERN_TIME;
+  if (SHORT_AT(0xda28) < 128) {
+    int pos = x - scroll;
+    if (pos > 128)
+      pos = 128;
+    SHORT_AT(0xda28) = pos;
+    SHORT_AT(0xdb98) = pos;
+    SHORT_AT(0xdd08) = pos - 1;
+  } else
+    scroll = x - 128;
+
+  INT_AT(0x20a4c) = bar;
+  INT_AT(0x20a50) = prev;
+  INT_AT(0x20a54) = 0;
+  INT_AT(0x20a58) = next;
+  INT_AT(0x20a5c) = 0;
+  INT_AT(0x20a60) = -scroll;
+
+  /* x of the first visible column, and the song beat shown there */
+  int left = 15 - scroll;
+  int first;
+  if (left <= BEAT_WIDTH)
+    first = bar * 8;
+  else {
+    first = prev * 8;
+    left -= PATTERN_WIDTH;
+  }
+  while (left < BEAT_WIDTH) {
+    first++;
+    left += BEAT_WIDTH;
+  }
+
+  Marks marks = target_021fefb0;
+  for (int col = 0; col < COLUMNS; ++col) {
+    short cx = col * BEAT_WIDTH + left;
+    for (int lane = 0; lane < LANES; ++lane) {
+      int slot = lane * COLUMNS + col, beat = col + first;
+      int bars = PATTERN_COUNT(scene);
+      if (!bars)
+        bars = 1;
+      /* wrap around to the start of the song */
+      if (beat >= (bar + 1) * 8 && beat >= bars * 8) {
+        first = -col;
+        beat = col + first;
+      }
+      int notes = (scene + lane * 192 + beat)[0x1c620]; /* beat mask */
+      Widget *w = &((Widget *)(scene + 0x13204))[slot];
+      if (notes) {
+        SetSpriteAnimationIndex(w->image, notes + target_021fef9c[lane]);
+        SetControlVisibility(w, 1);
+      } else
+        SetControlVisibility(w, 0);
+      *(short *)(scene + slot * 368 + 0x13218) = cx;              /* w x */
+      *(short *)(scene + slot * 368 + 0x1321a) = lane * 20 + 70;  /* w y */
+      ((u8 *)w)[222] = 1;
+      for (int bit = 0; bit < 4; ++bit) {
+        if (notes & (1 << bit)) {
+          if (bit + beat * 4 == INT_AT(0x1c5f0) && marks.lane[lane] == -1)
+            marks.lane[lane] = target_021fefbc[bit] + cx;
+        } else if (scene[0x1c5d0] && bit + beat * 4 == INT_AT(0x1c5f0) && INT_AT(0x1c5cc) == 1)
+          scene[0x1c5d3] = 1;
+      }
+    }
+  }
+  int active = 0;
+  for (int i = 0; i < LANES; ++i)
+    if ((scene + (i + 11) * 368)[0xceb4] & 8)
+      active = 1;
+  for (int i = 0; i < LANES; ++i)
+    UpdateTrackPlayMarker(scene, i, marks.lane[i], active);
+}

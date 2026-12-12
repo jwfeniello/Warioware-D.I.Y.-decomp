@@ -2,49 +2,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitMusicSetting10C ov018_021e7528_usa_ghidra_infer
 #define gMusicEditTrack target_021a2c48
+#define ConfigureScoreTouchRegion target_021ea214
 #define SetPromptTextImmediate target_02039814
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define gMusicEditPatternIndex target_021a2bac
 #define gMusicEditSong target_021a2c50
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
-#define ConfigureScoreTouchRegion target_021ea214
 #define SetMusicSettingSpriteFrame10C target_021eaeac
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/music.h"
 
-typedef unsigned char uchar;
-typedef int bool;
-typedef unsigned int undefined4;
 extern s32 SetPromptTextImmediate();
-extern u8 * GetMessageString();
+extern u8 *GetMessageString();
 extern u8 gMessageBank[];
-extern u8 gMusicEditPatternIndex[];
-extern u8 gMusicEditTrack[];
-extern u8 gMusicEditSong[];
+extern s32 gMusicEditPatternIndex;
+extern s32 gMusicEditTrack;
+extern u8 *gMusicEditSong;
 extern void SetSoundEditorPanelFlags_021e6f48();
 extern void ConfigureScoreTouchRegion();
 extern void SetMusicSettingSpriteFrame10C();
 
-void CommitMusicSetting10C(void *param_1)
-
+/* Stores the pan index chosen in the editor (field 0x2B76C) as the pan
+ * of the edited track in the pattern being edited (pan[gMusicEditTrack]),
+ * then refreshes the score, resets the pan sprite, shows prompt 0x130006 and
+ * clears the panel flags. */
+void CommitMusicSetting10C(u8 *editor)
 {
-  int iVar1;
-  uchar *arg1;
-  int iVar2;
-  int iVar3;
-  
-  iVar1 = (*(s32 *)gMusicEditTrack);
-  iVar3 = (*(s32 *)gMusicEditPatternIndex) * 0x114 + (*(s32 *)gMusicEditSong);
-  iVar2 = iVar3 + (*(s32 *)gMusicEditTrack);
-  *(char *)(iVar2 + 0x10c) = (char)*(undefined4 *)((int)param_1 + 0x2b76c);
-  ConfigureScoreTouchRegion((int)param_1,iVar2,iVar1,iVar3);
-  SetMusicSettingSpriteFrame10C(param_1,0);
-  arg1 = GetMessageString(((u32)gMessageBank),0x130006);
-  SetPromptTextImmediate((int)param_1,arg1);
-  SetSoundEditorPanelFlags_021e6f48((int)param_1,0);
-  return;
-}
+  int track;
+  u8 *patternBase; /* the pattern's address minus the 7-byte song header */
+  u8 *trackByte;
 
+  track = gMusicEditTrack;
+  patternBase = gMusicEditPatternIndex * sizeof(MusicPattern) + gMusicEditSong;
+  trackByte = patternBase + gMusicEditTrack;
+  trackByte[MUSIC_SONG_PATTERNS_OFFSET + MUSIC_PATTERN_PAN_OFFSET] = (u8)*(u32 *)(editor + 0x2b76c);
+  /* ConfigureScoreTouchRegion uses only the editor; the extra arguments
+   * reproduce the values the retail code leaves in r1-r3. */
+  ConfigureScoreTouchRegion(editor, trackByte, track, patternBase);
+  SetMusicSettingSpriteFrame10C(editor, 0);
+  SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x130006));
+  SetSoundEditorPanelFlags_021e6f48(editor, 0);
+}

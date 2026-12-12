@@ -14,8 +14,10 @@
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music.h"
+
 extern "C" {
-extern u8 *gMusicEditSong;
+extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern u8 gMessageBank[];
 void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int),
@@ -23,29 +25,33 @@ void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int),
     SetSoundEditorPanelFlags_021e6f48(u8 *, int), CopyTrackSettingsFromEditor(u8 *), PlaySoundEditorOpenCloseSound(u8 *);
 int GetMessageString(u8 *, int);
 }
-struct Pattern {
-  signed char pad[7];
-  signed char tracks[4][32];
-  signed char drums[4][32];
-  signed char tail[13];
-};
 
-extern "C" void ClearSelectedNoteRange(u8 *s) {
-  if (*(short *)(s + 0x2d7a) != 1)
+#define SELECTION_TRACK (*(int *)(editor + 0x2bf18))
+#define SELECTION_START (*(int *)(editor + 0x2bf1c))
+#define SELECTION_END (*(int *)(editor + 0x2bf20)) /* exclusive */
+
+/* If the halfword at 0x2d7a is 1, clears the selected steps of the edited
+ * pattern: on a melodic track the notes from the selection start up to its
+ * end, on the rhythm track every drum row of those steps. */
+extern "C" void ClearSelectedNoteRange(u8 *editor) {
+  if (*(short *)(editor + 0x2d7a) != 1)
     return;
-  int track = *(int *)(s + 0x2bf18);
+  int track = SELECTION_TRACK;
   if (track >= 0 && track <= 3) {
-    for (int i = *(int *)(s + 0x2bf1c); i < *(int *)(s + 0x2bf20); ++i) {
-      int bar = gMusicEditPatternIndex;
-      u8 *song = gMusicEditSong;
-      int track = *(int *)(s + 0x2bf18);
-      long row = (long)(song + bar * 276) + (track << 5);
-      ((signed char *)(row + i))[7] = -1;
+    for (int step = SELECTION_START; step < SELECTION_END; ++step) {
+      int index = gMusicEditPatternIndex;
+      u8 *song = (u8 *)gMusicEditSong;
+      int track = SELECTION_TRACK;
+      /* notes[track][step] of the edited pattern; this shape matches the
+       * retail code, song->patterns[index].notes[track][step] does not. */
+      long row = (long)(song + index * sizeof(MusicPattern)) + (track << 5);
+      ((signed char *)(row + step))[MUSIC_SONG_PATTERNS_OFFSET] = MUSIC_NO_NOTE;
     }
   } else if (track == 4) {
-    for (int i = *(int *)(s + 0x2bf1c); i < *(int *)(s + 0x2bf20); ++i)
-      for (int j = 0; j < 4; ++j)
-        (*(Pattern *)(gMusicEditPatternIndex * 0x114 + gMusicEditSong)).drums[j][i] =
-            -1;
+    for (int step = SELECTION_START; step < SELECTION_END; ++step)
+      for (int row = 0; row < MUSIC_DRUM_ROWS; ++row)
+        /* drums[row][step]; the pattern address is formed this way to match */
+        ((MusicPattern *)((u8 *)gMusicEditSong + gMusicEditPatternIndex * sizeof(MusicPattern) +
+                          MUSIC_SONG_PATTERNS_OFFSET))->drums[row][step] = MUSIC_NO_NOTE;
   }
 }

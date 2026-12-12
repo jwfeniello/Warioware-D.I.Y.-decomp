@@ -4,12 +4,13 @@
 #define _s32_div_f target_020b3f68
 #define IsArrangementMode1 target_021f7940
 #define SetControlVisibility target_0200ea20
-#define SetSpriteAnimationIndex target_0200aa2c
 #define UpdateTrackPlayMarker target_021f706c
+#define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
+#include "wwdiy/music.h"
 
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
@@ -20,7 +21,7 @@ int IsArrangementMode1(Big *);
 void SetSpriteAnimationIndex(void *, int);
 void SetControlVisibility(void *, int);
 void UpdateTrackPlayMarker(Big *, int, int, int);
-extern u8 *gMusicSong;
+extern MusicSong *gMusicSong;
 extern u8 target_020c94f4[];
 extern const s16 target_021fef92[];
 extern const s16 target_021fef9c[];
@@ -37,24 +38,25 @@ struct Entry {
   u8 visible;
   u8 padDf[0x170 - 0xdf];
 };
+/* The music editor (fields used here). */
 struct Big {
   u8 pad0[0xda28];
-  s16 scroll;
+  s16 scroll;               /* 0xDA28 */
   u8 padDa2a[0x13204 - 0xda2a];
-  Entry e[55];
+  Entry e[55];              /* 0x13204 note marks: 5 tracks x 11 visible beats */
   u8 pad18354[0x1c5cc - 0x18114];
-  s32 mode;
+  s32 mode;                 /* 0x1C5CC */
   u8 flag;
   u8 pad1c5d1[2];
   u8 hit;
   u8 pad1c5d4[0x1c5f0 - 0x1c5d4];
-  s32 cursor;
+  s32 cursor;               /* 0x1C5F0 step being played, counted from the song start */
   u8 pad1c5f4[4];
-  s32 length;
+  s32 length;               /* 0x1C5F8 song length, 0xF0000 per pattern */
   u8 pad1c5fc[4];
-  s32 pos;
+  s32 pos;                  /* 0x1C600 play position, 0xF0000 per pattern */
   u8 pad1c604[0x1c620 - 0x1c604];
-  u8 grid[5][0xc0];
+  u8 grid[5][0xc0];         /* 0x1C620 per track and beat (8 per pattern): bit n for step n of the beat (probably set where a note is) */
   u8 pad1c9e0[0x20a4c - 0x1c9e0];
   s32 page;
   s32 prev;
@@ -66,41 +68,47 @@ struct Big {
 
 #define WRAP_NEXT(v)                                                           \
   do {                                                                         \
-    if (IsArrangementMode1(S)) {                                                  \
-      if (v > total && v >= gMusicSong[2])                                \
+    if (IsArrangementMode1(editor)) {                                                  \
+      if (v > total && v >= (u8)gMusicSong->pattern_count)                                \
         v = 0;                                                                 \
-    } else if (v >= gMusicSong[6]) {                                      \
+    } else if (v >= (u8)gMusicSong->pattern_slots) {                                      \
       v = 0;                                                                   \
     }                                                                          \
   } while (0)
 
-extern "C" void UpdateScrollingScoreNotes(Big *S) {
-  int pos = S->pos;
+/* Scrolls the note view of the arrangement screen with the play position:
+ * computes the current, previous and next two patterns (wrapping at
+ * pattern_slots, or at the song length/pattern_count in mode 1), and for 11
+ * rows of beats x 5 tracks shows a note mark sprite (by the beat's step bits)
+ * or hides it. For each track, the first mark whose step is the step being
+ * played gives that track's play marker position (UpdateTrackPlayMarker). */
+extern "C" void UpdateScrollingScoreNotes(Big *editor) {
+  int pos = editor->pos;
   int page = _s32_div_f(pos, 0xf0000);
-  int total = _s32_div_f(S->length, 0xf0000);
+  int total = _s32_div_f(editor->length, 0xf0000);
   int next = page + 1;
   WRAP_NEXT(next);
   int next2 = next + 1;
   WRAP_NEXT(next2);
   int prev = page - 1;
-  if (IsArrangementMode1(S)) {
+  if (IsArrangementMode1(editor)) {
     if (prev < 0)
-      prev = gMusicSong[2] - 1;
+      prev = (u8)gMusicSong->pattern_count - 1;
     if (prev <= 0)
       prev = 0;
   } else {
     if (prev < 0)
-      prev = gMusicSong[6] - 1;
+      prev = (u8)gMusicSong->pattern_slots - 1;
   }
   int frac = _s32_div_f((pos - page * 0xf0000) * 0xc0, 0xf0000);
-  int scroll = S->scroll;
+  int scroll = editor->scroll;
   I32(target_020c94f4, 0x1f4) = frac - scroll;
-  S->page = page;
-  S->prev = prev;
-  S->zero = 0;
-  S->next = next;
-  S->next2 = next2;
-  S->scroll2 = scroll - frac;
+  editor->page = page;
+  editor->prev = prev;
+  editor->zero = 0;
+  editor->next = next;
+  editor->next2 = next2;
+  editor->scroll2 = scroll - frac;
   int y = 0xf - I32(target_020c94f4, 0x1f4);
   int base;
   if (y <= 0x18) {
@@ -124,12 +132,12 @@ extern "C" void UpdateScrollingScoreNotes(Big *S) {
     for (int j = 0; j < 5; j++) {
       idx = j * 11 + i;
       int col = i + base;
-      int limit = gMusicSong[2];
-      if (IsArrangementMode1(S)) {
+      int limit = (u8)gMusicSong->pattern_count;
+      if (IsArrangementMode1(editor)) {
         if (total + 1 > limit)
           limit = total + 1;
       } else {
-        limit = gMusicSong[6];
+        limit = (u8)gMusicSong->pattern_slots;
       }
       if (limit == 0)
         limit = 1;
@@ -137,42 +145,42 @@ extern "C" void UpdateScrollingScoreNotes(Big *S) {
         base = negi;
         col = i + base;
       }
-      int bits = S->grid[j][col];
+      int bits = editor->grid[j][col];
       int o;
       if (bits) {
         o = idx * 0x170;
-        w = (Entry *)((u8 *)S->e + o);
+        w = (Entry *)((u8 *)editor->e + o);
         SetSpriteAnimationIndex((u8 *)w + 0xc8, (s16)(bits + target_021fef9c[j]));
         SetControlVisibility(w, 1);
       } else {
         o = idx * 0x170;
-        w = (Entry *)((u8 *)S->e + o);
+        w = (Entry *)((u8 *)editor->e + o);
         SetControlVisibility(w, 0);
       }
-      *(s16 *)((u8 *)S + o + 0x13218) = (s16)rowY;
-      *(s16 *)((u8 *)S + o + 0x1321a) = j * 0x14 + 0x46;
+      *(s16 *)((u8 *)editor + o + 0x13218) = (s16)rowY;
+      *(s16 *)((u8 *)editor + o + 0x1321a) = j * 0x14 + 0x46;
       w->visible = 1;
       for (int b = 0; b < 4; b++) {
         if (bits & (1 << b)) {
           int c = col * 4 + b;
-          if (c == S->cursor && mk.m[j] == -1)
+          if (c == editor->cursor && mk.m[j] == -1)
           {
             int t = target_021fefdc[b];
             mk.m[j] = t + rowY;
           }
-        } else if (S->flag) {
+        } else if (editor->flag) {
           int c = col * 4 + b;
-          if (c == S->cursor && S->mode == 1)
-            S->hit = 1;
+          if (c == editor->cursor && editor->mode == 1)
+            editor->hit = 1;
         }
       }
     }
   }
   int any = 0;
   for (int k = 0; k < 5; k++) {
-    if (((Flags *)((u8 *)S + (k + 0xb) * 0x170 + 0xceb4))->bit3)
+    if (((Flags *)((u8 *)editor + (k + 0xb) * 0x170 + 0xceb4))->bit3)
       any = 1;
   }
   for (int k = 0; k < 5; k++)
-    UpdateTrackPlayMarker(S, k, mk.m[k], any);
+    UpdateTrackPlayMarker(editor, k, mk.m[k], any);
 }

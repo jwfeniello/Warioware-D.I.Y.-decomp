@@ -3,7 +3,7 @@
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
 #define gMusicEditTrack target_021a2c48
-#define BackupSongNoteData target_021e9918
+#define RestoreSongNoteBackup target_021e9918
 #define ClearSelectedNoteRange target_021e9b68
 #define gMessageBank target_021a2760
 #define ConfigureScoreTouchRegion target_021ea214
@@ -17,8 +17,10 @@
 #define _s32_div_f target_020b3f68
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music.h"
+
 extern "C" {
-extern u8 *gMusicEditSong;
+extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern u8 gMessageBank[];
 void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int),
@@ -27,52 +29,64 @@ void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int),
 int GetMessageString(u8 *, int);
 }
 extern "C" {
-void BackupSongNoteData(u8 *), ClearSelectedNoteRange(u8 *);
+void RestoreSongNoteBackup(u8 *), ClearSelectedNoteRange(u8 *);
 int _s32_div_f(int, int);
 }
 
-extern "C" void PasteSelectedNotes(u8 *s) {
+#define INT_AT(o) (*(int *)(editor + (o)))
+#define STEP_WIDTH 12       /* pixels per step */
+#define NOTE_HEIGHT 6       /* pixels per melodic note slot */
+#define DRUM_HEIGHT 11      /* pixels per drum id */
+#define NOTE_SLOTS 25
+#define DRUM_IDS 14
+/* Copied notes: 16 steps of the melodic track at 0x2bdf9, then 4 drum rows
+ * of 16 steps at 0x2be09. */
+#define CLIPBOARD_NOTES 0x2bdf9
+#define CLIPBOARD_DRUMS 0x2be09
+
+/* Drops the dragged selection into the edited pattern, when the mode at
+ * 0x2b744 is 2 or 3. Saves the note data, clears the selected range, then
+ * writes the copied notes at the steps the selection now covers, shifted by
+ * the vertical drag distance. Notes pushed out of range become empty. */
+extern "C" void PasteSelectedNotes(u8 *editor) {
   int mode;
-  mode = (*(int *)(s + 0x2b744));
+  mode = INT_AT(0x2b744);
   if (mode != 2 && mode != 3)
     return;
-  BackupSongNoteData(s);
-  ClearSelectedNoteRange(s);
-  int dx = (*(int *)(s + 0x2bf10)), page = (*(int *)(s + 0x2b74c)),
-      from = page + ((*(int *)(s + 0x2bf00)) + dx) / 12,
-      to = page + ((*(int *)(s + 0x2bf08)) + dx) / 12;
+  RestoreSongNoteBackup(editor);
+  ClearSelectedNoteRange(editor);
+  int dx = INT_AT(0x2bf10), first = INT_AT(0x2b74c),
+      from = first + (INT_AT(0x2bf00) + dx) / STEP_WIDTH,
+      to = first + (INT_AT(0x2bf08) + dx) / STEP_WIDTH;
   if (gMusicEditTrack != 4) {
-    int delta = ((int)(*(int *)(s + 0x2bf04)) + (*(int *)(s + 0x2bf14))) / 6;
-    for (int i = from; i < to; ++i)
-      if (i >= 0 && i < 32) {
-        signed char note = (s + (i - from))[0x2bdf9];
-        if (note != -1)
+    int delta = (INT_AT(0x2bf04) + INT_AT(0x2bf14)) / NOTE_HEIGHT;
+    for (int step = from; step < to; ++step)
+      if (step >= 0 && step < MUSIC_STEPS) {
+        signed char note = (editor + (step - from))[CLIPBOARD_NOTES];
+        if (note != MUSIC_NO_NOTE)
           note -= delta;
-        if (note >= -1 && note < 25)
-          (((signed char *)gMusicEditSong + gMusicEditPatternIndex * 276) +
-           (gMusicEditTrack << 5) + i)[7] = note;
+        if (note >= MUSIC_NO_NOTE && note < NOTE_SLOTS)
+          gMusicEditSong->patterns[gMusicEditPatternIndex].notes[gMusicEditTrack][step] = note;
         else
-          (((signed char *)gMusicEditSong + gMusicEditPatternIndex * 276) +
-           (gMusicEditTrack << 5) + i)[7] = -1;
+          gMusicEditSong->patterns[gMusicEditPatternIndex].notes[gMusicEditTrack][step] = MUSIC_NO_NOTE;
       }
   } else {
-    int delta = ((int)(*(int *)(s + 0x2bf04)) + (*(int *)(s + 0x2bf14))) / 11;
-    for (int i = from; i < to; ++i)
-      if (i >= 0 && i < 32) {
+    int delta = (INT_AT(0x2bf04) + INT_AT(0x2bf14)) / DRUM_HEIGHT;
+    for (int step = from; step < to; ++step)
+      if (step >= 0 && step < MUSIC_STEPS) {
+        /* `mode` is reused as the drum row, as in the retail code. */
         mode = 0;
-        if (mode < 4) {
+        if (mode < MUSIC_DRUM_ROWS) {
           do {
-            signed char note = (s + (i - from) + mode * 16)[0x2be09];
-            if (note != -1)
+            signed char note = (editor + (step - from) + mode * 16)[CLIPBOARD_DRUMS];
+            if (note != MUSIC_NO_NOTE)
               note -= delta;
-            if (note >= -1 && note < 14)
-              (i + ((signed char *)gMusicEditSong + gMusicEditPatternIndex * 276) +
-               (mode << 5))[135] = note;
+            if (note >= MUSIC_NO_NOTE && note < DRUM_IDS)
+              gMusicEditSong->patterns[gMusicEditPatternIndex].drums[mode][step] = note;
             else
-              (i + ((signed char *)gMusicEditSong + gMusicEditPatternIndex * 276) +
-               (mode << 5))[135] = -1;
+              gMusicEditSong->patterns[gMusicEditPatternIndex].drums[mode][step] = MUSIC_NO_NOTE;
             ++mode;
-          } while (mode < 4);
+          } while (mode < MUSIC_DRUM_ROWS);
         }
       }
   }

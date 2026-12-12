@@ -3,11 +3,17 @@
 #define gMusicSong target_021a2c1c
 /* NAMES END */
 typedef unsigned char u8;
-extern "C" u8 *volatile gMusicSong;
+#include "wwdiy/music.h"
+extern "C" MusicSong *volatile gMusicSong;
 
-extern "C" void ApplySoundPatternSecondValues(u8 *s,
-                                                                 int offset) {
-  for (int i = 0; i < gMusicSong[6]; ++i) {
-    (offset + (gMusicSong + i * 276))[0x10c] = (s + i)[0x20a30];
+/* Copies one byte per pattern from the editor (+0x20a30 + pattern) into the
+ * pan of `track` in every pattern slot of gMusicSong. */
+extern "C" void ApplySoundPatternSecondValues(u8 *editor,
+                                                                int track) {
+  for (int i = 0; i < (u8)gMusicSong->pattern_slots; ++i) {
+    /* patterns[i].pan[track]; this byte-offset shape is needed to
+     * match the retail code. */
+    (track + ((u8 *)gMusicSong + i * sizeof(MusicPattern)))
+        [MUSIC_SONG_PATTERNS_OFFSET + MUSIC_PATTERN_PAN_OFFSET] = (editor + i)[0x20a30];
   }
 }

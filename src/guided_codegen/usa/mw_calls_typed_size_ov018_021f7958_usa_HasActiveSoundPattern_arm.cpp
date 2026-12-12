@@ -4,14 +4,19 @@
 #define IsSoundPatternInactive_021ed3c8 target_021ed3c8
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music.h"
 extern "C" {
-extern u8 *volatile gMusicSong;
-int IsSoundPatternInactive_021ed3c8(u8 *, int);
+/* volatile makes the compiler reload the pointer each time, as retail does. */
+extern MusicSong *volatile gMusicSong;
+int IsSoundPatternInactive_021ed3c8(MusicSong *, int);
 }
 
+/* Returns 1 if any pattern slot of the song is not inactive
+ * (IsSoundPatternInactive_021ed3c8), 0 otherwise. */
 extern "C" int HasActiveSoundPattern() {
-  for (int i = 0; i < gMusicSong[6]; ++i) {
-    if (!IsSoundPatternInactive_021ed3c8(gMusicSong, i))
+  /* (u8): retail reads the slot count unsigned. */
+  for (int slot = 0; slot < (u8)gMusicSong->pattern_slots; ++slot) {
+    if (!IsSoundPatternInactive_021ed3c8(gMusicSong, slot))
       return 1;
   }
   return 0;

@@ -1,36 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayMelodicTrackNote ov018_021eb994_usa_PlayMelodicTrackNote
-#define gMusicEditSong target_021a2c50
-#define gMusicEditPatternIndex target_021a2bac
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
+#define gMusicEditSong target_021a2c50
+#define gMusicEditPatternIndex target_021a2bac
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
-#define gMusicEditTrack target_021a2c48
-#define gMessageBank target_021a2760
-#define ConfigureScoreTouchRegion target_021ea214
-#define SetMusicSettingSpriteFrame107 target_021eae58
-#define SetMusicSettingSpriteFrame10C target_021eaeac
-#define SetPromptTextImmediate target_02039814
-#define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
-#define CopyTrackSettingsFromEditor target_021e973c
-#define PlaySoundEditorOpenCloseSound target_021e9834
-#define GetMessageString target_0200c3cc
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music.h"
 extern "C" {
-extern u8 *gMusicEditSong;
-extern int gMusicEditPatternIndex, gMusicEditTrack;
-extern u8 gMessageBank[];
-void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int),
-    SetMusicSettingSpriteFrame10C(u8 *, int), SetPromptTextImmediate(u8 *, int),
-    SetSoundEditorPanelFlags_021e6f48(u8 *, int), CopyTrackSettingsFromEditor(u8 *), PlaySoundEditorOpenCloseSound(u8 *);
-int GetMessageString(u8 *, int);
+extern MusicSong *gMusicEditSong;
+extern int gMusicEditPatternIndex;
 }
 extern "C" {
-extern int target_020c0b60;
+extern int target_020c0b60; /* tempo index, or -1 */
+/* Volume levels (0, 32, 64, 96, 127), pan offsets (-64 .. +64) and a
+ * per-key-slot value used to pick the key animation. */
 extern const u8 target_021fb128[], target_021fb13c[];
 extern const signed char target_021fb120[];
 void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
@@ -39,34 +27,45 @@ void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayer
 }
 extern "C" int _s32_div_f(int, int);
 
+/* One 0x170-byte keyboard key object per note slot, from editor +0x1d034. */
 struct W {
   u8 head[200], image[168];
 };
 
-extern "C" void PlayMelodicTrackNote(u8 *s, int seq,
+#define EDIT_PATTERN (gMusicEditSong->patterns[gMusicEditPatternIndex])
+/* Sound handle of each track, 8 bytes apart from editor +0x2348c. */
+#define TRACK_HANDLE(track) (editor + 0x2348c + (track) * 8)
+
+/* Plays note slot `note` of melodic `track` with the track's instrument
+ * from the pattern being edited: sequence archive instrument / 8, entry
+ * (instrument % 8) * 25 + note. With `solo` it plays at full volume and
+ * centre pan, otherwise with the pattern's volume (halved when editor
+ * +0x26c2 is 3) and pan. The tempo ratio is BPM / 120 in 8.8 fixed point
+ * (tempo index 6 = 120 BPM when target_020c0b60 is -1). With `animate`
+ * the key for the note is animated. */
+extern "C" void PlayMelodicTrackNote(u8 *editor, int seq,
                                                         int track, int note,
                                                         u8 animate, u8 solo) {
-  int inst = ((gMusicEditPatternIndex * 276 + gMusicEditSong) + track)[273];
-  NNS_SndArcPlayerStartSeqArcEx(s + 0x2348c + track * 8, seq, -1, -1, inst / 8,
+  int inst = (u8)EDIT_PATTERN.instrument[track];
+  NNS_SndArcPlayerStartSeqArcEx(TRACK_HANDLE(track), seq, -1, -1, inst / 8,
                   (inst % 8) * 25 + note);
   if (solo) {
-    NNS_SndPlayerSetVolume(s + 0x2348c + track * 8, 127);
-    SndPlayerSetTrackPan(s + 0x2348c + track * 8, 65535, 0);
+    NNS_SndPlayerSetVolume(TRACK_HANDLE(track), 127);
+    SndPlayerSetTrackPan(TRACK_HANDLE(track), 65535, 0);
   } else {
-    int i = ((gMusicEditPatternIndex * 276 + gMusicEditSong) + track)[263];
-    int vol = *(short *)(s + 0x26c2) == 3 ? (unsigned)target_021fb128[i] >> 1
-                                          : target_021fb128[i];
-    NNS_SndPlayerSetVolume(s + 0x2348c + track * 8, vol);
-    SndPlayerSetTrackPan(s + 0x2348c + track * 8, 65535,
-                    target_021fb120[((gMusicEditPatternIndex * 276 + gMusicEditSong) +
-                                     track)[268]]);
+    int level = (u8)EDIT_PATTERN.volume[track];
+    int vol = *(short *)(editor + 0x26c2) == 3 ? (unsigned)target_021fb128[level] >> 1
+                                               : target_021fb128[level];
+    NNS_SndPlayerSetVolume(TRACK_HANDLE(track), vol);
+    SndPlayerSetTrackPan(TRACK_HANDLE(track), 65535,
+                    target_021fb120[(u8)EDIT_PATTERN.pan[track]]);
   }
-  int t = target_020c0b60;
-  if (t == -1)
-    t = 6;
-  NNS_SndPlayerSetTempoRatio(s + 0x2348c + track * 8,
-                  _s32_div_f((t * 10 + 60) << 8, 120));
+  int tempo = target_020c0b60;
+  if (tempo == -1)
+    tempo = 6;
+  NNS_SndPlayerSetTempoRatio(TRACK_HANDLE(track),
+                  _s32_div_f((tempo * 10 + 60) << 8, 120));
   if (animate)
-    SetSpriteAnimationIndex(((W *)(s + 0x1d034))[note].image,
+    SetSpriteAnimationIndex(((W *)(editor + 0x1d034))[note].image,
                     target_021fb13c[note] * 2 + 249);
 }

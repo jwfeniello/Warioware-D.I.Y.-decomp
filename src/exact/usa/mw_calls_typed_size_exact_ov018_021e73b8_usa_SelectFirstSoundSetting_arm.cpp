@@ -7,40 +7,39 @@
 #define RefreshTrackVolumeSprite target_021eb2a8
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define PlaySoundEffect target_02005ba4
-#define ApplyTrackInstrumentToChannel target_021ebce4
+#define ApplyTrackVolumeToChannel target_021ebce4
 /* NAMES END */
 typedef unsigned char u8;
-struct Pattern {
-  u8 notes[256], first[5], second[5], third[5], pad[5];
-};
-struct Song {
-  u8 header[7];
-  Pattern patterns[1];
-};
+#include "wwdiy/music.h"
+
 extern "C" {
-extern Song *gMusicEditSong;
+extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 }
 extern "C" {
 void SetWidgetTextFromTable(u8 *, u8 *, int), RefreshTrackVolumeSprite(u8 *),
     MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int), PlaySoundEffect(u8 *, int),
-    ApplyTrackInstrumentToChannel(u8 *, int);
+    ApplyTrackVolumeToChannel(u8 *, int);
 }
 
-extern "C" void SelectFirstSoundSetting(u8 *scene,
-                                                           u8 *widget) {
-  Pattern *p = &gMusicEditSong->patterns[gMusicEditPatternIndex];
-  int idx = gMusicEditTrack;
-  u8 v = widget[0xbc];
-  u8 *f = p->first;
-  u8 old = f[idx];
-  if (old == v)
+/* Sets the volume index of the edited track in the edited pattern to the
+ * pressed button's value (byte 0xBC). If it changed, updates the label and the
+ * volume sprite, moves the cursor widget (0x20E44) onto the button and plays
+ * sound effect 14. */
+extern "C" void SelectFirstSoundSetting(u8 *editor, u8 *button) {
+  MusicPattern *pattern = &gMusicEditSong->patterns[gMusicEditPatternIndex];
+  int track = gMusicEditTrack;
+  u8 value = button[0xbc];
+  /* Read through a u8 pointer, as the retail code does. */
+  u8 *volume = (u8 *)pattern->volume;
+  u8 old = volume[track];
+  if (old == value)
     return;
-  f[idx] = v;
+  volume[track] = value;
 
-  SetWidgetTextFromTable(scene, widget, 0);
-  RefreshTrackVolumeSprite(scene);
-  MoveWidgetToAbsolutePositionAlt(scene + 0x20e44, *(short *)(widget + 20),
-                  *(short *)(widget + 22), 8, 4);
-  PlaySoundEffect(scene + 0x2347c, 14);
+  SetWidgetTextFromTable(editor, button, 0);
+  RefreshTrackVolumeSprite(editor);
+  MoveWidgetToAbsolutePositionAlt(editor + 0x20e44, *(short *)(button + 0x14),
+                                  *(short *)(button + 0x16), 8, 4);
+  PlaySoundEffect(editor + 0x2347c, 14);
 }

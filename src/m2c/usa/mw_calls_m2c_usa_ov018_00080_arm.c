@@ -3,8 +3,8 @@
 #define OpenPromptWithModeFlag_021e77bc ov018_021e77bc_usa_m2c
 #define MarkField10Dirty_021e9708 ov018_021e9708_usa_m2c
 #define ChangeSceneAndSetFlag ov018_021e9718_usa_m2c
-#define RequestSceneMode target_02002298
 #define SetSceneDirtyFlag target_020022b0
+#define RequestSceneMode target_02002298
 #define AnimatePromptTextFromTable target_02037cf8
 #define gMusicEditTrack target_021a2c48
 /* NAMES END */
@@ -18,26 +18,29 @@ typedef s32 M2C_UNK;
  RequestSceneMode();
  SetSceneDirtyFlag();
  AnimatePromptTextFromTable();
-extern s32 gMusicEditTrack;
+extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 extern s8 target_021a2b75;
 
-void OpenPromptWithModeFlag_021e77bc(void *arg0, void *arg1) {
-    M2C_UNK var_r2;
+/* Animates the prompt text for `widget`, with entry 1 of the table for the
+ * rhythm track and entry 0 for a melodic track. */
+void OpenPromptWithModeFlag_021e77bc(void *editor, void *widget) {
+    M2C_UNK entry;
 
     if (gMusicEditTrack == 4) {
-        var_r2 = 1;
+        entry = 1;
     } else {
-        var_r2 = 0;
+        entry = 0;
     }
-    AnimatePromptTextFromTable(arg0, arg1, var_r2, 0);
+    AnimatePromptTextFromTable(editor, widget, entry, 0);
 }
 
-void MarkField10Dirty_021e9708(void *arg0) {
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+/* Calls SetSceneDirtyFlag on the scene pointer at editor + 0x10. */
+void MarkField10Dirty_021e9708(void *editor) {
+    SetSceneDirtyFlag(M2C_FIELD(editor, s32 *, 0x10));
 }
 
-void ChangeSceneAndSetFlag(void *arg0) {
-    RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 0x11);
+/* Requests scene mode 0x11 and sets target_021a2b75. */
+void ChangeSceneAndSetFlag(void *editor) {
+    RequestSceneMode(M2C_FIELD(editor, s32 *, 0x10), 0x11);
     target_021a2b75 = 1;
 }
-

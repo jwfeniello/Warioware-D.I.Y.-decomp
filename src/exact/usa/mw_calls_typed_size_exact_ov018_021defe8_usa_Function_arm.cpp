@@ -15,6 +15,7 @@
 typedef unsigned char u8;
 typedef int s32;
 typedef short s16;
+#include "wwdiy/music.h"
 
 extern "C" {
 void MoveWidgetToAbsolutePositionAlt(void *p, int x, int y, int c, int d);
@@ -30,59 +31,67 @@ void UploadDrumPreviewTiles(void *self);
 }
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
-#define MODE4(self) (S->mode == 4)
-#define SEL(self, a, b) (S->mode != 4 ? (self) + (b) : (self) + (a))
+/* Widget of the rhythm panel (a) or of the melodic panel (b). */
+#define IS_RHYTHM(self) (S->track == 4)
+#define SEL(self, a, b) (S->track != 4 ? (self) + (b) : (self) + (a))
 struct VObj { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(int); };
 struct Parent { int entry; };
 typedef void (Parent::*Cb)(u8 *);
 struct Self {
     u8 pad0[0x58];
-    Parent *obj;
+    Parent *owner;            /* 0x58 receiver of onSelect */
     u8 pad1[0x38c - 0x5c];
     s32 f38c;
     u8 pad2[0x8268 - 0x390];
-    u8 *tbl;
-    s32 row;
-    s32 mode;
-    u8 v;
+    MusicSong *song;          /* 0x8268 */
+    s32 patternIndex;         /* 0x826C */
+    s32 track;                /* 0x8270 0-3 melodic, 4 rhythm */
+    u8 instrument;            /* 0x8274 chosen instrument (group * 8 + item) */
     u8 pad3[3];
     s32 f8278;
-    Cb cb;
+    Cb onSelect;              /* 0x827C */
 };
-struct Arg { u8 pad[0x14]; s16 x; s16 y; u8 pad2[0xbc-0x18]; u8 bc; };
+/* A button in the instrument grid. */
+struct Arg { u8 pad[0x14]; s16 x; s16 y; u8 pad2[0xbc-0x18]; u8 item; /* 0xBC index within the group of 8 */ };
 struct Flags { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1; };
 
-extern "C" void SelectTrackInstrument(u8 *self, u8 *arg)
+/* Handles a press on an instrument button: if it names a different
+ * instrument than the one the track uses in the current pattern
+ * (instrument[track]; for the rhythm track, index 4 reaches drum_kit), stores
+ * it in the picker, calls the owner's callback, moves the cursor widget onto
+ * the button and replays the swap animations of the panel's icons. */
+extern "C" void SelectTrackInstrument(u8 *self, u8 *button)
 {
     u8 *d;
-    int v;
+    int chosen;
     u8 *c;
     u8 *e;
     s16 sb;
-    u8 *w;
+    u8 *cursor;
     u8 *a;
     s16 sa;
     u8 *b;
 
     Self *S = (Self *)self;
-    Arg *A = (Arg *)arg;
-    v = S->v / 8;
-    if ((S->tbl + S->row * 0x114 + S->mode)[0x111] == (v = A->bc + v * 8))
+    Arg *A = (Arg *)button;
+    chosen = S->instrument / 8;
+    /* Read as unsigned (u8), as the retail code does. */
+    if ((u8)S->song->patterns[S->patternIndex].instrument[S->track] == (chosen = A->item + chosen * 8))
         return;
-    S->v = v;
+    S->instrument = chosen;
 
-    if (S->cb != 0 && S->obj != 0) {
-        (S->obj->*S->cb)(arg);
+    if (S->onSelect != 0 && S->owner != 0) {
+        (S->owner->*S->onSelect)(button);
     }
 
     {
         s16 x = A->x, y = A->y;
-        w = SEL(self, 0x7b10, 0x36a8);
-        if (((Flags *)(w + 0x20))->b3) {
-            MoveWidgetToAbsolutePositionAlt(w, x, y, 8, 4);
+        cursor = SEL(self, 0x7b10, 0x36a8);
+        if (((Flags *)(cursor + 0x20))->b3) {
+            MoveWidgetToAbsolutePositionAlt(cursor, x, y, 8, 4);
         } else {
-            SetControlPositionAndRefresh(w, x, y);
-            SetControlVisibility(w, 1);
+            SetControlPositionAndRefresh(cursor, x, y);
+            SetControlVisibility(cursor, 1);
         }
     }
 
@@ -119,7 +128,7 @@ extern "C" void SelectTrackInstrument(u8 *self, u8 *arg)
     {
         s32 k;
         s16 f = FLD(c, 0x16e, s16);
-        if (S->mode != 4) k = 0x64; else k = 0x6a;
+        if (S->track != 4) k = 0x64; else k = 0x6a;
         SetSpriteAnimationIndex(c + 0xc8, (s16)(k + f));
     }
 
@@ -128,7 +137,7 @@ extern "C" void SelectTrackInstrument(u8 *self, u8 *arg)
     {
         s32 k;
         s16 f = FLD(d, 0x16e, s16);
-        if (S->mode != 4) k = 0x66; else k = 0x6c;
+        if (S->track != 4) k = 0x66; else k = 0x6c;
         StartAnimationSimple(d + 0x24, 0x11, (s16)(k + f));
     }
 
@@ -136,7 +145,7 @@ extern "C" void SelectTrackInstrument(u8 *self, u8 *arg)
     StartAnimationSimple(e + 0x24, 0, -1);
     StartAnimationSimple(e + 0x24, 0x19, (s16)(FLD(d, 0x16e, s16) + 0x68));
 
-    if (MODE4(self)) UploadDrumPreviewTiles(self);
+    if (IS_RHYTHM(self)) UploadDrumPreviewTiles(self);
     S->f8278 = 0;
     S->f38c = -0x1e000;
 }

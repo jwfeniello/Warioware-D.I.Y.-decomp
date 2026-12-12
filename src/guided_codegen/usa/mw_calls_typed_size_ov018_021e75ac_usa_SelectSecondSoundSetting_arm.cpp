@@ -6,12 +6,14 @@
 #define SetWidgetTextFromTable target_02037c78
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define PlaySoundEffect target_02005ba4
-#define ApplyTrackInstrumentToChannel target_021ebce4
+#define ApplyTrackVolumeToChannel target_021ebce4
 #define RefreshTrackVolumeSprite target_021eb2a8
 /* NAMES END */
 typedef unsigned char u8;
+/* MusicPattern / MusicSong (wwdiy/music.h) with unsigned bytes, as this
+ * function reads them. instrument[4] is drum_kit. */
 struct Pattern {
-  u8 notes[256], first[5], second[5], third[5], pad[5];
+  u8 notes[256], volume[5], pan[5], instrument[5], extra[5];
 };
 struct Song {
   u8 header[7];
@@ -24,24 +26,29 @@ extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern "C" {
 void SetWidgetTextFromTable(u8 *, u8 *, int), RefreshTrackVolumeSprite(u8 *),
     MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int), PlaySoundEffect(u8 *, int),
-    ApplyTrackInstrumentToChannel(u8 *, int);
+    ApplyTrackVolumeToChannel(u8 *, int);
 }
 
 template <class A, class B> inline bool equalTo(const A &left, const B &right) {
   return left == right;
 }
 
-extern "C" void SelectSecondSoundSetting(u8 *scene,
-                                                            u8 *widget) {
+/* Pan picker option chosen: if the option's value (byte +0xbc of the
+ * option control) differs from the edited track's pan, highlights the
+ * option, stores the value, moves the marker control (editor +0x21a9c) to
+ * the option's position, applies the track settings to its channel and
+ * plays sound effect 14. */
+extern "C" void SelectSecondSoundSetting(u8 *editor,
+                                                            u8 *option) {
   if (equalTo(
-          gMusicEditSong->patterns[gMusicEditPatternIndex].second[gMusicEditTrack],
-          widget[0xbc]))
+          gMusicEditSong->patterns[gMusicEditPatternIndex].pan[gMusicEditTrack],
+          option[0xbc]))
     return;
-  SetWidgetTextFromTable(scene, widget, 0);
-  gMusicEditSong->patterns[gMusicEditPatternIndex].second[gMusicEditTrack] =
-      widget[0xbc];
-  MoveWidgetToAbsolutePositionAlt(scene + 0x21a9c, *(short *)(widget + 20),
-                  *(short *)(widget + 22), 8, 4);
-  ApplyTrackInstrumentToChannel(scene, gMusicEditTrack);
-  PlaySoundEffect(scene + 0x2347c, 14);
+  SetWidgetTextFromTable(editor, option, 0);
+  gMusicEditSong->patterns[gMusicEditPatternIndex].pan[gMusicEditTrack] =
+      option[0xbc];
+  MoveWidgetToAbsolutePositionAlt(editor + 0x21a9c, *(short *)(option + 20),
+                  *(short *)(option + 22), 8, 4);
+  ApplyTrackVolumeToChannel(editor, gMusicEditTrack);
+  PlaySoundEffect(editor + 0x2347c, 14);
 }

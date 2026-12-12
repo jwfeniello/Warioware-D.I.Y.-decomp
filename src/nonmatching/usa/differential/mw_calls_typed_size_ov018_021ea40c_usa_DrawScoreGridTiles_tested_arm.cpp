@@ -15,7 +15,95 @@
 #define PlaySoundEditorOpenCloseSound target_021e9834
 #define GetMessageString target_0200c3cc
 /* NAMES END */
-typedef unsigned char u8;extern "C"{extern u8*gMusicEditSong;extern int gMusicEditPatternIndex,gMusicEditTrack;extern u8 gMessageBank[];void ConfigureScoreTouchRegion(u8*),SetMusicSettingSpriteFrame107(u8*,int),SetMusicSettingSpriteFrame10C(u8*,int),SetPromptTextImmediate(u8*,int),SetSoundEditorPanelFlags_021e6f48(u8*,int),CopyTrackSettingsFromEditor(u8*),PlaySoundEditorOpenCloseSound(u8*);int GetMessageString(u8*,int);}
-typedef unsigned short u16;struct Score{signed char notes[276];};extern "C"{extern u8 target_021a0ad0[];u16*GetTilemapCellAddress(u8*,int,int);u16 GetTilemapCell(u8*,int,int);}
+typedef unsigned char u8;
+typedef unsigned short u16;
+#include "wwdiy/music.h"
 
-extern "C" void DrawScoreGridTiles(u8*s){int marks[16];int prev=0;{int i=0;if(i<16){do{marks[i]=2;++i;}while(i<16);}}signed char*p=((Score*)(gMusicEditSong+7))[gMusicEditPatternIndex].notes;if(*(short*)(s+0x26c2)==0){int page=*(int*)(s+0x2b74c);if(gMusicEditTrack!=4){for(int i=0;i<16;++i){if(*(int*)(s+0x2b754)==page+i)marks[i]=1;else if(p[gMusicEditTrack*32+page+i]==-1)marks[i]=2;else marks[i]=0;}}else for(int i=0;i<16;++i){if(*(int*)(s+0x2b754)==page+i)marks[i]=1;else if(p[page+i+224]!=-1&&p[page+i+128]!=-1)marks[i]=0;else marks[i]=2;}}u16*col=GetTilemapCellAddress(target_021a0ad0,3,1);u16 stride=*(u16*)(target_021a0ad0+10);for(int i=0;i<8;++i){int step=*(int*)(s+0x2b74c)+2*i;int sel=*(int*)(s+0x2b754);int first=prev+(step==sel?1:marks[2*i])*3;prev=(step+1==sel)?1:marks[2*i+1];int mid=(step==sel?1:marks[2*i])*3+prev;u16 a=GetTilemapCell(s+0x2588,0,first),b=GetTilemapCell(s+0x2588,1,mid),c=GetTilemapCell(s+0x2588,2,prev);u16*dst=col;for(int j=0;j<19;++j){dst[0]=a;dst[1]=b;dst[2]=c;dst+=stride;}col+=3;}}
+extern "C" {
+extern MusicSong *gMusicEditSong;
+extern int gMusicEditPatternIndex, gMusicEditTrack;
+extern u8 gMessageBank[];
+void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int), SetMusicSettingSpriteFrame10C(u8 *, int),
+    SetPromptTextImmediate(u8 *, int), SetSoundEditorPanelFlags_021e6f48(u8 *, int), CopyTrackSettingsFromEditor(u8 *),
+    PlaySoundEditorOpenCloseSound(u8 *);
+int GetMessageString(u8 *, int);
+extern u8 target_021a0ad0[];
+u16 *GetTilemapCellAddress(u8 *, int, int);
+u16 GetTilemapCell(u8 *, int, int);
+}
+
+#define VISIBLE_STEPS 16
+#define FIRST_VISIBLE_STEP (*(int *)(editor + 0x2b74c))
+#define CURSOR_STEP (*(int *)(editor + 0x2b754))
+
+/* Kinds of grid column, used to pick tiles */
+#define COLUMN_FILLED 0  /* step is full */
+#define COLUMN_CURSOR 1
+#define COLUMN_EMPTY 2
+
+/* Redraws the background tiles of the 16 visible score steps. Each step is
+ * marked as the cursor column, full or not (a melodic step is full when it
+ * has a note; a rhythm step when drum rows 0 and 3 both have a hit, which
+ * with hits packed into the lowest rows means all four); if the halfword at
+ * 0x26c2 (the entry chosen in the list at 0x25ec) is
+ * nonzero every step counts as empty. Pairs of steps are then drawn as three
+ * 19-tile-high columns into the tilemap target_021a0ad0, using tiles from
+ * the set at editor+0x2588. */
+extern "C" void DrawScoreGridTiles(u8 *editor) {
+  int marks[VISIBLE_STEPS];
+  int prev = 0;
+  {
+    int i = 0;
+    if (i < VISIBLE_STEPS) {
+      do {
+        marks[i] = COLUMN_EMPTY;
+        ++i;
+      } while (i < VISIBLE_STEPS);
+    }
+  }
+  /* The pattern is indexed as one flat byte array: writing notes[track][step]
+   * and drums[row][step] compiles differently. */
+  signed char *notes = gMusicEditSong->patterns[gMusicEditPatternIndex].notes[0];
+  if (*(short *)(editor + 0x26c2) == 0) {
+    int first = FIRST_VISIBLE_STEP;
+    if (gMusicEditTrack != 4) {
+      for (int i = 0; i < VISIBLE_STEPS; ++i) {
+        if (CURSOR_STEP == first + i)
+          marks[i] = COLUMN_CURSOR;
+        else if (notes[gMusicEditTrack * MUSIC_STEPS + first + i] == MUSIC_NO_NOTE)
+          marks[i] = COLUMN_EMPTY;
+        else
+          marks[i] = COLUMN_FILLED;
+      }
+    } else
+      for (int i = 0; i < VISIBLE_STEPS; ++i) {
+        if (CURSOR_STEP == first + i)
+          marks[i] = COLUMN_CURSOR;
+        /* drums[3][step] and drums[0][step] */
+        else if (notes[first + i + MUSIC_PATTERN_DRUMS_OFFSET + 3 * MUSIC_STEPS] != MUSIC_NO_NOTE &&
+                 notes[first + i + MUSIC_PATTERN_DRUMS_OFFSET] != MUSIC_NO_NOTE)
+          marks[i] = COLUMN_FILLED;
+        else
+          marks[i] = COLUMN_EMPTY;
+      }
+  }
+  u16 *column = GetTilemapCellAddress(target_021a0ad0, 3, 1);
+  u16 stride = *(u16 *)(target_021a0ad0 + 10);
+  for (int i = 0; i < VISIBLE_STEPS / 2; ++i) {
+    int step = FIRST_VISIBLE_STEP + 2 * i;
+    int cursor = CURSOR_STEP;
+    int left = prev + (step == cursor ? COLUMN_CURSOR : marks[2 * i]) * 3;
+    prev = (step + 1 == cursor) ? COLUMN_CURSOR : marks[2 * i + 1];
+    int mid = (step == cursor ? COLUMN_CURSOR : marks[2 * i]) * 3 + prev;
+    u16 a = GetTilemapCell(editor + 0x2588, 0, left), b = GetTilemapCell(editor + 0x2588, 1, mid),
+        c = GetTilemapCell(editor + 0x2588, 2, prev);
+    u16 *dst = column;
+    for (int j = 0; j < 19; ++j) {
+      dst[0] = a;
+      dst[1] = b;
+      dst[2] = c;
+      dst += stride;
+    }
+    column += 3;
+  }
+}

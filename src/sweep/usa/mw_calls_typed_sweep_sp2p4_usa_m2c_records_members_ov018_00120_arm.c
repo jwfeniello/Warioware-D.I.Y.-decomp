@@ -15,82 +15,42 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/music.h"
 
-struct Data_StopSoundHandle_02005be0_arg0 {
-    u8 padding_0[4];
-    u8 field_4;
-};
-struct Data_SetSpriteAnimationIndex_arg0 {
-    u8 padding_0[28];
-    u32 field_1c;
-    u8 padding_20[12];
-    u32 field_2c;
-    u8 padding_30[72];
-    s16 field_78;
-};
-struct Data_SetPromptTextImmediate_arg0 {
-    u8 padding_0[9168];
-    u32 field_23d0;
-    u32 field_23d4;
-};
-struct Data_func_ov018_021e9834_arg0 {
-    u8 padding_0[178016];
-    u8 field_2b760;
-    u8 field_2b761;
-};
-struct Data_func_ov018_021e9fbc_arg0 {
-    u8 padding_0[178018];
-    u8 field_2b762;
-};
-struct Data_func_ov018_021ea0ec_arg0 {
-    u8 padding_0[11704];
-    u8 field_2db8;
-    u8 padding_2db9[371];
-    u8 field_2f2c;
-    u8 padding_2f2d[3899];
-    u8 field_3e68;
-    u8 padding_3e69[367];
-    u8 field_3fd8;
-    u8 padding_3fd9[367];
-    u8 field_4148;
-    u8 padding_4149[367];
-    u8 field_42b8;
-    u8 padding_42b9[160907];
-    u32 field_2b744;
-    u8 padding_2b748[2000];
-    u32 field_2bf18;
-    u32 field_2bf1c;
-    u32 field_2bf20;
-};
 extern s32 gMessageBank;
 extern s32 gMusicEditTrack;
-s8 * GetMessageString(M2C_UNK *, s32);
+s8 *GetMessageString(s32 *, s32);
 void PlaySoundEffect(void *, s32);
-void StopSoundHandle_02005be0(struct Data_StopSoundHandle_02005be0_arg0 *, s32);
-void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
-void SetPromptTextImmediate(struct Data_SetPromptTextImmediate_arg0 *, s32);
-void MemCopyAsm(u16 *, u32, u32);
-void PlaySoundEditorOpenCloseSound(struct Data_func_ov018_021e9834_arg0 *);
+void StopSoundHandle_02005be0(void *, s32);
+void SetSpriteAnimationIndex(void *, s16);
+void SetPromptTextImmediate(void *, s32);
+void MemCopyAsm(void *, u32, u32);
+void PlaySoundEditorOpenCloseSound(void *);
 void ShowEditorPromptMessage(void *);
-void ClearScoreSelection(struct Data_func_ov018_021ea0ec_arg0 *);
+void ClearScoreSelection(void *);
 
-void RevertPendingScoreEdit(struct Data_func_ov018_021e9fbc_arg0 *arg0) {
-    if (arg0->field_2b762 == 0) {
-        ShowEditorPromptMessage(arg0);
+#define PATTERN_COPY_A 0x2B9A9
+#define PATTERN_COPY_C 0x2BCE5
+#define EDIT_PENDING 0x2B762 /* byte: probably set while an edit can be reverted */
+
+/* Without a pending edit, just shows the editor prompt. Otherwise stops the
+ * sound at 0x23484, plays sound 8, shows message 0x130065, copies pattern
+ * buffer C over buffer A, clears the pending flag and clears the selection.
+ * Then sets the edited track's sprite at 0x51f4. */
+void RevertPendingScoreEdit(u8 *editor) {
+    if (editor[EDIT_PENDING] == 0) {
+        ShowEditorPromptMessage(editor);
     } else {
-        StopSoundHandle_02005be0((struct Data_StopSoundHandle_02005be0_arg0 *) (&arg0->padding_0[0x84] + 0x23400), 0);
-        PlaySoundEffect(&arg0->padding_0[0x7C] + 0x23400, 8);
-        SetPromptTextImmediate((struct Data_SetPromptTextImmediate_arg0 *) arg0, (s32) GetMessageString(&gMessageBank, 0x130065));
-        MemCopyAsm((u16 *) (&arg0->padding_0[0xE5] + 0x2BC00), (u32) (((void *)arg0) + 0x2B9A9), 0x114U);
-        arg0->field_2b762 = 0;
-        PlaySoundEditorOpenCloseSound((struct Data_func_ov018_021e9834_arg0 *) arg0);
-        ClearScoreSelection((struct Data_func_ov018_021ea0ec_arg0 *) arg0);
+        StopSoundHandle_02005be0(editor + 0x23484, 0);
+        PlaySoundEffect(editor + 0x2347C, 8);
+        SetPromptTextImmediate(editor, (s32)GetMessageString(&gMessageBank, 0x130065));
+        MemCopyAsm(editor + PATTERN_COPY_C, (u32)(editor + PATTERN_COPY_A), sizeof(MusicPattern));
+        editor[EDIT_PENDING] = 0;
+        PlaySoundEditorOpenCloseSound(editor);
+        ClearScoreSelection(editor);
     }
-    SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0x1F4] + 0x5000), (s16) ((gMusicEditTrack * 3) + 0x114));
+    SetSpriteAnimationIndex(editor + 0x51F4, (s16)((gMusicEditTrack * 3) + 0x114));
 }
-

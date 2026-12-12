@@ -10,6 +10,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMusicEditTrack target_021a2c48
 #define _s32_div_f target_020b3f68
+#define IsSoundSlotEnabled target_021ec084
 #define FillBufferRange target_01ff8398
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
@@ -23,113 +24,141 @@
 #define UpdateSoundPanelSelectionFlag target_021eb4fc
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define IsSoundSlotEnabled target_021ec084
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- FillBufferRange();
- PlaySoundEffect();
- StopSoundHandle_02005be0();
- SetSpriteAnimationIndex();
- SetControlVisibility();
- SetAnimationActive();
- SetEntryAnimation();
- GetSpriteTileOffsetForEngine();
- SetPromptTextImmediate();
- target_021ea0ec();
- SetMusicSettingSpriteFrame107();
- SetMusicSettingSpriteFrame10C();
- UpdateNoteSelectionHighlight_021eaf3c();
- UpdateSoundPanelSelectionFlag();
+FillBufferRange();
+PlaySoundEffect();
+StopSoundHandle_02005be0();
+SetSpriteAnimationIndex();
+SetControlVisibility();
+SetAnimationActive();
+SetEntryAnimation();
+GetSpriteTileOffsetForEngine();
+SetPromptTextImmediate();
+target_021ea0ec();
+SetMusicSettingSpriteFrame107();
+SetMusicSettingSpriteFrame10C();
+UpdateNoteSelectionHighlight_021eaf3c();
+UpdateSoundPanelSelectionFlag();
 extern M2C_UNK gMessageBank;
 extern s32 gMusicEditTrack;
 s32 GetMessageString();
 s32 _s32_div_f();
 s32 IsSoundSlotEnabled();
 
-void ShowEditorPromptMessage(void *arg0) {
-    PlaySoundEffect(((void *)arg0) + 0x2347C, 6);
-    SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0x130063));
-    target_021ea0ec(arg0);
-    SetSpriteAnimationIndex(((void *)arg0) + 0x51F4, (s16) ((gMusicEditTrack * 3) + 0x114));
+#define INT_AT(o) (*(s32 *)(editor + (o)))
+#define SHORT_AT(o) (*(s16 *)(editor + (o)))
+/* Flags byte at +0x2c of the 0x170-byte control at `control`. */
+#define CONTROL_FLAGS(control) (*(u8 *)(editor + (control) + 0x2C))
+
+#define SELECTION_TRACK INT_AT(0x2BF18) /* -1 when nothing is selected */
+#define SELECTION_START INT_AT(0x2BF1C)
+#define SELECTION_END INT_AT(0x2BF20)
+#define EDIT_MODE INT_AT(0x2B744)
+#define FIRST_VISIBLE_STEP INT_AT(0x2B74C)
+/* Playback position: 0x7800 per step, so 0xf0000 per pattern. */
+#define PLAY_POSITION INT_AT(0x2BE60)
+#define POSITION_PER_STEP 0x7800
+
+/* Plays sound 6, shows message 0x130063, clears the selection and sets the
+ * edited track's sprite at 0x51f4. */
+void ShowEditorPromptMessage(u8 *editor) {
+    PlaySoundEffect(editor + 0x2347C, 6);
+    SetPromptTextImmediate(editor, GetMessageString(&gMessageBank, 0x130063));
+    target_021ea0ec(editor);
+    SetSpriteAnimationIndex(editor + 0x51F4, (s16)((gMusicEditTrack * 3) + 0x114));
 }
 
-void ClearScoreSelection(void *arg0) {
-    StopSoundHandle_02005be0(((void *)arg0) + 0x23484, 0);
-    M2C_FIELD(arg0, s32 *, 0x2BF18) = -1;
-    M2C_FIELD(arg0, s32 *, 0x2BF1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF20) = 0;
-    M2C_FIELD(arg0, u8 *, 0x2DB8) = (u8) ((M2C_FIELD(arg0, u8 *, 0x2DB8) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0x2F2C) = (u8) ((M2C_FIELD(arg0, u8 *, 0x2F2C) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0x3FD8) = (u8) (M2C_FIELD(arg0, u8 *, 0x3FD8) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x4148) = (u8) (M2C_FIELD(arg0, u8 *, 0x4148) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x42B8) = (u8) (M2C_FIELD(arg0, u8 *, 0x42B8) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x3E68) = (u8) ((M2C_FIELD(arg0, u8 *, 0x3E68) & ~1) | 1);
-    UpdateNoteSelectionHighlight_021eaf3c(arg0);
-    FillBufferRange(((void *)arg0) + 0x2BE78, 0);
-    GetSpriteTileOffsetForEngine(((void *)arg0) + 0x2BE6C);
-    M2C_FIELD(arg0, s32 *, 0x2B744) = 4;
-    UpdateSoundPanelSelectionFlag(arg0);
+/* Stops the sound at 0x23484, clears the note selection (no track, empty
+ * range), sets or clears bit 0 of the flags of several controls, redraws
+ * the selection highlight, resets the buffers at 0x2be78/0x2be6c and sets
+ * the edit mode to 4. */
+void ClearScoreSelection(u8 *editor) {
+    StopSoundHandle_02005be0(editor + 0x23484, 0);
+    SELECTION_TRACK = -1;
+    SELECTION_START = 0;
+    SELECTION_END = 0;
+    CONTROL_FLAGS(0x2D8C) = (u8)((CONTROL_FLAGS(0x2D8C) & ~1) | 1);
+    CONTROL_FLAGS(0x2F00) = (u8)((CONTROL_FLAGS(0x2F00) & ~1) | 1);
+    CONTROL_FLAGS(0x3FAC) &= ~1;
+    CONTROL_FLAGS(0x411C) &= ~1;
+    CONTROL_FLAGS(0x428C) &= ~1;
+    CONTROL_FLAGS(0x3E3C) = (u8)((CONTROL_FLAGS(0x3E3C) & ~1) | 1);
+    UpdateNoteSelectionHighlight_021eaf3c(editor);
+    FillBufferRange(editor + 0x2BE78, 0);
+    GetSpriteTileOffsetForEngine(editor + 0x2BE6C);
+    EDIT_MODE = 4;
+    UpdateSoundPanelSelectionFlag(editor);
 }
 
-void UpdateTrackSelectorSprite(void *arg0) {
-    SetSpriteAnimationIndex(((void *)arg0) + 0x51F4, (s16) ((gMusicEditTrack * 3) + 0x114));
-    M2C_FIELD(arg0, s16 *, 0x4E62) = (s16) (((gMusicEditTrack + M2C_FIELD(arg0, s32 *, 0x2B774)) * 0xD) - 0xC);
+/* Sets the edited track's sprite at 0x51f4 and moves the halfword at 0x4e62
+ * to (track + int at 0x2b774) * 13 - 12. */
+void UpdateTrackSelectorSprite(u8 *editor) {
+    SetSpriteAnimationIndex(editor + 0x51F4, (s16)((gMusicEditTrack * 3) + 0x114));
+    SHORT_AT(0x4E62) = (s16)(((gMusicEditTrack + INT_AT(0x2B774)) * 13) - 12);
 }
 
-void UpdatePlayheadSprites(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 var_r1;
+/* Places the playhead sprites from the playback position: two on the
+ * pattern overview (192 pixels per pattern, from x 32) and one on the score
+ * (12 pixels per step, relative to the first visible step, from x 24). The
+ * control at 0xa884 is shown only while the position is not negative. */
+void UpdatePlayheadSprites(u8 *editor) {
+    s32 x;
+    s32 x2;
+    s32 x3;
+    s32 visible;
 
-    temp_r0 = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x2BE60) * 0xC0, 0xF0);
-    M2C_FIELD(arg0, s16 *, 0x6508) = (s16) (((s32) (temp_r0 + ((u32) (temp_r0 >> 0xB) >> 0x14)) >> 0xC) + 0x20);
-    temp_r0_2 = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x2BE60) * 0xC0, 0xF0);
-    M2C_FIELD(arg0, s16 *, 0xA898) = (s16) (((s32) (temp_r0_2 + ((u32) (temp_r0_2 >> 0xB) >> 0x14)) >> 0xC) + 0x20);
-    temp_r0_3 = _s32_div_f((M2C_FIELD(arg0, s32 *, 0x2BE60) - (M2C_FIELD(arg0, s32 *, 0x2B74C) * 0x7800)) * 0x180, 0xF0);
-    M2C_FIELD(arg0, s16 *, 0x5E70) = (s16) (((s32) (temp_r0_3 + ((u32) (temp_r0_3 >> 0xB) >> 0x14)) >> 0xC) + 0x18);
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x2BE60) >= 0) {
-        var_r1 = 1;
+    x = _s32_div_f(PLAY_POSITION * 192, 240);
+    SHORT_AT(0x6508) = (s16)((x / 4096) + 32);
+    x2 = _s32_div_f(PLAY_POSITION * 192, 240);
+    SHORT_AT(0xA898) = (s16)((x2 / 4096) + 32);
+    x3 = _s32_div_f((PLAY_POSITION - (FIRST_VISIBLE_STEP * POSITION_PER_STEP)) * 384, 240);
+    SHORT_AT(0x5E70) = (s16)((x3 / 4096) + 24);
+    if (PLAY_POSITION >= 0) {
+        visible = 1;
     } else {
-        var_r1 = 0;
+        visible = 0;
     }
-    SetControlVisibility((s32) (((void *)arg0) + 0xA884), var_r1);
+    SetControlVisibility((s32)(editor + 0xA884), visible);
 }
 
-void HideScoreControlsWhileBusy(void *arg0) {
+/* If IsSoundSlotEnabled returns nonzero: hides the lists and controls at
+ * 0x25ec, 0x3e3c, 0x39ec and 0x3b5c, sets frame 1 on the entry at 0x359c and
+ * on the volume and pan sprites, clears three ints and hides the sprite at
+ * 0xad9c and the control at 0xae44. */
+void HideScoreControlsWhileBusy(u8 *editor) {
     if (IsSoundSlotEnabled() == 0) {
         return;
     }
-    SetControlVisibility(((void *)arg0) + 0x25EC, 0);
-    SetControlVisibility(((void *)arg0) + 0x3E3C, 0);
-    SetControlVisibility(((void *)arg0) + 0x39EC, 0);
-    SetControlVisibility(((void *)arg0) + 0x3B5C, 0);
-    SetEntryAnimation(((void *)arg0) + 0x359C, 0U, 1);
-    SetMusicSettingSpriteFrame107(arg0, 1);
-    SetMusicSettingSpriteFrame10C(arg0, 1);
-    M2C_FIELD(arg0, s32 *, 0x3690) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3800) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3970) = 0;
-    SetSpriteAnimationIndex(((void *)arg0) + 0xAD9C, -1);
-    SetControlVisibility((s32) (((void *)arg0) + 0xAE44), 0);
+    SetControlVisibility(editor + 0x25EC, 0);
+    SetControlVisibility(editor + 0x3E3C, 0);
+    SetControlVisibility(editor + 0x39EC, 0);
+    SetControlVisibility(editor + 0x3B5C, 0);
+    SetEntryAnimation(editor + 0x359C, 0U, 1);
+    SetMusicSettingSpriteFrame107(editor, 1);
+    SetMusicSettingSpriteFrame10C(editor, 1);
+    INT_AT(0x3690) = 0;
+    INT_AT(0x3800) = 0;
+    INT_AT(0x3970) = 0;
+    SetSpriteAnimationIndex(editor + 0xAD9C, -1);
+    SetControlVisibility((s32)(editor + 0xAE44), 0);
 }
 
-void SetSoundEditorFlagAndControlVisibility(void *arg0, s8 arg1) {
-    M2C_UNK var_r1;
+/* Stores `flag` at 0x2b779 and makes the control at 0x32bc active only when
+ * it is zero. */
+void SetSoundEditorFlagAndControlVisibility(u8 *editor, s8 flag) {
+    M2C_UNK active;
 
-    M2C_FIELD(arg0, s8 *, 0x2B779) = arg1;
-    if (!(arg1 & 0xFF)) {
-        var_r1 = 1;
+    editor[0x2B779] = flag;
+    if (!(flag & 0xFF)) {
+        active = 1;
     } else {
-        var_r1 = 0;
+        active = 0;
     }
-    SetAnimationActive(((void *)arg0) + 0x32BC, var_r1);
+    SetAnimationActive(editor + 0x32BC, active);
 }
-

@@ -14,9 +14,63 @@
 #define GetMessageString target_0200c3cc
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned char u8;extern "C"{extern u8*gMusicEditSong;extern int gMusicEditPatternIndex,gMusicEditTrack;extern u8 gMessageBank[];void ConfigureScoreTouchRegion(u8*),SetMusicSettingSpriteFrame107(u8*,int),SetMusicSettingSpriteFrame10C(u8*,int),SetPromptTextImmediate(u8*,int),SetSoundEditorPanelFlags_021e6f48(u8*,int),CopyTrackSettingsFromEditor(u8*),PlaySoundEditorOpenCloseSound(u8*);int GetMessageString(u8*,int);}
-struct W{u8 bytes[368];};extern "C"{void SetSpriteAnimationIndex(u8*,short),SetControlVisibility(u8*,int);}
-extern "C" const short target_021fb100[];
-struct Score{signed char data[276];};
+typedef unsigned char u8;
+#include "wwdiy/music.h"
 
-extern "C" void ov018_021eac94_usa_RefreshPatternOverview_v0(u8*s){signed char* p;for(int col=0;col<8;++col){for(int row=0;row<4;++row){int mask=0; p=(((Score*)(gMusicEditSong+7))[gMusicEditPatternIndex].data);for(int bit=3;bit>=0;--bit){mask<<=1;if((p+col*4+row*32)[bit]!=-1)mask|=1;}u8*w=((W*)(s+0x6214))[col+(row*8+4)].bytes;SetSpriteAnimationIndex(w+200,mask+target_021fb100[row]);w[32]&=~16;}int mask=0; p=(((Score*)(gMusicEditSong+7))[gMusicEditPatternIndex].data);for(int bit=3;bit>=0;--bit){mask<<=1;int lane;int step=bit+(col<<2);signed char*cell=step+p;for(lane=0;lane<4;++lane)if((((signed char*)cell)+(lane<<5))[128]!=-1)break;if(lane!=4)mask|=1;}u8*w=((W*)(s+0x6214))[col+36].bytes;SetSpriteAnimationIndex(w+200,mask+126);w[32]&=~16;}}
+extern "C" {
+extern MusicSong *gMusicEditSong;
+extern int gMusicEditPatternIndex, gMusicEditTrack;
+extern u8 gMessageBank[];
+void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int), SetMusicSettingSpriteFrame10C(u8 *, int),
+    SetPromptTextImmediate(u8 *, int), SetSoundEditorPanelFlags_021e6f48(u8 *, int), CopyTrackSettingsFromEditor(u8 *),
+    PlaySoundEditorOpenCloseSound(u8 *);
+int GetMessageString(u8 *, int);
+}
+/* A 368-byte control: flags byte at +32, sprite at +200. */
+struct Widget {
+  u8 bytes[368];
+};
+extern "C" {
+void SetSpriteAnimationIndex(u8 *, short), SetControlVisibility(u8 *, int);
+extern const short target_021fb100[]; /* first animation per melodic track */
+}
+
+#define OVERVIEW_WIDGETS 0x6214
+
+/* Updates the pattern overview: for each of the 8 beats of the edited
+ * pattern, sets one sprite per melodic track to a 4-bit mask of which steps
+ * of the beat hold a note (bit 3 = first step), and one sprite for the
+ * rhythm track where a bit is set if any drum row has a hit at that step. */
+extern "C" void ov018_021eac94_usa_RefreshPatternOverview_v0(u8 *editor) {
+  signed char *notes;
+  for (int beat = 0; beat < 8; ++beat) {
+    for (int track = 0; track < MUSIC_MELODIC_TRACKS; ++track) {
+      int mask = 0;
+      notes = gMusicEditSong->patterns[gMusicEditPatternIndex].notes[0];
+      for (int bit = 3; bit >= 0; --bit) {
+        mask <<= 1;
+        if ((notes + beat * 4 + track * MUSIC_STEPS)[bit] != MUSIC_NO_NOTE)
+          mask |= 1;
+      }
+      u8 *w = ((Widget *)(editor + OVERVIEW_WIDGETS))[beat + (track * 8 + 4)].bytes;
+      SetSpriteAnimationIndex(w + 200, mask + target_021fb100[track]);
+      w[32] &= ~16;
+    }
+    int mask = 0;
+    notes = gMusicEditSong->patterns[gMusicEditPatternIndex].notes[0];
+    for (int bit = 3; bit >= 0; --bit) {
+      mask <<= 1;
+      int row;
+      int step = beat * 4 + bit;
+      signed char *cell = notes + step;
+      for (row = 0; row < MUSIC_DRUM_ROWS; ++row)
+        if ((cell + row * MUSIC_STEPS)[MUSIC_PATTERN_DRUMS_OFFSET] != MUSIC_NO_NOTE) /* drums[row][step] */
+          break;
+      if (row != MUSIC_DRUM_ROWS)
+        mask |= 1;
+    }
+    u8 *w = ((Widget *)(editor + OVERVIEW_WIDGETS))[beat + 36].bytes;
+    SetSpriteAnimationIndex(w + 200, mask + 126);
+    w[32] &= ~16;
+  }
+}

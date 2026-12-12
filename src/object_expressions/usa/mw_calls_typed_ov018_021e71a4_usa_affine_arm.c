@@ -12,39 +12,40 @@
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define ConfigureScoreTouchRegion target_021ea214
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music.h"
 
 extern s32 gMessageBank;
 extern s32 gMusicEditPatternIndex;
 extern s32 gMusicEditTrack;
-extern s32 gMusicEditSong;
-s8 * GetMessageString(M2C_UNK *, s32);
+extern MusicSong *gMusicEditSong;
+s8 *GetMessageString(s32 *, s32);
 void SetPromptTextImmediate(void *, s32);
 void CopySoundTrackIcon(void *, void *);
 void UploadDrumPreviewTiles(void *);
 void SetSoundEditorPanelFlags_021e6f48(void *, s32);
 void ConfigureScoreTouchRegion(void *);
 
-void CommitTrackInstrumentSelection(void *arg0) {
-    s32 var_r0;
+/* Stores the instrument chosen in the editor (int at 0x2b76c) as the edited
+ * track's instrument in the edited pattern (for the rhythm track this is the
+ * drum kit), updates the track icon (and the drum preview tiles), and shows
+ * message 0x130040 (0x130041 for the rhythm track). */
+void CommitTrackInstrumentSelection(u8 *editor) {
+    s32 isRhythm;
 
-    M2C_FIELD(((u8 *)(((gMusicEditPatternIndex * 0x114) + gMusicEditSong)) + (s32)(gMusicEditTrack)), s8 *, 0x111) = (s8) M2C_FIELD(arg0, s32 *, 0x2B76C);
-    ConfigureScoreTouchRegion(arg0);
-    CopySoundTrackIcon(arg0 + 0x234B4, arg0 + 0x359C);
+    gMusicEditSong->patterns[gMusicEditPatternIndex].instrument[gMusicEditTrack] = (s8)*(s32 *)(editor + 0x2B76C);
+    ConfigureScoreTouchRegion(editor);
+    CopySoundTrackIcon(editor + 0x234B4, editor + 0x359C);
     if (gMusicEditTrack == 4) {
-        UploadDrumPreviewTiles(arg0 + 0x234B4);
+        UploadDrumPreviewTiles(editor + 0x234B4);
     }
     if (gMusicEditTrack == 4) {
-        var_r0 = 1;
+        isRhythm = 1;
     } else {
-        var_r0 = 0;
+        isRhythm = 0;
     }
-    SetPromptTextImmediate(arg0, (s32) GetMessageString(&gMessageBank, var_r0 + 0x130040));
-    SetSoundEditorPanelFlags_021e6f48(arg0, 0);
+    SetPromptTextImmediate(editor, (s32)GetMessageString(&gMessageBank, isRhythm + 0x130040));
+    SetSoundEditorPanelFlags_021e6f48(editor, 0);
 }
-

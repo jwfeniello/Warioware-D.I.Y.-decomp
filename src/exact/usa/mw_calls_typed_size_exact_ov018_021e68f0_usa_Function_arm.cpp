@@ -40,34 +40,41 @@ struct Vec { u32 x, y; };
 #define SETBIT0(p, m) (FLD(p, 0x2c, u8) = (FLD(p, 0x2c, u8) & ~1) | (m))
 #define SAY(id) AnimatePromptText(self, GetMessageString(gMessageBank, (id)), 0)
 
-extern "C" void ToggleSoundSubPanel(u8 *self, int arg)
+/* Toggles bit 0 of byte 0x2C of three panel widgets (0x4B6C, 0x4CDC, 0x4E4C)
+ * and, unless editor field 0x26C2 is 2 or 3, of three more (0x359C, 0x370C,
+ * 0x387C). Refused with a prompt (messages 0x130055/0x130056) and sound 3
+ * when the bit is set and field 0x26C2 is 3, or when pressed by a button while
+ * field 0x2B774 is 1 and the rhythm track is being edited. When the bit was
+ * set, the three panel widgets are animated by 0x46 - 13 * field 0x2B774.
+ * `button` is 0 when not called from a button press. */
+extern "C" void ToggleSoundSubPanel(u8 *self, int button)
 {
     u8 *a = self + 0x4b6c;
     u8 *b = self + 0x4e4c;
     u8 *c = self + 0x4cdc;
     u8 *p, *q, *r;
-    int off;
+    int newBit;
     u32 m;
     s16 h;
     s16 kind;
 
-    off = !FLD(a, 0x2c, Bits).b0;
+    newBit = !FLD(a, 0x2c, Bits).b0;
     if (FLD(self, 0x4fdd, Bits).b4)
         return;
-    if (!off && FLD(self, 0x26c2, s16) == 3) {
+    if (!newBit && FLD(self, 0x26c2, s16) == 3) {
         SAY(0x130055);
         PlaySoundEffect(self + 0x2347c, 3);
         return;
     }
-    if (arg != 0 && FLD(self, 0x2b774, s32) == 1 && gMusicEditTrack == 4) {
+    if (button != 0 && FLD(self, 0x2b774, s32) == 1 && gMusicEditTrack == 4) {
         SAY(0x130056);
         PlaySoundEffect(self + 0x2347c, 3);
         return;
     }
-    if (arg != 0)
-        ActivateButtonAndPlaySound(self, arg, 0, 1, 0);
-    if (off) {
-        if (arg != 0) {
+    if (button != 0)
+        ActivateButtonAndPlaySound(self, button, 0, 1, 0);
+    if (newBit) {
+        if (button != 0) {
             SAY(0x130000);
             PlaySoundEffect(self + 0x2347c, 8);
         }
@@ -83,7 +90,7 @@ extern "C" void ToggleSoundSubPanel(u8 *self, int arg)
         StartWidgetMotionDefault(c + 0x24, 0, -1, 0, 0, 4);
         StartWidgetMotionDefault(c + 0x24, 8, -1, 0, h, 0);
         UpdateTrackSelectorSprite(self);
-        if (arg != 0)
+        if (button != 0)
             SAY(0x130059);
         SetEntryAnimation(self + 0x4cdc, 0, 0);
     }
@@ -91,7 +98,7 @@ extern "C" void ToggleSoundSubPanel(u8 *self, int arg)
     SetSpriteAnimationIndex(self + 0x51f4, (s16)(gMusicEditTrack * 3 + 0x115));
     SetControlVisibility(self + 0x4cdc, 1);
 
-    m = off & 1;
+    m = newBit & 1;
     FLD(a, 0x20, u8) |= 0x80;
     SETBIT0(a, m);
     SETBIT0(b, m);

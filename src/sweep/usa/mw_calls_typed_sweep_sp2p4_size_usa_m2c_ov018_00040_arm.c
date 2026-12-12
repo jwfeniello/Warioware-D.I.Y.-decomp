@@ -4,35 +4,38 @@
 #define CopyTilemapRectangle target_0200906c
 #define gMusicEditTrack target_021a2c48
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- CopyTilemapRectangle();
+CopyTilemapRectangle();
 extern M2C_UNK target_021a0ae4;
 extern s32 gMusicEditTrack;
 
-void RedrawScoreGridAndHideNotes(s32 arg0) {
-    s32 temp_r3;
-    s32 var_ip;
-    u8 temp_r1;
-    void *var_r1;
+#define NOTE_WIDGETS 0xB08C /* 127 note sprite controls of 0x170 bytes */
+#define WIDGET_SIZE 0x170
+
+/* Copies the score background (the melodic or the rhythm version, from
+ * editor + 0x259c or 0x25b0) into the tilemap target_021a0ae4, then clears
+ * bit 0 of the byte at +0x40 of each note sprite control. */
+void RedrawScoreGridAndHideNotes(u8 *editor) {
+    u8 *widget;
+    s32 i;
+    u8 flags;
+    void *tiles;
 
     if (gMusicEditTrack != 4) {
-        var_r1 = arg0 + 0x259C;
+        tiles = editor + 0x259C;
     } else {
-        var_r1 = arg0 + 0x25B0;
+        tiles = editor + 0x25B0;
     }
-    CopyTilemapRectangle(&target_021a0ae4, 2, 1, 0x1C, 0x13, var_r1, 0, 0);
-    var_ip = 0;
+    CopyTilemapRectangle(&target_021a0ae4, 2, 1, 0x1C, 0x13, tiles, 0, 0);
+    i = 0;
     do {
-        temp_r3 = (var_ip * 0x170) + (arg0 + 0xB08C);
-        temp_r1 = M2C_FIELD(temp_r3, u8 *, 0x40);
-        var_ip += 1;
-        M2C_FIELD(temp_r3, s8 *, 0x40) = (s8) (temp_r1 & ~1);
-    } while (var_ip < 0x7F);
+        widget = (i * WIDGET_SIZE) + (editor + NOTE_WIDGETS);
+        flags = widget[0x40];
+        i += 1;
+        widget[0x40] = flags & ~1;
+    } while (i < 0x7F);
 }
-

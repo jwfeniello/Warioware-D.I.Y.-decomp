@@ -37,31 +37,38 @@ void ClampInt_021de4e0(int *, int, int),
     PlayDrumTrackNote(u8 *, int, int, int, int);
 }
 
-extern "C" void PlayTouchedKeyboardNote(u8 *s, u8 *w) {
-  int id = w[30];
-  short origin = *(short *)(w + 16);
-  short dx = *GetTouchHistoryEntry(target_020c97d8, id) - origin;
-  short y = GetTouchYRelative_021e6d90(w, id);
+/* Plays the key under the stylus on the on-screen keyboard. The touch's
+ * height above y = 76 picks the key: 6 px per note slot (0-24) on a melodic
+ * track, 11 px per drum (0-13) on the rhythm track. On a melodic track, a
+ * touch at or right of the keyboard's x origin on a slot whose
+ * target_021fb13c entry is >= 3 moves to the slot below (lower 4 px of the
+ * slot) or above. The note plays only when it differs from the last one
+ * (editor +0x2b75c). */
+extern "C" void PlayTouchedKeyboardNote(u8 *editor, u8 *keyboard) {
+  int touch = keyboard[30];
+  short origin = *(short *)(keyboard + 16);
+  short dx = *GetTouchHistoryEntry(target_020c97d8, touch) - origin;
+  short y = GetTouchYRelative_021e6d90(keyboard, touch);
   if (gMusicEditTrack != 4) {
-    int h = 76 - y;
-    int note = h / 6;
+    int height = 76 - y;
+    int note = height / 6;
     ClampInt_021de4e0(&note, 0, 24);
     if (target_021fb13c[note] >= 3 && dx >= 0) {
-      if (h - note * 6 <= 3)
+      if (height - note * 6 <= 3)
         --note;
       else
         ++note;
     }
-    if (note != *(int *)(s + 0x2b75c)) {
-      *(int *)(s + 0x2b75c) = note;
-      PlayMelodicTrackNote(s, 16, gMusicEditTrack, note, 1, 1);
+    if (note != *(int *)(editor + 0x2b75c)) {
+      *(int *)(editor + 0x2b75c) = note;
+      PlayMelodicTrackNote(editor, 16, gMusicEditTrack, note, 1, 1);
     }
   } else {
     int drum = (76 - y) / 11;
     ClampInt_021de4e0(&drum, 0, 13);
-    if (drum != *(int *)(s + 0x2b75c)) {
-      *(int *)(s + 0x2b75c) = drum;
-      PlayDrumTrackNote(s, 16, drum, 1, 1);
+    if (drum != *(int *)(editor + 0x2b75c)) {
+      *(int *)(editor + 0x2b75c) = drum;
+      PlayDrumTrackNote(editor, 16, drum, 1, 1);
     }
   }
 }

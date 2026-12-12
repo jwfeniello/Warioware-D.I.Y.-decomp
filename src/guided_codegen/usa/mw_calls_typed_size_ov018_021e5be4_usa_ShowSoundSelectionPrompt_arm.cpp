@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSoundSelectionPrompt_021e5be4 ov018_021e5be4_usa_ShowSoundSelectionPrompt
+#define gMusicEditTrack target_021a2c48
+#define IsSoundSlotEnabled target_021ec084
+#define gMessageBank target_021a2760
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
-#define gMusicEditTrack target_021a2c48
-#define gMessageBank target_021a2760
-#define IsSoundSlotEnabled target_021ec084
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetMusicSettingSpriteFrame107 target_021eae58
@@ -18,9 +18,11 @@
 /* NAMES END */
 
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
+#include "wwdiy/music.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00, target_02207820[];
-extern u8 gMessageBank[], *gMusicEditSong;
+extern u8 gMessageBank[];
+extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern short target_0220839a[], target_0220839c[];
 int IsSoundSlotEnabled(u8 *), GetMessageString(u8 *, int);
@@ -34,6 +36,15 @@ void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), SetMusicSettingSprit
     SetControlPositionAndRefresh(u8 *, short, short);
 void RefreshTrackVolumeSprite(u8 *);
 }
+
+#define EDIT_PATTERN (gMusicEditSong->patterns[gMusicEditPatternIndex])
+
+/* Opens the volume picker for the edited track, unless IsSoundSlotEnabled.
+ * The selection (editor +0x2b76c) starts at the track's volume index 0-4.
+ * The option control for it (0x170-byte controls, editor +0x20434 +
+ * (index + 2) * 0x170) gets the text highlight, the marker control at
+ * editor +0x20e44 moves to that option's position from a table, and the
+ * volume sprite is refreshed. Prompt text is message 0x12000b. */
 extern "C" void ShowSoundSelectionPrompt_021e5be4(u8 *editor,
                                                             u8 *control) {
   if (IsSoundSlotEnabled(editor))
@@ -41,25 +52,25 @@ extern "C" void ShowSoundSelectionPrompt_021e5be4(u8 *editor,
   *(MemberCallbackRecord *)(editor + 0x94) = target_020bfc00;
   ActivateButtonAndPlaySound(editor, control, 0, 0, 0);
   SetMusicSettingSpriteFrame107(editor, 1);
-  int selection =
-      (gMusicEditSong + gMusicEditPatternIndex * 0x114 + gMusicEditTrack)[263] + 2;
-  SetWidgetTextFromTable(editor, editor + 132148 + selection * 0x170, 0);
+  int option =
+      (u8)EDIT_PATTERN.volume[gMusicEditTrack] + 2;
+  SetWidgetTextFromTable(editor, editor + 0x20434 + option * 0x170, 0);
   *(int *)(editor + 0x2b76c) =
-      (gMusicEditSong + gMusicEditPatternIndex * 0x114 + gMusicEditTrack)[263];
+      (u8)EDIT_PATTERN.volume[gMusicEditTrack];
   SetSelectionPromptLayout(editor, 6, 4, 20, 16, 8, 6, 16, 2, editor + 0x24fc,
-                  GetMessageString(gMessageBank, 1179659), 768, 0, 1, 2, 11,
+                  GetMessageString(gMessageBank, 0x12000b), 768, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord p1, p0;
   p0 = target_02207820[90];
   p0.encodedThisAdjustment -= 112;
   p1 = target_02207820[44];
   p1.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_0203812c(editor, editor + 131932, p1, p0, target_020bfc00,
+  ConfigurePromptWindow_0203812c(editor, editor + 0x2035c, p1, p0, target_020bfc00,
                   target_020bfc00);
   DrawPromptWindowFrame(editor);
   SetSoundEditorPanelFlags_021e6f48(editor, 1);
   editor[0x441c] &= ~128;
-  SetControlPositionAndRefresh(editor + 134724, target_0220839a[selection * 32],
-                  target_0220839c[selection * 32]);
+  SetControlPositionAndRefresh(editor + 0x20e44, target_0220839a[option * 32],
+                  target_0220839c[option * 32]);
   RefreshTrackVolumeSprite(editor);
 }

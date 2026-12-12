@@ -7,9 +7,8 @@
 #define CopyTrackSettingsFromEditorAlt ov018_021e97b8_usa_m2c_consensus_sweep_sp2p4_byte
 #define CopyTrackRowToScene2BABD ov018_021e97f8_usa_m2c_consensus_sweep_sp2p4_byte
 #define CopySceneTrackRowToSave ov018_021e98dc_usa_m2c_consensus_sweep_sp2p4_byte
-#define gMusicEditPatternIndex target_021a2bac
-#define gMusicEditSong target_021a2c50
 #define MemCopyAsm target_020956d8
+#define InitTrackEntries target_0202e688
 #define CopySoundTrackIcon target_021dee6c
 #define UploadDrumPreviewTiles target_021def24
 #define ConfigureScoreTouchRegion target_021ea214
@@ -17,22 +16,23 @@
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
 #define UpdateTrackIndicatorSprite target_021eb0cc
+#define ComposeSongWithCurrentSettings target_021f865c
+#define gMusicEditPatternIndex target_021a2bac
+#define gMusicEditSong target_021a2c50
 #define SetControlVisibility target_0200ea20
-#define InitTrackEntries target_0202e688
 #define InitTempoTiming target_020346e8
 #define HideEditorPanelWithMotion target_02039864
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define UpdateTrackSelectorSprite target_021eadfc
-#define ComposeSongWithCurrentSettings target_021f865c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music.h"
 
 extern s32 gMusicEditPatternIndex;
-extern s32 gMusicEditSong;
+extern MusicSong *gMusicEditSong;
 void SetControlVisibility(void *, s32);
 void InitTrackEntries(void *);
 void InitTempoTiming(void *, s32);
@@ -50,55 +50,73 @@ void SetMusicSettingSpriteFrame10C(void *, s32);
 void UpdateTrackIndicatorSprite(void *);
 void ComposeSongWithCurrentSettings(void *, s32, s32);
 
-void ComposeAndRefreshMusicTrack_021e794c(void *arg0) {
-    UpdateTrackIndicatorSprite(arg0);
-    InitTempoTiming(arg0 + 0x2BE4C, 0);
-    M2C_FIELD(arg0, s32 *, 0x2B740) = 1;
-    InitTrackEntries((void *) ((gMusicEditPatternIndex * 0x114) + (gMusicEditSong + 7)));
-    ComposeSongWithCurrentSettings(arg0 + 0x2CFB4, (gMusicEditPatternIndex * 0x114) + (gMusicEditSong + 7), 1);
-    ConfigureScoreTouchRegion(arg0);
-    CopySoundTrackIcon(arg0 + 0x234B4, arg0 + 0x359C);
-    UploadDrumPreviewTiles(arg0 + 0x234B4);
-    RefreshScoreNoteSprites(arg0);
-    target_021eac94(arg0);
-    SetMusicSettingSpriteFrame107(arg0, 0);
-    SetMusicSettingSpriteFrame10C(arg0, 0);
+#define EDIT_PATTERN (&gMusicEditSong->patterns[gMusicEditPatternIndex])
+
+/* The editor keeps four pattern-sized buffers after one another. */
+#define PATTERN_COPY_A 0x2B9A9
+#define PATTERN_COPY_B 0x2BABD
+#define PATTERN_BACKUP 0x2BBD1 /* filled by OpenTrackSettingsPrompt */
+#define PATTERN_COPY_C 0x2BCE5
+
+/* Resets the edited pattern (InitTrackEntries), passes it to
+ * ComposeSongWithCurrentSettings, sets the int at 0x2b740 to 1 and
+ * redraws the score, track icon and setting sprites. */
+void ComposeAndRefreshMusicTrack_021e794c(u8 *editor) {
+    UpdateTrackIndicatorSprite(editor);
+    InitTempoTiming(editor + 0x2BE4C, 0);
+    *(s32 *)(editor + 0x2B740) = 1;
+    InitTrackEntries(EDIT_PATTERN);
+    ComposeSongWithCurrentSettings(editor + 0x2CFB4, (s32)EDIT_PATTERN, 1);
+    ConfigureScoreTouchRegion(editor);
+    CopySoundTrackIcon(editor + 0x234B4, editor + 0x359C);
+    UploadDrumPreviewTiles(editor + 0x234B4);
+    RefreshScoreNoteSprites(editor);
+    target_021eac94(editor);
+    SetMusicSettingSpriteFrame107(editor, 0);
+    SetMusicSettingSpriteFrame10C(editor, 0);
 }
 
-void RestoreTrackSettingsFromBackup(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x2BE68) = 0;
-    SetSoundEditorPanelFlags_021e6f48(arg0, 0);
-    SetControlVisibility(arg0 + 0x4924, 1);
-    MemCopyAsm(arg0 + 0x2BBD1, (gMusicEditPatternIndex * 0x114) + (gMusicEditSong + 7), 0x114U);
-    ConfigureScoreTouchRegion(arg0);
-    CopySoundTrackIcon(arg0 + 0x234B4, arg0 + 0x359C);
-    UploadDrumPreviewTiles(arg0 + 0x234B4);
-    RefreshScoreNoteSprites(arg0);
-    target_021eac94(arg0);
-    UpdateTrackSelectorSprite(arg0);
-    SetMusicSettingSpriteFrame107(arg0, 0);
-    SetMusicSettingSpriteFrame10C(arg0, 0);
-    UpdateTrackIndicatorSprite(arg0);
-    HideEditorPanelWithMotion(arg0);
+/* Probably cancels the track settings prompt: copies the pattern saved by
+ * OpenTrackSettingsPrompt back into the edited pattern and redraws the
+ * score, track icon and setting sprites. */
+void RestoreTrackSettingsFromBackup(u8 *editor) {
+    editor[0x2BE68] = 0;
+    SetSoundEditorPanelFlags_021e6f48(editor, 0);
+    SetControlVisibility(editor + 0x4924, 1);
+    MemCopyAsm(editor + PATTERN_BACKUP, (u32)EDIT_PATTERN, sizeof(MusicPattern));
+    ConfigureScoreTouchRegion(editor);
+    CopySoundTrackIcon(editor + 0x234B4, editor + 0x359C);
+    UploadDrumPreviewTiles(editor + 0x234B4);
+    RefreshScoreNoteSprites(editor);
+    target_021eac94(editor);
+    UpdateTrackSelectorSprite(editor);
+    SetMusicSettingSpriteFrame107(editor, 0);
+    SetMusicSettingSpriteFrame10C(editor, 0);
+    UpdateTrackIndicatorSprite(editor);
+    HideEditorPanelWithMotion(editor);
 }
 
-void CopyTrackSettingsFromEditor(void *arg0) {
-    MemCopyAsm((void *) ((gMusicEditPatternIndex * 0x114) + (gMusicEditSong + 7)), (u32) (((void *)arg0) + 0x2B9A9), 0x114U);
+/* Copies the edited pattern to buffer A. */
+void CopyTrackSettingsFromEditor(u8 *editor) {
+    MemCopyAsm(EDIT_PATTERN, (u32)(editor + PATTERN_COPY_A), sizeof(MusicPattern));
 }
 
-void CopyTrackRowToScene2B9A9(void *arg0) {
-    MemCopyAsm(((void *)arg0) + 0x2B9A9, (gMusicEditPatternIndex * 0x114) + (gMusicEditSong + 7), 0x114U);
+/* Copies buffer A back into the edited pattern. */
+void CopyTrackRowToScene2B9A9(u8 *editor) {
+    MemCopyAsm(editor + PATTERN_COPY_A, (u32)EDIT_PATTERN, sizeof(MusicPattern));
 }
 
-void CopyTrackSettingsFromEditorAlt(void *arg0) {
-    MemCopyAsm((void *) ((gMusicEditPatternIndex * 0x114) + (gMusicEditSong + 7)), (u32) (((void *)arg0) + 0x2BABD), 0x114U);
+/* Copies the edited pattern to buffer B. */
+void CopyTrackSettingsFromEditorAlt(u8 *editor) {
+    MemCopyAsm(EDIT_PATTERN, (u32)(editor + PATTERN_COPY_B), sizeof(MusicPattern));
 }
 
-void CopyTrackRowToScene2BABD(void *arg0) {
-    MemCopyAsm(((void *)arg0) + 0x2BABD, (gMusicEditPatternIndex * 0x114) + (gMusicEditSong + 7), 0x114U);
+/* Copies buffer B back into the edited pattern. */
+void CopyTrackRowToScene2BABD(u8 *editor) {
+    MemCopyAsm(editor + PATTERN_COPY_B, (u32)EDIT_PATTERN, sizeof(MusicPattern));
 }
 
-void CopySceneTrackRowToSave(void *arg0) {
-    MemCopyAsm((void *) ((gMusicEditPatternIndex * 0x114) + (gMusicEditSong + 7)), (u32) (((void *)arg0) + 0x2BCE5), 0x114U);
+/* Copies the edited pattern to buffer C. */
+void CopySceneTrackRowToSave(u8 *editor) {
+    MemCopyAsm(EDIT_PATTERN, (u32)(editor + PATTERN_COPY_C), sizeof(MusicPattern));
 }
-

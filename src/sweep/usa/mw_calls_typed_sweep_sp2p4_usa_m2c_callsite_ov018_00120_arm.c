@@ -2,32 +2,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetMusicSettingSpriteFrame107 ov018_021eae58_usa_m2c_callsite_sweep_sp2p4_byte
 #define SetMusicSettingSpriteFrame10C ov018_021eaeac_usa_m2c_callsite_sweep_sp2p4_byte
-#define gMusicEditPatternIndex target_021a2bac
-#define gMusicEditTrack target_021a2c48
-#define gMusicEditSong target_021a2c50
 #define SetEntryAnimation target_02011960_a4
+#define gMusicEditTrack target_021a2c48
+#define gMusicEditPatternIndex target_021a2bac
+#define gMusicEditSong target_021a2c50
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music.h"
 
 extern s32 gMusicEditPatternIndex;
 extern s32 gMusicEditTrack;
-extern s32 gMusicEditSong;
-void  SetEntryAnimation(void *, s32, s32, s32);
+extern MusicSong *gMusicEditSong;
+void SetEntryAnimation(void *, s32, s32, s32);
 
-void SetMusicSettingSpriteFrame107(void *arg0, s32 arg1) {
-    s32 temp_r3;
+/* Start of the edited pattern minus MUSIC_SONG_PATTERNS_OFFSET: the address
+ * the retail code computes (and also passes on as SetEntryAnimation's fourth
+ * argument). */
+#define EDIT_PATTERN_BASE() ((u8 *)gMusicEditSong + gMusicEditPatternIndex * sizeof(MusicPattern))
 
-    temp_r3 = (gMusicEditPatternIndex * 0x114) + gMusicEditSong;
-    SetEntryAnimation(((void *)arg0) + 0x370C, 0, arg1 + (M2C_FIELD((temp_r3 + gMusicEditTrack), u8 *, 0x107) * 2), temp_r3);
+/* Sets the entry at 0x370c to frame `first + 2 * volume`, where volume is the
+ * edited track's volume index in the edited pattern. */
+void SetMusicSettingSpriteFrame107(u8 *editor, s32 first) {
+    u8 *base;
+
+    base = EDIT_PATTERN_BASE();
+    SetEntryAnimation(editor + 0x370C, 0,
+                      first + (base + gMusicEditTrack)[MUSIC_SONG_PATTERNS_OFFSET + MUSIC_PATTERN_VOLUME_OFFSET] * 2,
+                      (s32)base);
 }
 
-void SetMusicSettingSpriteFrame10C(void *arg0, s32 arg1) {
-    s32 temp_r3;
+/* Sets the entry at 0x387c to frame `first + 2 * pan`, where pan is the
+ * edited track's pan index in the edited pattern. */
+void SetMusicSettingSpriteFrame10C(u8 *editor, s32 first) {
+    u8 *base;
 
-    temp_r3 = (gMusicEditPatternIndex * 0x114) + gMusicEditSong;
-    SetEntryAnimation(((void *)arg0) + 0x387C, 0, arg1 + (M2C_FIELD((temp_r3 + gMusicEditTrack), u8 *, 0x10C) * 2), temp_r3);
+    base = EDIT_PATTERN_BASE();
+    SetEntryAnimation(editor + 0x387C, 0,
+                      first + (base + gMusicEditTrack)[MUSIC_SONG_PATTERNS_OFFSET + MUSIC_PATTERN_PAN_OFFSET] * 2,
+                      (s32)base);
 }
-

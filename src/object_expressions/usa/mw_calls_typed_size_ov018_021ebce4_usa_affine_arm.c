@@ -1,26 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplyTrackInstrumentToChannel ov018_021ebce4_usa_affine
+#define ApplyTrackVolumeToChannel ov018_021ebce4_usa_affine
 #define NNS_SndPlayerSetVolume target_0208c368
 #define gMusicEditPatternIndex target_021a2bac
 #define gMusicEditSong target_021a2c50
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music.h"
 
-M2C_UNK NNS_SndPlayerSetVolume();
-extern M2C_UNK target_021fb128;
+s32 NNS_SndPlayerSetVolume();
+extern u8 target_021fb128[]; /* volume for each volume index */
 extern s32 gMusicEditPatternIndex;
-extern s32 gMusicEditSong;
+extern MusicSong *gMusicEditSong;
 
-void ApplyTrackInstrumentToChannel(s32 arg0, s32 arg1) {
-    if (arg1 != 4) {
-        NNS_SndPlayerSetVolume(arg0 + 0x2348C + (arg1 * 8), ((u8 *)&target_021fb128)[M2C_FIELD(((u8 *)((gMusicEditSong + (gMusicEditPatternIndex * 0x114))) + (s32)(arg1)), u8 *, 0x107)]);
+/* Applies the edited pattern's volume for `track` to that
+ * track's sound handle (8 bytes each from editor + 0x2348c). */
+void ApplyTrackVolumeToChannel(u8 *editor, s32 track) {
+    if (track != 4) {
+        NNS_SndPlayerSetVolume(editor + 0x2348C + (track * 8),
+                               target_021fb128[(u8)gMusicEditSong->patterns[gMusicEditPatternIndex].volume[track]]);
         return;
     }
-    NNS_SndPlayerSetVolume(arg0 + 0x234AC, ((u8 *)&target_021fb128)[M2C_FIELD(((gMusicEditPatternIndex * 0x114) + gMusicEditSong), u8 *, 0x10B)]);
+    NNS_SndPlayerSetVolume(editor + 0x234AC, target_021fb128[(u8)gMusicEditSong->patterns[gMusicEditPatternIndex].volume[4]]);
 }
-

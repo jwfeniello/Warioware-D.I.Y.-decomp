@@ -5,13 +5,19 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
+#include "wwdiy/music.h"
 
-extern u8 gMusicSong[];
+extern MusicSong *gMusicSong;
 
-void  SetSoundPatternColumnValue(void *a1, unsigned char a2, unsigned char a3)
+/* Sets the instrument of track `track` to `value` in every pattern of
+ * gMusicSong (track 4 reaches drum_kit, which follows instrument[3]). */
+void SetSoundPatternColumnValue(void *editor, unsigned char track, unsigned char value)
 {
-  int i; 
+  int pattern;
 
-  for ( i = 0; i < *(unsigned char *)((*(u32 *)gMusicSong) + 6); ++i )
-    *(u8 *)(a2 + (276 * i + ((*(u32 *)gMusicSong) + 273))) = a3;
+  for (pattern = 0; pattern < (u8)gMusicSong->pattern_slots; ++pattern)
+    /* gMusicSong->patterns[pattern].instrument[track], with the address built
+     * in the retail order (the struct form compiles differently) */
+    *(u8 *)(track + ((int)sizeof(MusicPattern) * pattern +
+                     ((u32)gMusicSong + (MUSIC_SONG_PATTERNS_OFFSET + MUSIC_PATTERN_INSTRUMENT_OFFSET)))) = value;
 }

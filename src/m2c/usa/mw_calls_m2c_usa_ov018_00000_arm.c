@@ -25,36 +25,41 @@ extern s32 target_021a2be4;
 extern s32 gMusicEditTrack;
 extern u8 target_020c0b57;
 
-void ClampInt_021de4e0(s32 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = arg1;
+/* Clamps *value to the range min..max. */
+void ClampInt_021de4e0(s32 *value, s32 min, s32 max) {
+    if (*value < min) {
+        *value = min;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = arg2;
+    if (*value > max) {
+        *value = max;
     }
 }
 
-void FadeInScreen_021e2604(s32 arg0) {
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0x529C, 0, 0, 8, 4);
+/* Moves the widget at editor + 0x529C to (0, 0). */
+void FadeInScreen_021e2604(s32 editor) {
+    MoveWidgetToAbsolutePositionAlt(editor + 0x529C, 0, 0, 8, 4);
 }
 
-void ResetMusicSceneGlobalsAndInit(void *arg0) {
+/* Initializes the prompt controls, resets some editor globals (track 0,
+ * target_021a2be4 = -1, target_020c0b57 = 1) and calls target_021e2770. */
+void ResetMusicSceneGlobalsAndInit(void *editor) {
     CallInitializeScenePromptControls();
     gMusicEditTrack = 0;
     target_021a2be4 = -1;
     target_020c0b57 = 1;
-    target_021e2770(arg0);
+    target_021e2770(editor);
 }
 
 void CallReleaseSoundEditorResources_021e47a4(void) {
     ReleaseSoundEditorResources_021e47a4();
 }
 
-void ResetSpriteAt314C(s32 arg0) {
-    SetEntryAnimation(arg0 + 0x314C, 0, 0);
+/* Resets the entry animation of the widget at editor + 0x314C. */
+void ResetSpriteAt314C(s32 editor) {
+    SetEntryAnimation(editor + 0x314C, 0, 0);
 }
 
-void FadeOutScreen_021e25dc(s32 arg0) {
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0x529C, 0, -0x20, 8, 4);
+/* Moves the widget at editor + 0x529C to (0, -32). */
+void FadeOutScreen_021e25dc(s32 editor) {
+    MoveWidgetToAbsolutePositionAlt(editor + 0x529C, 0, -0x20, 8, 4);
 }
-

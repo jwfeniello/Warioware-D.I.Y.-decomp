@@ -6,21 +6,23 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music.h"
 
-extern s32 target_021a2c24;
-extern u8 *gMusicSong;
+extern s32 target_021a2c24; /* 0: all allowed, 1: none, else per song flags */
+extern MusicSong *gMusicSong;
 
-s32 IsArrangementBarEditable(s32 arg0, s32 arg1) {
+/* Returns 1 if target_021a2c24 is 0, 0 if it is 1, otherwise whether
+ * extra[0] of pattern `slot` of gMusicSong is 0. */
+s32 IsArrangementBarEditable(s32 editor, s32 slot) {
     if (target_021a2c24 == 0) {
         return 1;
     }
     if (target_021a2c24 == 1) {
         return 0;
     }
-    if (M2C_FIELD(((arg1 * 0x114) + (s32) gMusicSong), u8 *, 0x116) == 0) {
+    /* (u8): retail reads the byte unsigned. */
+    if ((u8)gMusicSong->patterns[slot].extra[0] == 0) {
         return 1;
     }
     return 0;
 }
-

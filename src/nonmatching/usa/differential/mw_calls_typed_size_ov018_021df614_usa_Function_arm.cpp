@@ -12,6 +12,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
+#include "wwdiy/music.h"
 
 extern "C" {
 extern u8 target_020c0544[];
@@ -28,11 +29,7 @@ void StartWidgetMotion(void *p, int a, int b, int c, int d, int e, int f);
 void PushAnimationKeyframe(void *p, int a, int b, int c, int d, int e, int f, int g);
 }
 
-struct Row {
-  u8 pad[0x10a];
-  u8 cells[10];
-};
-
+/* A 0x170-byte widget. */
 struct Slot {
   u8 pad[0x14];
   s16 x;
@@ -48,15 +45,21 @@ struct Scene {
   u8 pad_after[0x3eb0 - 0x458 - 0x26 * 0x170];
   Slot slots2[0x2c];
   u8 pad8268[0x8268 - 0x3eb0 - 0x2c * 0x170];
-  Row *rows;
-  s32 row;
-  s32 col;
+  MusicSong *song;     /* 0x8268 */
+  s32 patternIndex;    /* 0x826c */
+  s32 track;           /* 0x8270 0-3 melodic, 4 rhythm */
   u8 pad8274;
-  u8 pick;
+  u8 pick;             /* 0x8275 instrument or drum kit picked at random */
 };
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
 
+/* Probably picks a random instrument for the current track: for a melodic
+ * track a random instrument 0-47 that differs from the current one both in
+ * its group of eight (pick / 8) and in its place in the group (pick % 8),
+ * for the rhythm track a random drum kit 0-7 other than the current one.
+ * The pick is stored in `pick`, not in the song, and two widgets are
+ * animated to point at it. */
 extern "C" void ov018_021df614_usa_Function(Scene *self, void *obj)
 {
     s16 x, y, base;
@@ -68,14 +71,14 @@ extern "C" void ov018_021df614_usa_Function(Scene *self, void *obj)
         obj = DynamicCast(obj, target_020c0544, target_020c0588, -1);
     SetEntryAnimation(obj, 1, 0);
 
-    if (self->col != 4) {
+    if (self->track != 4) {
         u32 r, cur;
         self->flags |= 0x80;
         do {
             u32 v = RandomRangeInclusive_01ff8090(target_01ffe200, 0, 0x2f);
             self->pick = v;
             r = v & 0xff;
-            cur = self->rows[self->row].cells[self->col + 7];
+            cur = (u8)self->song->patterns[self->patternIndex].instrument[self->track];
         } while ((int)r % 8 == (int)cur % 8 || (r >> 3) == (cur >> 3));
         s8 = self->slots[6 - (r >> 3)].x;
         base = FLD(self, 0x5c6, s16);
@@ -109,10 +112,12 @@ extern "C" void ov018_021df614_usa_Function(Scene *self, void *obj)
     } else {
         s32 r;
         self->flags |= 0x80;
+        /* Rhythm track: instrument[track] here is drum_kit, but retail
+         * indexes through the track. */
         do {
             self->pick = r = RandomRangeInclusive_01ff8090(target_01ffe200, 0, 7);
             r &= 0xff;
-        } while (r == self->rows[self->row].cells[self->col + 7]);
+        } while (r == (u8)self->song->patterns[self->patternIndex].instrument[self->track]);
         o = &self->slots2[r % 8 + 1];
         y = (s16)(o->y + 0x14);
         x = o->x;

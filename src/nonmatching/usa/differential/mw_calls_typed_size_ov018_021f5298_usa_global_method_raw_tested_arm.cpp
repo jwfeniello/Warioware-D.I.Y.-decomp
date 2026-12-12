@@ -9,18 +9,20 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
+#include "wwdiy/music.h"
 
-struct Config { u8 pad[6]; u8 count; };
-struct Scroll { u8 pad[0x1f4]; s32 y; };
-struct Row5 { s16 v[5]; };
+/* Holds the horizontal scroll of a screen layer at +0x1f4. */
+struct Scroll { u8 pad[0x1f4]; s32 x; };
+/* One marker x per lane. */
+struct Marks { s16 lane[5]; };
 
 extern "C" int _s32_div_f(int, int);
 extern "C" Scroll target_020c94f4;
-extern "C" s32 target_021a2bf4;
-extern "C" Config *gMusicSong;
-extern "C" const Row5 target_021fef88;
-extern "C" const s16 target_021fef9c[];
-extern "C" const s32 target_021fefcc[];
+extern "C" s32 target_021a2bf4; /* pattern shown */
+extern "C" MusicSong *gMusicSong;
+extern "C" const Marks target_021fef88;   /* initial marker x per lane */
+extern "C" const s16 target_021fef9c[];   /* first animation per lane */
+extern "C" const s32 target_021fefcc[];   /* x offset per step of a beat */
 extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" void SetControlVisibility(void *, int);
 extern "C" void UpdateTrackPlayMarker(void *, int, int, int);
@@ -30,98 +32,105 @@ struct Object_021a0b5c {
 };
 extern "C" Object_021a0b5c target_021a0b5c;
 
-#define F16(o) (*(s16 *)(self + (o)))
-#define F32(o) (*(s32 *)(self + (o)))
+#define F16(o) (*(s16 *)(scene + (o)))
+#define F32(o) (*(s32 *)(scene + (o)))
 
-extern "C" void ov018_021f5298_usa_global_method_raw(u8 *self)
+/* Draws the arrangement view for pattern target_021a2bf4 without
+ * scrolling: probably copies a tilemap block for this pattern and the next
+ * (picked by odd/even pattern), places the cursor sprites at 0xda28 from the
+ * playback time at 0x1c600, sets two sprites per pattern (animations
+ * 0xe1/0xe2 and pattern * 2 + 0xb2), then lays out the 11-column by 5-lane
+ * grid of beat sprites from the beat masks at 0x1c620 and places each
+ * lane's play marker, as UpdateScrollingArrangementScore does. */
+extern "C" void ov018_021f5298_usa_global_method_raw(u8 *scene)
 {
     int cur = target_021a2bf4;
     int next = cur + 1;
-    int pos = F32(0x1c600);
+    int time = F32(0x1c600);
     int v;
-    int base8;
-    int y0;
+    int first; /* song beat shown in column 0 */
+    int x0;
     int i, j, k;
-    int flag;
-    Row5 arr;
-    u8 *st;
+    int active;
+    Marks marks;
+    u8 *st; /* scene + 0x1c000 */
 
-    if (next >= gMusicSong->count)
+    if (next >= (u8)gMusicSong->pattern_slots)
         next = 0;
     if (cur % 2 != 0)
-        target_021a0b5c.method_0200906c(0, 6, 0x18, 0xf, self + 0x2528, 0x18, 6);
+        target_021a0b5c.method_0200906c(0, 6, 0x18, 0xf, scene + 0x2528, 0x18, 6);
     else
-        target_021a0b5c.method_0200906c(0, 6, 0x18, 0xf, self + 0x2528, 0, 6);
+        target_021a0b5c.method_0200906c(0, 6, 0x18, 0xf, scene + 0x2528, 0, 6);
     if (next % 2 != 0)
-        target_021a0b5c.method_0200906c(0x18, 6, 0x10, 0xf, self + 0x2528, 0x18, 6);
+        target_021a0b5c.method_0200906c(0x18, 6, 0x10, 0xf, scene + 0x2528, 0x18, 6);
     else
-        target_021a0b5c.method_0200906c(0x18, 6, 0x10, 0xf, self + 0x2528, 0, 6);
-    target_020c94f4.y = -0x20;
-    v = _s32_div_f((pos - cur * 0xf0000) * 0xc0, 0xf0000) + 0x20;
+        target_021a0b5c.method_0200906c(0x18, 6, 0x10, 0xf, scene + 0x2528, 0, 6);
+    target_020c94f4.x = -0x20;
+    v = _s32_div_f((time - cur * 0xf0000) * 0xc0, 0xf0000) + 0x20;
     F16(0xda28) = (s16)v;
     F16(0xdb98) = (s16)v;
     F16(0xdd08) = v - 1;
-    F16(0x18128) = -target_020c94f4.y;
-    F16(0x18408) = 2 - target_020c94f4.y;
+    F16(0x18128) = -target_020c94f4.x;
+    F16(0x18408) = 2 - target_020c94f4.x;
     if (cur % 2 != 0)
-        SetSpriteAnimationIndex(self + 0x181dc, 0xe2);
+        SetSpriteAnimationIndex(scene + 0x181dc, 0xe2);
     else
-        SetSpriteAnimationIndex(self + 0x181dc, 0xe1);
-    SetSpriteAnimationIndex(self + 0x184bc, cur * 2 + 0xb2);
-    F16(0x18298) = 0xc0 - target_020c94f4.y;
-    F16(0x18578) = 0xc2 - target_020c94f4.y;
+        SetSpriteAnimationIndex(scene + 0x181dc, 0xe1);
+    SetSpriteAnimationIndex(scene + 0x184bc, cur * 2 + 0xb2);
+    F16(0x18298) = 0xc0 - target_020c94f4.x;
+    F16(0x18578) = 0xc2 - target_020c94f4.x;
     if (next % 2 != 0)
-        SetSpriteAnimationIndex(self + 0x1834c, 0xe2);
+        SetSpriteAnimationIndex(scene + 0x1834c, 0xe2);
     else
-        SetSpriteAnimationIndex(self + 0x1834c, 0xe1);
-    SetSpriteAnimationIndex(self + 0x1862c, next * 2 + 0xb2);
+        SetSpriteAnimationIndex(scene + 0x1834c, 0xe1);
+    SetSpriteAnimationIndex(scene + 0x1862c, next * 2 + 0xb2);
 
-    base8 = target_021a2bf4 * 8;
-    y0 = 0xf - target_020c94f4.y;
-    arr = target_021fef88;
-    st = self + 0x1c000;
+    first = target_021a2bf4 * 8;
+    x0 = 0xf - target_020c94f4.x;
+    marks = target_021fef88;
+    st = scene + 0x1c000;
     for (i = 0; i < 11; i++) {
-        int y = i * 0x18 + y0;
+        int x = i * 0x18 + x0;
         for (j = 0; j < 5; j++) {
-            int col = i + base8;
-            int cnt = gMusicSong->count;
+            int beat = i + first;
+            int bars = (u8)gMusicSong->pattern_slots;
             int off;
             u8 *item;
             int bits;
-            if (cnt == 0)
-                cnt = 1;
-            if (col >= (cur + 1) * 8 && col >= cnt * 8) {
-                base8 = -i;
-                col = i + base8;
+            if (bars == 0)
+                bars = 1;
+            if (beat >= (cur + 1) * 8 && beat >= bars * 8) {
+                first = -i;
+                beat = i + first;
             }
-            bits = self[0x1c620 + j * 0xc0 + col];
+            bits = scene[0x1c620 + j * 0xc0 + beat];
             off = (j * 11 + i) * 0x170;
-            item = self + 0x13204 + off;
+            item = scene + 0x13204 + off;
             if (bits != 0) {
                 SetSpriteAnimationIndex(item + 0xc8, bits + target_021fef9c[j]);
                 SetControlVisibility(item, 1);
             } else {
                 SetControlVisibility(item, 0);
             }
-            F16(off + 0x13218) = y;
+            F16(off + 0x13218) = x;
             F16(off + 0x1321a) = j * 0x14 + 0x46;
             item[0xde] = 1;
             for (k = 0; k < 4; k++) {
                 if (bits & (1 << k)) {
-                    if (k + col * 4 == *(s32 *)(st + 0x5f0) && arr.v[j] == -1)
-                        arr.v[j] = target_021fefcc[k] + y;
+                    if (k + beat * 4 == *(s32 *)(st + 0x5f0) && marks.lane[j] == -1)
+                        marks.lane[j] = target_021fefcc[k] + x;
                 } else if (st[0x5d0] != 0) {
-                    if (k + col * 4 == *(s32 *)(st + 0x5f0) && *(s32 *)(st + 0x5cc) == 1)
+                    if (k + beat * 4 == *(s32 *)(st + 0x5f0) && *(s32 *)(st + 0x5cc) == 1)
                         st[0x5d3] = 1;
                 }
             }
         }
     }
-    flag = 0;
+    active = 0;
     for (i = 0; i < 5; i++) {
-        if (self[(i + 11) * 0x170 + 0xceb4] & 8)
-            flag = 1;
+        if (scene[(i + 11) * 0x170 + 0xceb4] & 8)
+            active = 1;
     }
     for (i = 0; i < 5; i++)
-        UpdateTrackPlayMarker(self, i, arr.v[i], flag);
+        UpdateTrackPlayMarker(scene, i, marks.lane[i], active);
 }

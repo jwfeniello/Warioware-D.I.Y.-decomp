@@ -9,16 +9,18 @@ typedef unsigned int uint;
 typedef unsigned char byte;
 typedef int bool;
 typedef unsigned char undefined;
+#include "wwdiy/music.h"
 
 extern void FillSoundPercussionRows();
 
-void FillPercussionRowsForTracks(undefined *arg0, int arg1)
+/* Music generator: runs FillSoundPercussionRows on each of the first
+ * (chord count at 0x350F / 4) patterns. */
+void FillPercussionRowsForTracks(undefined *generator, MusicPattern *patterns)
 {
-  int iVar1;
-  for (iVar1 = 0; iVar1 < ((int) ((uint) (((unsigned int)((byte) arg0[0x350f])) >> 2))); iVar1 = iVar1 + 1)
+  int i;
+  /* The unsigned shift is needed to match (lsr, not asr). */
+  for (i = 0; i < (int)((u32)generator[0x350f] >> 2); i++)
   {
-    FillSoundPercussionRows(arg0, (iVar1 * 0x114) + arg1);
+    FillSoundPercussionRows(generator, &patterns[i]);
   }
-
-  return;
 }
