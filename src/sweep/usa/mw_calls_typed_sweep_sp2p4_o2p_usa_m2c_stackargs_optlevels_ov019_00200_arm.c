@@ -8,49 +8,55 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
 void AnimateEditorSlotControlMove(void *, s32, s32);
 
-void InvalidateEditorListItems(void *arg0) {
-    s32 temp_ip;
-    s32 temp_r3;
-    s32 var_ip;
-    s32 var_lr;
-    u8 temp_r1;
-    u8 temp_r2;
+/* Makes the list show its scroll target, then enables both list panels and
+ * their controls. The loops keep the generated shape (element pointer, then
+ * the counter step between load and store); plain for loops allocate
+ * registers differently. */
+void InvalidateEditorListItems(MicrogameEditor *editor) {
+    EditorControl *control;
+    s32 i;
+    s32 j;
+    u8 flags;
 
-    M2C_FIELD(arg0, s32 *, 0x2B85C) = (s32) M2C_FIELD(arg0, s32 *, 0x2B858);
-    var_lr = 0;
-    M2C_FIELD(arg0, u8 *, 0x11CAC) = (u8) ((M2C_FIELD(arg0, u8 *, 0x11CAC) & ~1) | 1);
+    editor->listScrollTarget = editor->listScroll;
+    j = 0;
+    editor->listPanelA.inputFlags = (u8) ((editor->listPanelA.inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
     do {
-        temp_ip = (var_lr * 0x170) + (s32) (arg0 + 0x11D58);
-        temp_r2 = M2C_FIELD(temp_ip, u8 *, 0x2C);
-        var_lr += 1;
-        M2C_FIELD(temp_ip, s8 *, 0x2C) = (s8) ((temp_r2 & ~1) | 1);
-    } while (var_lr < 7);
-    var_ip = 0;
-    M2C_FIELD(arg0, u8 *, 0x12794) = (u8) ((M2C_FIELD(arg0, u8 *, 0x12794) & ~1) | 1);
+        control = editor->listControlsA + j;
+        flags = control->inputFlags;
+        j += 1;
+        control->inputFlags = (s8) ((flags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
+    } while (j < 7);
+    i = 0;
+    editor->listPanelB.inputFlags = (u8) ((editor->listPanelB.inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
     do {
-        temp_r3 = (var_ip * 0x170) + (s32) (arg0 + 0x12840);
-        temp_r1 = M2C_FIELD(temp_r3, u8 *, 0x2C);
-        var_ip += 1;
-        M2C_FIELD(temp_r3, s8 *, 0x2C) = (s8) ((temp_r1 & ~1) | 1);
-    } while (var_ip < 0x16);
+        control = editor->listControlsB + i;
+        flags = control->inputFlags;
+        i += 1;
+        control->inputFlags = (s8) ((flags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
+    } while (i < 22);
 }
 
-u32 ClearEditorActionHighlights(void *arg0) {
-    u32 temp_r0;
+/* Disables controls 2 and 1 of the group at 0xEDB0, animating control 1
+ * back (AnimateEditorSlotControlMove(editor, 1, 3)), and the same for
+ * control 0 when it is enabled. The function has no result; the u32 return
+ * reproduces what is left in r0 (the enabled bit, or editor + 0xE000). */
+u32 ClearEditorActionHighlights(MicrogameEditor *editor) {
+    u32 enabled;
 
-    M2C_FIELD(arg0, u8 *, 0xF0BC) = (u8) (M2C_FIELD(arg0, u8 *, 0xF0BC) & ~1);
-    AnimateEditorSlotControlMove(arg0, 1, 3);
-    M2C_FIELD(arg0, u8 *, 0xEF4C) = (u8) (M2C_FIELD(arg0, u8 *, 0xEF4C) & ~1);
-    temp_r0 = (u32) (M2C_FIELD(arg0, u8 *, 0xEDDC) << 0x1F) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    editor->controlsEDB0[2].inputFlags = (u8) (editor->controlsEDB0[2].inputFlags & ~CONTROL_ENABLED);
+    AnimateEditorSlotControlMove(editor, 1, 3);
+    editor->controlsEDB0[1].inputFlags = (u8) (editor->controlsEDB0[1].inputFlags & ~CONTROL_ENABLED);
+    /* CONTROL_ENABLED of control 0, read as a bit field. */
+    enabled = (u32) (editor->controlsEDB0[0].inputFlags << 31) >> 31;
+    if (enabled == 0) {
+        return enabled;
     }
-    AnimateEditorSlotControlMove(arg0, 0, 3);
-    M2C_FIELD(arg0, u8 *, 0xEDDC) = (u8) (M2C_FIELD(arg0, u8 *, 0xEDDC) & ~1);
-    return (u32) (arg0 + 0xE000);
+    AnimateEditorSlotControlMove(editor, 0, 3);
+    editor->controlsEDB0[0].inputFlags = (u8) (editor->controlsEDB0[0].inputFlags & ~CONTROL_ENABLED);
+    return (u32) ((u8 *) editor + 0xE000);
 }
-

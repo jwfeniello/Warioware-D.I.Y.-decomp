@@ -1,9 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceMicrogameSimulation itcm_01ffb108_usa_AdvanceMicrogameSimulation
 /* NAMES END */
-// Runs the microgame for `elapsed` (20.12) ticks: rules, animation, timing,
-// and the end of the game when time runs out.
-#include "wwdiy/microgame.h"
+#include "wwdiy/microgame_engine.h"
 
 #define IsMicrogameTimeUp target_01ffd2b8
 #define _s32_div_f target_020b3f68
@@ -20,13 +18,17 @@ void RunMicrogameObjectRules(MicrogameRuntime *, int first),
     UpdateAllMicrogameObjects(MicrogameRuntime *),
     DrawMicrogameObjectFrame(MicrogameRuntime *, int object),
     UpdateAttachedObjectPositions(MicrogameRuntime *, int object, u8 *),
-    StepMicrogameSimulation(int *clock, int elapsed);
+    StepMicrogameSimulation(int *clock, int elapsed);  // advances the tempo timing
 }
 
-#define TICK 4096
+#define TICK MICROGAME_TICK
 
-extern "C" void AdvanceMicrogameSimulation(MicrogameRuntime *s,
-                                                             int elapsed) {
+// Runs the microgame for `elapsed` (20.12) ticks, one whole tick at a time
+// (the rest is kept in tickRemainder): rules, then the step counter, the
+// song (Display::update plays a step when the timing block reaches one),
+// animation and motion unless frozen, drawing, and the end of the game when
+// time runs out. Touch input only counts on the first tick of a frame.
+extern "C" void AdvanceMicrogameSimulation(MicrogameRuntime *s, int elapsed) {
   s->tickRemainder += elapsed;
   int first = 1;
   while (s->tickRemainder >= TICK) {
@@ -53,7 +55,7 @@ extern "C" void AdvanceMicrogameSimulation(MicrogameRuntime *s,
       UpdateMicrogameObjectAnimations(s, TICK);
       UpdateAllMicrogameObjects(s);
     }
-    for (int i = 0; i < 15; ++i)
+    for (int i = 0; i < MICROGAME_OBJECTS; ++i)
       DrawMicrogameObjectFrame(s, i);
     s->display->tick(TICK);
     if (IsMicrogameTimeUp(s)) {
@@ -63,7 +65,7 @@ extern "C" void AdvanceMicrogameSimulation(MicrogameRuntime *s,
         s->lost = 1;
         s->lostThisTick = 1;
       }
-      for (int i = 0; i < 15; ++i) {
+      for (int i = 0; i < MICROGAME_OBJECTS; ++i) {
         if (s->objects[i].active)
           switch (s->objects[i].motion) {
           case MOTION_STILL:
@@ -75,7 +77,7 @@ extern "C" void AdvanceMicrogameSimulation(MicrogameRuntime *s,
             break;
           }
       }
-      for (int i = 0; i < 15; ++i)
+      for (int i = 0; i < MICROGAME_OBJECTS; ++i)
         DrawMicrogameObjectFrame(s, i);
     }
     s->tickRemainder -= TICK;

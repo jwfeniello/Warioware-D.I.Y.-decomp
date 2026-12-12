@@ -21,8 +21,7 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  SetControlVisibility();
  SetAnimationActive();
@@ -33,51 +32,63 @@ typedef s32 M2C_UNK;
  ApplySoundPatternSecondValues();
  ApplySoundPatternThirdValues();
  SetSoundEditorPanelVisibilityWide_021f7428();
-extern M2C_UNK target_020c94f4;
-extern M2C_UNK gMessageBank;
+extern s32 target_020c94f4[];
+extern s32 gMessageBank;
 extern u8 target_021a2b75;
 s32 GetMessageString();
 
-void CallWithFlagTrue_021f3264(void *arg0) {
-    SetSoundEditorPanelVisibilityWide_021f7428(arg0, 1);
+/* Shows the slot widgets of columns 2-9 again. */
+void CallWithFlagTrue_021f3264(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityWide_021f7428(scene, 1);
 }
 
-void ApplyFirstSoundPatternAndPrompt(void *arg0) {
-    ApplySoundPatternFirstValues(arg0, (u8) M2C_FIELD(arg0, s32 *, 0x209EC));
-    RestoreSoundControlGrid(arg0);
-    SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0x130053));
+/* Applies ApplySoundPatternFirstValues to the picker track, restores the
+ * control grid and shows message 0x130053. */
+void ApplyFirstSoundPatternAndPrompt(ArrangementScene *scene) {
+    ApplySoundPatternFirstValues(scene, (u8) scene->pickerTrack);
+    RestoreSoundControlGrid(scene);
+    SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130053));
 }
 
-void ApplySecondSoundPatternAndPrompt(void *arg0) {
-    ApplySoundPatternSecondValues(arg0, (u8) M2C_FIELD(arg0, s32 *, 0x209EC));
-    RestoreSoundControlGrid(arg0);
-    SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0x130006));
+/* The same with ApplySoundPatternSecondValues and message 0x130006. */
+void ApplySecondSoundPatternAndPrompt(ArrangementScene *scene) {
+    ApplySoundPatternSecondValues(scene, (u8) scene->pickerTrack);
+    RestoreSoundControlGrid(scene);
+    SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130006));
 }
 
-void ShowSoundEditorControls(s32 arg0) {
-    SetControlVisibility(arg0 + 0xE594, 1);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = 0x17;
-    SetAnimationActive(arg0 + 0xC84, 1);
-    SetControlVisibility(arg0 + 0xC724, 1);
-    SetAnimationActive(arg0 + 0xC894, 1);
+/* Shows the main widget list and the two widgets at 0xC724, turns on the
+ * animations of object0C84 and widgetsC724[1], and shows the list at 0xC124
+ * when target_021a2b75 is set. Also stores 0x17 in word 4 (offset 0x10) of
+ * the global at 020c94f4. */
+void ShowSoundEditorControls(ArrangementScene *scene) {
+    SetControlVisibility(&scene->widgetList, 1);
+    target_020c94f4[4] = 0x17;
+    SetAnimationActive(scene->object0C84, 1);
+    SetControlVisibility(&scene->widgetsC724[0], 1);
+    SetAnimationActive(&scene->widgetsC724[1], 1);
     if (target_021a2b75 == 0) {
         return;
     }
-    SetControlVisibility(arg0 + 0xC124, 1);
+    SetControlVisibility(&scene->listC124, 1);
 }
 
-void CallWithFlagTrue_021f32dc(void *arg0) {
-    SetSoundEditorPanelVisibilityWide_021f7428(arg0, 1);
+/* Shows the slot widgets of columns 2-9 again. */
+void CallWithFlagTrue_021f32dc(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityWide_021f7428(scene, 1);
 }
 
-void RefreshSoundPatternPrompt(void *arg0) {
+/* Turns off the scene's element at 0xD4C (the call passes no argument; r0
+ * still holds `scene`), applies ApplySoundPatternThirdValues to the picker
+ * track, restores the control grid and shows message 0x130041 for the rhythm
+ * track or 0x130040 otherwise. */
+void RefreshSoundPatternPrompt(ArrangementScene *scene) {
     HideElementAtD4C();
-    ApplySoundPatternThirdValues(arg0, (u8) M2C_FIELD(arg0, s32 *, 0x209EC));
-    RestoreSoundControlGrid(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x209EC) == 4) {
-        SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0x130041));
+    ApplySoundPatternThirdValues(scene, (u8) scene->pickerTrack);
+    RestoreSoundControlGrid(scene);
+    if (scene->pickerTrack == MUSIC_RHYTHM_TRACK) {
+        SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130041));
         return;
     }
-    SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0x130040));
+    SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130040));
 }
-

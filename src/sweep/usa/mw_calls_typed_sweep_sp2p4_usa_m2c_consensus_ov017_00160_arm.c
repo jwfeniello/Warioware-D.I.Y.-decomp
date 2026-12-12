@@ -9,20 +9,21 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
 s32 GetSpriteTileNumber(void *);
 void FillBufferRange(void *, s32);
 void CopyTilesWithDefault(void *, s32, s32);
 
-void InitCanvasTextCursor(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x1DE50) = 0x10;
-    M2C_FIELD(arg0, s16 *, 0x1DE52) = 0x10;
-    M2C_FIELD(arg0, s32 *, 0x1DE4C) = 0;
-    FillBufferRange(arg0 + 0x2574, 0);
-    CopyTilesWithDefault(arg0 + 0x2574, 0x28, GetSpriteTileNumber(arg0 + 0xDDD0) << 7);
-    M2C_FIELD(arg0, s8 *, 0x1DDEC) = 1;
-    M2C_FIELD(arg0, s32 *, 0x1DDF0) = 0x28;
+/* Sets up the text tool's glyph: a 16x16 selection, the glyph surface
+ * cleared and then filled from the sprite tiles of widget 3 of 0xD8B8
+ * (128 bytes per tile number). */
+void InitCanvasTextCursor(GraphicsEditor *editor) {
+    editor->selectionWidth = 0x10;
+    editor->selectionHeight = 0x10;
+    editor->selection1DE4C = 0;
+    FillBufferRange(&editor->glyphSurface, 0);
+    CopyTilesWithDefault(&editor->glyphSurface, GRAPHICS_SPRITE_VRAM, GetSpriteTileNumber(editor->widgetsD8B8[3].image) << 7);
+    editor->glyphReady = 1;
+    editor->glyphVramTarget = GRAPHICS_SPRITE_VRAM;
 }
-

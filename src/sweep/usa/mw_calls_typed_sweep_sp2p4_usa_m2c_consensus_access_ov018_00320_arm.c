@@ -8,36 +8,42 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+#include "wwdiy/music_editor.h"
 
-extern M2C_UNK target_01ffe200;
+/* target_020b4174 is RuntimeU32Div, which returns the quotient in r0 and the
+ * remainder in r1. Declaring it as returning both and taking the high word
+ * gives value % divisor with the same call; `%` would call the compiler's
+ * own runtime symbol instead. */
 extern u64 target_020b4174_pair();
+#define REMAINDER(value, divisor) ((u32)((u64)target_020b4174_pair((value), (divisor)) >> 32))
+
+extern s32 target_01ffe200; /* random number state */
 s32 NextMicrogameRandomValue();
 void LinkCastChildToSelfAndResetPos();
 void ShowSongGeneratorOptionPrompt1();
 void ShowSongGeneratorOptionPrompt3();
 
-void UpdateSongGeneratorState(void *arg0) {
-    u8 temp_r1;
+/* Advances the generator by the value of option widget widgets2B4[2]: 0
+ * picks random choices (choice350E 0-5, choice350C 0-2) and shows the third
+ * option prompt, 1 shows the first option prompt, anything else hands the
+ * parent back (LinkCastChildToSelfAndResetPos). */
+void UpdateSongGeneratorState(SongGeneratorPanel *panel) {
+    unsigned char step;
 
-    temp_r1 = M2C_FIELD(arg0, u8 *, 0x650);
-    switch (temp_r1) {
+    step = panel->widgets2B4[2].value;
+    switch (step) {
     case 0:
-        M2C_FIELD(arg0, s8 *, 0x350E) = (s8) SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(&target_01ffe200), 6));
-        M2C_FIELD(arg0, s8 *, 0x350C) = (s8) SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(&target_01ffe200), 3));
-        ShowSongGeneratorOptionPrompt3(arg0);
+        panel->choice350E = (s8) REMAINDER(NextMicrogameRandomValue(&target_01ffe200), 6);
+        panel->choice350C = (s8) REMAINDER(NextMicrogameRandomValue(&target_01ffe200), 3);
+        ShowSongGeneratorOptionPrompt3(panel);
         return;
     case 1:
-        ShowSongGeneratorOptionPrompt1(arg0);
+        ShowSongGeneratorOptionPrompt1(panel);
         return;
     default:
-        LinkCastChildToSelfAndResetPos(arg0);
+        LinkCastChildToSelfAndResetPos(panel);
         return;
     }
 }
-

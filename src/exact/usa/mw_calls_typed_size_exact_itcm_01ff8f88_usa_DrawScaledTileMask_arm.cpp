@@ -4,23 +4,23 @@
 #define SetCanvasPixel target_01ff89bc
 /* NAMES END */
 typedef unsigned char u8;
-struct Surface {
-  u8 pad[12];
-  int tilesPerRow;
-  u8 misc[4];
-  unsigned short expanded, unused;
-  int left, right, top, bottom;
-};
-extern "C" u8 *GetTilePixelAddress(Surface *, int, int);
+#include "wwdiy/canvas.h"
 
-extern "C" void SetCanvasPixel(Surface *, int, int, u8);
+extern "C" u8 *GetTilePixelAddress(CanvasSurface *, int x, int y);
 
-extern "C" void DrawScaledTileMask(Surface *s,
-                                                     const u8 *bitmap, u8 clear,
-                                                     u8 ink, int step) {
-  int left = s->left / 8, right = s->right / 8, top = s->top / 8,
-      bottom = s->bottom / 8;
-  GetTilePixelAddress(s, s->left, s->top);
+extern "C" void SetCanvasPixel(CanvasSurface *, int x, int y, u8 color);
+
+// Draws a 1-bit image over the whole clip rectangle (rounded to tiles):
+// `ink` where a bit is set, `clear` elsewhere. The image is in 8x8 tiles of
+// 8 bytes (one byte per row, leftmost pixel in bit 7) and is `step` times
+// the size of the rectangle; every step-th pixel is drawn. The result of
+// GetTilePixelAddress is not used.
+extern "C" void DrawScaledTileMask(CanvasSurface *surface, const u8 *bitmap,
+                                   u8 clear, u8 ink, int step) {
+  int left = surface->clipLeft / 8, right = surface->clipRight / 8,
+      top = surface->clipTop / 8, bottom = surface->clipBottom / 8;
+  GetTilePixelAddress(surface, surface->clipLeft, surface->clipTop);
+  // width and height in pixels; stride is the image's width in tiles.
   int width = (right - left) * 8, height = (bottom - top) * 8,
       stride = width * step / 8;
   for (int y = 0; y < height; ++y) {
@@ -32,7 +32,7 @@ extern "C" void DrawScaledTileMask(Surface *s,
       int sx = x * step;
       unsigned index = sub + ((sx & ~7) + row);
       u8 bit = (bitmap[index] << (sx & 7)) & 128;
-      SetCanvasPixel(s, x + left * 8, y + top * 8, bit ? ink : clear);
+      SetCanvasPixel(surface, x + left * 8, y + top * 8, bit ? ink : clear);
     }
   }
 }

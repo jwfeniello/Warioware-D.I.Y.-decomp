@@ -13,45 +13,48 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  SetSceneDirtyFlag();
  AnimatePromptTextFromTable();
  SetSoundEditorPanelVisibilityNarrow_021f74d8();
 extern u8 target_021a2b75;
 
-void ExitSceneAndClearFlag_021f3438(void *arg0) {
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+/* Marks the scene dirty through the scene manager and clears
+ * target_021a2b75. */
+void ExitSceneAndClearFlag_021f3438(ArrangementScene *scene) {
+    SetSceneDirtyFlag(scene->sceneManager);
     if (target_021a2b75 != 0) {
         target_021a2b75 = 0;
     }
 }
 
-void SetVisibleFalse_021f32ec(M2C_UNK arg0) {
-    SetSoundEditorPanelVisibilityNarrow_021f74d8(arg0, 0);
+/* The next four show or hide the slot widgets of columns 3-8. */
+void SetVisibleFalse_021f32ec(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 0);
 }
 
-void SetVisibleTrue_021f331c(M2C_UNK arg0) {
-    SetSoundEditorPanelVisibilityNarrow_021f74d8(arg0, 1);
+void SetVisibleTrue_021f331c(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 1);
 }
 
-void SetVisibleTrue_021f32fc(M2C_UNK arg0) {
-    SetSoundEditorPanelVisibilityNarrow_021f74d8(arg0, 1);
+void SetVisibleTrue_021f32fc(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 1);
 }
 
-void SetVisibleFalse_021f330c(M2C_UNK arg0) {
-    SetSoundEditorPanelVisibilityNarrow_021f74d8(arg0, 0);
+void SetVisibleFalse_021f330c(ArrangementScene *scene) {
+    SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 0);
 }
 
-void OpenPromptWithModeFlag_021f3378(void *arg0, M2C_UNK arg1) {
-    M2C_UNK var_r2;
+/* Animates the prompt text for `widget`, with entry 1 of the table when the
+ * picker is on the rhythm track and entry 0 otherwise. */
+void OpenPromptWithModeFlag_021f3378(ArrangementScene *scene, MusicWidget *widget) {
+    s32 entry;
 
-    if (M2C_FIELD(arg0, s32 *, 0x209EC) == 4) {
-        var_r2 = 1;
+    if (scene->pickerTrack == MUSIC_RHYTHM_TRACK) {
+        entry = 1;
     } else {
-        var_r2 = 0;
+        entry = 0;
     }
-    AnimatePromptTextFromTable(arg0, arg1, var_r2, 0);
+    AnimatePromptTextFromTable(scene, widget, entry, 0);
 }
-

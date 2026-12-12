@@ -12,25 +12,28 @@ typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_020c94f4;
+extern GraphicsCallback target_020bfc00; /* the empty callback */
+extern M2C_UNK target_020c94f4; /* global whose words at 0x10 and 0x138 are set here; meaning unknown */
 u32 SeekControlAnimationToEnd(void *);
 void ShowControlWithParams(void *, s32, s32, s32, u8);
-void OpenEditorGridPanel(void *);
-void DrawEditorObjectNameAndShow(void *);
-void WriteCanvasToEditTarget(void *);
+void OpenEditorGridPanel(GraphicsEditor *);
+void DrawEditorObjectNameAndShow(GraphicsEditor *);
+void WriteCanvasToEditTarget(GraphicsEditor *);
 
-void OpenEditorObjectGridPanel_021ebf90(void *arg0) {
-    WriteCanvasToEditTarget(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CDBC) = -1;
-    OpenEditorGridPanel(arg0);
-    DrawEditorObjectNameAndShow(arg0);
-    SeekControlAnimationToEnd(arg0 + 0xC84);
-    ShowControlWithParams(arg0 + 0x1BE28, 1, 0x10, 1, 1U);
-    M2C_FIELD(arg0, Copy2 *, 0x1bedc) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+/* Opens the frame picker grid: writes the canvas back to the edited data,
+ * clears the picked animation, opens the grid panel, shows the animation
+ * name, finishes the control at 0xC84, shows gridControl and clears its
+ * callback, then sets two words of the global at 020c94f4. */
+void OpenEditorObjectGridPanel_021ebf90(GraphicsEditor *editor) {
+    WriteCanvasToEditTarget(editor);
+    editor->pickerAnimation = -1;
+    OpenEditorGridPanel(editor);
+    DrawEditorObjectNameAndShow(editor);
+    SeekControlAnimationToEnd(editor->controlC84);
+    ShowControlWithParams(editor->gridControl, 1, 0x10, 1, 1U);
+    editor->gridControlCallback = target_020bfc00;
     M2C_FIELD(&target_020c94f4, s32 *, 0x10) = 0x16;
     M2C_FIELD(&target_020c94f4, s32 *, 0x138) = 0x10;
 }
-

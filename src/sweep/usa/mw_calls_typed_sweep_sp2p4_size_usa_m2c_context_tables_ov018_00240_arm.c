@@ -6,25 +6,33 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/music_editor.h"
 
-extern M2C_UNK target_0220b5e0;
+/* The 64-byte entries of the table at 0220b5e0, one per widget of
+ * ArrangementScene.widgets; only x is read here. */
+typedef struct ArrangementWidgetLayout {
+    s16 x;
+    unsigned char pad2[0x40 - 2];
+} ArrangementWidgetLayout;
+
+extern ArrangementWidgetLayout target_0220b5e0[];
 extern s32 IsArrangementMode5();
 
-s16 GetArrangementBarX(s32 arg0, s32 arg1) {
-    s16 var_r0;
-    s32 temp_r1;
+/* Returns the layout x of the bar of `slot`. While highlighting (mode 5)
+ * the bars sit 8 px further right in the first row and 16 px in the
+ * second. */
+s16 GetArrangementBarX(ArrangementScene *scene, s32 slot) {
+    s16 x;
+    s32 widget;
 
-    if (IsArrangementMode5((void *) arg0) != 0) {
-        temp_r1 = arg1 + 0x19;
-        if (arg1 < 0xC) {
-            var_r0 = *(s16 *)((u8 *)&target_0220b5e0 + ((temp_r1 << 6))) + 8;
+    if (IsArrangementMode5(scene) != 0) {
+        widget = slot + ARRANGE_SLOT_WIDGETS;
+        if (slot < ARRANGE_SLOTS_PER_ROW) {
+            x = target_0220b5e0[widget].x + 8;
         } else {
-            var_r0 = *(s16 *)((u8 *)&target_0220b5e0 + ((temp_r1 << 6))) + 0x10;
+            x = target_0220b5e0[widget].x + 16;
         }
-        return var_r0;
+        return x;
     }
-    return *(s16 *)((u8 *)&target_0220b5e0 + (((arg1 + 0x19) << 6)));
+    return target_0220b5e0[slot + ARRANGE_SLOT_WIDGETS].x;
 }
-

@@ -11,15 +11,12 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 #define NULL 0
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_0220c3dc;
+extern MusicCallback target_020bfc00; /* empty callback */
+extern MusicCallback target_0220c3dc[]; /* callback table of the panel */
 extern s32 target_020c0544;
 extern s32 target_020c165c;
 s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
@@ -28,34 +25,41 @@ void SetAnimationActive(void *, s32);
 void UpdateEditorAnimationE8(void *);
 void SetEntryAnimation(void *, s32, s32);
 
-void LinkCastChildToSelfAndResetPos(void *arg0) {
-    s32 *var_r0;
+/* When the parent is of the class at 020c165c, stores the parent pointer
+ * at +0x154 of it and the empty callback at +0x158. */
+void LinkCastChildToSelfAndResetPos(SongGeneratorPanel *panel) {
+    s32 *window;
 
-    var_r0 = M2C_FIELD(arg0, s32 **, 8);
-    if (var_r0 != NULL) {
-        var_r0 = (s32 *) DynamicCast(var_r0, &target_020c0544, &target_020c165c, -1);
+    window = panel->parent;
+    if (window != NULL) {
+        window = (s32 *) DynamicCast(window, &target_020c0544, &target_020c165c, -1);
     }
-    if (var_r0 == NULL) {
+    if (window == NULL) {
         return;
     }
-    M2C_FIELD(var_r0, s32 **, 0x154) = (s32 *) M2C_FIELD(arg0, s32 **, 8);
-    M2C_FIELD(var_r0, Copy2 *, 0x158) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    *(void **)((unsigned char *)window + 0x154) = panel->parent;
+    *(MusicCallback *)((unsigned char *)window + 0x158) = target_020bfc00;
 }
 
-void HidePanelIfFlagSet(void *arg0, void *arg1) {
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x124) << 0x1C) >> 0x1F) == 0) {
+/* When bit 3 of byte 0x124 is set: clears callback5C of `widget`, marks
+ * widgets21FC[1] (imageF4 = 1) and turns off the animation of
+ * widgets21FC[2]. */
+void HidePanelIfFlagSet(SongGeneratorPanel *panel, MusicWidget *widget) {
+    if (panel->hideOption == 0) {
         return;
     }
-    M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, s32 *, 0x2460) = 1;
-    SetAnimationActive(arg0 + 0x24DC, 0);
+    widget->callback5C = target_020bfc00;
+    panel->widgets21FC[1].imageF4 = 1;
+    SetAnimationActive(&panel->widgets21FC[2], 0);
 }
 
-void RefreshEditorCounterDisplay(void *arg0, void *arg1) {
-    UpdateEditorAnimationE8(arg0 + 0x236C);
-    SetEntryAnimation(arg0 + 0x24DC, 1, M2C_FIELD(arg0, u16 *, 0xE4) + M2C_FIELD(arg0, u8 *, 0x350E));
-    EnableButtonAndRefresh(arg0 + 0x24DC);
-    SetAnimationActive(arg0 + 0x24DC, 0);
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_0220c3dc, const Copy2 *, 0x0);
+/* Updates widgets21FC[1], sets widgets21FC[2] to animation
+ * animBase + choice350E, refreshes it, turns its animation off and gives
+ * `widget` callback 0 of the panel's table. */
+void RefreshEditorCounterDisplay(SongGeneratorPanel *panel, MusicWidget *widget) {
+    UpdateEditorAnimationE8(&panel->widgets21FC[1]);
+    SetEntryAnimation(&panel->widgets21FC[2], 1, panel->animBase + panel->choice350E);
+    EnableButtonAndRefresh(&panel->widgets21FC[2]);
+    SetAnimationActive(&panel->widgets21FC[2], 0);
+    widget->callback = target_0220c3dc[0];
 }
-

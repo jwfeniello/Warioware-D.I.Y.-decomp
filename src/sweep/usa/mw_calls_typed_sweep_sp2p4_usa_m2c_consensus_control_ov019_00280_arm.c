@@ -6,158 +6,158 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 #define NULL 0
 
 u32 ReadRuleBits(s32, s32, s32);
 u32 ClampUnsigned_021e389c(u32, u32, u32);
 
-void * GetEditorModePanel(void *arg0) {
-    u32 temp_r0;
-    void *var_r0;
+/* Returns the panel shown in the current state, or NULL. In state 17 the
+ * panel depends on bits 4-11 of the condition being edited, clamped to 0-1:
+ * panel 0x1C450 for 0, panel 0x1D460 otherwise. */
+void * GetEditorModePanel(MicrogameEditor *editor) {
+    void *panel;
 
-    temp_r0 = M2C_FIELD(arg0, u32 *, 0x2B730);
-    switch (temp_r0) {
-    case 0x0:
-    case 0x3:
-        return arg0 + 0x18070;
-    case 0x4:
-        return arg0 + 0x1B518;
-    case 0x5:
-        return arg0 + 0x17868;
-    case 0x6:
-        return arg0 + 0x17868;
-    case 0x7:
-        return arg0 + 0x17868;
-    case 0x8:
-        return arg0 + 0x1EDE8;
-    case 0x9:
-        return arg0 + 0x1F540;
-    case 0xA:
-        return arg0 + 0xA9F8;
-    case 0xB:
-        return arg0 + 0x1EDE8;
-    case 0xC:
-        return arg0 + 0x215A0;
-    case 0xD:
-        return arg0 + 0x15438;
-    case 0xE:
-        return arg0 + 0x167C0;
-    case 0xF:
-        return arg0 + 0x17868;
-    case 0x10:
-        return arg0 + 0x17868;
-    case 0x11:
-        if (ClampUnsigned_021e389c(ReadRuleBits((s32) (arg0 + 0x2B770 + (M2C_FIELD(arg0, s32 *, 0x2B7E8) * 8)), 4, 8), 0U, 1U) == 0) {
-            var_r0 = arg0 + 0x1C450;
+    switch ((u32) editor->state.current) {
+    case EDITOR_TOP:
+    case 3:
+        return &editor->artPanel;
+    case 4:
+        return &editor->panel1B518;
+    case 5:
+        return &editor->panel17868;
+    case 6:
+        return &editor->panel17868;
+    case 7:
+        return &editor->panel17868;
+    case 8:
+        return &editor->panel1EDE8;
+    case 9:
+        return &editor->panel1F540;
+    case 10:
+        return &editor->objectPanel;
+    case 11:
+        return &editor->panel1EDE8;
+    case 12:
+        return &editor->panel215A0;
+    case EDITOR_RULE_ITEM:
+        return &editor->ruleItemPanel;
+    case EDITOR_PICK_CONDITION:
+        return &editor->panel167C0;
+    case 15:
+        return &editor->panel17868;
+    case 16:
+        return &editor->panel17868;
+    case 17:
+        if (ClampUnsigned_021e389c(ReadRuleBits((s32) &editor->editingRule.conditions[editor->conditionIndex], 4, 8), 0U, 1U) == 0) {
+            panel = &editor->panel1C450;
         } else {
-            var_r0 = arg0 + 0x1D460;
+            panel = &editor->panel1D460;
         }
-        return var_r0;
-    case 0x12:
-        return arg0 + 0x17868;
-    case 0x13:
-        return arg0 + 0x17868;
-    case 0x14:
-        return arg0 + 0x17868;
-    case 0x15:
-        return arg0 + 0xA9F8;
-    case 0x16:
-        return arg0 + 0x1F540;
-    case 0x17:
-        return arg0 + 0xA9F8;
-    case 0x18:
-        return arg0 + 0x17868;
-    case 0x19:
-        return arg0 + 0x17868;
-    case 0x1A:
-        return arg0 + 0x18070;
-    case 0x1B:
-        return arg0 + 0x167C0;
-    case 0x1C:
-        return arg0 + 0x215A0;
-    case 0x1E:
-        return arg0 + 0x167C0;
-    case 0x1F:
-        return arg0 + 0x167C0;
-    case 0x20:
-        return arg0 + 0x17868;
-    case 0x21:
-        return arg0 + 0x17868;
-    case 0x22:
-        return arg0 + 0x1EDE8;
-    case 0x23:
-        return arg0 + 0xA9F8;
-    case 0x24:
-        return arg0 + 0x1EDE8;
-    case 0x25:
-        return arg0 + 0x17868;
-    case 0x26:
-        return arg0 + 0x1EDE8;
-    case 0x27:
-        return arg0 + 0x1F788;
-    case 0x28:
-        return arg0 + 0x20948;
-    case 0x29:
-        return arg0 + 0x17868;
-    case 0x2A:
-        return arg0 + 0x17868;
-    case 0x2B:
-        return arg0 + 0x17868;
-    case 0x2C:
-        return arg0 + 0x1EDE8;
-    case 0x2D:
-        return arg0 + 0x1F540;
-    case 0x2E:
-        return arg0 + 0xA9F8;
-    case 0x2F:
-        return arg0 + 0x1EDE8;
-    case 0x30:
-        return arg0 + 0xA9F8;
-    case 0x31:
-        return arg0 + 0x167C0;
-    case 0x32:
-        return arg0 + 0x17868;
-    case 0x33:
-        return arg0 + 0x1F540;
-    case 0x34:
-        return arg0 + 0x20948;
-    case 0x35:
-        return arg0 + 0xA9F8;
-    case 0x36:
-        return arg0 + 0x1EDE8;
-    case 0x37:
-        return arg0 + 0x20948;
-    case 0x38:
-        return arg0 + 0x17868;
-    case 0x39:
-        return arg0 + 0x17868;
-    case 0x3A:
-        return arg0 + 0x18070;
-    case 0x3B:
-        return arg0 + 0x1B518;
-    case 0x3C:
-        return arg0 + 0x167C0;
-    case 0x3D:
-        return arg0 + 0x167C0;
-    case 0x3E:
-        return arg0 + 0x167C0;
-    case 0x3F:
-        return arg0 + 0x215A0;
-    case 0x41:
-        return arg0 + 0x15438;
-    case 0x42:
-        return arg0 + 0xA9F8;
-    case 0x43:
-        return arg0 + 0x17868;
-    case 0x44:
-        return arg0 + 0x215A0;
+        return panel;
+    case 18:
+        return &editor->panel17868;
+    case 19:
+        return &editor->panel17868;
+    case 20:
+        return &editor->panel17868;
+    case 21:
+        return &editor->objectPanel;
+    case 22:
+        return &editor->panel1F540;
+    case 23:
+        return &editor->objectPanel;
+    case 24:
+        return &editor->panel17868;
+    case 25:
+        return &editor->panel17868;
+    case 26:
+        return &editor->artPanel;
+    case 27:
+        return &editor->panel167C0;
+    case EDITOR_EDIT_CONDITION:
+        return &editor->panel215A0;
+    case EDITOR_PICK_ACTION:
+        return &editor->panel167C0;
+    case 31:
+        return &editor->panel167C0;
+    case 32:
+        return &editor->panel17868;
+    case 33:
+        return &editor->panel17868;
+    case 34:
+        return &editor->panel1EDE8;
+    case 35:
+        return &editor->objectPanel;
+    case 36:
+        return &editor->panel1EDE8;
+    case 37:
+        return &editor->panel17868;
+    case 38:
+        return &editor->panel1EDE8;
+    case 39:
+        return &editor->panel1F788;
+    case 40:
+        return &editor->panel20948;
+    case 41:
+        return &editor->panel17868;
+    case 42:
+        return &editor->panel17868;
+    case 43:
+        return &editor->panel17868;
+    case 44:
+        return &editor->panel1EDE8;
+    case 45:
+        return &editor->panel1F540;
+    case 46:
+        return &editor->objectPanel;
+    case 47:
+        return &editor->panel1EDE8;
+    case 48:
+        return &editor->objectPanel;
+    case 49:
+        return &editor->panel167C0;
+    case 50:
+        return &editor->panel17868;
+    case 51:
+        return &editor->panel1F540;
+    case 52:
+        return &editor->panel20948;
+    case 53:
+        return &editor->objectPanel;
+    case 54:
+        return &editor->panel1EDE8;
+    case 55:
+        return &editor->panel20948;
+    case 56:
+        return &editor->panel17868;
+    case 57:
+        return &editor->panel17868;
+    case 58:
+        return &editor->artPanel;
+    case 59:
+        return &editor->panel1B518;
+    case 60:
+        return &editor->panel167C0;
+    case 61:
+        return &editor->panel167C0;
+    case 62:
+        return &editor->panel167C0;
+    case EDITOR_EDIT_ACTION:
+        return &editor->panel215A0;
+    case EDITOR_WIN_CONDITION:
+        return &editor->ruleItemPanel;
+    case EDITOR_PICK_WIN_CONDITION:
+        return &editor->objectPanel;
+    case 67:
+        return &editor->panel17868;
+    case EDITOR_EDIT_WIN_CONDITION:
+        return &editor->panel215A0;
     default:
-    case 0x1:
-    case 0x2:
-    case 0x1D:
-    case 0x40:
+    case EDITOR_OBJECT_RULE:
+    case 2:
+    case 29:
+    case EDITOR_WIN_GROUP:
         return NULL;
     }
 }

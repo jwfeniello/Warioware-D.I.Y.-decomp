@@ -10,20 +10,23 @@ typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK target_020c94f4; /* global whose word at 0x114 is cleared here; meaning unknown */
 void SetEntryAnimationIfChanged(void *, s32, s32);
-void SetGraphicsEditorControlsFlag(void *, s32);
-void DrawGraphicsEditorBrushPanel_021f33b0(void *);
+void SetGraphicsEditorControlsFlag(GraphicsEditor *, s32);
+void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
 
-void RefreshGraphicsEditorState(void *arg0) {
-    SetGraphicsEditorControlsFlag(arg0, 0);
-    M2C_FIELD(arg0, u8 *, 0x1CDA5) = (u8) M2C_FIELD(arg0, u8 *, 0x1CDA6);
-    DrawGraphicsEditorBrushPanel_021f33b0(arg0);
+/* Clears the controls flag (SetGraphicsEditorControlsFlag), shows or hides
+ * the brush panel as brushPanelSetting says, clears a word of the global
+ * at 020c94f4, and when flag1CDCF is set gives main control 1 animation 1. */
+void RefreshGraphicsEditorState(GraphicsEditor *editor) {
+    SetGraphicsEditorControlsFlag(editor, 0);
+    editor->brushPanelShown = editor->brushPanelSetting;
+    DrawGraphicsEditorBrushPanel_021f33b0(editor);
     M2C_FIELD(&target_020c94f4, s32 *, 0x114) = 0;
-    if (M2C_FIELD(arg0, u8 *, 0x1CDCF) == 0) {
+    if (editor->flag1CDCF == 0) {
         return;
     }
-    SetEntryAnimationIfChanged(((void *)arg0) + 0x9098, 1, 0);
+    SetEntryAnimationIfChanged(&editor->buttons[1], 1, 0);
 }
-

@@ -11,27 +11,30 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- ActivateButtonAndPlaySound();
- AnimatePromptTextFromTable();
- target_021f131c();
- FlipSelectionBufferHorizontally();
- CommitCanvasRectFill();
+void ActivateButtonAndPlaySound();
+void AnimatePromptTextFromTable();
+void target_021f131c();
+void FlipSelectionBufferHorizontally();
+void CommitCanvasRectFill();
 
-void ResetObjectAndRefreshPanelFlipH(void *arg0, s32 arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, 0);
-    AnimatePromptTextFromTable(arg0, (void *) arg1, 0U, 0);
-    M2C_FIELD(arg0, s8 *, 0x1CD9E) = 1;
-    CommitCanvasRectFill(arg0);
-    FlipSelectionBufferHorizontally(arg0);
+/* Button press: marks the canvas changed, finishes a pending rectangle fill
+ * and mirrors the selection horizontally. */
+void ResetObjectAndRefreshPanelFlipH(GraphicsEditor *editor, s32 button) {
+    ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+    AnimatePromptTextFromTable(editor, (void *) button, 0U, 0);
+    editor->canvasChanged = 1;
+    CommitCanvasRectFill(editor);
+    FlipSelectionBufferHorizontally(editor);
 }
 
-void ResetObjectAndRefreshPanel131c(void *arg0, s32 arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, 0);
-    AnimatePromptTextFromTable(arg0, (void *) arg1, 0U, 0);
-    M2C_FIELD(arg0, s8 *, 0x1CD9E) = 1;
-    CommitCanvasRectFill(arg0);
-    target_021f131c(arg0);
+/* The same, with the unmatched selection operation at 021f131c in place of
+ * the horizontal flip. */
+void ResetObjectAndRefreshPanel131c(GraphicsEditor *editor, s32 button) {
+    ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+    AnimatePromptTextFromTable(editor, (void *) button, 0U, 0);
+    editor->canvasChanged = 1;
+    CommitCanvasRectFill(editor);
+    target_021f131c(editor);
 }
-

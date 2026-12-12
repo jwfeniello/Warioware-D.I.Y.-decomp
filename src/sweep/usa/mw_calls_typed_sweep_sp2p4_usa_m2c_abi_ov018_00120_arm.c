@@ -7,20 +7,24 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-typedef unsigned char u8;
 typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+#include "wwdiy/music_editor.h"
 
+/* target_020b3f68 is _s32_div_f, which returns the quotient in r0 and the
+ * remainder in r1; this takes the remainder with the same call. */
+#define REMAINDER(value, divisor) ((u32)((u64)target_020b3f68_pair((value), (divisor)) >> 32))
+
+typedef s32 M2C_UNK;
 M2C_UNK SetSpriteAnimationIndex();
 extern u64 target_020b3f68_pair();
 s32 SetControlVisibility();
 
-void SetBarSpriteAndPosition(void *arg0, s32 arg1) {
-    SetSpriteAnimationIndex(((void *)arg0) + 0x21E64, (s16) (SECOND_REG(target_020b3f68_pair(arg1 + 7, 0xC)) + 0x124));
-    SetControlVisibility(((void *)arg0) + 0x21D9C, 1);
-    M2C_FIELD(arg0, s16 *, 0x21DB0) = (s16) (M2C_FIELD(arg0, s16 *, 0xAFC8) + M2C_FIELD(M2C_FIELD(arg0, void **, 0x2B758), s16 *, 0x14));
-    M2C_FIELD(arg0, s16 *, 0x21DB2) = (s16) (M2C_FIELD(arg0, s16 *, 0xAFCA) + M2C_FIELD(M2C_FIELD(arg0, void **, 0x2B758), s16 *, 0x16));
+/* Shows the note label widget21D9C over the sprite being drawn, with
+ * animation 0x124 + (note + 7) % 12, which is probably the note's name
+ * within the octave. */
+void SetBarSpriteAndPosition(NoteEditor *editor, s32 note) {
+    SetSpriteAnimationIndex(editor->widget21D9C.image, (s16) (REMAINDER(note + 7, 12) + 0x124));
+    SetControlVisibility(&editor->widget21D9C, 1);
+    editor->widget21D9C.x = (s16) (editor->noteSpriteList.x + editor->drawSprite->x);
+    editor->widget21D9C.y = (s16) (editor->noteSpriteList.y + editor->drawSprite->y);
 }
-

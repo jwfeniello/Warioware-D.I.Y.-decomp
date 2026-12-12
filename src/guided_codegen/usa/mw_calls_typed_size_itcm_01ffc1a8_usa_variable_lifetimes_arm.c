@@ -6,64 +6,71 @@
 #define _s32_div_f target_020b3f68
 #define RuntimeU32Div target_020b4174
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+#include "wwdiy/microgame_engine.h"
 
-extern M2C_UNK target_020b7d3c;
-extern u64 target_020b4174_pair();
-s32 GetObjectAnimationByte15(s32, s32, s32);
-s32 GetObjectAnimationByte16(s32, s32, s32);
-s32 _s32_div_f(s32, s32);
-s32 RuntimeU32Div(s32, s32);
+#define AnimationFrameTimes target_020b7d3c  /* 20.12 ticks per frame, by rate */
+extern int AnimationFrameTimes[];
+/* _u32_div_f (0x020b4174) returns the quotient in r0 and the remainder in
+ * r1. Called through this name it is declared as returning both as one
+ * 64-bit value, the remainder in the high word. */
+extern unsigned long long target_020b4174_pair();
+#define REMAINDER(pair) ((unsigned int)((unsigned long long)(pair) >> 32))
+int GetObjectAnimationByte15(u8 *game, int object, int art);  /* the art's own rate */
+int GetObjectAnimationByte16(u8 *game, int object, int art);  /* the art's frame count */
+int _s32_div_f(int, int);
+int RuntimeU32Div(int, int);
 
-void UpdateMicrogameObjectAnimations(void **arg0, s32 arg1) {
-    s32 var_r6;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 temp_r7;
-    s32 temp_r8;
-    s32 var_r0;
-    s32 temp_r0;
+/* The object at the shifted base (see MICROGAME_SHIFTED_OBJECT). */
+#define STATE MICROGAME_SHIFTED_OBJECT(base)
 
-    var_r6 = 0;
+/* Advances the animation of every active object by `elapsed` (20.12 ticks).
+ * The frame is the time played divided by the time per frame: a looping
+ * animation wraps around, a one-shot one stops on its last frame and, if it
+ * has two frames or more, reports the end once (animationEnded for this
+ * tick, animationFlag from then on). */
+void UpdateMicrogameObjectAnimations(MicrogameRuntime *runtime, int elapsed) {
+    int object;
+    int frameTime;
+    int frame;
+    int rate;
+    int played;
+    int frames;
+    u8 *base;
+    int rateIndex;
+    int playback;
+
+    object = 0;
     do {
-        temp_r8 = (var_r6 * 0x2A14) + (s32) arg0;
-        if ((M2C_FIELD(temp_r8, u8 *, 0x50) != 0) && (M2C_FIELD(temp_r8, s8 *, 0x56) = 0, temp_r0 = M2C_FIELD(temp_r8, s32 *, 0xA8), (temp_r0 != 0))) {
-            if ((temp_r0 != 1) && (temp_r0 != 2)) {
+        base = MICROGAME_SHIFTED_BASE(runtime, object);
+        if ((STATE->active != 0) && (STATE->animationEnded = 0, playback = STATE->playback, (playback != PLAYBACK_STOPPED))) {
+            /* Kept as an empty branch: the inverted test compiles differently. */
+            if ((playback != PLAYBACK_ONCE) && (playback != PLAYBACK_LOOP)) {
 
             } else {
-                temp_r7 = GetObjectAnimationByte16((s32) *arg0, var_r6, M2C_FIELD(temp_r8, s32 *, 0xA4));
-                var_r0 = GetObjectAnimationByte15((s32) *arg0, var_r6, M2C_FIELD(temp_r8, s32 *, 0xA4));
-                temp_r1 = M2C_FIELD(temp_r8, s32 *, 0xAC);
-                if (temp_r1 != -1) {
-                    var_r0 = temp_r1;
+                frames = GetObjectAnimationByte16(runtime->game, object, STATE->art);
+                rateIndex = GetObjectAnimationByte15(runtime->game, object, STATE->art);
+                rate = STATE->rate;
+                if (rate != ANIMATION_RATE_DEFAULT) {
+                    rateIndex = rate;
                 }
-                temp_r1_2 = *(u32 *)((u8 *)&target_020b7d3c + ((var_r0 * 4)));
-                temp_r0_2 = M2C_FIELD(temp_r8, s32 *, 0xB4);
-                if (M2C_FIELD(temp_r8, s32 *, 0xA8) == 1) {
-                    temp_r0_3 = _s32_div_f(temp_r0_2, temp_r1_2);
-                    M2C_FIELD(temp_r8, s32 *, 0xB0) = temp_r0_3;
-                    if (temp_r0_3 >= temp_r7) {
-                        if ((temp_r7 >= 2) && (M2C_FIELD(temp_r8, u8 *, 0x55) == 0)) {
-                            M2C_FIELD(temp_r8, u8 *, 0x55) = 1U;
-                            M2C_FIELD(temp_r8, s8 *, 0x56) = 1;
+                frameTime = AnimationFrameTimes[rateIndex];
+                played = STATE->elapsed;
+                if (STATE->playback == PLAYBACK_ONCE) {
+                    frame = _s32_div_f(played, frameTime);
+                    STATE->frame = frame;
+                    if (frame >= frames) {
+                        if ((frames >= 2) && (STATE->animationFlag == 0)) {
+                            STATE->animationFlag = 1U;
+                            STATE->animationEnded = 1;
                         }
-                        M2C_FIELD(temp_r8, s32 *, 0xB0) = (s32) (temp_r7 - 1);
+                        STATE->frame = (int) (frames - 1);
                     }
                 } else {
-                    M2C_FIELD(temp_r8, s32 *, 0xB0) = SECOND_REG(target_020b4174_pair(RuntimeU32Div(temp_r0_2, temp_r1_2), temp_r7));
+                    STATE->frame = REMAINDER(target_020b4174_pair(RuntimeU32Div(played, frameTime), frames));
                 }
-                M2C_FIELD(temp_r8, s32 *, 0xB4) = (s32) (M2C_FIELD(temp_r8, s32 *, 0xB4) + arg1);
+                STATE->elapsed = (int) (STATE->elapsed + elapsed);
             }
         }
-        var_r6 += 1;
-    } while (var_r6 < 0xF);
+        object += 1;
+    } while (object < MICROGAME_OBJECTS);
 }

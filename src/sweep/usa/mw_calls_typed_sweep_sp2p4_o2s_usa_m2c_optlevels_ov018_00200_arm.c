@@ -11,23 +11,26 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
 M2C_UNK PlaySoundEffect();
 M2C_UNK MoveWidgetToAbsolutePositionAlt();
 M2C_UNK AnimatePromptTextFromTable();
 M2C_UNK SetSoundSlotSelection();
 
-void SelectSoundSlotPromptValue(void *arg0, void *arg1) {
-    u8 temp_r6;
+/* Pan picker option handler: when `option` holds a pan other than the one
+ * chosen, animates its prompt text, takes its value, moves the cursor
+ * widget widgets1B104[5] onto it, writes the pan of the picker track in
+ * every pattern (SetSoundSlotSelection) and plays sound effect 0xE. */
+void SelectSoundSlotPromptValue(ArrangementScene *scene, MusicWidget *option) {
+    u8 value;
 
-    temp_r6 = M2C_FIELD(arg1, u8 *, 0xBC);
-    if (M2C_FIELD(arg0, s32 *, 0x209FC) != temp_r6) {
-        AnimatePromptTextFromTable(arg0, arg1, 0, 0);
-        M2C_FIELD(arg0, s32 *, 0x209FC) = (s32) temp_r6;
-        MoveWidgetToAbsolutePositionAlt(arg0 + 0x1B834, M2C_FIELD(arg1, s16 *, 0x14), M2C_FIELD(arg1, s16 *, 0x16), 8, 4);
-        SetSoundSlotSelection(arg0, (u8) M2C_FIELD(arg0, s32 *, 0x209EC), (u8) M2C_FIELD(arg0, s32 *, 0x209FC));
-        PlaySoundEffect(arg0 + 0x25A0, 0xE);
+    value = option->value;
+    if (scene->pickerPan != value) {
+        AnimatePromptTextFromTable(scene, option, 0, 0);
+        scene->pickerPan = (s32) value;
+        MoveWidgetToAbsolutePositionAlt(&scene->widgets1B104[5], option->x, option->y, 8, 4);
+        SetSoundSlotSelection(scene, (u8) scene->pickerTrack, (u8) scene->pickerPan);
+        PlaySoundEffect(&scene->soundEffects, 0xE);
     }
 }
-

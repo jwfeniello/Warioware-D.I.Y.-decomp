@@ -11,32 +11,39 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
  DrawObjectAnimationName();
  RefreshAnimationFrameControls();
  ResetEditorDragCursor();
 
-void RefreshAnimationFrameControls_021effb0(void *arg0, void *arg1) {
-    DrawObjectAnimationName(arg0, M2C_FIELD(arg0, s32 *, 0x2B814), M2C_FIELD(arg0, u32 *, 0x2B818));
-    M2C_FIELD(arg1, u8 *, 0x2C) = (u8) ((M2C_FIELD(arg1, u8 *, 0x2C) & ~1) | 1);
-    RefreshAnimationFrameControls(arg0);
+/* Draws the name of the chosen object's chosen art, enables `button` and
+ * refreshes the animation frame controls. */
+void RefreshAnimationFrameControls_021effb0(MicrogameEditor *editor, EditorControl *button) {
+    DrawObjectAnimationName(editor, editor->chosenObject, editor->chosenArt);
+    button->inputFlags = (u8) ((button->inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
+    RefreshAnimationFrameControls(editor);
 }
 
-void RefreshEditorAndShowWidgets(void *arg0) {
-    DrawObjectAnimationName(arg0, M2C_FIELD(arg0, s32 *, 0x2B814), M2C_FIELD(arg0, u32 *, 0xEBCC));
-    M2C_FIELD(arg0, u8 *, 0xDB44) = (u8) ((M2C_FIELD(arg0, u8 *, 0xDB44) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0xDCB4) = (u8) ((M2C_FIELD(arg0, u8 *, 0xDCB4) & ~1) | 1);
+/* Draws the name of the art shown in the art preview, then enables object
+ * info controls 1 and 2. */
+void RefreshEditorAndShowWidgets(MicrogameEditor *editor) {
+    DrawObjectAnimationName(editor, editor->chosenObject, editor->artPreview.art);
+    editor->objectInfoControls[1].inputFlags = (u8) ((editor->objectInfoControls[1].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
+    editor->objectInfoControls[2].inputFlags = (u8) ((editor->objectInfoControls[2].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 
-void ToggleEditorFlagBit(void *arg0) {
-    M2C_UNK var_r1;
+/* Shows the drag cursor when it is hidden and hides it when it is shown
+ * (ResetEditorDragCursor(editor, show)). */
+void ToggleEditorFlagBit(MicrogameEditor *editor) {
+    M2C_UNK show;
 
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x1F448) << 0x1C) >> 0x1F) == 0) {
-        var_r1 = 1;
+    /* Bit 3 is CONTROL_VISIBLE. The retail code extracts it with shifts (a
+     * bit-field read); testing flags & CONTROL_VISIBLE compiles differently. */
+    if (((u32) (editor->dragCursor.flags << 28) >> 31) == 0) {
+        show = 1;
     } else {
-        var_r1 = 0;
+        show = 0;
     }
-    ResetEditorDragCursor(arg0, var_r1);
+    ResetEditorDragCursor(editor, show);
 }
-

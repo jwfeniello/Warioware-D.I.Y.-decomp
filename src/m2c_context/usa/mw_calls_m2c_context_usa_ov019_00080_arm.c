@@ -4,34 +4,39 @@
 #define SetScrollOffsetsFromNode ov019_021e9d0c_usa_context
 #define UpdateIfPastThreshold ov019_021eacf4_usa_context
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
  target_021f9724();
+/* data_020c94f4: background layer settings; words 0x1DC/0x1E0 and
+ * 0x1F4/0x1F8 are the x/y scroll of the two sub-screen layers. */
 extern M2C_UNK target_020c94f4;
 
-void SetScrollOffsetsFromNode_021e9f38(void *arg0, s32 arg1) {
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1DC) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x14) + M2C_FIELD(arg1, s16 *, 0x38)));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x16) + M2C_FIELD(arg1, s16 *, 0x3A)));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x14) + M2C_FIELD(arg1, s16 *, 0x38)));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F8) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x16) + M2C_FIELD(arg1, s16 *, 0x3A)));
+/* Scrolls both sub-screen layers so that `anchor` sits at the origin. */
+void SetScrollOffsetsFromNode_021e9f38(MicrogameEditor *editor, EditorControl *anchor) {
+    M2C_FIELD(&target_020c94f4, s32 *, 0x1DC) = (s32) (0 - (anchor->x + anchor->originX));
+    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = (s32) (0 - (anchor->y + anchor->originY));
+    M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = (s32) (0 - (anchor->x + anchor->originX));
+    M2C_FIELD(&target_020c94f4, s32 *, 0x1F8) = (s32) (0 - (anchor->y + anchor->originY));
 }
 
-void SetScrollOffsetsFromNode(void *arg0, s32 arg1) {
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1DC) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x14) + M2C_FIELD(arg1, s16 *, 0x38)));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x16) + M2C_FIELD(arg1, s16 *, 0x3A)));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x14) + M2C_FIELD(arg1, s16 *, 0x38)));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F8) = (s32) (-0x18 - (M2C_FIELD(arg1, s16 *, 0x16) + M2C_FIELD(arg1, s16 *, 0x3A)));
+/* As SetScrollOffsetsFromNode_021e9f38, with the second layer 24 pixels
+ * higher. */
+void SetScrollOffsetsFromNode(MicrogameEditor *editor, EditorControl *anchor) {
+    M2C_FIELD(&target_020c94f4, s32 *, 0x1DC) = (s32) (0 - (anchor->x + anchor->originX));
+    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = (s32) (0 - (anchor->y + anchor->originY));
+    M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = (s32) (0 - (anchor->x + anchor->originX));
+    M2C_FIELD(&target_020c94f4, s32 *, 0x1F8) = (s32) (-0x18 - (anchor->y + anchor->originY));
 }
 
-void UpdateIfPastThreshold(void *arg0, s32 arg1) {
-    if ((s32) M2C_FIELD(arg1, s32 *, 0xC) < 0x14000) {
+/* A control callback (data_0220bb98): calls target_021f9724 once word 0xC of
+ * `source` reaches 0x14000 (20.0 in 20.12 fixed point). */
+void UpdateIfPastThreshold(MicrogameEditor *editor, void *source) {
+    if (M2C_FIELD(source, s32 *, 0xC) < 0x14000) {
         return;
     }
-    target_021f9724(arg0);
+    target_021f9724(editor);
 }
-

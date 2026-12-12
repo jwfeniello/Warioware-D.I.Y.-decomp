@@ -11,40 +11,47 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-M2C_UNK SetControlVisibility();
-M2C_UNK SetEntryAnimation();
-M2C_UNK SelectNodeEntry();
-extern s16 target_021a2b78;
+void SetControlVisibility();
+void SetEntryAnimation();
+void SelectNodeEntry();
+extern s16 target_021a2b78; /* colour, probably */
 extern s32 RefreshGraphicsCanvasControls();
 
-void ShowGraphicsMainModeControls(void *arg0) {
-    s32 var_r2;
+/* Controls of the main tools: runs the common control refresh, then sets
+ * the active bits of the main controls and of tool buttons 3, 6 and 7 (some
+ * follow subEditLarge), hides the frame panel, selects the current colour and
+ * shows widget 7 of 0xD8B8 with the subEditLarge state. Bitfield stores
+ * of the active bits compile in another order here, so they are written
+ * with GRAPHICS_SET_ACTIVE. */
+void ShowGraphicsMainModeControls(GraphicsEditor *editor) {
+    s32 notLarge;
 
-    RefreshGraphicsCanvasControls();
-    M2C_FIELD(arg0, u8 *, 0x90C4) = (u8) (M2C_FIELD(arg0, u8 *, 0x90C4) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x93A4) = (u8) ((M2C_FIELD(arg0, u8 *, 0x93A4) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0xAD84) = (u8) ((M2C_FIELD(arg0, u8 *, 0xAD84) & ~1) | (M2C_FIELD(arg0, u8 *, 0x1CD9D) & 1));
-    M2C_FIELD(arg0, u8 *, 0xAAA4) = (u8) ((M2C_FIELD(arg0, u8 *, 0xAAA4) & ~1) | (M2C_FIELD(arg0, u8 *, 0x1CD9D) & 1));
-    M2C_FIELD(arg0, u8 *, 0xAC14) = (u8) ((M2C_FIELD(arg0, u8 *, 0xAC14) & ~1) | (M2C_FIELD(arg0, u8 *, 0x1CD9D) & 1));
-    M2C_FIELD(arg0, u8 *, 0xAEF4) = (u8) ((M2C_FIELD(arg0, u8 *, 0xAEF4) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0xB064) = (u8) (M2C_FIELD(arg0, u8 *, 0xB064) & ~1);
-    if (M2C_FIELD(arg0, u8 *, 0x1CD9D) == 0) {
-        var_r2 = 1;
+    RefreshGraphicsCanvasControls(editor);
+    GRAPHICS_SET_ACTIVE(&editor->buttons[1], 0);
+    GRAPHICS_SET_ACTIVE(&editor->buttons[3], 1);
+    GRAPHICS_SET_ACTIVE(&editor->buttons[21], editor->subEditLarge);
+    GRAPHICS_SET_ACTIVE(&editor->buttons[19], editor->subEditLarge);
+    GRAPHICS_SET_ACTIVE(&editor->buttons[20], editor->subEditLarge);
+    GRAPHICS_SET_ACTIVE(&editor->buttons[22], 1);
+    GRAPHICS_SET_ACTIVE(&editor->buttons[23], 0);
+    if (editor->subEditLarge == 0) {
+        notLarge = 1;
     } else {
-        var_r2 = 0;
+        notLarge = 0;
     }
-    M2C_FIELD(arg0, u8 *, 0xB1D4) = (u8) ((M2C_FIELD(arg0, u8 *, 0xB1D4) & ~1) | (var_r2 & 1));
-    M2C_FIELD(arg0, u8 *, 0x3558) = (u8) ((M2C_FIELD(arg0, u8 *, 0x3558) & ~1) | (M2C_FIELD(arg0, u8 *, 0x1CD9D) & 1));
-    M2C_FIELD(arg0, u8 *, 0x30FC) = (u8) ((M2C_FIELD(arg0, u8 *, 0x30FC) & ~1) | (M2C_FIELD(arg0, u8 *, 0x1CD9D) & 1));
-    M2C_FIELD(arg0, u8 *, 0x36CC) = (u8) ((M2C_FIELD(arg0, u8 *, 0x36CC) & ~1) | (M2C_FIELD(arg0, u8 *, 0x1CD9D) & 1));
-    SetControlVisibility((s32) (arg0 + 0xBD28), 0);
-    SelectNodeEntry(arg0 + 0x654C, target_021a2b78);
-    SetControlVisibility((s32) (arg0 + 0x1C380), 1);
-    SetEntryAnimation(arg0 + 0xE2C8, 0, M2C_FIELD(arg0, u8 *, 0x1CD9D));
-    SetControlVisibility((s32) (arg0 + 0xE2C8), 1);
-    SetControlVisibility((s32) (arg0 + 0xE158), 0);
-    SetControlVisibility((s32) (arg0 + 0xEF20), 0);
+    /* buttons[24].active, written as one byte offset: through the struct
+     * the store compiles in another order. */
+    *((u8 *) editor + 0xB1D4) = (u8) ((*((u8 *) editor + 0xB1D4) & ~1) | (notLarge & 1));
+    GRAPHICS_SET_ACTIVE(&editor->toolButtons[6].widget, editor->subEditLarge);
+    GRAPHICS_SET_ACTIVE(&editor->toolButtons[3].widget, editor->subEditLarge);
+    GRAPHICS_SET_ACTIVE(&editor->toolButtons[7].widget, editor->subEditLarge);
+    SetControlVisibility(&editor->frameList, 0);
+    SelectNodeEntry(&editor->colorGroup, target_021a2b78);
+    SetControlVisibility(&editor->widgets1C380[0], 1);
+    SetEntryAnimation(&editor->widgetsD8B8[7], 0, editor->subEditLarge);
+    SetControlVisibility(&editor->widgetsD8B8[7], 1);
+    SetControlVisibility(&editor->widgetsD8B8[6], 0);
+    SetControlVisibility(&editor->listEF20, 0);
 }
-

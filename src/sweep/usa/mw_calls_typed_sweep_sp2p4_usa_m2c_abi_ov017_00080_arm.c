@@ -13,97 +13,89 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 #define NULL 0
 
 M2C_UNK ApplySpriteOnce();
 M2C_UNK SetEntryAnimation();
-extern M2C_UNK target_020c0544;
+extern M2C_UNK target_020c0544; /* RTTI descriptors for DynamicCast */
 extern M2C_UNK target_020c0588;
 u32 PlaySoundEffect();
 void * DynamicCast();
 
-u32 StartScrollArrowYNegative(void *arg0, void *arg1) {
-    u32 temp_r0;
-    void *var_r4;
+/* Press handlers of the four scroll arrows. While the arrow is held each
+ * plays sound effect 0x31, starts sound 0xA7 on arrowScrollSound unless it
+ * plays already, shows the arrow pressed (animation 1) and sets the scroll
+ * direction on its axis. ResetButtonAndStopSound undoes it. */
 
-    var_r4 = arg1;
-    temp_r0 = (u32) (M2C_FIELD(var_r4, u8 *, 0x21) << 0x19) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+void StartScrollArrowYNegative(GraphicsEditor *editor, GraphicsWidget *button) {
+    void *entry;
+
+    entry = button;
+    if (button->held == 0) {
+        return;
     }
-    PlaySoundEffect(((void *)arg0) + 0x2B64, 0x31);
-    ApplySpriteOnce(((void *)arg0) + 0x2B84, 0xA7);
-    if (var_r4 != NULL) {
-        var_r4 = DynamicCast(var_r4, &target_020c0544, &target_020c0588, -1);
+    PlaySoundEffect(&editor->soundEffects, 0x31);
+    ApplySpriteOnce(&editor->arrowScrollSound, 0xA7);
+    if (entry != NULL) {
+        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r4 != NULL) {
-        SetEntryAnimation(var_r4, 0, 1);
+    if (entry != NULL) {
+        SetEntryAnimation(entry, 0, 1);
     }
-    M2C_FIELD(arg0, s32 *, 0x1DDE8) = -1;
-    return ((void *)arg0) + 0x1D000;
+    editor->arrowDirY = -1;
 }
 
-u32 StartScrollArrowYPositive(void *arg0, void *arg1) {
-    u32 temp_r0;
-    void *var_r4;
+void StartScrollArrowYPositive(GraphicsEditor *editor, GraphicsWidget *button) {
+    void *entry;
 
-    var_r4 = arg1;
-    temp_r0 = (u32) (M2C_FIELD(var_r4, u8 *, 0x21) << 0x19) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    entry = button;
+    if (button->held == 0) {
+        return;
     }
-    PlaySoundEffect(((void *)arg0) + 0x2B64, 0x31);
-    ApplySpriteOnce(((void *)arg0) + 0x2B84, 0xA7);
-    if (var_r4 != NULL) {
-        var_r4 = DynamicCast(var_r4, &target_020c0544, &target_020c0588, -1);
+    PlaySoundEffect(&editor->soundEffects, 0x31);
+    ApplySpriteOnce(&editor->arrowScrollSound, 0xA7);
+    if (entry != NULL) {
+        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r4 != NULL) {
-        SetEntryAnimation(var_r4, 0, 1);
+    if (entry != NULL) {
+        SetEntryAnimation(entry, 0, 1);
     }
-    M2C_FIELD(arg0, s32 *, 0x1DDE8) = 1;
-    return ((void *)arg0) + 0x1D000;
+    editor->arrowDirY = 1;
 }
 
-u32 StartScrollArrowXNegative(void *arg0, void *arg1) {
-    u32 temp_r0;
-    void *var_r4;
+void StartScrollArrowXNegative(GraphicsEditor *editor, GraphicsWidget *button) {
+    void *entry;
 
-    var_r4 = arg1;
-    temp_r0 = (u32) (M2C_FIELD(var_r4, u8 *, 0x21) << 0x19) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    entry = button;
+    if (button->held == 0) {
+        return;
     }
-    PlaySoundEffect(((void *)arg0) + 0x2B64, 0x31);
-    ApplySpriteOnce(((void *)arg0) + 0x2B84, 0xA7);
-    if (var_r4 != NULL) {
-        var_r4 = DynamicCast(var_r4, &target_020c0544, &target_020c0588, -1);
+    PlaySoundEffect(&editor->soundEffects, 0x31);
+    ApplySpriteOnce(&editor->arrowScrollSound, 0xA7);
+    if (entry != NULL) {
+        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r4 != NULL) {
-        SetEntryAnimation(var_r4, 0, 1);
+    if (entry != NULL) {
+        SetEntryAnimation(entry, 0, 1);
     }
-    M2C_FIELD(arg0, s32 *, 0x1DDE4) = -1;
-    return ((void *)arg0) + 0x1D000;
+    editor->arrowDirX = -1;
 }
 
-u32 StartScrollArrowXPositive(void *arg0, void *arg1) {
-    u32 temp_r0;
-    void *var_r4;
+void StartScrollArrowXPositive(GraphicsEditor *editor, GraphicsWidget *button) {
+    void *entry;
 
-    var_r4 = arg1;
-    temp_r0 = (u32) (M2C_FIELD(var_r4, u8 *, 0x21) << 0x19) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    entry = button;
+    if (button->held == 0) {
+        return;
     }
-    PlaySoundEffect(((void *)arg0) + 0x2B64, 0x31);
-    ApplySpriteOnce(((void *)arg0) + 0x2B84, 0xA7);
-    if (var_r4 != NULL) {
-        var_r4 = DynamicCast(var_r4, &target_020c0544, &target_020c0588, -1);
+    PlaySoundEffect(&editor->soundEffects, 0x31);
+    ApplySpriteOnce(&editor->arrowScrollSound, 0xA7);
+    if (entry != NULL) {
+        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r4 != NULL) {
-        SetEntryAnimation(var_r4, 0, 1);
+    if (entry != NULL) {
+        SetEntryAnimation(entry, 0, 1);
     }
-    M2C_FIELD(arg0, s32 *, 0x1DDE4) = 1;
-    return ((void *)arg0) + 0x1D000;
+    editor->arrowDirX = 1;
 }
-

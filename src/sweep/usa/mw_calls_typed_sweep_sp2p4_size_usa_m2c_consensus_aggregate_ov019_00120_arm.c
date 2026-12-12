@@ -7,32 +7,36 @@
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define RefreshObjectAnimationSlotPreviews target_021f8e24
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern EditorCallback target_020bfc00;   /* the empty callback */
 extern M2C_UNK target_021cad24;
-s16 GetEditorToolbarOffset(void *);
+s16 GetEditorToolbarOffset(MicrogameEditor *);
 s32 IsObjectSlotUsed(s32, s32);
 void SetControlPositionAndRefresh(void *, s16, s16);
 void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
-void RefreshObjectAnimationSlotPreviews(void *);
+void RefreshObjectAnimationSlotPreviews(MicrogameEditor *);
 
-void PositionSelectedObjectSlotMarker(void *arg0) {
-    s32 temp_r1;
+/* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
+ * The relocation names data_021cad24, so it is addressed from there. */
+#define EDITED_GAME (*(s32 *)((u8 *)&target_021cad24 + 0xB2C))
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x2B814);
-    if ((temp_r1 != -1) && (IsObjectSlotUsed(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), temp_r1) != 0)) {
-        SetControlPositionAndRefresh(arg0 + 0xD8D0, 0x100, GetEditorToolbarOffset(arg0));
-        MoveWidgetToAbsolutePositionAlt(arg0 + 0xD8D0, 0, (s32) GetEditorToolbarOffset(arg0), 8U, 4U);
-        M2C_FIELD(arg0, Copy2 *, 0xd984) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-        RefreshObjectAnimationSlotPreviews(arg0);
+/* When an object is chosen and its slot is in use, places the object info
+ * panel at x 256 and slides it to x 0 over 8 frames, clears its finish
+ * callback and refreshes the art slot previews. */
+void PositionSelectedObjectSlotMarker(MicrogameEditor *editor) {
+    s32 object;
+
+    object = editor->chosenObject;
+    if ((object != -1) && (IsObjectSlotUsed(EDITED_GAME, object) != 0)) {
+        SetControlPositionAndRefresh(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor));
+        MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0, (s32) GetEditorToolbarOffset(editor), 8U, 4U);
+        editor->objectInfoPanel.onFinish = target_020bfc00;
+        RefreshObjectAnimationSlotPreviews(editor);
     }
 }
-

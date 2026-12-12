@@ -4,42 +4,37 @@
 #define SeedMicrogameRandomState target_01ff813c
 #define ResetMicrogameObjectState target_01ff90e4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_engine.h"
 
-M2C_UNK SeedMicrogameRandomState();
-M2C_UNK ResetMicrogameObjectState();
+void SeedMicrogameRandomState(RandomState *random, int seed);
+void ResetMicrogameObjectState(MicrogameObject *object);
 
-void ResetMicrogameRuntime(void *arg0, M2C_UNK arg1) {
-    s32 var_r2;
-    s32 var_r7;
-    void *temp_r0;
+/* Puts a constructed runtime back to its state before play: clears the
+ * per-play flags and timers, resets every object, reseeds the random
+ * generator and empties the sound queue. */
+void ResetMicrogameRuntime(MicrogameRuntime *runtime, int seed) {
+    int slot;
+    int object;
 
-    var_r7 = 0;
-    M2C_FIELD(arg0, s8 *, 0x26) = 0;
-    M2C_FIELD(arg0, s8 *, 0x27) = 0;
-    M2C_FIELD(arg0, s8 *, 0x28) = 0;
-    M2C_FIELD(arg0, s8 *, 0x29) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+    object = 0;
+    runtime->wasFrozen = 0;
+    runtime->frozen = 0;
+    runtime->screenTouched = 0;
+    runtime->onceEffectPlayed = 0;
+    runtime->time = 0;
+    runtime->timeAfterResult = 0;
+    runtime->tickRemainder = 0;
+    *(int *)runtime->reserved38 = 0;  /* an int that the engine only clears */
     do {
-        ResetMicrogameObjectState((var_r7 * 0x2A14) + (s32) (arg0 + 0x50));
-        var_r7 += 1;
-    } while (var_r7 < 0xF);
-    SeedMicrogameRandomState(arg0 + 0x2779C, arg1);
-    var_r2 = 0;
-    M2C_FIELD(arg0, s32 *, 0x277C0) = 0;
+        ResetMicrogameObjectState(&runtime->objects[object]);
+        object += 1;
+    } while (object < MICROGAME_OBJECTS);
+    SeedMicrogameRandomState(&runtime->random, seed);
+    slot = 0;
+    runtime->sounds.count = 0;
     do {
-        temp_r0 = arg0 + (var_r2 * 4);
-        M2C_FIELD(temp_r0, s32 *, 0x277C4) = 0;
-        var_r2 += 1;
-        M2C_FIELD(temp_r0, s32 *, 0x277E4) = 0;
-    } while (var_r2 < 8);
+        runtime->sounds.soundIds[slot] = 0;
+        runtime->sounds.x[slot] = 0;
+        slot += 1;
+    } while (slot < MICROGAME_SOUND_SLOTS);
 }
-

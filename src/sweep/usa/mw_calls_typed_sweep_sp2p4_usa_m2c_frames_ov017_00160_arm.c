@@ -15,7 +15,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
 M2C_UNK DrawGlyphWithDefault();
 M2C_UNK DestroySoundHandle();
@@ -26,24 +26,18 @@ M2C_UNK ConstructWidgetList_02011758();
 M2C_UNK SetSpriteAnimParams();
 s32 GetSpriteTileNumber();
 
-void DrawEditorGlyphWithSprite(void *arg0, M2C_UNK arg1) {
-    struct {
-        M2C_UNK sp0;
-        u8 pad_4[32];
-        M2C_UNK sp24;
-        u8 pad_28[152];
-        M2C_UNK spC0;
-        u8 pad_c4[4];
-        s16 spC8;
-        u8 pad_ca[166];
-    } frame;
+/* Copies the text tool's glyph surface to VRAM target vramTarget, at the
+ * sprite tiles of sprite animation 0x47 (found through a temporary widget
+ * on the stack). DrawGlyphWithDefault is the ITCM whole-surface copy to
+ * VRAM. */
+void DrawEditorGlyphWithSprite(GraphicsEditor *editor, M2C_UNK vramTarget) {
+    GraphicsWidget sprite;
 
-    ConstructWidgetList_02011758(&frame.sp0);
-    SetSpriteAnimParams(&frame.sp0, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-    SetSpriteAnimationIndex(&frame.spC8, 0x47);
-    DrawGlyphWithDefault(arg0 + 0x2574, arg1, GetSpriteTileNumber(&frame.spC8) << 7);
-    DoNothing_02009ec8(&frame.spC8);
-    DestroySoundHandle(&frame.spC0);
-    DestroyMemberAt20(&frame.sp24);
+    ConstructWidgetList_02011758(&sprite);
+    SetSpriteAnimParams(&sprite, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SetSpriteAnimationIndex(sprite.image, 0x47);
+    DrawGlyphWithDefault(&editor->glyphSurface, vramTarget, GetSpriteTileNumber(sprite.image) << 7);
+    DoNothing_02009ec8(sprite.image);
+    DestroySoundHandle(&sprite.sound);
+    DestroyMemberAt20(sprite.motion);
 }
-

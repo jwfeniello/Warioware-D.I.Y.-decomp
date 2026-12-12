@@ -16,7 +16,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
 M2C_UNK LoadTwoResources();
 M2C_UNK DestroySoundHandle();
@@ -30,27 +30,20 @@ extern M2C_UNK target_021a0b70;
 extern M2C_UNK target_022052c4;
 s32 GetSpriteTileNumber();
 
-void LoadImageResourceToSprite(void *arg0, s32 arg1) {
-    struct {
-        M2C_UNK sp4;
-        u8 pad_8[32];
-        M2C_UNK sp28;
-        u8 pad_2c[152];
-        M2C_UNK spC4;
-        u8 pad_c8[4];
-        s16 spCC;
-        u8 pad_ce[166];
-    } frame;
+/* Loads image resource `resource` into the sprite tiles of sprite
+ * animation 0x47, through a temporary widget on the stack. Does nothing for
+ * resource 0. */
+void LoadImageResourceToSprite(GraphicsEditor *editor, s32 resource) {
+    GraphicsWidget sprite;
 
-    if (arg1 != 0) {
+    if (resource != 0) {
         LoadTwoResources(&target_022052c4);
-        ConstructWidgetList_02011758(&frame.sp4);
-        SetSpriteAnimParams(&frame.sp4, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-        SetSpriteAnimationIndex(&frame.spCC, 0x47);
-        LoadSceneResourceFile(&target_021a0b70, 0x30, arg1, GetSpriteTileNumber(&frame.spCC) << 7, 0);
-        DoNothing_02009ec8(&frame.spCC);
-        DestroySoundHandle(&frame.spC4);
-        DestroyMemberAt20(&frame.sp28);
+        ConstructWidgetList_02011758(&sprite);
+        SetSpriteAnimParams(&sprite, editor->spriteParams[0], editor->spriteParams[1], 0);
+        SetSpriteAnimationIndex(sprite.image, 0x47);
+        LoadSceneResourceFile(&target_021a0b70, 0x30, resource, GetSpriteTileNumber(sprite.image) << 7, 0);
+        DoNothing_02009ec8(sprite.image);
+        DestroySoundHandle(&sprite.sound);
+        DestroyMemberAt20(sprite.motion);
     }
 }
-

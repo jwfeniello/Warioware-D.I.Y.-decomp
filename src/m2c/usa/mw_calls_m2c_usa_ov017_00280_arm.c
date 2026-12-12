@@ -7,12 +7,14 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef s32 M2C_UNK;
+#include "wwdiy/graphics_editor.h"
 
- ActivateButtonAndPlaySound();
- RestoreGraphicsToolControls();
+void ActivateButtonAndPlaySound();
+void RestoreGraphicsToolControls();
 
-void InitGraphicsToolScene(void *arg0, M2C_UNK arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    RestoreGraphicsToolControls(arg0);
+/* Button press on the object screen: activates the button, then restores
+ * the tool controls. */
+void InitGraphicsToolScene(GraphicsObjectMenu *menu, GraphicsWidget *button) {
+    ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+    RestoreGraphicsToolControls(menu);
 }
-

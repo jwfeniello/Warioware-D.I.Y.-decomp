@@ -11,65 +11,70 @@
 #define SetSceneDirtyFlag target_020022b0
 #define CheckEditorLessonObjectives target_02206ca4
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
  RequestSceneMode();
  SetSceneDirtyFlag();
  SetEditorPlaybackSpeedWidget();
-extern s32 target_021a2c24;
+extern s32 target_021a2c24;   /* EDIT_SESSION_LESSON while a lesson runs */
 extern s8 target_021a2b62;
 extern s8 target_021a2b70;
 extern s8 target_021a2b72;
 s32 target_02206b60();
 s32 CheckEditorLessonObjectives();
 
-void ChangeSceneMode2(void *arg0) {
+/* Stores 2 in data_021a2b72 and asks the scene manager for scene mode 6. */
+void ChangeSceneMode2(MicrogameEditor *editor) {
     target_021a2b72 = 2;
-    RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 6);
+    RequestSceneMode(editor->sceneManager, 6);
 }
 
-void SetStageWidgetActive(void *arg0) {
-    SetEditorPlaybackSpeedWidget(arg0, 1);
+/* SetEditorPlaybackSpeedWidget(editor, 1). */
+void SetStageWidgetActive(MicrogameEditor *editor) {
+    SetEditorPlaybackSpeedWidget(editor, 1);
 }
 
-void ChangeSceneMode1(void *arg0) {
+/* Stores 1 in data_021a2b72 and asks the scene manager for scene mode 6. */
+void ChangeSceneMode1(MicrogameEditor *editor) {
     target_021a2b72 = 1;
-    RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 6);
+    RequestSceneMode(editor->sceneManager, 6);
 }
 
-void ClampInt_021e93b8(s32 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = arg1;
+/* Clamps *value to [min, max]. */
+void ClampInt_021e93b8(s32 *value, s32 min, s32 max) {
+    if (*value < min) {
+        *value = min;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = arg2;
+    if (*value > max) {
+        *value = max;
     }
 }
 
-void CheckLessonObjectivesOnExit(void *arg0) {
-    s8 var_r1;
+/* Marks the scene dirty. In a lesson it also clears data_021a2b70 and, when
+ * target_02206b60 returns nonzero, stores in data_021a2b62 whether the
+ * lesson's objectives are met. */
+void CheckLessonObjectivesOnExit(MicrogameEditor *editor) {
+    s8 objectivesMet;
 
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
-    if (target_021a2c24 != 4) {
+    SetSceneDirtyFlag(editor->sceneManager);
+    if (target_021a2c24 != EDIT_SESSION_LESSON) {
         return;
     }
     target_021a2b70 = 0;
-    if (target_02206b60(arg0) == 0) {
+    if (target_02206b60(editor) == 0) {
         return;
     }
-    if (CheckEditorLessonObjectives(arg0) != 0) {
-        var_r1 = 1;
+    if (CheckEditorLessonObjectives(editor) != 0) {
+        objectivesMet = 1;
     } else {
-        var_r1 = 0;
+        objectivesMet = 0;
     }
-    target_021a2b62 = var_r1;
+    target_021a2b62 = objectivesMet;
 }
 
-void SetStageWidgetInactive(void *arg0) {
-    SetEditorPlaybackSpeedWidget(arg0, 0);
+/* SetEditorPlaybackSpeedWidget(editor, 0). */
+void SetStageWidgetInactive(MicrogameEditor *editor) {
+    SetEditorPlaybackSpeedWidget(editor, 0);
 }
-

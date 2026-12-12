@@ -7,33 +7,39 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-extern s16 target_021a2b78;
+extern s16 target_021a2b78; /* colour, probably (pixel value - 1) */
 extern s32 target_021a2bb4;
-extern s32 target_021a2c88;
-extern u32 target_021a2c94;
-s32 GetCanvasPixel(void *, s32, s32);
+extern s32 target_021a2c88; /* frame being edited */
+extern u32 target_021a2c94; /* enum GraphicsEditTarget */
+s32 GetCanvasPixel(GraphicsCanvas *, s32, s32);
 
-s32 IsCanvasPixelDifferentFromColor(void *arg0, s32 arg1, s32 arg2) {
+/* The current surface of the frame being edited. */
+#define EDIT_CANVAS (&editor->canvas[target_021a2c88][editor->canvasBuffer])
+
+/* Returns 0 when pixel (x, y) of the edited frame already has the colour
+ * target_021a2b78, else 1; always 1 while target_021a2bb4 is set. Pixels
+ * hold colour + 1. A record slot has two colours only: 0 is pixel 1 and
+ * 1 is pixel 14. */
+s32 IsCanvasPixelDifferentFromColor(GraphicsEditor *editor, s32 x, s32 y) {
     if (target_021a2bb4 != 0) {
         return 1;
     }
-    if (target_021a2c94 == 2) {
+    if (target_021a2c94 == GRAPHICS_EDIT_RECORD_SLOT) {
         if ((s32) target_021a2b78 >= 2) {
             return 1;
         }
-        if ((target_021a2b78 == 0) && (GetCanvasPixel(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), arg1, arg2) == 1)) {
+        if ((target_021a2b78 == 0) && (GetCanvasPixel(EDIT_CANVAS, x, y) == 1)) {
             return 0;
         }
-        if ((target_021a2b78 == 1) && (GetCanvasPixel(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), arg1, arg2) == 0xE)) {
+        if ((target_021a2b78 == 1) && (GetCanvasPixel(EDIT_CANVAS, x, y) == 0xE)) {
             return 0;
         }
         return 1;
     }
-    if (target_021a2b78 != (GetCanvasPixel(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), arg1, arg2) - 1)) {
+    if (target_021a2b78 != (GetCanvasPixel(EDIT_CANVAS, x, y) - 1)) {
         return 1;
     }
     return 0;
 }
-

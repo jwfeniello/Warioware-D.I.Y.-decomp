@@ -8,11 +8,10 @@
 #define FindObjectSlotIndex target_02030f50
 #define DrawObjectSlotPreview target_021f1960
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
 M2C_UNK ConstructImageBuffer();
 M2C_UNK DestructImageBuffer();
@@ -22,22 +21,27 @@ extern M2C_UNK target_021cad24;
 void * FindObjectSlotIndex();
 void DrawObjectSlotPreview();
 
-void DrawAllObjectSlotPreviews(s32 arg0) {
+/* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
+ * The relocation names data_021cad24, so it is addressed from there. */
+#define EDITED_GAME (*(s32 *)((u8 *)&target_021cad24 + 0xB2C))
+
+/* Draws the preview of each of the 15 object slots into object button
+ * 1 + slot, using a cleared 4 x 4 scratch image. */
+void DrawAllObjectSlotPreviews(MicrogameEditor *editor) {
     struct {
-        M2C_UNK sp4;
-        u8 pad_8[36];
-    } frame;
+        M2C_UNK start;
+        u8 rest[36];
+    } scratch;   /* a 0x28-byte image buffer */
 
-    s32 var_r4;
+    s32 slot;
 
-    ConstructImageBuffer(&frame.sp4);
-    InitCanvasSurface(&frame.sp4, 4, 4);
-    FillBufferRange(&frame.sp4, 0);
-    var_r4 = 0;
+    ConstructImageBuffer(&scratch.start);
+    InitCanvasSurface(&scratch.start, 4, 4);
+    FillBufferRange(&scratch.start, 0);
+    slot = 0;
     do {
-        DrawObjectSlotPreview(arg0, &frame.sp4, var_r4, FindObjectSlotIndex(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), var_r4), ((var_r4 + 1) * 0x170) + (arg0 + 0xAAD0));
-        var_r4 += 1;
-    } while (var_r4 < 0xF);
-    DestructImageBuffer(&frame.sp4);
+        DrawObjectSlotPreview(editor, &scratch.start, slot, FindObjectSlotIndex(EDITED_GAME, slot), &editor->objectButtons[slot + 1]);
+        slot += 1;
+    } while (slot < EDITOR_OBJECTS);
+    DestructImageBuffer(&scratch.start);
 }
-

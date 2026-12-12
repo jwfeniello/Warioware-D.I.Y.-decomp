@@ -5,17 +5,19 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
+typedef unsigned short u16;
 typedef unsigned char u8;
+typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern MusicCallback target_020bfc00; /* empty callback */
 void UpdateAnimationTimer(void *);
 
-void ResetAnimationAndClearSceneFlag_021f4ac0(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, Copy2 *, 0xa4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    UpdateAnimationTimer(arg1 + 0x24);
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
+/* Clears callbackA4 of `widget`, updates its motion timer and clears bit 7
+ * of the scene's flags58. */
+void ResetAnimationAndClearSceneFlag_021f4ac0(ArrangementScene *scene, MusicWidget *widget) {
+    widget->callbackA4 = target_020bfc00;
+    UpdateAnimationTimer(widget->motion);
+    scene->flags58 = (u8) (scene->flags58 & ~0x80);
 }
-

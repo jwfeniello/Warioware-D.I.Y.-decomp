@@ -23,60 +23,70 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- WritePackedTileRegion();
- RequestSceneMode();
- SetSceneDirtyFlag();
- PlaySoundEffect();
- UploadSpriteTilesToVram();
- DrawObjectTileCostSummary();
- OpenFrameSizePicker();
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2ba0;
-extern s32 target_021a2bcc;
-extern s32 target_021a2c64;
-extern s32 target_021a2c88;
-extern s32 target_021a2c8c;
-extern s32 target_021a2c94;
+void WritePackedTileRegion();
+void RequestSceneMode();
+void SetSceneDirtyFlag();
+void PlaySoundEffect();
+void UploadSpriteTilesToVram();
+void DrawObjectTileCostSummary();
+void OpenFrameSizePicker();
+extern GraphicsAppState target_021cad24;
+extern s32 target_021a2ba0; /* animation chosen on the object screen */
+extern s32 target_021a2bcc; /* object the paint screen edits */
+extern s32 target_021a2c64; /* object chosen on the object screen */
+extern s32 target_021a2c88; /* frame the paint screen edits */
+extern s32 target_021a2c8c; /* animation the paint screen edits */
+extern s32 target_021a2c94; /* enum GraphicsEditTarget */
 s32 GetObjectFrameTiles_02031498();
 u16 GetSpriteTileNumber();
 u32 GetObjectAnimationCapacity();
 
-void PlaySoundEffect24(s32 arg0) {
-    PlaySoundEffect(arg0 + 0x2668, 0x24);
+/* Plays sound effect 0x24. */
+void PlaySoundEffect24(GraphicsObjectMenu *menu) {
+    PlaySoundEffect(&menu->soundEffects, 0x24);
 }
 
-void MarkField10Dirty_021fd0d4(void *arg0) {
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+void MarkField10Dirty_021fd0d4(GraphicsObjectMenu *menu) {
+    SetSceneDirtyFlag(menu->sceneManager);
 }
 
-void DrawObjectFrameTilePreview(s32 arg0, M2C_UNK *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (arg0 == 0) {
+/* Unpacks the tiles of one frame of an object animation into image and
+ * uploads them to the sprite tiles of widget (128 bytes per tile number; the
+ * shift pair keeps the 16-bit tile number as the retail code does). Does
+ * nothing without a widget. */
+void DrawObjectFrameTilePreview(GraphicsWidget *widget, GraphicsSurface *image, s32 object, s32 animation, s32 frame) {
+    if (widget == 0) {
         return;
     }
-    WritePackedTileRegion(arg1, GetObjectFrameTiles_02031498(M2C_FIELD(&target_021cad24, void **, 0xB2C), arg2, arg3, arg4));
-    UploadSpriteTilesToVram(0x28, M2C_FIELD(arg1, s32 *, 4), (u32) (GetSpriteTileNumber(arg0 + 0xC8) << 0x10) >> 9, M2C_FIELD(arg1, s32 *, 8), 0);
+    WritePackedTileRegion(image, GetObjectFrameTiles_02031498(target_021cad24.game, object, animation, frame));
+    UploadSpriteTilesToVram(GRAPHICS_SPRITE_VRAM, image->pixels, (u32) (GetSpriteTileNumber(widget->image) << 0x10) >> 9, image->size, 0);
 }
 
-void ClearFlagAndRefresh_021fc49c(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    OpenFrameSizePicker();
+/* Animation end callback: clears the busy flag and opens the frame size
+ * picker. */
+void ClearFlagAndRefresh_021fc49c(GraphicsObjectMenu *menu) {
+    menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
+    OpenFrameSizePicker(menu);
 }
 
-void RefreshGraphicsView(void *arg0) {
-    DrawObjectTileCostSummary(arg0, 1, M2C_FIELD(arg0, u32 *, 0xFBCC));
+/* Shows the free object tiles minus frameCost (the cost of one more frame). */
+void RefreshGraphicsView(GraphicsObjectMenu *menu) {
+    DrawObjectTileCostSummary(menu, 1, menu->frameCost);
 }
 
-void EnterGraphicsSceneMode(void *arg0) {
-    RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 0xB);
-    target_021a2c94 = 1;
+/* Switches to the paint screen (scene 0xB) to edit frame 0 of the chosen
+ * object and animation. */
+void EnterGraphicsSceneMode(GraphicsObjectMenu *menu) {
+    RequestSceneMode(menu->sceneManager, 0xB);
+    target_021a2c94 = GRAPHICS_EDIT_OBJECT;
     target_021a2bcc = target_021a2c64;
     target_021a2c8c = target_021a2ba0;
     target_021a2c88 = 0;
 }
 
-void RefreshObjectFramePreview(void *arg0) {
-    DrawObjectTileCostSummary(arg0, 0, GetObjectAnimationCapacity(M2C_FIELD(&target_021cad24, void **, 0xB2C), target_021a2c64, M2C_FIELD(arg0, s32 *, 0xFBD0)));
+/* Shows the free object tiles plus the tiles the chosen animation uses. */
+void RefreshObjectFramePreview(GraphicsObjectMenu *menu) {
+    DrawObjectTileCostSummary(menu, 0, GetObjectAnimationCapacity(target_021cad24.game, target_021a2c64, menu->animation));
 }
-

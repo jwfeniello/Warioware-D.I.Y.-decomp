@@ -114,6 +114,18 @@ Shared types for the song data are in [include/wwdiy/music.h](../include/wwdiy/m
 
 The song and pattern layout is in [diy_music_format.md](diy_music_format.md).
 
+## Shared headers and module docs
+
+Each header lays its structs out at fixed offsets and checks every named
+field's offset at compile time, so a wrong size fails to build.
+
+| Module | Header | Doc |
+| --- | --- | --- |
+| Music editor (ov018) | [music_editor.h](../include/wwdiy/music_editor.h), [music.h](../include/wwdiy/music.h) | [music_editor.md](music_editor.md) |
+| Graphics editor (ov017) | [graphics_editor.h](../include/wwdiy/graphics_editor.h) | [graphics_editor.md](graphics_editor.md) |
+| Microgame editor (ov019) | [microgame_editor.h](../include/wwdiy/microgame_editor.h), [rule_editor.h](../include/wwdiy/rule_editor.h) | [microgame_editor.md](microgame_editor.md) |
+| Microgame engine (ITCM, main, ov020) | [microgame_engine.h](../include/wwdiy/microgame_engine.h), [microgame.h](../include/wwdiy/microgame.h), [canvas.h](../include/wwdiy/canvas.h) | [microgame_engine.md](microgame_engine.md) |
+
 ## Overlays
 
 | Overlay | Size | Functions | Screen | Confidence |

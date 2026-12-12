@@ -11,7 +11,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned long long u64;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 typedef s32 M2C_UNK;
 /* _s32_div_f returns the remainder in r1; target_020b3f68_pair is that
  * function declared to return both registers. */
@@ -26,23 +26,23 @@ s32 ComputeRecordTempoValue();
 #define DIGIT_0 0x185     /* animation of digit 0; 1-9 follow */
 #define DIGIT_BLANK 0x18F
 
-/* Shows the song's length as m:ss with three digit sprites (0x18cc4,
- * 0x18e34, 0x18fa4), from ComputeRecordTempoValue, which probably returns
- * the length in seconds. All three are blank when the song has no patterns. */
-void UpdateSongLengthTimeDigits(u8 *scene) {
+/* Shows the song's length as m:ss with digit sprites timeDigits[3]-[5],
+ * from ComputeRecordTempoValue, which probably returns the length in
+ * seconds. All three are blank when the song has no patterns. */
+void UpdateSongLengthTimeDigits(ArrangementScene *scene) {
     s32 seconds;
     s32 remainder;
 
     seconds = ComputeRecordTempoValue(gMusicSong);
     if ((u8)gMusicSong->pattern_count == 0) {
-        SetSpriteAnimationIndex(scene + 0x18CC4, DIGIT_BLANK);
-        SetSpriteAnimationIndex(scene + 0x18E34, DIGIT_BLANK);
-        SetSpriteAnimationIndex(scene + 0x18FA4, DIGIT_BLANK);
+        SetSpriteAnimationIndex(scene->timeDigits[3].image, DIGIT_BLANK);
+        SetSpriteAnimationIndex(scene->timeDigits[4].image, DIGIT_BLANK);
+        SetSpriteAnimationIndex(scene->timeDigits[5].image, DIGIT_BLANK);
         return;
     }
-    SetSpriteAnimationIndex(scene + 0x18CC4, (s16) (_s32_div_f(seconds, 60) + DIGIT_0));
+    SetSpriteAnimationIndex(scene->timeDigits[3].image, (s16) (_s32_div_f(seconds, 60) + DIGIT_0));
     remainder = SECOND_REG(target_020b3f68_pair(seconds, 60));
-    SetSpriteAnimationIndex(scene + 0x18E34, (s16) (_s32_div_f(remainder, 10) + DIGIT_0));
-    SetSpriteAnimationIndex(scene + 0x18FA4, (s16) (SECOND_REG(target_020b3f68_pair(remainder, 10)) + DIGIT_0));
+    SetSpriteAnimationIndex(scene->timeDigits[4].image, (s16) (_s32_div_f(remainder, 10) + DIGIT_0));
+    SetSpriteAnimationIndex(scene->timeDigits[5].image, (s16) (SECOND_REG(target_020b3f68_pair(remainder, 10)) + DIGIT_0));
 }
 

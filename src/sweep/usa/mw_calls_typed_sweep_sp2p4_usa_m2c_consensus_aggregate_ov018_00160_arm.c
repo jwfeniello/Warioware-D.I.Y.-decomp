@@ -14,11 +14,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
+typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern MusicCallback target_020bfc00; /* empty callback */
 extern M2C_UNK target_021a0ad0;
 u8 GetCurrentSoundSelectionByte(void *);
 void PlaySoundEffect(void *, s32);
@@ -28,23 +28,28 @@ void SetEntryAnimation(void *, s32, s32);
 void HideEditorPanelWithMotion(void *);
 void SaveSongUndoSnapshotFromSource(void *);
 
-void RestoreScoreScreenGraphics(void *arg0) {
-    CopyGraphicsDataToVram(&target_021a0ad0, 0, M2C_FIELD(arg0, void **, 0x2528), 0, (u32) M2C_FIELD(arg0, u16 *, 0x252C));
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    M2C_FIELD(arg0, Copy2 *, 0x94) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0xec) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    SetControlVisibility(arg0 + 0x1CF5C, 1);
-    SetControlVisibility(arg0 + 0x1F424, 0);
+/* Note editor callback: copies the melodic score background (images[3])
+ * back into VRAM, clears bit 7 of flags58 and the callbacks at 0x94 and
+ * 0xEC, shows the keyboard list and hides the list at 0x1F424. */
+void RestoreScoreScreenGraphics(NoteEditor *editor) {
+    CopyGraphicsDataToVram(&target_021a0ad0, 0, editor->images[3].data, 0, (u32) editor->images[3].size);
+    editor->flags58 = (u8) (editor->flags58 & ~0x80);
+    editor->callback94 = target_020bfc00;
+    editor->callbackEC = target_020bfc00;
+    SetControlVisibility(&editor->keyList, 1);
+    SetControlVisibility(&editor->list1F424, 0);
 }
 
-void ApplySoundControlAndRefresh(void *arg0, void *arg1) {
-    HideEditorPanelWithMotion(arg0);
-    M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    SetEntryAnimation(arg0 + 0xB6D4, 0, 0);
-    if (M2C_FIELD(arg0, u8 *, 0x20A48) != GetCurrentSoundSelectionByte(arg0)) {
-        SaveSongUndoSnapshotFromSource(arg0);
+/* Ends a tempo edit: hides the panel, clears the callbacks of `widget`,
+ * resets widgetsAFA4[5], saves an undo snapshot if the tempo differs from
+ * the one saved when the drag started, and plays sound effect 0x39. */
+void ApplySoundControlAndRefresh(ArrangementScene *scene, MusicWidget *widget) {
+    HideEditorPanelWithMotion(scene);
+    widget->callback74 = target_020bfc00;
+    widget->callback5C = target_020bfc00;
+    SetEntryAnimation(&scene->widgetsAFA4[5], 0, 0);
+    if (scene->dragStartTempo != GetCurrentSoundSelectionByte(scene)) {
+        SaveSongUndoSnapshotFromSource(scene);
     }
-    PlaySoundEffect(arg0 + 0x25A0, 0x39);
+    PlaySoundEffect(&scene->soundEffects, 0x39);
 }
-

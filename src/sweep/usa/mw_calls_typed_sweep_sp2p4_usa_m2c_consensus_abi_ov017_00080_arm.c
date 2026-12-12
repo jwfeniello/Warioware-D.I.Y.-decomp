@@ -9,27 +9,29 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 #define NULL 0
 
-extern s32 target_020c0544;
+extern s32 target_020c0544; /* RTTI descriptors for DynamicCast */
 extern s32 target_020c0588;
 s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
 void StopSoundHandle_02005be0(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 
-void ResetButtonAndStopSound(void *arg0, void *arg1) {
-    void *var_r1;
+/* Release callback of the scroll arrows: sets the button, cast to a sprite
+ * entry, back to animation 0, clears both arrow directions and stops the
+ * arrow scroll sound. */
+void ResetButtonAndStopSound(GraphicsEditor *editor, void *button) {
+    void *entry;
 
-    var_r1 = arg1;
-    if (var_r1 != NULL) {
-        var_r1 = (void *) DynamicCast((s32 *) var_r1, &target_020c0544, &target_020c0588, -1);
+    entry = button;
+    if (entry != NULL) {
+        entry = (void *) DynamicCast((s32 *) entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r1 != NULL) {
-        SetEntryAnimation(var_r1, 0, 0);
+    if (entry != NULL) {
+        SetEntryAnimation(entry, 0, 0);
     }
-    M2C_FIELD(arg0, s32 *, 0x1DDE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1DDE4) = 0;
-    StopSoundHandle_02005be0(((void *)arg0) + 0x2B84, 0);
+    editor->arrowDirY = 0;
+    editor->arrowDirX = 0;
+    StopSoundHandle_02005be0(&editor->arrowScrollSound, 0);
 }
-

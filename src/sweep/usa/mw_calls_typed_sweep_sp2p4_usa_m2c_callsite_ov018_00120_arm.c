@@ -9,7 +9,7 @@
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 
 extern s32 gMusicEditPatternIndex;
 extern s32 gMusicEditTrack;
@@ -21,24 +21,24 @@ void SetEntryAnimation(void *, s32, s32, s32);
  * argument). */
 #define EDIT_PATTERN_BASE() ((u8 *)gMusicEditSong + gMusicEditPatternIndex * sizeof(MusicPattern))
 
-/* Sets the entry at 0x370c to frame `first + 2 * volume`, where volume is the
+/* Sets widgets314C[4] to frame `first + 2 * volume`, where volume is the
  * edited track's volume index in the edited pattern. */
-void SetMusicSettingSpriteFrame107(u8 *editor, s32 first) {
+void SetMusicSettingSpriteFrame107(NoteEditor *editor, s32 first) {
     u8 *base;
 
     base = EDIT_PATTERN_BASE();
-    SetEntryAnimation(editor + 0x370C, 0,
+    SetEntryAnimation(&editor->widgets314C[4], 0,
                       first + (base + gMusicEditTrack)[MUSIC_SONG_PATTERNS_OFFSET + MUSIC_PATTERN_VOLUME_OFFSET] * 2,
                       (s32)base);
 }
 
-/* Sets the entry at 0x387c to frame `first + 2 * pan`, where pan is the
- * edited track's pan index in the edited pattern. */
-void SetMusicSettingSpriteFrame10C(u8 *editor, s32 first) {
+/* Sets widgets314C[5] to frame `first + 2 * pan`, where pan is the edited
+ * track's pan index in the edited pattern. */
+void SetMusicSettingSpriteFrame10C(NoteEditor *editor, s32 first) {
     u8 *base;
 
     base = EDIT_PATTERN_BASE();
-    SetEntryAnimation(editor + 0x387C, 0,
+    SetEntryAnimation(&editor->widgets314C[5], 0,
                       first + (base + gMusicEditTrack)[MUSIC_SONG_PATTERNS_OFFSET + MUSIC_PATTERN_PAN_OFFSET] * 2,
                       (s32)base);
 }

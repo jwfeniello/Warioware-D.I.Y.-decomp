@@ -10,49 +10,42 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
-struct Data_SetSpriteAnimationIndex_arg0 {
-    u8 padding_0[120];
-    s16 field_78;
-};
-struct Data_AnimatePromptTextFromTable_arg1 {
-    u8 padding_0[4];
-    u32 field_4;
-};
-struct Data_func_ov018_021ef384_arg0 {
-    u8 padding_0[116178];
-    u8 field_1c5d2;
-};
 void PlaySoundEffect(void *, s32);
-void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void SetSpriteAnimationIndex(void *, s16);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
-void AnimatePromptTextFromTable(void *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
+void AnimatePromptTextFromTable(void *, MusicWidget *, s32, s32);
 
-void TogglePlayButton(struct Data_func_ov018_021ef384_arg0 *arg0, void *arg1) {
+/* Toggles gridFlags[2] from `button`. Turning it off shows sprite 0xAE on
+ * widgetsCE94[10], moves that widget to y = 110 and plays sound 0x4B;
+ * turning it on shows sprite 0xB0, moves it next to the picker track
+ * (y = 70 + 20 * pickerTrack) and plays sound 0x4A. The prompt text entry
+ * is 1 when off, 0 when on. The fifth ActivateButtonAndPlaySound argument
+ * goes through a local, as the retail code passes it on the stack. */
+void TogglePlayButton(ArrangementScene *scene, MusicWidget *button) {
     s32 outgoing_0;
-    s32 var_r2;
+    s32 entry;
 
-    if (arg0->field_1c5d2 != 0) {
-        arg0->field_1c5d2 = 0;
+    if (scene->gridFlags[2] != 0) {
+        scene->gridFlags[2] = 0;
         outgoing_0 = 0;
-        ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, outgoing_0);
-        SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0x1BC] + 0xDC00), 0xAE);
-        M2C_FIELD(arg0, s16 *, 0xDD0A) = 0x6E;
-        PlaySoundEffect(&arg0->padding_0[0x5A0] + 0x2000, 0x4B);
+        ActivateButtonAndPlaySound(scene, button, 0U, 1, outgoing_0);
+        SetSpriteAnimationIndex(scene->widgetsCE94[10].image, 0xAE);
+        scene->widgetsCE94[10].y = 0x6E;
+        PlaySoundEffect(&scene->soundEffects, 0x4B);
     } else {
-        arg0->field_1c5d2 = 1;
+        scene->gridFlags[2] = 1;
         outgoing_0 = 2;
-        ActivateButtonAndPlaySound(arg0, arg1, 1U, 1, outgoing_0);
-        SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0x1BC] + 0xDC00), 0xB0);
-        M2C_FIELD(arg0, s16 *, 0xDD0A) = (s16) ((M2C_FIELD(arg0, s32 *, 0x209EC) * 0x14) + 0x46);
-        PlaySoundEffect(&arg0->padding_0[0x5A0] + 0x2000, 0x4A);
+        ActivateButtonAndPlaySound(scene, button, 1U, 1, outgoing_0);
+        SetSpriteAnimationIndex(scene->widgetsCE94[10].image, 0xB0);
+        scene->widgetsCE94[10].y = (s16) ((scene->pickerTrack * 20) + 70);
+        PlaySoundEffect(&scene->soundEffects, 0x4A);
     }
-    if (arg0->field_1c5d2 == 0) {
-        var_r2 = 1;
+    if (scene->gridFlags[2] == 0) {
+        entry = 1;
     } else {
-        var_r2 = 0;
+        entry = 0;
     }
-    AnimatePromptTextFromTable(arg0, (struct Data_AnimatePromptTextFromTable_arg1 *) arg1, var_r2, 0);
+    AnimatePromptTextFromTable(scene, button, entry, 0);
 }
-

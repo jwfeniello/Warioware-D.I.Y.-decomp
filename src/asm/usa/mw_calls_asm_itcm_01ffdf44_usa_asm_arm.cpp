@@ -1,9 +1,15 @@
 // Hand-written assembly routine, transcribed from the retail code.
+//
+// The NitroSDK OS_IrqHandler_ThreadSwitch (os_irqHandler.c), kept in ITCM:
+// after an interrupt it wakes the threads waiting in OSi_IrqThreadQueue,
+// and if a reschedule is due switches to the highest priority ready thread,
+// saving the current thread's registers and coprocessor (divider and square
+// root) state and restoring the new thread's.
 extern "C" {
-extern unsigned char target_0209a660[];
-extern unsigned char target_0209a6a0[];
-extern unsigned char target_021d4680[];
-extern unsigned char target_027e0060[];
+extern unsigned char target_0209a660[];  // CP_SaveContext
+extern unsigned char target_0209a6a0[];  // CPi_RestoreContext
+extern unsigned char target_021d4680[];  // OSi_ThreadInfo
+extern unsigned char target_027e0060[];  // OSi_IrqThreadQueue (DTCM)
 }
 
 extern "C" asm void itcm_01ffdf44_usa_asm(void) {

@@ -10,10 +10,8 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  RequestSceneMode();
  SetSceneDirtyFlag();
@@ -23,10 +21,10 @@ extern s8 target_021a2b75;
 
 /* Animates the prompt text for `widget`, with entry 1 of the table for the
  * rhythm track and entry 0 for a melodic track. */
-void OpenPromptWithModeFlag_021e77bc(void *editor, void *widget) {
-    M2C_UNK entry;
+void OpenPromptWithModeFlag_021e77bc(NoteEditor *editor, MusicWidget *widget) {
+    s32 entry;
 
-    if (gMusicEditTrack == 4) {
+    if (gMusicEditTrack == MUSIC_RHYTHM_TRACK) {
         entry = 1;
     } else {
         entry = 0;
@@ -34,13 +32,13 @@ void OpenPromptWithModeFlag_021e77bc(void *editor, void *widget) {
     AnimatePromptTextFromTable(editor, widget, entry, 0);
 }
 
-/* Calls SetSceneDirtyFlag on the scene pointer at editor + 0x10. */
-void MarkField10Dirty_021e9708(void *editor) {
-    SetSceneDirtyFlag(M2C_FIELD(editor, s32 *, 0x10));
+/* Calls SetSceneDirtyFlag on the scene manager. */
+void MarkField10Dirty_021e9708(NoteEditor *editor) {
+    SetSceneDirtyFlag(editor->sceneManager);
 }
 
-/* Requests scene mode 0x11 and sets target_021a2b75. */
-void ChangeSceneAndSetFlag(void *editor) {
-    RequestSceneMode(M2C_FIELD(editor, s32 *, 0x10), 0x11);
+/* Requests scene mode 0x11 from the scene manager and sets target_021a2b75. */
+void ChangeSceneAndSetFlag(NoteEditor *editor) {
+    RequestSceneMode(editor->sceneManager, 0x11);
     target_021a2b75 = 1;
 }

@@ -7,16 +7,21 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
+/* _s32_div_f is declared with a third argument here: the retail call passes
+ * the divisor's factor on in r2. target_020b3f68 is the same function. */
 s32  _s32_div_f(s32, s32, s32);
 s32 target_020b3f68(s32, s32);
-u8 GetCurrentSoundSelectionByte(void *);
+u8 GetCurrentSoundSelectionByte(ArrangementScene *);
 
-void ComputeTempoScaledTime(void *arg0) {
-    s32 temp_r2;
+/* Scales the playback position by the tempo: position / ((tempo + 6) *
+ * 341), then divided by 60. tempo + 6 is the BPM / 10, so this probably
+ * converts the position to time. The last quotient is left in r0 for the
+ * caller although the function is declared void. */
+void ComputeTempoScaledTime(ArrangementScene *scene) {
+    s32 tempo6;
 
-    temp_r2 = GetCurrentSoundSelectionByte(arg0) + 6;
-    target_020b3f68(_s32_div_f(M2C_FIELD(arg0, s32 *, 0x1C5F8), temp_r2 * 0x155, temp_r2), 0x3C);
+    tempo6 = GetCurrentSoundSelectionByte(scene) + 6;
+    target_020b3f68(_s32_div_f(scene->timing.position, tempo6 * 0x155, tempo6), 60);
 }
-

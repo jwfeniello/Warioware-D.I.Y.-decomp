@@ -18,7 +18,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 
 extern s32 gMessageBank;
 extern s32 gMusicEditTrack;
@@ -32,25 +32,21 @@ void PlaySoundEditorOpenCloseSound(void *);
 void ShowEditorPromptMessage(void *);
 void ClearScoreSelection(void *);
 
-#define PATTERN_COPY_A 0x2B9A9
-#define PATTERN_COPY_C 0x2BCE5
-#define EDIT_PENDING 0x2B762 /* byte: probably set while an edit can be reverted */
-
-/* Without a pending edit, just shows the editor prompt. Otherwise stops the
- * sound at 0x23484, plays sound 8, shows message 0x130065, copies pattern
- * buffer C over buffer A, clears the pending flag and clears the selection.
- * Then sets the edited track's sprite at 0x51f4. */
-void RevertPendingScoreEdit(u8 *editor) {
-    if (editor[EDIT_PENDING] == 0) {
+/* Without a pending edit, just shows the editor prompt. Otherwise stops
+ * sound23484, plays sound 8, shows message 0x130065, copies backups[3] over
+ * backups[0], clears editPending and clears the selection. Then sets the
+ * edited track's icon (panelWidgets[4]). */
+void RevertPendingScoreEdit(NoteEditor *editor) {
+    if (editor->editPending == 0) {
         ShowEditorPromptMessage(editor);
     } else {
-        StopSoundHandle_02005be0(editor + 0x23484, 0);
-        PlaySoundEffect(editor + 0x2347C, 8);
+        StopSoundHandle_02005be0(&editor->sound23484, 0);
+        PlaySoundEffect(&editor->soundEffects, 8);
         SetPromptTextImmediate(editor, (s32)GetMessageString(&gMessageBank, 0x130065));
-        MemCopyAsm(editor + PATTERN_COPY_C, (u32)(editor + PATTERN_COPY_A), sizeof(MusicPattern));
-        editor[EDIT_PENDING] = 0;
+        MemCopyAsm(&editor->backups[3], (u32)&editor->backups[0], sizeof(MusicPattern));
+        editor->editPending = 0;
         PlaySoundEditorOpenCloseSound(editor);
         ClearScoreSelection(editor);
     }
-    SetSpriteAnimationIndex(editor + 0x51F4, (s16)((gMusicEditTrack * 3) + 0x114));
+    SetSpriteAnimationIndex(editor->panelWidgets[4].image, (s16)((gMusicEditTrack * 3) + 0x114));
 }

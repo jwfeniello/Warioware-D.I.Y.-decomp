@@ -3,25 +3,24 @@
 #define FillCanvasRowWithColor itcm_01ff83b0_usa_layout_values
 #define FlushAndStartDmaCopy target_02002ac0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/canvas.h"
 
-extern M2C_UNK target_020c88a4;
-extern s32 FlushAndStartDmaCopy();
+#define gDmaQueue target_020c88a4  /* queue of the DMA routines */
+extern int gDmaQueue;
+/* DMA fill of `size` bytes at `dest` with a 32-bit value; flushes the cache
+ * first when `flush` is set. */
+extern int FlushAndStartDmaCopy(int queue, int dest, int value, int size, signed char flush);
 
-void FillCanvasRowWithColor(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s8 outgoing_0;
-
-    if (M2C_FIELD(arg0, u16 *, 0x14) == 0) {
-        outgoing_0 = 1;
-        FlushAndStartDmaCopy((s32) &target_020c88a4, M2C_FIELD(arg0, s32 *, 4) + arg1, arg2 | ((arg2 << 0x1C) | (arg2 << 0x18) | (arg2 << 0x14) | (arg2 << 0x10) | (arg2 << 0xC) | (arg2 << 8) | (arg2 * 0x10)), arg3, outgoing_0);
+/* Fills `size` bytes of the surface from byte `offset` with `color`,
+ * repeated into every pixel of a 32-bit word (8 pixels at 4 bits, 4 at 8). */
+void FillCanvasRowWithColor(CanvasSurface *surface, int offset, int color, int size) {
+    if (surface->format == CANVAS_4BPP) {
+        FlushAndStartDmaCopy((int) &gDmaQueue, (int) surface->pixels + offset,
+                             color | ((color << 0x1C) | (color << 0x18) | (color << 0x14) | (color << 0x10) |
+                                      (color << 0xC) | (color << 8) | (color * 0x10)),
+                             size, 1);
         return;
     }
-    outgoing_0 = 1;
-    FlushAndStartDmaCopy((s32) &target_020c88a4, M2C_FIELD(arg0, s32 *, 4) + arg1, arg2 | ((arg2 << 0x18) | (arg2 << 0x10) | (arg2 << 8)), arg3, outgoing_0);
+    FlushAndStartDmaCopy((int) &gDmaQueue, (int) surface->pixels + offset,
+                         color | ((color << 0x18) | (color << 0x10) | (color << 8)), size, 1);
 }

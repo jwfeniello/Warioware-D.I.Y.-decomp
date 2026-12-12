@@ -8,43 +8,39 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
 extern s32 ApplyGraphicsListSelection();
 
-void DecrementCurrentEditorCounter(void *arg0, s32 arg1) {
-    s16 temp_r2;
-
-    temp_r2 = M2C_FIELD(arg0, s16 *, 0x2C62);
-    switch (temp_r2) {
-    case 6:
-        M2C_FIELD(arg0, s32 *, 0x1DE10) = (s32) (M2C_FIELD(arg0, s32 *, 0x1DE10) - 1);
+/* Page button: moves the option list of the current tool (stamp, text or
+ * any other) one page back, then redraws it. */
+void DecrementCurrentEditorCounter(GraphicsEditor *editor, s32 button) {
+    switch (editor->toolGroup.selected) {
+    case GRAPHICS_TOOL_STAMP:
+        editor->stampPage--;
         break;
-    case 7:
-        M2C_FIELD(arg0, s32 *, 0x1DE28) = (s32) (M2C_FIELD(arg0, s32 *, 0x1DE28) - 1);
-        break;
-    default:
-        M2C_FIELD(arg0, s32 *, 0x1DDF4) = (s32) (M2C_FIELD(arg0, s32 *, 0x1DDF4) - 1);
-        break;
-    }
-    ApplyGraphicsListSelection(arg0, (void *) arg1);
-}
-
-void IncrementCurrentEditorCounter(void *arg0, s32 arg1) {
-    s16 temp_r2;
-
-    temp_r2 = M2C_FIELD(arg0, s16 *, 0x2C62);
-    switch (temp_r2) {
-    case 6:
-        M2C_FIELD(arg0, s32 *, 0x1DE10) = (s32) (M2C_FIELD(arg0, s32 *, 0x1DE10) + 1);
-        break;
-    case 7:
-        M2C_FIELD(arg0, s32 *, 0x1DE28) = (s32) (M2C_FIELD(arg0, s32 *, 0x1DE28) + 1);
+    case GRAPHICS_TOOL_TEXT:
+        editor->textPage--;
         break;
     default:
-        M2C_FIELD(arg0, s32 *, 0x1DDF4) = (s32) (M2C_FIELD(arg0, s32 *, 0x1DDF4) + 1);
+        editor->optionPage--;
         break;
     }
-    ApplyGraphicsListSelection(arg0, (void *) arg1);
+    ApplyGraphicsListSelection(editor, (void *) button);
 }
 
+/* The same one page forward. */
+void IncrementCurrentEditorCounter(GraphicsEditor *editor, s32 button) {
+    switch (editor->toolGroup.selected) {
+    case GRAPHICS_TOOL_STAMP:
+        editor->stampPage++;
+        break;
+    case GRAPHICS_TOOL_TEXT:
+        editor->textPage++;
+        break;
+    default:
+        editor->optionPage++;
+        break;
+    }
+    ApplyGraphicsListSelection(editor, (void *) button);
+}

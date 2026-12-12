@@ -8,30 +8,32 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- CopyCanvasLayerBuffer();
- GetSpriteTileOffsetForEngine();
+void CopyCanvasLayerBuffer();
+void GetSpriteTileOffsetForEngine();
 
-void SaveFrameBuffersToBackup(void *arg0) {
-    s32 var_r6;
+/* Copies the current surface of each of the four frames into frameBackups
+ * and refreshes the frame's tile layer. */
+void SaveFrameBuffersToBackup(GraphicsEditor *editor) {
+    s32 frame;
 
-    var_r6 = 0;
+    frame = 0;
     do {
-        CopyCanvasLayerBuffer(((void *)arg0) + 0x1DB40 + (var_r6 << 7), ((void *)arg0) + 0x1CE40 + (var_r6 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7));
-        GetSpriteTileOffsetForEngine((var_r6 * 0xC) + (((void *)arg0) + 0x1CE04));
-        var_r6 += 1;
-    } while (var_r6 < 4);
+        CopyCanvasLayerBuffer(&editor->frameBackups[frame], &editor->canvas[frame][editor->canvasBuffer]);
+        GetSpriteTileOffsetForEngine(&editor->layers1CE04[frame]);
+        frame += 1;
+    } while (frame < GRAPHICS_CANVAS_FRAMES);
 }
 
-void RestoreFrameBuffersFromBackup(void *arg0) {
-    s32 var_r5;
+/* Copies frameBackups back into the current surface of each frame. */
+void RestoreFrameBuffersFromBackup(GraphicsEditor *editor) {
+    s32 frame;
 
-    var_r5 = 0;
+    frame = 0;
     do {
-        CopyCanvasLayerBuffer(((void *)arg0) + 0x1CE40 + (var_r5 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), ((void *)arg0) + 0x1DB40 + (var_r5 << 7));
-        GetSpriteTileOffsetForEngine((var_r5 * 0xC) + (((void *)arg0) + 0x1CE04));
-        var_r5 += 1;
-    } while (var_r5 < 4);
+        CopyCanvasLayerBuffer(&editor->canvas[frame][editor->canvasBuffer], &editor->frameBackups[frame]);
+        GetSpriteTileOffsetForEngine(&editor->layers1CE04[frame]);
+        frame += 1;
+    } while (frame < GRAPHICS_CANVAS_FRAMES);
 }
-

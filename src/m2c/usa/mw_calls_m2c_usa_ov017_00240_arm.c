@@ -14,42 +14,44 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- MoveWidgetToAbsolutePositionAlt();
- CallInitializeScenePromptControls();
- target_021f76dc();
- ReleaseGraphicsEditorResources_021f88f8();
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2c64;
-extern s32 target_021a2c68;
+void MoveWidgetToAbsolutePositionAlt();
+void CallInitializeScenePromptControls();
+void target_021f76dc();
+void ReleaseGraphicsEditorResources_021f88f8();
+extern GraphicsAppState target_021cad24;
+extern s32 target_021a2c64; /* object chosen on this screen */
+extern s32 target_021a2c68; /* mode of this screen, 0 or 1 here */
 s8 GetObjectAnimationByte();
 u32 GetObjectFrameTileCount();
 
-void FadeOutScreen_021f7604(s32 arg0) {
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0x8F50, 0, -0x20, 8, 4);
+/* Slides the panel at 0x8F50 up by 32 pixels over 8 frames. */
+void FadeOutScreen_021f7604(GraphicsObjectMenu *menu) {
+    MoveWidgetToAbsolutePositionAlt(&menu->slidePanel, 0, -0x20, 8, 4);
 }
 
-void FadeInScreen_021f762c(s32 arg0) {
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0x8F50, 0, 0, 8, 4);
+/* Slides the same panel back to y 0. */
+void FadeInScreen_021f762c(GraphicsObjectMenu *menu) {
+    MoveWidgetToAbsolutePositionAlt(&menu->slidePanel, 0, 0, 8, 4);
 }
 
-void RefreshSelectedObjectAnimationInfo(void *arg0) {
+/* Caches the chosen object's size (0 in mode 0) and the 16x16 cells one of
+ * its frames uses, then calls the refresh at 021f76dc. */
+void RefreshSelectedObjectAnimationInfo(GraphicsObjectMenu *menu) {
     CallInitializeScenePromptControls();
     switch (target_021a2c68) {
     case 0:
-        M2C_FIELD(arg0, s8 *, 0xFBC0) = 0;
+        menu->objectSize = 0;
         break;
     case 1:
-        M2C_FIELD(arg0, s8 *, 0xFBC0) = GetObjectAnimationByte(M2C_FIELD(&target_021cad24, void **, 0xB2C), target_021a2c64);
+        menu->objectSize = GetObjectAnimationByte(target_021cad24.game, target_021a2c64);
         break;
     }
-    M2C_FIELD(arg0, u32 *, 0xFBCC) = GetObjectFrameTileCount(M2C_FIELD(&target_021cad24, void **, 0xB2C), target_021a2c64);
-    target_021f76dc(arg0);
+    menu->frameCost = GetObjectFrameTileCount(target_021cad24.game, target_021a2c64);
+    target_021f76dc(menu);
 }
 
 void CallReleaseGraphicsEditorResources_021f88f8(void) {
     ReleaseGraphicsEditorResources_021f88f8();
 }
-

@@ -9,23 +9,21 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  CopyGraphicsDataToVram();
 extern M2C_UNK target_021a0ad0;
 extern M2C_UNK target_021a0af8;
 extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 
-/* Copies two graphics blocks into VRAM: the pair of (data, u16 size) fields
- * at editor + 0x2528 / 0x2564 for a melodic track, or 0x253C / 0x2578 for
- * the rhythm track. */
-void LoadScoreBackgroundForTrack(void *editor) {
-    if (gMusicEditTrack != 4) {
-        CopyGraphicsDataToVram(&target_021a0ad0, 0, M2C_FIELD(editor, s32 *, 0x2528), 0, (s32) M2C_FIELD(editor, u16 *, 0x252C));
-        CopyGraphicsDataToVram(&target_021a0af8, 0, M2C_FIELD(editor, s32 *, 0x2564), 0, (s32) M2C_FIELD(editor, u16 *, 0x2568));
+/* Copies the score background for the edited track into VRAM: images[3] and
+ * [6] for a melodic track, [4] and [7] for the rhythm track. */
+void LoadScoreBackgroundForTrack(NoteEditor *editor) {
+    if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
+        CopyGraphicsDataToVram(&target_021a0ad0, 0, editor->images[3].data, 0, (s32) editor->images[3].size);
+        CopyGraphicsDataToVram(&target_021a0af8, 0, editor->images[6].data, 0, (s32) editor->images[6].size);
         return;
     }
-    CopyGraphicsDataToVram(&target_021a0ad0, 0, M2C_FIELD(editor, s32 *, 0x253C), 0, (s32) M2C_FIELD(editor, u16 *, 0x2540));
-    CopyGraphicsDataToVram(&target_021a0af8, 0, M2C_FIELD(editor, s32 *, 0x2578), 0, (s32) M2C_FIELD(editor, u16 *, 0x257C));
+    CopyGraphicsDataToVram(&target_021a0ad0, 0, editor->images[4].data, 0, (s32) editor->images[4].size);
+    CopyGraphicsDataToVram(&target_021a0af8, 0, editor->images[7].data, 0, (s32) editor->images[7].size);
 }
-

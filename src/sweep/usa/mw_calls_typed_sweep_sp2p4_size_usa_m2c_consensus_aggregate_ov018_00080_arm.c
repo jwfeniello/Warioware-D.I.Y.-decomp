@@ -6,24 +6,25 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern MusicCallback target_020bfc00; /* empty callback */
 extern M2C_UNK target_021a0ad0;
 void CopyTilemapRectangle(void *, s32, s32, u32, u32, void *, s32, s32);
 void SetControlVisibility(void *, s32);
 
-void AnimateTilemapRevealStep(s32 arg0, void *arg1) {
-    u32 temp_r6;
+/* One step of a reveal animation driven by `widget`: copies a 3x1 tile
+ * rectangle from images[11] to column (time >> 12) + 1, row 19. At column
+ * 24 it shows the widget list at 0x1A3BC and clears the widget's
+ * callback5C, which probably ends the animation. */
+void AnimateTilemapRevealStep(NoteEditor *editor, MusicWidget *widget) {
+    u32 column;
 
-    temp_r6 = ((s32) M2C_FIELD(arg1, s32 *, 0xC) >> 0xC) + 1;
-    CopyTilemapRectangle(&target_021a0ad0, 3, 1, temp_r6, 0x13U, arg0 + 0x25C4, 3, 1);
-    if (temp_r6 == 0x18) {
-        SetControlVisibility(arg0 + 0x1A3BC, 1);
-        M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    column = (widget->time >> 12) + 1;
+    CopyTilemapRectangle(&target_021a0ad0, 3, 1, column, 19U, &editor->images[11], 3, 1);
+    if (column == 24) {
+        SetControlVisibility(&editor->list1A3BC, 1);
+        widget->callback5C = target_020bfc00;
     }
 }
-

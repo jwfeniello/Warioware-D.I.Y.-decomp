@@ -3,19 +3,20 @@
 #define FillTileRect itcm_01ff842c_usa_typed
 #define SetCanvasPixel target_01ff89bc
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/canvas.h"
 
-extern void SetCanvasPixel();
+extern void SetCanvasPixel(CanvasSurface *surface, int x, int y, int color);
 
-void  FillTileRect(void *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
+/* Fills a width x height rectangle of the surface at (x, y) with `color`,
+ * pixel by pixel (so the clip rectangle applies). */
+void  FillTileRect(CanvasSurface *surface, int x, int y, unsigned int width, unsigned int height, int color)
 {
-  unsigned int i; 
-  unsigned int j; 
+  unsigned int row;
+  unsigned int column;
 
-  for ( i = 0; i < a5; ++i )
+  for ( row = 0; row < height; ++row )
   {
-    for ( j = 0; j < a4; ++j )
-      SetCanvasPixel(a1, a2 + j, a3 + i, a6);
+    for ( column = 0; column < width; ++column )
+      SetCanvasPixel(surface, x + column, y + row, color);
   }
 }
-

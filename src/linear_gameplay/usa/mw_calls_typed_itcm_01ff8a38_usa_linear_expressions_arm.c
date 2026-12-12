@@ -3,45 +3,32 @@
 #define GetCanvasPixel itcm_01ff8a38_usa_linear_expressions
 #define GetTilePixelAddress target_020080c8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/canvas.h"
 
-extern s32 GetTilePixelAddress(void *, s32, s32);
+unsigned char *GetTilePixelAddress(CanvasSurface *surface, int x, int y);
 
-s32 GetCanvasPixel(void * arg0, s32 arg1, s32 arg2) {
-    u32 value0;
-    u32 value1;
-    u32 value2;
-    u32 value3;
-    s32 result4;
-    u16 value5;
-    u8 value6;
-    u8 value7;
-    value0 = *(u32 *)((((u32)arg0) + 0x18));
-    if (((s32)(arg1) < (s32)(value0))) {
+/* Returns the colour of pixel (x, y) of the surface, or 0 outside its clip
+ * rectangle. A 4-bit surface holds even x in the low nibble. */
+int GetCanvasPixel(CanvasSurface *surface, int x, int y) {
+    unsigned char *address;
+    unsigned char pair;
+
+    if (x < surface->clipLeft) {
         return 0;
     }
-    value1 = *(u32 *)((((u32)arg0) + 0x1c));
-    if (((s32)(arg1) >= (s32)(value1))) {
+    if (x >= surface->clipRight) {
         return 0;
     }
-    value2 = *(u32 *)((((u32)arg0) + 0x20));
-    if (((s32)(arg2) < (s32)(value2))) {
+    if (y < surface->clipTop) {
         return 0;
     }
-    value3 = *(u32 *)((((u32)arg0) + 0x24));
-    if (((s32)(arg2) >= (s32)(value3))) {
+    if (y >= surface->clipBottom) {
         return 0;
     }
-    result4 = GetTilePixelAddress((void *)(((u32)arg0)), arg1, arg2);
-    value5 = *(u16 *)((((u32)arg0) + 0x14));
-    if ((value5 == 0)) {
-        value6 = *(u8 *)(result4);
-        return (((u32)((arg1 & 1)) != (u32)(0)) ? ((s32)(value6) >> 4) : (value6 & 0xfu));
+    address = GetTilePixelAddress(surface, x, y);
+    if (surface->format == CANVAS_4BPP) {
+        pair = *address;
+        return (x & 1) ? (pair >> 4) : (pair & 0xfu);
     }
-    value7 = *(u8 *)(result4);
-    return value7;
+    return *address;
 }
-

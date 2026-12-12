@@ -9,37 +9,37 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 #define NULL 0
 
 M2C_UNK SetEntryAnimation();
-extern M2C_UNK target_020c0544;
+extern M2C_UNK target_020c0544; /* RTTI descriptors for DynamicCast */
 extern M2C_UNK target_020c0588;
 void * DynamicCast();
 
-void SetWidgetAnimationForEditorMode(void *arg0, void *arg1) {
-    s16 temp_r0;
-    void *var_r1;
+/* Widget callback: sets the widget's active bit and, cast to a sprite
+ * entry, gives it animation 1 for the stamp tool, 2 for the text tool and 0
+ * for the others. */
+void SetWidgetAnimationForEditorMode(GraphicsEditor *editor, GraphicsWidget *widget) {
+    void *entry;
 
-    var_r1 = arg1;
-    M2C_FIELD(var_r1, u8 *, 0x2C) = (u8) ((M2C_FIELD(var_r1, u8 *, 0x2C) & ~1) | 1);
-    if (var_r1 != NULL) {
-        var_r1 = DynamicCast(var_r1, &target_020c0544, &target_020c0588, -1);
+    entry = widget;
+    widget->active = 1;
+    if (entry != NULL) {
+        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r1 == NULL) {
+    if (entry == NULL) {
         return;
     }
-    temp_r0 = M2C_FIELD(arg0, s16 *, 0x2C62);
-    switch (temp_r0) {
-    case 6:
-        SetEntryAnimation(var_r1, 0, 1);
+    switch (editor->toolGroup.selected) {
+    case GRAPHICS_TOOL_STAMP:
+        SetEntryAnimation(entry, 0, 1);
         return;
-    case 7:
-        SetEntryAnimation(var_r1, 0, 2);
+    case GRAPHICS_TOOL_TEXT:
+        SetEntryAnimation(entry, 0, 2);
         return;
     default:
-        SetEntryAnimation(var_r1, 0, 0);
+        SetEntryAnimation(entry, 0, 0);
         return;
     }
 }
-

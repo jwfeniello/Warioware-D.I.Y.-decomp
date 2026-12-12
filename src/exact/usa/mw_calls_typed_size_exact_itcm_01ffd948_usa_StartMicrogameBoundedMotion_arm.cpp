@@ -2,14 +2,11 @@
 #define StartMicrogameBoundedMotion itcm_01ffd948_usa_StartMicrogameBoundedMotion
 #define FX_Atan2 target_0208f860
 /* NAMES END */
-// Starts a stopped object moving inside its MoveInArea area: pattern 2 picks
-// a random direction (or heads back into the area if outside it), pattern 3
-// moves left or right at random.
-//
 // Retail indexes the objects from the start of the runtime rather than from
 // `objects`, so this file keeps its own view of a MicrogameObject shifted by
-// 0x50 (ShiftedObject); the field names match microgame.h.
-#include "wwdiy/microgame.h"
+// 0x50 (ShiftedObject); the field names match microgame.h. Reading through
+// MICROGAME_SHIFTED_OBJECT compiles differently here.
+#include "wwdiy/microgame_engine.h"
 
 #define GetObjectAnimationByte target_02030fec
 #define Atan2 FX_Atan2
@@ -56,11 +53,14 @@ struct ShiftedObjects {
   ShiftedObject object[15];
 };
 
-extern "C" void StartMicrogameBoundedMotion(MicrogameRuntime *runtime,
-                                                              int id) {
+// Starts a stopped object moving inside its MoveInArea area: pattern
+// AREA_RANDOM_DIRECTION picks a random direction (or heads for the centre if
+// the object is outside the area), AREA_LEFT_RIGHT moves left or right at
+// random at half speed. A moving object is left alone.
+extern "C" void StartMicrogameBoundedMotion(MicrogameRuntime *runtime, int id) {
   u8 *s = (u8 *)runtime;
   ShiftedObjects *st = (ShiftedObjects *)s;
-  int size = (GetObjectAnimationByte(runtime->game, id) + 1) * 16;
+  int size = MICROGAME_ART_SIZE(GetObjectAnimationByte(runtime->game, id));
   ShiftedObject *o = &st->object[id];
   int art = o->art;
   int half = size / 2;
@@ -76,7 +76,7 @@ extern "C" void StartMicrogameBoundedMotion(MicrogameRuntime *runtime,
     st->object[id].angle = angle;
     speed = SpeedTable[st->object[id].speed];
     switch (st->object[id].movementMode) {
-    case 2:
+    case AREA_RANDOM_DIRECTION:
       if (x < (left << 12) || x > (right << 12) || y < (top << 12) ||
           y > (bottom << 12)) {
         // Outside the area: head for its centre instead.
@@ -89,7 +89,7 @@ extern "C" void StartMicrogameBoundedMotion(MicrogameRuntime *runtime,
       st->object[id].velocityY =
           speed * SinCosTable[(st->object[id].angle >> 4) * 2] / 4096;
       break;
-    case 3: {
+    case AREA_LEFT_RIGHT: {
       int v;
       if (NextMicrogameRandomValue(s + OFFSET_OF(MicrogameRuntime, random)) & 1)
         v = -speed / 2;

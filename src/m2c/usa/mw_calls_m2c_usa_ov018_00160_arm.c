@@ -10,36 +10,36 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#include "wwdiy/music.h"
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  CopyGraphicsDataToVram();
  ReleaseSongArrangementResources();
-extern M2C_UNK target_021a0ad0;
+extern s32 target_021a0ad0;
 extern s32 gMusicEditPatternIndex;
-extern s32 target_021a2c24;
+extern s32 target_021a2c24; /* edit lock, MUSIC_EDIT_* */
 extern MusicSong *gMusicEditSong;
 
+/* Wrapper for ReleaseSongArrangementResources. */
 void CallReleaseSongArrangementResources(void) {
     ReleaseSongArrangementResources();
 }
 
-/* Copies the graphics block (data, u16 size) at editor + 0x2550 into VRAM. */
-void LoadSoundPanelPalette(void *editor) {
-    CopyGraphicsDataToVram(&target_021a0ad0, 0, M2C_FIELD(editor, s32 *, 0x2550), 0, (s32) M2C_FIELD(editor, u16 *, 0x2554));
+/* Copies images[5] of the note editor into VRAM. It is called through the
+ * note editor's callback table. */
+void LoadSoundPanelPalette(NoteEditor *editor) {
+    CopyGraphicsDataToVram(&target_021a0ad0, 0, editor->images[5].data, 0, (s32) editor->images[5].size);
 }
 
-/* Returns 0 or 1 when target_021a2c24 is 0 or 1; otherwise whether extra[0]
- * of the pattern being edited is set. IsArrangementBarEditable (021f7a8c)
- * makes the opposite test on a pattern of gMusicSong. */
+/* Returns whether the pattern being edited is locked: never when the edit
+ * lock is MUSIC_EDIT_UNLOCKED, always when it is MUSIC_EDIT_LOCKED, and
+ * otherwise when extra[0] of the pattern is set. IsArrangementBarEditable
+ * (021f7a8c) makes the opposite test on a pattern of gMusicSong. */
 s32 IsSoundSlotEnabled(void) {
-    if (target_021a2c24 == 0) {
+    if (target_021a2c24 == MUSIC_EDIT_UNLOCKED) {
         return 0;
     }
-    if (target_021a2c24 == 1) {
+    if (target_021a2c24 == MUSIC_EDIT_LOCKED) {
         return 1;
     }
     /* (u8): retail reads the byte unsigned. */

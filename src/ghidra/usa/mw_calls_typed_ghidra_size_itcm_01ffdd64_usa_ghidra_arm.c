@@ -2,30 +2,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsSequenceBeatMinus13 itcm_01ffdd64_usa_ghidra
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/microgame_engine.h"
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef int bool;
-typedef unsigned char undefined;
-extern u8 target_020b7d0c[];
+#define MicrogameLengthSteps target_020b7d0c  /* steps per length setting: { 32, 64 } */
+extern int MicrogameLengthSteps[];
 
-int IsSequenceBeatMinus13(undefined *arg0)
+/* Signed division by MICROGAME_TICK, written out as the compiler expands it:
+ * the plain `/ MICROGAME_TICK` compiles differently here. */
+#define WHOLE(value) ((int)((value) + ((unsigned int)((value) >> 11) >> 20)) >> 12)
+
+/* Countdown cue "3": returns 1 once the step counter has moved on from
+ * step (length - 13): firstBeat (the step at the first tick of the last
+ * simulated frame) is that step and the step of the current time is not.
+ * ov020 shows the countdown on it (UpdateSceneSequence). */
+int IsSequenceBeatMinus13(MicrogameRuntime *runtime)
 
 {
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  
-  iVar3 = *(int *)(arg0 + 0x4c);
-  iVar2 = 0;
-  if ((iVar3 == *(int *)(&(*(u8 *)target_020b7d0c) + (uint)*(byte *)(*(int *)arg0 + 0xe605) * 4) + -0xd) &&
-     (iVar1 = ((s32)(*(int *)(arg0 + 0x2c) << 1) / (s32)(0xf)),
-     iVar3 != (int)(iVar1 + ((uint)(iVar1 >> 0xb) >> 0x14)) >> 0xc)) {
-    iVar2 = 1;
-  }
-  return iVar2;
-}
+  int scaled;
+  int due;
+  int frameStep;
 
+  frameStep = runtime->firstBeat;
+  due = 0;
+  if ((frameStep == MicrogameLengthSteps[runtime->game[GAME_LENGTH_SETTING]] - MICROGAME_COUNTDOWN_3) &&
+     (scaled = ((runtime->time << 1) / 15),
+     frameStep != WHOLE(scaled))) {
+    due = 1;
+  }
+  return due;
+}

@@ -15,16 +15,14 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
 M2C_UNK SetControlPositionAndRefresh();
 M2C_UNK ShowEditorItemList();
 M2C_UNK PositionEditorList();
 M2C_UNK ConfigureEditorCursor();
-extern M2C_UNK target_020bfc00;
+extern EditorCallback target_020bfc00;   /* the empty callback */
 extern s32 ActivateEditorPanel_02203c30();
 extern s32 ActivateEditorPanel_02203d00();
 extern s32 ActivateEditorPanel_02203dd0();
@@ -33,88 +31,91 @@ extern s32 PositionEditorSelectionList();
 extern s32 PositionEditorPanel_022041c0();
 void RestoreEditorModeControls();
 
-void ActivateEditorPanelForMode(void *arg0) {
-    u32 temp_r0;
-
-    SetControlPositionAndRefresh(arg0 + 0xEC00, 0, 0x93);
-    temp_r0 = M2C_FIELD(arg0, u32 *, 0x2B730);
-    switch (temp_r0) {
+/* Places panel 0xEC00 at (0, 147), then lays out the panel of the current
+ * state: the item list in the top state, the list and panel in states 1-2,
+ * the cursor (ConfigureEditorCursor) in states 8, 9, 11, 22 and others, one
+ * of four panel layouts or the list for most other states, and the
+ * selection list for the win-condition groups. Ends with
+ * RestoreEditorModeControls. */
+void ActivateEditorPanelForMode(MicrogameEditor *editor) {
+    SetControlPositionAndRefresh(&editor->panelEC00, 0, 0x93);
+    switch ((u32) editor->state.current) {
     default:
         break;
-    case 0x0:
-        ShowEditorItemList(arg0);
+    case EDITOR_TOP:
+        ShowEditorItemList(editor);
         break;
-    case 0x1:
-    case 0x2:
-        PositionEditorList(arg0);
-        PositionEditorPanel_022041c0(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    case EDITOR_OBJECT_RULE:
+    case 2:
+        PositionEditorList(editor);
+        PositionEditorPanel_022041c0(editor, target_020bfc00);
         break;
-    case 0x8:
-    case 0x9:
-    case 0xB:
-    case 0x16:
-    case 0x22:
-    case 0x24:
-    case 0x26:
-    case 0x2C:
-    case 0x2D:
-    case 0x2F:
-    case 0x33:
-    case 0x34:
-    case 0x36:
-        ConfigureEditorCursor(arg0);
+    case 8:
+    case 9:
+    case 11:
+    case 22:
+    case 34:
+    case 36:
+    case 38:
+    case 44:
+    case 45:
+    case 47:
+    case 51:
+    case 52:
+    case 54:
+        ConfigureEditorCursor(editor);
         break;
-    case 0x3:
-    case 0x4:
-    case 0x1A:
-    case 0x3A:
-    case 0x3B:
-        ActivateEditorPanel_02203dd0(arg0);
+    case 3:
+    case 4:
+    case 26:
+    case 58:
+    case 59:
+        ActivateEditorPanel_02203dd0(editor);
         break;
-    case 0x5:
-    case 0x6:
-    case 0x7:
-    case 0xE:
-    case 0xF:
-    case 0x10:
-    case 0x11:
-    case 0x12:
-    case 0x13:
-    case 0x14:
-    case 0x19:
-    case 0x1B:
-    case 0x1E:
-    case 0x20:
-    case 0x21:
-    case 0x29:
-    case 0x2A:
-    case 0x2B:
-    case 0x32:
-    case 0x39:
-    case 0x3C:
-    case 0x3D:
-    case 0x3E:
-        PositionEditorList(arg0);
+    case 5:
+    case 6:
+    case 7:
+    case EDITOR_PICK_CONDITION:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
+    case 20:
+    case 25:
+    case 27:
+    case EDITOR_PICK_ACTION:
+    case 32:
+    case 33:
+    case 41:
+    case 42:
+    case 43:
+    case 50:
+    case 57:
+    case 60:
+    case 61:
+    case 62:
+        PositionEditorList(editor);
         break;
-    case 0x40:
-        PositionEditorSelectionList(arg0);
+    case EDITOR_WIN_GROUP:
+        PositionEditorSelectionList(editor);
         break;
-    case 0x27:
-    case 0x28:
-    case 0x37:
-        ActivateEditorPanel_02203c30(arg0);
+    case 39:
+    case 40:
+    case 55:
+        ActivateEditorPanel_02203c30(editor);
         break;
-    case 0x18:
-    case 0x38:
-    case 0x43:
-        ActivateEditorPanel_02203d00(arg0);
+    case 24:
+    case 56:
+    case 67:
+        ActivateEditorPanel_02203d00(editor);
         break;
-    case 0x1F:
-    case 0x25:
-    case 0x31:
-        ActivateEditorPanel_02203ea0(arg0);
+    case 31:
+    case 37:
+    case 49:
+        ActivateEditorPanel_02203ea0(editor);
         break;
     }
-    RestoreEditorModeControls(arg0);
+    RestoreEditorModeControls(editor);
 }
 

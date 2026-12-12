@@ -11,38 +11,38 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 #define NULL 0
 
-typedef struct { u32 word[2]; } Copy2;
 M2C_UNK SetControlVisibility();
 M2C_UNK ConfigurePromptWindow_0203812c();
 M2C_UNK SetSelectionPromptLayout();
-extern M2C_UNK target_020bfc00;
+extern MusicCallback target_020bfc00; /* empty callback */
 extern M2C_UNK target_020c0544;
 extern M2C_UNK target_020c165c;
 extern M2C_UNK gMessageBank;
-extern M2C_UNK target_0220c3dc;
-extern M2C_UNK target_0220c4b4;
+extern MusicCallback target_0220c3dc[]; /* callback table of the panel */
+extern MusicCallback target_0220c4b4;
 s32 GetMessageString();
 void * DynamicCast();
 void HideSoundOptionControls();
 
-void ShowSoundSelectionPrompt_021f8ac0(void *arg0) {
-    void *var_r4;
+/* Shows the generator's first prompt: hides the option controls, lays out
+ * the selection prompt with message messageBase, sets its callbacks and
+ * shows the widget list at 0x1DC. Does nothing past the hiding when the
+ * parent is not of the class at 020c165c. */
+void ShowSoundSelectionPrompt_021f8ac0(SongGeneratorPanel *panel) {
+    void *window;
 
-    var_r4 = M2C_FIELD(arg0, void **, 8);
-    if (var_r4 != NULL) {
-        var_r4 = DynamicCast(var_r4, &target_020c0544, &target_020c165c, -1);
+    window = panel->parent;
+    if (window != NULL) {
+        window = DynamicCast(window, &target_020c0544, &target_020c165c, -1);
     }
-    HideSoundOptionControls(arg0);
-    if (var_r4 != NULL) {
-        SetSelectionPromptLayout(var_r4, 1, 0, 0x1E, 0x15, 4, 2, 0x18, 4, M2C_FIELD(arg0, s32 *, 0xE8), GetMessageString(&gMessageBank, M2C_FIELD(arg0, s32 *, 0x100)), (s32) M2C_FIELD(arg0, u16 *, 0xE2), 6, 1, 6, 0xB, 0xC);
-        ConfigurePromptWindow_0203812c(var_r4, arg0 + 0x104, M2C_FIELD(&target_0220c4b4, const Copy2 *, 0x0), M2C_FIELD(&target_0220c3dc, const Copy2 *, 0xb8), M2C_FIELD(&target_0220c3dc, const Copy2 *, 0xe8), M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-        SetControlVisibility(arg0 + 0x1DC, 1);
+    HideSoundOptionControls(panel);
+    if (window != NULL) {
+        SetSelectionPromptLayout(window, 1, 0, 0x1E, 0x15, 4, 2, 0x18, 4, panel->promptE8, GetMessageString(&gMessageBank, panel->messageBase), (s32) panel->promptE2, 6, 1, 6, 0xB, 0xC);
+        ConfigurePromptWindow_0203812c(window, panel->prompt, target_0220c4b4, target_0220c3dc[0xB8 / 8], target_0220c3dc[0xE8 / 8], target_020bfc00);
+        SetControlVisibility(&panel->list1DC, 1);
     }
 }
-

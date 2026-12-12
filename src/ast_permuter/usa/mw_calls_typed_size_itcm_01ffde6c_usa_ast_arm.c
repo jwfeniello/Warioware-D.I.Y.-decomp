@@ -2,38 +2,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PropagateObjectRuleFlags itcm_01ffde6c_usa_ast
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/microgame_engine.h"
 
-void target_01ffde6c();
+/* The recursive call goes through the retail symbol. */
+void target_01ffde6c(MicrogameRuntime *runtime, int object, int flagObject);
 
-void PropagateObjectRuleFlags(s32 arg0, s32 arg1, s32 arg2)
+#define OBJECT MICROGAME_SHIFTED_OBJECT(base)
+
+/* If `object` is attached to a parent, sets the parent's bit in
+ * ruleFlags[flagObject] and continues with the parent's own parent, so
+ * ruleFlags[i] ends up holding i and every object it hangs from. Stops at a
+ * bit that is already set (attachment loops). */
+void PropagateObjectRuleFlags(MicrogameRuntime *runtime, int object, int flagObject)
 {
-  s32 temp_lr;
-  s32 temp_r1;
-  s32 temp_r3;
-  s32 temp_r4_2;
-  u16 temp_r4;
-  temp_r3 = (arg1 * 0x2A14) + arg0;
-  if ((*((u8 *) (((u8 *) temp_r3) + 0x50))) == 0)
+  int parent;
+  u8 *base;
+  unsigned short bit;
+  base = MICROGAME_SHIFTED_BASE(runtime, object);
+  if (OBJECT->active == 0)
   {
     return;
   }
-  if ((*((s32 *) (((u8 *) temp_r3) + 0x68))) != 1)
+  if (OBJECT->motion != MOTION_ATTACHED)
   {
     return;
   }
-  temp_r1 = *((s32 *) (((u8 *) temp_r3) + 0x70));
-  temp_r4 = 1 << temp_r1;
-  temp_r4_2 = arg2 * 2;
-  if ((*((u16 *) (((u8 *) (arg0 + (arg2 * 2))) + 0x2777C))) & temp_r4)
+  parent = OBJECT->parent;
+  bit = 1 << parent;
+  if (runtime->ruleFlags[flagObject] & bit)
   {
     return;
   }
-  temp_lr = arg0 + 0x2777C;
-  *((u16 *) (((u8 *) temp_lr) + temp_r4_2)) |= temp_r4;
-  target_01ffde6c(arg0, temp_r1, arg2);
+  runtime->ruleFlags[flagObject] |= bit;
+  target_01ffde6c(runtime, parent, flagObject);
 }
-

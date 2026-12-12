@@ -11,67 +11,75 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 #define NULL 0
 
 M2C_UNK SetEntryAnimation();
-extern M2C_UNK target_020c0544;
+extern M2C_UNK target_020c0544; /* RTTI descriptors for DynamicCast */
 extern M2C_UNK target_020c0588;
 void * DynamicCast();
 
-void ClearFieldAndResetCastSprite_021ea254(void *arg0, void *arg1) {
-    void *var_r1;
+/* Probably the release callbacks of the four canvas scroll buttons: each
+ * follows one StartCanvasScroll* press handler in the binary, stops
+ * scrolling on that handler's axis and sets the button, cast to a sprite
+ * entry, back to animation 0. */
 
-    var_r1 = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1DD78) = 0;
-    if (var_r1 != NULL) {
-        var_r1 = DynamicCast(var_r1, &target_020c0544, &target_020c0588, -1);
+/* After StartCanvasScrollYNegative. */
+void ClearFieldAndResetCastSprite_021ea254(GraphicsEditor *editor, void *button) {
+    void *entry;
+
+    entry = button;
+    editor->scrollDirY = 0;
+    if (entry != NULL) {
+        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r1 == NULL) {
+    if (entry == NULL) {
         return;
     }
-    SetEntryAnimation(var_r1, 0, 0);
+    SetEntryAnimation(entry, 0, 0);
 }
 
-void ClearFieldAndResetCastSprite_021ea334(void *arg0, void *arg1) {
-    void *var_r1;
+/* After StartCanvasScrollYPositive. */
+void ClearFieldAndResetCastSprite_021ea334(GraphicsEditor *editor, void *button) {
+    void *entry;
 
-    var_r1 = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1DD78) = 0;
-    if (var_r1 != NULL) {
-        var_r1 = DynamicCast(var_r1, &target_020c0544, &target_020c0588, -1);
+    entry = button;
+    editor->scrollDirY = 0;
+    if (entry != NULL) {
+        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r1 == NULL) {
+    if (entry == NULL) {
         return;
     }
-    SetEntryAnimation(var_r1, 0, 0);
+    SetEntryAnimation(entry, 0, 0);
 }
 
-void ClearFieldAndResetCastSprite_021ea418(void *arg0, void *arg1) {
-    void *var_r1;
+/* After StartCanvasScrollXNegative. */
+void ClearFieldAndResetCastSprite_021ea418(GraphicsEditor *editor, void *button) {
+    void *entry;
 
-    var_r1 = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1DD74) = 0;
-    if (var_r1 != NULL) {
-        var_r1 = DynamicCast(var_r1, &target_020c0544, &target_020c0588, -1);
+    entry = button;
+    editor->scrollDirX = 0;
+    if (entry != NULL) {
+        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r1 == NULL) {
+    if (entry == NULL) {
         return;
     }
-    SetEntryAnimation(var_r1, 0, 0);
+    SetEntryAnimation(entry, 0, 0);
 }
 
-void ClearFieldAndResetCastSprite_021ea4f8(void *arg0, void *arg1) {
-    void *var_r1;
+/* After StartCanvasScrollXPositive. */
+void ClearFieldAndResetCastSprite_021ea4f8(GraphicsEditor *editor, void *button) {
+    void *entry;
 
-    var_r1 = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1DD74) = 0;
-    if (var_r1 != NULL) {
-        var_r1 = DynamicCast(var_r1, &target_020c0544, &target_020c0588, -1);
+    entry = button;
+    editor->scrollDirX = 0;
+    if (entry != NULL) {
+        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r1 == NULL) {
+    if (entry == NULL) {
         return;
     }
-    SetEntryAnimation(var_r1, 0, 0);
+    SetEntryAnimation(entry, 0, 0);
 }
-

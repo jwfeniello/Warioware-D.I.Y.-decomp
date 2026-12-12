@@ -24,21 +24,19 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#include "wwdiy/music.h"
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  SetSpriteAnimation();
  RequestSceneMode();
  ClearSlotFlag();
  SaveSongUndoSnapshot();
-extern M2C_UNK target_021cad24;
+extern u8 target_021cad24[];
 extern s32 target_020c0b60;
 extern s32 target_021a2b94;
 extern s32 target_021a2b98;
 extern s32 target_021a2be8;
 extern s32 target_021a2c20;
-extern s32 target_021a2c24; /* 0: all allowed, 1: none, else per song flags */
+extern s32 target_021a2c24; /* edit lock, MUSIC_EDIT_* */
 extern s32 target_021a2c40;
 extern s32 target_021a2c4c;
 extern s32 target_021a2c60;
@@ -53,7 +51,7 @@ extern MusicSong *gMusicEditSong;
 extern u8 target_021a2b60;
 extern u8 target_021a2b6a;
 extern u8 target_021a2b75;
-s32 target_021f7928();
+s32 target_021f7928(ArrangementScene *scene); /* IsArrangementMode5 */
 
 /* Song bytes are read unsigned in retail, hence the (u8) casts below. */
 
@@ -65,10 +63,10 @@ s32 IsArrangementModeAtMost2(void) {
     return 0;
 }
 
-/* Calls SetSpriteAnimation(scene at editor + 0x10, 4) and sets several
- * scene globals. */
-void ExitMusicEditorToSceneMode4_Style3(void *editor) {
-    SetSpriteAnimation(M2C_FIELD(editor, s32 *, 0x10), 4);
+/* Calls SetSpriteAnimation(scene manager, 4) and sets several scene
+ * globals. */
+void ExitMusicEditorToSceneMode4_Style3(ArrangementScene *scene) {
+    SetSpriteAnimation(scene->sceneManager, 4);
     target_021a2b94 = 0;
     target_021a2b98 = 3;
     target_021a2c60 = 2;
@@ -80,16 +78,16 @@ void ExitMusicEditorToSceneMode4_Style3(void *editor) {
 
 /* Returns the song's option byte, or target_021a2b60 in mode 5 while
  * target_021a2b75 is clear. */
-s32 GetCurrentSoundSelectionValue(void) {
-    if ((target_021f7928() != 0) && (target_021a2b75 == 0)) {
+s32 GetCurrentSoundSelectionValue(ArrangementScene *scene) {
+    if ((target_021f7928(scene) != 0) && (target_021a2b75 == 0)) {
         return target_021a2b60;
     }
     return (u8)gMusicSong->option;
 }
 
 /* Requests scene mode 4 and sets several scene globals. */
-void ExitMusicEditorToSceneMode4_Style5_Flag1(void *editor) {
-    RequestSceneMode(M2C_FIELD(editor, s32 *, 0x10), 4);
+void ExitMusicEditorToSceneMode4_Style5_Flag1(ArrangementScene *scene) {
+    RequestSceneMode(scene->sceneManager, 4);
     target_021a2b94 = 1;
     target_021a2b98 = 5;
     target_021a2c60 = 2;
@@ -99,9 +97,9 @@ void ExitMusicEditorToSceneMode4_Style5_Flag1(void *editor) {
     target_021a2b68 = 1;
 }
 
-/* Returns whether the editor's mode (int at 0x1C5CC) is 5. */
-s32 IsArrangementMode5(void *editor) {
-    if (M2C_FIELD(editor, s32 *, 0x1C5CC) == 5) {
+/* Returns whether the scene is in ARRANGE_HIGHLIGHTING (5). */
+s32 IsArrangementMode5(ArrangementScene *scene) {
+    if (scene->mode == ARRANGE_HIGHLIGHTING) {
         return 1;
     }
     return 0;
@@ -109,20 +107,21 @@ s32 IsArrangementMode5(void *editor) {
 
 /* Returns the song's tempo index, or target_021a2b6a in mode 5 while
  * target_021a2b75 is clear. */
-u8 GetCurrentSoundSelectionByte(void) {
-    if ((target_021f7928() != 0) && (target_021a2b75 == 0)) {
+u8 GetCurrentSoundSelectionByte(ArrangementScene *scene) {
+    if ((target_021f7928(scene) != 0) && (target_021a2b75 == 0)) {
         return target_021a2b6a;
     }
     return gMusicSong->tempo;
 }
 
-/* The three IsSoundOptionFlagNClear functions: 1 if target_021a2c24 is 0,
- * 0 if it is 1, otherwise whether song byte N (reserved[N - 3]) is 0. */
+/* The three IsSoundOptionFlagNClear functions: 1 if the edit lock is
+ * MUSIC_EDIT_UNLOCKED, 0 if it is MUSIC_EDIT_LOCKED, otherwise whether song
+ * byte N (reserved[N - 3]) is 0. */
 s32 IsSoundOptionFlag3Clear(void) {
-    if (target_021a2c24 == 0) {
+    if (target_021a2c24 == MUSIC_EDIT_UNLOCKED) {
         return 1;
     }
-    if (target_021a2c24 == 1) {
+    if (target_021a2c24 == MUSIC_EDIT_LOCKED) {
         return 0;
     }
     if ((u8)gMusicSong->reserved[0] == 0) {
@@ -132,8 +131,8 @@ s32 IsSoundOptionFlag3Clear(void) {
 }
 
 /* Requests scene mode 4 and sets several scene globals. */
-void ExitMusicEditorToSceneMode4_Style5(void *editor) {
-    RequestSceneMode(M2C_FIELD(editor, s32 *, 0x10), 4);
+void ExitMusicEditorToSceneMode4_Style5(ArrangementScene *scene) {
+    RequestSceneMode(scene->sceneManager, 4);
     target_021a2b94 = 1;
     target_021a2b98 = 5;
     target_021a2c60 = 2;
@@ -143,11 +142,12 @@ void ExitMusicEditorToSceneMode4_Style5(void *editor) {
     target_021a2b68 = 1;
 }
 
+/* See IsSoundOptionFlag3Clear; tests reserved[2]. */
 s32 IsSoundOptionFlag5Clear(void) {
-    if (target_021a2c24 == 0) {
+    if (target_021a2c24 == MUSIC_EDIT_UNLOCKED) {
         return 1;
     }
-    if (target_021a2c24 == 1) {
+    if (target_021a2c24 == MUSIC_EDIT_LOCKED) {
         return 0;
     }
     if ((u8)gMusicSong->reserved[2] == 0) {
@@ -159,10 +159,10 @@ s32 IsSoundOptionFlag5Clear(void) {
 /* Leaves the arrangement view for the pattern editor (scene mode 0xC): saves
  * an undo snapshot, makes gMusicSong the song being edited with the
  * selected slot as the pattern, and keeps its option and tempo. */
-void PrepareSongEditorExit(void *editor) {
+void PrepareSongEditorExit(ArrangementScene *scene) {
     SaveSongUndoSnapshot();
-    RequestSceneMode(M2C_FIELD(editor, s32 *, 0x10), 0xC);
-    ClearSlotFlag(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bfc);
+    RequestSceneMode(scene->sceneManager, 0xC);
+    ClearSlotFlag(*(s32 *)(target_021cad24 + 0xB2C), target_021a2bfc);
     target_021a2be8 = target_021a2c20;
     gMusicEditSong = gMusicSong;
     target_021a2c4c = 0;
@@ -171,19 +171,20 @@ void PrepareSongEditorExit(void *editor) {
     gMusicEditPatternIndex = target_021a2bfc;
 }
 
-/* Returns whether the editor's mode (int at 0x1C5CC) is 1. */
-s32 IsArrangementMode1(void *editor) {
-    if (M2C_FIELD(editor, s32 *, 0x1C5CC) == 1) {
+/* Returns whether the scene is in mode 1 (meaning not known). */
+s32 IsArrangementMode1(ArrangementScene *scene) {
+    if (scene->mode == 1) {
         return 1;
     }
     return 0;
 }
 
+/* See IsSoundOptionFlag3Clear; tests reserved[1]. */
 s32 IsSoundOptionFlag4Clear(void) {
-    if (target_021a2c24 == 0) {
+    if (target_021a2c24 == MUSIC_EDIT_UNLOCKED) {
         return 1;
     }
-    if (target_021a2c24 == 1) {
+    if (target_021a2c24 == MUSIC_EDIT_LOCKED) {
         return 0;
     }
     if ((u8)gMusicSong->reserved[1] == 0) {

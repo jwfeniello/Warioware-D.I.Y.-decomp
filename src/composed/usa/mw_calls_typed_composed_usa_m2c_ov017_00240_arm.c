@@ -5,29 +5,31 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-extern u32 target_021a2c94;
+extern u32 target_021a2c94; /* enum GraphicsEditTarget */
 
-s32 GetGraphicsToolPaletteOffset(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x1CD9C) != 0) {
+/* Colour the canvas is cleared with (FillBufferRange in
+ * SetupGraphicsCanvasView): 0 for object frames and pieces edited on their
+ * own, 14 for backgrounds and record slots. */
+s32 GetGraphicsToolPaletteOffset(GraphicsEditor *editor) {
+    if (editor->subEdit != 0) {
         return 0;
     }
     switch (target_021a2c94) {
-    case 0:
+    case GRAPHICS_EDIT_BACKGROUND:
         return 0xE;
-    case 1:
+    case GRAPHICS_EDIT_OBJECT:
         return 0;
-    case 2:
+    case GRAPHICS_EDIT_RECORD_SLOT:
         return 0xE;
-    case 3:
+    case GRAPHICS_EDIT_BACKGROUND_PART:
         return 0xE;
-    case 4:
+    case GRAPHICS_EDIT_OBJECT_PART:
         return 0;
-    case 5:
+    case GRAPHICS_EDIT_RECORD_SLOT_PART:
         return 0xE;
     default:
         return 0;
     }
 }
-

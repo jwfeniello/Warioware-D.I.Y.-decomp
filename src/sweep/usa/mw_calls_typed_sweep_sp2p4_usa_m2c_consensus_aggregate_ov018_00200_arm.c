@@ -6,25 +6,28 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
+typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern MusicCallback target_020bfc00; /* empty callback */
 void SetSoundEditorMode(void *, u32);
 
-void ResetCallbackAndClearFlags(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    M2C_FIELD(arg0, s8 *, 0x22457) = 0;
+/* Ends an end-marker drag: clears the callback of `widget`, bit 7 of
+ * flags58 and endDragActive. */
+void ResetCallbackAndClearFlags(ArrangementScene *scene, MusicWidget *widget) {
+    widget->callback = target_020bfc00;
+    scene->flags58 = (u8) (scene->flags58 & ~0x80);
+    scene->endDragActive = 0;
 }
 
-void ResetSoundControlState(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    M2C_FIELD(arg0, s8 *, 0x22456) = 0;
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    SetSoundEditorMode(arg0, 0U);
+/* Ends a bar drag: clears bit 7 of flags58 and barDragActive, clears the
+ * callback of `widget` and returns to ARRANGE_NORMAL. */
+void ResetSoundControlState(ArrangementScene *scene, MusicWidget *widget) {
+    scene->flags58 = (u8) (scene->flags58 & ~0x80);
+    scene->barDragActive = 0;
+    widget->callback = target_020bfc00;
+    SetSoundEditorMode(scene, ARRANGE_NORMAL);
 }
-

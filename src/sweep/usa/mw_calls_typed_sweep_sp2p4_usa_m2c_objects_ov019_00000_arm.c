@@ -10,13 +10,11 @@
 #define SetEditorInputMode2 target_02204418
 #define CountActiveMicrogameObjects target_020313b4
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
 M2C_UNK PlaySoundEffect();
 M2C_UNK SetAnimationActive();
 M2C_UNK ActivateButtonAndPlaySound();
@@ -24,49 +22,59 @@ M2C_UNK SlideEditorControl_022030bc();
 M2C_UNK PositionEditorPanel_02204278();
 M2C_UNK SetEditorInputMode1();
 M2C_UNK SetEditorInputMode2();
-extern M2C_UNK target_020bfc00;
+extern EditorCallback target_020bfc00;   /* the empty callback */
 extern M2C_UNK target_021cad24;
 s32 CountActiveMicrogameObjects();
 
-void HandleEditorInputModeButton_021e3578(void *arg0, void *arg1) {
-    s32 temp_r0;
-    s32 var_r1;
+/* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
+ * The relocation names data_021cad24, so it is addressed from there. */
+#define EDITED_GAME (*(void **)((u8 *)&target_021cad24 + 0xB2C))
 
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    M2C_FIELD(arg0, s32 *, 0x2B768) = -1;
-    M2C_FIELD(arg0, s32 *, 0x2B814) = -1;
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) | 0x80);
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x2B730);
-    switch (temp_r0) {
-    case 0x1:
-        SetEditorInputMode2(arg0);
-        SlideEditorControl_022030bc(arg0, arg0 + 0x147E0, 0);
+/* Leaves the rule list or the win-condition groups: plays `button`, clears
+ * the object selection, starts the panel transition, switches the input
+ * mode (2 from the rule list, 1 from the win-condition groups) and slides
+ * the rule panel. Then sets the toolbar (controls2AC8) for the object view:
+ * [4], [23]-[25] and panel 0x55E8 active, [5] when there are at least two
+ * objects, the rule buttons [3], [6]-[8], [19]-[22] inactive. Plays sound
+ * effect 6. */
+void HandleEditorInputModeButton_021e3578(MicrogameEditor *editor, EditorControl *button) {
+    s32 state;
+    s32 severalObjects;
+
+    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+    editor->object = -1;
+    editor->chosenObject = -1;
+    editor->control.flags = (u8) (editor->control.flags | CONTROL_BUSY);
+    state = editor->state.current;
+    switch (state) {
+    case EDITOR_OBJECT_RULE:
+        SetEditorInputMode2(editor);
+        SlideEditorControl_022030bc(editor, &editor->rulePanel, 0);
         break;
-    case 0x40:
-        SetEditorInputMode1(arg0);
-        SlideEditorControl_022030bc(arg0, arg0 + 0x147E0, 1);
+    case EDITOR_WIN_GROUP:
+        SetEditorInputMode1(editor);
+        SlideEditorControl_022030bc(editor, &editor->rulePanel, 1);
         break;
     }
-    SetAnimationActive(arg0 + 0x3088, 1);
-    if (CountActiveMicrogameObjects(M2C_FIELD(&target_021cad24, void **, 0xB2C)) >= 2) {
-        var_r1 = 1;
+    SetAnimationActive(&editor->controls2AC8[4], 1);
+    if (CountActiveMicrogameObjects(EDITED_GAME) >= 2) {
+        severalObjects = 1;
     } else {
-        var_r1 = 0;
+        severalObjects = 0;
     }
-    SetAnimationActive(arg0 + 0x31F8, var_r1);
-    SetAnimationActive(arg0 + 0x2F18, 0);
-    SetAnimationActive(arg0 + 0x3648, 0);
-    SetAnimationActive(arg0 + 0x3368, 0);
-    SetAnimationActive(arg0 + 0x34D8, 0);
-    SetAnimationActive(arg0 + 0x4618, 0);
-    SetAnimationActive(arg0 + 0x4788, 0);
-    SetAnimationActive(arg0 + 0x48F8, 0);
-    SetAnimationActive(arg0 + 0x4A68, 0);
-    SetAnimationActive(arg0 + 0x4BD8, 1);
-    SetAnimationActive(arg0 + 0x4D48, 1);
-    SetAnimationActive(arg0 + 0x4EB8, 1);
-    SetAnimationActive(arg0 + 0x55E8, 1);
-    PositionEditorPanel_02204278(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    PlaySoundEffect(arg0 + 0x29D8, 6);
+    SetAnimationActive(&editor->controls2AC8[5], severalObjects);
+    SetAnimationActive(&editor->controls2AC8[3], 0);
+    SetAnimationActive(&editor->controls2AC8[8], 0);
+    SetAnimationActive(&editor->controls2AC8[6], 0);
+    SetAnimationActive(&editor->controls2AC8[7], 0);
+    SetAnimationActive(&editor->controls2AC8[19], 0);
+    SetAnimationActive(&editor->controls2AC8[20], 0);
+    SetAnimationActive(&editor->controls2AC8[21], 0);
+    SetAnimationActive(&editor->controls2AC8[22], 0);
+    SetAnimationActive(&editor->controls2AC8[23], 1);
+    SetAnimationActive(&editor->controls2AC8[24], 1);
+    SetAnimationActive(&editor->controls2AC8[25], 1);
+    SetAnimationActive(&editor->panel55E8, 1);
+    PositionEditorPanel_02204278(editor, target_020bfc00);
+    PlaySoundEffect(editor->soundEffects, 6);
 }
-

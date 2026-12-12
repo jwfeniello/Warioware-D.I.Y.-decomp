@@ -8,7 +8,6 @@
 #define LoadScreenTilemap target_02009380
 #define FillTilemapSequence target_02009770
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
@@ -18,6 +17,8 @@ typedef s32 M2C_UNK;
  FillTilemapRange();
  LoadScreenTilemap();
  FillTilemapSequence();
+/* data_020c94f4: background layer settings (words 0x64/0x70 are set for the
+ * main screen). data_021a0ad0/021a0b0c: the main-screen tilemaps. */
 extern M2C_UNK target_020c94f4;
 extern M2C_UNK target_021a0ad0;
 extern M2C_UNK target_021a0b0c;
@@ -26,6 +27,7 @@ extern M2C_UNK target_0220f494;
 extern M2C_UNK target_0220f4a4;
 extern M2C_UNK target_0220f4b4;
 
+/* Loads the main-screen tilemap 0220f494 and clears the second layer. */
 void RestoreEditorBackgroundLayers(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(&target_021a0ad0, &target_0220f494, 0, 0);
@@ -34,6 +36,7 @@ void RestoreEditorBackgroundLayers(void) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 2;
 }
 
+/* Loads the main-screen tilemap 0220f4b4 and fills a 28 x 20 tile sequence. */
 void LoadEditorMenuRowsTilemap(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(&target_021a0ad0, &target_0220f4b4, 0, 0);
@@ -43,6 +46,8 @@ void LoadEditorMenuRowsTilemap(void) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 1;
 }
 
+/* Loads the main-screen tilemap 0220f4a4 and fills a 28 x 20 tile sequence
+ * (palette 11). */
 void LoadEditorRegionModeTilemap(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(&target_021a0ad0, &target_0220f4a4, 0, 0);

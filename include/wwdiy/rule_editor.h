@@ -1,20 +1,16 @@
-// The microgame rule editor (overlay ov019).
+// The microgame rule editor (overlay ov019), for C++ sources that take the
+// scene as a byte pointer.
 //
 // The editor edits the rules of the microgame being made in place, in the
-// loaded game data (CurrentGame + GAME_RULES, see SavedRules). Its scene
-// object is large; only the fields named below are understood so far.
+// loaded game data (CurrentGame + GAME_RULES, see SavedRules). The scene
+// object is MicrogameEditor (wwdiy/microgame_editor.h); its states
+// (EDITOR_OBJECT_RULE, EDITOR_RULE_ITEM, EDITOR_WIN_GROUP,
+// EDITOR_WIN_CONDITION, ...) are enum MicrogameEditorState there.
 #ifndef WWDIY_RULE_EDITOR_H
 #define WWDIY_RULE_EDITOR_H
 #include "wwdiy/microgame.h"
+#include "wwdiy/microgame_editor.h"
 #include "src/guided_codegen/usa/prompt_positions.h"
-
-// What the editor is currently editing (RuleEditor mode at 0x2b730).
-enum RuleEditorMode {
-    EDITOR_OBJECT_RULE = 1,       // a rule of the selected object
-    EDITOR_RULE_ITEM = 13,        // a condition (0-5) or action (6-11) of a rule
-    EDITOR_WIN_GROUP = 64,        // a win-condition group
-    EDITOR_WIN_CONDITION = 65     // one condition of a win-condition group
-};
 
 #define CurrentGame target_021cb850               // loaded microgame data
 #define EditorCallbacks target_0220b5e0           // member callback table
@@ -41,7 +37,9 @@ int IsObjectRuleSlotUsed(u8 *game, int object, int rule),
 SavedRule *CopyRuleEntries(SavedRule *, const SavedRule *);
 }
 
-// Editor scene fields.
+// Editor scene fields: MicrogameEditor state.current, object, rule and item.
+// They stay byte-offset accessors: going through the struct changes the
+// register allocation of MoveEditorRuleEarlier and MoveEditorRuleLater.
 static inline int &editorMode(u8 *scene) { return *(int *)(scene + 0x2b730); }
 static inline int &selectedObject(u8 *scene) { return *(int *)(scene + 0x2b768); }
 static inline int &selectedRule(u8 *scene) { return *(int *)(scene + 0x2b76c); }
@@ -58,5 +56,5 @@ struct EntryScratch {
 static inline SavedRule *editingRule(u8 *scene) { return (SavedRule *)(scene + 0x2b770); }
 
 // Rule items: conditions are items 0-5, actions items 6-11.
-#define FIRST_ACTION_ITEM 6
+#define FIRST_ACTION_ITEM EDITOR_FIRST_ACTION_ITEM
 #endif

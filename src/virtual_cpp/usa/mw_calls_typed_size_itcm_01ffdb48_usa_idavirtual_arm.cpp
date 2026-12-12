@@ -5,57 +5,46 @@
 #define GetMicrogameObjectSlotOrder target_02031618
 #define DrawMicrogameObjectFrame target_01ffdbdc
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame_engine.h"
 
-struct VirtualInterface0 {
-    virtual void method_0();
-    virtual void method_1();
-    virtual void method_2();
-    virtual void method_3();
-    virtual void method_4();
-    virtual void method_5();
-    virtual void method_6();
-    virtual void method_7();
-    virtual void method_8();
-    virtual void method_9();
-    virtual void method_10();
-    virtual void invoke(int, int);
+// The display's vtable up to DISPLAY_SLOT_SET_LAYER, which Display in
+// wwdiy/microgame.h leaves unnamed.
+struct LayerDisplay {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void slot5();
+    virtual void slot6();
+    virtual void slot7();
+    virtual void slot8();
+    virtual void slot9();
+    virtual void slot10();
+    virtual void setObjectLayer(int object, int layer);  // slot 11
 };
-struct VirtualInterface1 {
-    virtual void method_0();
-    virtual void method_1();
-    virtual void method_2();
-    virtual void method_3();
-    virtual void method_4();
-    virtual void method_5();
-    virtual void method_6();
-    virtual void method_7();
-    virtual void method_8();
-    virtual void method_9();
-    virtual void method_10();
-    virtual void invoke(int, u32);
-};
-extern "C" int CountActiveMicrogameObjects(...);
-extern "C" signed char GetMicrogameObjectSlotOrder(...);
-extern "C" void DrawMicrogameObjectFrame(...);
+extern "C" int CountActiveMicrogameObjects(u8 *game);
+extern "C" signed char GetMicrogameObjectSlotOrder(u8 *game, int position);
+extern "C" void DrawMicrogameObjectFrame(MicrogameRuntime *runtime, int object);
 
-extern "C" void  RenderAllMicrogameObjects(void **a1)
+// Draws every object, then gives the display the drawing order: layer 0 for
+// every object, then 1, 2, ... for the objects in the game's object order.
+extern "C" void RenderAllMicrogameObjects(MicrogameRuntime *runtime)
 {
-  int i; 
-  int j; 
-  int k; 
-  void *v5; 
-  int v6; 
+  int object;
+  int i;
+  int position;
+  LayerDisplay *display;
+  int ordered;
 
-  for ( i = 0; i < 15; ++i )
-    DrawMicrogameObjectFrame(a1, i);
-  for ( j = 0; j < 15; ++j )
-    ((VirtualInterface1 *)(a1[1]))->invoke(j, 0);
-  for ( k = 0; k < CountActiveMicrogameObjects((int)*a1); ++k )
+  for ( object = 0; object < MICROGAME_OBJECTS; ++object )
+    DrawMicrogameObjectFrame(runtime, object);
+  for ( i = 0; i < MICROGAME_OBJECTS; ++i )
+    ((LayerDisplay *)(runtime->display))->setObjectLayer(i, 0);
+  for ( position = 0; position < CountActiveMicrogameObjects(runtime->game); ++position )
   {
-    v5 = a1[1];
-    v6 = GetMicrogameObjectSlotOrder((int)*a1, k);
-    ((VirtualInterface0 *)(v5))->invoke(v6, k + 1);
+    display = (LayerDisplay *)runtime->display;
+    ordered = GetMicrogameObjectSlotOrder(runtime->game, position);
+    display->setObjectLayer(ordered, position + 1);
   }
 }
-

@@ -1,8 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMicrogameRuleContacts itcm_01ffd19c_usa_UpdateMicrogameRuleContacts
 /* NAMES END */
-// Updates the contact state of every contact condition of one rule.
-#include "wwdiy/microgame.h"
+#include "wwdiy/microgame_engine.h"
 
 #define TestMicrogameObjectOverlap target_01ff97f0
 #define TestMicrogameObjectInRectangle target_01ff9a30
@@ -14,11 +13,10 @@ int TestMicrogameObjectOverlap(MicrogameObject *, u8 *game, MicrogameObject *, i
 void UpdateRuleContactEdge(MicrogameObject *, int rule, int condition, int status);
 }
 
-enum ContactShape { ContactObject, ContactRectangle };
-
+// Updates the contact state (touching, touchStarted) of every contact
+// condition of one rule, up to the first empty condition.
 extern "C" void UpdateMicrogameRuleContacts(MicrogameRuntime *runtime,
-                                                              int objectIndex,
-                                                              int ruleIndex) {
+                                            int objectIndex, int ruleIndex) {
   MicrogameObject *objects;
   int offset;
   MicrogameObject *current;
@@ -29,14 +27,16 @@ extern "C" void UpdateMicrogameRuleContacts(MicrogameRuntime *runtime,
   offset = objectIndex * sizeof(MicrogameObject);
   current = (MicrogameObject *)((u8 *)objects + offset);
   conditions = runtime->conditions[objectIndex][ruleIndex];
-  for (slot = 0; slot < 6; ++slot) {
+  for (slot = 0; slot < MICROGAME_RULE_ITEMS; ++slot) {
     condition = &conditions[slot];
     if (!condition->kind)
       break;
     if (condition->kind == CONDITION_CONTACT) {
       switch (condition->args[6]) {
-      case ContactObject: {
-        // A hit recorded in the object's hit flags also counts.
+      case CONTACT_OBJECT: {
+        // A hit recorded in the object's hit flags also counts. The flags
+        // are read at a byte offset: through the struct it compiles
+        // differently.
         int other = condition->args[1];
         int hit = TestMicrogameObjectOverlap(current, runtime->game,
                                              &runtime->objects[other], 0) ||
@@ -46,7 +46,7 @@ extern "C" void UpdateMicrogameRuleContacts(MicrogameRuntime *runtime,
         UpdateRuleContactEdge(current, ruleIndex, slot, hit);
         break;
       }
-      case ContactRectangle:
+      case CONTACT_RECTANGLE:
         UpdateRuleContactEdge(current, ruleIndex, slot,
                               TestMicrogameObjectInRectangle(
                                   current, runtime->game, condition->args[2],

@@ -3,43 +3,41 @@
 #define GetTilePixelAddress target_020080c8
 /* NAMES END */
 typedef unsigned char u8;
-struct Surface {
-  u8 pad[12];
-  int tilesPerRow;
-  u8 misc[4];
-  unsigned short expanded, unused;
-  int left, right, top, bottom;
-};
-extern "C" u8 *GetTilePixelAddress(Surface *, int, int);
+#include "wwdiy/canvas.h"
 
-extern "C" void WritePackedTileRegion(Surface *s,
-                                                        u8 *packed) {
-  int top, left, right, bottom;
-  left = s->left / 8;
-  right = s->right / 8;
-  top = s->top / 8;
-  bottom = s->bottom / 8;
-  u8 *p = GetTilePixelAddress(s, s->left, s->top);
-  if (!s->expanded) {
-    for (; top < bottom; ++top) {
-      for (int x = left; x < right; ++x) {
-        for (int i = 0; i < 32; ++i) {
-          *p++ = *packed++;
+extern "C" u8 *GetTilePixelAddress(CanvasSurface *, int x, int y);
+
+// The reverse of ReadPackedTileRegion: fills the tiles inside the clip
+// rectangle from 4-bit tile data in `packed`. An 8-bit surface gets one
+// pixel per byte, the low nibble first.
+extern "C" void WritePackedTileRegion(CanvasSurface *surface, u8 *packed) {
+  int tileY, firstTileX, endTileX, endTileY;
+  firstTileX = surface->clipLeft / CANVAS_TILE;
+  endTileX = surface->clipRight / CANVAS_TILE;
+  tileY = surface->clipTop / CANVAS_TILE;
+  endTileY = surface->clipBottom / CANVAS_TILE;
+  u8 *pixels = GetTilePixelAddress(surface, surface->clipLeft, surface->clipTop);
+  if (surface->format == CANVAS_4BPP) {
+    for (; tileY < endTileY; ++tileY) {
+      for (int tileX = firstTileX; tileX < endTileX; ++tileX) {
+        for (int i = 0; i < CANVAS_TILE_BYTES_4BPP; ++i) {
+          *pixels++ = *packed++;
         }
       }
-      p += (left + (s->tilesPerRow - right)) * 32;
+      // Skip the tiles of this row outside the rectangle.
+      pixels += (firstTileX + (surface->widthTiles - endTileX)) * CANVAS_TILE_BYTES_4BPP;
     }
     return;
   }
-  for (; top < bottom; ++top) {
-    for (int x = left; x < right; ++x) {
-      for (int i = 0; i < 32; ++i) {
-        unsigned value = *packed++;
-        p[0] = value & 15;
-        p[1] = value >> 4;
-        p += 2;
+  for (; tileY < endTileY; ++tileY) {
+    for (int tileX = firstTileX; tileX < endTileX; ++tileX) {
+      for (int i = 0; i < CANVAS_TILE_BYTES_4BPP; ++i) {
+        unsigned pair = *packed++;
+        pixels[0] = pair & 15;
+        pixels[1] = pair >> 4;
+        pixels += 2;
       }
     }
-    p += (left + (s->tilesPerRow - right)) * 64;
+    pixels += (firstTileX + (surface->widthTiles - endTileX)) * CANVAS_TILE_BYTES_8BPP;
   }
 }

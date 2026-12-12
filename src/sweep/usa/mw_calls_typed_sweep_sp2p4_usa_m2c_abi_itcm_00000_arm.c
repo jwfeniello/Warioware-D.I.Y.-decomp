@@ -11,84 +11,98 @@
 #define FindBlockCHARAndInit target_020884bc
 #define FindBlockCHARAndInitAlt target_02088508
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/canvas.h"
 
-M2C_UNK FreeHeapLocked();
-M2C_UNK FindBlockCHARAndInit();
-M2C_UNK FindBlockCHARAndInitAlt();
-M2C_UNK RegisterGraphicsResourceData();
-u32 * LoadFile();
-u32 * AllocWithFlags();
-void InitCanvasSurface();
-void CopyClampedBufferRange();
+/* NitroSystem character data (NNSG2dCharacterData), found in a loaded NCGR
+ * file by the FindBlockCHAR routines. */
+typedef struct CharacterData {
+    unsigned short heightTiles;   /* 0x00 */
+    unsigned short widthTiles;    /* 0x02 */
+    int pixelFormat;              /* 0x04 CHAR_FORMAT_4BPP or CHAR_FORMAT_8BPP */
+    int mappingType;
+    int characterFormat;
+    int size;                     /* 0x10 bytes of pixel data */
+    int pixels;                   /* 0x14 address of the pixel data */
+} CharacterData;
+CANVAS_FIELD(CharacterData, size, 0x10);
 
-s32 LoadCanvasCharFileWithFormat(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    void *sp4;
-    s32 temp_r0_2;
-    u32 *temp_r0;
-    u32 *var_r4;
+void FreeHeapLocked(unsigned int *block);
+void FindBlockCHARAndInit(unsigned int *file, CharacterData **data);
+void FindBlockCHARAndInitAlt(unsigned int *file, CharacterData **data);
+void RegisterGraphicsResourceData(unsigned int *compressed, unsigned int *dest);
+unsigned int *LoadFile(const char *path, int flags);
+unsigned int *AllocWithFlags(unsigned int size, int flags);
+void InitCanvasSurface(CanvasSurface *surface, int widthTiles, unsigned int heightTiles);
+void CopyClampedBufferRange(CanvasSurface *surface, int offset, int source, int sourceOffset, int size);
 
-    sp4 = NULL;
-    var_r4 = LoadFile(arg1, 0);
-    if (arg3 != 0) {
-        temp_r0 = AllocWithFlags((u32) *var_r4 >> 8, 0);
-        RegisterGraphicsResourceData(var_r4, temp_r0);
-        if (var_r4 != NULL) {
-            FreeHeapLocked(var_r4);
+/* Loads a character (NCGR) file into the surface at byte `offset`, taking the
+ * surface format from the file and, if the surface has no pixels yet, its
+ * size in tiles. A compressed file is first unpacked into a new block (the
+ * first word holds the unpacked size above bit 8). Returns the byte count of
+ * the character data. */
+int LoadCanvasCharFileWithFormat(CanvasSurface *surface, const char *path, int offset, int compressed) {
+    CharacterData *data;
+    int pixelFormat;
+    unsigned int *unpacked;
+    unsigned int *file;
+
+    data = 0;
+    file = LoadFile(path, 0);
+    if (compressed != 0) {
+        unpacked = AllocWithFlags((unsigned int) *file >> 8, 0);
+        RegisterGraphicsResourceData(file, unpacked);
+        if (file != 0) {
+            FreeHeapLocked(file);
         }
-        var_r4 = temp_r0;
+        file = unpacked;
     }
-    FindBlockCHARAndInitAlt(var_r4, &sp4);
-    temp_r0_2 = M2C_FIELD(sp4, s32 *, 4);
-    switch (temp_r0_2) {
-    case 4:
-        M2C_FIELD(arg0, s16 *, 0x14) = 1;
+    FindBlockCHARAndInitAlt(file, &data);
+    pixelFormat = data->pixelFormat;
+    switch (pixelFormat) {
+    case CHAR_FORMAT_8BPP:
+        surface->format = CANVAS_8BPP;
         break;
-    case 3:
-        M2C_FIELD(arg0, s16 *, 0x14) = 0;
+    case CHAR_FORMAT_4BPP:
+        surface->format = CANVAS_4BPP;
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
-        InitCanvasSurface(arg0, (s32) M2C_FIELD(sp4, u16 *, 2), (u32) M2C_FIELD(sp4, u16 *, 0));
+    if (surface->pixels == 0) {
+        InitCanvasSurface(surface, data->widthTiles, data->heightTiles);
     }
-    CopyClampedBufferRange(arg0, arg2, M2C_FIELD(sp4, s32 *, 0x14), 0, M2C_FIELD(sp4, s32 *, 0x10));
-    if (var_r4 != NULL) {
-        FreeHeapLocked(var_r4);
+    CopyClampedBufferRange(surface, offset, data->pixels, 0, data->size);
+    if (file != 0) {
+        FreeHeapLocked(file);
     }
-    return M2C_FIELD(sp4, s32 *, 0x10);
+    return data->size;
 }
 
-s32 LoadCanvasCharFile(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    void *sp4;
-    u32 *temp_r0;
-    u32 *var_r4;
+/* Loads a 4-bit character (NCGR) file into the surface at byte `offset`. A
+ * surface without pixels is first made 32 tiles wide and tall enough for the
+ * data (1024 bytes per row of tiles). Returns the byte count of the
+ * character data. */
+int LoadCanvasCharFile(CanvasSurface *surface, const char *path, int offset, int compressed) {
+    CharacterData *data;
+    unsigned int *unpacked;
+    unsigned int *file;
 
-    sp4 = NULL;
-    var_r4 = LoadFile(arg1, 0);
-    if (arg3 != 0) {
-        temp_r0 = AllocWithFlags((u32) *var_r4 >> 8, 0);
-        RegisterGraphicsResourceData(var_r4, temp_r0);
-        if (var_r4 != NULL) {
-            FreeHeapLocked(var_r4);
+    data = 0;
+    file = LoadFile(path, 0);
+    if (compressed != 0) {
+        unpacked = AllocWithFlags((unsigned int) *file >> 8, 0);
+        RegisterGraphicsResourceData(file, unpacked);
+        if (file != 0) {
+            FreeHeapLocked(file);
         }
-        var_r4 = temp_r0;
+        file = unpacked;
     }
-    FindBlockCHARAndInit(var_r4, &sp4);
-    M2C_FIELD(arg0, s16 *, 0x14) = 0;
-    if (M2C_FIELD(arg0, s32 *, 4) == 0) {
-        InitCanvasSurface(arg0, 0x20, (u32) (M2C_FIELD(sp4, s32 *, 0x10) + 0x3FF) >> 0xA);
+    FindBlockCHARAndInit(file, &data);
+    surface->format = CANVAS_4BPP;
+    if (surface->pixels == 0) {
+        InitCanvasSurface(surface, 32, (unsigned int) (data->size + 0x3FF) >> 10);
     }
-    CopyClampedBufferRange(arg0, arg2, M2C_FIELD(sp4, s32 *, 0x14), 0, M2C_FIELD(sp4, s32 *, 0x10));
-    if (var_r4 != NULL) {
-        FreeHeapLocked(var_r4);
+    CopyClampedBufferRange(surface, offset, data->pixels, 0, data->size);
+    if (file != 0) {
+        FreeHeapLocked(file);
     }
-    return M2C_FIELD(sp4, s32 *, 0x10);
+    return data->size;
 }
-

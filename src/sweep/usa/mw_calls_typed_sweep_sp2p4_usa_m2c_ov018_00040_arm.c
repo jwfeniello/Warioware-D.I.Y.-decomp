@@ -24,6 +24,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 
 SetSpriteAnimationIndex();
 StartWidgetMotionAnimated();
@@ -42,16 +43,13 @@ RefreshScoreNoteSprites();
 target_021eac94();
 extern s32 gMusicEditTrack;
 
-/* Flags byte at +0x2c of the 0x170-byte control at `control`. */
-#define CONTROL_FLAGS(control) (*(u8 *)(editor + (control) + 0x2C))
-#define EDIT_MODE (*(s32 *)(editor + 0x2B744))
-
-/* Button handler: saves the edited pattern (CopyTrackSettingsFromEditor),
- * drops the moved selection into the pattern, redraws the score, resets the
- * edit mode at 0x2b744, animates the control at 0x3fac, clears bit 0 of the
- * flags of the controls at 0x3fac, 0x411c and 0x428c and sets it on the one
- * at 0x3e3c, clears the selection and sets the track's sprite at 0x51f4. */
-void HandleSoundEditorPasteNotes_021e6724(u8 *editor, void *button) {
+/* Button handler: saves the edited pattern to backups[0]
+ * (CopyTrackSettingsFromEditor), drops the moved selection into the pattern,
+ * redraws the score, resets selectState to 0, animates selection button
+ * widgets314C[10], clears bit 0 of motionFlags on [10]-[12] and sets it on
+ * [9], clears the selection, resets trackListShift and sets the track's
+ * icon (panelWidgets[4]). */
+void HandleSoundEditorPasteNotes_021e6724(NoteEditor *editor, MusicWidget *button) {
     ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
     AnimatePromptTextFromTable(editor, button, 0, 0);
     CopyTrackSettingsFromEditor(editor);
@@ -60,49 +58,49 @@ void HandleSoundEditorPasteNotes_021e6724(u8 *editor, void *button) {
     ClearMovedNotes(editor);
     RefreshScoreNoteSprites(editor);
     target_021eac94(editor);
-    EDIT_MODE = 0;
-    StartWidgetMotionAnimated(editor + 0x3FAC);
-    CONTROL_FLAGS(0x3FAC) &= ~1;
-    CONTROL_FLAGS(0x411C) &= ~1;
-    CONTROL_FLAGS(0x428C) &= ~1;
-    CONTROL_FLAGS(0x3E3C) = (u8)((CONTROL_FLAGS(0x3E3C) & ~1) | 1);
+    editor->selectState = 0;
+    StartWidgetMotionAnimated(&editor->widgets314C[10]);
+    editor->widgets314C[10].motionFlags &= ~1;
+    editor->widgets314C[11].motionFlags &= ~1;
+    editor->widgets314C[12].motionFlags &= ~1;
+    editor->widgets314C[9].motionFlags = (u8)((editor->widgets314C[9].motionFlags & ~1) | 1);
     ClearScoreSelection(editor);
-    *(s32 *)(editor + 0x2B774) = 0;
+    editor->trackListShift = 0;
     StartPanelScrollTracks(editor);
-    SetSpriteAnimationIndex(editor + 0x51F4, (s16)((gMusicEditTrack * 3) + 0x114));
+    SetSpriteAnimationIndex(editor->panelWidgets[4].image, (s16)((gMusicEditTrack * 3) + 0x114));
 }
 
-/* Button handler: reverts the pending score edit, animates the control at
- * 0x411c and clears bit 0 of its flags. */
-void ActivateSoundPanelControl(u8 *editor, void *button) {
+/* Button handler: reverts the pending score edit, animates widgets314C[11]
+ * and clears bit 0 of its motionFlags. */
+void ActivateSoundPanelControl(NoteEditor *editor, MusicWidget *button) {
     ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
     RevertPendingScoreEdit(editor);
-    StartWidgetMotionAnimated(editor + 0x411C);
-    CONTROL_FLAGS(0x411C) &= ~1;
-    *(s32 *)(editor + 0x2B774) = 0;
+    StartWidgetMotionAnimated(&editor->widgets314C[11]);
+    editor->widgets314C[11].motionFlags &= ~1;
+    editor->trackListShift = 0;
     StartPanelScrollTracks(editor);
 }
 
-/* Button handler: saves the note data (RestoreSongNoteBackup), shows a prompt,
- * redraws the score, animates the control at 0x428c and clears bit 0 of its
- * flags. */
-void ActivateSoundEditorPanel(u8 *editor, void *button) {
+/* Button handler: copies the notes of backups[3] back
+ * (RestoreSongNoteBackup), shows a prompt, redraws the score, animates
+ * widgets314C[12] and clears bit 0 of its motionFlags. */
+void ActivateSoundEditorPanel(NoteEditor *editor, MusicWidget *button) {
     ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
     RestoreSongNoteBackup(editor);
     ShowEditorPromptMessage(editor);
     RefreshScoreNoteSprites(editor);
     target_021eac94(editor);
-    StartWidgetMotionAnimated(editor + 0x428C);
-    CONTROL_FLAGS(0x428C) &= ~1;
-    *(s32 *)(editor + 0x2B774) = 0;
+    StartWidgetMotionAnimated(&editor->widgets314C[12]);
+    editor->widgets314C[12].motionFlags &= ~1;
+    editor->trackListShift = 0;
     StartPanelScrollTracks(editor);
 }
 
-/* Sets the sprite at 0x4f14 to animation 0x110 if bit 6 of the byte at
- * 0x4b8d is set. */
-void PlayAnimIfFlagSet(u8 *editor) {
-    if (((u32)(editor[0x4B8D] << 25) >> 31) == 0) {
+/* Sets the sprite of panelWidgets[2] to animation 0x110 while
+ * panelWidgets[0] is held. */
+void PlayAnimIfFlagSet(NoteEditor *editor) {
+    if (editor->panelWidgets[0].held == 0) {
         return;
     }
-    SetSpriteAnimationIndex(editor + 0x4F14, 0x110);
+    SetSpriteAnimationIndex(editor->panelWidgets[2].image, 0x110);
 }

@@ -4,59 +4,53 @@
 #define IsMicrogameEndDelayElapsed itcm_01ffd368_usa_m2c_tables_sweep_sp2p4_array1
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_engine.h"
 
-extern M2C_UNK target_020b7d0c;
-s16 _s32_div_f();
+#define MicrogameLengthSteps target_020b7d0c  /* steps per length setting: { 32, 64 } */
+extern int MicrogameLengthSteps[];
+int _s32_div_f(int, int);
 
-s32 IsMicrogameTimeUp(void **arg0) {
-    s16 temp_r0;
-    s16 temp_r0_2;
-    s16 temp_r0_3;
-    u8 temp_r5;
+/* Whole steps in a 20.12 tick count: a step is 7.5 ticks. */
+#define STEPS(time) (_s32_div_f((time) * 2, 15) / MICROGAME_TICK)
 
-    if ((M2C_FIELD(arg0, u8 *, 0x24) != 0) || (temp_r5 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), u8 *, 0xE605), (temp_r5 == 2))) {
-        temp_r0 = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x30) * 2, 0xF);
-        if ((s32) ((s32) (temp_r0 + ((u32) (temp_r0 >> 0xB) >> 0x14)) >> 0xC) >= 8) {
-            temp_r0_2 = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x2C) * 2, 0xF);
-            if (!(((s32) (temp_r0_2 + ((u32) (temp_r0_2 >> 0xB) >> 0x14)) >> 0xC) & 0x1F)) {
+/* Returns whether the microgame is over. A timed microgame ends when the
+ * step counter reaches the length (32 or 64 steps). An untimed one ends on
+ * a bar line (every 32 steps) once 8 steps have passed since the result. */
+int IsMicrogameTimeUp(MicrogameRuntime *runtime) {
+    unsigned char length;
+
+    if ((runtime->untimed != 0) ||
+        (length = runtime->game[GAME_LENGTH_SETTING], (length == MICROGAME_LENGTH_UNTIMED))) {
+        if (STEPS(runtime->timeAfterResult) >= MICROGAME_END_DELAY_STEPS) {
+            if (!(STEPS(runtime->time) & (MICROGAME_BAR_STEPS - 1))) {
                 return 1;
             }
         }
         return 0;
     }
-    temp_r0_3 = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x2C) * 2, 0xF);
-    if ((s32) *(u32 *)((u8 *)&target_020b7d0c + ((temp_r5 * 4))) <= (s32) ((s32) (temp_r0_3 + ((u32) (temp_r0_3 >> 0xB) >> 0x14)) >> 0xC)) {
+    if (MicrogameLengthSteps[length] <= STEPS(runtime->time)) {
         return 1;
     }
     return 0;
 }
 
-s32 IsMicrogameEndDelayElapsed(void *arg0) {
-    s16 temp_r0;
-    s16 temp_r0_2;
-    s16 temp_r0_3;
-    u8 temp_r5;
+/* Like IsMicrogameTimeUp, two steps later: true from 2 steps after the
+ * length, or for an untimed microgame on step 2 of a bar once 8 steps have
+ * passed since the result. */
+int IsMicrogameEndDelayElapsed(MicrogameRuntime *runtime) {
+    unsigned char length;
 
-    if ((M2C_FIELD(arg0, u8 *, 0x24) != 0) || (temp_r5 = M2C_FIELD(M2C_FIELD(arg0, void **, 0), u8 *, 0xE605), (temp_r5 == 2))) {
-        temp_r0 = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x30) * 2, 0xF);
-        if ((s32) ((s32) (temp_r0 + ((u32) (temp_r0 >> 0xB) >> 0x14)) >> 0xC) >= 8) {
-            temp_r0_2 = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x2C) * 2, 0xF);
-            if ((((s32) (temp_r0_2 + ((u32) (temp_r0_2 >> 0xB) >> 0x14)) >> 0xC) & 0x1F) == 2) {
+    if ((runtime->untimed != 0) ||
+        (length = runtime->game[GAME_LENGTH_SETTING], (length == MICROGAME_LENGTH_UNTIMED))) {
+        if (STEPS(runtime->timeAfterResult) >= MICROGAME_END_DELAY_STEPS) {
+            if ((STEPS(runtime->time) & (MICROGAME_BAR_STEPS - 1)) == MICROGAME_END_EXTRA_STEPS) {
                 return 1;
             }
         }
         return 0;
     }
-    temp_r0_3 = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x2C) * 2, 0xF);
-    if ((s32) (*(u32 *)((u8 *)&target_020b7d0c + ((temp_r5 * 4))) + 2) <= (s32) ((s32) (temp_r0_3 + ((u32) (temp_r0_3 >> 0xB) >> 0x14)) >> 0xC)) {
+    if (MicrogameLengthSteps[length] + MICROGAME_END_EXTRA_STEPS <= STEPS(runtime->time)) {
         return 1;
     }
     return 0;
 }
-

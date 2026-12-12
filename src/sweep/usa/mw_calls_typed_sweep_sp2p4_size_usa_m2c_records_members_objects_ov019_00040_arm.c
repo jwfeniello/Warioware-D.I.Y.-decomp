@@ -11,67 +11,9 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-struct Data_StopSoundHandle_02005be0_arg0 {
-    u8 padding_0[4];
-    u8 field_4;
-};
-struct Data_ResetEditorIdleTimer_arg0 {
-    u8 padding_0[9408];
-    u32 field_24c0;
-};
-struct Data_func_ov019_021e7da8_arg0 {
-    u8 padding_0[88];
-    u8 field_58;
-    u8 padding_59[16427];
-    u8 field_4084;
-    u8 padding_4085[367];
-    u8 field_41f4;
-    u8 padding_41f5[735];
-    u8 field_44d4;
-    u8 padding_44d5[43271];
-    u8 field_eddc;
-    u8 padding_eddd[367];
-    u8 field_ef4c;
-    u8 padding_ef4d[116707];
-    u32 field_2b730;
-    u8 padding_2b734[180];
-    u32 field_2b7e8;
-    u32 field_2b7ec;
-};
-struct Data_func_ov019_021fc764_arg0 {
-    u8 padding_0[72876];
-    u8 field_11cac;
-    u8 padding_11cad[2791];
-    u8 field_12794;
-    u8 padding_12795[102595];
-    u32 field_2b858;
-    u32 field_2b85c;
-};
-struct Data_func_ov019_0220323c_arg0 {
-    u8 padding_0[178268];
-    u32 field_2b85c;
-};
-struct Data_func_ov019_0220323c_arg1 {
-    u8 padding_0[92];
-    u32 field_5c;
-    u32 field_60;
-    u8 padding_64[80];
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_func_ov019_0220421c_arg0 {
-    u8 padding_0[60460];
-    u8 field_ec2c;
-    u8 padding_ec2d[135];
-    u32 field_ecb4;
-    u32 field_ecb8;
-};
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern EditorCallback target_020bfc00;   /* the empty callback */
 void StopSoundHandle_02005be0();
 void ActivateButtonAndPlaySound();
 void ResetEditorIdleTimer();
@@ -80,51 +22,53 @@ void AnimateEditorSlotControlMove();
 void SetupScrolledPanelSlideB();
 void PositionEditorPanel_0220421c();
 
-void HandleEditorSubpanelCloseButton(struct Data_func_ov019_021e7da8_arg0 *arg0, s32 arg1) {
-    s32 outgoing_0;
-    u32 temp_r0;
-    u32 temp_r2;
+/* Close button of the condition, action and win-condition set-up panels:
+ * plays the button (animation 1, 4 or 7), starts the panel transition
+ * (CONTROL_BUSY), slides panel 0x215A0 away, re-enables the list, stops
+ * sound 0x29E0, disables the action highlight controls and controls 15, 16
+ * and 18 of the group at 0x2AC8, then moves on to the next condition, action
+ * or win condition and restarts the idle timer. */
+void HandleEditorSubpanelCloseButton(MicrogameEditor *editor, EditorControl *button) {
+    s32 stackArg;   /* fifth argument of ActivateButtonAndPlaySound */
 
-    temp_r2 = arg0->field_2b730;
-    switch (temp_r2) {
-    case 0x1C:
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, 1, outgoing_0);
+    switch ((u32) editor->state.current) {
+    case EDITOR_EDIT_CONDITION:
+        stackArg = 0;
+        ActivateButtonAndPlaySound(editor, button, 0U, 1, stackArg);
         break;
-    case 0x3F:
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, 4, outgoing_0);
+    case EDITOR_EDIT_ACTION:
+        stackArg = 0;
+        ActivateButtonAndPlaySound(editor, button, 0U, 4, stackArg);
         break;
-    case 0x44:
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, 7, outgoing_0);
-        break;
-    }
-    arg0->field_58 |= 0x80;
-    SetupScrolledPanelSlideB((struct Data_func_ov019_0220323c_arg0 *) arg0, (struct Data_func_ov019_0220323c_arg1 *) (&arg0->padding_59[0x547] + 0x21000));
-    InvalidateEditorListItems((struct Data_func_ov019_021fc764_arg0 *) arg0);
-    StopSoundHandle_02005be0((struct Data_StopSoundHandle_02005be0_arg0 *) (&arg0->padding_59[0x987] + 0x2000), 0);
-    PositionEditorPanel_0220421c((struct Data_func_ov019_0220421c_arg0 *) arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    arg0->field_ef4c &= ~1;
-    if (((u32) (arg0->field_eddc << 0x1F) >> 0x1F) != 0) {
-        AnimateEditorSlotControlMove(arg0, 0, 2);
-        arg0->field_eddc &= ~1;
-    }
-    arg0->field_4084 &= ~1;
-    arg0->field_41f4 &= ~1;
-    arg0->field_44d4 &= ~1;
-    temp_r0 = arg0->field_2b730;
-    switch (temp_r0) {
-    case 0x44:
-        arg0->field_2b7e8 += 1;
-        break;
-    case 0x1C:
-        arg0->field_2b7e8 += 1;
-        break;
-    case 0x3F:
-        arg0->field_2b7ec += 1;
+    case EDITOR_EDIT_WIN_CONDITION:
+        stackArg = 0;
+        ActivateButtonAndPlaySound(editor, button, 0U, 7, stackArg);
         break;
     }
-    ResetEditorIdleTimer((struct Data_ResetEditorIdleTimer_arg0 *) arg0);
+    editor->control.flags |= CONTROL_BUSY;
+    SetupScrolledPanelSlideB(editor, &editor->panel215A0);
+    InvalidateEditorListItems(editor);
+    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    PositionEditorPanel_0220421c(editor, target_020bfc00);
+    editor->controlsEDB0[1].inputFlags &= ~CONTROL_ENABLED;
+    /* CONTROL_ENABLED of control 0, read as a bit field. */
+    if (((u32) (editor->controlsEDB0[0].inputFlags << 31) >> 31) != 0) {
+        AnimateEditorSlotControlMove(editor, 0, 2);
+        editor->controlsEDB0[0].inputFlags &= ~CONTROL_ENABLED;
+    }
+    editor->controls2AC8[15].inputFlags &= ~CONTROL_ENABLED;
+    editor->controls2AC8[16].inputFlags &= ~CONTROL_ENABLED;
+    editor->controls2AC8[18].inputFlags &= ~CONTROL_ENABLED;
+    switch ((u32) editor->state.current) {
+    case EDITOR_EDIT_WIN_CONDITION:
+        editor->conditionIndex += 1;
+        break;
+    case EDITOR_EDIT_CONDITION:
+        editor->conditionIndex += 1;
+        break;
+    case EDITOR_EDIT_ACTION:
+        editor->actionIndex += 1;
+        break;
+    }
+    ResetEditorIdleTimer(editor);
 }
-

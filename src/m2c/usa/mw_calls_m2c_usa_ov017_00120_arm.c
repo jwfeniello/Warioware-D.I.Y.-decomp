@@ -15,33 +15,34 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- SetObjectAnimationByte();
- SetPromptTextImmediate();
- RefreshGraphicsEditorState();
- DrawObjectSizeChange_021eda54();
+void SetObjectAnimationByte();
+void SetPromptTextImmediate();
+void RefreshGraphicsEditorState();
+void DrawObjectSizeChange_021eda54();
 extern M2C_UNK gMessageBank;
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2bcc;
-extern s32 target_021a2c8c;
+extern GraphicsAppState target_021cad24;
+extern s32 target_021a2bcc; /* object being edited */
+extern s32 target_021a2c8c; /* its animation */
 s32 GetMessageString();
 
-void CommitGraphicsFrameAndShowPrompt(void *arg0) {
-    SetObjectAnimationByte(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, target_021a2c8c, (u8) M2C_FIELD(arg0, s32 *, 0x1CDB4));
-    SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0xF002C));
-    RefreshGraphicsEditorState(arg0);
+/* Writes subPanelToggle into a byte of the edited animation
+ * (SetObjectAnimationByte), shows prompt 0xF002C and refreshes the editor. */
+void CommitGraphicsFrameAndShowPrompt(GraphicsEditor *editor) {
+    SetObjectAnimationByte(target_021cad24.game, target_021a2bcc, target_021a2c8c, (u8) editor->subPanelToggle);
+    SetPromptTextImmediate(editor, GetMessageString(&gMessageBank, 0xF002C));
+    RefreshGraphicsEditorState(editor);
 }
 
-void SetEnabledTrue(s32 arg0) {
-    DrawObjectSizeChange_021eda54(arg0, 1);
+void SetEnabledTrue(GraphicsEditor *editor) {
+    DrawObjectSizeChange_021eda54(editor, 1);
 }
 
 void CallRefreshGraphicsEditorState(void) {
     RefreshGraphicsEditorState();
 }
 
-void SetEnabledFalse(s32 arg0) {
-    DrawObjectSizeChange_021eda54(arg0, 0);
+void SetEnabledFalse(GraphicsEditor *editor) {
+    DrawObjectSizeChange_021eda54(editor, 0);
 }
-

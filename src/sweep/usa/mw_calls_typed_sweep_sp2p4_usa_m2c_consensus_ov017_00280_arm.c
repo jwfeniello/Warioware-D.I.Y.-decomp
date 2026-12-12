@@ -7,16 +7,16 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
 void PlaySoundEffect(void *, s32);
 void StopSoundHandle_02005be0(void *, s32);
 
-void StopAndPlaySoundIfFlagged(s32 arg0, void *arg1) {
-    if (((u32) (M2C_FIELD(arg1, u8 *, 0x21) << 0x19) >> 0x1F) == 0) {
+/* While the button is held: stops sound2670 and plays sound effect 0x30. */
+void StopAndPlaySoundIfFlagged(GraphicsObjectMenu *menu, GraphicsWidget *button) {
+    if (button->held == 0) {
         return;
     }
-    StopSoundHandle_02005be0(arg0 + 0x2670, 0);
-    PlaySoundEffect(arg0 + 0x2668, 0x30);
+    StopSoundHandle_02005be0(&menu->sound2670, 0);
+    PlaySoundEffect(&menu->soundEffects, 0x30);
 }
-

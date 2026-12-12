@@ -10,21 +10,22 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
 M2C_UNK SeekControlAnimationToEnd();
 M2C_UNK SetAnimationCallback();
 M2C_UNK SetControlPositionAndRefresh();
 M2C_UNK MoveWidgetToAbsolutePositionAlt();
-extern M2C_UNK target_020bfc00;
+extern GraphicsCallback target_020bfc00; /* the empty callback */
 
-void SetFrameEditorPanelCallback(s32 arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3) {
-    if (arg2 != 0) {
-        SetControlPositionAndRefresh(arg0 + 0x9EC8, 0, arg1);
-        MoveWidgetToAbsolutePositionAlt(arg0 + 0x9EC8, 0x48, arg1, 8, 4);
-        SeekControlAnimationToEnd(arg0 + 0x9EC8);
+/* When place is set, puts the frame panel at (0x48, y) at once (positions
+ * it at x 0, starts the move and finishes it); then calls
+ * SetAnimationCallback on the panel with value and the empty callback. */
+void SetFrameEditorPanelCallback(GraphicsObjectMenu *menu, M2C_UNK y, s32 place, M2C_UNK value) {
+    if (place != 0) {
+        SetControlPositionAndRefresh(&menu->framePanel, 0, y);
+        MoveWidgetToAbsolutePositionAlt(&menu->framePanel, 0x48, y, 8, 4);
+        SeekControlAnimationToEnd(&menu->framePanel);
     }
-    SetAnimationCallback(arg0 + 0x9EC8, arg3, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetAnimationCallback(&menu->framePanel, value, target_020bfc00);
 }
-

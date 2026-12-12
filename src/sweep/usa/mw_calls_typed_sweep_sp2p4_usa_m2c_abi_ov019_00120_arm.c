@@ -9,63 +9,73 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 #define NULL 0
 
 M2C_UNK SetEntryAnimation();
+/* Type descriptors for DynamicCast(object, from type, to type, -1). */
 extern M2C_UNK target_020c0544;
 extern M2C_UNK target_020c0588;
 u32 PlaySoundEffect();
 void * DynamicCast();
 
-void ActivateButtonWithSound(s32 arg0, void *arg1) {
-    void *var_r1;
+#define SOUND_BUTTON_PRESS 0xD9
+#define SOUND_BUTTON_RELEASE 0xDA
 
-    var_r1 = arg1;
-    if (var_r1 != NULL) {
-        var_r1 = DynamicCast(var_r1, &target_020c0544, &target_020c0588, -1);
+/* Plays the pressed animation (1) of `control`, when it casts to the
+ * animated control type, and the button-press sound. */
+void ActivateButtonWithSound(MicrogameEditor *editor, void *control) {
+    void *animated;
+
+    animated = control;
+    if (animated != NULL) {
+        animated = DynamicCast(animated, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r1 != NULL) {
-        SetEntryAnimation(var_r1, 0, 1);
+    if (animated != NULL) {
+        SetEntryAnimation(animated, 0, 1);
     }
-    PlaySoundEffect(arg0 + 0x29D8, 0xD9);
+    PlaySoundEffect(editor->soundEffects, SOUND_BUTTON_PRESS);
 }
 
-u32 HandleEditorButtonRelease(s32 arg0, void *arg1) {
-    u32 temp_r0;
-    void *var_r1;
+/* When `control` is held, plays its released animation (0) and the
+ * button-release sound. Returns the held bit when it is not held, otherwise
+ * the result of PlaySoundEffect. */
+u32 HandleEditorButtonRelease(MicrogameEditor *editor, EditorControl *control) {
+    u32 held;
+    void *animated;
 
-    var_r1 = arg1;
-    temp_r0 = (u32) (M2C_FIELD(var_r1, u8 *, 0x21) << 0x19) >> 0x1F;
-    if (temp_r0 == 0) {
-        return temp_r0;
+    held = (u32) (control->touchState << 25) >> 31;  /* CONTROL_HELD */
+    if (held == 0) {
+        return held;
     }
-    if (var_r1 != NULL) {
-        var_r1 = DynamicCast(var_r1, &target_020c0544, &target_020c0588, -1);
+    animated = control;
+    if (animated != NULL) {
+        animated = DynamicCast(animated, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r1 != NULL) {
-        SetEntryAnimation(var_r1, 0, 0);
+    if (animated != NULL) {
+        SetEntryAnimation(animated, 0, 0);
     }
-    return PlaySoundEffect(arg0 + 0x29D8, 0xDA);
+    return PlaySoundEffect(editor->soundEffects, SOUND_BUTTON_RELEASE);
 }
 
-u32 HandleEditorButtonPress(void *arg0, void *arg1) {
-    u32 temp_r0;
-    void *var_r1;
+/* Unless control 5 of the group at 0x1D538 is held, plays the pressed
+ * animation of `control` and the button-press sound. Returns the held bit
+ * when it is set, otherwise the result of PlaySoundEffect. */
+u32 HandleEditorButtonPress(MicrogameEditor *editor, void *control) {
+    u32 blocked;
+    void *animated;
 
-    var_r1 = arg1;
-    temp_r0 = (u32) (M2C_FIELD(arg0, u8 *, 0x1DC89) << 0x19) >> 0x1F;
-    if (temp_r0 != 0) {
-        return temp_r0;
+    animated = control;
+    blocked = (u32) (editor->controls1D538[5].touchState << 25) >> 31;  /* CONTROL_HELD */
+    if (blocked != 0) {
+        return blocked;
     }
-    if (var_r1 != NULL) {
-        var_r1 = DynamicCast(var_r1, &target_020c0544, &target_020c0588, -1);
+    if (animated != NULL) {
+        animated = DynamicCast(animated, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r1 != NULL) {
-        SetEntryAnimation(var_r1, 0, 1);
+    if (animated != NULL) {
+        SetEntryAnimation(animated, 0, 1);
     }
-    return PlaySoundEffect(((void *)arg0) + 0x29D8, 0xD9);
+    return PlaySoundEffect(editor->soundEffects, SOUND_BUTTON_PRESS);
 }
-

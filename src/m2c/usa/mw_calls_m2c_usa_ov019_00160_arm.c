@@ -20,11 +20,11 @@
 #define CopyTilemapRectangle target_0200906c
 #define DrawTileGraphicToLayers target_020169b0
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
  LoadTwoResources();
  FillTilemapRange();
@@ -33,6 +33,12 @@ typedef s32 M2C_UNK;
  LoadScreenTilemap();
  FillTilemapSequence();
  DrawTileGraphicToLayers();
+/* data_020c94f4 holds the background layer settings of both screens; the
+ * loaders below set words 0x64/0x70 (main screen) and 0x188-0x1F8 (sub
+ * screen, 0x1F4/0x1F8 its scroll). data_021a0ad0/021a0b0c are the main-screen
+ * tilemaps, data_021a0b20/021a0b5c the sub-screen ones. data_0220f170 names
+ * the editor's tile graphics. The arguments of FillTilemapSequence are
+ * probably (map, x, y, first tile, width, height). */
 extern M2C_UNK target_020c94f4;
 extern M2C_UNK target_021a0ad0;
 extern M2C_UNK target_021a0b0c;
@@ -52,6 +58,8 @@ extern M2C_UNK target_0220f464;
 extern M2C_UNK target_0220f474;
 extern M2C_UNK target_0220f484;
 
+/* Loads the sub-screen tilemap 0220f3d8 and fills the second sub-screen
+ * layer with a 28 x 18 tile sequence. */
 void LoadEditorListTilemap_021f7bf8(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(&target_021a0b20, &target_0220f3d8, 0, 0);
@@ -65,6 +73,8 @@ void LoadEditorListTilemap_021f7bf8(void) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x1F8) = 0;
 }
 
+/* Loads the main-screen tilemap 0220f414 and fills a 28 x 20 tile sequence
+ * (palette 11). */
 void LoadEditorModePanelTilemapC(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(&target_021a0ad0, &target_0220f414, 0, 0);
@@ -74,6 +84,8 @@ void LoadEditorModePanelTilemapC(void) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 1;
 }
 
+/* Loads the sub-screen tilemap 0220f3a8 with no scroll and clears the second
+ * sub-screen layer. */
 void LoadEditorPanelBackground(void) {
     LoadTwoResources(&target_0220f170);
     M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = 0;
@@ -84,7 +96,10 @@ void LoadEditorPanelBackground(void) {
     FillTilemapRange(&target_021a0b5c, 0);
 }
 
-void LoadEditorPanelTilemaps_021f7a04(s32 arg0) {
+/* Loads the two halves of the sub-screen tilemap (0220f388, 0220f398),
+ * scrolled up 24 pixels, and copies a 24 x 16 tile block of tilemap
+ * buffer 2 into it at (4, 4). */
+void LoadEditorPanelTilemaps_021f7a04(MicrogameEditor *editor) {
     LoadTwoResources(&target_0220f170);
     M2C_FIELD(&target_020c94f4, s32 *, 0x188) = 1;
     M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = 0;
@@ -93,9 +108,10 @@ void LoadEditorPanelTilemaps_021f7a04(s32 arg0) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x198) = 3;
     LoadScreenTilemap(&target_021a0b20, &target_0220f388, 0, 0);
     LoadScreenTilemap(&target_021a0b20, &target_0220f398, 0x800, 0);
-    CopyTilemapRectangle(&target_021a0b5c, 4, 4, 0x18, 0x10, arg0 + 0x2910, 0, 0);
+    CopyTilemapRectangle(&target_021a0b5c, 4, 4, 0x18, 0x10, &editor->tilemaps[2], 0, 0);
 }
 
+/* Loads the main-screen tilemap 0220f474 and fills a 28 x 17 tile sequence. */
 void LoadEditorTimelineTilemapA_021f82e4(void) {
     LoadTwoResources(&target_0220f170);
     FillTilemapRange(&target_021a0ad0, 0);
@@ -106,6 +122,7 @@ void LoadEditorTimelineTilemapA_021f82e4(void) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 2;
 }
 
+/* Loads the main-screen tilemap 0220f484 and fills a 28 x 17 tile sequence. */
 void LoadEditorTimelineTilemapB_021f8378(void) {
     LoadTwoResources(&target_0220f170);
     FillTilemapRange(&target_021a0ad0, 0);
@@ -116,13 +133,16 @@ void LoadEditorTimelineTilemapB_021f8378(void) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 2;
 }
 
-void LoadEditorFrameTilemap(s32 arg0) {
-    LoadTileResourceAt(&target_021a0ad0, 0, arg0 + 0x2938);
+/* Loads tilemap buffer 4 onto the main screen and clears the second layer. */
+void LoadEditorFrameTilemap(MicrogameEditor *editor) {
+    LoadTileResourceAt(&target_021a0ad0, 0, &editor->tilemaps[4]);
     FillTilemapRange(&target_021a0b0c, 0);
     M2C_FIELD(&target_020c94f4, s32 *, 0x64) = 3;
     M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 2;
 }
 
+/* Loads the main-screen tilemap 0220f404 and fills a 28 x 20 tile sequence
+ * (palette 11). */
 void LoadEditorModePanelTilemapB(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(&target_021a0ad0, &target_0220f404, 0, 0);
@@ -132,9 +152,11 @@ void LoadEditorModePanelTilemapB(void) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 1;
 }
 
-void LoadEditorOptionTilemap_021f80f8(void *arg0) {
+/* Loads main-screen tilemap 0220f454 when `option` is set, otherwise
+ * 0220f464, and fills a 28 x 20 tile sequence (palette 11). */
+void LoadEditorOptionTilemap_021f80f8(MicrogameEditor *editor) {
     LoadTwoResources(&target_0220f170);
-    if (M2C_FIELD(arg0, s32 *, 0x2B7F8) != 0) {
+    if (editor->option != 0) {
         LoadScreenTilemap(&target_021a0ad0, &target_0220f454, 0, 0);
     } else {
         LoadScreenTilemap(&target_021a0ad0, &target_0220f464, 0, 0);
@@ -145,7 +167,9 @@ void LoadEditorOptionTilemap_021f80f8(void *arg0) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 2;
 }
 
-void LoadEditorCursorTilemap_021f7950(s32 arg0, s32 arg1) {
+/* Loads the two halves of the sub-screen tilemap (0220f388, 0220f398),
+ * scrolled up 24 pixels, and draws tile graphic 1 with `graphic` onto it. */
+void LoadEditorCursorTilemap_021f7950(MicrogameEditor *editor, s32 graphic) {
     LoadTwoResources(&target_0220f170);
     M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = 0;
     M2C_FIELD(&target_020c94f4, s32 *, 0x1F8) = -0x18;
@@ -154,9 +178,10 @@ void LoadEditorCursorTilemap_021f7950(s32 arg0, s32 arg1) {
     LoadScreenTilemap(&target_021a0b20, &target_0220f388, 0, 0);
     LoadScreenTilemap(&target_021a0b20, &target_0220f398, 0x800, 0);
     FillTilemapRange(&target_021a0b5c, 0);
-    DrawTileGraphicToLayers(arg0 + 0x2B984, 0, 0, arg1, 1, 0, 0);
+    DrawTileGraphicToLayers(&editor->tileGraphics[1], 0, 0, graphic, 1, 0, 0);
 }
 
+/* Loads the main-screen tilemap 0220f3f8 and fills a 28 x 20 tile sequence. */
 void LoadEditorModePanelTilemapA(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(&target_021a0ad0, &target_0220f3f8, 0, 0);
@@ -166,6 +191,8 @@ void LoadEditorModePanelTilemapA(void) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 1;
 }
 
+/* Loads the main-screen tilemap 0220f3e8, fills a 28 x 21 tile sequence and
+ * scrolls the main layers to (16, -192) and (0, -192). */
 void LoadEditorPanelTilemap_021f7c94(void) {
     LoadTwoResources(&target_0220f170);
     LoadScreenTilemap(&target_021a0ad0, &target_0220f3e8, 0, 0);

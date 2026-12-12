@@ -17,110 +17,130 @@
 #define CopyTextGlyphsToBothScreens target_01ff8954
 #define MemCopy32 target_020955c4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* Canvas surface copies (CanvasSurface in wwdiy/canvas.h): whole
+ * surface helpers, copies between a surface and VRAM, and surface to surface.
+ *
+ * Three callees are also defined in this file under other link names, so the
+ * calls keep the retail symbols: target_01ff8488 is CopyClampedBufferRange,
+ * target_01ff8740 FlushCopyCanvasToVram and target_01ff88b4
+ * FlushCopyVramToCanvas. */
+#include "wwdiy/canvas.h"
 
- InitCanvasSurface();
- FillCanvasRowWithColor();
- target_01ff8488();
- target_01ff8740();
- QueueCanvasToVramDmaCopy();
- target_01ff88b4();
- CopyTextGlyphsToBothScreens();
- FlushAndDmaCopy();
- MemCopy32();
-extern M2C_UNK target_020c88a4;
-s32 GetGraphicsTileBase();
+#define gDmaQueue target_020c88a4  /* queue of the DMA copy routines */
+extern int gDmaQueue;
 
-void DrawGlyphWithDefault(void *arg0, s32 arg1, s32 arg2) {
-    target_01ff8740(arg0, arg1, 0, arg2, M2C_FIELD(arg0, s32 *, 8));
+/* Addresses are passed as integers, as the copy routines take them. */
+void InitCanvasSurface(CanvasSurface *surface, int widthTiles, unsigned int heightTiles);
+void FillCanvasRowWithColor(CanvasSurface *surface, int offset, int color, int size);
+void target_01ff8488(CanvasSurface *surface, int offset, int source, int sourceOffset, int size);
+void target_01ff8740(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
+void QueueCanvasToVramDmaCopy(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
+void target_01ff88b4(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
+void CopyTextGlyphsToBothScreens(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
+void FlushAndDmaCopy(void *queue, int source, int dest, int size, int flush);
+void MemCopy32(int source, int dest, int size);
+int GetGraphicsTileBase(int target);
+
+/* Copies the whole surface to VRAM at `vramOffset` (FlushCopyCanvasToVram). */
+void DrawGlyphWithDefault(CanvasSurface *surface, int target, int vramOffset) {
+    target_01ff8740(surface, target, 0, vramOffset, surface->size);
 }
 
-void CopyClampedBufferRange(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_lr;
-    s32 var_r4;
-    u32 temp_ip;
+/* Copies `size` bytes from source + sourceOffset to byte `offset` of the
+ * surface, cut short at the end of the surface. */
+void CopyClampedBufferRange(CanvasSurface *surface, int offset, int source, int sourceOffset, int size) {
+    int pixels;
+    int count;
+    unsigned int surfaceSize;
 
-    var_r4 = arg4;
-    if (var_r4 != 0) {
-        temp_lr = M2C_FIELD(arg0, s32 *, 4);
-        if ((temp_lr != 0) && (var_r4 != 0)) {
-            temp_ip = M2C_FIELD(arg0, u32 *, 8);
-            if ((u32) (arg1 + var_r4) > temp_ip) {
-                var_r4 = temp_ip - arg1;
+    count = size;
+    if (count != 0) {
+        pixels = (int)surface->pixels;
+        if ((pixels != 0) && (count != 0)) {
+            surfaceSize = surface->size;
+            if ((unsigned int) (offset + count) > surfaceSize) {
+                count = surfaceSize - offset;
             }
-            MemCopy32(arg2 + arg3, temp_lr + arg1, var_r4);
+            MemCopy32(source + sourceOffset, pixels + offset, count);
         }
     }
 }
 
-void FlushCopyVramToCanvas(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_r4;
+/* Copies `size` bytes from VRAM at `vramOffset` (each engine set in
+ * `target`) to byte `offset` of the surface, flushing the cache first. */
+void FlushCopyVramToCanvas(CanvasSurface *surface, int target, int offset, int vramOffset, int size) {
+    int pixels;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r4 == 0) {
+    pixels = (int)surface->pixels;
+    if (pixels == 0) {
         return;
     }
-    if (arg1 & 0x10) {
-        FlushAndDmaCopy(&target_020c88a4, arg3 + GetGraphicsTileBase(arg1 & ~0x20), arg2 + temp_r4, arg4, 1);
+    if (target & GRAPHICS_MAIN_ENGINE) {
+        FlushAndDmaCopy(&gDmaQueue, vramOffset + GetGraphicsTileBase(target & ~GRAPHICS_SUB_ENGINE), offset + pixels, size, 1);
     }
-    if (!(arg1 & 0x20)) {
+    if (!(target & GRAPHICS_SUB_ENGINE)) {
         return;
     }
-    FlushAndDmaCopy(&target_020c88a4, arg3 + GetGraphicsTileBase(arg1 & ~0x10), arg2 + temp_r4, arg4, 1);
+    FlushAndDmaCopy(&gDmaQueue, vramOffset + GetGraphicsTileBase(target & ~GRAPHICS_MAIN_ENGINE), offset + pixels, size, 1);
 }
 
-void * CopyCanvasSurface(void *arg0, void *arg1) {
-    if ((M2C_FIELD(arg1, s32 *, 8) == M2C_FIELD(arg0, s32 *, 8)) && (M2C_FIELD(arg1, u16 *, 0x14) == M2C_FIELD(arg0, u16 *, 0x14))) {
-        M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
-        M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0x24);
-        target_01ff8488(arg0, 0, M2C_FIELD(arg1, s32 *, 4), 0, M2C_FIELD(arg1, s32 *, 8));
+/* Makes `dest` a copy of `source`: same size, format, clip rectangle and
+ * pixels. The pixel buffer is reallocated only when the size or format
+ * differs. */
+CanvasSurface *CopyCanvasSurface(CanvasSurface *dest, CanvasSurface *source) {
+    if ((source->size == dest->size) && (source->format == dest->format)) {
+        dest->clipLeft = source->clipLeft;
+        dest->clipTop = source->clipTop;
+        dest->clipRight = source->clipRight;
+        dest->clipBottom = source->clipBottom;
+        target_01ff8488(dest, 0, (int)source->pixels, 0, source->size);
     } else {
-        M2C_FIELD(arg0, u16 *, 0x14) = (u16) M2C_FIELD(arg1, u16 *, 0x14);
-        InitCanvasSurface(arg0, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, u32 *, 0x10));
-        M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
-        M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0x24);
-        target_01ff8488(arg0, 0, M2C_FIELD(arg1, s32 *, 4), 0, M2C_FIELD(arg1, s32 *, 8));
+        dest->format = source->format;
+        InitCanvasSurface(dest, source->widthTiles, source->heightTiles);
+        dest->clipLeft = source->clipLeft;
+        dest->clipTop = source->clipTop;
+        dest->clipRight = source->clipRight;
+        dest->clipBottom = source->clipBottom;
+        target_01ff8488(dest, 0, (int)source->pixels, 0, source->size);
     }
-    return arg0;
+    return dest;
 }
 
-void FillBufferRange(void *arg0, s32 arg1) {
-    FillCanvasRowWithColor(arg0, 0, arg1, M2C_FIELD(arg0, s32 *, 8));
+/* Fills the whole surface with one colour. */
+void FillBufferRange(CanvasSurface *surface, int color) {
+    FillCanvasRowWithColor(surface, 0, color, surface->size);
 }
 
-void DrawTextWithDefault(void *arg0, s32 arg1, s32 arg2) {
-    CopyTextGlyphsToBothScreens(arg0, arg1, 0, arg2, M2C_FIELD(arg0, s32 *, 8));
+/* Copies the whole surface to VRAM at `vramOffset` with the CPU
+ * (CopyTextGlyphsToBothScreens). */
+void DrawTextWithDefault(CanvasSurface *surface, int target, int vramOffset) {
+    CopyTextGlyphsToBothScreens(surface, target, 0, vramOffset, surface->size);
 }
 
-void CopyTilesWithDefault(void *arg0, s32 arg1, s32 arg2) {
-    QueueCanvasToVramDmaCopy(arg0, arg1, 0, arg2, M2C_FIELD(arg0, s32 *, 8));
+/* Queues a DMA copy of the whole surface to VRAM at `vramOffset`. */
+void CopyTilesWithDefault(CanvasSurface *surface, int target, int vramOffset) {
+    QueueCanvasToVramDmaCopy(surface, target, 0, vramOffset, surface->size);
 }
 
-void FlushCopyCanvasToVram(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_r4;
+/* Copies `size` bytes from byte `offset` of the surface to VRAM at
+ * `vramOffset` (each engine set in `target`), flushing the cache first. */
+void FlushCopyCanvasToVram(CanvasSurface *surface, int target, int offset, int vramOffset, int size) {
+    int pixels;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-    if ((temp_r4 != 0) && (arg4 != 0)) {
-        if (arg1 & 0x10) {
-            FlushAndDmaCopy(&target_020c88a4, arg2 + temp_r4, arg3 + GetGraphicsTileBase(arg1 & ~0x20), arg4, 1);
+    pixels = (int)surface->pixels;
+    if ((pixels != 0) && (size != 0)) {
+        if (target & GRAPHICS_MAIN_ENGINE) {
+            FlushAndDmaCopy(&gDmaQueue, offset + pixels, vramOffset + GetGraphicsTileBase(target & ~GRAPHICS_SUB_ENGINE), size, 1);
         }
-        if (!(arg1 & 0x20)) {
+        if (!(target & GRAPHICS_SUB_ENGINE)) {
             return;
         }
-        FlushAndDmaCopy(&target_020c88a4, arg2 + temp_r4, arg3 + GetGraphicsTileBase(arg1 & ~0x10), arg4, 1);
+        FlushAndDmaCopy(&gDmaQueue, offset + pixels, vramOffset + GetGraphicsTileBase(target & ~GRAPHICS_MAIN_ENGINE), size, 1);
     }
 }
 
-void CopyTilesWithDefault2(void *arg0, s32 arg1, s32 arg2) {
-    target_01ff88b4(arg0, arg1, 0, arg2, M2C_FIELD(arg0, s32 *, 8));
+/* Copies VRAM at `vramOffset` back into the whole surface
+ * (FlushCopyVramToCanvas). */
+void CopyTilesWithDefault2(CanvasSurface *surface, int target, int vramOffset) {
+    target_01ff88b4(surface, target, 0, vramOffset, surface->size);
 }
-

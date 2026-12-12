@@ -9,8 +9,9 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+#define REMAINDER(a, b) SECOND_REG(target_020b3f68_pair((a), (b)))
 
 extern u64 target_020b3f68_pair();
 void ActivateButtonAndPlaySound();
@@ -18,14 +19,18 @@ void AnimatePromptTextFromTable();
 void WrapValueToRange();
 void target_021f0d50();
 
-void CycleGraphicsSubModeButton(void *arg0, s32 arg1) {
-    s32 temp_r6;
+/* Text tool button: steps textCharSet through 0-2, rebuilds the text tool
+ * panel (021f0d50) and plays the button and prompt for the new value. The
+ * button animation, (textCharSet + 2) % 3 * 2 + 1, starts from the previous
+ * value; the remainder comes from an explicit call of the division routine
+ * (target_020b3f68_pair returns its r1), since "%" compiles differently. */
+void CycleGraphicsSubModeButton(GraphicsEditor *editor, s32 button) {
+    s32 charSet;
 
-    M2C_FIELD(arg0, s32 *, 0x1DE38) = (s32) (M2C_FIELD(arg0, s32 *, 0x1DE38) + 1);
-    WrapValueToRange(arg0 + 0x1DE38, 0, 2);
-    target_021f0d50(arg0, 0x38);
-    temp_r6 = M2C_FIELD(arg0, s32 *, 0x1DE38);
-    ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, (SECOND_REG(target_020b3f68_pair(temp_r6 + 2, 3)) * 2) + 1, temp_r6);
-    AnimatePromptTextFromTable(arg0, (void *) arg1, M2C_FIELD(arg0, s32 *, 0x1DE38), 0);
+    editor->textCharSet++;
+    WrapValueToRange(&editor->textCharSet, 0, 2);
+    target_021f0d50(editor, 0x38);
+    charSet = editor->textCharSet;
+    ActivateButtonAndPlaySound(editor, (void *) button, 0U, (REMAINDER(charSet + 2, 3) * 2) + 1, charSet);
+    AnimatePromptTextFromTable(editor, (void *) button, editor->textCharSet, 0);
 }
-

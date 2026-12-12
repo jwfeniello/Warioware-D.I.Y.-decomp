@@ -7,18 +7,21 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  ShowSongGeneratorOptionPrompt2();
  ShowSongGeneratorOptionPrompt3();
 
-void ApplySongSettingAndRefresh_021f8fc0(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x350C) = (u8) M2C_FIELD(arg0, u8 *, 0xFC8);
-    ShowSongGeneratorOptionPrompt2(arg0);
+/* Takes the value of option widget widgetsABC[3] as choice350C and shows
+ * the second option prompt. */
+void ApplySongSettingAndRefresh_021f8fc0(SongGeneratorPanel *panel) {
+    panel->choice350C = (u8) panel->widgetsABC[3].value;
+    ShowSongGeneratorOptionPrompt2(panel);
 }
 
-void ApplySongSettingAndRefresh_021f9294(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x350E) = (u8) M2C_FIELD(arg0, u8 *, 0x1D90);
-    ShowSongGeneratorOptionPrompt3(arg0);
+/* Takes the value of option widget widgets1434[6] as choice350E and shows
+ * the third option prompt. */
+void ApplySongSettingAndRefresh_021f9294(SongGeneratorPanel *panel) {
+    panel->choice350E = (u8) panel->widgets1434[6].value;
+    ShowSongGeneratorOptionPrompt3(panel);
 }
-

@@ -7,53 +7,60 @@
 #define IsEditorFeatureUnlocked target_022063dc
 #define SetEntryAnimation target_02011960
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
 extern M2C_UNK target_021cad24;
 s32 CountPackedEntries(s32);
-s32 IsEditorFeatureUnlocked(void *);
-s32 IsEditorModeAvailable(void *);
+s32 IsEditorFeatureUnlocked(MicrogameEditor *);
+s32 IsEditorModeAvailable(MicrogameEditor *);
 void SetAnimationActive(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 
-void RefreshEditorListEntryButtons(void *arg0) {
-    s32 temp_r4;
-    s32 temp_r5;
-    s32 var_r1;
-    s32 var_r1_2;
-    s32 var_r1_3;
-    s32 var_r1_4;
-    s32 var_r1_5;
+/* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
+ * The relocation names data_021cad24, so it is addressed from there. */
+#define EDITED_GAME (*(s32 *)((u8 *)&target_021cad24 + 0xB2C))
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 0x2B76C) * 6;
-    temp_r5 = M2C_FIELD(&target_021cad24, s32 *, 0xB2C) + 0xE5B9;
-    var_r1 = IsEditorModeAvailable(arg0) == 0;
-    SetAnimationActive(arg0 + 0x3368, var_r1);
-    SetAnimationActive(arg0 + 0x34D8, IsEditorModeAvailable(arg0));
-    SetAnimationActive(arg0 + 0x3648, 0);
-    var_r1_2 = IsEditorModeAvailable(arg0) == 0;
-    SetAnimationActive(arg0 + 0x4618, var_r1_2);
-    SetAnimationActive(arg0 + 0x37B8, 0);
-    SetEntryAnimation(arg0 + 0x4618, 0, 0);
-    var_r1_3 = (IsEditorFeatureUnlocked(arg0) == 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x2B808) >= 1) && ((s32) M2C_FIELD(arg0, s32 *, 0x2B808) <= (s32) (CountPackedEntries(temp_r5 + temp_r4) - 1));
-    SetAnimationActive(arg0 + 0x4788, var_r1_3);
-    var_r1_4 = (IsEditorFeatureUnlocked(arg0) == 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x2B808) <= (s32) (CountPackedEntries(temp_r5 + temp_r4) - 2));
-    SetAnimationActive(arg0 + 0x48F8, var_r1_4);
-    SetAnimationActive(arg0 + 0x4A68, 0);
-    if (M2C_FIELD(arg0, s32 *, 0x2B808) == CountPackedEntries(temp_r5 + temp_r4)) {
-        SetAnimationActive(arg0 + 0x3368, 0);
-        SetAnimationActive(arg0 + 0x3648, 1);
-        SetAnimationActive(arg0 + 0x4618, 0);
-    } else if (CountPackedEntries(temp_r5 + temp_r4) == 1) {
-        var_r1_5 = IsEditorModeAvailable(arg0) == 0;
-        SetAnimationActive(arg0 + 0x3368, var_r1_5);
-        SetAnimationActive(arg0 + 0x34D8, IsEditorModeAvailable(arg0));
-        SetAnimationActive(arg0 + 0x4618, 0);
+/* Toolbar controls (controls2AC8) set up for the win conditions of a group:
+ * [20] moves the selected item earlier and is active for items 1 to
+ * count - 1, [21] moves it later and is active up to count - 2. [6], [7],
+ * [8] and [19] depend on IsEditorModeAvailable and on whether the selected
+ * item is the empty slot after the last condition; CountPackedEntries
+ * counts the conditions of group `rule`. */
+void RefreshEditorListEntryButtons(MicrogameEditor *editor) {
+    s32 groupOffset;
+    s32 winConditions;
+    s32 active;
+    s32 canMoveEarlier;
+    s32 canMoveLater;
+    s32 activeSingle;
+
+    groupOffset = editor->rule * sizeof(SavedWinConditionGroup);
+    winConditions = EDITED_GAME + GAME_WIN_CONDITIONS;
+    active = IsEditorModeAvailable(editor) == 0;
+    SetAnimationActive(&editor->controls2AC8[6], active);
+    SetAnimationActive(&editor->controls2AC8[7], IsEditorModeAvailable(editor));
+    SetAnimationActive(&editor->controls2AC8[8], 0);
+    active = IsEditorModeAvailable(editor) == 0;
+    SetAnimationActive(&editor->controls2AC8[19], active);
+    SetAnimationActive(&editor->controls2AC8[9], 0);
+    SetEntryAnimation(&editor->controls2AC8[19], 0, 0);
+    canMoveEarlier = (IsEditorFeatureUnlocked(editor) == 0) && (editor->item >= 1) && (editor->item <= (s32) (CountPackedEntries(winConditions + groupOffset) - 1));
+    SetAnimationActive(&editor->controls2AC8[20], canMoveEarlier);
+    canMoveLater = (IsEditorFeatureUnlocked(editor) == 0) && (editor->item <= (s32) (CountPackedEntries(winConditions + groupOffset) - 2));
+    SetAnimationActive(&editor->controls2AC8[21], canMoveLater);
+    SetAnimationActive(&editor->controls2AC8[22], 0);
+    if (editor->item == CountPackedEntries(winConditions + groupOffset)) {
+        SetAnimationActive(&editor->controls2AC8[6], 0);
+        SetAnimationActive(&editor->controls2AC8[8], 1);
+        SetAnimationActive(&editor->controls2AC8[19], 0);
+    } else if (CountPackedEntries(winConditions + groupOffset) == 1) {
+        activeSingle = IsEditorModeAvailable(editor) == 0;
+        SetAnimationActive(&editor->controls2AC8[6], activeSingle);
+        SetAnimationActive(&editor->controls2AC8[7], IsEditorModeAvailable(editor));
+        SetAnimationActive(&editor->controls2AC8[19], 0);
     }
-    SetEntryAnimation(arg0 + 0x16650, 0, 0);
+    SetEntryAnimation(&editor->ruleItemButtons[12], 0, 0);
 }
-

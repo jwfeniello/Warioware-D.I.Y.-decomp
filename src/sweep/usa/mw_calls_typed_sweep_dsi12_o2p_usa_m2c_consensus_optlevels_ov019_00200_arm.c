@@ -7,15 +7,17 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-extern void *target_021cb850;
-s32 CountUsedEditorObjectSlots(void *, s32, s32, M2C_UNK *);
-void MemCopyAsm(void *, u32, u32);
+extern void *target_021cb850;   /* CurrentGame: the game being edited */
+s32 CountUsedEditorObjectSlots(void *, s32, s32, SavedRule *);
+void MemCopyAsm(void *, u32, u32);   /* (source, destination, size) */
 
-void CopyCurrentEditorCellData(void *arg0) {
-    CountUsedEditorObjectSlots(target_021cb850, M2C_FIELD(arg0, s32 *, 0x2B768), M2C_FIELD(arg0, s32 *, 0x2B76C), arg0 + 0x2B770);
-    MemCopyAsm(arg0 + 0x2B848, (M2C_FIELD(arg0, s32 *, 0x2B76C) * 6) + (s32) (target_021cb850 + 0xE5B9), 6U);
+/* Stores the copies the editor works on back into the edited game:
+ * editingRule becomes rule `rule` of the selected object
+ * (CountUsedEditorObjectSlots copies its last argument into the game) and
+ * editingWinGroup becomes win-condition group `rule`. */
+void CopyCurrentEditorCellData(MicrogameEditor *editor) {
+    CountUsedEditorObjectSlots(target_021cb850, editor->object, editor->rule, &editor->editingRule);
+    MemCopyAsm(&editor->editingWinGroup, (editor->rule * sizeof(SavedWinConditionGroup)) + (s32) ((u8 *) target_021cb850 + GAME_WIN_CONDITIONS), sizeof(SavedWinConditionGroup));
 }
-

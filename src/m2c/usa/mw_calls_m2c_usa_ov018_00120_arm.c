@@ -12,46 +12,44 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  CopyGraphicsDataToVram();
  SeekControlAnimationToEnd();
  SetControlVisibility();
  SndPlayerSetTrackPan();
-extern M2C_UNK target_021a0ad0;
+extern s32 target_021a0ad0;
 extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 
-/* Copies a graphics block (data, u16 size) into VRAM: the one at
- * editor + 0x2528 for a melodic track, 0x253C for the rhythm track. */
-void DrawPromptWindowFrame(void *editor) {
-    if (gMusicEditTrack != 4) {
-        CopyGraphicsDataToVram(&target_021a0ad0, 0, M2C_FIELD(editor, s32 *, 0x2528), 0, (s32) M2C_FIELD(editor, u16 *, 0x252C));
+/* Copies the upper score background into VRAM: images[3] for a melodic
+ * track, images[4] for the rhythm track. */
+void DrawPromptWindowFrame(NoteEditor *editor) {
+    if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
+        CopyGraphicsDataToVram(&target_021a0ad0, 0, editor->images[3].data, 0, (s32) editor->images[3].size);
         return;
     }
-    CopyGraphicsDataToVram(&target_021a0ad0, 0, M2C_FIELD(editor, s32 *, 0x253C), 0, (s32) M2C_FIELD(editor, u16 *, 0x2540));
+    CopyGraphicsDataToVram(&target_021a0ad0, 0, editor->images[4].data, 0, (s32) editor->images[4].size);
 }
 
-/* Calls SetControlVisibility on the control at editor + 0x4924 (the
- * visibility argument is not visible in this m2c output). */
-void OpenScriptTextWindow(s32 editor) {
-    SetControlVisibility(editor + 0x4924);
+/* Calls SetControlVisibility on widgets44D4[3]. The visibility argument is
+ * whatever the caller left in r1: the call is written with one argument
+ * because the retail code passes r1 through unchanged. */
+void OpenScriptTextWindow(NoteEditor *editor) {
+    SetControlVisibility(&editor->widgets44D4[3]);
 }
 
-/* Calls SndPlayerSetTrackPan on the sound handle of `track` (8 bytes each
- * from editor + 0x2348C) for all sequence tracks (mask 0xFFFF). The rhythm
- * track's handle, 0x234AC, is the same address the formula gives. */
-void ResetTrackPan(s32 editor, s32 track) {
-    if (track != 4) {
-        SndPlayerSetTrackPan(editor + 0x2348C + (track * 8), 0xFFFF);
+/* Calls SndPlayerSetTrackPan on the sound handle of `track` for all
+ * sequence tracks (mask 0xFFFF). Both branches give the same address; the
+ * retail code has the rhythm track as a separate case. */
+void ResetTrackPan(NoteEditor *editor, s32 track) {
+    if (track != MUSIC_RHYTHM_TRACK) {
+        SndPlayerSetTrackPan(&editor->trackSounds[track], 0xFFFF);
         return;
     }
-    SndPlayerSetTrackPan(editor + 0x234AC, 0xFFFF);
+    SndPlayerSetTrackPan(&editor->trackSounds[MUSIC_RHYTHM_TRACK], 0xFFFF);
 }
 
-/* Seeks the animation of the control at editor + 0x32BC to its end. */
-void InitScriptSubobject32BC(s32 editor) {
-    SeekControlAnimationToEnd(editor + 0x32BC);
+/* Seeks the animation of widgets314C[1] to its end. */
+void InitScriptSubobject32BC(NoteEditor *editor) {
+    SeekControlAnimationToEnd(&editor->widgets314C[1]);
 }

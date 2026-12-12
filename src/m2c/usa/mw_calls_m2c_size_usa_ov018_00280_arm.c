@@ -6,62 +6,66 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
+#include "wwdiy/music_editor.h"
 
  SetControlVisibility();
 
-void SetSoundEditorPanelVisibilityWide_021f7428(s32 arg0, s32 arg1) {
-    s32 var_r7;
-    s32 var_r8;
-    s32 var_r8_2;
-    s32 var_r8_3;
+/* Shows or hides the slot widgets of columns 2-9 of both rows of 12: the
+ * widgets indexed by slot (2-9, 14-21) and the slot bars (widgets[25 + slot]),
+ * probably to make room for a panel. */
+void SetSoundEditorPanelVisibilityWide_021f7428(ArrangementScene *scene, s32 visible) {
+    s32 bar2;
+    s32 cell;
+    s32 cell2;
+    s32 bar;
 
-    var_r8 = 2;
+    cell = 2;
     do {
-        SetControlVisibility((void *) ((var_r8 * 0x170) + (arg0 + 0xE66C)), arg1);
-        var_r8 += 1;
-    } while (var_r8 < 0xA);
-    var_r8_2 = 0xE;
+        SetControlVisibility(&scene->widgets[cell], visible);
+        cell += 1;
+    } while (cell < 10);
+    cell2 = ARRANGE_SLOTS_PER_ROW + 2;
     do {
-        SetControlVisibility((void *) ((var_r8_2 * 0x170) + (arg0 + 0xE66C)), arg1);
-        var_r8_2 += 1;
-    } while (var_r8_2 < 0x16);
-    var_r8_3 = 0x1B;
+        SetControlVisibility(&scene->widgets[cell2], visible);
+        cell2 += 1;
+    } while (cell2 < ARRANGE_SLOTS_PER_ROW + 10);
+    bar = ARRANGE_SLOT_WIDGETS + 2;
     do {
-        SetControlVisibility((void *) ((var_r8_3 * 0x170) + (arg0 + 0xE66C)), arg1);
-        var_r8_3 += 1;
-    } while (var_r8_3 < 0x23);
-    var_r7 = 0x27;
+        SetControlVisibility(&scene->widgets[bar], visible);
+        bar += 1;
+    } while (bar < ARRANGE_SLOT_WIDGETS + 10);
+    bar2 = ARRANGE_SLOT_WIDGETS + ARRANGE_SLOTS_PER_ROW + 2;
     do {
-        SetControlVisibility((void *) ((var_r7 * 0x170) + (arg0 + 0xE66C)), arg1);
-        var_r7 += 1;
-    } while (var_r7 < 0x2F);
+        SetControlVisibility(&scene->widgets[bar2], visible);
+        bar2 += 1;
+    } while (bar2 < ARRANGE_SLOT_WIDGETS + ARRANGE_SLOTS_PER_ROW + 10);
 }
 
-void SetSoundEditorPanelVisibilityNarrow_021f74d8(s32 arg0, s32 arg1) {
-    s32 var_r7;
-    s32 var_r8;
-    s32 var_r8_2;
-    s32 var_r8_3;
+/* The same for columns 3-8. */
+void SetSoundEditorPanelVisibilityNarrow_021f74d8(ArrangementScene *scene, s32 visible) {
+    s32 bar2;
+    s32 cell;
+    s32 cell2;
+    s32 bar;
 
-    var_r8 = 3;
+    cell = 3;
     do {
-        SetControlVisibility((void *) ((var_r8 * 0x170) + (arg0 + 0xE66C)), arg1);
-        var_r8 += 1;
-    } while (var_r8 < 9);
-    var_r8_2 = 0xF;
+        SetControlVisibility(&scene->widgets[cell], visible);
+        cell += 1;
+    } while (cell < 9);
+    cell2 = ARRANGE_SLOTS_PER_ROW + 3;
     do {
-        SetControlVisibility((void *) ((var_r8_2 * 0x170) + (arg0 + 0xE66C)), arg1);
-        var_r8_2 += 1;
-    } while (var_r8_2 < 0x15);
-    var_r8_3 = 0x1C;
+        SetControlVisibility(&scene->widgets[cell2], visible);
+        cell2 += 1;
+    } while (cell2 < ARRANGE_SLOTS_PER_ROW + 9);
+    bar = ARRANGE_SLOT_WIDGETS + 3;
     do {
-        SetControlVisibility((void *) ((var_r8_3 * 0x170) + (arg0 + 0xE66C)), arg1);
-        var_r8_3 += 1;
-    } while (var_r8_3 < 0x22);
-    var_r7 = 0x28;
+        SetControlVisibility(&scene->widgets[bar], visible);
+        bar += 1;
+    } while (bar < ARRANGE_SLOT_WIDGETS + 9);
+    bar2 = ARRANGE_SLOT_WIDGETS + ARRANGE_SLOTS_PER_ROW + 3;
     do {
-        SetControlVisibility((void *) ((var_r7 * 0x170) + (arg0 + 0xE66C)), arg1);
-        var_r7 += 1;
-    } while (var_r7 < 0x2E);
+        SetControlVisibility(&scene->widgets[bar2], visible);
+        bar2 += 1;
+    } while (bar2 < ARRANGE_SLOT_WIDGETS + ARRANGE_SLOTS_PER_ROW + 9);
 }
-

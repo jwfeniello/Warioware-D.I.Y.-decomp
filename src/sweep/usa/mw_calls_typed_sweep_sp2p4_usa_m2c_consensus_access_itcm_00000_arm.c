@@ -4,19 +4,20 @@
 #define RandomRangeInclusive_01ff80b4 itcm_01ff80b4_usa_m2c_consensus_access_sweep_sp2p4_calls
 #define NextMicrogameRandomValue target_01ff8024
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned long long u64;
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+#include "wwdiy/microgame_engine.h"
 
-extern u64 target_020b4174_pair();
-s32 NextMicrogameRandomValue();
+/* _u32_div_f (0x020b4174) returns the quotient in r0 and the remainder in
+ * r1. Declared as returning a 64-bit value, the remainder is its high word. */
+extern unsigned long long target_020b4174_pair();
+#define REMAINDER(pair) ((unsigned int)((unsigned long long)(pair) >> 32))
+unsigned int NextMicrogameRandomValue(RandomState *random);
 
-s32 RandomRangeInclusive_01ff8090(s32 *arg0, s32 arg1, s32 arg2) {
-    return arg1 + SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(arg0), (arg2 - arg1) + 1));
+/* Returns a random value from low to high, both included. The two routines
+ * are identical. */
+int RandomRangeInclusive_01ff8090(RandomState *random, int low, int high) {
+    return low + REMAINDER(target_020b4174_pair(NextMicrogameRandomValue(random), (high - low) + 1));
 }
 
-s32 RandomRangeInclusive_01ff80b4(s32 *arg0, s32 arg1, s32 arg2) {
-    return arg1 + SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(arg0), (arg2 - arg1) + 1));
+int RandomRangeInclusive_01ff80b4(RandomState *random, int low, int high) {
+    return low + REMAINDER(target_020b4174_pair(NextMicrogameRandomValue(random), (high - low) + 1));
 }
-

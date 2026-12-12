@@ -3,14 +3,12 @@
 #define CopyBufferRange itcm_01ff87e8_usa_context
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/canvas.h"
 
- QueueCanvasToVramDmaCopy();
+void QueueCanvasToVramDmaCopy(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
 
-void CopyBufferRange(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    QueueCanvasToVramDmaCopy(arg0, arg1, arg2, arg3, M2C_FIELD(arg0, s32 *, 8));
+/* Queues a DMA copy to VRAM of the surface from byte `offset`, sized as the
+ * whole surface. */
+void CopyBufferRange(CanvasSurface *surface, int target, int offset, int vramOffset) {
+    QueueCanvasToVramDmaCopy(surface, target, offset, vramOffset, surface->size);
 }
-

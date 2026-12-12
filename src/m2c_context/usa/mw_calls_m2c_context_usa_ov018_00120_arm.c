@@ -6,19 +6,20 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  UpdateNoteSelectionHighlight_021eaf3c();
 
-void ShowTrackSelectionControls(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x2BF18) == -1) {
+/* When a selection exists: marks an edit as pending, clears bit 0
+ * of motionFlags of selection panel button widgets314C[10] and sets it on
+ * [11] and [12], then updates the selection highlight. */
+void ShowTrackSelectionControls(NoteEditor *editor) {
+    if (editor->selectTrack == -1) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0x2B762) = 1;
-    M2C_FIELD(arg0, u8 *, 0x3FD8) = (u8) (M2C_FIELD(arg0, u8 *, 0x3FD8) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x4148) = (u8) ((M2C_FIELD(arg0, u8 *, 0x4148) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0x42B8) = (u8) ((M2C_FIELD(arg0, u8 *, 0x42B8) & ~1) | 1);
-    UpdateNoteSelectionHighlight_021eaf3c(arg0);
+    editor->editPending = 1;
+    editor->widgets314C[10].motionFlags = (u8) (editor->widgets314C[10].motionFlags & ~1);
+    editor->widgets314C[11].motionFlags = (u8) ((editor->widgets314C[11].motionFlags & ~1) | 1);
+    editor->widgets314C[12].motionFlags = (u8) ((editor->widgets314C[12].motionFlags & ~1) | 1);
+    UpdateNoteSelectionHighlight_021eaf3c(editor);
 }
-

@@ -7,23 +7,25 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  SetControlVisibility();
  SetEntryAnimation();
 
-void ShowSoundSubPanel(void *arg0) {
-    u8 temp_r2;
+/* Shows the picker: clears bit 7 of its flags, resets widgets458[36] and
+ * shows [37] for a melodic track, or resets widgets3EB0[43] and shows [44]
+ * for the rhythm track. */
+void ShowSoundSubPanel(MusicInstrumentPicker *picker) {
+    u8 flags;
 
-    temp_r2 = M2C_FIELD(arg0, u8 *, 0x20);
-    if (M2C_FIELD(arg0, s32 *, 0x8270) != 4) {
-        M2C_FIELD(arg0, u8 *, 0x20) = (u8) (temp_r2 & ~0x80);
-        SetEntryAnimation((s32) (((void *)arg0) + 0x3818), 0, 0);
-        SetControlVisibility((s32) (((void *)arg0) + 0x3988), 1);
+    flags = picker->base.flags;
+    if (picker->track != MUSIC_RHYTHM_TRACK) {
+        picker->base.flags = (u8) (flags & ~0x80);
+        SetEntryAnimation((s32) &picker->widgets458[36], 0, 0);
+        SetControlVisibility((s32) &picker->widgets458[37], 1);
         return;
     }
-    M2C_FIELD(arg0, u8 *, 0x20) = (u8) (temp_r2 & ~0x80);
-    SetEntryAnimation((s32) (((void *)arg0) + 0x7C80), 0, 0);
-    SetControlVisibility((s32) (((void *)arg0) + 0x7DF0), 1);
+    picker->base.flags = (u8) (flags & ~0x80);
+    SetEntryAnimation((s32) &picker->widgets3EB0[43], 0, 0);
+    SetControlVisibility((s32) &picker->widgets3EB0[44], 1);
 }
-

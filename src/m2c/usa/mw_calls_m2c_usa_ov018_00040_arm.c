@@ -4,10 +4,12 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 typedef unsigned int u32;
+#include "wwdiy/music_editor.h"
 
  ActivateButtonAndPlaySound();
 
-void ShowPrompt_021e4f78(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, 0);
+/* Button handler that only plays the button press animation and sound. */
+void ShowPrompt_021e4f78(NoteEditor *editor, MusicWidget *button) {
+    ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
 }
 

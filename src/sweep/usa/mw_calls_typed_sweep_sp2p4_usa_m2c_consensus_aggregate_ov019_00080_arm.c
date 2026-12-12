@@ -24,107 +24,121 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 #define NULL 0
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern EditorCallback target_020bfc00;   /* the empty callback */
 extern M2C_UNK target_021cad24;
 s32 IsObjectRuleSlotUsed(void *, s32, s32);
 s32 IsSceneEnabled(void);
 u32 SeekControlAnimationToEnd(void *);
-void AdvanceSequenceCounter(void *, s32);
+void AdvanceSequenceCounter(EditorStateMachine *, s32);
 void ApplySpriteIfEnabled(void *, s32);
 void StopSoundHandle_02005be0(void *, s32);
 void UpdateAnimationTimer(void *);
 void SetControlVisibility(void *, s32);
 void SetControlPositionAndRefresh(void *, s16, s16);
-void SelectFirstEditorTab(void *, void *);
-void RefreshEditorObjectToolbar(void *, s32, s32, s32);
-void LoadEditorRecordControls(void *, s32);
-void LoadEditorChoiceGrid(void *, s32);
-void OpenEditorChoiceGridPanel(void *, s32);
-void OpenEditorObjectSlotPanel(void *, s32);
+void SelectFirstEditorTab(MicrogameEditor *, void *);
+void RefreshEditorObjectToolbar(MicrogameEditor *, s32, s32, s32);
+void LoadEditorRecordControls(MicrogameEditor *, s32);
+void LoadEditorChoiceGrid(MicrogameEditor *, s32);
+void OpenEditorChoiceGridPanel(MicrogameEditor *, s32);
+void OpenEditorObjectSlotPanel(MicrogameEditor *, s32);
 
-void CancelEditorChoiceStep(void *arg0, void *arg1) {
-    s32 temp_r0;
+/* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
+ * The relocation names data_021cad24, so it is addressed from there. */
+#define EDITED_GAME (*(void **)((u8 *)&target_021cad24 + 0xB2C))
 
-    M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    SetControlVisibility(arg1, 0);
-    SetControlPositionAndRefresh(arg1, 0, 0);
-    SetControlVisibility(arg0 + 0x11C80, 0);
-    StopSoundHandle_02005be0(arg0 + 0x29E0, 0);
-    M2C_FIELD(arg0, u8 *, 0x4364) = (u8) (M2C_FIELD(arg0, u8 *, 0x4364) & ~1);
-    SeekControlAnimationToEnd(arg0 + 0x4338);
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x2B730);
-    switch (temp_r0) {
-    case 0x1C:
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0xE;
-        AdvanceSequenceCounter(arg0 + 0x2B730, 0);
-        LoadEditorChoiceGrid(arg0, 0);
+/* Each state change below sets state.next and runs AdvanceSequenceCounter
+ * at once, which switches to it. */
+
+/* Closes the set-up panel `panel` of a condition, action or win condition
+ * and returns to the grid of kinds it was picked from. */
+void CancelEditorChoiceStep(MicrogameEditor *editor, EditorControl *panel) {
+    s32 state;
+
+    panel->onTouch = target_020bfc00;
+    panel->onFinish = target_020bfc00;
+    SetControlVisibility(panel, 0);
+    SetControlPositionAndRefresh(panel, 0, 0);
+    SetControlVisibility(&editor->listPanelA, 0);
+    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    editor->controls2AC8[17].inputFlags = (u8) (editor->controls2AC8[17].inputFlags & ~CONTROL_ENABLED);
+    SeekControlAnimationToEnd(&editor->controls2AC8[17]);
+    state = editor->state.current;
+    switch (state) {
+    case EDITOR_EDIT_CONDITION:
+        editor->state.next = EDITOR_PICK_CONDITION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorChoiceGrid(editor, 0);
         return;
-    case 0x3F:
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1E;
-        AdvanceSequenceCounter(arg0 + 0x2B730, 0);
-        LoadEditorChoiceGrid(arg0, 0);
+    case EDITOR_EDIT_ACTION:
+        editor->state.next = EDITOR_PICK_ACTION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorChoiceGrid(editor, 0);
         return;
-    case 0x44:
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x42;
-        AdvanceSequenceCounter(arg0 + 0x2B730, 0);
-        OpenEditorChoiceGridPanel(arg0, 0);
+    case EDITOR_EDIT_WIN_CONDITION:
+        editor->state.next = EDITOR_PICK_WIN_CONDITION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorChoiceGridPanel(editor, 0);
         return;
     }
 }
 
-void BackOutOfEditorRuleStep(void *arg0, void *arg1) {
-    s32 temp_r0;
+/* Closes `panel` and goes back one step: from state 12 to the rule list
+ * when the rule is in use, else to the top state (object toolbar, first
+ * tab, and ApplySpriteIfEnabled(sound29E8, 0x168) when the scene is
+ * enabled); from a condition or action set-up to the rule list;
+ * from a win-condition set-up to the win-condition groups. */
+void BackOutOfEditorRuleStep(MicrogameEditor *editor, EditorControl *panel) {
+    s32 state;
 
-    M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    SetControlVisibility(arg1, 0);
-    SetControlPositionAndRefresh(arg1, 0, 0);
-    SetControlVisibility(arg0 + 0x11C80, 0);
-    StopSoundHandle_02005be0(arg0 + 0x29E0, 0);
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x2B730);
-    switch (temp_r0) {
-    case 0xC:
-        if (IsObjectRuleSlotUsed(M2C_FIELD(&target_021cad24, void **, 0xB2C), M2C_FIELD(arg0, s32 *, 0x2B768), M2C_FIELD(arg0, s32 *, 0x2B76C)) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 1;
-            AdvanceSequenceCounter(arg0 + 0x2B730, 0);
-            LoadEditorRecordControls(arg0, 0);
+    panel->onTouch = target_020bfc00;
+    panel->onFinish = target_020bfc00;
+    SetControlVisibility(panel, 0);
+    SetControlPositionAndRefresh(panel, 0, 0);
+    SetControlVisibility(&editor->listPanelA, 0);
+    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    state = editor->state.current;
+    switch (state) {
+    case 12:
+        if (IsObjectRuleSlotUsed(EDITED_GAME, editor->object, editor->rule) != 0) {
+            editor->state.next = EDITOR_OBJECT_RULE;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorRecordControls(editor, 0);
             return;
         }
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0;
-        AdvanceSequenceCounter(arg0 + 0x2B730, 0);
-        RefreshEditorObjectToolbar(arg0, 1, 1, 0);
+        editor->state.next = EDITOR_TOP;
+        AdvanceSequenceCounter(&editor->state, 0);
+        RefreshEditorObjectToolbar(editor, 1, 1, 0);
         if (IsSceneEnabled() != 0) {
-            ApplySpriteIfEnabled(arg0 + 0x29E8, 0x168);
+            ApplySpriteIfEnabled(editor->sound29E8, 0x168);
         }
-        SelectFirstEditorTab(arg0, NULL);
+        SelectFirstEditorTab(editor, NULL);
         return;
-    case 0x1C:
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 1;
-        AdvanceSequenceCounter(arg0 + 0x2B730, 0);
-        LoadEditorRecordControls(arg0, 0);
+    case EDITOR_EDIT_CONDITION:
+        editor->state.next = EDITOR_OBJECT_RULE;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorRecordControls(editor, 0);
         return;
-    case 0x3F:
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 1;
-        AdvanceSequenceCounter(arg0 + 0x2B730, 0);
-        LoadEditorRecordControls(arg0, 0);
+    case EDITOR_EDIT_ACTION:
+        editor->state.next = EDITOR_OBJECT_RULE;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorRecordControls(editor, 0);
         return;
-    case 0x44:
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x40;
-        AdvanceSequenceCounter(arg0 + 0x2B730, 0);
-        OpenEditorObjectSlotPanel(arg0, 0);
+    case EDITOR_EDIT_WIN_CONDITION:
+        editor->state.next = EDITOR_WIN_GROUP;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorObjectSlotPanel(editor, 0);
         return;
     }
 }
 
-void ResetEditorControlCallbacks(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    UpdateAnimationTimer(arg1 + 0x24);
+/* Ends the panel transition and clears both callbacks of `control`, then
+ * steps its animation timer. */
+void ResetEditorControlCallbacks(MicrogameEditor *editor, EditorControl *control) {
+    editor->control.flags = (u8) (editor->control.flags & ~CONTROL_BUSY);
+    control->onTouch = target_020bfc00;
+    control->onFinish = target_020bfc00;
+    UpdateAnimationTimer(control->animation);
 }
-

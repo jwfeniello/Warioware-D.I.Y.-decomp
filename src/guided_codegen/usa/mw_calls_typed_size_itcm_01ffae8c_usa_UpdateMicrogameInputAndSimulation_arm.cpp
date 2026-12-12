@@ -1,10 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMicrogameInputAndSimulation itcm_01ffae8c_usa_UpdateMicrogameInputAndSimulation
 /* NAMES END */
-// One frame of a running microgame: convert the tempo to elapsed ticks, find
-// the object under the stylus, advance the simulation, and play the sounds
-// that actions queued. The play area is 192 x 128 and may be mirrored.
-#include "wwdiy/microgame.h"
+#include "wwdiy/microgame_engine.h"
 
 #define _s32_div_f target_020b3f68
 #define IsMicrogameTimeUp target_01ffd2b8
@@ -20,19 +17,23 @@ int _s32_div_f(int, int), IsMicrogameTimeUp(MicrogameRuntime *),
 void AdvanceMicrogameSimulation(MicrogameRuntime *, int elapsed);
 }
 
-#define PLAY_WIDTH 192
-#define PLAY_HEIGHT 128
+#define PLAY_WIDTH MICROGAME_PLAY_WIDTH
+#define PLAY_HEIGHT MICROGAME_PLAY_HEIGHT
 
+// One frame of a running microgame: convert the tempo to elapsed ticks, find
+// the object under the stylus, advance the simulation, and play the sounds
+// that actions queued. The play area is 192 x 128 and may be mirrored. Once
+// time is up only the clock moves on (and the display's tick).
 extern "C" void UpdateMicrogameInputAndSimulation(MicrogameRuntime *s) {
   if (s->paused)
     return;
   // Each frame advances tempo / 120 ticks (20.12 fixed point).
-  int dt = _s32_div_f(s->tempo << 12, 120);
+  int dt = _s32_div_f(s->tempo << 12, MICROGAME_TEMPO_BASE);
   if (s->won || s->lost)
     s->timeAfterResult += dt;
   if (IsMicrogameTimeUp(s)) {
     s->time += dt;
-    s->display->tick(4096);
+    s->display->tick(MICROGAME_TICK);
     return;
   }
   if (s->display->touched()) {
@@ -59,7 +60,7 @@ extern "C" void UpdateMicrogameInputAndSimulation(MicrogameRuntime *s) {
   }
   AdvanceMicrogameSimulation(s, dt);
   // Play the queued sounds, oldest first once the queue has wrapped.
-  if (s->sounds.count < 8) {
+  if (s->sounds.count < MICROGAME_SOUND_SLOTS) {
     for (int i = 0; i < s->sounds.count; ++i) {
       int x;
       if (s->flipX)
@@ -70,8 +71,8 @@ extern "C" void UpdateMicrogameInputAndSimulation(MicrogameRuntime *s) {
       s->display->playSound(sound, x);
     }
   } else {
-    for (int j = 0; j < 8; ++j) {
-      int i = (j + s->sounds.count) % 8;
+    for (int j = 0; j < MICROGAME_SOUND_SLOTS; ++j) {
+      int i = (j + s->sounds.count) % MICROGAME_SOUND_SLOTS;
       int x;
       if (s->flipX)
         x = PLAY_WIDTH - s->sounds.x[i];

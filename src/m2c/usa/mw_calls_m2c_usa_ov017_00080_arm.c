@@ -16,49 +16,50 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- SetPromptTextImmediate();
- ResetButtonAndStopSound();
- RefreshGraphicsEditorState();
- StopGraphicsEditorSoundsAndOpenPanel();
+void SetPromptTextImmediate();
+void ResetButtonAndStopSound();
+void RefreshGraphicsEditorState();
+void StopGraphicsEditorSoundsAndOpenPanel();
 extern M2C_UNK gMessageBank;
-extern s32 target_021a2c94;
+extern s32 target_021a2c94; /* enum GraphicsEditTarget */
 s32 GetMessageString();
 
 void CallResetButtonAndStopSoundA(void) {
     ResetButtonAndStopSound();
 }
 
-void EnableGraphicsEditorLayerFlags(void *arg0) {
+/* Opens the panel through StopGraphicsEditorSoundsAndOpenPanel, then sets
+ * the active bit of slide panel widgets 1 and 2 and, when an object frame is
+ * edited, of frame widgets 0 and 1. */
+void EnableGraphicsEditorLayerFlags(GraphicsEditor *editor) {
     StopGraphicsEditorSoundsAndOpenPanel();
-    if (target_021a2c94 == 1) {
-        M2C_FIELD(arg0, u8 *, 0xBE2C) = (u8) ((M2C_FIELD(arg0, u8 *, 0xBE2C) & ~1) | 1);
-        M2C_FIELD(arg0, u8 *, 0xBF9C) = (u8) ((M2C_FIELD(arg0, u8 *, 0xBF9C) & ~1) | 1);
+    if (target_021a2c94 == GRAPHICS_EDIT_OBJECT) {
+        editor->frameWidgets[0].active = 1;
+        editor->frameWidgets[1].active = 1;
     }
-    M2C_FIELD(arg0, u8 *, 0xE81C) = (u8) ((M2C_FIELD(arg0, u8 *, 0xE81C) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0xE98C) = (u8) ((M2C_FIELD(arg0, u8 *, 0xE98C) & ~1) | 1);
+    editor->slideWidgets[1].active = 1;
+    editor->slideWidgets[2].active = 1;
 }
 
 void CallResetButtonAndStopSoundB(void) {
     ResetButtonAndStopSound();
 }
 
-void ShowGraphicsEditorModePrompt(void *arg0) {
-    s16 temp_r0;
-
-    temp_r0 = M2C_FIELD(arg0, s16 *, 0x2C62);
-    switch (temp_r0) {
-    case 6:
-        SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0xF0011));
+/* Shows the prompt for the current tool (stamp, text or any other) and
+ * refreshes the editor. */
+void ShowGraphicsEditorModePrompt(GraphicsEditor *editor) {
+    switch (editor->toolGroup.selected) {
+    case GRAPHICS_TOOL_STAMP:
+        SetPromptTextImmediate(editor, GetMessageString(&gMessageBank, 0xF0011));
         break;
-    case 7:
-        SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0xF0012));
+    case GRAPHICS_TOOL_TEXT:
+        SetPromptTextImmediate(editor, GetMessageString(&gMessageBank, 0xF0012));
         break;
     default:
-        SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0xF0010));
+        SetPromptTextImmediate(editor, GetMessageString(&gMessageBank, 0xF0010));
         break;
     }
-    RefreshGraphicsEditorState(arg0);
+    RefreshGraphicsEditorState(editor);
 }
-

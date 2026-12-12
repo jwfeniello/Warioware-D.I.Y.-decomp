@@ -8,16 +8,16 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern GraphicsCallback target_020bfc00; /* the empty callback */
 u32 SeekControlAnimationToEnd(void *);
-void OpenAnimationSourceSelector(void *);
+void OpenAnimationSourceSelector(GraphicsObjectMenu *);
 
-void OpenAnimationSourceSelectorAndRefresh(void *arg0) {
-    M2C_FIELD(arg0, Copy2 *, 0xf88c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    OpenAnimationSourceSelector(arg0);
-    SeekControlAnimationToEnd(arg0 + 0x32D0);
+/* Callback: clears the prompt control's callback, opens the animation
+ * source selector and finishes the animation of widget 8 of 0x2750. */
+void OpenAnimationSourceSelectorAndRefresh(GraphicsObjectMenu *menu) {
+    menu->promptCallback = target_020bfc00;
+    OpenAnimationSourceSelector(menu);
+    SeekControlAnimationToEnd(&menu->widgets2750[8]);
 }
-

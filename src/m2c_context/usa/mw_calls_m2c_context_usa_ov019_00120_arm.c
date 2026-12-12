@@ -10,58 +10,69 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
-typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
+
+typedef struct TouchPoint {
+    u16 x;
+    u16 y;
+} TouchPoint;
 
 extern M2C_UNK target_020c97d8;
-extern s32 GetTouchPosition();
-extern s32 _s32_div_f();
+extern TouchPoint *GetTouchPosition();
 extern s32 GetEditorRemainingSpace();
+/* The division helper is called by name: the names block maps it to its
+ * retail address, which a plain `/` would not use. */
+extern s32 _s32_div_f();
 
-void SetEditorListScrollFromTouchA(void *arg0, void *arg1) {
-    s16 temp_r4;
-    s16 temp_r7;
-    s32 temp_r6;
-    s32 var_r0;
+/* While the scroll bar `bar` is held and the list can scroll, sets the
+ * scroll target from the stylus y: the scroll at the start of the drag plus
+ * the largest scroll times the stylus offset from the bar top, divided by
+ * the length of the bar's travel. SetEditorListScrollFromTouchB is the same
+ * code. */
+void SetEditorListScrollFromTouchA(MicrogameEditor *editor, EditorControl *bar) {
+    s16 top;
+    s16 offset;
+    s32 maxScroll;
+    s32 canScroll;
 
-    if (((u32) (M2C_FIELD(arg1, u8 *, 0x21) << 0x19) >> 0x1F) == 0) {
+    if (((u32) (bar->touchState << 25) >> 31) == 0) {  /* CONTROL_HELD, read as a bit field */
         return;
     }
-    if (GetEditorRemainingSpace(arg0) >= 1) {
-        var_r0 = 1;
+    if (GetEditorRemainingSpace(editor) >= 1) {
+        canScroll = 1;
     } else {
-        var_r0 = 0;
+        canScroll = 0;
     }
-    if (var_r0 == 0) {
+    if (canScroll == 0) {
         return;
     }
-    temp_r6 = GetEditorRemainingSpace(arg0);
-    temp_r7 = M2C_FIELD(arg1, s16 *, 0x56);
-    temp_r4 = M2C_FIELD(arg1, s16 *, 0x52);
-    M2C_FIELD(arg0, s32 *, 0x2B85C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2B86C) + _s32_div_f(temp_r6 * (M2C_FIELD(GetTouchPosition(&target_020c97d8), u16 *, 2) - (temp_r4 + temp_r7)), M2C_FIELD(arg0, s32 *, 0x2B870)));
+    maxScroll = GetEditorRemainingSpace(editor);
+    offset = bar->top56;
+    top = bar->top52;
+    editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(&target_020c97d8)->y - (top + offset)), editor->scrollTrackLength));
 }
 
-void SetEditorListScrollFromTouchB(void *arg0, void *arg1) {
-    s16 temp_r4;
-    s16 temp_r7;
-    s32 temp_r6;
-    s32 var_r0;
+/* The same code as SetEditorListScrollFromTouchA. */
+void SetEditorListScrollFromTouchB(MicrogameEditor *editor, EditorControl *bar) {
+    s16 top;
+    s16 offset;
+    s32 maxScroll;
+    s32 canScroll;
 
-    if (((u32) (M2C_FIELD(arg1, u8 *, 0x21) << 0x19) >> 0x1F) == 0) {
+    if (((u32) (bar->touchState << 25) >> 31) == 0) {  /* CONTROL_HELD, read as a bit field */
         return;
     }
-    if (GetEditorRemainingSpace(arg0) >= 1) {
-        var_r0 = 1;
+    if (GetEditorRemainingSpace(editor) >= 1) {
+        canScroll = 1;
     } else {
-        var_r0 = 0;
+        canScroll = 0;
     }
-    if (var_r0 == 0) {
+    if (canScroll == 0) {
         return;
     }
-    temp_r6 = GetEditorRemainingSpace(arg0);
-    temp_r7 = M2C_FIELD(arg1, s16 *, 0x56);
-    temp_r4 = M2C_FIELD(arg1, s16 *, 0x52);
-    M2C_FIELD(arg0, s32 *, 0x2B85C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2B86C) + _s32_div_f(temp_r6 * (M2C_FIELD(GetTouchPosition(&target_020c97d8), u16 *, 2) - (temp_r4 + temp_r7)), M2C_FIELD(arg0, s32 *, 0x2B870)));
+    maxScroll = GetEditorRemainingSpace(editor);
+    offset = bar->top56;
+    top = bar->top52;
+    editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(&target_020c97d8)->y - (top + offset)), editor->scrollTrackLength));
 }
-

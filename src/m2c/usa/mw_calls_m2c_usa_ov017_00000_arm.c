@@ -16,56 +16,63 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/graphics_editor.h"
 
- MoveWidgetToAbsolutePositionAlt();
- SetEntryAnimation();
- DestroySceneWidgetResources();
- ActivateButtonAndPlaySound();
-extern u32 target_021a2c94;
+void MoveWidgetToAbsolutePositionAlt();
+void SetEntryAnimation();
+void DestroySceneWidgetResources();
+void ActivateButtonAndPlaySound();
+extern u32 target_021a2c94; /* enum GraphicsEditTarget */
 
 void CallDestroySceneWidgetResources(void) {
     DestroySceneWidgetResources();
 }
 
-void ClampInt_021e4664(s32 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = arg1;
+/* Clamps *value to [low, high]. */
+void ClampInt_021e4664(s32 *value, s32 low, s32 high) {
+    if (*value < low) {
+        *value = low;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = arg2;
+    if (*value > high) {
+        *value = high;
     }
 }
 
-void ShowPrompt_021e7c58(M2C_UNK arg0, M2C_UNK arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
+/* Button press: activates the touched button and plays its sound. */
+void ShowPrompt_021e7c58(GraphicsEditor *editor, GraphicsWidget *button) {
+    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
 }
 
-void ResetSpriteAt8F28(s32 arg0) {
-    SetEntryAnimation(arg0 + 0x8F28, 0, 0);
+/* Sets animation 0 on the first main control. */
+void ResetSpriteAt8F28(GraphicsEditor *editor) {
+    SetEntryAnimation(&editor->buttons[0], 0, 0);
 }
 
-void FadeOutScreen_021e46d4(s32 arg0) {
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0xE5A8, 0, -0x20, 8, 4);
+/* Slides the panel at 0xE5A8 up by 32 pixels over 8 frames. */
+void FadeOutScreen_021e46d4(GraphicsEditor *editor) {
+    MoveWidgetToAbsolutePositionAlt(&editor->slidePanel, 0, -0x20, 8, 4);
 }
 
-void FadeInScreen_021e46fc(s32 arg0) {
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0xE5A8, 0, 0, 8, 4);
+/* Slides the same panel back to y 0. */
+void FadeInScreen_021e46fc(GraphicsEditor *editor) {
+    MoveWidgetToAbsolutePositionAlt(&editor->slidePanel, 0, 0, 8, 4);
 }
 
+/* Returns 1 for the edit targets 3-5, which edit a part of a background,
+ * object or record slot with a size of their own. */
 s32 IsSceneModeInRange3To5(void) {
-    if ((u32) (target_021a2c94 - 3) <= 2U) {
+    if (target_021a2c94 - GRAPHICS_EDIT_BACKGROUND_PART <= 2U) {
         return 1;
     }
     return 0;
 }
 
-void ClampS8_021e4680(s8 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = (s8) arg1;
+/* Clamps the signed byte *value to [low, high]. */
+void ClampS8_021e4680(s8 *value, s32 low, s32 high) {
+    if (*value < low) {
+        *value = (s8) low;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = (s8) arg2;
+    if (*value > high) {
+        *value = (s8) high;
     }
 }
-

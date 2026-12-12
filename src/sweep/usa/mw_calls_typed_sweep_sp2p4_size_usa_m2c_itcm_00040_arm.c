@@ -7,55 +7,52 @@
 #define ResetMicrogameObject target_01ff90cc
 #define DoNothing_01ff90e0 target_01ff90e0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_engine.h"
 
- ConstructMicrogameRandom();
- ConstructFadeState();
- ConstructArrayElements();
-extern M2C_UNK ResetMicrogameObject;
-extern M2C_UNK DoNothing_01ff90e0;
+void ConstructMicrogameRandom(RandomState *random, int seed);
+void ConstructFadeState(int *timing);
+void ConstructArrayElements(void *array, int count, int size, void *construct, void *destruct);
+/* The MicrogameObject constructor and (empty) destructor. */
+extern int ResetMicrogameObject;
+extern int DoNothing_01ff90e0;
 
-void * ConstructMicrogameRuntime_01ff9bc0(void *arg0) {
-    s32 var_r2;
-    void *temp_r0;
+/* Constructor of MicrogameRuntime: builds the tempo timing block, the 15
+ * objects and the random generator, then sets the defaults: no game or
+ * display yet, tempo 120 and no step counted (beat and firstBeat -1). */
+MicrogameRuntime *ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *runtime) {
+    int slot;
 
-    ConstructFadeState(((void *)arg0) + 8);
-    ConstructArrayElements(((void *)arg0) + 0x50, 0xF, 0x2A14, &ResetMicrogameObject, &DoNothing_01ff90e0);
-    ConstructMicrogameRandom(((void *)arg0) + 0x2779C, 0);
-    var_r2 = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s8 *, 0x24) = 0;
-    M2C_FIELD(arg0, s8 *, 0x25) = 0;
-    M2C_FIELD(arg0, s8 *, 0x26) = 0;
-    M2C_FIELD(arg0, s8 *, 0x27) = 0;
-    M2C_FIELD(arg0, s8 *, 0x28) = 0;
-    M2C_FIELD(arg0, s8 *, 0x29) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0x78;
-    M2C_FIELD(arg0, s8 *, 0x40) = 0;
-    M2C_FIELD(arg0, s8 *, 0x41) = 0;
-    M2C_FIELD(arg0, s8 *, 0x42) = 0;
-    M2C_FIELD(arg0, s8 *, 0x43) = 0;
-    M2C_FIELD(arg0, s8 *, 0x44) = 0;
-    M2C_FIELD(arg0, s8 *, 0x45) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = -1;
-    M2C_FIELD(arg0, s32 *, 0x4C) = -1;
-    M2C_FIELD(arg0, s32 *, 0x277C0) = 0;
+    ConstructFadeState(runtime->clock);
+    ConstructArrayElements(runtime->objects, MICROGAME_OBJECTS, sizeof(MicrogameObject),
+                           &ResetMicrogameObject, &DoNothing_01ff90e0);
+    ConstructMicrogameRandom(&runtime->random, 0);
+    slot = 0;
+    runtime->game = 0;
+    runtime->display = 0;
+    runtime->untimed = 0;
+    runtime->paused = 0;
+    runtime->wasFrozen = 0;
+    runtime->frozen = 0;
+    runtime->screenTouched = 0;
+    runtime->onceEffectPlayed = 0;
+    runtime->time = 0;
+    runtime->timeAfterResult = 0;
+    runtime->tickRemainder = 0;
+    *(int *)runtime->reserved38 = 0;  /* an int that the engine only clears */
+    runtime->tempo = MICROGAME_DEFAULT_TEMPO;
+    runtime->won = 0;
+    runtime->lost = 0;
+    runtime->wonThisTick = 0;
+    runtime->lostThisTick = 0;
+    runtime->flipX = 0;
+    runtime->flipY = 0;
+    runtime->beat = -1;
+    runtime->firstBeat = -1;
+    runtime->sounds.count = 0;
     do {
-        temp_r0 = arg0 + (var_r2 * 4);
-        M2C_FIELD(temp_r0, s32 *, 0x277C4) = 0;
-        var_r2 += 1;
-        M2C_FIELD(temp_r0, s32 *, 0x277E4) = 0;
-    } while (var_r2 < 8);
-    return arg0;
+        runtime->sounds.soundIds[slot] = 0;
+        runtime->sounds.x[slot] = 0;
+        slot += 1;
+    } while (slot < MICROGAME_SOUND_SLOTS);
+    return runtime;
 }
-

@@ -331,7 +331,9 @@ def match_rows():
     return rows
 
 def verify(write_rom,catalog=None,rows=None,regions=None):
-    out = ROOT / "build/matching"
+    # VERIFY_OUT keeps a check run from replacing the objects same_code.py
+    # compares against.
+    out = ROOT / os.environ.get("VERIFY_OUT", "build/matching")
     out.mkdir(parents=True, exist_ok=True)
     if rows is None:
         rows=match_rows()

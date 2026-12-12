@@ -11,55 +11,41 @@
 typedef unsigned int u32;
 typedef short s16;
 typedef unsigned char u8;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 
 extern MusicSong *gMusicSong;
 void SetSpriteAnimationIndex(void *, s16);
 void UpdateAnimationTimer(void *);
 void MemCopyAsm(void *, u32, u32);
 
-#define UNDO_SONG 0x1C9E8      /* copy of gMusicSong for undo */
-#define PICKER_SONG 0x20A64    /* copy taken when a setting picker opens */
-#define PICKER_SONG_SAVED 0x2244B
-#define UNDO_SAVED 0x209E8     /* byte: probably "an undo snapshot exists" */
-#define UNDO_FLAG2 0x209E9     /* byte: cleared by every snapshot */
-#define UNDO_SPRITE 0xCBA4
+#define UNDO_BUTTON widgetsCADC[0]
 
-/* Updates the sprite at UNDO_SPRITE (0x192 if neither undo flag was set,
- * 0x193 if UNDO_FLAG2 was) and marks the snapshot as saved. */
-#define MARK_SNAPSHOT_SAVED()                                         \
-    do {                                                              \
-        if ((scene[UNDO_SAVED] == 0) && (scene[UNDO_FLAG2] == 0)) {   \
-            SetSpriteAnimationIndex(scene + UNDO_SPRITE, 0x192);      \
-        } else if (scene[UNDO_FLAG2] != 0) {                          \
-            SetSpriteAnimationIndex(scene + UNDO_SPRITE, 0x193);      \
-        }                                                             \
-        scene[UNDO_SAVED] = 1;                                        \
-        scene[UNDO_FLAG2] = 0;                                        \
-    } while (0)
+/* Updates the undo button's sprite (0x192 if neither undo nor redo was
+ * available, 0x193 if redo was) and marks undo available and redo not. */
+#define MARK_SNAPSHOT_SAVED()                                                      do {                                                                               if ((scene->undoAvailable == 0) && (scene->redoAvailable == 0)) {                  SetSpriteAnimationIndex(scene->UNDO_BUTTON.image, 0x192);                  } else if (scene->redoAvailable != 0) {                                            SetSpriteAnimationIndex(scene->UNDO_BUTTON.image, 0x193);                  }                                                                              scene->undoAvailable = 1;                                                      scene->redoAvailable = 0;                                                  } while (0)
 
-/* Copies the song to the undo buffer, restarts the animation at 0xcb00 and
- * updates the undo sprite and flags. */
-void SaveSongUndoSnapshot(u8 *scene) {
-    MemCopyAsm(gMusicSong, (u32)(scene + UNDO_SONG), sizeof(MusicSong));
-    UpdateAnimationTimer(scene + 0xCB00);
+/* Copies the song to the undo buffer, restarts the undo button's motion
+ * and updates the undo sprite and flags. */
+void SaveSongUndoSnapshot(ArrangementScene *scene) {
+    MemCopyAsm(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
+    UpdateAnimationTimer(scene->UNDO_BUTTON.motion);
     MARK_SNAPSHOT_SAVED();
 }
 
-/* As SaveSongUndoSnapshot, without restarting the animation. */
-void SaveSongUndoSnapshotNoAnim(u8 *scene) {
-    MemCopyAsm(gMusicSong, (u32)(scene + UNDO_SONG), sizeof(MusicSong));
+/* As SaveSongUndoSnapshot, without restarting the motion. */
+void SaveSongUndoSnapshotNoAnim(ArrangementScene *scene) {
+    MemCopyAsm(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
     MARK_SNAPSHOT_SAVED();
 }
 
 /* As SaveSongUndoSnapshot, but takes the song as it was when the setting
  * picker opened, if that copy was made. */
-void SaveSongUndoSnapshotFromSource(u8 *scene) {
-    if (scene[PICKER_SONG_SAVED] != 0) {
-        MemCopyAsm(scene + PICKER_SONG, (u32)(scene + UNDO_SONG), sizeof(MusicSong));
+void SaveSongUndoSnapshotFromSource(ArrangementScene *scene) {
+    if (scene->pickerSongSaved != 0) {
+        MemCopyAsm(scene->pickerSong, (u32)scene->undoSong, sizeof(MusicSong));
     } else {
-        MemCopyAsm(gMusicSong, (u32)(scene + UNDO_SONG), sizeof(MusicSong));
+        MemCopyAsm(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
     }
-    UpdateAnimationTimer(scene + 0xCB00);
+    UpdateAnimationTimer(scene->UNDO_BUTTON.motion);
     MARK_SNAPSHOT_SAVED();
 }

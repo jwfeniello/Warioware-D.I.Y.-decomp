@@ -6,18 +6,19 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 
-extern s32 target_021a2c24; /* 0: all allowed, 1: none, else per song flags */
+extern s32 target_021a2c24; /* edit lock, MUSIC_EDIT_* */
 extern MusicSong *gMusicSong;
 
-/* Returns 1 if target_021a2c24 is 0, 0 if it is 1, otherwise whether
- * extra[0] of pattern `slot` of gMusicSong is 0. */
-s32 IsArrangementBarEditable(s32 editor, s32 slot) {
-    if (target_021a2c24 == 0) {
+/* Returns 1 if the edit lock is MUSIC_EDIT_UNLOCKED, 0 if it is
+ * MUSIC_EDIT_LOCKED, otherwise whether extra[0] of pattern `slot` of
+ * gMusicSong is 0. The scene is not used. */
+s32 IsArrangementBarEditable(ArrangementScene *scene, s32 slot) {
+    if (target_021a2c24 == MUSIC_EDIT_UNLOCKED) {
         return 1;
     }
-    if (target_021a2c24 == 1) {
+    if (target_021a2c24 == MUSIC_EDIT_LOCKED) {
         return 0;
     }
     /* (u8): retail reads the byte unsigned. */

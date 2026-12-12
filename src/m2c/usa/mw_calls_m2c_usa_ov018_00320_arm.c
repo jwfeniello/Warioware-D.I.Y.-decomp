@@ -15,38 +15,41 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  CopyTilemap();
  SetUpSongGeneratorControls();
  ComposeGeneratedSong();
  ShowSoundSelectionPrompt_021f8ac0();
  ShowSongGeneratorOptionPrompt1();
-extern M2C_UNK target_021a0ae4;
+extern s32 target_021a0ae4;
 
+/* Wrapper for ShowSoundSelectionPrompt_021f8ac0 (the panel stays in r0). */
 void CallShowSoundSelectionPrompt_021f8ac0(void) {
     ShowSoundSelectionPrompt_021f8ac0();
 }
 
+/* Wrapper for ShowSongGeneratorOptionPrompt1 (the panel stays in r0). */
 void CallShowGeneratorOptionPrompt(void) {
     ShowSongGeneratorOptionPrompt1();
 }
 
-void ComposeSongWithCurrentSettings(void *arg0, s32 arg1, s32 arg2) {
-    ComposeGeneratedSong(arg0, arg1, arg2, M2C_FIELD(arg0, u8 *, 0x350E), (s32) M2C_FIELD(arg0, u8 *, 0x350C));
+/* Calls ComposeGeneratedSong with the two choices of the panel. */
+void ComposeSongWithCurrentSettings(SongGeneratorPanel *panel, s32 arg1, s32 arg2) {
+    ComposeGeneratedSong(panel, arg1, arg2, panel->choice350E, (s32) panel->choice350C);
 }
 
-void SetSongGeneratorParams(void *arg0, s32 arg1, s32 arg2, s16 arg3, u16 arg4) {
-    M2C_FIELD(arg0, s32 *, 0xD8) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xDC) = arg2;
-    M2C_FIELD(arg0, s16 *, 0xE0) = arg3;
-    M2C_FIELD(arg0, s16 *, 0xE4) = (s16) (arg4 + 0xFFFFFEC2);
+/* Stores the generator parameters, with animBase = last - 318, and sets up
+ * the controls. */
+void SetSongGeneratorParams(SongGeneratorPanel *panel, s32 paramD8, s32 paramDC, s16 paramE0, u16 animation) {
+    panel->paramD8 = paramD8;
+    panel->paramDC = paramDC;
+    panel->paramE0 = paramE0;
+    panel->animBase = (s16) (animation - 318);
     SetUpSongGeneratorControls();
 }
 
-void LoadSceneResource(s32 arg0) {
-    CopyTilemap(&target_021a0ae4, 2, 1, arg0 + 0xEC);
+/* Copies the panel's tilemap (CopyTilemap(target_021a0ae4, 2, 1, ...)). */
+void LoadSceneResource(SongGeneratorPanel *panel) {
+    CopyTilemap(&target_021a0ae4, 2, 1, panel->tilemap);
 }
-

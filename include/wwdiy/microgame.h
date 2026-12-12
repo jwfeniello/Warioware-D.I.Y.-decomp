@@ -179,7 +179,8 @@ typedef struct MicrogameRuntime {
     int displaySetting;                      // 0x14: passed to Display::update
     u8 reserved18[8];
     u8 sendUpdates;                          // 0x20
-    u8 reserved21[4];
+    u8 reserved21[3];
+    u8 untimed;                              // 0x24: no countdown; see microgame_engine.h
     u8 paused;                               // 0x25
     u8 wasFrozen;                            // 0x26: `frozen` at tick start
     u8 frozen;                               // 0x27: set by effect 3; rules stop

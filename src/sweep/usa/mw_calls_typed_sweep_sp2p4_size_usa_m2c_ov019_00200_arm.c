@@ -8,11 +8,8 @@
 #define SubmitMicrogameObjectPosition target_01ffdcbc
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
  PlaceMicrogameObjectAndUpdate();
  StartMicrogameBoundedMotion();
@@ -21,35 +18,37 @@ typedef unsigned char u8;
 s32 ReadRuleBits();
 s32 ClampUnsigned_021e389c();
 
-void StartEditorObjectMotionPreview(void *arg0) {
-    s32 temp_r0;
-    s32 var_r4;
+/* Starts the motion preview of the selected object on the rule display. In
+ * states 9, 45 and 51 a 3-bit field of the action being edited (at bit 10,
+ * 15 or 12) picks whether the object is placed with flag 1: the flag is set
+ * when the field, clamped to 0-1, is 0. Nothing is shown unless
+ * motionPreview is set. */
+void StartEditorObjectMotionPreview(MicrogameEditor *editor) {
+    s32 placeFlag;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x2B730);
-    var_r4 = 0;
-    switch (temp_r0) {
-    case 0x9:
-        if (ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (arg0 + 0x2B7A0), 0xA, 3), 0, 1) == 0) {
-            var_r4 = 1;
+    placeFlag = 0;
+    switch (editor->state.current) {
+    case 9:
+        if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 10, 3), 0, 1) == 0) {
+            placeFlag = 1;
         }
         break;
-    case 0x2D:
-        if (ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (arg0 + 0x2B7A0), 0xF, 3), 0, 1) == 0) {
-            var_r4 = 1;
+    case 45:
+        if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 15, 3), 0, 1) == 0) {
+            placeFlag = 1;
         }
         break;
-    case 0x33:
-        if (ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (arg0 + 0x2B7A0), 0xC, 3), 0, 1) == 0) {
-            var_r4 = 1;
+    case 51:
+        if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 3), 0, 1) == 0) {
+            placeFlag = 1;
         }
         break;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x2B82C) != 0) {
-        SetControlVisibility((void *) ((M2C_FIELD(arg0, s32 *, 0x2B768) * 0x118) + (s32) (arg0 + 0x5ED20)), 1U);
-        M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x2B768) * 0x118) + (s32) arg0), s32 *, 0x5ED2C) = 0;
-        PlaceMicrogameObjectAndUpdate(arg0 + 0x2B99C, M2C_FIELD(arg0, s32 *, 0x2B768), M2C_FIELD(arg0, s16 *, 0x2B82E), M2C_FIELD(arg0, s16 *, 0x2B830), (s32) M2C_FIELD(arg0, s16 *, 0x2B832), (s32) M2C_FIELD(arg0, s16 *, 0x2B834), var_r4);
-        StartMicrogameBoundedMotion(arg0 + 0x2B99C, M2C_FIELD(arg0, s32 *, 0x2B768));
-        SubmitMicrogameObjectPosition(arg0 + 0x2B99C, M2C_FIELD(arg0, s32 *, 0x2B768), M2C_FIELD(arg0, s32 *, 0x2B7F4), 0);
+    if (editor->motionPreview != 0) {
+        SetControlVisibility(&editor->ruleDisplay.sprites[editor->object], 1U);
+        editor->ruleDisplay.sprites[editor->object].padC = 0;
+        PlaceMicrogameObjectAndUpdate(&editor->runtime, editor->object, editor->areaLeft, editor->areaTop, (s32) editor->areaRight, (s32) editor->areaBottom, placeFlag);
+        StartMicrogameBoundedMotion(&editor->runtime, editor->object);
+        SubmitMicrogameObjectPosition(&editor->runtime, editor->object, editor->previewSpeed, 0);
     }
 }
-

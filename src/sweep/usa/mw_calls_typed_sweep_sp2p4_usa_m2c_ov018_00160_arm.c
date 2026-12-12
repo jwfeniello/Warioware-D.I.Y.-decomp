@@ -12,7 +12,7 @@
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 
 SetControlVisibility();
 MoveWidgetToAbsolutePositionAlt();
@@ -25,10 +25,10 @@ s32 IsSoundOptionFlag3Clear();
 
 /* Unless IsSoundOptionFlag3Clear returns 0: saves an undo snapshot and flips
  * the song's option flag, based on GetCurrentSoundSelectionValue (nonzero
- * clears it, zero sets it), updating the button, its prompt text, the two
- * controls at 0xda14/0xdb84 and the widget at 0xd5c4. Then stores the new
- * GetCurrentSoundSelectionValue at 0x1c5e8. */
-void ToggleSongOptionButton(u8 *scene, void *button) {
+ * clears it, zero sets it), updating the button, its prompt text, which of
+ * widgetsCE94[8] and [9] is shown and the position of widgetsCE94[5]. Then
+ * stores the new value in timing.option. */
+void ToggleSongOptionButton(ArrangementScene *scene, MusicWidget *button) {
     if (IsSoundOptionFlag3Clear() == 0) {
         return;
     }
@@ -37,16 +37,16 @@ void ToggleSongOptionButton(u8 *scene, void *button) {
         ActivateButtonAndPlaySound(scene, button, 0, 3, 0);
         AnimatePromptTextFromTable(scene, button, 1, 0);
         gMusicSong->option = 0;
-        SetControlVisibility(scene + 0xDA14, 1);
-        SetControlVisibility(scene + 0xDB84, 0);
-        MoveWidgetToAbsolutePositionAlt(scene + 0xD5C4, 0xA2, -0x15, 8, 4);
+        SetControlVisibility(&scene->widgetsCE94[8], 1);
+        SetControlVisibility(&scene->widgetsCE94[9], 0);
+        MoveWidgetToAbsolutePositionAlt(&scene->widgetsCE94[5], 0xA2, -0x15, 8, 4);
     } else {
         ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
         AnimatePromptTextFromTable(scene, button, 0, 0);
         gMusicSong->option = 1;
-        SetControlVisibility(scene + 0xDA14, 0);
-        SetControlVisibility(scene + 0xDB84, 1);
-        MoveWidgetToAbsolutePositionAlt(scene + 0xD5C4, 0xA2, 0xB, 8, 4);
+        SetControlVisibility(&scene->widgetsCE94[8], 0);
+        SetControlVisibility(&scene->widgetsCE94[9], 1);
+        MoveWidgetToAbsolutePositionAlt(&scene->widgetsCE94[5], 0xA2, 0xB, 8, 4);
     }
-    *(s32 *)(scene + 0x1C5E8) = GetCurrentSoundSelectionValue(scene);
+    scene->timing.option = GetCurrentSoundSelectionValue(scene);
 }

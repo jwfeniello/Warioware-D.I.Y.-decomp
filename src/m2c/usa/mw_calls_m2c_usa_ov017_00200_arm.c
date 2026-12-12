@@ -21,93 +21,88 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- StopSoundHandle_02005be0();
- SetControlVisibility();
- MoveWidgetToAbsolutePositionAlt();
- SetEntryAnimation();
- GetObjectAnimationByte16();
- _s32_div_f();
- ClampInt_021e4664();
- HandleGraphicsToolOptionButton();
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2bcc;
-extern s32 target_021a2c8c;
+void StopSoundHandle_02005be0();
+void SetControlVisibility();
+void MoveWidgetToAbsolutePositionAlt();
+void SetEntryAnimation();
+s32 GetObjectAnimationByte16();
+s32 _s32_div_f();
+void ClampInt_021e4664();
+void HandleGraphicsToolOptionButton();
+extern GraphicsAppState target_021cad24;
+extern s32 target_021a2bcc; /* object being edited */
+extern s32 target_021a2c8c; /* its animation */
 extern s32 target_021f5c98();
 extern s32 target_021f5cb8();
-extern u32 target_021a2c88;
+extern u32 target_021a2c88; /* frame being edited */
 
-void ProcessFieldB318(s32 arg0) {
-    HandleGraphicsToolOptionButton(arg0, arg0 + 0xB318);
+/* Runs the tool option handler for main control 25. */
+void ProcessFieldB318(GraphicsEditor *editor) {
+    HandleGraphicsToolOptionButton(editor, &editor->buttons[25]);
 }
 
-void StopSoundHandle_021f51c8(s32 arg0) {
-    StopSoundHandle_02005be0(arg0 + 0x2B6C, 0);
+/* Stops the tool sound. */
+void StopSoundHandle_021f51c8(GraphicsEditor *editor) {
+    StopSoundHandle_02005be0(&editor->toolSound, 0);
 }
 
-s32 GetClampedRowOffsetY(void *arg0) {
-    s32 sp0;
-    s32 temp_r1_2;
-    s32 temp_r2;
-    u32 temp_r1;
+/* Converts a y offset from the view centre to a canvas row
+ * (DivideRowOffsetY) and clamps it to the drawable rows, which are centred
+ * in the surface. */
+s32 GetClampedRowOffsetY(GraphicsEditor *editor, s32 y) {
+    s32 row;
+    s32 margin;
+    s32 height;
 
-    sp0 = (s32) target_021f5cb8();
-    temp_r2 = M2C_FIELD(arg0, s32 *, 0x1DD58);
-    temp_r1 = temp_r2 - M2C_FIELD(arg0, s32 *, 0x1DD60);
-    temp_r1_2 = temp_r1 + (temp_r1 >> 0x1F);
-    ClampInt_021e4664(&sp0, temp_r1_2 >> 1, (temp_r2 - (temp_r1_2 >> 1)) - 1);
-    return sp0;
+    row = target_021f5cb8(editor, y);
+    height = editor->canvasHeight;
+    margin = (height - editor->imageHeight) / 2;
+    ClampInt_021e4664(&row, margin, height - margin - 1);
+    return row;
 }
 
-void DivideRowOffsetX(void *arg0, s32 arg1) {
-    s32 temp_r3;
+/* Converts an x offset from the view centre (in screen pixels) to a canvas
+ * column: (scrollX * zoom + x) / zoom. */
+s32 DivideRowOffsetX(GraphicsEditor *editor, s32 x) {
+    s32 zoom;
 
-    temp_r3 = M2C_FIELD(arg0, s32 *, 0x1DD84);
-    _s32_div_f((M2C_FIELD(arg0, s32 *, 0x1DD64) * temp_r3) + arg1, temp_r3);
+    zoom = editor->zoom;
+    return _s32_div_f((editor->scrollX * zoom) + x, zoom);
 }
 
-void UpdateFrameIndicator(s32 arg0) {
-    M2C_UNK var_r1;
-    M2C_UNK var_r1_2;
-    s32 temp_r4;
+/* Shows the frame being edited and the frame count of its animation, moves
+ * the frame marker, and shows the frame step buttons when there are at
+ * least two frames. */
+void UpdateFrameIndicator(GraphicsEditor *editor) {
+    s32 frameCount;
 
-    temp_r4 = GetObjectAnimationByte16(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, target_021a2c8c);
-    SetEntryAnimation(arg0 + 0xC0E0, 0U, target_021a2c88);
-    SetEntryAnimation(arg0 + 0xC3C0, 0U, temp_r4 - 1);
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0xC250, (s16) ((target_021a2c88 * 0xC) + 0xB2), 0x43, 8, 4);
-    if (temp_r4 >= 2) {
-        var_r1 = 1;
-    } else {
-        var_r1 = 0;
-    }
-    SetControlVisibility(arg0 + 0xCF40, var_r1);
-    if (temp_r4 >= 2) {
-        var_r1_2 = 1;
-    } else {
-        var_r1_2 = 0;
-    }
-    SetControlVisibility(arg0 + 0xD0B0, var_r1_2);
+    frameCount = GetObjectAnimationByte16(target_021cad24.game, target_021a2bcc, target_021a2c8c);
+    SetEntryAnimation(&editor->frameWidgets[FRAME_NUMBER], 0U, target_021a2c88);
+    SetEntryAnimation(&editor->frameWidgets[FRAME_COUNT], 0U, frameCount - 1);
+    MoveWidgetToAbsolutePositionAlt(&editor->frameWidgets[FRAME_MARKER], (s16) ((target_021a2c88 * 0xC) + 0xB2), 0x43, 8, 4);
+    SetControlVisibility(&editor->frameWidgets[FRAME_STEP_BUTTONS], frameCount >= 2);
+    SetControlVisibility(&editor->frameWidgets[FRAME_STEP_BUTTONS + 1], frameCount >= 2);
 }
 
-s32 GetClampedRowOffsetX(void *arg0) {
-    s32 sp0;
-    s32 temp_r1_2;
-    s32 temp_r2;
-    u32 temp_r1;
+/* The x counterpart of GetClampedRowOffsetY. */
+s32 GetClampedRowOffsetX(GraphicsEditor *editor, s32 x) {
+    s32 column;
+    s32 margin;
+    s32 width;
 
-    sp0 = (s32) target_021f5c98();
-    temp_r2 = M2C_FIELD(arg0, s32 *, 0x1DD54);
-    temp_r1 = temp_r2 - M2C_FIELD(arg0, s32 *, 0x1DD5C);
-    temp_r1_2 = temp_r1 + (temp_r1 >> 0x1F);
-    ClampInt_021e4664(&sp0, temp_r1_2 >> 1, (temp_r2 - (temp_r1_2 >> 1)) - 1);
-    return sp0;
+    column = target_021f5c98(editor, x);
+    width = editor->canvasWidth;
+    margin = (width - editor->imageWidth) / 2;
+    ClampInt_021e4664(&column, margin, width - margin - 1);
+    return column;
 }
 
-void DivideRowOffsetY(void *arg0, s32 arg1) {
-    s32 temp_r3;
+/* The y counterpart of DivideRowOffsetX: (scrollY * zoom + y) / zoom. */
+s32 DivideRowOffsetY(GraphicsEditor *editor, s32 y) {
+    s32 zoom;
 
-    temp_r3 = M2C_FIELD(arg0, s32 *, 0x1DD84);
-    _s32_div_f((M2C_FIELD(arg0, s32 *, 0x1DD68) * temp_r3) + arg1, temp_r3);
+    zoom = editor->zoom;
+    return _s32_div_f((editor->scrollY * zoom) + y, zoom);
 }
-

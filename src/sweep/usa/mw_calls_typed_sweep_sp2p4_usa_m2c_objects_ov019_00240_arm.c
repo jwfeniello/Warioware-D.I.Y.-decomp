@@ -4,19 +4,16 @@
 #define PositionEditorPanel_022041c0 target_022041c0
 #define PositionEditorList target_02203818
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
 M2C_UNK PositionEditorPanel_022041c0();
-extern M2C_UNK target_020bfc00;
+extern EditorCallback target_020bfc00;   /* the empty callback */
 void PositionEditorList();
 
-void PositionEditorListAndPanel(void *arg0) {
-    PositionEditorList();
-    PositionEditorPanel_022041c0(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+/* Positions the list, then the panel with no finish callback. */
+void PositionEditorListAndPanel(MicrogameEditor *editor) {
+    PositionEditorList(editor);
+    PositionEditorPanel_022041c0(editor, target_020bfc00);
 }
-

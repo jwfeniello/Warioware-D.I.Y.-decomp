@@ -12,25 +12,26 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- LoadTwoResources();
- FillTilemapRange();
- LoadScreenTilemap();
- DrawNumber();
- ClearTopScreenTilemap();
+void LoadTwoResources();
+void FillTilemapRange();
+void LoadScreenTilemap();
+void DrawNumber();
+void ClearTopScreenTilemap();
 extern M2C_UNK target_021a0ad0;
 extern M2C_UNK target_021a0b0c;
-extern M2C_UNK target_021cad24;
+extern GraphicsAppState target_021cad24;
 extern M2C_UNK target_02206ca4;
 extern M2C_UNK target_02206de4;
 u32 GetFreeObjectTileCount();
 
-void DrawFrameSizePickerTilemap_021fe378(M2C_UNK arg0) {
+/* Loads the frame size picker's top screen tilemap and draws the number of
+ * free object tiles on it. */
+void DrawFrameSizePickerTilemap_021fe378(GraphicsObjectMenu *menu) {
     LoadTwoResources(&target_02206ca4);
     LoadScreenTilemap(&target_021a0ad0, &target_02206de4, 0, 0);
     FillTilemapRange(&target_021a0b0c, 0);
-    DrawNumber(&target_021a0ad0, 0x17, 6, GetFreeObjectTileCount(M2C_FIELD(&target_021cad24, s32 *, 0xB2C)), 3, 0xF);
-    ClearTopScreenTilemap(arg0);
+    DrawNumber(&target_021a0ad0, 0x17, 6, GetFreeObjectTileCount(target_021cad24.game), 3, 0xF);
+    ClearTopScreenTilemap(menu);
 }
-

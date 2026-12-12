@@ -5,20 +5,26 @@
 #define CopyMicrogameRuleEntries target_02030054
 #define CopyObjectRuleAction target_0203013c
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef s32 M2C_UNK;
 
  CopyMicrogameRuleEntries();
  CopyObjectRuleAction();
+/* data_021b5d24 is the game being edited; data_021c5d24 points at another
+ * copy of the game data, probably the one the editor was opened with. */
 extern M2C_UNK target_021b5d24;
 extern s32 target_021c5d24;
 
-void LoadMicrogameArchiveEntry_021e0270(s32 arg0, s32 arg1, s32 arg2) {
-    CopyMicrogameRuleEntries((s32) &target_021b5d24, (void *) target_021c5d24, arg1, arg1, arg2);
+/* Copies rule `rule` of `object` from the copy at data_021c5d24 back into
+ * the edited game (CopyMicrogameRuleEntries(game, from, src, dst, rule)).
+ * The source object is also passed as the destination. */
+void LoadMicrogameArchiveEntry_021e0270(s32 editor, s32 object, s32 rule) {
+    CopyMicrogameRuleEntries((s32) &target_021b5d24, (void *) target_021c5d24, object, object, rule);
 }
 
-void CopyObjectRuleActionToSave(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    CopyObjectRuleAction((s32) &target_021b5d24, (void *) target_021c5d24, arg1, arg1, arg2, arg3);
+/* Copies one action of a rule of `object` from the copy at data_021c5d24
+ * back into the edited game (CopyObjectRuleAction(game, from, src, dst, rule,
+ * action)). */
+void CopyObjectRuleActionToSave(s32 editor, s32 object, s32 rule, s32 action) {
+    CopyObjectRuleAction((s32) &target_021b5d24, (void *) target_021c5d24, object, object, rule, action);
 }
-

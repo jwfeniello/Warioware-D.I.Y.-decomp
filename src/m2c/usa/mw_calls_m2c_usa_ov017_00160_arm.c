@@ -15,59 +15,65 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- SetSceneDirtyFlag();
- DrawSpriteText_020376c4();
- RefreshGraphicsSelectionView();
-extern M2C_UNK target_021cad24;
-extern s16 target_020c0b5c;
-extern s32 target_021a2bcc;
-extern s32 target_021a2c8c;
+void SetSceneDirtyFlag();
+void DrawSpriteText_020376c4();
+void RefreshGraphicsSelectionView();
+extern GraphicsAppState target_021cad24;
+extern s16 target_020c0b5c; /* tool to start with next time */
+extern s32 target_021a2bcc; /* object being edited */
+extern s32 target_021a2c8c; /* its animation */
 s32 GetObjectNameString();
 
-void ClampInt_021f17f0(s32 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = arg1;
+/* Clamps *value to [low, high]. */
+void ClampInt_021f17f0(s32 *value, s32 low, s32 high) {
+    if (*value < low) {
+        *value = low;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = arg2;
+    if (*value > high) {
+        *value = high;
     }
 }
 
-void SaveSelectionAndExitScene(void *arg0) {
-    target_020c0b5c = M2C_FIELD(arg0, s16 *, 0x2C62);
-    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
+/* Remembers the current tool and marks the scene dirty. */
+void SaveSelectionAndExitScene(GraphicsEditor *editor) {
+    target_020c0b5c = editor->toolGroup.selected;
+    SetSceneDirtyFlag(editor->sceneManager);
 }
 
-void HideGraphicsEditorPanels(void *arg0) {
+/* Refreshes the selection view, then sets the active bit of button group
+ * 0x5950 and clears it on the colour group and six other controls. */
+void HideGraphicsEditorPanels(GraphicsEditor *editor) {
     RefreshGraphicsSelectionView();
-    M2C_FIELD(arg0, u8 *, 0x597C) = (u8) ((M2C_FIELD(arg0, u8 *, 0x597C) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0x6578) = (u8) (M2C_FIELD(arg0, u8 *, 0x6578) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x7AB8) = (u8) (M2C_FIELD(arg0, u8 *, 0x7AB8) & ~1);
-    M2C_FIELD(arg0, u8 *, 0xAD84) = (u8) (M2C_FIELD(arg0, u8 *, 0xAD84) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x9684) = (u8) (M2C_FIELD(arg0, u8 *, 0x9684) & ~1);
-    M2C_FIELD(arg0, u8 *, 0xAAA4) = (u8) (M2C_FIELD(arg0, u8 *, 0xAAA4) & ~1);
-    M2C_FIELD(arg0, u8 *, 0xAC14) = (u8) (M2C_FIELD(arg0, u8 *, 0xAC14) & ~1);
+    editor->group5950.active = 1;
+    editor->colorGroup.active = 0;
+    editor->widget7A8C.active = 0;
+    editor->buttons[21].active = 0;
+    editor->buttons[5].active = 0;
+    editor->buttons[19].active = 0;
+    editor->buttons[20].active = 0;
 }
 
-void DrawSelectedObjectName_021f29d0(s32 arg0) {
-    DrawSpriteText_020376c4(arg0 + 0xBF70, GetObjectNameString(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, target_021a2c8c), 0xE);
+/* Draws the name of the animation being edited into frame widget 1. */
+void DrawSelectedObjectName_021f29d0(GraphicsEditor *editor) {
+    DrawSpriteText_020376c4(&editor->frameWidgets[FRAME_NAME_LABEL], GetObjectNameString(target_021cad24.game, target_021a2bcc, target_021a2c8c), 0xE);
 }
 
-void ShowGraphicsModeControls_NoCursor(void *arg0) {
+/* Like HideGraphicsEditorPanels with group 0x5D20 in place of 0x5950, and
+ * also sets the active bit of main controls 11-15. */
+void ShowGraphicsModeControls_NoCursor(GraphicsEditor *editor) {
     RefreshGraphicsSelectionView();
-    M2C_FIELD(arg0, u8 *, 0x5D4C) = (u8) ((M2C_FIELD(arg0, u8 *, 0x5D4C) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0x6578) = (u8) (M2C_FIELD(arg0, u8 *, 0x6578) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x7AB8) = (u8) (M2C_FIELD(arg0, u8 *, 0x7AB8) & ~1);
-    M2C_FIELD(arg0, u8 *, 0xAD84) = (u8) (M2C_FIELD(arg0, u8 *, 0xAD84) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x9684) = (u8) (M2C_FIELD(arg0, u8 *, 0x9684) & ~1);
-    M2C_FIELD(arg0, u8 *, 0xAAA4) = (u8) (M2C_FIELD(arg0, u8 *, 0xAAA4) & ~1);
-    M2C_FIELD(arg0, u8 *, 0xAC14) = (u8) (M2C_FIELD(arg0, u8 *, 0xAC14) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x9F24) = (u8) ((M2C_FIELD(arg0, u8 *, 0x9F24) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0xA094) = (u8) ((M2C_FIELD(arg0, u8 *, 0xA094) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0xA204) = (u8) ((M2C_FIELD(arg0, u8 *, 0xA204) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0xA374) = (u8) ((M2C_FIELD(arg0, u8 *, 0xA374) & ~1) | 1);
-    M2C_FIELD(arg0, u8 *, 0xA4E4) = (u8) ((M2C_FIELD(arg0, u8 *, 0xA4E4) & ~1) | 1);
+    editor->group5D20.active = 1;
+    editor->colorGroup.active = 0;
+    editor->widget7A8C.active = 0;
+    editor->buttons[21].active = 0;
+    editor->buttons[5].active = 0;
+    editor->buttons[19].active = 0;
+    editor->buttons[20].active = 0;
+    editor->buttons[11].active = 1;
+    editor->buttons[12].active = 1;
+    editor->buttons[13].active = 1;
+    editor->buttons[14].active = 1;
+    editor->buttons[15].active = 1;
 }
-

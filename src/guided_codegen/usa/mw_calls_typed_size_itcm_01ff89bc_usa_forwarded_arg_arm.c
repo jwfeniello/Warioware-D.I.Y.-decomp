@@ -3,39 +3,38 @@
 #define SetCanvasPixel itcm_01ff89bc_usa_forwarded_arg
 #define GetTilePixelAddress target_020080c8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/canvas.h"
 
-u8 * GetTilePixelAddress();
+unsigned char *GetTilePixelAddress(CanvasSurface *surface, int x, int y);
 
-void SetCanvasPixel(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
-    u8 temp_r1;
-    volatile u8 *temp_r0;
+/* Sets pixel (x, y) of the surface to `color`; points outside the clip
+ * rectangle are ignored. A 4-bit surface holds even x in the low nibble. The
+ * pixel pointer is volatile because the plain form compiles differently. */
+void SetCanvasPixel(CanvasSurface *surface, int x, int y, unsigned char color) {
+    unsigned char pair;
+    volatile unsigned char *address;
 
-    if (arg1 < (s32) M2C_FIELD(arg0, s32 *, 0x18)) {
+    if (x < surface->clipLeft) {
         return;
     }
-    if (arg1 >= (s32) M2C_FIELD(arg0, s32 *, 0x1C)) {
+    if (x >= surface->clipRight) {
         return;
     }
-    if (arg2 < (s32) M2C_FIELD(arg0, s32 *, 0x20)) {
+    if (y < surface->clipTop) {
         return;
     }
-    if (arg2 >= (s32) M2C_FIELD(arg0, s32 *, 0x24)) {
+    if (y >= surface->clipBottom) {
         return;
     }
-    temp_r0 = GetTilePixelAddress(arg0, arg1);
-    if (M2C_FIELD(arg0, u16 *, 0x14) == 0) {
-        temp_r1 = *temp_r0;
-        if (arg1 & 1) {
-            *temp_r0 = (temp_r1 & 0xF) + (arg3 * 0x10);
+    address = GetTilePixelAddress(surface, x, y);
+    if (surface->format == CANVAS_4BPP) {
+        pair = *address;
+        if (x & 1) {
+            *address = (pair & 0xF) + (color * 0x10);
         } else {
-            *temp_r0 = (temp_r1 & 0xF0) + arg3;
+            *address = (pair & 0xF0) + color;
         }
         return;
     }
-    *temp_r0 = arg3;
+    *address = color;
 }

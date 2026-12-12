@@ -1,7 +1,12 @@
 // Hand-written assembly routine, transcribed from the retail code.
+//
+// The NitroSDK interrupt handler, OS_IrqHandler (os_irqHandler.c), kept in
+// ITCM. If IME is on, it takes the lowest-numbered pending and enabled
+// interrupt in IE & IF, acknowledges it in IF, and jumps to its entry in the
+// DTCM interrupt table with the return address set to the thread switch.
 extern "C" {
-extern unsigned char target_01ffdf44[];
-extern unsigned char target_027e0000[];
+extern unsigned char target_01ffdf44[];  // OS_IrqHandler_ThreadSwitch
+extern unsigned char target_027e0000[];  // OS_IRQTable (DTCM)
 }
 
 extern "C" asm void itcm_01ffdedc_usa_asm(void) {

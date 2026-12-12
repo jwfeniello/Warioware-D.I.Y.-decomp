@@ -1,9 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FindMicrogameObjectContact itcm_01ffd500_usa_FindMicrogameObjectContact
 /* NAMES END */
-// Finds an object touching `object`, skipping objects linked to it by the
-// rule flags and objects parked off screen. Stores its index in `found`.
-#include "wwdiy/microgame.h"
+#include "wwdiy/microgame_engine.h"
 
 #define IsObjectSlotUsed target_02030964
 #define TestMicrogameObjectOverlap target_01ff97f0
@@ -12,13 +10,15 @@ int IsObjectSlotUsed(u8 *game, int object),
     TestMicrogameObjectOverlap(MicrogameObject *, u8 *game, MicrogameObject *, int);
 }
 
+// Finds an object touching `object`, skipping `object` itself, the objects
+// that hang from it (ruleFlags) and objects parked off screen. Stores the
+// index in `found` (if not null) and returns 1, or returns 0.
 extern "C" int FindMicrogameObjectContact(MicrogameRuntime *runtime,
-                                                            int object,
-                                                            int *found) {
+                                          int object, int *found) {
   int mask = 1 << object;
   MicrogameObject *objects = runtime->objects;
   MicrogameObject *subject = &objects[object];
-  for (int i = 0; i < 15; ++i) {
+  for (int i = 0; i < MICROGAME_OBJECTS; ++i) {
     if (runtime->ruleFlags[i] & mask)
       continue;
     if (!IsObjectSlotUsed(runtime->game, i))

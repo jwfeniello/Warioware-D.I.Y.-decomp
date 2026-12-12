@@ -5,36 +5,37 @@
 #define RestartMicrogameRuntime target_01ff9d5c
 #define PositionObjectSpriteOverlays target_02033068
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
 M2C_UNK RestartMicrogameRuntime();
 M2C_UNK SetControlVisibility();
 M2C_UNK PositionObjectSpriteOverlays();
-extern M2C_UNK target_020bfc00;
+extern EditorCallback target_020bfc00;   /* the empty callback */
 
-void ResetEditorPreviewControls(void *arg0) {
-    s32 var_r1;
-    s32 var_r7;
+/* Restarts the preview runtime, repositions the overlays of every object
+ * sprite on the stage display, hides control 6 of the group at 0x6488, shows
+ * the first-tab panel only on tab 0, ends the panel transition and clears
+ * the scene's finish callback. */
+void ResetEditorPreviewControls(MicrogameEditor *editor) {
+    s32 showFirstTab;
+    s32 object;
 
-    RestartMicrogameRuntime(arg0 + 0x2B99C);
-    var_r7 = 0;
+    RestartMicrogameRuntime(&editor->runtime);
+    object = 0;
     do {
-        PositionObjectSpriteOverlays((var_r7 * 0x118) + (arg0 + 0x5DB98));
-        var_r7 += 1;
-    } while (var_r7 < 0xF);
-    SetControlVisibility(arg0 + 0x6D28, 0);
-    if (M2C_FIELD(arg0, s32 *, 0x2B744) == 0) {
-        var_r1 = 1;
+        PositionObjectSpriteOverlays(&editor->stageDisplay.sprites[object]);
+        object += 1;
+    } while (object < EDITOR_OBJECTS);
+    SetControlVisibility(&editor->controls6488[6], 0);
+    if (editor->tab == 0) {
+        showFirstTab = 1;
     } else {
-        var_r1 = 0;
+        showFirstTab = 0;
     }
-    SetControlVisibility(arg0 + 0x7BC8, var_r1);
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    M2C_FIELD(arg0, Copy2 *, 0xec) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    SetControlVisibility(&editor->firstTabPanel, showFirstTab);
+    editor->control.flags = (u8) (editor->control.flags & ~CONTROL_BUSY);
+    editor->control.onFinish = target_020bfc00;
 }
-

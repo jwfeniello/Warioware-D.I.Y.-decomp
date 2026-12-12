@@ -13,13 +13,11 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern MusicCallback target_020bfc00; /* empty callback */
 extern M2C_UNK target_02207e0c;
 s32 DestroySoundHandle(void *);
 s32 DestructWidget_02012898(void *);
@@ -31,27 +29,28 @@ void * ConstructWidgetList_02011758(void *);
 void ConstructImageBuffer(void *);
 void ConstructArrayElements(void *, s32, s32, void *, void *);
 
-void * ConstructSoundMenuControl_021de6f0(void *arg0) {
+/* Constructor of the instrument picker panel. ConstructMenuControlBase is
+ * called without an argument: `picker` is still in r0. */
+MusicInstrumentPicker *ConstructSoundMenuControl_021de6f0(MusicInstrumentPicker *picker) {
     ConstructMenuControlBase();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_02207e0c;
-    ConstructImageBuffer(arg0 + 0xD8);
-    ConstructImageBuffer(arg0 + 0x100);
-    ConstructImageBuffer(arg0 + 0x128);
-    ConstructArrayElements(arg0 + 0x150, 0xE, 0x28, ConstructImageBuffer, DestructImageBuffer);
-    ConstructMenuControlBaseB(arg0 + 0x380);
-    ConstructArrayElements(arg0 + 0x458, 0x28, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(arg0 + 0x3DD8);
-    ConstructArrayElements(arg0 + 0x3EB0, 0x2F, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructArrayElements(arg0 + 0x8240, 4, 8, InitSoundHandle, DestroySoundHandle);
-    InitSoundHandle(arg0 + 0x8260);
-    M2C_FIELD(arg0, s32 *, 0x8268) = 0;
-    M2C_FIELD(arg0, s32 *, 0x826C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x8274) = 0;
-    M2C_FIELD(arg0, s8 *, 0x8275) = 0;
-    M2C_FIELD(arg0, s8 *, 0x8276) = 1;
-    M2C_FIELD(arg0, s32 *, 0x8278) = 0x10;
-    M2C_FIELD(arg0, Copy2 *, 0x827c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0x8284) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    return arg0;
+    *(M2C_UNK **)&picker->base = &target_02207e0c; /* probably the vtable */
+    ConstructImageBuffer(picker->images[0]);
+    ConstructImageBuffer(picker->images[1]);
+    ConstructImageBuffer(picker->images[2]);
+    ConstructArrayElements(picker->images[3], 14, 0x28, ConstructImageBuffer, DestructImageBuffer);
+    ConstructMenuControlBaseB(&picker->list380);
+    ConstructArrayElements(picker->widgets458, 40, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&picker->list3DD8);
+    ConstructArrayElements(picker->widgets3EB0, 47, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(picker->sounds, MUSIC_MELODIC_TRACKS, 8, InitSoundHandle, DestroySoundHandle);
+    InitSoundHandle(&picker->sounds[MUSIC_RHYTHM_TRACK]);
+    picker->song = 0;
+    picker->pattern = 0;
+    picker->instrument = 0;
+    picker->instrument8275 = 0;
+    picker->demoPlaying = 1;
+    picker->demoStep = 0x10;
+    picker->onInstrumentSelect = target_020bfc00;
+    picker->onGroupSelect = target_020bfc00;
+    return picker;
 }
-

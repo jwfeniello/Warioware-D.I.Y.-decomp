@@ -5,46 +5,57 @@
 #define HasAnyRuleSet target_0202e370
 #define IsObjectRuleBitsNonZero target_0202e4c4
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
 extern M2C_UNK target_021cad24;
 extern s32 HasAnyRuleSet();
 extern s32 IsObjectRuleBitsNonZero();
-extern s32 target_021a2c24;
+extern s32 target_021a2c24;   /* edit session; see EDIT_SESSION_LESSON */
 
-s32 IsEditorFeatureUnlocked_AnyRuleSet(s32 arg0, s32 arg1) {
+/* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
+ * The relocation names data_021cad24, so it is addressed from there. */
+#define EDITED_GAME (*(u8 **)((u8 *)&target_021cad24 + 0xB2C))
+/* Game byte that locks every rule part when nonzero. */
+#define GAME_LOCKED 0xE615
+
+/* Lock tests: they return 1 when a rule part may not be edited. Edit
+ * session 0 locks nothing and session 1 locks everything; a game with
+ * GAME_LOCKED set is locked; in a lesson a part is locked unless the
+ * lesson's rule bits mark it. */
+
+/* Whether the rules of `object` are locked (HasAnyRuleSet). */
+s32 IsEditorFeatureUnlocked_AnyRuleSet(MicrogameEditor *editor, s32 object) {
     if (target_021a2c24 == 0) {
         return 0;
     }
     if (target_021a2c24 == 1) {
         return 1;
     }
-    if (M2C_FIELD(M2C_FIELD(&target_021cad24, void **, 0xB2C), u8 *, 0xE615) != 0) {
+    if (EDITED_GAME[GAME_LOCKED] != 0) {
         return 1;
     }
-    if ((target_021a2c24 == 4) && (HasAnyRuleSet((s32) (M2C_FIELD(&target_021cad24, void **, 0xB2C) + 0xBB89), arg1) == 0)) {
+    if ((target_021a2c24 == EDIT_SESSION_LESSON) && (HasAnyRuleSet((s32) (EDITED_GAME + GAME_RULES), object) == 0)) {
         return 1;
     }
     return 0;
 }
 
-s32 IsEditorFeatureUnlocked_ObjectRuleBits(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Whether condition `condition` of a rule is locked (IsObjectRuleBitsNonZero). */
+s32 IsEditorFeatureUnlocked_ObjectRuleBits(MicrogameEditor *editor, s32 object, s32 rule, s32 condition) {
     if (target_021a2c24 == 0) {
         return 0;
     }
     if (target_021a2c24 == 1) {
         return 1;
     }
-    if (M2C_FIELD(M2C_FIELD(&target_021cad24, void **, 0xB2C), u8 *, 0xE615) != 0) {
+    if (EDITED_GAME[GAME_LOCKED] != 0) {
         return 1;
     }
-    if ((target_021a2c24 == 4) && (IsObjectRuleBitsNonZero((s32) (M2C_FIELD(&target_021cad24, void **, 0xB2C) + 0xBB89), arg1, arg2, arg3) == 0)) {
+    if ((target_021a2c24 == EDIT_SESSION_LESSON) && (IsObjectRuleBitsNonZero((s32) (EDITED_GAME + GAME_RULES), object, rule, condition) == 0)) {
         return 1;
     }
     return 0;
 }
-

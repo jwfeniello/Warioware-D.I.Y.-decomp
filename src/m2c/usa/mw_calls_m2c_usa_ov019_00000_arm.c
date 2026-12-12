@@ -30,11 +30,10 @@
 #define PrepareLessonTemplateRules target_0220672c
 #define GetMenuSlotStateSecondary target_0202a4fc
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
  SetPairAndClear();
  MoveWidgetToAbsolutePositionAlt();
@@ -60,130 +59,139 @@ typedef s32 M2C_UNK;
 extern M2C_UNK target_021a2d24;
 extern M2C_UNK target_021b5d24;
 extern M2C_UNK target_021cad24;
-extern s32 target_021a2c24;
+extern s32 target_021a2c24;   /* EDIT_SESSION_LESSON while a lesson runs */
 extern s32 target_021c5d24;
 extern u8 target_021a2b70;
 s32 GetMenuSlotStateSecondary();
 
-void RefreshEditorModePanelA(void *arg0) {
-    s32 temp_r2;
-    s32 temp_r5;
-    s32 temp_r5_2;
-    s32 temp_r6;
-    s32 temp_r6_2;
+/* Redraws the panel of the current state: the rule list (EDITOR_OBJECT_RULE),
+ * the rule items (EDITOR_RULE_ITEM), the win-condition groups
+ * (EDITOR_WIN_GROUP) or the win conditions of a group (EDITOR_WIN_CONDITION).
+ * The two list states keep their scroll across the redraw. Ends the panel
+ * transition (CONTROL_BUSY). RefreshEditorModePanelB is the same code. */
+void RefreshEditorModePanelA(MicrogameEditor *editor) {
+    s32 scroll;
+    s32 scrollTarget;
 
-    temp_r2 = M2C_FIELD(arg0, s32 *, 0x2B730);
-    switch (temp_r2) {
-    case 0x1:
+    switch (editor->state.current) {
+    case EDITOR_OBJECT_RULE:
         DrawMenuRowMessages_021f6a54();
-        LoadEditorModePanelTilemapA(arg0);
-        RefreshObjectSlotEditButtons(arg0);
+        LoadEditorModePanelTilemapA(editor);
+        RefreshObjectSlotEditButtons(editor);
         break;
-    case 0xD:
-        temp_r5 = M2C_FIELD(arg0, s32 *, 0x2B858);
-        temp_r6 = M2C_FIELD(arg0, s32 *, 0x2B85C);
-        target_021f1b0c(arg0, 0, 0x11, 1);
-        M2C_FIELD(arg0, s32 *, 0x2B858) = temp_r5;
-        M2C_FIELD(arg0, s32 *, 0x2B85C) = temp_r6;
-        LoadEditorPanelTiles_Surface25A0(arg0, 0x17, 1, M2C_FIELD(arg0, s32 *, 0x2B858) + M2C_FIELD(arg0, s32 *, 0x2B864), M2C_FIELD(arg0, s32 *, 0x2B868));
-        RefreshEditorRecordButtons(arg0);
+    case EDITOR_RULE_ITEM:
+        scroll = editor->listScroll;
+        scrollTarget = editor->listScrollTarget;
+        target_021f1b0c(editor, 0, 0x11, 1);
+        editor->listScroll = scroll;
+        editor->listScrollTarget = scrollTarget;
+        LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1, editor->listScroll + editor->listRowOffset, editor->listVisibleRows);
+        RefreshEditorRecordButtons(editor);
         break;
-    case 0x40:
+    case EDITOR_WIN_GROUP:
         DrawMenuRowMessages_021f7188();
-        LoadEditorMenuRowsTilemap(arg0);
-        RefreshEditorSlotButtons(arg0);
+        LoadEditorMenuRowsTilemap(editor);
+        RefreshEditorSlotButtons(editor);
         break;
-    case 0x41:
-        temp_r5_2 = M2C_FIELD(arg0, s32 *, 0x2B858);
-        temp_r6_2 = M2C_FIELD(arg0, s32 *, 0x2B85C);
-        target_021f33e4(arg0, 0, 0x11, 1);
-        M2C_FIELD(arg0, s32 *, 0x2B858) = temp_r5_2;
-        M2C_FIELD(arg0, s32 *, 0x2B85C) = temp_r6_2;
-        LoadEditorPanelTiles_Surface25A0(arg0, 0x17, 1, M2C_FIELD(arg0, s32 *, 0x2B858) + M2C_FIELD(arg0, s32 *, 0x2B864), M2C_FIELD(arg0, s32 *, 0x2B868));
-        RefreshEditorListEntryButtons(arg0);
+    case EDITOR_WIN_CONDITION:
+        scroll = editor->listScroll;
+        scrollTarget = editor->listScrollTarget;
+        target_021f33e4(editor, 0, 0x11, 1);
+        editor->listScroll = scroll;
+        editor->listScrollTarget = scrollTarget;
+        LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1, editor->listScroll + editor->listRowOffset, editor->listVisibleRows);
+        RefreshEditorListEntryButtons(editor);
         break;
     }
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
+    editor->control.flags = (u8) (editor->control.flags & ~CONTROL_BUSY);
 }
 
-void CallWithFlagFalse(void *arg0) {
-    SetEditorPanelInputDisabled(arg0, 0);
+/* Enables input on the editor panels (SetEditorPanelInputDisabled(editor, 0)). */
+void CallWithFlagFalse(MicrogameEditor *editor) {
+    SetEditorPanelInputDisabled(editor, 0);
 }
 
-void FadeInScreen_021e0738(s32 arg0) {
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0x6E98, 0, 0, 8, 4);
+/* Slides the top bar down to y 0 over 8 frames. */
+void FadeInScreen_021e0738(MicrogameEditor *editor) {
+    MoveWidgetToAbsolutePositionAlt(&editor->topBar, 0, 0, 8, 4);
 }
 
-void FadeOutScreen_021e0710(s32 arg0) {
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0x6E98, 0, -0x20, 8, 4);
+/* Slides the top bar up to y -32 over 8 frames. */
+void FadeOutScreen_021e0710(MicrogameEditor *editor) {
+    MoveWidgetToAbsolutePositionAlt(&editor->topBar, 0, -0x20, 8, 4);
 }
 
-void ExitEditorSceneAndCommitSave_021e031c(void *arg0) {
-    s32 temp_r4;
+/* Leaves the editor. In a lesson it first sets data_021a2b70, prepares the
+ * lesson's template rules and, when the menu slot stored at
+ * data_021cad24 + 0xB54 is in state 1, marks it 2 and commits the save. */
+void ExitEditorSceneAndCommitSave_021e031c(MicrogameEditor *editor) {
+    s32 slot;
 
     CallInitializeScenePromptControls();
-    if (target_021a2c24 == 4) {
+    if (target_021a2c24 == EDIT_SESSION_LESSON) {
         target_021a2b70 = 1;
-        PrepareLessonTemplateRules(arg0);
-        temp_r4 = M2C_FIELD(&target_021cad24, s32 *, 0xB54);
-        if (GetMenuSlotStateSecondary(&target_021a2d24, 0, temp_r4) == 1) {
-            SetWidgetByteA94IfPrimary(&target_021a2d24, 0, temp_r4, 2);
+        PrepareLessonTemplateRules(editor);
+        slot = *(s32 *)((u8 *)&target_021cad24 + 0xB54);
+        if (GetMenuSlotStateSecondary(&target_021a2d24, 0, slot) == 1) {
+            SetWidgetByteA94IfPrimary(&target_021a2d24, 0, slot, 2);
             CommitSaveWithWorkerSync(&target_021a2d24);
         }
     }
-    SceneInit_021e078c(arg0);
+    SceneInit_021e078c(editor);
 }
 
-void RefreshEditorModePanelB(void *arg0) {
-    s32 temp_r2;
-    s32 temp_r5;
-    s32 temp_r5_2;
-    s32 temp_r6;
-    s32 temp_r6_2;
+/* The same code as RefreshEditorModePanelA. */
+void RefreshEditorModePanelB(MicrogameEditor *editor) {
+    s32 scroll;
+    s32 scrollTarget;
 
-    temp_r2 = M2C_FIELD(arg0, s32 *, 0x2B730);
-    switch (temp_r2) {
-    case 0x1:
+    switch (editor->state.current) {
+    case EDITOR_OBJECT_RULE:
         DrawMenuRowMessages_021f6a54();
-        LoadEditorModePanelTilemapA(arg0);
-        RefreshObjectSlotEditButtons(arg0);
+        LoadEditorModePanelTilemapA(editor);
+        RefreshObjectSlotEditButtons(editor);
         break;
-    case 0xD:
-        temp_r5 = M2C_FIELD(arg0, s32 *, 0x2B858);
-        temp_r6 = M2C_FIELD(arg0, s32 *, 0x2B85C);
-        target_021f1b0c(arg0, 0, 0x11, 1);
-        M2C_FIELD(arg0, s32 *, 0x2B858) = temp_r5;
-        M2C_FIELD(arg0, s32 *, 0x2B85C) = temp_r6;
-        LoadEditorPanelTiles_Surface25A0(arg0, 0x17, 1, M2C_FIELD(arg0, s32 *, 0x2B858) + M2C_FIELD(arg0, s32 *, 0x2B864), M2C_FIELD(arg0, s32 *, 0x2B868));
-        RefreshEditorRecordButtons(arg0);
+    case EDITOR_RULE_ITEM:
+        scroll = editor->listScroll;
+        scrollTarget = editor->listScrollTarget;
+        target_021f1b0c(editor, 0, 0x11, 1);
+        editor->listScroll = scroll;
+        editor->listScrollTarget = scrollTarget;
+        LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1, editor->listScroll + editor->listRowOffset, editor->listVisibleRows);
+        RefreshEditorRecordButtons(editor);
         break;
-    case 0x40:
+    case EDITOR_WIN_GROUP:
         DrawMenuRowMessages_021f7188();
-        LoadEditorMenuRowsTilemap(arg0);
-        RefreshEditorSlotButtons(arg0);
+        LoadEditorMenuRowsTilemap(editor);
+        RefreshEditorSlotButtons(editor);
         break;
-    case 0x41:
-        temp_r5_2 = M2C_FIELD(arg0, s32 *, 0x2B858);
-        temp_r6_2 = M2C_FIELD(arg0, s32 *, 0x2B85C);
-        target_021f33e4(arg0, 0, 0x11, 1);
-        M2C_FIELD(arg0, s32 *, 0x2B858) = temp_r5_2;
-        M2C_FIELD(arg0, s32 *, 0x2B85C) = temp_r6_2;
-        LoadEditorPanelTiles_Surface25A0(arg0, 0x17, 1, M2C_FIELD(arg0, s32 *, 0x2B858) + M2C_FIELD(arg0, s32 *, 0x2B864), M2C_FIELD(arg0, s32 *, 0x2B868));
-        RefreshEditorListEntryButtons(arg0);
+    case EDITOR_WIN_CONDITION:
+        scroll = editor->listScroll;
+        scrollTarget = editor->listScrollTarget;
+        target_021f33e4(editor, 0, 0x11, 1);
+        editor->listScroll = scroll;
+        editor->listScrollTarget = scrollTarget;
+        LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1, editor->listScroll + editor->listRowOffset, editor->listVisibleRows);
+        RefreshEditorListEntryButtons(editor);
         break;
     }
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
+    editor->control.flags = (u8) (editor->control.flags & ~CONTROL_BUSY);
 }
 
+/* Calls CopyRecordBlockE5B9(&data_021b5d24, data_021c5d24) on the loaded
+ * game data (0xE5B9 is GAME_WIN_CONDITIONS). */
 void CallSceneManagerFunc0202fee4_021e029c(void) {
     CopyRecordBlockE5B9(&target_021b5d24, target_021c5d24);
 }
 
-void ProcessField53138(s32 arg0) {
-    SetPairAndClear(arg0 + 0x53138);
+/* Gives the preview's random generator a fixed sequence:
+ * SetPairAndClear(&editor->runtime.random, sequence, count) stores the
+ * sequence and its length and restarts it. */
+void ProcessField53138(MicrogameEditor *editor, unsigned *sequence, int count) {
+    SetPairAndClear(&editor->runtime.random, sequence, count);
 }
 
+/* CopyMicrogameObjectNames(&data_021b5d24, data_021c5d24). */
 void CallSceneManagerFunc02030260(void) {
     CopyMicrogameObjectNames(&target_021b5d24, target_021c5d24);
 }
-

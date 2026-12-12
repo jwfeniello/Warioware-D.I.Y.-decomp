@@ -4,27 +4,30 @@
 #define QueueDmaCopy target_02002918
 #define GetGraphicsTileBase target_02008ac0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/canvas.h"
 
- QueueDmaCopy();
-extern M2C_UNK target_020c88a4;
-s32 GetGraphicsTileBase();
+#define gDmaQueue target_020c88a4  /* queue that QueueDmaCopy adds requests to */
+extern int gDmaQueue;
+/* Addresses are passed as integers, as the DMA routines take them. */
+void QueueDmaCopy(void *queue, int source, int dest, int size, int width, int owned);
+int GetGraphicsTileBase(int target);
 
-void QueueCanvasToVramDmaCopy(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_r4;
+/* Queues DMA copies of `size` bytes from byte `offset` of the surface's
+ * pixels to byte `vramOffset` of the tile base that `target` names, once for
+ * each engine bit set in `target`. Does nothing before the surface has
+ * pixels. */
+void QueueCanvasToVramDmaCopy(CanvasSurface *surface, int target, int offset, int vramOffset, int size) {
+    int pixels;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r4 != 0) {
-        if (arg1 & 0x10) {
-            QueueDmaCopy(&target_020c88a4, arg2 + temp_r4, arg3 + GetGraphicsTileBase(arg1 & ~0x20), arg4, 0x20, 0);
+    pixels = (int)surface->pixels;
+    if (pixels != 0) {
+        if (target & GRAPHICS_MAIN_ENGINE) {
+            QueueDmaCopy(&gDmaQueue, offset + pixels, vramOffset + GetGraphicsTileBase(target & ~GRAPHICS_SUB_ENGINE),
+                         size, DMA_WIDTH_32, 0);
         }
-        if (arg1 & 0x20) {
-            QueueDmaCopy(&target_020c88a4, arg2 + temp_r4, arg3 + GetGraphicsTileBase(arg1 & ~0x10), arg4, 0x20, 0);
+        if (target & GRAPHICS_SUB_ENGINE) {
+            QueueDmaCopy(&gDmaQueue, offset + pixels, vramOffset + GetGraphicsTileBase(target & ~GRAPHICS_MAIN_ENGINE),
+                         size, DMA_WIDTH_32, 0);
         }
     }
 }
-

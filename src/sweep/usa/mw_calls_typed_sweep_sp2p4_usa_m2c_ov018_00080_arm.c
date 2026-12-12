@@ -8,16 +8,16 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
  SetControlPositionAndRefresh();
  SetControlOffsetX();
-extern M2C_UNK target_02208998;
+extern s16 target_02208998[]; /* layout table; 0x42 and 0x44 hold the x and y used here */
 
-void PositionScrollWidget_021e9894(void *arg0) {
-    SetControlPositionAndRefresh(arg0 + 0x3E3C, M2C_FIELD(&target_02208998, s16 *, 0x42), M2C_FIELD(&target_02208998, s16 *, 0x44));
-    SetControlOffsetX(arg0 + 0x3E3C, 0x20);
-    M2C_FIELD(arg0, u8 *, 0x3E68) = (u8) (M2C_FIELD(arg0, u8 *, 0x3E68) & ~1);
+/* Places selection panel button widgets314C[9] at its layout position,
+ * offsets it by 32 px in x and clears bit 0 of its motionFlags. */
+void PositionScrollWidget_021e9894(NoteEditor *editor) {
+    SetControlPositionAndRefresh(&editor->widgets314C[9], target_02208998[0x42 / 2], target_02208998[0x44 / 2]);
+    SetControlOffsetX(&editor->widgets314C[9], 0x20);
+    editor->widgets314C[9].motionFlags = (u8) (editor->widgets314C[9].motionFlags & ~1);
 }
-

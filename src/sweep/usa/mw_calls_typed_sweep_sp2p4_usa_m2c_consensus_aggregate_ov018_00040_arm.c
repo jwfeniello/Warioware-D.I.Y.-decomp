@@ -19,12 +19,10 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 #define NULL 0
 
-/* A pointer to member function as two words (function, `this` adjustment). */
-typedef struct { u32 word[2]; } Copy2;
-extern Copy2 target_020bfc00; /* empty callback */
+extern MusicCallback target_020bfc00; /* empty callback */
 extern s32 gMusicEditPatternIndex;
 extern MusicSong *gMusicEditSong;
 extern void *target_021a2c4c;
@@ -38,27 +36,27 @@ void SetSoundEditorPanelFlags_021e6f48(void *, s32);
 void DrawPromptWindowFrame(void *);
 void SetPromptMessageAndShow(void *, void *, s16, s32);
 
-/* Unless IsSoundSlotEnabled returns nonzero: clears the callback at 0x94,
- * activates the button, hides the control at 0x4924, copies the edited
- * pattern to editor + 0x2bbd1 (probably so the settings can be restored),
- * selects the instrument tab when the int at 0x2b740 is 1 or 2, and shows
- * the prompt window with message 0x120002. */
-void OpenTrackSettingsPrompt(u8 *editor, void *button) {
+/* Unless the edited pattern is locked (IsSoundSlotEnabled): clears
+ * callback94, activates the button, hides widgets44D4[3], copies the edited
+ * pattern to backups[2] (probably so the settings can be restored), selects
+ * the instrument tab when playState is 1 or 2, shows the generator panel's
+ * prompt with message 0x120002 and sets settingsOpen. */
+void OpenTrackSettingsPrompt(NoteEditor *editor, MusicWidget *button) {
     if (IsSoundSlotEnabled() != 0) {
         return;
     }
-    *(Copy2 *)(editor + 0x94) = target_020bfc00;
+    editor->callback94 = target_020bfc00;
     ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
     SetSoundEditorPanelFlags_021e6f48(editor, 1);
-    SetControlVisibility(editor + 0x4924, 0);
-    MemCopyAsm(&gMusicEditSong->patterns[gMusicEditPatternIndex], (u32)(editor + 0x2BBD1), sizeof(MusicPattern));
-    if ((u32)(*(s32 *)(editor + 0x2B740) - 1) <= 1U) {
-        SelectInstrumentEditingTab(editor, editor + 0x44D4);
+    SetControlVisibility(&editor->widgets44D4[3], 0);
+    MemCopyAsm(&gMusicEditSong->patterns[gMusicEditPatternIndex], (u32)&editor->backups[2], sizeof(MusicPattern));
+    if ((u32)(editor->playState - 1) <= 1U) {
+        SelectInstrumentEditingTab(editor, &editor->widgets44D4[0]);
     }
     AnimatePromptTextFromTable(editor, button, 0, -1);
     DrawPromptWindowFrame(editor);
-    SetPromptMessageAndShow(editor + 0x2CFB4, editor + 0x24E8, 0x300, 0x120002);
-    editor[0x2BE68] = 1;
+    SetPromptMessageAndShow(&editor->generator, &editor->images[0], 0x300, 0x120002);
+    editor->settingsOpen = 1;
     if (target_021a2c4c != NULL) {
         *(s16 *)((u8 *)target_021a2c4c + 0x10) = 1;
     }

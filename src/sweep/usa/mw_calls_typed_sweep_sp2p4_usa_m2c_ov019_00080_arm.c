@@ -10,11 +10,9 @@
 #define OpenEditorObjectSlotPanel target_02202c3c
 #define IsSceneEnabled target_02039dbc
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
  LoadTwoResources();
  AdvanceSequenceCounter();
@@ -30,17 +28,20 @@ extern M2C_UNK target_0220f31c;
 extern M2C_UNK target_0220f328;
 s32 IsSceneEnabled();
 
-void EnterEditorState40AndLoadGraphics(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2B734) = 0x40;
-    AdvanceSequenceCounter(((void *)arg0) + 0x2B730, 0);
-    OpenEditorObjectSlotPanel(arg0, 0);
+/* Switches to the win-condition groups (EDITOR_WIN_GROUP) and opens their
+ * panel, then CheckFileExistsWhenIdle(data_020ca010, 0x1F),
+ * ApplySpriteIfEnabled(sound29E8, 0x16F) when the scene is enabled, loads
+ * backgrounds 0x34 and 0x18 and closes toolbar control 4 if it is open. */
+void EnterEditorState40AndLoadGraphics(MicrogameEditor *editor) {
+    editor->state.next = EDITOR_WIN_GROUP;
+    AdvanceSequenceCounter(&editor->state, 0);
+    OpenEditorObjectSlotPanel(editor, 0);
     CheckFileExistsWhenIdle(&target_020ca010, 0x1F);
     if (IsSceneEnabled() != 0) {
-        ApplySpriteIfEnabled(((void *)arg0) + 0x29E8, 0x16F);
+        ApplySpriteIfEnabled(editor->sound29E8, 0x16F);
     }
     LoadTwoResources(&target_0220f170);
     LoadBackgroundDefault(&target_021a0a6c, 0x34, &target_0220f31c, 0);
     LoadBackgroundDefault(&target_021a0a6c, 0x18, &target_0220f328, 0);
-    CloseControlIfOpen(((void *)arg0) + 0x3088);
+    CloseControlIfOpen(&editor->controls2AC8[4]);
 }
-

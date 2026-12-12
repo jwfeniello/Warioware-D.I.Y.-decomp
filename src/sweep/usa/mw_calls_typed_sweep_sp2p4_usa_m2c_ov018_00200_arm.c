@@ -26,7 +26,7 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 
 PlaySoundEffect();
 SetControlVisibility();
@@ -49,29 +49,27 @@ extern s32 target_021a2bfc; /* selected arrangement slot */
 extern MusicSong *gMusicSong;
 s32 GetMessageString();
 
-#define SLOT_WIDGETS 0xE66C /* 0x170-byte widgets, one per arrangement slot */
-#define WIDGET_SIZE 0x170
-
-/* Resets the widget of the selected slot, selects the slot stored at
- * 0x1c604, moves the timing at 0x1c5e4 to its first step, sets mode 0 and
- * clears bit 7 of the byte at 0x58. */
-void SwitchSelectedSoundTrack(u8 *scene) {
+/* Resets the cell widget of the selected slot, selects selectSlot, moves
+ * the timing to its first step, returns to ARRANGE_NORMAL and clears bit 7
+ * of flags58. */
+void SwitchSelectedSoundTrack(ArrangementScene *scene) {
     s32 slot;
 
-    SetEntryAnimation((target_021a2bfc * WIDGET_SIZE) + (scene + SLOT_WIDGETS), 0, 0);
-    slot = *(s32 *)(scene + 0x1C604);
+    SetEntryAnimation(&scene->widgets[target_021a2bfc], 0, 0);
+    slot = scene->selectSlot;
     target_021a2bfc = slot;
     SelectArrangementSlot(scene, slot, 0);
-    InitTempoTiming(scene + 0x1C5E4, target_021a2bfc * MUSIC_STEPS);
-    SetSoundEditorMode(scene, 0);
-    scene[0x58] &= ~0x80;
+    InitTempoTiming(&scene->timing, target_021a2bfc * MUSIC_STEPS);
+    SetSoundEditorMode(scene, ARRANGE_NORMAL);
+    scene->flags58 &= ~0x80;
 }
 
 /* Saves an undo snapshot, resets the pattern of the selected slot
  * (InitTrackEntries) and redraws what depends on it: beat masks, bar
- * images, song length and playback time. Then swaps the visibility of the
- * controls at 0xb844 and 0xbd6c and plays sound 0x24. */
-void RefreshSoundPatternArrangement_021efb48(u8 *scene) {
+ * images, song length and playback time. Then hides the list at 0xB844,
+ * shows the one at 0xBD6C, clears bit 7 of the flags of the list at 0xA834
+ * and plays sound 0x24. */
+void RefreshSoundPatternArrangement_021efb48(ArrangementScene *scene) {
     SaveSongUndoSnapshot();
     InitTrackEntries(&gMusicSong->patterns[target_021a2bfc]);
     BuildSoundPatternBeatMasks(scene);
@@ -79,17 +77,17 @@ void RefreshSoundPatternArrangement_021efb48(u8 *scene) {
     DoNothing_021f5ba0(scene, target_021a2bfc);
     UpdateSongLengthTimeDigits(scene);
     UpdatePlaybackTimeDigits(scene);
-    SetControlVisibility(scene + 0xB844, 0);
-    SetControlVisibility(scene + 0xBD6C, 1);
-    scene[0xA854] &= ~0x80;
-    PlaySoundEffect(scene + 0x25A0, 0x24);
+    SetControlVisibility(&scene->listB844, 0);
+    SetControlVisibility(&scene->listBD6C, 1);
+    scene->listA834.flags &= ~0x80;
+    PlaySoundEffect(&scene->soundEffects, 0x24);
 }
 
 /* Button handler: lays out a selection prompt with message 0x160009 and
  * restores the sound control grid. */
-void OpenSoundControlSelectionPrompt_021f1c64(u8 *scene, M2C_UNK button) {
+void OpenSoundControlSelectionPrompt_021f1c64(ArrangementScene *scene, M2C_UNK button) {
     ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
-    SetSelectionPromptLayout(scene, 1, 0, 0x1E, 0x15, 9, 2, 0xC, 2, scene + 0x2500,
+    SetSelectionPromptLayout(scene, 1, 0, 0x1E, 0x15, 9, 2, 0xC, 2, &scene->images[0],
                              GetMessageString(&gMessageBank, 0x160009), 0x220, 0, 1, 2, 0xB, 0xC);
     RestoreSoundControlGrid(scene);
 }

@@ -15,13 +15,14 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 
  MoveWidgetToAbsolutePositionAlt();
  SetEntryAnimation();
  CallInitializeScenePromptControls();
  target_021e2770();
  ReleaseSoundEditorResources_021e47a4();
-extern s32 target_021a2be4;
+extern s32 target_021a2be4; /* pattern to copy a track from, or -1 */
 extern s32 gMusicEditTrack;
 extern u8 target_020c0b57;
 
@@ -35,14 +36,14 @@ void ClampInt_021de4e0(s32 *value, s32 min, s32 max) {
     }
 }
 
-/* Moves the widget at editor + 0x529C to (0, 0). */
-void FadeInScreen_021e2604(s32 editor) {
-    MoveWidgetToAbsolutePositionAlt(editor + 0x529C, 0, 0, 8, 4);
+/* Slides the widget list at 0x529C back to (0, 0). */
+void FadeInScreen_021e2604(NoteEditor *editor) {
+    MoveWidgetToAbsolutePositionAlt(&editor->list529C, 0, 0, 8, 4);
 }
 
 /* Initializes the prompt controls, resets some editor globals (track 0,
  * target_021a2be4 = -1, target_020c0b57 = 1) and calls target_021e2770. */
-void ResetMusicSceneGlobalsAndInit(void *editor) {
+void ResetMusicSceneGlobalsAndInit(NoteEditor *editor) {
     CallInitializeScenePromptControls();
     gMusicEditTrack = 0;
     target_021a2be4 = -1;
@@ -50,16 +51,18 @@ void ResetMusicSceneGlobalsAndInit(void *editor) {
     target_021e2770(editor);
 }
 
+/* Wrapper for ReleaseSoundEditorResources_021e47a4. */
 void CallReleaseSoundEditorResources_021e47a4(void) {
     ReleaseSoundEditorResources_021e47a4();
 }
 
-/* Resets the entry animation of the widget at editor + 0x314C. */
-void ResetSpriteAt314C(s32 editor) {
-    SetEntryAnimation(editor + 0x314C, 0, 0);
+/* Resets the entry animation of the first widget at 0x314C. */
+void ResetSpriteAt314C(NoteEditor *editor) {
+    SetEntryAnimation(&editor->widgets314C[0], 0, 0);
 }
 
-/* Moves the widget at editor + 0x529C to (0, -32). */
-void FadeOutScreen_021e25dc(s32 editor) {
-    MoveWidgetToAbsolutePositionAlt(editor + 0x529C, 0, -0x20, 8, 4);
+/* Slides the widget list at 0x529C up to (0, -32), off the top of the
+ * screen. */
+void FadeOutScreen_021e25dc(NoteEditor *editor) {
+    MoveWidgetToAbsolutePositionAlt(&editor->list529C, 0, -32, 8, 4);
 }

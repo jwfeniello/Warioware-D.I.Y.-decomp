@@ -8,49 +8,37 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-struct Data_SetEntryAnimation_arg0 {
-    u8 padding_0[4];
-    u32 field_4;
-    u8 padding_8[358];
-    s16 field_16e;
-};
-struct Data_func_ov017_021ec620_arg1 {
-    u8 padding_0[188];
-    u8 field_bc;
-};
-struct Data_func_ov017_021ec620_arg0 {
-    u8 padding_0[118208];
-    u32 field_1cdc0;
-};
-extern s32 target_021a2c88;
-extern s32 target_021a2c8c;
+extern s32 target_021a2c88; /* frame being edited */
+extern s32 target_021a2c8c; /* animation being edited */
 void PlaySoundEffect(void *, s32);
 void MoveSpriteToObjectPos(void *, void *, u16, s32);
-void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void SetEntryAnimation(GraphicsWidget *, s32, s32);
 
-void SelectFramePickerFrame(struct Data_func_ov017_021ec620_arg0 *arg0, struct Data_func_ov017_021ec620_arg1 *arg1) {
-    s32 var_r2;
-    u8 temp_ip;
+/* Frame picker, frame button pressed: picks frame `id` when it differs from
+ * the picked one and its button is visible, moves the picker cursor onto
+ * it, marks it when it is the frame being edited, and plays sound effect
+ * 0xE. */
+void SelectFramePickerFrame(GraphicsEditor *editor, GraphicsWidget *button) {
+    s32 mark;
+    u8 frame;
 
-    temp_ip = arg1->field_bc;
-    if (arg0->field_1cdc0 == temp_ip) {
+    frame = button->id;
+    if (editor->pickerFrame == frame) {
         return;
     }
-    if (((u32) (M2C_FIELD(((temp_ip * 0x170) + (s32) arg0), u8 *, 0x1A6E0) << 0x1C) >> 0x1F) == 0) {
+    if (editor->pickerFrames[frame].visible == 0) {
         return;
     }
-    arg0->field_1cdc0 = (u32) temp_ip;
-    MoveSpriteToObjectPos(&arg0->padding_0[0x8F0] + 0x17000, arg1, 8U, 4);
-    if ((target_021a2c8c == M2C_FIELD(arg0, s32 *, 0x1CDBC)) && (target_021a2c88 == arg0->field_1cdc0)) {
-        var_r2 = 2;
+    editor->pickerFrame = frame;
+    MoveSpriteToObjectPos(&editor->pickerWidgets[PICKER_CURSOR], button, 8U, 4);
+    if ((target_021a2c8c == editor->pickerAnimation) && (target_021a2c88 == editor->pickerFrame)) {
+        mark = 2;
     } else {
-        var_r2 = 0;
+        mark = 0;
     }
-    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (&arg0->padding_0[0xA60] + 0x17000), 0, var_r2);
-    PlaySoundEffect(&arg0->padding_0[0x364] + 0x2800, 0xE);
+    SetEntryAnimation(&editor->pickerWidgets[PICKER_FRAME_MARK], 0, mark);
+    PlaySoundEffect(&editor->soundEffects, 0xE);
 }
-

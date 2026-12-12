@@ -10,7 +10,7 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
@@ -18,22 +18,25 @@ void InitTempoTiming(void *, s32);
 void UpdatePlayheadSprites(void *);
 void MuteSoundChannels(void *);
 
-void StopSongPlayback(void *arg0) {
-    s32 var_r8;
+/* Stops playback: clears playState, resets the timing to step 0, resets
+ * widgets6214[2] (sets bit 2 of its motionFlags and its imageFC to 1.0),
+ * hides widgets5E5C[0], widgets6214[49] and [44]-[48], updates the playhead
+ * sprites and mutes the sound channels. */
+void StopSongPlayback(NoteEditor *editor) {
+    s32 i;
 
-    M2C_FIELD(arg0, s32 *, 0x2B740) = 0;
-    InitTempoTiming(arg0 + 0x2BE4C, 0);
-    SetEntryAnimation(arg0 + 0x64F4, 0, 0);
-    M2C_FIELD(arg0, u8 *, 0x6520) = (u8) (M2C_FIELD(arg0, u8 *, 0x6520) | 4);
-    SetControlVisibility(arg0 + 0x5E5C, 0);
-    SetControlVisibility(arg0 + 0xA884, 0);
-    UpdatePlayheadSprites(arg0);
-    var_r8 = 0;
-    M2C_FIELD(arg0, s32 *, 0x65F0) = 0x1000;
+    editor->playState = 0;
+    InitTempoTiming(&editor->timing, 0);
+    SetEntryAnimation(&editor->widgets6214[2], 0, 0);
+    editor->widgets6214[2].motionFlags = (u8) (editor->widgets6214[2].motionFlags | 4);
+    SetControlVisibility(&editor->widgets5E5C[0], 0);
+    SetControlVisibility(&editor->widgets6214[49], 0);
+    UpdatePlayheadSprites(editor);
+    i = 0;
+    editor->widgets6214[2].imageFC = 0x1000;
     do {
-        SetControlVisibility((void *) (((var_r8 + 0x2C) * 0x170) + (s32) (arg0 + 0x6214)), 0);
-        var_r8 += 1;
-    } while (var_r8 < 5);
-    MuteSoundChannels(arg0);
+        SetControlVisibility(&editor->widgets6214[i + 44], 0);
+        i += 1;
+    } while (i < 5);
+    MuteSoundChannels(editor);
 }
-

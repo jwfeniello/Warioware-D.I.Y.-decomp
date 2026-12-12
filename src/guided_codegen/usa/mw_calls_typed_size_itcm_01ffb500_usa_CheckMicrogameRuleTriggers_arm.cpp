@@ -1,12 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckMicrogameRuleTriggers itcm_01ffb500_usa_CheckMicrogameRuleTriggers
 /* NAMES END */
-// Returns whether every condition of one rule of an object holds this tick.
-#include "wwdiy/microgame.h"
+#include "wwdiy/microgame_engine.h"
 
 // The object's fields are reached through `base`, its address less the
-// offset of `objects`, so that offset folds into each access as in retail.
-#define OBJECT ((MicrogameObject *)(base + OFFSET_OF(MicrogameRuntime, objects)))
+// offset of `objects` (MICROGAME_SHIFTED_OBJECT), as in retail.
+#define OBJECT MICROGAME_SHIFTED_OBJECT(base)
 // Likewise for this rule's row of a per-rule table: `row` is `base` advanced
 // by the rule index times the row size.
 #define ROW(row, table) (row + OFFSET_OF(MicrogameRuntime, objects[0].table))
@@ -18,10 +17,13 @@ void UpdateMicrogameRuleContacts(MicrogameRuntime *, int object, int rule);
 int _s32_div_f(int, int);
 }
 
+// Returns whether every condition of one rule of an object holds this tick:
+// 1 if all conditions up to the first CONDITION_NONE hold and there is at
+// least one. Contacts are updated first. Touch conditions only count on the
+// first tick of a frame.
 extern "C" int CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
-                                                            int firstTick,
-                                                            int objectIndex,
-                                                            int ruleIndex) {
+                                          int firstTick, int objectIndex,
+                                          int ruleIndex) {
   int slot;
   RuleCondition *condition;
   u8 *base;
@@ -37,7 +39,7 @@ extern "C" int CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
   delayRow = base + ruleIndex * sizeof(OBJECT->randomDelay[0]);
   contactRow = base + ruleIndex * sizeof(OBJECT->touching[0]);
   passed = 0;
-  for (slot = 0; slot < 6; ++slot) {
+  for (slot = 0; slot < MICROGAME_RULE_ITEMS; ++slot) {
     condition = &conditions[slot];
     switch (condition->kind) {
 
@@ -45,30 +47,32 @@ extern "C" int CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
       if (!firstTick)
         return 0;
       switch (condition->args[0]) {
-      case 0:
+      case TOUCH_OBJECT:
         if (!OBJECT->tapped)
           return 0;
         break;
-      case 1:
+      case TOUCH_SCREEN:
         if (!runtime->screenTouched)
           return 0;
         break;
       }
       break;
     case CONDITION_TIME: {
-      int now = _s32_div_f(runtime->time * 2, 15) / 4096;
+      // Holds on the tick in which the step counter reaches `when`:
+      // runtime->beat is still the step of the previous tick.
+      int now = _s32_div_f(runtime->time * 2, 15) / MICROGAME_TICK;
       switch (condition->args[0]) {
-      case 0: {
-        // A fixed beat, capped to the length of the microgame.
+      case TIME_AT_STEP: {
+        // A fixed step, capped to the length of the microgame.
         int when = condition->args[1];
         switch (runtime->game[GAME_LENGTH_SETTING]) {
-        case 0:
-          if (when > 32)
-            when = 32;
+        case MICROGAME_LENGTH_SHORT:
+          if (when > MICROGAME_SHORT_STEPS)
+            when = MICROGAME_SHORT_STEPS;
           break;
-        case 1:
-          if (when > 64)
-            when = 64;
+        case MICROGAME_LENGTH_LONG:
+          if (when > MICROGAME_LONG_STEPS)
+            when = MICROGAME_LONG_STEPS;
           break;
         }
         if (when <= runtime->beat)
@@ -77,7 +81,7 @@ extern "C" int CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
           return 0;
         break;
       }
-      case 1: {
+      case TIME_RANDOM_STEP: {
         int when = *(int *)(ROW(delayRow + slot * 4, randomDelay));
         if (when <= runtime->beat)
           return 0;
@@ -90,11 +94,11 @@ extern "C" int CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
     }
     case CONDITION_CONTACT:
       switch (condition->args[0]) {
-      case 0:
+      case CONTACT_STARTED:
         if (!ROW(contactRow + slot, touchStarted)[0])
           return 0;
         break;
-      case 1:
+      case CONTACT_TOUCHING:
         if (!ROW(contactRow + slot, touching)[0])
           return 0;
         break;
@@ -103,23 +107,23 @@ extern "C" int CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
     case CONDITION_SWITCH:
       if (condition->args[0] != -1) {
         switch (condition->args[1]) {
-        case 0:  // turned on this tick
+        case SWITCH_TURNED_ON:
           if (!runtime->objects[condition->args[0]].switchOn)
             return 0;
           if (runtime->objects[condition->args[0]].previousSwitch)
             return 0;
           break;
-        case 1:  // on
+        case SWITCH_IS_ON:
           if (!runtime->objects[condition->args[0]].switchOn)
             return 0;
           break;
-        case 2:  // turned off this tick
+        case SWITCH_TURNED_OFF:
           if (runtime->objects[condition->args[0]].switchOn)
             return 0;
           if (!runtime->objects[condition->args[0]].previousSwitch)
             return 0;
           break;
-        case 3:  // off
+        case SWITCH_IS_OFF:
           if (runtime->objects[condition->args[0]].switchOn)
             return 0;
           break;
@@ -128,11 +132,11 @@ extern "C" int CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
       break;
     case CONDITION_ANIMATION:
       switch (condition->args[0]) {
-      case 0:
+      case ANIMATION_IS_ART:
         if (OBJECT->art != condition->args[1])
           return 0;
         break;
-      case 1:
+      case ANIMATION_ENDED:
         if (!OBJECT->animationEnded)
           return 0;
         break;
@@ -140,27 +144,27 @@ extern "C" int CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
       break;
     case CONDITION_OUTCOME:
       switch (condition->args[0]) {
-      case 0:
+      case OUTCOME_WON_NOW:
         if (!runtime->wonThisTick)
           return 0;
         break;
-      case 1:
+      case OUTCOME_LOST_NOW:
         if (!runtime->lostThisTick)
           return 0;
         break;
-      case 2:
+      case OUTCOME_WON:
         if (!runtime->won)
           return 0;
         break;
-      case 3:
+      case OUTCOME_LOST:
         if (!runtime->lost)
           return 0;
         break;
-      case 4:
+      case OUTCOME_NOT_WON:
         if (runtime->won)
           return 0;
         break;
-      case 5:
+      case OUTCOME_NOT_LOST:
         if (runtime->lost)
           return 0;
         break;

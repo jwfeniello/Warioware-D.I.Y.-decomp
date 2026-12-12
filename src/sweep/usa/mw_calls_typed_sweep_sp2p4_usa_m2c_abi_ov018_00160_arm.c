@@ -20,10 +20,9 @@
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
-#include "wwdiy/music.h"
 typedef signed char s8;
 typedef s32 M2C_UNK;
-#define FIELD(type, offset) (*(type *)(scene + (offset)))
+#include "wwdiy/music_editor.h"
 #define NULL 0
 
 M2C_UNK ConstructImageBuffer();
@@ -49,84 +48,84 @@ extern M2C_UNK target_0220ab00;
 extern MusicSong *gMusicSong;
 
 /* Constructor of the song arrangement scene: builds its base controls,
- * image buffer, sound handles and the lists of 0x170-byte widgets (for
- * example 0x34 at 0xe66c and 0x3b at 0x13204), clears gMusicSong and
- * target_021a2c20, and sets its fields to their starting values (volume
- * index 3 and pan index 2, the defaults of a blank pattern). */
-void *ConstructSongArrangementScene(u8 *scene) {
-    ConstructResourceHandle(scene + 0x2245C);
+ * images, sound handles and the widget lists with their 0x170-byte widgets,
+ * clears gMusicSong and target_021a2c20, and sets its fields to their
+ * starting values: no picker open, picker volume 3 and pan 2 (the defaults
+ * of a blank pattern). */
+ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
+    ConstructResourceHandle(&scene->vtable2245C);
     ConstructSceneBaseControls(scene, &target_0220a600);
-    FIELD(M2C_UNK *, 0) = &target_0220aa30; /* probably vtables */
-    FIELD(M2C_UNK *, 0x2245C) = &target_0220ab00;
-    FIELD(M2C_UNK *, 0x38) = &target_0220aa90;
-    ConstructImageBuffer(scene + 0x24D8);
-    ConstructSceneControlBase(scene + 0x2500);
-    ConstructSceneControlBase(scene + 0x2514);
-    ConstructSceneControlBase(scene + 0x2528);
-    ConstructSceneControlBase(scene + 0x253C);
-    ConstructSceneControlBase(scene + 0x2550);
-    ConstructSceneControlBase(scene + 0x2564);
-    ConstructArrayElements(scene + 0x2578, 4, 8, InitSoundHandle, DestroySoundHandle); /* 4 sound handles */
-    InitSoundHandle(scene + 0x2598);
-    InitSoundHandle(scene + 0x25A0);
-    ConstructSoundMenuControl_021de6f0(scene + 0x25A8);
-    ConstructMenuControlBaseB(scene + 0xA834);
-    ConstructArrayElements(scene + 0xA90C, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0xAECC);
-    ConstructArrayElements(scene + 0xAFA4, 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0xB844);
-    ConstructArrayElements(scene + 0xB91C, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0xBD6C);
-    ConstructArrayElements(scene + 0xBE44, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0xC124);
-    ConstructArrayElements(scene + 0xC1FC, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0xC64C);
-    ConstructArrayElements(scene + 0xC724, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0xCA04);
-    ConstructArrayElements(scene + 0xCADC, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0xCDBC);
-    ConstructArrayElements(scene + 0xCE94, 0x10, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0xE594);
-    ConstructArrayElements(scene + 0xE66C, 0x34, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0x1312C);
-    ConstructArrayElements(scene + 0x13204, 0x3B, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0x186D4);
-    ConstructArrayElements(scene + 0x187AC, 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0x1904C);
-    ConstructArrayElements(scene + 0x19124, 0xD, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0x1A3D4);
-    ConstructArrayElements(scene + 0x1A4AC, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(scene + 0x1B02C);
-    ConstructArrayElements(scene + 0x1B104, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructListControl(scene + 0x1BC84);
-    ConstructWidgetList_02011758(scene + 0x1BD60);
-    ConstructSceneTextWidget(scene + 0x1BED0);
-    InitPromptSprite(scene + 0x1C2C0);
-    ConstructFadeState(scene + 0x1C5E4);
-    FIELD(s32, 0x24C8) = 0;
-    FIELD(s32, 0x24CC) = 0;
-    FIELD(s32, 0x24D0) = 0;
-    FIELD(s32, 0x24D4) = 0;
+    scene->vtable = &target_0220aa30; /* probably vtables */
+    scene->vtable2245C = &target_0220ab00;
+    scene->vtable38 = &target_0220aa90;
+    ConstructImageBuffer(scene->image24D8);
+    ConstructSceneControlBase(&scene->images[0]);
+    ConstructSceneControlBase(&scene->images[1]);
+    ConstructSceneControlBase(&scene->images[2]);
+    ConstructSceneControlBase(&scene->images[3]);
+    ConstructSceneControlBase(&scene->images[4]);
+    ConstructSceneControlBase(&scene->images[5]);
+    ConstructArrayElements(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, InitSoundHandle, DestroySoundHandle);
+    InitSoundHandle(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
+    InitSoundHandle(&scene->soundEffects);
+    ConstructSoundMenuControl_021de6f0(&scene->picker);
+    ConstructMenuControlBaseB(&scene->listA834);
+    ConstructArrayElements(scene->widgetsA90C, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->listAECC);
+    ConstructArrayElements(scene->widgetsAFA4, 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->listB844);
+    ConstructArrayElements(scene->widgetsB91C, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->listBD6C);
+    ConstructArrayElements(scene->widgetsBE44, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->listC124);
+    ConstructArrayElements(scene->widgetsC1FC, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->listC64C);
+    ConstructArrayElements(scene->widgetsC724, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->listCA04);
+    ConstructArrayElements(scene->widgetsCADC, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->listCDBC);
+    ConstructArrayElements(scene->widgetsCE94, 0x10, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->widgetList);
+    ConstructArrayElements(scene->widgets, ARRANGE_WIDGETS, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->beatMarkList);
+    ConstructArrayElements(scene->beatMarks, 0x3B, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->timeDigitList);
+    ConstructArrayElements(scene->timeDigits, 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->list1904C);
+    ConstructArrayElements(scene->widgets19124, 0xD, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->list1A3D4);
+    ConstructArrayElements(scene->widgets1A4AC, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->list1B02C);
+    ConstructArrayElements(scene->widgets1B104, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructListControl(scene->listControl);
+    ConstructWidgetList_02011758(&scene->widget1BD60);
+    ConstructSceneTextWidget(scene->sceneObject);
+    InitPromptSprite(scene->textPanel);
+    ConstructFadeState(&scene->timing);
+    scene->paletteHandle = 0;
+    scene->textureHandle = 0;
+    scene->paletteFile = 0;
+    scene->textureFile = 0;
     target_021a2c20 = NULL;
     gMusicSong = NULL;
-    FIELD(s32, 0x1C5CC) = 0;
-    FIELD(s8, 0x1C5D0) = 0;
-    FIELD(s8, 0x1C5D1) = 0;
-    FIELD(s8, 0x1C5D2) = 1;
-    FIELD(s8, 0x1C5D3) = 0;
-    FIELD(s8, 0x209E8) = 0;
-    FIELD(s8, 0x209E9) = 0;
-    FIELD(s32, 0x209EC) = 0;
-    FIELD(s32, 0x209F0) = 0;
-    FIELD(s32, 0x209F4) = 0;
-    FIELD(s32, 0x209F8) = 3; /* volume index shown in the picker */
-    FIELD(s32, 0x209FC) = 2; /* pan index shown in the picker */
-    FIELD(s8, 0x2244B) = 0;
-    FIELD(s8, 0x22455) = 1;
-    FIELD(s8, 0x22456) = 0;
-    FIELD(s8, 0x22457) = 0;
-    FIELD(s8, 0x22458) = 1;
-    FIELD(s8, 0x22459) = 0;
+    scene->mode = ARRANGE_NORMAL;
+    scene->gridFlags[0] = 0;
+    scene->gridFlags[1] = 0;
+    scene->gridFlags[2] = 1;
+    scene->gridFlags[3] = 0;
+    scene->undoAvailable = 0;
+    scene->redoAvailable = 0;
+    scene->pickerTrack = 0;
+    scene->pickerKind = PICKER_INSTRUMENT;
+    scene->pickerInstrument = 0;
+    scene->pickerVolume = 3;
+    scene->pickerPan = 2;
+    scene->pickerSongSaved = 0;
+    scene->barDragAllowed = 1;
+    scene->barDragActive = 0;
+    scene->endDragActive = 0;
+    scene->flags22458[0] = 1;
+    scene->flags22458[1] = 0;
     return scene;
 }
 

@@ -9,22 +9,23 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2bcc;
-s32 GetObjectNameString(s32, s32, s32);
+extern GraphicsAppState target_021cad24;
+extern s32 target_021a2bcc; /* object being edited */
+s32 GetObjectNameString(unsigned char *game, s32 object, s32 animation);
 void SetAnimationActive(void *, s32);
 void DrawSpriteText_020376c4(void *, M2C_UNK *, s32);
 
-void DrawEditorObjectNameAndShow(void *arg0) {
-    s32 var_r7;
+/* Draws the name of the animation chosen in the frame picker and sets the
+ * active bit of the two picker name widgets. */
+void DrawEditorObjectNameAndShow(GraphicsEditor *editor) {
+    s32 i;
 
-    DrawSpriteText_020376c4(arg0 + 0x17EB0, (s32 *) GetObjectNameString(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, M2C_FIELD(arg0, s32 *, 0x1CDBC)), 0xE);
-    var_r7 = 0;
+    DrawSpriteText_020376c4(&editor->pickerWidgets[PICKER_NAME_WIDGETS + 1], (s32 *) GetObjectNameString(target_021cad24.game, target_021a2bcc, editor->pickerAnimation), 0xE);
+    i = 0; /* do-while: a for loop compiles differently */
     do {
-        SetAnimationActive((void *) (((var_r7 + 0x23) * 0x170) + (s32) (arg0 + 0x14AF0)), 1);
-        var_r7 += 1;
-    } while (var_r7 < 2);
+        SetAnimationActive(&editor->pickerWidgets[PICKER_NAME_WIDGETS + i], 1);
+        i += 1;
+    } while (i < 2);
 }
-

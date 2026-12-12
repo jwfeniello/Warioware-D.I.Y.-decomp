@@ -6,36 +6,32 @@
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/music_editor.h"
 
 CopyTilemapRectangle();
-extern M2C_UNK target_021a0ae4;
+extern s32 target_021a0ae4;
 extern s32 gMusicEditTrack;
 
-#define NOTE_WIDGETS 0xB08C /* 127 note sprite controls of 0x170 bytes */
-#define WIDGET_SIZE 0x170
-
-/* Copies the score background (the melodic or the rhythm version, from
- * editor + 0x259c or 0x25b0) into the tilemap target_021a0ae4, then clears
- * bit 0 of the byte at +0x40 of each note sprite control. */
-void RedrawScoreGridAndHideNotes(u8 *editor) {
-    u8 *widget;
+/* Copies the score background (images[9] for a melodic track, images[10]
+ * for the rhythm track) into the tilemap target_021a0ae4, then clears bit 0
+ * of drawFlags of the first 127 note sprites. */
+void RedrawScoreGridAndHideNotes(NoteEditor *editor) {
+    MusicWidget *sprite;
     s32 i;
     u8 flags;
     void *tiles;
 
-    if (gMusicEditTrack != 4) {
-        tiles = editor + 0x259C;
+    if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
+        tiles = &editor->images[9];
     } else {
-        tiles = editor + 0x25B0;
+        tiles = &editor->images[10];
     }
     CopyTilemapRectangle(&target_021a0ae4, 2, 1, 0x1C, 0x13, tiles, 0, 0);
     i = 0;
     do {
-        widget = (i * WIDGET_SIZE) + (editor + NOTE_WIDGETS);
-        flags = widget[0x40];
+        sprite = &editor->noteSprites[i];
+        flags = sprite->drawFlags;
         i += 1;
-        widget[0x40] = flags & ~1;
-    } while (i < 0x7F);
+        sprite->drawFlags = flags & ~1;
+    } while (i < 4 * MUSIC_STEPS - 1);
 }
