@@ -11,6 +11,7 @@
 #define ResetTransferPromptFields target_021fff00
 #define ConfigurePromptWindow_02038600 target_02038600
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define StartTransferPromptAction target_021fc26c
 #define RequestTransferChannelItem target_021ff748
 #define QueueTransferChannelRequest target_021ff5e0
@@ -55,7 +56,7 @@ extern "C" void OpenTransferSessionPrompt(u8 *s) {
     ConfigureTransferPrompt(s, 1, 0, target_02204fa0[193]);
     *(MemberCallbackRecord *)(s + 0x2588) = target_02204fa0[195];
     *(int *)(s + 0x2534) = 0;
-    ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x7004e), s + 0x28610,
+    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7004e), s + 0x28610,
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02204fa0[196];
     cb.encodedThisAdjustment -= 112;
@@ -66,7 +67,7 @@ extern "C" void OpenTransferSessionPrompt(u8 *s) {
     *(MemberCallbackRecord *)(s + 0x2588) = target_02204fa0[199];
     *(int *)(s + 0x2534) = 0;
     u8 *window = IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258;
-    ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x70093), window,
+    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70093), window,
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02204fa0[201];
     cb.encodedThisAdjustment -= 112;

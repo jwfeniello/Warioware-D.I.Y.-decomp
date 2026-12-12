@@ -6,6 +6,7 @@
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetEntryAnimation target_02011960
 #define StartWidgetMotionDefault target_0200d75c
+#define gMessageBank target_021a2760
 #define SetWidgetPositionX target_0200f5e0
 #define GetMessageString target_0200c3cc
 #define DrawRecordSlotTextAlt target_021e2b20
@@ -37,7 +38,6 @@
 #define InitializeNameKeyboardLayout target_0203ac8c
 #define InitCanvasSurface target_01ff82f0
 #define OpenCategorySelectionScreen target_021dfd6c
-#define OpenSceneModePrompt_021e63e0 target_021e63e0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -86,14 +86,14 @@ void StartAnimationSimple(u8 *, s32, s32);
 void InitCanvasSurface(u8 *, s32, s32);
 void OpenCategorySelectionScreen(u8 *);
 
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_020c94f4[];
 extern u8 target_021e63a4[];
 extern u8 target_021a0a6c[];
 extern u8 target_021e63b0[];
 extern u8 target_021e63c0[];
 extern u8 target_021e63d0[];
-extern u8 OpenSceneModePrompt_021e63e0[];
+extern u8 target_021e63e0[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0b34[];
 extern u8 target_021e63f0[];
@@ -135,8 +135,8 @@ extern "C" void InitNameEntryScene(u8 *a)
 {
     ReleaseSceneResources_021dfc30(a);
     InitializeScenePromptControls(a);
-    LoadMessageBank(target_021a2760, 3);
-    LoadMessageBank(target_021a2760, 4);
+    LoadMessageBank(gMessageBank, 3);
+    LoadMessageBank(gMessageBank, 4);
     DestructSceneBase(target_020c94f4);
     *(s32 *)(target_020c94f4 + 0x10) = 0x11;
     *(s32 *)(target_020c94f4 + 0x138) = 0x17;
@@ -151,7 +151,7 @@ extern "C" void InitNameEntryScene(u8 *a)
     LoadBackgroundDefault(target_021a0a6c, 0x34, target_021e63b0, 0);
     LoadBackgroundDefault(target_021a0a6c, 0x38, target_021e63c0, 0);
     LoadCharacterGraphicsFile(0x34, target_021e63d0, 0, 1);
-    LoadSceneCharResource(0x30, OpenSceneModePrompt_021e63e0, 0, 1);
+    LoadSceneCharResource(0x30, target_021e63e0, 0, 1);
     ResetBackgroundLayers(target_021a0ad0);
     AllocateTileBuffer(target_021a0b34, 3);
     ReloadBackgroundPalettes(target_021a0ad0);
@@ -251,7 +251,7 @@ extern "C" void InitNameEntryScene(u8 *a)
     a[0x3b176] = 0;
 
     SetEntryAnimation(a + 0x22744, 1, 0);
-    DrawRecordSlotTextAlt(a, a + 0x22744, GetMessageString(target_021a2760, 0x30015));
+    DrawRecordSlotTextAlt(a, a + 0x22744, GetMessageString(gMessageBank, 0x30015));
     SetEntryAnimation(a + 0x22744, 0, 0);
     SetEntryAnimation(a + 0x22a24, 0, 0);
     SetEntryAnimation(a + 0x228b4, 0, 0);
@@ -265,9 +265,9 @@ extern "C" void InitNameEntryScene(u8 *a)
     StartAnimationSimple(a + 0x23178, 0, -1);
     StartAnimationSimple(a + 0x23178, 0x51, 0xe0);
 
-    DrawRecordSlotTextAlt(a, a + 0x22744, GetMessageString(target_021a2760, 0x30012));
-    DrawRecordSlotTextAlt(a, a + 0x22a24, GetMessageString(target_021a2760, 0x30013));
-    DrawRecordSlotTextAlt(a, a + 0x228b4, GetMessageString(target_021a2760, 0x30014));
+    DrawRecordSlotTextAlt(a, a + 0x22744, GetMessageString(gMessageBank, 0x30012));
+    DrawRecordSlotTextAlt(a, a + 0x22a24, GetMessageString(gMessageBank, 0x30013));
+    DrawRecordSlotTextAlt(a, a + 0x228b4, GetMessageString(gMessageBank, 0x30014));
 
     G2d24_ *g = (G2d24_ *)((u8 *)&target_021a2d24 + 0);
     SetEntryAnimation(a + 0x22744, g->f6b6 == 0, 0);

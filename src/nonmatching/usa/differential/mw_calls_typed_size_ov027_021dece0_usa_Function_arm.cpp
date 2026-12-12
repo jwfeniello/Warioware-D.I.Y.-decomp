@@ -15,7 +15,6 @@
 #define LoadScreenTilemap target_02009380
 #define GetSpriteTileNumber target_0200aa84
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
-#define GetStringData target_021e3c0c
 #define DestroySceneBuffers target_021df880
 #define InitializeScenePromptControls target_02035678
 #define DestructSceneBase target_02003b50
@@ -41,9 +40,6 @@
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetWord31A4 target_0202645c
 #define ShowControlWithParams target_02012198
-#define InspectRelease target_021e3c58
-#define SetSceneControlsVisibility_ov011 target_021e26e8
-#define SetupPrompt_021e1534 target_021e1534
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -113,7 +109,7 @@ extern u8 target_021e3be8[];
 extern u8 target_021a0a6c[];
 extern u8 target_021e3bf4[];
 extern u8 target_021e3c00[];
-extern u8 GetStringData[];
+extern u8 target_021e3c0c[];
 extern u8 target_021e3c1c[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0b34[];
@@ -125,16 +121,16 @@ extern u8 target_021a0b48[];
 extern u8 target_021e3c2c[];
 extern u8 target_021e3c3c[];
 extern u8 target_021e3c4c[];
-extern u8 InspectRelease[];
+extern u8 target_021e3c58[];
 extern u8 target_021e23a8[];
 extern u8 target_021e3368[];
 extern u8 target_021e2d68[];
-extern u8 SetSceneControlsVisibility_ov011[];
+extern u8 target_021e26e8[];
 extern u8 target_021e2828[];
 extern u8 target_021e2968[];
 extern u8 target_021e14b4[];
 extern u8 target_021e16f4[];
-extern u8 SetupPrompt_021e1534[];
+extern u8 target_021e1534[];
 extern u8 *target_021cb850;
 extern u8 target_021a0a38[];
 extern u8 target_021a0a30[];
@@ -182,8 +178,8 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
     LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x24) * 0xc, target_021e3bf4, 0);
     LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e3c00, 0);
     LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e3c00, 0);
-    LoadCharacterGraphicsFile(0x14, GetStringData, 0, 1);
-    LoadCharacterGraphicsFile(0x24, GetStringData, 0, 1);
+    LoadCharacterGraphicsFile(0x14, target_021e3c0c, 0, 1);
+    LoadCharacterGraphicsFile(0x24, target_021e3c0c, 0, 1);
     LoadSceneCharResource(0x10, target_021e3c1c, 0, 1);
     LoadSceneCharResource(0x20, target_021e3c1c, 0, 1);
     ResetBackgroundLayers(target_021a0ad0);
@@ -201,7 +197,7 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
     target_021a0ad0[0x10] = 1;
     target_021a0ad0[0x60] = 1;
     U32(0x24c8) = LoadAndRegisterPaletteFile(a + 0x24d0, target_021e3c4c, 0);
-    U32(0x24cc) = LoadAndRegisterTextureFile(a + 0x24d4, InspectRelease, 0);
+    U32(0x24cc) = LoadAndRegisterTextureFile(a + 0x24d4, target_021e3c58, 0);
     LoadBgPaletteSlot(0x14, 0);
     LoadBgPaletteSlot(0x15, 0);
     LoadBgPaletteSlot(0x16, 0);
@@ -210,12 +206,12 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
     AttachSpriteWidgetToVector(a + 0x24d8, a + 0x25b0, target_021e23a8, 1, Sub(a), U32(0x24d0), U32(0x24d4), 0);
     AttachSpriteWidgetToVector(a + 0x2720, a + 0x27f8, target_021e3368, 0x22, Sub(a), U32(0x24d0), U32(0x24d4), 0);
     AttachSpriteWidgetToVector(a + 0x58d8, a + 0x59b0, target_021e2d68, 0x18, Sub(a), U32(0x24d0), U32(0x24d4), 0);
-    AttachSpriteWidgetToVector(a + 0x7c30, a + 0x7d08, SetSceneControlsVisibility_ov011, 5, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0x7c30, a + 0x7d08, target_021e26e8, 5, Sub(a), U32(0x24d0), U32(0x24d4), 0);
     AttachSpriteWidgetToVector(a + 0x8438, a + 0x8510, target_021e2828, 5, Sub(a), U32(0x24d0), U32(0x24d4), 0);
     AttachSpriteWidgetToVector(a + 0x8c40, a + 0x8d18, target_021e2968, 0x10, Sub(a), U32(0x24d0), U32(0x24d4), 0);
     AttachSpriteWidgetToVector(a + 0xa418, a + 0xa4f0, target_021e14b4, 2, Sub(a), U32(0x24d0), U32(0x24d4), 0);
     AttachSpriteWidgetToVector(a + 0xa7d0, a + 0xa8a8, target_021e16f4, 0x14, Sub(a), U32(0x24d0), U32(0x24d4), 0);
-    AttachSpriteWidgetToVector(a + 0xc568, a + 0xc640, SetupPrompt_021e1534, 7, Sub(a), U32(0x24d0), U32(0x24d4), 0);
+    AttachSpriteWidgetToVector(a + 0xc568, a + 0xc640, target_021e1534, 7, Sub(a), U32(0x24d0), U32(0x24d4), 0);
 
     AttachChildToVector_02010eb0(a + 0x38, a + 0x24d8);
     AttachChildToVector_02010eb0(a + 0x38, a + 0x2720);

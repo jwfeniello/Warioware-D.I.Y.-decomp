@@ -22,45 +22,15 @@
 #define InitializeScenePromptControls target_02035678
 #define ShutdownSceneResources_0204e794 target_0204e794
 #define BindSceneScriptControls target_0204ed34
-#define SetSpriteParam08 target_0204f530
-#define SetSpriteParam0C target_0204f558
-#define GetArrayElement16 target_02088374
-#define SumAnimFrameDurations target_0204f2b4
-#define GetSlotValue3Alt target_0204f4e0
-#define PlaySoundEffect target_02005ba4
-#define RestartControlAnimation target_0200f274
-#define SetSceneEntryChildVisibility target_0204f500
-#define ApplySpriteEntryParams target_0204f580
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
 struct Data_DestructSceneBase_arg0 {
     u32 field_0;
@@ -315,49 +285,14 @@ struct Data_ShutdownSceneResources_0204e794_arg0 {
     u8 padding_3c[9356];
     u32 field_24c8;
 };
-struct Data_func_0204eca4_arg1 {
-    u8 padding_0[180];
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_func_0204eca4_arg0 {
-    u8 padding_0[148];
-    u32 field_94;
-    u32 field_98;
-    u8 padding_9c[49088];
-    u32 field_c05c;
-};
-struct Data_func_0204f410_arg0 {
-    u8 padding_0[49244];
-    u32 field_c05c;
-};
-struct Data_func_0204f474_arg0 {
-    u32 field_0;
-    u8 field_4;
-    u8 padding_5[3];
-    u32 field_8;
-    u32 field_c;
-};
 struct Data_SetThreeChildrenAndFlag_arg0 {
     u8 padding_0[16];
     u32 field_10;
     u32 field_14;
     u32 field_18;
 };
-struct Data_ApplySpriteEntryParams_arg0 {
-    u8 padding_0[16];
-    u32 field_10;
-};
-struct Data_GetArrayElement16_arg0 {
-    u16 field_0;
-    u8 padding_2[2];
-    u32 field_4;
-};
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_020b86a8;
-extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c28d0;
-extern M2C_UNK target_020c29cc;
 extern s32 target_020b8718;
 extern s32 target_020c2ce8;
 extern s32 target_020c2cf0;
@@ -376,17 +311,11 @@ extern struct Data_FillTilemapRange_arg0 target_021a0af8;
 extern struct Data_FillTilemapRange_arg0 target_021a0b0c;
 extern struct Data_FillTilemapRange_arg0 target_021a0b20;
 extern struct Data_FillTilemapRange_arg0 target_021a0b34;
-s32 SetSpriteParam08(void *, s32);
-s32 SetSpriteParam0C(void *, s32);
-s32 GetArrayElement16(struct Data_GetArrayElement16_arg0 *, u32);
-u16 SumAnimFrameDurations(void);
 u32 * LoadAndRegisterPaletteFile(void *, M2C_UNK *, s32);
 u32 * LoadAndRegisterTextureFile(void *, M2C_UNK *, s32);
-void * GetSlotValue3Alt(void *, s32);
 void LoadTwoResources(M2C_UNK *);
 void DestructSceneBase(struct Data_DestructSceneBase_arg0 *);
 void ApplyDisplaySettings(void *);
-void PlaySoundEffect(void *, s32);
 void LoadBackgroundDefault(M2C_UNK *, s32, M2C_UNK *, s32);
 void LoadBgPaletteSlot(s32, s32);
 void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
@@ -395,7 +324,6 @@ void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
 void ResetBackgroundLayers(M2C_UNK *);
 void LoadSceneCharResource(s32, M2C_UNK *, s32, s32);
 void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void RestartControlAnimation(void *, u16);
 void AttachChildToVector_02010eb0(struct Data_AttachChildToVector_02010eb0_arg0 *, void *);
 void AttachSpriteWidgetToVector(void *, void *, M2C_UNK *, s32, void *, s32, s32, s32);
 void SetWidgetListVisibility(void *, s32);
@@ -404,8 +332,6 @@ void InitializeScenePromptControls(struct Data_InitializeScenePromptControls_arg
 void ShutdownSceneResources_0204e794(struct Data_ShutdownSceneResources_0204e794_arg0 *);
 void BindSceneScriptControls(void *);
 void SetThreeChildrenAndFlag(struct Data_SetThreeChildrenAndFlag_arg0 *, s8, void *, void *, void *);
-void SetSceneEntryChildVisibility(void *, s32, s32);
-void ApplySpriteEntryParams(struct Data_ApplySpriteEntryParams_arg0 *);
 
 void InitScriptPointScene(struct Data_InitScriptPointScene_arg0 *arg0) {
     struct Data_InitScriptPointScene_arg0 *var_r0;

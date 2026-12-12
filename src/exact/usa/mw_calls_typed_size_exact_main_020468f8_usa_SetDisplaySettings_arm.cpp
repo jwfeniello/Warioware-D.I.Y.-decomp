@@ -6,21 +6,6 @@ struct DisplayFlags {
   u8 first : 1, alternate : 1, unused : 6;
 };
 struct Self { u8 pad[0xc8]; DisplayFlags flags; };
-struct Screen {
-  u8 pad0[0xf8];
-  u8 a;      /* f8 */
-  u8 pad1[7];
-  u8 b;      /* 100 */
-  u8 pad2[0xf];
-  u8 c;      /* 110 */
-  u8 pad3[7];
-  int mode;  /* 118 */
-  int w;     /* 11c */
-  int h;     /* 120 */
-  int pad4[2];
-  int value; /* 12c */
-  u8 pad5[0x220 - 0x130];
-};
 extern "C" u8 target_020c94f4[];
 
 extern "C" void SetDisplaySettings(Self *self, int value) {

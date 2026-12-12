@@ -5,12 +5,7 @@
 #define HwDivide64ThenConvert target_0208f6d8
 /* NAMES END */
 typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
 
 extern "C" u8 *GetRingBufferEntry(u8 *list, u32 index);
 extern "C" int Abs_020a7c48(int v);

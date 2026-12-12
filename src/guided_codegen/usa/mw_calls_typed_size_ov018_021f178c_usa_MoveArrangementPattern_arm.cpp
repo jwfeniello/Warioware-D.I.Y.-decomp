@@ -2,6 +2,7 @@
 #define MoveArrangementPattern ov018_021f178c_usa_MoveArrangementPattern
 #define SetSoundEditorMode target_021f66a4
 #define DoNothing_021f5ba0 target_021f5ba0
+#define gMusicSong target_021a2c1c
 #define SaveSongUndoSnapshot target_021f4584
 #define MoveSongRecord target_021f7238
 #define SelectSoundPattern target_021f6550
@@ -16,7 +17,7 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
-extern u8 *target_021a2c1c;
+extern u8 *gMusicSong;
 extern int target_021a2bfc;
 extern u8 target_0220b5dc[];
 void SetSoundEditorMode(u8 *, int), SaveSongUndoSnapshot(u8 *, int, int),
@@ -51,7 +52,7 @@ extern "C" void MoveArrangementPattern(u8 *s, u8 *w) {
   UpdateSongLengthTimeDigits(s);
   UpdatePlaybackTimeDigits(s);
   SetSoundEditorMode(s, 0);
-  for (int i = 0; i < target_021a2c1c[6]; ++i) {
+  for (int i = 0; i < gMusicSong[6]; ++i) {
     short y = GetArrangementBarX(s, i);
     short x = *(short *)(target_0220b5dc + i * 64 + 0x642);
     SetArrangementStripSpritePosition(s, i, x, y);

@@ -7,7 +7,6 @@
 #define LoadSceneResourceDefault target_02007a58
 #define ShowSceneActorsAndBackgrounds target_021ebcac
 #define IsSceneVariantSoundEnabled target_021e428c
-#define SetGraphicsEditorControlsFlag target_021ec958
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -62,7 +61,7 @@ extern "C" s16 target_021ec934[];
 extern "C" s16 target_021eca00[];
 extern "C" s16 target_021eca0c[];
 extern "C" s16 target_021ec9e8[];
-extern "C" s16 SetGraphicsEditorControlsFlag[];
+extern "C" s16 target_021ec958[];
 extern "C" s16 target_021ec9a0[];
 extern "C" Flags target_020c94f4;
 
@@ -111,7 +110,7 @@ extern "C" void InitSceneActors(Scene *self)
             SetSpriteAnimationIndex(ELEM(0x42a34, i)->label, target_021ec9dc[self->mode]);
         }
         SetSpriteAnimationIndex(self->e7.label, target_021ec9e8[self->mode]);
-        SetSpriteAnimationIndex(self->e10.label, SetGraphicsEditorControlsFlag[self->mode]);
+        SetSpriteAnimationIndex(self->e10.label, target_021ec958[self->mode]);
         SetSpriteAnimationIndex(self->e11.label, target_021ec9a0[self->mode]);
         for (s32 k = 0; k < 2; k++)
             SetSpriteAnimationIndex(ELEM(0x43724, k)->label, target_021eca0c[self->mode]);

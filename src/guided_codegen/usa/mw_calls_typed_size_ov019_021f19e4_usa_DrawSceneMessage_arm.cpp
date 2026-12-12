@@ -10,6 +10,7 @@
 #define FillBufferRange target_01ff8398
 #define DrawTextDefaultFont target_0208b098
 #define MeasureMessageGlyph target_0200b7d4
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
 /* NAMES END */
@@ -35,7 +36,7 @@ void InitTextStringBuffer(Message *), FreeTextStringBuffer(Message *),
 void InitCanvasSurface(u8 *, int, int), FillBufferRange(u8 *, int),
     CopyTilesWithDefault(u8 *, int, int);
 void DrawTextDefaultFont(CharCanvas *, u8 *, int, int, int);
-extern u8 MeasureMessageGlyph[], target_021a2760[];
+extern u8 MeasureMessageGlyph[], gMessageBank[];
 const char *GetMessageString(u8 *, int);
 void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, u8 *, void *,
                      Direction);
@@ -53,7 +54,7 @@ extern "C" void DrawSceneMessage_021f19e4(u8 *scene, int count) {
   if (count >= 1) {
     BuildTextPrefix(
         &msg,
-        GetMessageString(target_021a2760, 0x150032 + *(int *)(scene + 0x2b75c)),
+        GetMessageString(gMessageBank, 0x150032 + *(int *)(scene + 0x2b75c)),
         count);
     const char *text = msg.text;
     NNSi_G2dTextCanvasDrawTaggedText(&canvas, 2, 1, 2, text, MeasureMessageGlyph, 0,

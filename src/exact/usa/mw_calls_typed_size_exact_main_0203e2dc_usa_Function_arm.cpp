@@ -5,10 +5,8 @@
 #define UpdateAnimationTimer target_0200d814
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
-typedef unsigned int u32;
 
 extern "C" {
 extern u8 target_020c97d8[];

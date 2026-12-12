@@ -1,7 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PasteSelectedNotes ov018_021e9dac_usa_PasteSelectedNotes
+#define gMusicEditSong target_021a2c50
+#define gMusicEditPatternIndex target_021a2bac
+#define gMusicEditTrack target_021a2c48
 #define BackupSongNoteData target_021e9918
 #define ClearSelectedNoteRange target_021e9b68
+#define gMessageBank target_021a2760
 #define ConfigureScoreTouchRegion target_021ea214
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
@@ -14,17 +18,14 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 *target_021a2c50;
-extern int target_021a2bac, target_021a2c48;
-extern u8 target_021a2760[];
+extern u8 *gMusicEditSong;
+extern int gMusicEditPatternIndex, gMusicEditTrack;
+extern u8 gMessageBank[];
 void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int),
     SetMusicSettingSpriteFrame10C(u8 *, int), SetPromptTextImmediate(u8 *, int),
     SetSoundEditorPanelFlags_021e6f48(u8 *, int), CopyTrackSettingsFromEditor(u8 *), PlaySoundEditorOpenCloseSound(u8 *);
 int GetMessageString(u8 *, int);
 }
-struct Bar {
-  u8 data[0x114];
-};
 extern "C" {
 void BackupSongNoteData(u8 *), ClearSelectedNoteRange(u8 *);
 int _s32_div_f(int, int);
@@ -40,7 +41,7 @@ extern "C" void PasteSelectedNotes(u8 *s) {
   int dx = (*(int *)(s + 0x2bf10)), page = (*(int *)(s + 0x2b74c)),
       from = page + ((*(int *)(s + 0x2bf00)) + dx) / 12,
       to = page + ((*(int *)(s + 0x2bf08)) + dx) / 12;
-  if (target_021a2c48 != 4) {
+  if (gMusicEditTrack != 4) {
     int delta = ((int)(*(int *)(s + 0x2bf04)) + (*(int *)(s + 0x2bf14))) / 6;
     for (int i = from; i < to; ++i)
       if (i >= 0 && i < 32) {
@@ -48,11 +49,11 @@ extern "C" void PasteSelectedNotes(u8 *s) {
         if (note != -1)
           note -= delta;
         if (note >= -1 && note < 25)
-          (((signed char *)target_021a2c50 + target_021a2bac * 276) +
-           (target_021a2c48 << 5) + i)[7] = note;
+          (((signed char *)gMusicEditSong + gMusicEditPatternIndex * 276) +
+           (gMusicEditTrack << 5) + i)[7] = note;
         else
-          (((signed char *)target_021a2c50 + target_021a2bac * 276) +
-           (target_021a2c48 << 5) + i)[7] = -1;
+          (((signed char *)gMusicEditSong + gMusicEditPatternIndex * 276) +
+           (gMusicEditTrack << 5) + i)[7] = -1;
       }
   } else {
     int delta = ((int)(*(int *)(s + 0x2bf04)) + (*(int *)(s + 0x2bf14))) / 11;
@@ -65,10 +66,10 @@ extern "C" void PasteSelectedNotes(u8 *s) {
             if (note != -1)
               note -= delta;
             if (note >= -1 && note < 14)
-              (i + ((signed char *)target_021a2c50 + target_021a2bac * 276) +
+              (i + ((signed char *)gMusicEditSong + gMusicEditPatternIndex * 276) +
                (mode << 5))[135] = note;
             else
-              (i + ((signed char *)target_021a2c50 + target_021a2bac * 276) +
+              (i + ((signed char *)gMusicEditSong + gMusicEditPatternIndex * 276) +
                (mode << 5))[135] = -1;
             ++mode;
           } while (mode < 4);

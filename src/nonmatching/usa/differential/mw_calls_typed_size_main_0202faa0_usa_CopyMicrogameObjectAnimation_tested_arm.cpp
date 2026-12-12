@@ -13,7 +13,6 @@
 typedef unsigned char u8;typedef unsigned short u16;
 extern "C"{int GetObjectAnimationByte16(u8*,int,int),CreateObjectAnimation(u8*,int,int),IsObjectAnimationNameTaken(u8*,u8*,int,int),AppendAnimationFrame(u8*,int,int);u8 GetObjectAnimationByte(u8*,int),GetAnimationSlotByte15(u8*,int);void SetAnimationSlotByte(u8*,int,u8),CopyNameWithAlternateSuffix(u8*,u8*,u8*,int),MemCopy32(u8*,u8*,unsigned);}
 
-
 extern "C" int CopyMicrogameObjectAnimation(u8*dest,u8*source,int from,int to,int fromAnim,int toAnim){
 if(!source)return 0;if(from<0||from>=15)return 0;if(to<0||to>=15)return 0;if(fromAnim<0||fromAnim>=4)return 0;if(toAnim<0||toAnim>=4)return 0;
 if(!GetObjectAnimationByte16(source,from,fromAnim))return 0;if(!CreateObjectAnimation(dest,to,toAnim))return 0;

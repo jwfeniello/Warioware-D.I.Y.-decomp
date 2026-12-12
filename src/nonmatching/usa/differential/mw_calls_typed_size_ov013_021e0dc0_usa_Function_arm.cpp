@@ -2,7 +2,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define SceneThunk_CallMember38Virtual08_021e3440 target_021e3440
 #define InitTrackEntries target_0202e688
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetEntryAnimation target_02011960
@@ -37,7 +36,7 @@ void SetPreviewPlaybackTimedAnimation(...);
 void PlaySoundEffect(...);
 
 extern u8 *target_021cb850;
-extern u8 SceneThunk_CallMember38Virtual08_021e3440[];
+extern u8 target_021e3440[];
 extern u8 target_0219f010[];
 
 void ov013_021e0dc0_usa_Function(void *self)
@@ -67,8 +66,8 @@ void ov013_021e0dc0_usa_Function(void *self)
     if (*P(0x18628) != 0) {
         s32 x, y;
         SetEntryAnimation(P(0x54b8), 0, 0);
-        x = *(s32 *)(SceneThunk_CallMember38Virtual08_021e3440 + 0x58);
-        y = *(s32 *)(SceneThunk_CallMember38Virtual08_021e3440 + 0x5c) - 0x70;
+        x = *(s32 *)(target_021e3440 + 0x58);
+        y = *(s32 *)(target_021e3440 + 0x5c) - 0x70;
         W(0x5524) = x;
         W(0x5528) = y;
         *P(0x18628) = 0;

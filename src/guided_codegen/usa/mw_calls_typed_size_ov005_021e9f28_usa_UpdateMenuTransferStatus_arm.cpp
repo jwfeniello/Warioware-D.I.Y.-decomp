@@ -8,6 +8,7 @@
 #define QueueTransferChannelItem target_021ff694
 #define UpdateTransferAndResetPosition target_021ea128
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigureTransferPrompt target_021fff34
 #define PlaySoundEffect target_02005ba4
 #define RequestTransferChannelItem target_021ff748
@@ -40,7 +41,7 @@ extern "C" void UpdateMenuTransferStatus(u8 *s) {
   case 7: {
     ShowTransferSelectionPreview(s, 2, 1, 0);
     u8 *window = SelectTransferDialogSprites(s, 9);
-    ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x70048), window,
+    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70048), window,
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02204fa0[398];
     cb.encodedThisAdjustment -= 112;
@@ -59,7 +60,7 @@ extern "C" void UpdateMenuTransferStatus(u8 *s) {
     *(int *)(s + 0x2614) = 0x5b00;
     s[0x261c] = 0;
     u8 *window = SelectTransferDialogSprites(s, 9);
-    ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x70048), window,
+    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70048), window,
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02204fa0[395];
     cb.encodedThisAdjustment -= 112;

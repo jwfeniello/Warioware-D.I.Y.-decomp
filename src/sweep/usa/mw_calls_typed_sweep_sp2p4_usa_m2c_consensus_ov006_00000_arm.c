@@ -10,7 +10,6 @@
 #define DestructImageBufferC target_02008c44
 #define DestructMicInput target_02018530
 #define DestructMenuWidget target_0203aa6c
-#define UpdateSceneMotionPattern target_021e1c88
 #define DestructWidget_0203a420 target_0203a420
 #define DestructImageBuffer target_01ff81fc
 #define DestructSceneControlBaseMembers target_0203553c
@@ -19,37 +18,17 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
 M2C_UNK ** DestructMicInput(M2C_UNK **);
 M2C_UNK ** DestructMenuWidget(M2C_UNK **);
 extern M2C_UNK target_021e18e4;
 extern M2C_UNK target_021e1bb8;
 extern M2C_UNK target_021e1c18;
-extern M2C_UNK UpdateSceneMotionPattern;
+extern M2C_UNK target_021e1c88;
 s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
 s32 DestructWidget_02012898(void *);
@@ -63,7 +42,7 @@ void ReleaseSceneResources_021df3d4(void *);
 
 void * SceneDestructor_021de6f4(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e1bb8;
-    M2C_FIELD(arg0, M2C_UNK **, 0x11BF0) = &UpdateSceneMotionPattern;
+    M2C_FIELD(arg0, M2C_UNK **, 0x11BF0) = &target_021e1c88;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e1c18;
     ReleaseSceneResources_021df3d4(arg0);
     DestructMicInput(((void *)arg0) + 0x10B88);
@@ -96,7 +75,7 @@ void * SceneDestructor_021de6f4(void *arg0) {
 
 void * DeletingSceneDestructor_021de8b0(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e1bb8;
-    M2C_FIELD(arg0, M2C_UNK **, 0x11BF0) = &UpdateSceneMotionPattern;
+    M2C_FIELD(arg0, M2C_UNK **, 0x11BF0) = &target_021e1c88;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e1c18;
     ReleaseSceneResources_021df3d4(arg0);
     DestructMicInput(((void *)arg0) + 0x10B88);

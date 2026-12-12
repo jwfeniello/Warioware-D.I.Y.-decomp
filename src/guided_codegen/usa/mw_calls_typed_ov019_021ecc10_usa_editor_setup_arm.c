@@ -40,29 +40,8 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
 struct Data_AdvanceSequenceCounter_arg0 {
     u32 field_0;
@@ -535,7 +514,6 @@ void LoadEditorRecordTimeline(struct Data_func_ov019_02202038_arg0 *, s32);
 void ConfigureSelectionPrompt_02202ad0(struct Data_func_ov019_02202ad0_arg0 *);
 void OpenEditorObjectSlotPanel(struct Data_func_ov019_02202c3c_arg0 *, s32);
 
-
 typedef struct { u32 first, second; } EditorPair;
 
 void AdvanceEditorRuleWizardState(struct Data_func_ov019_021ecc10_arg0 *arg0, struct Data_func_ov019_021ecc10_arg1 *arg1) {
@@ -575,7 +553,6 @@ void AdvanceEditorRuleWizardState(struct Data_func_ov019_021ecc10_arg0 *arg0, st
     switch (temp_r0) {
 case 0x3:
 
-
         if (GetObjectAnimationByte16(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), M2C_FIELD(arg0, s32 *, 0x2B768), M2C_FIELD(arg0, s32 *, 0x2B818)) != 1) {
             M2C_FIELD(arg0, s32 *, 0x2B734) = 4;
             AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -584,14 +561,12 @@ case 0x3:
         }
     case 0x4:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 5;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
         LoadEditorPanelTiles3700((struct Data_func_ov019_021f76dc_arg0 *) arg0);
         return;
     case 0x5:
-
 
         temp_r0_2 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 4, 3), 0U, 1U);
         switch (temp_r0_2) {
@@ -609,7 +584,6 @@ case 0x3:
         break;
     case 0x6:
 
-
         temp_r0_3 = M2C_FIELD(arg0, s32 *, 0x2B810);
         switch (temp_r0_3) {
         case 0:
@@ -626,13 +600,11 @@ case 0x3:
         break;
     case 0x7:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 9;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRegionBounds((struct Data_func_ov019_02201284_arg0 *) arg0, 0);
         return;
     case 0x8:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0xC;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -640,13 +612,11 @@ case 0x3:
         return;
     case 0x9:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0xC;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
         return;
     case 0xA:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0xB;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -654,20 +624,17 @@ case 0x3:
         return;
     case 0xB:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0xC;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
         return;
     case 0xC:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 1;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordControls((struct Data_func_ov019_021fdb88_arg0 *) arg0, 0);
         return;
     case 0xE:
-
 
         temp_r0_4 = ClampUnsigned_021e389c(ReadRuleBits((s32) (&arg0->padding_0[0x770] + 0x2B000 + (M2C_FIELD(arg0, s32 *, 0x2B7E8) * 8)), 0, 4), 0U, 6U);
         switch (temp_r0_4) {
@@ -708,7 +675,6 @@ case 0x3:
         return;
     case 0xF:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1C;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
@@ -720,20 +686,17 @@ case 0x18:
 case 0x1A:
 case 0x1B:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1C;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
         return;
     case 0x10:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x11;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         RefreshEditorCoordinateControls((struct Data_func_ov019_0220197c_arg0 *) arg0, 0);
         return;
     case 0x12:
-
 
         temp_r0_5 = M2C_FIELD(arg0, s32 *, 0x2B810);
         switch (temp_r0_5) {
@@ -751,7 +714,6 @@ case 0x1B:
     case 0x13:
 case 0x14:
 
-
         temp_r0_6 = M2C_FIELD(arg0, s32 *, 0x2B810);
         switch (temp_r0_6) {
         case 0:
@@ -768,13 +730,11 @@ case 0x14:
         break;
     case 0x17:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x18;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
         return;
     case 0x19:
-
 
         temp_r0_7 = M2C_FIELD(arg0, s32 *, 0x2B810);
         switch (temp_r0_7) {
@@ -792,7 +752,6 @@ case 0x14:
         break;
     case 0x1C:
 
-
         temp_r0_8 = &arg0->padding_0[0x730];
         if (M2C_FIELD(arg0, u8 *, 0x2B7F0) != 0) {
             M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1D;
@@ -807,7 +766,6 @@ case 0x14:
         return;
     case 0x1D:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1E;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorChoiceGrid((struct Data_func_ov019_021fe0d0_arg0 *) arg0, 0);
@@ -821,7 +779,6 @@ case 0x14:
         ApplySpriteIfEnabled(&arg0->padding_0[0x1E8] + 0x2800, 0x16D);
         return;
     case 0x1E:
-
 
         temp_r0_9 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0, 4), 0U, 7U);
         switch (temp_r0_9) {
@@ -862,7 +819,6 @@ case 0x14:
         return;
     case 0x1F:
 
-
         temp_r0_10 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 4, 4), 0U, 5U);
         switch (temp_r0_10) {
         default:
@@ -902,7 +858,6 @@ case 0x14:
         return;
     case 0x20:
 
-
         temp_r0_11 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 8, 2), 0U, 1U);
         switch (temp_r0_11) {
         case 0:
@@ -918,7 +873,6 @@ case 0x14:
         }
         break;
     case 0x21:
-
 
         temp_r0_12 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0xA, 2), 0U, 1U);
         switch (temp_r0_12) {
@@ -936,13 +890,11 @@ case 0x14:
         break;
     case 0x22:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x25;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
         return;
     case 0x23:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x24;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -950,13 +902,11 @@ case 0x14:
         return;
     case 0x24:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x25;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
         return;
     case 0x25:
-
 
         temp_r0_13 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0x24, 2), 0U, 2U);
         switch (temp_r0_13) {
@@ -980,20 +930,17 @@ case 0x14:
     case 0x26:
 case 0x27:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x28;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRegionMode((struct Data_func_ov019_02201d1c_arg0 *) arg0, 0);
         return;
     case 0x28:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
         return;
     case 0x29:
-
 
         temp_r0_14 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 8, 4), 0U, 1U);
         switch (temp_r0_14) {
@@ -1011,7 +958,6 @@ case 0x27:
         break;
     case 0x2A:
 
-
         temp_r0_15 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0xC, 3), 0U, 1U);
         switch (temp_r0_15) {
         case 0:
@@ -1028,7 +974,6 @@ case 0x27:
         break;
     case 0x2B:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x2D;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRegionBounds((struct Data_func_ov019_02201284_arg0 *) arg0, 0);
@@ -1038,13 +983,11 @@ case 0x2D:
 case 0x2F:
 case 0x30:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
         return;
     case 0x2E:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x2F;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -1052,13 +995,11 @@ case 0x30:
         return;
     case 0x31:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x32;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
         return;
     case 0x32:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x33;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -1066,13 +1007,11 @@ case 0x30:
         return;
     case 0x33:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x34;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRegionMode((struct Data_func_ov019_02201d1c_arg0 *) arg0, 0);
         return;
     case 0x34:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -1080,13 +1019,11 @@ case 0x30:
         return;
     case 0x35:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x36;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorObjectPosition((struct Data_func_ov019_022008d0_arg0 *) arg0, 0);
         return;
     case 0x36:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x37;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -1094,20 +1031,17 @@ case 0x30:
         return;
     case 0x37:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
         return;
     case 0x38:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
         return;
     case 0x39:
-
 
         temp_r0_16 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 4, 8), 0U, 1U);
         switch (temp_r0_16) {
@@ -1125,7 +1059,6 @@ case 0x30:
         break;
     case 0x3A:
 
-
         if (GetObjectAnimationByte16(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), M2C_FIELD(arg0, s32 *, 0x2B768), M2C_FIELD(arg0, s32 *, 0x2B818)) != 1) {
             M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3B;
             AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -1134,13 +1067,11 @@ case 0x30:
         }
     case 0x3B:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
         return;
     case 0x3C:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3D;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -1148,13 +1079,11 @@ case 0x30:
         return;
     case 0x3D:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
         return;
     case 0x3E:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -1162,13 +1091,11 @@ case 0x30:
         return;
     case 0x3F:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 1;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordControls((struct Data_func_ov019_021fdb88_arg0 *) arg0, 0);
         return;
     case 0x42:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x43;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
@@ -1176,13 +1103,11 @@ case 0x30:
         return;
     case 0x43:
 
-
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x44;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
         LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
         return;
     case 0x44:
-
 
         M2C_FIELD(arg0, s32 *, 0x2B734) = 0x40;
         AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);

@@ -2,7 +2,7 @@
 #define OpenProfileEntryScreen ov006_021dff2c_usa_OpenProfileEntryScreen
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
-#define Thunk_DestructMusicArrangeScene_021e212c target_021e212c
+#define gMessageBank target_021a2760
 #define LoadTwoResources target_0200136c
 #define SetMasterVolume target_0200620c
 #define SetProfileControlsVisibility target_021e0dd8
@@ -12,7 +12,6 @@
 #define StartSoundStreamIfInactive target_020183a4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
-#define ConfigureMenuDisplayMode target_021e20bc
 #define SelectProfileMenuItem target_021e0e64
 #define SeekControlAnimationToEnd target_0200e360
 #define SetControlOffsetY target_0200f53c
@@ -21,9 +20,9 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021e2064[], target_020ca010[], target_021a0b20[],
-    target_021a0ad0[], target_021a0b34[], target_021a0b0c[], Thunk_DestructMusicArrangeScene_021e212c[],
-    ConfigureMenuDisplayMode[], target_021e217c[], target_021e2158[], target_021e218c[],
-    target_021a2760[];
+    target_021a0ad0[], target_021a0b34[], target_021a0b0c[], target_021e212c[],
+    target_021e20bc[], target_021e217c[], target_021e2158[], target_021e218c[],
+    gMessageBank[];
 extern MemberCallbackRecord target_021e17a0[], target_020bfc00;
 void LoadTwoResources(u8 *), SetMasterVolume(u8 *, int, int),
     LoadScreenTilemap(u8 *, u8 *, int, int), SetProfileControlsVisibility(u8 *),
@@ -47,7 +46,7 @@ extern "C" void OpenProfileEntryScreen(u8 *s) {
   SetMasterVolume(target_020ca010, 50, 1);
   target_020c94f4.secondary |= 7;
   target_020c94f4.primary |= 9;
-  LoadScreenTilemap(target_021a0b20, Thunk_DestructMusicArrangeScene_021e212c, 0, 0);
+  LoadScreenTilemap(target_021a0b20, target_021e212c, 0, 0);
   LoadScreenTilemap(target_021a0b34, target_021e217c, 0, 0);
   LoadScreenTilemap(target_021a0ad0, target_021e2158, 0, 0);
   LoadScreenTilemap(target_021a0b0c, target_021e218c, 0, 0);
@@ -71,7 +70,7 @@ extern "C" void OpenProfileEntryScreen(u8 *s) {
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(s + 148) = cb;
   }
-  SetMenuMessageTextExpanded(s + 0x23e8, GetMessageString(target_021a2760, 0x180007));
+  SetMenuMessageTextExpanded(s + 0x23e8, GetMessageString(gMessageBank, 0x180007));
   StartSoundStreamIfInactive(s + 0x10b88);
   for (int i = 0; i < 8; i++)
     ((int *)(s + 0x11bc0))[i] = 0;

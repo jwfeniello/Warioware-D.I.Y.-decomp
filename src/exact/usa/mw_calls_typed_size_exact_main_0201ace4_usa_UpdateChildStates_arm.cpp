@@ -4,12 +4,8 @@
 #define CountActiveChannelSlots target_020199c0
 /* NAMES END */
 typedef unsigned int u32;
-typedef int s32;
 typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
 
 extern "C" u32 CountActiveChannelSlots(u8 *self);
 extern "C" void UpdateChannelRecordQueue_0201bb20(u8 *self, int aid, int flag);

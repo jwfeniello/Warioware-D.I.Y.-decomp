@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectMenuStorageCategory ov004_021e7068_usa_SelectMenuStorageCategory
 #define ShowControlWithParams target_02012198
+#define gMessageBank target_021a2760
 #define IsStorageCategoryFull target_0202966c
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
@@ -64,7 +65,7 @@ short GetSceneSelectionIndex_021ea560(u8 *, int), GetSceneSelectionIndex_021ea4b
     GetMenuSlotValue(u8 *);
 }
 extern "C" {
-extern u8 target_021a2760[], target_020ca010[];
+extern u8 gMessageBank[], target_020ca010[];
 extern Callback target_020bfc00;
 int IsStorageCategoryFull(u8 *, int), GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
@@ -81,7 +82,7 @@ extern "C" void SelectMenuStorageCategory(u8 *s, u8 *w) {
     break;
   case 1:
     if (IsStorageCategoryFull(target_021a2d24, 1)) {
-      SizePromptToText(s, s + 0x30d8, GetMessageString(target_021a2760, 524692),
+      SizePromptToText(s, s + 0x30d8, GetMessageString(gMessageBank, 524692),
                       0x240, 1, 11, 12, 20);
       ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
       return;
@@ -92,7 +93,7 @@ extern "C" void SelectMenuStorageCategory(u8 *s, u8 *w) {
     break;
   case 2:
     if (IsStorageCategoryFull(target_021a2d24, 2)) {
-      SizePromptToText(s, s + 0x30d8, GetMessageString(target_021a2760, 524691),
+      SizePromptToText(s, s + 0x30d8, GetMessageString(gMessageBank, 524691),
                       0x240, 1, 11, 12, 20);
       ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
       return;

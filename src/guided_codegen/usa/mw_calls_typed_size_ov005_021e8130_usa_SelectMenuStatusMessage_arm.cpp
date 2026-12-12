@@ -9,6 +9,7 @@
 #define PlaySoundEffect target_02005ba4
 #define RequestTransferChannelItem target_021ff748
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -29,7 +30,7 @@ extern "C" void SelectMenuStatusMessage(u8 *s) {
   QueueTransferChannelRequest(s, 0, s + 0x25c4, 4);
   u8 *window = SelectTransferDialogSprites(s, 8);
   ShowTransferMenuPrompt(
-      s, GetMessageString(target_021a2760, s[0x25b5] ? 0x7008d : 0x7008e),
+      s, GetMessageString(gMessageBank, s[0x25b5] ? 0x7008d : 0x7008e),
       window, s + 0x28b4c);
   MemberCallbackRecord cb = target_02204fa0[465];
   cb.encodedThisAdjustment -= 112;

@@ -13,9 +13,6 @@
 #define LoadSceneCharResource target_0200aff0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MemCopyAsm target_020956d8
-#define HandleCreationSceneModeRequest target_021e6e4c
-#define CheckTransferDoneAndRestore target_021e6e64
-#define SelectPresetRoundEntry_021e6e74 target_021e6e74
 #define ShutdownSceneResources_021e009c target_021e009c
 #define InitializeScenePromptControls target_02035678
 #define DestructSceneBase target_02003b50
@@ -45,7 +42,6 @@
 #define RefreshVisibleRecordRows target_021e2c84
 #define sprintf target_020ab084
 #define ShowControlWithParams target_02012198
-#define RefreshEditorPlaybackControls target_021e42c0
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -117,10 +113,10 @@ void ShowControlWithParams(void *, int, int, int, int);
 extern u8 target_020c94f4[];
 extern u8 target_021e6e40[];
 extern u8 target_021a0a6c[];
-extern u8 HandleCreationSceneModeRequest[];
+extern u8 target_021e6e4c[];
 extern u8 target_021e6e58[];
-extern u8 CheckTransferDoneAndRestore[];
-extern u8 SelectPresetRoundEntry_021e6e74[];
+extern u8 target_021e6e64[];
+extern u8 target_021e6e74[];
 extern u8 target_021a0ad0[];
 extern u8 target_021e6e84[];
 extern u8 target_021e6e90[];
@@ -132,7 +128,7 @@ extern u8 target_021e59c0[];
 extern u8 target_021e5c00[];
 extern u8 target_021e5f00[];
 extern u8 target_021e4240[];
-extern u8 RefreshEditorPlaybackControls[];
+extern u8 target_021e42c0[];
 extern u8 target_021e4200[];
 extern u8 target_021e44c0[];
 extern u8 target_021e48c0[];
@@ -174,14 +170,14 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   G(0x138) = 0x11;
   ApplyDisplaySettings(target_020c94f4);
   LoadTwoResources(target_021e6e40);
-  LOADRES(0x14, HandleCreationSceneModeRequest);
-  LOADRES(0x24, HandleCreationSceneModeRequest);
+  LOADRES(0x14, target_021e6e4c);
+  LOADRES(0x24, target_021e6e4c);
   LOADRES(0x18, target_021e6e58);
   LOADRES(0x28, target_021e6e58);
-  LoadCharacterGraphicsFile(0x14, CheckTransferDoneAndRestore, 0, 1);
-  LoadCharacterGraphicsFile(0x24, CheckTransferDoneAndRestore, 0, 1);
-  LoadSceneCharResource(0x10, SelectPresetRoundEntry_021e6e74, 0, 1);
-  LoadSceneCharResource(0x20, SelectPresetRoundEntry_021e6e74, 0, 1);
+  LoadCharacterGraphicsFile(0x14, target_021e6e64, 0, 1);
+  LoadCharacterGraphicsFile(0x24, target_021e6e64, 0, 1);
+  LoadSceneCharResource(0x10, target_021e6e74, 0, 1);
+  LoadSceneCharResource(0x20, target_021e6e74, 0, 1);
   ResetBackgroundLayers(LAYER(0));
   SetSceneLayerParams(LAYER(0x64), 1, 0);
   for (int k = 0; k < 8; k++) {
@@ -212,7 +208,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   REG(0x3f0c, target_021e5c00, 0xc);
   REG(0x5124, target_021e5f00, 0x3d);
   REG(0xa9ac, target_021e4240, 2);
-  REG(0xad64, RefreshEditorPlaybackControls, 2);
+  REG(0xad64, target_021e42c0, 2);
   REG(0xb11c, target_021e4200, 1);
   REG(0xb364, target_021e44c0, 0x10);
   REG(0xcb3c, target_021e48c0, 0x14);

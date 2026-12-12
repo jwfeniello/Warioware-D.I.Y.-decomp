@@ -1,6 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetScenePosition ov020_021e32a8_usa_ResetScenePosition
-#define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
 typedef struct {
@@ -10,7 +9,6 @@ typedef struct {
   Point positions[32];
 } ScenePositions;
 extern ScenePositions target_021e77e0;
-void SetControlVisibility(void *, int);
 typedef struct SceneStepObject SceneStepObject;
 struct SceneStepObject {
   void (**methods)(SceneStepObject *);

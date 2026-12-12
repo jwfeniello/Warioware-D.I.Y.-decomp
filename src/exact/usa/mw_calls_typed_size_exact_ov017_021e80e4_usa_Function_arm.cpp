@@ -28,6 +28,7 @@
 #define FillTilemapRange target_02008e20
 #define IsSceneEnabled target_02039dbc
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -74,7 +75,7 @@ extern s32 target_021a2c94;
 extern s32 target_021a2bb4;
 extern s16 target_021a2b78;
 extern s16 target_020c0b5c;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u32 target_020bfc00[];
 extern u8 target_021a0ae4[];
 extern u8 target_020c94f4[];
@@ -134,7 +135,7 @@ extern "C" void ExitGraphicsZoomedEditMode(u8 *o, int a)
         SelectNodeEntry(o + 0x2b8c, 6);
     ApplyGraphicsEditorToolMode(o);
     SetWidgetValueAndAnimate(o, 0);
-    SetPromptTextImmediate(o, GetMessageString(target_021a2760, O8(0x1cd9d) + 0xf006b));
+    SetPromptTextImmediate(o, GetMessageString(gMessageBank, O8(0x1cd9d) + 0xf006b));
     SaveWidgetPositionAndReset(o + 0x1c940);
     StartSlideInFromLeft(o + 0x1c940, 0x20, 8, static_cast<Base38 *>((Obj38 *)o), *(u64 *)target_020bfc00);
     O8(0x1c96c) &= ~1;

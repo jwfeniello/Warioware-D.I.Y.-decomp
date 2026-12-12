@@ -20,9 +20,6 @@ struct Group {
   u8 pad[0x9900];
   Part parts[1];
 };
-struct Widget {
-  u8 body[368];
-};
 
 extern "C" void DragRecordScrollThumb(u8 *s) {
   int touch = GetTouchPosition(target_020c97d8)[1];

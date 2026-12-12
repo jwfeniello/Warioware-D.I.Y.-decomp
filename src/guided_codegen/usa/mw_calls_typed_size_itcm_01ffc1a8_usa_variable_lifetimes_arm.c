@@ -5,52 +5,22 @@
 #define GetObjectAnimationByte16 target_02031458
 #define _s32_div_f target_020b3f68
 #define RuntimeU32Div target_020b4174
-#define FX_Atan2 target_0208f860_a4
-#define NextMicrogameRandomValue target_01ff8024
-#define GetObjectAnimationByte target_02030fec
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
 typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern M2C_UNK target_020b7d28;
 extern M2C_UNK target_020b7d3c;
-extern M2C_UNK target_020ba9c0;
 extern u64 target_020b4174_pair();
-s16  FX_Atan2(s32, s32, s32, s32);
-s32 NextMicrogameRandomValue(void *);
 s32 GetObjectAnimationByte15(s32, s32, s32);
 s32 GetObjectAnimationByte16(s32, s32, s32);
 s32 _s32_div_f(s32, s32);
 s32 RuntimeU32Div(s32, s32);
-u8 GetObjectAnimationByte(s32, s32);
 
 void UpdateMicrogameObjectAnimations(void **arg0, s32 arg1) {
     s32 var_r6;

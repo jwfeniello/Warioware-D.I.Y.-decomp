@@ -2,6 +2,7 @@
 #define UpdateSelectedEntryActions ov002_021e9494_usa_UpdateSelectedEntryActions
 #define SetAnimationActive target_0200ee2c
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define MoveSpriteToObjectPos target_0200f144
 #define SetEntryAnimation target_02011960
 #define InitAndSetField40 target_020176ac
@@ -17,7 +18,7 @@ struct Flags {
 };
 extern "C" {
 extern int target_021a2cc4;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 void SetControlVisibility(u8 *, int), MoveSpriteToObjectPos(u8 *, u8 *, int, int),
     SetEntryAnimation(u8 *, int, int), SetAnimationActive(u8 *, int),
     InitAndSetField40(u8 *, int), ShowMenuEntryDetailPanel(u8 *);
@@ -47,7 +48,7 @@ extern "C" void UpdateSelectedEntryActions(u8 *scene,
     ((Flags *)(scene + 0x10dbc))->hidden = !alt;
     SetAnimationActive(scene + 0x10f0c, 1);
     ((Flags *)(scene + 0x10f2c))->hidden = 0;
-    InitAndSetField40(scene + 0x22e4, GetMessageString(target_021a2760,
+    InitAndSetField40(scene + 0x22e4, GetMessageString(gMessageBank,
                                                     target_021a2cc4 + 0x60000));
   } else {
     SetControlVisibility(scene + 0xcfe4, 0);

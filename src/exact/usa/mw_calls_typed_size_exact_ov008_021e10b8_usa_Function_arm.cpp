@@ -7,6 +7,7 @@
 #define ShowControlWithParams target_02012198
 #define MemCopyAsm target_020956d8
 #define AllocAndLoadSceneBuffer target_0202b26c
+#define gMessageBank target_021a2760
 #define CopyFromSaveSubBuffer target_0202b244
 #define IsValidArchiveHeader target_0202da58
 #define ClearAndInitRecord_0202e7c0 target_0202e7c0
@@ -46,7 +47,7 @@ extern s32 target_021a2c24;
 extern u8 target_0219f920[];
 extern u8 target_021b5e14[];
 extern s32 target_021a2bf0;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021c3d24[];
 void CopyFromSaveSubBuffer(u8 *, u8 *, s32);
 s32 IsValidArchiveHeader(u8 *);
@@ -156,7 +157,7 @@ extern "C" void HandleNameEntrySaveAction(u8 *s, u8 *w)
         SetAnimationActive(s + 0x23acc, 1);
         SetAnimationActive(s + 0x2464c, 0);
         s[0x24228] &= ~1;
-        u8 *r = GetMessageString(target_021a2760, target_021a2c34 + 0x40000);
+        u8 *r = GetMessageString(gMessageBank, target_021a2c34 + 0x40000);
         SetModeIfChanged(s + 0x22e4, r);
         FreeSaveDataBuffer(target_021a2d24);
         AllocAndLoadSceneBuffer(target_021a2d24, (u8 *)&target_021b5d24, target_021a2c34);

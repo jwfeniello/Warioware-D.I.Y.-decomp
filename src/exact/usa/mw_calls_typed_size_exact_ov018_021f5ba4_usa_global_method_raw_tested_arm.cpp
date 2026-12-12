@@ -5,7 +5,6 @@
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
 
 extern "C" u8 target_020c94f4[];
 extern "C" void SetSpriteAnimationIndex(void *, s16);

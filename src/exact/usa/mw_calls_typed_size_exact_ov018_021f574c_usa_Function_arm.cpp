@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateScrollingScoreNotes ov018_021f574c_usa_Function
+#define gMusicSong target_021a2c1c
 #define _s32_div_f target_020b3f68
 #define IsArrangementMode1 target_021f7940
 #define SetControlVisibility target_0200ea20
@@ -19,7 +20,7 @@ int IsArrangementMode1(Big *);
 void SetSpriteAnimationIndex(void *, int);
 void SetControlVisibility(void *, int);
 void UpdateTrackPlayMarker(Big *, int, int, int);
-extern u8 *target_021a2c1c;
+extern u8 *gMusicSong;
 extern u8 target_020c94f4[];
 extern const s16 target_021fef92[];
 extern const s16 target_021fef9c[];
@@ -66,9 +67,9 @@ struct Big {
 #define WRAP_NEXT(v)                                                           \
   do {                                                                         \
     if (IsArrangementMode1(S)) {                                                  \
-      if (v > total && v >= target_021a2c1c[2])                                \
+      if (v > total && v >= gMusicSong[2])                                \
         v = 0;                                                                 \
-    } else if (v >= target_021a2c1c[6]) {                                      \
+    } else if (v >= gMusicSong[6]) {                                      \
       v = 0;                                                                   \
     }                                                                          \
   } while (0)
@@ -84,12 +85,12 @@ extern "C" void UpdateScrollingScoreNotes(Big *S) {
   int prev = page - 1;
   if (IsArrangementMode1(S)) {
     if (prev < 0)
-      prev = target_021a2c1c[2] - 1;
+      prev = gMusicSong[2] - 1;
     if (prev <= 0)
       prev = 0;
   } else {
     if (prev < 0)
-      prev = target_021a2c1c[6] - 1;
+      prev = gMusicSong[6] - 1;
   }
   int frac = _s32_div_f((pos - page * 0xf0000) * 0xc0, 0xf0000);
   int scroll = S->scroll;
@@ -123,12 +124,12 @@ extern "C" void UpdateScrollingScoreNotes(Big *S) {
     for (int j = 0; j < 5; j++) {
       idx = j * 11 + i;
       int col = i + base;
-      int limit = target_021a2c1c[2];
+      int limit = gMusicSong[2];
       if (IsArrangementMode1(S)) {
         if (total + 1 > limit)
           limit = total + 1;
       } else {
-        limit = target_021a2c1c[6];
+        limit = gMusicSong[6];
       }
       if (limit == 0)
         limit = 1;

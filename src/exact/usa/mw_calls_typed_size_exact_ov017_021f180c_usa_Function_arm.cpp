@@ -5,8 +5,6 @@
 #define ClampInt_021e4664 target_021e4664
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {

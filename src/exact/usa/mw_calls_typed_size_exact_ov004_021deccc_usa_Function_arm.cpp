@@ -8,7 +8,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
-typedef unsigned int u32;
 
 extern "C" s16 target_020ba9c0[];
 extern "C" s32 _s32_div_f(s32 a, s32 b);

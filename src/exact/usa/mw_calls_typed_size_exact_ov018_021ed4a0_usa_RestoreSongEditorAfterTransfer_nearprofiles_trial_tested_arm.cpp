@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreSongEditorAfterTransfer_021ed4a0 ov018_021ed4a0_usa_RestoreSongEditorAfterTransfer_v0
+#define gMusicSong target_021a2c1c
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define IsValidArchiveHeader target_0202da58
 #define SetEntryAnimation target_02011960
@@ -23,7 +25,7 @@
 #define UpdateTempoIndexDigits target_021f3698
 #define SetSoundEditorMode target_021f66a4
 /* NAMES END */
-typedef unsigned char u8;typedef signed char s8;typedef int s32;struct Receiver{u8 base[56];};struct Parent{int entry;};struct Scene:Receiver,Parent{};typedef void(Scene::*Action)();typedef void(Parent::*Binding)();extern "C"{extern Binding target_020bfc00;extern Action target_0220a244[];extern u8 target_021a2b6b,*target_021a2bf8,*target_021a2c08,*target_021a2c1c,*target_021a2c20,target_021a2760[],target_021a5d24[],target_021b167e[],target_021a5e24[],target_021cad24[],target_021a2d24[];extern int target_021a2bf4,target_021a2bfc;u8*GetMessageString(u8*,int);int IsValidArchiveHeader(u8*),IsSoundPatternInactive_021ed3c8(u8*,int);void ConfigurePromptWindow_02038514(u8*,Binding,Binding),MemCopyAsm(u8*,u8*,unsigned),CopySoundRecord(u8*,u8*,int,int),ClearAndInitRecord_0202e7c0(u8*),DrawEditorPromptBackground(u8*,u8*,u8*),SizePromptToText(u8*,u8*,u8*,int,int,int,int,int),SetEntryAnimation(u8*,int,int),SetControlVisibility(u8*,int),PlaySoundEffect(u8*,int),UpdateAnimationTimer(u8*),SetSpriteAnimationIndex(u8*,int),SeekKeyframeToEnd(u8*),InitSongArrangementScene(u8*),InitScorePlaybackView(u8*),SelectSoundPattern(u8*,int),SelectArrangementSlot(u8*,int,int),UpdateSongLengthTimeDigits(u8*),UpdateTempoIndexDigits(u8*),SetSoundEditorMode(u8*,int);}
+typedef unsigned char u8;typedef signed char s8;typedef int s32;struct Receiver{u8 base[56];};struct Parent{int entry;};struct Scene:Receiver,Parent{};typedef void(Scene::*Action)();typedef void(Parent::*Binding)();extern "C"{extern Binding target_020bfc00;extern Action target_0220a244[];extern u8 target_021a2b6b,*target_021a2bf8,*target_021a2c08,*gMusicSong,*target_021a2c20,gMessageBank[],target_021a5d24[],target_021b167e[],target_021a5e24[],target_021cad24[],target_021a2d24[];extern int target_021a2bf4,target_021a2bfc;u8*GetMessageString(u8*,int);int IsValidArchiveHeader(u8*),IsSoundPatternInactive_021ed3c8(u8*,int);void ConfigurePromptWindow_02038514(u8*,Binding,Binding),MemCopyAsm(u8*,u8*,unsigned),CopySoundRecord(u8*,u8*,int,int),ClearAndInitRecord_0202e7c0(u8*),DrawEditorPromptBackground(u8*,u8*,u8*),SizePromptToText(u8*,u8*,u8*,int,int,int,int,int),SetEntryAnimation(u8*,int,int),SetControlVisibility(u8*,int),PlaySoundEffect(u8*,int),UpdateAnimationTimer(u8*),SetSpriteAnimationIndex(u8*,int),SeekKeyframeToEnd(u8*),InitSongArrangementScene(u8*),InitScorePlaybackView(u8*),SelectSoundPattern(u8*,int),SelectArrangementSlot(u8*,int,int),UpdateSongLengthTimeDigits(u8*),UpdateTempoIndexDigits(u8*),SetSoundEditorMode(u8*,int);}
 
 extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(u8*s){    s32 chooseSlot;
     s32 found;
@@ -41,35 +43,35 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(u8*s){    s32 chooseSlot
                 *(s8*)(s+0x209E8) = 1;
                 CopySoundRecord(target_021a2bf8, target_021b167e, 0, target_021a2bfc);
                 target_021a2c20 = target_021a2c08;
-                target_021a2c1c = target_021a2bf8;
+                gMusicSong = target_021a2bf8;
                 target_021a2b6b = 0;
                 *(s32*)(s+0x1C5CC) = 0;
                 showPrompt = 1;
                 ClearAndInitRecord_0202e7c0(record);
             } else {
                 target_021a2c20 = target_021a2c08;
-                target_021a2c1c = (u8 *) target_021a2bf8;
+                gMusicSong = (u8 *) target_021a2bf8;
                 target_021a2b6b = 0;
                 *(s32*)(s+0x1C5CC) = 0;
             }
         } else if (IsValidArchiveHeader(record = target_021a5d24) != 0) {
             *(s32*)(s+0x1C5CC) = 5;
             target_021a2c20 = record;
-            target_021a2c1c = target_021a5e24;
+            gMusicSong = target_021a5e24;
             target_021a2bf4 = 0;
             chooseSlot = 1;
         } else {
             target_021a2c20 = target_021a2c08;
-            target_021a2c1c = (u8 *) target_021a2bf8;
+            gMusicSong = (u8 *) target_021a2bf8;
             target_021a2b6b = 0;
             *(s32*)(s+0x1C5CC) = 0;
         }
     } else {
         target_021a2c08 = 0;
         target_021a2bf8 = 0;
-        if (target_021a2c1c == 0) {
+        if (gMusicSong == 0) {
             target_021a2c20 = (*(u8**)(target_021cad24+0xb2c));
-            target_021a2c1c = (*(u8**)(target_021cad24+0xb2c)) + 0x100;
+            gMusicSong = (*(u8**)(target_021cad24+0xb2c)) + 0x100;
         }
     }
     InitSongArrangementScene(s);
@@ -80,12 +82,12 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(u8*s){    s32 chooseSlot
     UpdateTempoIndexDigits(s);
     if (chooseSlot != 0) {
         SetSoundEditorMode(s, 5U);
-        DrawEditorPromptBackground(s, (s + 0x24D8), GetMessageString(target_021a2760, 0x16000C));
+        DrawEditorPromptBackground(s, (s + 0x24D8), GetMessageString(gMessageBank, 0x16000C));
         SeekKeyframeToEnd(s + 0xCA8);
         found = 0;
         target_021a2bf4 = 0;
-        for (slot = 0; slot < *(u8*)(target_021a2c1c+6); slot++) {
-            if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&target_021a2c1c, slot) != 0) {
+        for (slot = 0; slot < *(u8*)(gMusicSong+6); slot++) {
+            if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&gMusicSong, slot) != 0) {
                 found = 1;
                 target_021a2bf4 = slot;
                 break;
@@ -106,7 +108,7 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(u8*s){    s32 chooseSlot
             SetEntryAnimation(((target_021a2bf4 * 0x170) + (s + 0xE66C)), 0, 0);
         }
     } else if (showPrompt != 0) {
-        SizePromptToText(s, (s + 0x2500), GetMessageString(target_021a2760, 0x160002), 0x220, 1U, 0xB, 0xC, 0x14);
+        SizePromptToText(s, (s + 0x2500), GetMessageString(gMessageBank, 0x160002), 0x220, 1U, 0xB, 0xC, 0x14);
         ConfigurePromptWindow_02038514(s,static_cast<Binding>(target_0220a244[83]),target_020bfc00);
         PlaySoundEffect(s+0x25a0,35);
         *(u8*)(s+0xA854) = (u8) (*(u8*)(s+0xA854) | 0x80);

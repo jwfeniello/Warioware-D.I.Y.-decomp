@@ -10,25 +10,11 @@
 #define SetEntryAnimation target_02011960
 #define CallInitializeScenePromptControls target_0203566c
 #define ReleaseSoundEditorResources_021e47a4 target_021e47a4
+#define gMusicEditTrack target_021a2c48
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
 
  MoveWidgetToAbsolutePositionAlt();
  SetEntryAnimation();
@@ -36,7 +22,7 @@ typedef s64 M2C_UNK64;
  target_021e2770();
  ReleaseSoundEditorResources_021e47a4();
 extern s32 target_021a2be4;
-extern s32 target_021a2c48;
+extern s32 gMusicEditTrack;
 extern u8 target_020c0b57;
 
 void ClampInt_021de4e0(s32 *arg0, s32 arg1, s32 arg2) {
@@ -54,7 +40,7 @@ void FadeInScreen_021e2604(s32 arg0) {
 
 void ResetMusicSceneGlobalsAndInit(void *arg0) {
     CallInitializeScenePromptControls();
-    target_021a2c48 = 0;
+    gMusicEditTrack = 0;
     target_021a2be4 = -1;
     target_020c0b57 = 1;
     target_021e2770(arg0);

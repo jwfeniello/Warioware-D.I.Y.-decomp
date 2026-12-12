@@ -19,27 +19,16 @@
 #define SetSoundEditorMode target_021f66a4
 #define SelectArrangementSlot target_021f6df4
 #define BuildSoundPatternBeatMasks target_021f6f18
+#define gMessageBank target_021a2760
+#define gMusicSong target_021a2c1c
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  PlaySoundEffect();
  SetControlVisibility();
  SetEntryAnimation();
@@ -56,9 +45,9 @@ typedef s64 M2C_UNK64;
  SetSoundEditorMode();
  SelectArrangementSlot();
  BuildSoundPatternBeatMasks();
-extern M2C_UNK target_021a2760;
+extern M2C_UNK gMessageBank;
 extern s32 target_021a2bfc;
-extern void *target_021a2c1c;
+extern void *gMusicSong;
 s32 GetMessageString();
 
 void SwitchSelectedSoundTrack(void *arg0) {
@@ -75,7 +64,7 @@ void SwitchSelectedSoundTrack(void *arg0) {
 
 void RefreshSoundPatternArrangement_021efb48(void *arg0) {
     SaveSongUndoSnapshot();
-    InitTrackEntries((target_021a2bfc * 0x114) + (s32) (target_021a2c1c + 7));
+    InitTrackEntries((target_021a2bfc * 0x114) + (s32) (gMusicSong + 7));
     BuildSoundPatternBeatMasks(arg0);
     RefreshArrangementBarImages(arg0);
     DoNothing_021f5ba0(arg0, target_021a2bfc);
@@ -89,7 +78,7 @@ void RefreshSoundPatternArrangement_021efb48(void *arg0) {
 
 void OpenSoundControlSelectionPrompt_021f1c64(void *arg0, M2C_UNK arg1) {
     ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    SetSelectionPromptLayout(arg0, 1, 0, 0x1E, 0x15, 9, 2, 0xC, 2, ((void *)arg0) + 0x2500, GetMessageString(&target_021a2760, 0x160009), 0x220, 0, 1, 2, 0xB, 0xC);
+    SetSelectionPromptLayout(arg0, 1, 0, 0x1E, 0x15, 9, 2, 0xC, 2, ((void *)arg0) + 0x2500, GetMessageString(&gMessageBank, 0x160009), 0x220, 0, 1, 2, 0xB, 0xC);
     RestoreSoundControlGrid(arg0);
 }
 

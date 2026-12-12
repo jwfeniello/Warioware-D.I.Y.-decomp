@@ -1,5 +1,4 @@
 ﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferChannelInfo target_021ff8f0
 #define NNS_G2dFontGetCharWidthsFromIndex target_0208a060
 #define FillWords_02095524 target_02095524
 #define GetMessageString target_0200c3cc
@@ -8,6 +7,7 @@
 #define FillTileRect target_01ff842c
 #define GetFrameData target_021f1290
 #define SetCanvasPixel target_01ff89bc
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -30,9 +30,9 @@ extern "C" u8 *GetFrameData(void *, int);
 extern "C" s8 *NNS_G2dFontGetCharWidthsFromIndex(void *, int);
 extern "C" void SetCanvasPixel(void *, int, int, int);
 extern "C" u8 target_021ff932[];
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_021ff958[];
-extern "C" s32 UpdateTransferChannelInfo[4];
+extern "C" s32 target_021ff8f0[4];
 extern "C" s32 target_021a2c94;
 
 static inline u8 *hdr(u8 *obj) { return *(u8 **)(*(u8 **)obj + 8); }
@@ -47,7 +47,7 @@ extern "C" void ov017_021f0d50_usa_Function(u8 *self, int arg) {
   I32(d, 0xe48) = 0;
   u8 *obj = self + 0x2504 + I32(d, 0xe38) * 8;
   FillWords_02095524(0, buf, U16(self, 0x1de50) * U16(self, 0x1de52));
-  int st = GetMessageString(target_021a2760, S16(self, 0x51fa) + 0xe001d);
+  int st = GetMessageString(gMessageBank, S16(self, 0x51fa) + 0xe001d);
   for (int i = 0; i < I32(d, 0xe24); i++) {
     for (int j = 0; j < 11; j++)
       ((StepFn)I32(obj, 4))(&st);
@@ -109,10 +109,10 @@ extern "C" void ov017_021f0d50_usa_Function(u8 *self, int arg) {
           SetCanvasPixel(self + 0x2574, sy + r8, sx + fp, d[0xe3c]);
           if (target_021a2c94 == 2) {
             s32 n[4];
-            n[0] = UpdateTransferChannelInfo[0];
-            n[1] = UpdateTransferChannelInfo[1];
-            n[2] = UpdateTransferChannelInfo[2];
-            n[3] = UpdateTransferChannelInfo[3];
+            n[0] = target_021ff8f0[0];
+            n[1] = target_021ff8f0[1];
+            n[2] = target_021ff8f0[2];
+            n[3] = target_021ff8f0[3];
             if (r8 >= 1)
               n[0] = oy + r8 - 1 + rowoff;
             if (r8 <= lim)

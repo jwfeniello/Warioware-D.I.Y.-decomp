@@ -68,11 +68,6 @@ void target_021ea290(u8 *, int, short);
 #define I(off) (*(int *)(s + (off)))
 #define T (*(short *)(s + 0x2c3c))
 
-struct Display {
-  int pad[37];
-  int scaleX, b, c, scaleY, x, y;
-};
-
 extern "C" void SetMenuZoomTransition(u8 *s, int kind,
                                                          short duration) {
   int *display = target_020c94f4;

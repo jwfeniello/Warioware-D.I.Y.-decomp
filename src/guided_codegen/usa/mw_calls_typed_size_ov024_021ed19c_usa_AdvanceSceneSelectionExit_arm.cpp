@@ -12,8 +12,6 @@
 #define UpdateSceneScrollOffset_021ef5f8 target_021ef5f8
 #define StartInterpolationReversed target_0200c558
 #define LinearInterpolate target_0200c4b8
-#define EnterEditorState40AndLoadGraphics target_021efc28
-#define ParseTransferDatesInRange target_021efc30
 #define _s32_div_f target_020b3f68
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetScenePanelVisibility target_021ef674
@@ -43,7 +41,7 @@ int CubicInterpolate(int, int, int, int, int),
     LinearInterpolate(int, int, int, int, int);
 }
 extern "C" {
-extern Record EnterEditorState40AndLoadGraphics[], target_021efc2c[], ParseTransferDatesInRange[],
+extern Record target_021efc28[], target_021efc2c[], target_021efc30[],
     target_021efc34[], target_021efc38[];
 }
 
@@ -100,9 +98,9 @@ extern "C" void AdvanceSceneSelectionExit(u8 *scene,
   (*(int *)(scene + 0x44748)) = LinearInterpolate(
       frame, 0, 0xF0, (*(int *)(scene + 0x4474C)), (*(int *)(scene + 0x44750)));
   for (int i = 0; i < 14; ++i) {
-    if (frame <= (int)EnterEditorState40AndLoadGraphics[i].value) {
+    if (frame <= (int)target_021efc28[i].value) {
       SelectPrimaryResource(scene, target_021efc2c[i].value);
-      SetPrimarySceneVariant(scene, ParseTransferDatesInRange[i].value);
+      SetPrimarySceneVariant(scene, target_021efc30[i].value);
       SelectLowerBackgroundLayer(scene, target_021efc34[i].value);
       UpdateLowerBackgroundLayer(scene, target_021efc38[i].value);
       UpdateSceneScrollOffset_021ef5f8(scene, 1);

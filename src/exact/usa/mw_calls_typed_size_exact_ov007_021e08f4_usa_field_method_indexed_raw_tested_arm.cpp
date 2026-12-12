@@ -55,14 +55,7 @@ extern "C" void PlaySoundEffect(void *, s32);
 extern "C" s16 *target_021e5478[];
 
 #pragma always_inline on
-static inline void UpdateLabels(Game *g)
-{
-    for (int i = 0; i < 10; i++) {
-        int v = g->slots[i].pos;
-        if (v >= 0)
-            g->items[i + 1].label = v + 1;
-    }
-}
+
 #pragma always_inline off
 
 extern "C" void HandleRecordTouchInput(Game *game, Obj *obj)

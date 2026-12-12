@@ -7,14 +7,6 @@
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 /* NAMES END */
 typedef unsigned char u8;
-struct Slot {
-  int state, timer;
-  u8 data[76];
-};
-struct Event {
-  u8 active, pad[3];
-  int x, y, frame;
-};
 extern "C" {
 extern int target_021e34fc[];
 extern u8 target_01ffe200[];
@@ -22,14 +14,6 @@ void SetSpritePosition_021e0318(u8 *, short, short), SetControlVisibility(u8 *, 
     SetSpriteAnimationIndex(u8 *, int), SpawnSceneMotionEffect(u8 *, short, short, int);
 int RandomRangeInclusive_01ff80b4(u8 *, int, int);
 }
-struct Particle {
-  u8 active, pad[3];
-  int frame, x, y, vx, vy;
-};
-struct Particles {
-  u8 before[0x14c00];
-  Particle p[32];
-};
 
 extern "C" void UpdateSceneParticles(u8 *s) {
   for (int i = 0; i < 32; i++) {

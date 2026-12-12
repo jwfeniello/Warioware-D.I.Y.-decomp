@@ -3,6 +3,7 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -17,7 +18,7 @@ extern "C" void SetupPanelState_021dfdd8(u8 *editor, u8 *control) {
     *(MemberCallbackRecord *)(editor + 0x68e8) = selected;
   }
   SizePromptToText(editor, editor + 0x2604,
-                  GetMessageString(target_021a2760, 1703942), 640, 1, 11, 12,
+                  GetMessageString(gMessageBank, 1703942), 640, 1, 11, 12,
                   20);
   MemberCallbackRecord pos0;
   pos0 = target_021e2c00[46];

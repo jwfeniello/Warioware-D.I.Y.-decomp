@@ -15,13 +15,6 @@ void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, int),
     AlignStageScoreDigits(void *), LoadSceneBackgroundCharData(int, void *, int, int),
     LoadTileResourceAt(void *, int, void *);
 }
-struct Position {
-  short x, y;
-};
-static inline void setPosition(Position *p, short x, short y) {
-  p->x = x;
-  p->y = y;
-}
 
 extern "C" const short target_021eca24[];
 

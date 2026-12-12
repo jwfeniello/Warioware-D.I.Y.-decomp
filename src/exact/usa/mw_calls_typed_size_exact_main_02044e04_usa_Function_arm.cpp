@@ -23,9 +23,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 
 #define U8(p, o) (*(u8 *)((u8 *)(p) + (o)))
-#define S16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 #define S32(p, o) (*(s32 *)((u8 *)(p) + (o)))
-#define PTR(p, o) (*(u8 **)((u8 *)(p) + (o)))
 
 struct Msg {
   u16 type;
@@ -34,8 +32,6 @@ struct Msg {
   u8 pad2[0x1c];
   u8 result;
 };
-
-typedef void (*Handler)(void *, void *);
 
 struct Listener {
   virtual void Notify(void *);

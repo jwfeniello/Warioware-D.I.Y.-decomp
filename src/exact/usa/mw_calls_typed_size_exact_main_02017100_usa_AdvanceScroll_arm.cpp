@@ -4,11 +4,7 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
 
 extern "C" void ResetScrollState(u8 *self);
 extern "C" u8 target_020c94f4[];

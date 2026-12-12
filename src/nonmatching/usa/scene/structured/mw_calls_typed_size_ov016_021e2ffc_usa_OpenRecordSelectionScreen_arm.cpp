@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenRecordSelectionScreen ov016_021e2ffc_usa_OpenRecordSelectionScreen
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
 #define SetSceneControlsVisibility_021e2e78 target_021e2e78
@@ -22,7 +23,7 @@ extern "C" {
 extern int target_020c94f4[];
 extern int target_021a2c90, target_021e41ec[], target_021a2c24;
 extern short target_021e41a0[];
-extern u8 target_021e6108[], target_021a0ad0[], target_021a2760[];
+extern u8 target_021e6108[], target_021a0ad0[], gMessageBank[];
 extern MemberCallbackRecord target_021e53f0[];
 void LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, int, int, int),
     SetSceneControlsVisibility_021e2e78(u8 *), DrawPromptText(u8 *, u8 *, u8 *),
@@ -41,7 +42,7 @@ extern "C" void OpenRecordSelectionScreen(u8 *s) {
   SetSceneControlsVisibility_021e2e78(s);
   DrawPromptText(
       s, s + 0x24e8,
-      GetMessageString(target_021a2760, 0x90000 + (target_021a2c90 + 9)));
+      GetMessageString(gMessageBank, 0x90000 + (target_021a2c90 + 9)));
   SetControlVisibility(s + 0xc84, 1);
   CloseControlIfOpen(s + 0xc84);
   ((Flags *)(s + 0xcb0))->enabled = 1;

@@ -8,7 +8,6 @@
 #define ShowSceneActorsAndBackgrounds target_021ebcac
 #define LoadTwoResources target_0200136c
 #define IsSceneVariantSoundEnabled target_021e428c
-#define SetGraphicsEditorControlsFlag target_021ec958
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -41,7 +40,7 @@ extern "C" s16 target_021ec934[];
 extern "C" s16 target_021eca00[];
 extern "C" s16 target_021eca0c[];
 extern "C" s16 target_021ec9e8[];
-extern "C" s16 SetGraphicsEditorControlsFlag[];
+extern "C" s16 target_021ec958[];
 extern "C" s16 target_021ec9a0[];
 extern "C" Regs target_020c94f4;
 
@@ -90,7 +89,7 @@ extern "C" void InitSceneActorsWithBackgroundLoad(Self *self)
             SetSpriteAnimationIndex((u8 *)&self->objs[i] + 0xc8, target_021ec9dc[self->mode]);
         }
         SetSpriteAnimationIndex(self->objs[4].anim, target_021ec9e8[self->mode]);
-        SetSpriteAnimationIndex(self->objs[7].anim, SetGraphicsEditorControlsFlag[self->mode]);
+        SetSpriteAnimationIndex(self->objs[7].anim, target_021ec958[self->mode]);
         SetSpriteAnimationIndex(self->objs[8].anim, target_021ec9a0[self->mode]);
         for (i = 0; i < 2; i++)
             SetSpriteAnimationIndex((u8 *)&self->pair[i] + 0xc8, target_021eca0c[self->mode]);

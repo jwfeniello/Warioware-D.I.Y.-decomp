@@ -3,6 +3,7 @@
 #define SetEntryAnimation target_02011960
 #define WritePackedTileRegion target_01ff8bc4
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gMessageBank target_021a2760
 #define GetObjectAnimationByte target_02030fec
 #define GetObjectAnimationByte16 target_02031458
 #define GetObjectFrameTiles_02031498 target_02031498
@@ -36,7 +37,7 @@ extern u8 *target_021cb850;
 extern s32 target_021a2bcc;
 extern s32 target_021a2c8c;
 extern s32 target_021a2c88;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetObjectAnimationByte(u8 *ctx, int a);
 int GetObjectAnimationByte16(u8 *ctx, int a, int b);
 u8 *GetObjectFrameTiles_02031498(u8 *ctx, int a, int b, int c);
@@ -98,7 +99,7 @@ extern "C" void RefreshGraphicsSelectionPreviews(u8 *self)
         }
         DrawSpriteText_020376c4(btns + (i + 28) * 0x170,
                         count != 0 ? GetObjectNameString(target_021cb850, target_021a2bcc, i)
-                                   : GetMessageString(target_021a2760, 0x24),
+                                   : GetMessageString(gMessageBank, 0x24),
                         1);
     }
     MoveControlToControl(self + 0x178f0, BTN(SEL + 20));

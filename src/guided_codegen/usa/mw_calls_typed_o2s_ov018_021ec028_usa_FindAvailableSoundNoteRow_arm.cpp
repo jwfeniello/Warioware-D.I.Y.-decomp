@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FindAvailableSoundNoteRow ov018_021ec028_usa_FindAvailableSoundNoteRow
+#define gMusicEditSong target_021a2c50
+#define gMusicEditPatternIndex target_021a2bac
 /* NAMES END */
 typedef signed char s8;
 struct Pattern {
@@ -10,13 +12,13 @@ struct Song {
   Pattern patterns[1];
 };
 extern "C" {
-extern Song *target_021a2c50;
-extern int target_021a2bac;
+extern Song *gMusicEditSong;
+extern int gMusicEditPatternIndex;
 }
 
 extern "C" int FindAvailableSoundNoteRow(void *, int column,
                                                             int value) {
-  s8 *pat = (s8 *)target_021a2c50 + 7 + target_021a2bac * 276;
+  s8 *pat = (s8 *)gMusicEditSong + 7 + gMusicEditPatternIndex * 276;
   for (int i = 0; i < 4; ++i) {
     int addr = column + (int)pat;
     int entry = ((s8 *)addr + i * 32)[128];

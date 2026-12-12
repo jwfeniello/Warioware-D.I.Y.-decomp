@@ -3,6 +3,7 @@
 #define ResetMenuSoundState target_02005f8c
 #define LoadTileResourceAt target_02008fac
 #define ShowControlWithParams target_02012198
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ConfigurePromptActions_02038290 target_02038290
@@ -66,7 +67,7 @@ short GetSceneSelectionIndex_021ea560(u8 *, int), GetSceneSelectionIndex_021ea4b
     GetMenuSlotValue(u8 *);
 }
 extern "C" {
-extern u8 target_021a2760[], target_020ca010[];
+extern u8 gMessageBank[], target_020ca010[];
 extern Callback target_020bfc00;
 int IsStorageCategoryFull(u8 *, int), GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
@@ -119,7 +120,7 @@ extern "C" void AdvanceTimedMenuSequence(u8 *s) {
       ResetMenuSoundState(target_020ca010, 16);
       return;
     }
-    SizePromptToText(s, s + 0x30c4, GetMessageString(target_021a2760, 0x800e2),
+    SizePromptToText(s, s + 0x30c4, GetMessageString(gMessageBank, 0x800e2),
                     0x240, 1, 11, 12, 20);
     ConfigurePromptActions_02038290(s, 0, ACTION(130), ACTION(95), target_020bfc00,
                     target_020bfc00, target_020bfc00);

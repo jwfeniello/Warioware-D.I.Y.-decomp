@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DragArrangementEndMarker ov018_021f0a2c_usa_DragArrangementEndMarker
 #define GetTouchPosition target_020059b4
+#define gMusicSong target_021a2c1c
 #define SelectArrangementSlot target_021f6df4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define GetArrangementBarX target_021f44b0
@@ -29,7 +30,7 @@ extern "C" {
 extern MemberCallbackRecord target_0220a244[];
 extern const short target_0220b5de[];
 extern const u8 target_0220b5dc[];
-extern u8 *target_021a2c1c;
+extern u8 *gMusicSong;
 extern int target_021a2c24;
 void HideEditorPanelWithMotion(u8 *), PlaySoundEffectAlt(void *, int),
     PlaySoundEffect(void *, int), SetSoundEditorMode(u8 *, int),
@@ -41,9 +42,6 @@ short GetArrangementBarX(u8 *, int), GetAbsoluteX(void *),
 }
 #define I(o) (*(int *)(s + (o)))
 #define src I(0x1c608)
-#define dst I(0x1c60c)
-#define WIDGET(i) (&((W *)(s + 0xe66c))[(i) + 25])
-#define CB(base, o) (*(MemberCallbackRecord *)((base) + (o)))
 extern "C" {
 extern u8 target_020c97d8[];
 unsigned short *GetTouchPosition(void *);
@@ -61,7 +59,7 @@ void SetEntryAnimation(void *, int, int), SetControlVisibility(void *, int),
 extern "C" void DragArrangementEndMarker(u8 *s) {
   int x = GetTouchPosition(target_020c97d8)[0] - I(0x1c618);
   int y = GetTouchPosition(target_020c97d8)[1] - I(0x1c61c);
-  for (int i = 0; i < target_021a2c1c[6]; ++i) {
+  for (int i = 0; i < gMusicSong[6]; ++i) {
     int xx = *(const short *)(target_0220b5dc + i * 64 + 0x642);
     int yy = GetArrangementBarX(s, i) - 8;
     SetEntryAnimation(&((W *)(s + 0xe66c))[i], 0, 0);

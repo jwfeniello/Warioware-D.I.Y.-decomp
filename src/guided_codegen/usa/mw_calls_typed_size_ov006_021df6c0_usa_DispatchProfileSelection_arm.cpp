@@ -7,7 +7,6 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
-typedef int s32;
 typedef unsigned u32;
 #define FIELD_AT(p, t, k) (*(t)((u8 *)(p) + (k)))
 extern "C" {

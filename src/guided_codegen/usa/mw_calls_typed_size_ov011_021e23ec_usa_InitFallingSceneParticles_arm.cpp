@@ -15,10 +15,6 @@ struct Field {
 struct Sprite {
   u8 head[200], animation[168];
 };
-struct Sprites {
-  u8 before[0xb70c];
-  Sprite items[24];
-};
 extern "C" {
 extern u8 target_01ffe200[];
 int RandomRangeInclusive_01ff80b4(u8 *, int, int);

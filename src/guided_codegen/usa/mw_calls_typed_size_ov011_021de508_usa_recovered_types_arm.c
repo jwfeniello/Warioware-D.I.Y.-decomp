@@ -9,7 +9,6 @@
 #define DestructImageBufferC target_02008c44
 #define ConstructSceneBase_021de4e0 target_021de4e0
 #define ConstructSceneControlBase target_02008c18
-#define LoadPresetRoundEntryB target_021e5ef8
 #define ConstructListControl target_02011f90
 #define ConstructSceneBaseControls target_02035084
 #define ConstructResourceHandle target_0200138c
@@ -17,38 +16,14 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
-
 
 extern M2C_UNK target_021e5bd4;
 extern M2C_UNK target_021e5e98;
-extern M2C_UNK LoadPresetRoundEntryB;
+extern M2C_UNK target_021e5ef8;
 extern M2C_UNK target_021e5f68;
 s32 DestructWidget_02012898(void *);
 void * InitSoundHandle(void *);
@@ -73,7 +48,7 @@ void * ConstructRecordListScene(void *arg0) {
     ConstructSceneBaseControls(arg0, &target_021e5bd4);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e5e98;
     M2C_FIELD(arg0, M2C_UNK **, 0x150D0) = &target_021e5f68;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &LoadPresetRoundEntryB;
+    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e5ef8;
     ConstructArrayElements(((void *)arg0) + 0x24E4, 3, 0x14, ConstructSceneControlBase, DestructImageBufferC);
     ConstructArrayElements(((void *)arg0) + 0x2520, 3, 0x14, ConstructSceneControlBase, DestructImageBufferC);
     ConstructMenuControlBaseB(((void *)arg0) + 0x255C);

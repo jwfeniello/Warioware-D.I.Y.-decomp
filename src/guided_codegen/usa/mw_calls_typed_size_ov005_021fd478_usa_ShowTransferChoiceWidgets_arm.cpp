@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferChoiceWidgets_021fd478 ov005_021fd478_usa_ShowTransferChoiceWidgets
 #define SetTransferPromptEnabled target_02201bec
+#define gMessageBank target_021a2760
 #define ResetTransferPromptFields target_021fff00
 #define StartTransferPromptAction target_021fc26c
 #define SetTransferDialogText target_021fc71c
@@ -18,7 +19,7 @@ struct Widget {
 };
 extern "C" {
 extern Callback target_02205588, target_022055f8;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 void ResetTransferPromptFields(u8 *), SetTransferPromptEnabled(u8 *, int, int),
     StartTransferPromptAction(u8 *, Callback), SetTransferDialogText(u8 *, const char *, int),
     RefreshTransferPanelEntrySprites(u8 *, Widget *, Callback), SetSpriteAnimationIndex(u8 *, int);
@@ -29,7 +30,7 @@ extern "C" void ShowTransferChoiceWidgets_021fd478(u8 *s) {
   ResetTransferPromptFields(s);
   SetTransferPromptEnabled(s, 1, 0);
   StartTransferPromptAction(s, target_02205588);
-  SetTransferDialogText(s, GetMessageString(target_021a2760, *(int *)(s + 0x28e48)),
+  SetTransferDialogText(s, GetMessageString(gMessageBank, *(int *)(s + 0x28e48)),
                   0);
   if (!s[0x25a1]) {
     s[0x25a1] = 1;

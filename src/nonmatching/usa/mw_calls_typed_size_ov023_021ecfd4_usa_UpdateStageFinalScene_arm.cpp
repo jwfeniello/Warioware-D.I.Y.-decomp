@@ -13,7 +13,6 @@
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
 #define PlaySoundEffect target_02005ba4
-#define BeginTransferPromptTransition target_021ee264
 #define LoadTwoResources target_0200136c
 #define ApplySceneTileLayerStep target_021ed9a8
 #define LoadPaletteFromBuffer target_02007b0c
@@ -21,7 +20,6 @@
 #define SetSpritePosition_021e920c target_021e920c
 #define SetSceneTrackPitch target_021e41c4
 #define SetTrackTempoAndPitch target_021e42ec
-#define InitializeSceneSpritePositions target_021ee330
 #define UpdateAnimationTimer target_0200d814
 #define StartWidgetMotionDefault target_0200d75c
 #define _s32_div_f target_020b3f68
@@ -37,9 +35,6 @@ struct Widget {
   int speed;
   u8 tail[112];
 };
-struct Motion {
-  int x, y, dx, dy;
-};
 extern "C" {
 extern int target_021a2c44, target_020c0b70;
 extern u8 target_020c94f4[], target_021ee920[], target_021ee5e8[];
@@ -54,14 +49,14 @@ extern "C" {
 extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
 }
 extern "C" {
-extern u8 InitializeSceneSpritePositions[], target_021ee3b4[];
+extern u8 target_021ee330[], target_021ee3b4[];
 void UpdateAnimationTimer(void *),
     StartWidgetMotionDefault(void *, unsigned short, int, int, int, int);
 int _s32_div_f(int, int);
 }
 extern "C" {
 extern u8 target_021f03f4[], target_021a0af8[], target_021eeb1c[],
-    BeginTransferPromptTransition[], target_021a0a6c[], target_021f0420[], target_021a0b70[],
+    target_021ee264[], target_021a0a6c[], target_021f0420[], target_021a0b70[],
     target_021f0430[];
 void LoadTwoResources(void *), SetSceneLayerParams(void *, int, int),
     ApplyStageBackgroundCue(void *, int, void *, int),
@@ -81,9 +76,6 @@ void ApplySceneLayerStep_021edde4(void *, int, void *, int),
 
 struct EndingPosition {
   short x, y;
-};
-struct EndingWidget {
-  u8 data[368];
 };
 
 extern "C" int UpdateStageFinalScene(u8 *s, int arg1) {
@@ -163,7 +155,7 @@ extern "C" int UpdateStageFinalScene(u8 *s, int arg1) {
       ApplySceneLayerStep_021edde4(s, elapsed, target_021ee854, 0x11);
     } else {
 
-      ApplySceneTileLayerStep(s, frame % 64, BeginTransferPromptTransition, 8);
+      ApplySceneTileLayerStep(s, frame % 64, target_021ee264, 8);
     }
     if (frame > 0x112) {
       SetAnimationIfChanged(s + 0x456D8, 0xC);

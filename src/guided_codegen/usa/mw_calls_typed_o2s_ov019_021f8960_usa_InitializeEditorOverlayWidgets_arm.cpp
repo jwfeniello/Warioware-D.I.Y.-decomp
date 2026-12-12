@@ -9,9 +9,6 @@ struct Parent {
   int entry;
 };
 struct Scene;
-struct Point {
-  int x, y;
-};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
 extern "C" Action target_0220b5e0[];

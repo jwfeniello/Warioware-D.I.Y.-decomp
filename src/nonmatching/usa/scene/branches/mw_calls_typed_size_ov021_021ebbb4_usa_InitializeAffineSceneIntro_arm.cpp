@@ -6,7 +6,6 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define SetSceneLayerParams target_02008ddc
 #define LoadScreenTilemap target_02009380
-#define ApplyCanvasToolStep_PatternLine target_021ee2a4
 #define MathOp208f764ThenConvert target_0208f6e8
 #define LoadTwoResources target_0200136c
 #define LoadSceneCharResource target_0200aff0
@@ -22,7 +21,7 @@ extern "C" {
 extern u8 target_020c94f4[], target_021a0a6c[], target_021a0ad0[],
     target_021a0af8[], target_021a0b48[], target_021a0b5c[], target_021ee15c[],
     target_021ee248[], target_021ee258[], target_021ee26c[], target_021ee280[],
-    target_021ee294[], ApplyCanvasToolStep_PatternLine[], target_021ee2b8[], target_021ee2cc[];
+    target_021ee294[], target_021ee2a4[], target_021ee2b8[], target_021ee2cc[];
 extern short target_020ba9c0[];
 int GetSpriteShapeSizeIndex(int), MathOp208f764ThenConvert(int);
 void LoadTwoResources(void *), LoadSceneResourceDefault(void *, void *, int),
@@ -73,7 +72,7 @@ extern "C" void InitializeAffineSceneIntro(u8 *scene) {
   SetSceneLayerParams(target_021a0af8, 2, 0);
   SetSceneLayerParams(target_021a0b48, 2, 0);
   SetSceneLayerParams(target_021a0b5c, 1, 1);
-  LoadScreenTilemap(target_021a0af8, ApplyCanvasToolStep_PatternLine, 0, 0);
+  LoadScreenTilemap(target_021a0af8, target_021ee2a4, 0, 0);
   LoadScreenTilemap(target_021a0b48, target_021ee2b8, 0, 0);
   LoadScreenTilemap(target_021a0b5c, target_021ee2cc, 0, 0);
   j = 0;

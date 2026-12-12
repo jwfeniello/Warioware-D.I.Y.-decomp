@@ -14,8 +14,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 struct Node;
-typedef int (*CheckFunc)(Node *self);
-typedef int (*UpdateFunc)(Node *self, int a, int b);
 
 struct Iter {
     u32 w[2];
@@ -24,11 +22,6 @@ struct Iter {
 struct Node;
 struct ListIt {
     u32 p;
-};
-
-struct FrameA {
-    Iter end2;   // 0x00
-    Iter tmp2;   // 0x08
 };
 struct FrameB {
     ListIt last;    // 0x18

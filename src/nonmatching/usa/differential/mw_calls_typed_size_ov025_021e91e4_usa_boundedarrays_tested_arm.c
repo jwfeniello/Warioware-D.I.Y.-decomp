@@ -5,7 +5,6 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetSpriteShapeSizeIndex target_02007eb0
-#define GetTransferRecordColumnPtr target_021f096c
 #define _s32_div_f target_020b3f68
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneResourceDefault target_02007a58
@@ -23,29 +22,11 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
 typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
 struct Big { u8 pad[0x422F4]; s32 a0, b0, pad2[2], a1, b1; };
 struct Data_LoadPaletteFromBuffer_arg1 {
@@ -79,11 +60,6 @@ struct Data_AttachChildToVector_02010eb0_arg0 {
     u32 field_cc;
     u32 field_d0;
 };
-struct Data_SetSpriteAnimParams_arg0 {
-    u8 padding_0[224];
-    u32 field_e0;
-    u32 field_e4;
-};
 extern M2C_UNK target_020c94f4;
 struct E12 { u8 b[12]; };
 extern struct E12 target_021a0a6c[];
@@ -92,7 +68,7 @@ extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021a0b48;
 extern M2C_UNK target_021a0b70;
 extern s32 target_021f0810;
-extern s32 GetTransferRecordColumnPtr;
+extern s32 target_021f096c;
 extern s32 target_021f097c;
 extern struct Data_LoadPaletteFromBuffer_arg1 target_021f0a4c;
 extern struct Data_SetSceneLayerParams_arg0 target_021a0ae4;
@@ -148,8 +124,8 @@ void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
     SetSceneLayerParams(&target_021a0ae4, 3, 0);
     M2C_FIELD(&target_020c94f4, s32 *, 0x14C) = 1;
     SetSceneLayerParams(&target_021a0b34, 3, 0);
-    LoadSceneResourceDefault((s32)&target_021a0a6c[GetSpriteShapeSizeIndex(0x14)], &GetTransferRecordColumnPtr, 0);
-    LoadSceneResourceDefault((s32)&target_021a0a6c[GetSpriteShapeSizeIndex(0x24)], &GetTransferRecordColumnPtr, 0);
+    LoadSceneResourceDefault((s32)&target_021a0a6c[GetSpriteShapeSizeIndex(0x14)], &target_021f096c, 0);
+    LoadSceneResourceDefault((s32)&target_021a0a6c[GetSpriteShapeSizeIndex(0x24)], &target_021f096c, 0);
     LoadSceneBackgroundCharData(0x35, &target_021f0e10, 0, 1);
     LoadCharacterGraphicsFile(0x16, &target_021f097c, 0, 0);
     LoadCharacterGraphicsFile(0x26, &target_021f097c, 0, 0);

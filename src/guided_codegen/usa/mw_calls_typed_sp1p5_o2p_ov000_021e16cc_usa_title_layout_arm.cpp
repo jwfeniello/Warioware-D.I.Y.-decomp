@@ -11,23 +11,6 @@
 #define CopyTilemapRectangle target_0200906c
 #define SetFadeLevelNegative target_021e1208
 #define ScrollIntroBackgroundRows target_021e1948
-#define GetMessageString target_0200c3cc
-#define DestructScene_ov000 target_021de6a4
-#define DestructSceneDeleting_ov000 target_021de7dc
-#define LoadTwoResources target_0200136c
-#define FreeHeapLocked target_0200274c
-#define StartScreenFadeOnce target_02005f30
-#define ResetMenuSoundState target_02005f8c
-#define LoadSceneResourceDefault target_02007a58
-#define LoadTileResourceAt target_02008fac
-#define SetSpriteAnimationIndex target_0200aa2c
-#define LoadSceneCharResource target_0200aff0
-#define FreeResourceSlot target_0200c390
-#define UpdateAnimationTimer target_0200d814
-#define BuildTextGlyphs target_020123a0
-#define DestroySceneWidgetResources target_02035ad4
-#define SetSpritePosition_021e0834 target_021e0834
-#define InitializeIntroSpriteLayout target_021e15a0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -35,79 +18,27 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_020ca010;
 extern M2C_UNK target_021a0a6c;
-extern M2C_UNK target_021a0ae4;
 extern M2C_UNK target_021a0b20;
 extern M2C_UNK target_021a0b34;
-extern M2C_UNK target_021e1ee8;
 extern M2C_UNK target_021e2f9c;
-extern s32 target_021a0ad0;
-extern s32 target_021a2760;
-extern s32 target_021e2110;
-extern s32 target_021e3424;
-extern s32 target_021e3458;
-extern s32 target_021e3464;
 extern "C" s32 GetSpriteShapeSizeIndex(s32);
-extern "C" s8 * GetMessageString(M2C_UNK *, s32);
 extern "C" u32 LoadPaletteFile_02007a6c(void *, M2C_UNK *, s32, s32, u32);
-extern "C" void * DestructScene_ov000(void *);
-extern "C" void * DestructSceneDeleting_ov000(void *);
 extern "C" void CopyTilesWithDefault(void *, s32, s32);
-extern "C" void LoadTwoResources(M2C_UNK *);
-extern "C" void FreeHeapLocked(void);
-extern "C" void StartScreenFadeOnce(void *, s32);
-extern "C" void ResetMenuSoundState(void *, s32);
-extern "C" void LoadSceneResourceDefault(s32, M2C_UNK *, s32);
 extern "C" void SetSceneLayerParams(void *, s16, s32);
 extern "C" void FillTilemapRange(void *, u16);
-extern "C" void LoadTileResourceAt(void *, s32, void *);
 extern "C" void CopyTilemapRectangle(void *, s32, s32, u32, u32, void *, s32, s32);
-extern "C" void SetSpriteAnimationIndex(void *, s16);
-extern "C" void LoadSceneCharResource(s32, M2C_UNK *, s32, s32);
-extern "C" void FreeResourceSlot(M2C_UNK *, s32);
-extern "C" void UpdateAnimationTimer(void *);
 extern "C" void SetControlVisibility(void *, s32);
-extern "C" void BuildTextGlyphs(void **, s32, s32, s16, s32, s32, s32, s32, s32, s8 *, s32, void *, s32, s32, s32);
-extern "C" void DestroySceneWidgetResources(void);
-extern "C" void SetSpritePosition_021e0834(void *, s16, s16);
 extern "C" void SetFadeLevelNegative(void *, s32, s32);
-extern "C" void InitializeIntroSpriteLayout(void *);
 extern "C" void ScrollIntroBackgroundRows(void *);
 extern "C" void LoadScreenGraphicsByIndex(void *, s32, s32);
 
-
-typedef struct { u32 first, second; } EditorPair;
-
-
 struct TitleSprite { virtual void a(); virtual void b(); virtual void c(); virtual void d(); virtual void position(int); };
-struct TitleBlock { u8 pad[10176]; u8 item; }; struct TitleScene { u8 gap[232]; TitleBlock block; };
+struct TitleBlock { u8 pad[10176]; u8 item; };
 
 extern "C" void LayoutTitleScreen(void *arg0) {
     s32 var_r8;

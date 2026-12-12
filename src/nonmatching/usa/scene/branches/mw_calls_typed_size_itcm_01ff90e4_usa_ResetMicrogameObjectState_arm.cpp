@@ -7,24 +7,6 @@ struct RuleState {
   int value;
 };
 extern "C" const RuleState target_020b7d08;
-
-struct FrameMask {
-  Mask row[64];
-};
-struct AnimationMask {
-  FrameMask frames[5];
-};
-struct RowSlot {
-  u8 header[0xf0];
-  unsigned lo, hi;
-};
-
-struct MaskFrameRows {
-  Mask rows[64];
-};
-struct AnimationFrames {
-  MaskFrameRows frames[5];
-};
 inline void clearMaskRow(Mask &row) { row = 0; }
 inline void zeroFrame(u8 *start) {
   for (int row = 0; row < 64; ++row)

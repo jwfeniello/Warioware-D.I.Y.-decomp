@@ -9,12 +9,10 @@
 #define ShowControlWithParams target_02012198
 #define SetProfileControlsVisibility target_021e0dd8
 #define ShowProfileSettingsEntry target_021e0f88
-#define Thunk_DestructMusicArrangeScene_021e212c target_021e212c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef int s32;
-typedef unsigned u32;
 #define FIELD_AT(p, t, k) (*(t)((u8 *)(p) + (k)))
 extern "C" {
 void LoadTwoResources(u8 *);
@@ -33,7 +31,7 @@ void SetProfileControlsVisibility(u8 *);
 void ShowProfileSettingsEntry(u8 *, int);
 extern MemberCallbackRecord target_021e17a0[];
 extern u8 target_021e2064[];
-extern u8 Thunk_DestructMusicArrangeScene_021e212c[];
+extern u8 target_021e212c[];
 extern u8 target_021e2158[];
 extern u8 target_021e216c[];
 }
@@ -45,7 +43,7 @@ extern "C" void OpenProfileSettings(u8 *scene) {
       ((FIELD_AT(target_020c94f4, volatile s32 *, 0x138) & ~2) | 5);
   FIELD_AT(target_020c94f4, volatile s32 *, 0x10) =
       (FIELD_AT(target_020c94f4, volatile s32 *, 0x10) | 9);
-  LoadScreenTilemap(target_021a0b20, Thunk_DestructMusicArrangeScene_021e212c, 0, 0);
+  LoadScreenTilemap(target_021a0b20, target_021e212c, 0, 0);
   LoadScreenTilemap(target_021a0ad0, target_021e2158, 0, 0);
   LoadScreenTilemap(target_021a0b0c, target_021e216c, 0, 0);
   SetProfileControlsVisibility(scene);

@@ -8,7 +8,6 @@
 typedef unsigned char u8;struct Widget{u8 base[200],animation[168];};typedef Widget DigitGrid[2][2][2];extern "C"{extern u8*target_021a2b90;void ParseTransferDate(void*,int*,int*,u8*),SplitNumberIntoDigits(int*,int,int),SetSpriteAnimationIndex(void*,short),SetControlVisibility(void*,int);}
 struct Record{u8 header[10],first[11],second[155];};struct TransferScene{u8 prefix[0x1758c];DigitGrid widgets;};
 
-
 extern "C" void UpdateTransferRecordDigits_021f57c4(u8 *s) {
     int group, row, col, digit;
     Widget (*g)[2][2];

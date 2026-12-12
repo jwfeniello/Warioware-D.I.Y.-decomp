@@ -10,6 +10,7 @@
 #define FormatTransferMessageText target_021decc0
 #define InitTextEditor target_0203b250
 #define ShowTextEditorControls target_02202bcc
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -29,7 +30,7 @@ extern "C" void InitTextEditor(int, int, int, int, int);
 extern "C" void ShowTextEditorControls(void *, u8 *, int, int, int, int, int, int);
 extern "C" void SetTransferMenuAction(void *, int);
 extern "C" void SetControlVisibility(void *, int);
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_02204fa0[];
 extern "C" u8 target_022053a8[];
 extern "C" int target_021a2bc8;
@@ -42,7 +43,7 @@ extern "C" void ov005_021f8d2c_usa_Function(u8 *self, int show, int quiet,
     return;
   int h = GetTransferContext_020263b8();
   if (show) {
-    SetTransferDialogText(self, GetMessageString(target_021a2760, 0x70013), 0);
+    SetTransferDialogText(self, GetMessageString(gMessageBank, 0x70013), 0);
     I32(self, 0x28d5c) = I32(target_02204fa0, 0x430);
     I32(self, 0x28d60) = I32(target_02204fa0, 0x434);
     SetTransferSlotEnabled(self, 1, 1, 0);

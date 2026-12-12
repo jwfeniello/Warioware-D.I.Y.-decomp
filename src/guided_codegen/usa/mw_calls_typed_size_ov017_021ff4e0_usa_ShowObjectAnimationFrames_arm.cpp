@@ -22,9 +22,6 @@ unsigned short GetFreeObjectTileCount(u8 *);
 void SetEntryAnimation(u8 *, int, int), SetControlVisibility(u8 *, int),
     MoveControlToControl(u8 *, u8 *);
 }
-struct Flag {
-  u8 low : 7, disabled : 1;
-};
 struct Widget {
   u8 pad[200], image[168];
 };

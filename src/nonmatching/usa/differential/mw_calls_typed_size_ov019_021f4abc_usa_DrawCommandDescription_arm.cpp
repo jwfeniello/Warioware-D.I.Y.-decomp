@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCommandDescription ov019_021f4abc_usa_DrawCommandDescription
+#define gMessageBank target_021a2760
 #define ShowDescriptionBalloon target_021f8fe4
 #define CopyUppercaseMessage target_0200c404
 #define ExpandTextMarkers target_0200c084
@@ -33,7 +34,7 @@ struct MsgBuilder {
 };
 
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021a0a50[];
 extern u8 target_021cad24[];
 extern u16 target_0220f360[];
@@ -61,7 +62,7 @@ void ShowDescriptionBalloon(u8 *, int, int, int);
 
 #define BITS(pos, n, mx) ClampUnsigned_021e389c(ReadRuleBits(bits, pos, n), 0, mx)
 #define SBITS(pos) ((s16)ReadSignedRuleBits(bits, pos, 10))
-#define MSG(id) GetMessageString(target_021a2760, id)
+#define MSG(id) GetMessageString(gMessageBank, id)
 #define SETP(i, v) SetMessageArg(&mb, i, v)
 #define CAD (*(u32 *)(target_021cad24 + 0xb2c))
 #define SBF (*(u32 *)(self + 0x2b768))
@@ -304,7 +305,7 @@ extern "C" int DrawCommandDescription(
       sl = MSG(0x140142);
       int a = BITS(4, 8, 7);
       int b = BITS(0xc, 8, 8);
-      SETP(4, CopyUppercaseMessage(target_021a2760, nameBuf, 0x100,
+      SETP(4, CopyUppercaseMessage(gMessageBank, nameBuf, 0x100,
                               b + a * 8 + 0x140102));
     } else {
       sl = MSG(0x140142);
@@ -314,7 +315,7 @@ extern "C" int DrawCommandDescription(
   case 6:
     if (BITS(4, 8, 4) != 4) {
       sl = MSG(0x1400ab);
-      SETP(5, CopyUppercaseMessage(target_021a2760, itemBuf, 0x100,
+      SETP(5, CopyUppercaseMessage(gMessageBank, itemBuf, 0x100,
                               BITS(4, 8, 4) + 0x1400ac));
     } else {
       sl = MSG(0x1400ab);

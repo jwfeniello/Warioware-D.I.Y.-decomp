@@ -4,9 +4,6 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
 typedef unsigned char u8;
-struct Widget {
-  u8 data[368];
-};
 extern "C" {
 void SetControlVisibility(u8 *, int), SetSpriteAnimationIndex(u8 *, short);
 }

@@ -2,6 +2,7 @@
 #define OpenFrameSizePicker ov017_021fd7f8_usa_OpenFrameSizePicker
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define GetFreeObjectTileCount target_0203135c
 #define SquarePlusOne16 target_02031868
@@ -18,7 +19,7 @@ struct Widget {
   u8 bytes[368];
 };
 extern "C" {
-extern u8 target_021cad24[], target_021a2760[], target_021a0b20[];
+extern u8 target_021cad24[], gMessageBank[], target_021a0b20[];
 unsigned short GetFreeObjectTileCount(u8 *);
 unsigned SquarePlusOne16(int);
 u8 *GetMessageString(u8 *, int);
@@ -40,7 +41,7 @@ extern "C" void OpenFrameSizePicker(u8 *s) {
     if (!enough)
       SetEntryAnimation(&((Widget *)(s + 0x8018))[i], 1, 0);
   }
-  DrawEditorPromptBackground(s, s + 0x24d8, GetMessageString(target_021a2760, 0x100012));
+  DrawEditorPromptBackground(s, s + 0x24d8, GetMessageString(gMessageBank, 0x100012));
   DrawFrameSizePickerTilemap_021fe378(s);
   if (!(*owner)[0x3101]) {
     GetSpriteTileOffsetForEngine(s + 0x1b224);
@@ -65,5 +66,5 @@ extern "C" void OpenFrameSizePicker(u8 *s) {
   SetControlVisibility(s + 44976, 0);
   SetControlVisibility(s + 50104, 0);
   SetControlVisibility(s + 61488, 1);
-  SetModeIfChanged(s + 0x22e4, GetMessageString(target_021a2760, 0x110007));
+  SetModeIfChanged(s + 0x22e4, GetMessageString(gMessageBank, 0x110007));
 }

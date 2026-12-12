@@ -5,7 +5,7 @@
 #define BinarySearch target_020b4a94
 #define SkipExceptionRecordHeader target_020b6788
 /* NAMES END */
-typedef unsigned char u8;typedef unsigned int u32;
+typedef unsigned char u8;
 struct Entry {u8 *start;unsigned length;u8 *record;};struct Info {u8 *start,*record,*handler;Entry *begin,*end;};extern "C" int __FindExceptionTable(Info*,u8*);extern "C" Entry *BinarySearch(Entry*,int,u8*);extern "C" u8 *SkipExceptionRecordHeader(u8*),*DecodeUnsignedNumber(u8*,unsigned*);
 extern "C" void FindExceptionRecord(u8 *pc,Info *info){
  info->record=0;info->handler=0;

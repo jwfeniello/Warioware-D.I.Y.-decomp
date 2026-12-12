@@ -10,6 +10,7 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ConfigurePromptWindow_02038514 target_02038514
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
@@ -42,7 +43,7 @@ extern "C" void ConfirmAnimationRecordSlot(u8 *s,
   } else if (CountObjectAnimations(*model, target_021a2c64) == 1 &&
              GetObjectAnimationByte16(*model, target_021a2c64, *(int *)(s + 0xfbd0))) {
     ActivateButtonAndPlaySound(s, widget, 0, 1, 0);
-    int msg = GetMessageString(target_021a2760, 0x100006);
+    int msg = GetMessageString(gMessageBank, 0x100006);
     SizePromptToText(s, s + 0x2604, msg, 512, 1, 11, 12, 20);
     MemberCallbackRecord cb = target_02205524[80];
     cb.encodedThisAdjustment -= 112;

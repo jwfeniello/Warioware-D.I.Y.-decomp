@@ -15,7 +15,6 @@
 #define NextMicrogameRandomValue target_01ff8024
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef int s32;

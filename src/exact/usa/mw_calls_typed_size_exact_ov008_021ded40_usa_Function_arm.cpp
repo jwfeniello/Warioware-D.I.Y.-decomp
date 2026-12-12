@@ -6,6 +6,7 @@
 #define IsValidArchiveHeader target_0202da58
 #define LoadSaveRecordToBuffer target_0202be60
 #define SetRecordSlotHalfword target_0202a3dc
+#define gMessageBank target_021a2760
 #define InitNameEntryScene target_021df038
 #define GetSaveRecordTableEntry target_0202a41c
 #define ClearBuffer100 target_0202d760
@@ -32,7 +33,7 @@ extern s32 target_021a2c34;
 extern s32 target_021a2bec;
 extern u8 target_020ca010[];
 extern u8 target_021cad24[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021a2cd4[];
 extern CB target_020bfc00;
 s32 IsValidArchiveHeader(u8 *);
@@ -103,7 +104,7 @@ extern "C" void SaveRecordWithPrompt(u8 *s)
     LoadRecordSlotArchives(s);
     OpenCategoryRecordWhenReady(s);
     if (flag) {
-        u8 *r = GetMessageString(target_021a2760, target_021a2c34 + 0x30002);
+        u8 *r = GetMessageString(gMessageBank, target_021a2c34 + 0x30002);
         SizePromptToText(s, s + 0x22618, r, 0x280, 1, 0xb, 0xc, 0x14);
         ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
         if (target_021cad24[0xb08] != 0)

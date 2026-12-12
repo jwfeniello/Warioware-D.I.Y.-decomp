@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawSelectedEntryMessage ov016_021e3aa0_usa_m2c_records_flowtables_sweep_sp2p4_loop1
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SeekControlAnimationToEnd target_0200e360
 #define LoadTwoResources target_0200136c
@@ -12,32 +13,9 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
 struct Data_SeekControlAnimationToEnd_arg0 {
     u8 padding_0[72];
@@ -56,10 +34,9 @@ struct Data_func_ov016_021e3bec_arg0 {
     u8 padding_0[9492];
     u32 field_2514;
 };
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_021e41ec;
 extern s32 target_021a0ad0;
-extern s32 target_021a2760;
+extern s32 gMessageBank;
 extern s32 target_021a2c24;
 extern s32 target_021a2c90;
 extern s32 target_021e6108;
@@ -103,7 +80,7 @@ void DrawSelectedEntryMessage(struct Data_func_ov016_021e3aa0_arg0 *arg0, s32 ar
         } else {
             var_r2 = 0x1C0000;
         }
-        DrawWrappedMessage((struct Data_func_ov016_021e3bec_arg0 *) arg0, GetMessageString(&target_021a2760, var_r2 + target_021a2c90));
+        DrawWrappedMessage((struct Data_func_ov016_021e3bec_arg0 *) arg0, GetMessageString(&gMessageBank, var_r2 + target_021a2c90));
         return;
     }
     SetControlVisibility((struct Data_SetControlVisibility_arg0 *) &arg0->padding_0[0x3280], 0);

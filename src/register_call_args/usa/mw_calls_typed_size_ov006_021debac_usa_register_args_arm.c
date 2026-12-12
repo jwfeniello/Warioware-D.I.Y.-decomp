@@ -6,13 +6,9 @@
 #define AttachSpriteWidgetToVector target_020114b0
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
-#define ShowRecordScenePrompt_021e209c target_021e209c
-#define ConfigureMenuDisplayMode target_021e20bc
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundDefault target_02007f08
-#define StartAnimationAndSetFrame_021e136c target_021e136c
-#define GetRuleFrameEntry target_021e1a2c
-#define PickRandomSceneVariant_021e20ac target_021e20ac
+#define gMessageBank target_021a2760
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define CheckFileExistsWhenIdle target_0200604c
 #define LoadAndRegisterPaletteFile target_0200b288
@@ -36,24 +32,6 @@
 #define CallLoadCanvasTextScreen target_02043688
 #define SetBackgroundControlValue target_02043aa0
 #define ReleaseSceneResources_021df3d4 target_021df3d4
-#define GetArrayElement16 target_02088374
-#define GetMessageString target_0200c3cc
-#define UpdateMenuTextScroll target_020437b0
-#define RequestSceneMode target_02002298
-#define PlaySoundEffect target_02005ba4
-#define ResetMenuSoundState target_02005f8c
-#define StartWidgetMotionDefault target_0200d75c
-#define UpdateAnimationTimer target_0200d814
-#define SaveWidgetPositionAndReset target_0200ee98
-#define RestartControlAnimation target_0200f274
-#define ShowControlWithParams target_02012198
-#define UpdateMicPitchLevel target_02018410
-#define CommitSaveWithWorkerSync target_0202c25c
-#define ActivateButtonAndPlaySound target_02037bd4
-#define ConfigurePromptWindow_020386ec target_020386ec
-#define SetSelectionPromptLayout target_02038880
-#define WriteEditedText_0203b55c target_0203b55c
-#define DrawThreeSpriteLabels target_021e1110
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -61,38 +39,10 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
-struct Data_RequestSceneMode_arg0 {
-    u8 padding_0[112];
-    u32 field_70;
-    u8 padding_74[45];
-    u8 field_a1;
-    u8 padding_a2[3];
-    u8 field_a5;
-};
 struct Data_DestructSceneBase_arg0 {
     u32 field_0;
     u32 field_4;
@@ -266,19 +216,10 @@ struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[120];
     s16 field_78;
 };
-struct Data_UpdateAnimationTimer_arg0 {
-    u8 padding_0[36];
-    u32 field_24;
-};
 struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
-};
-struct Data_SaveWidgetPositionAndReset_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
 };
 struct Data_AttachChildToVector_02010eb0_arg0 {
     u8 padding_0[204];
@@ -289,20 +230,6 @@ struct Data_SetSpriteAnimParams_arg0 {
     u8 padding_0[224];
     u32 field_e0;
     u32 field_e4;
-};
-struct Data_ShowControlWithParams_arg0 {
-    u8 padding_0[12];
-    u32 field_c;
-    u8 padding_10[188];
-    u32 field_cc;
-    u32 field_d0;
-    u32 field_d4;
-    u8 field_d8;
-};
-struct Data_UpdateMicPitchLevel_arg0 {
-    u8 padding_0[4144];
-    u32 field_1030;
-    u8 field_1034;
 };
 struct Data_InitializeScenePromptControls_arg0 {
     u8 padding_0[272];
@@ -346,42 +273,6 @@ struct Data_InitializeScenePromptControls_arg0 {
     u32 field_ce0;
     u32 field_ce4;
 };
-struct Data_ConfigurePromptWindow_020386ec_arg0 {
-    u8 padding_0[324];
-    u32 field_144;
-    u16 field_148;
-    u8 padding_14a[6];
-    u32 field_150;
-    u8 padding_154[4];
-    u32 field_158;
-    u32 field_15c;
-    u8 padding_160[24];
-    u32 field_178;
-    u32 field_17c;
-    u32 field_180;
-    u32 field_184;
-};
-struct Data_SetSelectionPromptLayout_arg0 {
-    u8 padding_0[304];
-    u16 field_130;
-    u16 field_132;
-    u16 field_134;
-    u16 field_136;
-    u16 field_138;
-    u16 field_13a;
-    u16 field_13c;
-    u16 field_13e;
-    u32 field_140;
-    u32 field_144;
-    u16 field_148;
-    u8 padding_14a[2];
-    u32 field_14c;
-    u8 padding_150[64];
-    u32 field_190;
-    u16 field_194;
-    u16 field_196;
-    u8 field_198;
-};
 struct Data_InitializeNameKeyboardLayout_arg0 {
     u8 padding_0[216];
     u32 field_d8;
@@ -394,15 +285,6 @@ struct Data_InitializeNameKeyboardLayout_arg0 {
     u8 field_b624;
     u8 field_b625;
 };
-struct Data_WriteEditedText_0203b55c_arg0 {
-    u8 padding_0[46630];
-    u8 field_b626;
-};
-struct Data_UpdateMenuTextScroll_arg0 {
-    u8 padding_0[204];
-    u8 field_cc;
-    u8 field_cd;
-};
 struct Data_SetBackgroundControlValue_arg0 {
     u8 padding_0[80];
     u32 field_50;
@@ -410,11 +292,6 @@ struct Data_SetBackgroundControlValue_arg0 {
     u32 field_bc;
     u8 padding_c0[12];
     u8 field_cc;
-};
-struct Data_GetArrayElement16_arg0 {
-    u16 field_0;
-    u8 padding_2[2];
-    u32 field_4;
 };
 struct Data_Class_CFactory {
     u32 field_0;
@@ -448,60 +325,18 @@ struct Data_Class_CFactory {
     u32 field_11bec;
     u32 field_11bf0;
 };
-struct Data_func_ov006_021dfe78_arg0 {
-    u8 padding_0[21740];
-    u32 field_54ec;
-    u32 field_54f0;
-    u8 padding_54f4[50924];
-    u8 field_11be0;
-    u8 padding_11be1[7];
-    u32 field_11be8;
-};
-struct Data_func_ov006_021e02d8_arg0 {
-    u8 padding_0[21740];
-    u32 field_54ec;
-    u32 field_54f0;
-};
-struct Data_func_ov006_021e0334_arg0 {
-    u8 padding_0[72676];
-    u32 field_11be4;
-};
-struct Data_func_ov006_021e06c4_arg0 {
-    u8 padding_0[17272];
-    u16 field_4378;
-    u16 field_437a;
-    u8 padding_437c[328];
-    u16 field_44c4;
-    u8 padding_44c6[200];
-    u8 field_458e;
-};
-struct Data_func_ov006_021e0894_arg1 {
-    u8 padding_0[32];
-    u8 field_20;
-};
-struct Data_func_ov006_021e0940_arg0 {
-    u8 padding_0[17236];
-    s16 field_4354;
-    u8 padding_4356[366];
-    s16 field_44c4;
-};
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_021a0b20;
 extern M2C_UNK target_021a0b34;
-extern M2C_UNK target_021a2b3c;
 extern M2C_UNK target_021a4d24;
-extern M2C_UNK target_021cad24;
-extern M2C_UNK target_021e17a0;
 extern s32 target_020ca010;
 extern s32 target_021a0a6c;
 extern s32 target_021a0ad0;
-extern s32 target_021a2760;
+extern s32 gMessageBank;
 extern s32 target_021a2d24;
-extern s32 target_021a5850;
-extern s32 StartAnimationAndSetFrame_021e136c;
+extern s32 target_021e136c;
 extern s32 target_021e13ac;
 extern s32 target_021e146c;
-extern s32 GetRuleFrameEntry;
+extern s32 target_021e1a2c;
 extern s32 target_021e1aec;
 extern s32 target_021e1da4;
 extern s32 target_021e1ea4;
@@ -509,9 +344,9 @@ extern s32 target_021e2064;
 extern s32 target_021e2074;
 extern s32 target_021e2080;
 extern s32 target_021e208c;
-extern s32 ShowRecordScenePrompt_021e209c;
-extern s32 PickRandomSceneVariant_021e20ac;
-extern s32 ConfigureMenuDisplayMode;
+extern s32 target_021e209c;
+extern s32 target_021e20ac;
+extern s32 target_021e20bc;
 extern s32 target_021e20cc;
 extern s32 target_021e20d8;
 extern s32 target_021e20e4;
@@ -520,22 +355,14 @@ extern s32 target_021e2104;
 extern s32 target_021e2118;
 extern struct Data_DestructSceneBase_arg0 target_020c94f4;
 extern struct Data_FillTilemapRange_arg0 target_021a0b48;
-extern u8 target_021a2d4c;
-extern u8 target_021a2d5f;
 s32 LoadCanvasCharFileWithFormat(void *, M2C_UNK *, s32, s32);
 s32 CheckFileExistsWhenIdle(void *, s32);
-s32 GetArrayElement16(struct Data_GetArrayElement16_arg0 *, u32);
-s8 * GetMessageString(M2C_UNK *, s32);
 u32 * LoadAndRegisterPaletteFile(void *, M2C_UNK *, s32);
 u32 * LoadAndRegisterTextureFile(void *, M2C_UNK *, s32);
-u8 UpdateMenuTextScroll(struct Data_UpdateMenuTextScroll_arg0 *);
 void LoadTwoResources(M2C_UNK *);
-void RequestSceneMode(struct Data_RequestSceneMode_arg0 *, s32);
 void DestructSceneBase(struct Data_DestructSceneBase_arg0 *);
 void ApplyDisplaySettings(void *);
-void PlaySoundEffect(void *, s32);
 void StartScreenFadeOnce(void *, s32);
-void ResetMenuSoundState(void *, s32);
 void LoadBackgroundDefault(M2C_UNK *, s32, M2C_UNK *, s32);
 void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
 void AllocateTileBuffer(void *, u32);
@@ -546,30 +373,18 @@ void ReloadBackgroundPalettes(M2C_UNK *);
 void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
 void LoadSceneCharResource(s32, M2C_UNK *, s32, s32);
 void LoadMessageBank(M2C_UNK *, s32);
-void StartWidgetMotionDefault(s16, u8, s32, s32, s32, s32);
-void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
 void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void SaveWidgetPositionAndReset(struct Data_SaveWidgetPositionAndReset_arg0 *);
-void RestartControlAnimation(void *, u16);
 void AttachChildToVector_02010eb0(struct Data_AttachChildToVector_02010eb0_arg0 *, void *);
 void AttachSpriteWidgetToVector(void *, void *, M2C_UNK *, s32, void *, s32, s32, s32);
 void SetSpriteAnimParams(struct Data_SetSpriteAnimParams_arg0 *, s32, s32, s32);
-void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
 void InitMicSampler(void *);
-void UpdateMicPitchLevel(struct Data_UpdateMicPitchLevel_arg0 *);
-void CommitSaveWithWorkerSync(M2C_UNK *);
 void InitializeScenePromptControls(struct Data_InitializeScenePromptControls_arg0 *);
-void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
-void ConfigurePromptWindow_020386ec(struct Data_ConfigurePromptWindow_020386ec_arg0 *, void *, s32, s32);
-void SetSelectionPromptLayout(struct Data_SetSelectionPromptLayout_arg0 *, s16, s16, u16, u16, s16, s16, u16, u16, void *, s32, s32, s32, s32, s32, s32, s16);
 void InitSceneFadeAnimation(void *);
 void InitializeNameKeyboardLayout(struct Data_InitializeNameKeyboardLayout_arg0 *, s32, s32, s32, s32);
-void WriteEditedText_0203b55c(struct Data_WriteEditedText_0203b55c_arg0 *, u8 *, s32);
 void OpenTextEditorField(void *, s32);
 void CallLoadCanvasTextScreen(void *);
 void SetBackgroundControlValue(struct Data_SetBackgroundControlValue_arg0 *, s32);
 void ReleaseSceneResources_021df3d4(struct Data_Class_CFactory *);
-void DrawThreeSpriteLabels(void *, M2C_UNK *);
 
 void InitProfileSelectionSceneDisplay(struct Data_Class_CFactory *arg0) {
     s32 outgoing_c;
@@ -598,7 +413,7 @@ void InitProfileSelectionSceneDisplay(struct Data_Class_CFactory *arg0) {
 
     ReleaseSceneResources_021df3d4(arg0);
     InitializeScenePromptControls((struct Data_InitializeScenePromptControls_arg0 *) arg0);
-    LoadMessageBank(&target_021a2760, 0x18);
+    LoadMessageBank(&gMessageBank, 0x18);
     DestructSceneBase(&target_020c94f4);
     target_020c94f4.field_130 = 1;
     target_020c94f4.field_138 = 0x15;
@@ -635,9 +450,9 @@ void InitProfileSelectionSceneDisplay(struct Data_Class_CFactory *arg0) {
     LoadCharacterGraphicsFile(0x14, &target_021e208c, 0, 1);
     LoadCharacterGraphicsFile(0x15, &target_021e208c, 0, 1);
     LoadCharacterGraphicsFile(0x16, &target_021e208c, 0, 1);
-    LoadCharacterGraphicsFile(0x24, &ShowRecordScenePrompt_021e209c, 0, 1);
-    LoadCharacterGraphicsFile(0x25, &ShowRecordScenePrompt_021e209c, 0, 1);
-    LoadSceneCharResource(0x30, &PickRandomSceneVariant_021e20ac, 0, 1);
+    LoadCharacterGraphicsFile(0x24, &target_021e209c, 0, 1);
+    LoadCharacterGraphicsFile(0x25, &target_021e209c, 0, 1);
+    LoadSceneCharResource(0x30, &target_021e20ac, 0, 1);
     ResetBackgroundLayers(&target_021a0ad0);
     AllocateTileBuffer(&target_021a0b34, 3U);
     ReloadBackgroundPalettes(&target_021a0ad0);
@@ -648,8 +463,8 @@ void InitProfileSelectionSceneDisplay(struct Data_Class_CFactory *arg0) {
     M2C_FIELD(&target_021a0ad0, s8 *, 0x24) = 1;
     M2C_FIELD(&target_021a0ad0, s8 *, 0x38) = 1;
     M2C_FIELD(&target_021a0ad0, s8 *, 0x4C) = 1;
-    LoadScreenTilemap(&target_021a0b20, &ConfigureMenuDisplayMode, 0, 0);
-    LoadScreenTilemap(&target_021a0ad0, &ConfigureMenuDisplayMode, 0, 0);
+    LoadScreenTilemap(&target_021a0b20, &target_021e20bc, 0, 0);
+    LoadScreenTilemap(&target_021a0ad0, &target_021e20bc, 0, 0);
     arg0->field_24c8 = (u32) LoadAndRegisterPaletteFile(&arg0->padding_3c[0x494] + 0x2000, &target_021e20cc, 0);
     arg0->field_24cc = (u32) LoadAndRegisterTextureFile(&arg0->padding_3c[0x98] + 0x2400, &target_021e20d8, 0);
     LoadTwoResources(&target_021e20e4);
@@ -693,7 +508,7 @@ void InitProfileSelectionSceneDisplay(struct Data_Class_CFactory *arg0) {
     outgoing_4 = arg0->field_24d0;
     outgoing_8 = arg0->field_24d4;
     outgoing_c = 0;
-    AttachSpriteWidgetToVector(&arg0->padding_3c[0xE74] + 0x3000, &arg0->padding_3c[0x34C] + 0x3C00, &StartAnimationAndSetFrame_021e136c, 1, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
+    AttachSpriteWidgetToVector(&arg0->padding_3c[0xE74] + 0x3000, &arg0->padding_3c[0x34C] + 0x3C00, &target_021e136c, 1, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
     var_r1_2 = arg0;
     if (arg0 != NULL) {
         var_r1_2 = (struct Data_Class_CFactory *) &arg0->field_38;
@@ -734,7 +549,7 @@ void InitProfileSelectionSceneDisplay(struct Data_Class_CFactory *arg0) {
     outgoing_4 = arg0->field_24d0;
     outgoing_8 = arg0->field_24d4;
     outgoing_c = 0;
-    AttachSpriteWidgetToVector(&arg0->padding_3c[0x14C] + 0x3800, &arg0->padding_3c[0xA24] + 0x3000, &GetRuleFrameEntry, 3, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
+    AttachSpriteWidgetToVector(&arg0->padding_3c[0x14C] + 0x3800, &arg0->padding_3c[0xA24] + 0x3000, &target_021e1a2c, 3, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
     var_r1_3 = arg0;
     if (arg0 != NULL) {
         var_r1_3 = (struct Data_Class_CFactory *) &arg0->field_38;

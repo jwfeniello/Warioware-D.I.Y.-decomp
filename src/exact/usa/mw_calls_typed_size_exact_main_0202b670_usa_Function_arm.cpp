@@ -72,8 +72,6 @@ struct Rec {
     Sub16 ff0;
 };
 
-struct Inner { u8 pad[0x23000]; Rec recs[16]; };
-
 static inline void SetBusy(u8 *self) { S(self)->busy = 2; }
 
 #define LOAD_AND_CHECK()                                                                  x = GetSaveBlockOffset(a, idx & 0xff);                                                   if (direct) {                                                                             SetBusy(self);                                                           if (small) {                                                                              StartCardReadThread(target_0219f920, x, buf, size);                                   } else {                                                                                  StartCardReadThread(target_0219f920, x + 0x100, buf + 0x100, size - 0x100);           }                                                                                 } else {                                                                                  if (small) {                                                                              ReadDeviceDataWithRetry(target_0219f920, x, buf, size);                                   } else {                                                                                  ReadDeviceDataWithRetry(target_0219f920, x + 0x100, buf + 0x100, size - 0x100);           }                                                                                 }                                                                                     if (ValidateRecordChecksum(buf, 0) != 0 && IsValidArchiveHeader(buf) != 0) {                          return;                                                                           }

@@ -10,7 +10,6 @@
 #define FillTilemapRange target_02008e20
 #define SetupBgWithResource target_02008fc8
 #define AttachSpriteWidgetToVector target_020114b0
-#define CallWithStoredByte_021e7a94 target_021e7a94
 #define CopyTilesWithDefault target_01ff87cc
 #define CopyBufferRange target_01ff87e8
 #define SetWidgetSpritePriority target_0200a90c
@@ -27,7 +26,6 @@ typedef unsigned int u32;
 
 #define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 #define FP(p, o) (*(u8 **)((u8 *)(p) + (o)))
-#define F16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 #define FU16(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define F8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 struct VObj {
@@ -39,10 +37,8 @@ struct SceneB { u8 b; };
 struct SceneAB : SceneA, SceneB {};
 #define OWNER(self) ((u8 *)static_cast<SceneB *>((SceneAB *)(self)))
 #define SET_MODE9(p, o) (FU16(p, o) = (u16)((FU16(p, o) & ~0xf000) | 0x9000))
-#define VSLOT(obj, off) (*(void **)(*(u8 **)(obj) + (off)))
 #define VCALL0(obj, off) (((VObj *)(obj))->Reset())
 
-typedef void (*VFn1)(u8 *);
 struct Ent { u8 pad0[0x58]; u8 *owner; u8 pad5c[0x60]; u8 idx; u8 padbd[0x170-0xbd]; };
 
 extern "C" {
@@ -61,7 +57,7 @@ extern u8 target_021a0af8[];
 extern u8 target_021a0b20[];
 extern u8 target_021a0b48[];
 extern u8 target_021e77e0[];
-extern u8 CallWithStoredByte_021e7a94[];
+extern u8 target_021e7a94[];
 extern u8 target_021e790c[];
 void LoadPaletteResourceAt(u8 *, s32, u8 *);
 void CopyTilesWithDefault(u8 *, s32, s32);
@@ -81,11 +77,6 @@ void SelectNextRoundEntry(u8 *);
 void SetSceneTimerFields(u8 *, s32);
 void StartSceneRound(u8 *);
 }
-
-#define PLACE(self, obj, x, y) \
-    F16(self, (obj) + 0x14) = (x); \
-    F16(self, (obj) + 0x16) = (y); \
-    AttachChildToVector_02010eb0((self) + 0x6c84, (self) + (obj))
 
 struct Pos { s32 v[2]; };
 struct Scene {
@@ -313,7 +304,7 @@ extern "C" void SetupSceneObjects(u8 *self) {
     S->pos_d460 = t;
     SetControlVisibility(self + 0xd3f4, 0);
 
-    AttachSpriteWidgetToVector(self + 0x6684, self + 0x675c, CallWithStoredByte_021e7a94, 3, OWNER(self),
+    AttachSpriteWidgetToVector(self + 0x6684, self + 0x675c, target_021e7a94, 3, OWNER(self),
                     S->i_24d0, S->i_24d4, 0x200);
     AttachSpriteWidgetToVector(self + 0x6c84, self + 0x6d5c, target_021e790c, 2, OWNER(self),
                     S->i_24d0, S->i_24d4, 0x200);

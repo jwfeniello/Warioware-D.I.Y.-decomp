@@ -8,11 +8,8 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
 
 typedef void (*DrawFn)(u8 *obj, int a, int b, int c, int w, int h);
 
@@ -36,7 +33,6 @@ extern "C" int GetTextMaxLineWidth(u32 font, int a, char *s);
 
 #define F32(o) (*(s32 *)(self + (o)))
 #define DRAW(x, w) ((*(DrawFn *)(*(u8 **)(self + 0x1c) + 8))(self + 8, 1, (x), 0, (w), F32(0x4c) << 3))
-#define WIDTH() (F32(0x34) + 0x20 > 0x200 ? 0x200 - F32(0x34) : 0x20)
 
 extern "C" void TickTicker(u8 *self) {
     Frame f;

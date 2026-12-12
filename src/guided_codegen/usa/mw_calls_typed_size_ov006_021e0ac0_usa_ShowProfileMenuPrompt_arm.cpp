@@ -11,6 +11,7 @@
 #define SetControlVisibility target_0200ea20
 #define MoveSpriteToObjectPos target_0200f144
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
@@ -34,7 +35,7 @@ extern "C" void ShowProfileMenuPrompt(u8 *s, u8 *w) {
   if (s[0x11be1])
     OpenSceneActionPrompt_021e0b70(s, w);
   else {
-    int msg = GetMessageString(target_021a2760, 0x18000f);
+    int msg = GetMessageString(gMessageBank, 0x18000f);
     SizePromptToText(s, s + 0x2514, msg, 768, 1, 11, 12, 20);
     MemberCallbackRecord cb = target_020bfc00;
     ConfigurePromptWindow_02038514(s, cb, target_020bfc00);

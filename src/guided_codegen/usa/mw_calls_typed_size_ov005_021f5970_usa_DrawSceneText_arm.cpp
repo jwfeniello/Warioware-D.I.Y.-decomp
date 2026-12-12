@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawSceneText_021f5970 ov005_021f5970_usa_DrawSceneText
 #define NNSi_G2dGetTextDirection target_02037360
+#define gMessageBank target_021a2760
 #define NNSi_G2dTextCanvasDrawString target_0208b5ac
 #define CopyTilesWithDefault target_01ff87cc
 #define GetMessageString target_0200c3cc
@@ -35,7 +36,7 @@ struct TextExtent {
   int width, height;
 };
 extern "C" {
-extern u8 HandleResourceChunk1A[], target_021a2760[], target_021a0ad0[],
+extern u8 HandleResourceChunk1A[], gMessageBank[], target_021a0ad0[],
     *target_021a2b90;
 void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, u8 *, void *,
                      Direction);
@@ -46,7 +47,7 @@ void DrawTextWithRect(TextExtent *, TextCanvas *, const char *);
 }
 
 extern "C" void DrawSceneText_021f5970(u8 *scene) {
-  const char *text = GetMessageString(target_021a2760, 0x700ae);
+  const char *text = GetMessageString(gMessageBank, 0x700ae);
   u8 *state = target_021a2b90;
   if (*(int *)(state + 0x1738)) {
     int index = *(int *)(state + 0xf94);

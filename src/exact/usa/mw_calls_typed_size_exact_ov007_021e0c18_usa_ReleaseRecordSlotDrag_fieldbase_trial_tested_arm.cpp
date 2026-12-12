@@ -22,5 +22,3 @@ extern "C" void HandleSceneSoundInput(u8*s,u8*w){
   PlaySoundEffect(s+0xf350,240);
 }
 
-
-

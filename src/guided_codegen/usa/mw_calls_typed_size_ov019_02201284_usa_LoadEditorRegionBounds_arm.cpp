@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadEditorRegionBounds ov019_02201284_usa_LoadEditorRegionBounds
 #define ReadSignedRuleBits target_0202d6f8
+#define gMessageBank target_021a2760
 #define DrawEditorPromptBackground target_02038ca0
 #define GetMessageString target_0200c3cc
 #define ConfigureEditorCursor target_02203a44
@@ -56,11 +57,8 @@ void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
     DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
     LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
 }
-struct Flags {
-  unsigned char low : 7, active : 1;
-};
 extern "C" {
-extern u8 target_021cad24[], target_021a2760[];
+extern u8 target_021cad24[], gMessageBank[];
 void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
     PositionEditorList(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
     ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
@@ -71,9 +69,6 @@ int GetObjectAnimationByte15(u8 *, int, int);
 void ActivateEditorPanel_02203dd0(u8 *), DrawObjectAnimationName(u8 *, int, int),
     DrawMenuLabels_021f6f14(u8 *), LoadEditorOptionTilemap_021f80f8(u8 *), RefreshAnimationFrameControls(u8 *);
 }
-struct OptionFlag {
-  unsigned char set : 1;
-};
 extern "C" {
 void RestartMicrogameRuntime(u8 *), StartEditorObjectMotionPreview(u8 *), ConfigureEditorCursor(u8 *),
     UpdateRegionPopupButtons(u8 *), GetSpriteTileOffsetForEngine(u8 *), LoadEditorRegionTilemap_021f81ac(u8 *, int),
@@ -161,16 +156,16 @@ extern "C" void LoadEditorRegionBounds(u8 *s, int refresh) {
     ConfigureEditorCursor(s);
   switch ((*(int *)(s + 177968))) {
   case 9:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(target_021a2760, 1310870));
+    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310870));
     break;
   case 22:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(target_021a2760, 1310845));
+    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310845));
     break;
   case 45:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(target_021a2760, 1310821));
+    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310821));
     break;
   case 51:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(target_021a2760, 1310834));
+    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310834));
     break;
   }
   ResetEditorPanelControlVisibility(s);

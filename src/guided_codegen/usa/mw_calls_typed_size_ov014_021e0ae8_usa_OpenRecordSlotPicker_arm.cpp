@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenRecordSlotPicker ov014_021e0ae8_usa_OpenRecordSlotPicker
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetRecordSlotPickerVisibility target_021e180c
 #define MoveControlToControl target_0200ef78
@@ -16,7 +17,7 @@ struct Flags {
   u8 low : 3, visible : 1, other : 3, disabled : 1;
 };
 extern "C" {
-extern u8 target_021a2760[], target_021e395c[], target_021a0ad0[],
+extern u8 gMessageBank[], target_021e395c[], target_021a0ad0[],
     target_021e3a08[];
 u8 *GetMessageString(u8 *, int);
 void SetRecordSlotPickerVisibility(u8 *, int), SetControlVisibility(u8 *, int),
@@ -42,7 +43,7 @@ extern "C" void OpenRecordSlotPicker(u8 *s, int mode) {
       break;
     }
   }
-  DrawEditorPromptBackground(s, s + 0x24d8, GetMessageString(target_021a2760, 0x1a0008));
+  DrawEditorPromptBackground(s, s + 0x24d8, GetMessageString(gMessageBank, 0x1a0008));
   if (((Flags *)(s + 0x5b24))->visible) {
     SetControlVisibility(s + 0x5de4, 1);
     target_021e1f4c(s);
@@ -54,5 +55,5 @@ extern "C" void OpenRecordSlotPicker(u8 *s, int mode) {
   }
   LoadTwoResources(target_021e395c);
   LoadScreenTilemap(target_021a0ad0, target_021e3a08, 0, 0);
-  SetModeIfChanged(s + 0x22e4, GetMessageString(target_021a2760, 0x1b0000));
+  SetModeIfChanged(s + 0x22e4, GetMessageString(gMessageBank, 0x1b0000));
 }

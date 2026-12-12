@@ -41,7 +41,6 @@ extern u8 target_021a0ad0[];
 extern u8 target_021a0b34[];
 }
 
-
 struct Anim { u8 p0[0xc]; s32 d4; s32 d8; u16 dc; u8 p1[0x34 - 0x16]; };
 struct Obj {
     u8 p0[0x14]; s16 x; s16 y; u8 p1[0xc8 - 0x18];
@@ -57,7 +56,6 @@ struct Self {
     Rec recs[7];
 };
 #define FX(a, b) ((a) * (b) / 4096)
-#define G32(off) (*(u32 *)(target_020c94f4 + (off)))
 #define ENTRY(id) (target_021a0a6c + GetSpriteShapeSizeIndex(id) * 0xc)
 #define RAW(off) ((u8 *)o + (off))
 

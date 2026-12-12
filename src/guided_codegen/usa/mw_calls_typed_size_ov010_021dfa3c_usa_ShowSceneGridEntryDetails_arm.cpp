@@ -2,6 +2,7 @@
 #define ShowSceneGridEntryDetails ov010_021dfa3c_usa_ShowSceneGridEntryDetails
 #define SetControlVisibility target_0200ea20
 #define NNSi_G2dGetTextDirection target_02037360
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define NNSi_G2dTextCanvasDrawString target_0208b5ac
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -22,7 +23,7 @@ struct Direction {
 };
 #include "src/guided_codegen/usa/prompt_char_canvas.h"
 extern "C" {
-extern u8 target_021a2760[], target_021a0a38[], target_021a5a00[];
+extern u8 gMessageBank[], target_021a0a38[], target_021a5a00[];
 extern const signed char target_021e00b0[];
 int IsSceneGridEntryEmpty(u8 *, int), IsEntryType5Or6(u8 *, int),
     GetSpriteTileNumber(u8 *);
@@ -42,9 +43,9 @@ extern "C" void ShowSceneGridEntryDetails(u8 *s) {
   if (IsSceneGridEntryEmpty(s, (*(int *)(s + 0x27314))))
     locked = 1;
   u8 *title =
-      GetMessageString(target_021a2760, (*(int *)(s + 0x27314)) + 0x390001);
+      GetMessageString(gMessageBank, (*(int *)(s + 0x27314)) + 0x390001);
   if (locked)
-    title = GetMessageString(target_021a2760, 0x390079);
+    title = GetMessageString(gMessageBank, 0x390079);
   if (title) {
     CharCanvas ch;
     TextCanvas tx;
@@ -62,13 +63,13 @@ extern "C" void ShowSceneGridEntryDetails(u8 *s) {
   u8 msg[76];
   InitTextStringBuffer(msg);
   if (locked)
-    ExpandTextMarkers(msg, GetMessageString(target_021a2760,
+    ExpandTextMarkers(msg, GetMessageString(gMessageBank,
                                          (*(int *)(s + 0x27314)) + 0x3900f3));
   else {
     int index = (*(int *)(s + 0x27314));
     if (index >= 30 && index <= 35)
       SetMessageArg(msg, 11, target_021a5a00 + (index - 30) * 25);
-    ExpandTextMarkers(msg, GetMessageString(target_021a2760,
+    ExpandTextMarkers(msg, GetMessageString(gMessageBank,
                                          (*(int *)(s + 0x27314)) + 0x39007a));
   }
   u8 *next = 0;

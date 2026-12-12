@@ -19,7 +19,6 @@ struct Channel {
     void *current;
 };
 struct ScopeTag { ScopeTag() {} ~ScopeTag() {} };
-struct Saved2 { unsigned p; unsigned q; };
 
 extern "C" void SetChannelBuffer(Channel *s, void *ptr)
 {

@@ -23,6 +23,7 @@
 #define LoadTileResourcePairMain target_021ef4d0
 #define SelectSecondaryEntry target_021ef448
 #define LoadTileResourcePairSub target_021ef564
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -66,7 +67,7 @@ extern "C" u8 target_021f2df0[];
 extern "C" u8 target_021a0a6c[];
 extern "C" u32 target_021f04b8[];
 extern "C" u8 target_021a0b34[];
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" Entry5 target_021efe58[];
 extern "C" Entry5 target_021efd40[];
 
@@ -394,7 +395,7 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
   }
 
   if (flag) {
-    int r = GetMessageString(target_021a2760, id);
+    int r = GetMessageString(gMessageBank, id);
     BuildTextGlyphs(AT(0x45ad8), *(u32 *)AT(0x422f4), 0, 0x20, 5, 0, 0x10,
                     0x20, 0x20, r, 0, AT(0x41218), 0xc, 2, 1);
     SHOW(0x45ad8, 1);

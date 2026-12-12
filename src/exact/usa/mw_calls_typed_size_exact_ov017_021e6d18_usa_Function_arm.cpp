@@ -9,6 +9,7 @@
 #define SelectNodeEntry target_02011cc8
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetAnimationActive target_0200ee2c
+#define gMessageBank target_021a2760
 #define UpdateWidgetMotionAnimation target_02037d88
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
@@ -80,7 +81,7 @@ void ResetEditorIdleTimer(u8 *o);
 extern u8 target_022007e8[];
 extern u8 target_020ca010[];
 extern s32 target_021a2c94;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_022052c4[];
 extern u8 target_021ffa28[];
 extern u8 target_021ffb28[];
@@ -168,9 +169,9 @@ extern "C" void ApplyGraphicsEditorToolMode(u8 *o)
 
     if (m == 6) {
         if (IS_G)
-            SetGraphicsEditorPalette(o, GetMessageString(target_021a2760, S16(0x49ce) + 0xf0089));
+            SetGraphicsEditorPalette(o, GetMessageString(gMessageBank, S16(0x49ce) + 0xf0089));
         else
-            SetGraphicsEditorPalette(o, GetMessageString(target_021a2760, S16(0x49ce) + 0xf0074));
+            SetGraphicsEditorPalette(o, GetMessageString(gMessageBank, S16(0x49ce) + 0xf0074));
     } else if (O32(0x1cd94) != 5) {
         SetPromptTextFromTable(o, r4, sel);
     } else {

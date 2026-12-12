@@ -5,9 +5,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 struct Receiver {};
-struct Pair {
-  int x, y;
-};
 extern "C" void PlaySoundEffect(void *, int), AnimateSoundSlotSelection(void *, void *);
 typedef void (Receiver::*Callback)(void *);
 extern "C" void SelectInstrumentSlotWithSound(u8 *self, u8 *other) {

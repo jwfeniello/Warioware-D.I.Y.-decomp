@@ -4,7 +4,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
-typedef int s32;
 typedef unsigned int u32;
 
 struct EchoState {

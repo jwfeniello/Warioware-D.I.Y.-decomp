@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetSoundPromptControls ov018_021efd98_usa_ResetSoundPromptControls
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define SetAnimationActive target_0200ee2c
@@ -12,7 +13,7 @@
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-extern u8 target_021a2760[], target_021a2b75, target_020c94f4[];
+extern u8 gMessageBank[], target_021a2b75, target_020c94f4[];
 int GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
     ConfigurePromptActions_02038290(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
@@ -25,11 +26,11 @@ extern "C" void ResetSoundPromptControls(u8 *editor) {
   editor[0x58] &= ~128;
   if (target_021a2b75) {
     SizePromptToText(editor, editor + 0x2500,
-                    GetMessageString(target_021a2760, 1441793), 544, 1, 11, 12,
+                    GetMessageString(gMessageBank, 1441793), 544, 1, 11, 12,
                     20);
   } else {
     SizePromptToText(editor, editor + 0x2500,
-                    GetMessageString(target_021a2760, 1441792), 544, 1, 11, 12,
+                    GetMessageString(gMessageBank, 1441792), 544, 1, 11, 12,
                     20);
   }
   MemberCallbackRecord p61, p60;

@@ -11,7 +11,6 @@
 #define SetPrimarySceneFrame target_021eb180
 #define SetSecondarySceneFrame target_021eb1f8
 #define InitTileBuffersAndTilemaps target_021eb314
-#define LoadSceneResourceMemory target_0200b1c0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -31,7 +30,6 @@ extern "C" u8 target_022180ac[];
 extern "C" u8 target_0221a974[];
 extern "C" void PlaySoundEffectAlt(...);
 extern "C" void SetSpriteAnimationIndex(...);
-extern "C" void LoadSceneResourceMemory(...);
 extern "C" void SetControlVisibility(...);
 extern "C" void AttachChildToVector_02010eb0(...);
 extern "C" void SetSpriteAnimParams(...);

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSceneProgressPrompt main_0204e84c_usa_ShowSceneProgressPrompt
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ConfigurePromptWindow_020386ec target_020386ec
@@ -21,7 +22,7 @@ struct ScriptProgress {
 extern "C" {
 extern EntryList target_020b86b4;
 extern ScriptProgress target_021cc990;
-extern u8 target_021a2760[], target_021a2d24[];
+extern u8 gMessageBank[], target_021a2d24[];
 extern MemberCallbackRecord target_020c28d0[], target_020bfc00;
 const char *GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, const char *, int, int, int, int, int),
@@ -33,7 +34,7 @@ void SetSceneRecordProgress(u8 *, int, int, int), SetSpriteAnimationIndex(u8 *, 
 
 extern "C" void ShowSceneProgressPrompt(u8 *scene) {
   EntryList list = target_020b86b4;
-  const char *text = GetMessageString(target_021a2760, 3);
+  const char *text = GetMessageString(gMessageBank, 3);
   SizePromptToText(scene, scene + 0x24d8, text, 0x300, 1, 11, 12, 20);
   MemberCallbackRecord close = target_020c28d0[10];
   close.encodedThisAdjustment -= 112;

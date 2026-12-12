@@ -13,9 +13,6 @@
 #define PositionGraphicsToolCursor_021f35e0 target_021f35e0
 /* NAMES END */
 typedef unsigned char u8;
-struct Flag {
-  u8 active : 1, rest : 7;
-};
 extern "C" {
 extern short target_021a2b78, target_02200d3c[], target_02200a7c[];
 extern unsigned target_021a2bb4;

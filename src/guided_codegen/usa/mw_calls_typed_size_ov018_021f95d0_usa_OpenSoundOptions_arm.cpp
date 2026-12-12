@@ -2,6 +2,7 @@
 #define OpenSoundOptions ov018_021f95d0_usa_OpenSoundOptions
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define DynamicCast target_020b6384
 #define GetMessageString target_0200c3cc
 #define HideSoundOptionControls target_021f99f8
@@ -12,7 +13,7 @@
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00, target_0220c3dc[], target_0220c434;
-extern u8 target_020c0544[], target_020c165c[], target_021a2760[];
+extern u8 target_020c0544[], target_020c165c[], gMessageBank[];
 u8 *DynamicCast(u8 *, u8 *, u8 *, int);
 int GetMessageString(u8 *, int);
 void HideSoundOptionControls(u8 *),
@@ -31,7 +32,7 @@ extern "C" void OpenSoundOptions(u8 *panel) {
   if (editor) {
     SetSelectionPromptLayout(
         editor, 1, 0, 30, 21, 4, 2, 24, 4, *(u8 **)(panel + 0xe8),
-        GetMessageString(target_021a2760, *(int *)(panel + 0x100) + 4),
+        GetMessageString(gMessageBank, *(int *)(panel + 0x100) + 4),
         *(unsigned short *)(panel + 0xe2), 6, 1, 6, 11, 12);
     ConfigurePromptActions_02038290(editor, panel + 0x104, target_0220c434, target_0220c3dc[10],
                     target_0220c3dc[26], target_020bfc00, target_020bfc00);

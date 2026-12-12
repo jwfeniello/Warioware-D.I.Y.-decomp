@@ -16,7 +16,6 @@ typedef unsigned int u32;
 
 #define W(p, o) (*(s32 *)((u8 *)(p) + (o)))
 #define H(p, o) (*(s16 *)((u8 *)(p) + (o)))
-#define UH(p, o) (*(u16 *)((u8 *)(p) + (o)))
 
 extern "C" {
 u16 *GetTouchPosition(u8 *);
@@ -94,7 +93,6 @@ struct Wd {
 struct ObjA;
 struct VT { void (*f0)(ObjA *); void (*f1)(ObjA *, s32); };
 struct ObjA { u8 d[0x14]; VT *vt; };
-typedef void (*VFunc)(u8 *, s32);
 
 extern "C" void HandleRecordLabelTouch(S *s, Wd *w)
 {

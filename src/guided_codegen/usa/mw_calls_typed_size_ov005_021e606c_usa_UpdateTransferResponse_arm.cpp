@@ -21,9 +21,6 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 typedef MemberCallbackRecord CB;
-struct Widget {
-  u8 data[0x170];
-};
 extern "C" {
 extern CB target_02204fa0[];
 void DrawTransferModeTilemap(u8 *), SetTransferPromptEnabled(u8 *, int, int),

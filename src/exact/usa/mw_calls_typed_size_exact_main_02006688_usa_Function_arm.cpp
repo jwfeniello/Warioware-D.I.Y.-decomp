@@ -20,8 +20,6 @@ struct State {
     u32 *rate;
 };
 
-#define CLAMP16(v) ((v) > 0x7fff ? 0x7fff : ((v) < -0x8000 ? -0x8000 : (v)))
-
 extern "C" void MixStereoSamples(s16 *left, s16 *right, u32 count, int skip, void *arg)
 {
     u32 level;

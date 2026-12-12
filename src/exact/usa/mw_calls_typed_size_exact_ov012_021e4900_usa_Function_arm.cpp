@@ -16,16 +16,7 @@
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
 typedef signed int s32;
-
-struct Pair {
-  u32 a;
-  u32 b;
-};
 
 struct Receiver { u8 base[56]; };
 struct Parent { int entry; };
@@ -55,8 +46,6 @@ extern u8 target_021ecd00[];
 extern Callback target_020bfc00;
 }
 
-#define W(o) (*(s32 *)(self + (o)))
-#define E(o) (*(s32 *)(target_021ecd00 + (o)))
 #define MARK(i) self[0x1e828 + (i)]
 #define BAR (self + 0x8ce4)
 #define OPEN(o)                 \

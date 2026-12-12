@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gMusicEditTrack target_021a2c48
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
@@ -37,6 +38,9 @@
 #define ResetEditorIdleTimer target_02039d3c
 #define DecrementCounter_02039d1c target_02039d1c
 #define IncrementCounter target_02039d4c
+#define gMusicEditSong target_021a2c50
+#define gMusicEditPatternIndex target_021a2bac
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -98,10 +102,10 @@ void IncrementCounter(void *, int);
 
 extern u8 target_021a2b3c[];
 extern s32 target_021a2c24;
-extern s32 target_021a2c48;
+extern s32 gMusicEditTrack;
 extern s32 target_021a2c40;
-extern u8 *target_021a2c50;
-extern s32 target_021a2bac;
+extern u8 *gMusicEditSong;
+extern s32 gMusicEditPatternIndex;
 extern u8 *target_021a2c4c;
 extern s32 target_020c0b60;
 extern u8 target_020c0b57;
@@ -111,7 +115,7 @@ extern Pair target_020bfc00;
 extern u8 target_02207820[];
 extern u8 target_0219f010[];
 extern u8 target_021a0ad0[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_01ffe200[];
 extern u8 target_020c97d8[];
 }
@@ -125,7 +129,7 @@ extern u8 target_020c97d8[];
 #define MODE() H(0x26c2)
 #define STATE() W(0x2be58)
 #define VOLUME() SB(0x2b768)
-#define SLOTS() (target_021a2c50 + target_021a2bac * 0x114)
+#define SLOTS() (gMusicEditSong + gMusicEditPatternIndex * 0x114)
 #define SET_ORIGIN()                              \
   do {                                            \
     *(u32 *)(self + 0x94) = target_020bfc00.a;    \
@@ -135,7 +139,7 @@ extern u8 target_020c97d8[];
 
 extern "C" void ov018_021e14a4_usa_Function(u8 *self) {
   if ((target_021a2b3c[5] & 2) && target_021a2c24 != 3 && !(B(0x58) & 0x80) &&
-      target_021a2c48 != 4 && MODE() != 3 && !(B(0x21cf4) & 0x80) && !(B(0x21c2d) & 0x40) &&
+      gMusicEditTrack != 4 && MODE() != 3 && !(B(0x21cf4) & 0x80) && !(B(0x21c2d) & 0x40) &&
       !(B(0x21cf5) & 0x40) && !(B(0x4b8d) & 0x40) && !(B(0x21dbc) & 8)) {
     StartAnimatedSoundNotes(self);
   }
@@ -213,15 +217,15 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *self) {
         ScrollScorePageLeft(self);
       }
     }
-    if (W(0x2b774) == 0 || target_021a2c48 != 4) {
+    if (W(0x2b774) == 0 || gMusicEditTrack != 4) {
       if (dy == -1) {
-        s32 page = target_021a2c48 - 1;
+        s32 page = gMusicEditTrack - 1;
         ClampInt_021de4e0(&page, 0, 4 - W(0x2b774));
         SelectMusicEditorTrack(self, page);
         SetSpriteAnimationIndex(self + 0x4f14, 0x110);
       }
       if (dy == 1) {
-        s32 page = target_021a2c48 + 1;
+        s32 page = gMusicEditTrack + 1;
         ClampInt_021de4e0(&page, 0, 4 - W(0x2b774));
         SelectMusicEditorTrack(self, page);
         SetSpriteAnimationIndex(self + 0x4f14, 0x110);
@@ -251,7 +255,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *self) {
         if (MODE() == 3) {
           SelectSoundPanelEntry_021e50c4(self, self + 0x342c);
           SetWidgetValueAndAnimate(self, 0);
-          AnimatePromptText(self, GetMessageString(target_021a2760, 0x130062), 0);
+          AnimatePromptText(self, GetMessageString(gMessageBank, 0x130062), 0);
         }
       } else {
         if (MODE() == 3) {
@@ -312,7 +316,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *self) {
           for (int k = 0; k < 5; k++) {
             SetControlVisibility(self + 0x6214 + (k + 0x2c) * 0x170, 0);
           }
-          if (MODE() == 3 && target_021a2c48 != 4) {
+          if (MODE() == 3 && gMusicEditTrack != 4) {
             s32 pick = GetSampledValueByte(self + 0x2bf78, 8);
             if (pick != 0) {
               pick -= 0x2b;
@@ -320,9 +324,9 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *self) {
               s32 cur = STATE();
               if (cur != 0 && pick == SB(0x2cfb0) &&
                   (!(B(0x2cf54) & 4) || B(0x2cf4c) == 0)) {
-                SLOTS()[target_021a2c48 * 32 + cur + 7] = 0xff;
+                SLOTS()[gMusicEditTrack * 32 + cur + 7] = 0xff;
               } else {
-                SLOTS()[target_021a2c48 * 32 + cur + 7] = pick;
+                SLOTS()[gMusicEditTrack * 32 + cur + 7] = pick;
                 B(0x2cfb0) = pick;
                 SetEntryAnimation(self + 0x1ad74, 0, 1);
                 s32 s = STATE();
@@ -331,7 +335,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *self) {
               }
             } else {
               B(0x2cfb0) = 0xff;
-              SLOTS()[target_021a2c48 * 32 + STATE() + 7] = 0xff;
+              SLOTS()[gMusicEditTrack * 32 + STATE() + 7] = 0xff;
             }
             RefreshScoreNoteSprites(self);
             target_021eac94(self);
@@ -341,10 +345,10 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *self) {
         if (STATE() >= 0) {
           int any = 0;
           for (int i = 0; i < 4; i++) {
-            if (MODE() == 3 && target_021a2c48 == i) {
+            if (MODE() == 3 && gMusicEditTrack == i) {
               continue;
             }
-            if (target_020c0b57 != 0 && B(0x2be68) == 0 && target_021a2c48 != i) {
+            if (target_020c0b57 != 0 && B(0x2be68) == 0 && gMusicEditTrack != i) {
               continue;
             }
             u8 *icon = self + 0x6214 + (i + 0x2c) * 0x170;
@@ -360,12 +364,12 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *self) {
             *(s16 *)(self + i * 0x170 + 0xa168) = STATE() * 6 + 0x23;
             SetControlVisibility(icon, 1);
             SetEntryAnimation(icon, 0, 1);
-            if (target_021a2c48 == i) {
+            if (gMusicEditTrack == i) {
               SetSpriteAnimationIndex(self + 0xb08c + STATE() * 0x170 + 0xc8,
-                              (s16)(target_021a2c48 * 2 + 0x32));
+                              (s16)(gMusicEditTrack * 2 + 0x32));
             }
           }
-          if (target_020c0b57 == 0 || B(0x2be68) != 0 || target_021a2c48 == 4) {
+          if (target_020c0b57 == 0 || B(0x2be68) != 0 || gMusicEditTrack == 4) {
             for (int i = 0; i < 4; i++) {
               s8 v = (s8)SLOTS()[i * 32 + STATE() + 0x87];
               if (v == -1) {
@@ -378,7 +382,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *self) {
               H(0xa728) = STATE() * 6 + 0x23;
               SetControlVisibility(self + 0xa714, 1);
               SetEntryAnimation(self + 0xa714, 0, 1);
-              if (target_021a2c48 == 4) {
+              if (gMusicEditTrack == 4) {
                 SetSpriteAnimationIndex(self + 0xb08c + (STATE() + i * 32) * 0x170 + 0xc8, (s16)(v + 0x98));
               }
             }

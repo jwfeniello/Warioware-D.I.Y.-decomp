@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenTransferSlotActionDialog ov005_021e8f54_usa_OpenTransferSlotActionDialog
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ResetTransferPromptFields target_021fff00
 #define ConfigureTransferSelectionBindings target_021f9d50
@@ -15,7 +16,7 @@ extern int target_021a2b80;
 extern CB target_02205fa0[];
 extern CB target_020bfc00;
 
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void ResetTransferPromptFields(u8 *),
     ConfigureTransferSelectionBindings(u8 *, int, int, int, int, CB, CB, CB, CB, CB),
@@ -31,7 +32,7 @@ extern "C" void OpenTransferSlotActionDialog(u8 *s, int mode,
   ConfigureTransferSelectionBindings(s, 0, mode, b, c, target_02205fa0[139], target_02205fa0[140],
                   n, n, *(volatile CB *)&target_020bfc00);
   if (mode)
-    SetTransferDialogText(s, GetMessageString(target_021a2760, 0x70034), 0);
+    SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70034), 0);
   else {
     SetControlVisibility(s + 0x45b4, 0);
     SetTransferSelectionControlVisibility(s, 0, 1);

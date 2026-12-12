@@ -11,7 +11,6 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef void (*Tick)(u8 *, int);
 extern "C" {
 extern u8 target_021a0b20[], target_021a0b48[], target_021a0ad0[];
 extern int target_021ea1a8[];

@@ -40,9 +40,9 @@
 #define DrawMenuRecordPage target_021e5d04
 #define SetupMenuSpriteTilemap target_021e5fcc
 #define SetSpriteAnimParams target_020118bc
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef short s16;
 
 extern "C" void SetSceneWidgetListVisibility(void *, int);
@@ -91,7 +91,7 @@ extern "C" void ShowControlWithParams(void *, int, int, int, int);
 
 extern "C" u8 target_021a5847[];
 extern "C" u8 target_021a2b5c[];
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_021a2b73[];
 extern "C" u8 target_021a2b71[];
 extern "C" u8 target_021a2b72[];
@@ -113,7 +113,7 @@ extern "C" u8 target_020bfc00[];
     W(f) = T(lo);                                                       \
     W((f) + 4) = T((lo) + 4) - 0x70;                                          \
   } while (0)
-#define MSG(id) SetMenuMessageTextExpanded(self + 0x23e8, GetMessageString(target_021a2760, (id)))
+#define MSG(id) SetMenuMessageTextExpanded(self + 0x23e8, GetMessageString(gMessageBank, (id)))
 #define SETBIT0(o, c)                                                          \
   do {                                                                         \
     if (c)                                                                     \

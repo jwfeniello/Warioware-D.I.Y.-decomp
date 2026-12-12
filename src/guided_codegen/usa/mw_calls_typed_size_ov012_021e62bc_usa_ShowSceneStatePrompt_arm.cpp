@@ -4,6 +4,7 @@
 #define CompareGameRecordData target_020308d8
 #define ResetCursorAndCheckStack target_021e662c
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
@@ -24,7 +25,7 @@ extern "C" void ShowSceneStatePrompt_021e62bc(u8 *editor) {
                                               *(u8 **)target_021c5d24)) {
     ResetCursorAndCheckStack(editor);
   } else {
-    int resource = GetMessageString(target_021a2760, 655381);
+    int resource = GetMessageString(gMessageBank, 655381);
     SizePromptToText(editor, editor + 0x27e4, resource, 608, 1, 11, 12, 20);
     MemberCallbackRecord callback0, callback1;
     callback1 = target_021ecd00[28];

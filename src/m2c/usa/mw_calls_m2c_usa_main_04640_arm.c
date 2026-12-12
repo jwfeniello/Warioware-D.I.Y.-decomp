@@ -19,6 +19,7 @@
 #define __sinit_020b6fec main_020b6fec_usa_m2c
 #define __sinit_020b7100 main_020b7100_usa_m2c
 #define RegisterGlobalDestructor target_020b649c
+#define gMessageBank target_021a2760
 #define DoNothing_02002780 target_02002780
 #define ClearFieldC00 target_02002890
 #define ConstructWithArg target_02002bf0
@@ -48,22 +49,7 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
 
  DoNothing_02002780();
  ClearFieldC00();
@@ -110,7 +96,7 @@ extern M2C_UNK target_021a0ac4;
 extern M2C_UNK target_021a0ad0;
 extern M2C_UNK target_021a0b70;
 extern M2C_UNK target_021a2754;
-extern M2C_UNK target_021a2760;
+extern M2C_UNK gMessageBank;
 extern M2C_UNK target_021a2b3c;
 extern M2C_UNK target_021a2cc8;
 extern M2C_UNK target_021a2cd4;
@@ -195,7 +181,7 @@ void __sinit_020b6fec(void) {
 }
 
 void __sinit_020b7100(void) {
-    ClearResourceSlotTables(&target_021a2760);
-    RegisterGlobalDestructor(&target_021a2760, &DestructAndReturnSelf_0200c288, (s32) &target_021a2754);
+    ClearResourceSlotTables(&gMessageBank);
+    RegisterGlobalDestructor(&gMessageBank, &DestructAndReturnSelf_0200c288, (s32) &target_021a2754);
 }
 

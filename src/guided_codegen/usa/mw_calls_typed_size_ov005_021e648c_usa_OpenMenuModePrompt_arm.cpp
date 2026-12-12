@@ -6,6 +6,7 @@
 #define PlaySoundEffect target_02005ba4
 #define RequestTransferChannelItem target_021ff748
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define QueueTransferChannelRequest target_021ff5e0
@@ -27,7 +28,7 @@ extern "C" void OpenMenuModePrompt(u8 *s) {
   s[0x264c] |= 128;
   if (s[0x25aa]) {
     u8 *window = SelectTransferDialogSprites(s, 2);
-    ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x70048), window,
+    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70048), window,
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02205fa0[5];
     cb.encodedThisAdjustment -= 112;
@@ -35,7 +36,7 @@ extern "C" void OpenMenuModePrompt(u8 *s) {
     s[0x25b4] = 0;
   } else {
     u8 *window = SelectTransferDialogSprites(s, 1);
-    ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x7008b), window,
+    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7008b), window,
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02205fa0[4];
     cb.encodedThisAdjustment -= 112;

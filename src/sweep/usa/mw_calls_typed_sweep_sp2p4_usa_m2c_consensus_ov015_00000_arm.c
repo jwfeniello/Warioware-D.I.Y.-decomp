@@ -10,8 +10,6 @@
 #define DestructImageBuffer target_01ff81fc
 #define DestructMenuWidget target_0203aa6c
 #define DestructTextPanel target_02046c20
-#define HandleEditorPromptButtonWithSelection target_021e33f8
-#define UpdateRecordPlaybackClock target_021e3468
 #define DestroyMemberAt20 target_0200cd04
 #define DestructWidget_020129c0 target_020129c0
 #define DestructWidgetBase_02012a18 target_02012a18
@@ -22,37 +20,17 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
 M2C_UNK ** DestructMenuWidget(M2C_UNK **);
 M2C_UNK ** DestructTextPanel(M2C_UNK **);
 extern M2C_UNK target_021e316c;
 extern M2C_UNK target_021e3398;
-extern M2C_UNK HandleEditorPromptButtonWithSelection;
-extern M2C_UNK UpdateRecordPlaybackClock;
+extern M2C_UNK target_021e33f8;
+extern M2C_UNK target_021e3468;
 s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
 s32 DestructWidget_02012898(void *);
@@ -68,8 +46,8 @@ void ReleasePreviewSceneResources(void *);
 
 void * DestructRuleEditorScene(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3398;
-    M2C_FIELD(arg0, M2C_UNK **, 0x21AA8) = &UpdateRecordPlaybackClock;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &HandleEditorPromptButtonWithSelection;
+    M2C_FIELD(arg0, M2C_UNK **, 0x21AA8) = &target_021e3468;
+    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e33f8;
     ReleasePreviewSceneResources(arg0);
     DestructMenuWidget(((void *)arg0) + 0x16454);
     DestructTextPanel(((void *)arg0) + 0x16148);
@@ -106,8 +84,8 @@ void * DestructRuleEditorScene(void *arg0) {
 
 void * DestructRuleEditorSceneDeleting(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3398;
-    M2C_FIELD(arg0, M2C_UNK **, 0x21AA8) = &UpdateRecordPlaybackClock;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &HandleEditorPromptButtonWithSelection;
+    M2C_FIELD(arg0, M2C_UNK **, 0x21AA8) = &target_021e3468;
+    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e33f8;
     ReleasePreviewSceneResources(arg0);
     DestructMenuWidget(((void *)arg0) + 0x16454);
     DestructTextPanel(((void *)arg0) + 0x16148);

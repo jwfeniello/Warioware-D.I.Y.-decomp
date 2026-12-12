@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyGraphicsSelection ov017_021f1dd4_usa_ApplyGraphicsSelection
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
 #define SetPromptTextFromTable target_02037cb4
@@ -19,7 +20,7 @@ struct Flags {
   u8 active : 1, rest : 7;
 };
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern int target_021a2c88;
 u8 *GetMessageString(u8 *, int);
 void SetPromptTextImmediate(u8 *, u8 *), SetPromptTextFromTable(u8 *, u8 *, int),
@@ -29,7 +30,6 @@ void SetPromptTextImmediate(u8 *, u8 *), SetPromptTextFromTable(u8 *, u8 *, int)
     GetSpriteTileOffsetForEngine(u8 *), UpdateFrameIndicator(u8 *), UpdateGraphicsMenuObjects(u8 *, int);
 }
 static inline int minCoordinate(int a, int b) { return a <= b ? a : b; }
-static inline int minCoordint(int a, int b) { return a <= b ? a : b; }
 extern "C" void ApplyGraphicsSelection(u8 *scene) {
   if (*(int *)(scene + 0x1cd94) != 5)
     return;
@@ -47,7 +47,7 @@ extern "C" void ApplyGraphicsSelection(u8 *scene) {
       *(int *)(scene + 0x1ddd0) +
           minCoordinate(*(int *)(scene + 0x1dda4), *(int *)(scene + 0x1ddac)) +
           ((unsigned)*(unsigned short *)(scene + 0x1de52) >> 1));
-  SetPromptTextImmediate(scene, GetMessageString(target_021a2760, 0xf0067));
+  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0xf0067));
   SetPromptTextFromTable(scene, scene + 0x3814, 0);
   PlayGraphicsEditorChangeSound(scene);
   ((Flags *)(scene + 23140))->active = 1;

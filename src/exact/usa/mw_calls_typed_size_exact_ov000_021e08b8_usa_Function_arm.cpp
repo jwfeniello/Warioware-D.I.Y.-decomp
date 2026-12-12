@@ -28,8 +28,7 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define CheckFileExistsWhenIdle target_0200604c
-#define Thunk_DestructOverlay11SceneDeleting_021e3430 target_021e3430
-#define SceneThunk_CallMember38Virtual08_021e3440 target_021e3440
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32;
 struct Pt { u32 v[2]; };
@@ -62,9 +61,9 @@ void SetWidgetSpritePriority(void *);
 void AttachChildToVector_02010eb0(void *, void *);
 void SetControlVisibility(void *, int);
 void CheckFileExistsWhenIdle(void *, int);
-extern u8 target_021e3408[], target_021e3410[], target_021a2760[], target_021e3424[];
+extern u8 target_021e3408[], target_021e3410[], gMessageBank[], target_021e3424[];
 extern u32 target_021e2fec[], target_021e3158[];
-extern u8 Thunk_DestructOverlay11SceneDeleting_021e3430[], target_021e3438[], SceneThunk_CallMember38Virtual08_021e3440[], target_021e344c[];
+extern u8 target_021e3430[], target_021e3438[], target_021e3440[], target_021e344c[];
 extern u8 target_020c94f4[], target_021a0a6c[], target_021e3458[], target_021e3464[];
 extern u8 target_021a0ad0[], target_021a0b20[], target_021e2a20[], target_021e2110[], target_021e1ea8[], target_020ca010[];
 }
@@ -115,13 +114,13 @@ extern "C" void InitSceneDisplayResources(Big *S)
     LoadTwoResources(target_021e3408);
     S->r2bdc = LoadFile(target_021e3410, 0);
     NNS_G2dFontInitAuto(S->o2be0, S->r2bdc);
-    LoadMessageBank(target_021a2760, 0x3c);
+    LoadMessageBank(gMessageBank, 0x3c);
     LoadTwoResources(target_021e3424);
     for (int i = 0; i < 0x19; i++) LoadCanvasCharFileWithFormat(&S->e28[i], target_021e2fec[i], 0, 1);
     for (int i = 0; i < 0x27; i++) LoadScreenTilemap(&S->e14[i], target_021e3158[i], 0, 0);
-    S->r24c8 = LoadAndRegisterPaletteFile(&S->r24d0, Thunk_DestructOverlay11SceneDeleting_021e3430, 0);
+    S->r24c8 = LoadAndRegisterPaletteFile(&S->r24d0, target_021e3430, 0);
     S->r24cc = LoadAndRegisterTextureFile(&S->r24d4, target_021e3438, 0);
-    S->r24d8 = LoadAndRegisterPaletteFile(&S->r24e0, SceneThunk_CallMember38Virtual08_021e3440, 0);
+    S->r24d8 = LoadAndRegisterPaletteFile(&S->r24e0, target_021e3440, 0);
     S->r24dc = LoadAndRegisterTextureFile(&S->r24e4, target_021e344c, 0);
     DestructSceneBase(target_020c94f4);
     G(0x130) = 0; G(0x138) = 0x11; G(0x194) = 0; G(0x190) = 2; G(0x198) = 2; G(0x18c) = 3;

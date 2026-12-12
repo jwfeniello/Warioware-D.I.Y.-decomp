@@ -7,6 +7,7 @@
 #define DrawSceneText_021f5970 target_021f5970
 #define UpdateTransferRecordDigits_021f5654 target_021f5654
 #define RefreshTransferRecordList target_021f43c0
+#define gMessageBank target_021a2760
 #define RefreshTransferRecordDisplay target_021f3868
 #define SeekControlAnimationToEnd target_0200e360
 #define SetAnimationTotalDuration target_0200ac00
@@ -24,7 +25,6 @@
 #define SetTransferDialogText target_021fc71c
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
@@ -33,7 +33,7 @@ typedef unsigned int u32;
 struct Pair { u32 a; u32 b; };
 
 extern "C" u8 *target_021a2b90;
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" s8 target_02203aec[];
 extern "C" s8 target_02203af8[];
 extern "C" s32 target_02204fa4;
@@ -221,5 +221,5 @@ extern "C" void ov005_021f3d1c_usa_Function(u8 *p, s32 a, s32 b, s32 c)
             RefreshTransferRecordList(p, t);
         }
     }
-    SetTransferDialogText(p, GetMessageString(target_021a2760, id), 0);
+    SetTransferDialogText(p, GetMessageString(gMessageBank, id), 0);
 }

@@ -5,9 +5,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 struct Receiver {};
-struct Pair {
-  int x, y;
-};
 extern "C" void UpdateTransferChoiceWidgets(void *, int, int, int),
     UpdateTransferEntrySprites(void *, int);
 typedef void (Receiver::*Callback)();

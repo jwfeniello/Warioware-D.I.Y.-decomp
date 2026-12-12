@@ -6,6 +6,7 @@
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define StartScreenFadeOnce target_02005f30
 #define CheckFileExistsWhenIdle target_0200604c
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetMenuMessageTextExpanded target_02043ae4
 #define AllocateTileBuffer target_02008d08
@@ -14,7 +15,6 @@
 #define CopyTilemapRectangle target_0200906c
 #define CallLoadCanvasTextScreen target_02043688
 #define SetBackgroundControlValue target_02043aa0
-#define DisplayTransferIdentifiers target_021ed358
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadTwoResources target_0200136c
 #define SetSceneLayerParams target_02008ddc
@@ -31,7 +31,7 @@ extern "C" {
 extern u8 target_020ca010[];
 extern u8 target_021a0a6c[];
 extern u8 target_021a0ad0[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021a2d24[];
 extern u8 target_021f0db8[];
 extern u8 target_021f0dc8[];
@@ -58,7 +58,7 @@ extern u8 target_021f0f98[];
 extern u8 target_021f0fb4[];
 extern u8 target_021f0fd0[];
 extern u8 *target_021ed2d8[];
-extern u8 *DisplayTransferIdentifiers[];
+extern u8 *target_021ed358[];
 extern u8 target_021a2b5c, target_021a2b71;
 extern short target_021a2b76;
 int GetSpriteShapeSizeIndex(int);
@@ -164,9 +164,9 @@ extern "C" void LoadMenuBackgroundAssets(u8 *s, int mode) {
     CallLoadCanvasTextScreen(s + 0x23e8);
     SetBackgroundControlValue(s + 0x23E8, 0x18);
     if ((u32) * (u8 *)(s + 0x2B3A) <= 8U) {
-      SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(target_021a2760, 0x80189));
+      SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(gMessageBank, 0x80189));
     } else {
-      SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(target_021a2760, 0x80188));
+      SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(gMessageBank, 0x80188));
     }
     CheckFileExistsWhenIdle(target_020ca010, 0xE);
     StartScreenFadeOnce(target_020ca010, 0x153);
@@ -228,23 +228,23 @@ extern "C" void LoadMenuBackgroundAssets(u8 *s, int mode) {
     switch (target_021a2b71) {
     case 0:
       if ((u32) * (u8 *)(s + 0x2B38) <= 6U) {
-        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(target_021a2760, 0x80196));
+        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(gMessageBank, 0x80196));
       } else {
-        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(target_021a2760, 0x80195));
+        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(gMessageBank, 0x80195));
       }
       break;
     case 1:
       if ((u32) * (u8 *)(s + 0x2B39) <= 8U) {
-        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(target_021a2760, 0x80196));
+        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(gMessageBank, 0x80196));
       } else {
-        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(target_021a2760, 0x80195));
+        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(gMessageBank, 0x80195));
       }
       break;
     case 2:
       if ((u32) * (u8 *)(s + 0x2B3A) <= 8U) {
-        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(target_021a2760, 0x80196));
+        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(gMessageBank, 0x80196));
       } else {
-        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(target_021a2760, 0x80195));
+        SetMenuMessageTextExpanded(s + 0x23E8, GetMessageString(gMessageBank, 0x80195));
       }
       break;
     }
@@ -337,7 +337,7 @@ extern "C" void LoadMenuBackgroundAssets(u8 *s, int mode) {
                     0);
     LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + palettes, target_021f0f1c,
                     0);
-    LoadSceneResourceDefault((s + 0x3154), DisplayTransferIdentifiers[target_021a2b76], 0);
+    LoadSceneResourceDefault((s + 0x3154), target_021ed358[target_021a2b76], 0);
     LoadCharacterGraphicsFile(0x24, target_021f0f4c, 0, 1);
     LoadCharacterGraphicsFile(0x25, target_021ed2d8[target_021a2b76], 0, 1);
     LoadCharacterGraphicsFile(0x14, target_021f0f64, 0, 1);

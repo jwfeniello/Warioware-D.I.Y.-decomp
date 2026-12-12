@@ -2,6 +2,7 @@
 #define SetupScenePrompt_021e8368 ov005_021e8368_usa_SetupScenePrompt
 #define ShowTransferMenuPrompt target_021fcb2c
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -12,7 +13,7 @@ void ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *);
 extern "C" void SetupScenePrompt_021e8368(u8 *editor) {
   ShowTransferMenuPrompt(
       editor,
-      GetMessageString(target_021a2760,
+      GetMessageString(gMessageBank,
                       (*(int *)(editor + 0x25c4) != 0 ? 458826 : 458825)),
       editor + 0x28610, editor + 0x28b4c);
   MemberCallbackRecord pos0;

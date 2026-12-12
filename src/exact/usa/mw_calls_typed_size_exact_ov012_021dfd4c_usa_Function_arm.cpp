@@ -11,11 +11,9 @@
 #define ConfigurePromptWindow_02038514 target_02038514
 #define PlaySoundEffect target_02005ba4
 #define ShowControlWithParams target_02012198
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
 
@@ -26,7 +24,6 @@ union Pair {
   };
   u32 w[2];
 };
-
 
 extern "C" {
 int IsValidArchiveHeader(void *);
@@ -62,7 +59,7 @@ extern u8 *target_021cb850;
 extern u8 target_021b5d24[];
 extern u8 target_021b1685[];
 extern u8 target_021a5e2b[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern Pair target_020bfc00;
 }
 
@@ -106,7 +103,7 @@ extern "C" void ShowCreationModePrompt(u8 *self) {
         target_021e914c(self);
         DrawCreationModeBackgrounds(self);
         RefreshCreationModeStatusDisplay(self);
-        int str = GetMessageString(target_021a2760, 0xa0005);
+        int str = GetMessageString(gMessageBank, 0xa0005);
         SizePromptToText(self, self + 0x27e4, str, 0x260, 1, 0xb, 0xc, 0x14);
         Pair t = target_020bfc00;
         ConfigurePromptWindow_02038514(self, t, t);

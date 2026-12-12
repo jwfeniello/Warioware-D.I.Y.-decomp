@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshSelectedTab ov014_021e18a8_usa_RefreshSelectedTab
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ResetScrollState target_02017330
 #define LoadSelectedTabTilemap target_021e1994
@@ -12,7 +13,7 @@ struct Attr {
 };
 extern "C" {
 extern int target_021a2c10;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 u8 *GetMessageString(u8 *, int);
 void ResetScrollState(u8 *), LoadSelectedTabTilemap(u8 *), UpdateRecordTabModeControls(u8 *),
     UpdateRecordTabSelection(u8 *);
@@ -26,10 +27,10 @@ extern "C" void RefreshSelectedTab(u8 *s) {
   }
   switch (target_021a2c10) {
   case 0:
-    *(u8 **)(s + 0x2324) = GetMessageString(target_021a2760, 0x1b0001);
+    *(u8 **)(s + 0x2324) = GetMessageString(gMessageBank, 0x1b0001);
     break;
   case 1:
-    *(u8 **)(s + 0x2324) = GetMessageString(target_021a2760, 0x1b0002);
+    *(u8 **)(s + 0x2324) = GetMessageString(gMessageBank, 0x1b0002);
     break;
   }
   ResetScrollState(s + 0x22e4);

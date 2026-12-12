@@ -1,6 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowEntryScoreDigits ov002_021eafa8_usa_ShowEntryScoreDigits
-#define MicrogameRuntimeScene_DestructorThunk_021ed2ac target_021ed2ac
 #define SetControlVisibility target_0200ea20
 #define AnimateEntryScoreWidget target_021e65f4
 #define ClampInt_021eaaec target_021eaaec
@@ -14,7 +13,7 @@ struct Slots {
 };
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-extern Slots MicrogameRuntimeScene_DestructorThunk_021ed2ac;
+extern Slots target_021ed2ac;
 extern int target_021a2c60, target_021a2cc4;
 extern u8 target_021a2d24[];
 void SetControlVisibility(u8 *, int), AnimateEntryScoreWidget(u8 *, u8 *, int),
@@ -29,7 +28,7 @@ extern "C" void ShowEntryScoreDigits(u8 *scene, int show) {
   }
   if (show) {
     u8 *save = (u8 *)target_021a2d24;
-    Slots slots = MicrogameRuntimeScene_DestructorThunk_021ed2ac;
+    Slots slots = target_021ed2ac;
     for (int i = 0; i < 3; i++) {
       int value =
           *(unsigned short *)(save + 6 * target_021a2cc4 + 2 * i + 0x2a98);

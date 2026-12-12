@@ -13,13 +13,8 @@
 /* NAMES END */
 // NAME: mw_calls_typed_size_ov018_021defe8_usa_Function_arm
 typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-
-typedef void (*CbFn)(void *obj, void *arg);
-typedef void (*VFn)(void *obj, int v);
 
 extern "C" {
 void MoveWidgetToAbsolutePositionAlt(void *p, int x, int y, int c, int d);
@@ -55,7 +50,6 @@ struct Self {
     Cb cb;
 };
 struct Arg { u8 pad[0x14]; s16 x; s16 y; u8 pad2[0xbc-0x18]; u8 bc; };
-struct Bits { u8 lo : 3; u8 hi : 5; };
 struct Flags { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1; };
 
 extern "C" void SelectTrackInstrument(u8 *self, u8 *arg)

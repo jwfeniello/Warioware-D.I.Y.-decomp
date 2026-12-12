@@ -4,6 +4,7 @@
 #define ClampUnsigned_021e389c target_021e389c
 #define ReadSignedRuleBits target_0202d6f8
 #define MoveControlToControl target_0200ef78
+#define gMessageBank target_021a2760
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define DrawEditorPromptBackground target_02038ca0
 #define ResetEditorPanelControlVisibility target_021fc9c0
@@ -59,11 +60,8 @@ void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
     DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
     LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
 }
-struct Flags {
-  unsigned char low : 7, active : 1;
-};
 extern "C" {
-extern u8 target_021cad24[], target_021a2760[];
+extern u8 target_021cad24[], gMessageBank[];
 void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
     PositionEditorList(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
     ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
@@ -74,9 +72,6 @@ int GetObjectAnimationByte15(u8 *, int, int);
 void ActivateEditorPanel_02203dd0(u8 *), DrawObjectAnimationName(u8 *, int, int),
     DrawMenuLabels_021f6f14(u8 *), LoadEditorOptionTilemap_021f80f8(u8 *), RefreshAnimationFrameControls(u8 *);
 }
-struct OptionFlag {
-  unsigned char set : 1;
-};
 extern "C" {
 void RestartMicrogameRuntime(u8 *), StartEditorObjectMotionPreview(u8 *), ConfigureEditorCursor(u8 *),
     UpdateRegionPopupButtons(u8 *), GetSpriteTileOffsetForEngine(u8 *), LoadEditorRegionTilemap_021f81ac(u8 *, int),
@@ -140,7 +135,7 @@ extern "C" void LoadEditorRegionMode(u8 *s, int refresh) {
     ConfigureEditorCursor(s);
     break;
   }
-  DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(target_021a2760, 0x14006a));
+  DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 0x14006a));
   ResetEditorPanelControlVisibility(s);
   DrawMenuLabels_021f7084(s);
   LoadEditorRegionModeTilemap(s);

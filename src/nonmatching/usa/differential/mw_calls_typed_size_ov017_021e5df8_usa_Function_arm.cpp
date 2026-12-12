@@ -24,7 +24,6 @@
 #define ClearFieldAndResetCastSprite_021ea334 target_021ea334
 #define ClearFieldAndResetCastSprite_021ea418 target_021ea418
 #define ClearFieldAndResetCastSprite_021ea4f8 target_021ea4f8
-#define RefreshEditorActionFocus target_021ff8c8
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -61,7 +60,7 @@ void ClearFieldAndResetCastSprite_021ea4f8(u8 *o, u8 *p);
 
 extern s32 target_021a2c88;
 extern u8 target_02202600[];
-extern u8 RefreshEditorActionFocus[];
+extern u8 target_021ff8c8[];
 }
 
 #define O8(off) (*(u8 *)(o + (off)))
@@ -120,7 +119,7 @@ extern "C" void ov017_021e5df8_usa_Function(u8 *o)
         u32 v;
         s32 a, b, ax, bx, ay;
         O8(0x1cda1) = 1;
-        v = RefreshEditorActionFocus[STATE - 11];
+        v = target_021ff8c8[STATE - 11];
         b = -(s32)(v - 1) / 2;
         a = v >> 1;
         ax = a;

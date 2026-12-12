@@ -10,7 +10,6 @@
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define CopyTilesWithDefault target_01ff87cc
 #define FillTilemapRange target_02008e20
-#define InitEditorControlAnimAndPosition target_021ee18c
 #define ApplySpriteIfEnabled target_02005b84
 #define PlaySoundEffectAlt target_02005bb0
 #define SetStageActorSpriteAnimation target_021ed604
@@ -18,22 +17,9 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
 
  CopyTilesWithDefault();
  ApplySpriteIfEnabled();
@@ -43,7 +29,7 @@ typedef s64 M2C_UNK64;
  ApplySceneLayerStep_021ed7c4();
 extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021a0b48;
-extern M2C_UNK InitEditorControlAnimAndPosition;
+extern M2C_UNK target_021ee18c;
 extern M2C_UNK target_021ee558;
 s32 GetSceneVariantSoundFlag();
 
@@ -69,11 +55,11 @@ void SetHelpMessageByMode_021ea350(s32 arg0) {
 }
 
 void ResetAnimation6(void *arg0) {
-    ApplySceneLayerStep_021ed7c4(arg0, 0, &InitEditorControlAnimAndPosition, 6);
+    ApplySceneLayerStep_021ed7c4(arg0, 0, &target_021ee18c, 6);
 }
 
 void SetAnimationFrame6(void *arg0, s32 arg1) {
-    ApplySceneLayerStep_021ed7c4(arg0, arg1 >> 0xC, &InitEditorControlAnimAndPosition, 6);
+    ApplySceneLayerStep_021ed7c4(arg0, arg1 >> 0xC, &target_021ee18c, 6);
 }
 
 void ClearSceneTilemaps_021ea2f8(s32 arg0) {

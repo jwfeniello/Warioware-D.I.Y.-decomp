@@ -18,9 +18,6 @@ struct Parent {
 struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
-struct Widget {
-  u8 bytes[368];
-};
 extern "C" {
 extern Action target_0220b5e0[];
 extern u8 target_021a0ad0[], target_021a0b0c[];

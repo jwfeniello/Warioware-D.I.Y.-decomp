@@ -5,44 +5,18 @@
 #define GetChannelSlotValue target_0201a64c
 #define GetActiveChannelMask_0201996c target_0201996c
 #define ClearChannelRecord target_0201b554
-#define SetRecordBlockField30 target_02018c00
-#define ContainsMessage target_0201b97c
-#define CountActiveChannelSlots target_020199c0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK SetRecordBlockField30();
-extern s32 ContainsMessage();
 extern s32 EnqueueChannelRecord();
 s16 GetChannelSlotValue();
 s32 GetActiveChannelMask_0201996c();
-u32 CountActiveChannelSlots();
 void ClearChannelRecord();
-void target_0201bb20();
 
 void UpdateChannelRecordQueue_0201bb20(s32 *arg0, u8 arg1, s8 arg2) {
     struct {
@@ -55,10 +29,6 @@ void UpdateChannelRecordQueue_0201bb20(s32 *arg0, u8 arg1, s8 arg2) {
         u8 sp10;
         u8 pad_11[7];
     } frame;
-
-
-
-
 
     s32 var_r0;
     s32 var_r8;

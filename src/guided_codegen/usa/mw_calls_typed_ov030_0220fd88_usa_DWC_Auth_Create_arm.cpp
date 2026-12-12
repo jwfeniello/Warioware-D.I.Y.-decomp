@@ -2,7 +2,6 @@
 #define MemFill32_0209561c target_0209561c
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned long long u64;
 typedef u8 *(*Alloc)(const char *, int);
 struct Params {
   int words[18];

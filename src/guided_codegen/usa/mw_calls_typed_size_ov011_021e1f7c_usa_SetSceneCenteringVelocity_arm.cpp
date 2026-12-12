@@ -2,14 +2,6 @@
 #define SetSceneCenteringVelocity ov011_021e1f7c_usa_SetSceneCenteringVelocity
 /* NAMES END */
 typedef unsigned char u8;
-struct Slot {
-  int state, timer;
-  u8 data[76];
-};
-struct Event {
-  u8 active, pad[3];
-  int x, y, frame;
-};
 
 extern "C" void SetSceneCenteringVelocity(u8 *s, int i) {
   u8 *p = s + 84 * i;

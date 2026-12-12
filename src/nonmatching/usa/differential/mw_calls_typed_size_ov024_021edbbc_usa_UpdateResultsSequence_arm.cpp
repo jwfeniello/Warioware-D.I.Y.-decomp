@@ -8,7 +8,6 @@
 #define LoadSceneResourceMemory target_0200b1c0
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
-#define DecodeClampedDate target_021eff84
 #define SelectPrimaryResource target_021ef100
 #define SetPrimarySceneVariant target_021ef200
 #define SelectLowerBackgroundLayer target_021ef180
@@ -32,7 +31,7 @@ struct Cue {
 };
 
 extern "C" {
-extern Cue DecodeClampedDate[];
+extern Cue target_021eff84[];
 extern Cue target_021f00c4[];
 
 extern u8 target_020c97d8[];
@@ -117,7 +116,7 @@ extern "C" void UpdateResultsSequence(u8 *self, int time)
 
     switch (I32(self, 0x45bc4)) {
     case 0:
-        APPLY_CUES(self, DecodeClampedDate, frame);
+        APPLY_CUES(self, target_021eff84, frame);
         if (frame >= 0x6e)
             fade = -((frame - 0x6e) << 3);
         break;

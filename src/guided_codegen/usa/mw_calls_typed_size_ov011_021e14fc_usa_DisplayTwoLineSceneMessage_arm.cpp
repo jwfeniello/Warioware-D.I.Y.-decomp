@@ -4,11 +4,12 @@
 #define strcpy target_020ab428
 #define GetUtf8SequenceLength target_020011ec
 #define BuildTextGlyphs target_020123a0
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 char *GetMessageString(u8 *, int), *strcpy(char *, const char *);
 int GetUtf8SequenceLength(const char *);
 void SetControlVisibility(u8 *, int),
@@ -18,7 +19,7 @@ void SetControlVisibility(u8 *, int),
 
 extern "C" void DisplayTwoLineSceneMessage(u8 *s, int id) {
   char first[256], second[256];
-  char *text = GetMessageString(target_021a2760, id);
+  char *text = GetMessageString(gMessageBank, id);
   strcpy(first, text);
   second[0] = 0;
   int pos = 0;

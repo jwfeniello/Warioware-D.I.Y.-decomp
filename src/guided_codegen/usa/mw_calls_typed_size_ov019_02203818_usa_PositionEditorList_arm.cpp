@@ -27,6 +27,7 @@
 #define LoadEditorModePanelTilemapA target_021f7d38
 #define RefreshObjectSlotEditButtons target_021fab54
 #define RefreshObjectAnimationSlotPreviews target_021f8e24
+#define gMessageBank target_021a2760
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define RefreshEditorRangeControls target_021fb614
 #define DrawEditorPromptBackground target_02038ca0
@@ -48,11 +49,8 @@ void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
     DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
     LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
 }
-struct Flags {
-  unsigned char low : 7, active : 1;
-};
 extern "C" {
-extern u8 target_021cad24[], target_021a2760[];
+extern u8 target_021cad24[], gMessageBank[];
 void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
     target_02203818(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
     ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);

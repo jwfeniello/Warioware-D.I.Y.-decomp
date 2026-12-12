@@ -6,9 +6,6 @@
 #define GetObjectAnimationByte15 target_020310a4
 /* NAMES END */
 typedef unsigned char u8;
-struct Flags {
-  u8 bit0 : 1, pad : 2, bit3 : 1, rest : 4;
-};
 struct OAM {
   unsigned short rest : 10, priority : 2, other : 4;
 };

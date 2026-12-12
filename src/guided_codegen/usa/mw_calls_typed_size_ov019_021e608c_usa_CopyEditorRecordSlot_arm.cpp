@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyEditorRecordSlot ov019_021e608c_usa_CopyEditorRecordSlot
+#define gMessageBank target_021a2760
 #define SetPromptTextImmediate target_02039814
 #define MoveSpriteToObjectPos target_0200f144
 #define SetEntryAnimation target_02011960
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 typedef int s32;
 #define M2C_FIELD(ptr, t, k) (*(t)((u8 *)(ptr) + (k)))
 extern "C" {
-extern int target_021cad24, target_021a2760;
+extern int target_021cad24, gMessageBank;
 extern MemberCallbackRecord target_0220b5e0[];
 void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), RestartControlAnimation(u8 *, int),
     SetPromptTextImmediate(u8 *, int), MoveSpriteToObjectPos(u8 *, void *, int, int),
@@ -48,7 +49,7 @@ extern "C" void CopyEditorRecordSlot(u8 *editor,
   switch (mode) {
   case 0x1:
     SetPromptTextImmediate(editor, (s32)GetMessageString(
-                                &target_021a2760,
+                                &gMessageBank,
                                 M2C_FIELD(editor, s32 *, 0x2B76C) + 0x150004));
     MoveSpriteToObjectPos(editor + 0x15158,
                     (void *)(((M2C_FIELD(editor, s32 *, 0x2B76C) + 1) * 0x170) +
@@ -68,7 +69,7 @@ extern "C" void CopyEditorRecordSlot(u8 *editor,
     return;
   case 0x40:
     SetPromptTextImmediate(editor, (s32)GetMessageString(
-                                &target_021a2760,
+                                &gMessageBank,
                                 M2C_FIELD(editor, s32 *, 0x2B76C) + 0x150021));
     MoveSpriteToObjectPos(editor + 0x15158,
                     (void *)(((M2C_FIELD(editor, s32 *, 0x2B76C) + 1) * 0x170) +

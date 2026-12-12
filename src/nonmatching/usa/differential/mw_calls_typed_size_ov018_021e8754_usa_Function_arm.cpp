@@ -5,9 +5,12 @@
 #define UpdateAnimationTimer target_0200d814
 #define DrawScoreGridTiles target_021ea40c
 #define ResetEditorIdleTimer target_02039d3c
+#define gMusicEditSong target_021a2c50
+#define gMusicEditPatternIndex target_021a2bac
 #define RefreshScoreNoteSprites target_021ea7ec
 #define RefreshDrumColumnNotes target_021ea6a8
 #define ApplySpriteOnce target_02005bbc
+#define gMusicEditTrack target_021a2c48
 #define GetTouchHistoryEntry target_02005950
 #define GetTouchYRelative_021e6d90 target_021e6d90
 #define PlayMelodicTrackNote target_021eb994
@@ -25,10 +28,10 @@ struct Self;
 
 extern "C" {
 extern u8 target_020c97d8[];
-extern int target_021a2c48;
+extern int gMusicEditTrack;
 struct Song { u8 head[7]; s8 grid[8][32]; u8 tail[0x114 - 7 - 256]; };
-extern Song *target_021a2c50;
-extern int target_021a2bac;
+extern Song *gMusicEditSong;
+extern int gMusicEditPatternIndex;
 unsigned short *GetTouchHistoryEntry(void *, int);
 int GetTouchYRelative_021e6d90(u8 *, int);
 int _s32_div_f(int, int);
@@ -94,12 +97,11 @@ struct Self {
     int f2bf10;
     int f2bf14;
 };
-#define G(o) GG(o)
 #define CUR (s->f2b754)
 #define PTR (s->f2b758)
-#define MODE (target_021a2c48)
-#define GRID ((s8 *)target_021a2c50 + 7 + target_021a2bac * sizeof(Song))
-#define SONG (target_021a2c50[target_021a2bac])
+#define MODE (gMusicEditTrack)
+#define GRID ((s8 *)gMusicEditSong + 7 + gMusicEditPatternIndex * sizeof(Song))
+#define SONG (gMusicEditSong[gMusicEditPatternIndex])
 
 extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *w) {
     int loc[3];

@@ -6,6 +6,7 @@
 #define LoadScreenTilemap target_02009380
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
+#define gMessageBank target_021a2760
 #define InitCanvasSurface target_01ff82f0
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundDefault target_02007f08
@@ -103,7 +104,7 @@ extern u8 target_020ca010[];
 extern u8 target_021a0a6c[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0b34[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern s32 target_021a2c10;
 extern s32 target_021a2c18;
 extern s32 target_021a2c24;
@@ -153,8 +154,8 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
 
     ReleaseSceneResources_021dfc24(p);
     InitializeScenePromptControls(p);
-    LoadMessageBank(target_021a2760, 0x1a);
-    LoadMessageBank(target_021a2760, 0x1b);
+    LoadMessageBank(gMessageBank, 0x1a);
+    LoadMessageBank(gMessageBank, 0x1b);
     g = target_020c94f4;
     DestructSceneBase(g);
     *(u32 *)(g + 0x130) = 0;
@@ -282,7 +283,7 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
         W(0x7110) = (u32)(p + 0x2604);
         H(0x70d8) = 0x280;
     }
-    InitSceneMessageWindow(p, GetMessageString(target_021a2760, 0x1b0001));
+    InitSceneMessageWindow(p, GetMessageString(gMessageBank, 0x1b0001));
     B(0x2334) = 1;
     W(0x7370) = (u32)BASE;
     InitializeNameKeyboardLayout(p + 0x7318, 0x370, 9, 0x68, 0x34);

@@ -4,7 +4,6 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define SetWidgetSpritePriority target_0200a90c
-#define ConfigureMenuMusicTrack target_021eca48
 #define SetSpritePosition_021eb9c4 target_021eb9c4
 /* NAMES END */
 typedef int s32;
@@ -61,7 +60,7 @@ extern s16 target_021ec9f4[];
 extern s16 target_021eca0c[];
 extern s16 target_021eca24[];
 extern s16 target_021eca30[];
-extern s16 ConfigureMenuMusicTrack[];
+extern s16 target_021eca48[];
 extern s32 target_021a2c38;
 extern s32 target_021a2c78;
 void SetSpritePosition_021eb9c4(Sprite *, s16, s16);
@@ -133,7 +132,7 @@ extern "C" void UpdateSceneActorSprites_021ec074(Scene *self) {
     SetControlVisibility(&self->back, 0);
     SetSpriteAnimParams(&self->banner, self->largeA, self->largeB, 0);
     self->banner.depth = 0x28;
-    SetSpriteAnimationIndex(&self->banner.anim, ConfigureMenuMusicTrack[self->kind]);
+    SetSpriteAnimationIndex(&self->banner.anim, target_021eca48[self->kind]);
     self->banner.mode = 0;
     self->banner.x = 0x80;
     self->banner.y = 0x50;

@@ -9,10 +9,6 @@ int GetSpriteTileNumber(u8 *);
 void UploadSpriteTilesToVram(int, u8 *, int, int, int);
 }
 
-struct Frame {
-  u8 pixels[640];
-};
-
 extern "C" void UploadSpriteFrame(u8 *scene, int side,
                                                     int frame) {
   int tile;

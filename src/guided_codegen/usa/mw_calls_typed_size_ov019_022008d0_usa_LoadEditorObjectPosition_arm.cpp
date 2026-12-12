@@ -8,6 +8,7 @@
 #define SetEntryAnimation target_02011960
 #define ClearFlagAndRefresh_0200d49c target_0200d49c
 #define GetObjectAnimationByte target_02030fec
+#define gMessageBank target_021a2760
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define DrawEditorPromptBackground target_02038ca0
 #define ResetEditorPanelControlVisibility target_021fc9c0
@@ -63,11 +64,8 @@ void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
     DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
     LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
 }
-struct Flags {
-  unsigned char low : 7, active : 1;
-};
 extern "C" {
-extern u8 target_021cad24[], target_021a2760[];
+extern u8 target_021cad24[], gMessageBank[];
 void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
     PositionEditorList(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
     ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
@@ -96,15 +94,6 @@ void SetObjectAnimationPreviewParams(u8 *, u8 *, int, int, int),
     UpdateEditorObjectAnimationRecord(u8 *, u8 *, int), SetEntryAnimation(u8 *, int, int),
     SetEditorObjectPositionClamped(u8 *, int, int, int), ClearFlagAndRefresh_0200d49c(u8 *);
 int CheckObjectOrder(u8 *, int, int), GetObjectAnimationByte(u8 *, int);
-}
-struct Placement {
-  u8 header[20];
-  short x, y;
-  u8 rest[256];
-};
-static inline void translate(Placement *dst, int x, int y) {
-  dst->x = x - 128;
-  dst->y = y - 96;
 }
 
 extern "C" void LoadEditorObjectPosition(u8 *s,
@@ -274,7 +263,7 @@ extern "C" void LoadEditorObjectPosition(u8 *s,
     msg = 0x140095;
     break;
   }
-  DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(target_021a2760, msg));
+  DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, msg));
   ResetEditorPanelControlVisibility(s);
   ((OptionFlag *)(s + 14308))->set = 1;
   ((OptionFlag *)(s + 15044))->set = 1;

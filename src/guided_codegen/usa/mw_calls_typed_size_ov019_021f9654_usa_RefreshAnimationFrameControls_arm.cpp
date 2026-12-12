@@ -7,9 +7,6 @@
 #define GetObjectAnimationByte16 target_02031458
 /* NAMES END */
 typedef unsigned char u8;
-struct Point {
-  int x, y;
-};
 extern "C" {
 extern u8 *target_021cb850;
 void SetControlVisibility(u8 *, int), SetObjectAnimationPreviewParams(u8 *, u8 *, int, int, int),
@@ -20,10 +17,6 @@ int GetObjectAnimationByte16(u8 *, int, int);
 extern "C" {
 extern u8 target_021cad24[], target_021a2d24[];
 }
-struct Storage {
-  u8 pad[0xb2c];
-  u8 *record;
-};
 
 extern "C" void RefreshAnimationFrameControls(u8 *s) {
   SetControlVisibility(s + 0x10ed0, 1);

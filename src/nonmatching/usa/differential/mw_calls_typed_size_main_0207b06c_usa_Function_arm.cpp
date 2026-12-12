@@ -6,13 +6,11 @@
 #define OS_GetMacAddress target_02094c8c
 /* NAMES END */
 typedef unsigned int u32;
-typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned long long u64;
 
 #define F32(o) (*(u32 *)(target_021cdb44 + (o)))
-#define F64(o) (*(u64 *)(target_021cdb44 + (o)))
 
 extern "C" u8 target_021cdb44[], target_021ce02c[], target_021cddac[], target_021cdcec[];
 extern "C" u8 target_021cf380[], target_021ceb80[];

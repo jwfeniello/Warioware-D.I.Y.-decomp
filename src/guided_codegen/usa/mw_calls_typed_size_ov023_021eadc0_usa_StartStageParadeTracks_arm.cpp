@@ -14,7 +14,6 @@
 #define SetSceneTrackPitch target_021e41c4
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
-#define InitializeSceneSpritePositions target_021ee330
 /* NAMES END */
 typedef unsigned char u8;
 struct Widget {
@@ -23,9 +22,6 @@ struct Widget {
   u8 middle[176], image[52];
   int speed;
   u8 tail[112];
-};
-struct Motion {
-  int x, y, dx, dy;
 };
 extern "C" {
 extern int target_021a2c44, target_020c0b70;
@@ -41,7 +37,7 @@ extern "C" {
 extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
 }
 extern "C" {
-extern u8 InitializeSceneSpritePositions[], target_021ee3b4[];
+extern u8 target_021ee330[], target_021ee3b4[];
 void UpdateAnimationTimer(void *),
     StartWidgetMotionDefault(void *, unsigned short, short, short, short, int);
 int _s32_div_f(int, int);

@@ -11,28 +11,17 @@
 #define InitCanvasSurface target_01ff82f0
 #define SetRect_02035e20 target_02035e20
 #define FreeResourceSlot target_0200c390
+#define gMessageBank target_021a2760
 #define FillBufferRange target_01ff8398
 #define FreeHeapLocked target_0200274c
 #define InitializeScenePromptControls target_02035678
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
 
  InitCanvasSurface();
  FillBufferRange();
@@ -42,7 +31,7 @@ typedef s64 M2C_UNK64;
  InitializeScenePromptControls();
  SetRect_02035e20();
 extern M2C_UNK target_020c975c;
-extern M2C_UNK target_021a2760;
+extern M2C_UNK gMessageBank;
 
 void ResetScriptSceneResourcesOnInit(void) {
     target_02034e08();
@@ -80,9 +69,9 @@ void ClampInt_02034dec(s32 *arg0, s32 arg1, s32 arg2) {
 }
 
 void ResetScriptSceneResources(void *arg0) {
-    FreeResourceSlot(&target_021a2760, 0x19);
+    FreeResourceSlot(&gMessageBank, 0x19);
     if (M2C_FIELD(arg0, s32 *, 0xDC) != -1) {
-        FreeResourceSlot(&target_021a2760);
+        FreeResourceSlot(&gMessageBank);
     }
     M2C_FIELD(arg0, s32 *, 0xDC) = -1;
     if (M2C_FIELD(arg0, s32 *, 4) != 0) {

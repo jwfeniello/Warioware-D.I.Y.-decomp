@@ -3,6 +3,7 @@
 #define ClosePromptAndRestoreState target_021eca38
 #define GetMessageString target_0200c3cc
 #define ConfigurePromptPositions_02038a28 target_02038a28
+#define gMessageBank target_021a2760
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ApplyGraphicsSelection target_021f1dd4
@@ -76,7 +77,7 @@ void FreeTextStringBuffer(Text *);
 void SetMessageArg(Text *, int, u32);
 void ExpandTextMarkers(Text *, u8 *);
 u32 GetObjectNameString(s32, s32, s32);
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern s32 target_021a2bcc;
 extern s32 target_021a2c24;
 extern s32 target_021a2c88;
@@ -102,28 +103,28 @@ extern "C" void ShowGraphicsEditorConfirmPrompt(Self *self, u32 *arg)
     }
     switch (target_021a2c94) {
     case 0:
-        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(target_021a2760, 0xe0014), 0x200,
+        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(gMessageBank, 0xe0014), 0x200,
                         KeyAdj(target_02202600.k268), KeyAdj(target_02202600.k260), 0);
         ClosePromptAndRestoreState(self);
         break;
     case 3:
     case 4:
     case 5:
-        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(target_021a2760, 0xe0015), 0x200,
+        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(gMessageBank, 0xe0015), 0x200,
                         KeyAdj(target_02202600.k258), KeyAdj(target_02202600.k250), 0);
         ClosePromptAndRestoreState(self);
         break;
     case 1:
         InitTextStringBuffer(&text);
         SetMessageArg(&text, 3, GetObjectNameString(*(s32 *)(target_021cad24 + 0xb2c), target_021a2bcc, target_021a2c8c));
-        ExpandTextMarkers(&text, GetMessageString(target_021a2760, 0xe001a));
+        ExpandTextMarkers(&text, GetMessageString(gMessageBank, 0xe001a));
         ConfigurePromptPositions_02038a28(self, self->buf, text.str, 0x200,
                         KeyAdj(target_02202600.k4c8), KeyAdj(target_02202600.k4b8), 0);
         ClosePromptAndRestoreState(self);
         FreeTextStringBuffer(&text);
         break;
     case 2:
-        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(target_021a2760, target_021a2c88 + 0xe0016), 0x200,
+        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(gMessageBank, target_021a2c88 + 0xe0016), 0x200,
                         KeyAdj(target_02202600.k238), KeyAdj(target_02202600.k4a0), 0);
         ClosePromptAndRestoreState(self);
         break;

@@ -17,7 +17,6 @@ extern "C" {int GetTextMaxLineWidth(void*,int,const char*),CountTextLines(void*,
 
 struct PanelOptions {int palette;int fill;int charSpacing;int lineSpacing;int slot;u8 tagged;};
 
-
 extern "C" void DrawCenteredTextPanel(u8* scene,int bank,int tile,const char* text,int left,int top,int width,int volatile height,PanelOptions volatile options){
 CharCanvas chars;TextCanvas canvas;
 FillTilemapSequence(target_021a0ad0+20*GetBackgroundLayerIndex(bank),left,top,tile|(options.palette<<12),width,height);

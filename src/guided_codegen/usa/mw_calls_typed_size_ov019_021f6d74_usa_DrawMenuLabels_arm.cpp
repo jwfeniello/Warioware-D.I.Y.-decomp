@@ -7,6 +7,7 @@
 #define DrawTextDefaultFont target_0208b098
 #define SetRect_0203734c target_0203734c
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define DrawCenteredTaggedText target_0200bea0
 #define SkipTextControlCode target_0200ba60
 #define DrawGlyphWithDefault target_01ff8724
@@ -31,7 +32,7 @@ extern "C" void DrawMenuLabels_021f6d74(void *scene, int count,
   SetRect_0203734c(&canvas, &chars, target_021a0a50, 0, 6);
   for (int i = 0; i < count; i++) {
     int color = enabled[i] ? 1 : 10;
-    const char *text = GetMessageString(target_021a2760, firstId + i);
+    const char *text = GetMessageString(gMessageBank, firstId + i);
     DrawCenteredTaggedText(&canvas, target_0220c2f0[i].x - 16,
                     target_0220c2f0[i].y - 37, color, text, SkipTextControlCode, 0);
   }

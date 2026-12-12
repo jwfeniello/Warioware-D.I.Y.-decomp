@@ -1,6 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenAvailableMenuOption ov001_021df868_usa_OpenAvailableMenuOption
-#define ArrangeSoundPreviewBank target_021e037c
 #define ResetMenuSoundState target_02005f8c
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ShowControlWithParams target_02012198
@@ -9,7 +8,7 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern int target_021a2b88, ArrangeSoundPreviewBank[], target_020c94f4[];
+extern int target_021a2b88, target_021e037c[], target_020c94f4[];
 extern u8 target_021a5840[], target_020ca010[];
 extern MemberCallbackRecord target_021e0580[], target_020bfc00;
 void ResetMenuSoundState(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
@@ -18,7 +17,7 @@ void ResetMenuSoundState(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int,
 }
 
 extern "C" void OpenAvailableMenuOption(u8 *s, u8 *widget) {
-  if (!target_021a5840[ArrangeSoundPreviewBank[target_021a2b88]])
+  if (!target_021a5840[target_021e037c[target_021a2b88]])
     return;
   ResetMenuSoundState(target_020ca010, 16);
   ActivateButtonAndPlaySound(s, widget, 0, 1, 0);

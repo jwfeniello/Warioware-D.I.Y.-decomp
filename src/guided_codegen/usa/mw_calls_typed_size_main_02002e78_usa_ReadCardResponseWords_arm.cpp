@@ -3,11 +3,7 @@
 #define WriteCardCommand target_02002c8c
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef unsigned int u32;
-struct Dma {
-  volatile unsigned source, destination, control;
-};
 #define CARD_CONTROL (*(volatile u32 *)0x040001a4)
 #define CARD_DATA (*(volatile u32 *)0x04100010)
 extern "C" int WriteCardCommand(u32, u32);

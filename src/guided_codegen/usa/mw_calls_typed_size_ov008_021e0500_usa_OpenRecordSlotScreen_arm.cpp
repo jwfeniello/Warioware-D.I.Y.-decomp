@@ -36,9 +36,6 @@ void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
 unsigned GetSaveRecordSize(int);
 short GetRecordSlotHalfword(u8 *, int, int);
 }
-struct Widget {
-  u8 data[368];
-};
 extern "C" {
 extern u8 target_021e63a4[], target_021a0ad0[], target_021a0b20[],
     target_020c94f4[], *target_021e5700[], *target_021e56dc[];

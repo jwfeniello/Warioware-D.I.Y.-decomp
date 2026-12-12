@@ -3,11 +3,15 @@
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
+#define gMusicEditTrack target_021a2c48
+#define gMusicEditPatternIndex target_021a2bac
 #define SetEntryAnimation target_02011960
 #define StartWidgetMotionDefault target_0200d75c
 #define LoadBgPaletteSlot target_020085c0
 #define SetControlOffsetY target_0200f53c
 #define SetControlOffsetX target_0200f520
+#define gMusicEditSong target_021a2c50
+#define gMessageBank target_021a2760
 #define SetWidgetPositionY target_0200f610
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -83,11 +87,11 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern "C" {
-extern u8 *target_021a2c50;
+extern u8 *gMusicEditSong;
 extern u8 *target_021a2be8;
 extern s32 target_021a2be4;
-extern s32 target_021a2c48;
-extern s32 target_021a2bac;
+extern s32 gMusicEditTrack;
+extern s32 gMusicEditPatternIndex;
 extern s32 target_021a2c40;
 extern s32 target_021a2c24;
 extern s32 target_020c0b60;
@@ -96,7 +100,7 @@ extern s32 target_020bfc00[2];
 extern u8 target_021cad24[];
 extern u8 target_02207820[];
 extern u8 target_020c94f4[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0ae4[];
 extern u8 target_021a0af8[];
@@ -235,7 +239,7 @@ typedef void (*VFunc)(u8 *, u8 *, u8 *);
 #define CAST(x) ((x) != 0 ? (x) + 0x38 : (u8 *)0)
 #define INIT(o) SetSpriteAnimParams((o), W(0x24d0), W(0x24d4), 0)
 #define VCALL(o, t) ((VFunc)(*(u8 ***)(o))[0x38 / 4])((o), (t), CAST(p))
-#define ROW(g) (target_021a2c50 + (g) * 0x114)
+#define ROW(g) (gMusicEditSong + (g) * 0x114)
 
 /* Loop: init, virtual setup from table, append to list (02010eb0). */
 #define LOOP_ADD(base, stride, n, tbl, list)                                  \
@@ -273,31 +277,31 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
 
     ReleaseSoundEditorResources_021e47a4(p);
     InitializeScenePromptControls(p);
-    LoadMessageBank(target_021a2760, 0x12);
-    LoadMessageBank(target_021a2760, 0x13);
-    if (target_021a2c50 == 0) {
+    LoadMessageBank(gMessageBank, 0x12);
+    LoadMessageBank(gMessageBank, 0x13);
+    if (gMusicEditSong == 0) {
         u8 *v = *(u8 **)(target_021cad24 + 0xb2c);
         target_021a2be8 = v;
-        target_021a2c50 = v + 0xb95a;
+        gMusicEditSong = v + 0xb95a;
     }
     if (target_021a2be4 >= 0) {
         CopyTrackSettingsFromEditor(p);
-        if (target_021a2c48 != 4) {
+        if (gMusicEditTrack != 4) {
             for (i = 0; i < 0x20; i++) {
-                ROW(target_021a2bac)[target_021a2c48 * 32 + i + 7] =
-                    (s8)ROW(target_021a2be4)[target_021a2c48 * 32 + i + 7];
+                ROW(gMusicEditPatternIndex)[gMusicEditTrack * 32 + i + 7] =
+                    (s8)ROW(target_021a2be4)[gMusicEditTrack * 32 + i + 7];
             }
         } else {
             for (j = 0; j < 4; j++) {
                 for (i = 0; i < 0x20; i++) {
-                    ROW(target_021a2bac)[j * 32 + i + 0x87] =
+                    ROW(gMusicEditPatternIndex)[j * 32 + i + 0x87] =
                         (s8)ROW(target_021a2be4)[j * 32 + i + 0x87];
                 }
             }
         }
-        ROW(target_021a2bac)[target_021a2c48 + 0x107] = ROW(target_021a2be4)[target_021a2c48 + 0x107];
-        ROW(target_021a2bac)[target_021a2c48 + 0x10c] = ROW(target_021a2be4)[target_021a2c48 + 0x10c];
-        ROW(target_021a2bac)[target_021a2c48 + 0x111] = ROW(target_021a2be4)[target_021a2c48 + 0x111];
+        ROW(gMusicEditPatternIndex)[gMusicEditTrack + 0x107] = ROW(target_021a2be4)[gMusicEditTrack + 0x107];
+        ROW(gMusicEditPatternIndex)[gMusicEditTrack + 0x10c] = ROW(target_021a2be4)[gMusicEditTrack + 0x10c];
+        ROW(gMusicEditPatternIndex)[gMusicEditTrack + 0x111] = ROW(target_021a2be4)[gMusicEditTrack + 0x111];
     }
 
     {
@@ -361,7 +365,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     LOOP_C68(0x26d4, 4, target_021fb398, 0x25ec, SetControlOffsetY(o, 0x20));
     SetWidgetHandler(p + 0x25ec, CAST(p), GW(0x268), GW(0x26c) - 0x70);
     SetControlOffsetY(p + 0x25ec, 0x20);
-    SetAnimationActive(p + 0x2b30, target_021a2c48 != 4);
+    SetAnimationActive(p + 0x2b30, gMusicEditTrack != 4);
     SeekControlAnimationToEnd(p + 0x2b30);
 
     LOOP_C68(0x2d8c, 2, target_021fb318, 0x2ca4, (void)0);
@@ -418,8 +422,8 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     SetControlVisibility(p + 0x5934, target_020c0b60 != -1);
     SetControlVisibility(p + 0x5aa4, target_021a2c40 == 1);
     SetControlVisibility(p + 0x5c14, target_020c0b60 != -1);
-    if (target_021a2bac != -1)
-        SetEntryAnimation(p + 0x5934, 0, target_021a2bac);
+    if (gMusicEditPatternIndex != -1)
+        SetEntryAnimation(p + 0x5934, 0, gMusicEditPatternIndex);
     if (target_021a2c40 != -1)
         SetEntryAnimation(p + 0x5aa4, 0, target_021a2c40);
     if (target_020c0b60 != -1)
@@ -432,7 +436,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     B(0x615c) |= 0x80;
     SetControlVisibility(p + 0x6664, 0);
     SetControlVisibility(p + 0xa884, 1);
-    H(0x63be) = (s16)(target_021a2c48 * 0x18);
+    H(0x63be) = (s16)(gMusicEditTrack * 0x18);
     SetEntryAnimation(p + 0x64f4, 0, target_021a2c40 == 1 ? 3 : 0);
     B(0x615c) &= ~0x20;
     B(0x5da4) &= ~0x20;
@@ -575,18 +579,18 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     W(0x2b734) = GW(0x1f4) - 0x70;
     W(0x2b738) = GW(0x1e8);
     W(0x2b73c) = GW(0x1ec) - 0x70;
-    WP(0x2b71c) = target_021a2c50;
-    W(0x2b720) = target_021a2bac;
-    W(0x2b724) = target_021a2c48;
+    WP(0x2b71c) = gMusicEditSong;
+    W(0x2b720) = gMusicEditPatternIndex;
+    W(0x2b724) = gMusicEditTrack;
     H(0x2be8c) = 1;
     InitCanvasSurface(p + 0x2be78, 0x18, 0x13);
     FillBufferRange(p + 0x2be78, 0);
     InitPreviewDescriptor(p + 0x2be6c, p + 0x2be78, 0x17, 2);
     DrawTileGraphicToLayers(p + 0x2be6c, 3, 1, 0, 1, 0, 0);
     SetupSpriteTileOffset(p + 0x2be6c);
-    InitializePromptTextLayers(p, GetMessageString(target_021a2760, 0x13006e), 1, 1);
+    InitializePromptTextLayers(p, GetMessageString(gMessageBank, 0x13006e), 1, 1);
     if (target_021a2c24 != 3) {
-        SetPromptTextImmediate(p, GetMessageString(target_021a2760, 0x13006b));
+        SetPromptTextImmediate(p, GetMessageString(gMessageBank, 0x13006b));
     } else {
         ResetPromptText(p);
         HideElementAtD4C(p);
@@ -700,8 +704,8 @@ extern "C" void ov018_021e2770_usa_Function(u8 *p)
     }
     SelectNodeEntry(p + 0x25ec, 0);
     SelectNodeEntry(p + 0x2ca4, 0);
-    W(0x2b720) = target_021a2bac;
-    W(0x2b724) = target_021a2c48;
+    W(0x2b720) = gMusicEditPatternIndex;
+    W(0x2b724) = gMusicEditTrack;
     CopySoundTrackIcon(p + 0x234b4, p + 0x359c);
     UploadDrumPreviewTiles(p + 0x234b4);
     {

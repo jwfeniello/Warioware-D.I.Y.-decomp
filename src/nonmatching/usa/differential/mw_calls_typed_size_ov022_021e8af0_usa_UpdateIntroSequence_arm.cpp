@@ -17,9 +17,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed short s16;
-typedef unsigned short u16;
 typedef signed int s32;
-typedef unsigned int u32;
 
 struct StepEntry { s32 limit; s32 a; s32 b; };
 

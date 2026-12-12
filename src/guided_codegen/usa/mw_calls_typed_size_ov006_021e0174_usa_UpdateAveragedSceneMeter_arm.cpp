@@ -14,10 +14,6 @@ extern u8 target_020ca010[], target_021a2d5f[], target_021a2d4c[],
 void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *, int),
     StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
 }
-struct Meter {
-  u8 before[0x11bc0];
-  int history[8];
-};
 
 extern "C" void UpdateAveragedSceneMeter(u8 *s) {
   for (int i = 7; i > 0; i--) {

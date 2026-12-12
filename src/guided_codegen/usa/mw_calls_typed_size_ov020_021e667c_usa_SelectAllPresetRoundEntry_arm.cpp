@@ -2,7 +2,6 @@
 #define SelectAllPresetRoundEntry ov020_021e667c_usa_SelectAllPresetRoundEntry
 #define ShuffleIndexArray target_021e5384
 #define ClampInt_021e4fac target_021e4fac
-#define SelectMode1WithSound target_021e7674
 #define AdvanceRoundSpeedCounter target_021e57ac
 /* NAMES END */
 #include "src/guided_codegen/usa/ov020_round_list.h"
@@ -28,7 +27,7 @@ extern const unsigned short target_021e76d8[];
 extern const unsigned short target_021e76ba[];
 extern const unsigned short target_021e769c[];
 extern const unsigned short target_021e767e[];
-extern const unsigned short SelectMode1WithSound[];
+extern const unsigned short target_021e7674[];
 extern const unsigned short target_021e76ce[];
 extern const unsigned short target_021e76b0[];
 extern const unsigned short target_021e765c[];
@@ -99,7 +98,7 @@ extern "C" void SelectAllPresetRoundEntry(RoundList *list) {
     }
     for (int i = 0; i < 5; i++) {
       list->entries[list->count].kind = 1;
-      list->entries[list->count++].id = SelectMode1WithSound[i] + 72;
+      list->entries[list->count++].id = target_021e7674[i] + 72;
     }
     for (int i = 0; i < list->count; i++)
       list->order[i] = i;

@@ -27,23 +27,6 @@
 #define SceneInit_021e0124 target_021e0124
 #define ShowSceneSelectionControls target_021e7668
 #define SelectMenuCategory target_021e7d4c
-#define UpdateMenuTextScroll target_020437b0
-#define ActivateMenuCursorSelection target_021e1b58
-#define PlaySoundEffect target_02005ba4
-#define StartAnimationSimple target_0200d730
-#define UpdateAnimationTimer target_0200d814
-#define SetControlVisibility target_0200ea20
-#define SetAnimationActive target_0200ee2c
-#define RestartControlAnimation target_0200f274
-#define SetEntryAnimation target_02011960
-#define UpdatePaletteScrollAnimation target_020378f8
-#define UpdateSceneLayerScroll target_02038cf0
-#define UpdateScrollWithSpeedButton target_02038d04
-#define SetMenuControlsVisibility target_020463c0
-#define ShowMenuNotificationAndSetPos target_021e1cac
-#define ClearModeInputFlag target_021eb3c0
-#define SetMenuZoomScale target_021eb3fc
-#define AdvanceMenuMusicSequence target_021ec888
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -51,51 +34,10 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
-struct Data_StartAnimationSimple_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
-    u8 padding_18[8];
-    u32 field_20;
-    u32 field_24;
-    u32 field_28;
-};
-struct Data_UpdateAnimationTimer_arg0 {
-    u32 field_0;
-    u32 field_4;
-    u8 padding_8[8];
-    u16 field_10;
-    u8 padding_12[6];
-    u16 field_18;
-    u8 padding_1a[2];
-    u8 field_1c;
-    u8 padding_1d[7];
-    u32 field_24;
-};
 struct Data_SeekControlAnimationToEnd_arg0 {
     u8 padding_0[36];
     s32 field_24;
@@ -123,59 +65,6 @@ struct Data_SeekControlAnimationToEnd_arg0 {
     s32 field_b0;
     u32 field_b4;
     s32 field_b8;
-};
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_SetAnimationActive_arg0 {
-    u8 padding_0[36];
-    s32 field_24;
-    u8 padding_28[4];
-    u8 field_2c;
-    u8 padding_2d[23];
-    void * field_44;
-    u32 field_48;
-    u8 padding_4c[12];
-    u32 field_58;
-    u8 padding_5c[80];
-    u32 field_ac;
-    s32 field_b0;
-    u32 field_b4;
-    s32 field_b8;
-};
-struct Data_RestartControlAnimation_arg0 {
-    u8 padding_0[36];
-    u32 field_24;
-    u32 field_28;
-    u8 padding_2c[8];
-    u16 field_34;
-    u8 padding_36[2];
-    u16 field_38;
-    u16 field_3a;
-    u16 field_3c;
-    u8 padding_3e[2];
-    u8 field_40;
-    u8 padding_41[7];
-    u32 field_48;
-};
-struct Data_SetEntryAnimation_arg0_fielde4 {
-    u16 field_0;
-    u8 padding_2[2];
-    u32 field_4;
-};
-struct Data_SetEntryAnimation_arg0 {
-    u8 padding_0[4];
-    u32 field_4;
-    u8 padding_8[220];
-    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
-    u8 padding_e8[12];
-    u32 field_f4;
-    u8 padding_f8[72];
-    s16 field_140;
-    u8 padding_142[44];
-    s16 field_16e;
 };
 struct Data_ShowControlWithParams_arg0 {
     u8 padding_0[12];
@@ -300,83 +189,6 @@ struct Data_IsMenuStateIdle_arg0 {
     u8 padding_c[200];
     s32 field_d4;
     s32 field_d8;
-};
-struct Data_UpdatePaletteScrollAnimation_arg0 {
-    u8 padding_0[8928];
-    u32 field_22e0;
-};
-struct Data_UpdateScrollWithSpeedButton_arg0_field2300 {
-    u8 padding_0[4];
-    u32 field_4;
-};
-struct Data_UpdateScrollWithSpeedButton_arg0 {
-    u32 field_0;
-    u8 padding_4[8928];
-    u32 field_22e4;
-    u8 padding_22e8[24];
-    struct Data_UpdateScrollWithSpeedButton_arg0_field2300 * field_2300;
-    u8 padding_2304[16];
-    u32 field_2314;
-    u32 field_2318;
-    u32 field_231c;
-    u32 field_2320;
-    u32 field_2324;
-    u32 field_2328;
-    u32 field_232c;
-    u8 padding_2330[4];
-    u8 field_2334;
-    u8 field_2335;
-};
-struct Data_UpdateMenuTextScroll_arg0_field50 {
-    u8 padding_0[4];
-    u32 field_4;
-};
-struct Data_UpdateMenuTextScroll_arg0_field58_field0 {
-    u8 padding_0[8];
-    u32 field_8;
-};
-struct Data_UpdateMenuTextScroll_arg0 {
-    u8 padding_0[4];
-    u32 field_4;
-    u32 field_8;
-    u8 padding_c[38];
-    u16 field_32;
-    u16 field_34;
-    u8 padding_36[26];
-    struct Data_UpdateMenuTextScroll_arg0_field50 * field_50;
-    u8 padding_54[4];
-    struct Data_UpdateMenuTextScroll_arg0_field58_field0 ** field_58;
-    u8 padding_5c[12];
-    u32 field_68;
-    u8 padding_6c[76];
-    u32 field_b8;
-    s32 field_bc;
-    u32 field_c0;
-    u8 field_c4;
-    u8 field_c5;
-    u8 field_c6;
-    u8 padding_c7[1];
-    s16 field_c8;
-    s16 field_ca;
-    u8 field_cc;
-    u8 field_cd;
-};
-struct Data_SetMenuControlsVisibility_arg0 {
-    u8 padding_0[12];
-    u32 field_c;
-    u8 padding_10[10];
-    u16 field_1a;
-    u16 field_1c;
-    u8 padding_1e[2];
-    u8 field_20;
-    u8 field_21;
-    u8 padding_22[167];
-    u8 field_c9;
-    u8 padding_ca[1];
-    u8 field_cb;
-    u8 padding_cc[2];
-    u16 field_ce;
-    s16 field_d0;
 };
 struct Data_func_ov002_021df79c_arg0_field0 {
     u8 padding_0[64];
@@ -808,77 +620,6 @@ struct Data_func_ov002_021df79c_arg0 {
     u8 padding_2dc54[28];
     u32 field_2dc70;
     u32 field_2dc74;
-};
-struct Data_func_ov002_021dfe30_arg0_field38 {
-    u8 padding_0[12];
-    u32 field_c;
-};
-struct Data_func_ov002_021dfe30_arg0_field2438 {
-    u8 padding_0[4];
-    u32 field_4;
-};
-struct Data_func_ov002_021dfe30_arg0_field2440_field0 {
-    u8 padding_0[8];
-    u32 field_8;
-};
-struct Data_func_ov002_021dfe30_arg0 {
-    u32 field_0;
-    u8 padding_4[52];
-    struct Data_func_ov002_021dfe30_arg0_field38 * field_38;
-    u8 padding_3c[8868];
-    u32 field_22e0;
-    u32 field_22e4;
-    u8 padding_22e8[44];
-    u32 field_2314;
-    u8 padding_2318[8];
-    u32 field_2320;
-    u32 field_2324;
-    u32 field_2328;
-    u8 padding_232c[8];
-    u8 field_2334;
-    u8 field_2335;
-    u8 padding_2336[186];
-    u32 field_23f0;
-    u8 padding_23f4[38];
-    u16 field_241a;
-    u16 field_241c;
-    u8 padding_241e[26];
-    struct Data_func_ov002_021dfe30_arg0_field2438 * field_2438;
-    u8 padding_243c[4];
-    struct Data_func_ov002_021dfe30_arg0_field2440_field0 ** field_2440;
-    u8 padding_2444[12];
-    u32 field_2450;
-    u8 padding_2454[76];
-    u32 field_24a0;
-    s32 field_24a4;
-    u32 field_24a8;
-    u8 field_24ac;
-    u8 field_24ad;
-    u8 field_24ae;
-    u8 padding_24af[1];
-    s16 field_24b0;
-    s16 field_24b2;
-    u8 field_24b4;
-    u8 field_24b5;
-    u8 padding_24b6[87158];
-    u8 field_1792c;
-    u8 padding_1792d[355];
-    u8 field_17a90;
-    u8 field_17a91;
-    u8 padding_17a92[90598];
-    s32 field_2dc78;
-    s32 field_2dc7c;
-    s32 field_2dc80;
-    u8 padding_2dc84[3480];
-    u8 field_2ea1c;
-    u8 padding_2ea1d[3];
-    u32 field_2ea20;
-    u32 field_2ea24;
-    u32 field_2ea28;
-    s32 field_2ea2c;
-    s32 field_2ea30;
-    u32 field_2ea34;
-    u8 field_2ea38;
 };
 struct Data_func_ov002_021e0124_arg0_field0 {
     u8 padding_0[64];
@@ -1557,219 +1298,6 @@ struct Data_func_ov002_021e0124_arg0 {
     u32 field_2dc78;
     u32 field_2dc7c;
     u32 field_2dc80;
-};
-struct Data_func_ov002_021e1b58_arg0 {
-    u8 padding_0[9396];
-    u8 field_24b4;
-    u8 padding_24b5[715];
-    s32 field_2780;
-    u8 padding_2784[4];
-    u8 field_2788;
-    u8 padding_2789[23];
-    void * field_27a0;
-    u32 field_27a4;
-    u8 padding_27a8[12];
-    u32 field_27b4;
-    u8 padding_27b8[80];
-    u32 field_2808;
-    s32 field_280c;
-    u32 field_2810;
-    s32 field_2814;
-    u8 padding_2818[86648];
-    u8 field_17a90;
-    u8 field_17a91;
-    u8 padding_17a92[41494];
-    u32 field_21ca8;
-    u8 padding_21cac[10];
-    u16 field_21cb6;
-    u16 field_21cb8;
-    u8 padding_21cba[2];
-    u8 field_21cbc;
-    u8 field_21cbd;
-    u8 padding_21cbe[146];
-    u32 field_21d50;
-    u32 field_21d54;
-    u8 padding_21d58[13];
-    u8 field_21d65;
-    u8 padding_21d66[1];
-    u8 field_21d67;
-    u8 padding_21d68[2];
-    u16 field_21d6a;
-    s16 field_21d6c;
-    u8 padding_21d6e[48868];
-    u8 field_2dc52;
-};
-struct Data_func_ov002_021e1b58_arg1 {
-    u8 padding_0[92];
-    u32 field_5c;
-    u32 field_60;
-    u8 padding_64[80];
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_func_ov002_021e1c28_arg1 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 padding_21[59];
-    u32 field_5c;
-    u32 field_60;
-    u8 padding_64[80];
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_func_ov002_021e1c28_arg0 {
-    u8 padding_0[9396];
-    u8 field_24b4;
-    u8 padding_24b5[723];
-    u8 field_2788;
-    u8 padding_2789[86791];
-    u8 field_17a90;
-    u8 field_17a91;
-    u8 padding_17a92[41494];
-    u32 field_21ca8;
-    u8 padding_21cac[10];
-    u16 field_21cb6;
-    u16 field_21cb8;
-    u8 padding_21cba[3];
-    u8 field_21cbd;
-    u8 padding_21cbe[146];
-    u32 field_21d50;
-    u32 field_21d54;
-    u8 padding_21d58[13];
-    u8 field_21d65;
-    u8 padding_21d66[1];
-    u8 field_21d67;
-    u8 padding_21d68[2];
-    u16 field_21d6a;
-    s16 field_21d6c;
-    u8 padding_21d6e[48868];
-    u8 field_2dc52;
-};
-struct Data_func_ov002_021e1cac_arg0_field2438 {
-    u8 padding_0[4];
-    u32 field_4;
-};
-struct Data_func_ov002_021e1cac_arg0 {
-    u8 padding_0[9272];
-    struct Data_func_ov002_021e1cac_arg0_field2438 * field_2438;
-    u8 padding_243c[100];
-    u32 field_24a0;
-    u8 padding_24a4[4];
-    u32 field_24a8;
-    u8 field_24ac;
-    u8 padding_24ad[1];
-    u8 field_24ae;
-    u8 padding_24af[1];
-    u16 field_24b0;
-    u16 field_24b2;
-    u8 field_24b4;
-    u8 padding_24b5[471];
-    u32 field_268c;
-    u8 padding_2690[296];
-    u32 field_27b8;
-    u32 field_27bc;
-    u8 padding_27c0[177298];
-    u8 field_2dc52;
-};
-struct Data_func_ov002_021e23e0_arg1 {
-    u8 padding_0[180];
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_func_ov002_021e23e0_arg0 {
-    u8 padding_0[47000];
-    u32 field_b798;
-    u32 field_b79c;
-    u8 padding_b7a0[8];
-    u16 field_b7a8;
-    u8 padding_b7aa[2];
-    u16 field_b7ac;
-    u16 field_b7ae;
-    u16 field_b7b0;
-    u8 padding_b7b2[2];
-    u8 field_b7b4;
-    u8 padding_b7b5[7];
-    u32 field_b7bc;
-    u8 padding_b7c0[104];
-    u32 field_b828;
-    u32 field_b82c;
-};
-struct Data_func_ov002_021e249c_arg1 {
-    u8 padding_0[180];
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_func_ov002_021e249c_arg0 {
-    u8 padding_0[46968];
-    u32 field_b778;
-    u8 padding_b77c[220];
-    u32 field_b858;
-    u8 padding_b85c[12];
-    u32 field_b868;
-    u8 padding_b86c[72];
-    s16 field_b8b4;
-    u8 padding_b8b6[44];
-    s16 field_b8e2;
-    u8 padding_b8e4[9232];
-    u8 field_dcf4;
-    u8 field_dcf5;
-    u8 padding_dcf6[81902];
-    u32 field_21ce4;
-    u8 padding_21ce8[104];
-    u32 field_21d50;
-    u32 field_21d54;
-    u8 padding_21d58[48897];
-    u8 field_2dc59;
-};
-struct Data_func_ov002_021e2548_arg1 {
-    u8 padding_0[180];
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_func_ov002_021e2548_arg0 {
-    u8 padding_0[47368];
-    u32 field_b908;
-    u32 field_b90c;
-    u8 padding_b910[8];
-    u16 field_b918;
-    u8 padding_b91a[2];
-    u16 field_b91c;
-    u16 field_b91e;
-    u16 field_b920;
-    u8 padding_b922[2];
-    u8 field_b924;
-    u8 padding_b925[7];
-    u32 field_b92c;
-    u8 padding_b930[104];
-    u32 field_b998;
-    u32 field_b99c;
-};
-struct Data_func_ov002_021e2604_arg1 {
-    u8 padding_0[180];
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_func_ov002_021e2604_arg0 {
-    u8 padding_0[47336];
-    u32 field_b8e8;
-    u8 padding_b8ec[220];
-    u32 field_b9c8;
-    u8 padding_b9cc[12];
-    u32 field_b9d8;
-    u8 padding_b9dc[72];
-    s16 field_ba24;
-    u8 padding_ba26[44];
-    s16 field_ba52;
-    u8 padding_ba54[9232];
-    u8 field_de64;
-    u8 field_de65;
-    u8 padding_de66[81534];
-    u32 field_21ce4;
-    u8 padding_21ce8[104];
-    u32 field_21d50;
-    u32 field_21d54;
-    u8 padding_21d58[48898];
-    u8 field_2dc5a;
 };
 struct Data_func_ov002_021e72a0_arg0_field1820c {
     u8 padding_0[14];
@@ -2617,14 +2145,6 @@ struct Data_func_ov002_021eb284_arg0 {
     u16 field_24b2;
     u8 field_24b4;
 };
-struct Data_func_ov002_021eb3c0_arg0 {
-    u8 padding_0[187512];
-    s32 field_2dc78;
-};
-struct Data_func_ov002_021eb3fc_arg0 {
-    u8 padding_0[187516];
-    u32 field_2dc7c;
-};
 struct Data_func_ov002_021eb42c_result {
     s8 field_0;
     s8 field_1;
@@ -2635,29 +2155,10 @@ struct Data_func_ov002_021eb548_arg1 {
     s8 field_1;
     u16 field_2;
 };
-struct Data_func_ov002_021ec888_arg0_field2ea5c {
-    u8 padding_0[60];
-    u8 field_3c;
-};
-struct Data_func_ov002_021ec888_arg0 {
-    u32 field_0;
-    u8 padding_4[191004];
-    u32 field_2ea20;
-    u32 field_2ea24;
-    u32 field_2ea28;
-    s32 field_2ea2c;
-    s32 field_2ea30;
-    u32 field_2ea34;
-    u8 field_2ea38;
-    u8 padding_2ea39[35];
-    struct Data_func_ov002_021ec888_arg0_field2ea5c * field_2ea5c;
-};
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c975c;
 extern M2C_UNK target_021a4d24;
 extern M2C_UNK target_021cad24;
-extern M2C_UNK target_021ef7c0;
 extern s32 target_021a2b94;
 extern s32 target_021a2b98;
 extern s32 target_021a2bdc;
@@ -2682,26 +2183,12 @@ s32 IsMenuRecordValid(void *, struct Data_func_ov002_021eb548_arg1 *);
 s32 UpdateDailyRecords(void *);
 struct Data_func_ov002_021eb42c_result * GetRankedMenuRecord(void *, s32, s32, s32);
 u32 SeekControlAnimationToEnd(struct Data_SeekControlAnimationToEnd_arg0 *);
-u8 UpdateMenuTextScroll(struct Data_UpdateMenuTextScroll_arg0 *);
-void * ActivateMenuCursorSelection(struct Data_func_ov002_021e1b58_arg0 *, struct Data_func_ov002_021e1b58_arg1 *);
-void PlaySoundEffect(void *, s32);
-void StartAnimationSimple(struct Data_StartAnimationSimple_arg0 *, s32, s32);
-void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
-void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
-void RestartControlAnimation(struct Data_RestartControlAnimation_arg0 *, u16);
-void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
 void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
 void ResetTileRowAndPointer(struct Data_ResetTileRowAndPointer_arg0 *, s32);
 void CommitSaveWithWorkerSync(struct Data_CommitSaveWithWorkerSync_arg0 *);
 void SelectScriptAndLoadRecord(struct Data_SelectScriptAndLoadRecord_arg0 *, s32);
 void CallInitializeScenePromptControls(void *);
-void UpdatePaletteScrollAnimation(struct Data_UpdatePaletteScrollAnimation_arg0 *, s32, s32);
-void UpdateSceneLayerScroll(void);
-void UpdateScrollWithSpeedButton(struct Data_UpdateScrollWithSpeedButton_arg0 *);
-void SetMenuControlsVisibility(struct Data_SetMenuControlsVisibility_arg0 *, s8, s16, s16);
 void SceneInit_021e0124(struct Data_func_ov002_021e0124_arg0 *);
-void ShowMenuNotificationAndSetPos(struct Data_func_ov002_021e1cac_arg0 *);
 void SetMenuDisplayStateAndZoom(void *, u32, s32, s32);
 void LoadMenuScreenBackgrounds(void *, u32, s32, s32);
 void RefreshMenuSlotVisibility(struct Data_func_ov002_021e72a0_arg0 *, s32, u8, s32);
@@ -2713,11 +2200,7 @@ void ConfigureRecordMenuActions(struct Data_func_ov002_021e97e8_arg0 *, s32, s32
 void RefreshMenuEntryAndChildren(void *, struct Data_func_ov002_021ea6d4_arg1 *);
 void SetMenuEntryAnimationState(struct Data_func_ov002_021eb1ec_arg0 *, s32, s32);
 void SetMenuMessageTextIfReady(struct Data_func_ov002_021eb284_arg0 *, s32);
-void ClearModeInputFlag(struct Data_func_ov002_021eb3c0_arg0 *);
-void SetMenuZoomScale(struct Data_func_ov002_021eb3fc_arg0 *);
 void SortMenuEntriesByScore(void *, void *, s32);
-void AdvanceMenuMusicSequence(struct Data_func_ov002_021ec888_arg0 *);
-
 
 typedef struct { u32 first, second; } EditorPair;
 

@@ -2,7 +2,7 @@
 #define FileSetOrientation main_020ad0b8_usa_fwide
 /* NAMES END */
 #pragma optimize_for_size off
-typedef unsigned char u8;typedef unsigned int u32;
+typedef unsigned char u8;
 struct Flags {unsigned a:7,kind:3,orientation:2,rest:20;};struct File {unsigned handle;Flags flags;};
 extern "C" int FileSetOrientation(File *f,int mode){
  int res;

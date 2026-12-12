@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DragTempoSlider ov018_021ef088_usa_DragTempoSlider
+#define gMusicSong target_021a2c1c
 #define GetTouchPosition target_020059b4
 #define GetCurrentSoundSelectionByte target_021f78a0
 #define PlaySoundEffect target_02005ba4
@@ -10,7 +11,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c97d8[], *target_021a2c1c;
+extern u8 target_020c97d8[], *gMusicSong;
 unsigned short *GetTouchPosition(u8 *);
 int GetCurrentSoundSelectionByte(u8 *);
 void PlaySoundEffect(u8 *, int), SetEntryAnimation(u8 *, int, int),
@@ -51,9 +52,9 @@ extern "C" void DragTempoSlider(u8 *s, u8 *w) {
       tempo = 18;
   }
   *(int *)(s + 0x1c5dc) = x;
-  if (tempo != target_021a2c1c[1])
+  if (tempo != gMusicSong[1])
     PlaySoundEffect(s + 0x25a0, 58);
-  target_021a2c1c[1] = tempo;
+  gMusicSong[1] = tempo;
   SetEntryAnimation(s + 0xd454, 0, (u8)tempo);
   int t = GetCurrentSoundSelectionByte(s);
   int bpm;

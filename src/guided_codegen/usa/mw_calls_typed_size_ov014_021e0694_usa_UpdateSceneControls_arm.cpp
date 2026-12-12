@@ -5,6 +5,7 @@
 #define DrawEditorPromptBackground target_02038ca0
 #define ActivateButtonAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -28,6 +29,6 @@ extern "C" void UpdateSceneControls_021e0694(u8 *editor,
   *(u8 *)(editor + 0x58) = (*(u8 *)(editor + 0x58) | 128);
   SetControlVisibility(editor + 0xc84, 1);
   *(u8 *)(editor + 0xcb0) = ((*(u8 *)(editor + 0xcb0) & ~1) | 1);
-  int result140 = GetMessageString(target_021a2760, 1703945);
+  int result140 = GetMessageString(gMessageBank, 1703945);
   DrawEditorPromptBackground(editor, editor + 0x24d8, result140);
 }

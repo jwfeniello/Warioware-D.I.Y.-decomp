@@ -23,9 +23,6 @@ void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
     PlaySoundEffectAlt(u8 *, int), SetTransferChannelByte(u8 *), RegisterTransferChannelItem(u8 *),
     RequestTransferChannelItem(u8 *, int);
 }
-struct Flags {
-  unsigned char low : 3, active : 1, high : 4;
-};
 extern "C" {
 void SetTransferChoiceFlags(u8 *), UpdateTransferChannelInfo(u8 *);
 int ReadTransferSelectionAndReply(u8 *, int);

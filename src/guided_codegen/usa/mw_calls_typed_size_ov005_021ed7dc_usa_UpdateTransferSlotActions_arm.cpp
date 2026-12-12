@@ -7,6 +7,7 @@
 #define SetMessageArg target_0200c250
 #define ExpandTextMarkers target_0200c084
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define ShowTransferMenuPrompt target_021fcb2c
@@ -50,9 +51,6 @@ void SetTransferPromptEnabled(u8 *, int, int), SetTransferSlotEnabled(u8 *, int,
     target_021eda80(u8 *, int, int), SetSpriteAnimationIndex(u8 *, short),
     HideTransferPanelControls4(u8 *);
 }
-struct Button {
-  u8 data[0x170];
-};
 extern "C" {
 extern int target_021a2b84, target_021a2bc8;
 u8 *GetTransferRecordInPair(u8 *, int, int);
@@ -103,10 +101,10 @@ extern "C" void UpdateTransferSlotActions(u8 *s) {
     if (msg == 0x70008) {
       int slot = target_021a2b84 + 5 * target_021a2bc8;
       SetMessageArg(s + 0x28cc8, 0, target_021a2b90 + 0x2e4 + slot * 19);
-      ExpandTextMarkers(s + 0x28cc8, GetMessageString(target_021a2760, msg));
+      ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, msg));
       SetTransferDialogText(s, *(int *)(s + 0x28ccc), 0);
       return;
     }
   }
-  SetTransferDialogText(s, GetMessageString(target_021a2760, msg), 0);
+  SetTransferDialogText(s, GetMessageString(gMessageBank, msg), 0);
 }

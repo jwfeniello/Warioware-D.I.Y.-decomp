@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenFrameCopyGrid ov017_021fa038_usa_OpenFrameCopyGrid
+#define gMessageBank target_021a2760
 #define GetObjectAnimationByte target_02030fec
 #define GetFreeObjectTileCount target_0203135c
 #define GetMessageString target_0200c3cc
@@ -28,7 +29,7 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021cad24[], target_021a2760[];
+extern u8 target_021cad24[], gMessageBank[];
 extern int target_021a2c64, target_021a2ba0, target_020c94f4[];
 int GetObjectFrameTileCount(u8 *, int), GetObjectAnimationByte(u8 *, int),
     GetFreeObjectTileCount(u8 *);
@@ -86,5 +87,5 @@ extern "C" void OpenFrameCopyGrid(u8 *scene) {
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(scene + 13484) = cb;
   }
-  SetModeIfChanged(scene + 0x22e4, GetMessageString(target_021a2760, 0x110002));
+  SetModeIfChanged(scene + 0x22e4, GetMessageString(gMessageBank, 0x110002));
 }

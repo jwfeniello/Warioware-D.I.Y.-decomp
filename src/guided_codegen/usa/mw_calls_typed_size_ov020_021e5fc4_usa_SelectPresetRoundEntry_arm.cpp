@@ -2,7 +2,6 @@
 #define SelectPresetRoundEntry_021e5fc4 ov020_021e5fc4_usa_SelectPresetRoundEntry
 #define ShuffleIndexArray target_021e5384
 #define LoadPresetRoundEntryC target_021e62c4
-#define SelectMode1WithSound target_021e7674
 /* NAMES END */
 
 typedef unsigned char u8;
@@ -25,7 +24,7 @@ extern u8 target_01ffe200[];
 void ShuffleIndexArray(u8 *, int *, int);
 void LoadPresetRoundEntryC(RoundList *, int, int, int, int);
 extern const unsigned short target_021e76a6[];
-extern const unsigned short SelectMode1WithSound[];
+extern const unsigned short target_021e7674[];
 extern const unsigned short target_021e76e2[];
 }
 
@@ -48,7 +47,7 @@ extern "C" void SelectPresetRoundEntry_021e5fc4(RoundList *list) {
     list->count = 0;
     for (int i = 0; i < 5; i++) {
       list->entries[list->count].kind = 1;
-      list->entries[list->count++].id = SelectMode1WithSound[i] + base;
+      list->entries[list->count++].id = target_021e7674[i] + base;
     }
     for (int i = 0; i < list->count; i++)
       list->order[i] = i;

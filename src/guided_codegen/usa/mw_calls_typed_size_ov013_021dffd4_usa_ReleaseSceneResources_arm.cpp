@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseSceneResources_021dffd4 ov013_021dffd4_usa_ReleaseSceneResources
 #define ReleaseTileBuffer target_02008dec
+#define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
 #define FreeResourceSlot target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
@@ -21,7 +22,7 @@ struct SceneWidget {
   virtual void release();
 };
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 void DestroySceneWidgetResources(u8 *), ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *),
     FreeHeapLocked(void *), ReleaseWidgetBuffers(u8 *), FreeResourceSlot(u8 *, int);
 }
@@ -43,6 +44,6 @@ extern "C" void ReleaseSceneResources_021dffd4(u8 *scene) {
     *(void **)(scene + 0x24cc) = 0;
   }
   ReleaseWidgetBuffers(scene + 0xcfd8);
-  FreeResourceSlot(target_021a2760, 12);
-  FreeResourceSlot(target_021a2760, 13);
+  FreeResourceSlot(gMessageBank, 12);
+  FreeResourceSlot(gMessageBank, 13);
 }

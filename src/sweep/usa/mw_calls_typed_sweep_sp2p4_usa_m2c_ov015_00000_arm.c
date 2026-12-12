@@ -19,28 +19,13 @@
 #define InitPromptSprite target_02046ad8
 #define ConstructDerivedObject target_02011b58
 #define DestructWidget_020129c0 target_020129c0
-#define HandleEditorPromptButtonWithSelection target_021e33f8
-#define UpdateRecordPlaybackClock target_021e3468
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  ConstructImageBuffer();
  ConstructResourceHandle();
  InitSoundHandle();
@@ -61,15 +46,15 @@ M2C_UNK DestructWidget_02012898();
 M2C_UNK DestructWidget_020129c0();
 extern M2C_UNK target_021e316c;
 extern M2C_UNK target_021e3398;
-extern M2C_UNK HandleEditorPromptButtonWithSelection;
-extern M2C_UNK UpdateRecordPlaybackClock;
+extern M2C_UNK target_021e33f8;
+extern M2C_UNK target_021e3468;
 
 void * ConstructRuleEditorScene(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x21AA8);
     ConstructSceneBaseControls(arg0, &target_021e316c);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3398;
-    M2C_FIELD(arg0, M2C_UNK **, 0x21AA8) = &UpdateRecordPlaybackClock;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &HandleEditorPromptButtonWithSelection;
+    M2C_FIELD(arg0, M2C_UNK **, 0x21AA8) = &target_021e3468;
+    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e33f8;
     ConstructImageBuffer(((void *)arg0) + 0x124D8);
     ConstructImageBuffer(((void *)arg0) + 0x12500);
     InitWidgetArray(((void *)arg0) + 0x12528);

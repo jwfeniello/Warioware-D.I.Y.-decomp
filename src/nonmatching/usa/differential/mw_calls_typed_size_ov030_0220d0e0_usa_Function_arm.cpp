@@ -4,7 +4,6 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" {

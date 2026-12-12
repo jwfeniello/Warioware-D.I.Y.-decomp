@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupPanelPrompt_021e7f18 ov019_021e7f18_usa_SetupPanelPrompt
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
@@ -12,7 +13,7 @@
 #include "src/guided_codegen/usa/ov019_editor_panel.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void ActivateButtonAndPlaySound(u8 *, int, int, int, int),
     SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
@@ -32,7 +33,7 @@ extern "C" void SetupPanelPrompt_021e7f18(u8 *editor, int mode) {
   SetEditorPanelInputDisabled(editor, 1);
   StopSoundHandle_02005be0(editor + 0x29e0, 0);
   SizePromptToText(editor, editor + 0x29b0,
-                  GetMessageString(target_021a2760, 0x140014), 640, 1, 11, 12,
+                  GetMessageString(gMessageBank, 0x140014), 640, 1, 11, 12,
                   20);
   ConfigurePromptActions_02038290(editor, 0, panelCallback(108), panelCallback(107),
                   target_020bfc00, target_020bfc00, target_020bfc00);

@@ -19,11 +19,6 @@ void SetEntryAnimation(u8 *, int, int),
     NNS_SndPlayerSetTrackPitch(u8 *, int, int);
 int ShiftLeft6(int, int), GetTempoScaledValue(int, int);
 }
-
-struct ChannelState {
-  u8 padding[0x11f40];
-  int level;
-};
 struct AudioState {
   u8 padding[0xf328];
   u8 handles[4][8];

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenGraphicsPrompt_021eac60 ov017_021eac60_usa_OpenGraphicsPrompt
+#define gMessageBank target_021a2760
 #define GetObjectAnimationByte16 target_02031458
 #define GetMessageString target_0200c3cc
 #define SetWidgetTextFromTable target_02037c78
@@ -15,7 +16,7 @@
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-extern u8 target_021a2760[], target_021cad24[];
+extern u8 gMessageBank[], target_021cad24[];
 extern int target_021a2bcc, target_021a2c8c;
 int GetObjectAnimationByte16(u8 *, int, int), GetMessageString(u8 *, int);
 void SetWidgetTextFromTable(u8 *, u8 *, int), PlaySoundEffect(u8 *, int),
@@ -38,7 +39,7 @@ extern "C" void OpenGraphicsPrompt_021eac60(u8 *editor, u8 *control) {
   ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
   SetWidgetTextFromTable(editor, control, 0);
   SetSelectionPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, editor + 0x2b14,
-                  GetMessageString(target_021a2760, 0xe0003), 512, 0, 1, 2, 11,
+                  GetMessageString(gMessageBank, 0xe0003), 512, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord p49, p48, p47, p46;
   p46 = target_02202600[46];

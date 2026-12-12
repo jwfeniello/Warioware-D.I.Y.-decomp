@@ -11,12 +11,8 @@
 #define NextSequenceNumber target_0201c338
 /* NAMES END */
 typedef unsigned int u32;
-typedef int s32;
 typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
 
 extern "C" int IsChannelRegistered(u8 *self);
 extern "C" void UpdateChannelRecordQueue_0201bfc8(u8 *self, u8 *msg);

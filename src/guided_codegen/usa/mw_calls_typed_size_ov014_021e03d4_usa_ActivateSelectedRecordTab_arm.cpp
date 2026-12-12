@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ActivateSelectedRecordTab ov014_021e03d4_usa_ActivateSelectedRecordTab
 #define ActivateButtonAndPlaySound target_02037bd4
+#define gMessageBank target_021a2760
 #define IsRecordTabAvailable target_021e25fc
 #define IsSceneModeFlagSet_021e2648 target_021e2648
 #define ShowControlWithParams target_02012198
@@ -17,7 +18,7 @@ struct Flags {
 };
 extern "C" {
 extern int target_021a2c10, target_021a2c28;
-extern u8 target_020ca010[], target_021a2760[];
+extern u8 target_020ca010[], gMessageBank[];
 extern MemberCallbackRecord target_021e2c00[];
 int IsRecordTabAvailable(u8 *, int), IsSceneModeFlagSet_021e2648(u8 *);
 void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
@@ -52,7 +53,7 @@ extern "C" void ActivateSelectedRecordTab(u8 *s,
     s[88] |= 128;
     SetControlVisibility(s + 0xc84, 1);
     ((Flags *)(s + 0xcb0))->enabled = 1;
-    DrawEditorPromptBackground(s, s + 0x24d8, GetMessageString(target_021a2760, 0x1a000a));
+    DrawEditorPromptBackground(s, s + 0x24d8, GetMessageString(gMessageBank, 0x1a000a));
     break;
   }
 }

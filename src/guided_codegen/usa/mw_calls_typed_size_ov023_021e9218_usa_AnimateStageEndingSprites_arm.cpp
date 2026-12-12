@@ -4,7 +4,6 @@
 #define SetAnimationIfChanged target_0200aa6c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LinearInterpolate target_0200c4b8
-#define BeginTransferPromptTransition target_021ee264
 #define ApplySpriteIfEnabled target_02005b84
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneResourceMemory target_0200b1c0
@@ -20,9 +19,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef unsigned u32;
-struct Widget {
-  u8 data[368];
-};
 extern "C" {
 extern u8 target_021a0a6c[];
 extern u8 target_021ee708[];
@@ -31,7 +27,7 @@ extern u8 target_021a0b70[];
 extern u8 target_02215d3c[];
 extern u8 target_021ee4c8[];
 extern u8 target_021eeb1c[];
-extern u8 BeginTransferPromptTransition[];
+extern u8 target_021ee264[];
 extern u8 target_021f0d50[];
 void ApplySpriteIfEnabled(u8 *, int), SetAnimationIfChanged(u8 *, int),
     SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
@@ -45,9 +41,6 @@ int GetSpriteShapeSizeIndex(int), LinearInterpolate(int, int, int, int, int),
     InterpolateQuadratic(int, int, int, int, int),
     StartInterpolationReversed(int, int, int, int, int);
 }
-struct Position {
-  short x, y;
-};
 
 extern "C" int AnimateStageEndingSprites(u8 *s, int time) {
   s32 frame;
@@ -185,7 +178,7 @@ extern "C" int AnimateStageEndingSprites(u8 *s, int time) {
   if (*(u32 *)(s + 0x45780) != 4) {
     ApplyStageBackgroundCue(s, frame, target_021eeb1c, 0x1C);
 
-    ApplySceneTileLayerStep(s, (frame % 64), BeginTransferPromptTransition, 8);
+    ApplySceneTileLayerStep(s, (frame % 64), target_021ee264, 8);
   } else {
     ApplySceneLayerStep_021ed7c4(s, 0, target_021ee4c8, 0xC);
     ApplySceneLayerStep_021ed69c(s, 0, target_021ee708, 0xD);

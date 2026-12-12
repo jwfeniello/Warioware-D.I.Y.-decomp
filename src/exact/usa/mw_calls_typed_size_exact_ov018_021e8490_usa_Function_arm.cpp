@@ -1,7 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EraseScoreNoteAtTouch ov018_021e8490_usa_Function
 #define ClampInt_021de4e0 target_021de4e0
+#define gMusicEditSong target_021a2c50
 #define _s32_div_f target_020b3f68
+#define gMusicEditTrack target_021a2c48
+#define gMusicEditPatternIndex target_021a2bac
 #define PlaySoundEffect target_02005ba4
 #define CopyTrackSettingsFromEditor target_021e973c
 #define IsSoundSlotEnabled target_021ec084
@@ -19,8 +22,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 #define F8(p, o) (*(u8 *)((u8 *)(p) + (o)))
-#define FS8(p, o) (*(s8 *)((u8 *)(p) + (o)))
-#define F16(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define FS16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 #define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
@@ -38,14 +39,12 @@ extern "C" void RefreshScoreNoteSprites(void *);
 extern "C" void target_021eac94(void *);
 extern "C" void target_021e8754(void *, void *);
 extern "C" u8 target_020c97d8[];
-extern "C" s32 target_021a2c48;
+extern "C" s32 gMusicEditTrack;
 struct RowT { u8 pad[7]; s8 g1[4][32]; s8 g2[4][32]; u8 rest[0x114-0x107]; };
-extern "C" RowT *target_021a2c50;
-extern "C" s32 target_021a2bac;
+extern "C" RowT *gMusicEditSong;
+extern "C" s32 gMusicEditPatternIndex;
 #pragma always_inline on
-inline s8 *RowGroup2(RowT *rows, s32 i) { return rows[target_021a2bac].g2[i]; }
-typedef u8 Row[0x114];
-
+inline s8 *RowGroup2(RowT *rows, s32 i) { return rows[gMusicEditPatternIndex].g2[i]; }
 
 extern "C" void EraseScoreNoteAtTouch(u8 *a, u8 *b)
 {
@@ -72,30 +71,30 @@ extern "C" void EraseScoreNoteAtTouch(u8 *a, u8 *b)
         vc = F32(a, 0x2b74c) + v8;
         ClampInt_021de4e0(&vc, 0, 0x1f);
         hit = 0;
-        if (target_021a2c48 != 4) {
+        if (gMusicEditTrack != 4) {
             v4 = _s32_div_f(0x4a - r, 6);
             ClampInt_021de4e0(&v4, 0, 0x18);
             key = v4;
             ClampInt_021de4e0(&vc, 0, 0x1f);
-            if (key == target_021a2c50[target_021a2bac].g1[target_021a2c48][vc]) {
+            if (key == gMusicEditSong[gMusicEditPatternIndex].g1[gMusicEditTrack][vc]) {
                 PlaySoundEffect(a + 0x2347c, 0x57);
                 if (a[0x2b770] == 0) {
                     CopyTrackSettingsFromEditor(a);
                     a[0x2b770] = 1;
                 }
-                target_021a2c50[target_021a2bac].g1[target_021a2c48][vc] = -1;
+                gMusicEditSong[gMusicEditPatternIndex].g1[gMusicEditTrack][vc] = -1;
             }
         } else {
             v0 = _s32_div_f(0x4e - r, 0xb);
             ClampInt_021de4e0(&v0, 0, 0xd);
             s32 k2 = v0;
             for (int i = 0; i < 4; i++) {
-                if (k2 != -1 && k2 == RowGroup2(target_021a2c50, i)[vc]) {
+                if (k2 != -1 && k2 == RowGroup2(gMusicEditSong, i)[vc]) {
                     if (a[0x2b770] == 0) {
                         CopyTrackSettingsFromEditor(a);
                         a[0x2b770] = 1;
                     }
-                    RowGroup2(target_021a2c50, i)[vc] = -1;
+                    RowGroup2(gMusicEditSong, i)[vc] = -1;
                     hit = 1;
                 }
             }

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowRoundScores ov020_021e269c_usa_ShowRoundScores
 #define BuildTextGlyphs target_020123a0
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define sprintf target_020ab084
 #define SetControlVisibility target_0200ea20
@@ -10,7 +11,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern ScenePoint target_020bfc00;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern char target_021e8074[];
 extern unsigned short *target_021a2c6c;
 char *GetMessageString(u8 *, int);
@@ -42,10 +43,10 @@ extern "C" void ShowRoundScores(SceneStepObject *obj) {
   }
   SetControlVisibility(self + 0x6c84, 1);
   BuildTextGlyphs(self + 0xcc38, *(int *)(self + 0x24e0), 640, 2, 15, 0, 16, 32,
-                  32, GetMessageString(target_021a2760, 20), 1, self + 0x41218,
+                  32, GetMessageString(gMessageBank, 20), 1, self + 0x41218,
                   9, 2, 1);
   BuildTextGlyphs(self + 0xcfa8, *(int *)(self + 0x24e0), 640, 17, 15, 0, 16,
-                  16, 16, GetMessageString(target_021a2760, 22), 1,
+                  16, 16, GetMessageString(gMessageBank, 22), 1,
                   self + 0x41224, 5, 0, 1);
   MemClear(text, 8);
   sprintf(
@@ -76,16 +77,16 @@ extern "C" void ShowRoundScores(SceneStepObject *obj) {
                                            ? 999
                                            : (*(int *)(self + 0x411f8)));
     BuildTextGlyphs(self + 0xcb5c, *(int *)(self + 0x24e0), 640, 13, 15, 0, 32,
-                    16, 16, GetMessageString(target_021a2760, 21), 1,
+                    16, 16, GetMessageString(gMessageBank, 21), 1,
                     self + 0x41224, 9, 2, 1);
     BuildTextGlyphs(self + 0xcd14, *(int *)(self + 0x24e0), 640, 22, 15, 0, 32,
-                    16, 16, GetMessageString(target_021a2760, 23), 1,
+                    16, 16, GetMessageString(gMessageBank, 23), 1,
                     self + 0x41224, first ? 5 : 9, 2, 1);
     BuildTextGlyphs(self + 0xcdf0, *(int *)(self + 0x24e0), 640, 28, 15, 0, 32,
-                    16, 16, GetMessageString(target_021a2760, 24), 1,
+                    16, 16, GetMessageString(gMessageBank, 24), 1,
                     self + 0x41224, second ? 5 : 9, 2, 1);
     BuildTextGlyphs(self + 0xcecc, *(int *)(self + 0x24e0), 640, 34, 15, 0, 32,
-                    16, 16, GetMessageString(target_021a2760, 25), 1,
+                    16, 16, GetMessageString(gMessageBank, 25), 1,
                     self + 0x41224, third ? 5 : 9, 2, 1);
     *(int *)(self + 0xcdec) = first ? 1 : 0;
     *(int *)(self + 0xcec8) = second ? 1 : 0;

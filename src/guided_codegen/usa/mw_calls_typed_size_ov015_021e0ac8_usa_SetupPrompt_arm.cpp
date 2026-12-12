@@ -2,6 +2,7 @@
 #define SetupPrompt_021e0ac8 ov015_021e0ac8_usa_SetupPrompt
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -10,7 +11,7 @@ extern MemberCallbackRecord target_021e3040[];
 }
 extern "C" void SetupPrompt_021e0ac8(u8 *editor) {
   SizePromptToText(editor, editor + 0x12548,
-                  GetMessageString(target_021a2760, 0x340002), 512, 1, 11, 12,
+                  GetMessageString(gMessageBank, 0x340002), 512, 1, 11, 12,
                   20);
   MemberCallbackRecord pos0, pos1;
   pos1 = target_021e3040[28];

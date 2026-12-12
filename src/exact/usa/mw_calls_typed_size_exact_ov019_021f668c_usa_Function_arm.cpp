@@ -6,6 +6,7 @@
 #define ExpandTextMarkers target_0200c084
 #define ShowDescriptionBalloon target_021f8fe4
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ClearObjectNameEntry target_02030f94
 #define ProcessScriptOperandWidth target_0200b9d8
 #define InitTextStringBuffer target_0200c034
@@ -16,17 +17,16 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 
-#define TEXT(id) GetMessageString(target_021a2760, (id))
+#define TEXT(id) GetMessageString(gMessageBank, (id))
 #define FIELD(st, o) (*(s32 *)((u8 *)(st) + (o)))
 #define SET_COUNT_ARG(st, a2) \
     SetMessageArg((st), 2, ClearObjectNameEntry(*(void **)(target_021cad24 + 0xb2c), ReadRuleBits((a2), 4, 4)))
 
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021cad24[];
 extern u8 target_0220f360[];
 extern u8 target_021a0a50[];

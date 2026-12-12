@@ -4,9 +4,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 struct Receiver {};
-struct Pair {
-  int x, y;
-};
 typedef void (Receiver::*Callback)(void *);
 extern "C" void LinkCastChildToSelfAndResetPos(void *);
 extern "C" void InvokeGeneratorCallbacksAndReset(u8 *self) {

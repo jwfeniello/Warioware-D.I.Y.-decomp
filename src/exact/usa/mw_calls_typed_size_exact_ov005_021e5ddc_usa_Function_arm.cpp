@@ -3,6 +3,7 @@
 #define SetTransferSlotEnabled target_0220185c
 #define SetControlVisibility target_0200ea20
 #define StartTransferPromptAnimation target_02202800
+#define gMessageBank target_021a2760
 #define SetTransferPromptEnabled target_02201bec
 #define GetMessageString target_0200c3cc
 #define SetTransferDialogText target_021fc71c
@@ -15,14 +16,12 @@
 /* NAMES END */
 #pragma always_inline on
 typedef unsigned char u8;
-typedef unsigned short u16;
-typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
 struct Pair { u32 w[2]; };
 
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_02205fa0[];
 extern "C" Pair target_020bfc00;
 extern "C" Pair target_02206000;
@@ -51,7 +50,7 @@ extern "C" void ShowTransferSelectionDialog_021e5ddc(u8 *p, s32 a, s32 b, s32 c)
         return;
     if (a != 0) {
         SetTransferPromptEnabled(p, 1, 0);
-        SetTransferDialogText(p, GetMessageString(target_021a2760, U8(0x25aa) ? 0x7000d : 0x7000e), 0);
+        SetTransferDialogText(p, GetMessageString(gMessageBank, U8(0x25aa) ? 0x7000d : 0x7000e), 0);
         SetTransferSlotEnabled(p, 2, 0, b);
         if (b != 0) {
             SetTransferSlotEnabled(p, 1, 1, b);

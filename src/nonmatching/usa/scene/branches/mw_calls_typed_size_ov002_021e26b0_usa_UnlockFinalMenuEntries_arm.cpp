@@ -15,9 +15,6 @@ typedef unsigned char u8;
 struct Pair {
   int v[2];
 };
-struct Flags {
-  u8 a : 1, b : 1, pushed : 1, ready : 1, pending : 1, c : 2, hidden : 1;
-};
 extern "C" {
 extern int target_021a2c60;
 extern u8 target_021a2d24[];

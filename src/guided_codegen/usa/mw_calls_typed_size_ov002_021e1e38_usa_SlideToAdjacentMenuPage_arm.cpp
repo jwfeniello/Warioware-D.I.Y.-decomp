@@ -28,15 +28,6 @@ struct Parent {
 struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
-struct Flags {
-  u8 low : 3, focus : 1, rest : 4;
-};
-struct View {
-  virtual void a();
-  virtual void b();
-  virtual void c();
-  virtual void update(int);
-};
 extern "C" {
 extern u8 target_021cc990[], target_020c94f4[], target_021a0b0c[];
 extern int target_021a2bdc, target_021a2c04, target_020c0b64;

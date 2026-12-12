@@ -3,6 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
 #define ClampInt_021e93b8 target_021e93b8
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DrawEditorPromptBackground target_02038ca0
 #define LoadEditorTimelineTilemapA_021f82e4 target_021f82e4
@@ -17,12 +18,11 @@
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
-typedef unsigned u32;
 struct Flag {
   unsigned char enabled : 1;
 };
 extern "C" {
-extern u8 target_021a2760;
+extern u8 gMessageBank;
 extern u8 target_0220dcb0;
 extern u8 target_0220ddb0;
 extern int target_021a2c24;
@@ -97,19 +97,19 @@ extern "C" void LoadEditorRecordTimeline(u8 *editor,
   switch (messageMode) {
   case 0xC:
     DrawEditorPromptBackground(editor, editor + 0x2528,
-                    GetMessageString(&target_021a2760, 0x14008E));
+                    GetMessageString(&gMessageBank, 0x14008E));
     break;
   case 0x1C:
     DrawEditorPromptBackground(editor, editor + 0x2528,
-                    GetMessageString(&target_021a2760, 0x140079));
+                    GetMessageString(&gMessageBank, 0x140079));
     break;
   case 0x3F:
     DrawEditorPromptBackground(editor, editor + 0x2528,
-                    GetMessageString(&target_021a2760, 0x140058));
+                    GetMessageString(&gMessageBank, 0x140058));
     break;
   case 0x44:
     DrawEditorPromptBackground(editor, editor + 0x2528,
-                    GetMessageString(&target_021a2760, 0x140099));
+                    GetMessageString(&gMessageBank, 0x140099));
     break;
   }
   (*(u8 *)(editor + 0x2F44)) = (u8)((*(u8 *)(editor + 0x2F44)) & ~1);

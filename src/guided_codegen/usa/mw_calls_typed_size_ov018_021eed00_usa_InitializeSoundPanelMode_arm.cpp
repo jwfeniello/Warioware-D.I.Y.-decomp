@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeSoundPanelMode ov018_021eed00_usa_InitializeSoundPanelMode
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetPromptTextImmediate target_02039814
@@ -12,7 +13,7 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), SetPromptTextImmediate(u8 *, int),
     SetEntryAnimation(u8 *, int, int), InitScorePlaybackView(u8 *),
@@ -22,7 +23,7 @@ void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), SetPromptTextImmedia
 extern "C" void InitializeSoundPanelMode(u8 *editor,
                                                             u8 *control) {
   ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
-  SetPromptTextImmediate(editor, GetMessageString(target_021a2760, 0x170009));
+  SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x170009));
   SetEntryAnimation(editor + 0xaa7c, 2, 0);
   {
     MemberCallbackRecord p = {target_0220a244[36].functionAddress,

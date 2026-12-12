@@ -2,6 +2,7 @@
 #define ReleaseSceneResources_021dfc30 ov008_021dfc30_usa_ReleaseSceneResources
 #define ReleaseTileBuffer target_02008dec
 #define ReleaseImageBuffer target_01ff8364
+#define gMessageBank target_021a2760
 #define FreeHeapLocked target_0200274c
 #define FreeResourceSlot target_0200c390
 #define DestroySceneWidgetResources target_02035ad4
@@ -21,7 +22,7 @@ struct SceneWidget {
   virtual void release();
 };
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 void DestroySceneWidgetResources(u8 *), ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *),
     FreeHeapLocked(void *), ReleaseWidgetBuffers(u8 *), FreeResourceSlot(u8 *, int);
 }
@@ -50,6 +51,6 @@ extern "C" void ReleaseSceneResources_021dfc30(u8 *scene) {
   ReleaseWidgetBuffers(scene + 0x2fb50);
   for (int i = 0; i < 4; i++)
     ReleaseImageBuffer(scene + 0x22550 + i * 40);
-  FreeResourceSlot(target_021a2760, 3);
-  FreeResourceSlot(target_021a2760, 4);
+  FreeResourceSlot(gMessageBank, 3);
+  FreeResourceSlot(gMessageBank, 4);
 }

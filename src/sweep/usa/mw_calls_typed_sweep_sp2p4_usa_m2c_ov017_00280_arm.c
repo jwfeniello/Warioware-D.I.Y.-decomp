@@ -10,6 +10,7 @@
 #define PopulateObjectAnimationSelector target_021fd148
 #define RenderResizedAnimationFrames target_021fdd2c
 #define ShowObjectAnimationFrames target_021ff4e0
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define GetObjectAnimationByte target_02030fec
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -18,23 +19,11 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  SetSpriteAnimationIndex();
  ResetAnimationIfActive();
  SetAnimationActive();
@@ -45,7 +34,7 @@ typedef s64 M2C_UNK64;
  DrawFrameEditorObjectName();
  SetFrameEditorPanelCallback();
  ShowObjectAnimationFrames();
-extern M2C_UNK target_021a2760;
+extern M2C_UNK gMessageBank;
 extern M2C_UNK target_021cad24;
 extern s32 target_021a2ba0;
 extern s32 target_021a2c64;
@@ -71,7 +60,7 @@ void OpenFrameEditorObjectSelector_021fbbbc(void *arg0) {
     DrawFrameEditorObjectName(arg0);
     SetFrameEditorPanelCallback(arg0, 0, 1, 1);
     MoveWidgetToAbsolutePositionAlt(((void *)arg0) + 0xA918, 0, 0, 8, 4);
-    SetModeIfChanged(((void *)arg0) + 0x22E4, GetMessageString(&target_021a2760, 0x110000));
+    SetModeIfChanged(((void *)arg0) + 0x22E4, GetMessageString(&gMessageBank, 0x110000));
 }
 
 void OpenObjectAnimationSelector_021fbcb0(void *arg0) {
@@ -85,6 +74,6 @@ void OpenObjectAnimationSelector_021fbcb0(void *arg0) {
     RenderResizedAnimationFrames(arg0, temp_r5, 0, 0);
     ShowObjectAnimationFrames(arg0, temp_r5);
     MoveWidgetToAbsolutePositionAlt(((void *)arg0) + 0xA918, 0, 0, 8, 4);
-    SetModeIfChanged(((void *)arg0) + 0x22E4, GetMessageString(&target_021a2760, 0x110000));
+    SetModeIfChanged(((void *)arg0) + 0x22E4, GetMessageString(&gMessageBank, 0x110000));
 }
 

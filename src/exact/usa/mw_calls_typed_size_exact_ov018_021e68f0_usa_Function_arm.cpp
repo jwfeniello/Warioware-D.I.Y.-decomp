@@ -3,7 +3,9 @@
 #define StartWidgetMotionDefault target_0200d75c
 #define PlaySoundEffect target_02005ba4
 #define UpdateAnimationTimer target_0200d814
+#define gMusicEditTrack target_021a2c48
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define AnimatePromptText target_0203956c
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -12,14 +14,13 @@
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 
 extern "C" {
-extern u8 target_021a2760[];
-extern s32 target_021a2c48;
+extern u8 gMessageBank[];
+extern s32 gMusicEditTrack;
 extern u8 target_02207820[];
 s32 GetMessageString(void *p, int id);
 void AnimatePromptText(void *self, int v, int z);
@@ -37,7 +38,7 @@ void SetControlVisibility(void *p, int on);
 struct Bits { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 3; };
 struct Vec { u32 x, y; };
 #define SETBIT0(p, m) (FLD(p, 0x2c, u8) = (FLD(p, 0x2c, u8) & ~1) | (m))
-#define SAY(id) AnimatePromptText(self, GetMessageString(target_021a2760, (id)), 0)
+#define SAY(id) AnimatePromptText(self, GetMessageString(gMessageBank, (id)), 0)
 
 extern "C" void ToggleSoundSubPanel(u8 *self, int arg)
 {
@@ -58,7 +59,7 @@ extern "C" void ToggleSoundSubPanel(u8 *self, int arg)
         PlaySoundEffect(self + 0x2347c, 3);
         return;
     }
-    if (arg != 0 && FLD(self, 0x2b774, s32) == 1 && target_021a2c48 == 4) {
+    if (arg != 0 && FLD(self, 0x2b774, s32) == 1 && gMusicEditTrack == 4) {
         SAY(0x130056);
         PlaySoundEffect(self + 0x2347c, 3);
         return;
@@ -87,7 +88,7 @@ extern "C" void ToggleSoundSubPanel(u8 *self, int arg)
         SetEntryAnimation(self + 0x4cdc, 0, 0);
     }
     SetSpriteAnimationIndex(self + 0x5084, 0x10a);
-    SetSpriteAnimationIndex(self + 0x51f4, (s16)(target_021a2c48 * 3 + 0x115));
+    SetSpriteAnimationIndex(self + 0x51f4, (s16)(gMusicEditTrack * 3 + 0x115));
     SetControlVisibility(self + 0x4cdc, 1);
 
     m = off & 1;

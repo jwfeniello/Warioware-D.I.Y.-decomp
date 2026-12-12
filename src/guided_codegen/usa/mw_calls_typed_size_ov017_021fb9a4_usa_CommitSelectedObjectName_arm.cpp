@@ -14,6 +14,7 @@
 #define ClearObjectNameEntry target_02030f94
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -54,7 +55,7 @@ extern "C" void CommitSelectedObjectName(u8 *s) {
     SetAnimationCallback(s + 0xc84, 0, target_020bfc00);
     PlaySoundEffect(s + 0x2668, 8);
   } else {
-    SizePromptToText(s, s + 0x2618, GetMessageString(target_021a2760, 0x100008),
+    SizePromptToText(s, s + 0x2618, GetMessageString(gMessageBank, 0x100008),
                     512, 1, 11, 12, 20);
     ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
     ResetTextEditorState(s + 0xfbd8);

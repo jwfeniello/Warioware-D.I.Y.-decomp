@@ -1,13 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define __sinit_ov027_021e1bf4 ov027_021e1bf4_usa_InitializeEventTables
-#define SetSceneControlsVisibility_ov011 target_021e26e8
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord Callback;
 extern "C" {
 extern Callback target_021e2180[];
 extern Callback target_021e23a8[];
-extern Callback SetSceneControlsVisibility_ov011[];
+extern Callback target_021e26e8[];
 extern Callback target_021e2828[];
 extern Callback target_021e2968[];
 extern Callback target_021e2d68[];
@@ -38,19 +37,19 @@ extern "C" void __sinit_ov027_021e1bf4() {
   target_021e3368[67] = action6;
   Callback action7 = target_021e2180[50];
   action7.encodedThisAdjustment += -112;
-  SetSceneControlsVisibility_ov011[3] = action7;
+  target_021e26e8[3] = action7;
   Callback action8 = target_021e2180[49];
   action8.encodedThisAdjustment += -112;
-  SetSceneControlsVisibility_ov011[11] = action8;
+  target_021e26e8[11] = action8;
   Callback action9 = target_021e2180[48];
   action9.encodedThisAdjustment += -112;
-  SetSceneControlsVisibility_ov011[19] = action9;
+  target_021e26e8[19] = action9;
   Callback action10 = target_021e2180[47];
   action10.encodedThisAdjustment += -112;
-  SetSceneControlsVisibility_ov011[27] = action10;
+  target_021e26e8[27] = action10;
   Callback action11 = target_021e2180[22];
   action11.encodedThisAdjustment += -112;
-  SetSceneControlsVisibility_ov011[35] = action11;
+  target_021e26e8[35] = action11;
   Callback action12 = target_021e2180[34];
   action12.encodedThisAdjustment += -112;
   target_021e2d68[3] = action12;

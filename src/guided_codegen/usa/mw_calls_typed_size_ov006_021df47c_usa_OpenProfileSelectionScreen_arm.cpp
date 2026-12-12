@@ -3,14 +3,13 @@
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
 #define SeekControlAnimationToEnd target_0200e360
-#define Thunk_DestructMusicArrangeScene_021e212c target_021e212c
-#define ConfigureMenuDisplayMode target_021e20bc
 #define LoadTwoResources target_0200136c
 #define SetMasterVolume target_0200620c
 #define SetProfileControlsVisibility target_021e0dd8
 #define SelectProfileMenuItem target_021e0e64
 #define SetControlOffsetY target_0200f53c
 #define ShowControlWithParams target_02012198
+#define gMessageBank target_021a2760
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetMenuMessageTextExpanded target_02043ae4
 #define StartSoundStreamIfInactive target_020183a4
@@ -21,9 +20,9 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021e2064[], target_020ca010[], target_021a0b20[],
-    target_021a0ad0[], target_021a0b34[], target_021a0b0c[], Thunk_DestructMusicArrangeScene_021e212c[],
-    ConfigureMenuDisplayMode[], target_021e217c[], target_021e2158[], target_021e218c[],
-    target_021a2760[];
+    target_021a0ad0[], target_021a0b34[], target_021a0b0c[], target_021e212c[],
+    target_021e20bc[], target_021e217c[], target_021e2158[], target_021e218c[],
+    gMessageBank[];
 extern MemberCallbackRecord target_021e17a0[], target_020bfc00;
 void LoadTwoResources(u8 *), SetMasterVolume(u8 *, int, int),
     LoadScreenTilemap(u8 *, u8 *, int, int), SetProfileControlsVisibility(u8 *),
@@ -54,8 +53,8 @@ extern "C" void OpenProfileSelectionScreen(u8 *s,
   d->secondary = flags;
   unsigned bits = d2->primary;
   d2->primary = bits & ~12;
-  LoadScreenTilemap(target_021a0b20, Thunk_DestructMusicArrangeScene_021e212c, 0, 0);
-  LoadScreenTilemap(target_021a0ad0, ConfigureMenuDisplayMode, 0, 0);
+  LoadScreenTilemap(target_021a0b20, target_021e212c, 0, 0);
+  LoadScreenTilemap(target_021a0ad0, target_021e20bc, 0, 0);
   SetProfileControlsVisibility(s);
   SetControlVisibility(s + 19640, 1);
   SetControlVisibility(s + 20592, 0);

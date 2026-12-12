@@ -58,10 +58,6 @@ void RequestSceneMode(u8 *, int), LoadSaveRecordToBuffer(u8 *, u8 *, int, int, i
 short GetSceneSelectionIndex_021ea560(u8 *, int), GetSceneSelectionIndex_021ea4b8(u8 *, int),
     GetMenuSlotValue(u8 *);
 }
-
-struct Save {
-  u8 data[0x3000], record[0x100];
-};
 struct Runtime {
   u8 pad[0xb2c];
   u8 *active;

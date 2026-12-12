@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenSceneTextOptions_021fdd7c ov005_021fdd7c_usa_OpenSceneTextOptions
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define StartTransferPromptAction target_021fc26c
 #define ConfigureTransferPrompt target_021fff34
@@ -15,7 +16,7 @@ typedef unsigned char u8;
 typedef MemberCallbackRecord CB;
 extern "C" {
 extern CB target_02204fa0[], target_02205640, target_020bfc00;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void StartTransferPromptAction(u8 *, CB), ConfigureTransferPrompt(u8 *, int, int, CB),
     SetTransferDialogText(u8 *, int, int), SetMessageArg(u8 *, int, int),
@@ -27,10 +28,10 @@ extern "C" void OpenSceneTextOptions_021fdd7c(u8 *s) {
   CB first, second;
   StartTransferPromptAction(s, target_02205640);
   ConfigureTransferPrompt(s, 1, 1, target_02204fa0[289]);
-  SetTransferDialogText(s, GetMessageString(target_021a2760, 0x7000f), 0);
+  SetTransferDialogText(s, GetMessageString(gMessageBank, 0x7000f), 0);
   SetMessageArg(s + 0x28cc8, 0, *(int *)(s + 0x39fb0));
   ExpandTextMarkers(s + 0x28cc8,
-                  GetMessageString(target_021a2760, *(int *)(s + 0x28e50)));
+                  GetMessageString(gMessageBank, *(int *)(s + 0x28e50)));
   ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
   second = target_02204fa0[400];
   second.encodedThisAdjustment -= 112;

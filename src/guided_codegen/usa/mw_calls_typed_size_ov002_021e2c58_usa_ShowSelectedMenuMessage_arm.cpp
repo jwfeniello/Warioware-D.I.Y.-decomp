@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSelectedMenuMessage ov002_021e2c58_usa_ShowSelectedMenuMessage
+#define gMessageBank target_021a2760
 #define HasShopRecordInGroup target_021ec6f4
 #define IsMenuStateIdle target_02034e88
 #define GetMessageString target_0200c3cc
@@ -15,7 +16,7 @@ struct Messages {
 extern "C" {
 extern Messages target_021ed410;
 extern int target_021a2c60, target_021a2c04, target_021a2be0;
-extern u8 target_021cc990[], target_021a2760[];
+extern u8 target_021cc990[], gMessageBank[];
 int HasShopRecordInGroup(u8 *, int, int, int, int), IsMenuStateIdle(u8 *),
     GetMessageString(u8 *, int);
 void SetMenuMessageTextExpanded(u8 *, int);
@@ -33,5 +34,5 @@ extern "C" void ShowSelectedMenuMessage(u8 *scene) {
     msg += *(int *)(scene + 0x21ab4);
   }
   if (IsMenuStateIdle(target_021cc990))
-    SetMenuMessageTextExpanded(scene + 0x23e8, GetMessageString(target_021a2760, msg));
+    SetMenuMessageTextExpanded(scene + 0x23e8, GetMessageString(gMessageBank, msg));
 }

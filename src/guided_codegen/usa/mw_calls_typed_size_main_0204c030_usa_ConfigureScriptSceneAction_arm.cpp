@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureScriptSceneAction main_0204c030_usa_ConfigureScriptSceneAction
 #define ResetScriptSceneActionGlobals target_0204c464
+#define gMusicEditPatternIndex target_021a2bac
+#define gMusicEditSong target_021a2c50
 #define LookupModeTableA target_0202d284
 #define CopyObjectFrameTileRegion target_0202cfec
 #define ClearSceneFlagIfAllowed target_0202ed64
@@ -25,7 +27,7 @@ extern int target_021a2b8c;
 extern int target_021a2b94;
 extern int target_021a2b98;
 extern int target_021a2ba0;
-extern int target_021a2bac;
+extern int gMusicEditPatternIndex;
 extern int target_021a2bb4;
 extern int target_021a2bbc;
 extern int target_021a2bc0;
@@ -35,7 +37,7 @@ extern u8 *target_021a2be8;
 extern int target_021a2c24;
 extern int target_021a2c38;
 extern int target_021a2c40;
-extern u8 *target_021a2c50;
+extern u8 *gMusicEditSong;
 extern int target_021a2c60;
 extern int target_021a2c64;
 extern int target_021a2c68;
@@ -108,8 +110,8 @@ ConfigureScriptSceneAction(u8 *script, int action, int option,
       switch (option) {
       case 0:
         target_021a2be8 = 0;
-        target_021a2c50 = 0;
-        target_021a2bac = 0;
+        gMusicEditSong = 0;
+        gMusicEditPatternIndex = 0;
         target_021a2c40 = 0;
         target_020c0b60 = -1;
         break;
@@ -119,10 +121,10 @@ ConfigureScriptSceneAction(u8 *script, int action, int option,
         int second = buffer[0x101];
         int first = detail[0];
         target_021a2be8 = buffer;
-        target_021a2c50 = detail;
+        gMusicEditSong = detail;
         target_021a2c40 = first;
         target_020c0b60 = second;
-        target_021a2bac = value;
+        gMusicEditPatternIndex = value;
         break;
       }
       }

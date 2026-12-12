@@ -28,6 +28,7 @@
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define StartScreenFadeOnce target_02005f30
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -35,7 +36,6 @@ typedef unsigned char u8;
 
 struct Pair { s32 a; s32 b; };
 union Vec { struct { s32 x, y; } p; };
-
 
 struct Scene {
     u8 pad_27e4[0x27e4 - 0x0];
@@ -106,7 +106,7 @@ extern u8 target_021ef328[];
 extern u8 target_021ecd00[];
 extern Pair target_020bfc00;
 extern u8 target_021a2b66;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_020ca010[];
 
 void HandleCreationNameEntryPrompt(Scene *self)
@@ -145,7 +145,7 @@ void HandleCreationNameEntryPrompt(Scene *self)
     ShowControlWithParams(self->f_1e414, 1, 0x10, 1, 1);
     PlaySoundEffect(self->f_285c, 0x23);
     {
-        s32 r = GetMessageString(target_021a2760, target_021a2ca8 != 0 ? 0xa0004 : 0xa0003);
+        s32 r = GetMessageString(gMessageBank, target_021a2ca8 != 0 ? 0xa0004 : 0xa0003);
         SizePromptToText(self, self->f_27e4, r, 0x260, 1, 0xb, 0xc, 0x14);
     }
     ConfigurePromptWindow_02038514(self, target_020bfc00, target_020bfc00);

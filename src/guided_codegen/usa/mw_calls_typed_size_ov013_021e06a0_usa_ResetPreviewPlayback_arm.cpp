@@ -1,7 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetPreviewPlayback ov013_021e06a0_usa_ResetPreviewPlayback
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SceneThunk_CallMember38Virtual08_021e3440 target_021e3440
 #define InitTempoTiming target_020346e8
 #define PositionArrangementTimelineMarkers target_021e1d4c
 #define SetPreviewPlaybackTimedAnimation target_021e1e60
@@ -18,7 +17,7 @@ typedef MemberCallbackRecord CB;
 extern "C" {
 extern u8 target_0219f010[], target_021cad24[], target_020ca010[];
 extern int target_021a2c24;
-extern CB SceneThunk_CallMember38Virtual08_021e3440[];
+extern CB target_021e3440[];
 void InitTempoTiming(u8 *, int), PositionArrangementTimelineMarkers(u8 *), SetPreviewPlaybackTimedAnimation(u8 *),
     UpdateAnimationTimer(u8 *), SetSpriteAnimationIndex(u8 *, short),
     SetEntryAnimation(u8 *, int, int), HideBgLayers_021e1984(u8 *),
@@ -40,7 +39,7 @@ extern "C" void ResetPreviewPlayback(u8 *s, u8 *w) {
   else
     SetSpriteAnimationIndex(s + 0x6dd8, 76);
   SetEntryAnimation(s + 0x54b8, 0, 0);
-  CB cb = SceneThunk_CallMember38Virtual08_021e3440[37];
+  CB cb = target_021e3440[37];
   cb.encodedThisAdjustment -= 112;
   *(CB *)(s + 0x5524) = cb;
   HideBgLayers_021e1984(s);

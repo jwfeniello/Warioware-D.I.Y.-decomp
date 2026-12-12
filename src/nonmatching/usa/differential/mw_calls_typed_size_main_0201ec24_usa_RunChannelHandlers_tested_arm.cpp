@@ -11,7 +11,6 @@
 typedef unsigned char u8;struct Receiver {};typedef int (Receiver::*Action)();struct Record {int state;Action handler;};
 extern "C" Record target_020b76a8[];extern "C" void LookupChannelCallback(Action*,int,int);extern "C" void MemCopyWrapper(int),FlagChannelEventPending(void*,int),FlagChannelEventMatch(void*,int),AdvanceChannelEntry(void*),UpdateChannelPendingFlag(void*);extern "C" int HasChannelEntries(void*);
 
-
 extern "C" void RunChannelHandlers(u8 *self){
  while(!self[0x23bc]){
  int waiting=0,done=0;

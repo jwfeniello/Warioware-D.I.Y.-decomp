@@ -8,7 +8,6 @@
 #define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 struct Flags {
   u8 low : 3, enabled : 1, rest : 4;
 };

@@ -14,6 +14,7 @@
 #define ExpandTextMarkers target_0200c084
 #define IsTransferReceiveModeActive target_021ea9f4
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -37,7 +38,7 @@ int IsTransferReceiveModeActive(u8 *);
 
 extern "C" void
 OpenMenuActionDialog(u8 *s, MemberCallbackRecord action) {
-  ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x7006c), s + 0x28610,
+  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7006c), s + 0x28610,
                   s + 0x28b60);
   MemberCallbackRecord cb = action;
   cb.encodedThisAdjustment -= 112;

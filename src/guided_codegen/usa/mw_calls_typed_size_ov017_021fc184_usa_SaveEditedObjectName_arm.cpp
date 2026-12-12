@@ -7,6 +7,7 @@
 #define GetObjectNameString target_02031018
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -34,7 +35,7 @@ extern "C" void SaveEditedObjectName(u8 *s) {
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(s + 0xfc8c) = cb;
   } else {
-    SizePromptToText(s, s + 0x2618, GetMessageString(target_021a2760, 0x100008),
+    SizePromptToText(s, s + 0x2618, GetMessageString(gMessageBank, 0x100008),
                     512, 1, 11, 12, 20);
     ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
     ResetTextEditorState(s + 0xfbd8);

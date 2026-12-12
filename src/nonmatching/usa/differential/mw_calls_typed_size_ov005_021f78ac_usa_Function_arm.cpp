@@ -2,6 +2,7 @@
 #define SetTransferSlotEnabled target_0220185c
 #define SetControlVisibility target_0200ea20
 #define HandleResourceChunk1A target_0200b8a0
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DrawCenteredTaggedText target_0200bea0
 #define GetTransferContext_020263b8 target_020263b8
@@ -36,7 +37,6 @@
 #define SelectTransferListWidget_021f7ecc target_021f7ecc
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
@@ -50,7 +50,7 @@ extern "C" u8 *target_021a2b90;
 extern "C" s32 target_021a2bc8;
 extern "C" s32 target_021a2b84;
 extern "C" u8 target_021a2b65;
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_021a2d5f[];
 extern "C" u8 target_02204fa0[];
 extern "C" void HandleResourceChunk1A(void);
@@ -155,7 +155,7 @@ extern "C" void ov005_021f78ac_usa_Function(u8 *p, s32 a, s32 b, s32 c)
                 ((VFn2 *)(*(u8 **)(p + 0x28bc4)))[2](p + 0x28bb0, 0, i * 0x48, 0x18, 0x40, 0x10);
         }
         SetMessageArg(p + 0x28cc8, 0, target_021a2d5f);
-        ExpandTextMarkers(p + 0x28cc8, GetMessageString(target_021a2760, 0x700a1));
+        ExpandTextMarkers(p + 0x28cc8, GetMessageString(gMessageBank, 0x700a1));
         {
             q = DrawTextWithRect(p + 0x28bc8, *(u32 *)(p + 0x28ccc));
             s[1] = q.b;
@@ -184,7 +184,7 @@ extern "C" void ov005_021f78ac_usa_Function(u8 *p, s32 a, s32 b, s32 c)
             }
         } else {
             DrawCenteredTaggedText(p + 0x28bc8, 0x68, *(s16 *)(p + 0x344a) - 0x34, 1,
-                            (u32)GetMessageString(target_021a2760, 0x700a0), HandleResourceChunk1A, 0);
+                            (u32)GetMessageString(gMessageBank, 0x700a0), HandleResourceChunk1A, 0);
         }
         CopyTilesWithDefault(p + 0x28b88, 0x27, 0x6fc0);
         p[0x3218] = (p[0x3218] & ~1) | 1;

@@ -7,10 +7,6 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
 typedef unsigned char u8;
-struct Slot {
-  int state, timer;
-  u8 data[76];
-};
 struct Event {
   u8 active, pad[3];
   int x, y, frame;
@@ -22,14 +18,6 @@ void SetSpritePosition_021e0318(u8 *, short, short), SetControlVisibility(u8 *, 
     SetSpriteAnimationIndex(u8 *, int), SpawnSceneMotionEffect(u8 *, short, short, int);
 int RandomRangeInclusive_01ff80b4(u8 *, int, int);
 }
-struct Sprite {
-  u8 head[200];
-  u8 animation[168];
-};
-struct Pool {
-  u8 before[0xda64];
-  Sprite items[48];
-};
 struct Events {
   u8 prefix[0x14b94];
   Event entries[6];

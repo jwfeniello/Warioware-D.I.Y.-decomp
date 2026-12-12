@@ -1,5 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSoundSelectionPrompt_021e59b0 ov018_021e59b0_usa_ShowSoundSelectionPrompt
+#define gMusicEditTrack target_021a2c48
+#define gMusicEditSong target_021a2c50
+#define gMusicEditPatternIndex target_021a2bac
+#define gMessageBank target_021a2760
 #define IsSoundSlotEnabled target_021ec084
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -14,8 +18,8 @@
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00, target_02207820[];
-extern u8 target_021a2760[], *target_021a2c50;
-extern int target_021a2bac, target_021a2c48;
+extern u8 gMessageBank[], *gMusicEditSong;
+extern int gMusicEditPatternIndex, gMusicEditTrack;
 int IsSoundSlotEnabled(u8 *), GetMessageString(u8 *, int);
 void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
     SetWidgetTextFromTable(u8 *, u8 *, int),
@@ -33,12 +37,12 @@ extern "C" void ShowSoundSelectionPrompt_021e59b0(u8 *editor,
   *(MemberCallbackRecord *)(editor + 0x94) = target_020bfc00;
   ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
   *(int *)(editor + 0x2b76c) =
-      (target_021a2c50 + target_021a2bac * 0x114 + target_021a2c48)[0x111];
+      (gMusicEditSong + gMusicEditPatternIndex * 0x114 + gMusicEditTrack)[0x111];
   if (*(int *)(editor + 0x2b76c) > 47)
     *(int *)(editor + 0x2b76c) = 47;
   SetSelectionPromptLayout(editor, 1, 0, 30, 21, 7, 1, 18, 2, editor + 0x24e8,
-                  GetMessageString(target_021a2760,
-                                  target_021a2c48 != 4 ? 0x12000a : 0x120009),
+                  GetMessageString(gMessageBank,
+                                  gMusicEditTrack != 4 ? 0x12000a : 0x120009),
                   768, 4, 1, 2, 11, 12);
   MemberCallbackRecord p48, p47, p96, p45;
   p45 = target_02207820[45];
@@ -51,8 +55,8 @@ extern "C" void ShowSoundSelectionPrompt_021e59b0(u8 *editor,
   p48.encodedThisAdjustment -= 112;
   ConfigurePromptWindow_0203812c(editor, editor + 0x234b4, p48, p47, p96, p45);
   int selection =
-      (target_021a2c50 + target_021a2bac * 0x114 + target_021a2c48)[0x111];
-  SetWidgetTextFromTable(editor, control, selection + (target_021a2c48 == 4 ? 48 : 0));
+      (gMusicEditSong + gMusicEditPatternIndex * 0x114 + gMusicEditTrack)[0x111];
+  SetWidgetTextFromTable(editor, control, selection + (gMusicEditTrack == 4 ? 48 : 0));
   DrawPromptWindowFrame(editor);
   SetSoundEditorPanelFlags_021e6f48(editor, 1);
   editor[0x441c] &= ~128;

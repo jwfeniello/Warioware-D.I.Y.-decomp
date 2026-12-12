@@ -5,9 +5,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 struct Receiver {};
-struct Pair {
-  int x, y;
-};
 extern "C" u8 target_020c0544[], target_020c165c[];
 extern "C" void *DynamicCast(void *, void *, void *, int);
 extern "C" void HideTransferPromptControls(void *);

@@ -3,6 +3,7 @@
 #define ShowTransferMenuPrompt target_021fcb2c
 #define ResetTransferPromptState target_021ff934
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -13,7 +14,7 @@ void ResetTransferPromptState(u8 *);
 }
 extern "C" void UpdateSceneControls_021fe434(u8 *editor) {
   ResetTransferPromptState(editor);
-  int result24 = GetMessageString(target_021a2760, 458821);
+  int result24 = GetMessageString(gMessageBank, 458821);
   ShowTransferMenuPrompt(editor, result24, editor + 0x28610, editor + 0x28b60);
   MemberCallbackRecord callback0;
   callback0 = target_02205fa0[132];

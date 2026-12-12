@@ -18,7 +18,6 @@ struct Cell { u8 b[3]; };
 struct Big { u8 d[0x170]; };
 struct Small { u8 d[0x28]; };
 
-
 extern "C" {
 extern u8 target_020c0544[];
 extern u8 target_020c0588[];

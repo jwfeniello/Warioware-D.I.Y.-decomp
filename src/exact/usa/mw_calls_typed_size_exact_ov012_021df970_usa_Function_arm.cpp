@@ -21,12 +21,9 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
-typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
-
-typedef void (*VFunc)(void *, s32);
 struct VObj { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(s32); };
 
 extern "C" {

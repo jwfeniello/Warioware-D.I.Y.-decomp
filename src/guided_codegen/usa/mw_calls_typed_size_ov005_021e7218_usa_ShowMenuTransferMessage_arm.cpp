@@ -14,6 +14,7 @@
 #define PlaySoundEffectAlt target_02005bb0
 #define IsTransferReceiveModeActive target_021ea9f4
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -40,7 +41,7 @@ extern "C" void ShowMenuTransferMessage(u8 *s) {
   if (s[0x25ae]) {
     SetMessageArg(s + 0x28cc8, 0, *(int *)(s + 0x39fb0));
     if (*(int *)(s + 0x25b0) == 1) {
-      ExpandTextMarkers(s + 0x28cc8, GetMessageString(target_021a2760, 0x7003a));
+      ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, 0x7003a));
       ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
     } else {
       s[0x25af] = 1;

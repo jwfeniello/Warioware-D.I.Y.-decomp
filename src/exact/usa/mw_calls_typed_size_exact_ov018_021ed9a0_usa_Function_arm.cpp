@@ -6,9 +6,11 @@
 #define LoadScreenTilemap target_02009380
 #define FillTilemapRange target_02008e20
 #define LoadBgPaletteSlot target_020085c0
+#define gMusicSong target_021a2c1c
 #define SetEntryAnimation target_02011960
 #define SetSpriteAnimationIndex target_0200aa2c
 #define IsArrangementMode5 target_021f7928
+#define gMessageBank target_021a2760
 #define LoadMessageBank target_0200c2e0
 #define SetSceneLayerParams target_02008ddc
 #define LoadTwoResources target_0200136c
@@ -17,7 +19,6 @@
 #define _s32_div_f target_020b3f68
 #define IsSoundOptionFlag3Clear target_021f7a04
 #define IsSoundPatternInactive_021ed3c8 target_021ed3c8
-#define AccessPointCreate target_0220c300
 #define ReleaseSongArrangementResources target_021eeb3c
 #define InitializeScenePromptControls target_02035678
 #define GetMessageString target_0200c3cc
@@ -55,10 +56,7 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-
-typedef void (*VFn)(...);
 
 extern "C" void ReleaseSongArrangementResources(...);
 extern "C" void InitializeScenePromptControls(...);
@@ -110,14 +108,14 @@ extern "C" void SetDefaultMusicControlPositions(...);
 extern "C" void CheckFileExistsWhenIdle(...);
 extern "C" void ShowControlWithParams(...);
 
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_020c94f4[];
 extern "C" u8 target_021a0af8[];
 extern "C" u8 target_0220c2dc[];
 extern "C" u8 target_021a0a6c[];
 extern "C" u8 target_0220c2e8[];
 extern "C" u8 target_0220c2f4[];
-extern "C" u8 AccessPointCreate[];
+extern "C" u8 target_0220c300[];
 extern "C" u8 target_0220c30c[];
 extern "C" u8 target_021a0ad0[];
 extern "C" u8 target_021a0b5c[];
@@ -140,7 +138,7 @@ extern "C" u8 target_0220c3a0[];
 extern "C" u8 target_0220c3b4[];
 extern "C" u8 target_0220c3c8[];
 extern "C" u8 target_0220a244[];
-extern "C" u8 *target_021a2c1c;
+extern "C" u8 *gMusicSong;
 extern "C" u8 target_0220ad1c[];
 extern "C" u8 target_0220a8a4[];
 extern "C" u8 target_0220a69c[];
@@ -186,7 +184,6 @@ struct Scene : Head, Part {};
 #define RES0 W(0x24d0)
 #define RES1 W(0x24d4)
 #define LOAD_ANIM(a, b, c, d) AttachSpriteWidgetToVector(P(a), P(b), c, d, SUB38, RES0, RES1, 0)
-#define VCALL(obj, off) (*(VFn *)(*(u8 **)(obj) + (off)))
 #define LOAD_PAL(id, name) LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(id) * 0xc, name, 0)
 #define NO_EXTRA_FLAGS (target_021a2b6b == 0 && target_021a2b75 == 0 && B(0x1c9e4) == 0)
 #define SLOT(n) (((u8 (*)[0x170])P(0xe66c))[n])
@@ -201,9 +198,9 @@ extern "C" void InitSongArrangementScene(u8 *s)
 
     ReleaseSongArrangementResources(s);
     InitializeScenePromptControls(s);
-    LoadMessageBank(target_021a2760, 0x16);
-    LoadMessageBank(target_021a2760, 0x17);
-    LoadMessageBank(target_021a2760, 0x13);
+    LoadMessageBank(gMessageBank, 0x16);
+    LoadMessageBank(gMessageBank, 0x17);
+    LoadMessageBank(gMessageBank, 0x13);
     DestructSceneBase(target_020c94f4);
     g = target_020c94f4;
     GW(g, 0x130) = 0;
@@ -222,8 +219,8 @@ extern "C" void InitSongArrangementScene(u8 *s)
     LOAD_PAL(0x24, target_0220c2e8);
     LOAD_PAL(0x18, target_0220c2f4);
     LOAD_PAL(0x28, target_0220c2f4);
-    LoadCharacterGraphicsFile(0x14, AccessPointCreate, 0, 1);
-    LoadCharacterGraphicsFile(0x24, AccessPointCreate, 0, 1);
+    LoadCharacterGraphicsFile(0x14, target_0220c300, 0, 1);
+    LoadCharacterGraphicsFile(0x24, target_0220c300, 0, 1);
     LoadSceneCharResource(0x10, target_0220c30c, 0, 1);
     LoadSceneCharResource(0x20, target_0220c30c, 0, 1);
     ResetBackgroundLayers(target_021a0ad0);
@@ -283,7 +280,7 @@ extern "C" void InitSongArrangementScene(u8 *s)
         b.w[1] = GW(g, 0x28c) - 0x70;
         *(V2 *)P(0xa82c) = b;
     }
-    *(u8 **)P(0xa810) = target_021a2c1c;
+    *(u8 **)P(0xa810) = gMusicSong;
     W(0xa814) = 0;
     W(0xa818) = 0;
 
@@ -389,7 +386,7 @@ extern "C" void InitSongArrangementScene(u8 *s)
     if (target_021a2b75 != 0) {
         SetSpriteAnimationIndex(P(0xddbc), 0xb0);
     }
-    if (IsSoundPatternInactive_021ed3c8(target_021a2c1c, target_021a2bfc) != 0) {
+    if (IsSoundPatternInactive_021ed3c8(gMusicSong, target_021a2bfc) != 0) {
         SetControlVisibility(P(0xb844), 1);
         SetControlVisibility(P(0xbd6c), 0);
     } else {
@@ -406,8 +403,8 @@ extern "C" void InitSongArrangementScene(u8 *s)
     SetEntryAnimation(P(0xd2e4), 0, target_021a2c24);
 
     if (target_021a2c24 == 1 || IsArrangementMode5(s) != 0) {
-        for (i = 0; i < target_021a2c1c[6]; i++) {
-            if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&target_021a2c1c, i) == 0) {
+        for (i = 0; i < gMusicSong[6]; i++) {
+            if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&gMusicSong, i) == 0) {
                 u8 *e = s + i * 0x170 + 0x10000;
                 *(V2 *)(e + 0xac8) = *(V2 *)target_020bfc00;
                 SetSpriteAnimationIndex(SLOT(i + 0x19) + 0xc8, 0x151);
@@ -418,14 +415,14 @@ extern "C" void InitSongArrangementScene(u8 *s)
     if (IsArrangementMode5(s) == 0) {
         UpdateSoundPatternHighlights(s);
     } else {
-        for (i = 0; i < target_021a2c1c[6]; i++) {
+        for (i = 0; i < gMusicSong[6]; i++) {
             u16 *h = (u16 *)(SLOT(i + 0x19) + 0x164);
             *h = (u16)(*h & ~0xf000);
         }
     }
     RefreshArrangementBarControls_021f3af0(s);
     SetControlVisibility(P(0x12fbc), 0);
-    for (i = target_021a2c1c[6]; i < 0x18; i++) {
+    for (i = gMusicSong[6]; i < 0x18; i++) {
         SetControlVisibility(SLOT(i + 0x19), 0);
         SetControlVisibility(SLOT(i), 0);
     }
@@ -439,7 +436,7 @@ extern "C" void InitSongArrangementScene(u8 *s)
     }
     InitializePromptTextLayers(s, 0, 0, 1);
     if (IsArrangementMode5(s) == 0 && target_021a2c24 != 3) {
-        r = GetMessageString(target_021a2760, 0x170008);
+        r = GetMessageString(gMessageBank, 0x170008);
         SetPromptTextImmediate(s, r);
     }
     HideElementAtD4C(s);

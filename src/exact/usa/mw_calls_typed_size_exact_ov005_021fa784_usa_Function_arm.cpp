@@ -8,7 +8,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned int u32;
 typedef int s32;
 
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))

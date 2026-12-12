@@ -8,6 +8,7 @@
 #define UpdateScrollingScoreNotes target_021f574c
 #define UpdateSoundPatternMarker target_021f39e0
 #define UpdatePlaybackTimeDigits target_021f374c
+#define gMusicSong target_021a2c1c
 #define HideEditorPanelWithMotion target_02039864
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundEffect target_02005ba4
@@ -34,7 +35,7 @@ extern "C" {
 extern MemberCallbackRecord target_0220a244[];
 extern const short target_0220b5de[];
 extern const u8 target_0220b5dc[];
-extern u8 *target_021a2c1c;
+extern u8 *gMusicSong;
 extern int target_021a2c24;
 void HideEditorPanelWithMotion(u8 *), PlaySoundEffectAlt(void *, int),
     PlaySoundEffect(void *, int), SetSoundEditorMode(u8 *, int),
@@ -46,9 +47,6 @@ short GetArrangementBarX(u8 *, int), GetAbsoluteX(void *),
 }
 #define I(o) (*(int *)(s + (o)))
 #define src I(0x1c608)
-#define dst I(0x1c60c)
-#define WIDGET(i) (&((W *)(s + 0xe66c))[(i) + 25])
-#define CB(base, o) (*(MemberCallbackRecord *)((base) + (o)))
 extern "C" {
 extern u8 target_020c97d8[];
 unsigned short *GetTouchPosition(void *);

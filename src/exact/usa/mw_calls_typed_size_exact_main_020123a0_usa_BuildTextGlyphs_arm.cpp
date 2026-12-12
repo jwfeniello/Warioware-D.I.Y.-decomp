@@ -19,12 +19,10 @@
 #define DestructImageBuffer target_01ff81fc
 /* NAMES END */
 typedef unsigned int u32;
-typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
 
 typedef void (*VFunc)(void *, ...);
 struct Obj58 { u8 pad[0x14]; VFunc *vt; };

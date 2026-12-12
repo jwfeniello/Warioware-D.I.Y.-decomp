@@ -3,6 +3,7 @@
 #define DynamicCast target_020b6384
 #define DrawPromptWindowFrame target_021ea640
 #define OpenScriptTextWindow target_021ebde8
+#define gMessageBank target_021a2760
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define ConfigureScoreTouchRegion target_021ea214
 #define GetMessageString target_0200c3cc
@@ -15,7 +16,7 @@
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern u8 target_021cc99c[], target_020c27c8[], target_020c2840[],
-    target_020c165c[], target_021a2760[];
+    target_020c165c[], gMessageBank[];
 void DrawPromptWindowFrame(u8 *), OpenScriptTextWindow(u8 *, int),
     SetSoundEditorPanelFlags_021e6f48(u8 *, int), ConfigureScoreTouchRegion(u8 *);
 const char *GetMessageString(u8 *, int);
@@ -52,7 +53,7 @@ extern "C" int ShowScriptMessage(u8 *script) {
       if (object)
         object = DynamicCast(object, target_020c0544, target_020c165c, -1);
       if (object) {
-        const char *text = GetMessageString(target_021a2760, message);
+        const char *text = GetMessageString(gMessageBank, message);
         SizePromptToText(object, *(u8 **)(script + 0x110), text,
                         *(unsigned short *)(script + 0xd8), 1, 11, 12, 20);
         ConfigurePromptWindow_02038514(object, target_020bfc00, target_020bfc00);

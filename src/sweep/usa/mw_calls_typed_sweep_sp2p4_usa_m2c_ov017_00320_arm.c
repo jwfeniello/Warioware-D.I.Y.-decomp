@@ -10,63 +10,51 @@
 #define DrawPromptText target_02038bbc
 #define ClearTopScreenTilemap target_02038c68
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  DrawPromptText();
  ClearTopScreenTilemap();
 M2C_UNK * GetMessageString();
-extern M2C_UNK target_021a2760;
+extern M2C_UNK gMessageBank;
 
 void ShowFrameCopyPrompt(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&target_021a2760, 0x10000A));
+    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x10000A));
     M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
     ClearTopScreenTilemap(arg0);
 }
 
 void ShowFrameResizePromptMsg0D(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&target_021a2760, 0x10000D));
+    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x10000D));
     M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
     ClearTopScreenTilemap(arg0);
 }
 
 void ShowFrameResizePromptMsg11(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&target_021a2760, 0x100011));
+    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x100011));
     M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
     ClearTopScreenTilemap(arg0);
 }
 
 void ShowAnimationSourcePrompt(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&target_021a2760, 0x10000B));
+    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x10000B));
     M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
     ClearTopScreenTilemap(arg0);
 }
 
 void ShowAnimationCopyDestPrompt(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&target_021a2760, 0x10000C));
+    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x10000C));
     M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
     ClearTopScreenTilemap(arg0);
 }
 
 void ShowFramePromptText_021fdbf4(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&target_021a2760, 0x100010));
+    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x100010));
     M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
     ClearTopScreenTilemap(arg0);
 }
@@ -79,7 +67,7 @@ void ShowFramePromptText_021fdc40(void *arg0, s32 arg1) {
     } else {
         var_r1 = 0x10000F;
     }
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&target_021a2760, var_r1));
+    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, var_r1));
     M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
     ClearTopScreenTilemap(arg0);
 }

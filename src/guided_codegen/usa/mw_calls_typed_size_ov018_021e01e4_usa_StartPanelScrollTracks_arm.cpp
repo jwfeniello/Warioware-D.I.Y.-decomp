@@ -2,12 +2,13 @@
 #define StartPanelScrollTracks ov018_021e01e4_usa_StartPanelScrollTracks
 #define StartWidgetMotionDefault target_0200d75c
 #define UpdateAnimationTimer target_0200d814
+#define gMusicEditTrack target_021a2c48
 #define ToggleSoundSubPanel target_021e68f0
 #define UpdateTrackSelectorSprite target_021eadfc
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern int target_021a2c48;
+extern int gMusicEditTrack;
 extern u8 target_02207820[];
 void ToggleSoundSubPanel(void *, void *), UpdateTrackSelectorSprite(void *),
     UpdateAnimationTimer(void *),
@@ -28,13 +29,13 @@ extern "C" void StartPanelScrollTracks(u8 *scene) {
   short distance;
   if (((Flags *)(scene + 0x4b98))->active == 0) {
     ToggleSoundSubPanel(scene, 0);
-    if (target_021a2c48 != 4) {
+    if (gMusicEditTrack != 4) {
       Pair pos = *(Pair *)(target_02207820 + 0x280);
       pos.y -= 112;
       *(int *)(scene + 0x4bc8) = pos.x;
       *(int *)(scene + 0x4bcc) = pos.y;
     }
-  } else if (target_021a2c48 != 4) {
+  } else if (gMusicEditTrack != 4) {
     first = scene + 0x4B6C;
     second = scene + 0x4E4C;
     third = scene + 0x4CDC;

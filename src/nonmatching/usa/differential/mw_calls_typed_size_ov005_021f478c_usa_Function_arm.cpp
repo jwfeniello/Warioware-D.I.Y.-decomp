@@ -5,6 +5,7 @@
 #define CopyTransferThreeCharCode target_021deb70
 #define GetMessageString target_0200c3cc
 #define CopyNumberSeparatorString target_021debb4
+#define gMessageBank target_021a2760
 #define IsTransferEntryRecent target_021efa98
 #define GetTransferColumn0A24 target_021f0a24
 #define GetTransferColumn0B84 target_021f0b84
@@ -55,7 +56,7 @@ extern "C" u8 *target_021a2b90;
 extern "C" s8 target_02203af8[];
 extern "C" s8 target_02203aec[];
 extern "C" u8 target_021a0b0c[];
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_020c94f4[];
 
 #define GI(g, o) (*(s32 *)((g) + (o)))
@@ -144,9 +145,9 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
     str1 = 0;
     str2 = 0;
     if (draw != 0) {
-        str0 = GetMessageString(target_021a2760, 0x700a9);
-        str1 = GetMessageString(target_021a2760, 0x700a8);
-        str2 = GetMessageString(target_021a2760, 0x700a7);
+        str0 = GetMessageString(gMessageBank, 0x700a9);
+        str1 = GetMessageString(gMessageBank, 0x700a8);
+        str2 = GetMessageString(gMessageBank, 0x700a7);
     }
     nrows = rows + (scroll != 0 ? 1 : 0);
     total = nrows * cols;

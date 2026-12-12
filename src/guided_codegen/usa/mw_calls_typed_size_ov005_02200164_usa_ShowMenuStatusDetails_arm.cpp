@@ -17,6 +17,7 @@
 #define ClearTransferContextFlags target_022003f0
 #define PlaySoundEffectAlt target_02005bb0
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define PlaySoundEffect target_02005ba4
@@ -60,13 +61,13 @@ ShowMenuStatusDetails(u8 *s, MemberCallbackRecord action) {
     snprintf(digits, 16, target_02208450, code);
     digits[15] = 0;
     SetMessageArg(msg, 6, digits);
-    ExpandTextMarkers(msg, GetMessageString(target_021a2760, 0x7006d));
+    ExpandTextMarkers(msg, GetMessageString(gMessageBank, 0x7006d));
     SetMessageArg(s + 0x28cc8, 0, *(u8 **)(msg + 4));
   } else
     SetMessageArg(s + 0x28cc8, 0, target_022082b0);
   ExpandTextMarkers(
       s + 0x28cc8,
-      GetMessageString(target_021a2760, 0x7005d + Transfer_GetWord31BC(state)));
+      GetMessageString(gMessageBank, 0x7005d + Transfer_GetWord31BC(state)));
   int message = *(int *)(s + 0x28ccc);
   u8 *window = modal ? 0 : s + 0x28610;
   u8 *style = s + 0x28b60;

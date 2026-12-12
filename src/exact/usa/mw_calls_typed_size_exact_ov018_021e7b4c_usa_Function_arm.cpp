@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleScoreGridNoteTouch_021e7b4c ov018_021e7b4c_usa_Function
+#define gMusicEditTrack target_021a2c48
 #define UpdateSoundPanelSelectionFlag target_021eb4fc
 #define _s32_div_f target_020b3f68
 #define ClampInt_021de4e0 target_021de4e0
@@ -8,6 +9,8 @@
 #define DrawScoreGridTiles target_021ea40c
 #define StartWidgetMotionDefault target_0200d75c
 #define PlaySoundEffect target_02005ba4
+#define gMusicEditSong target_021a2c50
+#define gMusicEditPatternIndex target_021a2bac
 #define IsSoundSlotEnabled target_021ec084
 #define GetTouchHistoryEntry target_02005950
 #define GetTouchYRelative_021e6d90 target_021e6d90
@@ -29,12 +32,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef signed char s8;
-typedef unsigned int u32;
 typedef int s32;
 
-#define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 #define I16(p, o) (*(s16 *)((u8 *)(p) + (o)))
-#define S8(p, o) (*(s8 *)((u8 *)(p) + (o)))
 
 extern "C" int IsSoundSlotEnabled(void *);
 extern "C" void CopyTrackSettingsFromEditor(void *);
@@ -62,13 +62,12 @@ extern "C" void UpdateNoteSelectionHighlight_021eaf3c(void *);
 extern "C" void RefreshScoreNoteSprites(void *);
 extern "C" void target_021eac94(void *);
 extern "C" u8 target_020c97d8[];
-extern "C" int target_021a2c48;
+extern "C" int gMusicEditTrack;
 struct Grid { s8 a[4][32]; s8 b[4][32]; };
 struct GridX { s8 a[4][32]; s8 b[4][32]; u8 rest[0x114 - 0x100]; };
 struct Rec { u8 pad[7]; Grid grid; u8 rest[0x114 - 0x107]; };
-extern "C" Rec *target_021a2c50;
-extern "C" int target_021a2bac;
-
+extern "C" Rec *gMusicEditSong;
+extern "C" int gMusicEditPatternIndex;
 
 struct Sub24 { u8 b[0x10]; };
 struct Entry {
@@ -118,7 +117,7 @@ struct Big {
   s32 f18;
 };
 
-#define REC() (&target_021a2c50[target_021a2bac])
+#define REC() (&gMusicEditSong[gMusicEditPatternIndex])
 #define BASE() ((u8 *)REC())
 
 extern "C" void HandleScoreGridNoteTouch_021e7b4c(Big *S, u8 *p) {
@@ -143,18 +142,18 @@ extern "C" void HandleScoreGridNoteTouch_021e7b4c(Big *S, u8 *p) {
   b = a;
   int r7 = S->col0 + a;
   ClampInt_021de4e0(&b, 0, 0x1f);
-  if (target_021a2c48 != 4) {
+  if (gMusicEditTrack != 4) {
     c = _s32_div_f(0x4a - y, 6);
     ClampInt_021de4e0(&c, 0, 0x18);
     int mode = S->mode;
-    int old = REC()->grid.a[target_021a2c48][r7];
+    int old = REC()->grid.a[gMusicEditTrack][r7];
     int r8 = c;
     switch (mode) {
     case 0:
       S->cur = r7;
       DrawScoreGridTiles(S);
       UpdateSoundPanelSelectionFlag(S);
-      REC()->grid.a[target_021a2c48][S->cur] = r8;
+      REC()->grid.a[gMusicEditTrack][S->cur] = r8;
       S->curEnt = &S->ents[S->cur];
       S->curEnt->y = -r8 * 6 + 0x48;
       if (old != -1) {
@@ -163,7 +162,7 @@ extern "C" void HandleScoreGridNoteTouch_021e7b4c(Big *S, u8 *p) {
         StartWidgetMotionDefault(&S->curEnt->anim, 8, -1, 0, 0, 0);
       }
       SetBarSpriteAndPosition(S, r8);
-      PlayMelodicTrackNote(S, 0xb, target_021a2c48, r8, 0, 0);
+      PlayMelodicTrackNote(S, 0xb, gMusicEditTrack, r8, 0, 0);
       break;
     case 1:
       if (r8 == old) {
@@ -172,7 +171,7 @@ extern "C" void HandleScoreGridNoteTouch_021e7b4c(Big *S, u8 *p) {
           CopyTrackSettingsFromEditor(S);
           S->f770 = 1;
         }
-        REC()->grid.a[target_021a2c48][r7] = -1;
+        REC()->grid.a[gMusicEditTrack][r7] = -1;
       }
       ApplySpriteOnce(S->sndB, 0x56);
       break;
@@ -190,7 +189,7 @@ extern "C" void HandleScoreGridNoteTouch_021e7b4c(Big *S, u8 *p) {
         S->cur = -1;
         return;
       }
-      GridX *g = &((GridX *)&target_021a2c50->grid)[target_021a2bac];
+      GridX *g = &((GridX *)&gMusicEditSong->grid)[gMusicEditPatternIndex];
       SwapBytes((u8 *)&g->b[r][r7], (u8 *)&g->b[0][r7]);
       S->cur = r7;
       DrawScoreGridTiles(S);
@@ -249,7 +248,7 @@ extern "C" void HandleScoreGridNoteTouch_021e7b4c(Big *S, u8 *p) {
     }
     default: {
       S->f769 = 1;
-      S->f18 = target_021a2c48;
+      S->f18 = gMusicEditTrack;
       S->st = 1;
       S->px = x;
       S->py = y;

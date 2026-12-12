@@ -7,6 +7,7 @@
 #define DrawSceneText_02201974 target_02201974
 #define UpdateTransferChoiceWidgets target_02201a5c
 #define SetTransferToggleState target_021e5cbc
+#define gMessageBank target_021a2760
 #define SetTransferPromptEnabled target_02201bec
 #define GetMessageString target_0200c3cc
 #define SetTransferDialogText target_021fc71c
@@ -20,14 +21,13 @@
 /* NAMES END */
 #pragma always_inline on
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
 struct Pair { u32 a; u32 b; };
 
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_021a2d5f[];
 struct P2 { u32 v[2]; };
 struct G5fa0 { u8 pad[0xc8]; P2 c8, d0; };
@@ -57,12 +57,8 @@ extern "C" void SetTransferToggleState(u8 *p, void *o, s32 a);
 #define U8(o) (*(u8 *)(p + (o)))
 #define U32(o) (*(u32 *)(p + (o)))
 #define S16(o) (*(s16 *)(p + (o)))
-#define G32(g, o) (*(u32 *)((g) + (o)))
 
-typedef void (*VFn)(void *);
 struct Obj1 { u8 a[0x170]; };
-struct Big { u8 pad[0x10194]; Obj1 objs[2]; };
-struct Obj2 { u8 a[0x170]; u8 b[0x170]; };
 typedef void (*VFn2)(void *, s32);
 
 extern "C" void ShowTransferPromptDialog_021e5630(u8 *p, s32 a, s32 b, s32 c)
@@ -71,7 +67,7 @@ extern "C" void ShowTransferPromptDialog_021e5630(u8 *p, s32 a, s32 b, s32 c)
         return;
     if (a != 0) {
         SetTransferPromptEnabled(p, 1, 0);
-        SetTransferDialogText(p, GetMessageString(target_021a2760, 0x70011), 0);
+        SetTransferDialogText(p, GetMessageString(gMessageBank, 0x70011), 0);
         *(P2 *)(p + 0x28d5c) = target_02205fa0.d0;
         SetTransferSlotEnabled(p, 1, 1, 0);
         *(P2 *)(p + 0x28d64) = target_02205fa0.c8;

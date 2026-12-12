@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSceneRecordMessage ov016_021e242c_usa_ShowSceneRecordMessage
+#define gMessageBank target_021a2760
 #define ExpandTextMarkers target_0200c084
 #define GetMessageString target_0200c3cc
 #define InitTextStringBuffer target_0200c034
@@ -15,7 +16,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern int target_021a2c24, target_021a2c90, target_021cb86c[];
-extern u8 target_021a2760[], target_021e61a4[];
+extern u8 gMessageBank[], target_021e61a4[];
 extern MemberCallbackRecord target_021e53f0[], target_020bfc00;
 void InitTextStringBuffer(u8 *), FreeTextStringBuffer(u8 *),
     ExpandTextMarkers(u8 *, const u8 *), SetMessageArg(u8 *, int, u8 *),
@@ -33,14 +34,14 @@ extern "C" void ShowSceneRecordMessage(u8 *s) {
   case 0:
   case 3:
     ExpandTextMarkers(
-        text, GetMessageString(target_021a2760, 0x90000 + target_021a2c90));
+        text, GetMessageString(gMessageBank, 0x90000 + target_021a2c90));
     break;
   case 2: {
     u8 number[8];
     sprintf(number, target_021e61a4,
                     target_021cb86c[target_021a2c90] + 1);
     SetMessageArg(text, 6, number);
-    ExpandTextMarkers(text, GetMessageString(target_021a2760, 0x90003));
+    ExpandTextMarkers(text, GetMessageString(gMessageBank, 0x90003));
     break;
   }
   }

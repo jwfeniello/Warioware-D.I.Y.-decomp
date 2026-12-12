@@ -20,6 +20,7 @@
 #define GetTransferMessageBuffer target_02202524
 #define GetTransferChannelStatus target_021ff998
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -48,7 +49,7 @@ extern "C" void OpenTransferStatusPrompt(u8 *s) {
   ConfigureTransferPrompt(s, 1, 1, target_02204fa0[3]);
   RequestTransferChannelItem(s, 4);
   u8 *window = IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258;
-  ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x70093), window,
+  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70093), window,
                   s + 0x28b4c);
   MemberCallbackRecord cb = target_02204fa0[46];
   cb.encodedThisAdjustment -= 112;

@@ -58,4 +58,3 @@ target_020c16fc[0].f6 = target_020c1478[0].m48;
 target_020c16fc[0].f7 = static_cast<HFn>(target_020c1478[0].m47);
 }
 
-

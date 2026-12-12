@@ -4,7 +4,7 @@
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned char u8; struct Receiver {};
-typedef int (Receiver::*Callback)(void *); struct Point {int x,y;}; extern "C" u8 target_020c1478[]; extern "C" void SetControlVisibility(void*,int),PlaySoundEffect(void*,int);
+typedef int (Receiver::*Callback)(void *); extern "C" u8 target_020c1478[]; extern "C" void SetControlVisibility(void*,int),PlaySoundEffect(void*,int);
 struct Header {char prefix[0x38];}; struct Base {int field;}; struct Scene : Header, Base {}; typedef void (Base::*BaseAction)(); typedef void (Scene::*SceneAction)();
 extern "C" void ConfirmControlWithAction128(u8 *self){
  if((*(Callback *)(self+0x188))){if(!((*(Receiver **)(self+0x154))->*(*(Callback *)(self+0x188)))(self+0x19c))return;}

@@ -3,6 +3,7 @@
 #define ProcessScriptOperandWidth target_0200b9d8
 #define IsEditorFeatureUnlocked target_022063dc
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define DrawCommandDescription target_021f4abc
 #define DrawCenteredTaggedText target_0200bea0
 #define ConstructImageBuffer target_01ff81c4
@@ -40,20 +41,20 @@ extern "C" void DrawMenuRowMessages_021f6a54(u8 *scene) {
     u8 *data = *(u8 **)(target_021cad24 + 0xb2c) + 0xbb89;
     data += 720 * *(int *)(scene + 0x2b768);
     data += 120 * i;
-    const char *text = GetMessageString(target_021a2760, 0x1401a5);
+    const char *text = GetMessageString(gMessageBank, 0x1401a5);
     int y = i * 20 + 3;
     if (i == 0) {
       if (!DrawCommandDescription(scene, 1, data + 48, i, &canvas, &surface, 122, y, 1,
                            text)) {
         int id = IsEditorFeatureUnlocked(scene) ? 0x1401a6 : 0x1401aa;
-        const char *fallbackText = GetMessageString(target_021a2760, id);
+        const char *fallbackText = GetMessageString(gMessageBank, id);
         DrawCenteredTaggedText(&canvas, 122, y, 2, fallbackText, ProcessScriptOperandWidth, 0);
       }
     } else {
       if (!target_021f3fd4(scene, 1, data, &canvas, &surface, 122, y, 1, text,
                            text)) {
         int id = IsEditorFeatureUnlocked(scene) ? 0x1401a6 : 0x1401aa;
-        const char *fallbackText = GetMessageString(target_021a2760, id);
+        const char *fallbackText = GetMessageString(gMessageBank, id);
         DrawCenteredTaggedText(&canvas, 122, y, 2, fallbackText, ProcessScriptOperandWidth, 0);
       }
     }

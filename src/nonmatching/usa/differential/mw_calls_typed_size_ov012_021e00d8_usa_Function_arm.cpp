@@ -13,6 +13,7 @@
 #define InitCanvasSurface target_01ff82f0
 #define SetEntryAnimation target_02011960
 #define SetupScrollerNoOffset target_0200f388
+#define gMessageBank target_021a2760
 #define LoadMessageBank target_0200c2e0
 #define LoadBackgroundDefault target_02007f08
 #define LoadCanvasCharFileWithFormat target_01ff8540
@@ -65,9 +66,6 @@
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define StartScreenFadeOnce target_02005f30
-#define SetPrimarySceneVariant target_021ef200
-#define SetStageLayerBlendLevel target_021ed250
-#define ShowTransferSelectionPrompt target_021ee190
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -147,7 +145,7 @@ void CheckFileExistsWhenIdle(...);
 s32 IsSceneEnabled(...);
 void StartScreenFadeOnce(...);
 
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_020c94f4[];
 extern s32 target_021a2c24;
 extern u8 target_021ef1d0[];
@@ -155,7 +153,7 @@ extern u8 target_021a0a6c[];
 extern u8 target_021ef1dc[];
 extern u8 target_021ef1e8[];
 extern u8 target_021ef1f4[];
-extern u8 SetPrimarySceneVariant[];
+extern u8 target_021ef200[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0b34[];
 extern u8 target_021a0ae4[];
@@ -182,12 +180,12 @@ extern u8 target_021ef2f8[];
 extern u8 target_021ef30c[];
 extern u8 target_021ea2d8[];
 extern u8 target_021ed7d0[];
-extern u8 SetStageLayerBlendLevel[];
+extern u8 target_021ed250[];
 extern u8 target_021ed2d0[];
 extern u8 target_021ed8d0[];
 extern u8 target_021ed350[];
 extern u8 target_021edcd0[];
-extern u8 ShowTransferSelectionPrompt[];
+extern u8 target_021ee190[];
 extern u8 target_021ea218[];
 extern u8 target_021ea3d8[];
 extern u8 target_021ee910[];
@@ -233,8 +231,8 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
 
     ReleaseSceneResources_021e18f4(s);
     InitializeScenePromptControls(s);
-    LoadMessageBank(target_021a2760, 10);
-    LoadMessageBank(target_021a2760, 11);
+    LoadMessageBank(gMessageBank, 10);
+    LoadMessageBank(gMessageBank, 11);
 
     switch (*(s16 *)(s + 0x296a)) {
     case 0:
@@ -260,7 +258,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     LoadBackgroundDefault(target_021a0a6c, 0x34, target_021ef1dc, 0);
     LoadBackgroundDefault(target_021a0a6c, 0x38, target_021ef1e8, 0);
     LoadCharacterGraphicsFile(0x34, target_021ef1f4, 0, 1);
-    LoadSceneCharResource(0x30, SetPrimarySceneVariant, 0, 1);
+    LoadSceneCharResource(0x30, target_021ef200, 0, 1);
     InitCanvasSurface(A(0x2668), 0x20, 4);
     ResetBackgroundLayers(target_021a0ad0);
     SetSceneLayerParams(target_021a0b34, 3, 0);
@@ -306,12 +304,12 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
 
     LOAD_SET(AttachSpriteWidgetWithCallbacks, 0x2894, 0x297c, target_021ea2d8, 4);
     LOAD_SET(AttachSpriteWidgetToVector, 0x2f4c, 0x3024, target_021ed7d0, 4);
-    LOAD_SET(AttachSpriteWidgetToVector, 0x35e4, 0x36bc, SetStageLayerBlendLevel, 2);
+    LOAD_SET(AttachSpriteWidgetToVector, 0x35e4, 0x36bc, target_021ed250, 2);
     LOAD_SET(AttachSpriteWidgetToVector, 0x399c, 0x3a74, target_021ed2d0, 2);
     LOAD_SET(AttachSpriteWidgetToVector, 0x3d54, 0x3e2c, target_021ed8d0, 4);
     LOAD_SET(AttachSpriteWidgetToVector, 0x43ec, 0x44c4, target_021ed350, 2);
     LOAD_SET(AttachSpriteWidgetToVector, 0x47a4, 0x487c, target_021edcd0, 0x13);
-    LOAD_SET(AttachSpriteWidgetToVector, 0x63cc, 0x64a4, ShowTransferSelectionPrompt, 0x1e);
+    LOAD_SET(AttachSpriteWidgetToVector, 0x63cc, 0x64a4, target_021ee190, 0x1e);
     LOAD_SET(AttachSpriteWidgetToVector, 0x965c, 0x9734, target_021ea218, 1);
     LOAD_SET(AttachSpriteWidgetToVector, 0x8fc4, 0x909c, target_021ea3d8, 4);
     LOAD_SET(AttachSpriteWidgetToVector, 0x997c, 0x9a54, target_021ee910, 0x23);
@@ -479,7 +477,7 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
         F32(0x1e7d4) = G32(target_021ecd00, 0x2dc) - 0x70;
     }
 
-    InitSceneMessageWindow(s, GetMessageString(target_021a2760, 0xb0005));
+    InitSceneMessageWindow(s, GetMessageString(gMessageBank, 0xb0005));
     *(u8 **)A(0x1e8ac) = SUB38;
     SetControlVisibility(A(0x1e854), 0);
     InitTempoTiming(A(0x1e838), 0);

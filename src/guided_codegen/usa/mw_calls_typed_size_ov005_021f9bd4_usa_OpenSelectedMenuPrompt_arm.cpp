@@ -18,6 +18,7 @@
 #define ExpandTextMarkers target_0200c084
 #define ShowTransferSelectionPreview target_021fae40
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -43,7 +44,7 @@ void StartAlternateTransferPromptAction(u8 *, MemberCallbackRecord),
 extern "C" void OpenSelectedMenuPrompt_021f9bd4(u8 *s) {
   CloseTransferDialog(s, 0);
   u8 *window = (IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258);
-  ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 458822), window,
+  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 458822), window,
                   s + 0x28b4c);
   MemberCallbackRecord cb0 = target_02204fa0[57];
   cb0.encodedThisAdjustment -= 112;

@@ -7,10 +7,8 @@
 #define PlaySoundEffectAlt target_02005bb0
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
-typedef unsigned int u32;
 
 extern "C" u8 target_02203c80[];
 extern "C" u8 target_020c94f4[];

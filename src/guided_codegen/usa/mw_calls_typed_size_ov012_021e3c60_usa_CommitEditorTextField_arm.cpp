@@ -13,6 +13,7 @@
 #define ResetTextEditorState target_0203b330
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -65,7 +66,7 @@ extern "C" void CommitEditorTextField(u8 *s) {
     SetAnimationActive(s + 0xcca4, 0);
     PlaySoundEffect(s + 0x285c, 8);
   } else {
-    SizePromptToText(s, s + 0x27f8, GetMessageString(target_021a2760, 0xa0014),
+    SizePromptToText(s, s + 0x27f8, GetMessageString(gMessageBank, 0xa0014),
                     608, 1, 11, 12, 20);
     ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
     ResetTextEditorState(s + 0x1e854);

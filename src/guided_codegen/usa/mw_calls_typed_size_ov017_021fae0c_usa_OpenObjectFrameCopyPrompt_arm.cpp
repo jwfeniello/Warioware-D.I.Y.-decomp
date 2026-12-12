@@ -2,7 +2,7 @@
 #define OpenObjectFrameCopyPrompt ov017_021fae0c_usa_OpenObjectFrameCopyPrompt
 #define SetControlVisibility target_0200ea20
 #define SetMessageArg target_0200c250
-#define CheckEditorLessonObjectives target_02206ca4
+#define gMessageBank target_021a2760
 #define GetObjectAnimationByte target_02030fec
 #define RenderResizedFramePreview_021fde64 target_021fde64
 #define ShowObjectAnimationFrames target_021ff4e0
@@ -29,8 +29,8 @@ struct Text {
 };
 extern "C" {
 extern CB target_02205524[], target_020bfc00;
-extern u8 target_021cad24[], CheckEditorLessonObjectives[], target_021a0ad0[],
-    target_02206dac[], target_021a0b0c[], target_021a2760[];
+extern u8 target_021cad24[], target_02206ca4[], target_021a0ad0[],
+    target_02206dac[], target_021a0b0c[], gMessageBank[];
 extern int target_021a2c64, target_021a2ba4;
 u8 GetObjectAnimationByte(u8 *, int);
 void RenderResizedFramePreview_021fde64(u8 *, int), ShowObjectAnimationFrames(u8 *, int),
@@ -51,7 +51,7 @@ extern "C" void OpenObjectFrameCopyPrompt(u8 *scene) {
   *(int *)(scene + 0xfbd4) = target_021a2ba4;
   RenderResizedFramePreview_021fde64(scene, size);
   ShowObjectAnimationFrames(scene, size);
-  LoadTwoResources(CheckEditorLessonObjectives);
+  LoadTwoResources(target_02206ca4);
   LoadScreenTilemap(target_021a0ad0, target_02206dac, 0, 0);
   FillTilemapRange(target_021a0b0c, 0);
   SetControlVisibility(scene + 0x2678, 0);
@@ -64,7 +64,7 @@ extern "C" void OpenObjectFrameCopyPrompt(u8 *scene) {
   SetMessageArg(
       &text, 3,
       GetObjectNameString(*owner, target_021a2ba4, *(int *)(scene + 0xfbd0)));
-  ExpandTextMarkers(&text, GetMessageString(target_021a2760, 0x100000));
+  ExpandTextMarkers(&text, GetMessageString(gMessageBank, 0x100000));
   OpenObjectFrameCopyPrompt_02038b48(scene, text.buffer, scene + 0x2604, 512);
   CB p53, p27, p102, p104;
   p104 = target_02205524[104];

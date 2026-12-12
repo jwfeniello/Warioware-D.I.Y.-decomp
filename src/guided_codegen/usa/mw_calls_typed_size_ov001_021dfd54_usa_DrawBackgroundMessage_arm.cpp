@@ -5,6 +5,7 @@
 #define DrawTextDefaultFont target_0208b098
 #define NNS_G2dMapScrToCharText target_0208b14c
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define MemClear target_020b68d0
 /* NAMES END */
@@ -14,7 +15,7 @@ u8 *GetGraphicsTileBase(int), *GetBackgroundMapAddress(int);
 void DrawTextDefaultFont(CharCanvas *, u8 *, int, int, int),
     NNS_G2dMapScrToCharText(u8 *, int, int, int, int, int, int, int);
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
-extern u8 target_021a0a38[], target_021a2760[];
+extern u8 target_021a0a38[], gMessageBank[];
 extern int target_021a2b88, target_021e0368[];
 const char *GetMessageString(u8 *, int);
 }
@@ -30,7 +31,7 @@ extern "C" void DrawBackgroundMessage() {
   canvas.horizontalSpacing = 0;
   canvas.verticalSpacing = 1;
   const char *text =
-      GetMessageString(target_021a2760, target_021e0368[target_021a2b88]);
+      GetMessageString(gMessageBank, target_021e0368[target_021a2b88]);
   Direction dir;
   void *font = canvas.font;
   MemClear(&dir, sizeof(dir));

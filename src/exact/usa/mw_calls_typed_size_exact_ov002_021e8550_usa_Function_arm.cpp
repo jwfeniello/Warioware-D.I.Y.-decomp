@@ -7,9 +7,8 @@
 #define GetRankedMenuRecord target_021eb42c
 #define LookupAndDrawResource target_021e8b3c
 #define DrawRankedMenuRecord target_021e8d14
-#define Thunk_DeletingDestructMicrogameScene_021ed2dc target_021ed2dc
 /* NAMES END */
-typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32;
+typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16;
 struct Dates { int w1, d1, m1, y1, w0, d0, m0, y0; };
 extern "C" {
 u8 *GetRankedMenuRecord(void *, int, int, int);
@@ -22,7 +21,7 @@ void DrawRankedMenuRecord(void *);
 extern int target_021a2c7c;
 extern int target_021a2cc0;
 extern u8 target_021a2d24[];
-extern u8 target_021ed2d0[], Thunk_DeletingDestructMicrogameScene_021ed2dc[], target_021ed2e8[], target_021ed2f4[], target_021ed300[];
+extern u8 target_021ed2d0[], target_021ed2dc[], target_021ed2e8[], target_021ed2f4[], target_021ed300[];
 }
 struct Cell { u8 pad0[0x14]; u16 h; u8 pad16[0x20 - 0x16]; u8 flags; u8 rest[0x170 - 0x21]; };
 struct Big { u8 pad0[0x6c74]; Cell objs[25]; u8 pad9064[0x913c - 0x9064]; Cell cells[20]; };
@@ -110,7 +109,7 @@ extern "C" void DrawMenuEntryDetails(Big *S)
         SetEntryAnimation(B(0x84e4), 0, 2);
         SetEntryAnimation(B(0x8654), 0, 0);
         if (!flag) {
-            DrawMenuEntryNumberSprites(S, t.y0, t.m0, t.d0, B(0x7c44), Thunk_DeletingDestructMicrogameScene_021ed2dc);
+            DrawMenuEntryNumberSprites(S, t.y0, t.m0, t.d0, B(0x7c44), target_021ed2dc);
             DrawMenuEntryNumberSprites(S, t.y1, t.m1, t.d1, B(0x87c4), target_021ed2e8);
             SetControlVisibility(B(0x87c4), 0);
             SetControlVisibility(B(0x8934), 0);

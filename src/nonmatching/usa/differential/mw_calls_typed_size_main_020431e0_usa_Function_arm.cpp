@@ -3,7 +3,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef signed int s32;
 
 struct Canvas {
   u8 *buf;

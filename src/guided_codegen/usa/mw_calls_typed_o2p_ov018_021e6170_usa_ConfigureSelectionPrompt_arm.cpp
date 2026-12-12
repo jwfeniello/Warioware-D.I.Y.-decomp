@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureSelectionPrompt_021e6170 ov018_021e6170_usa_ConfigureSelectionPrompt
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ConfigurePromptActions_02038290 target_02038290
@@ -12,7 +13,7 @@
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
     ConfigurePromptActions_02038290(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
@@ -32,7 +33,7 @@ extern "C" void ConfigureSelectionPrompt_021e6170(u8 *editor,
   *(MemberCallbackRecord *)(editor + 0x94) = target_020bfc00;
   ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
   SizePromptToText(editor, editor + 0x24fc,
-                  GetMessageString(target_021a2760, 0x120000), 768, 1, 11, 12,
+                  GetMessageString(gMessageBank, 0x120000), 768, 1, 11, 12,
                   20);
   ConfigurePromptActions_02038290(editor, 0, panelCallback(85), panelCallback(39),
                   target_020bfc00, target_020bfc00, target_020bfc00);

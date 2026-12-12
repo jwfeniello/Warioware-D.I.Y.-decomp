@@ -3,6 +3,8 @@
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
+#define gMusicSong target_021a2c1c
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
 #define SaveSongUndoSnapshotFromSource target_021f46b4
@@ -15,18 +17,18 @@ void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
 }
 
 extern "C" {
-extern u8 *target_021a2c1c, target_021a2760[];
+extern u8 *gMusicSong, gMessageBank[];
 int GetMessageString(u8 *, int);
 void SetPromptTextImmediate(u8 *, int), SaveSongUndoSnapshotFromSource(u8 *);
 }
 
 extern "C" void RefreshSoundSettingPreview_021f30a0(u8 *s) {
-  u8 **bank = &target_021a2c1c;
+  u8 **bank = &gMusicSong;
   int same;
   int i;
   u8 *buf;
   int count;
-  SetPromptTextImmediate(s, GetMessageString(target_021a2760, 1245191));
+  SetPromptTextImmediate(s, GetMessageString(gMessageBank, 1245191));
   s[0x1c5d0] = 0;
   s[0x1c5d3] = 0;
   SetSpriteAnimationIndex(s + 0xddbc, 174);

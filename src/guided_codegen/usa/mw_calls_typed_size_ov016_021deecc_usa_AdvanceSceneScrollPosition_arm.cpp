@@ -4,7 +4,6 @@
 #define UpdateSceneDisplayWindow target_021e3fdc
 /* NAMES END */
 typedef unsigned char u8;
-typedef void (*Update)(u8 *, int);
 extern "C" {
 void SetScrollScale(u8 *), UpdateSceneDisplayWindow(u8 *);
 }

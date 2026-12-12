@@ -11,6 +11,7 @@
 #define CommitSaveWithWorkerSync target_0202c25c
 #define OpenSceneActionPrompt_021e0b70 target_021e0b70
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -43,7 +44,7 @@ extern "C" void SelectProfileMenuItem(u8 *s, int index) {
   (*(int *)(s + 0x11be4)) = index;
   if (index >= 0 && index < 6) {
     SetMenuMessageTextExpanded(s + 0x23e8,
-                    GetMessageString(target_021a2760, 0x180001 + index));
+                    GetMessageString(gMessageBank, 0x180001 + index));
     SetControlVisibility(s + 0x2ea0, 1);
     MoveSpriteToObjectPos(s + 0x2ea0, s + 0x2600 + (*(int *)(s + 0x11be4)) * 368, 8,
                     4);

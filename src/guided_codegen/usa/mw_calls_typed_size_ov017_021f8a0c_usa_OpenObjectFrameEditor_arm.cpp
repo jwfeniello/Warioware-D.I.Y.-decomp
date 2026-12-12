@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenObjectFrameEditor ov017_021f8a0c_usa_OpenObjectFrameEditor
+#define gMessageBank target_021a2760
 #define GetObjectFrameTileCount target_0203127c
 #define GetObjectAnimationByte target_02030fec
 #define GetFreeObjectTileCount target_0203135c
@@ -20,7 +21,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021cad24[], target_021a2760[];
+extern u8 target_021cad24[], gMessageBank[];
 extern int target_021a2c64, target_021a2ba0, target_020c94f4[];
 int GetObjectFrameTileCount(u8 *, int), GetObjectAnimationByte(u8 *, int),
     GetFreeObjectTileCount(u8 *);
@@ -51,7 +52,7 @@ extern "C" void OpenObjectFrameEditor(u8 *scene) {
   SetGraphicsToolEnabled(scene, 0);
   CloseControlIfOpen(scene + 0xc84);
   MoveWidgetToAbsolutePositionAlt(scene + 0xa918, 0, 0, 8, 4);
-  SetModeIfChanged(scene + 0x22e4, GetMessageString(target_021a2760, 0x110000));
+  SetModeIfChanged(scene + 0x22e4, GetMessageString(gMessageBank, 0x110000));
   if (target_020c94f4[3])
     ShowControlWithParams(scene + 0xf7d8, 1, 16, 1, 1);
 }

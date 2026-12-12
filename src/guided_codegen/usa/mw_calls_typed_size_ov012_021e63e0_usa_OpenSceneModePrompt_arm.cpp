@@ -6,6 +6,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundEffect target_02005ba4
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -20,7 +21,7 @@ void ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord),
 }
 
 extern "C" void OpenSceneModePrompt_021e63e0(u8 *s) {
-  int msg = GetMessageString(target_021a2760, PickRandomSceneVariant_021e9da8(s));
+  int msg = GetMessageString(gMessageBank, PickRandomSceneVariant_021e9da8(s));
   SizePromptToText(s, s + 0x27e4, msg, 608, 1, 11, 12, 20);
   ConfigurePromptWindow_020386ec(s, s + 0x1dd24, target_020bfc00);
   SetSpriteAnimationIndex(s + 0x1ddec, 41);

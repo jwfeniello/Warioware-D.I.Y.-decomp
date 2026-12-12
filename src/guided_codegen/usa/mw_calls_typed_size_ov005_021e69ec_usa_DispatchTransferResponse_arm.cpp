@@ -14,6 +14,7 @@
 #define QueueTransferChannelRequest target_021ff5e0
 #define ReadTransferSelectionAndReply target_021e5a34
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define DrawTransferModeTilemap target_021fb9c4
 #define SetTransferPromptEnabled target_02201bec
 #define SetTransferSlotEnabled target_0220185c
@@ -26,9 +27,6 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 typedef MemberCallbackRecord CB;
-struct Widget {
-  u8 data[0x170];
-};
 extern "C" {
 extern CB target_02204fa0[];
 void DrawTransferModeTilemap(u8 *), SetTransferPromptEnabled(u8 *, int, int),
@@ -71,10 +69,10 @@ extern "C" void DispatchTransferResponse(u8 *s) {
     if (s[0x25af]) {
       s[0x25af] = 0;
       SetMessageArg(s + 0x28cc8, 0, *(int *)(s + 0x39fb0));
-      ExpandTextMarkers(s + 0x28cc8, GetMessageString(target_021a2760, 0x70039));
+      ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, 0x70039));
       ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
     } else
-      ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x7003b), s + 0x28610,
+      ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7003b), s + 0x28610,
                       s + 0x28b4c);
     CB cb = target_02204fa0[511];
     cb.encodedThisAdjustment -= 112;

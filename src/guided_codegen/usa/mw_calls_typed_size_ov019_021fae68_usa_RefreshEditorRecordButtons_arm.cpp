@@ -28,10 +28,6 @@ int CountActiveRuleEntries_0202dde8(u8 *), CountActiveRuleEntries(u8 *), IsCurre
     IsEditorRuleValueTwo(u8 *, int, int, int), IsEditorFeatureUnlocked_RuleValue(u8 *, int, int, int),
     IsEditorRuleConditionSet(u8 *, int, int, int);
 }
-struct FullRecordPanel {
-  u8 prefix[0x2b000];
-  RecordPanel state;
-};
 
 extern "C" void RefreshEditorRecordButtons(u8 *editor) {
   s32 canMoveActionForward;

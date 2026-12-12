@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowScriptChoice main_0204cac4_usa_ShowScriptChoice
 #define DynamicCast target_020b6384
+#define gMessageBank target_021a2760
 #define DrawPromptWindowFrame target_021ea640
 #define OpenScriptTextWindow target_021ebde8
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
@@ -19,7 +20,7 @@
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern u8 target_021cc99c[], target_020c27c8[], target_020c2840[],
-    target_020c165c[], target_021a2760[];
+    target_020c165c[], gMessageBank[];
 void DrawPromptWindowFrame(u8 *), OpenScriptTextWindow(u8 *, int),
     SetSoundEditorPanelFlags_021e6f48(u8 *, int), ConfigureScoreTouchRegion(u8 *);
 const char *GetMessageString(u8 *, int);
@@ -69,7 +70,7 @@ extern "C" int ShowScriptChoice(u8 *script) {
         *(u8 **)(object + 0x154) = script;
         switch (*(int *)command) {
         case 23: {
-          const char *text = GetMessageString(target_021a2760, message);
+          const char *text = GetMessageString(gMessageBank, message);
           SizePromptToText(object, *(u8 **)(script + 0x110), text,
                           *(unsigned short *)(script + 0xd8), 1, 11, 12, 20);
           ConfigurePromptActions_02038290(object, 0, target_020c22b4, target_020c2294[1],
@@ -77,7 +78,7 @@ extern "C" int ShowScriptChoice(u8 *script) {
           break;
         }
         case 24: {
-          const char *text = GetMessageString(target_021a2760, message);
+          const char *text = GetMessageString(gMessageBank, message);
           SizePromptToText(object, *(u8 **)(script + 0x110), text,
                           *(unsigned short *)(script + 0xd8), 1, 11, 12, 40);
           ConfigurePromptActions_02038340(object, 0, target_020c22a4, target_020c2294[3],

@@ -12,9 +12,6 @@ void ConstructMenuControlBase(u8 *);
 }
 
 #pragma always_inline on
-static inline void SetCallback(u8 *self, Callback cb) {
-  *(Callback *)(self + 0xe0) = *&cb;
-}
 
 extern "C" u8 *InitCallbackWidget(u8 *self) {
   ConstructMenuControlBase(self);

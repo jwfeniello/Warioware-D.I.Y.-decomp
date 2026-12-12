@@ -9,6 +9,7 @@
 #define StopSoundStreamIfActive target_020183dc
 #define CallResetPitchDetector target_02017b9c
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -27,7 +28,7 @@ void SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *
 }
 
 extern "C" void OpenProfileDialPrompt(u8 *s) {
-  int msg = GetMessageString(target_021a2760, 0x18000d);
+  int msg = GetMessageString(gMessageBank, 0x18000d);
   SetSelectionPromptLayout(s, 7, 3, 18, 18, 10, 5, 12, 6, s + 0x2514, msg, 768, 0, 1, 2,
                   11, 12);
   MemberCallbackRecord cb = target_021e17a0[11];

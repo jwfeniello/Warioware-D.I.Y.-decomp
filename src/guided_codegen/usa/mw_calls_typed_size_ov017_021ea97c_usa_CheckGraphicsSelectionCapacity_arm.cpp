@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckGraphicsSelectionCapacity ov017_021ea97c_usa_CheckGraphicsSelectionCapacity
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
 #define SetSelectionPromptLayout target_02038880
@@ -19,7 +20,7 @@
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-extern u8 target_021a2760[], *target_021cb850;
+extern u8 gMessageBank[], *target_021cb850;
 extern int target_021a2bcc, target_021a2c8c;
 unsigned GetObjectFrameTileCount(u8 *, int), GetFreeObjectTileCount(u8 *);
 void CommitCanvasRectFill(u8 *),
@@ -50,7 +51,7 @@ extern "C" void CheckGraphicsSelectionCapacity(u8 *editor,
   if (!fits) {
     PlaySoundEffect(editor + 0x2b64, 3);
     SetSelectionPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, editor + 0x2b00,
-                    GetMessageString(target_021a2760, 917505), 512, 0, 1, 2, 11,
+                    GetMessageString(gMessageBank, 917505), 512, 0, 1, 2, 11,
                     12);
     MemberCallbackRecord p64, p113;
     p113 = target_02202600[113];
@@ -65,7 +66,7 @@ extern "C" void CheckGraphicsSelectionCapacity(u8 *editor,
   SetWidgetTextFromTable(editor, control, 0);
   CommitCanvasRectFill(editor);
   SetSelectionPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, editor + 0x2b00,
-                  GetMessageString(target_021a2760, 917504), 512, 0, 1, 2, 11,
+                  GetMessageString(gMessageBank, 917504), 512, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord p132, p30, p111, p50;
   p50 = target_02202600[50];

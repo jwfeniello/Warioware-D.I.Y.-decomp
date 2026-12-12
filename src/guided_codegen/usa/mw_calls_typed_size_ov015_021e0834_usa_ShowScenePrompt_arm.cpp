@@ -3,6 +3,7 @@
 #define CompareGameRecordData target_020308d8
 #define InitPromptAnimAndPosition target_021e0a70
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
@@ -20,7 +21,7 @@ extern "C" void ShowScenePrompt(u8 *editor) {
   if (sceneState != 0) {
     InitPromptAnimAndPosition(editor);
   } else {
-    int resource = GetMessageString(target_021a2760, 3407875);
+    int resource = GetMessageString(gMessageBank, 3407875);
     SizePromptToText(editor, editor + 0x12548, resource, 512, 1, 11, 12, 20);
     MemberCallbackRecord callback0, callback1;
     callback1 = target_021e3040[33];

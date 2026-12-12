@@ -22,6 +22,7 @@
 #define SetWidgetPositionX target_0200f5e0
 #define CheckFileExistsWhenIdle target_0200604c
 #define StartScreenFadeOnce target_02005f30
+#define gMessageBank target_021a2760
 #define ReleaseSceneResources_021e1964 target_021e1964
 #define InitializeScenePromptControls target_02035678
 #define DestructSceneBase target_02003b50
@@ -62,18 +63,12 @@
 #define InitSceneScriptControls target_02039d9c
 #define InitSceneScriptSpriteControl target_02046ca8
 #define StartMenuZoom target_021eb2c8
-#define Thunk_DestructMicrogameScene_021ed31c target_021ed31c
-#define Thunk_DestructMicrogameScene_021ed33c target_021ed33c
-#define ApplySceneLayerStep_021ed69c target_021ed69c
-#define SetTrackTempoAndShowControl target_021ed61c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-
-typedef void (*VFn0)(u8 *);
 typedef void (*VFn2)(u8 *, void *, u8 *);
 
 extern "C" {
@@ -139,7 +134,7 @@ void StartMenuZoom(u8 *, s32, s32, s32);
 void CheckFileExistsWhenIdle(void *, s32);
 void StartScreenFadeOnce(void *, s32);
 
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_020c94f4[];
 extern u8 target_021f2414[];
 extern u8 target_021a0a6c[];
@@ -151,8 +146,8 @@ extern u8 target_021f2460[];
 extern u8 target_021f2474[];
 extern u8 target_021f2484[];
 extern u8 target_021f2498[];
-extern void *Thunk_DestructMicrogameScene_021ed31c[];
-extern void *Thunk_DestructMicrogameScene_021ed33c[];
+extern void *target_021ed31c[];
+extern void *target_021ed33c[];
 extern u8 target_021f24a8[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0b34[];
@@ -176,9 +171,9 @@ extern u8 target_021edcdc[];
 extern u8 target_021ee09c[];
 extern u8 target_021ee49c[];
 extern u8 target_021ed75c[];
-extern u8 ApplySceneLayerStep_021ed69c[];
+extern u8 target_021ed69c[];
 extern u8 target_021ed59c[];
-extern u8 SetTrackTempoAndShowControl[];
+extern u8 target_021ed61c[];
 extern u8 target_021ef7c0[];
 extern u8 target_021f088c[];
 extern u8 target_021f0dcc[];
@@ -217,7 +212,6 @@ struct Scene : Head, Owner {};
 struct Attr2 { u16 low : 10, mid : 2, high : 4; };
 struct Bits3 { u8 lo : 3, b3 : 1; };
 struct VS { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); };
-struct Bits8 { u8 all; };
 struct BF8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Bit0 { u8 b : 1; };
 #define OWN ((u8 *)static_cast<Owner *>((Scene *)p))
@@ -237,8 +231,8 @@ extern "C" void SceneInit_021e0124(u8 *p)
 
     ReleaseSceneResources_021e1964(p);
     InitializeScenePromptControls(p);
-    LoadMessageBank(target_021a2760, 5);
-    LoadMessageBank(target_021a2760, 6);
+    LoadMessageBank(gMessageBank, 5);
+    LoadMessageBank(gMessageBank, 6);
     DestructSceneBase(target_020c94f4);
     G32(target_020c94f4, 0x138) = 0x15;
     G32(target_020c94f4, 0x194) = 0;
@@ -288,8 +282,8 @@ extern "C" void SceneInit_021e0124(u8 *p)
     LoadSceneCharResource(0x10, target_021f2484, 0x18000, 1);
     LoadSceneCharResource(0x20, target_021f2498, 0, 1);
     for (s32 i = 0; i < 4; i++) {
-        LoadCanvasCharFileWithFormat(p + 0x24f8 + i * 0x28, Thunk_DestructMicrogameScene_021ed31c[i], 0, 1);
-        LoadCanvasCharFileWithFormat(p + 0x2598 + i * 0x28, Thunk_DestructMicrogameScene_021ed33c[i], 0, 1);
+        LoadCanvasCharFileWithFormat(p + 0x24f8 + i * 0x28, target_021ed31c[i], 0, 1);
+        LoadCanvasCharFileWithFormat(p + 0x2598 + i * 0x28, target_021ed33c[i], 0, 1);
     }
     LoadCanvasCharFileWithFormat(p + 0x2638, target_021f2460, 0, 1);
     LoadCanvasCharFileWithFormat(p + 0x2660, target_021f24a8, 0, 1);
@@ -366,7 +360,7 @@ extern "C" void SceneInit_021e0124(u8 *p)
     SetTextControl220(p + 0x170e8, p + 0x173d8);
     SetTextControl224(p + 0x170e8, p + 0x17548);
     W32(0x17398) = (u32)OWN;
-    INIT(0x170e8, 0x173d8, ApplySceneLayerStep_021ed69c, 3, 0x24e0);
+    INIT(0x170e8, 0x173d8, target_021ed69c, 3, 0x24e0);
     H16(0x170fc) = 0x44;
     H16(0x170fe) = 0x20;
     H16(0x17120) = 0x100;
@@ -376,7 +370,7 @@ extern "C" void SceneInit_021e0124(u8 *p)
     SetControlVisibility(p + 0x17a70, 0);
     InitSceneFadeAnimation(p + 0x17900);
 
-    INIT(0x17be0, 0x17cb8, SetTrackTempoAndShowControl, 2, 0x24e0);
+    INIT(0x17be0, 0x17cb8, target_021ed61c, 2, 0x24e0);
     W32(0x17c38) = (u32)OWN;
     SetControlVisibility(p + 0x17cb8, 0);
 

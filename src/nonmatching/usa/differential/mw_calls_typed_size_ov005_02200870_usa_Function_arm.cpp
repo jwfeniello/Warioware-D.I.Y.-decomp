@@ -8,6 +8,7 @@
 #define IsTransferReceiveModeActive target_021ea9f4
 #define FinishTransferAndSave target_021fc5f8
 #define Transfer_GetByte31A8 target_0202644c
+#define gMessageBank target_021a2760
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
 #define GetTransferContext_020263b8 target_020263b8
 #define IsTransferWidgetInactive target_02202b90
@@ -45,7 +46,7 @@ extern "C" {
 extern u8 target_02204fa0[];
 extern u8 *target_021a2b90;
 extern Pair target_02205090, target_02205088, target_02205068, target_020bfc00;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int MarkTransferPromptRequestAndCheckIdle(u8 *);
 u8 *GetTransferContext_020263b8(void);
 int IsTransferWidgetInactive(u8 *);
@@ -93,7 +94,7 @@ typedef void (*Fn)(u8 *);
 #define DW(o) (*(s32 *)(D + (o)))
 #define POS(p, o) ((p).x = G(o), (p).y = G((o) + 4) - 0x70)
 #define SET(a, b) ((a).x = (b).x, (a).y = (b).y)
-#define TEXT(id) GetMessageString(target_021a2760, (id))
+#define TEXT(id) GetMessageString(gMessageBank, (id))
 
 extern "C" void ov005_02200870_usa_Function(u8 *self) {
   u8 *net;

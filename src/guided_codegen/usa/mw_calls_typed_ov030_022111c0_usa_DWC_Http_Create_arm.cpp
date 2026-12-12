@@ -4,7 +4,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef char *(*Alloc)(const char *, unsigned);
-typedef void (*Free)(const char *, void *, int);
 struct Params {
   int words[7];
 };

@@ -3,6 +3,7 @@
 #define IsValidArchiveHeader target_0202da58
 #define SetAnimationActive target_0200ee2c
 #define DrawRecordSlotText target_021e2bc4
+#define gMessageBank target_021a2760
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
 #define GetMessageString target_0200c3cc
@@ -31,7 +32,7 @@ void InitPreviewDescriptor(u8 *, u8 *, int, int),
     SetAnimationActive(u8 *, int);
 }
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 void DrawRecordSlotText(u8 *, void *, u8 *), SetEntryAnimation(void *, int, int),
     SetControlVisibility(u8 *, int);
 u8 *GetMessageString(u8 *, int);
@@ -51,7 +52,7 @@ extern "C" void UpdateRecordSlotActions(u8 *s) {
       DrawRecordSlotText(s, &((Widget *)(s + 0x24b74))[i + 3], row + 28);
     } else
       DrawRecordSlotText(s, &((Widget *)(s + 0x24b74))[i + 3],
-                      GetMessageString(target_021a2760, 0x30011));
+                      GetMessageString(gMessageBank, 0x30011));
     empty = !IsValidArchiveHeader(row);
     SetEntryAnimation(&((Widget *)(s + 0x24b74))[i], 0,
                     target_021a2c34 * 6 + empty);

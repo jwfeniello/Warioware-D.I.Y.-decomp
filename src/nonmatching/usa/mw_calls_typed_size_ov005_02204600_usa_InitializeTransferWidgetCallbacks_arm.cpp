@@ -27,10 +27,6 @@ static inline void setAdjusted(MemberCallbackRecord *d, const MemberCallbackReco
   d->functionAddress = a->functionAddress;
   d->encodedThisAdjustment = a->encodedThisAdjustment - 112;
 }
-static inline MemberCallbackRecord adjustAction(MemberCallbackRecord action) {
-  action.encodedThisAdjustment -= 112;
-  return action;
-}
 
 extern "C" void __sinit_ov005_02204600() {
   *(MemberCallbackRecord *)((u8 *)target_02206c38 + 24) = target_020bfc00[0];

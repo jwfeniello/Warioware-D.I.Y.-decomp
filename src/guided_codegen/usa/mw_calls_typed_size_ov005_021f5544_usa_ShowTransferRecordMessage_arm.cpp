@@ -10,13 +10,11 @@
 #define SetTransferRecordActionButtons target_021f5a68
 #define ConfigurePromptWindow_02038600 target_02038600
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord CB;
 typedef unsigned char u8;
-struct Widget {
-  u8 data[368];
-};
 struct Store {
   u8 pad[0xf64];
   u8 list[0xb10];
@@ -40,7 +38,7 @@ extern "C" void ConfigurePromptWindow_0203812c(u8 *, u8 *, CB, CB, CB, CB);
 extern "C" void ShowTransferRecordMessage(u8 *s, int message,
                                                              CB next) {
   SetSelectionPromptLayout(s, 4, 4, 24, 15, 5, 5, 22, 13, s + 0x28b4c,
-                  GetMessageString(target_021a2760, message), 256, 4, 0, 2, 11,
+                  GetMessageString(gMessageBank, message), 256, 4, 0, 2, 11,
                   12);
   CB cb = target_02204fa0[443];
   cb.encodedThisAdjustment -= 112;

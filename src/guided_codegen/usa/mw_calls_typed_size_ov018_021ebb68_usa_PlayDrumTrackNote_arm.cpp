@@ -1,11 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayDrumTrackNote ov018_021ebb68_usa_PlayDrumTrackNote
+#define gMusicEditSong target_021a2c50
+#define gMusicEditPatternIndex target_021a2bac
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
+#define gMusicEditTrack target_021a2c48
+#define gMessageBank target_021a2760
 #define ConfigureScoreTouchRegion target_021ea214
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
@@ -17,9 +21,9 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 *target_021a2c50;
-extern int target_021a2bac, target_021a2c48;
-extern u8 target_021a2760[];
+extern u8 *gMusicEditSong;
+extern int gMusicEditPatternIndex, gMusicEditTrack;
+extern u8 gMessageBank[];
 void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int),
     SetMusicSettingSpriteFrame10C(u8 *, int), SetPromptTextImmediate(u8 *, int),
     SetSoundEditorPanelFlags_021e6f48(u8 *, int), CopyTrackSettingsFromEditor(u8 *), PlaySoundEditorOpenCloseSound(u8 *);
@@ -45,7 +49,7 @@ struct W {
 extern "C" void PlayDrumTrackNote(u8 *s, int seq, int note,
                                                      u8 animate, u8 solo) {
   NNS_SndArcPlayerStartSeqArcEx(s + 0x234ac, seq, -1, -1, 6,
-                  ((Bar *)target_021a2c50)[target_021a2bac].data[277] * 14 +
+                  ((Bar *)gMusicEditSong)[gMusicEditPatternIndex].data[277] * 14 +
                       note);
   if (solo) {
     NNS_SndPlayerSetVolume(s + 0x234ac, 127);
@@ -53,10 +57,10 @@ extern "C" void PlayDrumTrackNote(u8 *s, int seq, int note,
   } else {
     NNS_SndPlayerSetVolume(
         s + 0x234ac,
-        target_021fb128[((Bar *)target_021a2c50)[target_021a2bac].data[267]]);
+        target_021fb128[((Bar *)gMusicEditSong)[gMusicEditPatternIndex].data[267]]);
     SndPlayerSetTrackPan(
         s + 0x234ac, 65535,
-        target_021fb120[((Bar *)target_021a2c50)[target_021a2bac].data[272]]);
+        target_021fb120[((Bar *)gMusicEditSong)[gMusicEditPatternIndex].data[272]]);
   }
   int t = target_020c0b60;
   if (t == -1)

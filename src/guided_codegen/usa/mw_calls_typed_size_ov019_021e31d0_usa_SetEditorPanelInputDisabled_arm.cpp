@@ -5,11 +5,6 @@ typedef unsigned char u8;
 struct Flags {
   u8 rest : 7, disabled : 1;
 };
-struct Widget {
-  u8 pad[32];
-  Flags flags;
-  void disable(int v) { flags.disabled = v; }
-};
 
 extern "C" void SetEditorPanelInputDisabled(u8 *s,
                                                                bool value) {

@@ -19,9 +19,6 @@ struct Group {
   u8 pad[0x1200];
   Entry entries[9];
 };
-struct Block {
-  u8 bytes[0x1200];
-};
 
 extern "C" void PositionTransferScrollRows(u8 *s) {
   State *p = (State *)(target_021a2b90 + 0xf64);

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferSlotMessage ov005_021e6f8c_usa_ShowTransferSlotMessage
+#define gMessageBank target_021a2760
 #define CheckTransferSecondaryDoneAndFlag target_021fffd8
 #define GetMessageString target_0200c3cc
 #define RestoreTransferState target_021e6ec4
@@ -21,7 +22,7 @@ u8 ReadTransferSelectionAndReply(u8 *, int);
 }
 extern "C" {
 extern MemberCallbackRecord target_02204fa0[], target_02205490;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int CheckTransferSecondaryDoneAndFlag(u8 *), CheckTransferDoneAndFlag(u8 *), GetMessageString(u8 *, int);
 void RestoreTransferState(u8 *), ShowTransferSelectionPreview(u8 *, int, int, int),
     QueueTransferChannelItem(u8 *, int, u8 *, int), SelectTransferDialogSprites(u8 *, int),
@@ -41,6 +42,6 @@ extern "C" void ShowTransferSlotMessage(u8 *s) {
     (*(MemberCallbackRecord *)(s + 0x158)) = cb;
     HideTransferPromptControls(s);
     SetTransferDialogText(
-        s, GetMessageString(target_021a2760, s[0x25aa] ? 0x7000d : 0x7000e), 0);
+        s, GetMessageString(gMessageBank, s[0x25aa] ? 0x7000d : 0x7000e), 0);
   }
 }

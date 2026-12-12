@@ -4,7 +4,6 @@
 #define SetControlVisibility target_0200ea20
 #define MoveControlToControl target_0200ef78
 #define MoveSpriteToObjectPos target_0200f144
-#define CheckEditorLessonObjectives target_02206ca4
 #define GetObjectAnimationByte target_02030fec
 #define GetObjectAnimationByte16 target_02031458
 #define GetSpriteTileNumber target_0200aa84
@@ -24,12 +23,13 @@
 #define RefreshObjectAnimationSelector_021fe400 target_021fe400
 #define DestructImageBuffer target_01ff81fc
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern int target_021a2ba4, target_021a2ba0, target_021a2c64;
 extern u8 *target_021cb850;
-extern u8 CheckEditorLessonObjectives[], target_021a0ad0[], target_02206dac[],
+extern u8 target_02206ca4[], target_021a0ad0[], target_02206dac[],
     target_021a0b0c[];
 extern MemberCallbackRecord target_02205524[];
 int GetObjectAnimationByte(u8 *, int), GetObjectAnimationByte16(u8 *, int, int),
@@ -117,7 +117,7 @@ PopulateObjectAnimationSelector(u8 *s, int object,
     ((Sprite *)(button))->palette = 0;
     ((Sprite *)(icon))->palette = 0;
     u8 *name = count ? GetObjectNameString((*activeRecord), target_021a2ba4, i)
-                     : (u8 *)GetMessageString(target_021a2760, 36);
+                     : (u8 *)GetMessageString(gMessageBank, 36);
     DrawSpriteText_020376c4(s + 0x3688 + (28 + i) * 0x170, name, 1);
   } while (++i < 4);
   SetControlVisibility(s + 0x6488, *(int *)(s + 0xfbd0) != -1);
@@ -127,7 +127,7 @@ PopulateObjectAnimationSelector(u8 *s, int object,
     MoveControlToControl(s + 0x6488, button);
     MoveControlToControl(s + 0x65f8, button);
   }
-  LoadTwoResources(CheckEditorLessonObjectives);
+  LoadTwoResources(target_02206ca4);
   LoadScreenTilemap(target_021a0ad0, target_02206dac, 0, 0);
   FillTilemapRange(target_021a0b0c, 0);
   RefreshObjectAnimationSelector_021fe400(s);

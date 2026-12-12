@@ -2,6 +2,7 @@
 #define UpdateFrameSelectionControls ov019_021fb548_usa_UpdateFrameSelectionControls
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define GetObjectNameString target_02031018
 #define HasObjectAnimationFrames target_0203099c
@@ -9,7 +10,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021a2760[], *target_021cb850;
+extern u8 gMessageBank[], *target_021cb850;
 u8 *GetMessageString(u8 *, int), *GetObjectNameString(u8 *, int, int);
 int HasObjectAnimationFrames(u8 *, int, int);
 void DrawSpriteText_020376c4(u8 *, u8 *, int), SetControlVisibility(u8 *, int),

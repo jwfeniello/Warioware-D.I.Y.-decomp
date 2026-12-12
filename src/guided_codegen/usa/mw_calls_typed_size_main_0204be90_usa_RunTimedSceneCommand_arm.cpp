@@ -1,6 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RunTimedSceneCommand main_0204be90_usa_RunTimedSceneCommand
-#define SetTimedCommandValue target_021ed090
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define ReadScriptBoolean target_0204c52c
 #define DynamicCast target_020b6384
@@ -8,7 +7,7 @@
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern u8 target_020c2828[];
-void SetTimedCommandValue(u8 *, int, int);
+void target_021ed090(u8 *, int, int);
 }
 
 extern "C" int RunTimedSceneCommand(u8 *script) {
@@ -22,7 +21,7 @@ extern "C" int RunTimedSceneCommand(u8 *script) {
     if (object)
       object = DynamicCast(object, target_020c0544, target_020c2828, -1);
     if (object) {
-      SetTimedCommandValue(object, option, immediate);
+      target_021ed090(object, option, immediate);
       *(int *)(script + 12) = 0;
       script[0xd5] = 1;
       return 0;

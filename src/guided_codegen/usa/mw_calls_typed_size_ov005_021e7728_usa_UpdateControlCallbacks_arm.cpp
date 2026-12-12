@@ -12,6 +12,7 @@
 #define GetTransferMessageBuffer target_02202524
 #define StartTransferPromptAnimation target_02202800
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -40,7 +41,7 @@ extern "C" void UpdateControlCallbacks_021e7728(u8 *editor) {
                   target_020bfc00.encodedThisAdjustment);
   u8 *selectedResource = GetTransferMessageBuffer(editor, *(int *)(editor + 0x25b8));
   SetMessageArg(editor + 0x28cc8, 11, (int)selectedResource);
-  int result96 = GetMessageString(target_021a2760, 458895);
+  int result96 = GetMessageString(gMessageBank, 458895);
   ExpandTextMarkers(editor + 0x28cc8, result96);
   ShowTransferMenuPrompt(editor, *(int *)(editor + 0x28ccc), editor + 0x28610,
                   editor + 0x28b4c);
@@ -60,7 +61,7 @@ extern "C" void UpdateControlCallbacks_021e7728(u8 *editor) {
   SetTransferSlotEnabled(editor, 4, 0, 1);
   *(u8 *)(editor + 0x25de) = 0;
   SetMessageArg(editor + 0x28cc8, 0, *(int *)(editor + 0x39fb0));
-  int result424 = GetMessageString(target_021a2760, 458752);
+  int result424 = GetMessageString(gMessageBank, 458752);
   ExpandTextMarkers(editor + 0x28cc8, result424);
   SetTransferDialogText(editor, (u8 *)(*(int *)(editor + 0x28ccc)), 1);
   StartTransferPromptAction(editor, target_02205ed0);

@@ -10,39 +10,29 @@
 #define LoadCanvasTextScreen target_02043694
 #define LoadMessageEntryText target_02044b0c
 #define ComputeMessageScrollPosition target_02045c58
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
 
  LoadCanvasTextScreen();
  LoadMessageEntryText();
  AnimatePanelGuideSpriteLeft();
  AnimatePanelGuideSpriteRight();
  ComputeMessageScrollPosition();
-extern M2C_UNK target_021a2760;
+extern M2C_UNK gMessageBank;
 s32 GetMessageString();
 
 void SelectMessageEntry(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x13DC) = arg1;
     M2C_FIELD(arg0, s32 *, 0x13E0) = -1;
-    LoadMessageEntryText(arg0, GetMessageString(&target_021a2760, M2C_FIELD(arg0, s32 *, 0x13DC)));
+    LoadMessageEntryText(arg0, GetMessageString(&gMessageBank, M2C_FIELD(arg0, s32 *, 0x13DC)));
 }
 
 void SetPanelGuideModes(void *arg0, s32 arg1, s32 arg2, s32 arg3) {

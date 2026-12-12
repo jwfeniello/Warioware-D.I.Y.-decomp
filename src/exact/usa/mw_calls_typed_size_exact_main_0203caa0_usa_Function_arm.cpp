@@ -5,7 +5,6 @@
 typedef unsigned char u8;
 
 #define I32(p, o) (*(int *)((u8 *)(p) + (o)))
-#define U8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 
 extern "C" int GetUtf8SequenceLength(u8 *);
 

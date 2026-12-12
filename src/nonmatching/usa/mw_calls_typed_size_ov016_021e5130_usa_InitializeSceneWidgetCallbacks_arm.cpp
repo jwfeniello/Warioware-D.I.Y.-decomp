@@ -10,10 +10,6 @@ extern MemberCallbackRecord target_021e5990[];
 extern MemberCallbackRecord target_021e5c48[];
 extern MemberCallbackRecord target_021e5e88[];
 }
-static inline MemberCallbackRecord adjustAction(MemberCallbackRecord action) {
-  action.encodedThisAdjustment -= 112;
-  return action;
-}
 
 extern "C" void __sinit_ov016_021e5130() {
   {

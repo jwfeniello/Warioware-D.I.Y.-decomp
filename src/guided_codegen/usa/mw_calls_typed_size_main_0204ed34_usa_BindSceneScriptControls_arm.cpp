@@ -10,7 +10,6 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
-typedef void (*Bind)(u8 *, const void *, u8 *);
 extern "C" {
 extern MemberCallbackRecord target_020c28d0[];
 extern u8 target_020b86d8[];

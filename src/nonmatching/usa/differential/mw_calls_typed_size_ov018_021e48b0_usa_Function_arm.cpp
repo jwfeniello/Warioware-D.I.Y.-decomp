@@ -8,6 +8,7 @@
 #define UpdatePlayheadSprites target_021eb160
 #define SelectInstrumentEditingTab target_021e5240
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gMusicEditTrack target_021a2c48
 #define LoadResourceAtOffset target_02037c4c
 #define PlaySoundEffect target_02005ba4
 #define UpdateWidgetMotionAnimation target_02037d88
@@ -21,7 +22,6 @@
 #define ResetEditorIdleTimer target_02039d3c
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
@@ -34,7 +34,7 @@ extern u32 target_020bfc00[];
 extern u8 target_020ca010[];
 extern u8 target_021a2b3c[];
 extern s32 target_021a2c40;
-extern s32 target_021a2c48;
+extern s32 gMusicEditTrack;
 extern u8 target_02208198[];
 extern u8 target_02207dc4[];
 extern u8 target_02207820[];
@@ -173,7 +173,7 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
         self->fl168b8.on = 0;
         if (!f->fl.on)
             ToggleSoundSubPanel(self, A(0x4fbc));
-        SetSpriteAnimationIndex(A(0x51f4), (s16)(target_021a2c48 * 3 + 0x116));
+        SetSpriteAnimationIndex(A(0x51f4), (s16)(gMusicEditTrack * 3 + 0x116));
         for (i = 0; i < 0x7f; i++)
             { Widget *w = &self->widgets[i]; w->priority = 1; }
         break;
@@ -183,4 +183,3 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     HideScoreControlsWhileBusy(self);
     ResetEditorIdleTimer(self);
 }
-typedef char chk1[(int)&((Self*)0)->widgets == 0xb08c ? 1 : -1];typedef char chk2[(int)&((Self*)0)->f2b748 == 0x2b748 ? 1 : -1];

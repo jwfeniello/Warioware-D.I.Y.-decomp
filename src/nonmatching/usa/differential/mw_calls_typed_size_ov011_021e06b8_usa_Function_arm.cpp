@@ -9,12 +9,11 @@
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
 #define PositionSceneMotionSprites target_021e13f0
 #define GetEntrySpriteIndex target_021e1788
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
 typedef signed int s32;
 
 struct VObj;
@@ -48,7 +47,7 @@ void SetSpriteAnimationIndex(void *, int);
 
 extern u8 target_021e47a0[];
 extern u8 target_021a0a38[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_01ffe200[];
 extern u8 target_021e5ba0[];
 extern u8 target_021e5b94[];
@@ -82,7 +81,7 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
     text.font = target_021a0a38;
     text.a = 0;
     text.b = 1;
-    int str = GetMessageString(target_021a2760, TBL(i) + 0x3a0020);
+    int str = GetMessageString(gMessageBank, TBL(i) + 0x3a0020);
     u8 *font = text.font;
     Pair p;
     MemClear(&p, 2);

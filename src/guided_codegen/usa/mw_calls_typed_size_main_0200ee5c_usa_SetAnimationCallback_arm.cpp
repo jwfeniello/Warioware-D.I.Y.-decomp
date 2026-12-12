@@ -5,10 +5,6 @@
 typedef unsigned char u8;
 class Receiver;
 typedef void (Receiver::*Callback)(u8 *);
-struct Key {
-  unsigned short frame;
-  u8 data[10];
-};
 extern "C" void SetAnimationActive(u8 *, int);
 
 extern "C" void SetAnimationCallback(u8 *self, int first,

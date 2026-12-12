@@ -29,7 +29,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
-typedef unsigned u32;
 #define M2C_FIELD(ptr, t, k) (*(t)((u8 *)(ptr) + (k)))
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;

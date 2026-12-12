@@ -7,15 +7,11 @@
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
 #define LoadCharacterGraphicsFile target_020088e0
+#define gMessageBank target_021a2760
 #define LoadTwoResources target_0200136c
 #define LoadSceneCharResource target_0200aff0
 #define IsSceneEntryTypeSelectable target_021dffe4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetSelectionAndStopAnim target_021e7c18
-#define ConfirmAllEntriesAndPlaySound target_021e7c28
-#define SetSpriteAnimationFromGlobalOffset target_021e7c48
-#define RefreshCreationModeStatusDisplay target_021e7c8c
-#define Thunk_SceneDestructor_021e0328 target_021e0328
 #define ReleaseSceneResources target_021df424
 #define InitializeScenePromptControls target_02035678
 #define LoadMessageBank target_0200c2e0
@@ -47,7 +43,7 @@ struct V2 {
 };
 
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_020c94f4[];
 extern u8 target_021e7bd0[];
 extern u8 target_021a0a6c[];
@@ -55,19 +51,19 @@ extern u8 target_021e7bdc[];
 extern u8 target_021e7bec[];
 extern u8 target_021e7bfc[];
 extern u8 target_021e7c08[];
-extern u8 SetSelectionAndStopAnim[];
-extern u8 ConfirmAllEntriesAndPlaySound[];
+extern u8 target_021e7c18[];
+extern u8 target_021e7c28[];
 extern u8 target_021e7c38[];
 extern u8 target_021a0ad0[];
-extern u8 SetSpriteAnimationFromGlobalOffset[];
+extern u8 target_021e7c48[];
 extern u8 target_021e7c58[];
 extern u8 target_021e7c68[];
 extern u8 target_021e7c7c[];
-extern u8 RefreshCreationModeStatusDisplay[];
+extern u8 target_021e7c8c[];
 extern u8 target_021e7c98[];
 extern u8 target_021e7ca4[];
 extern u8 target_021e7cb0[];
-extern u8 Thunk_SceneDestructor_021e0328[];
+extern u8 target_021e0328[];
 extern u8 target_021e0128[];
 extern u8 target_021e2190[];
 extern u8 target_021e1ed8[];
@@ -129,7 +125,7 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
 
   ReleaseSceneResources(self);
   InitializeScenePromptControls(self);
-  LoadMessageBank(target_021a2760, 0x39);
+  LoadMessageBank(gMessageBank, 0x39);
   DestructSceneBase(target_020c94f4);
   G(0x148) = 1;
   G(0x158) = 4;
@@ -146,8 +142,8 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
   LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e7bfc, 0);
   LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e7bfc, 0);
   LoadCharacterGraphicsFile(0x14, target_021e7c08, 0, 1);
-  LoadCharacterGraphicsFile(0x24, SetSelectionAndStopAnim, 0, 1);
-  LoadCharacterGraphicsFile(0x25, ConfirmAllEntriesAndPlaySound, 0, 1);
+  LoadCharacterGraphicsFile(0x24, target_021e7c18, 0, 1);
+  LoadCharacterGraphicsFile(0x25, target_021e7c28, 0, 1);
   LoadSceneCharResource(0x10, target_021e7c38, 0, 1);
   LoadSceneCharResource(0x20, target_021e7c38, 0, 1);
   ResetBackgroundLayers(a);
@@ -155,7 +151,7 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
     a[0x10 + i * 0x14] = 1;
   for (i = 1; i < 7; i++)
     FillTilemapRange(a + i * 0x14, 0);
-  LoadScreenTilemap(a, SetSpriteAnimationFromGlobalOffset, 0, 0);
+  LoadScreenTilemap(a, target_021e7c48, 0, 0);
   LoadScreenTilemap(a + 0x28, target_021e7c58, 0, 0);
   LoadScreenTilemap(a + 0x50, target_021e7c68, 0, 0);
   LoadScreenTilemap(a + 0x64, target_021e7c7c, 0, 0);
@@ -163,12 +159,12 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
   a[0x38] = 1;
   a[0x60] = 1;
   a[0x74] = 1;
-  W(0x24c8) = LoadAndRegisterPaletteFile(self + 0x24d0, RefreshCreationModeStatusDisplay, 0);
+  W(0x24c8) = LoadAndRegisterPaletteFile(self + 0x24d0, target_021e7c8c, 0);
   W(0x24cc) = LoadAndRegisterTextureFile(self + 0x24d4, target_021e7c98, 0);
   LoadTwoResources(target_021e7ca4);
   LoadScreenTilemap(self + 0x24d8, target_021e7cb0, 0, 0);
 
-  AttachSpriteWidgetToVector(self + 0x28a4, self + 0x297c, Thunk_SceneDestructor_021e0328, 0x21, BASE,
+  AttachSpriteWidgetToVector(self + 0x28a4, self + 0x297c, target_021e0328, 0x21, BASE,
                   W(0x24d0), W(0x24d4), 0);
   AttachSpriteWidgetToVector(self + 0x58ec, self + 0x59c4, target_021e0128, 8, BASE,
                   W(0x24d0), W(0x24d4), 0);
@@ -266,7 +262,7 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
   W(0x272ec) = target_020bfc00.y;
   if (flag && !(D(0xb2c) & 0x800)) {
     SizePromptToText(self, self + 0x24d8,
-                    GetMessageString(target_021a2760, 0x390000), 0x200, 1, 0xb,
+                    GetMessageString(gMessageBank, 0x390000), 0x200, 1, 0xb,
                     0xc, 0x14);
     V2 p;
     p.x = *(s32 *)(target_021e1920 + 0xa8);

@@ -13,12 +13,10 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 
 #define F8(b, o) (*(u8 *)((u8 *)(b) + (o)))
-#define S32(b, o) (*(s32 *)((u8 *)(b) + (o)))
 #define PTR(b, o) (*(u8 **)((u8 *)(b) + (o)))
 #define SCENE (self + 0x7bc8)
 #define ENTRY(i) (self + 0x5db98 + (i) * 0x118)

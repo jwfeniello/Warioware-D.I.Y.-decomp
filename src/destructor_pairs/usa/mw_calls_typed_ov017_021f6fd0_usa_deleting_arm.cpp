@@ -5,6 +5,7 @@
 #define DestructWidget_02012898 target_02012898
 #define DestructWidgetList_02012908 target_02012908_a1
 #define DestructImageBufferC target_02008c44_a1
+#define gMessageBank target_021a2760
 #define DestroySoundHandle target_02005b70_a1
 #define DestructImageBuffer target_01ff81fc_a1
 #define FreeHeapLocked target_0200274c_a1
@@ -14,66 +15,14 @@
 #define DestructSceneControlBaseMembers target_0203553c_a2
 #define DestroySceneObject target_02045da8_a1
 #define OperatorDelete_02002878 target_02002878
-#define FreeResourceSlot target_0200c390_a2
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
 typedef unsigned int uint;
-typedef unsigned char byte;
-typedef unsigned char uchar;
-typedef unsigned short ushort;
-typedef unsigned long ulong;
-typedef signed char sbyte;
-typedef signed char schar;
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-typedef unsigned short undefined2;
 typedef unsigned int undefined4;
-typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong;
-typedef long long longlong;
-typedef int code(...);
-#define CARRY4(a,b) ((u32)(a) > ~(u32)(b))
-#define SBORROW4(a,b) (((((u32)(a)^(u32)(b))&((u32)(a)- (u32)(b)^(u32)(a)))>>31)!=0)
-#define SCARRY4(a,b) (((((u32)(a)^(u32)(b))^0xffffffffu)&((u32)(a)+(u32)(b)^(u32)(a)))>>31)
-#define LZCOUNT(x) __clz((u32)(x))
-#define SUB84(a,n) ((u32)((u64)(a)>>(8*(n))))
-#define CONCAT31(a,b) (((u32)(a)<<8)|(u8)(b))
-#define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
-#define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
-#define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-#define CONCAT12(a,b) (((u32)(u8)(a)<<16)|(u16)(b))
-#define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
-#define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
-#define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 extern "C" M2C_UNK ** target_02012908(...);
 extern "C" M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
 extern "C" s32 ** DestructMenuWidget(s32 **);
@@ -92,13 +41,12 @@ extern "C" u8 target_02205a58[];
 extern "C" u8 target_02205ac8[];
 extern "C" void * DestructSceneControlBaseMembers(void *, void *);
 extern "C" void ** DestroySceneObject(void **);
-extern "C" void FreeResourceSlot(M2C_UNK *, s32);
 extern "C" void DestroyArray(void *, s32, s32, void *);
 
 struct Object_021a2760 {
     void method_0200c390(s32);
 };
-extern "C" Object_021a2760 target_021a2760;
+extern "C" Object_021a2760 gMessageBank;
 extern "C" void OperatorDelete_02002878(void *);
 extern "C" void * DeletingDestructGraphicsEditorPanel_021f6fd0(void *arg0)
 
@@ -114,10 +62,10 @@ extern "C" void * DeletingDestructGraphicsEditorPanel_021f6fd0(void *arg0)
     FreeHeapLocked(*(int *)((int)((u8 *)arg0) + 0x24cc));
     *(undefined4 *)((int)((u8 *)arg0) + 0x24cc) = 0;
   }
-  target_021a2760.method_0200c390((s32)(0x10));
-  target_021a2760.method_0200c390((s32)(0x11));
-  target_021a2760.method_0200c390((s32)(0xe));
-  target_021a2760.method_0200c390((s32)(0xf));
+  gMessageBank.method_0200c390((s32)(0x10));
+  gMessageBank.method_0200c390((s32)(0x11));
+  gMessageBank.method_0200c390((s32)(0xe));
+  gMessageBank.method_0200c390((s32)(0xf));
   DestructMenuWidget((int **)((int)((u8 *)arg0) + 0xfbd8));
   DestructTextPanel((uint *)((int)((u8 *)arg0) + 0xf8b4));
   DestroySoundHandle((int)((u8 *)arg0) + 0xf898);

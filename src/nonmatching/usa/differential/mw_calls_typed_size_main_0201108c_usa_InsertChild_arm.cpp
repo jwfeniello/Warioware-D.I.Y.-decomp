@@ -8,12 +8,7 @@
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
 
 struct PtrVec { u8 **data; u32 size; u32 cap; };
 struct Alloc { u8 pad; };

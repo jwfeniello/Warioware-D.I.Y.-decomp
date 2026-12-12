@@ -10,7 +10,6 @@
 #define StartCursorTransition target_021e63c8
 #define SetMenuEntryStatus target_0202a478
 #define SaveData target_020401b0
-#define IsCurrentEntryFlagSet target_021ec6a8
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -26,7 +25,6 @@ void ActivateButtonAndPlaySound(u8 *, int, int, int, int),
     StartCursorTransition(u8 *, MemberCallbackRecord, int),
     SetMenuEntryStatus(u8 *, int, int, int), SaveData(u8 *);
 }
-extern "C" int IsCurrentEntryFlagSet(u8 *);
 struct Flags {
   u8 active : 1, flip : 1, other : 6;
 };
@@ -34,10 +32,6 @@ extern "C" {
 void RefreshMenuStatPanel(u8 *, int), RestartControlAnimation(u8 *, int),
     ResetMenuPanelLayout(u8 *);
 }
-struct PanelScene {
-  u8 used[0x2dc53];
-  Flags flags;
-};
 
 extern "C" void ToggleMenuPanelMode(u8 *scene, int mode) {
   ActivateButtonAndPlaySound(scene, mode, 0, ((Flags *)(scene + 0x2dc53))->flip ? 3 : 1,

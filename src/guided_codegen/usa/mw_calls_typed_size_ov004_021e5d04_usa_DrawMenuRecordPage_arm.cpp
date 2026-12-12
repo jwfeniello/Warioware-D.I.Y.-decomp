@@ -76,9 +76,6 @@ void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
 struct Flag {
   u8 on : 1;
 };
-struct Bank {
-  u8 data[20];
-};
 
 extern "C" void DrawMenuRecordPage(u8 *s, short slot,
                                                       short page) {

@@ -3,11 +3,11 @@
 #define LoadScreenTilemap target_02009380
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadCharacterGraphicsFile target_020088e0
+#define gMessageBank target_021a2760
 #define LoadPaletteFile_02007a6c target_02007a6c
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetEntryAnimation target_02011960
 #define LoadSceneResourceDefault target_02007a58
-#define ShutdownSceneAndExit_021e100c target_021e100c
 #define LoadMessageBank target_0200c2e0
 #define LoadTwoResources target_0200136c
 #define LoadSceneCharResource target_0200aff0
@@ -18,10 +18,6 @@
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ConfigurePromptWindow_02038514 target_02038514
-#define FreeSceneResources_021e0f54 target_021e0f54
-#define DeletingDestructSoundEditorScene_021e0fa0 target_021e0fa0
-#define SelectScenePaletteIfChanged target_021e1020
-#define ArrangeSoundPreviewBank target_021e037c
 #define FreeSceneBuffers target_021df56c
 #define DestructSceneBase target_02003b50
 #define ApplyDisplaySettings target_02003e9c
@@ -40,28 +36,27 @@
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_020c94f4[];
-extern "C" u8 FreeSceneResources_021e0f54[];
+extern "C" u8 target_021e0f54[];
 extern "C" u8 target_021a0a6c[];
 extern "C" u8 target_021e0f64[];
 extern "C" u8 target_021e0f78[];
 extern "C" u8 target_021e0f8c[];
-extern "C" u8 DeletingDestructSoundEditorScene_021e0fa0[];
+extern "C" u8 target_021e0fa0[];
 extern "C" u8 target_021e0fb4[];
 extern "C" u8 target_021e0fc8[];
 extern "C" u8 target_021e0fdc[];
 extern "C" u8 target_021e0ff0[];
-extern "C" u8 ShutdownSceneAndExit_021e100c[];
+extern "C" u8 target_021e100c[];
 extern "C" u8 target_021a0ad0[];
 extern "C" u8 target_021a0b20[];
 extern "C" u8 target_021a0b34[];
-extern "C" u8 SelectScenePaletteIfChanged[];
+extern "C" u8 target_021e1020[];
 extern "C" u8 target_021a0b5c[];
 extern "C" u8 target_021e1034[];
 extern "C" u8 target_021a0ae4[];
@@ -76,7 +71,7 @@ extern "C" u8 target_021e0994[];
 extern "C" u8 target_021e03b0[];
 extern "C" s32 target_021e0580[];
 extern "C" u32 target_021a2b88;
-extern "C" u32 ArrangeSoundPreviewBank[];
+extern "C" u32 target_021e037c[];
 extern "C" u8 target_021a2d24[];
 extern "C" u32 target_020bfc00[];
 extern "C" u32 target_021e0678[];
@@ -134,8 +129,8 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
     s32 r;
 
     FreeSceneBuffers(p);
-    LoadMessageBank(target_021a2760, 1);
-    LoadMessageBank(target_021a2760, 2);
+    LoadMessageBank(gMessageBank, 1);
+    LoadMessageBank(gMessageBank, 2);
     DestructSceneBase(target_020c94f4);
     GW(0x130) = 2;
     GW(0x10) = 0x13;
@@ -153,7 +148,7 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
     GW(0x170) = 3;
     GW(0x188) = 7;
     ApplyDisplaySettings(target_020c94f4);
-    LoadTwoResources(FreeSceneResources_021e0f54);
+    LoadTwoResources(target_021e0f54);
 
     r = GetSpriteShapeSizeIndex(0x14);
     LoadSceneResourceDefault(SLOT(r), target_021e0f64, 0);
@@ -164,20 +159,20 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
     r = GetSpriteShapeSizeIndex(0x24);
     LoadPaletteFile_02007a6c(SLOT(r), target_021e0f8c, 0x40, 0x40, 0xe0);
     r = GetSpriteShapeSizeIndex(0x24);
-    LoadPaletteFile_02007a6c(SLOT(r), DeletingDestructSoundEditorScene_021e0fa0, 0x100, 0x100, 0x20);
+    LoadPaletteFile_02007a6c(SLOT(r), target_021e0fa0, 0x100, 0x100, 0x20);
     r = GetSpriteShapeSizeIndex(0x24);
     LoadPaletteFile_02007a6c(SLOT(r), target_021e0fb4, 0x120, 0x120, 0x20);
 
     LoadCharacterGraphicsFile(0x14, target_021e0fc8, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e0fdc, 0, 1);
     LoadCharacterGraphicsFile(0x27, target_021e0ff0, 0, 1);
-    LoadSceneCharResource(0x10, ShutdownSceneAndExit_021e100c, 0, 1);
-    LoadSceneCharResource(0x20, ShutdownSceneAndExit_021e100c, 0, 1);
+    LoadSceneCharResource(0x10, target_021e100c, 0, 1);
+    LoadSceneCharResource(0x20, target_021e100c, 0, 1);
     ResetBackgroundLayers(target_021a0ad0);
     ReloadBackgroundPalettes(target_021a0ad0);
     SetSceneLayerParams(target_021a0b20, 3, 0);
     SetSceneLayerParams(target_021a0b34, 3, 0);
-    LoadScreenTilemap(target_021a0ad0, SelectScenePaletteIfChanged, 0, 0);
+    LoadScreenTilemap(target_021a0ad0, target_021e1020, 0, 0);
     LoadScreenTilemap(target_021a0b5c, target_021e1034, 0, 0);
     target_021a0ad0[0x10] = 1;
     target_021a0ad0[0x24] = 1;
@@ -220,7 +215,7 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
 
     s32 found = target_021a2b88 != 0;
     for (i = 0; i <= 4; i++) {
-        if (target_021a2d24[ArrangeSoundPreviewBank[i] + 0x2b1c] != 0) {
+        if (target_021a2d24[target_021e037c[i] + 0x2b1c] != 0) {
             if (!found)
                 target_021a2b88 = i;
             found = 1;
@@ -283,12 +278,12 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
         ConfigurePromptActions_02038290(p, 0, target_021e0580[0x50 / 4], target_021e0580[0x54 / 4] - 0x70,
                         target_021e0580[0], target_021e0580[1] - 0x70, z0, z1, z0, z1, z0, z1);
     } else if (target_021cad24[0xb28] != 0) {
-        r = GetMessageString(target_021a2760, 0x10008);
+        r = GetMessageString(gMessageBank, 0x10008);
         SizePromptToText(p, p + 0x2618, r, 0x200, 1, 0xb, 0xc, 0x14);
         ConfigurePromptWindow_02038514(p, target_020bfc00[0], target_020bfc00[1], target_020bfc00[0], target_020bfc00[1]);
         target_021cad24[0xb28] = 0;
     } else if (target_021cad24[0xb29] != 0) {
-        r = GetMessageString(target_021a2760, 0x10009);
+        r = GetMessageString(gMessageBank, 0x10009);
         SizePromptToText(p, p + 0x2618, r, 0x200, 1, 0xb, 0xc, 0x14);
         ConfigurePromptWindow_02038514(p, target_021e0580[0x68 / 4], target_021e0580[0x6c / 4] - 0x70,
                         target_020bfc00[0], target_020bfc00[1]);

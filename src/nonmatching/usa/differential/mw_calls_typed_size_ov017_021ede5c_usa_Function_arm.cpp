@@ -20,9 +20,7 @@
 #define ResetAnimationTimer target_021f4238
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef signed short s16;
-typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
@@ -69,7 +67,6 @@ extern "C" int ov017_021ede5c_usa_Function(u8 *self, u8 *p)
     int base = GetFreeObjectTileCount(*gp);
     int total = GetObjectFrameTileCount(*gp, target_021a2bcc);
     int cnt;
-
 
     if (total >= n && (n & 1))
         SND(0x27);

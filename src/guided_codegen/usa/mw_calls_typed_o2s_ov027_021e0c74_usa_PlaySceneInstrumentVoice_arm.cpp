@@ -1,7 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlaySceneInstrumentVoice ov027_021e0c74_usa_PlaySceneInstrumentVoice
 #define SetEntryAnimation target_02011960
-#define ResetMusicSceneGlobalsAndInit target_021e145c
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
@@ -13,18 +12,13 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 *target_021cb850, target_021e1454[], target_0219f010[];
-extern signed char ResetMusicSceneGlobalsAndInit[];
+extern signed char target_021e145c[];
 void SetEntryAnimation(u8 *, int, int),
     NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
     SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
     NNS_SndPlayerSetTrackPitch(u8 *, int, int);
 int ShiftLeft6(int, int), GetTempoScaledValue(int, int);
 }
-
-struct ChannelState {
-  u8 padding[0xd170];
-  int level;
-};
 struct AudioState {
   u8 padding[0xd12c];
   u8 handles[4][8];
@@ -57,7 +51,7 @@ extern "C" void PlaySceneInstrumentVoice(u8 *s, int track,
                     instrument / 8, note + (instrument % 8) * 25);
     NNS_SndPlayerSetVolume(((AudioState *)s)->handles[channel], level);
     SndPlayerSetTrackPan(((AudioState *)s)->handles[channel], 65535,
-                    ResetMusicSceneGlobalsAndInit[pan]);
+                    target_021e145c[pan]);
     int tempo;
     int speed;
     int pitch;

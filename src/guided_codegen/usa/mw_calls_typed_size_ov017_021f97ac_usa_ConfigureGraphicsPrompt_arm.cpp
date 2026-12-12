@@ -4,6 +4,7 @@
 #define ObjectRulesReferenceValue target_02030b3c
 #define ShowSelectionPromptMessage target_02038ab8
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 #define ConfigurePromptWindow_02038514 target_02038514
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -25,7 +26,7 @@ extern "C" void ConfigureGraphicsPrompt(u8 *editor,
                       *(int *)(target_021a2ba4), *(int *)(editor + 0xfbd0));
   if (selectionState != 0) {
     PlaySoundEffect(editor + 0x2668, 3);
-    int promptText = GetMessageString(target_021a2760, 1048581);
+    int promptText = GetMessageString(gMessageBank, 1048581);
     SizePromptToText(editor, editor + 0x2618, promptText, 512, 1, 11, 12, 20);
     ConfigurePromptWindow_02038514(editor, target_020bfc00, target_020bfc00);
   } else {

@@ -25,9 +25,6 @@ void SetEntryAnimation(u8 *, int, int), SetControlVisibility(u8 *, int),
 struct Flag {
   u8 low : 7, disabled : 1;
 };
-struct Widget {
-  u8 pad[200], image[168];
-};
 extern "C" {
 int GetObjectAnimationByte15(u8 *, int, int);
 extern short target_022010ac[];

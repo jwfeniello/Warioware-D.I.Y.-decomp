@@ -6,31 +6,20 @@
 #define SetTransferDialogTextForRecords ov005_021f15f4_usa_context
 #define GetTransferEntryCappedCounter target_021f0774
 #define SetTransferDialogText target_021fc71c
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define IsTransferRecordSetEmpty target_021efa54
 #define IsTransferTimeExpired target_021f0800
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-
  SetTransferDialogText();
-extern M2C_UNK target_021a2760;
+extern M2C_UNK gMessageBank;
 extern s32 GetMessageString();
 extern s32 IsTransferRecordSetEmpty();
 extern s32 GetTransferEntryCappedCounter();
@@ -84,6 +73,6 @@ void SetTransferDialogTextForRecords(void *arg0) {
     } else {
         var_r1 = 0x70025;
     }
-    SetTransferDialogText(arg0, GetMessageString((s32) &target_021a2760, var_r1), 0);
+    SetTransferDialogText(arg0, GetMessageString((s32) &gMessageBank, var_r1), 0);
 }
 

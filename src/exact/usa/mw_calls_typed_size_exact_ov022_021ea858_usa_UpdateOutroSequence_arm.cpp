@@ -1,6 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateOutroSequence ov022_021ea858_usa_UpdateOutroSequence
-#define SaveFlagC9BAndShowTransferPrompt target_021eb640
 #define SetControlVisibility target_0200ea20
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
@@ -17,7 +16,6 @@
 typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
-typedef unsigned int u32;
 typedef long long s64;
 
 struct StepEntry { s32 limit; s32 a; s32 b; };
@@ -28,7 +26,7 @@ extern u8 target_020c97d8[];
 extern u8 target_021a0a6c[];
 extern u8 target_021ed7f0[];
 extern u8 target_02227ed8[];
-extern StepEntry SaveFlagC9BAndShowTransferPrompt[];
+extern StepEntry target_021eb640[];
 extern StepEntry target_021eb5f0[];
 s64 _s32_div_f(s32, s32);
 s32 GetInputStateByte810(void *);
@@ -65,9 +63,9 @@ extern "C" void UpdateOutroSequence(u8 *base, s32 time)
         i = 0;
         r = REM(t, 0x1e);
         for (; i < 4; i++) {
-            if (r <= SaveFlagC9BAndShowTransferPrompt[i].limit) {
-                a = SaveFlagC9BAndShowTransferPrompt[i].a;
-                b = SaveFlagC9BAndShowTransferPrompt[i].b;
+            if (r <= target_021eb640[i].limit) {
+                a = target_021eb640[i].a;
+                b = target_021eb640[i].b;
                 break;
             }
         }
@@ -98,9 +96,9 @@ extern "C" void UpdateOutroSequence(u8 *base, s32 time)
         i = 0;
         r = REM(t - 0x166, 0x1e);
         for (; i < 4; i++) {
-            if (r <= SaveFlagC9BAndShowTransferPrompt[i].limit) {
-                a = SaveFlagC9BAndShowTransferPrompt[i].a;
-                b = SaveFlagC9BAndShowTransferPrompt[i].b;
+            if (r <= target_021eb640[i].limit) {
+                a = target_021eb640[i].a;
+                b = target_021eb640[i].b;
                 break;
             }
         }

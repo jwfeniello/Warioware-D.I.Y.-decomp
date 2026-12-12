@@ -4,7 +4,6 @@
 #define RecoveredRoutine_02080ac0 target_02080ac0
 /* NAMES END */
 typedef unsigned int u32;
-typedef int s32;
 typedef unsigned char u8;
 
 typedef void (*FreeFunc)(u8 *);

@@ -13,10 +13,6 @@ void BuildTextGlyphs(u8 *, u8 *, int, int, int, int, int, int, int, u8 *, int,
     LoadPaletteData(u8 *, int, u8 *, int, int);
 }
 
-struct Palette {
-  int fields[3];
-};
-
 extern "C" void SetRecordLabelsAndPalettes(u8 *s) {
   int secondary;
   int primary;

@@ -4,6 +4,7 @@
 #define IsEditorModeAvailable target_02206698
 #define DrawRuleParameterText target_021f668c
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConstructImageBuffer target_01ff81c4
 #define InitTextStringBuffer target_0200c034
 #define InitCanvasSurface target_01ff82f0
@@ -37,12 +38,12 @@ extern "C" void DrawMenuRowMessages_021f7188(u8 *scene) {
   for (int i = 0; i < 6; ++i) {
     u8 *data = *(u8 **)(target_021cad24 + 0xb2c) + 0xbb89;
 
-    const char *text = GetMessageString(target_021a2760, 0x1401a5);
+    const char *text = GetMessageString(gMessageBank, 0x1401a5);
     int y = i * 20 + 3;
     if (!DrawRuleParameterText(scene, 1, data + 0x2a30 + 6 * i, &canvas, 140, y, 1,
                          text, text)) {
       int id = IsEditorModeAvailable(scene) ? 0x1401a6 : 0x1401aa;
-      const char *fallbackText = GetMessageString(target_021a2760, id);
+      const char *fallbackText = GetMessageString(gMessageBank, id);
       DrawCenteredTaggedText(&canvas, 140, y, 2, fallbackText, ProcessScriptOperandWidth, 0);
     }
   }

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreSoundPanel ov018_021f0150_usa_RestoreSoundPanel
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetSoundEditorMode target_021f66a4
 #define InitSongArrangementScene target_021ed9a0
@@ -18,7 +19,7 @@
 
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 extern MemberCallbackRecord target_020bfc00;
 extern int target_021a2bfc;
@@ -42,7 +43,7 @@ extern "C" void RestoreSoundPanel(u8 *editor) {
   *(int *)(editor + 0x1c600) = *(int *)(editor + 0x1c5f8);
   ShowControlWithParams(editor + 0x1bc84, 1, 16, 1, 1);
   SizePromptToText(editor, editor + 0x2500,
-                  GetMessageString(target_021a2760, 0x160002), 544, 1, 11, 12,
+                  GetMessageString(gMessageBank, 0x160002), 544, 1, 11, 12,
                   20);
   MemberCallbackRecord p = target_0220a244[56];
   p.encodedThisAdjustment -= 112;

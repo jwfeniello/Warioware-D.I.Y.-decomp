@@ -14,9 +14,7 @@
 #define MathOp208f764ThenConvert target_0208f6e8
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef signed short s16;
-typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {

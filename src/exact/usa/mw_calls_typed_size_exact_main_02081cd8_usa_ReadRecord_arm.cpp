@@ -3,7 +3,6 @@
 #define ProcessRecord target_02081a58
 /* NAMES END */
 typedef unsigned int u32;
-typedef int s32;
 typedef unsigned char u8;
 
 typedef u8 *(*AllocFunc)(u32);

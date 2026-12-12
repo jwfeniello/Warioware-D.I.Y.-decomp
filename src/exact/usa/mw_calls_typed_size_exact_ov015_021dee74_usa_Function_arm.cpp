@@ -8,6 +8,7 @@
 #define SetControlVisibility target_0200ea20
 #define LoadSceneResourceDefault target_02007a58
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gMessageBank target_021a2760
 #define LoadTwoResources target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -16,7 +17,6 @@
 #define GetMessageString target_0200c3cc
 #define DrawRuleBackgroundPreview target_021e1088
 #define GetRuleFrameSizeCategory target_021e19c0
-#define InitEntryDetailPanel target_021e3adc
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define DestructSceneBase target_02003b50
 #define ApplyDisplaySettings target_02003e9c
@@ -47,10 +47,6 @@
 #define DrawSceneEditTextLabels_021e0d18 target_021e0d18
 #define RefreshRuleFrameIcons target_021e13f8
 #define UpdateRuleFrameControlVisibility target_021e1954
-#define FocusSelectedMenuSlot target_021e3584
-#define RefreshScenePaletteWidgets target_021e3684
-#define SizeRecordListScrollThumb target_021e3b00
-#define StartMenuCursorTransition target_021e3b28
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord CB;
@@ -121,7 +117,7 @@ extern u8 target_021a0b20[];
 extern u8 target_021a0b34[];
 extern u8 target_021a0b48[];
 extern u8 target_021a0b5c[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern s32 target_021a2c30;
 extern u8 target_021a2d24[];
 extern u32 target_021cb86c;
@@ -133,17 +129,17 @@ extern u8 target_021e2dcc[];
 extern u8 target_021e3040[];
 extern u32 target_021e3138[];
 extern u8 target_021e3204[];
-extern u8 FocusSelectedMenuSlot[];
-extern u8 RefreshScenePaletteWidgets[];
+extern u8 target_021e3584[];
+extern u8 target_021e3684[];
 extern u8 target_021e3ac4[];
 extern u8 target_021e3ad0[];
-extern u8 InitEntryDetailPanel[];
+extern u8 target_021e3adc[];
 extern u8 target_021e3ae8[];
 extern u8 target_021e3af4[];
-extern u8 SizeRecordListScrollThumb[];
+extern u8 target_021e3b00[];
 extern u8 target_021e3b0c[];
 extern u8 target_021e3b1c[];
-extern u8 StartMenuCursorTransition[];
+extern u8 target_021e3b28[];
 extern u8 target_021e3b34[];
 extern u8 target_021e3b40[];
 extern u8 target_021e3b54[];
@@ -153,7 +149,6 @@ extern u8 target_021e3b7c[];
 
 #define W(o) (*(u32 *)(p + (o)))
 #define H(o) (*(u16 *)(p + (o)))
-#define S(o) (*(s16 *)(p + (o)))
 #define B(o) (*(u8 *)(p + (o)))
 struct SceneHead { u8 head[0x38]; };
 struct SceneNode { u8 node[4]; };
@@ -164,7 +159,6 @@ struct BF { u16 lo : 10; u16 v : 2; u16 hi : 4; };
 struct Sub100 { u8 pad[0x64]; BF bf; };
 struct Ent174 { u8 pad[0x100]; Sub100 sub; u8 pad2[0x174 - 0x100 - 0x66]; };
 struct WBits { u8 a : 3; u8 b3 : 1; u8 c : 4; };
-struct Big { u8 pad[0x13f10]; s16 x; s16 y; u8 pad2[8]; WBits bits; };
 struct Wid170 { u8 pad[0x14]; s16 x; s16 y; u8 pad2[0x170 - 0x18]; };
 struct WidB { u8 pad[0x14]; s16 x; s16 y; u8 pad2[8]; WBits bits; u8 pad3[0x170 - 0x21]; };
 struct Scene15 { u8 pad[0x13efc]; WidB w[0x11]; };
@@ -179,8 +173,8 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
     InitializeScenePromptControls(p);
     { u32 *cb = (u32 *)((u8 *)&target_021cb86c + 0); W(0x21aa0) = *cb;
     LoadSaveRecordToBuffer(target_021a2d24, p + 0x24c8, 0, 7, *cb); }
-    LoadMessageBank(target_021a2760, 0x34);
-    LoadMessageBank(target_021a2760, 0x35);
+    LoadMessageBank(gMessageBank, 0x34);
+    LoadMessageBank(gMessageBank, 0x35);
     g = target_020c94f4;
     DestructSceneBase(g);
     *(u32 *)(g + 0x130) = 0;
@@ -195,8 +189,8 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
     LoadTwoResources(target_021e3ac4);
     LoadSceneResourceDefault(target_021a0a6c + 0xc * GetSpriteShapeSizeIndex(0x14), target_021e3ad0, 0);
     LoadSceneResourceDefault(target_021a0a6c + 0xc * GetSpriteShapeSizeIndex(0x24), target_021e3ad0, 0);
-    LoadSceneResourceDefault(target_021a0a6c + 0xc * GetSpriteShapeSizeIndex(0x18), InitEntryDetailPanel, 0);
-    LoadSceneResourceDefault(target_021a0a6c + 0xc * GetSpriteShapeSizeIndex(0x28), InitEntryDetailPanel, 0);
+    LoadSceneResourceDefault(target_021a0a6c + 0xc * GetSpriteShapeSizeIndex(0x18), target_021e3adc, 0);
+    LoadSceneResourceDefault(target_021a0a6c + 0xc * GetSpriteShapeSizeIndex(0x28), target_021e3adc, 0);
     LoadCharacterGraphicsFile(0x14, target_021e3ae8, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3ae8, 0, 1);
     LoadSceneCharResource(0x10, target_021e3af4, 0, 1);
@@ -218,7 +212,7 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
     FillTilemapRange(target_021a0b34, 0);
     FillTilemapRange(target_021a0b48, 0);
     FillTilemapRange(target_021a0b5c, 0);
-    LoadScreenTilemap(target_021a0ad0, SizeRecordListScrollThumb, 0, 0);
+    LoadScreenTilemap(target_021a0ad0, target_021e3b00, 0, 0);
     target_021a0ad0[0x10] = 1;
     target_021a0ad0[0x60] = 1;
     {
@@ -230,7 +224,7 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
     }
     LoadScreenTilemap(p + 0x12598, target_021e3b0c, 0, 0);
     W(0x124c8) = LoadAndRegisterPaletteFile(p + 0x124d0, target_021e3b1c, 0);
-    W(0x124cc) = LoadAndRegisterTextureFile(p + 0x124d4, StartMenuCursorTransition, 0);
+    W(0x124cc) = LoadAndRegisterTextureFile(p + 0x124d4, target_021e3b28, 0);
     LoadTwoResources(target_021e3b34);
     LoadCanvasCharFileWithFormat(p + 0x124d8, target_021e3b40, 0, 0);
     LoadScreenTilemap(p + 0x12534, target_021e3b54, 0, 0);
@@ -247,11 +241,11 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
     LoadBgPaletteSlot(0x27, 1);
 
     AttachSpriteWidgetWithCallbacks(p + 0x125b4, p + 0x1269c, target_021e1c0c, 2, BASE, W(0x124d0), W(0x124d4), 0);
-    AttachSpriteWidgetToVector(p + 0x12984, p + 0x12a5c, FocusSelectedMenuSlot, 4, BASE, W(0x124d0), W(0x124d4), 0);
+    AttachSpriteWidgetToVector(p + 0x12984, p + 0x12a5c, target_021e3584, 4, BASE, W(0x124d0), W(0x124d4), 0);
     AttachSpriteWidgetToVector(p + 0x1301c, p + 0x130f4, target_021e2dcc, 4, BASE, W(0x124d0), W(0x124d4), 0);
     AttachSpriteWidgetToVector(p + 0x136b4, p + 0x1378c, target_021e1c8c, 2, BASE, W(0x124d0), W(0x124d4), 0);
     AttachSpriteWidgetToVector(p + 0x13a6c, p + 0x13b44, target_021e1d0c, 2, BASE, W(0x124d0), W(0x124d4), 0);
-    AttachSpriteWidgetToVector(p + 0x13e24, p + 0x13efc, RefreshScenePaletteWidgets, 0x11, BASE, W(0x124d0), W(0x124d4), 0);
+    AttachSpriteWidgetToVector(p + 0x13e24, p + 0x13efc, target_021e3684, 0x11, BASE, W(0x124d0), W(0x124d4), 0);
     AttachSpriteWidgetToVector(p + 0x1576c, p + 0x15844, target_021e1d8c, 2, BASE, W(0x124d0), W(0x124d4), 0);
     AttachSpriteWidgetToVector(p + 0x15b24, p + 0x15bfc, target_021e3204, 2, BASE, W(0x124d0), W(0x124d4), 0);
     SetWidgetHandler(p + 0x125b4, BASE, static_cast<Callback>(((Action *)target_021e3040)[5]));
@@ -279,7 +273,7 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
     *(Callback *)(p + 0x16428) = static_cast<Callback>(((Action *)target_021e3040)[27]);
     *(Callback *)(p + 0x16430) = static_cast<Callback>(((Action *)target_021e3040)[9]);
     CheckScriptSceneReady(p + 0x16148);
-    InitSceneMessageWindow(p, GetMessageString(target_021a2760, 0x350000));
+    InitSceneMessageWindow(p, GetMessageString(gMessageBank, 0x350000));
     B(0x2334) = 1;
     W(0x164ac) = (u32)BASE;
     SetControlVisibility(p + 0x16454, 0);
@@ -336,14 +330,11 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
         }
         DrawRuleBackgroundPreview(p);
     }
-    r = GetMessageString(target_021a2760, target_020c0b68 + (W(0x21aa0) * 5 + 6 + 0x340000));
+    r = GetMessageString(gMessageBank, target_020c0b68 + (W(0x21aa0) * 5 + 6 + 0x340000));
     DrawSpriteText_020375f0(p + 0x13cb4, r);
     UpdateRuleFrameControlVisibility(p);
     EnableButtonAndRefresh(p + 0x13a6c);
     CheckFileExistsWhenIdle(target_020ca010, 0x10);
     StartScreenFadeOnce(target_020ca010, 0x155);
 }
-
-
-
 

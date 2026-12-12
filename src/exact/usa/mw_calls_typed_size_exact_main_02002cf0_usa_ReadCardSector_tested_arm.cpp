@@ -32,5 +32,3 @@ extern "C" int ReadCardSector(unsigned address,u8* dst,int channel,unsigned flag
   return 1;
 }
 
-
-

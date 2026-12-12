@@ -9,6 +9,7 @@
 #define FindTransferRecordSlot target_02202ae0
 #define ExpandTextMarkers target_0200c084
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define CopyTilesWithDefault target_01ff87cc
 #define ClampKeyboardValues target_0203d36c
 #define RTC_ConvertSecondToDateTime target_0209d000
@@ -24,7 +25,7 @@ extern "C" s32 NormalizeTransferMode(...);
 extern "C" s32 FindTransferRecordSlot(...);
 extern "C" s8 *ExpandTextMarkers(...);
 extern "C" s8 *GetMessageString(...);
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" s32 target_021a2b84;
 extern "C" u8 *target_021a2b90;
 extern "C" u8 *target_021a2bb8;
@@ -107,7 +108,7 @@ extern "C" void ov005_021eda80_usa_field_method_indexed_raw(u8 *arg0, int arg1, 
                 snprintf(buf2, 0x10, target_02208450, out[2]);
                 buf2[15] = 0;
                 SetMessageArg(arg0 + 0x28cc8, 2, buf2);
-                ExpandTextMarkers(arg0 + 0x28cc8, GetMessageString(target_021a2760, 0x7009a));
+                ExpandTextMarkers(arg0 + 0x28cc8, GetMessageString(gMessageBank, 0x7009a));
                 DrawSceneText_02201974(arg0, *(u8 **)(arg0 + 0x28ccc), b->x, b->y, 0x12, 1);
             }
         }

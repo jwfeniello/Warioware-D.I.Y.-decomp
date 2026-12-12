@@ -15,6 +15,7 @@
 #define SetTransferDialogText target_021fc71c
 #define PlaySoundEffectAlt target_02005bb0
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -55,7 +56,7 @@ extern "C" void ShowMenuTransferResult(u8 *s) {
     CommitSaveWithWorkerSync(target_021a2d24);
   } else
     msg = 0x70090;
-  ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, msg), s + 0x28610,
+  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, msg), s + 0x28610,
                   s + 0x28b4c);
   MemberCallbackRecord cb = target_02204fa0[499];
   cb.encodedThisAdjustment -= 112;

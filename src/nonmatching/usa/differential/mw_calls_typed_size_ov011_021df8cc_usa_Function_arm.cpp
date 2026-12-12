@@ -9,6 +9,7 @@
 #define SetSpriteAnimParams target_020118bc
 #define LoadTwoResources target_0200136c
 #define LoadSceneCharResource target_0200aff0
+#define gMessageBank target_021a2760
 #define FreeSceneResources_021e0324 target_021e0324
 #define InitializeScenePromptControls target_02035678
 #define LoadFile target_02001304
@@ -37,10 +38,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 
 #define U8(o) (*(u8 *)(self + (o)))
-#define U16(o) (*(u16 *)(self + (o)))
-#define S16(o) (*(s16 *)(self + (o)))
 #define U32(o) (*(u32 *)(self + (o)))
-#define S32(o) (*(s32 *)(self + (o)))
 #define G32(o) (*(s32 *)(target_020c94f4 + (o)))
 #define OWNER (self != 0 ? self + 0x38 : (u8 *)0)
 
@@ -49,7 +47,7 @@ typedef void (*VFn)(u8 *, int);
 extern "C" {
 extern u8 target_020c94f4[];
 extern u8 target_020ca010[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021a0a6c[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0ae4[];
@@ -138,7 +136,7 @@ void ov011_021df8cc_usa_Function(u8 *self)
     h = LoadFile(target_021e6394, 0);
     U32(0x24d8) = h;
     NNS_G2dFontInitAuto(self + 0x24dc, h);
-    LoadMessageBank(target_021a2760, 0x3a);
+    LoadMessageBank(gMessageBank, 0x3a);
     DestructSceneBase(target_020c94f4);
     G32(0x14) = 2;
     G32(0x13c) = 2;

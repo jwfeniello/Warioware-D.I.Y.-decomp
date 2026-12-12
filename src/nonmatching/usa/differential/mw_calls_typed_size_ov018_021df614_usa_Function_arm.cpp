@@ -9,7 +9,6 @@
 #define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
@@ -39,14 +38,6 @@ struct Slot {
   s16 x;
   s16 y;
   u8 pad2[0x170 - 0x18];
-};
-
-struct Anim {
-  u8 pad[0x24];
-  u8 track[0x80];
-  u32 a4;
-  u32 a8;
-  u8 pad2[0x170 - 0xac];
 };
 
 struct Scene {

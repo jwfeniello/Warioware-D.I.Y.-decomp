@@ -13,6 +13,7 @@
 #define PickRandomMessageFromBank31 target_0203a648
 #define DrawEditorPromptBackground target_02038ca0
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -70,5 +71,5 @@ extern "C" void OpenTextEditorMode(u8 *s) {
     break;
   }
   DrawEditorPromptBackground(s, s + 0x22528,
-                  GetMessageString(target_021a2760, target_021a2c34 + 0x3000e));
+                  GetMessageString(gMessageBank, target_021a2c34 + 0x3000e));
 }

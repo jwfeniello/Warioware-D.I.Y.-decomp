@@ -8,6 +8,7 @@
 #define RefreshGraphicsSelectionPreviews target_021f45f0
 #define RefreshGraphicsFramePreviews target_021f489c
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -61,7 +62,7 @@ extern "C" void OpenEditorGridPanel(u8 *s) {
   SetControlPositionAndRefresh(s + 0x19cc8, -22, -192);
   FillTilemapRange(target_021a0af8, 0);
   SetControlVisibility(s + 0xc84, 1);
-  DrawEditorPromptBackground(s, s + 0x25c4, GetMessageString(target_021a2760, 0xe001b));
+  DrawEditorPromptBackground(s, s + 0x25c4, GetMessageString(gMessageBank, 0xe001b));
   RefreshGraphicsSelectionPreviews(s);
   RefreshGraphicsFramePreviews(s, 0);
   s[0x58] &= ~128;

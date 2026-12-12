@@ -26,8 +26,6 @@ void DrawGlyphWithDefault(Builder *, int, int);
 int GetSpriteTileNumber(int);
 }
 
-#define ALL_EMPTY(p) ((p)[0] == -1 && (p)[1] == -1 && (p)[2] == -1 && (p)[3] == -1)
-
 extern "C" int DrawGlyphToImageBuffer(void *self, u8 *data, int id, int small) {
     Builder b;
     int found = 0;

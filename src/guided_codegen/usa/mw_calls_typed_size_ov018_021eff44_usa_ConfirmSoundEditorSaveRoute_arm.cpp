@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmSoundEditorSaveRoute ov018_021eff44_usa_ConfirmSoundEditorSaveRoute
 #define ShowControlWithParams target_02012198
+#define gMusicSong target_021a2c1c
 #define SetBgLayersVisibility_021f4430 target_021f4430
 #define MemCopyAsm target_020956d8
 #define CopySoundRecord target_02031e70
@@ -19,7 +20,7 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
 extern Action target_0220a244[];
-extern u8 target_021a2b75, target_021a2b6b, *target_021a2bf8, *target_021a2c1c,
+extern u8 target_021a2b75, target_021a2b6b, *target_021a2bf8, *gMusicSong,
     target_021a5d24[];
 extern int target_021a2be4, target_021a2bf4, target_021a2c9c, target_021a2bfc,
     target_021a2c20, target_021a2c08;
@@ -47,10 +48,10 @@ extern "C" void ConfirmSoundEditorSaveRoute(u8 *s) {
   }
   MemCopyAsm(target_021a2bf8, s + 0x1c9e8, 0x19e7);
   s[0x209e8] = 1;
-  CopySoundRecord(target_021a2bf8, target_021a2c1c, target_021a2bf4,
+  CopySoundRecord(target_021a2bf8, gMusicSong, target_021a2bf4,
                   target_021a2bfc);
   target_021a2c20 = target_021a2c08;
-  target_021a2c1c = target_021a2bf8;
+  gMusicSong = target_021a2bf8;
   target_021a2b6b = 0;
   ClearAndInitTrackData(target_021a5d24);
   RestartControlAnimation(s + 56, 32);

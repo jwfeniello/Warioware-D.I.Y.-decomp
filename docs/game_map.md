@@ -49,7 +49,27 @@ A name is not applied in a file where:
 - the same identifier already means something else;
 - the address is ambiguous between overlays loaded at the same address.
 
-In those cases the file keeps the `target_` name.
+In those cases the file keeps the `target_` name. Variables are named the same
+way: give the `data_XXXXXXXX` entry in the symbol file a name and run `apply`.
+
+## Editing for readability
+
+Any edit that does not change behavior is welcome: names for parameters and
+locals, struct types instead of offsets, comments. Two tools check that a
+matched function still compiles to the same code:
+
+- `python scripts/same_code.py <source>...` compiles the given files and compares
+  every function with the object the last `verify.py` run built. It takes seconds.
+- `python scripts/verify.py` rebuilds the whole ROM and checks its SHA-256.
+
+Some expressions have to stay in an unusual shape because the compiler
+produces different instructions for the obvious form. Keep those and say so in
+a comment, as in
+[RemoveDuplicateDrumNotes](../src/exact/usa/mw_calls_typed_size_exact_ov018_021eb550_usa_RemoveDuplicateDrumNotes_arm.cpp).
+
+`scripts/trim_prelude.py` removed the declarations each generated file did not
+use (types, macros and prototypes shared by every generated file), checking
+each file with `same_code.py`.
 
 ## Memory layout
 
@@ -82,11 +102,15 @@ matched to a known library source (see [libraries.md](libraries.md)).
 
 The `0x021A....` area holds the main binary's globals (bss). Globals named so far:
 
-| Address | Meaning |
-| --- | --- |
-| `021A2C1C` | Pointer to the song being edited (record song). |
-| `021A2C50` | Pointer to the pattern being edited. |
-| `021A2BAC` | Index of the pattern being edited. |
+| Address | Name | Meaning |
+| --- | --- | --- |
+| `021A2760` | `gMessageBank` | Message (text) bank used by `GetMessageString` and `LoadMessageBank`. |
+| `021A2C1C` | `gMusicSong` | Song shown in the music editor and arrangement screen. |
+| `021A2C50` | `gMusicEditSong` | Song whose patterns the note editor edits (for a record, the same song). |
+| `021A2BAC` | `gMusicEditPatternIndex` | Index of the pattern being edited. |
+| `021A2C48` | `gMusicEditTrack` | Track being edited: 0-3 melodic, 4 rhythm. |
+
+Shared types for the song data are in [include/wwdiy/music.h](../include/wwdiy/music.h).
 
 The song and pattern layout is in [diy_music_format.md](diy_music_format.md).
 

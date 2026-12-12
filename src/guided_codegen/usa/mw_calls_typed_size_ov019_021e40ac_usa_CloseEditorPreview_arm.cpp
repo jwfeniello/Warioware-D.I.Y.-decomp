@@ -35,7 +35,6 @@ int SetEditorControlByIndex(u8 *, int, int, int), NextMicrogameRandomValue(u8 *)
 void MoveSpriteToObjectPos(u8 *, u8 *, int, int), SetControlVisibility(u8 *, int),
     StartEditorObjectMotionPreview(u8 *), PlaySoundEffect(u8 *, int), ResetEditorIdleTimer(u8 *);
 }
-#define I(n) (*(int *)(s + (n)))
 struct Palette {
   int id;
   unsigned short *colors;

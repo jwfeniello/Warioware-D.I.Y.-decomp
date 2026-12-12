@@ -5,6 +5,7 @@
 #define RouteTransferPrompt target_02200620
 #define ResetTransferRecordStatistics target_02202a14
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -24,7 +25,7 @@ extern "C" void SetupScenePrompt_021eeaa0(u8 *editor) {
   if (RouteTransferPrompt(editor, target_022051b0[0], target_02205fa0[142]) != 0)
     return;
   ResetTransferRecordStatistics(editor, *(int *)(target_021a2b80));
-  ShowTransferMenuPrompt(editor, GetMessageString(target_021a2760, 458898),
+  ShowTransferMenuPrompt(editor, GetMessageString(gMessageBank, 458898),
                   editor + 0x28610, editor + 0x28b4c);
   MemberCallbackRecord pos0, pos1;
   pos1 = target_02204fa0[286];

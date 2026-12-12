@@ -10,13 +10,12 @@
 #define GetArrangementBarX target_021f44b0
 #define BuildSoundPatternBeatMasks target_021f6f18
 #define DoNothing_021f5ba0 target_021f5ba0
+#define gMusicSong target_021a2c1c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
 
 #define F8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 #define FS16(p, o) (*(s16 *)((u8 *)(p) + (o)))
@@ -35,7 +34,7 @@ extern "C" void DoNothing_021f5ba0(void *, s32);
 
 extern "C" u8 target_020c94f4[];
 extern "C" u8 target_021fef9c[];
-extern "C" u8 *target_021a2c1c;
+extern "C" u8 *gMusicSong;
 extern "C" u8 target_021a2b75;
 extern "C" s32 target_021a2c0c;
 
@@ -77,7 +76,7 @@ extern "C" void InitScorePlaybackView(u8 *a)
             FS16(a + idx * 0x170, 0x1321a) = i * 0x14 + 0x46;
         }
     }
-    FS16(a, 0xd748) = target_021a2c1c[2] * 0xc0 + 0x20;
+    FS16(a, 0xd748) = gMusicSong[2] * 0xc0 + 0x20;
     FS16(a, 0xda28) = 0x20;
     FS16(a, 0xda2a) = 0x33;
     F8(a, 0xdaf2) = 2;

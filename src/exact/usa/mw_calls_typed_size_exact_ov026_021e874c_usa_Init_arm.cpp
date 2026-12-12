@@ -5,23 +5,16 @@
 #define sprintf target_020ab084
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
-#define SetLayerBlendAlpha target_021ed220
 #define LoadTwoResources target_0200136c
 #define InitCanvasSurface target_01ff82f0
 #define FillBufferRange target_01ff8398
 #define CopyTilesWithDefault target_01ff87cc
 #define FillTilemapRange target_02008e20
 #define AttachChildToVector_02010eb0 target_02010eb0
-#define SetStageLayerBlendLevel target_021ed250
-#define StartSceneMotionTracks target_021ed280
-#define DoNothing_021ed298 target_021ed298
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-
-#define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
-#define F8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 
 extern "C" void LoadTwoResources(void *);
 extern "C" void sprintf(char *, const char *, ...);
@@ -39,7 +32,7 @@ extern "C" u8 target_021eda88[];
 extern "C" s32 target_021a2c38;
 extern "C" s32 target_021a2c78;
 extern "C" const char *target_021ed2f8[];
-extern "C" const char *SetLayerBlendAlpha[];
+extern "C" const char *target_021ed220[];
 extern "C" const char *target_021ed314[];
 extern "C" const char *target_021ed384[];
 extern "C" const char *target_021ed1a8[];
@@ -47,9 +40,9 @@ extern "C" const char *target_021ed190[];
 extern "C" const char *target_021ed208[];
 extern "C" const char *target_021ed1f0[];
 extern "C" const char *target_021ed238[];
-extern "C" const char *SetStageLayerBlendLevel[];
-extern "C" const char *StartSceneMotionTracks[];
-extern "C" const char *DoNothing_021ed298[];
+extern "C" const char *target_021ed250[];
+extern "C" const char *target_021ed280[];
+extern "C" const char *target_021ed298[];
 extern "C" u8 target_021a0b5c[];
 extern "C" u8 target_020ca010[];
 
@@ -132,11 +125,11 @@ extern "C" void Init(Self *self)
     }
 
     for (i = 0; i < 7; i++) {
-        sprintf(buf1, target_021ed2f8[i], SetLayerBlendAlpha[MODE(self)]);
+        sprintf(buf1, target_021ed2f8[i], target_021ed220[MODE(self)]);
         LoadScreenTilemap(&self->a[i], buf1, 0, 0);
     }
     for (i = 0; i < 9; i++) {
-        sprintf(buf2, target_021ed314[i], SetLayerBlendAlpha[MODE(self)]);
+        sprintf(buf2, target_021ed314[i], target_021ed220[MODE(self)]);
         LoadScreenTilemap(&self->b[i], buf2, 0, 0);
     }
     for (i = 0; i < 14; i++) {
@@ -151,9 +144,9 @@ extern "C" void Init(Self *self)
     CopyTilesWithDefault(self->grp, 0x27, 0);
     FillTilemapRange(target_021a0b5c, 0);
     self->h0 = LoadAndRegisterPaletteFile(self->r0, target_021ed238[MODE(self)], 0);
-    self->h1 = LoadAndRegisterTextureFile(self->r1, SetStageLayerBlendLevel[MODE(self)], 0);
-    self->h2 = LoadAndRegisterPaletteFile(self->r2, StartSceneMotionTracks[MODE(self)], 0);
-    self->h3 = LoadAndRegisterTextureFile(self->r3, DoNothing_021ed298[MODE(self)], 0);
+    self->h1 = LoadAndRegisterTextureFile(self->r1, target_021ed250[MODE(self)], 0);
+    self->h2 = LoadAndRegisterPaletteFile(self->r2, target_021ed280[MODE(self)], 0);
+    self->h3 = LoadAndRegisterTextureFile(self->r3, target_021ed298[MODE(self)], 0);
     switch (KIND(self)) {
     case 2: CheckFileExistsWhenIdle(target_020ca010, 0x39); break;
     case 0: CheckFileExistsWhenIdle(target_020ca010, 0x3a); break;

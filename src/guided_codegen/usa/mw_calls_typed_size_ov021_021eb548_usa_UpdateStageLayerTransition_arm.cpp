@@ -18,7 +18,6 @@
 #define LoadPaletteFromBuffer target_02007b0c
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 extern "C" {
 extern u8 target_021ee15c[], target_021a0a6c[], target_021eee54[],
     target_021ee248[];
@@ -36,13 +35,6 @@ void StartSceneSpriteRandomMove(void *), SetLayerBlendAlpha(void *, int),
     CopyTilesWithDefault(void *, int, int),
     CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 int _s32_div_f(int, int);
-}
-struct WidgetPosition {
-  short x, y;
-};
-static inline void place(WidgetPosition *w, short x, short y) {
-  w->x = x;
-  w->y = y;
 }
 
 template <class A0, class A1, class A2>

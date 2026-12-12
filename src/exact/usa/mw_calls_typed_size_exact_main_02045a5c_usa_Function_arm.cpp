@@ -10,9 +10,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef signed int s32;
 
-#define S32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 #define PTR(p, o) (*(u8 **)((u8 *)(p) + (o)))
 #define TILE_OFS(v) (((v) / 8) * 0x400 + ((v) % 8) * 32)
 

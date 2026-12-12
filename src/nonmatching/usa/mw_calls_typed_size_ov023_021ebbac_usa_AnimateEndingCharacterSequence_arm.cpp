@@ -17,13 +17,9 @@
 #define GetInputStateByte810 target_020059d8
 /* NAMES END */
 typedef unsigned char u8;
-typedef signed char s8;
 typedef short s16;
 typedef int s32;
 typedef unsigned u32;
-struct Widget {
-  u8 data[368];
-};
 extern "C" {
 extern u8 target_021ee4c8[];
 extern u8 target_022426a4[];

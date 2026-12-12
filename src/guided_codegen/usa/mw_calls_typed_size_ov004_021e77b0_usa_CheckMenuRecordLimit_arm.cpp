@@ -4,6 +4,7 @@
 #define IsStorageCategoryFull target_0202966c
 #define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ConfigurePromptWindow_02038514 target_02038514
@@ -69,7 +70,7 @@ short GetSceneSelectionIndex_021ea560(u8 *, int), GetSceneSelectionIndex_021ea4b
     GetMenuSlotValue(u8 *);
 }
 extern "C" {
-extern u8 target_021a2760[], target_020ca010[];
+extern u8 gMessageBank[], target_020ca010[];
 extern Callback target_020bfc00;
 int IsStorageCategoryFull(u8 *, int), GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
@@ -102,7 +103,7 @@ extern "C" void CheckMenuRecordLimit(u8 *s, u8 *w) {
     break;
   }
   if (warn) {
-    SizePromptToText(s, s + 0x30d8, GetMessageString(target_021a2760, 0x80197),
+    SizePromptToText(s, s + 0x30d8, GetMessageString(gMessageBank, 0x80197),
                     0x240, 1, 11, 12, 20);
     ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
     return;

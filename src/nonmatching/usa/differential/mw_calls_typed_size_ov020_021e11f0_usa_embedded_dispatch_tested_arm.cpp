@@ -27,49 +27,6 @@
 #define LoadSceneGraphicsData target_02034408
 #define SetSceneTrackPitch target_021e41c4
 #define LoadRoundSceneData target_021e490c
-#define CallWithStoredByte_021e7a94 target_021e7a94
-#define IsMicrogameTimeUp target_01ffd2b8
-#define IsSequenceBeatMinus13 target_01ffdd64
-#define IsSequenceBeatMinus9 target_01ffddbc
-#define IsSequenceBeatMinus5 target_01ffde14
-#define LoadSoundDataWhenIdle target_02005fb0
-#define LinearInterpolate target_0200c4b8
-#define ReadSceneScrollInput target_021e4870
-#define IsSpecialRoundMode target_021e4d1c
-#define ShouldFinishRound target_021e4fc8
-#define GetMessageString target_0200c3cc
-#define CopyBufferRange target_01ff87e8
-#define UpdateMicrogameInputAndSimulation target_01ffae8c
-#define SetSceneDirtyFlag target_020022b0
-#define FreeHeapLocked target_0200274c
-#define PlaySoundEffect target_02005ba4
-#define LoadPaletteResourceAt target_02007a24
-#define ScalePaletteColors target_02007d10
-#define LoadObjPaletteSlot target_020086c4
-#define SetupBgWithResource target_02008fc8
-#define SetWidgetSpritePriority target_0200a90c
-#define UpdateAnimationTimer target_0200d814
-#define RestartControlAnimation target_0200f274
-#define AttachSpriteWidgetToVector target_020114b0
-#define SetWidgetListVisibility target_020116a4
-#define SetSpriteAnimParams target_020118bc
-#define ShowControlWithParams target_02012198
-#define BuildTextGlyphs target_020123a0
-#define CommitSaveWithWorkerSync target_0202c25c
-#define ActivateButtonAndPlaySound target_02037bd4
-#define ReleaseHandle_0208c230 target_0208c230
-#define sprintf target_020ab084
-#define MemClear target_020b68d0
-#define SetSceneTimerFields target_021e089c
-#define ResetScenePosition target_021e32a8
-#define SetupSceneObjects target_021e32fc
-#define StartSceneRound target_021e3cc0
-#define ResetNextScenePosition target_021e3fbc
-#define ResetConditionalScenePosition target_021e4034
-#define UpdatePaletteCycleAnimation target_021e45ac
-#define InsertRoundScore target_021e4794
-#define ResetRecordBuffer_021e4e04 target_021e4e04
-#define SelectNextRoundEntry target_021e4e28
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -77,44 +34,16 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
 typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK *target_021a2c54;
-extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_021a0a78;
-extern M2C_UNK target_021a0a84;
-extern M2C_UNK target_021a0a90;
-extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021a0b0c;
 extern M2C_UNK target_021a0b20;
-extern M2C_UNK target_021a0b48;
 extern M2C_UNK target_021a0b5c;
-extern M2C_UNK target_021a2b3c;
-extern M2C_UNK target_021a57a6;
 extern M2C_UNK target_021a5d24;
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_021e77e0;
@@ -123,87 +52,37 @@ extern s32 target_020c97d8;
 extern s32 target_020ca010;
 extern s32 target_021a0a6c;
 extern s32 target_021a0ad0;
-extern s32 target_021a2760;
-extern s32 target_021a2c44;
 extern s32 target_021a2d24;
-extern s32 target_021e790c;
-extern s32 CallWithStoredByte_021e7a94;
-extern s32 target_021e8074;
 extern u32 target_021a2c38;
 extern u32 target_021a2c78;
-extern u32 target_021a2c80;
 extern "C" u64 target_020b3f68_pair(...);
-extern void *target_021a2c6c;
-extern "C" s32 IsMicrogameTimeUp(...);
-extern "C" s32 IsSequenceBeatMinus13(...);
-extern "C" s32 IsSequenceBeatMinus9(...);
-extern "C" s32 IsSequenceBeatMinus5(...);
-extern "C" s32 LoadSoundDataWhenIdle(...);
 extern "C" s32 GetSpriteShapeSizeIndex(...);
-extern "C" s32 LinearInterpolate(...);
 extern "C" s32 OS_CreateThread(...);
 extern "C" s32 WakeThreadIfNotDone(...);
 extern "C" s32 OS_IsThreadTerminated(...);
 extern "C" s32 WakeThreadLocked(...);
 extern "C" s32 _s32_div_f(...);
 extern "C" s32 HasCurrentRoundEntryValue(...);
-extern "C" s32 ReadSceneScrollInput(...);
 extern "C" s32 GetSceneRoundValue(...);
-extern "C" s32 IsSpecialRoundMode(...);
-extern "C" s32 ShouldFinishRound(...);
-extern "C" s8 * GetMessageString(...);
 extern "C" u8 GetMenuEntryStatus(...);
 extern "C" void CopyTilesWithDefault(...);
-extern "C" void CopyBufferRange(...);
 extern "C" void CallChildVirtual24(...);
-extern "C" void UpdateMicrogameInputAndSimulation(...);
-extern "C" void SetSceneDirtyFlag(...);
-extern "C" void FreeHeapLocked(...);
 extern "C" void ApplySpriteIfEnabled(...);
-extern "C" void PlaySoundEffect(...);
 extern "C" void PlaySoundEffectAlt(...);
 extern "C" void ReloadSlotSound(...);
-extern "C" void LoadPaletteResourceAt(...);
 extern "C" void SetupSpriteWithResource(...);
-extern "C" void ScalePaletteColors(...);
-extern "C" void LoadObjPaletteSlot(...);
 extern "C" void SetSceneLayerParams(...);
 extern "C" void FillTilemapRange(...);
 extern "C" void LoadTileResourceAt(...);
-extern "C" void SetupBgWithResource(...);
-extern "C" void SetWidgetSpritePriority(...);
 extern "C" void SetSpriteAnimationIndex(...);
-extern "C" void UpdateAnimationTimer(...);
 extern "C" void SetControlVisibility(...);
-extern "C" void RestartControlAnimation(...);
 extern "C" void AttachChildToVector_02010eb0(...);
-extern "C" void AttachSpriteWidgetToVector(...);
-extern "C" void SetWidgetListVisibility(...);
-extern "C" void SetSpriteAnimParams(...);
-extern "C" void ShowControlWithParams(...);
-extern "C" void BuildTextGlyphs(...);
 extern "C" void SetMenuEntryStatus(...);
 extern "C" void SetDailyRecordEntry(...);
-extern "C" void CommitSaveWithWorkerSync(...);
 extern "C" void ProcessField116C(...);
 extern "C" void LoadSceneGraphicsData(...);
-extern "C" void ActivateButtonAndPlaySound(...);
-extern "C" void ReleaseHandle_0208c230(...);
-extern "C" void sprintf(...);
-extern "C" void MemClear(...);
-extern "C" void SetSceneTimerFields(...);
-extern "C" void ResetScenePosition(...);
-extern "C" void SetupSceneObjects(...);
-extern "C" void StartSceneRound(...);
-extern "C" void ResetNextScenePosition(...);
-extern "C" void ResetConditionalScenePosition(...);
 extern "C" void SetSceneTrackPitch(...);
-extern "C" void UpdatePaletteCycleAnimation(...);
-extern "C" void InsertRoundScore(...);
 extern "C" void LoadRoundSceneData(...);
-extern "C" void ResetRecordBuffer_021e4e04(...);
-extern "C" void SelectNextRoundEntry(...);
-
 
 struct MethodTable50 {
     virtual void reserved_0();

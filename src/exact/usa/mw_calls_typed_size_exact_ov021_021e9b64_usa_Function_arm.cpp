@@ -35,7 +35,6 @@ extern u8 target_01ffe200[];
 extern s16 target_020ba9c0[];
 }
 
-
 struct Anim { u8 p0[0xc]; s32 d4; s32 d8; s16 dc; u8 p1[0x34 - 0x16]; };
 struct Obj {
     u8 p0[0x14]; s16 x; s16 y; u8 p1[0xc8 - 0x18];

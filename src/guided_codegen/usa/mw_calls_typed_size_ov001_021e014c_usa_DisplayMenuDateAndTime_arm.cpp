@@ -3,7 +3,7 @@
 #define MemClear target_020b68d0
 #define SetMessageArg target_0200c250
 #define sprintf target_020ab084
-#define SetupPrompt_021e10ac target_021e10ac
+#define gMessageBank target_021a2760
 #define GetDateTimeFields target_0200131c
 #define InitTextStringBuffer target_0200c034
 #define ExpandTextMarkers target_0200c084
@@ -15,7 +15,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021a2760[], SetupPrompt_021e10ac[], target_021e10b0[];
+extern u8 gMessageBank[], target_021e10ac[], target_021e10b0[];
 void MemClear(u8 *, int),
     GetDateTimeFields(int, int *, int *, int *, int *), InitTextStringBuffer(u8 *),
     SetMessageArg(u8 *, int, u8 *), ExpandTextMarkers(u8 *, u8 *),
@@ -43,17 +43,17 @@ extern "C" void DisplayMenuDateAndTime(u8 *s) {
     minute = time[1];
   }
   InitTextStringBuffer(message);
-  sprintf(yr, SetupPrompt_021e10ac, year + 2000);
-  sprintf(mo, SetupPrompt_021e10ac, month);
-  sprintf(dy, SetupPrompt_021e10ac, day);
-  sprintf(hr, SetupPrompt_021e10ac, hour);
+  sprintf(yr, target_021e10ac, year + 2000);
+  sprintf(mo, target_021e10ac, month);
+  sprintf(dy, target_021e10ac, day);
+  sprintf(hr, target_021e10ac, hour);
   sprintf(mn, target_021e10b0, minute);
   SetMessageArg(message, 6, yr);
   SetMessageArg(message, 7, mo);
   SetMessageArg(message, 13, dy);
   SetMessageArg(message, 14, hr);
   SetMessageArg(message, 15, mn);
-  ExpandTextMarkers(message, GetMessageString(target_021a2760, 0x10005));
+  ExpandTextMarkers(message, GetMessageString(gMessageBank, 0x10005));
   SizePromptToText(s, s + 0x2618, *(u8 **)(message + 4), 512, 1, 11, 12, 20);
   FreeTextStringBuffer(message);
 }

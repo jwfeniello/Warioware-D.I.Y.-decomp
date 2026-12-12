@@ -1,5 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSoundSelectionPrompt_021e5be4 ov018_021e5be4_usa_ShowSoundSelectionPrompt
+#define gMusicEditSong target_021a2c50
+#define gMusicEditPatternIndex target_021a2bac
+#define gMusicEditTrack target_021a2c48
+#define gMessageBank target_021a2760
 #define IsSoundSlotEnabled target_021ec084
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -16,8 +20,8 @@
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00, target_02207820[];
-extern u8 target_021a2760[], *target_021a2c50;
-extern int target_021a2bac, target_021a2c48;
+extern u8 gMessageBank[], *gMusicEditSong;
+extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern short target_0220839a[], target_0220839c[];
 int IsSoundSlotEnabled(u8 *), GetMessageString(u8 *, int);
 void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), SetMusicSettingSpriteFrame107(u8 *, int),
@@ -38,12 +42,12 @@ extern "C" void ShowSoundSelectionPrompt_021e5be4(u8 *editor,
   ActivateButtonAndPlaySound(editor, control, 0, 0, 0);
   SetMusicSettingSpriteFrame107(editor, 1);
   int selection =
-      (target_021a2c50 + target_021a2bac * 0x114 + target_021a2c48)[263] + 2;
+      (gMusicEditSong + gMusicEditPatternIndex * 0x114 + gMusicEditTrack)[263] + 2;
   SetWidgetTextFromTable(editor, editor + 132148 + selection * 0x170, 0);
   *(int *)(editor + 0x2b76c) =
-      (target_021a2c50 + target_021a2bac * 0x114 + target_021a2c48)[263];
+      (gMusicEditSong + gMusicEditPatternIndex * 0x114 + gMusicEditTrack)[263];
   SetSelectionPromptLayout(editor, 6, 4, 20, 16, 8, 6, 16, 2, editor + 0x24fc,
-                  GetMessageString(target_021a2760, 1179659), 768, 0, 1, 2, 11,
+                  GetMessageString(gMessageBank, 1179659), 768, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord p1, p0;
   p0 = target_02207820[90];

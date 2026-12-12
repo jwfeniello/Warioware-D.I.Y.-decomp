@@ -12,29 +12,20 @@
 #define PrepareSongEditorExit ov018_021f7690_usa_m2c
 #define IsArrangementMode1 ov018_021f7940_usa_m2c
 #define IsSoundOptionFlag4Clear ov018_021f79c0_usa_m2c
+#define gMusicSong target_021a2c1c
 #define RequestSceneMode target_02002298
 #define SetSpriteAnimation target_02002288
 #define ClearSlotFlag target_02031f8c
 #define SaveSongUndoSnapshot target_021f4584
+#define gMusicEditPatternIndex target_021a2bac
+#define gMusicEditSong target_021a2c50
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
 
  SetSpriteAnimation();
  RequestSceneMode();
@@ -54,17 +45,17 @@ extern s8 target_020c0b55;
 extern s8 target_020c0b56;
 extern s8 target_021a2b67;
 extern s8 target_021a2b68;
-extern u32 target_021a2bac;
+extern u32 gMusicEditPatternIndex;
 extern u32 target_021a2bfc;
-extern u8 *target_021a2c1c;
-extern u8 *target_021a2c50;
+extern u8 *gMusicSong;
+extern u8 *gMusicEditSong;
 extern u8 target_021a2b60;
 extern u8 target_021a2b6a;
 extern u8 target_021a2b75;
 s32 target_021f7928();
 
 s32 IsArrangementModeAtMost2(void) {
-    if ((u32) M2C_FIELD(target_021a2c1c, u8 *, 6) <= 2U) {
+    if ((u32) M2C_FIELD(gMusicSong, u8 *, 6) <= 2U) {
         return 1;
     }
     return 0;
@@ -85,7 +76,7 @@ s32 GetCurrentSoundSelectionValue(void) {
     if ((target_021f7928() != 0) && (target_021a2b75 == 0)) {
         return (s32) target_021a2b60;
     }
-    return (s32) *target_021a2c1c;
+    return (s32) *gMusicSong;
 }
 
 void ExitMusicEditorToSceneMode4_Style5_Flag1(void *arg0) {
@@ -110,7 +101,7 @@ u8 GetCurrentSoundSelectionByte(void) {
     if ((target_021f7928() != 0) && (target_021a2b75 == 0)) {
         return target_021a2b6a;
     }
-    return M2C_FIELD(target_021a2c1c, u8 *, 1);
+    return M2C_FIELD(gMusicSong, u8 *, 1);
 }
 
 s32 IsSoundOptionFlag3Clear(void) {
@@ -120,7 +111,7 @@ s32 IsSoundOptionFlag3Clear(void) {
     if (target_021a2c24 == 1) {
         return 0;
     }
-    if (M2C_FIELD(target_021a2c1c, u8 *, 3) == 0) {
+    if (M2C_FIELD(gMusicSong, u8 *, 3) == 0) {
         return 1;
     }
     return 0;
@@ -144,7 +135,7 @@ s32 IsSoundOptionFlag5Clear(void) {
     if (target_021a2c24 == 1) {
         return 0;
     }
-    if (M2C_FIELD(target_021a2c1c, u8 *, 5) == 0) {
+    if (M2C_FIELD(gMusicSong, u8 *, 5) == 0) {
         return 1;
     }
     return 0;
@@ -155,11 +146,11 @@ void PrepareSongEditorExit(void *arg0) {
     RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 0xC);
     ClearSlotFlag(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bfc);
     target_021a2be8 = target_021a2c20;
-    target_021a2c50 = target_021a2c1c;
+    gMusicEditSong = gMusicSong;
     target_021a2c4c = 0;
-    target_021a2c40 = (s32) M2C_FIELD(target_021a2c1c, u8 *, 0);
-    target_020c0b60 = (s32) M2C_FIELD(target_021a2c1c, u8 *, 1);
-    target_021a2bac = target_021a2bfc;
+    target_021a2c40 = (s32) M2C_FIELD(gMusicSong, u8 *, 0);
+    target_020c0b60 = (s32) M2C_FIELD(gMusicSong, u8 *, 1);
+    gMusicEditPatternIndex = target_021a2bfc;
 }
 
 s32 IsArrangementMode1(void *arg0) {
@@ -176,7 +167,7 @@ s32 IsSoundOptionFlag4Clear(void) {
     if (target_021a2c24 == 1) {
         return 0;
     }
-    if (M2C_FIELD(target_021a2c1c, u8 *, 4) == 0) {
+    if (M2C_FIELD(gMusicSong, u8 *, 4) == 0) {
         return 1;
     }
     return 0;

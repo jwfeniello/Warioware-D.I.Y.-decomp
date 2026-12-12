@@ -13,6 +13,7 @@
 #define QueueTransferChannelRequest target_021ff5e0
 #define SelectTransferDialogSprites target_021fc8ec
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -50,7 +51,7 @@ extern "C" void SelectTransferSlotButton(u8 *s, u8 *button) {
     SetMessageArg(s + 0x28cc8, 0, target_021a2b90 + 0x2e4 + index * 19);
     ExpandTextMarkers(
         s + 0x28cc8,
-        GetMessageString(target_021a2760,
+        GetMessageString(gMessageBank,
                         (target_021a2b90 + index)[0x6fe] ? 0x70044 : 0x70042));
     ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
     ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);

@@ -12,9 +12,6 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef MemberCallbackRecord CB;
-struct W {
-  u8 bytes[368];
-};
 extern "C" {
 extern CB target_02207820[];
 extern u8 target_021a0ad0[], target_01ffe200[];

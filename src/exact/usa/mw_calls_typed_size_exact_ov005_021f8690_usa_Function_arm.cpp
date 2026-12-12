@@ -9,6 +9,7 @@
 #define GetPackedLength target_02203820
 #define StringReplaceRange target_020b1ab8
 #define DrawSceneText_02201974 target_02201974
+#define gMessageBank target_021a2760
 #define GetTransferContext_020263b8 target_020263b8
 #define SetTransferDialogText target_021fc71c
 #define MemCopyAsm target_020956d8
@@ -61,7 +62,7 @@ void *GetStringData(void *);
 void DrawSceneText_02201974(void *, void *, int, int, int, int);
 void StringDestruct(void *);
 void CopyTilesWithDefault(void *, int, int);
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_02204fa0[];
 extern char target_022084d8[];
 extern int target_021a2bc8;
@@ -75,7 +76,7 @@ extern "C" void DrawTransferEntryText(u8 *self, int show, int quiet,
     return;
   int h = GetTransferContext_020263b8();
   if (show) {
-    SetTransferDialogText(self, GetMessageString(target_021a2760, 0x70014), 0);
+    SetTransferDialogText(self, GetMessageString(gMessageBank, 0x70014), 0);
     SPT(0x28d5c) = PT(0x108);
     SetTransferSlotEnabled(self, 1, 1, 0);
     SPT(0x28d64) = PT(0x468);
@@ -133,7 +134,7 @@ extern "C" void DrawTransferEntryText(u8 *self, int show, int quiet,
       }
       DrawSceneText_02201974(self, GetStringData(str), 0xa4, 0x15, 0x48, 1);
       StringDestruct(str);
-      DrawSceneText_02201974(self, (void *)GetMessageString(target_021a2760, 0x700a3),
+      DrawSceneText_02201974(self, (void *)GetMessageString(gMessageBank, 0x700a3),
                       0x9b, 0x15, 0x60, 1);
       CopyTilesWithDefault(self + 0x28bd8, 0x16, 0x20);
     }

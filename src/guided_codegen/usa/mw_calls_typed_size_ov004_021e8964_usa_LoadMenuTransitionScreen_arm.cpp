@@ -76,9 +76,6 @@ extern Callback target_020bfc00;
 void StartScreenFadeOnce(u8 *, int), SetMenuRecordButtonState(u8 *, u8 *, int, int, int),
     DrawCenteredLabel(u8 *, int, int);
 }
-struct Bank {
-  u8 bytes[20];
-};
 
 extern "C" void LoadMenuTransitionScreen(u8 *s) {
   LoadTwoResources(target_021f0db8);

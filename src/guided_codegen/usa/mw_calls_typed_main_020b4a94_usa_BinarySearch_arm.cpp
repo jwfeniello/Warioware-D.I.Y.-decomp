@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BinarySearch main_020b4a94_usa_BinarySearch
 /* NAMES END */
-typedef unsigned char u8;typedef unsigned int u32;
+typedef unsigned char u8;
 struct Record {unsigned start,span,info;};
 extern "C" Record *BinarySearch(Record *table,int count,unsigned pc){
  int low=0,high=count-1;

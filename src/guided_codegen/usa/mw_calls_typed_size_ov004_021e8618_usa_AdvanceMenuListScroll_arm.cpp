@@ -28,6 +28,7 @@
 #define SetMenuSlotHalfword target_0202a434
 #define GetSceneSelectionIndex_021ea560 target_021ea560
 #define GetMenuSlotValue target_021e7c00
+#define gMessageBank target_021a2760
 #define IsStorageCategoryFull target_0202966c
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
@@ -69,7 +70,7 @@ short GetSceneSelectionIndex_021ea560(u8 *, int), GetSceneSelectionIndex_021ea4b
     GetMenuSlotValue(u8 *);
 }
 extern "C" {
-extern u8 target_021a2760[], target_020ca010[];
+extern u8 gMessageBank[], target_020ca010[];
 extern Callback target_020bfc00;
 int IsStorageCategoryFull(u8 *, int), GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),

@@ -2,6 +2,7 @@
 #define DrawFlashingEditorPrompt ov019_021eae04_usa_DrawFlashingEditorPrompt
 #define CopyTilemapRectangle target_0200906c
 #define LoadEditorPromptTilemap_021f7b18 target_021f7b18
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define GetObjectNameString target_02031018
 #define HasObjectAnimationFrames target_0203099c
@@ -11,7 +12,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021a2760[], *target_021cb850;
+extern u8 gMessageBank[], *target_021cb850;
 u8 *GetMessageString(u8 *, int), *GetObjectNameString(u8 *, int, int);
 int HasObjectAnimationFrames(u8 *, int, int);
 void DrawSpriteText_020376c4(u8 *, u8 *, int), SetControlVisibility(u8 *, int),

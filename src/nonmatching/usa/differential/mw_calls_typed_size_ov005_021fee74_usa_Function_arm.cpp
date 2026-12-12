@@ -3,6 +3,7 @@
 #define UpdateTransferChoiceWidgets target_02201a5c
 #define MemCopyAsm target_020956d8
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gMessageBank target_021a2760
 #define HandleResourceChunk1A target_0200b8a0
 #define MemClear target_020b68d0
 #define GetMessageString target_0200c3cc
@@ -32,7 +33,7 @@ extern "C" {
 extern s32 target_021a2bc8;
 extern u8 *target_021a2b90;
 extern s32 target_021a2b84;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 void HandleResourceChunk1A(void);
 void MemClear(void *, int);
 void UpdateTransferChoiceWidgets(u8 *, u8 *, int, int);
@@ -79,7 +80,7 @@ extern "C" void ov005_021fee74_usa_Function(u8 *self, int b) {
     MemCopyAsm(DATA + 0x2e4 + n * 0x13, buf, 0x13);
     buf[0x12] = 0;
     if (DATA[n + 0x69a] == 0) {
-      s = GetMessageString(target_021a2760, b != 0 ? 0x700a2 : 0x7009e);
+      s = GetMessageString(gMessageBank, b != 0 ? 0x700a2 : 0x7009e);
       if (s != 0) {
         MemCopyAsm(s, buf, 0x13);
         buf[0x12] = 0;

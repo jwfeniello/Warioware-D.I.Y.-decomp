@@ -26,7 +26,6 @@
 #define ResetMenuSoundState target_02005f8c
 #define InterpolateQuadratic target_0200c4e8
 #define FillTilemapRange target_02008e20
-#define HandleEditorPromptButtonWithSelection target_021e33f8
 #define NextMicrogameRandomValue target_01ff8024
 #define AdvanceSequenceCounter target_02001c50
 #define LayoutTitleScreen target_021e16cc
@@ -49,7 +48,7 @@ typedef int s32;
 extern "C" {
 extern u8 target_01ffe200[], target_020c94f4[], target_021a0b20[],
     target_021a0ad0[], target_021a0b34[], target_021a0ae4[], target_020ca010[],
-    target_021a0a6c[], target_020c97d8[], target_021e33ec[], HandleEditorPromptButtonWithSelection[];
+    target_021a0a6c[], target_020c97d8[], target_021e33ec[], target_021e33f8[];
 extern s32 target_021e1e68[], target_021e2a20[];
 void NextMicrogameRandomValue(void *);
 void AdvanceSequenceCounter(void *, s32);
@@ -680,7 +679,7 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
           B(0x982c) = 1;
           LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x18) * 0xc,
                           target_021e33ec, 0);
-          LoadSceneCharResource(0x10, HandleEditorPromptButtonWithSelection, 0, 1);
+          LoadSceneCharResource(0x10, target_021e33f8, 0, 1);
           a = GetTouchPosition(target_020c97d8)[0];
           b = GetTouchPosition(target_020c97d8)[1];
           SetSpriteAnimationIndex(P(0x90f8), 0);

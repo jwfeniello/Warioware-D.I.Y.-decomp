@@ -4,13 +4,14 @@
 #define UpdateAnimationTimer target_0200d814
 #define SetSpritePosition_021e0834 target_021e0834
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gMessageBank target_021a2760
 #define BuildTextGlyphs target_020123a0
 #define GetMessageString target_0200c3cc
 #define CopyTilemapRectangle target_0200906c
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 void BuildTextGlyphs(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
                      u8 *, int, int, int),
     SetControlVisibility(u8 *, int);

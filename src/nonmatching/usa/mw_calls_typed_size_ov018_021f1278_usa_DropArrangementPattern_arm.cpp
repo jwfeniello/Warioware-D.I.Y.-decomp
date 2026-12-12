@@ -3,6 +3,7 @@
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define GetArrangementBarX target_021f44b0
 #define IsArrangementBarEditable target_021f7a8c
+#define gMusicSong target_021a2c1c
 #define HideEditorPanelWithMotion target_02039864
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundEffect target_02005ba4
@@ -22,7 +23,7 @@ extern "C" {
 extern MemberCallbackRecord target_0220a244[];
 extern short target_0220b5de[];
 extern const u8 target_0220b5dc[];
-extern u8 *target_021a2c1c;
+extern u8 *gMusicSong;
 extern int target_021a2c24;
 void HideEditorPanelWithMotion(u8 *), PlaySoundEffectAlt(void *, int),
     PlaySoundEffect(void *, int), SetSoundEditorMode(u8 *, int),
@@ -53,7 +54,7 @@ extern "C" void DropArrangementPattern(u8 *s, u8 *w) {
     s[0xab5a] = 0;
     s[0xcbba] = 0;
     s[0xcd2a] = 0;
-    for (int i = 0; i < target_021a2c1c[6]; ++i) {
+    for (int i = 0; i < gMusicSong[6]; ++i) {
         (s + (i + 25) * 368)[0xe74a] = 0;
         (s + i * 368)[0xe74a] = 0;
     }

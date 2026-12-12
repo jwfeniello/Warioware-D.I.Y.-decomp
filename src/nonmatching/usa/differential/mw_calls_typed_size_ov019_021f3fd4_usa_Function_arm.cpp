@@ -6,6 +6,7 @@
 #define GetMessageString target_0200c3cc
 #define ExpandTextMarkers target_0200c084
 #define ClearObjectNameEntry target_02030f94
+#define gMessageBank target_021a2760
 #define MemClear target_020b68d0
 #define sprintf target_020ab084
 #define CopyTextUntilMarker target_0200b574
@@ -52,7 +53,7 @@ extern "C" void ProcessScriptOperandWidth(void);
 extern "C" void DrawRegionPreviewIcon(void *self, s32 a, s32 b, s32 c, s32 d, void *e, s32 f, s32 g);
 extern "C" void ShowDescriptionBalloon(void *self, s32 x, s32 y, s32 kind);
 
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_021cad24[];
 extern "C" void *target_021cb850;
 extern "C" u8 target_0220f364[];
@@ -70,7 +71,7 @@ extern "C" u8 target_021a0a50[];
             s32 b_ = ReadSignedRuleBits(data, offset, 8);                           \
             sprintf(buf, target_0220f364, b_ / 4 + 1, a_ % 4 + 1);       \
         } else {                                                                 \
-            u8 *s_ = GetMessageString(target_021a2760, 0x1401a7);                \
+            u8 *s_ = GetMessageString(gMessageBank, 0x1401a7);                \
             sprintf(buf, target_0220f36c, s_);                           \
         }                                                                        \
     } while (0)
@@ -90,15 +91,15 @@ extern "C" s32 ov019_021f3fd4_usa_Function(void *self, s32 enabled, void *data, 
 
     MemClear(buf130, 0x80);
     MemClear(bufB0, 0x80);
-    defaultText = GetMessageString(target_021a2760, 0x1401a8);
-    altText = GetMessageString(target_021a2760, 0x1401a9);
+    defaultText = GetMessageString(gMessageBank, 0x1401a8);
+    altText = GetMessageString(gMessageBank, 0x1401a9);
     InitTextStringBuffer(&args);
     SetMessageArg(&args, 0, p8);
     SetMessageArg(&args, 1, p9);
     text = GetRuleDescriptionMessage(self, data, kind);
     alt = ClampUnsigned_021e389c(ReadRuleBits(data, 0x34, 2), 0, 2) == 1;
     if (alt) {
-        text = GetMessageString(target_021a2760, kind + 0x1401ab);
+        text = GetMessageString(gMessageBank, kind + 0x1401ab);
     }
 
     switch (ClampUnsigned_021e389c(ReadRuleBits(data, 0, 4), 0, 7)) {

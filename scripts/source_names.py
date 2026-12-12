@@ -51,7 +51,7 @@ def link_view(text):
 
 
 def load_symbols(region="usa"):
-    """{module: {address: name}} for every function in the symbol files."""
+    """{module: {address: name}} for every function and variable in the symbol files."""
     base = ROOT / "config" / region / "arm9"
     files = {"main": base / "symbols.txt", "itcm": base / "itcm" / "symbols.txt"}
     for d in sorted((base / "overlays").glob("ov*")):
@@ -60,7 +60,7 @@ def load_symbols(region="usa"):
     for module, path in files.items():
         names = table.setdefault(module, {})
         for line in path.read_text().splitlines():
-            m = re.match(r"(\S+) kind:function\(\w+,size=0x[0-9a-f]+\) addr:0x([0-9a-f]+)", line)
+            m = re.match(r"(\S+) kind:(?:function\(\w+,size=0x[0-9a-f]+\)|data\S*|bss\S*) addr:0x([0-9a-f]+)", line)
             if m:
                 names[int(m.group(2), 16)] = m.group(1)
     return table
@@ -71,13 +71,16 @@ def is_placeholder(name):
 
 
 def resolve(table, module, address):
-    """Name of the function at address as seen from module, or None if unknown or ambiguous."""
-    address &= ~1
-    for m in ("main", "itcm", module):
-        if address in table.get(m, {}):
-            return table[m][address]
-    found = [names[address] for m, names in table.items() if m.startswith("ov") and address in names]
-    return found[0] if len(found) == 1 else None
+    """Name of the function or variable at address as seen from module, or None if
+    unknown or ambiguous.  Thumb function addresses carry bit 0."""
+    for a in dict.fromkeys((address, address & ~1)):
+        for m in ("main", "itcm", module):
+            if a in table.get(m, {}):
+                return table[m][a]
+        found = [names[a] for m, names in table.items() if m.startswith("ov") and a in names]
+        if found:
+            return found[0] if len(found) == 1 else None
+    return None
 
 
 def apply(text, table):

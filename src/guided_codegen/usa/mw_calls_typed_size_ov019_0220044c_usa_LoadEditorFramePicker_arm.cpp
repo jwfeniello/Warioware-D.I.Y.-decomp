@@ -2,6 +2,7 @@
 #define LoadEditorFramePicker ov019_0220044c_usa_LoadEditorFramePicker
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
+#define gMessageBank target_021a2760
 #define DrawEditorPromptBackground target_02038ca0
 #define GetMessageString target_0200c3cc
 #define ShowSlidingEditorControl_022032e4 target_022032e4
@@ -52,11 +53,8 @@ void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
     DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
     LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
 }
-struct Flags {
-  unsigned char low : 7, active : 1;
-};
 extern "C" {
-extern u8 target_021cad24[], target_021a2760[];
+extern u8 target_021cad24[], gMessageBank[];
 void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
     PositionEditorList(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
     ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
@@ -115,10 +113,10 @@ extern "C" void LoadEditorFramePicker(u8 *s, int refresh) {
   switch ((*(int *)(s + 177968))) {
   case 3:
   case 58:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(target_021a2760, 0x140090));
+    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 0x140090));
     break;
   case 26:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(target_021a2760, 0x14007a));
+    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 0x14007a));
     break;
   }
   ResetEditorPanelControlVisibility(s);

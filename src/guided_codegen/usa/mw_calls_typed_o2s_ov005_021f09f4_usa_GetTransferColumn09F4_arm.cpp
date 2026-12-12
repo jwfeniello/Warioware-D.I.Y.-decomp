@@ -7,11 +7,6 @@ struct Layout {
   u8 pad[276];
   u8 bytes[8];
 };
-static inline u8 *align4(u8 *p) {
-  if ((unsigned)p & 3)
-    p += (4 - (unsigned)p) & 3;
-  return p;
-}
 
 extern "C" u8 *GetTransferColumn09F4(void *, int i) {
   u8 *s = target_021a2b90;

@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitRecordScenePrompt ov008_021e2210_usa_field_method_members
 #define LoadScreenTilemap target_02009380
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DestructImageBufferC target_02008c44
 #define LoadTwoResources target_0200136c
@@ -12,42 +13,16 @@
 #define MoveControlToControl target_0200ef78
 #define DrawEditorPromptBackground target_02038ca0
 #define StartRecordPanelSlide target_021e2464
-#define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
-
 
 extern "C" M2C_UNK target_021a0b48;
 extern "C" s32 target_021a0ad0;
-extern "C" s32 target_021a2760;
+extern "C" s32 gMessageBank;
 extern "C" s32 target_021e63a4;
 extern "C" s32 target_021e6434;
 extern "C" s32 target_021e6514;
@@ -58,7 +33,6 @@ extern "C" void ConstructSceneControlBase(void *);
 extern "C" void CopyTilemap(void *, s32, s32, void *);
 extern "C" void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
 extern "C" void EnableButtonAndRefresh(void *);
-extern "C" void SetControlVisibility(void *, s32);
 extern "C" void SetAnimationActive(void *, s32);
 extern "C" void MoveControlToControl(void *, void *);
 extern "C" void DrawEditorPromptBackground(void *, void *, s32);
@@ -115,7 +89,7 @@ extern "C" void InitRecordScenePrompt(void *arg0) {
     owner->member_23dac.method_0200ea20((s32)(0));
     StartRecordPanelSlide(arg0);
     MoveControlToControl(((u8 *)arg0) + 0x2565C, (void *) ((owner->field_2fb20 * 0x170) + (s32) (((u8 *)arg0) + 0x2537C)));
-    DrawEditorPromptBackground(arg0, ((u8 *)arg0) + 0x22528, (s32) GetMessageString(&target_021a2760, 0x3000A));
+    DrawEditorPromptBackground(arg0, ((u8 *)arg0) + 0x22528, (s32) GetMessageString(&gMessageBank, 0x3000A));
     DestructImageBufferC(&sp0);
 }
 

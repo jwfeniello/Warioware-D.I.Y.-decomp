@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureSelectionPrompt_021ea6e4 ov017_021ea6e4_usa_ConfigureSelectionPrompt
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ClosePromptAndRestoreState target_021eca38
 #define SetWidgetTextFromTable target_02037c78
@@ -15,7 +16,7 @@
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void ClosePromptAndRestoreState(u8 *), SetControlVisibility(u8 *, int),
     SetWidgetTextFromTable(u8 *, u8 *, int), SetControlPositionAndRefresh(u8 *, short, short),
@@ -39,7 +40,7 @@ extern "C" void ConfigureSelectionPrompt_021ea6e4(u8 *editor,
                   0);
   *(int *)(editor + 0x1cdb4) = *(int *)(editor + 0x1de34);
   SetSelectionPromptLayout(editor, 3, 3, 26, 18, 6, 4, 20, 2, editor + 0x2b00,
-                  GetMessageString(target_021a2760, 0xe0007), 512, 4, 1, 2, 98,
+                  GetMessageString(gMessageBank, 0xe0007), 512, 4, 1, 2, 98,
                   99);
   ConfigurePromptWindow_0203812c(editor, editor + 0x13168, panelCallback(57),
                   panelCallback(120), panelCallback(60), target_020bfc00);

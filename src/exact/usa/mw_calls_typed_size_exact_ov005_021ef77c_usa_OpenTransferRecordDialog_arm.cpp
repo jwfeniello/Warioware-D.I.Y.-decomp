@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenTransferRecordDialog ov005_021ef77c_usa_OpenTransferRecordDialog
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetTransferPromptEnabled target_02201bec
 #define ConfigureTransferSelectionBindings target_021f9d50
@@ -14,7 +15,7 @@ struct Derived : Parent {};
 typedef void (Derived::*Callback2)();
 extern "C" {
 extern Callback target_020bfc00, target_02205fa0[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void SetTransferPromptEnabled(u8 *, int, int),
     ConfigureTransferSelectionBindings(u8 *, int, int, int, int, Callback, Callback, Callback,
@@ -26,5 +27,5 @@ extern "C" void OpenTransferRecordDialog(u8 *s, int mode,
                                                             int b, int c) {
   SetTransferPromptEnabled(s, 1, 1);
   ConfigureTransferSelectionBindings(s, 0, mode, b, c, target_02205fa0[94], target_020bfc00, target_020bfc00, target_020bfc00, target_020bfc00);
-  SetTransferDialogText(s, GetMessageString(target_021a2760, 0x70001), 0);
+  SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70001), 0);
 }

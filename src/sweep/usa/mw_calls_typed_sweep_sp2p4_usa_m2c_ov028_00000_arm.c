@@ -23,29 +23,16 @@
 #define ConstructSceneBaseControls target_02035084
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ResetSceneAndApplySprite target_021df3c4
-#define HandleTouchButtonPress_Field53644 target_021dfaac
 #define GetTransferContext_020263a8 target_020263a8
 #define Transfer_GetWord31A4 target_0202645c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  ConstructImageBuffer();
  ConstructResourceHandle();
  InitSoundHandle();
@@ -66,7 +53,7 @@ typedef s64 M2C_UNK64;
  ConstructArrayElements();
  ConstructSceneBase_021de4e0();
  ResetSceneAndApplySprite();
-extern M2C_UNK HandleTouchButtonPress_Field53644;
+extern M2C_UNK target_021dfaac;
 extern M2C_UNK target_021dfcb4;
 extern M2C_UNK target_021dfd14;
 extern M2C_UNK target_021dfd84;
@@ -75,7 +62,7 @@ s32 Transfer_GetWord31A4();
 
 void * SceneConstructor_021de508(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x326C);
-    ConstructSceneBaseControls(arg0, &HandleTouchButtonPress_Field53644);
+    ConstructSceneBaseControls(arg0, &target_021dfaac);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021dfcb4;
     M2C_FIELD(arg0, M2C_UNK **, 0x326C) = &target_021dfd84;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021dfd14;

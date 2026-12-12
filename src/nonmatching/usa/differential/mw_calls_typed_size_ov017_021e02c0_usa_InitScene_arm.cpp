@@ -8,6 +8,7 @@
 #define StartWidgetMotion target_0200d78c
 #define StartSlideInVertical target_0200f5a4
 #define LoadScreenTilemap target_02009380
+#define gMessageBank target_021a2760
 #define AttachSpriteWidgetToVector target_020114b0
 #define SelectNodeEntry target_02011cc8
 #define SetWidgetHandler target_02011dbc
@@ -47,7 +48,6 @@
 #define InitSceneSubobjectD4C target_02039934
 #define ResetGraphicsCanvasForAssetType target_021e4ff0
 #define GetGraphicsEditTargetData target_021f5ec8
-#define ResetChannelIfMode4 target_021ff968
 #define InitCanvasSurface target_01ff82f0
 #define DestructSceneBase target_02003b50
 #define ApplyDisplaySettings target_02003e9c
@@ -100,7 +100,6 @@
 #define LoadGraphicsSelectionRegion target_021f54bc
 #define LoadObjectFrameIntoCanvas target_021f561c
 #define CheckGraphicsToolRestriction target_021f5f7c
-#define TransitionEditorMode target_02204984
 /* NAMES END */
 /* ov017 021e02c0: scene init. Started from the machine-generated
    callback-parameter candidate and corrected against retail disassembly
@@ -113,29 +112,9 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
 extern "C" M2C_UNK target_020bfc00;
 extern "C" M2C_UNK target_020c94f4;
@@ -147,7 +126,7 @@ extern "C" M2C_UNK target_021a0b20;
 extern "C" M2C_UNK target_021a0b5c;
 extern "C" M2C_UNK target_021cad24;
 extern "C" M2C_UNK target_021cc990;
-extern "C" M2C_UNK ResetChannelIfMode4;
+extern "C" M2C_UNK target_021ff968;
 extern "C" M2C_UNK target_021ffa28;
 extern "C" M2C_UNK target_021ffb28;
 extern "C" M2C_UNK target_021ffc28;
@@ -250,7 +229,7 @@ extern "C" s32 CheckScriptSceneReady(...);
 extern "C" s32 strcmp(...);
 extern "C" s32 target_020c0b6c;
 extern "C" s32 target_021a0ad0;
-extern "C" s32 target_021a2760;
+extern "C" s32 gMessageBank;
 extern "C" s32 target_021a2bbc;
 extern "C" s32 target_021a2c24;
 extern "C" s32 target_021a2c88;
@@ -295,7 +274,7 @@ extern "C" s32 target_02203704;
 extern "C" s32 target_02203944;
 extern "C" s32 target_02203d04;
 extern "C" s32 target_02204184;
-extern "C" s32 TransitionEditorMode;
+extern "C" s32 target_02204984;
 extern "C" s32 target_022052f8;
 extern "C" s32 target_02205308;
 extern "C" s32 target_02205368;
@@ -518,12 +497,12 @@ extern "C" void InitScene_021e02c0(void *arg0) {
     void *var_r5_2;
 
     CallInitializeScenePromptControls();
-    LoadMessageBank(&target_021a2760, 0xE);
-    LoadMessageBank(&target_021a2760, 0xF);
+    LoadMessageBank(&gMessageBank, 0xE);
+    LoadMessageBank(&gMessageBank, 0xF);
     temp_r0 = IsSceneModeInRange3To5();
     if (temp_r0 != 0) {
-        LoadMessageBank(&target_021a2760, 0x34);
-        LoadMessageBank(&target_021a2760, 0x35);
+        LoadMessageBank(&gMessageBank, 0x34);
+        LoadMessageBank(&gMessageBank, 0x35);
     }
     if ((target_021a2c94 != 1) && (target_021a2c94 != 4)) {
 
@@ -753,7 +732,7 @@ extern "C" void InitScene_021e02c0(void *arg0) {
     outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
     var_r4 = 0;
     outgoing_c = 0;
-    AttachSpriteWidgetToVector(((u8 *)arg0) + 0x14A18, ((u8 *)arg0) + 0x14AF0, &TransitionEditorMode, 0x25, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
+    AttachSpriteWidgetToVector(((u8 *)arg0) + 0x14A18, ((u8 *)arg0) + 0x14AF0, &target_02204984, 0x25, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
     do {
         SetControlOffsetY((void *) ((var_r4 * 0x174) + (s32) (((u8 *)arg0) + 0x2C74)), 0x20);
         var_r4 += 1;
@@ -1366,7 +1345,7 @@ extern "C" void InitScene_021e02c0(void *arg0) {
         if (arg0 != NULL) {
             var_r2_6 = ((u8 *)arg0) + 0x38;
         }
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x1BF04), M2C_UNK (**)(void *, M2C_UNK *, void *), 0x38)(((u8 *)arg0) + 0x1BF04, &ResetChannelIfMode4, var_r2_6);
+        M2C_FIELD(M2C_FIELD(arg0, void **, 0x1BF04), M2C_UNK (**)(void *, M2C_UNK *, void *), 0x38)(((u8 *)arg0) + 0x1BF04, &target_021ff968, var_r2_6);
         SetControlVisibility(((u8 *)arg0) + 0x1BF04, 0);
         M2C_FIELD(arg0, s8 *, 0x1BF1C) = 1;
         outgoing_0 = (void *)(0xBE);
@@ -1500,31 +1479,31 @@ extern "C" void InitScene_021e02c0(void *arg0) {
         M2C_FIELD(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), s8 *, 0x34) = 0;
         DrawSpriteText_0203753c((s32) (((u8 *)arg0) + 0xEC40), M2C_FIELD(&target_021cad24, s32 *, 0xB2C) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
         SetSpriteAnimationIndex(((u8 *)arg0) + 0xE8B8, 0xC0);
-        DrawSpriteText_020375f0(((u8 *)arg0) + 0xE960, (s32 *) GetMessageString((s32) &target_021a2760, target_021a2bbc), ((u8 *)arg0) + 0x960); /* r2: retail address temp, counted as read */
+        DrawSpriteText_020375f0(((u8 *)arg0) + 0xE960, (s32 *) GetMessageString((s32) &gMessageBank, target_021a2bbc), ((u8 *)arg0) + 0x960); /* r2: retail address temp, counted as read */
         break;
     }
     M2C_FIELD(arg0, s16 *, 0x1CD98) = (s16) target_020c0b5c;
     if ((s32) target_020c0b5c >= 5) {
         M2C_FIELD(arg0, s16 *, 0x1CD98) = 1;
     }
-    InitializePromptTextLayers(arg0, (s32) GetMessageString((s32) &target_021a2760, *(s32 *)((u8 *)&target_022007f8 + (M2C_FIELD(arg0, s16 *, 0x1CD98) << 6))), 1U, 1);
+    InitializePromptTextLayers(arg0, (s32) GetMessageString((s32) &gMessageBank, *(s32 *)((u8 *)&target_022007f8 + (M2C_FIELD(arg0, s16 *, 0x1CD98) << 6))), 1U, 1);
     if (target_021a2c24 != 3) {
         switch (target_021a2c94) {
         default:
             break;
         case 0:
-            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &target_021a2760, 0xF009E));
+            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &gMessageBank, 0xF009E));
             break;
         case 1:
-            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &target_021a2760, 0xF00A1));
+            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &gMessageBank, 0xF00A1));
             break;
         case 2:
-            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &target_021a2760, 0xF00A0));
+            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &gMessageBank, 0xF00A0));
             break;
         case 3:
         case 4:
         case 5:
-            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &target_021a2760, 0xF009F));
+            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &gMessageBank, 0xF009F));
             break;
         }
     } else {
@@ -1588,7 +1567,7 @@ extern "C" void InitScene_021e02c0(void *arg0) {
     ShowControlWithParams((s32) (((u8 *)arg0) + 0x1BE28), 1, 0x10, 1, (s8) outgoing_0);
     M2C_FIELD(arg0, s32 *, 0x1BEDC) = (s32) M2C_FIELD(&target_020bfc00, s32 *, 0);
     M2C_FIELD(arg0, s32 *, 0x1BEE0) = (s32) M2C_FIELD(&target_020bfc00, s32 *, 4);
-    temp_r1_6 = (unsigned char *)(GetMessageString((s32) &target_021a2760, 0xE0022));
+    temp_r1_6 = (unsigned char *)(GetMessageString((s32) &gMessageBank, 0xE0022));
     if ((target_021a2c94 != 2) && (target_021a2c94 != 5)) {
 
     }

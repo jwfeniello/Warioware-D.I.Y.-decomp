@@ -14,7 +14,6 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef void (*Tick)(u8 *, int);
 extern "C" {
 extern u8 target_021a0b20[], target_021a0b48[], target_021a0ad0[];
 extern int target_021ea1a8[];
@@ -31,9 +30,6 @@ int IsObjectSlotUsed(u8 *, int);
 void MoveSpriteToObjectPos(u8 *, u8 *, int, int), target_021e896c(u8 *, int, int),
     SetAnimationActive(u8 *, int);
 }
-struct Tile {
-  u16 low : 12, palette : 4;
-};
 extern "C" u8 target_021cad24[];
 
 extern "C" void SelectFirstAvailableCreationSlot_021e3198(u8 *scene) {

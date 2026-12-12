@@ -10,9 +10,6 @@ extern "C" {
 int ReadRuleBits(const u8 *, int, int), ClampUnsigned_0202dcec(int, int, int);
 void WriteRuleBits(u8 *, int, int, unsigned), MemFill32_0209561c(u8 *, int, int);
 }
-struct RuleField8 {
-  u8 bytes[8];
-};
 struct RuleField12 {
   u8 bytes[12];
 };

@@ -16,12 +16,10 @@
 #define ResetTransferChoiceWidgets5To6 target_021e8744
 #define ShowTransferChoiceMessage target_021e8788
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 typedef MemberCallbackRecord CB;
-struct Widget {
-  u8 data[0x170];
-};
 extern "C" {
 extern CB target_02204fa0[];
 void DrawTransferModeTilemap(u8 *), SetTransferPromptEnabled(u8 *, int, int),
@@ -48,7 +46,7 @@ extern "C" void ShowTransferRecordBrowser(u8 *s, int show,
     return;
   if (show) {
     SetTransferPromptEnabled(s, 1, 0);
-    SetTransferDialogText(s, GetMessageString(target_021a2760, 0x70038), 0);
+    SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70038), 0);
     SetTransferSlotEnabled(s, 2, 0, reset);
     if (reset) {
       SetTransferSlotEnabled(s, 1, 1, reset);

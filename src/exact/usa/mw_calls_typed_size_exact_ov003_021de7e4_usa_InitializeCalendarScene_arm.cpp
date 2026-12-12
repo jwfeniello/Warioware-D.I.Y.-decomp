@@ -34,12 +34,9 @@
 #define GetDateTimeFields target_0200131c
 #define CheckFileExistsWhenIdle target_0200604c
 #define StartScreenFadeOnce target_02005f30
-#define Thunk_DestructSceneDeleting_ov010_021e0040 target_021e0040
-#define ScrollPanelUp target_021e007c
-#define InitSceneWithArgs_021dfdac target_021dfdac
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef int s32;
@@ -81,7 +78,7 @@ void CheckFileExistsWhenIdle(u8 *p, int v);
 void StartScreenFadeOnce(u8 *p, int v);
 
 extern u8 target_021a2d24[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_020c94f4[];
 extern u8 target_021dffe8[];
 extern u8 target_021a0a6c[];
@@ -91,19 +88,19 @@ extern u8 target_021e0010[];
 extern u8 target_021e0020[];
 extern u8 target_021e0030[];
 extern u8 target_021a0ad0[];
-extern u8 Thunk_DestructSceneDeleting_ov010_021e0040[];
+extern u8 target_021e0040[];
 extern u8 target_021e0050[];
 extern u8 target_021a0b20[];
 extern u8 target_021e0068[];
 extern u8 target_021a0b48[];
-extern u8 ScrollPanelUp[];
+extern u8 target_021e007c[];
 extern u8 target_021e0088[];
 extern u8 target_021dfda8[];
 extern u8 target_021df570[];
 extern const u32 target_020bfc00[];
 extern s32 target_021a2cbc;
 extern u8 target_021dfdaa[];
-extern u8 InitSceneWithArgs_021dfdac[];
+extern u8 target_021dfdac[];
 extern u8 target_021a4d24[];
 extern u32 target_021a5850;
 struct Sys { u8 pad[0xb08]; u8 dirty; }; extern Sys target_021cad24;
@@ -135,7 +132,7 @@ extern "C" void InitializeCalendarScene(u8 *self)
 
     ShutdownCalendarScene(self);
     InitializeScenePromptControls(self);
-    LoadMessageBank(target_021a2760, 0x22);
+    LoadMessageBank(gMessageBank, 0x22);
     DestructSceneBase(target_020c94f4);
     *(u32 *)(target_020c94f4 + 0x10) = 0x11;
     *(u32 *)(target_020c94f4 + 0x138) = 0x15;
@@ -157,7 +154,7 @@ extern "C" void InitializeCalendarScene(u8 *self)
     ResetBackgroundLayers(target_021a0ad0);
     ReloadBackgroundPalettes(target_021a0ad0);
     if (MODE)
-        LoadScreenTilemap(target_021a0ad0, Thunk_DestructSceneDeleting_ov010_021e0040, 0, 0);
+        LoadScreenTilemap(target_021a0ad0, target_021e0040, 0, 0);
     else
         LoadScreenTilemap(target_021a0ad0, target_021e0050, 0, 0);
     LoadScreenTilemap(target_021a0b20, target_021e0068, 0, 0);
@@ -174,7 +171,7 @@ extern "C" void InitializeCalendarScene(u8 *self)
         FreeHeapLocked((void *)W(0x24cc));
         W(0x24cc) = 0;
     }
-    W(0x24c8) = (u32)LoadAndRegisterPaletteFile(self + 0x24d0, ScrollPanelUp, 0);
+    W(0x24c8) = (u32)LoadAndRegisterPaletteFile(self + 0x24d0, target_021e007c, 0);
     W(0x24cc) = (u32)LoadAndRegisterTextureFile(self + 0x24d4, target_021e0088, 0);
 
     AttachSpriteWidgetToVector(self + 0x24d8, self + 0x25b0, target_021dfda8, 9, OWNER, W(0x24d0), W(0x24d4), 0);
@@ -210,7 +207,7 @@ extern "C" void InitializeCalendarScene(u8 *self)
     }
 
     H(0x2e64) = *(s16 *)(target_021dfdaa + SEL * 64);
-    H(0x2e66) = *(s16 *)(InitSceneWithArgs_021dfdac + SEL * 64);
+    H(0x2e66) = *(s16 *)(target_021dfdac + SEL * 64);
     SetEntryAnimation(self + 0x2e50, SEL, 0);
     for (i = 0; i < 3; i++) {
         if (i == SEL)

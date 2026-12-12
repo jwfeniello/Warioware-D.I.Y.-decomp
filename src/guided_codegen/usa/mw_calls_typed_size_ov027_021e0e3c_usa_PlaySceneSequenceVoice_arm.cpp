@@ -1,7 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlaySceneSequenceVoice ov027_021e0e3c_usa_PlaySceneSequenceVoice
 #define SetEntryAnimation target_02011960
-#define ResetMusicSceneGlobalsAndInit target_021e145c
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
@@ -13,7 +12,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 *target_021cb850, target_021e1454[], target_0219f010[];
-extern signed char ResetMusicSceneGlobalsAndInit[];
+extern signed char target_021e145c[];
 void SetEntryAnimation(u8 *, int, int),
     NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
     SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
@@ -44,7 +43,7 @@ extern "C" void PlaySceneSequenceVoice(u8 *s, int track,
   if (target_0219f010[208]) {
     NNS_SndArcPlayerStartSeqArcEx(s + 0xd14c, sequence, -1, -1, 6, note + voice[0x10e] * 14);
     NNS_SndPlayerSetVolume(s + 0xd14c, level);
-    SndPlayerSetTrackPan(s + 0xd14c, 65535, ResetMusicSceneGlobalsAndInit[pan]);
+    SndPlayerSetTrackPan(s + 0xd14c, 65535, target_021e145c[pan]);
     int tempo = (*record)[257];
     tempo = tempo == -1 ? 120 : tempo * 10 + 60;
     int speed = ShiftLeft6(tempo, *(int *)(s + 0xd1d0));

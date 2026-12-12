@@ -19,6 +19,7 @@
 #define SetEntryAnimation target_02011960
 #define ShowControlWithParams target_02012198
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -75,7 +76,7 @@ extern "C" void OpenAnimationSourceSelector(u8 *s) {
   SetControlVisibility(s + 35368, 0);
   SetControlVisibility(s + 44976, 0);
   SetControlVisibility(s + 61488, 0);
-  SetModeIfChanged(s + 0x22e4, GetMessageString(target_021a2760, 0x110001));
+  SetModeIfChanged(s + 0x22e4, GetMessageString(gMessageBank, 0x110001));
   SetEntryAnimation(s + 0x3160, 0, 0);
   MemberCallbackRecord cb0 = target_02205524[70];
   cb0.encodedThisAdjustment -= 112;

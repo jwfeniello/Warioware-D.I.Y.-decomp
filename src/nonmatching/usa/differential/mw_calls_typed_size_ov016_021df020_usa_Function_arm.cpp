@@ -2,7 +2,6 @@
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define ActivateButtonAndPlaySound target_02037bd4
 #define LoadCharacterGraphicsFile target_020088e0
-#define UpdateStorageNotificationState target_021e419c
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
 #define GetPaletteWidgetState target_021e3890
@@ -16,6 +15,7 @@
 #define LoadAndRegisterTextureFile target_0200b360
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define SetEntryAnimation target_02011960
+#define gMessageBank target_021a2760
 #define AttachSpriteWidgetToVector target_020114b0
 #define ReleaseSceneResources_ov016 target_021e0340
 #define InitializeScenePromptControls target_02035678
@@ -49,8 +49,6 @@
 #define SetScrollRange target_021e3fac
 #define CheckFileExistsWhenIdle target_0200604c
 #define StartScreenFadeOnce target_02005f30
-#define StartTransferTransitionPrompt target_021e4224
-#define ClearSceneFlagAndSetPos target_021e6190
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -123,7 +121,7 @@ extern "C" void SetScrollRange(void *, int, int);
 extern "C" void CheckFileExistsWhenIdle(void *, int);
 extern "C" void StartScreenFadeOnce(void *, int);
 
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_020c94f4[];
 extern "C" s32 target_021a2ca0;
 extern "C" s32 target_021a2c90;
@@ -132,9 +130,9 @@ extern "C" s32 target_021cb850;
 extern "C" u8 target_020c0b54[];
 extern "C" u8 target_021e6108[];
 extern "C" u8 target_021a0a6c[];
-extern "C" u8 StartTransferTransitionPrompt[];
+extern "C" u8 target_021e4224[];
 extern "C" u8 target_021e6114[];
-extern "C" u8 UpdateStorageNotificationState[];
+extern "C" u8 target_021e419c[];
 extern "C" u8 target_021e6120[];
 extern "C" u8 target_021e6130[];
 extern "C" u8 target_021a0ad0[];
@@ -145,7 +143,7 @@ extern "C" u8 target_021e6158[];
 extern "C" u8 target_021e6164[];
 extern "C" u8 target_021e6170[];
 extern "C" u8 target_021e617c[];
-extern "C" u8 ClearSceneFlagAndSetPos[];
+extern "C" u8 target_021e6190[];
 extern "C" u8 target_021e43f0[];
 extern "C" u8 target_021e49f0[];
 extern "C" u8 target_021e58d0[];
@@ -169,8 +167,8 @@ typedef void (*VFunc)(void *, void *, void *);
 extern "C" void ov016_021df020_usa_Function(u8 *self) {
   ReleaseSceneResources_ov016(self);
   InitializeScenePromptControls(self);
-  LoadMessageBank(target_021a2760, 9);
-  LoadMessageBank(target_021a2760, 0x1c);
+  LoadMessageBank(gMessageBank, 9);
+  LoadMessageBank(gMessageBank, 0x1c);
   u8 *g = target_020c94f4;
   DestructSceneBase(g);
   I32(g, 0x130) = 1;
@@ -231,10 +229,10 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   I32(g, 0x114) = 0;
   ApplyDisplaySettings(g);
   LoadTwoResources(target_021e6108);
-  LoadBackgroundDefault(target_021a0a6c, 0x34, StartTransferTransitionPrompt, 0);
+  LoadBackgroundDefault(target_021a0a6c, 0x34, target_021e4224, 0);
   LoadBackgroundDefault(target_021a0a6c, 0x38, target_021e6114, 0);
   {
-    s32 v = I32(UpdateStorageNotificationState, 0x18);
+    s32 v = I32(target_021e419c, 0x18);
     LoadCharacterGraphicsFile(0x14, v, 0, 1);
     LoadCharacterGraphicsFile(0x16, v, 0, 1);
     LoadCharacterGraphicsFile(0x17, v, 0, 1);
@@ -245,22 +243,22 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   LoadSceneCharResource(0x20, target_021e6130, 0, 1);
   InitCanvasSurface(P(0x2510), 0x18, 3);
   if (target_021a2ca0 == 0) {
-    s32 v = I32(UpdateStorageNotificationState, 0x1c);
+    s32 v = I32(target_021e419c, 0x1c);
     LoadCharacterGraphicsFile(0x24, v, 0, 1);
-    LoadCharacterGraphicsFile(0x27, I32(UpdateStorageNotificationState, 0x20), 0, 1);
+    LoadCharacterGraphicsFile(0x27, I32(target_021e419c, 0x20), 0, 1);
     if (target_020c0b54[0] == 0)
       LoadCharacterGraphicsFile(0x14, v, 0, 1);
   } else {
-    LoadCharacterGraphicsFile(0x17, I32(UpdateStorageNotificationState, 0x1c), 0, 1);
+    LoadCharacterGraphicsFile(0x17, I32(target_021e419c, 0x1c), 0, 1);
   }
   u8 *h = target_021a0ad0;
   ResetBackgroundLayers(h);
   if (target_021a2ca0 == 1)
     AllocateTileBuffer(h + 0x50, 2);
   ReloadBackgroundPalettes(h);
-  LoadScreenTilemap(h + 0x50, I32(UpdateStorageNotificationState, 0x54), 0, 0);
-  LoadScreenTilemap(h + 0x8c, I32(UpdateStorageNotificationState, 0x50), 0, 0);
-  LoadScreenTilemap(h, I32(UpdateStorageNotificationState, 0x58), 0, 0);
+  LoadScreenTilemap(h + 0x50, I32(target_021e419c, 0x54), 0, 0);
+  LoadScreenTilemap(h + 0x8c, I32(target_021e419c, 0x50), 0, 0);
+  LoadScreenTilemap(h, I32(target_021e419c, 0x58), 0, 0);
   h[0x10] = 1;
   h[0x24] = 1;
   h[0x38] = 1;
@@ -279,7 +277,7 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   I32(self, 0x24dc) = LoadAndRegisterTextureFile(P(0x24e4), target_021e6164, 0);
   LoadTwoResources(target_021e6170);
   LoadCanvasCharFileWithFormat(P(0x24e8), target_021e617c, 0, 0);
-  LoadScreenTilemap(P(0x2614), (s32)ClearSceneFlagAndSetPos, 0, 0);
+  LoadScreenTilemap(P(0x2614), (s32)target_021e6190, 0, 0);
 
   switch (target_021a2ca0) {
   case 0: {

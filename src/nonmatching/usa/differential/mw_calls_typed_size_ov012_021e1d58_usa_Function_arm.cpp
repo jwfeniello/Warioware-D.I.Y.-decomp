@@ -6,6 +6,7 @@
 #define IsSceneModeFlagSet_021e9fb8 target_021e9fb8
 #define IsUnlockedFlagE618 target_021e9ffc
 #define SetAnimationCallback target_0200ee5c
+#define gMessageBank target_021a2760
 #define IsObjectSlotUsed target_02030964
 #define GetFreeObjectTileCount target_0203135c
 #define CountUsedObjectSlots target_0203137c
@@ -22,8 +23,6 @@
 #define ResetMenuSoundState target_02005f8c
 /* NAMES END */
 typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
@@ -62,7 +61,7 @@ extern s32 target_021a2bd4;
 extern u8 *target_021cb850;
 extern u8 target_021cad24[];
 extern u8 target_021ecd00[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_020ca010[];
 extern Pair target_020bfc00;
 }
@@ -97,7 +96,7 @@ extern "C" void ov012_021e1d58_usa_Function(u8 *self, int arg) {
     if (target_021a2ca4 == 0) {
       if (CountUsedObjectSlots(*(u8 **)(target_021cad24 + 0xb2c)) == 0) {
         PlaySoundEffect(self + 0x285c, 3);
-        int s = GetMessageString(target_021a2760, 0xa0009);
+        int s = GetMessageString(gMessageBank, 0xa0009);
         SizePromptToText(self, self + 0x27f8, s, 0x260, 1, 0xb, 0xc, 0x14);
         ConfigurePromptWindow_02038514(self, target_020bfc00.a, target_020bfc00.b, target_020bfc00.a,
                         target_020bfc00.b);
@@ -114,7 +113,7 @@ extern "C" void ov012_021e1d58_usa_Function(u8 *self, int arg) {
       return;
     } else if (target_021a2bd4 == 1) {
       OPEN(IsUnlockedFlagE618(self), 0x2a0);
-      DrawEditorPromptBackground(self, self + 0x2578, GetMessageString(target_021a2760, 0xa001d));
+      DrawEditorPromptBackground(self, self + 0x2578, GetMessageString(gMessageBank, 0xa001d));
       return;
     }
     break;

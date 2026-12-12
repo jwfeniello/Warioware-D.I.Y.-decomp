@@ -21,11 +21,8 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
-typedef unsigned int u32;
 
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
-#define S16(p, o) (*(s16 *)((u8 *)(p) + (o)))
-#define U16(p, o) (*(u16 *)((u8 *)(p) + (o)))
 
 extern "C" void UpdateChildWidgetsWithTime(u8 *);
 extern "C" void FillScenePanelCanvasRows(u8 *, int, int);

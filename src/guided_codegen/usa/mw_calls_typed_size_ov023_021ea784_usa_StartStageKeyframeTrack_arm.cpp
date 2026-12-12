@@ -6,7 +6,6 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
-#define InitializeSceneSpritePositions target_021ee330
 #define UpdateAnimationTimer target_0200d814
 #define SetAnimationIfChanged target_0200aa6c
 #define SetSpritePosition_021e920c target_021e920c
@@ -24,9 +23,6 @@ struct Widget {
   int speed;
   u8 tail[112];
 };
-struct Motion {
-  int x, y, dx, dy;
-};
 extern "C" {
 extern int target_021a2c44, target_020c0b70;
 extern u8 target_020c94f4[], target_021ee920[], target_021ee5e8[];
@@ -41,7 +37,7 @@ extern "C" {
 extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
 }
 extern "C" {
-extern u8 InitializeSceneSpritePositions[], target_021ee3b4[];
+extern u8 target_021ee330[], target_021ee3b4[];
 void UpdateAnimationTimer(void *),
     StartWidgetMotionDefault(void *, unsigned short, int, int, int, int);
 int _s32_div_f(int, int);
@@ -56,7 +52,7 @@ extern "C" void StartStageKeyframeTrack(u8 *s) {
   *(short *)(s + 0x44eaa) = 137;
   SetSpriteAnimationIndex(s + 0x44f5c, 10);
   SetControlVisibility(s + 0x44e94, 1);
-  ApplySceneLayerStep_021ed7c4(s, 0, InitializeSceneSpritePositions, 11);
+  ApplySceneLayerStep_021ed7c4(s, 0, target_021ee330, 11);
   ApplySceneLayerStep_021ed69c(s, 0, target_021ee3b4, 11);
   *(int *)(target_020c94f4 + 104) = 1;
   *(int *)(target_020c94f4 + 108) = 1;

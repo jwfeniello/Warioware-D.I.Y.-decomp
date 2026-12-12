@@ -23,10 +23,6 @@ struct Stats {
   unsigned a[3];
   unsigned short b, uses;
 };
-struct Save {
-  u8 pad[0xea6c];
-  Stats stats;
-};
 
 extern "C" void ResetSceneControlsAndCountUses(u8 *editor,
                                                                   u8 *control) {

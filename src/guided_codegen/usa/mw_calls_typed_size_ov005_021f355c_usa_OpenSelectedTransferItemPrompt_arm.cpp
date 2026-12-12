@@ -26,14 +26,6 @@ void UpdateTransferChoiceWidgets(u8 *, void *, int, int), SetSpriteAnimationInde
     SetTransferWidgetAnimations(u8 *, int), MoveTransferPromptCursor(u8 *, void *, int),
     SetTransferRecordActionButtons(u8 *, int);
 }
-struct Flags {
-  u8 pad[0xafc];
-  u8 flag;
-};
-static inline u8 flagAt(u8 *p, int i) {
-  Flags *q = (Flags *)(p + i);
-  return q->flag;
-}
 
 extern "C" void OpenSelectedTransferItemPrompt(u8 *s,
                                                                   void *w) {

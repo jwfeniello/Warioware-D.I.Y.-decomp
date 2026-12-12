@@ -1,10 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshSoundColumnPreview ov018_021f2d5c_usa_RefreshSoundColumnPreview
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
+#define gMusicSong target_021a2c1c
 #define SaveSongUndoSnapshotFromSource target_021f46b4
 #define HideElementAtD4C target_0203984c
 /* NAMES END */
@@ -16,13 +18,12 @@ void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
 }
 
 extern "C" {
-extern u8 *target_021a2c1c, target_021a2760[];
+extern u8 *gMusicSong, gMessageBank[];
 int GetMessageString(u8 *, int);
 void SetPromptTextImmediate(u8 *, int), SaveSongUndoSnapshotFromSource(u8 *);
 }
 
 extern "C" void HideElementAtD4C(u8*);
-
 
 extern "C" void RefreshSoundColumnPreview(u8 *s) {
   
@@ -30,7 +31,7 @@ extern "C" void RefreshSoundColumnPreview(u8 *s) {
   int i;
   u8 *buf;
   int count;
-  HideElementAtD4C(s);if(*(int*)(s+0x209ec)!=4)SetPromptTextImmediate(s,GetMessageString(target_021a2760,0x130042));else SetPromptTextImmediate(s,GetMessageString(target_021a2760,0x130043));
+  HideElementAtD4C(s);if(*(int*)(s+0x209ec)!=4)SetPromptTextImmediate(s,GetMessageString(gMessageBank,0x130042));else SetPromptTextImmediate(s,GetMessageString(gMessageBank,0x130043));
   s[0x1c5d0] = 0;
   s[0x1c5d3] = 0;
   SetSpriteAnimationIndex(s + 0xddbc, 174);
@@ -40,7 +41,7 @@ extern "C" void RefreshSoundColumnPreview(u8 *s) {
   MoveWidgetToAbsolutePositionAlt(s + 0xabec, x, y + 32, 8, 4);
   MoveWidgetToAbsolutePositionAlt(s + 0xb114, x, y, 8, 4);
   same = 1;
-  buf = target_021a2c1c;
+  buf = gMusicSong;
   count = buf[6];
   i = 0;
   for (; i < count; i++) {

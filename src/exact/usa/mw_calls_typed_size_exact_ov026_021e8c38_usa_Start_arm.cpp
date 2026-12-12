@@ -5,7 +5,6 @@
 #define IsSceneEnabled target_02039dbc
 #define PlaySoundEffect target_02005ba4
 #define ShowSceneActorsAndBackgrounds target_021ebcac
-#define SetGraphicsEditorControlsFlag target_021ec958
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -91,7 +90,7 @@ extern "C" void ShowSceneActorsAndBackgrounds(void *);
 extern "C" s16 target_021ec9e8[];
 extern "C" s16 target_021ec9dc[];
 extern "C" s16 target_021eca0c[];
-extern "C" s16 SetGraphicsEditorControlsFlag[];
+extern "C" s16 target_021ec958[];
 extern "C" s16 target_021ec9a0[];
 extern "C" s32 target_021a2c44;
 extern "C" Flags target_020c94f4;
@@ -127,7 +126,7 @@ extern "C" void ov026_021e8c38_usa_Start(Start *self)
         SetSpriteAnimationIndex(p->label, target_021eca0c[self->mode]);
         SetControlVisibility(p, 1);
     }
-    SetSpriteAnimationIndex(AT(0x4350c), SetGraphicsEditorControlsFlag[self->mode]);
+    SetSpriteAnimationIndex(AT(0x4350c), target_021ec958[self->mode]);
     SetControlVisibility(AT(0x43444), 1);
     SetSpriteAnimationIndex(AT(0x4367c), target_021ec9a0[self->mode]);
     SetControlVisibility(AT(0x435b4), 1);

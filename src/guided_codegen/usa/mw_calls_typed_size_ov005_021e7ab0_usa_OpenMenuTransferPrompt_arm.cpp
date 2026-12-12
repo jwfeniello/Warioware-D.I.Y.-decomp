@@ -13,6 +13,7 @@
 #define QueueTransferChannelRequest target_021ff5e0
 #define UpdateTransferAndResetPosition target_021ea128
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -35,7 +36,7 @@ void SetTransferPromptEnabled(u8 *, int, int), QueueTransferChannelItem(u8 *, in
 extern "C" void OpenMenuTransferPrompt(u8 *s) {
   SetTransferPromptEnabled(s, 1, 0);
   u8 *window = SelectTransferDialogSprites(s, 7);
-  ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x70048), window,
+  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70048), window,
                   s + 0x28b4c);
   MemberCallbackRecord cb = target_02204fa0[437];
   cb.encodedThisAdjustment -= 112;

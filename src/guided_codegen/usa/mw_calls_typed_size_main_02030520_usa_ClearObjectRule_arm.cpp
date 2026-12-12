@@ -9,13 +9,6 @@ extern "C" {
 int IsObjectRuleSlotUsed(u8 *, int, int), CountActiveMicrogameObjects(u8 *);
 void WriteRuleBits(u8 *, int, int, int);
 }
-struct OrderTable {
-  signed char entries[15];
-};
-struct OrderData {
-  u8 pad[0xe5f6];
-  signed char entries[15];
-};
 
 extern "C" void ClearObjectRule(u8 *game, int obj, int rule) {
   if (obj < 0 || obj >= 15 || rule < 0 || rule >= 6)

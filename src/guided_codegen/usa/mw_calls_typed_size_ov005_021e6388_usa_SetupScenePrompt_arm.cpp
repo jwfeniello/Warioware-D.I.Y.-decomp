@@ -5,6 +5,7 @@
 #define ShowTransferMenuPrompt target_021fcb2c
 #define GetTransferMessageBuffer target_02202524
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -21,7 +22,7 @@ extern "C" void SetupScenePrompt_021e6388(u8 *editor) {
     SetMessageArg(editor + 0x28cc8, 11, (int)selectedResource);
     ExpandTextMarkers(
         editor + 0x28cc8,
-        GetMessageString(target_021a2760,
+        GetMessageString(gMessageBank,
                         (*(u8 *)(editor + 0x25aa) != 0 ? 458895 : 458889)));
     ShowTransferMenuPrompt(editor, *(int *)(editor + 0x28ccc), editor + 0x28610,
                     editor + 0x28b4c);

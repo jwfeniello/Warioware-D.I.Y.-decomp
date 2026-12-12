@@ -14,9 +14,6 @@ struct Layer {
   virtual void c();
   virtual void update(int);
 };
-struct Scroll {
-  int value;
-};
 
 extern "C" void ScrollSceneLayerDiagonally(u8 *s) {
   UpdateSceneLayerScroll(s);

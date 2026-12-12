@@ -22,27 +22,14 @@
 #define InitPromptSprite target_02046ad8
 #define ConstructDerivedObject target_02011b58
 #define DestructWidget_020129c0 target_020129c0
-#define SetEditorPanelInputDisabled target_021e31d0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  ConstructImageBuffer();
  DestructImageBuffer();
  ConstructResourceHandle();
@@ -65,7 +52,7 @@ M2C_UNK ConstructDerivedObject();
 M2C_UNK DestructWidget_020129c0();
 extern M2C_UNK target_021e2dc4;
 extern M2C_UNK target_021e3170;
-extern M2C_UNK SetEditorPanelInputDisabled;
+extern M2C_UNK target_021e31d0;
 extern M2C_UNK target_021e3240;
 extern s32 target_021a2c18;
 
@@ -74,7 +61,7 @@ void * ConstructOverlay14Scene(void *arg0) {
     ConstructSceneBaseControls(arg0, &target_021e2dc4);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3170;
     M2C_FIELD(arg0, M2C_UNK **, 0x1296C) = &target_021e3240;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &SetEditorPanelInputDisabled;
+    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e31d0;
     ConstructImageBuffer(((void *)arg0) + 0x24D8);
     ConstructImageBuffer(((void *)arg0) + 0x2500);
     ConstructArrayElements(((void *)arg0) + 0x2528, 4, 0x28, ConstructImageBuffer, DestructImageBuffer);

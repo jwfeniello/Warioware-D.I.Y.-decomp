@@ -5,7 +5,6 @@
 #define SetMenuControlsVisibility target_020463c0
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 

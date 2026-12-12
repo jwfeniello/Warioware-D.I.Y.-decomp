@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DecodeSignedNumber main_020b497c_usa_DecodeSignedNumber
 /* NAMES END */
-typedef unsigned char u8;typedef unsigned int u32;
+typedef unsigned char u8;
 typedef int Value;typedef signed char First;
 extern "C" u8 *DecodeSignedNumber(u8 *p,Value *out){
  Value first=*(First *)p;

@@ -5,7 +5,6 @@
 #define DestructWidgetList_02012908 target_02012908
 #define DestroySoundHandle target_02005b70
 #define DestructImageBuffer target_01ff81fc
-#define HandleCreationNameEntryPrompt target_021e545c
 #define ShutdownSceneResources_021e009c target_021e009c
 #define DestructSceneControlBaseMembers target_0203553c
 #define DestructImageBufferC target_02008c44
@@ -13,12 +12,9 @@
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 typedef unsigned char u8;
-struct Flags {
-  unsigned char lo : 3, clear : 1, mid : 2, high : 2;
-};
 extern "C" {
 extern u8 target_021e55d4[], target_021e56a4[], target_021e5634[],
-    target_021a2b3c[], HandleCreationNameEntryPrompt[];
+    target_021a2b3c[], target_021e545c[];
 u8 *ShutdownSceneResources_021e009c(u8 *);
 void OperatorDelete_02002878(u8 *);
 u8 *DestroyArray(u8 *, int, int, void (*)(u8 *));
@@ -69,6 +65,6 @@ extern "C" u8 *DestroySceneResources_021de960(u8 *s) {
   DestroyArray(s + 0x25c4, 8, 368, DestructWidget_02012898);
   DestructWidgetList_02012908(s + 0x24ec);
   DestructImageBufferC(s + 0x24d8);
-  DestructSceneControlBaseMembers(s, HandleCreationNameEntryPrompt);
+  DestructSceneControlBaseMembers(s, target_021e545c);
   return s;
 }

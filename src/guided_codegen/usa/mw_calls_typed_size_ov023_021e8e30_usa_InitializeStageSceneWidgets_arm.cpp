@@ -9,7 +9,6 @@
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define ApplySpriteIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
-#define BeginTransferPromptTransition target_021ee264
 #define LoadTwoResources target_0200136c
 #define SetSceneLayerParams target_02008ddc
 #define ApplyStageBackgroundCue target_021edba4
@@ -21,7 +20,6 @@
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
 #define SetTrackTempoAndPitch target_021e42ec
-#define InitializeSceneSpritePositions target_021ee330
 #define UpdateAnimationTimer target_0200d814
 #define StartWidgetMotionDefault target_0200d75c
 #define _s32_div_f target_020b3f68
@@ -33,9 +31,6 @@ struct Widget {
   u8 middle[176], image[52];
   int speed;
   u8 tail[112];
-};
-struct Motion {
-  int x, y, dx, dy;
 };
 extern "C" {
 extern int target_021a2c44, target_020c0b70;
@@ -51,14 +46,14 @@ extern "C" {
 extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
 }
 extern "C" {
-extern u8 InitializeSceneSpritePositions[], target_021ee3b4[];
+extern u8 target_021ee330[], target_021ee3b4[];
 void UpdateAnimationTimer(void *),
     StartWidgetMotionDefault(void *, unsigned short, int, int, int, int);
 int _s32_div_f(int, int);
 }
 extern "C" {
 extern u8 target_021f03f4[], target_021a0af8[], target_021eeb1c[],
-    BeginTransferPromptTransition[], target_021a0a6c[], target_021f0420[], target_021a0b70[],
+    target_021ee264[], target_021a0a6c[], target_021f0420[], target_021a0b70[],
     target_021f0430[];
 void LoadTwoResources(void *), SetSceneLayerParams(void *, int, int),
     ApplyStageBackgroundCue(void *, int, void *, int),
@@ -86,7 +81,7 @@ extern "C" void InitializeStageSceneWidgets(u8 *s) {
   (*(int *)(target_020c94f4 + 0x34)) = 1;
   SetSceneLayerParams(target_021a0af8, 3, 0);
   ApplyStageBackgroundCue(s, 0, target_021eeb1c, 0x1C);
-  ApplySceneTileLayerStep(s, 0, BeginTransferPromptTransition, 8);
+  ApplySceneTileLayerStep(s, 0, target_021ee264, 8);
   LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x18)) + target_021a0a6c,
                   target_021f0420, 0);
   LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x28)) + target_021a0a6c,

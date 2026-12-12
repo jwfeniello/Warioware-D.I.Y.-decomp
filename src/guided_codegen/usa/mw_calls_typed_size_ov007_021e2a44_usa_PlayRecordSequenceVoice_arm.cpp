@@ -20,11 +20,6 @@ void SetEntryAnimation(u8 *, int, int),
 int ShiftLeft6(int, int), GetTempoScaledValue(int, int);
 }
 
-struct Editor {
-  u8 pad[0x11fb0];
-  u8 *record;
-};
-
 extern "C" void PlayRecordSequenceVoice(u8 *s, int track,
                                                            int sequence,
                                                            int note) {

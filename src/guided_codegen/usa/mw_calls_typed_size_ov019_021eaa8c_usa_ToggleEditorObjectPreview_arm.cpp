@@ -9,9 +9,7 @@
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef int s32;
-typedef unsigned u32;
 struct Receiver {
   u8 base[56];
 };

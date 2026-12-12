@@ -4,6 +4,7 @@
 #define SizePromptToText target_020388fc
 #define ConfigurePromptWindow_02038514 target_02038514
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ShowControlWithParams target_02012198
 #define PlaySoundEffectAlt target_02005bb0
 /* NAMES END */
@@ -15,11 +16,11 @@ void ActivateButtonAndPlaySound(u8 *, int, int, int, int),
     SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
     ConfigurePromptWindow_02038514(u8 *, MemberCallbackRecord, MemberCallbackRecord);
 int GetMessageString(u8 *, int);
-extern u8 target_021a2760[], target_021cad24[];
+extern u8 gMessageBank[], target_021cad24[];
 }
 extern "C" void SetupEditorControl_021e8188(u8 *editor, int mode) {
   ActivateButtonAndPlaySound(editor, mode, 0, 1, 0);
-  int resource = GetMessageString(target_021a2760,
+  int resource = GetMessageString(gMessageBank,
                                  *(int *)(target_021cad24 + 0xb54) + 1310773);
   SizePromptToText(editor, editor + 0x299c, resource, 640, 1, 11, 12, 20);
   MemberCallbackRecord p = target_0220b5e0[224];

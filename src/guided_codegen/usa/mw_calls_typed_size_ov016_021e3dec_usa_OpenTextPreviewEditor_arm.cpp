@@ -1,7 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenTextPreviewEditor ov016_021e3dec_usa_OpenTextPreviewEditor
 #define SetControlVisibility target_0200ea20
-#define UpdateStorageNotificationState target_021e419c
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
 #define SetSceneControlsVisibility_021e2e78 target_021e2e78
@@ -15,13 +14,14 @@
 #define SetEntryPointFromTableB target_020423f4
 #define StartWidgetFadeOutAnimation target_02042694
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 struct Flags {
   unsigned char active : 1;
 };
 extern "C" {
-extern u8 target_021e6108[], target_020c94f4[], UpdateStorageNotificationState[],
+extern u8 target_021e6108[], target_020c94f4[], target_021e419c[],
     target_021a0ad0[];
 extern MemberCallbackRecord target_021e53f0[];
 void LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int),
@@ -33,7 +33,7 @@ void LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int),
 }
 
 extern "C" void OpenTextPreviewEditor(u8 *s) {
-  u8 *volatile *asset = (u8 *volatile *)(UpdateStorageNotificationState + 0x7c);
+  u8 *volatile *asset = (u8 *volatile *)(target_021e419c + 0x7c);
   LoadTwoResources(target_021e6108);
   *(volatile unsigned *)(target_020c94f4 + 312) =
       (*(volatile unsigned *)(target_020c94f4 + 312) & ~8) | 1;
@@ -41,7 +41,7 @@ extern "C" void OpenTextPreviewEditor(u8 *s) {
       (*(volatile unsigned *)(target_020c94f4 + 16) & ~8) | 4;
   LoadScreenTilemap(target_021a0ad0, *asset, 0, 0);
   SetSceneControlsVisibility_021e2e78(s);
-  DrawPromptText(s, s + 0x24e8, GetMessageString(target_021a2760, 0x90004));
+  DrawPromptText(s, s + 0x24e8, GetMessageString(gMessageBank, 0x90004));
   CloseControlIfOpen(s + 0xc84);
   ((Flags *)(s + 0xcb0))->active = 1;
   ClearTopScreenTilemap(s);

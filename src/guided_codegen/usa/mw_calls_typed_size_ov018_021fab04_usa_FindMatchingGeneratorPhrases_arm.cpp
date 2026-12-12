@@ -4,10 +4,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
-struct Chord {
-  u8 flag, mode;
-  s8 notes[5];
-};
 extern "C" {
 extern u8 target_01ffe200[];
 unsigned NextMicrogameRandomValue(void *);

@@ -7,6 +7,7 @@
 #define CallWithFlagTrue_021f32dc ov018_021f32dc_usa_m2c
 #define RefreshSoundPatternPrompt ov018_021f2eb8_usa_m2c
 #define SetPromptTextImmediate target_02039814
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetControlVisibility target_0200ea20
 #define RestoreSoundControlGrid target_021f1d08
@@ -19,22 +20,9 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
 
  SetControlVisibility();
  SetAnimationActive();
@@ -46,7 +34,7 @@ typedef s64 M2C_UNK64;
  ApplySoundPatternThirdValues();
  SetSoundEditorPanelVisibilityWide_021f7428();
 extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_021a2760;
+extern M2C_UNK gMessageBank;
 extern u8 target_021a2b75;
 s32 GetMessageString();
 
@@ -57,13 +45,13 @@ void CallWithFlagTrue_021f3264(void *arg0) {
 void ApplyFirstSoundPatternAndPrompt(void *arg0) {
     ApplySoundPatternFirstValues(arg0, (u8) M2C_FIELD(arg0, s32 *, 0x209EC));
     RestoreSoundControlGrid(arg0);
-    SetPromptTextImmediate(arg0, GetMessageString(&target_021a2760, 0x130053));
+    SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0x130053));
 }
 
 void ApplySecondSoundPatternAndPrompt(void *arg0) {
     ApplySoundPatternSecondValues(arg0, (u8) M2C_FIELD(arg0, s32 *, 0x209EC));
     RestoreSoundControlGrid(arg0);
-    SetPromptTextImmediate(arg0, GetMessageString(&target_021a2760, 0x130006));
+    SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0x130006));
 }
 
 void ShowSoundEditorControls(s32 arg0) {
@@ -87,9 +75,9 @@ void RefreshSoundPatternPrompt(void *arg0) {
     ApplySoundPatternThirdValues(arg0, (u8) M2C_FIELD(arg0, s32 *, 0x209EC));
     RestoreSoundControlGrid(arg0);
     if (M2C_FIELD(arg0, s32 *, 0x209EC) == 4) {
-        SetPromptTextImmediate(arg0, GetMessageString(&target_021a2760, 0x130041));
+        SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0x130041));
         return;
     }
-    SetPromptTextImmediate(arg0, GetMessageString(&target_021a2760, 0x130040));
+    SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0x130040));
 }
 

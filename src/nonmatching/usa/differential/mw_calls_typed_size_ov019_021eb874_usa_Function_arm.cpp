@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetEditorDragCursor target_022011e0
 #define StopSoundHandle_02005be0 target_02005be0
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DrawEditorPromptBackground target_02038ca0
 #define SnapEditorRegionToGrid target_021fd3ac
@@ -18,7 +19,7 @@ typedef int s32;
 
 extern "C" {
 extern u8 target_020c975c[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 void ResetEditorDragCursor(u8 *o, int v);
 u32 GetMessageString(u8 *p, u32 id);
 void DrawEditorPromptBackground(u8 *o, u8 *p, u32 v);
@@ -76,7 +77,7 @@ extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
     if (B(0x2b82c) == 0) {
         if (W(0x2b828) >= 0x1e0) {
             W(0x2b828) = -1;
-            DrawEditorPromptBackground(o, o + 0x2528, GetMessageString(target_021a2760, 0x140097));
+            DrawEditorPromptBackground(o, o + 0x2528, GetMessageString(gMessageBank, 0x140097));
         }
     } else {
         if (W(0x2b828) == -1)

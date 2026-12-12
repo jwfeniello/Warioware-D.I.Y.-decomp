@@ -2,6 +2,7 @@
 #define SelectGraphicsEditorHint ov017_021ed660_usa_SelectGraphicsEditorHint
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define SetWidgetTextFromTable target_02037c78
 #define LoadGraphicsEditorResourceSet target_021e48c8
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
@@ -22,7 +23,7 @@ struct Surface {
   Panel *ops;
 };
 extern "C" {
-extern u8 target_021a0ad0[], target_021a2760[], target_01ffe200[];
+extern u8 target_021a0ad0[], gMessageBank[], target_01ffe200[];
 extern MemberCallbackRecord target_02202600[], target_020bfc00;
 void PlaySoundEffect(u8 *, int), SetWidgetTextFromTable(u8 *, u8 *, int),
     LoadGraphicsEditorResourceSet(u8 *), target_021f0d50(u8 *, int),
@@ -62,7 +63,7 @@ extern "C" void SelectGraphicsEditorHint(u8 *s, u8 *b) {
   DrawTextDefaultFont(&surf, G2_GetBG1CharPtr() + 0x6000, 22, 2, 4);
   surf.ops->fill[1]((Panel *)&surf, 14);
   *(u8 **)(s + 0x1de40) = GetMessageString(
-      target_021a2760, RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 9) + 0xe0008);
+      gMessageBank, RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 9) + 0xe0008);
   *(int *)(s + 0x1de44) = 0;
   ResetAnimationTimer_0200d4b4(s + 0x13de4);
   MemberCallbackRecord cb = target_02202600[127];

@@ -13,7 +13,6 @@ typedef unsigned char u8;
 struct Flags {
   unsigned char low : 3, shown : 1, high : 4;
 };
-typedef void (*Play)(u8 *, int, int);
 extern "C" {
 int SetEditorControlByIndex(u8 *, int, int, int), ReadRuleBits(u8 *, int, int),
     ClampUnsigned_021e389c(int, int, int);

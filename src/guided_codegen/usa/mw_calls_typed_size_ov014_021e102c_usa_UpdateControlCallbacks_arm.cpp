@@ -5,6 +5,7 @@
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
@@ -19,7 +20,7 @@ int IsSceneEnabled();
 extern "C" void UpdateControlCallbacks_021e102c(u8 *editor,
                                                           u8 *control) {
   *(MemberCallbackRecord *)(control + 0xb4) = target_020bfc00;
-  int result40 = GetMessageString(target_021a2760, 1703937);
+  int result40 = GetMessageString(gMessageBank, 1703937);
   SizePromptToText(editor, editor + 0x2604, result40, 640, 1, 11, 12, 20);
   ConfigurePromptWindow_02038514(editor, target_020bfc00, target_020bfc00);
   int result160 = CheckFileExistsWhenIdle(target_020ca010, 24);

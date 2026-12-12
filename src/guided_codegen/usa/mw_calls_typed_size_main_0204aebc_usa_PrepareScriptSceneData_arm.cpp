@@ -46,12 +46,6 @@ void ClearScriptSceneData(u8 *);
 void ClearGameObject(u8 *, int);
 void SetObjectOrder(u8 *, int, int);
 }
-static inline void copyName(u8 *destination, const u8 *source) {
-  if (source) {
-    for (int i = 0; i < 19; ++i)
-      *destination++ = *source++;
-  }
-}
 
 extern "C" int PrepareScriptSceneData(u8 *script) {
   u8 *command = (u8 *)&target_021cc998;

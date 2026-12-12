@@ -5,7 +5,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef int s32;
 
 extern "C" u8 target_021a2b72[];
 extern "C" u8 target_021a2d24[];

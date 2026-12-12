@@ -12,9 +12,6 @@
 #define SetAnimationActive target_0200ee2c
 /* NAMES END */
 typedef unsigned char u8;
-struct Widget {
-  u8 data[368];
-};
 extern "C" {
 extern int target_021a2bec, target_021a2c34, target_021a2bf0;
 extern u8 target_021a0b20[], target_021a0b5c[];

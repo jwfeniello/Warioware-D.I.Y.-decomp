@@ -2,7 +2,6 @@
 #define ConfigureMenuWidgetGroups ov004_021e2938_usa_ConfigureMenuWidgetGroups
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define AttachSpriteWidgetToVector target_020114b0
-#define SetDefaultStateHandler_021ee618 target_021ee618
 #define ConfigureMenuWidgetSpriteGroup target_021dedb0
 /* NAMES END */
 typedef unsigned char u8;
@@ -23,7 +22,7 @@ extern u8 target_021edad8[];
 extern u8 target_021edc98[];
 extern u8 target_021ede98[];
 extern u8 target_021ee118[];
-extern u8 SetDefaultStateHandler_021ee618[];
+extern u8 target_021ee618[];
 extern u8 target_021ee9d8[];
 extern u8 target_021eedd8[];
 extern u8 target_021ef298[];
@@ -34,24 +33,6 @@ int AttachChildToVector_02010eb0(u8 *, u8 *);
 
 }
 #define P(o) (*(u8 **)(s + (o)))
-
-struct MainBase {
-  u8 bytes[4];
-};
-struct WidgetBase {
-  int state;
-};
-struct WidgetEntry : MainBase, WidgetBase {};
-struct MenuStorage {
-  u8 gap14888[14884];
-  WidgetEntry e14888;
-  u8 gap16296[1400];
-  WidgetEntry e16296;
-  u8 gap146308[130004];
-  WidgetEntry e146308;
-  u8 gap146508[192];
-  WidgetEntry e146508;
-};
 
 extern "C" void ConfigureMenuWidgetGroups(u8 *s) {
   AttachSpriteWidgetToVector(s + 0xF608, s + 0x101D8, target_021ede98, 0xA,
@@ -75,7 +56,7 @@ extern "C" void ConfigureMenuWidgetGroups(u8 *s) {
   AttachSpriteWidgetToVector(s + 0xFB18, s + 0x16F30, target_021ee9d8, 0x10,
                   (Parent *)(Scene *)s, *(int *)(s + 0x2c48),
                   *(int *)(s + 0x2c4c), 0);
-  AttachSpriteWidgetToVector(s + 0xFBF0, s + 0x18630, SetDefaultStateHandler_021ee618, 0xF,
+  AttachSpriteWidgetToVector(s + 0xFBF0, s + 0x18630, target_021ee618, 0xF,
                   (Parent *)(Scene *)s, *(int *)(s + 0x2c48),
                   *(int *)(s + 0x2c4c), 0);
   AttachSpriteWidgetToVector(s + 0xFCC8, s + 0x19BC0, target_021edad8, 7,

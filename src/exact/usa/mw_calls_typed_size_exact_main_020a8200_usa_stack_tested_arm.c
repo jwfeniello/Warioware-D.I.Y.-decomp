@@ -6,7 +6,6 @@
 /* NAMES END */
 #pragma optimize_for_size off
 typedef unsigned int u32;
-typedef int s32;
 typedef unsigned char u8;
 
 typedef struct {

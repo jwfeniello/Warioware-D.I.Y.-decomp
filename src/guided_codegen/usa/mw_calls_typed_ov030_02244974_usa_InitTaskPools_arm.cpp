@@ -5,7 +5,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef void (*Callback)(int);
 struct TaskPool {
   void *storage, *queue, *list;
   u8 first[20], last[20];

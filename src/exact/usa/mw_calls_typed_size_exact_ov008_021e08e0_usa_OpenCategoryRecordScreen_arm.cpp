@@ -4,6 +4,7 @@
 #define FillTilemapRange target_02008e20
 #define SetEntryAnimation target_02011960
 #define IsValidArchiveHeader target_0202da58
+#define gMessageBank target_021a2760
 #define SetControlPositionAndRefresh target_0200ef44
 #define LoadScreenTilemap target_02009380
 #define GetMessageString target_0200c3cc
@@ -48,7 +49,7 @@ extern u8 target_021e5da6[];
 extern u8 target_021e56d0[];
 extern u8 target_021a0b20[];
 extern u8 target_021a0b5c[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_020c94f4[];
 extern u8 target_021a0af8[];
 extern u8 target_021b5d24[];
@@ -202,9 +203,9 @@ extern "C" void OpenCategoryRecordScreen(u8 *s) {
   UpdateRecordSlotActions(s);
   DrawRecordSlotEntry(s);
   InitSceneMessageWindow(s,
-                  GetMessageString(target_021a2760, target_021a2c34 + 0x40003));
+                  GetMessageString(gMessageBank, target_021a2c34 + 0x40003));
   DrawEditorPromptBackground(s, (s + 0x22528),
-                  GetMessageString(target_021a2760, target_021a2c34 + 0x3000B));
+                  GetMessageString(gMessageBank, target_021a2c34 + 0x3000B));
   *(s32 *)(target_0219f010 + 0xD8) = 0;
   *(s8 *)(target_0219f010 + 0xD3) = 0;
 }

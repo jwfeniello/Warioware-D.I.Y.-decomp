@@ -1,12 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define __sinit_ov009_021e1798 ov009_021e1798_usa_InitializeEventTables
-#define AdvanceTileAnimationFrame target_021e1d2c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord Callback;
 extern "C" {
 extern Callback target_021e1b80[];
-extern Callback AdvanceTileAnimationFrame[];
+extern Callback target_021e1d2c[];
 extern Callback target_021e206c[];
 extern Callback target_021e336c[];
 }
@@ -74,7 +73,7 @@ extern "C" void __sinit_ov009_021e1798() {
   target_021e336c[283] = action19;
   Callback action20 = target_021e1b80[18];
   action20.encodedThisAdjustment += -112;
-  AdvanceTileAnimationFrame[3] = action20;
+  target_021e1d2c[3] = action20;
   Callback action21 = target_021e1b80[1];
   action21.encodedThisAdjustment += -112;
   target_021e206c[3] = action21;

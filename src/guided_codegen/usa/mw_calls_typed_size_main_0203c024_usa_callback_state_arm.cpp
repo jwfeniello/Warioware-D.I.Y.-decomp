@@ -6,9 +6,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 struct Receiver {};
-struct Pair {
-  int x, y;
-};
 typedef void (Receiver::*Callback)(void *);
 extern "C" u8 target_020c0544[], target_020c0588[];
 extern "C" u8 *DynamicCast(void *, void *, void *, int);

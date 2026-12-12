@@ -42,16 +42,10 @@
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define ApplySpriteIfEnabled target_02005b84
-#define ActivateButtonAndResetCursorH target_021dfed0
-#define ResetObjectAndPlaySound_B target_021dfee8
-#define OpenProfileEntryScreen target_021dff2c
-#define SelectEntryAndPlaySound target_021dff60
-#define AnimateSoundSlotSelection target_021dff6c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 
 typedef void (*VFn)(void *, void *, void *);
@@ -106,21 +100,21 @@ extern u8 target_021dfea0[];
 extern u8 target_021dfea8[];
 extern u8 target_021dfebc[];
 extern u8 target_020c94f4[];
-extern u8 ActivateButtonAndResetCursorH[];
+extern u8 target_021dfed0[];
 extern u8 target_021a0a6c[];
 extern u8 target_021dfedc[];
-extern u8 ResetObjectAndPlaySound_B[];
+extern u8 target_021dfee8[];
 extern u8 target_021dfef4[];
 extern u8 target_021dff08[];
 extern u8 target_021dff18[];
-extern u8 OpenProfileEntryScreen[];
+extern u8 target_021dff2c[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0b48[];
 extern u8 target_021a0af8[];
 extern u8 target_021dff3c[];
 extern u8 target_021dff4c[];
-extern u8 SelectEntryAndPlaySound[];
-extern u8 AnimateSoundSlotSelection[];
+extern u8 target_021dff60[];
+extern u8 target_021dff6c[];
 extern s32 target_021dfa68[];
 extern u8 target_021df99c[];
 extern u8 target_021dfb20[];
@@ -171,13 +165,13 @@ extern "C" void ov028_021de9d8_usa_Function(u8 *p)
     G(0x34) = 2;
     ApplyDisplaySettings(target_020c94f4);
 
-    LoadTwoResources(ActivateButtonAndResetCursorH);
+    LoadTwoResources(target_021dfed0);
     LoadBackgroundDefault(target_021a0a6c, 0x34, target_021dfedc, 0);
-    LoadBackgroundDefault(target_021a0a6c, 0x38, ResetObjectAndPlaySound_B, 0);
+    LoadBackgroundDefault(target_021a0a6c, 0x38, target_021dfee8, 0);
     LoadSceneResourceDefault(p + 0x2514, target_021dfef4, 0);
     LoadCharacterGraphicsFile(0x34, target_021dff08, 0, 1);
     LoadCharacterGraphicsFile(0x36, target_021dff18, 0, 1);
-    LoadSceneCharResource(0x30, OpenProfileEntryScreen, 0, 1);
+    LoadSceneCharResource(0x30, target_021dff2c, 0, 1);
     InitCanvasSurface(p + 0x24d8, 0x18, 0x10);
     H(0x24ec) = 0;
     ResetBackgroundLayers(target_021a0ad0);
@@ -199,8 +193,8 @@ extern "C" void ov028_021de9d8_usa_Function(u8 *p)
     LoadScreenTilemap(p + 0x2500, target_021dff4c, 0, 0);
     DestructImageBufferC(buf);
 
-    W(0x24c8) = LoadAndRegisterPaletteFile(p + 0x24d0, SelectEntryAndPlaySound, 0);
-    W(0x24cc) = LoadAndRegisterTextureFile(p + 0x24d4, AnimateSoundSlotSelection, 0);
+    W(0x24c8) = LoadAndRegisterPaletteFile(p + 0x24d0, target_021dff60, 0);
+    W(0x24cc) = LoadAndRegisterTextureFile(p + 0x24d4, target_021dff6c, 0);
 
     LoadBgPaletteSlot(0x14, 0);
     LoadBgPaletteSlot(0x15, 0);

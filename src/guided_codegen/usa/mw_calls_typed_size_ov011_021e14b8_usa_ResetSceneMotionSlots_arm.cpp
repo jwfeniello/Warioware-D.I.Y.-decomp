@@ -6,10 +6,6 @@ struct Slot {
   int state, timer;
   u8 data[76];
 };
-struct Event {
-  u8 active, pad[3];
-  int x, y, frame;
-};
 
 extern "C" void ResetSceneMotionSlots(u8 *s) {
   for (int i = 0; i < 6; i++) {

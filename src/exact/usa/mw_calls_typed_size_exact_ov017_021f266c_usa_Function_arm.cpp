@@ -10,12 +10,11 @@
 #define CopyTilesWithDefault target_01ff87cc
 #define GetSpriteTileNumber target_0200aa84
 #define GetFrameData target_021f1290
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
-typedef unsigned short u16;
 typedef signed short s16;
-typedef unsigned int u32;
 typedef int s32;
 
 typedef int (*DecodeFn)(u8 **p);
@@ -32,7 +31,7 @@ int NNS_G2dFontFindGlyphIndex(u8 *font, int code);
 s8 *NNS_G2dFontGetCharWidthsFromIndex(u8 *font, int glyph);
 u8 *GetFrameData(u8 *font, int glyph);
 
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 }
 
 #define FONT font
@@ -46,7 +45,7 @@ extern "C" void RenderTextStampGlyphs(u8 *self)
     u8 *font; u8 *p;
     int j, k, i, dx, dy;
 
-    p = GetMessageString(target_021a2760, *(s16 *)(self + 0x51fa) + 0xe001d);
+    p = GetMessageString(gMessageBank, *(s16 *)(self + 0x51fa) + 0xe001d);
     font = self + 0x250c;
     for (j = 0; j < *(s32 *)(self + 0x1de28); j++) {
         for (k = 0; k < 11; k++)

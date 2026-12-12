@@ -14,6 +14,7 @@
 #define SetTransferMenuAction target_021f8598
 #define HideTransferPromptAndRestart target_021fbd50
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -40,7 +41,7 @@ extern "C" void CommitFriendCode(u8 *s) {
   int error;
   int index;
   u8 *save = GetTransferContext_020263b8();
-  signed char *digits = (signed char *)GetMessageString(target_021a2760, 31);
+  signed char *digits = (signed char *)GetMessageString(gMessageBank, 31);
   *(U64 *)(target_021a2b90 + 0x744) = 0;
   signed char text[37];
   WriteEditedText_0203b55c(*(u8 **)(s + 0x22bd8), text, 1);
@@ -94,7 +95,7 @@ extern "C" void CommitFriendCode(u8 *s) {
     break;
   }
   if (error >= 0) {
-    ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, error), s + 0x28610,
+    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, error), s + 0x28610,
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02204fa0[127];
     cb.encodedThisAdjustment -= 112;

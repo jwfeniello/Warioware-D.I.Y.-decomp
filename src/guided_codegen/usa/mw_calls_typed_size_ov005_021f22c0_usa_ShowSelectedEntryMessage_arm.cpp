@@ -10,6 +10,7 @@
 #define ExpandTextMarkers target_0200c084
 #define ShowTransferSelectionPreview target_021fae40
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define PlaySoundEffect target_02005ba4
@@ -43,7 +44,7 @@ void StartAlternateTransferPromptAction(u8 *, MemberCallbackRecord),
 
 extern "C" void ShowSelectedEntryMessage(u8 *s) {
   if (!CanShowTransferEntry(s)) {
-    ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x70082), s + 0x28610,
+    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70082), s + 0x28610,
                     s + 0x28b60);
     MemberCallbackRecord cb0 = target_02204fa0[223];
     cb0.encodedThisAdjustment -= 112;
@@ -52,7 +53,7 @@ extern "C" void ShowSelectedEntryMessage(u8 *s) {
     StartAlternateTransferPromptAction(s, target_02205690);
     SetMessageArg(s + 0x28cc8, 11, GetTransferMessageBuffer(s, *(int *)(s + 0x25cc)));
     u8 *window = SelectTransferDialogSprites(s, 5);
-    ExpandTextMarkers(s + 0x28cc8, GetMessageString(target_021a2760, 0x7007f));
+    ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, 0x7007f));
     ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), window, s + 0x28b4c);
     MemberCallbackRecord cb1 = target_02204fa0[202];
     cb1.encodedThisAdjustment -= 112;

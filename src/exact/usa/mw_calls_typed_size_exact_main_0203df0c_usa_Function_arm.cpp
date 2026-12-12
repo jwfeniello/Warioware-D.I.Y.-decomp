@@ -14,8 +14,6 @@
 /* NAMES END */
 #pragma always_inline on
 typedef unsigned char u8;
-typedef unsigned short u16;
-typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
@@ -80,7 +78,6 @@ s32 GetSaveRecordTableEntry(u32 a, u32 b, s32 c);
 void StopSoundHandle_02005be0(u8 *p, s32 v);
 void PlaySoundEffect(u8 *p, s32 v);
 }
-
 
 static Pair SlotAnim(Scene *self, s32 slot) {
     if (slot == self->page * 0x12) return target_020c1bf4[0xb8 / 8];

@@ -2,6 +2,7 @@
 #define CheckSelectedEntryCapacity ov012_021e27f4_usa_CheckSelectedEntryCapacity
 #define GetObjectTotalCapacity target_02031188
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define GetFreeObjectTileCount target_0203135c
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
@@ -23,7 +24,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord target_021ecd00[], target_020bfc00;
 extern u8 *target_021cb850, target_021cad24[], target_021b5d24[],
-    target_021a2760[], target_021a0ad0[];
+    gMessageBank[], target_021a0ad0[];
 extern int target_021a2ca8, target_021a2c98;
 unsigned short GetObjectTotalCapacity(u8 *, int), GetFreeObjectTileCount(u8 *);
 int GetObjectAnimationCapacity(u8 *, int, int), GetMessageString(u8 *, int),
@@ -63,7 +64,7 @@ extern "C" void CheckSelectedEntryCapacity(u8 *scene,
   *(MemberCallbackRecord *)(scene + 236) = cb;
   scene[88] |= 128;
   DrawEditorPromptBackground(scene, scene + 0x2578,
-                  GetMessageString(target_021a2760, 0xa0019));
+                  GetMessageString(gMessageBank, 0xa0019));
   SetControlVisibility(scene + 0x9a54, 0);
   SetControlVisibility(scene + 0xc9c4, 0);
   MoveWidgetToAbsolutePositionAlt(scene + 0x997c, -36, 0, 8, 4);

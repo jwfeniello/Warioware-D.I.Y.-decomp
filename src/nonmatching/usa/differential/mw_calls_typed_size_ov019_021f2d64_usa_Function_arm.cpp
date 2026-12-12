@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DrawCommandDescription target_021f4abc
 #define SetControlVisibility target_0200ea20
@@ -14,8 +15,6 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 
 #define S32(b, o) (*(s32 *)((u8 *)(b) + (o)))
@@ -27,7 +26,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 *target_021cb850;
 extern u8 target_021a0a50[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 void SetControlVisibility(void *p, s32 v);
 s32 target_021f3fd4(void *self, s32 mode, void *item, void *r3, void *a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 s32 DrawCommandDescription(void *self, s32 mode, void *item, s32 page, void *a4, void *a5, s32 a6, s32 a7, s32 a8, s32 a9);
@@ -110,11 +109,11 @@ void ov019_021f2d64_usa_Function(u8 *self)
         CUR += 2;
         for (j = 0; j < 6; j++) {
             s32 pos = (CUR << 3) + 5;
-            s32 s0 = GetMessageString(target_021a2760, 0x140150);
-            s32 s1 = GetMessageString(target_021a2760, 0x140150);
+            s32 s0 = GetMessageString(gMessageBank, 0x140150);
+            s32 s1 = GetMessageString(gMessageBank, 0x140150);
             if (j == count - 1) {
-                s0 = GetMessageString(target_021a2760, 0x1401a3);
-                s1 = GetMessageString(target_021a2760, 0x1401a4);
+                s0 = GetMessageString(gMessageBank, 0x1401a3);
+                s1 = GetMessageString(gMessageBank, 0x1401a4);
             }
             CUR += target_021f3fd4(self, 1, page + j * 8, buf34, LIST, 8, pos, 0, s0, s1);
         }
@@ -122,7 +121,7 @@ void ov019_021f2d64_usa_Function(u8 *self)
             s32 xo = a ? 0xc : 8;
             for (j = 0; j < 6; j++) {
                 s32 pos = xo + (CUR << 3);
-                s32 s1 = GetMessageString(target_021a2760, 0x1400f3);
+                s32 s1 = GetMessageString(gMessageBank, 0x1400f3);
                 CUR += DrawCommandDescription(self, 1, page + 0x30 + j * 0xc, i, buf34, LIST, 8, pos, 0, s1);
             }
         }

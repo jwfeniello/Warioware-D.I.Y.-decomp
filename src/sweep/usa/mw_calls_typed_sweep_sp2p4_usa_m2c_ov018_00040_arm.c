@@ -18,26 +18,14 @@
 #define RevertPendingScoreEdit target_021e9fbc
 #define ShowEditorPromptMessage target_021ea080
 #define ClearScoreSelection target_021ea0ec
+#define gMusicEditTrack target_021a2c48
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  SetSpriteAnimationIndex();
  StartWidgetMotionAnimated();
  ActivateButtonAndPlaySound();
@@ -53,7 +41,7 @@ typedef s64 M2C_UNK64;
  ClearScoreSelection();
  RefreshScoreNoteSprites();
  target_021eac94();
-extern s32 target_021a2c48;
+extern s32 gMusicEditTrack;
 
 void HandleSoundEditorPasteNotes_021e6724(void *arg0, void *arg1) {
     ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, 0);
@@ -73,7 +61,7 @@ void HandleSoundEditorPasteNotes_021e6724(void *arg0, void *arg1) {
     ClearScoreSelection(arg0);
     M2C_FIELD(arg0, s32 *, 0x2B774) = 0;
     StartPanelScrollTracks(arg0);
-    SetSpriteAnimationIndex(((void *)arg0) + 0x51F4, (s16) ((target_021a2c48 * 3) + 0x114));
+    SetSpriteAnimationIndex(((void *)arg0) + 0x51F4, (s16) ((gMusicEditTrack * 3) + 0x114));
 }
 
 void ActivateSoundPanelControl(void *arg0, void *arg1) {

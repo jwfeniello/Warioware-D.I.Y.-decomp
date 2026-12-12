@@ -15,6 +15,7 @@
 #define QueueTransferChannelRequest target_021ff5e0
 #define SelectTransferDialogSprites target_021fc8ec
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -44,7 +45,7 @@ extern "C" void OpenSelectedTransferEntry(u8 *s) {
     int number = GetCurrentTransferEntryName(s);
     if (number) {
       SetMessageArg(s + 0x28cc8, 11, number);
-      ExpandTextMarkers(s + 0x28cc8, GetMessageString(target_021a2760, 0x70041));
+      ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, 0x70041));
       ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
       MemberCallbackRecord cb = target_02204fa0[317];
       cb.encodedThisAdjustment -= 112;

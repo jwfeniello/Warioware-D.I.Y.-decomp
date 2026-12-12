@@ -7,14 +7,6 @@
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 /* NAMES END */
 typedef unsigned char u8;
-struct Slot {
-  int state, timer;
-  u8 data[76];
-};
-struct Event {
-  u8 active, pad[3];
-  int x, y, frame;
-};
 extern "C" {
 extern int target_021e34fc[];
 extern u8 target_01ffe200[];

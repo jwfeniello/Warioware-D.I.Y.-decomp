@@ -5,6 +5,7 @@
 #define IsObjectRuleSlotUsed target_02030a34
 #define ActivateButtonAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
@@ -23,7 +24,7 @@ extern "C" void ConfirmEditorRecordSlot(u8 *s, u8 *widget) {
   GetObjectTotalCapacity(*model, *(int *)(s + 0x1e800) - 1);
   if (IsObjectRuleSlotUsed(*model, *(int *)(s + 0x1e800) - 1, 0)) {
     ActivateButtonAndPlaySound(s, widget, 0, 1, 0);
-    int msg = GetMessageString(target_021a2760, 0xa0008);
+    int msg = GetMessageString(gMessageBank, 0xa0008);
     SizePromptToText(s, s + 0x27e4, msg, 608, 1, 11, 12, 20);
     MemberCallbackRecord confirm, cancel;
     cancel = target_021ecd00[140];

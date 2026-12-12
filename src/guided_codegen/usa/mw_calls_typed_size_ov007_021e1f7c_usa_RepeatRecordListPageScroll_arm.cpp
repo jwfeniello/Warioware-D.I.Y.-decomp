@@ -9,9 +9,6 @@ extern u8 target_020c97d8[];
 unsigned short *GetTouchPosition(void *);
 void PlaySoundEffect(void *, int);
 }
-struct Callback {
-  int fn, adjust;
-};
 extern "C" u8 target_021e5260[];
 
 extern "C" void RepeatRecordListPageScroll(u8 *s) {

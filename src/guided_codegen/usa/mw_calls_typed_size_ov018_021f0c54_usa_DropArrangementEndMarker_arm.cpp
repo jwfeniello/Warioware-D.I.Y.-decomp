@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DropArrangementEndMarker ov018_021f0c54_usa_DropArrangementEndMarker
+#define gMusicSong target_021a2c1c
 #define HideEditorPanelWithMotion target_02039864
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundEffect target_02005ba4
@@ -26,7 +27,7 @@ extern "C" {
 extern MemberCallbackRecord target_0220a244[];
 extern const short target_0220b5de[];
 extern const u8 target_0220b5dc[];
-extern u8 *target_021a2c1c;
+extern u8 *gMusicSong;
 extern int target_021a2c24;
 void HideEditorPanelWithMotion(u8 *), PlaySoundEffectAlt(void *, int),
     PlaySoundEffect(void *, int), SetSoundEditorMode(u8 *, int),
@@ -38,8 +39,6 @@ short GetArrangementBarX(u8 *, int), GetAbsoluteX(void *),
 }
 #define I(o) (*(int *)(s + (o)))
 #define src I(0x1c608)
-#define dst I(0x1c60c)
-#define WIDGET(i) (&((W *)(s + 0xe66c))[(i) + 25])
 #define CB(base, o) (*(MemberCallbackRecord *)((base) + (o)))
 extern "C" {
 void SetSpriteAnimationIndex(void *, int), SelectSoundPattern(u8 *, int),
@@ -53,7 +52,7 @@ extern "C" void DropArrangementEndMarker(u8 *s, u8 *w) {
   CB(w, 0x5c) = target_020bfc00;
   PlaySoundEffectAlt(s + 0x25a0, 1);
   PlaySoundEffect(s + 0x25a0, 51);
-  for (int i = 0; i < target_021a2c1c[6]; ++i)
+  for (int i = 0; i < gMusicSong[6]; ++i)
     (s + (i + 25) * 368)[0xe74a] = 0;
   s[0xc5ba] = 0;
   s[0x12dba] = 0;
@@ -73,9 +72,9 @@ extern "C" void DropArrangementEndMarker(u8 *s, u8 *w) {
   s[0x58] |= 128;
   SetSoundEditorMode(s, 0);
   SelectSoundPattern(s, I(0x1c614) - 1);
-  if (I(0x1c614) != target_021a2c1c[2]) {
+  if (I(0x1c614) != gMusicSong[2]) {
     SaveSongUndoSnapshot(s);
-    target_021a2c1c[2] = I(0x1c614);
+    gMusicSong[2] = I(0x1c614);
     UpdateSongLengthTimeDigits(s);
     UpdatePlaybackTimeDigits(s);
     UpdateSoundPatternHighlights(s);

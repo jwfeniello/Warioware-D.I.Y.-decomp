@@ -1,7 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SwitchMenuOption ov001_021df634_usa_SwitchMenuOption
 #define SetEntryAnimation target_02011960
-#define FreeSceneResources_021e0f54 target_021e0f54
 #define ActivateButtonAndPlaySound target_02037bd4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define LoadTwoResources target_0200136c
@@ -15,7 +14,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern int target_021a2b88, target_020c94f4[];
-extern u8 target_021a0b48[], FreeSceneResources_021e0f54[], target_021a0a6c[],
+extern u8 target_021a0b48[], target_021e0f54[], target_021a0a6c[],
     *target_021e0650[], *target_021e0664[], *target_021e0678[];
 extern MemberCallbackRecord target_021e0580[];
 void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
@@ -39,7 +38,7 @@ extern "C" void SwitchMenuOption(u8 *s, u8 *button) {
   MoveWidgetToAbsolutePositionAlt(s + 0x3574, *(short *)(button + 20), *(short *)(button + 22),
                   8, 4);
   SetEntryAnimation(s + 0x3574, 0, target_021a2b88);
-  LoadTwoResources(FreeSceneResources_021e0f54);
+  LoadTwoResources(target_021e0f54);
   LoadCharacterGraphicsFile(38, target_021e0650[target_021a2b88], 0, 1);
   LoadScreenTilemap(target_021a0b48, target_021e0664[target_021a2b88], 0, 0);
   LoadPaletteFile_02007a6c(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(36),

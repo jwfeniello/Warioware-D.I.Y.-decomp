@@ -25,10 +25,6 @@ extern unsigned target_020b7b78[];
 struct UnlockFlags {
   u8 flag[120];
 };
-struct UnlockSave {
-  u8 reserved[0x2c31];
-  UnlockFlags unlock;
-};
 
 extern "C" int UpdateUnlockFlags(u8 *save) {
   int changed = 0;

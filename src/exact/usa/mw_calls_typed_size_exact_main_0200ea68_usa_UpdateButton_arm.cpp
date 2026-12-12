@@ -5,8 +5,6 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed short s16;
-typedef unsigned int u32;
-typedef int s32;
 
 struct Button;
 

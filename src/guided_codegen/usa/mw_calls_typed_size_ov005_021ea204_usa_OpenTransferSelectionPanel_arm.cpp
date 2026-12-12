@@ -4,6 +4,7 @@
 #define SetTransferPanelCallback target_021fbcd8
 #define ShowTransferSelectionDialog_021ea6ac target_021ea6ac
 #define ReadTransferSelectionAndReply target_021e5a34
+#define gMessageBank target_021a2760
 #define CheckTransferSecondaryDoneAndFlag target_021fffd8
 #define CheckTransferDoneAndFlag target_021fffb4
 #define GetMessageString target_0200c3cc
@@ -21,7 +22,7 @@ u8 ReadTransferSelectionAndReply(u8 *, int);
 }
 extern "C" {
 extern MemberCallbackRecord target_02204fa0[], target_02205490;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int CheckTransferSecondaryDoneAndFlag(u8 *), CheckTransferDoneAndFlag(u8 *), GetMessageString(u8 *, int);
 void RestoreTransferState(u8 *), ShowTransferSelectionPreview(u8 *, int, int, int),
     QueueTransferChannelItem(u8 *, int, u8 *, int), SelectTransferDialogSprites(u8 *, int),

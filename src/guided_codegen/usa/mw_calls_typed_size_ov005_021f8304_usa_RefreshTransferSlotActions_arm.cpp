@@ -2,6 +2,7 @@
 #define RefreshTransferSlotActions ov005_021f8304_usa_RefreshTransferSlotActions
 #define SetTransferSlotEnabled target_0220185c
 #define ResetAnimationIfActive target_0200e460
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define StartTransferPromptAnimation target_02202800
 #define SetTransferDialogText target_021fc71c
@@ -17,7 +18,7 @@ typedef unsigned char u8;
 typedef MemberCallbackRecord CB;
 extern "C" {
 extern CB target_02205fa0[], target_02204fa0[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void StartTransferPromptAnimation(u8 *), SetTransferDialogText(u8 *, int, int),
     SetTransferSlotEnabled(u8 *, int, int, int), HideTransferPanelControls3(u8 *),
@@ -27,10 +28,6 @@ void StartTransferPromptAnimation(u8 *), SetTransferDialogText(u8 *, int, int),
 }
 struct Widget {
   u8 data[368];
-};
-struct Menu {
-  u8 pad[0x4adc];
-  Widget buttons[12];
 };
 extern "C" {
 extern int target_021a2b84, target_021a2bc8;

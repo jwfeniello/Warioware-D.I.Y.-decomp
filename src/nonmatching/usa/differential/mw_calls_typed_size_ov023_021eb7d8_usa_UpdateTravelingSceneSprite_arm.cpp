@@ -19,8 +19,6 @@ void SetControlVisibility(u8 *sprite, int visible);
 int LinearInterpolate(int t, int t0, int t1, int v0, int v1);
 }
 
-static inline short SinIdx(int a) { return target_020ba9c0[a >> 4][0]; }
-
 #define S16(p, off) (*(short *)((p) + (off)))
 
 extern "C" void UpdateTravelingSceneSprite(u8 *scene, int time)

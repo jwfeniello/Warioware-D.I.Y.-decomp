@@ -119,7 +119,3 @@ extern "C" void SetMenuDisplayStateAndZoom(void *self, int state, int a, int b)
     ApplyDisplaySettings(g);
 }
 
-
-
-
-

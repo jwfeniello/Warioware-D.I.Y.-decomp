@@ -6,6 +6,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
+#define gMessageBank target_021a2760
 #define LoadMessageBank target_0200c2e0
 #define SetWidgetPositionY target_0200f610
 #define SetWidgetPositionX target_0200f5e0
@@ -58,8 +59,6 @@
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define StartScreenFadeOnce target_02005f30
-#define CheckEditorLessonObjectives target_02206ca4
-#define StartTransferPromptFromContext target_022010cc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -128,13 +127,13 @@ extern "C" void CheckFileExistsWhenIdle(...);
 extern "C" s32 IsSceneEnabled(...);
 extern "C" void StartScreenFadeOnce(...);
 
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_020c94f4[];
 extern "C" s32 target_021a2c24;
 extern "C" s32 target_021a2c64;
 extern "C" s32 target_021a2c68;
 extern "C" u8 *target_021cb850;
-extern "C" u8 CheckEditorLessonObjectives[];
+extern "C" u8 target_02206ca4[];
 extern "C" u8 target_021a0af8[];
 extern "C" u8 target_02206cb0[];
 extern "C" u8 target_021a0a6c[];
@@ -165,7 +164,7 @@ extern "C" u8 target_02206024[];
 extern "C" u8 target_02205be4[];
 extern "C" u8 target_0220128c[];
 extern "C" u8 target_0220154c[];
-extern "C" u8 StartTransferPromptFromContext[];
+extern "C" u8 target_022010cc[];
 extern "C" u8 target_0220118c[];
 extern "C" u8 target_0220120c[];
 extern "C" u8 target_0220134c[];
@@ -197,10 +196,10 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
 
     ReleaseGraphicsEditorResources_021f88f8(s);
     InitializeScenePromptControls(s);
-    LoadMessageBank(target_021a2760, 0x10);
-    LoadMessageBank(target_021a2760, 0x11);
-    LoadMessageBank(target_021a2760, 0xe);
-    LoadMessageBank(target_021a2760, 0xf);
+    LoadMessageBank(gMessageBank, 0x10);
+    LoadMessageBank(gMessageBank, 0x11);
+    LoadMessageBank(gMessageBank, 0xe);
+    LoadMessageBank(gMessageBank, 0xf);
     DestructSceneBase(target_020c94f4);
     g = target_020c94f4;
     GW(g, 0x130) = 0;
@@ -213,7 +212,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
         GW(g, 0x138) = 0x1b & ~2;
     }
     ApplyDisplaySettings(target_020c94f4);
-    LoadTwoResources(CheckEditorLessonObjectives);
+    LoadTwoResources(target_02206ca4);
     SetSceneLayerParams(target_021a0af8, 1, 0);
     LoadScreenTilemap(P(0x2654), target_02206cb0, 0, 0);
     LoadBackgroundDefault(target_021a0a6c, 0x34, target_02206cc0, 0);
@@ -256,7 +255,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     LOAD_ANIM(0x7f40, 0x8018, target_02205be4, 7);
     LOAD_ANIM(0x8a28, 0x8b00, target_0220128c, 3);
     LOAD_ANIM(0x8f50, 0x9028, target_0220154c, 6);
-    LOAD_ANIM(0x98c8, 0x99a0, StartTransferPromptFromContext, 1);
+    LOAD_ANIM(0x98c8, 0x99a0, target_022010cc, 1);
     LOAD_ANIM(0x9b10, 0x9be8, target_0220118c, 2);
     LOAD_ANIM(0x9ec8, 0x9fa0, target_0220120c, 2);
     LOAD_ANIM(0xa280, 0xa358, target_0220134c, 4);
@@ -457,7 +456,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     ShowControlWithParams(P(0xf7d8), 1, 0x10, 1, 1);
     W(0xf88c) = *(s32 *)target_020bfc00;
     W(0xf890) = *(s32 *)(target_020bfc00 + 4);
-    r = GetMessageString(target_021a2760, 0xe0022);
+    r = GetMessageString(gMessageBank, 0xe0022);
     g = target_021cb850;
     g[0x34] = 0;
     flag = strcmp(g + 0x1c, r) == 0;

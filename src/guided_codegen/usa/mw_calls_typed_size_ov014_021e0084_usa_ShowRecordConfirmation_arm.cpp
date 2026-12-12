@@ -3,6 +3,7 @@
 #define CompareRecordDataMedium target_020321e8
 #define ConfigurePromptActions_02038290 target_02038290
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -18,7 +19,7 @@ extern "C" void ShowRecordConfirmation(u8 *scene) {
   if (target_021a2c24 != 1 &&
       !CompareRecordDataMedium(*(u8 **)(target_021cad24 + 0xb2c), target_021c5d24))
     enabled = 0;
-  int msg = GetMessageString(target_021a2760,
+  int msg = GetMessageString(gMessageBank,
                             target_021a2c24 == 1 ? 0x1a0005 : 0x1a0003);
   SizePromptToText(scene, scene + 0x2604, msg, 640, 1, 11, 12, 20);
   if (enabled) {

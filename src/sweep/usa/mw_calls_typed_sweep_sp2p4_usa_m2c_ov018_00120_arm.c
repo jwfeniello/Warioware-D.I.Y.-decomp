@@ -8,6 +8,7 @@
 #define SetSoundEditorFlagAndControlVisibility ov018_021ebfec_usa_m2c_sweep_sp2p4_byte
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gMusicEditTrack target_021a2c48
 #define _s32_div_f target_020b3f68
 #define FillBufferRange target_01ff8398
 #define PlaySoundEffect target_02005ba4
@@ -20,28 +21,18 @@
 #define SetMusicSettingSpriteFrame10C target_021eaeac
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
 #define UpdateSoundPanelSelectionFlag target_021eb4fc
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define IsSoundSlotEnabled target_021ec084
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  FillBufferRange();
  PlaySoundEffect();
  StopSoundHandle_02005be0();
@@ -56,17 +47,17 @@ typedef s64 M2C_UNK64;
  SetMusicSettingSpriteFrame10C();
  UpdateNoteSelectionHighlight_021eaf3c();
  UpdateSoundPanelSelectionFlag();
-extern M2C_UNK target_021a2760;
-extern s32 target_021a2c48;
+extern M2C_UNK gMessageBank;
+extern s32 gMusicEditTrack;
 s32 GetMessageString();
 s32 _s32_div_f();
 s32 IsSoundSlotEnabled();
 
 void ShowEditorPromptMessage(void *arg0) {
     PlaySoundEffect(((void *)arg0) + 0x2347C, 6);
-    SetPromptTextImmediate(arg0, GetMessageString(&target_021a2760, 0x130063));
+    SetPromptTextImmediate(arg0, GetMessageString(&gMessageBank, 0x130063));
     target_021ea0ec(arg0);
-    SetSpriteAnimationIndex(((void *)arg0) + 0x51F4, (s16) ((target_021a2c48 * 3) + 0x114));
+    SetSpriteAnimationIndex(((void *)arg0) + 0x51F4, (s16) ((gMusicEditTrack * 3) + 0x114));
 }
 
 void ClearScoreSelection(void *arg0) {
@@ -88,8 +79,8 @@ void ClearScoreSelection(void *arg0) {
 }
 
 void UpdateTrackSelectorSprite(void *arg0) {
-    SetSpriteAnimationIndex(((void *)arg0) + 0x51F4, (s16) ((target_021a2c48 * 3) + 0x114));
-    M2C_FIELD(arg0, s16 *, 0x4E62) = (s16) (((target_021a2c48 + M2C_FIELD(arg0, s32 *, 0x2B774)) * 0xD) - 0xC);
+    SetSpriteAnimationIndex(((void *)arg0) + 0x51F4, (s16) ((gMusicEditTrack * 3) + 0x114));
+    M2C_FIELD(arg0, s16 *, 0x4E62) = (s16) (((gMusicEditTrack + M2C_FIELD(arg0, s32 *, 0x2B774)) * 0xD) - 0xC);
 }
 
 void UpdatePlayheadSprites(void *arg0) {

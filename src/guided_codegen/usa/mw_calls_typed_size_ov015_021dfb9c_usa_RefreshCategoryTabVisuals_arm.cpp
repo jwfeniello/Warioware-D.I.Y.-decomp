@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshCategoryTabVisuals ov015_021dfb9c_usa_RefreshCategoryTabVisuals
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define UpdateRuleFrameControlVisibility target_021e1954
 #define GetMessageString target_0200c3cc
 #define LoadTileResourceAt target_02008fac
@@ -26,7 +27,7 @@ struct Tab {
 extern "C" {
 extern Action target_021e3040[];
 extern int target_021a2c30;
-extern u8 target_021a0ad0[], target_021a2760[];
+extern u8 target_021a0ad0[], gMessageBank[];
 void LoadTileResourceAt(u8 *, int, u8 *), SetControlVisibility(u8 *, int),
     UpdateRuleFrameControlVisibility(u8 *), SetAnimationCallback(u8 *, int, Binding),
     ResetScrollState(u8 *);
@@ -49,13 +50,13 @@ extern "C" void RefreshCategoryTabVisuals(u8 *s) {
   case 0:
     SetControlVisibility(s + 0x13e24, 1);
     SetControlVisibility(s + 0x1576c, 0);
-    *(u8 **)(s + 0x2324) = GetMessageString(target_021a2760, 3473408);
+    *(u8 **)(s + 0x2324) = GetMessageString(gMessageBank, 3473408);
     UpdateRuleFrameControlVisibility(s);
     break;
   case 1:
     SetControlVisibility(s + 0x13e24, 0);
     SetControlVisibility(s + 0x1576c, 1);
-    *(u8 **)(s + 0x2324) = GetMessageString(target_021a2760, 3473409);
+    *(u8 **)(s + 0x2324) = GetMessageString(gMessageBank, 3473409);
     UpdateRuleFrameControlVisibility(s);
     break;
   }

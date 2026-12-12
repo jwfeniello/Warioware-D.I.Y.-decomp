@@ -10,27 +10,13 @@
 #define DestructImageBuffer target_01ff81fc
 #define ConstructResourceHandle target_0200138c
 #define InitSoundHandle target_02005b54
-#define GetTransferRecordInPair target_021ed528
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  ConstructImageBuffer();
  DestructImageBuffer();
  ConstructResourceHandle();
@@ -43,7 +29,7 @@ M2C_UNK ConstructSceneControlBase();
 M2C_UNK DestructImageBufferC();
 extern M2C_UNK target_021ecf44;
 extern M2C_UNK target_021ed4c8;
-extern M2C_UNK GetTransferRecordInPair;
+extern M2C_UNK target_021ed528;
 extern M2C_UNK target_021ed628;
 
 void * SceneConstructor_021e8080(void *arg0) {
@@ -51,7 +37,7 @@ void * SceneConstructor_021e8080(void *arg0) {
     target_021de4e0(arg0, &target_021ecf44);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021ed4c8;
     M2C_FIELD(arg0, M2C_UNK **, 0x44450) = &target_021ed628;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &GetTransferRecordInPair;
+    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021ed528;
     ConstructArrayElements(((void *)arg0) + 0x4230C, 0xB, 0x28, ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(((void *)arg0) + 0x424C4);
     ConstructArrayElements(((void *)arg0) + 0x424EC, 0xB, 0x14, ConstructSceneControlBase, DestructImageBufferC);

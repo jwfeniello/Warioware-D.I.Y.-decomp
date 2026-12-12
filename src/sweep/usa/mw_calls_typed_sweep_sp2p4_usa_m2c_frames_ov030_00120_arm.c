@@ -6,30 +6,9 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
-
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern s8 target_0224f3d8;
 extern s8 target_0224f3e4;
 extern s8 target_0224f3ec;
@@ -59,7 +38,6 @@ s32 ov030_02210e74_usa_m2c_sweep_sp2p4_frame_28(s8 *arg0, s8 *arg1, s32 arg2) {
         s8 sp4;
         u8 pad_5[35];
     } frame;
-
 
     target_02092cfc(&frame.sp4, 0x21, &target_0224f3d8, 3U, (s8 *)1);
     if (AddPostBase64Item(arg0, &target_0224f3e4, &frame.sp4, Strlen_020ab40c(&frame.sp4)) != 0) {

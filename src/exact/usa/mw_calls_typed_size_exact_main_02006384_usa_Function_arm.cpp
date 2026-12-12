@@ -7,7 +7,6 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned long long u64;
 
 extern "C" {
 u32 RuntimeU32Div(u32 num, u32 den);

@@ -59,12 +59,7 @@ void SetSpritePosition_021e30a0(u8 *obj, s16 x, s16 y);
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
 #define OBJ(base, i) (self + (base) + (i) * 0x170)
-struct SelfFields {
-    u8 pad0[0x1cd90];
-    s32 d90;
-    u8 pad1[0x1cdbc - 0x1cd94];
-    s32 sel;
-};
+
 #define SEL (((s32 *)(self + 0x1c000))[0xdbc / 4])
 #define D90 (((s32 *)(self + 0x1c000))[0xd90 / 4])
 

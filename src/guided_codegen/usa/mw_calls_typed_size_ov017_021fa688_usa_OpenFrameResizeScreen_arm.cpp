@@ -5,6 +5,7 @@
 #define GetObjectAnimationByte target_02030fec
 #define SetEntryAnimation target_02011960
 #define ResetAnimationIfActive target_0200e460
+#define gMessageBank target_021a2760
 #define ShowFrameResizePromptMsg0D target_021fdac4
 #define ShowFrameResizePromptMsg11 target_021fdb10
 #define LoadFrameResizeScreen target_021fe324
@@ -44,7 +45,7 @@ void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int
     MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int);
 }
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern int target_021a2ba4;
 signed char GetObjectAnimationByte(u8 *, int);
 void ShowFrameResizePromptMsg0D(u8 *), ShowFrameResizePromptMsg11(u8 *), LoadFrameResizeScreen(u8 *, int),
@@ -100,5 +101,5 @@ extern "C" void OpenFrameResizeScreen(u8 *scene) {
   }
   SetModeIfChanged(
       scene + 0x22e4,
-      GetMessageString(target_021a2760, dest < source ? 0x110003 : 0x110004));
+      GetMessageString(gMessageBank, dest < source ? 0x110003 : 0x110004));
 }

@@ -23,8 +23,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef void (*VFn)(void *, s32);
-
 struct Row { s8 cell[8][32]; u8 pad[0x14]; };
 struct G { u8 pad0[0x100]; u8 f100; u8 pad101; u8 f102; u8 pad103[4]; Row rows[1]; };
 

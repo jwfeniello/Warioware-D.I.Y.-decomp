@@ -22,14 +22,6 @@ extern Callback target_020bfc00;
 void SetEntryAnimation(void *, int, int), PlaySoundEffectAlt(void *, int);
 }
 
-struct Scroll {
-  int previous, position, from, maximum, step;
-};
-struct ListScene {
-  u8 pad[0x1192c];
-  Scroll list;
-};
-
 extern "C" void ReleaseRecordListDrag(u8 *s, u8 *w) {
   *(Callback *)(w + 0x74) = target_020bfc00;
   *(Callback *)(w + 0x5c) = target_020bfc00;

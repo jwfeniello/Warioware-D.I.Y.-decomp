@@ -106,4 +106,3 @@ extern "C" int ReadCartridgeBackupData(u8 *arg0, u32 arg1, u8 *arg2, u32 arg3)
     return 1;
 }
 
-

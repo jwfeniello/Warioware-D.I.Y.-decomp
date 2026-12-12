@@ -14,6 +14,7 @@
 #define ClearTransferContextFlags target_022003f0
 #define PlaySoundEffectAlt target_02005bb0
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -37,7 +38,7 @@ int IsTransferReceiveModeActive(u8 *);
 extern "C" void
 ShowMenuActionNotice(u8 *s, MemberCallbackRecord action) {
   u8 *window = IsTransferReceiveModeActive(s) ? s + 0x278e0 : s + 0x27750;
-  ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 3), window, s + 0x28b4c);
+  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 3), window, s + 0x28b4c);
   MemberCallbackRecord cb = action;
   cb.encodedThisAdjustment -= 112;
   ConfigurePromptWindow_020386ec(s, window, cb);

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMenuEntryPreview ov002_021de5a8_usa_DrawMenuEntryPreview
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define IsValidSlotIndex target_021de4e0
 #define GetSpriteShapeSizeIndex target_02007eb0
@@ -24,7 +25,7 @@ struct PaletteList {
 extern "C" {
 extern const PaletteList target_021ed4c4;
 extern u8 target_021a0a6c[], target_021f2404[], target_021a0ad0[],
-    target_021a2760[];
+    gMessageBank[];
 int IsValidSlotIndex(int), GetSpriteShapeSizeIndex(int), GetBackgroundLayerIndex(int);
 void LoadPaletteData(u8 *, int, u8 *, int, int),
     LoadPaletteFile_02007a6c(u8 *, u8 *, int, int, int), FillTilemapRange(u8 *, int),
@@ -63,11 +64,11 @@ extern "C" void DrawMenuEntryPreview(u8 *s, int entry) {
   SetBackgroundTileRegion960(s, 12, 89, 21, 3, 5);
   if (*(u8 **)(s + 544))
     DrawAlignedSpriteLabel(s, *(u8 **)(s + 544),
-                    GetMessageString(target_021a2760, entry + 0x60016), 20, 2,
+                    GetMessageString(gMessageBank, entry + 0x60016), 20, 2,
                     14, 0, 0, 0, 0);
   if (*(u8 **)(s + 548))
     SetEntryAnimation(*(u8 **)(s + 548), kind, 0);
-  DrawOffsetText(s, GetMessageString(target_021a2760, entry + 0x50046), 12, 89,
+  DrawOffsetText(s, GetMessageString(gMessageBank, entry + 0x50046), 12, 89,
                   21, 3, 2, 80, 1041);
   u8 *data = *(u8 **)(s + 704);
   int bank = *(int *)(s + 216);

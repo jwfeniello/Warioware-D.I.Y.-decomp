@@ -9,6 +9,7 @@
 #define GetMessageString target_0200c3cc
 #define GetTransferEntryCappedCounter target_021f0774
 #define DrawSceneText_02201974 target_02201974
+#define gMessageBank target_021a2760
 #define CopyTilesWithDefault target_01ff87cc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadTransferScreenAssets target_021ef884
@@ -48,7 +49,7 @@ typedef void (*Method)(void *, int);
 
 extern "C" {
 extern u8 target_020c94f4[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_02204fa0[];
 extern Callback target_02205238;
 extern u8 target_02205fa0[];
@@ -145,7 +146,7 @@ extern "C" void DrawTransferRecordList(u8 *self, int show, int reset, int skip) 
         *(s16 *)(self + 0x18122) = 0x98;
         SetSpriteAnimationIndex(self + 0x181d4, 0x61);
         Method *vt = *(Method **)(self + 0x28c14);
-        u8 *strings = target_021a2760;
+        u8 *strings = gMessageBank;
         vt[1](self + 0x28c00, 0);
         char text2[64];
         char text[64];

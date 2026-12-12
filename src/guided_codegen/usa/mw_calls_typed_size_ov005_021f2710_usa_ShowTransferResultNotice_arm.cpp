@@ -16,6 +16,7 @@
 #define ConfigureTransferTransition target_0220276c
 #define SetTransferPromptCallback target_021fc004
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -51,7 +52,7 @@ extern "C" void ShowTransferResultNotice(u8 *s) {
       RouteTransferPrompt(s, target_02205660, target_02204fa0[215]))
     return;
   RestoreTransferState(s);
-  ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x7004b), s + 0x28610,
+  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7004b), s + 0x28610,
                   s + 0x28b4c);
   MemberCallbackRecord cb = target_02204fa0[209];
   cb.encodedThisAdjustment -= 112;

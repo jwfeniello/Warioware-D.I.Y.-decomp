@@ -12,6 +12,7 @@
 #define QueueTransferChannelRequest target_021ff5e0
 #define SelectTransferDialogSprites target_021fc8ec
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -50,5 +51,5 @@ extern "C" void PreviewTransferPair(u8 *s, int first,
                   target_020bfc00, target_02204fa0[280], target_02205fa0[124],
                   target_02205fa0[122]);
   *(u8 **)(s + 0x39fa8) = 0;
-  SetTransferDialogText(s, GetMessageString(target_021a2760, 0x70009), 0);
+  SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70009), 0);
 }

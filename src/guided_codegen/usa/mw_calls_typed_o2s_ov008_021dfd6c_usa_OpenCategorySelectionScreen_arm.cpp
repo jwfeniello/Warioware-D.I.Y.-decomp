@@ -8,6 +8,7 @@
 #define SetControlPositionAndRefresh target_0200ef44
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
+#define gMessageBank target_021a2760
 #define DestructSceneBase target_02003b50
 #define CheckFileExistsWhenIdle target_0200604c
 #define StartScreenFadeOnce target_02005f30
@@ -27,7 +28,6 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
-typedef short s16;
 struct Pair {
   int words[2];
 };
@@ -37,7 +37,7 @@ extern u8 target_021e5da8[];
 extern u8 target_020ca010[];
 extern u8 target_021a0b48[];
 extern u8 target_021e63d0[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021a0b34[];
 extern u8 target_021e5da6[];
 extern u8 target_021a0ad0[];
@@ -77,11 +77,6 @@ u8 *GetMessageString(u8 *, int);
 void FillTilemapRange(u8 *, int);
 void LoadBgPaletteSlot(int, int);
 }
-
-struct Save {
-  u8 prefix[0x6b6];
-  u8 unlocked[3];
-};
 
 extern "C" void OpenCategorySelectionScreen(u8 *s) {
   s32 temp_r3;
@@ -158,7 +153,7 @@ extern "C" void OpenCategorySelectionScreen(u8 *s) {
     ResetMenuSoundState(target_020ca010, 16);
   }
   InitSceneMessageWindow(s,
-                  GetMessageString(target_021a2760, target_021a2c34 + 0x40006));
+                  GetMessageString(gMessageBank, target_021a2c34 + 0x40006));
   *(s32 *)(target_0219f010 + 0xD8) = 0x1E;
   *(s8 *)(target_0219f010 + 0xD3) = 1;
 }

@@ -14,10 +14,6 @@ struct ViewRow {
   u8 pad[0x11288];
   int y;
 };
-struct PositionedSprite {
-  u8 pad[0xd64e];
-  short y;
-};
 
 extern "C" void PositionMenuScrollBar(u8 *s) {
   for (int i = 0; i < 7; i++) {

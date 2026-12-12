@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowGraphicsModePrompt ov017_021e8c9c_usa_ShowGraphicsModePrompt
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetWidgetTextFromTable target_02037c78
 #define UpdateAnimationTimer target_0200d814
@@ -15,7 +16,7 @@
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void SetWidgetTextFromTable(u8 *, u8 *, int),
     SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
@@ -36,21 +37,21 @@ extern "C" void ShowGraphicsModePrompt(u8 *editor,
     SetWidgetTextFromTable(editor, control, 1);
     *(int *)(editor + 0x1cdb4) = editor[122392];
     *(int *)(editor + 0x1cdb8) = *(int *)(editor + 122396);
-    message = GetMessageString(target_021a2760, 917510);
+    message = GetMessageString(gMessageBank, 917510);
     break;
   case 7:
     ActivateButtonAndPlaySound(editor, control, 0, 5, 0);
     SetWidgetTextFromTable(editor, control, 2);
     *(int *)(editor + 0x1cdb4) = editor[122412];
     *(int *)(editor + 0x1cdb8) = *(int *)(editor + 122416);
-    message = GetMessageString(target_021a2760, 917508);
+    message = GetMessageString(gMessageBank, 917508);
     break;
   default:
     ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
     SetWidgetTextFromTable(editor, control, 0);
     *(int *)(editor + 0x1cdb4) = editor[122364];
     *(int *)(editor + 0x1cdb8) = *(int *)(editor + 122368);
-    message = GetMessageString(target_021a2760, 917509);
+    message = GetMessageString(gMessageBank, 917509);
     break;
   }
   SetSelectionPromptLayout(editor, 7, 4, 18, 16, 8, 6, 16, 2, editor + 0x2b00, message,

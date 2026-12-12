@@ -13,37 +13,14 @@
 #define AnimateEditorPanel target_0220484c
 #define TransitionEditorMode target_02204984
 #define AnimateEditorControl target_02204bf0
-#define PositionEditorPanel_0220421c target_0220421c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
 struct Data_StopSoundHandle_02005be0_arg0 {
     u8 padding_0[4];
@@ -79,44 +56,6 @@ struct Data_HideEditorPanelWithMotion_arg0 {
     u8 padding_e50[120];
     u32 field_ec8;
     u32 field_ecc;
-};
-struct Data_func_ov019_021f1b0c_arg0 {
-    u8 padding_0[9476];
-    u32 field_2504;
-    u8 padding_2508[116];
-    u32 field_257c;
-    u8 padding_2580[62122];
-    u16 field_1182a;
-    u8 padding_1182c[106244];
-    u32 field_2b730;
-    u8 padding_2b734[56];
-    u32 field_2b76c;
-    u8 padding_2b770[120];
-    u32 field_2b7e8;
-    u8 padding_2b7ec[7];
-    u8 field_2b7f3;
-    u8 padding_2b7f4[100];
-    u32 field_2b858;
-    u32 field_2b85c;
-    s32 field_2b860;
-    u32 field_2b864;
-    u32 field_2b868;
-};
-struct Data_func_ov019_021f33e4_arg0 {
-    u8 padding_0[9476];
-    u32 field_2504;
-    u8 padding_2508[116];
-    u32 field_257c;
-    u8 padding_2580[62122];
-    u16 field_1182a;
-    u8 padding_1182c[106244];
-    u32 field_2b730;
-    u8 padding_2b734[292];
-    u32 field_2b858;
-    u32 field_2b85c;
-    s32 field_2b860;
-    u32 field_2b864;
-    u32 field_2b868;
 };
 struct Data_func_ov019_021fbc8c_arg0 {
     u8 padding_0[12100];
@@ -163,13 +102,6 @@ struct Data_func_ov019_02203634_arg0 {
     u8 padding_0[178260];
     u8 field_2b854;
 };
-struct Data_func_ov019_0220421c_arg0 {
-    u8 padding_0[60460];
-    u8 field_ec2c;
-    u8 padding_ec2d[135];
-    u32 field_ecb4;
-    u32 field_ecb8;
-};
 struct Data_func_ov019_02204474_arg0 {
     u8 padding_0[88];
     u8 field_58;
@@ -203,18 +135,9 @@ struct Data_func_ov019_02204bf0_arg0 {
     u32 field_ed34;
     u32 field_ed38;
 };
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 typedef struct { u32 word[2]; } Copy2;
-typedef struct { u32 word[3]; } Copy3;
-typedef struct { u32 word[4]; } Copy4;
-typedef struct { u32 word[5]; } Copy5;
-typedef struct { u32 word[6]; } Copy6;
-typedef struct { u32 word[7]; } Copy7;
-typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_0220b5e0;
 s16 GetEditorToolbarOffset();
-s32 target_021f1b0c();
 void PlaySoundEffect();
 void StopSoundHandle_02005be0();
 void SetControlVisibility();
@@ -222,9 +145,7 @@ void SetAnimationActive();
 void SetAnimationCallback();
 void MoveWidgetToAbsolutePositionAlt();
 void HideEditorPanelWithMotion();
-void target_021f33e4();
 void target_021fbc8c();
-void PositionEditorPanel_0220421c();
 void SetEditorInputMode2();
 void AnimateEditorPanel();
 void TransitionEditorMode();

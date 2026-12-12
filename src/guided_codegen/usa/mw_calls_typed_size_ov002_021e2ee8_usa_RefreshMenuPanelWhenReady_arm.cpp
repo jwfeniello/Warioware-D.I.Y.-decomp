@@ -11,7 +11,6 @@
 #define StartCursorTransition target_021e63c8
 #define SetMenuEntryStatus target_0202a478
 #define SaveData target_020401b0
-#define IsCurrentEntryFlagSet target_021ec6a8
 #define RefreshMenuStatPanel target_021eae70
 #define RestartControlAnimation target_0200f274
 #define ResetMenuPanelLayout target_0204263c
@@ -30,7 +29,6 @@ void ActivateButtonAndPlaySound(u8 *, int, int, int, int),
     StartCursorTransition(u8 *, MemberCallbackRecord, int),
     SetMenuEntryStatus(u8 *, int, int, int), SaveData(u8 *);
 }
-extern "C" int IsCurrentEntryFlagSet(u8 *);
 struct Flags {
   u8 active : 1, flip : 1, other : 6;
 };

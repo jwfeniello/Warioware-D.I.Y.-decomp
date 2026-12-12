@@ -34,8 +34,6 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 
-typedef void (*VFunc)(void *, s32);
-
 extern "C" {
 void AdvanceSequenceCounter(u8 *, s32);
 u8 *GetTouchPosition(u8 *);
@@ -83,7 +81,7 @@ extern u8 target_021e5b20[];
 #define W(o) (*(s32 *)(t + (o)))
 #define H(o) (*(u16 *)(t + (o)))
 #define VB (*(s32 *)(t + (*(s32 **)t)[-3] + 0x1c))
-struct Pos { s32 x, y; };
+
 struct Pos2 { s32 v[2]; };
 struct VObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(s32); };
 #define VCALL(o) ((VObj *)(t + (o)))->v3(VB)

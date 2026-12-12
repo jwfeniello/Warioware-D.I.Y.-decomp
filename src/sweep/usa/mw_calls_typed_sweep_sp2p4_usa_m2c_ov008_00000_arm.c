@@ -17,6 +17,7 @@
 #define StartScreenFadeOnce target_02005f30
 #define CheckFileExistsWhenIdle target_0200604c
 #define LoadScreenTilemap target_02009380
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define IsStorageFlag2Clear target_02039df4
 #define DestructImageBuffer target_01ff81fc
@@ -46,23 +47,10 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  ConstructImageBuffer();
  DestructImageBuffer();
  LoadTwoResources();
@@ -101,7 +89,7 @@ M2C_UNK ConstructWidgetList_02011758();
 M2C_UNK DestructWidget_02012898();
 extern M2C_UNK target_020ca010;
 extern M2C_UNK target_021a0ad0;
-extern M2C_UNK target_021a2760;
+extern M2C_UNK gMessageBank;
 extern M2C_UNK target_021a2d24;
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_021e5710;
@@ -206,7 +194,7 @@ void CommitRecordSlotSave(void *arg0) {
     UpdateRecordSlotActions(arg0);
     FocusSelectedRecordSlot(arg0);
     DrawRecordSlotEntry(arg0);
-    DrawEditorPromptBackground(arg0, ((void *)arg0) + 0x22528, GetMessageString(&target_021a2760, target_021a2c34 + 0x3000B));
+    DrawEditorPromptBackground(arg0, ((void *)arg0) + 0x22528, GetMessageString(&gMessageBank, target_021a2c34 + 0x3000B));
 }
 
 void SelectRecordSlotAndRefreshPreview(void *arg0, void *arg1) {
@@ -248,7 +236,7 @@ void ShowRecordScenePrompt_021e209c(void *arg0) {
     CloseControlIfOpen(arg0 + 0x23C3C);
     M2C_FIELD(arg0, u8 *, 0x23C68) = (u8) ((M2C_FIELD(arg0, u8 *, 0x23C68) & ~1) | 1);
     ResetAnimationIfActive(arg0 + 0x23C3C);
-    DrawEditorPromptBackground(arg0, arg0 + 0x22528, GetMessageString(&target_021a2760, target_021a2c34 + 0x3000B));
-    SetModeIfChanged(arg0 + 0x22E4, GetMessageString(&target_021a2760, target_021a2c34 + 0x40003));
+    DrawEditorPromptBackground(arg0, arg0 + 0x22528, GetMessageString(&gMessageBank, target_021a2c34 + 0x3000B));
+    SetModeIfChanged(arg0 + 0x22E4, GetMessageString(&gMessageBank, target_021a2c34 + 0x40003));
 }
 

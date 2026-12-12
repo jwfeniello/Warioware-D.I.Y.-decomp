@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorListPanel ov019_021fde10_usa_menu_arguments
 #define SetAnimationActive target_0200ee2c
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DrawEditorPromptBackground target_02038ca0
 #define ShowSlidingEditorControl_022033b4 target_022033b4
@@ -19,18 +20,6 @@
 #define PositionEditorPanel_0220421c target_0220421c
 #define SetEditorInputMode1 target_022043bc
 #define SetEditorInputMode2 target_02204418
-#define CountActiveMicrogameObjects target_020313b4
-#define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
-#define SetControlVisibility target_0200ea20
-#define ConfigurePromptActions_02038290 target_02038290
-#define SizePromptToText target_020388fc
-#define NNS_SndPlayerSetVolume target_0208c368
-#define SetEditorPanelInputDisabled target_021e31d0
-#define ResetEditorPanelControlVisibility target_021fc9c0
-#define ShowSlidingEditorControl_022032e4 target_022032e4
-#define PositionEditorList target_02203818
-#define ActivateEditorPanel_02203ea0 target_02203ea0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -38,29 +27,8 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
 struct Data_SeekControlAnimationToEnd_arg0 {
     u8 padding_0[60];
@@ -78,11 +46,6 @@ struct Data_SeekControlAnimationToEnd_arg0 {
     s32 field_b0;
     u32 field_b4;
     s32 field_b8;
-};
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
 };
 struct Data_SetAnimationActive_arg0 {
     u8 padding_0[44];
@@ -103,38 +66,6 @@ struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
 struct Data_DrawEditorPromptBackground_arg0 {
     u8 padding_0[3248];
     u8 field_cb0;
-};
-struct Data_func_ov019_021e31d0_arg0 {
-    u8 padding_0[10768];
-    u8 field_2a10;
-    u8 padding_2a11[11255];
-    u8 field_5608;
-    u8 padding_5609[6319];
-    u8 field_6eb8;
-    u8 padding_6eb9[3375];
-    u8 field_7be8;
-    u8 padding_7be9[11823];
-    u8 field_aa18;
-    u8 padding_aa19[29319];
-    u8 field_11ca0;
-    u8 padding_11ca1[11103];
-    u8 field_14800;
-    u8 padding_14801[3159];
-    u8 field_15458;
-    u8 padding_15459[4999];
-    u8 field_167e0;
-    u8 padding_167e1[4263];
-    u8 field_17888;
-    u8 padding_17889[2055];
-    u8 field_18090;
-    u8 padding_18091[13479];
-    u8 field_1b538;
-    u8 padding_1b539[14543];
-    u8 field_1ee08;
-    u8 padding_1ee09[1879];
-    u8 field_1f560;
-    u8 padding_1f561[8287];
-    u8 field_215c0;
 };
 struct Data_func_ov019_021f1b0c_arg0 {
     u8 padding_0[9476];
@@ -246,53 +177,6 @@ struct Data_func_ov019_021fde10_arg0 {
     u32 field_2b858;
     u32 field_2b85c;
 };
-struct Data_func_ov019_021fe0d0_arg0 {
-    u8 padding_0[93448];
-    u8 field_16d08;
-    u8 padding_16d09[735];
-    u8 field_16fe8;
-    u8 padding_16fe9[83783];
-    s32 field_2b730;
-    u8 padding_2b734[180];
-    u32 field_2b7e8;
-    u32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 padding_2b7f1[1];
-    u8 field_2b7f2;
-    u8 padding_2b7f3[25];
-    u32 field_2b80c;
-    u8 padding_2b810[30];
-    u16 field_2b82e;
-    u16 field_2b830;
-};
-struct Data_func_ov019_021fe774_arg0 {
-    u8 padding_0[177968];
-    s32 field_2b730;
-    u8 padding_2b734[184];
-    u32 field_2b7ec;
-};
-struct Data_func_ov019_02202ad0_arg0 {
-    u8 padding_0[88];
-    u8 field_58;
-    u8 padding_59[12011];
-    u8 field_2f44;
-    u8 padding_2f45[4415];
-    u8 field_4084;
-    u8 padding_4085[367];
-    u8 field_41f4;
-    u8 padding_41f5[367];
-    u8 field_4364;
-    u8 padding_4365[367];
-    u8 field_44d4;
-};
-struct Data_func_ov019_022032e4_arg1 {
-    u8 padding_0[92];
-    u32 field_5c;
-    u32 field_60;
-    u8 padding_64[80];
-    u32 field_b4;
-    u32 field_b8;
-};
 struct Data_func_ov019_022033b4_arg0 {
     u8 padding_0[178268];
     u32 field_2b85c;
@@ -309,36 +193,6 @@ struct Data_func_ov019_02203634_arg0 {
     u8 padding_0[178260];
     u8 field_2b854;
 };
-struct Data_func_ov019_02203818_arg0 {
-    u8 padding_0[60508];
-    u32 field_ec5c;
-    u32 field_ec60;
-    u8 padding_ec64[11206];
-    u16 field_1182a;
-    u8 padding_1182c[400];
-    u32 field_119bc;
-    u8 padding_119c0[580];
-    u32 field_11c04;
-    u8 padding_11c08[105256];
-    u32 field_2b730;
-    u8 padding_2b734[52];
-    u32 field_2b768;
-    u32 field_2b76c;
-    u8 padding_2b770[120];
-    u32 field_2b7e8;
-    u32 field_2b7ec;
-    u8 padding_2b7f0[3];
-    u8 field_2b7f3;
-    u8 padding_2b7f4[108];
-    u32 field_2b860;
-};
-struct Data_func_ov019_02203ea0_arg0 {
-    u8 padding_0[60508];
-    u32 field_ec5c;
-    u32 field_ec60;
-    u8 padding_ec64[117496];
-    u32 field_2b75c;
-};
 struct Data_func_ov019_0220421c_arg0 {
     u8 padding_0[60460];
     u8 field_ec2c;
@@ -346,49 +200,27 @@ struct Data_func_ov019_0220421c_arg0 {
     u32 field_ecb4;
     u32 field_ecb8;
 };
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 typedef struct { u32 word[2]; } Copy2;
-typedef struct { u32 word[3]; } Copy3;
-typedef struct { u32 word[4]; } Copy4;
-typedef struct { u32 word[5]; } Copy5;
-typedef struct { u32 word[6]; } Copy6;
-typedef struct { u32 word[7]; } Copy7;
-typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_021cad24;
-extern M2C_UNK target_0220b5e0;
-extern s32 target_021a2760;
+extern s32 gMessageBank;
 s16 GetEditorToolbarOffset();
-s32 CountActiveMicrogameObjects();
 s32 IsSceneEnabled();
 s32 target_021f1b0c();
 s8 * GetMessageString();
 u32 SeekControlAnimationToEnd();
-u32 ReadRuleBits();
-u32 ClampUnsigned_021e389c();
 void ApplySpriteIfEnabled();
-void SetControlVisibility();
 void SetAnimationActive();
 void SetAnimationCallback();
 void MoveControlToControl();
 void MoveWidgetToAbsolutePositionAlt();
-void ConfigurePromptActions_02038290();
-void SizePromptToText();
 void DrawEditorPromptBackground();
-void NNS_SndPlayerSetVolume();
-void SetEditorPanelInputDisabled();
 void target_021f33e4();
 void LoadEditorPanelTiles_Surface25A0();
 void LoadEditorTimelineTilemapA_021f82e4(void *);
 void RefreshEditorRecordButtons();
 void target_021fbc8c();
-void ResetEditorPanelControlVisibility();
 void RefreshEditorListEntryButtons();
-void target_021fe774();
-void ShowSlidingEditorControl_022032e4();
 void ShowSlidingEditorControl_022033b4();
-void PositionEditorList();
-void ActivateEditorPanel_02203ea0();
 void PositionEditorPanel_0220421c();
 void SetEditorInputMode1(void *);
 void SetEditorInputMode2(void *);
@@ -409,10 +241,10 @@ void OpenEditorListPanel(struct Data_func_ov019_021fde10_arg0 *arg0, s32 arg1) {
     temp_r0 = arg0->field_2b730;
     switch (temp_r0) {
     case 0xD:
-        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, &arg0->padding_59[0xCF] + 0x2400, (s32) GetMessageString(&target_021a2760, 0x14008C));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, &arg0->padding_59[0xCF] + 0x2400, (s32) GetMessageString(&gMessageBank, 0x14008C));
         break;
     case 0x41:
-        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, &arg0->padding_59[0xCF] + 0x2400, (s32) GetMessageString(&target_021a2760, 0x14008D));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, &arg0->padding_59[0xCF] + 0x2400, (s32) GetMessageString(&gMessageBank, 0x14008D));
         break;
     }
     SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x14F] + 0x2C00), 0);

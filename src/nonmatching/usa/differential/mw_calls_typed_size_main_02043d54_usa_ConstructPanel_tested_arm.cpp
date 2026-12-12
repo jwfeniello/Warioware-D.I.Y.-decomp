@@ -9,7 +9,7 @@
 #define ConstructMenuControlBase target_0200fe84
 /* NAMES END */
 
-typedef unsigned char u8;extern "C"{extern u8 DestructWidget_02012898[];extern u8 target_020c2164[];void ConstructImageBuffer(u8*);void InitTextStringBuffer(u8*);void ConstructMenuControlBase(u8*);void ConstructMenuControlBaseB(u8*);void ConstructWidgetList_02011758(u8*);void ConstructArrayElements(u8*,int,int,void*,void*);}struct Flags{unsigned char flag0:1,flag1:1,flag2:1,flag3:1,flag4:1,flag5:1;};extern "C" u8 *ConstructPanel(u8 *editor){
+typedef unsigned char u8;extern "C"{extern u8 DestructWidget_02012898[];extern u8 target_020c2164[];void ConstructImageBuffer(u8*);void InitTextStringBuffer(u8*);void ConstructMenuControlBase(u8*);void ConstructMenuControlBaseB(u8*);void ConstructWidgetList_02011758(u8*);void ConstructArrayElements(u8*,int,int,void*,void*);}extern "C" u8 *ConstructPanel(u8 *editor){
 ConstructMenuControlBase(editor);
 *(u8**)(editor)=target_020c2164;
 ConstructImageBuffer(editor+0xd8);

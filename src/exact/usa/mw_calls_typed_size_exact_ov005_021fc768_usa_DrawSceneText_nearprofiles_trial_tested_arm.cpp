@@ -11,6 +11,7 @@
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
 #define GetUtf8SequenceLength target_020011ec
 #define NNSi_G2dFontGetTextWidth target_0208a1cc
+#define gMessageBank target_021a2760
 #define NNSi_G2dTextCanvasDrawString target_0208b5ac
 #define GetMessageString target_0200c3cc
 #define FindTransferTextLine target_021de820
@@ -32,7 +33,7 @@ int NNSi_G2dFontGetTextWidth(void*,int,const char*);
 }
 
 struct TextExtent {int width,height;};
-extern "C"{extern u8 HandleResourceChunk1A[],target_021a2760[],target_021a0ad0[],*target_021a2b90;
+extern "C"{extern u8 HandleResourceChunk1A[],gMessageBank[],target_021a0ad0[],*target_021a2b90;
 void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas*,int,int,int,const char*,u8*,void*,Direction);
 void NNSi_G2dTextCanvasDrawString(TextCanvas*,int,int,int,const char*,int,Direction);
 void CopyTilesWithDefault(u8*,int,int);

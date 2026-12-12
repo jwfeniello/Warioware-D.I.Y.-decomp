@@ -9,6 +9,7 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define RestartControlAnimation target_0200f274
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define gMessageBank target_021a2760
 #define GetObjectTotalCapacity target_02031188
 #define GetMessageString target_0200c3cc
 #define HasExtendedRuleTime target_02030de4
@@ -23,7 +24,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord target_021ecd00[], target_020bfc00;
 extern u8 *target_021cb850, target_021cad24[], target_021b5d24[],
-    target_021a2760[], target_021a0ad0[];
+    gMessageBank[], target_021a0ad0[];
 extern u8 target_021a2d24[];
 extern int target_021a2ca8, target_021a2c98;
 unsigned short GetObjectTotalCapacity(u8 *, int), GetFreeObjectTileCount(u8 *);

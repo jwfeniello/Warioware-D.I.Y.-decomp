@@ -1,6 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureMenuMusicTrack ov002_021eca48_usa_ConfigureMenuMusicTrack
-#define UpdateSceneActorSprite target_021ed43c
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
@@ -11,7 +10,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 UpdateSceneActorSprite[];
+extern u8 target_021ed43c[];
 extern signed char target_021ed434[];
 void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
     SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
@@ -35,7 +34,7 @@ extern "C" void ConfigureMenuMusicTrack(
   NNS_SndArcPlayerStartSeqArcEx(handle, player, -1, -1, index / 8, base + 25 * (index % 8));
   vol = (sequence + track)[256];
   pan = (sequence + track)[261];
-  NNS_SndPlayerSetVolume(handle, UpdateSceneActorSprite[vol]);
+  NNS_SndPlayerSetVolume(handle, target_021ed43c[vol]);
   SndPlayerSetTrackPan(handle, 65535, target_021ed434[pan]);
   int speed = settings[1];
   int tempo = speed == -1 ? 120 : 60 + 10 * speed;

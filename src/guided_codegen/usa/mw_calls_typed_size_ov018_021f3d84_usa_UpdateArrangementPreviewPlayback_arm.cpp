@@ -2,6 +2,7 @@
 #define UpdateArrangementPreviewPlayback ov018_021f3d84_usa_UpdateArrangementPreviewPlayback
 #define ComputeMusicPlaybackPosition target_02034728
 #define StartAnimationSimple target_0200d730
+#define gMusicSong target_021a2c1c
 #define IsArrangementMode5 target_021f7928
 #define InitTempoTiming target_020346e8
 #define SelectArrangementSlot target_021f6df4
@@ -14,7 +15,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 extern "C" {
-extern u8 *target_021a2c1c, target_021a2b75;
+extern u8 *gMusicSong, target_021a2b75;
 extern int target_021a2bf4, target_021a2bfc, target_021a2c0c;
 int IsArrangementMode5(u8 *), GetCurrentSoundSelectionByte(u8 *);
 void ComputeMusicPlaybackPosition(void *, int), InitTempoTiming(void *, int),
@@ -34,7 +35,7 @@ extern "C" void UpdateArrangementPreviewPlayback(u8 *s) {
     ComputeMusicPlaybackPosition(s + 0x1c5e4, delta(s));
   int now = I(0x1c5f8) / tempo(s) * 120;
   int t = tempo(s);
-  if (now >= target_021a2c1c[2] * 0xf0000 / t * 120 && !IsArrangementMode5(s)) {
+  if (now >= gMusicSong[2] * 0xf0000 / t * 120 && !IsArrangementMode5(s)) {
     SelectArrangementSlot(s, 0, 0);
     InitTempoTiming(s + 0x1c5e4, 0);
   }
@@ -46,7 +47,7 @@ extern "C" void UpdateArrangementPreviewPlayback(u8 *s) {
       InitTempoTiming(s + 0x1c5e4, target_021a2bf4 * 32);
       ComputeMusicPlaybackPosition(s + 0x1c5e4, delta(s));
     }
-  } else if (I(0x1c5f0) >= target_021a2c1c[2] * 32) {
+  } else if (I(0x1c5f0) >= gMusicSong[2] * 32) {
     InitTempoTiming(s + 0x1c5e4, 0);
     ComputeMusicPlaybackPosition(s + 0x1c5e4, delta(s));
   }
@@ -54,7 +55,7 @@ extern "C" void UpdateArrangementPreviewPlayback(u8 *s) {
   if (!IsArrangementMode5(s) && next != target_021a2bfc)
     SelectArrangementSlot(s, next, 0);
   int beat = I(0x1c5f0), bar = beat / 32, step = beat % 32;
-  s8 *p = (s8 *)(target_021a2c1c + 7) + bar * 276;
+  s8 *p = (s8 *)(gMusicSong + 7) + bar * 276;
   int played = 0;
   if ((s[0x1c5d0] && s[0x1c5d2]) || target_021a2b75) {
     int track = I(0x209ec);

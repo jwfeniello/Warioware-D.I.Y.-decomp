@@ -3,6 +3,7 @@
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define ReleaseImageBuffer target_01ff8364
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define AdvanceSequenceCounter target_02001c50
 #define UpdateMicrogameInputAndSimulation target_01ffae8c
 #define SetEntryAnimationIfChanged target_02011994
@@ -31,7 +32,7 @@ struct Iface {
 
 extern "C" {
 extern u8 target_0219f010[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021cad24[];
 void AdvanceSequenceCounter(u8 *p, u32 v);
 void ReleaseImageBuffer(u8 *p);
@@ -85,7 +86,7 @@ extern "C" void UpdateMicrogameEditorFrame(u8 *o)
             B(0x2b764) = B(0x2b9dc);
             CloseEditorPreview(o, o + 0x56c0);
             if (IsEditorFeatureUnlocked(o) == 0)
-                SetPromptTextImmediate(o, GetMessageString(target_021a2760, 0x150017));
+                SetPromptTextImmediate(o, GetMessageString(gMessageBank, 0x150017));
         }
         UpdatePreviewTimeDisplay(o);
     }

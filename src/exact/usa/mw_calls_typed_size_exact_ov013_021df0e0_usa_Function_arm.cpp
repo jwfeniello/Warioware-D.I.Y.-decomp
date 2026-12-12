@@ -7,6 +7,7 @@
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
 #define SetEntryAnimation target_02011960
+#define gMessageBank target_021a2760
 #define LoadMessageBank target_0200c2e0
 #define LoadTwoResources target_0200136c
 #define GetSpriteShapeSizeIndex target_02007eb0
@@ -14,7 +15,6 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadSceneCharResource target_0200aff0
 #define SetSpriteAnimParams target_020118bc
-#define SceneThunk_CallMember38Virtual08_021e3440 target_021e3440
 #define ReleaseSceneResources_021dffd4 target_021dffd4
 #define InitializeScenePromptControls target_02035678
 #define DestructSceneBase target_02003b50
@@ -47,8 +47,6 @@
 #define IsSceneEnabled target_02039dbc
 #define StartScreenFadeOnce target_02005f30
 #define ShowControlWithParams target_02012198
-#define StartTransferTransitionPrompt target_021e4224
-#define Thunk_InitScene_021e3460 target_021e3460
 /* NAMES END */
 #pragma always_inline on
 typedef unsigned char u8;
@@ -106,9 +104,9 @@ int IsSceneEnabled(void);
 void StartScreenFadeOnce(void *a, int b);
 void ShowControlWithParams(void *a, int b, int c, int d, int e);
 
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern s32 target_021a2c24;
-extern u8 StartTransferTransitionPrompt[];
+extern u8 target_021e4224[];
 extern u8 target_021a0a6c[];
 extern u8 target_021e4230[];
 extern u8 target_021e423c[];
@@ -123,7 +121,7 @@ extern u8 target_021a0b34[];
 extern u8 target_021a0b48[];
 extern u8 target_021e4260[];
 extern u8 target_021e426c[];
-extern void *Thunk_InitScene_021e3460[];
+extern void *target_021e3460[];
 extern u8 target_021e4278[];
 extern u8 target_021e4284[];
 extern u8 target_021e4290[];
@@ -140,7 +138,7 @@ extern u8 target_021e3624[];
 extern u8 target_021e23ac[];
 extern u8 target_021e25ac[];
 extern u8 target_021e222c[];
-extern u8 SceneThunk_CallMember38Virtual08_021e3440[];
+extern u8 target_021e3440[];
 extern u8 target_021e216c[];
 extern u8 *target_021cb850;
 extern u8 target_021cad24[];
@@ -157,8 +155,6 @@ extern u8 target_020ca010[];
 struct Pair { u32 v[2]; };
 struct Attr2 { u16 low : 10, mid : 2, high : 4; };
 struct Spr174 { u8 pad[0x164]; Attr2 a; u8 pad2[0xe]; };
-struct Hd38 { u8 pad[0x38]; u8 list[4]; };
-struct ObjList { void Add(void *o) { AttachChildToVector_02010eb0(this, o); } };
 struct Bit0 { u8 b : 1; };
 struct Head { u8 pad[0x38]; };
 struct Owner { int dummy; };
@@ -179,29 +175,14 @@ struct Gfx {
     s32 f188; u8 p18c[4]; s32 f190;
 };
 extern "C" Gfx target_020c94f4;
-static inline void SetupGfx(Gfx *g)
-{
-    g->f130 = 0;
-    g->f188 = 1;
-    g->f14c = 1;
-    g->f158 = 4;
-    g->f190 = 1;
-    g->f10 = 0x17;
-    g->f138 = 0x13;
-    if (target_021a2c24 == 1)
-        g->f138 &= ~2;
-}
-static inline void AddA(u8 *list, u8 *obj) { AttachChildToVector_02010eb0(list, obj); }
-static inline void AddB(u8 *obj, u8 *list) { AttachChildToVector_02010eb0(list, obj); }
-static inline void AddC(u8 *self, int o) { AttachChildToVector_02010eb0(self + 0x38, self + o); }
 extern "C" void InitPreviewSceneDisplay(u8 *self)
 {
     u8 *g;
 
     ReleaseSceneResources_021dffd4(self);
     InitializeScenePromptControls(self);
-    LoadMessageBank(target_021a2760, 0xc);
-    LoadMessageBank(target_021a2760, 0xd);
+    LoadMessageBank(gMessageBank, 0xc);
+    LoadMessageBank(gMessageBank, 0xd);
     DestructSceneBase(&target_020c94f4);
 
     target_020c94f4.f130 = 0;
@@ -214,7 +195,7 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
     if (target_021a2c24 == 1)
         target_020c94f4.f138 &= ~2;
     ApplyDisplaySettings(&target_020c94f4);
-    LoadTwoResources(StartTransferTransitionPrompt);
+    LoadTwoResources(target_021e4224);
 
     LOAD_A(0x14);
     LOAD_A(0x24);
@@ -247,7 +228,7 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
     target_021a0ad0[0x60] = 1;
 
     for (int i = 0; i < 2; i++)
-        LoadScreenTilemap(F(0x2528) + i * 0x14, Thunk_InitScene_021e3460[i], 0, 0);
+        LoadScreenTilemap(F(0x2528) + i * 0x14, target_021e3460[i], 0, 0);
 
     W(0x24c8) = LoadAndRegisterPaletteFile(F(0x24d0), target_021e4278, 0);
     W(0x24cc) = LoadAndRegisterTextureFile(F(0x24d4), target_021e4284, 0);
@@ -279,8 +260,8 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
 
     {
         Vec2 v;
-        v.x = G32(SceneThunk_CallMember38Virtual08_021e3440, 0xf8);
-        v.y = G32(SceneThunk_CallMember38Virtual08_021e3440, 0xfc) - 0x70;
+        v.x = G32(target_021e3440, 0xf8);
+        v.y = G32(target_021e3440, 0xfc) - 0x70;
         Vec2 *vp = &v;
         SetWidgetHandler(F(0x2588), BASE, *vp);
     }
@@ -326,7 +307,7 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
         H(0xcda4) = 0x200;
     }
 
-    InitSceneMessageWindow(self, GetMessageString(target_021a2760, 0xd0001));
+    InitSceneMessageWindow(self, GetMessageString(gMessageBank, 0xd0001));
     B(0x2334) = 1;
     SetControlVisibility(F(0x2ff0), 1);
     SetControlVisibility(F(0x5798), 0);

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayChannelPatternPreview_021f41a4 ov018_021f41a4_usa_PlayChannelPatternPreview
+#define gMusicSong target_021a2c1c
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
@@ -15,7 +16,7 @@ struct Track {
   u8 data[276];
 };
 extern "C" {
-extern u8 target_0219f010[], *target_021a2c1c, target_021fef80[];
+extern u8 target_0219f010[], *gMusicSong, target_021fef80[];
 extern s8 target_021fef78[];
 void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
     SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, unsigned short);
@@ -34,7 +35,7 @@ extern "C" void PlayChannelPatternPreview_021f41a4(u8 *s, int track,
   u8 *part;
   if (!target_0219f010[0xd0])
     return;
-  u8 **const game = &target_021a2c1c;
+  u8 **const game = &gMusicSong;
   part = (u8 *)&((Track *)((*game) + 7))[track];
   u8 *player = s + 0x2578 + 8 * channel;
   int instrument = (part + channel)[0x10a];

@@ -7,10 +7,9 @@
 #define ShowSelectionPromptMessage target_02038ab8
 #define PlaySoundEffect target_02005ba4
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef signed int s32;
@@ -34,7 +33,7 @@ extern s32 target_021a2ca8;
 extern s32 target_021a2ca4;
 extern u8 target_021cad24[];
 extern u8 target_021ecd00[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern Pair target_020bfc00;
 }
 
@@ -43,7 +42,7 @@ extern Pair target_020bfc00;
 #define NUL target_020bfc00.a, target_020bfc00.b
 #define STATE (*(s16 *)(self + 0x296a))
 #define PANEL(id) \
-  SizePromptToText(self, self + 0x27f8, GetMessageString(target_021a2760, id), 0x260, 1, 0xb, 0xc, 0x14)
+  SizePromptToText(self, self + 0x27f8, GetMessageString(gMessageBank, id), 0x260, 1, 0xb, 0xc, 0x14)
 
 extern "C" void ov012_021e2290_usa_Function(u8 *self, int arg) {
   switch (STATE) {

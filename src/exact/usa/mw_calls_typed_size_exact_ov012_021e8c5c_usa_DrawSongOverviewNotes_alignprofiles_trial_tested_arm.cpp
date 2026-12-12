@@ -12,9 +12,6 @@ typedef unsigned char u8;extern "C"{extern u8 target_021cad24[];int IsGameTrackI
 
 #define PUT(o,x,y,t) SetCanvasPixel(scene+(o),(x),(y),(t))
 #pragma always_inline on
-static inline void RowA(u8* scene,signed char* row,int track){for(int step=0;step<16;step++)if(row[step]!=-1){PUT(9952,step*3+16,track*12+8,5);PUT(9952,step*3+17,track*12+8,track+6);PUT(9952,step*3+16,track*12+9,track+6);PUT(9952,step*3+17,track*12+9,track+6);}}
-static inline void RowB(u8* scene,signed char* row,int track){for(int step=0;step<16;step++)if(row[step+16]!=-1){PUT(9992,step*3,track*12+8,5);PUT(9992,step*3+1,track*12+8,track+6);PUT(9992,step*3,track*12+9,track+6);PUT(9992,step*3+1,track*12+9,track+6);}}
-static inline void RowB2(u8* scene,signed char* row,int track){row+=16;for(int step=0;step<16;step++)if(row[step]!=-1){PUT(9992,step*3,track*12+8,5);PUT(9992,step*3+1,track*12+8,track+6);PUT(9992,step*3,track*12+9,track+6);PUT(9992,step*3+1,track*12+9,track+6);}}
 
 extern "C" void DrawSongOverviewNotes(u8* scene){
 int available;u8** owner=(u8**)(target_021cad24+0xb2c);

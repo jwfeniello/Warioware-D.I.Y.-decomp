@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterSongArrangementScene ov018_021ecf38_usa_Function
 #define SetControlVisibility target_0200ea20
+#define gMusicSong target_021a2c1c
 #define SetEntryAnimation target_02011960
 #define SelectArrangementSlot target_021f6df4
 #define SetSoundEditorMode target_021f66a4
@@ -14,13 +15,14 @@
 #define DrawEditorPromptBackground target_02038ca0
 #define SeekKeyframeToEnd target_0200d3d8
 #define GetArrangementBarX target_021f44b0
+#define gMusicEditTrack target_021a2c48
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
 
 #define F8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 #define F16(p, o) (*(u16 *)((u8 *)(p) + (o)))
@@ -44,21 +46,21 @@ extern "C" void SetControlVisibility(void *, s32);
 extern "C" s32 GetArrangementBarX(void *, s32);
 
 extern "C" u8 target_021a2b75;
-extern "C" u8 *target_021a2c1c;
+extern "C" u8 *gMusicSong;
 extern "C" s32 target_021a2bfc;
 extern "C" u8 target_021a2b6b;
 extern "C" s32 target_021a2c08;
 extern "C" s32 target_021a2bf8;
 extern "C" u8 target_021cad24[];
 extern "C" u8 *target_021a2c20;
-extern "C" s32 target_021a2c48;
+extern "C" s32 gMusicEditTrack;
 extern "C" s32 target_021a2c0c;
 extern "C" s32 target_021a2bf4;
 extern "C" u8 target_021a2b6a;
 extern "C" u8 target_021a2b60;
 extern "C" u8 target_021a5d24[];
 extern "C" u8 target_021a5e24[];
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_0220b5de[];
 
 struct Big { u8 pad[0x1c5cc]; s32 mode; u8 pad2[0x1c9e4 - 0x1c5d0]; u8 flag; };
@@ -77,15 +79,15 @@ extern "C" void EnterSongArrangementScene(u8 *a)
     a[0x1c9e4] = 0;
     target_021a2c08 = 0;
     target_021a2bf8 = 0;
-    if (target_021a2c1c == 0) {
+    if (gMusicSong == 0) {
         u8 *q = FP(target_021cad24, 0xb2c);
         target_021a2c20 = q;
-        target_021a2c1c = q + 0x100;
+        gMusicSong = q + 0x100;
     }
     if (target_021a2b75 != 0) {
         BIG(a)->mode = 5;
         target_021a2bf4 = 0;
-        target_021a2c0c = target_021a2c48;
+        target_021a2c0c = gMusicEditTrack;
     }
     p = FP(a, 0x10);
     n = F32(p, 0x6c) - 1;
@@ -100,7 +102,7 @@ extern "C" void EnterSongArrangementScene(u8 *a)
         target_021a2b6a = 6;
         target_021a2b60 = 0;
         target_021a2c20 = target_021a5d24;
-        target_021a2c1c = target_021a5e24;
+        gMusicSong = target_021a5e24;
     }
     InitSongArrangementScene(a);
     InitScorePlaybackView(a);
@@ -110,11 +112,11 @@ extern "C" void EnterSongArrangementScene(u8 *a)
     SetSoundEditorMode(a, 0);
     if (target_021a2b75 != 0 || a[0x1c9e4] != 0) {
         SetSoundEditorMode(a, 5);
-        DrawEditorPromptBackground(a, a + 0x24d8, GetMessageString(target_021a2760, 0x16000c));
+        DrawEditorPromptBackground(a, a + 0x24d8, GetMessageString(gMessageBank, 0x16000c));
         SeekKeyframeToEnd(a + 0xca8);
         target_021a2bf4 = 0;
-        for (i = 0; i < target_021a2c1c[6]; i++) {
-            if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&target_021a2c1c, i) != 0) {
+        for (i = 0; i < gMusicSong[6]; i++) {
+            if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&gMusicSong, i) != 0) {
                 target_021a2bf4 = i;
                 break;
             }
@@ -140,10 +142,10 @@ extern "C" void EnterSongArrangementScene(u8 *a)
     FS16(a, 0xc4f2) = val;
     found = 0;
     target_021a2bf4 = 0;
-    for (i = 0; i < target_021a2c1c[6]; i++) {
+    for (i = 0; i < gMusicSong[6]; i++) {
         if (i == target_021a2bfc)
             continue;
-        if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&target_021a2c1c, i) != 0) {
+        if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&gMusicSong, i) != 0) {
             found = 1;
             target_021a2bf4 = i;
             break;

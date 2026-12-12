@@ -11,6 +11,7 @@
 #define SetControlVisibility target_0200ea20
 #define GetMessageString target_0200c3cc
 #define IsObjectRuleSlotUsed target_02030a34
+#define gMessageBank target_021a2760
 #define LoadEditorRowTilesNext target_021f7370
 #define LoadEditorPanelTiles1180 target_021f73c0
 #define OpenEditorListPanel target_021fde10
@@ -44,7 +45,6 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
-typedef unsigned short u16;
 typedef int s32;
 typedef unsigned u32;
 #define M2C_FIELD(ptr, t, k) (*(t)((u8 *)(ptr) + (k)))
@@ -71,7 +71,7 @@ void ConfigurePromptActions_02038290(u8 *, int, MemberCallbackRecord, MemberCall
                      MemberCallbackRecord);
 int SizePromptToText(u8 *, u8 *, int, int, int, int, int, int);
 int IsSceneEnabled();
-extern int target_021a2760;
+extern int gMessageBank;
 extern int target_021a2c24;
 extern u8 *target_021cb850;
 int ClampUnsigned_021e389c(int, int, int);
@@ -116,9 +116,6 @@ struct EditorModeState {
   s16 f178178;
   u8 gap178184[4];
   s32 actionIndex;
-};
-struct ActionPreviewRecord {
-  u8 data[12];
 };
 
 extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
@@ -198,7 +195,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       M2C_FIELD(editor, u8 *, 0x58) =
           (u8)(M2C_FIELD(editor, u8 *, 0x58) & ~0x80);
       SizePromptToText(editor, editor + 0x29C4,
-                      GetMessageString(&target_021a2760, 0x140000), 0x280, 0,
+                      GetMessageString(&gMessageBank, 0x140000), 0x280, 0,
                       0xB, 0xC, 0x14);
       {
         MemberCallbackRecord c82;
@@ -243,7 +240,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
           ClearObjectNameEntry(
               (*model), ((EditorModeState *)(editor + 0x2b000))->objectIndex));
       ExpandTextMarkers(editor + 0x5FE90,
-                      GetMessageString(&target_021a2760, 0x150004));
+                      GetMessageString(&gMessageBank, 0x150004));
     }
     ((EditorModeState *)(editor + 0x2b000))->nextMode = 1;
     AdvanceSequenceCounter(editor + 0x2B730, 0);

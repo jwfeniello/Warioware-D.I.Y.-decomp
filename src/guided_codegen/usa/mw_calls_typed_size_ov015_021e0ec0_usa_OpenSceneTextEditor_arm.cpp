@@ -12,6 +12,7 @@
 #define LoadScreenTilemap target_02009380
 #define DrawEditorPromptBackground target_02038ca0
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -53,5 +54,5 @@ extern "C" void OpenSceneTextEditor_021e0ec0(u8 *s) {
   SetControlVisibility(s + 76164, 0);
   SetControlVisibility(s + 87916, 0);
   SetControlVisibility(s + 88868, 0);
-  DrawEditorPromptBackground(s, s + 74968, GetMessageString(target_021a2760, 3407877));
+  DrawEditorPromptBackground(s, s + 74968, GetMessageString(gMessageBank, 3407877));
 }

@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gMusicSong target_021a2c1c
 #define SetControlVisibility target_0200ea20
 #define _s32_div_f target_020b3f68
 #define UpdateTrackPlayMarker target_021f706c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 
@@ -17,7 +17,7 @@ struct Row5 { s16 v[5]; };
 extern "C" int _s32_div_f(int, int);
 extern "C" Scroll target_020c94f4;
 extern "C" s32 target_021a2bf4;
-extern "C" Config *target_021a2c1c;
+extern "C" Config *gMusicSong;
 extern "C" const Row5 target_021fef88;
 extern "C" const s16 target_021fef9c[];
 extern "C" const s32 target_021fefcc[];
@@ -30,7 +30,6 @@ struct Object_021a0b5c {
 };
 extern "C" Object_021a0b5c target_021a0b5c;
 
-#define F8(o) (*(u8 *)(self + (o)))
 #define F16(o) (*(s16 *)(self + (o)))
 #define F32(o) (*(s32 *)(self + (o)))
 
@@ -47,7 +46,7 @@ extern "C" void ov018_021f5298_usa_global_method_raw(u8 *self)
     Row5 arr;
     u8 *st;
 
-    if (next >= target_021a2c1c->count)
+    if (next >= gMusicSong->count)
         next = 0;
     if (cur % 2 != 0)
         target_021a0b5c.method_0200906c(0, 6, 0x18, 0xf, self + 0x2528, 0x18, 6);
@@ -85,7 +84,7 @@ extern "C" void ov018_021f5298_usa_global_method_raw(u8 *self)
         int y = i * 0x18 + y0;
         for (j = 0; j < 5; j++) {
             int col = i + base8;
-            int cnt = target_021a2c1c->count;
+            int cnt = gMusicSong->count;
             int off;
             u8 *item;
             int bits;

@@ -20,9 +20,6 @@ struct Widget {
   int speed;
   u8 tail[112];
 };
-struct Motion {
-  int x, y, dx, dy;
-};
 extern "C" {
 extern int target_021a2c44, target_020c0b70;
 extern u8 target_020c94f4[], target_021ee920[], target_021ee5e8[];

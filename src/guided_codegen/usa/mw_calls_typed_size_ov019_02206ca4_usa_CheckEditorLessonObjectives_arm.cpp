@@ -23,17 +23,12 @@
 // Check the active tutorial objective against the current editor records.
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset)                                  \
   (*(pointer_type)((u8 *)(base) + (offset)))
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern "C" {
 extern M2C_UNK target_021cad24;
 extern s32 target_021a2c24;
@@ -56,8 +51,6 @@ void ExitEditorSceneAndCommitSave_021e031c(void *);
 void UpdateMicrogameEditorFrame(void *);
 void CallMember38Virtual08_021e06b4(void *);
 }
-static inline short boundLow(short v, short l) { return v < l ? l : v; }
-static inline short boundHigh(short v, short h) { return v > h ? h : v; }
 
 static inline int checkLesson14Placement(int records);
 static inline int checkLesson14Placement(int records) {

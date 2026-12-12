@@ -9,6 +9,7 @@
 #define RestartControlAnimation target_0200f274
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -25,7 +26,7 @@ void WriteEditedText_0203b55c(u8 *, u8 *, int), ResetTextEditorState(u8 *),
 
 extern "C" void CommitTextEditorMode(u8 *s) {
   if (ValidateTextEditorLines(s + 0x2fb50)) {
-    SizePromptToText(s, s + 0x2262c, GetMessageString(target_021a2760, 0x30008),
+    SizePromptToText(s, s + 0x2262c, GetMessageString(gMessageBank, 0x30008),
                     640, 1, 11, 12, 20);
     ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
     ResetTextEditorState(s + 0x2fb50);

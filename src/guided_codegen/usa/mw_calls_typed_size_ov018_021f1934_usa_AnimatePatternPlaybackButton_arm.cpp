@@ -7,6 +7,7 @@
 #define AnimatePromptTextFromTable target_02037cf8
 #define PlaySoundEffect target_02005ba4
 #define DynamicCast target_020b6384
+#define gMusicSong target_021a2c1c
 #define SetSoundEditorMode target_021f66a4
 #define SaveSongUndoSnapshot target_021f4584
 #define MoveSongRecord target_021f7238
@@ -23,7 +24,7 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
-extern u8 *target_021a2c1c;
+extern u8 *gMusicSong;
 extern int target_021a2bfc;
 extern u8 target_0220b5dc[];
 void SetSoundEditorMode(u8 *, int), SaveSongUndoSnapshot(u8 *, int, int),

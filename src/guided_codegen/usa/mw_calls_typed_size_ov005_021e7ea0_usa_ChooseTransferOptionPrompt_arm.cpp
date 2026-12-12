@@ -2,6 +2,7 @@
 #define ChooseTransferOptionPrompt ov005_021e7ea0_usa_ChooseTransferOptionPrompt
 #define ShowTransferMenuPrompt target_021fcb2c
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define IsSaveRecordMatchDefault target_02040060
 #define CheckShopRecordAvailable target_02040038
 #define SetTransferDialogText target_021fc71c
@@ -36,7 +37,7 @@ extern "C" void ChooseTransferOptionPrompt(u8 *s) {
   *(int *)(s + 0x25c4) = 1;
   if (IsSaveRecordMatchDefault(s + 0x191f4)) {
     MemberCallbackRecord first, second;
-    ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x7008c), s + 0x28610,
+    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7008c), s + 0x28610,
                     s + 0x28b60);
     second = target_02204fa0[471];
     second.encodedThisAdjustment -= 112;
@@ -44,10 +45,10 @@ extern "C" void ChooseTransferOptionPrompt(u8 *s) {
     first.encodedThisAdjustment -= 112;
     ConfigurePromptActions_02038290(s, 0, first, second, target_020bfc00, target_020bfc00,
                     target_020bfc00);
-    SetTransferDialogText(s, GetMessageString(target_021a2760, 0x70018), 0);
+    SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70018), 0);
     *(int *)(s + 0x25c4) = 0;
   } else if (CheckShopRecordAvailable(s + 0x191f4)) {
-    ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x70087), s + 0x28610,
+    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70087), s + 0x28610,
                     s + 0x28b60);
     MemberCallbackRecord next = target_02204fa0[470];
     next.encodedThisAdjustment -= 112;

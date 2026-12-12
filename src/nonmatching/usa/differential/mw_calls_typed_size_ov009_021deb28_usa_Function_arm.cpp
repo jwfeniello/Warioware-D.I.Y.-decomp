@@ -12,9 +12,7 @@
 #define SetControlVisibility target_0200ea20
 #define DrawTaggedEntryLabel target_021e0dcc
 #define CopyTilemapRectangle target_0200906c
-#define CommitRecordSlotSave target_021e0f7c
-#define DrawRecordListRow target_021e3cb0
-#define AdvanceTileAnimationFrame target_021e1d2c
+#define gMessageBank target_021a2760
 #define ReleaseSceneResourceSlots target_021df5ac
 #define InitializeScenePromptControls target_02035678
 #define LoadMessageBank target_0200c2e0
@@ -48,7 +46,7 @@ typedef signed int s32;
 
 extern "C" {
 extern u8 target_020c94f4[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021a0a6c[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0ae4[];
@@ -61,12 +59,12 @@ extern u8 target_021a2d24[];
 extern u8 target_021a5855[];
 extern u32 target_020bfc00[];
 extern s32 target_021e0f60[];
-extern s32 CommitRecordSlotSave[];
+extern s32 target_021e0f7c[];
 extern char target_021e3c6c[];
 extern char target_021e3c7c[];
 extern char target_021e3c8c[];
 extern char target_021e3c9c[];
-extern char DrawRecordListRow[];
+extern char target_021e3cb0[];
 extern char target_021e3cc4[];
 extern char target_021e3cd8[];
 extern char target_021e3cec[];
@@ -78,7 +76,7 @@ extern char target_021e3d4c[];
 extern char target_021e3d5c[];
 extern char target_021e3d6c[];
 extern char target_021e3d7c[];
-extern u8 AdvanceTileAnimationFrame[];
+extern u8 target_021e1d2c[];
 extern u8 target_021e236c[];
 extern u8 target_021e1018[];
 extern u8 target_021e206c[];
@@ -138,7 +136,7 @@ void ov009_021deb28_usa_Function(u8 *self)
 
     ReleaseSceneResourceSlots(self);
     InitializeScenePromptControls(self);
-    LoadMessageBank(target_021a2760, 0x21);
+    LoadMessageBank(gMessageBank, 0x21);
     DestructSceneBase(target_020c94f4);
     G32(0x130) = 0;
     G32(0x24) = 2;
@@ -159,7 +157,7 @@ void ov009_021deb28_usa_Function(u8 *self)
     LOAD_PAL(0x28, target_021e3c8c);
 
     LoadCharacterGraphicsFile(0x14, target_021e3c9c, 0, 1);
-    LoadCharacterGraphicsFile(0x24, DrawRecordListRow, 0, 1);
+    LoadCharacterGraphicsFile(0x24, target_021e3cb0, 0, 1);
     LoadSceneCharResource(0x10, target_021e3cc4, 0, 1);
     LoadSceneCharResource(0x20, target_021e3cd8, 0, 1);
 
@@ -195,7 +193,7 @@ void ov009_021deb28_usa_Function(u8 *self)
     for (i = 0x24; i < 0x28; i++)
         LoadBgPaletteSlot(i, 0);
 
-    MAKE_LIST(0x3be8, 0x3cc0, AdvanceTileAnimationFrame, 1, 0x24d0, 0x24d4);
+    MAKE_LIST(0x3be8, 0x3cc0, target_021e1d2c, 1, 0x24d0, 0x24d4);
     MAKE_LIST(0x3e30, 0x3f08, target_021e236c, 0x64, 0x24d0, 0x24d4);
     MAKE_LIST(0xcec8, 0xcfa0, target_021e1018, 3, 0x24d0, 0x24d4);
     MAKE_LIST(0xd3f0, 0xd4c8, target_021e206c, 0xc, 0x24d0, 0x24d4);
@@ -254,7 +252,7 @@ void ov009_021deb28_usa_Function(u8 *self)
         FillTileRect_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);
         DRAW_TAIL(r5);
     } else if (n < 7) {
-        FillTileRect_02008ec0(target_021a0ae4, 2, target_021e0f60[n], 0x1b, CommitRecordSlotSave[n], r5);
+        FillTileRect_02008ec0(target_021a0ae4, 2, target_021e0f60[n], 0x1b, target_021e0f7c[n], r5);
         FillTileRect_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);
         DRAW_TAIL(r5);
     } else {

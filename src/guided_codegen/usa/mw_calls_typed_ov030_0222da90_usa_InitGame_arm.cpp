@@ -12,7 +12,6 @@
 #define InitTaskPools target_02244974
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned long long u64;
 extern "C" {
 extern int target_022556cc[];
 int DisableDisplayCaptureMode(int);

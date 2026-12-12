@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplySelectionRectangle ov017_021f1ba0_usa_ApplySelectionRectangle
+#define gMessageBank target_021a2760
 #define GetGraphicsToolPaletteOffset target_021f5de8
 #define GetMessageString target_0200c3cc
 #define SaveCanvasUndoSnapshot target_021f1a80
@@ -23,7 +24,7 @@ struct Flags {
 };
 extern "C" {
 extern void *target_0219f040;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern int target_021a2c88;
 extern MemberCallbackRecord target_02202600[];
 int FinishGraphicsToolStep_021f4ea4(u8 *), CheckGraphicsToolRestriction(u8 *), GetGraphicsToolPaletteOffset(u8 *);
@@ -60,6 +61,6 @@ extern "C" void ApplySelectionRectangle(u8 *scene) {
     ((Flags *)(scene + 40004))->active = 0;
     ((Flags *)(scene + 40372))->active = 0;
     *(int *)(scene + 0x1cd94) = 7;
-    SetPromptTextImmediate(scene, GetMessageString(target_021a2760, 0xf0068));
+    SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0xf0068));
   }
 }

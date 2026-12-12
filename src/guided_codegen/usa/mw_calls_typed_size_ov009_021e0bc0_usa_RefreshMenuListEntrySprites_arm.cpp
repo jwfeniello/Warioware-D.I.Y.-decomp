@@ -16,10 +16,6 @@ void SetControlVisibility(void *, int), SetSpriteAnimationIndex(u8 *, short),
     CopyTilesWithDefault(u8 *, int, int), SetEntryAnimation(Widget *, int, int);
 int GetSpriteTileNumber(u8 *);
 }
-struct Grid {
-  u8 before[0x2568], records[128][40], gap[0x3f08 - 0x2568 - 128 * 40];
-  Widget items[80];
-};
 
 extern "C" void RefreshMenuListEntrySprites(u8 *s) {
   int offset = *(int *)(s + 0x11264);

@@ -20,8 +20,6 @@
 #define SetTransferRequest16C target_020267b0
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
-typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
@@ -70,7 +68,6 @@ extern "C" s32 FindLatestTransferRecordByDate(u8 *p)
     s32 idx;
 
     idx = GS32(g, 0xf88);
-
 
     if (idx < 0)
         goto fail;

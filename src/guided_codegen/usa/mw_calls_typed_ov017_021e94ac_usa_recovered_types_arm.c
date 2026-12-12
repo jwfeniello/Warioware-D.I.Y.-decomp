@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyGraphicsListSelection ov017_021e94ac_usa_recovered_types
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
@@ -23,29 +24,9 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
 struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
@@ -152,7 +133,7 @@ struct Data_func_ov017_021f266c_arg0 {
 extern s16 target_021a2b78;
 extern s32 target_020c0544;
 extern s32 target_020c0588;
-extern s32 target_021a2760;
+extern s32 gMessageBank;
 extern u32 target_021a2bb4;
 extern u32 target_021a2c94;
 s32 CountUtf8Characters(u8 *);
@@ -230,7 +211,7 @@ void ApplyGraphicsListSelection(struct Data_func_ov017_021e94ac_arg0 *arg0, void
         break;
     case 7:
         ResetAllNodeEntries((struct Data_ResetAllNodeEntries_arg0 *) (&arg0->padding_0[0x3FC] + 0x7800));
-        WrapValueToRange((s32 *) (&arg0->padding_0[0x228] + 0x1DC00), 0, _s32_div_f(CountUtf8Characters((u8 *) GetMessageString(&target_021a2760, arg0->field_51fa + 0xE001D)), 0xB) - 1);
+        WrapValueToRange((s32 *) (&arg0->padding_0[0x228] + 0x1DC00), 0, _s32_div_f(CountUtf8Characters((u8 *) GetMessageString(&gMessageBank, arg0->field_51fa + 0xE001D)), 0xB) - 1);
         RenderTextStampGlyphs((struct Data_func_ov017_021f266c_arg0 *) arg0);
         if (arg0->field_1de28 == arg0->field_1de24) {
             var_r1_4 = M2C_FIELD(arg0, s16 *, 0x1DE20);
@@ -285,9 +266,9 @@ void ApplyGraphicsListSelection(struct Data_func_ov017_021e94ac_arg0 *arg0, void
         }
         arg0->field_9684 = (arg0->field_9684 & ~1) | (var_r4_2 & 1);
         if (target_021a2c94 == 2 || target_021a2c94 == 5) {
-            AnimatePromptText((struct Data_AnimatePromptText_arg0 *) arg0, (s32) GetMessageString(&target_021a2760, arg0->field_1ddf4 + 0xF005D), 0);
+            AnimatePromptText((struct Data_AnimatePromptText_arg0 *) arg0, (s32) GetMessageString(&gMessageBank, arg0->field_1ddf4 + 0xF005D), 0);
         } else {
-            AnimatePromptText((struct Data_AnimatePromptText_arg0 *) arg0, (s32) GetMessageString(&target_021a2760, arg0->field_1ddf4 + 0xF0053), 0);
+            AnimatePromptText((struct Data_AnimatePromptText_arg0 *) arg0, (s32) GetMessageString(&gMessageBank, arg0->field_1ddf4 + 0xF0053), 0);
         }
         break;
     }

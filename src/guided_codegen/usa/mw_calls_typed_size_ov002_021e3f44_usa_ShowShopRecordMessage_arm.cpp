@@ -6,6 +6,7 @@
 #define IsValidSlotIndex target_021de4e0
 #define ActivateButtonAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
 #define ConfigurePromptActions_02038290 target_02038290
 /* NAMES END */
@@ -25,7 +26,7 @@ extern "C" void ShowShopRecordMessage(u8 *s, u8 *w) {
                  : 0x5005d;
   int slot = target_021a2c04;
   RefreshShopButtons(s + 0x18128);
-  int msg = GetMessageString(target_021a2760, slot + base);
+  int msg = GetMessageString(gMessageBank, slot + base);
   SizePromptToText(s, s + 0x273c, msg, 768, 1, 11, 12, 20);
   MemberCallbackRecord cb = target_021ef7c0[37];
   cb.encodedThisAdjustment -= 112;

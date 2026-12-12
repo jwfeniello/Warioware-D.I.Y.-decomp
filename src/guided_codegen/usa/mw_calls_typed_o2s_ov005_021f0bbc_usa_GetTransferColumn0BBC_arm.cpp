@@ -7,11 +7,6 @@ struct Layout {
   u8 pad[920];
   u8 bytes[8];
 };
-static inline u8 *align4(u8 *p) {
-  if ((unsigned)p & 3)
-    p += (4 - (unsigned)p) & 3;
-  return p;
-}
 struct Store {
   u8 reserved[5760];
   int count;

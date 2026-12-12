@@ -5,9 +5,6 @@
 #define DoNothing_02027bb4 target_02027bb4
 /* NAMES END */
 typedef unsigned char u8;
-struct Flag {
-  u8 low : 7, active : 1;
-};
 extern "C" {
 extern u8 target_021cad24[], target_0219f010[], target_021a2b3c[];
 extern int target_021a2c24, target_020c0b70, target_021a2c44, target_021a2c54,

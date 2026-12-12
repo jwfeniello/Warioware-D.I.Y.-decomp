@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectPreviewScenePage ov013_021e0110_usa_SelectPreviewScenePage
 #define SetControlVisibility target_0200ea20
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define LoadTileResourceAt target_02008fac
 #define ResetScrollState target_02017330
@@ -14,7 +15,7 @@ struct Widget {
   u8 tail[14];
 };
 extern "C" {
-extern u8 target_021a0ad0[], target_021a2760[];
+extern u8 target_021a0ad0[], gMessageBank[];
 void LoadTileResourceAt(u8 *, int, void *), SetControlVisibility(u8 *, int),
     ResetScrollState(u8 *), ShowPreviewEntryAnimations(u8 *);
 int AreAllSoundPatternsActive(u8 *);
@@ -45,7 +46,7 @@ extern "C" void SelectPreviewScenePage(u8 *s) {
       SetControlVisibility(s + 0x5d98, 1);
     }
     SetControlVisibility(s + 0x6150, 0);
-    *(u8 **)(s + 0x2324) = GetMessageString(target_021a2760, 0xd0001);
+    *(u8 **)(s + 0x2324) = GetMessageString(gMessageBank, 0xd0001);
     break;
   case 1:
     SetControlVisibility(s + 0x2ff0, 0);
@@ -54,7 +55,7 @@ extern "C" void SelectPreviewScenePage(u8 *s) {
     SetControlVisibility(s + 0x5b50, 0);
     SetControlVisibility(s + 0x5d98, 0);
     SetControlVisibility(s + 0x6150, 1);
-    *(u8 **)(s + 0x2324) = GetMessageString(target_021a2760, 0xd0000);
+    *(u8 **)(s + 0x2324) = GetMessageString(gMessageBank, 0xd0000);
     break;
   }
   ResetScrollState(s + 0x22e4);

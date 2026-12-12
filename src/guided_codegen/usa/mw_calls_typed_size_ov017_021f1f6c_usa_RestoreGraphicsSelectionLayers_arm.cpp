@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreGraphicsSelectionLayers ov017_021f1f6c_usa_RestoreGraphicsSelectionLayers
 #define CopyCanvasLayerBuffer target_02012c1c
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
 #define PlaySoundEffect target_02005ba4
@@ -18,7 +19,7 @@ struct Flags {
   u8 active : 1, rest : 7;
 };
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern int target_021a2c88;
 u8 *GetMessageString(u8 *, int);
 void SetPromptTextImmediate(u8 *, u8 *), SetPromptTextFromTable(u8 *, u8 *, int),
@@ -33,7 +34,7 @@ extern "C" void RestoreGraphicsSelectionLayers(u8 *scene) {
     return;
   scene[0x1cd9e] = 1;
   scene[0x1cdab] = 0;
-  SetPromptTextImmediate(scene, GetMessageString(target_021a2760, 0xf0066));
+  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0xf0066));
   for (int i = 0; i < 4; i++) {
     u8 *work = scene + 0x1ce40 + i * 256;
     CopyCanvasLayerBuffer(work + *(int *)(scene + 0x1dd40) * 128,

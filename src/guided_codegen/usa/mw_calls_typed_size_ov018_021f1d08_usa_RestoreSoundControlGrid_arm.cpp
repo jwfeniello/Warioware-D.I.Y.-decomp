@@ -2,6 +2,7 @@
 #define RestoreSoundControlGrid ov018_021f1d08_usa_RestoreSoundControlGrid
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetSelectionPromptLayout target_02038880
 #define ConfigurePromptWindow_0203812c target_0203812c
@@ -13,7 +14,7 @@ struct Flags {
   unsigned char padding : 3, active : 1, rest : 4;
 };
 extern "C" {
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern short target_0220ad1c[];
 int GetMessageString(u8 *, int);
 void SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
@@ -25,7 +26,7 @@ void SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *
 }
 extern "C" void RestoreSoundControlGrid(u8 *editor) {
   SetSelectionPromptLayout(editor, 1, 0, 30, 21, 9, 2, 12, 2, editor + 0x2500,
-                  GetMessageString(target_021a2760, 0x160009), 544, 0, 1, 2, 11,
+                  GetMessageString(gMessageBank, 0x160009), 544, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord p97, p45, p44, p43;
   p43 = target_0220a244[43];

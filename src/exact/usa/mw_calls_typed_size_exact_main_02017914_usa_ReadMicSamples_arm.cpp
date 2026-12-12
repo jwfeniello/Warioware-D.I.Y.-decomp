@@ -8,11 +8,8 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
 
 struct Bits { u8 b0 : 1; u8 rest : 7; };
 extern "C" int ReturnZero_02093934(void);
@@ -22,14 +19,6 @@ extern "C" void InvalidateAndCopySamples(u32 src, void *dst, u32 size);
 extern "C" int _s32_div_f(int a, int b);
 
 #pragma always_inline on
-static inline int IsActive(u8 *self) {
-    return ((Bits *)(self + 0x2c))->b0 && *(s32 *)(self + 0x10) == 3;
-}
-static inline u32 GetLast(void) {
-    if (ReturnZero_02093934() != 0)
-        return 0;
-    return GetSharedMicWord();
-}
 
 extern "C" int ReadMicSamples(u8 *self, s16 *dst, u32 size) {
     if (size > *(u32 *)(self + 8))

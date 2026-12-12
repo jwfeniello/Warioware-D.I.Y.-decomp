@@ -10,8 +10,6 @@
 #define LoadTileResourceAt target_02008fac
 #define FillTilemapSequence target_02009770
 #define GetBackgroundLayerIndex target_02009c9c
-#define SceneThunk_InitScene_021ed30c target_021ed30c
-#define Thunk_DeletingDestructMicrogameScene_021ed32c target_021ed32c
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundGraphicsFromHeader target_02008154
 #define DmaCopyGraphicsTiles_020084d0 target_020084d0
@@ -26,7 +24,7 @@ extern "C" {
 extern int target_021a2bdc;
 extern unsigned target_021ed24c[];
 extern char target_021a0a38[], target_021a0a6c[], target_021a0ad0[],
-    SceneThunk_InitScene_021ed30c[], Thunk_DeletingDestructMicrogameScene_021ed32c[], target_021ed35c[],
+    target_021ed30c[], target_021ed32c[], target_021ed35c[],
     target_021f2414[], target_021f2420[], target_021f257c[], target_021f2590[],
     target_021f25a0[], target_021f25b0[], target_021f25c0[], target_021f25d4[],
     target_021f25e8[], target_021f25f8[], target_021f260c[], target_021f261c[],
@@ -143,12 +141,12 @@ extern "C" void LoadMenuScreenBackgrounds(unsigned scene,
       LoadBackgroundDefault(palettes, 0x14, ((unsigned)target_021f25e8), 0);
       LoadCharacterGraphicsFile(
           0x14,
-          *(unsigned *)(((unsigned)SceneThunk_InitScene_021ed30c) + (target_021a2bdc * 4)), 0,
+          *(unsigned *)(((unsigned)target_021ed30c) + (target_021a2bdc * 4)), 0,
           1);
       LoadCharacterGraphicsFile(0x17, ((unsigned)target_021f25f8), 0, 1);
       LoadScreenTilemap(layers + 0x3C, target_021f260c, 0, 0);
       LoadScreenTilemap(
-          layers, (const void *)(*(unsigned *)(((unsigned)Thunk_DeletingDestructMicrogameScene_021ed32c) + (target_021a2bdc * 4))), 0,
+          layers, (const void *)(*(unsigned *)(((unsigned)target_021ed32c) + (target_021a2bdc * 4))), 0,
           0);
       return;
     case 5:

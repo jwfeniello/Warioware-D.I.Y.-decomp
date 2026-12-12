@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawTransferPeerStatusPrompt ov005_021fd574_usa_Function
+#define gMessageBank target_021a2760
 #define GetTransferChannelMode target_0201dc78
 #define ResetTransferPromptState target_021ff934
 #define GetMessageString target_0200c3cc
@@ -35,7 +36,7 @@ struct Sprite {
 extern "C" {
 extern u8 *target_021a2b34;
 extern u8 target_02204fa0[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern Pair target_022055f8;
 void InitializeTransferChannel(u8 *);
 int GetTransferChannelMode(u8 *);
@@ -97,7 +98,7 @@ extern "C" void DrawTransferPeerStatusPrompt(u8 *self) {
       name = 0;
     used = 0;
     MemClear(buf, 0x13);
-    str = GetMessageString(target_021a2760, 0x7009e);
+    str = GetMessageString(gMessageBank, 0x7009e);
     if (str != 0) {
       for (k = 0; k < 0x12; k++)
         buf[k] = str[k];
@@ -119,7 +120,7 @@ extern "C" void DrawTransferPeerStatusPrompt(u8 *self) {
     spr->hidden = used == 0;
   }
   spr = &((Sprite *)(self + 0x94ac))[3];
-  DrawSceneText_02201974(self, GetMessageString(target_021a2760, W(0x28e4c)), spr->x, spr->y, 0x12, 1);
+  DrawSceneText_02201974(self, GetMessageString(gMessageBank, W(0x28e4c)), spr->x, spr->y, 0x12, 1);
   CopyTilesWithDefault(self + 0x28bd8, 0x16, 0x20);
   if (hit != 0) {
     B(0x25a1) = 1;

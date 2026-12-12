@@ -31,7 +31,6 @@
 #define ResetAllBackgroundLayers target_02009bc8
 #define SetControlVisibility target_0200ea20
 #define ResetRecordBuffer_021e4e04 target_021e4e04
-#define SelectAvailableMenuSlot target_021e7f0c
 #define SetSceneTimerFields target_021e089c
 #define ShutdownSceneThread target_021e08a8
 #define ConfigureSceneDisplay target_021e3108
@@ -42,29 +41,9 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
 struct MethodTable43 {
     virtual void reserved_0();
@@ -167,7 +146,7 @@ extern "C" M2C_UNK target_021e7ec4;
 extern "C" M2C_UNK target_021e7ed4;
 extern "C" M2C_UNK target_021e7ee4;
 extern "C" M2C_UNK target_021e7ef8;
-extern "C" M2C_UNK SelectAvailableMenuSlot;
+extern "C" M2C_UNK target_021e7f0c;
 extern "C" M2C_UNK target_021e7f20;
 extern "C" M2C_UNK target_021e7f30;
 extern "C" M2C_UNK target_021e7f40;
@@ -329,7 +308,7 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         LoadSceneResourceDefault(((u8 *)arg0) + 0x25A8, &target_021e7ef8, 0);
         break;
     default:
-        LoadSceneResourceDefault(((u8 *)arg0) + 0x25A8, &SelectAvailableMenuSlot, 0);
+        LoadSceneResourceDefault(((u8 *)arg0) + 0x25A8, &target_021e7f0c, 0);
         break;
     }
     LoadScreenTilemap(((u8 *)arg0) + 0x25F0, &target_021e7f20, 0, 0);

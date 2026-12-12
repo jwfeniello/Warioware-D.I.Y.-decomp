@@ -14,6 +14,7 @@
 #define GetMessageString target_0200c3cc
 #define SetMenuMessageTextExpanded target_02043ae4
 #define RestartControlAnimation target_0200f274
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -52,7 +53,7 @@ struct SaveData {
 };
 extern SaveData target_021a2d24;
 extern u8 target_021cc990[];
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 extern u8 target_021ef7c0[];
 }
 
@@ -125,7 +126,7 @@ extern "C" void OpenRecordTileMenu(u8 *self, int arg)
     SeekControlAnimationToEnd(self + 0x10f0c);
 
     if (IsMenuStateIdle(target_021cc990)) {
-        void *r = GetMessageString(target_021a2760, 0x50034);
+        void *r = GetMessageString(gMessageBank, 0x50034);
         SetMenuMessageTextExpanded(self + 0x23e8, r);
     }
 
@@ -144,7 +145,6 @@ extern "C" void OpenRecordTileMenu(u8 *self, int arg)
         if (SAVE.x2ab6 >= *(s32 *)(CFG + 4))
             STATE = 6;
     } else if (((Bits *)(self + 0x2dc53))->f == 0 && ((Bits *)(self + 0x2dc53))->f == 0) {
-
 
         if (SAVE.x2abc >= *(s32 *)(CFG + 0))
             STATE = 0x12;

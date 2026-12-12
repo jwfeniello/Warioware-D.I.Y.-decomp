@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureSelectionPrompt_02202ad0 ov019_02202ad0_usa_ConfigureSelectionPrompt
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ConfigurePromptActions_02038290 target_02038290
@@ -11,7 +12,7 @@
 #include "src/guided_codegen/usa/ov019_editor_panel.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-extern u8 target_021a2760[];
+extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
     ConfigurePromptActions_02038290(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
@@ -35,7 +36,7 @@ extern "C" void ConfigureSelectionPrompt_02202ad0(u8 *editor) {
   editor[0x58] &= ~0x80;
   SetEditorPanelInputDisabled(editor, 1);
   SizePromptToText(editor, editor + 0x29c4,
-                  GetMessageString(target_021a2760, 0x140055), 640, 0, 11, 12,
+                  GetMessageString(gMessageBank, 0x140055), 640, 0, 11, 12,
                   20);
   ConfigurePromptActions_02038290(editor, 0, panelCallback(63), panelCallback(62),
                   target_020bfc00, panelCallback(139), panelCallback(60));

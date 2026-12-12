@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferSlotEnabled target_0220185c
+#define gMessageBank target_021a2760
 #define SetTransferPromptEnabled target_02201bec
 #define GetMessageString target_0200c3cc
 #define SetTransferDialogText target_021fc71c
@@ -20,14 +21,13 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
 struct Two { u8 a; u8 b; };
 
 extern "C" u8 *target_021a2b90;
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 extern "C" u8 target_02204fa0[];
 extern "C" u8 target_020c94f4[];
 
@@ -62,7 +62,7 @@ extern "C" void ov005_021f69a4_usa_Function(u8 *p, s32 a, s32 b, s32 c)
         both = 1;
     if (a != 0) {
         SetTransferPromptEnabled(p, 1, 1);
-        SetTransferDialogText(p, GetMessageString(target_021a2760, 0x70023), 0);
+        SetTransferDialogText(p, GetMessageString(gMessageBank, 0x70023), 0);
         DisableAllTransferSlots(p);
         *(u32 *)(p + 0x28dcc) = *(u32 *)(target_02204fa0 + 0x568);
         *(u32 *)(p + 0x28dd0) = *(u32 *)(target_02204fa0 + 0x56c);

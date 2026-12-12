@@ -52,10 +52,6 @@ void SetTransferPromptEnabled(u8 *, int, int), SetTransferSlotEnabled(u8 *, int,
     target_021eda80(u8 *, int, int), SetSpriteAnimationIndex(u8 *, short),
     HideTransferPanelControls4(u8 *);
 }
-struct Button {
-  u8 data[0x170];
-};
-typedef void (*Clear)(u8 *, int);
 extern "C" {
 void DrawTransferModeTilemap(u8 *), SetTransferPromptCallback(u8 *, int, MemberCallbackRecord),
     CopyTilesWithDefault(u8 *, int, int), ConfigureTransferSceneLayers(u8 *, int),
@@ -65,12 +61,6 @@ extern "C" {
 extern u8 target_020c94f4[];
 void DisableAllTransferSlots(u8 *), SetTransferBrowserControlsVisibility(u8 *),
     target_021f478c(u8 *, int, int), target_021f3d1c(u8 *, int, int, int);
-}
-static inline void resetBrowserFields() {
-  target_021a2b90[0x1d90] = 0;
-  target_021a2b90[0x1d92] = 0;
-  target_021a2b90[0x1d93] = 0;
-  *(int *)(target_021a2b90 + 0x1da4) = 0;
 }
 
 extern "C" void SetTransferBrowserVisibility(u8 *s, int show,

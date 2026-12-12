@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginSoundControlEdit ov018_021eef6c_usa_BeginSoundControlEdit
+#define gMessageBank target_021a2760
+#define gMusicSong target_021a2c1c
 #define IsSoundOptionFlag4Clear target_021f79c0
 #define GetMessageString target_0200c3cc
 #define GetAbsoluteX target_0200eed4
@@ -13,7 +15,7 @@
 
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 extern "C" {
-extern u8 target_021a2760[], target_020c97d8[], *target_021a2c1c;
+extern u8 gMessageBank[], target_020c97d8[], *gMusicSong;
 int IsSoundOptionFlag4Clear(u8 *, u8 *), GetMessageString(u8 *, int),
     GetAbsoluteX(u8 *), GetCurrentSoundSelectionByte(u8 *);
 unsigned short *GetTouchPosition(u8 *);
@@ -35,13 +37,13 @@ extern "C" void BeginSoundControlEdit(u8 *editor,
     *(MemberCallbackRecord *)(control + 0x5c) = p;
   }
   SetEntryAnimation(editor + 0xb6d4, 0, 1);
-  SetPromptTextImmediate(editor, GetMessageString(target_021a2760, 0x17000a));
+  SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x17000a));
   *(int *)(editor + 0x1c5d4) = GetAbsoluteX(control);
   *(int *)(editor + 0x1c5d8) = *GetTouchPosition(target_020c97d8);
   *(int *)(editor + 0x1c5dc) = -1;
   editor[0x1c5e0] = 0;
   editor[0x20a48] = GetCurrentSoundSelectionByte(editor);
   editor[0x2244b] = 1;
-  MemCopyAsm(target_021a2c1c, editor + 0x20a64, 0x19e7);
+  MemCopyAsm(gMusicSong, editor + 0x20a64, 0x19e7);
   PlaySoundEffect(editor + 0x25a0, 56);
 }

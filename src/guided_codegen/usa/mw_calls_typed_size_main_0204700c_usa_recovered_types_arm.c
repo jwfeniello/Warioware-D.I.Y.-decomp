@@ -70,56 +70,18 @@
 #define ScriptCmdSetBooleanFlag target_0204bff0
 #define ScriptCmdSetControlVisibility target_0204c4ec
 #define ResetScriptSceneState target_02046dc0
-#define ConstructWidget_0200dc94 target_0200dc94
-#define SetControlVisibility target_0200ea20
-#define ShowEditorCursorAt target_02044cb0
-#define ReadScriptBoolean target_0204c52c
-#define ResolveScriptVariableOperandU8 target_0204c6d4
-#define ClearTextRowBuffer target_0204645c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK ConstructWidget_0200dc94();
-M2C_UNK SetControlVisibility();
 M2C_UNK PopScriptCallStack();
-M2C_UNK ShowEditorCursorAt();
 M2C_UNK ScriptCallSubroutine();
 M2C_UNK RunScriptCallFrame();
-M2C_UNK ReadScriptBoolean();
-M2C_UNK ResolveScriptVariableOperandU8();
-extern M2C_UNK target_020c2244;
-extern M2C_UNK target_020c94f4;
 extern M2C_UNK target_021cc990;
-extern M2C_UNK target_021cc998;
 s32 IsMenuStateIdle();
 u8 ConfigureScriptAnimation();
 u8 WaitForScriptConditions();
@@ -187,7 +149,6 @@ u8 ScriptCmdSetBooleanFlag();
 u8 ScriptCmdSetControlVisibility();
 u8 ConfigureScriptSceneEntry();
 u8 ShowScriptChoice();
-void ClearTextRowBuffer();
 void ResetScriptSceneState();
 
 u8 ExecuteScriptCommand(void *arg0, u32 arg1) {

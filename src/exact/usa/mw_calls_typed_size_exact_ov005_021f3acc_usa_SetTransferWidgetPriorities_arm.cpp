@@ -11,9 +11,6 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord CB;
 typedef unsigned char u8;
-struct Widget {
-  u8 data[368];
-};
 struct Store {
   u8 pad[0xf64];
   u8 list[0xb10];

@@ -1,5 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectFirstSoundSetting ov018_021e73b8_usa_SelectFirstSoundSetting
+#define gMusicEditSong target_021a2c50
+#define gMusicEditPatternIndex target_021a2bac
+#define gMusicEditTrack target_021a2c48
 #define SetWidgetTextFromTable target_02037c78
 #define RefreshTrackVolumeSprite target_021eb2a8
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
@@ -15,8 +18,8 @@ struct Song {
   Pattern patterns[1];
 };
 extern "C" {
-extern Song *target_021a2c50;
-extern int target_021a2bac, target_021a2c48;
+extern Song *gMusicEditSong;
+extern int gMusicEditPatternIndex, gMusicEditTrack;
 }
 extern "C" {
 void SetWidgetTextFromTable(u8 *, u8 *, int), RefreshTrackVolumeSprite(u8 *),
@@ -26,8 +29,8 @@ void SetWidgetTextFromTable(u8 *, u8 *, int), RefreshTrackVolumeSprite(u8 *),
 
 extern "C" void SelectFirstSoundSetting(u8 *scene,
                                                            u8 *widget) {
-  Pattern *p = &target_021a2c50->patterns[target_021a2bac];
-  int idx = target_021a2c48;
+  Pattern *p = &gMusicEditSong->patterns[gMusicEditPatternIndex];
+  int idx = gMusicEditTrack;
   u8 v = widget[0xbc];
   u8 *f = p->first;
   u8 old = f[idx];

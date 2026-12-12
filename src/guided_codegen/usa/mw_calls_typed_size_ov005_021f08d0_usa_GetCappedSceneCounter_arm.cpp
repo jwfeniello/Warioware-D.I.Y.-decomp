@@ -3,10 +3,6 @@
 #define ParseTransferRecordNumber target_021dea28
 /* NAMES END */
 typedef unsigned char u8;
-struct Counter {
-  u8 reserved[2];
-  u8 value[2];
-};
 extern "C" {
 extern u8 *target_021a2b90;
 unsigned ParseTransferRecordNumber(u8 *);

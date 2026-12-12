@@ -8,9 +8,7 @@
 #define GetTiledPixel4bpp target_0202ccb8
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef unsigned int u32;
-typedef int s32;
 
 extern "C" {
 void InitCanvasSurface(u8 *bg, int a, int b);

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenGraphicsEditorPalette ov017_021e7444_usa_OpenGraphicsEditorPalette
+#define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetGraphicsEditorPalette target_02039534
 #define ApplyGraphicsSelection target_021f1dd4
@@ -21,9 +22,6 @@
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
-struct Flag {
-  u8 active : 1, rest : 7;
-};
 extern "C" {
 extern short target_021a2b78, target_02200d3c[], target_02200a7c[];
 extern unsigned target_021a2bb4;
@@ -35,7 +33,7 @@ void ApplyGraphicsSelection(u8 *), FinishGraphicsToolStep_021f4ea4(u8 *), target
     PositionGraphicsToolCursor_021f3650(u8 *), PositionGraphicsToolCursor_021f36b8(u8 *), SetControlVisibility(u8 *, int);
 }
 extern "C" {
-extern u8 target_021a2760[], target_022052c4[];
+extern u8 gMessageBank[], target_022052c4[];
 extern u8 *target_02202c6c[][5];
 u8 *GetMessageString(u8 *, int);
 void SetGraphicsEditorPalette(u8 *, u8 *), SelectNodeEntry(u8 *, int),
@@ -50,11 +48,11 @@ extern "C" void OpenGraphicsEditorPalette(u8 *scene) {
   if (target_021a2c94 == 2 || target_021a2c94 == 5)
     SetGraphicsEditorPalette(
         scene,
-        GetMessageString(target_021a2760, *(short *)(scene + 0x49ce) + 0xf0089));
+        GetMessageString(gMessageBank, *(short *)(scene + 0x49ce) + 0xf0089));
   else
     SetGraphicsEditorPalette(
         scene,
-        GetMessageString(target_021a2760, *(short *)(scene + 0x49ce) + 0xf0074));
+        GetMessageString(gMessageBank, *(short *)(scene + 0x49ce) + 0xf0074));
   *(short *)(scene + 0x1de08) = 0;
   *(int *)(scene + 0x1de0c) = 0;
   *(int *)(scene + 0x1de10) = 0;

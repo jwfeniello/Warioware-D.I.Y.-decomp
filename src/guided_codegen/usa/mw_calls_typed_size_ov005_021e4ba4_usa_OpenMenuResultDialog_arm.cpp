@@ -8,6 +8,7 @@
 #define SetTransferPromptEnabled target_02201bec
 #define SetTransferDialogText target_021fc71c
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 #define ConfigureTransferPrompt target_021fff34
 #define ConfigurePromptWindow_020386ec target_020386ec
 #define RequestTransferChannelItem target_021ff748
@@ -41,12 +42,12 @@ void ResetTransferPromptFields(u8 *),
 extern "C" void OpenMenuResultDialog(u8 *s) {
   ResetTransferPromptFields(s);
   StartTransferPromptAction(s, target_02206148);
-  ShowTransferMenuPrompt(s, GetMessageString(target_021a2760, 0x70095), s + 0x28610,
+  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70095), s + 0x28610,
                   s + 0x28b4c);
   MemberCallbackRecord cb = target_02205fa0[52];
   cb.encodedThisAdjustment -= 112;
   ConfigurePromptWindow_02038600(s, cb, target_020bfc00);
   SetTransferPromptEnabled(s, 1, 0);
   PlaySoundEffect(s + 0x4bb80, 38);
-  SetTransferDialogText(s, GetMessageString(target_021a2760, 0x70036), 0);
+  SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70036), 0);
 }

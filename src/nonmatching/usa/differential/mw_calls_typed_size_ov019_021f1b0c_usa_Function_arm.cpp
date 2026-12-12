@@ -17,9 +17,9 @@
 #define SetRect_0203734c target_0203734c
 #define GetRuleDescriptionMessage target_021f3ae0
 #define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef short s16;
 
 extern "C" void SetControlVisibility(void *, int);
@@ -45,7 +45,7 @@ extern "C" u8 target_021cad24[];
 extern "C" u8 target_021a0a50[];
 extern "C" u8 target_0220d670[];
 extern "C" int target_021a2c24;
-extern "C" u8 target_021a2760[];
+extern "C" u8 gMessageBank[];
 
 #define W(o) (*(int *)(self + (o)))
 #define ADD(v)                                                                 \
@@ -364,7 +364,7 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
         sl += 0x170;
       }
       y = (s16)(y + 0x10);
-      int c = GetMessageString(target_021a2760, 0x1400f3);
+      int c = GetMessageString(gMessageBank, 0x1400f3);
       DrawCommandDescription(self, 1, buf + 0x30 + off, W(0x2b76c), o4c,
                       self + 0x2578, 8, pos, 0, c);
     }

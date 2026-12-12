@@ -12,8 +12,6 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
-typedef signed char s8;
-typedef short s16;
 typedef int s32;
 typedef unsigned u32;
 #define M2C_FIELD(ptr, t, k) (*(t)((u8 *)(ptr) + (k)))

@@ -20,33 +20,9 @@ typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-
-typedef long long s64;
 typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
 
-
-extern s32 target_021f78e4_a0(void);
 extern s32 GetCurrentSoundSelectionValue(void *);
 extern u64 _s32_div_f(s32, s32);
 extern u8 GetCurrentSoundSelectionByte(void *);
@@ -59,19 +35,7 @@ extern void UpdatePlaybackTimeDigits(void *);
 extern void UpdateSongLengthTimeDigits(void *);
 extern void UpdateSoundPatternHighlights(void *);
 extern void BuildSoundPatternBeatMasks(void *);
-s32 target_020b3f68(s32, s32);
-s32 target_021f78e4(void *);
-u8 target_021f78a0(void *);
 void  SetEntryAnimation(void *, s32, s32, s32);
-void target_0200aa2c(void *, s16);
-void target_0200ea20(void *, s32);
-void target_0200f084(void *, s16, s32, u16, u8);
-void target_021f3560(void *);
-void target_021f3698(void *);
-void target_021f374c(void *);
-void target_021f38f0(void *);
-void target_021f4510(void *);
-void target_021f6f18(void *);
 
 void RefreshSoundPatternView_021f4af8(void *arg0, s32 arg1, s32 arg2) {
     u8 outgoing_0;

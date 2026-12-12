@@ -9,12 +9,6 @@
 #define SetAnimationIfChanged target_0200aa6c
 /* NAMES END */
 typedef unsigned char u8;
-struct Widget {
-  u8 data[368];
-};
-struct Motion {
-  int x, y, vx, vy;
-};
 extern "C" {
 extern u8 target_021ee1d4[], target_021ee708[], target_021ee920[],
     target_021ee5e8[], target_020c94f4[];
@@ -26,10 +20,6 @@ void ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
     ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), SetControlVisibility(u8 *, int),
     SetAnimationIfChanged(u8 *, int), SetSpriteAnimationIndex(u8 *, int);
 }
-struct EndingMotionScene {
-  u8 prefix[0x45020];
-  Motion tracks[3];
-};
 
 extern "C" void InitializeEndingSpriteMotion(u8 *s) {
   for (int i = 0; i < 3; ++i)
