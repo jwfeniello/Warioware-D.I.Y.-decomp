@@ -6,9 +6,11 @@
 #define ClampInt_021e93b8 ov019_021e93b8_usa_m2c
 #define CheckLessonObjectivesOnExit ov019_021e93d4_usa_m2c
 #define SetStageWidgetInactive ov019_021e921c_usa_m2c
-#define RequestSceneMode target_02002298
 #define SetEditorPlaybackSpeedWidget target_021e9a38
+#define RequestSceneMode target_02002298
+#define IsEditedGameComplete target_02206b60
 #define SetSceneDirtyFlag target_020022b0
+#define gEditLock target_021a2c24
 #define CheckEditorLessonObjectives target_02206ca4
 /* NAMES END */
 typedef int s32;
@@ -18,11 +20,11 @@ typedef signed char s8;
  RequestSceneMode();
  SetSceneDirtyFlag();
  SetEditorPlaybackSpeedWidget();
-extern s32 target_021a2c24;   /* EDIT_SESSION_LESSON while a lesson runs */
+extern s32 gEditLock;   /* EDIT_SESSION_LESSON while a lesson runs */
 extern s8 target_021a2b62;
 extern s8 target_021a2b70;
 extern s8 target_021a2b72;
-s32 target_02206b60();
+s32 IsEditedGameComplete();
 s32 CheckEditorLessonObjectives();
 
 /* Stores 2 in data_021a2b72 and asks the scene manager for scene mode 6. */
@@ -53,17 +55,17 @@ void ClampInt_021e93b8(s32 *value, s32 min, s32 max) {
 }
 
 /* Marks the scene dirty. In a lesson it also clears data_021a2b70 and, when
- * target_02206b60 returns nonzero, stores in data_021a2b62 whether the
+ * IsEditedGameComplete returns nonzero, stores in data_021a2b62 whether the
  * lesson's objectives are met. */
 void CheckLessonObjectivesOnExit(MicrogameEditor *editor) {
     s8 objectivesMet;
 
     SetSceneDirtyFlag(editor->sceneManager);
-    if (target_021a2c24 != EDIT_SESSION_LESSON) {
+    if (gEditLock != EDIT_SESSION_LESSON) {
         return;
     }
     target_021a2b70 = 0;
-    if (target_02206b60(editor) == 0) {
+    if (IsEditedGameComplete(editor) == 0) {
         return;
     }
     if (CheckEditorLessonObjectives(editor) != 0) {

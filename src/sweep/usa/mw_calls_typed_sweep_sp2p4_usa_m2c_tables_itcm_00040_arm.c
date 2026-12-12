@@ -3,10 +3,11 @@
 #define IsMicrogameTimeUp itcm_01ffd2b8_usa_m2c_tables_sweep_sp2p4_array1
 #define IsMicrogameEndDelayElapsed itcm_01ffd368_usa_m2c_tables_sweep_sp2p4_array1
 #define _s32_div_f target_020b3f68
+#define gMicrogameLengthSteps target_020b7d0c
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
-#define MicrogameLengthSteps target_020b7d0c  /* steps per length setting: { 32, 64 } */
+#define MicrogameLengthSteps gMicrogameLengthSteps  /* steps per length setting: { 32, 64 } */
 extern int MicrogameLengthSteps[];
 int _s32_div_f(int, int);
 

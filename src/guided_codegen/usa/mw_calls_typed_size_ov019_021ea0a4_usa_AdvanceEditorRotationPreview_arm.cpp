@@ -2,17 +2,19 @@
 #define AdvanceEditorRotationPreview ov019_021ea0a4_usa_AdvanceEditorRotationPreview
 #define ClampUnsigned_021e389c target_021e389c
 #define ReadRuleBits target_0202d690
+#define gRandom target_01ffe200
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
-#define UpdateEditorObjectAnimationRecord target_02032fd8
-#define FillTileRect_02008ec0 target_02008ec0
-#define SetEntryAnimation target_02011960
-#define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned u32;
+#include "wwdiy/microgame_editor.h"
+
+/* The layout that gives the callback table its type: the scene's own
+ * control (Parent) sits at 0x38 = 56, so casting a scene member function
+ * to a member of the control adjusts `this` by 56. */
 struct Receiver {
   u8 base[56];
 };
@@ -21,64 +23,72 @@ struct Parent {
 };
 struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
-typedef void (Parent::*Binding)();
-struct View {
-  virtual void a();
-  virtual void b();
-  virtual void c();
-  virtual void update(int);
+typedef void (Parent::*Callback)();
+/* An EditorPanel seen through its vtable; slot 3 is called with 0 when a
+ * preview step restarts (meaning unknown). */
+struct PanelObject {
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void slot3(int);
 };
 extern "C" {
-extern Action target_0220b5e0[];
-extern u8 target_021cad24[], target_021a0b20[], target_01ffe200[];
+extern Action target_0220b5e0[];  /* the editor's member callbacks */
+extern u8 gRandom[];      /* probably a random generator (RandomState) */
 int ClampUnsigned_021e389c(int, int, int), ReadRuleBits(u8 *, int, int),
     RandomRangeInclusive_01ff80b4(u8 *, int, int);
-void UpdateEditorObjectAnimationRecord(u8 *, u8 *, int),
-    FillTileRect_02008ec0(u8 *, int, int, int, int, int),
-    SetEntryAnimation(u8 *, int, int), SetControlVisibility(u8 *, int);
 }
 
-extern "C" void AdvanceEditorRotationPreview(u8 *s) {
-  s32 operation;
+/* Bits of the action being edited read here: a 2-bit direction mode at
+ * bit 36 and a 4-bit direction (0-7) at bit 58. */
+#define DIRECTION_MODE_BIT 0x24
+#define DIRECTION_BIT 0x3A
+enum DirectionMode { DIRECTION_FIXED = 0, DIRECTION_RANDOM = 1, DIRECTION_NONE = 2 };
+/* Direction d (0-7) as a 16-bit angle: d x 1/8 turn, starting at 3/4 turn. */
+#define DIRECTION_ANGLE(d) ((u16)(((d) << 0xD) + 0xC000))
+
+/* Preview step run from panelF370's onUpdate: clears spriteF5B8's elapsed;
+ * once the panel's time reaches 36 ticks (20.12) it restarts the motion
+ * preview. State 55 sets angle 0, spriteF6D0's started and clears its
+ * elapsed; state 40 sets angle from the action's direction mode (fixed: the
+ * stored direction, random: a random one of 8, none: 0). Then resets the
+ * time, makes callback 38 the next step and calls the panel's slot 3. */
+extern "C" void AdvanceEditorRotationPreview(MicrogameEditor *editor) {
+  s32 state;
   u32 mode;
 
-  *(s32 *)(s + 0xF6B0) = 0;
-  if (*(s32 *)(s + 0xF37C) >= 0x24000) {
-    operation = *(s32 *)(s + 0x2B730);
-    switch (operation) {
-    case 0x37:
-      *(s32 *)(s + 0x2B81C) = 0;
-      *(s8 *)(s + 0xF7BC) = 1;
-      *(s32 *)(s + 0xF7C8) = 0;
+  editor->spriteF5B8.elapsed = 0;
+  if (editor->panelF370.time >= 0x24000) {
+    state = editor->state.current;
+    switch (state) {
+    case 55:
+      editor->angle = 0;
+      editor->spriteF6D0.started = 1;
+      editor->spriteF6D0.elapsed = 0;
       break;
-    case 0x28:
+    case 40:
       mode = ClampUnsigned_021e389c(
-          ReadRuleBits((*(s32 *)(s + 0x2B7EC) * 0xC) + (s + 0x2B7A0), 0x24,
-                          2),
+          ReadRuleBits(editor->editingRule.actions[editor->actionIndex].bits,
+                       DIRECTION_MODE_BIT, 2),
           0U, 2U);
       switch (mode) {
-      case 2:
-        *(s32 *)(s + 0x2B81C) = 0;
+      case DIRECTION_NONE:
+        editor->angle = 0;
         break;
-      case 0:
-        *(s32 *)(s + 0x2B81C) =
-            (u16)((ClampUnsigned_021e389c(
-                       ReadRuleBits((*(s32 *)(s + 0x2B7EC) * 0xC) +
-                                           (s + 0x2B7A0),
-                                       0x3A, 4),
-                       0U, 7U)
-                   << 0xD) +
-                  0xC000);
+      case DIRECTION_FIXED:
+        editor->angle = DIRECTION_ANGLE(ClampUnsigned_021e389c(
+            ReadRuleBits(editor->editingRule.actions[editor->actionIndex].bits,
+                         DIRECTION_BIT, 4),
+            0U, 7U));
         break;
-      case 1:
-        *(s32 *)(s + 0x2B81C) =
-            (u16)((RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 7) << 0xD) + 0xC000);
+      case DIRECTION_RANDOM:
+        editor->angle = DIRECTION_ANGLE(RandomRangeInclusive_01ff80b4(gRandom, 0, 7));
         break;
       }
       break;
     }
-    *(s32 *)(s + 0xF37C) = 0;
-    *(Binding *)(s + 0xf3cc) = static_cast<Binding>(target_0220b5e0[38]);
-    ((View *)(s + 0xf370))->update(0);
+    editor->panelF370.time = 0;
+    *(Callback *)&editor->panelF370.onUpdate = static_cast<Callback>(target_0220b5e0[38]);
+    ((PanelObject *)&editor->panelF370)->slot3(0);
   }
 }

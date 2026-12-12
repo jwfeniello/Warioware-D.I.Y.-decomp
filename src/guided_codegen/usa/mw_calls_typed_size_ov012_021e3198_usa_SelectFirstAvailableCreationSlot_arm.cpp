@@ -4,6 +4,8 @@
 #define IsObjectSlotUsed target_02030964
 #define SetAnimationActive target_0200ee2c
 #define MoveSpriteToObjectPos target_0200f144
+#define gSaveManagerHigh target_021cad24
+#define gBgLayers target_021a0ad0
 #define LoadTileResourceAt target_02008fac
 #define CopyTilemap target_02008fe0
 #define SetControlPositionAndRefresh target_0200ef44
@@ -15,7 +17,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-extern u8 target_021a0b20[], target_021a0b48[], target_021a0ad0[];
+extern u8 target_021a0b20[], target_021a0b48[], gBgLayers[];
 extern int target_021ea1a8[];
 extern MemberCallbackRecord target_021ecd00[];
 void LoadTileResourceAt(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
@@ -30,11 +32,11 @@ int IsObjectSlotUsed(u8 *, int);
 void MoveSpriteToObjectPos(u8 *, u8 *, int, int), target_021e896c(u8 *, int, int),
     SetAnimationActive(u8 *, int);
 }
-extern "C" u8 target_021cad24[];
+extern "C" u8 gSaveManagerHigh[];
 
 extern "C" void SelectFirstAvailableCreationSlot_021e3198(u8 *scene) {
   int i = 0;
-  u8 **owner = (u8 **)(target_021cad24 + 0xb2c);
+  u8 **owner = (u8 **)(gSaveManagerHigh + 0xb2c);
   scene[88] &= ~128;
   *(int *)(scene + 0x1e800) = target_021a2ca8;
   for (i = 0; i < 15; i++) {

@@ -1,17 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenGraphicsEditorModeSubPanel ov017_021ecbbc_usa_m2c_records_sweep_sp2p4_natural
-#define SelectAnimationFrameButton ov017_021ed4e0_usa_m2c_records_sweep_sp2p4_natural
+#define SelectGraphicsTextColor ov017_021ed4e0_usa_m2c_records_sweep_sp2p4_natural
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
+#define BuildTextToolImage target_021f0d50
 #define PlaySoundEffect target_02005ba4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define RefreshGraphicsEditorState target_021eca68
 #define BuildRotatedStampImage target_021f0180
-#define UpdateToggleButtonFrame1DDFC target_021f4250
-#define UpdateToggleButtonFrame1DE2C target_021f429c
-#define UpdateToggleButtonFrame1DE18 target_021f42e8
+#define UpdateOptionToolIcon target_021f4250
+#define UpdateTextToolIcon target_021f429c
+#define UpdateStampToolIcon target_021f42e8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -19,159 +20,75 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
-};
-struct Data_SetPromptTextImmediate_arg0 {
-    u8 padding_0[9168];
-    u32 field_23d0;
-    u32 field_23d4;
-};
-struct Data_func_ov017_021eca68_arg0 {
-    u8 padding_0[118181];
-    u8 field_1cda5;
-    u8 field_1cda6;
-    u8 padding_1cda7[40];
-    u8 field_1cdcf;
-};
-struct Data_func_ov017_021ecbbc_arg0 {
-    u8 padding_0[11362];
-    s16 field_2c62;
-};
-struct Data_func_ov017_021ed4e0_arg1 {
-    u8 padding_0[188];
-    u8 field_bc;
-};
-struct Data_func_ov017_021ed4e0_arg0 {
-    u8 padding_0[122428];
-    u8 field_1de3c;
-};
-struct Data_func_ov017_021efc38_arg0 {
-    u8 padding_0[9524];
-    u32 field_2534;
-    u8 padding_2538[112916];
-    u32 field_1de4c;
-};
-struct Data_func_ov017_021f0180_arg0 {
-    u8 padding_0[18894];
-    s16 field_49ce;
-    u8 padding_49d0[103484];
-    u32 field_1de0c;
-};
-struct Data_func_ov017_021f0d50_arg0 {
-    u8 padding_0[20986];
-    s16 field_51fa;
-    u8 padding_51fc[101432];
-    u32 field_1de34;
-    u32 field_1de38;
-    u8 padding_1de3c[12];
-    u32 field_1de48;
-    u32 field_1de4c;
-};
-struct Data_func_ov017_021f4250_arg0 {
-    u8 padding_0[122364];
-    u8 field_1ddfc;
-    u8 padding_1ddfd[3];
-    u32 field_1de00;
-};
-struct Data_func_ov017_021f429c_arg0 {
-    u8 padding_0[122412];
-    u8 field_1de2c;
-    u8 padding_1de2d[3];
-    u32 field_1de30;
-};
-struct Data_func_ov017_021f42e8_arg0 {
-    u8 padding_0[122392];
-    u8 field_1de18;
-    u8 padding_1de19[3];
-    u32 field_1de1c;
-};
-extern s32 gMessageBank;
-s8 * GetMessageString(M2C_UNK *, s32);
-void PlaySoundEffect(void *, s32);
-void MoveWidgetToAbsolutePositionAlt(struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *, s16, s32, u16, u8);
-void SetPromptTextImmediate(struct Data_SetPromptTextImmediate_arg0 *, s32);
-void RefreshGraphicsEditorState(struct Data_func_ov017_021eca68_arg0 *);
-void target_021efc38(struct Data_func_ov017_021efc38_arg0 *, s32);
-void BuildRotatedStampImage(struct Data_func_ov017_021f0180_arg0 *, s32);
-void target_021f0d50(struct Data_func_ov017_021f0d50_arg0 *, s32);
-void UpdateToggleButtonFrame1DDFC(struct Data_func_ov017_021f4250_arg0 *);
-void UpdateToggleButtonFrame1DE2C(struct Data_func_ov017_021f429c_arg0 *);
-void UpdateToggleButtonFrame1DE18(struct Data_func_ov017_021f42e8_arg0 *);
+/* VRAM target of both engines' sprites (GRAPHICS_MAIN_ENGINE |
+ * GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ in wwdiy/canvas.h), passed to the
+ * tool image builders. */
+#define BOTH_ENGINES_OBJ 0x38
 
-void OpenGraphicsEditorModeSubPanel(struct Data_func_ov017_021ecbbc_arg0 *arg0) {
-    s16 temp_r0;
-    s16 temp_r0_2;
-    s8 var_r0;
-    s8 var_r0_2;
-    s8 var_r0_3;
+extern u8 gMessageBank[];
+s8 *GetMessageString(u8 *, s32);
+void PlaySoundEffect(GraphicsSound *, s32);
+void MoveWidgetToAbsolutePositionAlt(GraphicsWidget *, s16, s32, u16, u8);
+void SetPromptTextImmediate(GraphicsEditor *, s32);
+void RefreshGraphicsEditorState(GraphicsEditor *);
+void target_021efc38(GraphicsEditor *, s32); /* tool image builder for tools other than 6 and 7 */
+void BuildRotatedStampImage(GraphicsEditor *, s32);
+void BuildTextToolImage(GraphicsEditor *, s32); /* text tool image builder (reads textOptionGroup, textCharSet) */
+void UpdateOptionToolIcon(GraphicsEditor *);
+void UpdateTextToolIcon(GraphicsEditor *);
+void UpdateStampToolIcon(GraphicsEditor *);
 
-    temp_r0 = arg0->field_2c62;
-    switch (temp_r0) {
-    case 6:
-        SetPromptTextImmediate((struct Data_SetPromptTextImmediate_arg0 *) arg0, (s32) GetMessageString(&gMessageBank, 0xF000E));
+/* Opens the sub-panel of the current tool: shows its prompt (0xF000E stamp,
+ * 0xF000F text, 0xF000D others), copies subPanelToggle (as 0 or 1) and
+ * subPanelValue into the tool's own toggle and value, updates the tool
+ * icon, rebuilds the tool image, then refreshes the editor state. */
+void OpenGraphicsEditorModeSubPanel(GraphicsEditor *editor) {
+    switch (editor->toolGroup.selected) {
+    case GRAPHICS_TOOL_STAMP:
+        SetPromptTextImmediate(editor, (s32) GetMessageString(gMessageBank, 0xF000E));
         break;
-    case 7:
-        SetPromptTextImmediate((struct Data_SetPromptTextImmediate_arg0 *) arg0, (s32) GetMessageString(&gMessageBank, 0xF000F));
+    case GRAPHICS_TOOL_TEXT:
+        SetPromptTextImmediate(editor, (s32) GetMessageString(gMessageBank, 0xF000F));
         break;
     default:
-        SetPromptTextImmediate((struct Data_SetPromptTextImmediate_arg0 *) arg0, (s32) GetMessageString(&gMessageBank, 0xF000D));
+        SetPromptTextImmediate(editor, (s32) GetMessageString(gMessageBank, 0xF000D));
         break;
     }
-    temp_r0_2 = arg0->field_2c62;
-    switch (temp_r0_2) {
-    case 6:
-        if (M2C_FIELD(arg0, s32 *, 0x1CDB4) != 0) {
-            var_r0 = 1;
-        } else {
-            var_r0 = 0;
-        }
-        M2C_FIELD(arg0, s8 *, 0x1DE18) = var_r0;
-        M2C_FIELD(arg0, s32 *, 0x1DE1C) = (s32) M2C_FIELD(arg0, s32 *, 0x1CDB8);
-        UpdateToggleButtonFrame1DE18((struct Data_func_ov017_021f42e8_arg0 *) arg0);
-        BuildRotatedStampImage((struct Data_func_ov017_021f0180_arg0 *) arg0, 0x38);
+    switch (editor->toolGroup.selected) {
+    case GRAPHICS_TOOL_STAMP:
+        editor->stampFlip = editor->subPanelToggle != 0;
+        editor->stampRotation = editor->subPanelValue;
+        UpdateStampToolIcon(editor);
+        BuildRotatedStampImage(editor, BOTH_ENGINES_OBJ);
         break;
-    case 7:
-        if (M2C_FIELD(arg0, s32 *, 0x1CDB4) != 0) {
-            var_r0_2 = 1;
-        } else {
-            var_r0_2 = 0;
-        }
-        M2C_FIELD(arg0, s8 *, 0x1DE2C) = var_r0_2;
-        M2C_FIELD(arg0, s32 *, 0x1DE30) = (s32) M2C_FIELD(arg0, s32 *, 0x1CDB8);
-        UpdateToggleButtonFrame1DE2C((struct Data_func_ov017_021f429c_arg0 *) arg0);
-        target_021f0d50((struct Data_func_ov017_021f0d50_arg0 *) arg0, 0x38);
+    case GRAPHICS_TOOL_TEXT:
+        editor->textToggle = editor->subPanelToggle != 0;
+        editor->textValue = editor->subPanelValue;
+        UpdateTextToolIcon(editor);
+        BuildTextToolImage(editor, BOTH_ENGINES_OBJ);
         break;
     default:
-        if (M2C_FIELD(arg0, s32 *, 0x1CDB4) != 0) {
-            var_r0_3 = 1;
-        } else {
-            var_r0_3 = 0;
-        }
-        M2C_FIELD(arg0, s8 *, 0x1DDFC) = var_r0_3;
-        M2C_FIELD(arg0, s32 *, 0x1DE00) = (s32) M2C_FIELD(arg0, s32 *, 0x1CDB8);
-        UpdateToggleButtonFrame1DDFC((struct Data_func_ov017_021f4250_arg0 *) arg0);
-        target_021efc38((struct Data_func_ov017_021efc38_arg0 *) arg0, 0x38);
+        editor->optionToggle = editor->subPanelToggle != 0;
+        editor->optionValue = editor->subPanelValue;
+        UpdateOptionToolIcon(editor);
+        target_021efc38(editor, BOTH_ENGINES_OBJ);
         break;
     }
-    RefreshGraphicsEditorState((struct Data_func_ov017_021eca68_arg0 *) arg0);
+    RefreshGraphicsEditorState(editor);
 }
 
-void SelectAnimationFrameButton(struct Data_func_ov017_021ed4e0_arg0 *arg0, struct Data_func_ov017_021ed4e0_arg1 *arg1) {
-    u8 outgoing_0;
-
-    if (arg0->field_1de3c == (arg1->field_bc + 1)) {
+/* Press handler of the buttons of textColorWidgets: unless the button is
+ * already chosen, plays its press sound, stores its id + 1 in textColor,
+ * rebuilds the text tool image and slides the cursor (textColorWidgets[14])
+ * onto the button. */
+void SelectGraphicsTextColor(GraphicsEditor *editor, GraphicsWidget *button) {
+    if (editor->textColor == (button->id + 1)) {
         return;
     }
-    PlaySoundEffect(&arg0->padding_0[0x364] + 0x2800, (s32) M2C_FIELD(M2C_FIELD(arg1, void **, 4), s16 *, 0x14));
-    arg0->field_1de3c = arg1->field_bc + 1;
-    target_021f0d50((struct Data_func_ov017_021f0d50_arg0 *) arg0, 0x38);
-    outgoing_0 = 4;
-    MoveWidgetToAbsolutePositionAlt((struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *) (&arg0->padding_0[0x3F8] + 0x12C00), M2C_FIELD(arg1, s16 *, 0x14), (s32) M2C_FIELD(arg1, s16 *, 0x16), 8U, outgoing_0);
+    PlaySoundEffect(&editor->soundEffects, (s32) button->info->pressSound);
+    editor->textColor = button->id + 1;
+    BuildTextToolImage(editor, BOTH_ENGINES_OBJ);
+    MoveWidgetToAbsolutePositionAlt(&editor->textColorWidgets[14], button->x, (s32) button->y, 8U, 4);
 }
-

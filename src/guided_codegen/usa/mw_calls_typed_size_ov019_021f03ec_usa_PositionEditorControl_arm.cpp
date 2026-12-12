@@ -1,20 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PositionEditorControl ov019_021f03ec_usa_PositionEditorControl
-#define ResetEditorDragCursor target_022011e0
-#define ApplySpriteOnce target_02005bbc
+#define ResetEditorStageControls target_022011e0
+#define PlaySoundOnce target_02005bbc
 /* NAMES END */
-
-#include "src/guided_codegen/usa/ov019_editor_panel.h"
+typedef unsigned char u8;
+#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-void ResetEditorDragCursor(u8 *, int), ApplySpriteOnce(u8 *, int);
+extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+void ResetEditorStageControls(MicrogameEditor *, int drawGraphic), PlaySoundOnce(void *, int);
 }
-extern "C" void PositionEditorControl(u8 *editor,
-                                                         u8 *control) {
+
+/* Sets the control's callback74 to editor callback 79 (this adjustment
+ * reduced by 112), runs ResetEditorStageControls with drawGraphic set while
+ * referenceSprite is hidden, and starts sound 47 on sound29E0 unless one
+ * is playing (PlaySoundOnce, really "play once"; graphics_editor.md). */
+extern "C" void PositionEditorControl(MicrogameEditor *editor,
+                                      EditorControl *control) {
   {
     MemberCallbackRecord p = {target_0220b5e0[79].functionAddress,
                               target_0220b5e0[79].encodedThisAdjustment - 112};
-    *(MemberCallbackRecord *)(control + 0x74) = p;
+    *(MemberCallbackRecord *)&control->callback74 = p;
   }
-  ResetEditorDragCursor(editor, !(((unsigned)editor[0x1f448] << 28) >> 31));
-  ApplySpriteOnce(editor + 0x29e0, 47);
+  /* Bit 3 is CONTROL_VISIBLE, read with shifts (a bit-field read). */
+  ResetEditorStageControls(editor, !(((unsigned)editor->referenceSprite.flags << 28) >> 31));
+  PlaySoundOnce(editor->sound29E0, 47);
 }

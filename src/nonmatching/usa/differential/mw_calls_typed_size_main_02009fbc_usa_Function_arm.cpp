@@ -1,8 +1,10 @@
 ﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FX_SinCosTable_ target_020ba9c0
 #define MTX_ScaleApply22 target_0208f680
 #define _s32_div_f target_020b3f68
 #define NNS_G2dMakeCellToOams target_02089b5c
 #define NNS_G2dEntryOamManExOam target_020892c4
+#define gOamManagers target_021a0ba8
 #define GetResourceSize target_02009ee8
 #define NNS_G2dEntryOamManagerAffine target_02088d2c
 /* NAMES END */
@@ -25,9 +27,9 @@ extern "C" int _s32_div_f(int, int);
 extern "C" int NNS_G2dEntryOamManagerAffine(void *, void *);
 extern "C" int NNS_G2dMakeCellToOams(u32 *, int, int, void *, s32 *, int, int);
 extern "C" void NNS_G2dEntryOamManExOam(void *, u32 *, int);
-extern "C" s16 target_020ba9c0[];
+extern "C" s16 FX_SinCosTable_[];
 extern "C" u8 target_021a0b70[];
-extern "C" u8 target_021a0ba8[];
+extern "C" u8 gOamManagers[];
 extern "C" s32 target_021a2708[];
 
 inline void adjust1(u8 *self, u32 *e) {
@@ -72,11 +74,11 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
     pos[1] = I32(self, 8) + (S16(self, 0x6a) << 12) + (yoff << 12);
     if (!(U16(self, 0x6c) == 0 && I32(self, 0x60) == 0x1000 && I32(self, 0x64) == 0x1000)) {
       int idx = (U16(self, 0x6c) + U16(self, 0x14)) >> 4;
-      m[0] = target_020ba9c0[idx * 2 + 1];
+      m[0] = FX_SinCosTable_[idx * 2 + 1];
       r6 = 1;
-      m[1] = target_020ba9c0[idx * 2];
-      m[2] = -target_020ba9c0[idx * 2];
-      m[3] = target_020ba9c0[idx * 2 + 1];
+      m[1] = FX_SinCosTable_[idx * 2];
+      m[2] = -FX_SinCosTable_[idx * 2];
+      m[3] = FX_SinCosTable_[idx * 2 + 1];
       MTX_ScaleApply22(m, self + 0x7c, (I32(self, 0x60) * I32(self, 0xc)) / 4096,
                       (I32(self, 0x64) * I32(self, 0x10)) / 4096);
       int a = (I32(self, 0x60) * I32(self, 0xc)) / 4096;
@@ -104,7 +106,7 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
       u32 *e = buf + k * 2;
       adjust1(self, e);
       e[0] = adjust0(self, e);
-      NNS_G2dEntryOamManExOam(target_021a0ba8 + o7, e, self[0x16]);
+      NNS_G2dEntryOamManExOam(gOamManagers + o7, e, self[0x16]);
     }
     target_021a2708[sb == 0] += n;
   } else {
@@ -121,7 +123,7 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
       adjust1(self, e);
       u32 w = adjust0(self, e);
       e[0] = (w & ~0x3ffu) | (yy & 0xff);
-      NNS_G2dEntryOamManExOam(target_021a0ba8 + o7, e, self[0x16]);
+      NNS_G2dEntryOamManExOam(gOamManagers + o7, e, self[0x16]);
     }
     target_021a2708[sb == 0] += n;
   }

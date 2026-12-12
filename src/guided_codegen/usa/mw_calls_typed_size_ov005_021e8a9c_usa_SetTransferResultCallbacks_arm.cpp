@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferResultCallbacks ov005_021e8a9c_usa_SetTransferResultCallbacks
 #define ReadTransferSelectionAndReply target_021e5a34
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -21,7 +22,7 @@ extern "C" void SetTransferResultCallbacks(u8 *s) {
         *(MemberCallbackRecord *)(target_02205fa0 + 0x2a0);
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(s + 0x158) = cb;
-    *(MemberCallbackRecord *)(s + 0x2588) = target_020bfc00;
+    *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
     break;
   }
   case 0:

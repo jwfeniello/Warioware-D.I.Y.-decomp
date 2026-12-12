@@ -1,24 +1,27 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetRecordSubEntry main_0202e614_usa_indexed_structs
+#define GetSavedArtFrameBlock main_0202e614_usa_indexed_structs
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame_engine.h"
+
 typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-s32 GetRecordSubEntry(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_ip;
+/* Returns the first art block (GAME_ART_BLOCKS) of frame `frame` of art
+ * `art` of a saved object, or -1 when the art or frame does not exist. */
+s32 GetSavedArtFrameBlock(SavedObject *object, s32 art, s32 frame) {
+    u8 *shifted;
 
-    if ((arg1 < 0) || (arg1 >= 4)) {
+    if ((art < 0) || (art >= MICROGAME_ARTS)) {
         return -1;
     }
-    if ((arg2 < 0) || (arg2 >= 4)) {
+    if ((frame < 0) || (frame >= MICROGAME_ART_FRAMES)) {
         return -1;
     }
-    temp_ip = (arg1 * 0x1C) + arg0;
-    if (arg2 >= (s32) M2C_FIELD(temp_ip, u8 *, 0x16)) {
+    /* The object address plus art * 0x1c, read with the offsets of art 0;
+     * &object->arts[art] compiles differently. */
+    shifted = (u8 *)object + art * (s32) sizeof(SavedArt);
+    if (frame >= (s32) ((SavedObject *)shifted)->arts[0].frameCount) {
         return -1;
     }
-    return M2C_FIELD((temp_ip + arg2), u8 *, 0x17);
+    return ((SavedObject *)shifted)->arts[0].frameTiles[frame];
 }

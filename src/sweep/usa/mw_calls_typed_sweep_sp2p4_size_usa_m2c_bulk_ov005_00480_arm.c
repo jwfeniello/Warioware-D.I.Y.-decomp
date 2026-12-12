@@ -18,6 +18,7 @@
 #define FindTransferRecordSlot target_02202ae0
 #define GetTransferRecordByte target_021f5c58
 #define GetTransferRecordData target_021f5bb4
+#define gNoCallback target_020bfc00_a902
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -47,7 +48,7 @@ void * GetTransferRecordData();
 void SelectTransferRecordIndex();
 
 void RefreshTransferRecordList(void *arg0, s32 arg1) {
-    extern const Copy2 target_020bfc00_a902;
+    extern const Copy2 gNoCallback;
     s32 sp10;
     s32 spC;
     s32 sp8;
@@ -81,7 +82,7 @@ void RefreshTransferRecordList(void *arg0, s32 arg1) {
             }
             if (var_r0 != 0) {
                 SelectTransferRecordIndex(arg0, arg1);
-                RefreshTransferPanelEntrySprites(arg0, (arg1 * 0x170) + (s32) (arg0 + 0x14694), target_020bfc00_a902);
+                RefreshTransferPanelEntrySprites(arg0, (arg1 * 0x170) + (s32) (arg0 + 0x14694), gNoCallback);
                 if (M2C_FIELD(target_021a2b90, s32 *, 0xF64) == 1) {
                     sp10 = 0;
                     spC = 1;

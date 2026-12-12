@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnumerateTransferEntries ov005_021ebdc4_usa_EnumerateTransferEntries
 #define GetTransferContext_020263b8 target_020263b8
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define ReadTransferQueryResults target_021ec2e0
 #define Transfer_Call02022360 target_020267d0
 #define Transfer_Call02021eec target_02026624
@@ -34,7 +34,7 @@ extern u8 *target_021a2b90;
 extern u8 ReadTransferQueryResults[], target_02203b5c[], target_022039f4[];
 int GetTransferContext_020263b8(), Transfer_Call02022360(int, int),
     Transfer_Call02021eec(int, unsigned), Transfer_Call02021ff4(int, unsigned);
-void MemFill32_0209561c(u8 *, int, int),
+void MI_CpuFill8(u8 *, int, int),
     TransferSetCommand5(int, u8 *, u8 *, int, u8 *, u8 *);
 }
 static int unavailable() { return Transfer_Call02022360(GetTransferContext_020263b8(), 1) == 0; }
@@ -44,11 +44,11 @@ extern "C" void EnumerateTransferEntries(u8 *s) {
     return;
   int state = GetTransferContext_020263b8();
   if (!target_021a2bd8) {
-    MemFill32_0209561c(target_021a2b90 + 0x818, 0, 168);
+    MI_CpuFill8(target_021a2b90 + 0x818, 0, 168);
     TransferSetCommand5(state, target_02203b5c, target_022039f4, 10,
                     ReadTransferQueryResults, s);
   } else {
-    MemFill32_0209561c(target_021a2b90 + 0x10f8, 0, 0x20d0);
+    MI_CpuFill8(target_021a2b90 + 0x10f8, 0, 0x20d0);
     *(int *)(target_021a2b90 + 0x15dc8) = 0;
     *(int *)(target_021a2b90 + 0x10f4) = 0;
     for (unsigned i = 0; i < 50; i++) {

@@ -1,47 +1,47 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleGraphicsEditorButtonRestart_021f9944 ov017_021f9944_usa_point_update
+#define PressRenameAnimationButton ov017_021f9944_usa_point_update
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define RestartControlAnimation target_0200f274
 #define ActivateButtonAndPlaySound target_02037bd4
+#define gGraphicsMenuAnimation target_021a2ba0
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/graphics_editor.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-
-extern M2C_UNK target_02205524;
+/* The object screen's callback table: pairs of words, a pointer to member
+ * function each. */
+extern GraphicsCallback target_02205524[];
 extern s32 MoveWidgetToAbsolutePositionAlt();
 extern s32 RestartControlAnimation();
 extern s32 ActivateButtonAndPlaySound();
-extern s32 target_021a2ba0;
+extern s32 gGraphicsMenuAnimation; /* animation chosen on the object screen */
 
-void HandleGraphicsEditorButtonRestart_021f9944(void *arg0, s32 arg1) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-    s32 temp_r0;
+#define CALLBACK_OPEN_ANIMATION_NAME 71 /* RestoreGraphicsSelectionPanel */
 
-    target_021a2ba0 = VOL_FIELD(arg0, s32 *, 0xFBD0);
-    outgoing_0 = 0;
-    ActivateButtonAndPlaySound((s32) arg0, (void *) arg1, 0U, 1, outgoing_0);
-    VOL_FIELD(arg0, u8 *, 0x277C) = (u8) (VOL_FIELD(arg0, u8 *, 0x277C) & ~1);
-    VOL_FIELD(arg0, u8 *, 0x28EC) = (u8) (VOL_FIELD(arg0, u8 *, 0x28EC) & ~1);
-    VOL_FIELD(arg0, u8 *, 0x2BCC) = (u8) (VOL_FIELD(arg0, u8 *, 0x2BCC) & ~1);
-    VOL_FIELD(arg0, u8 *, 0x2D3C) = (u8) (VOL_FIELD(arg0, u8 *, 0x2D3C) & ~1);
-    VOL_FIELD(arg0, u8 *, 0x318C) = (u8) ((VOL_FIELD(arg0, u8 *, 0x318C) & ~1) | 1);
-    VOL_FIELD(arg0, u8 *, 0x32FC) = (u8) ((VOL_FIELD(arg0, u8 *, 0x32FC) & ~1) | 1);
-    VOL_FIELD(arg0, u8 *, 0x346C) = (u8) (VOL_FIELD(arg0, u8 *, 0x346C) & ~1);
-    outgoing_0 = 4;
-    MoveWidgetToAbsolutePositionAlt(arg0 + 0xA918, 0x48, 0, 8U, (u8) outgoing_0);
-    VOL_FIELD(arg0, u8 *, 0x58) = (u8) (VOL_FIELD(arg0, u8 *, 0x58) | 0x80);
-    RestartControlAnimation(arg0 + 0x38, 8U);
+/* Press handler (table entry 23), probably the rename animation button:
+ * makes the chosen animation the current one, presses the button, turns
+ * off menu buttons 0, 1, 3, 4 and 9 and on OK and cancel, slides the tile
+ * counter to x 72 and starts the scene's control animation with
+ * RestoreGraphicsSelectionPanel, which opens the name editor on the
+ * animation name, at its end. */
+void PressRenameAnimationButton(GraphicsObjectMenu *menu, GraphicsWidget *button) {
+    gGraphicsMenuAnimation = menu->animation;
+    ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+    menu->menuButtons[0].active = 0;
+    menu->menuButtons[1].active = 0;
+    menu->menuButtons[3].active = 0;
+    menu->menuButtons[4].active = 0;
+    menu->menuButtons[MENU_BUTTON_OK].active = 1;
+    menu->menuButtons[MENU_BUTTON_CANCEL].active = 1;
+    menu->menuButtons[MENU_BUTTON_BACK].active = 0;
+    MoveWidgetToAbsolutePositionAlt(&menu->digitList, 72, 0, 8, 4);
+    menu->controlFlags |= GRAPHICS_SCENE_BUSY;
+    RestartControlAnimation(&menu->vtable38, 8);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_02205524, s32 *, 0x238);
-        point.y = VOL_FIELD(&target_02205524, s32 *, 0x23C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0xEC)) = point;
+        GraphicsCallback callback = target_02205524[CALLBACK_OPEN_ANIMATION_NAME];
+        callback.thisAdjust -= 0x70;
+        menu->animationEndCallback = callback;
     }
 }

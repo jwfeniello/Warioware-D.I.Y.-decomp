@@ -3,6 +3,8 @@
 #define SetControlVisibility target_0200ea20
 #define CloseControlIfOpen target_0200e4a4
 #define SetAnimationActive target_0200ee2c
+#define gSaveManagerHigh target_021cad24
+#define gBgLayers target_021a0ad0
 #define PickRandomMessageFromBank30 target_0203a588
 #define ResetTextEditorState target_0203b330
 #define InitializeNameKeyboardLayout target_0203ac8c
@@ -16,7 +18,7 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
-extern u8 target_021cad24[], target_021a0ad0[], target_021e4224[],
+extern u8 gSaveManagerHigh[], gBgLayers[], target_021e4224[],
     target_021e42d8[];
 extern MemberCallbackRecord target_021e3440[];
 void PickRandomMessageFromBank30(), ResetTextEditorState(u8 *),
@@ -32,7 +34,7 @@ extern "C" void OpenSceneTextEditor_021e1af8(u8 *s) {
   InitializeNameKeyboardLayout(s + 53208, 880, 12, 104, 52);
   OpenTextEditorField(s + 53208, 1);
   *(void (**)())(s + 99872) = PickRandomMessageFromBank30;
-  u8 *data = *(u8 **)(target_021cad24 + 0xb2c);
+  u8 *data = *(u8 **)(gSaveManagerHigh + 0xb2c);
   data[0x34] = 0;
   OpenTextInputEditor(s + 53208, data + 0x1c);
   SetControlVisibility(s + 53208, 1);
@@ -49,7 +51,7 @@ extern "C" void OpenSceneTextEditor_021e1af8(u8 *s) {
   SetAnimationActive(s + 97656, 1);
   SetAnimationActive(s + 98024, 1);
   LoadTwoResources(target_021e4224);
-  LoadScreenTilemap(target_021a0ad0, target_021e42d8, 0, 0);
+  LoadScreenTilemap(gBgLayers, target_021e42d8, 0, 0);
   SetControlVisibility(s + 9608, 0);
   SetControlVisibility(s + 10584, 0);
   SetControlVisibility(s + 12272, 0);

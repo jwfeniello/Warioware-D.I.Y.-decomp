@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishTransferSpriteAnimation ov005_021ed248_usa_FinishTransferSpriteAnimation
 #define SetTransferPromptCallback target_021fc004
+#define gNoCallback target_020bfc00
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
 #define GetArrayElement16 target_02088374
 #define UpdateTransferEntrySprites target_022026c4
@@ -19,7 +20,7 @@ struct Sprite {
   u8 data[368];
 };
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_020bfc00;
+extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 extern int target_021a2b80, target_021a2bd0;
 int MarkTransferPromptRequestAndCheckIdle(u8 *);
 Sequence *GetArrayElement16(void *, int);
@@ -40,7 +41,7 @@ extern "C" void FinishTransferSpriteAnimation(u8 *s) {
     total += seq->frames[i].duration;
   if (*(unsigned *)(s + 0x2534) < total)
     return;
-  SetTransferPromptCallback(s, 0, target_020bfc00);
+  SetTransferPromptCallback(s, 0, gNoCallback);
   s[0x264c] &= ~128;
   UpdateTransferEntrySprites(s, ((Sprite *)(s + 0x6e74)) +
                          ((target_021a2b80 + 14) + target_021a2bd0 * 3));

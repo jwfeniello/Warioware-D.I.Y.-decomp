@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetCursorPositionFromTable ov015_021e0c9c_usa_point_update
+#define gSaveManagerHigh target_021cad24
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
 /* NAMES END */
@@ -27,7 +28,7 @@ struct Data_func_ov015_021e0c9c_arg0 {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 extern M2C_UNK target_020ca010;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern M2C_UNK target_021e3040;
 void ResetMenuSoundState(void *, s32);
 void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
@@ -38,7 +39,7 @@ void SetCursorPositionFromTable(struct Data_func_ov015_021e0c9c_arg0 *arg0) {
     u8 outgoing_0;
     u32 temp_r1;
 
-    VOL_FIELD(VOL_FIELD(&target_021cad24, void **, 0xB2C), s8 *, 0xA5) = 2;
+    VOL_FIELD(VOL_FIELD(&gSaveManagerHigh, void **, 0xB2C), s8 *, 0xA5) = 2;
     ResetMenuSoundState(&target_020ca010, 0x10);
     outgoing_0 = 1;
     ShowControlWithParams((struct Data_ShowControlWithParams_arg0 *) (&arg0->padding_0[0x6C] + 0x16000), 2, 0x10, 1, outgoing_0);

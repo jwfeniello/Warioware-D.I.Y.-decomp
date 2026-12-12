@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateWidgetTouchMotion main_0203e2dc_usa_Function
+#define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
 #define StartWidgetMotionDefault target_0200d75c
 #define UpdateAnimationTimer target_0200d814
@@ -9,7 +10,7 @@ typedef short s16;
 typedef int s32;
 
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 s16 *GetTouchHistoryEntry(u8 *table, s32 idx);
 void UpdateAnimationTimer(u8 *p);
 void StartWidgetMotionDefault(u8 *p, s32 time, s32 a, s32 x, s32 y, s32 mode);
@@ -97,8 +98,8 @@ extern "C" void UpdateWidgetTouchMotion(Scene *self, Obj *obj)
         self->changed = 1;
     }
     s32 c = obj->pal;
-    s32 x = GetTouchHistoryEntry(target_020c97d8, c)[0];
-    s32 y = GetTouchHistoryEntry(target_020c97d8, c)[1];
+    s32 x = GetTouchHistoryEntry(gTouchInput, c)[0];
+    s32 y = GetTouchHistoryEntry(gTouchInput, c)[1];
     s32 cx = obj->x;
     s32 cy = obj->y;
     UpdateAnimationTimer(obj->anim);

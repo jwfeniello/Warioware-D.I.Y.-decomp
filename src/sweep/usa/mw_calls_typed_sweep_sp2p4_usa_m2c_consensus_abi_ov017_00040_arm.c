@@ -4,6 +4,7 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define WrapValueToRange target_021e98b0
+#define BuildTextToolImage target_021f0d50
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -17,7 +18,7 @@ extern u64 target_020b3f68_pair();
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 void AnimatePromptTextFromTable(void *, void *, s32, s32);
 void WrapValueToRange(s32 *, s32, s32);
-void target_021f0d50(void *, s32);
+void BuildTextToolImage(void *, s32);
 
 /* Text tool button: steps textCharSet through 0-2, rebuilds the text tool
  * panel (021f0d50) and plays the button and prompt for the new value. The
@@ -29,7 +30,7 @@ void CycleGraphicsSubModeButton(GraphicsEditor *editor, s32 button) {
 
     editor->textCharSet++;
     WrapValueToRange(&editor->textCharSet, 0, 2);
-    target_021f0d50(editor, 0x38);
+    BuildTextToolImage(editor, 0x38);
     charSet = editor->textCharSet;
     ActivateButtonAndPlaySound(editor, (void *) button, 0U, (REMAINDER(charSet + 2, 3) * 2) + 1, charSet);
     AnimatePromptTextFromTable(editor, (void *) button, editor->textCharSet, 0);

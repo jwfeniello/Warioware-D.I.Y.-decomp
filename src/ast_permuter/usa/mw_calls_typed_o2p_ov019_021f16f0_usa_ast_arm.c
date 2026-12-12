@@ -2,34 +2,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawSelectedObjectName_021f16f0 ov019_021f16f0_usa_ast
 #define IsObjectSlotUsed target_02030964
-#define ClearObjectNameEntry target_02030f94
+#define GetObjectName target_02030f94
 #define DrawSpriteText_020376c4 target_020376c4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 
-typedef int bool;
-typedef unsigned char undefined;
+int IsObjectSlotUsed(u8 *game, int object);
+/* Returns the object's name (ov017 passes it as a message argument); the
+ * symbol name is misleading. */
+const char *GetObjectName(u8 *game, int object);
+extern u8 target_021cb850[];  /* CurrentGame: pointer to the game being edited */
+void DrawSpriteText_020376c4(EditorControl *, const char *, int);
 
-extern s32 IsObjectSlotUsed();
-extern s32 ClearObjectNameEntry();
-extern u8 target_021cb850[];
-extern void DrawSpriteText_020376c4();
-
-void DrawSelectedObjectName_021f16f0(undefined *arg0)
+/* If the selected object exists, draws its name on topBarButtons[1]
+ * (third argument 14). */
+void DrawSelectedObjectName_021f16f0(MicrogameEditor *editor)
 {
-  int iVar1;
-  s32 *new_var;
-  undefined *arg1;
-  new_var = (s32 *) target_021cb850;
-  iVar1 = IsObjectSlotUsed(*new_var, *((int *) (arg0 + 0x2b768)));
-  if (iVar1 == 0)
+  /* The address is kept in a register and read before each call. */
+  u8 **game = (u8 **) target_021cb850;
+  if (IsObjectSlotUsed(*game, editor->object) == 0)
   {
     return;
   }
-  arg1 = (undefined *) ClearObjectNameEntry(*new_var, *((int *) (arg0 + 0x2b768)));
-  DrawSpriteText_020376c4(arg0 + 0x70e0, arg1, 0xe);
-  return;
+  DrawSpriteText_020376c4(&editor->topBarButtons[1], GetObjectName(*game, editor->object), 0xe);
 }
-

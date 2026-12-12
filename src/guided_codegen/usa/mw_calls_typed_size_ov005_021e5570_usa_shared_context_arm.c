@@ -1,6 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IncrementTransferCountAndPrompt ov005_021e5570_usa_shared_context
+#define gNoCallback target_020bfc00
+#define gSaveManagerHigh target_021cad24
 #define SetTransferPromptCallback target_021fc004_a2268080218
 #define ConfigureTransferTransition target_0220276c_a1051944562
 /* NAMES END */
@@ -15,8 +17,8 @@ typedef s32 M2C_UNK;
 typedef struct {
   u32 word[2];
 } Copy2;
-extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gNoCallback;
+extern M2C_UNK gSaveManagerHigh;
 extern M2C_UNK target_02206080;
 extern u32 target_021a59e4;
 
@@ -32,9 +34,9 @@ void IncrementTransferCountAndPrompt(void *arg0) {
   if (temp_r0 > 0x270FU) {
     (*context) = 0x270F;
   }
-  M2C_FIELD(&target_021cad24, s8 *, 0xB08) = 1;
+  M2C_FIELD(&gSaveManagerHigh, s8 *, 0xB08) = 1;
   ConfigureTransferTransition(
       arg0, M2C_FIELD(&target_02206080, const Copy2 *, 0x0), 1U, 1, 1);
   SetTransferPromptCallback(arg0, 0,
-                              M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+                              M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }

@@ -11,9 +11,7 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
-
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
+#include "wwdiy/music_editor.h"
 
 extern u8 gMessageBank[];
 extern "C" void ReleaseImageBuffer(...);
@@ -23,6 +21,7 @@ extern "C" void FreeResourceSlot(...);
 extern "C" void DestroySceneWidgetResources(...);
 extern "C" void SetBgLayersVisibility_021f4430(...);
 
+/* The widget list object at 0x38 (vtable38); only slot 9 is called. */
 struct DispatchSlot9 {
     virtual void method_0();
     virtual void method_1();
@@ -35,29 +34,37 @@ struct DispatchSlot9 {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" void ReleaseSongArrangementResources(undefined *arg0)
 
+/* Message banks the arrangement scene loads (InitSongArrangementScene). */
+#define ARRANGE_MESSAGES_A 22
+#define ARRANGE_MESSAGES_B 23
+#define ARRANGE_MESSAGES_C 19
+
+/* Frees what InitSongArrangementScene loads: the widget resources, the
+ * image buffer image24D8 and the six tile buffers images[0]-[5], the
+ * widget list's contents (slot 9 of the object at 0x38), the palette and
+ * texture blocks, and message banks 22, 23 and 19. */
+extern "C" void ReleaseSongArrangementResources(ArrangementScene *scene)
 {
-  SetBgLayersVisibility_021f4430((int)arg0, 16);
-  DestroySceneWidgetResources((int)arg0);
-  ReleaseImageBuffer((unsigned int *)arg0 + 2358);
-  ReleaseTileBuffer((int)arg0 + 9472);
-  ReleaseTileBuffer((int)arg0 + 9492);
-  ReleaseTileBuffer((int)arg0 + 9512);
-  ReleaseTileBuffer((int)arg0 + 9532);
-  ReleaseTileBuffer((int)arg0 + 9552);
-  ReleaseTileBuffer((int)arg0 + 9572);
-  ((DispatchSlot9 *)((arg0 + 0x38)))->method_9();
-  if (*(int *)(arg0 + 0x24c8) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x24c8));
-    *(undefined4 *)(arg0 + 0x24c8) = 0;
+  SetBgLayersVisibility_021f4430(scene, 16);
+  DestroySceneWidgetResources(scene);
+  ReleaseImageBuffer(scene->image24D8);
+  ReleaseTileBuffer(&scene->images[0]);
+  ReleaseTileBuffer(&scene->images[1]);
+  ReleaseTileBuffer(&scene->images[2]);
+  ReleaseTileBuffer(&scene->images[3]);
+  ReleaseTileBuffer(&scene->images[4]);
+  ReleaseTileBuffer(&scene->images[5]);
+  ((DispatchSlot9 *)&scene->vtable38)->method_9();
+  if (scene->paletteHandle != 0) {
+    FreeHeapLocked(scene->paletteHandle);
+    scene->paletteHandle = 0;
   }
-  if (*(int *)(arg0 + 0x24cc) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x24cc));
-    *(undefined4 *)(arg0 + 0x24cc) = 0;
+  if (scene->textureHandle != 0) {
+    FreeHeapLocked(scene->textureHandle);
+    scene->textureHandle = 0;
   }
-  FreeResourceSlot(((void *)gMessageBank), 22);
-  FreeResourceSlot(((void *)gMessageBank), 23);
-  FreeResourceSlot(((void *)gMessageBank), 19);
-  return;
+  FreeResourceSlot(((void *)gMessageBank), ARRANGE_MESSAGES_A);
+  FreeResourceSlot(((void *)gMessageBank), ARRANGE_MESSAGES_B);
+  FreeResourceSlot(((void *)gMessageBank), ARRANGE_MESSAGES_C);
 }

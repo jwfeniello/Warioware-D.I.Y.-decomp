@@ -1,7 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gGraphicsEditTarget target_021a2c94
+#define gGraphicsColorPage target_021a2bb4
+#define gPalettes target_021a0a6c
+#define gGraphicsEditColor target_021a2b78
 #define StartScreenFadeOnce target_02005f30
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
+#define gGraphicsLastTool target_020c0b5c
+#define gGraphicsEditFrame target_021a2c88
 #define IsSceneEnabled target_02039dbc
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define GetFrameTileDataPtr target_021f5f54
@@ -13,16 +20,16 @@
 #define SelectNodeEntry target_02011cc8
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
-#define UpdateWidgetMotionAnimation target_02037d88
+#define StartWidgetMotionPath target_02037d88
 #define SetWidgetValueAndAnimate target_02039324
 #define ResetGraphicsCanvasForAssetType target_021e4ff0
 #define ApplyGraphicsEditorToolMode target_021e6d18
 #define ApplyGraphicsSelection target_021f1dd4
-#define RenderStampListIcons target_021f20c4
+#define RenderColorButtonIcons target_021f20c4
 #define LoadImageResourceToSprite target_021f293c
 #define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0
 #define ResetGraphicsFrameAnim target_021f34a4
-#define UpdateToggleButtonFrame1DDFC target_021f4250
+#define UpdateOptionToolIcon target_021f4250
 #define WriteCanvasToEditTarget target_021f51f4
 /* NAMES END */
 typedef unsigned int u32;
@@ -278,18 +285,18 @@ struct Data_func_ov017_021f5f54_arg0 {
     u8 padding_2524[108665];
     u8 field_1cd9d;
 };
-extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_021a0a6c;
+extern M2C_UNK gScreens;
+extern M2C_UNK gPalettes;
 extern M2C_UNK target_02200628;
 extern M2C_UNK target_022042c4;
-extern s16 target_020c0b5c;
-extern s16 target_021a2b78;
-extern s32 target_021a2c88;
+extern s16 gGraphicsLastTool;
+extern s16 gGraphicsEditColor;
+extern s32 gGraphicsEditFrame;
 extern s32 target_022052c4;
 extern s32 target_022054fc;
 extern struct Data_ResetMenuSoundState_arg0 target_020ca010;
-extern u32 target_021a2bb4;
-extern u32 target_021a2c94;
+extern u32 gGraphicsColorPage;
+extern u32 gGraphicsEditTarget;
 s32 IsSceneEnabled(void);
 s32 FinishGraphicsToolStep_021f4ea4(struct Data_func_ov017_021f4ea4_arg0 *);
 s32 GetFrameTileDataPtr(struct Data_func_ov017_021f5f54_arg0 *, s32);
@@ -303,17 +310,17 @@ void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
 void SelectNodeEntry(struct Data_SelectNodeEntry_arg0 *, s16);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 void AnimatePromptTextFromTable(void *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
-void UpdateWidgetMotionAnimation(struct Data_UpdateWidgetMotionAnimation_arg0 *, s16, s16, s16, s16, s16);
+void StartWidgetMotionPath(struct Data_UpdateWidgetMotionAnimation_arg0 *, s16, s16, s16, s16, s16);
 void SetWidgetValueAndAnimate(struct Data_SetWidgetValueAndAnimate_arg0 *, s32);
 void ResetGraphicsCanvasForAssetType(struct Data_func_ov017_021e4ff0_arg0 *, s32, s32);
 void ApplyGraphicsEditorToolMode(struct Data_func_ov017_021e6d18_arg0 *);
 void target_021efc38(struct Data_func_ov017_021efc38_arg0 *, s32);
 void ApplyGraphicsSelection(struct Data_func_ov017_021f1dd4_arg0 *);
-void RenderStampListIcons(struct Data_func_ov017_021f20c4_arg0 *);
+void RenderColorButtonIcons(struct Data_func_ov017_021f20c4_arg0 *);
 void LoadImageResourceToSprite(struct Data_func_ov017_021f293c_arg0 *, M2C_UNK *);
 void DrawGraphicsEditorBrushPanel_021f33b0(struct Data_func_ov017_021f33b0_arg0 *);
 void ResetGraphicsFrameAnim(struct Data_func_ov017_021f34a4_arg0 *);
-void UpdateToggleButtonFrame1DDFC(struct Data_func_ov017_021f4250_arg0 *);
+void UpdateOptionToolIcon(struct Data_func_ov017_021f4250_arg0 *);
 void WriteCanvasToEditTarget(void *);
 
 void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *arg0, struct Data_func_ov017_021e8ef4_arg1 *arg1) {
@@ -343,7 +350,7 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
         var_r6 = 1;
         arg0->field_1ddf8 = arg0->field_1ddf4;
         arg0->field_1cdcc = 1;
-        if ((target_021a2c94 != 2) && (target_021a2c94 != 5)) {
+        if ((gGraphicsEditTarget != 2) && (gGraphicsEditTarget != 5)) {
             var_r6 = 0;
         }
         temp_r0 = arg0->field_2534;
@@ -352,7 +359,7 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
         } else {
             var_r3 = 2;
         }
-        arg0->field_1de04 = ((target_021a2bb4 - (((s32) (temp_r0 + (temp_r0 >> 0x1F)) >> 1) - var_r3)) * 0xE) + target_021a2b78;
+        arg0->field_1de04 = ((gGraphicsColorPage - (((s32) (temp_r0 + (temp_r0 >> 0x1F)) >> 1) - var_r3)) * 0xE) + gGraphicsEditColor;
     } else {
         arg0->field_1de14 = arg0->field_1de10;
         arg0->field_1cdcd = 1;
@@ -370,22 +377,22 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
     arg0->field_1dd88 = arg0->field_1dd84;
     arg0->field_1dd6c = arg0->field_1dd4c;
     arg0->field_1dd70 = arg0->field_1dd50;
-    ResetGraphicsCanvasForAssetType((struct Data_func_ov017_021e4ff0_arg0 *) arg0, target_021a2c88, GetFrameTileDataPtr((struct Data_func_ov017_021f5f54_arg0 *) arg0, (s32) arg0->field_1de04));
+    ResetGraphicsCanvasForAssetType((struct Data_func_ov017_021e4ff0_arg0 *) arg0, gGraphicsEditFrame, GetFrameTileDataPtr((struct Data_func_ov017_021f5f54_arg0 *) arg0, (s32) arg0->field_1de04));
     arg0->field_1ddf4 = 0;
-    if (target_021a2bb4 != 0) {
-        target_021a2bb4 = 0;
-        target_021a2b78 = 0;
+    if (gGraphicsColorPage != 0) {
+        gGraphicsColorPage = 0;
+        gGraphicsEditColor = 0;
     }
     if (arg0->field_1cd9d != 0) {
         SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0xE20] + 0xA000), 0xF0);
         LoadTwoResources(&target_022052c4);
         LoadImageResourceToSprite((struct Data_func_ov017_021f293c_arg0 *) arg0, &target_022054fc);
-        UpdateToggleButtonFrame1DDFC((struct Data_func_ov017_021f4250_arg0 *) arg0);
+        UpdateOptionToolIcon((struct Data_func_ov017_021f4250_arg0 *) arg0);
         SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_0[0x278] + 0xDC00), 0);
     }
     target_021efc38((struct Data_func_ov017_021efc38_arg0 *) arg0, 0x38);
-    RenderStampListIcons((struct Data_func_ov017_021f20c4_arg0 *) arg0);
-    target_020c0b5c = arg0->field_2c62;
+    RenderColorButtonIcons((struct Data_func_ov017_021f20c4_arg0 *) arg0);
+    gGraphicsLastTool = arg0->field_2c62;
     M2C_FIELD(arg0, s16 *, 0x1CD9A) = (s16) M2C_FIELD(arg0, s16 *, 0x1CD98);
     if (arg0->field_1cd9d != 0) {
         var_r1 = 1;
@@ -401,7 +408,7 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
     } else {
         var_r6_2 = 0;
     }
-    UpdateWidgetMotionAnimation((struct Data_UpdateWidgetMotionAnimation_arg0 *) (&arg0->padding_0[0x940] + 0x1C000), (s16) (M2C_FIELD(&target_022042c4, s16 *, 8) + 1 + var_r6_2), M2C_FIELD(&target_022042c4, s16 *, 2), (s16) (M2C_FIELD(&target_022042c4, s16 *, 4) + 0xC0), outgoing_0, outgoing_4);
+    StartWidgetMotionPath((struct Data_UpdateWidgetMotionAnimation_arg0 *) (&arg0->padding_0[0x940] + 0x1C000), (s16) (M2C_FIELD(&target_022042c4, s16 *, 8) + 1 + var_r6_2), M2C_FIELD(&target_022042c4, s16 *, 2), (s16) (M2C_FIELD(&target_022042c4, s16 *, 4) + 0xC0), outgoing_0, outgoing_4);
     SetControlVisibility((struct Data_SetControlVisibility_arg0 *) arg1, 0);
     arg1->field_20 |= 0x80;
     if (arg0->field_1cd9d != 0) {
@@ -420,7 +427,7 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
     M2C_FIELD(arg0, s16 *, 0x1C394) = 0x80;
     M2C_FIELD(arg0, s16 *, 0x1C396) = 0x60;
     DrawGraphicsEditorBrushPanel_021f33b0((struct Data_func_ov017_021f33b0_arg0 *) arg0);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x198) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0x198) = 1;
     if (IsSceneEnabled() != 0) {
         ResetMenuSoundState(&target_020ca010, 0x10);
         if (arg0->field_1cdc4 == 0) {
@@ -430,7 +437,7 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
         }
     }
     var_r1_2 = 1;
-    if ((target_021a2c94 != 2) && (target_021a2c94 != 5)) {
+    if ((gGraphicsEditTarget != 2) && (gGraphicsEditTarget != 5)) {
         var_r1_2 = 0;
     }
     if ((var_r1_2 != 0) && (arg0->field_1cd9d == 0)) {
@@ -440,6 +447,6 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
             var_r7 += 1;
         } while (var_r7 < 0xE);
     }
-    M2C_FIELD(M2C_FIELD(&target_021a0a6c, void **, 4), s16 *, 0x22) = 0xFFF8;
-    M2C_FIELD(M2C_FIELD(&target_021a0a6c, void **, 0x1C), s16 *, 0x22) = 0xFFF8;
+    M2C_FIELD(M2C_FIELD(&gPalettes, void **, 4), s16 *, 0x22) = 0xFFF8;
+    M2C_FIELD(M2C_FIELD(&gPalettes, void **, 0x1C), s16 *, 0x22) = 0xFFF8;
 }

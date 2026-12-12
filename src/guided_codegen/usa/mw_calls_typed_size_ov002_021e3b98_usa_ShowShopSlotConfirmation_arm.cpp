@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowShopSlotConfirmation ov002_021e3b98_usa_ShowShopSlotConfirmation
+#define gNoCallback target_020bfc00
 #define HasNonEmptyShopSlotEntry target_021e97a4
 #define IsValidSlotIndex target_021de4e0
 #define IsValidArchiveHeader target_0202da58
@@ -29,6 +30,6 @@ extern "C" void ShowShopSlotConfirmation(u8 *s, u8 *w) {
   SizePromptToText(s, s + 0x273c, msg, 768, 1, 11, 12, 20);
   MemberCallbackRecord cb = target_021ef7c0[92];
   cb.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(s, 0, cb, target_020bfc00, target_020bfc00, target_020bfc00,
-                  target_020bfc00);
+  ConfigurePromptActions_02038290(s, 0, cb, gNoCallback, gNoCallback, gNoCallback,
+                  gNoCallback);
 }

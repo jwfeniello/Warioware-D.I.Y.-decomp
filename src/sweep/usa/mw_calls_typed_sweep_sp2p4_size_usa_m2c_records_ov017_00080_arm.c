@@ -1,6 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectFramePickerFrame ov017_021ec620_usa_m2c_records_sweep_sp2p4_natural_s
+#define gGraphicsEditFrame target_021a2c88
+#define gGraphicsEditAnimation target_021a2c8c
 #define PlaySoundEffect target_02005ba4
 #define MoveSpriteToObjectPos target_0200f144
 #define SetEntryAnimation target_02011960
@@ -11,8 +13,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
-extern s32 target_021a2c88; /* frame being edited */
-extern s32 target_021a2c8c; /* animation being edited */
+extern s32 gGraphicsEditFrame; /* frame being edited */
+extern s32 gGraphicsEditAnimation; /* animation being edited */
 void PlaySoundEffect(void *, s32);
 void MoveSpriteToObjectPos(void *, void *, u16, s32);
 void SetEntryAnimation(GraphicsWidget *, s32, s32);
@@ -34,11 +36,11 @@ void SelectFramePickerFrame(GraphicsEditor *editor, GraphicsWidget *button) {
     }
     editor->pickerFrame = frame;
     MoveSpriteToObjectPos(&editor->pickerWidgets[PICKER_CURSOR], button, 8U, 4);
-    if ((target_021a2c8c == editor->pickerAnimation) && (target_021a2c88 == editor->pickerFrame)) {
+    if ((gGraphicsEditAnimation == editor->pickerAnimation) && (gGraphicsEditFrame == editor->pickerFrame)) {
         mark = 2;
     } else {
         mark = 0;
     }
-    SetEntryAnimation(&editor->pickerWidgets[PICKER_FRAME_MARK], 0, mark);
+    SetEntryAnimation(&editor->pickerWidgets[PICKER_OK_BUTTON], 0, mark);
     PlaySoundEffect(&editor->soundEffects, 0xE);
 }

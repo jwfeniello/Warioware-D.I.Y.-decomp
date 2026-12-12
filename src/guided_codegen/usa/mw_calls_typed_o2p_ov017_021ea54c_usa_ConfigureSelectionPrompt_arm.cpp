@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureSelectionPrompt_021ea54c ov017_021ea54c_usa_ConfigureSelectionPrompt
+#define OpenTextColorPrompt ov017_021ea54c_usa_ConfigureSelectionPrompt
+#define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ClosePromptAndRestoreState target_021eca38
@@ -13,37 +14,49 @@
 /* NAMES END */
 
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
+#include "wwdiy/graphics_editor.h"
+
+/* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
+ * hence the casts at their calls. */
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback; /* the empty callback */
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ClosePromptAndRestoreState(u8 *), SetWidgetTextFromTable(u8 *, u8 *, int),
-    SetControlPositionAndRefresh(u8 *, short, short),
-    SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
+void ClosePromptAndRestoreState(GraphicsEditor *), SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
+    SetControlPositionAndRefresh(GraphicsWidget *, short, short),
+    SetSelectionPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptWindow_0203812c(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
+    ConfigurePromptWindow_0203812c(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord);
 }
+/* Entry index of the callback table at 02202600, with the this adjustment
+ * of the scene's control at 0x38. */
 static inline MemberCallbackRecord panelCallback(int index) {
   MemberCallbackRecord p = target_02202600[index];
   p.encodedThisAdjustment -= 112;
   return p;
 }
-extern "C" void ConfigureSelectionPrompt_021ea54c(u8 *editor,
-                                                            u8 *control) {
-  ApplyGraphicsSelection(editor);
-  FinishGraphicsToolStep_021f4ea4(editor);
-  *(int *)(editor + 0x1cd94) = 0;
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
+
+/* Press handler of the text colour button: finishes the running tool step,
+ * animates the button, keeps the current textColor in subPanelToggle and
+ * opens the text colour prompt (message 0xE0012, textColorList) with the
+ * callbacks ShowPromptText22 (entry 66) and ShowPromptAndRefresh (136).
+ * The cursor is placed on the button of the current colour. */
+extern "C" void OpenTextColorPrompt(GraphicsEditor *editor,
+                                                            GraphicsWidget *control) {
+  ApplyGraphicsSelection((u8 *)editor);
+  FinishGraphicsToolStep_021f4ea4((u8 *)editor);
+  editor->toolStep = 0;
+  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
   SetWidgetTextFromTable(editor, control, 0);
-  *(int *)(editor + 0x1cdb4) = editor[0x1de3c];
-  SetSelectionPromptLayout(editor, 5, 5, 22, 14, 6, 7, 20, 2, editor + 0x2b00,
+  editor->subPanelToggle = editor->textColor;
+  SetSelectionPromptLayout(editor, 5, 5, 22, 14, 6, 7, 20, 2, &editor->tilemaps[9],
                   GetMessageString(gMessageBank, 0xe0012), 512, 0, 1, 2, 95,
                   96);
-  ConfigurePromptWindow_0203812c(editor, editor + 0x11b00, panelCallback(66),
-                  panelCallback(136), target_020bfc00, target_020bfc00);
+  ConfigurePromptWindow_0203812c(editor, &editor->textColorList, panelCallback(66),
+                  panelCallback(136), gNoCallback, gNoCallback);
   ClosePromptAndRestoreState(editor);
-  u8 *button = editor + 0x11bd8 + (editor[0x1de3c] - 1) * 0x170;
-  SetControlPositionAndRefresh(editor + 0x12ff8, *(short *)(button + 20),
-                  *(short *)(button + 22));
+  GraphicsWidget *button = &editor->textColorWidgets[editor->textColor - 1];
+  SetControlPositionAndRefresh(&editor->textColorWidgets[TEXT_COLOR_CURSOR], button->x,
+                  button->y);
 }

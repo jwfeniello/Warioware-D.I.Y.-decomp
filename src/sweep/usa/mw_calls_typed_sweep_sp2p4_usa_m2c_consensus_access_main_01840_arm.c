@@ -1,6 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMenuEntryBarChart main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls
+#define gSaveManagerHigh target_021cad24
+#define gSaveManager target_021a2d24
 #define _s32_div_f target_020b3f68
 #define GetEntryTextValue target_02042d58
 #define CopyClampedBufferRange target_01ff8488
@@ -19,8 +21,8 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2d24;
+extern M2C_UNK gSaveManagerHigh;
+extern s32 gSaveManager;
 s32 _s32_div_f();
 u16 GetEntryTextValue();
 void CopyClampedBufferRange();
@@ -44,10 +46,10 @@ void DrawMenuEntryBarChart(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     }
     if (M2C_FIELD(arg0, s32 *, 0x1CC) != -1) {
         if (var_r6 == NULL) {
-            var_r6 = &target_021a2d24;
+            var_r6 = &gSaveManager;
         }
         if (var_r5 == -1) {
-            var_r5 = M2C_FIELD(&target_021cad24, s32 *, 0xB14);
+            var_r5 = M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB14);
         }
         temp_r4 = GetEntryTextValue(arg0, arg1, var_r6, var_r5);
         temp_r0 = M2C_FIELD(arg0, void **, 0x2AC);

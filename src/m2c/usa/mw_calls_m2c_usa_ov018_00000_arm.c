@@ -1,15 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClampInt_021de4e0 ov018_021de4e0_usa_m2c
-#define FadeInScreen_021e2604 ov018_021e2604_usa_m2c
+#define SlideInList529C ov018_021e2604_usa_m2c
 #define ResetMusicSceneGlobalsAndInit ov018_021e145c_usa_m2c
 #define CallReleaseSoundEditorResources_021e47a4 ov018_021e24d8_usa_m2c
 #define ResetSpriteAt314C ov018_021e2754_usa_m2c
-#define FadeOutScreen_021e25dc ov018_021e25dc_usa_m2c
+#define SlideOutList529C ov018_021e25dc_usa_m2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define ReleaseSoundEditorResources_021e47a4 target_021e47a4
 #define SetEntryAnimation target_02011960
 #define CallInitializeScenePromptControls target_0203566c
-#define ReleaseSoundEditorResources_021e47a4 target_021e47a4
 #define gMusicEditTrack target_021a2c48
 /* NAMES END */
 typedef unsigned int u32;
@@ -37,7 +37,7 @@ void ClampInt_021de4e0(s32 *value, s32 min, s32 max) {
 }
 
 /* Slides the widget list at 0x529C back to (0, 0). */
-void FadeInScreen_021e2604(NoteEditor *editor) {
+void SlideInList529C(NoteEditor *editor) {
     MoveWidgetToAbsolutePositionAlt(&editor->list529C, 0, 0, 8, 4);
 }
 
@@ -63,6 +63,6 @@ void ResetSpriteAt314C(NoteEditor *editor) {
 
 /* Slides the widget list at 0x529C up to (0, -32), off the top of the
  * screen. */
-void FadeOutScreen_021e25dc(NoteEditor *editor) {
+void SlideOutList529C(NoteEditor *editor) {
     MoveWidgetToAbsolutePositionAlt(&editor->list529C, 0, -32, 8, 4);
 }

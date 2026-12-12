@@ -1,11 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawFrameSizePickerTilemap_021fe378 ov017_021fe378_usa_m2c
+#define gBgLayers target_021a0ad0
 #define LoadTwoResources target_0200136c
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
 #define DrawNumber target_02037970
 #define ClearTopScreenTilemap target_02038c68
+#define gSaveManagerHigh target_021cad24
 #define GetFreeObjectTileCount target_0203135c
 /* NAMES END */
 typedef unsigned int u32;
@@ -19,9 +21,9 @@ void FillTilemapRange();
 void LoadScreenTilemap();
 void DrawNumber();
 void ClearTopScreenTilemap();
-extern M2C_UNK target_021a0ad0;
+extern M2C_UNK gBgLayers;
 extern M2C_UNK target_021a0b0c;
-extern GraphicsAppState target_021cad24;
+extern GraphicsAppState gSaveManagerHigh;
 extern M2C_UNK target_02206ca4;
 extern M2C_UNK target_02206de4;
 u32 GetFreeObjectTileCount();
@@ -30,8 +32,8 @@ u32 GetFreeObjectTileCount();
  * free object tiles on it. */
 void DrawFrameSizePickerTilemap_021fe378(GraphicsObjectMenu *menu) {
     LoadTwoResources(&target_02206ca4);
-    LoadScreenTilemap(&target_021a0ad0, &target_02206de4, 0, 0);
+    LoadScreenTilemap(&gBgLayers, &target_02206de4, 0, 0);
     FillTilemapRange(&target_021a0b0c, 0);
-    DrawNumber(&target_021a0ad0, 0x17, 6, GetFreeObjectTileCount(target_021cad24.game), 3, 0xF);
+    DrawNumber(&gBgLayers, 0x17, 6, GetFreeObjectTileCount(gSaveManagerHigh.game), 3, 0xF);
     ClearTopScreenTilemap(menu);
 }

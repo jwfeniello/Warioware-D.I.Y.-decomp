@@ -4,16 +4,6 @@
 #define IsObjectRuleSlotUsed target_02030a34
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 /* NAMES END */
-// Puts one microgame object into its starting state when a microgame begins.
-//
-// Rule 0 of every object holds its start settings, decoded by
-// DecodeMicrogameRulesAndInitializeObjects: action 0 is the starting
-// animation and action 1 the starting position. This routine applies them,
-// then rolls the random delays used by "after a random time" conditions.
-//
-// This source compiles to the exact retail bytes, so its shape is fixed; names
-// are given through the macros below, which expand to the original expressions.
-
 #include "wwdiy/microgame_engine.h"
 
 #define FIELD(p, n) (*(int *)((p) + (n)))
@@ -64,15 +54,24 @@ void target_01ffd420(u8 *, int, int),
 #define UpdateAttachedObjectPositions target_01ffd420
 #define PlaceMicrogameObjectInRegion target_01ffd5a8
 
+// Puts one microgame object into its starting state when a microgame begins.
+//
+// Rule 0 of every object holds its start settings, decoded by
+// DecodeMicrogameRulesAndInitializeObjects: action 0 is the starting
+// animation and action 1 the starting position. This routine applies them,
+// then rolls the random delays used by "after a random time" conditions.
+//
+// This source compiles to the exact retail bytes, so its shape is fixed; names
+// are given through the macros above, which expand to the original expressions.
 extern "C" void InitializeMicrogameObject(u8 *s, int id) {
   int nv;
   int off = id * OBJECT_SIZE;
   // active: written as a byte offset, as the struct form compiles differently.
-  (s + 0x50)[off] = 0;  // inactive unless the object exists and has a start rule
+  (s + OFFSET_OF(MicrogameRuntime, objects[0].active))[off] = 0;  // inactive unless the object exists and has a start rule
   if (id < 0 || id >= 15 || !IsObjectDefined(*(u8 **)s, id) ||
       !RuleHasActions(*(u8 **)s, id, 0))
     return;
-  (s + 0x50)[off] = 1;
+  (s + OFFSET_OF(MicrogameRuntime, objects[0].active))[off] = 1;
   u8 *obj = ((Obj *)s)[id].b;
   // Starting animation.
   MICROGAME_SHIFTED_OBJECT(obj)->art = CFG(START_ART);

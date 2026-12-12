@@ -1,13 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseRecordListDrag ov007_021e1d68_usa_ReleaseRecordListDrag
 #define SetEntryAnimation target_02011960
+#define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundEffectAlt target_02005bb0
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void PlaySoundEffect(void *, int);
 }
@@ -18,13 +20,13 @@ union Callback {
   int words[2];
 };
 extern "C" {
-extern Callback target_020bfc00;
+extern Callback gNoCallback;
 void SetEntryAnimation(void *, int, int), PlaySoundEffectAlt(void *, int);
 }
 
 extern "C" void ReleaseRecordListDrag(u8 *s, u8 *w) {
-  *(Callback *)(w + 0x74) = target_020bfc00;
-  *(Callback *)(w + 0x5c) = target_020bfc00;
+  *(Callback *)(w + 0x74) = gNoCallback;
+  *(Callback *)(w + 0x5c) = gNoCallback;
   *(int *)(s + 0x11964) = 0;
   int r = (*(int *)(s + 0x11930)) % 16;
   if (r < 7)

@@ -1,31 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateGraphicsToolFrame ov017_021f388c_usa_UpdateGraphicsToolFrame
-#define GetObjectAnimationByte16 target_02031458
-#define CheckGraphicsToolRestriction target_021f5f7c
-#define GetObjectAnimationByte15 target_020310a4
+#define UpdatePlayButtonIcon ov017_021f388c_usa_UpdateGraphicsToolFrame
+#define gGraphicsEditObject target_021a2bcc
+#define gGraphicsEditAnimation target_021a2c8c
+#define IsGraphicsEditLocked target_021f5f7c
+#define GetObjectArtRate target_020310a4
+#define GetObjectArtFrameCount target_02031458
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
 
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern int target_021a2bcc, target_021a2c8c;
-extern struct GraphicsContext {
-  u8 *data;
+extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
+/* 021cb850: the microgame being edited (GraphicsAppState.game). */
+extern struct GameRef {
+  u8 *game;
 } target_021cb850;
-int GetObjectAnimationByte16(u8 *, int, int);
+int GetObjectArtFrameCount(u8 *, int, int);
+/* Icons of the play button: [state][speed], state 0 playing, 1 playing
+ * and pressed, 2 stopped. */
 extern short target_021ff914[][5];
-int CheckGraphicsToolRestriction(u8 *), GetObjectAnimationByte15(u8 *, int, int);
+int IsGraphicsEditLocked(GraphicsEditor *), GetObjectArtRate(u8 *, int, int);
 void SetSpriteAnimationIndex(u8 *, short);
 }
-extern "C" void UpdateGraphicsToolFrame(u8 *editor,
+
+#define PLAY_ICON_STOPPED 2
+
+/* Sets the icon of the frame panel's play button from animationPlaying
+ * (forced off for a one-frame animation, shown off while
+ * IsGraphicsEditLocked refuses), `pressed` and the animation speed
+ * (GetObjectArtRate). */
+extern "C" void UpdatePlayButtonIcon(GraphicsEditor *editor,
                                                            int pressed) {
-  GraphicsContext *ctx = &target_021cb850;
-  if (GetObjectAnimationByte16(ctx->data, target_021a2bcc, target_021a2c8c) <= 1)
-    editor[0x1cda8] = 0;
-  int enabled = editor[0x1cda8];
-  if (CheckGraphicsToolRestriction(editor))
-    enabled = 0;
-  int tool = GetObjectAnimationByte15(ctx->data, target_021a2bcc, target_021a2c8c);
-  int state = enabled ? !pressed : 2;
-  SetSpriteAnimationIndex(editor + 0xcbb8, target_021ff914[state][tool]);
+  GameRef *ctx = &target_021cb850;
+  if (GetObjectArtFrameCount(ctx->game, gGraphicsEditObject, gGraphicsEditAnimation) <= 1)
+    editor->animationPlaying = 0;
+  int playing = editor->animationPlaying;
+  if (IsGraphicsEditLocked(editor))
+    playing = 0;
+  int speed = GetObjectArtRate(ctx->game, gGraphicsEditObject, gGraphicsEditAnimation);
+  int state = playing ? !pressed : PLAY_ICON_STOPPED;
+  SetSpriteAnimationIndex(editor->frameWidgets[FRAME_PLAY_BUTTON].image, target_021ff914[state][speed]);
 }

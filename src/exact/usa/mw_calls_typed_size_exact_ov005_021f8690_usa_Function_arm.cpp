@@ -13,7 +13,7 @@
 #define GetTransferContext_020263b8 target_020263b8
 #define SetTransferDialogText target_021fc71c
 #define MemCopyAsm target_020956d8
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define InitTextEditor target_0203b250
 #define ShowTextEditorControls target_02202bcc
 #define ClearThreeWords target_021e3bf0
@@ -22,7 +22,7 @@
 #define Strlen_020ab40c target_020ab40c
 #define GetStringData target_021e3c0c
 #define StringDestruct target_020b18b4
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -45,7 +45,7 @@ void SetTransferDialogText(void *, int, int);
 void SetTransferSlotEnabled(void *, int, int, int);
 // Copies a 0x13-byte record; the size and index are still in r2/r3.
 void MemCopyAsm(void *, void *, int, int);
-void MemFill32_0209561c(void *, int, int);
+void MI_CpuFill8(void *, int, int);
 u64 Transfer_Call02021ea0(int, int);
 void ShowTransferModePanelLayout(void *, int);
 void InitTextEditor(int, int, int, int, int);
@@ -61,7 +61,7 @@ void StringReplaceRange(void *, int, int, const char *, const char *, Tag);
 void *GetStringData(void *);
 void DrawSceneText_02201974(void *, void *, int, int, int, int);
 void StringDestruct(void *);
-void CopyTilesWithDefault(void *, int, int);
+void QueueCanvasToVram(void *, int, int);
 extern u8 gMessageBank[];
 extern u8 target_02204fa0[];
 extern char target_022084d8[];
@@ -90,7 +90,7 @@ extern "C" void DrawTransferEntryText(u8 *self, int show, int quiet,
       if ((g + off)[0x69a] != 0)
         MemCopyAsm(g + 0x2e4 + off * 0x13, g + 0x730, 0x13, off);
       else
-        MemFill32_0209561c(g + 0x730, 0, 0x13);
+        MI_CpuFill8(g + 0x730, 0, 0x13);
     }
     int off = target_021a2b84 + target_021a2bc8 * 5;
     int has = 0;
@@ -136,7 +136,7 @@ extern "C" void DrawTransferEntryText(u8 *self, int show, int quiet,
       StringDestruct(str);
       DrawSceneText_02201974(self, (void *)GetMessageString(gMessageBank, 0x700a3),
                       0x9b, 0x15, 0x60, 1);
-      CopyTilesWithDefault(self + 0x28bd8, 0x16, 0x20);
+      QueueCanvasToVram(self + 0x28bd8, 0x16, 0x20);
     }
   } else {
     SetTransferMenuAction(self, 0);

@@ -6,11 +6,14 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define InitCanvasSurface target_01ff82f0
+#define DrawMicrogameThumbnail target_0202c934
 #define _s32_div_f target_020b3f68
-#define ConstructMicrogameRuntime target_01ff9ca0
+#define DestructMicrogameRuntime target_01ff9ca0
 #define ResetMicrogameRuntime target_01ff9ccc
 #define DecodeMicrogameRulesAndInitializeObjects target_01ff9e48
 #define OperatorDelete_02002878 target_02002878
+#define gRandom target_01ffe200
+#define gSaveManagerHigh target_021cad24
 #define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
 #define Alloc target_02002840
 #define NextMicrogameRandomValue target_01ff8024
@@ -26,15 +29,15 @@ typedef s32 M2C_UNK;
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 
 M2C_UNK InitCanvasSurface();
-M2C_UNK ConstructMicrogameRuntime();
+M2C_UNK DestructMicrogameRuntime();
 M2C_UNK ResetMicrogameRuntime();
 M2C_UNK DecodeMicrogameRulesAndInitializeObjects();
 M2C_UNK OperatorDelete_02002878();
 M2C_UNK SetSpriteAnimationIndex();
 M2C_UNK SetControlVisibility();
-M2C_UNK target_0202c934();
-extern M2C_UNK target_01ffe200;
-extern M2C_UNK target_021cad24;
+M2C_UNK DrawMicrogameThumbnail();
+extern M2C_UNK gRandom;
+extern M2C_UNK gSaveManagerHigh;
 extern u64 target_020b3f68_pair();
 s32 * ConstructMicrogameRuntime_01ff9bc0();
 s32 * Alloc();
@@ -48,21 +51,21 @@ void CreateMicrogamePreviewRuntime(s32 arg0) {
     if (var_r4 != NULL) {
         var_r4 = ConstructMicrogameRuntime_01ff9bc0();
     }
-    ResetMicrogameRuntime(var_r4, NextMicrogameRandomValue(&target_01ffe200));
-    *var_r4 = M2C_FIELD(&target_021cad24, s32 *, 0xB2C);
+    ResetMicrogameRuntime(var_r4, NextMicrogameRandomValue(&gRandom));
+    *var_r4 = M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C);
     DecodeMicrogameRulesAndInitializeObjects(var_r4);
     InitCanvasSurface(arg0 + 0x25A0, 0x18, 0x10);
     InitCanvasSurface(arg0 + 0x25C8, 0x18, 0x10);
     InitCanvasSurface(arg0 + 0x25F0, 8, 8);
     InitCanvasSurface(arg0 + 0x2618, 8, 8);
-    target_0202c934(var_r4, arg0 + 0x25A0, 0, 0, 1);
-    target_0202c934(var_r4, arg0 + 0x25C8, 1, 0, 1);
-    target_0202c934(var_r4, arg0 + 0x25F0, 0, 1, 4);
-    target_0202c934(var_r4, arg0 + 0x2618, 1, 1, 4);
+    DrawMicrogameThumbnail(var_r4, arg0 + 0x25A0, 0, 0, 1);
+    DrawMicrogameThumbnail(var_r4, arg0 + 0x25C8, 1, 0, 1);
+    DrawMicrogameThumbnail(var_r4, arg0 + 0x25F0, 0, 1, 4);
+    DrawMicrogameThumbnail(var_r4, arg0 + 0x2618, 1, 1, 4);
     if (var_r4 == NULL) {
         return;
     }
-    ConstructMicrogameRuntime(var_r4);
+    DestructMicrogameRuntime(var_r4);
     OperatorDelete_02002878(var_r4);
 }
 

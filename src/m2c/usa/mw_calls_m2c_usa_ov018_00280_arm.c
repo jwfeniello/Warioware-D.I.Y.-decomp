@@ -2,22 +2,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsArrangementModeAtMost2 ov018_021f79a0_usa_m2c
 #define ExitMusicEditorToSceneMode4_Style3 ov018_021f7828_usa_m2c
-#define GetCurrentSoundSelectionValue ov018_021f78e4_usa_m2c
+#define GetShownSongOption ov018_021f78e4_usa_m2c
 #define ExitMusicEditorToSceneMode4_Style5_Flag1 ov018_021f773c_usa_m2c
-#define IsArrangementMode5 ov018_021f7928_usa_m2c
-#define GetCurrentSoundSelectionByte ov018_021f78a0_usa_m2c
+#define IsArrangementHighlighting ov018_021f7928_usa_m2c
+#define GetShownSongTempo ov018_021f78a0_usa_m2c
 #define IsSoundOptionFlag3Clear ov018_021f7a04_usa_m2c
 #define ExitMusicEditorToSceneMode4_Style5 ov018_021f77b0_usa_m2c
 #define IsSoundOptionFlag5Clear ov018_021f7a48_usa_m2c
 #define PrepareSongEditorExit ov018_021f7690_usa_m2c
-#define IsArrangementMode1 ov018_021f7940_usa_m2c
+#define IsArrangementPlaying ov018_021f7940_usa_m2c
 #define IsSoundOptionFlag4Clear ov018_021f79c0_usa_m2c
 #define gMusicSong target_021a2c1c
+#define gEditLock target_021a2c24
 #define RequestSceneMode target_02002298
 #define SetSpriteAnimation target_02002288
 #define gMusicEditPatternIndex target_021a2bac
+#define gArrangementSelectedSlot target_021a2bfc
 #define ClearSlotFlag target_02031f8c
 #define SaveSongUndoSnapshot target_021f4584
+#define gSaveManagerHigh target_021cad24
 #define gMusicEditSong target_021a2c50
 /* NAMES END */
 typedef unsigned int u32;
@@ -30,13 +33,13 @@ typedef signed char s8;
  RequestSceneMode();
  ClearSlotFlag();
  SaveSongUndoSnapshot();
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern s32 target_020c0b60;
 extern s32 target_021a2b94;
 extern s32 target_021a2b98;
 extern s32 target_021a2be8;
 extern s32 target_021a2c20;
-extern s32 target_021a2c24; /* edit lock, MUSIC_EDIT_* */
+extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
 extern s32 target_021a2c40;
 extern s32 target_021a2c4c;
 extern s32 target_021a2c60;
@@ -45,13 +48,13 @@ extern s8 target_020c0b56;
 extern s8 target_021a2b67;
 extern s8 target_021a2b68;
 extern u32 gMusicEditPatternIndex;
-extern u32 target_021a2bfc; /* selected slot; becomes gMusicEditPatternIndex */
+extern u32 gArrangementSelectedSlot; /* selected slot; becomes gMusicEditPatternIndex */
 extern MusicSong *gMusicSong;
 extern MusicSong *gMusicEditSong;
 extern u8 target_021a2b60;
 extern u8 target_021a2b6a;
 extern u8 target_021a2b75;
-s32 target_021f7928(ArrangementScene *scene); /* IsArrangementMode5 */
+s32 target_021f7928(ArrangementScene *scene); /* IsArrangementHighlighting */
 
 /* Song bytes are read unsigned in retail, hence the (u8) casts below. */
 
@@ -78,7 +81,7 @@ void ExitMusicEditorToSceneMode4_Style3(ArrangementScene *scene) {
 
 /* Returns the song's option byte, or target_021a2b60 in mode 5 while
  * target_021a2b75 is clear. */
-s32 GetCurrentSoundSelectionValue(ArrangementScene *scene) {
+s32 GetShownSongOption(ArrangementScene *scene) {
     if ((target_021f7928(scene) != 0) && (target_021a2b75 == 0)) {
         return target_021a2b60;
     }
@@ -98,7 +101,7 @@ void ExitMusicEditorToSceneMode4_Style5_Flag1(ArrangementScene *scene) {
 }
 
 /* Returns whether the scene is in ARRANGE_HIGHLIGHTING (5). */
-s32 IsArrangementMode5(ArrangementScene *scene) {
+s32 IsArrangementHighlighting(ArrangementScene *scene) {
     if (scene->mode == ARRANGE_HIGHLIGHTING) {
         return 1;
     }
@@ -107,7 +110,7 @@ s32 IsArrangementMode5(ArrangementScene *scene) {
 
 /* Returns the song's tempo index, or target_021a2b6a in mode 5 while
  * target_021a2b75 is clear. */
-u8 GetCurrentSoundSelectionByte(ArrangementScene *scene) {
+u8 GetShownSongTempo(ArrangementScene *scene) {
     if ((target_021f7928(scene) != 0) && (target_021a2b75 == 0)) {
         return target_021a2b6a;
     }
@@ -118,10 +121,10 @@ u8 GetCurrentSoundSelectionByte(ArrangementScene *scene) {
  * MUSIC_EDIT_UNLOCKED, 0 if it is MUSIC_EDIT_LOCKED, otherwise whether song
  * byte N (reserved[N - 3]) is 0. */
 s32 IsSoundOptionFlag3Clear(void) {
-    if (target_021a2c24 == MUSIC_EDIT_UNLOCKED) {
+    if (gEditLock == MUSIC_EDIT_UNLOCKED) {
         return 1;
     }
-    if (target_021a2c24 == MUSIC_EDIT_LOCKED) {
+    if (gEditLock == MUSIC_EDIT_LOCKED) {
         return 0;
     }
     if ((u8)gMusicSong->reserved[0] == 0) {
@@ -144,10 +147,10 @@ void ExitMusicEditorToSceneMode4_Style5(ArrangementScene *scene) {
 
 /* See IsSoundOptionFlag3Clear; tests reserved[2]. */
 s32 IsSoundOptionFlag5Clear(void) {
-    if (target_021a2c24 == MUSIC_EDIT_UNLOCKED) {
+    if (gEditLock == MUSIC_EDIT_UNLOCKED) {
         return 1;
     }
-    if (target_021a2c24 == MUSIC_EDIT_LOCKED) {
+    if (gEditLock == MUSIC_EDIT_LOCKED) {
         return 0;
     }
     if ((u8)gMusicSong->reserved[2] == 0) {
@@ -162,17 +165,17 @@ s32 IsSoundOptionFlag5Clear(void) {
 void PrepareSongEditorExit(ArrangementScene *scene) {
     SaveSongUndoSnapshot();
     RequestSceneMode(scene->sceneManager, 0xC);
-    ClearSlotFlag(*(s32 *)(target_021cad24 + 0xB2C), target_021a2bfc);
+    ClearSlotFlag(*(s32 *)(gSaveManagerHigh + 0xB2C), gArrangementSelectedSlot);
     target_021a2be8 = target_021a2c20;
     gMusicEditSong = gMusicSong;
     target_021a2c4c = 0;
     target_021a2c40 = (u8)gMusicSong->option;
     target_020c0b60 = (u8)gMusicSong->tempo;
-    gMusicEditPatternIndex = target_021a2bfc;
+    gMusicEditPatternIndex = gArrangementSelectedSlot;
 }
 
 /* Returns whether the scene is in mode 1 (meaning not known). */
-s32 IsArrangementMode1(ArrangementScene *scene) {
+s32 IsArrangementPlaying(ArrangementScene *scene) {
     if (scene->mode == 1) {
         return 1;
     }
@@ -181,10 +184,10 @@ s32 IsArrangementMode1(ArrangementScene *scene) {
 
 /* See IsSoundOptionFlag3Clear; tests reserved[1]. */
 s32 IsSoundOptionFlag4Clear(void) {
-    if (target_021a2c24 == MUSIC_EDIT_UNLOCKED) {
+    if (gEditLock == MUSIC_EDIT_UNLOCKED) {
         return 1;
     }
-    if (target_021a2c24 == MUSIC_EDIT_LOCKED) {
+    if (gEditLock == MUSIC_EDIT_LOCKED) {
         return 0;
     }
     if ((u8)gMusicSong->reserved[1] == 0) {

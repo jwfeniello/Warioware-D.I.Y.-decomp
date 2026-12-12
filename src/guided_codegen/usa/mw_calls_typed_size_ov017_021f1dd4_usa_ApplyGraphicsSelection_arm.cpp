@@ -1,64 +1,68 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyGraphicsSelection ov017_021f1dd4_usa_ApplyGraphicsSelection
+#define RestoreGraphicsSelectionLayers target_021f1f6c
+#define SwapGraphicsEditorBuffers target_021f1b04
 #define gMessageBank target_021a2760
+#define gGraphicsEditFrame target_021a2c88
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
 #define SetPromptTextFromTable target_02037cb4
-#define PlayGraphicsEditorChangeSound target_021f3434
-#define RestoreGraphicsSelectionLayers target_021f1f6c
-#define SwapGraphicsEditorBuffers target_021f1b04
+#define UpdateUndoButton target_021f3434
 #define BlitCanvasBrush target_0201308c
 #define SetWidgetPositionX target_0200f5e0
 #define PlaySoundEffect target_02005ba4
-#define CopyCanvasLayerBuffer target_02012c1c
-#define GetSpriteTileOffsetForEngine target_020168f8
-#define UpdateFrameIndicator target_021f3720
-#define UpdateGraphicsMenuObjects target_021f3ae8
 /* NAMES END */
 typedef unsigned char u8;
-struct Flags {
-  u8 active : 1, rest : 7;
-};
+#include "wwdiy/graphics_editor.h"
+
+#define TOOL_SELECTION 8 /* toolButtons[8]: the selection tool */
+
 extern "C" {
 extern u8 gMessageBank[];
-extern int target_021a2c88;
+extern int gGraphicsEditFrame; /* frame being edited */
 u8 *GetMessageString(u8 *, int);
-void SetPromptTextImmediate(u8 *, u8 *), SetPromptTextFromTable(u8 *, u8 *, int),
-    PlayGraphicsEditorChangeSound(u8 *), RestoreGraphicsSelectionLayers(u8 *), SwapGraphicsEditorBuffers(u8 *),
-    BlitCanvasBrush(u8 *, int, int), SetWidgetPositionX(u8 *, int),
-    PlaySoundEffect(u8 *, int), CopyCanvasLayerBuffer(u8 *, u8 *),
-    GetSpriteTileOffsetForEngine(u8 *), UpdateFrameIndicator(u8 *), UpdateGraphicsMenuObjects(u8 *, int);
+void SetPromptTextImmediate(GraphicsEditor *, u8 *), SetPromptTextFromTable(GraphicsEditor *, GraphicsButton *, int),
+    UpdateUndoButton(GraphicsEditor *), RestoreGraphicsSelectionLayers(GraphicsEditor *),
+    SwapGraphicsEditorBuffers(GraphicsEditor *), BlitCanvasBrush(GraphicsCanvas *, int, int),
+    SetWidgetPositionX(GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int);
 }
 static inline int minCoordinate(int a, int b) { return a <= b ? a : b; }
-extern "C" void ApplyGraphicsSelection(u8 *scene) {
-  if (*(int *)(scene + 0x1cd94) != 5)
+
+/* Ends a lifted selection (tool step 5). If nothing was cut out yet
+ * (selectionLifted clear) only puts the frames back (RestoreGraphicsSelectionLayers).
+ * Otherwise takes the undo snapshot of SwapGraphicsEditorBuffers and draws
+ * the held image (the canvas brush, probably) into the current frame,
+ * centred on the rectangle moved by selectionMoveX/Y; shows prompt 0xF0067
+ * and the selection tool's prompt, turns the selection option buttons on
+ * and buttons[6]-[10] off, moves buttons[25] to x 32 and turns it on, goes
+ * to step 7 and plays sound 8. */
+extern "C" void ApplyGraphicsSelection(GraphicsEditor *editor) {
+  if (editor->toolStep != GRAPHICS_STEP_SELECTION_MADE)
     return;
-  if (!scene[0x1cdab]) {
-    RestoreGraphicsSelectionLayers(scene);
+  if (!editor->selectionLifted) {
+    RestoreGraphicsSelectionLayers(editor);
     return;
   }
-  scene[0x1cd9e] = 1;
-  SwapGraphicsEditorBuffers(scene);
+  editor->canvasChanged = 1;
+  SwapGraphicsEditorBuffers(editor);
   BlitCanvasBrush(
-      scene + 0x1ce40 + target_021a2c88 * 256 + *(int *)(scene + 0x1dd40) * 128,
-      *(int *)(scene + 0x1ddcc) +
-          minCoordinate(*(int *)(scene + 0x1dda0), *(int *)(scene + 0x1dda8)) +
-          ((unsigned)*(unsigned short *)(scene + 0x1de50) >> 1),
-      *(int *)(scene + 0x1ddd0) +
-          minCoordinate(*(int *)(scene + 0x1dda4), *(int *)(scene + 0x1ddac)) +
-          ((unsigned)*(unsigned short *)(scene + 0x1de52) >> 1));
-  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0xf0067));
-  SetPromptTextFromTable(scene, scene + 0x3814, 0);
-  PlayGraphicsEditorChangeSound(scene);
-  ((Flags *)(scene + 23140))->active = 1;
-  ((Flags *)(scene + 23512))->active = 1;
-  ((Flags *)(scene + 38900))->active = 0;
-  ((Flags *)(scene + 39268))->active = 0;
-  ((Flags *)(scene + 39636))->active = 0;
-  ((Flags *)(scene + 40004))->active = 0;
-  ((Flags *)(scene + 40372))->active = 0;
-  SetWidgetPositionX(scene + 0xb318, 32);
-  ((Flags *)(scene + 45892))->active = 1;
-  *(int *)(scene + 0x1cd94) = 7;
-  PlaySoundEffect(scene + 0x2b64, 8);
+      &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
+      editor->selectionMoveX + minCoordinate(editor->rectX0, editor->rectX1) +
+          ((unsigned)editor->selectionWidth >> 1),
+      editor->selectionMoveY + minCoordinate(editor->rectY0, editor->rectY1) +
+          ((unsigned)editor->selectionHeight >> 1));
+  SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xf0067));
+  SetPromptTextFromTable(editor, &editor->toolButtons[TOOL_SELECTION], 0);
+  UpdateUndoButton(editor);
+  editor->selectionOptionButtons[0].widget.active = 1;
+  editor->selectionOptionButtons[1].widget.active = 1;
+  editor->buttons[6].active = 0;
+  editor->buttons[7].active = 0;
+  editor->buttons[8].active = 0;
+  editor->buttons[9].active = 0;
+  editor->buttons[10].active = 0;
+  SetWidgetPositionX(&editor->buttons[25], 32);
+  editor->buttons[25].active = 1;
+  editor->toolStep = GRAPHICS_STEP_SELECTION_DONE;
+  PlaySoundEffect(&editor->soundEffects, 8);
 }

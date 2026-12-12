@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define GetInputStateByte810 target_020059d8
 #define GetTouchHistoryEntry target_02005950
@@ -38,7 +39,7 @@ extern "C" void ConfigureWidgetPriority(u8 *, int, int);
 extern "C" void JumpToScriptLabel(void *, int, int);
 extern "C" void SetControlVisibility(u8 *, int);
 extern "C" u8 target_021cc99c[];
-extern "C" u8 target_020c97d8[];
+extern "C" u8 gTouchInput[];
 extern "C" u8 target_021cc990[];
 
 extern "C" int main_020486d4_usa_Function(u8 *self) {
@@ -66,31 +67,31 @@ extern "C" int main_020486d4_usa_Function(u8 *self) {
     int r = 0;
     if (!(((u8 *)I32(self, 0x128 + i * 8))[0x21] & 8)) {
       int s2c = 0;
-      if (U16(GetTouchPosition(target_020c97d8), 4) != 0) {
+      if (U16(GetTouchPosition(gTouchInput), 4) != 0) {
         u8 *o = (u8 *)I32(self, 0x128 + i * 8);
         if (((Fn1)VT(o, 0x2c))(o))
           s2c = 1;
       }
-      int fpv = U16(GetTouchPosition(target_020c97d8), 4) != 0;
+      int fpv = U16(GetTouchPosition(gTouchInput), 4) != 0;
       int sb = (*fl >> 5) & 1;
-      int a24 = GetInputStateByte810(target_020c97d8);
-      int a0 = GetInputStateByte811(target_020c97d8);
+      int a24 = GetInputStateByte810(gTouchInput);
+      int a0 = GetInputStateByte811(gTouchInput);
       r = GetScriptInputEvent(self, fpv, s2c, a24, a0, &b42, &b41, &b40, sb == 0, (*fl >> 4) & 1, sb);
     } else {
-      u32 n = I32(target_020c97d8, 4) + 1;
+      u32 n = I32(gTouchInput, 4) + 1;
       if (n > 0x78)
         n = 0x78;
       for (int k = n - 2; k >= 0; k--) {
         int s28 = 0;
-        if (U16(GetTouchHistoryEntry(target_020c97d8, k), 4) != 0) {
+        if (U16(GetTouchHistoryEntry(gTouchInput, k), 4) != 0) {
           u8 *o = (u8 *)I32(self, 0x128 + i * 8);
           if (((Fn2)VT(o, 0x30))(o, k))
             s28 = 1;
         }
-        int s20 = U16(GetTouchHistoryEntry(target_020c97d8, k), 4) != 0;
+        int s20 = U16(GetTouchHistoryEntry(gTouchInput, k), 4) != 0;
         int fb = (*fl >> 5) & 1;
-        int s1c = IsButtonJustPressed(target_020c97d8, k);
-        int a = IsButtonJustReleased(target_020c97d8, k);
+        int s1c = IsButtonJustPressed(gTouchInput, k);
+        int a = IsButtonJustReleased(gTouchInput, k);
         r = GetScriptInputEvent(self, s20, s28, s1c, a, &b42, &b41, &b40, fb == 0, (*fl >> 4) & 1, fb);
         if (r)
           break;
@@ -115,10 +116,10 @@ extern "C" int main_020486d4_usa_Function(u8 *self) {
     result = 0;
     break;
   }
-  if (found == -1 && self[0xd6] != 0xff && GetInputStateByte810(target_020c97d8)) {
+  if (found == -1 && self[0xd6] != 0xff && GetInputStateByte810(gTouchInput)) {
     SetControlVisibility(self, 0);
-    int y = S16(GetTouchPosition(target_020c97d8), 2);
-    int x = S16(GetTouchPosition(target_020c97d8), 0);
+    int y = S16(GetTouchPosition(gTouchInput), 2);
+    int x = S16(GetTouchPosition(gTouchInput), 0);
     u8 *o = (u8 *)I32(self, 8);
     int r = ((Fn3)VT(o, 0x3c))(o, x, y);
     SetControlVisibility(self, 1);
@@ -130,7 +131,7 @@ extern "C" int main_020486d4_usa_Function(u8 *self) {
       JumpToScriptLabel(target_021cc990, self[0xd6], 0);
     }
   }
-  if (found == -1 && flag43 && U16(GetTouchPosition(target_020c97d8), 4) != 0) {
+  if (found == -1 && flag43 && U16(GetTouchPosition(gTouchInput), 4) != 0) {
     found = 5;
     result = 1;
   }

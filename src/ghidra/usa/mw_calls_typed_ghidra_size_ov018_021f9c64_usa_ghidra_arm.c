@@ -1,36 +1,33 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChooseGeneratedRhythmPatterns ov018_021f9c64_usa_ghidra
-#define ChooseGeneratorPhrase target_021fa498
+#define ChooseGeneratorRhythm target_021fa498
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/music_editor.h"
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef int bool;
-typedef unsigned char undefined;
-extern s32 ChooseGeneratorPhrase();
+extern int ChooseGeneratorRhythm(SongGeneratorPanel *panel, int kind, int levels, int position);
 
-void ChooseGeneratedRhythmPatterns(undefined *arg0)
+/* Positions of a chord in the song, as GeneratorRhythm.flags bits. */
+#define POSITION_FIRST 1
+#define POSITION_MIDDLE 2
+#define POSITION_LAST 4
+
+/* Picks a melody rhythm for each chord (kind 0, by the chord's position
+ * in the song) and one accompaniment rhythm (kind 1, any position), all
+ * at phraseLevel. */
+void ChooseGeneratedRhythmPatterns(SongGeneratorPanel *panel)
 
 {
-  int iVar1;
-  int iVar2;
-  
-  for (iVar2 = 0; iVar2 < (int)(uint)(byte)arg0[0x350f]; iVar2 = iVar2 + 1) {
-    iVar1 = 2;
-    if (iVar2 == 0) {
-      iVar1 = 1;
-    }
-    else if (iVar2 == (byte)arg0[0x350f] - 1) {
-      iVar1 = 4;
-    }
-    iVar1 = ChooseGeneratorPhrase(arg0,0,(uint)(byte)arg0[0x350d],iVar1);
-    arg0[iVar2 + 0x3511] = (char)iVar1;
-  }
-  iVar2 = ChooseGeneratorPhrase(arg0,1,(uint)(byte)arg0[0x350d],0);
-  arg0[0x3519] = (char)iVar2;
-  return;
-}
+  int position;
+  int i;
 
+  for (i = 0; i < panel->chordCount; i++) {
+    position = POSITION_MIDDLE;
+    if (i == 0)
+      position = POSITION_FIRST;
+    else if (i == panel->chordCount - 1)
+      position = POSITION_LAST;
+    panel->melodyRhythms[i] = ChooseGeneratorRhythm(panel, 0, panel->phraseLevel, position);
+  }
+  panel->accompaniment = ChooseGeneratorRhythm(panel, 1, panel->phraseLevel, 0);
+}

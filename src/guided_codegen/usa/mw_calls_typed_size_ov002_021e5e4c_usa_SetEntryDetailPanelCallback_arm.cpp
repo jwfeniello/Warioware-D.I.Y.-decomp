@@ -1,8 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetEntryDetailPanelCallback ov002_021e5e4c_usa_SetEntryDetailPanelCallback
 #define ShowEntryScoreDigits target_021eafa8
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define StartWidgetFadeInAnimation target_02042710
+#define gScreens target_020c94f4
+#define gSaveManager target_021a2d24
 #define RefreshMenuPanelEntries target_021e73a0
 #define DrawMenuEntryBarChart target_02041490
 #define LayoutMenuPanelByMode target_02041bbc
@@ -16,9 +19,9 @@ struct Flags {
   u8 unused : 4, pending : 1, open : 1, transition : 1, locked : 1;
 };
 extern "C" {
-extern MemberCallbackRecord target_020bfc00, target_021ef7c0[];
-extern int target_020c94f4[], target_020c0b64;
-extern u8 target_021a2d24[];
+extern MemberCallbackRecord gNoCallback, target_021ef7c0[];
+extern int gScreens[], target_020c0b64;
+extern u8 gSaveManager[];
 void ShowEntryScoreDigits(u8 *, int), SetControlVisibility(u8 *, int),
     StartWidgetFadeInAnimation(u8 *), RefreshMenuPanelEntries(u8 *),
     DrawMenuEntryBarChart(u8 *, u8 *, void *, int), LayoutMenuPanelByMode(u8 *, int),
@@ -32,7 +35,7 @@ extern "C" void SetEntryDetailPanelCallback(u8 *scene,
     if (((Flags *)(scene + 0x2dc52))->locked)
       ShowEntryScoreDigits(scene, 0);
     else
-      *(MemberCallbackRecord *)(scene + 0x1620c) = target_020bfc00;
+      *(MemberCallbackRecord *)(scene + 0x1620c) = gNoCallback;
     if (selected) {
       a = target_021ef7c0[150];
       a.encodedThisAdjustment -= 112;

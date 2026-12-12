@@ -1,22 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StepSceneScroll_Slot67 ov020_021e2544_usa_scene_step
-#define StartSceneRound target_021e3cc0
+#define StepPlayBossIntro ov020_021e2544_usa_scene_step
+#define StartPlayRound target_021e3cc0
 /* NAMES END */
-#include "src/guided_codegen/usa/ov020_scene_step.h"
-typedef unsigned char u8;
-extern "C" int target_020c0b70;
-extern "C" void StartSceneRound(void *);
+#include "wwdiy/microgame_play.h"
+extern "C" void StartPlayRound(void *);
 
-extern "C" void StepSceneScroll_Slot67(SceneStepObject *obj) {
-  u8 *self = (u8 *)obj;
-  if (self[0x411d8]) {
-    obj->slot78();
+/* Step PLAY_STEP_BOSS_INTRO: the screen before the boss game. Runs
+ * updateBoss with the scene time for PLAY_BOSS_TICKS, then starts the
+ * round. */
+extern "C" void StepPlayBossIntro(MicrogamePlayScene *scene) {
+  MicrogamePlay *play = PLAY(scene);
+  if (play->paused) {
+    scene->whilePaused();
     return;
   }
-  int step = (target_020c0b70 << 12) / 120;
-  int &position = *(int *)(self + 0x411e4);
-  position += step;
-  obj->slot67(position);
-  if (position >= 0xf0000)
-    StartSceneRound(self);
+  play->time += PLAY_TICKS_PER_FRAME(gPlayTempo);
+  scene->updateBoss(play->time);
+  if (play->time >= PLAY_BOSS_TICKS * PLAY_TICK)
+    StartPlayRound(scene);
 }

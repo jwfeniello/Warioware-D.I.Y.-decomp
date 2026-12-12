@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetMenuEntryStatus main_0202a48c_usa_game_accessor
+#define GetItemStatus main_0202a48c_usa_game_accessor
 /* NAMES END */
-struct Grid { unsigned char reserved[0x950]; unsigned char cells[][95]; };
+#include "wwdiy/save.h"
 
-int GetMenuEntryStatus(struct Grid *state, int row, int column) {
-    return state->cells[row][column];
+/* Returns the status (ITEM_*) of built-in item `item` of kind `kind`. */
+int GetItemStatus(SaveRecord *save, int kind, int item) {
+    return save->itemStatus[kind][item];
 }

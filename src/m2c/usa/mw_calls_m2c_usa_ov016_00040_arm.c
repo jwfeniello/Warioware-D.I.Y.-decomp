@@ -6,8 +6,10 @@
 #define GetPaletteWidgetState ov016_021e3890_usa_m2c
 #define SetScrollScale ov016_021e4034_usa_m2c
 #define SetSpriteAnimation target_02002288
+#define gScreens target_020c94f4
 #define RequestSceneMode target_02002298
 #define SetSceneDirtyFlag target_020022b0
+#define gEditLock target_021a2c24
 #define MathOp208f764ThenConvert target_0208f6e8
 /* NAMES END */
 typedef unsigned int u32;
@@ -20,10 +22,10 @@ typedef s32 M2C_UNK;
  SetSpriteAnimation();
  RequestSceneMode();
  SetSceneDirtyFlag();
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 extern s32 target_021a2b94;
 extern s32 target_021a2b98;
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern s32 target_021a2c60;
 extern s32 target_021a2c90;
 extern s8 target_020c0b55;
@@ -48,7 +50,7 @@ void MarkField10Dirty_021e2938(void *arg0) {
 }
 
 void SetWidgetSpriteAnimation(void *arg0) {
-    switch (target_021a2c24) {
+    switch (gEditLock) {
     case 0:
         switch (target_021a2c90) {
         default:
@@ -84,9 +86,9 @@ void SetScrollScale(void *arg0) {
     s32 temp_r0;
 
     temp_r0 = MathOp208f764ThenConvert(M2C_FIELD(arg0, s32 *, 0xC6EC));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1BC) = temp_r0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1C0) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1C4) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1C8) = temp_r0;
+    M2C_FIELD(&gScreens, s32 *, 0x1BC) = temp_r0;
+    M2C_FIELD(&gScreens, s32 *, 0x1C0) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1C4) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1C8) = temp_r0;
 }
 

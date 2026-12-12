@@ -7,6 +7,7 @@
 #define LoadTransferScreenAndPrompt55d0 ov005_021f2260_usa_m2c_objects_sweep_sp2p4_args
 #define LoadTransferScreenAndPrompt56a0 ov005_021f2290_usa_m2c_objects_sweep_sp2p4_args
 #define SetTransferPanelCallback target_021fbcd8
+#define gNoCallback target_020bfc00
 #define LoadTransferScreenAssets target_021ef884
 #define StartTransferPromptAnimation target_02202800
 #define ConfigureTransferSelectionBindings target_021f9d50
@@ -28,7 +29,7 @@ M2C_UNK SetTransferPanelCallback();
 M2C_UNK SetTransferDialogText();
 M2C_UNK DisableAllTransferSlots();
 M2C_UNK StartTransferPromptAnimation();
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK gMessageBank;
 extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_022055d0;
@@ -42,20 +43,20 @@ s32 GetMessageString();
 
 void StartTransferPromptAnim5720(void *arg0) {
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205720, const Copy2 *, 0x0), 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void PlayTransferPromptSequenceA(void *arg0) {
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205718, const Copy2 *, 0x0), 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
     DisableAllTransferSlots(arg0);
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205760, const Copy2 *, 0x0), 0);
 }
 
 void ShowTransferSelectionMessage(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3) {
     target_021a2b80 = 0;
-    ConfigureTransferSelectionBindings(arg0, 1, arg1, arg2, arg3, M2C_FIELD(&target_02204fa0, const Copy2 *, 0x738), M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0), M2C_FIELD(&target_02204fa0, const Copy2 *, 0x730), M2C_FIELD(&target_02204fa0, const Copy2 *, 0x610), M2C_FIELD(&target_02204fa0, const Copy2 *, 0x720));
+    ConfigureTransferSelectionBindings(arg0, 1, arg1, arg2, arg3, M2C_FIELD(&target_02204fa0, const Copy2 *, 0x738), M2C_FIELD(&gNoCallback, const Copy2 *, 0x0), M2C_FIELD(&target_02204fa0, const Copy2 *, 0x730), M2C_FIELD(&target_02204fa0, const Copy2 *, 0x610), M2C_FIELD(&target_02204fa0, const Copy2 *, 0x720));
     SetTransferDialogText(arg0, GetMessageString(&gMessageBank, 0x7002C), 0);
 }
 

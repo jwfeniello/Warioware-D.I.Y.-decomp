@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define SetSpriteAnimationIndex target_0200aa2c
 #define IsTransferEntryIdMismatched target_021fb094
 #define IsTransferIdleFlagClear target_0220286c
@@ -17,7 +18,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02205fa0;
 extern u8 target_02203c80[];
 s32 IsTransferEntryIdMismatched(void *);
@@ -146,7 +147,7 @@ void ov005_021fb0bc_usa_boundedarrays_v0(void *arg0) {
         SetControlVisibility(arg0 + 0x307C, 1);
     }
     if (var_r9 != 0) {
-        StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, s32 *, 0), M2C_FIELD(&target_020bfc00, s32 *, 4));
+        StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, s32 *, 0), M2C_FIELD(&gNoCallback, s32 *, 4));
     }
     temp_r1_2 = M2C_FIELD(temp_r7, s16 *, 0xE);
     if ((s32) temp_r1_2 >= 0) {

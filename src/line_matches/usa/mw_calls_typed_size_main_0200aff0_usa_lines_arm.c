@@ -5,7 +5,7 @@
 #define NNS_G2dLoadImage1DMapping target_02089710
 #define FindBlockCHARAndInit target_020884bc
 #define InitThreeSlotsInvalid target_020896ec
-#define RegisterGraphicsResourceData target_02095860
+#define MI_UncompressLZ8 target_02095860
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
 /* NAMES END */
@@ -20,7 +20,7 @@ M2C_UNK FreeHeapLocked();
 M2C_UNK FindBlockCHARAndInit();
 M2C_UNK InitThreeSlotsInvalid();
 M2C_UNK NNS_G2dLoadImage1DMapping();
-M2C_UNK RegisterGraphicsResourceData();
+M2C_UNK MI_UncompressLZ8();
 u32 * LoadFile();
 u32 * AllocWithFlags();
 
@@ -34,7 +34,7 @@ void LoadSceneCharResource(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     var_r6 = LoadFile(arg1, 0);
     if (arg3 != 0) {
         temp_r0 = AllocWithFlags((u32) *var_r6 >> 8, 0);
-        RegisterGraphicsResourceData(var_r6, temp_r0);
+        MI_UncompressLZ8(var_r6, temp_r0);
         if (var_r6 != NULL) {
             FreeHeapLocked(var_r6);
         }

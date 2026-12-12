@@ -4,7 +4,7 @@
 #define SetHelpMessageByMode_021eb13c ov025_021eb13c_usa_m2c
 #define StopSound_021ef520 ov025_021ef520_usa_m2c
 #define LoadTileResourceAt target_02008fac
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffectAlt target_02005bb0
 #define SetWidgetSpritePriority target_0200a90c
 #define SetControlVisibility target_0200ea20
@@ -14,7 +14,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef s32 M2C_UNK;
 
- ApplySpriteIfEnabled();
+ PlaySoundIfEnabled();
  PlaySoundEffectAlt();
  LoadTileResourceAt();
  SetWidgetSpritePriority();
@@ -49,7 +49,7 @@ void SetHelpMessageByMode_021eb13c(s32 arg0) {
     } else {
         var_r1 = 0x1F1;
     }
-    ApplySpriteIfEnabled(arg0 + 0x411C8, var_r1);
+    PlaySoundIfEnabled(arg0 + 0x411C8, var_r1);
 }
 
 void StopSound_021ef520(s32 arg0) {

@@ -4,6 +4,7 @@
 #define UpdateSceneWidgetVisibility ov016_021e0f70_usa_m2c_records_objects_sweep_sp2p4_both
 #define SeekControlAnimationToEnd target_0200e360
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define OpenScenePaletteScreen target_021e3470
 #define SetAnimationActive target_0200ee2c
 #define OpenRecordSelectionScreen target_021e2ffc
@@ -53,7 +54,7 @@ struct Data_func_ov016_021e390c_arg0 {
     u8 field_cb0;
 };
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 u32 SeekControlAnimationToEnd();
 void SetControlVisibility();
 void SetAnimationActive();
@@ -79,7 +80,7 @@ void OpenRecordSelectionAndHideControls(struct Data_func_ov016_021e0ed0_arg0 *ar
         break;
     }
     M2C_FIELD(arg0, u32 *, 0xC6C0) = (u32) arg0->field_c6c4;
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 
 void UpdateSceneWidgetVisibility(struct Data_func_ov016_021e0f70_arg0 *arg0, void *arg1) {
@@ -101,6 +102,6 @@ void UpdateSceneWidgetVisibility(struct Data_func_ov016_021e0f70_arg0 *arg0, voi
         break;
     }
     M2C_FIELD(arg0, u32 *, 0xC6C0) = (u32) arg0->field_c6c4;
-    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 

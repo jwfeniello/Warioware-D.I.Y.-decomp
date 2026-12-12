@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResizeCanvasBuffer main_02015528_usa_recovered_operand
 #define FreeHeapLocked target_0200274c
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define MemCopy32 target_020955c4
 /* NAMES END */
 typedef unsigned int u32;
@@ -43,7 +43,7 @@ struct Data_func_0201567c_arg0 {
     u32 field_78;
 };
 s32 target_0201567c(struct Data_func_0201567c_arg0 *, s32, s32);
-void FillBufferRange(struct Data_FillBufferRange_arg0 *, s32);
+void FillCanvas(struct Data_FillBufferRange_arg0 *, s32);
 void FreeHeapLocked(void);
 void MemCopy32(u32 *, s32, u32);
 
@@ -65,7 +65,7 @@ s32 ResizeCanvasBuffer(struct Data_ResizeCanvasBuffer_arg0 *arg0) {
     }
     if (target_0201567c((struct Data_func_0201567c_arg0 *) arg0, M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x58)) != 0) {
         if ((s32) M2C_FIELD(arg0, s32 *, 0x34) >= 0x12D92) {
-            FillBufferRange((struct Data_FillBufferRange_arg0 *) arg0, M2C_FIELD(arg0, s32 *, 0x78));
+            FillCanvas((struct Data_FillBufferRange_arg0 *) arg0, M2C_FIELD(arg0, s32 *, 0x78));
             if (M2C_FIELD(arg0, s32 *, 0x6C) != 0) {
                 FreeHeapLocked();
                 M2C_FIELD(arg0, s32 *, 0x6C) = 0;

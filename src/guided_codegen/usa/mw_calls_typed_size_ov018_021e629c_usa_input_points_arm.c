@@ -1,24 +1,41 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleMusicPromptButtonNo ov018_021e629c_usa_input_points
+#define gKeyInput target_020c975c
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
-extern int target_020c975c,target_02207820;extern void ActivateButtonAndPlaySound(),AnimatePromptTextFromTable();
+/* Input state: keys at +8 are read only while the byte at +0x78 is set. */
+extern u8 gKeyInput[];
+extern MusicCallback target_02207820[]; /* member-function table */
+extern void ActivateButtonAndPlaySound(), AnimatePromptTextFromTable();
 
-void HandleMusicPromptButtonNo(void *actor,void *p){struct Point {s32 x,y;} first,second;
-u32 keys=M2C_FIELD(&target_020c975c,u8 *,120)?M2C_FIELD(&target_020c975c,u32 *,8):0;
-if ((keys&16)||(keys&1)||(keys&32)||(keys&2048))return;
-ActivateButtonAndPlaySound(actor,p,0,1,0);AnimatePromptTextFromTable(actor,p,1,0);
-first.x=M2C_FIELD(&target_02207820,s32 *,128);
-first.y=M2C_FIELD(&target_02207820,s32 *,132)-112;
-*(struct Point*)((u8*)p+108)=first;
-second.x=M2C_FIELD(&target_02207820,s32 *,296);
-second.y=M2C_FIELD(&target_02207820,s32 *,300)-112;
-*(struct Point*)((u8*)actor+148)=second;
+/* DS key bits. */
+#define KEY_A 0x1
+#define KEY_RIGHT 0x10
+#define KEY_LEFT 0x20
+#define KEY_Y 0x800
+
+/* Touch handler of the "No" button of a music editor prompt; ignored
+ * while A, Right, Left or Y is pressed. Presses the button, gives it
+ * table entry 16 as its callback6C and gives the scene entry 37 as
+ * its callback94 (both as handlers of the base class at 0x38). */
+void HandleMusicPromptButtonNo(NoteEditor *editor, MusicWidget *button) {
+    MusicCallback first, second;
+    u32 keys = gKeyInput[0x78] ? *(u32 *)(gKeyInput + 8) : 0;
+    if ((keys & KEY_RIGHT) || (keys & KEY_A) || (keys & KEY_LEFT) || (keys & KEY_Y))
+        return;
+    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+    AnimatePromptTextFromTable(editor, button, 1, 0);
+    first.word[0] = target_02207820[16].word[0];
+    first.word[1] = target_02207820[16].word[1] - 112;
+    button->callback6C = first;
+    second.word[0] = target_02207820[37].word[0];
+    second.word[1] = target_02207820[37].word[1] - 112;
+    editor->callback94 = second;
 }

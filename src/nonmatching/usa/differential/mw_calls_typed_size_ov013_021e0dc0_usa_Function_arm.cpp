@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define InitTrackEntries target_0202e688
+#define InitBlankMusicPattern target_0202e688
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetEntryAnimation target_02011960
 #define InitTempoTiming target_020346e8
@@ -23,7 +23,7 @@ typedef unsigned char u8;
 #define H(p) (*(u16 *)(p))
 
 extern "C" {
-void InitTrackEntries(...);
+void InitBlankMusicPattern(...);
 void SetControlVisibility(...);
 void SetSpriteAnimationIndex(...);
 void MoveWidgetToAbsolutePositionAlt(...);
@@ -46,7 +46,7 @@ void ov013_021e0dc0_usa_Function(void *self)
     u8 *a = P(0x30c8);
     u8 *b = P(0x7a40);
     for (i = 0; i < 0x18; i++)
-        InitTrackEntries(g + 0x107 + i * 0x114);
+        InitBlankMusicPattern(g + 0x107 + i * 0x114);
     g[0x100] = 0;
     g[0x101] = 6;
     g[0x102] = 0x18;

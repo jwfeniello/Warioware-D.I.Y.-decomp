@@ -1,14 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RenderRulePreviewLayers ov015_021e1860_usa_RenderRulePreviewLayers
+#define gSaveManagerHigh target_021cad24
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define DrawScaledObjectFrame target_0202ce24
 #define GetRuleFrameEntry target_021e1a2c
 #define CopyObjectFrameTilesToCanvas target_0202cf38
 #define SampleRuleBackgroundPreview target_021e16e8
-#define DrawGlyphWithDefault target_01ff8724
+#define CopyCanvasToVram target_01ff8724
 #define GetSpriteTileNumber target_0200aa84
 #define GetOffset100 target_02031490
 #define GetTiledPixelAddress_0200811c target_0200811c
@@ -23,12 +24,12 @@ struct Frame {
   short x, y, w, h;
 };
 extern "C" {
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 void ConstructImageBuffer(Canvas *), DestructImageBuffer(Canvas *),
-    InitCanvasSurface(Canvas *, int, int), FillBufferRange(Canvas *, int),
+    InitCanvasSurface(Canvas *, int, int), FillCanvas(Canvas *, int),
     DrawScaledObjectFrame(u8 *, Canvas *, int, int, int, int, int, int, int, int),
     SampleRuleBackgroundPreview(u8 *, u8 *, Canvas *, int, int, int, int, int),
-    DrawGlyphWithDefault(Canvas *, int, int);
+    CopyCanvasToVram(Canvas *, int, int);
 int GetSpriteTileNumber(u8 *);
 }
 extern "C" {
@@ -54,8 +55,8 @@ extern "C" void RenderRulePreviewLayers(u8 *s, int slot) {
     Canvas c;
     ConstructImageBuffer(&c);
     InitCanvasSurface(&c, w / 8, h / 8);
-    FillBufferRange(&c, 0);
-    u8 **owner = (u8 **)(target_021cad24 + 0xb2c);
+    FillCanvas(&c, 0);
+    u8 **owner = (u8 **)(gSaveManagerHigh + 0xb2c);
     DrawScaledObjectFrame(*owner, &c, f->object, f->animation, f->frame, f->x, f->y,
                     f->w, f->h, 1);
     for (i = 0; i < 9; i++) {

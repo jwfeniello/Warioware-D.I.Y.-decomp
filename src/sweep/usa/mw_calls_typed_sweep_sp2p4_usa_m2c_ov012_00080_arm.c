@@ -10,6 +10,7 @@
 #define SetControlPositionAndRefresh target_0200ef44
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define GetSpriteTileOffsetForEngine target_020168f8
+#define gSaveManagerHigh target_021cad24
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
@@ -36,7 +37,7 @@ typedef s32 M2C_UNK;
  GetSpriteTileOffsetForEngine();
  LoadObjectPreviewFrames();
  SetCreationCapacitySprite();
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 target_021a2ca8;
 extern s32 target_021a2cb4;
 s32 HasBackgroundPixels();
@@ -62,7 +63,7 @@ void LoadCreationObjectPreview(void *arg0) {
     switch (temp_r0) {
     case 0:
         if (target_021a2ca8 == 0) {
-            if (HasBackgroundPixels(M2C_FIELD(&target_021cad24, s32 *, 0xB2C)) == 0) {
+            if (HasBackgroundPixels(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C)) == 0) {
                 return;
             }
             M2C_FIELD(arg0, void **, 0x1E82C) = (void *) (arg0 + 0x25A0);
@@ -136,6 +137,6 @@ void RefreshCreationPreviewWidgets(void *arg0) {
         var_r1 = 0;
     }
     M2C_FIELD(arg0, u8 *, 0xD720) = (u8) ((M2C_FIELD(arg0, u8 *, 0xD720) & ~1) | (var_r1 & 1));
-    SetCreationCapacitySprite(arg0, GetFreeObjectTileCount(M2C_FIELD(&target_021cad24, s32 *, 0xB2C)));
+    SetCreationCapacitySprite(arg0, GetFreeObjectTileCount(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C)));
 }
 

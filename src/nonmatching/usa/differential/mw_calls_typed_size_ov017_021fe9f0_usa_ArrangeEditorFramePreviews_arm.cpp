@@ -1,12 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ArrangeEditorFramePreviews ov017_021fe9f0_usa_ArrangeEditorFramePreviews
+#define gGraphicsSelectorObject target_021a2ba4
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gNoCallback target_020bfc00
 #define StartWidgetMotion target_0200d78c
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define CountObjectAnimations target_02031408
-#define GetObjectAnimationByte16 target_02031458
-#define GetObjectAnimationByte15 target_020310a4
+#define GetObjectArtFrameCount target_02031458
+#define GetObjectArtRate target_020310a4
 #define _s32_div_f target_020b3f68
 #define UpdateAnimationTimer target_0200d814
 /* NAMES END */
@@ -18,14 +20,14 @@ typedef int s32;
 
 extern "C" {
 extern u8 *target_021cb850;
-extern s32 target_021a2ba4;
-extern u32 target_020bfc00[];
+extern s32 gGraphicsSelectorObject;
+extern u32 gNoCallback[];
 extern u32 target_02205524[];
 extern s32 target_022010b8[];
-int GetObjectAnimationByte(u8 *ctx, int a);
+int GetObjectSize(u8 *ctx, int a);
 int CountObjectAnimations(u8 *ctx, int a);
-int GetObjectAnimationByte16(u8 *ctx, int a, int b);
-int GetObjectAnimationByte15(u8 *ctx, int a, int b);
+int GetObjectArtFrameCount(u8 *ctx, int a, int b);
+int GetObjectArtRate(u8 *ctx, int a, int b);
 int _s32_div_f(int a, int b);
 void SetControlVisibility(u8 *obj, int visible);
 void SetSpriteAnimationIndex(u8 *obj, s16 v);
@@ -39,13 +41,13 @@ extern "C" void ArrangeEditorFramePreviews(u8 *self)
 {
     int size, count, shown, i, j, frames;
 
-    if (target_021a2ba4 == -1) {
+    if (gGraphicsSelectorObject == -1) {
         SetControlVisibility(self + 0xc3b8, 0);
         return;
     }
     SetControlVisibility(self + 0xc3b8, 1);
-    size = GetObjectAnimationByte(target_021cb850, target_021a2ba4);
-    count = CountObjectAnimations(target_021cb850, target_021a2ba4);
+    size = GetObjectSize(target_021cb850, gGraphicsSelectorObject);
+    count = CountObjectAnimations(target_021cb850, gGraphicsSelectorObject);
     shown = 0;
     for (i = 0; i < 4; i++) {
         u8 *panel = self + 0xc490 + i * 0xd8;
@@ -55,9 +57,9 @@ extern "C" void ArrangeEditorFramePreviews(u8 *self)
         int x, y;
 
         SetControlVisibility(panel, 0);
-        FLD(widget, 0xa4, u32) = target_020bfc00[0];
-        FLD(widget, 0xa8, u32) = target_020bfc00[1];
-        frames = GetObjectAnimationByte16(target_021cb850, target_021a2ba4, i);
+        FLD(widget, 0xa4, u32) = gNoCallback[0];
+        FLD(widget, 0xa8, u32) = gNoCallback[1];
+        frames = GetObjectArtFrameCount(target_021cb850, gGraphicsSelectorObject, i);
         if (frames == 0) continue;
 
         SetSpriteAnimationIndex(icons + 0xc8, 0x8a);
@@ -74,7 +76,7 @@ extern "C" void ArrangeEditorFramePreviews(u8 *self)
         UpdateAnimationTimer(widget + 0x24);
         widget[0x2c] |= 2;
         FLD(widget, 0x30, s32) = _s32_div_f(
-            0x1000000, target_022010b8[GetObjectAnimationByte15(target_021cb850, target_021a2ba4, i)]);
+            0x1000000, target_022010b8[GetObjectArtRate(target_021cb850, gGraphicsSelectorObject, i)]);
         StartWidgetMotion(widget + 0x24, 0, -1, 0, 0, 0, 1);
         for (j = 0; j < frames; j++) StartWidgetMotion(widget + 0x24, (u16)(j + 1), -1, 0, 0, 0, 9);
         FLD(widget, 0x58, u8 *) = self != 0 ? self + 0x38 : 0;

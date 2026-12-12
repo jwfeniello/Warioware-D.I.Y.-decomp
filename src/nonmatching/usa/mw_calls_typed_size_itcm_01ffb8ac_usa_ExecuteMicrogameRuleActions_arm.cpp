@@ -3,6 +3,8 @@
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define _s32_div_f target_020b3f68
 #define ComputeObjectVectorLength target_01ff909c
+#define gMicrogameSpeeds target_020b7d28
+#define FX_SinCosTable_ target_020ba9c0
 /* NAMES END */
 // Runs the actions of one object's rule once its conditions are met.
 //
@@ -38,8 +40,8 @@ int RandomRangeInclusive_01ff80b4(RandomState *, int, int), _s32_div_f(int, int)
 void target_01ffd5a8(MicrogameRuntime *, int, int, int, int, int, int, int),
     target_01ffd420(MicrogameRuntime *, int, int),
     target_01ffd948(MicrogameRuntime *, int);
-extern int target_020b7d28[];
-extern short target_020ba9c0[][2];
+extern int gMicrogameSpeeds[];
+extern short FX_SinCosTable_[][2];
 }
 #define RandomRange RandomRangeInclusive_01ff80b4            // (random, low, high), inclusive
 #define Divide _s32_div_f                 // CodeWarrior signed division
@@ -48,8 +50,8 @@ extern short target_020ba9c0[][2];
 #define PlaceMicrogameObjectInRegion target_01ffd5a8
 #define UpdateAttachedObjectPositions target_01ffd420
 #define StartMicrogameBoundedMotion target_01ffd948
-#define SpeedTable target_020b7d28             // pixels per frame (4.12) by speed setting
-#define FX_SinCosTable target_020ba9c0         // NitroSDK: {sin, cos} per 1/4096 turn
+#define SpeedTable gMicrogameSpeeds             // pixels per frame (4.12) by speed setting
+#define FX_SinCosTable FX_SinCosTable_         // NitroSDK: {sin, cos} per 1/4096 turn
 
 #define FX_PI 0x3243                           // pi in 4.12 fixed point
 

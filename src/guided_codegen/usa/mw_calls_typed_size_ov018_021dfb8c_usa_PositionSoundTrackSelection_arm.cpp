@@ -3,22 +3,26 @@
 #define SelectTrackInstrument target_021defe8
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 extern "C" {
-extern u8 target_02207820[];
-void SelectTrackInstrument(u8 *, u8 *);
+extern MusicCallback target_02207820[]; /* member-function table */
+void SelectTrackInstrument(MusicInstrumentPicker *, MusicWidget *);
 }
 
-extern "C" void PositionSoundTrackSelection(u8 *s, u8 *w) {
-  int x, y;
-  if (*(int *)(s + 0x8270) != 4) {
-    SelectTrackInstrument(s, s + 0x458 + ((s[0x8275] % 8) + 10) * 0x170);
-    x = *(int *)(target_02207820 + 0x290);
-    y = *(int *)(target_02207820 + 0x294);
+/* Chooses the button of instrument8275 on the page of the track
+ * (SelectTrackInstrument) and gives `widget` a callbackA4 from the table:
+ * entry 82 for a melodic track, 38 for the rhythm track. */
+extern "C" void PositionSoundTrackSelection(MusicInstrumentPicker *picker, MusicWidget *widget) {
+  int function, adjust;
+  if (picker->track != MUSIC_RHYTHM_TRACK) {
+    SelectTrackInstrument(picker, &picker->widgets458[picker->instrument8275 % 8 + 10]);
+    function = target_02207820[82].word[0];
+    adjust = target_02207820[82].word[1];
   } else {
-    SelectTrackInstrument(s, s + 0x3eb0 + ((s[0x8275] % 8) + 1) * 0x170);
-    x = *(int *)(target_02207820 + 0x130);
-    y = *(int *)(target_02207820 + 0x134);
+    SelectTrackInstrument(picker, &picker->widgets3EB0[picker->instrument8275 % 8 + 1]);
+    function = target_02207820[38].word[0];
+    adjust = target_02207820[38].word[1];
   }
-  *(int *)(w + 0xa4) = x;
-  *(int *)(w + 0xa8) = y;
+  widget->callbackA4.word[0] = function;
+  widget->callbackA4.word[1] = adjust;
 }

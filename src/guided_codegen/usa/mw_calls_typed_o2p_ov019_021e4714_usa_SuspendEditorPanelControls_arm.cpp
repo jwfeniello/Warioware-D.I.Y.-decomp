@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SuspendEditorPanelControls ov019_021e4714_usa_SuspendEditorPanelControls
 #define SetAnimationActive target_0200ee2c
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define StopSoundHandle_02005be0 target_02005be0
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
@@ -8,12 +9,14 @@
 #define HideEditorPanelWithMotion target_02039864
 #define FillTilemapRange target_02008e20
 #define SetAnimationCallback target_0200ee5c
+#define SetupSuspendPanelSlide target_02202e2c
 #define GetEditorToolbarOffset target_02203634
+#define gSaveManagerHigh target_021cad24
 #define SetEntryAnimation target_02011960
 #define IsObjectRuleSlotUsed target_02030a34
 #define ResetEditorIdleTimer target_02039d3c
+#define gBgLayers target_021a0ad0
 #define InvalidateEditorListItems target_021fc764
-#define SetupSuspendPanelSlide target_02202e2c
 #define SlideEditorControl_02202ecc target_02202ecc
 #define PositionEditorPanel_0220421c target_0220421c
 #define PositionEditorPanel_02204278 target_02204278
@@ -23,139 +26,148 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef int s32;
-#define M2C_FIELD(ptr, t, k) (*(t)((u8 *)(ptr) + (k)))
+#include "wwdiy/microgame_editor.h"
+/* The edited game, read from data_021cad24 + 0xB2C as the retail
+ * relocation does (the same word as CurrentGame, 021cb850). */
+#define EDITED_GAME (*(void **)((u8 *)&gSaveManagerHigh + 0xB2C))
 extern "C" {
-extern MemberCallbackRecord target_020bfc00, target_0220b5e0[];
-int StopSoundHandle_02005be0(u8 *, int);
+/* The empty callback and the editor's member callbacks. */
+extern MemberCallbackRecord gNoCallback, target_0220b5e0[];
+int StopSoundHandle_02005be0(void *, int);
 int FillTilemapRange(void *, int);
-int SetControlVisibility(u8 *, int);
-int SetAnimationActive(u8 *, int);
-int SetAnimationCallback(u8 *, int, MemberCallbackRecord);
-int MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int);
-int SetEntryAnimation(u8 *, int, int);
+int SetControlVisibility(void *, int);
+int SetAnimationActive(void *, int);
+int SetAnimationCallback(void *, int, MemberCallbackRecord);
+int MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+int SetEntryAnimation(void *, int, int);
 int IsObjectRuleSlotUsed(void *, int, int);
-int ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int);
-int HideEditorPanelWithMotion(u8 *);
-int ResetEditorIdleTimer(u8 *);
-extern int target_021a0ad0;
+int ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int);
+int HideEditorPanelWithMotion(MicrogameEditor *);
+int ResetEditorIdleTimer(MicrogameEditor *);
+extern int gBgLayers;   /* main-screen tile layers */
 extern int target_021a0b0c;
-extern int target_021cad24;
-int InvalidateEditorListItems(u8 *);
-int SetupSuspendPanelSlide(u8 *, u8 *);
+extern int gSaveManagerHigh;
+int InvalidateEditorListItems(MicrogameEditor *);
+int SetupSuspendPanelSlide(MicrogameEditor *, EditorPanel *);
 int SlideEditorControl_02202ecc(...);
-int GetEditorToolbarOffset(u8 *);
-int PositionEditorPanel_0220421c(u8 *, MemberCallbackRecord);
-int PositionEditorPanel_02204278(u8 *, MemberCallbackRecord);
-int SetEditorInputMode1(u8 *);
-int SetEditorBlendMode1(u8 *);
+int GetEditorToolbarOffset(MicrogameEditor *);
+int PositionEditorPanel_0220421c(MicrogameEditor *, MemberCallbackRecord);
+int PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord);
+int SetEditorInputMode1(MicrogameEditor *);
+int SetEditorBlendMode1(MicrogameEditor *);
 }
+/* Callback `i` of the table as a member of the scene control at 0x38:
+ * the this adjustment is stored doubled, so 2 x 0x38 = 112. */
 static inline MemberCallbackRecord adjustedCallback(int i) {
   MemberCallbackRecord c = target_0220b5e0[i];
   c.encodedThisAdjustment -= 112;
   return c;
 }
-struct PanelState {
-  u8 gap177968[1840];
-  int mode;
-  u8 gap178028[56];
-  int slotIndex;
-  u8 gap178196[164];
-  int selectedObject;
-  u8 gap178256[56];
-  int savedPosition;
-  u8 gap178264[4];
-  int scrollPosition;
-};
 
-extern "C" void SuspendEditorPanelControls(u8 *editor,
-                                                              u8 *panel) {
+/* The close button of the current view: animates it, starts a panel
+ * transition (CONTROL_BUSY on the scene control) and stops sound29E0.
+ * In the object view (EDITOR_TOP) it slides firstTabPanel to (0, 0) with
+ * callback 130 for its arrival, slides previewPanel off the bottom (y 192),
+ * deactivates most
+ * toolbar controls (2 only when the chosen object exists, 8 only when it
+ * does not), panels 55E8 and 63B0, hides firstTabPanel, objectPanel and
+ * toolbar controls 26 and 27, and clears both main-screen tile layers. In
+ * the rule list (EDITOR_OBJECT_RULE, EDITOR_WIN_GROUP) it slides rulePanel
+ * away (SetupSuspendPanelSlide), objectInfoPanel off the right edge and
+ * previewPanel to y 147, and deactivates toolbar controls 19-22, 2 and (for win
+ * groups or a rule other than 0) 3. In the rule items (EDITOR_RULE_ITEM,
+ * EDITOR_WIN_CONDITION) it saves the list scroll, slides ruleItemPanel
+ * and objectInfoPanel away, deactivates sceneControlC84 and toolbar
+ * controls 19-22, and marks the list items for redrawing. Always resets
+ * the idle timer. */
+extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
+                                           void *panel) {
 
   s32 occupied;
   s32 empty;
 
-  if (IsObjectRuleSlotUsed(M2C_FIELD(&target_021cad24, void **, 0xB2C),
-                      ((PanelState *)(editor + 0x2b000))->selectedObject,
+  if (IsObjectRuleSlotUsed(EDITED_GAME,
+                      editor->chosenObject,
                       0) == 0) {
     empty = 1;
   } else {
     empty = 0;
   }
-  switch (((PanelState *)(editor + 0x2b000))->mode) {
-  case 0x0:
+  switch (editor->state.current) {
+  case EDITOR_TOP:
     ActivateButtonAndPlaySound(editor, panel, 0, 1, 0);
-    M2C_FIELD(editor, u8 *, 0x58) = (u8)(M2C_FIELD(editor, u8 *, 0x58) | 0x80);
-    StopSoundHandle_02005be0(editor + 0x29E0, 0);
-    MoveWidgetToAbsolutePositionAlt(editor + 0x7BC8, 0, 0, 8, 4);
-    *(MemberCallbackRecord *)(editor + 0x7c7c) = adjustedCallback(130);
-    PositionEditorPanel_02204278(editor, target_020bfc00);
-    SetAnimationActive(editor + 0x2AC8, 0);
-    SetAnimationActive(editor + 0x2C38, 0);
-    SetAnimationActive(editor + 0x3088, 0);
-    SetAnimationActive(editor + 0x31F8, 0);
+    editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
+    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    MoveWidgetToAbsolutePositionAlt(&editor->firstTabPanel, 0, 0, 8, 4);
+    *(MemberCallbackRecord *)&editor->firstTabPanel.onFinish = adjustedCallback(130);
+    PositionEditorPanel_02204278(editor, gNoCallback);
+    SetAnimationActive(&editor->controls2AC8[0], 0);
+    SetAnimationActive(&editor->controls2AC8[1], 0);
+    SetAnimationActive(&editor->controls2AC8[4], 0);
+    SetAnimationActive(&editor->controls2AC8[5], 0);
     if (empty == 0) {
       occupied = 1;
     } else {
       occupied = 0;
     }
-    SetAnimationActive(editor + 0x2DA8, occupied);
-    SetAnimationActive(editor + 0x3648, empty);
-    SetAnimationActive(editor + 0x3D78, 0);
-    SetAnimationActive(editor + 0x4618, 0);
-    SetAnimationActive(editor + 0x4788, 0);
-    SetAnimationActive(editor + 0x48F8, 0);
-    SetAnimationActive(editor + 0x4A68, 0);
-    SetAnimationActive(editor + 0x4BD8, 0);
-    SetAnimationActive(editor + 0x4D48, 0);
-    SetAnimationActive(editor + 0x4EB8, 0);
-    SetAnimationActive(editor + 0x55E8, 0);
-    SetAnimationActive(editor + 0x63B0, 0);
-    SetEntryAnimation(editor + 0x2DA8, 0, 0);
+    SetAnimationActive(&editor->controls2AC8[2], occupied);
+    SetAnimationActive(&editor->controls2AC8[8], empty);
+    SetAnimationActive(&editor->controls2AC8[13], 0);
+    SetAnimationActive(&editor->controls2AC8[19], 0);
+    SetAnimationActive(&editor->controls2AC8[20], 0);
+    SetAnimationActive(&editor->controls2AC8[21], 0);
+    SetAnimationActive(&editor->controls2AC8[22], 0);
+    SetAnimationActive(&editor->controls2AC8[23], 0);
+    SetAnimationActive(&editor->controls2AC8[24], 0);
+    SetAnimationActive(&editor->controls2AC8[25], 0);
+    SetAnimationActive(&editor->panel55E8, 0);
+    SetAnimationActive(&editor->panel63B0, 0);
+    SetEntryAnimation(&editor->controls2AC8[2], 0, 0);
     HideEditorPanelWithMotion(editor);
-    SetControlVisibility(editor + 0x7BC8, 0);
-    SetControlVisibility(editor + 0xA9F8, 0);
-    SetControlVisibility(editor + 0x5028, 0);
-    SetControlVisibility(editor + 0x5198, 0);
-    FillTilemapRange(&target_021a0ad0, 0);
+    SetControlVisibility(&editor->firstTabPanel, 0);
+    SetControlVisibility(&editor->objectPanel, 0);
+    SetControlVisibility(&editor->controls2AC8[26], 0);
+    SetControlVisibility(&editor->controls2AC8[27], 0);
+    FillTilemapRange(&gBgLayers, 0);
     FillTilemapRange(&target_021a0b0c, 0);
     break;
-  case 0x40:
-  case 0x1:
+  case EDITOR_WIN_GROUP:
+  case EDITOR_OBJECT_RULE:
     ActivateButtonAndPlaySound(editor, panel, 0, 1, 0);
-    M2C_FIELD(editor, u8 *, 0x58) = (u8)(M2C_FIELD(editor, u8 *, 0x58) | 0x80);
-    StopSoundHandle_02005be0(editor + 0x29E0, 0);
+    editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
+    StopSoundHandle_02005be0(editor->sound29E0, 0);
     SetEditorInputMode1(editor);
-    SetupSuspendPanelSlide(editor, editor + 0x147E0);
-    MoveWidgetToAbsolutePositionAlt(editor + 0xD8D0, 0x100, GetEditorToolbarOffset(editor), 8, 4);
-    SetAnimationCallback(editor + 0xD8D0, 0, target_020bfc00);
-    PositionEditorPanel_0220421c(editor, target_020bfc00);
+    SetupSuspendPanelSlide(editor, &editor->rulePanel);
+    MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
+    SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
+    PositionEditorPanel_0220421c(editor, gNoCallback);
     HideEditorPanelWithMotion(editor);
-    SetAnimationActive(editor + 0x4618, 0);
-    SetAnimationActive(editor + 0x4788, 0);
-    SetAnimationActive(editor + 0x48F8, 0);
-    SetAnimationActive(editor + 0x4A68, 0);
-    SetAnimationActive(editor + 0x2DA8, 0);
-    if ((((PanelState *)(editor + 0x2b000))->mode == 0x40) ||
-        (((PanelState *)(editor + 0x2b000))->slotIndex != 0)) {
-      SetAnimationActive(editor + 0x2F18, 0);
+    SetAnimationActive(&editor->controls2AC8[19], 0);
+    SetAnimationActive(&editor->controls2AC8[20], 0);
+    SetAnimationActive(&editor->controls2AC8[21], 0);
+    SetAnimationActive(&editor->controls2AC8[22], 0);
+    SetAnimationActive(&editor->controls2AC8[2], 0);
+    if ((editor->state.current == EDITOR_WIN_GROUP) ||
+        (editor->rule != 0)) {
+      SetAnimationActive(&editor->controls2AC8[3], 0);
     }
     break;
-  case 0x41:
-  case 0xD:
+  case EDITOR_WIN_CONDITION:
+  case EDITOR_RULE_ITEM:
     ActivateButtonAndPlaySound(editor, panel, 0, 1, 0);
-    M2C_FIELD(editor, u8 *, 0x58) = (u8)(M2C_FIELD(editor, u8 *, 0x58) | 0x80);
-    StopSoundHandle_02005be0(editor + 0x29E0, 0);
-    ((PanelState *)(editor + 0x2b000))->savedPosition =
-        (s32)((PanelState *)(editor + 0x2b000))->scrollPosition;
+    editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
+    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    editor->savedListScroll = (s32)editor->listScroll;
     SetEditorBlendMode1(editor);
-    SlideEditorControl_02202ecc(editor, editor + 0x15438);
-    MoveWidgetToAbsolutePositionAlt(editor + 0xD8D0, 0x100, GetEditorToolbarOffset(editor), 8, 4);
-    SetAnimationCallback(editor + 0xD8D0, 0, target_020bfc00);
-    SetAnimationActive(editor + 0xC84, 0);
+    SlideEditorControl_02202ecc(editor, &editor->ruleItemPanel);
+    MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
+    SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
+    SetAnimationActive(&editor->sceneControlC84, 0);
     HideEditorPanelWithMotion(editor);
-    SetAnimationActive(editor + 0x4618, 0);
-    SetAnimationActive(editor + 0x4788, 0);
-    SetAnimationActive(editor + 0x48F8, 0);
-    SetAnimationActive(editor + 0x4A68, 0);
+    SetAnimationActive(&editor->controls2AC8[19], 0);
+    SetAnimationActive(&editor->controls2AC8[20], 0);
+    SetAnimationActive(&editor->controls2AC8[21], 0);
+    SetAnimationActive(&editor->controls2AC8[22], 0);
     InvalidateEditorListItems(editor);
     break;
   }

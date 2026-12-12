@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureWidgetPriority main_0200fab4_usa_ConfigureWidgetPriority
+#define gNoCallback target_020bfc00
 #define DynamicCast target_020b6384
 #define SetWidgetSpritePriority target_0200a90c
 /* NAMES END */
@@ -14,7 +15,7 @@ struct Enabled {
 };
 extern "C" {
 extern char target_020c0544[], target_020c0588[];
-extern Callback target_020c050c, target_020bfc00;
+extern Callback target_020c050c, gNoCallback;
 u8 *DynamicCast(void *, void *, void *, int);
 void SetWidgetSpritePriority(void *);
 }
@@ -34,6 +35,6 @@ extern "C" void ConfigureWidgetPriority(u8 *obj, int enable,
     *(Callback *)(w + 0x5c) = target_020c050c;
   } else {
     ((Enabled *)(w + 0xdf))->enabled = 0;
-    *(Callback *)(w + 0x5c) = target_020bfc00;
+    *(Callback *)(w + 0x5c) = gNoCallback;
   }
 }

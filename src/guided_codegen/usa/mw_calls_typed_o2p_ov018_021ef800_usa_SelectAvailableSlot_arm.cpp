@@ -1,49 +1,36 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectAvailableSlot ov018_021ef800_usa_SelectAvailableSlot
 #define gMusicSong target_021a2c1c
-#define InitTempoTiming target_020346e8
-#define IsSoundPatternInactive_021ed3c8 target_021ed3c8
-#define SetSoundEditorMode target_021f66a4
+#define IsPatternInUse target_021ed3c8
+#define SetArrangementMode target_021f66a4
 #define SelectArrangementSlot target_021f6df4
-#define SelectSoundPattern target_021f6550
-#define gMusicEditSong target_021a2c50
-#define gMusicEditPatternIndex target_021a2bac
-#define gMusicEditTrack target_021a2c48
-#define SetWidgetTextFromTable target_02037c78
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define ApplyTrackVolumeToChannel target_021ebce4
-#define PlaySoundEffect target_02005ba4
-#define SetSpriteAnimationIndex target_0200aa2c
-#define SetControlVisibility target_0200ea20
+#define MoveArrangementPlaybackToSlot target_021f6550
+#define InitTempoTiming target_020346e8
 /* NAMES END */
 typedef unsigned char u8;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 extern "C" {
-extern u8 *gMusicEditSong, target_0220ad1c[];
 extern MusicSong *gMusicSong;
-extern int gMusicEditPatternIndex, gMusicEditTrack;
-void SetWidgetTextFromTable(u8 *, u8 *, int),
-    MoveWidgetToAbsolutePositionAlt(u8 *, short, short, int, int), ApplyTrackVolumeToChannel(u8 *, int),
-    PlaySoundEffect(u8 *, int), SetSoundEditorMode(u8 *, int),
-    SelectArrangementSlot(u8 *, int, int), SelectSoundPattern(u8 *, int),
-    InitTempoTiming(u8 *, int), SetSpriteAnimationIndex(u8 *, int),
-    SetControlVisibility(u8 *, int);
-int IsSoundPatternInactive_021ed3c8(MusicSong *, int);
+void SetArrangementMode(ArrangementScene *, int), SelectArrangementSlot(ArrangementScene *, int, int),
+    MoveArrangementPlaybackToSlot(ArrangementScene *, int), InitTempoTiming(MusicTiming *, int);
+int IsPatternInUse(MusicSong *, int);
 }
-/* Switches the editor to mode 2 and selects the first arrangement slot whose
- * pattern IsSoundPatternInactive_021ed3c8 does not report (selecting its
- * pattern; InitTempoTiming gets slot * 32, probably its first step), then clears
- * flag 0x80 of editor byte 0x58. */
-extern "C" void SelectAvailableSlot(u8 *editor) {
-  SetSoundEditorMode(editor, 2);
-  /* gMusicSong is re-read through a volatile access to match. */
-  for (int i = 0; i < (u8)(*(MusicSong *volatile *)&gMusicSong)->pattern_slots; i++) {
-    if (!IsSoundPatternInactive_021ed3c8(gMusicSong, i)) {
-      SelectArrangementSlot(editor, i, 0);
-      SelectSoundPattern(editor, i);
-      InitTempoTiming(editor + 0x1c5e4, i * MUSIC_STEPS);
+
+/* Switches to ARRANGE_BAR_SELECTED and selects the first slot whose pattern
+ * is blank (IsPatternInUse returns 0 only for a blank
+ * pattern): selects the slot and its pattern and moves the playback timing
+ * to the slot's first step. Then clears bit 7 of flags58. */
+extern "C" void SelectAvailableSlot(ArrangementScene *scene) {
+  SetArrangementMode(scene, ARRANGE_BAR_SELECTED);
+  /* gMusicSong is re-read through a volatile access; a plain read compiles
+   * differently. */
+  for (int slot = 0; slot < (u8)(*(MusicSong *volatile *)&gMusicSong)->pattern_slots; slot++) {
+    if (!IsPatternInUse(gMusicSong, slot)) {
+      SelectArrangementSlot(scene, slot, 0);
+      MoveArrangementPlaybackToSlot(scene, slot);
+      InitTempoTiming(&scene->timing, slot * MUSIC_STEPS);
       break;
     }
   }
-  editor[0x58] &= ~0x80;
+  scene->flags58 &= ~0x80;
 }

@@ -2,12 +2,12 @@
 #define UpdateRecordPlaybackClock ov007_021e3468_usa_UpdateRecordPlaybackClock
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define ComputeRecordTempoValue target_02031e90
+#define GetSongLengthSeconds target_02031e90
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short);
-int ComputeRecordTempoValue(u8 *);
+int GetSongLengthSeconds(u8 *);
 }
 
 extern "C" void UpdateRecordPlaybackClock(u8 *s) {
@@ -20,8 +20,8 @@ extern "C" void UpdateRecordPlaybackClock(u8 *s) {
     return;
   }
   int seconds = (*(int *)(s + 0x11f28) / ((record[257] + 6) * 341)) / 60;
-  if (seconds > ComputeRecordTempoValue(record + 256))
-    seconds = ComputeRecordTempoValue((*(u8 **)(s + 0x11fb0)) + 256);
+  if (seconds > GetSongLengthSeconds(record + 256))
+    seconds = GetSongLengthSeconds((*(u8 **)(s + 0x11fb0)) + 256);
   int overrideTime = *(int *)(s + 0x11f30);
   if (overrideTime) {
     seconds = (overrideTime / 4096) / 60 + 1;

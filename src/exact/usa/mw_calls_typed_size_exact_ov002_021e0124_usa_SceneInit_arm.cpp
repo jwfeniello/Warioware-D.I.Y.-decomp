@@ -1,7 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. ov002 scene object initialisation. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SceneInit_021e0124 ov002_021e0124_usa_SceneInit
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
+#define gBgLayers target_021a0ad0
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadScreenTilemap target_02009380
 #define SetControlOffsetYAndRefresh target_0200f67c
@@ -13,6 +15,7 @@
 #define LoadAndRegisterTextureFile target_0200b360
 #define SetSpriteAnimParams target_020118bc
 #define SetWidgetPositionY target_0200f610
+#define gPalettes target_021a0a6c
 #define LoadMessageBank target_0200c2e0
 #define LoadTwoResources target_0200136c
 #define ConfigureMenuWidget target_02040a8c
@@ -25,7 +28,7 @@
 #define gMessageBank target_021a2760
 #define ReleaseSceneResources_021e1964 target_021e1964
 #define InitializeScenePromptControls target_02035678
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define AllocDynamicBuffer target_02007994
 #define LoadSceneResourceDefault target_02007a58
 #define LoadCharacterGraphicsFile target_020088e0
@@ -63,6 +66,8 @@
 #define InitSceneScriptControls target_02039d9c
 #define InitSceneScriptSpriteControl target_02046ca8
 #define StartMenuZoom target_021eb2c8
+#define gSubBg1 target_021a0b34
+#define gFont target_021a0a38
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -75,7 +80,7 @@ extern "C" {
 void ReleaseSceneResources_021e1964(u8 *);
 void InitializeScenePromptControls(u8 *);
 void LoadMessageBank(void *, s32);
-void DestructSceneBase(void *);
+void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
 void LoadTwoResources(void *);
 void LoadBackgroundDefault(void *, s32, void *, s32);
@@ -135,9 +140,9 @@ void CheckFileExistsWhenIdle(void *, s32);
 void StartScreenFadeOnce(void *, s32);
 
 extern u8 gMessageBank[];
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_021f2414[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021f2420[];
 extern u8 target_021f2430[];
 extern u8 target_021f2440[];
@@ -149,8 +154,8 @@ extern u8 target_021f2498[];
 extern void *target_021ed31c[];
 extern void *target_021ed33c[];
 extern u8 target_021f24a8[];
-extern u8 target_021a0ad0[];
-extern u8 target_021a0b34[];
+extern u8 gBgLayers[];
+extern u8 gSubBg1[];
 extern u8 target_021a0b5c[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b0c[];
@@ -190,7 +195,7 @@ extern u8 target_021f01cc[];
 extern u8 target_021ed51c[];
 extern u8 target_021f060c[];
 extern u8 target_021a0b48[];
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 extern u8 target_021ed484[];
 extern s32 target_020c0b64;
 extern u8 target_0219f010[];
@@ -233,48 +238,48 @@ extern "C" void SceneInit_021e0124(u8 *p)
     InitializeScenePromptControls(p);
     LoadMessageBank(gMessageBank, 5);
     LoadMessageBank(gMessageBank, 6);
-    DestructSceneBase(target_020c94f4);
-    G32(target_020c94f4, 0x138) = 0x15;
-    G32(target_020c94f4, 0x194) = 0;
-    G32(target_020c94f4, 0x190) = 1;
-    G32(target_020c94f4, 0x198) = 2;
-    G32(target_020c94f4, 0x18c) = 3;
-    G32(target_020c94f4, 0x13c) = 0;
-    G32(target_020c94f4, 0x14c) = 1;
-    G32(target_020c94f4, 0x15c) = 0;
-    G32(target_020c94f4, 0x174) = 0;
-    G32(target_020c94f4, 0x148) = 1;
-    G32(target_020c94f4, 0x158) = 5;
-    G32(target_020c94f4, 0x170) = 3;
-    G32(target_020c94f4, 0x188) = 7;
-    G32(target_020c94f4, 0x224) = 0x1f;
-    G32(target_020c94f4, 0x234) = 0x1d;
-    G32(target_020c94f4, 0x4) = 2;
-    G32(target_020c94f4, 0x10) = 0x13;
-    G32(target_020c94f4, 0x68) = 0;
-    G32(target_020c94f4, 0x70) = 1;
-    G32(target_020c94f4, 0x6c) = 2;
-    G32(target_020c94f4, 0x64) = 3;
-    G32(target_020c94f4, 0x14) = 0;
-    G32(target_020c94f4, 0x24) = 0;
-    G32(target_020c94f4, 0x34) = 2;
-    G32(target_020c94f4, 0x38) = 1;
-    G32(target_020c94f4, 0x50) = 1;
-    G32(target_020c94f4, 0x20) = 1;
-    G32(target_020c94f4, 0x30) = 1;
-    G32(target_020c94f4, 0x48) = 5;
-    G32(target_020c94f4, 0x60) = 3;
-    G32(target_020c94f4, 0x114) = 0;
-    G32(target_020c94f4, 0xd4) = 0;
-    G32(target_020c94f4, 0xdc) = 0;
-    G32(target_020c94f4, 0xd8) = 0;
-    G32(target_020c94f4, 0xe0) = 0xc0;
-    ApplyDisplaySettings(target_020c94f4);
+    ResetScreenSettings(gScreens);
+    G32(gScreens, 0x138) = 0x15;
+    G32(gScreens, 0x194) = 0;
+    G32(gScreens, 0x190) = 1;
+    G32(gScreens, 0x198) = 2;
+    G32(gScreens, 0x18c) = 3;
+    G32(gScreens, 0x13c) = 0;
+    G32(gScreens, 0x14c) = 1;
+    G32(gScreens, 0x15c) = 0;
+    G32(gScreens, 0x174) = 0;
+    G32(gScreens, 0x148) = 1;
+    G32(gScreens, 0x158) = 5;
+    G32(gScreens, 0x170) = 3;
+    G32(gScreens, 0x188) = 7;
+    G32(gScreens, 0x224) = 0x1f;
+    G32(gScreens, 0x234) = 0x1d;
+    G32(gScreens, 0x4) = 2;
+    G32(gScreens, 0x10) = 0x13;
+    G32(gScreens, 0x68) = 0;
+    G32(gScreens, 0x70) = 1;
+    G32(gScreens, 0x6c) = 2;
+    G32(gScreens, 0x64) = 3;
+    G32(gScreens, 0x14) = 0;
+    G32(gScreens, 0x24) = 0;
+    G32(gScreens, 0x34) = 2;
+    G32(gScreens, 0x38) = 1;
+    G32(gScreens, 0x50) = 1;
+    G32(gScreens, 0x20) = 1;
+    G32(gScreens, 0x30) = 1;
+    G32(gScreens, 0x48) = 5;
+    G32(gScreens, 0x60) = 3;
+    G32(gScreens, 0x114) = 0;
+    G32(gScreens, 0xd4) = 0;
+    G32(gScreens, 0xdc) = 0;
+    G32(gScreens, 0xd8) = 0;
+    G32(gScreens, 0xe0) = 0xc0;
+    ApplyDisplaySettings(gScreens);
 
     LoadTwoResources(target_021f2414);
-    LoadBackgroundDefault(target_021a0a6c, 0x34, target_021f2420, 0);
-    LoadBackgroundDefault(target_021a0a6c, 0x18, target_021f2430, 0);
-    LoadBackgroundDefault(target_021a0a6c, 0x28, target_021f2440, 0);
+    LoadBackgroundDefault(gPalettes, 0x34, target_021f2420, 0);
+    LoadBackgroundDefault(gPalettes, 0x18, target_021f2430, 0);
+    LoadBackgroundDefault(gPalettes, 0x28, target_021f2440, 0);
     AllocDynamicBuffer(p + 0x2750, 0x100);
     LoadSceneResourceDefault(p + 0x2750, target_021f2450, 0);
     LoadCharacterGraphicsFile(0x34, target_021f2460, 0, 1);
@@ -289,20 +294,20 @@ extern "C" void SceneInit_021e0124(u8 *p)
     LoadCanvasCharFileWithFormat(p + 0x2660, target_021f24a8, 0, 1);
     InitCanvasSurface(p + 0x2688, 0x17, 0x11);
 
-    ResetBackgroundLayers(target_021a0ad0);
-    AllocateTileBuffer(target_021a0b34, 3);
+    ResetBackgroundLayers(gBgLayers);
+    AllocateTileBuffer(gSubBg1, 3);
     AllocateTileBuffer(target_021a0b5c, 3);
     AllocateTileBuffer(target_021a0af8, 2);
     SetSceneLayerParams(target_021a0b0c, 3, 0);
-    ReloadBackgroundPalettes(target_021a0ad0);
-    G8(target_021a0ad0, 0x10) = 1;
-    G8(target_021a0ad0, 0x24) = 1;
-    G8(target_021a0ad0, 0x38) = 1;
-    G8(target_021a0ad0, 0x4c) = 1;
-    G8(target_021a0ad0, 0x60) = 1;
-    G8(target_021a0ad0, 0x74) = 1;
-    G8(target_021a0ad0, 0x9c) = 1;
-    G8(target_021a0ad0, 0x88) = 1;
+    ReloadBackgroundPalettes(gBgLayers);
+    G8(gBgLayers, 0x10) = 1;
+    G8(gBgLayers, 0x24) = 1;
+    G8(gBgLayers, 0x38) = 1;
+    G8(gBgLayers, 0x4c) = 1;
+    G8(gBgLayers, 0x60) = 1;
+    G8(gBgLayers, 0x74) = 1;
+    G8(gBgLayers, 0x9c) = 1;
+    G8(gBgLayers, 0x88) = 1;
     for (s32 i = 0; i < 4; i++) {
         LoadScreenTilemap(p + 0x26b0 + i * 0x14,
                         target_021ed3f0[i + (target_021a2c60 == 2 ? 4 : 0)], 0, 0);
@@ -530,15 +535,15 @@ extern "C" void SceneInit_021e0124(u8 *p)
     SetBackgroundControlValue(p + 0x23e8, 0x18);
     FillTilemapRange(target_021a0b48, 0);
 
-    saved = G32(target_020c94f4, 0x60);
-    G32(target_020c94f4, 0x60) = 4;
-    ApplyDisplaySettings(target_020c94f4);
-    DrawTextToBackgroundLayer(p + 0x22e4, 0x17, 1, target_021a0a38, 2, 0x15);
-    G8(target_021a0ad0, 0x4c) = 1;
+    saved = G32(gScreens, 0x60);
+    G32(gScreens, 0x60) = 4;
+    ApplyDisplaySettings(gScreens);
+    DrawTextToBackgroundLayer(p + 0x22e4, 0x17, 1, gFont, 2, 0x15);
+    G8(gBgLayers, 0x4c) = 1;
     B8(0x2334) = 1;
     InitAndSetField40(p + 0x22e4, 0);
-    G32(target_020c94f4, 0x60) = saved;
-    ApplyDisplaySettings(target_020c94f4);
+    G32(gScreens, 0x60) = saved;
+    ApplyDisplaySettings(gScreens);
 
     ((BF8 *)(p + 0x2dc52))->b5 = 1;
     ((BF8 *)(p + 0x2dc52))->b6 = 0;

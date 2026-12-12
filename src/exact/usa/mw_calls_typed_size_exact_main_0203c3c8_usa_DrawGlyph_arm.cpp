@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawGlyph main_0203c3c8_usa_DrawGlyph
 #define NNS_G2dFontGetCharWidthsFromIndex target_0208a060
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define CopyClampedBufferRange target_01ff8488
-#define DrawGlyphWithDefault target_01ff8724
+#define CopyCanvasToVram target_01ff8724
 #define NNS_G2dFontFindGlyphIndex target_0208a018
 #define GetSpriteTileNumber target_0200aa84
 #define SetCanvasPixel target_01ff89bc
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -28,11 +28,11 @@ extern "C" {
 int NNS_G2dFontFindGlyphIndex(Decoder *, int);
 u8 *NNS_G2dFontGetCharWidthsFromIndex(Decoder *, int);
 int GetSpriteTileNumber(void *);
-void FillBufferRange(Builder *, int);
+void FillCanvas(Builder *, int);
 void CopyClampedBufferRange(Builder *, int, int, int, int);
 void SetCanvasPixel(Builder *, int, int, int);
-void DrawGlyphWithDefault(Builder *, int, int);
-void CopyTilesWithDefault(Builder *, int, int);
+void CopyCanvasToVram(Builder *, int, int);
+void QueueCanvasToVram(Builder *, int, int);
 }
 
 extern "C" void DrawGlyph(u8 *obj, u8 *entry, int clear, int alt, Builder *b, Decoder *dec,
@@ -43,8 +43,8 @@ extern "C" void DrawGlyph(u8 *obj, u8 *entry, int clear, int alt, Builder *b, De
     int glyph = NNS_G2dFontFindGlyphIndex(dec, code);
     int base = GetSpriteTileNumber(entry + 0xc8);
     if (glyph == 0xffff) {
-        FillBufferRange(b, 0);
-        DrawGlyphWithDefault(b, 0x18, base << 7);
+        FillCanvas(b, 0);
+        CopyCanvasToVram(b, 0x18, base << 7);
         return;
     }
     u8 *info = FONT_INFO(dec);
@@ -57,7 +57,7 @@ extern "C" void DrawGlyph(u8 *obj, u8 *entry, int clear, int alt, Builder *b, De
     int left = 7 - ((unsigned)cw[1] >> 1);
     int top = 8 - (h >> 1);
     if (clear)
-        FillBufferRange(b, 0);
+        FillCanvas(b, 0);
     else if (alt)
         CopyClampedBufferRange(b, 0, I32(obj, 0x114), 0, I32(obj, 0x118));
     else
@@ -77,7 +77,7 @@ extern "C" void DrawGlyph(u8 *obj, u8 *entry, int clear, int alt, Builder *b, De
         }
     }
     if (blend)
-        CopyTilesWithDefault(b, 0x18, base << 7);
+        QueueCanvasToVram(b, 0x18, base << 7);
     else
-        DrawGlyphWithDefault(b, 0x18, base << 7);
+        CopyCanvasToVram(b, 0x18, base << 7);
 }

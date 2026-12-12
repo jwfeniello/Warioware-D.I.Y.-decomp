@@ -15,13 +15,13 @@
 #define DestructWidgetList_02012908 target_02012908
 #define InitWidgetArray target_0201683c
 #define DestructImageBuffer target_01ff81fc
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructResourceHandle target_0200138c
 #define ConstructWidget_0200dcd0 target_0200dcd0
 #define ConstructListControl target_02011f90
 #define ConstructSceneTextWidget target_02045d24
 #define InitPromptSprite target_02046ad8
-#define LoadGraphicsEditorBuffers target_021f605c
+#define LoadOwnPatternsAndStamps target_021f605c
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
@@ -29,7 +29,7 @@ extern u8 target_02202c28[];
 extern u8 target_02203358[];
 extern u8 target_022033b8[];
 extern u8 target_02203428[];
-void ConstructSceneBaseControls(u8 *, u8 *);
+void ConstructSceneBase(u8 *, u8 *);
 void ConstructArrayElements(u8 *, int, int, void (*)(u8 *), void (*)(u8 *));
 void ConstructImageBuffer(u8 *);
 void DestructImageBuffer(u8 *);
@@ -50,13 +50,13 @@ void FreeImageBufferB(u8 *);
 void InitWidgetArray(u8 *);
 void ConstructSceneTextWidget(u8 *);
 void InitPromptSprite(u8 *);
-void LoadGraphicsEditorBuffers(u8 *);
+void LoadOwnPatternsAndStamps(u8 *);
 }
 
 extern "C" u8 *ConstructSceneWidgetArrays(u8 *s) {
   u8 *temp_r5, *var_r5, *var_r6;
   ConstructResourceHandle(s + 0x23E5C);
-  ConstructSceneBaseControls(s, target_02202c28);
+  ConstructSceneBase(s, target_02202c28);
   *(u8 **)(s + 0) = target_02203358;
   *(u8 **)(s + 0x23E5C) = target_02203428;
   *(u8 **)(s + 0x38) = target_022033b8;
@@ -305,6 +305,6 @@ extern "C" u8 *ConstructSceneWidgetArrays(u8 *s) {
   *(u8 *)(s + 0x23E55) = 0;
   *(u8 *)(s + 0x23E56) = 0;
   *(int *)(s + 0x23E58) = 0;
-  LoadGraphicsEditorBuffers(s);
+  LoadOwnPatternsAndStamps(s);
   return s;
 }

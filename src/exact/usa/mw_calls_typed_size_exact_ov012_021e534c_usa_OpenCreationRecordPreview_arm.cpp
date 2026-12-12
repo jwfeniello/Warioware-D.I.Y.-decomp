@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenCreationRecordPreview ov012_021e534c_usa_OpenCreationRecordPreview
+#define gSaveManager target_021a2d24
+#define gNoCallback target_020bfc00
 #define SetAnimationCallback target_0200ee5c
 #define RestartControlAnimation target_0200f274
 #define ShowControlWithParams target_02012198
@@ -12,7 +14,7 @@ struct SaveStore {
   u8 gap[0xb2c];
   u8 *active;
 };
-extern "C" SaveStore target_021a2d24;
+extern "C" SaveStore gSaveManager;
 struct Receiver {
   u8 base[56];
 };
@@ -24,7 +26,7 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
 extern "C" {
 extern Action target_021ecd00[];
-extern Callback target_020bfc00;
+extern Callback gNoCallback;
 extern u8 target_021a2b66, target_020ca010[];
 extern int target_021a2ca8, target_021a2c98;
 void target_0202f1a8(u8 *, u8 *, int, int, u8 *),
@@ -33,14 +35,14 @@ void target_0202f1a8(u8 *, u8 *, int, int, u8 *),
 }
 
 extern "C" void OpenCreationRecordPreview(u8 *s) {
-  u8 *preview = target_021a2d24.preview;
-  target_0202f1a8(preview, target_021a2d24.original, s[0x5ec8], target_021a2ca8 - 1,
+  u8 *preview = gSaveManager.preview;
+  target_0202f1a8(preview, gSaveManager.original, s[0x5ec8], target_021a2ca8 - 1,
                   s + 0x1e828);
-  target_021a2d24.active = preview;
+  gSaveManager.active = preview;
   target_021a2b66 = 0;
   target_021a2c98 = *(volatile int *)(&target_021a2ca8) - 1;
-  SetAnimationCallback(s + 0xcca4, 0, target_020bfc00);
-  SetAnimationCallback(s + 0xd05c, 0, target_020bfc00);
+  SetAnimationCallback(s + 0xcca4, 0, gNoCallback);
+  SetAnimationCallback(s + 0xd05c, 0, gNoCallback);
   RestartControlAnimation(s + 56, 32);
   *(Callback *)(s + 0xec) = static_cast<Callback>(target_021ecd00[90]);
   ShowControlWithParams(s + 0x1e414, 2, 16, 1, 1);

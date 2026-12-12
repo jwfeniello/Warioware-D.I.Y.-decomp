@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateKeyboardPageScroll main_0203eaec_usa_Function
 #define UpdateKeyboardDragSprite target_0203e504
+#define gKeyInput target_020c975c
 #define NextPage target_0203e838
 #define UpdateSliderControlDrag target_0203e670
 #define SetBgScrollFromWidgetC4 target_0200fba4
@@ -46,7 +47,7 @@ struct Self {
 };
 
 extern "C" {
-extern Input target_020c975c;
+extern Input gKeyInput;
 void SetBgScrollFromWidgetC4(Self *self);
 void NextPage(Self *self, Button *button);
 void UpdateSliderControlDrag(Self *self, Button *button);
@@ -61,7 +62,7 @@ extern "C" void UpdateKeyboardPageScroll(Self *self)
 {
     SetBgScrollFromWidgetC4(self);
     if (!self->locked) {
-        u32 flags = target_020c975c.valid != 0 ? target_020c975c.flags : 0;
+        u32 flags = gKeyInput.valid != 0 ? gKeyInput.flags : 0;
         s32 dir = 0;
         if (flags & 0x11) {
             dir++;

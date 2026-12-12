@@ -2,7 +2,7 @@
 #define UpdateMusicArrangementPlayback ov013_021ded40_usa_Function
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetEntryAnimation target_02011960
-#define ComputeMusicPlaybackPosition target_02034728
+#define SeekTempoTiming target_02034728
 #define StartAnimationSimple target_0200d730
 #define UpdateSceneLayerScroll target_02038cf0
 #define PositionArrangementTimelineMarkers target_021e1d4c
@@ -55,7 +55,7 @@ struct Self {
 
 extern "C" {
 void UpdateSceneLayerScroll(...);
-void ComputeMusicPlaybackPosition(...);
+void SeekTempoTiming(...);
 void PositionArrangementTimelineMarkers(...);
 void SetPreviewPlaybackTimedAnimation(...);
 void PlayChannelPatternPreview_021e177c(...);
@@ -75,7 +75,7 @@ void UpdateMusicArrangementPlayback(Self *self)
 {
     UpdateSceneLayerScroll(self);
     if (self->o18628 != 0) {
-        ComputeMusicPlaybackPosition(self->o1862c, VBASE_ARG());
+        SeekTempoTiming(self->o1862c, VBASE_ARG());
         PositionArrangementTimelineMarkers(self);
         SetPreviewPlaybackTimedAnimation(self);
     }
@@ -124,7 +124,7 @@ void UpdateMusicArrangementPlayback(Self *self)
             UpdateAnimationTimer(self->o6d34);
             StartAnimationSimple(self->o6d34, 0, -1);
             StartAnimationSimple(self->o6d34, 9, (s16)(m + 0x4d));
-            ComputeMusicPlaybackPosition(self->o1862c, 0);
+            SeekTempoTiming(self->o1862c, 0);
         }
         if (self->o18638 >= n * 32)
             InitTempoTiming(self->o1862c, 0);

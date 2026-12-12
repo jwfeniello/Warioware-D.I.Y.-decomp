@@ -1,22 +1,23 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMicrogameObjectAnimations itcm_01ffc1a8_usa_variable_lifetimes
-#define GetObjectAnimationByte15 target_020310a4
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtRate target_020310a4
+#define GetObjectArtFrameCount target_02031458
 #define _s32_div_f target_020b3f68
 #define RuntimeU32Div target_020b4174
+#define gAnimationFrameTimes target_020b7d3c
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
-#define AnimationFrameTimes target_020b7d3c  /* 20.12 ticks per frame, by rate */
+#define AnimationFrameTimes gAnimationFrameTimes  /* 20.12 ticks per frame, by rate */
 extern int AnimationFrameTimes[];
 /* _u32_div_f (0x020b4174) returns the quotient in r0 and the remainder in
  * r1. Called through this name it is declared as returning both as one
  * 64-bit value, the remainder in the high word. */
 extern unsigned long long target_020b4174_pair();
 #define REMAINDER(pair) ((unsigned int)((unsigned long long)(pair) >> 32))
-int GetObjectAnimationByte15(u8 *game, int object, int art);  /* the art's own rate */
-int GetObjectAnimationByte16(u8 *game, int object, int art);  /* the art's frame count */
+int GetObjectArtRate(u8 *game, int object, int art);  /* the art's own rate */
+int GetObjectArtFrameCount(u8 *game, int object, int art);  /* the art's frame count */
 int _s32_div_f(int, int);
 int RuntimeU32Div(int, int);
 
@@ -47,8 +48,8 @@ void UpdateMicrogameObjectAnimations(MicrogameRuntime *runtime, int elapsed) {
             if ((playback != PLAYBACK_ONCE) && (playback != PLAYBACK_LOOP)) {
 
             } else {
-                frames = GetObjectAnimationByte16(runtime->game, object, STATE->art);
-                rateIndex = GetObjectAnimationByte15(runtime->game, object, STATE->art);
+                frames = GetObjectArtFrameCount(runtime->game, object, STATE->art);
+                rateIndex = GetObjectArtRate(runtime->game, object, STATE->art);
                 rate = STATE->rate;
                 if (rate != ANIMATION_RATE_DEFAULT) {
                     rateIndex = rate;

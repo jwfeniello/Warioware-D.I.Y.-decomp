@@ -4,6 +4,7 @@
 #define StartMenuZoom target_021eb2c8
 #define AnimateMenuSlotTransition target_021e59cc
 #define ShowMenuEntryControl target_021e647c
+#define gScreens target_020c94f4
 #define LoadMenuSlotTilemap target_021e74ac
 #define SetEntryAnimation target_02011960
 #define RefreshMenuSlotVisibility target_021e72a0
@@ -14,7 +15,7 @@
 typedef unsigned char u8;
 
 extern "C" {
-extern int target_020c94f4[], target_021a2be0, target_021a2bdc, target_021a2cc4,
+extern int gScreens[], target_021a2be0, target_021a2bdc, target_021a2cc4,
     target_021a2c7c;
 extern u8 target_021a2b68, target_0219f010[];
 extern MemberCallbackRecord target_021ef7c0[];
@@ -27,7 +28,7 @@ void LoadMenuSlotTilemap(u8 *, int), SetEntryAnimation(u8 *, int, int),
 }
 
 extern "C" void FocusSelectedMenuSlot(u8 *scene, int event) {
-  target_020c94f4[4] &= ~4;
+  gScreens[4] &= ~4;
   if (target_021a2be0 != 2) {
     LoadMenuSlotTilemap(scene, target_021a2be0);
     scene[0x2dc52] |= 4;

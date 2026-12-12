@@ -1,60 +1,66 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectGraphicsEditorPalette ov017_021e79fc_usa_SelectGraphicsEditorPalette
+#define SelectGraphicsPageItem ov017_021e79fc_usa_SelectGraphicsEditorPalette
+#define gGraphicsEditTarget target_021a2c94
 #define PlaySoundEffect target_02005ba4
 #define MoveGraphicsToolHighlight target_021e7b9c
 #define BuildRotatedStampImage target_021f0180
 #define SetSpriteAnimationIndex target_0200aa2c
-#define PositionGraphicsToolCursor_021f3650 target_021f3650
-#define PositionGraphicsToolCursor_021f36b8 target_021f36b8
+#define PlaceStampMark target_021f3650
+#define PlaceGlyphMark target_021f36b8
 #define SetControlVisibility target_0200ea20
-#define ApplyGraphicsSelection target_021f1dd4
-#define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
-#define SetEntryAnimation target_02011960
-#define PositionGraphicsToolCursor_021f35e0 target_021f35e0
+#define BuildTextToolImage target_021f0d50
 /* NAMES END */
 typedef unsigned char u8;
-extern "C" {
-extern short target_021a2b78, target_02200d3c[], target_02200a7c[];
-extern unsigned target_021a2bb4;
-extern int target_021a2c94;
-void ApplyGraphicsSelection(u8 *), FinishGraphicsToolStep_021f4ea4(u8 *), target_021efc38(u8 *, int),
-    BuildRotatedStampImage(u8 *, int), SetEntryAnimation(u8 *, int, int),
-    SetSpriteAnimationIndex(u8 *, int), PositionGraphicsToolCursor_021f35e0(u8 *),
-    PlaySoundEffect(u8 *, int), MoveGraphicsToolHighlight(u8 *, u8 *),
-    PositionGraphicsToolCursor_021f3650(u8 *), PositionGraphicsToolCursor_021f36b8(u8 *), SetControlVisibility(u8 *, int);
-}
-extern "C" void target_021f0d50(u8 *, int);
+#include "wwdiy/graphics_editor.h"
 
-extern "C" void SelectGraphicsEditorPalette(u8 *scene) {
-  switch (*(short *)(scene + 0x2c62)) {
-  case 6: {
-    *(short *)(scene + 0x1de08) = *(short *)(scene + 0x7cd2);
-    *(int *)(scene + 0x1de0c) = *(int *)(scene + 0x1de10);
-    BuildRotatedStampImage(scene, 24);
-    int active = 0;
-    if (!scene[0x1cd9c]) {
-      int special = target_021a2c94 == 2 || target_021a2c94 == 5;
-      if (*(short *)(scene + 0x49ce) == 4 - (!special))
-        active = 1;
+extern "C" {
+extern short target_02200a7c[];   /* press sound per page item, every 32nd entry */
+extern int gGraphicsEditTarget;       /* enum GraphicsEditTarget */
+void BuildRotatedStampImage(GraphicsEditor *, int),
+    SetSpriteAnimationIndex(u8 *, int), PlaySoundEffect(GraphicsSound *, int),
+    MoveGraphicsToolHighlight(GraphicsEditor *, GraphicsButton *),
+    PlaceStampMark(GraphicsEditor *), PlaceGlyphMark(GraphicsEditor *),
+    SetControlVisibility(GraphicsWidget *, int);
+}
+extern "C" void BuildTextToolImage(GraphicsEditor *, int); /* text tool image builder */
+
+/* Press handler of the page item buttons. For the stamp tool: the chosen
+ * item and the shown page become the chosen stamp, the stamp image is
+ * rebuilt for the main engine sprites, main button 5 is active with icon
+ * 97 only for the last stamp category outside a piece edit, and widget 6
+ * of toolPanel is hidden. For the text tool: the item and page become
+ * the chosen glyph and the text image is rebuilt. Both move the tool
+ * cursor, play the item's sound and move the highlight onto the item. */
+extern "C" void SelectGraphicsPageItem(GraphicsEditor *editor) {
+  switch (editor->toolGroup.selected) {
+  case GRAPHICS_TOOL_STAMP: {
+    editor->stampItem = editor->pageItemGroup.selected;
+    editor->stampItemPage = editor->stampPage;
+    BuildRotatedStampImage(editor, 24);
+    int lastCategory = 0;
+    if (!editor->subEdit) {
+      int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART;
+      if (editor->stampCategoryGroup.selected == 4 - (!recordSlot))
+        lastCategory = 1;
     }
-    if (active)
-      SetSpriteAnimationIndex(scene + 0x9720, 97);
-    scene[0x9684] = (scene[0x9684] & ~1) | (active & 1);
-    PositionGraphicsToolCursor_021f3650(scene);
-    PlaySoundEffect(scene + 0x2b64,
-                    target_02200a7c[*(short *)(scene + 0x1de08) * 32]);
-    MoveGraphicsToolHighlight(scene, scene + 0x7ce4 + *(short *)(scene + 0x7cd2) * 372);
-    SetControlVisibility(scene + 0xe158, 0);
+    if (lastCategory)
+      SetSpriteAnimationIndex(editor->buttons[5].image, 97);
+    GRAPHICS_SET_ACTIVE(&editor->buttons[5], lastCategory);
+    PlaceStampMark(editor);
+    PlaySoundEffect(&editor->soundEffects,
+                    target_02200a7c[editor->stampItem * 32]);
+    MoveGraphicsToolHighlight(editor, &editor->pageItemButtons[editor->pageItemGroup.selected]);
+    SetControlVisibility(&editor->toolPanel[6], 0);
     break;
   }
-  case 7:
-    *(short *)(scene + 0x1de20) = *(short *)(scene + 0x7cd2);
-    *(int *)(scene + 0x1de24) = *(int *)(scene + 0x1de28);
-    target_021f0d50(scene, 24);
-    PositionGraphicsToolCursor_021f36b8(scene);
-    PlaySoundEffect(scene + 0x2b64,
-                    target_02200a7c[*(short *)(scene + 0x1de20) * 32]);
-    MoveGraphicsToolHighlight(scene, scene + 0x7ce4 + *(short *)(scene + 0x7cd2) * 372);
+  case GRAPHICS_TOOL_TEXT:
+    editor->textItem = editor->pageItemGroup.selected;
+    editor->textItemPage = editor->textPage;
+    BuildTextToolImage(editor, 24);
+    PlaceGlyphMark(editor);
+    PlaySoundEffect(&editor->soundEffects,
+                    target_02200a7c[editor->textItem * 32]);
+    MoveGraphicsToolHighlight(editor, &editor->pageItemButtons[editor->pageItemGroup.selected]);
     break;
   }
 }

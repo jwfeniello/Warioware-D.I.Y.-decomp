@@ -1,38 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawFlashingEditorPrompt ov019_021eae04_usa_DrawFlashingEditorPrompt
 #define CopyTilemapRectangle target_0200906c
+#define gScreens target_020c94f4
 #define LoadEditorPromptTilemap_021f7b18 target_021f7b18
-#define gMessageBank target_021a2760
-#define GetMessageString target_0200c3cc
-#define GetObjectNameString target_02031018
-#define HasObjectAnimationFrames target_0203099c
-#define DrawSpriteText_020376c4 target_020376c4
-#define SetControlVisibility target_0200ea20
-#define SetEntryAnimation target_02011960
+#define StartEditorExample target_021f9724
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 gMessageBank[], *target_021cb850;
-u8 *GetMessageString(u8 *, int), *GetObjectNameString(u8 *, int, int);
-int HasObjectAnimationFrames(u8 *, int, int);
-void DrawSpriteText_020376c4(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    SetEntryAnimation(u8 *, int, int);
-}
-extern "C" {
-extern u8 target_020c94f4[], target_021a0b5c[];
+extern u8 gScreens[];  /* background layer settings */
+extern u8 target_021a0b5c[];  /* a tile layer */
 void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
-    LoadEditorPromptTilemap_021f7b18(u8 *, int), target_021f9724(u8 *);
+    LoadEditorPromptTilemap_021f7b18(MicrogameEditor *, int),
+    /* probably starts the example animation (021f9724, nonmatching) */
+    StartEditorExample(MicrogameEditor *);
 }
 
-extern "C" void DrawFlashingEditorPrompt(u8 *s, u8 *t) {
-  int time = *(int *)(s + 0x10ff4);
+/* Update step on examplePanel before an example plays: sets the layer
+ * setting word at 0x188 to 1, shows tilemaps[3] in the 24 x 16 tile area
+ * at (4, 7) of the layer and flashes the top 13 rows between tilemaps[0]
+ * and [1] every 4 ticks. Once `panel` has run 20 ticks it loads prompt
+ * tilemap 1 and starts the example. */
+extern "C" void DrawFlashingEditorPrompt(MicrogameEditor *editor, EditorPanel *panel) {
+  int time = editor->examplePanel.time;
   int phase = (time / 4096 >> 2) & 1;
-  *(int *)(target_020c94f4 + 0x188) = 1;
-  CopyTilemapRectangle(target_021a0b5c, 4, 7, 24, 16, s + 0x2924, 0, 0);
+  *(int *)(gScreens + 0x188) = 1;
+  CopyTilemapRectangle(target_021a0b5c, 4, 7, 24, 16, editor->tilemaps[3], 0, 0);
   CopyTilemapRectangle(target_021a0b5c, 4, 7, 24, 13,
-                  phase ? s + 0x28e8 : s + 0x28fc, 0, 0);
-  if (*(int *)(t + 12) >= 0x14000) {
-    LoadEditorPromptTilemap_021f7b18(s, 1);
-    target_021f9724(s);
+                       phase ? editor->tilemaps[0] : editor->tilemaps[1], 0, 0);
+  if (panel->time >= 0x14000) {
+    LoadEditorPromptTilemap_021f7b18(editor, 1);
+    StartEditorExample(editor);
   }
 }

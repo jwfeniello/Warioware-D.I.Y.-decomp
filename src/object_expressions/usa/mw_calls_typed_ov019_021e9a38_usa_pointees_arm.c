@@ -3,46 +3,37 @@
 #define SetEditorPlaybackSpeedWidget ov019_021e9a38_usa_pointees
 #define SetEntryAnimation target_02011960
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-struct Data_SetEntryAnimation_arg0 {
-    u8 padding_0[4];
-    u32 field_4;
-    u8 padding_8[358];
-    s16 field_16e;
-};
-struct Data_func_ov019_021e9a38_arg0 {
-    u8 padding_0[24804];
-    u16 field_60e4;
-    u8 padding_60e6[36];
-    u16 field_610a;
-    u8 padding_610c[153148];
-    u32 field_2b748;
-};
-extern M2C_UNK target_0220cd30;
-void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+extern u8 target_0220cd30[];   /* probably the editor's control layout; +0xC2 is the x of the speed slider */
+void SetEntryAnimation(EditorControl *, s32, s32);
 
-void SetEditorPlaybackSpeedWidget(struct Data_func_ov019_021e9a38_arg0 *arg0, s32 arg1) {
-    int var_r2;
-    s16 var_r2_2;
+#define SPEED_SLIDER_X (*(s16 *)(target_0220cd30 + 0xC2))
+/* Pixels between two speed marks. */
+#define SPEED_MARK_SPACING 25
+/* The knob of the playback speed slider. */
+#define SPEED_KNOB controls56C0[7]
 
-    arg0->field_60e4 = ((arg0->field_2b748 - 1) * 0x19) + M2C_FIELD(&target_0220cd30, s16 *, 0xC2);
-    if (arg0->field_2b748 == 1) {
-        var_r2 = -2;
+/* Places the speed slider knob at the mark of playbackSpeed (the middle
+ * speed at the slider's x), nudges it 2 pixels up at the middle speed and
+ * 1 down while `held`, and sets its animation to the speed. */
+void SetEditorPlaybackSpeedWidget(MicrogameEditor *editor, s32 held) {
+    int offset;
+    s16 offsetY;
+
+    editor->SPEED_KNOB.x = ((editor->playbackSpeed - 1) * SPEED_MARK_SPACING) + SPEED_SLIDER_X;
+    if (editor->playbackSpeed == 1) {
+        offset = -2;
     } else {
-        var_r2 = 0;
+        offset = 0;
     }
-    var_r2_2 = var_r2;
-    if (arg1 != 0) {
-        var_r2_2 += 1;
+    offsetY = offset;
+    if (held != 0) {
+        offsetY += 1;
     }
-    arg0->field_610a = (u16) var_r2_2;
-    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (&arg0->padding_0[0xD0] + 0x6000), 0, (s32) arg0->field_2b748);
+    editor->SPEED_KNOB.originY = offsetY;
+    SetEntryAnimation(&editor->SPEED_KNOB, 0, editor->playbackSpeed);
 }
-

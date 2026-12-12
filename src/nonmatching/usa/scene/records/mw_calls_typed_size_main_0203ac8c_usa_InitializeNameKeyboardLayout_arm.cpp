@@ -3,6 +3,7 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define AttachChildToVector_02010eb0 target_02010eb0
+#define gDmaQueue target_020c88a4
 #define GetSpriteTileNumber target_0200aa84
 #define GetGraphicsTileBase target_02008ac0
 #define InitCanvasSurface target_01ff82f0
@@ -23,7 +24,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_020c1bc8[], target_020c1bd4[], target_020c1be0[],
-    target_020c1be8[], target_020c88a4[];
+    target_020c1be8[], gDmaQueue[];
 extern MemberCallbackRecord target_020c1b1c[];
 int LoadAndRegisterPaletteFile(u8 *, u8 *, int), LoadAndRegisterTextureFile(u8 *, u8 *, int),
     GetSpriteTileNumber(u8 *);
@@ -142,13 +143,13 @@ extern "C" void InitializeNameKeyboardLayout(u8 *s, int bank,
   {
     int tile = GetSpriteTileNumber(s + 45752);
     InitCanvasSurface(s + 232, 2, 2);
-    FlushAndDmaCopy(target_020c88a4, GetGraphicsTileBase(24) + tile * 128,
+    FlushAndDmaCopy(gDmaQueue, GetGraphicsTileBase(24) + tile * 128,
                     *(u8 **)(s + 236), 128, 1);
   }
   {
     int tile = GetSpriteTileNumber(s + 46120);
     InitCanvasSurface(s + 272, 2, 2);
-    FlushAndDmaCopy(target_020c88a4, GetGraphicsTileBase(24) + tile * 128,
+    FlushAndDmaCopy(gDmaQueue, GetGraphicsTileBase(24) + tile * 128,
                     *(u8 **)(s + 276), 128, 1);
   }
   DrawTextEditorObjectLabel(s);

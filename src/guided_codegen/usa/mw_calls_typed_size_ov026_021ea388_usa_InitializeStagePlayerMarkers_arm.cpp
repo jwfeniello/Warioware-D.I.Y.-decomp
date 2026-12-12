@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeStagePlayerMarkers ov026_021ea388_usa_InitializeStagePlayerMarkers
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gScreens target_020c94f4
+#define gPalettes target_021a0a6c
 #define LoadSceneResourceDefault target_02007a58
 #define SetControlVisibility target_0200ea20
 #define GetSpriteShapeSizeIndex target_02007eb0
@@ -22,7 +24,7 @@ struct Display {
   u8 p3[0xcc];
   unsigned secondary;
 };
-extern Display target_020c94f4;
+extern Display gScreens;
 void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
 void SetSceneSpriteFromTransferValue(u8 *);
 extern int target_021ed4f4[][7], target_021ed59c[][9];
@@ -34,7 +36,7 @@ struct Icon {
 extern "C" {
 extern const short target_021ec9dc[], target_021ec91c[], target_021ec970[],
     target_021eca0c[];
-extern u8 target_021eda88[], target_021eda94[], target_021a0a6c[];
+extern u8 target_021eda88[], target_021eda94[], gPalettes[];
 void LoadTwoResources(u8 *), LoadSceneResourceDefault(u8 *, u8 *, int),
     ShowSceneActorsAndBackgrounds(u8 *), SetControlVisibility(void *, int),
     SetSpriteAnimationIndex(void *, short), SetAnimationIfChanged(void *, short);
@@ -42,13 +44,13 @@ int GetSpriteShapeSizeIndex(int);
 }
 
 extern "C" void InitializeStagePlayerMarkers(u8 *s) {
-  target_020c94f4.primary &= ~1;
-  target_020c94f4.secondary &= ~1;
-  target_020c94f4.primary |= 2;
+  gScreens.primary &= ~1;
+  gScreens.secondary &= ~1;
+  gScreens.primary |= 2;
   LoadTwoResources(target_021eda88);
-  LoadSceneResourceDefault(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(20), target_021eda94,
+  LoadSceneResourceDefault(gPalettes + 12 * GetSpriteShapeSizeIndex(20), target_021eda94,
                   0);
-  LoadSceneResourceDefault(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(36), target_021eda94,
+  LoadSceneResourceDefault(gPalettes + 12 * GetSpriteShapeSizeIndex(36), target_021eda94,
                   0);
   ShowSceneActorsAndBackgrounds(s);
   for (int i = 0; i < 4; ++i) {

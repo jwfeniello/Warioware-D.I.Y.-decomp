@@ -3,6 +3,7 @@
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
 #define HideTransferPromptControls target_020387d4
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -15,8 +16,8 @@ void HideTransferPromptControls(u8 *);
 extern "C" void UpdateControlCallbacks_021e25f0(u8 *editor,
                                                           u8 *control) {
   HideTransferPromptControls(editor);
-  *(MemberCallbackRecord *)(control + 0x5c) = target_020bfc00;
-  *(MemberCallbackRecord *)(control + 0xb4) = target_020bfc00;
+  *(MemberCallbackRecord *)(control + 0x5c) = gNoCallback;
+  *(MemberCallbackRecord *)(control + 0xb4) = gNoCallback;
   ShowControlWithParams(editor + 0xc2d4, 2, 16, 1, 1);
   {
     MemberCallbackRecord callback =

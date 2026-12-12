@@ -1,19 +1,19 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetEditorDragCursor ov019_022011e0_usa_m2c_sweep_sp2p4_byte
+#define ResetEditorStageControls ov019_022011e0_usa_m2c_sweep_sp2p4_byte
 #define DrawEditorRegionPreviewBox ov019_022018bc_usa_m2c_sweep_sp2p4_natural
+#define LoadEditorBufferedTilemap target_021f825c
 #define SetAnimationActive target_0200ee2c
 #define CopyCanvasLayerBuffer target_02012c1c
 #define DrawDashedCanvasRectangle target_02013820
 #define GetSpriteTileOffsetForEngine target_020168f8
-#define LoadEditorBufferedTilemap target_021f825c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
  SetAnimationActive();
  CopyCanvasLayerBuffer();
@@ -21,32 +21,42 @@ typedef s32 M2C_UNK;
  GetSpriteTileOffsetForEngine();
  LoadEditorBufferedTilemap();
 
-void ResetEditorDragCursor(void *arg0, M2C_UNK arg1) {
-    SetAnimationActive(((void *)arg0) + 0xC84, 0);
-    M2C_FIELD(arg0, u8 *, 0x2F44) = (u8) (M2C_FIELD(arg0, u8 *, 0x2F44) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x37E4) = (u8) (M2C_FIELD(arg0, u8 *, 0x37E4) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x3AC4) = (u8) (M2C_FIELD(arg0, u8 *, 0x3AC4) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x3C34) = (u8) (M2C_FIELD(arg0, u8 *, 0x3C34) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x3DA4) = (u8) (M2C_FIELD(arg0, u8 *, 0x3DA4) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x3F14) = (u8) (M2C_FIELD(arg0, u8 *, 0x3F14) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x3954) = (u8) (M2C_FIELD(arg0, u8 *, 0x3954) & ~1);
-    M2C_FIELD(arg0, s16 *, 0x1F632) = 0x80;
-    M2C_FIELD(arg0, s16 *, 0x1F634) = 0x60;
-    LoadEditorBufferedTilemap(arg0, arg1);
+#define DISABLE(control) ((control).inputFlags = (u8) ((control).inputFlags & ~CONTROL_ENABLED))
+
+/* Deactivates sceneControlC84, clears CONTROL_ENABLED on toolbar controls
+ * 3 and 9-14, sets halfWidth/halfHeight of areaControl to (128, 96), then
+ * reloads the buffered tilemap (LoadEditorBufferedTilemap(editor,
+ * drawGraphic): with tile graphic 0 when `drawGraphic` is set). */
+void ResetEditorStageControls(MicrogameEditor *editor, M2C_UNK drawGraphic) {
+    SetAnimationActive(&editor->sceneControlC84, 0);
+    DISABLE(editor->controls2AC8[3]);
+    DISABLE(editor->controls2AC8[9]);
+    DISABLE(editor->controls2AC8[11]);
+    DISABLE(editor->controls2AC8[12]);
+    DISABLE(editor->controls2AC8[13]);
+    DISABLE(editor->controls2AC8[14]);
+    DISABLE(editor->controls2AC8[10]);
+    editor->areaControl.halfWidth = 128;
+    editor->areaControl.halfHeight = 96;
+    LoadEditorBufferedTilemap(editor, drawGraphic);
 }
 
-void DrawEditorRegionPreviewBox(void *arg0) {
-    s32 sp10;
+/* Redraws the second canvas: copies the first canvas into it, sets its clip
+ * rectangle to the whole surface and, when a motion preview is placed,
+ * draws the preview area as a dashed rectangle (colour 5, 3; the dash phase
+ * is the integer part of the scene control's time), offset by 32 pixels.
+ * Then refreshes tile layer 2. */
+void DrawEditorRegionPreviewBox(MicrogameEditor *editor) {
+    s32 phase;
 
-    CopyCanvasLayerBuffer(arg0 + 0x2B8F8, arg0 + 0x2B878);
-    M2C_FIELD(arg0, s32 *, 0x2B910) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B918) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B914) = (s32) (M2C_FIELD(arg0, s32 *, 0x2B904) * 8);
-    M2C_FIELD(arg0, s32 *, 0x2B91C) = (s32) (M2C_FIELD(arg0, s32 *, 0x2B908) * 8);
-    if (M2C_FIELD(arg0, u8 *, 0x2B82C) != 0) {
-        sp10 = (s32) M2C_FIELD(arg0, s32 *, 0x44) >> 0xC;
-        DrawDashedCanvasRectangle(arg0 + 0x2B8F8, M2C_FIELD(arg0, s16 *, 0x2B82E) + 0x20, M2C_FIELD(arg0, s16 *, 0x2B830) + 0x20, M2C_FIELD(arg0, s16 *, 0x2B832) + 0x20, M2C_FIELD(arg0, s16 *, 0x2B834) + 0x20, 5, 3, &sp10);
+    CopyCanvasLayerBuffer(editor->canvas2B8F8, editor->canvas2B878);
+    ((CanvasSurface *)editor->canvas2B8F8)->clipLeft = 0;
+    ((CanvasSurface *)editor->canvas2B8F8)->clipTop = 0;
+    ((CanvasSurface *)editor->canvas2B8F8)->clipRight = ((CanvasSurface *)editor->canvas2B8F8)->widthTiles * CANVAS_TILE;
+    ((CanvasSurface *)editor->canvas2B8F8)->clipBottom = ((CanvasSurface *)editor->canvas2B8F8)->heightTiles * CANVAS_TILE;
+    if (editor->motionPreview != 0) {
+        phase = editor->control.time >> 12;
+        DrawDashedCanvasRectangle(editor->canvas2B8F8, editor->areaLeft + 32, editor->areaTop + 32, editor->areaRight + 32, editor->areaBottom + 32, 5, 3, &phase);
     }
-    GetSpriteTileOffsetForEngine(arg0 + 0x2B990);
+    GetSpriteTileOffsetForEngine(editor->tileGraphics[2]);
 }
-

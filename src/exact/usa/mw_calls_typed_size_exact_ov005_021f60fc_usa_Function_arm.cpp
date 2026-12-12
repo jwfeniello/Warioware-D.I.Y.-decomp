@@ -13,7 +13,7 @@
 #define ParseTransferDate target_021de888
 #define CompareDates target_021de788
 #define UpdateTransferSessionCheckState target_021effe0
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define strcpy target_020ab428
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_Call02026748 target_02026738
@@ -43,7 +43,7 @@ extern "C" u8 *GetTransferBankColumn0D38(u8 *p, s32 k, s32 i);
 extern "C" void ParseTransferDate(s32 *x, s32 *y, s32 *z, void *s);
 extern "C" s32 CompareDates(s32 a, s32 b, s32 c, s32 x, s32 y, s32 z);
 extern "C" void UpdateTransferSessionCheckState(u8 *p);
-extern "C" void MemFill32_0209561c(void *d, s32 v, u32 n);
+extern "C" void MI_CpuFill8(void *d, s32 v, u32 n);
 extern "C" void strcpy(char *d, const char *s);
 extern "C" void sprintf(char *d, const char *f, u32 v);
 extern "C" void strcat(char *d, const char *s);
@@ -109,7 +109,7 @@ extern "C" s32 FindLatestTransferRecordByDate(u8 *p)
             goto fail;
         }
     }
-    MemFill32_0209561c(buf, 0, 0xb0);
+    MI_CpuFill8(buf, 0, 0xb0);
     strcpy(buf, str);
     if (n > 0x3e7)
         n = 0x3e7;

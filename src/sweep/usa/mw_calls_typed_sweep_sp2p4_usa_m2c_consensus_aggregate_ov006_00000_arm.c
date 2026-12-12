@@ -2,11 +2,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenProfileSelection ov006_021deb38_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define OpenSceneTextInputPrompt ov006_021df89c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define LoadScreenTilemap target_02009380
 #define ShowControlWithParams target_02012198
+#define gBgLayers target_021a0ad0
 #define SeekControlAnimationToEnd target_0200e360
 #define LoadTwoResources target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -31,10 +34,10 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gNoCallback;
+extern M2C_UNK gScreens;
 extern M2C_UNK target_021a0b20;
-extern s32 target_021a0ad0;
+extern s32 gBgLayers;
 extern s32 gMessageBank;
 extern s32 target_021e2064;
 extern s32 target_021e212c;
@@ -64,15 +67,15 @@ void OpenProfileSelection(void *arg0) {
     InitProfileSelectionSceneDisplay(arg0);
     OpenProfileSelectionScreen(arg0, arg0 + 0x2528);
     ShowControlWithParams(arg0 + 0x5438, 1, 0x10, 1, 1U);
-    M2C_FIELD(arg0, Copy2 *, 0x54ec) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x54ec) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 
 void OpenSceneTextInputPrompt(void *arg0) {
     LoadTwoResources(&target_021e2064);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) ((M2C_FIELD(&target_020c94f4, s32 *, 0x138) & ~2) | 5);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) | 4);
+    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) ((M2C_FIELD(&gScreens, s32 *, 0x138) & ~2) | 5);
+    M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) | 4);
     LoadScreenTilemap(&target_021a0b20, &target_021e212c, 0, 0);
-    LoadScreenTilemap(&target_021a0ad0, &target_021e2138, 0, 0);
+    LoadScreenTilemap(&gBgLayers, &target_021e2138, 0, 0);
     SetProfileControlsVisibility(arg0);
     SetControlVisibility(arg0 + 0x4CB8, 1);
     SetControlVisibility(arg0 + 0x5070, 1);
@@ -88,6 +91,6 @@ void OpenSceneTextInputPrompt(void *arg0) {
     OpenTextInputEditor(arg0 + 0x5514, arg0 + 0x10B60);
     M2C_FIELD(arg0, void (**)(s32), 0x10B5C) = PickRandomMessageFromBank54;
     ShowControlWithParams(arg0 + 0x5438, 1, 0x10, 1, 1U);
-    M2C_FIELD(arg0, Copy2 *, 0x54ec) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x54ec) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 

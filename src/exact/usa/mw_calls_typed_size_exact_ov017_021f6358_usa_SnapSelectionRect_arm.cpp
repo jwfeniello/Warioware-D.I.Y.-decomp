@@ -1,36 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SnapSelectionRect ov017_021f6358_usa_SnapSelectionRect
-#define ClampGraphicsSelectionX target_021f5d68
-#define ClampGraphicsSelectionY target_021f5da8
+#define gKeyInput target_020c975c
+#define ClampToImageX target_021f5d68
+#define ClampToImageY target_021f5da8
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
+#include "wwdiy/graphics_editor.h"
 
-struct Input {
+/* The pad input record gKeyInput: held keys, valid while +0x78 is
+ * set. */
+struct PadInput {
     u32 keys;
     u8 pad[0x78 - 4];
     u8 valid;
 };
 
-struct Editor {
-    u8 pad0[0x1cd94];
-    u32 state;
-    u8 pad1[0x1dda0 - 0x1cd98];
-    s32 x0;
-    s32 y0;
-    s32 x1;
-    s32 y1;
-};
-
 extern "C" {
-extern Input target_020c975c;
-s32 ClampGraphicsSelectionX(Editor *self, s32 x);
-s32 ClampGraphicsSelectionY(Editor *self, s32 y);
+extern PadInput gKeyInput;
+s32 ClampToImageX(GraphicsEditor *editor, s32 x);
+s32 ClampToImageY(GraphicsEditor *editor, s32 y);
 }
 
+#define PAD_R 0x100
+#define PAD_L 0x200
+
+/* Rounds to the nearest multiple of 8. */
 #define SNAP(v) (((v) + 4) & ~7)
 
+/* Snaps both corners so that the rectangle covers whole 8 px cells. */
 #define ORDER(a, b)                  \
     if ((a) < (b)) {                 \
         (a) = SNAP(a);               \
@@ -48,45 +47,52 @@ s32 ClampGraphicsSelectionY(Editor *self, s32 y);
         (b) = SNAP(b);               \
     }
 
-extern "C" void SnapSelectionRect(Editor *self)
+/* While L or R is held, snaps the dragged rectangle (rectX0..rectY1) to
+ * the 8 px grid. Steps 4 (selection) and 11-16 get cell-covering corners;
+ * steps 2 (stamp) and 17 (text) snap the points; steps 8-10 (shape options
+ * 0-2, probably lines) snap the points, make them cell-covering where they
+ * differ and clamp them to the image. */
+extern "C" void SnapSelectionRect(GraphicsEditor *editor)
 {
-    u32 keys = target_020c975c.valid != 0 ? target_020c975c.keys : 0;
-    if (!(keys & 0x300)) return;
+    u32 keys = gKeyInput.valid != 0 ? gKeyInput.keys : 0;
+    if (!(keys & (PAD_R | PAD_L))) return;
 
-    switch (self->state) {
-    case 4:
+    /* toolStep is compared unsigned here (the signed form compiles
+     * differently) except in the last test. */
+    switch ((u32)editor->toolStep) {
+    case GRAPHICS_STEP_SELECTION_DRAG:
     case 11:
     case 12:
     case 13:
     case 14:
     case 15:
     case 16:
-        ORDER(self->x0, self->x1);
-        ORDER(self->y0, self->y1);
+        ORDER(editor->rectX0, editor->rectX1);
+        ORDER(editor->rectY0, editor->rectY1);
         break;
     case 2:
     case 17:
-        self->x0 = SNAP(self->x0);
-        self->y0 = SNAP(self->y0);
-        self->x1 = SNAP(self->x1);
-        self->y1 = SNAP(self->y1);
+        editor->rectX0 = SNAP(editor->rectX0);
+        editor->rectY0 = SNAP(editor->rectY0);
+        editor->rectX1 = SNAP(editor->rectX1);
+        editor->rectY1 = SNAP(editor->rectY1);
         break;
     case 8:
     case 9:
     case 10:
-        self->x0 = SNAP(self->x0);
-        self->x1 = SNAP(self->x1);
-        self->y0 = SNAP(self->y0);
-        self->y1 = SNAP(self->y1);
-        ORDER_STRICT(self->x0, self->x1);
-        ORDER_STRICT(self->y0, self->y1);
+        editor->rectX0 = SNAP(editor->rectX0);
+        editor->rectX1 = SNAP(editor->rectX1);
+        editor->rectY0 = SNAP(editor->rectY0);
+        editor->rectY1 = SNAP(editor->rectY1);
+        ORDER_STRICT(editor->rectX0, editor->rectX1);
+        ORDER_STRICT(editor->rectY0, editor->rectY1);
         break;
     }
 
-    if (self->state == 8 || self->state == 9 || (s32)self->state == 10) {
-        self->x0 = ClampGraphicsSelectionX(self, self->x0);
-        self->y0 = ClampGraphicsSelectionY(self, self->y0);
-        self->x1 = ClampGraphicsSelectionX(self, self->x1);
-        self->y1 = ClampGraphicsSelectionY(self, self->y1);
+    if ((u32)editor->toolStep == 8 || (u32)editor->toolStep == 9 || editor->toolStep == 10) {
+        editor->rectX0 = ClampToImageX(editor, editor->rectX0);
+        editor->rectY0 = ClampToImageY(editor, editor->rectY0);
+        editor->rectX1 = ClampToImageX(editor, editor->rectX1);
+        editor->rectY1 = ClampToImageY(editor, editor->rectY1);
     }
 }

@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InvokeTouchCallbackIfTouching main_0200e208_usa_m2cvirtual
+#define gTouchInput target_020c97d8
 #define GetTouchOffsetX target_0200e268
 #define GetTouchOffsetY target_0200e290
 #define GetTouchPosition target_020059b4
@@ -25,7 +26,7 @@ struct MethodTable10 {
     virtual void reserved_9();
     virtual M2C_UNK invoke(...);
 };
-extern "C" M2C_UNK target_020c97d8;
+extern "C" M2C_UNK gTouchInput;
 extern "C" s32 GetTouchOffsetX(...);
 extern "C" s32 GetTouchOffsetY(...);
 extern "C" void * GetTouchPosition(...);
@@ -34,7 +35,7 @@ extern "C" s32 InvokeTouchCallbackIfTouching(void **arg0) {
     s32 temp_r4;
     s32 var_r0;
 
-    if (M2C_FIELD(GetTouchPosition(&target_020c97d8), u16 *, 4) != 0) {
+    if (M2C_FIELD(GetTouchPosition(&gTouchInput), u16 *, 4) != 0) {
         var_r0 = 1;
     } else {
         var_r0 = 0;

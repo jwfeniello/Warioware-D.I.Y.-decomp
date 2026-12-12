@@ -3,7 +3,7 @@
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
-#define RegisterGraphicsResourceData target_02095860
+#define MI_UncompressLZ8 target_02095860
 #define FindBlockCHARAndInit target_020884bc
 #define CopyWordQuad target_0200b19c
 #define MemCopy32 target_020955c4
@@ -21,7 +21,7 @@ struct Scene {
 };
 extern "C" {
 void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
-void FreeHeapLocked(void *), RegisterGraphicsResourceData(const void *, void *),
+void FreeHeapLocked(void *), MI_UncompressLZ8(const void *, void *),
     MemCopy32(const void *, void *, unsigned),
     FindBlockCHARAndInit(void *, void **), CopyWordQuad(Entry *, const Entry *);
 }
@@ -33,7 +33,7 @@ extern "C" void LoadSceneResourceFile(Scene *scene, int id,
   void *file = LoadFile(path, 0);
   if (compressed) {
     void *unpacked = AllocWithFlags(*(unsigned *)file >> 8, 0);
-    RegisterGraphicsResourceData(file, unpacked);
+    MI_UncompressLZ8(file, unpacked);
     if (file)
       FreeHeapLocked(file);
     file = unpacked;

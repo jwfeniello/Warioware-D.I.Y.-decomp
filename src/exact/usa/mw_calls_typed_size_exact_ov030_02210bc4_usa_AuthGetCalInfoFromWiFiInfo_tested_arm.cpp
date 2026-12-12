@@ -4,15 +4,15 @@
 #define SetIrqDisableBit target_02094b80
 #define HaltForever target_02094ec0
 #define DC_InvalidateRange target_02093df0
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define OS_GetMacAddress target_02094c8c
 #define WaitRtcCommand_c66c target_0209c6e8
 #define DisableIrq target_02094b6c
 /* NAMES END */
-typedef unsigned char u8;typedef unsigned short u16;typedef unsigned long long u64;extern "C" {extern char target_0224f388[],target_0224f390[],target_0224f398[],target_0224f3a0[],target_0224f3ac[],target_0224f3c8[];void MemFill32_0209561c(void*,int,int);int target_02092cfc(void*,int,char*,...);void HaltForever();void MemCopyAsm(const void*,void*,int);void OS_GetMacAddress(u8*);int target_02092cbc(void*,char*,...);void target_02094ca8(u8*);int WaitRtcCommand_c66c(int*,int*);int DisableIrq();u8*target_020871c0();void DC_InvalidateRange(const void*,int);void SetIrqDisableBit(int);unsigned target_0220c5e4();u8*target_02087204(u16*);void target_0220c614(u8*);}
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned long long u64;extern "C" {extern char target_0224f388[],target_0224f390[],target_0224f398[],target_0224f3a0[],target_0224f3ac[],target_0224f3c8[];void MI_CpuFill8(void*,int,int);int target_02092cfc(void*,int,char*,...);void HaltForever();void MemCopyAsm(const void*,void*,int);void OS_GetMacAddress(u8*);int target_02092cbc(void*,char*,...);void target_02094ca8(u8*);int WaitRtcCommand_c66c(int*,int*);int DisableIrq();u8*target_020871c0();void DC_InvalidateRange(const void*,int);void SetIrqDisableBit(int);unsigned target_0220c5e4();u8*target_02087204(u16*);void target_0220c614(u8*);}
 #pragma optimize_for_size off
 extern "C" int AuthGetCalInfoFromWiFiInfo(u8 *out,u8 *wifi){int i;u8 owner[84];int date[4],time[3];u8 mac[6];u16 len;
- MemFill32_0209561c(out,0,148);
+ MI_CpuFill8(out,0,148);
  if(*(u64*)wifi)target_02092cfc(out,14,target_0224f388,*(u64*)wifi);else target_02092cfc(out,14,target_0224f388,*(u64*)(wifi+8));
  target_02092cfc(out+14,7,target_0224f390,*(u16*)(wifi+16));
  if(!*(volatile u8*)0x27ffe0c)HaltForever();MemCopyAsm((void*)0x27ffe0c,out+0x15,4);

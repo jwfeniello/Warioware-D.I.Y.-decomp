@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSceneProgressPrompt main_0204e84c_usa_ShowSceneProgressPrompt
+#define gSaveManager target_021a2d24
 #define gMessageBank target_021a2760
+#define gNoCallback target_020bfc00
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ConfigurePromptWindow_020386ec target_020386ec
@@ -22,8 +24,8 @@ struct ScriptProgress {
 extern "C" {
 extern EntryList target_020b86b4;
 extern ScriptProgress target_021cc990;
-extern u8 gMessageBank[], target_021a2d24[];
-extern MemberCallbackRecord target_020c28d0[], target_020bfc00;
+extern u8 gMessageBank[], gSaveManager[];
+extern MemberCallbackRecord target_020c28d0[], gNoCallback;
 const char *GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, const char *, int, int, int, int, int),
     ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord);
@@ -42,8 +44,8 @@ extern "C" void ShowSceneProgressPrompt(u8 *scene) {
   ScriptProgress *progress = &target_021cc990;
   int level = progress->level;
   if (level + 2 >
-      GetSceneRecordProgress(target_021a2d24, progress->group, progress->item))
-    SetSceneRecordProgress(target_021a2d24, progress->group, progress->item,
+      GetSceneRecordProgress(gSaveManager, progress->group, progress->item))
+    SetSceneRecordProgress(gSaveManager, progress->group, progress->item,
                     (u8)(progress->level + 2));
   SetSpriteAnimationIndex(scene + 0xb64c, 41);
   MemberCallbackRecord next = target_020c28d0[5];
@@ -51,5 +53,5 @@ extern "C" void ShowSceneProgressPrompt(u8 *scene) {
   *(MemberCallbackRecord *)(scene + 0xb638) = next;
   GetScenePromptConfig(scene + 0xb584, list.entries[progress->group]);
   PlaySoundEffect(scene + 0x120, 88);
-  *(MemberCallbackRecord *)(scene + 0x94) = target_020bfc00;
+  *(MemberCallbackRecord *)(scene + 0x94) = gNoCallback;
 }

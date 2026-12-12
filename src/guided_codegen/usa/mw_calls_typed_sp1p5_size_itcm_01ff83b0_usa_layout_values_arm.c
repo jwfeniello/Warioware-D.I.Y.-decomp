@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FillCanvasRowWithColor itcm_01ff83b0_usa_layout_values
+#define FillCanvasRange itcm_01ff83b0_usa_layout_values
 #define FlushAndStartDmaCopy target_02002ac0
 /* NAMES END */
 #include "wwdiy/canvas.h"
@@ -13,7 +13,7 @@ extern int FlushAndStartDmaCopy(int queue, int dest, int value, int size, signed
 
 /* Fills `size` bytes of the surface from byte `offset` with `color`,
  * repeated into every pixel of a 32-bit word (8 pixels at 4 bits, 4 at 8). */
-void FillCanvasRowWithColor(CanvasSurface *surface, int offset, int color, int size) {
+void FillCanvasRange(CanvasSurface *surface, int offset, int color, int size) {
     if (surface->format == CANVAS_4BPP) {
         FlushAndStartDmaCopy((int) &gDmaQueue, (int) surface->pixels + offset,
                              color | ((color << 0x1C) | (color << 0x18) | (color << 0x14) | (color << 0x10) |

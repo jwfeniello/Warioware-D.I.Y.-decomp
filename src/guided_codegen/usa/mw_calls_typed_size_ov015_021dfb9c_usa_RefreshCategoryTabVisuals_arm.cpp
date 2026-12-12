@@ -4,6 +4,7 @@
 #define gMessageBank target_021a2760
 #define UpdateRuleFrameControlVisibility target_021e1954
 #define GetMessageString target_0200c3cc
+#define gBgLayers target_021a0ad0
 #define LoadTileResourceAt target_02008fac
 #define SetAnimationCallback target_0200ee5c
 #define ResetScrollState target_02017330
@@ -27,7 +28,7 @@ struct Tab {
 extern "C" {
 extern Action target_021e3040[];
 extern int target_021a2c30;
-extern u8 target_021a0ad0[], gMessageBank[];
+extern u8 gBgLayers[], gMessageBank[];
 void LoadTileResourceAt(u8 *, int, u8 *), SetControlVisibility(u8 *, int),
     UpdateRuleFrameControlVisibility(u8 *), SetAnimationCallback(u8 *, int, Binding),
     ResetScrollState(u8 *);
@@ -45,7 +46,7 @@ extern "C" void RefreshCategoryTabVisuals(u8 *s) {
     ((SpriteAttr *)(((u8 *)((Tab *)(s + 0x1269c))[i].data) + 0x164))->mode =
         (u8)mode;
   }
-  LoadTileResourceAt(target_021a0ad0, 0, s + 0x12570 + target_021a2c30 * 20);
+  LoadTileResourceAt(gBgLayers, 0, s + 0x12570 + target_021a2c30 * 20);
   switch (target_021a2c30) {
   case 0:
     SetControlVisibility(s + 0x13e24, 1);

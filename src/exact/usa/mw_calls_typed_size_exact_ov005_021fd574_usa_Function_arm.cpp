@@ -13,7 +13,7 @@
 #define GetChannelPeerInfo target_0201dfa8
 #define GetTransferStateByte target_0201dc54
 #define MemClear target_020b68d0
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define SetTransferPromptEnabled target_02201bec
 #define RefreshTransferPanelEntrySprites target_02201b00
 /* NAMES END */
@@ -50,7 +50,7 @@ void MemClear(void *, int);
 u8 *GetMessageString(void *, int);
 void SetSpriteAnimationIndex(void *, int);
 void DrawSceneText_02201974(u8 *, void *, int, int, int, int);
-void CopyTilesWithDefault(void *, int, int);
+void QueueCanvasToVram(void *, int, int);
 void SetTransferPromptEnabled(u8 *, int, int);
 void RefreshTransferPanelEntrySprites(u8 *, u8 *, Pair);
 }
@@ -121,7 +121,7 @@ extern "C" void DrawTransferPeerStatusPrompt(u8 *self) {
   }
   spr = &((Sprite *)(self + 0x94ac))[3];
   DrawSceneText_02201974(self, GetMessageString(gMessageBank, W(0x28e4c)), spr->x, spr->y, 0x12, 1);
-  CopyTilesWithDefault(self + 0x28bd8, 0x16, 0x20);
+  QueueCanvasToVram(self + 0x28bd8, 0x16, 0x20);
   if (hit != 0) {
     B(0x25a1) = 1;
     SetTransferPromptEnabled(self, 1, 0);

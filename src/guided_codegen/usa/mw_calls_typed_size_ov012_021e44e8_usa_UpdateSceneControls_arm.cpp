@@ -1,12 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSceneControls_021e44e8 ov012_021e44e8_usa_UpdateSceneControls
+#define gSaveManagerHigh target_021cad24
 #define SetAnimationActive target_0200ee2c
 #define RestartControlAnimation target_0200f274
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern u8 target_021ecd00[];
 void SetAnimationActive(u8 *, int);
 void RestartControlAnimation(u8 *, int);
@@ -25,7 +26,7 @@ extern "C" void UpdateSceneControls_021e44e8(u8 *editor,
     *(MemberCallbackRecord *)(editor + 0xec) = callback;
   }
   *(int *)(editor + 0x1e824) =
-      *(u8 *)(((*(int *)(target_021cad24 + 0xb2c) + 57344) + 1541));
+      *(u8 *)(((*(int *)(gSaveManagerHigh + 0xb2c) + 57344) + 1541));
   *(int *)(editor + 0x182f8) = 0;
   {
     MemberCallbackRecord callback =

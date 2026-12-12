@@ -1,14 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadRecordSlotArchives ov008_021e3578_usa_global_method_raw
-#define ClearSaveRecordIfEnabled target_0202878c
+#define gSaveManager target_021a2d24
+#define IsCreationFromThisSave target_0202878c
 #define IsValidArchiveHeader target_0202da58
+#define gBackupDevice target_0219f920
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern "C" s32 ClearSaveRecordIfEnabled(...);
+extern "C" s32 IsCreationFromThisSave(...);
 extern "C" s32 IsValidArchiveHeader(...);
 
 struct Global_021a2d24 {
@@ -16,7 +18,7 @@ struct Global_021a2d24 {
     u32 w50;
     u16 w54;
 };
-extern "C" Global_021a2d24 target_021a2d24;
+extern "C" Global_021a2d24 gSaveManager;
 
 struct Object_021a2d7a {
     void method_020956d8(s32, s32);
@@ -25,7 +27,7 @@ extern "C" Object_021a2d7a target_021a2d7a;
 struct Object_0219f920 {
     void method_020075e0(s32);
 };
-extern "C" Object_0219f920 target_0219f920;
+extern "C" Object_0219f920 gBackupDevice;
 
 struct Rec {
     u8 pad0[0xa5];
@@ -72,7 +74,7 @@ extern "C" void LoadRecordSlotArchives(Self *self)
                 flag = 1;
                 break;
             }
-            if (ClearSaveRecordIfEnabled(&target_021a2d24, r, 1) != 0) {
+            if (IsCreationFromThisSave(&gSaveManager, r, 1) != 0) {
                 break;
             }
             {
@@ -110,8 +112,8 @@ extern "C" void LoadRecordSlotArchives(Self *self)
         }
         r->state = 0;
         target_021a2d7a.method_020956d8((s32)r->dat, 6);
-        r->h0e0 = target_021a2d24.w54;
-        r->w0e4 = target_021a2d24.w50;
-        target_0219f920.method_020075e0((s32)r->obj);
+        r->h0e0 = gSaveManager.w54;
+        r->w0e4 = gSaveManager.w50;
+        gBackupDevice.method_020075e0((s32)r->obj);
     }
 }

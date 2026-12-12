@@ -1,42 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PositionObjectSpriteOverlays main_02033068_usa_PositionObjectSpriteOverlays
 #define SetSpriteAnimationIndex target_0200aa2c
-#define UpdateObjectAnimationRecord target_02033140
-#define GetObjectAnimationByte16 target_02031458
-#define GetObjectAnimationByte15 target_020310a4
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/microgame_engine.h"
+
+// OAM attr2 as bits: the priority is bits 10-11.
 struct OAM {
   unsigned short rest : 10, priority : 2, other : 4;
 };
-extern "C" {
-extern int target_020b7d60[];
-void SetSpriteAnimationIndex(u8 *, short), UpdateObjectAnimationRecord(u8 *);
-int GetObjectAnimationByte16(u8 *, int, int), GetObjectAnimationByte15(u8 *, int, int);
-}
+// The parts of a widget used here (the PlayWidget layout of
+// wwdiy/microgame_play.h): position 0x14, id 0xbc, image 0xc8, OAM
+// attributes 0x164.
+#define WIDGET_X 0x14
+#define WIDGET_Y 0x16
+#define WIDGET_ID 0xbc
+#define WIDGET_IMAGE 0xc8
+#define WIDGET_ATTRIBUTES 0x164
+extern "C" void SetSpriteAnimationIndex(u8 *, short);
 
-extern "C" void PositionObjectSpriteOverlays(u8 *sprite) {
-  u8 *guide = (*(u8 **)(sprite + 0x104));
-  if (guide) {
-    int offset = ((*(int *)(sprite + 0x114) + 1) * 16) / 2;
-    int gy = (*(short *)(sprite + 0x16)) - offset;
-    int gx = (*(short *)(sprite + 0x14)) + offset;
-    *(short *)(guide + 0x14) = gx;
-    *(short *)(guide + 0x16) = gy;
-    guide = (*(u8 **)(sprite + 0x104));
-    SetSpriteAnimationIndex(guide + 0xc8, (short)(guide[0xbc] + sprite[0x101]));
-    if ((*(short *)(sprite + 0x14)) + offset >= 32 &&
-        (*(short *)(sprite + 0x14)) + offset <= 224 &&
-        (*(short *)(sprite + 0x16)) - offset >= 32 &&
-        (*(short *)(sprite + 0x16)) - offset <= 160)
-      ((OAM *)((*(u8 **)(sprite + 0x104)) + 0x164))->priority = 0;
+// Moves the sprite's two extra widgets with it. The corner widget goes to
+// the art's top-right corner and shows animation id + switchOn; it gets
+// OAM priority 0 while that corner is inside the play area (32-224 x
+// 32-160 on the screen) and 2 outside. The centre widget goes to the
+// object's position.
+extern "C" void PositionObjectSpriteOverlays(DisplaySprite *sprite) {
+  u8 *corner = sprite->cornerWidget;
+  if (corner) {
+    int half = ((sprite->size + 1) * 16) / 2;
+    int top = sprite->y - half;
+    int right = sprite->x + half;
+    *(short *)(corner + WIDGET_X) = right;
+    *(short *)(corner + WIDGET_Y) = top;
+    corner = sprite->cornerWidget;
+    SetSpriteAnimationIndex(corner + WIDGET_IMAGE, (short)(corner[WIDGET_ID] + sprite->switchOn));
+    if (sprite->x + half >= DISPLAY_SCREEN_OFFSET &&
+        sprite->x + half <= DISPLAY_SCREEN_OFFSET + MICROGAME_PLAY_WIDTH &&
+        sprite->y - half >= DISPLAY_SCREEN_OFFSET &&
+        sprite->y - half <= DISPLAY_SCREEN_OFFSET + MICROGAME_PLAY_HEIGHT)
+      ((OAM *)(sprite->cornerWidget + WIDGET_ATTRIBUTES))->priority = 0;
     else
-      ((OAM *)((*(u8 **)(sprite + 0x104)) + 0x164))->priority = 2;
+      ((OAM *)(sprite->cornerWidget + WIDGET_ATTRIBUTES))->priority = 2;
   }
-  u8 *other = *(u8 **)(sprite + 0x108);
-  if (other) {
-    int y = (*(short *)(sprite + 0x16)), x = (*(short *)(sprite + 0x14));
-    *(short *)(other + 0x14) = x;
-    *(short *)(other + 0x16) = y;
+  u8 *centre = sprite->centreWidget;
+  if (centre) {
+    int y = sprite->y, x = sprite->x;
+    *(short *)(centre + WIDGET_X) = x;
+    *(short *)(centre + WIDGET_Y) = y;
   }
 }

@@ -5,7 +5,7 @@
 #define IsValidArchiveHeader target_0202da58
 #define SetControlVisibility target_0200ea20
 #define GetSpriteTileNumber target_0200aa84
-#define IsRecordTrackInUse target_02032090
+#define IsRecordSongPatternUsed target_02032090
 #define GetRecordSlotData target_02032274
 #define DrawGlyphToImageBuffer target_02039a64
 /* NAMES END */
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 
 extern "C" s32 GetSpriteTileNumber(void *);
 extern "C" s32 IsValidArchiveHeader(void *);
-extern "C" s32 IsRecordTrackInUse(void *, int);
+extern "C" s32 IsRecordSongPatternUsed(void *, int);
 extern "C" u8 *GetRecordSlotData(void *, int);
 extern "C" s32 DrawGlyphToImageBuffer(void *, void *, void *, int);
 extern "C" s32 target_021a2bec;
@@ -59,7 +59,7 @@ extern "C" void DrawRecordSlotEntry(u8 *arg0)
         do {
             SetEntryAnimation((Item *)(arg0 + 0x2a684) + i, 0, 0);
             Item *it;
-            if (IsRecordTrackInUse(BANK(arg0), i) != 0) {
+            if (IsRecordSongPatternUsed(BANK(arg0), i) != 0) {
                 it = (Item *)(arg0 + 0x2a684) + (i + 0x18);
                 SetEntryAnimation(it, 0, 0);
                 DrawGlyphToImageBuffer(arg0, &((Bank *)BANK(arg0))->recs[i], it->sub, 0);

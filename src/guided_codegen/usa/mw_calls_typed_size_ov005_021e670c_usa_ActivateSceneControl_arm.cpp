@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ActivateSceneControl ov005_021e670c_usa_ActivateSceneControl
+#define gNoCallback target_020bfc00
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
 #define ShowControlWithParams target_02012198
 #define SetTransferPromptCallback target_021fc004
@@ -7,7 +8,7 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 extern MemberCallbackRecord target_02205fa0[];
 int MarkTransferPromptRequestAndCheckIdle(u8 *);
 void target_021fcbf4(u8 *, int, int, int, int),
@@ -21,6 +22,6 @@ extern "C" void ActivateSceneControl(u8 *scene) {
     MemberCallbackRecord callback = target_02205fa0[1];
     callback.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(scene + 0x28854) = callback;
-    SetTransferPromptCallback(scene, 0, target_020bfc00);
+    SetTransferPromptCallback(scene, 0, gNoCallback);
   }
 }

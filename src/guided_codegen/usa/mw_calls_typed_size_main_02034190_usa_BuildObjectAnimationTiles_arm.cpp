@@ -1,78 +1,73 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BuildObjectAnimationTiles main_02034190_usa_BuildObjectAnimationTiles
 #define MemCopy32 target_020955c4
-#define MemFill32 target_02095568
-#define IsObjectSlotUsed target_02030964
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define GetObjectFrameTileCount target_0203127c
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtFrameCount target_02031458
 #define GetObjectFrameTile target_020310dc
 #define GetObjectFrameTiles_02031498 target_02031498
+#define MemFill32 target_02095568
+#define IsObjectSlotUsed target_02030964
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/microgame_engine.h"
 extern "C" {
-void MemFill32(unsigned, void *, unsigned),
-    MemCopy32(const void *, void *, unsigned);
-int IsObjectSlotUsed(u8 *, int), GetObjectAnimationByte(u8 *, int),
-    GetObjectFrameTileCount(u8 *, int), GetObjectAnimationByte16(u8 *, int, int),
+void MemFill32(unsigned value, void *destination, unsigned size),
+    MemCopy32(const void *source, void *destination, unsigned size);
+// GetObjectSize: the art size n; GetObjectFrameTileCount: the art
+// blocks of one frame, (n + 1)^2; GetObjectArtFrameCount: an art's frame
+// count; GetObjectFrameTile: a frame's first art block;
+// GetObjectFrameTiles_02031498: that block's pixels in the game.
+int IsObjectSlotUsed(u8 *, int), GetObjectSize(u8 *, int),
+    GetObjectFrameTileCount(u8 *, int), GetObjectArtFrameCount(u8 *, int, int),
     GetObjectFrameTile(u8 *, int, int, int);
 u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
 }
 
-extern "C" void BuildObjectAnimationTiles(u8 *scene) {
-  if (!(*(u8 **)(scene + 4)))
+// A 48 x 48 frame in the game is 6 x 6 8x8 tiles, row by row (0xc0 bytes a
+// row). COPY_48 copies `count` tiles of tile row `row` from tile column
+// `column` to `offset` bytes into the frame's place in the tile buffer.
+#define TILE_BYTES 32
+#define ROW_48 (6 * TILE_BYTES)
+#define COPY_48(row, column, offset, count)                                    \
+  MemCopy32(src + (row) * ROW_48 + (column) * TILE_BYTES,                      \
+            display->objectTiles + (block << DISPLAY_BLOCK_SHIFT) + (offset),  \
+            (count) * TILE_BYTES)
+
+// Fills the display's object tile buffer from the game: every frame of
+// every art of every used object goes to its art block's place
+// (block << 7). Frames of 48 x 48 art are rearranged into the four OBJs
+// BuildObjectSpriteAttributes draws: the 32x32 part (tile rows 0-3,
+// columns 0-3), the 16x32 part (rows 0-3, columns 4-5), the 32x16 part
+// (rows 4-5, columns 0-3) and the 16x16 part (rows 4-5, columns 4-5).
+// Other frames are copied as they are.
+extern "C" void BuildObjectAnimationTiles(MicrogameDisplay *display) {
+  if (!display->game)
     return;
-  MemFill32(0, (*(u8 **)(scene + 0x1178)), 0x8000);
-  for (int object = 0; object < 15; object++) {
-    if (IsObjectSlotUsed((*(u8 **)(scene + 4)), object)) {
-      int format = GetObjectAnimationByte((*(u8 **)(scene + 4)), object);
-      unsigned size = GetObjectFrameTileCount((*(u8 **)(scene + 4)), object) << 7;
-      for (int animation = 0; animation < 4; animation++) {
-        int count = GetObjectAnimationByte16((*(u8 **)(scene + 4)), object, animation);
+  MemFill32(0, display->objectTiles, DISPLAY_OBJECT_TILES_SIZE);
+  for (int object = 0; object < MICROGAME_OBJECTS; object++) {
+    if (IsObjectSlotUsed(display->game, object)) {
+      int artSize = GetObjectSize(display->game, object);
+      unsigned size = GetObjectFrameTileCount(display->game, object) << DISPLAY_BLOCK_SHIFT;
+      for (int art = 0; art < MICROGAME_ARTS; art++) {
+        int count = GetObjectArtFrameCount(display->game, object, art);
         for (int frame = 0; frame < count; frame++) {
-          int tile =
-              GetObjectFrameTile((*(u8 **)(scene + 4)), object, animation, frame);
-          u8 *src =
-              GetObjectFrameTiles_02031498((*(u8 **)(scene + 4)), object, animation, frame);
-          if (format == 2) {
-            MemCopy32(
-                src + 0x0, (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x0, 128);
-            MemCopy32(src + 0xc0,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x80,
-                            128);
-            MemCopy32(src + 0x180,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x100,
-                            128);
-            MemCopy32(src + 0x240,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x180,
-                            128);
-            MemCopy32(src + 0x80,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x200,
-                            64);
-            MemCopy32(src + 0x140,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x240,
-                            64);
-            MemCopy32(src + 0x200,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x280,
-                            64);
-            MemCopy32(src + 0x2c0,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x2c0,
-                            64);
-            MemCopy32(src + 0x300,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x300,
-                            128);
-            MemCopy32(src + 0x3c0,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x380,
-                            128);
-            MemCopy32(src + 0x380,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x400,
-                            64);
-            MemCopy32(src + 0x440,
-                            (*(u8 **)(scene + 0x1178)) + (tile << 7) + 0x440,
-                            64);
+          int block = GetObjectFrameTile(display->game, object, art, frame);
+          u8 *src = GetObjectFrameTiles_02031498(display->game, object, art, frame);
+          if (artSize == DISPLAY_ART_SIZE_48) {
+            COPY_48(0, 0, 0x0, 4);
+            COPY_48(1, 0, 0x80, 4);
+            COPY_48(2, 0, 0x100, 4);
+            COPY_48(3, 0, 0x180, 4);
+            COPY_48(0, 4, 0x200, 2);
+            COPY_48(1, 4, 0x240, 2);
+            COPY_48(2, 4, 0x280, 2);
+            COPY_48(3, 4, 0x2c0, 2);
+            COPY_48(4, 0, 0x300, 4);
+            COPY_48(5, 0, 0x380, 4);
+            COPY_48(4, 4, 0x400, 2);
+            COPY_48(5, 4, 0x440, 2);
           } else
-            MemCopy32(src, (*(u8 **)(scene + 0x1178)) + (tile << 7),
-                            size);
+            MemCopy32(src, display->objectTiles + (block << DISPLAY_BLOCK_SHIFT), size);
         }
       }
     }

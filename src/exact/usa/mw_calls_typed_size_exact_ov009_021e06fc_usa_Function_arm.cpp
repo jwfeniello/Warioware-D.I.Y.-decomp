@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMenuEntrySelection ov009_021e06fc_usa_Function
 #define SetControlVisibility target_0200ea20
+#define gFont target_021a0a38
 #define gMessageBank target_021a2760
 #define GetSpriteTileNumber target_0200aa84
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
-#define SetRect_0203734c target_0203734c
+#define NNS_G2dTextCanvasInit target_0203734c
 #define GetMessageString target_0200c3cc
 #define HandleResourceChunk1AAlt target_0200bd84
 #define DrawOrientedTaggedText target_0200bf04
@@ -19,11 +20,11 @@ typedef unsigned int u32;
 #include "src/guided_codegen/usa/prompt_char_canvas.h"
 
 extern "C" {
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 extern u8 gMessageBank[];
 int GetSpriteTileNumber(void *);
 void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
-void SetRect_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
+void NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
 s8 *GetMessageString(void *, int);
 void HandleResourceChunk1AAlt(void);
 void DrawOrientedTaggedText(TextCanvas *, int, int, int, s8 *, void (*)(void), void *);
@@ -74,7 +75,7 @@ extern "C" void DrawMenuEntrySelection(Self *self, int sel) {
   vramp = (u8 *)0x6600000;
   NNS_G2dCharCanvasInitForOBJ1D(&a, (u8 *)(vram + t0 * 128), 0x14, 2, 4);
   a.methods->clear(&a, 0);
-  SetRect_0203734c(&b, &a, target_021a0a38, 0, 1);
+  NNS_G2dTextCanvasInit(&b, &a, gFont, 0, 1);
   DrawOrientedTaggedText(&b, 0, 4, 1, GetMessageString(gMessageBank, sel + 0x210400),
                   HandleResourceChunk1AAlt, &c);
   self->objs[0].x = ((u32)(0xa0 - c.v[2]) >> 1) + 0x80;
@@ -86,7 +87,7 @@ extern "C" void DrawMenuEntrySelection(Self *self, int sel) {
       break;
     NNS_G2dCharCanvasInitForOBJ1D(&d, (u8 *)(vram + GetSpriteTileNumber((u8 *)&self->objs[n + 9] + 0xc8) * 128), 6, 2, 4);
     d.methods->clear(&d, 0);
-    SetRect_0203734c(&e, &d, target_021a0a38, 0, 1);
+    NNS_G2dTextCanvasInit(&e, &d, gFont, 0, 1);
     DrawOrientedTaggedText(&e, 1, 4, 1, str, HandleResourceChunk1AAlt, &f);
     int v = (s16)f.v[1];
     if (v < 0)
@@ -117,7 +118,7 @@ extern "C" void DrawMenuEntrySelection(Self *self, int sel) {
     if (str == 0 || *str == 0)
       continue;
     NNS_G2dCharCanvasInitForOBJ1D(&h, (u8 *)(vram + GetSpriteTileNumber(self->cell) * 128), 0x18, 0x10, 4);
-    SetRect_0203734c(&i, &h, target_021a0a38, 0, 1);
+    NNS_G2dTextCanvasInit(&i, &h, gFont, 0, 1);
     DrawOrientedTaggedText(&i, 5, 3, 1, str, HandleResourceChunk1AAlt, &j);
     g[n] = j.v[1];
   }
@@ -125,7 +126,7 @@ extern "C" void DrawMenuEntrySelection(Self *self, int sel) {
   int y = 2;
   NNS_G2dCharCanvasInitForOBJ1D(&k, (u8 *)(vram + GetSpriteTileNumber(self->cell) * 128), 0x18, 0x10, 4);
   k.methods->clear(&k, 0);
-  SetRect_0203734c(&l, &k, target_021a0a38, 0, 0);
+  NNS_G2dTextCanvasInit(&l, &k, gFont, 0, 0);
   for (int n = 0; n < count; n++) {
     str = GetMessageString(gMessageBank, n + (sel * 4 + 0x210000));
     if (g[n] < 2)

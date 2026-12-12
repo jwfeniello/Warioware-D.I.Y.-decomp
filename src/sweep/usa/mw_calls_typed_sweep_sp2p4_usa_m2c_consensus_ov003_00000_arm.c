@@ -8,7 +8,7 @@
 #define DestroySceneObject target_02045da8
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
-#define DestructSceneControlBaseMembers target_0203553c
+#define DestructSceneBase target_0203553c
 #define ShutdownCalendarScene target_021def6c
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
@@ -27,7 +27,7 @@ extern M2C_UNK target_021dfc8c;
 s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
 s32 DestructWidget_02012898(void *);
-void * DestructSceneControlBaseMembers(void *, void *);
+void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
 void DestroyArray(void *, s32, s32, void *);
 void ShutdownCalendarScene(void *);
@@ -44,7 +44,7 @@ void * DestructCalendarScene(void *arg0) {
     DestructWidgetList_02012908(((void *)arg0) + 0x32A0);
     DestroyArray(((void *)arg0) + 0x25B0, 9, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(((void *)arg0) + 0x24D8);
-    DestructSceneControlBaseMembers(arg0, &target_021dfa6c);
+    DestructSceneBase(arg0, &target_021dfa6c);
     return arg0;
 }
 
@@ -60,7 +60,7 @@ void * DestroyCalendarScene(void *arg0) {
     DestructWidgetList_02012908(((void *)arg0) + 0x32A0);
     DestroyArray(((void *)arg0) + 0x25B0, 9, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(((void *)arg0) + 0x24D8);
-    DestructSceneControlBaseMembers(arg0, &target_021dfa6c);
+    DestructSceneBase(arg0, &target_021dfa6c);
     OperatorDelete_02002878(arg0);
     return arg0;
 }

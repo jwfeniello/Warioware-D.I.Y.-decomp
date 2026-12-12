@@ -1,17 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureMenuDisplayMode ov004_021e20bc_usa_ConfigureMenuDisplayMode
-#define DestructSceneBase target_02003b50
+#define gScreens target_020c94f4
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern int target_020c94f4[];
-void DestructSceneBase(int *), ApplyDisplaySettings(int *);
+extern int gScreens[];
+void ResetScreenSettings(int *), ApplyDisplaySettings(int *);
 }
 
 extern "C" void ConfigureMenuDisplayMode(u8 *s, int mode) {
-  int *display = target_020c94f4;
-  DestructSceneBase(target_020c94f4);
+  int *display = gScreens;
+  ResetScreenSettings(gScreens);
   switch (mode) {
   default:
     break;

@@ -3,10 +3,10 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimParams target_020118bc
 #define AttachChildToVector_02010eb0 target_02010eb0
+#define LoadTwoResources target_0200136c
 #define LoadSceneCharResource target_0200aff0
 #define DestroySceneWidgetResources target_02035ad4
-#define LoadTwoResources target_0200136c
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadScreenTilemap target_02009380
 #define SetControlPositionAndRefresh target_0200ef44
@@ -15,15 +15,15 @@
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
 /* NAMES END */
-#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/scene.h"
 typedef unsigned char u8;
-struct ControlFlags {
+// OAM attribute 2 of a sprite widget (SceneSprite.attributes).
+struct SpriteAttributes {
   unsigned short low : 10, priority : 2, high : 4;
 };
-struct EnabledFlag {
-  u8 active : 1;
-};
-struct Control {
+// A sprite widget's virtual slot 14 sets it up from a button description
+// and the receiver of its callbacks.
+struct SpriteControl {
   virtual void slot0();
   virtual void slot1();
   virtual void slot2();
@@ -38,100 +38,107 @@ struct Control {
   virtual void slot11();
   virtual void slot12();
   virtual void slot13();
-  virtual void setup(u8 *, u8 *);
+  virtual void setup(u8 *description, u8 *receiver);
 };
 extern "C" {
-extern u8 target_020c94f4[], target_020c1a88[], target_020c1a94[],
-    target_020c1aa4[], target_020c1ab4[], target_020c1ac0[], target_020c173c[],
+// data_020c1a88: the resources LoadTwoResources loads; data_020c1a94,
+// data_020c1aa4, data_020c1ab4, data_020c1ac0: the character, tilemap,
+// palette and texture files of the prompt; data_020c173c ... data_020c16fc:
+// the descriptions of prompt buttons 0-6.
+extern u8 target_020c1a88[], target_020c1a94[], target_020c1aa4[],
+    target_020c1ab4[], target_020c1ac0[], target_020c173c[],
     target_020c177c[], target_020c17bc[], target_020c17fc[], target_020c167c[],
     target_020c16bc[], target_020c16fc[];
-extern MemberCallbackRecord target_020bfc00, target_020c1478[];
-void DestroySceneWidgetResources(u8 *), LoadTwoResources(u8 *), DestructSceneBase(u8 *),
-    ApplyDisplaySettings(u8 *), LoadSceneCharResource(int, u8 *, int, int),
-    LoadScreenTilemap(u8 *, u8 *, int, int), SetSpriteAnimParams(u8 *, int, int, int),
-    SetControlVisibility(u8 *, int), SetControlPositionAndRefresh(u8 *, int, int),
-    SetControlPositionNegY(u8 *, int, int, u8 *, MemberCallbackRecord),
-    ClearFlagAndRefresh_0200d49c(u8 *), AttachChildToVector_02010eb0(u8 *, u8 *);
-int LoadAndRegisterPaletteFile(u8 *, u8 *, int), LoadAndRegisterTextureFile(u8 *, u8 *, int);
+extern SceneCallback gSceneNoCallback;
+void DestroySceneWidgetResources(SceneBase *), LoadTwoResources(u8 *),
+    ResetScreenSettings(ScreenSettings *), ApplyDisplaySettings(ScreenSettings *),
+    LoadSceneCharResource(int, u8 *, int, int),
+    LoadScreenTilemap(u8 *, u8 *, int, int),
+    SetSpriteAnimParams(SceneSprite *, int, int, int),
+    SetControlVisibility(void *, int),
+    SetControlPositionAndRefresh(SceneWidget *, int, int),
+    SetControlPositionNegY(SceneWidget *, int, int, u8 *, SceneCallback),
+    ClearFlagAndRefresh_0200d49c(u8 *),
+    AttachChildToVector_02010eb0(SceneList *, SceneSprite *);
+void *LoadAndRegisterPaletteFile(int *, u8 *, int),
+    *LoadAndRegisterTextureFile(int *, u8 *, int);
 }
-struct PrimaryScene {
-  u8 state[56];
+// The scene as a C++ class: the control at 0x38 is its second base, so a
+// static_cast to it gives the receiver (null stays null), as the retail
+// code computes it.
+struct SceneBytes {
+  u8 bytes[0x38];
 };
-struct SceneReceiver {
+struct SceneControlBase {
   u8 flags;
 };
-struct PromptScene : PrimaryScene, SceneReceiver {};
+struct SceneClass : SceneBytes, SceneControlBase {};
+#define RECEIVER(scene)   ((u8 *)static_cast<SceneControlBase *>((SceneClass *)(scene)))
+#define PRIORITY(button) (((SpriteAttributes *)&(button).attributes)->priority)
+#define SPRITE_FILES(scene) (scene)->sprites.palette, (scene)->sprites.characters
 
-extern "C" void InitializeScenePromptControls(u8 *s) {
-  DestroySceneWidgetResources(s);
+// Sets up the prompt window and the message bar: frees what was loaded,
+// resets both screens (keeping their `busy` flags), loads the prompt's
+// characters for both engines, the bar's frame tilemap and the button
+// sprites, sets up the seven prompt buttons (hidden, OAM priority 3 except
+// button 4), the BG scroll widget, and attaches the buttons to the hidden
+// prompt list.
+extern "C" void InitializeScenePromptControls(SceneBase *scene) {
+  DestroySceneWidgetResources(scene);
   LoadTwoResources(target_020c1a88);
-  int mainMode = *(int *)(target_020c94f4 + 12);
-  int subMode = *(int *)(target_020c94f4 + 0x134);
-  DestructSceneBase(target_020c94f4);
-  *(int *)(target_020c94f4 + 12) = mainMode;
-  *(int *)(target_020c94f4 + 0x134) = subMode;
-  ApplyDisplaySettings(target_020c94f4);
-  LoadSceneCharResource(16, target_020c1a94, 0, 1);
-  LoadSceneCharResource(32, target_020c1a94, 0, 1);
-  LoadScreenTilemap(s + 0x238c, target_020c1aa4, 0, 0);
-  *(int *)(s + 0x110) = LoadAndRegisterPaletteFile(s + 0x118, target_020c1ab4, 0);
-  *(int *)(s + 0x114) = LoadAndRegisterTextureFile(s + 0x11c, target_020c1ac0, 0);
-  SetSpriteAnimParams(s + 628, *(int *)(s + 0x118), *(int *)(s + 0x11c), 0);
-  ((Control *)(s + 628))
-      ->setup(target_020c173c,
-              (u8 *)static_cast<SceneReceiver *>((PromptScene *)s));
-  ((ControlFlags *)(s + 984))->priority = 3;
-  SetControlVisibility(s + 628, 0);
-  SetSpriteAnimParams(s + 996, *(int *)(s + 0x118), *(int *)(s + 0x11c), 0);
-  ((Control *)(s + 996))
-      ->setup(target_020c177c,
-              (u8 *)static_cast<SceneReceiver *>((PromptScene *)s));
-  ((ControlFlags *)(s + 1352))->priority = 3;
-  SetControlVisibility(s + 996, 0);
-  SetSpriteAnimParams(s + 1364, *(int *)(s + 0x118), *(int *)(s + 0x11c), 0);
-  ((Control *)(s + 1364))
-      ->setup(target_020c17bc,
-              (u8 *)static_cast<SceneReceiver *>((PromptScene *)s));
-  ((ControlFlags *)(s + 1720))->priority = 3;
-  SetControlVisibility(s + 1364, 0);
-  SetSpriteAnimParams(s + 1732, *(int *)(s + 0x118), *(int *)(s + 0x11c), 0);
-  ((Control *)(s + 1732))
-      ->setup(target_020c17fc,
-              (u8 *)static_cast<SceneReceiver *>((PromptScene *)s));
-  ((ControlFlags *)(s + 2088))->priority = 3;
-  SetControlVisibility(s + 1732, 0);
-  SetSpriteAnimParams(s + 2100, *(int *)(s + 0x118), *(int *)(s + 0x11c), 0);
-  ((Control *)(s + 2100))
-      ->setup(target_020c167c,
-              (u8 *)static_cast<SceneReceiver *>((PromptScene *)s));
-  SetControlVisibility(s + 2100, 0);
-  SetSpriteAnimParams(s + 2468, *(int *)(s + 0x118), *(int *)(s + 0x11c), 0);
-  ((Control *)(s + 2468))
-      ->setup(target_020c16bc,
-              (u8 *)static_cast<SceneReceiver *>((PromptScene *)s));
-  ((ControlFlags *)(s + 2824))->priority = 3;
-  SetControlVisibility(s + 2468, 0);
-  SetSpriteAnimParams(s + 2836, *(int *)(s + 0x118), *(int *)(s + 0x11c), 0);
-  ((Control *)(s + 2836))
-      ->setup(target_020c16fc,
-              (u8 *)static_cast<SceneReceiver *>((PromptScene *)s));
-  ((ControlFlags *)(s + 3192))->priority = 3;
-  SetControlVisibility(s + 2836, 0);
-  SetControlPositionAndRefresh(s + 0xc84, 0, 0);
-  SetControlPositionNegY(s + 0xc84, 32, 8,
-                  (u8 *)static_cast<SceneReceiver *>((PromptScene *)s),
-                  target_020bfc00);
-  *(MemberCallbackRecord *)(s + 0xce0) = target_020c1478[21];
-  ClearFlagAndRefresh_0200d49c(s + 0xca8);
-  s[0xca4] |= 128;
-  AttachChildToVector_02010eb0(s + 0x19c, s + 628);
-  AttachChildToVector_02010eb0(s + 0x19c, s + 996);
-  AttachChildToVector_02010eb0(s + 0x19c, s + 1364);
-  AttachChildToVector_02010eb0(s + 0x19c, s + 1732);
-  AttachChildToVector_02010eb0(s + 0x19c, s + 2100);
-  AttachChildToVector_02010eb0(s + 0x19c, s + 2468);
-  AttachChildToVector_02010eb0(s + 0x19c, s + 2836);
-  *(u8 **)(s + 0x1f4) = (u8 *)static_cast<SceneReceiver *>((PromptScene *)s);
-  SetControlVisibility(s + 0x19c, 0);
-  ((EnabledFlag *)(s + 0x1bd))->active = 1;
+  int mainBusy = gScreens[SCREEN_MAIN].busy;
+  int subBusy = gScreens[SCREEN_SUB].busy;
+  ResetScreenSettings(gScreens);
+  gScreens[SCREEN_MAIN].busy = mainBusy;
+  gScreens[SCREEN_SUB].busy = subBusy;
+  ApplyDisplaySettings(gScreens);
+  LoadSceneCharResource(GRAPHICS_MAIN_ENGINE, target_020c1a94, 0, 1);
+  LoadSceneCharResource(GRAPHICS_SUB_ENGINE, target_020c1a94, 0, 1);
+  LoadScreenTilemap(scene->barTilemap, target_020c1aa4, 0, 0);
+  scene->sprites.files[0] =
+      LoadAndRegisterPaletteFile(&scene->sprites.palette, target_020c1ab4, 0);
+  scene->sprites.files[1] =
+      LoadAndRegisterTextureFile(&scene->sprites.characters, target_020c1ac0, 0);
+  SetSpriteAnimParams(&scene->promptButtons[0], SPRITE_FILES(scene), 0);
+  ((SpriteControl *)&scene->promptButtons[0])->setup(target_020c173c, RECEIVER(scene));
+  PRIORITY(scene->promptButtons[0]) = 3;
+  SetControlVisibility(&scene->promptButtons[0], 0);
+  SetSpriteAnimParams(&scene->promptButtons[1], SPRITE_FILES(scene), 0);
+  ((SpriteControl *)&scene->promptButtons[1])->setup(target_020c177c, RECEIVER(scene));
+  PRIORITY(scene->promptButtons[1]) = 3;
+  SetControlVisibility(&scene->promptButtons[1], 0);
+  SetSpriteAnimParams(&scene->promptButtons[2], SPRITE_FILES(scene), 0);
+  ((SpriteControl *)&scene->promptButtons[2])->setup(target_020c17bc, RECEIVER(scene));
+  PRIORITY(scene->promptButtons[2]) = 3;
+  SetControlVisibility(&scene->promptButtons[2], 0);
+  SetSpriteAnimParams(&scene->promptButtons[3], SPRITE_FILES(scene), 0);
+  ((SpriteControl *)&scene->promptButtons[3])->setup(target_020c17fc, RECEIVER(scene));
+  PRIORITY(scene->promptButtons[3]) = 3;
+  SetControlVisibility(&scene->promptButtons[3], 0);
+  SetSpriteAnimParams(&scene->promptButtons[4], SPRITE_FILES(scene), 0);
+  ((SpriteControl *)&scene->promptButtons[4])->setup(target_020c167c, RECEIVER(scene));
+  SetControlVisibility(&scene->promptButtons[4], 0);
+  SetSpriteAnimParams(&scene->promptButtons[5], SPRITE_FILES(scene), 0);
+  ((SpriteControl *)&scene->promptButtons[5])->setup(target_020c16bc, RECEIVER(scene));
+  PRIORITY(scene->promptButtons[5]) = 3;
+  SetControlVisibility(&scene->promptButtons[5], 0);
+  SetSpriteAnimParams(&scene->promptButtons[6], SPRITE_FILES(scene), 0);
+  ((SpriteControl *)&scene->promptButtons[6])->setup(target_020c16fc, RECEIVER(scene));
+  PRIORITY(scene->promptButtons[6]) = 3;
+  SetControlVisibility(&scene->promptButtons[6], 0);
+  SetControlPositionAndRefresh(&scene->widgets[0], 0, 0);
+  SetControlPositionNegY(&scene->widgets[0], 32, 8, RECEIVER(scene), gSceneNoCallback);
+  scene->widgets[0].step = gSceneSteps[SCENE_STEP_BG_SCROLL_C4];
+  ClearFlagAndRefresh_0200d49c(scene->widgets[0].motion);
+  scene->widgets[0].flags |= SCENE_CONTROL_LOCKED;
+  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[0]);
+  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[1]);
+  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[2]);
+  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[3]);
+  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[4]);
+  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[5]);
+  AttachChildToVector_02010eb0(&scene->promptList, &scene->promptButtons[6]);
+  scene->promptList.receiver = RECEIVER(scene);
+  SetControlVisibility(&scene->promptList, 0);
+  scene->promptList.flag21 = 1;
 }

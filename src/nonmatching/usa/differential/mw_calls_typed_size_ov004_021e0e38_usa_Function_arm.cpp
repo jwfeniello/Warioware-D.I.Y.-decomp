@@ -17,6 +17,7 @@
 #define SetWidgetPositionY target_0200f610
 #define SetupMenuSlotSprite target_021e5a4c
 #define ShowControlWithParams target_02012198
+#define gNoCallback target_020bfc00
 #define SetSceneWidgetListVisibility target_021e0d4c
 #define SetMenuZoomTransition target_021ea290
 #define SetMenuMessageTextExpanded target_02043ae4
@@ -100,7 +101,7 @@ extern "C" int target_021cb878;
 extern "C" u8 target_021eb480[];
 extern "C" u8 target_021ea6c4[];
 extern "C" u8 target_021ea6dc[];
-extern "C" u8 target_020bfc00[];
+extern "C" u8 gNoCallback[];
 
 #define W(o) (*(int *)(self + (o)))
 #define H(o) (*(s16 *)(self + (o)))
@@ -429,6 +430,6 @@ extern "C" void ov004_021e0e38_usa_Function(u8 *self, int mode) {
     ShowControlWithParams(self + 0x239e0, 1, 8, 1, 1);
   else
     ShowControlWithParams(self + 0x239e0, 1, 0x10, 1, 1);
-  W(0x23a94) = *(int *)target_020bfc00;
-  W(0x23a98) = *(int *)(target_020bfc00 + 4);
+  W(0x23a94) = *(int *)gNoCallback;
+  W(0x23a98) = *(int *)(gNoCallback + 4);
 }

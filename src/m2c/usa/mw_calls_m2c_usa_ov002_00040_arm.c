@@ -9,7 +9,8 @@
 #define ShowMenuEntryControl target_021e647c
 #define RefreshEntryActionVisibility target_021ea33c
 #define SortMenuEntriesByScore target_021eb5e4
-#define UpdatePreviewWorker target_0202c054
+#define gSaveManager target_021a2d24
+#define UpdateSaveLoad target_0202c054
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -23,13 +24,13 @@ typedef s32 M2C_UNK;
  ShowMenuEntryControl();
  RefreshEntryActionVisibility();
  SortMenuEntriesByScore();
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021a5d24;
 extern s32 target_021a2c04;
-s32 UpdatePreviewWorker();
+s32 UpdateSaveLoad();
 
 void OnPreviewDoneActivateEntry(M2C_UNK arg0, void *arg1) {
-    if (UpdatePreviewWorker(&target_021a2d24, &target_021a5d24) == 0) {
+    if (UpdateSaveLoad(&gSaveManager, &target_021a5d24) == 0) {
         return;
     }
     ActivateSelectedMenuEntry(arg0, arg1);

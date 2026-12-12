@@ -4,6 +4,7 @@
 #define RestartControlAnimation target_0200f274
 #define SumAnimFrameDurations target_0204f2b4
 #define GetArrayElement16 target_02088374
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -15,7 +16,7 @@ int SumAnimFrameDurations(int), GetArrayElement16(void *, unsigned short);
 
 extern "C" void ActivateSelectedSceneWidget_021e1258(u8 *s,
                                                                u8 *widget) {
-  *(MemberCallbackRecord *)(widget + 0xb4) = target_020bfc00;
+  *(MemberCallbackRecord *)(widget + 0xb4) = gNoCallback;
   SetControlVisibility(s + 23576, 1);
   *(int *)(s + 23820) = 1;
   unsigned short value = SumAnimFrameDurations(GetArrayElement16(

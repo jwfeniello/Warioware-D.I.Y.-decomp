@@ -3,19 +3,24 @@
 #define LinkCastChildToSelfAndResetPos target_021f8604
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+/* The receiver of the panel's callbacks; a MusicCallback holds a member
+ * function pointer of this shape. */
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
-extern "C" void LinkCastChildToSelfAndResetPos(void *);
-extern "C" void InvokeGeneratorCallbacksAndReset(u8 *self) {
-  {
-    Receiver *obj = *(Receiver **)(self + 0x8);
-    if (obj && (*(Callback *)(self + 0x34ec)))
-      (obj->*(*(Callback *)(self + 0x34ec)))(self);
+/* Calls panel callback `field` on the panel's parent, if both are set. */
+#define CALL_PANEL_CALLBACK(panel, field)                                       \
+  {                                                                            \
+    Receiver *obj = (Receiver *)(panel)->parent;                               \
+    if (obj && (*(Callback *)&(panel)->field))                                 \
+      (obj->*(*(Callback *)&(panel)->field))(panel);                           \
   }
-  {
-    Receiver *obj = *(Receiver **)(self + 0x8);
-    if (obj && (*(Callback *)(self + 0x34fc)))
-      (obj->*(*(Callback *)(self + 0x34fc)))(self);
-  }
-  LinkCastChildToSelfAndResetPos(self);
+extern "C" void LinkCastChildToSelfAndResetPos(SongGeneratorPanel *);
+
+/* Calls onStep and callback34FC on the parent, then hands the parent back
+ * (LinkCastChildToSelfAndResetPos). */
+extern "C" void InvokeGeneratorCallbacksAndReset(SongGeneratorPanel *panel) {
+  CALL_PANEL_CALLBACK(panel, onStep)
+  CALL_PANEL_CALLBACK(panel, callback34FC)
+  LinkCastChildToSelfAndResetPos(panel);
 }

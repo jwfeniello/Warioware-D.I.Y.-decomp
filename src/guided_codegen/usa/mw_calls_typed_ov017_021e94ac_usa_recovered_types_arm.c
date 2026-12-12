@@ -1,282 +1,193 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyGraphicsListSelection ov017_021e94ac_usa_recovered_types
+#define gGraphicsEditTarget target_021a2c94
 #define gMessageBank target_021a2760
+#define gGraphicsColorPage target_021a2bb4
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
 #define SelectNodeEntry target_02011cc8
 #define ResetAllNodeEntries target_02011d3c
 #define WrapValueToRange target_021e98b0
+#define DynamicCast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
 #define AnimatePromptText target_0203956c
+#define gGraphicsEditColor target_021a2b78
 #define CountUtf8Characters target_02001174
 #define _s32_div_f target_020b3f68
-#define DynamicCast target_020b6384
 #define SetEntryAnimation target_02011960
-#define RenderStampListIcons target_021f20c4
+#define RenderColorButtonIcons target_021f20c4
 #define LoadStampSheetAndRenderIcons target_021f2358
 #define RenderTextStampGlyphs target_021f266c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 #define NULL 0
 
-struct Data_SetSpriteAnimationIndex_arg0 {
-    u8 padding_0[28];
-    u32 field_1c;
-    u8 padding_20[12];
-    u32 field_2c;
-    u8 padding_30[72];
-    s16 field_78;
-};
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_SetEntryAnimation_arg0 {
-    u8 padding_0[4];
-    u32 field_4;
-    u8 padding_8[358];
-    s16 field_16e;
-};
-struct Data_SelectNodeEntry_arg0 {
-    u8 padding_0[214];
-    s16 field_d6;
-    u16 field_d8;
-};
-struct Data_ResetAllNodeEntries_arg0 {
-    u8 padding_0[204];
-    u32 field_cc;
-};
-struct Data_AnimatePromptText_arg0 {
-    u8 padding_0[3624];
-    u16 field_e28;
-    s16 field_e2a;
-    u8 padding_e2c[140];
-    u32 field_eb8;
-    u32 field_ebc;
-    u8 padding_ec0[8];
-    u32 field_ec8;
-    u32 field_ecc;
-    u8 padding_ed0[5384];
-    u32 field_23d8;
-};
-struct Data_func_ov017_021e94ac_arg0 {
-    u8 padding_0[9524];
-    u32 field_2534;
-    u8 padding_2538[36];
-    u32 field_255c;
-    u8 padding_2560[1794];
-    s16 field_2c62;
-    u8 padding_2c64[7530];
-    s16 field_49ce;
-    u8 padding_49d0[2090];
-    s16 field_51fa;
-    u8 padding_51fc[17544];
-    u8 field_9684;
-    u8 padding_9685[79639];
-    u8 field_1cd9c;
-    u8 padding_1cd9d[4183];
-    u32 field_1ddf4;
-    u8 padding_1ddf8[20];
-    u32 field_1de0c;
-    u32 field_1de10;
-    u8 padding_1de14[16];
-    u32 field_1de24;
-    u32 field_1de28;
-};
-struct Data_func_ov017_021f20c4_arg0 {
-    u8 padding_0[9524];
-    u32 field_2534;
-    u8 padding_2538[112828];
-    u32 field_1ddf4;
-};
-struct Data_func_ov017_021f2358_arg0 {
-    u8 padding_0[9504];
-    u32 field_2520;
-    u8 padding_2524[56];
-    u32 field_255c;
-    u8 padding_2560[9326];
-    s16 field_49ce;
-    u8 padding_49d0[24788];
-    u8 field_aaa4;
-    u8 padding_aaa5[367];
-    u8 field_ac14;
-    u8 padding_ac15[78331];
-    u32 field_1de10;
-};
-struct Data_func_ov017_021f266c_arg0_field250c_field8 {
-    u8 field_0;
-    u8 field_1;
-};
-struct Data_func_ov017_021f266c_arg0_field250c {
-    u8 padding_0[8];
-    struct Data_func_ov017_021f266c_arg0_field250c_field8 * field_8;
-};
-struct Data_func_ov017_021f266c_arg0 {
-    u8 padding_0[9484];
-    struct Data_func_ov017_021f266c_arg0_field250c * field_250c;
-    u32 field_2510;
-    u8 padding_2514[11494];
-    s16 field_51fa;
-    u8 padding_51fc[101420];
-    s32 field_1de28;
-};
-extern s16 target_021a2b78;
-extern s32 target_020c0544;
+/* Items on one page of the stamp and text tools (pageItemGroup). */
+#define PAGE_ITEMS 11
+
+extern s16 gGraphicsEditColor;   /* the drawing colour */
+extern s32 target_020c0544;   /* RTTI descriptors for DynamicCast */
 extern s32 target_020c0588;
 extern s32 gMessageBank;
-extern u32 target_021a2bb4;
-extern u32 target_021a2c94;
+extern u32 gGraphicsColorPage;   /* page of the drawing colour */
+extern u32 gGraphicsEditTarget;   /* enum GraphicsEditTarget */
 s32 CountUtf8Characters(u8 *);
 s32 _s32_div_f(s32, s32);
-s32 DynamicCast(u32 *, M2C_UNK *, M2C_UNK *, s32);
-s8 * GetMessageString(M2C_UNK *, s32);
-void PlaySoundEffect(void *, s32);
-void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
-void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
-void SelectNodeEntry(struct Data_SelectNodeEntry_arg0 *, s16);
-void ResetAllNodeEntries(struct Data_ResetAllNodeEntries_arg0 *);
-void AnimatePromptText(struct Data_AnimatePromptText_arg0 *, s32, s32);
+s32 DynamicCast(void *, s32 *, s32 *, s32);
+s8 *GetMessageString(s32 *, s32);
+void PlaySoundEffect(GraphicsSound *, s32);
+void SetSpriteAnimationIndex(unsigned char *, s16);
+void SetControlVisibility(GraphicsWidget *, s32);
+void SetEntryAnimation(GraphicsWidget *, s32, s32);
+void SelectNodeEntry(GraphicsButtonGroup *, s16);
+void ResetAllNodeEntries(GraphicsButtonGroup *);
+void AnimatePromptText(GraphicsEditor *, s32, s32);
 void WrapValueToRange(s32 *, s32, s32);
-void RenderStampListIcons(struct Data_func_ov017_021f20c4_arg0 *);
-void LoadStampSheetAndRenderIcons(struct Data_func_ov017_021f2358_arg0 *);
-void RenderTextStampGlyphs(struct Data_func_ov017_021f266c_arg0 *);
+void RenderColorButtonIcons(GraphicsEditor *);
+void LoadStampSheetAndRenderIcons(GraphicsEditor *);
+void RenderTextStampGlyphs(GraphicsEditor *);
 
-void ApplyGraphicsListSelection(struct Data_func_ov017_021e94ac_arg0 *arg0, void *arg1) {
-    s32 temp_r0;
-    s32 var_r1;
-    s32 var_r1_4;
-    s32 var_r1_6;
-    s32 var_r1_2;
-    s32 var_r1_3;
-    s32 var_r1_5;
-    s32 var_r1_7;
-    s32 var_r1_8;
-    s32 var_r2;
-    s32 var_r2_2;
-    s32 var_r4;
-    s32 var_r4_2;
-    s32 var_z;
-    void *var_r5;
+/* Shows the page the page buttons just changed. Stamp tool: wraps stampPage
+ * to the pages of the stamp sheet, redraws the page, selects the chosen
+ * stamp only on its own page and shows pageItemMark there; main button 5
+ * (animation 0x61) is active for the last stamp category outside a piece
+ * edit. Text tool: wraps textPage to the glyphs of the text option's
+ * message (11 a page), redraws, selects the chosen glyph likewise; button 5
+ * is inactive. Other tools: wraps optionPage to the colour icon rows,
+ * redraws, selects the drawing colour on its page and shows colorMark;
+ * button 5 (animation 0x5F) is active on the pattern pages outside a piece
+ * edit, and the page's prompt (0xF005D + page on a record slot, 0xF0053 +
+ * page otherwise) is shown. Each case plays sound 0x73 + page. The
+ * pressed button, if any, gets animation 1. */
+void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
+    s32 tool;
+    s32 item;
+    s32 glyph;
+    s32 colorPage;
+    s32 onPage;
+    s32 onItemPage;
+    s32 onColorPage;
+    s32 recordSlot;
+    s32 notRecordSlot;
+    s32 margin;
+    s32 lastCategory;
+    s32 patternPage;
+    void *widget;
 
-    temp_r0 = arg0->field_2c62;
-    var_r5 = arg1;
-    switch (temp_r0) {
-    case 6:
-        ResetAllNodeEntries((struct Data_ResetAllNodeEntries_arg0 *) (&arg0->padding_0[0x3FC] + 0x7800));
-        WrapValueToRange((s32 *) (&arg0->padding_0[0xE10] + 0x1D000), 0, ((u32) arg0->field_255c >> 1) - 1);
-        LoadStampSheetAndRenderIcons((struct Data_func_ov017_021f2358_arg0 *) arg0);
-        if (arg0->field_1de10 == arg0->field_1de0c) {
-            var_r1 = M2C_FIELD(arg0, s16 *, 0x1DE08);
+    tool = editor->toolGroup.selected;
+    widget = button;
+    switch (tool) {
+    case GRAPHICS_TOOL_STAMP:
+        ResetAllNodeEntries(&editor->pageItemGroup);
+        WrapValueToRange(&editor->stampPage, 0, ((u32) editor->images2524[1].heightTiles >> 1) - 1);
+        LoadStampSheetAndRenderIcons(editor);
+        if (editor->stampPage == editor->stampItemPage) {
+            item = editor->stampItem;
         } else {
-            var_r1 = -1;
+            item = -1;
         }
-        SelectNodeEntry((struct Data_SelectNodeEntry_arg0 *) (&arg0->padding_0[0x3FC] + 0x7800), var_r1);
-        if (arg0->field_1de10 == arg0->field_1de0c) {
-            var_r1_2 = 1;
+        SelectNodeEntry(&editor->pageItemGroup, item);
+        if (editor->stampPage == editor->stampItemPage) {
+            onPage = 1;
         } else {
-            var_r1_2 = 0;
+            onPage = 0;
         }
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0xCE0] + 0x8000), var_r1_2);
-        PlaySoundEffect(&arg0->padding_0[0x364] + 0x2800, arg0->field_1de10 + 0x73);
-        var_r4 = 0;
-        if (arg0->field_1cd9c == 0) {
-            var_r1_3 = 1;
-            if ((target_021a2c94 != 2) && (target_021a2c94 != 5)) {
-                var_r1_3 = 0;
+        SetControlVisibility(&editor->pageItemMark, onPage);
+        PlaySoundEffect(&editor->soundEffects, editor->stampPage + 0x73);
+        lastCategory = 0;
+        if (editor->subEdit == 0) {
+            recordSlot = 1;
+            if ((gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT) && (gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT_PART)) {
+                recordSlot = 0;
             }
-            if (var_r1_3 == 0) {
-                var_r2 = 1;
+            if (recordSlot == 0) {
+                notRecordSlot = 1;
             } else {
-                var_r2 = 0;
+                notRecordSlot = 0;
             }
-            if (arg0->field_49ce == (4 - var_r2)) {
-                var_r4 = 1;
+            if (editor->stampCategoryGroup.selected == (4 - notRecordSlot)) {
+                lastCategory = 1;
             }
         }
-        if (var_r4 != 0) {
-            SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0x720] + 0x9000), 0x61);
+        if (lastCategory != 0) {
+            SetSpriteAnimationIndex(editor->buttons[5].image, 0x61);
         }
-        arg0->field_9684 = (arg0->field_9684 & ~1) | (var_r4 & 1);
+        GRAPHICS_SET_ACTIVE(&editor->buttons[5], lastCategory);
         break;
-    case 7:
-        ResetAllNodeEntries((struct Data_ResetAllNodeEntries_arg0 *) (&arg0->padding_0[0x3FC] + 0x7800));
-        WrapValueToRange((s32 *) (&arg0->padding_0[0x228] + 0x1DC00), 0, _s32_div_f(CountUtf8Characters((u8 *) GetMessageString(&gMessageBank, arg0->field_51fa + 0xE001D)), 0xB) - 1);
-        RenderTextStampGlyphs((struct Data_func_ov017_021f266c_arg0 *) arg0);
-        if (arg0->field_1de28 == arg0->field_1de24) {
-            var_r1_4 = M2C_FIELD(arg0, s16 *, 0x1DE20);
+    case GRAPHICS_TOOL_TEXT:
+        ResetAllNodeEntries(&editor->pageItemGroup);
+        WrapValueToRange(&editor->textPage, 0, _s32_div_f(CountUtf8Characters((u8 *) GetMessageString(&gMessageBank, editor->textOptionGroup.selected + 0xE001D)), PAGE_ITEMS) - 1);
+        RenderTextStampGlyphs(editor);
+        if (editor->textPage == editor->textItemPage) {
+            glyph = editor->textItem;
         } else {
-            var_r1_4 = -1;
+            glyph = -1;
         }
-        SelectNodeEntry((struct Data_SelectNodeEntry_arg0 *) (&arg0->padding_0[0x3FC] + 0x7800), var_r1_4);
-        if (arg0->field_1de28 == arg0->field_1de24) {
-            var_r1_5 = 1;
+        SelectNodeEntry(&editor->pageItemGroup, glyph);
+        if (editor->textPage == editor->textItemPage) {
+            onItemPage = 1;
         } else {
-            var_r1_5 = 0;
+            onItemPage = 0;
         }
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0xCE0] + 0x8000), var_r1_5);
-        PlaySoundEffect(&arg0->padding_0[0x364] + 0x2800, arg0->field_1de28 + 0x73);
-        arg0->field_9684 &= ~1;
+        SetControlVisibility(&editor->pageItemMark, onItemPage);
+        PlaySoundEffect(&editor->soundEffects, editor->textPage + 0x73);
+        editor->buttons[5].active = 0;
         break;
     default:
-        struct Data_func_ov017_021f20c4_arg0 * call_value_79_0 = (struct Data_func_ov017_021f20c4_arg0 *)((struct Data_func_ov017_021f20c4_arg0 *) arg0);
-        ResetAllNodeEntries((struct Data_ResetAllNodeEntries_arg0 *) (&arg0->padding_0[0x14C] + 0x6400));
-        WrapValueToRange((s32 *) (&arg0->padding_0[0x1F4] + 0x1DC00), 0, ((u32) arg0->field_2534 >> 1) - 1);
-        RenderStampListIcons(call_value_79_0);
-        if (arg0->field_1ddf4 == target_021a2bb4) {
-            var_r1_6 = target_021a2b78;
+        ResetAllNodeEntries(&editor->colorGroup);
+        WrapValueToRange(&editor->optionPage, 0, ((u32) editor->images2524[0].heightTiles >> 1) - 1);
+        RenderColorButtonIcons(editor);
+        if (editor->optionPage == gGraphicsColorPage) {
+            colorPage = gGraphicsEditColor;
         } else {
-            var_r1_6 = -1;
+            colorPage = -1;
         }
-        SelectNodeEntry((struct Data_SelectNodeEntry_arg0 *) (&arg0->padding_0[0x14C] + 0x6400), var_r1_6);
-        if (arg0->field_1ddf4 == target_021a2bb4) {
-            var_r1_7 = 1;
+        SelectNodeEntry(&editor->colorGroup, colorPage);
+        if (editor->optionPage == gGraphicsColorPage) {
+            onColorPage = 1;
         } else {
-            var_r1_7 = 0;
+            onColorPage = 0;
         }
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x28C] + 0x7800), var_r1_7);
-        PlaySoundEffect(&arg0->padding_0[0x364] + 0x2800, arg0->field_1ddf4 + 0x73);
-        var_r4_2 = 0;
-        if (arg0->field_1cd9c == 0) {
-            var_r1_8 = 1;
-            if ((target_021a2c94 != 2) && (target_021a2c94 != 5)) {
-                var_r1_8 = 0;
+        SetControlVisibility(&editor->colorMark, onColorPage);
+        PlaySoundEffect(&editor->soundEffects, editor->optionPage + 0x73);
+        patternPage = 0;
+        if (editor->subEdit == 0) {
+            recordSlot = 1;
+            if ((gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT) && (gGraphicsEditTarget != GRAPHICS_EDIT_RECORD_SLOT_PART)) {
+                recordSlot = 0;
             }
-            if (var_r1_8 != 0) {
-                var_r2_2 = 1;
+            if (recordSlot != 0) {
+                margin = 1;
             } else {
-                var_r2_2 = 2;
+                margin = 2;
             }
-            if ((u32) target_021a2bb4 >= (u32) (((u32) arg0->field_2534 >> 1) - var_r2_2)) {
-                var_r4_2 = 1;
+            if ((u32) gGraphicsColorPage >= (u32) (((u32) editor->images2524[0].heightTiles >> 1) - margin)) {
+                patternPage = 1;
             }
         }
-        if (var_r4_2 != 0) {
-            SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0x720] + 0x9000), 0x5F);
+        if (patternPage != 0) {
+            SetSpriteAnimationIndex(editor->buttons[5].image, 0x5F);
         }
-        arg0->field_9684 = (arg0->field_9684 & ~1) | (var_r4_2 & 1);
-        if (target_021a2c94 == 2 || target_021a2c94 == 5) {
-            AnimatePromptText((struct Data_AnimatePromptText_arg0 *) arg0, (s32) GetMessageString(&gMessageBank, arg0->field_1ddf4 + 0xF005D), 0);
+        GRAPHICS_SET_ACTIVE(&editor->buttons[5], patternPage);
+        if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART) {
+            AnimatePromptText(editor, (s32) GetMessageString(&gMessageBank, editor->optionPage + 0xF005D), 0);
         } else {
-            AnimatePromptText((struct Data_AnimatePromptText_arg0 *) arg0, (s32) GetMessageString(&gMessageBank, arg0->field_1ddf4 + 0xF0053), 0);
+            AnimatePromptText(editor, (s32) GetMessageString(&gMessageBank, editor->optionPage + 0xF0053), 0);
         }
         break;
     }
-    if (var_r5 != NULL) {
-        var_r5 = (void *) DynamicCast((u32 *) var_r5, &target_020c0544, &target_020c0588, -1);
+    if (widget != NULL) {
+        widget = (void *) DynamicCast(widget, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r5 == NULL) {
+    if (widget == NULL) {
         return;
     }
-    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) var_r5, 0, 1);
+    SetEntryAnimation((GraphicsWidget *) widget, 0, 1);
 }

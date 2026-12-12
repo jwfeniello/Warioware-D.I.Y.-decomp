@@ -1,53 +1,62 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ChooseGeneratorPhrase ov018_021fa498_usa_ChooseGeneratorPhrase
+#define ChooseGeneratorRhythm ov018_021fa498_usa_ChooseGeneratorPhrase
+#define gRandom target_01ffe200
 #define NextMicrogameRandomValue target_01ff8024
 /* NAMES END */
 typedef unsigned char u8;
-struct Entry {
-  u8 used, genre, flags, pattern;
-};
+#include "wwdiy/music_editor.h"
 extern "C" {
-extern u8 target_01ffe200[];
+extern u8 gRandom[]; /* random number state */
 unsigned NextMicrogameRandomValue(void *);
 }
 
-extern "C" int ChooseGeneratorPhrase(u8 *s, int kind,
-                                                        u8 genre, u8 flags) {
+/* GeneratorRhythm.flags bits of the styles. */
+#define RHYTHM_STYLE_0_1 8
+#define RHYTHM_STYLE_2 16
+#define RHYTHM_STYLE_3 32
+#define RHYTHM_STYLE_4 64
+#define RHYTHM_LAST 8 /* GeneratorRhythm.levels bit for the last chord */
+
+/* Picks a random rhythm (its index) from the melody table (kind 0) or the
+ * bass table (kinds 1 and 2) that fits `levels` (phraseLevel; the last
+ * chord, position 4, also accepts rhythms marked for the end) and has all
+ * the flags of `position` and of the style. */
+extern "C" int ChooseGeneratorRhythm(SongGeneratorPanel *panel, int kind, u8 levels, u8 position) {
   int options[64];
   unsigned i;
-  i = flags == 4 ? 8 : 0;
-  genre |= i;
-  switch (s[0x350e]) {
+  i = position == 4 ? RHYTHM_LAST : 0;
+  levels |= i;
+  switch (panel->style) {
   default:
   case 0:
   case 1:
-    flags |= 8;
+    position |= RHYTHM_STYLE_0_1;
     break;
   case 2:
-    flags |= 16;
+    position |= RHYTHM_STYLE_2;
     break;
   case 3:
-    flags |= 32;
+    position |= RHYTHM_STYLE_3;
     break;
   case 4:
-    flags |= 64;
+    position |= RHYTHM_STYLE_4;
     break;
   }
-  Entry *p = 0;
+  GeneratorRhythm *table = 0;
   int count = 0;
   switch (kind) {
   case 2:
-    p = *(Entry **)(s + 0x3568);
+    table = panel->bassRhythmTable;
     break;
   case 0:
-    p = *(Entry **)(s + 0x3564);
+    table = panel->melodyRhythmTable;
     break;
   case 1:
-    p = *(Entry **)(s + 0x3568);
+    table = panel->bassRhythmTable;
     break;
   }
-  for (i = 0; p[i].used; ++i)
-    if ((flags & p[i].flags) == flags && (genre & p[i].genre))
+  for (i = 0; table[i].count; ++i)
+    if ((position & table[i].flags) == position && (levels & table[i].levels))
       options[count++] = i;
-  return options[NextMicrogameRandomValue(target_01ffe200) % count];
+  return options[NextMicrogameRandomValue(gRandom) % count];
 }

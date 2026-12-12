@@ -2,37 +2,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawObjectTileCostSummary ov017_021fc968_usa_local_context
 #define DrawNumber target_02037970
+#define gMainBg1 target_021a0ae4
+#define gSaveManagerHigh target_021cad24
 #define GetFreeObjectTileCount target_0203135c
 #define CopyTilemap target_02008fe0
 /* NAMES END */
-typedef unsigned int u32;
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
 
-extern u8 target_021a0ae4[];
-extern u8 target_021cad24[];
+extern u8 gMainBg1[]; /* the tilemap the summary is drawn into */
+extern GraphicsAppState gSaveManagerHigh;
 extern unsigned short GetFreeObjectTileCount();
 extern void CopyTilemap();
 extern void DrawNumber();
 
-void DrawObjectTileCostSummary(void *a1, int a2, unsigned int a3) {
-  int v6;
-  int v7;
-  int v8;
-  char *v9;
+/* Draws the tile cost summary: tilemaps[3] when `spend` is set, else
+ * tilemaps[4], at (3, 5), then the free object tiles, `tiles` and the
+ * result, free - tiles when spending and free + tiles otherwise. */
+void DrawObjectTileCostSummary(GraphicsObjectMenu *menu, int spend, unsigned int tiles) {
+  int free;
+  int result;
+  GraphicsImageC *tilemap;
 
-  v6 = GetFreeObjectTileCount((*(u32 *)(target_021cad24 + 0xb2c)));
-  v7 = v6;
-  if (a2 != 0)
-    v8 = v6 - a3;
+  free = GetFreeObjectTileCount(gSaveManagerHigh.game);
+  if (spend != 0)
+    result = free - tiles;
   else
-    v8 = v6 + a3;
-  u8 *context = target_021a0ae4;
-  if (a2 != 0)
-    v9 = (char *)a1 + 9772;
+    result = free + tiles;
+  u8 *layer = gMainBg1;
+  if (spend != 0)
+    tilemap = &menu->tilemaps[3];
   else
-    v9 = (char *)a1 + 9792;
-  CopyTilemap(((void *)context), 3, 5, v9);
-  DrawNumber(((void *)context), 9, 7, v7, 3, 15);
-  DrawNumber(((void *)context), 17, 7, a3, 3, 15);
-  DrawNumber(((void *)context), 25, 7, v8, 4, 15);
+    tilemap = &menu->tilemaps[4];
+  CopyTilemap(layer, 3, 5, tilemap);
+  DrawNumber(layer, 9, 7, free, 3, 15);
+  DrawNumber(layer, 17, 7, tiles, 3, 15);
+  DrawNumber(layer, 25, 7, result, 4, 15);
 }

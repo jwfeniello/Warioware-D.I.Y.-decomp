@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleCreationNameEntryPrompt ov012_021e545c_usa_Function
 #define SetAnimationActive target_0200ee2c
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define ShowCreationModePanel target_021e3f2c
 #define ApplyTextFieldBuffer target_02037518
@@ -104,7 +105,7 @@ extern s32 target_021a2ca8;
 extern u8 target_021ef320[];
 extern u8 target_021ef328[];
 extern u8 target_021ecd00[];
-extern Pair target_020bfc00;
+extern Pair gNoCallback;
 extern u8 target_021a2b66;
 extern u8 gMessageBank[];
 extern u8 target_020ca010[];
@@ -138,7 +139,7 @@ void HandleCreationNameEntryPrompt(Scene *self)
     SetAnimationActive(self->f_cca4, 0);
     SetAnimationActive(self->f_d05c, 0);
     SetControlPositionAndRefresh(self->f_d6f4, 0, 0);
-    SetupScrollerNoOffset(self->f_d6f4, 0x48, 8, 0, target_020bfc00);
+    SetupScrollerNoOffset(self->f_d6f4, 0x48, 8, 0, gNoCallback);
     SetAnimationActive(self->f_d6f4, 1);
     SetControlVisibility(self->f_94ec, target_021a2b66 == 0 ? 1 : 0);
     SetControlVisibility(self->f_937c, target_021a2b66 == 0 ? 1 : 0);
@@ -148,7 +149,7 @@ void HandleCreationNameEntryPrompt(Scene *self)
         s32 r = GetMessageString(gMessageBank, target_021a2ca8 != 0 ? 0xa0004 : 0xa0003);
         SizePromptToText(self, self->f_27e4, r, 0x260, 1, 0xb, 0xc, 0x14);
     }
-    ConfigurePromptWindow_02038514(self, target_020bfc00, target_020bfc00);
+    ConfigurePromptWindow_02038514(self, gNoCallback, gNoCallback);
     CheckFileExistsWhenIdle(target_020ca010, 0x16);
     if (IsSceneEnabled() != 0)
         StartScreenFadeOnce(target_020ca010, 0x161);

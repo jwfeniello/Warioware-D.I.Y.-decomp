@@ -7,58 +7,48 @@
 #define StartEditorObjectMotionPreview target_021f908c
 /* NAMES END */
 typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 
-void PlaySoundEffect(void *, s32);
-void StopSoundHandle_02005be0(void *, s32);
-void SwapHalfwords_021f0844(s16 *, s16 *);
-void StartEditorObjectMotionPreview(void *);
+void PlaySoundEffect(void *, int);
+void StopSoundHandle_02005be0(void *, int);
+void SwapHalfwords_021f0844(short *, short *);
+void StartEditorObjectMotionPreview(MicrogameEditor *);
 
-void FinishEditorRectSelection(void *arg0, void *arg1)
+#define SOUND_AREA_MOVED 0x33
+#define SOUND_AREA_DRAWN 0x30
+
+/* Release handler of the stage where an area is drawn: when the touch was
+ * held and an area is placed, orders its corners so that left <= right and
+ * top <= bottom, restarts the motion preview (except in state 22), plays
+ * sound 0x33 after a move or 0x30 after drawing, clears areaMoving and
+ * stops the sound29E0 handle. */
+void FinishEditorRectSelection(MicrogameEditor *editor, EditorControl *stage)
 {
-  struct ObjectFields
+  /* Bit 6 is CONTROL_HELD, read with shifts (a bit-field read). */
+  if ((((u32) (stage->touchState << 25)) >> 31) != 0 && editor->motionPreview != 0)
   {
-    u8 reserved_0[177968];
-    s32 field_2b730;
-    u8 reserved_2b734[248];
-    u8 field_2b82c;
-    u8 reserved_2b82d[1];
-    s16 field_2b82e;
-    s16 field_2b830;
-    s16 field_2b832;
-    s16 field_2b834;
-    u8 reserved_2b836[8];
-    u8 field_2b83e;
-  };
-  void *temp_r0;
-  if (((((u32) ((*((u8 *) (((u8 *) arg1) + 0x21))) << 0x19)) >> 0x1F) != 0) && (((struct ObjectFields *) arg0)->field_2b82c != 0))
-  {
-    if (((s32) ((struct ObjectFields *) arg0)->field_2b82e) > ((s32) ((struct ObjectFields *) arg0)->field_2b832))
+    if (editor->areaLeft > editor->areaRight)
     {
-      SwapHalfwords_021f0844(arg0 + 0x2B82E, arg0 + 0x2B832);
+      SwapHalfwords_021f0844(&editor->areaLeft, &editor->areaRight);
     }
-    if (((s32) ((struct ObjectFields *) arg0)->field_2b830) > ((s32) ((struct ObjectFields *) arg0)->field_2b834))
+    if (editor->areaTop > editor->areaBottom)
     {
-      SwapHalfwords_021f0844(arg0 + 0x2B830, arg0 + 0x2B834);
+      SwapHalfwords_021f0844(&editor->areaTop, &editor->areaBottom);
     }
-    if (((struct ObjectFields *) arg0)->field_2b730 != 0x16)
+    if (editor->state.current != 22)
     {
-      StartEditorObjectMotionPreview(arg0);
+      StartEditorObjectMotionPreview(editor);
     }
-    temp_r0 = arg0;
-    temp_r0 = temp_r0 + 0x29D8;
-    if (((struct ObjectFields *) arg0)->field_2b83e != 0)
+    if (editor->areaMoving != 0)
     {
-      PlaySoundEffect(temp_r0, 0x33);
+      PlaySoundEffect(editor->soundEffects, SOUND_AREA_MOVED);
     }
     else
     {
-      PlaySoundEffect(temp_r0, 0x30);
+      PlaySoundEffect(editor->soundEffects, SOUND_AREA_DRAWN);
     }
-    ((struct ObjectFields *) arg0)->field_2b83e = 0U;
-    StopSoundHandle_02005be0(arg0 + 0x29E0, 0);
+    editor->areaMoving = 0;
+    StopSoundHandle_02005be0(editor->sound29E0, 0);
   }
 }
-

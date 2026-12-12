@@ -1,6 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetControlTextId main_02042cfc_usa_m2c_consensus_composed
+#define gSaveManagerHigh target_021cad24
+#define gSaveManager target_021a2d24
 #define GetEntryTextChar target_0202a6a0
 /* NAMES END */
 typedef unsigned int u32;
@@ -10,8 +12,8 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2d24;
+extern M2C_UNK gSaveManagerHigh;
+extern s32 gSaveManager;
 u16 GetEntryTextChar();
 
 u16 GetControlTextId(void *arg0, void *arg1) {
@@ -26,7 +28,7 @@ u16 GetControlTextId(void *arg0, void *arg1) {
     case 5:
         return M2C_FIELD(arg1, u16 *, 0xEE);
     case 1:
-        return GetEntryTextChar(&target_021a2d24, M2C_FIELD(arg0, s32 *, 0x1C8), M2C_FIELD(&target_021cad24, s32 *, 0xB14));
+        return GetEntryTextChar(&gSaveManager, M2C_FIELD(arg0, s32 *, 0x1C8), M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB14));
     default:
         return M2C_FIELD(arg1, u16 *, 0xAC);
     }

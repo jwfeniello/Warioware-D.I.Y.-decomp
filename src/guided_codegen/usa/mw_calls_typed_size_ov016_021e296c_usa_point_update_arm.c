@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureSceneDisplayControls ov016_021e296c_usa_point_update
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define RestartControlAnimation target_0200f274
 #define SetWidgetListVisibility target_020116a4
@@ -30,7 +31,7 @@ struct Data_func_ov016_021e296c_arg0 {
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 extern M2C_UNK target_021e53f0;
 void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
 void RestartControlAnimation(void *, u16);
@@ -42,7 +43,7 @@ void ConfigureSceneDisplayControls(struct Data_func_ov016_021e296c_arg0 *arg0) {
     M2C_UNK outgoing_0;
     u32 temp_r1;
 
-    VOL_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) ((VOL_FIELD(&target_020c94f4, s32 *, 0x138) & ~1) | 8);
+    VOL_FIELD(&gScreens, s32 *, 0x138) = (s32) ((VOL_FIELD(&gScreens, s32 *, 0x138) & ~1) | 8);
     ConfigureSceneDisplayWindow(arg0, 0U);
     SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x1B40] + 0x4000), 1);
     SetWidgetListVisibility(&arg0->padding_0[0x1B40] + 0x4000, 0);

@@ -8,6 +8,8 @@
 #define PositionEditorPanel_02204278 target_02204278
 #define SetEditorInputMode1 target_022043bc
 #define SetEditorInputMode2 target_02204418
+#define gNoCallback target_020bfc00
+#define gSaveManagerHigh target_021cad24
 #define CountActiveMicrogameObjects target_020313b4
 /* NAMES END */
 typedef int s32;
@@ -22,13 +24,13 @@ M2C_UNK SlideEditorControl_022030bc();
 M2C_UNK PositionEditorPanel_02204278();
 M2C_UNK SetEditorInputMode1();
 M2C_UNK SetEditorInputMode2();
-extern EditorCallback target_020bfc00;   /* the empty callback */
-extern M2C_UNK target_021cad24;
+extern EditorCallback gNoCallback;   /* the empty callback */
+extern M2C_UNK gSaveManagerHigh;
 s32 CountActiveMicrogameObjects();
 
 /* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
  * The relocation names data_021cad24, so it is addressed from there. */
-#define EDITED_GAME (*(void **)((u8 *)&target_021cad24 + 0xB2C))
+#define EDITED_GAME (*(void **)((u8 *)&gSaveManagerHigh + 0xB2C))
 
 /* Leaves the rule list or the win-condition groups: plays `button`, clears
  * the object selection, starts the panel transition, switches the input
@@ -75,6 +77,6 @@ void HandleEditorInputModeButton_021e3578(MicrogameEditor *editor, EditorControl
     SetAnimationActive(&editor->controls2AC8[24], 1);
     SetAnimationActive(&editor->controls2AC8[25], 1);
     SetAnimationActive(&editor->panel55E8, 1);
-    PositionEditorPanel_02204278(editor, target_020bfc00);
+    PositionEditorPanel_02204278(editor, gNoCallback);
     PlaySoundEffect(editor->soundEffects, 6);
 }

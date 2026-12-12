@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadFileIntoBuffer main_02001248_usa_ReadFileIntoBuffer
+#define gBackupDevice target_0219f920
 #define InitFileHandle target_02098a98
 #define RetryCardOperation target_020076b4
 #define DC_FlushRange target_02093e28
@@ -14,7 +15,7 @@ struct File {
   unsigned tail[7];
 };
 extern "C" {
-extern char target_0219f920;
+extern char gBackupDevice;
 void InitFileHandle(File *), RetryCardOperation(void *),
     DC_FlushRange(void *, unsigned), FreeHeapLocked(void *),
     FileResetSeekState(File *);
@@ -29,7 +30,7 @@ extern "C" void *ReadFileIntoBuffer(const char *path,
   File file;
   InitFileHandle(&file);
   int opened = FS_OpenFile(&file, path);
-  RetryCardOperation(&target_0219f920);
+  RetryCardOperation(&gBackupDevice);
   if (opened) {
     if (!*length)
       *length = file.end - file.start;

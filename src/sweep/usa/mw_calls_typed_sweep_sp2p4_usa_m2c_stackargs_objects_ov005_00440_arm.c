@@ -6,6 +6,7 @@
 #define SendTransferSaveData ov005_021f24b0_usa_m2c_stackargs_objects_sweep_sp2p4_both
 #define SetTransferPromptCallbackOffset ov005_021f2d50_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define SetTransferSlotEnabled target_0220185c
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define StartTransferPromptAnimation target_02202800
 #define GetTransferContext_020263b8 target_020263b8
@@ -30,7 +31,7 @@ typedef s32 M2C_UNK;
 
 typedef struct { u32 word[2]; } Copy2;
 M2C_UNK * GetTransferContext_020263b8();
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_022056e0;
 extern s32 gMessageBank;
@@ -50,7 +51,7 @@ void StartTransferPromptAnimation();
 void ShowTransferModeIndicator();
 
 void ShowTransferModeSlotsDialog(void *arg0) {
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
     SetTransferDialogText(arg0, GetMessageString(&gMessageBank, 0x7000A), 0);
     DisableAllTransferSlots(arg0);
     SetTransferSlotEnabled(arg0, 0xF, 1, 1);
@@ -69,7 +70,7 @@ void HideTransferPanelAndLoadAssets(void *arg0) {
     SetControlVisibility(arg0 + 0x31EC, 0);
     LoadTransferScreenAssets(arg0, 1, 0);
     ShowTransferEntryPanel(arg0, 1, 0, 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void HideControlAndBeginTransition(s32 arg0) {

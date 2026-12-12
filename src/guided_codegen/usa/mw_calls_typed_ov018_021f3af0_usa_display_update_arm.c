@@ -3,72 +3,74 @@
 #define RefreshArrangementBarControls_021f3af0 ov018_021f3af0_usa_display_update
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
+#define IsPatternInUse target_021ed3c8
 #define IsSoundOptionFlag4Clear target_021f79c0
-#define IsSoundPatternInactive_021ed3c8 target_021ed3c8
+#define gArrangementSelectedSlot target_021a2bfc
+#define gEditLock target_021a2c24
 #define IsArrangementBarEditable target_021f7a8c
 #define gMusicSong target_021a2c1c
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 
-typedef unsigned char byte;
-typedef int bool;
+extern s32 IsPatternInUse(MusicSong *, s32);
+extern s32 IsSoundOptionFlag4Clear(ArrangementScene *);
+extern s32 IsArrangementBarEditable(ArrangementScene *, s32);
+extern s32 gArrangementSelectedSlot; /* selected slot */
+extern MusicSong *gMusicSong;
+extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
+extern void SetControlVisibility(void *, s32);
+extern void SetEntryAnimation(MusicWidget *, s32, s32);
 
-extern s32 IsSoundPatternInactive_021ed3c8();
-extern s32 IsSoundOptionFlag4Clear(int);
-extern s32 IsArrangementBarEditable();
-extern u8 target_021a2bfc[];
-extern u8 gMusicSong[];
-extern u8 target_021a2c24[];
-extern void SetControlVisibility();
-extern void SetEntryAnimation();
+#define ANIM_ENABLED 0
+#define ANIM_DISABLED 2 /* probably the greyed-out frame */
 
-/* Refreshes the arrangement bar controls of the sound editor (passed as an
- * int address). When target_021a2c24 is 1: control +0xb844 is shown only if
- * pattern target_021a2bfc is inactive, +0xb6d4 and +0xbbfc get animation 2
- * and the other bar controls are hidden. Otherwise +0xb6d4 gets animation 2
- * when IsSoundOptionFlag4Clear returns 0, and if bar target_021a2bfc is not
- * editable the bar controls are hidden (+0xbbfc animation 2), else +0xbbfc
- * gets animation 0. */
-void RefreshArrangementBarControls_021f3af0(int editor)
-
+/* Refreshes the controls that depend on the selected slot. While the song
+ * is locked (MUSIC_EDIT_LOCKED): shows the pattern menu usedSlotMenu only if
+ * the slot's pattern is in use (IsPatternInUse returns 1
+ * for every non-blank pattern), sets bit 7 of songSettings[1]'s flags,
+ * greys the tempo knob songSettings[5] and usedSlotButtons[2], and hides
+ * usedSlotButtons[0], [1] and blankSlotButtons[0], [1]. Otherwise it greys the
+ * tempo knob when IsSoundOptionFlag4Clear returns 0, and when the slot's
+ * bar may not be edited hides those four widgets and greys
+ * usedSlotButtons[2]; else gives usedSlotButtons[2] animation 0. */
+void RefreshArrangementBarControls_021f3af0(ArrangementScene *scene)
 {
-  bool inactive;
-  int result; /* a call result, or an animation index */
-  
-  if ((*(s32 *)target_021a2c24) == 1) {
-    inactive = IsSoundPatternInactive_021ed3c8((*(s32 *)gMusicSong),(*(s32 *)target_021a2bfc));
+  s32 inactive;
+  s32 result; /* a call result, or an animation index */
+
+  if (gEditLock == MUSIC_EDIT_LOCKED) {
+    inactive = IsPatternInUse(gMusicSong, gArrangementSelectedSlot);
     if (inactive) {
-      SetControlVisibility(editor + 0xb844,1);
+      SetControlVisibility(&scene->usedSlotMenu, 1);
     }
     else {
-      SetControlVisibility(editor + 0xb844,0);
+      SetControlVisibility(&scene->usedSlotMenu, 0);
     }
-    /* Bit 0x80 of byte 0x20 of control +0xb114; probably hides it. */
-    *(byte *)(editor + 0xb134) = *(byte *)(editor + 0xb134) | 0x80;
-    SetEntryAnimation((void *)(editor + 0xb6d4),0,2);
-    SetControlVisibility(editor + 0xb91c,0);
-    SetControlVisibility(editor + 0xba8c,0);
-    if((*(s32 *)target_021a2c24)!=1)result=0;else result=2;
-    SetEntryAnimation((void *)(editor + 0xbbfc),0,result);
-    SetControlVisibility(editor + 0xbe44,0);
-    SetControlVisibility(editor + 0xbfb4,0);
+    scene->songSettings[1].flags |= 0x80;
+    SetEntryAnimation(&scene->songSettings[5], 0, ANIM_DISABLED);
+    SetControlVisibility(&scene->usedSlotButtons[0], 0);
+    SetControlVisibility(&scene->usedSlotButtons[1], 0);
+    if (gEditLock != MUSIC_EDIT_LOCKED) result = ANIM_ENABLED; else result = ANIM_DISABLED;
+    SetEntryAnimation(&scene->usedSlotButtons[2], 0, result);
+    SetControlVisibility(&scene->blankSlotButtons[0], 0);
+    SetControlVisibility(&scene->blankSlotButtons[1], 0);
     return;
   }
-  result = IsSoundOptionFlag4Clear(editor);
+  result = IsSoundOptionFlag4Clear(scene);
   if (result == 0) {
-    SetEntryAnimation((void *)(editor + 0xb6d4),0,2);
+    SetEntryAnimation(&scene->songSettings[5], 0, ANIM_DISABLED);
   }
-  result = IsArrangementBarEditable(editor,(*(s32 *)target_021a2bfc));
+  result = IsArrangementBarEditable(scene, gArrangementSelectedSlot);
   if (result == 0) {
-    SetControlVisibility(editor + 0xb91c,0);
-    SetControlVisibility(editor + 0xba8c,0);
-    SetEntryAnimation((void *)(editor + 0xbbfc),0,2);
-    SetControlVisibility(editor + 0xbe44,0);
-    SetControlVisibility(editor + 0xbfb4,0);
+    SetControlVisibility(&scene->usedSlotButtons[0], 0);
+    SetControlVisibility(&scene->usedSlotButtons[1], 0);
+    SetEntryAnimation(&scene->usedSlotButtons[2], 0, ANIM_DISABLED);
+    SetControlVisibility(&scene->blankSlotButtons[0], 0);
+    SetControlVisibility(&scene->blankSlotButtons[1], 0);
     return;
   }
-  SetEntryAnimation((void *)(editor + 0xbbfc),0,0);
+  SetEntryAnimation(&scene->usedSlotButtons[2], 0, ANIM_ENABLED);
   return;
 }

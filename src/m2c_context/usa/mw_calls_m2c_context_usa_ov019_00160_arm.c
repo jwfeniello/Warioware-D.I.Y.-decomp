@@ -13,8 +13,8 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
 
  LoadTwoResources();
  FillTilemapRange();
@@ -22,13 +22,9 @@ typedef s32 M2C_UNK;
  LoadScreenTilemap();
  FillTilemapSequence();
  DrawTileGraphicToLayers();
-/* data_020c94f4: background layer settings of both screens.
- * data_021a0ad0/021a0b0c: main-screen tilemaps; data_021a0b20/021a0b5c:
+/* data_021a0ad0 (gBgLayers)/021a0b0c: main-screen tilemaps; data_021a0b20/021a0b5c:
  * sub-screen tilemaps. */
-extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_021a0ad0;
 extern M2C_UNK target_021a0b0c;
-extern M2C_UNK target_021a0b20;
 extern M2C_UNK target_021a0b5c;
 extern M2C_UNK target_0220f298;
 extern M2C_UNK target_0220f398;
@@ -39,29 +35,29 @@ extern s32 target_0220f170;
 /* Loads tilemap buffer 8 onto the main screen, then draws tile graphic 0
  * onto the second layer when `drawGraphic` is set, else clears that layer. */
 void LoadEditorBufferedTilemap(MicrogameEditor *editor, s32 drawGraphic) {
-    LoadTileResourceAt(&target_021a0ad0, 0, &editor->tilemaps[8]);
+    LoadTileResourceAt(gBgLayers, 0, &editor->tilemaps[8]);
     if (drawGraphic != 0) {
         DrawTileGraphicToLayers(&editor->tileGraphics[0], 0, 0, 0, 1U, 0, 0);
     } else {
         FillTilemapRange(&target_021a0b0c, 0U);
     }
-    M2C_FIELD(&target_020c94f4, s32 *, 0x64) = 3;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 2;
+    gScreens[SCREEN_MAIN].unknown64 = 3;
+    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
 }
 
 /* Loads sub-screen tilemap 0220f3b8 (`alternate` set) or 0220f3c8 and fills
  * two tile sequences on the second sub-screen layer. */
 void LoadEditorPromptTilemap_021f7b18(MicrogameEditor *editor, s32 alternate) {
     LoadTwoResources(&target_0220f170);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x188) = 5;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F8) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x18C) = 1;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x198) = 3;
+    gScreens[SCREEN_SUB].unknown60 = 5;
+    gScreens[SCREEN_SUB].bgScroll[3][0] = 0;
+    gScreens[SCREEN_SUB].bgScroll[3][1] = 0;
+    gScreens[SCREEN_SUB].unknown64 = 1;
+    *(s32 *)((u8 *)&gScreens[SCREEN_SUB] + 0x70) = 3;
     if (alternate != 0) {
-        LoadScreenTilemap(&target_021a0b20, (s32) &target_0220f3b8, 0, 0);
+        LoadScreenTilemap(&gSubBg0, (s32) &target_0220f3b8, 0, 0);
     } else {
-        LoadScreenTilemap(&target_021a0b20, (s32) &target_0220f3c8, 0, 0);
+        LoadScreenTilemap(&gSubBg0, (s32) &target_0220f3c8, 0, 0);
     }
     FillTilemapRange(&target_021a0b5c, 0U);
     FillTilemapSequence(&target_021a0b5c, 4U, 7, 1U, 0x18U, 0x10U);
@@ -73,14 +69,14 @@ void LoadEditorPromptTilemap_021f7b18(MicrogameEditor *editor, s32 alternate) {
  * clears that layer. */
 void LoadEditorRegionTilemap_021f81ac(MicrogameEditor *editor, s32 drawGraphic) {
     LoadTwoResources(&target_0220f170);
-    LoadScreenTilemap(&target_021a0ad0, (s32) &target_0220f298, 0, 0);
-    LoadScreenTilemap(&target_021a0ad0, (s32) &target_0220f398, 0x800, 0);
+    LoadScreenTilemap(gBgLayers, (s32) &target_0220f298, 0, 0);
+    LoadScreenTilemap(gBgLayers, (s32) &target_0220f398, 0x800, 0);
     if (drawGraphic != 0) {
         DrawTileGraphicToLayers(&editor->tileGraphics[0], 0, 0, 0, 1U, 0, 0);
     } else {
         FillTilemapRange(&target_021a0b0c, 0U);
     }
-    M2C_FIELD(&target_020c94f4, s32 *, 0x64) = 3;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 2;
+    gScreens[SCREEN_MAIN].unknown64 = 3;
+    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
 }
 

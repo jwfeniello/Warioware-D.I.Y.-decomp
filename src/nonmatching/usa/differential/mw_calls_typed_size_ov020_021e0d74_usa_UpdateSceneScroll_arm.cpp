@@ -1,16 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSceneScroll_021e0d74 ov020_021e0d74_usa_UpdateSceneScroll
 #define SetupBgWithResource target_02008fc8
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
+#define gPlayMode target_021a2c38
+#define gNoCallback target_020bfc00
 #define SetSceneLayerParams target_02008ddc
 #define FillTilemapRange target_02008e20
-#define ReadSceneScrollInput target_021e4870
-#define GetSceneRoundValue target_021e4c80
+#define gPlayRoundRule target_021a2c80
+#define IsPlayIntroSkipped target_021e4870
+#define ShowsRoundButtons target_021e4c80
 #define FreeHeapLocked target_0200274c
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
-#define SetupSceneObjects target_021e32fc
-#define ResetScenePosition target_021e32a8
+#define StartPlaySession target_021e32fc
+#define StartPlayIntro target_021e32a8
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -24,14 +29,14 @@ typedef unsigned int u32;
 #define F8(p, o) (*(signed char *)((u8 *)(p) + (o)))
 
 extern "C" {
-extern u32 target_021a2c38;
-extern u32 target_021a2c80;
-extern u8 target_020c94f4[];
-extern u8 target_020bfc00[];
-extern u8 target_021a0ad0[];
+extern u32 gPlayMode;
+extern u32 gPlayRoundRule;
+extern u8 gScreens[];
+extern u8 gNoCallback[];
+extern u8 gBgLayers[];
 extern u8 target_021a0b20[];
-s32 ReadSceneScrollInput(u8 *);
-s32 GetSceneRoundValue(u8 *);
+s32 IsPlayIntroSkipped(u8 *);
+s32 ShowsRoundButtons(u8 *);
 void FreeHeapLocked(s32);
 void AttachChildToVector_02010eb0(u8 *, u8 *);
 void SetSpriteAnimParams(u8 *, s32, s32, s32);
@@ -39,8 +44,8 @@ void SetControlVisibility(u8 *, s32);
 void SetSceneLayerParams(u8 *, s32, s32);
 void FillTilemapRange(u8 *, s32);
 void SetupBgWithResource(u8 *, s32, u8 *, s32, s32);
-void SetupSceneObjects(u8 *);
-void ResetScenePosition(u8 *);
+void StartPlaySession(u8 *);
+void StartPlayIntro(u8 *);
 }
 
 typedef void (*VFn1)(u8 *);
@@ -62,11 +67,11 @@ extern "C" void UpdateSceneScroll_021e0d74(u8 *self) {
     F32(self, 0x411e8) = F32(self, 0x411e4);
     limit = 0xb6;
     F32(self, 0x411e4) = F32(self, 0x411e4) + 0x1000;
-    if (target_021a2c38 == 2 || target_021a2c38 == 10) {
-        if (target_021a2c80 > 4)
+    if (gPlayMode == 2 || gPlayMode == 10) {
+        if (gPlayRoundRule > 4)
             limit = 0x14a;
     }
-    if (F32(target_020c94f4, 0xc) == 0 && ReadSceneScrollInput(self) != 0)
+    if (F32(gScreens, 0xc) == 0 && IsPlayIntroSkipped(self) != 0)
         a = 1;
     else
         a = 0;
@@ -74,7 +79,7 @@ extern "C" void UpdateSceneScroll_021e0d74(u8 *self) {
     if (a != 0 || b != 0) {
         FREE_FIELD(self, 0x24e8);
         FREE_FIELD(self, 0x24ec);
-        if (GetSceneRoundValue(self) == 0) {
+        if (ShowsRoundButtons(self) == 0) {
             FREE_FIELD(self, 0x24f8);
             FREE_FIELD(self, 0x24fc);
             ((VFn1)VSLOT(self + 0x703c, 0x24))(self + 0x703c);
@@ -90,8 +95,8 @@ extern "C" void UpdateSceneScroll_021e0d74(u8 *self) {
                 FU16(obj, 0x164) &= ~0xc00;
                 F16(rec, 0xbf70) = 0x28;
                 F32(rec, 0xbe0c) = 0;
-                F32(rec, 0xbeb8) = F32(target_020bfc00, 0);
-                F32(rec, 0xbebc) = F32(target_020bfc00, 4);
+                F32(rec, 0xbeb8) = F32(gNoCallback, 0);
+                F32(rec, 0xbebc) = F32(gNoCallback, 4);
                 F16(obj, 0x38) = 0;
                 F16(obj, 0x3a) = 0;
                 F16(rec, 0xbe18) = 0;
@@ -99,34 +104,34 @@ extern "C" void UpdateSceneScroll_021e0d74(u8 *self) {
                 SetControlVisibility(obj, 0);
             }
         }
-        F32(target_020c94f4, 0x14) = 0;
-        F32(target_020c94f4, 0x13c) = 0;
-        F32(target_020c94f4, 0xb4) = 0;
-        F32(target_020c94f4, 0xb8) = 0;
-        F32(target_020c94f4, 0x1dc) = 0;
-        F32(target_020c94f4, 0x1e0) = 0;
-        SetSceneLayerParams(target_021a0ad0, 1, 0);
+        F32(gScreens, 0x14) = 0;
+        F32(gScreens, 0x13c) = 0;
+        F32(gScreens, 0xb4) = 0;
+        F32(gScreens, 0xb8) = 0;
+        F32(gScreens, 0x1dc) = 0;
+        F32(gScreens, 0x1e0) = 0;
+        SetSceneLayerParams(gBgLayers, 1, 0);
         SetSceneLayerParams(target_021a0b20, 1, 0);
-        SetupBgWithResource(target_021a0ad0, 0, self + 0x2618, 0x780, 0x600);
+        SetupBgWithResource(gBgLayers, 0, self + 0x2618, 0x780, 0x600);
         SetupBgWithResource(target_021a0b20, 0, self + 0x2618, 0x180, 0x600);
     }
     if (a != 0) {
-        SetupSceneObjects(self);
+        StartPlaySession(self);
         return;
     }
     if (b != 0) {
-        ResetScenePosition(self);
+        StartPlayIntro(self);
         return;
     }
-    FillTilemapRange(target_021a0ad0, 0);
+    FillTilemapRange(gBgLayers, 0);
     FillTilemapRange(target_021a0b20, 0);
     if ((s16)(F16(self, 0x7052) + F16(self, 0x7076)) > 0xc0) {
-        SetupBgWithResource(target_021a0ad0, 0x880, self + 0x2618, 0, 0x780);
+        SetupBgWithResource(gBgLayers, 0x880, self + 0x2618, 0, 0x780);
         SetupBgWithResource(target_021a0b20, 0xe80, self + 0x2618, 0, 0x180);
         return;
     }
-    SetupBgWithResource(target_021a0ad0, 0, self + 0x2618, 0x780, 0x600);
-    SetupBgWithResource(target_021a0ad0, 0x880, self + 0x2618, 0, 0x780);
+    SetupBgWithResource(gBgLayers, 0, self + 0x2618, 0x780, 0x600);
+    SetupBgWithResource(gBgLayers, 0x880, self + 0x2618, 0, 0x780);
     SetupBgWithResource(target_021a0b20, 0, self + 0x2618, 0x180, 0x600);
     SetupBgWithResource(target_021a0b20, 0xe80, self + 0x2618, 0, 0x180);
 }

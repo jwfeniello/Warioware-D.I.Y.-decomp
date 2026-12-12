@@ -29,19 +29,23 @@ void ExitSceneAndClearFlag_021f3438(ArrangementScene *scene) {
     }
 }
 
-/* The next four show or hide the slot widgets of columns 3-8. */
+/* The next four show or hide the slot widgets of columns 3-8
+ * (SetSoundEditorPanelVisibilityNarrow_021f74d8). This one hides them. */
 void SetVisibleFalse_021f32ec(ArrangementScene *scene) {
     SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 0);
 }
 
+/* Shows them. */
 void SetVisibleTrue_021f331c(ArrangementScene *scene) {
     SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 1);
 }
 
+/* Shows them. */
 void SetVisibleTrue_021f32fc(ArrangementScene *scene) {
     SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 1);
 }
 
+/* Hides them. */
 void SetVisibleFalse_021f330c(ArrangementScene *scene) {
     SetSoundEditorPanelVisibilityNarrow_021f74d8(scene, 0);
 }

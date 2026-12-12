@@ -2,6 +2,7 @@
 #define UpdateControlCallbacks_021fe4c8 ov005_021fe4c8_usa_UpdateControlCallbacks
 #define ReadTransferSelectionAndReply target_021e5a34
 #define PlaySoundEffectAlt target_02005bb0
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -21,5 +22,5 @@ extern "C" void UpdateControlCallbacks_021fe4c8(u8 *editor) {
     callback.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(editor + 0x158) = callback;
   }
-  *(MemberCallbackRecord *)(editor + 0x2588) = target_020bfc00;
+  *(MemberCallbackRecord *)(editor + 0x2588) = gNoCallback;
 }

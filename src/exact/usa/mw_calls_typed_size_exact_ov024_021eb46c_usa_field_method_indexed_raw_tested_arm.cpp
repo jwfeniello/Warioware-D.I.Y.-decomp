@@ -4,7 +4,9 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gPalettes target_021a0a6c
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneResourceMemory target_0200b1c0
 #define SetSceneLayerParams target_02008ddc
@@ -87,8 +89,8 @@ struct Gfx {
 
 extern "C" s32 GetSpriteShapeSizeIndex(s32);
 extern "C" void LoadPaletteFromBuffer(TblEntry *, void *, s32);
-extern "C" Gfx target_020c94f4;
-extern "C" TblEntry target_021a0a6c[];
+extern "C" Gfx gScreens;
+extern "C" TblEntry gPalettes[];
 extern "C" u8 target_021a0af8[];
 extern "C" u8 target_021a0b48[];
 extern "C" u8 target_021a0b70[];
@@ -121,14 +123,14 @@ extern "C" void UpdateTransferRecordScenePanel(Self *self)
         LoadSceneResourceMemory(target_021a0b70, 0x10, target_021f2df0, 0, 0);
         LoadSceneResourceMemory(target_021a0b70, 0x20, target_021fef20, 0, 0);
     }
-    LoadPaletteFromBuffer(&target_021a0a6c[GetSpriteShapeSizeIndex(0x14)], target_021f18a0, 0);
-    LoadPaletteFromBuffer(&target_021a0a6c[GetSpriteShapeSizeIndex(0x24)], target_021f18a0, 0);
+    LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021f18a0, 0);
+    LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021f18a0, 0);
     if (!self->flag1) {
-        LoadPaletteFromBuffer(&target_021a0a6c[GetSpriteShapeSizeIndex(0x18)], target_021f04b8[self->idx], 0);
+        LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x18)], target_021f04b8[self->idx], 0);
     }
-    LoadPaletteFromBuffer(&target_021a0a6c[GetSpriteShapeSizeIndex(0x28)], target_021f04b8[self->idx], 0);
-    { TblEntry *e = &target_021a0a6c[GetSpriteShapeSizeIndex(0x14)]; *e->p = 0; }
-    { TblEntry *e = &target_021a0a6c[GetSpriteShapeSizeIndex(0x24)]; *e->p = 0; }
+    LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x28)], target_021f04b8[self->idx], 0);
+    { TblEntry *e = &gPalettes[GetSpriteShapeSizeIndex(0x14)]; *e->p = 0; }
+    { TblEntry *e = &gPalettes[GetSpriteShapeSizeIndex(0x24)]; *e->p = 0; }
     self->flag0 = 0;
     self->flag1 = 0;
     {
@@ -287,15 +289,15 @@ extern "C" void UpdateTransferRecordScenePanel(Self *self)
     AttachChildToVector_02010eb0(self->list, &self->m[1]);
     AttachChildToVector_02010eb0(self->list, &self->m[0]);
     self->x748 = 0;
-    target_020c94f4.x30 = 7;
-    target_020c94f4.x158 = 7;
-    target_020c94f4.x68 = 1;
-    target_020c94f4.x6c = 1;
-    target_020c94f4.x190 = 1;
-    target_020c94f4.x194 = 1;
-    target_020c94f4.x34 = 2;
+    gScreens.x30 = 7;
+    gScreens.x158 = 7;
+    gScreens.x68 = 1;
+    gScreens.x6c = 1;
+    gScreens.x190 = 1;
+    gScreens.x194 = 1;
+    gScreens.x34 = 2;
     SetSceneLayerParams(target_021a0af8, 2, 0);
-    target_020c94f4.x15c = 2;
+    gScreens.x15c = 2;
     SetSceneLayerParams(target_021a0b48, 2, 0);
     self->x760 = -1;
     self->x764 = -1;
@@ -304,7 +306,7 @@ extern "C" void UpdateTransferRecordScenePanel(Self *self)
     SelectLowerBackgroundLayer(self, -1);
     UpdateLowerBackgroundLayer(self, 0);
     UpdateSceneScrollOffset_021ef5f8(self, 1);
-    target_020c94f4.x1e8 = 0;
-    target_020c94f4.x1e4 = 0;
+    gScreens.x1e8 = 0;
+    gScreens.x1e4 = 0;
     PlaySoundEffectAlt(self->tail, 0);
 }

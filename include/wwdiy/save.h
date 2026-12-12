@@ -1,15 +1,16 @@
-// The WarioWare: D.I.Y. save record (USA).
+// The WarioWare D.I.Y. save record (USA) and the save manager that holds it.
 //
 // The record is 0x3000 bytes. The cartridge holds two copies, 0x3000 apart;
 // LoadLatestSave keeps the valid copy with the newer `sequence`. The save
-// manager object holds the loaded record at offset 0, followed by two
-// 0x10000-byte work buffers (+0x3000, +0x13000) and its own state from
-// SAVE_MANAGER_STATE.
+// manager (SaveManager below, the global gSaveManager) holds the loaded
+// record at offset 0, followed by two 0x10000-byte work buffers and its own
+// state.
 //
-// Many tables are indexed by a group 0-2 and hold 91 ("primary") or 90
-// ("secondary") entries. Slot entries are u16s: low byte = id + 1 (0 =
-// empty), bits 0xf000 = flags. Status bytes run 0 (locked) to 3 (complete).
-// Names marked unknown have no evidence yet; see the notes per field.
+// Most tables are indexed by a kind of creation (enum SaveKind) and hold 91
+// or 90 entries. Slot entries are u16s: low byte = id + 1 (0 = empty), bits
+// 0xf000 = flags. Status bytes run 0 (locked) to 3 (complete). Names marked
+// unknown have no evidence yet; see the notes per field. Field notes:
+// docs/microgame_engine.md, "Save data".
 #ifndef WWDIY_SAVE_H
 #define WWDIY_SAVE_H
 
@@ -27,6 +28,19 @@ typedef unsigned short u16;
 #define SAVE_RECORD_SIZE 0x3000
 #define SAVE_COPIES 2
 #define SAVE_MANAGER_STATE 0x28b04
+#define SAVE_HEADER_SIZE 0x100     // CreationHeader
+
+// The three kinds of creation. GetSaveBlockOffset stores kind 0 in 0x10000-
+// byte blocks from 0x120000, kind 1 in 0x2000-byte blocks from 0x920000 and
+// kind 2 in 0x3800-byte blocks from 0xa20000; the built-in files are
+// G/.../*.GP, R/.../*.RP and M/.../*.MP (GetBuiltinMnPath-2), and
+// 0x0202b318 resets kind 1 work data with ClearTrackEntryFlags.
+enum SaveKind {
+  SAVE_KIND_GAME = 0,     // microgame
+  SAVE_KIND_RECORD = 1,   // song
+  SAVE_KIND_COMIC = 2,    // manga (.MP)
+  SAVE_KINDS = 3
+};
 
 // Bits of SaveRecord.flags.
 #define SAVE_FLAG_SOUND_MODE 0x1       // sound output setting
@@ -39,6 +53,42 @@ typedef unsigned short u16;
 // entry holds its id only while the flags are clear.
 #define SLOT_FLAGS 0xf000
 #define SLOT_ID(entry) (((entry) & 255) - 1)
+// Flag values seen in LoadCreation and FillEmptyGroupSlots.
+#define SLOT_PLACEHOLDER 0xe000    // waits for an id (FillEmptyGroupSlots)
+#define SLOT_BUILTIN 0xc000        // id is a built-in file (GetBuiltinMnPath)
+#define SLOT_BUILTIN_B 0xb000      // id is a G/B/Bnn.GP file (GetBuiltinGameBPath)
+#define SLOT_IDS 128               // ids 0-127 (FindUnusedGroupId)
+
+// Built-in items per kind (itemStatus, obtainedDay): 5 rows of 18.
+#define SAVE_ITEMS 90
+#define SAVE_ITEM_ROWS 5
+#define SAVE_ITEM_ROW 18
+
+// Item status (itemStatus). CountObtainedItems counts 1 and 2;
+// IsItemRowObtained wants every item of a row at 1 or 2.
+#define ITEM_NONE 0
+#define ITEM_OBTAINED 1            // ApplyUnlockRewards grants with this
+#define ITEM_DONE 3
+
+// Menu entries (entryStatusPrimary/Secondary). The counts are the four ints
+// at gMenuEntryCounts, {32, 8, 4, 16}; these name their indexes.
+#define MENU_SECONDARY_TOTAL 0
+#define MENU_SECONDARY_ROW 1
+#define MENU_PRIMARY_ROW 2
+#define MENU_PRIMARY_TOTAL 3
+#define ENTRY_LOCKED 0
+#define ENTRY_UNLOCKED 1
+#define ENTRY_COMPLETE 3
+
+// The ov002 menu entries with scores (menuEntryState, menuEntryScores).
+#define MENU_ENTRIES 22
+#define MENU_ENTRY_SCORES 3
+
+#define SAVE_UNLOCKS 120           // unlockStage
+#define SAVE_COLLECTION 128        // collectedOrder, collectedOwned
+#define SAVE_ITEMS_PER_DAY 10      // AddCollectedItem's daily limit
+#define SAVE_MAX_DAYS 99           // dayCount saturates here
+#define SAVE_FRAMES_PER_HOUR 216000  // 60 frames * 3600; editTime thresholds
 
 // Three words copied as one block.
 typedef struct ThreeWords {
@@ -48,10 +98,13 @@ typedef struct ThreeWords {
 typedef struct SaveRecord {
   unsigned version;  // 0x0000: SAVE_VERSION
   unsigned unknown0004;  // 0x0004
-  u8 magic[8];  // 0x0008: copied from a constant at creation
+  u8 magic[8];  // 0x0008: "DSMIO_S", copied from gSaveMagic at creation
   unsigned unknown0010;  // 0x0010
   unsigned sequence;  // 0x0014: write counter; newer copy wins (8-bit wrap)
-  u8 unknown0018[8];  // 0x0018: reset to -1 at creation
+  // 0x0018: bank (0 or 1) of each double-buffered 0x10000-byte block at
+  // 0x20000 + (block * 2 + bank) * 0x10000; -1 at creation. ToggleSaveBlockBank
+  // flips one, WriteChecksummedSaveBlock writes to the new bank.
+  signed char blockBank[8];
   u8 unknown0020;  // 0x0020
   u16 unknown0022;  // 0x0022
   u8 unknown0024;  // 0x0024
@@ -65,19 +118,32 @@ typedef struct SaveRecord {
   u8 unknown009c[12];  // 0x009c
   u8 unknown00a8[600];  // 0x00a8
   u8 unknown0300[950];  // 0x0300
+  // 0x06b6: one byte per kind (CountMenuStorageEntries reads 0x6b6 + kind);
+  // CollectUnlockedItems awards items while [0] is set.
   u8 unknown06b6;  // 0x06b6
   u8 unknown06b7;  // 0x06b7
   u8 unknown06b8;  // 0x06b8
-  ThreeWords lifetimeCounters;  // 0x06bc: kept across a reset; [0] and [2] unlock items
-  ThreeWords unknown06c8;  // 0x06c8
-  u16 groupPairSlots[3][2];  // 0x06d4: slot entries
-  u16 groupSlots[3][91];  // 0x06e0: slot entries
-  u16 extraSlots[30];  // 0x0902: group 0 only
-  u16 smallSlots[3][3];  // 0x093e: slot entries
-  u8 rewardOwned[3][95];  // 0x0950: 1 = obtained, 3 = done
-  u8 entryStatusPrimary[30];  // 0x0a6d: 0 locked .. 3 complete
-  u8 unknown0a8b[9];  // 0x0a8b
-  u8 entryStatusSecondary[32];  // 0x0a94: 0 locked .. 3 complete
+  // 0x06bc: per kind, kept across a reset. 0x0202b318 adds 1 to [kind] before
+  // it resets the work data of that kind (probably creations started);
+  // CollectUnlockedItems and UpdateUnlockFlags award items at 1-40.
+  ThreeWords lifetimeCounters;
+  ThreeWords unknown06c8;  // 0x06c8: per kind; 0x0202b380 adds 1 like the above
+  u16 groupPairSlots[3][2];  // 0x06d4: [kind]; slot entries
+  u16 groupSlots[3][91];  // 0x06e0: [kind]; slot entries
+  u16 extraSlots[30];  // 0x0902: kind 0 only
+  u16 smallSlots[3][3];  // 0x093e: [kind]; slot entries
+  // 0x0950: [kind][item]: ITEM_* status of built-in item `item` (its ROM file
+  // is GetBuiltinMnPath(kind, item)); 90 used, 5 rows of 18.
+  u8 itemStatus[3][95];
+  u8 entryStatusPrimary[30];  // 0x0a6d: ENTRY_*; 16 used
+  // 0x0a8b: [kind][3]. SetSceneRecordProgress writes it; CountMenuStorageEntries
+  // compares [kind][0] with 7 or 2, CollectUnlockedItems [0][2] with 9.
+  u8 unknown0a8b[3][3];
+  u8 entryStatusSecondary[32];  // 0x0a94: ENTRY_*
+  // 0x0ab4-0x2649: per-slot tables of kind 0 that follow the order of
+  // groupSlots[0]: SwapGroupSlots swaps unknown0ab4, stat0C1E,
+  // stat0D88, stat0EF2, recordStatPrimary, stat2154, unknown22be and
+  // menuStatPrimary together with the slots; ClearGameSlotTables clears them.
   u16 unknown0ab4[91];  // 0x0ab4
   u16 unknown0b6a[90];  // 0x0b6a
   u16 stat0C1E[91];  // 0x0c1e: per-entry u16 stat (meaning unknown)
@@ -94,24 +160,34 @@ typedef struct SaveRecord {
   u16 unknown2374[90];  // 0x2374
   u16 menuStatPrimary[91][3];  // 0x2428
   u16 menuStatSecondary[90][3];  // 0x264a
-  u16 obtainedDay[3][90];  // 0x2866: day stamps, pairs with rewardOwned
-  u8 unknown2a82[22];  // 0x2a82
-  u16 unknown2a98[66];  // 0x2a98
+  u16 obtainedDay[3][90];  // 0x2866: [kind][item] day the item was obtained
+  // 0x2a82: per ov002 menu entry, 0 locked, then 1 or 2 (UnlockFinalMenuEntries,
+  // UpdateUnlockRowSprites, UpdateUnlockFlags).
+  u8 menuEntryState[MENU_ENTRIES];
+  // 0x2a98: three scores per menu entry, shown clamped to 0-999 by
+  // ShowEntryScoreDigits (probably the best three); ClearMenuEntryScores clears
+  // an entry's; UpdateUnlockFlags tests [0..6][0].
+  u16 menuEntryScores[MENU_ENTRIES][MENU_ENTRY_SCORES];
   u8 progressFlags[13];  // 0x2b1c: 0x2b21 and 0x2b22 start at 1
   unsigned flags;  // 0x2b2c: SAVE_FLAG_*
   u8 collectedCount;  // 0x2b30: items collected, at most 128
   u8 collectedOrder[128];  // 0x2b31: item ids in collection order
   u8 collectedOwned[128];  // 0x2bb1: 1 if the item id is owned
-  u8 unlockStage[120];  // 0x2c31: per unlock; nonzero = used
+  // 0x2c31: per unlock. UpdateUnlockFlags sets 0 -> 1 when the unlock's
+  // condition holds; ApplyUnlockRewards moves 1 or 2 on by 2, and by 2 more
+  // when it grants a reward.
+  u8 unlockStage[SAVE_UNLOCKS];
   unsigned unknown2cac;  // 0x2cac
-  ThreeWords unknown2cb0;  // 0x2cb0
-  unsigned unknown2cbc;  // 0x2cbc
-  unsigned unknown2cc0;  // 0x2cc0
-  unsigned unknown2cc4;  // 0x2cc4
-  unsigned unknown2cc8;  // 0x2cc8
-  unsigned unknown2ccc;  // 0x2ccc
-  unsigned unknown2cd0;  // 0x2cd0
-  unsigned unknown2cd4;  // 0x2cd4
+  // 0x2cb0: per kind, in frames; UpdateUnlockFlags compares it with 1 to 50
+  // hours (probably time spent in that kind's editor).
+  ThreeWords editTime;
+  unsigned unknown2cbc;  // 0x2cbc: unlock thresholds 10, 20
+  unsigned unknown2cc0;  // 0x2cc0: unlock thresholds 1, 5, 10, 20, 30
+  unsigned unknown2cc4;  // 0x2cc4: nonzero sets one unlock
+  unsigned unknown2cc8;  // 0x2cc8: unlock thresholds 1, 2, 5
+  unsigned unknown2ccc;  // 0x2ccc: unlock thresholds 5, 10, 30, 50, 100
+  unsigned unknown2cd0;  // 0x2cd0: unlock thresholds 5, 10, 30, 50
+  unsigned unknown2cd4;  // 0x2cd4: unlock thresholds 1, 3, 5, 10
   u8 dayCount;  // 0x2cd8: days played, at most 99
   u16 lastDay;  // 0x2cda: day number when last loaded
   u8 unknown2cdc[150];  // 0x2cdc
@@ -124,9 +200,142 @@ typedef struct SaveRecord {
 } SaveRecord;
 
 WWDIY_CHECK(CheckSaveSize, sizeof(SaveRecord) == SAVE_RECORD_SIZE);
+WWDIY_CHECK(CheckSaveBanks, OFFSET_OF(SaveRecord, blockBank) == 0x18);
 WWDIY_CHECK(CheckSaveCounters, OFFSET_OF(SaveRecord, lifetimeCounters) == 0x6bc);
+WWDIY_CHECK(CheckSaveProgress, OFFSET_OF(SaveRecord, unknown0a8b) == 0xa8b);
+WWDIY_CHECK(CheckSaveEntryState, OFFSET_OF(SaveRecord, menuEntryState) == 0x2a82);
+WWDIY_CHECK(CheckSaveEntryScores, OFFSET_OF(SaveRecord, menuEntryScores) == 0x2a98);
 WWDIY_CHECK(CheckSaveFlags, OFFSET_OF(SaveRecord, flags) == 0x2b2c);
+WWDIY_CHECK(CheckSaveUnlocks, OFFSET_OF(SaveRecord, unlockStage) == 0x2c31);
+WWDIY_CHECK(CheckSaveEditTime, OFFSET_OF(SaveRecord, editTime) == 0x2cb0);
 WWDIY_CHECK(CheckSaveDayCount, OFFSET_OF(SaveRecord, dayCount) == 0x2cd8);
 WWDIY_CHECK(CheckSaveLastMac, OFFSET_OF(SaveRecord, lastMac) == 0x2d78);
+
+// The first 0x100 bytes of every saved creation (SAVE_HEADER_SIZE). The two
+// checksums use ByteChecksum with 0x04, 0x10 and 0x14 zeroed
+// (ComputeRecordChecksum, ComputeSaveRecordChecksum).
+#define CREATION_VERSION 0x11      // WriteCreationToFreeBlock writes it to both
+typedef struct CreationHeader {
+  u16 version;               // 0x00: IsValidArchiveHeader wants > 0x10
+  u16 version2;              // 0x02: likewise
+  // 0x04: left out of both checksums. Nonzero: the body is LZ-compressed
+  // and this is the packed size including the header; ValidateLoadedCreation
+  // unpacks the body (MI_UncompressLZ8, 0x02095860) and clears it.
+  unsigned packedSize;
+  u8 magic[8];               // 0x08: "DSMIO_S" (gCreationMagic)
+  unsigned headerChecksum;   // 0x10: of these 0x100 bytes
+  unsigned bodyChecksum;     // 0x14: of the bytes after the header
+  // 0x18: BuildGamePreviewTiles seeds the preview runtime with it
+  // (ResetMicrogameRuntime); probably set when the creation is made.
+  unsigned previewSeed;
+  u8 unknown1c[0x88];
+  u8 kind;                   // 0xa4: enum SaveKind; GetSaveRecordSize(kind)
+  u8 unknownA5;              // 0xa5: nonzero fails IsCreationFromThisSave when asked
+  u8 unknownA6;              // 0xa6: 8 fails IsCreationFromThisSave
+  u8 unknownA7[0x33];
+  // 0xda: who made it: SaveRecord.ownerMac, .createdDay and .saveId of the
+  // save that made it (IsCreationFromThisSave compares them).
+  u8 authorMac[6];
+  u16 authorCreatedDay;      // 0xe0
+  unsigned authorSaveId;     // 0xe4
+  u8 unknownE8[8];
+  unsigned deviceId[4];      // 0xf0: 16 bytes read through CallIfEnabled(gBackupDevice)
+} CreationHeader;
+
+WWDIY_CHECK(CheckHeaderSeed, OFFSET_OF(CreationHeader, previewSeed) == 0x18);
+WWDIY_CHECK(CheckHeaderKind, OFFSET_OF(CreationHeader, kind) == 0xa4);
+WWDIY_CHECK(CheckHeaderMac, OFFSET_OF(CreationHeader, authorMac) == 0xda);
+WWDIY_CHECK(CheckHeaderSaveId, OFFSET_OF(CreationHeader, authorSaveId) == 0xe4);
+WWDIY_CHECK(CheckHeaderSize, sizeof(CreationHeader) == 0x100);
+
+// What the save manager is waiting for (SaveManager.loadState).
+enum SaveLoadState {
+  SAVE_LOAD_IDLE = 0,
+  SAVE_LOAD_FILE = 1,     // async read of a ROM file (ReadBuiltinCreationFile)
+  SAVE_LOAD_CARD = 2,     // card read thread (LoadCreation)
+  SAVE_LOAD_THREAD = 3    // worker thread started by UpdateSaveLoad
+};
+
+#define SAVE_WORK_BUFFER_SIZE 0x10000
+#define SAVE_WORKER_STACK_SIZE 0x1000
+#define SAVE_WORKER_PRIORITY 18
+
+// The save manager: the global gSaveManager. Its state starts at
+// SAVE_MANAGER_STATE (InitSaveManagerState clears it).
+typedef struct SaveManager {
+  SaveRecord record;                       // 0x00000
+  u8 workBuffers[2][SAVE_WORK_BUFFER_SIZE];  // 0x03000, 0x13000
+  int headerCount;                         // 0x23000: cleared at init
+  // 0x23004: one header per slot; LoadCreation (source 2) copies
+  // one out.
+  CreationHeader headers[91];
+  // 0x28b04: the copy (0 or 1) last loaded or written. LoadLatestSave sets
+  // it, SwitchSaveCopy moves to the other one, FlushAndWriteSaveChecksum
+  // writes the record at copyIndex * 0x3000.
+  int copyIndex;
+  u8 dirty;                                // 0x28b08: set by ToggleSaveBlockBank
+  u8 pad28b09[3];
+  int loadKind;                            // 0x28b0c: LoadCreation arguments
+  int loadSource;                          // 0x28b10
+  int loadIndex;                           // 0x28b14
+  int loadState;                           // 0x28b18: enum SaveLoadState
+  int unknown28b1c;                        // 0x28b1c
+  int writeKind;                           // 0x28b20: SetGroupAndFindUnused
+  int freeId;                              // 0x28b24: FindUnusedGroupId result, -1 none
+  u8 dayWentBack;                          // 0x28b28: today < SaveRecord.saveDay
+  u8 savedLaterElsewhere;                  // 0x28b29: other console, today > saveDay
+  u8 pad28b2a[2];
+  CreationHeader *writeRecord;             // 0x28b2c: creation (header and data) to write
+  int pairSlot[3];                         // 0x28b30: [kind] index into groupPairSlots
+  int unknown28b3c[3];                     // 0x28b3c
+  int selection[3];                        // 0x28b48: [0] = selectedEntry at load
+  int unknown28b54;                        // 0x28b54
+  u8 file[0x48];                           // 0x28b58: FSFile
+  u8 thread[0xc0];                         // 0x28ba0: OSThread
+  u8 threadStack[SAVE_WORKER_STACK_SIZE];  // 0x28c60
+} SaveManager;
+
+WWDIY_CHECK(CheckManagerHeaders, OFFSET_OF(SaveManager, headers) == 0x23004);
+WWDIY_CHECK(CheckManagerState, OFFSET_OF(SaveManager, copyIndex) == SAVE_MANAGER_STATE);
+WWDIY_CHECK(CheckManagerLoadState, OFFSET_OF(SaveManager, loadState) == 0x28b18);
+WWDIY_CHECK(CheckManagerFreeId, OFFSET_OF(SaveManager, freeId) == 0x28b24);
+WWDIY_CHECK(CheckManagerWriteRecord, OFFSET_OF(SaveManager, writeRecord) == 0x28b2c);
+WWDIY_CHECK(CheckManagerSelection, OFFSET_OF(SaveManager, selection) == 0x28b48);
+WWDIY_CHECK(CheckManagerFile, OFFSET_OF(SaveManager, file) == 0x28b58);
+WWDIY_CHECK(CheckManagerThread, OFFSET_OF(SaveManager, thread) == 0x28ba0);
+WWDIY_CHECK(CheckManagerStackTop, sizeof(SaveManager) == 0x29c60);
+
+// The save manager and two addresses inside it that the code loads
+// directly, which the build links as symbols of their own (so a source
+// must name the same symbol to keep the relocation). Declare them where
+// they are used, e.g. `extern SaveManagerHigh gSaveManagerHigh;`.
+#define gSaveManager target_021a2d24         // data_021a2d24: SaveManager
+#define gSaveMenuEntryState target_021a57a6  // gSaveManager.record.menuEntryState
+#define gSaveManagerHigh target_021cad24     // gSaveManager + 0x28000: SaveManagerHigh
+#define SAVE_MANAGER_HIGH 0x28000
+#define SAVE_MENU_ENTRY_STATE (0x021a57a6 - 0x021a2d24)
+
+// SaveManager from SAVE_MANAGER_HIGH on, the fields reached through
+// gSaveManagerHigh.
+typedef struct SaveManagerHigh {
+  u8 headersEnd[SAVE_MANAGER_STATE - SAVE_MANAGER_HIGH];
+  int copyIndex;                           // 0x28b04
+  u8 dirty;                                // 0x28b08
+  u8 pad28b09[0x28b2c - 0x28b09];
+  // 0x28b2c: SaveManager.writeRecord. The editors keep the game being edited
+  // here (data_021cb850 = gSaveManagerHigh + 0xb2c).
+  CreationHeader *writeRecord;
+  u8 pad28b30[0x28b54 - 0x28b30];
+  // 0x28b54: an index set outside the save code. ov020 loads the creation
+  // at this index of group 8 or 9 in its modes 8 and 9 (LoadPlayRoundGame)
+  // and looks it up in data_ov020_021e763c in mode 8.
+  int unknown28b54;
+} SaveManagerHigh;
+
+WWDIY_CHECK(CheckHighCopyIndex, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, copyIndex) == OFFSET_OF(SaveManager, copyIndex));
+WWDIY_CHECK(CheckHighDirty, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, dirty) == OFFSET_OF(SaveManager, dirty));
+WWDIY_CHECK(CheckHighWriteRecord, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, writeRecord) == OFFSET_OF(SaveManager, writeRecord));
+WWDIY_CHECK(CheckHighUnknown28b54, SAVE_MANAGER_HIGH + OFFSET_OF(SaveManagerHigh, unknown28b54) == OFFSET_OF(SaveManager, unknown28b54));
+WWDIY_CHECK(CheckMenuEntryStateSymbol, SAVE_MENU_ENTRY_STATE == OFFSET_OF(SaveRecord, menuEntryState));
 
 #endif

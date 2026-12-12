@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DragEditorTimelineCursor ov019_021f00d0_usa_DragEditorTimelineCursor
-#define _s32_div_f target_020b3f68
 #define GetEditorTimelineScale target_02206258
+#define _s32_div_f target_020b3f68
+#define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
 #define ClampS16_021eb858 target_021eb858
 #define PlaySoundEffect target_02005ba4
@@ -9,31 +10,41 @@
 #define ResetEditorIdleTimer target_02039d3c
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
+/* EditorControl.touchState as bit fields: bit 6 is CONTROL_HELD. */
 struct Flags {
-  unsigned char low : 6, drag : 1, high : 1;
+  unsigned char low : 6, held : 1, high : 1;
 };
 extern "C" {
-int GetEditorTimelineScale(u8 *), _s32_div_f(int, int);
-extern u8 target_020c97d8[];
+int GetEditorTimelineScale(MicrogameEditor *), _s32_div_f(int, int);
+extern u8 gTouchInput[];   /* touch input state */
 unsigned short *GetTouchHistoryEntry(u8 *, int);
-void ClampS16_021eb858(short *, short, short), PlaySoundEffect(u8 *, int),
-    RefreshEditorRangeControls(u8 *), ResetEditorIdleTimer(u8 *);
+void ClampS16_021eb858(short *, short, short), PlaySoundEffect(void *, int),
+    RefreshEditorRangeControls(MicrogameEditor *), ResetEditorIdleTimer(MicrogameEditor *);
 }
 
-extern "C" void DragEditorTimelineCursor(u8 *s, u8 *w) {
-  if (!((Flags *)(w + 0x21))->drag)
+/* Pixels of the timeline track. */
+#define TRACK_PIXELS 192
+
+/* Drag handler of the timeline cursor: while it is held, sets the time
+ * kept in areaLeft from the touch x along the 192-pixel track, scaled to
+ * 0..GetEditorTimelineScale (the part of the track left of the cursor's
+ * own position is added first) and clamped. Plays sound 219 when the
+ * value changes, refreshes the range controls and resets the idle timer. */
+extern "C" void DragEditorTimelineCursor(MicrogameEditor *editor, EditorControl *cursor) {
+  if (!((Flags *)&cursor->touchState)->held)
     return;
-  int scale = GetEditorTimelineScale(s);
-  short start = *(short *)(w + 0x50);
-  int left = _s32_div_f((start - *(short *)(w + 0x14)) * scale, 192);
-  short offset = *(short *)(w + 0x54);
-  int touch = *GetTouchHistoryEntry(target_020c97d8, w[0x1e]);
-  short old = *(short *)(s + 0x2b82e);
+  int scale = GetEditorTimelineScale(editor);
+  short start = cursor->left50;
+  int left = _s32_div_f((start - cursor->x) * scale, TRACK_PIXELS);
+  short offset = cursor->left54;
+  int touch = *GetTouchHistoryEntry(gTouchInput, cursor->touchIndex);
+  short old = editor->areaLeft;
   int right = touch - (start + offset);
-  *(short *)(s + 0x2b82e) = left + _s32_div_f(right * scale, 192);
-  ClampS16_021eb858(&(*(short *)(s + 0x2b82e)), 0, scale);
-  if (*(short *)(s + 0x2b82e) != old)
-    PlaySoundEffect(s + 0x29d8, 219);
-  RefreshEditorRangeControls(s);
-  ResetEditorIdleTimer(s);
+  editor->areaLeft = left + _s32_div_f(right * scale, TRACK_PIXELS);
+  ClampS16_021eb858(&editor->areaLeft, 0, scale);
+  if (editor->areaLeft != old)
+    PlaySoundEffect(editor->soundEffects, 219);
+  RefreshEditorRangeControls(editor);
+  ResetEditorIdleTimer(editor);
 }

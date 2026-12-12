@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectTransferSlotButton ov005_021eccdc_usa_SelectTransferSlotButton
+#define gNoCallback target_020bfc00
 #define ShowTransferMenuPrompt target_021fcb2c
 #define SetMessageArg target_0200c250
 #define ExpandTextMarkers target_0200c084
@@ -54,11 +55,11 @@ extern "C" void SelectTransferSlotButton(u8 *s, u8 *button) {
         GetMessageString(gMessageBank,
                         (target_021a2b90 + index)[0x6fe] ? 0x70044 : 0x70042));
     ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
-    ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
+    ConfigurePromptWindow_02038514(s, gNoCallback, gNoCallback);
   } else {
     if (target_021a2b84 >= 0)
       UpdateTransferChoiceWidgets(s, s + 0x9b44 + target_021a2b84 * 0x170, 0, 1);
     target_021a2b84 = slot;
-    RefreshTransferPanelEntrySprites(s, button, target_020bfc00);
+    RefreshTransferPanelEntrySprites(s, button, gNoCallback);
   }
 }

@@ -1,22 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
-#define CountActiveRuleEntries_0202dde8 target_0202dde8
-#define CountActiveRuleEntries target_0202de40
+#define CountRuleConditions target_0202dde8
+#define CountRuleActions target_0202de40
 #define CopyClampedBufferRange target_01ff8488
 #define DrawCommandDescription target_021f4abc
 #define HasTextMarker target_0200b618
-#define IsEditorFeatureUnlocked target_022063dc
+#define IsNewRuleLocked target_022063dc
+#define gEditLock target_021a2c24
 #define WriteRuleBits target_0202d610
 #define CallWriteRuleBits target_0202d684
 #define CopyRuleEntries target_0202f5a8
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define InitTextStringBuffer target_0200c034
 #define FreeTextStringBuffer target_0200c05c
-#define DrawTextDefaultFont target_0208b098
-#define SetRect_0203734c target_0203734c
+#define NNS_G2dCharCanvasInitForBG target_0208b098
+#define NNS_G2dTextCanvasInit target_0203734c
 #define GetRuleDescriptionMessage target_021f3ae0
 #define GetMessageString target_0200c3cc
+#define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
@@ -26,25 +28,25 @@ extern "C" void SetControlVisibility(void *, int);
 extern "C" void WriteRuleBits(void *, int, int, int);
 extern "C" void CallWriteRuleBits(void *, int, int, int);
 extern "C" void CopyRuleEntries(void *, void *);
-extern "C" int CountActiveRuleEntries_0202dde8(void *);
-extern "C" int CountActiveRuleEntries(void *);
+extern "C" int CountRuleConditions(void *);
+extern "C" int CountRuleActions(void *);
 extern "C" void InitCanvasSurface(void *, int, int);
-extern "C" void FillBufferRange(void *, int);
+extern "C" void FillCanvas(void *, int);
 extern "C" void CopyClampedBufferRange(void *, int, int, int, int);
 extern "C" void InitTextStringBuffer(void *);
 extern "C" void FreeTextStringBuffer(void *);
-extern "C" void DrawTextDefaultFont(void *, int, int, int, int);
-extern "C" void SetRect_0203734c(void *, void *, void *, int, int);
+extern "C" void NNS_G2dCharCanvasInitForBG(void *, int, int, int, int);
+extern "C" void NNS_G2dTextCanvasInit(void *, void *, void *, int, int);
 extern "C" int target_021f3fd4(void *, int, void *, void *, void *, int, int, int, int, int);
 extern "C" int DrawCommandDescription(void *, int, void *, int, void *, void *, int, int, int, int);
 extern "C" int GetRuleDescriptionMessage(void *, void *, int);
 extern "C" int HasTextMarker(int, int);
-extern "C" int IsEditorFeatureUnlocked(void *);
+extern "C" int IsNewRuleLocked(void *);
 extern "C" int GetMessageString(void *, int);
-extern "C" u8 target_021cad24[];
+extern "C" u8 gSaveManagerHigh[];
 extern "C" u8 target_021a0a50[];
 extern "C" u8 target_0220d670[];
-extern "C" int target_021a2c24;
+extern "C" int gEditLock;
 extern "C" u8 gMessageBank[];
 
 #define W(o) (*(int *)(self + (o)))
@@ -116,7 +118,7 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
     break;
   case 1:
   case 13:
-    CopyRuleEntries(buf, (u8 *)*(int *)(target_021cad24 + 0xb2c) + 0xbb89 +
+    CopyRuleEntries(buf, (u8 *)*(int *)(gSaveManagerHigh + 0xb2c) + 0xbb89 +
                              W(0x2b768) * 0x2d0 + W(0x2b76c) * 0x78);
     break;
   case 14:
@@ -260,8 +262,8 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
   *(s16 *)(self + 0x1182a) = -W(0x2b858) << 3;
   *(s16 *)(self + 0x11a72) = -W(0x2b858) << 3;
 
-  cnt1 = CountActiveRuleEntries_0202dde8(buf);
-  cnt2 = CountActiveRuleEntries(buf);
+  cnt1 = CountRuleConditions(buf);
+  cnt2 = CountRuleActions(buf);
   total = (cnt1 + cnt2) * 3 + 8;
   if (cnt2 != 0)
     total += 4;
@@ -273,10 +275,10 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
     total = W(0x2b864) + W(0x2b868);
 
   InitCanvasSurface(self + 0x2578, 0x1c, total);
-  FillBufferRange(self + 0x2578, 0);
+  FillCanvas(self + 0x2578, 0);
   InitTextStringBuffer(o74);
-  DrawTextDefaultFont(o5c, W(0x257c), 0x1c, total, 4);
-  SetRect_0203734c(o4c, o5c, target_021a0a50, 0, 6);
+  NNS_G2dCharCanvasInitForBG(o5c, W(0x257c), 0x1c, total, 4);
+  NNS_G2dTextCanvasInit(o4c, o5c, target_021a0a50, 0, 6);
   ADD(0);
   ADD(0x9c00);
   if (W(0x2b76c)) {
@@ -317,8 +319,8 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
   }
   if (W(0x2b76c))
     ADD(0xa000);
-  if (a3 && CountActiveRuleEntries_0202dde8(buf) < 6 && IsEditorFeatureUnlocked(self) == 0 &&
-      target_021a2c24 != 4) {
+  if (a3 && CountRuleConditions(buf) < 6 && IsNewRuleLocked(self) == 0 &&
+      gEditLock != 4) {
     ADD(0xb400);
     ADD(0xb800);
     ADD(0xa000);
@@ -368,8 +370,8 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
       DrawCommandDescription(self, 1, buf + 0x30 + off, W(0x2b76c), o4c,
                       self + 0x2578, 8, pos, 0, c);
     }
-    if (a3 && CountActiveRuleEntries(buf) <= 5 && IsEditorFeatureUnlocked(self) == 0 &&
-        target_021a2c24 != 4) {
+    if (a3 && CountRuleActions(buf) <= 5 && IsNewRuleLocked(self) == 0 &&
+        gEditLock != 4) {
       ADD(0xa000);
       ADD(0xbc00);
       ADD(0xc000);

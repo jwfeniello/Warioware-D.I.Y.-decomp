@@ -3,7 +3,7 @@
 #define FreeHeapLocked target_0200274c
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
-#define RegisterGraphicsResourceData target_02095860
+#define MI_UncompressLZ8 target_02095860
 #define GetNscrScreenData target_020885a0
 #define AllocTilemapBuffer target_02008cb4
 #define CopyGraphicsDataToVram target_02008f1c
@@ -22,7 +22,7 @@ struct Screen {
 };
 extern "C" {
 void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
-void FreeHeapLocked(void *), RegisterGraphicsResourceData(void *, void *),
+void FreeHeapLocked(void *), MI_UncompressLZ8(void *, void *),
     GetNscrScreenData(void *, Screen **), AllocTilemapBuffer(Tilemap *, u16, u16),
     CopyGraphicsDataToVram(Tilemap *, int, void *, int, unsigned);
 }
@@ -33,7 +33,7 @@ extern "C" void LoadScreenTilemap(Tilemap *map,
   void *file = LoadFile(path, 0);
   if (compressed) {
     void *unpacked = AllocWithFlags(*(unsigned *)file >> 8, 0);
-    RegisterGraphicsResourceData(file, unpacked);
+    MI_UncompressLZ8(file, unpacked);
     if (file)
       FreeHeapLocked(file);
     file = unpacked;

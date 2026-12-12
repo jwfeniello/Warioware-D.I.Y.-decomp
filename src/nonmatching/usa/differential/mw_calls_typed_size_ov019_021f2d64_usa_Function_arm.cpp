@@ -5,13 +5,13 @@
 #define SetControlVisibility target_0200ea20
 #define CopyClampedBufferRange target_01ff8488
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define InitTextStringBuffer target_0200c034
 #define FreeTextStringBuffer target_0200c05c
-#define DrawTextDefaultFont target_0208b098
-#define SetRect_0203734c target_0203734c
-#define CountActiveRuleEntries_0202dde8 target_0202dde8
-#define CountActiveRuleEntries target_0202de40
+#define NNS_G2dCharCanvasInitForBG target_0208b098
+#define NNS_G2dTextCanvasInit target_0203734c
+#define CountRuleConditions target_0202dde8
+#define CountRuleActions target_0202de40
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -31,14 +31,14 @@ void SetControlVisibility(void *p, s32 v);
 s32 target_021f3fd4(void *self, s32 mode, void *item, void *r3, void *a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
 s32 DrawCommandDescription(void *self, s32 mode, void *item, s32 page, void *a4, void *a5, s32 a6, s32 a7, s32 a8, s32 a9);
 void InitCanvasSurface(void *list, s32 a, s32 b);
-void FillBufferRange(void *list, s32 a);
+void FillCanvas(void *list, s32 a);
 void InitTextStringBuffer(void *p);
 void FreeTextStringBuffer(void *p);
-void DrawTextDefaultFont(void *out, s32 a, s32 b, s32 c, s32 d);
-void SetRect_0203734c(void *out, void *in, void *c, s32 d, s32 e);
+void NNS_G2dCharCanvasInitForBG(void *out, s32 a, s32 b, s32 c, s32 d);
+void NNS_G2dTextCanvasInit(void *out, void *in, void *c, s32 d, s32 e);
 void CopyClampedBufferRange(void *list, s32 a, s32 b, s32 c, s32 d);
-s32 CountActiveRuleEntries_0202dde8(void *p);
-s32 CountActiveRuleEntries(void *p);
+s32 CountRuleConditions(void *p);
+s32 CountRuleActions(void *p);
 s32 GetMessageString(void *t, s32 id);
 
 void ov019_021f2d64_usa_Function(u8 *self)
@@ -71,10 +71,10 @@ void ov019_021f2d64_usa_Function(u8 *self)
             total = lim;
     }
     InitCanvasSurface(LIST, 0x1c, total);
-    FillBufferRange(LIST, 0);
+    FillCanvas(LIST, 0);
     InitTextStringBuffer(buf5c);
-    DrawTextDefaultFont(buf44, S32(self, 0x257c), 0x1c, total, 4);
-    SetRect_0203734c(buf34, buf44, target_021a0a50, 0, 6);
+    NNS_G2dCharCanvasInitForBG(buf44, S32(self, 0x257c), 0x1c, total, 4);
+    NNS_G2dTextCanvasInit(buf34, buf44, target_021a0a50, 0, 6);
     {
         s32 n = CUR;
         CUR = n + 1;
@@ -83,9 +83,9 @@ void ov019_021f2d64_usa_Function(u8 *self)
 
     for (i = 0; i < 6; i++) {
         u8 *page = PAGE(i);
-        s32 count = CountActiveRuleEntries_0202dde8(page);
+        s32 count = CountRuleConditions(page);
         s32 a, b, k;
-        CountActiveRuleEntries(page);
+        CountRuleActions(page);
         a = 0;
         for (j = 0; j < 6; j++)
             a += target_021f3fd4(self, 0, page + j * 8, 0, 0, 0, 0, 0, 0, 0);

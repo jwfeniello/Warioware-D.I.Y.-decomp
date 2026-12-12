@@ -1,10 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearSelectedMenuSlot ov004_021e6fc4_usa_ClearSelectedMenuSlot
+#define gSaveManagerHigh target_021cad24
+#define gSaveManager target_021a2d24
 #define CommitSaveWithWorkerSync target_0202c25c
 #define PlaySoundEffect target_02005ba4
 #define SetMenuSlotHalfword target_0202a434
 #define GetSceneSelectionIndex_021ea560 target_021ea560
 #define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
+#define gPalettes target_021a0a6c
+#define gBgLayers target_021a0ad0
 #define LoadTwoResources target_0200136c
 #define ReleaseWidgetBuffers target_0203b2e8
 #define LoadSceneResourceDefault target_02007a58
@@ -17,6 +21,8 @@
 #define ShowMenuTransitionMessage target_021e4cbc
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define GetSceneRecordProgress target_0202a4b4
+#define gTouchInput target_020c97d8
+#define gEditLock target_021a2c24
 #define RequestSceneMode target_02002298
 #define LoadSaveRecordToBuffer target_0202be60
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -24,8 +30,8 @@
 #define SetupMenuSlotSprite target_021e5a4c
 #define GetMenuSlotValue target_021e7c00
 /* NAMES END */
-typedef unsigned char u8;struct Receiver{u8 base[56];};struct Parent{int entry;};struct Scene:Receiver,Parent{};typedef void(Scene::*Action)();typedef void(Parent::*Callback)();extern "C"{extern Action target_021eb480[];extern u8 target_021f0db8[],target_021a0a6c[],target_021f0e5c[],target_021f0e84[],target_021a0ad0[],target_021a2b73,target_021a2b5d,target_021a2d24[];void LoadTwoResources(u8*),ReleaseWidgetBuffers(u8*),LoadSceneResourceDefault(u8*,u8*,int),LoadCharacterGraphicsFile(int,u8*,int,int),LoadTileResourceAt(u8*,int,u8*),SetWidgetListVisibility(u8*,int),SetControlVisibility(u8*,int),SetUpMenuTransitionPanels(u8*,int),ShowControlWithParams(u8*,int,int,int,int),CommitSaveWithWorkerSync(u8*),ShowMenuTransitionMessage(u8*,int);int GetSpriteShapeSizeIndex(int),GetSceneRecordProgress(u8*,int,int);}
-extern "C"{extern u8 target_020c97d8[],target_021a5d24[];extern short target_021a2b76;extern int target_021a2c24;void RequestSceneMode(u8*,int),LoadSaveRecordToBuffer(u8*,u8*,int,int,int),PlaySoundEffect(u8*,int),ActivateButtonAndPlaySound(u8*,u8*,int,int,int),MoveSpriteToObjectPos(u8*,u8*,int,int),SetupMenuSlotSprite(u8*,int,int),SetMenuSlotHalfword(u8*,int,int,int),target_021e4764(u8*,int);short GetSceneSelectionIndex_021ea560(u8*,int),GetSceneSelectionIndex_021ea4b8(u8*,int),GetMenuSlotValue(u8*);}
+typedef unsigned char u8;struct Receiver{u8 base[56];};struct Parent{int entry;};struct Scene:Receiver,Parent{};typedef void(Scene::*Action)();typedef void(Parent::*Callback)();extern "C"{extern Action target_021eb480[];extern u8 target_021f0db8[],gPalettes[],target_021f0e5c[],target_021f0e84[],gBgLayers[],target_021a2b73,target_021a2b5d,gSaveManager[];void LoadTwoResources(u8*),ReleaseWidgetBuffers(u8*),LoadSceneResourceDefault(u8*,u8*,int),LoadCharacterGraphicsFile(int,u8*,int,int),LoadTileResourceAt(u8*,int,u8*),SetWidgetListVisibility(u8*,int),SetControlVisibility(u8*,int),SetUpMenuTransitionPanels(u8*,int),ShowControlWithParams(u8*,int,int,int,int),CommitSaveWithWorkerSync(u8*),ShowMenuTransitionMessage(u8*,int);int GetSpriteShapeSizeIndex(int),GetSceneRecordProgress(u8*,int,int);}
+extern "C"{extern u8 gTouchInput[],target_021a5d24[];extern short target_021a2b76;extern int gEditLock;void RequestSceneMode(u8*,int),LoadSaveRecordToBuffer(u8*,u8*,int,int,int),PlaySoundEffect(u8*,int),ActivateButtonAndPlaySound(u8*,u8*,int,int,int),MoveSpriteToObjectPos(u8*,u8*,int,int),SetupMenuSlotSprite(u8*,int,int),SetMenuSlotHalfword(u8*,int,int,int),target_021e4764(u8*,int);short GetSceneSelectionIndex_021ea560(u8*,int),GetSceneSelectionIndex_021ea4b8(u8*,int),GetMenuSlotValue(u8*);}
 
-struct CadT{u8 p0[0xb08];u8 flag;u8 p1[0xb48-0xb09];int value;};struct A4T{u8 p[0xd72];u8 b;};extern "C" CadT target_021cad24;extern "C" A4T target_021a4d24;
-extern "C" void ClearSelectedMenuSlot(u8*s){short id=GetSceneSelectionIndex_021ea560(s,target_021a2b5d);PlaySoundEffect(s+0x120,36);SetMenuSlotHalfword(target_021a2d24,0,id,0);((int*)(s+0x2b74))[id]=0;target_021e4764(s,GetSceneSelectionIndex_021ea4b8(s,target_021a2b5d));target_021cad24.value=0;target_021a4d24.b=0;target_021cad24.flag=1;if(target_021cad24.flag)CommitSaveWithWorkerSync(target_021a2d24);}
+struct CadT{u8 p0[0xb08];u8 flag;u8 p1[0xb48-0xb09];int value;};struct A4T{u8 p[0xd72];u8 b;};extern "C" CadT gSaveManagerHigh;extern "C" A4T target_021a4d24;
+extern "C" void ClearSelectedMenuSlot(u8*s){short id=GetSceneSelectionIndex_021ea560(s,target_021a2b5d);PlaySoundEffect(s+0x120,36);SetMenuSlotHalfword(gSaveManager,0,id,0);((int*)(s+0x2b74))[id]=0;target_021e4764(s,GetSceneSelectionIndex_021ea4b8(s,target_021a2b5d));gSaveManagerHigh.value=0;target_021a4d24.b=0;gSaveManagerHigh.flag=1;if(gSaveManagerHigh.flag)CommitSaveWithWorkerSync(gSaveManager);}

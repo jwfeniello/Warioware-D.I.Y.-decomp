@@ -1,10 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowProfileMenuPrompt ov006_021e0ac0_usa_ShowProfileMenuPrompt
 #define OpenSceneActionPrompt_021e0b70 target_021e0b70
+#define gNoCallback target_020bfc00
 #define ShowControlWithParams target_02012198
 #define SetSoundModeBySetting target_020060b8
 #define StopSoundStreamIfActive target_020183dc
 #define CallResetPitchDetector target_02017b9c
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 #define CommitSaveWithWorkerSync target_0202c25c
 #define SetEntryAnimation target_02011960
 #define SetMenuMessageTextExpanded target_02043ae4
@@ -24,7 +27,7 @@ void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *
     StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
 }
 extern "C" {
-extern u8 target_021a2d24[], target_021cad24[];
+extern u8 gSaveManager[], gSaveManagerHigh[];
 extern int target_021a5850;
 void CommitSaveWithWorkerSync(u8 *), OpenSceneActionPrompt_021e0b70(u8 *, u8 *),
     SetEntryAnimation(u8 *, int, int), SetMenuMessageTextExpanded(u8 *, int),
@@ -37,7 +40,7 @@ extern "C" void ShowProfileMenuPrompt(u8 *s, u8 *w) {
   else {
     int msg = GetMessageString(gMessageBank, 0x18000f);
     SizePromptToText(s, s + 0x2514, msg, 768, 1, 11, 12, 20);
-    MemberCallbackRecord cb = target_020bfc00;
-    ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
+    MemberCallbackRecord cb = gNoCallback;
+    ConfigurePromptWindow_02038514(s, cb, gNoCallback);
   }
 }

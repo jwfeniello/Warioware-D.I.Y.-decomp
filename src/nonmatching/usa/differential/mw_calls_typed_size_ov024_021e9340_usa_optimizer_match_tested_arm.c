@@ -1,19 +1,24 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gScreens target_020c94f4
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadCharacterGraphicsFile target_020088e0
+#define gBgLayers target_021a0ad0
 #define LoadScreenTilemap target_02009380
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneResourceDefault target_02007a58
 #define SetSceneLayerParams target_02008ddc
 #define LoadSceneResourceFile target_0200b0d8
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 #define gMessageBank target_021a2760
 #define LoadTwoResources target_0200136c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define FillTilemapRange target_02008e20
 #define LoadMessageBank target_0200c2e0
 /* NAMES END */
@@ -26,12 +31,12 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_021a0a6c;
-extern M2C_UNK target_021a0ad0;
-extern M2C_UNK target_021a0ae4;
+extern M2C_UNK gScreens;
+extern M2C_UNK gPalettes;
+extern M2C_UNK gBgLayers;
+extern M2C_UNK gMainBg1;
 extern M2C_UNK target_021a0af8;
-extern M2C_UNK target_021a0b34;
+extern M2C_UNK gSubBg1;
 extern M2C_UNK target_021a0b48;
 extern M2C_UNK target_021a0b70;
 extern M2C_UNK target_021f185c;
@@ -49,7 +54,7 @@ extern s32 target_021f1890;
 s32 GetSpriteShapeSizeIndex(s32);
 u32 LoadPaletteFromBuffer(void *, void *, s32);
 void LoadTwoResources(M2C_UNK *);
-void ApplySpriteIfEnabled(void *, s32);
+void PlaySoundIfEnabled(void *, s32);
 void LoadSceneResourceDefault(s32, M2C_UNK *, s32);
 void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
 void SetSceneLayerParams(void *, s16, s32);
@@ -75,39 +80,39 @@ void ov024_021e9340_usa_optimizer_match(void *arg0) {
     void *temp_r9_2;
 
     LoadTwoResources(&target_021f17a8);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = 0x17;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x138) = 0x17;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x34) = 2;
+    M2C_FIELD(&gScreens, s32 *, 0x10) = 0x17;
+    M2C_FIELD(&gScreens, s32 *, 0x138) = 0x17;
+    M2C_FIELD(&gScreens, s32 *, 0x34) = 2;
     SetSceneLayerParams(&target_021a0af8, 2, 0);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x15C) = 2;
+    M2C_FIELD(&gScreens, s32 *, 0x15C) = 2;
     SetSceneLayerParams(&target_021a0b48, 2, 0);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x30) = 7;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x158) = 7;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x48) = 6;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x170) = 6;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x64) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x68) = 1;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x6C) = 2;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x18C) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x190) = 1;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x194) = 2;
-    LoadPaletteFromBuffer((void *) ((0xC * GetSpriteShapeSizeIndex(0x14)) + (s32) &target_021a0a6c), &target_021f18a0, 0);
-    LoadPaletteFromBuffer((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &target_021a0a6c), &target_021f18a0, 0);
-    LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x18)) + (s32) &target_021a0a6c, &target_021f1808, 0);
-    LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x28)) + (s32) &target_021a0a6c, &target_021f1808, 0);
+    M2C_FIELD(&gScreens, s32 *, 0x30) = 7;
+    M2C_FIELD(&gScreens, s32 *, 0x158) = 7;
+    M2C_FIELD(&gScreens, s32 *, 0x48) = 6;
+    M2C_FIELD(&gScreens, s32 *, 0x170) = 6;
+    M2C_FIELD(&gScreens, s32 *, 0x64) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x68) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0x6C) = 2;
+    M2C_FIELD(&gScreens, s32 *, 0x18C) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x190) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0x194) = 2;
+    LoadPaletteFromBuffer((void *) ((0xC * GetSpriteShapeSizeIndex(0x14)) + (s32) &gPalettes), &target_021f18a0, 0);
+    LoadPaletteFromBuffer((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &gPalettes), &target_021f18a0, 0);
+    LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x18)) + (s32) &gPalettes, &target_021f1808, 0);
+    LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x28)) + (s32) &gPalettes, &target_021f1808, 0);
     LoadCharacterGraphicsFile(0x15, &target_021f1818, 0, 0);
     LoadCharacterGraphicsFile(0x16, &target_021f1828, 0, 0);
     LoadCharacterGraphicsFile(0x25, &target_021f1838, 0, 0);
     LoadCharacterGraphicsFile(0x26, &target_021f184c, 0, 0);
     LoadSceneResourceFile(&target_021a0b70, 0x10, (s32) &target_021f185c, 0, 0U);
     LoadSceneResourceFile(&target_021a0b70, 0x20, (s32) &target_021f185c, 0, 0U);
-    LoadScreenTilemap(&target_021a0ae4, &target_021f186c, 0, 0);
+    LoadScreenTilemap(&gMainBg1, &target_021f186c, 0, 0);
     LoadScreenTilemap(&target_021a0af8, &target_021f1880, 0, 0);
-    FillTilemapRange(&target_021a0b34, 0U);
+    FillTilemapRange(&gSubBg1, 0U);
     LoadScreenTilemap(&target_021a0b48, &target_021f1890, 0, 0);
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x38) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x88) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x9C) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x38) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x88) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x9C) = 1;
     SetSpriteAnimParams(arg0 + 0x44998, M2C_FIELD(arg0, s32 *, 0x422F4), M2C_FIELD(arg0, s32 *, 0x422F8), 0);
     M2C_FIELD(arg0, s16 *, 0x44B04) = 0x28;
     SetSpriteAnimationIndex(arg0 + 0x44A60, 1);
@@ -200,7 +205,7 @@ void ov024_021e9340_usa_optimizer_match(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x45BB4) = 0;
     M2C_FIELD(arg0, s32 *, 0x45BB8) = 0;
     M2C_FIELD(arg0, s32 *, 0x45BBC) = 0xC0000;
-    ApplySpriteIfEnabled(arg0 + 0x411C8, 0x1F9);
+    PlaySoundIfEnabled(arg0 + 0x411C8, 0x1F9);
     M2C_FIELD(arg0, s8 *, 0x46304) = 0;
     M2C_FIELD(arg0, s8 *, 0x46305) = 0;
     M2C_FIELD(arg0, s8 *, 0x46306) = 0;

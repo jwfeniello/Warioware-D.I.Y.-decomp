@@ -16,10 +16,11 @@
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define SetEntryAnimation target_02011960
 #define gMessageBank target_021a2760
+#define gPalettes target_021a0a6c
 #define AttachSpriteWidgetToVector target_020114b0
 #define ReleaseSceneResources_ov016 target_021e0340
 #define InitializeScenePromptControls target_02035678
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define InitCanvasSurface target_01ff82f0
 #define ResetBackgroundLayers target_02009b20
@@ -49,6 +50,9 @@
 #define SetScrollRange target_021e3fac
 #define CheckFileExistsWhenIdle target_0200604c
 #define StartScreenFadeOnce target_02005f30
+#define gScreens target_020c94f4
+#define gEditLock target_021a2c24
+#define gBgLayers target_021a0ad0
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -74,7 +78,7 @@ typedef unsigned int u32;
 extern "C" void ReleaseSceneResources_ov016(void *);
 extern "C" void InitializeScenePromptControls(void *);
 extern "C" void LoadMessageBank(void *, int);
-extern "C" void DestructSceneBase(void *);
+extern "C" void ResetScreenSettings(void *);
 extern "C" void ApplyDisplaySettings(void *);
 extern "C" void LoadTwoResources(void *);
 extern "C" void LoadBackgroundDefault(void *, int, void *, int);
@@ -122,20 +126,20 @@ extern "C" void CheckFileExistsWhenIdle(void *, int);
 extern "C" void StartScreenFadeOnce(void *, int);
 
 extern "C" u8 gMessageBank[];
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gScreens[];
 extern "C" s32 target_021a2ca0;
 extern "C" s32 target_021a2c90;
-extern "C" s32 target_021a2c24;
+extern "C" s32 gEditLock;
 extern "C" s32 target_021cb850;
 extern "C" u8 target_020c0b54[];
 extern "C" u8 target_021e6108[];
-extern "C" u8 target_021a0a6c[];
+extern "C" u8 gPalettes[];
 extern "C" u8 target_021e4224[];
 extern "C" u8 target_021e6114[];
 extern "C" u8 target_021e419c[];
 extern "C" u8 target_021e6120[];
 extern "C" u8 target_021e6130[];
-extern "C" u8 target_021a0ad0[];
+extern "C" u8 gBgLayers[];
 extern "C" s32 target_021e41c0[];
 extern "C" u8 target_021e6140[];
 extern "C" u8 target_021e614c[];
@@ -169,8 +173,8 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   InitializeScenePromptControls(self);
   LoadMessageBank(gMessageBank, 9);
   LoadMessageBank(gMessageBank, 0x1c);
-  u8 *g = target_020c94f4;
-  DestructSceneBase(g);
+  u8 *g = gScreens;
+  ResetScreenSettings(g);
   I32(g, 0x130) = 1;
   I32(g, 0x138) = 0x11;
   I32(g, 0x190) = 0;
@@ -229,8 +233,8 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   I32(g, 0x114) = 0;
   ApplyDisplaySettings(g);
   LoadTwoResources(target_021e6108);
-  LoadBackgroundDefault(target_021a0a6c, 0x34, target_021e4224, 0);
-  LoadBackgroundDefault(target_021a0a6c, 0x38, target_021e6114, 0);
+  LoadBackgroundDefault(gPalettes, 0x34, target_021e4224, 0);
+  LoadBackgroundDefault(gPalettes, 0x38, target_021e6114, 0);
   {
     s32 v = I32(target_021e419c, 0x18);
     LoadCharacterGraphicsFile(0x14, v, 0, 1);
@@ -251,7 +255,7 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
   } else {
     LoadCharacterGraphicsFile(0x17, I32(target_021e419c, 0x1c), 0, 1);
   }
-  u8 *h = target_021a0ad0;
+  u8 *h = gBgLayers;
   ResetBackgroundLayers(h);
   if (target_021a2ca0 == 1)
     AllocateTileBuffer(h + 0x50, 2);
@@ -315,7 +319,7 @@ extern "C" void ov016_021df020_usa_Function(u8 *self) {
       CopyRecordPreviewTiles(P(0x94d8), target_021cb850);
     SETUP(0x5618, 0x56f0, target_021e58d0, 3, 0x24e0, 0x24e4);
     ATTACH(0x5618, 0x5670);
-    SetControlVisibility(P(0x56f0), target_021a2c24 != 3);
+    SetControlVisibility(P(0x56f0), gEditLock != 3);
     SetControlOffsetYAndRefresh(P(0x56f0), 0x30);
     SetControlOffsetYAndRefresh(P(0x5860), 0x30);
     SetWidgetPositionX(P(0x59d0), 0x30);

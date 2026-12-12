@@ -1,22 +1,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSceneObjectOrder main_02033aa0_usa_SetSceneObjectOrder
+#define SetMicrogameDisplayGame main_02033aa0_usa_SetSceneObjectOrder
 #define GetMicrogameObjectSlotOrder target_02031618
 #define CountActiveMicrogameObjects target_020313b4
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/microgame_engine.h"
 extern "C" {
 int GetMicrogameObjectSlotOrder(u8 *, int), CountActiveMicrogameObjects(u8 *);
 }
 
-extern "C" void SetSceneObjectOrder(u8 *scene, u8 *game,
-                                                      int value) {
-  *(u8 **)(scene + 4) = game;
-  *(int *)(scene + 12) = value;
-  for (int i = 0; i < 15; i++)
-    (scene + i * 280)[0x30] = 0;
-  u8 *objects = scene + 0x18;
+// Sets the game the display shows and its VRAM target (DISPLAY_TARGET_MAIN
+// or DISPLAY_TARGET_SUB), and gives each sprite its draw order: its
+// object's place in the game's object order + 1, 0 for objects not in it.
+extern "C" void SetMicrogameDisplayGame(MicrogameDisplay *display, u8 *game,
+                                    int target) {
+  display->game = game;
+  display->target = target;
+  for (int i = 0; i < MICROGAME_OBJECTS; i++)
+    DISPLAY_SHIFTED_SPRITE(DISPLAY_SHIFTED_BASE(display, i))->drawOrder = 0;
+  DisplaySprite *sprites = display->sprites;
   for (int i = 0; i < CountActiveMicrogameObjects(game); i++) {
-    int obj = GetMicrogameObjectSlotOrder(game, i);
-    (objects + obj * 280)[0x18] = i + 1;
+    int object = GetMicrogameObjectSlotOrder(game, i);
+    sprites[object].drawOrder = i + 1;
   }
 }

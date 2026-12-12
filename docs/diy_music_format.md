@@ -36,7 +36,7 @@ A pattern is **32 steps of 16th notes = 8 beats** (two 4/4 bars). Microgame musi
 | 0x105 | 5 | pan index: 0–4 → -64, -32, 0, +32, +64. Default 2 |
 | 0x10A | 4 | instrument 0–47 per melodic track |
 | 0x10E | 1 | drum kit 0–7 |
-| 0x10F | 5 | usually 0. 0x110 is set to 1 for a blank pattern (`InitTrackEntries` `0202e688`); in built-in records 0x110–0x113 sometimes hold note-like values (11–21). Meaning unknown; importer writes 0 |
+| 0x10F | 5 | usually 0. 0x110 is set to 1 for a blank pattern (`InitBlankMusicPattern` `0202e688`); in built-in records 0x110–0x113 sometimes hold note-like values (11–21). Meaning unknown; importer writes 0 |
 
 ## Playback
 

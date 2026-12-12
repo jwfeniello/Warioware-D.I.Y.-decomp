@@ -1,24 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadEditorActionChoices target_021feafc
+#define OpenEditorRowChoice target_021feafc
 #define LoadEditorChoiceGrid target_021fe0d0
-#define OpenEditorChoiceGridPanel target_021ffe5c
+#define OpenEditorObjectChoice target_021ffe5c
 #define LoadEditorObjectPosition target_022008d0
-#define LoadEditorFramePicker target_0220044c
-#define LoadEditorRecordTimeline target_02202038
+#define OpenEditorArtChoice target_0220044c
+#define OpenEditorSetupConfirmation target_02202038
 #define LoadEditorRegionBounds target_02201284
 #define SetAnimationActive target_0200ee2c
 #define CloseControlIfOpen target_0200e4a4
 #define LoadEditorRecordControls target_021fdb88
 #define OpenEditorListPanel target_021fde10
-#define LoadEditorRegionMode target_02201d1c
+#define OpenEditorSpeedChoice target_02201d1c
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define RefreshEditorObjectToolbar target_021fd5b0
 #define ResetAnimationIfActive target_0200e460
-#define GetObjectAnimationByte16 target_02031458
-#define LoadEditorOptionFields target_02200694
+#define GetObjectArtFrameCount target_02031458
+#define OpenEditorArtPlaybackChoice target_02200694
 #define ReadRuleBits target_0202d690
-#define UpdateRuleTypeIconSprite target_021f7470
-#define OpenEditorObjectSlotPanel target_02202c3c
+#define ShowConditionKindIcon target_021f7470
+#define OpenWinConditionGroupList target_02202c3c
+#define gScreens target_020c94f4
+#define gSaveManagerHigh target_021cad24
 #define SetEditorPanelInputDisabled target_021e31d0
 #define SetControlPositionAndRefresh target_0200ef44
 #define StopSoundHandle_02005be0 target_02005be0
@@ -27,28 +30,28 @@
 #define CheckFileExistsWhenIdle target_0200604c
 #define AdvanceSequenceCounter target_02001c50
 #define IsSceneEnabled target_02039dbc
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define SelectFirstEditorTab target_021e8274
 #define HideEditorPanelWithMotion target_02039864
 #define LoadEditorPanelTiles3480 target_021f7684
 #define ClampUnsigned_021e389c target_021e389c
-#define CountActiveRuleEntries_0202dde8 target_0202dde8
-#define CountActiveRuleEntries target_0202de40
-#define CountPackedEntries target_0202de9c
-#define RefreshEditorCoordinateControls target_0220197c
-#define DrawRuleTypeIconSprite target_021f750c
-#define DrawRuleSubtypeIconSprite target_021f75ac
+#define CountRuleConditions target_0202dde8
+#define CountRuleActions target_0202de40
+#define CountWinConditions target_0202de9c
+#define OpenEditorTimeCondition target_0220197c
+#define ShowActionKindIcon target_021f750c
+#define DrawMoveModeIconSprite target_021f75ac
 #define LoadEditorPanelTiles1180 target_021f73c0
-#define OpenEditorRuleValuePanel target_02201c10
+#define OpenEditorDirectionChoice target_02201c10
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern "C" {
-extern u8 target_020bfc00[];
-extern u8 target_020c94f4[];
+extern u8 gNoCallback[];
+extern u8 gScreens[];
 extern u8 target_020ca010[];
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 void SetEditorPanelInputDisabled(u8 *, int);
 void SetControlVisibility(u8 *, int);
 void SetControlPositionAndRefresh(u8 *, int, int);
@@ -60,36 +63,36 @@ void CheckFileExistsWhenIdle(u8 *, int);
 void AdvanceSequenceCounter(u8 *, int);
 void RefreshEditorObjectToolbar(u8 *, int, int, int);
 int IsSceneEnabled(void);
-void ApplySpriteIfEnabled(u8 *, int);
+void PlaySoundIfEnabled(u8 *, int);
 void SelectFirstEditorTab(u8 *, int);
 void HideEditorPanelWithMotion(u8 *);
 void CloseControlIfOpen(u8 *);
 void ResetAnimationIfActive(u8 *);
 void LoadEditorRecordControls(u8 *, int);
-void LoadEditorFramePicker(u8 *, int);
-int GetObjectAnimationByte16(u32, int, int);
-void LoadEditorOptionFields(u8 *, int);
+void OpenEditorArtChoice(u8 *, int);
+int GetObjectArtFrameCount(u32, int, int);
+void OpenEditorArtPlaybackChoice(u8 *, int);
 void LoadEditorPanelTiles3480(u8 *);
-void LoadEditorActionChoices(u8 *, int);
-void OpenEditorChoiceGridPanel(u8 *, int);
+void OpenEditorRowChoice(u8 *, int);
+void OpenEditorObjectChoice(u8 *, int);
 int ReadRuleBits(u8 *, int, int);
 int ClampUnsigned_021e389c(int, int, int);
 void LoadEditorObjectPosition(u8 *, int);
 void LoadEditorRegionBounds(u8 *, int);
-int CountActiveRuleEntries_0202dde8(u8 *);
-int CountActiveRuleEntries(u8 *);
-int CountPackedEntries(u8 *);
-void LoadEditorRecordTimeline(u8 *, int);
-void UpdateRuleTypeIconSprite(u8 *);
+int CountRuleConditions(u8 *);
+int CountRuleActions(u8 *);
+int CountWinConditions(u8 *);
+void OpenEditorSetupConfirmation(u8 *, int);
+void ShowConditionKindIcon(u8 *);
 void OpenEditorListPanel(u8 *, int);
 void LoadEditorChoiceGrid(u8 *, int);
-void RefreshEditorCoordinateControls(u8 *, int);
-void DrawRuleTypeIconSprite(u8 *);
-void DrawRuleSubtypeIconSprite(u8 *);
+void OpenEditorTimeCondition(u8 *, int);
+void ShowActionKindIcon(u8 *);
+void DrawMoveModeIconSprite(u8 *);
 void LoadEditorPanelTiles1180(u8 *);
-void OpenEditorRuleValuePanel(u8 *, int);
-void LoadEditorRegionMode(u8 *, int);
-void OpenEditorObjectSlotPanel(u8 *, int);
+void OpenEditorDirectionChoice(u8 *, int);
+void OpenEditorSpeedChoice(u8 *, int);
+void OpenWinConditionGroupList(u8 *, int);
 }
 
 #define W(o) (*(int *)(self + (o)))
@@ -98,8 +101,8 @@ void OpenEditorObjectSlotPanel(u8 *, int);
 #define NEXT W(0x2b734)
 #define COPY8(dst)                                                             \
   do {                                                                         \
-    ((u32 *)(dst))[0] = ((u32 *)target_020bfc00)[0];                           \
-    ((u32 *)(dst))[1] = ((u32 *)target_020bfc00)[1];                           \
+    ((u32 *)(dst))[0] = ((u32 *)gNoCallback)[0];                           \
+    ((u32 *)(dst))[1] = ((u32 *)gNoCallback)[1];                           \
   } while (0)
 #define GO(st) (NEXT = (st), AdvanceSequenceCounter(self + 0x2b730, 0))
 #define SET(st, fn)                                                            \
@@ -110,11 +113,11 @@ void OpenEditorObjectSlotPanel(u8 *, int);
 #define SEL12(a, b) ReadRuleBits(self + 0x2b7a0 + W(0x2b7ec) * 12, a, b)
 #define SEL8(a, b) ReadRuleBits(self + 0x2b770 + W(0x2b7e8) * 8, a, b)
 #define PICK(r, n) ClampUnsigned_021e389c(r, 0, n)
-#define GLOBAL (*(u32 *)(target_021cad24 + 0xb2c))
+#define GLOBAL (*(u32 *)(gSaveManagerHigh + 0xb2c))
 #define SOUND(id)                                                              \
   do {                                                                         \
     if (IsSceneEnabled())                                                     \
-      ApplySpriteIfEnabled(self + 0x29e8, id);                                      \
+      PlaySoundIfEnabled(self + 0x29e8, id);                                      \
   } while (0)
 
 extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
@@ -126,7 +129,7 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     SetControlVisibility(obj, 0);
     SetControlPositionAndRefresh(obj, 0, 0);
   }
-  *(int *)(target_020c94f4 + 0x188) = 5;
+  *(int *)(gScreens + 0x188) = 5;
   COPY8(self + 0xf3cc);
   COPY8(self + 0xf844);
   COPY8(self + 0x11044);
@@ -170,28 +173,28 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     }
     return;
   case 4:
-    SET(3, LoadEditorFramePicker);
+    SET(3, OpenEditorArtChoice);
     return;
   case 5:
-    if (GetObjectAnimationByte16(GLOBAL, W(0x2b768), W(0x2b7f4)) == 1)
-      SET(3, LoadEditorFramePicker);
+    if (GetObjectArtFrameCount(GLOBAL, W(0x2b768), W(0x2b7f4)) == 1)
+      SET(3, OpenEditorArtChoice);
     else
-      SET(4, LoadEditorOptionFields);
+      SET(4, OpenEditorArtPlaybackChoice);
     LoadEditorPanelTiles3480(self);
     return;
   case 6:
   case 10:
-    SET(5, LoadEditorActionChoices);
+    SET(5, OpenEditorRowChoice);
     return;
   case 7:
   case 8:
-    SET(6, LoadEditorActionChoices);
+    SET(6, OpenEditorRowChoice);
     return;
   case 9:
-    SET(7, LoadEditorActionChoices);
+    SET(7, OpenEditorRowChoice);
     return;
   case 11:
-    SET(0xa, OpenEditorChoiceGridPanel);
+    SET(0xa, OpenEditorObjectChoice);
     return;
   case 12:
     r = PICK(SEL12(4, 3), 1);
@@ -210,11 +213,11 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     return;
   case 14: {
     u8 *p = (u8 *)GLOBAL + 0xbb89 + W(0x2b768) * 0x2d0 + W(0x2b76c) * 0x78;
-    r = CountActiveRuleEntries_0202dde8(p);
+    r = CountRuleConditions(p);
     u8 b0 = B(0x2b7f0);
     if ((b0 != 0 || B(0x2b7f1) != 0) && W(0x2b7e8) >= r) {
-      SET(0x1c, LoadEditorRecordTimeline);
-      UpdateRuleTypeIconSprite(self);
+      SET(0x1c, OpenEditorSetupConfirmation);
+      ShowConditionKindIcon(self);
       return;
     }
     if (b0 != 0 || W(0x2b76c) == 0)
@@ -232,11 +235,11 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     SET(0xe, LoadEditorChoiceGrid);
     return;
   case 17:
-    SET(0x10, LoadEditorActionChoices);
+    SET(0x10, OpenEditorRowChoice);
     return;
   case 19:
   case 20:
-    SET(0x12, LoadEditorActionChoices);
+    SET(0x12, OpenEditorRowChoice);
     return;
   case 21:
   case 22:
@@ -245,38 +248,38 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
       GO(0x13);
     else if (r == 1)
       GO(0x14);
-    LoadEditorActionChoices(self, 1);
+    OpenEditorRowChoice(self, 1);
     return;
   case 24:
-    SET(0x17, OpenEditorChoiceGridPanel);
+    SET(0x17, OpenEditorObjectChoice);
     return;
   case 26:
-    SET(0x19, LoadEditorActionChoices);
+    SET(0x19, OpenEditorRowChoice);
     return;
   case 28:
     switch (PICK(SEL8(0, 4), 6)) {
     case 1:
-      SET(0xf, LoadEditorActionChoices);
+      SET(0xf, OpenEditorRowChoice);
       break;
     case 2:
-      SET(0x11, RefreshEditorCoordinateControls);
+      SET(0x11, OpenEditorTimeCondition);
       break;
     case 3:
       r = PICK(SEL8(0x32, 2), 1);
       if (r == 0)
-        SET(0x15, OpenEditorChoiceGridPanel);
+        SET(0x15, OpenEditorObjectChoice);
       else if (r == 1)
         SET(0x16, LoadEditorRegionBounds);
       break;
     case 4:
-      SET(0x18, LoadEditorActionChoices);
+      SET(0x18, OpenEditorRowChoice);
       break;
     case 5:
       r = PICK(SEL8(4, 8), 1);
       if (r == 0)
-        SET(0x1a, LoadEditorFramePicker);
+        SET(0x1a, OpenEditorArtChoice);
       else if (r == 1)
-        SET(0x19, LoadEditorActionChoices);
+        SET(0x19, OpenEditorRowChoice);
       break;
     case 6:
       SET(0x1b, LoadEditorChoiceGrid);
@@ -284,24 +287,24 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     }
     return;
   case 29:
-    SET(0x1c, LoadEditorRecordTimeline);
+    SET(0x1c, OpenEditorSetupConfirmation);
     SOUND(0x16c);
     return;
   case 30: {
     u8 *p = (u8 *)GLOBAL + 0xbb89 + W(0x2b768) * 0x2d0 + W(0x2b76c) * 0x78;
-    r = CountActiveRuleEntries(p);
+    r = CountRuleActions(p);
     u8 b0 = B(0x2b7f0);
     if ((b0 != 0 || B(0x2b7f1) != 0) && W(0x2b7ec) >= r) {
-      SET(0x3f, LoadEditorRecordTimeline);
-      DrawRuleTypeIconSprite(self);
-      DrawRuleSubtypeIconSprite(self);
+      SET(0x3f, OpenEditorSetupConfirmation);
+      ShowActionKindIcon(self);
+      DrawMoveModeIconSprite(self);
       return;
     }
     if (b0 != 0) {
       B(0x2b7f3) = 1;
-      SET(0x1c, LoadEditorRecordTimeline);
+      SET(0x1c, OpenEditorSetupConfirmation);
       LoadEditorPanelTiles1180(self);
-      UpdateRuleTypeIconSprite(self);
+      ShowConditionKindIcon(self);
       SOUND(0x16c);
     } else {
       SET(0xd, OpenEditorListPanel);
@@ -323,19 +326,19 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     SET(0x1f, LoadEditorChoiceGrid);
     return;
   case 33:
-    SET(0x20, LoadEditorActionChoices);
+    SET(0x20, OpenEditorRowChoice);
     return;
   case 34:
   case 35:
-    SET(0x21, LoadEditorActionChoices);
+    SET(0x21, OpenEditorRowChoice);
     return;
   case 36:
-    SET(0x23, OpenEditorChoiceGridPanel);
+    SET(0x23, OpenEditorObjectChoice);
     return;
   case 37:
     r = PICK(SEL12(8, 2), 1);
     if (r == 0) {
-      SET(0x20, LoadEditorActionChoices);
+      SET(0x20, OpenEditorRowChoice);
     } else if (r == 1) {
       r = PICK(SEL12(0xa, 2), 1);
       if (r == 0)
@@ -346,55 +349,55 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     return;
   case 38:
   case 39:
-    SET(0x25, LoadEditorActionChoices);
+    SET(0x25, OpenEditorRowChoice);
     return;
   case 40:
     r = PICK(SEL12(0x24, 2), 2);
     if (r == 0)
-      SET(0x27, OpenEditorRuleValuePanel);
+      SET(0x27, OpenEditorDirectionChoice);
     else if (r == 1)
-      SET(0x25, LoadEditorActionChoices);
+      SET(0x25, OpenEditorRowChoice);
     else if (r == 2)
       SET(0x26, LoadEditorObjectPosition);
     return;
   case 42:
   case 46:
-    SET(0x29, LoadEditorActionChoices);
+    SET(0x29, OpenEditorRowChoice);
     return;
   case 43:
   case 44:
-    SET(0x2a, LoadEditorActionChoices);
+    SET(0x2a, OpenEditorRowChoice);
     return;
   case 45:
-    SET(0x2b, LoadEditorActionChoices);
+    SET(0x2b, OpenEditorRowChoice);
     return;
   case 47:
-    SET(0x2e, OpenEditorChoiceGridPanel);
+    SET(0x2e, OpenEditorObjectChoice);
     return;
   case 50:
     SET(0x31, LoadEditorChoiceGrid);
     return;
   case 51:
-    SET(0x32, LoadEditorActionChoices);
+    SET(0x32, OpenEditorRowChoice);
     return;
   case 52:
     SET(0x33, LoadEditorRegionBounds);
     return;
   case 54:
-    SET(0x35, OpenEditorChoiceGridPanel);
+    SET(0x35, OpenEditorObjectChoice);
     return;
   case 55:
     SET(0x36, LoadEditorObjectPosition);
     return;
   case 58:
-    SET(0x39, LoadEditorActionChoices);
+    SET(0x39, OpenEditorRowChoice);
     return;
   case 59:
     r = PICK(SEL12(4, 8), 1);
     if (r == 0)
-      SET(0x3a, LoadEditorFramePicker);
+      SET(0x3a, OpenEditorArtChoice);
     else if (r == 1)
-      SET(0x39, LoadEditorActionChoices);
+      SET(0x39, OpenEditorRowChoice);
     return;
   case 61:
     SET(0x3c, LoadEditorChoiceGrid);
@@ -404,7 +407,7 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     case 1:
       switch (PICK(SEL12(4, 4), 5)) {
       case 0:
-        SET(0x28, LoadEditorRegionMode);
+        SET(0x28, OpenEditorSpeedChoice);
         break;
       case 1:
         SET(0x1f, LoadEditorChoiceGrid);
@@ -422,32 +425,32 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
         }
         break;
       case 3:
-        SET(0x30, OpenEditorChoiceGridPanel);
+        SET(0x30, OpenEditorObjectChoice);
         break;
       case 4:
-        SET(0x34, LoadEditorRegionMode);
+        SET(0x34, OpenEditorSpeedChoice);
         break;
       case 5:
-        SET(0x37, LoadEditorRegionMode);
+        SET(0x37, OpenEditorSpeedChoice);
         break;
       }
       break;
     case 2:
-      SET(0x38, LoadEditorActionChoices);
+      SET(0x38, OpenEditorRowChoice);
       break;
     case 3:
       SET(0x1e, LoadEditorChoiceGrid);
       break;
     case 4:
       if (PICK(SEL12(4, 8), 2) != 0) {
-        SET(0x39, LoadEditorActionChoices);
+        SET(0x39, OpenEditorRowChoice);
       } else {
         u32 g = GLOBAL;
         r = PICK(SEL12(0xc, 8), 3);
-        if (GetObjectAnimationByte16(g, W(0x2b768), r) == 1)
-          SET(0x3a, LoadEditorFramePicker);
+        if (GetObjectArtFrameCount(g, W(0x2b768), r) == 1)
+          SET(0x3a, OpenEditorArtChoice);
         else
-          SET(0x3b, LoadEditorOptionFields);
+          SET(0x3b, OpenEditorArtPlaybackChoice);
       }
       break;
     case 5:
@@ -459,25 +462,25 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     }
     return;
   case 65:
-    SET(0x40, OpenEditorObjectSlotPanel);
+    SET(0x40, OpenWinConditionGroupList);
     return;
   case 66: {
     u8 *p = (u8 *)GLOBAL + 0xe5b9 + W(0x2b76c) * 6;
-    r = CountPackedEntries(p);
+    r = CountWinConditions(p);
     u8 b0 = B(0x2b7f0);
     if ((b0 != 0 || B(0x2b7f1) != 0) && W(0x2b7e8) >= r)
-      SET(0x44, LoadEditorRecordTimeline);
+      SET(0x44, OpenEditorSetupConfirmation);
     else if (b0 != 0)
-      SET(0x40, OpenEditorObjectSlotPanel);
+      SET(0x40, OpenWinConditionGroupList);
     else
       SET(0x41, OpenEditorListPanel);
     return;
   }
   case 67:
-    SET(0x42, OpenEditorChoiceGridPanel);
+    SET(0x42, OpenEditorObjectChoice);
     return;
   case 68:
-    SET(0x43, LoadEditorActionChoices);
+    SET(0x43, OpenEditorRowChoice);
     return;
   }
 }

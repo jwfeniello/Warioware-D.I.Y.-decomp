@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowScenePrompt ov015_021e0834_usa_ShowScenePrompt
-#define CompareGameRecordData target_020308d8
+#define gNoCallback target_020bfc00
+#define AreGamesEqual target_020308d8
 #define InitPromptAnimAndPosition target_021e0a70
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -12,12 +13,12 @@ extern "C" {
 extern u8 target_021b5d24[];
 extern u8 target_021c5d24[];
 extern MemberCallbackRecord target_021e3040[];
-int CompareGameRecordData(u8 *, u8 *);
+int AreGamesEqual(u8 *, u8 *);
 void InitPromptAnimAndPosition(u8 *);
 }
 extern "C" void ShowScenePrompt(u8 *editor) {
   int sceneState =
-      CompareGameRecordData(target_021b5d24, (u8 *)(*(int *)(target_021c5d24)));
+      AreGamesEqual(target_021b5d24, (u8 *)(*(int *)(target_021c5d24)));
   if (sceneState != 0) {
     InitPromptAnimAndPosition(editor);
   } else {
@@ -28,7 +29,7 @@ extern "C" void ShowScenePrompt(u8 *editor) {
     callback1.encodedThisAdjustment -= 112;
     callback0 = target_021e3040[29];
     callback0.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(editor, 0, callback0, callback1, target_020bfc00,
-                    target_020bfc00, target_020bfc00);
+    ConfigurePromptActions_02038290(editor, 0, callback0, callback1, gNoCallback,
+                    gNoCallback, gNoCallback);
   }
 }

@@ -3,6 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define CloseControlIfOpen target_0200e4a4
 #define SetAnimationActive target_0200ee2c
+#define gSaveManagerHigh target_021cad24
 #define LoadTextEditorTilemaps target_021e2ea0
 #define ResetTextEditorState target_0203b330
 #define SetTextEditorModeClamped target_0203b2b8
@@ -12,13 +13,14 @@
 #define PickRandomMessageFromBank30 target_0203a588
 #define PickRandomMessageFromBank31 target_0203a648
 #define DrawEditorPromptBackground target_02038ca0
+#define gNoCallback target_020bfc00
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern int target_021a2c34;
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord target_021e5540[];
 void LoadTextEditorTilemaps(u8 *), SetControlVisibility(u8 *, int), CloseControlIfOpen(u8 *),
     SetAnimationActive(u8 *, int), ResetTextEditorState(u8 *),
@@ -38,11 +40,11 @@ extern "C" void OpenTextEditorMode(u8 *s) {
   CloseControlIfOpen(s + 146124);
   SetControlVisibility(s + 146492, 0);
   SetControlVisibility(s + 146860, 0);
-  *(MemberCallbackRecord *)(s + 154096) = target_020bfc00;
-  *(MemberCallbackRecord *)(s + 154008) = target_020bfc00;
+  *(MemberCallbackRecord *)(s + 154096) = gNoCallback;
+  *(MemberCallbackRecord *)(s + 154008) = gNoCallback;
   ResetTextEditorState(s + 0x2fb50);
   SetTextEditorModeClamped(s + 0x2fb50, 0);
-  u8 *data = *(u8 **)(target_021cad24 + 0xb2c);
+  u8 *data = *(u8 **)(gSaveManagerHigh + 0xb2c);
   data[0x34] = 0;
   OpenTextInputEditorAlt(s + 0x2fb50, data + 0x1c);
   OpenTextEditorField(s + 0x2fb50, 1);

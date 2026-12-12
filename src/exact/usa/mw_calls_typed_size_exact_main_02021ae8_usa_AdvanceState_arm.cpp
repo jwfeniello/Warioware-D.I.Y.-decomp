@@ -3,7 +3,7 @@
 #define AddPendingWorkerEntry target_02023d6c
 #define MemClearWrapper target_02020b8c
 #define ShiftNetworkQueueEntries target_02023d04
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define UpdateLocalEntryState target_02024728
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned int u32;
@@ -11,7 +11,7 @@ typedef unsigned char u8; typedef unsigned int u32;
 extern "C" void MemClearWrapper(int);
 extern "C" void AddPendingWorkerEntry(u8 *, int, int);
 extern "C" void ShiftNetworkQueueEntries(u8 *, int);
-extern "C" void MemFill32_0209561c(void *, int, u32);
+extern "C" void MI_CpuFill8(void *, int, u32);
 extern "C" void UpdateLocalEntryState(u8 *);
 
 extern "C" int AdvanceState(u8 *s, int ev)
@@ -80,7 +80,7 @@ extern "C" int AdvanceState(u8 *s, int ev)
             AddPendingWorkerEntry(s, 2, 0);
             AddPendingWorkerEntry(s, 1, 4);
             if (clear) {
-                MemFill32_0209561c(*(void **)(s + 0x78), 0, 0x40);
+                MI_CpuFill8(*(void **)(s + 0x78), 0, 0x40);
                 UpdateLocalEntryState(s);
             }
             s[0xf6e] = 1;

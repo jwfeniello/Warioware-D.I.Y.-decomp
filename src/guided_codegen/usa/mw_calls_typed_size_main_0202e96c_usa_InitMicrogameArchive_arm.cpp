@@ -3,54 +3,54 @@
 #define MemCopyAsm target_020956d8
 #define IsValidArchiveHeader target_0202da58
 #define MemFill32 target_02095568
-#define InitBothTrackEntries target_020304f0
+#define InitGameSongPatterns target_020304f0
 #define ClearMicrogameScriptData target_020302c0
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-extern "C" {
-extern u8 target_020b7d00[];
-int IsValidArchiveHeader(u8 *);
-void MemFill32(int, void *, int), InitBothTrackEntries(u8 *),
-    MemCopyAsm(const void *, void *, int), ClearMicrogameScriptData(u8 *);
-}
-struct Track {
-  u8 bytes[0x114];
-};
-struct Music {
-  u8 header[7];
-  Track tracks[2];
-};
-struct Game {
-  u8 prefix[0xb95a];
-  Music music;
-};
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/save.h"
+#include "wwdiy/music.h"
 
-extern "C" int InitMicrogameArchive(u8 *game,
-                                                      const u8 *author, int id,
-                                                      int date) {
+#define gCreationMagic target_020b7d00
+extern "C" {
+extern u8 gCreationMagic[];  // "DSMIO_S"
+int IsValidArchiveHeader(u8 *);
+void MemFill32(int value, void *destination, int size), InitGameSongPatterns(u8 *),
+    MemCopyAsm(const void *source, void *destination, int size),
+    ClearMicrogameScriptData(u8 *);
+}
+
+#define HEADER ((CreationHeader *)game)
+#define SONG ((MusicSong *)(game + GAME_SONG))
+
+// Makes a new, empty microgame in `game` unless it already holds a valid
+// creation (then returns 0). The header gets the versions, magic and kind
+// and the author fields (MAC address, day and save id; probably those of
+// this save, which ClearSaveRecordIfEnabled compares them with); the song
+// gets tempo 6 (120 bpm), one pattern and two blank patterns.
+extern "C" int InitMicrogameArchive(u8 *game, const u8 *authorMac, int authorDay,
+                                    int authorSaveId) {
   int i;
   if (IsValidArchiveHeader(game))
     return 0;
-  MemFill32(0, game, 0x10000);
-  InitBothTrackEntries(game);
-  MemCopyAsm(target_020b7d00, game + 8, 8);
-  *(u16 *)game = 17;
-  *(u16 *)(game + 2) = 17;
-  game[0xa4] = 0;
-  game[0xb95b] = 6;
-  MemCopyAsm(author, game + 0xda, 6);
-  *(u16 *)(game + 0xe0) = id;
-  *(int *)(game + 0xe4) = date;
+  MemFill32(0, game, GAME_SIZE);
+  InitGameSongPatterns(game);
+  MemCopyAsm(gCreationMagic, HEADER->magic, 8);
+  HEADER->version = CREATION_VERSION;
+  HEADER->version2 = CREATION_VERSION;
+  HEADER->kind = SAVE_KIND_GAME;
+  SONG->tempo = MUSIC_TEMPO_DEFAULT;
+  MemCopyAsm(authorMac, HEADER->authorMac, 6);
+  HEADER->authorCreatedDay = authorDay;
+  HEADER->authorSaveId = authorSaveId;
   ClearMicrogameScriptData(game);
-  game[0xb95c] = 1;
-  game[0xb960] = 1;
-  game[0xb95b] = 6;
-  game[0xb95a] = 0;
-  Music *music = &((Game *)game)->music;
-  for (i = 0; i < 2; i++)
-    music->tracks[i].bytes[0x110] = 1;
+  SONG->pattern_count = 1;
+  SONG->pattern_slots = 1;
+  SONG->tempo = MUSIC_TEMPO_DEFAULT;  // stored twice, as in retail
+  SONG->option = 0;
+  MusicSong *song = SONG;  // a local only here; earlier it compiles differently
+  for (i = 0; i < GAME_SONG_PATTERNS; i++)
+    song->patterns[i].extra[1] = 1;  // blank pattern
   for (int i = 0; i < 5; i++)
-    game[0xf680 + i] = 1;
+    game[GAME_BYTES_F680 + i] = 1;
   return 1;
 }

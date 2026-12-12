@@ -3,18 +3,18 @@
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define DynamicCast target_020b6384
 #define LoadTwoResources target_0200136c
-#define LoadGraphicsSlotFile_021f593c target_021f593c
-#define LoadGraphicsSelectionFrames target_021f5a00
+#define LoadRecordBackground target_021f593c
+#define LoadRecordAnimationFrames target_021f5a00
 #define LoadSoundPatternPreview target_021ebe4c
-#define LoadGraphicsSelectionFrame target_021f5b10
+#define LoadRecordFrame target_021f5b10
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern u8 target_020c28cc[], target_020c27f8[], target_020c27c8[];
 extern int target_020ba054[];
-void LoadTwoResources(u8 *), LoadGraphicsSlotFile_021f593c(u8 *, int),
-    LoadGraphicsSelectionFrames(u8 *, int, int, int), LoadSoundPatternPreview(u8 *, int),
-    LoadGraphicsSelectionFrame(u8 *, int, int, int, int);
+void LoadTwoResources(u8 *), LoadRecordBackground(u8 *, int),
+    LoadRecordAnimationFrames(u8 *, int, int, int), LoadSoundPatternPreview(u8 *, int),
+    LoadRecordFrame(u8 *, int, int, int, int);
 }
 
 extern "C" int DispatchSceneSlotCommand(u8 *script) {
@@ -35,7 +35,7 @@ extern "C" int DispatchSceneSlotCommand(u8 *script) {
     if (object)
       object = DynamicCast(object, target_020c0544, target_020c27f8, -1);
     if (object)
-      LoadGraphicsSlotFile_021f593c(object, target_020ba054[slot]);
+      LoadRecordBackground(object, target_020ba054[slot]);
     break;
   }
   case 1: {
@@ -43,7 +43,7 @@ extern "C" int DispatchSceneSlotCommand(u8 *script) {
     if (object)
       object = DynamicCast(object, target_020c0544, target_020c27f8, -1);
     if (object)
-      LoadGraphicsSelectionFrames(object, target_020ba054[slot], first, second);
+      LoadRecordAnimationFrames(object, target_020ba054[slot], first, second);
     break;
   }
   case 2: {
@@ -59,7 +59,7 @@ extern "C" int DispatchSceneSlotCommand(u8 *script) {
     if (object)
       object = DynamicCast(object, target_020c0544, target_020c27f8, -1);
     if (object)
-      LoadGraphicsSelectionFrame(object, target_020ba054[slot], first, second, 0);
+      LoadRecordFrame(object, target_020ba054[slot], first, second, 0);
     break;
   }
   }

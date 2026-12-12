@@ -2,6 +2,7 @@
 #define InitSceneControl main_020406dc_usa_InitSceneControl
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructSceneControlBase target_02008c18
+#define gNoCallback target_020bfc00
 #define ConstructMenuControlBase target_0200fe84
 #define ConstructPaletteResource target_02007930
 /* NAMES END */
@@ -9,7 +10,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_020c209c[];
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 void ConstructMenuControlBase(u8 *), ConstructPaletteResource(u8 *), ConstructImageBuffer(u8 *),
     ConstructSceneControlBase(u8 *);
 }
@@ -54,6 +55,6 @@ extern "C" u8 *InitSceneControl(u8 *control) {
     *(int *)(control + i * 4 + 0x294) = 0;
   *(int *)(control + 0x2ac) = 0;
   *(int *)(control + 0x2b0) = 0;
-  *(MemberCallbackRecord *)(control + 0x2b4) = target_020bfc00;
+  *(MemberCallbackRecord *)(control + 0x2b4) = gNoCallback;
   return control;
 }

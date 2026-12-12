@@ -4,37 +4,33 @@
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/music_editor.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-
-extern M2C_UNK target_02207820;
+extern MusicCallback target_02207820[]; /* the note editor's callback table */
 extern s32 ShowControlWithParams();
 extern s32 NNS_SndPlayerStopSeqByPlayerNo();
 
-void ShowSoundEditorControl_021e77e4(void *arg0) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    s8 outgoing_0;
-    s32 temp_r1;
-    s32 var_r5;
+#define FIRST_TRACK_PLAYER 11  /* sequence players 11-15: probably the five tracks */
+#define LIST_CONTROL(editor) ((MusicListControl *)(editor)->listControl22B34)
 
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x22B34), 2, 0x10, 1, outgoing_0);
+/* Shows the list control at 0x22B34 with table callback 65 and stops the
+ * sequences on players 11-15. StopPlaybackAndShowControl does the same with
+ * callback 135 after a sound effect. */
+void ShowSoundEditorControl_021e77e4(NoteEditor *editor) {
+    s32 player;
+
+    ShowControlWithParams(LIST_CONTROL(editor), 2, 0x10, 1, 1);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_02207820, s32 *, 0x208);
-        point.y = VOL_FIELD(&target_02207820, s32 *, 0x20C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x22BE8)) = point;
+        MusicCallback callback = target_02207820[65];
+        callback.word[1] -= 0x70;
+        LIST_CONTROL(editor)->callback = callback;
     }
-    var_r5 = 0;
+    player = 0;
     do {
-        NNS_SndPlayerStopSeqByPlayerNo(var_r5 + 0xB, 0x10);
-        var_r5 += 1;
-    } while (var_r5 < 4);
-    NNS_SndPlayerStopSeqByPlayerNo(0xF, 0x10);
+        NNS_SndPlayerStopSeqByPlayerNo(player + FIRST_TRACK_PLAYER, 0x10);
+        player += 1;
+    } while (player < 4);
+    NNS_SndPlayerStopSeqByPlayerNo(FIRST_TRACK_PLAYER + 4, 0x10);
 }

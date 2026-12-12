@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TestObjectPixelAtPoint itcm_01ff9700_usa_TestObjectPixelAtPoint
+#define GetObjectSize target_02030fec
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectAnimationByte GetObjectSize
 extern "C" int GetObjectAnimationByte(u8 *game, int object);  // size: (n + 1) * 16 px
 
 // Returns whether the play-area point (x, y) lands on a solid pixel of the

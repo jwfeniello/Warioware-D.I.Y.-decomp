@@ -1,22 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StepSceneScroll_Slot65 ov020_021e24c8_usa_scene_step
-#define StartSceneRound target_021e3cc0
+#define StepPlaySpeedUp ov020_021e24c8_usa_scene_step
+#define StartPlayRound target_021e3cc0
 /* NAMES END */
-#include "src/guided_codegen/usa/ov020_scene_step.h"
-typedef unsigned char u8;
-extern "C" int target_020c0b70;
-extern "C" void StartSceneRound(void *);
+#include "wwdiy/microgame_play.h"
+extern "C" void StartPlayRound(void *);
 
-extern "C" void StepSceneScroll_Slot65(SceneStepObject *obj) {
-  u8 *self = (u8 *)obj;
-  if (self[0x411d8]) {
-    obj->slot78();
+/* Step PLAY_STEP_SPEED_UP: the speed-up screen. Runs updateSpeedUp with the
+ * scene time for PLAY_SPEED_UP_TICKS, then starts the next round. */
+extern "C" void StepPlaySpeedUp(MicrogamePlayScene *scene) {
+  MicrogamePlay *play = PLAY(scene);
+  if (play->paused) {
+    scene->whilePaused();
     return;
   }
-  int step = (target_020c0b70 << 12) / 120;
-  int &position = *(int *)(self + 0x411e4);
-  position += step;
-  obj->slot65(position);
-  if (position >= 0xf0000)
-    StartSceneRound(self);
+  play->time += PLAY_TICKS_PER_FRAME(gPlayTempo);
+  scene->updateSpeedUp(play->time);
+  if (play->time >= PLAY_SPEED_UP_TICKS * PLAY_TICK)
+    StartPlayRound(scene);
 }

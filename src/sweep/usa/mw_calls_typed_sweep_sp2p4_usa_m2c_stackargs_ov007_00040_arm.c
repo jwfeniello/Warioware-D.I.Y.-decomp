@@ -3,7 +3,7 @@
 #define SetRecordTempoAnimation ov007_021e3640_usa_m2c_stackargs_sweep_sp2p4_byte
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
-#define ComputeRecordTempoValue target_02031e90
+#define GetSongLengthSeconds target_02031e90
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,7 +15,7 @@ typedef unsigned long long u64;
 
 extern u64 target_020b3f68_pair();
 s32 _s32_div_f(s32, s32);
-u8 ComputeRecordTempoValue(void *);
+u8 GetSongLengthSeconds(void *);
 void SetSpriteAnimationIndex(void *, s16);
 
 void SetRecordTempoAnimation(void *arg0) {
@@ -30,7 +30,7 @@ void SetRecordTempoAnimation(void *arg0) {
         SetSpriteAnimationIndex(((void *)arg0) + 0x3A14, 0x50);
         return;
     }
-    temp_r0_2 = (s32) ComputeRecordTempoValue(temp_r0 + 0x100);
+    temp_r0_2 = (s32) GetSongLengthSeconds(temp_r0 + 0x100);
     SetSpriteAnimationIndex(((void *)arg0) + 0x3734, (s16) (_s32_div_f(temp_r0_2, 0x3C) + 0x50));
     temp_r1 = SECOND_REG(target_020b3f68_pair(temp_r0_2, 0x3C));
     SetSpriteAnimationIndex(((void *)arg0) + 0x38A4, (s16) (_s32_div_f(temp_r1, 0xA) + 0x50));

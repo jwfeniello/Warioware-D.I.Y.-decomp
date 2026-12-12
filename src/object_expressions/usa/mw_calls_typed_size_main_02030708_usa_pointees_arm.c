@@ -1,24 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearRuleRow main_02030708_usa_pointees
+#define ClearWinConditionGroup main_02030708_usa_pointees
 #define WriteRuleBits target_0202d610
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/microgame_engine.h"
+
 typedef signed int s32;
 
 void WriteRuleBits(u8 *data, s32 bitOffset, s32 bitCount, s32 value);
 
-struct CellRows {
-    u8 padding[0xE5B9];
-    u8 cells[6][6];
+/* A saved game up to its win conditions. */
+struct GameWinConditions {
+    u8 bytes[GAME_WIN_CONDITIONS];
+    SavedWinConditionGroup groups[MICROGAME_WIN_GROUPS];
 };
 
-void ClearRuleRow(struct CellRows *state, s32 row) {
-    s32 column;
+/* Empties win-condition group `group`: the kind of all six is set to 0. */
+void ClearWinConditionGroup(struct GameWinConditions *game, s32 group) {
+    s32 slot;
 
-    if (row < 0) return;
-    if (row >= 6) return;
+    if (group < 0) return;
+    if (group >= MICROGAME_WIN_GROUPS) return;
 
-    for (column = 0; column < 6; ++column) {
-        WriteRuleBits(&state->cells[row][column], 0, 4, 0);
+    for (slot = 0; slot < 6; ++slot) {
+        WriteRuleBits(&game->groups[group].conditions[slot].bits, RULE_KIND_BIT, RULE_KIND_WIDTH, 0);
     }
 }

@@ -3,6 +3,7 @@
 #define QueueTransferProfileData ov005_021f969c_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define UpdateTransferButtonPosition ov005_021f9818_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define HandleTransferPromptChoiceState target_021fe940
+#define gNoCallback target_020bfc00
 #define CheckTransferStatusIdle target_02201498
 #define QueueTransferChannelRequest target_021ff5e0
 #define QueueTransferChannelItem target_021ff694
@@ -14,7 +15,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02204fa0;
 extern void *target_021a2b90;
 s32 HandleTransferPromptChoiceState(void *, s32, s32, s32);
@@ -39,6 +40,6 @@ void UpdateTransferButtonPosition(void *arg0) {
         M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x1b8);
         return;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 

@@ -2,13 +2,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSceneActorAnimationSound ov024_021ebfcc_usa_ast
 #define SetControlVisibility target_0200ea20
-#define ApplySpriteIfEnabled target_02005b84
+#define gScreens target_020c94f4
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundEffectAlt target_02005bb0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define UpdateAnimationTimer target_0200d814
-#define SetSceneTrackPitch target_021e41c4
+#define SetPlayMusicTempo target_021e41c4
 #define SetTrackTempoAndPitch target_021e42ec
+#define gPlayTempo target_020c0b70
 #define GetSceneActorPositionIndex target_021ef6ec
 #define _s32_div_f target_020b3f68
 /* NAMES END */
@@ -18,16 +20,16 @@ typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
 
-M2C_UNK ApplySpriteIfEnabled();
+M2C_UNK PlaySoundIfEnabled();
 M2C_UNK PlaySoundEffect();
 M2C_UNK PlaySoundEffectAlt();
 M2C_UNK SetSpriteAnimationIndex();
 M2C_UNK UpdateAnimationTimer();
 M2C_UNK SetControlVisibility();
-M2C_UNK SetSceneTrackPitch();
+M2C_UNK SetPlayMusicTempo();
 M2C_UNK SetTrackTempoAndPitch();
-extern M2C_UNK target_020c94f4;
-extern s32 target_020c0b70;
+extern M2C_UNK gScreens;
+extern s32 gPlayTempo;
 s16 GetSceneActorPositionIndex();
 s32 _s32_div_f();
 
@@ -51,7 +53,7 @@ void UpdateSceneActorAnimationSound(void *arg0)
   void *temp_r1;
   void *temp_r9;
   SetSpriteAnimationIndex(arg0 + 0x43280, GetSceneActorPositionIndex(arg0, *((s32 *) (((u8 *) arg0) + 0x411F4)), 5));
-  *((s32 *) (((u8 *) arg0) + 0x432B4)) = _s32_div_f(target_020c0b70 << 0xC, 0x78);
+  *((s32 *) (((u8 *) arg0) + 0x432B4)) = _s32_div_f(gPlayTempo << 0xC, 0x78);
   var_r7 = 0;
   do
   {
@@ -82,12 +84,12 @@ void UpdateSceneActorAnimationSound(void *arg0)
   while (var_r8 < 2);
   SetControlVisibility(arg0 + 0x445D8, 0);
   PlaySoundEffectAlt(arg0 + 0x411C8, 1);
-  ApplySpriteIfEnabled(arg0 + 0x411C8, 0x1FB);
-  SetSceneTrackPitch(arg0);
-  *((s32 *) (((u8 *) (&target_020c94f4)) + 0x68)) = 1;
-  *((s32 *) (((u8 *) (&target_020c94f4)) + 0x6C)) = 1;
-  *((s32 *) (((u8 *) (&target_020c94f4)) + 0x190)) = 1;
-  *((s32 *) (((u8 *) (&target_020c94f4)) + 0x194)) = 1;
+  PlaySoundIfEnabled(arg0 + 0x411C8, 0x1FB);
+  SetPlayMusicTempo(arg0);
+  *((s32 *) (((u8 *) (&gScreens)) + 0x68)) = 1;
+  *((s32 *) (((u8 *) (&gScreens)) + 0x6C)) = 1;
+  *((s32 *) (((u8 *) (&gScreens)) + 0x190)) = 1;
+  *((s32 *) (((u8 *) (&gScreens)) + 0x194)) = 1;
   temp_r3 = *((s32 *) (((u8 *) arg0) + 0x44748));
   *((s32 *) (((u8 *) arg0) + 0x4474C)) = temp_r3;
   *((s32 *) (((u8 *) arg0) + 0x44750)) = (s32) (temp_r3 + 0xAA000);

@@ -4,6 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define SelectNodeEntry target_02011cc8
+#define gGraphicsEditColor target_021a2b78
 #define RefreshGraphicsCanvasControls target_021ef030
 /* NAMES END */
 typedef unsigned int u32;
@@ -16,7 +17,7 @@ typedef s32 M2C_UNK;
 void SetControlVisibility();
 void SetEntryAnimation();
 void SelectNodeEntry();
-extern s16 target_021a2b78; /* colour, probably */
+extern s16 gGraphicsEditColor; /* colour, probably */
 extern s32 RefreshGraphicsCanvasControls();
 
 /* Controls of the main tools: runs the common control refresh, then sets
@@ -48,10 +49,10 @@ void ShowGraphicsMainModeControls(GraphicsEditor *editor) {
     GRAPHICS_SET_ACTIVE(&editor->toolButtons[3].widget, editor->subEditLarge);
     GRAPHICS_SET_ACTIVE(&editor->toolButtons[7].widget, editor->subEditLarge);
     SetControlVisibility(&editor->frameList, 0);
-    SelectNodeEntry(&editor->colorGroup, target_021a2b78);
-    SetControlVisibility(&editor->widgets1C380[0], 1);
-    SetEntryAnimation(&editor->widgetsD8B8[7], 0, editor->subEditLarge);
-    SetControlVisibility(&editor->widgetsD8B8[7], 1);
-    SetControlVisibility(&editor->widgetsD8B8[6], 0);
-    SetControlVisibility(&editor->listEF20, 0);
+    SelectNodeEntry(&editor->colorGroup, gGraphicsEditColor);
+    SetControlVisibility(&editor->toolCursors[0], 1);
+    SetEntryAnimation(&editor->toolPanel[7], 0, editor->subEditLarge);
+    SetControlVisibility(&editor->toolPanel[7], 1);
+    SetControlVisibility(&editor->toolPanel[6], 0);
+    SetControlVisibility(&editor->playerList, 0);
 }

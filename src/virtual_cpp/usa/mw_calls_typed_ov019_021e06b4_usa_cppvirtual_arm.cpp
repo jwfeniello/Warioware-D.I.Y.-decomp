@@ -3,7 +3,10 @@
 #define CallMember38Virtual08_021e06b4 ov019_021e06b4_usa_cppvirtual
 /* NAMES END */
 typedef unsigned int u32;
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 
+/* The vtable of the scene's own control (MicrogameEditor.control). */
 struct DispatchSlot8 {
     virtual void method_0();
     virtual void method_1();
@@ -16,10 +19,11 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-extern "C" void CallMember38Virtual08_021e06b4(void *arg0)
+/* Calls virtual slot 8 of the scene's own control. */
+extern "C" void CallMember38Virtual08_021e06b4(MicrogameEditor *editor)
 
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((DispatchSlot8 *)&editor->control)->method_8();
   return;
 }
 

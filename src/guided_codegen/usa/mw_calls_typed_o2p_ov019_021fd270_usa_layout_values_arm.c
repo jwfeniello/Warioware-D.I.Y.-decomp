@@ -10,36 +10,32 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
+#include "wwdiy/microgame_editor.h"
 
-typedef int bool;
-struct Data_UpdateAnimationTimer_arg0 {
-    u8 padding_0[36];
-    u32 field_24;
-};
-struct Data_SetControlPositionAndRefresh_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
-};
+/* x (+2) and y (+4) of a layout table of 0x40-byte EditorButtonLayout
+ * entries at data_02208d3c, probably the one of controlsEDB0. Declared one
+ * symbol per field, as the retail relocations name them. */
 extern u8 target_02208d3e[];
 extern u8 target_02208d40[];
-extern void StartWidgetMotion(void *, u16, s16, s16, s16, u8, u8);
-extern void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
-extern void SetControlPositionAndRefresh(struct Data_SetControlPositionAndRefresh_arg0 *, s16, s16);
+#define LAYOUT_X(i) (*(short *)(target_02208d3e + (i) * sizeof(EditorButtonLayout)))
+#define LAYOUT_Y(i) (*(short *)(target_02208d40 + (i) * sizeof(EditorButtonLayout)))
+extern void StartWidgetMotion(void *animation, u16 track, s16, s16 distance, s16, u8, u8);
+extern void UpdateAnimationTimer(void *animation);
+extern void SetControlPositionAndRefresh(EditorControl *, s16 x, s16 y);
 
-void AnimateEditorSlotControlMove(void *arg0,int arg1,int arg2)
-
+/* Puts controlsEDB0[from] at the layout position of entry `from` and
+ * starts its motions (tracks 0, 7 and 8) over the x distance from there
+ * to the layout position of entry `to`. */
+void AnimateEditorSlotControlMove(MicrogameEditor *editor, int from, int to)
 {
-  short arg3;
-  struct Data_SetControlPositionAndRefresh_arg0 *arg0_00;
-  
-  arg3 = *(short *)(&(*(s8 *)target_02208d3e) + arg2 * 0x40) - *(short *)(&(*(u8 *)target_02208d3e) + arg1 * 0x40);
-  arg0_00 = (struct Data_SetControlPositionAndRefresh_arg0 *)(((int)arg0 + 0xedb0) + arg1 * 0x170);
-  SetControlPositionAndRefresh(arg0_00,*(short *)(&(*(u8 *)target_02208d3e) + arg1 * 0x40),
-                *(short *)(&(*(u8 *)target_02208d40) + arg1 * 0x40));
-  UpdateAnimationTimer((struct Data_UpdateAnimationTimer_arg0 *)(arg0_00[1].padding_0 + 0xc));
-  StartWidgetMotion(arg0_00[1].padding_0 + 0xc,0,-1,0,0,'\x02','\x01');
-  StartWidgetMotion(arg0_00[1].padding_0 + 0xc,7,-1,arg3,0,'\0','\x01');
-  StartWidgetMotion(arg0_00[1].padding_0 + 0xc,8,-1,arg3,0,'\0','\0');
-  return;
+  short distance;
+  EditorControl *control;
+
+  distance = LAYOUT_X(to) - LAYOUT_X(from);
+  control = &editor->controlsEDB0[from];
+  SetControlPositionAndRefresh(control, LAYOUT_X(from), LAYOUT_Y(from));
+  UpdateAnimationTimer(control->animation);
+  StartWidgetMotion(control->animation, 0, -1, 0, 0, 2, 1);
+  StartWidgetMotion(control->animation, 7, -1, distance, 0, 0, 1);
+  StartWidgetMotion(control->animation, 8, -1, distance, 0, 0, 0);
 }

@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectSoundPatternChannel ov018_021f292c_usa_SelectSoundPatternChannel
+#define SelectArrangementPickerTrack ov018_021f292c_usa_SelectSoundPatternChannel
 #define SetEntryAnimation target_02011960
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -7,25 +7,34 @@
 /* NAMES END */
 
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 extern "C" {
-void MoveWidgetToAbsolutePositionAlt(u8 *, short, short, int, int),
-    SetEntryAnimation(u8 *, int, int), SetSpriteAnimationIndex(u8 *, int),
-    PlaySoundEffect(u8 *, int);
+void MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, int, int),
+    SetEntryAnimation(MusicWidget *, int, int), SetSpriteAnimationIndex(u8 *, int),
+    PlaySoundEffect(MusicSound *, int);
 }
-extern "C" void SelectSoundPatternChannel(u8 *editor,
-                                                             u8 *control) {
-  if (*(int *)(editor + 0x209ec) == control[0xbc])
+
+#define SOUND_SELECT 14
+#define ANIM_MARKER_ON 176 /* widgetsCE94[10], as RestoreSoundControlGrid sets it */
+
+/* Track option handler of the picker panel trackPickerList: if `option` (value
+ * 0-4) is not the current pickerTrack, makes it the picker track, slides
+ * the cursor trackPicker[5] onto the option, sets trackPicker[9]'s
+ * animation to 0 for a melodic track or 3 for the rhythm track, moves the
+ * track marker widgetsCE94[10] to the track's row while gridFlags[2] is
+ * set, and plays sound 14. */
+extern "C" void SelectArrangementPickerTrack(ArrangementScene *scene, MusicWidget *option) {
+  if (scene->pickerTrack == option->value)
     return;
-  *(int *)(editor + 0x209ec) = control[0xbc];
-  MoveWidgetToAbsolutePositionAlt(editor + 0x19854, *(short *)(control + 0x14),
-                  *(short *)(control + 0x16), 8, 4);
-  if (*(int *)(editor + 0x209ec) != 4)
-    SetEntryAnimation(editor + 0x19e14, 0, 0);
+  scene->pickerTrack = option->value;
+  MoveWidgetToAbsolutePositionAlt(&scene->trackPicker[5], option->x, option->y, 8, 4);
+  if (scene->pickerTrack != MUSIC_RHYTHM_TRACK)
+    SetEntryAnimation(&scene->trackPicker[9], 0, 0);
   else
-    SetEntryAnimation(editor + 0x19e14, 0, 3);
-  if (editor[0x1c5d2]) {
-    SetSpriteAnimationIndex(editor + 0xddbc, 176);
-    *(short *)(editor + 0xdd0a) = *(int *)(editor + 0x209ec) * 20 + 70;
+    SetEntryAnimation(&scene->trackPicker[9], 0, 3);
+  if (scene->gridFlags[2]) {
+    SetSpriteAnimationIndex(scene->widgetsCE94[10].image, ANIM_MARKER_ON);
+    scene->widgetsCE94[10].y = scene->pickerTrack * 20 + 70;
   }
-  PlaySoundEffect(editor + 0x25a0, 14);
+  PlaySoundEffect(&scene->soundEffects, SOUND_SELECT);
 }

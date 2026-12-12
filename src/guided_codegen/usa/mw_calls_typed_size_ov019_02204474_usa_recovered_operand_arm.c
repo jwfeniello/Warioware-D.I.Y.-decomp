@@ -4,238 +4,130 @@
 #define SetAnimationActive target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define GetEditorToolbarOffset target_02203634
+#define HideEditorPanelWithMotion target_02039864
+#define AnimateEditorPanel target_0220484c
+#define RedrawSetupTextAndLowerPreview target_02204984
+#define AnimateEditorControl target_02204bf0
+#define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
 #define SetAnimationCallback target_0200ee5c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define HideEditorPanelWithMotion target_02039864
 #define SetEditorInputMode2 target_02204418
-#define AnimateEditorPanel target_0220484c
-#define TransitionEditorMode target_02204984
-#define AnimateEditorControl target_02204bf0
 /* NAMES END */
-typedef unsigned int u32;
+/* WarioWare D.I.Y., ARM946E-S. */
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-struct Data_StopSoundHandle_02005be0_arg0 {
-    u8 padding_0[4];
-    u8 field_4;
-};
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_SetAnimationActive_arg0 {
-    u8 padding_0[44];
-    u8 field_2c;
-};
-struct Data_SetAnimationCallback_arg0 {
-    u8 padding_0[172];
-    u32 field_ac;
-    u32 field_b0;
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
-};
-struct Data_HideEditorPanelWithMotion_arg0 {
-    u8 padding_0[3624];
-    u16 field_e28;
-    s16 field_e2a;
-    u8 padding_e2c[34];
-    u16 field_e4e;
-    u8 padding_e50[120];
-    u32 field_ec8;
-    u32 field_ecc;
-};
-struct Data_func_ov019_021fbc8c_arg0 {
-    u8 padding_0[12100];
-    u8 field_2f44;
-    u8 padding_2f45[60775];
-    u8 field_11cac;
-    u8 padding_11cad[47];
-    u32 field_11cdc;
-    u32 field_11ce0;
-    u8 padding_11ce4[2356];
-    u8 field_12618;
-    u8 padding_12619[379];
-    u8 field_12794;
-    u8 padding_12795[3591];
-    u32 field_1359c;
-    u32 field_135a0;
-    u32 field_135a4;
-    u32 field_135a8;
-    u8 padding_135ac[16];
-    u32 field_135bc;
-    u32 field_135c0;
-    u32 field_135c4;
-    u32 field_135c8;
-    u8 padding_135cc[2160];
-    u32 field_13e3c;
-    u32 field_13e40;
-    u32 field_13e44;
-    u32 field_13e48;
-    u8 padding_13e4c[16];
-    u32 field_13e5c;
-    u32 field_13e60;
-    u32 field_13e64;
-    u32 field_13e68;
-    u8 padding_13e6c[96748];
-    u32 field_2b858;
-    u8 padding_2b85c[4];
-    u32 field_2b860;
-    u32 field_2b864;
-    u32 field_2b868;
-    u8 padding_2b86c[4];
-    u32 field_2b870;
-};
-struct Data_func_ov019_02203634_arg0 {
-    u8 padding_0[178260];
-    u8 field_2b854;
-};
-struct Data_func_ov019_02204474_arg0 {
-    u8 padding_0[88];
-    u8 field_58;
-    u8 padding_59[143119];
-    u8 field_22f68;
-    u8 padding_22f69[34759];
-    s32 field_2b730;
-};
-struct Data_func_ov019_0220484c_arg0 {
-    u8 padding_0[60460];
-    u8 field_ec2c;
-    u8 padding_ec2d[11];
-    s16 field_ec38;
-    s16 field_ec3a;
-    u8 padding_ec3c[120];
-    u32 field_ecb4;
-    u32 field_ecb8;
-    u8 padding_ecbc[117656];
-    u8 field_2b854;
-    u8 padding_2b855[3];
-    u32 field_2b858;
-};
-struct Data_func_ov019_02204984_arg0 {
-    u8 padding_0[177968];
-    u32 field_2b730;
-};
-struct Data_func_ov019_02204bf0_arg0 {
-    u8 padding_0[60676];
-    u8 field_ed04;
-    u8 padding_ed05[47];
-    u32 field_ed34;
-    u32 field_ed38;
-};
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
-s16 GetEditorToolbarOffset();
-void PlaySoundEffect();
-void StopSoundHandle_02005be0();
-void SetControlVisibility();
-void SetAnimationActive();
-void SetAnimationCallback();
-void MoveWidgetToAbsolutePositionAlt();
-void HideEditorPanelWithMotion();
-void target_021fbc8c();
-void SetEditorInputMode2();
-void AnimateEditorPanel();
-void TransitionEditorMode();
-void AnimateEditorControl();
+extern EditorCallback gNoCallback;  /* the empty callback */
+s16 GetEditorToolbarOffset(MicrogameEditor *);
+void PlaySoundEffect(unsigned char *player, s32 sound);
+void StopSoundHandle_02005be0(unsigned char *handle, s32);
+void SetControlVisibility(void *control, s32 visible);
+void SetAnimationActive(void *control, s32 active);
+void SetAnimationCallback(EditorPanel *, s32 slot, EditorCallback callback);
+void MoveWidgetToAbsolutePositionAlt(EditorPanel *, s16 x, s32 y, u16, u8);
+void HideEditorPanelWithMotion(MicrogameEditor *);
+void target_021fbc8c(MicrogameEditor *, s32, s32 closingSetup);
+void SetEditorInputMode2(MicrogameEditor *);
+void AnimateEditorPanel(MicrogameEditor *);
+void RedrawSetupTextAndLowerPreview(MicrogameEditor *);
+void AnimateEditorControl(MicrogameEditor *);
 
-void BeginEditorPanelCloseTransition(struct Data_func_ov019_02204474_arg0 *arg0) {
-    u8 outgoing_0;
-    s16 temp_r2;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 var_r4;
+#define SOUND_PANEL_CLOSE 0xDF
 
-    temp_r0 = arg0->field_2b730;
-    var_r4 = 1;
-    if (temp_r0 == 0) {
-        var_r4 = 0;
+/* Starts closing the open panel: marks the scene control busy, then, in
+ * the object choice states (10, 21, 23, 35, 46, 48, 53, 66), slides
+ * objectInfoPanel to (256, GetEditorToolbarOffset) and clears its
+ * callback slot 0. Outside states 0-2 (a set-up step) it runs
+ * RedrawSetupTextAndLowerPreview, else AnimateEditorPanel; then AnimateEditorControl,
+ * 021fbc8c, HideEditorPanelWithMotion. Deactivates sceneControlC84 and the
+ * toolbar buttons, hides every view and set-up panel, clears bit 0 of
+ * panel22F28.flags40, plays sound 0xDF and stops sound29E0. */
+void BeginEditorPanelCloseTransition(MicrogameEditor *editor) {
+    s16 y;
+    s32 state;
+    s32 closingSetup;
+
+    state = editor->state.current;
+    closingSetup = 1;
+    if (state == 0) {
+        closingSetup = 0;
     }
-    if (temp_r0 == 1) {
-        var_r4 = 0;
+    if (state == 1) {
+        closingSetup = 0;
     }
-    if (temp_r0 == 2) {
-        var_r4 = 0;
+    if (state == 2) {
+        closingSetup = 0;
     }
-    arg0->field_58 |= 0x80;
-    SetEditorInputMode2(arg0);
-    temp_r0_2 = arg0->field_2b730;
-    switch (temp_r0_2) {
-    case 0x2e: case 0x15:
-    case 0x17:
-        
-    case 0x42:
-    case 0x35:
-    case 0x30:
-    case 0x23:
-    case 0xA:
-        temp_r2 = GetEditorToolbarOffset((struct Data_func_ov019_02203634_arg0 *) arg0);
-        outgoing_0 = 4;
-        MoveWidgetToAbsolutePositionAlt((struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *) (&arg0->padding_59[0x877] + 0xD000), 0x100, (s32) temp_r2, 8U, outgoing_0);
-        SetAnimationCallback((struct Data_SetAnimationCallback_arg0 *) (&arg0->padding_59[0x877] + 0xD000), 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    editor->control.flags |= CONTROL_BUSY;
+    SetEditorInputMode2(editor);
+    switch (editor->state.current) {
+    case 10:
+    case 21:
+    case 23:
+    case 35:
+    case 46:
+    case 48:
+    case 53:
+    case 66:
+        y = GetEditorToolbarOffset(editor);
+        MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, (s32) y, 8U, 4);
+        SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
         break;
     }
-    if (var_r4 != 0) {
-        TransitionEditorMode((struct Data_func_ov019_02204984_arg0 *) arg0);
+    if (closingSetup != 0) {
+        RedrawSetupTextAndLowerPreview(editor);
     } else {
-        AnimateEditorPanel((struct Data_func_ov019_0220484c_arg0 *) arg0);
+        AnimateEditorPanel(editor);
     }
-    AnimateEditorControl((struct Data_func_ov019_02204bf0_arg0 *) arg0);
-    target_021fbc8c((struct Data_func_ov019_021fbc8c_arg0 *) arg0, 1, var_r4);
-    HideEditorPanelWithMotion((struct Data_HideEditorPanelWithMotion_arg0 *) arg0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x2B] + 0xC00), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x26F] + 0x2800), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_0[0x38] + 0x2C00), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x14F] + 0x2C00), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x2F] + 0x3000), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x19F] + 0x3000), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x30F] + 0x3000), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x7F] + 0x3400), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x1EF] + 0x3400), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x2DF] + 0x4000), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x1BF] + 0x4400), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x32F] + 0x4400), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x9F] + 0x4800), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x20F] + 0x4800), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x11F] + 0x3C00), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x23F] + 0x3800), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x35F] + 0x3400), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x23F] + 0x3800), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x35F] + 0x3400), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x2AF] + 0x5000), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x1F] + 0x5400), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x37F] + 0x4800), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0xEF] + 0x4C00), 0);
-    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x25F] + 0x4C00), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x28] + 0x5000), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x13F] + 0x5000), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x36F] + 0x7800), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x19F] + 0xA800), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x787] + 0x14000), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x21F] + 0x21400), 0);
-    arg0->field_22f68 &= ~1;
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x2767] + 0x14000), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0xF] + 0x17800), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x3F7] + 0x1C000), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x407] + 0x1D000), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x17] + 0x18000), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0xBF] + 0x1B400), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x18F] + 0x1EC00), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x34E7] + 0x1C000), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x32F] + 0x1F400), 0);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0xEF] + 0x20800), 0);
-    PlaySoundEffect(&arg0->padding_59[0x17F] + 0x2800, 0xDF);
-    StopSoundHandle_02005be0((struct Data_StopSoundHandle_02005be0_arg0 *) (&arg0->padding_59[0x987] + 0x2000), 0);
+    AnimateEditorControl(editor);
+    target_021fbc8c(editor, 1, closingSetup);
+    HideEditorPanelWithMotion(editor);
+    SetAnimationActive(&editor->sceneControlC84, 0);
+    SetAnimationActive(&editor->controls2AC8[0], 0);
+    SetAnimationActive(&editor->controls2AC8[1], 0);
+    SetAnimationActive(&editor->controls2AC8[2], 0);
+    SetAnimationActive(&editor->controls2AC8[4], 0);
+    SetAnimationActive(&editor->controls2AC8[5], 0);
+    SetAnimationActive(&editor->controls2AC8[6], 0);
+    SetAnimationActive(&editor->controls2AC8[7], 0);
+    SetAnimationActive(&editor->controls2AC8[8], 0);
+    SetAnimationActive(&editor->controls2AC8[17], 0);
+    SetAnimationActive(&editor->controls2AC8[19], 0);
+    SetAnimationActive(&editor->controls2AC8[20], 0);
+    SetAnimationActive(&editor->controls2AC8[21], 0);
+    SetAnimationActive(&editor->controls2AC8[22], 0);
+    SetAnimationActive(&editor->controls2AC8[13], 0);
+    SetAnimationActive(&editor->controls2AC8[11], 0);
+    SetAnimationActive(&editor->controls2AC8[9], 0);
+    SetAnimationActive(&editor->controls2AC8[11], 0);
+    SetAnimationActive(&editor->controls2AC8[9], 0);
+    SetAnimationActive(&editor->controls2AC8[28], 0);
+    SetAnimationActive(&editor->controls2AC8[29], 0);
+    SetAnimationActive(&editor->controls2AC8[23], 0);
+    SetAnimationActive(&editor->controls2AC8[24], 0);
+    SetAnimationActive(&editor->controls2AC8[25], 0);
+    SetControlVisibility(&editor->controls2AC8[26], 0);
+    SetControlVisibility(&editor->controls2AC8[27], 0);
+    SetControlVisibility(&editor->firstTabPanel, 0);
+    SetControlVisibility(&editor->objectPanel, 0);
+    SetControlVisibility(&editor->rulePanel, 0);
+    SetControlVisibility(&editor->panel21678, 0);
+    editor->panel22F28.flags40 &= ~1;
+    SetControlVisibility(&editor->optionPanel, 0);
+    SetControlVisibility(&editor->rowPanel, 0);
+    SetControlVisibility(&editor->timePanel, 0);
+    SetControlVisibility(&editor->timeRangePanel, 0);
+    SetControlVisibility(&editor->artPanel, 0);
+    SetControlVisibility(&editor->artPlaybackPanel, 0);
+    SetControlVisibility(&editor->positionPanel, 0);
+    SetControlVisibility(&editor->areaPanel, 0);
+    SetControlVisibility(&editor->directionPanel, 0);
+    SetControlVisibility(&editor->speedPanel, 0);
+    PlaySoundEffect(editor->soundEffects, SOUND_PANEL_CLOSE);
+    StopSoundHandle_02005be0(editor->sound29E0, 0);
 }

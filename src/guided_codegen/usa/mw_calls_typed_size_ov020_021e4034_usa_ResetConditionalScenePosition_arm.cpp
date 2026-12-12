@@ -1,27 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetConditionalScenePosition ov020_021e4034_usa_ResetConditionalScenePosition
+#define StartPlaySessionIntro ov020_021e4034_usa_ResetConditionalScenePosition
 #define LoadSoundDataWhenIdle target_02005fb0
-#define UpdateMicrogameInputAndSimulation target_01ffae8c
 /* NAMES END */
-#include "src/guided_codegen/usa/ov020_scene_step.h"
-typedef unsigned char u8;
+#include "wwdiy/microgame_play.h"
 extern "C" {
-extern int target_021a2c38, target_021a2c78, target_020c0b70;
-extern u8 target_020ca010[];
-void LoadSoundDataWhenIdle(u8 *, int, int), UpdateMicrogameInputAndSimulation(u8 *);
+extern unsigned char target_020ca010[]; /* the sound system (FreeSoundDataBuffers) */
+void LoadSoundDataWhenIdle(unsigned char *, int, int);
 }
-extern "C" void
-ResetConditionalScenePosition(SceneStepObject *obj) {
-  u8 *self = (u8 *)obj;
-  if (target_021a2c38 == 2 && target_021a2c78 == 1)
-    LoadSoundDataWhenIdle(target_020ca010, 1, 38);
-  *(int *)(self + 0x411e4) = 0;
-  *(int *)(self + 0x411e8) = 0;
-  *(int *)(self + 0x4120c) = 0;
-  {
-    ScenePoint p = {target_021e77e0.positions[15].x,
-                    target_021e77e0.positions[15].y - 112};
-    *(ScenePoint *)(self + 0x2760) = p;
-  }
-  obj->slot74();
+
+/* The data of music cue n is loaded with LoadSoundDataWhenIdle(sound,
+ * 1 + n % 2, MUSIC_CUE_DATA_FIRST + n): into slots 1 and 2 by turns
+ * (LoadRoundSceneData loads the later ones). */
+#define MUSIC_CUE_SLOT_FIRST 1
+#define MUSIC_CUE_DATA_FIRST 38
+
+/* Starts the session intro (PLAY_STEP_SESSION_INTRO) at time 0, with
+ * gamesInLevel at 0, and calls onSessionStart. With PLAY_SET_MUSIC_CUES it
+ * first loads the data of the first music cue. Called when a session
+ * starts or restarts (ResetSceneTimerAndScroll). */
+extern "C" void StartPlaySessionIntro(MicrogamePlayScene *scene) {
+  MicrogamePlay *play = PLAY(scene);
+  if (gPlayMode == PLAY_MODE_SETS && gPlaySet == PLAY_SET_MUSIC_CUES)
+    LoadSoundDataWhenIdle(target_020ca010, MUSIC_CUE_SLOT_FIRST, MUSIC_CUE_DATA_FIRST);
+  play->time = 0;
+  play->previousTime = 0;
+  play->gamesInLevel = 0;
+  PLAY_SET_CALLBACK(play->stepList.step, PLAY_STEP_SESSION_INTRO);
+  scene->onSessionStart();
 }

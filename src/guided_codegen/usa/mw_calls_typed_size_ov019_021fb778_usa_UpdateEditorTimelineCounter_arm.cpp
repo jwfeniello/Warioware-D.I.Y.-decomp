@@ -7,58 +7,73 @@
 #define GetEditorTimelineScale target_02206258
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 target_020c0544[], target_020c0588[];
-int GetEditorTimelineScale(u8 *);
-u8 *GetEntryAt(u8 *, int), *DynamicCast(u8 *, u8 *, u8 *, int);
-void SetEntryAnimation(u8 *, int, int), SetControlVisibility(u8 *, int);
+extern u8 target_020c0544[], target_020c0588[]; /* RTTI of the widget classes */
+/* Length of the timeline in time units (chosen by the game length). */
+int GetEditorTimelineScale(MicrogameEditor *);
+EditorControl *GetEntryAt(EditorPanel *, int),
+    *DynamicCast(EditorControl *, u8 *, u8 *, int);
+void SetEntryAnimation(EditorControl *, int, int), SetControlVisibility(EditorControl *, int);
 }
 
-extern "C" void UpdateEditorTimelineCounter(u8 *editor,
-                                                               u8 *track,
-                                                               u8 *widgets,
-                                                               int frame) {
+/* Width of the timeline in pixels. */
+#define TIMELINE_WIDTH 192
+/* The counter shows time / 4 + 1 in two digits and time % 4 + 1 in a
+ * third. */
+#define STEPS_PER_COUNT 4
+
+/* Places a timeline cursor and its counter at `time`: the originX of
+ * `cursor` and of the counter panel's five entries becomes time * 192 /
+ * GetEditorTimelineScale. While time is inside the timeline, entry 0 gets
+ * animation (0, 0), the digits show time / 4 + 1 (the tens digit hidden
+ * below 10) and time % 4 + 1, and entry 4 is shown; at or past the end,
+ * entry 0 gets animation (1, 0) and the other four are hidden. */
+extern "C" void UpdateEditorTimelineCounter(MicrogameEditor *editor,
+                                            EditorControl *cursor,
+                                            EditorPanel *counter,
+                                            int time) {
   int duration = GetEditorTimelineScale(editor);
-  short position = frame * 192 / duration;
-  u8 *dial = GetEntryAt(widgets, 0);
-  if (dial)
-    dial = DynamicCast(dial, target_020c0544, target_020c0588, -1);
-  u8 *tens = GetEntryAt(widgets, 1);
+  short position = time * TIMELINE_WIDTH / duration;
+  EditorControl *frame = GetEntryAt(counter, 0);
+  if (frame)
+    frame = DynamicCast(frame, target_020c0544, target_020c0588, -1);
+  EditorControl *tens = GetEntryAt(counter, 1);
   if (tens)
     tens = DynamicCast(tens, target_020c0544, target_020c0588, -1);
-  u8 *ones = GetEntryAt(widgets, 2);
+  EditorControl *ones = GetEntryAt(counter, 2);
   if (ones)
     ones = DynamicCast(ones, target_020c0544, target_020c0588, -1);
-  u8 *quarter = GetEntryAt(widgets, 3);
+  EditorControl *quarter = GetEntryAt(counter, 3);
   if (quarter)
     quarter = DynamicCast(quarter, target_020c0544, target_020c0588, -1);
-  u8 *marker = GetEntryAt(widgets, 4);
+  EditorControl *marker = GetEntryAt(counter, 4);
   if (marker)
     marker = DynamicCast(marker, target_020c0544, target_020c0588, -1);
-  *(short *)(track + 0x38) = position;
-  *(short *)(dial + 0x38) = position;
-  *(short *)(tens + 0x38) = position;
-  *(short *)(ones + 0x38) = position;
-  *(short *)(quarter + 0x38) = position;
-  *(short *)(marker + 0x38) = position;
-  if (frame < duration) {
-    SetEntryAnimation(dial, 0, 0);
+  cursor->originX = position;
+  frame->originX = position;
+  tens->originX = position;
+  ones->originX = position;
+  quarter->originX = position;
+  marker->originX = position;
+  if (time < duration) {
+    SetEntryAnimation(frame, 0, 0);
     SetControlVisibility(tens, 1);
     SetControlVisibility(ones, 1);
     SetControlVisibility(quarter, 1);
     SetControlVisibility(marker, 1);
-    int count = frame / 4 + 1;
+    int count = time / STEPS_PER_COUNT + 1;
     if (count < 10) {
       SetControlVisibility(tens, 0);
       SetEntryAnimation(ones, 0, count);
-      SetEntryAnimation(quarter, 0, frame % 4 + 1);
+      SetEntryAnimation(quarter, 0, time % STEPS_PER_COUNT + 1);
     } else {
       SetEntryAnimation(tens, 0, count / 10);
       SetEntryAnimation(ones, 0, count % 10);
-      SetEntryAnimation(quarter, 0, frame % 4 + 1);
+      SetEntryAnimation(quarter, 0, time % STEPS_PER_COUNT + 1);
     }
   } else {
-    SetEntryAnimation(dial, 1, 0);
+    SetEntryAnimation(frame, 1, 0);
     SetControlVisibility(tens, 0);
     SetControlVisibility(ones, 0);
     SetControlVisibility(quarter, 0);

@@ -2,11 +2,11 @@
 #define DrawBarChart main_020427e8_usa_DrawBarChart
 #define GetRecordBarChartValue target_02042d84
 #define _s32_div_f target_020b3f68
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {unsigned GetRecordBarChartValue(u8*,int,int,int,int,int),_s32_div_f(unsigned,unsigned);
-void CopyTilesWithDefault(u8*,int,int);}
+void QueueCanvasToVram(u8*,int,int);}
 
 extern "C" void DrawBarChart(u8* scene,int a,int b,int c,int d){
 int left=3,selected=-1,height=0;u8* marker=*(u8**)(scene+0x2ac);if(marker)selected=marker[0xbc];
@@ -21,4 +21,4 @@ for(int r=row;r<10;r++){unsigned* first=pair+dy;unsigned* second=first+8;for(int
 }
 marker=*(u8**)(scene+0x2ac);
 if(marker && selected>=0 && selected<12){*(short*)(marker+20)=31+selected*12;*(short*)(marker+22)=109-height;}
-CopyTilesWithDefault(scene+0x138,*(int*)(scene+0xd8),0x6000);}
+QueueCanvasToVram(scene+0x138,*(int*)(scene+0xd8),0x6000);}

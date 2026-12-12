@@ -4,9 +4,10 @@
 #define SetAnimationActive target_0200ee2c
 #define SetControlPositionAndRefresh target_0200ef44
 #define CountActiveMicrogameObjects target_020313b4
+#define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define IsObjectRuleSlotUsed target_02030a34
-#define ClearObjectNameEntry target_02030f94
+#define GetObjectName target_02030f94
 #define GetMicrogameObjectSlotOrder target_02031618
 #define InitCanvasSurface target_01ff82f0
 #define RestartMicrogameRuntime target_01ff9d5c
@@ -17,9 +18,10 @@
 #define ShowPromptTextFromRecord target_02037d3c
 #define ResetEditorIdleTimer target_02039d3c
 #define PositionObjectSelectionCursor target_021e9ab0
-#define DrawSpriteLabel_021f17e0 target_021f17e0
-#define ShowEditorCursorWidget target_02203568
+#define DrawObjectLabelText target_021f17e0
+#define ShowObjectInfoPanel target_02203568
 #define PositionEditorPanel_02204278 target_02204278
+#define gBgLayers target_021a0ad0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -29,10 +31,10 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern "C" s32 IsObjectRuleSlotUsed(...);
-extern "C" s32 ClearObjectNameEntry(...);
+extern "C" s32 GetObjectName(...);
 extern "C" s32 CountActiveMicrogameObjects(...);
 extern "C" s8 GetMicrogameObjectSlotOrder(...);
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gScreens[];
 extern "C" u8 target_021cb850[];
 extern "C" u8 target_0220b5e0[];
 extern "C" void InitCanvasSurface(...);
@@ -48,14 +50,14 @@ extern "C" void ActivateButtonAndPlaySound(...);
 extern "C" void ShowPromptTextFromRecord(...);
 extern "C" void ResetEditorIdleTimer(...);
 extern "C" void PositionObjectSelectionCursor(...);
-extern "C" void DrawSpriteLabel_021f17e0(...);
-extern "C" void ShowEditorCursorWidget(...);
+extern "C" void DrawObjectLabelText(...);
+extern "C" void ShowObjectInfoPanel(...);
 extern "C" void PositionEditorPanel_02204278(...);
 
 struct Object_021a0ad0 {
     void method_02008e20(s32);
 };
-extern "C" Object_021a0ad0 target_021a0ad0;
+extern "C" Object_021a0ad0 gBgLayers;
 struct Object_021a0b0c {
     void method_02008e20(s32);
 };
@@ -90,9 +92,9 @@ extern "C" void ov019_021e3a68_usa_global_method_raw(u8 *a0, u8 *a1)
   SetControlVisibility(a0 + 0x5198, 0);
   SetControlVisibility(a0 + 0x7bc8, 0);
   SetControlVisibility(a0 + 0xa9f8, 0);
-  (*(u32 *)(target_020c94f4 + 0x64)) = 2;
-  (*(u32 *)(target_020c94f4 + 0x70)) = 3;
-  target_021a0ad0.method_02008e20((s32)(0));
+  (*(u32 *)(gScreens + 0x64)) = 2;
+  (*(u32 *)(gScreens + 0x70)) = 3;
+  gBgLayers.method_02008e20((s32)(0));
   target_021a0b0c.method_02008e20((s32)(0));
   RestartMicrogameRuntime(a0 + 0x2b99c);
   {
@@ -127,7 +129,7 @@ extern "C" void ov019_021e3a68_usa_global_method_raw(u8 *a0, u8 *a1)
       IsObjectRuleSlotUsed(LIST, *(s32 *)(a0 + 0x2b768), 0) == 0) {
     *(s32 *)(a0 + 0x2b768) = (s8)a0[0x2b74d];
     *(s32 *)(a0 + 0x2b814) = (s8)a0[0x2b74d];
-    ShowEditorCursorWidget(a0);
+    ShowObjectInfoPanel(a0);
     PositionEditorPanel_02204278(a0, *(s32 *)(target_0220b5e0 + 0x420),
                     *(s32 *)(target_0220b5e0 + 0x424) - 0x70);
   }
@@ -194,7 +196,7 @@ extern "C" void ov019_021e3a68_usa_global_method_raw(u8 *a0, u8 *a1)
       SetControlPositionAndRefresh(qb, x, y);
       SetControlPositionAndRefresh(qc, (s16)(x - 0x2e), y);
       InitCanvasSurface(p4 + id * 0x28, 8, 2);
-      DrawSpriteLabel_021f17e0(a0, id, qc, ClearObjectNameEntry(LIST, id), 0xe);
+      DrawObjectLabelText(a0, id, qc, GetObjectName(LIST, id), 0xe);
     }
   }
   a0[0x22e96] = sel + 1;

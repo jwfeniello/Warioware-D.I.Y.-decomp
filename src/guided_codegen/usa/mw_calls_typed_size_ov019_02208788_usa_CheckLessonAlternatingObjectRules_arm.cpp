@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckLessonWinTwoPatterns ov019_02208788_usa_CheckLessonAlternatingObjectRules
+#define ReadRuleBits target_0202d690
+#define MemClear target_020b68d0
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
-// Lesson check: one win-condition group needs objects 1 and 2 on and 3 off,
-// and another needs 1 and 3 on and 2 off.
 #include "wwdiy/microgame.h"
 
-#define AppState target_021cad24
-#define ReadRuleBits target_0202d690
+#define AppState gSaveManagerHigh
 extern "C" {
 extern u8 AppState[];
 unsigned ReadRuleBits(u8 *record, int bit, int width);
@@ -14,9 +14,10 @@ unsigned ReadRuleBits(u8 *record, int bit, int width);
 // The microgame being edited.
 #define EDITED_GAME (*(u8 **)(AppState + 0xb2c))
 
-#define MemClear target_020b68d0
 extern "C" void MemClear(u8 *, unsigned);
 
+// Lesson check: one win-condition group needs objects 1 and 2 on and 3 off,
+// and another needs 1 and 3 on and 2 off.
 extern "C" int CheckLessonWinTwoPatterns() {
   int row;
   int i;

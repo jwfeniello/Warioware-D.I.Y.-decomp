@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ActivateSelectedMenuEntry ov002_021e49c0_usa_ActivateSelectedMenuEntry
+#define gNoCallback target_020bfc00
+#define gSaveManager target_021a2d24
 #define GetRankedMenuRecord target_021eb42c
 #define OpenRecordEntry target_0202bff0
 #define RestartControlAnimation target_0200f274
@@ -16,9 +18,9 @@ struct Flags {
   u8 low : 7, open : 1;
 };
 extern "C" {
-extern Point target_020bfc00, target_021ef7c0[];
+extern Point gNoCallback, target_021ef7c0[];
 extern int target_021a2c7c, target_021a2cc0, target_021a2cc4, target_021a2c04;
-extern u8 target_021a2d24[], target_021a5d24[];
+extern u8 gSaveManager[], target_021a5d24[];
 signed char *GetRankedMenuRecord(u8 *, int, int, int);
 int OpenRecordEntry(u8 *, u8 *, int, int, int);
 void RestartControlAnimation(u8 *, int), SetSelectedEntryPanelCallback(u8 *, int),
@@ -33,14 +35,14 @@ extern "C" void ActivateSelectedMenuEntry(u8 *scene,
                                                              u8 *widget) {
   if (!widget)
     return;
-  *(Point *)(widget + 92) = target_020bfc00;
+  *(Point *)(widget + 92) = gNoCallback;
   scene[0x2dc53] &= ~1;
   scene[0x2dc52] |= 16;
   signed char *entry =
       GetRankedMenuRecord(scene, target_021a2c7c, target_021a2cc0, target_021a2cc4);
   if (!entry || entry[1] == -1)
     return;
-  if (OpenRecordEntry(target_021a2d24, target_021a5d24, target_021a2c04,
+  if (OpenRecordEntry(gSaveManager, target_021a5d24, target_021a2c04,
                       getEntryKind(entry[0]), entry[1])) {
     {
       Point p = target_021ef7c0[77];

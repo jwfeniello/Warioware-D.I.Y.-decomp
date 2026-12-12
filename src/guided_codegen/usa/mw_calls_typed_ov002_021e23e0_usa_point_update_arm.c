@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateWidgetModeTransition_Anim8D ov002_021e23e0_usa_point_update
 #define StartAnimationSimple target_0200d730
+#define gNoCallback target_020bfc00
 #define UpdateAnimationTimer target_0200d814
 /* NAMES END */
 typedef unsigned int u32;
@@ -24,7 +25,7 @@ struct Data_func_ov002_021e23e0_arg0 {
     u32 field_b828;
     u32 field_b82c;
 };
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_021ef7c0;
 void StartAnimationSimple(void *, s32, s32);
 void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
@@ -38,7 +39,7 @@ void AnimateWidgetModeTransition_Anim8D(struct Data_func_ov002_021e23e0_arg0 *ar
     temp_r4 = &arg0->padding_0[0x398];
     {
         struct CopyPair7 { s32 first, second; };
-        *(struct CopyPair7 *)&(arg1->field_b4) = *(const struct CopyPair7 *)&(M2C_FIELD(&target_020bfc00, u32 *, 0));
+        *(struct CopyPair7 *)&(arg1->field_b4) = *(const struct CopyPair7 *)&(M2C_FIELD(&gNoCallback, u32 *, 0));
     }
     UpdateAnimationTimer((struct Data_UpdateAnimationTimer_arg0 *) (temp_r4 + 0xB400));
     StartAnimationSimple(temp_r4 + 0xB400, 0, 0x8B);

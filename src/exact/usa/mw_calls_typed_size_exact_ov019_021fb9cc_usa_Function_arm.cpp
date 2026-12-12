@@ -1,110 +1,113 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetEditorObjectPositionClamped ov019_021fb9cc_usa_Function
+#define gKeyInput target_020c975c
 #define ClampS16_021eb858 target_021eb858
+#define SetMicrogameObjectPosAndUpdateOthers target_01ffd8f4
 #define SubmitMicrogameObjectPosition target_01ffdcbc
-#define GetObjectAnimationByte target_02030fec
-#define ApplySpriteOnce target_02005bbc
+#define gSaveManagerHigh target_021cad24
+#define GetObjectSize target_02030fec
+#define PlaySoundOnce target_02005bbc
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
 #define MoveControlToControl target_0200ef78
-#define SetMicrogameObjectPosAndUpdateOthers target_01ffd8f4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 
-#define G_FLAGS() (target_020c975c[0x78] ? *(u32 *)target_020c975c : 0u)
-
-struct Entry { u8 pad0[8]; s32 x; s32 y; u8 pad1[0x2a14 - 0x10]; };
-
-struct Self {
-    u8 pad0[0x29d8];
-    u8 sndA[8];            /* 0x29d8 */
-    u8 sndB[4];            /* 0x29e0 */
-    u8 sndFlag;            /* 0x29e4 */
-    u8 pad1[0x1f1a0 - 0x29e5];
-    u8 objA[0x170];        /* 0x1f1a0 */
-    u8 objB[0x14];         /* 0x1f310 */
-    s16 lastX;             /* 0x1f324 */
-    s16 lastY;             /* 0x1f326 */
-    u8 pad2[0x1f508 - 0x1f328];
-    s32 srcIndex;          /* 0x1f508 */
-    u8 pad3[0x2b730 - 0x1f50c];
-    s32 mode;              /* 0x2b730 */
-    u8 pad4[0x2b768 - 0x2b734];
-    s32 cur;               /* 0x2b768 */
-    u8 pad5[0x2b7f4 - 0x2b76c];
-    s32 z;                 /* 0x2b7f4 */
-    u8 pad6[0x2b82e - 0x2b7f8];
-    s16 posX;              /* 0x2b82e */
-    s16 posY;              /* 0x2b830 */
-    u8 pad7[0x2b99c - 0x2b832];
-    u8 actors[0x50];       /* 0x2b99c */
-    Entry entries[4];      /* 0x2b9ec */
-};
+/* Keys held (data_020c975c + 0; +0x78 is nonzero while keys are read). */
+#define KEYS_HELD() (gKeyInput[0x78] ? *(u32 *)gKeyInput : 0u)
+/* A, B, Right, Left, Up, Down, X and Y. */
+#define MOVE_KEYS 0xcf3
+#define DRAG_LOOP_SOUND 0x2f
+#define DRAG_STOP_SOUND 0x30
+/* positionSprite is placed at the area position + AREA_ORIGIN; the bounds
+ * below are computed in those coordinates. */
+#define AREA_ORIGIN 0x20
+/* An object position of (96, 64) in the area is the reference object's
+ * own position (the screen centre less AREA_ORIGIN). */
+#define AREA_CENTRE_X 0x60
+#define AREA_CENTRE_Y 0x40
 
 extern "C" {
-extern u8 target_020c975c[];
-extern u8 target_021cad24[];
-s32 GetObjectAnimationByte(void *p, s32 idx);
-void ClampS16_021eb858(s16 *v, s32 lo, s32 hi);
-void ApplySpriteOnce(void *p, s32 id);
-void PlaySoundEffect(void *p, s32 id);
-void StopSoundHandle_02005be0(void *p, s32 v);
-void MoveControlToControl(void *a, void *b);
-void SetMicrogameObjectPosAndUpdateOthers(void *p, s32 idx, s32 x, s32 y);
-void SubmitMicrogameObjectPosition(void *p, s32 idx, s32 v, s32 z);
+extern u8 gKeyInput[];
+/* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
+extern u8 gSaveManagerHigh[];
+/* The object's size n: its art is (n + 1) * 16 pixels square. */
+s32 GetObjectSize(u8 *game, s32 object);
+void ClampS16_021eb858(s16 *value, s32 low, s32 high);
+void PlaySoundOnce(u8 *sound, s32 id);
+void PlaySoundEffect(u8 *player, s32 id);
+void StopSoundHandle_02005be0(u8 *sound, s32);
+void MoveControlToControl(void *control, void *target);
+void SetMicrogameObjectPosAndUpdateOthers(MicrogameRuntime *, s32 object, s32 x, s32 y);
+void SubmitMicrogameObjectPosition(MicrogameRuntime *, s32 object, s32 art, s32);
 
-void SetEditorObjectPositionClamped(Self *self, s32 x, s32 y, s32 sound)
+}
+
+/* Moves the selected object of the preview to (x, y) in area coordinates
+ * (areaLeft, areaTop), clamped so that the object stays near the screen:
+ * with half = half the object's size, x from min(32 - half, half) - 32 to
+ * max(224 + half, 256 - half) - 32, y likewise to max(160 + half, 192 -
+ * half) - 32. With `sound` set, plays the drag sound 0x2F on sound29E0
+ * while the position changes or a move key is held, and otherwise stops
+ * it, playing effect 0x30 first when it was playing (sound29E0 byte 4).
+ * Puts positionSprite at area + 32 and positionControls[2] on it. In states 11,
+ * 36, 47 and 54 the position is relative to the object of referenceSprite
+ * ((96, 64) is that object's position); in the others it is the object's
+ * own (SetMicrogameObjectPosAndUpdateOthers). Then redraws the object
+ * with previewArt. */
+extern "C" void SetEditorObjectPositionClamped(MicrogameEditor *editor, s32 x, s32 y, s32 sound)
 {
-    s32 h = ((GetObjectAnimationByte(*(void **)(target_021cad24 + 0xb2c), self->cur) + 1) << 4) / 2;
-    s32 lox = 0x20 - h;
-    s32 loy, hx, hy, px, py;
-    if (lox > h)
-        lox = h;
-    loy = 0x20 - h;
-    if (loy > h)
-        loy = h;
-    hx = h + 0xe0;
-    if (hx < 0x100 - h)
-        hx = 0x100 - h;
-    hy = h + 0xa0;
-    if (hy < 0xc0 - h)
-        hy = 0xc0 - h;
-    self->posX = x;
-    self->posY = y;
-    ClampS16_021eb858(&self->posX, (s16)(lox - 0x20), (s16)(hx - 0x20));
-    ClampS16_021eb858(&self->posY, (s16)(loy - 0x20), (s16)(hy - 0x20));
-    px = (s16)(self->posX + 0x20);
-    py = (s16)(self->posY + 0x20);
+    s32 half = ((GetObjectSize(*(u8 **)(gSaveManagerHigh + 0xb2c), editor->object) + 1) << 4) / 2;
+    s32 lowX = 0x20 - half;
+    s32 lowY, highX, highY, spriteX, spriteY;
+    if (lowX > half)
+        lowX = half;
+    lowY = 0x20 - half;
+    if (lowY > half)
+        lowY = half;
+    highX = half + 0xe0;
+    if (highX < 0x100 - half)
+        highX = 0x100 - half;
+    highY = half + 0xa0;
+    if (highY < 0xc0 - half)
+        highY = 0xc0 - half;
+    editor->areaLeft = x;
+    editor->areaTop = y;
+    ClampS16_021eb858(&editor->areaLeft, (s16)(lowX - AREA_ORIGIN), (s16)(highX - AREA_ORIGIN));
+    ClampS16_021eb858(&editor->areaTop, (s16)(lowY - AREA_ORIGIN), (s16)(highY - AREA_ORIGIN));
+    spriteX = (s16)(editor->areaLeft + AREA_ORIGIN);
+    spriteY = (s16)(editor->areaTop + AREA_ORIGIN);
     if (sound) {
-        if (px != self->lastX || py != self->lastY || (G_FLAGS() & 0xcf3)) {
-            ApplySpriteOnce(self->sndB, 0x2f);
-        } else if (!(G_FLAGS() & 0xcf3)) {
-            if (self->sndFlag)
-                PlaySoundEffect(self->sndA, 0x30);
-            StopSoundHandle_02005be0(self->sndB, 0);
+        if (spriteX != editor->positionSprite.x || spriteY != editor->positionSprite.y || (KEYS_HELD() & MOVE_KEYS)) {
+            PlaySoundOnce(editor->sound29E0, DRAG_LOOP_SOUND);
+        } else if (!(KEYS_HELD() & MOVE_KEYS)) {
+            if (editor->sound29E0[4])
+                PlaySoundEffect(editor->soundEffects, DRAG_STOP_SOUND);
+            StopSoundHandle_02005be0(editor->sound29E0, 0);
         }
     }
-    self->lastX = px;
-    self->lastY = py;
-    MoveControlToControl(self->objA, self->objB);
-    switch (self->mode) {
-    case 0xb:
-    case 0x24:
-    case 0x2f:
-    case 0x36: {
-        Entry *src = &self->entries[self->srcIndex];
-        self->entries[self->cur].x = ((self->posX - 0x60) << 12) + src->x;
-        self->entries[self->cur].y = ((self->posY - 0x40) << 12) + src->y;
-        SubmitMicrogameObjectPosition(self->actors, self->cur, self->z, 0);
+    editor->positionSprite.x = spriteX;
+    editor->positionSprite.y = spriteY;
+    MoveControlToControl(&editor->positionControls[2], &editor->positionSprite);
+    switch (editor->state.current) {
+    case 11:
+    case 36:
+    case 47:
+    case 54: {
+        MicrogameObject *reference = &editor->runtime.objects[editor->referenceSprite.object];
+        editor->runtime.objects[editor->object].x = ((editor->areaLeft - AREA_CENTRE_X) << 12) + reference->x;
+        editor->runtime.objects[editor->object].y = ((editor->areaTop - AREA_CENTRE_Y) << 12) + reference->y;
+        SubmitMicrogameObjectPosition(&editor->runtime, editor->object, editor->previewArt, 0);
         break;
     }
     default:
-        SetMicrogameObjectPosAndUpdateOthers(self->actors, self->cur, self->posX << 12, self->posY << 12);
-        SubmitMicrogameObjectPosition(self->actors, self->cur, self->z, 0);
+        SetMicrogameObjectPosAndUpdateOthers(&editor->runtime, editor->object, editor->areaLeft << 12,
+                                             editor->areaTop << 12);
+        SubmitMicrogameObjectPosition(&editor->runtime, editor->object, editor->previewArt, 0);
         break;
     }
-}
 }

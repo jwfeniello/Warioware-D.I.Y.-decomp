@@ -3,12 +3,16 @@
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
 #define SeekControlAnimationToEnd target_0200e360
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
+#define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
 #define SetMasterVolume target_0200620c
 #define SetProfileControlsVisibility target_021e0dd8
 #define SelectProfileMenuItem target_021e0e64
 #define SetControlOffsetY target_0200f53c
 #define ShowControlWithParams target_02012198
+#define gSubBg1 target_021a0b34
 #define gMessageBank target_021a2760
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetMenuMessageTextExpanded target_02043ae4
@@ -20,10 +24,10 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021e2064[], target_020ca010[], target_021a0b20[],
-    target_021a0ad0[], target_021a0b34[], target_021a0b0c[], target_021e212c[],
+    gBgLayers[], gSubBg1[], target_021a0b0c[], target_021e212c[],
     target_021e20bc[], target_021e217c[], target_021e2158[], target_021e218c[],
     gMessageBank[];
-extern MemberCallbackRecord target_021e17a0[], target_020bfc00;
+extern MemberCallbackRecord target_021e17a0[], gNoCallback;
 void LoadTwoResources(u8 *), SetMasterVolume(u8 *, int, int),
     LoadScreenTilemap(u8 *, u8 *, int, int), SetProfileControlsVisibility(u8 *),
     SetControlVisibility(u8 *, int), SelectProfileMenuItem(u8 *, int),
@@ -39,14 +43,14 @@ struct Display {
   u8 skip[0x124];
   unsigned secondary;
 };
-extern "C" Display target_020c94f4;
+extern "C" Display gScreens;
 
 extern "C" void OpenProfileSelectionScreen(u8 *s,
                                                               u8 *control) {
   LoadTwoResources(target_021e2064);
   SetMasterVolume(target_020ca010, 127, 1);
-  volatile Display *d = &target_020c94f4;
-  volatile Display *d2 = &target_020c94f4;
+  volatile Display *d = &gScreens;
+  volatile Display *d2 = &gScreens;
   unsigned flags = d->secondary;
   flags &= ~2;
   flags |= 5;
@@ -54,7 +58,7 @@ extern "C" void OpenProfileSelectionScreen(u8 *s,
   unsigned bits = d2->primary;
   d2->primary = bits & ~12;
   LoadScreenTilemap(target_021a0b20, target_021e212c, 0, 0);
-  LoadScreenTilemap(target_021a0ad0, target_021e20bc, 0, 0);
+  LoadScreenTilemap(gBgLayers, target_021e20bc, 0, 0);
   SetProfileControlsVisibility(s);
   SetControlVisibility(s + 19640, 1);
   SetControlVisibility(s + 20592, 0);
@@ -80,5 +84,5 @@ extern "C" void OpenProfileSelectionScreen(u8 *s,
   SeekControlAnimationToEnd(s + 0x4b48);
   target_021e044c(s, control);
   ShowControlWithParams(s + 0x5438, 1, 16, 1, 1);
-  *(MemberCallbackRecord *)(s + 0x54ec) = target_020bfc00;
+  *(MemberCallbackRecord *)(s + 0x54ec) = gNoCallback;
 }

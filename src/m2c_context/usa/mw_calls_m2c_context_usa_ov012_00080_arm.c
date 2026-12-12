@@ -6,6 +6,7 @@
 #define ReloadSaveAndReturnToMenu ov012_021e6518_usa_context
 #define CopyFromSaveDataBuffer target_0202b2ec
 #define HideTransferPromptControls target_020387d4
+#define gSaveManager target_021a2d24
 #define ResetCursorAndCheckStack target_021e662c
 #define DrawSelectedObjectName_021e7484 target_021e7484
 #define UpdateObjectCapacityDigits target_021e85ec
@@ -23,7 +24,7 @@ typedef s32 M2C_UNK;
  DrawSelectedObjectName_021e7484();
  UpdateObjectCapacityDigits();
 extern M2C_UNK target_0219f010;
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021b5d24;
 extern s32 target_021a2ca8;
 
@@ -38,7 +39,7 @@ void RefreshAndMarkDirtyA(void *arg0, s32 arg1) {
 void RestoreSaveDataBufferSlot0_021e6800(s32 arg0) {
     HideTransferPromptControls((void *) arg0);
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
-    CopyFromSaveDataBuffer(&target_021a2d24, &target_021b5d24, 0);
+    CopyFromSaveDataBuffer(&gSaveManager, &target_021b5d24, 0);
 }
 
 void RefreshCapacityDigitsAndMarkDirty(void *arg0, s32 arg1) {
@@ -52,7 +53,7 @@ void RefreshCapacityDigitsAndMarkDirty(void *arg0, s32 arg1) {
 void ReloadSaveAndReturnToMenu(void *arg0) {
     HideTransferPromptControls(arg0);
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
-    CopyFromSaveDataBuffer(&target_021a2d24, &target_021b5d24, 0);
+    CopyFromSaveDataBuffer(&gSaveManager, &target_021b5d24, 0);
     ResetCursorAndCheckStack(arg0);
 }
 

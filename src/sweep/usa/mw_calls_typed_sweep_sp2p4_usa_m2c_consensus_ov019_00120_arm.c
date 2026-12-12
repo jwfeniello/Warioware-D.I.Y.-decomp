@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StopEditorSoundIfFlagged ov019_021f0454_usa_m2c_consensus_sweep_sp2p4_natural
-#define ConfirmEditorObjectRemoval ov019_021f0be0_usa_m2c_consensus_sweep_sp2p4_natural
+#define PressEditorScrollArrows ov019_021f0be0_usa_m2c_consensus_sweep_sp2p4_natural
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
 #define SetEntryAnimation target_02011960
@@ -32,7 +32,7 @@ void StopEditorSoundIfFlagged(MicrogameEditor *editor, EditorControl *control) {
 /* When `control` is held and the list can scroll: resets the animations of
  * list B controls 9 and 15, plays sound effect 0xD0 and stops sound 0x29E0.
  * (The name does not match what the code does.) */
-void ConfirmEditorObjectRemoval(MicrogameEditor *editor, EditorControl *control) {
+void PressEditorScrollArrows(MicrogameEditor *editor, EditorControl *control) {
     s32 canScroll;
 
     if (((u32) (control->touchState << 25) >> 31) == 0) {  /* CONTROL_HELD */

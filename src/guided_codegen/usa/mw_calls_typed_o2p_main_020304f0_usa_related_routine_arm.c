@@ -1,20 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitBothTrackEntries main_020304f0_usa_related_routine
-#define InitTrackEntries target_0202e688
+#define InitGameSongPatterns main_020304f0_usa_related_routine
+#define InitBlankMusicPattern target_0202e688
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/music.h"
 
- InitTrackEntries();
 
-void InitBothTrackEntries(s32 arg0) {
-    s32 var_r6;
+void InitBlankMusicPattern(MusicPattern *pattern);
 
-    var_r6 = 0;
+/* Makes both patterns of a game's song blank (InitBlankMusicPattern). */
+void InitGameSongPatterns(u8 *game) {
+    int i;
+
+    i = 0;
     do {
-        InitTrackEntries((var_r6 * 0x114) + ((s32)((u8*)arg0+0xb95a)+7));
-        var_r6 += 1;
-    } while (var_r6 < 2);
+        InitBlankMusicPattern(&((MusicSong *)(game + GAME_SONG))->patterns[i]);
+        i += 1;
+    } while (i < GAME_SONG_PATTERNS);
 }

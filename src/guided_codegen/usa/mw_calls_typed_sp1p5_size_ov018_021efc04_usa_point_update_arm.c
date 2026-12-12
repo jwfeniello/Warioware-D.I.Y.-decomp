@@ -4,31 +4,24 @@
 #define RestartControlAnimation target_0200f274
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/music_editor.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+extern MusicCallback target_0220a244[]; /* the scene's callback table */
+void RestartControlAnimation(void *, s32);
+void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, s32, s32, s32);
 
-extern M2C_UNK target_0220a244;
-extern s32 RestartControlAnimation();
-extern s32 ActivateButtonAndPlaySound();
-
-void InitSoundControlPositionAndHide(void *arg0, s32 arg1) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-    s32 temp_r1;
-
-    outgoing_0 = 0;
-    ActivateButtonAndPlaySound((s32) arg0, (void *) arg1, 0U, 1, outgoing_0);
-    RestartControlAnimation(arg0 + 0x38, 8U);
+/* Button handler: restarts the animation of the scene base at 0x38 (8),
+ * installs table handler 7 in callbackEC and sets bit 7 of flags58. */
+void InitSoundControlPositionAndHide(ArrangementScene *scene, MusicWidget *button) {
+    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    RestartControlAnimation(&scene->vtable38, 8);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_0220a244, s32 *, 0x38);
-        point.y = VOL_FIELD(&target_0220a244, s32 *, 0x3C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0xEC)) = point;
+        MusicCallback cb;
+        cb.word[0] = target_0220a244[7].word[0];
+        cb.word[1] = target_0220a244[7].word[1] - 0x70;
+        scene->callbackEC = cb;
     }
-    VOL_FIELD(arg0, u8 *, 0x58) = (u8) (VOL_FIELD(arg0, u8 *, 0x58) | 0x80);
+    scene->flags58 |= 0x80;
 }

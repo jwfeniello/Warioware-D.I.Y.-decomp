@@ -3,6 +3,7 @@
 #define PlaySoundEffect target_02005ba4
 #define SetEntryAnimation target_02011960
 #define GetTouchPosition target_020059b4
+#define gTouchInput target_020c97d8
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
@@ -116,7 +117,7 @@ extern "C" void ComputePlaybackTempoStep(Scene *);
 extern "C" void SetControlPositionAndRefresh(void *, int, s16);
 extern "C" u16 *GetTouchPosition(void *);
 extern "C" Layout target_021e5260;
-extern "C" u8 target_020c97d8[];
+extern "C" u8 gTouchInput[];
 
 extern "C" void HandleRecordPlayerTouch(Scene *self, Obj *obj) {
   int idx = obj->idx;
@@ -180,8 +181,8 @@ extern "C" void HandleRecordPlayerTouch(Scene *self, Obj *obj) {
     p2 = target_021e5260.p18;
     p2.v[1] -= 0x70;
     obj->p5c = p2;
-    self->f54 = GetTouchPosition(target_020c97d8)[0];
-    self->f58 = GetTouchPosition(target_020c97d8)[1];
+    self->f54 = GetTouchPosition(gTouchInput)[0];
+    self->f58 = GetTouchPosition(gTouchInput)[1];
     self->f74 = obj->x;
     self->f78 = obj->y;
     self->slots[idx].mark = 0;

@@ -1,8 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckSelectedSlotsCapacity ov012_021e4f44_usa_CheckSelectedSlotsCapacity
 #define SetAnimationActive target_0200ee2c
+#define gNoCallback target_020bfc00
+#define gSaveManagerHigh target_021cad24
 #define GetFreeObjectTileCount target_0203135c
-#define GetObjectAnimationCapacity target_02031200
+#define CountArtBlocks target_02031200
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
 #define ConfigurePromptWindow_02038514 target_02038514
@@ -10,7 +12,9 @@
 #define RestartControlAnimation target_0200f274
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define gMessageBank target_021a2760
-#define GetObjectTotalCapacity target_02031188
+#define gBgLayers target_021a0ad0
+#define gSaveManager target_021a2d24
+#define CountObjectArtBlocks target_02031188
 #define GetMessageString target_0200c3cc
 #define HasExtendedRuleTime target_02030de4
 #define DrawEditorPromptBackground target_02038ca0
@@ -22,13 +26,13 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021ecd00[], target_020bfc00;
-extern u8 *target_021cb850, target_021cad24[], target_021b5d24[],
-    gMessageBank[], target_021a0ad0[];
-extern u8 target_021a2d24[];
+extern MemberCallbackRecord target_021ecd00[], gNoCallback;
+extern u8 *target_021cb850, gSaveManagerHigh[], target_021b5d24[],
+    gMessageBank[], gBgLayers[];
+extern u8 gSaveManager[];
 extern int target_021a2ca8, target_021a2c98;
-unsigned short GetObjectTotalCapacity(u8 *, int), GetFreeObjectTileCount(u8 *);
-int GetObjectAnimationCapacity(u8 *, int, int), GetMessageString(u8 *, int),
+unsigned short CountObjectArtBlocks(u8 *, int), GetFreeObjectTileCount(u8 *);
+int CountArtBlocks(u8 *, int, int), GetMessageString(u8 *, int),
     HasExtendedRuleTime(u8 *);
 void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int),
     ConfigurePromptWindow_02038514(u8 *, MemberCallbackRecord, MemberCallbackRecord),
@@ -45,7 +49,7 @@ extern "C" void CheckSelectedSlotsCapacity(u8 *scene,
   int needed = 0;
   for (int i = 0; i < 4; i++)
     if ((scene + i)[0x1e828])
-      needed += GetObjectAnimationCapacity(*(u8 **)(target_021cad24 + 0xb2c),
+      needed += CountArtBlocks(*(u8 **)(gSaveManagerHigh + 0xb2c),
                                 target_021a2c98, i);
   if (available >= needed) {
     ActivateButtonAndPlaySound(scene, event, 0, 1, 0);
@@ -63,6 +67,6 @@ extern "C" void CheckSelectedSlotsCapacity(u8 *scene,
     ShowSelectionPromptMessage(scene, 655362, scene + 0x27f8, 0x260);
     MemberCallbackRecord cb = target_021ecd00[45];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(scene, target_020bfc00, cb);
+    ConfigurePromptWindow_02038514(scene, gNoCallback, cb);
   }
 }

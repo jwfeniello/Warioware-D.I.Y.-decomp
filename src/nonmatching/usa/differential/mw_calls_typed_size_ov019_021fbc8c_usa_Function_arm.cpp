@@ -4,6 +4,7 @@
 #define SetEntryAnimation target_02011960
 #define _s32_div_f target_020b3f68
 #define UpdateAnimationTimer target_0200d814
+#define gNoCallback target_020bfc00
 #define SetControlPositionAndRefresh target_0200ef44
 #define SetControlVisibility target_0200ea20
 #define SnapWidgetToAbsolutePosition target_0200ef04
@@ -19,7 +20,7 @@ typedef unsigned int u32;
 extern "C" u8 target_0220c870[];
 extern "C" u8 target_02209c3c[];
 extern "C" u8 target_0220b5e0[];
-extern "C" u32 target_020bfc00[];
+extern "C" u32 gNoCallback[];
 extern "C" void SetControlPositionAndRefresh(void *obj, s32 x, s32 y);
 extern "C" void SetEntryAnimation(void *obj, s32 a, s32 b);
 extern "C" void SetControlVisibility(void *obj, s32 a);
@@ -38,8 +39,8 @@ extern "C" void SaveWidgetPositionAndReset(void *obj);
 
 #define CopyZero(p, off) \
     do { \
-        *(u32 *)((p) + (off)) = target_020bfc00[0]; \
-        *(u32 *)((p) + (off) + 4) = target_020bfc00[1]; \
+        *(u32 *)((p) + (off)) = gNoCallback[0]; \
+        *(u32 *)((p) + (off) + 4) = gNoCallback[1]; \
     } while (0)
 
 extern "C" void ov019_021fbc8c_usa_Function(u8 *p, s32 mode, s32 flag)

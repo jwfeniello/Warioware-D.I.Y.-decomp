@@ -1,60 +1,52 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneTransitionState ov020_021e1e24_usa_UpdateSceneTransitionState
+#define StepPlayResult ov020_021e1e24_usa_UpdateSceneTransitionState
 #define SetupBgWithResource target_02008fc8
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-#include "src/guided_codegen/usa/ov020_scene_step.h"
-typedef unsigned char u8;
-struct Layer {
-  u8 pad[0x64];
-  int value;
-  u8 tail[0x128 - 0x68];
-};
+#include "wwdiy/microgame_play.h"
 extern "C" {
-extern Layer target_020c94f4[2];
-extern ScenePoint target_020bfc00;
-extern int target_020c0b70, target_021a2c44, target_021a2c38;
-extern u8 target_021a0ad0[], target_021a0b20[];
-void CopyTilesWithDefault(u8 *, int, int), SetControlVisibility(u8 *, int),
-    SetupBgWithResource(u8 *, int, u8 *, int, int);
+void QueueCanvasToVram(CanvasSurface *, int, int), SetControlVisibility(void *, int),
+    SetupBgWithResource(BgLayer *, int, void *, int, int);
 }
-extern "C" void
-UpdateSceneTransitionState(SceneStepObject *obj) {
-  u8 *self = (u8 *)obj;
-  if (self[0x411d8]) {
-    obj->slot78();
+
+/* Step PLAY_STEP_RESULT: waits until PLAY_RESULT_START_TICKS after the
+ * microgame's start plus its length, runs updateResult for
+ * PLAY_RESULT_TICKS, then puts the screens back (layer values, the BG
+ * canvas and tiles), stops the command text's callback and moves on to
+ * PLAY_STEP_OUTRO. A lost game costs a life (if any are left); then it
+ * calls onWonLife when a won boss game (or flag6) can give a life back
+ * outside PLAY_MODE_SETS_TO_BOSS, else onWon or onLost. */
+extern "C" void StepPlayResult(MicrogamePlayScene *scene) {
+  MicrogamePlay *play = PLAY(scene);
+  if (play->paused) {
+    scene->whilePaused();
     return;
   }
-  *(int *)(self + 0x411e4) += (target_020c0b70 << 12) / 120;
-  int delta =
-      *(int *)(self + 0x411e4) - ((*(int *)(self + 0x41200) + 125) << 12);
-  if (delta < 0)
+  play->time += PLAY_TICKS_PER_FRAME(gPlayTempo);
+  int time = play->time - ((play->playLength + PLAY_RESULT_START_TICKS) << 12);
+  if (time < 0)
     return;
-  if (delta < 0xa000) {
-    obj->slot57(delta);
+  if (time < PLAY_RESULT_TICKS * PLAY_TICK) {
+    scene->updateResult(time);
     return;
   }
-  target_020c94f4[0].value = 0;
-  target_020c94f4[1].value = 0;
-  CopyTilesWithDefault(self + 0x2558, 52, 0);
-  SetupBgWithResource(target_021a0ad0, 0, self + 0x2618, 0x780, 0x600);
-  SetupBgWithResource(target_021a0b20, 0, self + 0x2618, 0x180, 0x600);
-  *(ScenePoint *)(self + 0x2b18) = target_020bfc00;
-  SetControlVisibility(self + 0x27dc, 0);
-  {
-    ScenePoint p = {target_021e77e0.positions[3].x,
-                    target_021e77e0.positions[3].y - 112};
-    *(ScenePoint *)(self + 0x2760) = p;
-  }
-  if (!self[0xd680] && *(int *)(self + 0x411f4) >= 1)
-    --*(int *)(self + 0x411f4);
-  if (self[0xd680]) {
-    if ((self[0x409b1] || self[0x409b2]) &&
-        *(int *)(self + 0x411f4) < target_021a2c44 && target_021a2c38 != 10)
-      obj->slot60();
+  gScreens[SCREEN_MAIN].unknown64 = 0;
+  gScreens[SCREEN_SUB].unknown64 = 0;
+  QueueCanvasToVram(&play->surfaces[2], GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG, 0);
+  SetupBgWithResource(gBgLayers, 0, play->bgResources[2], 0x780, 0x600);
+  SetupBgWithResource(&gSubBg0, 0, play->bgResources[2], 0x180, 0x600);
+  play->commandText.step = gNoCallback;
+  SetControlVisibility(&play->widget27DC, 0);
+  PLAY_SET_CALLBACK(play->stepList.step, PLAY_STEP_OUTRO);
+  if (!play->runtime.won && play->lives >= 1)
+    --play->lives;
+  if (play->runtime.won) {
+    if ((play->rounds.boss || play->rounds.flag6) && play->lives < gPlayMaxLives &&
+        gPlayMode != PLAY_MODE_SETS_TO_BOSS)
+      scene->onWonLife();
     else
-      obj->slot58();
+      scene->onWon();
   } else
-    obj->slot59();
+    scene->onLost();
 }

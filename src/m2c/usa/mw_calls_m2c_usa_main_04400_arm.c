@@ -6,6 +6,7 @@
 #define ReadU16Value main_020a6360_usa_m2c
 #define ConvertGlobalFloatToDouble main_020a7b3c_usa_m2c
 #define IsWhitespace main_020a67e0_usa_m2c
+#define OSi_ThreadInfo target_021d4680
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
 #define Crc8UpdateTable target_020a6200
@@ -25,7 +26,7 @@ typedef s32 M2C_UNK;
  Crc8UpdateTable();
  target_020a627c();
  RuntimeFloatToDouble();
-extern M2C_UNK target_021d4680;
+extern M2C_UNK OSi_ThreadInfo;
 extern M2C_UNK target_021dddc8;
 extern s32 target_020c8108;
 extern s32 target_021ddd80;
@@ -58,13 +59,13 @@ s32 InitStaticObjectsWithAtExit(M2C_UNK arg0) {
     s32 temp_r4;
 
     if (target_02093d00(&target_021dddc8) == 0) {
-        target_021ddd80 = M2C_FIELD(M2C_FIELD(&target_021d4680, void **, 4), s32 *, 0x6C);
+        target_021ddd80 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), s32 *, 0x6C);
         target_021ddda4 = 1;
-    } else if (target_021ddd80 == M2C_FIELD(M2C_FIELD(&target_021d4680, void **, 4), s32 *, 0x6C)) {
+    } else if (target_021ddd80 == M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), s32 *, 0x6C)) {
         target_021ddda4 += 1;
     } else {
         OS_LockMutex(&target_021dddc8);
-        target_021ddd80 = M2C_FIELD(M2C_FIELD(&target_021d4680, void **, 4), s32 *, 0x6C);
+        target_021ddd80 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), s32 *, 0x6C);
         target_021ddda4 = 1;
     }
     temp_r4 = RegisterAtExit(arg0);

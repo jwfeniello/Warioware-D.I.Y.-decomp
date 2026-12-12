@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferChannelMode ov005_021fded0_usa_UpdateTransferChannelMode
+#define gNoCallback target_020bfc00
 #define GetTransferChannelMode target_0201dc78
 #define GetChannelCurrentState target_0201e16c
 #define ConfigureTransferPrompt target_021fff34
@@ -10,7 +11,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 *target_021a2b34;
-extern MemberCallbackRecord target_02204fa0[], target_020bfc00;
+extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 int GetTransferChannelMode(u8 *), GetChannelCurrentState(u8 *);
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
     PlaySoundEffectAlt(u8 *, int), QueueTransferProfileName(u8 *);
@@ -37,7 +38,7 @@ extern "C" void UpdateTransferChannelMode(u8 *s) {
       MemberCallbackRecord action = target_02204fa0[434];
       action.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)(s + 0x158) = action;
-      *(MemberCallbackRecord *)(s + 0x2588) = target_020bfc00;
+      *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
     }
   } else if (GetChannelCurrentState(channel)) {
     QueueTransferProfileName(s);

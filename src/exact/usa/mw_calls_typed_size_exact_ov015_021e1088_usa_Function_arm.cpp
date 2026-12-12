@@ -3,7 +3,7 @@
 #define FillTilemapRange target_02008e20
 #define GetBoundedSceneEditorEntry target_021e1a48
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define IsSceneRecordSlotFree target_02030b08
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define DrawTileGraphicToLayers target_020169b0
@@ -20,7 +20,7 @@ extern "C" {
 void FillTilemapRange(u8 *a, int b);
 u8 *GetBoundedSceneEditorEntry(u8 *a);
 void InitCanvasSurface(u8 *a, int x, int y);
-void FillBufferRange(u8 *a, int b);
+void FillCanvas(u8 *a, int b);
 int IsSceneRecordSlotFree(u32 a, u32 b);
 void GetSpriteTileOffsetForEngine(u8 *a);
 void DrawTileGraphicToLayers(u8 *a, int x, int y, int c, int d, int e, int f);
@@ -49,7 +49,7 @@ extern "C" void DrawRuleBackgroundPreview(u8 *o)
     FillTilemapRange(bg, 0x5080);
     r = GetBoundedSceneEditorEntry(o);
     InitCanvasSurface(o + 0x12500, S16(r, 0x10) / 8, S16(r, 0x12) / 8);
-    FillBufferRange(o + 0x12500, 0);
+    FillCanvas(o + 0x12500, 0);
     u32 *gp = &target_021cb850;
     int fail = IsSceneRecordSlotFree(*gp, target_020c0b68) == 0;
     if (fail) {

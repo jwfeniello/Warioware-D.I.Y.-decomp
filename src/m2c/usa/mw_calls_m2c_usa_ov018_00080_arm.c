@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenPromptWithModeFlag_021e77bc ov018_021e77bc_usa_m2c
-#define MarkField10Dirty_021e9708 ov018_021e9708_usa_m2c
+#define MarkSoundEditorSceneDirty ov018_021e9708_usa_m2c
 #define ChangeSceneAndSetFlag ov018_021e9718_usa_m2c
 #define SetSceneDirtyFlag target_020022b0
 #define RequestSceneMode target_02002298
@@ -33,7 +33,7 @@ void OpenPromptWithModeFlag_021e77bc(NoteEditor *editor, MusicWidget *widget) {
 }
 
 /* Calls SetSceneDirtyFlag on the scene manager. */
-void MarkField10Dirty_021e9708(NoteEditor *editor) {
+void MarkSoundEditorSceneDirty(NoteEditor *editor) {
     SetSceneDirtyFlag(editor->sceneManager);
 }
 

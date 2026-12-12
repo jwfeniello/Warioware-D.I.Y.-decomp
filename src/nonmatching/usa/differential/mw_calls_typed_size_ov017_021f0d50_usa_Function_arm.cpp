@@ -1,13 +1,15 @@
 ﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BuildTextToolImage ov017_021f0d50_usa_Function
 #define NNS_G2dFontGetCharWidthsFromIndex target_0208a060
 #define FillWords_02095524 target_02095524
 #define GetMessageString target_0200c3cc
 #define NNS_G2dFontFindGlyphIndex target_0208a018
-#define FillBufferRange target_01ff8398
-#define FillTileRect target_01ff842c
+#define FillCanvas target_01ff8398
+#define FillCanvasRect target_01ff842c
 #define GetFrameData target_021f1290
 #define SetCanvasPixel target_01ff89bc
 #define gMessageBank target_021a2760
+#define gGraphicsEditTarget target_021a2c94
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -24,8 +26,8 @@ typedef int (*StepFn)(int *);
 extern "C" void FillWords_02095524(int, void *, int);
 extern "C" int GetMessageString(void *, int);
 extern "C" int NNS_G2dFontFindGlyphIndex(void *, int);
-extern "C" void FillBufferRange(void *, int);
-extern "C" void FillTileRect(void *, int, int, int, int, int);
+extern "C" void FillCanvas(void *, int);
+extern "C" void FillCanvasRect(void *, int, int, int, int, int);
 extern "C" u8 *GetFrameData(void *, int);
 extern "C" s8 *NNS_G2dFontGetCharWidthsFromIndex(void *, int);
 extern "C" void SetCanvasPixel(void *, int, int, int);
@@ -33,11 +35,11 @@ extern "C" u8 target_021ff932[];
 extern "C" u8 gMessageBank[];
 extern "C" u8 target_021ff958[];
 extern "C" s32 target_021ff8f0[4];
-extern "C" s32 target_021a2c94;
+extern "C" s32 gGraphicsEditTarget;
 
 static inline u8 *hdr(u8 *obj) { return *(u8 **)(*(u8 **)obj + 8); }
 
-extern "C" void ov017_021f0d50_usa_Function(u8 *self, int arg) {
+extern "C" void BuildTextToolImage(u8 *self, int arg) {
   u8 *d = self + 0x1d000;
   u16 sl = *(u16 *)(target_021ff932 + I32(d, 0xe34) * 6 + I32(d, 0xe38) * 2);
   U16(self, 0x1de50) = sl;
@@ -56,8 +58,8 @@ extern "C" void ov017_021f0d50_usa_Function(u8 *self, int arg) {
   for (int i = 0; i < S16(self, 0x1de20); i++)
     ((StepFn)I32(obj, 4))(&st);
   int ch = NNS_G2dFontFindGlyphIndex(obj, ((StepFn)I32(obj, 4))(&st));
-  FillBufferRange(self + 0x2574, 0);
-  FillTileRect(self + 0x2574, 4, 4, 0x18, 0x18, target_021ff958[d[0xe3c] - 1]);
+  FillCanvas(self + 0x2574, 0);
+  FillCanvasRect(self + 0x2574, 4, 4, 0x18, 0x18, target_021ff958[d[0xe3c] - 1]);
   if (ch != 0xffff) {
     u8 *bits = GetFrameData(obj, ch);
     int h = NNS_G2dFontGetCharWidthsFromIndex(obj, ch)[2];
@@ -107,7 +109,7 @@ extern "C" void ov017_021f0d50_usa_Function(u8 *self, int arg) {
           int rowoff = sl * row;
           base[r8 + rowoff] = d[0xe3c];
           SetCanvasPixel(self + 0x2574, sy + r8, sx + fp, d[0xe3c]);
-          if (target_021a2c94 == 2) {
+          if (gGraphicsEditTarget == 2) {
             s32 n[4];
             n[0] = target_021ff8f0[0];
             n[1] = target_021ff8f0[1];

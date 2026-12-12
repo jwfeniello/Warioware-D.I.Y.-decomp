@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshMenuCategorySlots ov002_021e5704_usa_native_null
+#define gScreens target_020c94f4
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define LoadTileResourceAt target_02008fac
 #define ComputeWidgetAbsoluteBounds target_021e5650
@@ -18,7 +19,7 @@ typedef s32 M2C_UNK;
 
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" M2C_UNK target_020c94f4;
+extern "C" M2C_UNK gScreens;
 extern "C" M2C_UNK target_021a0af8;
 extern "C" M2C_UNK target_021a0b0c;
 extern "C" s32 QueueCanvasToVramDmaCopy(...);
@@ -33,10 +34,10 @@ extern "C" s32 SetMenuEntryAnimationState(...);
 
 extern "C" void RefreshMenuCategorySlots(void *arg0, void *arg1) {
     ComputeWidgetAbsoluteBounds(arg0, (s32) arg1);
-    M2C_FIELD(&target_020c94f4, s32 *, 0xAC) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xB0) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x8C) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x90) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xAC) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xB0) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x8C) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x90) = 0;
     LoadTileResourceAt(&target_021a0af8, 0, &target_021a0b0c);
     QueueCanvasToVramDmaCopy((void *) ((target_021a2bdc * 0x28) + (s32) (((u8 *)arg0) + 0x2598)), 0x16, 0, 0, 0x4000);
     M2C_FIELD(arg1, Callback *, 0x5C) = 0;

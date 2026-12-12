@@ -3,12 +3,13 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define AlignStageScoreDigits target_021eb9d0
+#define gScreens target_020c94f4
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c94f4[], target_021a0af8[], target_021a0b48[];
+extern u8 gScreens[], target_021a0af8[], target_021a0b48[];
 extern void *target_021ed2e0[], *target_021ed2c8[];
 extern const short target_021ec928[];
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, int),

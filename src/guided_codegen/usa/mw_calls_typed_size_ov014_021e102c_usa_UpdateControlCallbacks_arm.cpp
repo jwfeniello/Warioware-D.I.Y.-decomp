@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateControlCallbacks_021e102c ov014_021e102c_usa_UpdateControlCallbacks
+#define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
 #define StartScreenFadeOnce target_02005f30
 #define CheckFileExistsWhenIdle target_0200604c
@@ -19,10 +20,10 @@ int IsSceneEnabled();
 }
 extern "C" void UpdateControlCallbacks_021e102c(u8 *editor,
                                                           u8 *control) {
-  *(MemberCallbackRecord *)(control + 0xb4) = target_020bfc00;
+  *(MemberCallbackRecord *)(control + 0xb4) = gNoCallback;
   int result40 = GetMessageString(gMessageBank, 1703937);
   SizePromptToText(editor, editor + 0x2604, result40, 640, 1, 11, 12, 20);
-  ConfigurePromptWindow_02038514(editor, target_020bfc00, target_020bfc00);
+  ConfigurePromptWindow_02038514(editor, gNoCallback, gNoCallback);
   int result160 = CheckFileExistsWhenIdle(target_020ca010, 24);
   int result164 = IsSceneEnabled();
   if (result164 != 0) {

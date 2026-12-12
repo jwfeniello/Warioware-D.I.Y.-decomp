@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HideTransferPromptControls main_020387d4_usa_point_update
 #define SetControlVisibility target_0200ea20
+#define gSceneSteps target_020c1478
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,7 +11,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-extern M2C_UNK target_020c1478;
+extern M2C_UNK gSceneSteps;
 extern s32 SetControlVisibility();
 
 void HideTransferPromptControls(s32 arg0) {
@@ -32,8 +33,8 @@ void HideTransferPromptControls(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x1A8) = 0;
     {
         struct Point { s32 x, y; } point;
-        point.x = M2C_FIELD(&target_020c1478, s32 *, 0x38);
-        point.y = M2C_FIELD(&target_020c1478, s32 *, 0x3C) - 0x70;
+        point.x = M2C_FIELD(&gSceneSteps, s32 *, 0x38);
+        point.y = M2C_FIELD(&gSceneSteps, s32 *, 0x3C) - 0x70;
         *(struct Point *)&(M2C_FIELD(arg0, s32 *, 0x1F8)) = point;
     }
 }

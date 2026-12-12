@@ -1,22 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetSelectionAndUpdate ov018_021e8f04_usa_angr
+#define StartKeyboardTouch ov018_021e8f04_usa_angr
 #define PlayTouchedKeyboardNote target_021e8f2c
 /* NAMES END */
-typedef unsigned int u32;
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 
-typedef _Bool bool;
-typedef struct st_21e8f04_0 {
-    char padding_0[178012];
-    unsigned int field_2b75c;
-} st_21e8f04_0;
+extern void PlayTouchedKeyboardNote(NoteEditor *, MusicWidget *);
 
-extern void PlayTouchedKeyboardNote(void *, void *);
-
-void ResetSelectionAndUpdate(st_21e8f04_0 *a0, void* a1)
+/* Probably the touch-down handler of the keyboard: forgets the last played
+ * key (lastTouchedNote = -1) so that PlayTouchedKeyboardNote plays the
+ * touched key even if it was the last one. */
+void StartKeyboardTouch(NoteEditor *editor, MusicWidget *keyboard)
 {
-    a0->field_2b75c = 0xffffffff;
-    PlayTouchedKeyboardNote(a0, a1);
-    return;
+    editor->lastTouchedNote = -1;
+    PlayTouchedKeyboardNote(editor, keyboard);
 }
-

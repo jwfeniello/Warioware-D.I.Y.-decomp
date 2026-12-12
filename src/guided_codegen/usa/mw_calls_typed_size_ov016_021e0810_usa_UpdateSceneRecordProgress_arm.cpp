@@ -3,11 +3,12 @@
 #define GetScenePromptConfig target_0203a2dc
 #define GetSceneRecordProgress target_0202a4b4
 #define SetSceneRecordProgress target_0202a4a0
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern int target_021cc990[], target_021a2c90;
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 int GetSceneRecordProgress(u8 *, int, int);
 void SetSceneRecordProgress(u8 *, int, int, u8), GetScenePromptConfig(u8 *, int);
 }
@@ -18,7 +19,7 @@ struct Flags {
 
 extern "C" void UpdateSceneRecordProgress(u8 *s) {
   int *state = target_021cc990;
-  u8 *data = target_021a2d24;
+  u8 *data = gSaveManager;
   int stage = state[58];
   if (GetSceneRecordProgress(data, state[56], state[57]) < stage + 2)
     SetSceneRecordProgress(data, state[56], state[57], state[58] + 2);

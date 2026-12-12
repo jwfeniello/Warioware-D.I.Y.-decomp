@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DecrementCurrentEditorCounter ov017_021e93ec_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p
-#define IncrementCurrentEditorCounter ov017_021e944c_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p
+#define PreviousToolListPage ov017_021e93ec_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p
+#define NextToolListPage ov017_021e944c_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p
 #define ApplyGraphicsListSelection target_021e94ac
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,7 +14,7 @@ extern s32 ApplyGraphicsListSelection();
 
 /* Page button: moves the option list of the current tool (stamp, text or
  * any other) one page back, then redraws it. */
-void DecrementCurrentEditorCounter(GraphicsEditor *editor, s32 button) {
+void PreviousToolListPage(GraphicsEditor *editor, s32 button) {
     switch (editor->toolGroup.selected) {
     case GRAPHICS_TOOL_STAMP:
         editor->stampPage--;
@@ -30,7 +30,7 @@ void DecrementCurrentEditorCounter(GraphicsEditor *editor, s32 button) {
 }
 
 /* The same one page forward. */
-void IncrementCurrentEditorCounter(GraphicsEditor *editor, s32 button) {
+void NextToolListPage(GraphicsEditor *editor, s32 button) {
     switch (editor->toolGroup.selected) {
     case GRAPHICS_TOOL_STAMP:
         editor->stampPage++;

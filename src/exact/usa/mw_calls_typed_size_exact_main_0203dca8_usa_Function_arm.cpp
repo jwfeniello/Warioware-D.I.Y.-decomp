@@ -1,7 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleKeyboardKeyTouch_0203dca8 main_0203dca8_usa_Function
+#define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define GetMenuItemPositionY target_020402fc
 #define GetKeyboardKeyXPosition target_02040340
 #define UpdateAnimationTimer target_0200d814
@@ -10,7 +12,7 @@
 #define SetWidgetPosition target_0200e560
 #define DynamicCast target_020b6384
 #define SetControlPositionAndRefresh target_0200ef44
-#define ApplySpriteOnce target_02005bbc
+#define PlaySoundOnce target_02005bbc
 #define PositionKeyboardKeyControl target_0203ff2c
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
@@ -23,9 +25,9 @@ typedef unsigned int u32;
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
 
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 extern u8 target_020c1bf4[];
-extern u8 target_020bfc00[];
+extern u8 gNoCallback[];
 extern u8 target_020c0544[];
 extern u8 target_020c0588[];
 s32 GetMenuItemPositionY(u8 *self, s32 rem, s32 quot);
@@ -38,7 +40,7 @@ void SetWidgetPosition(u8 *obj, s32 x, s32 y);
 u8 *DynamicCast(u8 *obj, void *src, void *dst, s32 off);
 void SetControlVisibility(u8 *p, s32 v);
 void SetControlPositionAndRefresh(u8 *p, s32 a, s32 b);
-void ApplySpriteOnce(u8 *p, s32 v);
+void PlaySoundOnce(u8 *p, s32 v);
 void PositionKeyboardKeyControl(u8 *self, s32 idx);
 void target_0203ed90(u8 *self);
 void PlaySoundEffect(u8 *p, s32 v);
@@ -95,11 +97,11 @@ extern "C" void HandleKeyboardKeyTouch_0203dca8(u8 *self, u8 *obj)
             F(obj, s16, 0x16) = y;
         }
         s32 c = obj[0x1e];
-        s32 px = GetTouchHistoryEntry(target_020c97d8, c)[0];
-        s32 py = GetTouchHistoryEntry(target_020c97d8, c)[1];
+        s32 px = GetTouchHistoryEntry(gTouchInput, c)[0];
+        s32 py = GetTouchHistoryEntry(gTouchInput, c)[1];
         SetWidgetPosition(obj, px, py);
         F(obj, Pair, 0x5c) = F(target_020c1bf4, Pair, 0xc0);
-        F(obj, Pair, 0xb4) = F(target_020bfc00, Pair, 0);
+        F(obj, Pair, 0xb4) = F(gNoCallback, Pair, 0);
         u8 *p = obj;
         if (p != 0) {
             p = DynamicCast(p, target_020c0544, target_020c0588, -1);
@@ -107,7 +109,7 @@ extern "C" void HandleKeyboardKeyTouch_0203dca8(u8 *self, u8 *obj)
         F(p, u16, 0x164) = (F(p, u16, 0x164) & ~0xc00) | 0xc00;
         SetControlVisibility(self + 0x8694, idx != F(self, s32, 0x9998) * 0x12);
         SetControlPositionAndRefresh(self + 0x8694, a, b);
-        ApplySpriteOnce(self + 0x99b8, 0xe9);
+        PlaySoundOnce(self + 0x99b8, 0xe9);
     }
     PositionKeyboardKeyControl(self, idx);
     TAIL(self)->f9a8 = 0;

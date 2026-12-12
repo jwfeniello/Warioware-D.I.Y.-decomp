@@ -3,10 +3,11 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
-#define SetRect_0203734c target_0203734c
+#define NNS_G2dTextCanvasInit target_0203734c
 #define DrawOrientedText target_020175e4
-#define DrawGlyphWithDefault target_01ff8724
+#define CopyCanvasToVram target_01ff8724
 #define GetSpriteTileNumber target_0200aa84
+#define gFont target_021a0a38
 #define DrawSpriteText_0203753c target_0203753c
 #define SetEntryAnimation target_02011960
 #define ConstructImageBuffer target_01ff81c4
@@ -17,14 +18,14 @@
 typedef unsigned char u8;
 typedef void (*Clear)(u8 *, int);
 extern "C" {
-extern u8 target_021a0a38[], target_021a0a30[];
+extern u8 gFont[], target_021a0a30[];
 void DrawSpriteText_0203753c(u8 *, u8 *), NNS_G2dCharCanvasInitForOBJ1D(u8 *, u8 *, int, int, int),
-    SetRect_0203734c(u8 *, u8 *, u8 *, int, int),
+    NNS_G2dTextCanvasInit(u8 *, u8 *, u8 *, int, int),
     DrawOrientedText(u8 *, int, int, int, int, u8 *),
     SetSpriteAnimationIndex(u8 *, short), SetControlVisibility(u8 *, int),
     SetEntryAnimation(u8 *, int, int), ConstructImageBuffer(u8 *),
     InitCanvasSurface(u8 *, int, int), FormatRecordLabelText(u8 *, u8 *, int),
-    DrawGlyphWithDefault(u8 *, int, int), DestructImageBuffer(u8 *);
+    CopyCanvasToVram(u8 *, int, int), DestructImageBuffer(u8 *);
 int GetSpriteTileNumber(u8 *);
 }
 
@@ -37,7 +38,7 @@ extern "C" void DrawRecordCardLabels(u8 *s) {
   NNS_G2dCharCanvasInitForOBJ1D(outer, (u8 *)0x6600000 + t * 128, 8, 2, 4);
   (*(Clear **)(outer + 20))[1](outer, 0);
   u8 context[16];
-  SetRect_0203734c(context, outer, target_021a0a38, 0, 1);
+  NNS_G2dTextCanvasInit(context, outer, gFont, 0, 1);
   rec = *(u8 **)(s + 0x11fb0);
   rec[0x5a] = 0;
   DrawOrientedText(context, 32, 9, 1, 0x212, rec + 0x48);
@@ -59,13 +60,13 @@ extern "C" void DrawRecordCardLabels(u8 *s) {
     NNS_G2dCharCanvasInitForOBJ1D(inner, *(u8 **)(buffer + 4), 8, 4, 4);
     (*(Clear **)(inner + 20))[1](inner, 0);
     u8 label[16];
-    SetRect_0203734c(label, inner, target_021a0a30, 0, 2);
+    NNS_G2dTextCanvasInit(label, inner, target_021a0a30, 0, 2);
     rec = *(u8 **)(s + 0x11fb0);
     rec[0x47] = 0;
     u8 text[256];
     FormatRecordLabelText(text, rec + 0x35, 1);
     DrawOrientedText(label, 32, 16, 14, 0x412, text);
-    DrawGlyphWithDefault(buffer, 40, tile * 128);
+    CopyCanvasToVram(buffer, 40, tile * 128);
     SetControlVisibility(s + 0xedfc, 1);
     DestructImageBuffer(buffer);
   } else
@@ -74,5 +75,5 @@ extern "C" void DrawRecordCardLabels(u8 *s) {
   int group = *(int *)((s + row * 4) + 0x11c44);
   u8 *item = s + group * 8;
   int slot = *(int *)(item + 0x11388) * 18 + *(int *)(item + 0x1138c);
-  DrawGlyphWithDefault(s + 0x17418 + slot * 40, 36, 0x3000);
+  CopyCanvasToVram(s + 0x17418 + slot * 40, 36, 0x3000);
 }

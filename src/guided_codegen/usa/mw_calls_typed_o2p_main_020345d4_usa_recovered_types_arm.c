@@ -1,45 +1,47 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CountSceneChildAnimationFrames main_020345d4_usa_recovered_types
+#define CountMicrogameObjectOams main_020345d4_usa_recovered_types
 #define IsObjectSlotUsed target_02030964
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame_engine.h"
 typedef int s32;
-typedef unsigned char u8;
-
-typedef unsigned char uchar;
-typedef int bool;
-typedef unsigned char undefined;
 
 extern s32 IsObjectSlotUsed();
-extern u8 GetObjectAnimationByte();
+extern u8 GetObjectSize();   /* the art size n */
 
-int CountSceneChildAnimationFrames(undefined *arg0)
+/* 48 x 48 art takes four OBJs (BuildObjectSpriteAttributes). */
+#define OAMS_48 4
+
+/* Counts the OAM entries the game's objects take: for every used object
+ * four for 48 x 48 art, else one, plus extraOams. 0 without a game.
+ * AnimateSceneChildSprites shows only as many particles as are left of
+ * DISPLAY_OAM_BUDGET. */
+int CountMicrogameObjectOams(MicrogameDisplay *display)
 
 {
-  uchar uVar1;
-  int iVar2;
-  int iVar3;
-  int arg1;
-  
-  if (*(int *)(arg0 + 4) == 0) {
+  u8 artSize;
+  int used;
+  int count;
+  int object;
+
+  if (display->game == 0) {
     return 0;
   }
-  iVar3 = 0;
-  arg1 = 0;
+  count = 0;
+  object = 0;
   do {
-    iVar2 = IsObjectSlotUsed(*(int *)(arg0 + 4),arg1);
-    if (iVar2 != 0) {
-      uVar1 = GetObjectAnimationByte(*(int *)(arg0 + 4),arg1);
-      if (uVar1 == '\x02') {
-        iVar3 = iVar3 + 4;
+    used = IsObjectSlotUsed(display->game,object);
+    if (used != 0) {
+      artSize = GetObjectSize(display->game,object);
+      if (artSize == DISPLAY_ART_SIZE_48) {
+        count = count + OAMS_48;
       } else {
-        iVar3 = iVar3 + 1;
+        count = count + 1;
       }
-      iVar3 = iVar3 + *(int *)(arg0 + 0x117c);
+      count = count + display->extraOams;
     }
-    arg1 = arg1 + 1;
-  } while (arg1 < 0xf);
-  return iVar3;
+    object = object + 1;
+  } while (object < MICROGAME_OBJECTS);
+  return count;
 }

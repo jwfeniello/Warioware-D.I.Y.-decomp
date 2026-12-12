@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetMenuEntryStatus main_0202a478_usa_game_accessor
+#define SetItemStatus main_0202a478_usa_game_accessor
 /* NAMES END */
-struct Grid { unsigned char reserved[0x950]; unsigned char cells[][95]; };
+#include "wwdiy/save.h"
 
-void SetMenuEntryStatus(struct Grid *state, int row, int column, unsigned char value) {
-    state->cells[row][column] = value;
+/* Sets the status (ITEM_*) of built-in item `item` of kind `kind`. */
+void SetItemStatus(SaveRecord *save, int kind, int item, unsigned char status) {
+    save->itemStatus[kind][item] = status;
 }

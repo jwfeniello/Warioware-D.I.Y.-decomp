@@ -6,8 +6,8 @@
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
-#define DrawGlyphWithDefault target_01ff8724
+#define FillCanvas target_01ff8398
+#define CopyCanvasToVram target_01ff8724
 #define FillTilemapRange target_02008e20
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetEntryAnimation target_02011960
@@ -17,9 +17,10 @@
 #define RenderObjectThumbnail target_021e75e4
 #define UpdateObjectCapacityAnimation target_021e94fc
 #define UpdateSlotCountDigits target_021e95a0
+#define gBgLayers target_021a0ad0
 #define GetSpriteTileNumber target_0200aa84
-#define GetObjectNameString target_02031018
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtName target_02031018
+#define GetObjectArtFrameCount target_02031458
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -30,8 +31,8 @@ typedef s32 M2C_UNK;
 M2C_UNK ConstructImageBuffer();
 M2C_UNK DestructImageBuffer();
 M2C_UNK InitCanvasSurface();
-M2C_UNK FillBufferRange();
-M2C_UNK DrawGlyphWithDefault();
+M2C_UNK FillCanvas();
+M2C_UNK CopyCanvasToVram();
 M2C_UNK FillTilemapRange();
 M2C_UNK SetControlVisibility();
 M2C_UNK MoveWidgetToAbsolutePositionAlt();
@@ -44,13 +45,13 @@ M2C_UNK target_021e896c();
 M2C_UNK UpdateObjectCapacityAnimation();
 M2C_UNK UpdateSlotCountDigits();
 extern M2C_UNK *target_021cb850;
-extern M2C_UNK target_021a0ad0;
+extern M2C_UNK gBgLayers;
 extern M2C_UNK gMessageBank;
 extern s32 target_021a2c98;
 s32 GetSpriteTileNumber();
 s32 GetMessageString();
-s32 GetObjectNameString();
-s32 GetObjectAnimationByte16();
+s32 GetObjectArtName();
+s32 GetObjectArtFrameCount();
 
 void ov012_021e4c38_usa_packed_v0(void *arg0) {
     struct PackedBits7_1 { unsigned char : 7; unsigned char value : 1; };
@@ -67,21 +68,21 @@ void ov012_021e4c38_usa_packed_v0(void *arg0) {
     DrawEditorPromptBackground(arg0, arg0 + 0x2578, GetMessageString(&gMessageBank, 0xA0017));
     ConstructImageBuffer(&sp4);
     InitCanvasSurface(&sp4, 4, 4);
-    FillBufferRange(&sp4, 0);
+    FillCanvas(&sp4, 0);
     temp_r6 = M2C_FIELD(arg0, u8 *, 0x5EC8);
     var_r7 = 0;
     temp_r5 = arg0 + 0x64A4;
     do {
-        temp_r0 = GetObjectAnimationByte16(target_021cb850, (s32) temp_r6, var_r7);
+        temp_r0 = GetObjectArtFrameCount(target_021cb850, (s32) temp_r6, var_r7);
         if (temp_r0 >= 1) {
             var_r9 = 1;
         } else {
             var_r9 = 0;
         }
         if (var_r9 != 0) {
-            DrawSpriteText_020376c4(((var_r7 + 8) * 0x170) + (s32) temp_r5, GetObjectNameString(target_021cb850, temp_r6, var_r7), 0xE);
+            DrawSpriteText_020376c4(((var_r7 + 8) * 0x170) + (s32) temp_r5, GetObjectArtName(target_021cb850, temp_r6, var_r7), 0xE);
             RenderObjectThumbnail(arg0, target_021cb850, &sp4, temp_r6, var_r7);
-            DrawGlyphWithDefault(&sp4, 0x18, GetSpriteTileNumber(((var_r7 + 4) * 0x170) + (s32) temp_r5 + 0xC8) << 7);
+            CopyCanvasToVram(&sp4, 0x18, GetSpriteTileNumber(((var_r7 + 4) * 0x170) + (s32) temp_r5 + 0xC8) << 7);
         }
         SetControlVisibility((void *) ((var_r7 * 0x170) + (s32) temp_r5), var_r9);
         SetControlVisibility((void *) (((var_r7 + 4) * 0x170) + (s32) temp_r5), var_r9);
@@ -104,7 +105,7 @@ void ov012_021e4c38_usa_packed_v0(void *arg0) {
     SetControlVisibility(arg0 + 0x63CC, 1);
     target_021e896c(arg0, target_021a2c98, 1);
     MoveWidgetToAbsolutePositionAlt(arg0 + 0xD6F4, 8, 0, 8, 4);
-    FillTilemapRange(&target_021a0ad0, 0);
+    FillTilemapRange(&gBgLayers, 0);
     SetModeIfChanged(arg0 + 0x22E4, GetMessageString(&gMessageBank, 0xB0002));
     DestructImageBuffer(&sp4);
 }

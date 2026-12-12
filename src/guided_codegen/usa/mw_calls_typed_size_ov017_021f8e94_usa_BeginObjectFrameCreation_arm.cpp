@@ -1,61 +1,73 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginObjectFrameCreation ov017_021f8e94_usa_BeginObjectFrameCreation
+#define gGraphicsMenuObject target_021a2c64
+#define CreateObjectAnimation target_0202ed94
+#define gSaveManagerHigh target_021cad24
+#define gGraphicsMenuAnimation target_021a2ba0
+#define gNoCallback target_020bfc00
 #define GetFreeObjectTileCount target_0203135c
 #define GetObjectFrameTileCount target_0203127c
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtFrameCount target_02031458
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
 #define ConfigurePromptWindow_02038514 target_02038514
-#define CreateObjectAnimation target_0202ed94
 #define ActivateButtonAndPlaySound target_02037bd4
-#define SquarePlusOne16 target_02031868
-#define SetFrameCopySprite_021ff414 target_021ff414
-#define RestartControlAnimation target_0200f274
-#define SetObjectCapacitySprite_021ff348 target_021ff348
-#define SetAnimationActive target_0200ee2c
-#define SetAnimationCallback target_0200ee5c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern u8 target_021cad24[];
-extern int target_021a2c64, target_021a2ba0;
-extern MemberCallbackRecord target_02205524[], target_020bfc00;
+extern GraphicsAppState gSaveManagerHigh;
+extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
+/* The object screen's callback table and the empty callback. */
+extern MemberCallbackRecord target_02205524[], gNoCallback;
 unsigned short GetFreeObjectTileCount(u8 *), GetObjectFrameTileCount(u8 *, int);
-int GetObjectAnimationByte16(u8 *, int, int), SquarePlusOne16(int);
-void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int),
-    ConfigurePromptWindow_02038514(u8 *, MemberCallbackRecord, MemberCallbackRecord),
-    CreateObjectAnimation(u8 *, int, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    SetFrameCopySprite_021ff414(u8 *, int), RestartControlAnimation(u8 *, int),
-    SetObjectCapacitySprite_021ff348(u8 *, int), SetAnimationActive(u8 *, int),
-    SetAnimationCallback(u8 *, int, MemberCallbackRecord),
-    MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int);
+int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 when empty */
+void PlaySoundEffect(GraphicsSound *, int),
+    ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
+    ConfigurePromptWindow_02038514(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    CreateObjectAnimation(u8 *, int, int),
+    ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int);
 }
 
-extern "C" void BeginObjectFrameCreation(u8 *scene,
-                                                            u8 *button) {
-  u8 **owner = (u8 **)(target_021cad24 + 0xb2c);
-  if (!GetObjectAnimationByte16(*owner, target_021a2c64, *(int *)(scene + 0xfbd0))) {
-    u8 *save = *owner;
-    unsigned needed = GetObjectFrameTileCount(save, target_021a2c64);
+/* Entries of the callback table. */
+#define CALLBACK_ANIMATE_FRAME_CREATION 85 /* AnimateFrameCreationCost */
+#define CALLBACK_REFRESH_VIEW 86            /* RefreshGraphicsView */
+#define PROMPT_NO_ROOM_FOR_FRAME 0x100003
+#define SOUND_REFUSE 3
+
+/* Press handler (table entry 95). When the chosen animation is empty and
+ * one frame of the object does not fit the free object tiles, refuses:
+ * sound 3 and prompt 0x100003, closed with RefreshGraphicsView. Otherwise
+ * makes the chosen animation the current one, creates it
+ * (CreateObjectAnimation), presses the button and starts
+ * AnimateFrameCreationCost as the per-frame callback from timer 0, with
+ * the scene busy. */
+extern "C" void BeginObjectFrameCreation(GraphicsObjectMenu *menu,
+                                                            GraphicsWidget *button) {
+  u8 **game = &gSaveManagerHigh.game;
+  if (!GetObjectArtFrameCount(*game, gGraphicsMenuObject, menu->animation)) {
+    u8 *save = *game;
+    unsigned needed = GetObjectFrameTileCount(save, gGraphicsMenuObject);
+    /* kept as a bool: a direct comparison in the if compiles differently */
     bool enough = (needed <= GetFreeObjectTileCount(save)) ? 1 : 0;
     if (!enough) {
-      PlaySoundEffect(scene + 0x2668, 3);
-      ShowSelectionPromptMessage(scene, 0x100003, scene + 0x2604, 512);
-      MemberCallbackRecord cb = target_02205524[86];
+      PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
+      ShowSelectionPromptMessage(menu, PROMPT_NO_ROOM_FOR_FRAME, &menu->tilemaps[1], 512);
+      MemberCallbackRecord cb = target_02205524[CALLBACK_REFRESH_VIEW];
       cb.encodedThisAdjustment -= 112;
-      ConfigurePromptWindow_02038514(scene, target_020bfc00, cb);
+      ConfigurePromptWindow_02038514(menu, gNoCallback, cb);
       return;
     }
   }
-  int frame = *(int *)(scene + 0xfbd0);
-  target_021a2ba0 = frame;
-  CreateObjectAnimation(*owner, target_021a2c64, frame);
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
-  *(int *)(scene + 68) = 0;
-  MemberCallbackRecord cb = target_02205524[85];
+  int animation = menu->animation;
+  gGraphicsMenuAnimation = animation;
+  CreateObjectAnimation(*game, gGraphicsMenuObject, animation);
+  ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+  menu->controlTimer = 0;
+  MemberCallbackRecord cb = target_02205524[CALLBACK_ANIMATE_FRAME_CREATION];
   cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(scene + 148) = cb;
-  scene[88] |= 128;
+  *(MemberCallbackRecord *)&menu->updateCallback = cb;
+  menu->controlFlags |= GRAPHICS_SCENE_BUSY;
 }

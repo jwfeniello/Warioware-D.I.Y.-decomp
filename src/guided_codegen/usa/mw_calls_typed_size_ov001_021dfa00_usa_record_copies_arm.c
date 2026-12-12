@@ -1,7 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadSceneTilesWithAnimation ov001_021dfa00_usa_record_copies
-#define CopyTilesWithDefault target_01ff87cc
+#define gScreens target_020c94f4
+#define gNoCallback target_020bfc00
+#define gSubBg1 target_021a0b34
+#define QueueCanvasToVram target_01ff87cc
 #define LoadTileResourceAt target_02008fac
 #define SetAnimationCallback target_0200ee5c
 /* NAMES END */
@@ -216,12 +219,12 @@ struct Data_func_ov001_021dfa00_arg1 {
 typedef struct {
   u32 word[2];
 } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_021e0580;
 extern s32 target_021a2b88;
-extern struct Data_func_02003b50_arg0 target_020c94f4;
-extern struct Data_func_02008ddc_arg0 target_021a0b34;
-void CopyTilesWithDefault();
+extern struct Data_func_02003b50_arg0 gScreens;
+extern struct Data_func_02008ddc_arg0 gSubBg1;
+void QueueCanvasToVram();
 void LoadTileResourceAt();
 void SetAnimationCallback();
 
@@ -232,37 +235,37 @@ void LoadSceneTilesWithAnimation(
 
   s32 var_r4;
 
-  target_020c94f4.field_1e4 += arg0->field_44a0;
+  gScreens.field_1e4 += arg0->field_44a0;
   arg0->field_4488 += 1;
-  if ((arg0->field_4484 == 0) && ((s32)target_020c94f4.field_1e4 >= 0x100)) {
+  if ((arg0->field_4484 == 0) && ((s32)gScreens.field_1e4 >= 0x100)) {
     if (arg0->field_4498 == -1U) {
       var_r4 = target_021a2b88;
     } else {
       var_r4 = (s32)arg0->field_449c;
     }
-    CopyTilesWithDefault(
+    QueueCanvasToVram(
         (struct Data_CopyTilesWithDefault_arg0 *)((var_r4 * 0x28) +
                                            (s32)(&arg0->padding_0[0xD8] +
                                                  0x2400)),
         0x25, 0);
     LoadTileResourceAt(
-        &target_021a0b34, 0,
+        &gSubBg1, 0,
         (struct Data_LoadTileResourceAt_arg2 *)((var_r4 * 0x14) +
                                            (s32)(&arg0->padding_0[0x5A0] +
                                                  0x2000)));
     arg0->field_4484 = 1;
     arg0->field_44a0 = 0x20;
   }
-  if ((s32)target_020c94f4.field_1e4 >= 0x200) {
+  if ((s32)gScreens.field_1e4 >= 0x200) {
     if (arg0->field_4498 == -1U) {
-      target_020c94f4.field_1e4 = 0;
-      *(Copy2 *)&arg1->field_5c = M2C_FIELD(&target_020bfc00, const Copy2 *, 0);
+      gScreens.field_1e4 = 0;
+      *(Copy2 *)&arg1->field_5c = M2C_FIELD(&gNoCallback, const Copy2 *, 0);
       arg0->field_4484 = 0;
       return;
     }
     arg0->field_4484 = 0;
     arg0->field_4488 = 0;
-    target_020c94f4.field_1e4 = 0;
+    gScreens.field_1e4 = 0;
     arg0->field_4498 = -1U;
     local_0_2 = M2C_FIELD(&target_021e0580, const Copy2 *, 0x40);
     local_0_2.word[1] -= 0x70;

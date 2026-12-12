@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitCategorySceneDisplay ov015_021dee74_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
+#define gBgLayers target_021a0ad0
 #define LoadBgPaletteSlot target_020085c0
 #define FillTilemapRange target_02008e20
 #define AttachSpriteWidgetToVector target_020114b0
@@ -8,7 +9,9 @@
 #define SetControlVisibility target_0200ea20
 #define LoadSceneResourceDefault target_02007a58
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gPalettes target_021a0a6c
 #define gMessageBank target_021a2760
+#define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -17,8 +20,9 @@
 #define GetMessageString target_0200c3cc
 #define DrawRuleBackgroundPreview target_021e1088
 #define GetRuleFrameSizeCategory target_021e19c0
+#define gSubBg1 target_021a0b34
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define StartScreenFadeOnce target_02005f30
 #define CheckFileExistsWhenIdle target_0200604c
@@ -47,6 +51,9 @@
 #define DrawSceneEditTextLabels_021e0d18 target_021e0d18
 #define RefreshRuleFrameIcons target_021e13f8
 #define UpdateRuleFrameControlVisibility target_021e1954
+#define gScreens target_020c94f4
+#define gMainBg1 target_021a0ae4
+#define gSaveManager target_021a2d24
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord CB;
@@ -59,7 +66,7 @@ typedef unsigned char u8;
 extern "C" {
 s32 LoadCanvasCharFileWithFormat(...);
 s32 LoadTwoResources(...);
-s32 DestructSceneBase(...);
+s32 ResetScreenSettings(...);
 s32 ApplyDisplaySettings(...);
 s32 StartScreenFadeOnce(...);
 s32 CheckFileExistsWhenIdle(...);
@@ -104,22 +111,22 @@ s32 RefreshRuleFrameIcons(...);
 s32 UpdateRuleFrameControlVisibility(...);
 s32 GetRuleFrameSizeCategory(...);
 
-extern u32 target_020bfc00[];
+extern u32 gNoCallback[];
 extern s32 target_020c0b68;
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_020ca010[];
-extern u8 target_021a0a6c[];
-extern u8 target_021a0ad0[];
-extern u8 target_021a0ae4[];
+extern u8 gPalettes[];
+extern u8 gBgLayers[];
+extern u8 gMainBg1[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b0c[];
 extern u8 target_021a0b20[];
-extern u8 target_021a0b34[];
+extern u8 gSubBg1[];
 extern u8 target_021a0b48[];
 extern u8 target_021a0b5c[];
 extern u8 gMessageBank[];
 extern s32 target_021a2c30;
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 extern u32 target_021cb86c;
 extern u8 target_021e1c0c[];
 extern u8 target_021e1c8c[];
@@ -172,11 +179,11 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
     ReleasePreviewSceneResources(p);
     InitializeScenePromptControls(p);
     { u32 *cb = (u32 *)((u8 *)&target_021cb86c + 0); W(0x21aa0) = *cb;
-    LoadSaveRecordToBuffer(target_021a2d24, p + 0x24c8, 0, 7, *cb); }
+    LoadSaveRecordToBuffer(gSaveManager, p + 0x24c8, 0, 7, *cb); }
     LoadMessageBank(gMessageBank, 0x34);
     LoadMessageBank(gMessageBank, 0x35);
-    g = target_020c94f4;
-    DestructSceneBase(g);
+    g = gScreens;
+    ResetScreenSettings(g);
     *(u32 *)(g + 0x130) = 0;
     *(u32 *)(g + 0x188) = 7;
     *(u32 *)(g + 0x14c) = 1;
@@ -187,34 +194,34 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
     *(u32 *)(g + 0x138) = 0x1b;
     ApplyDisplaySettings(g);
     LoadTwoResources(target_021e3ac4);
-    LoadSceneResourceDefault(target_021a0a6c + 0xc * GetSpriteShapeSizeIndex(0x14), target_021e3ad0, 0);
-    LoadSceneResourceDefault(target_021a0a6c + 0xc * GetSpriteShapeSizeIndex(0x24), target_021e3ad0, 0);
-    LoadSceneResourceDefault(target_021a0a6c + 0xc * GetSpriteShapeSizeIndex(0x18), target_021e3adc, 0);
-    LoadSceneResourceDefault(target_021a0a6c + 0xc * GetSpriteShapeSizeIndex(0x28), target_021e3adc, 0);
+    LoadSceneResourceDefault(gPalettes + 0xc * GetSpriteShapeSizeIndex(0x14), target_021e3ad0, 0);
+    LoadSceneResourceDefault(gPalettes + 0xc * GetSpriteShapeSizeIndex(0x24), target_021e3ad0, 0);
+    LoadSceneResourceDefault(gPalettes + 0xc * GetSpriteShapeSizeIndex(0x18), target_021e3adc, 0);
+    LoadSceneResourceDefault(gPalettes + 0xc * GetSpriteShapeSizeIndex(0x28), target_021e3adc, 0);
     LoadCharacterGraphicsFile(0x14, target_021e3ae8, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3ae8, 0, 1);
     LoadSceneCharResource(0x10, target_021e3af4, 0, 1);
     LoadSceneCharResource(0x20, target_021e3af4, 0, 1);
-    ResetBackgroundLayers(target_021a0ad0);
-    SetSceneLayerParams(target_021a0b34, 3, 0);
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x24] = 1;
-    target_021a0ad0[0x38] = 1;
-    target_021a0ad0[0x4c] = 1;
-    target_021a0ad0[0x60] = 1;
-    target_021a0ad0[0x74] = 1;
-    target_021a0ad0[0x88] = 1;
-    target_021a0ad0[0x9c] = 1;
-    FillTilemapRange(target_021a0ae4, 0);
+    ResetBackgroundLayers(gBgLayers);
+    SetSceneLayerParams(gSubBg1, 3, 0);
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x24] = 1;
+    gBgLayers[0x38] = 1;
+    gBgLayers[0x4c] = 1;
+    gBgLayers[0x60] = 1;
+    gBgLayers[0x74] = 1;
+    gBgLayers[0x88] = 1;
+    gBgLayers[0x9c] = 1;
+    FillTilemapRange(gMainBg1, 0);
     FillTilemapRange(target_021a0af8, 0);
     FillTilemapRange(target_021a0b0c, 0);
     FillTilemapRange(target_021a0b20, 0);
-    FillTilemapRange(target_021a0b34, 0);
+    FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
     FillTilemapRange(target_021a0b5c, 0);
-    LoadScreenTilemap(target_021a0ad0, target_021e3b00, 0, 0);
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x60] = 1;
+    LoadScreenTilemap(gBgLayers, target_021e3b00, 0, 0);
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x60] = 1;
     {
     u32 *tbl = target_021e3138;
     u8 *base = p + 0x12570;
@@ -287,14 +294,14 @@ extern "C" void InitCategorySceneDisplay(u8 *p) {
     H(0x15ef2) = 0x6c;
     W(0x15f34) = (u32)BASE;
     SetControlVisibility(p + 0x15edc, 0);
-    SetupScrollerNoOffset(p + 0x13a6c, 0x48, 8, BASE, *(CB *)target_020bfc00);
+    SetupScrollerNoOffset(p + 0x13a6c, 0x48, 8, BASE, *(CB *)gNoCallback);
     CloseControlIfOpen(p + 0x13a6c);
     SetAnimationActive(p + 0x13a6c, 1);
-    StartSlideInFromLeft(p + 0x133d4, 0x48, 8, BASE, *(CB *)target_020bfc00);
+    StartSlideInFromLeft(p + 0x133d4, 0x48, 8, BASE, *(CB *)gNoCallback);
     W(0x160c4) = (u32)BASE;
     B(0x1608d) = (B(0x1608d) & ~1) | 1;
     ShowControlWithParams(p + 0x1606c, 1, 0x10, 1, 1);
-    *(CB *)(p + 0x16120) = *(CB *)target_020bfc00;
+    *(CB *)(p + 0x16120) = *(CB *)gNoCallback;
     InitPreviewDescriptor(p + 0x12528, p + 0x12500, 0x27, 2);
     W(0x12528) = (u32)(p + 0x12500);
     DrawSceneEditTextLabels_021e0d18(p);

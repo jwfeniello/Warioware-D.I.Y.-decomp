@@ -10,7 +10,7 @@
 #define SetTransferToggleState target_021e5cbc
 #define ResumeTransferPromptIfIdle target_021e6204
 #define UpdateTransferSelectionPreviewControls target_021e660c
-#define HideTransferIconsAndSetPos_148 target_020360ac
+#define PressPromptChoiceSecond target_020360ac
 #define DispatchTransferResponse target_021e69ec
 #define IsTransferIdleFlagClear target_0220286c
 #define IsTransferWidgetActive target_02202b54
@@ -22,7 +22,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- HideTransferIconsAndSetPos_148();
+ PressPromptChoiceSecond();
  SetTransferToggleState();
  ResumeTransferPromptIfIdle();
  UpdateTransferSelectionPreviewControls();
@@ -64,7 +64,7 @@ void UpdateTransferSelectionResponse(void *arg0) {
         if ((s32) M2C_FIELD(arg0, s32 *, 0x2534) < 0x3C) {
             return;
         }
-        HideTransferIconsAndSetPos_148(arg0);
+        PressPromptChoiceSecond(arg0);
         M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) | 0x80);
         return;
     }

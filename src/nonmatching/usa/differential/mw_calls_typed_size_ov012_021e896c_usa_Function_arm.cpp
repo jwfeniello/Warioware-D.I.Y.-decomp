@@ -1,12 +1,12 @@
 /* WarioWare D.I.Y. USA ov012 021e896c: lay out player entries (hand written). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtFrameCount target_02031458
 #define SetSpriteAnimationIndex target_0200aa2c
 #define StartWidgetMotion target_0200d78c
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define UpdateAnimationTimer target_0200d814
-#define GetObjectAnimationByte15 target_020310a4
+#define GetObjectArtRate target_020310a4
 #define _s32_div_f target_020b3f68
 /* NAMES END */
 typedef unsigned int u32;
@@ -18,10 +18,10 @@ typedef unsigned char u8;
 
 extern "C" {
 void SetControlVisibility(...);
-s32 GetObjectAnimationByte16(...);
-s32 GetObjectAnimationByte(...);
+s32 GetObjectArtFrameCount(...);
+s32 GetObjectSize(...);
 void UpdateAnimationTimer(...);
-s32 GetObjectAnimationByte15(...);
+s32 GetObjectArtRate(...);
 s32 _s32_div_f(...);
 void StartWidgetMotion(...);
 void SetSpriteAnimationIndex(...);
@@ -41,16 +41,16 @@ void ov012_021e896c_usa_Function(void *self, s32 a, s32 b)
     count = 0;
     for (i = 0; i < 4; i++) {
         SetControlVisibility(P(0xde64) + i * 0xd8, 0);
-        if (GetObjectAnimationByte16(target_021cb850, a, i) != 0)
+        if (GetObjectArtFrameCount(target_021cb850, a, i) != 0)
             count++;
     }
-    base = GetObjectAnimationByte(target_021cb850, a);
+    base = GetObjectSize(target_021cb850, a);
     k = 0;
     for (i = 0; i < 4; i++) {
         s32 x, y;
         u8 *e;
         u8 *f;
-        if (GetObjectAnimationByte16(target_021cb850, a, i) == 0)
+        if (GetObjectArtFrameCount(target_021cb850, a, i) == 0)
             continue;
         if (b != 0 && *P(0x1e828 + i) == 0)
             continue;
@@ -65,7 +65,7 @@ void ov012_021e896c_usa_Function(void *self, s32 a, s32 b)
         e[0x2c] |= 2;
         UpdateAnimationTimer(e + 0x24);
         *(s32 *)(e + 0x30) = _s32_div_f(0x1000000,
-            target_021ea1b4[GetObjectAnimationByte15(target_021cb850, a, i)]);
+            target_021ea1b4[GetObjectArtRate(target_021cb850, a, i)]);
         StartWidgetMotion(e + 0x24, 0, -1, 0, 0, 0, 1);
         StartWidgetMotion(e + 0x24, 1, -1, 0, 0, 0, 9);
 
@@ -80,7 +80,7 @@ void ov012_021e896c_usa_Function(void *self, s32 a, s32 b)
         e[0xe00] = (u8)i;
         SetSpriteAnimationIndex(P(0xe784) + i * 0x170 + 0xc8, (s16)(base + 0x8d));
 
-        n = GetObjectAnimationByte16(target_021cb850, a, i);
+        n = GetObjectArtFrameCount(target_021cb850, a, i);
         f = P(0xf304) + i * 0x5c0;
         SetSpriteAnimationIndex(f + 0xc8, 0xe2);
         for (j = 1; j < 4; j++)

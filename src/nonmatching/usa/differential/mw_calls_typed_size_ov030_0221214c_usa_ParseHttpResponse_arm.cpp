@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ParseHttpResponse ov030_0221214c_usa_ParseHttpResponse
 #define Strlen_020ab40c target_020ab40c
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define strncmp target_020ab684
 /* NAMES END */
 typedef unsigned char u8;
@@ -15,7 +15,7 @@ struct FieldBuffer {
 };
 
 extern "C" {
-void MemFill32_0209561c(void *, int, unsigned);
+void MI_CpuFill8(void *, int, unsigned);
 char *target_020ab7b4(const char *, const char *);
 unsigned Strlen_020ab40c(const char *);
 int strncmp(const char *, const char *, unsigned);
@@ -35,7 +35,7 @@ extern "C" int ParseHttpResponse(u8 *self, int mode) {
     buf.data = (char *)(self + 0x1a38);
     buf.capacity = 0x20;
     buf.length = 0;
-    MemFill32_0209561c(self + 0x1a38, 0, 0x100);
+    MI_CpuFill8(self + 0x1a38, 0, 0x100);
     char *text = PTR(self, 0x1a08);
     char *bodyMark = target_020ab7b4(text, target_0224f4fc);
     if (bodyMark == 0)

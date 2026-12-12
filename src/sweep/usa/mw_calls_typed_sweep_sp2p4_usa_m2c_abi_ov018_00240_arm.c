@@ -4,7 +4,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
 #define gMusicSong target_021a2c1c
-#define ComputeRecordTempoValue target_02031e90
+#define GetSongLengthSeconds target_02031e90
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -21,19 +21,19 @@ M2C_UNK SetSpriteAnimationIndex();
 extern u64 target_020b3f68_pair();
 extern MusicSong *gMusicSong;
 s16 _s32_div_f();
-s32 ComputeRecordTempoValue();
+s32 GetSongLengthSeconds();
 
 #define DIGIT_0 0x185     /* animation of digit 0; 1-9 follow */
 #define DIGIT_BLANK 0x18F
 
 /* Shows the song's length as m:ss with digit sprites timeDigits[3]-[5],
- * from ComputeRecordTempoValue, which probably returns the length in
+ * from GetSongLengthSeconds, which probably returns the length in
  * seconds. All three are blank when the song has no patterns. */
 void UpdateSongLengthTimeDigits(ArrangementScene *scene) {
     s32 seconds;
     s32 remainder;
 
-    seconds = ComputeRecordTempoValue(gMusicSong);
+    seconds = GetSongLengthSeconds(gMusicSong);
     if ((u8)gMusicSong->pattern_count == 0) {
         SetSpriteAnimationIndex(scene->timeDigits[3].image, DIGIT_BLANK);
         SetSpriteAnimationIndex(scene->timeDigits[4].image, DIGIT_BLANK);

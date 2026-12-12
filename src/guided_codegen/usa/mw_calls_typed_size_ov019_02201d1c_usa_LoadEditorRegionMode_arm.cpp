@@ -1,142 +1,106 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadEditorRegionMode ov019_02201d1c_usa_LoadEditorRegionMode
+#define OpenEditorSpeedChoice ov019_02201d1c_usa_LoadEditorRegionMode
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
 #define ReadSignedRuleBits target_0202d6f8
-#define MoveControlToControl target_0200ef78
 #define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define MoveControlToControl target_0200ef78
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define DrawEditorPromptBackground target_02038ca0
 #define ResetEditorPanelControlVisibility target_021fc9c0
-#define GetMessageString target_0200c3cc
 #define StartEditorObjectMotionPreview target_021f908c
-#define ConfigureEditorCursor target_02203a44
-#define ActivateEditorPanel_02203c30 target_02203c30
-#define DrawMenuLabels_021f7084 target_021f7084
+#define ShowSetupStagePreview target_02203a44
+#define ShowRulePreviewPage target_02203c30
+#define DrawSpeedButtonLabels target_021f7084
 #define LoadEditorRegionModeTilemap target_021f8464
-#define GetAbsoluteX target_0200eed4
-#define IsObjectRuleSlotUsed target_02030a34
-#define IsSceneEnabled target_02039dbc
-#define SetEditorInputMode1 target_022043bc
-#define SetControlVisibility target_0200ea20
-#define ShowSlidingEditorControl_02203498 target_02203498
-#define ShowEditorCursorWidget target_02203568
-#define SetAnimationActive target_0200ee2c
-#define SeekControlAnimationToEnd target_0200e360
-#define LoadEditorBackgrounds target_021f168c
-#define ApplySpriteIfEnabled target_02005b84
-#define DrawMenuRowMessages_021f6a54 target_021f6a54
-#define LoadEditorToolbarTilesTop target_021f72fc
-#define LoadEditorRowTilesNext target_021f7370
-#define LoadEditorModePanelTilemapA target_021f7d38
-#define RefreshObjectSlotEditButtons target_021fab54
-#define RefreshObjectAnimationSlotPreviews target_021f8e24
-#define RefreshEditorRangeControls target_021fb614
-#define PositionEditorList target_02203818
-#define LoadEditorFrameTilemap target_021f80b0
-#define SetEditorControlByIndex target_02206510
-#define GetObjectAnimationByte15 target_020310a4
-#define ActivateEditorPanel_02203dd0 target_02203dd0
-#define DrawObjectAnimationName target_021f1790
-#define DrawMenuLabels_021f6f14 target_021f6f14
-#define LoadEditorOptionTilemap_021f80f8 target_021f80f8
-#define RefreshAnimationFrameControls target_021f9654
-#define RestartMicrogameRuntime target_01ff9d5c
-#define UpdateRegionPopupButtons target_021fc8a0
-#define GetSpriteTileOffsetForEngine target_020168f8
-#define LoadEditorRegionTilemap_021f81ac target_021f81ac
-#define DrawEditorRegionPreviewBox target_022018bc
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;
-int ReadRuleBits(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
-    ReadSignedRuleBits(u8 *, int, int), GetAbsoluteX(u8 *),
-    IsObjectRuleSlotUsed(u8 *, int, int), IsSceneEnabled();
-void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
-    MoveControlToControl(u8 *, u8 *), ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int),
-    ShowEditorCursorWidget(u8 *), SetAnimationActive(u8 *, int), SeekControlAnimationToEnd(u8 *),
-    LoadEditorBackgrounds(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
-    DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
-    LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
-}
-extern "C" {
-extern u8 target_021cad24[], gMessageBank[];
-void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
-    PositionEditorList(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
-    ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
-int GetMessageString(u8 *, int), SetEditorControlByIndex(u8 *, int, int, int);
-}
-extern "C" {
-int GetObjectAnimationByte15(u8 *, int, int);
-void ActivateEditorPanel_02203dd0(u8 *), DrawObjectAnimationName(u8 *, int, int),
-    DrawMenuLabels_021f6f14(u8 *), LoadEditorOptionTilemap_021f80f8(u8 *), RefreshAnimationFrameControls(u8 *);
-}
-extern "C" {
-void RestartMicrogameRuntime(u8 *), StartEditorObjectMotionPreview(u8 *), ConfigureEditorCursor(u8 *),
-    UpdateRegionPopupButtons(u8 *), GetSpriteTileOffsetForEngine(u8 *), LoadEditorRegionTilemap_021f81ac(u8 *, int),
-    DrawEditorRegionPreviewBox(u8 *);
-}
-extern "C" {
-void ActivateEditorPanel_02203c30(u8 *), DrawMenuLabels_021f7084(u8 *), LoadEditorRegionModeTilemap(u8 *);
+extern u8 gMessageBank[];
+int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+    ReadSignedRuleBits(const void *bits, int start, int width), GetMessageString(u8 *, int);
+void MoveControlToControl(EditorControl *, EditorControl *),
+    ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    ResetEditorPanelControlVisibility(MicrogameEditor *);
+void StartEditorObjectMotionPreview(MicrogameEditor *), ShowSetupStagePreview(MicrogameEditor *);
+void ShowRulePreviewPage(MicrogameEditor *), DrawSpeedButtonLabels(MicrogameEditor *),
+    LoadEditorRegionModeTilemap(MicrogameEditor *);
 }
 
-extern "C" void LoadEditorRegionMode(u8 *s, int refresh) {
-  if (!refresh && (s[0x2b7f0] || s[0x2b7f2]))
-    (*(int *)(s + 178208)) = 2;
+#define ACTION(editor) (&(editor)->editingRule.actions[(editor)->actionIndex])
+#define SPEED_CURSOR speedButtons[5]
+#define SPEED_TITLE 0x14006A
+
+/* Opens the speed choice (speedPanel) of states 40, 52 and 55.
+ * chosenSpeed starts at 2 for a new rule or changed action unless
+ * `refresh` is set; otherwise it is read (0-4) from action bits 62-64
+ * (state 40), 55-57 (52) or 32-41 (55). In state 52 the area is read from
+ * action bits 15-54 (as in state 51) and motionPreview set. Slides the
+ * panel in and puts the speed cursor on chosenSpeed's button. In state 52
+ * the selected object of the preview gets motion 3, movement argument 0
+ * from action bits 8-11 (0-3), argument 1 = 0 and speed chosenSpeed, and
+ * the motion preview starts; states 40 and 55 activate the preview panel
+ * instead. Draws the title prompt 0x14006A on images[1], the speed labels
+ * and the panel tilemap. */
+extern "C" void OpenEditorSpeedChoice(MicrogameEditor *editor, int refresh) {
+  if (!refresh && (editor->newRule || editor->actionChanged))
+    editor->chosenSpeed = 2;
   else {
-    switch ((*(int *)(s + 177968))) {
+    switch (editor->state.current) {
     case 40:
-      (*(int *)(s + 178208)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 62, 3), 0,
+      editor->chosenSpeed = ClampUnsigned_021e389c(
+          ReadRuleBits(ACTION(editor), 62, 3), 0,
           4);
       break;
     case 52:
-      (*(int *)(s + 178208)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 55, 3), 0,
+      editor->chosenSpeed = ClampUnsigned_021e389c(
+          ReadRuleBits(ACTION(editor), 55, 3), 0,
           4);
       break;
     case 55:
-      (*(int *)(s + 178208)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 32, 10), 0,
+      editor->chosenSpeed = ClampUnsigned_021e389c(
+          ReadRuleBits(ACTION(editor), 32, 10), 0,
           4);
       break;
     }
   }
-  if ((*(int *)(s + 177968)) == 52) {
-    s[0x2b82c] = 1;
-    s[0x2b83e] = 0;
-    *(short *)(s + 178222) =
-        ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 15, 10);
-    *(short *)(s + 178224) =
-        ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 25, 10);
-    *(short *)(s + 178226) =
-        ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 35, 10);
-    *(short *)(s + 178228) =
-        ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 45, 10);
+  if (editor->state.current == 52) {
+    editor->motionPreview = 1;
+    editor->areaMoving = 0;
+    editor->areaLeft =
+        ReadSignedRuleBits(ACTION(editor), 15, 10);
+    editor->areaTop =
+        ReadSignedRuleBits(ACTION(editor), 25, 10);
+    editor->areaRight =
+        ReadSignedRuleBits(ACTION(editor), 35, 10);
+    editor->areaBottom =
+        ReadSignedRuleBits(ACTION(editor), 45, 10);
   }
-  ShowSlidingEditorControl_022032e4(s, s + 0x20948, refresh, 1);
-  MoveControlToControl(s + 0x21150, s + 0x20a20 + (*(int *)(s + 178208)) * 368);
-  if ((*(int *)(s + 177968)) == 52) {
-    *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178692) = 3;
-    *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178712) = ClampUnsigned_021e389c(
-        ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 8, 4), 0, 3);
-    *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178716) = 0;
-    *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178696) =
-        (*(int *)(s + 178208));
+  ShowSlidingEditorControl_022032e4(editor, &editor->speedPanel, refresh, 1);
+  MoveControlToControl(&editor->SPEED_CURSOR, &editor->speedButtons[editor->chosenSpeed]);
+  if (editor->state.current == 52) {
+    editor->runtime.objects[editor->object].motion = 3;
+    editor->runtime.objects[editor->object].movementArgs[0] = ClampUnsigned_021e389c(
+        ReadRuleBits(ACTION(editor), 8, 4), 0, 3);
+    editor->runtime.objects[editor->object].movementArgs[1] = 0;
+    editor->runtime.objects[editor->object].speed =
+        editor->chosenSpeed;
   }
-  switch ((*(int *)(s + 177968))) {
+  switch (editor->state.current) {
   case 40:
   case 55:
-    ActivateEditorPanel_02203c30(s);
+    ShowRulePreviewPage(editor);
     break;
   case 52:
-    StartEditorObjectMotionPreview(s);
-    ConfigureEditorCursor(s);
+    StartEditorObjectMotionPreview(editor);
+    ShowSetupStagePreview(editor);
     break;
   }
-  DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 0x14006a));
-  ResetEditorPanelControlVisibility(s);
-  DrawMenuLabels_021f7084(s);
-  LoadEditorRegionModeTilemap(s);
+  DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, SPEED_TITLE));
+  ResetEditorPanelControlVisibility(editor);
+  DrawSpeedButtonLabels(editor);
+  LoadEditorRegionModeTilemap(editor);
 }

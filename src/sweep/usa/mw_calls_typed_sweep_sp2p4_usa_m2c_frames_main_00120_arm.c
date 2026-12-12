@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestructSceneBase main_02003b50_usa_m2c_sweep_sp2p4_frame_18
+#define ResetScreenSettings main_02003b50_usa_m2c_sweep_sp2p4_frame_18
 #define G2x_SetBGyAffine_ target_02091324
 /* NAMES END */
 typedef unsigned int u32;
@@ -12,7 +12,7 @@ typedef s32 M2C_UNK;
 
 M2C_UNK G2x_SetBGyAffine_();
 
-void DestructSceneBase(void *arg0) {
+void ResetScreenSettings(void *arg0) {
     struct {
         s32 sp8;
         s32 spC;

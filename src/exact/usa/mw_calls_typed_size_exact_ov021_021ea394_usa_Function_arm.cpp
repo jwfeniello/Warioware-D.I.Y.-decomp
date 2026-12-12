@@ -3,11 +3,17 @@
 #define LoadTileResourceAt target_02008fac
 #define LoadScenePaletteData target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
+#define gSubBg1 target_021a0b34
 #define SetControlVisibility target_0200ea20
 #define SetWidgetSpritePriority target_0200a90c
+#define gMainBg1 target_021a0ae4
 #define _s32_div_f target_020b3f68
 #define SetSpritePosition_021e9458 target_021e9458
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gPlayTempo target_020c0b70
+#define gPalettes target_021a0a6c
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -25,10 +31,10 @@ void LoadScenePaletteData(void *entry, u32 res, int a, int b, int c);
 void LoadSceneBackgroundCharData(int id, u32 res, int a, int b);
 void LoadTileResourceAt(void *ctx, int a, void *data);
 
-extern s32 target_020c0b70;
+extern s32 gPlayTempo;
 struct G94 { u8 p0[0x10]; u32 f10; u8 p1[0x138 - 0x14]; u32 f138; };
-extern struct G94 target_020c94f4;
-extern u8 target_021a0a6c[];
+extern struct G94 gScreens;
+extern u8 gPalettes[];
 extern u32 target_021ed694[];
 extern u32 target_021ed700[];
 extern u32 target_021ed710[];
@@ -36,9 +42,9 @@ extern u32 target_021ed740[];
 extern u32 target_021ed750[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b48[];
-extern u8 target_021a0ae4[];
-extern u8 target_021a0ad0[];
-extern u8 target_021a0b34[];
+extern u8 gMainBg1[];
+extern u8 gBgLayers[];
+extern u8 gSubBg1[];
 }
 
 struct Anim { u8 p0[0xc]; s32 d4; s32 d8; u16 dc; u8 p1[0x34 - 0x16]; };
@@ -56,7 +62,7 @@ struct Self {
     Rec recs[7];
 };
 #define FX(a, b) ((a) * (b) / 4096)
-#define ENTRY(id) (target_021a0a6c + GetSpriteShapeSizeIndex(id) * 0xc)
+#define ENTRY(id) (gPalettes + GetSpriteShapeSizeIndex(id) * 0xc)
 #define RAW(off) ((u8 *)o + (off))
 
 #pragma always_inline on
@@ -66,7 +72,7 @@ static inline void StartAnim(Obj *p) { SetWidgetSpritePriority(&p->anim); }
 extern "C" void UpdateMicrogameSceneSprites(Self *o, s32 t)
 {
     s32 f = t >> 12;
-    s32 q = _s32_div_f(target_020c0b70 << 12, 0x78);
+    s32 q = _s32_div_f(gPlayTempo << 12, 0x78);
     s32 i;
 
     if (f > 0x18) {
@@ -137,28 +143,28 @@ extern "C" void UpdateMicrogameSceneSprites(Self *o, s32 t)
 
     if (f > 0x5c && o->idx != 0) {
         s32 k;
-        target_020c94f4.f10 |= 2;
+        gScreens.f10 |= 2;
         k = 4 - (f - 0x5c) / 2;
         if (k < 1)
             k = 1;
-        LoadTileResourceAt(target_021a0ae4, 0, RAW(0x42764) + k * 0x14);
-        target_021a0ad0[0x24] = 1;
+        LoadTileResourceAt(gMainBg1, 0, RAW(0x42764) + k * 0x14);
+        gBgLayers[0x24] = 1;
     } else if (f > 5) {
         s32 k;
-        target_020c94f4.f10 |= 2;
+        gScreens.f10 |= 2;
         k = f - 6;
         if (k > 5)
             k = 5;
-        LoadTileResourceAt(target_021a0ae4, 0, RAW(0x42764) + k * 0x14);
-        target_021a0ad0[0x24] = 1;
+        LoadTileResourceAt(gMainBg1, 0, RAW(0x42764) + k * 0x14);
+        gBgLayers[0x24] = 1;
     }
 
-    target_020c94f4.f138 |= 2;
+    gScreens.f138 |= 2;
     if (f > 4)
-        LoadTileResourceAt(target_021a0b34, 0, RAW(0x4287c));
+        LoadTileResourceAt(gSubBg1, 0, RAW(0x4287c));
     else if (f > 2)
-        LoadTileResourceAt(target_021a0b34, 0, RAW(0x42868));
+        LoadTileResourceAt(gSubBg1, 0, RAW(0x42868));
     else
-        LoadTileResourceAt(target_021a0b34, 0, RAW(0x42854));
-    target_021a0ad0[0x74] = 1;
+        LoadTileResourceAt(gSubBg1, 0, RAW(0x42854));
+    gBgLayers[0x74] = 1;
 }

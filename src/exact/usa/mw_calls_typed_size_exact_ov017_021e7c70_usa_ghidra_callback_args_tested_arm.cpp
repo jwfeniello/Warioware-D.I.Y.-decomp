@@ -4,25 +4,34 @@
 #define GetMessageString target_0200c3cc
 #define ConfigurePromptPositions_02038a28 target_02038a28
 #define gMessageBank target_021a2760
+#define InitTextStringBuffer target_0200c034
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
+#define EnableGraphicsEditorLayerFlags target_021ecac0
+#define gEditLock target_021a2c24
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ApplyGraphicsSelection target_021f1dd4
-#define EnableGraphicsEditorLayerFlags target_021ecac0
-#define InitTextStringBuffer target_0200c034
 #define FreeTextStringBuffer target_0200c05c
 #define SetMessageArg target_0200c250
 #define ExpandTextMarkers target_0200c084
-#define GetObjectNameString target_02031018
+#define GetObjectArtName target_02031018
+#define gGraphicsEditObject target_021a2bcc
+#define gGraphicsEditFrame target_021a2c88
+#define gGraphicsEditAnimation target_021a2c8c
+#define gGraphicsEditTarget target_021a2c94
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
 
+/* A member function pointer from the table at 02202600, passed by value. */
 struct Key {
     u32 v[2];
 };
 
 #pragma always_inline on
+/* The table entry with its this adjustment lowered by 0x70. */
 static inline Key KeyAdj(const Key &k)
 {
     Key r;
@@ -31,6 +40,7 @@ static inline Key KeyAdj(const Key &k)
     return r;
 }
 
+/* The member function pointer table at 02202600 (entries used here). */
 struct Table {
     u8 pad0[0x238];
     Key k238;
@@ -47,14 +57,7 @@ struct Table {
     Key k4c8;
 };
 
-struct Self {
-    u8 pad0[0x2b00];
-    u8 buf[0x1cd94 - 0x2b00];
-    u32 w1cd94;
-    u8 pad1cd98[0x1cdcf - 0x1cd98];
-    u8 b1cdcf;
-};
-
+/* A text buffer (InitTextStringBuffer); str is the expanded text. */
 struct Text {
     u32 a;
     u8 *str;
@@ -65,68 +68,76 @@ class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 
 extern "C" {
-s32 FinishGraphicsToolStep_021f4ea4(Self *);
-void ActivateButtonAndPlaySound(Self *, u32 *, int, int, int);
-void ApplyGraphicsSelection(Self *);
-void EnableGraphicsEditorLayerFlags(Self *);
-void ClosePromptAndRestoreState(Self *);
+s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
+void ActivateButtonAndPlaySound(GraphicsEditor *, u32 *, int, int, int);
+void ApplyGraphicsSelection(GraphicsEditor *);
+void EnableGraphicsEditorLayerFlags(GraphicsEditor *);
+void ClosePromptAndRestoreState(GraphicsEditor *);
 u8 *GetMessageString(void *, int);
-void ConfigurePromptPositions_02038a28(Self *, u8 *, u8 *, int, Key, Key, Callback);
+void ConfigurePromptPositions_02038a28(GraphicsEditor *, u8 *, u8 *, int, Key, Key, Callback);
 void InitTextStringBuffer(Text *);
 void FreeTextStringBuffer(Text *);
 void SetMessageArg(Text *, int, u32);
 void ExpandTextMarkers(Text *, u8 *);
-u32 GetObjectNameString(s32, s32, s32);
+u32 GetObjectArtName(s32, s32, s32);
 extern u8 gMessageBank[];
-extern s32 target_021a2bcc;
-extern s32 target_021a2c24;
-extern s32 target_021a2c88;
-extern s32 target_021a2c8c;
-extern u32 target_021a2c94;
-extern u8 target_021cad24[];
+extern s32 gGraphicsEditObject;
+extern s32 gEditLock; /* edit lock: 1 locks everything */
+extern s32 gGraphicsEditFrame;
+extern s32 gGraphicsEditAnimation;
+extern u32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
+extern GraphicsAppState gSaveManagerHigh;
 extern Table target_02202600;
 }
 
-extern "C" void ShowGraphicsEditorConfirmPrompt(Self *self, u32 *arg)
+/* Press handler that asks to confirm, probably before leaving the editor.
+ * Ignored while a tool step is pending; finishes the step, and with
+ * everything locked (gEditLock == 1) only calls
+ * EnableGraphicsEditorLayerFlags. Otherwise opens a prompt in
+ * tilemaps[9] whose message depends on the edit target: 0xE0014 for a
+ * background, 0xE0015 for parts, 0xE001A with the animation name for an
+ * object, 0xE0016 + slot for a record slot; each with its pair of
+ * callbacks from the table at 02202600. */
+extern "C" void ShowGraphicsEditorConfirmPrompt(GraphicsEditor *editor, u32 *button)
 {
     Text text;
 
-    if (FinishGraphicsToolStep_021f4ea4(self) != 0)
+    if (FinishGraphicsToolStep_021f4ea4(editor) != 0)
         return;
-    ActivateButtonAndPlaySound(self, arg, self->b1cdcf, 1, 0);
-    ApplyGraphicsSelection(self);
-    FinishGraphicsToolStep_021f4ea4(self);
-    self->w1cd94 = 0;
-    if (target_021a2c24 == 1) {
-        EnableGraphicsEditorLayerFlags(self);
+    ActivateButtonAndPlaySound(editor, button, editor->flag1CDCF, 1, 0);
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+    if (gEditLock == 1) {
+        EnableGraphicsEditorLayerFlags(editor);
         return;
     }
-    switch (target_021a2c94) {
-    case 0:
-        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(gMessageBank, 0xe0014), 0x200,
+    switch (gGraphicsEditTarget) {
+    case GRAPHICS_EDIT_BACKGROUND:
+        ConfigurePromptPositions_02038a28(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, 0xe0014), 0x200,
                         KeyAdj(target_02202600.k268), KeyAdj(target_02202600.k260), 0);
-        ClosePromptAndRestoreState(self);
+        ClosePromptAndRestoreState(editor);
         break;
-    case 3:
-    case 4:
-    case 5:
-        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(gMessageBank, 0xe0015), 0x200,
+    case GRAPHICS_EDIT_BACKGROUND_PART:
+    case GRAPHICS_EDIT_OBJECT_PART:
+    case GRAPHICS_EDIT_RECORD_SLOT_PART:
+        ConfigurePromptPositions_02038a28(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, 0xe0015), 0x200,
                         KeyAdj(target_02202600.k258), KeyAdj(target_02202600.k250), 0);
-        ClosePromptAndRestoreState(self);
+        ClosePromptAndRestoreState(editor);
         break;
-    case 1:
+    case GRAPHICS_EDIT_OBJECT:
         InitTextStringBuffer(&text);
-        SetMessageArg(&text, 3, GetObjectNameString(*(s32 *)(target_021cad24 + 0xb2c), target_021a2bcc, target_021a2c8c));
+        SetMessageArg(&text, 3, GetObjectArtName((s32) gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation));
         ExpandTextMarkers(&text, GetMessageString(gMessageBank, 0xe001a));
-        ConfigurePromptPositions_02038a28(self, self->buf, text.str, 0x200,
+        ConfigurePromptPositions_02038a28(editor, (u8 *)&editor->tilemaps[9], text.str, 0x200,
                         KeyAdj(target_02202600.k4c8), KeyAdj(target_02202600.k4b8), 0);
-        ClosePromptAndRestoreState(self);
+        ClosePromptAndRestoreState(editor);
         FreeTextStringBuffer(&text);
         break;
-    case 2:
-        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(gMessageBank, target_021a2c88 + 0xe0016), 0x200,
+    case GRAPHICS_EDIT_RECORD_SLOT:
+        ConfigurePromptPositions_02038a28(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, gGraphicsEditFrame + 0xe0016), 0x200,
                         KeyAdj(target_02202600.k238), KeyAdj(target_02202600.k4a0), 0);
-        ClosePromptAndRestoreState(self);
+        ClosePromptAndRestoreState(editor);
         break;
     }
 }

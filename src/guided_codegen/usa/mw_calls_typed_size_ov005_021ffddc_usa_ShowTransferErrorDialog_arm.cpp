@@ -22,6 +22,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -53,7 +54,7 @@ extern "C" void ShowTransferErrorDialog(u8 *s) {
                   s + 0x28b60);
   MemberCallbackRecord cb = target_02204fa0[15];
   cb.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
+  ConfigurePromptWindow_02038514(s, cb, gNoCallback);
   CloseTransferDialog(s, 1);
   PlaySoundEffectAlt(s + 0x4bb80, 15);
   ShowTransferErrorIndicator(s);

@@ -6,91 +6,53 @@
 #define AnimatePromptTextFromTable target_02037cf8
 #define ToggleFrameOverlayButton target_021eb38c
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
-#define DrawEditorBackgroundTiles target_021f2b74
+#define CopyBackgroundUnderObject target_021f2b74
 #define UpdateGraphicsMenuObjects target_021f3ae8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-struct Data_AnimatePromptTextFromTable_arg1 {
-    u8 padding_0[4];
-    u32 field_4;
-};
-struct Data_func_ov017_021eb2c0_arg0 {
-    u8 padding_0[118185];
-    u8 field_1cda9;
-};
-struct Data_func_ov017_021f180c_arg0 {
-    u8 padding_0[122188];
-    u32 field_1dd4c;
-    u32 field_1dd50;
-    u32 field_1dd54;
-    u32 field_1dd58;
-    u32 field_1dd5c;
-    u32 field_1dd60;
-    u32 field_1dd64;
-    u32 field_1dd68;
-    u8 padding_1dd6c[44];
-    u32 field_1dd98;
-    u8 padding_1dd9c[64];
-    u32 field_1dddc;
-    u32 field_1dde0;
-};
-struct Data_func_ov017_021f2b74_arg0 {
-    u8 padding_0[121028];
-    u32 field_1d8c4;
-};
-struct Data_func_ov017_021f2d0c_arg0 {
-    u8 padding_0[118172];
-    u8 field_1cd9c;
-};
-struct Data_func_ov017_021f311c_arg0 {
-    u8 padding_0[118172];
-    u8 field_1cd9c;
-};
-struct Data_func_ov017_021f3ae8_arg0 {
-    u8 padding_0[118172];
-    u8 field_1cd9c;
-};
-u32 DrawSelectionFrame(struct Data_func_ov017_021f2d0c_arg0 *);
-void ActivateButtonAndPlaySound(void *, void *, s32, s32, s32);
-void AnimatePromptTextFromTable(void *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
-void ToggleFrameOverlayButton(void *, void *);
-void ClampCanvasScrollAndUpdateArrows(struct Data_func_ov017_021f180c_arg0 *);
-void DrawEditorBackgroundTiles(struct Data_func_ov017_021f2b74_arg0 *);
-void target_021f311c(struct Data_func_ov017_021f311c_arg0 *);
-void UpdateGraphicsMenuObjects(struct Data_func_ov017_021f3ae8_arg0 *, s32);
+void DrawSelectionFrame(GraphicsEditor *);
+void ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, s32, s32, s32);
+void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
+void ToggleFrameOverlayButton(GraphicsEditor *, GraphicsWidget *);
+void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *);
+void CopyBackgroundUnderObject(GraphicsEditor *);
+void target_021f311c(GraphicsEditor *); /* DrawGraphicsCanvasBorder */
+void UpdateGraphicsMenuObjects(GraphicsEditor *, s32);
 
-void ToggleBackgroundLayerButton(struct Data_func_ov017_021eb2c0_arg0 *arg0, void *arg1) {
-    s32 outgoing_0;
-    s32 var_r1;
-    s32 var_r2;
+/* Press handler of the background button (frameWidgets[10]): turning the
+ * background on first turns the onion skin off (through its button).
+ * Toggles backgroundShown, draws the background tiles when it is now on,
+ * animates the button and shows the prompt for the new state, then
+ * redraws the canvas view, frame, border and the menu objects. */
+void ToggleBackgroundLayerButton(GraphicsEditor *editor, GraphicsWidget *button) {
+    s32 shown;
+    s32 off;
 
-    if ((arg0->field_1cda9 == 0) && (M2C_FIELD(arg0, u8 *, 0x1CDAA) != 0)) {
-        ToggleFrameOverlayButton(arg0, &arg0->padding_0[0xDD0] + 0xC000);
+    if ((editor->backgroundShown == 0) && (editor->onionSkinShown != 0)) {
+        ToggleFrameOverlayButton(editor, &editor->frameWidgets[FRAME_ONION_SKIN_BUTTON]);
     }
-    if (arg0->field_1cda9 == 0) {
-        var_r1 = 1;
+    if (editor->backgroundShown == 0) {
+        shown = 1;
     } else {
-        var_r1 = 0;
+        shown = 0;
     }
-    arg0->field_1cda9 = var_r1;
-    if (var_r1 & 0xFF) {
-        DrawEditorBackgroundTiles((struct Data_func_ov017_021f2b74_arg0 *) arg0);
+    editor->backgroundShown = shown;
+    if (editor->backgroundShown) {
+        CopyBackgroundUnderObject(editor);
     }
-    if (arg0->field_1cda9 == 0) {
-        var_r2 = 1;
+    if (editor->backgroundShown == 0) {
+        off = 1;
     } else {
-        var_r2 = 0;
+        off = 0;
     }
-    outgoing_0 = 0;
-    u32 call_value_24_3 = (u32)(0);
-    ActivateButtonAndPlaySound(arg0, arg1, var_r2, 1, outgoing_0);
-    AnimatePromptTextFromTable(arg0, (struct Data_AnimatePromptTextFromTable_arg1 *) arg1, (s32) arg0->field_1cda9, call_value_24_3);
-    ClampCanvasScrollAndUpdateArrows((struct Data_func_ov017_021f180c_arg0 *) arg0);
-    DrawSelectionFrame((struct Data_func_ov017_021f2d0c_arg0 *) arg0);
-    target_021f311c((struct Data_func_ov017_021f311c_arg0 *) arg0);
-    UpdateGraphicsMenuObjects((struct Data_func_ov017_021f3ae8_arg0 *) arg0, 0);
+    ActivateButtonAndPlaySound(editor, button, off, 1, 0);
+    AnimatePromptTextFromTable(editor, button, (s32) editor->backgroundShown, 0);
+    ClampCanvasScrollAndUpdateArrows(editor);
+    DrawSelectionFrame(editor);
+    target_021f311c(editor);
+    UpdateGraphicsMenuObjects(editor, 0);
 }

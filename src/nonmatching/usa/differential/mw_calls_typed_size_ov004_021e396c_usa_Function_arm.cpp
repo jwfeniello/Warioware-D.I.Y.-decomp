@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetSceneRecordProgress target_0202a4b4
 #define SetSceneRecordProgress target_0202a4a0
+#define gSaveManager target_021a2d24
 #define SetControlVisibility target_0200ea20
 #define SetMenuControlsVisibility target_020463c0
 /* NAMES END */
@@ -8,7 +9,7 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-extern "C" u8 target_021a2d24[];
+extern "C" u8 gSaveManager[];
 extern "C" u8 target_021a2b6d[];
 extern "C" u8 target_021a2b64[];
 extern "C" u8 target_021a2b6f[];
@@ -28,7 +29,7 @@ extern "C" void ov004_021e396c_usa_Function(u8 *p, u8 *q, void *r)
     if (S(p + 0x2b50) == 0) {
         return;
     }
-    u8 *g = target_021a2d24;
+    u8 *g = gSaveManager;
     if ((B(q + 0x2c) & 1) == 0) {
         SetControlVisibility(r, (B(p + 0x24b4) >> 3) & 1);
     }

@@ -1,116 +1,115 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectNextRoundEntry ov020_021e4e28_usa_m2c_consensus_access_sweep_sp2p4_calls_s
-#define SelectMixedRoundEntry target_021e7234
-#define ClampInt_021e4fac target_021e4fac
-#define SelectIntroductoryPresetRound target_021e50ac
-#define SelectRoundEntry target_021e54ac
-#define SelectPresetRoundEntry_021e582c target_021e582c
-#define SelectPresetRoundEntry_021e5bf8 target_021e5bf8
-#define SelectPresetRoundEntry_021e5fc4 target_021e5fc4
-#define SelectBankRoundEntry target_021e6390
-#define SelectAllPresetRoundEntry target_021e667c
-#define SelectPresetRoundEntry_021e6e74 target_021e6e74
-#define SelectUnlockedRoundEntry target_021e6f9c
-#define SelectFastRoundEntry target_021e70f8
-#define SelectMixedPresetEntry target_021e7480
+#define SelectMixedRound target_021e7234
+#define ClampInt target_021e4fac
+#define SelectSet0Round target_021e50ac
+#define SelectSet1Round target_021e54ac
+#define SelectSet2Round target_021e582c
+#define SelectSet3Round target_021e5bf8
+#define SelectSet4Round target_021e5fc4
+#define SelectSavedSetRound target_021e6390
+#define SelectAllSetsRound target_021e667c
+#define SelectListedRound target_021e6e74
+#define SelectSavedRound target_021e6f9c
+#define SelectFastSavedRound target_021e70f8
+#define SelectListedAndSavedRound target_021e7480
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/microgame_play.h"
 
-extern s32 target_020c0b70;
-extern u32 target_021a2c38;
-extern u32 target_021a2c78;
-void ClampInt_021e4fac();
-void SelectIntroductoryPresetRound();
-void SelectRoundEntry();
-void SelectPresetRoundEntry_021e582c();
-void SelectPresetRoundEntry_021e5bf8();
-void SelectPresetRoundEntry_021e5fc4();
-void SelectBankRoundEntry();
-void SelectAllPresetRoundEntry();
-void SelectPresetRoundEntry_021e6e74();
-void SelectUnlockedRoundEntry();
-void SelectFastRoundEntry();
-void SelectMixedRoundEntry();
-void SelectMixedPresetEntry();
+#define MIN_TEMPO 120
+#define MAX_TEMPO 300
 
-void SelectNextRoundEntry(void *arg0) {
-    void *temp_r2;
+void ClampInt(int *value, int min, int max);
+void SelectSet0Round(PlayRoundList *);
+void SelectSet1Round(PlayRoundList *);
+void SelectSet2Round(PlayRoundList *);
+void SelectSet3Round(PlayRoundList *);
+void SelectSet4Round(PlayRoundList *);
+void SelectSavedSetRound(PlayRoundList *);
+void SelectAllSetsRound(PlayRoundList *);
+void SelectListedRound(PlayRoundList *);
+void SelectSavedRound(PlayRoundList *);
+void SelectFastSavedRound(PlayRoundList *);
+void SelectMixedRound(PlayRoundList *);
+void SelectListedAndSavedRound(PlayRoundList *);
 
-    M2C_FIELD(arg0, s8 *, 4) = 0;
-    M2C_FIELD(arg0, s8 *, 5) = 0;
-    M2C_FIELD(arg0, s8 *, 6) = 0;
-    temp_r2 = M2C_FIELD(arg0, void **, 0);
-    if (temp_r2 == NULL) {
+/* Picks the next microgame of the session: clears the round list's flags,
+ * then, for round-set sessions, runs the selector of the set (gPlaySet),
+ * which chooses the microgame, sets the flags and changes the tempo. In
+ * PLAY_MODE_THREE the tempo rises 60 bpm and in PLAY_MODE_TEMPO_RISE 5 bpm
+ * after every game but the first. The tempo stays within 120..300. */
+void SelectNextRoundEntry(PlayRoundList *list) {
+    MicrogamePlay *play;
+
+    list->speedUp = 0;
+    list->boss = 0;
+    list->flag6 = 0;
+    play = list->scene;
+    if (play == 0) {
         return;
     }
-    switch ((s32) target_021a2c38) {
-    case 10:
-    case 2:
-        switch (target_021a2c78) {
+    switch (gPlayMode) {
+    case PLAY_MODE_SETS_TO_BOSS:
+    case PLAY_MODE_SETS:
+        switch (gPlaySet) {
         default:
             break;
         case 0:
-            SelectIntroductoryPresetRound(arg0);
+            SelectSet0Round(list);
             break;
         case 1:
-            SelectRoundEntry(arg0);
+            SelectSet1Round(list);
             break;
         case 2:
-            SelectPresetRoundEntry_021e582c(arg0);
+            SelectSet2Round(list);
             break;
         case 3:
-            SelectPresetRoundEntry_021e5bf8(arg0);
+            SelectSet3Round(list);
             break;
         case 4:
-            SelectPresetRoundEntry_021e5fc4(arg0);
+            SelectSet4Round(list);
             break;
         case 5:
-            SelectAllPresetRoundEntry(arg0);
+            SelectAllSetsRound(list);
             break;
         case 6:
-            SelectPresetRoundEntry_021e6e74(arg0);
+            SelectListedRound(list);
             break;
         case 9:
         case 10:
         case 11:
         case 12:
         case 13:
-            SelectBankRoundEntry(arg0);
+            SelectSavedSetRound(list);
             break;
         case 14:
-            SelectUnlockedRoundEntry(arg0);
+            SelectSavedRound(list);
             break;
         case 15:
-            SelectFastRoundEntry(arg0);
+            SelectFastSavedRound(list);
             break;
         case 18:
-            SelectMixedRoundEntry(arg0);
+            SelectMixedRound(list);
             break;
         case 19:
-            SelectMixedPresetEntry(arg0);
+            SelectListedAndSavedRound(list);
             break;
         case 20:
-            SelectMixedRoundEntry(arg0);
+            SelectMixedRound(list);
             break;
         }
         break;
-    case 3:
-        if (M2C_FIELD(temp_r2, s32 *, 0x411F8) != 0) {
-            target_020c0b70 += 0x3C;
+    case PLAY_MODE_THREE:
+        if (play->gamesPlayed != 0) {
+            gPlayTempo += 60;
         }
         break;
-    case 0:
-        if (M2C_FIELD(temp_r2, s32 *, 0x411F8) != 0) {
-            target_020c0b70 += 5;
+    case PLAY_MODE_TEMPO_RISE:
+        if (play->gamesPlayed != 0) {
+            gPlayTempo += 5;
         }
         break;
     }
-    ClampInt_021e4fac(&target_020c0b70, 0x78, 0x12C);
+    ClampInt(&gPlayTempo, MIN_TEMPO, MAX_TEMPO);
 }
-

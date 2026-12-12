@@ -1,6 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateAlternatingBackgroundFrames ov021_021ea12c_usa_UpdateAlternatingBackgroundFrames
 #define LoadTileResourceAt target_02008fac
+#define gScreens target_020c94f4
+#define gSubBg1 target_021a0b34
+#define gPalettes target_021a0a6c
+#define gBgLayers target_021a0ad0
+#define gMainBg1 target_021a0ae4
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadScenePaletteData target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
@@ -9,8 +14,8 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c94f4[], target_021a0a6c[], target_021a0ad0[],
-    target_021a0ae4[], target_021a0af8[], target_021a0b34[], target_021a0b48[];
+extern u8 gScreens[], gPalettes[], gBgLayers[],
+    gMainBg1[], target_021a0af8[], gSubBg1[], target_021a0b48[];
 extern void *target_021ed6b0[], *target_021ed6c0[], *target_021ed6f0[],
     *target_021ed770[];
 int GetSpriteShapeSizeIndex(int), _s32_div_f(int, int);
@@ -49,9 +54,9 @@ UpdateAlternatingBackgroundFrames(u8 *scene, int timer) {
   } else {
     phase = 0;
   }
-  LoadScenePaletteData((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + target_021a0a6c),
+  LoadScenePaletteData((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes),
                   target_021ed6b0[phase], 0, 0, 0x40U);
-  LoadScenePaletteData((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + target_021a0a6c),
+  LoadScenePaletteData((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes),
                   target_021ed6f0[phase], 0, 0, 0x40U);
   LoadSceneBackgroundCharData(0x16, target_021ed770[phase], 0, 1);
   offset = phase * 0x14;
@@ -59,26 +64,26 @@ UpdateAlternatingBackgroundFrames(u8 *scene, int timer) {
   LoadSceneBackgroundCharData(0x26, target_021ed6c0[phase], 0, 1);
   LoadTileResourceAt(target_021a0b48, 0, scene + 0x42584 + offset);
   if (frame > 0x64) {
-    (*(int *)(target_020c94f4 + 0x10)) =
-        (int)((*(int *)(target_020c94f4 + 0x10)) | 2);
+    (*(int *)(gScreens + 0x10)) =
+        (int)((*(int *)(gScreens + 0x10)) | 2);
     if (frame > 0x67) {
-      LoadTileResourceAt(target_021a0ae4, 0, scene + 0x42778);
+      LoadTileResourceAt(gMainBg1, 0, scene + 0x42778);
     } else {
-      LoadTileResourceAt(target_021a0ae4, 0, scene + 0x42764);
+      LoadTileResourceAt(gMainBg1, 0, scene + 0x42764);
     }
-    (*(signed char *)(target_021a0ad0 + 0x24)) = 1;
+    (*(signed char *)(gBgLayers + 0x24)) = 1;
   }
   if (frame <= 0x5C) {
     return;
   }
-  (*(int *)(target_020c94f4 + 0x138)) =
-      (int)((*(int *)(target_020c94f4 + 0x138)) | 2);
+  (*(int *)(gScreens + 0x138)) =
+      (int)((*(int *)(gScreens + 0x138)) | 2);
   if (frame > 0x62) {
-    LoadTileResourceAt(target_021a0b34, 0, scene + 0x4287C);
+    LoadTileResourceAt(gSubBg1, 0, scene + 0x4287C);
   } else if (frame > 0x5F) {
-    LoadTileResourceAt(target_021a0b34, 0, scene + 0x42868);
+    LoadTileResourceAt(gSubBg1, 0, scene + 0x42868);
   } else {
-    LoadTileResourceAt(target_021a0b34, 0, scene + 0x42854);
+    LoadTileResourceAt(gSubBg1, 0, scene + 0x42854);
   }
-  (*(signed char *)(target_021a0ad0 + 0x74)) = 1;
+  (*(signed char *)(gBgLayers + 0x74)) = 1;
 }

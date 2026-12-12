@@ -1,128 +1,118 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadEditorFramePicker ov019_0220044c_usa_LoadEditorFramePicker
-#define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define OpenEditorArtChoice ov019_0220044c_usa_LoadEditorFramePicker
 #define gMessageBank target_021a2760
-#define DrawEditorPromptBackground target_02038ca0
+#define ClampUnsigned_021e389c target_021e389c
 #define GetMessageString target_0200c3cc
+#define DrawEditorPromptBackground target_02038ca0
+#define ShowFramePreviewPage target_02203dd0
+#define gSaveManagerHigh target_021cad24
+#define ReadRuleBits target_0202d690
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define ResetEditorPanelControlVisibility target_021fc9c0
 #define LoadEditorFrameTilemap target_021f80b0
-#define GetObjectAnimationByte15 target_020310a4
-#define ActivateEditorPanel_02203dd0 target_02203dd0
+#define GetObjectArtRate target_020310a4
 #define DrawObjectAnimationName target_021f1790
 #define RefreshAnimationFrameControls target_021f9654
-#define GetObjectAnimationByte16 target_02031458
-#define RefreshEditorObjectNames target_021f6e88
+#define GetObjectArtFrameCount target_02031458
+#define RefreshEditorArtNames target_021f6e88
 #define RefreshEditorObjectAnimationSlots target_021fb330
-#define ReadSignedRuleBits target_0202d6f8
-#define GetAbsoluteX target_0200eed4
-#define IsObjectRuleSlotUsed target_02030a34
-#define IsSceneEnabled target_02039dbc
-#define SetEditorInputMode1 target_022043bc
-#define SetControlVisibility target_0200ea20
-#define MoveControlToControl target_0200ef78
-#define ShowSlidingEditorControl_02203498 target_02203498
-#define ShowEditorCursorWidget target_02203568
-#define SetAnimationActive target_0200ee2c
-#define SeekControlAnimationToEnd target_0200e360
-#define LoadEditorBackgrounds target_021f168c
-#define ApplySpriteIfEnabled target_02005b84
-#define DrawMenuRowMessages_021f6a54 target_021f6a54
-#define LoadEditorToolbarTilesTop target_021f72fc
-#define LoadEditorRowTilesNext target_021f7370
-#define LoadEditorModePanelTilemapA target_021f7d38
-#define RefreshObjectSlotEditButtons target_021fab54
-#define RefreshObjectAnimationSlotPreviews target_021f8e24
-#define RefreshEditorRangeControls target_021fb614
-#define PositionEditorList target_02203818
-#define SetEditorControlByIndex target_02206510
-#define DrawMenuLabels_021f6f14 target_021f6f14
-#define LoadEditorOptionTilemap_021f80f8 target_021f80f8
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;
-int ReadRuleBits(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
-    ReadSignedRuleBits(u8 *, int, int), GetAbsoluteX(u8 *),
-    IsObjectRuleSlotUsed(u8 *, int, int), IsSceneEnabled();
-void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
-    MoveControlToControl(u8 *, u8 *), ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int),
-    ShowEditorCursorWidget(u8 *), SetAnimationActive(u8 *, int), SeekControlAnimationToEnd(u8 *),
-    LoadEditorBackgrounds(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
-    DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
-    LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
+/* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
+extern u8 gSaveManagerHigh[], gMessageBank[];
+int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+    GetMessageString(u8 *, int);
+void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    ResetEditorPanelControlVisibility(MicrogameEditor *), LoadEditorFrameTilemap(MicrogameEditor *);
+/* Byte 0x15 of the art's entry: its speed. */
+int GetObjectArtRate(u8 *game, int object, int art);
+void ShowFramePreviewPage(MicrogameEditor *), DrawObjectAnimationName(MicrogameEditor *, int object, int art),
+    RefreshAnimationFrameControls(MicrogameEditor *);
 }
-extern "C" {
-extern u8 target_021cad24[], gMessageBank[];
-void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
-    PositionEditorList(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
-    ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
-int GetMessageString(u8 *, int), SetEditorControlByIndex(u8 *, int, int, int);
-}
-extern "C" {
-int GetObjectAnimationByte15(u8 *, int, int);
-void ActivateEditorPanel_02203dd0(u8 *), DrawObjectAnimationName(u8 *, int, int),
-    DrawMenuLabels_021f6f14(u8 *), LoadEditorOptionTilemap_021f80f8(u8 *), RefreshAnimationFrameControls(u8 *);
-}
-struct OptionFlag {
-  unsigned char set : 1;
+/* EditorControl.inputFlags bit 0 (CONTROL_ENABLED) as a bit-field, as
+ * the retail code reads it. */
+struct EnabledBit {
+  unsigned char enabled : 1;
 };
 extern "C" {
-int GetObjectAnimationByte16(u8 *, int, int);
-void RefreshEditorObjectNames(u8 *), RefreshEditorObjectAnimationSlots(u8 *);
+/* Probably the number of frames of an art (byte 0x16 of its entry). */
+int GetObjectArtFrameCount(u8 *game, int object, int art);
+void RefreshEditorArtNames(MicrogameEditor *), RefreshEditorObjectAnimationSlots(MicrogameEditor *);
 }
 
-extern "C" void LoadEditorFramePicker(u8 *s, int refresh) {
-  if (!refresh && (s[0x2b7f0] || s[0x2b7f2])) {
-    for ((*(int *)(s + 178200)) = 0; (*(int *)(s + 178200)) < 4;
-         (*(int *)(s + 178200))++) {
-      if (GetObjectAnimationByte16(*(u8 **)(target_021cad24 + 0xb2c),
-                          (*(int *)(s + 178024)), (*(int *)(s + 178200))))
+#define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))
+#define ARTS_PER_OBJECT 4
+/* The art an action or condition names (bit start, width). */
+#define ART 12, 8
+/* Field reads with the bit and width given by one of the macros above.
+ * The port build counts call arguments in the source text, where such a
+ * call shows two; through these wrappers it is not miscounted. */
+#define READ_FIELD(bits, field) ReadRuleBits(bits, field)
+#define READ_SIGNED_FIELD(bits, field) ReadSignedRuleBits(bits, field)
+
+/* Opens the art choice (artPanel) for the selected object in states 3
+ * and 58 (an action's art) and 26 (a condition's art). For a new rule or
+ * changed action, unless `refresh` is set, chosenArt becomes the first
+ * art with frames; otherwise it is read from bits 12-19 of the item.
+ * option becomes 2, chosenObject the object and artSpeed the chosen art's
+ * speed. Sets the scene control's CONTROL_BUSY and slides artPanel in;
+ * when the set-up panel is not enabled, puts the area at (180, -19) and
+ * activates the preview panel (ShowFramePreviewPage). Draws the
+ * title prompt (0x140090 or 0x14007A) on images[1], the art's name, the
+ * art names, the frame tilemap, the art slots and the frame controls. */
+extern "C" void OpenEditorArtChoice(MicrogameEditor *editor, int refresh) {
+  if (!refresh && (editor->newRule || editor->actionChanged)) {
+    for (editor->chosenArt = 0; editor->chosenArt < ARTS_PER_OBJECT;
+         editor->chosenArt++) {
+      if (GetObjectArtFrameCount(EDITED_GAME,
+                          editor->object, editor->chosenArt))
         break;
     }
-    (*(int *)(s + 178168)) = 2;
+    editor->option = 2;
   } else {
-    switch ((*(int *)(s + 177968))) {
+    switch (editor->state.current) {
     case 3:
     case 58:
-      (*(int *)(s + 178200)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 12, 8), 0,
+      editor->chosenArt = ClampUnsigned_021e389c(
+          READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ART), 0,
           3);
-      (*(int *)(s + 178168)) = 2;
+      editor->option = 2;
       break;
     case 26:
-      (*(int *)(s + 178200)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b770 + (*(int *)(s + 178152)) * 8, 12, 8), 0,
+      editor->chosenArt = ClampUnsigned_021e389c(
+          READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], ART), 0,
           3);
-      (*(int *)(s + 178168)) = 2;
+      editor->option = 2;
       break;
     }
   }
-  (*(int *)(s + 178196)) = (*(int *)(s + 178024));
-  (*(int *)(s + 178172)) =
-      GetObjectAnimationByte15(*(u8 **)(target_021cad24 + 0xb2c), (*(int *)(s + 178024)),
-                      (*(int *)(s + 178200)));
-  s[0x58] |= 128;
-  ShowSlidingEditorControl_022032e4(s, s + 0x18070, refresh, 1);
-  if (!((OptionFlag *)(s + 0xec2c))->set) {
-    *(short *)(s + 0x2b82e) = 180;
-    *(short *)(s + 0x2b830) = -19;
-    ActivateEditorPanel_02203dd0(s);
+  editor->chosenObject = editor->object;
+  editor->artSpeed =
+      GetObjectArtRate(EDITED_GAME, editor->object,
+                      editor->chosenArt);
+  editor->control.flags |= CONTROL_BUSY;
+  ShowSlidingEditorControl_022032e4(editor, &editor->artPanel, refresh, 1);
+  if (!((EnabledBit *)&editor->previewPanel.inputFlags)->enabled) {
+    editor->areaLeft = 180;
+    editor->areaTop = -19;
+    ShowFramePreviewPage(editor);
   }
-  switch ((*(int *)(s + 177968))) {
+  switch (editor->state.current) {
   case 3:
   case 58:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 0x140090));
+    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140090));
     break;
   case 26:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 0x14007a));
+    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007A));
     break;
   }
-  ResetEditorPanelControlVisibility(s);
-  DrawObjectAnimationName(s, (*(int *)(s + 178196)), (*(int *)(s + 178200)));
-  RefreshEditorObjectNames(s);
-  LoadEditorFrameTilemap(s);
-  RefreshEditorObjectAnimationSlots(s);
-  RefreshAnimationFrameControls(s);
+  ResetEditorPanelControlVisibility(editor);
+  DrawObjectAnimationName(editor, editor->chosenObject, editor->chosenArt);
+  RefreshEditorArtNames(editor);
+  LoadEditorFrameTilemap(editor);
+  RefreshEditorObjectAnimationSlots(editor);
+  RefreshAnimationFrameControls(editor);
 }

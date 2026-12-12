@@ -1,86 +1,59 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartRandomWidgetMotion ov020_021e4624_usa_cache_types
+#define StartWidgetSwapMotion ov020_021e4624_usa_cache_types
 #define StartWidgetMotionDefault target_0200d75c_a6
+#define ClampKeyboardValues target_0203d36c_a3
 #define PushAnimationKeyframe target_0200d7bc_a8
 #define UpdateAnimationTimer target_0200d814_a1
 #define SetControlVisibility target_0200ea20_a2
-#define ClampKeyboardValues target_0203d36c_a3
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4_a3
 #define StartWidgetMotion target_0200d78c_a7
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
+#include "wwdiy/microgame_play.h"
 
-typedef unsigned int uint;
-typedef unsigned short ushort;
-typedef int bool;
+extern int RandomRangeInclusive_01ff80b4(RandomState *, int, int);
+/* Motion keyframes: (motion, time, -1, x, y, ...). */
+extern void StartWidgetMotionDefault(void *motion, unsigned short time, short, short x, short y, unsigned char);
+extern void StartWidgetMotion(void *motion, unsigned short time, short, short x, short y, unsigned char, unsigned char);
+extern void PushAnimationKeyframe(void *motion, unsigned short time, short, short x, short y, unsigned char,
+                                  unsigned char, short);
+extern void UpdateAnimationTimer(void *motion);
+extern void SetControlVisibility(PlayWidget *, int);
+extern void ClampKeyboardValues(PlayWidget *, unsigned, int);
 
-struct Data_PushAnimationKeyframe_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
-    u8 padding_18[12];
-    u32 field_24;
-};
-struct Data_UpdateAnimationTimer_arg0 {
-    u8 padding_0[36];
-    u32 field_24;
-};
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_ClampKeyboardValues_arg0 {
-    u8 padding_0[200];
-    u16 field_c8;
-    u8 padding_ca[166];
-    u8 field_170;
-    u8 field_171;
-    u8 field_172;
-};
-struct Data_ClampKeyboardValues_arg1 {
-    u8 padding_0[166];
-    u8 field_a6;
-    u8 field_a7;
-    u8 field_a8;
-    u8 field_a9;
-};
-extern s32 RandomRangeInclusive_01ff80b4(s32 *, s32, s32);
-extern u8 target_01ffe200[];
-extern void StartWidgetMotionDefault(void *, u16, s16, s16, s16, u8);
-extern void StartWidgetMotion(void *, u16, s16, s16, s16, u8, u8);
-extern void PushAnimationKeyframe(struct Data_PushAnimationKeyframe_arg0 *, u16, s16, s16, s16, u8, u8, s16);
-extern void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
-extern void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-extern void ClampKeyboardValues(struct Data_ClampKeyboardValues_arg0 *, struct Data_ClampKeyboardValues_arg1 *, s32);
+/* The x range of the two widgets, and their y keyframes: the first stays
+ * at FALL_START_Y and then falls to FALL_END_Y, the second comes down from
+ * ENTER_START_Y to ENTER_END_Y. */
+#define MOTION_X_MIN 0x68
+#define MOTION_X_MAX 0x98
+#define FALL_START_Y (-0x10)
+#define FALL_END_Y 0x1A0
+#define ENTER_START_Y (-0x110)
+#define ENTER_END_Y 0xA0
 
-void StartRandomWidgetMotion(void *arg0, void *arg1, int arg2, ushort arg3, ushort arg4, ushort slot_5)
-
+/* Moves two widgets at the same random x (104-152): `leaving` waits at
+ * y -16 until holdTime and falls off the bottom by endTime; `entering`
+ * waits at y -272 and comes down to y 160 by endTime. Both get
+ * ClampKeyboardValues(widget, value, 0) and are shown first. Called by the
+ * scene's init (021df314); `scene` is not used. */
+void StartWidgetSwapMotion(MicrogamePlay *scene, PlayWidget *leaving, PlayWidget *entering,
+                             unsigned short value, unsigned short holdTime, unsigned short endTime)
 {
-  short iVar1;
-  short arg3_00;
+  short random;
+  short x;
 
-  
-  iVar1 = RandomRangeInclusive_01ff80b4((int *)&(*(u32 *)target_01ffe200),0x68,0x98);
-  ClampKeyboardValues(arg1,(struct Data_ClampKeyboardValues_arg1 *)(uint)arg3,0);
-  SetControlVisibility(arg1,1);
-  UpdateAnimationTimer((struct Data_UpdateAnimationTimer_arg0 *)((int)arg1 + 0x24));
-  arg3_00 = (short)iVar1;
-  StartWidgetMotionDefault((void *)((int)arg1 + 0x24),0,-1,arg3_00,-0x10,'\0');
-  PushAnimationKeyframe((struct Data_PushAnimationKeyframe_arg0 *)((int)arg1 + 0x24),arg4,-1,arg3_00,-0x10,'\x01','\x01',
-                0x21);
-  PushAnimationKeyframe((struct Data_PushAnimationKeyframe_arg0 *)((int)arg1 + 0x24),slot_5,-1,arg3_00,0x1a0,
-                '\0','\0',0x22);
-  ClampKeyboardValues((struct Data_ClampKeyboardValues_arg0 *)arg2,(struct Data_ClampKeyboardValues_arg1 *)(uint)arg3,0);
-  SetControlVisibility((struct Data_SetControlVisibility_arg0 *)arg2,1);
-  UpdateAnimationTimer((struct Data_UpdateAnimationTimer_arg0 *)(arg2 + 0x24));
-  StartWidgetMotionDefault((void *)(arg2 + 0x24),0,-1,arg3_00,-0x110,'\0');
-  StartWidgetMotionDefault((void *)(arg2 + 0x24),arg4,-1,arg3_00,-0x110,'\x01');
-  StartWidgetMotion((void *)(arg2 + 0x24),slot_5,-1,arg3_00,0xa0,'\0','\0');
-  return;
+  random = RandomRangeInclusive_01ff80b4(&gRandom, MOTION_X_MIN, MOTION_X_MAX);
+  ClampKeyboardValues(leaving, value, 0);
+  SetControlVisibility(leaving, 1);
+  UpdateAnimationTimer(leaving->motion);
+  x = random;
+  StartWidgetMotionDefault(leaving->motion, 0, -1, x, FALL_START_Y, 0);
+  PushAnimationKeyframe(leaving->motion, holdTime, -1, x, FALL_START_Y, 1, 1, 0x21);
+  PushAnimationKeyframe(leaving->motion, endTime, -1, x, FALL_END_Y, 0, 0, 0x22);
+  ClampKeyboardValues(entering, value, 0);
+  SetControlVisibility(entering, 1);
+  UpdateAnimationTimer(entering->motion);
+  StartWidgetMotionDefault(entering->motion, 0, -1, x, ENTER_START_Y, 0);
+  StartWidgetMotionDefault(entering->motion, holdTime, -1, x, ENTER_START_Y, 1);
+  StartWidgetMotion(entering->motion, endTime, -1, x, ENTER_END_Y, 0, 0);
 }

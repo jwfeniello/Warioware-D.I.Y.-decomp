@@ -1,17 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSoundPatternColumnValue ov018_021f4d20_usa_buffer_layout
+#define SetSongTrackInstrument ov018_021f4d20_usa_buffer_layout
 #define gMusicSong target_021a2c1c
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 
 extern MusicSong *gMusicSong;
 
 /* Sets the instrument of track `track` to `value` in every pattern of
- * gMusicSong (track 4 reaches drum_kit, which follows instrument[3]). */
-void SetSoundPatternColumnValue(void *editor, unsigned char track, unsigned char value)
+ * gMusicSong (track 4 reaches drum_kit, which follows instrument[3]).
+ * The scene is not used. */
+void SetSongTrackInstrument(ArrangementScene *scene, unsigned char track, unsigned char value)
 {
   int pattern;
 

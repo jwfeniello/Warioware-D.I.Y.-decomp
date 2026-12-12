@@ -8,6 +8,7 @@
 #define CommitSaveWithWorkerSync target_0202c25c
 #define TerminateAndHalt target_0209bbe4
 #define FreeSceneBuffers target_021df56c
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -19,7 +20,7 @@ typedef s32 M2C_UNK;
  CommitSaveWithWorkerSync();
  TerminateAndHalt();
  FreeSceneBuffers();
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 
 void FreeField10_021df9e4(void *arg0) {
     SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
@@ -34,6 +35,6 @@ void CallTerminateAndHalt(void) {
 }
 
 void Call_0202c25c_021a2d24(void) {
-    CommitSaveWithWorkerSync(&target_021a2d24);
+    CommitSaveWithWorkerSync(&gSaveManager);
 }
 

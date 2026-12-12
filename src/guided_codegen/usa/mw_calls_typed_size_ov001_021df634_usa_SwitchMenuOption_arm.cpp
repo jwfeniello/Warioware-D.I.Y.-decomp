@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SwitchMenuOption ov001_021df634_usa_SwitchMenuOption
 #define SetEntryAnimation target_02011960
+#define gScreens target_020c94f4
+#define gPalettes target_021a0a6c
 #define ActivateButtonAndPlaySound target_02037bd4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define LoadTwoResources target_0200136c
@@ -13,8 +15,8 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern int target_021a2b88, target_020c94f4[];
-extern u8 target_021a0b48[], target_021e0f54[], target_021a0a6c[],
+extern int target_021a2b88, gScreens[];
+extern u8 target_021a0b48[], target_021e0f54[], gPalettes[],
     *target_021e0650[], *target_021e0664[], *target_021e0678[];
 extern MemberCallbackRecord target_021e0580[];
 void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
@@ -41,11 +43,11 @@ extern "C" void SwitchMenuOption(u8 *s, u8 *button) {
   LoadTwoResources(target_021e0f54);
   LoadCharacterGraphicsFile(38, target_021e0650[target_021a2b88], 0, 1);
   LoadScreenTilemap(target_021a0b48, target_021e0664[target_021a2b88], 0, 0);
-  LoadPaletteFile_02007a6c(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(36),
+  LoadPaletteFile_02007a6c(gPalettes + 12 * GetSpriteShapeSizeIndex(36),
                   target_021e0678[target_021a2b88], 0, 0, 64);
   if (!s[0x4484]) {
     s[0x4484] = 0;
-    if (!target_020c94f4[121]) {
+    if (!gScreens[121]) {
       MemberCallbackRecord action = target_021e0580[4];
       action.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)(button + 92) = action;
@@ -53,7 +55,7 @@ extern "C" void SwitchMenuOption(u8 *s, u8 *button) {
     }
   } else {
     *(int *)(s + 0x4498) = target_021a2b88;
-    int offset = 512 - target_020c94f4[121];
+    int offset = 512 - gScreens[121];
     int diff = (int)offset + 256;
     *(int *)(s + 0x44a0) = diff / 8;
   }

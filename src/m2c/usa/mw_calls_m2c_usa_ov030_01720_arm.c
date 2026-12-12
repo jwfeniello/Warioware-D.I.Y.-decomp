@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define Strlen_020a6724 target_020a6724
 #define StringToInt target_02248ab4
 #define IntToString target_02248b4c
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK;
  target_0209397c();
  OS_LockMutex();
  OS_UnlockMutex();
- MemFill32_0209561c();
+ MI_CpuFill8();
  Strlen_020a6724();
  target_020a6778();
  target_02222774();
@@ -104,7 +104,7 @@ void ov030_0224a708_usa_m2c(void) {
 }
 
 void ov030_0224a720_usa_m2c(s32 *arg0, s32 arg1) {
-    MemFill32_0209561c(arg0, 0, arg1);
+    MI_CpuFill8(arg0, 0, arg1);
 }
 
 void ov030_0224a714_usa_m2c(void) {

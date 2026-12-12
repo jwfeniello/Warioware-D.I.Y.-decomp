@@ -1,12 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadTouchSampleToScriptVariables main_020495b0_usa_ReadTouchSampleToScriptVariables
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(u8 *);
 }
 
@@ -20,21 +21,21 @@ extern "C" int ReadTouchSampleToScriptVariables(u8 *script) {
     ScriptValue *out = GetScriptVariableSlot(target_021cc990, x);
     if (out) {
       out->kind = 2;
-      out->data.half = GetTouchPosition(target_020c97d8)[0];
+      out->data.half = GetTouchPosition(gTouchInput)[0];
     }
   }
   if (y < 8) {
     ScriptValue *out = GetScriptVariableSlot(target_021cc990, y);
     if (out) {
       out->kind = 2;
-      out->data.half = GetTouchPosition(target_020c97d8)[1];
+      out->data.half = GetTouchPosition(gTouchInput)[1];
     }
   }
   if (pressed < 8) {
     ScriptValue *out = GetScriptVariableSlot(target_021cc990, pressed);
     if (out) {
       out->kind = 4;
-      out->data.byte = GetTouchPosition(target_020c97d8)[2] != 0;
+      out->data.byte = GetTouchPosition(gTouchInput)[2] != 0;
     }
   }
   return 1;

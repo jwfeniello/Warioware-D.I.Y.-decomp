@@ -2,9 +2,11 @@
 #define InitNameEntryScene ov008_021df038_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define LoadScreenTilemap target_02009380
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetEntryAnimation target_02011960
+#define gBgLayers target_021a0ad0
 #define StartWidgetMotionDefault target_0200d75c
 #define gMessageBank target_021a2760
 #define SetWidgetPositionX target_0200f5e0
@@ -18,9 +20,11 @@
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define MoveControlToControl target_0200ef78
 #define StartAnimationSimple target_0200d730
+#define gPalettes target_021a0a6c
+#define gNoCallback target_020bfc00
 #define ReleaseSceneResources_021dfc30 target_021dfc30
 #define InitializeScenePromptControls target_02035678
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadSceneCharResource target_0200aff0
@@ -38,6 +42,8 @@
 #define InitializeNameKeyboardLayout target_0203ac8c
 #define InitCanvasSurface target_01ff82f0
 #define OpenCategorySelectionScreen target_021dfd6c
+#define gSubBg1 target_021a0b34
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -48,7 +54,7 @@ extern "C" {
 void ReleaseSceneResources_021dfc30(u8 *);
 void InitializeScenePromptControls(u8 *);
 void LoadMessageBank(u8 *, s32);
-void DestructSceneBase(u8 *);
+void ResetScreenSettings(u8 *);
 void ApplyDisplaySettings(u8 *);
 void LoadTwoResources(u8 *);
 void LoadBackgroundDefault(u8 *, s32, u8 *, s32);
@@ -87,15 +93,15 @@ void InitCanvasSurface(u8 *, s32, s32);
 void OpenCategorySelectionScreen(u8 *);
 
 extern u8 gMessageBank[];
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_021e63a4[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021e63b0[];
 extern u8 target_021e63c0[];
 extern u8 target_021e63d0[];
 extern u8 target_021e63e0[];
-extern u8 target_021a0ad0[];
-extern u8 target_021a0b34[];
+extern u8 gBgLayers[];
+extern u8 gSubBg1[];
 extern u8 target_021e63f0[];
 extern u8 target_021a0b20[];
 extern u8 target_021e6400[];
@@ -118,13 +124,13 @@ extern u8 target_021e39c8[];
 extern u8 target_021e3e48[];
 extern u8 target_021e46c8[];
 extern u8 target_021e37c8[];
-extern Rec_ target_020bfc00;
+extern Rec_ gNoCallback;
 extern s32 target_021a2c34;
 struct G5540_ { u8 pad[0x178]; Rec_ rec; };
 extern G5540_ target_021e5540;
 extern s32 target_021a2bec;
 struct G2d24_ { u8 pad[0x6b6]; u8 f6b6, f6b7, f6b8; };
-extern G2d24_ target_021a2d24;
+extern G2d24_ gSaveManager;
 }
 
 #define W(o) (*(s32 *)(a + (o)))
@@ -137,31 +143,31 @@ extern "C" void InitNameEntryScene(u8 *a)
     InitializeScenePromptControls(a);
     LoadMessageBank(gMessageBank, 3);
     LoadMessageBank(gMessageBank, 4);
-    DestructSceneBase(target_020c94f4);
-    *(s32 *)(target_020c94f4 + 0x10) = 0x11;
-    *(s32 *)(target_020c94f4 + 0x138) = 0x17;
-    *(s32 *)(target_020c94f4 + 0x14c) = 1;
-    *(s32 *)(target_020c94f4 + 0x158) = 1;
-    *(s32 *)(target_020c94f4 + 0x170) = 1;
-    *(s32 *)(target_020c94f4 + 0x18c) = 2;
-    *(s32 *)(target_020c94f4 + 0x190) = 1;
-    *(s32 *)(target_020c94f4 + 0x194) = 0;
-    ApplyDisplaySettings(target_020c94f4);
+    ResetScreenSettings(gScreens);
+    *(s32 *)(gScreens + 0x10) = 0x11;
+    *(s32 *)(gScreens + 0x138) = 0x17;
+    *(s32 *)(gScreens + 0x14c) = 1;
+    *(s32 *)(gScreens + 0x158) = 1;
+    *(s32 *)(gScreens + 0x170) = 1;
+    *(s32 *)(gScreens + 0x18c) = 2;
+    *(s32 *)(gScreens + 0x190) = 1;
+    *(s32 *)(gScreens + 0x194) = 0;
+    ApplyDisplaySettings(gScreens);
     LoadTwoResources(target_021e63a4);
-    LoadBackgroundDefault(target_021a0a6c, 0x34, target_021e63b0, 0);
-    LoadBackgroundDefault(target_021a0a6c, 0x38, target_021e63c0, 0);
+    LoadBackgroundDefault(gPalettes, 0x34, target_021e63b0, 0);
+    LoadBackgroundDefault(gPalettes, 0x38, target_021e63c0, 0);
     LoadCharacterGraphicsFile(0x34, target_021e63d0, 0, 1);
     LoadSceneCharResource(0x30, target_021e63e0, 0, 1);
-    ResetBackgroundLayers(target_021a0ad0);
-    AllocateTileBuffer(target_021a0b34, 3);
-    ReloadBackgroundPalettes(target_021a0ad0);
-    LoadScreenTilemap(target_021a0ad0, target_021e63f0, 0, 0);
+    ResetBackgroundLayers(gBgLayers);
+    AllocateTileBuffer(gSubBg1, 3);
+    ReloadBackgroundPalettes(gBgLayers);
+    LoadScreenTilemap(gBgLayers, target_021e63f0, 0, 0);
     LoadScreenTilemap(target_021a0b20, target_021e6400, 0, 0);
     LoadScreenTilemap(target_021a0b48, target_021e6410, 0, 0);
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x60] = 1;
-    target_021a0ad0[0x74] = 1;
-    target_021a0ad0[0x88] = 1;
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x60] = 1;
+    gBgLayers[0x74] = 1;
+    gBgLayers[0x88] = 1;
     LoadScreenTilemap(a + 0x225f0, target_021e6420, 0, 0);
     LoadScreenTilemap(a + 0x22640, target_021e6434, 0, 0);
     if (W(0x224c8) != 0) {
@@ -201,7 +207,7 @@ extern "C" void InitNameEntryScene(u8 *a)
     SetWidgetPositionX(a + 0x2492c, 0x30);
 
     *(u8 **)(a + 0x24af4) = P38(a);
-    *(Rec_ *)(a + 0x24af8) = target_020bfc00;
+    *(Rec_ *)(a + 0x24af8) = gNoCallback;
     MoveControlToControl(a + 0x22b94, a + 0x22744 + target_021a2c34 * 0x170);
     SetEntryAnimation(a + 0x232c4, 0, IsStorageFlag2Clear());
     {
@@ -244,7 +250,7 @@ extern "C" void InitNameEntryScene(u8 *a)
     SetControlVisibility(a + 0x2eb84, 0);
     SetControlVisibility(a + 0x2f7dc, 0);
     ShowControlWithParams(a + 0x2fa44, 1, 0x10, 1, 1);
-    *(Rec_ *)(a + 0x2faf8) = target_020bfc00;
+    *(Rec_ *)(a + 0x2faf8) = gNoCallback;
     InitializeNameKeyboardLayout(a + 0x2fb50, 0x370, 0xc, 0x68, 0x34);
     *(u8 **)(a + 0x2fba8) = P38(a);
     SetControlVisibility(a + 0x2fb50, 0);
@@ -269,7 +275,7 @@ extern "C" void InitNameEntryScene(u8 *a)
     DrawRecordSlotTextAlt(a, a + 0x22a24, GetMessageString(gMessageBank, 0x30013));
     DrawRecordSlotTextAlt(a, a + 0x228b4, GetMessageString(gMessageBank, 0x30014));
 
-    G2d24_ *g = (G2d24_ *)((u8 *)&target_021a2d24 + 0);
+    G2d24_ *g = (G2d24_ *)((u8 *)&gSaveManager + 0);
     SetEntryAnimation(a + 0x22744, g->f6b6 == 0, 0);
     SetEntryAnimation(a + 0x228b4, g->f6b7 == 0, 0);
     SetEntryAnimation(a + 0x22a24, g->f6b8 == 0, 0);

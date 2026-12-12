@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetEditorDragCursor target_022011e0
+#define gKeyInput target_020c975c
+#define ResetEditorStageControls target_022011e0
 #define StopSoundHandle_02005be0 target_02005be0
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DrawEditorPromptBackground target_02038ca0
 #define SnapEditorRegionToGrid target_021fd3ac
-#define ApplySpriteOnce target_02005bbc
+#define PlaySoundOnce target_02005bbc
 #define PlaySoundEffect target_02005ba4
 #define SetMicrogameObjectPosAndUpdateOthers target_01ffd8f4
 #define SubmitMicrogameObjectPosition target_01ffdcbc
@@ -18,13 +19,13 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-extern u8 target_020c975c[];
+extern u8 gKeyInput[];
 extern u8 gMessageBank[];
-void ResetEditorDragCursor(u8 *o, int v);
+void ResetEditorStageControls(u8 *o, int v);
 u32 GetMessageString(u8 *p, u32 id);
 void DrawEditorPromptBackground(u8 *o, u8 *p, u32 v);
 void SnapEditorRegionToGrid(u8 *o);
-void ApplySpriteOnce(u8 *p, int v);
+void PlaySoundOnce(u8 *p, int v);
 void PlaySoundEffect(u8 *p, int v);
 void StopSoundHandle_02005be0(u8 *p, int v);
 void SetMicrogameObjectPosAndUpdateOthers(u8 *p, s32 idx, s32 x, s32 y);
@@ -37,9 +38,9 @@ void UpdateRegionPopupButtons(u8 *o);
 #define W(off) (*(s32 *)(o + (off)))
 #define H(off) (*(s16 *)(o + (off)))
 
-#define PAD_ON (target_020c975c[0x78] != 0)
-#define PAD_HELD (PAD_ON ? *(u32 *)(target_020c975c + 0) : 0)
-#define PAD_TRIG (PAD_ON ? *(u32 *)(target_020c975c + 8) : 0)
+#define PAD_ON (gKeyInput[0x78] != 0)
+#define PAD_HELD (PAD_ON ? *(u32 *)(gKeyInput + 0) : 0)
+#define PAD_TRIG (PAD_ON ? *(u32 *)(gKeyInput + 8) : 0)
 
 /* keep the pair (a, b) inside [-0x1ff, 0x1ff] by shifting both by the overshoot of `chk` */
 #define SHIFT_LOW(chk, a, b)                                                      \
@@ -72,7 +73,7 @@ extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
     if (W(0x2b828) >= 0)
         W(0x2b828)++;
     if (W(0x2b828) == 0x78)
-        ResetEditorDragCursor(o, 1);
+        ResetEditorStageControls(o, 1);
 
     if (B(0x2b82c) == 0) {
         if (W(0x2b828) >= 0x1e0) {
@@ -84,7 +85,7 @@ extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
             W(0x2b828) = 0x78;
         if (W(0x2b828) > 0x78) {
             W(0x2b828) = 0x78;
-            ResetEditorDragCursor(o, 1);
+            ResetEditorStageControls(o, 1);
         }
     }
 
@@ -131,7 +132,7 @@ extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
     if (B(0x2b82c) != 0) {
         if (H(0x2b82e) != x0 || H(0x2b830) != y0 || (PAD_HELD & 0xcf3)) {
             B(0x2b83e) = 1;
-            ApplySpriteOnce(o + 0x29e0, 0x32);
+            PlaySoundOnce(o + 0x29e0, 0x32);
             s32 st = W(0x2b730);
             if (st == 9 || st == 0x2d) {
                 u8 *obj = o + 0x2b9ec + W(0x2b768) * 0x2a14;

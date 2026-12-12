@@ -4,12 +4,13 @@
 #define SetWidgetPosition target_0200e560
 #define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
-#define GetObjectAnimationCapacity target_02031200
+#define gSaveManagerHigh target_021cad24
+#define CountArtBlocks target_02031200
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021cad24[];
-int GetObjectAnimationCapacity(u8 *, int, int);
+extern u8 gSaveManagerHigh[];
+int CountArtBlocks(u8 *, int, int);
 long long _s32_div_f(int, int);
 void SetEntryAnimation(u8 *, int, int), SetControlVisibility(u8 *, int),
     SetWidgetPosition(u8 *, short, short);
@@ -27,7 +28,7 @@ extern "C" void UpdateSlotCountDigits(u8 *scene, int slot) {
   SetEntryAnimation(scene + 0x64a4 + (slot + 12) * 368, 0, active);
   SetEntryAnimation(scene + 0x64a4 + (slot + 12) * 368, 0, active);
   int count =
-      GetObjectAnimationCapacity(*(u8 **)(target_021cad24 + 0xb2c), scene[0x5ec8], slot);
+      CountArtBlocks(*(u8 **)(gSaveManagerHigh + 0xb2c), scene[0x5ec8], slot);
   if (count >= 10) {
     int offset = active ? 0 : 10;
     int digit = (int)_s32_div_f(count, 10);

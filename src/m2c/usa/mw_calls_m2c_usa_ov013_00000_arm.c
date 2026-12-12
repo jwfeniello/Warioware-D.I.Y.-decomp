@@ -6,6 +6,7 @@
 #define HideTransferPromptControls target_020387d4
 #define ReleaseSceneResources_021dffd4 target_021dffd4
 #define ShowSaveRestorePrompt target_021e13d8
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -19,13 +20,13 @@ typedef s32 M2C_UNK;
  ReleaseSceneResources_021dffd4();
  ShowSaveRestorePrompt();
 extern M2C_UNK target_0219f010;
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021b5d24;
 
 void RestoreSaveDataAndExit(void *arg0) {
     HideTransferPromptControls();
     ShowSaveRestorePrompt(arg0);
-    CopyFromSaveDataBuffer(&target_021a2d24, &target_021b5d24, 1);
+    CopyFromSaveDataBuffer(&gSaveManager, &target_021b5d24, 1);
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
 }
 

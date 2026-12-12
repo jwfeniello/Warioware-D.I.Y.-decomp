@@ -4,6 +4,7 @@
 #define ConstructWidgetList_02011758 target_02011758
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
+#define gNoCallback target_020bfc00
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitSoundHandle target_02005b54
@@ -20,7 +21,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern s32 target_020c1b7c;
 s32 DestructWidget_02012898(void *);
 void * DestructImageBuffer(void *);
@@ -66,9 +67,9 @@ void * ConstructSceneMenuControls(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0xB62A) = 2;
     M2C_FIELD(arg0, s8 *, 0xB62C) = 0;
     ClearGridFlags(arg0);
-    M2C_FIELD(arg0, Copy2 *, 0xb630) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0xb638) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0xb640) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0xb630) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0xb638) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0xb640) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     M2C_FIELD(arg0, s32 *, 0xB648) = 0;
     return arg0;
 }

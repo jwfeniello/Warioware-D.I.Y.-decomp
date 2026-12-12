@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ArrangeSoundPreviewBank ov027_021e037c_usa_ArrangeSoundPreviewBank
 #define SetEntryAnimation target_02011960
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 /* NAMES END */
@@ -8,7 +9,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021e2968[];
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 void SetControlVisibility(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
     SetEntryAnimation(u8 *, int, int);
 }
@@ -30,7 +31,7 @@ extern "C" void ArrangeSoundPreviewBank(u8 *s) {
     if (++current >= 5)
       current = 0;
   }
-  *(MemberCallbackRecord *)(s + 0x9c2c) = target_020bfc00;
+  *(MemberCallbackRecord *)(s + 0x9c2c) = gNoCallback;
   s[0x98b8] &= ~128;
   s[0x9a28] &= ~128;
   SetEntryAnimation(s + 0x92d8, 0, *(int *)(s + 0xd1d4) * 8);

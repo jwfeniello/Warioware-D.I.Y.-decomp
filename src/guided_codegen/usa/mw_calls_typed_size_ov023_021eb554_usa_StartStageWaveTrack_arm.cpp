@@ -1,15 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartStageWaveTrack ov023_021eb554_usa_StartStageWaveTrack
+#define gPlayTempo target_020c0b70
 #define StartWidgetMotionDefault target_0200d75c
 #define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define UpdateAnimationTimer target_0200d814
-#define ApplySpriteIfEnabled target_02005b84
+#define gPlayMaxLives target_021a2c44
+#define PlaySoundIfEnabled target_02005b84
+#define gScreens target_020c94f4
 #define SetAnimationIfChanged target_0200aa6c
 #define SetSpritePosition_021e920c target_021e920c
 #define PlaySoundEffectAlt target_02005bb0
-#define SetSceneTrackPitch target_021e41c4
+#define SetPlayMusicTempo target_021e41c4
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
 #define PlaySoundEffect target_02005ba4
@@ -24,12 +27,12 @@ struct Widget {
   u8 tail[112];
 };
 extern "C" {
-extern int target_021a2c44, target_020c0b70;
-extern u8 target_020c94f4[], target_021ee920[], target_021ee5e8[];
+extern int gPlayMaxLives, gPlayTempo;
+extern u8 gScreens[], target_021ee920[], target_021ee5e8[];
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
     SetAnimationIfChanged(void *, int), SetSpritePosition_021e920c(Widget *, short, short),
-    PlaySoundEffectAlt(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
-    SetSceneTrackPitch(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
+    PlaySoundEffectAlt(u8 *, int), PlaySoundIfEnabled(u8 *, int),
+    SetPlayMusicTempo(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
     ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), PlaySoundEffect(u8 *, int),
     SetTrackTempoAndPitch(u8 *, u8 *);
 }
@@ -44,8 +47,8 @@ int _s32_div_f(int, int);
 }
 
 extern "C" void StartStageWaveTrack(u8 *s) {
-  ApplySpriteIfEnabled(s + 0x411c8, 489);
-  for (int i = 0; i < target_021a2c44; i++)
+  PlaySoundIfEnabled(s + 0x411c8, 489);
+  for (int i = 0; i < gPlayMaxLives; i++)
     if (i < *(int *)(s + 0x411f4))
       SetSpriteAnimationIndex(((Widget *)(s + 0x43794))[i].image, 11);
   *(short *)(s + 0x44ea8) = 177;
@@ -63,15 +66,15 @@ extern "C" void StartStageWaveTrack(u8 *s) {
   *(short *)(s + 0x43d6a) = 0;
   SetControlVisibility(s + 0x43d54, 1);
   UpdateAnimationTimer(s + 0x43d78);
-  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(0, target_020c0b70), 2, 384, 97,
+  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(0, gPlayTempo), 2, 384, 97,
                   4);
-  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(3840, target_020c0b70), 2, 384,
+  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(3840, gPlayTempo), 2, 384,
                   97, 4);
-  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(12960, target_020c0b70), 2, 128,
+  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(12960, gPlayTempo), 2, 128,
                   97, 2);
-  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(24000, target_020c0b70), 2, 128,
+  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(24000, gPlayTempo), 2, 128,
                   97, 2);
-  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(27600, target_020c0b70), 2, -128,
+  StartWidgetMotionDefault(s + 0x43d78, _s32_div_f(27600, gPlayTempo), 2, -128,
                   97, 2);
   s[0x43d80] &= ~2;
 }

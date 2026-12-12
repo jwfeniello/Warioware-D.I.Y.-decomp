@@ -2,61 +2,70 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PositionObjectSelectionCursor ov019_021e9ab0_usa_indexed_loops
 #define SetEntryAnimation target_02011960
+#define gSaveManagerHigh target_021cad24
 #define CountActiveMicrogameObjects target_020313b4_a2
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-extern M2C_UNK target_021cad24;
+extern u8 gSaveManagerHigh[];
+/* CountActiveMicrogameObjects takes only the game; the second argument is
+ * passed as in the retail call (it leaves data_021cad24 in r1). */
 s32  CountActiveMicrogameObjects(s32, s32);
 void SetEntryAnimation(void *, s32, s32);
 
-void PositionObjectSelectionCursor(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r4;
-    s32 var_ip;
-    u32 temp_r0_2;
-    void *temp_r0_3;
+/* The game being edited (data_021cad24 + 0xB2C, CurrentGame). */
+#define EDITED_GAME (*(s32 *)(gSaveManagerHigh + 0xB2C))
+#define ORDER_CURSOR controls23000[1]
 
-    temp_r0 = CountActiveMicrogameObjects(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), (s32) &target_021cad24);
-    for (var_ip = 0; var_ip < temp_r0; var_ip++) {
-        if (M2C_FIELD(arg0, s32 *, 0x2B768) == M2C_FIELD((arg0 + var_ip), s8 *, 0x2B74D)) {
+/* Places controls23000[1], probably the cursor of the object-order view
+ * (panel22F28), at the selected object: finds
+ * its place in objectOrder among the active objects, centres the active
+ * objects in the 15 places, and puts the cursor (with the animation for
+ * its side) on a frame of places: 0-5 along the bottom at y 96, 6 and 7
+ * on the corner, 8-14 up the right side at x 112. */
+void PositionObjectSelectionCursor(MicrogameEditor *editor) {
+    s32 count;
+    s32 place;
+    s32 i;
+    u32 emptyPlaces;
+
+    count = CountActiveMicrogameObjects(EDITED_GAME, (s32) gSaveManagerHigh);
+    for (i = 0; i < count; i++) {
+        if (editor->object == editor->objectOrder[i]) {
             break;
         }
     }
-    temp_r0_2 = 0xF - temp_r0;
-    temp_r4 = var_ip + ((s32) (temp_r0_2 + (temp_r0_2 >> 0x1F)) >> 1);
-    if (temp_r4 >= 8) {
-        SetEntryAnimation(arg0 + 0x23170, 0, 0);
-        M2C_FIELD(arg0, s16 *, 0x23184) = 0x70;
-        M2C_FIELD(arg0, s16 *, 0x23186) = (((0xE - temp_r4) * 6) + 0x30);
+    emptyPlaces = EDITOR_OBJECTS - count;
+    place = i + ((s32) (emptyPlaces + (emptyPlaces >> 0x1F)) >> 1);
+    if (place >= 8) {
+        SetEntryAnimation(&editor->ORDER_CURSOR, 0, 0);
+        editor->ORDER_CURSOR.x = 0x70;
+        editor->ORDER_CURSOR.y = (((0xE - place) * 6) + 0x30);
         return;
     }
-    if (temp_r4 == 7) {
-        SetEntryAnimation(arg0 + 0x23170, 0, 1);
-        M2C_FIELD(arg0, s16 *, 0x23184) = 0x70;
-        M2C_FIELD(arg0, s16 *, 0x23186) = (s16) (((0xD - temp_r4) * 6) + 0x30);
+    if (place == 7) {
+        SetEntryAnimation(&editor->ORDER_CURSOR, 0, 1);
+        editor->ORDER_CURSOR.x = 0x70;
+        editor->ORDER_CURSOR.y = (s16) (((0xD - place) * 6) + 0x30);
         return;
     }
-    if (temp_r4 == 6) {
-        SetEntryAnimation(arg0 + 0x23170, 0, 2);
-        M2C_FIELD(arg0, s16 *, 0x23184) = 0x70;
-        M2C_FIELD(arg0, s16 *, 0x23186) = (s16) (((0xC - temp_r4) * 6) + 0x30);
+    if (place == 6) {
+        SetEntryAnimation(&editor->ORDER_CURSOR, 0, 2);
+        editor->ORDER_CURSOR.x = 0x70;
+        editor->ORDER_CURSOR.y = (s16) (((0xC - place) * 6) + 0x30);
         return;
     }
-    temp_r0_3 = arg0 + 0x23170;
-    if (temp_r4 >= 4) {
-        SetEntryAnimation(temp_r0_3, 0, 4);
-        M2C_FIELD(arg0, s16 *, 0x23184) = (s16) (((temp_r4 - 1) * 0xC) + 0x30);
-        M2C_FIELD(arg0, s16 *, 0x23186) = 0x60;
+    if (place >= 4) {
+        SetEntryAnimation(&editor->ORDER_CURSOR, 0, 4);
+        editor->ORDER_CURSOR.x = (s16) (((place - 1) * 0xC) + 0x30);
+        editor->ORDER_CURSOR.y = 0x60;
         return;
     }
-    SetEntryAnimation(temp_r0_3, 0, 3);
-    M2C_FIELD(arg0, s16 *, 0x23184) = (s16) ((temp_r4 * 0xC) + 0x30);
-    M2C_FIELD(arg0, s16 *, 0x23186) = 0x60;
+    SetEntryAnimation(&editor->ORDER_CURSOR, 0, 3);
+    editor->ORDER_CURSOR.x = (s16) ((place * 0xC) + 0x30);
+    editor->ORDER_CURSOR.y = 0x60;
 }

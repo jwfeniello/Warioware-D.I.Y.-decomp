@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CompactObjectArtBlocks main_02031728_usa_Function
 #define MemCopy32 target_020955c4
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
@@ -14,7 +15,7 @@ void FreeHeapLocked(void *p);
 void MemCopy32(void *src, void *dst, u32 size, u32 x);
 }
 
-extern "C" void main_02031728_usa_Function(u8 *self, u32 a1, u32 a2, u32 a3) {
+extern "C" void CompactObjectArtBlocks(u8 *self, u32 a1, u32 a2, u32 a3) {
     u8 *buf = AllocWithFlags(0x8000, 0);
     u8 pos = 0;
     u32 last = a3;

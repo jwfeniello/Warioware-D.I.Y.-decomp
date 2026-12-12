@@ -7,6 +7,7 @@
 #define DestroySoundHandle target_02005b70
 #define DoNothing_02009ec8 target_02009ec8
 #define DestroyMemberAt20 target_0200cd04
+#define gEditLock target_021a2c24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -20,7 +21,7 @@ typedef s32 M2C_UNK;
  DestroyMemberAt20();
 extern M2C_UNK target_021a2b3c;
 extern M2C_UNK target_021a4d24;
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 
 s32 IsStorageFlag2Clear(void) {
     if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 2)) {
@@ -79,7 +80,7 @@ void GetScenePromptConfig(void *arg0, u32 arg1) {
 }
 
 s32 IsSceneEnabled(void) {
-    if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 2) || (target_021a2c24 != 0)) {
+    if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 2) || (gEditLock != 0)) {
         return 1;
     }
     return 0;

@@ -1,7 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectInstrumentPlaybackTab ov018_021e54a0_usa_SelectInstrumentPlaybackTab
+#define HandleNoteEditorPlayButton ov018_021e54a0_usa_SelectInstrumentPlaybackTab
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define SetEntryAnimation target_02011960
+#define SaveUndoPattern target_021e973c
+#define gBgLayers target_021a0ad0
 #define _s32_div_f target_020b3f68
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
@@ -9,16 +12,18 @@
 #define CopyTilemapRectangle target_0200906c
 #define UpdatePlayheadSprites target_021eb160
 #define SetMasterVolume target_0200620c
-#define CopyTrackSettingsFromEditor target_021e973c
-#define PlaySoundEditorOpenCloseSound target_021e9834
+#define MarkNoteEditorEdited target_021e9834
 #define StartSoundStreamIfInactive target_020183a4
-#define MuteSoundChannels target_021ebda8
-#define StopSoundStreamIfActive target_020183dc
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 typedef short s16;
+#include "wwdiy/music_editor.h"
+/* The note editor as C++ sees it: 0x38 bytes, then the base class whose
+ * vtable is vtable38. Handlers in the table at 02207820 are member
+ * functions of the scene; static_cast to the base's member pointer type
+ * gives the 8-byte callback that widgets store. */
 struct Receiver {
   u8 base[56];
 };
@@ -30,72 +35,85 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
 extern Action target_02207820[];
-extern Binding target_020bfc00;
-extern int target_021a2c40, target_020c0b60;
-extern u8 target_021a0ad0[], target_020ca010[], target_021a2b3c[];
+extern Binding gNoCallback; /* empty callback */
+extern int target_021a2c40;
+extern int target_020c0b60; /* tempo index, or -1 for 120 BPM */
+extern u8 gBgLayers[], target_020ca010[], target_021a2b3c[];
 int _s32_div_f(int, int);
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    AnimatePromptTextFromTable(u8 *, u8 *, int, int), SetEntryAnimation(u8 *, int, int),
-    InitTempoTiming(u8 *, int),
-    CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
-    SetControlVisibility(u8 *, int), UpdatePlayheadSprites(u8 *), MuteSoundChannels(u8 *),
-    StopSoundStreamIfActive(u8 *), SetMasterVolume(u8 *, int, int),
-    CopyTrackSettingsFromEditor(u8 *), PlaySoundEditorOpenCloseSound(u8 *), StartSoundStreamIfInactive(u8 *);
+void ActivateButtonAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
+    AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int), SetEntryAnimation(void *, int, int),
+    InitTempoTiming(MusicTiming *, int),
+    CopyTilemapRectangle(u8 *, int, int, int, int, MusicImage *, int, int),
+    SetControlVisibility(void *, int), UpdatePlayheadSprites(NoteEditor *),
+    SetMasterVolume(u8 *, int, int),
+    SaveUndoPattern(NoteEditor *), MarkNoteEditorEdited(NoteEditor *), StartSoundStreamIfInactive(u8 *);
 }
 
-extern "C" void SelectInstrumentPlaybackTab(u8 *s,
-                                                               u8 *widget) {
-  s32 tempo;
-  s32 modeFlag;
-  s8 active;
+#define COUNT_IN_STEPS (-20) /* timing starts this far before step 0 with the microphone tool */
 
-  ActivateButtonAndPlaySound(s, widget, 0U, 1, 0);
-  AnimatePromptTextFromTable(s, widget, 0, 0);
-  *(Binding *)(widget + 0x6C) = static_cast<Binding>(target_02207820[106]);
-  *(s32 *)(s + 0x2B740) = 1;
-  if (*(s16 *)(s + 0x26C2) == 3) {
-    CopyTrackSettingsFromEditor(s);
-    PlaySoundEditorOpenCloseSound(s);
-    SetControlVisibility(s + 0x1A774, 1);
-    SetControlVisibility(s + 0x1A84C, 1);
-    SetEntryAnimation(s + 0x1A9BC, 0, 0);
-    *(s32 *)(s + 0x1AAB0) = 1;
-    SetControlVisibility(s + 0x1AC04, 1);
+/* Play button of the note editor (probably): sets playState to 1 and
+ * gives the button table entry 106 as its callback6C. With the microphone
+ * tool it first saves the pattern (SaveUndoPattern), shows the
+ * controls list1A774, widgets1A84C and widgets1AC04[0], sets
+ * widgets1A84C[1].imageFC to the tempo as a ratio of 120 BPM (20.12 fixed
+ * point), redraws images[11], hides list1A3BC and clears the button's
+ * callback5C and the scene's callback94. Sets the overview playhead (overview[2]) to
+ * its playing frame and shows widgets5E5C[0] and overview[49]. With
+ * the microphone tool the timing starts with the count-in, the sound
+ * stream starts and the master volume drops to 50. The picker's demo
+ * phrase stays enabled only while playState is not 1. */
+extern "C" void HandleNoteEditorPlayButton(NoteEditor *editor, MusicWidget *button) {
+  s32 tempo;
+  s32 frame;
+  s8 demoPlaying;
+
+  ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+  AnimatePromptTextFromTable(editor, button, 0, 0);
+  *(Binding *)&button->callback6C = static_cast<Binding>(target_02207820[106]);
+  editor->playState = 1;
+  if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
+    SaveUndoPattern(editor);
+    MarkNoteEditorEdited(editor);
+    SetControlVisibility(&editor->list1A774, 1);
+    SetControlVisibility(&editor->widgets1A84C[0], 1);
+    SetEntryAnimation(&editor->widgets1A84C[1], 0, 0);
+    editor->widgets1A84C[1].imageF4 = 1;
+    SetControlVisibility(&editor->widgets1AC04[0], 1);
     tempo = target_020c0b60;
     if (tempo == -1) {
-      tempo = 6;
+      tempo = MUSIC_TEMPO_DEFAULT;
     }
-    *(s32 *)(s + 0x1AAB8) =
-        _s32_div_f(((tempo * 0xA) + 0x3C) << 0xC, 0x78);
-    CopyTilemapRectangle(target_021a0ad0, 3, 1, 0x18U, 0x13U, s + 0x25C4, 3, 1);
-    SetControlVisibility(s + 0x1A3BC, 0);
-    *(Binding *)(widget + 0x5C) = target_020bfc00;
-    *(Binding *)(s + 0x94) = target_020bfc00;
+    editor->widgets1A84C[1].imageFC =
+        _s32_div_f(MUSIC_TEMPO_BPM(tempo) << 0xC, 120);
+    CopyTilemapRectangle(gBgLayers, 3, 1, 0x18U, 0x13U, &editor->images[11], 3, 1);
+    SetControlVisibility(&editor->list1A3BC, 0);
+    *(Binding *)&button->callback5C = gNoCallback;
+    *(Binding *)&editor->callback94 = gNoCallback;
   }
-  *(u8 *)(s + 0x6520) = (u8)(*(u8 *)(s + 0x6520) & ~4);
-  if (*(s16 *)(s + 0x26C2) == 3) {
-    modeFlag = 6;
+  editor->overview[2].motionFlags = (u8)(editor->overview[2].motionFlags & ~4);
+  if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
+    frame = 6;
   } else if (target_021a2c40 == 1) {
-    modeFlag = 3;
+    frame = 3;
   } else {
-    modeFlag = 0;
+    frame = 0;
   }
-  SetEntryAnimation(s + 0x64F4, 0, modeFlag + 1);
-  SetControlVisibility(s + 0x5E5C, 1);
-  SetControlVisibility(s + 0xA884, 1);
-  UpdatePlayheadSprites(s);
-  *(s32 *)(s + 0x65F0) = 0x2000;
-  *(s32 *)(s + 0x6760) = 0x2000;
-  if (*(s16 *)(s + 0x26C2) == 3) {
-    InitTempoTiming(s + 0x2BE4C, -0x14);
-    StartSoundStreamIfInactive(s + 0x2BF78);
+  SetEntryAnimation(&editor->overview[2], 0, frame + 1);
+  SetControlVisibility(&editor->widgets5E5C[0], 1);
+  SetControlVisibility(&editor->overview[49], 1);
+  UpdatePlayheadSprites(editor);
+  editor->overview[2].imageFC = 0x2000;
+  editor->overview[3].imageFC = 0x2000;
+  if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
+    InitTempoTiming(&editor->timing, COUNT_IN_STEPS);
+    StartSoundStreamIfInactive(editor->micInput);
     SetMasterVolume(target_020ca010, 0x32, 1);
-    *(u8 *)(target_021a2b3c + 5) = (u8)(*(u8 *)(target_021a2b3c + 5) | 0x20);
+    target_021a2b3c[5] = (u8)(target_021a2b3c[5] | 0x20);
   }
-  if (*(s32 *)(s + 0x2B740) != 1) {
-    active = 1;
+  if (editor->playState != 1) {
+    demoPlaying = 1;
   } else {
-    active = 0;
+    demoPlaying = 0;
   }
-  *(s8 *)(s + 0x2B72A) = active;
+  editor->picker.demoPlaying = demoPlaying;
 }

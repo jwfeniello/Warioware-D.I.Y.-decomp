@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawWrappedMessage ov016_021e3bec_usa_DrawWrappedMessage
+#define gFont target_021a0a38
 #define MeasureMessageGlyph target_0200b7d4
-#define DrawTextDefaultFont target_0208b098
-#define CopyTilesWithDefault target_01ff87cc
+#define NNS_G2dCharCanvasInitForBG target_0208b098
+#define QueueCanvasToVram target_01ff87cc
 #define GetUtf8SequenceLength target_020011ec
 #define MeasureTextLine target_0200b678
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
@@ -11,9 +12,9 @@
 #include "src/guided_codegen/usa/message_command.h"
 
 extern "C" {
-void DrawTextDefaultFont(CharCanvas *, u8 *, int, int, int),
-    CopyTilesWithDefault(u8 *, int, int);
-extern u8 target_021a0a38[];
+void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
+    QueueCanvasToVram(u8 *, int, int);
+extern u8 gFont[];
 void MeasureMessageGlyph(unsigned short, TagCallbackInfo *);
 int GetUtf8SequenceLength(const char *),
     MeasureTextLine(void *, int, const char *, int);
@@ -27,9 +28,9 @@ extern "C" void DrawWrappedMessage(u8 *scene,
   TextCanvas canvas;
   TagCallbackInfo tag;
   char glyph[256];
-  DrawTextDefaultFont(&chars, *(u8 **)(scene + 0x2514), 24, 3, 4);
+  NNS_G2dCharCanvasInitForBG(&chars, *(u8 **)(scene + 0x2514), 24, 3, 4);
   canvas.characters = &chars;
-  canvas.font = target_021a0a38;
+  canvas.font = gFont;
   canvas.horizontalSpacing = 4;
   canvas.verticalSpacing = 16;
   chars.methods->clear(&chars, 1);
@@ -77,8 +78,8 @@ extern "C" void DrawWrappedMessage(u8 *scene,
       }
 
       NNSi_G2dTextCanvasDrawTaggedText(&canvas, x, y, 2, glyph, MeasureMessageGlyph, 0, dir);
-      x += MeasureTextLine(target_021a0a38, 2, glyph, 0);
+      x += MeasureTextLine(gFont, 2, glyph, 0);
     }
   }
-  CopyTilesWithDefault(scene + 0x2510, 23, 0x6b00);
+  QueueCanvasToVram(scene + 0x2510, 23, 0x6b00);
 }

@@ -8,6 +8,7 @@
 #define UpdateTransferRecordDigits_021f5654 target_021f5654
 #define RefreshTransferRecordList target_021f43c0
 #define gMessageBank target_021a2760
+#define gNoCallback target_020bfc00
 #define RefreshTransferRecordDisplay target_021f3868
 #define SeekControlAnimationToEnd target_0200e360
 #define SetAnimationTotalDuration target_0200ac00
@@ -37,7 +38,7 @@ extern "C" u8 gMessageBank[];
 extern "C" s8 target_02203aec[];
 extern "C" s8 target_02203af8[];
 extern "C" s32 target_02204fa4;
-extern "C" Pair target_020bfc00;
+extern "C" Pair gNoCallback;
 
 extern "C" void SelectTransferRecordIndex(u8 *p, s32 a);
 extern "C" void SetControlVisibility(void *p, s32 a);
@@ -211,7 +212,7 @@ extern "C" void ov005_021f3d1c_usa_Function(u8 *p, s32 a, s32 b, s32 c)
             s32 r = GetTransferRecordSlotAtOffset(p, GS32(G, 0xf84));
             SetTransferSlotEnabled(p, 0x10, GetTransferRecordActionValue(p, r) == 0, 1);
             SetTransferSlotEnabled(p, 0x11, GS32(G, 0xf64) == 1, 1);
-            RefreshTransferPanelEntrySprites(p, p + 0x14694 + GS32(G, 0xf84) * 0x170, target_020bfc00);
+            RefreshTransferPanelEntrySprites(p, p + 0x14694 + GS32(G, 0xf84) * 0x170, gNoCallback);
         } else {
             SetTransferSlotEnabled(p, 0x10, 0, 1);
         }

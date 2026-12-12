@@ -1,89 +1,107 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEditorRecordSlot ov019_021e88ec_usa_SelectEditorRecordSlot
 #define PositionEditorPanel_02204278 target_02204278
+#define gNoCallback target_020bfc00
+#define IsNewRuleLocked target_022063dc
+#define IsWinConditionsLocked target_02206698
+#define LoadEditingRule target_021fd4e8
+#define gSaveManagerHigh target_021cad24
 #define IsObjectRuleSlotUsed target_02030a34
 #define IsEditorRuleSet target_02030ad8
-#define IsEditorFeatureUnlocked target_022063dc
-#define IsEditorModeAvailable target_02206698
-#define CopyEditorRecordToSlot target_021fd4e8
 #define HideEditorPanelWithMotion target_02039864
 #define SetControlVisibility target_0200ea20
 #define MoveSpriteToObjectPos target_0200f144
 #define RefreshObjectSlotEditButtons target_021fab54
-#define RefreshEditorSlotButtons target_021fccf0
+#define RefreshWinGroupToolbar target_021fccf0
 #define PlaySoundEffect target_02005ba4
 #define ResetEditorIdleTimer target_02039d3c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 target_021cad24[];
-extern MemberCallbackRecord target_0220b5e0[], target_020bfc00;
-int IsObjectRuleSlotUsed(u8 *, int, int), IsEditorRuleSet(u8 *, int),
-    IsEditorFeatureUnlocked(u8 *), IsEditorModeAvailable(u8 *);
-void CopyEditorRecordToSlot(u8 *), HideEditorPanelWithMotion(u8 *), SetControlVisibility(u8 *, int),
-    MoveSpriteToObjectPos(u8 *, u8 *, int, int),
-    PositionEditorPanel_02204278(u8 *, MemberCallbackRecord), RefreshObjectSlotEditButtons(u8 *),
-    RefreshEditorSlotButtons(u8 *), PlaySoundEffect(u8 *, int), ResetEditorIdleTimer(u8 *);
+extern u8 gSaveManagerHigh[];
+extern MemberCallbackRecord target_0220b5e0[], gNoCallback;
+int IsObjectRuleSlotUsed(u8 *game, int object, int rule), IsEditorRuleSet(u8 *game, int group),
+    IsNewRuleLocked(MicrogameEditor *), IsWinConditionsLocked(MicrogameEditor *);
+void LoadEditingRule(MicrogameEditor *), HideEditorPanelWithMotion(MicrogameEditor *),
+    SetControlVisibility(EditorControl *, int), MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
+    PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord),
+    RefreshObjectSlotEditButtons(MicrogameEditor *), RefreshWinGroupToolbar(MicrogameEditor *),
+    PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
 }
 
-extern "C" void SelectEditorRecordSlot(u8 *editor,
-                                                          u8 *widget) {
-  if ((*(int *)(editor + 178028)) == widget[188])
+/* The game being edited (data_021cad24 + 0xB2C, CurrentGame); addressed
+ * from data_021cad24 as in the retail relocations. */
+#define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))
+/* The cursor of the rule list. */
+#define RULE_CURSOR ruleButtons[6]
+
+/* Touch handler of a rule button (EDITOR_OBJECT_RULE) or win-condition
+ * group button (EDITOR_WIN_GROUP); the button's id is the rule or group.
+ * An empty slot is refused while adding is locked (IsNewRuleLocked
+ * for rules, IsWinConditionsLocked for groups; both return 1 when locked).
+ * Otherwise selects it, loads it into editingRule and editingWinGroup
+ * (LoadEditingRule), hides the panel, moves the rule cursor to the
+ * button and slides the set-up panel off, with callback 99 (rule) or 98
+ * (group) to run when it arrives, or none for an empty slot. Refreshes the
+ * buttons, plays sound 14 and resets the idle timer. */
+extern "C" void SelectEditorRecordSlot(MicrogameEditor *editor,
+                                       EditorControl *button) {
+  if (editor->rule == button->id)
     return;
   int empty = 0;
-  switch ((*(int *)(editor + 177968))) {
-  case 1:
-    if (!IsObjectRuleSlotUsed(*(u8 **)(target_021cad24 + 0xb2c),
-                         (*(int *)(editor + 178024)), widget[188]))
+  switch (editor->state.current) {
+  case EDITOR_OBJECT_RULE:
+    if (!IsObjectRuleSlotUsed(EDITED_GAME, editor->object, button->id))
       empty = 1;
     break;
-  case 64:
-    if (!IsEditorRuleSet(*(u8 **)(target_021cad24 + 0xb2c), widget[188]))
+  case EDITOR_WIN_GROUP:
+    if (!IsEditorRuleSet(EDITED_GAME, button->id))
       empty = 1;
     break;
   }
-  switch ((*(int *)(editor + 177968))) {
-  case 1:
-    if (IsEditorFeatureUnlocked(editor) && empty)
+  switch (editor->state.current) {
+  case EDITOR_OBJECT_RULE:
+    if (IsNewRuleLocked(editor) && empty)
       return;
     break;
-  case 64:
-    if (IsEditorModeAvailable(editor) && empty)
+  case EDITOR_WIN_GROUP:
+    if (IsWinConditionsLocked(editor) && empty)
       return;
     break;
   }
-  (*(int *)(editor + 178028)) = widget[188];
-  CopyEditorRecordToSlot(editor);
+  editor->rule = button->id;
+  LoadEditingRule(editor);
   HideEditorPanelWithMotion(editor);
-  SetControlVisibility(editor + 0x15158, 1);
-  MoveSpriteToObjectPos(editor + 0x15158, widget, 8, 4);
-  switch ((*(int *)(editor + 177968))) {
-  case 1:
+  SetControlVisibility(&editor->RULE_CURSOR, 1);
+  MoveSpriteToObjectPos(&editor->RULE_CURSOR, button, 8, 4);
+  switch (editor->state.current) {
+  case EDITOR_OBJECT_RULE:
     if (!empty) {
       MemberCallbackRecord c = target_0220b5e0[99];
       c.encodedThisAdjustment -= 112;
       PositionEditorPanel_02204278(editor, c);
     } else
-      PositionEditorPanel_02204278(editor, target_020bfc00);
+      PositionEditorPanel_02204278(editor, gNoCallback);
     break;
-  case 64:
+  case EDITOR_WIN_GROUP:
     if (!empty) {
       MemberCallbackRecord c = target_0220b5e0[98];
       c.encodedThisAdjustment -= 112;
       PositionEditorPanel_02204278(editor, c);
     } else
-      PositionEditorPanel_02204278(editor, target_020bfc00);
+      PositionEditorPanel_02204278(editor, gNoCallback);
     break;
   }
-  switch ((*(int *)(editor + 177968))) {
-  case 1:
+  switch (editor->state.current) {
+  case EDITOR_OBJECT_RULE:
     RefreshObjectSlotEditButtons(editor);
     break;
-  case 64:
-    RefreshEditorSlotButtons(editor);
+  case EDITOR_WIN_GROUP:
+    RefreshWinGroupToolbar(editor);
     break;
   }
-  PlaySoundEffect(editor + 0x29d8, 14);
+  PlaySoundEffect(editor->soundEffects, 14);
   ResetEditorIdleTimer(editor);
 }

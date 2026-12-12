@@ -1,11 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetAlternateSceneMotionSequence ov025_021ec1dc_usa_SetAlternateSceneMotionSequence
 #define StartWidgetMotionDefault target_0200d75c
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
+#define gPalettes target_021a0a6c
 #define LoadPaletteFromBuffer target_02007b0c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define UpdateAnimationTimer target_0200d814
 #define _s32_div_f target_020b3f68
+#define gPlayTempo target_020c0b70
 #define SetAnimationIfChanged target_0200aa6c
 #define LoadSceneSpriteTiles target_021ef5d0
 #define PushAnimationKeyframe target_0200d7bc
@@ -26,26 +29,26 @@ struct Display {
   int subPriority1, subPriority2;
 };
 extern "C" {
-extern Display target_020c94f4;
-extern u8 target_021a0a6c[], target_021f098c[];
+extern Display gScreens;
+extern u8 gPalettes[], target_021f098c[];
 void LoadPaletteFromBuffer(u8 *, u8 *, int);
 int GetSpriteShapeSizeIndex(int);
 void SetAnimationIfChanged(u8 *, int);
 void LoadSceneSpriteTiles(u8 *);
 }
 extern "C" void SetAlternateSceneMotionSequence(u8 *scene) {
-  target_020c94f4.primary |= 2;
-  target_020c94f4.secondary |= 2;
-  LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(20), target_021f098c,
+  gScreens.primary |= 2;
+  gScreens.secondary |= 2;
+  LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(20), target_021f098c,
                   0);
-  LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(36), target_021f098c,
+  LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(36), target_021f098c,
                   0);
-  target_020c94f4.mainMode = 7;
-  target_020c94f4.subMode = 7;
-  target_020c94f4.mainPriority1 = 1;
-  target_020c94f4.mainPriority2 = 1;
-  target_020c94f4.subPriority1 = 1;
-  target_020c94f4.subPriority2 = 1;
+  gScreens.mainMode = 7;
+  gScreens.subMode = 7;
+  gScreens.mainPriority1 = 1;
+  gScreens.mainPriority2 = 1;
+  gScreens.subPriority1 = 1;
+  gScreens.subPriority2 = 1;
   LoadSceneSpriteTiles(scene);
   SetControlVisibility(scene + 0x42d5c, 1);
   SetControlVisibility(scene + 0x43a4c, 1);
@@ -61,7 +64,7 @@ extern "C" void SetAlternateSceneMotionSequence(u8 *scene) {
   *(short *)(scene + 0x42ee2) = 0;
   UpdateAnimationTimer(scene + 0x42ef0);
   StartWidgetMotionDefault(scene + 0x42ef0,
-                  (unsigned short)_s32_div_f(0, target_020c0b70), 3, 118,
+                  (unsigned short)_s32_div_f(0, gPlayTempo), 3, 118,
                   86, 2);
   StartWidgetMotionDefault(scene + 0x42ef0, SCENE_MOTION_TIME(480), 3, 118, 123, 2);
   StartWidgetMotionDefault(scene + 0x42ef0, SCENE_MOTION_TIME(600), 4, 120, 125, 4);
@@ -80,7 +83,7 @@ extern "C" void SetAlternateSceneMotionSequence(u8 *scene) {
   *(short *)(scene + 0x434a2) = 0;
   UpdateAnimationTimer(scene + 0x434b0);
   StartWidgetMotionDefault(scene + 0x434b0,
-                  (unsigned short)_s32_div_f(0, target_020c0b70), -1, -32,
+                  (unsigned short)_s32_div_f(0, gPlayTempo), -1, -32,
                   -32, 0);
   StartWidgetMotionDefault(scene + 0x434b0, SCENE_MOTION_TIME(3480), -1, -32, -32, 0);
   StartWidgetMotionDefault(scene + 0x434b0, SCENE_MOTION_TIME(3600), 0, 121, 121, 0);
@@ -92,7 +95,7 @@ extern "C" void SetAlternateSceneMotionSequence(u8 *scene) {
   *(short *)(scene + 0x43612) = 0;
   UpdateAnimationTimer(scene + 0x43620);
   StartWidgetMotionDefault(scene + 0x43620,
-                  (unsigned short)_s32_div_f(0, target_020c0b70), -1, -32,
+                  (unsigned short)_s32_div_f(0, gPlayTempo), -1, -32,
                   -32, 0);
   StartWidgetMotionDefault(scene + 0x43620, SCENE_MOTION_TIME(3480), -1, -32, -32, 0);
   StartWidgetMotionDefault(scene + 0x43620, SCENE_MOTION_TIME(3600), 11, 121, 121, 0);

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureRecordMenuActions ov002_021e97e8_usa_ConfigureRecordMenuActions
 #define SetAnimationActive target_0200ee2c
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define SetSelectedEntryPanelCallback target_021e5c04
 #define IsValidArchiveHeader target_0202da58
@@ -27,7 +28,7 @@ struct Scene {
   MenuFlags flags;
 };
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 extern u8 target_021a5d24[];
 extern int target_021a2c04, target_021a2be0, target_021a2c60;
 int IsValidArchiveHeader(u8 *);
@@ -57,9 +58,9 @@ ConfigureRecordMenuActions(u8 *scene, int reset, int setup) {
   }
   if (setup) {
     if (!target_021a2c60)
-      SetMenuSecondaryActionButtons(scene, 1, 4, target_020bfc00);
+      SetMenuSecondaryActionButtons(scene, 1, 4, gNoCallback);
     else {
-      SetMenuActionButtons(scene, 1, 4, target_020bfc00);
+      SetMenuActionButtons(scene, 1, 4, gNoCallback);
       RefreshRecordMenuActions(scene, scene + 0x18128);
     }
     SetAnimationActive(scene + 0x10104, 0);

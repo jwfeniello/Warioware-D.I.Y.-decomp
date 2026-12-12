@@ -2,8 +2,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawRecordSlotTextAlt ov008_021e2b20_usa_ast
 #define GetSpriteTileNumber target_0200aa84_a1
+#define gFont target_021a0a38
 #define DrawOrientedText target_020175e4_a6
-#define SetRect_0203734c target_0203734c_a5
+#define NNS_G2dTextCanvasInit target_0203734c_a5
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4_a5
 /* NAMES END */
 typedef unsigned int u32;
@@ -67,9 +68,9 @@ struct Data_func_ov008_021e2b20_arg1 {
     s16 field_16c;
 };
 extern s32 GetSpriteTileNumber(struct Data_GetSpriteTileNumber_arg0 *);
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 extern void DrawOrientedText(struct Data_DrawOrientedText_arg0 *, s32, s32, s32, s32, M2C_UNK *);
-extern void SetRect_0203734c(struct Data_SetRect_0203734c_arg0 *, M2C_UNK *, M2C_UNK *, s32, s32);
+extern void NNS_G2dTextCanvasInit(struct Data_SetRect_0203734c_arg0 *, M2C_UNK *, M2C_UNK *, s32, s32);
 extern void NNS_G2dCharCanvasInitForOBJ1D(struct Data_NNS_G2dCharCanvasInitForOBJ1D_arg0 *, s32, s32, s32, s32);
 
 void DrawRecordSlotTextAlt(void *arg0, struct Data_func_ov008_021e2b20_arg1 *arg1, int *slot_2)
@@ -88,7 +89,7 @@ void DrawRecordSlotTextAlt(void *arg0, struct Data_func_ov008_021e2b20_arg1 *arg
   }
   NNS_G2dCharCanvasInitForOBJ1D(&DStack_28, iVar1, 0x10, 4, 4);
   (*(*((code **) (DStack_28.field_14 + 4))))(&DStack_28, 0);
-  SetRect_0203734c((struct Data_SetRect_0203734c_arg0 *) (&DStack_38), (int *) (&DStack_28), (int *) ((u32) target_021a0a38), 0, 6);
+  NNS_G2dTextCanvasInit((struct Data_SetRect_0203734c_arg0 *) (&DStack_38), (int *) (&DStack_28), (int *) ((u32) gFont), 0, 6);
   DrawOrientedText(&DStack_38, 0x40, 0x10, 1, 0x412, slot_2);
   return;
 }

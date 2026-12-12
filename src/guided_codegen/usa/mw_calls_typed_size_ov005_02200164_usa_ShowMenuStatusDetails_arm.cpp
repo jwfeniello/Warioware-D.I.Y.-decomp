@@ -2,6 +2,7 @@
 #define ShowMenuStatusDetails ov005_02200164_usa_ShowMenuStatusDetails
 #define SetMessageArg target_0200c250
 #define ExpandTextMarkers target_0200c084
+#define gNoCallback target_020bfc00
 #define ShowTransferMenuPrompt target_021fcb2c
 #define ConfigurePromptWindow_020386ec target_020386ec
 #define GetTransferContext_020263b8 target_020263b8
@@ -51,7 +52,7 @@ void SetTransferPromptCallback(u8 *, int, MemberCallbackRecord), InitTextStringB
 extern "C" void
 ShowMenuStatusDetails(u8 *s, MemberCallbackRecord action) {
   int state = GetTransferContext_020263b8();
-  SetTransferPromptCallback(s, 0, target_020bfc00);
+  SetTransferPromptCallback(s, 0, gNoCallback);
   int code = Transfer_GetWord31B4(state);
   u8 msg[76];
   InitTextStringBuffer(msg);
@@ -73,11 +74,11 @@ ShowMenuStatusDetails(u8 *s, MemberCallbackRecord action) {
   u8 *style = s + 0x28b60;
   ShowTransferMenuPrompt(s, message, window, style);
   if (modal)
-    ConfigurePromptWindow_020386ec(s, 0, target_020bfc00);
+    ConfigurePromptWindow_020386ec(s, 0, gNoCallback);
   else {
     MemberCallbackRecord cb = action;
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
+    ConfigurePromptWindow_02038514(s, cb, gNoCallback);
   }
   FreeTextStringBuffer(msg);
   ShowTransferErrorIndicator(s);

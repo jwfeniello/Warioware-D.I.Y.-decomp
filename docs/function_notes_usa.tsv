@@ -14,7 +14,7 @@ itcm	0x01ffd0e0	ApplyMicrogameObjectVelocity	medium	Adds an object's velocity to
 itcm	0x01ffd2b8	IsMicrogameTimeUp	medium	Returns whether the microgame's elapsed beat count has reached the end for its length setting (or, in the open-ended/win case, after a fixed 8-beat point on a 32-beat boundary).
 itcm	0x01ffd368	IsMicrogameEndDelayElapsed	low	Like IsMicrogameTimeUp but checks for two beats past the end point, used to time the post-game message sequence.
 itcm	0x01ffdb48	RenderAllMicrogameObjects	medium	Draws each of the 15 object frames, calls the renderer's per-object virtual on each, then submits objects in their draw-order slots.
-itcm	0x01ffdf44	IrqThreadSwitch	medium	SDK-style IRQ-exit thread switch: wakes queued threads, picks the highest-priority ready thread, and saves/restores CPU and divider-unit context to switch to it.
+itcm	0x01ffdf44	OS_IrqHandler_ThreadSwitch	medium	SDK-style IRQ-exit thread switch: wakes queued threads, picks the highest-priority ready thread, and saves/restores CPU and divider-unit context to switch to it.
 ov017	0x021df070	DestructGraphicsEditorScene_021df070	high	Graphics editor scene destructor: resets vtables, saves the record, frees heap buffers and resource slots, and destroys every member widget/array.
 ov017	0x021df994	DeletingDestructGraphicsEditorScene_021df994	high	Deleting destructor for the graphics editor scene (same teardown, then frees the object).
 ov017	0x021e495c	SetupGraphicsCanvasView	medium	Sets the canvas size, view rect and zoom, allocates both canvas surfaces, loads or clears the source image by asset type, then lays out the canvas tilemap, cursors and zoom buttons.
@@ -32,11 +32,11 @@ ov017	0x021e80e4	ExitGraphicsZoomedEditMode	low	Leaves the frame-select/zoomed s
 ov017	0x021e8598	ZoomInGraphicsCanvas	medium	Doubles the canvas zoom level (field 0x1dd84) up to its maximum, updates the fixed-point scale and zoom buttons, and plays a level-dependent sound.
 ov017	0x021e877c	ZoomOutGraphicsCanvas	medium	Halves the canvas zoom level down to its minimum, updates the fixed-point scale and zoom buttons, and plays a level-dependent sound.
 ov017	0x021e8968	HandleGraphicsToolOptionButton	low	Finishes the pending tool step, then either shows a two-part prompt or toggles option flag 0xda4 with matching prompt text and widget motion.
-ov017	0x021e935c	ToggleSelectionFrameButton	medium	Toggles flag 0x1cda7 and redraws the selection sprites and frame, then updates the button state and prompt.
+ov017	0x021e935c	TogglePatternTilingButton	medium	Toggles flag 0x1cda7 and redraws the selection sprites and frame, then updates the button state and prompt.
 ov017	0x021e94ac	ApplyGraphicsListSelection	low	After a list entry is picked, rerenders the preview for the current editor mode (canvas, palette or frame), updates the list highlight and sound, and enables a warning when the limit is reached.
 ov017	0x021e9994	ApplyCanvasSelectionButton	medium	Presses the button, marks the canvas dirty, fills the canvas rectangle, applies the selection rectangle and hides the selection widgets.
 ov017	0x021ea090	ToggleBrushPanelButton	medium	Toggles the brush panel flag (0x1cda5/0x1cda6), redraws the brush panel and updates the button and prompt.
-ov017	0x021ea130	ToggleEditorOptionFlagButton	low	Toggles flag 0x23e55, updates the button and prompt, and marks the canvas dirty.
+ov017	0x021ea130	ToggleGuideButton	low	Toggles flag 0x23e55, updates the button and prompt, and marks the canvas dirty.
 ov017	0x021ea1c4	StartCanvasScrollYNegative	medium	On press, sets vertical scroll direction to -1, plays the sprite effect and clamps the vertical scroll position to the zoomed canvas bounds.
 ov017	0x021ea2a8	StartCanvasScrollYPositive	medium	On press, sets vertical scroll direction to +1 and clamps the vertical scroll position to the zoomed canvas bounds.
 ov017	0x021ea388	StartCanvasScrollXNegative	medium	On press, sets horizontal scroll direction to -1 and clamps the horizontal scroll position to the zoomed canvas bounds.
@@ -55,7 +55,7 @@ ov017	0x021ebf90	OpenEditorObjectGridPanel_021ebf90	medium	Copies the canvas til
 ov017	0x021ec058	SelectFramePickerObject	medium	Selects the touched object (index bc-0x14) in the frame picker when it has frames, moves the cursor, refreshes the frame previews and plays a sound.
 ov017	0x021ec4b4	ShowFramePickerPrompt	medium	Opens the frame-picker view by showing its controls and prompt, refreshing previews, resetting the frame to 0 and highlighting the current object and frame.
 ov017	0x021ec620	SelectFramePickerFrame	medium	Selects the touched frame in the picker when it is enabled, moves the cursor, marks it as current if it matches, and plays a sound.
-ov017	0x021ec894	OpenFramePickerButton	low	Presses the button, hides the controls, moves the picker widgets into place and repositions the view relative to a global camera.
+ov017	0x021ec894	ReturnToFramePickerAnimations	low	Presses the button, hides the controls, moves the picker widgets into place and repositions the view relative to a global camera.
 ov017	0x021ec958	SetGraphicsEditorControlsFlag	medium	Writes the argument into bit 7 of the flags byte of 11 editor controls, a bulk show/hide or enable setting.
 ov017	0x021ecb2c	ShowGraphicsEditorModePrompt	medium	Sets the prompt text for the current editor mode (6, 7 or default) and refreshes the editor state.
 ov017	0x021ecbbc	OpenGraphicsEditorModeSubPanel	medium	Sets the mode's prompt, copies the toggle values into that mode's slot, updates its toggle button and opens the matching sub-panel.
@@ -72,11 +72,11 @@ ov017	0x021f15a0	UpdateCanvasZoom	medium	Steps the current zoom toward the targe
 ov017	0x021f180c	ClampCanvasScrollAndUpdateArrows	medium	Clamps canvas scroll position to the zoomed visible range and shows/hides the four scroll arrows, zeroing scroll velocity at the edges.
 ov017	0x021f1a80	SaveCanvasUndoSnapshot	medium	Once per action (flag 0x1cda2), copies the current canvas layer of each of 4 frames into the alternate buffer and swaps the active buffer index, i.e. an undo snapshot.
 ov017	0x021f1d0c	CommitCanvasRectFill	medium	For rectangle tools (5/6), once per action fills the stored rectangle on the current frame canvas with the current colour and resets three button states.
-ov017	0x021f20c4	RenderStampListIcons	low	Draws the stamp list button icons, taking pixels from the loaded stamp sheet for early rows and from packed tile data for later rows.
+ov017	0x021f20c4	RenderColorButtonIcons	low	Draws the stamp list button icons, taking pixels from the loaded stamp sheet for early rows and from packed tile data for later rows.
 ov017	0x021f2358	LoadStampSheetAndRenderIcons	medium	Loads the stamp sheet image for the current category/mode and renders its icons into the stamp buttons, updating paging buttons.
 ov017	0x021f266c	RenderTextStampGlyphs	medium	Decodes a UTF-8 message string page and rasterises each of 11 font glyphs into 16x16 stamp button images, hiding buttons for spaces.
 ov017	0x021f293c	LoadImageResourceToSprite	low	If a resource id is given, loads that image resource into the sprite VRAM slot of a temporary sprite widget.
-ov017	0x021f2a18	InitFirstFramePreview	low	In scene mode 1, sets up a 24x16 preview surface from frame 0 tiles and writes it to a tile region.
+ov017	0x021f2a18	LoadBackgroundBehindObject	low	In scene mode 1, sets up a 24x16 preview surface from frame 0 tiles and writes it to a tile region.
 ov017	0x021f2aa4	RenderPreviousFrameOnionSkin	medium	In scene mode 1 with more than one frame, draws the previous animation frame into the onion-skin surface (cleared otherwise).
 ov017	0x021f33b0	DrawGraphicsEditorBrushPanel_021f33b0	low	Loads the screen tilemap for the current brush/zoom panel index, or clears it when the panel flag 0x1cda5 is off.
 ov017	0x021f3518	SetZoomLevelIcon	medium	Sets the zoom indicator animation from target zoom value 1/2/4/8/16.
@@ -87,27 +87,27 @@ ov017	0x021f4334	SetAnimationSpeedIcon	medium	Reads the object's animation speed
 ov017	0x021f43ec	SetCanvasFrameSprites	low	Sets two canvas frame sprites' animation and size (96x96 or 128x96) according to scene mode.
 ov017	0x021f44c8	HideRestrictedGraphicsControls	medium	If the tool restriction check passes, hides a fixed set of tool and menu controls.
 ov017	0x021f4ea4	FinishGraphicsToolStep_021f4ea4	medium	If a tool step is pending, commits the canvas layer, resets transform, refreshes widgets/animations, plays a sound and stops the tool sounds; returns whether it did.
-ov017	0x021f4fec	StopGraphicsEditorSoundsAndOpenPanel	low	Copies a canvas tile region, stops three sound handles, sets a flag, shows a panel widget and positions it, and plays a menu sound outside scene mode 1.
+ov017	0x021f4fec	StartGraphicsEditorExit	low	Copies a canvas tile region, stops three sound handles, sets a flag, shows a panel widget and positions it, and plays a menu sound outside scene mode 1.
 ov017	0x021f50a8	IsCanvasPixelDifferentFromColor	medium	Returns 0 if the current-frame canvas pixel at (x,y) matches the selected colour (with special handling for mode 2), else 1.
 ov017	0x021f51f4	WriteCanvasToEditTarget	medium	Depending on the edit mode (021a2c94), copies or packs the canvas layer buffer back into the current edit target's tile data, using a temporary resized image for modes 3 and 4.
-ov017	0x021f561c	LoadObjectFrameIntoCanvas	medium	Replaces the 0x10000 scratch buffer with a loaded record file, clears the 4 canvas layers, and blits the chosen object frame's tiles into the canvas at the selected region.
-ov017	0x021f593c	LoadGraphicsSlotFile_021f593c	medium	Replaces the 0x10000 scratch buffer with a loaded record file, clears the 4 layer images, and copies the loaded background tile data into layer 0.
+ov017	0x021f561c	LoadRecordFramePart	medium	Replaces the 0x10000 scratch buffer with a loaded record file, clears the 4 canvas layers, and blits the chosen object frame's tiles into the canvas at the selected region.
+ov017	0x021f593c	LoadRecordBackground	medium	Replaces the 0x10000 scratch buffer with a loaded record file, clears the 4 layer images, and copies the loaded background tile data into layer 0.
 ov017	0x021f5bf0	SetUseLoadedGraphicsRecord	medium	Sets the use-loaded-record flag; when set, copies the layer buffers and points the global current record at the loaded buffer, otherwise restores the default record, then refreshes the menu objects.
 ov017	0x021f5ec8	GetGraphicsEditTargetData	high	Returns the tile data pointer for the current edit target by mode: background (0/3), an object animation frame (1/4), or another indexed record entry (2/5).
-ov017	0x021f61d4	SaveGraphicsEditorRecord_021f61d4	high	Writes the dirty palette (0xe00) and tile (0xb000) blocks to save slots chosen by mode and context, then commits the save if anything changed.
+ov017	0x021f61d4	SaveOwnPatternsAndStamps	high	Writes the dirty palette (0xe00) and tile (0xb000) blocks to save slots chosen by mode and context, then commits the save if anything changed.
 ov017	0x021f669c	ConstructGraphicsEditorScene_021f669c	high	Constructor: installs the three vtables and constructs all of the scene's image buffers, sprite or control arrays, and widgets.
 ov017	0x021f6b84	DestructGraphicsEditorPanel_021f6b84	medium	Non-deleting destructor for the graphics editor scene object: frees its buffers, releases sound handles 0xe to 0x11, and destroys all member arrays.
 ov017	0x021f6fd0	DeletingDestructGraphicsEditorPanel_021f6fd0	medium	Deleting destructor that does the same as DestructGraphicsEditorPanel and then frees the object.
 ov017	0x021f7424	RefreshSelectedObjectAnimationInfo	medium	Caches the selected object's animation byte (or 0) and frame tile count in the scene, then calls the refresh routine at 021f76dc.
-ov017	0x021f74ac	UpdateGraphicsEditorScene	medium	Per-frame virtual update: updates the child controls, scrolls the layers, and animates the two-part scrolling background before the common scene update.
-ov017	0x021f88f8	ReleaseGraphicsEditorResources_021f88f8	medium	Scene teardown hook: frees widget and resource buffers and heap blocks, clears the image buffers, and releases sound handles 0xe to 0x11.
-ov017	0x021f9944	HandleGraphicsEditorButtonRestart_021f9944	low	Button handler that activates the button, sets a group of control visibility bits, restarts the 0xa918 control animation, and moves the cursor sprite to a fixed position.
-ov017	0x021f9d54	EditorFramePreviewButtonHandler_021f9d54	medium	When a different frame slot is picked, stores it, rearranges and refreshes the frame previews, animates the widget into place, and plays a sound.
-ov017	0x021f9f10	EditorAnimationButtonHandler_021f9f10	low	Button handler that activates the button, starts a control animation, resets the selection (fbd0 = -1), and moves the cursor sprite.
-ov017	0x021f9fa8	EditorShowControlButtonHandler_021f9fa8	low	Button handler that activates the button, starts the 0x9xxx control animation, shows the 0xf7d8 prompt control, and positions it.
+ov017	0x021f74ac	UpdateGraphicsObjectMenu	medium	Per-frame virtual update: updates the child controls, scrolls the layers, and animates the two-part scrolling background before the common scene update.
+ov017	0x021f88f8	ReleaseObjectMenuResources	medium	Scene teardown hook: frees widget and resource buffers and heap blocks, clears the image buffers, and releases sound handles 0xe to 0x11.
+ov017	0x021f9944	PressRenameAnimationButton	low	Button handler that activates the button, sets a group of control visibility bits, restarts the 0xa918 control animation, and moves the cursor sprite to a fixed position.
+ov017	0x021f9d54	SelectSourceObject	medium	When a different frame slot is picked, stores it, rearranges and refreshes the frame previews, animates the widget into place, and plays a sound.
+ov017	0x021f9f10	PressSourceSelectorOk	low	Button handler that activates the button, starts a control animation, resets the selection (fbd0 = -1), and moves the cursor sprite.
+ov017	0x021f9fa8	PressSourceSelectorCancel	low	Button handler that activates the button, starts the 0x9xxx control animation, shows the 0xf7d8 prompt control, and positions it.
 ov017	0x021fbbbc	OpenFrameEditorObjectSelector_021fbbbc	medium	Hides the menu flag, resets the 0x2e80 animation, populates the animation selector for the current object, renders the resized frames, and shows the help message 0x110000.
 ov017	0x021fbcb0	OpenObjectAnimationSelector_021fbcb0	medium	Same as OpenFrameEditorObjectSelector but without the extra redraw or visibility steps: populates the selector for the current object and shows message 0x110000.
-ov017	0x021fbfd0	ClearObjectAndShowControl_021fbfd0	medium	Clears the currently selected game object in the record, shows the prompt control at a fixed position, and resets the menu sound state.
+ov017	0x021fbfd0	CancelObjectName	medium	Clears the currently selected game object in the record, shows the prompt control at a fixed position, and resets the menu sound state.
 ov017	0x021fc968	DrawObjectTileCostSummary	medium	Draws the free tile count, the amount being added or removed, and the resulting total (with a +/- label) on the top-screen tilemap.
 ov017	0x021fd548	RestoreFrameEditorPanel_021fd548	medium	Restores the frame editor panel: redraws the prompt text, sets the animations and visibility for about 14 controls, and shows help message 0x110006.
 ov017	0x021fd698	ShowGraphicsFrameEditorPanel_021fd698	medium	Shows the frame editor panel layout, with visibility depending on the 021a2c68 mode, and shows help message 0x110005.
@@ -117,11 +117,11 @@ ov017	0x021fe400	RefreshObjectAnimationSelector_021fe400	medium	Sets up the cont
 ov017	0x021ff348	SetObjectCapacitySprite_021ff348	medium	Draws a number of up to 3 digits as sprite digits (base 0xa9) and hides leading zeros.
 ov017	0x021ff414	SetFrameCopySprite_021ff414	medium	Draws a number of up to 3 digits as sprite digits in a second digit style (base 0xb3) and hides leading zeros.
 ov017	0x021ff690	SetObjectAnimationControlsVisibility_021ff690	medium	Hides the 5 animation slot controls when the tool is locked or the record slot is unavailable.
-ov018	0x021de614	UpdateMusicTrackPanAndPitch_021de614	medium	Configures a sound player for a music track: sets its instrument, volume and pan (fixed when the flag is set, otherwise from the track's table), and sets the tempo from the tempo setting.
+ov018	0x021de614	PlayDrumPatternPreview	medium	Configures a sound player for a music track: sets its instrument, volume and pan (fixed when the flag is set, otherwise from the track's table), and sets the tempo from the tempo setting.
 ov018	0x021de6f0	ConstructSoundMenuControl_021de6f0	high	Constructor for the sound editor menu control: sets the vtable, constructs its image buffers, control arrays and sound handles, and initialises its fields.
 ov018	0x021deb10	ResetInstrumentPickerSprites	medium	Shows the melody or drum (mode 4) sprite set of the instrument picker, resets all its sprites, puts the cursor on the current selection, and sets state 0x10.
 ov018	0x021defe8	SelectTrackInstrument	medium	Stores a newly picked instrument in the current track's slot (+0x111), fires the change callback, moves the cursor, and animates the swap of the old and new instrument icons.
-ov018	0x021df470	SelectInstrumentSlotWithSound	low	If the touched slot differs from the current one, plays sound effect 7, fires the change callback, and calls the slot-selection routine (021dff6c).
+ov018	0x021df470	HandleInstrumentGroupTab	low	If the touched slot differs from the current one, plays sound effect 7, fires the change callback, and calls the slot-selection routine (021dff6c).
 ov018	0x021df4f4	PreviewInstrumentKeyNote	medium	Plays the pressed keyboard key's note with the current track's instrument (or the drum kit in mode 4), unless another key is still busy, and sets a 16-frame timer.
 ov018	0x021dfc94	AdvanceInstrumentDemoPlayback_021dfc94	high	Steps the instrument or drum-kit demo phrase by one tick, playing each step's note at the table volume, for up to 16 steps.
 ov018	0x021e039c	ConstructSoundEditorScene_021e039c	high	Constructor for the music editor scene: sets the vtables, builds all widget arrays and sub-objects, and initialises the state fields.
@@ -158,7 +158,7 @@ ov018	0x021e94b0	AnimateTilemapRevealStep	medium	Per-frame callback that copies 
 ov018	0x021e9918	RestoreSongNoteBackup	high	Copies the note rows and drum rows of the editor's saved pattern copy (+0x2BCE5) back into the pattern being edited (MemCopyAsm takes source first).
 ov018	0x021e9fbc	RevertPendingScoreEdit	low	If no pending edit flag, calls the normal handler; otherwise restores the 0x114-byte backup record, shows a message, clears the selection; then sets the track tab sprite.
 ov018	0x021ea0ec	ClearScoreSelection	medium	Stops the preview sound, resets selection range (-1/0/0), restores control visibility, hides highlight and sets edit mode 4.
-ov018	0x021ea214	ConfigureScoreTouchRegion	low	Fills the global touch/window config with default score bounds and adjusts it for the current tool mode (e.g. selection range bounds in mode 2).
+ov018	0x021ea214	ConfigureScoreWindow	low	Fills the global touch/window config with default score bounds and adjusts it for the current tool mode (e.g. selection range bounds in mode 2).
 ov018	0x021ea350	LoadScoreBackgroundForTrack	medium	Uploads one of two background graphic sets depending on whether the current track is the drum track (index 4).
 ov018	0x021eaf3c	UpdateNoteSelectionHighlight_021eaf3c	high	Positions/sizes the selection highlight sprite and window rectangle from the selection range and page, or hides it when no selection.
 ov018	0x021eb0cc	UpdateTrackIndicatorSprite	low	Chooses an indicator sprite animation and Y position depending on a global flag and editor state (track row vs default position).
@@ -182,12 +182,12 @@ ov018	0x021ef8f4	PasteCopiedSoundPattern	medium	Copies the remembered source pat
 ov018	0x021efb48	RefreshSoundPatternArrangement_021efb48	medium	Saves an undo snapshot, processes the selected 0x114-byte song record, then refreshes the arrangement bars, beat masks, time digits and toggle buttons and plays a sound.
 ov018	0x021f0e64	DragArrangementPattern_021f0e64	high	Moves the dragged pattern widget with the stylus, snaps a drop marker to the nearest arrangement slot or the end slots, and sets the drag state.
 ov018	0x021f1c64	OpenSoundControlSelectionPrompt_021f1c64	medium	Activates the button, then opens a selection prompt window with message 0x160009 and lays out its controls.
-ov018	0x021f2a60	SelectSoundSlotPromptOption	medium	When the touched option (byte +0xBC) changes, stores it at +0x209F8, moves the cursor there, updates the option sprites, applies the slot parameter and plays a sound.
-ov018	0x021f2b58	SelectSoundSlotPromptValue	medium	When the touched option changes, stores it at +0x209FC, moves the cursor there, applies the slot selection from 0x209EC and 0x209FC, and plays a sound.
-ov018	0x021f2be4	AnimateSoundCursorTowardSlot	medium	Moves a widget's X 2px per frame toward the selected slot's X, using a walk-left or walk-right animation, and switches to an idle animation on arrival; the animation set depends on mode +0x1C5CC.
+ov018	0x021f2a60	SelectArrangementVolumeOption	medium	When the touched option (byte +0xBC) changes, stores it at +0x209F8, moves the cursor there, updates the option sprites, applies the slot parameter and plays a sound.
+ov018	0x021f2b58	SelectPanPickerOption	medium	When the touched option changes, stores it at +0x209FC, moves the cursor there, applies the slot selection from 0x209EC and 0x209FC, and plays a sound.
+ov018	0x021f2be4	AnimateArrangementPanFigure	medium	Moves a widget's X 2px per frame toward the selected slot's X, using a walk-left or walk-right animation, and switches to an idle animation on arrival; the animation set depends on mode +0x1C5CC.
 ov018	0x021f3698	UpdateTempoIndexDigits	low	Shows the current tempo-selection byte + 6 as a one- or two-digit number with sprites, hiding the tens digit when the value is below 10.
 ov018	0x021f374c	UpdatePlaybackTimeDigits	medium	Shows the elapsed playback time as M:SS digit sprites (clamped to the song length), or blanks them when the song is empty or playback is at the end.
-ov018	0x021f38f0	UpdateSongLengthTimeDigits	medium	Shows the total song length from ComputeRecordTempoValue as M:SS digit sprites, or blanks them when the song is empty.
+ov018	0x021f38f0	UpdateSongLengthTimeDigits	medium	Shows the total song length from GetSongLengthSeconds as M:SS digit sprites, or blanks them when the song is empty.
 ov018	0x021f3af0	RefreshArrangementBarControls_021f3af0	medium	Updates the visibility and animation states of the arrangement-bar buttons based on mode, whether the selected pattern is inactive, and whether the bar is editable.
 ov018	0x021f42e8	PlayArrangementDrumPreview	high	When sound is enabled, plays one drum (kit*14 + drum in the drum archive) of a song pattern with the pattern's rhythm volume and pan at the current tempo.
 ov018	0x021f4584	SaveSongUndoSnapshot	medium	Copies the live song data (0x19E7 halfwords) into the undo buffer, restarts the undo-button animation, sets its sprite and marks undo as available.
@@ -195,13 +195,13 @@ ov018	0x021f4620	SaveSongUndoSnapshotNoAnim	medium	Same as SaveSongUndoSnapshot 
 ov018	0x021f46b4	SaveSongUndoSnapshotFromSource	medium	Saves an undo snapshot from either the alternate song buffer (when flag +0x2244B is set) or the live song data, then updates the undo button.
 ov018	0x021f4a18	ResetButtonAndUpdatePatternToggle	low	Widget callback that resets a button's animation and clears its active bit; outside mode 1 it shows one of the two toggle buttons (0xB844 or 0xBD6C) depending on whether the selected pattern is inactive.
 ov018	0x021f4af8	RefreshSoundPatternView_021f4af8	medium	Refreshes the arrangement bars and beat masks; optionally updates the pattern-type toggle and cursor, and optionally updates the tempo slider, time digits and cached tempo.
-ov018	0x021f574c	UpdateScrollingScoreNotes	medium	Computes the scroll page from the playback position and positions and animates the 11x5 grid of note-cell sprites from the beat masks, then updates the per-track play markers.
+ov018	0x021f574c	ScrollArrangementBeatStrip	medium	Computes the scroll page from the playback position and positions and animates the 11x5 grid of note-cell sprites from the beat masks, then updates the per-track play markers.
 ov018	0x021f5ba4	DrawScoreBarBackgroundsAndNumbers	medium	Copies alternating bar background tilemap strips for the visible bars and sets the two bar-number and parity label sprites at their scroll positions.
-ov018	0x021f5fec	InitScorePlaybackView	medium	Initializes the score/playback view: mode, tempo cache, scroll state, the note-cell sprite grid, the playhead and the track marker positions.
-ov018	0x021f66a4	SetSoundEditorMode	medium	Stores a new editor mode (0-5) at +0x1C5CC and shows, hides and positions the arrangement controls for that mode, including entering and leaving mode 2.
+ov018	0x021f5fec	ResetArrangementPlaybackView	medium	Initializes the score/playback view: mode, tempo cache, scroll state, the note-cell sprite grid, the playhead and the track marker positions.
+ov018	0x021f66a4	SetArrangementMode	medium	Stores a new editor mode (0-5) at +0x1C5CC and shows, hides and positions the arrangement controls for that mode, including entering and leaving mode 2.
 ov018	0x021f6df4	SelectArrangementSlot	medium	Deselects the previous slot widget, sets the selected slot global (021a2bf4 or 021a2bfc depending on mode), highlights the new slot and positions the pattern cursor.
-ov018	0x021f706c	UpdateTrackPlayMarker	medium	Hides a track's play-marker sprite, or sets its X position, depending on the solo or selected-track filter, the mode and the any-active flag.
-ov018	0x021f7238	MoveSongRecord	high	Moves the 0x114-byte song record at index arg1 to index arg2, shifting the records in between by one through a temporary copy.
+ov018	0x021f706c	UpdateTrackNoteIndicator	medium	Hides a track's play-marker sprite, or sets its X position, depending on the solo or selected-track filter, the mode and the any-active flag.
+ov018	0x021f7238	MoveSongPattern	high	Moves the 0x114-byte song record at index arg1 to index arg2, shifting the records in between by one through a temporary copy.
 ov018	0x021f7428	SetSoundEditorPanelVisibilityA_021f7428	low	Sets the visibility of slot widgets 2-9, 14-21, 27-34 and 39-46 in the 0xE66C widget array.
 ov018	0x021f74d8	SetSoundEditorPanelVisibilityB_021f74d8	low	Sets the visibility of slot widgets 3-8, 15-20, 28-33 and 40-45 in the 0xE66C widget array.
 ov018	0x021f7690	PrepareSongEditorExit	low	Saves an undo snapshot, requests scene mode 0xC, clears the selected slot's flag, and stores the current song pointers and indices in globals for the next scene.
@@ -221,7 +221,7 @@ ov018	0x021f9a60	GenerateChordSequence_021f9a60	high	Builds the generated song's
 ov018	0x021f9c64	ChooseGeneratedRhythmPatterns	high	Picks a rhythm pattern index per bar (intro/middle/ending modes) for the melody plus one pattern for the accompaniment track.
 ov018	0x021f9d40	GenerateMelodyPhraseNotes	high	For a 4-bar phrase, builds melodic notes per chord and places them onto 8-step rows by the rhythm mask, tracking the min/max pitch used.
 ov018	0x021f9f20	FillChordRootRhythmTrack	high	Fills four 8-step rows with each chord's root note (raised an octave if below 4) on the steps set in the chosen rhythm pattern mask.
-ov018	0x021fa2ac	CopyGeneratedPatternToSongRecords	medium	For each 4-bar song record (0x114 bytes) copies the chosen preset pattern's two header bytes and 0x80-byte step data from the preset table.
+ov018	0x021fa2ac	CopyPresetDrums	medium	For each 4-bar song record (0x114 bytes) copies the chosen preset pattern's two header bytes and 0x80-byte step data from the preset table.
 ov018	0x021fac44	ComputeOctaveShiftTowardPitch	high	Returns a multiple-of-12 offset that brings pitch arg2 within arg3 semitones of pitch arg1 while keeping it within the 0-24 range.
 ov019	0x021de4e0	ConstructMicrogameEditorScene_021de4e0	high	Constructor of the microgame editor scene: sets vtables, constructs all widget/button arrays and sub-objects and zeroes editor state.
 ov019	0x021df03c	DestructMicrogameEditorScene_021df03c	high	Destructor of the microgame editor scene: frees buffers, unloads message banks 0x14/0x15 and destroys all members in reverse order.
@@ -255,7 +255,7 @@ ov019	0x021ecc10	AdvanceEditorRuleWizardState	medium	On confirm, it resets popup
 ov019	0x021ef828	CancelEditorChoiceStep	medium	Cancel/back from a choice step: resets the popup controls and returns state 0x1C to 0xE, 0x3F to 0x1E or 0x44 to 0x42, then reloads the previous panel.
 ov019	0x021ef94c	BackOutOfEditorRuleStep	low	Back from a rule step: resets the popups, then returns to state 1, state 0 (main view with sound) or state 0x40, depending on the current state and whether the rule slot is used.
 ov019	0x021efb48	ShowEditorRuleListPanels	low	Clears the busy flag and, in state 1 or 0x40, lays out the rule/selection panels depending on whether the current rule slot or switch is used.
-ov019	0x021efc28	EnterEditorState40AndLoadGraphics	low	Moves to editor state 0x40, opens its panel, plays sound 0x16F and loads background and resources.
+ov019	0x021efc28	OpenWinConditionGroups	low	Moves to editor state 0x40, opens its panel, plays sound 0x16F and loads background and resources.
 ov019	0x021efcd8	EnterEditorFeaturePromptState	low	Moves to editor state 2 and shows a feature/unlock message prompt (message chosen by 022063dc) with its background and tilemap, playing sound 0x16E.
 ov019	0x021efe10	ReturnToEditorMainState	medium	Sets editor state 0, clears the busy flag, restores the main view, refreshes the animation tiles, plays sound 360 and toggles the main panel controls.
 ov019	0x021efec4	PositionSelectedObjectSlotMarker	medium	If the selected object slot is used, it moves the slot marker control to the toolbar offset and refreshes the slot previews.
@@ -266,12 +266,12 @@ ov019	0x021f0ce0	SetEditorListScrollFromTouchB	medium	Identical copy of SetEdito
 ov019	0x021f18cc	DrawAllObjectSlotPreviews	high	Creates a 4x4 image buffer and draws the preview glyph for each of the 15 object slots into its control, then frees the buffer.
 ov019	0x021f1960	DrawObjectSlotPreview	medium	If the object slot is used, it renders the slot's icon into the buffer and copies it to the control's tiles (the destination offset depends on flag 0x10).
 ov019	0x021f3ae0	GetRuleDescriptionMessage	medium	Decodes a rule entry's type bits (1-7) and sub-fields and returns the matching message string (or a blank/NULL).
-ov019	0x021f668c	DrawRuleParameterText	low	Formats and draws the rule entry text with numeric arguments for types 1-3 and places the parameter marker sprite after it; returns 2 if text was drawn.
+ov019	0x021f668c	DrawWinConditionGroupText	low	Formats and draws the rule entry text with numeric arguments for types 1-3 and places the parameter marker sprite after it; returns 2 if text was drawn.
 ov019	0x021f6f14	DrawMenuLabels_021f6f14	medium	Renders three menu label strings (messages 0x1400A3-0x1400A5) into a 28x20 image at fixed positions and uploads it.
-ov019	0x021f7470	UpdateRuleTypeIconSprite	medium	Reads the current rule entry's type (0-6), copies the matching icon tiles to the sprite and moves or refreshes the action control.
-ov019	0x021f750c	DrawRuleTypeIconSprite	medium	Reads rule bits 0-3 of the current rule (clamped 0-7), DMA-copies the matching icon tile row into a sprite, moves the action control and marks it dirty.
-ov019	0x021f75ac	DrawRuleSubtypeIconSprite	medium	If the current rule's type bits equal 1, reads bits 4-7 (clamped 0-5), copies that subtype icon tile into a sprite and marks it dirty.
-ov019	0x021f77f8	LoadObjectToolbarBgTilemap	medium	Loads the bottom-screen BG tilemap by toolbar mode (0x2B744), picking a variant from the flag, either drawing a tile graphic or blitting a 4,4 16x24 rectangle, and sets layer priorities.
+ov019	0x021f7470	ShowConditionKindIcon	medium	Reads the current rule entry's type (0-6), copies the matching icon tiles to the sprite and moves or refreshes the action control.
+ov019	0x021f750c	ShowActionKindIcon	medium	Reads rule bits 0-3 of the current rule (clamped 0-7), DMA-copies the matching icon tile row into a sprite, moves the action control and marks it dirty.
+ov019	0x021f75ac	DrawMoveModeIconSprite	medium	If the current rule's type bits equal 1, reads bits 4-7 (clamped 0-5), copies that subtype icon tile into a sprite and marks it dirty.
+ov019	0x021f77f8	LoadEditorTabBackground	medium	Loads the bottom-screen BG tilemap by toolbar mode (0x2B744), picking a variant from the flag, either drawing a tile graphic or blitting a 4,4 16x24 rectangle, and sets layer priorities.
 ov019	0x021f7950	LoadEditorCursorTilemap_021f7950	medium	Loads the two sub-screen cursor tilemap resources, sets scroll and priorities, clears the layer and draws the tile graphic at 0x2B984.
 ov019	0x021f7a04	LoadEditorPanelTilemaps_021f7a04	medium	Loads the two sub-screen panel tilemap resources, sets scroll and priorities, and copies a 24x16 tilemap rectangle from the buffer at 0x2910.
 ov019	0x021f7b18	LoadEditorPromptTilemap_021f7b18	medium	Loads one of two sub-screen prompt tilemaps by the flag, sets scroll and priorities, and fills the prompt box and button-row tile ranges.
@@ -281,7 +281,7 @@ ov019	0x021f7d38	LoadEditorModePanelTilemapA	medium	Loads main-screen mode panel
 ov019	0x021f7dc0	DrawRuleIconSlotsTilemap	medium	Loads the tilemap from the buffer at 0x294C, fills the 28x20 panel, copies icons for used slots below the count, and draws empty icons for the remaining slots up to 6.
 ov019	0x021f7e8c	LoadEditorModePanelTilemapB	medium	Loads main-screen mode panel tilemap variant B (0220f404), fills a 28x20 tile area with base 0xB001, and sets priorities 2/1.
 ov019	0x021f7f14	LoadEditorModePanelTilemapC	medium	Loads main-screen mode panel tilemap variant C (0220f414), fills a 28x20 tile area with base 0xB001, and sets priorities 2/1.
-ov019	0x021f7f9c	DrawRuleActionIconSlotsTilemap	medium	Loads one of two panel tilemaps by the slot count (4 or 3), copies icons for flagged slots, and draws empty icons for the remaining slots.
+ov019	0x021f7f9c	LoadRowButtonBackground	medium	Loads one of two panel tilemaps by the slot count (4 or 3), copies icons for flagged slots, and draws empty icons for the remaining slots.
 ov019	0x021f80f8	LoadEditorOptionTilemap_021f80f8	medium	Loads one of two option-panel tilemaps by the flag at 0x2B7F8, fills a 28x20 area with base 0xB001, and sets priorities 3/2.
 ov019	0x021f81ac	LoadEditorRegionTilemap_021f81ac	medium	Loads the region and position panel tilemap pair, then either draws the tile graphic at 0x2B978 or clears the layer, and sets priorities 3/2.
 ov019	0x021f825c	LoadEditorBufferedTilemap	medium	Loads the tilemap from the buffer at 0x2988, then either draws the tile graphic at 0x2B978 or clears the layer, and sets priorities 3/2.
@@ -289,7 +289,7 @@ ov019	0x021f82e4	LoadEditorTimelineTilemapA_021f82e4	medium	Clears the layer, lo
 ov019	0x021f8378	LoadEditorTimelineTilemapB_021f8378	medium	Clears the layer, loads timeline tilemap variant B (0220f484), fills a 28x17 area, and sets priorities 1/2.
 ov019	0x021f8464	LoadEditorRegionModeTilemap	medium	Loads the region-mode panel tilemap (0220f4a4), fills a 28x20 area with base 0xB001, and sets priorities 3/2.
 ov019	0x021f84ec	LoadEditorMenuRowsTilemap	medium	Loads the menu-rows panel tilemap (0220f4b4), fills a 28x20 area with base 0xA001, and sets priorities 2/1.
-ov019	0x021f89e4	UpdateSelectedObjectIcon	medium	If an object is selected (0x2B814) and its slot is used, moves the icon control to that object's entry, sets the animation to the object's anim byte + 0x4D and shows it; otherwise hides it.
+ov019	0x021f89e4	UpdateChosenObjectMarker	medium	If an object is selected (0x2B814) and its slot is used, moves the icon control to that object's entry, sets the animation to the object's anim byte + 0x4D and shows it; otherwise hides it.
 ov019	0x021f8a94	UpdateObjectSelectorButtons	medium	For each of 15 object slots, sets the button's visibility and enabled/disabled state from the filter flags, picks the first selectable object as the default, and moves the selection cursor (animated or instantly).
 ov019	0x021f8fe4	ShowDescriptionBalloon	medium	Shows the description balloon controls on both screens with animation arg3, centred at x plus half the width-table entry and y (y-0xC0 on the top screen), and resets their state.
 ov019	0x021f908c	StartEditorObjectMotionPreview	low	Derives a flag from mode-specific rule bits, then if preview is enabled shows the object and starts its bounded motion over the stored rectangle with the stored speed.
@@ -301,27 +301,27 @@ ov019	0x021fc800	UpdatePopupSideArrows	medium	Turns off four arrow animations, t
 ov019	0x021fc8a0	UpdateRegionPopupButtons	low	Turns off six popup button animations, then turns on the bottom or top set depending on the region's Y+height and preview flag.
 ov019	0x021fc9c0	ResetEditorPanelControlVisibility	medium	Closes three popup controls and sets a fixed visible/hidden state on about 16 editor buttons; called before each settings panel opens.
 ov019	0x021fcaf0	RebuildEditorObjectDrawList	medium	Clears the scene child list and adds the object sprites back in slot order (unused entries first, then each used object with its two overlay items) to set draw priority.
-ov019	0x021fccf0	RefreshEditorSlotButtons	medium	Shows or hides add, delete, and move-left/right buttons for the selected slot (0-5) based on which slots are used, and moves the cursor to the first used slot in restricted mode.
+ov019	0x021fccf0	RefreshWinGroupToolbar	medium	Shows or hides add, delete, and move-left/right buttons for the selected slot (0-5) based on which slots are used, and moves the cursor to the first used slot in restricted mode.
 ov019	0x021fd060	RefreshEditorListEntryButtons	medium	Shows or hides add/remove and move-up/down buttons for the selected list row (+0x2b808) based on the packed entry count of the current object's list.
 ov019	0x021fd270	AnimateEditorSlotControlMove	medium	Puts slot control arg1 at its table position and starts a slide animation by the x offset to slot arg2's position.
 ov019	0x021fd3ac	SnapEditorRegionToGrid	high	Rounds the region rectangle corners (+0x2b82e..0x2b834) to multiples of 8 and keeps a non-zero extent in the drag direction.
 ov019	0x021fde10	OpenEditorListPanel	low	Opens the list-editing panel for modes 0xD/0x41: sets the caption, hides other controls, draws rows, and refreshes the list buttons.
 ov019	0x021fe924	DrawEditorOptionCaption	medium	Draws the mode-specific message for the selected option (+0x2b80c) and highlights the caption tile row (palette 0x11 when arg1==8, otherwise 0xF).
-ov019	0x021ffe5c	OpenEditorChoiceGridPanel	medium	Reads the current value from the rule bits for the editor mode (or uses the default), opens the choice-grid panel with the mode's caption, and redraws the backgrounds.
-ov019	0x022011e0	ResetEditorDragCursor	medium	Hides a control, clears the active flag on seven controls, puts the cursor at the screen center (128,96), and redraws.
+ov019	0x021ffe5c	OpenEditorObjectChoice	medium	Reads the current value from the rule bits for the editor mode (or uses the default), opens the choice-grid panel with the mode's caption, and redraws the backgrounds.
+ov019	0x022011e0	ResetEditorStageControls	medium	Hides a control, clears the active flag on seven controls, puts the cursor at the screen center (128,96), and redraws.
 ov019	0x022018bc	DrawEditorRegionPreviewBox	medium	Restores the preview canvas from its backup and draws the dashed region rectangle when the region is enabled, then uploads the result.
-ov019	0x02201c10	OpenEditorRuleValuePanel	low	Reads a 3-bit rule value (bit offset 0x3A, clamped 0-7) into +0x2b81c, opens the matching panel with that choice highlighted, and sets the caption.
-ov019	0x02202c3c	OpenEditorObjectSlotPanel	low	Resets the row/scroll indices, places the cursor on the selected object slot, sets button visibility, loads the panel graphics and rows, and refreshes the slot buttons.
+ov019	0x02201c10	OpenEditorDirectionChoice	low	Reads a 3-bit rule value (bit offset 0x3A, clamped 0-7) into +0x2b81c, opens the matching panel with that choice highlighted, and sets the caption.
+ov019	0x02202c3c	OpenWinConditionGroupList	low	Resets the row/scroll indices, places the cursor on the selected object slot, sets button visibility, loads the panel graphics and rows, and refreshes the slot buttons.
 ov019	0x02202e2c	SetupSuspendPanelSlide	medium	Puts the panel just offscreen at the scroll-based y position and stores two motion target points from the layout table (entries at 0x440 and 0x428).
 ov019	0x02202f80	SetupActionPanelSlide	medium	Same panel slide setup as the other variants, using layout table points at 0x1b8 and 0x3e8.
 ov019	0x02203014	SetupScrolledPanelSlideA	medium	Panel slide setup with x offset from the scroll row (+0x2b85c * 8), using layout points at 0x838 and 0x818.
 ov019	0x0220323c	SetupScrolledPanelSlideB	medium	Panel slide setup with x offset from the scroll row (+0x2b85c * 8), using layout points at 0x788 and 0x170.
 ov019	0x022042d4	RefreshEditorFrameButtons	medium	Redraws the frame preview, then enables one frame button per animation frame the object has (up to 4) and sets the frame indicator.
 ov019	0x02204474	BeginEditorPanelCloseTransition	low	Starts the toolbar/panel slide animations (short or long variant by mode), hides about 25 controls and deactivates panel animations, then plays SFX 0xDF.
-ov019	0x02204ce8	RefreshEditorScrollArrows	medium	Enables or greys out the scroll arrows based on the remaining entries, activates two controls, and sets a motion target point.
+ov019	0x02204ce8	FinishEditorListScroll	medium	Enables or greys out the scroll arrows based on the remaining entries, activates two controls, and sets a motion target point.
 ov019	0x02204da0	BeginEditorPanelReturnTransition	low	Stops the looping sound, resets panel fields, starts the header motion (variant by mode), re-enables two controls, and plays SFX 0xE0.
-ov019	0x02204e44	StartEditorHeaderMotionShort	low	Sets up the four-keyframe header animation (y 0x38) and motion target, then toggles the header state flag (+0x2b854); used for modes 0-2.
-ov019	0x02204f40	StartEditorHeaderMotionLong	low	Sets up the three-keyframe header animation (ending at y 0x93) and motion target, then toggles the header state flag (+0x2b854); used for the other modes.
+ov019	0x02204e44	SlidePreviewPanelToMiddle	low	Sets up the four-keyframe header animation (y 0x38) and motion target, then toggles the header state flag (+0x2b854); used for modes 0-2.
+ov019	0x02204f40	SlidePreviewPanelDown	low	Sets up the three-keyframe header animation (ending at y 0x93) and motion target, then toggles the header state flag (+0x2b854); used for the other modes.
 ov019	0x02205014	ActivateEditorPanelForMode	medium	Puts the header at (0,0x93), runs the panel-activation routine for the current editor mode (+0x2b730), then finishes the layout.
 ov019	0x022059e8	GetEditorModePanel	high	Returns a pointer to the panel/control group for the current editor mode (one case picks it from a rule bit), or NULL for modes with no panel.
 ov019	0x02205e54	DrawPositionPreviewIcon	medium	Draws a 20x14 frame on a canvas and a 2x2 marker at the screen position (x,y) scaled to the thumbnail.

@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenTextPreviewEditor ov016_021e3dec_usa_OpenTextPreviewEditor
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
+#define gBgLayers target_021a0ad0
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
 #define SetSceneControlsVisibility_021e2e78 target_021e2e78
@@ -21,8 +23,8 @@ struct Flags {
   unsigned char active : 1;
 };
 extern "C" {
-extern u8 target_021e6108[], target_020c94f4[], target_021e419c[],
-    target_021a0ad0[];
+extern u8 target_021e6108[], gScreens[], target_021e419c[],
+    gBgLayers[];
 extern MemberCallbackRecord target_021e53f0[];
 void LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int),
     SetSceneControlsVisibility_021e2e78(u8 *), DrawPromptText(u8 *, u8 *, int),
@@ -35,11 +37,11 @@ void LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int),
 extern "C" void OpenTextPreviewEditor(u8 *s) {
   u8 *volatile *asset = (u8 *volatile *)(target_021e419c + 0x7c);
   LoadTwoResources(target_021e6108);
-  *(volatile unsigned *)(target_020c94f4 + 312) =
-      (*(volatile unsigned *)(target_020c94f4 + 312) & ~8) | 1;
-  *(volatile unsigned *)(target_020c94f4 + 16) =
-      (*(volatile unsigned *)(target_020c94f4 + 16) & ~8) | 4;
-  LoadScreenTilemap(target_021a0ad0, *asset, 0, 0);
+  *(volatile unsigned *)(gScreens + 312) =
+      (*(volatile unsigned *)(gScreens + 312) & ~8) | 1;
+  *(volatile unsigned *)(gScreens + 16) =
+      (*(volatile unsigned *)(gScreens + 16) & ~8) | 4;
+  LoadScreenTilemap(gBgLayers, *asset, 0, 0);
   SetSceneControlsVisibility_021e2e78(s);
   DrawPromptText(s, s + 0x24e8, GetMessageString(gMessageBank, 0x90004));
   CloseControlIfOpen(s + 0xc84);

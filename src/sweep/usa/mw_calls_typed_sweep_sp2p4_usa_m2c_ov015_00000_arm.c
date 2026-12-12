@@ -13,7 +13,7 @@
 #define InitCallbackWidget target_02011bc0
 #define ConstructListControl target_02011f90
 #define InitWidgetArray target_0201683c
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
 #define ConstructSceneMenuControls target_0203a888
 #define InitPromptSprite target_02046ad8
@@ -35,7 +35,7 @@ typedef s32 M2C_UNK;
  InitCallbackWidget();
  ConstructListControl();
  InitWidgetArray();
- ConstructSceneBaseControls();
+ ConstructSceneBase();
  ConstructPromptSprite();
  ConstructSceneMenuControls();
  InitPromptSprite();
@@ -51,7 +51,7 @@ extern M2C_UNK target_021e3468;
 
 void * ConstructRuleEditorScene(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x21AA8);
-    ConstructSceneBaseControls(arg0, &target_021e316c);
+    ConstructSceneBase(arg0, &target_021e316c);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3398;
     M2C_FIELD(arg0, M2C_UNK **, 0x21AA8) = &target_021e3468;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e33f8;

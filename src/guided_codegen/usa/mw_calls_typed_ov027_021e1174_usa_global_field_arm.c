@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConvertDialAngleToTempo ov027_021e1174_usa_global_field
 #define _s32_div_f target_020b3f68
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 
@@ -11,9 +12,9 @@ struct SharedState {
     unsigned char padding[0xB2C];
     unsigned char *entry;
 };
-extern struct SharedState target_021cad24;
+extern struct SharedState gSaveManagerHigh;
 
 int ConvertDialAngleToTempo(int a1, int a2)
 {
-  return 120 * _s32_div_f(30720 * a2 / 2048, 10 * target_021cad24.entry[0x101] + 60);
+  return 120 * _s32_div_f(30720 * a2 / 2048, 10 * gSaveManagerHigh.entry[0x101] + 60);
 }

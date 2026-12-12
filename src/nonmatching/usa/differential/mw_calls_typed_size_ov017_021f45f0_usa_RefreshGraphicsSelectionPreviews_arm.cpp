@@ -1,13 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshGraphicsSelectionPreviews ov017_021f45f0_usa_RefreshGraphicsSelectionPreviews
+#define gGraphicsEditObject target_021a2bcc
+#define gGraphicsEditFrame target_021a2c88
 #define SetEntryAnimation target_02011960
 #define WritePackedTileRegion target_01ff8bc4
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gGraphicsEditAnimation target_021a2c8c
 #define gMessageBank target_021a2760
-#define GetObjectAnimationByte target_02030fec
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectSize target_02030fec
+#define GetObjectArtFrameCount target_02031458
 #define GetObjectFrameTiles_02031498 target_02031498
-#define GetObjectNameString target_02031018
+#define GetObjectArtName target_02031018
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitFramePreviewCanvas target_02035d60
@@ -34,14 +37,14 @@ struct Preview {
 
 extern "C" {
 extern u8 *target_021cb850;
-extern s32 target_021a2bcc;
-extern s32 target_021a2c8c;
-extern s32 target_021a2c88;
+extern s32 gGraphicsEditObject;
+extern s32 gGraphicsEditAnimation;
+extern s32 gGraphicsEditFrame;
 extern u8 gMessageBank[];
-int GetObjectAnimationByte(u8 *ctx, int a);
-int GetObjectAnimationByte16(u8 *ctx, int a, int b);
+int GetObjectSize(u8 *ctx, int a);
+int GetObjectArtFrameCount(u8 *ctx, int a, int b);
 u8 *GetObjectFrameTiles_02031498(u8 *ctx, int a, int b, int c);
-int GetObjectNameString(u8 *ctx, int a, int b);
+int GetObjectArtName(u8 *ctx, int a, int b);
 void ConstructImageBuffer(Preview *p);
 void DestructImageBuffer(Preview *p);
 void InitFramePreviewCanvas(Preview *p, int type);
@@ -64,14 +67,14 @@ void MoveControlToControl(u8 *obj, u8 *target);
 
 extern "C" void RefreshGraphicsSelectionPreviews(u8 *self)
 {
-    int type = GetObjectAnimationByte(target_021cb850, target_021a2bcc);
+    int type = GetObjectSize(target_021cb850, gGraphicsEditObject);
     Preview preview;
     int i, f;
 
     ConstructImageBuffer(&preview);
     InitFramePreviewCanvas(&preview, type);
     for (i = 0; i < 4; i++) {
-        int count = GetObjectAnimationByte16(target_021cb850, target_021a2bcc, i);
+        int count = GetObjectArtFrameCount(target_021cb850, gGraphicsEditObject, i);
         u8 *btns = self + 0x14af0;
         u8 *button = btns + (i + 20) * 0x170;
         u8 *icon = btns + (i + 24) * 0x170;
@@ -84,21 +87,21 @@ extern "C" void RefreshGraphicsSelectionPreviews(u8 *self)
             SetSpriteAnimationIndex(icon + 0xc8, i + 0x99);
             button[0x20] &= ~0x80;
             tile = (u16)GetSpriteTileNumber(icon + 0xc8);
-            if (target_021a2c8c == i && target_021a2c88 == 0) {
+            if (gGraphicsEditAnimation == i && gGraphicsEditFrame == 0) {
                 u8 *data = AllocWithFlags(
-                    FLD(self, target_021a2c88 * 256 + FLD(self, 0x1dd40, s32) * 128 + 0x1ce48, s32), 0);
-                ReadPackedTileRegion(self + 0x1ce40 + target_021a2c88 * 256 + FLD(self, 0x1dd40, s32) * 128, data);
+                    FLD(self, gGraphicsEditFrame * 256 + FLD(self, 0x1dd40, s32) * 128 + 0x1ce48, s32), 0);
+                ReadPackedTileRegion(self + 0x1ce40 + gGraphicsEditFrame * 256 + FLD(self, 0x1dd40, s32) * 128, data);
                 WritePackedTileRegion(&preview, data);
                 FreeHeapLocked(data);
             } else {
-                WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(target_021cb850, target_021a2bcc, i, 0));
+                WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(target_021cb850, gGraphicsEditObject, i, 0));
             }
             FlushCopyGraphicsTiles(0x18, preview.data, tile << 7, preview.size);
         } else {
             SetSpriteAnimationIndex(icon + 0xc8, (short)(type + 0x193));
         }
         DrawSpriteText_020376c4(btns + (i + 28) * 0x170,
-                        count != 0 ? GetObjectNameString(target_021cb850, target_021a2bcc, i)
+                        count != 0 ? GetObjectArtName(target_021cb850, gGraphicsEditObject, i)
                                    : GetMessageString(gMessageBank, 0x24),
                         1);
     }

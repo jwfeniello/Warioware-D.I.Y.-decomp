@@ -7,6 +7,7 @@
 #define ValidateTextEditorLines target_0203cd60
 #define ValidateTextEditorBackupLines target_0203cdd0
 #define RenderTextInputCanvas target_0203c5c4
+#define gFont target_021a0a38
 /* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
@@ -57,7 +58,7 @@ extern "C" void PlaySoundEffect(u8 *, int);
 extern "C" int IsBlankChar(Self *, u8 *);
 extern "C" u8 target_020c0544[];
 extern "C" u8 target_020c0588[];
-extern "C" u8 target_021a0a38[];
+extern "C" u8 gFont[];
 
 extern "C" void HandleTextEditorInput(Self *self, u8 *obj) {
   if (obj != 0)
@@ -80,7 +81,7 @@ extern "C" void HandleTextEditorInput(Self *self, u8 *obj) {
         for (int j = 0; j < 3; j++)
           self->text[i][j] = self->orig[i][j];
     }
-    RenderTextInputCanvas(self, target_021a0a38);
+    RenderTextInputCanvas(self, gFont);
     PlaySoundEffect(self->sound, 7);
     if (self->obj != 0 && self->onCancel != 0)
       (self->obj->*self->onCancel)(self);

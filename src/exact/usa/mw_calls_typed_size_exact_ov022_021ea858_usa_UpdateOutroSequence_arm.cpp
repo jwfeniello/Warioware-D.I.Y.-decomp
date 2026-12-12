@@ -1,10 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateOutroSequence ov022_021ea858_usa_UpdateOutroSequence
 #define SetControlVisibility target_0200ea20
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
 #define StartWidgetMotionDefault target_0200d75c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
+#define gScreens target_020c94f4
+#define gTouchInput target_020c97d8
 #define _s32_div_f target_020b3f68
 #define GetInputStateByte810 target_020059d8
 #define PlaySoundEffect target_02005ba4
@@ -21,9 +24,9 @@ typedef long long s64;
 struct StepEntry { s32 limit; s32 a; s32 b; };
 
 extern "C" {
-extern u8 target_020c94f4[];
-extern u8 target_020c97d8[];
-extern u8 target_021a0a6c[];
+extern u8 gScreens[];
+extern u8 gTouchInput[];
+extern u8 gPalettes[];
 extern u8 target_021ed7f0[];
 extern u8 target_02227ed8[];
 extern StepEntry target_021eb640[];
@@ -32,7 +35,7 @@ s64 _s32_div_f(s32, s32);
 s32 GetInputStateByte810(void *);
 void PlaySoundEffect(void *, s32);
 void PlaySoundEffectAlt(void *, s32);
-void ApplySpriteIfEnabled(void *, s32);
+void PlaySoundIfEnabled(void *, s32);
 s32 GetSpriteShapeSizeIndex(s32);
 void LoadPaletteFromBuffer(void *, void *, s32);
 void SetControlVisibility(void *, s32);
@@ -42,7 +45,7 @@ void SetPrimarySceneFrame(u8 *, s32);
 void SetSecondarySceneFrame(u8 *, s32, s32, s32);
 }
 
-#define G(o) (*(s32 *)(target_020c94f4 + (o)))
+#define G(o) (*(s32 *)(gScreens + (o)))
 #define W(o) (*(s32 *)(base + (o)))
 #define H(o) (*(s16 *)(base + (o)))
 #define B(o) (*(u8 *)(base + (o)))
@@ -74,7 +77,7 @@ extern "C" void UpdateOutroSequence(u8 *base, s32 time)
         break;
     case 1: {
         s32 u = t - 0x76;
-        if (GetInputStateByte810(target_020c97d8) != 0) {
+        if (GetInputStateByte810(gTouchInput) != 0) {
             PlaySoundEffect(P(0x43fe8), 0x130);
             switch (W(0x4444c)) {
             case 0:
@@ -109,9 +112,9 @@ extern "C" void UpdateOutroSequence(u8 *base, s32 time)
     case 0:
         if (t >= 0x76) {
             W(0x44448) = 1;
-            ApplySpriteIfEnabled(P(0x411c8), 0x1b7);
-            LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(0x14), target_02227ed8, 0);
-            LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(0x24), target_02227ed8, 0);
+            PlaySoundIfEnabled(P(0x411c8), 0x1b7);
+            LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(0x14), target_02227ed8, 0);
+            LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(0x24), target_02227ed8, 0);
             for (i = 0; i < 4; i++)
                 SetControlVisibility(base + 0x43184 + i * 0x170, 0);
             for (i = 0; i < 3; i++)
@@ -124,8 +127,8 @@ extern "C" void UpdateOutroSequence(u8 *base, s32 time)
     case 1:
         if (t >= 0x166) {
             W(0x44448) = 2;
-            LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(0x14), target_021ed7f0, 0);
-            LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(0x24), target_021ed7f0, 0);
+            LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(0x14), target_021ed7f0, 0);
+            LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(0x24), target_021ed7f0, 0);
             for (i = 0; i < 4; i++)
                 SetControlVisibility(base + 0x43184 + i * 0x170, i < W(0x411f4));
             for (i = 0; i < 3; i++)
@@ -139,7 +142,7 @@ extern "C" void UpdateOutroSequence(u8 *base, s32 time)
             B(0x44304) &= ~2;
             SetControlVisibility(P(0x442d8), 1);
             PlaySoundEffectAlt(P(0x43fe8), 0);
-            ApplySpriteIfEnabled(P(0x411c8), 0x1b8);
+            PlaySoundIfEnabled(P(0x411c8), 0x1b8);
         }
         break;
     case 2:

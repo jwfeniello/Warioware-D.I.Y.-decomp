@@ -1,64 +1,39 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitCanvasRectFill ov017_021f1d0c_usa_layout
-#define GetGraphicsToolPaletteOffset target_021f5de8
+#define gGraphicsEditFrame target_021a2c88
+#define GetCanvasClearColor target_021f5de8
 #define FillCanvasRectangle target_02013a84
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef short s16;
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
 
-extern s32 target_021a2c88;
-s32 GetGraphicsToolPaletteOffset(void *);
-void FillCanvasRectangle(void *, s32, s32, s32, s32, s32);
+extern s32 gGraphicsEditFrame; /* frame being edited */
+s32 GetCanvasClearColor(GraphicsEditor *);
+void FillCanvasRectangle(GraphicsCanvas *, s32, s32, s32, s32, s32);
 
-void CommitCanvasRectFill(void *arg0) {
-    struct ObjectFields {
-        u8 reserved_0[23078];
-        s16 field_5a26;
-        u8 reserved_5a28[16556];
-        u8 field_9ad4;
-        u8 reserved_9ad5[367];
-        u8 field_9c44;
-        u8 reserved_9c45[367];
-        u8 field_9db4;
-        u8 reserved_9db5[77791];
-        s32 field_1cd94;
-        u8 reserved_1cd98[19];
-        u8 field_1cdab;
-        u8 reserved_1cdac[148];
-        u8 field_1ce40;
-        u8 reserved_1ce41[3839];
-        s32 field_1dd40;
-        u8 reserved_1dd44[92];
-        s32 field_1dda0;
-        s32 field_1dda4;
-        s32 field_1dda8;
-        s32 field_1ddac;
-    };
-    struct ObjectFields *object=(struct ObjectFields *)arg0;
+/* Option 1 of the selection tool (selectionOptionGroup) cuts instead of
+ * copying: the first time a made or grabbed selection (steps 5, 6) is
+ * committed, fills its rectangle in the current frame with the blank
+ * colour. Sets selectionLifted so this happens once, turns buttons[8] off and
+ * buttons[9] and [10] on. */
+void CommitCanvasRectFill(GraphicsEditor *editor) {
+    s32 step;
 
-    s32 outgoing_4;
-    s32 outgoing_0;
-    s32 temp_r0;
-    s32 temp_r0_2;
-
-    temp_r0 = object->field_1cd94;
-    if ((temp_r0 != 5) && (temp_r0 != 6)) {
+    step = editor->toolStep;
+    if ((step != GRAPHICS_STEP_SELECTION_MADE) && (step != GRAPHICS_STEP_SELECTION_GRABBED)) {
         return;
     }
-    if (object->field_1cdab == 0) {
-        object->field_1cdab = 1U;
-        if (object->field_5a26 == 1) {
-            temp_r0_2 = GetGraphicsToolPaletteOffset(arg0);
-            outgoing_0 = object->field_1ddac;
-            outgoing_4 = temp_r0_2;
-            FillCanvasRectangle(((u8 *)&object->field_1ce40) + (target_021a2c88 << 8) + (object->field_1dd40 << 7), object->field_1dda0, object->field_1dda4, object->field_1dda8, outgoing_0, outgoing_4);
+    if (editor->selectionLifted == 0) {
+        editor->selectionLifted = 1;
+        if (editor->selectionOptionGroup.selected == 1) {
+            FillCanvasRectangle(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
+                                editor->rectX0, editor->rectY0, editor->rectX1, editor->rectY1,
+                                GetCanvasClearColor(editor));
         }
-        object->field_9ad4 = (u8) (object->field_9ad4 & ~1);
-        object->field_9c44 = (u8) ((object->field_9c44 & ~1) | 1);
-        object->field_9db4 = (u8) ((object->field_9db4 & ~1) | 1);
+        editor->buttons[8].active = 0;
+        editor->buttons[9].active = 1;
+        editor->buttons[10].active = 1;
     }
 }
-

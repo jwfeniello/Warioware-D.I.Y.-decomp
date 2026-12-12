@@ -4,10 +4,10 @@
 #define StartScrollArrowYPositive ov017_021eb764_usa_m2c_abi_sweep_sp2p4_byte
 #define StartScrollArrowXNegative ov017_021eb810_usa_m2c_abi_sweep_sp2p4_byte
 #define StartScrollArrowXPositive ov017_021eb8a8_usa_m2c_abi_sweep_sp2p4_byte
-#define ApplySpriteOnce target_02005bbc
+#define DynamicCast target_020b6384
+#define PlaySoundOnce target_02005bbc
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
-#define DynamicCast target_020b6384
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 #define NULL 0
 
-M2C_UNK ApplySpriteOnce();
+M2C_UNK PlaySoundOnce();
 M2C_UNK SetEntryAnimation();
 extern M2C_UNK target_020c0544; /* RTTI descriptors for DynamicCast */
 extern M2C_UNK target_020c0588;
@@ -36,7 +36,7 @@ void StartScrollArrowYNegative(GraphicsEditor *editor, GraphicsWidget *button) {
         return;
     }
     PlaySoundEffect(&editor->soundEffects, 0x31);
-    ApplySpriteOnce(&editor->arrowScrollSound, 0xA7);
+    PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
         entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
@@ -46,6 +46,7 @@ void StartScrollArrowYNegative(GraphicsEditor *editor, GraphicsWidget *button) {
     editor->arrowDirY = -1;
 }
 
+/* The down arrow: arrowDirY = 1. */
 void StartScrollArrowYPositive(GraphicsEditor *editor, GraphicsWidget *button) {
     void *entry;
 
@@ -54,7 +55,7 @@ void StartScrollArrowYPositive(GraphicsEditor *editor, GraphicsWidget *button) {
         return;
     }
     PlaySoundEffect(&editor->soundEffects, 0x31);
-    ApplySpriteOnce(&editor->arrowScrollSound, 0xA7);
+    PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
         entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
@@ -64,6 +65,7 @@ void StartScrollArrowYPositive(GraphicsEditor *editor, GraphicsWidget *button) {
     editor->arrowDirY = 1;
 }
 
+/* The left arrow: arrowDirX = -1. */
 void StartScrollArrowXNegative(GraphicsEditor *editor, GraphicsWidget *button) {
     void *entry;
 
@@ -72,7 +74,7 @@ void StartScrollArrowXNegative(GraphicsEditor *editor, GraphicsWidget *button) {
         return;
     }
     PlaySoundEffect(&editor->soundEffects, 0x31);
-    ApplySpriteOnce(&editor->arrowScrollSound, 0xA7);
+    PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
         entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
@@ -82,6 +84,7 @@ void StartScrollArrowXNegative(GraphicsEditor *editor, GraphicsWidget *button) {
     editor->arrowDirX = -1;
 }
 
+/* The right arrow: arrowDirX = 1. */
 void StartScrollArrowXPositive(GraphicsEditor *editor, GraphicsWidget *button) {
     void *entry;
 
@@ -90,7 +93,7 @@ void StartScrollArrowXPositive(GraphicsEditor *editor, GraphicsWidget *button) {
         return;
     }
     PlaySoundEffect(&editor->soundEffects, 0x31);
-    ApplySpriteOnce(&editor->arrowScrollSound, 0xA7);
+    PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
         entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }

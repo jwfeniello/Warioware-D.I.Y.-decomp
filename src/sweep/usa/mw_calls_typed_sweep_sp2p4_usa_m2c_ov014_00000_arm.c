@@ -15,7 +15,7 @@
 #define InitCallbackWidget target_02011bc0
 #define ConstructListControl target_02011f90
 #define InitWidgetArray target_0201683c
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
 #define ConstructSceneMenuControls target_0203a888
 #define ConstructSceneTextWidget target_02045d24
@@ -42,7 +42,7 @@ typedef s32 M2C_UNK;
  ConstructListControl();
  DestructWidget_02012898();
  InitWidgetArray();
- ConstructSceneBaseControls();
+ ConstructSceneBase();
  ConstructPromptSprite();
  ConstructSceneMenuControls();
  ConstructSceneTextWidget();
@@ -58,7 +58,7 @@ extern s32 target_021a2c18;
 
 void * ConstructOverlay14Scene(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x1296C);
-    ConstructSceneBaseControls(arg0, &target_021e2dc4);
+    ConstructSceneBase(arg0, &target_021e2dc4);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3170;
     M2C_FIELD(arg0, M2C_UNK **, 0x1296C) = &target_021e3240;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e31d0;

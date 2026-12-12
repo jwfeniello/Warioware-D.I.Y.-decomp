@@ -1,6 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartMicrogameBoundedMotion itcm_01ffd948_usa_StartMicrogameBoundedMotion
+#define GetObjectSize target_02030fec
 #define FX_Atan2 target_0208f860
+#define gMicrogameSpeeds target_020b7d28
+#define FX_SinCosTable_ target_020ba9c0
 /* NAMES END */
 // Retail indexes the objects from the start of the runtime rather than from
 // `objects`, so this file keeps its own view of a MicrogameObject shifted by
@@ -8,12 +11,12 @@
 // MICROGAME_SHIFTED_OBJECT compiles differently here.
 #include "wwdiy/microgame_engine.h"
 
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectAnimationByte GetObjectSize
 #define Atan2 FX_Atan2
 #define _s32_div_f target_020b3f68
 #define NextMicrogameRandomValue target_01ff8024
-#define SpeedTable target_020b7d28   // 20.12 pixels per tick, by speed setting
-#define SinCosTable target_020ba9c0  // (sin, cos) pairs, 4096 = 1.0
+#define SpeedTable gMicrogameSpeeds   // 20.12 pixels per tick, by speed setting
+#define SinCosTable FX_SinCosTable_  // (sin, cos) pairs, 4096 = 1.0
 extern "C" {
 int GetObjectAnimationByte(u8 *game, int object), Atan2(int y, int x),
     _s32_div_f(int, int);

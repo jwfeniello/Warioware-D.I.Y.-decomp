@@ -2,7 +2,7 @@
 #define ReadTransferPageResults ov005_021ec540_usa_ReadTransferPageResults
 #define strcmp target_020ab570
 #define IsValidArchiveHeader target_0202da58
-#define ValidateRecordChecksum target_0202d95c
+#define IsCreationHeaderChecksumValid target_0202d95c
 #define MemCopyAsm target_020956d8
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
@@ -40,7 +40,7 @@ extern u8 target_02203b20[], target_02203b28[], target_02203b38[],
     target_02203b44[], target_02203b68[], target_02203b50[], target_02203b8c[],
     target_02203be0[], target_02203b9c[];
 int strcmp(u8 *, u8 *), IsValidArchiveHeader(u8 *),
-    ValidateRecordChecksum(u8 *, u8 *);
+    IsCreationHeaderChecksumValid(u8 *, u8 *);
 void MemCopyAsm(u8 *, u8 *, int);
 }
 extern "C" u8 target_02203b30[];
@@ -94,7 +94,7 @@ ReadTransferPageResults(int count, Field **rows, u8 *s) {
         *(int *)(target + 24) = row[j].number;
     }
     u8 *data = target_021a2b90 + 0x31c8 + slot * 1536 + a * 512 + b * 256;
-    if (!IsValidArchiveHeader(data) || !ValidateRecordChecksum(data, s + 0x4ba80))
+    if (!IsValidArchiveHeader(data) || !IsCreationHeaderChecksumValid(data, s + 0x4ba80))
       *(int *)(target + 8) = 0;
   }
 }

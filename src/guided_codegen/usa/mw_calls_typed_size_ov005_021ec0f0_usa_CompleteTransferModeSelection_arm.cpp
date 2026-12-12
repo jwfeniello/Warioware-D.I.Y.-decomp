@@ -7,6 +7,7 @@
 #define MemCopyAsm target_020956d8
 #define DoNothing_02027bb4 target_02027bb4
 #define HideTransferPromptAndRestart target_021fbd50
+#define gNoCallback target_020bfc00
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define ShowTransferMenuPrompt target_021fcb2c
@@ -52,12 +53,12 @@ extern "C" void CompleteTransferModeSelection(u8 *s) {
     target_021a2b90[1] = 1;
   if (target_021a2bd8 == 1)
     target_021a2b90[2] = 1;
-  SetTransferPromptCallback(s, 0, target_020bfc00);
+  SetTransferPromptCallback(s, 0, gNoCallback);
   s[0x264c] &= ~128;
   if (!target_021a2bd8) {
     MemCopyAsm(target_021a2b90 + 0x964, target_021a2bb8, 1536);
     ConfigureTransferTransition(s, target_02205a38, 1, 0, 1);
-    SetTransferPromptCallback(s, 0, target_020bfc00);
+    SetTransferPromptCallback(s, 0, gNoCallback);
   } else {
     DoNothing_02027bb4();
     HideTransferPromptAndRestart(s, 0, target_02205a30, 1);

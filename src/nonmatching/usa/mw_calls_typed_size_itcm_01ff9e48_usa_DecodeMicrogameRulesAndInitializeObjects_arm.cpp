@@ -1,10 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DecodeMicrogameRulesAndInitializeObjects itcm_01ff9e48_usa_DecodeMicrogameRulesAndInitializeObjects
-#define CountActiveRuleEntries target_0202de40
 #define ClampUnsigned_020322b0 target_020322b0
 #define NextMicrogameRandomValue target_01ff8024
 #define InitTempoTiming target_020346e8
-#define MemFill32_0209561c target_0209561c
 /* NAMES END */
 // Starts a microgame: unpacks every object's rules from the saved microgame
 // data into fixed-size tables, then puts the objects in their start state.
@@ -18,20 +16,20 @@
 
 extern "C" {
 int target_0202d690(u8 *, int, int), target_0202d6f8(u8 *, int, int),
-    CountActiveRuleEntries(u8 *), ClampUnsigned_020322b0(int, int, int);
+    target_0202de40(u8 *), ClampUnsigned_020322b0(int, int, int);
 unsigned NextMicrogameRandomValue(RandomState *);
-void InitTempoTiming(int *, int), MemFill32_0209561c(void *, int, int),
+void InitTempoTiming(int *, int), target_0209561c(void *, int, int),
     target_01ff90e4(MicrogameObject *), target_01ff93bc(MicrogameObject *, u8 *),
     target_01ff94c8(MicrogameObject *, u8 *), target_01ffabd0(MicrogameRuntime *, int),
     target_01ffd420(MicrogameRuntime *, int, u8 *);
 }
 #define ReadRuleBits target_0202d690           // (data, bitOffset, bitCount), unsigned
 #define ReadSignedRuleBits target_0202d6f8     // (data, bitOffset, bitCount)
-#define CountRuleActions CountActiveRuleEntries       // leading non-empty actions of a rule
+#define CountRuleActions target_0202de40       // leading non-empty actions of a rule
 #define ClampUnsigned ClampUnsigned_020322b0          // (value, low, high)
 #define NextRandom NextMicrogameRandomValue
 #define ResetMicrogameTimer InitTempoTiming
-#define MI_CpuFill8 MemFill32_0209561c
+#define MI_CpuFill8 target_0209561c
 #define ResetMicrogameObjectState target_01ff90e4
 #define BuildAnimationContactMasks target_01ff93bc
 #define FindAnimationContactBounds target_01ff94c8

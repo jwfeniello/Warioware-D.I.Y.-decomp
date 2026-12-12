@@ -1,13 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadScriptedTouchPosition main_0204d0bc_usa_field_access
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 extern unsigned short * GetTouchPosition();
 extern void MoveWidgetToAbsolutePositionAlt();
 
@@ -18,7 +19,7 @@ void  ReadScriptedTouchPosition(void *a1)
 
   if ( *((u32 *)a1 + 72) != 0 )
   {
-    v2 = (unsigned short *)GetTouchPosition(((void *)target_020c97d8));
+    v2 = (unsigned short *)GetTouchPosition(((void *)gTouchInput));
     v3 = 1;
     while ( v2 != 0 )
     {

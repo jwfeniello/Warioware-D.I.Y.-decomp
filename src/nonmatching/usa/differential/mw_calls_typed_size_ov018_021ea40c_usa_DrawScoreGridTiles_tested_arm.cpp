@@ -1,18 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawScoreGridTiles ov018_021ea40c_usa_DrawScoreGridTiles
+#define gBgLayers target_021a0ad0
 #define GetTilemapCell target_0200967c
 #define gMusicEditTrack target_021a2c48
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
 #define GetTilemapCellAddress target_020099ec
 #define gMessageBank target_021a2760
-#define ConfigureScoreTouchRegion target_021ea214
+#define ConfigureScoreWindow target_021ea214
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
 #define SetPromptTextImmediate target_02039814
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
-#define CopyTrackSettingsFromEditor target_021e973c
-#define PlaySoundEditorOpenCloseSound target_021e9834
+#define SaveUndoPattern target_021e973c
+#define MarkNoteEditorEdited target_021e9834
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 typedef unsigned char u8;
@@ -23,11 +24,11 @@ extern "C" {
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern u8 gMessageBank[];
-void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int), SetMusicSettingSpriteFrame10C(u8 *, int),
-    SetPromptTextImmediate(u8 *, int), SetSoundEditorPanelFlags_021e6f48(u8 *, int), CopyTrackSettingsFromEditor(u8 *),
-    PlaySoundEditorOpenCloseSound(u8 *);
+void ConfigureScoreWindow(u8 *), SetMusicSettingSpriteFrame107(u8 *, int), SetMusicSettingSpriteFrame10C(u8 *, int),
+    SetPromptTextImmediate(u8 *, int), SetSoundEditorPanelFlags_021e6f48(u8 *, int), SaveUndoPattern(u8 *),
+    MarkNoteEditorEdited(u8 *);
 int GetMessageString(u8 *, int);
-extern u8 target_021a0ad0[];
+extern u8 gBgLayers[];
 u16 *GetTilemapCellAddress(u8 *, int, int);
 u16 GetTilemapCell(u8 *, int, int);
 }
@@ -47,7 +48,7 @@ u16 GetTilemapCell(u8 *, int, int);
  * with hits packed into the lowest rows means all four); if the halfword at
  * 0x26c2 (the entry chosen in the list at 0x25ec) is
  * nonzero every step counts as empty. Pairs of steps are then drawn as three
- * 19-tile-high columns into the tilemap target_021a0ad0, using tiles from
+ * 19-tile-high columns into the tilemap gBgLayers, using tiles from
  * the set at editor+0x2588. */
 extern "C" void DrawScoreGridTiles(u8 *editor) {
   int marks[VISIBLE_STEPS];
@@ -87,8 +88,8 @@ extern "C" void DrawScoreGridTiles(u8 *editor) {
           marks[i] = COLUMN_EMPTY;
       }
   }
-  u16 *column = GetTilemapCellAddress(target_021a0ad0, 3, 1);
-  u16 stride = *(u16 *)(target_021a0ad0 + 10);
+  u16 *column = GetTilemapCellAddress(gBgLayers, 3, 1);
+  u16 stride = *(u16 *)(gBgLayers + 10);
   for (int i = 0; i < VISIBLE_STEPS / 2; ++i) {
     int step = FIRST_VISIBLE_STEP + 2 * i;
     int cursor = CURSOR_STEP;

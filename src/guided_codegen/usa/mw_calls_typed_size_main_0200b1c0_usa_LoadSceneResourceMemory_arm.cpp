@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadSceneResourceMemory main_0200b1c0_usa_LoadSceneResourceMemory
 #define AllocWithFlags target_02002730
-#define RegisterGraphicsResourceData target_02095860
+#define MI_UncompressLZ8 target_02095860
 #define MemCopy32 target_020955c4
 #define FindBlockCHARAndInit target_020884bc
 #define CopyWordQuad target_0200b19c
@@ -21,7 +21,7 @@ struct Scene {
 };
 extern "C" {
 void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
-void FreeHeapLocked(void *), RegisterGraphicsResourceData(const void *, void *),
+void FreeHeapLocked(void *), MI_UncompressLZ8(const void *, void *),
     MemCopy32(const void *, void *, unsigned),
     FindBlockCHARAndInit(void *, void **), CopyWordQuad(Entry *, const Entry *);
 }
@@ -31,7 +31,7 @@ extern "C" void LoadSceneResourceMemory(
   void *file;
   if (compressed) {
     file = AllocWithFlags(*source >> 8, 0);
-    RegisterGraphicsResourceData(source, file);
+    MI_UncompressLZ8(source, file);
   } else {
     unsigned n = source[2];
     file = AllocWithFlags(n, 0);

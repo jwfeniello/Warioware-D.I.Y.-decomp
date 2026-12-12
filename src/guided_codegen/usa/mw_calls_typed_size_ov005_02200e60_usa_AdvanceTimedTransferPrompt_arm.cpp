@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceTimedTransferPrompt ov005_02200e60_usa_AdvanceTimedTransferPrompt
+#define gNoCallback target_020bfc00
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
 #define GetTransferContext_020263b8 target_020263b8
 #define UpdateTransferPromptChoice target_022004ac
@@ -12,7 +13,7 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_020bfc00;
+extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 extern u8 *target_021a2b90;
 int MarkTransferPromptRequestAndCheckIdle(u8 *), GetTransferContext_020263b8(), UpdateTransferPromptChoice(u8 *, int, int),
     Transfer_Call02021ae8(int, int), IsTransferWidgetActive(u8 *);
@@ -33,7 +34,7 @@ extern "C" void AdvanceTimedTransferPrompt(u8 *s) {
   if (*(int *)(s + 0x2534) < 60 || !Transfer_Call02021ae8(slot, 3))
     return;
   if (IsTransferWidgetActive(s)) {
-    *(MemberCallbackRecord *)(s + 0x158) = target_020bfc00;
+    *(MemberCallbackRecord *)(s + 0x158) = gNoCallback;
     HideTransferPromptControls(s);
     PlaySoundEffectAlt(s + 0x4bb80, 15);
   }

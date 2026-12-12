@@ -8,6 +8,9 @@
 #define RestoreSaveDataBufferSlot2 ov014_021e14cc_usa_m2c
 #define CommitSceneAndSaveIfDirty ov014_021e15a8_usa_m2c
 #define RequestSceneMode target_02002298
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
+#define gEditLock target_021a2c24
 #define SetSpriteAnimation target_02002288
 #define SetSceneDirtyFlag target_020022b0
 #define CopyFromSaveDataBuffer target_0202b2ec
@@ -30,13 +33,13 @@ typedef s32 M2C_UNK;
  ClearBuffer3800_020320d0();
  HideTransferPromptControls();
 extern M2C_UNK target_0219f010;
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021a5d24;
 extern M2C_UNK target_021b5d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 target_021a2b94;
 extern s32 target_021a2b98;
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern s32 target_021a2c60;
 extern s32 target_021a2c90;
 extern s32 target_021a2ca0;
@@ -72,13 +75,13 @@ void RequestSceneModeChange_021e1694(void *arg0) {
 }
 
 s32 IsSceneModeFlagSet_021e2648(void) {
-    if (target_021a2c24 == 0) {
+    if (gEditLock == 0) {
         return 0;
     }
-    if (target_021a2c24 == 1) {
+    if (gEditLock == 1) {
         return 1;
     }
-    if (M2C_FIELD(M2C_FIELD(&target_021cad24, void **, 0xB2C), u8 *, 0xE9) != 0) {
+    if (M2C_FIELD(M2C_FIELD(&gSaveManagerHigh, void **, 0xB2C), u8 *, 0xE9) != 0) {
         return 1;
     }
     return 0;
@@ -99,15 +102,15 @@ void SetSceneModeAndGlobals(void *arg0) {
 void RestoreSaveDataBufferSlot2(void) {
     HideTransferPromptControls();
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
-    CopyFromSaveDataBuffer(&target_021a2d24, &target_021b5d24, 2);
+    CopyFromSaveDataBuffer(&gSaveManager, &target_021b5d24, 2);
 }
 
 void CommitSceneAndSaveIfDirty(void *arg0) {
     SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
     ClearBuffer3800_020320d0(&target_021a5d24);
-    if (M2C_FIELD(&target_021cad24, u8 *, 0xB08) == 0) {
+    if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) == 0) {
         return;
     }
-    CommitSaveWithWorkerSync(&target_021a2d24);
+    CommitSaveWithWorkerSync(&gSaveManager);
 }
 

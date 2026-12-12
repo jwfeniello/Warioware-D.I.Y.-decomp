@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectTransferModeCallback ov005_021f1684_usa_SelectTransferModeCallback
+#define gNoCallback target_020bfc00
 #define SetTransferPanelCallback target_021fbcd8
 #define StartTransferPromptAnimation target_02202800
 #define RefreshTransferPanelEntrySprites target_02201b00
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 struct Screen;
 typedef void (Screen::*Callback)();
 extern "C" {
-extern Callback target_020bfc00, target_02204fa0[], target_02205468;
+extern Callback gNoCallback, target_02204fa0[], target_02205468;
 extern int target_021a2b84;
 void SetTransferPanelCallback(u8 *, Callback, int), StartTransferPromptAnimation(u8 *, Callback),
     RefreshTransferPanelEntrySprites(u8 *, u8 *, Callback), RefreshTransferSlotActions(u8 *),
@@ -18,7 +19,7 @@ void SetTransferPanelCallback(u8 *, Callback, int), StartTransferPromptAnimation
 }
 
 extern "C" void SelectTransferModeCallback(u8 *s) {
-  Callback action = target_020bfc00;
+  Callback action = gNoCallback;
   int mode = *(int *)(s + 0x25f0);
   switch (mode) {
   case 0:
@@ -29,5 +30,5 @@ extern "C" void SelectTransferModeCallback(u8 *s) {
     break;
   }
   SetTransferPanelCallback(s, action, 1);
-  StartTransferPromptAnimation(s, target_020bfc00);
+  StartTransferPromptAnimation(s, gNoCallback);
 }

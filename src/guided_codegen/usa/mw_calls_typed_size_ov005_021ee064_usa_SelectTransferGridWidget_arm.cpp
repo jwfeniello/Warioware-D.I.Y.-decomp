@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectTransferGridWidget ov005_021ee064_usa_SelectTransferGridWidget
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define FocusTransferRecordEntry target_021ede64
 /* NAMES END */
 typedef unsigned char u8;
@@ -10,7 +10,7 @@ struct Widget {
 typedef void (*Draw)(u8 *, int, int, int, int, int);
 extern "C" {
 extern int target_021a2b80, target_021a2bd0;
-void CopyTilesWithDefault(u8 *, int, int), FocusTransferRecordEntry(u8 *, Widget *);
+void QueueCanvasToVram(u8 *, int, int), FocusTransferRecordEntry(u8 *, Widget *);
 }
 
 extern "C" void SelectTransferGridWidget(u8 *s,
@@ -30,7 +30,7 @@ extern "C" void SelectTransferGridWidget(u8 *s,
   if (target_021a2b80 == column && target_021a2bd0 == row)
     return;
   (*(Draw **)(s + 0x28c14))[2](s + 0x28c00, 0, 96, 0, 160, 16);
-  CopyTilesWithDefault(s + 0x28bd8, 22, 32);
+  QueueCanvasToVram(s + 0x28bd8, 22, 32);
   target_021a2b80 = column;
   target_021a2bd0 = row;
   FocusTransferRecordEntry(s, selected);

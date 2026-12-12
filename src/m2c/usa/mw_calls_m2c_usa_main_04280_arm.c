@@ -6,7 +6,7 @@
 #define CopyOrClearMemoryRange main_020a23d8_usa_m2c
 #define SendParam0D main_020a1ec8_usa_m2c
 #define IsValidChannel main_020a1eac_usa_m2c
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define MemCopyAsm target_020956d8
 #define WMi_SetCallbackTable target_0209e060
 #define WMi_SendCommand target_0209e0d0
@@ -18,7 +18,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- MemFill32_0209561c();
+ MI_CpuFill8();
  MemCopyAsm();
  WMi_SetCallbackTable();
  target_0209fee0();
@@ -84,7 +84,7 @@ void CopyOrClearMemoryRange(u32 *arg0, u32 arg1, u32 arg2, s32 arg3) {
         return;
     }
     if (arg3 != 0) {
-        MemFill32_0209561c(M2C_FIELD(arg0, s32 *, 8) + var_lr, 0, var_r2 - var_lr);
+        MI_CpuFill8(M2C_FIELD(arg0, s32 *, 8) + var_lr, 0, var_r2 - var_lr);
         return;
     }
     MemCopyAsm(M2C_FIELD(arg0, s32 *, 4) + var_lr, M2C_FIELD(arg0, s32 *, 8) + var_lr, var_r2 - var_lr);

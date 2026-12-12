@@ -3,7 +3,8 @@
 #define GetFreeObjectTileCount target_0203135c
 #define SetAnimationActive target_0200ee2c
 #define SetControlVisibility target_0200ea20
-#define GetObjectTotalCapacity target_02031188
+#define gNoCallback target_020bfc00
+#define CountObjectArtBlocks target_02031188
 #define SetCreationPreviewSprite target_021e88a0
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetCreationCapacitySprite target_021e87d4
@@ -25,7 +26,7 @@ struct Pair {
 };
 
 extern "C" {
-int GetObjectTotalCapacity(void *, int);
+int CountObjectArtBlocks(void *, int);
 void PlaySoundEffect(void *, int);
 int GetFreeObjectTileCount(void *);
 void SetCreationPreviewSprite(void *, int);
@@ -45,7 +46,7 @@ void CreateMicrogamePreviewRuntime(void *);
 extern u8 *target_021cb850;
 extern s32 target_021a2ca8;
 extern u8 target_021ecd00[];
-extern Pair target_020bfc00;
+extern Pair gNoCallback;
 }
 
 #define W(p, o) (*(s32 *)((u8 *)(p) + (o)))
@@ -55,7 +56,7 @@ extern Pair target_020bfc00;
 extern "C" void ov012_021e34b8_usa_Function(u8 *self, u8 *obj) {
   s32 t = W(obj, 0xc);
   s32 k = t >> 12;
-  s32 m = GetObjectTotalCapacity(target_021cb850, SLOT - 1);
+  s32 m = CountObjectArtBlocks(target_021cb850, SLOT - 1);
   if (m >= (t >> 12) && (k & 1)) {
     PlaySoundEffect(self + 0x285c, 0x27);
   }
@@ -82,8 +83,8 @@ extern "C" void ov012_021e34b8_usa_Function(u8 *self, u8 *obj) {
     s[0x20] &= ~0x80;
   }
   SLOT = -1;
-  W(obj, 0x5c) = target_020bfc00.a;
-  W(obj, 0x60) = target_020bfc00.b;
+  W(obj, 0x5c) = gNoCallback.a;
+  W(obj, 0x60) = gNoCallback.b;
   MoveSpriteToObjectPos(self + 0xb154, base + target_021a2ca8 * 0x170, 8, 4);
   target_021e896c(self, target_021a2ca8 - 1, 0);
   SetAnimationActive(self + 0xcca4, 0);

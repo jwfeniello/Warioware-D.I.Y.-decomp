@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetBgScrollOffsetAndClearCallbacks ov002_021e55fc_usa_native_null
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,11 +11,11 @@ typedef s32 M2C_UNK;
 
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" M2C_UNK target_020c94f4;
+extern "C" M2C_UNK gScreens;
 
 extern "C" void SetBgScrollOffsetAndClearCallbacks(void *arg0, s32 arg1) {
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E4) = -0x44;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x23C) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1E4) = -0x44;
+    M2C_FIELD(&gScreens, s32 *, 0x23C) = 0;
     M2C_FIELD(arg1, Callback *, 0x5C) = 0;
     M2C_FIELD(arg1, Callback *, 0xAC) = 0;
     M2C_FIELD(arg1, Callback *, 0xB4) = 0;

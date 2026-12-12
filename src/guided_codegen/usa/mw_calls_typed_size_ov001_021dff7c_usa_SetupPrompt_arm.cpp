@@ -4,6 +4,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -16,5 +17,5 @@ extern "C" void SetupPrompt_021dff7c(u8 *editor) {
   MemberCallbackRecord pos0;
   pos0 = target_021e0580[20];
   pos0.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_02038514(editor, pos0, target_020bfc00);
+  ConfigurePromptWindow_02038514(editor, pos0, gNoCallback);
 }

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupPanelState_021dfdd8 ov014_021dfdd8_usa_SetupPanelState
+#define gNoCallback target_020bfc00
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
@@ -23,6 +24,6 @@ extern "C" void SetupPanelState_021dfdd8(u8 *editor, u8 *control) {
   MemberCallbackRecord pos0;
   pos0 = target_021e2c00[46];
   pos0.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, pos0, target_020bfc00, target_020bfc00,
-                  target_020bfc00, target_020bfc00);
+  ConfigurePromptActions_02038290(editor, 0, pos0, gNoCallback, gNoCallback,
+                  gNoCallback, gNoCallback);
 }

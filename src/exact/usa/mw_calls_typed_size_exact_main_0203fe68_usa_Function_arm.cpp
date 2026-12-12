@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateUnlockRowSprites main_0203fe68_usa_Function
 #define SetEntryAnimation target_02011960
+#define gSaveManager target_021a2d24
 #define SetSpriteAnimationIndex target_0200aa2c
-#define IsUnlockRowComplete target_02029620
+#define IsItemRowObtained target_02029620
 /* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
@@ -21,10 +22,10 @@ struct Self {
 };
 
 extern "C" {
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 void SetEntryAnimation(Entry *p, s32 a, s32 b);
 void SetSpriteAnimationIndex(u8 *p, s32 v);
-s32 IsUnlockRowComplete(u8 *g, s32 a, s32 i);
+s32 IsItemRowObtained(u8 *g, s32 a, s32 i);
 }
 
 extern "C" void UpdateUnlockRowSprites(Self *self)
@@ -38,9 +39,9 @@ extern "C" void UpdateUnlockRowSprites(Self *self)
         SetEntryAnimation(b, mode, 0);
         if (self->flag == 0 && mode == 1) {
             SetEntryAnimation(b, self->mode, 0);
-            if (target_021a2d24[0x2a82 + i] == 0) {
+            if (gSaveManager[0x2a82 + i] == 0) {
                 SetSpriteAnimationIndex(b->tail, 0xa4);
-            } else if (IsUnlockRowComplete(target_021a2d24, 0, i) == 0) {
+            } else if (IsItemRowObtained(gSaveManager, 0, i) == 0) {
                 SetEntryAnimation(b, 2, 0);
             }
         }

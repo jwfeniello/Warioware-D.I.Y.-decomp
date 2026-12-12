@@ -1,30 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ActivateEditorPanel_02203d00 ov019_02203d00_usa_ActivateEditorPanel
+#define ShowSwitchPreviewPage ov019_02203d00_usa_ActivateEditorPanel
 #define SetControlVisibility target_0200ea20
-#define LoadEditorPanelTilemaps_021f7a04 target_021f7a04
-#define LoadEditorObjectPreview target_021f944c
+#define StartEditorSwitchPreview target_021f944c
+#define gNoCallback target_020bfc00
 #define SetEditorListControlsVisibility target_02034430
 #define PositionEditorPanel_02204164 target_02204164
+#define LoadEditorPanelTilemaps_021f7a04 target_021f7a04
 /* NAMES END */
-#include "src/guided_codegen/usa/ov019_editor_panel.h"
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-void LoadEditorPanelTilemaps_021f7a04(u8 *);
-void LoadEditorObjectPreview(u8 *);
+extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gNoCallback;    /* the empty callback */
+void SetControlVisibility(EditorPanel *, int visible),
+    SetEditorListControlsVisibility(EditorDisplay *, int visible),
+    PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
+void LoadEditorPanelTilemaps_021f7a04(MicrogameEditor *);
+void StartEditorSwitchPreview(MicrogameEditor *);
 }
-extern "C" void ActivateEditorPanel_02203d00(u8 *editor) {
-  SetEditorListControlsVisibility(editor + 0x5ed08, 0);
-  SetControlVisibility(editor + 0xf370, 0);
-  SetControlVisibility(editor + 0xf7e8, 0);
-  SetControlVisibility(editor + 0xfe28, 0);
-  SetControlVisibility(editor + 0x10fe8, 0);
-  SetControlVisibility(editor + 0x117f0, 0);
+/* A callback taken from the table is made a member of the scene control
+ * at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */
+#define THIS_ADJUSTMENT 112
+#define SWITCH_PREVIEW_UPDATE_CALLBACK 83
+
+/* Hides every page of previewPanel and the objects of ruleDisplay, loads
+ * the page tilemaps and starts the switch preview (StartEditorSwitchPreview,
+ * which shows panelF7E8 itself), then slides previewPanel to y 0 with
+ * onUpdate callback 83. Used by the switch settings (states 24, 56, 67). */
+extern "C" void ShowSwitchPreviewPage(MicrogameEditor *editor) {
+  SetEditorListControlsVisibility(&editor->ruleDisplay, 0);
+  SetControlVisibility(&editor->panelF370, 0);
+  SetControlVisibility(&editor->panelF7E8, 0);
+  SetControlVisibility(&editor->panelFE28, 0);
+  SetControlVisibility(&editor->examplePanel, 0);
+  SetControlVisibility(&editor->panel117F0, 0);
   LoadEditorPanelTilemaps_021f7a04(editor);
-  LoadEditorObjectPreview(editor);
-  PositionEditorPanel_02204164(editor, target_020bfc00);
+  StartEditorSwitchPreview(editor);
+  PositionEditorPanel_02204164(editor, gNoCallback);
   {
-    MemberCallbackRecord p = {target_0220b5e0[83].functionAddress,
-                              target_0220b5e0[83].encodedThisAdjustment - 112};
-    *(MemberCallbackRecord *)(editor + 0xec5c) = p;
+    MemberCallbackRecord p = {
+        target_0220b5e0[SWITCH_PREVIEW_UPDATE_CALLBACK].functionAddress,
+        target_0220b5e0[SWITCH_PREVIEW_UPDATE_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
+    *(MemberCallbackRecord *)&editor->previewPanel.onUpdate = p;
   }
-  SetControlVisibility(editor + 0xec00, 1);
+  SetControlVisibility(&editor->previewPanel, 1);
 }

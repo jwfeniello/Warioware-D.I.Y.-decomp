@@ -4,6 +4,7 @@
 #define WakeSubScreenFromLidClose target_02026d78
 #define ForwardLidCall_02006238 target_02006238
 #define GX_DispOn target_0208fd80
+#define gBackupDevice target_0219f920
 #define IsLidOrWorkerIdle target_02007558
 #define HandleLidStateChange target_02026b84
 #define EnterLidSleep target_02026ae0
@@ -20,7 +21,7 @@ struct Lid {
   u8 mainScreen, subScreen;
 };
 extern "C" {
-extern char target_0219f920, target_020ca010;
+extern char gBackupDevice, target_020ca010;
 int IsLidOrWorkerIdle(void *), WakeSubScreenFromLidClose(Lid *);
 void HandleLidStateChange(Lid *), EnterLidSleep(Lid *), target_02026c6c(Lid *),
     RetryCardOperation(void *), ForwardLidCall_02006238(void *, int),

@@ -2,37 +2,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceEditorRuleWizardState ov019_021ecc10_usa_editor_setup
 #define AdvanceSequenceCounter target_02001c50
-#define LoadEditorActionChoices target_021feafc
-#define LoadEditorRecordTimeline target_02202038
+#define OpenEditorRowChoice target_021feafc
+#define OpenEditorSetupConfirmation target_02202038
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
 #define LoadEditorObjectPosition target_022008d0
 #define LoadEditorChoiceGrid target_021fe0d0
-#define OpenEditorChoiceGridPanel target_021ffe5c
+#define OpenEditorObjectChoice target_021ffe5c
+#define gNoCallback target_020bfc00
 #define LoadEditorRegionBounds target_02201284
-#define LoadEditorRegionMode target_02201d1c
+#define OpenEditorSpeedChoice target_02201d1c
 #define ClearFlagAndRefresh_0200d49c target_0200d49c
 #define LoadEditorRecordControls target_021fdb88
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtFrameCount target_02031458
 #define SetControlVisibility target_0200ea20
-#define LoadEditorFramePicker target_0220044c
-#define LoadEditorOptionFields target_02200694
+#define OpenEditorArtChoice target_0220044c
+#define OpenEditorArtPlaybackChoice target_02200694
+#define gScreens target_020c94f4
+#define gSaveManagerHigh target_021cad24
 #define IsSceneEnabled target_02039dbc
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffectAlt target_02005bb0
 #define StopSoundHandle_02005be0 target_02005be0
 #define SetControlPositionAndRefresh target_0200ef44
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SetEditorPanelInputDisabled target_021e31d0
 #define LoadEditorPanelTiles1400 target_021f7418
-#define UpdateRuleTypeIconSprite target_021f7470
-#define DrawRuleTypeIconSprite target_021f750c
-#define DrawRuleSubtypeIconSprite target_021f75ac
+#define ShowConditionKindIcon target_021f7470
+#define ShowActionKindIcon target_021f750c
+#define DrawMoveModeIconSprite target_021f75ac
 #define LoadEditorPanelTiles3700 target_021f76dc
-#define RefreshEditorCoordinateControls target_0220197c
-#define OpenEditorRuleValuePanel target_02201c10
+#define OpenEditorTimeCondition target_0220197c
+#define OpenEditorDirectionChoice target_02201c10
 #define ConfigureSelectionPrompt_02202ad0 target_02202ad0
-#define OpenEditorObjectSlotPanel target_02202c3c
+#define OpenWinConditionGroupList target_02202c3c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -40,1078 +43,621 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-struct Data_AdvanceSequenceCounter_arg0 {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-    u32 field_10;
-};
-struct Data_StopSoundHandle_02005be0_arg0 {
-    u8 padding_0[4];
-    u8 field_4;
-};
-struct Data_ClearFlagAndRefresh_0200d49c_arg0 {
-    u8 padding_0[8];
-    u8 field_8;
-};
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_SetControlPositionAndRefresh_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
-};
-struct Data_func_ov019_021e31d0_arg0 {
-    u8 padding_0[10768];
-    u8 field_2a10;
-    u8 padding_2a11[11255];
-    u8 field_5608;
-    u8 padding_5609[6319];
-    u8 field_6eb8;
-    u8 padding_6eb9[3375];
-    u8 field_7be8;
-    u8 padding_7be9[11823];
-    u8 field_aa18;
-    u8 padding_aa19[29319];
-    u8 field_11ca0;
-    u8 padding_11ca1[11103];
-    u8 field_14800;
-    u8 padding_14801[3159];
-    u8 field_15458;
-    u8 padding_15459[4999];
-    u8 field_167e0;
-    u8 padding_167e1[4263];
-    u8 field_17888;
-    u8 padding_17889[2055];
-    u8 field_18090;
-    u8 padding_18091[13479];
-    u8 field_1b538;
-    u8 padding_1b539[14543];
-    u8 field_1ee08;
-    u8 padding_1ee09[1879];
-    u8 field_1f560;
-    u8 padding_1f561[8287];
-    u8 field_215c0;
-};
-struct Data_func_ov019_021ecc10_arg0 {
-    u8 padding_0[62412];
-    u32 field_f3cc;
-    u32 field_f3d0;
-    u8 padding_f3d4[1136];
-    u32 field_f844;
-    u32 field_f848;
-    u8 padding_f84c[6136];
-    u32 field_11044;
-    u32 field_11048;
-    u8 padding_1104c[108260];
-    u32 field_2b730;
-};
-struct Data_func_ov019_021ecc10_arg1 {
-    u8 padding_0[92];
-    u32 field_5c;
-    u32 field_60;
-    u8 padding_64[80];
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_func_ov019_021f7418_arg0 {
-    u8 padding_0[61628];
-    u8 field_f0bc;
-};
-struct Data_func_ov019_021f7470_arg0 {
-    u8 padding_0[61260];
-    u8 field_ef4c;
-    u8 padding_ef4d[116891];
-    u32 field_2b7e8;
-};
-struct Data_func_ov019_021f750c_arg0 {
-    u8 padding_0[61260];
-    u8 field_ef4c;
-    u8 padding_ef4d[116895];
-    u32 field_2b7ec;
-};
-struct Data_func_ov019_021f75ac_arg0 {
-    u8 padding_0[60892];
-    u8 field_eddc;
-    u8 padding_eddd[117263];
-    u32 field_2b7ec;
-};
-struct Data_func_ov019_021f76dc_arg0 {
-    u8 padding_0[61260];
-    u8 field_ef4c;
-};
-struct Data_func_ov019_021fdb88_arg0 {
-    u8 padding_0[88];
-    u8 field_58;
-    u8 padding_59[177935];
-    u32 field_2b768;
-    u32 field_2b76c;
-    u8 padding_2b770[132];
-    u32 field_2b7f4;
-    u32 field_2b7f8;
-    u32 field_2b7fc;
-    u16 field_2b800;
-    u16 field_2b802;
-    u8 padding_2b804[4];
-    u32 field_2b808;
-    u8 padding_2b80c[8];
-    u32 field_2b814;
-    u8 padding_2b818[56];
-    u32 field_2b850;
-};
-struct Data_func_ov019_021fe0d0_arg0 {
-    u8 padding_0[93448];
-    u8 field_16d08;
-    u8 padding_16d09[735];
-    u8 field_16fe8;
-    u8 padding_16fe9[83783];
-    s32 field_2b730;
-    u8 padding_2b734[180];
-    u32 field_2b7e8;
-    u32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 padding_2b7f1[1];
-    u8 field_2b7f2;
-    u8 padding_2b7f3[25];
-    u32 field_2b80c;
-    u8 padding_2b810[30];
-    u16 field_2b82e;
-    u16 field_2b830;
-};
-struct Data_func_ov019_021feafc_arg0 {
-    u8 padding_0[96608];
-    u8 field_17960;
-    u8 padding_17961[367];
-    u8 field_17ad0;
-    u8 padding_17ad1[80991];
-    s32 field_2b730;
-    u8 padding_2b734[52];
-    u32 field_2b768;
-    u8 padding_2b76c[124];
-    u32 field_2b7e8;
-    u32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 padding_2b7f1[1];
-    u8 field_2b7f2;
-    u8 padding_2b7f3[29];
-    s32 field_2b810;
-    u8 padding_2b814[26];
-    u16 field_2b82e;
-    u16 field_2b830;
-};
-struct Data_func_ov019_021ffe5c_arg0 {
-    u8 padding_0[177968];
-    s32 field_2b730;
-    u8 padding_2b734[52];
-    u32 field_2b768;
-    u8 padding_2b76c[124];
-    u32 field_2b7e8;
-    u32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 field_2b7f1;
-    u8 field_2b7f2;
-    u8 padding_2b7f3[33];
-    u32 field_2b814;
-};
-struct Data_func_ov019_0220044c_arg0 {
-    u8 padding_0[88];
-    u8 field_58;
-    u8 padding_59[60371];
-    u8 field_ec2c;
-    u8 padding_ec2d[117507];
-    u32 field_2b730;
-    u8 padding_2b734[52];
-    u32 field_2b768;
-    u8 padding_2b76c[124];
-    u32 field_2b7e8;
-    u32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 padding_2b7f1[1];
-    u8 field_2b7f2;
-    u8 padding_2b7f3[5];
-    u32 field_2b7f8;
-    u32 field_2b7fc;
-    u8 padding_2b800[20];
-    u32 field_2b814;
-    s32 field_2b818;
-    u8 padding_2b81c[18];
-    u16 field_2b82e;
-    u16 field_2b830;
-};
-struct Data_func_ov019_02200694_arg0 {
-    u8 padding_0[88];
-    u8 field_58;
-    u8 padding_59[60371];
-    u8 field_ec2c;
-    u8 padding_ec2d[117563];
-    u32 field_2b768;
-    u8 padding_2b76c[128];
-    u32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 padding_2b7f1[1];
-    u8 field_2b7f2;
-    u8 padding_2b7f3[1];
-    u32 field_2b7f4;
-    u32 field_2b7f8;
-    u32 field_2b7fc;
-    u8 padding_2b800[20];
-    u32 field_2b814;
-    u32 field_2b818;
-    u8 padding_2b81c[18];
-    u16 field_2b82e;
-    u16 field_2b830;
-};
-struct Data_func_ov019_022008d0_arg0 {
-    u8 padding_0[14308];
-    u8 field_37e4;
-    u8 padding_37e5[367];
-    u8 field_3954;
-    u8 padding_3955[367];
-    u8 field_3ac4;
-    u8 padding_3ac5[367];
-    u8 field_3c34;
-    u8 padding_3c35[111275];
-    u8 field_1eee0;
-    u8 padding_1eee1[1103];
-    u8 field_1f330;
-    u8 padding_1f331[83];
-    u32 field_1f384;
-    u32 field_1f388;
-    u8 padding_1f38c[188];
-    u8 field_1f448;
-    u8 padding_1f449[179];
-    u16 field_1f4fc;
-    u8 padding_1f4fe[10];
-    u32 field_1f508;
-    u8 padding_1f50c[49700];
-    s32 field_2b730;
-    u8 padding_2b734[52];
-    u32 field_2b768;
-    u32 field_2b76c;
-    u8 padding_2b770[124];
-    u32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 padding_2b7f1[1];
-    u8 field_2b7f2;
-    u8 padding_2b7f3[1];
-    u32 field_2b7f4;
-    u8 padding_2b7f8[16];
-    u32 field_2b808;
-    u8 padding_2b80c[28];
-    u32 field_2b828;
-    u8 padding_2b82c[2];
-    s16 field_2b82e;
-    s16 field_2b830;
-    u8 padding_2b832[366];
-    u32 field_2b9a0;
-};
-struct Data_func_ov019_02201284_arg0 {
-    u8 padding_0[128568];
-    u8 field_1f638;
-    u8 padding_1f639[49399];
-    s32 field_2b730;
-    u8 padding_2b734[52];
-    u32 field_2b768;
-    u32 field_2b76c;
-    u8 padding_2b770[120];
-    u32 field_2b7e8;
-    u32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 padding_2b7f1[1];
-    u8 field_2b7f2;
-    u8 padding_2b7f3[21];
-    u32 field_2b808;
-    u8 padding_2b80c[28];
-    u32 field_2b828;
-    u8 field_2b82c;
-    u8 padding_2b82d[1];
-    u16 field_2b82e;
-    u16 field_2b830;
-    u16 field_2b832;
-    u16 field_2b834;
-    u8 padding_2b836[8];
-    u8 field_2b83e;
-    u8 padding_2b83f[353];
-    u32 field_2b9a0;
-};
-struct Data_func_ov019_0220197c_arg0 {
-    u8 padding_0[117512];
-    u8 field_1cb08;
-    u8 padding_1cb09[4111];
-    u8 field_1db18;
-    u8 padding_1db19[367];
-    u8 field_1dc88;
-    u8 padding_1dc89[56031];
-    u32 field_2b768;
-    u32 field_2b76c;
-    u8 padding_2b770[120];
-    u32 field_2b7e8;
-    u8 padding_2b7ec[4];
-    u8 field_2b7f0;
-    u8 padding_2b7f1[1];
-    u8 field_2b7f2;
-    u8 padding_2b7f3[21];
-    u32 field_2b808;
-    u8 padding_2b80c[34];
-    s16 field_2b82e;
-    u8 padding_2b830[2];
-    s16 field_2b832;
-};
-struct Data_func_ov019_02201c10_arg0 {
-    u8 padding_0[178024];
-    u32 field_2b768;
-    u8 padding_2b76c[128];
-    u32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 padding_2b7f1[1];
-    u8 field_2b7f2;
-    u8 padding_2b7f3[41];
-    u32 field_2b81c;
-};
-struct Data_func_ov019_02201d1c_arg0 {
-    u8 padding_0[177968];
-    u32 field_2b730;
-    u8 padding_2b734[52];
-    u32 field_2b768;
-    u8 padding_2b76c[128];
-    u32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 padding_2b7f1[1];
-    u8 field_2b7f2;
-    u8 padding_2b7f3[45];
-    u32 field_2b820;
-    u8 padding_2b824[8];
-    u8 field_2b82c;
-    u8 padding_2b82d[1];
-    u16 field_2b82e;
-    u16 field_2b830;
-    u16 field_2b832;
-    u16 field_2b834;
-    u8 padding_2b836[8];
-    u8 field_2b83e;
-};
-struct Data_func_ov019_02202038_arg0 {
-    u8 padding_0[12100];
-    u8 field_2f44;
-    u8 padding_2f45[1103];
-    u8 field_3394;
-    u8 padding_3395[735];
-    u8 field_3674;
-    u8 padding_3675[367];
-    u8 field_37e4;
-    u8 padding_37e5[367];
-    u8 field_3954;
-    u8 padding_3955[367];
-    u8 field_3ac4;
-    u8 padding_3ac5[367];
-    u8 field_3c34;
-    u8 padding_3c35[1081];
-    s16 field_406e;
-    u8 padding_4070[20];
-    u8 field_4084;
-    u8 padding_4085[345];
-    s16 field_41de;
-    u8 padding_41e0[20];
-    u8 field_41f4;
-    u8 padding_41f5[345];
-    s16 field_434e;
-    u8 padding_4350[20];
-    u8 field_4364;
-    u8 padding_4365[367];
-    u8 field_44d4;
-    u8 padding_44d5[118677];
-    u16 field_2146a;
-    u8 padding_2146c[41668];
-    s32 field_2b730;
-    u8 padding_2b734[52];
-    u32 field_2b768;
-    u32 field_2b76c;
-    u8 padding_2b770[120];
-    s32 field_2b7e8;
-    s32 field_2b7ec;
-    u8 field_2b7f0;
-    u8 field_2b7f1;
-    u8 padding_2b7f2[14];
-    s16 field_2b800;
-    s16 field_2b802;
-    s16 field_2b804;
-    s16 field_2b806;
-    u32 field_2b808;
-    u8 padding_2b80c[34];
-    u16 field_2b82e;
-    u16 field_2b830;
-    u16 field_2b832;
-    u16 field_2b834;
-    u8 padding_2b836[34];
-    u32 field_2b858;
-    u32 field_2b85c;
-    u32 field_2b860;
-};
-struct Data_func_ov019_02202ad0_arg0 {
-    u8 padding_0[88];
-    u8 field_58;
-    u8 padding_59[12011];
-    u8 field_2f44;
-    u8 padding_2f45[4415];
-    u8 field_4084;
-    u8 padding_4085[367];
-    u8 field_41f4;
-    u8 padding_41f5[367];
-    u8 field_4364;
-    u8 padding_4365[367];
-    u8 field_44d4;
-};
-struct Data_func_ov019_02202c3c_arg0 {
-    u8 padding_0[88];
-    u8 field_58;
-    u8 padding_59[177939];
-    u32 field_2b76c;
-    u8 padding_2b770[152];
-    u32 field_2b808;
-    u8 padding_2b80c[68];
-    u32 field_2b850;
-};
-extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_021cad24;
-s32 GetObjectAnimationByte16(s32, s32, s32);
+extern s32 gNoCallback;             /* the empty callback (two words) */
+extern s32 gScreens;             /* background layer settings */
+extern s32 gSaveManagerHigh;
+s32 GetObjectArtFrameCount(s32, s32, s32);
 s32 IsSceneEnabled(void);
 u32 ReadRuleBits(s32, s32, s32);
 u32 ClampUnsigned_021e389c(u32, u32, u32);
-void AdvanceSequenceCounter(struct Data_AdvanceSequenceCounter_arg0 *, s32);
-void ApplySpriteIfEnabled(void *, s32);
+void AdvanceSequenceCounter(EditorStateMachine *, s32);
+void PlaySoundIfEnabled(void *, s32);
 void PlaySoundEffectAlt(void *, s32);
-void StopSoundHandle_02005be0(struct Data_StopSoundHandle_02005be0_arg0 *, s32);
-void ClearFlagAndRefresh_0200d49c(struct Data_ClearFlagAndRefresh_0200d49c_arg0 *);
-void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void SetControlPositionAndRefresh(struct Data_SetControlPositionAndRefresh_arg0 *, s16, s16);
+void StopSoundHandle_02005be0(void *, s32);
+void ClearFlagAndRefresh_0200d49c(void *);
+void SetControlVisibility(void *, s32);
+void SetControlPositionAndRefresh(EditorPanel *, s16, s16);
 void NNS_SndPlayerSetVolume(u32 *, s8);
-void SetEditorPanelInputDisabled(struct Data_func_ov019_021e31d0_arg0 *, s32);
-void LoadEditorPanelTiles1400(struct Data_func_ov019_021f7418_arg0 *);
-void UpdateRuleTypeIconSprite(struct Data_func_ov019_021f7470_arg0 *);
-void DrawRuleTypeIconSprite(struct Data_func_ov019_021f750c_arg0 *);
-void DrawRuleSubtypeIconSprite(struct Data_func_ov019_021f75ac_arg0 *);
-void LoadEditorPanelTiles3700(struct Data_func_ov019_021f76dc_arg0 *);
-void LoadEditorRecordControls(struct Data_func_ov019_021fdb88_arg0 *, s32);
-void LoadEditorChoiceGrid(struct Data_func_ov019_021fe0d0_arg0 *, s32);
-void LoadEditorActionChoices(struct Data_func_ov019_021feafc_arg0 *, s32);
-void OpenEditorChoiceGridPanel(struct Data_func_ov019_021ffe5c_arg0 *, s32);
-void LoadEditorFramePicker(struct Data_func_ov019_0220044c_arg0 *, s32);
-void LoadEditorOptionFields(struct Data_func_ov019_02200694_arg0 *, s32);
-void LoadEditorObjectPosition(struct Data_func_ov019_022008d0_arg0 *, s32);
-void LoadEditorRegionBounds(struct Data_func_ov019_02201284_arg0 *, s32);
-void RefreshEditorCoordinateControls(struct Data_func_ov019_0220197c_arg0 *, s32);
-void OpenEditorRuleValuePanel(struct Data_func_ov019_02201c10_arg0 *, s32);
-void LoadEditorRegionMode(struct Data_func_ov019_02201d1c_arg0 *, s32);
-void LoadEditorRecordTimeline(struct Data_func_ov019_02202038_arg0 *, s32);
-void ConfigureSelectionPrompt_02202ad0(struct Data_func_ov019_02202ad0_arg0 *);
-void OpenEditorObjectSlotPanel(struct Data_func_ov019_02202c3c_arg0 *, s32);
+void SetEditorPanelInputDisabled(MicrogameEditor *, s32);
+void LoadEditorPanelTiles1400(MicrogameEditor *);
+void ShowConditionKindIcon(MicrogameEditor *);
+void ShowActionKindIcon(MicrogameEditor *);
+void DrawMoveModeIconSprite(MicrogameEditor *);
+void LoadEditorPanelTiles3700(MicrogameEditor *);
+void LoadEditorRecordControls(MicrogameEditor *, s32);
+void LoadEditorChoiceGrid(MicrogameEditor *, s32);
+void OpenEditorRowChoice(MicrogameEditor *, s32);
+void OpenEditorObjectChoice(MicrogameEditor *, s32);
+void OpenEditorArtChoice(MicrogameEditor *, s32);
+void OpenEditorArtPlaybackChoice(MicrogameEditor *, s32);
+void LoadEditorObjectPosition(MicrogameEditor *, s32);
+void LoadEditorRegionBounds(MicrogameEditor *, s32);
+void OpenEditorTimeCondition(MicrogameEditor *, s32);
+void OpenEditorDirectionChoice(MicrogameEditor *, s32);
+void OpenEditorSpeedChoice(MicrogameEditor *, s32);
+void OpenEditorSetupConfirmation(MicrogameEditor *, s32);
+void ConfigureSelectionPrompt_02202ad0(MicrogameEditor *);
+void OpenWinConditionGroupList(MicrogameEditor *, s32);
 
+/* A callback copied as two words. */
 typedef struct { u32 first, second; } EditorPair;
 
-void AdvanceEditorRuleWizardState(struct Data_func_ov019_021ecc10_arg0 *arg0, struct Data_func_ov019_021ecc10_arg1 *arg1) {
-    s32 temp_r0_3;
-    s32 temp_r0_5;
-    s32 temp_r0_6;
-    s32 temp_r0_7;
-    u32 temp_r0;
-    u32 temp_r0_10;
-    u32 temp_r0_11;
-    u32 temp_r0_12;
-    u32 temp_r0_13;
-    u32 temp_r0_14;
-    u32 temp_r0_15;
-    u32 temp_r0_16;
-    u32 temp_r0_2;
-    u32 temp_r0_4;
-    u32 temp_r0_9;
-    u8 *temp_r0_8;
+/* The globals are declared as words and addressed through casts: declared
+ * as byte arrays, the stores are scheduled differently. */
 
-    if (arg0->field_2b730 == 0x1D) {
-        SetEditorPanelInputDisabled((struct Data_func_ov019_021e31d0_arg0 *) arg0, 0);
+/* The game being edited (data_021cad24 + 0xB2C, CurrentGame). */
+#define EDITED_GAME (*(s32 *)((u8 *)&gSaveManagerHigh + 0xB2C))
+#define LAYER_SETTING_188 (*(s32 *)((u8 *)&gScreens + 0x188))
+/* newRule, read unsigned as in the retail code. */
+#define NEW_RULE (*(u8 *)&editor->newRule)
+
+/* Runs when a step of the rule set-up wizard is confirmed; `panel` is the
+ * panel that was used, except in state 29 (the "add an action?" prompt),
+ * where only the panel input is enabled again. Clears the panel's
+ * callbacks, hides it and puts it back at (0, 0), sets layer setting
+ * 0x188 to 5, clears the onUpdate steps of panelF370, panelF7E8 and
+ * examplePanel, hides listPanelA, stops sound29E0 and turns sound29E8 up to
+ * full volume. Then it sets state.next to the following step, switches
+ * to it and loads that step's panel:
+ *   3-12: the start settings of rule 0 (art, option fields when the art
+ *     has more than one frame, placement, position or area, timeline),
+ *     ending in EDITOR_OBJECT_RULE with the record controls;
+ *   EDITOR_PICK_CONDITION: by the kind picked (condition bits 0-3, 1-6)
+ *     to states 15-27, which end in EDITOR_EDIT_CONDITION; it also shows
+ *     the kind icon;
+ *   EDITOR_EDIT_CONDITION: a new rule goes on to the prompt (29), then
+ *     EDITOR_PICK_ACTION; a stored rule back to EDITOR_OBJECT_RULE;
+ *   EDITOR_PICK_ACTION: by the action kind (bits 0-3, 1-6) to states
+ *     31-62, which end in EDITOR_EDIT_ACTION, then EDITOR_OBJECT_RULE;
+ *   EDITOR_PICK_WIN_CONDITION: state 67, EDITOR_EDIT_WIN_CONDITION and
+ *     back to EDITOR_WIN_GROUP.
+ * Where a step branches, it reads pickedValue or a field of the condition
+ * or action being edited. */
+void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
+    s32 value;
+    s32 value2;
+    s32 value3;
+    s32 value4;
+    u32 state;
+    u32 subKind;
+    u32 bits8;
+    u32 bits10;
+    u32 directionMode;
+    u32 bits8b;
+    u32 bits12;
+    u32 bits4;
+    u32 placement;
+    u32 kind;
+    u32 actionKind;
+
+    if (editor->state.current == 29) {
+        SetEditorPanelInputDisabled(editor, 0);
     } else {
-        *(EditorPair *)&arg1->field_5c = *(const EditorPair *)&target_020bfc00;
-        *(EditorPair *)&arg1->field_b4 = *(const EditorPair *)&target_020bfc00;
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) arg1, 0);
-        SetControlPositionAndRefresh((struct Data_SetControlPositionAndRefresh_arg0 *) arg1, 0, 0);
+        *(EditorPair *)&panel->onUpdate = *(const EditorPair *)&gNoCallback;
+        *(EditorPair *)&panel->onFinish = *(const EditorPair *)&gNoCallback;
+        SetControlVisibility(panel, 0);
+        SetControlPositionAndRefresh(panel, 0, 0);
     }
-    M2C_FIELD(&target_020c94f4, s32 *, 0x188) = 5;
-    *(EditorPair *)&arg0->field_f3cc = *(const EditorPair *)&target_020bfc00;
-    *(EditorPair *)&arg0->field_f844 = *(const EditorPair *)&target_020bfc00;
-    *(EditorPair *)&arg0->field_11044 = *(const EditorPair *)&target_020bfc00;
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x1C80] + 0x10000), 0);
-    StopSoundHandle_02005be0((struct Data_StopSoundHandle_02005be0_arg0 *) (&arg0->padding_0[0x9E0] + 0x2000), 0);
-    NNS_SndPlayerSetVolume((u32 *) (&arg0->padding_0[0x1E8] + 0x2800), 0x7F);
-    temp_r0 = arg0->field_2b730;
-    switch (temp_r0) {
-case 0x3:
-
-        if (GetObjectAnimationByte16(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), M2C_FIELD(arg0, s32 *, 0x2B768), M2C_FIELD(arg0, s32 *, 0x2B818)) != 1) {
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 4;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorOptionFields((struct Data_func_ov019_02200694_arg0 *) arg0, 0);
+    LAYER_SETTING_188 = 5;
+    *(EditorPair *)&editor->panelF370.onUpdate = *(const EditorPair *)&gNoCallback;
+    *(EditorPair *)&editor->panelF7E8.onUpdate = *(const EditorPair *)&gNoCallback;
+    *(EditorPair *)&editor->examplePanel.onUpdate = *(const EditorPair *)&gNoCallback;
+    SetControlVisibility(&editor->listPanelA, 0);
+    StopSoundHandle_02005be0(editor->sound29E0, 0);
+    NNS_SndPlayerSetVolume((u32 *) editor->sound29E8, 0x7F);
+    state = editor->state.current;
+    switch (state) {
+    case 3:
+        if (GetObjectArtFrameCount(EDITED_GAME, editor->object, editor->chosenArt) != 1) {
+            editor->state.next = 4;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorArtPlaybackChoice(editor, 0);
             return;
         }
-    case 0x4:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 5;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
-        LoadEditorPanelTiles3700((struct Data_func_ov019_021f76dc_arg0 *) arg0);
+        /* one frame: falls through */
+    case 4:
+        editor->state.next = 5;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorRowChoice(editor, 0);
+        LoadEditorPanelTiles3700(editor);
         return;
-    case 0x5:
-
-        temp_r0_2 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 4, 3), 0U, 1U);
-        switch (temp_r0_2) {
+    case 5:
+        placement = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 4, 3), 0U, 1U);
+        switch (placement) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 6;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 6;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0xA;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            OpenEditorChoiceGridPanel((struct Data_func_ov019_021ffe5c_arg0 *) arg0, 0);
+            editor->state.next = 10;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorObjectChoice(editor, 0);
             return;
         }
         break;
-    case 0x6:
-
-        temp_r0_3 = M2C_FIELD(arg0, s32 *, 0x2B810);
-        switch (temp_r0_3) {
+    case 6:
+        value = editor->pickedValue;
+        switch (value) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 8;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorObjectPosition((struct Data_func_ov019_022008d0_arg0 *) arg0, 0);
+            editor->state.next = 8;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorObjectPosition(editor, 0);
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 7;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 7;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             return;
         }
         break;
-    case 0x7:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 9;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRegionBounds((struct Data_func_ov019_02201284_arg0 *) arg0, 0);
+    case 7:
+        editor->state.next = 9;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorRegionBounds(editor, 0);
         return;
-    case 0x8:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0xC;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 8:
+        editor->state.next = 12;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x9:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0xC;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 9:
+        editor->state.next = 12;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0xA:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0xB;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorObjectPosition((struct Data_func_ov019_022008d0_arg0 *) arg0, 0);
+    case 10:
+        editor->state.next = 11;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorObjectPosition(editor, 0);
         return;
-    case 0xB:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0xC;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 11:
+        editor->state.next = 12;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0xC:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 1;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordControls((struct Data_func_ov019_021fdb88_arg0 *) arg0, 0);
+    case 12:
+        editor->state.next = EDITOR_OBJECT_RULE;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorRecordControls(editor, 0);
         return;
-    case 0xE:
-
-        temp_r0_4 = ClampUnsigned_021e389c(ReadRuleBits((s32) (&arg0->padding_0[0x770] + 0x2B000 + (M2C_FIELD(arg0, s32 *, 0x2B7E8) * 8)), 0, 4), 0U, 6U);
-        switch (temp_r0_4) {
+    case EDITOR_PICK_CONDITION:
+        kind = ClampUnsigned_021e389c(ReadRuleBits((s32) ((u8 *)editor->editingRule.conditions + (editor->conditionIndex * 8)), 0, 4), 0U, 6U);
+        switch (kind) {
         default:
             break;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0xF;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 15;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             break;
         case 2:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x10;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 16;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             break;
         case 3:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x12;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 18;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             break;
         case 4:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x17;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            OpenEditorChoiceGridPanel((struct Data_func_ov019_021ffe5c_arg0 *) arg0, 0);
+            editor->state.next = 23;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorObjectChoice(editor, 0);
             break;
         case 5:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x19;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 25;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             break;
         case 6:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1B;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorChoiceGrid((struct Data_func_ov019_021fe0d0_arg0 *) arg0, 0);
+            editor->state.next = 27;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorChoiceGrid(editor, 0);
             break;
         }
-        UpdateRuleTypeIconSprite((struct Data_func_ov019_021f7470_arg0 *) arg0);
+        ShowConditionKindIcon(editor);
         return;
-    case 0xF:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1C;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 15:
+        editor->state.next = EDITOR_EDIT_CONDITION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x11:
-case 0x15:
-case 0x16:
-case 0x18:
-case 0x1A:
-case 0x1B:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1C;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 17:
+    case 21:
+    case 22:
+    case 24:
+    case 26:
+    case 27:
+        editor->state.next = EDITOR_EDIT_CONDITION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x10:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x11;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        RefreshEditorCoordinateControls((struct Data_func_ov019_0220197c_arg0 *) arg0, 0);
+    case 16:
+        editor->state.next = 17;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorTimeCondition(editor, 0);
         return;
-    case 0x12:
-
-        temp_r0_5 = M2C_FIELD(arg0, s32 *, 0x2B810);
-        switch (temp_r0_5) {
+    case 18:
+        value2 = editor->pickedValue;
+        switch (value2) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x13;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
+            editor->state.next = 19;
+            AdvanceSequenceCounter(&editor->state, 0);
             break;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x14;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
+            editor->state.next = 20;
+            AdvanceSequenceCounter(&editor->state, 0);
             break;
         }
-        LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+        OpenEditorRowChoice(editor, 0);
         return;
-    case 0x13:
-case 0x14:
-
-        temp_r0_6 = M2C_FIELD(arg0, s32 *, 0x2B810);
-        switch (temp_r0_6) {
+    case 19:
+    case 20:
+        value3 = editor->pickedValue;
+        switch (value3) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x15;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            OpenEditorChoiceGridPanel((struct Data_func_ov019_021ffe5c_arg0 *) arg0, 0);
+            editor->state.next = 21;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorObjectChoice(editor, 0);
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x16;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorRegionBounds((struct Data_func_ov019_02201284_arg0 *) arg0, 0);
+            editor->state.next = 22;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorRegionBounds(editor, 0);
             return;
         }
         break;
-    case 0x17:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x18;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+    case 23:
+        editor->state.next = 24;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorRowChoice(editor, 0);
         return;
-    case 0x19:
-
-        temp_r0_7 = M2C_FIELD(arg0, s32 *, 0x2B810);
-        switch (temp_r0_7) {
+    case 25:
+        value4 = editor->pickedValue;
+        switch (value4) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1A;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorFramePicker((struct Data_func_ov019_0220044c_arg0 *) arg0, 0);
+            editor->state.next = 26;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorArtChoice(editor, 0);
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1C;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+            editor->state.next = EDITOR_EDIT_CONDITION;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorSetupConfirmation(editor, 0);
             return;
         }
         break;
-    case 0x1C:
-
-        temp_r0_8 = &arg0->padding_0[0x730];
-        if (M2C_FIELD(arg0, u8 *, 0x2B7F0) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1D;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            ConfigureSelectionPrompt_02202ad0((struct Data_func_ov019_02202ad0_arg0 *) arg0);
-            PlaySoundEffectAlt(&arg0->padding_0[0x1E8] + 0x2800, 0x10);
+    case EDITOR_EDIT_CONDITION:
+        if (NEW_RULE != 0) {
+            editor->state.next = 29;
+            AdvanceSequenceCounter(&editor->state, 0);
+            ConfigureSelectionPrompt_02202ad0(editor);
+            PlaySoundEffectAlt(editor->sound29E8, 0x10);
             return;
         }
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 1;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordControls((struct Data_func_ov019_021fdb88_arg0 *) arg0, 0);
+        editor->state.next = EDITOR_OBJECT_RULE;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorRecordControls(editor, 0);
         return;
-    case 0x1D:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1E;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorChoiceGrid((struct Data_func_ov019_021fe0d0_arg0 *) arg0, 0);
-        ClearFlagAndRefresh_0200d49c((struct Data_ClearFlagAndRefresh_0200d49c_arg0 *) (&arg0->padding_0[0xB4] + 0xF000));
-        ClearFlagAndRefresh_0200d49c((struct Data_ClearFlagAndRefresh_0200d49c_arg0 *) (&arg0->padding_0[0x344] + 0xEC00));
-        ClearFlagAndRefresh_0200d49c((struct Data_ClearFlagAndRefresh_0200d49c_arg0 *) (&arg0->padding_0[0x1D4] + 0xEC00));
-        LoadEditorPanelTiles1400((struct Data_func_ov019_021f7418_arg0 *) arg0);
+    case 29:
+        editor->state.next = EDITOR_PICK_ACTION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorChoiceGrid(editor, 0);
+        ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[2].animation);
+        ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[1].animation);
+        ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[0].animation);
+        LoadEditorPanelTiles1400(editor);
         if (IsSceneEnabled() == 0) {
             return;
         }
-        ApplySpriteIfEnabled(&arg0->padding_0[0x1E8] + 0x2800, 0x16D);
+        PlaySoundIfEnabled(editor->sound29E8, 0x16D);
         return;
-    case 0x1E:
-
-        temp_r0_9 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0, 4), 0U, 7U);
-        switch (temp_r0_9) {
+    case EDITOR_PICK_ACTION:
+        actionKind = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 0, 4), 0U, 7U);
+        switch (actionKind) {
         default:
             break;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x1F;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorChoiceGrid((struct Data_func_ov019_021fe0d0_arg0 *) arg0, 0);
+            editor->state.next = 31;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorChoiceGrid(editor, 0);
             break;
         case 2:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x38;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 56;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             break;
         case 3:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+            editor->state.next = EDITOR_EDIT_ACTION;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorSetupConfirmation(editor, 0);
             break;
         case 4:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x39;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 57;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             break;
         case 5:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3C;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorChoiceGrid((struct Data_func_ov019_021fe0d0_arg0 *) arg0, 0);
+            editor->state.next = 60;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorChoiceGrid(editor, 0);
             break;
         case 6:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3E;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorChoiceGrid((struct Data_func_ov019_021fe0d0_arg0 *) arg0, 0);
+            editor->state.next = 62;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorChoiceGrid(editor, 0);
             break;
         }
-        DrawRuleTypeIconSprite((struct Data_func_ov019_021f750c_arg0 *) arg0);
+        ShowActionKindIcon(editor);
         return;
-    case 0x1F:
-
-        temp_r0_10 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 4, 4), 0U, 5U);
-        switch (temp_r0_10) {
+    case 31:
+        subKind = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 4, 4), 0U, 5U);
+        switch (subKind) {
         default:
             break;
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x20;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 32;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             break;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+            editor->state.next = EDITOR_EDIT_ACTION;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorSetupConfirmation(editor, 0);
             break;
         case 2:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x29;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 41;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             break;
         case 3:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x30;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            OpenEditorChoiceGridPanel((struct Data_func_ov019_021ffe5c_arg0 *) arg0, 0);
+            editor->state.next = 48;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorObjectChoice(editor, 0);
             break;
         case 4:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x31;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorChoiceGrid((struct Data_func_ov019_021fe0d0_arg0 *) arg0, 0);
+            editor->state.next = 49;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorChoiceGrid(editor, 0);
             break;
         case 5:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x35;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            OpenEditorChoiceGridPanel((struct Data_func_ov019_021ffe5c_arg0 *) arg0, 0);
+            editor->state.next = 53;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorObjectChoice(editor, 0);
             break;
         }
-        DrawRuleSubtypeIconSprite((struct Data_func_ov019_021f75ac_arg0 *) arg0);
+        DrawMoveModeIconSprite(editor);
         return;
-    case 0x20:
-
-        temp_r0_11 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 8, 2), 0U, 1U);
-        switch (temp_r0_11) {
+    case 32:
+        bits8 = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 8, 2), 0U, 1U);
+        switch (bits8) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x25;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 37;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x21;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 33;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             return;
         }
         break;
-    case 0x21:
-
-        temp_r0_12 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0xA, 2), 0U, 1U);
-        switch (temp_r0_12) {
+    case 33:
+        bits10 = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 0xA, 2), 0U, 1U);
+        switch (bits10) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x22;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorObjectPosition((struct Data_func_ov019_022008d0_arg0 *) arg0, 0);
+            editor->state.next = 34;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorObjectPosition(editor, 0);
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x23;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            OpenEditorChoiceGridPanel((struct Data_func_ov019_021ffe5c_arg0 *) arg0, 0);
+            editor->state.next = 35;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorObjectChoice(editor, 0);
             return;
         }
         break;
-    case 0x22:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x25;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+    case 34:
+        editor->state.next = 37;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorRowChoice(editor, 0);
         return;
-    case 0x23:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x24;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorObjectPosition((struct Data_func_ov019_022008d0_arg0 *) arg0, 0);
+    case 35:
+        editor->state.next = 36;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorObjectPosition(editor, 0);
         return;
-    case 0x24:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x25;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+    case 36:
+        editor->state.next = 37;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorRowChoice(editor, 0);
         return;
-    case 0x25:
-
-        temp_r0_13 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0x24, 2), 0U, 2U);
-        switch (temp_r0_13) {
+    case 37:
+        directionMode = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 0x24, 2), 0U, 2U);
+        switch (directionMode) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x27;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            OpenEditorRuleValuePanel((struct Data_func_ov019_02201c10_arg0 *) arg0, 0);
+            editor->state.next = 39;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorDirectionChoice(editor, 0);
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x28;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorRegionMode((struct Data_func_ov019_02201d1c_arg0 *) arg0, 0);
+            editor->state.next = 40;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorSpeedChoice(editor, 0);
             return;
         case 2:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x26;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorObjectPosition((struct Data_func_ov019_022008d0_arg0 *) arg0, 0);
+            editor->state.next = 38;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorObjectPosition(editor, 0);
             return;
         }
         break;
-    case 0x26:
-case 0x27:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x28;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRegionMode((struct Data_func_ov019_02201d1c_arg0 *) arg0, 0);
+    case 38:
+    case 39:
+        editor->state.next = 40;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSpeedChoice(editor, 0);
         return;
-    case 0x28:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 40:
+        editor->state.next = EDITOR_EDIT_ACTION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x29:
-
-        temp_r0_14 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 8, 4), 0U, 1U);
-        switch (temp_r0_14) {
+    case 41:
+        bits8b = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 8, 4), 0U, 1U);
+        switch (bits8b) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x2A;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 42;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x2E;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            OpenEditorChoiceGridPanel((struct Data_func_ov019_021ffe5c_arg0 *) arg0, 0);
+            editor->state.next = 46;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorObjectChoice(editor, 0);
             return;
         }
         break;
-    case 0x2A:
-
-        temp_r0_15 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0xC, 3), 0U, 1U);
-        switch (temp_r0_15) {
+    case 42:
+        bits12 = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 0xC, 3), 0U, 1U);
+        switch (bits12) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x2C;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorObjectPosition((struct Data_func_ov019_022008d0_arg0 *) arg0, 0);
+            editor->state.next = 44;
+            AdvanceSequenceCounter(&editor->state, 0);
+            LoadEditorObjectPosition(editor, 0);
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x2B;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+            editor->state.next = 43;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorRowChoice(editor, 0);
             return;
         }
         break;
-    case 0x2B:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x2D;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRegionBounds((struct Data_func_ov019_02201284_arg0 *) arg0, 0);
+    case 43:
+        editor->state.next = 45;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorRegionBounds(editor, 0);
         return;
-    case 0x2C:
-case 0x2D:
-case 0x2F:
-case 0x30:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 44:
+    case 45:
+    case 47:
+    case 48:
+        editor->state.next = EDITOR_EDIT_ACTION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x2E:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x2F;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorObjectPosition((struct Data_func_ov019_022008d0_arg0 *) arg0, 0);
+    case 46:
+        editor->state.next = 47;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorObjectPosition(editor, 0);
         return;
-    case 0x31:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x32;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+    case 49:
+        editor->state.next = 50;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorRowChoice(editor, 0);
         return;
-    case 0x32:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x33;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRegionBounds((struct Data_func_ov019_02201284_arg0 *) arg0, 0);
+    case 50:
+        editor->state.next = 51;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorRegionBounds(editor, 0);
         return;
-    case 0x33:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x34;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRegionMode((struct Data_func_ov019_02201d1c_arg0 *) arg0, 0);
+    case 51:
+        editor->state.next = 52;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSpeedChoice(editor, 0);
         return;
-    case 0x34:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 52:
+        editor->state.next = EDITOR_EDIT_ACTION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x35:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x36;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorObjectPosition((struct Data_func_ov019_022008d0_arg0 *) arg0, 0);
+    case 53:
+        editor->state.next = 54;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorObjectPosition(editor, 0);
         return;
-    case 0x36:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x37;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRegionMode((struct Data_func_ov019_02201d1c_arg0 *) arg0, 0);
+    case 54:
+        editor->state.next = 55;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSpeedChoice(editor, 0);
         return;
-    case 0x37:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 55:
+        editor->state.next = EDITOR_EDIT_ACTION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x38:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 56:
+        editor->state.next = EDITOR_EDIT_ACTION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x39:
-
-        temp_r0_16 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 4, 8), 0U, 1U);
-        switch (temp_r0_16) {
+    case 57:
+        bits4 = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 4, 8), 0U, 1U);
+        switch (bits4) {
         case 0:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3A;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorFramePicker((struct Data_func_ov019_0220044c_arg0 *) arg0, 0);
+            editor->state.next = 58;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorArtChoice(editor, 0);
             return;
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+            editor->state.next = EDITOR_EDIT_ACTION;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorSetupConfirmation(editor, 0);
             return;
         }
         break;
-    case 0x3A:
-
-        if (GetObjectAnimationByte16(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), M2C_FIELD(arg0, s32 *, 0x2B768), M2C_FIELD(arg0, s32 *, 0x2B818)) != 1) {
-            M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3B;
-            AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-            LoadEditorOptionFields((struct Data_func_ov019_02200694_arg0 *) arg0, 0);
+    case 58:
+        if (GetObjectArtFrameCount(EDITED_GAME, editor->object, editor->chosenArt) != 1) {
+            editor->state.next = 59;
+            AdvanceSequenceCounter(&editor->state, 0);
+            OpenEditorArtPlaybackChoice(editor, 0);
             return;
         }
-    case 0x3B:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+        /* one frame: falls through */
+    case 59:
+        editor->state.next = EDITOR_EDIT_ACTION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x3C:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3D;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorChoiceGrid((struct Data_func_ov019_021fe0d0_arg0 *) arg0, 0);
+    case 60:
+        editor->state.next = 61;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorChoiceGrid(editor, 0);
         return;
-    case 0x3D:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 61:
+        editor->state.next = EDITOR_EDIT_ACTION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x3E:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x3F;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 62:
+        editor->state.next = EDITOR_EDIT_ACTION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x3F:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 1;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordControls((struct Data_func_ov019_021fdb88_arg0 *) arg0, 0);
+    case EDITOR_EDIT_ACTION:
+        editor->state.next = EDITOR_OBJECT_RULE;
+        AdvanceSequenceCounter(&editor->state, 0);
+        LoadEditorRecordControls(editor, 0);
         return;
-    case 0x42:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x43;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorActionChoices((struct Data_func_ov019_021feafc_arg0 *) arg0, 0);
+    case EDITOR_PICK_WIN_CONDITION:
+        editor->state.next = 67;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorRowChoice(editor, 0);
         return;
-    case 0x43:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x44;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        LoadEditorRecordTimeline((struct Data_func_ov019_02202038_arg0 *) arg0, 0);
+    case 67:
+        editor->state.next = EDITOR_EDIT_WIN_CONDITION;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 0x44:
-
-        M2C_FIELD(arg0, s32 *, 0x2B734) = 0x40;
-        AdvanceSequenceCounter((struct Data_AdvanceSequenceCounter_arg0 *) (&arg0->padding_0[0x730] + 0x2B000), 0);
-        OpenEditorObjectSlotPanel((struct Data_func_ov019_02202c3c_arg0 *) arg0, 0);
+    case EDITOR_EDIT_WIN_CONDITION:
+        editor->state.next = EDITOR_WIN_GROUP;
+        AdvanceSequenceCounter(&editor->state, 0);
+        OpenWinConditionGroupList(editor, 0);
         return;
         return;
     }

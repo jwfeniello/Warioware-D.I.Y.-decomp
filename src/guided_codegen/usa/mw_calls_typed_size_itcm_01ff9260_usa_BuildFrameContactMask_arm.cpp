@@ -1,18 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BuildFrameContactMask itcm_01ff9260_usa_BuildFrameContactMask
 #define GetObjectFrameTiles_020314c0 target_020314c0
+#define GetObjectSize target_02030fec
 /* NAMES END */
-// Builds the 64x64 contact mask of one animation frame: one bit per pixel
-// that is not transparent (colour 0). The art is 4-bit tiles of 8x8 pixels.
 #include "wwdiy/microgame.h"
 
 #define GetObjectFrameTiles GetObjectFrameTiles_020314c0
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectAnimationByte GetObjectSize
 extern "C" {
 u8 *GetObjectFrameTiles(u8 *game, int object, int art, int frame);
 int GetObjectAnimationByte(u8 *game, int object);  // size: (n + 1) * 16 px
 }
 
+// Builds the 64x64 contact mask of one animation frame: one bit per pixel
+// that is not transparent (colour 0). The art is 4-bit tiles of 8x8 pixels.
 extern "C" void BuildFrameContactMask(MicrogameObject *object, u8 *game,
                                                         int anim, int frame) {
   MaskRow *rows = object->masks[anim][frame].rows;

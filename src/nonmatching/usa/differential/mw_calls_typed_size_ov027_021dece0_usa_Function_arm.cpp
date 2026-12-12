@@ -3,21 +3,27 @@
 #define AttachSpriteWidgetToVector target_020114b0
 #define FillTilemapRange target_02008e20
 #define SetControlVisibility target_0200ea20
+#define gBgLayers target_021a0ad0
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
 #define LoadBgPaletteSlot target_020085c0
 #define SetEntryAnimation target_02011960
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetRect_0203734c target_0203734c
+#define gPalettes target_021a0a6c
+#define gNoCallback target_020bfc00
+#define NNS_G2dTextCanvasInit target_0203734c
 #define DrawOrientedText target_020175e4
+#define gScreens target_020c94f4
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadSceneCharResource target_0200aff0
 #define LoadScreenTilemap target_02009380
 #define GetSpriteTileNumber target_0200aa84
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
+#define gSubBg1 target_021a0b34
+#define gFont target_021a0a38
 #define DestroySceneBuffers target_021df880
 #define InitializeScenePromptControls target_02035678
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadTwoResources target_0200136c
 #define ResetBackgroundLayers target_02009b20
@@ -27,7 +33,7 @@
 #define DrawSpriteText_0203753c target_0203753c
 #define FormatRecordLabelText target_02042e48
 #define GetGraphicsTileBase target_02008ac0
-#define DrawTextDefaultFont target_0208b098
+#define NNS_G2dCharCanvasInitForBG target_0208b098
 #define GetBackgroundMapAddress target_02009d54
 #define NNS_G2dMapScrToCharText target_0208b14c
 #define FormatTwoLineText target_0202d44c
@@ -40,6 +46,7 @@
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetWord31A4 target_0202645c
 #define ShowControlWithParams target_02012198
+#define gMainBg1 target_021a0ae4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -64,7 +71,7 @@ struct Slot {
 extern "C" {
 void DestroySceneBuffers(u8 *);
 void InitializeScenePromptControls(u8 *);
-void DestructSceneBase(u8 *);
+void ResetScreenSettings(u8 *);
 void ApplyDisplaySettings(u8 *);
 void LoadTwoResources(u8 *);
 int GetSpriteShapeSizeIndex(int);
@@ -83,13 +90,13 @@ void AttachChildToVector_02010eb0(u8 *, u8 *);
 void DrawSpriteText_0203753c(u8 *, u8 *, int);
 int GetSpriteTileNumber(u8 *);
 void NNS_G2dCharCanvasInitForOBJ1D(void *, u32, int, int, int);
-void SetRect_0203734c(void *, void *, u8 *, int, int);
+void NNS_G2dTextCanvasInit(void *, void *, u8 *, int, int);
 void DrawOrientedText(void *, int, int, int, int, void *);
 void SetEntryAnimation(u8 *, int, int);
 void FormatRecordLabelText(void *, u8 *, int);
 void SetControlVisibility(u8 *, int);
 int GetGraphicsTileBase(int);
-void DrawTextDefaultFont(void *, int, int, int, int);
+void NNS_G2dCharCanvasInitForBG(void *, int, int, int, int);
 int GetBackgroundMapAddress(int);
 void NNS_G2dMapScrToCharText(int, int, int, int, int, int, int, int);
 void FormatTwoLineText(s8 *, void *);
@@ -104,16 +111,16 @@ void *GetTransferContext_020263b8(void);
 int Transfer_GetWord31A4(void *);
 void ShowControlWithParams(u8 *, int, int, int, int);
 
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_021e3be8[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021e3bf4[];
 extern u8 target_021e3c00[];
 extern u8 target_021e3c0c[];
 extern u8 target_021e3c1c[];
-extern u8 target_021a0ad0[];
-extern u8 target_021a0b34[];
-extern u8 target_021a0ae4[];
+extern u8 gBgLayers[];
+extern u8 gSubBg1[];
+extern u8 gMainBg1[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b0c[];
 extern u8 target_021a0b20[];
@@ -132,9 +139,9 @@ extern u8 target_021e14b4[];
 extern u8 target_021e16f4[];
 extern u8 target_021e1534[];
 extern u8 *target_021cb850;
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 extern u8 target_021a0a30[];
-extern u32 target_020bfc00[];
+extern u32 gNoCallback[];
 extern u8 target_0219f010[];
 }
 
@@ -162,8 +169,8 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
 
     DestroySceneBuffers(a);
     InitializeScenePromptControls(a);
-    DestructSceneBase(target_020c94f4);
-    g = target_020c94f4;
+    ResetScreenSettings(gScreens);
+    g = gScreens;
     W(0x130) = 0;
     W(0x188) = 1;
     W(0x14c) = 0;
@@ -172,30 +179,30 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
     W(0x64) = 1;
     W(0x10) = 0x13;
     W(0x138) = 0x11;
-    ApplyDisplaySettings(target_020c94f4);
+    ApplyDisplaySettings(gScreens);
     LoadTwoResources(target_021e3be8);
-    LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x14) * 0xc, target_021e3bf4, 0);
-    LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x24) * 0xc, target_021e3bf4, 0);
-    LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e3c00, 0);
-    LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e3c00, 0);
+    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x14) * 0xc, target_021e3bf4, 0);
+    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x24) * 0xc, target_021e3bf4, 0);
+    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e3c00, 0);
+    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e3c00, 0);
     LoadCharacterGraphicsFile(0x14, target_021e3c0c, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3c0c, 0, 1);
     LoadSceneCharResource(0x10, target_021e3c1c, 0, 1);
     LoadSceneCharResource(0x20, target_021e3c1c, 0, 1);
-    ResetBackgroundLayers(target_021a0ad0);
-    SetSceneLayerParams(target_021a0b34, 1, 0);
+    ResetBackgroundLayers(gBgLayers);
+    SetSceneLayerParams(gSubBg1, 1, 0);
     for (i = 0; i < 8; i++)
-        target_021a0ad0[0x10 + i * 0x14] = 1;
-    FillTilemapRange(target_021a0ae4, 0);
+        gBgLayers[0x10 + i * 0x14] = 1;
+    FillTilemapRange(gMainBg1, 0);
     FillTilemapRange(target_021a0af8, 0);
     FillTilemapRange(target_021a0b0c, 0);
     FillTilemapRange(target_021a0b20, 0);
-    FillTilemapRange(target_021a0b34, 0);
+    FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
-    LoadScreenTilemap(target_021a0ad0, target_021e3c2c, 0, 0);
+    LoadScreenTilemap(gBgLayers, target_021e3c2c, 0, 0);
     LoadScreenTilemap(target_021a0b20, target_021e3c3c, 0, 0);
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x60] = 1;
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x60] = 1;
     U32(0x24c8) = LoadAndRegisterPaletteFile(a + 0x24d0, target_021e3c4c, 0);
     U32(0x24cc) = LoadAndRegisterTextureFile(a + 0x24d4, target_021e3c58, 0);
     LoadBgPaletteSlot(0x14, 0);
@@ -231,14 +238,14 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
 
     NNS_G2dCharCanvasInitForOBJ1D(&f.buf70, 0x6600000 + (GetSpriteTileNumber(a + 0xc878) << 7), 8, 2, 4);
     f.buf70.vt[1](&f.buf70, 0);
-    SetRect_0203734c(f.buf60, &f.buf70, target_021a0a38, 0, 1);
+    NNS_G2dTextCanvasInit(f.buf60, &f.buf70, gFont, 0, 1);
     (*gp)[0x5a] = 0;
     DrawOrientedText(f.buf60, 0x20, 9, 1, 0x212, (*gp) + 0x48);
     SetEntryAnimation(a + 0xc920, (*gp)[0xa5], 0);
     if ((*gp)[0xa5] == 0) {
         NNS_G2dCharCanvasInitForOBJ1D(&f.buf48, 0x6600000 + (GetSpriteTileNumber(a + 0xcb58) << 7), 8, 4, 4);
         f.buf48.vt[1](&f.buf48, 0);
-        SetRect_0203734c(f.buf38, &f.buf48, target_021a0a30, 0, 2);
+        NNS_G2dTextCanvasInit(f.buf38, &f.buf48, target_021a0a30, 0, 2);
         (*gp)[0x47] = 0;
         FormatRecordLabelText(f.strd4, (*gp) + 0x35, 1);
         DrawOrientedText(f.buf38, 0x20, 0x11, 0xe, 0x412, f.strd4);
@@ -246,9 +253,9 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
     } else {
         SetControlVisibility(a + 0xca90, 0);
     }
-    DrawTextDefaultFont(f.buf20, GetGraphicsTileBase(0x24) + 0x2c00, 0x18, 4, 4);
+    NNS_G2dCharCanvasInitForBG(f.buf20, GetGraphicsTileBase(0x24) + 0x2c00, 0x18, 4, 4);
     NNS_G2dMapScrToCharText(GetBackgroundMapAddress(0x24), 0x18, 4, 5, 0x13, 0x20, 0x160, 0);
-    SetRect_0203734c(f.buf10, f.buf20, target_021a0a38, 0, 1);
+    NNS_G2dTextCanvasInit(f.buf10, f.buf20, gFont, 0, 1);
     (*gp)[0xa3] = 0;
     {
         s8 *name = (s8 *)((*gp) + 0x5b);
@@ -280,8 +287,8 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
     }
     for (i = (*gp)[0x102]; i < 0x18; i++) {
         SetEntryAnimation(a + 0x59b0 + i * 0x170, 0, 2);
-        U32(i * 0x170 + 0x5a1c) = target_020bfc00[0];
-        U32(i * 0x170 + 0x5a20) = target_020bfc00[1];
+        U32(i * 0x170 + 0x5a1c) = gNoCallback[0];
+        U32(i * 0x170 + 0x5a20) = gNoCallback[1];
     }
     SetEntryAnimation(a + 0x2c48, 0, S32(0xd160) << 1);
     RefreshSelectedItemHighlight(a);
@@ -309,6 +316,6 @@ extern "C" void ov027_021dece0_usa_Function(u8 *a)
     target_0219f010[0xec] = 0x3f;
     *(u16 *)(a + 0x8526) = 0xa0;
     ShowControlWithParams(a + 0xd050, 1, 0x10, 1, 1);
-    U32(0xd104) = target_020bfc00[0];
-    U32(0xd108) = target_020bfc00[1];
+    U32(0xd104) = gNoCallback[0];
+    U32(0xd108) = gNoCallback[1];
 }

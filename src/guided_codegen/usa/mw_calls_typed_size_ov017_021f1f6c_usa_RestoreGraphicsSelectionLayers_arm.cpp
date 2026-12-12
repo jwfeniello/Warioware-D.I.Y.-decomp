@@ -8,51 +8,46 @@
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define UpdateFrameIndicator target_021f3720
 #define UpdateGraphicsMenuObjects target_021f3ae8
-#define SetPromptTextFromTable target_02037cb4
-#define PlayGraphicsEditorChangeSound target_021f3434
-#define SwapGraphicsEditorBuffers target_021f1b04
-#define BlitCanvasBrush target_0201308c
-#define SetWidgetPositionX target_0200f5e0
 /* NAMES END */
 typedef unsigned char u8;
-struct Flags {
-  u8 active : 1, rest : 7;
-};
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
 extern u8 gMessageBank[];
-extern int target_021a2c88;
 u8 *GetMessageString(u8 *, int);
-void SetPromptTextImmediate(u8 *, u8 *), SetPromptTextFromTable(u8 *, u8 *, int),
-    PlayGraphicsEditorChangeSound(u8 *), target_021f1f6c(u8 *), SwapGraphicsEditorBuffers(u8 *),
-    BlitCanvasBrush(u8 *, int, int), SetWidgetPositionX(u8 *, int),
-    PlaySoundEffect(u8 *, int), CopyCanvasLayerBuffer(u8 *, u8 *),
-    GetSpriteTileOffsetForEngine(u8 *), UpdateFrameIndicator(u8 *), UpdateGraphicsMenuObjects(u8 *, int);
+void SetPromptTextImmediate(GraphicsEditor *, u8 *), PlaySoundEffect(GraphicsSound *, int),
+    CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source),
+    GetSpriteTileOffsetForEngine(GraphicsTileLayer *), UpdateFrameIndicator(GraphicsEditor *),
+    UpdateGraphicsMenuObjects(GraphicsEditor *, int);
 }
 
-extern "C" void RestoreGraphicsSelectionLayers(u8 *scene) {
-  if (*(int *)(scene + 0x1cd94) != 5)
+/* Puts a lifted selection (tool step 5) back: every frame and its sub
+ * engine copy return to framesWithoutSelection, the state before the selection was
+ * lifted. Shows prompt 0xF0066, turns the selection option buttons on,
+ * buttons[6]-[10] off and buttons[25] on, goes to step 7 and plays
+ * sound 6. */
+extern "C" void RestoreGraphicsSelectionLayers(GraphicsEditor *editor) {
+  if (editor->toolStep != GRAPHICS_STEP_SELECTION_MADE)
     return;
-  scene[0x1cd9e] = 1;
-  scene[0x1cdab] = 0;
-  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0xf0066));
-  for (int i = 0; i < 4; i++) {
-    u8 *work = scene + 0x1ce40 + i * 256;
-    CopyCanvasLayerBuffer(work + *(int *)(scene + 0x1dd40) * 128,
-                    scene + 0x1d6c0 + i * 128);
-    CopyCanvasLayerBuffer(scene + 0x1d440 + i * 128,
-                    work + *(int *)(scene + 0x1dd40) * 128);
-    GetSpriteTileOffsetForEngine(scene + 0x1ce04 + i * 12);
+  editor->canvasChanged = 1;
+  editor->selectionLifted = 0;
+  SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xf0066));
+  for (int i = 0; i < GRAPHICS_CANVAS_FRAMES; i++) {
+    GraphicsCanvas *frame = editor->canvas[i];
+    CopyCanvasLayerBuffer(&frame[editor->canvasBuffer], &editor->framesWithoutSelection[i]);
+    CopyCanvasLayerBuffer(&editor->subCanvas[i], &frame[editor->canvasBuffer]);
+    GetSpriteTileOffsetForEngine(&editor->subLayers[i]);
   }
-  UpdateFrameIndicator(scene);
-  UpdateGraphicsMenuObjects(scene, 0);
-  ((Flags *)(scene + 23140))->active = 1;
-  ((Flags *)(scene + 23512))->active = 1;
-  ((Flags *)(scene + 38900))->active = 0;
-  ((Flags *)(scene + 39268))->active = 0;
-  ((Flags *)(scene + 39636))->active = 0;
-  ((Flags *)(scene + 40004))->active = 0;
-  ((Flags *)(scene + 40372))->active = 0;
-  ((Flags *)(scene + 45892))->active = 1;
-  *(int *)(scene + 0x1cd94) = 7;
-  PlaySoundEffect(scene + 0x2b64, 6);
+  UpdateFrameIndicator(editor);
+  UpdateGraphicsMenuObjects(editor, 0);
+  editor->selectionOptionButtons[0].widget.active = 1;
+  editor->selectionOptionButtons[1].widget.active = 1;
+  editor->buttons[6].active = 0;
+  editor->buttons[7].active = 0;
+  editor->buttons[8].active = 0;
+  editor->buttons[9].active = 0;
+  editor->buttons[10].active = 0;
+  editor->buttons[25].active = 1;
+  editor->toolStep = GRAPHICS_STEP_SELECTION_DONE;
+  PlaySoundEffect(&editor->soundEffects, 6);
 }

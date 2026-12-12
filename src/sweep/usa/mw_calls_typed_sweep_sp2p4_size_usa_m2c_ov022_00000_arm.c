@@ -3,6 +3,7 @@
 #define UpdateRoundIndicators ov022_021e9e08_usa_m2c_sweep_sp2p4_natural_s
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
+#define gPlayMaxLives target_021a2c44
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 
  SetSpriteAnimationIndex();
  SetControlVisibility();
-extern s32 target_021a2c44;
+extern s32 gPlayMaxLives;
 
 void UpdateRoundIndicators(void *arg0) {
     s32 var_r1;
@@ -19,7 +20,7 @@ void UpdateRoundIndicators(void *arg0) {
 
     var_r4 = 0;
     do {
-        if (var_r4 < (s32) target_021a2c44) {
+        if (var_r4 < (s32) gPlayMaxLives) {
             var_r1 = 1;
         } else {
             var_r1 = 0;

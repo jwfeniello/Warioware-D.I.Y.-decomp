@@ -2,8 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08B_021ed480 ov018_021ed480_usa_idavirtual
 /* NAMES END */
-typedef unsigned int u32;
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 
+/* The widget list object at 0x38 (vtable38); only slot 8 is called. */
 struct VirtualInterface0 {
     virtual void method_0();
     virtual void method_1();
@@ -16,8 +18,8 @@ struct VirtualInterface0 {
     virtual void invoke();
 };
 
-extern "C" void  CallMember38Virtual08B_021ed480(void *a1)
+/* Calls virtual slot 8 of the arrangement scene's object at 0x38. */
+extern "C" void CallMember38Virtual08B_021ed480(ArrangementScene *scene)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((VirtualInterface0 *)&scene->vtable38)->invoke();
 }
-

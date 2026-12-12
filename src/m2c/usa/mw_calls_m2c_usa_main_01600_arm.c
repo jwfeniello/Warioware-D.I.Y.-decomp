@@ -1,20 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetScriptSceneResourcesOnInit main_02034c40_usa_m2c
-#define StepMicrogameSimulation main_020348c4_usa_m2c
+#define AdvanceTempoTiming main_020348c4_usa_m2c
 #define ClampInt_02034dec main_02034dec_usa_m2c
-#define ResetScriptSceneResources main_02034e08_usa_m2c
+#define StopTutorialScript main_02034e08_usa_m2c
 #define ResetScriptSceneResourcesOnShutdown main_02034c4c_usa_m2c
 #define InitFramePreviewCanvas main_02035d60_usa_m2c
 #define CallInitializeScenePromptControls main_0203566c_usa_m2c
-#define IsMenuStateIdle main_02034e88_usa_m2c
+#define IsTutorialScriptDone main_02034e88_usa_m2c
 #define InitCanvasSurface target_01ff82f0
 #define SetRect_02035e20 target_02035e20
 #define FreeResourceSlot target_0200c390
 #define gMessageBank target_021a2760
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define FreeHeapLocked target_0200274c
 #define InitializeScenePromptControls target_02035678
+#define gKeyInput target_020c975c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -24,20 +25,20 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  InitCanvasSurface();
- FillBufferRange();
+ FillCanvas();
  FreeHeapLocked();
  FreeResourceSlot();
  target_02034e08();
  InitializeScenePromptControls();
  SetRect_02035e20();
-extern M2C_UNK target_020c975c;
+extern M2C_UNK gKeyInput;
 extern M2C_UNK gMessageBank;
 
 void ResetScriptSceneResourcesOnInit(void) {
     target_02034e08();
 }
 
-void StepMicrogameSimulation(void *arg0, s32 arg1) {
+void AdvanceTempoTiming(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0x18) = 0;
     if ((s32) M2C_FIELD(arg0, s32 *, 0x10) >= 0x7800) {
         M2C_FIELD(arg0, s8 *, 0x18) = 1;
@@ -68,7 +69,7 @@ void ClampInt_02034dec(s32 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void ResetScriptSceneResources(void *arg0) {
+void StopTutorialScript(void *arg0) {
     FreeResourceSlot(&gMessageBank, 0x19);
     if (M2C_FIELD(arg0, s32 *, 0xDC) != -1) {
         FreeResourceSlot(&gMessageBank);
@@ -83,7 +84,7 @@ void ResetScriptSceneResources(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xD4) = 0;
     M2C_FIELD(arg0, s32 *, 0xD8) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(&target_020c975c, s8 *, 0x78) = 1;
+    M2C_FIELD(&gKeyInput, s8 *, 0x78) = 1;
 }
 
 void ResetScriptSceneResourcesOnShutdown(void) {
@@ -110,14 +111,14 @@ void InitFramePreviewCanvas(void *arg0, u32 arg1) {
         InitCanvasSurface(arg0, 8, 8);
         break;
     }
-    FillBufferRange(arg0, 0);
+    FillCanvas(arg0, 0);
 }
 
 void CallInitializeScenePromptControls(void) {
     InitializeScenePromptControls();
 }
 
-s32 IsMenuStateIdle(void *arg0) {
+s32 IsTutorialScriptDone(void *arg0) {
     s32 temp_r1;
     s32 var_r2;
     s32 var_r3;

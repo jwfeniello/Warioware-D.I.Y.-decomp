@@ -4,26 +4,28 @@
 #define RefreshMenuStatPanel target_021eae70
 #define RestartControlAnimation target_0200f274
 #define ResetMenuPanelLayout target_0204263c
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 #define IsValidArchiveHeader target_0202da58
-#define GetMenuEntryStatus target_0202a48c
+#define GetItemStatus target_0202a48c
 #define CanUseSelectedMenuEntry target_021ec65c
 #define StartCursorTransition target_021e63c8
-#define SetMenuEntryStatus target_0202a478
+#define SetItemStatus target_0202a478
 #define SaveData target_020401b0
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 
 extern "C" {
-extern u8 target_021a2d24[], target_021cad24[];
+extern u8 gSaveManager[], gSaveManagerHigh[];
 extern int target_021a2c04, target_021a2be0, target_021a2b94, target_021a2c7c,
     target_021a2cc4;
 extern MemberCallbackRecord target_021ef7c0[];
-int IsValidArchiveHeader(u8 *), GetMenuEntryStatus(u8 *, int, int),
+int IsValidArchiveHeader(u8 *), GetItemStatus(u8 *, int, int),
     CanUseSelectedMenuEntry(u8 *);
 void ActivateButtonAndPlaySound(u8 *, int, int, int, int),
     StartCursorTransition(u8 *, MemberCallbackRecord, int),
-    SetMenuEntryStatus(u8 *, int, int, int), SaveData(u8 *);
+    SetItemStatus(u8 *, int, int, int), SaveData(u8 *);
 }
 struct Flags {
   u8 active : 1, flip : 1, other : 6;

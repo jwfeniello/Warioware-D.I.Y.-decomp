@@ -202,7 +202,22 @@ def definition_params(text, impl):
     return None
 
 
-ARITY = {}  # DS address -> parameter count of the decompiled definition
+ARITY = {}  # (module, DS address) -> parameter count of the decompiled definition
+_ARITY_BY_ADDR = {}
+
+
+def callee_arity(module, addr):
+    """Parameter count of the function a call from `module` reaches at `addr`.
+    Overlays loaded at the same address share addresses, so prefer the
+    caller's own module, then the always-loaded code, then any module when
+    all of them agree."""
+    for key in ((module, addr), ('main', addr), ('itcm', addr)):
+        if key in ARITY:
+            return ARITY[key]
+    counts = _ARITY_BY_ADDR.get(addr, ())
+    return next(iter(counts)) if len(counts) == 1 else None
+
+
 HLE_NAMES = sorted({n for p in (ROOT / 'port/runtime').glob('*.c')
                     for n in re.findall(r'HLE_FN\((\w+)\)', p.read_text(encoding='latin-1')) if n != 'name'})
 
@@ -470,7 +485,7 @@ def widen_params(body, impl):
     return body[:m.end()] + ', '.join(out) + body[end - 1:]
 
 
-def fill_passthrough(prelude, body, own_params, cpp, dropped=None):
+def fill_passthrough(prelude, body, own_params, cpp, dropped=None, module=None):
     """ARM passes r0-r3 through untouched: decompiled code often calls a
     function with fewer arguments than it takes, relying on the caller's own
     arguments still being in those registers. Spell them out."""
@@ -483,7 +498,7 @@ def fill_passthrough(prelude, body, own_params, cpp, dropped=None):
         # not reliable about how many it uses: pass at least four.
         # (C++ sources declare typed prototypes, often in shared headers:
         # there, only fill up to the callee's own parameter count.)
-        known = ARITY.get(int(m.group(1), 16))
+        known = callee_arity(module, int(m.group(1), 16))
         arity = (known if known is not None else 0) if cpp else max(known or 0, 4)
         end = _paren_end(body, m.end() - 1)
         if end < 0:
@@ -527,8 +542,18 @@ def function_unit(f):
         prelude, body = found
     # Aliases (target_XXXXXXXX_aNNN steer MWCC; natively they are the
     # function itself) go first, so every rewrite below sees plain names.
-    alias_decl = re.compile(r'^.*extern [^;]*target_[0-9a-f]{8}_a\d+\(.*\n?', re.M)
-    prelude, body = alias_decl.sub('', prelude), alias_decl.sub('', body)
+    # A declaration can continue over several lines: it ends at its ';'.
+    # At file scope it stays when the plain name is not declared too, and
+    # becomes that declaration once the suffix is removed (code may take the
+    # function's address, which needs a declaration even in C). Inside the
+    # function body it always goes: the argument filling below would treat it
+    # as a call.
+    alias_decl = re.compile(r'^.*extern [^;{]*\b(target_[0-9a-f]{8})_a\d+\([^;]*;.*\n?', re.M)
+    rest = alias_decl.sub('', prelude) + alias_decl.sub('', body)
+
+    def keep_alias(m):
+        return '' if re.search(r'\b' + m.group(1) + r'\b(?!_a)', rest) else m.group(0)
+    prelude, body = alias_decl.sub(keep_alias, prelude), alias_decl.sub('', body)
     prelude = re.sub(r'(target_[0-9a-f]{8})_a\d+', r'\1', prelude)
     body = re.sub(r'(target_[0-9a-f]{8})_a\d+', r'\1', body)
     body = widen_params(body, f.impl)
@@ -536,7 +561,7 @@ def function_unit(f):
     prelude = widen_declarations(prelude)
     own = definition_params(body, f.impl)
     dropped = []
-    prelude, body = fill_passthrough(prelude, body, own if isinstance(own, list) else [], f.path.suffix == '.cpp', dropped)
+    prelude, body = fill_passthrough(prelude, body, own if isinstance(own, list) else [], f.path.suffix == '.cpp', dropped, f.module)
     if dropped and not os.environ.get('PORT_GUESS_ARGS'):
         # The argument lives in a register the C does not say how it was
         # set (r0 often holds something the caller loaded just before):
@@ -645,7 +670,9 @@ def main():
             texts[f.path] = link_view(f.path.read_text(errors='replace'))
         params = definition_params(texts[f.path], f.impl)
         if isinstance(params, list):
-            ARITY.setdefault(f.addr, len(params))
+            ARITY.setdefault((f.module, f.addr), len(params))
+    for (m, a), n in ARITY.items():
+        _ARITY_BY_ADDR.setdefault(a, set()).add(n)
     print('parameter counts:', len(ARITY))
     # Library units: one per (source, version), compiled whole.
     # One object per library source file (the same file is matched under

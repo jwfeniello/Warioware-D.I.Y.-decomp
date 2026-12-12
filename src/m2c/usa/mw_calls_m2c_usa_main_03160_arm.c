@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OSi_ThreadInfo target_021d4680
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
@@ -14,18 +17,18 @@ typedef s32 M2C_UNK;
  target_0207e024();
  target_0207e47c();
  target_02093548();
-extern M2C_UNK target_021d4680;
+extern M2C_UNK OSi_ThreadInfo;
 extern s32 target_0207ef70();
 extern s32 target_0207f034();
 extern s32 target_0207f13c();
 extern u8 target_021cdb44;
 
 void main_0207df4c_usa_m2c(void) {
-    M2C_FIELD(M2C_FIELD(&target_021d4680, void **, 4), s32 *, 0xA4) = 0;
+    M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), s32 *, 0xA4) = 0;
 }
 
 void main_0207df38_usa_m2c(s16 *arg0) {
-    M2C_FIELD(M2C_FIELD(&target_021d4680, void **, 4), s16 **, 0xA4) = arg0;
+    M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), s16 **, 0xA4) = arg0;
 }
 
 s32 main_0207f48c_usa_m2c(void) {
@@ -52,7 +55,7 @@ loop_1:
 }
 
 void main_0207e044_usa_m2c(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xA4) = (s32) M2C_FIELD(M2C_FIELD(&target_021d4680, void **, 4), s32 *, 0xA4);
+    M2C_FIELD(arg0, s32 *, 0xA4) = (s32) M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), s32 *, 0xA4);
 }
 
 void main_0207e540_usa_m2c(s32 arg0, u32 arg1, s32 arg2, u32 arg3, void *arg4, s32 arg5) {

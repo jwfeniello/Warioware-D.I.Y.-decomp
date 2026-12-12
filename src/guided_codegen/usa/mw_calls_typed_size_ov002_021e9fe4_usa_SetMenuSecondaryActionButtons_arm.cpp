@@ -12,6 +12,7 @@
 #define SetWidgetPositionX target_0200f5e0
 #define SetWidgetPositionY target_0200f610
 #define SetAnimationActive target_0200ee2c
+#define gSaveManager target_021a2d24
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -28,7 +29,7 @@ void InitMenuButtonFromLayout(u8 *, u8 *, u8 *), SetControlOffsetYAndRefresh(u8 
 extern "C" {
 extern int target_021a2c04;
 extern u8 target_021f064c[], target_021f068c[], target_021f0070[],
-    target_021f00b0[], target_021a5d24[], target_021a2d24[];
+    target_021f00b0[], target_021a5d24[], gSaveManager[];
 int IsCurrentEntryFlagSet(u8 *), IsValidArchiveHeader(u8 *);
 void SetEntryAnimation(u8 *, int, int), EnableButtonAndRefresh(u8 *),
     CloseControlIfOpen(u8 *);

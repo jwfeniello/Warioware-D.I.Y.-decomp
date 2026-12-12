@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TickMenuEntryBadgeDelay ov002_021e54e0_usa_pair_copies
+#define gNoCallback target_020bfc00
 #define RefreshMenuStatPanel target_021eae70
 /* NAMES END */
 typedef unsigned int u32;
@@ -27,7 +28,7 @@ struct Data_func_ov002_021eae70_arg0 {
     u8 field_2dc52;
     u8 field_2dc53;
 };
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 typedef struct { u32 first, second; } RecoveredPair;
 void RefreshMenuStatPanel(struct Data_func_ov002_021eae70_arg0 *, s32);
 
@@ -45,6 +46,6 @@ void TickMenuEntryBadgeDelay(struct Data_func_ov002_021e54e0_arg0 *arg0, struct 
     if (((u32) (temp_r3_2 << 0x18) >> 0x1F) == 0) {
         RefreshMenuStatPanel((struct Data_func_ov002_021eae70_arg0 *) arg0, 1);
     }
-    *(RecoveredPair *)&arg1->field_5c = *(const RecoveredPair *)&target_020bfc00;
+    *(RecoveredPair *)&arg1->field_5c = *(const RecoveredPair *)&gNoCallback;
 }
 

@@ -1,42 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateOffsetScenePosition ov020_021e1d5c_usa_UpdateOffsetScenePosition
+#define StepPlayTimeUp ov020_021e1d5c_usa_UpdateOffsetScenePosition
 #define UpdateMicrogameInputAndSimulation target_01ffae8c
-#define SetControlVisibility target_0200ea20
-#define SetSceneTrackPitch target_021e41c4
-#define StartSceneRound target_021e3cc0
-#define UpdatePaletteCycleAnimation target_021e45ac
-#define ScalePaletteColors target_02007d10
 /* NAMES END */
+#include "wwdiy/microgame_play.h"
+extern "C" void UpdateMicrogameInputAndSimulation(MicrogameRuntime *);
 
-#include "src/guided_codegen/usa/ov020_scene_step.h"
-typedef unsigned char u8;
-extern "C" {
-extern int target_020c0b70;
-void UpdateMicrogameInputAndSimulation(u8 *), SetControlVisibility(u8 *, int), SetSceneTrackPitch(u8 *),
-    StartSceneRound(u8 *), UpdatePaletteCycleAnimation(u8 *, int),
-    ScalePaletteColors(u8 *, int, int, int, int);
-extern u8 target_021a0a6c[], target_021a0a84[], target_021a0a78[],
-    target_021a0a90[];
-}
-extern "C" void
-UpdateOffsetScenePosition(SceneStepObject *obj) {
-  u8 *self = (u8 *)obj;
-  if (self[0x411d8]) {
-    obj->slot78();
+/* Step PLAY_STEP_TIME_UP: the PLAY_TIME_UP_TICKS after the microgame's time
+ * ran out, during which it keeps running. Runs updateTimeUp with the time
+ * since then, then moves on to PLAY_STEP_RESULT and calls onResult. */
+extern "C" void StepPlayTimeUp(MicrogamePlayScene *scene) {
+  MicrogamePlay *play = PLAY(scene);
+  if (play->paused) {
+    scene->whilePaused();
     return;
   }
-  (*(int *)(self + 0x411e4)) += (target_020c0b70 << 12) / 120;
-  int delta =
-      (*(int *)(self + 0x411e4)) - ((*(int *)(self + 0x41200) + 120) << 12);
-  if (delta >= 0x5000) {
-    {
-      ScenePoint p = {target_021e77e0.positions[6].x,
-                      target_021e77e0.positions[6].y - 112};
-      *(ScenePoint *)(self + 0x2760) = p;
-    }
-    obj->slot56();
+  play->time += PLAY_TICKS_PER_FRAME(gPlayTempo);
+  int time = play->time - ((play->playLength + PLAY_INTRO_TICKS) << 12);
+  if (time >= PLAY_TIME_UP_TICKS * PLAY_TICK) {
+    PLAY_SET_CALLBACK(play->stepList.step, PLAY_STEP_RESULT);
+    scene->onResult();
   } else {
-    obj->slot55(delta);
+    scene->updateTimeUp(time);
   }
-  UpdateMicrogameInputAndSimulation(self + 0xd640);
+  UpdateMicrogameInputAndSimulation(&play->runtime);
 }

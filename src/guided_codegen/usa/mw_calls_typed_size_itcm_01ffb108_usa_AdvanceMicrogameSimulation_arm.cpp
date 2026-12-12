@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceMicrogameSimulation itcm_01ffb108_usa_AdvanceMicrogameSimulation
+#define AdvanceTempoTiming target_020348c4
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
@@ -10,7 +11,7 @@
 #define UpdateAllMicrogameObjects target_01ffc2a0
 #define DrawMicrogameObjectFrame target_01ffdbdc
 #define UpdateAttachedObjectPositions target_01ffd420
-#define StepMicrogameSimulation target_020348c4
+#define StepMicrogameSimulation AdvanceTempoTiming
 extern "C" {
 int IsMicrogameTimeUp(MicrogameRuntime *), _s32_div_f(int, int);
 void RunMicrogameObjectRules(MicrogameRuntime *, int first),

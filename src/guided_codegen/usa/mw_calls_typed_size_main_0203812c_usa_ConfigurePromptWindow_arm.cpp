@@ -2,7 +2,9 @@
 #define ConfigurePromptWindow_0203812c main_0203812c_usa_ConfigurePromptWindow
 #define G2_GetBG1CharPtr target_02091228
 #define DrawPromptWindowText target_02037ebc
+#define gFont target_021a0a38
 #define SetControlVisibility target_0200ea20
+#define gSceneSteps target_020c1478
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_setup.h"
@@ -22,10 +24,10 @@ extern "C" void ConfigurePromptWindow_0203812c(
   if (message)
     DrawPromptWindowText(*(u8 **)(scene + 0x14c), *(unsigned short *)(scene + 0x13c),
                     *(unsigned short *)(scene + 0x13e), message, tiles,
-                    target_021a0a38, *(int *)(scene + 0x190));
+                    gFont, *(int *)(scene + 0x190));
   SetControlVisibility(scene + 0x19c, 1);
   *(int *)(scene + 0x1a8) = 0;
-  MemberCallbackRecord opening = target_020c1478[34];
+  MemberCallbackRecord opening = gSceneSteps[34];
   opening.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)(scene + 0x1f8) = opening;
   PlaySoundEffect(scene + 0x120, *(short *)(scene + 0x194));

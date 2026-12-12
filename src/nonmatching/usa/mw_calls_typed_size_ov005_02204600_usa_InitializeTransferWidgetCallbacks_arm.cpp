@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define __sinit_ov005_02204600 ov005_02204600_usa_InitializeTransferWidgetCallbacks
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #pragma always_inline on
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_020bfc00[];
+extern MemberCallbackRecord gNoCallback[];
 extern MemberCallbackRecord target_02204fa0[];
 extern MemberCallbackRecord target_02205fa0[];
 extern MemberCallbackRecord target_02206794[];
@@ -29,12 +30,12 @@ static inline void setAdjusted(MemberCallbackRecord *d, const MemberCallbackReco
 }
 
 extern "C" void __sinit_ov005_02204600() {
-  *(MemberCallbackRecord *)((u8 *)target_02206c38 + 24) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02206c38 + 88) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02206c38 + 152) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02206928 + 24) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02206928 + 88) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02206cf8 + 24) = target_020bfc00[0];
+  *(MemberCallbackRecord *)((u8 *)target_02206c38 + 24) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02206c38 + 88) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02206c38 + 152) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02206928 + 24) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02206928 + 88) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02206cf8 + 24) = gNoCallback[0];
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02206cf8 + 88), &target_02204fa0[132]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02206cf8 + 152), &target_02204fa0[119]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 24), &target_02204fa0[267]);
@@ -60,8 +61,8 @@ extern "C" void __sinit_ov005_02204600() {
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 1304), &target_02205fa0[144]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 1368), &target_02204fa0[329]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 1432), &target_02205fa0[65]);
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 24) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 88) = target_020bfc00[0];
+  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 24) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 88) = gNoCallback[0];
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 152), &target_02204fa0[200]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 216), &target_02204fa0[371]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 280), &target_02204fa0[20]);
@@ -73,24 +74,24 @@ extern "C" void __sinit_ov005_02204600() {
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 664), &target_02204fa0[104]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 728), &target_02204fa0[273]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 792), &target_02204fa0[67]);
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 856) = target_020bfc00[0];
+  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 856) = gNoCallback[0];
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 920), &target_02204fa0[98]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 984), &target_02204fa0[95]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 1048), &target_02204fa0[321]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 1112), &target_02205fa0[107]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 1176), &target_02204fa0[270]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 1240), &target_02204fa0[96]);
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1304) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1368) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1432) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1496) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1560) = target_020bfc00[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1624) = target_020bfc00[0];
+  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1304) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1368) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1432) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1496) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1560) = gNoCallback[0];
+  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1624) = gNoCallback[0];
   setAdjusted((MemberCallbackRecord *)((u8 *)target_022069a8 + 24), &target_02204fa0[272]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_022069a8 + 88), &target_02204fa0[97]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02206a28 + 24), &target_02204fa0[264]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02206a28 + 88), &target_02204fa0[93]);
-  *(MemberCallbackRecord *)((u8 *)target_02206814 + 24) = target_020bfc00[0];
+  *(MemberCallbackRecord *)((u8 *)target_02206814 + 24) = gNoCallback[0];
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02206794 + 24), &target_02204fa0[120]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_022067d4 + 24), &target_02204fa0[316]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02206db8 + 24), &target_02204fa0[261]);
@@ -105,7 +106,7 @@ extern "C" void __sinit_ov005_02204600() {
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 408), &target_02205fa0[123]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 472), &target_02204fa0[107]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 536), &target_02204fa0[79]);
-  *(MemberCallbackRecord *)((u8 *)target_02207630 + 600) = target_020bfc00[0];
+  *(MemberCallbackRecord *)((u8 *)target_02207630 + 600) = gNoCallback[0];
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 664), &target_02204fa0[82]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 728), &target_02204fa0[61]);
   setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 792), &target_02204fa0[278]);

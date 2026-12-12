@@ -11,7 +11,7 @@
 #define DestructTextPanel target_02046c20
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
-#define DestructSceneControlBaseMembers target_0203553c
+#define DestructSceneBase target_0203553c
 #define DestructInstrumentPickerPanel target_021e0a34
 #define ReleaseSongArrangementResources target_021eeb3c
 #define OperatorDelete_02002878 target_02002878
@@ -34,7 +34,7 @@ s32 DestroyMemberAt20(void *);
 s32 DestructWidget_02012898(void *);
 void * DestructImageBuffer(void *);
 void * DestructImageBufferC(void *);
-void * DestructSceneControlBaseMembers(void *, void *);
+void * DestructSceneBase(void *, void *);
 void * DestructInstrumentPickerPanel(void *);
 void OperatorDelete_02002878(void *);
 void DestroyArray(void *, s32, s32, void *);
@@ -53,12 +53,12 @@ ArrangementScene *DestructSongArrangementScene(ArrangementScene *scene) {
     DestructWidget_02012898(&scene->widget1BD60);
     DestroySoundHandle(&scene->sound1BD44);
     DestroyMemberAt20(scene->listControl + 0x24);
-    DestroyArray(scene->widgets1B104, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->list1B02C);
-    DestroyArray(scene->widgets1A4AC, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->list1A3D4);
-    DestroyArray(scene->widgets19124, 0xD, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->list1904C);
+    DestroyArray(scene->panPicker, 8, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->panPickerList);
+    DestroyArray(scene->volumePicker, 8, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->volumePickerList);
+    DestroyArray(scene->trackPicker, 0xD, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->trackPickerList);
     DestroyArray(scene->timeDigits, 6, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(&scene->timeDigitList);
     DestroyArray(scene->beatMarks, 0x3B, 0x170, DestructWidget_02012898);
@@ -73,12 +73,12 @@ ArrangementScene *DestructSongArrangementScene(ArrangementScene *scene) {
     DestructWidgetList_02012908(&scene->listC64C);
     DestroyArray(scene->widgetsC1FC, 3, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(&scene->listC124);
-    DestroyArray(scene->widgetsBE44, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listBD6C);
-    DestroyArray(scene->widgetsB91C, 3, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listB844);
-    DestroyArray(scene->widgetsAFA4, 6, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listAECC);
+    DestroyArray(scene->blankSlotButtons, 2, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->blankSlotMenu);
+    DestroyArray(scene->usedSlotButtons, 3, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->usedSlotMenu);
+    DestroyArray(scene->songSettings, 6, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->songSettingsList);
     DestroyArray(scene->widgetsA90C, 4, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(&scene->listA834);
     DestructInstrumentPickerPanel(&scene->picker);
@@ -92,7 +92,7 @@ ArrangementScene *DestructSongArrangementScene(ArrangementScene *scene) {
     DestructImageBufferC(&scene->images[1]);
     DestructImageBufferC(&scene->images[0]);
     DestructImageBuffer(scene->image24D8);
-    DestructSceneControlBaseMembers(scene, &target_0220a600);
+    DestructSceneBase(scene, &target_0220a600);
     return scene;
 }
 
@@ -107,12 +107,12 @@ ArrangementScene *DeleteSongArrangementScene(ArrangementScene *scene) {
     DestructWidget_02012898(&scene->widget1BD60);
     DestroySoundHandle(&scene->sound1BD44);
     DestroyMemberAt20(scene->listControl + 0x24);
-    DestroyArray(scene->widgets1B104, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->list1B02C);
-    DestroyArray(scene->widgets1A4AC, 8, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->list1A3D4);
-    DestroyArray(scene->widgets19124, 0xD, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->list1904C);
+    DestroyArray(scene->panPicker, 8, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->panPickerList);
+    DestroyArray(scene->volumePicker, 8, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->volumePickerList);
+    DestroyArray(scene->trackPicker, 0xD, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->trackPickerList);
     DestroyArray(scene->timeDigits, 6, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(&scene->timeDigitList);
     DestroyArray(scene->beatMarks, 0x3B, 0x170, DestructWidget_02012898);
@@ -127,12 +127,12 @@ ArrangementScene *DeleteSongArrangementScene(ArrangementScene *scene) {
     DestructWidgetList_02012908(&scene->listC64C);
     DestroyArray(scene->widgetsC1FC, 3, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(&scene->listC124);
-    DestroyArray(scene->widgetsBE44, 2, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listBD6C);
-    DestroyArray(scene->widgetsB91C, 3, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listB844);
-    DestroyArray(scene->widgetsAFA4, 6, 0x170, DestructWidget_02012898);
-    DestructWidgetList_02012908(&scene->listAECC);
+    DestroyArray(scene->blankSlotButtons, 2, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->blankSlotMenu);
+    DestroyArray(scene->usedSlotButtons, 3, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->usedSlotMenu);
+    DestroyArray(scene->songSettings, 6, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(&scene->songSettingsList);
     DestroyArray(scene->widgetsA90C, 4, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(&scene->listA834);
     DestructInstrumentPickerPanel(&scene->picker);
@@ -146,7 +146,7 @@ ArrangementScene *DeleteSongArrangementScene(ArrangementScene *scene) {
     DestructImageBufferC(&scene->images[1]);
     DestructImageBufferC(&scene->images[0]);
     DestructImageBuffer(scene->image24D8);
-    DestructSceneControlBaseMembers(scene, &target_0220a600);
+    DestructSceneBase(scene, &target_0220a600);
     OperatorDelete_02002878(scene);
     return scene;
 }

@@ -1,12 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdatePhaseMeterDisplay ov021_021ec054_usa_Function
+#define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define LoadTileResourceAt target_02008fac
+#define FX_SinCosTable_ target_020ba9c0
 #define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
 #define CopyTilemapRectangle target_0200906c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define ConfigureSceneBackgroundBanks target_021ece94
 #define UpdateStageLayerBlendAndVisibility target_021ed0b4
 #define SetLayerBlendAlpha target_021ed220
@@ -21,10 +23,10 @@ extern "C" {
 int _s32_div_f(int num, int den);
 void SetControlVisibility(void *obj, int on);
 void SetSpriteAnimationIndex(void *anim, int id);
-void CopyTilesWithDefault(void *p, int id, int a);
+void QueueCanvasToVram(void *p, int id, int a);
 void LoadTileResourceAt(void *ctx, int a, void *data);
 void CopyTilemapRectangle(void *ctx, int a, int b, int c, int d, void *data, int e, int g);
-void ApplySpriteIfEnabled(void *p, int v);
+void PlaySoundIfEnabled(void *p, int v);
 void ConfigureSceneBackgroundBanks(void *o);
 void UpdateStageLayerBlendAndVisibility(void *o, void *p, int d);
 void SetLayerBlendAlpha(void *o, int v);
@@ -42,11 +44,11 @@ struct G94 {
     u8 pad3[0x1f0 - 0x1cc];
     s32 f1f0;
 };
-extern G94 target_020c94f4;
+extern G94 gScreens;
 extern u8 target_021a0af8[];
 extern u8 target_021a0b0c[];
 extern u8 target_021a0b48[];
-extern s16 target_020ba9c0[];
+extern s16 FX_SinCosTable_[];
 }
 
 #define O32(off) (*(s32 *)(o + (off)))
@@ -74,12 +76,12 @@ extern "C" int UpdatePhaseMeterDisplay(u8 *o, s32 t)
             ON(0x42a08, 1);
             ON(0x42b78, 1);
             ON(0x42ce8, 1);
-            target_020c94f4.f138 &= ~8;
-            CopyTilesWithDefault(o + 0x4232c, 0x16, 0);
+            gScreens.f138 &= ~8;
+            QueueCanvasToVram(o + 0x4232c, 0x16, 0);
             LoadTileResourceAt(target_021a0af8, 0, o + 0x423f4);
-            CopyTilesWithDefault(o + 0x42354, 0x17, 0);
+            QueueCanvasToVram(o + 0x42354, 0x17, 0);
             LoadTileResourceAt(target_021a0b0c, 0, o + 0x42408);
-            CopyTilesWithDefault(o + 0x4237c, 0x26, 0);
+            QueueCanvasToVram(o + 0x4237c, 0x26, 0);
             LoadTileResourceAt(target_021a0b48, 0, o + 0x4241c);
             break;
         case 2:
@@ -95,13 +97,13 @@ extern "C" int UpdatePhaseMeterDisplay(u8 *o, s32 t)
             ON(0x42b78, 0);
             ON(0x42ce8, 0);
             ON(0x42e58, 0);
-            CopyTilesWithDefault(o + 0x423a4, 0x16, 0);
+            QueueCanvasToVram(o + 0x423a4, 0x16, 0);
             CopyTilemapRectangle(target_021a0af8, 0, 0, 0x20, 0x21, o + 0x42430, 0, 0x19);
-            CopyTilesWithDefault(o + 0x423a4, 0x26, 0);
+            QueueCanvasToVram(o + 0x423a4, 0x26, 0);
             LoadTileResourceAt(target_021a0b48, 0, o + 0x42430);
             break;
         case 4:
-            ApplySpriteIfEnabled(o + 0x411c8, 0x1bd);
+            PlaySoundIfEnabled(o + 0x411c8, 0x1bd);
             ON(0x42fc8, 1);
             break;
         case 5:
@@ -134,10 +136,10 @@ extern "C" int UpdatePhaseMeterDisplay(u8 *o, s32 t)
         break;
     case 3: {
         s32 v = 0x60 - d / 2;
-        target_020c94f4.f1f0 = v;
+        gScreens.f1f0 = v;
         if (v < 0)
-            target_020c94f4.f1f0 = 0;
-        target_020c94f4.f0c8 = target_020c94f4.f1f0;
+            gScreens.f1f0 = 0;
+        gScreens.f0c8 = gScreens.f1f0;
         break;
     }
     case 4:
@@ -155,16 +157,16 @@ extern "C" int UpdatePhaseMeterDisplay(u8 *o, s32 t)
     a = (ang >> 4) * 2;
     s32 t1 = MathOp208f764ThenConvert(scale % 0x10000);
     s32 sn, c;
-    s32 vc = target_020ba9c0[a + 1];
-    s32 vs = target_020ba9c0[a];
+    s32 vc = FX_SinCosTable_[a + 1];
+    s32 vs = FX_SinCosTable_[a];
     c = vc * t1;
     sn = vs * t1;
     c >>= 12;
     sn >>= 12;
-    target_020c94f4.f1bc = c;
-    target_020c94f4.f1c0 = sn;
-    target_020c94f4.f1c4 = -sn;
-    target_020c94f4.f1c8 = c;
+    gScreens.f1bc = c;
+    gScreens.f1c0 = sn;
+    gScreens.f1c4 = -sn;
+    gScreens.f1c8 = c;
     if (f > 0x384)
         ret = 1;
     return ret;

@@ -1,25 +1,42 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupScrolledPanelSlideB ov019_0220323c_usa_two_points
-#define SetControlPositionAndRefresh target_0200ef44
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define gScreens target_020c94f4
+#define SetControlPositionAndRefresh target_0200ef44
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-extern int target_020c94f4,target_0220b5e0;
-extern void SetControlPositionAndRefresh(),MoveWidgetToAbsolutePositionAlt();
+/* Background layer settings; +0xB4 is the main-screen scroll x. */
+extern int gScreens;
+#define MAIN_SCROLL_X (*(s32 *)((u8 *)&gScreens + 0xb4))
+/* The editor's member callbacks (8 bytes each). */
+extern EditorCallback target_0220b5e0[];
+extern void SetControlPositionAndRefresh(EditorPanel *, s16 x, s16 y),
+    MoveWidgetToAbsolutePositionAlt(EditorPanel *, s16 x, s16 y, int, int);
+/* A callback taken from the table is made a member of the scene control
+ * at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */
+#define THIS_ADJUSTMENT 0x70
 
-void SetupScrolledPanelSlideB(void *actor, void *p){struct Point {s32 x,y;} first,second;
-s16 y=(s16)-M2C_FIELD(&target_020c94f4,s32 *,0xb4); s16 x=(s16)(-M2C_FIELD(actor,s32 *,0x2b85c)*8);
-SetControlPositionAndRefresh(p,y,x);MoveWidgetToAbsolutePositionAlt(p,-256,x,7,2);
-first.x=M2C_FIELD(&target_0220b5e0,s32 *,1928);
-first.y=M2C_FIELD(&target_0220b5e0,s32 *,1932)-0x70;
-*(struct Point*)((u8*)p+92)=first;
-second.x=M2C_FIELD(&target_0220b5e0,s32 *,368);
-second.y=M2C_FIELD(&target_0220b5e0,s32 *,372)-0x70;
-*(struct Point*)((u8*)p+180)=second;
+/* Starts sliding `panel` out to the left: puts it at x = -(main-screen
+ * scroll x), at the list scroll (y = -listScrollTarget x 8), and moves it
+ * to x = -256 (MoveWidgetToAbsolutePositionAlt arguments 7, 2). Its
+ * onUpdate becomes callback 241 and its onFinish callback 46. */
+void SetupScrolledPanelSlideB(MicrogameEditor *editor, EditorPanel *panel) {
+    EditorCallback onUpdate, onFinish;
+    s16 x = (s16)-MAIN_SCROLL_X;
+    s16 y = (s16)(-editor->listScrollTarget * 8);
+
+    SetControlPositionAndRefresh(panel, x, y);
+    MoveWidgetToAbsolutePositionAlt(panel, -256, y, 7, 2);
+    onUpdate.words[0] = target_0220b5e0[241].words[0];
+    onUpdate.words[1] = target_0220b5e0[241].words[1] - THIS_ADJUSTMENT;
+    panel->onUpdate = onUpdate;
+    onFinish.words[0] = target_0220b5e0[46].words[0];
+    onFinish.words[1] = target_0220b5e0[46].words[1] - THIS_ADJUSTMENT;
+    panel->onFinish = onFinish;
 }

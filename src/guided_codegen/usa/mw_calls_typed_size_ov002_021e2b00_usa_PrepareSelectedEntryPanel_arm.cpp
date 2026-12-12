@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PrepareSelectedEntryPanel ov002_021e2b00_usa_PrepareSelectedEntryPanel
+#define gSaveManager target_021a2d24
 #define ConfigureRecordMenuActions target_021e97e8
 #define SetEntryAnimation target_02011960
 #define SetBgLayersVisibility_021ecc44 target_021ecc44
@@ -17,7 +18,7 @@ struct Flags {
 };
 extern "C" {
 extern int target_021a2c60;
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 extern MemberCallbackRecord target_021ef7c0[];
 void ConfigureRecordMenuActions(u8 *, int, int), SetEntryAnimation(u8 *, int, int),
     SetBgLayersVisibility_021ecc44(u8 *, int), RestartControlAnimation(u8 *, int),
@@ -42,7 +43,7 @@ extern "C" void PrepareSelectedEntryPanel(u8 *scene) {
   }
   scene[0x2ea1c] = 0;
   SetBgLayersVisibility_021ecc44(scene, 0);
-  u8 *data = target_021a2d24 + 0x3000;
+  u8 *data = gSaveManager + 0x3000;
   if (data && IsValidArchiveHeader(data)) {
     RestartControlAnimation(scene + 0xfebc, 1);
     MemberCallbackRecord p = target_021ef7c0[115];

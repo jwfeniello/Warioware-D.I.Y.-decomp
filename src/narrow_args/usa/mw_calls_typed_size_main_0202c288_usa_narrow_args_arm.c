@@ -1,29 +1,31 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ProcessDeviceEntryAndWait main_0202c288_usa_narrow_args
+#define SaveCreationToSlotAndWait main_0202c288_usa_narrow_args
 #define WaitForDeviceWorker target_02007580
 #define SetGroupAndFindUnused target_0202c4b0
 #define WriteSaveRecordToCard target_0202c600_a2662840387
 #define ReadSaveBlock target_0202c4e0_a3197533978
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/save.h"
 
-extern s32 target_0219f920;
-s32 SetGroupAndFindUnused(void *, s32);
-void WaitForDeviceWorker(void *);
+#define gBackupDevice target_0219f920  /* cartridge backup (save) device */
+extern int gBackupDevice;
+int SetGroupAndFindUnused(SaveManager *manager, int kind);
+void WaitForDeviceWorker(int *device);
 
-void ProcessDeviceEntryAndWait(s32 *arg0, s32 arg1, s32 arg2) {
-    extern void WriteSaveRecordToCard(void *, s32, s32, s32, s32);
-    extern void ReadSaveBlock(void *, s32);
-    s32 outgoing_0;
+/* Stores the creation being written (SaveManager.writeRecord) in a free
+ * cartridge block of kind `kind` and puts it in slot `slot`, waiting for the
+ * device after each step. Does nothing when every id is taken. */
+void SaveCreationToSlotAndWait(SaveManager *manager, int kind, int slot) {
+    /* Declared here with five arguments; the routine uses three. */
+    extern void WriteSaveRecordToCard(SaveManager *, int, int, int, int);
+    /* Starts the device thread on the free block (probably clearing it). */
+    extern void ReadSaveBlock(SaveManager *, int);
 
-    if (SetGroupAndFindUnused(arg0, arg1) != 0) {
-        ReadSaveBlock(arg0, arg1);
-        WaitForDeviceWorker(&target_0219f920);
-        outgoing_0 = 0;
-        WriteSaveRecordToCard(arg0, arg1, arg2, 0, outgoing_0);
-        WaitForDeviceWorker(&target_0219f920);
+    if (SetGroupAndFindUnused(manager, kind) != 0) {
+        ReadSaveBlock(manager, kind);
+        WaitForDeviceWorker(&gBackupDevice);
+        WriteSaveRecordToCard(manager, kind, slot, 0, 0);
+        WaitForDeviceWorker(&gBackupDevice);
     }
 }
-

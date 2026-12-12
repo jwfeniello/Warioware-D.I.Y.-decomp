@@ -3,57 +3,36 @@
 #define DrawPromptWindowText main_02037ebc_usa_ast
 #define DrawCenteredTaggedText target_0200bea0_a7
 #define HandleResourceChunk1A target_0200b8a0
-#define SetRect_0203734c target_0203734c_a5
-#define DrawTextDefaultFont target_0208b098_a5
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/scene.h"
 
-typedef unsigned int uint;
-typedef unsigned short ushort;
-typedef int bool;
-typedef int code();
-
-struct Data_DrawCenteredTaggedText_arg0_field4_field0 {
-    u8 padding_0[8];
-    u32 field_8;
-};
-struct Data_DrawCenteredTaggedText_arg0 {
-    u8 padding_0[4];
-    struct Data_DrawCenteredTaggedText_arg0_field4_field0 ** field_4;
-};
-struct Data_DrawTextDefaultFont_arg0 {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u8 field_c;
-    u8 padding_d[3];
-    u32 field_10;
-    u32 field_14;
-};
-struct Data_SetRect_0203734c_arg0 {
-    u32 field_0;
-    u8 padding_4[8];
-    u32 field_c;
-};
-extern s32 DrawCenteredTaggedText(struct Data_DrawCenteredTaggedText_arg0 *, s32, s32, s32, s32, M2C_UNK *, s32);
+/* (canvas, centre x, y, colour, message, tag callback, its argument): draws
+ * a message centred on x; returns its left edge. */
+extern int DrawCenteredTaggedText(SceneTextCanvas *, int, int, int, int, void *, int);
+/* The tag callback of the message drawing. */
 extern void HandleResourceChunk1A();
-extern void SetRect_0203734c(struct Data_SetRect_0203734c_arg0 *, M2C_UNK *, M2C_UNK *, s32, s32);
-extern void DrawTextDefaultFont(struct Data_DrawTextDefaultFont_arg0 *, s32, s32, s32, s32);
+/* NNS_G2dTextCanvasInit: (text canvas, character canvas, font, spacing x, y). */
+extern void target_0203734c_a5(SceneTextCanvas *, SceneCharCanvas *, void *, int, int);
+/* NNS_G2dCharCanvasInitForBG: (canvas, characters, width, height, colour
+ * bits). */
+extern void target_0208b098_a5(SceneCharCanvas *, void *, int, int, int);
+/* The character canvas methods: [1] clears the canvas to a colour. */
+typedef void (*CanvasMethod)(SceneCharCanvas *, int);
 
-void DrawPromptWindowText(int arg0, ushort arg1, ushort arg2, int arg3, int *arg4, int *arg5, int arg6)
+#define TEXT_COLOR_BITS 4
+#define LINE_SPACING 4
+
+/* Draws a prompt message into `characters` (width x height BG
+ * characters): clears them to `background` and draws `message` with
+ * `font`, centred, at y top + 1, colour 1 (ConfigurePromptWindow passes
+ * SceneBase.textTop, textWidth, textHeight and textBackground). */
+void DrawPromptWindowText(int top, unsigned short width, unsigned short height, int message,
+                          int *characters, int *font, int background)
 {
-  struct Data_DrawTextDefaultFont_arg0 DStack_2c;
-  struct Data_SetRect_0203734c_arg0 DStack_3c;
-  int iStack_14;
-  iStack_14 = arg3;
-  DrawTextDefaultFont(&DStack_2c, (int) arg4, (uint) arg1, (uint) arg2, 4);
-  SetRect_0203734c(&DStack_3c, (int *) (&DStack_2c), arg5, 0, 4);
-  iStack_14 = ((uint) arg1) * 8;
-  (*(*((code **) (DStack_2c.field_14 + 4))))(&DStack_2c, arg6);
-  DrawCenteredTaggedText((struct Data_DrawCenteredTaggedText_arg0 *) (&DStack_3c), iStack_14 / 2, arg0 + 1, 1, arg3, (int *) HandleResourceChunk1A, 0);
-  return;
+  SceneCharCanvas canvas;
+  SceneTextCanvas text;
+  target_0208b098_a5(&canvas, characters, width, height, TEXT_COLOR_BITS);
+  target_0203734c_a5(&text, &canvas, font, 0, LINE_SPACING);
+  ((CanvasMethod *) canvas.methods)[1](&canvas, background);
+  DrawCenteredTaggedText(&text, width * 8 / 2, top + 1, 1, message, (void *) HandleResourceChunk1A, 0);
 }
-

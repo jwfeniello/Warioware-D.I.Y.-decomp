@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneControls_021e5714 ov018_021e5714_usa_UpdateSceneControls
+#define HandleNoteEditorPauseButton ov018_021e5714_usa_UpdateSceneControls
 #define SetMasterVolume target_0200620c
 #define SetControlVisibility target_0200ea20
 #define StopSoundStreamIfActive target_020183dc
@@ -9,38 +9,45 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
+#include "wwdiy/music_editor.h"
 extern "C" {
 extern u8 target_020ca010[];
 extern u8 target_021a2b3c[];
-extern u8 target_02207820[];
+extern MemberCallbackRecord target_02207820[];
 void SetMasterVolume(u8 *, int, int);
-void SetControlVisibility(u8 *, int);
+void SetControlVisibility(void *, int);
 void StopSoundStreamIfActive(u8 *);
-void AnimatePromptTextFromTable(u8 *, u8 *, int, int);
-void UpdatePlayheadSprites(u8 *);
-void MuteSoundChannels(u8 *);
+void AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int);
+void UpdatePlayheadSprites(NoteEditor *);
+void MuteSoundChannels(NoteEditor *);
 }
-extern "C" void UpdateSceneControls_021e5714(u8 *editor,
-                                                       u8 *control) {
-  ActivateButtonAndPlaySound(editor, control, 1, 1, 2);
-  AnimatePromptTextFromTable(editor, control, 1, 0);
+
+/* Probably the pause button of the note editor: sets playState to 2,
+ * gives the button table entry 42 as its callback6C, clears imageF4 of
+ * widgets1A84C[1] and overview[2], hides widgets1AC04[0], marks the overview playhead (bit 2 of
+ * overview[2].motionFlags), mutes the tracks and, with the microphone
+ * tool, stops the sound stream and restores the master volume. The
+ * picker's demo phrase is enabled again. */
+extern "C" void HandleNoteEditorPauseButton(NoteEditor *editor,
+                                             MusicWidget *button) {
+  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)button, 1, 1, 2);
+  AnimatePromptTextFromTable(editor, button, 1, 0);
   {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_02207820 + 0x150);
+    MemberCallbackRecord callback = target_02207820[42];
     callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(control + 0x6c) = callback;
+    *(MemberCallbackRecord *)&button->callback6C = callback;
   }
-  *(int *)(editor + 0x2b740) = 2;
-  *(int *)(editor + 0x1aab0) = 0;
-  SetControlVisibility(editor + 0x1ac04, 0);
-  *(u8 *)(editor + 0x6520) = (*(u8 *)(editor + 0x6520) | 4);
-  *(int *)(editor + 0x65e8) = 0;
+  editor->playState = 2;
+  editor->widgets1A84C[1].imageF4 = 0;
+  SetControlVisibility(&editor->widgets1AC04[0], 0);
+  editor->overview[2].motionFlags = (editor->overview[2].motionFlags | 4);
+  editor->overview[2].imageF4 = 0;
   UpdatePlayheadSprites(editor);
   MuteSoundChannels(editor);
-  if (*(short *)(editor + 0x26c2) == 3) {
-    StopSoundStreamIfActive(editor + 0x2bf78);
+  if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
+    StopSoundStreamIfActive(editor->micInput);
     SetMasterVolume(target_020ca010, 127, 1);
-    *(u8 *)(target_021a2b3c + 0x5) = (*(u8 *)(target_021a2b3c + 0x5) & ~32);
+    target_021a2b3c[0x5] = (target_021a2b3c[0x5] & ~32);
   }
-  *(u8 *)(editor + 0x2b72a) = (*(int *)(editor + 0x2b740) != 1 ? 1 : 0);
+  editor->picker.demoPlaying = (editor->playState != 1 ? 1 : 0);
 }

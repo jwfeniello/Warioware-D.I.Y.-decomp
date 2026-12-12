@@ -1,27 +1,32 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceScriptCommand main_02034ec0_usa_ast
-#define CopyRecord target_02034ca8_a3
-#define IsMenuStateIdle target_02034e88
-#define ResetScriptSceneResources target_02034e08
+#define CopyTutorialCommand target_02034ca8_a3
+#define IsTutorialScriptDone target_02034e88
+#define StopTutorialScript target_02034e08
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame_engine.h"
 typedef int s32;
-typedef unsigned char u8;
 
-s32 *  CopyRecord(s32 *, s32 *, s32);
-s32 IsMenuStateIdle(void *);
-void ResetScriptSceneResources(void *);
+/* Copies a TutorialCommand. The call passes the new index as a third
+ * argument, which CopyTutorialCommand does not use. */
+s32 *  CopyTutorialCommand(TutorialCommand *, TutorialCommand *, s32);
+s32 IsTutorialScriptDone(TutorialScript *);
+/* Frees the file and the message bank and clears the script's state. */
+void StopTutorialScript(TutorialScript *);
 
-void AdvanceScriptCommand(void *arg0)
+/* Moves the script to its next command and copies it to `current`. When
+ * the script is done (IsTutorialScriptDone: the current opcode is 0 or
+ * TUTORIAL_OP_END, or no commands are left) it is stopped instead
+ * (StopTutorialScript). */
+void AdvanceScriptCommand(TutorialScript *script)
 {
-  s32 temp_r2;
-  if (IsMenuStateIdle(arg0) != 0)
+  s32 index;
+  if (IsTutorialScriptDone(script) != 0)
   {
-    ResetScriptSceneResources(arg0);
+    StopTutorialScript(script);
     return;
   }
-  temp_r2 = (*((s32 *) (((u8 *) arg0) + 0xD4)) = (*((s32 *) (((u8 *) arg0) + 0xD4))) + 1);
-  CopyRecord(arg0 + 8, (s32 *) ((temp_r2 * 0x44) + (*((s32 *) (((u8 *) arg0) + 4)))), temp_r2);
+  index = (script->index = script->index + 1);
+  CopyTutorialCommand(&script->current, (TutorialCommand *) ((index * sizeof(TutorialCommand)) + ((u8 *) script->commands)), index);
 }
-

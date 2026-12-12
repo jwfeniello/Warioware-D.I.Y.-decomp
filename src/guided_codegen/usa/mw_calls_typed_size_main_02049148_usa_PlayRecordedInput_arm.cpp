@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayRecordedInput main_02049148_usa_PlayRecordedInput
+#define gTouchInput target_020c97d8
 #define FreeHeapLocked target_0200274c
 #define ResolveScriptVariableOperandS32 target_0204ce94
 #define LoadTwoResources target_0200136c
@@ -14,7 +15,7 @@ struct InputRecording {
   unsigned kind;
 };
 extern "C" {
-extern u8 target_020c97d8[], target_020c28c4[];
+extern u8 gTouchInput[], target_020c28c4[];
 extern InputRecording target_020b8470[];
 void FreeHeapLocked(void *), LoadTwoResources(u8 *),
     StartTouchPlayback(u8 *, void *, unsigned, int, int, int),
@@ -40,18 +41,18 @@ extern "C" int PlayRecordedInput(u8 *script) {
                                                  (unsigned *)(script + 0xe0));
       *(unsigned *)(script + 0xe0) >>= 3;
       script[0xdc] = target_020b8470[id].kind;
-      StartTouchPlayback(target_020c97d8, *(u8 **)(script + 0x308),
+      StartTouchPlayback(gTouchInput, *(u8 **)(script + 0x308),
                       *(unsigned *)(script + 0xe0), script[0xdc], x, y);
       if (((unsigned)script[0xe4] << 30) >> 31)
         ReadScriptedTouchPosition(script);
     }
     return 0;
   }
-  if (*(int *)(target_020c97d8 + 0x814) == 1) {
+  if (*(int *)(gTouchInput + 0x814) == 1) {
     script[0x21] &= ~1;
     return 0;
   }
-  ClearField814(target_020c97d8);
+  ClearField814(gTouchInput);
   if (*(u8 **)(script + 0x308)) {
     FreeHeapLocked(*(u8 **)(script + 0x308));
     *(u8 **)(script + 0x308) = 0;

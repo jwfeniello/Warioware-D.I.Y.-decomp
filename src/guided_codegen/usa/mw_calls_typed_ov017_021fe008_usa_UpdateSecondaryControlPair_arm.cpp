@@ -1,25 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSecondaryControlPair ov017_021fe008_usa_UpdateSecondaryControlPair
+#define ShowSourceObjectNameLabel ov017_021fe008_usa_UpdateSecondaryControlPair
 #define SetControlVisibility target_0200ea20
+#define gGraphicsSelectorObject target_021a2ba4
 #define IsObjectSlotUsed target_02030964
-#define ClearObjectNameEntry target_02030f94
+#define GetObjectName target_02030f94
 #define DrawSpriteText_020375f0 target_020375f0
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern int target_021a2c64, target_021a2ba4, target_021cb850;
-int IsObjectSlotUsed(int, int), ClearObjectNameEntry(int, int);
-void DrawSpriteText_020375f0(u8 *, int), SetControlVisibility(u8 *, int);
+extern int gGraphicsSelectorObject; /* object to copy from (the selector object) */
+extern u8 *target_021cb850; /* the current game: GraphicsAppState.game of 021cad24 */
+int IsObjectSlotUsed(u8 *, int);
+/* Returns the object's name (and terminates it). */
+u8 *GetObjectName(u8 *, int);
+void DrawSpriteText_020375f0(GraphicsWidget *, u8 *), SetControlVisibility(GraphicsWidget *, int);
 }
-extern "C" void UpdateSecondaryControlPair(u8 *editor) {
-  int *ctx = &target_021cb850;
-  if (IsObjectSlotUsed(*ctx, (*(int *)&target_021a2ba4))) {
-    DrawSpriteText_020375f0(editor + 40280,
-                    ClearObjectNameEntry(*ctx, (*(int *)&target_021a2ba4)));
-    SetControlVisibility(editor + 39912, 1);
-    SetControlVisibility(editor + 40280, 1);
+
+/* Shows the name of the object to copy from (021a2ba4) in
+ * sourceNameWidgets[1] (and shows [0] beside it) when the object is used;
+ * hides both otherwise. */
+extern "C" void ShowSourceObjectNameLabel(GraphicsObjectMenu *menu) {
+  u8 **game = &target_021cb850;
+  if (IsObjectSlotUsed(*game, gGraphicsSelectorObject)) {
+    DrawSpriteText_020375f0(&menu->sourceNameWidgets[SOURCE_NAME_LABEL], GetObjectName(*game, gGraphicsSelectorObject));
+    SetControlVisibility(&menu->sourceNameWidgets[SOURCE_NAME_LABEL - 1], 1);
+    SetControlVisibility(&menu->sourceNameWidgets[SOURCE_NAME_LABEL], 1);
   } else {
-    SetControlVisibility(editor + 39912, 0);
-    SetControlVisibility(editor + 40280, 0);
+    SetControlVisibility(&menu->sourceNameWidgets[SOURCE_NAME_LABEL - 1], 0);
+    SetControlVisibility(&menu->sourceNameWidgets[SOURCE_NAME_LABEL], 0);
   }
 }

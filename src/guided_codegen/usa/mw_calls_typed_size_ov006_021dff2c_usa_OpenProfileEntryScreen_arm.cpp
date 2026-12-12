@@ -2,7 +2,11 @@
 #define OpenProfileEntryScreen ov006_021dff2c_usa_OpenProfileEntryScreen
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
+#define gSubBg1 target_021a0b34
 #define gMessageBank target_021a2760
+#define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
 #define SetMasterVolume target_0200620c
 #define SetProfileControlsVisibility target_021e0dd8
@@ -20,10 +24,10 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021e2064[], target_020ca010[], target_021a0b20[],
-    target_021a0ad0[], target_021a0b34[], target_021a0b0c[], target_021e212c[],
+    gBgLayers[], gSubBg1[], target_021a0b0c[], target_021e212c[],
     target_021e20bc[], target_021e217c[], target_021e2158[], target_021e218c[],
     gMessageBank[];
-extern MemberCallbackRecord target_021e17a0[], target_020bfc00;
+extern MemberCallbackRecord target_021e17a0[], gNoCallback;
 void LoadTwoResources(u8 *), SetMasterVolume(u8 *, int, int),
     LoadScreenTilemap(u8 *, u8 *, int, int), SetProfileControlsVisibility(u8 *),
     SetControlVisibility(u8 *, int), SelectProfileMenuItem(u8 *, int),
@@ -39,16 +43,16 @@ struct Display {
   u8 skip[0x124];
   unsigned secondary;
 };
-extern "C" Display target_020c94f4;
+extern "C" Display gScreens;
 
 extern "C" void OpenProfileEntryScreen(u8 *s) {
   LoadTwoResources(target_021e2064);
   SetMasterVolume(target_020ca010, 50, 1);
-  target_020c94f4.secondary |= 7;
-  target_020c94f4.primary |= 9;
+  gScreens.secondary |= 7;
+  gScreens.primary |= 9;
   LoadScreenTilemap(target_021a0b20, target_021e212c, 0, 0);
-  LoadScreenTilemap(target_021a0b34, target_021e217c, 0, 0);
-  LoadScreenTilemap(target_021a0ad0, target_021e2158, 0, 0);
+  LoadScreenTilemap(gSubBg1, target_021e217c, 0, 0);
+  LoadScreenTilemap(gBgLayers, target_021e2158, 0, 0);
   LoadScreenTilemap(target_021a0b0c, target_021e218c, 0, 0);
   SetProfileControlsVisibility(s);
   SetControlVisibility(s + 19640, 1);
@@ -75,6 +79,6 @@ extern "C" void OpenProfileEntryScreen(u8 *s) {
   for (int i = 0; i < 8; i++)
     ((int *)(s + 0x11bc0))[i] = 0;
   ShowControlWithParams(s + 0x5438, 1, 16, 1, 1);
-  *(MemberCallbackRecord *)(s + 0x54ec) = target_020bfc00;
+  *(MemberCallbackRecord *)(s + 0x54ec) = gNoCallback;
   ActivateButtonAndPlaySound(s, s + 0x3f88, 0, 0, 0);
 }

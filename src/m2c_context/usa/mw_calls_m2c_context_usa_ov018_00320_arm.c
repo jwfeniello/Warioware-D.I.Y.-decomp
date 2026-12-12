@@ -12,16 +12,16 @@ typedef unsigned char u8;
  ShowSongGeneratorOptionPrompt2();
  ShowSongGeneratorOptionPrompt3();
 
-/* Takes the value of option widget widgetsABC[3] as choice350C and shows
+/* Takes the value of option widget levelOptions[3] as level and shows
  * the second option prompt. */
 void ApplySongSettingAndRefresh_021f8fc0(SongGeneratorPanel *panel) {
-    panel->choice350C = (u8) panel->widgetsABC[3].value;
+    panel->level = (u8) panel->levelOptions[3].value;
     ShowSongGeneratorOptionPrompt2(panel);
 }
 
-/* Takes the value of option widget widgets1434[6] as choice350E and shows
+/* Takes the value of option widget styleOptions[6] as style and shows
  * the third option prompt. */
 void ApplySongSettingAndRefresh_021f9294(SongGeneratorPanel *panel) {
-    panel->choice350E = (u8) panel->widgets1434[6].value;
+    panel->style = (u8) panel->styleOptions[6].value;
     ShowSongGeneratorOptionPrompt3(panel);
 }

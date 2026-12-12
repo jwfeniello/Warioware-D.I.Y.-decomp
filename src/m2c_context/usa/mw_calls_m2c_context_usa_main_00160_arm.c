@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplySpriteOnce main_02005bbc_usa_context
-#define ApplySpriteIfEnabled main_02005b84_usa_context
+#define PlaySoundOnce main_02005bbc_usa_context
+#define PlaySoundIfEnabled main_02005b84_usa_context
 #define PlaySoundById target_0208e930
 /* NAMES END */
 typedef unsigned int u32;
@@ -13,7 +13,7 @@ typedef s32 M2C_UNK;
  PlaySoundById();
 extern M2C_UNK target_0219f010;
 
-void ApplySpriteOnce(void *arg0, s32 arg1) {
+void PlaySoundOnce(void *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 4) != 0) {
         return;
     }
@@ -21,7 +21,7 @@ void ApplySpriteOnce(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, u8 *, 4) = 1U;
 }
 
-void ApplySpriteIfEnabled(s32 arg0, s32 arg1) {
+void PlaySoundIfEnabled(s32 arg0, s32 arg1) {
     if (M2C_FIELD(&target_0219f010, u8 *, 0xD0) == 0) {
         return;
     }

@@ -7,6 +7,7 @@
 #define GetRankedMenuRecord target_021eb42c
 #define LookupAndDrawResource target_021e8b3c
 #define DrawRankedMenuRecord target_021e8d14
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16;
 struct Dates { int w1, d1, m1, y1, w0, d0, m0, y0; };
@@ -20,7 +21,7 @@ void GetDateTimeFields(u16, int *, int *, int *, int *);
 void DrawRankedMenuRecord(void *);
 extern int target_021a2c7c;
 extern int target_021a2cc0;
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 extern u8 target_021ed2d0[], target_021ed2dc[], target_021ed2e8[], target_021ed2f4[], target_021ed300[];
 }
 struct Cell { u8 pad0[0x14]; u16 h; u8 pad16[0x20 - 0x16]; u8 flags; u8 rest[0x170 - 0x21]; };
@@ -55,7 +56,7 @@ extern "C" void DrawMenuEntryDetails(Big *S)
         }
     }
     int k;
-    u16 days = *(u16 *)(target_021a2d24 + 0x26);
+    u16 days = *(u16 *)(gSaveManager + 0x26);
     int flag = 0;
     for (k = 9; k <= 0x18; k++) SetControlVisibility(&S->objs[k], 0);
     switch (target_021a2cc0) {

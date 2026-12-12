@@ -3,24 +3,27 @@
 #define GetScaleDegreeForPitch target_021fadf0
 /* NAMES END */
 typedef signed char s8;
-typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 extern "C" {
+/* Semitones of the 7 scale degrees, one scale per style; -1 marks a
+ * degree the style does not use (ChooseGeneratorChordTone). */
 extern const s8 target_02200504[][7];
-int GetScaleDegreeForPitch(u8 *, int);
+int GetScaleDegreeForPitch(SongGeneratorPanel *, int);
 }
 
-extern "C" int GetScaleNotePitch(u8 *scene, int n,
-                                                    int delta) {
-  int key = GetScaleDegreeForPitch(scene, n);
-  int total = key + delta;
-  const s8 *bank = *(s8 **)(scene + 0x3560);
-  int root = bank[2];
-  const s8 *scale = target_02200504[scene[0x350e]];
-  key = total - 2;
+/* Returns the note `steps` scale degrees above note `note` in the style's
+ * scale, counted from the key's root (the first note of the style's first
+ * chord); 1 is the note's own degree. */
+extern "C" int GetScaleNotePitch(SongGeneratorPanel *panel, int note, int steps) {
+  int degree = GetScaleDegreeForPitch(panel, note);
+  int total = degree + steps;
+  int root = panel->chordTable[0].notes[0];
+  const s8 *scale = target_02200504[panel->style];
+  degree = total - 2;
   int offset = 0;
-  while (key >= 7) {
-    key -= 7;
+  while (degree >= 7) {
+    degree -= 7;
     offset += 12;
   }
-  return (s8)(offset + (root + scale[key]));
+  return (s8)(offset + (root + scale[degree]));
 }

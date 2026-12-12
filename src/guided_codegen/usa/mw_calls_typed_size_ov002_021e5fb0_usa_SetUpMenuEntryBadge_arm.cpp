@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpMenuEntryBadge ov002_021e5fb0_usa_SetUpMenuEntryBadge
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define GetMenuBadgeIndex target_021ec6dc
 #define LoadMenuScreenBackgrounds target_021e69a8
@@ -15,7 +16,7 @@ struct Flags {
 };
 
 extern "C" {
-extern int target_020c94f4[], target_021a2cc4;
+extern int gScreens[], target_021a2cc4;
 extern MemberCallbackRecord target_021ef7c0[];
 extern u8 target_021a5a97[];
 void LoadMenuScreenBackgrounds(u8 *, int, int, int), DrawMenuEntryPreview(u8 *, int),
@@ -25,10 +26,10 @@ int GetMenuBadgeIndex(u8 *, int);
 }
 
 extern "C" void SetUpMenuEntryBadge(u8 *scene) {
-  target_020c94f4[131] = 255;
-  target_020c94f4[133] = 256;
-  target_020c94f4[122] = -32;
-  target_020c94f4[143] = 0;
+  gScreens[131] = 255;
+  gScreens[133] = 256;
+  gScreens[122] = -32;
+  gScreens[143] = 0;
   LoadMenuScreenBackgrounds(scene, 7, 1, 0);
   DrawMenuEntryPreview(scene + 0x170e8, target_021a2cc4);
   SetControlVisibility(scene + 0x170e8, 1);

@@ -5,14 +5,14 @@
 #define ResetTileRowAndPointer main_0202b428_usa_typed
 #define LoadSceneOverlays target_02027794
 #define DoNothing_021e0bb8 target_021e0bb8
-#define UpdateTileCellData target_02028b90
+#define ClearGameSlotTables target_02028b90
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
 
 extern int LoadSceneOverlays();
 extern int DoNothing_021e0bb8();
-extern void UpdateTileCellData();
+extern void ClearGameSlotTables();
 
 int  LoadSceneOverlaysAndInit(int a1, int a2)
 {
@@ -30,7 +30,7 @@ void  ClearTileCellAndUpdate(int a1, int a2, int a3)
 
   v3 = a1 + 182 * a2 + 2 * a3 + 1536;
   *(u16 *)(v3 + 224) = 0;
-  UpdateTileCellData(a1, a2, a3, v3);
+  ClearGameSlotTables(a1, a2, a3, v3);
 }
 
 void  ResetTileRowAndPointer(int a1, int a2)

@@ -7,35 +7,32 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
 
- target_021f9724();
-/* data_020c94f4: background layer settings; words 0x1DC/0x1E0 and
- * 0x1F4/0x1F8 are the x/y scroll of the two sub-screen layers. */
-extern M2C_UNK target_020c94f4;
+void target_021f9724();  /* StartEditorExample (proposed) */
 
 /* Scrolls both sub-screen layers so that `anchor` sits at the origin. */
 void SetScrollOffsetsFromNode_021e9f38(MicrogameEditor *editor, EditorControl *anchor) {
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1DC) = (s32) (0 - (anchor->x + anchor->originX));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = (s32) (0 - (anchor->y + anchor->originY));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = (s32) (0 - (anchor->x + anchor->originX));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F8) = (s32) (0 - (anchor->y + anchor->originY));
+    gScreens[SCREEN_SUB].bgScroll[0][0] = (s32) (0 - (anchor->x + anchor->originX));
+    gScreens[SCREEN_SUB].bgScroll[0][1] = (s32) (0 - (anchor->y + anchor->originY));
+    gScreens[SCREEN_SUB].bgScroll[3][0] = (s32) (0 - (anchor->x + anchor->originX));
+    gScreens[SCREEN_SUB].bgScroll[3][1] = (s32) (0 - (anchor->y + anchor->originY));
 }
 
 /* As SetScrollOffsetsFromNode_021e9f38, with the second layer 24 pixels
  * higher. */
 void SetScrollOffsetsFromNode(MicrogameEditor *editor, EditorControl *anchor) {
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1DC) = (s32) (0 - (anchor->x + anchor->originX));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = (s32) (0 - (anchor->y + anchor->originY));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = (s32) (0 - (anchor->x + anchor->originX));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F8) = (s32) (-0x18 - (anchor->y + anchor->originY));
+    gScreens[SCREEN_SUB].bgScroll[0][0] = (s32) (0 - (anchor->x + anchor->originX));
+    gScreens[SCREEN_SUB].bgScroll[0][1] = (s32) (0 - (anchor->y + anchor->originY));
+    gScreens[SCREEN_SUB].bgScroll[3][0] = (s32) (0 - (anchor->x + anchor->originX));
+    gScreens[SCREEN_SUB].bgScroll[3][1] = (s32) (-0x18 - (anchor->y + anchor->originY));
 }
 
-/* A control callback (data_0220bb98): calls target_021f9724 once word 0xC of
- * `source` reaches 0x14000 (20.0 in 20.12 fixed point). */
-void UpdateIfPastThreshold(MicrogameEditor *editor, void *source) {
-    if (M2C_FIELD(source, s32 *, 0xC) < 0x14000) {
+/* A control callback (data_0220bb98): calls target_021f9724 once the time of
+ * the panel `source` reaches 0x14000 (20 ticks). */
+void UpdateIfPastThreshold(MicrogameEditor *editor, EditorPanel *source) {
+    if (source->time < 0x14000) {
         return;
     }
     target_021f9724(editor);

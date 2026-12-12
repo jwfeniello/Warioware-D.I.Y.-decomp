@@ -2,15 +2,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LayoutMenuPanelBackground main_02042078_usa_ast
 #define RestartSpriteAnimation target_02042e00
+#define gBgLayers target_021a0ad0
 #define StartWidgetMotion target_0200d78c
 #define UpdateAnimationTimer target_0200d814
 #define LoadPaletteData target_02007a08
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define GetBackgroundLayerIndex target_02009c9c
 #define FillBackgroundLayerTiles target_02042a18
+#define gPalettes target_021a0a6c
 #define FillTilemapRange target_02008e20
 #define CopyTilemapRectangle target_0200906c
-#define FillTileRectRange target_02009578
+#define SetTilemapRectPalette target_02009578
 #define SetDefaultTextPosition target_02042454
 /* NAMES END */
 typedef unsigned int u32;
@@ -21,11 +23,11 @@ extern int LoadPaletteData();
 extern int GetSpriteShapeSizeIndex();
 extern int GetBackgroundLayerIndex();
 extern int FillBackgroundLayerTiles();
-extern u8 target_021a0a6c[];
-extern u8 target_021a0ad0[];
+extern u8 gPalettes[];
+extern u8 gBgLayers[];
 extern void FillTilemapRange();
 extern void CopyTilemapRectangle();
-extern void FillTileRectRange();
+extern void SetTilemapRectPalette();
 extern void StartWidgetMotion();
 extern void UpdateAnimationTimer();
 extern void SetDefaultTextPosition();
@@ -84,12 +86,12 @@ void LayoutMenuPanelBackground(void *a1)
     StartWidgetMotion((void *) (v8 + 36), 0, -1, 0, 0, 0, 1u);
   }
   v9 = GetSpriteShapeSizeIndex(*(((u32 *) a1) + 54));
-  LoadPaletteData(((int) ((void *) target_021a0a6c)) + (12 * v9), 160, *(((u32 *) a1) + 56), 32 * ((*(((u32 *) a1) + 114)) + 9), 32);
+  LoadPaletteData(((int) ((void *) gPalettes)) + (12 * v9), 160, *(((u32 *) a1) + 56), 32 * ((*(((u32 *) a1) + 114)) + 9), 32);
   v10 = GetBackgroundLayerIndex(*(((u32 *) a1) + 54));
   v10 = 20 * v10;
-  FillTilemapRange(((char *) ((void *) target_021a0ad0)) + v10, 0);
-  CopyTilemapRectangle(((char *) ((void *) target_021a0ad0)) + v10, 0, 0, 0x18u, 0x10u, ((char *) a1) + 412, 0, 0);
-  FillTileRectRange(((char *) ((void *) target_021a0ad0)) + v10, 0, 0, 24, 16, 5);
+  FillTilemapRange(((char *) ((void *) gBgLayers)) + v10, 0);
+  CopyTilemapRectangle(((char *) ((void *) gBgLayers)) + v10, 0, 0, 0x18u, 0x10u, ((char *) a1) + 412, 0, 0);
+  SetTilemapRectPalette(((char *) ((void *) gBgLayers)) + v10, 0, 0, 24, 16, 5);
   FillBackgroundLayerTiles((int) a1);
   *(((u16 *) a1) + 10) = 62;
   *(((u16 *) a1) + 11) = 27;

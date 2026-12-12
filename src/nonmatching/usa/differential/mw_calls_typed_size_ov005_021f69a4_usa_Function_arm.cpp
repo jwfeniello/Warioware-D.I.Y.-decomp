@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gScreens target_020c94f4
 #define SetTransferSlotEnabled target_0220185c
 #define gMessageBank target_021a2760
 #define SetTransferPromptEnabled target_02201bec
@@ -14,7 +15,7 @@
 #define DmaCopyGraphicsTiles_020084d0 target_020084d0
 #define NNSi_G2dGetTextDirection target_02037360
 #define NNSi_G2dTextCanvasDrawString target_0208b5ac
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define SetTransferBrowserControlsVisibility target_021f46a4
 #define HideTransferPanelControls4 target_02202574
 #define SetControlVisibility target_0200ea20
@@ -29,7 +30,7 @@ struct Two { u8 a; u8 b; };
 extern "C" u8 *target_021a2b90;
 extern "C" u8 gMessageBank[];
 extern "C" u8 target_02204fa0[];
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gScreens[];
 
 extern "C" void SetTransferPromptEnabled(u8 *p, s32 a, s32 b);
 extern "C" void *GetMessageString(void *o, u32 id);
@@ -45,7 +46,7 @@ extern "C" void FlushCopyGraphicsTiles(s32 ch, void *src, u32 dst, u32 n);
 extern "C" void DmaCopyGraphicsTiles_020084d0(s32 ch, u32 dst, u32 n);
 extern "C" u32 NNSi_G2dGetTextDirection(u32 x);
 extern "C" void NNSi_G2dTextCanvasDrawString(void *o, s32 x, s32 y, s32 d, void *s, void **out, Two c);
-extern "C" void CopyTilesWithDefault(void *p, s32 a, s32 b);
+extern "C" void QueueCanvasToVram(void *p, s32 a, s32 b);
 extern "C" void SetTransferBrowserControlsVisibility(u8 *p);
 extern "C" void HideTransferPanelControls4(u8 *p);
 extern "C" void SetControlVisibility(void *p, s32 a);
@@ -103,14 +104,14 @@ extern "C" void ov005_021f69a4_usa_Function(u8 *p, s32 a, s32 b, s32 c)
             text = (u8 *)out;
             row += 0xb;
         }
-        CopyTilesWithDefault(p + 0x28bd8, 0x16, 0x20);
+        QueueCanvasToVram(p + 0x28bd8, 0x16, 0x20);
         {
             u16 h = *(u16 *)(p + 0x18628);
             u32 v = (*(s32 *)(target_021a2b90 + 0xf88) + 1) * 5 + 0x1c5;
             *(u16 *)(p + 0x18628) = (h & 0xfc00) | (v & 0x3ff);
         }
-        *(s32 *)(target_020c94f4 + 0xc8) = -0x20;
-        *(s32 *)(target_020c94f4 + 0xd0) = 0;
+        *(s32 *)(gScreens + 0xc8) = -0x20;
+        *(s32 *)(gScreens + 0xd0) = 0;
     }
     if (a != 0) {
         SetTransferBrowserControlsVisibility(p);

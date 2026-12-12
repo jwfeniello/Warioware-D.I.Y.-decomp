@@ -1,12 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetRecordLabelsAndPalettes ov028_021df664_usa_SetRecordLabelsAndPalettes
 #define LoadPaletteData target_02007a08
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define BuildTextGlyphs target_020123a0
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 int GetSpriteShapeSizeIndex(int);
 void BuildTextGlyphs(u8 *, u8 *, int, int, int, int, int, int, int, u8 *, int,
                      u8 *, int, int, int),
@@ -35,10 +36,10 @@ extern "C" void SetRecordLabelsAndPalettes(u8 *s) {
   u8 *record = *(u8 **)(s + 0x3244);
   primary = record[168] * 32;
   secondary = record[169] * 32;
-  u8 *subBank = target_021a0a6c;
+  u8 *subBank = gPalettes;
   int subOffset = GetSpriteShapeSizeIndex(36);
   u8 *sub = subBank + 12 * subOffset;
-  u8 *mainBank = target_021a0a6c;
+  u8 *mainBank = gPalettes;
   int mainOffset = GetSpriteShapeSizeIndex(20);
   u8 *main = mainBank + 12 * mainOffset;
   LoadPaletteData(sub, 96, *(u8 **)(s + 0x2518), primary, 32);

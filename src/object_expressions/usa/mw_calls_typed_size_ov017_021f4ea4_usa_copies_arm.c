@@ -4,67 +4,56 @@
 #define SetEntryAnimation target_02011960
 #define StopSoundHandle_02005be0 target_02005be0
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gNoCallback target_020bfc00
+#define gGraphicsEditFrame target_021a2c88
 #define PlaySoundEffect target_02005ba4
 #define FreeEditorBuffers target_020167d0
 #define HideEditorPanelWithMotion target_02039864
-#define PlayGraphicsEditorChangeSound target_021f3434
+#define UpdateUndoButton target_021f3434
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-extern M2C_UNK target_020bfc00;
-extern s32 target_021a2c88;
-void PlaySoundEffect(void *, s32);
-void StopSoundHandle_02005be0(void *, s32);
+extern GraphicsCallback gNoCallback; /* the empty callback */
+extern s32 gGraphicsEditFrame; /* frame being edited */
+void PlaySoundEffect(GraphicsSound *, s32);
+void StopSoundHandle_02005be0(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(void *, s16);
-void SetEntryAnimation(void *, s32, s32);
-void FreeEditorBuffers(void *);
-void HideEditorPanelWithMotion(void *);
-void PlayGraphicsEditorChangeSound(void *);
+void SetEntryAnimation(GraphicsWidget *, s32, s32);
+void FreeEditorBuffers(GraphicsCanvas *);
+void HideEditorPanelWithMotion(GraphicsEditor *);
+void UpdateUndoButton(GraphicsEditor *);
 
-s32 FinishGraphicsToolStep_021f4ea4(void *arg0) {
-    struct ObjectFields {
-        u8 reserved_0[148];
-        s32 field_94;
-        s32 field_98;
-        u8 reserved_9c[11206];
-        s16 field_2c62;
-        u8 reserved_2c64[34528];
-        u8 field_b344;
-        u8 reserved_b345[72284];
-        u8 field_1cda1;
-        u8 reserved_1cda2[3998];
-        s32 field_1dd40;
-    };
-    struct ObjectFields *object=(struct ObjectFields *)arg0;
+#define TOOL_ERASER 9 /* tool 9, probably the eraser */
+#define SWEEP_SPRITE 0x6A
 
-    if (object->field_1cda1 != 0) {
-        FreeEditorBuffers(arg0 + 0x1CE40 + (target_021a2c88 << 8) + (object->field_1dd40 << 7));
-        object->field_1cda1 = 0U;
-        {
-            *(u64 *)&(object->field_94) = *(const u64 *)&(M2C_FIELD(&target_020bfc00, s32 *, 0));
+/* Ends a running canvas effect (effectRunning): frees the effect buffers
+ * of the current frame's canvas, clears the scene's per-frame callback,
+ * updates the undo button and turns it on, closes the tool 9 panel, resets
+ * buttons[12]-[15] and the sweep sprites, plays sound 6 and stops the tool
+ * and stroke sounds. Returns 1 if an effect was ended, else 0. */
+s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor) {
+    if (editor->effectRunning != 0) {
+        FreeEditorBuffers(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
+        editor->effectRunning = 0U;
+        editor->updateCallback = gNoCallback;
+        UpdateUndoButton(editor);
+        editor->buttons[BUTTON_UNDO].active = 1;
+        if (editor->toolGroup.selected == TOOL_ERASER) {
+            HideEditorPanelWithMotion(editor);
         }
-        PlayGraphicsEditorChangeSound(arg0);
-        object->field_b344 = (u8) ((object->field_b344 & ~1) | 1);
-        if (object->field_2c62 == 9) {
-            HideEditorPanelWithMotion(arg0);
-        }
-        SetEntryAnimation(arg0 + 0xA068, 0, 0);
-        SetEntryAnimation(arg0 + 0xA1D8, 0, 0);
-        SetEntryAnimation(arg0 + 0xA348, 0, 0);
-        SetEntryAnimation(arg0 + 0xA4B8, 0, 0);
-        SetSpriteAnimationIndex(arg0 + 0x1CB78, 0x6A);
-        SetSpriteAnimationIndex(arg0 + 0x1CCE8, 0x6A);
-        PlaySoundEffect(arg0 + 0x2B64, 6);
-        StopSoundHandle_02005be0(arg0 + 0x2B6C, 0);
-        StopSoundHandle_02005be0(arg0 + 0x2B74, 0);
+        SetEntryAnimation(&editor->buttons[12], 0, 0);
+        SetEntryAnimation(&editor->buttons[13], 0, 0);
+        SetEntryAnimation(&editor->buttons[14], 0, 0);
+        SetEntryAnimation(&editor->buttons[15], 0, 0);
+        SetSpriteAnimationIndex(editor->sweepWidgets[0].image, SWEEP_SPRITE);
+        SetSpriteAnimationIndex(editor->sweepWidgets[1].image, SWEEP_SPRITE);
+        PlaySoundEffect(&editor->soundEffects, 6);
+        StopSoundHandle_02005be0(&editor->toolSound, 0);
+        StopSoundHandle_02005be0(&editor->strokeSound, 0);
         return 1;
     }
     return 0;
 }
-

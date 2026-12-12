@@ -3,7 +3,7 @@
 #define UpdateTransferSlotAvailability ov005_021fcf48_usa_graphics_state
 #define SetTransferSlotEnabled target_0220185c
 #define IsValidArchiveHeader target_0202da58
-#define ClearSaveRecordIfEnabled target_0202878c
+#define IsCreationFromThisSave target_0202878c
 #define IsEntryFlagSet target_020400d8
 #define IsTransferReceiveModeActive target_021ea9f4
 #define IsTransferSendModeActive target_021fa288
@@ -61,7 +61,7 @@ struct Data_func_ov005_021fcf48_arg0 {
     u32 field_22bd4;
 };
 extern struct Data_IsValidArchiveHeader_arg0 target_021a5d24;
-s32 ClearSaveRecordIfEnabled(struct Data_ClearSaveRecordIfEnabled_arg0 *, struct Data_ClearSaveRecordIfEnabled_arg1 *, s32);
+s32 IsCreationFromThisSave(struct Data_ClearSaveRecordIfEnabled_arg0 *, struct Data_ClearSaveRecordIfEnabled_arg1 *, s32);
 s32 IsValidArchiveHeader(struct Data_IsValidArchiveHeader_arg0 *);
 s32 IsEntryFlagSet(s32, s32);
 s32 IsTransferReceiveModeActive(struct Data_func_ov005_021ea9f4_arg0 *);
@@ -138,7 +138,7 @@ void UpdateTransferSlotAvailability(struct Data_func_ov005_021fcf48_arg0 *arg0, 
     }
     var_r4_2 = 0;
     if ((s32)arg0->field_22b84 >= 0) { data=&target_021a5d24; if (IsValidArchiveHeader(data)!=0) {
-        var_r4_2 = ClearSaveRecordIfEnabled((struct Data_ClearSaveRecordIfEnabled_arg0 *) arg0->field_22bd4, (struct Data_ClearSaveRecordIfEnabled_arg1 *) data, 0);
+        var_r4_2 = IsCreationFromThisSave((struct Data_ClearSaveRecordIfEnabled_arg0 *) arg0->field_22bd4, (struct Data_ClearSaveRecordIfEnabled_arg1 *) data, 0);
     }
     }
     SetTransferSlotEnabled(arg0, 0x12, var_r4_2, arg1);

@@ -2,7 +2,7 @@
 #define SetWidgetValueAndAnimate main_02039324_usa_Function
 #define StartWidgetMotionDefault target_0200d75c
 #define UpdateAnimationTimer target_0200d814
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define SaveWidgetPositionAndReset target_0200ee98
 #define CopyTilemapRectangle target_0200906c
 #define FillTilemapSequence target_02009770
@@ -13,7 +13,7 @@ typedef short s16;
 
 extern "C" {
 extern u8 target_021a0b48[];
-void CopyTilesWithDefault(void *, int, int);
+void QueueCanvasToVram(void *, int, int);
 void SaveWidgetPositionAndReset(void *);
 void UpdateAnimationTimer(void *);
 void StartWidgetMotionDefault(void *, int, int, int, int, int);
@@ -49,7 +49,7 @@ extern "C" void SetWidgetValueAndAnimate(Obj *obj, int value) {
     int flag;
     obj->e4 = 2;
     (*(Method *)(obj->vtbl + 4))(obj->timer, 1);
-    CopyTilesWithDefault(obj->sound, 0x26, 0x200);
+    QueueCanvasToVram(obj->sound, 0x26, 0x200);
     if (value == 0) {
         if (obj->d4 == 0)
             obj->d4 = obj->c8;

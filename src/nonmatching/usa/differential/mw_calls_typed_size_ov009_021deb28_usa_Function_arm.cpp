@@ -1,8 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gMainBg1 target_021a0ae4
+#define gBgLayers target_021a0ad0
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define FillTilemapRange target_02008e20
 #define FillTileRect_02008ec0 target_02008ec0
 #define LoadScreenTilemap target_02009380
+#define gScreens target_020c94f4
+#define gSubBg1 target_021a0b34
+#define gNoCallback target_020bfc00
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadSceneCharResource target_0200aff0
 #define SetSceneLayerParams target_02008ddc
@@ -13,10 +18,12 @@
 #define DrawTaggedEntryLabel target_021e0dcc
 #define CopyTilemapRectangle target_0200906c
 #define gMessageBank target_021a2760
+#define gPalettes target_021a0a6c
+#define gSaveManager target_021a2d24
 #define ReleaseSceneResourceSlots target_021df5ac
 #define InitializeScenePromptControls target_02035678
 #define LoadMessageBank target_0200c2e0
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadTwoResources target_0200136c
 #define GetSpriteShapeSizeIndex target_02007eb0
@@ -28,7 +35,7 @@
 #define AdvanceSequenceCounter target_02001c50
 #define SetWidgetSpritePriority target_0200a90c
 #define ShowControlWithParams target_02012198
-#define ApplySpriteOnce target_02005bbc
+#define PlaySoundOnce target_02005bbc
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -41,23 +48,23 @@ typedef signed int s32;
 #define S16(o) (*(s16 *)(self + (o)))
 #define U32(o) (*(u32 *)(self + (o)))
 #define S32(o) (*(s32 *)(self + (o)))
-#define G32(o) (*(s32 *)(target_020c94f4 + (o)))
+#define G32(o) (*(s32 *)(gScreens + (o)))
 #define OWNER (self != 0 ? self + 0x38 : (u8 *)0)
 
 extern "C" {
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 gMessageBank[];
-extern u8 target_021a0a6c[];
-extern u8 target_021a0ad0[];
-extern u8 target_021a0ae4[];
+extern u8 gPalettes[];
+extern u8 gBgLayers[];
+extern u8 gMainBg1[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b0c[];
 extern u8 target_021a0b20[];
-extern u8 target_021a0b34[];
+extern u8 gSubBg1[];
 extern u8 target_021a0b48[];
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 extern u8 target_021a5855[];
-extern u32 target_020bfc00[];
+extern u32 gNoCallback[];
 extern s32 target_021e0f60[];
 extern s32 target_021e0f7c[];
 extern char target_021e3c6c[];
@@ -86,7 +93,7 @@ extern u8 target_021e0f98[];
 void ReleaseSceneResourceSlots(u8 *);
 void InitializeScenePromptControls(u8 *);
 void LoadMessageBank(void *, int);
-void DestructSceneBase(void *);
+void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
 void LoadTwoResources(const char *);
 int GetSpriteShapeSizeIndex(int);
@@ -111,10 +118,10 @@ void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void AdvanceSequenceCounter(void *, int);
 void SetWidgetSpritePriority(void *);
 void ShowControlWithParams(void *, int, int, int, int);
-void ApplySpriteOnce(void *, int);
+void PlaySoundOnce(void *, int);
 
 #define LOAD_PAL(slot, name) \
-    LoadSceneResourceDefault(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(slot), name, 0)
+    LoadSceneResourceDefault(gPalettes + 12 * GetSpriteShapeSizeIndex(slot), name, 0)
 
 #define MAKE_LIST(a0, a1, tbl, n, lo, hi) \
     AttachSpriteWidgetToVector(self + (a0), self + (a1), tbl, n, OWNER, U32(lo), U32(hi), 0)
@@ -123,8 +130,8 @@ void ApplySpriteOnce(void *, int);
     *(u16 *)((p) + 0x164) = (u16)((*(u16 *)((p) + 0x164) & ~0xc00) | 0x800)
 
 #define DRAW_TAIL(r5)                                              \
-    FillTileRect_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);           \
-    FillTileRect_02008ec0(target_021a0ae4, 1, 0x2e, 0x1c, 0x12, r5)
+    FillTileRect_02008ec0(gMainBg1, 2, 0, 0x1b, 1, r5);           \
+    FillTileRect_02008ec0(gMainBg1, 1, 0x2e, 0x1c, 0x12, r5)
 
 void ov009_021deb28_usa_Function(u8 *self)
 {
@@ -137,7 +144,7 @@ void ov009_021deb28_usa_Function(u8 *self)
     ReleaseSceneResourceSlots(self);
     InitializeScenePromptControls(self);
     LoadMessageBank(gMessageBank, 0x21);
-    DestructSceneBase(target_020c94f4);
+    ResetScreenSettings(gScreens);
     G32(0x130) = 0;
     G32(0x24) = 2;
     G32(0x64) = 1;
@@ -148,7 +155,7 @@ void ov009_021deb28_usa_Function(u8 *self)
     G32(0x190) = 3;
     G32(0x10) = 0x17;
     G32(0x138) = 0x13;
-    ApplyDisplaySettings(target_020c94f4);
+    ApplyDisplaySettings(gScreens);
     LoadTwoResources(target_021e3c6c);
 
     LOAD_PAL(0x14, target_021e3c7c);
@@ -161,27 +168,27 @@ void ov009_021deb28_usa_Function(u8 *self)
     LoadSceneCharResource(0x10, target_021e3cc4, 0, 1);
     LoadSceneCharResource(0x20, target_021e3cd8, 0, 1);
 
-    ResetBackgroundLayers(target_021a0ad0);
+    ResetBackgroundLayers(gBgLayers);
     SetSceneLayerParams(target_021a0b20, 2, 0);
-    SetSceneLayerParams(target_021a0ae4, 2, 0);
+    SetSceneLayerParams(gMainBg1, 2, 0);
     for (i = 0; i < 8; i++)
-        target_021a0ad0[0x10 + i * 0x14] = 1;
-    FillTilemapRange(target_021a0ae4, 0);
+        gBgLayers[0x10 + i * 0x14] = 1;
+    FillTilemapRange(gMainBg1, 0);
     FillTilemapRange(target_021a0af8, 0);
     FillTilemapRange(target_021a0b0c, 0);
     FillTilemapRange(target_021a0b20, 0);
-    FillTilemapRange(target_021a0b34, 0);
+    FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
 
-    LoadScreenTilemap(target_021a0ad0, target_021e3cec, 0, 0);
-    LoadScreenTilemap(target_021a0ae4, target_021e3cfc, 0, 0);
+    LoadScreenTilemap(gBgLayers, target_021e3cec, 0, 0);
+    LoadScreenTilemap(gMainBg1, target_021e3cfc, 0, 0);
     LoadScreenTilemap(target_021a0af8, target_021e3d10, 0, 0);
     LoadScreenTilemap(target_021a0b20, target_021e3d28, 0, 0);
-    LoadScreenTilemap(target_021a0b34, target_021e3d3c, 0, 0);
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x24] = 1;
-    target_021a0ad0[0x60] = 1;
-    target_021a0ad0[0x74] = 1;
+    LoadScreenTilemap(gSubBg1, target_021e3d3c, 0, 0);
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x24] = 1;
+    gBgLayers[0x60] = 1;
+    gBgLayers[0x74] = 1;
 
     U32(0x24c8) = LoadAndRegisterPaletteFile(self + 0x24d0, target_021e3d4c, 1);
     U32(0x24cc) = LoadAndRegisterTextureFile(self + 0x24d4, target_021e3d5c, 1);
@@ -232,7 +239,7 @@ void ov009_021deb28_usa_Function(u8 *self)
 
     U32(0x11258) = 0;
     for (i = 0; i < 0x80; i++) {
-        if (target_021a2d24[0x2bb1 + i] != 0)
+        if (gSaveManager[0x2bb1 + i] != 0)
             U32(0x11258)++;
     }
     if (U32(0x11258) == 0)
@@ -246,18 +253,18 @@ void ov009_021deb28_usa_Function(u8 *self)
         DrawTaggedEntryLabel(self, idx);
 
     U16(0xd296) = (u16)(S16(0x3f1e) + n * 0x13 + 0xf);
-    r5 = GetBitmapPixel(target_021a0ae4, 0);
+    r5 = GetBitmapPixel(gMainBg1, 0);
     if (U32(0x11258) == 0) {
-        FillTileRect_02008ec0(target_021a0ae4, 2, 0, 0x1b, 0x13, r5);
-        FillTileRect_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);
+        FillTileRect_02008ec0(gMainBg1, 2, 0, 0x1b, 0x13, r5);
+        FillTileRect_02008ec0(gMainBg1, 2, 0, 0x1b, 1, r5);
         DRAW_TAIL(r5);
     } else if (n < 7) {
-        FillTileRect_02008ec0(target_021a0ae4, 2, target_021e0f60[n], 0x1b, target_021e0f7c[n], r5);
-        FillTileRect_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);
+        FillTileRect_02008ec0(gMainBg1, 2, target_021e0f60[n], 0x1b, target_021e0f7c[n], r5);
+        FillTileRect_02008ec0(gMainBg1, 2, 0, 0x1b, 1, r5);
         DRAW_TAIL(r5);
     } else {
-        CopyTilemapRectangle(target_021a0ae4, 0, 0x13, 0x1c, 0x13, target_021a0ae4, 0, 0);
-        CopyTilemapRectangle(target_021a0ae4, 0, 0x26, 0x1c, 0x13, target_021a0ae4, 0, 0);
+        CopyTilemapRectangle(gMainBg1, 0, 0x13, 0x1c, 0x13, gMainBg1, 0, 0);
+        CopyTilemapRectangle(gMainBg1, 0, 0x26, 0x1c, 0x13, gMainBg1, 0, 0);
         DRAW_TAIL(r5);
     }
 
@@ -288,8 +295,8 @@ void ov009_021deb28_usa_Function(u8 *self)
     }
 
     ShowControlWithParams(self + 0x11168, 1, 0x10, 1, 1);
-    U32(0x1121c) = target_020bfc00[0];
-    U32(0x11220) = target_020bfc00[1];
-    ApplySpriteOnce(self + 0x128, 0x13a);
+    U32(0x1121c) = gNoCallback[0];
+    U32(0x11220) = gNoCallback[1];
+    PlaySoundOnce(self + 0x128, 0x13a);
 }
 }

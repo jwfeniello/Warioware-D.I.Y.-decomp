@@ -2,32 +2,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ComputeOctaveShiftTowardPitch ov018_021fac44_usa_relations
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/music_editor.h"
 
-typedef int bool;
-
-int ComputeOctaveShiftTowardPitch(int arg0, int arg1, int arg2, int slot_3)
+/* Returns the octave shift (a multiple of 12) that brings note `base`
+ * within `range` of `pitch` and keeps it inside slots 0-24, or 0 if either
+ * note is outside 0-24. The shift is kept as a signed byte. */
+int ComputeOctaveShiftTowardPitch(SongGeneratorPanel *panel, int pitch, int base, int range)
 
 {
-  int iVar1;
+  int shift;
 
-  
-  if ((((arg1 < 0) || (0x18 < arg1)) || (arg2 < 0)) || (0x18 < arg2)) {
+  if (pitch < 0 || pitch > MUSIC_NOTE_SLOTS - 1 || base < 0 || base > MUSIC_NOTE_SLOTS - 1) {
     return 0;
   }
-  iVar1 = 0;
-  while (arg1 - (arg2 + iVar1) > slot_3) {
-    iVar1 = (iVar1 + 0xc) * 0x1000000 >> 0x18;
+  shift = 0;
+  while (pitch - (base + shift) > range) {
+    shift = (signed char)(shift + 12);
   }
-  while (arg1 - (arg2 + iVar1) < -slot_3) {
-    iVar1 = (iVar1 + -0xc) * 0x1000000 >> 0x18;
+  while (pitch - (base + shift) < -range) {
+    shift = (signed char)(shift - 12);
   }
-  while (arg2 + iVar1 < 0) {
-    iVar1 = (iVar1 + 0xc) * 0x1000000 >> 0x18;
+  while (base + shift < 0) {
+    shift = (signed char)(shift + 12);
   }
-  while (0x18 < arg2 + iVar1) {
-    iVar1 = (iVar1 + -0xc) * 0x1000000 >> 0x18;
+  while (base + shift > MUSIC_NOTE_SLOTS - 1) {
+    shift = (signed char)(shift - 12);
   }
-  return iVar1;
+  return shift;
 }
-

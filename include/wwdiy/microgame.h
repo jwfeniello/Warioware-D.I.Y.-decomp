@@ -102,8 +102,24 @@ enum ConditionKind {
     CONDITION_CONTACT = 3,       // mode 0: contact starts, 1: while touching
     CONDITION_SWITCH = 4,        // args[0]: object, args[1]: switch test
     CONDITION_ANIMATION = 5,     // mode 0: art is args[1], 1: animation ended
-    CONDITION_OUTCOME = 6        // win/lose state of the microgame
+    CONDITION_OUTCOME = 6,       // win/lose state of the microgame
+    // Not a kind the editor makes: GetRuleDescriptionMessage (ov019) shows
+    // " " for it, and the decoder clamps kinds to 0-6, so it would run as
+    // CONDITION_OUTCOME.
+    CONDITION_BLANK = 7
 };
+// Saved bit fields of a switch condition (DecodeMicrogameRulesAndInitializeObjects,
+// StartEditorSwitchPreview): the object tested (args[0]) and the test
+// (args[1], enum SwitchTest in microgame_engine.h).
+#define SWITCH_CONDITION_OBJECT_BIT 12
+#define SWITCH_CONDITION_OBJECT_WIDTH 4
+#define SWITCH_CONDITION_TEST_BIT 16
+#define SWITCH_CONDITION_TEST_WIDTH 8
+// Saved bit field of a contact condition that becomes args[6] (enum
+// ContactShape in microgame_engine.h): 0 another object, 1 a rectangle.
+// GetRuleDescriptionMessage picks its message by it.
+#define CONTACT_CONDITION_SHAPE_BIT 50
+#define CONTACT_CONDITION_SHAPE_WIDTH 2
 
 // A decoded rule condition: kind plus up to seven arguments; args[0] is the
 // mode for most kinds. Contact
@@ -127,7 +143,12 @@ typedef struct RuleAction {
 enum WinConditionKind {
     WIN_NONE = 0,
     WIN_SWITCH_ON = 1,   // `object` has its switch on
-    WIN_SWITCH_OFF = 2   // `object` has its switch off
+    WIN_SWITCH_OFF = 2,  // `object` has its switch off
+    // Drawn by the ov019 editor (DrawWinConditionGroupText: message 0x14018b and
+    // a description balloon) but never tested by EvaluateMicrogameWinConditions:
+    // like WIN_NONE, it fails a group when it is in the first slot and is
+    // ignored elsewhere. Meaning unknown.
+    WIN_UNEVALUATED = 3
 };
 typedef struct WinCondition {
     int kind, object;
@@ -141,7 +162,20 @@ typedef struct SoundQueue {
 
 #ifdef __cplusplus
 // The screen that shows a running microgame: it reports touches and plays
-// sounds and effects. Unnamed slots are not used by the engine.
+// sounds and effects. The main display (vtable data_020c0ea0, the
+// MicrogameDisplay layout in microgame_engine.h) fills the slots with:
+// 0 and 1 the destructors (DestructMicrogameDisplay, DeleteMicrogameDisplay),
+// 2 InitMicrogameDisplay (loads its palettes and buffers), 3
+// ResetMicrogameDisplay (resets the effects), 4 AnimateSceneChildSprites,
+// 5 ResetMicrogameObjectTimers, 6 ShowControlIfPresent, 7
+// SetMicrogameDisplayTempo, 8 UpdateSceneFlashAndShake, 9
+// DrawMicrogameDisplayBackground (draws the background), 10 DrawMicrogameDisplayObject,
+// 11 SetMicrogameDisplayLayer, 12-14 IsTouchInPlayArea, GetMicrogameTouchX,
+// GetMicrogameTouchY, 15 PlayMicrogameMusicStep, 16
+// StopMicrogameDisplaySounds, 17 PlayMicrogameSound, 18
+// StartMicrogameSceneEffect, 19 and 20 PlayMicrogameWonSound / 1182.
+// The member names stay slotN where the meaning is unsure (player/host.cpp
+// defines them).
 struct Display {
     virtual void slot0();
     virtual void slot1();
@@ -150,6 +184,9 @@ struct Display {
     virtual void slot4();
     virtual void slot5();
     virtual void slot6();
+    // Slot 7: probably sets the tempo. The main display's slot 7
+    // (0x020338b8, SetMicrogameDisplayTempo) takes an int and gives every
+    // particle widget (effect 2) a step of value * 0x1000 / 120 per frame.
     virtual void slot7();
     virtual void tick(int elapsed);  // slot 8: 0x1000 = one tick
     virtual void slot9();
@@ -231,6 +268,93 @@ WWDIY_CHECK(CheckRuntimeWinConditions, OFFSET_OF(MicrogameRuntime, winConditions
 #define GAME_ACTION_SIZE 12
 #define GAME_WIN_CONDITIONS 0xe5b9  // 6 groups of 6 bytes
 #define GAME_LENGTH_SETTING 0xe605     // 0 short, 1 long
+// The object order: 15 object numbers, front first. GetMicrogameObjectSlotOrder
+// reads it for the draw layers; CopyMicrogameObjectRules and
+// StoreObjectRule shift it down and put a new object first,
+// ClearObjectRule takes one out. RebuildObjectOrder keeps the inverse,
+// each object's place in the list, at GAME_OBJECT_RANK.
+#define GAME_OBJECT_ORDER 0xe5f6
+#define GAME_OBJECT_RANK 0xe606        // 15 bytes, per object
+// Nonzero locks every rule part in the editor: the ov019 lock checks
+// (0x022063dc, 0x02206430, ...) report locked when it is set and the
+// editor mode is not 0 or 1.
+#define GAME_LOCKED 0xe615
+// Bit fields of rule 0, action 1 (the start position), as ReadRuleBits reads
+// them in IsObjectFollowChainClear: the placement (1 = attached to the
+// parent; RuleAction.mode once decoded) and the parent object (args[2]).
+#define START_PLACEMENT_BIT 4
+#define START_PLACEMENT_WIDTH 3
+#define START_PLACEMENT_ATTACHED 1
+#define START_PARENT_BIT 13
+#define START_PARENT_WIDTH 4
+// The rest of rule 0 as DecodeMicrogameRulesAndInitializeObjects reads it.
+// Action 0 is an animation action (kind 4): the start art (bits 12-19),
+// playback (bits 20-27; the ov019 editor calls it the option) and rate
+// (bits 28-35). Action 1 is kind 7 (start position): x and y are signed
+// 10-bit fields at bits 17 and 27 (whole pixels).
+#define START_ART_BIT 12
+#define START_PLAYBACK_BIT 20
+#define START_RATE_BIT 28
+#define START_ANIMATION_WIDTH 8
+#define START_X_BIT 17
+#define START_Y_BIT 27
+#define START_POSITION_WIDTH 10
+
+// The lesson state of a condition or action: a 2-bit field at bits 52-53 of
+// a condition and 68-69 of an action. 0 for an ordinary entry. A lesson
+// template sets 1, which disables the entry: the decoder ends the condition
+// list there and skips the action (rules 1-5). When the player makes the
+// item in a lesson, the ov019 editor (OpenEditorModePanel) rewrites 1 to 2.
+// RemoveRuleCondition and RemoveRuleAction do not delete an entry whose state
+// is nonzero; they set it back to 1.
+#define RULE_CONDITION_LOCK_BIT 52
+#define RULE_ACTION_LOCK_BIT 68
+#define RULE_LOCK_WIDTH 2
+#define RULE_LOCK_NONE 0
+#define RULE_LOCK_DISABLED 1
+#define RULE_LOCK_OPEN 2
+// The kind of every condition, action and win condition: bits 0-3.
+#define RULE_KIND_BIT 0
+#define RULE_KIND_WIDTH 4
+
+// More of the saved microgame, a 0x10000-byte creation whose first 0x100
+// bytes are a CreationHeader (wwdiy/save.h).
+#define GAME_SIZE 0x10000              // AreGamesEqual, InitMicrogameArchive
+// The background: 192 x 128 pixels in 4-bit 8x8 tiles, 24 tiles a row. Pixel
+// 0 is empty (0x0202c934 draws it as colour 0xe); HasBackgroundPixels counts
+// every word other than 0 and 0xeeeeeeee as drawn.
+#define GAME_BACKGROUND 0x100
+#define GAME_BACKGROUND_WORDS 0xc00
+// Read by HasBackgroundPixels: with a blank background, the game still counts
+// as having one when this byte is 0. Meaning unknown.
+#define GAME_BYTE_3101 0x3101
+// The art blocks: 256 blocks of 16 x 16 4-bit pixels (0x80 bytes). A frame of
+// an object is GetObjectFrameTileCount = (size + 1)^2 consecutive blocks from
+// SavedArt.frameTiles[frame] (CopyObjectFrameTiles, FindEndOfObjectTiles).
+#define GAME_ART_BLOCKS 0x3104
+#define GAME_ART_BLOCK_SIZE 0x80
+#define GAME_ART_BLOCK_COUNT 256
+// SavedObject[15] (below). The per-object lock bytes of the graphics editor
+// follow at 0xb8fc (docs/graphics_editor.md).
+#define GAME_OBJECT_RECORDS 0xb104
+#define GAME_OBJECT_RECORD_SIZE 0x88
+// Nonzero probably allows win-condition edits in a lesson: IsWinConditionsLocked
+// (ov019) reports the feature locked in a lesson while it is 0, and
+// PrepareLessonTemplateRules sets it for the win-condition lessons (8, 16,
+// 24, 32), which also clear every win condition.
+#define GAME_LESSON_WIN_EDIT 0xe619
+// Editing statistics, five words (docs/microgame_editor.md): [2] counts
+// frames spent editing (capped at 648000), the halfword at +0xe counts
+// preview plays (capped at 800).
+#define GAME_EDIT_STATS 0xea6c
+// The thumbnail: 96 x 64 pixels, 12 x 8 4-bit tiles (BuildGamePreviewTiles
+// draws the start state at half size and copies the canvas here).
+#define GAME_PREVIEW 0xea80
+#define GAME_PREVIEW_SIZE 0xc00
+#define GAME_PREVIEW_WIDTH_TILES 12
+#define GAME_PREVIEW_HEIGHT_TILES 8
+// Five bytes that InitMicrogameArchive sets to 1. Meaning unknown.
+#define GAME_BYTES_F680 0xf680
 
 // The packed rule tables as stored at GAME_RULES. Conditions and actions are
 // little-endian bit fields read with ReadRuleBits: bits 0-3 hold the kind
@@ -264,6 +388,40 @@ typedef struct SavedRules {
 WWDIY_CHECK(CheckSavedRuleSize, sizeof(SavedRule) == GAME_RULE_SIZE);
 WWDIY_CHECK(CheckSavedObjectSize, sizeof(SavedObjectRules) == GAME_RULES_PER_OBJECT);
 WWDIY_CHECK(CheckSavedWinOffset, GAME_RULES + OFFSET_OF(SavedRules, winConditions) == GAME_WIN_CONDITIONS);
+
+// One art (animation) of a saved object. Starts at byte 0x15 of the object
+// record; GetSavedArtRate and GetSavedArtFrameCount (0x0202e5f0,
+// 0x0202e664) read its first two bytes.
+typedef struct SavedArt {
+    u8 rate;           // index into the frame-time tables (gAnimationFrameTimes, gDisplayFrameTimes)
+    u8 frameCount;     // 0-4; 0 = art not drawn
+    u8 frameTiles[4];  // first GAME_ART_BLOCKS block of each frame (GetSavedArtFrameBlock)
+    u8 name[18];       // probably the art's name (docs/graphics_editor.md)
+    u8 reserved18[4];
+} SavedArt;
+
+// One object of a saved microgame (GAME_OBJECT_RECORDS + object * 0x88).
+typedef struct SavedObject {
+    u8 size;           // 0x00: art is (size + 1) * 16 pixels square (GetObjectSize)
+    u8 used;           // 0x01: IsObjectSlotUsed; DeleteObjectArt clears it
+    // 0x02: the object's name, a UTF-8 string: IsMicrogameObjectNameTaken
+    // compares it with strcmp. The name copiers (CopyNameWithCyclingSuffix)
+    // copy 19 bytes, probably this field.
+    u8 name[19];
+    SavedArt arts[4];  // 0x15
+    u8 unknown85;      // 0x85: cleared by DeleteObjectArt
+    u8 unknown86;      // 0x86: cleared by DeleteObjectArt
+    u8 reserved87;
+} SavedObject;
+
+WWDIY_CHECK(CheckSavedArtSize, sizeof(SavedArt) == 0x1c);
+WWDIY_CHECK(CheckSavedObjectName, OFFSET_OF(SavedObject, name) == 0x02);
+WWDIY_CHECK(CheckSavedObjectArts, OFFSET_OF(SavedObject, arts) == 0x15);
+WWDIY_CHECK(CheckSavedObjectUnknown85, OFFSET_OF(SavedObject, unknown85) == 0x85);
+WWDIY_CHECK(CheckSavedObjectSize, sizeof(SavedObject) == GAME_OBJECT_RECORD_SIZE);
+WWDIY_CHECK(CheckArtBlocksEnd, GAME_ART_BLOCKS + GAME_ART_BLOCK_COUNT * GAME_ART_BLOCK_SIZE == GAME_OBJECT_RECORDS);
+WWDIY_CHECK(CheckBackgroundEnd, GAME_BACKGROUND + GAME_BACKGROUND_WORDS * 4 == 0x3100);
+WWDIY_CHECK(CheckPreviewEnd, GAME_PREVIEW + GAME_PREVIEW_SIZE == GAME_BYTES_F680);
 
 #ifndef __MWERKS__
 #pragma pack(pop)

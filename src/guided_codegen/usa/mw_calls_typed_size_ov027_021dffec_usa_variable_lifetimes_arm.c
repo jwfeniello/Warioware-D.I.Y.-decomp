@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleProfileTouchInput ov027_021dffec_usa_variable_lifetimes
+#define gTouchInput target_020c97d8
 #define _s32_div_f target_020b3f68
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
@@ -30,7 +31,7 @@ struct Data_func_ov027_021dffec_arg1 {
     u16 field_16;
 };
 extern M2C_UNK target_0219f010;
-extern struct Data_GetTouchPosition_arg0 target_020c97d8;
+extern struct Data_GetTouchPosition_arg0 gTouchInput;
 s32 _s32_div_f(s32, s32);
 u16 * GetTouchPosition(struct Data_GetTouchPosition_arg0 *);
 void PlaySoundEffect(void *, s32);
@@ -42,7 +43,7 @@ void HandleProfileTouchInput(struct Data_func_ov027_021dffec_arg0 *arg0, struct 
     u32 temp_r3;
     u32 temp_r5;
 
-    var_r4 = arg0->field_d194 + (M2C_FIELD(GetTouchPosition(&target_020c97d8), u16 *, 2) - arg0->field_d188);
+    var_r4 = arg0->field_d194 + (M2C_FIELD(GetTouchPosition(&gTouchInput), u16 *, 2) - arg0->field_d188);
     if (var_r4 > 0xB2) {
         var_r4 = 0xB2;
     }

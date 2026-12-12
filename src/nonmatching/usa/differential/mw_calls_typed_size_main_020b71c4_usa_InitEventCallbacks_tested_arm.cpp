@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define __sinit_020b71c4 main_020b71c4_usa_InitEventCallbacks
+#define gSceneSteps target_020c1478
+#define gNoCallback target_020bfc00
 /* NAMES END */
 struct A { char pad[56]; };
 struct Handler { int h; void f(); };
@@ -9,8 +11,8 @@ typedef void (Handler::*HFn)();
 struct Rec { char pad[0x18]; DFn f3; DFn f4; DFn f5; DFn f6; HFn f7; };
 struct Pool { DFn m0; DFn m1; DFn m2; DFn m3; DFn m4; DFn m5; DFn m6; DFn m7; DFn m8; DFn m9; DFn m10; DFn m11; DFn m12; DFn m13; DFn m14; DFn m15; DFn m16; DFn m17; DFn m18; DFn m19; DFn m20; DFn m21; DFn m22; DFn m23; DFn m24; DFn m25; DFn m26; DFn m27; DFn m28; DFn m29; DFn m30; DFn m31; DFn m32; DFn m33; DFn m34; DFn m35; DFn m36; DFn m37; DFn m38; DFn m39; DFn m40; DFn m41; DFn m42; DFn m43; DFn m44; DFn m45; DFn m46; DFn m47; DFn m48; DFn m49; DFn m50; DFn m51; DFn m52; };
 extern "C" {
-extern Pool target_020c1478[];
-extern DFn target_020bfc00;
+extern Pool gSceneSteps[];
+extern DFn gNoCallback;
 extern Rec target_020c167c[];
 extern Rec target_020c16bc[];
 extern Rec target_020c16fc[];
@@ -20,41 +22,41 @@ extern Rec target_020c17bc[];
 extern Rec target_020c17fc[];
 }
 extern "C" void __sinit_020b71c4() {
-DFn nul = target_020bfc00;
-target_020c173c[0].f3 = target_020c1478[0].m16;
+DFn nul = gNoCallback;
+target_020c173c[0].f3 = gSceneSteps[0].m16;
 target_020c173c[0].f4 = nul;
-target_020c173c[0].f5 = target_020c1478[0].m28;
-target_020c173c[0].f6 = target_020c1478[0].m6;
-target_020c173c[0].f7 = static_cast<HFn>(target_020c1478[0].m33);
-target_020c177c[0].f3 = target_020c1478[0].m30;
+target_020c173c[0].f5 = gSceneSteps[0].m28;
+target_020c173c[0].f6 = gSceneSteps[0].m6;
+target_020c173c[0].f7 = static_cast<HFn>(gSceneSteps[0].m33);
+target_020c177c[0].f3 = gSceneSteps[0].m30;
 target_020c177c[0].f4 = nul;
-target_020c177c[0].f5 = target_020c1478[0].m5;
-target_020c177c[0].f6 = target_020c1478[0].m17;
-target_020c177c[0].f7 = static_cast<HFn>(target_020c1478[0].m15);
-target_020c17bc[0].f3 = target_020c1478[0].m10;
+target_020c177c[0].f5 = gSceneSteps[0].m5;
+target_020c177c[0].f6 = gSceneSteps[0].m17;
+target_020c177c[0].f7 = static_cast<HFn>(gSceneSteps[0].m15);
+target_020c17bc[0].f3 = gSceneSteps[0].m10;
 target_020c17bc[0].f4 = nul;
-target_020c17bc[0].f5 = target_020c1478[0].m11;
-target_020c17bc[0].f6 = target_020c1478[0].m14;
-target_020c17bc[0].f7 = static_cast<HFn>(target_020c1478[0].m20);
-target_020c17fc[0].f3 = target_020c1478[0].m18;
+target_020c17bc[0].f5 = gSceneSteps[0].m11;
+target_020c17bc[0].f6 = gSceneSteps[0].m14;
+target_020c17bc[0].f7 = static_cast<HFn>(gSceneSteps[0].m20);
+target_020c17fc[0].f3 = gSceneSteps[0].m18;
 target_020c17fc[0].f4 = nul;
-target_020c17fc[0].f5 = target_020c1478[0].m19;
-target_020c17fc[0].f6 = target_020c1478[0].m4;
-target_020c17fc[0].f7 = static_cast<HFn>(target_020c1478[0].m9);
-target_020c167c[0].f3 = target_020c1478[0].m1;
+target_020c17fc[0].f5 = gSceneSteps[0].m19;
+target_020c17fc[0].f6 = gSceneSteps[0].m4;
+target_020c17fc[0].f7 = static_cast<HFn>(gSceneSteps[0].m9);
+target_020c167c[0].f3 = gSceneSteps[0].m1;
 target_020c167c[0].f4 = nul;
-target_020c167c[0].f5 = target_020c1478[0].m8;
-target_020c167c[0].f6 = target_020c1478[0].m27;
-target_020c167c[0].f7 = static_cast<HFn>(target_020c1478[0].m3);
-target_020c16bc[0].f3 = target_020c1478[0].m45;
+target_020c167c[0].f5 = gSceneSteps[0].m8;
+target_020c167c[0].f6 = gSceneSteps[0].m27;
+target_020c167c[0].f7 = static_cast<HFn>(gSceneSteps[0].m3);
+target_020c16bc[0].f3 = gSceneSteps[0].m45;
 target_020c16bc[0].f4 = nul;
-target_020c16bc[0].f5 = target_020c1478[0].m46;
-target_020c16bc[0].f6 = target_020c1478[0].m0;
-target_020c16bc[0].f7 = static_cast<HFn>(target_020c1478[0].m52);
-target_020c16fc[0].f3 = target_020c1478[0].m50;
+target_020c16bc[0].f5 = gSceneSteps[0].m46;
+target_020c16bc[0].f6 = gSceneSteps[0].m0;
+target_020c16bc[0].f7 = static_cast<HFn>(gSceneSteps[0].m52);
+target_020c16fc[0].f3 = gSceneSteps[0].m50;
 target_020c16fc[0].f4 = nul;
-target_020c16fc[0].f5 = target_020c1478[0].m49;
-target_020c16fc[0].f6 = target_020c1478[0].m48;
-target_020c16fc[0].f7 = static_cast<HFn>(target_020c1478[0].m47);
+target_020c16fc[0].f5 = gSceneSteps[0].m49;
+target_020c16fc[0].f6 = gSceneSteps[0].m48;
+target_020c16fc[0].f7 = static_cast<HFn>(gSceneSteps[0].m47);
 }
 

@@ -1,11 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LookupModeTableA main_0202d284_usa_lookup_mode
+#define GetBuiltinGameBPath main_0202d284_usa_lookup_mode
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/save.h"
 
-extern M2C_UNK target_020ba060;
+#define gGameBFilePaths target_020ba060  /* "G/B/Bnn.GP" for nn = 00, 01, ... */
+extern const char *gGameBFilePaths[];
 
-s32 LookupModeTableA(s32 arg0,s32 arg1){s32 result=0;switch(arg0){case 0:return ((s32 *)&target_020ba060)[arg1];case 1:case 2:break;}return 0;}
+/* Returns the ROM path of built-in file `index` ("G/B/Bnn.GP") for kind 0
+ * (games), or 0 for the other kinds. */
+const char *GetBuiltinGameBPath(int kind, int index) {
+    switch (kind) {
+    case SAVE_KIND_GAME:
+        return gGameBFilePaths[index];
+    case SAVE_KIND_RECORD:
+    case SAVE_KIND_COMIC:
+        break;
+    }
+    return 0;
+}

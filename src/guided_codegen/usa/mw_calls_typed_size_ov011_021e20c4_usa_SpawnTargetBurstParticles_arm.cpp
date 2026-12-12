@@ -1,14 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SpawnTargetBurstParticles ov011_021e20c4_usa_SpawnTargetBurstParticles
+#define gRandom target_01ffe200
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetSpritePosition_021e0318 target_021e0318
 #define SetControlVisibility target_0200ea20
+#define FX_SinCosTable_ target_020ba9c0
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_01ffe200[];
-extern const short target_020ba9c0[];
+extern u8 gRandom[];
+extern const short FX_SinCosTable_[];
 int RandomRangeInclusive_01ff80b4(u8 *, int, int);
 }
 struct Widget {
@@ -41,28 +43,28 @@ extern "C" void SpawnTargetBurstParticles(u8 *s, short x,
     *(int *)(p + 0x14c0c) = y << 12;
     switch (made % 6) {
     case 0:
-      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(target_01ffe200, -16384, 0);
-      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(target_01ffe200, -16384, 0);
+      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(gRandom, -16384, 0);
+      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(gRandom, -16384, 0);
       break;
     case 1:
-      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 16384);
-      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(target_01ffe200, -16384, 0);
+      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(gRandom, 0, 16384);
+      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(gRandom, -16384, 0);
       break;
     case 2:
-      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 16384);
-      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 16384);
+      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(gRandom, 0, 16384);
+      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(gRandom, 0, 16384);
       break;
     case 3:
-      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(target_01ffe200, -16384, 0);
-      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 16384);
+      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(gRandom, -16384, 0);
+      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(gRandom, 0, 16384);
       break;
     case 4:
     default:
-      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(target_01ffe200, -4096, 4096);
-      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(target_01ffe200, -4096, 4096);
+      *(int *)(p + 85008) = RandomRangeInclusive_01ff80b4(gRandom, -4096, 4096);
+      *(int *)(p + 85012) = RandomRangeInclusive_01ff80b4(gRandom, -4096, 4096);
       break;
     }
-    short animation = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 2) + 66;
+    short animation = RandomRangeInclusive_01ff80b4(gRandom, 0, 2) + 66;
     u8 *w = ((Widget *)(s + 0x4334))[i + 48].bytes;
     SetSpriteAnimationIndex(w + 200, animation);
     SetSpritePosition_021e0318(w, x, y);

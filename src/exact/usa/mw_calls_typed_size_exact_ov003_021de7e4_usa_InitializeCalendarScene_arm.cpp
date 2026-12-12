@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeCalendarScene ov003_021de7e4_usa_InitializeCalendarScene
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadScreenTilemap target_02009380
 #define SetEntryAnimation target_02011960
@@ -9,10 +11,12 @@
 #define FreeHeapLocked target_0200274c
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gNoCallback target_020bfc00
+#define gSaveManagerHigh target_021cad24
 #define ShutdownCalendarScene target_021def6c
 #define InitializeScenePromptControls target_02035678
 #define LoadMessageBank target_0200c2e0
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadTwoResources target_0200136c
 #define GetSpriteShapeSizeIndex target_02007eb0
@@ -34,7 +38,9 @@
 #define GetDateTimeFields target_0200131c
 #define CheckFileExistsWhenIdle target_0200604c
 #define StartScreenFadeOnce target_02005f30
+#define gSaveManager target_021a2d24
 #define gMessageBank target_021a2760
+#define gPalettes target_021a0a6c
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed short s16;
@@ -45,7 +51,7 @@ extern "C" {
 void ShutdownCalendarScene(u8 *self);
 void InitializeScenePromptControls(u8 *self);
 void LoadMessageBank(u8 *p, int v);
-void DestructSceneBase(u8 *p);
+void ResetScreenSettings(u8 *p);
 void ApplyDisplaySettings(u8 *p);
 void LoadTwoResources(u8 *p);
 int GetSpriteShapeSizeIndex(int v);
@@ -77,17 +83,17 @@ void SetSpriteAnimationIndex(u8 *p, s16 v);
 void CheckFileExistsWhenIdle(u8 *p, int v);
 void StartScreenFadeOnce(u8 *p, int v);
 
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 extern u8 gMessageBank[];
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_021dffe8[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021dfff4[];
 extern u8 target_021e0004[];
 extern u8 target_021e0010[];
 extern u8 target_021e0020[];
 extern u8 target_021e0030[];
-extern u8 target_021a0ad0[];
+extern u8 gBgLayers[];
 extern u8 target_021e0040[];
 extern u8 target_021e0050[];
 extern u8 target_021a0b20[];
@@ -97,17 +103,17 @@ extern u8 target_021e007c[];
 extern u8 target_021e0088[];
 extern u8 target_021dfda8[];
 extern u8 target_021df570[];
-extern const u32 target_020bfc00[];
+extern const u32 gNoCallback[];
 extern s32 target_021a2cbc;
 extern u8 target_021dfdaa[];
 extern u8 target_021dfdac[];
 extern u8 target_021a4d24[];
 extern u32 target_021a5850;
-struct Sys { u8 pad[0xb08]; u8 dirty; }; extern Sys target_021cad24;
+struct Sys { u8 pad[0xb08]; u8 dirty; }; extern Sys gSaveManagerHigh;
 extern u8 target_020ca010[];
 }
 
-#define SAVE target_021a2d24
+#define SAVE gSaveManager
 #define B(off) (*(u8 *)(self + (off)))
 #define H(off) (*(s16 *)(self + (off)))
 #define W(off) (*(u32 *)(self + (off)))
@@ -116,7 +122,7 @@ struct OwnerPad { u8 pad[0x38]; };
 struct OwnerBase { u8 x; };
 struct OwnerSelf : OwnerPad, OwnerBase {};
 #define OWNER ((u8 *)static_cast<OwnerBase *>((OwnerSelf *)self))
-#define LOAD_ANIM(id, data) LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(id) * 12, data, 0)
+#define LOAD_ANIM(id, data) LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(id) * 12, data, 0)
 #define DIGIT(off, v) SetSpriteAnimationIndex(self + (off), (s16)((v) + 0x38))
 #define MODE B(0x4c64)
 #define SEL target_021a2cbc
@@ -133,13 +139,13 @@ extern "C" void InitializeCalendarScene(u8 *self)
     ShutdownCalendarScene(self);
     InitializeScenePromptControls(self);
     LoadMessageBank(gMessageBank, 0x22);
-    DestructSceneBase(target_020c94f4);
-    *(u32 *)(target_020c94f4 + 0x10) = 0x11;
-    *(u32 *)(target_020c94f4 + 0x138) = 0x15;
-    *(u32 *)(target_020c94f4 + 0x170) = 3;
-    *(u32 *)(target_020c94f4 + 0x18c) = 2;
-    *(u32 *)(target_020c94f4 + 0x194) = 0;
-    ApplyDisplaySettings(target_020c94f4);
+    ResetScreenSettings(gScreens);
+    *(u32 *)(gScreens + 0x10) = 0x11;
+    *(u32 *)(gScreens + 0x138) = 0x15;
+    *(u32 *)(gScreens + 0x170) = 3;
+    *(u32 *)(gScreens + 0x18c) = 2;
+    *(u32 *)(gScreens + 0x194) = 0;
+    ApplyDisplaySettings(gScreens);
     LoadTwoResources(target_021dffe8);
 
     LOAD_ANIM(0x14, target_021dfff4);
@@ -151,17 +157,17 @@ extern "C" void InitializeCalendarScene(u8 *self)
     LoadSceneCharResource(0x10, target_021e0030, 0, 1);
     LoadSceneCharResource(0x20, target_021e0030, 0, 1);
 
-    ResetBackgroundLayers(target_021a0ad0);
-    ReloadBackgroundPalettes(target_021a0ad0);
+    ResetBackgroundLayers(gBgLayers);
+    ReloadBackgroundPalettes(gBgLayers);
     if (MODE)
-        LoadScreenTilemap(target_021a0ad0, target_021e0040, 0, 0);
+        LoadScreenTilemap(gBgLayers, target_021e0040, 0, 0);
     else
-        LoadScreenTilemap(target_021a0ad0, target_021e0050, 0, 0);
+        LoadScreenTilemap(gBgLayers, target_021e0050, 0, 0);
     LoadScreenTilemap(target_021a0b20, target_021e0068, 0, 0);
     FillTilemapRange(target_021a0b48, 0);
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x60] = 1;
-    target_021a0ad0[0x88] = 1;
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x60] = 1;
+    gBgLayers[0x88] = 1;
 
     if (W(0x24c8)) {
         FreeHeapLocked((void *)W(0x24c8));
@@ -190,8 +196,8 @@ extern "C" void InitializeCalendarScene(u8 *self)
     AttachChildToVector_02010eb0(self + 0x38, self + 0x4798);
     ShowControlWithParams(self + 0x4798, 1, 0x10, 1, 1);
 
-    W(0x484c) = target_020bfc00[0];
-    W(0x4850) = target_020bfc00[1];
+    W(0x484c) = gNoCallback[0];
+    W(0x4850) = gNoCallback[1];
     if (MODE == 0)
         B(0x24b5) = 1;
     CallLoadCanvasTextScreen(self + 0x23e8);
@@ -218,13 +224,13 @@ extern "C" void InitializeCalendarScene(u8 *self)
 
     if (MODE == 0 && (*(u32 *)(target_021a4d24 + 0xb2c) & 0x40000) == 0) {
         *(u32 *)(target_021a4d24 + 0xb2c) |= 0x40000;
-        target_021cad24.dirty = 1;
+        gSaveManagerHigh.dirty = 1;
         InitCalendarCursorPosition(self);
     } else {
         DrawCalendarMessages(self);
     }
 
-    if (target_021cad24.dirty)
+    if (gSaveManagerHigh.dirty)
         CommitSaveWithWorkerSync(SAVE);
 
     GetDateTimeFields(GetLatestDate(), &year, &month, &mday, &wday);

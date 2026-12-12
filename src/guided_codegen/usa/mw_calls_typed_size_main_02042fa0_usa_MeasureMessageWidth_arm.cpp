@@ -2,6 +2,7 @@
 #define MeasureMessageWidth main_02042fa0_usa_MeasureMessageWidth
 #define ReadMessageGlyph target_02042ebc
 #define ParseMessage target_0200ba7c
+#define gFont target_021a0a38
 #define MeasureTextLine target_0200b678
 /* NAMES END */
 #include "src/guided_codegen/usa/message_command.h"
@@ -9,7 +10,7 @@
 extern "C" {
 int ReadMessageGlyph(const char *, char *, u8 *, MessageCommand *, TagCallback);
 void ParseMessage(unsigned short, TagCallbackInfo *);
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 int MeasureTextLine(const void *, int, const char *, const char **);
 }
 
@@ -30,7 +31,7 @@ extern "C" int MeasureMessageWidth(const char *text,
         break;
       if (*glyph == 10)
         current = 0;
-      current += MeasureTextLine(target_021a0a38, 2, glyph, 0);
+      current += MeasureTextLine(gFont, 2, glyph, 0);
       if (current > result)
         result = current;
     } else {

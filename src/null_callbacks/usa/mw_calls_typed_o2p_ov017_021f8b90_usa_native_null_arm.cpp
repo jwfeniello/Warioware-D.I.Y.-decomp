@@ -7,25 +7,29 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 extern "C" u32 SeekControlAnimationToEnd(void *);
-extern "C" void OpenObjectFrameEditor(void *);
+extern "C" void OpenObjectFrameEditor(GraphicsObjectMenu *);
 
-extern "C" void ResetObjectFrameEditor(void *arg0) {
-    s32 var_r6;
+/* Fade callback (table entry 66) set by the cancel button of the copy
+ * screens (EditorShowControlButtonHandler_021f9fa8): clears the busy flag and the fade callback, reopens
+ * the object screen and finishes the animations of the tile counter, the
+ * animation list and the ten menu buttons at once. The callback is
+ * cleared with a null C++ pointer to member. */
+extern "C" void ResetObjectFrameEditor(GraphicsObjectMenu *menu) {
+    s32 i;
 
-    M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    M2C_FIELD(arg0, Callback *, 0xF88C) = 0;
-    OpenObjectFrameEditor(arg0);
-    SeekControlAnimationToEnd(((u8 *)arg0) + 0xA918);
-    SeekControlAnimationToEnd(((u8 *)arg0) + 0x35B0);
-    var_r6 = 0;
+    menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
+    *(Callback *)&menu->fadeCallback = 0;
+    OpenObjectFrameEditor(menu);
+    SeekControlAnimationToEnd(&menu->digitList);
+    SeekControlAnimationToEnd(&menu->animationList);
+    i = 0;
     do {
-        SeekControlAnimationToEnd((void *) ((var_r6 * 0x170) + (s32) (((u8 *)arg0) + 0x2750)));
-        var_r6 += 1;
-    } while (var_r6 < 0xA);
+        SeekControlAnimationToEnd(&menu->menuButtons[i]);
+        i += 1;
+    } while (i < 10);
 }
-

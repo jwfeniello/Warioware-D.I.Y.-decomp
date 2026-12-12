@@ -1,9 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RunSceneLoop main_02027d34_usa_RunSceneLoop
+#define gScreens target_020c94f4
+#define gKeyInput target_020c975c
 #define OS_WaitVBlankIntr target_02094be8
 #define MI_StopDma target_0209528c
 #define ApplyDisplaySettings target_02003e9c
 #define GetTransferContext_020263a8 target_020263a8
+#define gBackupDevice target_0219f920
+#define gDmaQueue target_020c88a4
+#define gPalettes target_021a0a6c
+#define gBgLayers target_021a0ad0
+#define gTouchInput target_020c97d8
 #define IsLidOrWorkerIdle target_02007558
 #define ShutdownGameSystems target_02027ed0
 #define InitGameSystems target_02027f3c
@@ -46,9 +53,9 @@ struct RuntimeFlags {
 };
 extern "C" {
 extern RuntimeFlags target_021a2b3c;
-extern u8 target_020c94f4[], target_020c975c[], target_0219f920[],
-    target_020c88a4[], target_021a0a6c[], target_021a0ad0[], target_021a0b70[],
-    target_020c97d8[], target_020ca010[];
+extern u8 gScreens[], gKeyInput[], gBackupDevice[],
+    gDmaQueue[], gPalettes[], gBgLayers[], target_021a0b70[],
+    gTouchInput[], target_020ca010[];
 extern void *target_021a2b34;
 void OS_WaitVBlankIntr(), MI_StopDma(int), ApplyDisplaySettings(void *),
     IsLidOrWorkerIdle(void *), ShutdownGameSystems(SceneLoop *),
@@ -65,16 +72,16 @@ extern "C" void RunSceneLoop(SceneLoop *scene) {
   enum { ResetButtons = 0x30c, OneFrame = 1 << 12 };
   for (;;) {
     if (target_021a2b3c.reset && !target_021a2b3c.active &&
-        scene->resetEnabled && (*(int *)target_020c975c & ResetButtons) == ResetButtons) {
-      *(volatile u8 *)(target_020c975c + 0x78) = 1;
-      *(volatile int *)(target_020c94f4 + 0xc) = -16;
-      *(int *)(target_020c94f4 + 0x134) = -16;
+        scene->resetEnabled && (*(int *)gKeyInput & ResetButtons) == ResetButtons) {
+      *(volatile u8 *)(gKeyInput + 0x78) = 1;
+      *(volatile int *)(gScreens + 0xc) = -16;
+      *(int *)(gScreens + 0x134) = -16;
       // Wait for VBlank before stopping DMA on channels 0 and 1.
       OS_WaitVBlankIntr();
       MI_StopDma(0);
       MI_StopDma(1);
-      ApplyDisplaySettings(target_020c94f4);
-      IsLidOrWorkerIdle(target_0219f920);
+      ApplyDisplaySettings(gScreens);
+      IsLidOrWorkerIdle(gBackupDevice);
       ShutdownGameSystems(scene);
       InitGameSystems(scene, 0);
     }
@@ -88,19 +95,19 @@ extern "C" void RunSceneLoop(SceneLoop *scene) {
     // Synchronize display, palette, background and sprite updates to VBlank.
     scene->needsService = 1;
     OS_WaitVBlankIntr();
-    RunPendingDmaFill(target_020c94f4);
-    ApplyDisplaySettings(target_020c94f4);
-    ProcessDmaQueue(target_020c88a4);
-    FreeSceneResourceSlots(target_021a0a6c);
-    UpdateSubScreenBgBuffers(target_021a0ad0);
+    RunPendingDmaFill(gScreens);
+    ApplyDisplaySettings(gScreens);
+    ProcessDmaQueue(gDmaQueue);
+    FreeSceneResourceSlots(gPalettes);
+    UpdateSubScreenBgBuffers(gBgLayers);
     ApplyOamAndFlushImageUploads(target_021a0b70);
     FlushSpriteImageUploads(target_021a0b70);
     InitializeRecordPairs(target_021a0b70);
-    RunSceneLoopStep(target_020c975c);
+    RunSceneLoopStep(gKeyInput);
     if (target_021a2b34)
       CallUpdateChannelState(target_021a2b34);
     UpdateLidState(&target_021a2b3c);  // Update the lid state.
-    UpdateTouchSamples(target_020c97d8);
+    UpdateTouchSamples(gTouchInput);
     UpdateSoundVolumeFade(target_020ca010);  // Advance the sound volume fade.
   }
 }

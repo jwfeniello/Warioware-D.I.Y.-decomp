@@ -1,10 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartEditorExample ov019_021f9724_usa_cppvirtual
 #define StartWidgetMotion target_0200d78c
 #define StartWidgetMotionDefault target_0200d75c
 #define SetControlVisibility target_0200ea20
 #define UpdateAnimationTimer target_0200d814
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define gRandom target_01ffe200
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -22,12 +24,12 @@ extern "C" s32 RandomRangeInclusive_01ff80b4(...);
 extern "C" s32 StartWidgetMotionDefault(...);
 extern "C" s32 StartWidgetMotion(...);
 extern "C" s32 SetControlVisibility(...);
-extern "C" u8 target_01ffe200[];
+extern "C" u8 gRandom[];
 extern "C" u8 target_0220a1bc[];
 extern "C" u8 target_0220b5e0[];
 extern "C" void UpdateAnimationTimer(...);
 
-extern "C" void ov019_021f9724_usa_cppvirtual(int param_1)
+extern "C" void StartEditorExample(int param_1)
 
 {
   int iVar1;
@@ -147,7 +149,7 @@ extern "C" void ov019_021f9724_usa_cppvirtual(int param_1)
     goto code_r0x021f97bc;
   case 7:
 code_r0x021f97bc:
-    iVar1 = RandomRangeInclusive_01ff80b4((int *)&(*(u32 *)target_01ffe200),0,2);
+    iVar1 = RandomRangeInclusive_01ff80b4((int *)&(*(u32 *)gRandom),0,2);
     SetControlVisibility(param_1 + 0x113a0,1);
     UpdateAnimationTimer((void *)(param_1 + 0x113c4));
     StartWidgetMotionDefault((void *)(param_1 + 0x113c4),0,-1,0,-0x60,'\x04');

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsBlankChar target_0203ce5c
+#define gFont target_021a0a38
 #define RenderObjectKindLabel target_0203c304
 #define UpdateAnimationTimer target_0200d814
 #define StartWidgetMotionDefault target_0200d75c
@@ -43,7 +44,7 @@ extern "C" void SetSelectedEntrySprite(u8 *, int);
 extern "C" void RefreshTextEditorLines(u8 *);
 extern "C" void PlaySoundEffect(u8 *, int);
 extern "C" u8 target_020c1b1c[];
-extern "C" u8 target_021a0a38[];
+extern "C" u8 gFont[];
 
 extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
   RenderObjectKindLabel(self, item[0xbc], 1);
@@ -55,7 +56,7 @@ extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
 
   u8 *p = GetObjectKindLabelText(self);
   for (int i = 0; i < item[0xbc]; i++) {
-    ((SkipFn)I32(target_021a0a38, 4))(&p);
+    ((SkipFn)I32(gFont, 4))(&p);
     while (*p == 0xd || *p == 0xa)
       p++;
   }
@@ -102,7 +103,7 @@ extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
   InitCanvasSurface(line, 2, 2);
   p = base + sb * 3;
   DrawGlyph(self, self + 0x7870 + sb * 0x170, 1, 0, line,
-                  target_021a0a38, &p, 1);
+                  gFont, &p, 1);
 
   if (ok) {
     if (I32(self, 0xb4dc) < I32(self, 0xb4d8) - 1) {

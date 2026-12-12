@@ -8,7 +8,9 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct VirtualInterface0 {
+// A control whose virtual slot 10 takes a touch point relative to the
+// control's position (the u16 pair at 0x14).
+struct TouchHandler {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -19,27 +21,32 @@ struct VirtualInterface0 {
     virtual void method_7();
     virtual void method_8();
     virtual void method_9();
-    virtual int invoke(int, u32);
+    virtual int onTouch(int x, u32 y);  // slot 10
 };
+// data_020c97d8: the touch input (proposed gTouchInput).
 extern "C" u8 target_020c97d8[];
+// Nonzero while the stylus is down (byte 0x810 of the touch input).
 extern "C" unsigned int GetInputStateByte810(...);
+// The current touch point: x, then y.
 extern "C" unsigned short * GetTouchPosition(...);
 
-extern "C" int  DispatchTouchToHandler(void *a1)
+// Returns 0 when the stylus is up. Otherwise passes the touch point,
+// relative to the control's position, to the control's slot 10 and
+// returns its result.
+extern "C" int  DispatchTouchToHandler(void *control)
 {
-  short v3; 
-  unsigned short *v4; 
-  short v5; 
-  int v6; 
-  unsigned short *v7; 
+  short left;
+  unsigned short *point;
+  short top;
+  int x;
+  unsigned short *point2;
 
   if ( GetInputStateByte810((unsigned int)((void *)target_020c97d8)) == 0 )
     return 0;
-  v3 = *((u16 *)a1 + 10);
-  v4 = GetTouchPosition(((void *)target_020c97d8));
-  v5 = *((u16 *)a1 + 11);
-  v6 = (short)(*v4 - v3);
-  v7 = GetTouchPosition(((void *)target_020c97d8));
-  return ((VirtualInterface0 *)(a1))->invoke(v6, (short)(v7[1] - v5));
+  left = *((u16 *)control + 10);   // 0x14
+  point = GetTouchPosition(((void *)target_020c97d8));
+  top = *((u16 *)control + 11);    // 0x16
+  x = (short)(*point - left);
+  point2 = GetTouchPosition(((void *)target_020c97d8));
+  return ((TouchHandler *)(control))->onTouch(x, (short)(point2[1] - top));
 }
-

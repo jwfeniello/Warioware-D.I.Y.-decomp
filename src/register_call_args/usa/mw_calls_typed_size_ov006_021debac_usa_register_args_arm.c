@@ -1,19 +1,24 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitProfileSelectionSceneDisplay ov006_021debac_usa_register_args
+#define gScreens target_020c94f4
 #define AttachChildToVector_02010eb0 target_02010eb0
+#define gBgLayers target_021a0ad0
 #define SetControlVisibility target_0200ea20
 #define AttachSpriteWidgetToVector target_020114b0
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
+#define gPalettes target_021a0a6c
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundDefault target_02007f08
+#define gSubBg1 target_021a0b34
 #define gMessageBank target_021a2760
+#define gSaveManager target_021a2d24
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define CheckFileExistsWhenIdle target_0200604c
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define StartScreenFadeOnce target_02005f30
 #define AllocateTileBuffer target_02008d08
@@ -326,13 +331,13 @@ struct Data_Class_CFactory {
     u32 field_11bf0;
 };
 extern M2C_UNK target_021a0b20;
-extern M2C_UNK target_021a0b34;
+extern M2C_UNK gSubBg1;
 extern M2C_UNK target_021a4d24;
 extern s32 target_020ca010;
-extern s32 target_021a0a6c;
-extern s32 target_021a0ad0;
+extern s32 gPalettes;
+extern s32 gBgLayers;
 extern s32 gMessageBank;
-extern s32 target_021a2d24;
+extern s32 gSaveManager;
 extern s32 target_021e136c;
 extern s32 target_021e13ac;
 extern s32 target_021e146c;
@@ -353,14 +358,14 @@ extern s32 target_021e20e4;
 extern s32 target_021e20f0;
 extern s32 target_021e2104;
 extern s32 target_021e2118;
-extern struct Data_DestructSceneBase_arg0 target_020c94f4;
+extern struct Data_DestructSceneBase_arg0 gScreens;
 extern struct Data_FillTilemapRange_arg0 target_021a0b48;
 s32 LoadCanvasCharFileWithFormat(void *, M2C_UNK *, s32, s32);
 s32 CheckFileExistsWhenIdle(void *, s32);
 u32 * LoadAndRegisterPaletteFile(void *, M2C_UNK *, s32);
 u32 * LoadAndRegisterTextureFile(void *, M2C_UNK *, s32);
 void LoadTwoResources(M2C_UNK *);
-void DestructSceneBase(struct Data_DestructSceneBase_arg0 *);
+void ResetScreenSettings(struct Data_DestructSceneBase_arg0 *);
 void ApplyDisplaySettings(void *);
 void StartScreenFadeOnce(void *, s32);
 void LoadBackgroundDefault(M2C_UNK *, s32, M2C_UNK *, s32);
@@ -414,57 +419,57 @@ void InitProfileSelectionSceneDisplay(struct Data_Class_CFactory *arg0) {
     ReleaseSceneResources_021df3d4(arg0);
     InitializeScenePromptControls((struct Data_InitializeScenePromptControls_arg0 *) arg0);
     LoadMessageBank(&gMessageBank, 0x18);
-    DestructSceneBase(&target_020c94f4);
-    target_020c94f4.field_130 = 1;
-    target_020c94f4.field_138 = 0x15;
-    target_020c94f4.field_194 = 0;
-    target_020c94f4.field_190 = 1;
-    target_020c94f4.field_198 = 2;
-    target_020c94f4.field_18c = 3;
-    target_020c94f4.field_13c = 0;
-    target_020c94f4.field_14c = 1;
-    target_020c94f4.field_15c = 0;
-    target_020c94f4.field_178 = 1;
-    target_020c94f4.field_148 = 1;
-    target_020c94f4.field_158 = 5;
-    target_020c94f4.field_170 = 3;
-    target_020c94f4.field_188 = 7;
-    target_020c94f4.field_4 = 0;
-    target_020c94f4.field_10 = 0x13;
-    target_020c94f4.field_68 = 0;
-    target_020c94f4.field_70 = 1;
-    target_020c94f4.field_6c = 2;
-    target_020c94f4.field_64 = 3;
-    target_020c94f4.field_14 = 0;
-    target_020c94f4.field_24 = 0;
-    target_020c94f4.field_34 = 0;
-    target_020c94f4.field_4c = 0;
-    target_020c94f4.field_20 = 1;
-    target_020c94f4.field_30 = 6;
-    target_020c94f4.field_48 = 3;
-    target_020c94f4.field_60 = 1;
-    ApplyDisplaySettings(&target_020c94f4);
+    ResetScreenSettings(&gScreens);
+    gScreens.field_130 = 1;
+    gScreens.field_138 = 0x15;
+    gScreens.field_194 = 0;
+    gScreens.field_190 = 1;
+    gScreens.field_198 = 2;
+    gScreens.field_18c = 3;
+    gScreens.field_13c = 0;
+    gScreens.field_14c = 1;
+    gScreens.field_15c = 0;
+    gScreens.field_178 = 1;
+    gScreens.field_148 = 1;
+    gScreens.field_158 = 5;
+    gScreens.field_170 = 3;
+    gScreens.field_188 = 7;
+    gScreens.field_4 = 0;
+    gScreens.field_10 = 0x13;
+    gScreens.field_68 = 0;
+    gScreens.field_70 = 1;
+    gScreens.field_6c = 2;
+    gScreens.field_64 = 3;
+    gScreens.field_14 = 0;
+    gScreens.field_24 = 0;
+    gScreens.field_34 = 0;
+    gScreens.field_4c = 0;
+    gScreens.field_20 = 1;
+    gScreens.field_30 = 6;
+    gScreens.field_48 = 3;
+    gScreens.field_60 = 1;
+    ApplyDisplaySettings(&gScreens);
     LoadTwoResources(&target_021e2064);
-    LoadBackgroundDefault(&target_021a0a6c, 0x34, &target_021e2074, 0);
-    LoadBackgroundDefault(&target_021a0a6c, 0x38, &target_021e2080, 0);
+    LoadBackgroundDefault(&gPalettes, 0x34, &target_021e2074, 0);
+    LoadBackgroundDefault(&gPalettes, 0x38, &target_021e2080, 0);
     LoadCharacterGraphicsFile(0x14, &target_021e208c, 0, 1);
     LoadCharacterGraphicsFile(0x15, &target_021e208c, 0, 1);
     LoadCharacterGraphicsFile(0x16, &target_021e208c, 0, 1);
     LoadCharacterGraphicsFile(0x24, &target_021e209c, 0, 1);
     LoadCharacterGraphicsFile(0x25, &target_021e209c, 0, 1);
     LoadSceneCharResource(0x30, &target_021e20ac, 0, 1);
-    ResetBackgroundLayers(&target_021a0ad0);
-    AllocateTileBuffer(&target_021a0b34, 3U);
-    ReloadBackgroundPalettes(&target_021a0ad0);
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x60) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x74) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x88) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x10) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x24) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x38) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x4C) = 1;
+    ResetBackgroundLayers(&gBgLayers);
+    AllocateTileBuffer(&gSubBg1, 3U);
+    ReloadBackgroundPalettes(&gBgLayers);
+    M2C_FIELD(&gBgLayers, s8 *, 0x60) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x74) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x88) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x10) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x24) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x38) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x4C) = 1;
     LoadScreenTilemap(&target_021a0b20, &target_021e20bc, 0, 0);
-    LoadScreenTilemap(&target_021a0ad0, &target_021e20bc, 0, 0);
+    LoadScreenTilemap(&gBgLayers, &target_021e20bc, 0, 0);
     arg0->field_24c8 = (u32) LoadAndRegisterPaletteFile(&arg0->padding_3c[0x494] + 0x2000, &target_021e20cc, 0);
     arg0->field_24cc = (u32) LoadAndRegisterTextureFile(&arg0->padding_3c[0x98] + 0x2400, &target_021e20d8, 0);
     LoadTwoResources(&target_021e20e4);
@@ -532,7 +537,7 @@ void InitProfileSelectionSceneDisplay(struct Data_Class_CFactory *arg0) {
         SetControlVisibility(((void *)arg0) + 0x2600, 0);
         arg0->field_11be4 = 1;
     }
-    if (M2C_FIELD(&target_021a2d24, u8 *, 0x6B6) == 0) {
+    if (M2C_FIELD(&gSaveManager, u8 *, 0x6B6) == 0) {
         SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_3c[0x734] + 0x2000), 0);
         if (arg0->field_11be4 == 1) {
             arg0->field_11be4 = 2;

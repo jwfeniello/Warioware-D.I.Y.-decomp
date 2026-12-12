@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpMenuSelectionScreen ov002_021e3400_usa_SetUpMenuSelectionScreen
+#define gScreens target_020c94f4
+#define gNoCallback target_020bfc00
 #define LoadMenuScreenBackgrounds target_021e69a8
 #define StartMenuZoom target_021eb2c8
 #define SetWidgetListVisibility target_020116a4
@@ -15,8 +17,8 @@
 typedef unsigned char u8;
 
 extern "C" {
-extern int target_020c94f4[];
-extern MemberCallbackRecord target_020bfc00, target_021ef7c0[];
+extern int gScreens[];
+extern MemberCallbackRecord gNoCallback, target_021ef7c0[];
 void LoadMenuScreenBackgrounds(u8 *, int, int, int), StartMenuZoom(u8 *, int, int, int),
     SetWidgetListVisibility(u8 *, int), SetControlVisibility(u8 *, int),
     SetAnimationActive(u8 *, int),
@@ -28,12 +30,12 @@ void LoadMenuScreenBackgrounds(u8 *, int, int, int), StartMenuZoom(u8 *, int, in
 extern "C" void SetUpMenuSelectionScreen(u8 *scene,
                                                             int mode) {
   LoadMenuScreenBackgrounds(scene, 1, 0, 1);
-  target_020c94f4[4] |= 1;
+  gScreens[4] |= 1;
   StartMenuZoom(scene, 2048, 4096, 1);
   SetWidgetListVisibility(scene + 0x4c54, 0);
   SetControlVisibility(scene + 0x642c, 0);
   SetAnimationActive(scene + 0x10874, 0);
-  SetPairedWidgetVisibility(scene, 1, target_020bfc00);
+  SetPairedWidgetVisibility(scene, 1, gNoCallback);
   ActivateButtonAndPlaySound(scene, mode, 0, 1, 0);
   SetMenuEntryAnimationState(scene, 0, 0);
   ShowMenuEntryControl(scene, 1, 0);

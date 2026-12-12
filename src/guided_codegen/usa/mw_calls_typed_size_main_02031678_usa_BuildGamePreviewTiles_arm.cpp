@@ -7,40 +7,48 @@
 #define ConstructImageBuffer target_01ff81c4
 #define InitCanvasSurface target_01ff82f0
 #define MemCopy32 target_020955c4
-#define ConstructMicrogameRuntime target_01ff9ca0
+#define DestructMicrogameRuntime target_01ff9ca0
 #define OperatorDelete_02002878 target_02002878
 #define DestructImageBuffer target_01ff81fc
 /* NAMES END */
-typedef unsigned char u8;
-struct Tiles {
-  u8 *owner;
-  u8 *data;
-  u8 rest[32];
-};
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/save.h"
+
+// func_0202c934 (runtime, canvas, drawObjects, drawBorder, scale): draws the
+// background and the objects of a running microgame into a canvas, shrunk by
+// `scale` (proposed DrawMicrogameThumbnail).
+#define DrawMicrogameThumbnail target_0202c934
 extern "C" {
-u8 *Alloc(unsigned), *ConstructMicrogameRuntime_01ff9bc0(u8 *);
-void ResetMicrogameRuntime(u8 *, int), DecodeMicrogameRulesAndInitializeObjects(u8 *),
-    ConstructImageBuffer(Tiles *), InitCanvasSurface(Tiles *, int, int),
-    target_0202c934(u8 *, Tiles *, int, int, int),
-    MemCopy32(const void *, void *, unsigned), ConstructMicrogameRuntime(u8 *),
-    OperatorDelete_02002878(u8 *), DestructImageBuffer(Tiles *);
+MicrogameRuntime *Alloc(unsigned),
+    *ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *);
+void ResetMicrogameRuntime(MicrogameRuntime *, int seed),
+    DecodeMicrogameRulesAndInitializeObjects(MicrogameRuntime *),
+    ConstructImageBuffer(CanvasSurface *),
+    InitCanvasSurface(CanvasSurface *, int widthTiles, int heightTiles),
+    DrawMicrogameThumbnail(MicrogameRuntime *, CanvasSurface *, int, int, int),
+    MemCopy32(const void *source, void *destination, unsigned size),
+    DestructMicrogameRuntime(MicrogameRuntime *),  // the destructor (renames file)
+    OperatorDelete_02002878(MicrogameRuntime *), DestructImageBuffer(CanvasSurface *);
 }
 
+// Makes the game's thumbnail (GAME_PREVIEW): runs the game's start state in a
+// temporary runtime, seeded from the header, draws it at half size into a
+// 12 x 8-tile canvas and copies the pixels into the game.
 extern "C" void BuildGamePreviewTiles(u8 *game) {
-  u8 *preview = Alloc(0x321e4);
+  MicrogameRuntime *preview = Alloc(sizeof(MicrogameRuntime));
   if (preview)
     preview = ConstructMicrogameRuntime_01ff9bc0(preview);
-  ResetMicrogameRuntime(preview, *(int *)(game + 0x18));
-  *(u8 **)preview = game;
+  ResetMicrogameRuntime(preview, ((CreationHeader *)game)->previewSeed);
+  preview->game = game;
   DecodeMicrogameRulesAndInitializeObjects(preview);
-  Tiles tiles;
-  ConstructImageBuffer(&tiles);
-  InitCanvasSurface(&tiles, 12, 8);
-  target_0202c934(preview, &tiles, 1, 0, 2);
-  MemCopy32(tiles.data, game + 0xea80, 0xc00);
+  CanvasSurface canvas;
+  ConstructImageBuffer(&canvas);
+  InitCanvasSurface(&canvas, GAME_PREVIEW_WIDTH_TILES, GAME_PREVIEW_HEIGHT_TILES);
+  DrawMicrogameThumbnail(preview, &canvas, 1, 0, 2);
+  MemCopy32(canvas.pixels, game + GAME_PREVIEW, GAME_PREVIEW_SIZE);
   if (preview) {
-    ConstructMicrogameRuntime(preview);
+    DestructMicrogameRuntime(preview);
     OperatorDelete_02002878(preview);
   }
-  DestructImageBuffer(&tiles);
+  DestructImageBuffer(&canvas);
 }

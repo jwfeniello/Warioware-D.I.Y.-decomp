@@ -5,6 +5,7 @@
 #define FsSyncCall_ba88 target_0209bb10
 #define PM_GetBackLight target_0209bc84
 #define PM_SetLCDPower target_0209c234
+#define gBackupDevice target_0219f920
 #define ForwardLidCall_02006238 target_02006238
 #define DisableDisplayCaptureMode target_0208fd44
 /* NAMES END */
@@ -22,7 +23,7 @@ extern s32 FsSyncCall_ba88();
 extern s32 PM_GetBackLight();
 extern s32 PM_SetLCDPower();
 extern u8 target_020ca010[];
-extern u8 target_0219f920[];
+extern u8 gBackupDevice[];
 extern u8 target_04001000[];
 extern void ForwardLidCall_02006238();
 extern void DisableDisplayCaptureMode();
@@ -35,7 +36,7 @@ int HandleLidStateChange(int arg0)
   int iStack_10;
   int iStack_c;
   
-  RetryCardOperation((undefined *)((u32)target_0219f920));
+  RetryCardOperation((undefined *)((u32)gBackupDevice));
   if (((u32)*(u8 *)(arg0 + 5) << 25) >> 31 != 0) {
     ForwardLidCall_02006238(((u32)target_020ca010),1);
   }

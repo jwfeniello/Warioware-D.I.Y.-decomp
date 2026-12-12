@@ -4,13 +4,14 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SndPlayerSetTrackPan target_0208c3d0
+#define gRandom target_01ffe200
 #define SetSpritePosition_021e0318 target_021e0318
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern int target_021e34fc[];
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 void SetSpritePosition_021e0318(u8 *, short, short), SetControlVisibility(u8 *, int),
     SetSpriteAnimationIndex(u8 *, int), target_021e17ac(u8 *, short, short, int);
 int RandomRangeInclusive_01ff80b4(u8 *, int, int);

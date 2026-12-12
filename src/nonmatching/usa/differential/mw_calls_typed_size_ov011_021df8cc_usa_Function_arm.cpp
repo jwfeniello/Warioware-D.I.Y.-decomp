@@ -3,19 +3,25 @@
 #define FillTilemapRange target_02008e20
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
+#define gBgLayers target_021a0ad0
 #define SetSceneLayerParams target_02008ddc
 #define LoadTileResourceAt target_02008fac
 #define AttachChildToVector_02010eb0 target_02010eb0
+#define gScreens target_020c94f4
 #define SetSpriteAnimParams target_020118bc
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
+#define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
 #define LoadSceneCharResource target_0200aff0
 #define gMessageBank target_021a2760
+#define gPalettes target_021a0a6c
 #define FreeSceneResources_021e0324 target_021e0324
 #define InitializeScenePromptControls target_02035678
 #define LoadFile target_02001304
 #define NNS_G2dFontInitAuto target_02089fc4
 #define LoadMessageBank target_0200c2e0
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
@@ -39,25 +45,25 @@ typedef signed int s32;
 
 #define U8(o) (*(u8 *)(self + (o)))
 #define U32(o) (*(u32 *)(self + (o)))
-#define G32(o) (*(s32 *)(target_020c94f4 + (o)))
+#define G32(o) (*(s32 *)(gScreens + (o)))
 #define OWNER (self != 0 ? self + 0x38 : (u8 *)0)
 
 typedef void (*VFn)(u8 *, int);
 
 extern "C" {
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_020ca010[];
 extern u8 gMessageBank[];
-extern u8 target_021a0a6c[];
-extern u8 target_021a0ad0[];
-extern u8 target_021a0ae4[];
+extern u8 gPalettes[];
+extern u8 gBgLayers[];
+extern u8 gMainBg1[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b0c[];
 extern u8 target_021a0b20[];
-extern u8 target_021a0b34[];
+extern u8 gSubBg1[];
 extern u8 target_021a0b48[];
 extern u8 target_021a0b5c[];
-extern u32 target_020bfc00[];
+extern u32 gNoCallback[];
 extern const char *target_021e5b7c[];
 extern const char *target_021e5b88[];
 extern char target_021e638c[];
@@ -88,7 +94,7 @@ void LoadTwoResources(const char *);
 u32 LoadFile(const char *, int);
 void NNS_G2dFontInitAuto(void *, u32);
 void LoadMessageBank(void *, int);
-void DestructSceneBase(void *);
+void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
 int GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(void *, const char *, int);
@@ -115,7 +121,7 @@ void StartScreenFadeOnce(void *, int);
 void ShowControlWithParams(void *, int, int, int, int);
 
 #define LOAD_PAL(slot, name) \
-    LoadSceneResourceDefault(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(slot), name, 0)
+    LoadSceneResourceDefault(gPalettes + 12 * GetSpriteShapeSizeIndex(slot), name, 0)
 
 #define MAKE_LIST(a0, a1, tbl, n) \
     AttachSpriteWidgetToVector(self + (a0), self + (a1), tbl, n, OWNER, U32(0x24d0), U32(0x24d4), 0)
@@ -137,7 +143,7 @@ void ov011_021df8cc_usa_Function(u8 *self)
     U32(0x24d8) = h;
     NNS_G2dFontInitAuto(self + 0x24dc, h);
     LoadMessageBank(gMessageBank, 0x3a);
-    DestructSceneBase(target_020c94f4);
+    ResetScreenSettings(gScreens);
     G32(0x14) = 2;
     G32(0x13c) = 2;
     G32(0x34) = 2;
@@ -158,7 +164,7 @@ void ov011_021df8cc_usa_Function(u8 *self)
     G32(0x198) = 0;
     G32(0x10) = 0x11;
     G32(0x138) = 0x1b;
-    ApplyDisplaySettings(target_020c94f4);
+    ApplyDisplaySettings(gScreens);
     LoadTwoResources(target_021e63a8);
 
     LOAD_PAL(0x14, target_021e637c);
@@ -179,25 +185,25 @@ void ov011_021df8cc_usa_Function(u8 *self)
         LoadScreenTilemap(self + 0x2520 + i * 0x14, target_021e5b88[i], 0, 0);
     }
 
-    ResetBackgroundLayers(target_021a0ad0);
+    ResetBackgroundLayers(gBgLayers);
     for (i = 0; i < 8; i++)
-        target_021a0ad0[0x10 + i * 0x14] = 1;
-    FillTilemapRange(target_021a0ae4, 0);
+        gBgLayers[0x10 + i * 0x14] = 1;
+    FillTilemapRange(gMainBg1, 0);
     FillTilemapRange(target_021a0af8, 0);
     FillTilemapRange(target_021a0b0c, 0);
     FillTilemapRange(target_021a0b20, 0);
-    FillTilemapRange(target_021a0b34, 0);
+    FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
-    SetSceneLayerParams(target_021a0ad0, 2, 0);
+    SetSceneLayerParams(gBgLayers, 2, 0);
     SetSceneLayerParams(target_021a0b20, 2, 0);
     SetSceneLayerParams(target_021a0af8, 2, 0);
     SetSceneLayerParams(target_021a0b48, 2, 0);
-    LoadTileResourceAt(target_021a0ad0, 0, self + 0x24e4);
+    LoadTileResourceAt(gBgLayers, 0, self + 0x24e4);
     LoadTileResourceAt(target_021a0b20, 0, self + 0x24e4);
     LoadTileResourceAt(target_021a0af8, 0, self + 0x24f8);
     LoadTileResourceAt(target_021a0b48, 0, self + 0x24f8);
-    LoadScreenTilemap(target_021a0ae4, target_021e642c, 0, 0);
-    LoadScreenTilemap(target_021a0b34, target_021e643c, 0, 0);
+    LoadScreenTilemap(gMainBg1, target_021e642c, 0, 0);
+    LoadScreenTilemap(gSubBg1, target_021e643c, 0, 0);
     LoadScreenTilemap(target_021a0b5c, target_021e644c, 0, 0);
 
     U32(0x24c8) = LoadAndRegisterPaletteFile(self + 0x24d0, target_021e645c, 0);
@@ -286,8 +292,8 @@ void ov011_021df8cc_usa_Function(u8 *self)
     CheckFileExistsWhenIdle(target_020ca010, 0x3f);
     StartScreenFadeOnce(target_020ca010, 0x242);
     ShowControlWithParams(self + 0x146b4, 1, 0x10, 1, 1);
-    U32(0x14768) = target_020bfc00[0];
-    U32(0x1476c) = target_020bfc00[1];
+    U32(0x14768) = gNoCallback[0];
+    U32(0x1476c) = gNoCallback[1];
 
     for (i = 0; i < 6; i++) {
         p = self + 0x287c + (i + 12) * 0x170 + 0x164;

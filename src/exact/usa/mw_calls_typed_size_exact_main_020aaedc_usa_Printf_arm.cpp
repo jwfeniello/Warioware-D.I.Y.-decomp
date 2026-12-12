@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define Printf main_020aaedc_usa_Printf
+#define OSi_ThreadInfo target_021d4680
 #define FileSetOrientation target_020ad0b8
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
@@ -16,7 +17,7 @@ struct LockWord { u8 pad[0xc]; u32 value; };
 extern "C" {
 extern u8 target_020c806c[];
 extern u8 target_021dde10[];
-extern ThreadInfo target_021d4680;
+extern ThreadInfo OSi_ThreadInfo;
 extern LockWord target_021ddd80;
 extern LockWord target_021ddda4;
 int FileSetOrientation(void *, int);
@@ -34,13 +35,13 @@ extern "C" int Printf(const char *fmt, ...) {
     if (FileSetOrientation(target_020c806c, -1) >= 0)
         return -1;
     if (target_02093d00(target_021dde10) == 0) {
-        target_021ddd80.value = target_021d4680.current->id;
+        target_021ddd80.value = OSi_ThreadInfo.current->id;
         target_021ddda4.value = 1;
-    } else if (target_021ddd80.value == target_021d4680.current->id) {
+    } else if (target_021ddd80.value == OSi_ThreadInfo.current->id) {
         target_021ddda4.value++;
     } else {
         OS_LockMutex(target_021dde10);
-        target_021ddd80.value = target_021d4680.current->id;
+        target_021ddd80.value = OSi_ThreadInfo.current->id;
         target_021ddda4.value = 1;
     }
     va_list args = (char *)((u32)&fmt & ~3u) + 4;

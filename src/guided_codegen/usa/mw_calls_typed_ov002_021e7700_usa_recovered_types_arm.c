@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsMenuCursorSelectable ov002_021e7700_usa_recovered_types
-#define IsMenuStateIdle target_02034e88
+#define IsTutorialScriptDone target_02034e88
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,12 +15,12 @@ struct Data_IsMenuStateIdle_arg0 {
 };
 extern M2C_UNK target_021a4d24;
 extern struct Data_IsMenuStateIdle_arg0 target_021cc990;
-s32 IsMenuStateIdle(struct Data_IsMenuStateIdle_arg0 *);
+s32 IsTutorialScriptDone(struct Data_IsMenuStateIdle_arg0 *);
 
 s32 IsMenuCursorSelectable(void *arg0) {
     u32 temp_r0;
 
-    if (IsMenuStateIdle(&target_021cc990) == 0) {
+    if (IsTutorialScriptDone(&target_021cc990) == 0) {
         return 0;
     }
     u8 field_value_6 = M2C_FIELD(arg0, u8 *, 0x2DC52);

@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSaveRecordWidget main_0203e9f4_usa_field_access
 #define StartWidgetMotionDefault target_0200d75c
+#define gNoCallback target_020bfc00
 #define GetSaveRecordTableEntry target_0202a41c
 #define UpdateAnimationTimer target_0200d814
 #define SetControlVisibility target_0200ea20
@@ -89,7 +90,7 @@ struct Data_ShowSaveRecordWidget_arg0 {
     u8 padding_999f[65];
     u32 field_99e0;
 };
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 u16 GetSaveRecordTableEntry(M2C_UNK *, s32, s32);
 void StartWidgetMotionDefault(struct Data_StartWidgetMotionDefault_arg0 *, u8, s32, s32, s32, s32);
 void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
@@ -115,7 +116,7 @@ void ShowSaveRecordWidget(struct Data_ShowSaveRecordWidget_arg0 *arg0) {
     outgoing_4 = 1;
     StartWidgetMotionDefault((struct Data_StartWidgetMotionDefault_arg0 *) (&arg0->padding_0[0x158] + 0x9400), 0x20U, -1, 0, outgoing_0, outgoing_4);
     arg0->field_9560 |= 2;
-    {*(struct WordPair *)&arg0->field_95e8 = *(const struct WordPair *)&target_020bfc00;}
+    {*(struct WordPair *)&arg0->field_95e8 = *(const struct WordPair *)&gNoCallback;}
     if ((arg0->field_999e != 0) && (GetSaveRecordTableEntry((s32 *) arg0->field_99e0, (s32) arg0->field_9984, 0x5A) != 0)) {
         var_r1 = 1;
     } else {

@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadTransferResourceData ov005_021ded54_usa_ghidra_callback
-#define MemFill32_0209561c target_0209561c_a3
+#define MI_CpuFill8 target_0209561c_a3
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -36,7 +36,7 @@ struct Data_func_ov005_021ded54_arg0 {
 };
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" void MemFill32_0209561c(u32, s32, u32);
+extern "C" void MI_CpuFill8(u32, s32, u32);
 
 extern "C" void * LoadTransferResourceData(struct Data_func_ov005_021ded54_arg0 *arg0)
 
@@ -55,10 +55,10 @@ extern "C" void * LoadTransferResourceData(struct Data_func_ov005_021ded54_arg0 
   arg0->field_748 = 0;
   arg0->field_74c = 0;
   arg0->field_750 = 0;
-  MemFill32_0209561c((uint)arg0->padding_1c,0,0x40);
-  MemFill32_0209561c((uint)(arg0->padding_1c + 0x40),0,0xc);
-  MemFill32_0209561c((uint)(arg0->padding_1c + 0x4c),0,0xc);
-  MemFill32_0209561c((uint)(arg0->padding_1c + 0x70),0,600);
+  MI_CpuFill8((uint)arg0->padding_1c,0,0x40);
+  MI_CpuFill8((uint)(arg0->padding_1c + 0x40),0,0xc);
+  MI_CpuFill8((uint)(arg0->padding_1c + 0x4c),0,0xc);
+  MI_CpuFill8((uint)(arg0->padding_1c + 0x70),0,600);
   iVar1 = 0;
   do {
     arg0->padding_1c[iVar1 * 0x13 + 0x2c8] = '\0';

@@ -19,7 +19,10 @@
 #define __sinit_020b6fec main_020b6fec_usa_m2c
 #define __sinit_020b7100 main_020b7100_usa_m2c
 #define RegisterGlobalDestructor target_020b649c
+#define gPalettes target_021a0a6c
+#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
+#define gSaveManager target_021a2d24
 #define DoNothing_02002780 target_02002780
 #define ClearFieldC00 target_02002890
 #define ConstructWithArg target_02002bf0
@@ -38,6 +41,7 @@
 #define ConstructStreamObject target_02027bb8
 #define InitSaveManagerState target_0202a788
 #define ConstructScriptSceneState target_02034964
+#define gRandom target_01ffe200
 #define DestroySoundSubsystem target_02006bfc
 #define DestroyAndReturn_02007808 target_02007808
 #define ConstructArray7 target_02008034
@@ -46,6 +50,11 @@
 #define ConstructWithTypeInfo_020283d8 target_020283d8
 #define DestructAndReturnSelf_0202a7f8 target_0202a7f8
 #define DestructBufferObject target_020349dc
+#define gDmaQueue target_020c88a4
+#define gScreens target_020c94f4
+#define gKeyInput target_020c975c
+#define gTouchInput target_020c97d8
+#define gBackupDevice target_0219f920
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -70,7 +79,7 @@ typedef s32 M2C_UNK;
  InitSaveManagerState();
  ConstructScriptSceneState();
  RegisterGlobalDestructor();
-extern M2C_UNK target_01ffe200;
+extern M2C_UNK gRandom;
 extern M2C_UNK DestroySoundSubsystem;
 extern M2C_UNK DestroyAndReturn_02007808;
 extern M2C_UNK ConstructArray7;
@@ -80,20 +89,20 @@ extern M2C_UNK ConstructWithTypeInfo_020283d8;
 extern M2C_UNK DestructAndReturnSelf_0202a7f8;
 extern M2C_UNK DestructBufferObject;
 extern M2C_UNK target_020c88a0;
-extern M2C_UNK target_020c88a4;
-extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_020c975c;
-extern M2C_UNK target_020c97d8;
+extern M2C_UNK gDmaQueue;
+extern M2C_UNK gScreens;
+extern M2C_UNK gKeyInput;
+extern M2C_UNK gTouchInput;
 extern M2C_UNK target_020ca004;
 extern M2C_UNK target_020ca010;
-extern M2C_UNK target_0219f920;
+extern M2C_UNK gBackupDevice;
 extern M2C_UNK target_021a0a0c;
 extern M2C_UNK target_021a0a18;
 extern M2C_UNK target_021a0a60;
-extern M2C_UNK target_021a0a6c;
+extern M2C_UNK gPalettes;
 extern M2C_UNK target_021a0ac0;
 extern M2C_UNK target_021a0ac4;
-extern M2C_UNK target_021a0ad0;
+extern M2C_UNK gBgLayers;
 extern M2C_UNK target_021a0b70;
 extern M2C_UNK target_021a2754;
 extern M2C_UNK gMessageBank;
@@ -101,21 +110,21 @@ extern M2C_UNK target_021a2b3c;
 extern M2C_UNK target_021a2cc8;
 extern M2C_UNK target_021a2cd4;
 extern M2C_UNK target_021a2d18;
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021cc984;
 extern M2C_UNK target_021cc990;
 
 void __sinit_020b7040(void) {
-    ClearSoundStateFields(&target_0219f920);
+    ClearSoundStateFields(&gBackupDevice);
 }
 
 void __sinit_020b7000(void) {
-    InitColorTableEntries(&target_020c97d8);
+    InitColorTableEntries(&gTouchInput);
 }
 
 void __sinit_020b716c(void) {
-    InitSaveManagerState(&target_021a2d24);
-    RegisterGlobalDestructor(&target_021a2d24, &DestructAndReturnSelf_0202a7f8, (s32) &target_021a2d18);
+    InitSaveManagerState(&gSaveManager);
+    RegisterGlobalDestructor(&gSaveManager, &DestructAndReturnSelf_0202a7f8, (s32) &target_021a2d18);
 }
 
 void __sinit_020b70ac(void) {
@@ -128,8 +137,8 @@ void __sinit_020b7014(void) {
 }
 
 void __sinit_020b70c0(void) {
-    ConstructStaticArray8x20(&target_021a0ad0);
-    RegisterGlobalDestructor(&target_021a0ad0, &ConstructArray8, (s32) &target_021a0ac4);
+    ConstructStaticArray8x20(&gBgLayers);
+    RegisterGlobalDestructor(&gBgLayers, &ConstructArray8, (s32) &target_021a0ac4);
 }
 
 void __sinit_020b7140(void) {
@@ -142,7 +151,7 @@ void __sinit_020b70ec(void) {
 }
 
 void __sinit_020b6fd8(void) {
-    DestroyAndReturn_02003b3c(&target_020c94f4);
+    DestroyAndReturn_02003b3c(&gScreens);
 }
 
 void __sinit_020b7054(void) {
@@ -151,16 +160,16 @@ void __sinit_020b7054(void) {
 }
 
 void __sinit_020b7080(void) {
-    ConstructStaticArray7x12(&target_021a0a6c);
-    RegisterGlobalDestructor(&target_021a0a6c, &ConstructArray7, (s32) &target_021a0a60);
+    ConstructStaticArray7x12(&gPalettes);
+    RegisterGlobalDestructor(&gPalettes, &ConstructArray7, (s32) &target_021a0a60);
 }
 
 void __sinit_020b6fac(void) {
-    ClearFieldC00(&target_020c88a4);
+    ClearFieldC00(&gDmaQueue);
 }
 
 void __sinit_020b6fc0(void) {
-    ConstructWithArg(&target_01ffe200, 0);
+    ConstructWithArg(&gRandom, 0);
 }
 
 void __sinit_020b712c(void) {
@@ -177,7 +186,7 @@ void __sinit_020b6f98(void) {
 }
 
 void __sinit_020b6fec(void) {
-    DestroyAndReturn_02004de0(&target_020c975c);
+    DestroyAndReturn_02004de0(&gKeyInput);
 }
 
 void __sinit_020b7100(void) {

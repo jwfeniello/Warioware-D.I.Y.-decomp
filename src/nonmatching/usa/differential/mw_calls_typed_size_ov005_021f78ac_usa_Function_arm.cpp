@@ -26,7 +26,7 @@
 #define FormatTransferMessageText target_021decc0
 #define NNSi_G2dGetTextDirection target_02037360
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define Transfer_Call0202178c target_02026418
 #define ResetTransferWidgets10AtE3FC target_021fecd8
 #define ResetTransferWidgets5At9B44 target_021fed1c
@@ -80,7 +80,7 @@ extern "C" void MemClear(void *b, s32 n);
 extern "C" void FormatTransferMessageText(void *b, u32 lo, u32 hi);
 extern "C" u32 NNSi_G2dGetTextDirection(u32 x);
 extern "C" void NNSi_G2dTextCanvasDrawTaggedText(void *o, s32 x, s32 y, s32 d, void *s, void (*fn)(void), s32 z, Two t);
-extern "C" void CopyTilesWithDefault(void *p, s32 a, s32 b);
+extern "C" void QueueCanvasToVram(void *p, s32 a, s32 b);
 extern "C" void Transfer_Call0202178c(void *w);
 extern "C" void ResetTransferWidgets10AtE3FC(u8 *p);
 extern "C" void ResetTransferWidgets5At9B44(u8 *p);
@@ -186,7 +186,7 @@ extern "C" void ov005_021f78ac_usa_Function(u8 *p, s32 a, s32 b, s32 c)
             DrawCenteredTaggedText(p + 0x28bc8, 0x68, *(s16 *)(p + 0x344a) - 0x34, 1,
                             (u32)GetMessageString(gMessageBank, 0x700a0), HandleResourceChunk1A, 0);
         }
-        CopyTilesWithDefault(p + 0x28b88, 0x27, 0x6fc0);
+        QueueCanvasToVram(p + 0x28b88, 0x27, 0x6fc0);
         p[0x3218] = (p[0x3218] & ~1) | 1;
     } else {
         if (b == 0) {

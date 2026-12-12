@@ -8,7 +8,7 @@
 #define InitArenaHeap main_02099220_usa_m2c
 #define DC_InvalidateRange target_02093df0
 #define IC_InvalidateRange target_02093e64
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK;
 
  DC_InvalidateRange();
  IC_InvalidateRange();
- MemFill32_0209561c();
+ MI_CpuFill8();
  target_02098298();
  target_02098710();
  target_02098c04();
@@ -56,7 +56,7 @@ void FlushAndClearCodeRange(void *arg0) {
     temp_r6 = temp_r5 + M2C_FIELD(arg0, s32 *, 0xC);
     IC_InvalidateRange(temp_r4, temp_r6);
     DC_InvalidateRange(temp_r4, temp_r6);
-    MemFill32_0209561c(temp_r4 + temp_r5, 0, temp_r6 - temp_r5);
+    MI_CpuFill8(temp_r4 + temp_r5, 0, temp_r6 - temp_r5);
 }
 
 void FileReadAsync(M2C_UNK *arg0, s32 arg1, s32 arg2) {

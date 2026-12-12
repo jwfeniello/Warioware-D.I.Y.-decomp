@@ -1,15 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateMicrogameObjectMotion itcm_01ffc2e4_usa_Function
 #define Abs_020a7c48 target_020a7c48
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define _s32_div_f target_020b3f68
 #define FindMicrogameObjectContact target_01ffd500
+#define FX_SinCosTable_ target_020ba9c0
+#define gMicrogameSpeeds target_020b7d28
 #define NextMicrogameRandomValue target_01ff8024
 #define FX_Atan2 target_0208f860
 #define ComputeObjectVectorLength target_01ff909c
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define IsObjectSlotUsed target_02030964
 #define TestMicrogameObjectOverlap target_01ff97f0
-#define WaitDivisionResult target_02032284
+#define WaitSqrtResult target_02032284
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -20,7 +23,7 @@ typedef int s32;
 extern "C" {
 int ComputeObjectVectorLength(int dx, int dy);
 int _s32_div_f(int num, int den);
-int GetObjectAnimationByte(u32 a, int idx);
+int GetObjectSize(u32 a, int idx);
 int IsObjectSlotUsed(u32 a, int idx);
 int TestMicrogameObjectOverlap(u8 *a, u32 b, u8 *c, int d);
 int NextMicrogameRandomValue(void *rng);
@@ -28,11 +31,11 @@ int RandomRangeInclusive_01ff80b4(void *rng, int lo, int hi);
 int FX_Atan2(int y, int x);
 int FindMicrogameObjectContact(u8 *eng, int idx, int *out);
 int Abs_020a7c48(int v);
-int WaitDivisionResult(void);
+int WaitSqrtResult(void);
 
-extern s32 target_020b7d28[];
+extern s32 gMicrogameSpeeds[];
 extern s32 target_020b7d18[];
-extern s16 target_020ba9c0[];
+extern s16 FX_SinCosTable_[];
 }
 
 #define OBJ_SIZE 0x2a14
@@ -44,8 +47,8 @@ extern s16 target_020ba9c0[];
 #define ANGLE(y, x) ((u16)_s32_div_f(FX_Atan2((y), (x)) << 15, 0x3243))
 
 #define SET_VEL(spd)                                                              \
-    O32(0x48) = (spd) * target_020ba9c0[(O16(0x44) >> 4) * 2 + 1] / 4096;         \
-    O32(0x4c) = (spd) * target_020ba9c0[(O16(0x44) >> 4) * 2] / 4096
+    O32(0x48) = (spd) * FX_SinCosTable_[(O16(0x44) >> 4) * 2 + 1] / 4096;         \
+    O32(0x4c) = (spd) * FX_SinCosTable_[(O16(0x44) >> 4) * 2] / 4096
 
 #define SET_HIT(n)                                                                \
     *(u16 *)(o + 0x28f0) = (u16)(1 << (n));                                       \
@@ -54,9 +57,9 @@ extern s16 target_020ba9c0[];
 #define SQRT_DROP(t)                                                              \
     *(volatile u16 *)0x040002b0 = 0;                                              \
     *(volatile u32 *)0x040002b8 = (u32)((t) * spd) >> 3;                          \
-    O32(0x4c) = (-WaitDivisionResult() << 6) - 1
+    O32(0x4c) = (-WaitSqrtResult() << 6) - 1
 
-extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
+extern "C" void UpdateMicrogameObjectMotion(u8 *eng, int idx)
 {
     u8 *o = eng + 0x50 + idx * OBJ_SIZE;
 
@@ -73,7 +76,7 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
         int dx = O32(0x24) - (TO_INT(O32(0x8) + 0x10000000) - 0x10000);
         int dy = O32(0x28) - (TO_INT(O32(0xc) + 0x10000000) - 0x10000);
         int d = ComputeObjectVectorLength(dx, dy);
-        int spd = target_020b7d28[O32(0x1c)];
+        int spd = gMicrogameSpeeds[O32(0x1c)];
         if (spd >= (d << 12)) {
             O32(0x48) = 0;
             O32(0x4c) = 0;
@@ -94,7 +97,7 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
         int ty = P32(t, 0xc) + O32(0x14);
         int dx = tx - O32(0x8);
         int dy = ty - O32(0xc);
-        int spd = target_020b7d28[O32(0x1c)];
+        int spd = gMicrogameSpeeds[O32(0x1c)];
         int ang = _s32_div_f(FX_Atan2(dy, dx) << 15, 0x3243);
         long long dist2 = (long long)dy * dy + (long long)dx * dx;
         long long s2 = (s32)(spd * spd);
@@ -115,14 +118,14 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
 
     /* state 3: roaming inside a rectangle */
     {
-        int half = ((GetObjectAnimationByte(*(u32 *)eng, idx) + 1) << 4) / 2;
+        int half = ((GetObjectSize(*(u32 *)eng, idx) + 1) << 4) / 2;
         u8 *oa = o + O32(0x54) * 4;
         int xhi = O32(0x3c) - half + P32(oa, 0xb0) + 1;
         int xlo = O32(0x34) + half - P32(oa, 0xc0);
         int noColl = (O32(0x30) == 0);
         int yhi = O32(0x40) - half + P32(oa, 0xe0) + 1;
         int ylo = O32(0x38) + half - P32(oa, 0xd0);
-        int spd = target_020b7d28[O32(0x1c)];
+        int spd = gMicrogameSpeeds[O32(0x1c)];
         int x = O32(0x8);
         int y = O32(0xc);
         int oldAng = O16(0x44);
@@ -204,8 +207,8 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
             int h = O16(0x44);
             int cx = ((xlo + xhi) / 2) << 12;
             int cy = ((ylo + yhi) / 2) << 12;
-            int nx = x + spd * target_020ba9c0[(h >> 4) * 2 + 1] / 4096;
-            int ny = y + spd * target_020ba9c0[(h >> 4) * 2] / 4096;
+            int nx = x + spd * FX_SinCosTable_[(h >> 4) * 2 + 1] / 4096;
+            int ny = y + spd * FX_SinCosTable_[(h >> 4) * 2] / 4096;
 
             if (xhi <= xlo) {
                 if ((x < cx && h >= 0x4000 && h <= 0xc000) ||

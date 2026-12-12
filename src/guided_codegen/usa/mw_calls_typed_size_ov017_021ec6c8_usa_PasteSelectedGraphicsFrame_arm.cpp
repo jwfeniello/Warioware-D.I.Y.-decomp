@@ -1,7 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PasteSelectedGraphicsFrame ov017_021ec6c8_usa_PasteSelectedGraphicsFrame
+#define gGraphicsEditFrame target_021a2c88
+#define gGraphicsEditAnimation target_021a2c8c
+#define gSaveManagerHigh target_021cad24
+#define gGraphicsEditObject target_021a2bcc
 #define GetObjectFrameTiles_02031498 target_02031498
-#define GetGraphicsToolPaletteOffset target_021f5de8
+#define GetCanvasClearColor target_021f5de8
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ShowControlWithParams target_02012198
@@ -10,52 +14,60 @@
 #define WritePackedTileRegion target_01ff8bc4
 #define CopyCanvasLayerBuffer target_02012c1c
 #define FillCanvasRectangle target_02013a84
-#define PlayGraphicsEditorChangeSound target_021f3434
+#define UpdateUndoButton target_021f3434
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern u8 target_021cad24[];
-extern int target_021a2c8c, target_021a2c88, target_021a2bcc;
+extern GraphicsAppState gSaveManagerHigh;
+extern int gGraphicsEditAnimation, gGraphicsEditFrame, gGraphicsEditObject; /* animation, frame, object being edited */
 extern MemberCallbackRecord target_02202600[];
 u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
-int GetGraphicsToolPaletteOffset(u8 *);
-void PlaySoundEffect(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
-    ShowControlWithParams(u8 *, int, int, int, int), CommitCanvasRectFill(u8 *),
-    SaveCanvasUndoSnapshot(u8 *), WritePackedTileRegion(u8 *, u8 *),
-    CopyCanvasLayerBuffer(u8 *, u8 *), FillCanvasRectangle(u8 *, int, int, int, int, int),
-    PlayGraphicsEditorChangeSound(u8 *);
+int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
+void PlaySoundEffect(GraphicsSound *, int), ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
+    ShowControlWithParams(void *, int, int, int, int), CommitCanvasRectFill(GraphicsEditor *),
+    SaveCanvasUndoSnapshot(GraphicsEditor *), WritePackedTileRegion(GraphicsCanvas *, u8 *),
+    CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *), FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int),
+    UpdateUndoButton(GraphicsEditor *);
 }
 
-extern "C" void PasteSelectedGraphicsFrame(u8 *s,
-                                                              u8 *button) {
-  if (target_021a2c8c == (*(int *)(s + 0x1cdbc)) &&
-      target_021a2c88 == (*(int *)(s + 0x1cdc0))) {
-    PlaySoundEffect(s + 0x2b64, 3);
+/* Press handler of picker button [33] while a frame is picked: copies the
+ * picked frame onto the frame being edited. Refuses (sound 3) for the frame
+ * being edited itself. Starts the grid control animation with
+ * ResetAndPlayAnimation_021eb940 (entry 73) as its end callback, commits a
+ * pending rectangle fill and saves an undo snapshot, then unpacks the
+ * picked frame's tiles into the current canvas and copies it to
+ * framesWithoutSelection[frame]. A selection made with option 1 of tool 8 (step 5)
+ * has its rectangle cleared to the blank colour again. */
+extern "C" void PasteSelectedGraphicsFrame(GraphicsEditor *editor,
+                                                              GraphicsWidget *button) {
+  if (gGraphicsEditAnimation == editor->pickerAnimation &&
+      gGraphicsEditFrame == editor->pickerFrame) {
+    PlaySoundEffect(&editor->soundEffects, 3);
     return;
   }
-  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
-  ShowControlWithParams(s + 0x1be28, 2, 16, 16, 1);
+  ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+  ShowControlWithParams(editor->gridControl, 2, 16, 16, 1);
   MemberCallbackRecord cb = target_02202600[73];
   cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 0x1bedc) = cb;
-  CommitCanvasRectFill(s);
-  SaveCanvasUndoSnapshot(s);
-  if (!(target_021a2c8c == (*(int *)(s + 0x1cdbc)) &&
-        target_021a2c88 == (*(int *)(s + 0x1cdc0)))) {
+  *(MemberCallbackRecord *)&editor->gridControlCallback = cb;
+  CommitCanvasRectFill(editor);
+  SaveCanvasUndoSnapshot(editor);
+  if (!(gGraphicsEditAnimation == editor->pickerAnimation &&
+        gGraphicsEditFrame == editor->pickerFrame)) {
     WritePackedTileRegion(
-        (s + 0x1ce40 + (target_021a2c88) * 256 + (*(int *)(s + 0x1dd40)) * 128),
-        GetObjectFrameTiles_02031498(*(u8 **)(target_021cad24 + 0xb2c), target_021a2bcc,
-                        (*(int *)(s + 0x1cdbc)), (*(int *)(s + 0x1cdc0))));
-    CopyCanvasLayerBuffer(s + 0x1d6c0 + target_021a2c88 * 128,
-                    (s + 0x1ce40 + (target_021a2c88) * 256 +
-                     (*(int *)(s + 0x1dd40)) * 128));
-    if ((*(int *)(s + 0x1cd94)) == 5 && *(short *)(s + 0x5a26) == 1)
-      FillCanvasRectangle((s + 0x1ce40 + ((*(int *)(s + 0x1ddb0))) * 256 +
-                       (*(int *)(s + 0x1dd40)) * 128),
-                      (*(int *)(s + 0x1ddb4)), (*(int *)(s + 0x1ddb8)),
-                      (*(int *)(s + 0x1ddbc)), (*(int *)(s + 0x1ddc0)),
-                      GetGraphicsToolPaletteOffset(s));
+        &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
+        GetObjectFrameTiles_02031498(gSaveManagerHigh.game, gGraphicsEditObject,
+                        editor->pickerAnimation, editor->pickerFrame));
+    CopyCanvasLayerBuffer(&editor->framesWithoutSelection[gGraphicsEditFrame],
+                    &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
+    if (editor->toolStep == 5 && editor->selectionOptionGroup.selected == 1)
+      FillCanvasRectangle(&editor->canvas[editor->selectionFrame][editor->canvasBuffer],
+                      editor->selectionRect[0], editor->selectionRect[1],
+                      editor->selectionRect[2], editor->selectionRect[3],
+                      GetCanvasClearColor(editor));
   }
-  PlayGraphicsEditorChangeSound(s);
+  UpdateUndoButton(editor);
 }

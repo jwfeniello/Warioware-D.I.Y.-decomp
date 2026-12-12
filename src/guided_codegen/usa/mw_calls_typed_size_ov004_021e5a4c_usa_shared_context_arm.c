@@ -3,18 +3,19 @@
 #define SetupMenuSlotSprite ov004_021e5a4c_usa_shared_context
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define SetupSpriteWithResource target_02007a40
+#define gPalettes target_021a0a6c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef s32 M2C_UNK;
 
-extern M2C_UNK target_021a0a6c;
+extern M2C_UNK gPalettes;
 s32 GetSpriteShapeSizeIndex(s32);
 void SetupSpriteWithResource(void *, s32, void *, s32, s32);
 
 void SetupMenuSlotSprite(void *arg0, s32 arg1, s16 arg2) {
-  M2C_UNK *context = &target_021a0a6c;
+  M2C_UNK *context = &gPalettes;
 
   s32 temp_r5;
 

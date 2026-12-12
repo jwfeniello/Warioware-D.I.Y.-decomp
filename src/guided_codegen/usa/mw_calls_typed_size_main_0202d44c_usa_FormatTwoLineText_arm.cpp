@@ -8,60 +8,67 @@ int GetUtf8SequenceLength(const unsigned char *);
 void *strncpy(void *, const void *, unsigned);
 }
 
-extern "C" void FormatTwoLineText(const unsigned char *text,
-                                                    char *out) {
-  int leadA = 0;
-  bool seenA = false;
-  int leadB = 0;
-  int trailA = 0;
-  int trailB = 0;
+#define LINE_CHARS 18  // characters per line of `text`
+
+// Turns a two-line text field (two lines of 18 UTF-8 characters, padded with
+// spaces; a NUL ends the text early) into "first\nsecond": trailing spaces
+// are dropped and both lines lose the same leading indentation, the smaller
+// of the two (a line without text does not count).
+extern "C" void FormatTwoLineText(const unsigned char *text, char *out) {
+  int indentA = 0;
+  bool hasTextA = false;
+  int indentB = 0;
+  int trailingA = 0;
+  int trailingB = 0;
   int lenA = 0;
   int lenB = 0;
-  bool seenB = false;
+  bool hasTextB = false;
   const unsigned char *p = text;
-  for (int i = 0; i < 18; i++) {
+  // Measure each line in bytes; past a NUL the missing characters count as
+  // trailing spaces of one byte.
+  for (int i = 0; i < LINE_CHARS; i++) {
     if (*p == ' ') {
-      trailA++;
-      if (!seenA)
-        leadA++;
+      trailingA++;
+      if (!hasTextA)
+        indentA++;
     } else if (!*p) {
-      lenA += 18 - i;
-      trailA += 18 - i;
+      lenA += LINE_CHARS - i;
+      trailingA += LINE_CHARS - i;
       break;
     } else {
-      seenA = 1;
-      trailA = 0;
+      hasTextA = 1;
+      trailingA = 0;
     }
     lenA += GetUtf8SequenceLength(p);
     p += GetUtf8SequenceLength(p);
   }
-  for (int i = 0; i < 18; i++) {
+  for (int i = 0; i < LINE_CHARS; i++) {
     if (*p == ' ') {
-      trailB++;
-      if (!seenB)
-        leadB++;
+      trailingB++;
+      if (!hasTextB)
+        indentB++;
     } else if (!*p) {
-      lenB += 18 - i;
-      trailB += 18 - i;
+      lenB += LINE_CHARS - i;
+      trailingB += LINE_CHARS - i;
       break;
     } else {
-      seenB = 1;
-      trailB = 0;
+      hasTextB = 1;
+      trailingB = 0;
     }
     lenB += GetUtf8SequenceLength(p);
     p += GetUtf8SequenceLength(p);
   }
-  if (leadA < leadB && seenA)
-    leadB = leadA;
-  else if (leadA > leadB && seenB)
-    leadA = leadB;
-  int a = lenA - leadA - trailA, b = lenB - leadB - trailB;
-  if (a < 0)
-    a = 0;
-  if (b < 0)
-    b = 0;
-  strncpy(out, text + leadA, a);
-  out[a] = 10;
-  strncpy(out + a + 1, text + lenA + leadB, b);
-  out[a + 1 + b] = 0;
+  if (indentA < indentB && hasTextA)
+    indentB = indentA;
+  else if (indentA > indentB && hasTextB)
+    indentA = indentB;
+  int sizeA = lenA - indentA - trailingA, sizeB = lenB - indentB - trailingB;
+  if (sizeA < 0)
+    sizeA = 0;
+  if (sizeB < 0)
+    sizeB = 0;
+  strncpy(out, text + indentA, sizeA);
+  out[sizeA] = '\n';
+  strncpy(out + sizeA + 1, text + lenA + indentB, sizeB);
+  out[sizeA + 1 + sizeB] = 0;
 }

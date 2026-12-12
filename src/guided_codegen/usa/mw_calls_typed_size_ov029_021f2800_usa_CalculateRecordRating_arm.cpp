@@ -3,6 +3,8 @@
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define CountUsedRecordSlots target_02028c68
 #define ClampS8_021f2a70 target_021f2a70
+#define gRandom target_01ffe200
+#define gSaveManager target_021a2d24
 #define ComputeWeightedRecordRating target_021f2ab0
 #define SetRatingMeterProgress target_021f2bf8
 #define ComputeCombinedRecordRating target_021f2b58
@@ -11,7 +13,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 extern "C" {
-extern u8 target_01ffe200[], target_021a2d24[];
+extern u8 gRandom[], gSaveManager[];
 int ComputeWeightedRecordRating(u8 *), SetRatingMeterProgress(u8 *), ComputeCombinedRecordRating(u8 *),
     IndexOfHighestRating(int, int, int), RandomRangeInclusive_01ff80b4(u8 *, int, int),
     CountUsedRecordSlots(u8 *);
@@ -22,8 +24,8 @@ static inline int weighted(int value, int weight) {
 }
 
 extern "C" void CalculateRecordRating(u8 *record) {
-  u8 *rng = target_01ffe200;
-  u8 *data = target_021a2d24;
+  u8 *rng = gRandom;
+  u8 *data = gSaveManager;
   int first = ComputeWeightedRecordRating(record), second = SetRatingMeterProgress(record),
       third = ComputeCombinedRecordRating(record);
   *(unsigned short *)(record + 236) = IndexOfHighestRating(first, second, third);

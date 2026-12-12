@@ -7,6 +7,9 @@
 #define PositionSongPreviewCursor target_021e904c
 #define SetBgLayersVisibility_021e9d74 target_021e9d74
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 #define SetAnimationCallback target_0200ee5c
 #define RestartControlAnimation target_0200f274
 #define ShowControlWithParams target_02012198
@@ -25,9 +28,9 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
 extern "C" {
 extern Action target_021ecd00[];
-extern Callback target_020bfc00;
-extern u8 target_021a2d24[], target_021b5d24[], target_021a5d24[],
-    target_021cad24[], target_021a2b66, target_020ca010[];
+extern Callback gNoCallback;
+extern u8 gSaveManager[], target_021b5d24[], target_021a5d24[],
+    gSaveManagerHigh[], target_021a2b66, target_020ca010[];
 extern int target_021a2ca8, target_021a2c98;
 void target_0202f1a8(u8 *, u8 *, int, int, u8 *),
     SetAnimationCallback(u8 *, int, Callback), RestartControlAnimation(u8 *, int),

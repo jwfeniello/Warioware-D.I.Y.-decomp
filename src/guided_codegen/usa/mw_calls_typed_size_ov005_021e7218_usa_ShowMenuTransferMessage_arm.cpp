@@ -16,6 +16,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -51,7 +52,7 @@ extern "C" void ShowMenuTransferMessage(u8 *s) {
     }
     MemberCallbackRecord cb = target_02204fa0[337];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
+    ConfigurePromptWindow_02038514(s, cb, gNoCallback);
   } else
     s[0x25ad] = 0;
 }

@@ -14,6 +14,8 @@
 #define MoveControlToControl target_0200ef78
 #define CloseSceneFileAndWaitDevice target_0202c1a4
 #define InitializeTextKeyboardControls target_0203d8a4
+#define gSaveManagerHigh target_021cad24
+#define gSaveManager target_021a2d24
 #define _s32_div_f target_020b3f68
 /* NAMES END */
 typedef unsigned int u32;
@@ -28,8 +30,8 @@ typedef s32 M2C_UNK;
  CloseSceneFileAndWaitDevice();
  InitializeTextKeyboardControls();
 extern M2C_UNK target_021a5d24;
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2d24;
+extern M2C_UNK gSaveManagerHigh;
+extern s32 gSaveManager;
 s16 GetSaveRecordTableEntry();
 s32 _s32_div_f();
 
@@ -52,7 +54,7 @@ void SetPositionAndUpdate(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
 }
 
 void CallSceneManagerFunc0202c1a4(void) {
-    CloseSceneFileAndWaitDevice(&target_021a2d24, &target_021a5d24);
+    CloseSceneFileAndWaitDevice(&gSaveManager, &target_021a5d24);
 }
 
 s16 GetKeyboardKeyXPosition(void *arg0, u8 arg1, s32 arg2) {
@@ -63,7 +65,7 @@ s16 GetKeyboardKeyXPosition(void *arg0, u8 arg1, s32 arg2) {
 }
 
 u8 GetGlobalByteB08(void) {
-    return M2C_FIELD(&target_021cad24, u8 *, 0xB08);
+    return M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08);
 }
 
 s32 IsSaveRecordMatchDefault(void *arg0) {

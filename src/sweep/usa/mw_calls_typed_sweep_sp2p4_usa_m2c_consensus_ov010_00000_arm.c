@@ -12,10 +12,10 @@
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBufferC target_02008c44
-#define DestructSceneControlBaseMembers target_0203553c
+#define DestructSceneBase target_0203553c
 #define ReleaseSceneResources target_021df424
 #define ConstructListControl target_02011f90
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructResourceHandle target_0200138c
 #define OperatorDelete_02002878 target_02002878
 #define ConstructSceneControlBase target_02008c18
@@ -38,8 +38,8 @@ void * DestructImageBufferC(void *);
 void * ConstructMenuControlBaseB(void *);
 void * ConstructWidgetList_02011758(void *);
 void * ConstructListControl(void *);
-void * ConstructSceneBaseControls(void *, void *);
-void * DestructSceneControlBaseMembers(void *, void *);
+void * ConstructSceneBase(void *, void *);
+void * DestructSceneBase(void *, void *);
 void ConstructResourceHandle(void *);
 void OperatorDelete_02002878(void *);
 void ConstructSceneControlBase(void *);
@@ -49,7 +49,7 @@ void ReleaseSceneResources(void *);
 
 void * SceneConstructor_021de4e0(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x27494);
-    ConstructSceneBaseControls(arg0, &target_021e1d14);
+    ConstructSceneBase(arg0, &target_021e1d14);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e1fa4;
     M2C_FIELD(arg0, M2C_UNK **, 0x27494) = &target_021e2074;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e2004;
@@ -90,7 +90,7 @@ void * DestructScene_ov010(void *arg0) {
     DestroyArray(((void *)arg0) + 0x25C4, 2, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(((void *)arg0) + 0x24EC);
     DestructImageBufferC(((void *)arg0) + 0x24D8);
-    DestructSceneControlBaseMembers(arg0, &target_021e1d14);
+    DestructSceneBase(arg0, &target_021e1d14);
     return arg0;
 }
 
@@ -112,7 +112,7 @@ void * DestructSceneDeleting_ov010(void *arg0) {
     DestroyArray(((void *)arg0) + 0x25C4, 2, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(((void *)arg0) + 0x24EC);
     DestructImageBufferC(((void *)arg0) + 0x24D8);
-    DestructSceneControlBaseMembers(arg0, &target_021e1d14);
+    DestructSceneBase(arg0, &target_021e1d14);
     OperatorDelete_02002878(arg0);
     return arg0;
 }

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define LoadNetworkProfile target_0223c9fc_a2702905393
 /* NAMES END */
 typedef unsigned int u32;
@@ -20,7 +20,7 @@ s8 target_022146d0(s32);
 u8 target_022429bc(s32);
 void * target_0223c5d8(void);
 void target_020918d8(s32, s32, u32);
-void MemFill32_0209561c(u32, s32, u32);
+void MI_CpuFill8(u32, s32, u32);
 void target_02229e60(void *, M2C_UNK *);
 void target_0222a254(void);
 void target_0222de28(M2C_UNK *);
@@ -113,13 +113,13 @@ void ov030_02236060_usa_narrow_args(void) {
         temp_r0_3 = target_0223c5d8();
         M2C_FIELD(temp_r0_3, s8 *, 0xD0) = target_022146d0(temp_r0_3 + 0xF0);
         if (M2C_FIELD(temp_r0_3, u8 *, 0xF5) != 0) {
-            MemFill32_0209561c((u32) (temp_r0_3 + 0xC0), 0, 4U);
-            MemFill32_0209561c((u32) (temp_r0_3 + 0xC4), 0, 4U);
-            MemFill32_0209561c((u32) (temp_r0_3 + 0xF0), 0, 4U);
+            MI_CpuFill8((u32) (temp_r0_3 + 0xC0), 0, 4U);
+            MI_CpuFill8((u32) (temp_r0_3 + 0xC4), 0, 4U);
+            MI_CpuFill8((u32) (temp_r0_3 + 0xF0), 0, 4U);
             M2C_FIELD(temp_r0_3, s8 *, 0xD0) = 0;
         }
         if (M2C_FIELD(temp_r0_3, u8 *, 0xF6) != 0) {
-            MemFill32_0209561c((u32) (temp_r0_3 + 0xC8), 0, 8U);
+            MI_CpuFill8((u32) (temp_r0_3 + 0xC8), 0, 8U);
         }
         target_0222de38(2, 0);
         target_0222de74(0, 0);

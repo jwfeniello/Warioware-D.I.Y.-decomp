@@ -1,33 +1,34 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CompareGameRecordData main_020308d8_usa_flowtables
+#define AreGamesEqual main_020308d8_usa_flowtables
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame.h"
+
 typedef int s32;
-typedef unsigned char u8;
 #define NULL 0
 
-s32 CompareGameRecordData(u8 *arg0, u8 *arg1) {
-    s32 var_ip;
-    u8 *var_r0;
-    u8 *var_r1;
-    u8 temp_r2;
-    u8 temp_r3;
+/* Returns 1 when the games `a` and `b` are byte for byte the same over
+ * GAME_SIZE bytes; 0 if they differ or `b` is null. */
+s32 AreGamesEqual(u8 *a, u8 *b) {
+    s32 i;
+    u8 *left;
+    u8 *right;
+    u8 leftByte;
+    u8 rightByte;
 
-    var_r0 = arg0;
-    var_r1 = arg1;
-    if (var_r1 == NULL) {
+    left = a;
+    right = b;
+    if (right == NULL) {
         return 0;
     }
-    for (var_ip = 0; var_ip < 0x10000; var_ip += 1) {
-    temp_r3 = *var_r1;
-    var_r1 += 1;
-    temp_r2 = *var_r0;
-    var_r0 += 1;
-    if (temp_r3 != temp_r2) {
-        return 0;
-    }
+    for (i = 0; i < GAME_SIZE; i += 1) {
+        rightByte = *right;
+        right += 1;
+        leftByte = *left;
+        left += 1;
+        if (rightByte != leftByte) {
+            return 0;
+        }
     }
     return 1;
 }
-

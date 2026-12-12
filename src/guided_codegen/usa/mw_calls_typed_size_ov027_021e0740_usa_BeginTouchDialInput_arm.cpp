@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginTouchDialInput ov027_021e0740_usa_BeginTouchDialInput
 #define SetEntryAnimation target_02011960
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define FX_Atan2Idx target_0208fa18
 #define InitTempoTiming target_020346e8
@@ -9,7 +10,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 extern MemberCallbackRecord target_021e2180[];
 u16 *GetTouchPosition(u8 *);
 u16 FX_Atan2Idx(int, int);
@@ -17,8 +18,8 @@ void SetEntryAnimation(u8 *, int, int), InitTempoTiming(u8 *, int);
 }
 
 extern "C" void BeginTouchDialInput(u8 *s, u8 *widget) {
-  int x = GetTouchPosition(target_020c97d8)[0] - 32;
-  int y = GetTouchPosition(target_020c97d8)[1] - 92;
+  int x = GetTouchPosition(gTouchInput)[0] - 32;
+  int y = GetTouchPosition(gTouchInput)[1] - 92;
   if (x * x + y * y < 144) {
     SetEntryAnimation(s + 0x2ad8, 0, 1);
     SetEntryAnimation(s + 0x2c48, 0, *(int *)(s + 0xd160) * 2 + 1);

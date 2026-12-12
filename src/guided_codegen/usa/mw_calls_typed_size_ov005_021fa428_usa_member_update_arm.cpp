@@ -3,6 +3,7 @@
 #define StartTransferPromptWithSound target_021fb6cc
 #define DisableAllTransferSlots target_0220193c
 #define StartTransferPromptAnimation target_02202800
+#define gNoCallback target_020bfc00
 #define ReplaceTransferPromptCallback target_021fc664
 /* NAMES END */
 typedef unsigned char u8;
@@ -12,7 +13,7 @@ struct Pair {
 };
 extern "C" void StartTransferPromptWithSound(void *), DisableAllTransferSlots(void *),
     StartTransferPromptAnimation(void *, Pair);
-extern "C" Pair target_020bfc00;
+extern "C" Pair gNoCallback;
 extern "C" Pair target_02206388;
 extern "C" int ReplaceTransferPromptCallback(void *, Pair);
 typedef void (Receiver::*Callback)();
@@ -21,7 +22,7 @@ extern "C" void RunTransferPromptCallback_2570(u8 *self) {
     return;
   StartTransferPromptWithSound(self);
   DisableAllTransferSlots(self);
-  StartTransferPromptAnimation(self, target_020bfc00);
+  StartTransferPromptAnimation(self, gNoCallback);
   Receiver *obj = (Receiver *)self;
   Callback &cb = (*(Callback *)(self + 0x2570));
   (obj->*cb)();

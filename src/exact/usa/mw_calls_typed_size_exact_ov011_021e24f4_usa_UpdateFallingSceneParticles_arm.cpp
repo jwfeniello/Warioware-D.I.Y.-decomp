@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateFallingSceneParticles ov011_021e24f4_usa_UpdateFallingSceneParticles
 #define ResetFallingSceneParticle target_021e25f4
+#define gRandom target_01ffe200
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
@@ -13,7 +14,7 @@ struct Field {
   Particle items[24];
 };
 extern "C" {
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 int RandomRangeInclusive_01ff80b4(u8 *, int, int);
 void SetSpriteAnimationIndex(u8 *, short), ResetFallingSceneParticle(u8 *, int);
 }

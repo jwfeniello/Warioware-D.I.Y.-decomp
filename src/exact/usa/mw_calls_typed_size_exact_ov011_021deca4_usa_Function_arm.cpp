@@ -7,8 +7,10 @@
 #define DisplayTwoLineSceneMessage target_021e14fc
 #define GetTouchPosition target_020059b4
 #define UpdateSlidingPanelControls target_021e2aa8
+#define gTouchInput target_020c97d8
 #define SpawnSceneMotionSprite target_021e19d8
 #define LoadScreenTilemap target_02009380
+#define gMainBg1 target_021a0ae4
 #define AdvanceSequenceCounter target_02001c50
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundEffectAlt target_02005bb0
@@ -27,6 +29,9 @@
 #define ShowControlWithParams target_02012198
 #define UpdateSceneParticles target_021e22f8
 #define UpdateSceneMotionEvents target_021e18fc
+#define gPalettes target_021a0a6c
+#define gSaveManagerHigh target_021cad24
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -64,16 +69,16 @@ void ShowControlWithParams(u8 *, s32, s32, s32, s32);
 void UpdateSceneParticles(u8 *);
 void UpdateSceneMotionEvents(u8 *);
 
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 extern u8 target_021e47a0[];
-extern u8 target_021a0ae4[];
+extern u8 gMainBg1[];
 extern u8 target_021e6344[];
 extern u8 target_021e635c[];
 extern u8 target_021e637c[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021a4d24[];
-extern u8 target_021cad24[];
-extern u8 target_020c94f4[];
+extern u8 gSaveManagerHigh[];
+extern u8 gScreens[];
 extern u8 target_020ca010[];
 extern u8 target_021e5b20[];
 }
@@ -102,10 +107,10 @@ extern "C" void UpdateRecordListScene(u8 *t)
 
     COMMIT();
     W(0x14968) = 0;
-    s32 down = *(u16 *)(GetTouchPosition(target_020c97d8) + 4) != 0;
+    s32 down = *(u16 *)(GetTouchPosition(gTouchInput) + 4) != 0;
     if (down) {
-        u16 x = *(u16 *)(GetTouchPosition(target_020c97d8) + 0);
-        u16 y = *(u16 *)(GetTouchPosition(target_020c97d8) + 2);
+        u16 x = *(u16 *)(GetTouchPosition(gTouchInput) + 0);
+        u16 y = *(u16 *)(GetTouchPosition(gTouchInput) + 2);
         SpawnSceneMotionSprite(t, (s16)x, (s16)y);
         if (W(0x14bf8) != -1) {
             s32 sx = (s32)(x + W(0x14bf8)) / 2;
@@ -218,7 +223,7 @@ extern "C" void UpdateRecordListScene(u8 *t)
         if (n >= 0x3f) {
             H(0x130d8) = (H(0x130d8) & ~0xc00) | 0x400;
             H(0x133b8) = (H(0x133b8) & ~0xc00) | 0x400;
-            LoadScreenTilemap(target_021a0ae4, target_021e6344, 0, 0);
+            LoadScreenTilemap(gMainBg1, target_021e6344, 0, 0);
             SetSceneControlsVisibility_ov011(t);
             W(0x14960) = 0;
             W(0x14950) = 5;
@@ -250,7 +255,7 @@ extern "C" void UpdateRecordListScene(u8 *t)
                 DisplayTwoLineSceneMessage(t, 0x3a0001);
                 if (target_021a4d24[0xca8] == 0) {
                     target_021a4d24[0xca8] = 1;
-                    target_021cad24[0xb08] = 1;
+                    gSaveManagerHigh[0xb08] = 1;
                 }
             } else {
                 DisplayTwoLineSceneMessage(t, 0x3a0000);
@@ -273,11 +278,11 @@ extern "C" void UpdateRecordListScene(u8 *t)
         Decay(t, 0x40, 0x100);
         s32 r = StartInterpolationReversed(TIME >> 12, 1, 0xf0, 0x30000, 0);
         W(0x15084) = r;
-        *(s32 *)(target_020c94f4 + 0x1f8) = r >> 12;
+        *(s32 *)(gScreens + 0x1f8) = r >> 12;
         if (TIME > 0xf0000) {
             SetSceneControlsVisibility_ov011(t);
             W(0x14960) = 0;
-            LoadScreenTilemap(target_021a0ae4, target_021e635c, 0, 0);
+            LoadScreenTilemap(gMainBg1, target_021e635c, 0, 0);
             W(0x14950) = 7;
             COMMIT();
         }
@@ -293,7 +298,7 @@ extern "C" void UpdateRecordListScene(u8 *t)
         else if (r >= 0x20000)
             idx = 0xc;
         s32 q = GetSpriteShapeSizeIndex(0x24);
-        LoadPaletteFile_02007a6c(target_021a0a6c + q * 0xc, target_021e637c, 0x1a0, idx << 5, 0x20);
+        LoadPaletteFile_02007a6c(gPalettes + q * 0xc, target_021e637c, 0x1a0, idx << 5, 0x20);
         if (W(0x14960) == 0 && TIME > 0x14000) {
             SetControlVisibility(t + 0x12564, 1);
             SetAnimationIfChanged(t + 0x1262c, 0x12);

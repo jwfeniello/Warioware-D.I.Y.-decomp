@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearQuad_02093bcc target_02093bcc
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,7 +18,7 @@ extern M2C_UNK target_0224f73c;
 extern M2C_UNK target_0224f750;
 extern M2C_UNK target_02252768;
 void ClearQuad_02093bcc(struct Data_ClearQuad_02093bcc_arg0 *);
-void MemFill32_0209561c(u32, s32, u32);
+void MI_CpuFill8(u32, s32, u32);
 void target_022127f8(void);
 
 typedef struct { u32 a, b, c; } Trip;
@@ -43,7 +43,7 @@ s32 ov030_02212560_usa_narrow_args(Trip *arg0) {
     if (p == 0) {
         return 4;
     }
-    MemFill32_0209561c((u32)p, 0, 0x11F4U);
+    MI_CpuFill8((u32)p, 0, 0x11F4U);
     *(s32 *)(G.buf + 0x1004) = 0xFFFE7961;
     *(Trip *)(G.buf + 0x1108) = *arg0;
     if (G.field_14 != 0) {

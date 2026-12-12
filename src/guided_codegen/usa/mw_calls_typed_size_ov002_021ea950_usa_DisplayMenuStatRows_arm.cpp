@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DisplayMenuStatRows ov002_021ea950_usa_DisplayMenuStatRows
 #define ClampInt_021eaaec target_021eaaec
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 #define GetMenuStatPrimary target_0202a610
 #define GetMenuStatSecondary target_0202a64c
 #define SetSpritePosition_021e194c target_021e194c
@@ -9,7 +11,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021a2d24[], target_021cad24[];
+extern u8 gSaveManager[], gSaveManagerHigh[];
 extern short target_021ed268[];
 int GetMenuStatPrimary(u8 *, int, int, int), GetMenuStatSecondary(u8 *, int, int, int);
 void ClampInt_021eaaec(int *, int, int), SetSpritePosition_021e194c(u8 *, short, short),
@@ -19,9 +21,9 @@ void ClampInt_021eaaec(int *, int, int), SetSpritePosition_021e194c(u8 *, short,
 extern "C" void DisplayMenuStatRows(u8 *scene, u8 *save) {
   int values[3];
   if (!save)
-    save = target_021a2d24;
+    save = gSaveManager;
   int category = *(int *)(scene + 0x2dc48);
-  switch (*(int *)(target_021cad24 + 0xb10)) {
+  switch (*(int *)(gSaveManagerHigh + 0xb10)) {
   case 0:
     for (int i = 0; i < 3; i++) {
       values[i] = GetMenuStatPrimary(save, 0, category, i);

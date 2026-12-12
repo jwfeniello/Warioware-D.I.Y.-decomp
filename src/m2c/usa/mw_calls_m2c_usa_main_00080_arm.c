@@ -8,7 +8,7 @@
 #define OperatorDelete_02002878 main_02002878_usa_m2c
 #define CallWithInterruptsDisabled_020026b8 target_020026b8
 #define FreeHeapLocked target_0200274c
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define NNS_FndAllocFromExpHeapEx target_02087ec8
 /* NAMES END */
 typedef unsigned int u32;
@@ -17,7 +17,7 @@ typedef s32 M2C_UNK;
 
  CallWithInterruptsDisabled_020026b8();
  FreeHeapLocked();
- MemFill32_0209561c();
+ MI_CpuFill8();
 s32 NNS_FndAllocFromExpHeapEx();
 
 s32 AllocFromHeapAndClear(s32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
@@ -31,7 +31,7 @@ s32 AllocFromHeapAndClear(s32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
     }
     temp_r0 = NNS_FndAllocFromExpHeapEx(*arg0, arg1, var_r2);
     if ((temp_r0 != 0) && (arg3 != 0)) {
-        MemFill32_0209561c(temp_r0, 0, arg1);
+        MI_CpuFill8(temp_r0, 0, arg1);
     }
     return temp_r0;
 }

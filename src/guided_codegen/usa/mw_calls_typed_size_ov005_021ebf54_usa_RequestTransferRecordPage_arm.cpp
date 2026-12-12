@@ -15,7 +15,7 @@
 #define ReadTransferQueryResults target_021ec2e0
 #define Transfer_Call02021eec target_02026624
 #define Transfer_Call02021ff4 target_02026654
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define TransferSetCommand5 target_02026844
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -36,7 +36,7 @@ extern u8 *target_021a2b90;
 extern u8 ReadTransferQueryResults[], target_02203b5c[], target_022039f4[];
 int GetTransferContext_020263b8(), Transfer_Call02022360(int, int),
     Transfer_Call02021eec(int, unsigned), Transfer_Call02021ff4(int, unsigned);
-void MemFill32_0209561c(u8 *, int, int),
+void MI_CpuFill8(u8 *, int, int),
     TransferSetCommand5(int, u8 *, u8 *, int, u8 *, u8 *);
 }
 static int unavailable() { return Transfer_Call02022360(GetTransferContext_020263b8(), 1) == 0; }

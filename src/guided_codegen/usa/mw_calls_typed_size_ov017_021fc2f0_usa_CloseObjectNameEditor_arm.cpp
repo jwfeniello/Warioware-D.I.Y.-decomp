@@ -1,51 +1,59 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CloseObjectNameEditor ov017_021fc2f0_usa_CloseObjectNameEditor
+#define CancelNewAnimationName ov017_021fc2f0_usa_CloseObjectNameEditor
+#define gNoCallback target_020bfc00
 #define SetAnimationActive target_0200ee2c
 #define SetAnimationCallback target_0200ee5c
+#define gGraphicsMenuObject target_021a2c64
+#define gGraphicsMenuAnimation target_021a2ba0
+#define gGraphicsObjectExisted target_021a2c68
+#define gSaveManagerHigh target_021cad24
 #define ClearObjectAnimationEntry target_0203039c
 #define RestartControlAnimation target_0200f274
 #define ResetAnimationIfActive target_0200e460
-#define SetEntryAnimation target_02011960
-#define PlaySoundEffect target_02005ba4
-#define ShowSelectionPromptMessage target_02038ab8
-#define SetObjectEditorOption target_02030fd8
-#define CreateObjectAnimation target_0202ed94
-#define SquarePlusOne16 target_02031868
-#define GetFreeObjectTileCount target_0203135c
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern int target_021a2c64, target_021a2ba0, target_021a2c68;
-extern u8 *target_021cb850;
-extern u8 target_021cad24[];
-extern MemberCallbackRecord target_02205524[];
-void ClearObjectAnimationEntry(u8 *, int, int), RestartControlAnimation(u8 *, int),
-    SetAnimationActive(u8 *, int), ResetAnimationIfActive(u8 *),
-    SetAnimationCallback(u8 *, int, MemberCallbackRecord),
-    SetEntryAnimation(u8 *, int, int), PlaySoundEffect(u8 *, int),
-    ShowSelectionPromptMessage(u8 *, int, u8 *, int), SetObjectEditorOption(u8 *, int, int),
-    CreateObjectAnimation(u8 *, int, int);
-unsigned SquarePlusOne16(unsigned), GetFreeObjectTileCount(u8 *);
+extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
+extern int gGraphicsObjectExisted; /* 1: the object existed before, 0: created on entry */
+extern GraphicsAppState gSaveManagerHigh;
+/* The object screen's callback table and the empty callback. */
+extern MemberCallbackRecord target_02205524[], gNoCallback;
+void ClearObjectAnimationEntry(u8 *, int, int), RestartControlAnimation(GraphicsTextEditor *, int),
+    SetAnimationActive(GraphicsWidget *, int), ResetAnimationIfActive(GraphicsWidget *),
+    SetAnimationCallback(void *, int, MemberCallbackRecord);
 }
 
-extern "C" void CloseObjectNameEditor(u8 *s) {
-  ClearObjectAnimationEntry(*(u8 **)(target_021cad24 + 0xb2c), target_021a2c64,
-                  target_021a2ba0);
-  *(MemberCallbackRecord *)(s + 0xfc34) = target_020bfc00;
-  RestartControlAnimation(s + 0xfbd8, 8);
-  if (!target_021a2c68) {
-    MemberCallbackRecord cb0 = target_02205524[34];
+/* Entries of the callback table. */
+#define CALLBACK_OPEN_OBJECT_SCREEN 33 /* OpenObjectFrameEditor */
+#define CALLBACK_OPEN_SIZE_PICKER 34   /* ClearFlagAndRefresh_021fc49c */
+
+/* Cancel callback of the new animation's name editor (table entry 36):
+ * deletes the new animation and closes the editor. For a new object its
+ * animation ends in ClearFlagAndRefresh_021fc49c, back to the object size
+ * picker; for an object that existed before it ends in
+ * OpenObjectFrameEditor, back to the object screen, after turning off the
+ * editor's buttons[0] and restarting the create button. Clears the
+ * callbacks of controlC84 and the cost display. */
+extern "C" void CancelNewAnimationName(GraphicsObjectMenu *menu) {
+  ClearObjectAnimationEntry(gSaveManagerHigh.game, gGraphicsMenuObject, gGraphicsMenuAnimation);
+  *(MemberCallbackRecord *)&menu->nameEditor.updateCallback = gNoCallback;
+  RestartControlAnimation(&menu->nameEditor, 8);
+  if (!gGraphicsObjectExisted) {
+    MemberCallbackRecord cb0 = target_02205524[CALLBACK_OPEN_SIZE_PICKER];
     cb0.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 64652) = cb0;
+    *(MemberCallbackRecord *)&menu->nameEditor.callback = cb0;
   } else {
-    MemberCallbackRecord cb1 = target_02205524[33];
+    MemberCallbackRecord cb1 = target_02205524[CALLBACK_OPEN_OBJECT_SCREEN];
     cb1.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 64652) = cb1;
-    SetAnimationActive(s + 0x1a808, 0);
-    SetAnimationActive(s + 0x2a30, 0);
-    ResetAnimationIfActive(s + 0x2a30);
-    SetAnimationActive(s + 0x2a30, 1);
+    *(MemberCallbackRecord *)&menu->nameEditor.callback = cb1;
+    SetAnimationActive(&menu->nameEditor.buttons[0], 0);
+    SetAnimationActive(&menu->menuButtons[MENU_BUTTON_CREATE], 0);
+    ResetAnimationIfActive(&menu->menuButtons[MENU_BUTTON_CREATE]);
+    SetAnimationActive(&menu->menuButtons[MENU_BUTTON_CREATE], 1);
   }
-  SetAnimationCallback(s + 0xc84, 0, target_020bfc00);
-  SetAnimationCallback(s + 0xa280, 0, target_020bfc00);
+  SetAnimationCallback(menu->controlC84, 0, gNoCallback);
+  SetAnimationCallback(&menu->costList, 0, gNoCallback);
 }

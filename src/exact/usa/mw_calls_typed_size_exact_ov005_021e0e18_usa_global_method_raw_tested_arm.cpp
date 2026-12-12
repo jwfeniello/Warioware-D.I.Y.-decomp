@@ -9,6 +9,7 @@
 #define IsChannelIdle target_0201dc28
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetByte31AA target_0202649c
+#define gBgLayers target_021a0ad0
 /* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
@@ -43,7 +44,7 @@ s32 IsChannelIdle(void *);
 void *GetTransferContext_020263b8();
 u8 Transfer_GetByte31AA(void *);
 extern u8 *target_021a2b90;
-extern Slot target_021a0ad0[];
+extern Slot gBgLayers[];
 extern Flags target_021a2b3c;
 extern void *target_021a2b34;
 extern u8 target_0219f010[];
@@ -60,7 +61,7 @@ extern "C" void UpdateTransferSceneConnection(u8 *arg0) {
     if (arg0[0x2530] == 0) {
         for (int i = 0; i < 8; i++) {
             if (arg0[i + 0x28d24] == 0)
-                target_021a0ad0[i].flag = 0;
+                gBgLayers[i].flag = 0;
         }
     }
     UpdateTransferDisplayBrightness(arg0);

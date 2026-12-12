@@ -15,7 +15,7 @@
 #define DestructWidget_020129c0 target_020129c0
 #define DestructWidgetBase_02012a18 target_02012a18
 #define DestructWidget_0203a420 target_0203a420
-#define DestructSceneControlBaseMembers target_0203553c
+#define DestructSceneBase target_0203553c
 #define ReleaseSceneResources_021e18f4 target_021e18f4
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
@@ -41,7 +41,7 @@ s32 DestructWidgetBase_02012a18(void *);
 s32 DestructWidget_0203a420(void *);
 void * DestructImageBuffer(void *);
 void * DestructImageBufferC(void *);
-void * DestructSceneControlBaseMembers(void *, void *);
+void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
 void DestroyArray(void *, s32, s32, void *);
 void ReleaseSceneResources_021e18f4(void *);
@@ -140,7 +140,7 @@ void * DestructCreationModeScene(void *arg0) {
     DestructImageBuffer(((void *)arg0) + 0x25A0);
     DestructImageBuffer(((void *)arg0) + 0x2578);
     DestroyArray(((void *)arg0) + 0x24D8, 4, 0x28, DestructImageBuffer);
-    DestructSceneControlBaseMembers(arg0, &target_021ed184);
+    DestructSceneBase(arg0, &target_021ed184);
     return arg0;
 }
 
@@ -238,7 +238,7 @@ void * DeletingDestructCreationModeScene(void *arg0) {
     DestructImageBuffer(((void *)arg0) + 0x25A0);
     DestructImageBuffer(((void *)arg0) + 0x2578);
     DestroyArray(((void *)arg0) + 0x24D8, 4, 0x28, DestructImageBuffer);
-    DestructSceneControlBaseMembers(arg0, &target_021ed184);
+    DestructSceneBase(arg0, &target_021ed184);
     OperatorDelete_02002878(arg0);
     return arg0;
 }

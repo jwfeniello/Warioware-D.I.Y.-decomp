@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FillWords_02095524 target_02095524
 #define Fill16 target_020954c8
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -16,7 +16,7 @@ s32 target_02216e1c(s32);
 void * target_02221b20(void);
 void Fill16(s16, M2C_UNK *, s32);
 void FillWords_02095524(s32, void *, s32);
-void MemFill32_0209561c(u32, s32, u32);
+void MI_CpuFill8(u32, s32, u32);
 void target_02217b2c(void);
 void target_02221b30(s32);
 
@@ -99,7 +99,7 @@ void ov030_0221c7b4_usa_m2c_consensus_sweep_sp2p4_natural(s32 arg0) {
     FillWords_02095524(0, target_02221b20() + 0x194, 0xC);
     FillWords_02095524(0, target_02221b20() + 0x210, 0x80);
     Fill16(0, target_02221b20() + 0x290, 0x40);
-    MemFill32_0209561c(target_02221b20() + 0x2D0, 0, 0x20U);
+    MI_CpuFill8(target_02221b20() + 0x2D0, 0, 0x20U);
     FillWords_02095524(0, target_02221b20() + 0x348, 0x84);
     if (arg0 == 1) {
         if (M2C_FIELD(target_02221b20(), u8 *, 0x15) == 0) {

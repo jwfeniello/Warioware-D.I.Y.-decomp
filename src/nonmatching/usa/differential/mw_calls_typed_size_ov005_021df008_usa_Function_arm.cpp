@@ -16,14 +16,14 @@
 #define OS_GetMacAddress target_02094c8c
 #define ExpandTextMarkers target_0200c084
 #define ConstructListControl target_02011f90
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructMenuSceneControls target_0203d560
 #define InitSceneControlBase target_02040814
 #define ConstructTransferPanelState target_021def48
 #define ConstructResourceHandle target_0200138c
 #define Alloc target_02002840
 #define InitTextStringBuffer target_0200c034
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define ClearQuad_021deefc target_021deefc
 #define ReplaceOwnedObject_021dfba8 target_021dfba8
 /* NAMES END */
@@ -54,7 +54,7 @@ extern "C" void * InitSoundHandle(...);
 extern "C" void * DestructImageBufferC(...);
 extern "C" void * ConstructWidgetList_02011758(...);
 extern "C" void * ConstructListControl(...);
-extern "C" void * ConstructSceneBaseControls(...);
+extern "C" void * ConstructSceneBase(...);
 extern "C" void * ConstructPromptSprite(...);
 extern "C" void * RecoveredRoutine_0203d4f4(...);
 extern "C" void * ConstructMenuSceneControls(...);
@@ -66,7 +66,7 @@ extern "C" u32 AllocWithFlags(...);
 extern "C" void *Alloc(...);
 extern "C" void ConstructSceneControlBase(...);
 extern "C" void InitTextStringBuffer(...);
-extern "C" void MemFill32_0209561c(...);
+extern "C" void MI_CpuFill8(...);
 extern "C" void ConstructArrayElements(...);
 extern "C" void ClearQuad_021deefc(...);
 extern "C" void ReplaceOwnedObject_021dfba8(...);
@@ -82,7 +82,7 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
   undefined1 auStack_1c [8];
   
   ConstructResourceHandle(arg0 + 0x4bb9c);
-  ConstructSceneBaseControls(arg0,(undefined *)((u32)target_02206464));
+  ConstructSceneBase(arg0,(undefined *)((u32)target_02206464));
   *(undefined4 *)arg0 = ((u32)target_02206e84);
   *(undefined4 *)(arg0 + 0x4bb9c) = ((u32)target_02206f54);
   *(undefined4 *)(arg0 + 0x38) = ((u32)target_02206ee4);
@@ -332,7 +332,7 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
     puVar4 = (unsigned char *)(ConstructTransferPanelState(arg0_00));
   }
   ReplaceOwnedObject_021dfba8(arg0 + 0x28e7c,puVar4);
-  MemFill32_0209561c(*(uint *)(arg0 + 0x39fa4),0,0x11100);
+  MI_CpuFill8(*(uint *)(arg0 + 0x39fa4),0,0x11100);
   *(undefined4 *)(arg0 + 0x39fac) = AllocWithFlags(0x20,0);
   *(undefined4 *)(arg0 + 0x39fb0) = AllocWithFlags(0x20,0);
   ExpandTextMarkers(arg0 + 0x28cc8,(undefined *)((u32)target_022082b0));

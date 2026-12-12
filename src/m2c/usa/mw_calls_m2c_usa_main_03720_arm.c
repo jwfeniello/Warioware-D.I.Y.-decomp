@@ -12,9 +12,9 @@
 #define LoadBgCharDataF main_02091ea4_usa_m2c
 #define LoadBgCharDataE main_02091e44_usa_m2c
 #define SetCaptureControl main_02091670_usa_m2c
-#define StoreGlobalValue main_02092154_usa_m2c
+#define GXS_BeginLoadBGExtPltt main_02092154_usa_m2c
 #define LoadSubBg1ScreenData main_02091ba4_usa_m2c
-#define StoreGlobalValue18 main_02092210_usa_m2c
+#define GXS_BeginLoadOBJExtPltt main_02092210_usa_m2c
 #define MI_DmaCopy32 target_02094f6c
 #define Copy32 target_02095540
 #define MI_DmaCopy16 target_0209505c
@@ -199,7 +199,7 @@ void SetCaptureControl(s32 arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
     M2C_FIELD((void *)0x04000350, s16 *, 4) = arg2;
 }
 
-void StoreGlobalValue(void) {
+void GXS_BeginLoadBGExtPltt(void) {
     target_021d45bc = DisableSubObjExtPalette();
 }
 
@@ -214,7 +214,7 @@ void LoadSubBg1ScreenData(M2C_UNK arg0, s32 arg1, u32 arg2) {
     CopyHalfwords(arg0, temp_ip + arg1, arg2);
 }
 
-void StoreGlobalValue18(void) {
+void GXS_BeginLoadOBJExtPltt(void) {
     M2C_FIELD(&target_021d45bc, s32 *, 0x18) = DisableSubBgExtPalette();
 }
 

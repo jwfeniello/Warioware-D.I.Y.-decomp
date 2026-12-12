@@ -2,10 +2,13 @@
 #define InitPreviewSceneDisplay ov013_021df0e0_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetControlVisibility target_0200ea20
+#define gBgLayers target_021a0ad0
+#define gScreens target_020c94f4
 #define LoadBgPaletteSlot target_020085c0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
+#define gEditLock target_021a2c24
 #define SetEntryAnimation target_02011960
 #define gMessageBank target_021a2760
 #define LoadMessageBank target_0200c2e0
@@ -15,9 +18,12 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadSceneCharResource target_0200aff0
 #define SetSpriteAnimParams target_020118bc
+#define gPalettes target_021a0a6c
+#define gSubBg1 target_021a0b34
+#define gNoCallback target_020bfc00
 #define ReleaseSceneResources_021dffd4 target_021dffd4
 #define InitializeScenePromptControls target_02035678
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define ResetBackgroundLayers target_02009b20
 #define SetSceneLayerParams target_02008ddc
@@ -47,6 +53,8 @@
 #define IsSceneEnabled target_02039dbc
 #define StartScreenFadeOnce target_02005f30
 #define ShowControlWithParams target_02012198
+#define gMainBg1 target_021a0ae4
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 #pragma always_inline on
 typedef unsigned char u8;
@@ -59,7 +67,7 @@ extern "C" {
 void ReleaseSceneResources_021dffd4(u8 *self);
 void InitializeScenePromptControls(u8 *self);
 void LoadMessageBank(void *a, int b);
-void DestructSceneBase(void *a);
+void ResetScreenSettings(void *a);
 void ApplyDisplaySettings(void *a);
 void LoadTwoResources(void *a);
 int GetSpriteShapeSizeIndex(int a);
@@ -105,19 +113,19 @@ void StartScreenFadeOnce(void *a, int b);
 void ShowControlWithParams(void *a, int b, int c, int d, int e);
 
 extern u8 gMessageBank[];
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern u8 target_021e4224[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021e4230[];
 extern u8 target_021e423c[];
 extern u8 target_021e4248[];
 extern u8 target_021e4254[];
-extern u8 target_021a0ad0[];
-extern u8 target_021a0ae4[];
+extern u8 gBgLayers[];
+extern u8 gMainBg1[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b0c[];
 extern u8 target_021a0b20[];
-extern u8 target_021a0b34[];
+extern u8 gSubBg1[];
 extern u8 target_021a0b48[];
 extern u8 target_021e4260[];
 extern u8 target_021e426c[];
@@ -141,8 +149,8 @@ extern u8 target_021e222c[];
 extern u8 target_021e3440[];
 extern u8 target_021e216c[];
 extern u8 *target_021cb850;
-extern u8 target_021cad24[];
-extern Vec2 target_020bfc00;
+extern u8 gSaveManagerHigh[];
+extern Vec2 gNoCallback;
 extern u8 target_021a2b5e;
 extern u8 target_020ca010[];
 }
@@ -162,9 +170,9 @@ struct Scene : Head, Owner {};
 #define BASE ((u8 *)static_cast<Owner *>((Scene *)self))
 #define G32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
-#define LOAD_A(o) LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(o) * 12, \
+#define LOAD_A(o) LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(o) * 12, \
     target_021e4230, 0)
-#define LOAD_B(o) LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(o) * 12, \
+#define LOAD_B(o) LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(o) * 12, \
     target_021e423c, 0)
 
 #define INIT_SPR(a, b, tbl, n) AttachSpriteWidgetToVector(F(a), F(b), tbl, n, BASE, W(0x24d0), W(0x24d4), 0)
@@ -174,7 +182,7 @@ struct Gfx {
     u8 p13c[0x14c-0x13c]; s32 f14c; u8 p150[8]; s32 f158; u8 p15c[0x188-0x15c];
     s32 f188; u8 p18c[4]; s32 f190;
 };
-extern "C" Gfx target_020c94f4;
+extern "C" Gfx gScreens;
 extern "C" void InitPreviewSceneDisplay(u8 *self)
 {
     u8 *g;
@@ -183,18 +191,18 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
     InitializeScenePromptControls(self);
     LoadMessageBank(gMessageBank, 0xc);
     LoadMessageBank(gMessageBank, 0xd);
-    DestructSceneBase(&target_020c94f4);
+    ResetScreenSettings(&gScreens);
 
-    target_020c94f4.f130 = 0;
-    target_020c94f4.f188 = 1;
-    target_020c94f4.f14c = 1;
-    target_020c94f4.f158 = 4;
-    target_020c94f4.f190 = 1;
-    target_020c94f4.f10 = 0x17;
-    target_020c94f4.f138 = 0x13;
-    if (target_021a2c24 == 1)
-        target_020c94f4.f138 &= ~2;
-    ApplyDisplaySettings(&target_020c94f4);
+    gScreens.f130 = 0;
+    gScreens.f188 = 1;
+    gScreens.f14c = 1;
+    gScreens.f158 = 4;
+    gScreens.f190 = 1;
+    gScreens.f10 = 0x17;
+    gScreens.f138 = 0x13;
+    if (gEditLock == 1)
+        gScreens.f138 &= ~2;
+    ApplyDisplaySettings(&gScreens);
     LoadTwoResources(target_021e4224);
 
     LOAD_A(0x14);
@@ -206,26 +214,26 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
     LoadSceneCharResource(0x10, target_021e4254, 0, 1);
     LoadSceneCharResource(0x20, target_021e4254, 0, 1);
 
-    ResetBackgroundLayers(target_021a0ad0);
-    SetSceneLayerParams(target_021a0b34, 3, 0);
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x24] = 1;
-    target_021a0ad0[0x38] = 1;
-    target_021a0ad0[0x4c] = 1;
-    target_021a0ad0[0x60] = 1;
-    target_021a0ad0[0x74] = 1;
-    target_021a0ad0[0x88] = 1;
-    target_021a0ad0[0x9c] = 1;
-    FillTilemapRange(target_021a0ae4, 0);
+    ResetBackgroundLayers(gBgLayers);
+    SetSceneLayerParams(gSubBg1, 3, 0);
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x24] = 1;
+    gBgLayers[0x38] = 1;
+    gBgLayers[0x4c] = 1;
+    gBgLayers[0x60] = 1;
+    gBgLayers[0x74] = 1;
+    gBgLayers[0x88] = 1;
+    gBgLayers[0x9c] = 1;
+    FillTilemapRange(gMainBg1, 0);
     FillTilemapRange(target_021a0af8, 0);
     FillTilemapRange(target_021a0b0c, 0);
     FillTilemapRange(target_021a0b20, 0);
-    FillTilemapRange(target_021a0b34, 0);
+    FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
-    LoadScreenTilemap(target_021a0ad0, target_021e4260, 0, 0);
+    LoadScreenTilemap(gBgLayers, target_021e4260, 0, 0);
     LoadScreenTilemap(target_021a0b20, target_021e426c, 0, 0);
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x60] = 1;
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x60] = 1;
 
     for (int i = 0; i < 2; i++)
         LoadScreenTilemap(F(0x2528) + i * 0x14, target_021e3460[i], 0, 0);
@@ -371,10 +379,10 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
         SetControlVisibility(F(0xc390), 0);
     }
 
-    if (target_021a2c24 != 3) {
+    if (gEditLock != 3) {
         int v;
-        if (target_021a2c24 != 1)
-            v = G32(target_021cad24, 0xb34);
+        if (gEditLock != 1)
+            v = G32(gSaveManagerHigh, 0xb34);
         else
             v = 2;
         SetEntryAnimation(F(0x68c0), 0, v);
@@ -382,7 +390,7 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
         SetSpriteAnimationIndex(F(0x6988), 0x46);
     }
     B(0x6dee) = 1;
-    StartSlideInFromLeft(F(0x6470), 0x48, 8, BASE, target_020bfc00);
+    StartSlideInFromLeft(F(0x6470), 0x48, 8, BASE, gNoCallback);
     DrawSceneEditTextLabels_021e1df0(self);
     UpdatePreviewTempoAnimation(self);
     SetPreviewPlaybackTimedAnimation(self);
@@ -401,7 +409,7 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
         }
     }
 
-    SetEntryAnimation(F(0x6a30), 0, target_021a2c24);
+    SetEntryAnimation(F(0x6a30), 0, gEditLock);
     ShowPreviewEntryAnimations(self);
     InitTempoTiming(F(0x1862c), 0);
     W(0x18630) = (*gp)[0x100];
@@ -415,10 +423,10 @@ extern "C" void InitPreviewSceneDisplay(u8 *self)
         if (IsSceneEnabled())
             StartScreenFadeOnce(target_020ca010, 0x162);
     }
-    if (target_021a2c24 == 3) {
+    if (gEditLock == 3) {
         SetControlVisibility(F(0x6470), 0);
-        target_020c94f4.f138 &= ~2;
+        gScreens.f138 &= ~2;
     }
     ShowControlWithParams(F(0xc690), 1, 0x10, 1, 1);
-    *(Pair *)F(0xc744) = *(Pair *)&target_020bfc00;
+    *(Pair *)F(0xc744) = *(Pair *)&gNoCallback;
 }

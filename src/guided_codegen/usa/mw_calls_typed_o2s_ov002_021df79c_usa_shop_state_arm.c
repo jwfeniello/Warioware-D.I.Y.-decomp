@@ -4,7 +4,9 @@
 #define LoadMenuScreenBackgrounds target_021e69a8
 #define SetMenuDisplayStateAndZoom target_021e66e0
 #define RefreshMenuEntryAndChildren target_021ea6d4
-#define SelectScriptAndLoadRecord target_02034c58
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
+#define StartTutorialFile target_02034c58
 #define RefreshMenuSlotVisibility target_021e72a0
 #define LoadMenuSlotTilemap target_021e74ac
 #define ConfigureRecordMenuActions target_021e97e8
@@ -13,9 +15,12 @@
 #define SetMenuEntryAnimationState target_021eb1ec
 #define SetMenuMessageTextIfReady target_021eb284
 #define SortMenuEntriesByScore target_021eb5e4
+#define gNoCallback target_020bfc00
+#define gKeyInput target_020c975c
+#define gEditLock target_021a2c24
 #define UpdateUnlockFlags target_02028c98
 #define ApplyUnlockRewards target_020296a8
-#define IsMenuStateIdle target_02034e88
+#define IsTutorialScriptDone target_02034e88
 #define IsMenuCursorSelectable target_021e7700
 #define IsMenuRecordValid target_021eb548
 #define UpdateDailyRecords target_021ebeec
@@ -2155,29 +2160,29 @@ struct Data_func_ov002_021eb548_arg1 {
     s8 field_1;
     u16 field_2;
 };
-extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_020c975c;
+extern M2C_UNK gNoCallback;
+extern M2C_UNK gKeyInput;
 extern M2C_UNK target_021a4d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 target_021a2b94;
 extern s32 target_021a2b98;
 extern s32 target_021a2bdc;
 extern s32 target_021a2be0;
 extern s32 target_021a2c04;
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern s32 target_021a2c60;
 extern s32 target_021a2c7c;
 extern s32 target_021a2cc0;
 extern s32 target_021a2cc4;
 extern s32 target_021a5850;
-extern struct Data_ResetTileRowAndPointer_arg0 target_021a2d24;
+extern struct Data_ResetTileRowAndPointer_arg0 gSaveManager;
 extern struct Data_SelectScriptAndLoadRecord_arg0 target_021cc990;
 extern u32 target_020c0b64;
 extern u8 target_020c0b55;
 extern u8 target_021a2b67;
 s32 UpdateUnlockFlags(struct Data_UpdateUnlockFlags_arg0 *);
 s32 ApplyUnlockRewards(M2C_UNK *);
-s32 IsMenuStateIdle(struct Data_IsMenuStateIdle_arg0 *);
+s32 IsTutorialScriptDone(struct Data_IsMenuStateIdle_arg0 *);
 s32 IsMenuCursorSelectable(struct Data_func_ov002_021e7700_arg0 *);
 s32 IsMenuRecordValid(void *, struct Data_func_ov002_021eb548_arg1 *);
 s32 UpdateDailyRecords(void *);
@@ -2186,7 +2191,7 @@ u32 SeekControlAnimationToEnd(struct Data_SeekControlAnimationToEnd_arg0 *);
 void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
 void ResetTileRowAndPointer(struct Data_ResetTileRowAndPointer_arg0 *, s32);
 void CommitSaveWithWorkerSync(struct Data_CommitSaveWithWorkerSync_arg0 *);
-void SelectScriptAndLoadRecord(struct Data_SelectScriptAndLoadRecord_arg0 *, s32);
+void StartTutorialFile(struct Data_SelectScriptAndLoadRecord_arg0 *, s32);
 void CallInitializeScenePromptControls(void *);
 void SceneInit_021e0124(struct Data_func_ov002_021e0124_arg0 *);
 void SetMenuDisplayStateAndZoom(void *, u32, s32, s32);
@@ -2218,11 +2223,11 @@ void UpdateMenuRecordUnlockState(struct Data_func_ov002_021df79c_arg0 *arg0) {
         target_021a2cc0 = 0;
         if (target_021a2c60 == 0) {
             if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 0x2000)) {
-                SelectScriptAndLoadRecord(&target_021cc990, 0x18);
+                StartTutorialFile(&target_021cc990, 0x18);
             } else if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 0x4000)) {
-                SelectScriptAndLoadRecord(&target_021cc990, 0x19);
+                StartTutorialFile(&target_021cc990, 0x19);
             } else if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 0x8000)) {
-                SelectScriptAndLoadRecord(&target_021cc990, 0x1A);
+                StartTutorialFile(&target_021cc990, 0x1A);
             }
         }
     }
@@ -2230,11 +2235,11 @@ void UpdateMenuRecordUnlockState(struct Data_func_ov002_021df79c_arg0 *arg0) {
     SceneInit_021e0124((struct Data_func_ov002_021e0124_arg0 *) arg0);
     outgoing_0 = 1;
     ShowControlWithParams((struct Data_ShowControlWithParams_arg0 *) (&arg0->padding_4[0x88] + 0x22000), 1, 0x10, 1, outgoing_0);
-    *(EditorPair *)&arg0->field_22140 = *(const EditorPair *)&target_020bfc00;
+    *(EditorPair *)&arg0->field_22140 = *(const EditorPair *)&gNoCallback;
     var_r4 = 0;
     switch (target_021a2c60) {
     case 1:
-        ResetTileRowAndPointer(&target_021a2d24, target_021a2b94);
+        ResetTileRowAndPointer(&gSaveManager, target_021a2b94);
         { target_021a2c04 = target_021a2b94;
 target_021a2be0 = 0;
 target_021a2bdc = target_021a2b94;
@@ -2246,8 +2251,8 @@ target_020c0b64 = 4; }
         ConfigureRecordMenuActions((struct Data_func_ov002_021e97e8_arg0 *) arg0, 1, 1);
         RefreshMenuEntryAndChildren(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x1E0] + 0x10800));
         SetMenuMessageTextIfReady((struct Data_func_ov002_021eb284_arg0 *) arg0, target_021a2c04 + 0x50031);
-        if (target_021a2c24 == 3) {
-            M2C_FIELD(&target_020c975c, s8 *, 0x78) = 0;
+        if (gEditLock == 3) {
+            M2C_FIELD(&gKeyInput, s8 *, 0x78) = 0;
         }
         break;
     case 2:
@@ -2288,19 +2293,19 @@ target_020c0b64 = 4; }
     case 0:
         if (target_020c0b55 != 0) {
             arg0->field_2dc52 = (arg0->field_2dc52 & ~1) | (UpdateDailyRecords(arg0) & 1);
-            if (IsMenuStateIdle((struct Data_IsMenuStateIdle_arg0 *) &target_021cc990) != 0) {
-                if (UpdateUnlockFlags((struct Data_UpdateUnlockFlags_arg0 *) &target_021a2d24) != 0) {
-                    M2C_FIELD(&target_021cad24, u8 *, 0xB08) = 1U;
+            if (IsTutorialScriptDone((struct Data_IsMenuStateIdle_arg0 *) &target_021cc990) != 0) {
+                if (UpdateUnlockFlags((struct Data_UpdateUnlockFlags_arg0 *) &gSaveManager) != 0) {
+                    M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) = 1U;
                 }
-                if (ApplyUnlockRewards((s32 *) &target_021a2d24) != 0) {
+                if (ApplyUnlockRewards((s32 *) &gSaveManager) != 0) {
                     u32 *flags = (u32 *)&target_021a5850;
-u8 *slot = &M2C_FIELD(&target_021cad24, u8 *, 0xB08);
+u8 *slot = &M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08);
 u8 pending = 1;
 *flags |= 0x80;
                     *slot = pending;
                 }
-                if (M2C_FIELD(&target_021cad24, u8 *, 0xB08) != 0) {
-                    CommitSaveWithWorkerSync((struct Data_CommitSaveWithWorkerSync_arg0 *) &target_021a2d24);
+                if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) != 0) {
+                    CommitSaveWithWorkerSync((struct Data_CommitSaveWithWorkerSync_arg0 *) &gSaveManager);
                 }
                 if (((u32) (arg0->field_2dc52 << 0x1F) >> 0x1F) != 0) {
                     var_r4 = 1;

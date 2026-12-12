@@ -1,12 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitCallbackWidget main_02011bc0_usa_InitCallbackWidget
+#define gNoCallback target_020bfc00
 #define ConstructMenuControlBase target_0200fe84
 /* NAMES END */
 typedef unsigned char u8;
 class Receiver;
 typedef void (Receiver::*Callback)(void *);
 extern "C" {
-extern Callback target_020c050c[], target_020bfc00;
+extern Callback target_020c050c[], gNoCallback;
 extern int target_020c0808[];
 void ConstructMenuControlBase(u8 *);
 }
@@ -22,8 +23,8 @@ extern "C" u8 *InitCallbackWidget(u8 *self) {
   self[0xdb] = 0;
   struct CB2 { int words[2]; };
   CB2 t;
-  t.words[0] = ((CB2 *)&target_020bfc00)->words[0];
-  t.words[1] = ((CB2 *)&target_020bfc00)->words[1];
+  t.words[0] = ((CB2 *)&gNoCallback)->words[0];
+  t.words[1] = ((CB2 *)&gNoCallback)->words[1];
   *(int *)(self + 0xdc) = 0;
   *(CB2 *)(self + 0xe0) = t;
   *(u8 **)(self + 0x58) = self;

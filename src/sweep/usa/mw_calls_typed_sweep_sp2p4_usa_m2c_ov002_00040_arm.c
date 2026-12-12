@@ -16,6 +16,7 @@
 #define ConfigureRecordMenuActions target_021e97e8
 #define StartMenuZoom target_021eb2c8
 #define SetBgLayersVisibility_021ecc44 target_021ecc44
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -38,7 +39,7 @@ typedef s32 M2C_UNK;
  StartMenuZoom();
  SetBgLayersVisibility_021ecc44();
 extern M2C_UNK target_0219f010;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 target_021a2be0;
 extern s32 target_021a2c04;
 extern s32 target_021a2c7c;
@@ -76,7 +77,7 @@ void SaveMenuAndClearTileCell(void *arg0) {
     target_021a2c7c = M2C_FIELD(arg0, s32 *, 0x21AB4);
     ClearTileCellAndUpdate(M2C_FIELD(arg0, s32 *, 0x21B08), target_021a2c04, M2C_FIELD(arg0, s32 *, 0x21AB8));
     SaveData(((void *)arg0) + 0x18128);
-    M2C_FIELD(&target_021cad24, s8 *, 0xB08) = 1;
+    M2C_FIELD(&gSaveManagerHigh, s8 *, 0xB08) = 1;
     RefreshMenuSlotVisibility(arg0, 1, 0, 1);
     ConfigureRecordMenuActions(arg0, 0, 0U);
     PlaySoundEffect(((void *)arg0) + 0x120, 0x24);

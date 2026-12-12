@@ -5,10 +5,11 @@
 #define ShowControlWithParams target_02012198
 #define ResetMenuSoundState target_02005f8c
 #define HideTransferPromptAndRestart target_021fbd50
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_020bfc00, target_02205a90,
+extern MemberCallbackRecord target_02204fa0[], gNoCallback, target_02205a90,
     target_022057a0;
 void QueueTransferPromptCallbacks(void *, MemberCallbackRecord, MemberCallbackRecord, int);
 }

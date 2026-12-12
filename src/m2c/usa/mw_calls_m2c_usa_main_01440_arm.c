@@ -4,7 +4,7 @@
 #define HasObjectAnimationFrames main_0203099c_usa_m2c
 #define CopyRecordBlockBB89 main_0202fec0_usa_m2c
 #define IsMicrogameObjectInUse main_02030d0c_usa_m2c
-#define ClearObjectRuleEntry main_02030784_usa_m2c
+#define RemoveWinCondition main_02030784_usa_m2c
 #define ProcessMicrogameSubobject main_02030d4c_usa_m2c
 #define RemoveRuleActionChecked main_020306b0_usa_m2c
 #define IsSceneRecordSlotFree main_02030b08_usa_m2c
@@ -15,11 +15,11 @@
 #define MemCopy32 target_020955c4
 #define IsMicrogameObjectReferenced target_0202df5c
 #define RemoveRuleAction target_0202dd00
-#define ShiftRecordRuleEntries target_0202dee0
+#define ShiftOutWinCondition target_0202dee0
 #define ClearObjectRule target_02030520
 #define ReadRuleBits target_0202d690
-#define ReadMicrogameRuleBits target_02030d60
-#define GetObjectAnimationByte16 target_02031458
+#define IsObjectInWinConditions target_02030d60
+#define GetObjectArtFrameCount target_02031458
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -28,14 +28,14 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  RemoveRuleAction();
- ShiftRecordRuleEntries();
+ ShiftOutWinCondition();
  IsMicrogameObjectReferenced();
  ClearObjectRule();
  MemCopy32();
 s32 ReadRuleBits();
 s32 target_02030964();
-s32 ReadMicrogameRuleBits();
-s32 GetObjectAnimationByte16();
+s32 IsObjectInWinConditions();
+s32 GetObjectArtFrameCount();
 
 void ClearAllObjectRules(void *arg0, s32 arg1) {
     s32 var_r4;
@@ -60,7 +60,7 @@ s32 HasObjectAnimationFrames(s32 arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     if ((arg2 >= 0) && (arg2 < 4)) {
-        if (GetObjectAnimationByte16(arg0, arg1, arg2) >= 1) {
+        if (GetObjectArtFrameCount(arg0, arg1, arg2) >= 1) {
             var_r0 = 1;
         } else {
             var_r0 = 0;
@@ -78,13 +78,13 @@ s32 IsMicrogameObjectInUse(s32 arg0, M2C_UNK arg1) {
     s32 var_r4;
 
     var_r4 = 1;
-    if ((IsMicrogameObjectReferenced(arg0 + 0xBB89) == 0) && (ReadMicrogameRuleBits(arg0, arg1) == 0)) {
+    if ((IsMicrogameObjectReferenced(arg0 + 0xBB89) == 0) && (IsObjectInWinConditions(arg0, arg1) == 0)) {
         var_r4 = 0;
     }
     return var_r4;
 }
 
-void ClearObjectRuleEntry(s32 arg0, s32 arg1, s32 arg2) {
+void RemoveWinCondition(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 < 0) {
         return;
     }
@@ -97,7 +97,7 @@ void ClearObjectRuleEntry(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 >= 6) {
         return;
     }
-    ShiftRecordRuleEntries((arg1 * 6) + (arg0 + 0xE5B9), arg2);
+    ShiftOutWinCondition((arg1 * 6) + (arg0 + 0xE5B9), arg2);
 }
 
 void ProcessMicrogameSubobject(s32 arg0) {

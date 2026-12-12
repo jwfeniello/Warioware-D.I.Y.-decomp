@@ -1,17 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CompareGameRecordData main_020308d8_usa_m2c_flowtables_sweep_sp2p4_loop0_s
-#define AnyMicrogameObjectHasRule main_02030a98_usa_m2c_flowtables_sweep_sp2p4_loop0_s
-#define CountActiveRuleEntries target_0202de40
+#define AreGamesEqual main_020308d8_usa_m2c_flowtables_sweep_sp2p4_loop0_s
+#define HasAnyMicrogameObject main_02030a98_usa_m2c_flowtables_sweep_sp2p4_loop0_s
+#define CountRuleActions target_0202de40
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #define NULL 0
 
-s32 CountActiveRuleEntries();
+s32 CountRuleActions();
 
-s32 CompareGameRecordData(u8 *arg0, u8 *arg1) {
+s32 AreGamesEqual(u8 *arg0, u8 *arg1) {
     s32 var_ip;
     u8 *var_r0;
     u8 *var_r1;
@@ -37,12 +37,12 @@ s32 CompareGameRecordData(u8 *arg0, u8 *arg1) {
     return 1;
 }
 
-s32 AnyMicrogameObjectHasRule(s32 arg0) {
+s32 HasAnyMicrogameObject(s32 arg0) {
     s32 var_r6;
 
     var_r6 = 0;
     while (var_r6 < 0xF) {
-        if (CountActiveRuleEntries((var_r6 * 0x2D0) + (arg0 + 0xBB89)) != 0) {
+        if (CountRuleActions((var_r6 * 0x2D0) + (arg0 + 0xBB89)) != 0) {
             return 1;
         }
         var_r6 += 1;

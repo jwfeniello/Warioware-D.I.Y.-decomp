@@ -4,6 +4,7 @@
 #define SetAllNoteControlsDirtyFlag ov018_021e7060_usa_m2c
 #define GetTouchHistoryEntry target_02005950
 #define ClampInt_021de4e0 target_021de4e0
+#define gTouchInput target_020c97d8
 #define GetTouchYRelative_021e6d90 target_021e6d90
 #define _s32_div_f target_020b3f68
 #define SelectMusicEditorTrack target_021eb670
@@ -15,7 +16,7 @@ typedef short s16;
 
  GetTouchHistoryEntry();
  ClampInt_021de4e0();
-extern int target_020c97d8; /* touch history (GetTouchHistoryEntry) */
+extern int gTouchInput; /* touch history (GetTouchHistoryEntry) */
 s16 GetTouchYRelative_021e6d90();
 s32 _s32_div_f();
 /* Declared returning a value (it is void): the handler returns whatever the
@@ -34,7 +35,7 @@ u32 HandleSoundPanelListTouch(NoteEditor *editor, MusicWidget *area) {
     held = area->held;
     if (held != 0) {
         touchId = area->touchId;
-        GetTouchHistoryEntry(&target_020c97d8, touchId);
+        GetTouchHistoryEntry(&gTouchInput, touchId);
         track = _s32_div_f(GetTouchYRelative_021e6d90(area, touchId) + 33, 13) - editor->trackListShift;
         ClampInt_021de4e0(&track, 0, MUSIC_TRACKS - 1 - editor->trackListShift);
         held = SelectMusicEditorTrack(editor, track);

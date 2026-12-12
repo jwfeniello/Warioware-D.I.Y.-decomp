@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define __sinit_ov002_021eee1c ov002_021eee1c_usa_InitEventCallbacks
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord Callback;
-extern "C" Callback target_020bfc00[];
+extern "C" Callback gNoCallback[];
 extern "C" Callback target_021ef7c0[];
 extern "C" Callback target_021efff0[];
 extern "C" Callback target_021f0030[];
@@ -103,5 +104,5 @@ target_021f060c[27]=adjustCallback(target_021ef7c0[142],-112);
 target_021efff0[3]=adjustCallback(target_021ef7c0[140],-112);
 target_021f0070[3]=adjustCallback(target_021ef7c0[59],-112);
 target_021f00b0[3]=adjustCallback(target_021ef7c0[136],-112);
-target_021f0030[3]=target_020bfc00[0];
+target_021f0030[3]=gNoCallback[0];
 }

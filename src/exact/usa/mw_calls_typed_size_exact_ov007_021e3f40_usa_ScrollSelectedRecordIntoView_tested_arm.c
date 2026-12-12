@@ -1,12 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScrollSelectedRecordIntoView ov007_021e3f40_usa_ScrollSelectedRecordIntoView
+#define gNoCallback target_020bfc00
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffectAlt target_02005bb0
 /* NAMES END */
 typedef unsigned char u8;
 typedef struct Callback { int fn, adjust; } Callback;
 typedef struct Obj { u8 pad0[0x5c]; Callback cbB; u8 pad1[0x10]; Callback cbA; u8 pad2[0x170 - 0x7c]; } Obj;
-extern Callback target_020bfc00;
+extern Callback gNoCallback;
 void SetEntryAnimation(void *, int, int), PlaySoundEffectAlt(void *, int);
 
 typedef struct Scene {
@@ -29,8 +30,8 @@ void ScrollSelectedRecordIntoView(Scene *sc)
     int i;
     if (row >= first && row <= first + 4) return;
     for (i = 0; i < 9; i++) {
-        sc->objs[i + 50].cbA = target_020bfc00;
-        sc->objs[i + 50].cbB = target_020bfc00;
+        sc->objs[i + 50].cbA = gNoCallback;
+        sc->objs[i + 50].cbB = gNoCallback;
         SetEntryAnimation(&sc->objs[i + 50], 0, 0);
     }
     *(int *)(s + 0x11964) = 0;
@@ -38,11 +39,11 @@ void ScrollSelectedRecordIntoView(Scene *sc)
         PlaySoundEffectAlt(s + 0xf350, 1);
         s[0x19038] = 1;
     }
-    sc->objs[59].cbA = target_020bfc00;
-    sc->objs[59].cbB = target_020bfc00;
+    sc->objs[59].cbA = gNoCallback;
+    sc->objs[59].cbB = gNoCallback;
     SetEntryAnimation(&sc->objs[59], 0, 0);
-    sc->objs[60].cbA = target_020bfc00;
-    sc->objs[60].cbB = target_020bfc00;
+    sc->objs[60].cbA = gNoCallback;
+    sc->objs[60].cbB = gNoCallback;
     SetEntryAnimation(&sc->objs[60], 0, 0);
     if (row < sc->first)
         sc->scroll = row * 16;

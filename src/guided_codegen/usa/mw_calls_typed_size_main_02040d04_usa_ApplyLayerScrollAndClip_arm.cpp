@@ -2,6 +2,7 @@
 #define ApplyLayerScrollAndClip main_02040d04_usa_ApplyLayerScrollAndClip
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned char u8;
 struct Rectangle {
@@ -18,13 +19,13 @@ struct DisplayState {
   Rectangle clip[2];
 };
 extern "C" {
-extern DisplayState target_020c94f4;
+extern DisplayState gScreens;
 int GetAbsoluteX(u8 *), GetAbsoluteY(u8 *);
 }
 
 extern "C" void ApplyLayerScrollAndClip(u8 *control,
                                                           u8 *object) {
-  DisplayState *display = &target_020c94f4;
+  DisplayState *display = &gScreens;
   unsigned config = *(unsigned *)(control + 0xd8);
   if (!(config & 32))
     return;

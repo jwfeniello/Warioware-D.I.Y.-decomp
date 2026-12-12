@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gNoCallback target_020bfc00
 #define GetInnerFieldF9C target_0202655c
 #define HasSaveFieldF9C target_02026544
 #define IsTransferStateBReady target_020264d8
@@ -45,7 +46,7 @@ struct Pair {
 extern "C" {
 extern u8 target_02204fa0[];
 extern u8 *target_021a2b90;
-extern Pair target_02205090, target_02205088, target_02205068, target_020bfc00;
+extern Pair target_02205090, target_02205088, target_02205068, gNoCallback;
 extern u8 gMessageBank[];
 int MarkTransferPromptRequestAndCheckIdle(u8 *);
 u8 *GetTransferContext_020263b8(void);
@@ -147,14 +148,14 @@ extern "C" void ov005_02200870_usa_Function(u8 *self) {
     case 0:
       ShowTransferMenuPrompt(self, TEXT(msg), self + 0x28610, self + 0x28b4c);
       POS(p, 0xe0);
-      ConfigurePromptWindow_02038514(self, p, target_020bfc00);
+      ConfigurePromptWindow_02038514(self, p, gNoCallback);
       break;
     case 1:
       ShowTransferMenuPrompt(self, TEXT(msg), self + 0x28610, self + 0x28b4c);
       POS(p, 0x418);
       POS(q, 0xd0);
-      ConfigurePromptActions_02038290(self, 0, p, q, target_020bfc00, target_020bfc00,
-                      target_020bfc00, target_020bfc00);
+      ConfigurePromptActions_02038290(self, 0, p, q, gNoCallback, gNoCallback,
+                      gNoCallback, gNoCallback);
       break;
     case 2:
       if (GetInnerFieldF9C(net) == 1) {
@@ -163,7 +164,7 @@ extern "C" void ov005_02200870_usa_Function(u8 *self) {
         ConfigurePromptWindow_020386ec(self,
                         IsTransferReceiveModeActive(self) != 0 ? self + 0x263c8
                                                    : self + 0x26258,
-                        target_020bfc00);
+                        gNoCallback);
         POS(p, 0xb0);
         SetTransferPromptCallback(self, 1, p);
         W(0x2534) = 0;
@@ -179,11 +180,11 @@ extern "C" void ov005_02200870_usa_Function(u8 *self) {
     }
     return;
   }
-  SET(cb, target_020bfc00);
+  SET(cb, gNoCallback);
   W(0x2534) = 0;
   go = 0;
   if (IsTransferStatus3Or5(Transfer_GetWord31B0(net)) != 0) {
-    ShowMenuStatusDetails(self, target_020bfc00);
+    ShowMenuStatusDetails(self, gNoCallback);
     return;
   }
   if (Transfer_GetByte31AA(net) != 0 && Transfer_GetByte31A8(net) == 0) {
@@ -208,7 +209,7 @@ extern "C" void ov005_02200870_usa_Function(u8 *self) {
     return;
   if (IsTransferStateBReady(net) != 0)
     ClearTransferContextFlags(self);
-  SetTransferPromptCallback(self, 0, target_020bfc00);
+  SetTransferPromptCallback(self, 0, gNoCallback);
   B(0x264c) &= ~0x80;
   if (cb.x != 0) {
     u8 *t = self + (cb.y >> 1);

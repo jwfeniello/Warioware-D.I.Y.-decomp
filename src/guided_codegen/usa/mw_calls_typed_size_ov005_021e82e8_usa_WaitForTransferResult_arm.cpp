@@ -14,6 +14,7 @@
 #define ShowControlWithParams target_02012198
 #define SetTransferPanelCallback target_021fbcd8
 #define ShowTransferSelectionDialog_021ea6ac target_021ea6ac
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -40,5 +41,5 @@ extern "C" void WaitForTransferResult(u8 *s) {
     RestoreTransferState(s);
   if (*(int *)((*(u8 **)(s + 0x28e7c)) + 0x10) == 3 &&
       (*(int *)(s + 0x2534)) >= 60)
-    (*(MemberCallbackRecord *)(s + 0x2588)) = target_020bfc00;
+    (*(MemberCallbackRecord *)(s + 0x2588)) = gNoCallback;
 }

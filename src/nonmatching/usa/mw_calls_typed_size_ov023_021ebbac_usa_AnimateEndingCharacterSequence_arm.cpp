@@ -2,16 +2,22 @@
 #define AnimateEndingCharacterSequence ov023_021ebbac_usa_AnimateEndingCharacterSequence
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gScreens target_020c94f4
 #define SetAnimationIfChanged target_0200aa6c
+#define gPalettes target_021a0a6c
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 #define GetSpriteShapeSizeIndex target_02007eb0
-#define ApplySpriteIfEnabled target_02005b84
+#define gPlayMaxLives target_021a2c44
+#define PlaySoundIfEnabled target_02005b84
 #define LoadSceneResourceMemory target_0200b1c0
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
 #define LinearInterpolate target_0200c4b8
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
+#define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
 #define SetSpritePosition_021e920c target_021e920c
 #define GetInputStateByte810 target_020059d8
@@ -25,9 +31,9 @@ extern u8 target_021ee4c8[];
 extern u8 target_022426a4[];
 extern u8 target_0223e3d0[];
 extern u8 target_0223e594[];
-extern u8 target_021a0ae4[];
+extern u8 gMainBg1[];
 extern u8 target_021a0af8[];
-extern u8 target_021a0b34[];
+extern u8 gSubBg1[];
 extern u8 target_02215d3c[];
 extern u8 target_021a0b70[];
 extern u8 target_021ee708[];
@@ -37,20 +43,20 @@ struct DisplayState {
   s32 sub_ctrl; u8 pad13c[0x104];
   s32 sub_blend; s32 sub_targets; u8 pad248[0xc]; s32 sub_brightness;
 };
-extern DisplayState target_020c94f4;
+extern DisplayState gScreens;
 extern u8 target_02241b28[];
 struct TablePos { short x, y; };
 extern TablePos target_021ee104[];
 extern TablePos target_021ee148[];
 extern u8 target_02243f7c[];
 extern u8 target_0223e4d4[];
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 extern u8 target_021f0d50[];
 extern u8 target_02245a28[];
 extern u8 target_021a0b48[];
-extern u8 target_021a0a6c[];
-extern int target_021a2c44;
-void ApplySpriteIfEnabled(u8 *, int), PlaySoundEffect(u8 *, int),
+extern u8 gPalettes[];
+extern int gPlayMaxLives;
+void PlaySoundIfEnabled(u8 *, int), PlaySoundEffect(u8 *, int),
     SetAnimationIfChanged(u8 *, int), SetSpriteAnimationIndex(u8 *, int),
     SetControlVisibility(u8 *, int), LoadPaletteFromBuffer(u8 *, u8 *, int),
     LoadSceneResourceMemory(u8 *, int, u8 *, int, int),
@@ -159,7 +165,7 @@ extern "C" void AnimateEndingCharacterSequence(u8 *s,
     } else {
       SetControlVisibility(s + 0x45D50, 0);
     }
-    if ((GetInputStateByte810(target_020c97d8) != 0) &&
+    if ((GetInputStateByte810(gTouchInput) != 0) &&
         (*(s32 *)(s + 0x45788) == 0) &&
         (*(s32 *)(s + 0x4578C) < *(s32 *)(s + 0x46030))) {
       SetSpriteAnimationIndex(s + 0x459C8, 6);
@@ -204,26 +210,26 @@ extern "C" void AnimateEndingCharacterSequence(u8 *s,
       SetSpriteAnimationIndex(s + 0x45858, 0);
       SetControlVisibility(s + 0x45790, 0);
       {
-        target_020c94f4.main_ctrl |= 6;
-        target_020c94f4.sub_ctrl |= 6;
+        gScreens.main_ctrl |= 6;
+        gScreens.sub_ctrl |= 6;
       }
-      LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x14)) + target_021a0a6c),
+      LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes),
                       target_0223e3d0, 0);
-      LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x24)) + target_021a0a6c),
+      LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes),
                       target_0223e4d4, 0);
       LoadSceneBackgroundCharData(0x15, target_02241b28, 0, 1);
       LoadSceneBackgroundCharData(0x16, target_022426a4, 0, 1);
       LoadSceneBackgroundCharData(0x25, target_02245a28, 0, 1);
       LoadSceneBackgroundCharData(0x26, target_02243f7c, 0, 1);
-      LoadTileResourceAt(target_021a0ae4, 0, s + 0x432F4);
+      LoadTileResourceAt(gMainBg1, 0, s + 0x432F4);
       LoadTileResourceAt(target_021a0af8, 0, s + 0x43308);
-      LoadTileResourceAt(target_021a0b34, 0, s + 0x4331C);
+      LoadTileResourceAt(gSubBg1, 0, s + 0x4331C);
       LoadTileResourceAt(target_021a0b48, 0, s + 0x43330);
       *(s32 *)(s + 0x45004) = -1;
       *(s32 *)(s + 0x45008) = -1;
       *(s32 *)(s + 0x4500C) = -1;
       *(s32 *)(s + 0x45010) = -1;
-      LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x18)) + target_021a0a6c),
+      LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                       target_0223e3d0, 0);
       LoadSceneResourceMemory(target_021a0b70, 0x10, target_0223e594, 0, 1U);
       SetSpriteAnimationIndex(s + 0x459C8, 5);
@@ -244,7 +250,7 @@ extern "C" void AnimateEndingCharacterSequence(u8 *s,
       *(s16 *)(s + 0x45ED4) = 0x57;
       *(s16 *)(s + 0x45ED6) = 0x95;
       SetControlVisibility(s + 0x45EC0, 1);
-      ApplySpriteIfEnabled((s + 0x411C8), 0x1EB);
+      PlaySoundIfEnabled((s + 0x411C8), 0x1EB);
       *(s32 *)(s + 0x45784) = 1;
     }
     break;
@@ -260,21 +266,21 @@ extern "C" void AnimateEndingCharacterSequence(u8 *s,
         SetControlVisibility(((var_r8_3 * 0x170) + (s + 0x43344)), 1);
         var_r8_3 += 1;
       } while (var_r8_3 < 3);
-      for (var_r8_4 = 0; var_r8_4 < target_021a2c44; var_r8_4++) {
+      for (var_r8_4 = 0; var_r8_4 < gPlayMaxLives; var_r8_4++) {
         temp_r9 = (var_r8_4 * 0x170) + (s + 0x43794);
         SetControlVisibility(temp_r9, 1);
         if (var_r8_4 < *(s32 *)(s + 0x411F4)) {
           SetSpriteAnimationIndex(temp_r9 + 0xC8, 0xB);
         }
         SetSpritePosition_021e920c(temp_r9,
-                        (s16)(var_r8_4 * 0x30 + (0x80 - (target_021a2c44 - 1) * 0x30 / 2)),
+                        (s16)(var_r8_4 * 0x30 + (0x80 - (gPlayMaxLives - 1) * 0x30 / 2)),
                         0x5E);
       }
       SetControlVisibility(s + 0x44E94, 1);
-      LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x18)) + target_021a0a6c),
+      LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                       target_021f0d50, 0);
       LoadSceneResourceMemory(target_021a0b70, 0x10, target_02215d3c, 0, 1U);
-      ApplySpriteIfEnabled((s + 0x411C8), 0x1EC);
+      PlaySoundIfEnabled((s + 0x411C8), 0x1EC);
       *(s32 *)(s + 0x45784) = 2;
     }
     break;
@@ -287,10 +293,10 @@ extern "C" void AnimateEndingCharacterSequence(u8 *s,
   if (brightness < -0x10) {
     brightness = -0x10;
   }
-  target_020c94f4.main_blend = 2;
-  target_020c94f4.main_targets = 0x16;
-  target_020c94f4.main_brightness = brightness;
-  target_020c94f4.sub_blend = 2;
-  target_020c94f4.sub_targets = 0x16;
-  target_020c94f4.sub_brightness = brightness;
+  gScreens.main_blend = 2;
+  gScreens.main_targets = 0x16;
+  gScreens.main_brightness = brightness;
+  gScreens.sub_blend = 2;
+  gScreens.sub_targets = 0x16;
+  gScreens.sub_brightness = brightness;
 }

@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ExitProgram main_020a7a14_usa_early_reads
+#define OSi_ThreadInfo target_021d4680
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
 #define CallDebugBreakSemihost target_020b687c
@@ -16,7 +17,7 @@ typedef s32 M2C_UNK;
 M2C_UNK * target_020a8524(M2C_UNK *);
 extern M2C_UNK target_021ddc70;
 extern M2C_UNK target_021dddc8;
-extern u16 target_021d4680;
+extern u16 OSi_ThreadInfo;
 extern u32 target_021ddc80[];
 extern u32 target_021ddd80[];
 extern u32 target_021ddda4[];
@@ -30,13 +31,13 @@ void ExitProgram(void) {
     u32 temp_r1_2;
 
     if (target_02093d00(&target_021dddc8) == 0) {
-        *target_021ddd80 = VOL_FIELD(VOL_FIELD(&target_021d4680, void **, 4), u32 *, 0x6C);
+        *target_021ddd80 = VOL_FIELD(VOL_FIELD(&OSi_ThreadInfo, void **, 4), u32 *, 0x6C);
         *target_021ddda4 = 1;
-    } else if (*target_021ddd80 == VOL_FIELD(VOL_FIELD(&target_021d4680, void **, 4), u32 *, 0x6C)) {
+    } else if (*target_021ddd80 == VOL_FIELD(VOL_FIELD(&OSi_ThreadInfo, void **, 4), u32 *, 0x6C)) {
         *target_021ddda4 += 1;
     } else {
         OS_LockMutex(&target_021dddc8);
-        *target_021ddd80 = VOL_FIELD(VOL_FIELD(&target_021d4680, void **, 4), u32 *, 0x6C);
+        *target_021ddd80 = VOL_FIELD(VOL_FIELD(&OSi_ThreadInfo, void **, 4), u32 *, 0x6C);
         *target_021ddda4 = 1;
     }
     if ((s32) VOL_FIELD(&target_021ddc70, s32 *, 8) > 0) {

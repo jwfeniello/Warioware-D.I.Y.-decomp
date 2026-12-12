@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
+#define gKeyInput target_020c975c
 #define GetTouchYRelative_021f0b50 target_021f0b50
 #define GetTouchOffsetX target_0200e268
 #define GetTouchOffsetY target_0200e290
@@ -67,11 +69,11 @@ struct Self {
     Sub sub;
 };
 
-#define G_FLAGS() (target_020c975c[0x78] ? *(u32 *)target_020c975c : 0u)
+#define G_FLAGS() (gKeyInput[0x78] ? *(u32 *)gKeyInput : 0u)
 
 extern "C" {
-extern u8 target_020c975c[];
-extern u8 target_020c97d8[];
+extern u8 gKeyInput[];
+extern u8 gTouchInput[];
 s32 GetTouchOffsetX(Obj *obj);
 s32 GetTouchOffsetY(Obj *obj);
 u16 *GetTouchHistoryEntry(void *table, s32 index);
@@ -95,10 +97,10 @@ void ov019_021f0858_usa_Function(Self *self, Obj *obj)
         s32 idx = obj->index;
         a = obj->offsetX;
         b = obj->baseY;
-        self->left = self->baseLeft + (s16)(*GetTouchHistoryEntry(target_020c97d8, idx) - b) - a;
+        self->left = self->baseLeft + (s16)(*GetTouchHistoryEntry(gTouchInput, idx) - b) - a;
         a = obj->offsetX;
         b = obj->baseY;
-        self->right = self->baseRight + (s16)(*GetTouchHistoryEntry(target_020c97d8, idx) - b) - a;
+        self->right = self->baseRight + (s16)(*GetTouchHistoryEntry(gTouchInput, idx) - b) - a;
         a = obj->offsetY;
         self->top = self->baseTop + GetTouchYRelative_021f0b50(obj, idx) - a;
         a = obj->offsetY;
@@ -116,12 +118,12 @@ void ov019_021f0858_usa_Function(Self *self, Obj *obj)
         switch (self->mode) {
         case 9:
         case 0x2d: {
-            u16 *p = GetTouchHistoryEntry(target_020c97d8, idx);
-            u16 *q = GetTouchHistoryEntry(target_020c97d8, idx + 1);
+            u16 *p = GetTouchHistoryEntry(gTouchInput, idx);
+            u16 *q = GetTouchHistoryEntry(gTouchInput, idx + 1);
             s32 dy = (s32)((u32)(p[1] - q[1]) << 16);
             s32 y = self->sub.recs[self->current].y;
-            p = GetTouchHistoryEntry(target_020c97d8, idx);
-            q = GetTouchHistoryEntry(target_020c97d8, idx + 1);
+            p = GetTouchHistoryEntry(gTouchInput, idx);
+            q = GetTouchHistoryEntry(gTouchInput, idx + 1);
             s32 dx = (s32)((u32)(p[0] - q[0]) << 16);
             SetMicrogameObjectPosAndUpdateOthers(&self->sub, self->current,
                 self->sub.recs[self->current].x + (dx >> 4), y + (dy >> 4));

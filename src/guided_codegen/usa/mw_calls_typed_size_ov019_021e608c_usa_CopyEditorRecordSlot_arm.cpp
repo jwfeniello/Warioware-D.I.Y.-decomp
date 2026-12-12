@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyEditorRecordSlot ov019_021e608c_usa_CopyEditorRecordSlot
+#define DuplicateSelectedRule ov019_021e608c_usa_CopyEditorRecordSlot
 #define gMessageBank target_021a2760
 #define SetPromptTextImmediate target_02039814
 #define MoveSpriteToObjectPos target_0200f144
 #define SetEntryAnimation target_02011960
 #define PositionEditorPanel_02204278 target_02204278
 #define GetMessageString target_0200c3cc
+#define gSaveManagerHigh target_021cad24
 #define ActivateButtonAndPlaySound target_02037bd4
 #define RestartControlAnimation target_0200f274
 #define CopyRuleEntries target_0202f5a8
@@ -13,22 +14,35 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef int s32;
-#define M2C_FIELD(ptr, t, k) (*(t)((u8 *)(ptr) + (k)))
+#include "wwdiy/microgame_editor.h"
+/* The edited game, read from data_021cad24 + 0xB2C as the retail
+ * relocation does (the same word as CurrentGame, 021cb850). */
+#define EDITED_GAME (*(u8 **)((u8 *)&gSaveManagerHigh + 0xb2c))
 extern "C" {
-extern int target_021cad24, gMessageBank;
-extern MemberCallbackRecord target_0220b5e0[];
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), RestartControlAnimation(u8 *, int),
-    SetPromptTextImmediate(u8 *, int), MoveSpriteToObjectPos(u8 *, void *, int, int),
-    SetEntryAnimation(u8 *, int, int), CopyRuleEntries(u8 *, u8 *, int),
-    PositionEditorPanel_02204278(u8 *, MemberCallbackRecord);
+extern int gSaveManagerHigh, gMessageBank;
+extern MemberCallbackRecord target_0220b5e0[];   /* the editor's member callbacks */
+void ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int), RestartControlAnimation(EditorPanel *, int),
+    SetPromptTextImmediate(MicrogameEditor *, int), MoveSpriteToObjectPos(EditorControl *, void *, int, int),
+    SetEntryAnimation(EditorControl *, int, int), CopyRuleEntries(u8 *, u8 *, int),
+    PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord);
 int GetMessageString(void *, int);
 }
-struct EditorCells {
-  u8 data[6];
-};
 
-extern "C" void CopyEditorRecordSlot(u8 *editor,
-                                                        u8 *control) {
+/* Callback `index` of the table as a member of the scene control at 0x38
+ * (the this adjustment is stored doubled: 112 = 2 x 0x38). */
+#define CONTROL_THIS_ADJUSTMENT 112
+/* Offset of the win-condition groups in the rule tables (SavedRules). */
+#define WIN_GROUPS (GAME_WIN_CONDITIONS - GAME_RULES)
+
+/* The "copy" button of the rule list: animates the button, starts a panel
+ * transition (animation 12, then callback 234) and, in the rule list
+ * (EDITOR_OBJECT_RULE), selects the next rule and copies the previous one
+ * into it (prompt 0x150004 + rule), or in the win-condition groups
+ * (EDITOR_WIN_GROUP) does the same with the next group (prompt 0x150021 +
+ * group). The list cursor moves to the new entry, then previewPanel slides
+ * off the bottom with callback 240 (rules) or 110 (groups). */
+extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
+                                     void *control) {
 
   s32 mode;
   u8 *object;
@@ -36,54 +50,54 @@ extern "C" void CopyEditorRecordSlot(u8 *editor,
   s32 slotIndex;
   u8 *model;
 
-  model = M2C_FIELD(&target_021cad24, u8 **, 0xb2c) + 0xBB89;
+  model = EDITED_GAME + GAME_RULES;
   ActivateButtonAndPlaySound(editor, control, 0U, 1, 0);
-  M2C_FIELD(editor, u8 *, 0x58) = (u8)(M2C_FIELD(editor, u8 *, 0x58) | 0x80);
-  RestartControlAnimation(editor + 0x38, 0xCU);
+  editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
+  RestartControlAnimation(&editor->control, 0xCU);
   {
     MemberCallbackRecord c = target_0220b5e0[234];
-    c.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0xec) = c;
+    c.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
+    *(MemberCallbackRecord *)&editor->control.onFinish = c;
   }
-  mode = M2C_FIELD(editor, s32 *, 0x2b730);
+  mode = editor->state.current;
   switch (mode) {
-  case 0x1:
+  case EDITOR_OBJECT_RULE:
     SetPromptTextImmediate(editor, (s32)GetMessageString(
                                 &gMessageBank,
-                                M2C_FIELD(editor, s32 *, 0x2B76C) + 0x150004));
-    MoveSpriteToObjectPos(editor + 0x15158,
-                    (void *)(((M2C_FIELD(editor, s32 *, 0x2B76C) + 1) * 0x170) +
-                             (s32)(editor + 0x148B8)),
+                                editor->rule + 0x150004));
+    MoveSpriteToObjectPos(&editor->ruleButtons[6],
+                    &editor->ruleButtons[editor->rule + 1],
                     0xCU, 4);
-    SetEntryAnimation(editor + 0x15158, 0, 3);
-    slotIndex = M2C_FIELD(editor, s32 *, 0x2B76C) + 1;
-    M2C_FIELD(editor, s32 *, 0x2B76C) = slotIndex;
-    object = (M2C_FIELD(editor, s32 *, 0x2B768) * 0x2D0) + model;
-    CopyRuleEntries((u8 *)((slotIndex * 0x78) + object),
-                    (u8 *)(((slotIndex - 1) * 0x78) + object), 120);
+    SetEntryAnimation(&editor->ruleButtons[6], 0, 3);
+    slotIndex = editor->rule + 1;
+    editor->rule = slotIndex;
+    object = (editor->object * GAME_RULES_PER_OBJECT) + model;
+    CopyRuleEntries((u8 *)((slotIndex * GAME_RULE_SIZE) + object),
+                    (u8 *)(((slotIndex - 1) * GAME_RULE_SIZE) + object), GAME_RULE_SIZE);
     {
       MemberCallbackRecord c = target_0220b5e0[240];
-      c.encodedThisAdjustment -= 112;
+      c.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
       PositionEditorPanel_02204278(editor, c);
     }
     return;
-  case 0x40:
+  case EDITOR_WIN_GROUP:
     SetPromptTextImmediate(editor, (s32)GetMessageString(
                                 &gMessageBank,
-                                M2C_FIELD(editor, s32 *, 0x2B76C) + 0x150021));
-    MoveSpriteToObjectPos(editor + 0x15158,
-                    (void *)(((M2C_FIELD(editor, s32 *, 0x2B76C) + 1) * 0x170) +
-                             (s32)(editor + 0x148B8)),
+                                editor->rule + 0x150021));
+    MoveSpriteToObjectPos(&editor->ruleButtons[6],
+                    &editor->ruleButtons[editor->rule + 1],
                     0xCU, 4);
-    SetEntryAnimation(editor + 0x15158, 0, 3);
+    SetEntryAnimation(&editor->ruleButtons[6], 0, 3);
     {
-      int idx = ++M2C_FIELD(editor, s32 *, 0x2b76c);
-      *(EditorCells *)(model + idx * 6 + 0x2a30) =
-          *(EditorCells *)(model + (idx - 1) * 6 + 0x2a30);
+      /* Byte arithmetic from the rule tables; indexing
+       * ((SavedRules *)model)->winConditions compiles differently. */
+      int idx = ++editor->rule;
+      *(SavedWinConditionGroup *)(model + idx * 6 + WIN_GROUPS) =
+          *(SavedWinConditionGroup *)(model + (idx - 1) * 6 + WIN_GROUPS);
     }
     {
       MemberCallbackRecord c = target_0220b5e0[110];
-      c.encodedThisAdjustment -= 112;
+      c.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
       PositionEditorPanel_02204278(editor, c);
     }
     return;

@@ -1,85 +1,95 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GrabArrangementEndMarker ov018_021f0820_usa_GrabArrangementEndMarker
 #define gMusicSong target_021a2c1c
+#define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
-#define GetTouchPosition target_020059b4
-#define SetSoundEditorMode target_021f66a4
-#define IsArrangementMode5 target_021f7928
-#define GetAbsoluteX target_0200eed4
-#define GetAbsoluteY target_0200eeec
 #define IsSoundOptionFlag5Clear target_021f7a48
-#define IsArrangementMode1 target_021f7940
-#define IsArrangementModeAtMost2 target_021f79a0
+#define GetTouchPosition target_020059b4
+#define SetArrangementMode target_021f66a4
 #define SetPromptTextImmediate target_02039814
 #define SetSpriteAnimationIndex target_0200aa2c
+#define IsArrangementHighlighting target_021f7928
+#define IsArrangementPlaying target_021f7940
+#define IsArrangementModeAtMost2 target_021f79a0
+#define GetAbsoluteX target_0200eed4
+#define GetAbsoluteY target_0200eeec
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 extern "C" {
 extern MemberCallbackRecord target_0220a244[];
 extern MusicSong *gMusicSong;
-void PlaySoundEffect(void *, int), SetSoundEditorMode(u8 *, int);
-int IsArrangementMode5(u8 *);
-short GetAbsoluteX(void *), GetAbsoluteY(void *);
-}
-/* Editor fields by offset. */
-#define I(o) (*(int *)(editor + (o)))
-#define GRAB_OFFSET_X I(0x1c618)       /* touch position inside the grabbed widget */
-#define GRAB_OFFSET_Y I(0x1c61c)
-#define END_MARKER_START I(0x1c610)    /* pattern count when the drag started */
-#define END_MARKER_COUNT I(0x1c614)    /* pattern count the marker points at */
-#define END_MARKER_WIDGET (editor + 0x108ec)
-#define CB(base, o) (*(MemberCallbackRecord *)((base) + (o)))
-extern "C" {
-extern u8 target_020c97d8[];
-unsigned short *GetTouchPosition(void *);
-int IsSoundOptionFlag5Clear(u8 *), IsArrangementMode1(u8 *), IsArrangementModeAtMost2(u8 *);
-void SetPromptTextImmediate(u8 *, int), SetSpriteAnimationIndex(void *, int);
+extern u8 gTouchInput[];
+void PlaySoundEffect(MusicSound *, int), SetArrangementMode(ArrangementScene *, int),
+    SetPromptTextImmediate(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int);
+int IsArrangementHighlighting(ArrangementScene *), IsSoundOptionFlag5Clear(ArrangementScene *),
+    IsArrangementPlaying(ArrangementScene *), IsArrangementModeAtMost2(ArrangementScene *);
+short GetAbsoluteX(MusicWidget *), GetAbsoluteY(MusicWidget *);
+unsigned short *GetTouchPosition(u8 *);
 }
 
-/* Starts dragging the song's end marker, if the touch is close enough to it
- * and the editor is in a mode that allows it: shows a prompt, installs the
- * drag callbacks on `widget`, records the current pattern count, greys the
- * arrangement bars and other controls, and switches the editor to mode 4. */
-extern "C" void GrabArrangementEndMarker(u8 *editor, u8 *widget) {
-  if (!IsSoundOptionFlag5Clear(editor) || IsArrangementMode5(editor) || IsArrangementMode1(editor) ||
-      IsArrangementModeAtMost2(editor))
+#define SOUND_SELECT 14
+#define SOUND_GRAB 50
+#define ANIM_END_MARKER_HELD 162
+
+/* widgets[ARRANGE_SLOT_WIDGETS + slot].priority, written as byte
+ * arithmetic from the scene: the member form folds the 25 into the offset
+ * and compiles differently. */
+#define BAR_PRIORITY(scene, slot) \
+  ((u8 *)(scene) + ((slot) + ARRANGE_SLOT_WIDGETS) * (int)sizeof(MusicWidget))[0xE66C + 0xDE]
+
+/* Callback `field` of widget `w` set from entry `index` of the callback
+ * table. */
+#define SET_CALLBACK(w, field, index)                                          \
+  {                                                                            \
+    MemberCallbackRecord cb = target_0220a244[index];                          \
+    cb.encodedThisAdjustment -= 112;                                           \
+    *(MemberCallbackRecord *)&(w)->field = cb;                                 \
+  }
+
+/* Starts dragging the song's end marker (widgets[ARRANGE_END_MARKER]) if
+ * IsSoundOptionFlag5Clear allows it, the mode is ARRANGE_DRAGGING_BAR or
+ * above but not ARRANGE_PLAYING or ARRANGE_HIGHLIGHTING, and the touch is
+ * within -8..24 px in x and -24..-4 px in y of the marker: shows message
+ * 0x170002 and animation 162 on the marker, installs table handlers 53
+ * and 52 on `widget`, records pattern_count as endMarkerStart and
+ * endMarkerCount, lowers the priority of the slot bars, raises that of
+ * the buttons, cursors and playhead, and switches to
+ * ARRANGE_DRAGGING_END. */
+extern "C" void GrabArrangementEndMarker(ArrangementScene *scene, MusicWidget *widget) {
+  if (!IsSoundOptionFlag5Clear(scene) || IsArrangementHighlighting(scene) || IsArrangementPlaying(scene) ||
+      IsArrangementModeAtMost2(scene))
     return;
-  int touchX = GetTouchPosition(target_020c97d8)[0],
-      touchY = GetTouchPosition(target_020c97d8)[1];
-  int x = GetAbsoluteX(END_MARKER_WIDGET), y = GetAbsoluteY(END_MARKER_WIDGET);
-  GRAB_OFFSET_X = touchX - x;
-  GRAB_OFFSET_Y = touchY - y;
-  if (GRAB_OFFSET_X < -8 || GRAB_OFFSET_X > 24 || GRAB_OFFSET_Y < -24 || GRAB_OFFSET_Y > -4)
+  int touchX = GetTouchPosition(gTouchInput)[0],
+      touchY = GetTouchPosition(gTouchInput)[1];
+  int x = GetAbsoluteX(&scene->widgets[ARRANGE_END_MARKER]),
+      y = GetAbsoluteY(&scene->widgets[ARRANGE_END_MARKER]);
+  scene->grabX = touchX - x;
+  scene->grabY = touchY - y;
+  if (scene->grabX < -8 || scene->grabX > 24 || scene->grabY < -24 || scene->grabY > -4)
     return;
-  PlaySoundEffect(editor + 0x25a0, 14);
-  SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x170002));
-  SetSpriteAnimationIndex(editor + 0x109b4, 162);
-  MemberCallbackRecord a = target_0220a244[53];
-  a.encodedThisAdjustment -= 112;
-  CB(widget, 0x74) = a;
-  MemberCallbackRecord b = target_0220a244[52];
-  b.encodedThisAdjustment -= 112;
-  CB(widget, 0x5c) = b;
-  editor[0x22457] = 1; /* end marker drag active */
-  PlaySoundEffect(editor + 0x25a0, 50);
-  I(0x2244c) = 0;
-  I(0x22450) = 0;
-  editor[0x22454] = 0;
+  PlaySoundEffect(&scene->soundEffects, SOUND_SELECT);
+  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170002));
+  SetSpriteAnimationIndex(scene->widgets[ARRANGE_END_MARKER].image, ANIM_END_MARKER_HELD);
+  SET_CALLBACK(widget, callback74, 53);
+  SET_CALLBACK(widget, callback5C, 52);
+  scene->endDragActive = 1;
+  PlaySoundEffect(&scene->soundEffects, SOUND_GRAB);
+  scene->dragX = 0;
+  scene->dragY = 0;
+  scene->drag22454 = 0;
   /* The (u8) casts match retail, which reads these song bytes unsigned. */
-  END_MARKER_COUNT = END_MARKER_START = (u8)gMusicSong->pattern_count;
-  /* Byte 0xde of each bar widget: element slot + 25 of the 368-byte widget
-   * array at 0xe66c. */
+  scene->endMarkerCount = scene->endMarkerStart = (u8)gMusicSong->pattern_count;
   for (int slot = 0; slot < (u8)gMusicSong->pattern_slots; ++slot)
-    (editor + (slot + 25) * 368)[0xe74a] = 3;
-  editor[0xc5ba] = 2;
-  editor[0x12dba] = 2;
-  editor[0x12f2a] = 2;
-  editor[0xa9ea] = 1;
-  editor[0xab5a] = 1;
-  editor[0xcbba] = 1;
-  editor[0xcd2a] = 1;
-  SetSoundEditorMode(editor, 4);
+    BAR_PRIORITY(scene, slot) = 3;
+  scene->widgetsC1FC[2].priority = 2;
+  scene->widgets[ARRANGE_SLOT_CURSOR].priority = 2;
+  scene->widgets[ARRANGE_PLAYHEAD].priority = 2;
+  scene->widgetsA90C[0].priority = 1;
+  scene->widgetsA90C[1].priority = 1;
+  scene->widgetsCADC[0].priority = 1;
+  scene->widgetsCADC[1].priority = 1;
+  SetArrangementMode(scene, ARRANGE_DRAGGING_END);
 }

@@ -3,6 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
+#define gBgLayers target_021a0ad0
 #define SetRecordSlotPickerVisibility target_021e180c
 #define MoveControlToControl target_0200ef78
 #define DrawEditorPromptBackground target_02038ca0
@@ -17,7 +18,7 @@ struct Flags {
   u8 low : 3, visible : 1, other : 3, disabled : 1;
 };
 extern "C" {
-extern u8 gMessageBank[], target_021e395c[], target_021a0ad0[],
+extern u8 gMessageBank[], target_021e395c[], gBgLayers[],
     target_021e3a08[];
 u8 *GetMessageString(u8 *, int);
 void SetRecordSlotPickerVisibility(u8 *, int), SetControlVisibility(u8 *, int),
@@ -54,6 +55,6 @@ extern "C" void OpenRecordSlotPicker(u8 *s, int mode) {
     SetControlVisibility(s + 0x5de4, 0);
   }
   LoadTwoResources(target_021e395c);
-  LoadScreenTilemap(target_021a0ad0, target_021e3a08, 0, 0);
+  LoadScreenTilemap(gBgLayers, target_021e3a08, 0, 0);
   SetModeIfChanged(s + 0x22e4, GetMessageString(gMessageBank, 0x1b0000));
 }

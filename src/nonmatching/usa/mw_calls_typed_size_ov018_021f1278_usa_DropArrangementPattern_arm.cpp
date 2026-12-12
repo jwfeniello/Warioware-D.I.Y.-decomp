@@ -1,15 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DropArrangementPattern ov018_021f1278_usa_DropArrangementPattern
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define GetArrangementBarX target_021f44b0
+#define GetArrangementBarY target_021f44b0
+#define gArrangementLayoutX target_0220b5de
+#define gNoCallback target_020bfc00
+#define gArrangementLayout target_0220b5dc
 #define IsArrangementBarEditable target_021f7a8c
 #define gMusicSong target_021a2c1c
+#define gEditLock target_021a2c24
 #define HideEditorPanelWithMotion target_02039864
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundEffect target_02005ba4
-#define SetSoundEditorMode target_021f66a4
+#define SetArrangementMode target_021f66a4
 #define SelectArrangementSlot target_021f6df4
-#define IsArrangementMode5 target_021f7928
+#define IsArrangementHighlighting target_021f7928
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 /* NAMES END */
@@ -23,16 +27,16 @@ struct ArrangementWidget {
 
 extern "C" {
 extern MemberCallbackRecord target_0220a244[];
-extern short target_0220b5de[];
-extern const u8 target_0220b5dc[];
+extern short gArrangementLayoutX[];
+extern const u8 gArrangementLayout[];
 extern MusicSong *gMusicSong;
-extern int target_021a2c24;
+extern int gEditLock;
 void HideEditorPanelWithMotion(u8 *), PlaySoundEffectAlt(void *, int),
-    PlaySoundEffect(void *, int), SetSoundEditorMode(u8 *, int),
+    PlaySoundEffect(void *, int), SetArrangementMode(u8 *, int),
     SelectArrangementSlot(u8 *, int, int),
     MoveWidgetToAbsolutePositionAlt(void *, short, short, unsigned short, int);
-int IsArrangementMode5(u8 *), IsArrangementBarEditable(u8 *, int);
-short GetArrangementBarX(u8 *, int), GetAbsoluteX(void *),
+int IsArrangementHighlighting(u8 *), IsArrangementBarEditable(u8 *, int);
+short GetArrangementBarY(u8 *, int), GetAbsoluteX(void *),
     GetAbsoluteY(void *);
 }
 
@@ -49,8 +53,8 @@ short GetArrangementBarX(u8 *, int), GetAbsoluteX(void *),
 // returns to its slot, taking longer when it is farther away.
 extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
     HideEditorPanelWithMotion(scene);
-    CALLBACK(control, 0x74) = target_020bfc00;
-    CALLBACK(control, 0x5c) = target_020bfc00;
+    CALLBACK(control, 0x74) = gNoCallback;
+    CALLBACK(control, 0x5c) = gNoCallback;
     PlaySoundEffectAlt(scene + 0x25a0, 1);
     PlaySoundEffect(scene + 0x25a0, 51);
     scene[0x12f2a] = 0;
@@ -66,7 +70,7 @@ extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
     scene[0x1309a] = 0;
 
     int allow = 1;
-    if (target_021a2c24 == 1)
+    if (gEditLock == 1)
         allow = 0;
     int to = destination;
     if (to != -1 && source != to && source != to - 1) {
@@ -80,37 +84,37 @@ extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
                     allow = 0;
     }
     if (!allow) {
-        SetSoundEditorMode(scene, 0);
+        SetArrangementMode(scene, 0);
         return;
     }
-    if (IsArrangementMode5(scene))
+    if (IsArrangementHighlighting(scene))
         return;
 
     to = destination;
     if (to != -1 && source != to && source != to - 1) {
         if (source < to) {
-            short x = target_0220b5de[(to + 24) * 32];
-            short y = GetArrangementBarX(scene, to - 1);
+            short x = gArrangementLayoutX[(to + 24) * 32];
+            short y = GetArrangementBarY(scene, to - 1);
             MoveWidgetToAbsolutePositionAlt(WIDGET(source), x, y, 6, 4);
             for (int i = source + 1; i < destination; ++i) {
-                short y = GetArrangementBarX(scene, i - 1);
+                short y = GetArrangementBarY(scene, i - 1);
                 MoveWidgetToAbsolutePositionAlt(WIDGET(i),
-                                *(const short *)(target_0220b5dc + i * 64 + 0x602),
+                                *(const short *)(gArrangementLayout + i * 64 + 0x602),
                                 y, 6, 4);
             }
         } else {
-            short y = GetArrangementBarX(scene, to);
-            short x = target_0220b5de[(to + 25) * 32];
+            short y = GetArrangementBarY(scene, to);
+            short x = gArrangementLayoutX[(to + 25) * 32];
             MoveWidgetToAbsolutePositionAlt(WIDGET(source), x, y, 6, 4);
             for (int i = destination; i < source; ++i) {
-                short y = GetArrangementBarX(scene, i + 1);
+                short y = GetArrangementBarY(scene, i + 1);
                 MoveWidgetToAbsolutePositionAlt(WIDGET(i),
-                                *(const short *)(target_0220b5dc + i * 64 + 0x682),
+                                *(const short *)(gArrangementLayout + i * 64 + 0x682),
                                 y, 6, 4);
             }
         }
         for (int i = 0; i < MUSIC_PATTERNS; ++i)
-            CALLBACK(scene + i * 368, WIDGETS + 25 * 368 + 0xb4) = target_020bfc00;
+            CALLBACK(scene + i * 368, WIDGETS + 25 * 368 + 0xb4) = gNoCallback;
         MemberCallbackRecord cb = target_0220a244[107];
         cb.encodedThisAdjustment -= 112;
         CALLBACK(scene + (source + 25) * 368, WIDGETS + 0xb4) = cb;
@@ -118,8 +122,8 @@ extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
         return;
     }
 
-    short x = target_0220b5de[(source + 25) * 32];
-    short y = GetArrangementBarX(scene, source);
+    short x = gArrangementLayoutX[(source + 25) * 32];
+    short y = GetArrangementBarY(scene, source);
     short a = GetAbsoluteX(WIDGET(source));
     short b = GetAbsoluteY(WIDGET(source));
     int dx = x - a, dy = y - b;
@@ -130,7 +134,7 @@ extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
             break;
     MoveWidgetToAbsolutePositionAlt(WIDGET(source), x, y, time, 4);
     for (int i = 0; i < MUSIC_PATTERNS; ++i)
-        CALLBACK(scene + i * 368, WIDGETS + 25 * 368 + 0xb4) = target_020bfc00;
+        CALLBACK(scene + i * 368, WIDGETS + 25 * 368 + 0xb4) = gNoCallback;
     MemberCallbackRecord cb = target_0220a244[106];
     cb.encodedThisAdjustment -= 112;
     CALLBACK(scene + (source + 25) * 368, WIDGETS + 0xb4) = cb;

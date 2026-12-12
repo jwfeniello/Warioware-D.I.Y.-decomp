@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 typedef unsigned int u32;
@@ -13,7 +13,7 @@ typedef s32 M2C_UNK;
 
 extern M2C_UNK target_02252720;
 void * target_0220c9b8(s32);
-void MemFill32_0209561c(u32, s32, u32);
+void MI_CpuFill8(u32, s32, u32);
 void MemCopyAsm(void *, u32, u32);
 void target_0220c70c(s32, void *, u8);
 
@@ -24,7 +24,7 @@ void ov030_0220c6a8_usa_m2c_stackargs_sweep_sp2p4_byte(s32 arg0, void *arg1, u8 
     if (arg3 != NULL) {
         MemCopyAsm(arg3, (u32) (((void *)temp_r4) + 0x18), 0xAU);
     } else {
-        MemFill32_0209561c((u32) (((void *)temp_r4) + 0x18), 0, 0xAU);
+        MI_CpuFill8((u32) (((void *)temp_r4) + 0x18), 0, 0xAU);
     }
     M2C_FIELD(temp_r4, s8 *, 0x22) = (s8) arg4;
     target_0220c70c(arg0, arg1, arg2);

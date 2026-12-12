@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawTextEntryGlyphs main_0203ba8c_usa_Function
+#define gFont target_021a0a38
 #define DynamicCast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundEffect target_02005ba4
@@ -22,7 +23,7 @@ extern "C" {
 extern u8 target_020c0544[];
 extern u8 target_020c0588[];
 extern u8 target_020c1bf0[];
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 u8 *DynamicCast(void *, void *, void *, int);
 void SetSpriteAnimationIndex(void *, int);
 void PlaySoundEffect(void *, int);
@@ -56,7 +57,7 @@ extern "C" void DrawTextEntryGlyphs(u8 *obj, u8 *source) {
         (obj + IDX * 3)[0xb4e0 + i] = 0;
     void *local = target_020c1bf0;
     InitCanvasSurface(((Small *)(obj + 0x138))[IDX].d, 2, 2);
-    DrawGlyph(obj, ((Big *)(obj + 0x7870))[IDX].d, 1, 0, ((Small *)(obj + 0x138))[IDX].d, target_021a0a38, &local, 1);
+    DrawGlyph(obj, ((Big *)(obj + 0x7870))[IDX].d, 1, 0, ((Small *)(obj + 0x138))[IDX].d, gFont, &local, 1);
     Receiver *target = *(Receiver **)(obj + 0x58);
     if (target != 0 && *(Callback *)(obj + 0xb640) != 0)
         (target->*(*(Callback *)(obj + 0xb640)))(obj);

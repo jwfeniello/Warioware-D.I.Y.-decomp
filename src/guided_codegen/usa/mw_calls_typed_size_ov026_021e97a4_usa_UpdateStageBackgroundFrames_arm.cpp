@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateStageBackgroundFrames ov026_021e97a4_usa_UpdateStageBackgroundFrames
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 #define SetSceneSpriteFromTransferValue target_021ec804
@@ -16,7 +17,7 @@ struct Display {
   u8 p3[0xcc];
   unsigned secondary;
 };
-extern Display target_020c94f4;
+extern Display gScreens;
 void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
 void SetSceneSpriteFromTransferValue(u8 *);
 extern int target_021ed4f4[][7], target_021ed59c[][9];
@@ -36,15 +37,15 @@ extern "C" void UpdateStageBackgroundFrames(u8 *s,
     LoadSceneBackgroundCharData(22, target_021ed4f4[*(int *)(s + 0x43e54)][frame], 0, 1);
     LoadTileResourceAt(target_021a0af8, 0, s + 271156 + frame * 20);
   } else {
-    target_020c94f4.primary &= ~4;
+    gScreens.primary &= ~4;
   }
   if (frame <= 8) {
     LoadSceneBackgroundCharData(38, target_021ed59c[*(int *)(s + 0x43e54)][frame], 0, 1);
     LoadTileResourceAt(target_021a0b48, 0, s + 271296 + frame * 20);
   } else {
-    target_020c94f4.secondary &= ~4;
+    gScreens.secondary &= ~4;
   }
-  target_020c94f4.primary &= ~2;
+  gScreens.primary &= ~2;
   for (int i = 0; i < 3; ++i)
     SetControlVisibility(s + 271844 + i * 368, 0);
   for (int i = 0; i < 4; ++i)

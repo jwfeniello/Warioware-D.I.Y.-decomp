@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowShopRecordResult ov002_021e4300_usa_ShowShopRecordResult
+#define gNoCallback target_020bfc00
 #define IsSaveRecordMatchDefault target_02040060
 #define CheckShopRecordAvailable target_02040038
 #define DynamicCast target_020b6384
@@ -44,8 +45,8 @@ extern "C" void ShowShopRecordResult(u8 *s, u8 *widget) {
     SizePromptToText(s, s + 0x273c, msg, 768, 1, 11, 12, 20);
     MemberCallbackRecord cb = target_021ef7c0[35];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(s, 0, cb, target_020bfc00, target_020bfc00, target_020bfc00,
-                    target_020bfc00);
+    ConfigurePromptActions_02038290(s, 0, cb, gNoCallback, gNoCallback, gNoCallback,
+                    gNoCallback);
   } else {
     ShowShopRecordResultPrompt(s, widget);
   }

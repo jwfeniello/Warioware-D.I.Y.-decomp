@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define __sinit_ov018_02207008 ov018_02207008_usa_linear
+#define gArrangementLayout target_0220b5dc
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -23,7 +24,7 @@ extern u8 target_0220ad1c[];
 extern u8 target_0220ae9c[];
 extern u8 target_0220b09c[];
 extern u8 target_0220b29c[];
-extern u8 target_0220b5dc[];
+extern u8 gArrangementLayout[];
 
 /* Static initializer of overlay 18: fills the callback records of several
  * tables from target_0220a244, each with its `this` adjustment lowered by
@@ -56,31 +57,31 @@ void __sinit_ov018_02207008(void) {
     COPY_CALLBACK(target_0220ac1c, 0x98, 0xc0);
     COPY_CALLBACK(target_0220a79c, 0x18, 0x30);
     COPY_CALLBACK(target_0220a79c, 0x58, 0x40);
-    COPY_CALLBACK(target_0220b5dc, 0x618, 0xc8);
-    COPY_CALLBACK(target_0220b5dc, 0x658, 0xb8);
-    COPY_CALLBACK(target_0220b5dc, 0x698, 0x10);
-    COPY_CALLBACK(target_0220b5dc, 0x6d8, 0x1c8);
-    COPY_CALLBACK(target_0220b5dc, 0x718, 0x20);
-    COPY_CALLBACK(target_0220b5dc, 0x758, 0x50);
-    COPY_CALLBACK(target_0220b5dc, 0x798, 0xd0);
-    COPY_CALLBACK(target_0220b5dc, 0x7d8, 0x28);
-    COPY_CALLBACK(target_0220b5dc, 0x818, 0x1d0);
-    COPY_CALLBACK(target_0220b5dc, 0x858, 0x268);
-    COPY_CALLBACK(target_0220b5dc, 0x898, 0x8);
-    COPY_CALLBACK(target_0220b5dc, 0x8d8, 0x2d8);
-    COPY_CALLBACK(target_0220b5dc, 0x918, 0x58);
-    COPY_CALLBACK(target_0220b5dc, 0x958, 0x18);
-    COPY_CALLBACK(target_0220b5dc, 0x998, 0x0);
-    COPY_CALLBACK(target_0220b5dc, 0x9d8, 0x3b0);
-    COPY_CALLBACK(target_0220b5dc, 0xa18, 0x3a8);
-    COPY_CALLBACK(target_0220b5dc, 0xa58, 0x3a0);
-    COPY_CALLBACK(target_0220b5dc, 0xa98, 0x398);
-    COPY_CALLBACK(target_0220b5dc, 0xad8, 0x390);
-    COPY_CALLBACK(target_0220b5dc, 0xb18, 0x388);
-    COPY_CALLBACK(target_0220b5dc, 0xb58, 0x380);
-    COPY_CALLBACK(target_0220b5dc, 0xb98, 0x378);
-    COPY_CALLBACK(target_0220b5dc, 0xbd8, 0x370);
-    COPY_CALLBACK(target_0220b5dc, 0xc18, 0x368);
+    COPY_CALLBACK(gArrangementLayout, 0x618, 0xc8);
+    COPY_CALLBACK(gArrangementLayout, 0x658, 0xb8);
+    COPY_CALLBACK(gArrangementLayout, 0x698, 0x10);
+    COPY_CALLBACK(gArrangementLayout, 0x6d8, 0x1c8);
+    COPY_CALLBACK(gArrangementLayout, 0x718, 0x20);
+    COPY_CALLBACK(gArrangementLayout, 0x758, 0x50);
+    COPY_CALLBACK(gArrangementLayout, 0x798, 0xd0);
+    COPY_CALLBACK(gArrangementLayout, 0x7d8, 0x28);
+    COPY_CALLBACK(gArrangementLayout, 0x818, 0x1d0);
+    COPY_CALLBACK(gArrangementLayout, 0x858, 0x268);
+    COPY_CALLBACK(gArrangementLayout, 0x898, 0x8);
+    COPY_CALLBACK(gArrangementLayout, 0x8d8, 0x2d8);
+    COPY_CALLBACK(gArrangementLayout, 0x918, 0x58);
+    COPY_CALLBACK(gArrangementLayout, 0x958, 0x18);
+    COPY_CALLBACK(gArrangementLayout, 0x998, 0x0);
+    COPY_CALLBACK(gArrangementLayout, 0x9d8, 0x3b0);
+    COPY_CALLBACK(gArrangementLayout, 0xa18, 0x3a8);
+    COPY_CALLBACK(gArrangementLayout, 0xa58, 0x3a0);
+    COPY_CALLBACK(gArrangementLayout, 0xa98, 0x398);
+    COPY_CALLBACK(gArrangementLayout, 0xad8, 0x390);
+    COPY_CALLBACK(gArrangementLayout, 0xb18, 0x388);
+    COPY_CALLBACK(gArrangementLayout, 0xb58, 0x380);
+    COPY_CALLBACK(gArrangementLayout, 0xb98, 0x378);
+    COPY_CALLBACK(gArrangementLayout, 0xbd8, 0x370);
+    COPY_CALLBACK(gArrangementLayout, 0xc18, 0x368);
     COPY_CALLBACK(target_0220b29c, 0x18, 0x348);
     COPY_CALLBACK(target_0220b29c, 0x58, 0x340);
     COPY_CALLBACK(target_0220b29c, 0x98, 0x338);

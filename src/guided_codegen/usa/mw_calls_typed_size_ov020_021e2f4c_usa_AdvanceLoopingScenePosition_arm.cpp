@@ -1,28 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceLoopingScenePosition ov020_021e2f4c_usa_AdvanceLoopingScenePosition
-#define UpdatePaletteCycleAnimation target_021e45ac
-#define SetupSceneObjects target_021e32fc
-#define ReadSceneScrollInput target_021e4870
+#define StepPlayScoreScreenIdle ov020_021e2f4c_usa_AdvanceLoopingScenePosition
+#define UpdatePlayPaletteCycle target_021e45ac
 /* NAMES END */
-#include "src/guided_codegen/usa/ov020_scene_step.h"
+#include "wwdiy/microgame_play.h"
+extern "C" void UpdatePlayPaletteCycle(MicrogamePlay *, int);
 
-typedef unsigned char u8;
-extern "C" {
-struct DisplayState {
-  int reserved[3];
-  int active;
-};
-extern DisplayState target_020c94f4;
-void SetupSceneObjects(void *), UpdatePaletteCycleAnimation(void *, int);
-int ReadSceneScrollInput(void *);
-}
-extern "C" void
-AdvanceLoopingScenePosition(SceneStepObject *obj) {
-  u8 *self = (u8 *)obj;
-  (*(int *)(self + 0x411e4)) += 0x1000;
-  if ((*(int *)(self + 0x411e4)) > 0xf0000)
-    (*(int *)(self + 0x411e4)) -= 0xf0000;
-  obj->slot73((*(int *)(self + 0x411e4)));
-  int offset = (*(int **)self)[-3];
-  UpdatePaletteCycleAnimation(self, *(int *)(self + offset + 0x1c));
+/* Step PLAY_STEP_SCORE_SCREEN_IDLE: the score screen once it has opened.
+ * The time runs at one tick per frame and wraps every
+ * PLAY_SCORE_LOOP_TICKS; runs updateScoreScreen and the palette cycle.
+ * Probably left through the score panel's buttons (PLAY_STEP_RETRY_BUTTON). */
+extern "C" void StepPlayScoreScreenIdle(MicrogamePlayScene *scene) {
+  MicrogamePlay *play = PLAY(scene);
+  play->time += PLAY_TICK;
+  if (play->time > PLAY_SCORE_LOOP_TICKS * PLAY_TICK)
+    play->time -= PLAY_SCORE_LOOP_TICKS * PLAY_TICK;
+  scene->updateScoreScreen(play->time);
+  int offset = PLAY_VIRTUAL_BASE_OFFSET(play);
+  UpdatePlayPaletteCycle(play, *(int *)((unsigned char *)play + offset + PLAY_VIRTUAL_BASE_TIME));
 }

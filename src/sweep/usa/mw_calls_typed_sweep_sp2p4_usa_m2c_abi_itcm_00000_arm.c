@@ -3,7 +3,7 @@
 #define LoadCanvasCharFileWithFormat itcm_01ff8540_usa_m2c_abi_sweep_sp2p4_natural
 #define LoadCanvasCharFile itcm_01ff863c_usa_m2c_abi_sweep_sp2p4_natural
 #define FreeHeapLocked target_0200274c
-#define RegisterGraphicsResourceData target_02095860
+#define MI_UncompressLZ8 target_02095860
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
 #define InitCanvasSurface target_01ff82f0
@@ -29,7 +29,7 @@ CANVAS_FIELD(CharacterData, size, 0x10);
 void FreeHeapLocked(unsigned int *block);
 void FindBlockCHARAndInit(unsigned int *file, CharacterData **data);
 void FindBlockCHARAndInitAlt(unsigned int *file, CharacterData **data);
-void RegisterGraphicsResourceData(unsigned int *compressed, unsigned int *dest);
+void MI_UncompressLZ8(unsigned int *compressed, unsigned int *dest);
 unsigned int *LoadFile(const char *path, int flags);
 unsigned int *AllocWithFlags(unsigned int size, int flags);
 void InitCanvasSurface(CanvasSurface *surface, int widthTiles, unsigned int heightTiles);
@@ -50,7 +50,7 @@ int LoadCanvasCharFileWithFormat(CanvasSurface *surface, const char *path, int o
     file = LoadFile(path, 0);
     if (compressed != 0) {
         unpacked = AllocWithFlags((unsigned int) *file >> 8, 0);
-        RegisterGraphicsResourceData(file, unpacked);
+        MI_UncompressLZ8(file, unpacked);
         if (file != 0) {
             FreeHeapLocked(file);
         }
@@ -89,7 +89,7 @@ int LoadCanvasCharFile(CanvasSurface *surface, const char *path, int offset, int
     file = LoadFile(path, 0);
     if (compressed != 0) {
         unpacked = AllocWithFlags((unsigned int) *file >> 8, 0);
-        RegisterGraphicsResourceData(file, unpacked);
+        MI_UncompressLZ8(file, unpacked);
         if (file != 0) {
             FreeHeapLocked(file);
         }

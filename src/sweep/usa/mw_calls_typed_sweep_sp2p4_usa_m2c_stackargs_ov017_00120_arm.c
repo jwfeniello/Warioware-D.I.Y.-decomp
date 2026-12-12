@@ -8,38 +8,37 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 #define NULL 0
 
-extern s32 target_020c0544;
+extern s32 target_020c0544; /* RTTI descriptors for DynamicCast */
 extern s32 target_020c0588;
-s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+void *DynamicCast(void *, s32 *, s32 *, s32);
 void SetEntryAnimation(void *, s32, s32);
 
-void SetWidgetAnimationForEditorMode(void *arg0, void *arg1) {
-    s16 temp_r0;
-    void *var_r1;
+/* Callback for a widget: activates it and, cast to a sprite entry, sets
+ * its animation by the current tool: 1 for the stamp tool, 2 for the text
+ * tool, 0 otherwise. */
+void SetWidgetAnimationForEditorMode(GraphicsEditor *editor, GraphicsWidget *widget) {
+    void *entry;
 
-    var_r1 = arg1;
-    M2C_FIELD(var_r1, u8 *, 0x2C) = (u8) ((M2C_FIELD(var_r1, u8 *, 0x2C) & ~1) | 1);
-    if (var_r1 != NULL) {
-        var_r1 = (void *) DynamicCast((s32 *) var_r1, &target_020c0544, &target_020c0588, -1);
+    entry = widget;
+    GRAPHICS_SET_ACTIVE(entry, 1);
+    if (entry != NULL) {
+        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
     }
-    if (var_r1 == NULL) {
+    if (entry == NULL) {
         return;
     }
-    temp_r0 = M2C_FIELD(arg0, s16 *, 0x2C62);
-    switch (temp_r0) {
-    case 6:
-        SetEntryAnimation(var_r1, 0, 1);
+    switch (editor->toolGroup.selected) {
+    case GRAPHICS_TOOL_STAMP:
+        SetEntryAnimation(entry, 0, 1);
         return;
-    case 7:
-        SetEntryAnimation(var_r1, 0, 2);
+    case GRAPHICS_TOOL_TEXT:
+        SetEntryAnimation(entry, 0, 2);
         return;
     default:
-        SetEntryAnimation(var_r1, 0, 0);
+        SetEntryAnimation(entry, 0, 0);
         return;
     }
 }
-

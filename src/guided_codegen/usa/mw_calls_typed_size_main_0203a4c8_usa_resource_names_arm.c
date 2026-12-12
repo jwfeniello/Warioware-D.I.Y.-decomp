@@ -6,6 +6,7 @@
 #define GetUtf8SequenceLength target_020011ec
 #define RuntimeU32Div target_020b4174
 #define GetMessageString target_0200c3cc
+#define gRandom target_01ffe200
 #define LoadMessageBank target_0200c2e0
 #define FreeResourceSlot target_0200c390
 #define MemCopyBytes target_020a8c44
@@ -18,7 +19,7 @@ extern int NextMicrogameRandomValue();
 extern int GetUtf8SequenceLength();
 extern unsigned long long RuntimeU32Div();
 extern signed char * GetMessageString();
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 extern u8 gMessageBank[];
 extern void LoadMessageBank();
 extern void FreeResourceSlot();
@@ -37,7 +38,7 @@ void PickRandomMessageFromBank29(char *destination)
   char buffer[36];
 
   LoadMessageBank((void *)gMessageBank, 29);
-  randomValue = NextMicrogameRandomValue((void *)target_01ffe200);
+  randomValue = NextMicrogameRandomValue((void *)gRandom);
   entryIndex = (int)(RuntimeU32Div(randomValue, 100) >> 32);
   text = (unsigned char *)GetMessageString((void *)gMessageBank, entryIndex + 0x1d0000);
   MemClear(buffer, 36);

@@ -4,14 +4,24 @@
 #define SetCanvasPixel target_01ff89bc
 #define ClampInt_021e93b8 target_021e93b8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+/* WarioWare D.I.Y., ARM946E-S. */
+typedef unsigned char u8;
+#include "wwdiy/canvas.h"
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-extern void SetCanvasPixel();
-extern void ClampInt_021e93b8();
+void SetCanvasPixel(CanvasSurface *, int x, int y, u8 colour);
+void ClampInt_021e93b8(int *, int min, int max);
+
+/* The icon: a 20 x 14 pixel frame with the area inside it. */
+#define ICON_WIDTH 20
+#define ICON_HEIGHT 14
+#define FRAME_COLOUR 4
+#define AREA_COLOUR 7
+
+/* Draws a small map of an area on `surface` at (originX, originY): a
+ * 20 x 14 frame in colour 4 and the outline of the area (left, top) -
+ * (right, bottom) in colour 7, scaled as in DrawPositionPreviewIcon (x x
+ * 20 / 192, y x 14 / 128) and kept inside the frame. `editor` is not
+ * used. */
 void DrawRegionPreviewIcon(int editor, int left, int top,
                                         int right, int bottom, int surface,
                                         int originX, int originY)
@@ -22,37 +32,35 @@ void DrawRegionPreviewIcon(int editor, int left, int top,
   int insetTop;
   int insetRight;
   int insetBottom;
-  register int rightCopy;
 
   i = 0;
-  rightCopy = right;
   do {
-    SetCanvasPixel((undefined *)surface, originX + i, originY, 4);
-    SetCanvasPixel((undefined *)surface, originX + i, originY + 0xd, 4);
+    SetCanvasPixel((CanvasSurface *)surface, originX + i, originY, FRAME_COLOUR);
+    SetCanvasPixel((CanvasSurface *)surface, originX + i, originY + (ICON_HEIGHT - 1), FRAME_COLOUR);
     i = i + 1;
-  } while (i < 0x14);
+  } while (i < ICON_WIDTH);
   i = 1;
   do {
-    SetCanvasPixel((undefined *)surface, originX, originY + i, 4);
-    SetCanvasPixel((undefined *)surface, originX + 0x13, originY + i, 4);
+    SetCanvasPixel((CanvasSurface *)surface, originX, originY + i, FRAME_COLOUR);
+    SetCanvasPixel((CanvasSurface *)surface, originX + (ICON_WIDTH - 1), originY + i, FRAME_COLOUR);
     i = i + 1;
-  } while (i < 0xd);
-  insetLeft = ((s32)(left * 0x14) / (s32)(0xc0));
-  insetTop = (int)(top * 0xe + ((uint)(top * 0xe >> 6) >> 0x19)) >> 7;
-  insetRight = ((s32)(right * 0x14) / (s32)(0xc0));
-  insetBottom = (int)(bottom * 0xe + ((uint)(bottom * 0xe >> 6) >> 0x19)) >> 7;
-  ClampInt_021e93b8((undefined *)&insetLeft, 1, 0x12);
-  ClampInt_021e93b8((undefined *)&insetTop, 1, 0xc);
-  ClampInt_021e93b8((undefined *)&insetRight, 1, 0x12);
-  ClampInt_021e93b8((undefined *)&insetBottom, 1, 0xc);
+  } while (i < ICON_HEIGHT - 1);
+  insetLeft = left * ICON_WIDTH / 192;
+  insetTop = top * ICON_HEIGHT / 128;
+  insetRight = right * ICON_WIDTH / 192;
+  insetBottom = bottom * ICON_HEIGHT / 128;
+  ClampInt_021e93b8(&insetLeft, 1, ICON_WIDTH - 2);
+  ClampInt_021e93b8(&insetTop, 1, ICON_HEIGHT - 2);
+  ClampInt_021e93b8(&insetRight, 1, ICON_WIDTH - 2);
+  ClampInt_021e93b8(&insetBottom, 1, ICON_HEIGHT - 2);
   for (i = insetLeft; i <= insetRight; i = i + 1) {
-    SetCanvasPixel((undefined *)surface, originX + i, originY + insetTop, 7);
-    SetCanvasPixel((undefined *)surface, originX + i, originY + insetBottom,
-                    7);
+    SetCanvasPixel((CanvasSurface *)surface, originX + i, originY + insetTop, AREA_COLOUR);
+    SetCanvasPixel((CanvasSurface *)surface, originX + i, originY + insetBottom,
+                    AREA_COLOUR);
   }
   for (i = insetTop; i <= insetBottom; i = i + 1) {
-    SetCanvasPixel((undefined *)surface, originX + insetLeft, originY + i, 7);
-    SetCanvasPixel((undefined *)surface, originX + insetRight, originY + i, 7);
+    SetCanvasPixel((CanvasSurface *)surface, originX + insetLeft, originY + i, AREA_COLOUR);
+    SetCanvasPixel((CanvasSurface *)surface, originX + insetRight, originY + i, AREA_COLOUR);
   }
   return;
 }

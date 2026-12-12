@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceWidgetMotion main_02011a18_usa_AdvanceWidgetMotion
+#define FX_SinCosTable_ target_020ba9c0
 #define SetWidgetSpritePriority target_0200a90c
 #define AdvanceComponentTimeIfActive target_0200df2c
 /* NAMES END */
@@ -14,7 +15,7 @@ struct MotionWidget {
   int x, y, speed, acceleration, angle, angularSpeed, angularAcceleration;
 };
 extern "C" {
-extern const short target_020ba9c0[];
+extern const short FX_SinCosTable_[];
 void SetWidgetSpritePriority(void *), AdvanceComponentTimeIfActive(MotionWidget *, int);
 }
 
@@ -23,9 +24,9 @@ extern "C" void AdvanceWidgetMotion(MotionWidget *w, int dt) {
   w->angle += (Wide)dt * w->angularSpeed / 4096;
   w->speed += (Wide)dt * w->acceleration / 4096;
   unsigned short heading = (unsigned short)(w->angle >> 12);
-  w->x += (Wide)w->speed * target_020ba9c0[((int)2 * (heading >> 4))] * dt /
+  w->x += (Wide)w->speed * FX_SinCosTable_[((int)2 * (heading >> 4))] * dt /
           4096 / 4096;
-  w->y -= (Wide)w->speed * target_020ba9c0[((int)2 * (heading >> 4)) + 1] * dt /
+  w->y -= (Wide)w->speed * FX_SinCosTable_[((int)2 * (heading >> 4)) + 1] * dt /
           4096 / 4096;
   w->screenX = w->x >> 12;
   w->screenY = w->y >> 12;

@@ -5,7 +5,7 @@
 #define OS_Sleep target_020936b0
 #define OS_GetMacAddress target_02094c8c
 #define Copy32 target_02095540
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 typedef unsigned int u32;
@@ -21,7 +21,7 @@ typedef s32 M2C_UNK;
  SetIrqDisableBit();
  OS_GetMacAddress();
  Copy32();
- MemFill32_0209561c();
+ MI_CpuFill8();
  MemCopyAsm();
  target_022263e1();
 extern M2C_UNK target_02225cad;
@@ -124,7 +124,7 @@ s32 ov030_022261dc_usa_m2c(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 != 0) {
         MemCopyAsm(arg1, M2C_FIELD(&target_02254130, u8 **, 0x28), 0x60);
     } else {
-        MemFill32_0209561c(M2C_FIELD(&target_02254130, u8 **, 0x28), 0, 0x60);
+        MI_CpuFill8(M2C_FIELD(&target_02254130, u8 **, 0x28), 0, 0x60);
     }
     Copy32(arg0, M2C_FIELD(&target_02254130, s32 *, 0x4C), 0xC0);
     if (target_02225fb9() == 1) {

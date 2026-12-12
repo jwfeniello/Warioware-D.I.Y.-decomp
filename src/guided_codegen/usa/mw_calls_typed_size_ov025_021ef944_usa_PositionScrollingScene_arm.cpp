@@ -1,6 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PositionScrollingScene ov025_021ef944_usa_PositionScrollingScene
 #define CopyTilemapRectangle target_0200906c
+#define gScreens target_020c94f4
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetScrollingSceneSpriteAnimation target_021ef538
@@ -15,8 +18,8 @@ struct Display {
 };
 void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
     SetScrollingSceneSpriteAnimation(u8 *, int);
-extern Display target_020c94f4;
-extern u8 target_021a0ae4[], target_021a0b34[];
+extern Display gScreens;
+extern u8 gMainBg1[], gSubBg1[];
 void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int);
 }
 extern "C" void PositionScrollingScene(u8 *scene,
@@ -24,24 +27,24 @@ extern "C" void PositionScrollingScene(u8 *scene,
   int x, scroll, digits, start, i;
   scroll = offset >> 12;
   if (scroll > 256) {
-    target_020c94f4.primary = scroll - 256;
-    target_020c94f4.secondary = scroll - 256;
+    gScreens.primary = scroll - 256;
+    gScreens.secondary = scroll - 256;
     if (scene[0x44fe1]) {
-      CopyTilemapRectangle(target_021a0ae4, 0, 0, 48, 24, scene + 0x427f4, 32, 0);
-      CopyTilemapRectangle(target_021a0b34, 0, 0, 48, 24, scene + 0x42808, 32, 0);
+      CopyTilemapRectangle(gMainBg1, 0, 0, 48, 24, scene + 0x427f4, 32, 0);
+      CopyTilemapRectangle(gSubBg1, 0, 0, 48, 24, scene + 0x42808, 32, 0);
     } else {
-      CopyTilemapRectangle(target_021a0ae4, 0, 0, 48, 24, scene + 0x427a4, 32, 0);
-      CopyTilemapRectangle(target_021a0b34, 0, 0, 48, 24, scene + 0x427b8, 32, 0);
+      CopyTilemapRectangle(gMainBg1, 0, 0, 48, 24, scene + 0x427a4, 32, 0);
+      CopyTilemapRectangle(gSubBg1, 0, 0, 48, 24, scene + 0x427b8, 32, 0);
     }
   } else {
-    target_020c94f4.primary = scroll;
-    target_020c94f4.secondary = scroll;
+    gScreens.primary = scroll;
+    gScreens.secondary = scroll;
     if (scene[0x44fe1]) {
-      CopyTilemapRectangle(target_021a0ae4, 0, 0, 64, 24, scene + 0x427f4, 0, 0);
-      CopyTilemapRectangle(target_021a0b34, 0, 0, 64, 24, scene + 0x42808, 0, 0);
+      CopyTilemapRectangle(gMainBg1, 0, 0, 64, 24, scene + 0x427f4, 0, 0);
+      CopyTilemapRectangle(gSubBg1, 0, 0, 64, 24, scene + 0x42808, 0, 0);
     } else {
-      CopyTilemapRectangle(target_021a0ae4, 0, 0, 64, 24, scene + 0x427a4, 0, 0);
-      CopyTilemapRectangle(target_021a0b34, 0, 0, 64, 24, scene + 0x427b8, 0, 0);
+      CopyTilemapRectangle(gMainBg1, 0, 0, 64, 24, scene + 0x427a4, 0, 0);
+      CopyTilemapRectangle(gSubBg1, 0, 0, 64, 24, scene + 0x427b8, 0, 0);
     }
   }
   x = 124 - scroll;

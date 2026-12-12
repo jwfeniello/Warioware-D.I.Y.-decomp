@@ -45,6 +45,21 @@ static inline int &selectedObject(u8 *scene) { return *(int *)(scene + 0x2b768);
 static inline int &selectedRule(u8 *scene) { return *(int *)(scene + 0x2b76c); }
 static inline int &selectedItem(u8 *scene) { return *(int *)(scene + 0x2b808); }
 
+// Byte offset of a MicrogameEditor member, for code that addresses the
+// scene through a byte pointer.
+#define SCENE_OFFSET(member) ((int)&((MicrogameEditor *)0)->member)
+#define SCENE_CONTROL_SIZE 0x170    // sizeof(EditorControl)
+// The cursors of the rule list and of the rule-item list.
+#define RULE_CURSOR SCENE_OFFSET(ruleButtons[6])
+#define ITEM_CURSOR SCENE_OFFSET(ruleItemButtons[12])
+
+// Callback `index` of the editor's member callback table, as stored (a
+// scene member function; see CONTROL_THIS_ADJUSTMENT).
+#define EDITOR_CALLBACK(index) (*(MemberCallbackRecord *)(EditorCallbacks + (index) * 8))
+// The this adjustment is stored doubled: subtracting 112 = 2 x 0x38 turns a
+// scene member into a member of the scene control at 0x38.
+#define CONTROL_THIS_ADJUSTMENT 112
+
 // Scratch space for swapping two rule items.
 struct EntryScratch {
     SavedCondition savedCondition;

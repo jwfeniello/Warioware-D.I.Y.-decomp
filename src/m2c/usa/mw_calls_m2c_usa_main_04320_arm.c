@@ -18,7 +18,7 @@
 #define SetTouchCallbackLocked target_0209e740
 #define SetIrqDisableBit target_02094b80
 #define HaltForever target_02094ec0
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define ClearGlobalFlags5 target_020a2ee0
 #define WirelessStartWithCallback target_0209f018
 #define SendWirelessCommand29 target_020a0a2c
@@ -36,7 +36,7 @@ typedef s32 M2C_UNK;
 
  SetIrqDisableBit();
  HaltForever();
- MemFill32_0209561c();
+ MI_CpuFill8();
  SetTouchCallbackLocked();
  ClearGlobalFlags5();
  target_020a3554();
@@ -119,7 +119,7 @@ s32 IsValidBufferConfig(u32 arg0, u32 arg1, s16 arg2) {
 }
 
 void Clear70Bytes(void *arg0) {
-    MemFill32_0209561c(arg0, 0, 0x70);
+    MI_CpuFill8(arg0, 0, 0x70);
 }
 
 void SendWirelessSetupCommands(void) {

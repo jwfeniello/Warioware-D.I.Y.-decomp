@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawGlyphToImageBuffer main_02039a64_usa_Function
 #define SetCanvasPixel target_01ff89bc
-#define DrawGlyphWithDefault target_01ff8724
+#define CopyCanvasToVram target_01ff8724
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define GetSpriteTileNumber target_0200aa84
 /* NAMES END */
 typedef unsigned char u8;
@@ -20,9 +20,9 @@ extern int target_020b7ef8[];
 void ConstructImageBuffer(Builder *);
 void DestructImageBuffer(Builder *);
 void InitCanvasSurface(Builder *, int, int);
-void FillBufferRange(Builder *, int);
+void FillCanvas(Builder *, int);
 void SetCanvasPixel(Builder *, int, int, int);
-void DrawGlyphWithDefault(Builder *, int, int);
+void CopyCanvasToVram(Builder *, int, int);
 int GetSpriteTileNumber(int);
 }
 
@@ -31,7 +31,7 @@ extern "C" int DrawGlyphToImageBuffer(void *self, u8 *data, int id, int small) {
     int found = 0;
     ConstructImageBuffer(&b);
     InitCanvasSurface(&b, 2, 2);
-    FillBufferRange(&b, found);
+    FillCanvas(&b, found);
     for (int col = 0; col < 0x20; col += 4) {
         for (int i = 0; i < 4; i++) {
             s8 *p = (s8 *)data + col + i * 32;
@@ -58,9 +58,9 @@ extern "C" int DrawGlyphToImageBuffer(void *self, u8 *data, int id, int small) {
     }
     int n = GetSpriteTileNumber(id);
     if (small)
-        DrawGlyphWithDefault(&b, 0x18, n << 7);
+        CopyCanvasToVram(&b, 0x18, n << 7);
     else
-        DrawGlyphWithDefault(&b, 0x28, n << 7);
+        CopyCanvasToVram(&b, 0x28, n << 7);
     int result;
     if (found || !data[0x110])
         result = 1;

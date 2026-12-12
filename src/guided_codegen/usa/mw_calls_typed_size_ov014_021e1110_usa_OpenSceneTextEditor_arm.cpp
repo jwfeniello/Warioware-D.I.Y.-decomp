@@ -2,6 +2,7 @@
 #define OpenSceneTextEditor_021e1110 ov014_021e1110_usa_OpenSceneTextEditor
 #define CloseControlIfOpen target_0200e4a4
 #define SetAnimationActive target_0200ee2c
+#define gBgLayers target_021a0ad0
 #define SetRecordSlotPickerVisibility target_021e180c
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
@@ -18,7 +19,7 @@
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern u8 target_021b5d24[], target_021b5d40[], target_021e395c[],
-    target_021e3a14[], target_021a0ad0[];
+    target_021e3a14[], gBgLayers[];
 extern MemberCallbackRecord target_021e2c00[];
 void SetRecordSlotPickerVisibility(u8 *), LoadTwoResources(u8 *),
     LoadScreenTilemap(u8 *, u8 *, int, int), ResetTextEditorState(u8 *),
@@ -33,7 +34,7 @@ extern "C" void OpenSceneTextEditor_021e1110(u8 *s) {
   SetRecordSlotPickerVisibility(s);
   s[0x58] &= ~128;
   LoadTwoResources(target_021e395c);
-  LoadScreenTilemap(target_021a0ad0, target_021e3a14, 0, 0);
+  LoadScreenTilemap(gBgLayers, target_021e3a14, 0, 0);
   ResetTextEditorState(s + 0x7318);
   InitializeNameKeyboardLayout(s + 0x7318, 880, 12, 104, 52);
   OpenTextEditorField(s + 0x7318, 1);

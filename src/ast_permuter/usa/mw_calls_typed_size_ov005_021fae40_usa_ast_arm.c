@@ -3,6 +3,7 @@
 #define ShowTransferSelectionPreview ov005_021fae40_usa_ast
 #define SetTransferSelectionPreview target_02201e48
 #define ConfigureTransferTransition target_0220276c
+#define gNoCallback target_020bfc00
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,7 +14,7 @@ typedef s32 M2C_UNK;
 typedef struct { u32 word[2]; } Copy2;
 M2C_UNK SetTransferSelectionPreview();
 M2C_UNK ConfigureTransferTransition();
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02206328;
 void target_021fb0bc();
 
@@ -34,7 +35,7 @@ void ShowTransferSelectionPreview(void *arg0, s32 arg1, s8 arg2, s8 arg3)
   *((s8 *) (new_var + 0x261D)) = arg2;
   *((s8 *) (new_var + 0x261E)) = arg3;
   *((s8 *) (new_var + 0x261F)) = 0;
-  *((Copy2 *) (new_var + 0x2600)) = *((const Copy2 *) (((u8 *) (&target_020bfc00)) + 0x0));
+  *((Copy2 *) (new_var + 0x2600)) = *((const Copy2 *) (((u8 *) (&gNoCallback)) + 0x0));
   if ((*((u8 *) (new_var + 0x2620))) == 0)
   {
     ConfigureTransferTransition(arg0, *((const Copy2 *) (((u8 *) (&target_02206328)) + 0x0)), 0, 1, 0);

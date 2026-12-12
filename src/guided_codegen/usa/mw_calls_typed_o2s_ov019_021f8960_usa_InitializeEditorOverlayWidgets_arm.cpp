@@ -1,56 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitializeEditorOverlayWidgets ov019_021f8960_usa_InitializeEditorOverlayWidgets
+#define InitStageDisplaySprites ov019_021f8960_usa_InitializeEditorOverlayWidgets
 /* NAMES END */
 typedef unsigned char u8;
-struct Receiver {
-  u8 base[56];
+#include "wwdiy/microgame_editor.h"
+
+/* The scene as a class: its control at 0x38 (MicrogameEditor.control) is a
+ * base class, so a scene member pointer converts to a member pointer of the
+ * control with static_cast (the this adjustment shrinks by 0x38). */
+struct SceneBase {
+  u8 base[0x38];
 };
-struct Parent {
+struct SceneControl {
   int entry;
 };
-struct Scene;
+struct Scene : SceneBase, SceneControl {
+};
 typedef void (Scene::*Action)();
-typedef void (Parent::*Callback)();
-extern "C" Action target_0220b5e0[];
-struct Widget {
-  u8 pad[32];
-  union {
-    u8 flags;
-    struct {
-      unsigned char low : 5, show : 1, unused : 1, hide : 1;
-    };
-  };
-  u8 gap[55];
-  void *parent;
-  u8 gap2[16];
-  Callback cb;
-  u8 gap3[104];
-  int active;
-  u8 rest[56];
-  void bind(Parent *p, Callback c) {
-    parent = p;
-    cb = c;
-  }
-  void setFlags() {
-    hide = 0;
-    show = 1;
-  }
+typedef void (SceneControl::*Callback)();
+extern "C" Action target_0220b5e0[];  /* the editor's member callbacks */
+
+/* EditorSprite.flags as bit fields: bit 7 is CONTROL_BUSY. */
+struct SpriteFlags {
+  unsigned char low : 5, bit5 : 1, unused : 1, busy : 1;
 };
 
-struct Scene : Receiver, Parent {
-  u8 pad[0x5db98 - 60];
-  Widget widgets[15];
-};
+#define STAGE_PRESS_CALLBACK 172
 
-extern "C" void InitializeEditorOverlayWidgets(Scene *s) {
-  Widget *w;
+/* Prepares the sprites of stageDisplay: each runs on the scene's control,
+ * gets editor callback 172 as its press handler (onPress), loses
+ * CONTROL_BUSY and gains flag bit 5, and has wordDC set to 1. */
+extern "C" void InitStageDisplaySprites(MicrogameEditor *editor) {
+  EditorSprite *sprite;
   int i = 0;
   do {
-    w = s->widgets + i;
-    w->parent = (Parent *)s;
-    w->cb = static_cast<Callback>(target_0220b5e0[172]);
-    w->flags &= ~128;
-    w->show = 1;
-    w->active = 1;
-  } while (++i < 15);
+    sprite = editor->stageDisplay.sprites + i;
+    /* A derived-to-base conversion, which keeps a null pointer null;
+     * &editor->control compiles without that check. */
+    sprite->receiver = (SceneControl *)(Scene *)editor;
+    *(Callback *)&sprite->onPress = static_cast<Callback>(target_0220b5e0[STAGE_PRESS_CALLBACK]);
+    sprite->flags &= ~CONTROL_BUSY;
+    ((SpriteFlags *)&sprite->flags)->bit5 = 1;
+    sprite->wordDC = 1;
+  } while (++i < EDITOR_OBJECTS);
 }

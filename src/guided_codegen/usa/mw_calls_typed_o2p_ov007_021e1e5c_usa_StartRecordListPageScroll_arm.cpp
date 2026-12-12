@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartRecordListPageScroll ov007_021e1e5c_usa_StartRecordListPageScroll
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void PlaySoundEffect(void *, int);
 }
@@ -16,7 +17,7 @@ extern "C" u8 target_021e5260[];
 
 extern "C" void StartRecordListPageScroll(u8 *s,
                                                              u8 *control) {
-  int y = GetTouchPosition(target_020c97d8)[1];
+  int y = GetTouchPosition(gTouchInput)[1];
   int top = *(short *)(s + 0xa6e2);
   int bottom = *(short *)(s + 0xa852);
   {

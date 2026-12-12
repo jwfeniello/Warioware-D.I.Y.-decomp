@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateScriptInterpreter main_02046f10_usa_UpdateScriptInterpreter
-#define IsMenuStateIdle target_02034e88
+#define IsTutorialScriptDone target_02034e88
 #define UpdateChildWidgetsWithTime target_0200fef8
 #define AdvanceScriptCommand target_02034ec0
 #define UpdateScriptTouchInputAnimation target_0204cfe0
@@ -18,13 +18,13 @@ extern "C" {
 extern ScriptState target_021cc990;
 void UpdateChildWidgetsWithTime(u8 *), AdvanceScriptCommand(ScriptState *),
     UpdateScriptTouchInputAnimation(u8 *);
-int IsMenuStateIdle(ScriptState *), ExecuteScriptCommand(u8 *, int);
+int IsTutorialScriptDone(ScriptState *), ExecuteScriptCommand(u8 *, int);
 }
 
 extern "C" void UpdateScriptInterpreter(u8 *script) {
   UpdateChildWidgetsWithTime(script);
   ScriptState *state = &target_021cc990;
-  if (IsMenuStateIdle(state))
+  if (IsTutorialScriptDone(state))
     return;
   unsigned short delayFrames = *(unsigned short *)(script + 0xda);
   if (delayFrames) {
@@ -48,7 +48,7 @@ extern "C" void UpdateScriptInterpreter(u8 *script) {
     } else {
       if (!script[0xd5])
         AdvanceScriptCommand(state);
-      if (!result && *operation != 2 && !IsMenuStateIdle(state))
+      if (!result && *operation != 2 && !IsTutorialScriptDone(state))
         break;
     }
   } while (!script[0xd5]);

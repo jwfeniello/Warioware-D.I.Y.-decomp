@@ -2,24 +2,30 @@
 #define CopySoundPattern ov018_021f719c_usa_CopySoundPattern
 /* NAMES END */
 
-typedef unsigned char u8;
-struct SoundPattern {
-  signed char notes[4][32], effects[4][32];
-  u8 channels[5], settings[5], values[5], padding, flags;
-};
-extern "C" void CopySoundPattern(u8 *editor,
-                                                    SoundPattern *source,
-                                                    SoundPattern *dest) {
-  for (int beat = 0; beat < 32; ++beat) {
-    for (int track = 0; track < 4; ++track)
-      dest->notes[track][beat] = source->notes[track][beat];
-    for (int track = 0; track < 4; ++track)
-      dest->effects[track][beat] = source->effects[track][beat];
+#include "wwdiy/music_editor.h"
+
+/* The retail code copies these bytes as unsigned char on both sides. The
+ * signed char members compile to signed loads, a (u8) cast of the value
+ * does not change that, and converting only the source assigns the
+ * registers differently. */
+#define BYTE(member) (*(unsigned char *)&(member))
+
+/* Copies pattern `source` to `dest`: notes, drums, volume, pan,
+ * instruments and drum kit (instrument[MUSIC_RHYTHM_TRACK] is drum_kit)
+ * and extra[1]; the other extra bytes are not copied. `scene` is not
+ * used. */
+extern "C" void CopySoundPattern(ArrangementScene *scene, MusicPattern *source,
+                                 MusicPattern *dest) {
+  for (int step = 0; step < MUSIC_STEPS; ++step) {
+    for (int track = 0; track < MUSIC_MELODIC_TRACKS; ++track)
+      dest->notes[track][step] = source->notes[track][step];
+    for (int row = 0; row < MUSIC_DRUM_ROWS; ++row)
+      dest->drums[row][step] = source->drums[row][step];
   }
-  for (int ch = 0; ch < 5; ++ch) {
-    dest->channels[ch] = source->channels[ch];
-    dest->settings[ch] = source->settings[ch];
-    dest->values[ch] = source->values[ch];
+  for (int track = 0; track < MUSIC_TRACKS; ++track) {
+    BYTE(dest->volume[track]) = BYTE(source->volume[track]);
+    BYTE(dest->pan[track]) = BYTE(source->pan[track]);
+    BYTE(dest->instrument[track]) = BYTE(source->instrument[track]);
   }
-  dest->flags = source->flags;
+  dest->extra[1] = BYTE(source->extra[1]);
 }

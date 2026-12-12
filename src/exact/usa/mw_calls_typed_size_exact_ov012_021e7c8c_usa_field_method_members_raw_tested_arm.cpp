@@ -6,12 +6,13 @@
 #define IsObjectSlotEnabled target_021e9e64
 #define IsUnlockedFlagBa70 target_021e9ebc
 #define IsUnlockedFlagE616 target_021e9f64
+#define gEditLock target_021a2c24
 #define HasBackgroundPixels target_02030914
 #define IsObjectSlotUsed target_02030964
-#define IsGameTrackInUse target_020309f4
+#define IsGameSongPatternUsed target_020309f4
 #define IsObjectRuleSlotUsed target_02030a34
-#define AnyMicrogameObjectHasRule target_02030a98
-#define GetObjectTotalCapacity target_02031188
+#define HasAnyMicrogameObject target_02030a98
+#define CountObjectArtBlocks target_02031188
 #define ClearTextFieldTerminator target_020315e4
 #define IsGlobalMode2Or4_021e9de8 target_021e9de8
 #define IsUnlockedFlagE615 target_021e9f10
@@ -20,6 +21,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define UpdateCreationModeWidgets target_021e9768
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -30,11 +32,11 @@ typedef unsigned char u8;
 extern "C" {
 s32 HasBackgroundPixels(void *);
 s32 IsObjectSlotUsed(void *, s32);
-s32 IsGameTrackInUse(void *, s32);
+s32 IsGameSongPatternUsed(void *, s32);
 s32 IsObjectRuleSlotUsed(void *, s32, s32);
-s32 AnyMicrogameObjectHasRule(void *);
+s32 HasAnyMicrogameObject(void *);
 s32 CountUsedObjectSlots(void *);
-u16 GetObjectTotalCapacity(void *, s32);
+u16 CountObjectArtBlocks(void *, s32);
 u16 GetFreeObjectTileCount(void *);
 u8 *ClearTextFieldTerminator(void *);
 s32 IsGlobalMode2Or4_021e9de8(u8 *);
@@ -49,16 +51,16 @@ void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 void UpdateCreationModeWidgets(u8 *);
 extern s32 target_021a2bd4;
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern s32 target_021a2ca4;
 extern s32 target_021a2ca8;
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern void *target_021cb850;
 }
 
 #define SHOW(off, v) SetControlVisibility(self + (off), (v))
 #define ANIM(off, v) SetEntryAnimation(self + (off), 0, (v))
-#define SAVE (*(void **)(target_021cad24 + 0xb2c))
+#define SAVE (*(void **)(gSaveManagerHigh + 0xb2c))
 
 extern "C" void RefreshCreationModeStatusDisplay(u8 *self)
 {
@@ -67,8 +69,8 @@ extern "C" void RefreshCreationModeStatusDisplay(u8 *self)
     SHOW(0x382c, 1);
     SHOW(0x3a74, 1);
     SHOW(0x3be4, 1);
-    ANIM(0x3a74, target_021a2c24 == 1 ? 2 : 0);
-    ANIM(0x3e2c, target_021a2c24 == 1 ? 2 : 0);
+    ANIM(0x3a74, gEditLock == 1 ? 2 : 0);
+    ANIM(0x3e2c, gEditLock == 1 ? 2 : 0);
     switch (*(s16 *)(self + 0x296a)) {
     case 0:
         if (target_021a2ca8 == 0) {
@@ -106,7 +108,7 @@ extern "C" void RefreshCreationModeStatusDisplay(u8 *self)
             ANIM(0x410c, IsObjectRuleSlotUsed(*sv, target_021a2ca8 - 1, 0) != 0 ? 2 : 0);
             {
                 void *save = *sv;
-                u16 need = GetObjectTotalCapacity(save, target_021a2ca8 - 1);
+                u16 need = CountObjectArtBlocks(save, target_021a2ca8 - 1);
                 int ok = need <= GetFreeObjectTileCount(save);
                 ANIM(0x3f9c, ok ? 0 : 2);
             }
@@ -119,7 +121,7 @@ extern "C" void RefreshCreationModeStatusDisplay(u8 *self)
         }
         break;
     case 1:
-        if (IsGameTrackInUse(SAVE, 0) == 0 && IsUnlockedFlagBa70(self) == 0)
+        if (IsGameSongPatternUsed(SAVE, 0) == 0 && IsUnlockedFlagBa70(self) == 0)
             v = 1;
         else
             v = 0;
@@ -136,7 +138,7 @@ extern "C" void RefreshCreationModeStatusDisplay(u8 *self)
     case 2:
         if (target_021a2ca4 == 0) {
             void **sv = &target_021cb850;
-            v = AnyMicrogameObjectHasRule(*sv) == 0;
+            v = HasAnyMicrogameObject(*sv) == 0;
             SHOW(0x35e4, v);
             SHOW(0x399c, v == 0);
             SHOW(0x3d54, 0);

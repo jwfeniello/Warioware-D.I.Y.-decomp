@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshMenuListEntrySprites ov009_021e0bc0_usa_RefreshMenuListEntrySprites
 #define SetControlVisibility target_0200ea20
+#define gSaveManager target_021a2d24
 #define SetSpriteAnimationIndex target_0200aa2c
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define SetEntryAnimation target_02011960
 #define GetSpriteTileNumber target_0200aa84
 /* NAMES END */
@@ -11,9 +12,9 @@ struct Widget {
   u8 before[200], animation[168];
 };
 extern "C" {
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(u8 *, short),
-    CopyTilesWithDefault(u8 *, int, int), SetEntryAnimation(Widget *, int, int);
+    QueueCanvasToVram(u8 *, int, int), SetEntryAnimation(Widget *, int, int);
 int GetSpriteTileNumber(u8 *);
 }
 
@@ -36,9 +37,9 @@ extern "C" void RefreshMenuListEntrySprites(u8 *s) {
       SetControlVisibility(&((Widget *)(s + 0x3f08))[i + 40], 0);
       SetControlVisibility(&((Widget *)(s + 0x3f08))[i + 60], 0);
     } else if (index < 128) {
-      int record = target_021a2d24[index + 0x2b31];
+      int record = gSaveManager[index + 0x2b31];
       Widget *icon = &((Widget *)(s + 0x3f08))[i];
-      CopyTilesWithDefault(s + 0x2568 + record * 40, 24,
+      QueueCanvasToVram(s + 0x2568 + record * 40, 24,
                       GetSpriteTileNumber(icon->animation) * 128);
       SetControlVisibility(icon, 1);
       Widget *number = &((Widget *)(s + 0x3f08))[i + 20];

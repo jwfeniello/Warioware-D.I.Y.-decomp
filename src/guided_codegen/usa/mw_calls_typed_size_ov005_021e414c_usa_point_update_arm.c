@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferModePrompt_Slot11 ov005_021e414c_usa_point_update
+#define gNoCallback target_020bfc00
 #define RestartControlAnimation target_0200f274
 #define SetTransferSlotEnabled target_0220185c
 #define ShowTransferModeIndicator target_0220356c
@@ -16,7 +17,7 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_02206198;
 void RestartControlAnimation(void *, u16);
@@ -53,6 +54,6 @@ void ShowTransferModePrompt_Slot11(void *arg0) {
     outgoing_0 = 0;
     outgoing_4 = 1;
     ConfigureTransferTransition(arg0, M2C_FIELD(&target_02206198, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
     ShowTransferModeIndicator(arg0, 0, 1);
 }

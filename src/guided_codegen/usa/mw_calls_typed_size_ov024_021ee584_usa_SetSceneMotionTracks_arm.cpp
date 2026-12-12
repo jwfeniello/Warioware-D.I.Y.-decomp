@@ -1,12 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSceneMotionTracks_021ee584 ov024_021ee584_usa_SetSceneMotionTracks
 #define StartWidgetMotionDefault target_0200d75c
+#define gPalettes target_021a0a6c
 #define LoadPaletteFromBuffer target_02007b0c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define SetControlVisibility target_0200ea20
 #define UpdateAnimationTimer target_0200d814
 #define AttachChildToVector_02010eb0 target_02010eb0
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundEffectAlt target_02005bb0
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -16,8 +17,8 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 *target_021f04b8[];
-extern u8 target_021a0a6c[], target_021f18a0[];
-void ApplySpriteIfEnabled(u8 *, int);
+extern u8 gPalettes[], target_021f18a0[];
+void PlaySoundIfEnabled(u8 *, int);
 void PlaySoundEffect(u8 *, int);
 void PlaySoundEffectAlt(u8 *, int);
 void LoadPaletteFromBuffer(u8 *, u8 *, int);
@@ -83,14 +84,14 @@ extern "C" void SetSceneMotionTracks_021ee584(u8 *scene) {
   }
   AttachChildToVector_02010eb0(scene + 0x262c, scene + 0x43608);
   PlaySoundEffectAlt(scene + 0x411c8, 16);
-  ApplySpriteIfEnabled(scene + 0x411c8, 506);
-  LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(20), target_021f18a0,
+  PlaySoundIfEnabled(scene + 0x411c8, 506);
+  LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(20), target_021f18a0,
                   0);
-  LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(36), target_021f18a0,
+  LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(36), target_021f18a0,
                   0);
-  LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(24),
+  LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(24),
                   target_021f04b8[*(int *)(scene + 0x4475c)], 0);
-  LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(40),
+  LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(40),
                   target_021f04b8[*(int *)(scene + 0x4475c)], 0);
   *(int *)(scene + 0x4475c) = 0;
   *(int *)(scene + 0x44748) = 0;

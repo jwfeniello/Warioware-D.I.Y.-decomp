@@ -1,39 +1,42 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdatePaletteScrollAnimation main_020378f8_usa_ghidra_stack
+#define UpdatePromptPaletteCycle main_020378f8_usa_ghidra_stack
+#define gPromptCycleColors target_020b7ef0
 #define RuntimeU32Div target_020b4174
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef unsigned long long u64;
+#include "wwdiy/scene.h"
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned short undefined2;
-typedef unsigned long long ulonglong;
-extern u64 RuntimeU32Div();
-extern u8 target_020b7ef0[];
-extern u8 target_021a0a6c[];
+/* The run-time library's unsigned division: the quotient in the low word,
+ * the remainder in the high word. Written as `%`, the call compiles
+ * differently. */
+extern unsigned long long RuntimeU32Div(unsigned int, unsigned int);
+/* data_020b7ef0: the three colours colour 8 of BG palette row 13 cycles
+ * through. */
+extern unsigned short gPromptCycleColors[3];
 
-void UpdatePaletteScrollAnimation(undefined *arg0,int arg1,int arg2)
+#define CYCLE_COLOR (13 * 16 + 8)  /* BG palette row 13, colour 8 */
+#define CYCLE_SHIFT 14             /* one colour per 4 ticks */
+#define CYCLE_COLORS 3
 
+/* Advances paletteCycleTime by `frameTime` (20.12 ticks) and sets colour 8
+ * of BG palette row 13 (the prompt text and message bar palette) to colour
+ * (ticks / 4) % 3 of data_020b7ef0, on the main screen when `engines` has
+ * GRAPHICS_MAIN_ENGINE and on the sub screen when it has
+ * GRAPHICS_SUB_ENGINE. */
+void UpdatePromptPaletteCycle(SceneBase *scene, int engines, int frameTime)
 {
-  int iVar1;
-  ulonglong uVar2;
-  
-  iVar1 = *(int *)(arg0 + 0x22e0);
-  *(int *)(arg0 + 0x22e0) = iVar1 + arg2;
-  uVar2 = RuntimeU32Div((uint)(iVar1 + arg2) >> 0xe,3);
-  iVar1 = (int)(uVar2 >> 0x20);
-  if ((arg1 & 0x10U) != 0) {
-    *(undefined2 *)((*(s32 *)(target_021a0a6c+0x4)) + 0x1b0) = *(undefined2 *)(&(*(u8 *)target_020b7ef0) + iVar1 * 2);
+  int time;
+  unsigned long long division;
+
+  time = scene->paletteCycleTime;
+  scene->paletteCycleTime = time + frameTime;
+  division = RuntimeU32Div((unsigned int)(time + frameTime) >> CYCLE_SHIFT, CYCLE_COLORS);
+  time = (int)(division >> 32);  /* the remainder */
+  if ((engines & GRAPHICS_MAIN_ENGINE) != 0) {
+    gPalettes[PALETTE_MAIN_BG].colors[CYCLE_COLOR] = gPromptCycleColors[time];
   }
-  if ((arg1 & 0x20U) == 0) {
+  if ((engines & GRAPHICS_SUB_ENGINE) == 0) {
     return;
   }
-  *(undefined2 *)((*(s32 *)(target_021a0a6c+0x1c)) + 0x1b0) = *(undefined2 *)(&(*(u8 *)target_020b7ef0) + iVar1 * 2);
-  return;
+  gPalettes[PALETTE_SUB_BG].colors[CYCLE_COLOR] = gPromptCycleColors[time];
 }
-

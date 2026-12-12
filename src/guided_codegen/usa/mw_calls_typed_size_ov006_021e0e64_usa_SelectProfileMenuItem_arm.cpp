@@ -8,6 +8,8 @@
 #define SetSoundModeBySetting target_020060b8
 #define StopSoundStreamIfActive target_020183dc
 #define CallResetPitchDetector target_02017b9c
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 #define CommitSaveWithWorkerSync target_0202c25c
 #define OpenSceneActionPrompt_021e0b70 target_021e0b70
 #define GetMessageString target_0200c3cc
@@ -23,7 +25,7 @@ void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *
     StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
 }
 extern "C" {
-extern u8 target_021a2d24[], target_021cad24[];
+extern u8 gSaveManager[], gSaveManagerHigh[];
 extern int target_021a5850;
 void CommitSaveWithWorkerSync(u8 *), OpenSceneActionPrompt_021e0b70(u8 *, u8 *),
     SetEntryAnimation(u8 *, int, int), SetMenuMessageTextExpanded(u8 *, int),

@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowMenuTransferResult ov005_021e7050_usa_ShowMenuTransferResult
 #define ShowTransferMenuPrompt target_021fcb2c
+#define gSaveManagerHigh target_021cad24
+#define gSaveManager target_021a2d24
 #define CommitSaveWithWorkerSync target_0202c25c
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
@@ -17,6 +19,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -33,7 +36,7 @@ u8 *SelectTransferDialogSprites(u8 *, int);
 extern "C" {
 extern MemberCallbackRecord target_02206148, target_02205708;
 extern unsigned target_021a59e8, target_021a59f0;
-extern u8 target_021cad24[], target_021a2d24[];
+extern u8 gSaveManagerHigh[], gSaveManager[];
 void ResetTransferPromptFields(u8 *),
     ConfigurePromptWindow_02038600(u8 *, MemberCallbackRecord, MemberCallbackRecord),
     SetTransferPromptEnabled(u8 *, int, int), SetTransferDialogText(u8 *, int, int),
@@ -52,13 +55,13 @@ extern "C" void ShowMenuTransferResult(u8 *s) {
       if (next > maximum)
         *counter = maximum;
     }
-    target_021cad24[0xb08] = 1;
-    CommitSaveWithWorkerSync(target_021a2d24);
+    gSaveManagerHigh[0xb08] = 1;
+    CommitSaveWithWorkerSync(gSaveManager);
   } else
     msg = 0x70090;
   ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, msg), s + 0x28610,
                   s + 0x28b4c);
   MemberCallbackRecord cb = target_02204fa0[499];
   cb.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
+  ConfigurePromptWindow_02038514(s, cb, gNoCallback);
 }

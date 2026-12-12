@@ -7,11 +7,9 @@
 #define DestroyTextControl target_02043798
 #define ResetWidgetSubObjects target_02044530
 /* NAMES END */
-typedef unsigned int u32;
-
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-struct DispatchSlot9 {
+#include "wwdiy/scene.h"
+// A widget list's virtual slot 9 releases the controls attached to it.
+struct ListMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -21,34 +19,31 @@ struct DispatchSlot9 {
     virtual void method_6();
     virtual void method_7();
     virtual void method_8();
-    virtual int method_9(...);
+    virtual int release(...);
 };
 extern "C" void ReleaseImageBuffer(...);
-extern "C" void FreeHeapLocked(...);
+extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTileBuffer(...);
 extern "C" void DestroyTextControl(...);
 extern "C" void ResetWidgetSubObjects(...);
 
-extern "C" void DestroySceneWidgetResources(int slot_0)
-
+// Frees what the scene base loaded: the message bar's canvases and
+// tilemap, the prompt list's controls, the message window, the panel, and
+// the two sprite files.
+extern "C" void DestroySceneWidgetResources(SceneBase *scene)
 {
-
-  
-  ReleaseImageBuffer((undefined *)(slot_0 + 0x233c));
-  ReleaseImageBuffer((undefined *)(slot_0 + 0x2364));
-  ReleaseTileBuffer((undefined *)(slot_0 + 0x238c));
-  ((DispatchSlot9 *)((slot_0 + 0x19c)))->method_9();
-  DestroyTextControl((undefined *)(slot_0 + 0x23e8));
-  ResetWidgetSubObjects((undefined *)(slot_0 + 0xedc));
-  if (*(int *)(slot_0 + 0x110) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(slot_0 + 0x110) = 0;
+  ReleaseImageBuffer(&scene->barImages[0]);
+  ReleaseImageBuffer(&scene->barImages[1]);
+  ReleaseTileBuffer(scene->barTilemap);
+  ((ListMethods *)&scene->promptList)->release();
+  DestroyTextControl(scene->messageWindow);
+  ResetWidgetSubObjects(scene->panel);
+  if (scene->sprites.files[0] != 0) {
+    FreeHeapLocked(scene->sprites.files[0]);
+    scene->sprites.files[0] = 0;
   }
-  if (*(int *)(slot_0 + 0x114) == 0) {
-    return;
+  if (scene->sprites.files[1] != 0) {
+    FreeHeapLocked(scene->sprites.files[1]);
+    scene->sprites.files[1] = 0;
   }
-  FreeHeapLocked();
-  *(undefined4 *)(slot_0 + 0x114) = 0;
-  return;
 }
-

@@ -1,46 +1,59 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ToggleEditorAnimationMode ov017_021eb18c_usa_ToggleEditorAnimationMode
+#define ToggleAnimationPlayback ov017_021eb18c_usa_ToggleEditorAnimationMode
 #define AnimatePromptTextFromTable target_02037cf8
-#define GetObjectAnimationByte16 target_02031458
+#define UpdatePlayButtonIcon target_021f388c
+#define gSaveManagerHigh target_021cad24
+#define gGraphicsEditObject target_021a2bcc
+#define gGraphicsEditAnimation target_021a2c8c
+#define GetObjectArtFrameCount target_02031458
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 #define DrawSelectionFrame target_021f2d0c
-#define UpdateGraphicsToolFrame target_021f388c
+#define DrawGraphicsCanvasBorder target_021f311c
 #define UpdateGraphicsMenuObjects target_021f3ae8
 #define SetZoomLevelIcon target_021f3518
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern u8 target_021cad24[];
-extern int target_021a2bcc, target_021a2c8c;
-int GetObjectAnimationByte16(u8 *, int, int);
-void AnimatePromptTextFromTable(u8 *, u8 *, int, int), PlaySoundEffect(u8 *, int),
-    ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), ClampCanvasScrollAndUpdateArrows(u8 *),
-    DrawSelectionFrame(u8 *), target_021f311c(u8 *), UpdateGraphicsToolFrame(u8 *, int),
-    UpdateGraphicsMenuObjects(u8 *, int), SetZoomLevelIcon(u8 *),
-    SetControlVisibility(u8 *, int);
+extern GraphicsAppState gSaveManagerHigh;
+extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
+int GetObjectArtFrameCount(u8 *, int, int); /* frame count */
+void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, int, int), PlaySoundEffect(GraphicsSound *, int),
+    ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
+    ClampCanvasScrollAndUpdateArrows(GraphicsEditor *),
+    DrawSelectionFrame(GraphicsEditor *), DrawGraphicsCanvasBorder(GraphicsEditor *), UpdatePlayButtonIcon(GraphicsEditor *, int),
+    UpdateGraphicsMenuObjects(GraphicsEditor *, int), SetZoomLevelIcon(GraphicsEditor *),
+    SetControlVisibility(GraphicsWidget *, int);
 }
 
-extern "C" void ToggleEditorAnimationMode(u8 *scene,
-                                                             u8 *button) {
-  if (GetObjectAnimationByte16(*(u8 **)(target_021cad24 + 0xb2c), target_021a2bcc,
-                      target_021a2c8c) <= 1) {
-    AnimatePromptTextFromTable(scene, button, 2, 0);
-    PlaySoundEffect(scene + 0x2b64, 3);
+/* Press handler of what is probably the play button: refuses (prompt 2,
+ * sound 3) for a one-frame animation. Otherwise toggles animationPlaying, animates the
+ * button and shows the prompt for the new state, restarts the timer of
+ * playerList, redraws the canvas view, frame and border, the play button icon
+ * (UpdatePlayButtonIcon), the menu objects and the zoom icon, and hides
+ * widgets10A58. */
+extern "C" void ToggleAnimationPlayback(GraphicsEditor *editor,
+                                                             GraphicsWidget *button) {
+  if (GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject,
+                      gGraphicsEditAnimation) <= 1) {
+    AnimatePromptTextFromTable(editor, button, 2, 0);
+    PlaySoundEffect(&editor->soundEffects, 3);
     return;
   }
-  scene[0x1cda8] = !scene[0x1cda8];
-  ActivateButtonAndPlaySound(scene, button, !scene[0x1cda8], 1, 0);
-  AnimatePromptTextFromTable(scene, button, scene[0x1cda8], 0);
-  *(int *)(scene + 0xef2c) = -32768;
-  ClampCanvasScrollAndUpdateArrows(scene);
-  DrawSelectionFrame(scene);
-  target_021f311c(scene);
-  UpdateGraphicsToolFrame(scene, 0);
-  UpdateGraphicsMenuObjects(scene, 0);
-  SetZoomLevelIcon(scene);
+  editor->animationPlaying = !editor->animationPlaying;
+  ActivateButtonAndPlaySound(editor, button, !editor->animationPlaying, 1, 0);
+  AnimatePromptTextFromTable(editor, button, editor->animationPlaying, 0);
+  editor->playerList.timer = -32768;
+  ClampCanvasScrollAndUpdateArrows(editor);
+  DrawSelectionFrame(editor);
+  DrawGraphicsCanvasBorder(editor);
+  UpdatePlayButtonIcon(editor, 0);
+  UpdateGraphicsMenuObjects(editor, 0);
+  SetZoomLevelIcon(editor);
   for (int i = 0; i < 4; i++)
-    SetControlVisibility(scene + 0x10a58 + i * 368, 0);
+    SetControlVisibility(&editor->widgets10A58[i], 0);
 }

@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define VerifySaveRecordChecksum main_0202d2dc_usa_m2c_records_members_sweep_sp2p4_natural
+#define gSaveMagic target_020b7c80
 #define strncmp target_020ab684
 #define ByteChecksum target_0202d3e8
 /* NAMES END */
@@ -19,7 +20,7 @@ struct Data_VerifySaveRecordChecksum_arg1 {
     u8 padding_4[12];
     u32 field_10;
 };
-extern s32 target_020b7c80;
+extern s32 gSaveMagic;
 s32 strncmp(s8 *, M2C_UNK *, s32);
 u32 ByteChecksum(u8 *, u32);
 
@@ -28,7 +29,7 @@ s32 VerifySaveRecordChecksum(struct Data_VerifySaveRecordChecksum_arg0 *arg0, st
     u32 temp_r2;
     u32 temp_r5;
 
-    if (strncmp((s8 *) &arg1->padding_4[4], &target_020b7c80, 8) != 0) {
+    if (strncmp((s8 *) &arg1->padding_4[4], &gSaveMagic, 8) != 0) {
         return 0;
     }
     temp_r5 = arg1->field_10;

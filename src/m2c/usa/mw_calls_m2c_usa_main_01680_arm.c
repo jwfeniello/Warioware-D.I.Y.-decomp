@@ -7,6 +7,7 @@
 #define ScrollBackgroundStep main_02038d8c_usa_m2c
 #define UpdateSceneLayerScroll main_02038cf0_usa_m2c
 #define SetAnimationActive target_0200ee2c
+#define gScreens target_020c94f4
 #define FillTilemapSequence target_02009770
 #define SeekControlAnimationToEnd target_0200e360
 #define UpdateVisibleTrack target_020172b0
@@ -25,7 +26,7 @@ typedef s32 M2C_UNK;
  UpdateVisibleTrack();
  ClampInt_02038110();
  DrawPromptText();
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 extern M2C_UNK target_020c96dc;
 extern M2C_UNK target_021a0af8;
 
@@ -55,7 +56,7 @@ void ScrollBackgroundStep(void *arg0) {
     } else {
         var_ip = 2;
     }
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E8) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x1E8) + var_ip);
+    M2C_FIELD(&gScreens, s32 *, 0x1E8) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x1E8) + var_ip);
     ClampInt_02038110(&target_020c96dc, -0x20, 0);
 }
 

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeWorkerStorage main_0202133c_usa_InitializeWorkerStorage
 #define AllocWorkerBufferAligned target_020261ac
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define MemClearWrapper target_02020b8c
 #define MemCopyAsm target_020956d8
 #define OS_CreateThread target_02093140
@@ -82,7 +82,7 @@ void RunBackgroundWorker(struct Data_RunBackgroundWorker_arg0 *);
 void CallWorkerFreeCallback(struct Data_CallWorkerFreeCallback_arg0 *, s32);
 void ForwardToTransferWorker(s32, s32);
 void Worker_CallFreeCallback(void);
-void MemFill32_0209561c(u32, s32, u32);
+void MI_CpuFill8(u32, s32, u32);
 void MemCopyAsm(u16 *, u32, u32);
 }
 
@@ -90,7 +90,7 @@ typedef Data_AllocWorkerBufferAligned_arg0 Allocator;
 inline unsigned allocateRecord(Worker *w) {
   return AllocWorkerBufferAligned((Allocator *)w, 12);
 }
-inline void clearRecord(unsigned addr) { MemFill32_0209561c(addr, 0, 12); }
+inline void clearRecord(unsigned addr) { MI_CpuFill8(addr, 0, 12); }
 inline void allocateInto(Worker *w, unsigned &dst) {
   dst = allocateRecord(w);
   clearRecord(dst);
@@ -146,7 +146,7 @@ extern "C" void InitializeWorkerStorage(
     header =
         (u32)AllocWorkerBufferAligned((struct Data_AllocWorkerBufferAligned_arg0 *)worker, 0x40);
     worker->header = header;
-    MemFill32_0209561c(header, 0, 0x40U);
+    MI_CpuFill8(header, 0, 0x40U);
     if (initialHeader != 0) {
       MemCopyAsm((u16 *)initialHeader, worker->header, 0x40U);
     }
@@ -174,12 +174,12 @@ extern "C" void InitializeWorkerStorage(
         (struct Data_AllocWorkerBufferAligned_arg0 *)worker, entryCount * 0xC);
     worker->workerRecords = (u32)AllocWorkerBufferAligned(
         (struct Data_AllocWorkerBufferAligned_arg0 *)worker, worker->capacity * 0xC);
-    MemFill32_0209561c(worker->records, 0, worker->capacity * 0xC);
-    MemFill32_0209561c(worker->workerRecords, 0, worker->capacity * 0xC);
+    MI_CpuFill8(worker->records, 0, worker->capacity * 0xC);
+    MI_CpuFill8(worker->workerRecords, 0, worker->capacity * 0xC);
     scratchRecord =
         (u32)AllocWorkerBufferAligned((struct Data_AllocWorkerBufferAligned_arg0 *)worker, 0xC);
     worker->field_98 = scratchRecord;
-    MemFill32_0209561c(scratchRecord, 0, 0xCU);
+    MI_CpuFill8(scratchRecord, 0, 0xCU);
     worker->field_a4 = 0;
     worker->indices = (u32 *)AllocWorkerBufferAligned(
         (struct Data_AllocWorkerBufferAligned_arg0 *)worker, worker->capacity * 4);
@@ -213,8 +213,8 @@ extern "C" void InitializeWorkerStorage(
         (struct Data_AllocWorkerBufferAligned_arg0 *)worker, (s32)worker->capacity);
     worker->field_31d4 = (u32)AllocWorkerBufferAligned(
         (struct Data_AllocWorkerBufferAligned_arg0 *)worker, (s32)worker->capacity);
-    MemFill32_0209561c(worker->field_84, 0, worker->capacity);
-    MemFill32_0209561c(worker->field_31d4, 0, worker->capacity);
+    MI_CpuFill8(worker->field_84, 0, worker->capacity);
+    MI_CpuFill8(worker->field_31d4, 0, worker->capacity);
     bytesPerEntry = worker->entrySize;
     if (bytesPerEntry != 0) {
       bufferSize = worker->capacity * bytesPerEntry;
@@ -222,13 +222,13 @@ extern "C" void InitializeWorkerStorage(
           (struct Data_AllocWorkerBufferAligned_arg0 *)worker, bufferSize);
       worker->field_31d8 = (u32)AllocWorkerBufferAligned(
           (struct Data_AllocWorkerBufferAligned_arg0 *)worker, bufferSize);
-      MemFill32_0209561c(worker->field_88, 0, (u32)bufferSize);
-      MemFill32_0209561c(worker->field_31d8, 0, (u32)bufferSize);
+      MI_CpuFill8(worker->field_88, 0, (u32)bufferSize);
+      MI_CpuFill8(worker->field_31d8, 0, (u32)bufferSize);
     }
     activeRecord =
         (u32)AllocWorkerBufferAligned((struct Data_AllocWorkerBufferAligned_arg0 *)worker, 0xC);
     worker->field_90 = activeRecord;
-    MemFill32_0209561c(activeRecord, 0, 0xCU);
+    MI_CpuFill8(activeRecord, 0, 0xCU);
     worker->field_9c = 0;
     worker->field_a0 = 0;
     allocateInto(worker, worker->field_94);

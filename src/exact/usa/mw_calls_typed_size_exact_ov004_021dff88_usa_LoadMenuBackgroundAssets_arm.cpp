@@ -15,6 +15,9 @@
 #define CopyTilemapRectangle target_0200906c
 #define CallLoadCanvasTextScreen target_02043688
 #define SetBackgroundControlValue target_02043aa0
+#define gPalettes target_021a0a6c
+#define gBgLayers target_021a0ad0
+#define gSaveManager target_021a2d24
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadTwoResources target_0200136c
 #define SetSceneLayerParams target_02008ddc
@@ -29,10 +32,10 @@ typedef unsigned u32;
 typedef unsigned short u16;
 extern "C" {
 extern u8 target_020ca010[];
-extern u8 target_021a0a6c[];
-extern u8 target_021a0ad0[];
+extern u8 gPalettes[];
+extern u8 gBgLayers[];
 extern u8 gMessageBank[];
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 extern u8 target_021f0db8[];
 extern u8 target_021f0dc8[];
 extern u8 target_021f0ddc[];
@@ -84,9 +87,9 @@ void DrawMenuStorageOptions(u8 *, int);
 }
 
 extern "C" void LoadMenuBackgroundAssets(u8 *s, int mode) {
-  u8 *palettes = target_021a0a6c;
-  u8 *layers = target_021a0ad0;
-  u8 *state = target_021a2d24;
+  u8 *palettes = gPalettes;
+  u8 *layers = gBgLayers;
+  u8 *state = gSaveManager;
   s32 pageIndex;
   s32 row;
   u32 rowHeight;

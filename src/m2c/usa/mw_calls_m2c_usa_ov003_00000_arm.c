@@ -8,6 +8,7 @@
 #define SetSceneDirtyFlag target_020022b0
 #define InitializeCalendarScene target_021de7e4
 #define ShutdownCalendarScene target_021def6c
+#define gEditLock target_021a2c24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,7 +19,7 @@ typedef unsigned char u8;
  SetSceneDirtyFlag();
  InitializeCalendarScene();
  ShutdownCalendarScene();
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern s32 target_021a2cbc;
 
 void CallShutdownCalendarScene(void) {
@@ -37,7 +38,7 @@ void RequestSceneModeForSelection(void *arg0) {
     switch (target_021a2cbc) {
     case 0:
         RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 3);
-        target_021a2c24 = 0;
+        gEditLock = 0;
         return;
     case 1:
         RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 0x1F);

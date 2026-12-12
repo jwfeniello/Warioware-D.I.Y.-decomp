@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateScrollingArrangementScore ov018_021f4e44_usa_UpdateScrollingArrangementScore
 #define gMusicSong target_021a2c1c
-#define IsArrangementMode1 target_021f7940
+#define IsArrangementPlaying target_021f7940
 #define SetControlVisibility target_0200ea20
-#define IsArrangementMode5 target_021f7928
+#define gScreens target_020c94f4
+#define IsArrangementHighlighting target_021f7928
 #define SetSpriteAnimationIndex target_0200aa2c
-#define UpdateTrackPlayMarker target_021f706c
+#define UpdateTrackNoteIndicator target_021f706c
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music.h"
@@ -22,20 +23,20 @@ extern const Marks target_021fefb0;    /* initial marker x per lane */
 extern const short target_021fef9c[];  /* first animation per lane */
 extern const int target_021fefbc[];    /* x offset per step of a beat */
 extern MusicSong *gMusicSong;
-extern u8 target_020c94f4[];
-int IsArrangementMode1(u8 *);
-int IsArrangementMode5(u8 *);
+extern u8 gScreens[];
+int IsArrangementPlaying(u8 *);
+int IsArrangementHighlighting(u8 *);
 void SetSpriteAnimationIndex(void *, short);
 void SetControlVisibility(void *, int);
-void UpdateTrackPlayMarker(u8 *, int, short, int);
+void UpdateTrackNoteIndicator(u8 *, int, short, int);
 }
 
 #define INT_AT(o) (*(int *)(scene + (o)))
 #define SHORT_AT(o) (*(short *)(scene + (o)))
-#define scroll (*(int *)(target_020c94f4 + 0x1f4))
+#define scroll (*(int *)(gScreens + 0x1f4))
 /* Patterns in the arrangement: the played count in mode 1, else all slots. */
 #define PATTERN_COUNT(scene) \
-  (IsArrangementMode1(scene) ? (u8)gMusicSong->pattern_count : (u8)gMusicSong->pattern_slots)
+  (IsArrangementPlaying(scene) ? (u8)gMusicSong->pattern_count : (u8)gMusicSong->pattern_slots)
 
 #define PATTERN_TIME 0xf0000  /* playback time units per pattern */
 #define PATTERN_WIDTH 192     /* pixels per pattern (8 beats of 24) */
@@ -60,7 +61,7 @@ extern "C" void UpdateScrollingArrangementScore(u8 *scene) {
   if (next >= PATTERN_COUNT(scene))
     next = 0;
   int prev = bar - 1;
-  if (IsArrangementMode1(scene) || IsArrangementMode5(scene)) {
+  if (IsArrangementPlaying(scene) || IsArrangementHighlighting(scene)) {
     if (prev < 0)
       prev = (u8)gMusicSong->pattern_count - 1;
     if (prev <= 0)
@@ -137,5 +138,5 @@ extern "C" void UpdateScrollingArrangementScore(u8 *scene) {
     if ((scene + (i + 11) * 368)[0xceb4] & 8)
       active = 1;
   for (int i = 0; i < LANES; ++i)
-    UpdateTrackPlayMarker(scene, i, marks.lane[i], active);
+    UpdateTrackNoteIndicator(scene, i, marks.lane[i], active);
 }

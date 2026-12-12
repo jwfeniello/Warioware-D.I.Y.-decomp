@@ -2,19 +2,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMicrogameRuntime_01ff9bc0 itcm_01ff9bc0_usa_m2c_sweep_sp2p4_byte_s
 #define ConstructMicrogameRandom target_01ff8000
-#define ConstructFadeState target_020346c0
+#define ConstructTempoTiming target_020346c0
 #define ConstructArrayElements target_020b5f70
-#define ResetMicrogameObject target_01ff90cc
-#define DoNothing_01ff90e0 target_01ff90e0
+#define ConstructMicrogameObject target_01ff90cc
+#define DestructMicrogameObject target_01ff90e0
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
 void ConstructMicrogameRandom(RandomState *random, int seed);
-void ConstructFadeState(int *timing);
+void ConstructTempoTiming(int *timing);
 void ConstructArrayElements(void *array, int count, int size, void *construct, void *destruct);
 /* The MicrogameObject constructor and (empty) destructor. */
-extern int ResetMicrogameObject;
-extern int DoNothing_01ff90e0;
+extern int ConstructMicrogameObject;
+extern int DestructMicrogameObject;
 
 /* Constructor of MicrogameRuntime: builds the tempo timing block, the 15
  * objects and the random generator, then sets the defaults: no game or
@@ -22,9 +22,9 @@ extern int DoNothing_01ff90e0;
 MicrogameRuntime *ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *runtime) {
     int slot;
 
-    ConstructFadeState(runtime->clock);
+    ConstructTempoTiming(runtime->clock);
     ConstructArrayElements(runtime->objects, MICROGAME_OBJECTS, sizeof(MicrogameObject),
-                           &ResetMicrogameObject, &DoNothing_01ff90e0);
+                           &ConstructMicrogameObject, &DestructMicrogameObject);
     ConstructMicrogameRandom(&runtime->random, 0);
     slot = 0;
     runtime->game = 0;

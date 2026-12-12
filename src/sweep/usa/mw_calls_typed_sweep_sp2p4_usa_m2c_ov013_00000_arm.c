@@ -13,8 +13,8 @@
 #define DestructImageBufferC target_02008c44
 #define InitCallbackWidget target_02011bc0
 #define ConstructListControl target_02011f90
-#define ConstructFadeState target_020346c0
-#define ConstructSceneBaseControls target_02035084
+#define ConstructTempoTiming target_020346c0
+#define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
 #define ConstructSceneMenuControls target_0203a888
 #define ConstructSceneTextWidget target_02045d24
@@ -40,8 +40,8 @@ typedef s32 M2C_UNK;
  InitCallbackWidget();
  ConstructListControl();
  DestructWidget_02012898();
- ConstructFadeState();
- ConstructSceneBaseControls();
+ ConstructTempoTiming();
+ ConstructSceneBase();
  ConstructPromptSprite();
  ConstructSceneMenuControls();
  ConstructSceneTextWidget();
@@ -56,7 +56,7 @@ extern M2C_UNK target_021e3948;
 
 void * ConstructMusicArrangeScene(void *arg0) {
     ConstructResourceHandle(arg0 + 0x1864C);
-    ConstructSceneBaseControls(arg0, &target_021e358c);
+    ConstructSceneBase(arg0, &target_021e358c);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3878;
     M2C_FIELD(arg0, M2C_UNK **, 0x1864C) = &target_021e3948;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e38d8;
@@ -94,7 +94,7 @@ void * ConstructMusicArrangeScene(void *arg0) {
     ConstructSceneTextWidget(arg0 + 0xC8DC);
     InitPromptSprite(arg0 + 0xCCCC);
     ConstructSceneMenuControls(arg0 + 0xCFD8);
-    ConstructFadeState(arg0 + 0x1862C);
+    ConstructTempoTiming(arg0 + 0x1862C);
     M2C_FIELD(arg0, s32 *, 0x24C8) = 0;
     M2C_FIELD(arg0, s32 *, 0x24CC) = 0;
     M2C_FIELD(arg0, s32 *, 0x24D0) = 0;

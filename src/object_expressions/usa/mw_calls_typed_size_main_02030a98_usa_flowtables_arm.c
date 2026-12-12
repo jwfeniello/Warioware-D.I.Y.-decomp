@@ -1,23 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AnyMicrogameObjectHasRule main_02030a98_usa_flowtables
-#define CountActiveRuleEntries target_0202de40
+#define HasAnyMicrogameObject main_02030a98_usa_flowtables
+#define CountRuleActions target_0202de40
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame.h"
+
 typedef int s32;
 
-s32 CountActiveRuleEntries(s32);
+s32 CountRuleActions(s32);  /* actions of a packed rule */
 
-s32 AnyMicrogameObjectHasRule(s32 arg0) {
-    s32 var_r6;
+/* Returns 1 when any of the 15 objects has a start rule (an action in its
+ * rule 0), that is when the game has an object. The address is computed in
+ * ints, as generated. */
+s32 HasAnyMicrogameObject(s32 game) {
+    s32 object;
 
-    var_r6 = 0;
-    while (var_r6 < 0xF) {
-        if (CountActiveRuleEntries((var_r6 * 0x2D0) + (arg0 + 0xBB89)) != 0) {
+    object = 0;
+    while (object < 15) {
+        if (CountRuleActions((object * GAME_RULES_PER_OBJECT) + (game + GAME_RULES)) != 0) {
             return 1;
         }
-        var_r6 += 1;
+        object += 1;
     }
     return 0;
 }
-

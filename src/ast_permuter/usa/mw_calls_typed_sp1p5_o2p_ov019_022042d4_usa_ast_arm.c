@@ -2,51 +2,64 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshEditorFrameButtons ov019_022042d4_usa_ast
 #define SetEntryAnimation target_02011960
+#define GetObjectArtFrameCount target_02031458
+#define gSaveManagerHigh target_021cad24
 #define GetSpriteTileNumber target_0200aa84
-#define GetObjectAnimationByte16 target_02031458
-#define FillBufferRange target_01ff8398
-#define CopyTilesWithDefault target_01ff87cc
+#define FillCanvas target_01ff8398
+#define QueueCanvasToVram target_01ff87cc
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
+/* WarioWare D.I.Y., ARM946E-S. */
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/microgame_editor.h"
 
-extern M2C_UNK target_021cad24;
-s32 GetSpriteTileNumber(void *);
-s32 GetObjectAnimationByte16(s32, s32, s32);
-void FillBufferRange(void *, s32);
-void CopyTilesWithDefault(void *, s32, s32);
-void SetControlVisibility(void *, s32);
-void SetEntryAnimation(void *, s32, s32);
+extern s32 gSaveManagerHigh;
+s32 GetSpriteTileNumber(void *image);
+s32 GetObjectArtFrameCount(s32 game, s32 object, s32 art);
+void FillCanvas(CanvasSurface *, s32 colour);
+void QueueCanvasToVram(CanvasSurface *, s32 target, s32 offset);
+void SetControlVisibility(EditorControl *, s32 visible);
+void SetEntryAnimation(EditorControl *, s32, s32 animation);
 
-void RefreshEditorFrameButtons(void *arg0, s32 arg1)
+/* The edited game, read from data_021cad24 + 0xB2C as the retail
+ * relocation does (the same word as CurrentGame, 021cb850). */
+#define EDITED_GAME (*((s32 *) (((u8 *) (&gSaveManagerHigh)) + 0xB2C)))
+#define FRAME_BUTTONS 4
+#define FRAME_UNUSED_ANIMATION 8
+
+/* Clears images2848[2] (colour 1) and copies it into the sprite tiles of
+ * objectInfoControls[10] (sub OBJ); clears panelFE28's time; shows the
+ * marker controlsFF00[5] with animation `marker`; gives the four frame
+ * buttons controlsFF00[6]-[9] animation 0 for the frames the chosen art
+ * has (GetObjectArtFrameCount is its frame count) and 8 for the others;
+ * shows artSpeed on controlsFF00[10]. */
+void RefreshEditorFrameButtons(MicrogameEditor *editor, s32 marker)
 {
-  s32 temp_r8;
-  s32 var_r2;
-  s32 var_r9;
-  FillBufferRange(arg0 + 0x2898, 1);
-  CopyTilesWithDefault(arg0 + 0x2898, 0x28, GetSpriteTileNumber(arg0 + 0xE8D0) << 7);
-  *((s32 *) (((u8 *) arg0) + 0xFE34)) = 0;
-  SetEntryAnimation(arg0 + 0x10630, 0, arg1);
-  SetControlVisibility(arg0 + 0x10630, 1);
-  temp_r8 = GetObjectAnimationByte16(*((s32 *) (((u8 *) (&target_021cad24)) + 0xB2C)), *((s32 *) (((u8 *) arg0) + 0x2B768)), *((s32 *) (((u8 *) arg0) + 0x2B818)));
-  var_r9 = 0;
+  s32 frameCount;
+  s32 animation;
+  s32 frame;
+  FillCanvas((CanvasSurface *) editor->images2848[2], 1);
+  QueueCanvasToVram((CanvasSurface *) editor->images2848[2], GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ,
+                       GetSpriteTileNumber(editor->objectInfoControls[10].image) << 7);
+  editor->panelFE28.time = 0;
+  SetEntryAnimation(&editor->controlsFF00[5], 0, marker);
+  SetControlVisibility(&editor->controlsFF00[5], 1);
+  frameCount = GetObjectArtFrameCount(EDITED_GAME, editor->object, editor->chosenArt);
+  frame = 0;
   do
   {
-    if (var_r9 < temp_r8)
+    if (frame < frameCount)
     {
-      var_r2 = 0;
+      animation = 0;
     }
     else
     {
-      var_r2 = 8;
+      animation = FRAME_UNUSED_ANIMATION;
     }
-    SetEntryAnimation((void *) (((var_r9 + 6) * 0x170) + ((s32) (arg0 + 0xFF00))), 0, var_r2);
-    var_r9 += 1;
+    SetEntryAnimation(&editor->controlsFF00[frame + 6], 0, animation);
+    frame += 1;
   }
-  while (var_r9 < 4);
-  SetEntryAnimation(arg0 + 0x10D60, 0, *((s32 *) (((u8 *) arg0) + 0x2B7FC)));
+  while (frame < FRAME_BUTTONS);
+  SetEntryAnimation(&editor->controlsFF00[10], 0, editor->artSpeed);
 }
-

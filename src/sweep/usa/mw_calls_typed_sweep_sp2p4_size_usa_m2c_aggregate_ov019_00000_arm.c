@@ -4,6 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define RestartMicrogameRuntime target_01ff9d5c
 #define PositionObjectSpriteOverlays target_02033068
+#define gNoCallback target_020bfc00
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
@@ -13,7 +14,7 @@ typedef s32 M2C_UNK;
 M2C_UNK RestartMicrogameRuntime();
 M2C_UNK SetControlVisibility();
 M2C_UNK PositionObjectSpriteOverlays();
-extern EditorCallback target_020bfc00;   /* the empty callback */
+extern EditorCallback gNoCallback;   /* the empty callback */
 
 /* Restarts the preview runtime, repositions the overlays of every object
  * sprite on the stage display, hides control 6 of the group at 0x6488, shows
@@ -37,5 +38,5 @@ void ResetEditorPreviewControls(MicrogameEditor *editor) {
     }
     SetControlVisibility(&editor->firstTabPanel, showFirstTab);
     editor->control.flags = (u8) (editor->control.flags & ~CONTROL_BUSY);
-    editor->control.onFinish = target_020bfc00;
+    editor->control.onFinish = gNoCallback;
 }

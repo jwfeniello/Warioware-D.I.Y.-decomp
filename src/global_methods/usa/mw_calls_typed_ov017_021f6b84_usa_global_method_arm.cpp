@@ -5,121 +5,138 @@
 #define DestructWidget_02012898 target_02012898
 #define DestructWidgetList_02012908 target_02012908_a1
 #define DestructImageBufferC target_02008c44_a1
-#define gMessageBank target_021a2760
 #define DestroySoundHandle target_02005b70_a1
 #define DestructImageBuffer target_01ff81fc_a1
-#define FreeHeapLocked target_0200274c_a1
+#define gMessageBank target_021a2760
+#define DestructSceneBase target_0203553c_a2
 #define DestructMenuWidget target_0203aa6c_a1
+#define FreeHeapLocked target_0200274c_a1
 #define DestroyMemberAt20 target_0200cd04_a1
 #define DestructTextPanel target_02046c20_a1
-#define DestructSceneControlBaseMembers target_0203553c_a2
 #define DestroySceneObject target_02045da8_a1
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/graphics_editor.h"
 
-typedef unsigned int uint;
-typedef unsigned int undefined4;
-extern "C" M2C_UNK ** target_02012908(...);
-extern "C" M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
-extern "C" s32 ** DestructMenuWidget(s32 **);
-extern "C" s32 FreeHeapLocked(s32);
-extern "C" s32 DestroySoundHandle(s32);
-extern "C" s32 DestroyMemberAt20(s32);
+/* Member destructors. Those passed to DestroyArray(array, count, size,
+ * destructor) are declared a second time under their plain link name. */
+extern "C" void *target_02012908(...);        /* DestructWidgetList_02012908 */
+extern "C" void *DestructWidgetList_02012908(GraphicsWidgetList *);
+extern "C" s32 **DestructMenuWidget(void *);
+extern "C" s32 FreeHeapLocked(void *);
+extern "C" s32 DestroySoundHandle(GraphicsSound *);
+extern "C" s32 DestroyMemberAt20(void *);
 extern "C" s32 DestructWidget_02012898(...);
-extern "C" s32 target_02012898_a1(s32);
-extern "C" u32 * target_01ff81fc(...);
-extern "C" u32 * DestructImageBuffer(u32 *);
-extern "C" u32 * DestructImageBufferC(u32 *);
-extern "C" u32 * DestructTextPanel(u32 *);
-extern "C" u8 target_02205888[];
-extern "C" u8 target_022059f8[];
-extern "C" u8 target_02205a58[];
-extern "C" u8 target_02205ac8[];
-extern "C" void * DestructSceneControlBaseMembers(void *, void *);
-extern "C" void ** DestroySceneObject(void **);
+extern "C" s32 target_02012898_a1(GraphicsWidget *); /* DestructWidget_02012898 */
+extern "C" u32 *target_01ff81fc(...);          /* DestructImageBuffer */
+extern "C" u32 *DestructImageBuffer(GraphicsSurface *);
+extern "C" u32 *DestructImageBufferC(GraphicsImageC *);
+extern "C" u32 *DestructTextPanel(void *);
+extern "C" u8 target_02205888[]; /* passed to DestructSceneBase */
+extern "C" u8 target_022059f8[]; /* vtable at 0 */
+extern "C" u8 target_02205a58[]; /* vtable of the scene's control at 0x38 */
+extern "C" u8 target_02205ac8[]; /* vtable at 0x1B230 */
+extern "C" void *DestructSceneBase(void *, void *);
+extern "C" void **DestroySceneObject(void *);
 extern "C" void DestroyArray(void *, s32, s32, void *);
+/* The same functions under their plain link names. Not used here: the
+ * native port build turns each alias (target_..._aN) into its plain name
+ * and drops the alias declarations, so the calls need these. */
+/* DestroyArray, variadic: the destructors passed to it have different types. */
+extern "C" void target_020b6020(...);
+extern "C" u32 *target_02008c44(GraphicsImageC *); /* DestructImageBufferC */
+extern "C" s32 target_02005b70(GraphicsSound *); /* DestroySoundHandle */
+extern "C" void *target_0203553c(void *, void *); /* DestructSceneBase */
+extern "C" s32 **target_0203aa6c(void *); /* DestructMenuWidget */
+extern "C" s32 target_0200274c(void *); /* FreeHeapLocked */
+extern "C" s32 target_0200cd04(void *); /* DestroyMemberAt20 */
+extern "C" u32 *target_02046c20(void *); /* DestructTextPanel */
+extern "C" void **target_02045da8(void *); /* DestroySceneObject */
 
+/* The message bank object (021a2760); method_0200c390 unloads a bank. */
 struct Object_021a2760 {
     void method_0200c390(s32);
 };
 extern "C" Object_021a2760 gMessageBank;
-extern "C" void * DestructGraphicsEditorPanel_021f6b84(void *arg0)
 
+/* Frees a heap block and clears the pointer. */
+#define FREE_BLOCK(field) \
+  if ((field) != 0) { \
+    FreeHeapLocked(field); \
+    (field) = 0; \
+  }
+
+/* Destructor of the object screen: installs the class's vtables, frees the
+ * heap blocks, unloads message banks 0x10, 0x11, 0xE and 0xF, then
+ * destroys every member in reverse order and the scene base. */
+extern "C" void * DestructGraphicsEditorPanel_021f6b84(GraphicsObjectMenu *menu)
 {
-  *(undefined4 *)arg0 = ((u32)target_022059f8);
-  *(undefined4 *)((int)((u8 *)arg0) + 0x1b230) = ((u32)target_02205ac8);
-  *(undefined4 *)((int)((u8 *)arg0) + 0x38) = ((u32)target_02205a58);
-  if (*(int *)((int)((u8 *)arg0) + 0x24c8) != 0) {
-    FreeHeapLocked(*(int *)((int)((u8 *)arg0) + 0x24c8));
-    *(undefined4 *)((int)((u8 *)arg0) + 0x24c8) = 0;
-  }
-  if (*(int *)((int)((u8 *)arg0) + 0x24cc) != 0) {
-    FreeHeapLocked(*(int *)((int)((u8 *)arg0) + 0x24cc));
-    *(undefined4 *)((int)((u8 *)arg0) + 0x24cc) = 0;
-  }
+  menu->vtable = target_022059f8;
+  menu->vtable1B230 = target_02205ac8;
+  menu->vtable38 = target_02205a58;
+  FREE_BLOCK(menu->heap24C8);
+  FREE_BLOCK(menu->heap24CC);
   gMessageBank.method_0200c390((s32)(0x10));
   gMessageBank.method_0200c390((s32)(0x11));
   gMessageBank.method_0200c390((s32)(0xe));
   gMessageBank.method_0200c390((s32)(0xf));
-  DestructMenuWidget((int **)((int)((u8 *)arg0) + 0xfbd8));
-  DestructTextPanel((uint *)((int)((u8 *)arg0) + 0xf8b4));
-  DestroySoundHandle((int)((u8 *)arg0) + 0xf898);
-  DestroyMemberAt20((int)((u8 *)arg0) + 0xf7fc);
-  DestroySceneObject((void **)((int)((u8 *)arg0) + 0xf3e8));
-  target_02012898_a1((int)((u8 *)arg0) + 0xf278);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xf108),1,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xf030));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xd930),0x10,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xd370),4,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xcdb0),4,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xc7f0),4,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xc490),4,0xd8,target_02012908);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xc3b8));
-  target_02012898_a1((int)((u8 *)arg0) + 0xc248);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xbc88),4,0x170,DestructWidget_02012898);
-  target_02012898_a1((int)((u8 *)arg0) + 0xbb18);
-  target_02012898_a1((int)((u8 *)arg0) + 0xb9a8);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xb3e8),4,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xb088),4,0xd8,target_02012908);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xafb0));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xa9f0),4,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xa918));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xa358),4,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xa280));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x9fa0),2,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x9ec8));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x9be8),2,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x9b10));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x99a0),1,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x98c8));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x9028),6,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x8f50));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x8b00),3,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x8a28));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x8018),7,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x7f40));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x6840),0x10,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x6768));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x3688),0x22,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x35b0));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x2750),10,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x2678));
-  DestroySoundHandle((int)((u8 *)arg0) + 0x2670);
-  DestroySoundHandle((int)((u8 *)arg0) + 0x2668);
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x2654));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x2640));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x262c));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x2618));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x2604));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x25f0));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x25c8));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x25a0));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x2500),4,0x28,target_01ff81fc);
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x24d8));
-  DestructSceneControlBaseMembers(arg0,(void *)((u32)target_02205888));
-  return arg0;
+  DestructMenuWidget(&menu->nameEditor);
+  DestructTextPanel(menu->promptSprite);
+  DestroySoundHandle(&menu->fadeSound);
+  DestroyMemberAt20(menu->fadeControl + 0x24);
+  DestroySceneObject(menu->textWidget);
+  target_02012898_a1(&menu->widgetF278);
+  DestroyArray(&menu->sizeIcon, 1, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->sizeIconList);
+  DestroyArray(menu->frameMarks, 0x10, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->animationPreviewSprites, 4, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->widgetsCDB0, 4, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->widgetsC7F0, 4, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->listsC490, 4, 0xd8, target_02012908);
+  DestructWidgetList_02012908(&menu->listC3B8);
+  target_02012898_a1(&menu->previewSpeedIcon);
+  DestroyArray(menu->previewFrameNumbers, 4, 0x170, DestructWidget_02012898);
+  target_02012898_a1(&menu->widgetBB18);
+  target_02012898_a1(&menu->previewSizeIcon);
+  DestroyArray(menu->previewFrameSprites, 4, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->previewFrames, 4, 0xd8, target_02012908);
+  DestructWidgetList_02012908(&menu->previewList);
+  DestroyArray(menu->digits, 4, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->digitList);
+  DestroyArray(menu->costWidgets, 4, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->costList);
+  DestroyArray(menu->framePanelWidgets, 2, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->framePanel);
+  DestroyArray(menu->sourceNameWidgets, 2, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->sourceNameList);
+  DestroyArray(&menu->modeIcon, 1, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->modeIconList);
+  DestroyArray(menu->slideWidgets, 6, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->slidePanel);
+  DestroyArray(menu->resizeWidgets, 3, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->resizePanel);
+  DestroyArray(menu->sizePickerWidgets, 7, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->sizePickerList);
+  DestroyArray(menu->objectWidgets, 0x10, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->objectList);
+  DestroyArray(menu->animationWidgets, 0x22, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->animationList);
+  DestroyArray(menu->menuButtons, 10, 0x170, DestructWidget_02012898);
+  DestructWidgetList_02012908(&menu->menuList);
+  DestroySoundHandle(&menu->dragSound);
+  DestroySoundHandle(&menu->soundEffects);
+  DestructImageBufferC(&menu->tilemaps[5]);
+  DestructImageBufferC(&menu->tilemaps[4]);
+  DestructImageBufferC(&menu->tilemaps[3]);
+  DestructImageBufferC(&menu->tilemaps[2]);
+  DestructImageBufferC(&menu->tilemaps[1]);
+  DestructImageBufferC(&menu->tilemaps[0]);
+  DestructImageBuffer(&menu->images25A0[1]);
+  DestructImageBuffer(&menu->images25A0[0]);
+  DestroyArray(menu->animationPreviews, 4, 0x28, target_01ff81fc);
+  DestructImageBuffer(&menu->promptImage);
+  DestructSceneBase(menu, target_02205888);
+  return menu;
 }
-

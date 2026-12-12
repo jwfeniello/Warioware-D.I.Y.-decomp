@@ -5,24 +5,32 @@
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 extern "C" {
-extern const u8 target_0220ad1c[];
-void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
-    MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+/* Layout records of songSettings (same format as the table at 0220b5dc). */
+extern const ArrangementLayout target_0220ad1c[];
+void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(MusicWidget *, int),
+    MoveWidgetToAbsolutePositionAlt(MusicWidget *, int, int, int, int);
 }
 
-extern "C" void ResetPanelCursorPositions(u8 *scene) {
+#define ANIM_MARKER_OFF 0xAE /* widgetsCE94[10] */
+
+/* Undoes RestoreSoundControlGrid: clears gridFlags[0], [1] and [3], gives
+ * widgetsCE94[10] animation 0xAE at y 110, hides widgetsA90C[3], and
+ * slides songSettings[1] back to its layout position and widgetsA90C[2]
+ * 32 px below it. */
+extern "C" void ResetPanelCursorPositions(ArrangementScene *scene) {
   short y;
   short x;
 
-  (*(signed char *)(scene + 0x1C5D0)) = 0;
-  (*(signed char *)(scene + 0x1C5D1)) = 0;
-  (*(signed char *)(scene + 0x1C5D3)) = 0;
-  SetSpriteAnimationIndex(scene + 0xDDBC, 0xAE);
-  (*(short *)(scene + 0xDD0A)) = 0x6E;
-  SetControlVisibility(scene + 0xAD5C, 0);
-  y = (*(short *)(target_0220ad1c + 0x44));
-  x = (*(short *)(target_0220ad1c + 0x42));
-  MoveWidgetToAbsolutePositionAlt(scene + 0xABEC, x, (short)(y + 0x20), 8U, 4U);
-  MoveWidgetToAbsolutePositionAlt(scene + 0xB114, x, y, 8U, 4U);
+  scene->gridFlags[0] = 0;
+  scene->gridFlags[1] = 0;
+  scene->gridFlags[3] = 0;
+  SetSpriteAnimationIndex(scene->widgetsCE94[10].image, ANIM_MARKER_OFF);
+  scene->widgetsCE94[10].y = 110;
+  SetControlVisibility(&scene->widgetsA90C[3], 0);
+  y = target_0220ad1c[1].y;
+  x = target_0220ad1c[1].x;
+  MoveWidgetToAbsolutePositionAlt(&scene->widgetsA90C[2], x, (short)(y + 32), 8, 4);
+  MoveWidgetToAbsolutePositionAlt(&scene->songSettings[1], x, y, 8, 4);
 }

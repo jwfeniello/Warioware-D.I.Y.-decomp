@@ -1,20 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsSpecialRoundMode ov020_021e4d1c_usa_typed_bounded
+#define HasLevelUps ov020_021e4d1c_usa_typed_bounded
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/microgame_play.h"
 
-extern u8 target_021a2c38[];
-extern u8 target_021a2c80[];
-
-int  IsSpecialRoundMode()
+/* True in PLAY_MODE_SETS with gPlayRoundRule 0-4: the sessions where the
+ * end of a boss game leads to the level-up screen (FinishTimedSceneRound). */
+int HasLevelUps(MicrogamePlay *play)
 {
-  int result; 
+  int result;
 
-  if ( (*(u32 *)target_021a2c38) != 2 )
+  if (gPlayMode != PLAY_MODE_SETS)
     return 0;
-  switch ( (*(u32 *)target_021a2c80) )
+  switch (gPlayRoundRule)
   {
     case 0:
     case 1:
@@ -29,4 +27,3 @@ int  IsSpecialRoundMode()
   }
   return result;
 }
-

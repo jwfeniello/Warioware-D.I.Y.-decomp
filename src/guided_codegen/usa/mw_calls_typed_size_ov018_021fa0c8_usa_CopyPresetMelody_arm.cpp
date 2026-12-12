@@ -1,40 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyPresetMelody ov018_021fa0c8_usa_CopyPresetMelody
 /* NAMES END */
-typedef unsigned char u8;
 typedef signed char s8;
-struct Preset {
-  u8 inst, volume, flags, rhythm;
-  s8 notes[32];
-};
-struct Bar {
-  s8 notes[5][32];
-  u8 pad[96], volume[5], pad2[5], inst[5], tail[5];
-};
-struct Scene {
-  u8 pad[0x350e], scale, count, mode;
-  s8 seq[8], bass, lo, hi;
-  u8 gap[104];
-  Preset *melodies, *basses;
-};
-inline s8 minNote(s8 a, s8 b) { return a < b ? a : b; }
+#include "wwdiy/music_editor.h"
+/* The preset, re-read through the panel at each use; a local pointer to
+ * it compiles differently. */
+#define PRESET (panel->melodyPresets[panel->melodyRhythms[0]])
 inline s8 maxNote(s8 a, s8 b) { return a >= b ? a : b; }
 
-extern "C" void CopyPresetMelody(Scene *s, Bar *out) {
-  s->lo = 24;
-  s->hi = 0;
-  for (int bar = 0; bar < (int(unsigned(s->count) >> 2)); ++bar) {
-    out[bar].volume[0] = s->melodies[s->seq[0]].volume;
-    out[bar].inst[0] = s->melodies[s->seq[0]].inst;
-    for (int i = 0; i < 32; ++i) {
-      out[bar].notes[0][i] = s->melodies[s->seq[0]].notes[i];
-      if (s->melodies[s->seq[0]].notes[i] != -1) {
-        s8 left = s->lo;
-        s8 n = s->melodies[s->seq[0]].notes[i];
-        if (left > n)
-          left = n;
-        s->lo = left;
-        s->hi = maxNote(s->hi, s->melodies[s->seq[0]].notes[i]);
+/* Style 5: resets lowestNote / highestNote, then copies preset
+ * melodyRhythms[0] of melodyPresets (volume, instrument and notes) into
+ * track 0 of each generated pattern and widens lowestNote / highestNote to
+ * its notes. */
+extern "C" void CopyPresetMelody(SongGeneratorPanel *panel, MusicPattern *patterns) {
+  panel->lowestNote = 24;
+  panel->highestNote = 0;
+  for (int bar = 0; bar < panel->chordCount / 4; ++bar) {
+    patterns[bar].volume[0] = PRESET.volume;
+    patterns[bar].instrument[0] = PRESET.instrument;
+    for (int i = 0; i < MUSIC_STEPS; ++i) {
+      patterns[bar].notes[0][i] = PRESET.notes[i];
+      if (PRESET.notes[i] != -1) {
+        s8 lowest = panel->lowestNote;
+        s8 note = PRESET.notes[i];
+        if (lowest > note)
+          lowest = note;
+        panel->lowestNote = lowest;
+        panel->highestNote = maxNote(panel->highestNote, PRESET.notes[i]);
       }
     }
   }

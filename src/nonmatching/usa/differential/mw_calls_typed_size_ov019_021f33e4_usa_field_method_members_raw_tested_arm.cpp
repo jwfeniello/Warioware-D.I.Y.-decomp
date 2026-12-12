@@ -1,16 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyClampedBufferRange target_01ff8488
-#define CountPackedEntries target_0202de9c
+#define CountWinConditions target_0202de9c
 #define WriteRuleBits target_0202d610
-#define DrawRuleParameterText target_021f668c
+#define DrawWinConditionGroupText target_021f668c
 #define FreeTextStringBuffer target_0200c05c
-#define IsEditorModeAvailable target_02206698
-#define SetRect_0203734c target_0203734c
+#define IsWinConditionsLocked target_02206698
+#define NNS_G2dTextCanvasInit target_0203734c
+#define gSaveManagerHigh target_021cad24
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define InitTextStringBuffer target_0200c034
-#define DrawTextDefaultFont target_0208b098
+#define NNS_G2dCharCanvasInitForBG target_0208b098
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -22,18 +23,18 @@ typedef unsigned char byte;
 typedef unsigned char uchar;
 typedef unsigned char undefined1;
 extern "C" s32 FreeTextStringBuffer(...);
-extern "C" s32 CountPackedEntries(...);
-extern "C" s32 DrawRuleParameterText(...);
-extern "C" s32 IsEditorModeAvailable(...);
-extern "C" u32 * SetRect_0203734c(...);
+extern "C" s32 CountWinConditions(...);
+extern "C" s32 DrawWinConditionGroupText(...);
+extern "C" s32 IsWinConditionsLocked(...);
+extern "C" u32 * NNS_G2dTextCanvasInit(...);
 extern "C" u8 target_021a0a50[];
-extern "C" u8 target_021cad24[];
+extern "C" u8 gSaveManagerHigh[];
 extern "C" void InitCanvasSurface(...);
-extern "C" void FillBufferRange(...);
+extern "C" void FillCanvas(...);
 extern "C" void CopyClampedBufferRange(...);
 extern "C" void InitTextStringBuffer(...);
 extern "C" void WriteRuleBits(...);
-extern "C" void DrawTextDefaultFont(...);
+extern "C" void NNS_G2dCharCanvasInitForBG(...);
 
 struct Object_0200ea20 {
     void method_0200ea20(s32);
@@ -105,7 +106,7 @@ extern "C" void ov019_021f33e4_usa_field_method_members_raw(void *arg0,int arg1,
 code_r0x021f3468:
     iVar4 = 6;
     puVar6 = auStack_a4;
-    puVar7 = (uchar *)(owner->field_2b76c * 6 + (*(s32 *)(target_021cad24+0xb2c)) + 0xe5b9);
+    puVar7 = (uchar *)(owner->field_2b76c * 6 + (*(s32 *)(gSaveManagerHigh+0xb2c)) + 0xe5b9);
     do {
       iVar4 = iVar4 + -1;
       *puVar6 = *puVar7;
@@ -141,9 +142,9 @@ code_r0x021f3468:
   owner->field_2b868 = arg2;
   owner->field_1182a = (short)owner->field_2b858 * -8;
   owner->field_11a72 = (short)owner->field_2b858 * -8;
-  iVar4 = CountPackedEntries((int)auStack_a4);
+  iVar4 = CountWinConditions((int)auStack_a4);
   arg2_00 = iVar4 * 3 + 4;
-  if ((arg3 != 0) && (iVar1 = CountPackedEntries((int)auStack_a4), iVar1 < 6)) {
+  if ((arg3 != 0) && (iVar1 = CountWinConditions((int)auStack_a4), iVar1 < 6)) {
     arg2_00 = iVar4 * 3 + 8;
   }
   uVar2 = owner->field_2b864 + owner->field_2b868;
@@ -151,10 +152,10 @@ code_r0x021f3468:
     arg2_00 = uVar2;
   }
   InitCanvasSurface((void *)((int)((u8 *)arg0) + 0x2578),0x1c,arg2_00);
-  FillBufferRange((void *)((int)((u8 *)arg0) + 0x2578),0);
+  FillCanvas((void *)((int)((u8 *)arg0) + 0x2578),0);
   InitTextStringBuffer(auStack_74);
-  DrawTextDefaultFont((int)auStack_8c,owner->field_257c,0x1c,arg2_00,4);
-  SetRect_0203734c(auStack_9c,(int)auStack_8c,((u32)target_021a0a50),0,6);
+  NNS_G2dCharCanvasInitForBG((int)auStack_8c,owner->field_257c,0x1c,arg2_00,4);
+  NNS_G2dTextCanvasInit(auStack_9c,(int)auStack_8c,((u32)target_021a0a50),0,6);
   iVar1 = *(int *)((int)((u8 *)arg0) + 0x2b860);
   *(int *)((int)((u8 *)arg0) + 0x2b860) = iVar1 + 1;
   CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar1 * 0x380,owner->field_2504,0,0x380);
@@ -168,7 +169,7 @@ code_r0x021f3468:
   iVar9 = 0;
   do {
     iVar5 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-    iVar3 = DrawRuleParameterText(arg0,0,auStack_a4 + iVar9,(int *)0x0,0,0,'\0',(int *)0x0,(int *)0x0)
+    iVar3 = DrawWinConditionGroupText(arg0,0,auStack_a4 + iVar9,(int *)0x0,0,0,'\0',(int *)0x0,(int *)0x0)
     ;
     if (1 < iVar3) {
       iVar3 = *(int *)((int)((u8 *)arg0) + 0x2b860);
@@ -207,13 +208,13 @@ code_r0x021f3468:
         iVar1 = iVar1 + 0x170;
       }
       iStack_b0 = (iStack_b0 + 0x18) * 0x10000 >> 0x10;
-      DrawRuleParameterText(arg0,1,auStack_a4 + iVar9,(int *)auStack_9c,8,(iVar5 + 1) * 8 + 3,'\0',
+      DrawWinConditionGroupText(arg0,1,auStack_a4 + iVar9,(int *)auStack_9c,8,(iVar5 + 1) * 8 + 3,'\0',
                           (int *)0x0,(int *)0x0);
     }
     iVar9 = iVar9 + 1;
   } while (iVar9 < 6);
-  if (((arg3 != 0) && (iVar4 = CountPackedEntries((int)auStack_a4), iVar4 < 6)) &&
-     (iVar4 = IsEditorModeAvailable(arg0), iVar4 == 0)) {
+  if (((arg3 != 0) && (iVar4 = CountWinConditions((int)auStack_a4), iVar4 < 6)) &&
+     (iVar4 = IsWinConditionsLocked(arg0), iVar4 == 0)) {
     iVar4 = *(int *)((int)((u8 *)arg0) + 0x2b860);
     *(int *)((int)((u8 *)arg0) + 0x2b860) = iVar4 + 1;
     CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar4 * 0x380,owner->field_2504,0xa000,

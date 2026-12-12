@@ -3,26 +3,26 @@
 #define GetObjectFrameTileCount main_0203127c_usa_ast
 #define IsObjectSlotUsed target_02030964
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/microgame_engine.h"
 
-typedef unsigned char byte;
-typedef unsigned short ushort;
-typedef int bool;
+extern int IsObjectSlotUsed();
 
-extern s32 IsObjectSlotUsed();
+/* The size byte of an object's record, at its offset within the game. */
+#define OBJECT_SIZE_BYTE(game, object) \
+  (*((u8 *) ((((object) * GAME_OBJECT_RECORD_SIZE) + (game)) + GAME_OBJECT_RECORDS)))
 
-ushort GetObjectFrameTileCount(int arg0, int arg1)
+/* Returns the number of art blocks (16 x 16 pixels) in one frame of an
+ * object: (size + 1)^2 for art (size + 1) * 16 pixels square; 0 if the
+ * object has no art. */
+u16 GetObjectFrameTileCount(int game, int object)
 {
-  short sVar1;
-  int iVar2;
-  iVar2 = IsObjectSlotUsed(arg0, arg1);
-  if (iVar2 == 0)
+  short side;
+  int used;
+  used = IsObjectSlotUsed(game, object);
+  if (used == 0)
   {
     return 0;
   }
-  sVar1 = *((byte *) (((arg1 * 0x88) + arg0) + 0xb104));
-  ;
-  return (sVar1 + 1) * ((*((byte *) (((arg1 * 0x88) + arg0) + 0xb104))) + 1);
+  side = OBJECT_SIZE_BYTE(game, object);
+  return (side + 1) * (OBJECT_SIZE_BYTE(game, object) + 1);
 }
-

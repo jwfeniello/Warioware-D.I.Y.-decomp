@@ -3,10 +3,12 @@
 #define InitMicrogameSceneFrames ov022_021e9464_usa_global_method_raw
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gPalettes target_021a0a6c
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define LoadPaletteFromBuffer target_02007b0c
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define PlaySoundEffectAlt target_02005bb0
 #define SetPrimarySceneFrame target_021eb180
 #define SetSecondarySceneFrame target_021eb1f8
@@ -22,8 +24,8 @@ struct Res { void *a; u16 *b; u32 c; };
 
 extern "C" s32 GetSpriteShapeSizeIndex(...);
 extern "C" u32 LoadPaletteFromBuffer(...);
-extern "C" u8 target_020c94f4[];
-extern "C" Res target_021a0a6c[];
+extern "C" u8 gScreens[];
+extern "C" Res gPalettes[];
 extern "C" u8 target_021ed7f0[];
 extern "C" u8 target_021ed8d4[];
 extern "C" u8 target_022180ac[];
@@ -60,7 +62,7 @@ struct Big {
   u8 pad43fe5[0x442d8 - 0x43fe5];
   Obj g5;
 };
-#define G32(o) (*(u32 *)(target_020c94f4 + (o)))
+#define G32(o) (*(u32 *)(gScreens + (o)))
 
 extern "C" void InitMicrogameSceneFrames(Big *S)
 {
@@ -79,14 +81,14 @@ extern "C" void InitMicrogameSceneFrames(Big *S)
   G32(0x194) = 1;
   target_021a0b70.method_0200b1c0(0x10, (s32)target_022180ac, 0, 1);
   target_021a0b70.method_0200b1c0(0x20, (s32)target_0221a974, 0, 1);
-  LoadPaletteFromBuffer(&target_021a0a6c[GetSpriteShapeSizeIndex(0x14)], target_021ed7f0, 0);
-  LoadPaletteFromBuffer(&target_021a0a6c[GetSpriteShapeSizeIndex(0x24)], target_021ed7f0, 0);
-  LoadPaletteFromBuffer(&target_021a0a6c[GetSpriteShapeSizeIndex(0x18)], target_021ed8d4, 0);
-  LoadPaletteFromBuffer(&target_021a0a6c[GetSpriteShapeSizeIndex(0x28)], target_021ed8d4, 0);
+  LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021ed7f0, 0);
+  LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021ed7f0, 0);
+  LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x18)], target_021ed8d4, 0);
+  LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(0x28)], target_021ed8d4, 0);
   Res *r;
-  r = &target_021a0a6c[GetSpriteShapeSizeIndex(0x14)];
+  r = &gPalettes[GetSpriteShapeSizeIndex(0x14)];
   *r->b = 0;
-  r = &target_021a0a6c[GetSpriteShapeSizeIndex(0x24)];
+  r = &gPalettes[GetSpriteShapeSizeIndex(0x24)];
   *r->b = 0;
   for (i = 0; i < 3; i++) {
     Obj *p = &S->g0[i];

@@ -1,43 +1,62 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HasCurrentRoundEntryValue ov020_021e1980_usa_m2c_sweep_sp2p4_byte
-#define SetSceneTrackPitch ov020_021e41c4_usa_m2c_sweep_sp2p4_natural
+#define IsTouchPanelTouched ov020_021e1980_usa_m2c_sweep_sp2p4_byte
+#define SetPlayMusicTempo ov020_021e41c4_usa_m2c_sweep_sp2p4_natural
 #define _s32_div_f target_020b3f68
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 #define GetTouchHistoryEntry target_02005950
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_play.h"
 
- NNS_SndPlayerSetTrackPitch();
- NNS_SndPlayerSetTempoRatio();
-extern s32 target_020c0b70;
-s32 _s32_div_f();
-void * GetTouchHistoryEntry();
+/* The touch panel state (data_020c97d8, the touch history of the graphics
+ * editor): the latest sample at +0x808 and, at +0x814, 1 when samples are
+ * read from the history instead. */
+typedef struct TouchSample {
+    unsigned short pad[2];
+    unsigned short touching;     /* 0x4 */
+} TouchSample;
+typedef struct TouchPanel {
+    unsigned char pad[0x808];
+    TouchSample latest;          /* 0x808 */
+    unsigned char pad80E[0x814 - 0x80E];
+    int useHistory;              /* 0x814 */
+} TouchPanel;
 
-s32 HasCurrentRoundEntryValue(M2C_UNK *arg0) {
-    void *var_r0;
+/* NitroSystem: tempo ratio 0x100 = normal; pitch in 1/64 semitones. */
+#define PITCH_SEMITONE 64
+#define PITCH_RANGE (6 * PITCH_SEMITONE)   /* half an octave per doubling of the tempo */
+#define ALL_TRACKS 0xFFFF
 
-    if (M2C_FIELD(arg0, s32 *, 0x814) != 1) {
-        var_r0 = ((void *)arg0) + 0x808;
+void NNS_SndPlayerSetTrackPitch();
+void NNS_SndPlayerSetTempoRatio();
+int _s32_div_f();
+TouchSample *GetTouchHistoryEntry();
+
+/* True when the stylus is down: the latest sample's `touching`, or that of
+ * history entry 0 when the panel reads from its history. */
+int IsTouchPanelTouched(TouchPanel *panel) {
+    TouchSample *sample;
+
+    if (panel->useHistory != 1) {
+        sample = &panel->latest;
     } else {
-        var_r0 = GetTouchHistoryEntry(arg0, 0);
+        sample = GetTouchHistoryEntry(panel, 0);
     }
-    if (M2C_FIELD(var_r0, u16 *, 4) != 0) {
+    if (sample->touching != 0) {
         return 1;
     }
     return 0;
 }
 
-void SetSceneTrackPitch(void *arg0) {
-    NNS_SndPlayerSetTempoRatio(arg0 + 0x411C8, (u16) _s32_div_f(target_020c0b70 << 8, 0x78));
-    NNS_SndPlayerSetTrackPitch(arg0 + 0x411C8, 0xFFFF, (_s32_div_f(target_020c0b70 * 0x180, 0x78) - 0x180) & ~0x3F);
-    NNS_SndPlayerSetTempoRatio(arg0 + 0x411D0, (u16) _s32_div_f(target_020c0b70 << 8, 0x78));
-    NNS_SndPlayerSetTrackPitch(arg0 + 0x411D0, 0xFFFF, (_s32_div_f(target_020c0b70 * 0x180, 0x78) - 0x180) & ~0x3F);
+/* Makes both music players follow gPlayTempo: tempo ratio tempo / 120, and
+ * all tracks pitched up by 6 semitones per 120 bpm above 120, rounded down
+ * to whole semitones. */
+void SetPlayMusicTempo(MicrogamePlay *play) {
+    NNS_SndPlayerSetTempoRatio(play->music, (unsigned short) _s32_div_f(gPlayTempo << 8, PLAY_TEMPO_BASE));
+    NNS_SndPlayerSetTrackPitch(play->music, ALL_TRACKS,
+        (_s32_div_f(gPlayTempo * PITCH_RANGE, PLAY_TEMPO_BASE) - PITCH_RANGE) & ~(PITCH_SEMITONE - 1));
+    NNS_SndPlayerSetTempoRatio(play->music2, (unsigned short) _s32_div_f(gPlayTempo << 8, PLAY_TEMPO_BASE));
+    NNS_SndPlayerSetTrackPitch(play->music2, ALL_TRACKS,
+        (_s32_div_f(gPlayTempo * PITCH_RANGE, PLAY_TEMPO_BASE) - PITCH_RANGE) & ~(PITCH_SEMITONE - 1));
 }
-

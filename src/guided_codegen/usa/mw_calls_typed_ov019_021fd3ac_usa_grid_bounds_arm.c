@@ -6,63 +6,60 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 
-struct Data_func_ov019_021fd3ac_arg0 {
-    u8 padding_0[178222];
-    s16 field_2b82e;
-    s16 field_2b830;
-    s16 field_2b832;
-    s16 field_2b834;
-};
+/* Rounds the motion-preview area (areaLeft, areaTop, areaRight,
+ * areaBottom) to the 8-pixel grid, separately for x and y. The smaller
+ * edge is rounded to the nearest multiple of 8. The larger one is rounded
+ * to a multiple of 8 (up from 3 past one) and then made 1 less, unless
+ * both edges landed on the same multiple. Equal edges are both rounded to
+ * the nearest multiple. */
+void SnapEditorRegionToGrid(MicrogameEditor *editor) {
+    s16 top;
+    s16 left;
+    s16 snappedLeft;
+    s16 snappedTop;
+    s16 bottom;
+    s16 right;
 
-void SnapEditorRegionToGrid(struct Data_func_ov019_021fd3ac_arg0 *arg0) {
-    s16 temp_r1;
-    s16 temp_r2;
-    s16 temp_r1_2;
-    s16 temp_r2_2;
-    s16 temp_r2_3;
-    s16 temp_r2_4;
-    s16 temp_r3;
-    s16 temp_r3_2;
-
-    temp_r3 = arg0->field_2b832;
-    temp_r2 = arg0->field_2b82e;
-    if ((s32) temp_r2 < (s32) temp_r3) {
-        arg0->field_2b82e = (temp_r2 + 4) & ~7;
-        arg0->field_2b832 = (arg0->field_2b832 + 5) & ~7;
-        if (arg0->field_2b82e != arg0->field_2b832) {
-            arg0->field_2b832--;
+    right = editor->areaRight;
+    left = editor->areaLeft;
+    if ((s32) left < (s32) right) {
+        editor->areaLeft = (left + 4) & ~7;
+        editor->areaRight = (editor->areaRight + 5) & ~7;
+        if (editor->areaLeft != editor->areaRight) {
+            editor->areaRight--;
         }
-    } else if ((s32) temp_r2 > (s32) temp_r3) {
-        arg0->field_2b82e = (temp_r2 + 5) & ~7;
-        arg0->field_2b832 = (arg0->field_2b832 + 4) & ~7;
-        temp_r3_2 = arg0->field_2b82e;
-        if (temp_r3_2 != arg0->field_2b832) {
-            arg0->field_2b82e = temp_r3_2 - 1;
+    } else if ((s32) left > (s32) right) {
+        editor->areaLeft = (left + 5) & ~7;
+        editor->areaRight = (editor->areaRight + 4) & ~7;
+        snappedLeft = editor->areaLeft;
+        if (snappedLeft != editor->areaRight) {
+            editor->areaLeft = snappedLeft - 1;
         }
     } else {
-        arg0->field_2b82e = (temp_r2 + 4) & ~7;
-        arg0->field_2b832 = (arg0->field_2b832 + 4) & ~7;
+        editor->areaLeft = (left + 4) & ~7;
+        editor->areaRight = (editor->areaRight + 4) & ~7;
     }
-    temp_r2_3 = arg0->field_2b834;
-    temp_r1 = arg0->field_2b830;
-    if ((s32) temp_r1 < (s32) temp_r2_3) {
-        arg0->field_2b830 = (temp_r1 + 4) & ~7;
-        arg0->field_2b834 = (arg0->field_2b834 + 5) & ~7;
-        if (arg0->field_2b830 != arg0->field_2b834) {
-            arg0->field_2b834--;
+    bottom = editor->areaBottom;
+    top = editor->areaTop;
+    if ((s32) top < (s32) bottom) {
+        editor->areaTop = (top + 4) & ~7;
+        editor->areaBottom = (editor->areaBottom + 5) & ~7;
+        if (editor->areaTop != editor->areaBottom) {
+            editor->areaBottom--;
         }
         return;
     }
-    if ((s32) temp_r1 > (s32) temp_r2_3) {
-        arg0->field_2b830 = (temp_r1 + 5) & ~7;
-        arg0->field_2b834 = (arg0->field_2b834 + 4) & ~7;
-        temp_r2_4 = arg0->field_2b830;
-        if (temp_r2_4 != arg0->field_2b834) {
-            arg0->field_2b830 = temp_r2_4 - 1;
+    if ((s32) top > (s32) bottom) {
+        editor->areaTop = (top + 5) & ~7;
+        editor->areaBottom = (editor->areaBottom + 4) & ~7;
+        snappedTop = editor->areaTop;
+        if (snappedTop != editor->areaBottom) {
+            editor->areaTop = snappedTop - 1;
         }
         return;
     }
-    arg0->field_2b830 = (temp_r1 + 4) & ~7;
-    arg0->field_2b834 = (arg0->field_2b834 + 4) & ~7;
+    editor->areaTop = (top + 4) & ~7;
+    editor->areaBottom = (editor->areaBottom + 4) & ~7;
 }

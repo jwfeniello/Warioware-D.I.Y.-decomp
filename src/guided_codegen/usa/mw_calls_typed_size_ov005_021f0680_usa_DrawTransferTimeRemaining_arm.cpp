@@ -4,7 +4,7 @@
 #define GetTransferTimeRemaining target_021efc98
 #define FormatTransferNumber target_021debec
 #define DrawSceneText_02201974 target_02201974
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 /* NAMES END */
 typedef unsigned char u8;
 typedef void (*Draw)(u8 *, int, int, int, int, int);
@@ -17,7 +17,7 @@ void MemClear(void *, int),
     GetTransferTimeRemaining(u8 *, int *, int *, int *, const char *),
     FormatTransferNumber(char *, unsigned, unsigned, unsigned, int, int),
     DrawSceneText_02201974(u8 *, const char *, int, int, int, int),
-    CopyTilesWithDefault(u8 *, int, int);
+    QueueCanvasToVram(u8 *, int, int);
 }
 
 extern "C" void
@@ -34,5 +34,5 @@ DrawTransferTimeRemaining(u8 *s, const char *entry) {
       DrawSceneText_02201974(s, number, pos.x[i], 59, 0, 1);
     }
   }
-  CopyTilesWithDefault(s + 0x28bd8, 22, 32);
+  QueueCanvasToVram(s + 0x28bd8, 22, 32);
 }

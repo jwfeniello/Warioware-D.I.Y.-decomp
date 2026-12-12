@@ -1,10 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gScreens target_020c94f4
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define FreeHeapLocked target_0200274c
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gPalettes target_021a0a6c
 #define RegisterPaletteFromData target_0200b2f4
 #define RegisterTextureFromData target_0200b3cc
 #define SetControlVisibility target_0200ea20
@@ -29,8 +31,8 @@ extern "C" u32 * RegisterPaletteFromData(...);
 extern "C" u32 * RegisterTextureFromData(...);
 extern "C" u32 LoadPaletteFromBuffer(...);
 extern "C" u32 LoadScenePaletteData(...);
-extern "C" u8 target_020c94f4[];
-extern "C" u8 target_021a0a6c[];
+extern "C" u8 gScreens[];
+extern "C" u8 gPalettes[];
 extern "C" u8 target_021a0b70[];
 extern "C" u8 target_021eee54[];
 extern "C" u8 target_021eef14[];
@@ -111,28 +113,28 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
   int iVar3;
   void *pvVar4;
   
-  (*(u32 *)(target_020c94f4+0x68)) = 0;
-  (*(u32 *)(target_020c94f4+0x190)) = 0;
-  (*(u32 *)(target_020c94f4+0x30)) = 7;
-  (*(u32 *)(target_020c94f4+0x158)) = 7;
-  (*(u32 *)(target_020c94f4+0x11c)) = 2;
-  (*(u32 *)(target_020c94f4+0x120)) = 4;
-  (*(u32 *)(target_020c94f4+0x124)) = 6;
-  (*(u32 *)(target_020c94f4+0x128)) = 10;
-  (*(u32 *)(target_020c94f4+0x118)) = 1;
-  (*(u32 *)(target_020c94f4+0x244)) = 2;
-  (*(u32 *)(target_020c94f4+0x248)) = 4;
-  (*(u32 *)(target_020c94f4+0x24c)) = 6;
-  (*(u32 *)(target_020c94f4+0x250)) = 10;
-  (*(u32 *)(target_020c94f4+0x240)) = 1;
+  (*(u32 *)(gScreens+0x68)) = 0;
+  (*(u32 *)(gScreens+0x190)) = 0;
+  (*(u32 *)(gScreens+0x30)) = 7;
+  (*(u32 *)(gScreens+0x158)) = 7;
+  (*(u32 *)(gScreens+0x11c)) = 2;
+  (*(u32 *)(gScreens+0x120)) = 4;
+  (*(u32 *)(gScreens+0x124)) = 6;
+  (*(u32 *)(gScreens+0x128)) = 10;
+  (*(u32 *)(gScreens+0x118)) = 1;
+  (*(u32 *)(gScreens+0x244)) = 2;
+  (*(u32 *)(gScreens+0x248)) = 4;
+  (*(u32 *)(gScreens+0x24c)) = 6;
+  (*(u32 *)(gScreens+0x250)) = 10;
+  (*(u32 *)(gScreens+0x240)) = 1;
   iVar1 = GetSpriteShapeSizeIndex(0x18);
-  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eee54),0);
+  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eee54),0);
   iVar1 = GetSpriteShapeSizeIndex(0x28);
-  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eee54),0);
+  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eee54),0);
   iVar1 = GetSpriteShapeSizeIndex(0x14);
-  LoadScenePaletteData((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eef14),0x40,0,0x20);
+  LoadScenePaletteData((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eef14),0x40,0,0x20);
   iVar1 = GetSpriteShapeSizeIndex(0x24);
-  LoadScenePaletteData((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eef14),0x40,0,0x20);
+  LoadScenePaletteData((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eef14),0x40,0,0x20);
   LoadSceneResourceMemory((void *)((u32)target_021a0b70),0x10,(uint *)((u32)target_02200440),0,'\x01');
   LoadSceneResourceMemory((void *)((u32)target_021a0b70),0x20,(uint *)((u32)target_02202ce4),0,'\x01');
   LoadSceneBackgroundCharData(0x35,(uint *)((u32)target_021ff258),0,1);
@@ -160,9 +162,9 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
   *(uint **)((int)((u8 *)arg0) + 0x4230c) = puVar2;
   puVar2 = RegisterTextureFromData((void *)((int)((u8 *)arg0) + 0x42318),(uint *)((u32)target_0220e0b8),0);
   *(uint **)((int)((u8 *)arg0) + 0x42310) = puVar2;
-  (*(u32 *)(target_020c94f4+0x70)) = 3;
-  (*(u32 *)(target_020c94f4+0x48)) = 2;
-  (*(u32 *)(target_020c94f4+0x170)) = 2;
+  (*(u32 *)(gScreens+0x70)) = 3;
+  (*(u32 *)(gScreens+0x48)) = 2;
+  (*(u32 *)(gScreens+0x170)) = 2;
   iVar1 = 0;
   do {
     iVar3 = iVar1 * 0x170;

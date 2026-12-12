@@ -4,7 +4,7 @@
 #define gMusicEditPatternIndex target_021a2bac
 /* NAMES END */
 typedef unsigned char u8;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 
 extern "C" {
 extern MusicSong *gMusicEditSong;
@@ -20,7 +20,7 @@ extern int gMusicEditPatternIndex;
 /* Cleans up the rhythm hits at one step of the pattern being edited: a hit
  * that repeats a drum already in a lower row is removed, then the remaining
  * hits move down so they fill the lowest rows. */
-extern "C" void RemoveDuplicateDrumNotes(u8 *editor, int step) {
+extern "C" void RemoveDuplicateDrumNotes(NoteEditor *editor, int step) {
   int row;
   for (row = MUSIC_DRUM_ROWS - 1; row >= 1; row--) {
     for (int lower = row - 1; lower >= 0; lower--) {

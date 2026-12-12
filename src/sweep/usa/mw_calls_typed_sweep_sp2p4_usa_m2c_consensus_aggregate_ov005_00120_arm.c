@@ -3,7 +3,9 @@
 #define ResetTransferTimerAndCallbacks ov005_021e67b0_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ClearCallbackOnTransferSelection ov005_021e7400_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define BeginPreviewIfReady_021e7684 ov005_021e7684_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define UpdatePreviewWorker target_0202c054
+#define gNoCallback target_020bfc00
+#define gSaveManager target_021a2d24
+#define UpdateSaveLoad target_0202c054
 #define ReadTransferSelectionAndReply target_021e5a34
 #define ConfigureSceneCallbacks_021e6860 target_021e6860
 /* NAMES END */
@@ -15,17 +17,17 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02204fa0;
-extern s32 target_021a2d24;
+extern s32 gSaveManager;
 extern s32 target_021a5d24;
-s32 UpdatePreviewWorker(void *, M2C_UNK *);
+s32 UpdateSaveLoad(void *, M2C_UNK *);
 u8 ReadTransferSelectionAndReply(void *, s32);
 void ConfigureSceneCallbacks_021e6860(void *);
 
 void ResetTransferTimerAndCallbacks(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x28868) = 0x30;
-    M2C_FIELD(arg0, Copy2 *, 0x28854) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x28854) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     if (M2C_FIELD(arg0, s32 *, 0x25E4) != 1) {
         return;
     }
@@ -39,11 +41,11 @@ void ClearCallbackOnTransferSelection(void *arg0) {
     if ((temp_r0 != 3) && (temp_r0 != 4)) {
         return;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 
 void BeginPreviewIfReady_021e7684(void *arg0) {
-    if (UpdatePreviewWorker(&target_021a2d24, &target_021a5d24) == 0) {
+    if (UpdateSaveLoad(&gSaveManager, &target_021a5d24) == 0) {
         return;
     }
     M2C_FIELD(arg0, s8 *, 0x2551) = 1;

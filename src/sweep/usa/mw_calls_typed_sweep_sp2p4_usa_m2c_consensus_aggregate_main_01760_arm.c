@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMenuSceneControls main_0203d560_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ConstructWidgetList_02011758 target_02011758
+#define gNoCallback target_020bfc00
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructArrayElements target_020b5f70
 #define DestructWidget_02012898 target_02012898
@@ -19,7 +20,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_020c1d70;
 s32 DestructWidget_02012898(void *);
 s32 DestructWidget_0203d6e4(void *);
@@ -63,10 +64,10 @@ void * ConstructMenuSceneControls(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x99A4) = 0;
     M2C_FIELD(arg0, s32 *, 0x99B0) = 0;
     M2C_FIELD(arg0, s8 *, 0x99B4) = 0;
-    M2C_FIELD(arg0, Copy2 *, 0x99c0) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0x99c8) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0x99d0) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0x99d8) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x99c0) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x99c8) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x99d0) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x99d8) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     M2C_FIELD(arg0, s32 *, 0x99E0) = 0;
     return arg0;
 }

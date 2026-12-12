@@ -21,7 +21,7 @@ void SaveFrameBuffersToBackup(GraphicsEditor *editor) {
     frame = 0;
     do {
         CopyCanvasLayerBuffer(&editor->frameBackups[frame], &editor->canvas[frame][editor->canvasBuffer]);
-        GetSpriteTileOffsetForEngine(&editor->layers1CE04[frame]);
+        GetSpriteTileOffsetForEngine(&editor->subLayers[frame]);
         frame += 1;
     } while (frame < GRAPHICS_CANVAS_FRAMES);
 }
@@ -33,7 +33,7 @@ void RestoreFrameBuffersFromBackup(GraphicsEditor *editor) {
     frame = 0;
     do {
         CopyCanvasLayerBuffer(&editor->canvas[frame][editor->canvasBuffer], &editor->frameBackups[frame]);
-        GetSpriteTileOffsetForEngine(&editor->layers1CE04[frame]);
+        GetSpriteTileOffsetForEngine(&editor->subLayers[frame]);
         frame += 1;
     } while (frame < GRAPHICS_CANVAS_FRAMES);
 }

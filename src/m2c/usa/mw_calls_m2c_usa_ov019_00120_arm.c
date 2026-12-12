@@ -2,10 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshAnimationFrameControls_021effb0 ov019_021effb0_usa_m2c
 #define RefreshEditorAndShowWidgets ov019_021eff6c_usa_m2c
-#define ToggleEditorFlagBit ov019_021f0550_usa_m2c
+#define RefreshEditorStageControls ov019_021f0550_usa_m2c
 #define DrawObjectAnimationName target_021f1790
+#define ResetEditorStageControls target_022011e0
 #define RefreshAnimationFrameControls target_021f9654
-#define ResetEditorDragCursor target_022011e0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK;
 
  DrawObjectAnimationName();
  RefreshAnimationFrameControls();
- ResetEditorDragCursor();
+ ResetEditorStageControls();
 
 /* Draws the name of the chosen object's chosen art, enables `button` and
  * refreshes the animation frame controls. */
@@ -33,17 +33,19 @@ void RefreshEditorAndShowWidgets(MicrogameEditor *editor) {
     editor->objectInfoControls[2].inputFlags = (u8) ((editor->objectInfoControls[2].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 
-/* Shows the drag cursor when it is hidden and hides it when it is shown
- * (ResetEditorDragCursor(editor, show)). */
-void ToggleEditorFlagBit(MicrogameEditor *editor) {
-    M2C_UNK show;
+/* Runs ResetEditorStageControls(editor, draw), which disables the area
+ * buttons and reloads the buffered tilemap; `draw` is set while referenceSprite
+ * is hidden and decides whether tileGraphics[0] is drawn. Nothing here moves
+ * a cursor or writes a flag bit, despite the names. */
+void RefreshEditorStageControls(MicrogameEditor *editor) {
+    M2C_UNK draw;
 
     /* Bit 3 is CONTROL_VISIBLE. The retail code extracts it with shifts (a
      * bit-field read); testing flags & CONTROL_VISIBLE compiles differently. */
-    if (((u32) (editor->dragCursor.flags << 28) >> 31) == 0) {
-        show = 1;
+    if (((u32) (editor->referenceSprite.flags << 28) >> 31) == 0) {
+        draw = 1;
     } else {
-        show = 0;
+        draw = 0;
     }
-    ResetEditorDragCursor(editor, show);
+    ResetEditorStageControls(editor, draw);
 }

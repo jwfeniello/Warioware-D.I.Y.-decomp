@@ -2,7 +2,8 @@
 #define NormalizeTransferMode target_0220247c
 #define MemCopyAsm target_020956d8
 #define SetControlVisibility target_0200ea20
-#define MemFill32_0209561c target_0209561c
+#define gSaveManager target_021a2d24
+#define MI_CpuFill8 target_0209561c
 #define ResetTileRowAndPointer target_0202b428
 #define ShowTransferModePanelLayout target_021fa784
 #define LayoutKeyboardTextControls target_020422a8
@@ -15,9 +16,9 @@ typedef int s32;
 
 extern "C" {
 extern u8 target_021c5d28[];
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 extern u8 target_02204fa0[];
-void MemFill32_0209561c(void *, int, int);
+void MI_CpuFill8(void *, int, int);
 void MemCopyAsm(void *, void *, int);
 int NormalizeTransferMode(int);
 void ResetTileRowAndPointer(void *, int);
@@ -51,14 +52,14 @@ extern "C" void ov005_021fcbf4_usa_Function(u8 *self, int a, int b, int slot,
   if (a != 0)
     flag = 0;
   if (W(0x39fa8) != 0) {
-    MemFill32_0209561c(target_021c5d28, 0, 0x5b00);
+    MI_CpuFill8(target_021c5d28, 0, 0x5b00);
     MemCopyAsm(*(void **)(self + 0x39fa8), target_021c5d28, 0x100);
   } else {
     MemCopyAsm((void *)(slot * 0x5b00 + W(0x39fa4)), target_021c5d28,
                     0x5b00);
   }
   if (a != 0)
-    ResetTileRowAndPointer(target_021a2d24, NormalizeTransferMode(slot));
+    ResetTileRowAndPointer(gSaveManager, NormalizeTransferMode(slot));
   ShowTransferModePanelLayout(self, 0xc);
   LayoutKeyboardTextControls(self + 0x22bdc, NormalizeTransferMode(slot));
   W(0x22b78) = NormalizeTransferMode(slot);

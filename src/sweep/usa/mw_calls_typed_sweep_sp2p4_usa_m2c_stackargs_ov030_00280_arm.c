@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -17,7 +17,7 @@ s32 target_02215c0c(s32, s32, s32);
 s32 target_02218530(void);
 s32 target_02218df8(void);
 s32 target_02245634(void *, void *);
-void MemFill32_0209561c(u32, s32, u32);
+void MI_CpuFill8(u32, s32, u32);
 void target_0221997c(void);
 
 s32 ov030_02218f98_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
@@ -38,7 +38,7 @@ void ov030_02218fcc_usa_m2c_stackargs_sweep_sp2p4_natural(s32 *arg0) {
             }
         }
     }
-    MemFill32_0209561c((u32) arg0, 0, 0xCU);
+    MI_CpuFill8((u32) arg0, 0, 0xCU);
 }
 
 s32 ov030_02219060_usa_m2c_stackargs_sweep_sp2p4_natural(s32 *arg0, u8 *arg1) {

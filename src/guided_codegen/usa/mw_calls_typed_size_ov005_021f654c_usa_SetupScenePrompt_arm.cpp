@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupScenePrompt_021f654c ov005_021f654c_usa_SetupScenePrompt
+#define gNoCallback target_020bfc00
 #define ClearTransferPromptIfIdle target_021fc6c4
 #define ShowTransferMenuPrompt target_021fcb2c
 #define RouteTransferPrompt target_02200620
@@ -30,6 +31,6 @@ extern "C" void SetupScenePrompt_021f654c(u8 *editor) {
   pos1.encodedThisAdjustment -= 112;
   pos0 = target_02205fa0[56];
   pos0.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, editor + 0x28610, pos0, pos1, target_020bfc00,
-                  target_020bfc00, target_020bfc00);
+  ConfigurePromptActions_02038290(editor, editor + 0x28610, pos0, pos1, gNoCallback,
+                  gNoCallback, gNoCallback);
 }

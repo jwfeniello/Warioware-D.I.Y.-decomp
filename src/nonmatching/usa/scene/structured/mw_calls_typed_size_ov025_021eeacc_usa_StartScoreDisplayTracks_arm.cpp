@@ -1,27 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartScoreDisplayTracks ov025_021eeacc_usa_StartScoreDisplayTracks
+#define gPlayTempo target_020c0b70
 #define _s32_div_f target_020b3f68
 #define StartWidgetMotionDefault target_0200d75c
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define AttachChildToVector_02010eb0 target_02010eb0
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
 #define UpdateAnimationTimer target_0200d814
 #define SetSpriteAnimParams target_020118bc
+#define gPlayHighScores target_021a2c6c
 #define CopyTilemapRectangle target_0200906c
 #define PushAnimationKeyframe target_0200d7bc
 #define PlaySoundEffectAlt target_02005bb0
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 #define SetWidgetSpritePriority target_0200a90c
+#define gScreens target_020c94f4
 #define LoadSceneSpriteTiles target_021ef5d0
 #define SetAnimationIfChanged target_0200aa6c
 #define LoadCuedSpriteTrackTiles target_021ef734
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c94f4[], target_021a0a6c[], target_021f098c[];
-extern int target_020c0b70;
+extern u8 gScreens[], gPalettes[], target_021f098c[];
+extern int gPlayTempo;
 int GetSpriteShapeSizeIndex(int), _s32_div_f(int, int);
 void LoadPaletteFromBuffer(void *, void *, int), LoadSceneSpriteTiles(void *),
     SetControlVisibility(void *, int), SetAnimationIfChanged(void *, int),
@@ -33,11 +39,11 @@ extern "C" {
 void SetSpriteAnimationIndex(void *, int),
     PushAnimationKeyframe(void *, u16, int, int, int, int, int, int),
     LoadCuedSpriteTrackTiles(void *), PlaySoundEffectAlt(void *, int),
-    ApplySpriteIfEnabled(void *, int);
+    PlaySoundIfEnabled(void *, int);
 }
 extern "C" {
-extern u16 *target_021a2c6c;
-extern u8 target_021a0ae4[], target_021a0b34[], target_021f0a4c[];
+extern u16 *gPlayHighScores;
+extern u8 gMainBg1[], gSubBg1[], target_021f0a4c[];
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int),
     SetSpriteAnimParams(void *, int, int, int), AttachChildToVector_02010eb0(void *, void *),
     SetWidgetSpritePriority(void *);
@@ -53,50 +59,50 @@ extern "C" void StartScoreDisplayTracks(u8 *scene) {
   u8 *digits;
 
   (*(int *)(scene + 0x44FDC)) = 0;
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + target_021a0a6c),
+  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes),
                   target_021f098c, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + target_021a0a6c),
+  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes),
                   target_021f098c, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + target_021a0a6c),
+  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                   target_021f0a4c, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x28)) + target_021a0a6c),
+  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes),
                   target_021f0a4c, 0);
-  CopyTilemapRectangle(target_021a0ae4, 0, 0, 0x40U, 0x18U, scene + 0x42380, 0, 0);
-  CopyTilemapRectangle(target_021a0b34, 0, 0, 0x40U, 0x18U, scene + 0x423E4, 0, 0);
+  CopyTilemapRectangle(gMainBg1, 0, 0, 0x40U, 0x18U, scene + 0x42380, 0, 0);
+  CopyTilemapRectangle(gSubBg1, 0, 0, 0x40U, 0x18U, scene + 0x423E4, 0, 0);
   (*(short *)(scene + 0x42EE0)) = 0;
   (*(short *)(scene + 0x42EE2)) = 0;
   UpdateAnimationTimer(scene + 0x42EF0);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0, target_020c0b70), -1,
+  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0, gPlayTempo), -1,
                   -0x20, -0x20, 0);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x1590, target_020c0b70),
+  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x1590, gPlayTempo),
                   1, -0x16, 0x7F, 1);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x27D8, target_020c0b70),
+  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x27D8, gPlayTempo),
                   1, 0x70, 0x7F, 1);
   PushAnimationKeyframe(scene + 0x42EF0,
-                  (u16)_s32_div_f(0x2850, target_020c0b70), 2, 0x6E, 0x7D,
+                  (u16)_s32_div_f(0x2850, gPlayTempo), 2, 0x6E, 0x7D,
                   4U, 1U, 0x117);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x2EE0, target_020c0b70),
+  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x2EE0, gPlayTempo),
                   2, 0x73, 0x45, 4);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x3138, target_020c0b70),
+  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x3138, gPlayTempo),
                   2, 0x73, 0x45, 2);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x35E8, target_020c0b70),
+  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x35E8, gPlayTempo),
                   2, 0x78, 0x7D, 2);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x3660, target_020c0b70),
+  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x3660, gPlayTempo),
                   4, 0x78, 0x7D, 2);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x3F48, target_020c0b70),
+  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x3F48, gPlayTempo),
                   4, 0x78, 0x7D, 2);
-  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x3FC0, target_020c0b70),
+  StartWidgetMotionDefault((scene + 0x42EF0), _s32_div_f(0x3FC0, gPlayTempo),
                   5, 0x78, 0x7D, 2);
   (*(u8 *)(scene + 0x42EF8)) = (u8)((*(u8 *)(scene + 0x42EF8)) & ~2);
   SetControlVisibility(scene + 0x42ECC, 1);
   (*(short *)(scene + 0x434A0)) = 0;
   (*(short *)(scene + 0x434A2)) = 0;
   UpdateAnimationTimer(scene + 0x434B0);
-  StartWidgetMotionDefault((scene + 0x434B0), _s32_div_f(0, target_020c0b70), 0,
+  StartWidgetMotionDefault((scene + 0x434B0), _s32_div_f(0, gPlayTempo), 0,
                   -0x16, 0x7D, 4);
-  StartWidgetMotionDefault((scene + 0x434B0), _s32_div_f(0xE10, target_020c0b70), 0,
+  StartWidgetMotionDefault((scene + 0x434B0), _s32_div_f(0xE10, gPlayTempo), 0,
                   0x78, 0x7D, 0);
-  StartWidgetMotionDefault((scene + 0x434B0), _s32_div_f(0x3660, target_020c0b70),
+  StartWidgetMotionDefault((scene + 0x434B0), _s32_div_f(0x3660, gPlayTempo),
                   -1, -0x20, -0x20, 0);
   (*(u8 *)(scene + 0x434B8)) = (u8)((*(u8 *)(scene + 0x434B8)) & ~2);
   SetControlVisibility(scene + 0x4348C, 1);
@@ -107,8 +113,8 @@ extern "C" void StartScoreDisplayTracks(u8 *scene) {
   SetWidgetSpritePriority(scene + 0x439A4);
   SetControlVisibility(scene + 0x438DC, 1);
   n = 0;
-  if (target_021a2c6c != 0) {
-    value = *target_021a2c6c;
+  if (gPlayHighScores != 0) {
+    value = *gPlayHighScores;
   } else {
     value = 0;
   }
@@ -169,5 +175,5 @@ extern "C" void StartScoreDisplayTracks(u8 *scene) {
   (*(signed char *)(scene + 0x44FE1)) = 1;
   (*(signed char *)(scene + 0x44FF8)) = 0;
   PlaySoundEffectAlt(scene + 0x411c8, 16);
-  ApplySpriteIfEnabled((scene + 0x411C8), 0x1EE);
+  PlaySoundIfEnabled((scene + 0x411C8), 0x1EE);
 }

@@ -3,7 +3,7 @@
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
 /* NAMES END */
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 extern "C" {
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex;
@@ -11,7 +11,7 @@ extern int gMusicEditPatternIndex;
 
 /* Returns the first rhythm row at `step` of the pattern being edited that is
  * empty or already holds `drum`, or -1 when all four rows hold other drums. */
-extern "C" int FindAvailableSoundNoteRow(void *, int step,
+extern "C" int FindAvailableSoundNoteRow(NoteEditor *editor, int step,
                                                             int drum) {
   signed char *pattern = (signed char *)&gMusicEditSong->patterns[gMusicEditPatternIndex];
   for (int row = 0; row < MUSIC_DRUM_ROWS; ++row) {

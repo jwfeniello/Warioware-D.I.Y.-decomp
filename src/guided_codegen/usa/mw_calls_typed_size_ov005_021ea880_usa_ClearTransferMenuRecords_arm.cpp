@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearTransferMenuRecords ov005_021ea880_usa_ClearTransferMenuRecords
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define IsTransferReceiveModeActive target_021ea9f4
 #define ShowTransferMenuPrompt target_021fcb2c
 #define ConfigurePromptWindow_020386ec target_020386ec
@@ -44,7 +44,7 @@ extern "C" {
 extern MemberCallbackRecord target_02205b90;
 void InitializeTransferStateFields(u8 *), SetTransferRecordCountMax100(u8 *, int),
     SetTransferRecordCountMax30(u8 *, int), ClearTransferRecordSlots(u8 *),
-    MemFill32_0209561c(u8 *, int, int);
+    MI_CpuFill8(u8 *, int, int);
 }
 
 extern "C" void ClearTransferMenuRecords(u8 *s) {
@@ -55,9 +55,9 @@ extern "C" void ClearTransferMenuRecords(u8 *s) {
   SetTransferRecordCountMax30(s, 0);
   ClearTransferRecordSlots(s);
   *(int *)(target_021a2b90 + 0x1bc4) = 0;
-  MemFill32_0209561c(target_021a2b90 + 0x1d58, 0, 28);
-  MemFill32_0209561c(target_021a2b90 + 0x1d74, 0, 28);
-  MemFill32_0209561c(target_021a2b90 + 0x1c78, 0, 221);
+  MI_CpuFill8(target_021a2b90 + 0x1d58, 0, 28);
+  MI_CpuFill8(target_021a2b90 + 0x1d74, 0, 28);
+  MI_CpuFill8(target_021a2b90 + 0x1c78, 0, 221);
   StartAlternateTransferPromptAction(s, target_02205b90);
   u8 *window = IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258;
   ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70083), window,

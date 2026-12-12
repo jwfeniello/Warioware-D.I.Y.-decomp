@@ -1,37 +1,44 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CompareObjectAnimationBytes main_02033198_usa_ast
-#define GetObjectAnimationByte15 target_020310a4
-#define GetObjectAnimationByte16 target_02031458
+#define HasObjectAnimationPlayedOnce main_02033198_usa_ast
+#define GetObjectArtRate target_020310a4
+#define GetObjectArtFrameCount target_02031458
 /* NAMES END */
+#include "wwdiy/microgame_engine.h"
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
 
-extern s32 GetObjectAnimationByte15(s32, s32, s32);
-extern s32 GetObjectAnimationByte16(s32, s32, s32);
-extern u8 target_020b7d60[];
+/* The art's rate (SavedArt.rate) and frame count. */
+extern s32 GetObjectArtRate(u8 *game, s32 object, s32 art);
+extern s32 GetObjectArtFrameCount(u8 *game, s32 object, s32 art);
+/* data_020b7d60 (proposed gDisplayFrameTimes): time per frame by rate. */
+extern u32 target_020b7d60[];
 
-s32 CompareObjectAnimationBytes(void *arg0)
+/* The time a one-frame art counts as played: 60 ticks. */
+#define SINGLE_FRAME_TIME 0x3c000
+
+/* Returns 1 once the sprite's animation has played through: for one frame
+ * after SINGLE_FRAME_TIME, else after frame count * time per frame (by the
+ * sprite's rate, or the art's own when it is -1). 0 without a game. */
+s32 HasObjectAnimationPlayedOnce(DisplaySprite *sprite)
 {
-  u32 value0;
-  s32 result3;
-  s32 result7;
-  u32 value8;
-  u32 value9;
-  value0 = *((u32 *) (((u32) arg0) + 0xc8));
-  if (value0 == 0)
+  u8 *game;
+  s32 frames;
+  s32 artRate;
+  u32 rate;
+  u32 frameTime;
+  game = sprite->game;
+  if (game == 0)
   {
     return 0;
   }
-  result3 = GetObjectAnimationByte16(value0, *((u32 *) (((u32) arg0) + 0xe0)), *((u32 *) (((u32) arg0) + 0xe4)));
-  result7 = GetObjectAnimationByte15(*((u32 *) (((u32) arg0) + 0xc8)), *((u32 *) (((u32) arg0) + 0xe0)), *((u32 *) (((u32) arg0) + 0xe4)));
-  value8 = *((u32 *) (((u32) arg0) + 0xf4));
-  value9 = *((u32 *) (((u32) target_020b7d60) + (((!(((u32) value8) != ((u32) 0xffffffffu))) ? (result7) : (value8)) << 2)));
-  if (((u32) result3) == ((u32) 1))
+  frames = GetObjectArtFrameCount(game, sprite->object, sprite->art);
+  artRate = GetObjectArtRate(sprite->game, sprite->object, sprite->art);
+  rate = sprite->rate;
+  frameTime = target_020b7d60[(rate == (u32) ANIMATION_RATE_DEFAULT) ? artRate : rate];
+  if (((u32) frames) == ((u32) 1))
   {
-    return ((s32) (*((u32 *) (((u32) arg0) + 0xf8)))) >= ((s32) 0x3c000u);
+    return sprite->elapsed >= SINGLE_FRAME_TIME;
   }
-  return ((s32) (*((u32 *) (((u32) arg0) + 0xf8)))) >= ((s32) (value9 * result3));
+  return sprite->elapsed >= ((s32) (frameTime * frames));
 }
-

@@ -5,9 +5,9 @@
 #define NNS_G2dFontGetCharWidthsFromIndex target_0208a060
 #define GetMessageString target_0200c3cc
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define SetCanvasPixel target_01ff89bc
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define GetSpriteTileNumber target_0200aa84
 #define GetFrameData target_021f1290
 #define gMessageBank target_021a2760
@@ -16,17 +16,18 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef signed short s16;
 typedef int s32;
+#include "wwdiy/graphics_editor.h"
 
 typedef int (*DecodeFn)(u8 **p);
 
 extern "C" {
 u8 *GetMessageString(void *msg, int id);
-void InitCanvasSurface(u8 *bg, int a, int b);
-void FillBufferRange(u8 *bg, int v);
-void SetCanvasPixel(u8 *bg, int x, int y, int v);
-void CopyTilesWithDefault(u8 *bg, int a, int b);
-void SetControlVisibility(u8 *btn, int enable);
-int GetSpriteTileNumber(u8 *p);
+void InitCanvasSurface(GraphicsSurface *surface, int widthTiles, int heightTiles);
+void FillCanvas(GraphicsSurface *surface, int value);
+void SetCanvasPixel(GraphicsSurface *surface, int x, int y, int value);
+void QueueCanvasToVram(GraphicsSurface *surface, int vramTarget, int offset);
+void SetControlVisibility(GraphicsButton *button, int visible);
+int GetSpriteTileNumber(u8 *sprite);
 int NNS_G2dFontFindGlyphIndex(u8 *font, int code);
 s8 *NNS_G2dFontGetCharWidthsFromIndex(u8 *font, int glyph);
 u8 *GetFrameData(u8 *font, int glyph);
@@ -34,58 +35,72 @@ u8 *GetFrameData(u8 *font, int glyph);
 extern u8 gMessageBank[];
 }
 
-#define FONT font
-#define DECODE(pp) ((*(DecodeFn *)(FONT + 4))(pp))
-#define INFO (*(u8 **)(*(u8 **)FONT + 8))
-struct Bg { u8 b[0x28]; };
-#define BG (((Bg *)(self + 0x2894))[k].b)
+#define GLYPHS_PER_PAGE 11
+#define ICON_SIZE 16
+#define GLYPH_STRINGS 0xE001D /* message of each text option: its characters, 11 a page */
+/* VRAM target 0x38: main and sub engine sprite tiles. */
+#define BOTH_SPRITE_VRAM (GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ)
+#define NO_GLYPH 0xffff
 
-extern "C" void RenderTextStampGlyphs(u8 *self)
+/* The NNS font: +4 the character code decoder, and through its resource
+ * the cell width [0] and height [1]. */
+#define DECODE(pp) ((*(DecodeFn *)(font + 4))(pp))
+#define CELL (*(u8 **)(*(u8 **)font + 8))
+#define ICON (editor->pageItemIcons[k])
+
+/* Draws the 11 characters of textPage, from the string of the chosen text
+ * option (message 0xE001D + textOptionGroup.selected, 11 characters and a
+ * separator a page), with fonts[1] on the page item buttons: each glyph's
+ * 1 bpp bitmap goes into pageItemIcons[k] centred in 16x16, then to the
+ * button's sprite tiles. Spaces (ASCII or U+3000) and characters without a
+ * glyph hide their button. */
+extern "C" void RenderTextStampGlyphs(GraphicsEditor *editor)
 {
     u8 *font; u8 *p;
-    int j, k, i, dx, dy;
+    int j, k, dx, dy;
 
-    p = GetMessageString(gMessageBank, *(s16 *)(self + 0x51fa) + 0xe001d);
-    font = self + 0x250c;
-    for (j = 0; j < *(s32 *)(self + 0x1de28); j++) {
-        for (k = 0; k < 11; k++)
+    p = GetMessageString(gMessageBank, editor->textOptionGroup.selected + GLYPH_STRINGS);
+    font = editor->fonts[1].bytes;
+    for (j = 0; j < editor->textPage; j++) {
+        for (k = 0; k < GLYPHS_PER_PAGE; k++)
             DECODE(&p);
         p++;
     }
-    dx = (16 - INFO[0]) / 2;
-    dy = 16 - INFO[1];
-    for (k = 0; k < 11; k++) {
+    dx = (ICON_SIZE - CELL[0]) / 2;
+    dy = ICON_SIZE - CELL[1];
+    for (k = 0; k < GLYPHS_PER_PAGE; k++) {
         int x0;
-        u8 *btn;
+        GraphicsButton *button;
         int g;
         u8 *bits;
-        InitCanvasSurface(self + 0x2894 + k * 0x28, 2, 2);
-        while (*p == 0xa)
+        InitCanvasSurface(&editor->pageItemIcons[k], 2, 2);
+        while (*p == '\n')
             p++;
-        if ((p[0] == 0xe3 && p[1] == 0x80 && p[2] == 0x80) || p[0] == 0x20) {
-            SetControlVisibility(self + 0x7ce4 + k * 0x174, 0);
-            NNS_G2dFontFindGlyphIndex(FONT, DECODE(&p));
+        if ((p[0] == 0xe3 && p[1] == 0x80 && p[2] == 0x80) || p[0] == ' ') { /* U+3000 or a space */
+            SetControlVisibility(&editor->pageItemButtons[k], 0);
+            NNS_G2dFontFindGlyphIndex(font, DECODE(&p));
             continue;
         }
-        btn = self + 0x7ce4 + k * 0x174;
-        SetControlVisibility(btn, 1);
-        g = NNS_G2dFontFindGlyphIndex(FONT, DECODE(&p));
-        bits = GetFrameData(FONT, g);
-        if (g == 0xffff || bits == 0) {
-            SetControlVisibility(btn, 0);
+        button = &editor->pageItemButtons[k];
+        SetControlVisibility(button, 1);
+        g = NNS_G2dFontFindGlyphIndex(font, DECODE(&p));
+        bits = GetFrameData(font, g);
+        if (g == NO_GLYPH || bits == 0) {
+            SetControlVisibility(button, 0);
             continue;
         }
         {
-            int gw = NNS_G2dFontGetCharWidthsFromIndex(FONT, g)[2];
-            int ox = NNS_G2dFontGetCharWidthsFromIndex(FONT, g)[0] + (16 - gw) / 2;
+            /* Character widths: [0] left space, [2] advance. */
+            int advance = NNS_G2dFontGetCharWidthsFromIndex(font, g)[2];
+            int left = NNS_G2dFontGetCharWidthsFromIndex(font, g)[0] + (ICON_SIZE - advance) / 2;
             int y, bit;
-            FillBufferRange(BG, 0);
-            x0 = ox + dx;
-            
-            for (y = 0, bit = 0; y < INFO[1]; y++) {
-                for (j = 0; j < INFO[0]; j++) {
+            FillCanvas(&ICON, 0);
+            x0 = left + dx;
+
+            for (y = 0, bit = 0; y < CELL[1]; y++) {
+                for (j = 0; j < CELL[0]; j++) {
                     if ((u8)(*bits << bit) & 0x80)
-                        SetCanvasPixel(BG, j + x0, dy + y, 1);
+                        SetCanvasPixel(&ICON, j + x0, dy + y, 1);
                     if (bit == 7) {
                         bit = 0;
                         bits++;
@@ -94,7 +109,8 @@ extern "C" void RenderTextStampGlyphs(u8 *self)
                     }
                 }
             }
-            CopyTilesWithDefault(self + 0x2894 + k * 0x28, 0x38, GetSpriteTileNumber(btn + 0xc8) << 7);
+            QueueCanvasToVram(&editor->pageItemIcons[k], BOTH_SPRITE_VRAM,
+                                 GetSpriteTileNumber(button->widget.image) << 7);
         }
     }
 }

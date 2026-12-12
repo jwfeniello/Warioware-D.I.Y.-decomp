@@ -10,12 +10,13 @@
 #define gMusicEditPatternIndex target_021a2bac
 #define RefreshScoreNoteSprites target_021ea7ec
 #define RefreshDrumColumnNotes target_021ea6a8
-#define ApplySpriteOnce target_02005bbc
+#define PlaySoundOnce target_02005bbc
+#define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
 #define GetTouchYRelative_021e6d90 target_021e6d90
 #define PlayMelodicTrackNote target_021eb994
 #define PlayDrumTrackNote target_021ebb68
-#define SetBarSpriteAndPosition target_021eb22c
+#define ShowDrawnNoteLabel target_021eb22c
 #define FindAvailableSoundNoteRow target_021ec028
 #define SwapBytes target_021e81bc
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
@@ -28,7 +29,7 @@ typedef signed char s8;
 struct Self;
 
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 extern int gMusicEditTrack;
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex;
@@ -41,7 +42,7 @@ void StartWidgetMotionDefault(u8 *, int, int, int, int, int);
 void PlayMelodicTrackNote(Self *, int, int, int, int, int);
 void PlayDrumTrackNote(Self *, int, int, int, int);
 void RefreshScoreNoteSprites(Self *);
-void SetBarSpriteAndPosition(Self *, int);
+void ShowDrawnNoteLabel(Self *, int);
 int FindAvailableSoundNoteRow(Self *, int);
 void SwapBytes(u8 *, u8 *);
 void RefreshDrumColumnNotes(Self *, int);
@@ -49,7 +50,7 @@ void target_021eac94(Self *);
 void DrawScoreGridTiles(Self *);
 void ResetEditorIdleTimer(Self *);
 void UpdateNoteSelectionHighlight_021eaf3c(Self *);
-void ApplySpriteOnce(u8 *, int);
+void PlaySoundOnce(u8 *, int);
 void ShowTrackSelectionControls(Self *);
 // 021e9dac reaches a copy helper (020956d8) that the comparison counts as reading r3;
 // retail leaves the 0x2bf04 bound there, so it is passed explicitly.
@@ -125,7 +126,7 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *control) {
     short x;
     int touch = control[0x1e];
     short left = *(short *)(control + 0x10);
-    x = (short)(*GetTouchHistoryEntry(target_020c97d8, touch) - left);
+    x = (short)(*GetTouchHistoryEntry(gTouchInput, touch) - left);
     y = GetTouchYRelative_021e6d90(control, touch);
     short choice = s->choice;
     switch (choice) {
@@ -173,7 +174,7 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *control) {
                 PlayMelodicTrackNote(s, 0xb, gMusicEditTrack, r, 0, 0);
             }
             RefreshScoreNoteSprites(s);
-            SetBarSpriteAndPosition(s, r);
+            ShowDrawnNoteLabel(s, r);
         } else {
             clamped[0] = _s32_div_f(0x4e - y, DRUM_HEIGHT);
             ClampInt_021de4e0(&clamped[0], 0, 0xd);
@@ -229,7 +230,7 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *control) {
             DrawScoreGridTiles(s);
             if (!(s->selectionLeft == oldLeft && s->selectionRight == oldRight))
                 UpdateNoteSelectionHighlight_021eaf3c(s);
-            ApplySpriteOnce(s->snd, 0x2f);
+            PlaySoundOnce(s->snd, 0x2f);
             ResetEditorIdleTimer(s);
             break;
         }
@@ -268,7 +269,7 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *control) {
             target_021eac94(s);
             DrawScoreGridTiles(s);
             ResetEditorIdleTimer(s);
-            ApplySpriteOnce(s->snd, 0x32);
+            PlaySoundOnce(s->snd, 0x32);
             break;
         }
         }

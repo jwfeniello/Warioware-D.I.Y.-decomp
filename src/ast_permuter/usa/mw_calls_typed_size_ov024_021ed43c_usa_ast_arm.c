@@ -3,7 +3,7 @@
 #define UpdateSceneActorSprite ov024_021ed43c_usa_ast
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 #define SetAnimationIfChanged target_0200aa6c
 #define GetSceneActorPositionIndex target_021ef6ec
@@ -14,7 +14,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
 
-M2C_UNK ApplySpriteIfEnabled();
+M2C_UNK PlaySoundIfEnabled();
 M2C_UNK PlaySoundEffect();
 M2C_UNK SetSpriteAnimationIndex();
 M2C_UNK SetAnimationIfChanged();
@@ -30,7 +30,7 @@ void UpdateSceneActorSprite(void *arg0)
   };
   s32 temp_r3;
   s32 var_r8;
-  ApplySpriteIfEnabled(arg0 + 0x411C8, 0x200);
+  PlaySoundIfEnabled(arg0 + 0x411C8, 0x200);
   SetAnimationIfChanged(arg0 + 0x43280, GetSceneActorPositionIndex(arg0, *((s32 *) (((u8 *) arg0) + 0x411F4)), 0));
   SetSpriteAnimationIndex(arg0 + 0x44250, 0xA);
   SetSpriteAnimationIndex(arg0 + 0x443C0, 0xA);

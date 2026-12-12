@@ -18,6 +18,8 @@
 #define RefreshMenuEntryDisplay target_021e812c
 #define SetSceneTransitionMode target_021e8fe4
 #define ShowControlWithParams target_02012198
+#define gSaveManagerHigh target_021cad24
+#define gSaveManager target_021a2d24
 /* NAMES END */
 #pragma always_inline on
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
@@ -45,8 +47,8 @@ extern int target_021a2be0;
 extern u8 target_021a5d24[];
 extern int target_021a2c60;
 extern int target_020c0b64;
-extern u8 target_021cad24[];
-extern u8 target_021a2d24[];
+extern u8 gSaveManagerHigh[];
+extern u8 gSaveManager[];
 extern u8 target_021ef7c0[];
 }
 struct Obj { void Release() { if (this) ClearBuffer100(this); } };
@@ -89,8 +91,8 @@ extern "C" void InitRecordMenuScene(Self *self, void *arg)
             SetControlVisibility(self->sub, 1);
             RefreshMenuEntryAndChildren(self, B(0x1062c));
             ((Obj *)target_021a5d24)->Release();
-            if (target_021a2c60 == 0 && target_020c0b64 == 4 && target_021cad24[0xb08] != 0)
-                CommitSaveWithWorkerSync(target_021a2d24);
+            if (target_021a2c60 == 0 && target_020c0b64 == 4 && gSaveManagerHigh[0xb08] != 0)
+                CommitSaveWithWorkerSync(gSaveManager);
             break;
         case 3:
             SelectSingleMenuOption(self, target_021a2be0, 1);

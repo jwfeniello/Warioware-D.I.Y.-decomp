@@ -3,7 +3,7 @@
 #define InvalidateAndCopySamples target_02017a84
 #define ReturnZero_02093934 target_02093934
 #define GetSharedMicWord target_0209b2dc
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define _s32_div_f target_020b3f68
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 struct Bits { u8 b0 : 1; u8 rest : 7; };
 extern "C" int ReturnZero_02093934(void);
 extern "C" u32 GetSharedMicWord(void);
-extern "C" void MemFill32_0209561c(void *dst, int value, u32 size);
+extern "C" void MI_CpuFill8(void *dst, int value, u32 size);
 extern "C" void InvalidateAndCopySamples(u32 src, void *dst, u32 size);
 extern "C" int _s32_div_f(int a, int b);
 
@@ -37,7 +37,7 @@ extern "C" int ReadMicSamples(u8 *self, s16 *dst, u32 size) {
         last = GetSharedMicWord();
     u32 base;
     if (last == 0 || last < (base = *(u32 *)(self + 4)) || last >= *(u32 *)(self + 8) + base) {
-        MemFill32_0209561c(dst, 0, size);
+        MI_CpuFill8(dst, 0, size);
         return 0;
     }
     u32 len = *(u32 *)(self + 8);

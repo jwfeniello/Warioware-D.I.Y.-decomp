@@ -5,7 +5,7 @@
 #define EnableButtonAndRefresh target_0200e47c
 #define SetControlVisibility target_0200ea20
 #define IsSceneEnabled target_02039dbc
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlayEntrySoundEffect_021df510 target_021df510
 #define DrawRecordSlotPreview target_021df540
 #define SetAllListWidgetsEnabled target_021df840
@@ -20,7 +20,7 @@ typedef int bool;
 typedef unsigned char undefined;
 extern s32 IsSceneEnabled();
 extern u8 target_021df954[];
-extern void ApplySpriteIfEnabled();
+extern void PlaySoundIfEnabled();
 extern void EnableButtonAndRefresh();
 extern void SetControlVisibility();
 extern void SetAnimationActive();
@@ -48,7 +48,7 @@ void UpdateProfileSceneControls(undefined *arg0,undefined *arg1)
   }
   iVar1 = IsSceneEnabled();
   if (iVar1 != 0) {
-    ApplySpriteIfEnabled((int)(arg0 + 0x3264),
+    PlaySoundIfEnabled((int)(arg0 + 0x3264),
                   (uint)*(ushort *)(&(*(u8 *)target_021df954) + *(int *)(arg0 + 0x3260) * 2));
   }
   SetAllListWidgetsEnabled(arg0,1);

@@ -11,56 +11,61 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-extern M2C_UNK target_021a0b0c;
-u32 ReadRuleBits(s32, s32, s32);
+extern M2C_UNK target_021a0b0c;   /* second main-screen tile layer */
+u32 ReadRuleBits(void *, s32, s32);
 u32 ClampUnsigned_021e389c(u32, u32, u32);
 void FillTilemapSequence(void *, u32, s32, u16, u32, u32);
-void DrawSceneMessage_021f884c(void *, s32, s32);
+void DrawSceneMessage_021f884c(MicrogameEditor *, s32, s32);
 
-void DrawEditorOptionCaption(void *arg0, s32 arg1) {
-    u32 outgoing_4;
-    u32 outgoing_0;
-    s32 temp_r0;
-    s32 var_r2;
-    s32 var_r4;
+/* First message of each list of option captions. */
+#define MESSAGE_CAPTIONS 0x150000
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x2B730);
-    var_r4 = arg1 == 8;
-    switch (temp_r0) {
-    case 0xE:
-        DrawSceneMessage_021f884c(arg0, M2C_FIELD(arg0, s32 *, 0x2B80C) + 0x1500CA, var_r4);
+/* Draws the caption of the highlighted option (pickedOption) of the current
+ * option panel: the message is the panel's first caption plus the option;
+ * in state 61 the captions come in lists of 8, one list per value of bits
+ * 4-11 of the action being edited (clamped to 0-7). Then places the
+ * caption's 24 x 6 tile block (tiles from 0x231, palette 13) at column 4,
+ * row 15, or row 17 and with the text one pixel higher when
+ * `shownOptions` (the number of option buttons shown) is 8. */
+void DrawEditorOptionCaption(MicrogameEditor *editor, s32 shownOptions) {
+    s32 state;
+    s32 row;
+    s32 eightOptions;
+
+    state = editor->state.current;
+    eightOptions = shownOptions == 8;
+    switch (state) {
+    case EDITOR_PICK_CONDITION:
+        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0xCA, eightOptions);
         break;
-    case 0x1B:
-        DrawSceneMessage_021f884c(arg0, M2C_FIELD(arg0, s32 *, 0x2B80C) + 0x1500BA, var_r4);
+    case 27:
+        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0xBA, eightOptions);
         break;
-    case 0x1E:
-        DrawSceneMessage_021f884c(arg0, M2C_FIELD(arg0, s32 *, 0x2B80C) + 0x1500AC, var_r4);
+    case EDITOR_PICK_ACTION:
+        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0xAC, eightOptions);
         break;
-    case 0x1F:
-        DrawSceneMessage_021f884c(arg0, M2C_FIELD(arg0, s32 *, 0x2B80C) + 0x150054, var_r4);
+    case 31:
+        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x54, eightOptions);
         break;
-    case 0x31:
-        DrawSceneMessage_021f884c(arg0, M2C_FIELD(arg0, s32 *, 0x2B80C) + 0x15005C, var_r4);
+    case 49:
+        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x5C, eightOptions);
         break;
-    case 0x3C:
-        DrawSceneMessage_021f884c(arg0, M2C_FIELD(arg0, s32 *, 0x2B80C) + 0x150062, var_r4);
+    case 60:
+        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x62, eightOptions);
         break;
-    case 0x3D:
-        DrawSceneMessage_021f884c(arg0, M2C_FIELD(arg0, s32 *, 0x2B80C) + ((ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (s32) (arg0 + 0x2B7A0), 4, 8), 0U, 7U) * 8) + 0x15006A), var_r4);
+    case 61:
+        DrawSceneMessage_021f884c(editor, editor->pickedOption + ((ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0, 7) * 8) + MESSAGE_CAPTIONS + 0x6A), eightOptions);
         break;
-    case 0x3E:
-        DrawSceneMessage_021f884c(arg0, M2C_FIELD(arg0, s32 *, 0x2B80C) + 0x150041, var_r4);
+    case 62:
+        DrawSceneMessage_021f884c(editor, editor->pickedOption + MESSAGE_CAPTIONS + 0x41, eightOptions);
         break;
     }
-    outgoing_0 = 0x18;
-    if (var_r4 != 0) {
-        var_r2 = 0x11;
+    if (eightOptions != 0) {
+        row = 17;
     } else {
-        var_r2 = 0xF;
+        row = 15;
     }
-    outgoing_4 = 6;
-    FillTilemapSequence(&target_021a0b0c, 4U, var_r2, 0xD231U, outgoing_0, outgoing_4);
+    FillTilemapSequence(&target_021a0b0c, 4, row, 0xD231, 24, 6);
 }
-

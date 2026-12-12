@@ -7,12 +7,13 @@
 #define FlushCopyGraphicsTiles main_020086d8_usa_m2c
 #define LoadObjPaletteSlot main_020086c4_usa_m2c
 #define FlushAndDmaCopy target_02002b00
+#define gDmaQueue target_020c88a4
 #define GetGraphicsTileBase target_02008ac0
 #define DmaCopyGraphicsTiles_020084d0 target_020084d0
 #define SendGraphicsTilesToCard target_020085d4
 #define Fill16 target_020954c8
 #define ConstructArrayElements target_020b5f70
-#define ConstructResource target_0200794c
+#define DestructPaletteResource target_0200794c
 #define ConstructPaletteResource target_02007930
 /* NAMES END */
 typedef unsigned int u32;
@@ -27,13 +28,13 @@ typedef s32 M2C_UNK;
  SendGraphicsTilesToCard();
  Fill16();
  ConstructArrayElements();
-M2C_UNK ** ConstructResource();
-extern M2C_UNK target_020c88a4;
+M2C_UNK ** DestructPaletteResource();
+extern M2C_UNK gDmaQueue;
 s32 GetGraphicsTileBase();
 void ConstructPaletteResource();
 
 s32 ConstructStaticArray7x12(s32 arg0) {
-    ConstructArrayElements(arg0, 7, 0xC, ConstructPaletteResource, ConstructResource);
+    ConstructArrayElements(arg0, 7, 0xC, ConstructPaletteResource, DestructPaletteResource);
     return arg0;
 }
 
@@ -85,22 +86,22 @@ void FlushCopyGraphicsTiles(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     if (arg0 & 0x10) {
         if (arg0 & 4) {
-            FlushAndDmaCopy(&target_020c88a4, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x28), arg3, 1);
+            FlushAndDmaCopy(&gDmaQueue, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x28), arg3, 1);
         }
         if (arg0 & 8) {
-            FlushAndDmaCopy(&target_020c88a4, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x24), arg3, 1);
+            FlushAndDmaCopy(&gDmaQueue, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x24), arg3, 1);
         }
     }
     if (!(arg0 & 0x20)) {
         return;
     }
     if (arg0 & 4) {
-        FlushAndDmaCopy(&target_020c88a4, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x18), arg3, 1);
+        FlushAndDmaCopy(&gDmaQueue, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x18), arg3, 1);
     }
     if (!(arg0 & 8)) {
         return;
     }
-    FlushAndDmaCopy(&target_020c88a4, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x14), arg3, 1);
+    FlushAndDmaCopy(&gDmaQueue, arg1, arg2 + GetGraphicsTileBase(arg0 & ~0x14), arg3, 1);
 }
 
 void LoadObjPaletteSlot(s32 arg0, s32 arg1) {

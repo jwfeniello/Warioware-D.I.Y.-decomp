@@ -10,8 +10,8 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMusicEditTrack target_021a2c48
 #define _s32_div_f target_020b3f68
-#define IsSoundSlotEnabled target_021ec084
-#define FillBufferRange target_01ff8398
+#define IsEditedPatternLocked target_021ec084
+#define FillCanvas target_01ff8398
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
 #define SetAnimationActive target_0200ee2c
@@ -21,7 +21,7 @@
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
-#define UpdateSoundPanelSelectionFlag target_021eb4fc
+#define UpdateScoreBlendStep target_021eb4fc
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 /* NAMES END */
@@ -32,7 +32,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
-FillBufferRange();
+FillCanvas();
 PlaySoundEffect();
 StopSoundHandle_02005be0();
 SetSpriteAnimationIndex();
@@ -45,12 +45,12 @@ target_021ea0ec();
 SetMusicSettingSpriteFrame107();
 SetMusicSettingSpriteFrame10C();
 UpdateNoteSelectionHighlight_021eaf3c();
-UpdateSoundPanelSelectionFlag();
+UpdateScoreBlendStep();
 extern M2C_UNK gMessageBank;
 extern s32 gMusicEditTrack;
 s32 GetMessageString();
 s32 _s32_div_f();
-s32 IsSoundSlotEnabled();
+s32 IsEditedPatternLocked();
 
 /* Plays sound 6, shows message 0x130063, clears the selection and sets the
  * edited track's icon (panelWidgets[4]). */
@@ -78,10 +78,10 @@ void ClearScoreSelection(NoteEditor *editor) {
     editor->widgets314C[12].motionFlags &= ~1;
     editor->widgets314C[9].motionFlags = (u8)((editor->widgets314C[9].motionFlags & ~1) | 1);
     UpdateNoteSelectionHighlight_021eaf3c(editor);
-    FillBufferRange(editor->imageBuffer, 0);
+    FillCanvas(editor->imageBuffer, 0);
     GetSpriteTileOffsetForEngine(editor->object2BE6C);
     editor->selectState = NOTE_SELECT_CLEARED;
-    UpdateSoundPanelSelectionFlag(editor);
+    UpdateScoreBlendStep(editor);
 }
 
 /* Sets the edited track's icon (panelWidgets[4]) and moves panelWidgets[2]
@@ -94,7 +94,7 @@ void UpdateTrackSelectorSprite(NoteEditor *editor) {
 /* Places the playhead sprites from the playback position: two on the
  * pattern overview (192 pixels per pattern, from x 32) and one on the score
  * (12 pixels per step, relative to the first visible step, from x 24). The
- * second overview sprite, widgets6214[49], is shown only while the position
+ * second overview sprite, overview[49], is shown only while the position
  * is not negative. */
 void UpdatePlayheadSprites(NoteEditor *editor) {
     s32 x;
@@ -103,9 +103,9 @@ void UpdatePlayheadSprites(NoteEditor *editor) {
     s32 visible;
 
     x = _s32_div_f(editor->timing.position * 192, 240);
-    editor->widgets6214[2].x = (s16)((x / 4096) + 32);
+    editor->overview[2].x = (s16)((x / 4096) + 32);
     x2 = _s32_div_f(editor->timing.position * 192, 240);
-    editor->widgets6214[49].x = (s16)((x2 / 4096) + 32);
+    editor->overview[49].x = (s16)((x2 / 4096) + 32);
     x3 = _s32_div_f((editor->timing.position - (editor->firstVisibleStep * MUSIC_STEP_TIME)) * 384, 240);
     editor->widgets5E5C[0].x = (s16)((x3 / 4096) + 24);
     if (editor->timing.position >= 0) {
@@ -113,15 +113,15 @@ void UpdatePlayheadSprites(NoteEditor *editor) {
     } else {
         visible = 0;
     }
-    SetControlVisibility((s32)&editor->widgets6214[49], visible);
+    SetControlVisibility((s32)&editor->overview[49], visible);
 }
 
-/* If the edited pattern is locked (IsSoundSlotEnabled): hides the tool
+/* If the edited pattern is locked (IsEditedPatternLocked): hides the tool
  * group and widgets314C[9], [6] and [7], sets frame 1 on widgets314C[3] and
  * on the volume and pan sprites, clears imageF4 of widgets314C[3]-[5],
- * clears the sprite of widgets6214[52] and hides widgets6214[53]. */
+ * clears the sprite of overview[52] and hides overview[53]. */
 void HideScoreControlsWhileBusy(NoteEditor *editor) {
-    if (IsSoundSlotEnabled() == 0) {
+    if (IsEditedPatternLocked() == 0) {
         return;
     }
     SetControlVisibility(&editor->toolGroup, 0);
@@ -134,8 +134,8 @@ void HideScoreControlsWhileBusy(NoteEditor *editor) {
     editor->widgets314C[3].imageF4 = 0;
     editor->widgets314C[4].imageF4 = 0;
     editor->widgets314C[5].imageF4 = 0;
-    SetSpriteAnimationIndex(editor->widgets6214[52].image, -1);
-    SetControlVisibility((s32)&editor->widgets6214[53], 0);
+    SetSpriteAnimationIndex(editor->overview[52].image, -1);
+    SetControlVisibility((s32)&editor->overview[53], 0);
 }
 
 /* Stores `flag` in flag2B779 and makes widgets314C[1] active only when it

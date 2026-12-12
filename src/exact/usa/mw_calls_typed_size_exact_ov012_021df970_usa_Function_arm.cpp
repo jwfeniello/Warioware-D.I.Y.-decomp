@@ -5,7 +5,7 @@
 #define StartAnimationSimple target_0200d730
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define UpdateSceneLayerScroll target_02038cf0
-#define ComputeMusicPlaybackPosition target_02034728
+#define SeekTempoTiming target_02034728
 #define PositionSongPreviewCursor target_021e904c
 #define InitTempoTiming target_020346e8
 #define ResetCreationPreviewControls target_021e2acc
@@ -15,7 +15,7 @@
 #define UpdateAnimationTimer target_0200d814
 #define UpdateScrollWithSpeedButton target_02038d04
 #define ScrollBackgroundStep target_02038d8c
-#define UpdatePaletteScrollAnimation target_020378f8
+#define UpdatePromptPaletteCycle target_020378f8
 #define GetSpriteTileNumber target_0200aa84
 #define IncrementCounter target_02039d4c
 /* NAMES END */
@@ -28,7 +28,7 @@ struct VObj { virtual void v0(); virtual void v1(); virtual void v2(s32); virtua
 
 extern "C" {
 void UpdateSceneLayerScroll(void *);
-void ComputeMusicPlaybackPosition(void *, s32);
+void SeekTempoTiming(void *, s32);
 void PositionSongPreviewCursor(void *);
 void InitTempoTiming(void *, int);
 void ResetCreationPreviewControls(void *, int);
@@ -41,7 +41,7 @@ void UpdateAnimationTimer(void *);
 void StartAnimationSimple(void *, int, int);
 void UpdateScrollWithSpeedButton(void *);
 void ScrollBackgroundStep(void *);
-void UpdatePaletteScrollAnimation(void *, int, s32);
+void UpdatePromptPaletteCycle(void *, int, s32);
 int GetSpriteTileNumber(void *);
 void QueueCanvasToVramDmaCopy(void *, int, u32, int, int);
 void IncrementCounter(void *, int);
@@ -63,7 +63,7 @@ extern "C" void UpdateSongPreviewScroll(u8 *self) {
   if (*(s16 *)(self + 0x296a) == 1) {
   switch (W(0x1e81c)) {
   case 1: {
-    ComputeMusicPlaybackPosition(self + 0x1e838, VARG());
+    SeekTempoTiming(self + 0x1e838, VARG());
     PositionSongPreviewCursor(self);
     if (B(0x1e850) == 0) {
       goto end;
@@ -135,7 +135,7 @@ end:
   }
   UpdateScrollWithSpeedButton(self);
   ScrollBackgroundStep(self);
-  UpdatePaletteScrollAnimation(self, 0x20, VARG());
+  UpdatePromptPaletteCycle(self, 0x20, VARG());
   int tile = GetSpriteTileNumber(self + 0xe28c) << 7;
   u32 pal = ((u32)W(0x44) >> 14 & 0xf) << 10;
   QueueCanvasToVramDmaCopy(self + 0x2640, 0x38, pal, tile, 0x400);

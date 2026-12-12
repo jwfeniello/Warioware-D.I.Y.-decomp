@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawTileGraphicToLayers main_020169b0_usa_DrawTileGraphicToLayers
+#define gBgLayers target_021a0ad0
 #define GetBackgroundLayerIndex target_02009c9c
 #define FillTilemapRange target_02008e20
 #define FillTilemapSequenceFlipXY target_02009940
@@ -21,7 +22,7 @@ struct Sprite {
   unsigned short tile;
 };
 extern "C" {
-extern Layer target_021a0ad0[];
+extern Layer gBgLayers[];
 int GetBackgroundLayerIndex(unsigned);
 void FillTilemapRange(Layer *, int);
 void FillTilemapSequenceFlipXY(Layer *, int, int, unsigned short, int, int);
@@ -39,7 +40,7 @@ DrawTileGraphicToLayers(Sprite *s, int x, int y,
   if ((s->flags & 0x30) == 0x30) {
     {
       Layer *layer =
-          &target_021a0ad0[GetBackgroundLayerIndex((s->flags & ~0x30) | 0x10)];
+          &gBgLayers[GetBackgroundLayerIndex((s->flags & ~0x30) | 0x10)];
       if (clear)
         FillTilemapRange(layer, 0);
       layer->dirty = 1;
@@ -58,7 +59,7 @@ DrawTileGraphicToLayers(Sprite *s, int x, int y,
     }
     {
       Layer *layer =
-          &target_021a0ad0[GetBackgroundLayerIndex((s->flags & ~0x30) | 0x20)];
+          &gBgLayers[GetBackgroundLayerIndex((s->flags & ~0x30) | 0x20)];
       if (clear)
         FillTilemapRange(layer, 0);
       layer->dirty = 1;
@@ -76,7 +77,7 @@ DrawTileGraphicToLayers(Sprite *s, int x, int y,
                         s->graphic->width, s->graphic->height);
     }
   } else {
-    Layer *layer = &target_021a0ad0[GetBackgroundLayerIndex(s->flags)];
+    Layer *layer = &gBgLayers[GetBackgroundLayerIndex(s->flags)];
     if (clear)
       FillTilemapRange(layer, 0);
     layer->dirty = 1;

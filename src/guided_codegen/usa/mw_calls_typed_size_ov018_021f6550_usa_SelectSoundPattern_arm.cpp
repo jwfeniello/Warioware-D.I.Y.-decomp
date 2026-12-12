@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectSoundPattern ov018_021f6550_usa_SelectSoundPattern
-#define GetArrangementBarX target_021f44b0
+#define MoveArrangementPlaybackToSlot ov018_021f6550_usa_SelectSoundPattern
+#define gArrangementLayoutX target_0220b5de
+#define gScreens target_020c94f4
+#define GetArrangementBarY target_021f44b0
 #define InitTempoTiming target_020346e8
 #define UpdatePlaybackTimeDigits target_021f374c
 #define SetControlVisibility target_0200ea20
@@ -9,35 +11,49 @@
 /* NAMES END */
 
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 extern "C" {
-extern short target_0220b5de[];
-extern int target_020c94f4[], target_021a2c0c;
-extern u8 target_021a2b75;
-short GetArrangementBarX(u8 *, int);
-void InitTempoTiming(u8 *, int), UpdatePlaybackTimeDigits(u8 *),
-    SetControlVisibility(u8 *, int), DoNothing_021f5ba0(u8 *, int),
-    UpdateSoundPatternMarker(u8 *);
+extern short gArrangementLayoutX[]; /* x of the arrangement layout records */
+/* Background layer settings, as words: [125] (+0x1F4) is the sub screen's
+ * x scroll (docs/microgame_editor.md). */
+extern int gScreens[];
+extern int target_021a2c0c; /* track copied in the track copy mode */
+extern u8 target_021a2b75;  /* probably the track copy mode */
+short GetArrangementBarY(ArrangementScene *, int);
+void InitTempoTiming(MusicTiming *, int), UpdatePlaybackTimeDigits(ArrangementScene *),
+    SetControlVisibility(void *, int), DoNothing_021f5ba0(ArrangementScene *, int),
+    UpdateSoundPatternMarker(ArrangementScene *);
 }
-extern "C" void SelectSoundPattern(u8 *editor, int index) {
-  InitTempoTiming(editor + 0x1c5e4, index * 32);
-  UpdatePlaybackTimeDigits(editor);
-  short x = target_0220b5de[(index + 25) * 32];
-  target_020c94f4[125] = -32;
-  *(short *)(editor + 0x12e60) = x - 8;
-  *(short *)(editor + 0x12e62) = GetArrangementBarX(editor, index);
-  *(short *)(editor + 0xda28) = 32;
-  *(short *)(editor + 0xda2a) = 51;
-  *(short *)(editor + 0xdb98) = 32;
-  *(short *)(editor + 0xdb9a) = 51;
-  *(short *)(editor + 0xdd08) = 31;
+
+#define TRACK_ROW_Y(track) ((track) * 20 + 70)
+#define NOTE_INDICATOR 11 /* widgetsCE94[11 + track] */
+
+/* Moves playback to the start of slot `slot`: restarts the timing there
+ * (slot * 32 steps), updates the time digits, puts the playhead 8 px left
+ * of the slot's bar, resets the strip scroll, widgetsCE94[8]/[9] and the
+ * track marker widgetsCE94[10] (on the copied track's row, the picker
+ * track's row while gridFlags[0] and [2] are set, else y 110), hides the
+ * note indicators and updates the end marker of the strip. */
+extern "C" void MoveArrangementPlaybackToSlot(ArrangementScene *scene, int slot) {
+  InitTempoTiming(&scene->timing, slot * MUSIC_STEPS);
+  UpdatePlaybackTimeDigits(scene);
+  short x = gArrangementLayoutX[(slot + ARRANGE_SLOT_WIDGETS) * ARRANGE_LAYOUT_SHORTS];
+  gScreens[125] = -32;
+  scene->widgets[ARRANGE_PLAYHEAD].x = x - 8;
+  scene->widgets[ARRANGE_PLAYHEAD].y = GetArrangementBarY(scene, slot);
+  scene->widgetsCE94[8].x = 32;
+  scene->widgetsCE94[8].y = 51;
+  scene->widgetsCE94[9].x = 32;
+  scene->widgetsCE94[9].y = 51;
+  scene->widgetsCE94[10].x = 31;
   if (target_021a2b75)
-    *(short *)(editor + 0xdd0a) = target_021a2c0c * 20 + 70;
-  else if (editor[0x1c5d0] && editor[0x1c5d2])
-    *(short *)(editor + 0xdd0a) = *(int *)(editor + 0x209ec) * 20 + 70;
+    scene->widgetsCE94[10].y = TRACK_ROW_Y(target_021a2c0c);
+  else if (scene->gridFlags[0] && scene->gridFlags[2])
+    scene->widgetsCE94[10].y = TRACK_ROW_Y(scene->pickerTrack);
   else
-    *(short *)(editor + 0xdd0a) = 110;
-  for (int i = 0; i < 5; ++i)
-    SetControlVisibility(editor + 0xce94 + (i + 11) * 0x170, 0);
-  DoNothing_021f5ba0(editor, index);
-  UpdateSoundPatternMarker(editor);
+    scene->widgetsCE94[10].y = 110;
+  for (int i = 0; i < MUSIC_TRACKS; ++i)
+    SetControlVisibility(&scene->widgetsCE94[i + NOTE_INDICATOR], 0);
+  DoNothing_021f5ba0(scene, slot);
+  UpdateSoundPatternMarker(scene);
 }

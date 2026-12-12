@@ -1,30 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSoundPanelMode_021eedf4 ov018_021eedf4_usa_SetSoundPanelMode
+#define HandleArrangementPlayButton ov018_021eedf4_usa_SetSoundPanelMode
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetPromptTextImmediate target_02039814
-#define SetSoundEditorMode target_021f66a4
+#define SetArrangementMode target_021f66a4
 /* NAMES END */
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
+#include "wwdiy/music_editor.h"
 extern "C" {
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), SetPromptTextImmediate(u8 *, int),
-    SetSoundEditorMode(u8 *, int);
+void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
+    SetPromptTextImmediate(ArrangementScene *, int), SetArrangementMode(ArrangementScene *, int);
 void SetSpriteAnimationIndex(u8 *, int);
 }
-extern "C" void SetSoundPanelMode_021eedf4(u8 *editor, u8 *control) {
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
-  SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 1507333));
+
+/* Probably the play button of the arrangement scene: shows message
+ * 0x170005, gives the button table handler 20, switches to
+ * ARRANGE_PLAYING, clears bit 2 of the motionFlags of widgetsCE94[8] and
+ * [9], shows their playing animations (143, 146) and stops the picker's
+ * demo phrase. */
+extern "C" void HandleArrangementPlayButton(ArrangementScene *scene, MusicWidget *button) {
+  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170005));
   MemberCallbackRecord p = {target_0220a244[20].functionAddress,
                             target_0220a244[20].encodedThisAdjustment - 112};
-  *(MemberCallbackRecord *)(control + 0x6c) = p;
-  SetSoundEditorMode(editor, 1);
-  editor[0xda40] &= ~4;
-  editor[0xdbb0] &= ~4;
-  SetSpriteAnimationIndex(editor + 0xdadc, 143);
-  SetSpriteAnimationIndex(editor + 0xdc4c, 146);
-  editor[0xa81e] = 0;
+  *(MemberCallbackRecord *)&button->callback6C = p;
+  SetArrangementMode(scene, ARRANGE_PLAYING);
+  scene->widgetsCE94[8].motionFlags &= ~4;
+  scene->widgetsCE94[9].motionFlags &= ~4;
+  SetSpriteAnimationIndex(scene->widgetsCE94[8].image, 143);
+  SetSpriteAnimationIndex(scene->widgetsCE94[9].image, 146);
+  scene->picker.demoPlaying = 0;
 }

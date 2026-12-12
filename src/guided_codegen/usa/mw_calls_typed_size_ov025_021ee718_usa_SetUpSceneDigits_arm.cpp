@@ -1,24 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpSceneDigits ov025_021ee718_usa_SetUpSceneDigits
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gPlayHighScores target_021a2c6c
 #define CopyTilemapRectangle target_0200906c
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define AttachChildToVector_02010eb0 target_02010eb0
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 /* NAMES END */
 
 typedef unsigned char u8;
 extern "C" {
-extern unsigned short *target_021a2c6c;
-extern u8 target_021a0ae4[], target_021a0b34[];
+extern unsigned short *gPlayHighScores;
+extern u8 gMainBg1[], gSubBg1[];
 void SetSpriteAnimParams(u8 *, int, int, int), SetControlVisibility(u8 *, int),
     SetSpriteAnimationIndex(u8 *, short), AttachChildToVector_02010eb0(u8 *, u8 *),
     CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
-    ApplySpriteIfEnabled(u8 *, int);
+    PlaySoundIfEnabled(u8 *, int);
 }
 extern "C" void SetUpSceneDigits(u8 *scene) {
-  unsigned short number = target_021a2c6c ? *target_021a2c6c : 0;
+  unsigned short number = gPlayHighScores ? *gPlayHighScores : 0;
   for (int i = 0; i < 3; i++) {
     SetSpriteAnimParams(scene + 0x43e9c + i * 0x170, *(int *)(scene + 0x422f4),
                     *(int *)(scene + 0x422f8), 0);
@@ -32,7 +35,7 @@ extern "C" void SetUpSceneDigits(u8 *scene) {
   SetSpriteAnimationIndex(scene + 0x44244, (short)(22 + number / 1 % 10));
   for (int i = 0; i < 3; i++)
     AttachChildToVector_02010eb0(scene + 0x2704, scene + 0x43e9c + i * 0x170);
-  CopyTilemapRectangle(target_021a0ae4, 0, 0, 64, 24, scene + 0x42894, 0, 0);
-  CopyTilemapRectangle(target_021a0b34, 0, 0, 64, 24, scene + 0x428a8, 0, 0);
-  ApplySpriteIfEnabled(scene + 0x411c8, 0x1f3);
+  CopyTilemapRectangle(gMainBg1, 0, 0, 64, 24, scene + 0x42894, 0, 0);
+  CopyTilemapRectangle(gSubBg1, 0, 0, 64, 24, scene + 0x428a8, 0, 0);
+  PlaySoundIfEnabled(scene + 0x411c8, 0x1f3);
 }

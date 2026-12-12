@@ -1,10 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gBgLayers target_021a0ad0
+#define gPlayHighScores target_021a2c6c
 #define _s32_div_f target_020b3f68
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneResourceDefault target_02007a58
@@ -12,8 +16,10 @@
 #define SetSceneLayerParams target_02008ddc
 #define LoadTileResourceAt target_02008fac
 #define LoadSceneResourceMemory target_0200b1c0
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 #define LoadTwoResources target_0200136c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define LoadSceneBackgroundCharData target_02008a28
 /* NAMES END */
 typedef unsigned int u32;
@@ -60,10 +66,10 @@ struct Data_AttachChildToVector_02010eb0_arg0 {
     u32 field_cc;
     u32 field_d0;
 };
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 struct E12 { u8 b[12]; };
-extern struct E12 target_021a0a6c[];
-extern M2C_UNK target_021a0ad0;
+extern struct E12 gPalettes[];
+extern M2C_UNK gBgLayers;
 extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021a0b48;
 extern M2C_UNK target_021a0b70;
@@ -71,9 +77,9 @@ extern s32 target_021f0810;
 extern s32 target_021f096c;
 extern s32 target_021f097c;
 extern struct Data_LoadPaletteFromBuffer_arg1 target_021f0a4c;
-extern struct Data_SetSceneLayerParams_arg0 target_021a0ae4;
-extern struct Data_SetSceneLayerParams_arg0 target_021a0b34;
-extern u16 *target_021a2c6c;
+extern struct Data_SetSceneLayerParams_arg0 gMainBg1;
+extern struct Data_SetSceneLayerParams_arg0 gSubBg1;
+extern u16 *gPlayHighScores;
 extern u32 target_021f0e10;
 extern u32 target_021f1858;
 extern u32 target_021f3310;
@@ -82,7 +88,7 @@ s32 GetSpriteShapeSizeIndex(s32);
 s32 _s32_div_f(s32, s32);
 u32 LoadPaletteFromBuffer(struct Data_LoadPaletteFromBuffer_arg0 *, struct Data_LoadPaletteFromBuffer_arg1 *, s32);
 void LoadTwoResources(M2C_UNK *);
-void ApplySpriteIfEnabled(void *, s32);
+void PlaySoundIfEnabled(void *, s32);
 void LoadSceneResourceDefault(s32, M2C_UNK *, s32);
 void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
 void LoadSceneBackgroundCharData(s32, u32 *, s32, s32);
@@ -106,33 +112,33 @@ void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
     void *temp_r6;
 
     LoadTwoResources(&target_021f0810);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x30) = 7;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x158) = 7;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x48) = 6;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x170) = 6;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = 0x15;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x138) = 0x15;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xBC) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E4) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x64) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x68) = 1;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x6C) = 1;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x18C) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x190) = 1;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x194) = 1;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x24) = 1;
-    SetSceneLayerParams(&target_021a0ae4, 3, 0);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x14C) = 1;
-    SetSceneLayerParams(&target_021a0b34, 3, 0);
-    LoadSceneResourceDefault((s32)&target_021a0a6c[GetSpriteShapeSizeIndex(0x14)], &target_021f096c, 0);
-    LoadSceneResourceDefault((s32)&target_021a0a6c[GetSpriteShapeSizeIndex(0x24)], &target_021f096c, 0);
+    M2C_FIELD(&gScreens, s32 *, 0x30) = 7;
+    M2C_FIELD(&gScreens, s32 *, 0x158) = 7;
+    M2C_FIELD(&gScreens, s32 *, 0x48) = 6;
+    M2C_FIELD(&gScreens, s32 *, 0x170) = 6;
+    M2C_FIELD(&gScreens, s32 *, 0x10) = 0x15;
+    M2C_FIELD(&gScreens, s32 *, 0x138) = 0x15;
+    M2C_FIELD(&gScreens, s32 *, 0xBC) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1E4) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x64) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x68) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0x6C) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0x18C) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x190) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0x194) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0x24) = 1;
+    SetSceneLayerParams(&gMainBg1, 3, 0);
+    M2C_FIELD(&gScreens, s32 *, 0x14C) = 1;
+    SetSceneLayerParams(&gSubBg1, 3, 0);
+    LoadSceneResourceDefault((s32)&gPalettes[GetSpriteShapeSizeIndex(0x14)], &target_021f096c, 0);
+    LoadSceneResourceDefault((s32)&gPalettes[GetSpriteShapeSizeIndex(0x24)], &target_021f096c, 0);
     LoadSceneBackgroundCharData(0x35, &target_021f0e10, 0, 1);
     LoadCharacterGraphicsFile(0x16, &target_021f097c, 0, 0);
     LoadCharacterGraphicsFile(0x26, &target_021f097c, 0, 0);
     LoadTileResourceAt(&target_021a0af8, 0, arg0 + 0x42344);
     LoadTileResourceAt(&target_021a0b48, 0, arg0 + 0x423A8);
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x38) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x88) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x38) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x88) = 1;
     M2C_FIELD(arg0, s32 *, 0x44FE4) = 0;
     M2C_FIELD(arg0, s32 *, 0x44FDC) = 0;
     M2C_FIELD(arg0, s8 *, 0x44FE1) = 1;
@@ -140,8 +146,8 @@ void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
     LoadSceneResourceMemory(&target_021a0b70, 0x10, &target_021f1858, 0, outgoing_0);
     outgoing_0 = 1;
     LoadSceneResourceMemory(&target_021a0b70, 0x20, &target_021f3310, 0, outgoing_0);
-    LoadPaletteFromBuffer((struct Data_LoadPaletteFromBuffer_arg0 *) &target_021a0a6c[GetSpriteShapeSizeIndex(0x18)], &target_021f0a4c, 0);
-    LoadPaletteFromBuffer((struct Data_LoadPaletteFromBuffer_arg0 *) &target_021a0a6c[GetSpriteShapeSizeIndex(0x28)], &target_021f0a4c, 0);
+    LoadPaletteFromBuffer((struct Data_LoadPaletteFromBuffer_arg0 *) &gPalettes[GetSpriteShapeSizeIndex(0x18)], &target_021f0a4c, 0);
+    LoadPaletteFromBuffer((struct Data_LoadPaletteFromBuffer_arg0 *) &gPalettes[GetSpriteShapeSizeIndex(0x28)], &target_021f0a4c, 0);
     SetSpriteAnimParams(arg0 + 0x42ECC, ((struct Big *)arg0)->a0, ((struct Big *)arg0)->b0, 0);
     M2C_FIELD(arg0, s16 *, 0x43038) = 0x18;
     SetSpriteAnimationIndex(arg0 + 0x42F94, 4);
@@ -154,8 +160,8 @@ void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
     SetSpriteAnimParams(arg0 + 0x438DC, ((struct Big *)arg0)->a0, ((struct Big *)arg0)->b0, 0);
     M2C_FIELD(arg0, s16 *, 0x43A48) = 0x18;
     SetControlVisibility(arg0 + 0x438DC, 0);
-    if (target_021a2c6c != NULL) {
-        var_r0 = *target_021a2c6c;
+    if (gPlayHighScores != NULL) {
+        var_r0 = *gPlayHighScores;
     } else {
         var_r0 = 0;
     }
@@ -207,6 +213,6 @@ void ov025_021e91e4_usa_boundedarrays_v0(void *arg0) {
     AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x42D5C);
     AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x43A4C);
     AttachChildToVector_02010eb0(arg0 + 0x2704, arg0 + 0x43BBC);
-    ApplySpriteIfEnabled(arg0 + 0x411C8, 0x1ED);
+    PlaySoundIfEnabled(arg0 + 0x411C8, 0x1ED);
 }
 

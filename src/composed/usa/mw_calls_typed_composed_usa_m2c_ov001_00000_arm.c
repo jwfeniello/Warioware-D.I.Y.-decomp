@@ -3,6 +3,7 @@
 #define RequestSceneModeChange_021dfbe4 ov001_021dfbe4_usa_m2c_composed
 #define RequestSceneMode target_02002298
 #define SetSceneDirtyFlag target_020022b0
+#define gNoCallback target_020bfc00
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -14,7 +15,7 @@ typedef s32 M2C_UNK;
 typedef struct { u32 word[2]; } Copy2;
 M2C_UNK RequestSceneMode();
 M2C_UNK SetSceneDirtyFlag();
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern s32 target_021a2b88;
 extern s32 target_021a2b94;
 extern s32 target_021a2b98;
@@ -25,7 +26,7 @@ extern s8 target_021a2b67;
 extern s8 target_021a2b68;
 
 void RequestSceneModeChange_021dfbe4(void *arg0) {
-    M2C_FIELD(arg0, Copy2 *, 0x40f8) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x40f8) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     switch (target_021a2b88) {
     case 0:
         RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 5U);

@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitWaveCurve main_02017ab4_usa_InitWaveCurve
+#define FX_SinCosTable_ target_020ba9c0
 #define MATH_MakeFFTSinTable target_020a63b4
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define ResetPitchDetector target_02017b60
 /* NAMES END */
 struct Wave {
@@ -15,9 +16,9 @@ struct Trig {
   short sine, cosine;
 };
 extern "C" {
-extern Trig target_020ba9c0[];
+extern Trig FX_SinCosTable_[];
 void MATH_MakeFFTSinTable(Wave *, int);
-void MemFill32_0209561c(void *, int, int);
+void MI_CpuFill8(void *, int, int);
 void ResetPitchDetector(Wave *);
 }
 
@@ -28,9 +29,9 @@ extern "C" Wave *InitWaveCurve(Wave *w) {
   MATH_MakeFFTSinTable(w, 8);
   for (int i = 0; i < 256; ++i) {
     int angle = ((i << 16) / 256) >> 4;
-    w->curve[i] = (-target_020ba9c0[angle].cosine * 1884) / 4096 + 2212;
+    w->curve[i] = (-FX_SinCosTable_[angle].cosine * 1884) / 4096 + 2212;
   }
-  MemFill32_0209561c(w->buffer, 0, 2048);
+  MI_CpuFill8(w->buffer, 0, 2048);
   ResetPitchDetector(w);
   return w;
 }

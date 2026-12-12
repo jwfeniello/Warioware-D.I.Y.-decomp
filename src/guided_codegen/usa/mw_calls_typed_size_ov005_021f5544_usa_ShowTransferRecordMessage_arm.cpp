@@ -3,6 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetSelectionPromptLayout target_02038880
 #define ConfigurePromptWindow_0203812c target_0203812c
+#define gNoCallback target_020bfc00
 #define UpdateTransferChoiceWidgets target_02201a5c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetTransferWidgetAnimations target_022025a8
@@ -42,6 +43,6 @@ extern "C" void ShowTransferRecordMessage(u8 *s, int message,
                   12);
   CB cb = target_02204fa0[443];
   cb.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_0203812c(s, s + 0x18634, next, cb, target_020bfc00, target_020bfc00);
+  ConfigurePromptWindow_0203812c(s, s + 0x18634, next, cb, gNoCallback, gNoCallback);
   SetControlVisibility(s + 0x1870c, 0);
 }

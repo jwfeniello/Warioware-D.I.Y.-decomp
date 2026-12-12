@@ -3,6 +3,7 @@
 #define UpdateSceneDisplayWindow ov016_021e3fdc_usa_shared_context
 #define AnimateSceneDisplayWidget target_021e2a0c
 #define ConfigureSceneDisplayWindow target_021e4064
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,10 +14,10 @@ typedef s32 M2C_UNK;
 
 AnimateSceneDisplayWidget();
 ConfigureSceneDisplayWindow();
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 
 void UpdateSceneDisplayWindow(void *arg0) {
-  M2C_UNK *context = &target_020c94f4;
+  M2C_UNK *context = &gScreens;
 
   if (M2C_FIELD(arg0, s32 *, 0xC6E8) == 0x1000) {
     AnimateSceneDisplayWidget(arg0, arg0 + 0x5B40, 1);

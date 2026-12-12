@@ -1,10 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshMenuPanelLayout ov002_021e5ce4_usa_RefreshMenuPanelLayout
+#define gScreens target_020c94f4
+#define gSaveManager target_021a2d24
 #define RefreshMenuPanelEntries target_021e73a0
 #define DrawMenuEntryBarChart target_02041490
 #define LayoutMenuPanelByMode target_02041bbc
 #define StartWidgetFadeOutAnimation target_02042694
 #define RefreshMenuStatPanel target_021eae70
+#define gNoCallback target_020bfc00
 #define ShowEntryScoreDigits target_021eafa8
 #define SetControlVisibility target_0200ea20
 #define StartWidgetFadeInAnimation target_02042710
@@ -19,9 +22,9 @@ struct Mode {
   u8 active : 1, flip : 1, unused : 6;
 };
 extern "C" {
-extern MemberCallbackRecord target_020bfc00, target_021ef7c0[];
-extern int target_020c94f4[], target_020c0b64;
-extern u8 target_021a2d24[];
+extern MemberCallbackRecord gNoCallback, target_021ef7c0[];
+extern int gScreens[], target_020c0b64;
+extern u8 gSaveManager[];
 void ShowEntryScoreDigits(u8 *, int), SetControlVisibility(u8 *, int),
     StartWidgetFadeInAnimation(u8 *), RefreshMenuPanelEntries(u8 *),
     DrawMenuEntryBarChart(u8 *, u8 *, void *, int), LayoutMenuPanelByMode(u8 *, int),
@@ -29,12 +32,12 @@ void ShowEntryScoreDigits(u8 *, int), SetControlVisibility(u8 *, int),
 }
 
 extern "C" void RefreshMenuPanelLayout(u8 *scene) {
-  target_020c94f4[143] = 0;
+  gScreens[143] = 0;
   if (!((Mode *)(scene + 0x2dc53))->active)
     RefreshMenuPanelEntries(scene);
   if (((Flags *)(scene + 0x2dc52))->pending &&
       ((Mode *)(scene + 0x2dc53))->flip) {
-    DrawMenuEntryBarChart(scene + 0x12854, target_021a2d24 + 0x3000,
+    DrawMenuEntryBarChart(scene + 0x12854, gSaveManager + 0x3000,
                     target_020c0b64 == 4 ? *(void **)(scene + 0x21b08) : 0,
                     *(int *)(scene + 0x2dc48));
     ((Flags *)(scene + 0x2dc52))->pending = 0;

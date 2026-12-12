@@ -7,167 +7,64 @@
 #define BeginEditorPanelReturnTransition target_02204da0
 /* NAMES END */
 typedef unsigned int u32;
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
 extern void ActivateButtonAndPlaySound();
 extern void ResetEditorIdleTimer();
 extern void BeginEditorPanelCloseTransition();
 extern void BeginEditorPanelReturnTransition();
 
-void HandleEditorPanelButton_021e3728(undefined *arg0,undefined *arg1)
+/* Touch handler of a panel's close button. In states 12, 13, 28, 29, 63,
+ * 65 and 68 or above it does nothing; otherwise it animates the button
+ * with a sound, starts the panel's close transition (or the return
+ * transition when byte pad2B854 is set) and resets the idle timer. Every
+ * state up to 67 has its own case, as in the retail jump table. */
+void HandleEditorPanelButton_021e3728(MicrogameEditor *editor, void *button)
 
 {
-  switch(*(undefined4 *)(arg0 + 0x2b730)) {
-  case 0:
+  switch(editor->state.current) {
+  case EDITOR_TOP: case EDITOR_OBJECT_RULE: case 2: case 3: case 4: case 5:
+  case 6: case 7: case 8: case 9: case 10: case 11:
     break;
-  case 1:
-    break;
-  case 2:
-    break;
-  case 3:
-    break;
-  case 4:
-    break;
-  case 5:
-    break;
-  case 6:
-    break;
-  case 7:
-    break;
-  case 8:
-    break;
-  case 9:
-    break;
-  case 10:
-    break;
-  case 0xb:
-    break;
-  case 0xc:
+  case 12:
     return;
-  case 0xd:
+  case EDITOR_RULE_ITEM:
     return;
-  case 0xe:
+  case EDITOR_PICK_CONDITION: case 15: case 16: case 17: case 18: case 19:
+  case 20: case 21: case 22: case 23: case 24: case 25:
+  case 26: case 27:
     break;
-  case 0xf:
-    break;
-  case 0x10:
-    break;
-  case 0x11:
-    break;
-  case 0x12:
-    break;
-  case 0x13:
-    break;
-  case 0x14:
-    break;
-  case 0x15:
-    break;
-  case 0x16:
-    break;
-  case 0x17:
-    break;
-  case 0x18:
-    break;
-  case 0x19:
-    break;
-  case 0x1a:
-    break;
-  case 0x1b:
-    break;
-  case 0x1c:
+  case EDITOR_EDIT_CONDITION:
     return;
-  case 0x1d:
+  case 29:
     return;
-  case 0x1e:
+  case EDITOR_PICK_ACTION: case 31: case 32: case 33: case 34: case 35:
+  case 36: case 37: case 38: case 39: case 40: case 41:
+  case 42: case 43: case 44: case 45: case 46: case 47:
+  case 48: case 49: case 50: case 51: case 52: case 53:
+  case 54: case 55: case 56: case 57: case 58: case 59:
+  case 60: case 61: case 62:
     break;
-  case 0x1f:
-    break;
-  case 0x20:
-    break;
-  case 0x21:
-    break;
-  case 0x22:
-    break;
-  case 0x23:
-    break;
-  case 0x24:
-    break;
-  case 0x25:
-    break;
-  case 0x26:
-    break;
-  case 0x27:
-    break;
-  case 0x28:
-    break;
-  case 0x29:
-    break;
-  case 0x2a:
-    break;
-  case 0x2b:
-    break;
-  case 0x2c:
-    break;
-  case 0x2d:
-    break;
-  case 0x2e:
-    break;
-  case 0x2f:
-    break;
-  case 0x30:
-    break;
-  case 0x31:
-    break;
-  case 0x32:
-    break;
-  case 0x33:
-    break;
-  case 0x34:
-    break;
-  case 0x35:
-    break;
-  case 0x36:
-    break;
-  case 0x37:
-    break;
-  case 0x38:
-    break;
-  case 0x39:
-    break;
-  case 0x3a:
-    break;
-  case 0x3b:
-    break;
-  case 0x3c:
-    break;
-  case 0x3d:
-    break;
-  case 0x3e:
-    break;
-  case 0x3f:
+  case EDITOR_EDIT_ACTION:
     return;
-  case 0x40:
+  case EDITOR_WIN_GROUP:
     break;
-  case 0x41:
+  case EDITOR_WIN_CONDITION:
     return;
-  case 0x42:
-    break;
-  case 0x43:
+  case EDITOR_PICK_WIN_CONDITION: case 67:
     break;
   default:
     return;
   }
-  ActivateButtonAndPlaySound((int)arg0,arg1,'\0',1,0);
-  if (arg0[0x2b854] == '\0') {
-    BeginEditorPanelCloseTransition(arg0);
+  ActivateButtonAndPlaySound((int)editor,button,0,1,0);
+  /* pad2B854 is read unsigned; the signed field alone compiles differently. */
+  if ((u8)editor->pad2B854 == 0) {
+    BeginEditorPanelCloseTransition(editor);
   }
   else {
-    BeginEditorPanelReturnTransition(arg0);
+    BeginEditorPanelReturnTransition(editor);
   }
-  ResetEditorIdleTimer(arg0);
-code_r0x021e3894:
+  ResetEditorIdleTimer(editor);
   return;
 }
-

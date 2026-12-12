@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadMenuTimingSettings ov002_021ec7e4_usa_LoadMenuTimingSettings
 #define InitTempoTiming target_020346e8
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern int target_021a2c04;
-extern u8 target_021a5e24[], target_021b167e[], target_021a2d24[];
+extern u8 target_021a5e24[], target_021b167e[], gSaveManager[];
 void InitTempoTiming(u8 *, int);
 }
 

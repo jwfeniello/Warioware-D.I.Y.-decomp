@@ -7,9 +7,9 @@
 #define DestructWidget_02012898 target_02012898
 #define InitSoundHandle target_02005b54_a1
 #define DestroySoundHandle target_02005b70
-#define ConstructFadeState target_020346c0_a1
+#define ConstructTempoTiming target_020346c0_a1
 #define ConstructListControl target_02011f90_a1
-#define ConstructSceneBaseControls target_02035084_a2
+#define ConstructSceneBase target_02035084_a2
 #define ConstructResourceHandle target_0200138c_a1
 /* NAMES END */
 typedef unsigned int u32;
@@ -26,13 +26,13 @@ extern s32 DestroySoundHandle();
 extern s32 ConstructMenuControlBaseB(s32);
 extern s32 ConstructWidgetList_02011758();
 extern s32 DestructWidget_02012898();
-extern u32 * ConstructFadeState(u32 *);
+extern u32 * ConstructTempoTiming(u32 *);
 extern u8 target_021e236c[];
 extern u8 target_021e24fc[];
 extern u8 target_021e255c[];
 extern u8 target_021e25cc[];
 extern void * ConstructListControl(void *);
-extern void * ConstructSceneBaseControls(void *, void *);
+extern void * ConstructSceneBase(void *, void *);
 extern void ConstructResourceHandle(u32);
 extern void ConstructArrayElements(void *, s32, s32, void *, void *);
 
@@ -43,7 +43,7 @@ void * ConstructOverlay27Scene(void *arg0)
   int iVar2;
   
   ConstructResourceHandle((int)arg0 + 0xd1dc);
-  ConstructSceneBaseControls(arg0,(void *)((u32)target_021e236c));
+  ConstructSceneBase(arg0,(void *)((u32)target_021e236c));
   *(undefined4 *)arg0 = ((u32)target_021e24fc);
   *(undefined4 *)((int)arg0 + 0xd1dc) = ((u32)target_021e25cc);
   *(undefined4 *)((int)arg0 + 0x38) = ((u32)target_021e255c);
@@ -69,7 +69,7 @@ void * ConstructOverlay27Scene(void *arg0)
   ConstructArrayElements((void *)((int)arg0 + 0xd12c),4,8,target_02005b54,DestroySoundHandle);
   InitSoundHandle((int)arg0 + 0xd14c);
   InitSoundHandle((int)arg0 + 0xd154);
-  ConstructFadeState((uint *)((int)arg0 + 0xd1a4));
+  ConstructTempoTiming((uint *)((int)arg0 + 0xd1a4));
   *(undefined4 *)((int)arg0 + 0x24c8) = 0;
   *(undefined4 *)((int)arg0 + 0x24cc) = 0;
   *(undefined4 *)((int)arg0 + 0x24d0) = 0;

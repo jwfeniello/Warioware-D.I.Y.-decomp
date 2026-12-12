@@ -1,47 +1,55 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CountUsedEditorObjectSlots main_0202eca8_usa_typed_values
+#define StoreObjectRule main_0202eca8_usa_typed_values
 #define IsObjectSlotUsed target_02030964
 #define IsObjectRuleSlotUsed target_02030a34
 #define CountActiveMicrogameObjects target_020313b4
 #define MemCopyAsm target_020956d8
 /* NAMES END */
+#include "wwdiy/microgame_engine.h"
+
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
 typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#define FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-struct Data_CountUsedEditorObjectSlots_arg0 {
-    u8 padding_0[58870];
-    u8 field_e5f6;
+/* The game seen as bytes up to the object order. */
+struct GameOrderView {
+    u8 bytes[GAME_OBJECT_ORDER];
+    u8 order0;  /* GAME_OBJECT_ORDER[0], the front object */
 };
 
 s32 IsObjectSlotUsed(s32, s32);
 s32 IsObjectRuleSlotUsed(void *, s32, s32);
 s32 CountActiveMicrogameObjects(s32);
-void MemCopyAsm(u16 *, u32, u32);
+void MemCopyAsm(SavedRule *source, u32 destination, u32 size);
 
-s32 CountUsedEditorObjectSlots(struct Data_CountUsedEditorObjectSlots_arg0 *arg0, s32 arg1, s32 arg2, u16 *arg3) {
-    s32 var_r3;
-    u8 *temp_r2;
+/* Stores the packed rule `source` as rule `rule` of `object`, if the object
+ * has art. When the object gets its start rule (rule 0) for the first time,
+ * it goes to the front of the object order (GAME_OBJECT_ORDER). Returns 1
+ * when stored. */
+s32 StoreObjectRule(struct GameOrderView *game, s32 object, s32 rule, SavedRule *source) {
+    s32 i;
+    u8 *place;
 
-    if ((arg1 < 0) || (arg1 >= 0xF)) {
+    if ((object < 0) || (object >= MICROGAME_OBJECTS)) {
         return 0;
     }
-    if (IsObjectSlotUsed((s32) arg0, arg1) == 0) {
+    if (IsObjectSlotUsed((s32) game, object) == 0) {
         return 0;
     }
-    if ((arg2 == 0) && (IsObjectRuleSlotUsed(arg0, arg1, 0) == 0)) {
-        var_r3 = CountActiveMicrogameObjects((s32) arg0) - 1;
-        while (var_r3 >= 0) {
-            temp_r2 = &arg0->padding_0[var_r3];
-            M2C_FIELD((((void *)temp_r2) + 0xE5F6), s8 *, 1) = (s8) M2C_FIELD(temp_r2, s8 *, 0xE5F6);
-            var_r3 -= 1;
+    if ((rule == 0) && (IsObjectRuleSlotUsed(game, object, 0) == 0)) {
+        /* Move every placed object one place back. */
+        i = CountActiveMicrogameObjects((s32) game) - 1;
+        while (i >= 0) {
+            place = &game->bytes[i];
+            /* (void *)place: the u8 * sum compiles differently. */
+            FIELD((((void *)place) + GAME_OBJECT_ORDER), s8 *, 1) = (s8) FIELD(place, s8 *, GAME_OBJECT_ORDER);
+            i -= 1;
         }
-        arg0->field_e5f6 = (u8) arg1;
+        game->order0 = (u8) object;
     }
-    MemCopyAsm(arg3, (arg2 * 0x78) + ((arg1 * 0x2D0) + (s32) (&arg0->padding_0[0x89] + 0xBB00)), 0x78U);
+    /* Destination: the rule in the packed rules at GAME_RULES. */
+    MemCopyAsm(source, (rule * GAME_RULE_SIZE) + ((object * GAME_RULES_PER_OBJECT) + (s32) (&game->bytes[GAME_RULES])), GAME_RULE_SIZE);
     return 1;
 }

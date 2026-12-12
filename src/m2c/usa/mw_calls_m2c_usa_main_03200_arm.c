@@ -1,5 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OSi_ThreadInfo target_021d4680
 #define GetField70 target_020936a8
 /* NAMES END */
 typedef unsigned int u32;
@@ -15,7 +16,7 @@ typedef s32 M2C_UNK;
  target_020810d0();
  target_02093600();
 extern M2C_UNK target_020c798c;
-extern M2C_UNK target_021d4680;
+extern M2C_UNK OSi_ThreadInfo;
 u32 GetField70();
 
 u32 main_0207fe70_usa_m2c(void) {
@@ -25,7 +26,7 @@ u32 main_0207fe70_usa_m2c(void) {
     if ((u32) M2C_FIELD(&target_020c798c, u32 *, 4) >= 0x20U) {
         return -1U;
     }
-    temp_r5 = M2C_FIELD(&target_021d4680, s32 *, 4);
+    temp_r5 = M2C_FIELD(&OSi_ThreadInfo, s32 *, 4);
     temp_r4 = GetField70(temp_r5);
     target_02093600(temp_r5, M2C_FIELD(&target_020c798c, u32 *, 4));
     return temp_r4;

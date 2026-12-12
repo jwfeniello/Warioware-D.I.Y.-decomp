@@ -1,66 +1,85 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RenderStampListIcons ov017_021f20c4_usa_Function
+#define RenderColorButtonIcons ov017_021f20c4_usa_Function
 #define GetCanvasPixel target_01ff8a38
 #define SetCanvasPixel target_01ff89bc
+#define gGraphicsEditTarget target_021a2c94
 #define InitCanvasSurface target_01ff82f0
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define GetSpriteTileNumber target_0200aa84
 #define GetTiledPixel4bpp target_0202ccb8
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
+#include "wwdiy/graphics_editor.h"
 
 extern "C" {
-void InitCanvasSurface(u8 *bg, int a, int b);
-int GetCanvasPixel(u8 *bg, int x, int y);
-void SetCanvasPixel(u8 *bg, int x, int y, int v);
-void CopyTilesWithDefault(u8 *bg, int a, int b);
-int GetSpriteTileNumber(u8 *p);
-int GetTiledPixel4bpp(u8 *img, int x, int y, int d);
+void InitCanvasSurface(GraphicsSurface *surface, int widthTiles, int heightTiles);
+int GetCanvasPixel(GraphicsSurface *surface, int x, int y);
+void SetCanvasPixel(GraphicsSurface *surface, int x, int y, int value);
+void QueueCanvasToVram(GraphicsSurface *surface, int vramTarget, int offset);
+int GetSpriteTileNumber(u8 *sprite);
+int GetTiledPixel4bpp(u8 *pixels, int x, int y, int widthTiles);
 
-extern int target_021a2c94;
+extern int gGraphicsEditTarget; /* enum GraphicsEditTarget */
 }
 
-struct Obj { u8 pad[0xc8]; u8 f[0xac]; };
+#define COLOR_COUNT 14
+#define ICON_SIZE 16
+#define PATTERN_BYTES 0x80 /* one own 16x16 pattern at 4 bpp */
+#define FRAME_COLUMN 0xF0  /* x of the button frame in images2524[0] */
+#define TRANSPARENT_PIXEL 0xE
+/* VRAM target 0x38: main and sub engine sprite tiles. */
+#define BOTH_SPRITE_VRAM (GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ)
+/* The last pages are the own patterns: 1 for record slots, 2 otherwise. */
+#define OWN_PATTERN_PAGES ((gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART) ? 1 : 2)
+/* colorButtons[i] from the byte address of the array: &editor->colorButtons[i]
+ * folds the image offset into the base and compiles differently. */
+#define COLOR_BUTTON(i) ((GraphicsButton *)((u8 *)editor + (unsigned long)&((GraphicsEditor *)0)->colorButtons) + (i))
+#define PAGE (editor->optionPage)
+#define ICON_ROWS (editor->images2524[0].heightTiles)
 
-#define K ((target_021a2c94 == 2 || target_021a2c94 == 5) ? 1 : 2)
-#define ROW (*(u32 *)(self + 0x1ddf4))
-#define HALF (*(u32 *)(self + 0x2534))
-
-#define BODY(GETA)                                                            \
-    do {                                                \
-        u8 *bg = self + 0x2664 + i * 0x28;                                    \
+/* Draws the 14 icons of one page: each pixel is the button frame's pixel
+ * (column FRAME_COLUMN of the colour sheet), or where the frame is
+ * transparent the icon's pixel (transparent when 0). The retail code has
+ * the loop twice, once per icon source. */
+#define DRAW_ICONS(ICON_PIXEL)                                                \
+    do {                                                                      \
+        GraphicsSurface *icon = &editor->colorIcons[i];                       \
         int x, y;                                                             \
-        InitCanvasSurface(bg, 2, 2);                                            \
-        for (y = 0; y < 16; y++) {                                            \
-            for (x = 0; x < 16; x++) {                                        \
-                int a = GETA;                                                 \
-                int c = GetCanvasPixel(self + 0x2524, x + 0xf0,              \
-                                        y + (int)(ROW << 4));                 \
-                if (c == 0xe) {                                               \
+        InitCanvasSurface(icon, 2, 2);                                        \
+        for (y = 0; y < ICON_SIZE; y++) {                                     \
+            for (x = 0; x < ICON_SIZE; x++) {                                 \
+                int a = ICON_PIXEL;                                           \
+                int c = GetCanvasPixel(&editor->images2524[0], x + FRAME_COLUMN, \
+                                       y + (int)(PAGE << 4));                 \
+                if (c == TRANSPARENT_PIXEL) {                                 \
                     if (a == 0)                                               \
-                        a = 0xe;                                              \
-                    SetCanvasPixel(bg, x, y, a);                             \
+                        a = TRANSPARENT_PIXEL;                                \
+                    SetCanvasPixel(icon, x, y, a);                            \
                 } else {                                                      \
-                    SetCanvasPixel(bg, x, y, c);                             \
+                    SetCanvasPixel(icon, x, y, c);                            \
                 }                                                             \
             }                                                                 \
         }                                                                     \
-        CopyTilesWithDefault(bg, 0x38,                                             \
-                        GetSpriteTileNumber(&((Obj *)(self + 0x6634) + i)->f[0]) << 7); \
-    } while (++i < 14);
+        QueueCanvasToVram(icon, BOTH_SPRITE_VRAM,                          \
+                             GetSpriteTileNumber(COLOR_BUTTON(i)->widget.image) << 7); \
+    } while (++i < COLOR_COUNT);
 
-extern "C" void RenderStampListIcons(u8 *self)
+/* Draws the icons of the colour buttons for the shown page (optionPage)
+ * and sends them to the buttons' sprite tiles. Pages before the own
+ * patterns take their icons from row optionPage of images2524[0]; the own
+ * pattern pages take them from patternData. */
+extern "C" void RenderColorButtonIcons(GraphicsEditor *editor)
 {
     int i;
-    int k = K;
+    int ownPages = OWN_PATTERN_PAGES;
 
     i = 0;
-    if (ROW < (HALF >> 1) - k) {
-        BODY(GetCanvasPixel(self + 0x2524, x + (i << 4), y + (int)(ROW << 4)));
+    if (PAGE < (ICON_ROWS >> 1) - ownPages) {
+        DRAW_ICONS(GetCanvasPixel(&editor->images2524[0], x + (i << 4), y + (int)(PAGE << 4)));
     } else {
-        BODY(GetTiledPixel4bpp(*(u8 **)(self + 0x251c) +
-                                 ((ROW - ((HALF >> 1) - K)) * 14 + i) * 128 + 4,
-                             x, y, 2));
+        DRAW_ICONS(GetTiledPixel4bpp((u8 *)editor->patternData +
+                                         ((PAGE - ((ICON_ROWS >> 1) - OWN_PATTERN_PAGES)) * COLOR_COUNT + i) * PATTERN_BYTES + 4,
+                                     x, y, 2));
     }
 }

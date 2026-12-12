@@ -4,10 +4,12 @@
 #define UpdatePreviewPageWidget main_02039e48_usa_m2c_sweep_sp2p4_byte
 #define DestructMenuWidget main_0203aa6c_usa_m2c_sweep_sp2p4_byte
 #define DestructMenuWidgetDeleting main_0203ab78_usa_m2c_sweep_sp2p4_byte
+#define gSaveManager target_021a2d24
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
+#define gSaveManagerHigh target_021cad24
 #define DestructImageBuffer target_01ff81fc
-#define WriteSaveRecordGroupToCard target_0202c52c
+#define WriteCreationToFreeBlock target_0202c52c
 #define WriteSaveRecord target_0202c6c4
 #define WriteSaveRecordWithGroupSlots target_0202c854
 #define SetRecordSlotHalfword target_0202a3dc
@@ -16,7 +18,7 @@
 #define WriteSaveRecordWithChecksum target_0202c7a0
 #define DestroySoundHandle target_02005b70
 #define DestructWidgetList_02011b80 target_02011b80
-#define AdvancePreviewPage target_0202c2e8
+#define SwitchSaveCopy target_0202c2e8
 #define FlushAndWriteSaveChecksum target_0202c364
 #define ReleaseWidgetBuffers target_0203b2e8
 #define AdvanceSequenceCounter target_02001c50
@@ -25,6 +27,7 @@
 #define ReadSaveBlock target_0202c4e0
 #define FireWidgetCallbackAndPlaySound target_0203a394
 #define InitializeWidgetGroups target_020440cc
+#define gBackupDevice target_0219f920
 #define IsLidOrWorkerIdle target_02007558
 #define SetGroupAndFindUnused target_0202c4b0
 /* NAMES END */
@@ -44,10 +47,10 @@ typedef s32 M2C_UNK;
  SetRecordSlotHalfword();
  SetMenuSlotHalfword();
  SetSaveGroupEntry();
- AdvancePreviewPage();
+ SwitchSaveCopy();
  FlushAndWriteSaveChecksum();
  ReadSaveBlock();
- WriteSaveRecordGroupToCard();
+ WriteCreationToFreeBlock();
  WriteSaveRecord();
  WriteSaveRecordWithChecksum();
  WriteSaveRecordWithGroupSlots();
@@ -56,9 +59,9 @@ typedef s32 M2C_UNK;
  InitializeWidgetGroups();
  DestroyArray();
 extern M2C_UNK target_020c1b7c;
-extern M2C_UNK target_0219f920;
-extern M2C_UNK target_021a2d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gBackupDevice;
+extern M2C_UNK gSaveManager;
+extern M2C_UNK gSaveManagerHigh;
 s32 IsLidOrWorkerIdle();
 s32 SetGroupAndFindUnused();
 
@@ -83,7 +86,7 @@ void UpdatePreviewPageWidget(void *arg0) {
         FireWidgetCallbackAndPlaySound(arg0);
         return;
     }
-    if (IsLidOrWorkerIdle(&target_0219f920) == 0) {
+    if (IsLidOrWorkerIdle(&gBackupDevice) == 0) {
         return;
     }
     AdvanceSequenceCounter(((void *)arg0) + 0x174, 0);
@@ -98,10 +101,10 @@ void UpdatePreviewPageWidget(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0x188) = 1U;
             break;
         case 0:
-            AdvancePreviewPage(&target_021a2d24);
+            SwitchSaveCopy(&gSaveManager);
             break;
         case 1:
-            FlushAndWriteSaveChecksum(&target_021a2d24);
+            FlushAndWriteSaveChecksum(&gSaveManager);
             break;
         }
         break;
@@ -131,84 +134,84 @@ void UpdatePreviewPageWidget(void *arg0) {
         default:
             break;
         case 0:
-            if (SetGroupAndFindUnused(&target_021a2d24, M2C_FIELD(arg0, s32 *, 0x18C)) == 0) {
+            if (SetGroupAndFindUnused(&gSaveManager, M2C_FIELD(arg0, s32 *, 0x18C)) == 0) {
                 M2C_FIELD(arg0, u8 *, 0x188) = 1U;
             }
             break;
         case 1:
-            ReadSaveBlock(&target_021a2d24, M2C_FIELD(arg0, s32 *, 0x18C));
+            ReadSaveBlock(&gSaveManager, M2C_FIELD(arg0, s32 *, 0x18C));
             break;
         case 2:
             switch (temp_r1) {
             default:
                 break;
             case 2:
-                WriteSaveRecordGroupToCard(&target_021a2d24, 0);
+                WriteCreationToFreeBlock(&gSaveManager, 0);
                 break;
             case 3:
-                WriteSaveRecord(&target_021a2d24, 0);
+                WriteSaveRecord(&gSaveManager, 0);
                 break;
             case 4:
-                WriteSaveRecordWithGroupSlots(&target_021a2d24, 0);
+                WriteSaveRecordWithGroupSlots(&gSaveManager, 0);
                 break;
             case 5:
-                WriteSaveRecordGroupToCard(&target_021a2d24, 0);
+                WriteCreationToFreeBlock(&gSaveManager, 0);
                 break;
             case 6:
-                WriteSaveRecord(&target_021a2d24, 0);
+                WriteSaveRecord(&gSaveManager, 0);
                 break;
             case 7:
-                WriteSaveRecordWithGroupSlots(&target_021a2d24, 0);
+                WriteSaveRecordWithGroupSlots(&gSaveManager, 0);
                 break;
             case 8:
-                WriteSaveRecordWithChecksum(&target_021a2d24, 0);
+                WriteSaveRecordWithChecksum(&gSaveManager, 0);
                 break;
             case 9:
-                WriteSaveRecordGroupToCard(&target_021a2d24, 1);
+                WriteCreationToFreeBlock(&gSaveManager, 1);
                 break;
             case 10:
-                WriteSaveRecord(&target_021a2d24, 1);
+                WriteSaveRecord(&gSaveManager, 1);
                 break;
             case 11:
-                WriteSaveRecordWithGroupSlots(&target_021a2d24, 1);
+                WriteSaveRecordWithGroupSlots(&gSaveManager, 1);
                 break;
             case 12:
-                WriteSaveRecordGroupToCard(&target_021a2d24, 1);
+                WriteCreationToFreeBlock(&gSaveManager, 1);
                 break;
             case 13:
-                WriteSaveRecord(&target_021a2d24, 1);
+                WriteSaveRecord(&gSaveManager, 1);
                 break;
             case 14:
-                WriteSaveRecordWithGroupSlots(&target_021a2d24, 1);
+                WriteSaveRecordWithGroupSlots(&gSaveManager, 1);
                 break;
             case 15:
-                WriteSaveRecordWithChecksum(&target_021a2d24, 1);
+                WriteSaveRecordWithChecksum(&gSaveManager, 1);
                 break;
             case 16:
-                WriteSaveRecordGroupToCard(&target_021a2d24, 2);
+                WriteCreationToFreeBlock(&gSaveManager, 2);
                 break;
             case 17:
-                WriteSaveRecord(&target_021a2d24, 2);
+                WriteSaveRecord(&gSaveManager, 2);
                 break;
             case 18:
-                WriteSaveRecordWithGroupSlots(&target_021a2d24, 2);
+                WriteSaveRecordWithGroupSlots(&gSaveManager, 2);
                 break;
             case 19:
-                WriteSaveRecordGroupToCard(&target_021a2d24, 2);
+                WriteCreationToFreeBlock(&gSaveManager, 2);
                 break;
             case 20:
-                WriteSaveRecord(&target_021a2d24, 2);
+                WriteSaveRecord(&gSaveManager, 2);
                 break;
             case 21:
-                WriteSaveRecordWithGroupSlots(&target_021a2d24, 2);
+                WriteSaveRecordWithGroupSlots(&gSaveManager, 2);
                 break;
             case 22:
-                WriteSaveRecordWithChecksum(&target_021a2d24, 2);
+                WriteSaveRecordWithChecksum(&gSaveManager, 2);
                 break;
             }
             break;
         case 3:
-            AdvancePreviewPage(&target_021a2d24);
+            SwitchSaveCopy(&gSaveManager);
             break;
         case 4:
             temp_r0_3 = temp_r1 - 5;
@@ -216,34 +219,34 @@ void UpdatePreviewPageWidget(void *arg0) {
             default:
                 break;
             case 0:
-                SetRecordSlotHalfword(&target_021a2d24, 0, M2C_FIELD(&target_021cad24, s32 *, 0xB30), 0);
+                SetRecordSlotHalfword(&gSaveManager, 0, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB30), 0);
                 break;
             case 1:
-                SetSaveGroupEntry(&target_021a2d24, 0, M2C_FIELD(&target_021cad24, s32 *, 0xB3C), 0);
+                SetSaveGroupEntry(&gSaveManager, 0, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB3C), 0);
                 break;
             case 2:
-                SetMenuSlotHalfword(&target_021a2d24, 0, M2C_FIELD(&target_021cad24, s32 *, 0xB48), 0);
+                SetMenuSlotHalfword(&gSaveManager, 0, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB48), 0);
                 break;
             case 7:
-                SetRecordSlotHalfword(&target_021a2d24, 1, M2C_FIELD(&target_021cad24, s32 *, 0xB34), 0);
+                SetRecordSlotHalfword(&gSaveManager, 1, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB34), 0);
                 break;
             case 8:
-                SetSaveGroupEntry(&target_021a2d24, 1, M2C_FIELD(&target_021cad24, s32 *, 0xB40), 0);
+                SetSaveGroupEntry(&gSaveManager, 1, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB40), 0);
                 break;
             case 9:
-                SetMenuSlotHalfword(&target_021a2d24, 1, M2C_FIELD(&target_021cad24, s32 *, 0xB4C), 0);
+                SetMenuSlotHalfword(&gSaveManager, 1, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB4C), 0);
                 break;
             case 14:
-                SetRecordSlotHalfword(&target_021a2d24, 2, M2C_FIELD(&target_021cad24, s32 *, 0xB38), 0);
+                SetRecordSlotHalfword(&gSaveManager, 2, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB38), 0);
                 break;
             case 15:
-                SetSaveGroupEntry(&target_021a2d24, 2, M2C_FIELD(&target_021cad24, s32 *, 0xB44), 0);
+                SetSaveGroupEntry(&gSaveManager, 2, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB44), 0);
                 break;
             case 16:
-                SetMenuSlotHalfword(&target_021a2d24, 2, M2C_FIELD(&target_021cad24, s32 *, 0xB50), 0);
+                SetMenuSlotHalfword(&gSaveManager, 2, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB50), 0);
                 break;
             }
-            FlushAndWriteSaveChecksum(&target_021a2d24);
+            FlushAndWriteSaveChecksum(&gSaveManager);
             break;
         case 5:
             M2C_FIELD(arg0, u8 *, 0x188) = 1U;

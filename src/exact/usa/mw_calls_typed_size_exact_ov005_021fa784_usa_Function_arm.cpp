@@ -3,8 +3,10 @@
 #define ActivateTransferPanelCallbacks target_021fb90c
 #define FillTilemapRange target_02008e20
 #define FillTilemapSequence target_02009770
+#define gBgLayers target_021a0ad0
 #define CopyTransferEntryData target_021fa554
 #define DrawTransferModeTilemap target_021fb9c4
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -17,15 +19,15 @@ extern "C" void FillTilemapRange(void *, int);
 extern "C" void FillTilemapSequence(void *, int, int, u16, int, int);
 extern "C" void CopyTransferEntryData(void *, int, u8 *);
 extern "C" void DrawTransferModeTilemap(void *);
-extern "C" u8 target_020c94f4[];
-extern "C" u8 target_021a0ad0[];
+extern "C" u8 gScreens[];
+extern "C" u8 gBgLayers[];
 extern "C" int target_021a2bd8;
 
 #define G(o) I32(g, o)
 
 extern "C" void ShowTransferModePanelLayout(u8 *self, int kind) {
-  u8 *g = target_020c94f4;
-  u8 *bg = target_021a0ad0;
+  u8 *g = gScreens;
+  u8 *bg = gBgLayers;
   int mask = 0, anim = 0, flash = 0, after = 0, tone = 0xd;
   u8 *slots[8];
   u8 enabled[8];
@@ -246,7 +248,7 @@ extern "C" void ShowTransferModePanelLayout(u8 *self, int kind) {
     if (slots[i] != 0)
       CopyTransferEntryData(self, i, slots[i]);
     u8 e = enabled[i];
-    target_021a0ad0[i * 0x14 + 0x10] = e;
+    gBgLayers[i * 0x14 + 0x10] = e;
     b[0xd24 + i] = (e != 0 && shown[i] != 0) ? 1 : 0;
   }
   if (after)

@@ -3,9 +3,11 @@
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 extern "C" void SetControlVisibility(void *, int);
 
-extern "C" void SetSoundPanelVisible(u8 *s, int value) {
-  s[0x30544] = value;
-  SetControlVisibility(s + 0x174e4, s[0x30544]);
+/* Stores `visible` in list174E4Visible and shows or hides list174E4 with it. */
+extern "C" void SetSoundPanelVisible(NoteEditor *editor, int visible) {
+  editor->list174E4Visible = visible;
+  SetControlVisibility(&editor->list174E4, editor->list174E4Visible);
 }

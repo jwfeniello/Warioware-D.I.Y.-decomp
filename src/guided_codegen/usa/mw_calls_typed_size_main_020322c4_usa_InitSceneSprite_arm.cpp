@@ -1,45 +1,54 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitSceneSprite main_020322c4_usa_InitSceneSprite
+#define ConstructDisplaySprite main_020322c4_usa_InitSceneSprite
 #define ConstructWidget_0200dc94 target_0200dc94
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/microgame_engine.h"
+
+// The widget flag byte (DisplaySprite.flags) as bits. Bit 3 is visible
+// (SetControlVisibility); bit 4 is set while a particle widget moves and
+// cleared when the display freezes (StartMicrogameSceneEffect). The others
+// are not known.
 struct SpriteFlags {
-  u8 reserved : 4, a : 1, b : 1, c : 1, active : 1;
+  u8 reserved : 4, flag4 : 1, flag5 : 1, flag6 : 1, flag7 : 1;
 };
 extern "C" {
-extern u8 target_020c0e58[];
-void ConstructWidget_0200dc94(u8 *);
+extern u8 target_020c0e58[];  // the sprite's vtable
+void ConstructWidget_0200dc94(DisplaySprite *);
 }
 
-extern "C" u8 *InitSceneSprite(u8 *sprite) {
+// Constructs a display sprite (one per microgame object, 0x118 bytes): the
+// widget base, then no game, hidden, the main-screen OBJ target, priority
+// 3, OAM tiles from DISPLAY_FIRST_TILE, palette 0, no art, the art's own
+// frame rate, and flag bit 7 set with bits 4 and 5 cleared.
+extern "C" DisplaySprite *ConstructDisplaySprite(DisplaySprite *sprite) {
   ConstructWidget_0200dc94(sprite);
-  *(u8 **)sprite = target_020c0e58;
-  *(int *)(sprite + 0xc8) = 0;
-  *(u8 *)(sprite + 0xcc) = 0;
-  *(int *)(sprite + 0xd0) = 24;
-  *(short *)(sprite + 0xd4) = 3;
-  *(short *)(sprite + 0xd6) = 768;
-  *(short *)(sprite + 0xd8) = 0;
-  *(int *)(sprite + 0xdc) = 1;
-  *(int *)(sprite + 0xe0) = 0;
-  *(int *)(sprite + 0xe4) = 0;
-  *(int *)(sprite + 0xe8) = 0;
-  *(u8 *)(sprite + 0xec) = 0;
-  *(int *)(sprite + 0xf0) = 1;
-  *(int *)(sprite + 0xf4) = -1;
-  *(int *)(sprite + 0xf8) = 0;
-  *(short *)(sprite + 0xfc) = 0;
-  *(short *)(sprite + 0xfe) = 0;
-  *(u8 *)(sprite + 0x101) = 0;
-  *(u8 *)(sprite + 0x102) = 0;
-  *(u8 *)(sprite + 0x103) = 0;
-  *(int *)(sprite + 0x104) = 0;
-  *(int *)(sprite + 0x108) = 0;
-  ((SpriteFlags *)(sprite + 0x20))->active = 1;
-  ((SpriteFlags *)(sprite + 0x20))->a = 0;
-  ((SpriteFlags *)(sprite + 0x20))->b = 0;
-  *(int *)(sprite + 0x10c) = 0;
-  *(int *)(sprite + 0x110) = 0;
-  *(int *)(sprite + 0x114) = 0;
+  sprite->vtable = target_020c0e58;
+  sprite->game = 0;
+  sprite->shown = 0;
+  sprite->target = DISPLAY_TARGET_MAIN;
+  sprite->priority = 3;
+  sprite->firstTile = DISPLAY_FIRST_TILE;
+  sprite->palette = 0;
+  sprite->unknownDC = 1;
+  sprite->object = 0;
+  sprite->art = 0;
+  sprite->frame = 0;
+  sprite->unknownEC = 0;
+  sprite->unknownF0 = 1;
+  sprite->rate = ANIMATION_RATE_DEFAULT;
+  sprite->elapsed = 0;
+  sprite->offsetX = 0;
+  sprite->offsetY = 0;
+  sprite->switchOn = 0;
+  sprite->flipX = 0;
+  sprite->flipY = 0;
+  sprite->cornerWidget = 0;
+  sprite->centreWidget = 0;
+  ((SpriteFlags *)&sprite->flags)->flag7 = 1;
+  ((SpriteFlags *)&sprite->flags)->flag4 = 0;
+  ((SpriteFlags *)&sprite->flags)->flag5 = 0;
+  sprite->block = 0;
+  sprite->pixels = 0;
+  sprite->size = 0;
   return sprite;
 }

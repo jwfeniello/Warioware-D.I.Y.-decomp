@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetSaveGroupEntryValue main_0202a350_usa_m2c
-#define UpdateTileCellData main_02028b90_usa_m2c
+#define ClearGameSlotTables main_02028b90_usa_m2c
 #define GetSaveGroupEntry target_0202a448
 /* NAMES END */
 typedef unsigned int u32;
@@ -34,7 +34,7 @@ u16 GetSaveGroupEntryValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return var_ip;
 }
 
-void UpdateTileCellData(s32 arg0, s32 arg1, s32 arg2) {
+void ClearGameSlotTables(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_lr;
     s32 var_r3;
 

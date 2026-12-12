@@ -3,28 +3,30 @@
 #define CloseEditorPanelReset ov019_021e98e0_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define PositionEditorPanelDefault ov019_021e992c_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define PositionEditorPanel_0220421c target_0220421c
+#define gNoCallback target_020bfc00
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern EditorCallback gNoCallback;   /* the empty callback */
 void PositionEditorPanel_0220421c();
 
-s32 CloseEditorPanelReset(void *arg0) {
-    PositionEditorPanel_0220421c(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    M2C_FIELD(arg0, u8 *, 0xF0BC) = (u8) (M2C_FIELD(arg0, u8 *, 0xF0BC) & ~1);
-    M2C_FIELD(arg0, u8 *, 0xEF4C) = (u8) (M2C_FIELD(arg0, u8 *, 0xEF4C) & ~1);
-    M2C_FIELD(arg0, s8 *, 0x2B7F3) = 0;
+/* Slides previewPanel to y 147 with no callback when it arrives
+ * (PositionEditorPanel_0220421c), clears CONTROL_ENABLED on the icon
+ * controls EDB0[2] and EDB0[1] and clears byte 0x2B7F3. Returns 1. */
+s32 CloseEditorPanelReset(MicrogameEditor *editor) {
+    PositionEditorPanel_0220421c(editor, gNoCallback);
+    editor->controlsEDB0[2].inputFlags = (u8) (editor->controlsEDB0[2].inputFlags & ~CONTROL_ENABLED);
+    editor->controlsEDB0[1].inputFlags = (u8) (editor->controlsEDB0[1].inputFlags & ~CONTROL_ENABLED);
+    editor->editingCondition = 0;
     return 1;
 }
 
-s32 PositionEditorPanelDefault(void *arg0) {
-    PositionEditorPanel_0220421c(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+/* Slides previewPanel to y 147 with no callback when it arrives. Returns 1. */
+s32 PositionEditorPanelDefault(MicrogameEditor *editor) {
+    PositionEditorPanel_0220421c(editor, gNoCallback);
     return 1;
 }
-

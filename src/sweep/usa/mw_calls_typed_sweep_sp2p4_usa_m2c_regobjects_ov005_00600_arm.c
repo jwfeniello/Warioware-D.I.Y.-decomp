@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseTransferPromptAfterDelay ov005_021fc480_usa_m2c_regobjects_sweep_sp2p4_registers_open
 #define HideTransferPromptControls target_020387d4
+#define gNoCallback target_020bfc00
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
 #define SetTransferPromptCallback target_021fc004_a1051944562
 /* NAMES END */
@@ -13,7 +14,7 @@ typedef s32 M2C_UNK;
 
 typedef struct { u32 word[2]; } Copy2;
 M2C_UNK HideTransferPromptControls();
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 s32 MarkTransferPromptRequestAndCheckIdle();
 
 void CloseTransferPromptAfterDelay(void *arg0) {
@@ -25,6 +26,6 @@ void CloseTransferPromptAfterDelay(void *arg0) {
         return;
     }
     HideTransferPromptControls(arg0);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 

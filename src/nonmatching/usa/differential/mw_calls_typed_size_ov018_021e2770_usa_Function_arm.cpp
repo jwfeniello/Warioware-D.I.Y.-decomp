@@ -5,16 +5,21 @@
 #define LoadScreenTilemap target_02009380
 #define gMusicEditTrack target_021a2c48
 #define gMusicEditPatternIndex target_021a2bac
+#define gBgLayers target_021a0ad0
 #define gMusicEditSong target_021a2c50
 #define SetEntryAnimation target_02011960
 #define StartWidgetMotionDefault target_0200d75c
 #define LoadBgPaletteSlot target_020085c0
 #define SetControlOffsetY target_0200f53c
 #define SetControlOffsetX target_0200f520
+#define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define SetWidgetPositionY target_0200f610
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gEditLock target_021a2c24
+#define gScreens target_020c94f4
+#define gPalettes target_021a0a6c
 #define LoadMessageBank target_0200c2e0
 #define SetSceneLayerParams target_02008ddc
 #define LoadTwoResources target_0200136c
@@ -30,16 +35,20 @@
 #define HideElementAtD4C target_0203984c
 #define InitSceneSubobjectD4C target_02039934
 #define SelectNodeEntry target_02011cc8
+#define gSaveManagerHigh target_021cad24
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
+#define gKeyboardKeyShapes target_021fb13c
 #define ReleaseSoundEditorResources_021e47a4 target_021e47a4
 #define InitializeScenePromptControls target_02035678
-#define CopyTrackSettingsFromEditor target_021e973c
-#define DestructSceneBase target_02003b50
+#define SaveUndoPattern target_021e973c
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define ResetBackgroundLayers target_02009b20
 #define ResetAllBackgroundLayers target_02009bc8
 #define LoadCharacterGraphicsFile target_020088e0
 #define FillTilemapRange target_02008e20
-#define LoadSceneCommonResources target_02035b5c
+#define LoadSceneExtendedPalettes target_02035b5c
 #define SetSpriteAnimParams target_020118bc
 #define AttachWidgetWithCallbacks target_02011c68
 #define SetScrollXY target_0200f558
@@ -48,14 +57,14 @@
 #define SetSpritePosition_021dee60 target_021dee60
 #define InitWidgets target_021de834
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define InitPreviewDescriptor target_02016854
 #define DrawTileGraphicToLayers target_020169b0
 #define SetupSpriteTileOffset target_02016860
 #define InitializePromptTextLayers target_02038e58
 #define SetPromptTextImmediate target_02039814
 #define ResetPromptText target_02039548
-#define IsSoundSlotEnabled target_021ec084
+#define IsEditedPatternLocked target_021ec084
 #define SetSongGeneratorParams target_021f7fc0
 #define InitTempoTiming target_020346e8
 #define InitMicSampler target_02018318
@@ -63,7 +72,7 @@
 #define InitSceneScriptControls target_02039d9c
 #define HideControlAndRefresh target_02045e50
 #define InitSceneScriptSpriteControl target_02046ca8
-#define ConfigureScoreTouchRegion target_021ea214
+#define ConfigureScoreWindow target_021ea214
 #define CopySoundTrackIcon target_021dee6c
 #define UploadDrumPreviewTiles target_021def24
 #define DrawSpriteText_0203753c target_0203753c
@@ -94,20 +103,20 @@ extern s32 target_021a2be4; /* pattern to copy the track from, or -1 */
 extern s32 gMusicEditTrack;
 extern s32 gMusicEditPatternIndex;
 extern s32 target_021a2c40;
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern s32 target_020c0b60;
 extern u8 target_020c0b57;
-extern s32 target_020bfc00[2];
-extern u8 target_021cad24[];
+extern s32 gNoCallback[2];
+extern u8 gSaveManagerHigh[];
 extern u8 target_02207820[];
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 gMessageBank[];
-extern u8 target_021a0ad0[];
-extern u8 target_021a0ae4[];
+extern u8 gBgLayers[];
+extern u8 gMainBg1[];
 extern u8 target_021a0af8[];
-extern u8 target_021a0b34[];
+extern u8 gSubBg1[];
 extern u8 target_021a0b20[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_020ca010[];
 extern u8 target_0220a098[];
 extern u8 target_0220a0cc[];
@@ -147,7 +156,7 @@ extern u8 target_021fb658[];
 extern u8 target_021fb218[];
 extern u8 target_021fb298[];
 extern u8 target_021fba78[];
-extern u8 target_021fb13c[];
+extern u8 gKeyboardKeyShapes[];
 extern u8 target_02208398[];
 extern u8 target_02208598[];
 extern u8 target_021fb158[];
@@ -155,8 +164,8 @@ extern u8 target_021fb158[];
 s32 ReleaseSoundEditorResources_021e47a4(...);
 s32 InitializeScenePromptControls(...);
 s32 LoadMessageBank(...);
-s32 CopyTrackSettingsFromEditor(...);
-s32 DestructSceneBase(...);
+s32 SaveUndoPattern(...);
+s32 ResetScreenSettings(...);
 s32 ApplyDisplaySettings(...);
 s32 ResetBackgroundLayers(...);
 s32 SetSceneLayerParams(...);
@@ -169,7 +178,7 @@ s32 LoadSceneCharResource(...);
 s32 LoadAndRegisterPaletteFile(...);
 s32 LoadAndRegisterTextureFile(...);
 s32 FillTilemapRange(...);
-s32 LoadSceneCommonResources(...);
+s32 LoadSceneExtendedPalettes(...);
 s32 SetSpriteAnimParams(...);
 s32 SetControlOffsetY(...);
 s32 AttachWidgetWithCallbacks(...);
@@ -191,7 +200,7 @@ s32 SetSpritePosition_021dee60(...);
 s32 SetSpriteAnimationIndex(...);
 s32 InitWidgets(...);
 s32 InitCanvasSurface(...);
-s32 FillBufferRange(...);
+s32 FillCanvas(...);
 s32 InitPreviewDescriptor(...);
 s32 DrawTileGraphicToLayers(...);
 s32 SetupSpriteTileOffset(...);
@@ -201,7 +210,7 @@ s32 SetPromptTextImmediate(...);
 s32 ResetPromptText(...);
 s32 HideElementAtD4C(...);
 s32 InitSceneSubobjectD4C(...);
-s32 IsSoundSlotEnabled(...);
+s32 IsEditedPatternLocked(...);
 s32 SetSongGeneratorParams(...);
 s32 InitTempoTiming(...);
 s32 InitMicSampler(...);
@@ -210,7 +219,7 @@ s32 InitSceneScriptControls(...);
 s32 HideControlAndRefresh(...);
 s32 InitSceneScriptSpriteControl(...);
 s32 LoadBgPaletteSlot(...);
-s32 ConfigureScoreTouchRegion(...);
+s32 ConfigureScoreWindow(...);
 s32 SelectNodeEntry(...);
 s32 CopySoundTrackIcon(...);
 s32 UploadDrumPreviewTiles(...);
@@ -296,12 +305,12 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     if (gMusicEditSong == 0) {
         /* Default: song + 7 is +0xB961 of the buffer, where a microgame
          * file keeps its one pattern (docs/diy_music_format.md). */
-        u8 *v = *(u8 **)(target_021cad24 + 0xb2c);
+        u8 *v = *(u8 **)(gSaveManagerHigh + 0xb2c);
         target_021a2be8 = v;
         gMusicEditSong = (MusicSong *)(v + 0xb95a);
     }
     if (target_021a2be4 >= 0) {
-        CopyTrackSettingsFromEditor(editor);
+        SaveUndoPattern(editor);
         if (gMusicEditTrack != 4) {
             for (i = 0; i < 0x20; i++) {
                 PATTERN_BYTE(gMusicEditPatternIndex, NOTE_OFFSET(gMusicEditTrack, i)) =
@@ -324,8 +333,8 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     }
 
     {
-        u8 *q = target_020c94f4;
-        DestructSceneBase(q);
+        u8 *q = gScreens;
+        ResetScreenSettings(q);
         *(s32 *)(q + 0x4) = 3;
         *(s32 *)(q + 0x138) = 0x17;
         *(s32 *)(q + 0x34) = 1;
@@ -343,14 +352,14 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         ApplyDisplaySettings(q);
     }
 
-    ResetBackgroundLayers(target_021a0ad0);
+    ResetBackgroundLayers(gBgLayers);
     SetSceneLayerParams(target_021a0af8, 3, 0);
-    SetSceneLayerParams(target_021a0b34, 1, 0);
-    ResetAllBackgroundLayers(target_021a0ad0);
+    SetSceneLayerParams(gSubBg1, 1, 0);
+    ResetAllBackgroundLayers(gBgLayers);
     LoadTwoResources(target_0220a098);
     LoadCharacterGraphicsFile(0x34, target_0220a0cc, 0, 1);
-    LoadBackgroundDefault(target_021a0a6c, 0x34, target_0220a0dc, 0);
-    LoadBackgroundDefault(target_021a0a6c, 0x38, target_0220a0e8, 0);
+    LoadBackgroundDefault(gPalettes, 0x34, target_0220a0dc, 0);
+    LoadBackgroundDefault(gPalettes, 0x38, target_0220a0e8, 0);
     LoadScreenTilemap(target_021a0b20, target_0220a0f4, 0, 0);
     LoadSceneCharResource(0x10, target_0220a100, 0, 1);
     LoadSceneCharResource(0x20, target_0220a110, 0, 1);
@@ -358,13 +367,13 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     W(0x24cc) = LoadAndRegisterTextureFile(editor + 0x24d4, target_0220a130, 1);
     W(0x24d8) = LoadAndRegisterPaletteFile(editor + 0x24e0, target_0220a140, 1);
     W(0x24dc) = LoadAndRegisterTextureFile(editor + 0x24e4, target_0220a150, 1);
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x24] = 1;
-    target_021a0ad0[0x38] = 1;
-    target_021a0ad0[0x60] = 1;
-    target_021a0ad0[0x74] = 1;
-    target_021a0ad0[0x88] = 1;
-    FillTilemapRange(target_021a0ae4, 0);
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x24] = 1;
+    gBgLayers[0x38] = 1;
+    gBgLayers[0x60] = 1;
+    gBgLayers[0x74] = 1;
+    gBgLayers[0x88] = 1;
+    FillTilemapRange(gMainBg1, 0);
     LoadScreenTilemap(editor + 0x2524, target_0220a160, 0, 0);
     LoadScreenTilemap(editor + 0x2538, target_0220a16c, 0, 0);
     LoadScreenTilemap(editor + 0x254c, target_0220a178, 0, 0);
@@ -379,7 +388,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     LoadScreenTilemap(editor + 0x24e8, target_0220a208, 0, 0);
     LoadScreenTilemap(editor + 0x24fc, target_0220a21c, 0, 0);
     LoadScreenTilemap(editor + 0x2510, target_0220a230, 0, 0);
-    LoadSceneCommonResources();
+    LoadSceneExtendedPalettes();
 
     LOOP_C68(0x26d4, 4, target_021fb398, 0x25ec, SetControlOffsetY(o, 0x20));
     SetWidgetHandler(editor + 0x25ec, CAST(editor), GW(0x268), GW(0x26c) - 0x70);
@@ -437,7 +446,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
 
     AttachSpriteWidgetToVector(editor + 0x529c, editor + 0x5374, target_021fb498, 7, CAST(editor), W(0x24e0), W(0x24e4), 0);
     B(0x52bc) &= ~0x20;
-    SetEntryAnimation(editor + 0x57c4, 0, target_021a2c24);
+    SetEntryAnimation(editor + 0x57c4, 0, gEditLock);
     SetControlVisibility(editor + 0x5934, target_020c0b60 != -1);
     SetControlVisibility(editor + 0x5aa4, target_021a2c40 == 1);
     SetControlVisibility(editor + 0x5c14, target_020c0b60 != -1);
@@ -459,7 +468,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     SetEntryAnimation(editor + 0x64f4, 0, target_021a2c40 == 1 ? 3 : 0);
     B(0x615c) &= ~0x20;
     B(0x5da4) &= ~0x20;
-    StartSlideInFromLeft(editor + 0xae44, 0x20, 8, CAST(editor), target_020bfc00[0], target_020bfc00[1]);
+    StartSlideInFromLeft(editor + 0xae44, 0x20, 8, CAST(editor), gNoCallback[0], gNoCallback[1]);
 
     LOOP_ADD_CLR(0xb08c, 0x170, 0x80, target_021fcf78, 0xafb4);
     LOOP_ADD_CLR(0x16964, 0x170, 8, target_021fb658, 0x1688c);
@@ -526,7 +535,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         u8 *o = editor + 0x1d034 + i * 0x170;
         u8 k;
         INIT(o);
-        k = target_021fb13c[i];
+        k = gKeyboardKeyShapes[i];
         SetSpritePosition_021dee60(o, (s32)(s16)(k >= 3 ? -4 : 0), (s32)(s16)(0x48 - i * 6));
         SetSpriteAnimationIndex(o + 0xc8, (s32)(s16)(k * 2 + 0xf8));
         AttachChildToVector_02010eb0(editor + 0x1cf5c, o);
@@ -603,12 +612,12 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     W(0x2b724) = gMusicEditTrack;
     H(0x2be8c) = 1;
     InitCanvasSurface(editor + 0x2be78, 0x18, 0x13);
-    FillBufferRange(editor + 0x2be78, 0);
+    FillCanvas(editor + 0x2be78, 0);
     InitPreviewDescriptor(editor + 0x2be6c, editor + 0x2be78, 0x17, 2);
     DrawTileGraphicToLayers(editor + 0x2be6c, 3, 1, 0, 1, 0, 0);
     SetupSpriteTileOffset(editor + 0x2be6c);
     InitializePromptTextLayers(editor, GetMessageString(gMessageBank, 0x13006e), 1, 1);
-    if (target_021a2c24 != 3) {
+    if (gEditLock != 3) {
         SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x13006b));
     } else {
         ResetPromptText(editor);
@@ -618,7 +627,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         SetAnimationActive(editor + 0xae44, 0);
         SeekControlAnimationToEnd(editor + 0xae44);
     }
-    if (IsSoundSlotEnabled(editor) != 0) {
+    if (IsEditedPatternLocked(editor) != 0) {
         HideElementAtD4C(editor);
         InitSceneSubobjectD4C(editor);
     }
@@ -701,9 +710,9 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     LoadBgPaletteSlot(0x17, 0);
     LoadBgPaletteSlot(0x17, 1);
     LoadBgPaletteSlot(0x24, 0);
-    ConfigureScoreTouchRegion(editor);
+    ConfigureScoreWindow(editor);
     {
-        u8 *q = target_020c94f4;
+        u8 *q = gScreens;
         *(s32 *)(q + 0x1fc) = 0;
         *(s32 *)(q + 0x200) = 0;
         *(s32 *)(q + 0x204) = 0;
@@ -744,7 +753,7 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     HideScoreControlsWhileBusy(editor);
     UpdateTrackIndicatorSprite(editor);
     ShowControlWithParams(editor + 0x22b34, 1, 0x10, 1, 1);
-    W(0x22be8) = target_020bfc00[0];
-    W(0x22bec) = target_020bfc00[1];
+    W(0x22be8) = gNoCallback[0];
+    W(0x22bec) = gNoCallback[1];
     CheckFileExistsWhenIdle(target_020ca010, 0x1d);
 }

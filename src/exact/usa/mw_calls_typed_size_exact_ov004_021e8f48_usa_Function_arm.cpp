@@ -4,9 +4,10 @@
 #define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
 #define GetAbsoluteY target_0200eeec
 #define HwDivide64ThenConvert target_0208f6d8
+#define gTouchInput target_020c97d8
 #define GetMenuSlotValue target_021e7c00
 #define AdvanceMenuListScroll target_021e8618
-#define ApplySpriteOnce target_02005bbc
+#define PlaySoundOnce target_02005bbc
 #define StopSoundHandle_02005be0 target_02005be0
 #define InvokeWidgetCallback target_0200e814
 #define DrawCachedRowLabel target_021de8ec
@@ -18,13 +19,13 @@ typedef int s32;
 
 extern "C" u8 target_021a2b5d[];
 extern "C" u8 target_021a2b71[];
-extern "C" u8 target_020c97d8[];
+extern "C" u8 gTouchInput[];
 extern "C" u8 target_021ea6c4[];
 extern "C" s32 GetMenuSlotValue(void *a);
 extern "C" s32 HwDivide64ThenConvert(s32 a, s32 b);
 extern "C" s32 GetSceneSelectionIndex_021ea4b8(void *p, s32 mode);
 extern "C" void AdvanceMenuListScroll(void *p, void *obj);
-extern "C" void ApplySpriteOnce(void *a, s32 b);
+extern "C" void PlaySoundOnce(void *a, s32 b);
 extern "C" void StopSoundHandle_02005be0(void *a, s32 b);
 extern "C" void InvokeWidgetCallback(void *obj);
 extern "C" s32 GetAbsoluteY(void *obj);
@@ -56,7 +57,7 @@ struct Obj {
         }                                                        \
         H(p + 0x2b6c) = (u16)(a_ / 32);                          \
         AdvanceMenuListScroll(p, p + 0x23abc);                         \
-        ApplySpriteOnce(p + 0x128, 0x2e);                        \
+        PlaySoundOnce(p + 0x128, 0x2e);                        \
     } while (0)
 
 #define SHOW1(p, idx, kind, o) DrawCachedRowLabel(p + 0x3160, 0x14, 4, S(p + (idx) * 4 + o), 8, 4, 6, kind)
@@ -72,7 +73,7 @@ extern "C" void HandleMenuListRowInput(u8 *p, Obj *obj)
     u8 *o = (u8 *)obj;
     u8 mode = B(target_021a2b5d);
     if (B(p + 0x2b49) == 1) {
-        H(o + 0x16) = (u16)(GetMenuSlotValue(target_020c97d8) - H(p + 0x2b58) + H(p + 0x2b5a));
+        H(o + 0x16) = (u16)(GetMenuSlotValue(gTouchInput) - H(p + 0x2b58) + H(p + 0x2b5a));
         s32 y = SH(o + 0x16);
         if (y < 0x32) {
             H(o + 0x16) = 0x32;

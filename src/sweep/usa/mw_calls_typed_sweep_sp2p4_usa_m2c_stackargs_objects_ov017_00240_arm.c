@@ -1,22 +1,22 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetGraphicsAnimCallback ov017_021f8e4c_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define gNoCallback target_020bfc00
 #define SetAnimationCallback target_0200ee5c
-#define DrawFrameEditorObjectName target_021fe188
+#define DrawAnimationNameLabel target_021fe188
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
-void SetAnimationCallback();
-void DrawFrameEditorObjectName();
+extern GraphicsCallback gNoCallback; /* the empty callback */
+void SetAnimationCallback(GraphicsWidgetList *, s32, GraphicsCallback);
+void DrawAnimationNameLabel(GraphicsObjectMenu *);
 
-void ResetGraphicsAnimCallback(s32 arg0) {
-    DrawFrameEditorObjectName((void *) arg0);
-    SetAnimationCallback(arg0 + 0x9EC8, 1, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+/* Draws the object name and clears the end callback of the frame panel
+ * (argument 1 as in SetFrameEditorAnimation). */
+void ResetGraphicsAnimCallback(GraphicsObjectMenu *menu) {
+    DrawAnimationNameLabel(menu);
+    SetAnimationCallback(&menu->framePanel, 1, gNoCallback);
 }
-

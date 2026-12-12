@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AnimateSoundCursorTowardSlot ov018_021f2be4_usa_switch_mode
+#define AnimateArrangementPanFigure ov018_021f2be4_usa_switch_mode
 #define SetAnimationIfChanged target_0200aa6c
 #define DynamicCast target_020b6384
 /* NAMES END */
@@ -8,86 +8,100 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 #define NULL 0
 
-extern s32 target_020c0544;
+extern s32 target_020c0544; /* DynamicCast type descriptors */
 extern s32 target_020c0588;
-s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
-void SetAnimationIfChanged(void *, s32);
+MusicWidget *DynamicCast(MusicWidget *, s32 *, s32 *, s32);
+void SetAnimationIfChanged(u8 *, s32);
 
-void AnimateSoundCursorTowardSlot(void *arg0, void *arg1) {
-    s16 temp_r1;
-    s16 temp_r1_2;
-    u32 temp_r1_3;
-    u32 temp_r1_4;
-    void *temp_r0;
-    void *temp_r0_2;
-    void *var_r0;
-    s16 temp_r2;
+/* Animations of the pan picker's figure: each is a pair, even facing left,
+ * odd facing right; the _PLAYING ones are used in ARRANGE_PLAYING (as in
+ * the note editor's AnimateTrackSliderTowardValue). */
+#define ANIM_IDLE 0x62
+#define ANIM_IDLE_PLAYING 0x64
+#define ANIM_WALK 0x66
+#define ANIM_WALK_PLAYING 0x68
 
-    var_r0 = arg1;
-    if (arg1 != NULL) {
-        var_r0 = (void *) DynamicCast((s32 *) var_r0, &target_020c0544, &target_020c0588, -1);
+/* Moves the pan figure `figure` 2 px per call toward the x of option
+ * panPicker[pickerPan], with a walking animation facing the direction
+ * of travel. Once there it shows the idle animation facing the same way,
+ * and swaps the idle animation for the other set when the mode changes to
+ * or from ARRANGE_PLAYING. */
+void AnimateArrangementPanFigure(ArrangementScene *scene, MusicWidget *figure) {
+    s16 target_x;
+    s16 anim;
+    u32 anim_from_idle;
+    u32 anim_from_idle_playing;
+    u8 *sprite;
+    u8 *sprite_2;
+    MusicWidget *object;
+    s16 x;
+
+    object = figure;
+    if (figure != NULL) {
+        object = DynamicCast(object, &target_020c0544, &target_020c0588, -1);
     }
-    temp_r2 = M2C_FIELD(arg1, s16 *, 0x14);
-    temp_r1 = M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x209FC) * 0x170) + (s32) arg0), s16 *, 0x1B118);
-    if (temp_r1 == temp_r2) {
-        if (M2C_FIELD(arg0, s32 *, 0x1C5CC) == 1) {
-            temp_r1_2 = M2C_FIELD(var_r0, s16 *, 0x140);
-            temp_r1_3 = temp_r1_2 - 0x62;
-            switch (temp_r1_3) {
-            case 0:
-            case 4:
-            case 6:
-                SetAnimationIfChanged(var_r0 + 0xC8, 0x64);
+    x = figure->x;
+    /* panPicker[pickerPan].x as byte arithmetic (index times the widget
+     * size, plus the scene); the member form compiles differently. */
+    target_x = *(s16 *)((scene->pickerPan * (s32)sizeof(MusicWidget)) + (s32)scene + 0x1B118);
+    if (target_x == x) {
+        if (scene->mode == ARRANGE_PLAYING) {
+            anim = object->animation;
+            anim_from_idle = anim - ANIM_IDLE;
+            switch (anim_from_idle) {
+            case ANIM_IDLE - ANIM_IDLE:
+            case ANIM_WALK - ANIM_IDLE:
+            case ANIM_WALK_PLAYING - ANIM_IDLE:
+                SetAnimationIfChanged(object->image, ANIM_IDLE_PLAYING);
                 break;
-            case 1:
-            case 5:
-            case 7:
-                SetAnimationIfChanged(var_r0 + 0xC8, 0x65);
+            case ANIM_IDLE + 1 - ANIM_IDLE:
+            case ANIM_WALK + 1 - ANIM_IDLE:
+            case ANIM_WALK_PLAYING + 1 - ANIM_IDLE:
+                SetAnimationIfChanged(object->image, ANIM_IDLE_PLAYING + 1);
                 break;
                 break;
             }
         } else {
-            temp_r1_2 = M2C_FIELD(var_r0, s16 *, 0x140);
-            temp_r1_4 = temp_r1_2 - 0x64;
-            switch (temp_r1_4) {
+            anim = object->animation;
+            anim_from_idle_playing = anim - ANIM_IDLE_PLAYING;
+            switch (anim_from_idle_playing) {
             default:
                 break;
-            case 0:
-            case 2:
-            case 4:
-                SetAnimationIfChanged(var_r0 + 0xC8, 0x62);
+            case ANIM_IDLE_PLAYING - ANIM_IDLE_PLAYING:
+            case ANIM_WALK - ANIM_IDLE_PLAYING:
+            case ANIM_WALK_PLAYING - ANIM_IDLE_PLAYING:
+                SetAnimationIfChanged(object->image, ANIM_IDLE);
                 return;
-            case 1:
-            case 3:
-            case 5:
-                SetAnimationIfChanged(var_r0 + 0xC8, 0x63);
+            case ANIM_IDLE_PLAYING + 1 - ANIM_IDLE_PLAYING:
+            case ANIM_WALK + 1 - ANIM_IDLE_PLAYING:
+            case ANIM_WALK_PLAYING + 1 - ANIM_IDLE_PLAYING:
+                SetAnimationIfChanged(object->image, ANIM_IDLE + 1);
                 return;
             }
         }
     } else {
-        if ((s32) temp_r2 < (s32) temp_r1) {
-            M2C_FIELD(arg1, s16 *, 0x14) = (s16) (temp_r2 + 2);
-            temp_r0 = var_r0 + 0xC8;
-            if (M2C_FIELD(arg0, s32 *, 0x1C5CC) == 1) {
-                SetAnimationIfChanged(temp_r0, 0x69);
+        if ((s32) x < (s32) target_x) {
+            figure->x = (s16) (x + 2);
+            sprite = object->image;
+            if (scene->mode == ARRANGE_PLAYING) {
+                SetAnimationIfChanged(sprite, ANIM_WALK_PLAYING + 1);
                 return;
             }
-            SetAnimationIfChanged(temp_r0, 0x67);
+            SetAnimationIfChanged(sprite, ANIM_WALK + 1);
             return;
         }
-        if ((s32) temp_r2 <= (s32) temp_r1) {
+        if ((s32) x <= (s32) target_x) {
             return;
         }
-        M2C_FIELD(arg1, s16 *, 0x14) = (s16) (temp_r2 - 2);
-        temp_r0_2 = var_r0 + 0xC8;
-        if (M2C_FIELD(arg0, s32 *, 0x1C5CC) == 1) {
-            SetAnimationIfChanged(temp_r0_2, 0x68);
+        figure->x = (s16) (x - 2);
+        sprite_2 = object->image;
+        if (scene->mode == ARRANGE_PLAYING) {
+            SetAnimationIfChanged(sprite_2, ANIM_WALK_PLAYING);
             return;
         }
-        SetAnimationIfChanged(temp_r0_2, 0x66);
+        SetAnimationIfChanged(sprite_2, ANIM_WALK);
     }
 }

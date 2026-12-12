@@ -8,11 +8,11 @@
 #define ActivateButtonAndPlaySound target_02037bd4
 #define StartPanelScrollTracks target_021e01e4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define CopyTrackSettingsFromEditor target_021e973c
+#define SaveUndoPattern target_021e973c
 #define RestoreSongNoteBackup target_021e9918
 #define RefreshScoreNoteSprites target_021ea7ec
 #define AnimatePromptTextFromTable target_02037cf8
-#define PlaySoundEditorOpenCloseSound target_021e9834
+#define MarkNoteEditorEdited target_021e9834
 #define ClearMovedNotes target_021e99a8
 #define PasteSelectedNotes target_021e9dac
 #define RevertPendingScoreEdit target_021e9fbc
@@ -31,8 +31,8 @@ StartWidgetMotionAnimated();
 ActivateButtonAndPlaySound();
 AnimatePromptTextFromTable();
 StartPanelScrollTracks();
-CopyTrackSettingsFromEditor();
-PlaySoundEditorOpenCloseSound();
+SaveUndoPattern();
+MarkNoteEditorEdited();
 RestoreSongNoteBackup();
 ClearMovedNotes();
 PasteSelectedNotes();
@@ -44,7 +44,7 @@ target_021eac94();
 extern s32 gMusicEditTrack;
 
 /* Button handler: saves the edited pattern to backups[0]
- * (CopyTrackSettingsFromEditor), drops the moved selection into the pattern,
+ * (SaveUndoPattern), drops the moved selection into the pattern,
  * redraws the score, resets selectState to 0, animates selection button
  * widgets314C[10], clears bit 0 of motionFlags on [10]-[12] and sets it on
  * [9], clears the selection, resets trackListShift and sets the track's
@@ -52,8 +52,8 @@ extern s32 gMusicEditTrack;
 void HandleSoundEditorPasteNotes_021e6724(NoteEditor *editor, MusicWidget *button) {
     ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
     AnimatePromptTextFromTable(editor, button, 0, 0);
-    CopyTrackSettingsFromEditor(editor);
-    PlaySoundEditorOpenCloseSound(editor);
+    SaveUndoPattern(editor);
+    MarkNoteEditorEdited(editor);
     PasteSelectedNotes(editor);
     ClearMovedNotes(editor);
     RefreshScoreNoteSprites(editor);

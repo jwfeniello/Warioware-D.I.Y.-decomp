@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlaceMicrogameObjectInRegion itcm_01ffd5a8_usa_PlaceMicrogameObjectInRegion
+#define GetObjectSize target_02030fec
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectAnimationByte GetObjectSize
 #define IsObjectSlotUsed target_02030964
 #define RandomRange RandomRangeInclusive_01ff80b4
 #define TestMicrogameObjectOverlap target_01ff97f0

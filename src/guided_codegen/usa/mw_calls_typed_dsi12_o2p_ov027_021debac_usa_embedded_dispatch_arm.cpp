@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateProfileSoundPreview ov027_021debac_usa_embedded_dispatch
 #define PlaySelectedSoundPreview target_021e04c4
+#define gKeyInput target_020c975c
 #define GetTransferContext_020263a8 target_020263a8
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetWord31A4 target_0202645c
@@ -19,7 +20,7 @@ typedef s32 M2C_UNK;
 
 extern "C" M2C_UNK * GetTransferContext_020263a8(void);
 extern "C" M2C_UNK * GetTransferContext_020263b8(void);
-extern M2C_UNK target_020c975c;
+extern M2C_UNK gKeyInput;
 extern "C" s32 Transfer_GetWord31A4(void);
 extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" void PlaySelectedSoundPreview(void *, void *);
@@ -35,8 +36,8 @@ struct MethodTable3 {
 extern "C" void UpdateProfileSoundPreview(void *arg0) {
     s32 var_r5;
 
-    if (M2C_FIELD(&target_020c975c, u8 *, 0x78) != 0) {
-        var_r5 = M2C_FIELD(&target_020c975c, s32 *, 4);
+    if (M2C_FIELD(&gKeyInput, u8 *, 0x78) != 0) {
+        var_r5 = M2C_FIELD(&gKeyInput, s32 *, 4);
     } else {
         var_r5 = 0;
     }

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplySelectedRuleFrame ov015_021e02a4_usa_ApplySelectedRuleFrame
+#define gSaveManagerHigh target_021cad24
 #define GetRuleFrameEntry target_021e1a2c
 #define CopyObjectFrameTiles target_0202fd88
 #define MarkRuleFrameSelected target_020307e8
@@ -26,7 +27,7 @@ struct Frame {
   short x, y, w, h, px, py;
 };
 extern "C" {
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern int target_020c0b68;
 Frame *GetRuleFrameEntry(u8 *, int);
 int GetRuleFrameSizeCategory(u8 *, int), IsSceneRecordSlotFree(u8 *, int);
@@ -40,7 +41,7 @@ void SetControlVisibility(Widget *, int), SetSpriteAnimationIndex(u8 *, short),
 
 extern "C" void ApplySelectedRuleFrame(u8 *s) {
   Frame *f = GetRuleFrameEntry(s, target_020c0b68);
-  u8 **owner = (u8 **)(target_021cad24 + 0xb2c);
+  u8 **owner = (u8 **)(gSaveManagerHigh + 0xb2c);
   CopyObjectFrameTiles(*owner, s + 0x24c8, f->object, f->animation, f->frame);
   MarkRuleFrameSelected(*owner, target_020c0b68);
   RefreshRuleFrameIcons(s);

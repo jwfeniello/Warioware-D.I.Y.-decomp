@@ -5,6 +5,7 @@
 #define CloseControlIfOpen target_0200e4a4
 #define SetAnimationActive target_0200ee2c
 #define ShowCreationObjectPreviewPrompt target_021e45a8
+#define gSaveManagerHigh target_021cad24
 #define CountObjectAnimations target_02031408
 /* NAMES END */
 typedef unsigned int u32;
@@ -18,12 +19,12 @@ typedef s32 M2C_UNK;
  SetAnimationActive();
  ShowCreationObjectPreviewPrompt();
  target_021e4c38();
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 CountObjectAnimations();
 extern s32 target_021a2c98;
 
 void RefreshObjectAnimationList(s32 arg0) {
-    if (CountObjectAnimations(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2c98) >= 2) {
+    if (CountObjectAnimations(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C), target_021a2c98) >= 2) {
         target_021e4c38((void *) arg0);
         CloseControlIfOpen(arg0 + 0x8CE4);
         SetAnimationActive(arg0 + 0x8CE4, 1);

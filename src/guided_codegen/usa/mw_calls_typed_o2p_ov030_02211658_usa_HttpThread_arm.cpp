@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HttpThread ov030_02211658_usa_HttpThread
 #define OS_GetTick target_02094654
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define Strlen_020ab40c target_020ab40c
 #define MemCopyAsm target_020956d8
 #define OS_LockMutex target_02093be4
@@ -20,7 +20,7 @@ extern int target_021cdb94;
 void target_02211504(u8 *);
 int target_0221155c(u8 *);
 void target_0207dff0();
-void MemFill32_0209561c(u8 *, int, int);
+void MI_CpuFill8(u8 *, int, int);
 void target_0207fee0(u8 *, int);
 void target_02082be8(int);
 void target_0207df90(int, int, int);
@@ -59,7 +59,7 @@ extern "C" void HttpThread(u8 *s) {
   (*(int *)(s + 0x112c)) = addr;
   target_0207dff0();
   if ((*(int *)(s + 0x1130)) == 1) {
-    MemFill32_0209561c(ssl, 0, 0x830);
+    MI_CpuFill8(ssl, 0, 0x830);
     *(u8 **)(ssl + 0x810) = target_02211d58;
     *(int *)(ssl + 0x800) = (*(int *)(s + 0x1124));
     *(u8 **)(socket + 12) = ssl;

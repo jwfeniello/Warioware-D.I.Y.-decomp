@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScrollSceneGrid ov010_021de8e4_usa_ScrollSceneGrid
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define StartInterpolationReversed target_0200c558
 /* NAMES END */
 typedef unsigned char u8;
@@ -14,7 +15,7 @@ struct View {
   virtual void update(int);
 };
 extern "C" {
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 void SetControlVisibility(void *, int);
 int StartInterpolationReversed(int, int, int, int, int);
 }
@@ -25,7 +26,7 @@ extern "C" void ScrollSceneGrid(u8 *s) {
     (*(int *)(s + 0x27318)) =
         StartInterpolationReversed(16 - (*(int *)(s + 0x27324)), 0, 16,
                         (*(int *)(s + 0x2731c)), (*(int *)(s + 0x27320)));
-    *(int *)(target_020c94f4 + 0xb4) = -(*(int *)(s + 0x27318));
+    *(int *)(gScreens + 0xb4) = -(*(int *)(s + 0x27318));
     *(short *)(s + 0x6558) = (*(int *)(s + 0x27318));
     for (int i = 0; i < 120; ++i) {
       int off = i * 368;

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferPanelSlide ov005_021fb390_usa_Function
+#define gScreens target_020c94f4
 #define ClampS16_021fb690 target_021fb690
 #define IsTransferPanelTransitionComplete target_021fafc0
 #define RuntimeU32Div target_020b4174
@@ -11,7 +12,7 @@ typedef short s16;
 typedef int s32;
 
 extern "C" u8 target_02203c80[];
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gScreens[];
 
 extern "C" s32 IsTransferPanelTransitionComplete(void *p);
 extern "C" void ClampS16_021fb690(s16 *v, s32 lo, s32 hi);
@@ -56,8 +57,8 @@ extern "C" void UpdateTransferPanelSlide(P *p, s32 a)
         s32 nw = prev + dir * 0x800;
         s32 pd;
         p->pos = nw;
-        *(s32 *)(target_020c94f4 + 0x1f4) = nw / 4096;
-        *(s32 *)(target_020c94f4 + 0x1f8) = 0;
+        *(s32 *)(gScreens + 0x1f4) = nw / 4096;
+        *(s32 *)(gScreens + 0x1f8) = 0;
         pd = prev / 4096;
         if (p->b261f != 0 || p->b261d != 0) {
             Obj *o5 = &p->o5;

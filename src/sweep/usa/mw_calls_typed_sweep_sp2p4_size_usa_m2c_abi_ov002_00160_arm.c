@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SortMenuEntriesByScore ov002_021eb5e4_usa_m2c_abi_sweep_sp2p4_natural_s
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define FreeHeapLocked target_0200274c
 #define QSort target_020ab0b0
 #define GetMenuEntryStatusByKind target_021ebd1c
@@ -9,6 +9,7 @@
 #define AllocWithFlags target_02002730
 #define CollectScoredMenuEntries target_021ebc28
 #define RankMenuEntriesByScore target_021eb87c
+#define gSaveManager target_021a2d24
 #define GetSaveTableEntryD88OrE3E target_021ebd98
 #define GetSaveTableEntry2154Or220A target_021ebe18
 #define GetSaveTableEntryC1EOrCD4 target_021ebe58
@@ -23,9 +24,9 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 M2C_UNK FreeHeapLocked();
-M2C_UNK MemFill32_0209561c();
+M2C_UNK MI_CpuFill8();
 M2C_UNK QSort();
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 s16 GetMenuEntryStatusByKind();
 s32 GetSaveTableEntryD88OrE3E();
 s32 GetSaveTableEntry2154Or220A();
@@ -50,15 +51,15 @@ void SortMenuEntriesByScore(s32 arg0, s32 (*arg1)(s32, s32 unused2, u32 unused3,
     var_r7 = arg2;
     if (arg1 == NULL) {
         if (var_r7 == NULL) {
-            var_r7 = &target_021a2d24;
+            var_r7 = &gSaveManager;
         }
         temp_r4 = AllocWithFlags(0x21C0, 0);
         temp_r5 = AllocWithFlags(0x21C0, 0);
         temp_r6 = AllocWithFlags(0x21C0, 0);
-        MemFill32_0209561c(arg0 + 0x2E8B4, 0, 0x5A);
-        MemFill32_0209561c(arg0 + 0x2E90E, 0, 0x5A);
-        MemFill32_0209561c(arg0 + 0x2E968, 0, 0x5A);
-        MemFill32_0209561c(arg0 + 0x2E9C2, 0, 0x5A);
+        MI_CpuFill8(arg0 + 0x2E8B4, 0, 0x5A);
+        MI_CpuFill8(arg0 + 0x2E90E, 0, 0x5A);
+        MI_CpuFill8(arg0 + 0x2E968, 0, 0x5A);
+        MI_CpuFill8(arg0 + 0x2E9C2, 0, 0x5A);
         var_ip = 0;
         do {
             var_lr = 0;

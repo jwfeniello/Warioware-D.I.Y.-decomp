@@ -2,13 +2,14 @@
 #define CommitEditedSceneText_021e0ae0 ov013_021e0ae0_usa_CommitEditedSceneText
 #define WriteEditedText_0203b55c target_0203b55c
 #define SetAnimationActive target_0200ee2c
+#define gSaveManagerHigh target_021cad24
 #define DrawSceneEditTextLabels_021e1df0 target_021e1df0
 #define RestartControlAnimation target_0200f274
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord target_021e3440[];
 void WriteEditedText_0203b55c(u8 *, u8 *, int), DrawSceneEditTextLabels_021e1df0(u8 *),
     RestartControlAnimation(u8 *, int), SetAnimationActive(u8 *, int),
@@ -18,7 +19,7 @@ void WriteEditedText_0203b55c(u8 *, u8 *, int), DrawSceneEditTextLabels_021e1df0
 extern "C" void CommitEditedSceneText_021e0ae0(u8 *s) {
   u8 text[25];
   WriteEditedText_0203b55c(s + 53208, text, 0);
-  u8 *data = *(u8 **)(target_021cad24 + 0xb2c);
+  u8 *data = *(u8 **)(gSaveManagerHigh + 0xb2c);
   data[0x34] = 0;
   WriteEditedText_0203b55c(s + 53208, data + 0x1c, 0);
   DrawSceneEditTextLabels_021e1df0(s);

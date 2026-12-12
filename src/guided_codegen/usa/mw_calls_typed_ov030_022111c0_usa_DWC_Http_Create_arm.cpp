@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define WriteBasicHeader target_02211a28
 /* NAMES END */
 typedef unsigned char u8;
@@ -8,12 +8,12 @@ struct Params {
   int words[7];
 };
 extern "C" char target_0224f4b8[], target_0224f4d0[];
-extern "C" void MemFill32_0209561c(void *, int, unsigned);
+extern "C" void MI_CpuFill8(void *, int, unsigned);
 extern "C" int target_02211d64(void *, void *, int),
     target_02211ea4(void *, int), WriteBasicHeader(void *);
 extern "C" int ov030_022111c0_usa_DWC_Http_Create(u8 *http, Params *params) {
   Alloc alloc = (Alloc)params->words[3];
-  MemFill32_0209561c(http, 0, 0x1c14);
+  MI_CpuFill8(http, 0, 0x1c14);
   *(int *)(http + 0x1a30) = -1;
   *(int *)(http + 0x1a34) = -1;
   *(Params *)(http + 0x1004) = *params;

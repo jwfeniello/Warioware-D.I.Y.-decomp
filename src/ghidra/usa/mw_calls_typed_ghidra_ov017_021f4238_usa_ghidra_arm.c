@@ -3,17 +3,15 @@
 #define ResetAnimationTimer ov017_021f4238_usa_ghidra
 /* NAMES END */
 typedef unsigned int u32;
+typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-
-void ResetAnimationTimer(undefined *arg0)
-
+/* Stops the animation preview's timer (playerList) at 0 when it has run
+ * forward; negative values (ToggleEditorAnimationMode sets -0x8000) stay. */
+void ResetAnimationTimer(GraphicsEditor *editor)
 {
-  if (0 < *(int *)(arg0 + 0xef2c)) {
-    *(undefined4 *)(arg0 + 0xef2c) = 0;
+  if (0 < editor->playerList.timer) {
+    editor->playerList.timer = 0;
   }
   return;
 }
-

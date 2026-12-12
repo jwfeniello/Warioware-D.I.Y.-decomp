@@ -1,24 +1,25 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectTransferChoiceNext ov017_021e8744_usa_relations
+#define PressZoomInButton ov017_021e8744_usa_relations
 #define ZoomInGraphicsCanvas target_021e8598
 /* NAMES END */
 typedef unsigned int u32;
+#include "wwdiy/graphics_editor.h"
 
-typedef int bool;
-typedef unsigned char undefined;
 extern void ZoomInGraphicsCanvas();
 
-void SelectTransferChoiceNext(undefined *arg0,int arg1)
+/* Press handler of the zoom in button. At zoomMax only the first press
+ * after a zoom change goes on to ZoomInGraphicsCanvas (which then plays
+ * the refusal sound); zoomChanged is cleared. */
+void PressZoomInButton(GraphicsEditor *editor, GraphicsWidget *button)
 
 {
-  if (*(int *)(arg0 + 0x1dd84) >= *(int *)(arg0 + 0x1dd90)) {
-    if ('\0' == arg0[0x1cdce]) {
+  if (editor->zoom >= editor->zoomMax) {
+    if ('\0' == editor->zoomChanged) {
       return;
     }
-    arg0[0x1cdce] = 0;
+    editor->zoomChanged = 0;
   }
-  ZoomInGraphicsCanvas(arg0,(undefined *)arg1);
+  ZoomInGraphicsCanvas(editor, button);
   return;
 }
-

@@ -1,22 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetNextScenePosition ov020_021e3fbc_usa_ResetNextScenePosition
+#define StartPlayLevelUp ov020_021e3fbc_usa_ResetNextScenePosition
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-#include "src/guided_codegen/usa/ov020_scene_step.h"
-typedef unsigned char u8;
+#include "wwdiy/microgame_play.h"
 extern "C" void SetControlVisibility(void *, int);
-extern "C" void
-ResetNextScenePosition(SceneStepObject *obj) {
-  u8 *self = (u8 *)obj;
-  *(int *)(self + 0x411e4) = 0;
-  *(int *)(self + 0x411e8) = 0;
-  ++*(int *)(self + 0x411fc);
-  *(int *)(self + 0x4120c) = 0;
-  {
-    ScenePoint p = {target_021e77e0.positions[8].x,
-                    target_021e77e0.positions[8].y - 112};
-    *(ScenePoint *)(self + 0x2760) = p;
-  }
-  SetControlVisibility(self + 0xd3f4, 0);
-  obj->slot68();
+
+/* Starts the level-up screen after a boss game (FinishTimedSceneRound, in
+ * sessions where IsSpecialRoundMode holds): time 0, one more level,
+ * gamesInLevel back to 0, step PLAY_STEP_LEVEL_UP, the pause button
+ * hidden, then onLevelUp. */
+extern "C" void StartPlayLevelUp(MicrogamePlayScene *scene) {
+  MicrogamePlay *play = PLAY(scene);
+  play->time = 0;
+  play->previousTime = 0;
+  ++play->level;
+  play->gamesInLevel = 0;
+  PLAY_SET_CALLBACK(play->stepList.step, PLAY_STEP_LEVEL_UP);
+  SetControlVisibility(&play->pauseButton, 0);
+  scene->onLevelUp();
 }

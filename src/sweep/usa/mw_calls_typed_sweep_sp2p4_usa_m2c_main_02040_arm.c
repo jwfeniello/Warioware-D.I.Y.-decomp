@@ -7,7 +7,7 @@
 #define ConstructSceneControlBase target_02008c18
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructListControl target_02011f90
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
 #define ConstructSceneTextWidget target_02045d24
 #define InitPromptSprite target_02046ad8
@@ -26,7 +26,7 @@ typedef s32 M2C_UNK;
  ConstructMenuControlBaseB();
  ConstructWidgetList_02011758();
  ConstructListControl();
- ConstructSceneBaseControls();
+ ConstructSceneBase();
  ConstructPromptSprite();
  ConstructSceneTextWidget();
  InitPromptSprite();
@@ -41,7 +41,7 @@ void DoNothing_0204d470();
 
 void * ConstructScriptScene(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0xCA54);
-    ConstructSceneBaseControls(arg0, &target_020c295c);
+    ConstructSceneBase(arg0, &target_020c295c);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c2afc;
     M2C_FIELD(arg0, M2C_UNK **, 0xCA54) = &target_020c2bcc;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_020c2b5c;

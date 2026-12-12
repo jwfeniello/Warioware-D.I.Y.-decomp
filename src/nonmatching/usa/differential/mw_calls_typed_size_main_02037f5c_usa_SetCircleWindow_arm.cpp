@@ -2,6 +2,7 @@
 #define SetCircleWindow main_02037f5c_usa_SetCircleWindow
 #define ClampInt_02038110 target_02038110
 #define FillTilemapRange target_02008e20
+#define gScreens target_020c94f4
 #define DrawTiledWindow target_0200910c
 /* NAMES END */
 typedef unsigned char u8;
@@ -27,7 +28,7 @@ struct WindowState {
 };
 
 extern "C" {
-extern WindowState target_020c94f4;
+extern WindowState gScreens;
 void FillTilemapRange(void *, int);
 void ClampInt_02038110(int *, int, int);
 void DrawTiledWindow(void *, int, int, int, int, int);
@@ -53,7 +54,7 @@ extern "C" int SetCircleWindow(u8 *obj, int r, int cx, int cy, int w, int h, voi
         int m = -r;
         if (m < -8)
             m = -8;
-        WindowState *s = &target_020c94f4;
+        WindowState *s = &gScreens;
         s->left = x * 8 + 8;
         s->top = y * 8 + 8;
         s->right = (x + ww) * 8 - 8;

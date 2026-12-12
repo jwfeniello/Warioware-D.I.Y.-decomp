@@ -4,7 +4,7 @@
 #define FreeHeapLocked target_0200274c
 #define FlushCopyGraphicsTiles target_020086d8
 #define FindBlockCHARAndInit target_020884bc
-#define RegisterGraphicsResourceData target_02095860
+#define MI_UncompressLZ8 target_02095860
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
 /* NAMES END */
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK;
 M2C_UNK FreeHeapLocked();
 M2C_UNK FlushCopyGraphicsTiles();
 M2C_UNK FindBlockCHARAndInit();
-M2C_UNK RegisterGraphicsResourceData();
+M2C_UNK MI_UncompressLZ8();
 u32 * LoadFile();
 u32 * AllocWithFlags();
 
@@ -30,7 +30,7 @@ void LoadCharacterGraphicsFile(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg
     var_r6 = LoadFile(arg1, 0);
     if (arg3 != 0) {
         temp_r0 = AllocWithFlags((u32) *var_r6 >> 8, 0);
-        RegisterGraphicsResourceData(var_r6, temp_r0);
+        MI_UncompressLZ8(var_r6, temp_r0);
         if (var_r6 != NULL) {
             FreeHeapLocked(var_r6);
         }

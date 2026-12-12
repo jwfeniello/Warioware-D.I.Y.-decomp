@@ -10,7 +10,7 @@
 #define ExpandTextMarkers target_0200c084
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define ClampKeyboardValues target_0203d36c
 #define RTC_ConvertSecondToDateTime target_0209d000
 /* NAMES END */
@@ -34,7 +34,7 @@ extern "C" s32 target_021a2bd8;
 extern "C" u8 target_022082b0[];
 extern "C" u8 target_02208450[];
 extern "C" u8 *GetTransferRecordInPair(...);
-extern "C" void CopyTilesWithDefault(...);
+extern "C" void QueueCanvasToVram(...);
 extern "C" void SetSpriteAnimationIndex(...);
 extern "C" void SetMessageArg(...);
 extern "C" void SetControlVisibility(...);
@@ -117,7 +117,7 @@ extern "C" void ov005_021eda80_usa_field_method_indexed_raw(u8 *arg0, int arg1, 
     if (target_021a2bd8 != 0)
         s = target_021a2b90 + 0x2e4 + (target_021a2b84 + target_021a2bc8 * 5) * 0x13;
     DrawSceneText_02201974(arg0, s, self->items[13].x, self->items[13].y, 10, 1);
-    CopyTilesWithDefault(arg0 + 0x28bd8, 0x16, 0x20);
+    QueueCanvasToVram(arg0 + 0x28bd8, 0x16, 0x20);
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 2; j++) {
             p = (Info *)GetTransferRecordInPair(arg0, i, j);

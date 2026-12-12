@@ -1,84 +1,98 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateCounterDisplay ov017_021ff0c4_usa_UpdateCounterDisplay
+#define UpdateAnimationCostDisplay ov017_021ff0c4_usa_UpdateCounterDisplay
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define GetObjectAnimationCapacity target_02031200
-#define GetObjectAnimationByte16 target_02031458
+#define gGraphicsSelectorObject target_021a2ba4
+#define SetAnimationCallback target_0200ee5c
+#define gNoCallback target_020bfc00
+#define CountArtBlocks target_02031200
+#define GetObjectArtFrameCount target_02031458
 #define SetEntryAnimation target_02011960
 #define SetControlPositionAndRefresh target_0200ef44
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SeekControlAnimationToEnd target_0200e360
-#define SetAnimationCallback target_0200ee5c
 /* NAMES END */
-// NAME: mw_calls_typed_size_ov017_021ff0c4_usa_UpdateCounterDisplay_arm
 typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-
-struct Pair { u32 a, b; };
+#include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern s32 *target_021cb850;
-extern s32 *target_021a2ba4;
-extern Pair target_020bfc00;
-s32 GetObjectAnimationCapacity(s32 *a, s32 *b, s32 c);
-s32 GetObjectAnimationByte16(s32 *a, s32 *b, s32 c);
-void SetEntryAnimation(void *p, int a, int b);
-void SetControlVisibility(void *p, int on);
-void SetSpriteAnimationIndex(void *p, s16 v);
-void SetControlPositionAndRefresh(void *p, int a, int b);
-void MoveWidgetToAbsolutePositionAlt(void *p, int a, int b, int c, int d);
-void SeekControlAnimationToEnd(void *p);
-void SetAnimationCallback(void *p, int a, Pair v);
+extern s32 *target_021cb850;  /* the current game: GraphicsAppState.game of 021cad24 */
+extern s32 *gGraphicsSelectorObject;  /* object shown in the animation selector (a number) */
+extern GraphicsCallback gNoCallback; /* the empty callback */
+/* The tiles and the frame count of animation (object, animation). */
+s32 CountArtBlocks(s32 *game, s32 *object, s32 animation);
+s32 GetObjectArtFrameCount(s32 *game, s32 *object, s32 animation);
+void SetEntryAnimation(void *widget, int frame, int animation);
+void SetControlVisibility(void *widget, int on);
+void SetSpriteAnimationIndex(void *image, s16 animation);
+void SetControlPositionAndRefresh(void *list, int x, int y);
+void MoveWidgetToAbsolutePositionAlt(void *list, int x, int y, int a, int b);
+void SeekControlAnimationToEnd(void *list);
+void SetAnimationCallback(void *list, int slot, GraphicsCallback callback);
 }
 
-struct Sub { u8 pad[0x14]; u16 v; };
-struct Ent { u8 pad0[0x24]; Sub sub; u8 pad3a[0xc8 - 0x3a]; u8 objc8[0x170 - 0xc8]; };
-struct Self {
-    u8 pad0[0xa280];
-    u8 oa280[0xa358 - 0xa280];
-    Ent e[4];
-    u8 pada918[0xfbcc - 0xa918];
-    s32 fbcc;
-    s32 fbd0;
+/* GraphicsWidget from its motion member (0x24): originX is at +0x14.
+ * Storing originX through a pointer to this compiles like the retail code;
+ * a pointer to the widget's own originX is folded differently. */
+struct WidgetMotion {
+    u8 pad[0x14];
+    unsigned short originX;
 };
 
-extern "C" void UpdateCounterDisplay(Self *self, int a1, int a2, int a3, int a4)
-{
-    int f4 = a4;
-    s32 n, cnt;
+#define ICON_NO_FRAME_COUNT 4 /* costWidgets[0] animation without a frame count */
+#define ICON_DIGIT 0xa9       /* + digit */
+#define DIGIT_SHIFT 0xb       /* originX of the digits beside a frame count */
+#define COUNTER_X 0x48
 
-    s32 *volatile *gp = &target_021cb850;
-    n = GetObjectAnimationCapacity(*gp, target_021a2ba4, self->fbd0);
-    cnt = GetObjectAnimationByte16(*gp, target_021a2ba4, self->fbd0);
-    SetEntryAnimation(&self->e[0], 0, (cnt >= 1 && f4 == 0) ? cnt - 1 : 4);
-    if (n == 0) n = self->fbcc;
-    if (f4 != 0) n = self->fbcc * cnt;
-    SetControlVisibility(&self->e[0], n != 0 ? 1 : 0);
-    SetControlVisibility(&self->e[1], n != 0 ? 1 : 0);
-    SetControlVisibility(&self->e[2], n != 0 ? 1 : 0);
-    SetControlVisibility(&self->e[3], n != 0 ? 1 : 0);
-    if (n != 0) {
-        Sub *p;
-        p = &self->e[1].sub;
-        p->v = (cnt == 1 && f4 == 0) ? 0 : 0xb;
-        p = &self->e[2].sub;
-        p->v = (cnt == 1 && f4 == 0) ? 0 : 0xb;
-        p = &self->e[3].sub;
-        p->v = (cnt == 1 && f4 == 0) ? 0 : 0xb;
-        SetSpriteAnimationIndex(self->e[1].objc8, (s16)(n % 10 + 0xa9));
-        SetSpriteAnimationIndex(self->e[2].objc8, (s16)(n / 10 % 10 + 0xa9));
-        SetSpriteAnimationIndex(self->e[3].objc8, (s16)(n / 100 % 10 + 0xa9));
-        SetControlVisibility(&self->e[1], 1);
-        SetControlVisibility(&self->e[2], n >= 10);
-        SetControlVisibility(&self->e[3], n >= 100);
+/* Shows the tile cost of the chosen animation of the selector object in
+ * the cost display: costWidgets[0] shows frame count - 1, the digits the
+ * animation's tiles (frameCost for an empty one). With `copy` set the
+ * frame count icon is 4 and the cost is frameCost x the frame count (the
+ * cost of a copy). The digits are shifted 11 px (originX) except for a
+ * one-frame animation outside a copy; leading zeros are hidden, and
+ * everything is hidden for a cost of 0. With
+ * `place` set the display is put at (0, y) and slid to x 0x48. Finally
+ * clears the display's callback (SetAnimationCallback slot `slot`). */
+extern "C" void UpdateAnimationCostDisplay(GraphicsObjectMenu *menu, int y, int place, int slot, int copy)
+{
+    int copying = copy;
+    s32 tiles, frames;
+
+    /* Volatile: the game pointer is loaded again for each call; a plain
+     * pointer compiles differently. */
+    s32 *volatile *game = &target_021cb850;
+    tiles = CountArtBlocks(*game, gGraphicsSelectorObject, menu->animation);
+    frames = GetObjectArtFrameCount(*game, gGraphicsSelectorObject, menu->animation);
+    SetEntryAnimation(&menu->costWidgets[COST_FRAME_COUNT], 0,
+                      (frames >= 1 && copying == 0) ? frames - 1 : ICON_NO_FRAME_COUNT);
+    if (tiles == 0) tiles = menu->frameCost;
+    if (copying != 0) tiles = menu->frameCost * frames;
+    SetControlVisibility(&menu->costWidgets[0], tiles != 0 ? 1 : 0);
+    SetControlVisibility(&menu->costWidgets[1], tiles != 0 ? 1 : 0);
+    SetControlVisibility(&menu->costWidgets[2], tiles != 0 ? 1 : 0);
+    SetControlVisibility(&menu->costWidgets[3], tiles != 0 ? 1 : 0);
+    if (tiles != 0) {
+        /* originX is reached through the motion member (see WidgetMotion). */
+        WidgetMotion *motion;
+        motion = (WidgetMotion *)menu->costWidgets[1].motion;
+        motion->originX = (frames == 1 && copying == 0) ? 0 : DIGIT_SHIFT;
+        motion = (WidgetMotion *)menu->costWidgets[2].motion;
+        motion->originX = (frames == 1 && copying == 0) ? 0 : DIGIT_SHIFT;
+        motion = (WidgetMotion *)menu->costWidgets[3].motion;
+        motion->originX = (frames == 1 && copying == 0) ? 0 : DIGIT_SHIFT;
+        SetSpriteAnimationIndex(menu->costWidgets[1].image, (s16)(tiles % 10 + ICON_DIGIT));
+        SetSpriteAnimationIndex(menu->costWidgets[2].image, (s16)(tiles / 10 % 10 + ICON_DIGIT));
+        SetSpriteAnimationIndex(menu->costWidgets[3].image, (s16)(tiles / 100 % 10 + ICON_DIGIT));
+        SetControlVisibility(&menu->costWidgets[1], 1);
+        SetControlVisibility(&menu->costWidgets[2], tiles >= 10);
+        SetControlVisibility(&menu->costWidgets[3], tiles >= 100);
     }
-    if (a2 != 0) {
-        SetControlPositionAndRefresh(self->oa280, 0, a1);
-        MoveWidgetToAbsolutePositionAlt(self->oa280, 0x48, a1, 8, 4);
-        SeekControlAnimationToEnd(self->oa280);
+    if (place != 0) {
+        SetControlPositionAndRefresh(&menu->costList, 0, y);
+        MoveWidgetToAbsolutePositionAlt(&menu->costList, COUNTER_X, y, 8, 4);
+        SeekControlAnimationToEnd(&menu->costList);
     }
-    SetAnimationCallback(self->oa280, a3, target_020bfc00);
+    SetAnimationCallback(&menu->costList, slot, gNoCallback);
 }

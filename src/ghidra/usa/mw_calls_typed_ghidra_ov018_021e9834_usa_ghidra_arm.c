@@ -1,25 +1,28 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PlaySoundEditorOpenCloseSound ov018_021e9834_usa_ghidra
+#define MarkNoteEditorEdited ov018_021e9834_usa_ghidra
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
-typedef unsigned int u32;
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 
-typedef int bool;
-typedef unsigned char undefined;
 extern void SetSpriteAnimationIndex();
 
-void PlaySoundEditorOpenCloseSound(undefined *arg0)
+#define ANIM_UNDO_ENABLED 0xAF
+#define ANIM_UNDO_READY 0xB0
 
+/* Called after each edit that saved an undo point: the first time, marks
+ * undo as available and shows the undo button (widgets314C[9]) with
+ * animation 0xAF; after an undo, switches the button back to animation
+ * 0xB0. Either way the edit is no longer undone. */
+void MarkNoteEditorEdited(NoteEditor *editor)
 {
-  if (arg0[0x2b760] == '\0') {
-    arg0[0x2b760] = 1;
-    SetSpriteAnimationIndex(arg0 + 0x3f04,0xaf);
+  if (editor->undoAvailable == 0) {
+    editor->undoAvailable = 1;
+    SetSpriteAnimationIndex(editor->widgets314C[9].image, ANIM_UNDO_ENABLED);
   }
-  else if (arg0[0x2b761] != '\0') {
-    SetSpriteAnimationIndex(arg0 + 0x3f04,0xb0);
+  else if (editor->undone != 0) {
+    SetSpriteAnimationIndex(editor->widgets314C[9].image, ANIM_UNDO_READY);
   }
-  arg0[0x2b761] = 0;
-  return;
+  editor->undone = 0;
 }
-

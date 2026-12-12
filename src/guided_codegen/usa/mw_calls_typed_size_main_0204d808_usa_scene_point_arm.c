@@ -2,16 +2,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitScriptPointScene main_0204d808_usa_scene_point
 #define SetThreeChildrenAndFlag target_0204f4ac
+#define gBgLayers target_021a0ad0
+#define gScreens target_020c94f4
 #define LoadBgPaletteSlot target_020085c0
 #define FillTilemapRange target_02008e20
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadScreenTilemap target_02009380
+#define gPalettes target_021a0a6c
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundDefault target_02007f08
 #define LoadCharacterGraphicsFile target_020088e0
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define ResetBackgroundLayers target_02009b20
 #define LoadSceneCharResource target_0200aff0
@@ -303,18 +308,18 @@ extern s32 target_020c2d28;
 extern s32 target_020c2d34;
 extern s32 target_020c2d40;
 extern s32 target_020c2d4c;
-extern s32 target_021a0a6c;
-extern s32 target_021a0ad0;
-extern struct Data_DestructSceneBase_arg0 target_020c94f4;
-extern struct Data_FillTilemapRange_arg0 target_021a0ae4;
+extern s32 gPalettes;
+extern s32 gBgLayers;
+extern struct Data_DestructSceneBase_arg0 gScreens;
+extern struct Data_FillTilemapRange_arg0 gMainBg1;
 extern struct Data_FillTilemapRange_arg0 target_021a0af8;
 extern struct Data_FillTilemapRange_arg0 target_021a0b0c;
 extern struct Data_FillTilemapRange_arg0 target_021a0b20;
-extern struct Data_FillTilemapRange_arg0 target_021a0b34;
+extern struct Data_FillTilemapRange_arg0 gSubBg1;
 u32 * LoadAndRegisterPaletteFile(void *, M2C_UNK *, s32);
 u32 * LoadAndRegisterTextureFile(void *, M2C_UNK *, s32);
 void LoadTwoResources(M2C_UNK *);
-void DestructSceneBase(struct Data_DestructSceneBase_arg0 *);
+void ResetScreenSettings(struct Data_DestructSceneBase_arg0 *);
 void ApplyDisplaySettings(void *);
 void LoadBackgroundDefault(M2C_UNK *, s32, M2C_UNK *, s32);
 void LoadBgPaletteSlot(s32, s32);
@@ -341,35 +346,35 @@ void InitScriptPointScene(struct Data_InitScriptPointScene_arg0 *arg0) {
 
     ShutdownSceneResources_0204e794((struct Data_ShutdownSceneResources_0204e794_arg0 *) arg0);
     InitializeScenePromptControls((struct Data_InitializeScenePromptControls_arg0 *) arg0);
-    DestructSceneBase(&target_020c94f4);
-    target_020c94f4.field_130 = 0;
-    target_020c94f4.field_138 = 0x13;
-    target_020c94f4.field_18c = 3;
-    target_020c94f4.field_190 = 2;
-    target_020c94f4.field_4 = 0;
-    target_020c94f4.field_10 = 0x1B;
-    target_020c94f4.field_30 = 3;
-    ApplyDisplaySettings(&target_020c94f4);
+    ResetScreenSettings(&gScreens);
+    gScreens.field_130 = 0;
+    gScreens.field_138 = 0x13;
+    gScreens.field_18c = 3;
+    gScreens.field_190 = 2;
+    gScreens.field_4 = 0;
+    gScreens.field_10 = 0x1B;
+    gScreens.field_30 = 3;
+    ApplyDisplaySettings(&gScreens);
     LoadTwoResources(&target_020c2ce8);
-    LoadBackgroundDefault(&target_021a0a6c, 0x34, &target_020c2cf0, 0);
-    LoadBackgroundDefault(&target_021a0a6c, 0x38, &target_020c2cfc, 0);
+    LoadBackgroundDefault(&gPalettes, 0x34, &target_020c2cf0, 0);
+    LoadBackgroundDefault(&gPalettes, 0x38, &target_020c2cfc, 0);
     LoadCharacterGraphicsFile(0x34, &target_020c2d08, 0, 1);
     LoadCharacterGraphicsFile(0x35, &target_020c2d08, 0, 1);
     LoadSceneCharResource(0x30, &target_020c2d18, 0, 1);
-    ResetBackgroundLayers(&target_021a0ad0);
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x10) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x24) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x38) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x4C) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x60) = 1;
-    M2C_FIELD(&target_021a0ad0, s8 *, 0x74) = 1;
-    FillTilemapRange((struct Data_FillTilemapRange_arg0 *) &target_021a0ad0, 0U);
-    FillTilemapRange(&target_021a0ae4, 0U);
+    ResetBackgroundLayers(&gBgLayers);
+    M2C_FIELD(&gBgLayers, s8 *, 0x10) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x24) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x38) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x4C) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x60) = 1;
+    M2C_FIELD(&gBgLayers, s8 *, 0x74) = 1;
+    FillTilemapRange((struct Data_FillTilemapRange_arg0 *) &gBgLayers, 0U);
+    FillTilemapRange(&gMainBg1, 0U);
     FillTilemapRange(&target_021a0af8, 0U);
     FillTilemapRange(&target_021a0b0c, 0U);
     FillTilemapRange(&target_021a0b20, 0U);
-    FillTilemapRange(&target_021a0b34, 0U);
-    LoadScreenTilemap(&target_021a0ad0, M2C_FIELD(&target_020b86a8, s32 **, 0), 0, 0);
+    FillTilemapRange(&gSubBg1, 0U);
+    LoadScreenTilemap(&gBgLayers, M2C_FIELD(&target_020b86a8, s32 **, 0), 0, 0);
     LoadScreenTilemap(&target_021a0b20, M2C_FIELD(&target_020b86a8, s32 **, 8), 0, 0);
     arg0->field_24c8 = (u32) LoadAndRegisterPaletteFile(&arg0->padding_9c[0x434] + 0x2000, &target_020c2d28, 0);
     arg0->field_24cc = (u32) LoadAndRegisterTextureFile(&arg0->padding_9c[0x38] + 0x2400, &target_020c2d34, 0);

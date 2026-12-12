@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RunWindowTransition main_02047e20_usa_RunWindowTransition
+#define gScreens target_020c94f4
 #define DynamicCast target_020b6384
-#define DrawPromptWindowFrame target_021ea640
+#define LoadUpperScoreBackground target_021ea640
 #define OpenScriptTextWindow target_021ebde8
 #define ResolveScriptVariableOperandS16 target_0204c84c
 #define SetMenuControlsVisibility target_020463c0
@@ -19,9 +20,9 @@ struct WindowFlags {
   u8 primary : 1, alternate : 1, enabled : 1, rest : 5;
 };
 extern "C" {
-extern DisplayMasks target_020c94f4;
+extern DisplayMasks gScreens;
 extern u8 target_020c27c8[], target_020c2840[];
-void DrawPromptWindowFrame(u8 *), OpenScriptTextWindow(u8 *, int);
+void LoadUpperScoreBackground(u8 *), OpenScriptTextWindow(u8 *, int);
 short ResolveScriptVariableOperandS16(u8 *, short *, const void *);
 void SetMenuControlsVisibility(u8 *, int, int, int), RestoreDisplaySettings(u8 *);
 }
@@ -45,7 +46,7 @@ extern "C" int RunWindowTransition(u8 *script) {
       if (object)
         object = DynamicCast(object, target_020c0544, target_020c27c8, -1);
       if (object) {
-        DrawPromptWindowFrame(object);
+        LoadUpperScoreBackground(object);
         OpenScriptTextWindow(object, 0);
       }
     }
@@ -63,9 +64,9 @@ extern "C" int RunWindowTransition(u8 *script) {
       if (*(void **)(w + 0xd4)) {
         int bits = ((WindowFlags *)(w + 0xc8))->alternate ? 1 : 2;
         if (((WindowFlags *)(w + 0xc8))->primary)
-          target_020c94f4.main |= bits;
+          gScreens.main |= bits;
         else
-          target_020c94f4.sub |= bits;
+          gScreens.sub |= bits;
       }
     }
   }
@@ -76,9 +77,9 @@ extern "C" int RunWindowTransition(u8 *script) {
     if (w && *(void **)(w + 0xd4)) {
       int bits = ((WindowFlags *)(w + 0xc8))->alternate ? 1 : 2;
       if (((WindowFlags *)(w + 0xc8))->primary)
-        target_020c94f4.main &= ~bits;
+        gScreens.main &= ~bits;
       else
-        target_020c94f4.sub &= ~bits;
+        gScreens.sub &= ~bits;
       RestoreDisplaySettings((*(u8 **)(script + 0x124)));
     }
     {
@@ -86,7 +87,7 @@ extern "C" int RunWindowTransition(u8 *script) {
       if (object)
         object = DynamicCast(object, target_020c0544, target_020c27c8, -1);
       if (object) {
-        DrawPromptWindowFrame(object);
+        LoadUpperScoreBackground(object);
         OpenScriptTextWindow(object, 1);
       }
     }

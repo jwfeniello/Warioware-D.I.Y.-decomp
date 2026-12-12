@@ -1,8 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshCreationModeScreen ov012_021e9884_usa_RefreshCreationModeScreen
 #define SetControlVisibility target_0200ea20
-#define CopyTilesWithDefault target_01ff87cc
+#define gScreens target_020c94f4
+#define QueueCanvasToVram target_01ff87cc
 #define GetSpriteTileNumber target_0200aa84
+#define gSaveManagerHigh target_021cad24
 #define UpdateCreationModeTabText target_021e9b10
 #define LoadCreationObjectPreview target_021e7150
 #define DrawEditorTextFieldSprites target_021e74ec
@@ -25,9 +27,9 @@ struct Flags {
   unsigned short low : 10, priority : 2, high : 4;
 };
 extern "C" {
-extern Owner target_021cad24;
-extern int target_020c94f4[], target_021a2cb0, target_021a2ca4;
-void SetControlVisibility(u8 *, int), CopyTilesWithDefault(u8 *, int, int);
+extern Owner gSaveManagerHigh;
+extern int gScreens[], target_021a2cb0, target_021a2ca4;
+void SetControlVisibility(u8 *, int), QueueCanvasToVram(u8 *, int, int);
 int GetSpriteTileNumber(u8 *);
 void UpdateCreationModeTabText(u8 *);
 void LoadCreationObjectPreview(u8 *);
@@ -49,7 +51,7 @@ struct Slot {
 };
 
 extern "C" void RefreshCreationModeScreen(u8 *scene) {
-  *(int *)(scene + 0x1e824) = target_021cad24.save[0xe605];
+  *(int *)(scene + 0x1e824) = gSaveManagerHigh.save[0xe605];
   for (int i = 0; i < 4; i++) {
     u8 priority = i == target_021a2cb0 ? 0 : 1;
     ((Slot *)(scene + 0x297c))[i].flags.priority = priority;
@@ -58,12 +60,12 @@ extern "C" void RefreshCreationModeScreen(u8 *scene) {
   switch (*(short *)(scene + 0x296a)) {
   case 0:
   case 2:
-    target_020c94f4[76] = 0;
-    target_020c94f4[98] = 5;
+    gScreens[76] = 0;
+    gScreens[98] = 5;
     break;
   case 1:
-    target_020c94f4[76] = 0;
-    target_020c94f4[98] = 1;
+    gScreens[76] = 0;
+    gScreens[98] = 1;
     break;
   }
   LoadCreationObjectPreview(scene);
@@ -92,10 +94,10 @@ extern "C" void RefreshCreationModeScreen(u8 *scene) {
   SetControlVisibility(scene + 0x182ec, 0);
   switch (*(short *)(scene + 0x296a)) {
   case 0:
-    CopyTilesWithDefault(scene + 0x25f0, 24, GetSpriteTileNumber(scene + 0x17a3c) << 7);
+    QueueCanvasToVram(scene + 0x25f0, 24, GetSpriteTileNumber(scene + 0x17a3c) << 7);
     break;
   case 2:
-    CopyTilesWithDefault(scene + 0x2618, 24, GetSpriteTileNumber(scene + 0x17a3c) << 7);
+    QueueCanvasToVram(scene + 0x2618, 24, GetSpriteTileNumber(scene + 0x17a3c) << 7);
     break;
   }
 }

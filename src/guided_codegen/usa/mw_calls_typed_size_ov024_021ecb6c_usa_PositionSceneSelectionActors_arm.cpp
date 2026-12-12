@@ -2,6 +2,8 @@
 #define PositionSceneSelectionActors ov024_021ecb6c_usa_PositionSceneSelectionActors
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gScreens target_020c94f4
+#define gPlayTempo target_020c0b70
 #define _s32_div_f target_020b3f68
 #define GetSceneActorPositionIndex target_021ef6ec
 #define SetScenePanelVisibility target_021ef674
@@ -9,9 +11,9 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern short target_021ef900[], target_021ef908[];
-extern int target_020c0b70;
+extern int gPlayTempo;
 int _s32_div_f(int, int), GetSceneActorPositionIndex(void *, int, int);
 void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
     SetScenePanelVisibility(void *, int), SetSceneActorPairPosition(void *, int);
@@ -24,7 +26,7 @@ extern "C" void PositionSceneSelectionActors(u8 *scene) {
 
   SetSpriteAnimationIndex(scene + 0x43280,
                   GetSceneActorPositionIndex(scene, (*(int *)(scene + 0x411F4)), 0));
-  (*(int *)(scene + 0x432B4)) = _s32_div_f(target_020c0b70 << 0xC, 0x78);
+  (*(int *)(scene + 0x432B4)) = _s32_div_f(gPlayTempo << 0xC, 0x78);
   SetControlVisibility(scene + 0x431B8, 1);
   position = (*(int *)(scene + 0x44748));
   (*(int *)(scene + 0x4474C)) = position;
@@ -63,8 +65,8 @@ extern "C" void PositionSceneSelectionActors(u8 *scene) {
   }
   SetSpriteAnimationIndex(scene + 0x44250, 0xB);
   SetControlVisibility(scene + 0x44188, 1);
-  (*(int *)(target_020c94f4 + 0x68)) = 1;
-  (*(int *)(target_020c94f4 + 0x6C)) = 1;
-  (*(int *)(target_020c94f4 + 0x190)) = 1;
-  (*(int *)(target_020c94f4 + 0x194)) = 1;
+  (*(int *)(gScreens + 0x68)) = 1;
+  (*(int *)(gScreens + 0x6C)) = 1;
+  (*(int *)(gScreens + 0x190)) = 1;
+  (*(int *)(gScreens + 0x194)) = 1;
 }

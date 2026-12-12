@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorTextField ov012_021e38e0_usa_OpenEditorTextField
 #define SetControlVisibility target_0200ea20
+#define gSaveManagerHigh target_021cad24
 #define SetAnimationActive target_0200ee2c
 #define InitializeNameKeyboardLayout target_0203ac8c
 #define OpenTextEditorField target_0203cd4c
@@ -9,7 +10,7 @@
 #define CloseControlIfOpen target_0200e4a4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define ClearObjectNameEntry target_02030f94
+#define GetObjectName target_02030f94
 #define ClearTextFieldTerminator target_020315e4
 #define ResetTextEditorState target_0203b330
 #define PickRandomMessageFromBank29 target_0203a4c8
@@ -25,10 +26,10 @@
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern int target_021a2ca8;
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord target_021ecd00[];
 int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
-u8 *ClearObjectNameEntry(u8 *, int), *ClearTextFieldTerminator(u8 *);
+u8 *GetObjectName(u8 *, int), *ClearTextFieldTerminator(u8 *);
 void WriteEditedText_0203b55c(u8 *, u8 *, int), DrawEditorTextFieldSprites(u8 *),
     ApplyTextFieldBuffer(u8 *), DrawCreatorNameText(u8 *), RestartControlAnimation(u8 *, int),
     SetAnimationActive(u8 *, int), PlaySoundEffect(u8 *, int),
@@ -51,7 +52,7 @@ extern "C" void OpenEditorTextField(u8 *s) {
     s[0x29e7a] = 0;
     OpenTextEditorField(s + 0x1e854, 0);
     OpenTextInputEditor(s + 0x1e854,
-                    ClearObjectNameEntry((*(u8 **)(target_021cad24 + 0xb2c)),
+                    GetObjectName((*(u8 **)(gSaveManagerHigh + 0xb2c)),
                                     target_021a2ca8 - 1));
     DrawEditorPromptBackground(s, s + 0x2578, GetMessageString(gMessageBank, 655387));
     break;
@@ -62,7 +63,7 @@ extern "C" void OpenEditorTextField(u8 *s) {
     s[0x29e7a] = 1;
     OpenTextEditorField(s + 0x1e854, 0);
     OpenTextInputEditor(s + 0x1e854,
-                    ClearTextFieldTerminator((*(u8 **)(target_021cad24 + 0xb2c))));
+                    ClearTextFieldTerminator((*(u8 **)(gSaveManagerHigh + 0xb2c))));
     DrawEditorPromptBackground(s, s + 0x2578, GetMessageString(gMessageBank, 655388));
     break;
   }
@@ -71,7 +72,7 @@ extern "C" void OpenEditorTextField(u8 *s) {
     InitializeNameKeyboardLayout(s + 0x1e854, 880, 12, 104, 52);
     s[0x29e7a] = 0;
     OpenTextEditorField(s + 0x1e854, 1);
-    u8 *data = (*(u8 **)(target_021cad24 + 0xb2c));
+    u8 *data = (*(u8 **)(gSaveManagerHigh + 0xb2c));
     data[0x34] = 0;
     OpenTextInputEditor(s + 0x1e854, data + 0x1c);
     DrawEditorPromptBackground(s, s + 0x2578, GetMessageString(gMessageBank, 655386));

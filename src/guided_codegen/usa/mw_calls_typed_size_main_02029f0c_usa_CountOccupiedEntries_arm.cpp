@@ -1,21 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CountOccupiedEntries main_02029f0c_usa_CountOccupiedEntries
+#define CountObtainedItems main_02029f0c_usa_CountOccupiedEntries
 /* NAMES END */
-// Counts the first 90 rewards of a group that are obtained but not done.
 #include "wwdiy/save.h"
 
-extern "C" int CountOccupiedEntries(SaveRecord *save, int group) {
-  int count;
-  int i;
-  u8 *items;
-  items = (u8 *)save + group * sizeof(save->rewardOwned[0]);
-  count = 0;
-  i = 0;
-  do {
-    int value = (items + i)[OFFSET_OF(SaveRecord, rewardOwned)];
-    ++i;
-    if (value != 0 && value != 3)
+// Counts the built-in items of kind `kind` that are obtained but not done
+// (status 1 or 2).
+extern "C" int CountObtainedItems(SaveRecord *save, int kind) {
+  int count = 0;
+  for (int i = 0; i < SAVE_ITEMS; ++i) {
+    int status = save->itemStatus[kind][i];
+    if (status != ITEM_NONE && status != ITEM_DONE)
       ++count;
-  } while (i < 90);
+  }
   return count;
 }

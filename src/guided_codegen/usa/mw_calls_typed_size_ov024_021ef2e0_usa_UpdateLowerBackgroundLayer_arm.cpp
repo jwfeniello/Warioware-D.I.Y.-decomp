@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateLowerBackgroundLayer ov024_021ef2e0_usa_UpdateLowerBackgroundLayer
+#define gScreens target_020c94f4
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 /* NAMES END */
@@ -12,7 +13,7 @@ struct Display {
   unsigned secondary;
 };
 extern "C" {
-extern Display target_020c94f4;
+extern Display gScreens;
 const int extern target_021ef9a8[];
 int extern target_021f111c[];
 extern u8 target_021a0b48[];
@@ -28,11 +29,11 @@ extern "C" void UpdateLowerBackgroundLayer(u8 *scene,
   if (*(int *)(scene + 0x44764) != -1 && *(int *)(scene + 0x44764) == frame)
     return;
   if (frame < 0) {
-    target_020c94f4.secondary &= ~4;
+    gScreens.secondary &= ~4;
     *(int *)(scene + 0x44764) = -1;
     return;
   }
-  target_020c94f4.secondary |= 4;
+  gScreens.secondary |= 4;
   LoadSceneBackgroundCharData(38, target_021f111c[target_021ef9a8[frame]], 0, 1);
   LoadTileResourceAt(target_021a0b48, 0, scene + 0x42750 + frame * 20);
   *(int *)(scene + 0x44764) = frame;

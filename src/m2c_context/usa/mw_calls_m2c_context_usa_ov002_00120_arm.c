@@ -4,6 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define DispatchByModeType target_02041238
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -16,7 +17,7 @@ typedef s32 M2C_UNK;
  SetEntryAnimation();
  DispatchByModeType();
 extern M2C_UNK target_021a5d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 target_021a2bdc;
 extern s32 target_021a2c04;
 extern s32 target_021a2cc4;
@@ -26,7 +27,7 @@ void RefreshMenuPanelEntries(s32 arg0) {
     s32 temp_r5_2;
     s32 var_r1;
 
-    temp_r5 = M2C_FIELD(&target_021cad24, s32 *, 0xB10);
+    temp_r5 = M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB10);
     SetControlVisibility(arg0 + 0x12854, 1);
     DispatchByModeType(arg0 + 0x12854, target_021a2c04, &target_021a5d24, temp_r5, 1U);
     if (target_021a2bdc == 3) {

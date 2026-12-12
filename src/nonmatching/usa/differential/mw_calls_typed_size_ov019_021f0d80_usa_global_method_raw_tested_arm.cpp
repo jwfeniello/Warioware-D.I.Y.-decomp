@@ -3,16 +3,17 @@
 #define SetControlPositionAndRefresh target_0200ef44
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MoveControlToControl target_0200ef78
-#define ClearObjectNameEntry target_02030f94
+#define GetObjectName target_02030f94
 #define CountActiveMicrogameObjects target_020313b4
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
 #define SaveWidgetPositionAndReset target_0200ee98
 #define PositionObjectSelectionCursor target_021e9ab0
 #define LoadEditorBackgrounds target_021f168c
-#define DrawSpriteLabel_021f17e0 target_021f17e0
-#define ShowEditorCursorWidget target_02203568
+#define DrawObjectLabelText target_021f17e0
+#define ShowObjectInfoPanel target_02203568
 #define PositionEditorPanel_02204278 target_02204278
+#define gBgLayers target_021a0ad0
 /* NAMES END */
 typedef int s32;
 typedef unsigned short u16;
@@ -59,7 +60,7 @@ struct Scene_21f0d80 {
     s32 selected2;
 };
 
-extern "C" void *ClearObjectNameEntry(s32, s32);
+extern "C" void *GetObjectName(s32, s32);
 extern "C" s32 CountActiveMicrogameObjects(s32);
 extern "C" s32 target_021cb850;
 extern "C" DerivedFn target_0220b5e0[];
@@ -72,8 +73,8 @@ extern "C" void SetControlPositionAndRefresh(void *, s32, s32);
 extern "C" void MoveControlToControl(void *, void *);
 extern "C" void PositionObjectSelectionCursor(Scene_21f0d80 *);
 extern "C" void LoadEditorBackgrounds(Scene_21f0d80 *, s32);
-extern "C" void DrawSpriteLabel_021f17e0(Scene_21f0d80 *, s32, Entry_21f0d80 *, void *, s32);
-extern "C" void ShowEditorCursorWidget(Scene_21f0d80 *);
+extern "C" void DrawObjectLabelText(Scene_21f0d80 *, s32, Entry_21f0d80 *, void *, s32);
+extern "C" void ShowObjectInfoPanel(Scene_21f0d80 *);
 extern "C" void PositionEditorPanel_02204278(Scene_21f0d80 *, BaseFn);
 
 struct Object_0220f170 {
@@ -83,7 +84,7 @@ extern "C" Object_0220f170 target_0220f170;
 struct Object_021a0ad0 {
     void method_02009380(void *, s32, s32);
 };
-extern "C" Object_021a0ad0 target_021a0ad0;
+extern "C" Object_021a0ad0 gBgLayers;
 struct Object_021a0b0c {
     void method_02009770(s32, s32, s32, s32, s32);
 };
@@ -107,14 +108,14 @@ extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21
     self->active = 1;
     SetControlVisibility(self->widget_22f28, 1);
     target_0220f170.method_0200136c();
-    target_021a0ad0.method_02009380(target_0220f344, 0, 0);
+    gBgLayers.method_02009380(target_0220f344, 0, 0);
     target_021a0b0c.method_02009770(3, 4, 0x1e1, 0x20, 5);
     MoveControlToControl(&self->current, &self->a[self->selected]);
     sel = arg->selection;
     if (self->selected != sel) {
         self->selected = sel;
         self->selected2 = sel;
-        ShowEditorCursorWidget(self);
+        ShowObjectInfoPanel(self);
         PositionEditorPanel_02204278(self, static_cast<BaseFn>(target_0220b5e0[173]));
     }
     SaveWidgetPositionAndReset(&self->a[self->selected]);
@@ -163,7 +164,7 @@ extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21
         } else {
             priority = 0xc;
         }
-        DrawSpriteLabel_021f17e0(self, id, d, ClearObjectNameEntry(target_021cb850, id), priority);
+        DrawObjectLabelText(self, id, d, GetObjectName(target_021cb850, id), priority);
     }
     PositionObjectSelectionCursor(self);
     LoadEditorBackgrounds(self, 0);

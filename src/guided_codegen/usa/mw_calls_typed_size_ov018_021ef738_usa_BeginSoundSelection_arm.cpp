@@ -1,36 +1,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginSoundSelection ov018_021ef738_usa_BeginSoundSelection
-#define gMusicSong target_021a2c1c
+#define gArrangementOwnSong target_021a2bf8
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ShowControlWithParams target_02012198
+#define gMusicSong target_021a2c1c
 /* NAMES END */
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
+#include "wwdiy/music_editor.h"
 extern "C" {
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
+void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
     ShowControlWithParams(u8 *, int, int, int, int);
-extern u8 *gMusicSong, *target_021a2bf8, target_021a2b6b, target_021a2b60,
-    target_021a2b6a;
+extern MusicSong *gMusicSong, *gArrangementOwnSong;
+extern u8 target_021a2b6b, target_021a2b60, target_021a2b6a;
 extern int target_021a2c20, target_021a2c08;
 }
-/* Shows control +0x1bc84 with callback 68 installed at
- * editor +0x1bd38, and saves the state of gMusicSong in globals: its option
- * byte (target_021a2b60), tempo (target_021a2b6a), the song pointer
- * (target_021a2bf8) and target_021a2c20 (target_021a2c08), setting
- * target_021a2b6b to 1. ConfirmSoundEditorSaveRoute reads them back. */
-extern "C" void BeginSoundSelection(u8 *editor,
-                                                       u8 *control) {
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
-  ShowControlWithParams(editor + 0x1bc84, 2, 16, 1, 1);
+
+/* Button handler: shows the list control with table handler 68 and saves
+ * the shown song in globals: its option (target_021a2b60), tempo
+ * (target_021a2b6a), the song pointer (gArrangementOwnSong) and the record
+ * index target_021a2c20 (into target_021a2c08), setting target_021a2b6b
+ * to 1. ConfirmSoundEditorSaveRoute reads them back. The option and tempo
+ * globals are the ones the scene shows in ARRANGE_HIGHLIGHTING mode for
+ * another record's song. */
+extern "C" void BeginSoundSelection(ArrangementScene *scene, MusicWidget *button) {
+  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowControlWithParams(scene->listControl, 2, 16, 1, 1);
   {
     MemberCallbackRecord p = {target_0220a244[68].functionAddress,
                               target_0220a244[68].encodedThisAdjustment - 112};
-    *(MemberCallbackRecord *)(editor + 0x1bd38) = p;
+    *(MemberCallbackRecord *)&((MusicListControl *)scene->listControl)->callback = p;
   }
-  u8 *song = gMusicSong;
-  int index = target_021a2c20;
+  MusicSong *song = gMusicSong;
+  int record = target_021a2c20;
   target_021a2b6b = 1;
-  target_021a2b60 = song[0]; /* MusicSong option */
-  target_021a2b6a = song[1]; /* MusicSong tempo */
-  target_021a2c08 = index;
-  target_021a2bf8 = song;
+  /* Read as unsigned bytes; (u8)song->option loads signed and compiles
+   * differently. */
+  target_021a2b60 = *(u8 *)&song->option;
+  target_021a2b6a = *(u8 *)&song->tempo;
+  target_021a2c08 = record;
+  gArrangementOwnSong = song;
 }

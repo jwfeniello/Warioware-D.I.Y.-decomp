@@ -11,6 +11,7 @@
 #define SetTransferPanelCallback target_021fbcd8
 #define HideTransferPromptAndRestart target_021fbd50
 #define StartTransferPromptAnimation target_02202800
+#define gNoCallback target_020bfc00
 #define LoadTransferScreenAssets target_021ef884
 #define UpdateTransferRecordBuffers target_021f00d8
 #define LoadTransferRecordData target_02202a90
@@ -30,7 +31,7 @@ M2C_UNK HideTransferPromptAndRestart();
 M2C_UNK SetTransferSlotEnabled();
 M2C_UNK StartTransferPromptAnimation();
 M2C_UNK LoadTransferRecordData();
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_022050c8;
 extern M2C_UNK target_02205128;
 extern M2C_UNK target_02205440;
@@ -40,12 +41,12 @@ extern M2C_UNK target_022054f8;
 
 void StartTransferPromptAnim5128(M2C_UNK arg0) {
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205128, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void StartTransferPromptAnimG(M2C_UNK arg0) {
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_022054f8, const Copy2 *, 0x0), 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void ShowTransferRecordScreen(M2C_UNK arg0) {

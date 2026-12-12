@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowCreationModeControl ov012_021df8bc_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define AnimateCreationModePanelTilemap ov012_021e3114_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define gNoCallback target_020bfc00
 #define CopyTilemap target_02008fe0
 #define ShowControlWithParams target_02012198
 #define AnimateCreationModePanels target_021e2da4
@@ -13,7 +14,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_021a0b20;
 extern s32 target_021a2bd4;
 extern s32 target_021a2ca4;
@@ -37,7 +38,7 @@ void ShowCreationModeControl(void *arg0) {
     }
     target_021e00d8(arg0);
     ShowControlWithParams(arg0 + 0x1E414, 1, 0x10, 1, 1U);
-    M2C_FIELD(arg0, Copy2 *, 0x1e4c8) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x1e4c8) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 
 void AnimateCreationModePanelTilemap(void *arg0) {
@@ -50,7 +51,7 @@ void AnimateCreationModePanelTilemap(void *arg0) {
     if ((s32) ((s32) (temp_r2_2 + ((u32) (temp_r2_2 >> 0xB) >> 0x14)) >> 0xC) < 0x1E) {
         return;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x18348) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x18348) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     AnimateCreationModePanels(arg0);
 }
 

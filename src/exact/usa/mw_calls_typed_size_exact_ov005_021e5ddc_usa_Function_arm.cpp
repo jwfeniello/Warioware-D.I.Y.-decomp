@@ -2,6 +2,7 @@
 #define ShowTransferSelectionDialog_021e5ddc ov005_021e5ddc_usa_Function
 #define SetTransferSlotEnabled target_0220185c
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define StartTransferPromptAnimation target_02202800
 #define gMessageBank target_021a2760
 #define SetTransferPromptEnabled target_02201bec
@@ -23,7 +24,7 @@ struct Pair { u32 w[2]; };
 
 extern "C" u8 gMessageBank[];
 extern "C" u8 target_02205fa0[];
-extern "C" Pair target_020bfc00;
+extern "C" Pair gNoCallback;
 extern "C" Pair target_02206000;
 
 extern "C" void SetTransferPromptEnabled(u8 *p, s32 a, s32 b);
@@ -72,7 +73,7 @@ extern "C" void ShowTransferSelectionDialog_021e5ddc(u8 *p, s32 a, s32 b, s32 c)
         U8(0x264c) &= ~0x80;
         if (b != 0) {
             SetControlVisibility(p + 0x10474, 1);
-            StartTransferPromptAnimation(p, target_020bfc00);
+            StartTransferPromptAnimation(p, gNoCallback);
         }
         ConfigureTransferPrompt(p, 1, 1, GP(0x68));
         StartTransferPromptAction(p, target_02206000);
@@ -85,6 +86,6 @@ extern "C" void ShowTransferSelectionDialog_021e5ddc(u8 *p, s32 a, s32 b, s32 c)
         SetTransferSelectionControlVisibility(p, 0, 1);
         SetTransferSlotEnabled(p, 3, 0, 1);
         SetTransferSlotEnabled(p, 4, 0, 1);
-        StartTransferPromptAnimation(p, target_020bfc00);
+        StartTransferPromptAnimation(p, gNoCallback);
     }
 }

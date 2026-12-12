@@ -7,6 +7,7 @@
 #define StartTransferPromptIfChannelIdle ov005_021e988c_usa_m2c_objects_sweep_sp2p4_args
 #define SetTransferPanelCallback target_021fbcd8
 #define StartTransferPromptAnimation target_02202800
+#define gNoCallback target_020bfc00
 #define StartTransferPromptWithSound target_021fb6cc
 #define ResetTransferPromptTransition target_021e8818
 #define OpenMenuMessage_021e8938 target_021e8938
@@ -29,7 +30,7 @@ M2C_UNK SetTransferPanelCallback();
 M2C_UNK HideTransferPromptAndRestart();
 M2C_UNK DisableAllTransferSlots();
 M2C_UNK StartTransferPromptAnimation();
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_02205248;
 extern M2C_UNK target_02205c70;
@@ -45,7 +46,7 @@ void ResetAndStartTransferPrompt(void *arg0) {
     StartTransferPromptWithSound();
     DisableAllTransferSlots(arg0);
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_022063d8, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void ChangeTransferState_021e8f34(M2C_UNK arg0) {
@@ -67,12 +68,12 @@ void OpenTransferMenuMessagePrompt(void *arg0) {
     }
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xd28);
     StartTransferPromptWithSound(arg0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void StartTransferPromptAnim5cc0(void *arg0) {
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205cc0, const Copy2 *, 0x0), 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void StartTransferPromptIfChannelIdle(void *arg0, s32 arg1) {
@@ -90,6 +91,6 @@ void StartTransferPromptIfChannelIdle(void *arg0, s32 arg1) {
     if (arg1 != 0) {
         SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205c70, const Copy2 *, 0x0), 0);
     }
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 

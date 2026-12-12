@@ -5,12 +5,14 @@
 #define ExitSceneWithAnimationMode1 ov013_021e1a38_usa_m2c
 #define GetSpeedScaledValue ov013_021e2088_usa_m2c
 #define ExitSceneAndCommitSave_021e19b8 ov013_021e19b8_usa_m2c
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 #define SetSpriteAnimation target_02002288
 #define RequestSceneMode target_02002298
 #define SetSceneDirtyFlag target_020022b0
 #define CopyFromSaveDataBuffer target_0202b2ec
 #define CommitSaveWithWorkerSync target_0202c25c
-#define ClearAndInitTrackData target_02031ebc
+#define InitBlankRecord target_02031ebc
 #define HideTransferPromptControls target_020387d4
 /* NAMES END */
 typedef unsigned int u32;
@@ -25,13 +27,13 @@ typedef s32 M2C_UNK;
  SetSceneDirtyFlag();
  CopyFromSaveDataBuffer();
  CommitSaveWithWorkerSync();
- ClearAndInitTrackData();
+ InitBlankRecord();
  HideTransferPromptControls();
 extern M2C_UNK target_0219f010;
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021a5d24;
 extern M2C_UNK target_021b5d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 target_021a2c90;
 extern s32 target_021a2ca0;
 extern s8 target_020c0b54;
@@ -42,7 +44,7 @@ void SetSpriteFrame19(void *arg0) {
 
 void RestoreSaveDataBufferSlot1(void) {
     HideTransferPromptControls();
-    CopyFromSaveDataBuffer(&target_021a2d24, &target_021b5d24, 1);
+    CopyFromSaveDataBuffer(&gSaveManager, &target_021b5d24, 1);
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
 }
 
@@ -55,16 +57,16 @@ void ExitSceneWithAnimationMode1(void *arg0) {
 }
 
 s32 GetSpeedScaledValue(void) {
-    return (M2C_FIELD(M2C_FIELD(&target_021cad24, void **, 0xB2C), u8 *, 0x101) + 6) * 0x155;
+    return (M2C_FIELD(M2C_FIELD(&gSaveManagerHigh, void **, 0xB2C), u8 *, 0x101) + 6) * 0x155;
 }
 
 void ExitSceneAndCommitSave_021e19b8(void *arg0) {
     SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
-    ClearAndInitTrackData(&target_021a5d24);
+    InitBlankRecord(&target_021a5d24);
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
-    if (M2C_FIELD(&target_021cad24, u8 *, 0xB08) == 0) {
+    if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) == 0) {
         return;
     }
-    CommitSaveWithWorkerSync(&target_021a2d24);
+    CommitSaveWithWorkerSync(&gSaveManager);
 }
 

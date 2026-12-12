@@ -2,14 +2,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadCanvasTextScreen main_02043694_usa_flag_updates
 #define LoadScreenTilemap target_02009380
+#define gFont target_021a0a38
 #define InitCanvasSurface target_01ff82f0
 #define ReleaseImageBuffer target_01ff8364
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define LoadTwoResources target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define ReleaseTileBuffer target_02008dec
-#define SetRect_0203734c target_0203734c
-#define DrawTextDefaultFont target_0208b098
+#define NNS_G2dTextCanvasInit target_0203734c
+#define NNS_G2dCharCanvasInitForBG target_0208b098
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -22,16 +23,16 @@ extern s32 target_020c21b0;
 extern s32 target_020c21bc;
 extern s32 target_020c21d0;
 extern s32 target_020c21e4;
-extern s32 target_021a0a38;
+extern s32 gFont;
 void InitCanvasSurface(void *, s32, u32);
 void ReleaseImageBuffer(void *);
-void CopyTilesWithDefault(void *, s32, s32);
+void QueueCanvasToVram(void *, s32, s32);
 void LoadTwoResources(M2C_UNK *);
 void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
 void ReleaseTileBuffer(void *);
 void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
-void SetRect_0203734c(M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, s32);
-void DrawTextDefaultFont(M2C_UNK *, s32, s32, s32, s32);
+void NNS_G2dTextCanvasInit(M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, s32);
+void NNS_G2dCharCanvasInitForBG(M2C_UNK *, s32, s32, s32, s32);
 
 void LoadCanvasTextScreen(void *arg0) {
     s32 var_r4;
@@ -53,7 +54,7 @@ void LoadCanvasTextScreen(void *arg0) {
     }
     InitCanvasSurface(arg0, var_r4, 3U);
     LoadCharacterGraphicsFile(0x26, &target_020c21e4, 0, 0);
-    DrawTextDefaultFont(arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 4), var_r4, 3, 4);
-    SetRect_0203734c(arg0 + 0x54, arg0 + 0x3C, &target_021a0a38, 0, 4);
-    CopyTilesWithDefault(arg0, 0x26, 0x200);
+    NNS_G2dCharCanvasInitForBG(arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 4), var_r4, 3, 4);
+    NNS_G2dTextCanvasInit(arg0 + 0x54, arg0 + 0x3C, &gFont, 0, 4);
+    QueueCanvasToVram(arg0, 0x26, 0x200);
 }

@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
 #define ConfigurePromptWindow_02038514 target_02038514
 #define GetMessageString target_0200c3cc
@@ -21,6 +22,7 @@
 #define DrawEditorPromptBackground target_02038ca0
 #define ShowControlWithParams target_02012198
 #define ResetMenuSoundState target_02005f8c
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed short s16;
@@ -59,11 +61,11 @@ extern s32 target_021a2ca8;
 extern s32 target_021a2ca4;
 extern s32 target_021a2bd4;
 extern u8 *target_021cb850;
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern u8 target_021ecd00[];
 extern u8 gMessageBank[];
 extern u8 target_020ca010[];
-extern Pair target_020bfc00;
+extern Pair gNoCallback;
 }
 
 #define W(o) (*(s32 *)(self + (o)))
@@ -87,19 +89,19 @@ extern "C" void ov012_021e1d58_usa_Function(u8 *self, int arg) {
         GetFreeObjectTileCount(target_021cb850) == 0) {
       PlaySoundEffect(self + 0x285c, 3);
       ShowSelectionPromptMessage(self, 0xa000a, self + 0x27f8, 0x260);
-      ConfigurePromptWindow_02038514(self, target_020bfc00.a, target_020bfc00.b, E(0x388), E(0x38c) - 0x70);
+      ConfigurePromptWindow_02038514(self, gNoCallback.a, gNoCallback.b, E(0x388), E(0x38c) - 0x70);
       return;
     }
     break;
   }
   case 2:
     if (target_021a2ca4 == 0) {
-      if (CountUsedObjectSlots(*(u8 **)(target_021cad24 + 0xb2c)) == 0) {
+      if (CountUsedObjectSlots(*(u8 **)(gSaveManagerHigh + 0xb2c)) == 0) {
         PlaySoundEffect(self + 0x285c, 3);
         int s = GetMessageString(gMessageBank, 0xa0009);
         SizePromptToText(self, self + 0x27f8, s, 0x260, 1, 0xb, 0xc, 0x14);
-        ConfigurePromptWindow_02038514(self, target_020bfc00.a, target_020bfc00.b, target_020bfc00.a,
-                        target_020bfc00.b);
+        ConfigurePromptWindow_02038514(self, gNoCallback.a, gNoCallback.b, gNoCallback.a,
+                        gNoCallback.b);
         return;
       }
     } else if (target_021a2ca4 == 1) {
@@ -150,7 +152,7 @@ extern "C" void ov012_021e1d58_usa_Function(u8 *self, int arg) {
   W(0x1e4cc) = E(0x394) - 0x70;
   ResetMenuSoundState(target_020ca010, 0x10);
   if (STATE == 0 && target_021a2ca8 != 0) {
-    SetAnimationCallback(self + 0xcca4, 0, target_020bfc00.a, target_020bfc00.b);
-    SetAnimationCallback(self + 0xd05c, 0, target_020bfc00.a, target_020bfc00.b);
+    SetAnimationCallback(self + 0xcca4, 0, gNoCallback.a, gNoCallback.b);
+    SetAnimationCallback(self + 0xd05c, 0, gNoCallback.a, gNoCallback.b);
   }
 }

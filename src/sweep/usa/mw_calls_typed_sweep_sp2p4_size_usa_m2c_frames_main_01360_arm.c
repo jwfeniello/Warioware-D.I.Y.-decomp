@@ -7,9 +7,9 @@
 #define InitCanvasSurface target_01ff82f0
 #define ReadPackedTileRegion target_01ff8ab0
 #define WritePackedTileRegion target_01ff8bc4
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define GetObjectFrameTiles_02031498 target_02031498
-#define FillTileRect target_01ff842c
+#define FillCanvasRect target_01ff842c
 #define CopySurfacePixelRegion target_01ff84c8
 /* NAMES END */
 typedef unsigned int u32;
@@ -21,11 +21,11 @@ typedef s32 M2C_UNK;
 M2C_UNK ConstructImageBuffer();
 M2C_UNK DestructImageBuffer();
 M2C_UNK InitCanvasSurface();
-M2C_UNK FillTileRect();
+M2C_UNK FillCanvasRect();
 M2C_UNK CopySurfacePixelRegion();
 M2C_UNK ReadPackedTileRegion();
 M2C_UNK WritePackedTileRegion();
-s32 GetObjectAnimationByte();
+s32 GetObjectSize();
 s32 GetObjectFrameTiles_02031498();
 
 void CopyObjectFrameTilesToCanvas(s32 arg0, void *arg1, s32 arg2, M2C_UNK arg3, s32 arg4, s32 arg5, s32 arg6) {
@@ -37,7 +37,7 @@ void CopyObjectFrameTilesToCanvas(s32 arg0, void *arg1, s32 arg2, M2C_UNK arg3, 
     s32 temp_r0;
     s32 temp_r6;
 
-    temp_r6 = (GetObjectAnimationByte(arg0, arg2) + 1) * 2;
+    temp_r6 = (GetObjectSize(arg0, arg2) + 1) * 2;
     temp_r0 = GetObjectFrameTiles_02031498(arg0, arg2, arg3, arg4);
     if (temp_r0 != 0) {
         ConstructImageBuffer(&frame.sp10);
@@ -58,13 +58,13 @@ void CopyObjectFrameTileRegion(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s32 a
     s32 temp_r0;
     s32 temp_r5;
 
-    temp_r5 = (GetObjectAnimationByte() + 1) * 2;
+    temp_r5 = (GetObjectSize() + 1) * 2;
     temp_r0 = GetObjectFrameTiles_02031498(arg0, arg1, arg2, arg3);
     if (temp_r0 != 0) {
         ConstructImageBuffer(&frame.sp8);
         InitCanvasSurface(&frame.sp8, temp_r5, temp_r5);
         WritePackedTileRegion(&frame.sp8, temp_r0);
-        FillTileRect(&frame.sp8, arg4, arg5, arg6, arg7, 0);
+        FillCanvasRect(&frame.sp8, arg4, arg5, arg6, arg7, 0);
         ReadPackedTileRegion(&frame.sp8, temp_r0);
         DestructImageBuffer(&frame.sp8);
     }

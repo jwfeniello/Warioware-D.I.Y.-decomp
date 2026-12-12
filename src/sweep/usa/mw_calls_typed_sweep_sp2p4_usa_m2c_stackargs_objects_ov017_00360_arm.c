@@ -1,33 +1,31 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetFrameEditorAnimation ov017_021fefd0_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define SeekControlAnimationToEnd target_0200e360
 #define SetAnimationCallback target_0200ee5c
+#define gNoCallback target_020bfc00
+#define SeekControlAnimationToEnd target_0200e360
 #define SetControlPositionAndRefresh target_0200ef44
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
-u32 SeekControlAnimationToEnd();
-void SetAnimationCallback();
-void SetControlPositionAndRefresh();
-void MoveWidgetToAbsolutePositionAlt();
+extern GraphicsCallback gNoCallback; /* the empty callback */
+u32 SeekControlAnimationToEnd(GraphicsWidgetList *);
+void SetAnimationCallback(GraphicsWidgetList *, s32, GraphicsCallback);
+void SetControlPositionAndRefresh(GraphicsWidgetList *, s32, s32);
+void MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, s32, s32, u32, u8);
 
-void SetFrameEditorAnimation(void *arg0, s32 arg1, s32 arg2) {
-    u8 outgoing_0;
-
-    if (arg1 != 0) {
-        SetControlPositionAndRefresh(arg0 + 0x9B10, 0, 0);
-        outgoing_0 = 4;
-        MoveWidgetToAbsolutePositionAlt(arg0 + 0x9B10, 0x48, 0, 8U, outgoing_0);
-        SeekControlAnimationToEnd(arg0 + 0x9B10);
+/* When `place` is set, puts sourceNameList at (0, 0), slides it to x 0x48 and
+ * finishes the slide at once; then clears its end callback, passing
+ * `mode` to SetAnimationCallback. */
+void SetFrameEditorAnimation(GraphicsObjectMenu *menu, s32 place, s32 mode) {
+    if (place != 0) {
+        SetControlPositionAndRefresh(&menu->sourceNameList, 0, 0);
+        MoveWidgetToAbsolutePositionAlt(&menu->sourceNameList, 0x48, 0, 8U, 4);
+        SeekControlAnimationToEnd(&menu->sourceNameList);
     }
-    SetAnimationCallback(arg0 + 0x9B10, arg2, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetAnimationCallback(&menu->sourceNameList, mode, gNoCallback);
 }
-

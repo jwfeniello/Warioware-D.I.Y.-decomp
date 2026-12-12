@@ -8,6 +8,7 @@
 #define ConstructWidgetList_02011758 target_02011758
 #define ConstructArrayElements target_020b5f70
 #define DestructImageBufferC target_02008c44
+#define gMainBg1 target_021a0ae4
 #define DestructWidget_02012898 target_02012898
 #define SetAnimationIfChanged target_0200aa6c
 #define SetControlVisibility target_0200ea20
@@ -37,7 +38,7 @@ typedef s32 M2C_UNK;
  ConstructArrayElements();
  target_021de4e0();
  UpdateScrollOffsetFromWidgetY();
-extern M2C_UNK target_021a0ae4;
+extern M2C_UNK gMainBg1;
 extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021a0b48;
 extern M2C_UNK target_021efe54;
@@ -152,19 +153,19 @@ void UpdateSceneScrollTiles(void *arg0, s32 arg1) {
         LoadTileResourceAt(&target_021a0b48, 0, ((void *)arg0) + 0x427E0);
     }
     if (temp_r4 <= 0x10) {
-        LoadTileResourceAt(&target_021a0ae4, 0, ((void *)arg0) + 0x4272C);
+        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x4272C);
     } else if (temp_r4 <= 0x11) {
-        LoadTileResourceAt(&target_021a0ae4, 0, ((void *)arg0) + 0x42740);
+        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x42740);
     } else if (temp_r4 <= 0x12) {
-        LoadTileResourceAt(&target_021a0ae4, 0, ((void *)arg0) + 0x42754);
+        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x42754);
     } else if (temp_r4 <= 0x51) {
-        LoadTileResourceAt(&target_021a0ae4, 0, ((void *)arg0) + 0x42768);
+        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x42768);
     } else if (temp_r4 <= 0x52) {
-        LoadTileResourceAt(&target_021a0ae4, 0, ((void *)arg0) + 0x4277C);
+        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x4277C);
     } else if (temp_r4 <= 0x53) {
-        LoadTileResourceAt(&target_021a0ae4, 0, ((void *)arg0) + 0x42790);
+        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x42790);
     } else {
-        LoadTileResourceAt(&target_021a0ae4, 0, ((void *)arg0) + 0x4272C);
+        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x4272C);
     }
     if (temp_r4 < 0x4C) {
         return;

@@ -1,36 +1,49 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetSoundPromptControls ov018_021efd98_usa_ResetSoundPromptControls
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define SetAnimationActive target_0200ee2c
+#define gScreens target_020c94f4
 #define ConfigurePromptActions_02038290 target_02038290
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define EnableButtonAndRefresh target_0200e47c
 /* NAMES END */
 
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
+#include "wwdiy/music_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
-extern u8 gMessageBank[], target_021a2b75, target_020c94f4[];
+extern MemberCallbackRecord gNoCallback; /* empty callback */
+extern u8 gMessageBank[];
+extern u8 target_021a2b75; /* probably the track copy mode */
+extern u8 gScreens[]; /* display settings */
 int GetMessageString(u8 *, int);
-void SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
+void SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int),
+    ConfigurePromptActions_02038290(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord),
-    SetControlVisibility(u8 *, int), SetAnimationActive(u8 *, int),
-    SetControlOffsetYAndRefresh(u8 *, int), EnableButtonAndRefresh(u8 *);
+    SetControlVisibility(void *, int), SetAnimationActive(void *, int),
+    SetControlOffsetYAndRefresh(MusicWidget *, int), EnableButtonAndRefresh(MusicWidget *);
 }
-extern "C" void ResetSoundPromptControls(u8 *editor) {
-  editor[0x58] &= ~128;
+
+/* Clears bit 7 of flags58 and opens a two-action prompt in the window
+ * frame images[0]: message 0x160001 in the track copy mode
+ * (target_021a2b75), else 0x160000, with table handlers 61 and 60. Then
+ * hides the slot widgets (widgetList), stores 22 at +0x10 of the display
+ * settings, stops object0C84's animation, hides widgetsC724[0] and
+ * listC124, and gives widgetsC724[1] a y offset of 64 with its animation
+ * off. */
+extern "C" void ResetSoundPromptControls(ArrangementScene *scene) {
+  scene->flags58 &= ~128;
   if (target_021a2b75) {
-    SizePromptToText(editor, editor + 0x2500,
-                    GetMessageString(gMessageBank, 1441793), 544, 1, 11, 12,
+    SizePromptToText(scene, &scene->images[0],
+                    GetMessageString(gMessageBank, 0x160001), 544, 1, 11, 12,
                     20);
   } else {
-    SizePromptToText(editor, editor + 0x2500,
-                    GetMessageString(gMessageBank, 1441792), 544, 1, 11, 12,
+    SizePromptToText(scene, &scene->images[0],
+                    GetMessageString(gMessageBank, 0x160000), 544, 1, 11, 12,
                     20);
   }
   MemberCallbackRecord p61, p60;
@@ -38,14 +51,14 @@ extern "C" void ResetSoundPromptControls(u8 *editor) {
   p60.encodedThisAdjustment -= 112;
   p61 = target_0220a244[61];
   p61.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, p61, p60, target_020bfc00, target_020bfc00,
-                  target_020bfc00);
-  SetControlVisibility(editor + 0xe594, 0);
-  *(int *)(target_020c94f4 + 16) = 22;
-  SetAnimationActive(editor + 0xc84, 0);
-  SetControlVisibility(editor + 0xc724, 0);
-  SetControlOffsetYAndRefresh(editor + 0xc894, 64);
-  EnableButtonAndRefresh(editor + 0xc894);
-  SetAnimationActive(editor + 0xc894, 0);
-  SetControlVisibility(editor + 0xc124, 0);
+  ConfigurePromptActions_02038290(scene, 0, p61, p60, gNoCallback, gNoCallback,
+                  gNoCallback);
+  SetControlVisibility(&scene->widgetList, 0);
+  *(int *)(gScreens + 16) = 22;
+  SetAnimationActive(scene->object0C84, 0);
+  SetControlVisibility(&scene->widgetsC724[0], 0);
+  SetControlOffsetYAndRefresh(&scene->widgetsC724[1], 64);
+  EnableButtonAndRefresh(&scene->widgetsC724[1]);
+  SetAnimationActive(&scene->widgetsC724[1], 0);
+  SetControlVisibility(&scene->listC124, 0);
 }

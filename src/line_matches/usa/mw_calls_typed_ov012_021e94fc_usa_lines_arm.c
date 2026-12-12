@@ -3,7 +3,8 @@
 #define UpdateObjectCapacityAnimation ov012_021e94fc_usa_lines
 #define SetAnimationActive target_0200ee2c
 #define SetEntryAnimation target_02011960
-#define GetObjectAnimationCapacity target_02031200
+#define gSaveManagerHigh target_021cad24
+#define CountArtBlocks target_02031200
 #define GetFreeObjectTileCount target_0203135c
 /* NAMES END */
 typedef unsigned int u32;
@@ -15,9 +16,9 @@ typedef s32 M2C_UNK;
 M2C_UNK SetAnimationActive();
 M2C_UNK SetEntryAnimation();
 extern M2C_UNK target_021b5d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 target_021a2c98;
-s32 GetObjectAnimationCapacity();
+s32 CountArtBlocks();
 s32 GetFreeObjectTileCount();
 
 void UpdateObjectCapacityAnimation(s32 arg0) {
@@ -32,7 +33,7 @@ void UpdateObjectCapacityAnimation(s32 arg0) {
     var_r6 = 0;
     do {
         if (M2C_FIELD((arg0 + var_r6), u8 *, 0x1E828) != 0) {
-            var_r5 += GetObjectAnimationCapacity(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2c98, var_r6);
+            var_r5 += CountArtBlocks(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C), target_021a2c98, var_r6);
         }
         var_r6 += 1;
     } while (var_r6 < 4);

@@ -2,47 +2,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetButtonAndUpdatePatternToggle ov018_021f4a18_usa_ast
 #define SetControlVisibility target_0200ea20
-#define gMusicSong target_021a2c1c
+#define IsPatternInUse target_021ed3c8
 #define UpdateAnimationTimer target_0200d814
-#define IsSoundPatternInactive_021ed3c8 target_021ed3c8
+#define gNoCallback target_020bfc00
+#define gArrangementSelectedSlot target_021a2bfc
+#define gMusicSong target_021a2c1c
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/music_editor.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK UpdateAnimationTimer();
-M2C_UNK SetControlVisibility();
-extern M2C_UNK target_020bfc00;
-extern s32 target_021a2bfc;
-extern void *gMusicSong;
-s32 IsSoundPatternInactive_021ed3c8();
+void UpdateAnimationTimer(u8 *);
+void SetControlVisibility(void *, s32);
+extern MusicCallback gNoCallback; /* empty callback */
+extern s32 gArrangementSelectedSlot;           /* selected slot */
+extern MusicSong *gMusicSong;
+s32 IsPatternInUse(MusicSong *, s32);
 
-/* Resets a button (copies an 8-byte default from target_020bfc00 to its
- * field 0xA4 and restarts its animation timer), clears flag 0x80 of editor
- * byte 0x58 and, unless the editor field at 0x1C5CC is 1, shows one of the
- * two controls at 0xB844 / 0xBD6C depending on whether the selected
- * arrangement slot (target_021a2bfc) of gMusicSong holds an inactive pattern. */
-void ResetButtonAndUpdatePatternToggle(u8 *editor, u8 *button)
+/* Ends a button's action: gives `button` the empty callback in callbackA4,
+ * resets its motion and clears bit 7 of flags58. Outside ARRANGE_PLAYING
+ * it then shows the pattern menu usedSlotMenu if the selected slot is in use
+ * (IsPatternInUse returns 1 for every non-blank pattern),
+ * else blankSlotMenu. */
+void ResetButtonAndUpdatePatternToggle(ArrangementScene *scene, MusicWidget *button)
 {
   u8 *control;
-  *(Copy2 *)(button + 0xA4) = *(const Copy2 *)&target_020bfc00;
-  UpdateAnimationTimer(button + 0x24);
-  editor[0x58] &= ~0x80;
-  if (*(s32 *)(editor + 0x1C5CC) == 1)
+  button->callbackA4 = gNoCallback;
+  UpdateAnimationTimer(button->motion);
+  scene->flags58 &= ~0x80;
+  if (scene->mode == ARRANGE_PLAYING)
   {
     return;
   }
-  /* Two-step assignment needed to match the retail register use. */
-  control = editor;
+  /* usedSlotMenu, assigned in two steps from a byte pointer as the retail
+   * register use needs; a single assignment compiles differently. */
+  control = (u8 *)scene;
   control = control + 0xB844;
-  if (IsSoundPatternInactive_021ed3c8(gMusicSong, target_021a2bfc) != 0)
+  if (IsPatternInUse(gMusicSong, gArrangementSelectedSlot) != 0)
   {
     SetControlVisibility(control, 1);
-    SetControlVisibility(editor + 0xBD6C, 0);
+    SetControlVisibility(&scene->blankSlotMenu, 0);
     return;
   }
   SetControlVisibility(control, 0);
-  SetControlVisibility(editor + 0xBD6C, 1);
+  SetControlVisibility(&scene->blankSlotMenu, 1);
 }

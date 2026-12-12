@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gNoCallback target_020bfc00
 #define CopyWordPair_021e16f4 target_021e16f4
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundEffect target_02005ba4
@@ -21,7 +22,7 @@ typedef int s32;
 #define SLOT(j) ((s32 *)(s + 0x11944 + (j) * 4))
 
 extern "C" {
-extern s32 target_020bfc00[];
+extern s32 gNoCallback[];
 void PlaySoundEffectAlt(u8 *, s32);
 void PlaySoundEffect(u8 *, s32);
 void SetControlVisibility(u8 *, s32);
@@ -36,10 +37,10 @@ void InitTempoTiming(u8 *, s32);
 extern "C" void ov007_021e12f4_usa_Function(u8 *s, u8 *w)
 {
     s32 save[2];
-    W(w, 0x74) = target_020bfc00[0];
-    W(w, 0x78) = target_020bfc00[1];
-    W(w, 0x5c) = target_020bfc00[0];
-    W(w, 0x60) = target_020bfc00[1];
+    W(w, 0x74) = gNoCallback[0];
+    W(w, 0x78) = gNoCallback[1];
+    W(w, 0x5c) = gNoCallback[0];
+    W(w, 0x60) = gNoCallback[1];
     s[0x19050] = 0;
     PlaySoundEffectAlt(s + 0xf350, 1);
     PlaySoundEffect(s + 0xf350, 0x33);

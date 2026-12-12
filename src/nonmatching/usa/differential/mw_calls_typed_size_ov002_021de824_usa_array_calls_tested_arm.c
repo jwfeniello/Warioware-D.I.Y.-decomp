@@ -13,8 +13,8 @@
 #define DestructImageBufferC target_02008c44
 #define ConstructMenuScenePanel target_021dee1c_a1
 #define ConstructListControl target_02011f90_a1
-#define ConstructFadeState target_020346c0_a1
-#define ConstructSceneBaseControls target_02035084_a2
+#define ConstructTempoTiming target_020346c0_a1
+#define ConstructSceneBase target_02035084_a2
 #define ConstructPromptSprite target_02039e10_a1
 #define ConstructSceneMenuControls target_0203a888_a1
 #define ConstructMenuSceneControls target_0203d560_a1
@@ -2380,8 +2380,8 @@ extern void * target_02005b54_a1(struct Data_InitSoundHandle_arg0 *);
 extern void * ConstructMenuControlBaseB(struct Data_ConstructMenuControlBaseB_arg0 *);
 extern void * target_02011758_a1(struct Data_ConstructWidgetList_02011758_arg0 *);
 extern void * ConstructListControl(struct Data_ConstructListControl_arg0 *);
-extern void * ConstructFadeState(struct Data_ConstructFadeState_arg0 *);
-extern void * ConstructSceneBaseControls(struct Data_ConstructSceneBaseControls_arg0 *, struct Data_ConstructSceneBaseControls_arg1 *);
+extern void * ConstructTempoTiming(struct Data_ConstructFadeState_arg0 *);
+extern void * ConstructSceneBase(struct Data_ConstructSceneBaseControls_arg0 *, struct Data_ConstructSceneBaseControls_arg1 *);
 extern void * ConstructPromptSprite(struct Data_ConstructPromptSprite_arg0 *);
 extern void * ConstructSceneMenuControls(struct Data_ConstructSceneMenuControls_arg0 *);
 extern void * ConstructMenuSceneControls(struct Data_ConstructMenuSceneControls_arg0 *);
@@ -2400,7 +2400,7 @@ void * ov002_021de824_usa_array_calls(struct Data_func_ov002_021de824_arg0 *arg0
   byte bVar1;
   
   ConstructResourceHandle((struct Data_ConstructResourceHandle_arg0 *)&arg0->field_2ea64);
-  ConstructSceneBaseControls((struct Data_ConstructSceneBaseControls_arg0 *)arg0,(struct Data_ConstructSceneBaseControls_arg1 *)((u32)target_021efd8c));
+  ConstructSceneBase((struct Data_ConstructSceneBaseControls_arg0 *)arg0,(struct Data_ConstructSceneBaseControls_arg1 *)((u32)target_021efd8c));
   arg0->field_0 = ((u32)target_021f0420);
   arg0->field_2ea64 = ((u32)target_021f04f0);
   arg0->field_38 = ((u32)target_021f0480);
@@ -2464,7 +2464,7 @@ void * ov002_021de824_usa_array_calls(struct Data_func_ov002_021de824_arg0 *arg0
   target_02011758_a1((struct Data_ConstructWidgetList_02011758_arg0 *)&arg0->field_22168);
   InitPromptSprite((struct Data_InitPromptSprite_arg0 *)&arg0->field_222d8);
   ConstructSceneMenuControls((struct Data_ConstructSceneMenuControls_arg0 *)&arg0->field_225e4);
-  ConstructFadeState((struct Data_ConstructFadeState_arg0 *)&arg0->field_2ea20);
+  ConstructTempoTiming((struct Data_ConstructFadeState_arg0 *)&arg0->field_2ea20);
   ConstructArrayElements(arg0->padding_2ea39 + 3,4,8,InitSoundHandle,DestroySoundHandle);
   target_02005b54_a1((struct Data_InitSoundHandle_arg0 *)&arg0->field_2ea5c);
   arg0->field_24c8 = 0;

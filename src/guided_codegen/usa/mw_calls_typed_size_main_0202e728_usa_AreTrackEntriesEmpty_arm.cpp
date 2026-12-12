@@ -1,21 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AreTrackEntriesEmpty main_0202e728_usa_AreTrackEntriesEmpty
+#define IsMusicPatternEmpty main_0202e728_usa_AreTrackEntriesEmpty
 /* NAMES END */
-typedef signed char s8;
-struct Tracks {
-  s8 first[4][32];
-  s8 second[4][32];
-};
+#include "wwdiy/music.h"
 
-extern "C" int AreTrackEntriesEmpty(Tracks *data) {
+// Returns 1 when a music pattern has no notes and no drums.
+extern "C" int IsMusicPatternEmpty(MusicPattern *pattern) {
   int i, j;
-  for (i = 0; i < 4; i++)
-    for (j = 0; j < 32; j++)
-      if (data->first[i][j] != -1)
+  for (i = 0; i < MUSIC_MELODIC_TRACKS; i++)
+    for (j = 0; j < MUSIC_STEPS; j++)
+      if (pattern->notes[i][j] != MUSIC_NO_NOTE)
         return 0;
-  for (i = 0; i < 4; i++)
-    for (j = 0; j < 32; j++)
-      if (data->second[i][j] != -1)
+  for (i = 0; i < MUSIC_DRUM_ROWS; i++)
+    for (j = 0; j < MUSIC_STEPS; j++)
+      if (pattern->drums[i][j] != MUSIC_NO_NOTE)
         return 0;
   return 1;
 }

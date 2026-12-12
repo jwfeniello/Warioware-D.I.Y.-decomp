@@ -1,79 +1,81 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenGraphicsEditorPalette ov017_021e7444_usa_OpenGraphicsEditorPalette
-#define gMessageBank target_021a2760
-#define GetMessageString target_0200c3cc
+#define SelectGraphicsStampCategory ov017_021e7444_usa_OpenGraphicsEditorPalette
+#define gGraphicsEditTarget target_021a2c94
 #define SetGraphicsEditorPalette target_02039534
+#define gMessageBank target_021a2760
+#define LoadTwoResources target_0200136c
+#define GetMessageString target_0200c3cc
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define BuildRotatedStampImage target_021f0180
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
-#define PositionGraphicsToolCursor_021f3650 target_021f3650
 #define SelectNodeEntry target_02011cc8
 #define LoadStampSheetAndRenderIcons target_021f2358
-#define LoadTwoResources target_0200136c
 #define ReleaseImageBuffer target_01ff8364
 #define LoadCanvasCharFile target_01ff863c
 #define ResetEditorIdleTimer target_02039d3c
-#define SetSpriteAnimationIndex target_0200aa2c
-#define PositionGraphicsToolCursor_021f35e0 target_021f35e0
-#define MoveGraphicsToolHighlight target_021e7b9c
-#define PositionGraphicsToolCursor_021f36b8 target_021f36b8
-#define SetControlVisibility target_0200ea20
+#define PlaceStampMark target_021f3650
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern short target_021a2b78, target_02200d3c[], target_02200a7c[];
-extern unsigned target_021a2bb4;
-extern int target_021a2c94;
-void ApplyGraphicsSelection(u8 *), FinishGraphicsToolStep_021f4ea4(u8 *), target_021efc38(u8 *, int),
-    BuildRotatedStampImage(u8 *, int), SetEntryAnimation(u8 *, int, int),
-    SetSpriteAnimationIndex(u8 *, int), PositionGraphicsToolCursor_021f35e0(u8 *),
-    PlaySoundEffect(u8 *, int), MoveGraphicsToolHighlight(u8 *, u8 *),
-    PositionGraphicsToolCursor_021f3650(u8 *), PositionGraphicsToolCursor_021f36b8(u8 *), SetControlVisibility(u8 *, int);
+extern int gGraphicsEditTarget;       /* enum GraphicsEditTarget */
+void ApplyGraphicsSelection(GraphicsEditor *), FinishGraphicsToolStep_021f4ea4(GraphicsEditor *),
+    BuildRotatedStampImage(GraphicsEditor *, int), SetEntryAnimation(GraphicsWidget *, int, int),
+    PlaySoundEffect(GraphicsSound *, int);
 }
 extern "C" {
-extern u8 gMessageBank[], target_022052c4[];
-extern u8 *target_02202c6c[][5];
+extern u8 gMessageBank[], target_022052c4[]; /* target_022052c4: passed to LoadTwoResources */
+extern u8 *target_02202c6c[][5];  /* stamp sheet file per category; row 1 for record slots */
 u8 *GetMessageString(u8 *, int);
-void SetGraphicsEditorPalette(u8 *, u8 *), SelectNodeEntry(u8 *, int),
-    LoadStampSheetAndRenderIcons(u8 *), LoadTwoResources(u8 *), ReleaseImageBuffer(u8 *),
-    LoadCanvasCharFile(u8 *, u8 *, int, int), ResetEditorIdleTimer(u8 *);
+void SetGraphicsEditorPalette(GraphicsEditor *, u8 *), SelectNodeEntry(GraphicsButtonGroup *, int),
+    LoadStampSheetAndRenderIcons(GraphicsEditor *), LoadTwoResources(u8 *), ReleaseImageBuffer(GraphicsSurface *),
+    LoadCanvasCharFile(GraphicsSurface *, u8 *, int, int), ResetEditorIdleTimer(GraphicsEditor *);
+void PlaceStampMark(GraphicsEditor *);
 }
 
-extern "C" void OpenGraphicsEditorPalette(u8 *scene) {
-  ApplyGraphicsSelection(scene);
-  FinishGraphicsToolStep_021f4ea4(scene);
-  *(int *)(scene + 0x1cd94) = 0;
-  if (target_021a2c94 == 2 || target_021a2c94 == 5)
+/* Press handler of the stamp category buttons: finishes the running step,
+ * passes the category's message (0xF0089 + category on a record slot,
+ * 0xF0074 + category otherwise) to SetGraphicsEditorPalette, resets the
+ * chosen stamp and the stamp page to 0, and moves the tool cursor. Main
+ * button 5 is active (animation 2) only for the last category outside a
+ * piece edit. Then loads the category's stamp sheet into stampSheet and
+ * rebuilds the stamp image for both engines' sprites. */
+extern "C" void SelectGraphicsStampCategory(GraphicsEditor *editor) {
+  ApplyGraphicsSelection(editor);
+  FinishGraphicsToolStep_021f4ea4(editor);
+  editor->toolStep = 0;
+  if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART)
     SetGraphicsEditorPalette(
-        scene,
-        GetMessageString(gMessageBank, *(short *)(scene + 0x49ce) + 0xf0089));
+        editor,
+        GetMessageString(gMessageBank, editor->stampCategoryGroup.selected + 0xf0089));
   else
     SetGraphicsEditorPalette(
-        scene,
-        GetMessageString(gMessageBank, *(short *)(scene + 0x49ce) + 0xf0074));
-  *(short *)(scene + 0x1de08) = 0;
-  *(int *)(scene + 0x1de0c) = 0;
-  *(int *)(scene + 0x1de10) = 0;
-  SelectNodeEntry(scene + 0x7bfc, *(short *)(scene + 0x1de08));
-  PositionGraphicsToolCursor_021f3650(scene);
-  int active = 0;
-  if (!scene[0x1cd9c]) {
-    int special = target_021a2c94 == 2 || target_021a2c94 == 5;
-    if (*(short *)(scene + 0x49ce) == 4 - (!special))
-      active = 1;
+        editor,
+        GetMessageString(gMessageBank, editor->stampCategoryGroup.selected + 0xf0074));
+  editor->stampItem = 0;
+  editor->stampItemPage = 0;
+  editor->stampPage = 0;
+  SelectNodeEntry(&editor->pageItemGroup, editor->stampItem);
+  PlaceStampMark(editor);
+  int lastCategory = 0;
+  if (!editor->subEdit) {
+    int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART;
+    if (editor->stampCategoryGroup.selected == 4 - (!recordSlot))
+      lastCategory = 1;
   }
-  if (active)
-    SetEntryAnimation(scene + 0x9658, 0, 2);
-  scene[0x9684] = (scene[0x9684] & ~1) | (active & 1);
-  LoadStampSheetAndRenderIcons(scene);
+  if (lastCategory)
+    SetEntryAnimation(&editor->buttons[5], 0, 2);
+  GRAPHICS_SET_ACTIVE(&editor->buttons[5], lastCategory);
+  LoadStampSheetAndRenderIcons(editor);
   LoadTwoResources(target_022052c4);
-  ReleaseImageBuffer(scene + 0x2614);
-  int idx = *(short *)(scene + 0x49ce);
-  int special = target_021a2c94 == 2 || target_021a2c94 == 5;
-  LoadCanvasCharFile(scene + 0x2614, target_02202c6c[special][idx], 0, 1);
-  BuildRotatedStampImage(scene, 56);
-  PlaySoundEffect(scene + 0x2b64, 5);
-  ResetEditorIdleTimer(scene);
+  ReleaseImageBuffer(&editor->stampSheet);
+  int category = editor->stampCategoryGroup.selected;
+  int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT || gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT_PART;
+  LoadCanvasCharFile(&editor->stampSheet, target_02202c6c[recordSlot][category], 0, 1);
+  BuildRotatedStampImage(editor, 56);
+  PlaySoundEffect(&editor->soundEffects, 5);
+  ResetEditorIdleTimer(editor);
 }

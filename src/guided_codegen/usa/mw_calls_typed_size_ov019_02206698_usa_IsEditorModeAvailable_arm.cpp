@@ -1,17 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsEditorModeAvailable ov019_02206698_usa_IsEditorModeAvailable
-#define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
+#define IsWinConditionsLocked ov019_02206698_usa_IsEditorModeAvailable
+#define gEditLock target_021a2c24
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern int target_021a2c24;
-extern u8 target_021cad24[];
-int ReadRuleBits(u8 *, int, int), ClampUnsigned_021e389c(int, int, int);
+extern int gEditLock;  /* the edit permission (EDIT_SESSION_*) */
+extern u8 gSaveManagerHigh[];
 }
+/* The edited game, read from data_021cad24 + 0xB2C as the retail
+ * relocation does (the same word as CurrentGame, 021cb850). */
+#define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))
 
-extern "C" int IsEditorModeAvailable() {
-  if (target_021a2c24 == 1)
+/* The lock test of the win conditions: returns 1 (locked) in a read-only
+ * session, and in a lesson unless the game allows win-condition edits
+ * (GAME_LESSON_WIN_EDIT); 0 otherwise. */
+extern "C" int IsWinConditionsLocked() {
+  if (gEditLock == EDIT_SESSION_READ_ONLY)
     return 1;
-  return target_021a2c24 == 4 && !(*(u8 **)(target_021cad24 + 0xb2c))[0xe619];
+  return gEditLock == EDIT_SESSION_LESSON && !EDITED_GAME[GAME_LESSON_WIN_EDIT];
 }

@@ -9,55 +9,39 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
+typedef unsigned char u8;
 typedef unsigned long long u64;
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+#include "wwdiy/graphics_editor.h"
 
-extern u64 target_020b3f68_pair();
-s32 _s32_div_f(s32, s32);
+/* The digits are taken with explicit calls to the division routine
+ * (_s32_div_f): "/" and "%" by a constant compile to multiplications. The
+ * routine returns the remainder in r1; target_020b3f68_pair is the same
+ * routine declared to return both registers. */
+#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+#define REMAINDER(a, b) SECOND_REG(target_020b3f68_pair((a), (b)))
+
 void SetSpriteAnimationIndex(void *, s16);
 void SetControlVisibility(void *, s32);
+extern u64 target_020b3f68_pair();
+s32 _s32_div_f(s32, s32);
 
-void SetObjectCapacitySprite_021ff348(void *arg0, u32 arg1) {
-    s32 var_r1;
-    s32 var_r1_2;
-
-    SetSpriteAnimationIndex(((void *)arg0) + 0xAC28, (s16) (SECOND_REG(target_020b3f68_pair((s32) arg1, 0xA)) + 0xA9));
-    SetSpriteAnimationIndex(((void *)arg0) + 0xAD98, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f((s32) arg1, 0xA), 0xA)) + 0xA9));
-    SetSpriteAnimationIndex(((void *)arg0) + 0xAF08, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f((s32) arg1, 0x64), 0xA)) + 0xA9));
-    SetControlVisibility(((void *)arg0) + 0xAB60, 1);
-    if ((s32) arg1 >= 0xA) {
-        var_r1 = 1;
-    } else {
-        var_r1 = 0;
-    }
-    SetControlVisibility(((void *)arg0) + 0xACD0, var_r1);
-    if ((s32) arg1 >= 0x64) {
-        var_r1_2 = 1;
-    } else {
-        var_r1_2 = 0;
-    }
-    SetControlVisibility(((void *)arg0) + 0xAE40, var_r1_2);
+/* Shows value (0-999) with the three digit sprites, digit animations from
+ * 0xA9; leading zeros are hidden. */
+void SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *menu, s32 value) {
+    SetSpriteAnimationIndex(menu->digits[1].image, (s16) (REMAINDER(value, 10) + 0xA9));
+    SetSpriteAnimationIndex(menu->digits[2].image, (s16) (REMAINDER(_s32_div_f(value, 10), 10) + 0xA9));
+    SetSpriteAnimationIndex(menu->digits[3].image, (s16) (REMAINDER(_s32_div_f(value, 100), 10) + 0xA9));
+    SetControlVisibility(&menu->digits[1], 1);
+    SetControlVisibility(&menu->digits[2], value >= 10);
+    SetControlVisibility(&menu->digits[3], value >= 100);
 }
 
-void SetFrameCopySprite_021ff414(void *arg0, s32 arg1) {
-    s32 var_r1;
-    s32 var_r1_2;
-
-    SetSpriteAnimationIndex(((void *)arg0) + 0xAC28, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0xB3));
-    SetSpriteAnimationIndex(((void *)arg0) + 0xAD98, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0xA), 0xA)) + 0xB3));
-    SetSpriteAnimationIndex(((void *)arg0) + 0xAF08, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0x64), 0xA)) + 0xB3));
-    SetControlVisibility(((void *)arg0) + 0xAB60, 1);
-    if (arg1 >= 0xA) {
-        var_r1 = 1;
-    } else {
-        var_r1 = 0;
-    }
-    SetControlVisibility(((void *)arg0) + 0xACD0, var_r1);
-    if (arg1 >= 0x64) {
-        var_r1_2 = 1;
-    } else {
-        var_r1_2 = 0;
-    }
-    SetControlVisibility(((void *)arg0) + 0xAE40, var_r1_2);
+/* The same with the second digit style (animations from 0xB3). */
+void SetFrameCopySprite_021ff414(GraphicsObjectMenu *menu, s32 value) {
+    SetSpriteAnimationIndex(menu->digits[1].image, (s16) (REMAINDER(value, 10) + 0xB3));
+    SetSpriteAnimationIndex(menu->digits[2].image, (s16) (REMAINDER(_s32_div_f(value, 10), 10) + 0xB3));
+    SetSpriteAnimationIndex(menu->digits[3].image, (s16) (REMAINDER(_s32_div_f(value, 100), 10) + 0xB3));
+    SetControlVisibility(&menu->digits[1], 1);
+    SetControlVisibility(&menu->digits[2], value >= 10);
+    SetControlVisibility(&menu->digits[3], value >= 100);
 }
-

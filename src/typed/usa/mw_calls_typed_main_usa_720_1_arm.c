@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyMicrogameObjectNames main_02030260_usa_typed
-#define GetObjectNameString main_02031018_usa_typed
+#define GetObjectArtName main_02031018_usa_typed
 #define IsSpritePixelHit main_02032d90_usa_typed
 #define IsObjectSlotUsed target_02030964
 #define IsSpritePixelOpaque target_02032e90
@@ -29,7 +29,7 @@ int  CopyMicrogameObjectNames(int a1, int a2)
   return 1;
 }
 
-int  GetObjectNameString(int a1, int a2, int a3)
+int  GetObjectArtName(int a1, int a2, int a3)
 {
   if ( IsObjectSlotUsed(a1, a2) == 0 )
     return 0;

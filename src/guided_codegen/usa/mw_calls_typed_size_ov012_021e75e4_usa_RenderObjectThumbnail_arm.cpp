@@ -3,16 +3,16 @@
 #define GetTiledPixel4bpp target_0202ccb8
 #define SetCanvasPixel target_01ff89bc
 #define IsObjectSlotUsed target_02030964
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define GetObjectFrameTiles_02031498 target_02031498
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-int IsObjectSlotUsed(u8 *, int), GetObjectAnimationByte(u8 *, int),
+int IsObjectSlotUsed(u8 *, int), GetObjectSize(u8 *, int),
     GetTiledPixel4bpp(u8 *, int, int, int);
 u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
-void FillBufferRange(u8 *, int), SetCanvasPixel(u8 *, int, int, int);
+void FillCanvas(u8 *, int), SetCanvasPixel(u8 *, int, int, int);
 }
 
 extern "C" void RenderObjectThumbnail(void *, u8 *save,
@@ -23,8 +23,8 @@ extern "C" void RenderObjectThumbnail(void *, u8 *save,
   u8 *pixels = GetObjectFrameTiles_02031498(save, slot, frame, 0);
   if (!pixels)
     return;
-  FillBufferRange(image, 0);
-  int size = GetObjectAnimationByte(save, slot);
+  FillCanvas(image, 0);
+  int size = GetObjectSize(save, slot);
   int tiles = (size + 1) * 2;
   switch (size) {
   case 0: {

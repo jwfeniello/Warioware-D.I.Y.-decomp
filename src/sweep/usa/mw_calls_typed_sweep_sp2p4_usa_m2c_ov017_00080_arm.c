@@ -2,9 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectPrevAnimationFrameButton ov017_021eb478_usa_m2c_sweep_sp2p4_byte
 #define SelectNextAnimationFrameButton ov017_021eb574_usa_m2c_sweep_sp2p4_byte
+#define gGraphicsEditFrame target_021a2c88
 #define CopyCanvasLayerBuffer target_02012c1c
 #define GetSpriteTileOffsetForEngine target_020168f8
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtFrameCount target_02031458
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define WrapValueToRange target_021e98b0
@@ -12,54 +13,62 @@
 #define RenderPreviousFrameOnionSkin target_021f2aa4
 #define UpdateFrameIndicator target_021f3720
 #define UpdateGraphicsMenuObjects target_021f3ae8
+#define gSaveManagerHigh target_021cad24
+#define gGraphicsEditObject target_021a2bcc
+#define gGraphicsEditAnimation target_021a2c8c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- CopyCanvasLayerBuffer();
- GetSpriteTileOffsetForEngine();
- GetObjectAnimationByte16();
- ActivateButtonAndPlaySound();
- AnimatePromptTextFromTable();
- WrapValueToRange();
- CommitCanvasRectFill();
- RenderPreviousFrameOnionSkin();
- UpdateFrameIndicator();
- UpdateGraphicsMenuObjects();
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2bcc;
-extern s32 target_021a2c88;
-extern s32 target_021a2c8c;
+void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *);
+void GetSpriteTileOffsetForEngine(GraphicsTileLayer *);
+s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count of an animation */
+void ActivateButtonAndPlaySound(GraphicsEditor *, void *, s32, s32, s32);
+void AnimatePromptTextFromTable(GraphicsEditor *, void *, u32, s32);
+void WrapValueToRange(s32 *, s32, s32);
+void CommitCanvasRectFill(GraphicsEditor *);
+void RenderPreviousFrameOnionSkin(GraphicsEditor *);
+void UpdateFrameIndicator(GraphicsEditor *);
+void UpdateGraphicsMenuObjects(GraphicsEditor *, s32);
+extern GraphicsAppState gSaveManagerHigh;
+extern s32 gGraphicsEditObject; /* object being edited */
+extern s32 gGraphicsEditFrame; /* frame being edited */
+extern s32 gGraphicsEditAnimation; /* animation being edited */
 
-void SelectPrevAnimationFrameButton(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    AnimatePromptTextFromTable(arg0, arg1, 0U, 0);
-    CommitCanvasRectFill(arg0);
-    CopyCanvasLayerBuffer(((void *)arg0) + 0x1D440 + (target_021a2c88 << 7), ((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7));
-    GetSpriteTileOffsetForEngine((target_021a2c88 * 0xC) + (s32) (((void *)arg0) + 0x1CE04));
-    M2C_FIELD(arg0, s8 *, 0x1CD9E) = 1;
-    target_021a2c88 -= 1;
-    WrapValueToRange(&target_021a2c88, 0, GetObjectAnimationByte16(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, target_021a2c8c) - 1);
-    UpdateFrameIndicator(arg0);
-    UpdateGraphicsMenuObjects(arg0, 0);
-    RenderPreviousFrameOnionSkin(arg0);
+/* Frame step buttons. Each copies the frame being drawn into its sub
+ * engine canvas (subCanvas[frame]) and refreshes that frame's tile layer, marks
+ * the canvas changed, steps the frame with wrap-around over the animation's
+ * frame count, then redraws the frame indicator, the menu objects and the
+ * onion skin of the previous frame. */
+
+void SelectPrevAnimationFrameButton(GraphicsEditor *editor, void *button) {
+    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+    AnimatePromptTextFromTable(editor, button, 0U, 0);
+    CommitCanvasRectFill(editor);
+    CopyCanvasLayerBuffer(&editor->subCanvas[gGraphicsEditFrame], &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
+    GetSpriteTileOffsetForEngine(&editor->subLayers[gGraphicsEditFrame]);
+    editor->canvasChanged = 1;
+    gGraphicsEditFrame -= 1;
+    WrapValueToRange(&gGraphicsEditFrame, 0, GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation) - 1);
+    UpdateFrameIndicator(editor);
+    UpdateGraphicsMenuObjects(editor, 0);
+    RenderPreviousFrameOnionSkin(editor);
 }
 
-void SelectNextAnimationFrameButton(void *arg0, void *arg1) {
-    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
-    AnimatePromptTextFromTable(arg0, arg1, 0U, 0);
-    CommitCanvasRectFill(arg0);
-    CopyCanvasLayerBuffer(((void *)arg0) + 0x1D440 + (target_021a2c88 << 7), ((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7));
-    GetSpriteTileOffsetForEngine((target_021a2c88 * 0xC) + (s32) (((void *)arg0) + 0x1CE04));
-    M2C_FIELD(arg0, s8 *, 0x1CD9E) = 1;
-    target_021a2c88 += 1;
-    WrapValueToRange(&target_021a2c88, 0, GetObjectAnimationByte16(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, target_021a2c8c) - 1);
-    UpdateFrameIndicator(arg0);
-    UpdateGraphicsMenuObjects(arg0, 0);
-    RenderPreviousFrameOnionSkin(arg0);
+/* The same one frame forward. */
+void SelectNextAnimationFrameButton(GraphicsEditor *editor, void *button) {
+    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+    AnimatePromptTextFromTable(editor, button, 0U, 0);
+    CommitCanvasRectFill(editor);
+    CopyCanvasLayerBuffer(&editor->subCanvas[gGraphicsEditFrame], &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
+    GetSpriteTileOffsetForEngine(&editor->subLayers[gGraphicsEditFrame]);
+    editor->canvasChanged = 1;
+    gGraphicsEditFrame += 1;
+    WrapValueToRange(&gGraphicsEditFrame, 0, GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation) - 1);
+    UpdateFrameIndicator(editor);
+    UpdateGraphicsMenuObjects(editor, 0);
+    RenderPreviousFrameOnionSkin(editor);
 }
-

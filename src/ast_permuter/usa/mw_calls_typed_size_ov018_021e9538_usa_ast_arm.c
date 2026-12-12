@@ -1,39 +1,36 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HideOffscreenSoundWidgets ov018_021e9538_usa_ast
+#define HideOffscreenParticles ov018_021e9538_usa_ast
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 
 void SetControlVisibility(void *, s32);
 
-void HideOffscreenSoundWidgets(s32 arg0)
+#define PARTICLE_TOP (-32 << 12) /* y = -32 px in 20.12 fixed point */
+
+/* Hides each of the six particles that rose to y <= -32 px, above the top
+ * of the screen. */
+void HideOffscreenParticles(NoteEditor *editor)
 {
-  s32 temp_r0;
-  s32 temp_r2;
-  s32 var_r6;
-  s32 var_r7;
-  var_r6 = 0;
+  s32 row;
+  s32 i;
+  row = 0;
   do
   {
-    temp_r0 = var_r6 * 0x4A4;
-    var_r7 = 0;
-    loop_2:
-    ;
-
-    if (((s32) (*((s32 *) (((u8 *) ((arg0 + temp_r0) + (var_r7 * 0x18C))) + 0x22360)))) <= (-0x20000))
+    i = 0;
+    do
     {
-      SetControlVisibility(((((u8 *) arg0) + 0x221EC) + temp_r0) + (var_r7 * 0x18C), 0);
+      if (editor->particles[row][i].y <= PARTICLE_TOP)
+      {
+        SetControlVisibility(&editor->particles[row][i], 0);
+      }
+      i += 1;
     }
-    var_r7 += 1;
-    if (var_r7 < 3)
-    {
-      goto loop_2;
-    }
-    var_r6 += 1;
+    while (i < 3);
+    row += 1;
   }
-  while (var_r6 < 2);
+  while (row < 2);
 }
-

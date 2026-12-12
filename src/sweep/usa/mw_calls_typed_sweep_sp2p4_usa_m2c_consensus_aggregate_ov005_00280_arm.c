@@ -5,6 +5,7 @@
 #define EnterTransferContextState ov005_021ebd90_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define AdvanceTransferWidgetSequence ov005_021ec084_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define GetTransferContext_020263b8 target_020263b8
+#define gNoCallback target_020bfc00
 #define Transfer_GetWord31E8 target_02026780
 #define IsTransferWidgetActive target_02202b54
 #define SetTransferRequest15D target_02026790
@@ -20,7 +21,7 @@ typedef s32 M2C_UNK;
 
 typedef struct { u32 word[2]; } Copy2;
 M2C_UNK * GetTransferContext_020263b8(void);
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02204fa0;
 extern s32 target_021a2b80;
 extern void *target_021a2b90;
@@ -74,6 +75,6 @@ void AdvanceTransferWidgetSequence(void *arg0) {
         return;
     }
     target_021a2b80 = 0;
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 

@@ -2,16 +2,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartWidgetMotionDefault target_0200d75c
 #define AttachChildToVector_02010eb0 target_02010eb0
+#define gPlayMode target_021a2c38
+#define gPlaySet target_021a2c78
 #define LoadSceneResourceDefault target_02007a58
+#define gPlayRoundRule target_021a2c80
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadScreenTilemap target_02009380
 #define SetSpriteAnimParams target_020118bc
 #define LoadPaletteFile_02007a6c target_02007a6c
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gRandom target_01ffe200
+#define gPalettes target_021a0a6c
+#define gPlaySteps target_021e77e0
 #define NextMicrogameRandomValue target_01ff8024
 #define LoadTwoResources target_0200136c
 #define LoadPaletteResourceAt target_02007a24
-#define StartRandomWidgetMotion target_021e4624
+#define StartWidgetSwapMotion target_021e4624
+#define gSaveManager target_021a2d24
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
@@ -20,6 +27,7 @@
 #define LoadSceneCharResource target_0200aff0
 #define ShowControlWithParams target_02012198
 #define NNS_G2dFontInitAuto target_02089fc4
+#define gBgLayers target_021a0ad0
 #define LoadFile target_02001304
 #define LoadCanvasCharFile target_01ff863c
 #define ResetMicrogameRuntime target_01ff9ccc
@@ -31,9 +39,11 @@
 #define ResetAllBackgroundLayers target_02009bc8
 #define SetControlVisibility target_0200ea20
 #define ResetRecordBuffer_021e4e04 target_021e4e04
+#define gSaveManagerHigh target_021cad24
+#define gPlayTempo target_020c0b70
 #define SetSceneTimerFields target_021e089c
 #define ShutdownSceneThread target_021e08a8
-#define ConfigureSceneDisplay target_021e3108
+#define StartPlayOpening target_021e3108
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -119,16 +129,16 @@ extern "C" M2C_UNK AttachChildToVector_02010eb0(...);
 extern "C" M2C_UNK SetSpriteAnimParams(...);
 extern "C" M2C_UNK ShowControlWithParams(...);
 extern "C" M2C_UNK NNS_G2dFontInitAuto(...);
-extern "C" M2C_UNK StartRandomWidgetMotion(...);
+extern "C" M2C_UNK StartWidgetSwapMotion(...);
 extern "C" M2C_UNK ResetRecordBuffer_021e4e04(...);
-extern "C" M2C_UNK target_01ffe200;
+extern "C" M2C_UNK gRandom;
 extern "C" M2C_UNK target_020ca010;
-extern "C" M2C_UNK target_021a0a6c;
-extern "C" M2C_UNK target_021a0ad0;
-extern "C" M2C_UNK target_021a2d24;
-extern "C" M2C_UNK target_021cad24;
+extern "C" M2C_UNK gPalettes;
+extern "C" M2C_UNK gBgLayers;
+extern "C" M2C_UNK gSaveManager;
+extern "C" M2C_UNK gSaveManagerHigh;
 extern "C" M2C_UNK target_021e763c;
-extern "C" M2C_UNK target_021e77e0;
+extern "C" M2C_UNK gPlaySteps;
 extern "C" M2C_UNK target_021e7ddc;
 extern "C" M2C_UNK target_021e7de8;
 extern "C" M2C_UNK target_021e7dfc;
@@ -167,10 +177,10 @@ extern "C" M2C_UNK target_021e8030;
 extern "C" M2C_UNK target_021e8044;
 extern "C" M2C_UNK target_021e804c;
 extern "C" M2C_UNK target_021e8060;
-extern "C" s32 target_020c0b70;
-extern "C" u32 target_021a2c38;
-extern "C" u32 target_021a2c78;
-extern "C" u32 target_021a2c80;
+extern "C" s32 gPlayTempo;
+extern "C" u32 gPlayMode;
+extern "C" u32 gPlaySet;
+extern "C" u32 gPlayRoundRule;
 extern "C" s32 NextMicrogameRandomValue(...);
 extern "C" s32 LoadFile(...);
 extern "C" s32 GetSpriteShapeSizeIndex(...);
@@ -179,7 +189,7 @@ extern "C" s32 LoadAndRegisterTextureFile(...);
 extern "C" s32 LoadValidatedArchiveRecordB(...);
 extern "C" void SetSceneTimerFields(...);
 extern "C" void ShutdownSceneThread(...);
-extern "C" void ConfigureSceneDisplay(...);
+extern "C" void StartPlayOpening(...);
 
 extern "C" void ov020_021df314_usa_Function(void *arg0) {
     u32 sp1C[0x40];
@@ -222,11 +232,11 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
     ShutdownSceneThread(arg0);
     LoadTwoResources(&target_021e7ddc);
     LoadSceneCharResource(0x30, &target_021e7de8, 0, 1);
-    ResetBackgroundLayers(&target_021a0ad0);
-    ResetAllBackgroundLayers(&target_021a0ad0);
+    ResetBackgroundLayers(&gBgLayers);
+    ResetAllBackgroundLayers(&gBgLayers);
     LoadCanvasCharFileWithFormat(((u8 *)arg0) + 0x2508, &target_021e7dfc, 0, 1);
     LoadCanvasCharFileWithFormat(((u8 *)arg0) + 0x2530, &target_021e7e10, 0, 1);
-    switch (target_021a2c38) {
+    switch (gPlayMode) {
     case 7:
     case 8:
     case 9:
@@ -237,7 +247,7 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         break;
     case 2:
     case 10:
-        switch (target_021a2c80) {
+        switch (gPlayRoundRule) {
         default:
             LoadCanvasCharFileWithFormat(((u8 *)arg0) + 0x2558, &target_021e7e38, 0, 1);
             break;
@@ -260,13 +270,13 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
     LoadSceneResourceDefault(((u8 *)arg0) + 0x25C0, &target_021e7ea4, 0);
     LoadSceneResourceDefault(((u8 *)arg0) + 0x25CC, &target_021e7eb4, 0);
     LoadSceneResourceDefault(((u8 *)arg0) + 0x25D8, &target_021e7ec4, 0);
-    if (target_021a2c38 != 7) {
+    if (gPlayMode != 7) {
         LoadSceneResourceDefault(((u8 *)arg0) + 0x25E4, &target_021e7ed4, 0);
     }
-    switch (target_021a2c38) {
+    switch (gPlayMode) {
     case 2:
     case 10:
-        switch (target_021a2c80) {
+        switch (gPlayRoundRule) {
         default:
         case 9:
         case 10:
@@ -280,7 +290,7 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         case 2:
         case 3:
         case 4:
-            SetupSpriteWithResource(((u8 *)arg0) + 0x25A8, 0x94, ((u8 *)arg0) + 0x25E4, ((target_021a2c80 * 0x10) + 1) * 2, 0xA);
+            SetupSpriteWithResource(((u8 *)arg0) + 0x25A8, 0x94, ((u8 *)arg0) + 0x25E4, ((gPlayRoundRule * 0x10) + 1) * 2, 0xA);
             break;
         case 5:
         case 14:
@@ -315,7 +325,7 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
     LoadScreenTilemap(((u8 *)arg0) + 0x2604, &target_021e7f30, 0, 0);
     FillTileGrid_02009718(((u8 *)arg0) + 0x25F0, 0xC);
     FillTileGrid_02009718(((u8 *)arg0) + 0x2604, 0xC);
-    switch (target_021a2c38) {
+    switch (gPlayMode) {
     case 7:
     case 8:
     case 9:
@@ -326,7 +336,7 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         break;
     case 2:
     case 10:
-        switch (target_021a2c80) {
+        switch (gPlayRoundRule) {
         default:
             LoadScreenTilemap(((u8 *)arg0) + 0x2618, &target_021e7f50, 0, 0);
             break;
@@ -350,20 +360,20 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24DC) = LoadAndRegisterTextureFile(((u8 *)arg0) + 0x24E4, &target_021e7fbc, 0);
     M2C_FIELD(arg0, s32 *, 0x24E8) = LoadAndRegisterPaletteFile(((u8 *)arg0) + 0x24F0, &target_021e7fcc, 0);
     M2C_FIELD(arg0, s32 *, 0x24EC) = LoadAndRegisterTextureFile(((u8 *)arg0) + 0x24F4, &target_021e7fdc, 0);
-    LoadPaletteResourceAt((0xC * GetSpriteShapeSizeIndex(0x14)) + (s32) &target_021a0a6c, 0x120, ((u8 *)arg0) + 0x25A8);
-    LoadPaletteResourceAt((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &target_021a0a6c, 0x120, ((u8 *)arg0) + 0x25A8);
-    LoadPaletteResourceAt((0xC * GetSpriteShapeSizeIndex(0x18)) + (s32) &target_021a0a6c, 0x120, ((u8 *)arg0) + 0x25B4);
-    LoadPaletteResourceAt((0xC * GetSpriteShapeSizeIndex(0x28)) + (s32) &target_021a0a6c, 0x120, ((u8 *)arg0) + 0x25B4);
+    LoadPaletteResourceAt((0xC * GetSpriteShapeSizeIndex(0x14)) + (s32) &gPalettes, 0x120, ((u8 *)arg0) + 0x25A8);
+    LoadPaletteResourceAt((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &gPalettes, 0x120, ((u8 *)arg0) + 0x25A8);
+    LoadPaletteResourceAt((0xC * GetSpriteShapeSizeIndex(0x18)) + (s32) &gPalettes, 0x120, ((u8 *)arg0) + 0x25B4);
+    LoadPaletteResourceAt((0xC * GetSpriteShapeSizeIndex(0x28)) + (s32) &gPalettes, 0x120, ((u8 *)arg0) + 0x25B4);
     ((MethodTable2 *)(((u8 *)(arg0) + 0x3F824)))->invoke();
     M2C_FIELD(arg0, s32 *, 0x3F834) = 9;
     M2C_FIELD(arg0, s32 *, 0x3F838) = 9;
     M2C_FIELD(arg0, void **, 0x40904) = (void *) (((u8 *)arg0) + 0x2C2C);
-    ResetMicrogameRuntime(((u8 *)arg0) + 0xD640, NextMicrogameRandomValue(&target_01ffe200));
-    SetSceneTimerFields(((u8 *)arg0) + 0xD640, target_020c0b70);
-    switch (target_021a2c38) {
+    ResetMicrogameRuntime(((u8 *)arg0) + 0xD640, NextMicrogameRandomValue(&gRandom));
+    SetSceneTimerFields(((u8 *)arg0) + 0xD640, gPlayTempo);
+    switch (gPlayMode) {
     case 2:
     case 10:
-        switch (target_021a2c80) {
+        switch (gPlayRoundRule) {
         default:
             break;
         case 0:
@@ -389,17 +399,17 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         }
         break;
     case 8:
-        if (*(&target_021e763c + M2C_FIELD(&target_021cad24, s32 *, 0xB54)) == 0) {
+        if (*(&target_021e763c + M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB54)) == 0) {
             M2C_FIELD(arg0, s16 *, 0x409A4) = -1;
             M2C_FIELD(arg0, s16 *, 0x409A6) = -1;
         }
         break;
     }
     LoadTwoResources(&target_021e7ddc);
-    LoadBackgroundDefault(&target_021a0a6c, 0x38, &target_021e7fec, 0);
+    LoadBackgroundDefault(&gPalettes, 0x38, &target_021e7fec, 0);
     LoadTwoResources(&target_021e7ffc);
     LoadSceneCharResource(0x30, &target_021e8008, 0x18000, 1);
-    if (target_021a2c38 != 7) {
+    if (gPlayMode != 7) {
         M2C_FIELD(arg0, s32 *, 0x24F8) = LoadAndRegisterPaletteFile(((u8 *)arg0) + 0x2500, &target_021e801c, 0);
         M2C_FIELD(arg0, s32 *, 0x24FC) = LoadAndRegisterTextureFile(((u8 *)arg0) + 0x2504, &target_021e8030, 0);
     }
@@ -414,20 +424,20 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
     AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x6BAC);
     AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x6C84);
     AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x262C);
-    if ((target_021a2c38 != 2) && (target_021a2c38 != 0xA)) {
+    if ((gPlayMode != 2) && (gPlayMode != 0xA)) {
 
     } else {
         AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x703C);
     }
-    if ((target_021a2c38 != 6) && (target_021a2c38 != 0xB)) {
+    if ((gPlayMode != 6) && (gPlayMode != 0xB)) {
         AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xD3F4);
     }
     AttachChildToVector_02010eb0(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xD564);
-    if ((target_021a2c38 != 2) && (target_021a2c38 != 0xA)) {
+    if ((gPlayMode != 2) && (gPlayMode != 0xA)) {
 
     } else {
         var_r4 = 5;
-        switch ((u32) target_021a2c38) {
+        switch ((u32) gPlayMode) {
         case 4:
         case 5:
         case 6:
@@ -441,7 +451,7 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         case 1:
         case 2:
         case 10:
-            switch (target_021a2c80) {
+            switch (gPlayRoundRule) {
             default:
             case 8:
             case 9:
@@ -485,9 +495,9 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
             var_r2 = ((u8 *)arg0) + 0x38;
         }
         M2C_FIELD(arg0, void **, 0x7094) = var_r2;
-        M2C_FIELD(arg0, s32 *, 0x7098) = (s32) M2C_FIELD(&target_021e77e0, s32 *, 0x60);
-        M2C_FIELD(arg0, s32 *, 0x709C) = (s32) M2C_FIELD(&target_021e77e0, s32 *, 0x64);
-        switch (target_021a2c80) {
+        M2C_FIELD(arg0, s32 *, 0x7098) = (s32) M2C_FIELD(&gPlaySteps, s32 *, 0x60);
+        M2C_FIELD(arg0, s32 *, 0x709C) = (s32) M2C_FIELD(&gPlaySteps, s32 *, 0x64);
+        switch (gPlayRoundRule) {
         default:
             StartWidgetMotionDefault(((u8 *)arg0) + 0x7060, 0, -1, 0, 0x180, 1);
             StartWidgetMotionDefault(((u8 *)arg0) + 0x7060, 0x118, -1, 0, 0x180, 1);
@@ -528,7 +538,7 @@ extern "C" void ov020_021df314_usa_Function(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x7128) = 0x80;
         M2C_FIELD(arg0, s16 *, 0x712A) = -0xFC;
         AttachChildToVector_02010eb0(((u8 *)arg0) + 0x703C, ((u8 *)arg0) + 0x7114);
-        switch (target_021a2c80) {
+        switch (gPlayRoundRule) {
         case 0:
         case 1:
         case 2:
@@ -590,9 +600,9 @@ loop_194:
             M2C_FIELD(temp_r11_2, s32 *, 0x784C) = 0;
             temp_r0_2 = ((u8 *)arg0) + temp_r8;
             var_r5 += 1;
-            sp14 = M2C_FIELD(&target_021e77e0, s32 *, 0xB0);
-            temp_r0_3 = M2C_FIELD(&target_021e77e0, s32 *, 0xB4) - 0x70;
-            M2C_FIELD(temp_r0_2, s32 *, 0x78F8) = (s32) M2C_FIELD(&target_021e77e0, s32 *, 0xB0);
+            sp14 = M2C_FIELD(&gPlaySteps, s32 *, 0xB0);
+            temp_r0_3 = M2C_FIELD(&gPlaySteps, s32 *, 0xB4) - 0x70;
+            M2C_FIELD(temp_r0_2, s32 *, 0x78F8) = (s32) M2C_FIELD(&gPlaySteps, s32 *, 0xB0);
             M2C_FIELD(temp_r0_2, s32 *, 0x78FC) = temp_r0_3;
             sp18 = temp_r0_3;
             if ((s32) var_r5 < 0x18) {
@@ -603,7 +613,7 @@ loop_194:
         M2C_FIELD(arg0, s32 *, 0x41210) = 0;
         var_r7 = 0x18;
         var_r8 = 0x30;
-        switch (target_021a2c78) {
+        switch (gPlaySet) {
         default:
             break;
         case 0:
@@ -616,10 +626,10 @@ loop_222:
                 if ((s32) M2C_FIELD(arg0, s32 *, 0x41210) >= 0x18) {
 
                 } else {
-                    if (LoadValidatedArchiveRecordB(&target_021a2d24, sp1C, 0, 1, (target_021a2c78 * 0x12) + var_r6) != 0) {
+                    if (LoadValidatedArchiveRecordB(&gSaveManager, sp1C, 0, 1, (gPlaySet * 0x12) + var_r6) != 0) {
                         temp_r3 = M2C_FIELD(arg0, s32 *, 0x41210) * 0x174;
-                        StartRandomWidgetMotion(arg0, ((u8 *)arg0) + 0x7844 + temp_r3, ((u8 *)arg0) + 0x9B24 + temp_r3, sp1C, var_r7, var_r8);
-                        var_r7 = (s32) (u16) (var_r7 + ((NextMicrogameRandomValue(&target_01ffe200) & 3) + 2 + ((s32) (var_r6 + ((u32) (var_r6 >> 2) >> 0x1D)) >> 3)));
+                        StartWidgetSwapMotion(arg0, ((u8 *)arg0) + 0x7844 + temp_r3, ((u8 *)arg0) + 0x9B24 + temp_r3, sp1C, var_r7, var_r8);
+                        var_r7 = (s32) (u16) (var_r7 + ((NextMicrogameRandomValue(&gRandom) & 3) + 2 + ((s32) (var_r6 + ((u32) (var_r6 >> 2) >> 0x1D)) >> 3)));
                         var_r8 = (s32) (u16) (var_r7 + 0x18);
                         M2C_FIELD(arg0, s32 *, 0x41210) = (s32) (M2C_FIELD(arg0, s32 *, 0x41210) + 1);
                     }
@@ -635,10 +645,10 @@ loop_222:
         case 13:
 loop_229:
             if ((var_r6 < 0x12) && ((s32) M2C_FIELD(arg0, s32 *, 0x41210) < 0x18)) {
-                if (LoadValidatedArchiveRecordB(&target_021a2d24, sp1C, 0, 0, ((target_021a2c78 - 9) * 0x12) + var_r6) != 0) {
+                if (LoadValidatedArchiveRecordB(&gSaveManager, sp1C, 0, 0, ((gPlaySet - 9) * 0x12) + var_r6) != 0) {
                     temp_r3_2 = M2C_FIELD(arg0, s32 *, 0x41210) * 0x174;
-                    StartRandomWidgetMotion(arg0, ((u8 *)arg0) + 0x7844 + temp_r3_2, ((u8 *)arg0) + 0x9B24 + temp_r3_2, sp1C, var_r7, var_r8);
-                    var_r7 = (s32) (u16) (var_r7 + ((NextMicrogameRandomValue(&target_01ffe200) & 3) + 2 + ((s32) (var_r6 + ((u32) (var_r6 >> 2) >> 0x1D)) >> 3)));
+                    StartWidgetSwapMotion(arg0, ((u8 *)arg0) + 0x7844 + temp_r3_2, ((u8 *)arg0) + 0x9B24 + temp_r3_2, sp1C, var_r7, var_r8);
+                    var_r7 = (s32) (u16) (var_r7 + ((NextMicrogameRandomValue(&gRandom) & 3) + 2 + ((s32) (var_r6 + ((u32) (var_r6 >> 2) >> 0x1D)) >> 3)));
                     var_r8 = (s32) (u16) (var_r7 + 0x18);
                     M2C_FIELD(arg0, s32 *, 0x41210) = (s32) (M2C_FIELD(arg0, s32 *, 0x41210) + 1);
                 }
@@ -647,10 +657,10 @@ loop_229:
             }
             break;
         }
-        if ((s32) target_021a2c78 <= 0x13) {
-            if ((s32) target_021a2c78 < 0x13) {
-                if ((s32) target_021a2c78 <= 8) {
-                    temp_r0_4 = target_021a2c78 - 5;
+        if ((s32) gPlaySet <= 0x13) {
+            if ((s32) gPlaySet < 0x13) {
+                if ((s32) gPlaySet <= 8) {
+                    temp_r0_4 = gPlaySet - 5;
                     if (temp_r0_4 >= 0) {
                         switch (temp_r0_4) {
                         case 0:
@@ -661,7 +671,7 @@ loop_229:
                         }
                         goto block_248;
                     }
-                } else if (target_021a2c78 != 0x12) {
+                } else if (gPlaySet != 0x12) {
 
                 } else {
                     goto block_248;
@@ -669,22 +679,22 @@ loop_229:
             } else {
                 goto block_248;
             }
-        } else if ((s32) target_021a2c78 <= 0x14) {
-            if (target_021a2c78 != 0x14) {
+        } else if ((s32) gPlaySet <= 0x14) {
+            if (gPlaySet != 0x14) {
 
             } else {
                 goto block_248;
             }
-        } else if (target_021a2c78 == 0x15) {
+        } else if (gPlaySet == 0x15) {
 block_248:
             var_r6_2 = 0;
 loop_252:
             if ((var_r6_2 < 0x5A) && ((s32) M2C_FIELD(arg0, s32 *, 0x41210) < 0x18)) {
-                if (LoadValidatedArchiveRecordB(&target_021a2d24, sp1C, 0, 1, var_r6_2) != 0) {
+                if (LoadValidatedArchiveRecordB(&gSaveManager, sp1C, 0, 1, var_r6_2) != 0) {
                     temp_r3_3 = M2C_FIELD(arg0, s32 *, 0x41210) * 0x174;
-                    StartRandomWidgetMotion(arg0, ((u8 *)arg0) + 0x7844 + temp_r3_3, ((u8 *)arg0) + 0x9B24 + temp_r3_3, sp1C, var_r7, var_r8);
+                    StartWidgetSwapMotion(arg0, ((u8 *)arg0) + 0x7844 + temp_r3_3, ((u8 *)arg0) + 0x9B24 + temp_r3_3, sp1C, var_r7, var_r8);
                     temp_r3_4 = M2C_FIELD(arg0, s32 *, 0x41210);
-                    var_r7 = (s32) (u16) (var_r7 + ((NextMicrogameRandomValue(&target_01ffe200) & 3) + 2 + ((s32) (temp_r3_4 + ((u32) (temp_r3_4 >> 2) >> 0x1D)) >> 3)));
+                    var_r7 = (s32) (u16) (var_r7 + ((NextMicrogameRandomValue(&gRandom) & 3) + 2 + ((s32) (temp_r3_4 + ((u32) (temp_r3_4 >> 2) >> 0x1D)) >> 3)));
                     M2C_FIELD(arg0, s32 *, 0x41210) = (s32) (M2C_FIELD(arg0, s32 *, 0x41210) + 1);
                     var_r8 = (s32) (u16) (var_r7 + 0x18);
                 }
@@ -692,7 +702,7 @@ loop_252:
                 goto loop_252;
             }
         }
-        temp_r0_5 = target_021a2c78 - 0xE;
+        temp_r0_5 = gPlaySet - 0xE;
         switch (temp_r0_5) {
         default:
             break;
@@ -707,11 +717,11 @@ loop_252:
             var_r10 = 0;
 loop_270:
             if ((var_r10 < 0x5A) && ((s32) M2C_FIELD(arg0, s32 *, 0x41210) < 0x18)) {
-                if (LoadValidatedArchiveRecordB(&target_021a2d24, sp1C, 0, 0, var_r10) != 0) {
+                if (LoadValidatedArchiveRecordB(&gSaveManager, sp1C, 0, 0, var_r10) != 0) {
                     temp_r3_5 = M2C_FIELD(arg0, s32 *, 0x41210) * 0x174;
-                    StartRandomWidgetMotion(arg0, ((u8 *)arg0) + 0x7844 + temp_r3_5, ((u8 *)arg0) + 0x9B24 + temp_r3_5, sp1C, var_r7, var_r8);
+                    StartWidgetSwapMotion(arg0, ((u8 *)arg0) + 0x7844 + temp_r3_5, ((u8 *)arg0) + 0x9B24 + temp_r3_5, sp1C, var_r7, var_r8);
                     temp_r3_6 = M2C_FIELD(arg0, s32 *, 0x41210);
-                    var_r7 = (s32) (u16) (var_r7 + ((NextMicrogameRandomValue(&target_01ffe200) & 3) + 2 + ((s32) (temp_r3_6 + ((u32) (temp_r3_6 >> 2) >> 0x1D)) >> 3)));
+                    var_r7 = (s32) (u16) (var_r7 + ((NextMicrogameRandomValue(&gRandom) & 3) + 2 + ((s32) (temp_r3_6 + ((u32) (temp_r3_6 >> 2) >> 0x1D)) >> 3)));
                     M2C_FIELD(arg0, s32 *, 0x41210) = (s32) (M2C_FIELD(arg0, s32 *, 0x41210) + 1);
                     var_r8 = (s32) (u16) (var_r7 + 0x18);
                 }
@@ -727,7 +737,7 @@ loop_270:
     }
     M2C_FIELD(arg0, void **, 0xD5BC) = var_r1_2;
     M2C_FIELD(arg0, u8 *, 0xD585) = (u8) ((M2C_FIELD(arg0, u8 *, 0xD585) & ~1) | 1);
-    if (target_021a2c38 == 1) {
+    if (gPlayMode == 1) {
         ShowControlWithParams(((u8 *)arg0) + 0xD564, 1, 1, 1, 1);
     } else {
         ShowControlWithParams(((u8 *)arg0) + 0xD564, 1, 0x10, 1, 1);
@@ -740,8 +750,8 @@ loop_270:
     M2C_FIELD(arg0, s32 *, 0x41220) = LoadFile(&target_021e8060, 0);
     NNS_G2dFontInitAuto(((u8 *)arg0) + 0x41224, M2C_FIELD(arg0, s32 *, 0x41220));
     ((MethodTable43 *)(arg0))->invoke();
-    ConfigureSceneDisplay(arg0);
-    if ((target_021a2c38 == 2) && (target_021a2c78 == 1)) {
+    StartPlayOpening(arg0);
+    if ((gPlayMode == 2) && (gPlaySet == 1)) {
         AllocateWorkBuffers(&target_020ca010);
         LoadSoundDataWhenIdle(&target_020ca010, 1, 0x26);
     }

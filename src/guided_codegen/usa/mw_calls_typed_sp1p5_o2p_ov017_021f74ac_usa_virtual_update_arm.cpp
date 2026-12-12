@@ -1,43 +1,63 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateGraphicsEditorScene ov017_021f74ac_usa_virtual_update
-#define QueueCanvasToVramDmaCopy target_01ff87fc
-#define UpdateSceneLayerScroll target_02038cf0
+#define UpdateGraphicsObjectMenu ov017_021f74ac_usa_virtual_update
 #define ScrollAndSetFlag target_02038d58
 #define UpdateScrollWithSpeedButton target_02038d04
+#define QueueCanvasToVramDmaCopy target_01ff87fc
+#define UpdateSceneLayerScroll target_02038cf0
 #define ScrollBackgroundStep target_02038d8c
-#define UpdatePaletteScrollAnimation target_020378f8
+#define UpdatePromptPaletteCycle target_020378f8
 #define GetSpriteTileNumber target_0200aa84
 #define IncrementCounter target_02039d4c
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
 void UpdateSceneLayerScroll(void);
-void ScrollAndSetFlag(void *);
-void UpdateScrollWithSpeedButton(void *);
-void ScrollBackgroundStep(void *);
-void UpdatePaletteScrollAnimation(void *,int,int);
+void ScrollAndSetFlag(GraphicsObjectMenu *);
+void UpdateScrollWithSpeedButton(GraphicsObjectMenu *);
+void ScrollBackgroundStep(GraphicsObjectMenu *);
+void UpdatePromptPaletteCycle(GraphicsObjectMenu *, int, int);
 int GetSpriteTileNumber(void *);
-void QueueCanvasToVramDmaCopy(void *,int,int,int,int);
-void IncrementCounter(void *,int);
+void QueueCanvasToVramDmaCopy(GraphicsSurface *, int, int, int, int);
+void IncrementCounter(GraphicsObjectMenu *, int);
 }
 
+/* The scene's control at 0x38; slot 3 advances it. */
 struct Component { virtual int entry0(); virtual int entry1(); virtual int entry2(); virtual int update(int); };
 
-extern "C" void UpdateGraphicsEditorScene(u8 *self) {
+/* Words of the scene's virtual base, whose offset the vtable keeps at
+ * [-3]: probably the time step passed to the updates and a frame
+ * counter. */
+#define BASE_TIME_STEP 28
+#define BASE_FRAME_COUNTER 32
+#define BOTH_ENGINES_OBJ 0x38 /* VRAM target: sprite tiles of both engines */
+#define ICON_FRAME_BYTES 1024
+
+/* Per-frame update of the object screen: advances the scene's control,
+ * scrolls (ScrollAndSetFlag while the resize screen is shown, else
+ * UpdateScrollWithSpeedButton), steps the background and the palette
+ * animation, then copies frame (counter / 4) % 16 of images25A0[0] into
+ * the two 1 KB halves of widgetBB18's sprite tiles. The virtual base is
+ * reached through the vtable offset as the retail code does. */
+extern "C" void UpdateGraphicsObjectMenu(GraphicsObjectMenu *menu) {
+ u8 *self = (u8 *)menu;
  UpdateSceneLayerScroll();
  int offset = (*(int **)self)[-3];
- ((Component *)(self+0x38))->update(*(int *)(self+offset+28));
- if (((u32)(self[0x8a48] << 28) >> 31) != 0) ScrollAndSetFlag(self);
- else UpdateScrollWithSpeedButton(self);
- ScrollBackgroundStep(self);
+ ((Component *)&menu->vtable38)->update(*(int *)(self + offset + BASE_TIME_STEP));
+ /* bit 3 of flags20: the resize panel is visible ((flags20 >> 3) & 1
+  * compiles differently) */
+ if (((u32)(menu->resizePanel.flags20 << 28) >> 31) != 0) ScrollAndSetFlag(menu);
+ else UpdateScrollWithSpeedButton(menu);
+ ScrollBackgroundStep(menu);
  offset = (*(int **)self)[-3];
- UpdatePaletteScrollAnimation(self,32,*(int *)(self+offset+28));
- int angle = GetSpriteTileNumber(self+0xbbe0) << 7;
+ UpdatePromptPaletteCycle(menu, 32, *(int *)(self + offset + BASE_TIME_STEP));
+ int tileOffset = GetSpriteTileNumber(menu->widgetBB18.image) << 7;
  offset = (*(int **)self)[-3];
- int value = *(int *)(self+offset+32);
- u32 phase = (u32)((value / 4) << 28) >> 18;
- QueueCanvasToVramDmaCopy(self+0x25a0,56,phase,angle,1024);
- QueueCanvasToVramDmaCopy(self+0x25a0,56,phase,angle+1024,1024);
- IncrementCounter(self,0);
+ int counter = *(int *)(self + offset + BASE_FRAME_COUNTER);
+ int frameOffset = ((counter / 4) & 15) * ICON_FRAME_BYTES;
+ QueueCanvasToVramDmaCopy(&menu->images25A0[0], BOTH_ENGINES_OBJ, frameOffset, tileOffset, ICON_FRAME_BYTES);
+ QueueCanvasToVramDmaCopy(&menu->images25A0[0], BOTH_ENGINES_OBJ, frameOffset, tileOffset + ICON_FRAME_BYTES, ICON_FRAME_BYTES);
+ IncrementCounter(menu, 0);
 }

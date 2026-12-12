@@ -3,6 +3,8 @@
 #define LoadSceneScriptTilemap main_0204f318_usa_tables
 #define LoadScreenTilemap target_02009380
 #define LoadTwoResources target_0200136c
+#define gSubBg1 target_021a0b34
+#define gBgLayers target_021a0ad0
 #define FillTilemapRange target_02008e20
 #define FillTileGrid target_020095d4
 /* NAMES END */
@@ -18,9 +20,9 @@ extern M2C_UNK target_020b86a8;
 extern M2C_UNK target_020b86c4;
 extern M2C_UNK target_020b86c8;
 extern M2C_UNK target_021a0b0c;
-extern M2C_UNK target_021a0b34;
+extern M2C_UNK gSubBg1;
 extern s32 target_020c2ce8;
-extern s32 target_021a0ad0;
+extern s32 gBgLayers;
 extern s32 target_021a0b20;
 void LoadTwoResources(M2C_UNK *);
 void FillTilemapRange(void *, u16);
@@ -35,11 +37,11 @@ void LoadSceneScriptTilemap(void *arg0, u32 arg1, u8 arg2, u8 arg3) {
 
     LoadTwoResources(&target_020c2ce8);
     if (arg1 != 0) {
-        var_r4 = &target_021a0b34;
+        var_r4 = &gSubBg1;
         var_r6 = &target_021a0b20;
     } else {
         var_r4 = &target_021a0b0c;
-        var_r6 = &target_021a0ad0;
+        var_r6 = &gBgLayers;
     }
     if ((arg2 == 0) || ((u32) arg2 > 2U)) {
         FillTilemapRange(var_r4, 0U);

@@ -3,7 +3,7 @@
 #define RenderTextInputCanvas main_0203c5c4_usa_ast
 #define IsBlankChar target_0203ce5c_a2
 #define InitCanvasSurface target_01ff82f0_a3
-#define FillBufferRange target_01ff8398_a2
+#define FillCanvas target_01ff8398_a2
 #define DrawGlyph target_0203c3c8_a8
 #define SetSelectedEntrySprite target_0203c8e4_a2
 /* NAMES END */
@@ -78,7 +78,7 @@ struct Data_IsBlankChar_arg1 {
 };
 extern s32 IsBlankChar(void *, struct Data_IsBlankChar_arg1 *);
 extern void InitCanvasSurface(struct Data_InitCanvasSurface_arg0 *, s32, u32);
-extern void FillBufferRange(struct Data_FillBufferRange_arg0 *, s32);
+extern void FillCanvas(struct Data_FillBufferRange_arg0 *, s32);
 extern void DrawGlyph(struct Data_DrawGlyph_arg0 *, struct Data_DrawGlyph_arg1 *, s32, s32, s32, M2C_UNK *, u8 **, u8);
 extern void SetSelectedEntrySprite(struct Data_SetSelectedEntrySprite_arg0 *, s32);
 
@@ -92,7 +92,7 @@ void RenderTextInputCanvas(struct Data_RenderTextInputCanvas_arg0 *arg0, int *ar
   {
     arg0_00 = (struct Data_InitCanvasSurface_arg0 *) ((arg0->padding_11c + (uVar2 * 0x28)) + 0x1c);
     InitCanvasSurface(arg0_00, 2, 2);
-    FillBufferRange((struct Data_FillBufferRange_arg0 *) arg0_00, 0);
+    FillCanvas((struct Data_FillBufferRange_arg0 *) arg0_00, 0);
     pDStack_28 = (struct Data_IsBlankChar_arg1 *) (arg0[1].padding_0 + (uVar2 * 3));
     iVar1 = IsBlankChar(arg0, pDStack_28);
     if (iVar1 == 0)

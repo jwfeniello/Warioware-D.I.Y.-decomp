@@ -1,9 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MoveEditorRuleEarlier ov019_021e5250_usa_MoveEditorRuleEarlier
 /* NAMES END */
+#include "wwdiy/rule_editor.h"
+
 // Moves the selected rule, rule item, win-condition group or win condition
 // one place earlier, swapping it with its neighbour.
-#include "wwdiy/rule_editor.h"
+// It animates the button, starts a panel transition on the scene control
+// (animation 12, then callback 114), shows a prompt, moves the list cursor to
+// the neighbour and swaps the two entries in the game data. For a rule or a
+// win-condition group it then slides previewPanel off the bottom, with a callback
+// when the entry moved was in use.
 extern "C" void MoveEditorRuleEarlier(u8 *editor,
                                                          u8 *widget) {
   EntryScratch pair;
@@ -16,21 +22,21 @@ extern "C" void MoveEditorRuleEarlier(u8 *editor,
   currentGame = &CurrentGame;
   rules = (SavedRules *)(*currentGame + GAME_RULES);
   ActivateButtonAndPlaySound(scene, widget, 0, 1, 0);
-  scene[0x58] |= 0x80;
-  RestartControlAnimation(scene + 0x38, 12);
+  scene[SCENE_OFFSET(control.flags)] |= CONTROL_BUSY;
+  RestartControlAnimation(scene + SCENE_OFFSET(control), 12);
   {
     MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(EditorCallbacks + 0x390);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(scene + 0xec) = callback;
+        EDITOR_CALLBACK(114);
+    callback.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
+    *(MemberCallbackRecord *)(scene + SCENE_OFFSET(control.onFinish)) = callback;
   }
   switch (editorMode(scene)) {
   case EDITOR_OBJECT_RULE: {
     SetPromptTextImmediate(scene, GetMessageString(Messages,
                                            selectedRule(scene) + 0x15000b));
-    MoveSpriteToObjectPos(scene + 0x15158,
-                    scene + 0x148b8 + (selectedRule(scene) - 1) * 0x170, 12, 4);
-    SetEntryAnimation(scene + 0x15158, 0, 1);
+    MoveSpriteToObjectPos(scene + RULE_CURSOR,
+                    scene + SCENE_OFFSET(ruleButtons) + (selectedRule(scene) - 1) * SCENE_CONTROL_SIZE, 12, 4);
+    SetEntryAnimation(scene + RULE_CURSOR, 0, 1);
     int wasEmpty = !IsObjectRuleSlotUsed((*currentGame), selectedObject(scene),
                                     selectedRule(scene));
     selectedRule(scene) -= 1;
@@ -45,17 +51,17 @@ extern "C" void MoveEditorRuleEarlier(u8 *editor,
         &savedRule);
     if (!wasEmpty) {
       MemberCallbackRecord callback =
-          *(MemberCallbackRecord *)(EditorCallbacks + 0x398);
-      callback.encodedThisAdjustment -= 112;
+          EDITOR_CALLBACK(115);
+      callback.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
       PositionEditorPanel(scene, callback);
     } else
       PositionEditorPanel(scene, NoCallback);
     break;
   }
   case EDITOR_RULE_ITEM: {
-    MoveSpriteToObjectPos(scene + 0x16650,
-                    scene + 0x15510 + (selectedItem(scene) - 1) * 0x170, 12, 4);
-    SetEntryAnimation(scene + 0x16650, 0, 1);
+    MoveSpriteToObjectPos(scene + ITEM_CURSOR,
+                    scene + SCENE_OFFSET(ruleItemButtons) + (selectedItem(scene) - 1) * SCENE_CONTROL_SIZE, 12, 4);
+    SetEntryAnimation(scene + ITEM_CURSOR, 0, 1);
     selectedItem(scene) -= 1;
     if (selectedItem(scene) < FIRST_ACTION_ITEM) {
       SetPromptTextImmediate(scene, GetMessageString(Messages, 0x150003));
@@ -91,9 +97,9 @@ extern "C" void MoveEditorRuleEarlier(u8 *editor,
   case EDITOR_WIN_GROUP: {
     SetPromptTextImmediate(scene, GetMessageString(Messages,
                                            selectedRule(scene) + 0x15002a));
-    MoveSpriteToObjectPos(scene + 0x15158,
-                    scene + 0x148b8 + (selectedRule(scene) - 1) * 0x170, 12, 4);
-    SetEntryAnimation(scene + 0x15158, 0, 1);
+    MoveSpriteToObjectPos(scene + RULE_CURSOR,
+                    scene + SCENE_OFFSET(ruleButtons) + (selectedRule(scene) - 1) * SCENE_CONTROL_SIZE, 12, 4);
+    SetEntryAnimation(scene + RULE_CURSOR, 0, 1);
     int wasEmpty = !IsEditorRuleSet((*currentGame), selectedRule(scene));
     selectedRule(scene) -= 1;
     savedGroup = rules->winConditions[selectedRule(scene)];
@@ -101,8 +107,8 @@ extern "C" void MoveEditorRuleEarlier(u8 *editor,
     rules->winConditions[selectedRule(scene) + 1] = savedGroup;
     if (!wasEmpty) {
       MemberCallbackRecord callback =
-          *(MemberCallbackRecord *)(EditorCallbacks + 0x7c0);
-      callback.encodedThisAdjustment -= 112;
+          EDITOR_CALLBACK(248);
+      callback.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
       PositionEditorPanel(scene, callback);
     } else
       PositionEditorPanel(scene, NoCallback);
@@ -110,9 +116,9 @@ extern "C" void MoveEditorRuleEarlier(u8 *editor,
   }
   case EDITOR_WIN_CONDITION: {
     SetPromptTextImmediate(scene, GetMessageString(Messages, 0x150020));
-    MoveSpriteToObjectPos(scene + 0x16650,
-                    scene + 0x15510 + (selectedItem(scene) - 1) * 0x170, 12, 4);
-    SetEntryAnimation(scene + 0x16650, 0, 1);
+    MoveSpriteToObjectPos(scene + ITEM_CURSOR,
+                    scene + SCENE_OFFSET(ruleItemButtons) + (selectedItem(scene) - 1) * SCENE_CONTROL_SIZE, 12, 4);
+    SetEntryAnimation(scene + ITEM_CURSOR, 0, 1);
     selectedItem(scene) -= 1;
     SavedWinCondition savedCondition =
         rules->winConditions[selectedRule(scene)].conditions[selectedItem(scene)];

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSceneControls_021e227c ov007_021e227c_usa_UpdateSceneControls
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
 #define HideBgLayers_021e2bb4 target_021e2bb4
@@ -7,7 +8,7 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 extern u8 target_021e5260[];
 u8 *GetTouchPosition(u8 *);
 void PlaySoundEffect(u8 *, int);
@@ -28,9 +29,9 @@ extern "C" void UpdateSceneControls_021e227c(u8 *editor,
     callback.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(control + 0x5c) = callback;
   }
-  u8 *result96 = GetTouchPosition(target_020c97d8);
+  u8 *result96 = GetTouchPosition(gTouchInput);
   *(int *)(editor + 0x11f54) = *(unsigned short *)(result96);
-  u8 *result116 = GetTouchPosition(target_020c97d8);
+  u8 *result116 = GetTouchPosition(gTouchInput);
   *(int *)(editor + 0x11f58) = *(unsigned short *)(result116 + 0x2);
   *(int *)(editor + 0x11f60) = *(short *)(control + 0x14);
   *(u8 *)(editor + 0x11f64) = 1;

@@ -4,6 +4,7 @@
 #define OpenTransferPromptTransitionAlt_021ec87c ov005_021ec87c_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
 #define SetTransferPromptCallback target_021fc004_a1051944562
 #define ConfigureTransferTransition target_0220276c_a1051944562
+#define gNoCallback target_020bfc00
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -12,7 +13,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02205a08;
 
 void OpenTransferPromptTransitionAlt_021eba90(void *arg0) {
@@ -24,7 +25,7 @@ void OpenTransferPromptTransitionAlt_021eba90(void *arg0) {
     outgoing_0 = 1;
     outgoing_4 = 1;
     ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205a08, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void OpenTransferPromptTransitionAlt_021ec87c(void *arg0) {
@@ -36,6 +37,6 @@ void OpenTransferPromptTransitionAlt_021ec87c(void *arg0) {
     outgoing_0 = 1;
     outgoing_4 = 1;
     ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205a08, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 

@@ -1,12 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateWidgetFadeMotion main_02011fec_usa_finish_event
+#define gScreens target_020c94f4
 #define LinearInterpolate target_0200c4b8
 #define ClampInt_0201217c target_0201217c
 #define AdvanceComponentTimeIfActive target_0200df2c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;struct Receiver {};typedef void (Receiver::*Callback)(void*);
-extern "C" u8 target_020c94f4[];extern "C" int LinearInterpolate(int,int,int,int,int);extern "C" void AdvanceComponentTimeIfActive(void*),ClampInt_0201217c(int*,int,int),SetControlVisibility(void*,int);
+extern "C" u8 gScreens[];extern "C" int LinearInterpolate(int,int,int,int,int);extern "C" void AdvanceComponentTimeIfActive(void*),ClampInt_0201217c(int*,int,int),SetControlVisibility(void*,int);
 extern "C" void UpdateWidgetFadeMotion(u8 *self){
  AdvanceComponentTimeIfActive(self);
  if(!*(int *)(self+0xcc))return;
@@ -17,9 +18,9 @@ extern "C" void UpdateWidgetFadeMotion(u8 *self){
  }
  if(self[0xd8])ClampInt_0201217c(&level,-16,0);else ClampInt_0201217c(&level,0,16);
  switch(*(int *)(self+0xc8)&0x30){
- case 16:*(int *)(target_020c94f4+0xc)=level;break;
- case 32:*(int *)(target_020c94f4+0x134)=level;break;
- case 48:*(int *)(target_020c94f4+0xc)=level;*(int *)(target_020c94f4+0x134)=level;break;
+ case 16:*(int *)(gScreens+0xc)=level;break;
+ case 32:*(int *)(gScreens+0x134)=level;break;
+ case 48:*(int *)(gScreens+0xc)=level;*(int *)(gScreens+0x134)=level;break;
  }
  if(*(int *)(self+0xc)<((*(int *)(self+0xd0)+*(int *)(self+0xd4))<<12))return;
  if(*(int *)(self+0xcc)==1){SetControlVisibility(self,0);}*(int *)(self+0xcc)=0;

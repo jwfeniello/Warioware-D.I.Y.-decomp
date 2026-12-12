@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RouteTransferPrompt ov005_02200620_usa_RouteTransferPrompt
+#define gNoCallback target_020bfc00
 #define ShowMenuStatusDetails target_02200164
 #define IsTransferStateBReady target_020264d8
 #define Transfer_GetWord31B0 target_02026504
@@ -20,7 +21,7 @@ class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
 extern u8 *target_021a2b90;
-extern Callback target_020bfc00;
+extern Callback gNoCallback;
 int GetTransferContext_020263b8(), IsTransferStateBReady(int), Transfer_GetWord31B0(int),
     IsTransferStatus3Or5(int), IsTransferStateAReady(int), Transfer_GetByte31F7(int),
     Transfer_GetByte31E7(int);
@@ -43,7 +44,7 @@ extern "C" int RouteTransferPrompt(u8 *s, Callback first,
       return 1;
     }
     if (IsTransferStatus3Or5(Transfer_GetWord31B0(slot))) {
-      ShowMenuStatusDetails(s, target_020bfc00);
+      ShowMenuStatusDetails(s, gNoCallback);
       return 1;
     }
     pending = 1;
@@ -57,12 +58,12 @@ extern "C" int RouteTransferPrompt(u8 *s, Callback first,
       ShowMenuStatusDetails(s, second);
     else
       OpenMenuActionDialog(s, second);
-    SetTransferPromptCallback(s, 0, target_020bfc00);
+    SetTransferPromptCallback(s, 0, gNoCallback);
     return 1;
   }
   if (previous) {
     OpenMenuActionDialog(s, second);
-    SetTransferPromptCallback(s, 0, target_020bfc00);
+    SetTransferPromptCallback(s, 0, gNoCallback);
     return 1;
   }
   if (pending)

@@ -1,8 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadBgPaletteSlot target_020085c0
+#define gBgLayers target_021a0ad0
 #define StartWidgetMotion target_0200d78c
 #define UpdateAnimationTimer target_0200d814
+#define gScreens target_020c94f4
 #define LoadTwoResources target_0200136c
 #define LoadFile target_02001304
 #define NNS_G2dFontInitAuto target_02089fc4
@@ -14,9 +16,10 @@
 #define StartWidgetMotionDefault target_0200d75c
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimParams target_020118bc
+#define gPalettes target_021a0a6c
 #define ReleaseSceneBuffers target_021df180
 #define InitializeScenePromptControls target_02035678
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadSceneResourceDefault target_02007a58
 #define LoadSceneCharResource target_0200aff0
@@ -41,7 +44,9 @@
 #define NextMicrogameRandomValue target_01ff8024
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
+#define gSaveManagerHigh target_021cad24
+#define gRandom target_01ffe200
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -56,7 +61,7 @@ void InitializeScenePromptControls(u8 *);
 void LoadTwoResources(void *);
 void *LoadFile(void *, s32);
 void NNS_G2dFontInitAuto(void *, void *);
-void DestructSceneBase(void *);
+void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
 void LoadBackgroundDefault(void *, s32, void *, s32);
 void LoadSceneResourceDefault(void *, void *, s32);
@@ -93,22 +98,22 @@ void DrawRecordSlotPreview(u8 *);
 u32 NextMicrogameRandomValue(void *);
 void CheckFileExistsWhenIdle(void *, s32);
 s32 IsSceneEnabled(void);
-void ApplySpriteIfEnabled(void *, u16);
+void PlaySoundIfEnabled(void *, u16);
 
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern u8 target_021dfea0[];
 extern u8 target_021dfea8[];
 extern u8 target_021dfebc[];
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_021dfed0[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021dfedc[];
 extern u8 target_021dfee8[];
 extern u8 target_021dfef4[];
 extern u8 target_021dff08[];
 extern u8 target_021dff18[];
 extern u8 target_021dff2c[];
-extern u8 target_021a0ad0[];
+extern u8 gBgLayers[];
 extern u8 target_021a0b48[];
 extern u8 target_021a0af8[];
 extern u8 target_021dff3c[];
@@ -120,14 +125,14 @@ extern u8 target_021df99c[];
 extern u8 target_021dfb20[];
 extern u8 target_021dfae0[];
 extern u8 target_021df95c[];
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 extern u8 target_020ca010[];
 extern u16 target_021df94c[];
 }
 
 #define W(o) (*(s32 *)(p + (o)))
 #define H(o) (*(u16 *)(p + (o)))
-#define G(o) (*(s32 *)(target_020c94f4 + (o)))
+#define G(o) (*(s32 *)(gScreens + (o)))
 #define BASE38 ((void *)(p != 0 ? p + 0x38 : p))
 #define VCALL(obj, a, b) ((*(VFn *)(*(u8 **)(obj) + 0x38))((obj), (a), (b)))
 
@@ -139,7 +144,7 @@ extern "C" void ov028_021de9d8_usa_Function(u8 *p)
 
     ReleaseSceneBuffers(p);
     InitializeScenePromptControls(p);
-    W(0x3244) = *(s32 *)(target_021cad24 + 0xb2c);
+    W(0x3244) = *(s32 *)(gSaveManagerHigh + 0xb2c);
     LoadTwoResources(target_021dfea0);
     r = LoadFile(target_021dfea8, 0);
     *(void **)(p + 0x3248) = r;
@@ -148,7 +153,7 @@ extern "C" void ov028_021de9d8_usa_Function(u8 *p)
     *(void **)(p + 0x3254) = r;
     NNS_G2dFontInitAuto(p + 0x3258, r);
 
-    DestructSceneBase(target_020c94f4);
+    ResetScreenSettings(gScreens);
     G(0x130) = 0;
     G(0x138) = 0x14;
     G(0x6c) = 1;
@@ -163,27 +168,27 @@ extern "C" void ov028_021de9d8_usa_Function(u8 *p)
     G(0x48) = 3;
     G(0x60) = 5;
     G(0x34) = 2;
-    ApplyDisplaySettings(target_020c94f4);
+    ApplyDisplaySettings(gScreens);
 
     LoadTwoResources(target_021dfed0);
-    LoadBackgroundDefault(target_021a0a6c, 0x34, target_021dfedc, 0);
-    LoadBackgroundDefault(target_021a0a6c, 0x38, target_021dfee8, 0);
+    LoadBackgroundDefault(gPalettes, 0x34, target_021dfedc, 0);
+    LoadBackgroundDefault(gPalettes, 0x38, target_021dfee8, 0);
     LoadSceneResourceDefault(p + 0x2514, target_021dfef4, 0);
     LoadCharacterGraphicsFile(0x34, target_021dff08, 0, 1);
     LoadCharacterGraphicsFile(0x36, target_021dff18, 0, 1);
     LoadSceneCharResource(0x30, target_021dff2c, 0, 1);
     InitCanvasSurface(p + 0x24d8, 0x18, 0x10);
     H(0x24ec) = 0;
-    ResetBackgroundLayers(target_021a0ad0);
+    ResetBackgroundLayers(gBgLayers);
     AllocateTileBuffer(target_021a0b48, 2);
     AllocateTileBuffer(target_021a0af8, 2);
-    ReloadBackgroundPalettes(target_021a0ad0);
-    target_021a0ad0[0x60] = 1;
-    target_021a0ad0[0x88] = 1;
-    target_021a0ad0[0x9c] = 1;
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x38] = 1;
-    target_021a0ad0[0x4c] = 1;
+    ReloadBackgroundPalettes(gBgLayers);
+    gBgLayers[0x60] = 1;
+    gBgLayers[0x88] = 1;
+    gBgLayers[0x9c] = 1;
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x38] = 1;
+    gBgLayers[0x4c] = 1;
 
     ConstructSceneControlBase(buf);
     LoadScreenTilemap(buf, target_021dff3c, 0, 0);
@@ -263,8 +268,8 @@ extern "C" void ov028_021de9d8_usa_Function(u8 *p)
     *(void **)(p + 0x31b0) = BASE38;
     p[0x3179] = (p[0x3179] & ~1) | 1;
     DrawRecordSlotPreview(p);
-    W(0x3260) = NextMicrogameRandomValue(target_01ffe200) & 3;
+    W(0x3260) = NextMicrogameRandomValue(gRandom) & 3;
     CheckFileExistsWhenIdle(target_020ca010, 0x3c);
     if (IsSceneEnabled() != 0)
-        ApplySpriteIfEnabled(p + 0x3264, target_021df94c[W(0x3260)]);
+        PlaySoundIfEnabled(p + 0x3264, target_021df94c[W(0x3260)]);
 }

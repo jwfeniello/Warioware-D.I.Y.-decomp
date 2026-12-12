@@ -4,6 +4,7 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define ReleaseTextKeyboardResources target_0203dc58
 #define AllocateTileBuffer target_02008d08
 #define SetControlPositionAndRefresh target_0200ef44
@@ -14,7 +15,7 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c94f4[], target_021a0af8[], target_020c1dbc[];
+extern u8 gScreens[], target_021a0af8[], target_020c1dbc[];
 extern MemberCallbackRecord target_020c1bf4[];
 void ReleaseTextKeyboardResources(u8 *), AllocateTileBuffer(u8 *, int),
     SetControlPositionAndRefresh(u8 *, int, int), SetSpriteAnimParams(u8 *, int, int, int),
@@ -29,7 +30,7 @@ struct Key {
 
 extern "C" void InitializeTextKeyboardControls(u8 *s) {
   ReleaseTextKeyboardResources(s);
-  *(int *)(target_020c94f4 + 0x34) = 1;
+  *(int *)(gScreens + 0x34) = 1;
   AllocateTileBuffer(target_021a0af8, 3);
   SetControlPositionAndRefresh(s + 0x8804, 0, -2);
   *(u8 **)(s + 0x885c) = s;

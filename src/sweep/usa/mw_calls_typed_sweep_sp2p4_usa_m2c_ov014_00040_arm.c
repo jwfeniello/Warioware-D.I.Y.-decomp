@@ -5,11 +5,14 @@
 #define RefreshRecordTabSlots ov014_021e1b2c_usa_m2c_sweep_sp2p4_byte
 #define DrawSceneEditTextLabels_021e1dd8 ov014_021e1dd8_usa_m2c_sweep_sp2p4_byte
 #define SetControlVisibility target_0200ea20
+#define gSaveManagerHigh target_021cad24
 #define SetAnimationActive target_0200ee2c
 #define MoveControlToControl target_0200ef78
 #define DrawSpriteText_0203753c target_0203753c
 #define DrawSpriteText_0203779c target_0203779c
 #define RefreshRecordTabControls_021e21d4 target_021e21d4
+#define gFont target_021a0a38
+#define gEditLock target_021a2c24
 #define IsRecordSlotUsed target_021e2330
 #define CountEmptyRecordSlots target_021e25a4
 /* NAMES END */
@@ -27,11 +30,11 @@ typedef s32 M2C_UNK;
  DrawSpriteText_0203779c();
  target_021e1b2c();
  RefreshRecordTabControls_021e21d4();
-extern M2C_UNK target_021a0a38;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gFont;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 target_021a2c10;
 extern s32 target_021a2c18;
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern s32 target_021a2c28;
 s32 IsRecordSlotUsed();
 s32 CountEmptyRecordSlots();
@@ -80,7 +83,7 @@ void RefreshRecordTabSlots(void *arg0) {
 
     switch (target_021a2c10) {
     case 0:
-        if (IsRecordSlotUsed(arg0, M2C_FIELD(&target_021cad24, M2C_UNK **, 0xB2C), target_021a2c28) == 0) {
+        if (IsRecordSlotUsed(arg0, M2C_FIELD(&gSaveManagerHigh, M2C_UNK **, 0xB2C), target_021a2c28) == 0) {
             var_r5 = 1;
         } else {
             var_r5 = 0;
@@ -94,7 +97,7 @@ void RefreshRecordTabSlots(void *arg0) {
         SetControlVisibility(((void *)arg0) + 0x344C, var_r1);
         SetControlVisibility(((void *)arg0) + 0x316C, var_r5);
         SetControlVisibility(((void *)arg0) + 0x32DC, var_r5);
-        if (target_021a2c24 != 1) {
+        if (gEditLock != 1) {
             var_r1_2 = 1;
         } else {
             var_r1_2 = 0;
@@ -122,9 +125,9 @@ void RefreshRecordTabSlots(void *arg0) {
 void DrawSceneEditTextLabels_021e1dd8(void *arg0) {
     void *temp_r4;
 
-    temp_r4 = M2C_FIELD(&target_021cad24, void **, 0xB2C);
+    temp_r4 = M2C_FIELD(&gSaveManagerHigh, void **, 0xB2C);
     M2C_FIELD(temp_r4, s8 *, 0x34) = 0;
-    DrawSpriteText_0203779c(((void *)arg0) + 0x4BCC, ((void *)temp_r4) + 0x1C, &target_021a0a38, 0x12, 2, 3);
+    DrawSpriteText_0203779c(((void *)arg0) + 0x4BCC, ((void *)temp_r4) + 0x1C, &gFont, 0x12, 2, 3);
     DrawSpriteText_0203753c(((void *)arg0) + 0x619C, ((void *)temp_r4) + 0x1C);
 }
 

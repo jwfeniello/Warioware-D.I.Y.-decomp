@@ -3,13 +3,14 @@
 #define ConstructSoundMenuControl_021de6f0 ov018_021de6f0_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructArrayElements target_020b5f70
+#define gNoCallback target_020bfc00
 #define DestructWidget_02012898 target_02012898
 #define InitSoundHandle target_02005b54
+#define ConstructMenuControlBase target_0200fe84
 #define ConstructMenuControlBaseB target_0200feb4
 #define ConstructWidgetList_02011758 target_02011758
 #define DestroySoundHandle target_02005b70
 #define DestructImageBuffer target_01ff81fc
-#define ConstructMenuControlBase target_0200fe84
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -17,7 +18,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
-extern MusicCallback target_020bfc00; /* empty callback */
+extern MusicCallback gNoCallback; /* empty callback */
 extern M2C_UNK target_02207e0c;
 s32 DestroySoundHandle(void *);
 s32 DestructWidget_02012898(void *);
@@ -50,7 +51,7 @@ MusicInstrumentPicker *ConstructSoundMenuControl_021de6f0(MusicInstrumentPicker 
     picker->instrument8275 = 0;
     picker->demoPlaying = 1;
     picker->demoStep = 0x10;
-    picker->onInstrumentSelect = target_020bfc00;
-    picker->onGroupSelect = target_020bfc00;
+    picker->onInstrumentSelect = gNoCallback;
+    picker->onGroupSelect = gNoCallback;
     return picker;
 }

@@ -3,6 +3,7 @@
 #define HandleButtonPressWithSound ov027_021df9f8_usa_m2c_records_members_sweep_sp2p4_natural_s
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -16,7 +17,7 @@ struct Data_func_ov027_021df9f8_arg0 {
     u32 field_d164;
     u8 field_d168;
 };
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 void PlaySoundEffect(void *, s32);
 void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 
@@ -31,7 +32,7 @@ void HandleButtonPressWithSound(struct Data_func_ov027_021df9f8_arg0 *arg0, void
         PlaySoundEffect(&arg0->padding_0[0x154] + 0xD000, 0x35);
         temp_r2 = arg0->field_d160 + 1;
         arg0->field_d164 = temp_r2;
-        if ((s32) temp_r2 >= (s32) M2C_FIELD(M2C_FIELD(&target_021cad24, void **, 0xB2C), u8 *, 0x102)) {
+        if ((s32) temp_r2 >= (s32) M2C_FIELD(M2C_FIELD(&gSaveManagerHigh, void **, 0xB2C), u8 *, 0x102)) {
             arg0->field_d164 = 0;
         }
         return;

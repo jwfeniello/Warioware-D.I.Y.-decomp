@@ -2,14 +2,19 @@
 #define ToggleEditorObjectPreview ov019_021eaa8c_usa_ToggleEditorObjectPreview
 #define UpdateEditorObjectAnimationRecord target_02032fd8
 #define ReadRuleBits target_0202d690
+#define gSaveManagerHigh target_021cad24
 #define ClampUnsigned_021e389c target_021e389c
 #define FillTileRect_02008ec0 target_02008ec0
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
-#define RandomRangeInclusive_01ff80b4 target_01ff80b4
 /* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
+#include "wwdiy/microgame_editor.h"
+
+/* The layout that gives the callback table its type: the scene's own
+ * control (Parent) sits at 0x38 = 56, so casting a scene member function
+ * to a member of the control adjusts `this` by 56. */
 struct Receiver {
   u8 base[56];
 };
@@ -18,67 +23,83 @@ struct Parent {
 };
 struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
-typedef void (Parent::*Binding)();
-struct View {
-  virtual void a();
-  virtual void b();
-  virtual void c();
-  virtual void update(int);
+typedef void (Parent::*Callback)();
+/* An EditorPanel seen through its vtable; slot 3 is called with 0 when a
+ * preview step restarts (meaning unknown). */
+struct PanelObject {
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void slot3(int);
 };
 extern "C" {
-extern Action target_0220b5e0[];
-extern u8 target_021cad24[], target_021a0b20[], target_01ffe200[];
-int ClampUnsigned_021e389c(int, int, int), ReadRuleBits(u8 *, int, int),
-    RandomRangeInclusive_01ff80b4(u8 *, int, int);
-void UpdateEditorObjectAnimationRecord(u8 *, u8 *, int),
+extern Action target_0220b5e0[];  /* the editor's member callbacks */
+extern u8 gSaveManagerHigh[];
+extern u8 target_021a0b20[];      /* a tile layer, probably on the sub screen */
+int ClampUnsigned_021e389c(int, int, int), ReadRuleBits(u8 *, int, int);
+void UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
     FillTileRect_02008ec0(u8 *, int, int, int, int, int),
-    SetEntryAnimation(u8 *, int, int), SetControlVisibility(u8 *, int);
+    SetEntryAnimation(EditorControl *, int, int), SetControlVisibility(EditorPanel *, int);
 }
 
-extern "C" void ToggleEditorObjectPreview(u8 *s) {
-  s32 mode;
-  u8 *game;
-  s32 image;
-  u8 visible;
+/* The game being edited (data_021cad24 + 0xB2C, CurrentGame). */
+#define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))
+/* Bits 12-15 of a condition and bits 4-7 of a win condition: the object
+ * the condition is about. */
+#define CONDITION_OBJECT_BIT 0xC
+#define WIN_CONDITION_OBJECT_BIT 4
 
-  if (*(s32 *)(s + 0xF7F4) >= 0x1E000) {
-    mode = *(s32 *)(s + 0x2B730);
-    switch (mode) {
-    case 0x18:
-      game = (*(u8 **)(target_021cad24 + 0xb2c));
+/* Preview step run from panelF7E8's onUpdate: every 30 ticks (20.12) it
+ * shows on spriteFD10 the object the item is about (state 24: the
+ * object of the condition being edited; 56: the selected object; 67: the
+ * object of the win condition being edited), clears the 24 x 16 tile
+ * area at (4, 7) of the layer, flips spriteFD10's switchOn and sets the
+ * animation of controlsF8C0[2] to match, shows panelF7E8, resets its
+ * time, makes callback 84 the next step and calls the panel's slot 3. */
+extern "C" void ToggleEditorObjectPreview(MicrogameEditor *editor) {
+  s32 state;
+  u8 *game;
+  s32 animation;
+  u8 on;
+
+  if (editor->panelF7E8.time >= 0x1E000) {
+    state = editor->state.current;
+    switch (state) {
+    case 24:
+      game = EDITED_GAME;
       UpdateEditorObjectAnimationRecord(
-          s + 0xFD10, game,
+          &editor->spriteFD10, game,
           ClampUnsigned_021e389c(
-              ReadRuleBits((s + 0x2B770 + (*(s32 *)(s + 0x2B7E8) * 8)), 0xC,
-                              4),
+              ReadRuleBits(editor->editingRule.conditions[editor->conditionIndex].bits,
+                           CONDITION_OBJECT_BIT, 4),
               0U, 0xEU));
       break;
-    case 0x38:
-      UpdateEditorObjectAnimationRecord(s + 0xFD10, (*(u8 **)(target_021cad24 + 0xb2c)),
-                      *(s32 *)(s + 0x2B768));
+    case 56:
+      UpdateEditorObjectAnimationRecord(&editor->spriteFD10, EDITED_GAME, editor->object);
       break;
-    case 0x43:
+    case 67:
       UpdateEditorObjectAnimationRecord(
-          s + 0xFD10, (*(u8 **)(target_021cad24 + 0xb2c)),
-          ReadRuleBits((s + 0x2B848 + *(s32 *)(s + 0x2B7E8)), 4, 4));
+          &editor->spriteFD10, EDITED_GAME,
+          ReadRuleBits(&editor->editingWinGroup.conditions[editor->conditionIndex].bits,
+                       WIN_CONDITION_OBJECT_BIT, 4));
       break;
     }
     FillTileRect_02008ec0(target_021a0b20, 4, 7, 0x18U, 0x10U, 0);
-    if (*(u8 *)(s + 0xFE11) == 0) {
-      visible = 1;
+    if (editor->spriteFD10.switchOn == 0) {
+      on = 1;
     } else {
-      visible = 0;
+      on = 0;
     }
-    *(u8 *)(s + 0xFE11) = visible;
-    if (!(visible & 0xFF)) {
-      image = 1;
+    editor->spriteFD10.switchOn = on;
+    if (!(on & 0xFF)) {
+      animation = 1;
     } else {
-      image = 0;
+      animation = 0;
     }
-    SetEntryAnimation(s + 0xFBA0, 0, image);
-    SetControlVisibility(s + 0xF7E8, 1);
-    *(s32 *)(s + 0xF7F4) = 0;
-    *(Binding *)(s + 0xf844) = static_cast<Binding>(target_0220b5e0[84]);
-    ((View *)(s + 0xf7e8))->update(0);
+    SetEntryAnimation(&editor->controlsF8C0[2], 0, animation);
+    SetControlVisibility(&editor->panelF7E8, 1);
+    editor->panelF7E8.time = 0;
+    *(Callback *)&editor->panelF7E8.onUpdate = static_cast<Callback>(target_0220b5e0[84]);
+    ((PanelObject *)&editor->panelF7E8)->slot3(0);
   }
 }

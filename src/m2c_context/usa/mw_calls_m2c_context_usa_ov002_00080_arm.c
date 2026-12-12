@@ -4,6 +4,7 @@
 #define SetScrollOffsetFromWidget ov002_021e5984_usa_context
 #define SetBgScrollFromControlX ov002_021e5358_usa_context
 #define SetBgScrollFromObjectPos ov002_021e53e0_usa_context
+#define gScreens target_020c94f4
 #define GetAbsoluteX target_0200eed4
 #define LoadScreenTilemap target_02009380
 #define GetAbsoluteY target_0200eeec
@@ -17,7 +18,7 @@ typedef s32 M2C_UNK;
 
  LoadTwoResources();
  LoadScreenTilemap();
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021f2568;
 extern M2C_UNK target_021f257c;
@@ -42,25 +43,25 @@ void LoadSceneBackgroundTilemap(void *arg0, s32 arg1) {
 }
 
 void SetScrollOffsetFromWidget(void *arg0, s32 arg1) {
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) | 8);
-    M2C_FIELD(&target_020c94f4, s32 *, 0xCC) = (s32) (0 - GetAbsoluteX((void *) arg1));
-    M2C_FIELD(&target_020c94f4, s32 *, 0xD0) = (s32) (0 - GetAbsoluteY((void *) arg1));
+    M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) | 8);
+    M2C_FIELD(&gScreens, s32 *, 0xCC) = (s32) (0 - GetAbsoluteX((void *) arg1));
+    M2C_FIELD(&gScreens, s32 *, 0xD0) = (s32) (0 - GetAbsoluteY((void *) arg1));
 }
 
 void SetBgScrollFromControlX(void *arg0, s32 arg1) {
-    M2C_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x138) | 2);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E4) = (s32) (0 - GetAbsoluteX((void *) arg1));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E8) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) | 2);
+    M2C_FIELD(&gScreens, s32 *, 0x1E4) = (s32) (0 - GetAbsoluteX((void *) arg1));
+    M2C_FIELD(&gScreens, s32 *, 0x1E8) = 0;
 }
 
 void SetBgScrollFromObjectPos(void *arg0, s32 arg1) {
     s32 temp_r2;
 
-    M2C_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x138) | 0xA);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E4) = (s32) (0 - GetAbsoluteX((void *) arg1));
+    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) | 0xA);
+    M2C_FIELD(&gScreens, s32 *, 0x1E4) = (s32) (0 - GetAbsoluteX((void *) arg1));
     temp_r2 = 0 - GetAbsoluteY((void *) arg1);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E8) = temp_r2;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F4) = (s32) M2C_FIELD(&target_020c94f4, s32 *, 0x1E4);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1F8) = temp_r2;
+    M2C_FIELD(&gScreens, s32 *, 0x1E8) = temp_r2;
+    M2C_FIELD(&gScreens, s32 *, 0x1F4) = (s32) M2C_FIELD(&gScreens, s32 *, 0x1E4);
+    M2C_FIELD(&gScreens, s32 *, 0x1F8) = temp_r2;
 }
 

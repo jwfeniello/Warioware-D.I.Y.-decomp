@@ -1,32 +1,30 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitEditorControlPositionAndHide ov017_021fb528_usa_point_update
+#define PressCopyOk ov017_021fb528_usa_point_update
 #define ActivateButtonAndPlaySound target_02037bd4
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/graphics_editor.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-
-extern M2C_UNK target_02205524;
+/* The object screen's callback table: pairs of words, a pointer to member
+ * function each. */
+extern GraphicsCallback target_02205524[];
 extern s32 ActivateButtonAndPlaySound();
 
-void InitEditorControlPositionAndHide(void *arg0, s32 arg1) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-    s32 temp_r1;
+#define CALLBACK_COMPLETE_COPY 101 /* CompleteObjectAnimationCopy */
 
-    outgoing_0 = 0;
-    ActivateButtonAndPlaySound((s32) arg0, (void *) arg1, 0U, 1, outgoing_0);
-    VOL_FIELD(arg0, s32 *, 0x44) = 0;
+/* Press handler of OK while a copy inside the object waits for its
+ * destination (table entry 77): presses the button, restarts the scene's
+ * timer and starts CompleteObjectAnimationCopy as the per-frame callback,
+ * with the scene busy. */
+void PressCopyOk(GraphicsObjectMenu *menu, GraphicsWidget *button) {
+    ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+    menu->controlTimer = 0;
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_02205524, s32 *, 0x328);
-        point.y = VOL_FIELD(&target_02205524, s32 *, 0x32C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x94)) = point;
+        GraphicsCallback callback = target_02205524[CALLBACK_COMPLETE_COPY];
+        callback.thisAdjust -= 0x70;
+        menu->updateCallback = callback;
     }
-    VOL_FIELD(arg0, u8 *, 0x58) = (u8) (VOL_FIELD(arg0, u8 *, 0x58) | 0x80);
+    menu->controlFlags |= GRAPHICS_SCENE_BUSY;
 }

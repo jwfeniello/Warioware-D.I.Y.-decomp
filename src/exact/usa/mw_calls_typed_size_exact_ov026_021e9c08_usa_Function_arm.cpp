@@ -3,9 +3,11 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define SetFrameTimeFixed target_021ec7dc
+#define gScreens target_020c94f4
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
 #define ShowSceneActorsAndBackgrounds target_021ebcac
+#define gPalettes target_021a0a6c
 #define IsSceneVariantSoundEnabled target_021e428c
 /* NAMES END */
 typedef unsigned int u32;
@@ -53,7 +55,7 @@ extern "C" void SetFrameTimeFixed(void *, void *);
 extern "C" void SetControlVisibility(void *, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" void ShowSceneActorsAndBackgrounds(void *);
-extern "C" Entry target_021a0a6c[];
+extern "C" Entry gPalettes[];
 extern "C" u8 target_021eda94[];
 extern "C" s16 target_021ec9dc[];
 extern "C" s16 target_021ec988[];
@@ -63,18 +65,18 @@ extern "C" s16 target_021eca0c[];
 extern "C" s16 target_021ec9e8[];
 extern "C" s16 target_021ec958[];
 extern "C" s16 target_021ec9a0[];
-extern "C" Flags target_020c94f4;
+extern "C" Flags gScreens;
 
 #define AT(o) ((u8 *)self + (o))
 #define ELEM(o, i) (&((Elem *)AT(o))[i])
 
 extern "C" void InitSceneActors(Scene *self)
 {
-    target_020c94f4.a &= ~1;
-    target_020c94f4.b &= ~1;
-    target_020c94f4.a |= 2;
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x14)], target_021eda94, 0);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x24)], target_021eda94, 0);
+    gScreens.a &= ~1;
+    gScreens.b &= ~1;
+    gScreens.a |= 2;
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021eda94, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021eda94, 0);
     if (IsSceneVariantSoundEnabled(self) == 0) {
         for (s32 i = 0; i < 4; i++) {
             Elem *p = &self->players[i];
@@ -102,7 +104,7 @@ extern "C" void InitSceneActors(Scene *self)
             SetFrameTimeFixed(self, p->label);
         }
         ShowSceneActorsAndBackgrounds(self);
-        target_020c94f4.a |= 2;
+        gScreens.a |= 2;
     } else {
         for (s32 i = 0; i < 4; i++) {
             if (self->tagged != 0)

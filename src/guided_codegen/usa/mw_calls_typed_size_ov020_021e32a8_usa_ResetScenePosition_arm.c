@@ -1,26 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetScenePosition ov020_021e32a8_usa_ResetScenePosition
+#define StartPlayIntro ov020_021e32a8_usa_ResetScenePosition
 /* NAMES END */
-typedef unsigned char u8;
-typedef struct {
-  int x, y;
-} Point;
-typedef struct {
-  Point positions[32];
-} ScenePositions;
-extern ScenePositions target_021e77e0;
-typedef struct SceneStepObject SceneStepObject;
-struct SceneStepObject {
-  void (**methods)(SceneStepObject *);
-};
-void ResetScenePosition(SceneStepObject *obj) {
-  u8 *self = (u8 *)obj;
-  *(int *)(self + 0x411e4) = 0;
-  *(int *)(self + 0x411e8) = 0;
-  {
-    Point p = {((ScenePositions *)&target_021e77e0)->positions[24].x,
-               ((ScenePositions *)&target_021e77e0)->positions[24].y - 112};
-    *(Point *)(self + 0x2760) = p;
-  }
-  obj->methods[44](obj);
+#include "wwdiy/microgame_play.h"
+
+/* MicrogamePlayScene::startIntro, the virtual slot this C source calls
+ * through the vtable. */
+#define PLAY_SLOT_START_INTRO 44
+typedef void (*PlaySlot)(MicrogamePlay *);
+
+/* Starts the intro: time 0, step PLAY_STEP_INTRO (which waits for
+ * introDone), and the scene's startIntro hook. Called by
+ * ConfigureSceneDisplay outside the set modes, and at the end of the set
+ * intro. */
+void StartPlayIntro(MicrogamePlay *play) {
+  play->time = 0;
+  play->previousTime = 0;
+  PLAY_SET_CALLBACK(play->stepList.step, PLAY_STEP_INTRO);
+  ((PlaySlot)play->vtable[PLAY_SLOT_START_INTRO])(play);
 }

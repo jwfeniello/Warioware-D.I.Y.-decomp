@@ -43,7 +43,7 @@ before them, so their area is a best guess.
 | hardware | `WIN0H+0x2` | 1 | 1 |
 | hardware | `WININ` | 1 | 1 |
 | hardware | `WINOUT` | 1 | 1 |
-| routine | `DrawTextDefaultFont` | 30 | 10 |
+| routine | `NNS_G2dCharCanvasInitForBG` | 30 | 10 |
 | routine | `NNS_G2dCharCanvasInitForOBJ1D` | 21 | 10 |
 | routine | `NNSi_G2dTextCanvasDrawText` | 14 | 7 |
 | routine | `NNS_G2dMapScrToCharText` | 11 | 5 |
@@ -152,8 +152,8 @@ before them, so their area is a best guess.
 | routine | `MemClear` | 47 | 12 |
 | routine | `MemCopy32` | 37 | 5 |
 | routine | `MemFill32` | 30 | 4 |
-| routine | `MemFill32_0209561c` | 25 | 5 |
-| routine | `RegisterGraphicsResourceData` | 15 | 3 |
+| routine | `MI_CpuFill8` | 25 | 5 |
+| routine | `MI_UncompressLZ8` | 15 | 3 |
 | routine | `MemCopyBytes` | 12 | 1 |
 | routine | `Copy32` | 8 | 3 |
 | routine | `MemMove` | 6 | 1 |

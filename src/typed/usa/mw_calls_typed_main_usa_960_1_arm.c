@@ -15,7 +15,7 @@
 #define FreeTextStringBuffer target_0200c05c
 #define ResetMessageScrollState target_02045c94
 #define CopyClampedBufferRange target_01ff8488
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define ResetWidgetSubObjects target_02044530
 #define ComputeMessageScrollPosition target_02045c58
 /* NAMES END */
@@ -33,7 +33,7 @@ extern void * DestructImageBuffer();
 extern void * FreeTextStringBuffer();
 extern void * ResetMessageScrollState();
 extern void CopyClampedBufferRange();
-extern void CopyTilesWithDefault();
+extern void QueueCanvasToVram();
 extern void ResetWidgetSubObjects();
 extern void ComputeMessageScrollPosition();
 extern void DestroyArray();
@@ -70,7 +70,7 @@ void  CopyRecordPreviewTiles(void *a1, int a2)
   {
     v4 = GetSubBufferPtr(a2);
     CopyClampedBufferRange((char *)a1 + 272, 0, v4, 0, 3072);
-    CopyTilesWithDefault((char *)a1 + 272, *((u32 *)a1 + 54), 21504);
+    QueueCanvasToVram((char *)a1 + 272, *((u32 *)a1 + 54), 21504);
   }
 }
 

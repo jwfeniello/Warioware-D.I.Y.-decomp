@@ -3,12 +3,13 @@
 #define GetTiledPixelAddress_0200811c target_0200811c
 #define GetOffset100 target_02031490
 #define SetCanvasPixel target_01ff89bc
+#define gSaveManagerHigh target_021cad24
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define DrawScaledObjectFrame target_0202ce24
-#define DrawGlyphWithDefault target_01ff8724
+#define CopyCanvasToVram target_01ff8724
 #define GetSpriteTileNumber target_0200aa84
 #define GetRuleFrameEntry target_021e1a2c
 #define CopyObjectFrameTilesToCanvas target_0202cf38
@@ -22,12 +23,12 @@ struct Frame {
   short x, y, w, h;
 };
 extern "C" {
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 void ConstructImageBuffer(Canvas *), DestructImageBuffer(Canvas *),
-    InitCanvasSurface(Canvas *, int, int), FillBufferRange(Canvas *, int),
+    InitCanvasSurface(Canvas *, int, int), FillCanvas(Canvas *, int),
     DrawScaledObjectFrame(u8 *, Canvas *, int, int, int, int, int, int, int, int),
     target_021e16e8(u8 *, u8 *, Canvas *, int, int, int, int, int),
-    DrawGlyphWithDefault(Canvas *, int, int);
+    CopyCanvasToVram(Canvas *, int, int);
 int GetSpriteTileNumber(u8 *);
 }
 extern "C" {

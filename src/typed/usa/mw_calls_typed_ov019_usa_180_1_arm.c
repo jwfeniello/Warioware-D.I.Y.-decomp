@@ -1,28 +1,32 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetEditorDragCursor ov019_022011e0_usa_typed
-#define SetAnimationActive target_0200ee2c
+#define ResetEditorStageControls ov019_022011e0_usa_typed
 #define LoadEditorBufferedTilemap target_021f825c
+#define SetAnimationActive target_0200ee2c
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 
 extern void SetAnimationActive();
 extern void LoadEditorBufferedTilemap();
 
-void  ResetEditorDragCursor(void *a1, int a2)
+/* Deactivates sceneControlC84, clears CONTROL_ENABLED on toolbar controls
+ * 3 and 9-14, sets halfWidth/halfHeight of areaControl to (128, 96), then
+ * reloads the buffered tilemap, with tile graphic 0 when `drawGraphic` is
+ * set (LoadEditorBufferedTilemap). */
+void ResetEditorStageControls(MicrogameEditor *editor, int drawGraphic)
 {
-  SetAnimationActive((char *)a1 + 3204, 0);
-  *((u8 *)a1 + 12100) &= ~1u;
-  *((u8 *)a1 + 14308) &= ~1u;
-  *((u8 *)a1 + 15044) &= ~1u;
-  *((u8 *)a1 + 15412) &= ~1u;
-  *((u8 *)a1 + 15780) &= ~1u;
-  *((u8 *)a1 + 16148) &= ~1u;
-  *((u8 *)a1 + 14676) &= ~1u;
-  *((u16 *)a1 + 64281) = 128;
-  *((u16 *)a1 + 64282) = 96;
-  LoadEditorBufferedTilemap((int)a1, a2);
+  SetAnimationActive(&editor->sceneControlC84, 0);
+  editor->controls2AC8[3].inputFlags &= ~CONTROL_ENABLED;
+  editor->controls2AC8[9].inputFlags &= ~CONTROL_ENABLED;
+  editor->controls2AC8[11].inputFlags &= ~CONTROL_ENABLED;
+  editor->controls2AC8[12].inputFlags &= ~CONTROL_ENABLED;
+  editor->controls2AC8[13].inputFlags &= ~CONTROL_ENABLED;
+  editor->controls2AC8[14].inputFlags &= ~CONTROL_ENABLED;
+  editor->controls2AC8[10].inputFlags &= ~CONTROL_ENABLED;
+  editor->areaControl.halfWidth = 128;
+  editor->areaControl.halfHeight = 96;
+  LoadEditorBufferedTilemap((int)editor, drawGraphic);
 }
-

@@ -1,16 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AreAllStatusesCompleteFirst main_0202a260_usa_game_accessor
+#define AreAllSecondaryEntriesComplete main_0202a260_usa_game_accessor
+#define gMenuEntryCounts target_020c0df0
 /* NAMES END */
-struct StatusBlock { unsigned char reserved[0xa94]; unsigned char status[]; };
-struct StatusLimits { int first; int reserved[2]; int second; };
-extern const struct StatusLimits target_020c0df0;
+#include "wwdiy/save.h"
 
-int AreAllStatusesCompleteFirst(const struct StatusBlock *block) {
+#define MenuEntryCounts gMenuEntryCounts  /* {32, 8, 4, 16}: MENU_* indexes */
+extern const int MenuEntryCounts[4];
+
+/* Returns 1 when every secondary menu entry (MENU_SECONDARY_TOTAL of them)
+ * is complete. */
+int AreAllSecondaryEntriesComplete(const SaveRecord *save) {
     int index;
-    int count = target_020c0df0.first;
+    int count = MenuEntryCounts[MENU_SECONDARY_TOTAL];
 
     for (index = 0; index < count; ++index) {
-        if (block->status[index] != 3) return 0;
+        if (save->entryStatusSecondary[index] != ENTRY_COMPLETE) return 0;
     }
     return 1;
 }

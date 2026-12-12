@@ -1,15 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowScriptChoice main_0204cac4_usa_ShowScriptChoice
+#define gNoCallback target_020bfc00
 #define DynamicCast target_020b6384
 #define gMessageBank target_021a2760
-#define DrawPromptWindowFrame target_021ea640
+#define LoadUpperScoreBackground target_021ea640
 #define OpenScriptTextWindow target_021ebde8
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ResolveScriptVariableOperandU8 target_0204c6d4
 #define JumpToScriptLabel target_02034f04
-#define ConfigureScoreTouchRegion target_021ea214
+#define ConfigureScoreWindow target_021ea214
 #define ConfigurePromptActions_02038290 target_02038290
 #define ConfigurePromptActions_02038340 target_02038340
 #define ConfigurePromptWindow_02038514 target_02038514
@@ -21,12 +22,12 @@
 extern "C" {
 extern u8 target_021cc99c[], target_020c27c8[], target_020c2840[],
     target_020c165c[], gMessageBank[];
-void DrawPromptWindowFrame(u8 *), OpenScriptTextWindow(u8 *, int),
-    SetSoundEditorPanelFlags_021e6f48(u8 *, int), ConfigureScoreTouchRegion(u8 *);
+void LoadUpperScoreBackground(u8 *), OpenScriptTextWindow(u8 *, int),
+    SetSoundEditorPanelFlags_021e6f48(u8 *, int), ConfigureScoreWindow(u8 *);
 const char *GetMessageString(u8 *, int);
 void SizePromptToText(u8 *, u8 *, const char *, int, int, int, int, int);
 void ConfigurePromptWindow_02038514(u8 *, MemberCallbackRecord, MemberCallbackRecord);
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 void ScriptCmdCastObject(u8 *);
 }
 extern "C" {
@@ -50,7 +51,7 @@ extern "C" int ShowScriptChoice(u8 *script) {
       if (object)
         object = DynamicCast(object, target_020c0544, target_020c27c8, -1);
       if (object) {
-        DrawPromptWindowFrame(object);
+        LoadUpperScoreBackground(object);
         OpenScriptTextWindow(object, 0);
         SetSoundEditorPanelFlags_021e6f48(object, 1);
       }
@@ -74,7 +75,7 @@ extern "C" int ShowScriptChoice(u8 *script) {
           SizePromptToText(object, *(u8 **)(script + 0x110), text,
                           *(unsigned short *)(script + 0xd8), 1, 11, 12, 20);
           ConfigurePromptActions_02038290(object, 0, target_020c22b4, target_020c2294[1],
-                          target_020bfc00, target_020bfc00, target_020bfc00);
+                          gNoCallback, gNoCallback, gNoCallback);
           break;
         }
         case 24: {
@@ -82,8 +83,8 @@ extern "C" int ShowScriptChoice(u8 *script) {
           SizePromptToText(object, *(u8 **)(script + 0x110), text,
                           *(unsigned short *)(script + 0xd8), 1, 11, 12, 40);
           ConfigurePromptActions_02038340(object, 0, target_020c22a4, target_020c2294[3],
-                          target_020c2294[0], target_020bfc00, target_020bfc00,
-                          target_020bfc00);
+                          target_020c2294[0], gNoCallback, gNoCallback,
+                          gNoCallback);
           break;
         }
         }
@@ -120,8 +121,8 @@ extern "C" int ShowScriptChoice(u8 *script) {
     if (object)
       object = DynamicCast(object, target_020c0544, target_020c27c8, -1);
     if (object) {
-      ConfigureScoreTouchRegion(object);
-      DrawPromptWindowFrame(object);
+      ConfigureScoreWindow(object);
+      LoadUpperScoreBackground(object);
       OpenScriptTextWindow(object, 1);
       SetSoundEditorPanelFlags_021e6f48(object, 0);
     }

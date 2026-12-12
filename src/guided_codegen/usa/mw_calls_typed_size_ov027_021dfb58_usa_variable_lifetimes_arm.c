@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleProfileSliderDrag ov027_021dfb58_usa_variable_lifetimes
+#define gTouchInput target_020c97d8
 #define _s32_div_f target_020b3f68
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
@@ -27,7 +28,7 @@ struct Data_func_ov027_021dfb58_arg1 {
     u16 field_14;
 };
 
-extern struct Data_GetTouchPosition_arg0 target_020c97d8;
+extern struct Data_GetTouchPosition_arg0 gTouchInput;
 s32 _s32_div_f(s32, s32);
 u16 * GetTouchPosition(struct Data_GetTouchPosition_arg0 *);
 void PlaySoundEffect(void *, s32);
@@ -39,7 +40,7 @@ void HandleProfileSliderDrag(struct Data_func_ov027_021dfb58_arg0 *arg0, struct 
     u32 temp_r3;
     u32 temp_r5;
 
-    var_r4 = arg0->field_d18c + (*GetTouchPosition(&target_020c97d8) - arg0->field_d184);
+    var_r4 = arg0->field_d18c + (*GetTouchPosition(&gTouchInput) - arg0->field_d184);
     if (var_r4 > 0xEE) {
         var_r4 = 0xEE;
     }

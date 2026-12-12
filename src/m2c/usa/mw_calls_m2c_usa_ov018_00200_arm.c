@@ -12,11 +12,12 @@
 #define SetControlVisibility target_0200ea20
 #define RestoreSoundControlGrid target_021f1d08
 #define SetAnimationActive target_0200ee2c
+#define RestoreSavedTrackVolumes target_021f4d60
+#define RestoreSavedTrackPans target_021f4dac
+#define RestoreSavedTrackInstruments target_021f4df8
 #define SetSoundEditorPanelVisibilityWide_021f7428 target_021f7428
 #define HideElementAtD4C target_0203984c
-#define ApplySoundPatternFirstValues target_021f4d60
-#define ApplySoundPatternSecondValues target_021f4dac
-#define ApplySoundPatternThirdValues target_021f4df8
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -28,11 +29,11 @@ typedef unsigned char u8;
  SetPromptTextImmediate();
  HideElementAtD4C();
  RestoreSoundControlGrid();
- ApplySoundPatternFirstValues();
- ApplySoundPatternSecondValues();
- ApplySoundPatternThirdValues();
+ RestoreSavedTrackVolumes();
+ RestoreSavedTrackPans();
+ RestoreSavedTrackInstruments();
  SetSoundEditorPanelVisibilityWide_021f7428();
-extern s32 target_020c94f4[];
+extern s32 gScreens[];
 extern s32 gMessageBank;
 extern u8 target_021a2b75;
 s32 GetMessageString();
@@ -42,17 +43,17 @@ void CallWithFlagTrue_021f3264(ArrangementScene *scene) {
     SetSoundEditorPanelVisibilityWide_021f7428(scene, 1);
 }
 
-/* Applies ApplySoundPatternFirstValues to the picker track, restores the
+/* Applies RestoreSavedTrackVolumes to the picker track, restores the
  * control grid and shows message 0x130053. */
 void ApplyFirstSoundPatternAndPrompt(ArrangementScene *scene) {
-    ApplySoundPatternFirstValues(scene, (u8) scene->pickerTrack);
+    RestoreSavedTrackVolumes(scene, (u8) scene->pickerTrack);
     RestoreSoundControlGrid(scene);
     SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130053));
 }
 
-/* The same with ApplySoundPatternSecondValues and message 0x130006. */
+/* The same with RestoreSavedTrackPans and message 0x130006. */
 void ApplySecondSoundPatternAndPrompt(ArrangementScene *scene) {
-    ApplySoundPatternSecondValues(scene, (u8) scene->pickerTrack);
+    RestoreSavedTrackPans(scene, (u8) scene->pickerTrack);
     RestoreSoundControlGrid(scene);
     SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130006));
 }
@@ -63,7 +64,7 @@ void ApplySecondSoundPatternAndPrompt(ArrangementScene *scene) {
  * the global at 020c94f4. */
 void ShowSoundEditorControls(ArrangementScene *scene) {
     SetControlVisibility(&scene->widgetList, 1);
-    target_020c94f4[4] = 0x17;
+    gScreens[4] = 0x17;
     SetAnimationActive(scene->object0C84, 1);
     SetControlVisibility(&scene->widgetsC724[0], 1);
     SetAnimationActive(&scene->widgetsC724[1], 1);
@@ -79,12 +80,12 @@ void CallWithFlagTrue_021f32dc(ArrangementScene *scene) {
 }
 
 /* Turns off the scene's element at 0xD4C (the call passes no argument; r0
- * still holds `scene`), applies ApplySoundPatternThirdValues to the picker
+ * still holds `scene`), applies RestoreSavedTrackInstruments to the picker
  * track, restores the control grid and shows message 0x130041 for the rhythm
  * track or 0x130040 otherwise. */
 void RefreshSoundPatternPrompt(ArrangementScene *scene) {
     HideElementAtD4C();
-    ApplySoundPatternThirdValues(scene, (u8) scene->pickerTrack);
+    RestoreSavedTrackInstruments(scene, (u8) scene->pickerTrack);
     RestoreSoundControlGrid(scene);
     if (scene->pickerTrack == MUSIC_RHYTHM_TRACK) {
         SetPromptTextImmediate(scene, GetMessageString(&gMessageBank, 0x130041));

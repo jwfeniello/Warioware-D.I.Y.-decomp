@@ -1,15 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenCategorySelectionScreen ov008_021dfd6c_usa_OpenCategorySelectionScreen
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define SetAnimationActive target_0200ee2c
 #define EnableButtonAndRefresh target_0200e47c
 #define LoadScreenTilemap target_02009380
 #define SetEntryAnimation target_02011960
+#define gPalettes target_021a0a6c
+#define gSaveManager target_021a2d24
 #define SetControlPositionAndRefresh target_0200ef44
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
 #define gMessageBank target_021a2760
-#define DestructSceneBase target_02003b50
+#define gSubBg1 target_021a0b34
+#define gBgLayers target_021a0ad0
+#define gSaveManagerHigh target_021cad24
+#define gNoCallback target_020bfc00
+#define ResetScreenSettings target_02003b50
 #define CheckFileExistsWhenIdle target_0200604c
 #define StartScreenFadeOnce target_02005f30
 #define CommitSaveWithWorkerSync target_0202c25c
@@ -32,28 +39,28 @@ struct Pair {
   int words[2];
 };
 extern "C" {
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021e5da8[];
 extern u8 target_020ca010[];
 extern u8 target_021a0b48[];
 extern u8 target_021e63d0[];
 extern u8 gMessageBank[];
-extern u8 target_021a0b34[];
+extern u8 gSubBg1[];
 extern u8 target_021e5da6[];
-extern u8 target_021a0ad0[];
-extern u8 target_021cad24[];
-extern u8 target_021a2d24[];
+extern u8 gBgLayers[];
+extern u8 gSaveManagerHigh[];
+extern u8 gSaveManager[];
 extern u8 target_021a0b20[];
 extern u8 target_021e63f0[];
 extern u8 target_021e6400[];
-extern u8 target_020bfc00[];
+extern u8 gNoCallback[];
 extern u8 target_021e63a4[];
 extern u8 target_021e6410[];
 extern u8 target_021e63b0[];
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_0219f010[];
 extern int target_021a2c34;
-void DestructSceneBase(u8 *);
+void ResetScreenSettings(u8 *);
 void LoadScreenTilemap(u8 *, u8 *, int, int);
 void SetAnimationActive(u8 *, int);
 void CheckFileExistsWhenIdle(u8 *, int);
@@ -83,32 +90,32 @@ extern "C" void OpenCategorySelectionScreen(u8 *s) {
   s32 temp_r3_2;
   s32 var_r3;
 
-  if (*(u8 *)(target_021cad24 + 0xB08) != 0) {
-    CommitSaveWithWorkerSync(target_021a2d24);
+  if (*(u8 *)(gSaveManagerHigh + 0xB08) != 0) {
+    CommitSaveWithWorkerSync(gSaveManager);
   }
-  DestructSceneBase(target_020c94f4);
-  *(s32 *)(target_020c94f4 + 0x10) = 0x11;
-  *(s32 *)(target_020c94f4 + 0x138) = 0x17;
-  *(s32 *)(target_020c94f4 + 0x14C) = 1;
-  *(s32 *)(target_020c94f4 + 0x158) = 4;
-  *(s32 *)(target_020c94f4 + 0x170) = 1;
-  *(s32 *)(target_020c94f4 + 0x18C) = 2;
-  *(s32 *)(target_020c94f4 + 0x190) = 1;
-  *(s32 *)(target_020c94f4 + 0x194) = 0;
-  *(s32 *)(target_020c94f4 + 0x1E8) = 8;
-  ApplyDisplaySettings(target_020c94f4);
+  ResetScreenSettings(gScreens);
+  *(s32 *)(gScreens + 0x10) = 0x11;
+  *(s32 *)(gScreens + 0x138) = 0x17;
+  *(s32 *)(gScreens + 0x14C) = 1;
+  *(s32 *)(gScreens + 0x158) = 4;
+  *(s32 *)(gScreens + 0x170) = 1;
+  *(s32 *)(gScreens + 0x18C) = 2;
+  *(s32 *)(gScreens + 0x190) = 1;
+  *(s32 *)(gScreens + 0x194) = 0;
+  *(s32 *)(gScreens + 0x1E8) = 8;
+  ApplyDisplaySettings(gScreens);
   LoadTwoResources(target_021e63a4);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + target_021a0a6c,
+  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes,
                   target_021e63b0, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + target_021a0a6c,
+  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes,
                   target_021e63b0, 0);
   LoadCharacterGraphicsFile(0x34, target_021e63d0, 0, 1);
-  LoadScreenTilemap(target_021a0ad0, target_021e63f0, 0, 0);
+  LoadScreenTilemap(gBgLayers, target_021e63f0, 0, 0);
   LoadScreenTilemap(target_021a0b20, target_021e6400, 0, 0);
   LoadScreenTilemap(target_021a0b48, target_021e6410, 0, 0);
-  FillTilemapRange(target_021a0b34, 0U);
+  FillTilemapRange(gSubBg1, 0U);
   LoadBgPaletteSlot(0x25, 0);
-  u8 *save = target_021a2d24;
+  u8 *save = gSaveManager;
   for (; target_021a2c34 < 3; ++target_021a2c34) {
     if ((save + target_021a2c34)[0x6b6])
       break;
@@ -144,7 +151,7 @@ extern "C" void OpenCategorySelectionScreen(u8 *s) {
   SetControlVisibility(s + 0x2EB84, 0);
   SetControlVisibility(s + 0x2F7DC, 0);
   ShowControlWithParams(s + 0x2FA44, 1, 0x10, 1, 1U);
-  *(Pair *)(s + 0x2faf8) = *(Pair *)target_020bfc00;
+  *(Pair *)(s + 0x2faf8) = *(Pair *)gNoCallback;
   CheckFileExistsWhenIdle(target_020ca010, 0x15);
   if (IsStorageFlag2Clear() != 0) {
     StartScreenFadeOnce(target_020ca010, 0x150);

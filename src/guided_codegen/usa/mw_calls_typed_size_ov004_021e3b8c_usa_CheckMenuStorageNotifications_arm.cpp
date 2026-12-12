@@ -2,16 +2,21 @@
 #define CheckMenuStorageNotifications ov004_021e3b8c_usa_CheckMenuStorageNotifications
 #define GetSceneRecordProgress target_0202a4b4
 #define CountMenuStorageEntries target_0202a29c
+#define gSaveManager target_021a2d24
+#define gNoCallback target_020bfc00
 #define HasStorageNotification target_0202a328
 #define UnlockNextEntryRow target_02029f7c
 #define CountCompletedGroupsOfFour target_021e3e34
 #define UnlockNextAlternateRow target_0202a0d0
-#define AreAllStatusesCompleteFirst target_0202a260
+#define AreAllSecondaryEntriesComplete target_0202a260
 #define ReadMenuSlotStates target_021e375c
-#define AreAllStatusesCompleteSecond target_0202a224
+#define AreAllPrimaryEntriesComplete target_0202a224
 #define GetMenuSlotNotificationState target_021e37e4
 #define HideControlAndRefresh target_02045e50
 #define SetMenuControlsVisibility target_020463c0
+#define gPalettes target_021a0a6c
+#define gBgLayers target_021a0ad0
+#define gSaveManagerHigh target_021cad24
 #define LoadTwoResources target_0200136c
 #define ReleaseWidgetBuffers target_0203b2e8
 #define LoadSceneResourceDefault target_02007a58
@@ -24,6 +29,8 @@
 #define CommitSaveWithWorkerSync target_0202c25c
 #define ShowMenuTransitionMessage target_021e4cbc
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gTouchInput target_020c97d8
+#define gEditLock target_021a2c24
 #define RequestSceneMode target_02002298
 #define LoadSaveRecordToBuffer target_0202be60
 #define PlaySoundEffect target_02005ba4
@@ -47,9 +54,9 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
 extern "C" {
 extern Action target_021eb480[];
-extern u8 target_021f0db8[], target_021a0a6c[], target_021f0e5c[],
-    target_021f0e84[], target_021a0ad0[], target_021a2b73, target_021a2b5d,
-    target_021a2d24[], target_021cad24[];
+extern u8 target_021f0db8[], gPalettes[], target_021f0e5c[],
+    target_021f0e84[], gBgLayers[], target_021a2b73, target_021a2b5d,
+    gSaveManager[], gSaveManagerHigh[];
 void LoadTwoResources(u8 *), ReleaseWidgetBuffers(u8 *),
     LoadSceneResourceDefault(u8 *, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
     LoadTileResourceAt(u8 *, int, u8 *), SetWidgetListVisibility(u8 *, int),
@@ -59,9 +66,9 @@ void LoadTwoResources(u8 *), ReleaseWidgetBuffers(u8 *),
 int GetSpriteShapeSizeIndex(int), GetSceneRecordProgress(u8 *, int, int);
 }
 extern "C" {
-extern u8 target_020c97d8[], target_021a5d24[], target_021a4d24[];
+extern u8 gTouchInput[], target_021a5d24[], target_021a4d24[];
 extern short target_021a2b76;
-extern int target_021a2c24;
+extern int gEditLock;
 void RequestSceneMode(u8 *, int), LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int),
     PlaySoundEffect(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
     MoveSpriteToObjectPos(u8 *, u8 *, int, int), SetupMenuSlotSprite(u8 *, int, int),
@@ -70,11 +77,11 @@ short GetSceneSelectionIndex_021ea560(u8 *, int), GetSceneSelectionIndex_021ea4b
     GetMenuSlotValue(u8 *);
 }
 extern "C" {
-extern Callback target_020bfc00;
+extern Callback gNoCallback;
 extern short target_020c0b5a, target_021a2b7e;
 int CountMenuStorageEntries(u8 *, int), HasStorageNotification(u8 *), UnlockNextEntryRow(u8 *),
-    CountCompletedGroupsOfFour(u8 *), UnlockNextAlternateRow(u8 *), AreAllStatusesCompleteFirst(u8 *);
-void ReadMenuSlotStates(u8 *), AreAllStatusesCompleteSecond(u8 *), GetMenuSlotNotificationState(u8 *),
+    CountCompletedGroupsOfFour(u8 *), UnlockNextAlternateRow(u8 *), AreAllSecondaryEntriesComplete(u8 *);
+void ReadMenuSlotStates(u8 *), AreAllPrimaryEntriesComplete(u8 *), GetMenuSlotNotificationState(u8 *),
     HideControlAndRefresh(u8 *), SetMenuControlsVisibility(u8 *, int, int, int);
 }
 #define MSG (*(int *)(s + 0x2b50))
@@ -83,7 +90,7 @@ void ReadMenuSlotStates(u8 *), AreAllStatusesCompleteSecond(u8 *), GetMenuSlotNo
 
 extern "C" void CheckMenuStorageNotifications(u8 *s,
                                                                  int mode) {
-  u8 *save = target_021a2d24;
+  u8 *save = gSaveManager;
   switch (mode) {
   case 0:
     if (s[0x2b48]) {
@@ -118,13 +125,13 @@ extern "C" void CheckMenuStorageNotifications(u8 *s,
       MSG = 9;
       ReadMenuSlotStates(s);
     } else if (!(FLAGS & 512))
-      AreAllStatusesCompleteSecond(save);
+      AreAllPrimaryEntriesComplete(save);
     break;
   case 5:
     if (UnlockNextAlternateRow(save)) {
       MSG = 10;
       GetMenuSlotNotificationState(s);
-    } else if (!(FLAGS & 1024) && AreAllStatusesCompleteFirst(save))
+    } else if (!(FLAGS & 1024) && AreAllSecondaryEntriesComplete(save))
       MSG = 11;
     break;
   }
@@ -132,7 +139,7 @@ extern "C" void CheckMenuStorageNotifications(u8 *s,
     return;
   HideControlAndRefresh(s + 0x3bb8);
   *(Parent **)(s + 0x3c10) = (Parent *)(Scene *)s;
-  *(Callback *)(s + 0x3c6c) = target_020bfc00;
+  *(Callback *)(s + 0x3c6c) = gNoCallback;
   s[0x3c80] &= ~4;
   SetMenuControlsVisibility(s + 0x3bb8, 1, 16, -1);
   s[0x58] |= 128;

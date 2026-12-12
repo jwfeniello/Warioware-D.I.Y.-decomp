@@ -1,10 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateStageEndingSprites ov023_021e9218_usa_AnimateStageEndingSprites
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define SetAnimationIfChanged target_0200aa6c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LinearInterpolate target_0200c4b8
-#define ApplySpriteIfEnabled target_02005b84
+#define gPalettes target_021a0a6c
+#define PlaySoundIfEnabled target_02005b84
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneResourceMemory target_0200b1c0
 #define ApplyStageBackgroundCue target_021edba4
@@ -20,16 +22,16 @@ typedef short s16;
 typedef int s32;
 typedef unsigned u32;
 extern "C" {
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021ee708[];
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_021a0b70[];
 extern u8 target_02215d3c[];
 extern u8 target_021ee4c8[];
 extern u8 target_021eeb1c[];
 extern u8 target_021ee264[];
 extern u8 target_021f0d50[];
-void ApplySpriteIfEnabled(u8 *, int), SetAnimationIfChanged(u8 *, int),
+void PlaySoundIfEnabled(u8 *, int), SetAnimationIfChanged(u8 *, int),
     SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
     LoadPaletteFromBuffer(u8 *, u8 *, int),
     LoadSceneResourceMemory(u8 *, int, u8 *, int, int),
@@ -51,7 +53,7 @@ extern "C" int AnimateStageEndingSprites(u8 *s, int time) {
   frame = time >> 0xC;
   brightness = 0;
   if ((*(u8 *)(s + 0x4501C) == 0) && (frame >= 0x349)) {
-    ApplySpriteIfEnabled((s + 0x411C8), 0x1E1);
+    PlaySoundIfEnabled((s + 0x411C8), 0x1E1);
     *(u8 *)(s + 0x4501C) = 1U;
   }
   phase = *(u32 *)(s + 0x45780);
@@ -75,15 +77,15 @@ extern "C" int AnimateStageEndingSprites(u8 *s, int time) {
       }
     }
     if ((frame >= 0xFA) && (frame <= 0x14E)) {
-      *(s32 *)(target_020c94f4 + 0xC4) =
+      *(s32 *)(gScreens + 0xC4) =
           InterpolateQuadratic(frame, 0xFA, 0x14E, 0, 0x80);
     }
     if ((frame >= 0x14F) && (frame <= 0x1A1)) {
-      *(s32 *)(target_020c94f4 + 0xC4) =
+      *(s32 *)(gScreens + 0xC4) =
           StartInterpolationReversed(frame, 0x14f, 0x1a1, 128, 256);
     }
-    *(s16 *)(s + 0x451D4) = (s16)(0x1AB - *(s32 *)(target_020c94f4 + 0xC4));
-    *(s16 *)(s + 0x454B4) = (s16)(0x1A8 - *(s32 *)(target_020c94f4 + 0xC4));
+    *(s16 *)(s + 0x451D4) = (s16)(0x1AB - *(s32 *)(gScreens + 0xC4));
+    *(s16 *)(s + 0x454B4) = (s16)(0x1A8 - *(s32 *)(gScreens + 0xC4));
     if (frame >= 0x1D6) {
       SetAnimationIfChanged(s + 0x45568, 5);
       SetControlVisibility(s + 0x454A0, 1);
@@ -134,7 +136,7 @@ extern "C" int AnimateStageEndingSprites(u8 *s, int time) {
     break;
   case 1:
     if (frame > 0x23A) {
-      *(s32 *)(target_020c94f4 + 0xC4) = 0;
+      *(s32 *)(gScreens + 0xC4) = 0;
       SetSpriteAnimationIndex(s + 0x45288, 6);
       *(s16 *)(s + 0x451D4) = 0x4F;
       *(s16 *)(s + 0x451D6) = 0x62;
@@ -165,7 +167,7 @@ extern "C" int AnimateStageEndingSprites(u8 *s, int time) {
       SetControlVisibility(s + 0x451C0, 0);
       SetControlVisibility(s + 0x45330, 0);
       SetControlVisibility(s + 0x45610, 0);
-      LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x18)) + target_021a0a6c),
+      LoadPaletteFromBuffer(((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                       target_021f0d50, 0);
       LoadSceneResourceMemory(target_021a0b70, 0x10, target_02215d3c, 0, 1U);
       SetControlVisibility(s + 0x44E94, 1);
@@ -189,12 +191,12 @@ extern "C" int AnimateStageEndingSprites(u8 *s, int time) {
   if (brightness < -0x10) {
     brightness = -0x10;
   }
-  *(s32 *)(target_020c94f4 + 0x118) = 2;
-  *(s32 *)(target_020c94f4 + 0x11C) = 0x16;
-  *(s32 *)(target_020c94f4 + 0x12C) = brightness;
-  *(s32 *)(target_020c94f4 + 0x240) = 2;
-  *(s32 *)(target_020c94f4 + 0x244) = 0x16;
-  *(s32 *)(target_020c94f4 + 0x254) = brightness;
+  *(s32 *)(gScreens + 0x118) = 2;
+  *(s32 *)(gScreens + 0x11C) = 0x16;
+  *(s32 *)(gScreens + 0x12C) = brightness;
+  *(s32 *)(gScreens + 0x240) = 2;
+  *(s32 *)(gScreens + 0x244) = 0x16;
+  *(s32 *)(gScreens + 0x254) = brightness;
   if (frame > 0x438) {
     return 1;
   }

@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetWidgetHighlightState main_02040604_usa_angr
 #define DynamicCast target_020b6384
+#define gNoCallback target_020bfc00
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -28,7 +29,7 @@ typedef struct PairTable {
 extern st_2040604_0 *DynamicCast();
 extern int target_020c0544;
 extern int target_020c0588;
-extern Pair target_020bfc00;
+extern Pair gNoCallback;
 extern PairTable target_020c1bf4;
 
 void ResetWidgetHighlightState(unsigned int a0, st_2040604_0 *a1)
@@ -39,6 +40,6 @@ void ResetWidgetHighlightState(unsigned int a0, st_2040604_0 *a1)
     if (a1)
         v0 = DynamicCast(v0, &target_020c0544, &target_020c0588, -0x1);
     v0->field_164 &= ~0xc00;
-    a1->field_b4 = target_020bfc00;
+    a1->field_b4 = gNoCallback;
     a1->field_5c = target_020c1bf4.entry_48;
 }

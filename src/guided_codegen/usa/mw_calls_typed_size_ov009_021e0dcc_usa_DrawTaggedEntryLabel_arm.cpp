@@ -2,7 +2,8 @@
 #define DrawTaggedEntryLabel ov009_021e0dcc_usa_DrawTaggedEntryLabel
 #define InitCanvasSurface target_01ff82f0
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
-#define SetRect_0203734c target_0203734c
+#define NNS_G2dTextCanvasInit target_0203734c
+#define gFont target_021a0a38
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define HandleResourceChunk1AAlt target_0200bd84
@@ -16,8 +17,8 @@ struct LabelTagState {
 extern "C" {
 void InitCanvasSurface(u8 *, int, int),
     NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int),
-    SetRect_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
-extern u8 target_021a0a38[], gMessageBank[], target_021a58d5[];
+    NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
+extern u8 gFont[], gMessageBank[], target_021a58d5[];
 const char *GetMessageString(u8 *, int);
 void HandleResourceChunk1AAlt(unsigned short, TagCallbackInfo *),
     DrawOrientedTaggedText(TextCanvas *, int, int, int, const char *, TagCallback,
@@ -31,7 +32,7 @@ extern "C" void DrawTaggedEntryLabel(u8 *scene, int index) {
   InitCanvasSurface(scene + 0x2568 + index * 40, 20, 2);
   NNS_G2dCharCanvasInitForOBJ1D(&chars, *(u8 **)(scene + index * 40 + 0x256c), 20, 2, 4);
   chars.methods->clear(&chars, 0);
-  SetRect_0203734c(&canvas, &chars, target_021a0a38, 0, 1);
+  NNS_G2dTextCanvasInit(&canvas, &chars, gFont, 0, 1);
   const char *text = GetMessageString(gMessageBank, 0x210400 + index);
   DrawOrientedTaggedText(&canvas, 0, 4, 1, text, HandleResourceChunk1AAlt, &tag);
   int value = (short)tag.index;

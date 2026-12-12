@@ -16,11 +16,12 @@
 #define DestructTextKeyboardScene target_0203d70c
 #define DestructResourceWidgetBase target_0204094c
 #define FreeTextStringBuffer target_0200c05c
-#define DestructSceneControlBaseMembers target_0203553c
+#define DestructSceneBase target_0203553c
 #define ConstructTransferChannelA target_021defa8
 #define ConstructTransferChannelB target_021defd8
 #define DestroyTransferChannelMembers target_021dfb78
 #define ShutdownTransferScene target_021e0900
+#define gNoCallback target_020bfc00
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -34,7 +35,7 @@ typedef struct { u32 word[2]; } Copy2;
 M2C_UNK ** DestructWidgetList_02011b80(M2C_UNK **);
 M2C_UNK ** DestructTextKeyboardScene(M2C_UNK **);
 M2C_UNK ** DestructResourceWidgetBase(M2C_UNK **);
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02206464;
 extern M2C_UNK target_02206e84;
 extern M2C_UNK target_02206ee4;
@@ -47,7 +48,7 @@ s32 DestructWidget_0203d6e4(void *);
 void * DestructImageBuffer(void *);
 void * DestructImageBufferC(void *);
 void * FreeTextStringBuffer(void *);
-void * DestructSceneControlBaseMembers(void *, void *);
+void * DestructSceneBase(void *, void *);
 void * ConstructTransferChannelA(void *);
 void * ConstructTransferChannelB(void *);
 void * DestroyTransferChannelMembers(void *);
@@ -58,7 +59,7 @@ void ShutdownTransferScene(void *);
 void * ConstructTransferPanelState(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0) = 0;
     M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, Copy2 *, 0x4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x4) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     ConstructTransferChannelA(arg0 + 0xC);
     ConstructTransferChannelB(arg0 + 0x58);
     ConstructTransferChannelA(arg0 + 0x98);
@@ -178,7 +179,7 @@ void * DestructTransferScene(void *arg0) {
     DestroyArray(arg0 + 0x27DC, 7, 0x170, DestructWidget_02012898);
     DestructWidgetList_02011b80(arg0 + 0x2704);
     DestructWidgetList_02011b80(arg0 + 0x262C);
-    DestructSceneControlBaseMembers(arg0, &target_02206464);
+    DestructSceneBase(arg0, &target_02206464);
     return arg0;
 }
 
@@ -292,7 +293,7 @@ void * DeletingDestructTransferScene(void *arg0) {
     DestroyArray(arg0 + 0x27DC, 7, 0x170, DestructWidget_02012898);
     DestructWidgetList_02011b80(arg0 + 0x2704);
     DestructWidgetList_02011b80(arg0 + 0x262C);
-    DestructSceneControlBaseMembers(arg0, &target_02206464);
+    DestructSceneBase(arg0, &target_02206464);
     OperatorDelete_02002878(arg0);
     return arg0;
 }

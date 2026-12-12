@@ -5,27 +5,42 @@
 #define LoadEditorPanelTilemap_021f7c94 target_021f7c94
 #define SnapWidgetToAbsolutePosition target_0200ef04
 /* NAMES END */
-#include "src/guided_codegen/usa/ov019_editor_panel.h"
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-void LoadEditorPanelTiles_Surface25A0(u8 *, int, int, int, int);
-void LoadEditorPanelTilemap_021f7c94(u8 *);
-void SnapWidgetToAbsolutePosition(u8 *);
-void StartWidgetMotionDefault(u8 *, int, int, int, int, int);
+extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int row, int rows);
+void LoadEditorPanelTilemap_021f7c94(MicrogameEditor *);
+void SnapWidgetToAbsolutePosition(EditorPanel *);
+/* Adds a key frame to a motion record: at frame `time` the control is at
+ * (x, y). The last argument is probably the easing. */
+void StartWidgetMotionDefault(unsigned char *motion, int time, int, int x, int y, int);
 }
-extern "C" void AnimateEditorPanel(u8 *editor) {
-  LoadEditorPanelTiles_Surface25A0(editor, 23, 1, *(int *)(editor + 0x2b858) + 11, 21);
+/* A callback taken from the table is made a member of the scene control
+ * at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */
+#define THIS_ADJUSTMENT 112
+#define PANEL_LOWERED_CALLBACK 30
+
+/* Loads 21 rows of list tiles from listScroll + 11 and the panel tilemap,
+ * stops previewPanel taking touches and slides it from where it is to
+ * (-12, y) by frame 8, then down to (-12, 56) by frame 16; onFinish
+ * becomes callback 30 and pad2B854 is flipped. */
+extern "C" void AnimateEditorPanel(MicrogameEditor *editor) {
+  LoadEditorPanelTiles_Surface25A0(editor, 23, 1, editor->listScroll + 11, 21);
   LoadEditorPanelTilemap_021f7c94(editor);
-  editor[0xec2c] &= ~1;
-  SnapWidgetToAbsolutePosition(editor + 0xec00);
-  short y = *(short *)(editor + 0xec3a);
-  StartWidgetMotionDefault(editor + 0xec24, 0, -1, *(short *)(editor + 0xec38), y, 4);
-  StartWidgetMotionDefault(editor + 0xec24, 8, -1, -12, y, 4);
-  StartWidgetMotionDefault(editor + 0xec24, 16, -1, -12, 56, 0);
-  StartWidgetMotionDefault(editor + 0xec24, 28, -1, -12, 56, 0);
+  editor->previewPanel.inputFlags &= ~CONTROL_ENABLED;
+  SnapWidgetToAbsolutePosition(&editor->previewPanel);
+  short y = editor->previewPanel.originY;
+  StartWidgetMotionDefault(editor->previewPanel.animation, 0, -1, editor->previewPanel.originX, y, 4);
+  StartWidgetMotionDefault(editor->previewPanel.animation, 8, -1, -12, y, 4);
+  StartWidgetMotionDefault(editor->previewPanel.animation, 16, -1, -12, 56, 0);
+  StartWidgetMotionDefault(editor->previewPanel.animation, 28, -1, -12, 56, 0);
   {
-    MemberCallbackRecord p = {target_0220b5e0[30].functionAddress,
-                              target_0220b5e0[30].encodedThisAdjustment - 112};
-    *(MemberCallbackRecord *)(editor + 0xecb4) = p;
+    MemberCallbackRecord p = {
+        target_0220b5e0[PANEL_LOWERED_CALLBACK].functionAddress,
+        target_0220b5e0[PANEL_LOWERED_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
+    *(MemberCallbackRecord *)&editor->previewPanel.onFinish = p;
   }
-  editor[0x2b854] = !editor[0x2b854];
+  editor->pad2B854 = !(u8)editor->pad2B854;
 }

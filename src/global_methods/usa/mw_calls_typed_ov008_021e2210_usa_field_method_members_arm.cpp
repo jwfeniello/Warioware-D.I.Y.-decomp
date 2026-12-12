@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitRecordScenePrompt ov008_021e2210_usa_field_method_members
 #define LoadScreenTilemap target_02009380
+#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DestructImageBufferC target_02008c44
@@ -21,7 +22,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 
 extern "C" M2C_UNK target_021a0b48;
-extern "C" s32 target_021a0ad0;
+extern "C" s32 gBgLayers;
 extern "C" s32 gMessageBank;
 extern "C" s32 target_021e63a4;
 extern "C" s32 target_021e6434;
@@ -66,7 +67,7 @@ extern "C" void InitRecordScenePrompt(void *arg0) {
     owner->field_2fb20 = 0;
     owner->member_2fb50.method_0200ea20((s32)(0));
     LoadTwoResources(&target_021e63a4);
-    LoadScreenTilemap(&target_021a0ad0, &target_021e6514, 0, 0);
+    LoadScreenTilemap(&gBgLayers, &target_021e6514, 0, 0);
     ConstructSceneControlBase(&sp0);
     LoadScreenTilemap(&sp0, &target_021e6434, 0, 0);
     CopyTilemap(&target_021a0b48, 4, 4, &sp0);

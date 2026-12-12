@@ -1,8 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChooseCreationMenuDestination ov012_021e6b84_usa_ChooseCreationMenuDestination
 #define RequestSceneMode target_02002298
+#define gGraphicsObjectExisted target_021a2c68
 #define IsObjectSlotUsed target_02030964
+#define gSaveManagerHigh target_021cad24
 #define gMusicEditSong target_021a2c50
+#define gGraphicsEditTarget target_021a2c94
+#define gGraphicsMenuObject target_021a2c64
+#define gEditLock target_021a2c24
+#define gGraphicsMenuAnimation target_021a2ba0
 #define gMusicEditPatternIndex target_021a2bac
 #define ClearBackgroundBuffer target_0202ea58
 #define CreateMicrogameObject target_0202ea98
@@ -12,9 +18,9 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern struct { u8 pad[0xb2c]; u8 *p; } target_021cad24;
+extern struct { u8 pad[0xb2c]; u8 *p; } gSaveManagerHigh;
 extern u8 target_0219f0e3, *target_021cb850, *target_021a2be8, *gMusicEditSong, *target_021a2c4c;
-extern int target_021a2ca8, target_021a2c94, target_021a2c68, target_021a2c64, target_021a2c24, target_021a2ba0, gMusicEditPatternIndex, target_021a2c40, target_020c0b60;
+extern int target_021a2ca8, gGraphicsEditTarget, gGraphicsObjectExisted, gGraphicsMenuObject, gEditLock, gGraphicsMenuAnimation, gMusicEditPatternIndex, target_021a2c40, target_020c0b60;
 void RequestSceneMode(u8 *, int), ClearBackgroundBuffer(u8 *), CreateMicrogameObject(u8 *, int, int), ResetCreationPreviewControls(u8 *, u8 *), ClearEntryFlag(u8 *, int);
 int IsObjectSlotUsed(u8 *, int);
 unsigned short GetFreeObjectTileCount(u8 *);
@@ -27,20 +33,20 @@ extern "C" void ChooseCreationMenuDestination(u8 *scene) {
   case 0:
     if (!target_021a2ca8) {
       RequestSceneMode(*(u8 **)(scene + 16), 11);
-      target_021a2c94 = 0;
-      ClearBackgroundBuffer(target_021cad24.p);
+      gGraphicsEditTarget = 0;
+      ClearBackgroundBuffer(gSaveManagerHigh.p);
     } else {
       u8 **save = &target_021cb850;
       if (IsObjectSlotUsed(*save, target_021a2ca8 - 1) || GetFreeObjectTileCount(*save)) {
         RequestSceneMode(*(u8 **)(scene + 16), 14);
         if (IsObjectSlotUsed(*save, target_021a2ca8 - 1)) {
-          target_021a2c68 = 1;
+          gGraphicsObjectExisted = 1;
         } else {
           CreateMicrogameObject(*save, target_021a2ca8 - 1, 0);
-          target_021a2c68 = 0;
+          gGraphicsObjectExisted = 0;
         }
-        target_021a2c64 = target_021a2ca8 - 1;
-        target_021a2ba0 = -(target_021a2c24 == 1);
+        gGraphicsMenuObject = target_021a2ca8 - 1;
+        gGraphicsMenuAnimation = -(gEditLock == 1);
       }
     }
     break;

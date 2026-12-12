@@ -1,36 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEditorObjectAnimation ov019_021e8bb4_usa_SelectEditorObjectAnimation
-#define SetEditorControlByIndex target_02206510
-#define GetObjectAnimationByte16 target_02031458
-#define GetObjectAnimationByte15 target_020310a4
+#define IsRuleItemLocked target_02206510
+#define GetObjectArtFrameCount target_02031458
+#define GetObjectArtRate target_020310a4
 #define MoveSpriteToObjectPos target_0200f144
 #define RefreshEditorFrameButtons target_022042d4
 #define PlaySoundEffect target_02005ba4
 #define ResetEditorIdleTimer target_02039d3c
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;
-int SetEditorControlByIndex(u8 *, int, int, int), GetObjectAnimationByte16(u8 *, int, int),
-    GetObjectAnimationByte15(u8 *, int, int);
-void MoveSpriteToObjectPos(u8 *, u8 *, int, int), RefreshEditorFrameButtons(u8 *, int),
-    PlaySoundEffect(u8 *, int), ResetEditorIdleTimer(u8 *);
+extern u8 *target_021cb850;  /* the game being edited (CurrentGame) */
+int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item),
+    GetObjectArtFrameCount(u8 *game, int object, int art), GetObjectArtRate(u8 *game, int object, int art);
+void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
+    RefreshEditorFrameButtons(MicrogameEditor *, int), PlaySoundEffect(void *, int),
+    ResetEditorIdleTimer(MicrogameEditor *);
 }
 
-extern "C" void SelectEditorObjectAnimation(u8 *s, u8 *w) {
-  if (SetEditorControlByIndex(s, *(int *)(s + 0x2b768), *(int *)(s + 0x2b76c),
-                      *(int *)(s + 0x2b808)))
+/* Art buttons have ids 20 + art (artButtons[20 + art]); [32] is the cursor. */
+#define ART_BUTTON_FIRST_ID 20
+#define ART_CURSOR artButtons[32]
+
+/* Touch handler of an art button while setting up a rule item: unless the
+ * item is locked (IsRuleItemLocked returns 1), and only when the
+ * selected object's art has byte 0x16 of its entry set (probably its frame
+ * count), makes it chosenArt, sets artSpeed to byte 0x15 of the entry (its speed),
+ * moves the art cursor to the button, clears CONTROL_ENABLED on
+ * controlsFF00[2] and [3], refreshes the frame buttons, plays sound 14 and
+ * resets the idle timer. */
+extern "C" void SelectEditorObjectAnimation(MicrogameEditor *editor, EditorControl *button) {
+  if (IsRuleItemLocked(editor, editor->object, editor->rule, editor->item))
     return;
-  int anim = w[0xbc] - 20;
-  u8 **data = &target_021cb850;
-  if (GetObjectAnimationByte16(*data, *(int *)(s + 0x2b768), anim) <= 0)
+  int art = button->id - ART_BUTTON_FIRST_ID;
+  u8 **game = &target_021cb850;
+  if (GetObjectArtFrameCount(*game, editor->object, art) <= 0)
     return;
-  *(int *)(s + 0x2b818) = anim;
-  *(int *)(s + 0x2b7fc) = GetObjectAnimationByte15(*data, *(int *)(s + 0x2b768), anim);
-  MoveSpriteToObjectPos(s + 0x1b3a8, w, 8, 4);
-  s[0x1020c] &= ~1;
-  s[0x1037c] &= ~1;
-  RefreshEditorFrameButtons(s, 0);
-  PlaySoundEffect(s + 0x29d8, 14);
-  ResetEditorIdleTimer(s);
+  editor->chosenArt = art;
+  editor->artSpeed = GetObjectArtRate(*game, editor->object, art);
+  MoveSpriteToObjectPos(&editor->ART_CURSOR, button, 8, 4);
+  editor->controlsFF00[2].inputFlags &= ~CONTROL_ENABLED;
+  editor->controlsFF00[3].inputFlags &= ~CONTROL_ENABLED;
+  RefreshEditorFrameButtons(editor, 0);
+  PlaySoundEffect(editor->soundEffects, 14);
+  ResetEditorIdleTimer(editor);
 }

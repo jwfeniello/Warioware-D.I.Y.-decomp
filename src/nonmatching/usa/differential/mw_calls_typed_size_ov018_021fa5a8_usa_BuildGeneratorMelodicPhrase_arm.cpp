@@ -2,6 +2,7 @@
 #define BuildGeneratorMelodicPhrase ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase
 #define GetScaleNotePitch target_021fad88
 #define GetScaleDegreeForPitch target_021fadf0
+#define gRandom target_01ffe200
 #define NextMicrogameRandomValue target_01ff8024
 #define ChooseGeneratorChordTone target_021faf94
 #define ComputeOctaveShiftTowardPitch target_021fac44
@@ -46,7 +47,7 @@ struct Generator {
 
 extern "C" {
 extern const s8 target_02200504[][7];
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 u32 NextMicrogameRandomValue(void *rng);
 s8 ChooseGeneratorChordTone(Generator *s, Chord chord, int previous, int last);
 int GetScaleDegreeForPitch(Generator *s, int note);
@@ -136,7 +137,7 @@ extern "C" int BuildGeneratorMelodicPhrase(Generator *s, Chord chord, u32 length
         }
 
         if (found != 0) {
-            int index = chosen[NextMicrogameRandomValue(target_01ffe200) % (u32)found];
+            int index = chosen[NextMicrogameRandomValue(gRandom) % (u32)found];
             int oct = OCTAVE(FRAG(index));
             for (int j = 1; j < FRAG(index)->count; j++) {
                 int n = oct + (shift + GetScaleNotePitch(s, base, FRAG(index)->degrees[j]));

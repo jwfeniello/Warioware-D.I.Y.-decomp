@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetRecordScreenModeControls ov020_021e4354_usa_embedded_dispatch
+#define TogglePlayPause ov020_021e4354_usa_embedded_dispatch
 #define SetControlVisibility target_0200ea20
 #define ReleaseHandleAlt target_0208c2dc
 #define PlaySoundEffect target_02005ba4
@@ -10,112 +10,92 @@
 #define WakeThreadLocked target_020934dc
 #define PlaySoundEffectAlt target_02005bb0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_play.h"
 
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_WakeThreadIfNotDone_arg0 {
-    u8 padding_0[100];
-    u32 field_64;
-};
-struct Data_OS_IsThreadTerminated_arg0 {
-    u8 padding_0[100];
-    u32 field_64;
-};
-struct Data_WakeThreadLocked_arg0 {
-    u8 padding_0[100];
-    u32 field_64;
-};
-struct Data_func_ov020_021e4354_arg0_field0 {
-    u8 padding_0[304];
-    u32 field_130;
-    u32 field_134;
-};
-struct Data_func_ov020_021e4354_arg0 {
-    struct Data_func_ov020_021e4354_arg0_field0 * field_0;
-    u8 padding_4[266708];
-    u8 field_411d8;
-    u8 padding_411d9[3];
-    u32 field_411dc;
-    u32 field_411e0;
-};
-extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_021a0a6c;
-extern M2C_UNK target_021a2b3c;
-extern u32 target_021a2c38;
-extern "C" s32 WakeThreadIfNotDone(struct Data_WakeThreadIfNotDone_arg0 *);
-extern "C" s32 OS_IsThreadTerminated(struct Data_OS_IsThreadTerminated_arg0 *);
-extern "C" s32 WakeThreadLocked(struct Data_WakeThreadLocked_arg0 *);
-extern "C" void PlaySoundEffect(void *, s32);
-extern "C" void PlaySoundEffectAlt(void *, s32);
-extern "C" void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-extern "C" void NNS_SndPlayerStopSeqByPlayerNo(s32, s32);
-extern "C" void ReleaseHandleAlt(u32 *, s32);
+/* data_021a2b3c, the object InitLidCallbacks gets at start-up. */
+extern unsigned char target_021a2b3c[];
+extern "C" int WakeThreadIfNotDone(void *thread);
+extern "C" int OS_IsThreadTerminated(void *thread);
+extern "C" int WakeThreadLocked(void *thread);
+extern "C" void PlaySoundEffect(void *, int);
+extern "C" void PlaySoundEffectAlt(void *, int);
+extern "C" void SetControlVisibility(void *, int);
+extern "C" void NNS_SndPlayerStopSeqByPlayerNo(int player, int frames);
+extern "C" void ReleaseHandleAlt(void *, int);
 
-struct CallTable76 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int method9(); virtual int method10(); virtual int method11(); virtual int method12(); virtual int method13(); virtual int method14(); virtual int method15(); virtual int method16(); virtual int method17(); virtual int method18(); virtual int method19(); virtual int method20(); virtual int method21(); virtual int method22(); virtual int method23(); virtual int method24(); virtual int method25(); virtual int method26(); virtual int method27(); virtual int method28(); virtual int method29(); virtual int method30(); virtual int method31(); virtual int method32(); virtual int method33(); virtual int method34(); virtual int method35(); virtual int method36(); virtual int method37(); virtual int method38(); virtual int method39(); virtual int method40(); virtual int method41(); virtual int method42(); virtual int method43(); virtual int method44(); virtual int method45(); virtual int method46(); virtual int method47(); virtual int method48(); virtual int method49(); virtual int method50(); virtual int method51(); virtual int method52(); virtual int method53(); virtual int method54(); virtual int method55(); virtual int method56(); virtual int method57(); virtual int method58(); virtual int method59(); virtual int method60(); virtual int method61(); virtual int method62(); virtual int method63(); virtual int method64(); virtual int method65(); virtual int method66(); virtual int method67(); virtual int method68(); virtual int method69(); virtual int method70(); virtual int method71(); virtual int method72(); virtual int method73(); virtual int method74(); virtual int method75(); virtual int method76(); };
-struct CallTable77 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int method9(); virtual int method10(); virtual int method11(); virtual int method12(); virtual int method13(); virtual int method14(); virtual int method15(); virtual int method16(); virtual int method17(); virtual int method18(); virtual int method19(); virtual int method20(); virtual int method21(); virtual int method22(); virtual int method23(); virtual int method24(); virtual int method25(); virtual int method26(); virtual int method27(); virtual int method28(); virtual int method29(); virtual int method30(); virtual int method31(); virtual int method32(); virtual int method33(); virtual int method34(); virtual int method35(); virtual int method36(); virtual int method37(); virtual int method38(); virtual int method39(); virtual int method40(); virtual int method41(); virtual int method42(); virtual int method43(); virtual int method44(); virtual int method45(); virtual int method46(); virtual int method47(); virtual int method48(); virtual int method49(); virtual int method50(); virtual int method51(); virtual int method52(); virtual int method53(); virtual int method54(); virtual int method55(); virtual int method56(); virtual int method57(); virtual int method58(); virtual int method59(); virtual int method60(); virtual int method61(); virtual int method62(); virtual int method63(); virtual int method64(); virtual int method65(); virtual int method66(); virtual int method67(); virtual int method68(); virtual int method69(); virtual int method70(); virtual int method71(); virtual int method72(); virtual int method73(); virtual int method74(); virtual int method75(); virtual int method76(); virtual int method77(); };
-extern "C" void SetRecordScreenModeControls(struct Data_func_ov020_021e4354_arg0 *arg0) {
-    s32 var_r6;
-    s32 var_r1;
+/* Byte 5 of data_021a2b3c, bit 6: cleared while paused (meaning unknown;
+ * CommitSceneProgress sets it too). */
+#define LID_STATE_BYTE 5
+#define LID_STATE_PLAYING 0x40
+/* Effect sounds of the pause and the resume. */
+#define PAUSE_SOUND 0x20
+#define RESUME_SOUND 0x1F
+/* Sequence players stopped on pause: 11-14 and 15. */
+#define PAUSE_STOP_PLAYER_FIRST 11
+#define PAUSE_STOP_PLAYERS 4
+#define PAUSE_STOP_PLAYER_LAST 15
+/* Backdrop colours (BGR555): black while paused, white otherwise. */
+#define BACKDROP_PAUSED 0
+#define BACKDROP_PLAYING 0x7FFF
 
-    if (target_021a2c38 == 6) {
+/* Toggles the pause (not in PLAY_MODE_UNTIL_WON). Pausing wakes the
+ * scene's thread, hides the step list, list2C2C and the round buttons,
+ * shows the pause menu, keeps the screens' layers and shows only sprites,
+ * stops the display's sounds and sequence players 11-15, pauses both music
+ * players, plays the pause sound, calls onPause, turns both backdrops
+ * black and clears the lid flag. Resuming undoes it in the same order with
+ * the resume sound and onResume. */
+extern "C" void TogglePlayPause(MicrogamePlayScene *scene) {
+    MicrogamePlay *play = PLAY(scene);
+    int player;
+    int paused;
+
+    if (gPlayMode == PLAY_MODE_UNTIL_WON) {
         return;
     }
-    if (arg0->field_411d8 == 0) {
-        var_r1 = 1;
-    } else {
-        var_r1 = 0;
-    }
-    arg0->field_411d8 = var_r1;
-    if (var_r1 & 0xFF) {
-        if (OS_IsThreadTerminated((struct Data_OS_IsThreadTerminated_arg0 *) (&arg0->padding_4[0x228] + 0x41000)) == 0) {
-            WakeThreadLocked((struct Data_WakeThreadLocked_arg0 *) (&arg0->padding_4[0x228] + 0x41000));
+    paused = !play->paused;
+    play->paused = paused;
+    /* Tests the byte stored: a plain `if (paused)` compiles differently. */
+    if (paused & 0xFF) {
+        if (OS_IsThreadTerminated(play->thread) == 0) {
+            WakeThreadLocked(play->thread);
         }
-        WakeThreadIfNotDone((struct Data_WakeThreadIfNotDone_arg0 *) (&arg0->padding_4[0x228] + 0x41000));
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_4[0x28] + 0x2C00), 0);
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_4[0x300] + 0x2400), 0);
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_4[0x38] + 0x7000), 0);
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_4[0x280] + 0x6400), 1);
-        arg0->field_411dc = M2C_FIELD(&target_020c94f4, u32 *, 0x10);
-        arg0->field_411e0 = M2C_FIELD(&target_020c94f4, u32 *, 0x138);
-        M2C_FIELD(&target_020c94f4, u32 *, 0x10) = 0x10U;
-        M2C_FIELD(&target_020c94f4, u32 *, 0x138) = 0x10U;
-        PlaySoundEffectAlt(&arg0->padding_4[0x408F0], 0);
-        var_r6 = 0;
+        WakeThreadIfNotDone(play->thread);
+        SetControlVisibility(&play->list2C2C, 0);
+        SetControlVisibility(&play->stepList, 0);
+        SetControlVisibility(&play->list703C, 0);
+        SetControlVisibility(&play->pauseMenu, 1);
+        play->savedLayers[SCREEN_MAIN] = gScreens[SCREEN_MAIN].layers;
+        play->savedLayers[SCREEN_SUB] = gScreens[SCREEN_SUB].layers;
+        gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_OBJ;
+        gScreens[SCREEN_SUB].layers = SCREEN_LAYER_OBJ;
+        PlaySoundEffectAlt(play->display + PLAY_DISPLAY_SOUND, 0);
+        player = 0;
         do {
-            NNS_SndPlayerStopSeqByPlayerNo(var_r6 + 0xB, 0);
-            var_r6 += 1;
-        } while (var_r6 < 4);
-        NNS_SndPlayerStopSeqByPlayerNo(0xF, 0);
-        ReleaseHandleAlt((u32 *) (&arg0->padding_4[0x1C4] + 0x41000), 1);
-        ReleaseHandleAlt((u32 *) (&arg0->padding_4[0x1CC] + 0x41000), 1);
-        PlaySoundEffect(&arg0->padding_4[0x11BC] + 0x40000, 0x20);
-        ((CallTable76 *)((u8 *)arg0 + 0x0))->method76();
-        *M2C_FIELD(&target_021a0a6c, s16 **, 4) = 0;
-        *M2C_FIELD(&target_021a0a6c, s16 **, 0x1C) = 0;
-        M2C_FIELD(&target_021a2b3c, u8 *, 5) = (u8) (M2C_FIELD(&target_021a2b3c, u8 *, 5) & ~0x40);
+            NNS_SndPlayerStopSeqByPlayerNo(player + PAUSE_STOP_PLAYER_FIRST, 0);
+            player += 1;
+        } while (player < PAUSE_STOP_PLAYERS);
+        NNS_SndPlayerStopSeqByPlayerNo(PAUSE_STOP_PLAYER_LAST, 0);
+        ReleaseHandleAlt(play->music, 1);
+        ReleaseHandleAlt(play->music2, 1);
+        PlaySoundEffect(play->effectSounds, PAUSE_SOUND);
+        scene->onPause();
+        gPalettes[PALETTE_MAIN_BG].colors[PALETTE_BACKDROP] = BACKDROP_PAUSED;
+        gPalettes[PALETTE_SUB_BG].colors[PALETTE_BACKDROP] = BACKDROP_PAUSED;
+        target_021a2b3c[LID_STATE_BYTE] = (unsigned char) (target_021a2b3c[LID_STATE_BYTE] & ~LID_STATE_PLAYING);
         return;
     }
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_4[0x28] + 0x2C00), 1);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_4[0x300] + 0x2400), 1);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_4[0x38] + 0x7000), 1);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_4[0x280] + 0x6400), 0);
-    M2C_FIELD(&target_020c94f4, u32 *, 0x10) = (u32) arg0->field_411dc;
-    M2C_FIELD(&target_020c94f4, u32 *, 0x138) = (u32) arg0->field_411e0;
-    void * call_value_50_0 = (void *)(&arg0->padding_4[0x11BC] + 0x40000);
-    ReleaseHandleAlt((u32 *) (&arg0->padding_4[0x1C4] + 0x41000), 0);
-    ReleaseHandleAlt((u32 *) (&arg0->padding_4[0x1CC] + 0x41000), 0);
-    PlaySoundEffect(call_value_50_0, 0x1F);
-    ((CallTable77 *)((u8 *)arg0 + 0x0))->method77();
-    *M2C_FIELD(&target_021a0a6c, s16 **, 4) = 0x7FFF;
-    *M2C_FIELD(&target_021a0a6c, s16 **, 0x1C) = 0x7FFF;
-    M2C_FIELD(&target_021a2b3c, u8 *, 5) = (u8) (M2C_FIELD(&target_021a2b3c, u8 *, 5) | 0x40);
+    SetControlVisibility(&play->list2C2C, 1);
+    SetControlVisibility(&play->stepList, 1);
+    SetControlVisibility(&play->list703C, 1);
+    SetControlVisibility(&play->pauseMenu, 0);
+    gScreens[SCREEN_MAIN].layers = play->savedLayers[SCREEN_MAIN];
+    gScreens[SCREEN_SUB].layers = play->savedLayers[SCREEN_SUB];
+    ReleaseHandleAlt(play->music, 0);
+    ReleaseHandleAlt(play->music2, 0);
+    PlaySoundEffect(play->effectSounds, RESUME_SOUND);
+    scene->onResume();
+    gPalettes[PALETTE_MAIN_BG].colors[PALETTE_BACKDROP] = BACKDROP_PLAYING;
+    gPalettes[PALETTE_SUB_BG].colors[PALETTE_BACKDROP] = BACKDROP_PLAYING;
+    target_021a2b3c[LID_STATE_BYTE] = (unsigned char) (target_021a2b3c[LID_STATE_BYTE] | LID_STATE_PLAYING);
 }

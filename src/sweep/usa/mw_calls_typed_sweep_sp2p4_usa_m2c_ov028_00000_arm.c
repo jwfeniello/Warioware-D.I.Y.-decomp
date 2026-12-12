@@ -20,7 +20,7 @@
 #define ConstructListControl target_02011f90
 #define InitWidgetArray target_0201683c
 #define GetTransferContext_020263b8 target_020263b8
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ResetSceneAndApplySprite target_021df3c4
 #define GetTransferContext_020263a8 target_020263a8
@@ -48,7 +48,7 @@ typedef s32 M2C_UNK;
  DestructWidget_02012898();
  InitWidgetArray();
  GetTransferContext_020263b8();
- ConstructSceneBaseControls();
+ ConstructSceneBase();
  ActivateButtonAndPlaySound();
  ConstructArrayElements();
  ConstructSceneBase_021de4e0();
@@ -62,7 +62,7 @@ s32 Transfer_GetWord31A4();
 
 void * SceneConstructor_021de508(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x326C);
-    ConstructSceneBaseControls(arg0, &target_021dfaac);
+    ConstructSceneBase(arg0, &target_021dfaac);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021dfcb4;
     M2C_FIELD(arg0, M2C_UNK **, 0x326C) = &target_021dfd84;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021dfd14;

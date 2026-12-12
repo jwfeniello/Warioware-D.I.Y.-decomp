@@ -20,6 +20,7 @@
 #define CloseTransferDialog target_021ff514
 #define SetTransferPromptCallback target_021fc004
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -48,7 +49,7 @@ extern "C" void ShowSelectedEntryMessage(u8 *s) {
                     s + 0x28b60);
     MemberCallbackRecord cb0 = target_02204fa0[223];
     cb0.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(s, cb0, target_020bfc00);
+    ConfigurePromptWindow_02038514(s, cb0, gNoCallback);
   } else {
     StartAlternateTransferPromptAction(s, target_02205690);
     SetMessageArg(s + 0x28cc8, 11, GetTransferMessageBuffer(s, *(int *)(s + 0x25cc)));

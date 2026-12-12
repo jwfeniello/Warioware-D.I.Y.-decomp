@@ -1,18 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectInstrumentSlotWithSound ov018_021df470_usa_member_update
+#define HandleInstrumentGroupTab ov018_021df470_usa_member_update
+#define ShowInstrumentGroup target_021dff6c
 #define PlaySoundEffect target_02005ba4
-#define AnimateSoundSlotSelection target_021dff6c
 /* NAMES END */
 typedef unsigned char u8;
-struct Receiver {};
-extern "C" void PlaySoundEffect(void *, int), AnimateSoundSlotSelection(void *, void *);
-typedef void (Receiver::*Callback)(void *);
-extern "C" void SelectInstrumentSlotWithSound(u8 *self, u8 *other) {
-  if (((unsigned)self[0x8274] >> 3) == other[0xbc])
+#include "wwdiy/music_editor.h"
+struct Owner {};
+extern "C" void PlaySoundEffect(void *, int), ShowInstrumentGroup(void *, void *);
+typedef void (Owner::*GroupCallback)(void *);
+
+#define SOUND_GROUP_TAB 7
+
+/* Handles a press on a group tab: unless the tab's group (its value) is
+ * already shown, plays sound effect 7, calls the owner's onGroupSelect and
+ * switches to the group (ShowInstrumentGroup). */
+extern "C" void HandleInstrumentGroupTab(MusicInstrumentPicker *picker, MusicWidget *tab) {
+  if (((unsigned)picker->instrument >> 3) == tab->value)
     return;
-  PlaySoundEffect(self + 0xc0, 7);
-  Receiver *obj = (Receiver *)self;
-  if ((*(Callback *)(self + 0x8284)) && (*(Receiver **)(self + 0x58)))
-    ((*(Receiver **)(self + 0x58))->*(*(Callback *)(self + 0x8284)))(other);
-  AnimateSoundSlotSelection(self, other);
+  PlaySoundEffect(&picker->base.sound, SOUND_GROUP_TAB);
+  if ((*(GroupCallback *)&picker->onGroupSelect) && ((Owner *)picker->base.owner))
+    (((Owner *)picker->base.owner)->*(*(GroupCallback *)&picker->onGroupSelect))(tab);
+  ShowInstrumentGroup(picker, tab);
 }

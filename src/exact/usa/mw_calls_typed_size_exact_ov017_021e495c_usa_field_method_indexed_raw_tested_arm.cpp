@@ -1,14 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupGraphicsCanvasView ov017_021e495c_usa_field_method_indexed_raw
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define WritePackedTileRegion target_01ff8bc4
-#define GetGraphicsToolPaletteOffset target_021f5de8
+#define GetCanvasClearColor target_021f5de8
 #define InitCanvasSurface target_01ff82f0
+#define gGraphicsPartY target_021a2b8c
+#define gGraphicsPartHeight target_021a2bc0
+#define gGraphicsPartX target_021a2bc4
+#define gGraphicsPartWidth target_021a2c84
 #define DestructImageBuffer target_01ff81fc
 #define ConstructImageBuffer target_01ff81c4
 #define CopySurfacePixelRegion target_01ff84c8
 #define SetSpriteAnimationIndex target_0200aa2c
 #define DrawSelectionFrame target_021f2d0c
+#define gGraphicsEditTarget target_021a2c94
 #define DrawScaledTileMask target_01ff8f88
 #define DrawTileGraphicToLayers target_020169b0
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
@@ -18,9 +23,12 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
 
-struct Vec { s32 v[2]; };
-
+/* A canvas as the parameter type of CopyCanvasLayerBuffer (02012c1c), which
+ * is called here as a C++ method. The names Obj and Object_02012c1c are part
+ * of the callee's mangled link name, so they stay. The fields are those of
+ * GraphicsCanvas.surface. */
 struct Obj {
     u8 pad0[0x14];
     s16 active;
@@ -34,12 +42,18 @@ struct Obj {
 
 struct Object_02012c1c {
     u8 storage[0x80];
-    void method_02012c1c(Obj *obj);
+    void method_02012c1c(Obj *obj); /* copies obj into this canvas */
 };
 
-struct Base0 { u8 pad[0x38]; };
-struct Base1 { u8 pad[4]; };
-struct Derived : Base0, Base1 {};
+/* The scene seen as a class whose second base (the control at 0x38)
+ * receives the canvas control's callbacks: converting a pointer to the
+ * scene into a pointer to that base adds 0x38. */
+struct SceneBase0 { u8 pad[0x38]; };
+struct SceneBase1 { u8 pad[4]; };
+struct Scene : SceneBase0, SceneBase1 {};
+
+/* The zoom buttons' sprites, seen as C++ objects; method 3 sets the
+ * animation speed. */
 struct Fader {
     virtual void f0();
     virtual void f4();
@@ -48,155 +62,166 @@ struct Fader {
 };
 
 extern "C" {
-s32 GetGraphicsToolPaletteOffset(u8 *self);
-void DrawSelectionFrame(u8 *self);
-extern u8 target_021a2b63;
-extern s32 target_021a2b8c;
-extern s32 target_021a2bc0;
-extern s32 target_021a2bc4;
-extern s32 target_021a2c84;
-extern s32 target_021a2c94;
-extern u8 target_02202600[];
+s32 GetCanvasClearColor(GraphicsEditor *editor); /* canvas clear colour */
+void DrawSelectionFrame(GraphicsEditor *editor);
+extern u8 target_021a2b63;  /* when set, a part edit starts empty */
+extern s32 gGraphicsPartY; /* part edits: source y in tiles */
+extern s32 gGraphicsPartHeight; /* part edits: height in tiles */
+extern s32 gGraphicsPartX; /* part edits: source x in tiles */
+extern s32 gGraphicsPartWidth; /* part edits: width in tiles */
+extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
+extern u8 target_02202600[]; /* member function pointer table */
 void DestructImageBuffer(void *p);
 void ConstructImageBuffer(void *p);
 void InitCanvasSurface(void *p, s32 w, s32 h);
-void FillBufferRange(void *p, s32 v);
+void FillCanvas(void *p, s32 v);
 void CopySurfacePixelRegion(void *p, s32 a, s32 b, s32 c, s32 d, void *e, s32 f, s32 g);
 void WritePackedTileRegion(void *p, s32 v);
 void DrawScaledTileMask(void *p, s32 a, s32 b, s32 c, s32 d);
 void SetSpriteAnimationIndex(void *p, s16 v);
 void DrawTileGraphicToLayers(void *p, s32 x, s32 y, s32 a, s32 b, s32 c, s32 d);
-void ClampCanvasScrollAndUpdateArrows(u8 *self);
-void target_021f311c(u8 *self);
-void SetZoomLevelIcon(u8 *self);
+void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *editor);
+void target_021f311c(GraphicsEditor *editor); /* DrawGraphicsCanvasBorder in the differential sources */
+void SetZoomLevelIcon(GraphicsEditor *editor);
 }
 
-#define AT(T, off) (*(T *)(self + (off)))
-#define G2(off) (*(s32 *)(target_02202600 + (off)))
-#define OBJS ((Obj (*)[2])(self + 0x1ce40))
-#define CUR_OBJ (&OBJS[arg1][AT(s32, 0x1dd40)])
+/* Entry `offset` of the member function pointer table, with the this
+ * adjustment lowered by 0x70. */
+#define TABLE_WORD(offset) (*(s32 *)(target_02202600 + (offset)))
+/* Copied as a two-word array: copying a GraphicsCallback makes the C++
+ * compiler emit an assignment operator. */
+struct CallbackWords { s32 word[2]; };
+#define SET_CALLBACK(slot, offset)                     \
+    do {                                               \
+        CallbackWords callback;                        \
+        callback.word[0] = TABLE_WORD(offset);         \
+        callback.word[1] = TABLE_WORD((offset) + 4) - 0x70; \
+        *(CallbackWords *)&editor->canvasControl.callbacks[slot] = callback; \
+    } while (0)
 
-extern "C" void SetupGraphicsCanvasView(u8 *self, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7)
+/* The surface of `frame` being drawn on. */
+#define CURRENT_CANVAS ((Obj *)&editor->canvas[frame][editor->canvasBuffer])
+
+/* Sets up the canvas of `frame`: the surface and image sizes (the image is
+ * centred in the surface), the scroll position at the centre, both
+ * surfaces of the frame (8 bits per pixel, clipped to the image), their
+ * content from `data` by edit target (or the clear colour without data),
+ * the main and sub engine copies, the canvas touch control and its
+ * callbacks, the tile layer, and the zoom buttons (zoom in shows 0xCE at
+ * zoomMax, zoom out 0xD2 at zoomMin). Marks the canvas changed. */
+extern "C" void SetupGraphicsCanvasView(GraphicsEditor *editor, int frame, int canvasWidth, int canvasHeight, int imageWidth, int imageHeight, int fitZoom, int data)
 {
-    u8 buf74[0x28];
-    u8 buf4c[0x28];
-    Vec p0, p1, p2, p3, p4, p5;
+    u8 region[0x28];
+    u8 objectFrame[0x28];
     s32 i;
 
-    AT(s32, 0x1dd54) = arg2;
-    AT(s32, 0x1dd58) = arg3;
-    AT(s32, 0x1dd5c) = arg4;
-    AT(s32, 0x1dd60) = arg5;
-    AT(s32, 0x1dd64) = AT(s32, 0x1dd54) / 2;
-    AT(s32, 0x1dd68) = AT(s32, 0x1dd58) / 2;
-    AT(s32, 0x1dd8c) = arg6;
-    AT(s32, 0x1dd98) = AT(s32, 0x1dd84) << 12;
+    editor->canvasWidth = canvasWidth;
+    editor->canvasHeight = canvasHeight;
+    editor->imageWidth = imageWidth;
+    editor->imageHeight = imageHeight;
+    editor->scrollX = editor->canvasWidth / 2;
+    editor->scrollY = editor->canvasHeight / 2;
+    editor->fitZoom = fitZoom;
+    editor->zoomScale = editor->zoom << 12;
+    /* Indexed in every statement: a pointer to the surface compiles
+     * differently. */
     for (i = 0; i < 2; i++) {
-        OBJS[arg1][i].active = 1;
-        InitCanvasSurface(&OBJS[arg1][i], AT(s32, 0x1dd54) / 8, AT(s32, 0x1dd58) / 8);
-        OBJS[arg1][i].left = (arg2 - arg4) / 2;
-        OBJS[arg1][i].top = (arg3 - arg5) / 2;
-        OBJS[arg1][i].right = (arg2 + arg4) / 2;
-        OBJS[arg1][i].bottom = (arg3 + arg5) / 2;
+        editor->canvas[frame][i].surface.format = CANVAS_8BPP;
+        InitCanvasSurface(&editor->canvas[frame][i], editor->canvasWidth / 8, editor->canvasHeight / 8);
+        editor->canvas[frame][i].surface.clipLeft = (canvasWidth - imageWidth) / 2;
+        editor->canvas[frame][i].surface.clipTop = (canvasHeight - imageHeight) / 2;
+        editor->canvas[frame][i].surface.clipRight = (canvasWidth + imageWidth) / 2;
+        editor->canvas[frame][i].surface.clipBottom = (canvasHeight + imageHeight) / 2;
     }
-    if (arg7 != 0) {
-        if (AT(u8, 0x1cd9c) != 0) {
-            FillBufferRange(CUR_OBJ, 0);
-            WritePackedTileRegion(CUR_OBJ, arg7);
+    if (data != 0) {
+        if (editor->subEdit != 0) {
+            FillCanvas(CURRENT_CANVAS, 0);
+            WritePackedTileRegion(CURRENT_CANVAS, data);
         } else {
-            switch (target_021a2c94) {
-            case 2:
-                FillBufferRange(CUR_OBJ, 0);
-                DrawScaledTileMask(CUR_OBJ, arg7, 0xe, 1, 1);
+            switch (gGraphicsEditTarget) {
+            case GRAPHICS_EDIT_RECORD_SLOT:
+                FillCanvas(CURRENT_CANVAS, 0);
+                DrawScaledTileMask(CURRENT_CANVAS, data, 0xe, 1, 1);
                 break;
-            case 3:
-                FillBufferRange(CUR_OBJ, GetGraphicsToolPaletteOffset(self));
+            case GRAPHICS_EDIT_BACKGROUND_PART:
+                /* Copies the part out of the 192x128 background. */
+                FillCanvas(CURRENT_CANVAS, GetCanvasClearColor(editor));
                 if (target_021a2b63 == 0) {
-                    ConstructImageBuffer(buf74);
-                    InitCanvasSurface(buf74, 0x18, 0x10);
-                    WritePackedTileRegion(buf74, arg7);
-                    CopySurfacePixelRegion(CUR_OBJ, 0, 0, target_021a2c84 << 3, target_021a2bc0 << 3, buf74,
-                                    target_021a2bc4 << 3, target_021a2b8c << 3);
-                    DestructImageBuffer(buf74);
+                    ConstructImageBuffer(region);
+                    InitCanvasSurface(region, 0x18, 0x10);
+                    WritePackedTileRegion(region, data);
+                    CopySurfacePixelRegion(CURRENT_CANVAS, 0, 0, gGraphicsPartWidth << 3, gGraphicsPartHeight << 3, region,
+                                    gGraphicsPartX << 3, gGraphicsPartY << 3);
+                    DestructImageBuffer(region);
                 }
                 break;
-            case 4:
-                FillBufferRange(CUR_OBJ, GetGraphicsToolPaletteOffset(self));
+            case GRAPHICS_EDIT_OBJECT_PART:
+                /* Copies the part out of an object frame, (objectSize + 1) * 2
+                 * tiles square. */
+                FillCanvas(CURRENT_CANVAS, GetCanvasClearColor(editor));
                 if (target_021a2b63 == 0) {
-                    s32 n;
-                    ConstructImageBuffer(buf4c);
-                    n = (AT(s32, 0x1cd90) + 1) * 2;
-                    InitCanvasSurface(buf4c, n, n);
-                    WritePackedTileRegion(buf4c, arg7);
-                    CopySurfacePixelRegion(CUR_OBJ, 0, 0, target_021a2c84 << 3, target_021a2bc0 << 3, buf4c,
-                                    target_021a2bc4 << 3, target_021a2b8c << 3);
-                    DestructImageBuffer(buf4c);
+                    s32 tiles;
+                    ConstructImageBuffer(objectFrame);
+                    tiles = (editor->objectSize + 1) * 2;
+                    InitCanvasSurface(objectFrame, tiles, tiles);
+                    WritePackedTileRegion(objectFrame, data);
+                    CopySurfacePixelRegion(CURRENT_CANVAS, 0, 0, gGraphicsPartWidth << 3, gGraphicsPartHeight << 3, objectFrame,
+                                    gGraphicsPartX << 3, gGraphicsPartY << 3);
+                    DestructImageBuffer(objectFrame);
                 }
                 break;
-            case 5:
+            case GRAPHICS_EDIT_RECORD_SLOT_PART:
                 break;
-            case 0:
-            case 1:
+            case GRAPHICS_EDIT_BACKGROUND:
+            case GRAPHICS_EDIT_OBJECT:
             default:
-                FillBufferRange(CUR_OBJ, 0);
-                WritePackedTileRegion(CUR_OBJ, arg7);
+                FillCanvas(CURRENT_CANVAS, 0);
+                WritePackedTileRegion(CURRENT_CANVAS, data);
                 break;
             }
         }
     } else {
-        FillBufferRange(CUR_OBJ, GetGraphicsToolPaletteOffset(self));
+        FillCanvas(CURRENT_CANVAS, GetCanvasClearColor(editor));
     }
-    ((Object_02012c1c *)(self + 0x1d240))[arg1].method_02012c1c(CUR_OBJ);
-    ((Object_02012c1c *)(self + 0x1d440))[arg1].method_02012c1c(CUR_OBJ);
+    ((Object_02012c1c *)editor->mainCanvas)[frame].method_02012c1c(CURRENT_CANVAS);
+    ((Object_02012c1c *)editor->subCanvas)[frame].method_02012c1c(CURRENT_CANVAS);
     {
-        s32 sc = AT(s32, 0x1dd84);
-        s32 w = sc * AT(s32, 0x1dd5c);
-        s32 h = sc * AT(s32, 0x1dd60);
-        if (w > AT(s32, 0x1dddc))
-            w = AT(s32, 0x1dddc);
-        if (h > AT(s32, 0x1dde0))
-            h = AT(s32, 0x1dde0);
-        s32 px = AT(s32, 0x1dd44);
-        s32 py = AT(s32, 0x1dd48);
-        AT(s16, 0x1b984) = px + 0x80;
-        AT(s16, 0x1b986) = py + 0x60;
-        AT(s16, 0x1b98a) = w / 2;
-        AT(s16, 0x1b98c) = h / 2;
+        s32 zoom = editor->zoom;
+        s32 width = zoom * editor->imageWidth;
+        s32 height = zoom * editor->imageHeight;
+        if (width > editor->viewMaxWidth)
+            width = editor->viewMaxWidth;
+        if (height > editor->viewMaxHeight)
+            height = editor->viewMaxHeight;
+        s32 viewX = editor->viewX;
+        s32 viewY = editor->viewY;
+        editor->canvasControl.x = viewX + 0x80;
+        editor->canvasControl.y = viewY + 0x60;
+        editor->canvasControl.halfWidth = width / 2;
+        editor->canvasControl.halfHeight = height / 2;
     }
-    AT(Base1 *, 0x1b9c8) = (Derived *)self;
-    p0.v[0] = G2(0x2d8);
-    p0.v[1] = G2(0x2dc) - 0x70;
-    AT(Vec, 0x1b9dc) = p0;
-    p1.v[0] = G2(0x2d0);
-    p1.v[1] = G2(0x2d4) - 0x70;
-    AT(Vec, 0x1b9f4) = p1;
-    p2.v[0] = G2(0x2c8);
-    p2.v[1] = G2(0x2cc) - 0x70;
-    AT(Vec, 0x1b9e4) = p2;
-    p3.v[0] = G2(0x2c0);
-    p3.v[1] = G2(0x2c4) - 0x70;
-    AT(Vec, 0x1b9fc) = p3;
-    p4.v[0] = G2(0x2b8);
-    p4.v[1] = G2(0x2bc) - 0x70;
-    AT(Vec, 0x1ba04) = p4;
-    p5.v[0] = G2(0x598);
-    p5.v[1] = G2(0x59c) - 0x70;
-    AT(Vec, 0x1b9ec) = p5;
-    AT(u8, 0x1b991) |= 8;
-    DrawTileGraphicToLayers(self + 0x1cdd4 + arg1 * 0xc,
-                    (0x100 - AT(s32, 0x1dd54)) / 8 / 2 + AT(s32, 0x1dd44) / 8,
-                    (0xc0 - AT(s32, 0x1dd58)) / 8 / 2 + AT(s32, 0x1dd48) / 8, 0, 1, 0, 0);
-    ClampCanvasScrollAndUpdateArrows(self);
-    DrawSelectionFrame(self);
-    target_021f311c(self);
-    SetZoomLevelIcon(self);
+    *(SceneBase1 **)&editor->canvasControl.receiver = (Scene *)editor;
+    SET_CALLBACK(0, 0x2d8);
+    SET_CALLBACK(3, 0x2d0);
+    SET_CALLBACK(1, 0x2c8);
+    SET_CALLBACK(4, 0x2c0);
+    SET_CALLBACK(5, 0x2b8);
+    SET_CALLBACK(2, 0x598);
+    editor->canvasControl.flags21 |= 8;
+    DrawTileGraphicToLayers(&editor->mainLayers[frame],
+                    (0x100 - editor->canvasWidth) / 8 / 2 + editor->viewX / 8,
+                    (0xc0 - editor->canvasHeight) / 8 / 2 + editor->viewY / 8, 0, 1, 0, 0);
+    ClampCanvasScrollAndUpdateArrows(editor);
+    DrawSelectionFrame(editor);
+    target_021f311c(editor);
+    SetZoomLevelIcon(editor);
     {
-        s16 a = AT(s32, 0x1dd84) == AT(s32, 0x1dd90) ? 0xce : 0xcb;
-        s16 b = AT(s32, 0x1dd84) == AT(s32, 0x1dd94) ? 0xd2 : 0xcf;
-        SetSpriteAnimationIndex(self + 0xb550, a);
-        SetSpriteAnimationIndex(self + 0xb6c0, b);
+        s16 zoomIn = editor->zoom == editor->zoomMax ? 0xce : 0xcb;
+        s16 zoomOut = editor->zoom == editor->zoomMin ? 0xd2 : 0xcf;
+        SetSpriteAnimationIndex(editor->buttons[26].image, zoomIn);
+        SetSpriteAnimationIndex(editor->buttons[27].image, zoomOut);
     }
-    ((Fader *)(self + 0xb488))->SetSpeed(0x4000);
-    ((Fader *)(self + 0xb5f8))->SetSpeed(0x4000);
-    AT(u8, 0x1cd9e) = 1;
+    ((Fader *)&editor->buttons[26])->SetSpeed(0x4000);
+    ((Fader *)&editor->buttons[27])->SetSpeed(0x4000);
+    editor->canvasChanged = 1;
 }

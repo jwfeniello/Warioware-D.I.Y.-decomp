@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawTransferRecordList ov005_021f0da8_usa_callback_parameter
 #define SetControlVisibility target_0200ea20
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
+#define gScreens target_020c94f4
 #define SetMessageArg target_0200c250
 #define FormatTransferNumber target_021debec
 #define SetTransferSlotEnabled target_0220185c
@@ -10,7 +11,7 @@
 #define GetTransferEntryCappedCounter target_021f0774
 #define DrawSceneText_02201974 target_02201974
 #define gMessageBank target_021a2760
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadTransferScreenAssets target_021ef884
 #define IsTransferRecordSetEmpty target_021efa54
@@ -48,19 +49,19 @@ typedef void (*Method)(void *, int);
 #define PT(base, o) (*(Point *)((u8 *)(base) + (o)))
 
 extern "C" {
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 gMessageBank[];
 extern u8 target_02204fa0[];
 extern Callback target_02205238;
 extern u8 target_02205fa0[];
 extern u8 *target_021a2b90;
-void CopyTilesWithDefault(void *, int, int);
+void QueueCanvasToVram(void *, int, int);
 void SetSpriteAnimationIndex(void *, int);
 void ExpandTextMarkers(void *, void *);
 void SetMessageArg(void *, int, char *);
 void *GetMessageString(void *, int);
 void SetControlVisibility(void *, int);
-void MemFill32_0209561c(void *, int, int);
+void MI_CpuFill8(void *, int, int);
 void FormatTransferNumber(char *, int, s32, int, int, int);
 void LoadTransferScreenAssets(void *, int, int);
 int IsTransferRecordSetEmpty(void *);
@@ -113,22 +114,22 @@ extern "C" void DrawTransferRecordList(u8 *self, int show, int reset, int skip) 
             I32(self, 0x25f0) = 0;
             LoadTransferRecordData(self, 0, 1);
             u8 *g = target_021a2b90 + 0xf64;
-            MemFill32_0209561c(g + 0x7c54, 0, 0x64);
-            MemFill32_0209561c(g + 0xe948, 0, 0x1e);
-            MemFill32_0209561c(g + 0x14b64, 0, 0x60);
-            MemFill32_0209561c(g + 0x7cb8, 0, 0x64);
-            MemFill32_0209561c(g + 0xe966, 0, 0x1e);
-            MemFill32_0209561c(g + 0x14bc4, 0, 0x60);
+            MI_CpuFill8(g + 0x7c54, 0, 0x64);
+            MI_CpuFill8(g + 0xe948, 0, 0x1e);
+            MI_CpuFill8(g + 0x14b64, 0, 0x60);
+            MI_CpuFill8(g + 0x7cb8, 0, 0x64);
+            MI_CpuFill8(g + 0xe966, 0, 0x1e);
+            MI_CpuFill8(g + 0x14bc4, 0, 0x60);
         }
         UpdateTransferButton12Enabled(self, 1);
         ConfigureTransferSceneLayers(self, 1);
         ShowTransferModePanelLayout(self, 0xe);
-        I32(target_020c94f4, 0xc8) = -0x20;
-        I32(target_020c94f4, 0xc4) = 0;
+        I32(gScreens, 0xc8) = -0x20;
+        I32(gScreens, 0xc4) = 0;
     }
     if (none != 0) {
-        I32(target_020c94f4, 0xc8) = 0;
-        I32(target_020c94f4, 0xd0) = 0;
+        I32(gScreens, 0xc8) = 0;
+        I32(gScreens, 0xd0) = 0;
     }
     if (both != 0 || none != 0)
         LoadTransferScreenAssets(self, show, reset);
@@ -194,7 +195,7 @@ extern "C" void DrawTransferRecordList(u8 *self, int show, int reset, int skip) 
             ExpandTextMarkers(self + 0x28cc8, GetMessageString(strings, id2));
             DrawSceneText_02201974(self, *(void **)(self + 0x28ccc), x, 0x72, w, 1);
         }
-        CopyTilesWithDefault(self + 0x28bd8, 0x16, 0x20);
+        QueueCanvasToVram(self + 0x28bd8, 0x16, 0x20);
     }
     ResetTransferRecordWidgetPair(self);
     if (show != 0) {

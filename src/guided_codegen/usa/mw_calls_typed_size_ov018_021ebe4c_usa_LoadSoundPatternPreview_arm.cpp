@@ -3,36 +3,43 @@
 #define AllocWithFlags target_02002730
 #define ClearAndInitRecord_0202e7c0 target_0202e7c0
 #define LoadFile target_02001304
-#define LoadAndValidateSaveRecord target_0202d79c
+#define ValidateLoadedCreation target_0202d79c
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+/* The two patterns after the song header. */
 struct PatternPair {
-  u8 patterns[552];
+  u8 patterns[2 * MUSIC_PATTERN_SIZE];
 };
 extern "C" {
 u8 *AllocWithFlags(int, int);
 void ClearAndInitRecord_0202e7c0(u8 *), LoadFile(int, u8 *),
-    LoadAndValidateSaveRecord(u8 *, int, int), FreeHeapLocked(u8 *),
-    target_021eaa44(u8 *);
+    ValidateLoadedCreation(u8 *, int, int), FreeHeapLocked(u8 *),
+    target_021eaa44(NoteEditor *);
 }
 
-extern "C" void LoadSoundPatternPreview(u8 *scene,
-                                                           int item) {
-  u8 *buffer = AllocWithFlags(65536, 1);
+#define RECORD_BUFFER_SIZE 65536
+#define RECORD_SONG_OFFSET 0xB95A /* the song inside a microgame record */
+
+/* Loads the microgame record of file `item` into a 64 KB buffer and copies
+ * the header and first two patterns of its song into referenceHeader and
+ * referencePatterns, then frees the buffer and calls target_021eaa44. */
+extern "C" void LoadSoundPatternPreview(NoteEditor *editor, int item) {
+  u8 *buffer = AllocWithFlags(RECORD_BUFFER_SIZE, 1);
   ClearAndInitRecord_0202e7c0(buffer);
   LoadFile(item, buffer);
-  LoadAndValidateSaveRecord(buffer, 0, 0);
-  u8 *song = buffer + 0xb95a;
-  scene[0x2b77a] = song[0];
-  scene[0x2b77b] = song[1];
-  scene[0x2b77c] = song[2];
-  scene[0x2b77d] = song[3];
-  scene[0x2b77e] = song[4];
-  scene[0x2b77f] = song[5];
-  scene[0x2b780] = song[6];
-  *(PatternPair *)(scene + 0x2b781) = *(PatternPair *)(song + 7);
+  ValidateLoadedCreation(buffer, 0, 0);
+  u8 *song = buffer + RECORD_SONG_OFFSET;
+  editor->referenceHeader[0] = song[0];
+  editor->referenceHeader[1] = song[1];
+  editor->referenceHeader[2] = song[2];
+  editor->referenceHeader[3] = song[3];
+  editor->referenceHeader[4] = song[4];
+  editor->referenceHeader[5] = song[5];
+  editor->referenceHeader[6] = song[6];
+  *(PatternPair *)editor->referencePatterns = *(PatternPair *)(song + MUSIC_SONG_PATTERNS_OFFSET);
   if (buffer)
     FreeHeapLocked(buffer);
-  target_021eaa44(scene);
+  target_021eaa44(editor);
 }

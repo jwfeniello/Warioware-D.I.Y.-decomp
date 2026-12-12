@@ -8,9 +8,10 @@
 #define RefreshMenuEntryTextTables target_021eb9d4
 #define SortMenuEntriesByScore target_021eb5e4
 #define BuildTopFiveMenuEntries target_021eba74
-#define DrawTextDefaultFont target_0208b098
-#define SetRect_0203734c target_0203734c
-#define CopyTilesWithDefault target_01ff87cc
+#define NNS_G2dCharCanvasInitForBG target_0208b098
+#define NNS_G2dTextCanvasInit target_0203734c
+#define QueueCanvasToVram target_01ff87cc
+#define gFont target_021a0a38
 /* NAMES END */
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32;
 struct Str { u8 d[0x14]; void **vt; };
@@ -24,12 +25,12 @@ void BuildTopFiveMenuEntries(void *, int, int);
 u8 *GetRankedMenuRecord(void *, int, int, int);
 int IsMenuRecordValid(void *, void *);
 void SetEntryAnimation(void *, int, int);
-void DrawTextDefaultFont(Str *, u32, int, int, int);
-void SetRect_0203734c(Res *, Str *, void *, int, int);
+void NNS_G2dCharCanvasInitForBG(Str *, u32, int, int, int);
+void NNS_G2dTextCanvasInit(Res *, Str *, void *, int, int);
 void target_021e8dd8(void *, Res *, void *, int);
-void CopyTilesWithDefault(void *, int, int);
+void QueueCanvasToVram(void *, int, int);
 extern u8 target_021ef7c0[];
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 }
 struct V { u32 v[2]; };
 struct Cell { u8 d[0x170]; };
@@ -97,9 +98,9 @@ extern "C" void DrawTopFiveRankedMenuEntries(Self *self)
     }
     Str s;
     Res r;
-    DrawTextDefaultFont(&s, self->f268c, 0x17, 0x11, 4);
-    SetRect_0203734c(&r, &s, target_021a0a38, 0, 0);
+    NNS_G2dCharCanvasInitForBG(&s, self->f268c, 0x17, 0x11, 4);
+    NNS_G2dTextCanvasInit(&r, &s, gFont, 0, 0);
     ((void (*)(Str *, int))s.vt[1])(&s, 0);
     for (int k = 0; k < 5; k++) target_021e8dd8(self, &r, GetRankedMenuRecord(self, 0, 0, k), k);
-    CopyTilesWithDefault(self->f2688, 0x27, 0x20);
+    QueueCanvasToVram(self->f2688, 0x27, 0x20);
 }

@@ -1,43 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DismissSoundPanelControls ov018_021e6db8_usa_DismissSoundPanelControls
+#define gNoCallback target_020bfc00
 #define DynamicCast target_020b6384
 #define IsAnimationFinished target_02047940
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define ToggleSoundSubPanel target_021e68f0
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+/* motionFlags bit 0, read as a bitfield as in the matched translation. */
 struct Flag {
   unsigned char active : 1;
 };
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
-extern u8 target_020c0544[], target_020c0588[];
-u8 *DynamicCast(u8 *, u8 *, u8 *, int);
-void ToggleSoundSubPanel(u8 *, int);
-int IsAnimationFinished(u8 *);
+extern MemberCallbackRecord gNoCallback; /* empty callback */
+extern u8 target_020c0544[], target_020c0588[]; /* RTTI of the widget classes */
+MusicWidget *DynamicCast(void *, u8 *, u8 *, int);
+int IsAnimationFinished(void *);
 }
 extern "C" {
 void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int);
 }
 
-extern "C" void DismissSoundPanelControls(u8 *scene,
-                                                             u8 *control) {
+/* Per-frame callback5C of a sound panel widget (probably panelWidgets[0]):
+ * while bit 0 of its motionFlags is set and its motion counter has run
+ * out, resets the panel's track icon (panelWidgets[3], animation 264),
+ * hides panelWidgets[1], clears the callback and hides widgets314C[3]-[5]
+ * (clears bit 7 of flags). While the bit is clear, once the motion has
+ * finished, the widget itself is hidden the same way and its callback
+ * cleared. */
+extern "C" void DismissSoundPanelControls(NoteEditor *editor,
+                                          MusicWidget *control) {
   if (control)
     control = DynamicCast(control, target_020c0544, target_020c0588, -1);
-  if ((((Flag *)(control + 0x2c))->active) && *(int *)(control + 0x24) <= 0) {
-    SetSpriteAnimationIndex(scene + 0x5084, 264);
-    SetControlVisibility(scene + 0x4cdc, 0);
-    *(MemberCallbackRecord *)(control + 0x5c) = target_020bfc00;
-    scene[0x35bc] &= ~128;
-    scene[0x372c] &= ~128;
-    scene[0x389c] &= ~128;
+  if ((((Flag *)&control->motionFlags)->active) && ((MusicMotion *)control->motion)->time <= 0) {
+    SetSpriteAnimationIndex(editor->panelWidgets[3].image, 264);
+    SetControlVisibility(&editor->panelWidgets[1], 0);
+    *(MemberCallbackRecord *)&control->callback5C = gNoCallback;
+    editor->widgets314C[3].flags &= ~128;
+    editor->widgets314C[4].flags &= ~128;
+    editor->widgets314C[5].flags &= ~128;
   }
-  if (((Flag *)(control + 0x2c))->active)
+  if (((Flag *)&control->motionFlags)->active)
     return;
-  if (!IsAnimationFinished(control + 0x24))
+  if (!IsAnimationFinished(control->motion))
     return;
-  control[0x20] &= ~128;
-  *(MemberCallbackRecord *)(control + 0x5c) = target_020bfc00;
+  control->flags &= ~128;
+  *(MemberCallbackRecord *)&control->callback5C = gNoCallback;
 }

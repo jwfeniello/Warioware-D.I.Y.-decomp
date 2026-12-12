@@ -1,15 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetDisplaySettings main_020468f8_usa_SetDisplaySettings
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned char u8;
 struct DisplayFlags {
   u8 first : 1, alternate : 1, unused : 6;
 };
 struct Self { u8 pad[0xc8]; DisplayFlags flags; };
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gScreens[];
 
 extern "C" void SetDisplaySettings(Self *self, int value) {
-  u8 *g = target_020c94f4;
+  u8 *g = gScreens;
   if (self->flags.first) {
     *(int *)(g + 0x118) = 2;
     *(int *)(g + 0x11c) = 61;

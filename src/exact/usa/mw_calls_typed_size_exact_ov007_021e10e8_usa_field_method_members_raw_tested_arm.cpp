@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleRecordLayoutTouch ov007_021e10e8_usa_field_method_members_raw
 #define GetTouchPosition target_020059b4
+#define gTouchInput target_020c97d8
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned int u32;
@@ -15,7 +16,7 @@ struct SlotTable { u32 header; Slot slots[1]; };
 
 extern "C" {
 Touch *GetTouchPosition(u8 *tbl);
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 extern SlotTable target_021e5f00;
 extern Slot target_021e5f04[];
 void SetControlVisibility(void *obj, s32 on);
@@ -58,8 +59,8 @@ struct Layout {
 
 extern "C" void HandleRecordLayoutTouch(Layout *o)
 {
-    s32 tx = GetTouchPosition(target_020c97d8)->x;
-    s32 ty = GetTouchPosition(target_020c97d8)->y;
+    s32 tx = GetTouchPosition(gTouchInput)->x;
+    s32 ty = GetTouchPosition(gTouchInput)->y;
     s32 x = o->originX + (tx - o->touchX0);
     s32 y = o->originY + (ty - o->touchY0);
     s16 sx = x;

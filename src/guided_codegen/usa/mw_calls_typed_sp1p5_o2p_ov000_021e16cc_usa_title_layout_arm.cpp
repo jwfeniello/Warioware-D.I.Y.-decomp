@@ -1,8 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LayoutTitleScreen ov000_021e16cc_usa_title_layout
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
-#define CopyTilesWithDefault target_01ff87cc
+#define gPalettes target_021a0a6c
+#define gSubBg1 target_021a0b34
+#define QueueCanvasToVram target_01ff87cc
 #define SetSceneLayerParams target_02008ddc
 #define FillTilemapRange target_02008e20
 #define LoadScreenGraphicsByIndex target_021e1d7c
@@ -21,14 +24,14 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_021a0a6c;
+extern M2C_UNK gScreens;
+extern M2C_UNK gPalettes;
 extern M2C_UNK target_021a0b20;
-extern M2C_UNK target_021a0b34;
+extern M2C_UNK gSubBg1;
 extern M2C_UNK target_021e2f9c;
 extern "C" s32 GetSpriteShapeSizeIndex(s32);
 extern "C" u32 LoadPaletteFile_02007a6c(void *, M2C_UNK *, s32, s32, u32);
-extern "C" void CopyTilesWithDefault(void *, s32, s32);
+extern "C" void QueueCanvasToVram(void *, s32, s32);
 extern "C" void SetSceneLayerParams(void *, s16, s32);
 extern "C" void FillTilemapRange(void *, u16);
 extern "C" void CopyTilemapRectangle(void *, s32, s32, u32, u32, void *, s32, s32);
@@ -43,33 +46,33 @@ struct TitleBlock { u8 pad[10176]; u8 item; };
 extern "C" void LayoutTitleScreen(void *arg0) {
     s32 var_r8;
 
-    M2C_FIELD(&target_020c94f4, s32 *, 0xB8) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xC0) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E8) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xB4) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1DC) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xBC) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E4) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = 0x12;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x138) = 0x13;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x68) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x13C) = 1;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x14C) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0xB8) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1E0) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xC0) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1E8) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xB4) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1DC) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xBC) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1E4) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x10) = 0x12;
+    M2C_FIELD(&gScreens, s32 *, 0x138) = 0x13;
+    M2C_FIELD(&gScreens, s32 *, 0x68) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x13C) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0x14C) = 1;
     SetSceneLayerParams(&target_021a0b20, 3, 0);
     FillTilemapRange(&target_021a0b20, 0U);
-    SetSceneLayerParams(&target_021a0b34, 3, 0);
-    FillTilemapRange(&target_021a0b34, 0U);
+    SetSceneLayerParams(&gSubBg1, 3, 0);
+    FillTilemapRange(&gSubBg1, 0U);
     LoadScreenGraphicsByIndex(arg0, 0x14, 19);
-    CopyTilesWithDefault(&((TitleBlock *)((u8 *)((u8 *)arg0)+232))->item, 0x15, 0);
+    QueueCanvasToVram(&((TitleBlock *)((u8 *)((u8 *)arg0)+232))->item, 0x15, 0);
     LoadScreenGraphicsByIndex(arg0, 0x24, 18);
-    LoadPaletteFile_02007a6c((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &target_021a0a6c), M2C_FIELD(&target_021e2f9c, s32 **, 0x4C), 0, 0, 0x40U);
-    CopyTilesWithDefault(((u8 *)arg0) + 0x2880, 0x25, 0);
-    CopyTilemapRectangle(&target_021a0b34, 0, 0, 0x20U, 0x18U, ((u8 *)arg0) + 0x2B28, 0, 0x18);
+    LoadPaletteFile_02007a6c((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &gPalettes), M2C_FIELD(&target_021e2f9c, s32 **, 0x4C), 0, 0, 0x40U);
+    QueueCanvasToVram(((u8 *)arg0) + 0x2880, 0x25, 0);
+    CopyTilemapRectangle(&gSubBg1, 0, 0, 0x20U, 0x18U, ((u8 *)arg0) + 0x2B28, 0, 0x18);
     var_r8 = 0;
-    *M2C_FIELD(&target_021a0a6c, s16 **, 4) = 0x7FFF;
-    *M2C_FIELD(&target_021a0a6c, s16 **, 0x1C) = 0x7FFF;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E8) = 6;
+    *M2C_FIELD(&gPalettes, s16 **, 4) = 0x7FFF;
+    *M2C_FIELD(&gPalettes, s16 **, 0x1C) = 0x7FFF;
+    M2C_FIELD(&gScreens, s32 *, 0x1E8) = 6;
     do {
         SetControlVisibility((void *) ((var_r8 * 0x170) + (s32) (((u8 *)arg0) + 0x2CC0)), 0);
         var_r8 += 1;

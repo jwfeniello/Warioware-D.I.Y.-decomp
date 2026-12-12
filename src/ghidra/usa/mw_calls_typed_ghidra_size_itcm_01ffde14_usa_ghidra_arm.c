@@ -1,10 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsSequenceBeatMinus5 itcm_01ffde14_usa_ghidra
+#define IsMicrogameCountdown1Due itcm_01ffde14_usa_ghidra
+#define gMicrogameLengthSteps target_020b7d0c
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
-#define MicrogameLengthSteps target_020b7d0c  /* steps per length setting: { 32, 64 } */
+#define MicrogameLengthSteps gMicrogameLengthSteps  /* steps per length setting: { 32, 64 } */
 extern int MicrogameLengthSteps[];
 
 /* Signed division by MICROGAME_TICK, written out as the compiler expands it:
@@ -15,7 +16,7 @@ extern int MicrogameLengthSteps[];
  * step (length - 5): firstBeat (the step at the first tick of the last
  * simulated frame) is that step and the step of the current time is not.
  * ov020 shows the countdown on it (UpdateSceneSequence). */
-int IsSequenceBeatMinus5(MicrogameRuntime *runtime)
+int IsMicrogameCountdown1Due(MicrogameRuntime *runtime)
 
 {
   int scaled;

@@ -1,10 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ActivatePreviewPageButton ov013_021e08d8_usa_ActivatePreviewPageButton
 #define ActivateButtonAndPlaySound target_02037bd4
+#define gEditLock target_021a2c24
 #define HideBgLayers_021e1984 target_021e1984
 #define RestartControlAnimation target_0200f274
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
+#define gSaveManagerHigh target_021cad24
 #define InitTempoTiming target_020346e8
 #define PositionArrangementTimelineMarkers target_021e1d4c
 #define SetPreviewPlaybackTimedAnimation target_021e1e60
@@ -15,8 +17,8 @@
 #include "src/guided_codegen/usa/prompt_positions.h"
 typedef MemberCallbackRecord CB;
 extern "C" {
-extern u8 target_0219f010[], target_021cad24[], target_020ca010[];
-extern int target_021a2c24;
+extern u8 target_0219f010[], gSaveManagerHigh[], target_020ca010[];
+extern int gEditLock;
 extern CB target_021e3440[];
 void InitTempoTiming(u8 *, int), PositionArrangementTimelineMarkers(u8 *), SetPreviewPlaybackTimedAnimation(u8 *),
     UpdateAnimationTimer(u8 *), SetSpriteAnimationIndex(u8 *, short),
@@ -41,7 +43,7 @@ extern "C" void ActivatePreviewPageButton(u8 *s, u8 *w) {
     target_0219f010[0xd3] = 0;
     HideBgLayers_021e1984(s);
   }
-  if (target_021a2c24 == 1)
+  if (gEditLock == 1)
     ActivateButtonAndPlaySound(s, w, 0, 3, 0);
   else
     ActivateButtonAndPlaySound(s, w, 0, 1, 0);

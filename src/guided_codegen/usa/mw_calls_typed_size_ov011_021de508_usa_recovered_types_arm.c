@@ -10,7 +10,7 @@
 #define ConstructSceneBase_021de4e0 target_021de4e0
 #define ConstructSceneControlBase target_02008c18
 #define ConstructListControl target_02011f90
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructResourceHandle target_0200138c
 #define ClearFiveWords target_02001c34
 /* NAMES END */
@@ -31,7 +31,7 @@ void * DestructImageBufferC(void *);
 void * ConstructMenuControlBaseB(void *);
 void * ConstructWidgetList_02011758(void *);
 void * ConstructListControl(void *);
-void * ConstructSceneBaseControls(void *, void *);
+void * ConstructSceneBase(void *, void *);
 void * ConstructSceneBase_021de4e0(void *);
 void ConstructResourceHandle(void *);
 void ClearFiveWords(void *);
@@ -45,7 +45,7 @@ void * ConstructRecordListScene(void *arg0) {
     s32 var_ip;
 
     ConstructResourceHandle(((void *)arg0) + 0x150D0);
-    ConstructSceneBaseControls(arg0, &target_021e5bd4);
+    ConstructSceneBase(arg0, &target_021e5bd4);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e5e98;
     M2C_FIELD(arg0, M2C_UNK **, 0x150D0) = &target_021e5f68;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e5ef8;

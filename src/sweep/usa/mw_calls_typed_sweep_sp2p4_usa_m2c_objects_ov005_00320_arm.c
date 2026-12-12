@@ -6,6 +6,7 @@
 #define ShowTransferTransitionWithSoundA ov005_021eebc0_usa_m2c_objects_sweep_sp2p4_args
 #define StartTransferDigitPromptAnimation ov005_021eecdc_usa_m2c_objects_sweep_sp2p4_args
 #define SetTransferSlotEnabled target_0220185c
+#define gNoCallback target_020bfc00
 #define SetTransferPanelCallback target_021fbcd8
 #define StartTransferPromptAnimation target_02202800
 #define BeginTransferPromptTransition target_021ee264
@@ -33,7 +34,7 @@ M2C_UNK DisableAllTransferSlots();
 M2C_UNK ConfigureTransferTransition();
 M2C_UNK StartTransferPromptAnimation();
 M2C_UNK UpdateTransferNumberWidgets();
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_020ca010;
 extern M2C_UNK target_02205160;
 extern M2C_UNK target_02205870;
@@ -64,12 +65,12 @@ void EnableTransferSlotAndAnimatePrompt(void *arg0) {
     SetTransferSlotEnabled(arg0, 6, 0, 1);
     SetTransferSlotEnabled(arg0, 7, 0, 1);
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205910, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void ShowTransferTransitionWithSoundA(void *arg0) {
     ConfigureTransferTransition(arg0, M2C_FIELD(&target_022063e0, const Copy2 *, 0x0), 0, 1, 1);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
     ResetMenuSoundState(&target_020ca010, 0x10);
 }
 
@@ -77,6 +78,6 @@ void StartTransferDigitPromptAnimation(void *arg0) {
     UpdateTransferNumberWidgets(arg0, 0);
     DisableAllTransferSlots(arg0);
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205870, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 

@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gSaveManager target_021a2d24
 #define CountCompletedGroupsOfFour target_021e3e34
 #define CountCompletedGroupsOfEight target_021e3ea4
 #define InitMenuScene target_021dfe7c
@@ -7,7 +8,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" u8 target_021a2b72[];
-extern "C" u8 target_021a2d24[];
+extern "C" u8 gSaveManager[];
 extern "C" u8 target_021a2b5d[];
 extern "C" u8 target_021a2b5c[];
 extern "C" u8 target_021a2b7e[];
@@ -33,7 +34,7 @@ extern "C" void InitMenuScene(u8 *p);
 extern "C" void ov004_021dfd38_usa_Function(u8 *p)
 {
     u8 mode = B(target_021a2b72);
-    u8 *g = target_021a2d24;
+    u8 *g = gSaveManager;
     if (mode == 0) {
         B(p + 0x2b48) = 1;
         B(target_021a2b5d) = 0;

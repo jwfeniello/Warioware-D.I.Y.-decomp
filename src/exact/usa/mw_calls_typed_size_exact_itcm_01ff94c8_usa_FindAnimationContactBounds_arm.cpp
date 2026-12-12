@@ -1,13 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FindAnimationContactBounds itcm_01ff94c8_usa_FindAnimationContactBounds
+#define GetObjectSize target_02030fec
 /* NAMES END */
-// Measures the empty margins around each art's all-frames contact mask, used
-// to keep objects inside the screen. An empty mask gets zero margins.
 #include "wwdiy/microgame.h"
 
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectAnimationByte GetObjectSize
 extern "C" int GetObjectAnimationByte(u8 *game, int object);  // size: (n + 1) * 16 px
 
+// Measures the empty margins around each art's all-frames contact mask, used
+// to keep objects inside the screen. An empty mask gets zero margins.
 extern "C" void FindAnimationContactBounds(MicrogameObject *object,
                                                              u8 *game) {
   int size = (GetObjectAnimationByte(game, object->index) + 1) * 16;

@@ -8,25 +8,31 @@
 #define ResetEditorIdleTimer target_02039d3c
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-void AnimatePromptTextFromTable(u8 *, u8 *, int, int), SetEntryAnimation(u8 *, int, int),
-    SetAnimationTotalDuration(u8 *), RefreshEditorObjectToolbar(u8 *, int, int, int),
-    PlaySoundEffect(u8 *, int), ResetEditorIdleTimer(u8 *);
+void AnimatePromptTextFromTable(MicrogameEditor *, void *, int, int), SetEntryAnimation(EditorControl *, int, int),
+    SetAnimationTotalDuration(void *), RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int),
+    PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
 }
 
-extern "C" void SelectFirstEditorTab(u8 *s, u8 *w) {
-  if (*(int *)(s + 0x2b744) == 0)
+/* Switches to tab 0 unless it is already shown: animates the button's
+ * prompt text (when called from a button), sets tab, shows toolbar
+ * control 26 selected and 27 not (without a button, probably finishing
+ * their image animations at once), refreshes the object toolbar, plays sound 13
+ * and resets the idle timer. */
+extern "C" void SelectFirstEditorTab(MicrogameEditor *editor, void *button) {
+  if (editor->tab == 0)
     return;
-  if (w)
-    AnimatePromptTextFromTable(s, w, 0, 0);
-  *(int *)(s + 0x2b744) = 0;
-  SetEntryAnimation(s + 0x5028, 0, *(int *)(s + 0x2b744) == 0);
-  SetEntryAnimation(s + 0x5198, 0, *(int *)(s + 0x2b744) == 1);
-  if (!w) {
-    SetAnimationTotalDuration(s + 0x50f0);
-    SetAnimationTotalDuration(s + 0x5260);
+  if (button)
+    AnimatePromptTextFromTable(editor, button, 0, 0);
+  editor->tab = 0;
+  SetEntryAnimation(&editor->controls2AC8[26], 0, editor->tab == 0);
+  SetEntryAnimation(&editor->controls2AC8[27], 0, editor->tab == 1);
+  if (!button) {
+    SetAnimationTotalDuration(editor->controls2AC8[26].image);
+    SetAnimationTotalDuration(editor->controls2AC8[27].image);
   }
-  RefreshEditorObjectToolbar(s, 0, 0, 0);
-  PlaySoundEffect(s + 0x29d8, 13);
-  ResetEditorIdleTimer(s);
+  RefreshEditorObjectToolbar(editor, 0, 0, 0);
+  PlaySoundEffect(editor->soundEffects, 13);
+  ResetEditorIdleTimer(editor);
 }

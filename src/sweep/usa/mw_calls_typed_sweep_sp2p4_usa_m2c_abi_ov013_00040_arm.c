@@ -4,6 +4,8 @@
 #define PickRandomSceneVariant_021e20ac ov013_021e20ac_usa_m2c_abi_sweep_sp2p4_natural
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
+#define gRandom target_01ffe200
+#define gSaveManagerHigh target_021cad24
 #define NextMicrogameRandomValue target_01ff8024
 #define ComputeTimedDuration target_021e1f3c
 /* NAMES END */
@@ -18,9 +20,9 @@ typedef s32 M2C_UNK;
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 
 M2C_UNK SetSpriteAnimationIndex();
-extern M2C_UNK target_01ffe200;
+extern M2C_UNK gRandom;
 extern M2C_UNK target_021a2cd4;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern u64 target_020b3f68_pair();
 extern u64 target_020b4174_pair();
 s32 NextMicrogameRandomValue();
@@ -34,7 +36,7 @@ void SetPreviewPlaybackTimedAnimation(s32 arg0) {
 
     temp_r0 = ComputeTimedDuration();
     temp_r4 = temp_r0;
-    if (M2C_FIELD(M2C_FIELD(&target_021cad24, void **, 0xB2C), u8 *, 0x102) == 0) {
+    if (M2C_FIELD(M2C_FIELD(&gSaveManagerHigh, void **, 0xB2C), u8 *, 0x102) == 0) {
         SetSpriteAnimationIndex(arg0 + 0x7190, 0xD4);
         SetSpriteAnimationIndex(arg0 + 0x7300, 0xD4);
         SetSpriteAnimationIndex(arg0 + 0x7470, 0xD4);
@@ -50,6 +52,6 @@ s32 PickRandomSceneVariant_021e20ac(void) {
     if ((u32) M2C_FIELD(&target_021a2cd4, u32 *, 0x18) <= 0x1A5E0U) {
         return 1;
     }
-    return SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(&target_01ffe200), 3)) + 5;
+    return SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(&gRandom), 3)) + 5;
 }
 

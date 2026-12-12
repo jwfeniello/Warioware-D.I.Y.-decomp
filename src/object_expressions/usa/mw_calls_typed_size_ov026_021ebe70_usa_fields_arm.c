@@ -4,13 +4,14 @@
 #define SetControlVisibility target_0200ea20
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
 
 typedef int bool;
 typedef unsigned char undefined;
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b48[];
 extern u8 target_021ed1c0[];
@@ -24,7 +25,7 @@ void LoadSceneTileResources_021ebe70(undefined *arg0)
 {
   int iVar1;
   
-  (*(u32 *)(target_020c94f4+0x194)) = 1;
+  (*(u32 *)(gScreens+0x194)) = 1;
   SetControlVisibility(arg0 + 0x42ff4,0);
   iVar1 = 0;
   do {

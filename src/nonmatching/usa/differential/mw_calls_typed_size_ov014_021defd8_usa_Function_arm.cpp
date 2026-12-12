@@ -2,9 +2,11 @@
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadBgPaletteSlot target_020085c0
 #define AttachSpriteWidgetToVector target_020114b0
+#define gBgLayers target_021a0ad0
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
 #define SetControlVisibility target_0200ea20
+#define gEditLock target_021a2c24
 #define SetEntryAnimation target_02011960
 #define gMessageBank target_021a2760
 #define InitCanvasSurface target_01ff82f0
@@ -13,8 +15,10 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadMessageBank target_0200c2e0
 #define SetSpriteAnimParams target_020118bc
+#define gNoCallback target_020bfc00
+#define gPalettes target_021a0a6c
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define StartScreenFadeOnce target_02005f30
 #define CheckFileExistsWhenIdle target_0200604c
@@ -44,6 +48,9 @@
 #define RefreshSelectedTab target_021e18a8
 #define SelectRecordTabItem target_021e1c78
 #define DrawSceneEditTextLabels_021e1dd8 target_021e1dd8
+#define gScreens target_020c94f4
+#define gSubBg1 target_021a0b34
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -55,7 +62,7 @@ extern "C" {
 s32 InitCanvasSurface(...);
 s32 LoadCanvasCharFileWithFormat(...);
 s32 LoadTwoResources(...);
-s32 DestructSceneBase(...);
+s32 ResetScreenSettings(...);
 s32 ApplyDisplaySettings(...);
 s32 StartScreenFadeOnce(...);
 s32 CheckFileExistsWhenIdle(...);
@@ -98,18 +105,18 @@ s32 SelectRecordTabItem(...);
 s32 DrawSceneEditTextLabels_021e1dd8(...);
 s32 target_021e1f4c(...);
 
-extern u8 target_020bfc00[];
-extern u8 target_020c94f4[];
+extern u8 gNoCallback[];
+extern u8 gScreens[];
 extern u8 target_020ca010[];
-extern u8 target_021a0a6c[];
-extern u8 target_021a0ad0[];
-extern u8 target_021a0b34[];
+extern u8 gPalettes[];
+extern u8 gBgLayers[];
+extern u8 gSubBg1[];
 extern u8 gMessageBank[];
 extern s32 target_021a2c10;
 extern s32 target_021a2c18;
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern s32 target_021a2c28;
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern u8 target_021e273c[];
 extern u8 target_021e277c[];
 extern u8 target_021e27bc[];
@@ -156,11 +163,11 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
     InitializeScenePromptControls(p);
     LoadMessageBank(gMessageBank, 0x1a);
     LoadMessageBank(gMessageBank, 0x1b);
-    g = target_020c94f4;
-    DestructSceneBase(g);
+    g = gScreens;
+    ResetScreenSettings(g);
     *(u32 *)(g + 0x130) = 0;
     *(u32 *)(g + 0x138) = 0x13;
-    if (target_021a2c24 == 1) {
+    if (gEditLock == 1) {
         *(u32 *)(g + 0x138) &= ~2;
     }
     *(u32 *)(g + 0x190) = 1;
@@ -172,8 +179,8 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
     *(u32 *)(g + 0x48) = 3;
     ApplyDisplaySettings(g);
     LoadTwoResources(target_021e395c);
-    LoadBackgroundDefault(target_021a0a6c, 0x34, target_021e3968, 0);
-    LoadBackgroundDefault(target_021a0a6c, 0x38, target_021e3974, 0);
+    LoadBackgroundDefault(gPalettes, 0x34, target_021e3968, 0);
+    LoadBackgroundDefault(gPalettes, 0x38, target_021e3974, 0);
     LoadCharacterGraphicsFile(0x14, target_021e3980, 0, 1);
     LoadCharacterGraphicsFile(0x16, target_021e3980, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3980, 0, 1);
@@ -185,15 +192,15 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
         InitCanvasSurface(p + 0x2528 + i * 0x28, 8, 8);
         H(0x253c + i * 0x28) = 0;
     }
-    ResetBackgroundLayers(target_021a0ad0);
-    AllocateTileBuffer(target_021a0b34, 3);
-    ReloadBackgroundPalettes(target_021a0ad0);
-    target_021a0ad0[0x60] = 1;
-    target_021a0ad0[0x74] = 1;
-    target_021a0ad0[0x9c] = 1;
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x24] = 1;
-    target_021a0ad0[0x38] = 1;
+    ResetBackgroundLayers(gBgLayers);
+    AllocateTileBuffer(gSubBg1, 3);
+    ReloadBackgroundPalettes(gBgLayers);
+    gBgLayers[0x60] = 1;
+    gBgLayers[0x74] = 1;
+    gBgLayers[0x9c] = 1;
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x24] = 1;
+    gBgLayers[0x38] = 1;
     LoadScreenTilemap(p + 0x25c8, target_021e3998, 0, 0);
     for (i = 0; i < 2; i++) {
         LoadScreenTilemap(p + 0x25dc + i * 0x14, target_021e2c98[i], 0, 0);
@@ -216,10 +223,10 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
 
     AttachSpriteWidgetToVector(p + 0x5f54, p + 0x602c, target_021e283c, 4, BASE, W(0x24d0), W(0x24d4), 0);
     W(0x5fac) = (u32)BASE;
-    SetEntryAnimation(p + 0x647c, 0, target_021a2c24);
-    v = target_021a2c24;
+    SetEntryAnimation(p + 0x647c, 0, gEditLock);
+    v = gEditLock;
     if (v == 0 || v == 4) {
-        SetEntryAnimation(p + 0x630c, 0, *(u32 *)(target_021cad24 + 0xb38));
+        SetEntryAnimation(p + 0x630c, 0, *(u32 *)(gSaveManagerHigh + 0xb38));
     } else {
         SetEntryAnimation(p + 0x630c, 0, 2);
     }
@@ -305,10 +312,10 @@ extern "C" void ov014_021defd8_usa_Function(u8 *p) {
     target_021e1f4c(p);
     SelectRecordTabItem(p, target_021a2c28);
     RefreshSelectedTab(p);
-    if (target_021a2c24 == 3) {
+    if (gEditLock == 3) {
         ((VFunc0)(*(u32 *)(*(u32 *)p + 0x40)))(p);
         ResetGlobalMask1E8(p);
-        SetAnimationCallback(p + 0x66c4, 0, ((u32 *)target_020bfc00)[0], ((u32 *)target_020bfc00)[1]);
+        SetAnimationCallback(p + 0x66c4, 0, ((u32 *)gNoCallback)[0], ((u32 *)gNoCallback)[1]);
         SeekControlAnimationToEnd(p + 0x66c4);
     }
     CheckFileExistsWhenIdle(target_020ca010, 0x18);

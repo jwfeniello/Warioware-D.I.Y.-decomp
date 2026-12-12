@@ -2,11 +2,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetSpriteAnimParams target_020118bc
+#define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
+#define gPalettes target_021a0a6c
 #define SetSceneLayerParams target_02008ddc
 #define LoadSceneResourceMemory target_0200b1c0
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 #define SetWidgetSpritePriority target_0200a90c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -19,10 +23,10 @@ typedef unsigned int uint;
 typedef unsigned short undefined2;
 extern "C" s32 GetSpriteShapeSizeIndex(...);
 extern "C" u32 LoadPaletteFromBuffer(...);
-extern "C" u8 target_020c94f4[];
-extern "C" u8 target_021a0a6c[];
-extern "C" u8 target_021a0ae4[];
-extern "C" u8 target_021a0b34[];
+extern "C" u8 gScreens[];
+extern "C" u8 gPalettes[];
+extern "C" u8 gMainBg1[];
+extern "C" u8 gSubBg1[];
 extern "C" u8 target_021a0b70[];
 extern "C" u8 target_021f098c[];
 extern "C" u8 target_021f0a4c[];
@@ -107,13 +111,13 @@ extern "C" void ov025_021ea0d8_usa_field_method_members_raw(void *arg0)
   LoadSceneResourceMemory((void *)((u32)target_021a0b70),0x10,(uint *)((u32)target_021f1858),0,'\x01');
   LoadSceneResourceMemory((void *)((u32)target_021a0b70),0x20,(uint *)((u32)target_021f3310),0,'\x01');
   iVar1 = GetSpriteShapeSizeIndex(0x14);
-  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021f098c),0);
+  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021f098c),0);
   iVar1 = GetSpriteShapeSizeIndex(0x24);
-  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021f098c),0);
+  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021f098c),0);
   iVar1 = GetSpriteShapeSizeIndex(0x18);
-  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021f0a4c),0);
+  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021f0a4c),0);
   iVar1 = GetSpriteShapeSizeIndex(0x28);
-  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021f0a4c),0);
+  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021f0a4c),0);
   iVar1 = GetSpriteShapeSizeIndex(0x14);
   **(undefined2 **)(iVar1 * 0xc + 0x21a0a70) = 0;
   iVar1 = GetSpriteShapeSizeIndex(0x24);
@@ -218,16 +222,16 @@ extern "C" void ov025_021ea0d8_usa_field_method_members_raw(void *arg0)
   AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x43d2c));
   AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4445c));
   AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x442ec));
-  (*(u32 *)(target_020c94f4+0x30)) = 7;
-  (*(u32 *)(target_020c94f4+0x158)) = 7;
-  (*(u32 *)(target_020c94f4+0x68)) = 1;
-  (*(u32 *)(target_020c94f4+0x6c)) = 1;
-  (*(u32 *)(target_020c94f4+0x190)) = 1;
-  (*(u32 *)(target_020c94f4+0x194)) = 1;
-  (*(u32 *)(target_020c94f4+0x24)) = 1;
-  SetSceneLayerParams((void *)((u32)target_021a0ae4),3,0);
-  (*(u32 *)(target_020c94f4+0x14c)) = 1;
-  SetSceneLayerParams((void *)((u32)target_021a0b34),3,0);
+  (*(u32 *)(gScreens+0x30)) = 7;
+  (*(u32 *)(gScreens+0x158)) = 7;
+  (*(u32 *)(gScreens+0x68)) = 1;
+  (*(u32 *)(gScreens+0x6c)) = 1;
+  (*(u32 *)(gScreens+0x190)) = 1;
+  (*(u32 *)(gScreens+0x194)) = 1;
+  (*(u32 *)(gScreens+0x24)) = 1;
+  SetSceneLayerParams((void *)((u32)gMainBg1),3,0);
+  (*(u32 *)(gScreens+0x14c)) = 1;
+  SetSceneLayerParams((void *)((u32)gSubBg1),3,0);
   owner->field_44fe0 = 0;
   owner->field_44fed = 0;
   return;

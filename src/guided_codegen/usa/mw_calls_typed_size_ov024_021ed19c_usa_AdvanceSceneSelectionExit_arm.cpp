@@ -12,6 +12,8 @@
 #define UpdateSceneScrollOffset_021ef5f8 target_021ef5f8
 #define StartInterpolationReversed target_0200c558
 #define LinearInterpolate target_0200c4b8
+#define gScreens target_020c94f4
+#define gPlayTempo target_020c0b70
 #define _s32_div_f target_020b3f68
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetScenePanelVisibility target_021ef674
@@ -23,9 +25,9 @@ struct Record {
 };
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern short target_021ef900[], target_021ef908[];
-extern int target_020c0b70;
+extern int gPlayTempo;
 int _s32_div_f(int, int), GetSceneActorPositionIndex(void *, int, int);
 void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
     SetScenePanelVisibility(void *, int), SetSceneActorPairPosition(void *, int);

@@ -5,6 +5,7 @@
 #define CallResetPitchDetector target_02017b9c
 #define SetSoundModeBySetting target_020060b8
 #define ActivateButtonAndPlaySound target_02037bd4
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -17,7 +18,7 @@ void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *
 
 extern "C" void CloseSceneMeterControl(u8 *s, u8 *w) {
   ActivateButtonAndPlaySound(s, w, 0, 1, 0);
-  *(MemberCallbackRecord *)(s + 0x94) = target_020bfc00;
+  *(MemberCallbackRecord *)(s + 0x94) = gNoCallback;
   ShowControlWithParams(s + 0x5438, 2, 16, 8, 1);
   MemberCallbackRecord next = target_021e17a0[31];
   next.encodedThisAdjustment -= 112;

@@ -1,116 +1,118 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshEditorCoordinateControls ov019_0220197c_usa_RefreshEditorCoordinateControls
-#define ReadSignedRuleBits target_0202d6f8
-#define SetEditorControlByIndex target_02206510
-#define ReadRuleBits target_0202d690
+#define OpenEditorTimeCondition ov019_0220197c_usa_RefreshEditorCoordinateControls
 #define ClampUnsigned_021e389c target_021e389c
 #define SeekControlAnimationToEnd target_0200e360
+#define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
+#define ReadRuleBits target_0202d690
+#define ReadSignedRuleBits target_0202d6f8
+#define GetMessageString target_0200c3cc
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define RefreshEditorRangeControls target_021fb614
-#define PositionEditorList target_02203818
+#define ShowRuleTextPage target_02203818
 #define DrawEditorPromptBackground target_02038ca0
 #define ResetEditorPanelControlVisibility target_021fc9c0
 #define LoadEditorFrameTilemap target_021f80b0
-#define GetMessageString target_0200c3cc
-#define GetAbsoluteX target_0200eed4
-#define IsObjectRuleSlotUsed target_02030a34
-#define IsSceneEnabled target_02039dbc
-#define SetEditorInputMode1 target_022043bc
-#define SetControlVisibility target_0200ea20
-#define MoveControlToControl target_0200ef78
-#define ShowSlidingEditorControl_02203498 target_02203498
-#define ShowEditorCursorWidget target_02203568
-#define SetAnimationActive target_0200ee2c
-#define LoadEditorBackgrounds target_021f168c
-#define ApplySpriteIfEnabled target_02005b84
-#define DrawMenuRowMessages_021f6a54 target_021f6a54
-#define LoadEditorToolbarTilesTop target_021f72fc
-#define LoadEditorRowTilesNext target_021f7370
-#define LoadEditorModePanelTilemapA target_021f7d38
-#define RefreshObjectSlotEditButtons target_021fab54
-#define RefreshObjectAnimationSlotPreviews target_021f8e24
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;
-int ReadRuleBits(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
-    ReadSignedRuleBits(u8 *, int, int), GetAbsoluteX(u8 *),
-    IsObjectRuleSlotUsed(u8 *, int, int), IsSceneEnabled();
-void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
-    MoveControlToControl(u8 *, u8 *), ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int),
-    ShowEditorCursorWidget(u8 *), SetAnimationActive(u8 *, int), SeekControlAnimationToEnd(u8 *),
-    LoadEditorBackgrounds(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
-    DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
-    LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
-}
-extern "C" {
-extern u8 target_021cad24[], gMessageBank[];
-void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
-    PositionEditorList(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
-    ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
-int GetMessageString(u8 *, int);
-unsigned char SetEditorControlByIndex(u8 *, int, int, int);
+/* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
+extern u8 gSaveManagerHigh[], gMessageBank[];
+int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+    ReadSignedRuleBits(const void *bits, int start, int width), GetMessageString(u8 *, int);
+void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+    RefreshEditorRangeControls(MicrogameEditor *), ShowRuleTextPage(MicrogameEditor *),
+    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    ResetEditorPanelControlVisibility(MicrogameEditor *), LoadEditorFrameTilemap(MicrogameEditor *),
+    SeekControlAnimationToEnd(EditorPanel *);
+/* Probably IsRuleItemLocked (renames file): 1 when the item may not be
+ * edited. Declared unsigned char here, as the retail code reads it. */
+unsigned char target_02206510(MicrogameEditor *, int object, int rule, int item);
 }
 
-extern "C" void
-RefreshEditorCoordinateControls(u8 *s, int refresh) {
+#define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))
+#define CONDITION(editor) (&(editor)->editingRule.conditions[(editor)->conditionIndex])
+/* Fields of the time condition (bit start, width). */
+#define TIME_MODE 4, 8     /* 0 at one time, 1 between two times */
+#define TIME_START 12, 8   /* signed */
+#define TIME_END 20, 8     /* signed */
+/* Field reads with the bit and width given by one of the macros above.
+ * The port build counts call arguments in the source text, where such a
+ * call shows two; through these wrappers it is not miscounted. */
+#define READ_FIELD(bits, field) ReadRuleBits(bits, field)
+#define READ_SIGNED_FIELD(bits, field) ReadSignedRuleBits(bits, field)
+/* The timeline is 32 time units long, 64 in a long game. */
+#define TIME_UNITS_PER_LENGTH 32
+/* Title prompts 0x140085 (one time) and 0x140086 (a range). */
+#define TIME_TITLES 0x140085
+
+/* Opens the time set-up of a time condition. areaLeft and areaRight are
+ * the start and end times: 0 and 1 for a new rule or changed action
+ * (unless `refresh` is set), otherwise condition bits 12-19 and 20-27,
+ * capped at the timeline length (32, or 64 for a long game). Slides in
+ * timePanel (one time, condition bits 4-11 = 0) or timeRangePanel (a range),
+ * refreshes the timeline counters, finishes the counter panels'
+ * animations, places the list and draws the title prompt on images[1].
+ * The three timeline cursors (timeControls[4], timeRangeControls[4], [5])
+ * get CONTROL_BUSY when the item is locked. */
+extern "C" void OpenEditorTimeCondition(MicrogameEditor *editor, int refresh) {
   if (!refresh) {
-    if (s[0x2b7f0] || s[0x2b7f2]) {
-      (*(short *)(s + 0x2b82e)) = 0;
-      (*(short *)(s + 0x2b832)) = 1;
+    if (editor->newRule || editor->actionChanged) {
+      editor->areaLeft = 0;
+      editor->areaRight = 1;
     } else {
-      (*(short *)(s + 0x2b82e)) =
-          ReadSignedRuleBits(s + 0x2b770 + *(int *)(s + 0x2b7e8) * 8, 12, 8);
-      (*(short *)(s + 0x2b832)) =
-          ReadSignedRuleBits(s + 0x2b770 + *(int *)(s + 0x2b7e8) * 8, 20, 8);
+      editor->areaLeft =
+          READ_SIGNED_FIELD(CONDITION(editor), TIME_START);
+      editor->areaRight =
+          READ_SIGNED_FIELD(CONDITION(editor), TIME_END);
     }
   } else {
-    (*(short *)(s + 0x2b82e)) =
-        ReadSignedRuleBits(s + 0x2b770 + *(int *)(s + 0x2b7e8) * 8, 12, 8);
-    (*(short *)(s + 0x2b832)) =
-        ReadSignedRuleBits(s + 0x2b770 + *(int *)(s + 0x2b7e8) * 8, 20, 8);
+    editor->areaLeft =
+        READ_SIGNED_FIELD(CONDITION(editor), TIME_START);
+    editor->areaRight =
+        READ_SIGNED_FIELD(CONDITION(editor), TIME_END);
   }
-  short limit = ((*(u8 **)(target_021cad24 + 0xb2c))[0xe605] == 1 ? 2 : 1) * 32;
-  if ((*(short *)(s + 0x2b82e)) > limit)
-    (*(short *)(s + 0x2b82e)) = limit;
-  if ((*(short *)(s + 0x2b832)) > limit)
-    (*(short *)(s + 0x2b832)) = limit;
+  short limit = (EDITED_GAME[GAME_LENGTH_SETTING] == 1 ? 2 : 1) * TIME_UNITS_PER_LENGTH;
+  if (editor->areaLeft > limit)
+    editor->areaLeft = limit;
+  if (editor->areaRight > limit)
+    editor->areaRight = limit;
   ShowSlidingEditorControl_022032e4(
-      s,
+      editor,
       ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b770 + *(int *)(s + 0x2b7e8) * 8, 4, 8), 0,
+          READ_FIELD(CONDITION(editor), TIME_MODE), 0,
           1) == 0
-          ? s + 0x1c450
-          : s + 0x1d460,
+          ? &editor->timePanel
+          : &editor->timeRangePanel,
       refresh, 1);
-  RefreshEditorRangeControls(s);
-  SeekControlAnimationToEnd(s + 0x1ddd8);
-  SeekControlAnimationToEnd(s + 0x1e5e0);
-  PositionEditorList(s);
+  RefreshEditorRangeControls(editor);
+  SeekControlAnimationToEnd(&editor->rangeStartCounter);
+  SeekControlAnimationToEnd(&editor->rangeEndCounter);
+  ShowRuleTextPage(editor);
   DrawEditorPromptBackground(
-      s, s + 0x2528,
+      editor, editor->images[1],
       GetMessageString(
           gMessageBank,
-          0x140085 + ClampUnsigned_021e389c(
-                         ReadRuleBits(
-                             s + 0x2b770 + *(int *)(s + 0x2b7e8) * 8, 4, 8),
+          TIME_TITLES + ClampUnsigned_021e389c(
+                         READ_FIELD(
+                             CONDITION(editor), TIME_MODE),
                          0, 1)));
-  ResetEditorPanelControlVisibility(s);
-  LoadEditorFrameTilemap(s);
+  ResetEditorPanelControlVisibility(editor);
+  LoadEditorFrameTilemap(editor);
   {
-    int active = SetEditorControlByIndex(s, *(int *)(s + 0x2b768),
-                                 *(int *)(s + 0x2b76c), *(int *)(s + 0x2b808));
-    s[117512] = (s[117512] & ~128) | ((active & 1) << 7);
+    int locked = target_02206510(editor, editor->object,
+                                 editor->rule, editor->item);
+    editor->timeControls[4].flags = (editor->timeControls[4].flags & ~CONTROL_BUSY) | ((locked & 1) << 7);
   }
   {
-    int active = SetEditorControlByIndex(s, *(int *)(s + 0x2b768),
-                                 *(int *)(s + 0x2b76c), *(int *)(s + 0x2b808));
-    s[121624] = (s[121624] & ~128) | ((active & 1) << 7);
+    int locked = target_02206510(editor, editor->object,
+                                 editor->rule, editor->item);
+    editor->timeRangeControls[4].flags = (editor->timeRangeControls[4].flags & ~CONTROL_BUSY) | ((locked & 1) << 7);
   }
   {
-    int active = SetEditorControlByIndex(s, *(int *)(s + 0x2b768),
-                                 *(int *)(s + 0x2b76c), *(int *)(s + 0x2b808));
-    s[121992] = (s[121992] & ~128) | ((active & 1) << 7);
+    int locked = target_02206510(editor, editor->object,
+                                 editor->rule, editor->item);
+    editor->timeRangeControls[5].flags = (editor->timeRangeControls[5].flags & ~CONTROL_BUSY) | ((locked & 1) << 7);
   }
 }

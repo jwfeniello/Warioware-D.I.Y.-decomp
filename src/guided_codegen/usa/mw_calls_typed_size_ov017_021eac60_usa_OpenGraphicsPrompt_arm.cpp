@@ -1,7 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenGraphicsPrompt_021eac60 ov017_021eac60_usa_OpenGraphicsPrompt
+#define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
-#define GetObjectAnimationByte16 target_02031458
+#define gSaveManagerHigh target_021cad24
+#define gGraphicsEditObject target_021a2bcc
+#define gGraphicsEditAnimation target_021a2c8c
+#define GetObjectArtFrameCount target_02031458
 #define GetMessageString target_0200c3cc
 #define SetWidgetTextFromTable target_02037c78
 #define PlaySoundEffect target_02005ba4
@@ -14,42 +18,54 @@
 /* NAMES END */
 
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
+#include "wwdiy/graphics_editor.h"
+
+/* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
+ * hence the casts at their calls. */
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
-extern u8 gMessageBank[], target_021cad24[];
-extern int target_021a2bcc, target_021a2c8c;
-int GetObjectAnimationByte16(u8 *, int, int), GetMessageString(u8 *, int);
-void SetWidgetTextFromTable(u8 *, u8 *, int), PlaySoundEffect(u8 *, int),
-    SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
+extern MemberCallbackRecord gNoCallback; /* the empty callback */
+extern u8 gMessageBank[];
+extern GraphicsAppState gSaveManagerHigh;
+extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
+int GetObjectArtFrameCount(u8 *, int, int), GetMessageString(u8 *, int);
+void SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int),
+    SetSelectionPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptActions_02038290(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
+    ConfigurePromptActions_02038290(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord),
-    ClosePromptAndRestoreState(u8 *);
+    ClosePromptAndRestoreState(GraphicsEditor *);
 }
-extern "C" void OpenGraphicsPrompt_021eac60(u8 *editor, u8 *control) {
-  if (FinishGraphicsToolStep_021f4ea4(editor))
+
+/* Press handler of a frame button that needs two or more frames (probably
+ * delete frame): unless a tool step is still running, refuses (prompt 1,
+ * sound 3) for a one-frame animation; otherwise animates the button and
+ * asks with message 0xE0003 in the tilemaps[10] window. The actions are
+ * ShowPromptText26 (entry 49), ShowPromptText25 (48), SetEnabledFalse (47)
+ * and func_ov017_021ede5c (46). */
+extern "C" void OpenGraphicsPrompt_021eac60(GraphicsEditor *editor, GraphicsWidget *control) {
+  if (FinishGraphicsToolStep_021f4ea4((u8 *)editor))
     return;
-  if (GetObjectAnimationByte16(*(u8 **)(target_021cad24 + 0xb2c), target_021a2bcc,
-                      target_021a2c8c) == 1) {
-    AnimatePromptTextFromTable(editor, control, 1, 0);
-    PlaySoundEffect(editor + 0x2b64, 3);
+  if (GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject,
+                      gGraphicsEditAnimation) == 1) {
+    AnimatePromptTextFromTable((u8 *)editor, (u8 *)control, 1, 0);
+    PlaySoundEffect(&editor->soundEffects, 3);
     return;
   }
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
+  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
   SetWidgetTextFromTable(editor, control, 0);
-  SetSelectionPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, editor + 0x2b14,
+  SetSelectionPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, &editor->tilemaps[10],
                   GetMessageString(gMessageBank, 0xe0003), 512, 0, 1, 2, 11,
                   12);
-  MemberCallbackRecord p49, p48, p47, p46;
-  p46 = target_02202600[46];
-  p46.encodedThisAdjustment -= 112;
-  p47 = target_02202600[47];
-  p47.encodedThisAdjustment -= 112;
-  p48 = target_02202600[48];
-  p48.encodedThisAdjustment -= 112;
-  p49 = target_02202600[49];
-  p49.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, p49, p48, p47, p46, target_020bfc00);
+  MemberCallbackRecord prompt26, prompt25, disable, action46;
+  action46 = target_02202600[46];
+  action46.encodedThisAdjustment -= 112;
+  disable = target_02202600[47];
+  disable.encodedThisAdjustment -= 112;
+  prompt25 = target_02202600[48];
+  prompt25.encodedThisAdjustment -= 112;
+  prompt26 = target_02202600[49];
+  prompt26.encodedThisAdjustment -= 112;
+  ConfigurePromptActions_02038290(editor, 0, prompt26, prompt25, disable, action46, gNoCallback);
   ClosePromptAndRestoreState(editor);
 }

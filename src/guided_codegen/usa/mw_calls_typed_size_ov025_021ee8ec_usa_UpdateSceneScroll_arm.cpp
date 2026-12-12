@@ -1,7 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSceneScroll_021ee8ec ov025_021ee8ec_usa_UpdateSceneScroll
+#define gScreens target_020c94f4
 #define CopyTilemapRectangle target_0200906c
 #define LinearInterpolate target_0200c4b8
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
@@ -12,8 +15,8 @@ struct Display {
   u8 pad2[0x124];
   int secondary;
 };
-extern Display target_020c94f4;
-extern u8 target_021a0ae4[], target_021a0b34[];
+extern Display gScreens;
+extern u8 gMainBg1[], gSubBg1[];
 void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int);
 }
 extern "C" void UpdateSceneScroll_021ee8ec(u8 *scene, int time) {
@@ -30,13 +33,13 @@ extern "C" void UpdateSceneScroll_021ee8ec(u8 *scene, int time) {
     }
   }
   if (((*(int *)(scene + 0x44fdc)) >> 12) > 256) {
-    target_020c94f4.primary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
-    target_020c94f4.secondary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
-    CopyTilemapRectangle(target_021a0ae4, 0, 0, 48, 24, scene + 0x42894, 32, 0);
-    CopyTilemapRectangle(target_021a0b34, 0, 0, 48, 24, scene + 0x428a8, 32, 0);
+    gScreens.primary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
+    gScreens.secondary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
+    CopyTilemapRectangle(gMainBg1, 0, 0, 48, 24, scene + 0x42894, 32, 0);
+    CopyTilemapRectangle(gSubBg1, 0, 0, 48, 24, scene + 0x428a8, 32, 0);
   } else {
-    target_020c94f4.primary = ((*(int *)(scene + 0x44fdc)) >> 12);
-    target_020c94f4.secondary = ((*(int *)(scene + 0x44fdc)) >> 12);
+    gScreens.primary = ((*(int *)(scene + 0x44fdc)) >> 12);
+    gScreens.secondary = ((*(int *)(scene + 0x44fdc)) >> 12);
   }
   *(short *)(scene + 0x43050) = 124 - ((*(int *)(scene + 0x44fdc)) >> 12);
   int x = 128 - ((*(int *)(scene + 0x44fdc)) >> 12);

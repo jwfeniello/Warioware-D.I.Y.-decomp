@@ -7,12 +7,13 @@
 #define LoadTileResourceAt target_02008fac
 #define CopyTilemap target_02008fe0
 #define RestartControlAnimation target_0200f274
+#define gBgLayers target_021a0ad0
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-extern u8 target_021a0b20[], target_021a0b48[], target_021a0ad0[];
+extern u8 target_021a0b20[], target_021a0b48[], gBgLayers[];
 extern int target_021ea1a8[];
 extern MemberCallbackRecord target_021ecd00[];
 void LoadTileResourceAt(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),

@@ -4,12 +4,13 @@
 #define LoadScreenTilemap target_02009380_a4
 #define LoadCanvasCharFileWithFormat target_01ff8540_a4
 #define FreeHeapLocked target_0200274c_a1
+#define gScreens target_020c94f4
 #define LoadTwoResources target_0200136c_a1
 #define CheckFileExistsWhenIdle target_0200604c_a2
 #define LoadAndRegisterPaletteFile target_0200b288_a3
 #define LoadAndRegisterTextureFile target_0200b360_a3
 #define InitCanvasSurface target_01ff82f0_a3
-#define FillBufferRange target_01ff8398_a2
+#define FillCanvas target_01ff8398_a2
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -65,7 +66,7 @@ extern s32 FreeHeapLocked(s32);
 extern s32 CheckFileExistsWhenIdle(struct Data_CheckFileExistsWhenIdle_arg0 *, s32);
 extern s32 LoadAndRegisterPaletteFile(s32, s32, s32);
 extern s32 LoadAndRegisterTextureFile(s32, s32, s32);
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_020ca010[];
 extern u8 target_021ed694[];
 extern u8 target_021ed6a0[];
@@ -92,7 +93,7 @@ extern u8 target_021ee20c[];
 extern u8 target_021ee220[];
 extern u8 target_021ee234[];
 extern void InitCanvasSurface(struct Data_InitCanvasSurface_arg0 *, s32, u32);
-extern void FillBufferRange(struct Data_FillBufferRange_arg0 *, s32);
+extern void FillCanvas(struct Data_FillBufferRange_arg0 *, s32);
 extern void LoadScreenTilemap(struct Data_LoadScreenTilemap_arg0 *, M2C_UNK *, s32, s32);
 
 void InitMicrogameSceneDisplay_021e8c54(struct Data_func_ov021_021e8c54_arg0 *arg0)
@@ -103,7 +104,7 @@ void InitMicrogameSceneDisplay_021e8c54(struct Data_func_ov021_021e8c54_arg0 *ar
   
   LoadTwoResources(((u32)target_021ee15c));
   InitCanvasSurface((struct Data_InitCanvasSurface_arg0 *)(arg0[1].padding_0 + 0xd8),1,1);
-  FillBufferRange((struct Data_FillBufferRange_arg0 *)(arg0[1].padding_0 + 0xd8),0);
+  FillCanvas((struct Data_FillBufferRange_arg0 *)(arg0[1].padding_0 + 0xd8),0);
   iVar2 = 0;
   do {
     LoadScreenTilemap((struct Data_LoadScreenTilemap_arg0 *)(arg0[1].padding_0 + iVar2 * 0x14 + 0x150),
@@ -181,8 +182,8 @@ void InitMicrogameSceneDisplay_021e8c54(struct Data_func_ov021_021e8c54_arg0 *ar
   LoadScreenTilemap((struct Data_LoadScreenTilemap_arg0 *)(arg0[1].padding_0 + 0x114),(int *)((u32)target_021ee20c),0,0);
   LoadScreenTilemap((struct Data_LoadScreenTilemap_arg0 *)(arg0[1].padding_0 + 0x128),(int *)((u32)target_021ee220),0,0);
   LoadScreenTilemap((struct Data_LoadScreenTilemap_arg0 *)(arg0[1].padding_0 + 0x13c),(int *)((u32)target_021ee234),0,0);
-  (*(u32 *)(target_020c94f4+0x1cc)) = 0x80;
-  (*(u32 *)(target_020c94f4+0x1d0)) = 0x60;
+  (*(u32 *)(gScreens+0x1cc)) = 0x80;
+  (*(u32 *)(gScreens+0x1d0)) = 0x60;
   return;
 }
 

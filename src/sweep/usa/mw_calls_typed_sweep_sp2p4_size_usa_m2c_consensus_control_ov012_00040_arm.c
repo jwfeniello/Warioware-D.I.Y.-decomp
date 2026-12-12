@@ -5,6 +5,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetAnimationActive target_0200ee2c
+#define gBgLayers target_021a0ad0
 #define GetFreeObjectTileCount target_0203135c
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
@@ -24,7 +25,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_021a0ad0;
+extern M2C_UNK gBgLayers;
 extern M2C_UNK target_021b5d24;
 extern s32 gMessageBank;
 extern s32 target_021a2c98;
@@ -52,7 +53,7 @@ void ShowCreationObjectPreviewPrompt(void *arg0) {
     DrawEditorPromptBackground(arg0, arg0 + 0x2578, (s32) GetMessageString(&gMessageBank, 0xA0018));
     target_021e7318(arg0);
     LoadTwoResources(&target_021ef1d0);
-    LoadScreenTilemap(&target_021a0ad0, &target_021ef34c, 0, 0);
+    LoadScreenTilemap(&gBgLayers, &target_021ef34c, 0, 0);
     SetCreationCapacitySprite(arg0, (u32) GetFreeObjectTileCount((s32) &target_021b5d24));
     SetControlVisibility(arg0 + 0x2894, 0);
     SetControlVisibility(arg0 + 0x997C, 0);

@@ -4,6 +4,7 @@
 #define SetAnimationActive target_0200ee2c
 #define SetSelectedEntryPanelCallback target_021e5c04
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define SetMenuSecondaryActionButtons target_021e9fe4
 #define ResetMenuPanelLayout target_0204263c
 #define SetControlCallback_021e6574 target_021e6574
@@ -16,7 +17,7 @@ struct Flags {
   u8 other : 2, pressed : 1, ready : 1, low : 3, open : 1;
 };
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 extern int target_021a2c7c, target_021a2cc0, target_021a2cc4;
 void SetEntryAnimation(u8 *, int, int), target_021e471c(u8 *, u8 *),
     SetMenuSecondaryActionButtons(u8 *, int, int, MemberCallbackRecord),
@@ -38,7 +39,7 @@ extern "C" void UpdateMenuEntryTabsAndPreview(u8 *scene,
   ((Flags *)(scene + 0x2dc52))->ready = 0;
   *(int *)(scene + 0x2dc70) = 20;
   if (animate)
-    SetMenuSecondaryActionButtons(scene, 1, 5, target_020bfc00);
+    SetMenuSecondaryActionButtons(scene, 1, 5, gNoCallback);
   signed char *entry =
       GetRankedMenuRecord(scene, target_021a2c7c, target_021a2cc0, target_021a2cc4);
   if (entry && entry[1] != -1) {

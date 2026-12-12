@@ -1,102 +1,120 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadEditorObjectPreview ov019_021f944c_usa_LoadEditorObjectPreview
-#define ReadRuleBits target_0202d690
+#define StartEditorSwitchPreview ov019_021f944c_usa_LoadEditorObjectPreview
 #define ClampUnsigned_021e389c target_021e389c
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
+#define GetObjectSize target_02030fec
 #define UpdateEditorObjectAnimationRecord target_02032fd8
-#define GetObjectAnimationByte target_02030fec
+#define ReadRuleBits target_0202d690
 #define UpdateEditorAnimationE8 target_02011910
 #define SetWidgetPosition target_0200e560
-#define CheckObjectOrder target_02031b7c
+#define IsObjectInFrontOf target_02031b7c
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned u32;
-#define M2C_FIELD(ptr, t, k) (*(t)((u8 *)(ptr) + (k)))
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;
-extern MemberCallbackRecord target_0220b5e0[];
-void UpdateEditorAnimationE8(u8 *), UpdateEditorObjectAnimationRecord(u8 *, u8 *, int),
-    SetWidgetPosition(u8 *, short, short), SetControlVisibility(u8 *, int);
-int CheckObjectOrder(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
-    ReadRuleBits(int, int, int);
+extern u8 *target_021cb850;  /* CurrentGame: the game being edited */
+extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+void UpdateEditorAnimationE8(u8 *), UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
+    SetWidgetPosition(u8 *, short, short), SetControlVisibility(void *, int);
+int IsObjectInFrontOf(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
+    ReadRuleBits(const void *bits, int start, int width);
 }
 extern "C" {
-void SetEntryAnimation(u8 *, int, int);
-int GetObjectAnimationByte(u8 *, int);
+void SetEntryAnimation(EditorControl *, int, int);
+int GetObjectSize(u8 *game, int object);
 }
 
-extern "C" void LoadEditorObjectPreview(u8 *editor) {
+/* Fields read here (bit start, width). */
+#define SWITCH_CONDITION_OBJECT 0xC, 4   /* object of a switch condition */
+#define WIN_CONDITION_OBJECT 4, 4        /* object of a win condition */
+#define START_PLAYBACK 0x14, 8           /* rule 0 action 0: the art's playback (`option`) */
+#define START_SPEED 0x1C, 8              /* rule 0 action 0: the art's speed (artSpeed) */
+/* Field reads with the bit and width given by one of the macros above.
+ * The port build counts call arguments in the source text, where such a
+ * call shows two; through these wrappers it is not miscounted. */
+#define READ_FIELD(bits, field) ReadRuleBits(bits, field)
+#define READ_SIGNED_FIELD(bits, field) ReadSignedRuleBits(bits, field)
+#define SWITCH_PREVIEW_CALLBACK 75
 
-  s32 choice;
-  s32 mode;
+/* Sets up the switch preview on panelF7E8 for the switch settings: state
+ * 24 (a switch condition: on for picked values 1 and 2), 56 (the selected
+ * object: on for value 0) and 67 (a win condition: on for value 0). Shows
+ * panelF7E8 and spriteFD10 with the object, its start art playback and
+ * speed from its rule 0 and switchOn set as above; gives controlsF8C0[0]
+ * the object's icon animation (GetObjectSize) and
+ * controlsF8C0[2] animation 0 when on, 1 when off; clears
+ * controlsF8C0[2].imageF4 and the panel's time, and sets the panel's
+ * onUpdate to callback 75. Does nothing in other states. */
+extern "C" void StartEditorSwitchPreview(MicrogameEditor *editor) {
 
-  s32 objectRecord;
-  s32 useAlternateFrame;
-  u32 objectIndex;
-  u8 showSelection;
-  u8 showObject;
-  u8 showOption;
+  s32 value;
+  s32 state;
 
-  mode = M2C_FIELD(editor, s32 *, 0x2B730);
-  objectIndex = -1U;
-  switch (mode) {
-  case 0x18:
-    choice = M2C_FIELD(editor, s32 *, 0x2B810);
-    showSelection = 1;
-    if ((choice != 1) && (choice != 2)) {
-      showSelection = 0;
+  SavedRule *startRule;
+  s32 offAnimation;
+  u32 object;
+  u8 on24;
+  u8 on56;
+  u8 on67;
+
+  state = editor->state.current;
+  object = -1U;
+  switch (state) {
+  case 24:
+    value = editor->pickedValue;
+    on24 = 1;
+    if ((value != 1) && (value != 2)) {
+      on24 = 0;
     }
-    M2C_FIELD(editor, u8 *, 0xFE11) = showSelection;
-    objectIndex = ClampUnsigned_021e389c(
-        ReadRuleBits(
-            (s32)(editor + 0x2B770 + (M2C_FIELD(editor, s32 *, 0x2B7E8) * 8)),
-            0xC, 4),
+    editor->spriteFD10.switchOn = on24;
+    object = ClampUnsigned_021e389c(
+        READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], SWITCH_CONDITION_OBJECT),
         0U, 0xEU);
     break;
-  case 0x38:
-    if (M2C_FIELD(editor, s32 *, 0x2B810) == 0) {
-      showObject = 1;
+  case 56:
+    if (editor->pickedValue == 0) {
+      on56 = 1;
     } else {
-      showObject = 0;
+      on56 = 0;
     }
-    M2C_FIELD(editor, u8 *, 0xFE11) = showObject;
-    objectIndex = M2C_FIELD(editor, u32 *, 0x2B768);
+    editor->spriteFD10.switchOn = on56;
+    object = editor->object;
     break;
-  case 0x43:
-    if (M2C_FIELD(editor, s32 *, 0x2B810) == 0) {
-      showOption = 1;
+  case 67:
+    if (editor->pickedValue == 0) {
+      on67 = 1;
     } else {
-      showOption = 0;
+      on67 = 0;
     }
-    M2C_FIELD(editor, u8 *, 0xFE11) = showOption;
-    objectIndex = ReadRuleBits(
-        (s32)(editor + 0x2B848 + M2C_FIELD(editor, s32 *, 0x2B7E8)), 4, 4);
+    editor->spriteFD10.switchOn = on67;
+    object = READ_FIELD(&editor->editingWinGroup.conditions[editor->conditionIndex], WIN_CONDITION_OBJECT);
     break;
   }
-  if (objectIndex != -1U) {
-    SetControlVisibility(editor + 0xF7E8, 1);
-    SetControlVisibility(editor + 0xFD10, 1);
+  if (object != -1U) {
+    SetControlVisibility(&editor->panelF7E8, 1);
+    SetControlVisibility(&editor->spriteFD10, 1);
     u8 **const model = &target_021cb850;
-    UpdateEditorObjectAnimationRecord(editor + 0xfd10, (*model), objectIndex);
-    objectRecord = (objectIndex * 0x2D0) + (s32)((*model) + 0xBB89);
-    M2C_FIELD(editor, u32 *, 0xFE00) =
-        ClampUnsigned_021e389c(ReadRuleBits(objectRecord + 0x30, 0x14, 8), 0U, 2U);
-    M2C_FIELD(editor, u32 *, 0xFE04) =
-        ClampUnsigned_021e389c(ReadRuleBits(objectRecord + 0x30, 0x1C, 8), 0U, 4U);
-    SetEntryAnimation(editor + 0xF8C0, 0, GetObjectAnimationByte((*model), objectIndex));
-    if (M2C_FIELD(editor, u8 *, 0xFE11) == 0) {
-      useAlternateFrame = 1;
+    UpdateEditorObjectAnimationRecord(&editor->spriteFD10, (*model), object);
+    startRule = (SavedRule *)((object * GAME_RULES_PER_OBJECT) + (s32)((*model) + GAME_RULES));
+    editor->spriteFD10.playback =
+        ClampUnsigned_021e389c(READ_FIELD(&startRule->actions[0], START_PLAYBACK), 0U, 2U);
+    editor->spriteFD10.speedOverride =
+        ClampUnsigned_021e389c(READ_FIELD(&startRule->actions[0], START_SPEED), 0U, 4U);
+    SetEntryAnimation(&editor->controlsF8C0[0], 0, GetObjectSize((*model), object));
+    if (editor->spriteFD10.switchOn == 0) {
+      offAnimation = 1;
     } else {
-      useAlternateFrame = 0;
+      offAnimation = 0;
     }
-    SetEntryAnimation(editor + 0xFBA0, 0, useAlternateFrame);
-    M2C_FIELD(editor, s32 *, 0xFC94) = 0;
-    M2C_FIELD(editor, s32 *, 0xF7F4) = 0;
-    MemberCallbackRecord c = target_0220b5e0[75];
+    SetEntryAnimation(&editor->controlsF8C0[2], 0, offAnimation);
+    editor->controlsF8C0[2].imageF4 = 0;
+    editor->panelF7E8.time = 0;
+    MemberCallbackRecord c = target_0220b5e0[SWITCH_PREVIEW_CALLBACK];
     c.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0xf844) = c;
+    *(MemberCallbackRecord *)&editor->panelF7E8.onUpdate = c;
   }
 }

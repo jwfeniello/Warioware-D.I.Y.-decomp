@@ -1,15 +1,16 @@
 /* The two scene objects of the music editor (ov018): the note editor, which
- * edits one pattern, and the arrangement scene, which edits the whole song.
- * Field notes: docs/music_editor.md. Song data: wwdiy/music.h.
+ * edits one pattern, and the arrangement scene, which edits the whole song,
+ * with the instrument picker both embed and the note editor's song
+ * generator. Field notes: docs/music_editor.md. Song data: wwdiy/music.h.
  *
  * The member objects of both scenes (widget lists, widget arrays, images,
  * sound handles, panels) come from their destructors and constructors;
  * names with an offset in them (widgets314C) are members whose use is not
  * known yet. Inside those objects only fields that matched code uses are
  * named; the gaps are padding named after their start offset.
- * MUSIC_EDITOR_FIELD checks each named field's
- * offset when a source includes this header, so a wrong pad size fails to
- * compile instead of shifting every field after it.
+ * MUSIC_EDITOR_FIELD checks each named field's offset when a source
+ * includes this header, so a wrong pad size fails to compile instead of
+ * shifting every field after it.
  *
  * To add a field: split the pad that covers its offset and add a check. */
 #ifndef WWDIY_MUSIC_EDITOR_H
@@ -24,8 +25,11 @@
  * from tables such as the empty callback at 020bfc00. word[0] is the
  * function address, word[1] the encoded `this` adjustment (the layout of
  * MemberCallbackRecord in src/guided_codegen/usa/member_callback.h). The
- * note editor's handlers are copied from the table at 02207820 with 112
- * (0x70) subtracted from word[1]. */
+ * note editor's handlers are copied from the table at 02207820 (the
+ * arrangement scene's from 0220a244) with 112 (0x70) subtracted from
+ * word[1]; the C++ sources get the same value with static_cast from a
+ * NoteEditor member pointer to one of its base class at 0x38 (vtable38),
+ * so the tables probably hold scene member functions. */
 typedef struct MusicCallback {
     unsigned int word[2];
 } MusicCallback;
@@ -41,12 +45,36 @@ typedef struct MusicMotion {
     unsigned char pad18[0x1C - 0x18];
 } MusicMotion;
 
+/* Layout records of the widgets: AttachSpriteWidgetToVector attaches each
+ * widget of an array to one 64-byte record of a table, and the widget
+ * keeps a pointer to it (MusicWidget.layout). The table at 0220b5dc holds
+ * the records of ArrangementScene.widgets. The code reads it through three
+ * symbols, 0220b5dc (whole records), 0220b5de (x) and 0220b5e0 (y), and
+ * sources keep the symbol the retail code uses, so the x and y tables are
+ * declared as halfword arrays indexed by widget * ARRANGE_LAYOUT_SHORTS.
+ * The bars (widgets 25-48) are 20 px apart in x from 18, at y 67 (first
+ * row of 12) and 115. */
+typedef struct ArrangementLayout {
+    short field0;                      /* 0x0 16 */
+    short x;                           /* 0x2 */
+    short y;                           /* 0x4 */
+    short field6;
+    short animation;                   /* 0x8 */
+    unsigned char padA[0x40 - 0xA];
+} ArrangementLayout;
+typedef char arrangement_layout_size_check[sizeof(ArrangementLayout) == 0x40 ? 1 : -1];
+#define ARRANGE_LAYOUT_SHORTS 32       /* halfwords per layout record */
+
 /* The 0x170-byte control used for buttons, sprites and keys on both screens.
  * Both scene destructors free arrays of them with DestructWidget_02012898. */
 typedef struct MusicWidget {
-    unsigned char head[0xC];
+    void *vtable;
+    /* 0x04 Its layout record: SetUpSongGeneratorControls reads the
+     * animation number from it. */
+    const ArrangementLayout *layout;
+    unsigned char pad8[0xC - 0x8];
     int time;                          /* 0x0C 20.12 fixed point; AnimateTilemapRevealStep uses its integer part */
-    unsigned char pad10[2];
+    short touchLeft;                   /* 0x10 the touch handlers subtract it from the touch x */
     short touchTop;                    /* 0x12 GetTouchYRelative_021e6d90 returns touch y minus this */
     short x;                           /* 0x14 */
     short y;                           /* 0x16 */
@@ -72,10 +100,12 @@ typedef struct MusicWidget {
     unsigned char drawFlags;           /* 0x40 bit 0 set by SetAllNoteControlsDirtyFlag, cleared by RedrawScoreGridAndHideNotes: probably drawn */
     unsigned char pad41[0x5C - 0x41];
     MusicCallback callback5C;          /* 0x5C */
-    unsigned char pad64[0x6C - 0x64];
+    MusicCallback callback64;          /* 0x64 set by SetUpSongGeneratorControls */
     MusicCallback callback6C;          /* 0x6C set by the playback buttons of the note editor */
     MusicCallback callback74;          /* 0x74 */
-    unsigned char pad7C[0xA4 - 0x7C];
+    MusicCallback callback7C;          /* 0x7C set by SetUpSongGeneratorControls */
+    MusicCallback callback84;          /* 0x84 set by SetUpSongGeneratorControls */
+    unsigned char pad8C[0xA4 - 0x8C];
     MusicCallback callbackA4;          /* 0xA4 */
     unsigned char padAC[0xB4 - 0xAC];
     MusicCallback callback;            /* 0xB4 */
@@ -83,7 +113,12 @@ typedef struct MusicWidget {
     unsigned char padBD[0xC8 - 0xBD];
     /* 0xC8 Sprite image object, up to 0x164; split around the one word of
      * it that code uses. */
-    unsigned char image[0xF4 - 0xC8];
+    unsigned char image[0xDE - 0xC8];
+    /* 0xDE Probably a draw priority (0-3): the arrangement drags set 3 on
+     * the other slot bars, 0 on the dragged one, 1-2 on buttons, playhead
+     * and markers, and a drop sets 0 again. */
+    unsigned char priority;
+    unsigned char imageDF[0xF4 - 0xDF];
     int imageF4;                       /* 0xF4 0 when shown, 1 after HidePanelIfFlagSet */
     int imageF8;
     int imageFC;                       /* 0xFC StopSongPlayback stores 0x1000 (1.0 in 20.12 fixed point) */
@@ -96,10 +131,12 @@ typedef struct MusicWidget {
     unsigned short palette : 4;        /*       colour set */
     unsigned char pad166[0x16E - 0x166];
     /* 0x16E Added to animation numbers (SelectTrackInstrument,
-     * AnimateSoundSlotSelection), probably a per-widget colour variant. */
+     * ShowInstrumentGroup), probably a per-widget colour variant. */
     short animationOffset;
 } MusicWidget;
+MUSIC_EDITOR_FIELD(MusicWidget, layout, 0x04);
 MUSIC_EDITOR_FIELD(MusicWidget, time, 0x0C);
+MUSIC_EDITOR_FIELD(MusicWidget, touchLeft, 0x10);
 MUSIC_EDITOR_FIELD(MusicWidget, touchTop, 0x12);
 MUSIC_EDITOR_FIELD(MusicWidget, x, 0x14);
 MUSIC_EDITOR_FIELD(MusicWidget, touchId, 0x1E);
@@ -111,15 +148,31 @@ MUSIC_EDITOR_FIELD(MusicWidget, drawFlags, 0x40);
 MUSIC_EDITOR_FIELD(MusicWidget, callback5C, 0x5C);
 MUSIC_EDITOR_FIELD(MusicWidget, callback6C, 0x6C);
 MUSIC_EDITOR_FIELD(MusicWidget, callback74, 0x74);
+MUSIC_EDITOR_FIELD(MusicWidget, callback84, 0x84);
 MUSIC_EDITOR_FIELD(MusicWidget, callbackA4, 0xA4);
 MUSIC_EDITOR_FIELD(MusicWidget, callback, 0xB4);
 MUSIC_EDITOR_FIELD(MusicWidget, value, 0xBC);
 MUSIC_EDITOR_FIELD(MusicWidget, image, 0xC8);
+MUSIC_EDITOR_FIELD(MusicWidget, priority, 0xDE);
 MUSIC_EDITOR_FIELD(MusicWidget, imageF4, 0xF4);
 MUSIC_EDITOR_FIELD(MusicWidget, imageFC, 0xFC);
 MUSIC_EDITOR_FIELD(MusicWidget, animation, 0x140);
 MUSIC_EDITOR_FIELD(MusicWidget, animationOffset, 0x16E);
 typedef char music_widget_size_check[sizeof(MusicWidget) == 0x170 ? 1 : -1];
+
+/* A 0x18C-byte widget with a position and a velocity (ConstructSpriteObject,
+ * DestructWidget_02012968), used for particles. The frame update
+ * (021e14a4, not matched yet) starts them with x, y and the words up to
+ * 0x188; HideOffscreenParticles hides those that rose above the
+ * screen. */
+typedef struct MusicParticle {
+    MusicWidget widget;
+    int x;                             /* 0x170 20.12 fixed point */
+    int y;                             /* 0x174 20.12 fixed point */
+    unsigned char pad178[0x18C - 0x178];
+} MusicParticle;
+MUSIC_EDITOR_FIELD(MusicParticle, y, 0x174);
+typedef char music_particle_size_check[sizeof(MusicParticle) == 0x18C ? 1 : -1];
 
 /* The 0xD8-byte list object in front of each widget array (freed with
  * DestructWidgetList_02012908). Its x moves the whole array: the score
@@ -132,7 +185,8 @@ typedef struct MusicWidgetList {
     short y;                           /* 0x16 */
     unsigned char pad18[0x20 - 0x18];
     unsigned char flags;               /* 0x20 as in MusicWidget: bit 7 probably hidden */
-    unsigned char pad21[0x5C - 0x21];
+    unsigned char pad21[0x58 - 0x21];
+    void *owner;                       /* 0x58 receiver of its callbacks (SetUpSongGeneratorControls) */
     MusicCallback callback5C;          /* 0x5C as in MusicWidget */
     unsigned char pad64[0xB4 - 0x64];
     MusicCallback callback;            /* 0xB4 */
@@ -141,6 +195,24 @@ typedef struct MusicWidgetList {
 typedef char music_widget_list_size_check[sizeof(MusicWidgetList) == 0xD8 ? 1 : -1];
 MUSIC_EDITOR_FIELD(MusicWidgetList, time, 0x0C);
 MUSIC_EDITOR_FIELD(MusicWidgetList, flags, 0x20);
+MUSIC_EDITOR_FIELD(MusicWidgetList, owner, 0x58);
+
+/* The 0xC0-byte list controls of both scenes (ConstructListControl; the
+ * destructors free their member at +0x24). The note editor keeps them as
+ * byte arrays (listControl21C0C, listControl22B34); code that reaches the
+ * callback casts them to this type. */
+typedef struct MusicListControl {
+    unsigned char head[0x20];
+    unsigned char flags;               /* 0x20 bit 7 set and cleared by SetSoundEditorPanelFlags_021e6f48 */
+    unsigned char pad21[0xB4 - 0x21];
+    /* 0xB4 Set from the note editor's callback table before
+     * ShowControlWithParams shows the control. */
+    MusicCallback callback;
+    unsigned char padBC[0xC0 - 0xBC];
+} MusicListControl;
+MUSIC_EDITOR_FIELD(MusicListControl, flags, 0x20);
+MUSIC_EDITOR_FIELD(MusicListControl, callback, 0xB4);
+typedef char music_list_control_size_check[sizeof(MusicListControl) == 0xC0 ? 1 : -1];
 
 /* A 0x174-byte button (DestructWidget_020129c0) and the 0xE8-byte group in
  * front of an array of them (DestructWidgetList_02011b80). The group keeps
@@ -178,62 +250,225 @@ typedef struct MusicSound {
     unsigned char bytes[8];
 } MusicSound;
 
-/* The song generator panel (functions 021f7fc0-021f99f8), the object at
+/* Song generator data (functions 021f9a60-021fb000). The tables come from
+ * ComposeGeneratedSong, one set per style; see docs/music_editor.md. */
+
+/* A chord (7 bytes): the per-style tables at 02200bf0 hold 7 of them, and
+ * the generator keeps the chosen sequence in SongGeneratorPanel.chords. */
+typedef struct GeneratorChord {
+    /* One bit per chord of a style's table (1, 2, 4, ... 64); the
+     * allowed / preferred / excluded masks of ChooseWeightedChord and
+     * GenerateChordSequence select chords by it. */
+    unsigned char bit;
+    unsigned char kind;                  /* 0x1 not read by matched code */
+    /* 0x2 Note slots of the chord, -1 for none; [0] is the root
+     * (FillChordRootRhythmTrack plays it on the bass track). [0] of a
+     * style's first chord is the key's root (GetScaleNotePitch). */
+    signed char notes[5];
+} GeneratorChord;
+typedef char generator_chord_size_check[sizeof(GeneratorChord) == 7 ? 1 : -1];
+
+/* A rhythm (4 bytes) of the melody and bass tables; a 0 count ends a
+ * table (ChooseGeneratorRhythm). */
+typedef struct GeneratorRhythm {
+    unsigned char count;                 /* notes played */
+    /* 0x1 Levels it fits: bit 0-2 for SongGeneratorPanel.phraseLevel
+     * 1/2/4, bit 3 for the last chord of the song. */
+    unsigned char levels;
+    /* 0x2 Positions it fits (1 first chord, 2 middle, 4 last) and styles
+     * (8 styles 0-1, 16 style 2, 32 style 3, 64 style 4). */
+    unsigned char flags;
+    /* 0x3 Steps played, one bit per step of the 8, most significant
+     * first; only the first `count` set bits play. */
+    unsigned char steps;
+} GeneratorRhythm;
+
+/* One drum row of a GeneratorDrumPattern. */
+typedef struct GeneratorDrumVoice {
+    unsigned char count;                 /* hits per 8 steps */
+    signed char drum;                    /* drum id */
+    unsigned char steps;                 /* as GeneratorRhythm.steps */
+} GeneratorDrumVoice;
+/* Drum pattern (12 bytes): one voice per drum row, repeated over the
+ * pattern (FillSoundPercussionRows). */
+typedef struct GeneratorDrumPattern {
+    GeneratorDrumVoice rows[MUSIC_DRUM_ROWS];
+} GeneratorDrumPattern;
+
+/* A melody fragment (7 bytes) of the table at SongGeneratorPanel.phraseTable,
+ * found by FindMatchingGeneratorPhrases; a 0 count ends the table. */
+typedef struct GeneratorPhrase {
+    unsigned char count;                 /* notes, compared with the notes left */
+    unsigned char kind;                  /* 0x20 probably marks a repeated note (BuildGeneratorMelodicPhrase) */
+    unsigned char flags;                 /* chords it fits (bit 3-7) and position */
+    signed char degrees[4];              /* scale degrees; [0] % 7 must match the current degree */
+} GeneratorPhrase;
+
+/* A preset melody or bass line (36 bytes) of style 5. */
+typedef struct GeneratorPreset {
+    unsigned char instrument;            /* written to instrument[track] */
+    unsigned char volume;                /* written to volume[track] */
+    unsigned char flags;                 /* not read by matched code */
+    unsigned char rhythm;                /* not read by matched code */
+    signed char notes[MUSIC_STEPS];      /* note slots, -1 for none */
+} GeneratorPreset;
+
+/* A preset drum track (0x84 bytes) of style 5
+ * (CopyPresetDrums). */
+typedef struct GeneratorRhythmPreset {
+    unsigned char drumKit;
+    unsigned char volume;                /* written to volume[MUSIC_RHYTHM_TRACK] */
+    unsigned char pad2[2];
+    signed char drums[MUSIC_DRUM_ROWS][MUSIC_STEPS];
+} GeneratorRhythmPreset;
+typedef char generator_rhythm_preset_size_check[sizeof(GeneratorRhythmPreset) == 0x84 ? 1 : -1];
+
+/* Generator styles (SongGeneratorPanel.style). Their names are not
+ * known; style 5 copies preset melody, bass and drum tracks. */
+#define GENERATOR_STYLES 6
+#define GENERATOR_STYLE_PRESET 5
+#define GENERATOR_LEVELS 3          /* SongGeneratorPanel.level 0-2 */
+#define GENERATOR_MAX_CHORDS 8      /* chords per song: one per 8 steps, 4 per pattern */
+
+/* The song generator panel (functions 021f7b48-021f99f8), the object at
  * NoteEditor 0x2CFB4 (the note editor passes it to
- * ComposeSongWithCurrentSettings). Only the part up to the last field used
- * is declared; the panel takes 0x3594 bytes. Each MusicWidgetList is
- * followed by its widgets. */
+ * ComposeSongWithCurrentSettings), 0x3590 bytes (InitializeSongGenerator
+ * builds it; the note editor's next member follows it). Each
+ * MusicWidgetList is followed by its widgets. Its three option prompts
+ * choose whether the song is random, then the level and the style. */
 typedef struct SongGeneratorPanel {
-    unsigned char pad0[8];
-    void *parent;                        /* 0x08 DynamicCast to the class at 020c165c before use */
-    unsigned char padC[0xD8 - 0xC];
-    int paramD8;                         /* 0xD8 SetSongGeneratorParams */
-    int paramDC;
+    void *vtable;                        /* 0x00 set to 0220c528 by InitializeSongGenerator */
+    unsigned char pad4[8 - 4];
+    /* 0x08 Receiver of the panel's callbacks; DynamicCast to the class at
+     * 020c165c before its prompt functions are used. */
+    void *parent;
+    unsigned char padC[0xC0 - 0xC];
+    MusicSound sound;                    /* 0xC0 PlaySoundEffect player (sounds 7 and 14) */
+    unsigned char padC8[0xD8 - 0xC8];
+    int paramD8;                         /* 0xD8 SetSongGeneratorParams; passed to AttachSpriteWidgetToVector */
+    int animationFile;                   /* 0xDC SetSongGeneratorParams; GetArrayElement16 reads animations from it */
     short paramE0;                       /* 0xE0 */
     unsigned short promptE2;             /* 0xE2 passed to SetSelectionPromptLayout */
     unsigned short animBase;             /* 0xE4 last SetSongGeneratorParams argument - 318 */
     unsigned char padE6[2];
     int promptE8;                        /* 0xE8 passed to SetSelectionPromptLayout */
-    unsigned char tilemap[0x100 - 0xEC]; /* 0xEC CopyTilemap source (LoadSceneResource) */
+    unsigned char tilemap[0x100 - 0xEC]; /* 0xEC CopyTilemap source (LoadSceneResource); ConstructSceneControlBase */
     int messageBase;                     /* 0x100 message id of the first prompt; +1 to +3 for the options */
-    unsigned char prompt[0x124 - 0x104]; /* 0x104 passed to ConfigurePrompt* */
-    unsigned char flags124 : 3;          /* 0x124 */
+    /* 0x104 The prompt (ConstructMenuControlBaseB, as the lists): the
+     * lists below are attached to it, and it to the panel. Passed to
+     * ConfigurePrompt*. */
+    unsigned char prompt[0x124 - 0x104];
+    unsigned char flags124 : 3;          /* 0x124 the prompt's flags */
     unsigned char hideOption : 1;        /*       bit 3 tested by HidePanelIfFlagSet */
     unsigned char flags124_4 : 4;
-    unsigned char pad125[0x1DC - 0x125];
-    MusicWidgetList list1DC;
-    MusicWidget widgets2B4[5];           /* 0x2B4 [2].value picks the step (UpdateSongGeneratorState) */
-    MusicWidgetList list9E4;
-    MusicWidget widgetsABC[6];           /* 0xABC [3].value is copied to choice350C */
-    MusicWidgetList list135C;
-    MusicWidget widgets1434[9];          /* 0x1434 [6].value is copied to choice350E */
+    unsigned char pad125[0x15C - 0x125];
+    void *promptOwner;                   /* 0x15C the prompt's owner (+0x58): the panel */
+    unsigned char pad160[0x1DC - 0x160];
+    MusicWidgetList randomPrompt;
+    /* 0x2B4 First option prompt: [0] random, [1] chosen; [2] the cursor,
+     * whose value is the choice (UpdateSongGeneratorState steps by it). */
+    MusicWidget randomOptions[5];
+    MusicWidgetList levelPrompt;
+    /* 0xABC Second option prompt: [0]-[2] the levels, [3] the cursor,
+     * whose value is copied to level. */
+    MusicWidget levelOptions[6];
+    MusicWidgetList stylePrompt;
+    /* 0x1434 Third option prompt: [0]-[5] the styles, [6] the cursor,
+     * whose value is copied to style. */
+    MusicWidget styleOptions[9];
     MusicWidgetList list2124;
-    MusicWidget widgets21FC[6];          /* 0x21FC */
-    unsigned char pad2A9C[0x2B74 - 0x2A9C];
-    MusicWidgetList list2B74;
-    MusicWidget widgets2C4C[6];          /* 0x2C4C */
-    unsigned char pad34EC[0x350C - 0x34EC];
-    unsigned char choice350C;            /* 0x350C random 0-2, or widgetsABC[3].value */
-    unsigned char pad350D;
-    unsigned char choice350E;            /* 0x350E random 0-5, or widgets1434[6].value */
+    MusicWidget widgets21FC[3];          /* 0x21FC [2] shows the level or style */
+    MusicWidgetList list264C;
+    MusicWidget widgets2724[3];          /* 0x2724 [0] gets four table callbacks */
+    MusicWidgetList summaryList;
+    /* 0x2C4C Summary of the three choices: [3] random or chosen, [4] the
+     * level, [5] the style (OpenSoundOptions). */
+    MusicWidget summary[6];
+    /* 0x34EC Called on `parent`: onStep each time the panel opens or
+     * moves on to another prompt (SetPromptMessageAndShow,
+     * ConfirmGeneratorOptionsAndRandomize, InvokeCallbackThenUpdate,
+     * InvokeGeneratorCallbacksAndReset), callback34F4 by
+     * InvokeCallbackAndRefreshChild,
+     * callback34FC by InvokeGeneratorCallbacksAndReset, callback3504 by
+     * ResetPosThenInvokeCallback. The constructor sets the last three to
+     * the empty callback. */
+    MusicCallback onStep;
+    MusicCallback callback34F4;
+    MusicCallback callback34FC;
+    MusicCallback callback3504;
+    unsigned char level;                 /* 0x350C 0-2: random, or levelOptions[3].value */
+    /* 0x350D 1, 2 or 4 for level 0, 1, 2 (ComposeGeneratedSong); the
+     * rhythms' `levels` mask is tested against it. */
+    unsigned char phraseLevel;
+    unsigned char style;                 /* 0x350E 0-5: random, or styleOptions[6].value */
+    /* 0x350F 4 chords per pattern: patterns * 4 (ComposeGeneratedSong
+     * returns if that is 8 or more). Read unsigned. */
+    unsigned char chordCount;
+    /* 0x3510 1 for styles 1 and 4, else 0: the scale tried after the
+     * style's own one (GetScaleDegreeForPitch); also changes the chord
+     * choice (GenerateChordSequence). Probably major / minor. */
+    unsigned char altScale;
+    /* 0x3511 Melody rhythm per chord (index into melodyRhythmTable). In
+     * style 5, [0] is the preset melody. */
+    signed char melodyRhythms[GENERATOR_MAX_CHORDS];
+    /* 0x3519 Index into bassRhythmTable and drumTable; in style 5 the
+     * preset bass and drum track. */
+    signed char accompaniment;
+    signed char lowestNote;              /* 0x351A lowest note slot generated so far (reset to 24) */
+    signed char highestNote;             /* 0x351B highest (reset to 0) */
+    GeneratorChord chords[GENERATOR_MAX_CHORDS]; /* 0x351C GenerateChordSequence */
+    /* 0x3554 Output of BuildGeneratorMelodicPhrase (not matched): notes
+     * generated, and the notes for one chord. */
+    unsigned char phraseNoteCount;
+    unsigned char phraseNote3555;
+    signed char phraseNotes[8];          /* 0x3556 */
+    unsigned char pad355E[0x3560 - 0x355E];
+    /* 0x3560 Tables of the style (cleared after composing). */
+    GeneratorChord *chordTable;          /* 7 chords */
+    GeneratorRhythm *melodyRhythmTable;  /* 0x3564 */
+    GeneratorRhythm *bassRhythmTable;    /* 0x3568 FillChordRootRhythmTrack */
+    GeneratorDrumPattern *drumTable;     /* 0x356C FillSoundPercussionRows */
+    unsigned char pad3570[0x3580 - 0x3570];
+    GeneratorPhrase *phraseTable;        /* 0x3580 */
+    /* 0x3584 Preset tables of style 5 for the level. */
+    GeneratorPreset *melodyPresets;
+    GeneratorPreset *bassPresets;        /* 0x3588 */
+    GeneratorRhythmPreset *rhythmPresets; /* 0x358C */
 } SongGeneratorPanel;
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, parent, 0x08);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, sound, 0xC0);
 MUSIC_EDITOR_FIELD(SongGeneratorPanel, paramD8, 0xD8);
 MUSIC_EDITOR_FIELD(SongGeneratorPanel, animBase, 0xE4);
 MUSIC_EDITOR_FIELD(SongGeneratorPanel, promptE8, 0xE8);
 MUSIC_EDITOR_FIELD(SongGeneratorPanel, messageBase, 0x100);
-MUSIC_EDITOR_FIELD(SongGeneratorPanel, list1DC, 0x1DC);
-MUSIC_EDITOR_FIELD(SongGeneratorPanel, widgets2B4[2].value, 0x650);
-MUSIC_EDITOR_FIELD(SongGeneratorPanel, list9E4, 0x9E4);
-MUSIC_EDITOR_FIELD(SongGeneratorPanel, widgetsABC[3].value, 0xFC8);
-MUSIC_EDITOR_FIELD(SongGeneratorPanel, list135C, 0x135C);
-MUSIC_EDITOR_FIELD(SongGeneratorPanel, widgets1434[6].value, 0x1D90);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, promptOwner, 0x15C);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, randomPrompt, 0x1DC);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, randomOptions[2].value, 0x650);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, levelPrompt, 0x9E4);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, levelOptions[3].value, 0xFC8);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, stylePrompt, 0x135C);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, styleOptions[6].value, 0x1D90);
 MUSIC_EDITOR_FIELD(SongGeneratorPanel, list2124, 0x2124);
 MUSIC_EDITOR_FIELD(SongGeneratorPanel, widgets21FC[1].imageF4, 0x2460);
 MUSIC_EDITOR_FIELD(SongGeneratorPanel, widgets21FC[2].callback, 0x2590);
-MUSIC_EDITOR_FIELD(SongGeneratorPanel, list2B74, 0x2B74);
-MUSIC_EDITOR_FIELD(SongGeneratorPanel, widgets2C4C[5], 0x337C);
-MUSIC_EDITOR_FIELD(SongGeneratorPanel, choice350C, 0x350C);
-MUSIC_EDITOR_FIELD(SongGeneratorPanel, choice350E, 0x350E);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, list264C, 0x264C);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, widgets2724[0].callback84, 0x27A8);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, summaryList, 0x2B74);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, summary[5], 0x337C);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, onStep, 0x34EC);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, callback3504, 0x3504);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, level, 0x350C);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, style, 0x350E);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, melodyRhythms, 0x3511);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, lowestNote, 0x351A);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, chords, 0x351C);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, phraseNoteCount, 0x3554);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, phraseNotes, 0x3556);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, chordTable, 0x3560);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, drumTable, 0x356C);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, phraseTable, 0x3580);
+MUSIC_EDITOR_FIELD(SongGeneratorPanel, rhythmPresets, 0x358C);
+typedef char song_generator_size_check[sizeof(SongGeneratorPanel) == 0x3590 ? 1 : -1];
 
 /* The 0xD8-byte menu control at the start of the instrument picker
  * (ConstructMenuControlBase). */
@@ -289,7 +524,7 @@ typedef struct MusicInstrumentPicker {
     int track;                           /* 0x8270 the note editor's copy of gMusicEditTrack; 4 rhythm */
     /* 0x8274 Instrument (or kit) chosen, group * 8 + item; the note editor
      * stores the track's instrument when the picker opens. Choosing a group
-     * tab sets it to group * 8 (AnimateSoundSlotSelection). Read unsigned. */
+     * tab sets it to group * 8 (ShowInstrumentGroup). Read unsigned. */
     unsigned char instrument;
     /* 0x8275 Same encoding; read by AnimateSelectedSoundSlot and
      * PositionSoundTrackSelection. Its writer is not known yet. */
@@ -300,7 +535,7 @@ typedef struct MusicInstrumentPicker {
     unsigned char pad8277;
     int demoStep;                        /* 0x8278 next step of the 16-step demo phrase; 16 = stopped */
     /* 0x827C Called on base.owner when an instrument (SelectTrackInstrument)
-     * or a group tab (SelectInstrumentSlotWithSound) is chosen; both start as
+     * or a group tab (HandleInstrumentGroupTab) is chosen; both start as
      * the empty callback. */
     MusicCallback onInstrumentSelect;
     MusicCallback onGroupSelect;         /* 0x8284 */
@@ -322,7 +557,7 @@ MUSIC_EDITOR_FIELD(MusicInstrumentPicker, onInstrumentSelect, 0x827C);
 MUSIC_EDITOR_FIELD(MusicInstrumentPicker, onGroupSelect, 0x8284);
 typedef char music_picker_size_check[sizeof(MusicInstrumentPicker) == 0x828C ? 1 : -1];
 
-/* Values of the edit lock global data_021a2c24 (IsSoundSlotEnabled): any
+/* Values of the edit lock global gEditLock (IsEditedPatternLocked): any
  * other value defers to each pattern's extra[0]. */
 #define MUSIC_EDIT_UNLOCKED 0
 #define MUSIC_EDIT_LOCKED 1
@@ -356,6 +591,20 @@ enum NoteTool {
 
 #define NOTE_EDITOR_VISIBLE_STEPS 16
 #define NOTE_EDITOR_STEP_WIDTH 12   /* pixels per step on the score grid */
+
+/* Key shapes of the note editor's keyboard, one per note slot in the table
+ * gKeyboardKeyShapes (slot 0 is a G: the note label of slot n is
+ * (n + 7) % 12). A key's sprite animation is KEY_ANIMATION + 2 * shape, +1
+ * while it plays. */
+enum KeyShape {
+    KEY_WHITE_BLACK_ABOVE = 0,  /* C, F */
+    KEY_WHITE_BLACK_BELOW = 1,  /* E, B */
+    KEY_WHITE_BLACK_BOTH = 2,   /* D, G, A */
+    KEY_BLACK = 3
+};
+#define KEY_ANIMATION 248
+#define KEY_SLOT_HEIGHT 6           /* pixels per note slot on the keyboard and the score */
+#define DRUM_SLOT_HEIGHT 11         /* pixels per drum on the rhythm keyboard and score */
 
 /* Layout of the members up to 0x2347C, and the objects after it, from the
  * destructor DestructSoundEditorScene. Names like widgets314C are widget
@@ -400,29 +649,43 @@ typedef struct NoteEditor {
      * CopyTilemapRectangle fills for the microphone tool. */
     MusicImage images[13];
     MusicButtonGroup toolGroup;          /* 0x25EC selected: enum NoteTool */
-    MusicButton toolButtons[4];          /* 0x26D4 */
+    MusicButton toolButtons[4];          /* 0x26D4 enum NoteTool order; bit 0 of motionFlags enables a button */
     MusicButtonGroup group2CA4;
     MusicButton buttons2D8C[2];
     MusicWidgetList list3074;
-    MusicWidget widgets314C[13];         /* 0x314C [9]-[12] are the selection panel buttons */
-    MusicWidgetList list43FC;
+    /* 0x314C [1] active while flag2B779 is 0, [3]-[5] the track settings
+     * sprites (instrument icon, volume, pan), [8] the score page button
+     * (UpdateScorePageButton), [9] the undo button (animation 0xAF once
+     * undo is available), [10]-[12] the selection panel buttons. */
+    MusicWidget widgets314C[13];
+    MusicWidgetList list43FC;            /* 0x43FC bit 7 of flags cleared when a picker opens */
+    /* 0x44D4 [1] probably the play button: the stop handler resets its
+     * animation and callback6C. [3] is hidden while a prompt is open. */
     MusicWidget widgets44D4[4];
     MusicWidgetList panelList;           /* 0x4A94 */
-    /* 0x4B6C Sound panel widgets. [0].held (bit 6 of 0x4B8D) blocks touches
-     * on the score grid; [4].image is the track icon. */
+    /* 0x4B6C Sound panel widgets. Bit 0 of motionFlags of [0]-[2] is set
+     * while the sub panel is open (ToggleSoundSubPanel); [3].busy blocks
+     * the toggle. [0].held (bit 6 of 0x4B8D) blocks touches on the score
+     * grid; [3].image is the panel icon, [4].image the track icon. */
     MusicWidget panelWidgets[5];
     MusicWidgetList list529C;
     MusicWidget widgets5374[7];
     MusicWidgetList list5D84;
     MusicWidget widgets5E5C[2];
-    MusicWidgetList list613C;
-    MusicWidget widgets6214[54];
+    MusicWidgetList overviewList;
+    /* 0x6214 [2] the overview playhead (frame 0/3/6 stopped, +1 playing;
+     * bit 2 of motionFlags set while stopped or paused), [44]-[48] hidden
+     * on stop, [49] shown while playing. */
+    MusicWidget overview[54];
     MusicWidgetList noteSpriteList;      /* 0xAFB4 x is the score scroll, 120 - firstVisibleStep * 12 */
     MusicWidget noteSprites[4 * MUSIC_STEPS]; /* 0xB08C index step + row * 32 */
     MusicWidgetList beatList;            /* 0x1688C */
     MusicWidget beatWidgets[MUSIC_BEATS];     /* 0x16964 */
     MusicWidgetList list174E4;
     MusicWidget widgets175BC[32];
+    /* 0x1A3BC to 0x1BA64 Microphone tool controls: list1A3BC is shown
+     * while stopped, list1A774 / widgets1A84C and widgets1AC04[0] while
+     * recording; widgets1A84C[1].imageFC is the tempo ratio (20.12). */
     MusicWidgetList list1A3BC;
     MusicWidget widgets1A494[2];
     MusicWidgetList list1A774;
@@ -433,22 +696,29 @@ typedef struct NoteEditor {
     MusicWidget drumIcons[MUSIC_DRUM_IDS];    /* 0x1BB3C */
     MusicWidgetList keyList;             /* 0x1CF5C */
     MusicWidget keys[MUSIC_NOTE_SLOTS];       /* 0x1D034 keyboard, one per note slot */
-    MusicWidgetList list1F424;
-    MusicWidget widgets1F4FC[10];
-    MusicWidgetList list2035C;
-    MusicWidget widgets20434[8];
-    MusicWidgetList list20FB4;
-    MusicWidget widgets2108C[8];
+    MusicWidgetList flyingNotesList;
+    MusicWidget flyingNotes[10];
+    /* 0x2035C The volume picker: volumePicker[2 + index] are the options
+     * for volume index 0-4, [7] the cursor. */
+    MusicWidgetList volumePickerList;
+    MusicWidget volumePicker[8];
+    /* 0x20FB4 The pan picker: panPicker[2 + index] the options, [7] the
+     * cursor, [1] a marker that takes the chosen option's x. */
+    MusicWidgetList panPickerList;
+    MusicWidget panPicker[8];
     /* 0x21C0C, 0x21CD4 and 0x22B34 Objects like the arrangement scene's
      * listControl: the destructor frees their member at +0x24. */
     unsigned char listControl21C0C[0x21CCC - 0x21C0C];
     MusicSound sound21CCC;
     unsigned char listControl21CD4[0x21D94 - 0x21CD4];
     MusicSound sound21D94;
-    MusicWidget widget21D9C;
+    MusicWidget noteLabel;
     MusicWidget widget21F0C;
     MusicWidget widget2207C;
-    unsigned char widgets221EC[6][0x18C]; /* DestructWidget_02012968 */
+    /* 0x221EC Two rows of three particles (DestructWidget_02012968), shown
+     * by the frame update (021e14a4, not matched yet) when microphone
+     * recording starts. */
+    MusicParticle particles[2][3];
     unsigned char listControl22B34[0x22BF4 - 0x22B34];
     MusicSound sound22BF4;
     unsigned char pad22BFC[0x22C10 - 0x22BFC];
@@ -473,18 +743,38 @@ typedef struct NoteEditor {
     int drawStep;                        /* 0x2B754 step being drawn, -1 for none */
     MusicWidget *drawSprite;             /* 0x2B758 its sprite */
     int lastTouchedNote;                 /* 0x2B75C */
-    /* 0x2B760 While 0, AnimateInstrumentToggleButton plays only the
-     * button's press animation (180, 174); otherwise it flips toggle2B761
-     * (on: animations 178, 177; off: 179, 176). */
-    unsigned char flag2B760;
-    unsigned char toggle2B761;
+    /* 0x2B760 Set by the first edit that saved an undo point
+     * (MarkNoteEditorEdited, which also shows the undo button
+     * widgets314C[9] as enabled). While 0, AnimateUndoButton
+     * plays only the button's press animation (180, 174); otherwise it
+     * flips `undone` (on: animations 178, 177; off: 179, 176). */
+    unsigned char undoAvailable;
+    /* 0x2B761 1 while the last edit is undone: the undo button handler
+     * (HandleNoteEditorUndoButton) then saves the pattern to backups[1]
+     * and restores backups[0]; at 0 it restores backups[1] (redo). A new
+     * edit clears it. */
+    unsigned char undone;
     unsigned char editPending;           /* 0x2B762 set by ShowTrackSelectionControls; RevertPendingScoreEdit then restores backups[3] */
     unsigned char pad2B763;
-    int value2B764;                      /* 0x2B764 to 0x2B771: cleared by the constructor */
-    signed char flags2B768[2];
+    /* 0x2B764 Blink timer of drawSprite: the frame update (021e14a4, not
+     * matched yet) adds the frame time, wraps it at 0x1E000 and shows the
+     * sprite while it is <= 0xA000. Drawing a drum resets it. */
+    int blinkTime;
+    /* 0x2B768 Probably a blend weight, 0-12: the frame update moves it by
+     * blendStep and writes it, and 16 minus it, to the layer settings at
+     * gScreens. UpdateScoreBlendStep sets blendStep to 1
+     * while a selection or a drawn note is active, else to -1. */
+    signed char blendLevel;
+    signed char blendStep;               /* 0x2B769 */
     unsigned char pad2B76A[2];
     int pickerValue;                     /* 0x2B76C instrument, volume or pan chosen */
-    signed char flags2B770[2];
+    /* 0x2B770 Set once the pattern was backed up (SaveUndoPattern)
+     * during an erase stroke; the touch release plays the edit sound and
+     * clears it. */
+    unsigned char eraseBackedUp;        /* read unsigned */
+    /* 0x2B771 Set while the stylus is down on the score grid: the grid
+     * touch handler ignores repeats until the release clears it. */
+    unsigned char gridTouched;          /* read unsigned */
     unsigned char pad2B772[2];
     /* 0x2B774 Rows the sound panel's track list is shifted by: the touched
      * row minus this is the track, and the list widgets move to
@@ -506,7 +796,7 @@ typedef struct NoteEditor {
     signed char clipDrums[MUSIC_DRUM_ROWS][16]; /* 0x2BE09 */
     unsigned char pad2BE49[0x2BE4C - 0x2BE49];
     MusicTiming timing;                  /* 0x2BE4C */
-    signed char settingsOpen;            /* 0x2BE68 set by OpenTrackSettingsPrompt */
+    unsigned char settingsOpen;          /* 0x2BE68 set by OpenTrackSettingsPrompt; read unsigned */
     unsigned char pad2BE69[3];
     unsigned char object2BE6C[0x2BE78 - 0x2BE6C]; /* GetSpriteTileOffsetForEngine (ClearScoreSelection) */
     unsigned char imageBuffer[0x2BEF8 - 0x2BE78]; /* 0x2BE78 FreeImageBufferB; size unknown */
@@ -530,8 +820,7 @@ typedef struct NoteEditor {
     /* 0x2CFB4 Freed by DestructSoundTransferPanel; ComposeAndRefreshMusicTrack
      * hands it to ComposeSongWithCurrentSettings. */
     SongGeneratorPanel generator;
-    unsigned char generatorRest[0x30544 - 0x2CFB4 - sizeof(SongGeneratorPanel)];
-    signed char value30544;              /* 0x30544 cleared by the constructor */
+    unsigned char list174E4Visible;      /* 0x30544 SetSoundPanelVisible stores it and shows list174E4 with it; read unsigned */
     unsigned char pad30545[3];
     void *vtable30548;                   /* 0x30548 */
 } NoteEditor;
@@ -553,17 +842,17 @@ MUSIC_EDITOR_FIELD(NoteEditor, widgets314C, 0x314C);
 MUSIC_EDITOR_FIELD(NoteEditor, widgets314C[9], 0x3E3C);
 MUSIC_EDITOR_FIELD(NoteEditor, panelList, 0x4A94);
 MUSIC_EDITOR_FIELD(NoteEditor, panelWidgets[4].image, 0x51F4);
-MUSIC_EDITOR_FIELD(NoteEditor, list613C, 0x613C);
+MUSIC_EDITOR_FIELD(NoteEditor, overviewList, 0x613C);
 MUSIC_EDITOR_FIELD(NoteEditor, noteSpriteList.x, 0xAFC8);
 MUSIC_EDITOR_FIELD(NoteEditor, noteSprites, 0xB08C);
 MUSIC_EDITOR_FIELD(NoteEditor, beatWidgets, 0x16964);
 MUSIC_EDITOR_FIELD(NoteEditor, list1AB2C, 0x1AB2C);
 MUSIC_EDITOR_FIELD(NoteEditor, drumIcons, 0x1BB3C);
 MUSIC_EDITOR_FIELD(NoteEditor, keys, 0x1D034);
-MUSIC_EDITOR_FIELD(NoteEditor, list20FB4, 0x20FB4);
+MUSIC_EDITOR_FIELD(NoteEditor, panPickerList, 0x20FB4);
 MUSIC_EDITOR_FIELD(NoteEditor, listControl21C0C, 0x21C0C);
-MUSIC_EDITOR_FIELD(NoteEditor, widget21D9C, 0x21D9C);
-MUSIC_EDITOR_FIELD(NoteEditor, widgets221EC, 0x221EC);
+MUSIC_EDITOR_FIELD(NoteEditor, noteLabel, 0x21D9C);
+MUSIC_EDITOR_FIELD(NoteEditor, particles, 0x221EC);
 MUSIC_EDITOR_FIELD(NoteEditor, sceneObject, 0x22C10);
 MUSIC_EDITOR_FIELD(NoteEditor, textPanel, 0x23170);
 MUSIC_EDITOR_FIELD(NoteEditor, soundEffects, 0x2347C);
@@ -574,10 +863,13 @@ MUSIC_EDITOR_FIELD(NoteEditor, playState, 0x2B740);
 MUSIC_EDITOR_FIELD(NoteEditor, selectState, 0x2B744);
 MUSIC_EDITOR_FIELD(NoteEditor, savedTool, 0x2B748);
 MUSIC_EDITOR_FIELD(NoteEditor, value2B750, 0x2B750);
-MUSIC_EDITOR_FIELD(NoteEditor, flag2B760, 0x2B760);
-MUSIC_EDITOR_FIELD(NoteEditor, value2B764, 0x2B764);
-MUSIC_EDITOR_FIELD(NoteEditor, flags2B768, 0x2B768);
-MUSIC_EDITOR_FIELD(NoteEditor, flags2B770, 0x2B770);
+MUSIC_EDITOR_FIELD(NoteEditor, undoAvailable, 0x2B760);
+MUSIC_EDITOR_FIELD(NoteEditor, undone, 0x2B761);
+MUSIC_EDITOR_FIELD(NoteEditor, blinkTime, 0x2B764);
+MUSIC_EDITOR_FIELD(NoteEditor, blendLevel, 0x2B768);
+MUSIC_EDITOR_FIELD(NoteEditor, blendStep, 0x2B769);
+MUSIC_EDITOR_FIELD(NoteEditor, eraseBackedUp, 0x2B770);
+MUSIC_EDITOR_FIELD(NoteEditor, gridTouched, 0x2B771);
 MUSIC_EDITOR_FIELD(NoteEditor, flag2B778, 0x2B778);
 MUSIC_EDITOR_FIELD(NoteEditor, firstVisibleStep, 0x2B74C);
 MUSIC_EDITOR_FIELD(NoteEditor, drawStep, 0x2B754);
@@ -602,13 +894,18 @@ MUSIC_EDITOR_FIELD(NoteEditor, selectEndStep, 0x2BF20);
 MUSIC_EDITOR_FIELD(NoteEditor, audioStream, 0x2BF24);
 MUSIC_EDITOR_FIELD(NoteEditor, micInput, 0x2BF78);
 MUSIC_EDITOR_FIELD(NoteEditor, value2CFB0, 0x2CFB0);
-MUSIC_EDITOR_FIELD(NoteEditor, value30544, 0x30544);
+MUSIC_EDITOR_FIELD(NoteEditor, list174E4Visible, 0x30544);
 MUSIC_EDITOR_FIELD(NoteEditor, generator, 0x2CFB4);
 MUSIC_EDITOR_FIELD(NoteEditor, vtable30548, 0x30548);
 
 /* Arrangement scene mode (ArrangementScene.mode). */
 enum ArrangementMode {
     ARRANGE_NORMAL = 0,
+    /* The play button handler (HandleArrangementPlayButton) sets it and
+     * stops the picker's demo phrase; stop and pause set 0. In this mode a
+     * touched bar moves the playback timing to its slot
+     * (SelectArrangementBar). */
+    ARRANGE_PLAYING = 1,
     ARRANGE_BAR_SELECTED = 2,
     ARRANGE_DRAGGING_BAR = 3,
     ARRANGE_DRAGGING_END = 4,
@@ -627,8 +924,11 @@ enum ArrangementPicker {
 /* Indexes into ArrangementScene.widgets. */
 #define ARRANGE_END_MARKER 24        /* end-of-song marker */
 #define ARRANGE_SLOT_WIDGETS 25      /* widgets[25 + slot] is the bar of slot `slot` */
+#define ARRANGE_SLOT_CURSOR 49       /* on the selected bar (the highlighted one in ARRANGE_HIGHLIGHTING) */
 #define ARRANGE_PLAYHEAD 50          /* x/y at 0x12E60 */
+#define ARRANGE_DROP_MARKER 51       /* shows where a dragged bar would land */
 #define ARRANGE_WIDGETS 52
+
 
 /* Layout up to 0x1C5CC from the destructor DestructSongArrangementScene. */
 typedef struct ArrangementScene {
@@ -663,13 +963,20 @@ typedef struct ArrangementScene {
     MusicSound soundEffects;             /* 0x25A0 */
     MusicInstrumentPicker picker;        /* 0x25A8 */
     MusicWidgetList listA834;
+    /* 0xA90C [0], [1] two buttons that SetArrangementButtonsEnabled enables and
+     * disables (disabled in ARRANGE_BAR_SELECTED); [2] swaps places with
+     * songSettings[1] when the picker panel opens. */
     MusicWidget widgetsA90C[4];
-    MusicWidgetList listAECC;
-    MusicWidget widgetsAFA4[6];
-    MusicWidgetList listB844;
-    MusicWidget widgetsB91C[3];
-    MusicWidgetList listBD6C;
-    MusicWidget widgetsBE44[2];
+    MusicWidgetList songSettingsList;
+    /* 0xAFA4 Song settings (layout records 0220AD1C): [1] the song option,
+     * [2]/[3] the tempo digits, [5] the tempo slider knob. */
+    MusicWidget songSettings[6];
+    /* 0xB844 Menu shown for a selected slot whose pattern is in use;
+     * usedSlotButtons[0] is probably the copy button. */
+    MusicWidgetList usedSlotMenu;
+    MusicWidget usedSlotButtons[3];
+    MusicWidgetList blankSlotMenu;       /* 0xBD6C menu shown for a blank slot */
+    MusicWidget blankSlotButtons[2];
     MusicWidgetList listC124;
     MusicWidget widgetsC1FC[3];
     MusicWidgetList listC64C;
@@ -677,27 +984,41 @@ typedef struct ArrangementScene {
     MusicWidgetList listCA04;
     MusicWidget widgetsCADC[2];          /* 0xCADC [0] is the undo button (SaveSongUndoSnapshot) */
     MusicWidgetList listCDBC;
+    /* 0xCE94 [1] the record's title, [4] the tempo, [6] the end marker of
+     * the beat strip, [8]/[9] the playback buttons' sprites, [10] the track
+     * marker (x 31, y 70 + 20 * track or 110), [11 + track] the note
+     * indicators of the beat strip (UpdateTrackNoteIndicator). */
     MusicWidget widgetsCE94[16];
     MusicWidgetList widgetList;          /* 0xE594 */
     MusicWidget widgets[ARRANGE_WIDGETS]; /* 0xE66C see ARRANGE_* indexes */
     MusicWidgetList beatMarkList;        /* 0x1312C */
-    MusicWidget beatMarks[59];           /* 0x13204 [track * 11 + beat] for 5 tracks; 4 more after */
+    /* 0x13204 The beat strip: [track * 11 + column] the beat marks of 11
+     * columns, 24 px apart, at y 70 + 20 * track; [55]/[56] the two visible
+     * pattern labels and [57]/[58] their numbers
+     * (DrawScoreBarBackgroundsAndNumbers). */
+    MusicWidget beatMarks[59];
     MusicWidgetList timeDigitList;       /* 0x186D4 */
     /* 0x187AC Digits m, s, s: [0]-[2] the playback time, [3]-[5] the song
      * length (UpdateSongLengthTimeDigits). Animation 0x185 + digit, 0x18F
      * blank. */
     MusicWidget timeDigits[6];
-    MusicWidgetList list1904C;
-    MusicWidget widgets19124[13];
-    MusicWidgetList list1A3D4;
-    MusicWidget widgets1A4AC[8];
-    MusicWidgetList list1B02C;
-    MusicWidget widgets1B104[8];         /* 0x1B104 [5] moves to the chosen picker option */
+    /* 0x1904C The picker panel's track selector: options carry the track
+     * in value, [5] the cursor, [9] shows the rhythm track. */
+    MusicWidgetList trackPickerList;
+    MusicWidget trackPicker[13];
+    MusicWidgetList volumePickerList;    /* 0x1A3D4 volume picker: [5] the cursor, [6]/[7] the volume sprites */
+    MusicWidget volumePicker[8];
+    MusicWidgetList panPickerList;       /* 0x1B02C pan picker */
+    MusicWidget panPicker[8];            /* 0x1B104 [5] moves to the chosen option */
     /* 0x1BC84 ConstructListControl; the destructor frees its member at
      * 0x1BCA8 (DestroyMemberAt20). */
     unsigned char listControl[0x1BD44 - 0x1BC84];
     MusicSound sound1BD44;
-    unsigned char pad1BD4C[0x1BD60 - 0x1BD4C];
+    unsigned char pad1BD4C[4];
+    /* 0x1BD50 UpdateArrangementPreviewPlayback advances the playback
+     * position only while it is 0. Writer not found yet. */
+    int value1BD50;
+    unsigned char pad1BD54[0x1BD60 - 0x1BD54];
     MusicWidget widget1BD60;
     unsigned char sceneObject[0x1C2C0 - 0x1BED0]; /* 0x1BED0 ConstructSceneTextWidget / DestroySceneObject */
     unsigned char textPanel[0x1C5CC - 0x1C2C0];   /* 0x1C2C0 InitPromptSprite / DestructTextPanel */
@@ -708,7 +1029,8 @@ typedef struct ArrangementScene {
     int sliderX;                         /* 0x1C5D4 tempo slider drag */
     int sliderTouchX;
     int sliderLastX;                     /* 0x1C5DC */
-    unsigned char pad1C5E0[0x1C5E4 - 0x1C5E0];
+    unsigned char flag1C5E0;             /* 0x1C5E0 cleared when a tempo drag starts (BeginSoundControlEdit) */
+    unsigned char pad1C5E1[0x1C5E4 - 0x1C5E1];
     /* 0x1C5E4 InitTempoTiming(&timing, ..., slot * 32). bpm (0x1C5EC) is
      * 60 + 10 * tempo, or 120; step (0x1C5F0) is pattern * 32 + step;
      * position (0x1C5F8) advances MUSIC_PATTERN_TIME per pattern at 120 BPM. */
@@ -722,7 +1044,16 @@ typedef struct ArrangementScene {
     int grabX;                           /* 0x1C618 */
     int grabY;
     unsigned char beatMasks[MUSIC_TRACKS][192]; /* 0x1C620 bit n = step n, per beat */
-    unsigned char pad1C9E0[0x1C9E8 - 0x1C9E0];
+    /* 0x1C9E0 x of the first beat mark column, 20.12 fixed point:
+     * BuildSoundPatternBeatMasks sets 47 px, ResetArrangementPlaybackView places
+     * the marks 24 px apart from it. */
+    int beatMarkX;
+    /* 0x1C9E4 Set by EnterSongArrangementScene when the previous scene
+     * (last entry of the scene manager's history) is 10: the scene then
+     * shows the song at data_021a5e24 in ARRANGE_HIGHLIGHTING mode,
+     * probably to pick a pattern from another record. Read unsigned. */
+    unsigned char otherSongShown;
+    unsigned char pad1C9E5[0x1C9E8 - 0x1C9E5];
     unsigned char undoSong[0x2000];      /* 0x1C9E8 whole-song snapshot (MUSIC_SONG_SIZE used) */
     unsigned char redoSong[0x2000];      /* 0x1E9E8 */
     unsigned char undoAvailable;         /* 0x209E8 read unsigned (SaveSongUndoSnapshot) */
@@ -731,23 +1062,37 @@ typedef struct ArrangementScene {
     int pickerTrack;                     /* 0x209EC 0-3 melodic, 4 rhythm */
     int pickerKind;                      /* 0x209F0 enum ArrangementPicker */
     /* 0x209F4 Value chosen in each picker; the constructor starts them at
-     * 0, 3 and 2. SelectSoundSlotPromptValue stores the pan and writes it to
-     * pan[track] of every pattern (SetSoundSlotSelection). */
+     * 0, 3 and 2. SelectPanPickerOption stores the pan and writes it to
+     * pan[track] of every pattern (SetSongTrackPan). */
     int pickerInstrument;
     int pickerVolume;                    /* 0x209F8 */
     int pickerPan;                       /* 0x209FC */
-    signed char savedInstrument[MUSIC_PATTERNS]; /* 0x20A00 compared when a picker closes */
-    signed char savedVolume[MUSIC_PATTERNS];     /* 0x20A18 */
-    signed char savedPan[MUSIC_PATTERNS];        /* 0x20A30 */
+    /* 0x20A00 Copies of instrument[pickerTrack] (drum_kit for the rhythm
+     * track), volume[pickerTrack] and pan[pickerTrack] of each pattern;
+     * the picker close handlers (CloseArrangementInstrumentPicker,
+     * CloseArrangementVolumePicker / _021f30a0) save an undo
+     * snapshot when a pattern differs. Read unsigned. */
+    unsigned char savedInstrument[MUSIC_PATTERNS];
+    unsigned char savedVolume[MUSIC_PATTERNS];   /* 0x20A18 */
+    unsigned char savedPan[MUSIC_PATTERNS];      /* 0x20A30 */
     unsigned char dragStartTempo;        /* 0x20A48 tempo index when a tempo drag starts (a byte: BeginSoundControlEdit) */
-    unsigned char pad20A49[0x20A64 - 0x20A49];
+    unsigned char pad20A49[0x20A4C - 0x20A49];
+    /* 0x20A4C Passed each frame to DrawScoreBarBackgroundsAndNumbers
+     * (UpdateSoundEditorFrame); written by ScrollArrangementBeatStrip: the
+     * current, previous pattern, 0, the next two patterns and the strip's
+     * scroll offset in pixels. */
+    int barDrawArgs[6];
     unsigned char pickerSong[MUSIC_SONG_SIZE]; /* 0x20A64 song copy taken when a picker opens */
     unsigned char pickerSongSaved;       /* 0x2244B set by BeginSoundControlEdit with the pickerSong copy */
-    unsigned char pad2244C[0x22455 - 0x2244C];
+    /* 0x2244C Last touch position of a bar or end marker drag, less the
+     * grab offset; set to 0 when a drag starts. */
+    int dragX;
+    int dragY;                           /* 0x22450 */
+    unsigned char drag22454;             /* 0x22454 cleared when a drag starts; no reader found */
     unsigned char barDragAllowed;        /* 0x22455 */
     unsigned char barDragActive;
     unsigned char endDragActive;         /* 0x22457 */
-    signed char flags22458[2];           /* 0x22458 the constructor sets 1, 0; RestoreSoundControlGrid tests [0] */
+    unsigned char flags22458[2];         /* 0x22458 the constructor sets 1, 0; RestoreSoundControlGrid tests [0] (read unsigned) */
     unsigned char pad2245A[0x2245C - 0x2245A];
     void *vtable2245C;                   /* 0x2245C first word of an object built by ConstructResourceHandle */
 } ArrangementScene;
@@ -762,6 +1107,9 @@ MUSIC_EDITOR_FIELD(ArrangementScene, trackSounds, 0x2578);
 MUSIC_EDITOR_FIELD(ArrangementScene, soundEffects, 0x25A0);
 MUSIC_EDITOR_FIELD(ArrangementScene, picker, 0x25A8);
 MUSIC_EDITOR_FIELD(ArrangementScene, listA834, 0xA834);
+MUSIC_EDITOR_FIELD(ArrangementScene, songSettings, 0xAFA4);
+MUSIC_EDITOR_FIELD(ArrangementScene, usedSlotMenu, 0xB844);
+MUSIC_EDITOR_FIELD(ArrangementScene, blankSlotMenu, 0xBD6C);
 MUSIC_EDITOR_FIELD(ArrangementScene, listCDBC, 0xCDBC);
 MUSIC_EDITOR_FIELD(ArrangementScene, widgetList, 0xE594);
 MUSIC_EDITOR_FIELD(ArrangementScene, widgets, 0xE66C);
@@ -770,20 +1118,25 @@ MUSIC_EDITOR_FIELD(ArrangementScene, widgets[ARRANGE_PLAYHEAD].x, 0x12E60);
 MUSIC_EDITOR_FIELD(ArrangementScene, beatMarks, 0x13204);
 MUSIC_EDITOR_FIELD(ArrangementScene, timeDigits[0].image, 0x18874);
 MUSIC_EDITOR_FIELD(ArrangementScene, timeDigits[3].image, 0x18CC4);
-MUSIC_EDITOR_FIELD(ArrangementScene, list1904C, 0x1904C);
-MUSIC_EDITOR_FIELD(ArrangementScene, list1B02C, 0x1B02C);
+MUSIC_EDITOR_FIELD(ArrangementScene, trackPickerList, 0x1904C);
+MUSIC_EDITOR_FIELD(ArrangementScene, panPickerList, 0x1B02C);
+MUSIC_EDITOR_FIELD(ArrangementScene, volumePickerList, 0x1A3D4);
 MUSIC_EDITOR_FIELD(ArrangementScene, listControl, 0x1BC84);
+MUSIC_EDITOR_FIELD(ArrangementScene, value1BD50, 0x1BD50);
 MUSIC_EDITOR_FIELD(ArrangementScene, widget1BD60, 0x1BD60);
 MUSIC_EDITOR_FIELD(ArrangementScene, textPanel, 0x1C2C0);
 MUSIC_EDITOR_FIELD(ArrangementScene, mode, 0x1C5CC);
 MUSIC_EDITOR_FIELD(ArrangementScene, gridFlags, 0x1C5D0);
 MUSIC_EDITOR_FIELD(ArrangementScene, sliderX, 0x1C5D4);
+MUSIC_EDITOR_FIELD(ArrangementScene, flag1C5E0, 0x1C5E0);
 MUSIC_EDITOR_FIELD(ArrangementScene, timing, 0x1C5E4);
 MUSIC_EDITOR_FIELD(ArrangementScene, timing.bpm, 0x1C5EC);
 MUSIC_EDITOR_FIELD(ArrangementScene, timing.position, 0x1C5F8);
 MUSIC_EDITOR_FIELD(ArrangementScene, shownTime, 0x1C600);
 MUSIC_EDITOR_FIELD(ArrangementScene, grabX, 0x1C618);
 MUSIC_EDITOR_FIELD(ArrangementScene, beatMasks, 0x1C620);
+MUSIC_EDITOR_FIELD(ArrangementScene, beatMarkX, 0x1C9E0);
+MUSIC_EDITOR_FIELD(ArrangementScene, otherSongShown, 0x1C9E4);
 MUSIC_EDITOR_FIELD(ArrangementScene, undoSong, 0x1C9E8);
 MUSIC_EDITOR_FIELD(ArrangementScene, undoAvailable, 0x209E8);
 MUSIC_EDITOR_FIELD(ArrangementScene, pickerTrack, 0x209EC);
@@ -792,8 +1145,11 @@ MUSIC_EDITOR_FIELD(ArrangementScene, pickerPan, 0x209FC);
 MUSIC_EDITOR_FIELD(ArrangementScene, savedInstrument, 0x20A00);
 MUSIC_EDITOR_FIELD(ArrangementScene, savedPan, 0x20A30);
 MUSIC_EDITOR_FIELD(ArrangementScene, dragStartTempo, 0x20A48);
+MUSIC_EDITOR_FIELD(ArrangementScene, barDrawArgs, 0x20A4C);
 MUSIC_EDITOR_FIELD(ArrangementScene, pickerSong, 0x20A64);
 MUSIC_EDITOR_FIELD(ArrangementScene, pickerSongSaved, 0x2244B);
+MUSIC_EDITOR_FIELD(ArrangementScene, dragX, 0x2244C);
+MUSIC_EDITOR_FIELD(ArrangementScene, drag22454, 0x22454);
 MUSIC_EDITOR_FIELD(ArrangementScene, barDragAllowed, 0x22455);
 MUSIC_EDITOR_FIELD(ArrangementScene, flags22458, 0x22458);
 MUSIC_EDITOR_FIELD(ArrangementScene, vtable2245C, 0x2245C);

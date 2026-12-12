@@ -1,37 +1,45 @@
 /* WarioWare D.I.Y., ARM946E-S. ov017 021e30ac: per-frame update of a scrollable canvas view. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetEntryAnimation target_02011960
+#define gGraphicsEditTarget target_021a2c94
 #define StopSoundHandle_02005be0 target_02005be0
+#define gScreens target_020c94f4
 #define _s32_div_f target_020b3f68
 #define DrawDashedCanvasRectangle target_02013820
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define CopyCanvasLayerBuffer target_02012c1c
 #define BlitCanvasBrush target_0201308c
 #define GetTouchHistoryEntry target_02005950
-#define ApplySpriteOnce target_02005bbc
+#define gTouchInput target_020c97d8
+#define gGraphicsEditObject target_021a2bcc
+#define PlaySoundOnce target_02005bbc
+#define gSaveManagerHigh target_021cad24
 #define GetSpriteTileNumber target_0200aa84
 #define ClampS8_021e4680 target_021e4680
 #define UpdateGraphicsMenuObjects target_021f3ae8
 #define SprayCanvasBrush target_02012f54
 #define ClampInt_021e4664 target_021e4664
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtFrameCount target_02031458
 #define GetSpriteTileOffsetForEngine target_020168f8
+#define gKeyInput target_020c975c
+#define gGraphicsEditAnimation target_021a2c8c
 #define DrawEditorGlyphWithSprite target_021f1524
 #define RuntimeU32Div target_020b4174
 #define OnGraphicsCanvasTouchDrag target_021e675c
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 #define DrawSelectionFrame target_021f2d0c
-#define DrawEditorBackgroundTiles target_021f2b74
+#define CopyBackgroundUnderObject target_021f2b74
 #define SetCanvasScrollButtonsVisible target_021f3a64
-#define GetGraphicsToolPaletteOffset target_021f5de8
+#define GetCanvasClearColor target_021f5de8
 #define SnapSelectionRect target_021f6358
 #define DrawDashedCanvasLine target_0201351c
 #define DrawDashedCanvasEllipse target_02013c70
 #define DrawNextMessageGlyph target_02039198
-#define UpdatePaletteScrollAnimation target_020378f8
+#define UpdatePromptPaletteCycle target_020378f8
 #define UpdateCanvasZoom target_021f15a0
 #define DecrementCounter_02039d1c target_02039d1c
 #define IncrementCounter target_02039d4c
+#define gGraphicsEditFrame target_021a2c88
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -49,16 +57,16 @@ extern "C" s32 _s32_div_f(s32, s32);
 extern "C" void OnGraphicsCanvasTouchDrag(...);
 extern "C" void target_021e69cc(...);
 extern "C" void SetEntryAnimation(...);
-extern "C" void ApplySpriteOnce(...);
+extern "C" void PlaySoundOnce(...);
 extern "C" void StopSoundHandle_02005be0(...);
 extern "C" void ClampCanvasScrollAndUpdateArrows(...);
 extern "C" void DrawSelectionFrame(...);
 extern "C" void ClampS8_021e4680(...);
 extern "C" void UpdateGraphicsMenuObjects(...);
-extern "C" void DrawEditorBackgroundTiles(...);
+extern "C" void CopyBackgroundUnderObject(...);
 extern "C" void SetCanvasScrollButtonsVisible(...);
 extern "C" void SprayCanvasBrush(...);
-extern "C" s32 GetGraphicsToolPaletteOffset(...);
+extern "C" s32 GetCanvasClearColor(...);
 extern "C" void CopyCanvasLayerBuffer(...);
 extern "C" void BlitCanvasBrush(...);
 extern "C" void ClampInt_021e4664(...);
@@ -66,24 +74,24 @@ extern "C" void SnapSelectionRect(...);
 extern "C" void DrawDashedCanvasRectangle(...);
 extern "C" void DrawDashedCanvasLine(...);
 extern "C" void DrawDashedCanvasEllipse(...);
-extern "C" s32 GetObjectAnimationByte16(...);
+extern "C" s32 GetObjectArtFrameCount(...);
 extern "C" void GetSpriteTileOffsetForEngine(...);
 extern "C" u16 *GetTouchHistoryEntry(...);
 extern "C" void DrawNextMessageGlyph(...);
-extern "C" void UpdatePaletteScrollAnimation(...);
+extern "C" void UpdatePromptPaletteCycle(...);
 extern "C" void UpdateCanvasZoom(...);
 extern "C" s32 DecrementCounter_02039d1c(...);
 extern "C" void IncrementCounter(...);
 
-extern "C" u8 target_020c975c[];
-extern "C" u8 target_021cad24[];
-extern "C" u8 target_020c97d8[];
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gKeyInput[];
+extern "C" u8 gSaveManagerHigh[];
+extern "C" u8 gTouchInput[];
+extern "C" u8 gScreens[];
 extern "C" u16 target_021ff8d4[];
-extern "C" s32 target_021a2c94;
-extern "C" s32 target_021a2bcc;
-extern "C" s32 target_021a2c88;
-extern "C" s32 target_021a2c8c;
+extern "C" s32 gGraphicsEditTarget;
+extern "C" s32 gGraphicsEditObject;
+extern "C" s32 gGraphicsEditFrame;
+extern "C" s32 gGraphicsEditAnimation;
 extern "C" s32 target_021cb850;
 
 struct Self {
@@ -170,7 +178,7 @@ struct Self {
 #define P ((u8 *)self)
 #define VFN(obj, off) (*(s32 (**)(void *))(*(u8 **)(obj) + (off)))
 #define VBASE_1C() (*(s32 *)(P + *(s32 *)(*(u8 **)P - 0xc) + 0x1c))
-#define GIDX target_021a2c88
+#define GIDX gGraphicsEditFrame
 #define LAYER(g) (P + 0x1d240 + ((g) << 7))
 #define SRC_LAYER(g) (P + 0x1ce40 + ((g) << 8) + ((S->f_1dd40) << 7))
 #define DST_BUF() (*(u8 **)(P + (GIDX << 7) + 0x1d244))
@@ -204,7 +212,7 @@ struct Self {
 
 #define SLIDER(field, slot, lo, hi, btn_lo, btn_hi)                         \
     do {                                                                    \
-        u8 *_r = *(u8 **)(target_021cad24 + 0xb2c) + 0xb104 + target_021a2bcc * 0x88; \
+        u8 *_r = *(u8 **)(gSaveManagerHigh + 0xb2c) + 0xb104 + gGraphicsEditObject * 0x88; \
         r3v = (u32)(s32)*(s8 *)(_r + (slot));                               \
         L.v = (s8)((field) + *(s8 *)(_r + (slot)));                          \
         ClampS8_021e4680(&L.v, (lo), (hi));                                    \
@@ -251,7 +259,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
     dx = 0;
     dy = 0;
     if ((S->f_1bef4) == 0) {
-        u32 keys = target_020c975c[0x78] != 0 ? *(u32 *)target_020c975c : 0;
+        u32 keys = gKeyInput[0x78] != 0 ? *(u32 *)gKeyInput : 0;
         s32 ystill, xstill;
         s32 a, b, c, d;
         s32 oldx, oldy;
@@ -327,7 +335,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         if (dx < 0 || left)
             SetEntryAnimation(P + 0xba48, 0, 1);
         if ((S->f_1dd7c) != 0 || (S->f_1dd80) != 0 || dx != 0 || dy != 0)
-            ApplySpriteOnce(P + 0x2b7c, 0xa7);
+            PlaySoundOnce(P + 0x2b7c, 0xa7);
 
         oldx = (S->f_1dd64);
         oldy = (S->f_1dd68);
@@ -344,13 +352,13 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         if (oldx == (S->f_1dd64) && oldy == (S->f_1dd68))
             StopSoundHandle_02005be0(P + 0x2b7c, 0);
 
-        if (target_021a2c94 == 1) {
+        if (gGraphicsEditTarget == 1) {
             if ((S->f_1dde4) != 0) {
                 SLIDER(S->f_1dde4, 0x85, -0x60, 0x60, 0xd500, 0xd670);
             }
             r3v = (u32)(P + 0x1d000);
             if ((S->f_1dde8) != 0) {
-                u8 *_r = *(u8 **)(target_021cad24 + 0xb2c) + 0xb104 + target_021a2bcc * 0x88;
+                u8 *_r = *(u8 **)(gSaveManagerHigh + 0xb2c) + 0xb104 + gGraphicsEditObject * 0x88;
                 L.v2 = (s8)((S->f_1dde8) + *(s8 *)(_r + 0x86));
                 r3v = (S->f_1dde8) + *(s8 *)(_r + 0x86);
                 *(s8 *)(_r + 0x86) = (s8)r3v;
@@ -365,7 +373,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
                     StopSoundHandle_02005be0(P + 0x2b84, 0);
             }
             if ((S->f_1dde4) != 0 || (S->f_1dde8) != 0)
-                DrawEditorBackgroundTiles(self);
+                CopyBackgroundUnderObject(self);
             SetCanvasScrollButtonsVisible(self);
         }
 
@@ -373,7 +381,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         if (state == 3) {
             u8 *obj = P + 0x1b970;
             if (VFN(obj, 0x2c)(obj) != 0) {
-                ApplySpriteOnce(P + 0x2b6c, 0xb6);
+                PlaySoundOnce(P + 0x2b6c, 0xb6);
                 SprayCanvasBrush(SRC_LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), 0);
                 r3v = 0;
             } else {
@@ -383,8 +391,8 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
             u8 *obj = P + 0x1b970;
             if (VFN(obj, 0x2c)(obj) != 0) {
                 s32 t;
-                ApplySpriteOnce(P + 0x2b6c, 0xb6);
-                t = GetGraphicsToolPaletteOffset(self);
+                PlaySoundOnce(P + 0x2b6c, 0xb6);
+                t = GetCanvasClearColor(self);
                 SprayCanvasBrush(SRC_LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), t);
                 r3v = t;
             } else {
@@ -395,7 +403,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
 
     state = (S->f_1cd94);
     if (state == 5 || state == 6) {
-        if ((S->f_1cd9e) != 0 || target_021a2c94 == 1 || (S->f_23e55) != 0) {
+        if ((S->f_1cd9e) != 0 || gGraphicsEditTarget == 1 || (S->f_23e55) != 0) {
             s32 my, mx;
             (S->f_1cd9e) = 0;
             CopyCanvasLayerBuffer(LAYER(GIDX), SRC_LAYER(GIDX));
@@ -543,11 +551,11 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
             COPY_HI(*(u8 **)(P + 0x1d944));
         } else if (busy != 0 && (S->f_23e56) != 0) {
             COPY_HI(*(u8 **)(P + 0x1d944));
-        } else if ((S->f_1cdaa) != 0 && busy == 0 && target_021a2c94 == 1 &&
-                   GetObjectAnimationByte16(target_021cb850, target_021a2bcc, target_021a2c8c) >= 2) {
+        } else if ((S->f_1cdaa) != 0 && busy == 0 && gGraphicsEditTarget == 1 &&
+                   GetObjectArtFrameCount(target_021cb850, gGraphicsEditObject, gGraphicsEditAnimation) >= 2) {
             s32 prev = GIDX - 1;
             if (prev < 0)
-                prev = GetObjectAnimationByte16(target_021cb850, target_021a2bcc, target_021a2c8c) - 1;
+                prev = GetObjectArtFrameCount(target_021cb850, gGraphicsEditObject, gGraphicsEditAnimation) - 1;
             COPY_HI(*(u8 **)(P + (prev << 8) + ((S->f_1dd40) << 7) + 0x1ce44));
         } else if ((S->f_1cda9) != 0 && (S->f_1cd9c) == 0) {
             u8 *_s = *(u8 **)(P + 0x1d8c4);
@@ -566,10 +574,10 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
     GetSpriteTileOffsetForEngine(P + 0x1cdd4 + GIDX * 0xc);
     GetSpriteTileOffsetForEngine(P + 0x1ce04 + GIDX * 0xc);
     {
-        u16 a0 = *GetTouchHistoryEntry(target_020c97d8, 0xc);
-        if (*GetTouchHistoryEntry(target_020c97d8, 0) == a0) {
-            u16 a1 = GetTouchHistoryEntry(target_020c97d8, 0xc)[1];
-            if (GetTouchHistoryEntry(target_020c97d8, 0)[1] == a1)
+        u16 a0 = *GetTouchHistoryEntry(gTouchInput, 0xc);
+        if (*GetTouchHistoryEntry(gTouchInput, 0) == a0) {
+            u16 a1 = GetTouchHistoryEntry(gTouchInput, 0xc)[1];
+            if (GetTouchHistoryEntry(gTouchInput, 0)[1] == a1)
                 StopSoundHandle_02005be0(P + 0x2b74, 0);
         }
     }
@@ -579,21 +587,21 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
             StopSoundHandle_02005be0(P + 0x2b74, 0);
     }
     DrawNextMessageGlyph(self);
-    UpdatePaletteScrollAnimation(self, 0x20, VBASE_1C());
+    UpdatePromptPaletteCycle(self, 0x20, VBASE_1C());
     UpdateCanvasZoom(self);
 
     if ((S->f_1cda5) == 0) {
-        *(s32 *)(target_020c94f4 + 0x68) = 0;
-        *(s32 *)(target_020c94f4 + 0xbc) = 0;
-        *(s32 *)(target_020c94f4 + 0xc0) = 0;
+        *(s32 *)(gScreens + 0x68) = 0;
+        *(s32 *)(gScreens + 0xbc) = 0;
+        *(s32 *)(gScreens + 0xc0) = 0;
     } else {
-        *(s32 *)(target_020c94f4 + 0x68) = 2;
-        *(s32 *)(target_020c94f4 + 0xbc) = (S->f_1dd64) * (S->f_1dd84) - (S->f_1dd44);
-        *(s32 *)(target_020c94f4 + 0xc0) = (S->f_1dd68) * (S->f_1dd84) - (S->f_1dd48);
+        *(s32 *)(gScreens + 0x68) = 2;
+        *(s32 *)(gScreens + 0xbc) = (S->f_1dd64) * (S->f_1dd84) - (S->f_1dd44);
+        *(s32 *)(gScreens + 0xc0) = (S->f_1dd68) * (S->f_1dd84) - (S->f_1dd48);
         r3v = (S->f_1dd68);
     }
 
-    if ((S->f_1cd9c) != 0 || target_021a2c94 == 1 || target_021a2c94 == 4) {
+    if ((S->f_1cd9c) != 0 || gGraphicsEditTarget == 1 || gGraphicsEditTarget == 4) {
         s32 page = ((S->f_44) >> 14) & 0xf;
         if (page != (S->f_1cdd0)) {
             s32 bank;
@@ -604,13 +612,13 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         }
     }
 
-    switch (target_021a2c94) {
+    switch (gGraphicsEditTarget) {
     case 0:
     case 1:
     case 3:
     case 4:
         if (DecrementCounter_02039d1c(self) != 0) {
-            u8 *base = *(u8 **)(target_021cad24 + 0xb2c);
+            u8 *base = *(u8 **)(gSaveManagerHigh + 0xb2c);
             u32 n = *(u32 *)(base + 0xea6c);
             r3v = (u32)base;
             if (n < 0x9e340)
@@ -618,5 +626,5 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         }
         break;
     }
-    IncrementCounter(self, (target_021a2c94 == 2 || target_021a2c94 == 5) ? 2 : 0, 0);
+    IncrementCounter(self, (gGraphicsEditTarget == 2 || gGraphicsEditTarget == 5) ? 2 : 0, 0);
 }

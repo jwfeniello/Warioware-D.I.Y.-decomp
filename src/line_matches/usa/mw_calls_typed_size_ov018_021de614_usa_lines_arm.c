@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateMusicTrackPanAndPitch_021de614 ov018_021de614_usa_lines
+#define PlayDrumPatternPreview ov018_021de614_usa_lines
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
@@ -10,33 +10,40 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef signed char s8;
+#include "wwdiy/music.h"
 
 extern int NNS_SndArcPlayerStartSeqArcEx();
-extern u8 target_021fb120[];
-extern u8 target_021fb128[];
+extern s8 target_021fb120[]; /* pan index -> pan */
+extern u8 target_021fb128[]; /* volume index -> volume */
 extern unsigned long long _s32_div_f();
 extern void NNS_SndPlayerSetVolume();
 extern void SndPlayerSetTrackPan();
 extern void NNS_SndPlayerSetTempoRatio();
 
-void  UpdateMusicTrackPanAndPitch_021de614(int a1, int a2, int a3, unsigned char a4, void *a5, int a6, unsigned char a7)
-{
-  unsigned char *v7; 
-  unsigned short v9; 
+#define DRUM_SEQ_ARC 6 /* sequence archive of the drum sounds */
 
-  v7 = (unsigned char *)(a1 + 7 + 276 * a2);
-  NNS_SndArcPlayerStartSeqArcEx(a5, a6, -1, -1, 6, a4 + 14 * v7[270]);
-  if ( a7 != 0 )
+/* Plays drum `drum` of the kit of song pattern `pattern` on `player`
+ * (sequence kit * 14 + drum of archive 6), the rhythm-track counterpart of
+ * PlayInstrumentPatternPreview: full volume and centred pan with
+ * fixedVolume, else the pattern's rhythm-track volume and pan. The tempo
+ * ratio is the BPM of `tempo` relative to 120. */
+void  PlayDrumPatternPreview(MusicSong *song, int pattern, int tempo, unsigned char drum, void *player, int playerNo, unsigned char fixedVolume)
+{
+  MusicPattern *data;
+  unsigned short ratio; 
+
+  data = &song->patterns[pattern];
+  NNS_SndArcPlayerStartSeqArcEx(player, playerNo, -1, -1, DRUM_SEQ_ARC, drum + MUSIC_DRUM_IDS * (u8)data->drum_kit);
+  if ( fixedVolume != 0 )
   {
-    NNS_SndPlayerSetVolume(a5, 127);
-    SndPlayerSetTrackPan((void **)a5, 0xFFFF, 0);
+    NNS_SndPlayerSetVolume(player, 127);
+    SndPlayerSetTrackPan(player, 0xFFFF, 0);
   }
   else
   {
-    NNS_SndPlayerSetVolume(a5, ((u8 *)target_021fb128)[v7[260]]);
-    SndPlayerSetTrackPan((void **)a5, 0xFFFF, ((s8 *)target_021fb120)[v7[265]]);
+    NNS_SndPlayerSetVolume(player, target_021fb128[(u8)data->volume[MUSIC_RHYTHM_TRACK]]);
+    SndPlayerSetTrackPan(player, 0xFFFF, target_021fb120[(u8)data->pan[MUSIC_RHYTHM_TRACK]]);
   }
-  v9 = _s32_div_f((10 * a3 + 60) << 8, 120);
-  NNS_SndPlayerSetTempoRatio(a5, v9);
+  ratio = _s32_div_f(MUSIC_TEMPO_BPM(tempo) << 8, 120);
+  NNS_SndPlayerSetTempoRatio(player, ratio);
 }
-

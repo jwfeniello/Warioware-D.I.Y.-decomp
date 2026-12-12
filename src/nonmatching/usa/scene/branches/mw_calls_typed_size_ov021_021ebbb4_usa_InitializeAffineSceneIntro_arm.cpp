@@ -1,8 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeAffineSceneIntro ov021_021ebbb4_usa_InitializeAffineSceneIntro
+#define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
+#define gBgLayers target_021a0ad0
+#define FX_SinCosTable_ target_020ba9c0
 #define LoadCharacterGraphicsFile target_020088e0
 #define SetSceneLayerParams target_02008ddc
 #define LoadScreenTilemap target_02009380
@@ -12,17 +16,17 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define AttachChildToVector_02010eb0 target_02010eb0
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-extern u8 target_020c94f4[], target_021a0a6c[], target_021a0ad0[],
+extern u8 gScreens[], gPalettes[], gBgLayers[],
     target_021a0af8[], target_021a0b48[], target_021a0b5c[], target_021ee15c[],
     target_021ee248[], target_021ee258[], target_021ee26c[], target_021ee280[],
     target_021ee294[], target_021ee2a4[], target_021ee2b8[], target_021ee2cc[];
-extern short target_020ba9c0[];
+extern short FX_SinCosTable_[];
 int GetSpriteShapeSizeIndex(int), MathOp208f764ThenConvert(int);
 void LoadTwoResources(void *), LoadSceneResourceDefault(void *, void *, int),
     LoadCharacterGraphicsFile(int, void *, int, int),
@@ -30,7 +34,7 @@ void LoadTwoResources(void *), LoadSceneResourceDefault(void *, void *, int),
     LoadScreenTilemap(void *, void *, int, int),
     SetSpriteAnimParams(void *, int, int, int), SetControlVisibility(void *, int),
     SetSpriteAnimationIndex(void *, int), AttachChildToVector_02010eb0(void *, void *),
-    ApplySpriteIfEnabled(void *, int), PlaySoundEffect(void *, int);
+    PlaySoundIfEnabled(void *, int), PlaySoundEffect(void *, int);
 }
 
 extern "C" void InitializeAffineSceneIntro(u8 *scene) {
@@ -40,30 +44,30 @@ extern "C" void InitializeAffineSceneIntro(u8 *scene) {
   u8 *actors;
 
   LoadTwoResources(target_021ee15c);
-  (*(int *)(target_020c94f4 + 0x130)) = 1;
-  (*(int *)(target_020c94f4 + 0x10)) = 0x1D;
-  (*(int *)(target_020c94f4 + 0x138)) = 0x1D;
-  (*(int *)(target_020c94f4 + 0x48)) = 4;
-  (*(int *)(target_020c94f4 + 0x170)) = 4;
-  (*(int *)(target_020c94f4 + 0xC)) = 0;
-  (*(int *)(target_020c94f4 + 0x134)) = 0;
-  (*(int *)(target_020c94f4 + 0x64)) = 0;
-  (*(int *)(target_020c94f4 + 0x6C)) = 2;
-  (*(int *)(target_020c94f4 + 0x70)) = 3;
-  (*(int *)(target_020c94f4 + 0x18C)) = 0;
-  (*(int *)(target_020c94f4 + 0x194)) = 2;
-  (*(int *)(target_020c94f4 + 0x198)) = 1;
-  (*(int *)(target_020c94f4 + 0x34)) = 2;
-  (*(int *)(target_020c94f4 + 0x4C)) = 0;
-  (*(int *)(target_020c94f4 + 0x15C)) = 2;
-  (*(int *)(target_020c94f4 + 0x178)) = 1;
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + target_021a0a6c,
+  (*(int *)(gScreens + 0x130)) = 1;
+  (*(int *)(gScreens + 0x10)) = 0x1D;
+  (*(int *)(gScreens + 0x138)) = 0x1D;
+  (*(int *)(gScreens + 0x48)) = 4;
+  (*(int *)(gScreens + 0x170)) = 4;
+  (*(int *)(gScreens + 0xC)) = 0;
+  (*(int *)(gScreens + 0x134)) = 0;
+  (*(int *)(gScreens + 0x64)) = 0;
+  (*(int *)(gScreens + 0x6C)) = 2;
+  (*(int *)(gScreens + 0x70)) = 3;
+  (*(int *)(gScreens + 0x18C)) = 0;
+  (*(int *)(gScreens + 0x194)) = 2;
+  (*(int *)(gScreens + 0x198)) = 1;
+  (*(int *)(gScreens + 0x34)) = 2;
+  (*(int *)(gScreens + 0x4C)) = 0;
+  (*(int *)(gScreens + 0x15C)) = 2;
+  (*(int *)(gScreens + 0x178)) = 1;
+  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes,
                   target_021ee248, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + target_021a0a6c,
+  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes,
                   target_021ee248, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x18)) + target_021a0a6c,
+  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes,
                   target_021ee248, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x28)) + target_021a0a6c,
+  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes,
                   target_021ee248, 0);
   LoadCharacterGraphicsFile(0x16, target_021ee258, 0, 0);
   LoadCharacterGraphicsFile(0x26, target_021ee26c, 0, 0);
@@ -76,9 +80,9 @@ extern "C" void InitializeAffineSceneIntro(u8 *scene) {
   LoadScreenTilemap(target_021a0b48, target_021ee2b8, 0, 0);
   LoadScreenTilemap(target_021a0b5c, target_021ee2cc, 0, 0);
   j = 0;
-  (*(signed char *)(target_021a0ad0 + 0x38)) = 1;
-  (*(signed char *)(target_021a0ad0 + 0x88)) = 1;
-  (*(signed char *)(target_021a0ad0 + 0x9C)) = 1;
+  (*(signed char *)(gBgLayers + 0x38)) = 1;
+  (*(signed char *)(gBgLayers + 0x88)) = 1;
+  (*(signed char *)(gBgLayers + 0x9C)) = 1;
   actors = scene + 0x42898;
   do {
     offset = j * 0x170;
@@ -124,15 +128,15 @@ extern "C" void InitializeAffineSceneIntro(u8 *scene) {
   int angle = (int)(880.f * (65536.f / 360.f));
   int idx = ((angle % 65536) >> 4) * 2;
   int scale = MathOp208f764ThenConvert(0x2ccc);
-  int sine = (target_020ba9c0[idx] * scale) >> 12;
-  (*(int *)(target_020c94f4 + 0x1BC)) =
-      ((target_020ba9c0[idx + 1] * scale) >> 12);
-  (*(int *)(target_020c94f4 + 0x1C0)) = sine;
-  (*(int *)(target_020c94f4 + 0x1C4)) = (int)(0 - sine);
-  (*(int *)(target_020c94f4 + 0x1C8)) =
-      ((target_020ba9c0[idx + 1] * scale) >> 12);
+  int sine = (FX_SinCosTable_[idx] * scale) >> 12;
+  (*(int *)(gScreens + 0x1BC)) =
+      ((FX_SinCosTable_[idx + 1] * scale) >> 12);
+  (*(int *)(gScreens + 0x1C0)) = sine;
+  (*(int *)(gScreens + 0x1C4)) = (int)(0 - sine);
+  (*(int *)(gScreens + 0x1C8)) =
+      ((FX_SinCosTable_[idx + 1] * scale) >> 12);
   (*(int *)(scene + 0x461A0)) = 0;
   (*(int *)(scene + 0x461A8)) = 0;
-  ApplySpriteIfEnabled((scene + 0x411C8), 0x1BC);
+  PlaySoundIfEnabled((scene + 0x411C8), 0x1BC);
   PlaySoundEffect(scene + 0x42890, 273);
 }

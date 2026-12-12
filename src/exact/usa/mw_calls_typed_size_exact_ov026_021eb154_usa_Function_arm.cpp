@@ -2,9 +2,10 @@
 #define InitSceneResourcesAndSounds ov026_021eb154_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define SetSpriteAnimationIndex target_0200aa2c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
+#define gPalettes target_021a0a6c
 #define SetControlVisibility target_0200ea20
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundEffect target_02005ba4
@@ -26,7 +27,7 @@ typedef unsigned char u8;
 struct Entry { u32 a; u16 *p; u32 c; };
 
 extern "C" void PlaySoundEffectAlt(void *, s32);
-extern "C" void ApplySpriteIfEnabled(void *, s32);
+extern "C" void PlaySoundIfEnabled(void *, s32);
 extern "C" void PlaySoundEffect(void *, s32);
 extern "C" s32 IsSceneEnabled(void);
 extern "C" void LoadTwoResources(void *);
@@ -38,7 +39,7 @@ extern "C" void ShowSceneActorsAndBackgrounds(void *);
 extern "C" void SetControlVisibility(void *, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" u8 target_021eda88[];
-extern "C" Entry target_021a0a6c[];
+extern "C" Entry gPalettes[];
 extern "C" u8 target_021eda94[];
 extern "C" u8 target_021edaa0[];
 extern "C" u8 target_021edaac[];
@@ -55,18 +56,18 @@ extern "C" void InitSceneResourcesAndSounds(u8 *self)
     PlaySoundEffectAlt(self + 0x411c8, 0x10);
     if (IsSceneEnabled() != 0) {
         switch (KIND(self)) {
-        case 2: ApplySpriteIfEnabled(self + 0x411c8, 0x1c8); break;
-        case 0: ApplySpriteIfEnabled(self + 0x411c8, 0x1d0); break;
-        case 1: ApplySpriteIfEnabled(self + 0x411c8, 0x1d8); break;
-        default: ApplySpriteIfEnabled(self + 0x411c8, 0x1c8); break;
+        case 2: PlaySoundIfEnabled(self + 0x411c8, 0x1c8); break;
+        case 0: PlaySoundIfEnabled(self + 0x411c8, 0x1d0); break;
+        case 1: PlaySoundIfEnabled(self + 0x411c8, 0x1d8); break;
+        default: PlaySoundIfEnabled(self + 0x411c8, 0x1c8); break;
         }
         PlaySoundEffect(self + 0x425dc, 0x115);
     }
     LoadTwoResources(target_021eda88);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x14)], target_021eda94, 0);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x24)], target_021eda94, 0);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x18)], target_021edaa0, 0);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x28)], target_021edaac, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021eda94, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021eda94, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x18)], target_021edaa0, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x28)], target_021edaac, 0);
     UpdateSceneActorSprites_021ec074(self);
     AttachChildToVector_02010eb0(self + 0x262c, self + 0x43164);
     for (i = 0; i < 3; i++)

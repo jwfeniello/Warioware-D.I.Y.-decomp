@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadSaveRecordFromArchive main_0202bef8_usa_m2c
-#define LoadSaveArchiveResource target_0202b670
+#define LoadCreation target_0202b670
 #define GetSaveGroupEntryValue target_0202a350
 #define ClearBuffer100 target_0202d760
 #define ClearRecordBuffer target_0202d778
@@ -12,7 +12,7 @@
 typedef unsigned int u32;
 typedef int s32;
 
- LoadSaveArchiveResource();
+ LoadCreation();
  ClearBuffer100();
  ClearRecordBuffer();
  DoNothing_0202d8d8();
@@ -25,13 +25,13 @@ s32 LoadSaveRecordFromArchive(s32 arg0, s32 *arg1, s32 arg2, u32 arg3, s32 arg4,
 
     ClearRecordBuffer(arg1, arg2);
     ClearBuffer100(arg1);
-    LoadSaveArchiveResource(arg0, arg1, arg2, arg3, arg4, GetSaveGroupEntryValue(arg5, arg2, arg3, arg4), 1, 0x100, 0, arg5);
+    LoadCreation(arg0, arg1, arg2, arg3, arg4, GetSaveGroupEntryValue(arg5, arg2, arg3, arg4), 1, 0x100, 0, arg5);
     DoNothing_0202d8d8(arg1);
     if (IsValidArchiveHeader(arg1) == 0) {
         return 0;
     }
     temp_r10 = GetSaveGroupEntryValue(arg5, arg2, arg3, arg4);
-    LoadSaveArchiveResource(arg0, arg1, arg2, arg3, arg4, temp_r10, 0, GetSaveRecordSize(arg2), 1, arg5);
+    LoadCreation(arg0, arg1, arg2, arg3, arg4, temp_r10, 0, GetSaveRecordSize(arg2), 1, arg5);
     return 1;
 }
 

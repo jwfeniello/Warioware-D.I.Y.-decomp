@@ -6,6 +6,7 @@
 #define LoadScreenTilemap target_02009380
 #define CopyTilemap target_02008fe0
 #define RestartControlAnimation target_0200f274
+#define gNoCallback target_020bfc00
 #define StartRecordPanelSlide target_021e2464
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
@@ -16,7 +17,7 @@ struct Panel {
 extern "C" {
 extern u8 target_021e63a4[], target_021a0b20[], target_021e6538[],
     target_021e654c[], target_021e6560[];
-extern MemberCallbackRecord target_021e5540[], target_020bfc00;
+extern MemberCallbackRecord target_021e5540[], gNoCallback;
 void LoadTwoResources(u8 *), ConstructSceneControlBase(Panel *), DestructImageBufferC(Panel *),
     LoadScreenTilemap(Panel *, u8 *, int, int),
     CopyTilemap(u8 *, int, int, Panel *), RestartControlAnimation(u8 *, int),

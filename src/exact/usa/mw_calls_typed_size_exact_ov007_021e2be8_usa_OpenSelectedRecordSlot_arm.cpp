@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenSelectedRecordSlot ov007_021e2be8_usa_OpenSelectedRecordSlot
+#define gSaveManager target_021a2d24
 #define OpenRecordEntry target_0202bff0
 #define CloseSceneFileAndWaitDevice target_0202c1a4
 /* NAMES END */
@@ -11,7 +12,7 @@ struct Bank {
   int type, page, extra;
 };
 extern "C" {
-extern u8 target_021a2d24[], target_021a5d24[];
+extern u8 gSaveManager[], target_021a5d24[];
 int OpenRecordEntry(void *, void *, int, int, int);
 void CloseSceneFileAndWaitDevice(void *, void *);
 }
@@ -28,10 +29,10 @@ extern "C" int OpenSelectedRecordSlot(u8 *s, int index) {
   int type = *(int *)(s + off + 0xf360) == 1;
   u8 *dst = target_021a5d24;
   s[0x11fb5] = 1;
-  if (!OpenRecordEntry(target_021a2d24, dst, 1, type,
+  if (!OpenRecordEntry(gSaveManager, dst, 1, type,
                        *(int *)(s + 0xf364 + off) * 18 + slot))
     return 0;
   *(u8 **)(s + 0x11fb0) = dst;
-  CloseSceneFileAndWaitDevice(target_021a2d24, dst);
+  CloseSceneFileAndWaitDevice(gSaveManager, dst);
   return 1;
 }

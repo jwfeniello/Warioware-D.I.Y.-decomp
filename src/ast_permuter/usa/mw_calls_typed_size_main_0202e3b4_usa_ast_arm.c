@@ -1,57 +1,60 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckRuleBitsSet main_0202e3b4_usa_ast
+#define RuleHasLessonEntries main_0202e3b4_usa_ast
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_0202dcec target_0202dcec
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame_engine.h"
 
 extern unsigned int ReadRuleBits();
 extern unsigned int ClampUnsigned_0202dcec();
 
-int CheckRuleBitsSet(int a1, int a2, int a3)
+/* Returns 1 when a condition or action of rule `ruleIndex` of `object` has a
+ * lesson state (RULE_LOCK_DISABLED or RULE_LOCK_OPEN), looking at the
+ * entries up to the first empty one. `rules` is the packed rule table
+ * (game + GAME_RULES). */
+int RuleHasLessonEntries(u8 *rules, int object, int ruleIndex)
 {
-  int v3;
+  u8 *rule;
   int i;
-  unsigned int v5;
-  unsigned int v6;
-  int v8;
-  int v9;
-  unsigned int v10;
-  unsigned int v11;
-  v3 = (a1 + (720 * a2)) + (120 * a3);
+  unsigned int kind;
+  unsigned int lock;
+  int j;
+  u8 *actions;
+  unsigned int actionKind;
+  unsigned int actionLock;
+  rule = (rules + (GAME_RULES_PER_OBJECT * object)) + (GAME_RULE_SIZE * ruleIndex);
   for (i = 0; i < 6; ++i)
   {
-    v5 = ReadRuleBits(v3 + (8 * i), 0, 4);
-    if (ClampUnsigned_0202dcec(v5, 0, 6u) == 0)
+    kind = ReadRuleBits(rule + (GAME_CONDITION_SIZE * i), RULE_KIND_BIT, RULE_KIND_WIDTH);
+    if (ClampUnsigned_0202dcec(kind, 0, 6u) == 0)
     {
       break;
     }
-    v6 = ReadRuleBits(v3 + (8 * i), 52, 2);
-    if (ClampUnsigned_0202dcec(v6, 0, 2u) != 0)
+    lock = ReadRuleBits(rule + (GAME_CONDITION_SIZE * i), RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH);
+    if (ClampUnsigned_0202dcec(lock, 0, 2u) != RULE_LOCK_NONE)
     {
       return 1;
     }
   }
 
-  v8 = 0;
-  v9 = v3;
-  v9 = v9 + 48;
-  while (v8 < 6)
+  j = 0;
+  actions = rule;
+  actions = actions + OFFSET_OF(SavedRule, actions);
+  while (j < 6)
   {
-    v10 = ReadRuleBits(v9 + (12 * v8), 0, 4);
-    if (ClampUnsigned_0202dcec(v10, 0, 7u) == 0)
+    actionKind = ReadRuleBits(actions + (GAME_ACTION_SIZE * j), RULE_KIND_BIT, RULE_KIND_WIDTH);
+    if (ClampUnsigned_0202dcec(actionKind, 0, 7u) == 0)
     {
       break;
     }
-    v11 = ReadRuleBits(v9 + (12 * v8), 68, 2);
-    if (ClampUnsigned_0202dcec(v11, 0, 2u) != 0)
+    actionLock = ReadRuleBits(actions + (GAME_ACTION_SIZE * j), RULE_ACTION_LOCK_BIT, RULE_LOCK_WIDTH);
+    if (ClampUnsigned_0202dcec(actionLock, 0, 2u) != RULE_LOCK_NONE)
     {
       return 1;
     }
-    ++v8;
+    ++j;
   }
 
   return 0;
 }
-

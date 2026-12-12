@@ -10,7 +10,7 @@
 #define ConstructResourceHandle target_0200138c
 #define DestructImageBufferC target_02008c44
 #define ConstructListControl target_02011f90
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define InitPromptSprite target_02046ad8
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
@@ -28,7 +28,7 @@ typedef s32 M2C_UNK;
  DestructImageBufferC();
  ConstructMenuControlBaseB();
  ConstructListControl();
- ConstructSceneBaseControls();
+ ConstructSceneBase();
  InitPromptSprite();
  ConstructArrayElements();
 M2C_UNK ConstructImageBuffer();
@@ -42,7 +42,7 @@ extern M2C_UNK target_021e0b78;
 
 void * ConstructOverlay01Scene(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x44A4);
-    ConstructSceneBaseControls(arg0, &target_021e0690);
+    ConstructSceneBase(arg0, &target_021e0690);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e0aa8;
     M2C_FIELD(arg0, M2C_UNK **, 0x44A4) = &target_021e0b78;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e0b08;

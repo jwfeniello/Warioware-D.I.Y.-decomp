@@ -7,18 +7,19 @@
 #define SetControlVisibility target_0200ea20
 #define StartControlMotion target_021eb36c
 #define ReleaseImageBuffer target_01ff8364
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define ReleaseTileBuffer target_02008dec
+#define gPlayMaxLives target_021a2c44
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 
  ReleaseImageBuffer();
- ApplySpriteIfEnabled();
+ PlaySoundIfEnabled();
  ReleaseTileBuffer();
  SetControlVisibility();
  StartControlMotion();
-extern s32 target_021a2c44;
+extern s32 gPlayMaxLives;
 
 void InitTileBuffersAndTilemaps(s32 arg0) {
     s32 var_r6;
@@ -42,7 +43,7 @@ void ShowSlotControlsByCount(s32 arg0) {
 
     var_r4 = 0;
     do {
-        if (var_r4 < (s32) target_021a2c44) {
+        if (var_r4 < (s32) gPlayMaxLives) {
             var_r1 = 1;
         } else {
             var_r1 = 0;
@@ -72,6 +73,6 @@ void HideControlsAndSetSprite(s32 arg0) {
         SetControlVisibility((void *) ((var_r7 * 0x170) + (arg0 + 0x43744)), 0);
         var_r7 += 1;
     } while (var_r7 < 4);
-    ApplySpriteIfEnabled(arg0 + 0x411C8, 0x1B9);
+    PlaySoundIfEnabled(arg0 + 0x411C8, 0x1B9);
 }
 

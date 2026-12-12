@@ -4,9 +4,11 @@
 #define CallSceneManagerFunc0202fee4_021ea0ec ov012_021ea0ec_usa_m2c
 #define CallSceneManagerFunc0202fec0 ov012_021ea0a0_usa_m2c
 #define CallSceneManagerFunc0202fe9c ov012_021ea080_usa_m2c
+#define gEditLock target_021a2c24
 #define CopyRecordBlockB95A target_0202fe9c
 #define CopyRecordBlockBB89 target_0202fec0
 #define CopyRecordBlockE5B9 target_0202fee4
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,18 +20,18 @@ typedef s32 M2C_UNK;
  CopyRecordBlockBB89();
  CopyRecordBlockE5B9();
 extern M2C_UNK target_021b5d24;
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2c24;
+extern M2C_UNK gSaveManagerHigh;
+extern s32 gEditLock;
 extern s32 target_021c5d24;
 
 s32 IsSceneModeFlagSet_021e9fb8(void) {
-    if (target_021a2c24 == 0) {
+    if (gEditLock == 0) {
         return 0;
     }
-    if (target_021a2c24 == 1) {
+    if (gEditLock == 1) {
         return 1;
     }
-    if (M2C_FIELD(M2C_FIELD(&target_021cad24, void **, 0xB2C), u8 *, 0xE9) != 0) {
+    if (M2C_FIELD(M2C_FIELD(&gSaveManagerHigh, void **, 0xB2C), u8 *, 0xE9) != 0) {
         return 1;
     }
     return 0;

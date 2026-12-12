@@ -7,7 +7,7 @@
 #define RestartMicrogameRuntime target_01ff9d5c
 #define UpdatePreviewTimeDisplay target_021e9c3c
 #define IsObjectRuleSlotUsed target_02030a34
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PositionObjectSpriteOverlays target_02033068
 /* NAMES END */
@@ -15,68 +15,86 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 
-#define F8(b, o) (*(u8 *)((u8 *)(b) + (o)))
-#define PTR(b, o) (*(u8 **)((u8 *)(b) + (o)))
-#define SCENE (self + 0x7bc8)
-#define ENTRY(i) (self + 0x5db98 + (i) * 0x118)
-#define ITEM_A(i) (self + 0x9468 + (i) * 0x170)
-#define ITEM_B(i) (self + 0x7ed8 + (i) * 0x170)
-
-struct Scene {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18();
+/* The panel's vtable; slot 18 probably detaches its children before
+ * they are attached again in drawing order. */
+struct PanelObject {
+    virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
+    virtual void slot4(); virtual void slot5(); virtual void slot6(); virtual void slot7();
+    virtual void slot8(); virtual void slot9(); virtual void slot10(); virtual void slot11();
+    virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15();
+    virtual void slot16(); virtual void slot17(); virtual void slot18();
 };
 
+#define RESULT_MARKER 6
+/* controls7ED8[object] get animation CENTRE_MARKER_ANIMATION + the
+ * object's size. */
+#define CENTRE_MARKER_ANIMATION 0x51
+
 extern "C" {
-extern void *target_021cb850;
-void RestartMicrogameRuntime(void *p);
-void SetControlVisibility(void *p, s32 v);
-void UpdatePreviewTimeDisplay(void *self);
-void AttachChildToVector_02010eb0(void *scene, void *node);
-s32 IsObjectRuleSlotUsed(void *p, s32 i, s32 z);
-s32 CountActiveMicrogameObjects(void *p);
-s32 GetMicrogameObjectSlotOrder(void *p, s32 i);
-s32 GetObjectAnimationByte(void *p, s32 i);
-void SetSpriteAnimationIndex(void *p, s32 v);
-void PositionObjectSpriteOverlays(void *p);
+extern u8 *target_021cb850;  /* CurrentGame: the game being edited */
+void RestartMicrogameRuntime(MicrogameRuntime *);
+void SetControlVisibility(void *control, s32 visible);
+void UpdatePreviewTimeDisplay(MicrogameEditor *);
+void AttachChildToVector_02010eb0(EditorPanel *panel, void *child);
+s32 IsObjectRuleSlotUsed(u8 *game, s32 object, s32 rule);
+s32 CountActiveMicrogameObjects(u8 *game);
+/* The object at place `place` of the object order (0 = front). */
+s32 GetMicrogameObjectSlotOrder(u8 *game, s32 place);
+/* The object's size n: its art is (n + 1) * 16 pixels square. */
+s32 GetObjectSize(u8 *game, s32 object);
+void SetSpriteAnimationIndex(u8 *image, s32 animation);
+void PositionObjectSpriteOverlays(EditorSprite *);
 
-void RebuildEditorObjectDrawList(u8 *self)
-{
-    s32 i, n, k;
-    u8 *e, *b, *a;
-    void **gp;
-
-    PTR(self, 0x2b9a0) = self + 0x5db80;
-    RestartMicrogameRuntime(self + 0x2b99c);
-    SetControlVisibility(self + 0x6d28, 0);
-    UpdatePreviewTimeDisplay(self);
-    ((Scene *)SCENE)->v18();
-    AttachChildToVector_02010eb0(SCENE, self + 0x7ca0);
-    gp = &target_021cb850;
-    for (i = 0; i < 0xf; i++) {
-        if (IsObjectRuleSlotUsed(*gp, i, 0) == 0)
-            AttachChildToVector_02010eb0(SCENE, ENTRY(i));
-    }
-    for (n = CountActiveMicrogameObjects(*gp) - 1; n >= 0; n--) {
-        k = GetMicrogameObjectSlotOrder(*gp, n);
-        e = ENTRY(k);
-        a = ITEM_A(k);
-        b = ITEM_B(k);
-        PTR(e, 0x104) = a;
-        PTR(e, 0x108) = b;
-        AttachChildToVector_02010eb0(SCENE, e);
-        SetSpriteAnimationIndex(b + 0xc8, (s16)(GetObjectAnimationByte(*gp, k) + 0x51));
-        SetControlVisibility(a, F8(self, 0x2b74c));
-        AttachChildToVector_02010eb0(SCENE, b);
-    }
-    AttachChildToVector_02010eb0(SCENE, self + 0x7d68);
-    for (n = CountActiveMicrogameObjects(*gp) - 1; n >= 0; n--)
-        AttachChildToVector_02010eb0(SCENE, ITEM_A(GetMicrogameObjectSlotOrder(*gp, n)));
-    for (i = 0; i < 0xf; i++)
-        PositionObjectSpriteOverlays(ENTRY(i));
 }
+
+/* Resets the preview for the object view: makes stageDisplay the
+ * runtime's display, restarts the runtime, hides the result marker and
+ * updates the time display. Then rebuilds the children of firstTabPanel
+ * in drawing order: widget7CA0; the stageDisplay sprites of objects
+ * whose rule 0 slot is unused; for each active object from the back of
+ * the object order to the front, its sprite (with switchMarker
+ * controls9468[object] and centreMarker controls7ED8[object]) and
+ * controls7ED8[object] (animation 0x51 + size; controls9468[object]
+ * shown when toggle2B74C is set); control7D68; and controls9468 of each
+ * active object, back to front. Finally places the overlays of all 15
+ * sprites. */
+extern "C" void RebuildEditorObjectDrawList(MicrogameEditor *editor)
+{
+    s32 i, place, object;
+    EditorSprite *sprite;
+    EditorControl *centreMarker, *switchMarker;
+    u8 **game;
+
+    editor->runtime.display = (Display *)&editor->stageDisplay;
+    RestartMicrogameRuntime(&editor->runtime);
+    SetControlVisibility(&editor->controls6488[RESULT_MARKER], 0);
+    UpdatePreviewTimeDisplay(editor);
+    ((PanelObject *)&editor->firstTabPanel)->slot18();
+    AttachChildToVector_02010eb0(&editor->firstTabPanel, editor->widget7CA0);
+    game = &target_021cb850;
+    for (i = 0; i < EDITOR_OBJECTS; i++) {
+        if (IsObjectRuleSlotUsed(*game, i, 0) == 0)
+            AttachChildToVector_02010eb0(&editor->firstTabPanel, &editor->stageDisplay.sprites[i]);
+    }
+    for (place = CountActiveMicrogameObjects(*game) - 1; place >= 0; place--) {
+        object = GetMicrogameObjectSlotOrder(*game, place);
+        sprite = &editor->stageDisplay.sprites[object];
+        switchMarker = &editor->controls9468[object];
+        centreMarker = &editor->controls7ED8[object];
+        sprite->switchMarker = switchMarker;
+        sprite->centreMarker = centreMarker;
+        AttachChildToVector_02010eb0(&editor->firstTabPanel, sprite);
+        SetSpriteAnimationIndex(centreMarker->image,
+                                (s16)(GetObjectSize(*game, object) + CENTRE_MARKER_ANIMATION));
+        SetControlVisibility(switchMarker, (u8)editor->toggle2B74C);
+        AttachChildToVector_02010eb0(&editor->firstTabPanel, centreMarker);
+    }
+    AttachChildToVector_02010eb0(&editor->firstTabPanel, &editor->control7D68);
+    for (place = CountActiveMicrogameObjects(*game) - 1; place >= 0; place--)
+        AttachChildToVector_02010eb0(&editor->firstTabPanel,
+                                     &editor->controls9468[GetMicrogameObjectSlotOrder(*game, place)]);
+    for (i = 0; i < EDITOR_OBJECTS; i++)
+        PositionObjectSpriteOverlays(&editor->stageDisplay.sprites[i]);
 }

@@ -1,17 +1,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupSoundPanel ov018_021f33b0_usa_SetupSoundPanel
-#define ShowControlWithParams target_02012198
 #define SetBgLayersVisibility_021f4430 target_021f4430
+#define ShowControlWithParams target_02012198
 /* NAMES END */
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
+#include "wwdiy/music_editor.h"
 extern "C" {
-void ShowControlWithParams(u8 *, int, int, int, int), SetBgLayersVisibility_021f4430(u8 *, int);
+void ShowControlWithParams(u8 *, int, int, int, int),
+    SetBgLayersVisibility_021f4430(ArrangementScene *, int);
 }
-extern "C" void SetupSoundPanel(u8 *editor) {
-  ShowControlWithParams(editor + 0x1bc84, 2, 16, 1, 1);
+
+/* Shows the list control with table handler 65, clears bit 7 of
+ * listA834's flags and calls SetBgLayersVisibility_021f4430(16), as the
+ * other handlers that open the list control do. */
+extern "C" void SetupSoundPanel(ArrangementScene *scene) {
+  ShowControlWithParams(scene->listControl, 2, 16, 1, 1);
   MemberCallbackRecord p = {target_0220a244[65].functionAddress,
                             target_0220a244[65].encodedThisAdjustment - 112};
-  *(MemberCallbackRecord *)(editor + 0x1bd38) = p;
-  editor[0xa854] &= ~0x80;
-  SetBgLayersVisibility_021f4430(editor, 16);
+  *(MemberCallbackRecord *)&((MusicListControl *)scene->listControl)->callback = p;
+  scene->listA834.flags &= ~0x80;
+  SetBgLayersVisibility_021f4430(scene, 16);
 }

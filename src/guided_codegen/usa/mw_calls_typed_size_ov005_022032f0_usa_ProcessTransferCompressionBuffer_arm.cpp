@@ -3,7 +3,7 @@
 #define MemCopyAsm target_020956d8
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
-#define RegisterGraphicsResourceData target_02095860
+#define MI_UncompressLZ8 target_02095860
 #define MI_CompressLZFastImpl target_02095af8
 /* NAMES END */
 typedef unsigned char u8;
@@ -11,7 +11,7 @@ typedef unsigned U;
 extern "C" {
 void *AllocWithFlags(int, int);
 void FreeHeapLocked(void *), MemCopyAsm(const void *, void *, U),
-    RegisterGraphicsResourceData(const void *, void *);
+    MI_UncompressLZ8(const void *, void *);
 U MI_CompressLZFastImpl(const void *, U, void *, void *, int);
 }
 
@@ -38,7 +38,7 @@ extern "C" void ProcessTransferCompressionBuffer(u8 *s) {
       *(U *)(s + 0x4b1b8) = 0;
       return;
     }
-    RegisterGraphicsResourceData(input, *(void **)(s + 0x4b1b4));
+    MI_UncompressLZ8(input, *(void **)(s + 0x4b1b4));
     *(U *)(s + 0x4b1b8) = needed;
   }
 }

@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawSelectionFrame ov017_021f2d0c_usa_DrawSelectionFrame
+#define gBgLayers target_021a0ad0
+#define gGraphicsEditTarget target_021a2c94
 #define CopyTilemap target_02008fe0
 #define LoadTileResourceAt target_02008fac
 #define DrawTiledWindow target_0200910c
@@ -11,8 +13,8 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-extern u8 target_021a0ad0[];
-extern s32 target_021a2c94;
+extern u8 gBgLayers[];
+extern s32 gGraphicsEditTarget;
 void CopyTilemap(void *bg, int a, int b, void *src);
 void LoadTileResourceAt(void *bg, int a, void *src);
 void DrawTiledWindow(void *bg, u32 x, u32 y, u32 w, u32 h, void *src);
@@ -22,7 +24,7 @@ void SetTilemapCell(void *bg, u32 x, u32 y, u32 tile);
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
 #define FLAG(p, off) ((FLD(p, off, u8) >> 3) & 1)
-#define PUT(x, y, tx, ty) SetTilemapCell(target_021a0ad0, (x), (y), GetTilemapCell(tiles, (tx), (ty)))
+#define PUT(x, y, tx, ty) SetTilemapCell(gBgLayers, (x), (y), GetTilemapCell(tiles, (tx), (ty)))
 
 extern "C" void DrawSelectionFrame(u8 *self)
 {
@@ -30,9 +32,9 @@ extern "C" void DrawSelectionFrame(u8 *self)
     s32 t;
     u8 *tiles = self + 0x2ad8;
 
-    CopyTilemap(target_021a0ad0, 0, 0, self + 0x2a4c);
-    if (FLD(self, 0x1cd9c, u8) == 0 && target_021a2c94 == 1) {
-        LoadTileResourceAt(target_021a0ad0, 0, self + 0x2a74);
+    CopyTilemap(gBgLayers, 0, 0, self + 0x2a4c);
+    if (FLD(self, 0x1cd9c, u8) == 0 && gGraphicsEditTarget == 1) {
+        LoadTileResourceAt(gBgLayers, 0, self + 0x2a74);
     }
 
     t = FLD(self, 0x1dd5c, s32) * FLD(self, 0x1dd98, s32) / 4096;
@@ -46,7 +48,7 @@ extern "C" void DrawSelectionFrame(u8 *self)
 
     x0 = (FLD(self, 0x1dd44, s32) / 8 + 16) - (w >> 1);
     y0 = (FLD(self, 0x1dd48, s32) / 8 + 12) - (h >> 1);
-    DrawTiledWindow(target_021a0ad0, x0, y0, w, h, self + 0x2a9c);
+    DrawTiledWindow(gBgLayers, x0, y0, w, h, self + 0x2a9c);
 
     if (FLAG(self, 0xb788)) {
         PUT(x0, y0, 0, 0);

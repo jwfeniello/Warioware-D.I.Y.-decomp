@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateControlCallbacks_021e7728 ov005_021e7728_usa_UpdateControlCallbacks
+#define gNoCallback target_020bfc00
 #define SetTransferSlotEnabled target_0220185c
 #define ExpandTextMarkers target_0200c084
 #define SetMessageArg target_0200c250
@@ -36,9 +37,9 @@ void StartTransferPromptAnimation(u8 *, int, int);
 }
 extern "C" void UpdateControlCallbacks_021e7728(u8 *editor) {
   StartTransferPromptIfEnabled(editor);
-  *(MemberCallbackRecord *)(editor + 0x2588) = target_020bfc00;
-  StartTransferPromptAnimation(editor, target_020bfc00.functionAddress,
-                  target_020bfc00.encodedThisAdjustment);
+  *(MemberCallbackRecord *)(editor + 0x2588) = gNoCallback;
+  StartTransferPromptAnimation(editor, gNoCallback.functionAddress,
+                  gNoCallback.encodedThisAdjustment);
   u8 *selectedResource = GetTransferMessageBuffer(editor, *(int *)(editor + 0x25b8));
   SetMessageArg(editor + 0x28cc8, 11, (int)selectedResource);
   int result96 = GetMessageString(gMessageBank, 458895);
@@ -50,8 +51,8 @@ extern "C" void UpdateControlCallbacks_021e7728(u8 *editor) {
   callback1.encodedThisAdjustment -= 112;
   callback0 = target_02204fa0[412];
   callback0.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, callback0, callback1, target_020bfc00,
-                  target_020bfc00, target_020bfc00);
+  ConfigurePromptActions_02038290(editor, 0, callback0, callback1, gNoCallback,
+                  gNoCallback, gNoCallback);
   ResetControlCallbackState(editor);
   target_021fcbf4(editor, 0, 1, *(int *)(editor + 0x25b8),
                   *(int *)(editor + 0x25c0));

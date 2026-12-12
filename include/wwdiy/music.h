@@ -57,8 +57,8 @@ typedef struct MusicPattern {
     signed char instrument[MUSIC_MELODIC_TRACKS];
     /* 0x10E Drum kit 0-7. */
     signed char drum_kit;
-    /* 0x10F [0] is tested by IsArrangementBarEditable and IsSoundSlotEnabled,
-     * probably a lock flag; [1] is 1 in a blank pattern (InitTrackEntries). */
+    /* 0x10F [0] is tested by IsArrangementBarEditable and IsEditedPatternLocked,
+     * probably a lock flag; [1] is 1 in a blank pattern (InitBlankMusicPattern). */
     signed char extra[5];
 } MusicPattern; /* 0x114 bytes */
 

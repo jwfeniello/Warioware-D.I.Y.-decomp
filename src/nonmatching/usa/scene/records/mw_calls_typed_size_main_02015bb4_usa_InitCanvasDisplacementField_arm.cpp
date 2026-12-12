@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitCanvasDisplacementField main_02015bb4_usa_InitCanvasDisplacementField
 #define FreeHeapLocked target_0200274c
+#define gRandom target_01ffe200
 #define AllocWithFlags target_02002730
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define HwDivide64ThenConvert target_0208f6d8
@@ -31,7 +32,7 @@ struct Vector {
 extern "C" {
 void MemFill32(int, void *, int);
 int HwDivide64ThenConvert(int, int);
-extern int target_01ffe200;
+extern int gRandom;
 int NextMicrogameRandomValue(int *);
 int RandomRangeInclusive_01ff80b4(int *, int, int);
 }
@@ -88,7 +89,7 @@ extern "C" void InitCanvasDisplacementField(Effect *s,
       denom = (xx * xx + yy * yy) << 12;
       vx = HwDivide64ThenConvert(xx << 12, denom);
       vy = HwDivide64ThenConvert(yy << 12, denom);
-      int type = NextMicrogameRandomValue(&target_01ffe200) & 3;
+      int type = NextMicrogameRandomValue(&gRandom) & 3;
       int hi = 16, lo = -16;
       if (type == 0) {
         hi = -8;
@@ -97,13 +98,13 @@ extern "C" void InitCanvasDisplacementField(Effect *s,
         hi = 64;
         lo = 8;
       }
-      int shift = RandomRangeInclusive_01ff80b4(&target_01ffe200, lo, hi);
+      int shift = RandomRangeInclusive_01ff80b4(&gRandom, lo, hi);
       vx += shift;
       vy -= shift;
-      vx = ((long long)vx * RandomRangeInclusive_01ff80b4(&target_01ffe200, 2048, 16384) +
+      vx = ((long long)vx * RandomRangeInclusive_01ff80b4(&gRandom, 2048, 16384) +
             2048) >>
            12;
-      vy = ((long long)vy * RandomRangeInclusive_01ff80b4(&target_01ffe200, 2048, 16384) +
+      vy = ((long long)vy * RandomRangeInclusive_01ff80b4(&gRandom, 2048, 16384) +
             2048) >>
            12;
       ((Vector *)s->work)[index].x = vx < 0 ? -vx : vx;

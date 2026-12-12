@@ -15,60 +15,69 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- DrawPromptText();
- ClearTopScreenTilemap();
-M2C_UNK * GetMessageString();
-extern M2C_UNK gMessageBank;
+void DrawPromptText(GraphicsObjectMenu *, GraphicsSurface *, u8 *);
+void ClearTopScreenTilemap(GraphicsObjectMenu *);
+u8 *GetMessageString(u8 *, s32);
+extern u8 gMessageBank[];
 
-void ShowFrameCopyPrompt(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x10000A));
-    M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
-    ClearTopScreenTilemap(arg0);
+/* Object screen prompts. Each draws one message of bank 0x10 into
+ * promptImage, activates the control at 0xC84 and clears the top screen
+ * tilemap. */
+
+/* Message 0x10000A. */
+void ShowFrameCopyPrompt(GraphicsObjectMenu *menu) {
+    DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x10000A));
+    GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
+    ClearTopScreenTilemap(menu);
 }
 
-void ShowFrameResizePromptMsg0D(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x10000D));
-    M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
-    ClearTopScreenTilemap(arg0);
+/* Message 0x10000D. */
+void ShowFrameResizePromptMsg0D(GraphicsObjectMenu *menu) {
+    DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x10000D));
+    GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
+    ClearTopScreenTilemap(menu);
 }
 
-void ShowFrameResizePromptMsg11(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x100011));
-    M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
-    ClearTopScreenTilemap(arg0);
+/* Message 0x100011. */
+void ShowFrameResizePromptMsg11(GraphicsObjectMenu *menu) {
+    DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x100011));
+    GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
+    ClearTopScreenTilemap(menu);
 }
 
-void ShowAnimationSourcePrompt(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x10000B));
-    M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
-    ClearTopScreenTilemap(arg0);
+/* Message 0x10000B. */
+void ShowAnimationSourcePrompt(GraphicsObjectMenu *menu) {
+    DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x10000B));
+    GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
+    ClearTopScreenTilemap(menu);
 }
 
-void ShowAnimationCopyDestPrompt(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x10000C));
-    M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
-    ClearTopScreenTilemap(arg0);
+/* Message 0x10000C. */
+void ShowAnimationCopyDestPrompt(GraphicsObjectMenu *menu) {
+    DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x10000C));
+    GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
+    ClearTopScreenTilemap(menu);
 }
 
-void ShowFramePromptText_021fdbf4(void *arg0) {
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, 0x100010));
-    M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
-    ClearTopScreenTilemap(arg0);
+/* Message 0x100010. */
+void ShowFramePromptText_021fdbf4(GraphicsObjectMenu *menu) {
+    DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, 0x100010));
+    GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
+    ClearTopScreenTilemap(menu);
 }
 
-void ShowFramePromptText_021fdc40(void *arg0, s32 arg1) {
-    s32 var_r1;
+/* Message 0x10000E when `which` is set, else 0x10000F. */
+void ShowFramePromptText_021fdc40(GraphicsObjectMenu *menu, s32 which) {
+    s32 message;
 
-    if (arg1 != 0) {
-        var_r1 = 0x10000E;
+    if (which != 0) {
+        message = 0x10000E;
     } else {
-        var_r1 = 0x10000F;
+        message = 0x10000F;
     }
-    DrawPromptText(arg0, ((void *)arg0) + 0x24D8, GetMessageString(&gMessageBank, var_r1));
-    M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
-    ClearTopScreenTilemap(arg0);
+    DrawPromptText(menu, &menu->promptImage, GetMessageString(gMessageBank, message));
+    GRAPHICS_SET_ACTIVE(menu->controlC84, 1);
+    ClearTopScreenTilemap(menu);
 }
-

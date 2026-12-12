@@ -3,25 +3,29 @@
 #define ComputeOctaveShiftTowardPitch target_021fac44
 /* NAMES END */
 typedef signed char s8;
-typedef unsigned char u8;
-extern "C" s8 ComputeOctaveShiftTowardPitch(u8 *, int, int, int);
+#include "wwdiy/music_editor.h"
+extern "C" s8 ComputeOctaveShiftTowardPitch(SongGeneratorPanel *, int, int, int);
 
-extern "C" int FitPitchToEditorRange(u8 *s, int pitch,
-                                                        int base, int tol) {
-  s8 step = ComputeOctaveShiftTowardPitch(s, pitch, base, tol);
-  int lo = (s8)s[0x351b] - 17;
-  if (base + step < lo)
-    step = (s8)(step + 12);
-  int hi = (s8)s[0x351a] + 17;
-  if (base + step > hi)
-    step = (s8)(step - 12);
-  int key = base + step;
-  int diff = pitch - key;
-  if (diff > tol || diff < -tol)
+/* Returns the octave shift for note `base` that puts it within `range`
+ * of `pitch` (ComputeOctaveShiftTowardPitch), moved an octave when the
+ * result would leave the band from highestNote - 17 to lowestNote + 17.
+ * Returns -1 when no such shift keeps the note within range, inside
+ * slots 0-24 and inside that band. */
+extern "C" int FitPitchToEditorRange(SongGeneratorPanel *panel, int pitch, int base, int range) {
+  s8 shift = ComputeOctaveShiftTowardPitch(panel, pitch, base, range);
+  int lo = panel->highestNote - 17;
+  if (base + shift < lo)
+    shift = (s8)(shift + 12);
+  int hi = panel->lowestNote + 17;
+  if (base + shift > hi)
+    shift = (s8)(shift - 12);
+  int note = base + shift;
+  int diff = pitch - note;
+  if (diff > range || diff < -range)
     return -1;
-  if (key > 24 || key > hi)
+  if (note > MUSIC_NOTE_SLOTS - 1 || note > hi)
     return -1;
-  if (key < 0 || key < lo)
+  if (note < 0 || note < lo)
     return -1;
-  return step;
+  return shift;
 }

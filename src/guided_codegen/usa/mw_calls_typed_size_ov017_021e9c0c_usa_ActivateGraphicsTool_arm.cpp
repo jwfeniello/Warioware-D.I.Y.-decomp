@@ -1,54 +1,70 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ActivateGraphicsTool_021e9c0c ov017_021e9c0c_usa_ActivateGraphicsTool
+#define StartCanvasSweepClear ov017_021e9c0c_usa_ActivateGraphicsTool
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define NNS_SndHeapLoadState target_0208dd2c
 #define IsIdle target_0208dea0
 #define ActivateButtonAndPlaySound target_02037bd4
-#define CheckGraphicsToolRestriction target_021f5f7c
+#define IsGraphicsEditLocked target_021f5f7c
 #define ApplyGraphicsSelection target_021f1dd4
 #define SaveCanvasUndoSnapshot target_021f1a80
 #define AnimatePromptTextFromTable target_02037cf8
 /* NAMES END */
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
+#include "wwdiy/graphics_editor.h"
+
+/* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
+ * hence the casts at their calls. */
 extern "C" {
-void SetControlVisibility(u8 *, int), SetSpriteAnimationIndex(u8 *, int);
+void SetControlVisibility(GraphicsWidget *, int), SetSpriteAnimationIndex(unsigned char *, int);
 }
-extern "C" void ActivateGraphicsTool_021e9c0c(u8 *editor,
-                                                        u8 *control) {
-  if (FinishGraphicsToolStep_021f4ea4(editor))
+
+/* Entries of the callback table at 02202600 used here. */
+#define CALLBACK_SWEEP_ROW 14       /* UpdateEditorHorizontalGuide */
+#define CALLBACK_SWEEP_MOVE 7       /* ScrollGraphicsEditorCursor */
+
+/* Press handler of the sweeping canvas clear: like FillGraphicsEditorLayer
+ * up to the undo snapshot (sound 7), then starts the sweep instead of
+ * filling at once. The scene's per-frame callback becomes
+ * UpdateEditorHorizontalGuide, sweepWidgets[0] shows sprite 105, and
+ * sweepWidgets[1] starts at (128, 192) with ScrollGraphicsEditorCursor as
+ * its per-frame callback, run on the scene's control at 0x38. */
+extern "C" void StartCanvasSweepClear(GraphicsEditor *editor,
+                                                        GraphicsWidget *control) {
+  if (FinishGraphicsToolStep_021f4ea4((u8 *)editor))
     return;
   u8 *context = (u8 *)&target_0219f040;
   NNS_SndHeapLoadState(*(u8 **)context, 2);
   IsIdle(7, *(u8 **)context);
-  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
-  if (CheckGraphicsToolRestriction(editor))
+  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
+  if (IsGraphicsEditLocked((u8 *)editor))
     return;
-  ApplyGraphicsSelection(editor);
-  FinishGraphicsToolStep_021f4ea4(editor);
-  *(int *)(editor + 0x1cd94) = 0;
-  SaveCanvasUndoSnapshot(editor);
-  AnimatePromptTextFromTable(editor, control, 0, 1000);
-  editor[0x1cda1] = 1;
+  ApplyGraphicsSelection((u8 *)editor);
+  FinishGraphicsToolStep_021f4ea4((u8 *)editor);
+  editor->toolStep = 0;
+  SaveCanvasUndoSnapshot((u8 *)editor);
+  AnimatePromptTextFromTable((u8 *)editor, (u8 *)control, 0, 1000);
+  editor->effectRunning = 1;
   {
-    MemberCallbackRecord p = {target_02202600[14].functionAddress,
-                              target_02202600[14].encodedThisAdjustment - 112};
-    *(MemberCallbackRecord *)(editor + 0x94) = p;
+    MemberCallbackRecord p = {target_02202600[CALLBACK_SWEEP_ROW].functionAddress,
+                              target_02202600[CALLBACK_SWEEP_ROW].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)&editor->updateCallback = p;
   }
-  SetControlVisibility(editor + 0x1cab0, 1);
-  SetSpriteAnimationIndex(editor + 0x1cb78, 105);
-  *(short *)(editor + 0x1cc34) = 128;
-  *(short *)(editor + 0x1cc36) = 192;
-  SetControlVisibility(editor + 0x1cc20, 1);
-  u8 *owner = editor;
+  SetControlVisibility(&editor->sweepWidgets[0], 1);
+  SetSpriteAnimationIndex(editor->sweepWidgets[0].image, 105);
+  editor->sweepWidgets[1].x = 128;
+  editor->sweepWidgets[1].y = 192;
+  SetControlVisibility(&editor->sweepWidgets[1], 1);
+  /* &editor->vtable38 with the null check of a base class conversion. */
+  u8 *owner = (u8 *)editor;
   if (owner)
     owner += 56;
-  *(u8 **)(editor + 0x1cc78) = owner;
+  editor->sweepWidgets[1].receiver = owner;
   {
-    MemberCallbackRecord p = {target_02202600[7].functionAddress,
-                              target_02202600[7].encodedThisAdjustment - 112};
-    *(MemberCallbackRecord *)(editor + 0x1cc7c) = p;
+    MemberCallbackRecord p = {target_02202600[CALLBACK_SWEEP_MOVE].functionAddress,
+                              target_02202600[CALLBACK_SWEEP_MOVE].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)&editor->sweepWidgets[1].updateCallback = p;
   }
-  SetSpriteAnimationIndex(editor + 0x1cce8, 105);
+  SetSpriteAnimationIndex(editor->sweepWidgets[1].image, 105);
 }

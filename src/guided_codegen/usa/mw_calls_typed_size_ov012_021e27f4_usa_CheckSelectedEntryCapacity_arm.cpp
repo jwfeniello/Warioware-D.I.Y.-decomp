@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckSelectedEntryCapacity ov012_021e27f4_usa_CheckSelectedEntryCapacity
-#define GetObjectTotalCapacity target_02031188
+#define CountObjectArtBlocks target_02031188
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetFreeObjectTileCount target_0203135c
 #define GetMessageString target_0200c3cc
@@ -12,7 +13,9 @@
 #define RestartControlAnimation target_0200f274
 #define DrawEditorPromptBackground target_02038ca0
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define GetObjectAnimationCapacity target_02031200
+#define gSaveManagerHigh target_021cad24
+#define gBgLayers target_021a0ad0
+#define CountArtBlocks target_02031200
 #define HasExtendedRuleTime target_02030de4
 #define SetAnimationActive target_0200ee2c
 #define ShowCreationModePanel target_021e3f2c
@@ -22,12 +25,12 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021ecd00[], target_020bfc00;
-extern u8 *target_021cb850, target_021cad24[], target_021b5d24[],
-    gMessageBank[], target_021a0ad0[];
+extern MemberCallbackRecord target_021ecd00[], gNoCallback;
+extern u8 *target_021cb850, gSaveManagerHigh[], target_021b5d24[],
+    gMessageBank[], gBgLayers[];
 extern int target_021a2ca8, target_021a2c98;
-unsigned short GetObjectTotalCapacity(u8 *, int), GetFreeObjectTileCount(u8 *);
-int GetObjectAnimationCapacity(u8 *, int, int), GetMessageString(u8 *, int),
+unsigned short CountObjectArtBlocks(u8 *, int), GetFreeObjectTileCount(u8 *);
+int CountArtBlocks(u8 *, int, int), GetMessageString(u8 *, int),
     HasExtendedRuleTime(u8 *);
 void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int),
     ConfigurePromptWindow_02038514(u8 *, MemberCallbackRecord, MemberCallbackRecord),
@@ -40,7 +43,7 @@ void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int
 
 template <class A0, class A1>
 inline unsigned short entrySize(const A0 &data, const A1 &index) {
-  return GetObjectTotalCapacity(data, index);
+  return CountObjectArtBlocks(data, index);
 }
 
 extern "C" void CheckSelectedEntryCapacity(u8 *scene,
@@ -54,7 +57,7 @@ extern "C" void CheckSelectedEntryCapacity(u8 *scene,
     ShowSelectionPromptMessage(scene, 655367, scene + 0x27f8, 0x260);
     MemberCallbackRecord cb = target_021ecd00[74];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(scene, target_020bfc00, cb);
+    ConfigurePromptWindow_02038514(scene, gNoCallback, cb);
     return;
   }
   ActivateButtonAndPlaySound(scene, event, 0, 1, 0);
@@ -68,5 +71,5 @@ extern "C" void CheckSelectedEntryCapacity(u8 *scene,
   SetControlVisibility(scene + 0x9a54, 0);
   SetControlVisibility(scene + 0xc9c4, 0);
   MoveWidgetToAbsolutePositionAlt(scene + 0x997c, -36, 0, 8, 4);
-  *(int *)(scene + 0x1e814) = GetObjectTotalCapacity(*owner, target_021a2ca8 - 1);
+  *(int *)(scene + 0x1e814) = CountObjectArtBlocks(*owner, target_021a2ca8 - 1);
 }

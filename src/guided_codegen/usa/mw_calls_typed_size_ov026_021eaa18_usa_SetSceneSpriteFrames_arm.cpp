@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSceneSpriteFrames_021eaa18 ov026_021eaa18_usa_SetSceneSpriteFrames
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define SetSpriteAnimationIndex target_0200aa2c
 #define IsSceneEnabled target_02039dbc
 #define ShowSceneActorsAndBackgrounds target_021ebcac
@@ -10,23 +10,23 @@ extern "C" {
 extern short target_021ec988[], target_021ec91c[], target_021ec970[],
     target_021ec9dc[], target_021eca0c[];
 int IsSceneEnabled();
-void ApplySpriteIfEnabled(u8 *, int);
+void PlaySoundIfEnabled(u8 *, int);
 void ShowSceneActorsAndBackgrounds(u8 *);
 }
 extern "C" void SetSceneSpriteFrames_021eaa18(u8 *scene) {
   if (IsSceneEnabled()) {
     switch (*(int *)(scene + 0x43e58)) {
     case 2:
-      ApplySpriteIfEnabled(scene + 0x411c8, 462);
+      PlaySoundIfEnabled(scene + 0x411c8, 462);
       break;
     case 0:
-      ApplySpriteIfEnabled(scene + 0x411c8, 470);
+      PlaySoundIfEnabled(scene + 0x411c8, 470);
       break;
     case 1:
-      ApplySpriteIfEnabled(scene + 0x411c8, 478);
+      PlaySoundIfEnabled(scene + 0x411c8, 478);
       break;
     default:
-      ApplySpriteIfEnabled(scene + 0x411c8, 462);
+      PlaySoundIfEnabled(scene + 0x411c8, 462);
       break;
     }
   }

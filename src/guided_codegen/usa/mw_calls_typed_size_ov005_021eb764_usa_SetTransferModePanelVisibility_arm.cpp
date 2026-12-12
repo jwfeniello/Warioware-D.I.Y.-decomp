@@ -7,7 +7,7 @@
 #define ShowTransferModePanelLayout target_021fa784
 #define DrawTransferModeTilemap target_021fb9c4
 #define SetTransferPromptCallback target_021fc004
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define ConfigureTransferSceneLayers target_021fa5b0
 #define ResetTransferModeWidgets11To12 target_021ebcf4
 #define SetupTransferModePanelText target_021ebd38
@@ -56,7 +56,7 @@ struct Button {
 typedef void (*Clear)(u8 *, int);
 extern "C" {
 void DrawTransferModeTilemap(u8 *), SetTransferPromptCallback(u8 *, int, MemberCallbackRecord),
-    CopyTilesWithDefault(u8 *, int, int), ConfigureTransferSceneLayers(u8 *, int),
+    QueueCanvasToVram(u8 *, int, int), ConfigureTransferSceneLayers(u8 *, int),
     ResetTransferModeWidgets11To12(u8 *), SetupTransferModePanelText(u8 *, u8 *);
 }
 
@@ -88,7 +88,7 @@ extern "C" void SetTransferModePanelVisibility(u8 *s,
       target_021a2bd8 = 0;
     ShowTransferModePanelLayout(s, 5);
     (*(Clear **)(s + 0x28c14))[1](s + 0x28c00, 0);
-    CopyTilesWithDefault(s + 0x28bd8, 22, 32);
+    QueueCanvasToVram(s + 0x28bd8, 22, 32);
     if (entering) {
       target_021a2b90[1] = 0;
       target_021a2b90[2] = 0;

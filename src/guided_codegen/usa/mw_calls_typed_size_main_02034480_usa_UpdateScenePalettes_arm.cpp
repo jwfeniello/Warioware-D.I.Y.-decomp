@@ -1,44 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateScenePalettes main_02034480_usa_UpdateScenePalettes
+#define LoadMicrogameDisplayPalettes main_02034480_usa_UpdateScenePalettes
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteResourceAt target_02007a24
 #define LightenPaletteColors target_02007c60
 #define LoadPaletteData target_02007a08
 /* NAMES END */
-typedef unsigned char u8;
-struct PaletteSlot {
-  int flags;
-  void *colors;
-  int size;
-};
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/microgame_play.h"
 extern "C" {
-extern PaletteSlot target_021a0a6c[];
+// GetSpriteShapeSizeIndex turns VRAM target flags into a gPalettes index.
 int GetSpriteShapeSizeIndex(int);
-void LoadPaletteResourceAt(PaletteSlot *, int, u8 *),
-    LightenPaletteColors(PaletteSlot *, int, int, u8 *, int),
-    LoadPaletteData(PaletteSlot *, int, void *, int, int);
+// (palette, byte offset, palette resource)
+void LoadPaletteResourceAt(PaletteBuffer *, int, u8 *),
+    // (palette, first colour, count, source palette resource, amount)
+    LightenPaletteColors(PaletteBuffer *, int, int, u8 *, int),
+    // (palette, byte offset, source colours, source byte offset, bytes)
+    LoadPaletteData(PaletteBuffer *, int, void *, int, int);
 }
 
-extern "C" void UpdateScenePalettes(u8 *scene) {
-  if (scene[0x10e4]) {
-    LoadPaletteResourceAt(&target_021a0a6c[GetSpriteShapeSizeIndex(20)],
-                    *(int *)(scene + 16) * 32, scene + 4236);
-    LoadPaletteResourceAt(&target_021a0a6c[GetSpriteShapeSizeIndex(24)],
-                    *(int *)(scene + 20) * 32, scene + 4236);
-  } else if (*(int *)(scene + 0x10d8)) {
-    int amount = (*(int *)(scene + 0x10d8) / 4096) * 4 - 32;
+#define PALETTE_ROW_COLORS 16
+#define PALETTE_ROW_BYTES 32
+
+// Loads the display's palette rows (the background's BG row and the
+// sprites' OBJ row) into the main screen's palettes: the negative palette
+// while frozen, the flash's lightened colours while it runs, else the
+// normal palette.
+extern "C" void LoadMicrogameDisplayPalettes(MicrogameDisplay *display) {
+  if (display->frozen) {
+    LoadPaletteResourceAt(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG)],
+                          display->bgPalette * PALETTE_ROW_BYTES, display->negativePalette);
+    LoadPaletteResourceAt(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ)],
+                          display->objPalette * PALETTE_ROW_BYTES, display->negativePalette);
+  } else if (display->flashTime) {
+    int amount = (display->flashTime / 4096) * 4 - 32;
     if (amount < 0)
       amount = -amount;
-    PaletteSlot *first = target_021a0a6c + GetSpriteShapeSizeIndex(20);
-    int second = GetSpriteShapeSizeIndex(24);
-    LightenPaletteColors(first, *(int *)(scene + 16) * 16, 16, scene + 0x1080,
-                    amount);
-    LoadPaletteData(target_021a0a6c + second, *(int *)(scene + 20) * 32,
-                    first->colors, *(int *)(scene + 16) * 32, 32);
+    PaletteBuffer *bg = gPalettes + GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG);
+    int obj = GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ);
+    LightenPaletteColors(bg, display->bgPalette * PALETTE_ROW_COLORS, PALETTE_ROW_COLORS,
+                         display->normalPalette, amount);
+    LoadPaletteData(gPalettes + obj, display->objPalette * PALETTE_ROW_BYTES,
+                    bg->colors, display->bgPalette * PALETTE_ROW_BYTES, PALETTE_ROW_BYTES);
   } else {
-    LoadPaletteResourceAt(&target_021a0a6c[GetSpriteShapeSizeIndex(20)],
-                    *(int *)(scene + 16) * 32, scene + 4224);
-    LoadPaletteResourceAt(&target_021a0a6c[GetSpriteShapeSizeIndex(24)],
-                    *(int *)(scene + 20) * 32, scene + 4224);
+    LoadPaletteResourceAt(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG)],
+                          display->bgPalette * PALETTE_ROW_BYTES, display->normalPalette);
+    LoadPaletteResourceAt(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ)],
+                          display->objPalette * PALETTE_ROW_BYTES, display->normalPalette);
   }
 }

@@ -3,6 +3,8 @@
 #define gMessageBank target_021a2760
 #define ExpandTextMarkers target_0200c084
 #define GetMessageString target_0200c3cc
+#define gEditLock target_021a2c24
+#define gNoCallback target_020bfc00
 #define InitTextStringBuffer target_0200c034
 #define FreeTextStringBuffer target_0200c05c
 #define SetMessageArg target_0200c250
@@ -15,9 +17,9 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern int target_021a2c24, target_021a2c90, target_021cb86c[];
+extern int gEditLock, target_021a2c90, target_021cb86c[];
 extern u8 gMessageBank[], target_021e61a4[];
-extern MemberCallbackRecord target_021e53f0[], target_020bfc00;
+extern MemberCallbackRecord target_021e53f0[], gNoCallback;
 void InitTextStringBuffer(u8 *), FreeTextStringBuffer(u8 *),
     ExpandTextMarkers(u8 *, const u8 *), SetMessageArg(u8 *, int, u8 *),
     SizePromptToText(u8 *, u8 *, u8 *, int, int, int, int, int),
@@ -30,7 +32,7 @@ int sprintf(u8 *, const u8 *, ...);
 extern "C" void ShowSceneRecordMessage(u8 *s) {
   u8 text[76];
   InitTextStringBuffer(text);
-  switch (target_021a2c24) {
+  switch (gEditLock) {
   case 0:
   case 3:
     ExpandTextMarkers(
@@ -46,7 +48,7 @@ extern "C" void ShowSceneRecordMessage(u8 *s) {
   }
   }
   SizePromptToText(s, s + 0x2614, *(u8 **)(text + 4), 0x300, 1, 11, 12, 0);
-  ConfigurePromptWindow_020386ec(s, 0, target_020bfc00);
+  ConfigurePromptWindow_020386ec(s, 0, gNoCallback);
   SetControlVisibility(s + 0x9058, 1);
   *(int *)(s + 0x9064) = 0;
   RestartControlAnimation(s + 0x9058, 300);

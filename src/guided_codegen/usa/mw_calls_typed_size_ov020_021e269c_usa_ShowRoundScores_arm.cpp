@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowRoundScores ov020_021e269c_usa_ShowRoundScores
+#define StepPlayGameOver ov020_021e269c_usa_ShowRoundScores
 #define BuildTextGlyphs target_020123a0
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
@@ -7,102 +7,100 @@
 #define SetControlVisibility target_0200ea20
 #define MemClear target_020b68d0
 /* NAMES END */
-#include "src/guided_codegen/usa/ov020_scene_step.h"
-typedef unsigned char u8;
+#include "wwdiy/microgame_play.h"
 extern "C" {
-extern ScenePoint target_020bfc00;
-extern u8 gMessageBank[];
-extern char target_021e8074[];
-extern unsigned short *target_021a2c6c;
-char *GetMessageString(u8 *, int);
-void SetControlVisibility(u8 *, int), MemClear(char *, int),
+extern unsigned char gMessageBank[];
+extern char target_021e8074[]; /* "%3d" */
+char *GetMessageString(unsigned char *, int);
+void SetControlVisibility(void *, int), MemClear(char *, int),
     sprintf(char *, char *, int),
-    BuildTextGlyphs(u8 *, int, int, int, int, int, int, int, int, char *, int,
-                    u8 *, int, int, int);
+    BuildTextGlyphs(void *, int, int, int, int, int, int, int, int, char *, int,
+                    void *, int, int, int);
 }
-extern "C" void ShowRoundScores(SceneStepObject *obj) {
+
+/* The session's score as shown: gamesPlayed capped to 999. The code
+ * computes it again at every use. */
+#define SHOWN_SCORE(play) \
+  ((play)->gamesPlayed > PLAY_SHOWN_SCORE_MAX ? PLAY_SHOWN_SCORE_MAX : (play)->gamesPlayed)
+
+/* Message bank entries of the score panel. */
+#define MESSAGE_SCORE 20
+#define MESSAGE_BEST 21
+#define MESSAGE_22 22
+#define MESSAGE_RANK_1 23   /* 24, 25 for the next ranks */
+/* BuildTextGlyphs colour arguments: the matching row is drawn in
+ * COLOUR_MATCH. */
+#define COLOUR_MATCH 5
+#define COLOUR_NORMAL 9
+
+/* Step PLAY_STEP_GAME_OVER: runs updateGameOver with the time since the
+ * outro started until PLAY_GAME_OVER_TICKS after the microgame's start
+ * plus its length, at one tick per frame. Then it opens the score panel:
+ * the session's score and, when the session has a high score table, the
+ * three best scores, the one equal to this score highlighted. Moves on to
+ * PLAY_STEP_SCORE_SCREEN and calls onScoreScreen. */
+extern "C" void StepPlayGameOver(MicrogamePlayScene *scene) {
   char text[8];
-  u8 *self = (u8 *)obj;
-  if (self[0x411d8]) {
-    obj->slot78();
+  MicrogamePlay *play = PLAY(scene);
+  if (play->paused) {
+    scene->whilePaused();
     return;
   }
-  int previous = (*(int *)(self + 0x411e4)),
-      limit = (*(int *)(self + 0x41200)) + 480;
-  (*(int *)(self + 0x411e4)) += 4096;
-  obj->slot71((*(int *)(self + 0x411e4)) -
-              (((*(int *)(self + 0x41200)) + 240) << 12));
-  if ((*(int *)(self + 0x411e4)) < (limit << 12) || previous >= (limit << 12))
+  int previous = play->time, end = play->playLength + PLAY_GAME_OVER_TICKS;
+  play->time += PLAY_TICK;
+  scene->updateGameOver(play->time - ((play->playLength + PLAY_ROUND_END_TICKS) << 12));
+  if (play->time < (end << 12) || previous >= (end << 12))
     return;
-  (*(int *)(self + 0x411e4)) = 0;
-  *(ScenePoint *)(self + 0x2b18) = target_020bfc00;
-  {
-    ScenePoint p = {target_021e77e0.positions[27].x,
-                    target_021e77e0.positions[27].y - 112};
-    *(ScenePoint *)(self + 0x2760) = p;
-  }
-  SetControlVisibility(self + 0x6c84, 1);
-  BuildTextGlyphs(self + 0xcc38, *(int *)(self + 0x24e0), 640, 2, 15, 0, 16, 32,
-                  32, GetMessageString(gMessageBank, 20), 1, self + 0x41218,
+  play->time = 0;
+  play->commandText.step = gNoCallback;
+  PLAY_SET_CALLBACK(play->stepList.step, PLAY_STEP_SCORE_SCREEN);
+  SetControlVisibility(&play->scorePanel, 1);
+  BuildTextGlyphs(&play->labels[PLAY_LABEL_SCORE_HEADING], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 2, 15, 0, 16, 32,
+                  32, GetMessageString(gMessageBank, MESSAGE_SCORE), 1, play->fontLarge,
                   9, 2, 1);
-  BuildTextGlyphs(self + 0xcfa8, *(int *)(self + 0x24e0), 640, 17, 15, 0, 16,
-                  16, 16, GetMessageString(gMessageBank, 22), 1,
-                  self + 0x41224, 5, 0, 1);
+  BuildTextGlyphs(&play->labels[PLAY_LABEL_7], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 17, 15, 0, 16,
+                  16, 16, GetMessageString(gMessageBank, MESSAGE_22), 1,
+                  play->fontSmall, 5, 0, 1);
   MemClear(text, 8);
-  sprintf(
-      text, target_021e8074,
-      ((*(int *)(self + 0x411f8)) > 999 ? 999 : (*(int *)(self + 0x411f8))));
-  BuildTextGlyphs(self + 0xd318, *(int *)(self + 0x24e0), 640, 10, 15, 0, 16,
-                  32, 32, text, 1, self + 0x41218, 5, 1, 1);
-  if (target_021a2c6c) {
-    int third = self[0x41208] &&
-                target_021a2c6c[2] == ((*(int *)(self + 0x411f8)) > 999
-                                           ? 999
-                                           : (*(int *)(self + 0x411f8)));
-    int second = (self[0x41208] &&
-                  target_021a2c6c[2] != ((*(int *)(self + 0x411f8)) > 999
-                                             ? 999
-                                             : (*(int *)(self + 0x411f8)))) &&
-                 target_021a2c6c[1] == ((*(int *)(self + 0x411f8)) > 999
-                                            ? 999
-                                            : (*(int *)(self + 0x411f8)));
-    int first = ((self[0x41208] &&
-                  target_021a2c6c[2] != ((*(int *)(self + 0x411f8)) > 999
-                                             ? 999
-                                             : (*(int *)(self + 0x411f8)))) &&
-                 target_021a2c6c[1] != ((*(int *)(self + 0x411f8)) > 999
-                                            ? 999
-                                            : (*(int *)(self + 0x411f8)))) &&
-                target_021a2c6c[0] == ((*(int *)(self + 0x411f8)) > 999
-                                           ? 999
-                                           : (*(int *)(self + 0x411f8)));
-    BuildTextGlyphs(self + 0xcb5c, *(int *)(self + 0x24e0), 640, 13, 15, 0, 32,
-                    16, 16, GetMessageString(gMessageBank, 21), 1,
-                    self + 0x41224, 9, 2, 1);
-    BuildTextGlyphs(self + 0xcd14, *(int *)(self + 0x24e0), 640, 22, 15, 0, 32,
-                    16, 16, GetMessageString(gMessageBank, 23), 1,
-                    self + 0x41224, first ? 5 : 9, 2, 1);
-    BuildTextGlyphs(self + 0xcdf0, *(int *)(self + 0x24e0), 640, 28, 15, 0, 32,
-                    16, 16, GetMessageString(gMessageBank, 24), 1,
-                    self + 0x41224, second ? 5 : 9, 2, 1);
-    BuildTextGlyphs(self + 0xcecc, *(int *)(self + 0x24e0), 640, 34, 15, 0, 32,
-                    16, 16, GetMessageString(gMessageBank, 25), 1,
-                    self + 0x41224, third ? 5 : 9, 2, 1);
-    *(int *)(self + 0xcdec) = first ? 1 : 0;
-    *(int *)(self + 0xcec8) = second ? 1 : 0;
-    *(int *)(self + 0xcfa4) = third ? 1 : 0;
-    sprintf(text, target_021e8074, target_021a2c6c[0]);
-    BuildTextGlyphs(self + 0xd084, *(int *)(self + 0x24e0), 640, 2, 15, 0, 32,
-                    32, 32, text, 0, self + 0x41218, first ? 5 : 9, 1, 1);
-    sprintf(text, target_021e8074, target_021a2c6c[1]);
-    BuildTextGlyphs(self + 0xd160, *(int *)(self + 0x24e0), 640, 5, 15, 0, 32,
-                    32, 32, text, 0, self + 0x41218, second ? 5 : 9, 1, 1);
-    sprintf(text, target_021e8074, target_021a2c6c[2]);
-    BuildTextGlyphs(self + 0xd23c, *(int *)(self + 0x24e0), 640, 8, 15, 0, 32,
-                    32, 32, text, 0, self + 0x41218, third ? 5 : 9, 1, 1);
-    *(int *)(self + 0xd15c) = first ? 1 : 0;
-    *(int *)(self + 0xd238) = second ? 1 : 0;
-    *(int *)(self + 0xd314) = third ? 1 : 0;
+  sprintf(text, target_021e8074, SHOWN_SCORE(play));
+  BuildTextGlyphs(&play->labels[PLAY_LABEL_SCORE], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 10, 15, 0, 16,
+                  32, 32, text, 1, play->fontLarge, 5, 1, 1);
+  if (gPlayHighScores) {
+    /* Which row equals the score, checked from the third up; the first
+     * match wins. */
+    int third = play->newHighScore && gPlayHighScores[2] == SHOWN_SCORE(play);
+    int second = (play->newHighScore && gPlayHighScores[2] != SHOWN_SCORE(play)) &&
+                 gPlayHighScores[1] == SHOWN_SCORE(play);
+    int first = ((play->newHighScore && gPlayHighScores[2] != SHOWN_SCORE(play)) &&
+                 gPlayHighScores[1] != SHOWN_SCORE(play)) &&
+                gPlayHighScores[0] == SHOWN_SCORE(play);
+    BuildTextGlyphs(&play->labels[PLAY_LABEL_BEST_HEADING], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 13, 15, 0, 32,
+                    16, 16, GetMessageString(gMessageBank, MESSAGE_BEST), 1,
+                    play->fontSmall, 9, 2, 1);
+    BuildTextGlyphs(&play->labels[PLAY_LABEL_RANK_1], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 22, 15, 0, 32,
+                    16, 16, GetMessageString(gMessageBank, MESSAGE_RANK_1), 1,
+                    play->fontSmall, first ? COLOUR_MATCH : COLOUR_NORMAL, 2, 1);
+    BuildTextGlyphs(&play->labels[PLAY_LABEL_RANK_2], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 28, 15, 0, 32,
+                    16, 16, GetMessageString(gMessageBank, MESSAGE_RANK_1 + 1), 1,
+                    play->fontSmall, second ? COLOUR_MATCH : COLOUR_NORMAL, 2, 1);
+    BuildTextGlyphs(&play->labels[PLAY_LABEL_RANK_3], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 34, 15, 0, 32,
+                    16, 16, GetMessageString(gMessageBank, MESSAGE_RANK_1 + 2), 1,
+                    play->fontSmall, third ? COLOUR_MATCH : COLOUR_NORMAL, 2, 1);
+    play->labels[PLAY_LABEL_RANK_1].highlighted = first ? 1 : 0;
+    play->labels[PLAY_LABEL_RANK_2].highlighted = second ? 1 : 0;
+    play->labels[PLAY_LABEL_RANK_3].highlighted = third ? 1 : 0;
+    sprintf(text, target_021e8074, gPlayHighScores[0]);
+    BuildTextGlyphs(&play->labels[PLAY_LABEL_BEST_1], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 2, 15, 0, 32,
+                    32, 32, text, 0, play->fontLarge, first ? COLOUR_MATCH : COLOUR_NORMAL, 1, 1);
+    sprintf(text, target_021e8074, gPlayHighScores[1]);
+    BuildTextGlyphs(&play->labels[PLAY_LABEL_BEST_2], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 5, 15, 0, 32,
+                    32, 32, text, 0, play->fontLarge, second ? COLOUR_MATCH : COLOUR_NORMAL, 1, 1);
+    sprintf(text, target_021e8074, gPlayHighScores[2]);
+    BuildTextGlyphs(&play->labels[PLAY_LABEL_BEST_3], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 8, 15, 0, 32,
+                    32, 32, text, 0, play->fontLarge, third ? COLOUR_MATCH : COLOUR_NORMAL, 1, 1);
+    play->labels[PLAY_LABEL_BEST_1].highlighted = first ? 1 : 0;
+    play->labels[PLAY_LABEL_BEST_2].highlighted = second ? 1 : 0;
+    play->labels[PLAY_LABEL_BEST_3].highlighted = third ? 1 : 0;
   }
-  obj->slot72();
+  scene->onScoreScreen();
 }

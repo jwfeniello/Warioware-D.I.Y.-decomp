@@ -1,13 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlaySoundEffect target_02005ba4
 #define SetAnimationIfChanged target_0200aa6c
+#define gSubBg1 target_021a0b34
 #define CopyTilemapRectangle target_0200906c
 #define SetControlVisibility target_0200ea20
 #define UpdateAnimationTimer target_0200d814
 #define StartWidgetMotionDefault target_0200d75c
 #define StartWidgetMotion target_0200d78c
 #define PushAnimationKeyframe target_0200d7bc
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define LoadSceneResourceMemory target_0200b1c0
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
@@ -23,6 +24,8 @@
 #define LoadTileResourcePairMain target_021ef4d0
 #define SelectSecondaryEntry target_021ef448
 #define LoadTileResourcePairSub target_021ef564
+#define gScreens target_020c94f4
+#define gPalettes target_021a0a6c
 #define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
@@ -41,7 +44,7 @@ extern "C" void StartWidgetMotionDefault(void *, int, int, int, int, int);
 extern "C" void StartWidgetMotion(void *, int, int, int, int, int, int);
 extern "C" void PushAnimationKeyframe(void *, int, int, int, int, int, int, int);
 extern "C" void PlaySoundEffect(void *, int);
-extern "C" void ApplySpriteIfEnabled(void *, int);
+extern "C" void PlaySoundIfEnabled(void *, int);
 extern "C" void LoadSceneResourceMemory(void *, int, void *, int, int);
 extern "C" int GetSpriteShapeSizeIndex(int);
 extern "C" void LoadPaletteFromBuffer(void *, u32, int);
@@ -61,12 +64,12 @@ extern "C" void LoadTileResourcePairMain(u8 *, s32);
 extern "C" void SelectSecondaryEntry(u8 *, s32);
 extern "C" void LoadTileResourcePairSub(u8 *, s32);
 
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gScreens[];
 extern "C" u8 target_021a0b70[];
 extern "C" u8 target_021f2df0[];
-extern "C" u8 target_021a0a6c[];
+extern "C" u8 gPalettes[];
 extern "C" u32 target_021f04b8[];
-extern "C" u8 target_021a0b34[];
+extern "C" u8 gSubBg1[];
 extern "C" u8 gMessageBank[];
 extern "C" Entry5 target_021efe58[];
 extern "C" Entry5 target_021efd40[];
@@ -80,7 +83,7 @@ extern "C" Entry5 target_021efd40[];
 #define K7(o, a, b, c, d, e, f) StartWidgetMotion(AT(o), a, b, c, d, e, f)
 #define K8(o, a, b, c, d, e, f, g) PushAnimationKeyframe(AT(o), a, b, c, d, e, f, g)
 #define CLR2(off) (p[off] &= ~2)
-#define G32(off) (*(s32 *)(target_020c94f4 + (off)))
+#define G32(off) (*(s32 *)(gScreens + (off)))
 
 extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
   int t = arg >> 12;
@@ -240,7 +243,7 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
       SHOW(0x44de8, 0);
       SHOW(0x457f8, 0);
       PlaySoundEffect(AT(0x462fc), 0x245);
-      ApplySpriteIfEnabled(AT(0x411c8), 0x1fa);
+      PlaySoundIfEnabled(AT(0x411c8), 0x1fa);
     }
     break;
   case 4: {
@@ -251,7 +254,7 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
         p[0x45bc0] = 1;
       } else if (p[0x45bc1] == 0) {
         int r = GetSpriteShapeSizeIndex(0x18);
-        LoadPaletteFromBuffer(target_021a0a6c + r * 12,
+        LoadPaletteFromBuffer(gPalettes + r * 12,
                         target_021f04b8[W32(0x4475c)], 0);
         p[0x45bc1] = 1;
       }
@@ -267,7 +270,7 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
       W32(0x45bbc) = v;
       int a = v >> 12;
       int b = a / 8;
-      CopyTilemapRectangle(target_021a0b34, 0, 0, 0x20, 0x18 - b, AT(0x44880), 0,
+      CopyTilemapRectangle(gSubBg1, 0, 0, 0x20, 0x18 - b, AT(0x44880), 0,
                       b);
       G32(0x1e8) = a % 8;
       G32(0x1e4) = 0;
@@ -279,8 +282,8 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
       W32(0x45bbc) = v;
       int a = v >> 12;
       int b = a / 8;
-      FillTileRect_02008ec0(target_021a0b34, 0, 0, b, 0x18, 0);
-      CopyTilemapRectangle(target_021a0b34, b, 0, 0x20 - b, 0x18, AT(0x44880), 0,
+      FillTileRect_02008ec0(gSubBg1, 0, 0, b, 0x18, 0);
+      CopyTilemapRectangle(gSubBg1, b, 0, 0x20 - b, 0x18, AT(0x44880), 0,
                       0);
       G32(0x1e8) = 0;
       G32(0x1e4) = (-a) % 8;

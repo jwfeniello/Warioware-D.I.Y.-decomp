@@ -1,96 +1,122 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadRoundSceneData ov020_021e490c_usa_LoadRoundSceneData
+#define LoadPlayRoundGame ov020_021e490c_usa_LoadRoundSceneData
 #define LoadSaveRecordToBuffer target_0202be60
 #define BuildTextGlyphs target_020123a0
 #define LoadTwoResources target_0200136c
 #define ReadSaveRecordFromCard target_0202bcd0
 #define RestartMicrogameRuntime target_01ff9d5c
 #define DrawRemappedSpriteText target_02039bd8
-#define SetSceneObjectOrder target_02033aa0
+#define SetMicrogameDisplayGame target_02033aa0
 #define WriteTileRegionIfLoaded target_0203416c
 #define BuildObjectAnimationTiles target_02034190
 #define LoadSoundDataWhenIdle target_02005fb0
 #define ClearTextFieldTerminator target_020315e4
 /* NAMES END */
 
-typedef unsigned char u8;
-struct SaveState {
-  u8 pad[0xb54];
-  int slot;
-};
+#include "wwdiy/microgame_play.h"
+#include "wwdiy/save.h"
+/* gSaveManager.workBuffers[0] (data_021a5d24), linked as a symbol of its
+ * own. */
+#define gSaveWorkBuffer target_021a5d24
 extern "C" {
-extern SaveState target_021cad24;
-extern u8 target_021a2d24[], target_021a5d24[], target_021e8078[],
-    target_020ca010[], *target_021a2c54;
-extern int target_021a2c38, target_021a2c78, target_021a2cac, *target_020c0b74,
-    target_021e7610[];
-void LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int), LoadTwoResources(u8 *),
-    ReadSaveRecordFromCard(u8 *, u8 *, int, int), RestartMicrogameRuntime(u8 *),
-    DrawRemappedSpriteText(u8 *, u8 *, int, int, int, int),
-    SetSceneObjectOrder(u8 *, u8 *, int), WriteTileRegionIfLoaded(u8 *),
-    BuildObjectAnimationTiles(u8 *), LoadSoundDataWhenIdle(u8 *, int, int),
-    BuildTextGlyphs(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
+extern SaveManagerHigh gSaveManagerHigh;
+extern SaveManager gSaveManager;
+extern u8 gSaveWorkBuffer[], target_021e8078[], target_020ca010[];
+extern int gPlayLengthTicks[];
+void LoadSaveRecordToBuffer(SaveManager *, u8 *buffer, int kind, int group, int index),
+    LoadTwoResources(u8 *), ReadSaveRecordFromCard(SaveManager *, u8 *buffer, int kind, int id),
+    RestartMicrogameRuntime(MicrogameRuntime *),
+    DrawRemappedSpriteText(PlayWidget *, u8 *font, int text, int, int, int),
+    SetMicrogameDisplayGame(u8 *display, u8 *game, int), WriteTileRegionIfLoaded(u8 *display),
+    BuildObjectAnimationTiles(u8 *display), LoadSoundDataWhenIdle(u8 *, int, int),
+    BuildTextGlyphs(PlayLabel *, int, int, int, int, int, int, int, int, u8 *, int,
                     u8 *, int, int, int);
-int ClearTextFieldTerminator(u8 *);
+int ClearTextFieldTerminator(u8 *game);
 }
-extern "C" void LoadRoundSceneData(u8 *self) {
-  switch (target_021a2c38) {
-  case 0:
-  case 1:
-  case 3:
-  case 5:
-  case 6:
-  case 7:
-  case 11:
+
+/* LoadSaveRecordToBuffer groups of PLAY_MODE_SLOT_8 and PLAY_MODE_SLOT_9. */
+#define SAVE_GROUP_SLOT_8 8
+#define SAVE_GROUP_SLOT_9 9
+/* Bytes of the game data: two strings (the title and the subtitle), each
+ * cut off with a 0 at TITLE_END / SUBTITLE_END. */
+#define GAME_TITLE 0x1c
+#define GAME_TITLE_END 0x34
+#define GAME_SUBTITLE 0x48
+#define GAME_SUBTITLE_END 0x5a
+/* Microgame length setting of an untimed game (runtime.untimed). */
+#define LENGTH_UNTIMED 2
+/* The music cues (see ResetConditionalScenePosition). */
+#define MUSIC_CUES 13
+#define MUSIC_CUE_SLOT_FIRST 1
+#define MUSIC_CUE_DATA_FIRST 38
+
+/* Loads the round's microgame (called by the round intro step): in the
+ * set modes the round list's selection, in PLAY_MODE_SLOT_8/9 the
+ * creation at SaveManagerHigh.unknown28b54 of save group 8 or 9, in
+ * PLAY_MODE_PLAYLIST the next id of gPlayList read from the card; the
+ * other modes keep the loaded game. Then starts the runtime on gPlayGame
+ * with the scene's display (mirrored for PLAY_SET_MIRRORED), paused;
+ * untimed for length setting 2 or a boss game. Sets playLength from the
+ * length setting and loadTime, draws the command text, gives the display
+ * the game's objects and art, and writes the title and subtitle labels.
+ * With PLAY_SET_MUSIC_CUES it loads the next music cue's data. */
+extern "C" void LoadPlayRoundGame(MicrogamePlay *play) {
+  switch (gPlayMode) {
+  case PLAY_MODE_TEMPO_RISE:
+  case PLAY_MODE_SINGLE:
+  case PLAY_MODE_THREE:
+  case PLAY_MODE_5:
+  case PLAY_MODE_UNTIL_WON:
+  case PLAY_MODE_7:
+  case PLAY_MODE_11:
     break;
-  case 2:
-  case 10:
-    LoadSaveRecordToBuffer(target_021a2d24, target_021a5d24, 0,
-                    *(int *)(self + 0x411b8), *(int *)(self + 0x411bc));
+  case PLAY_MODE_SETS:
+  case PLAY_MODE_SETS_TO_BOSS:
+    LoadSaveRecordToBuffer(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME,
+                           play->rounds.selectedKind, play->rounds.selectedId);
     break;
-  case 8:
-    LoadSaveRecordToBuffer(target_021a2d24, target_021a5d24, 0, 8,
-                    target_021cad24.slot);
+  case PLAY_MODE_SLOT_8:
+    LoadSaveRecordToBuffer(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME, SAVE_GROUP_SLOT_8,
+                           gSaveManagerHigh.unknown28b54);
     break;
-  case 9:
-    LoadSaveRecordToBuffer(target_021a2d24, target_021a5d24, 0, 9,
-                    target_021cad24.slot);
+  case PLAY_MODE_SLOT_9:
+    LoadSaveRecordToBuffer(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME, SAVE_GROUP_SLOT_9,
+                           gSaveManagerHigh.unknown28b54);
     break;
-  case 4:
+  case PLAY_MODE_PLAYLIST:
     LoadTwoResources(target_021e8078);
-    ReadSaveRecordFromCard(
-        target_021a2d24, target_021a5d24, 0,
-        target_020c0b74[*(int *)(self + 0x411f8) % target_021a2cac]);
+    ReadSaveRecordFromCard(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME,
+                           gPlayList[play->gamesPlayed % gPlayListLength]);
     break;
   }
-  *(u8 **)(self + 0xd640) = target_021a2c54;
-  switch (target_021a2c38) {
-  case 2:
-    if (target_021a2c78 == 20)
-      self[0xd684] = 1;
+  play->runtime.game = gPlayGame;
+  switch (gPlayMode) {
+  case PLAY_MODE_SETS:
+    if (gPlaySet == PLAY_SET_MIRRORED)
+      play->runtime.flipX = 1;
     break;
   }
-  *(u8 **)(self + 0xd644) = self + 0x3f824;
-  RestartMicrogameRuntime(self + 0xd640);
-  self[0xd665] = 1;
-  self[0xd664] = target_021a2c54[0xe605] == 2 || self[0x409b1];
-  *(int *)(self + 0x41200) = target_021e7610[target_021a2c54[0xe605]];
-  *(int *)(self + 0x411ec) = *(int *)(self + 0x411e4);
-  DrawRemappedSpriteText(self + 0x2abc, self + 0x41224,
-                  ClearTextFieldTerminator(target_021a2c54), 0, 9, 0);
-  SetSceneObjectOrder(self + 0x3f824, target_021a2c54, 24);
-  WriteTileRegionIfLoaded(self + 0x3f824);
-  BuildObjectAnimationTiles(self + 0x3f824);
-  u8 *first = target_021a2c54;
-  first[0x34] = 0;
-  u8 *second = target_021a2c54;
-  second[0x5a] = 0;
-  BuildTextGlyphs(self + 0xc9a4, *(int *)(self + 0x24e0), 640, 13, 15, 2, 32,
-                  16, 16, first + 0x1c, 1, self + 0x41224, 1, 0, 1);
-  BuildTextGlyphs(self + 0xca80, *(int *)(self + 0x24e0), 640, 25, 15, 2, 32,
-                  16, 16, second + 0x48, 1, self + 0x41224, 1, 1, 1);
-  if (target_021a2c38 == 2 && target_021a2c78 == 1) {
-    int n = *(int *)(self + 0x4120c) % 13;
-    LoadSoundDataWhenIdle(target_020ca010, 1 + (n & 1), 38 + n);
+  play->runtime.display = (Display *)play->display;
+  RestartMicrogameRuntime(&play->runtime);
+  play->runtime.paused = 1;
+  play->runtime.untimed = gPlayGame[GAME_LENGTH_SETTING] == LENGTH_UNTIMED || play->rounds.boss;
+  play->playLength = gPlayLengthTicks[gPlayGame[GAME_LENGTH_SETTING]];
+  play->loadTime = play->time;
+  DrawRemappedSpriteText(&play->commandText, play->fontSmall,
+                         ClearTextFieldTerminator(gPlayGame), 0, 9, 0);
+  SetMicrogameDisplayGame(play->display, gPlayGame, 24);
+  WriteTileRegionIfLoaded(play->display);
+  BuildObjectAnimationTiles(play->display);
+  u8 *title = gPlayGame;
+  title[GAME_TITLE_END] = 0;
+  u8 *subtitle = gPlayGame;
+  subtitle[GAME_SUBTITLE_END] = 0;
+  BuildTextGlyphs(&play->labels[PLAY_LABEL_TITLE], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 13,
+                  15, 2, 32, 16, 16, title + GAME_TITLE, 1, play->fontSmall, 1, 0, 1);
+  BuildTextGlyphs(&play->labels[PLAY_LABEL_SUBTITLE], play->sprites[PLAY_SPRITES_TEXT].palette, 640,
+                  25, 15, 2, 32, 16, 16, subtitle + GAME_SUBTITLE, 1, play->fontSmall, 1, 1, 1);
+  if (gPlayMode == PLAY_MODE_SETS && gPlaySet == PLAY_SET_MUSIC_CUES) {
+    int n = play->gamesInLevel % MUSIC_CUES;
+    LoadSoundDataWhenIdle(target_020ca010, MUSIC_CUE_SLOT_FIRST + (n & 1), MUSIC_CUE_DATA_FIRST + n);
   }
 }

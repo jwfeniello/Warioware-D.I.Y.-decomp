@@ -1,155 +1,137 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadEditorChoiceGrid ov019_021fe0d0_usa_LoadEditorChoiceGrid
-#define ReadRuleBits target_0202d690
-#define ClampUnsigned_021e389c target_021e389c
 #define gMessageBank target_021a2760
-#define DrawEditorPromptBackground target_02038ca0
+#define ClampUnsigned_021e389c target_021e389c
 #define GetMessageString target_0200c3cc
+#define DrawEditorPromptBackground target_02038ca0
+#define ShowRuleTextPage target_02203818
+#define gSaveManagerHigh target_021cad24
+#define gNoCallback target_020bfc00
+#define ReadRuleBits target_0202d690
+#define CountActiveMicrogameObjects target_020313b4
+#define GetEditorToolbarOffset target_02203634
 #define SetControlVisibility target_0200ea20
 #define MoveControlToControl target_0200ef78
 #define ShowSlidingEditorControl_022032e4 target_022032e4
-#define PositionEditorList target_02203818
+#define ShowExamplePage target_02203ea0
 #define ResetEditorPanelControlVisibility target_021fc9c0
-#define ActivateEditorPanel_02203ea0 target_02203ea0
-#define CountActiveMicrogameObjects target_020313b4
-#define GetEditorToolbarOffset target_02203634
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetAnimationCallback target_0200ee5c
 #define NNS_SndPlayerSetVolume target_0208c368
-#define ReadSignedRuleBits target_0202d6f8
-#define GetAbsoluteX target_0200eed4
-#define IsObjectRuleSlotUsed target_02030a34
-#define IsSceneEnabled target_02039dbc
-#define SetEditorInputMode1 target_022043bc
-#define ShowSlidingEditorControl_02203498 target_02203498
-#define ShowEditorCursorWidget target_02203568
-#define SetAnimationActive target_0200ee2c
-#define SeekControlAnimationToEnd target_0200e360
-#define LoadEditorBackgrounds target_021f168c
-#define ApplySpriteIfEnabled target_02005b84
-#define DrawMenuRowMessages_021f6a54 target_021f6a54
-#define LoadEditorToolbarTilesTop target_021f72fc
-#define LoadEditorRowTilesNext target_021f7370
-#define LoadEditorModePanelTilemapA target_021f7d38
-#define RefreshObjectSlotEditButtons target_021fab54
-#define RefreshObjectAnimationSlotPreviews target_021f8e24
-#define RefreshEditorRangeControls target_021fb614
-#define LoadEditorFrameTilemap target_021f80b0
-#define SetEditorControlByIndex target_02206510
-#define GetObjectAnimationByte15 target_020310a4
-#define ActivateEditorPanel_02203dd0 target_02203dd0
-#define DrawObjectAnimationName target_021f1790
-#define DrawMenuLabels_021f6f14 target_021f6f14
-#define LoadEditorOptionTilemap_021f80f8 target_021f80f8
-#define RefreshAnimationFrameControls target_021f9654
-#define ActivateEditorPanel_02203d00 target_02203d00
-#define RefreshEditorActionFocus target_021ff8c8
 /* NAMES END */
 typedef unsigned char u8;
-extern "C" {
-extern u8 *target_021cb850;
-int ReadRuleBits(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
-    ReadSignedRuleBits(u8 *, int, int), GetAbsoluteX(u8 *),
-    IsObjectRuleSlotUsed(u8 *, int, int), IsSceneEnabled();
-void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
-    MoveControlToControl(u8 *, u8 *), ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int),
-    ShowEditorCursorWidget(u8 *), SetAnimationActive(u8 *, int), SeekControlAnimationToEnd(u8 *),
-    LoadEditorBackgrounds(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
-    DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
-    LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
-}
-extern "C" {
-extern u8 target_021cad24[], gMessageBank[];
-void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
-    PositionEditorList(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
-    ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
-int GetMessageString(u8 *, int), SetEditorControlByIndex(u8 *, int, int, int);
-}
-extern "C" {
-int GetObjectAnimationByte15(u8 *, int, int);
-void ActivateEditorPanel_02203dd0(u8 *), DrawObjectAnimationName(u8 *, int, int),
-    DrawMenuLabels_021f6f14(u8 *), LoadEditorOptionTilemap_021f80f8(u8 *), RefreshAnimationFrameControls(u8 *);
-}
-extern "C" {
-void ActivateEditorPanel_02203ea0(u8 *), ActivateEditorPanel_02203d00(u8 *), RefreshEditorActionFocus(u8 *);
-int CountActiveMicrogameObjects(u8 *);
-}
 #include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/microgame_editor.h"
+extern "C" {
+/* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
+extern u8 gSaveManagerHigh[], gMessageBank[];
+extern MemberCallbackRecord gNoCallback;  /* the empty callback */
+int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+    CountActiveMicrogameObjects(u8 *game), GetMessageString(u8 *, int),
+    GetEditorToolbarOffset(MicrogameEditor *);
+void SetControlVisibility(EditorControl *, int), MoveControlToControl(EditorControl *, EditorControl *),
+    ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+    ShowRuleTextPage(MicrogameEditor *), ShowExamplePage(MicrogameEditor *),
+    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    ResetEditorPanelControlVisibility(MicrogameEditor *),
+    MoveWidgetToAbsolutePositionAlt(EditorPanel *, int x, int y, int, int),
+    SetAnimationCallback(EditorPanel *, int, MemberCallbackRecord), target_021fe774(MicrogameEditor *),
+    NNS_SndPlayerSetVolume(u8 *sound, int volume);
+}
+/* EditorControl.flags bit 7 (CONTROL_BUSY, probably "disabled") as a
+ * bit-field, as the retail code writes it. */
 struct ByteFlags {
   unsigned char low : 7, high : 1;
 };
-extern "C" {
-extern MemberCallbackRecord target_020bfc00;
-int GetEditorToolbarOffset(u8 *);
-void MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
-    SetAnimationCallback(u8 *, int, MemberCallbackRecord), target_021fe774(u8 *),
-    NNS_SndPlayerSetVolume(u8 *, int);
-}
 
-extern "C" void LoadEditorChoiceGrid(u8 *s, int refresh) {
-  if (!refresh && (s[0x2b7f0] || s[0x2b7f2])) {
-    (*(int *)(s + 178188)) = 0;
+/* Fields of the item being edited that pick the option (bit start, width). */
+#define CONDITION_KIND 0, 4
+#define CONDITION_ARG_4 4, 8
+#define ACTION_KIND 0, 4
+#define ACTION_ARG_4 4, 4
+#define ACTION_ARG_8 8, 4
+#define ACTION_ARG_4_WIDE 4, 8
+#define ACTION_ARG_12 12, 8
+/* Field reads with the bit and width given by one of the macros above.
+ * The port build counts call arguments in the source text, where such a
+ * call shows two; through these wrappers it is not miscounted. */
+#define READ_FIELD(bits, field) ReadRuleBits(bits, field)
+#define READ_SIGNED_FIELD(bits, field) ReadSignedRuleBits(bits, field)
+#define OPTION_BUTTONS 10
+#define OPTION_CURSOR optionButtons[10]
+/* sound29E8 (probably the music) is turned to this in state 61. */
+#define STATE_61_VOLUME 64
+
+/* Opens the option grid of the set-up states 14 (EDITOR_PICK_CONDITION),
+ * 27, 30 (EDITOR_PICK_ACTION), 31, 49, 60, 61 and 62. pickedOption starts
+ * at 0 for a new rule or a changed action unless `refresh` is set;
+ * otherwise it is read from the item being edited: the condition kind - 1
+ * (state 14), condition bits 4-11 (27), the action kind - 1 (30), action
+ * bits 4-7 (31), 8-11 (49), 4-11 (60, 62) or 12-19 (61); -1 becomes 0.
+ * Puts the area at (96, 64). Shows the first 6, 4 or 8 option buttons by
+ * state (the others get CONTROL_BUSY), puts the cursor on pickedOption and
+ * slides optionPanel in. In state 31 option buttons 3 and 5 get
+ * CONTROL_BUSY while at most one object is active. Slides the object info
+ * panel off to the right, places the list (ShowRuleTextPage) or the
+ * other panel (states 31, 49), draws the state's title prompt (message
+ * 0x14005C-0x140089) on images[1], and in state 61 sets the volume of
+ * sound29E8 to 64. */
+extern "C" void LoadEditorChoiceGrid(MicrogameEditor *editor, int refresh) {
+  if (!refresh && (editor->newRule || editor->actionChanged)) {
+    editor->pickedOption = 0;
   } else {
-    switch ((*(int *)(s + 177968))) {
-    case 14:
-      (*(int *)(s + 178188)) =
+    switch (editor->state.current) {
+    case EDITOR_PICK_CONDITION:
+      editor->pickedOption =
           ClampUnsigned_021e389c(
-              ReadRuleBits(s + 0x2b770 + (*(int *)(s + 178152)) * 8, 0, 4),
-              0, 6) -
+              READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], CONDITION_KIND), 0, 6) -
           1;
       break;
     case 27:
-      (*(int *)(s + 178188)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b770 + (*(int *)(s + 178152)) * 8, 4, 8), 0,
-          5);
+      editor->pickedOption = ClampUnsigned_021e389c(
+          READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], CONDITION_ARG_4), 0, 5);
       break;
-    case 30:
-      (*(int *)(s + 178188)) =
+    case EDITOR_PICK_ACTION:
+      editor->pickedOption =
           ClampUnsigned_021e389c(
-              ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 0, 4),
-              0, 7) -
+              READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_KIND), 0, 7) -
           1;
       break;
     case 31:
-      (*(int *)(s + 178188)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 4, 4), 0,
-          5);
+      editor->pickedOption = ClampUnsigned_021e389c(
+          READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_4), 0, 5);
       break;
     case 49:
-      (*(int *)(s + 178188)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 8, 4), 0,
-          3);
+      editor->pickedOption = ClampUnsigned_021e389c(
+          READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_8), 0, 3);
       break;
     case 60:
-      (*(int *)(s + 178188)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 4, 8), 0,
-          7);
+      editor->pickedOption = ClampUnsigned_021e389c(
+          READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_4_WIDE), 0, 7);
       break;
     case 61:
-      (*(int *)(s + 178188)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 12, 8), 0,
-          7);
+      editor->pickedOption = ClampUnsigned_021e389c(
+          READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_12), 0, 7);
       break;
     case 62:
-      (*(int *)(s + 178188)) = ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 4, 8), 0,
-          3);
+      editor->pickedOption = ClampUnsigned_021e389c(
+          READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_4_WIDE), 0, 3);
       break;
     }
-    if ((*(int *)(s + 178188)) == -1)
-      (*(int *)(s + 178188)) = 0;
+    if (editor->pickedOption == -1)
+      editor->pickedOption = 0;
   }
-  *(short *)(s + 0x2b82e) = 96;
-  *(short *)(s + 0x2b830) = 64;
+  editor->areaLeft = 96;
+  editor->areaTop = 64;
   int count = 0;
-  switch ((*(int *)(s + 177968))) {
-  case 14:
+  switch (editor->state.current) {
+  case EDITOR_PICK_CONDITION:
     count = 6;
     break;
   case 27:
     count = 6;
     break;
-  case 30:
+  case EDITOR_PICK_ACTION:
     count = 6;
     break;
   case 31:
@@ -168,63 +150,63 @@ extern "C" void LoadEditorChoiceGrid(u8 *s, int refresh) {
     count = 4;
     break;
   }
-  for (int i = 0; i < 10; i++) {
-    u8 *b = s + 0x16898 + i * 368;
-    ((ByteFlags *)(b + 32))->high = i >= count;
-    SetControlVisibility(b, i < count);
+  for (int i = 0; i < OPTION_BUTTONS; i++) {
+    EditorControl *button = &editor->optionButtons[i];
+    ((ByteFlags *)&button->flags)->high = i >= count;
+    SetControlVisibility(button, i < count);
   }
-  MoveControlToControl(s + 0x176f8, s + 0x16898 + (*(int *)(s + 178188)) * 368);
-  ShowSlidingEditorControl_022032e4(s, s + 0x167c0, refresh, 1);
-  if ((*(int *)(s + 177968)) == 31) {
-    unsigned char active =
-        CountActiveMicrogameObjects(*(u8 **)(target_021cad24 + 0xb2c)) <= 1;
-    ((ByteFlags *)(s + 0x16d08))->high = active;
-    ((ByteFlags *)(s + 0x16fe8))->high = active;
+  MoveControlToControl(&editor->OPTION_CURSOR, &editor->optionButtons[editor->pickedOption]);
+  ShowSlidingEditorControl_022032e4(editor, &editor->optionPanel, refresh, 1);
+  if (editor->state.current == 31) {
+    unsigned char disabled =
+        CountActiveMicrogameObjects(*(u8 **)(gSaveManagerHigh + 0xb2c)) <= 1;
+    ((ByteFlags *)&editor->optionButtons[3].flags)->high = disabled;
+    ((ByteFlags *)&editor->optionButtons[5].flags)->high = disabled;
   }
-  MoveWidgetToAbsolutePositionAlt(s + 0xd8d0, 256, GetEditorToolbarOffset(s), 8, 4);
-  SetAnimationCallback(s + 0xd8d0, 0, target_020bfc00);
-  switch ((*(int *)(s + 177968))) {
-  case 14:
+  MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 256, GetEditorToolbarOffset(editor), 8, 4);
+  SetAnimationCallback(&editor->objectInfoPanel, 0, gNoCallback);
+  switch (editor->state.current) {
+  case EDITOR_PICK_CONDITION:
   case 27:
-  case 30:
+  case EDITOR_PICK_ACTION:
   case 60:
   case 61:
   case 62:
-    PositionEditorList(s);
+    ShowRuleTextPage(editor);
     break;
   case 31:
   case 49:
-    ActivateEditorPanel_02203ea0(s);
+    ShowExamplePage(editor);
     break;
   }
-  switch ((*(int *)(s + 177968))) {
-  case 14:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310857));
+  switch (editor->state.current) {
+  case EDITOR_PICK_CONDITION:
+    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140089));
     break;
   case 27:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310849));
+    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140081));
     break;
-  case 30:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310840));
+  case EDITOR_PICK_ACTION:
+    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140078));
     break;
   case 31:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310832));
+    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140070));
     break;
   case 49:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310836));
+    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140074));
     break;
   case 60:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310837));
+    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140075));
     break;
   case 61:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310838));
+    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140076));
     break;
   case 62:
-    DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, 1310812));
+    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14005C));
     break;
   }
-  ResetEditorPanelControlVisibility(s);
-  target_021fe774(s);
-  if ((*(int *)(s + 177968)) == 61)
-    NNS_SndPlayerSetVolume(s + 0x29e8, 64);
+  ResetEditorPanelControlVisibility(editor);
+  target_021fe774(editor);
+  if (editor->state.current == 61)
+    NNS_SndPlayerSetVolume(editor->sound29E8, STATE_61_VOLUME);
 }

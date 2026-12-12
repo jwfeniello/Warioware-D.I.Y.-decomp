@@ -2,7 +2,9 @@
 #define UpdateScrollingBackground ov011_021e2b54_usa_UpdateScrollingBackground
 #define LoadTileResourceAt target_02008fac
 #define SetControlVisibility target_0200ea20
+#define gBgLayers target_021a0ad0
 #define CopyTilemapRectangle target_0200906c
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
@@ -39,8 +41,8 @@ struct Area { s32 x, y, w, h; };
 struct Spr { u8 pad[4]; s16 y; u8 pad2[0x40 - 6]; };
 extern "C" {
 void LoadTileResourceAt(...), CopyTilemapRectangle(...), SetControlVisibility(...);
-extern Win target_020c94f4;
-extern u8 target_021a0ad0[];
+extern Win gScreens;
+extern u8 gBgLayers[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b20[];
 extern u8 target_021a0b48[];
@@ -48,7 +50,7 @@ extern Step target_021e36f8[];
 extern Area target_021e38c8[];
 extern Spr target_021e4120[];
 }
-#define W(o) (target_020c94f4.v[(o) / 4])
+#define W(o) (gScreens.v[(o) / 4])
 
 extern "C" void UpdateScrollingBackground(Scene *S) {
   S->scroll += (int)(((long long)S->speed * 0x1111 + 2048) >> 12);
@@ -110,7 +112,7 @@ extern "C" void UpdateScrollingBackground(Scene *S) {
         LoadTileResourceAt(target_021a0af8, 0, &S->layers[S->next]);
         LoadTileResourceAt(target_021a0b48, 0, &S->layers[S->next]);
       } else {
-        LoadTileResourceAt(target_021a0ad0, 0, &S->layers[S->next]);
+        LoadTileResourceAt(gBgLayers, 0, &S->layers[S->next]);
         LoadTileResourceAt(target_021a0b20, 0, &S->layers[S->next]);
       }
       S->idx++;
@@ -144,7 +146,7 @@ extern "C" void UpdateScrollingBackground(Scene *S) {
         n = 0;
       if (S->flip == 0) {
         S->flip = 1;
-        LoadTileResourceAt(target_021a0ad0, 0, &S->layers[n]);
+        LoadTileResourceAt(gBgLayers, 0, &S->layers[n]);
         LoadTileResourceAt(target_021a0b20, 0, &S->layers[n]);
         W(0x64) = 3;
         W(0x6c) = 2;

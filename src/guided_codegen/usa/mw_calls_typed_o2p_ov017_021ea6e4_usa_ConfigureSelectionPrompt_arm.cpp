@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureSelectionPrompt_021ea6e4 ov017_021ea6e4_usa_ConfigureSelectionPrompt
+#define OpenFontSetPrompt ov017_021ea6e4_usa_ConfigureSelectionPrompt
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
+#define SetWidgetTextFromTable target_02037c78
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ClosePromptAndRestoreState target_021eca38
-#define SetWidgetTextFromTable target_02037c78
 #define SetControlPositionAndRefresh target_0200ef44
 #define SetSelectionPromptLayout target_02038880
 #define ConfigurePromptWindow_0203812c target_0203812c
@@ -14,42 +15,58 @@
 /* NAMES END */
 
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
+#include "wwdiy/graphics_editor.h"
+
+/* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
+ * hence the casts at their calls. */
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback; /* the empty callback */
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ClosePromptAndRestoreState(u8 *), SetControlVisibility(u8 *, int),
-    SetWidgetTextFromTable(u8 *, u8 *, int), SetControlPositionAndRefresh(u8 *, short, short),
-    SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
+void ClosePromptAndRestoreState(GraphicsEditor *), SetControlVisibility(GraphicsWidget *, int),
+    SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
+    SetControlPositionAndRefresh(GraphicsWidget *, short, short),
+    SetSelectionPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
-    ConfigurePromptWindow_0203812c(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
+    ConfigurePromptWindow_0203812c(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord);
 }
+/* Entry index of the callback table at 02202600, with the this adjustment
+ * of the scene's control at 0x38. */
 static inline MemberCallbackRecord panelCallback(int index) {
   MemberCallbackRecord p = target_02202600[index];
   p.encodedThisAdjustment -= 112;
   return p;
 }
-extern "C" void ConfigureSelectionPrompt_021ea6e4(u8 *editor,
-                                                            u8 *control) {
-  ApplyGraphicsSelection(editor);
-  FinishGraphicsToolStep_021f4ea4(editor);
-  *(int *)(editor + 0x1cd94) = 0;
-  ActivateButtonAndPlaySound(editor, control, 0, *(int *)(editor + 0x1de34) * 2 + 1, 0);
-  SetWidgetTextFromTable(editor, editor + 0x13240 + *(int *)(editor + 0x1de34) * 0x170,
+
+/* Press handler of the font set button: finishes the running tool step,
+ * animates the button (sound fontSet * 2 + 1), passes the current font
+ * set's button to SetWidgetTextFromTable, keeps fontSet in subPanelToggle
+ * and opens the font set prompt (message 0xE0007, fontList) with the
+ * callbacks RefreshGraphicsEditorPrompt (entry 57),
+ * RefreshGraphicsEditorResources (120) and RestoreGraphicsHintTilemap (60).
+ * The hint text and hint icon are hidden and their callbacks cleared; the
+ * cursor is placed on the current font set's button. */
+extern "C" void OpenFontSetPrompt(GraphicsEditor *editor,
+                                                            GraphicsWidget *control) {
+  ApplyGraphicsSelection((u8 *)editor);
+  FinishGraphicsToolStep_021f4ea4((u8 *)editor);
+  editor->toolStep = 0;
+  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, editor->fontSet * 2 + 1, 0);
+  SetWidgetTextFromTable(editor, &editor->fontWidgets[editor->fontSet],
                   0);
-  *(int *)(editor + 0x1cdb4) = *(int *)(editor + 0x1de34);
-  SetSelectionPromptLayout(editor, 3, 3, 26, 18, 6, 4, 20, 2, editor + 0x2b00,
+  editor->subPanelToggle = editor->fontSet;
+  SetSelectionPromptLayout(editor, 3, 3, 26, 18, 6, 4, 20, 2, &editor->tilemaps[9],
                   GetMessageString(gMessageBank, 0xe0007), 512, 4, 1, 2, 98,
                   99);
-  ConfigurePromptWindow_0203812c(editor, editor + 0x13168, panelCallback(57),
-                  panelCallback(120), panelCallback(60), target_020bfc00);
-  SetControlVisibility(editor + 0x13dc0, 0);
-  *(MemberCallbackRecord *)(editor + 0x13e64) = target_020bfc00;
-  SetControlVisibility(editor + 0x13c50, 0);
-  *(MemberCallbackRecord *)(editor + 0x13cac) = target_020bfc00;
+  ConfigurePromptWindow_0203812c(editor, &editor->fontList, panelCallback(57),
+                  panelCallback(120), panelCallback(60), gNoCallback);
+  SetControlVisibility(&editor->fontWidgets[FONT_HINT_TEXT], 0);
+  *(MemberCallbackRecord *)&editor->fontWidgets[FONT_HINT_TEXT].callbackA4 = gNoCallback;
+  SetControlVisibility(&editor->fontWidgets[FONT_HINT_ICON], 0);
+  *(MemberCallbackRecord *)&editor->fontWidgets[FONT_HINT_ICON].updateCallback = gNoCallback;
   ClosePromptAndRestoreState(editor);
-  u8 *button = editor + 0x13240 + *(int *)(editor + 0x1de34) * 0x170;
-  SetControlPositionAndRefresh(editor + 0x13ae0, *(short *)(button + 20),
-                  *(short *)(button + 22));
+  GraphicsWidget *button = &editor->fontWidgets[editor->fontSet];
+  SetControlPositionAndRefresh(&editor->fontWidgets[FONT_CURSOR], button->x,
+                  button->y);
 }

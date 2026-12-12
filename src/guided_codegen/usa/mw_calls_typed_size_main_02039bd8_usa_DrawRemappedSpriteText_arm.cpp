@@ -2,7 +2,7 @@
 #define DrawRemappedSpriteText main_02039bd8_usa_DrawRemappedSpriteText
 #define GetSpriteTileNumber target_0200aa84
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
-#define SetRect_0203734c target_0203734c
+#define NNS_G2dTextCanvasInit target_0203734c
 #define NNSi_G2dGetTextDirection target_02037360
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
 #define CountUtf8Characters target_02001174
@@ -15,7 +15,7 @@
 extern "C" {
 int GetSpriteTileNumber(u8 *);
 void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
-void SetRect_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
+void NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
 Direction NNSi_G2dGetTextDirection(void *);
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
 }
@@ -48,7 +48,7 @@ extern "C" void DrawRemappedSpriteText(
   InitCanvasSurface(&buffer, 32, 4);
   NNS_G2dCharCanvasInitForOBJ1D(&chars, buffer.pixels, 32, 4, 4);
   chars.methods->clear(&chars, 0);
-  SetRect_0203734c(&canvas, &chars, font, 0, 1);
+  NNS_G2dTextCanvasInit(&canvas, &chars, font, 0, 1);
   NNSi_G2dTextCanvasDrawText(&canvas, 128, 16, color, 0x212, text,
                   NNSi_G2dGetTextDirection(canvas.font));
   if (remap) {

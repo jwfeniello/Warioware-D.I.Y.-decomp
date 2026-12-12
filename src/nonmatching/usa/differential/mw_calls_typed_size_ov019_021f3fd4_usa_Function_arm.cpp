@@ -5,7 +5,7 @@
 #define ReadSignedRuleBits target_0202d6f8
 #define GetMessageString target_0200c3cc
 #define ExpandTextMarkers target_0200c084
-#define ClearObjectNameEntry target_02030f94
+#define GetObjectName target_02030f94
 #define gMessageBank target_021a2760
 #define MemClear target_020b68d0
 #define sprintf target_020ab084
@@ -15,11 +15,12 @@
 #define InitTextStringBuffer target_0200c034
 #define FreeTextStringBuffer target_0200c05c
 #define GetRuleDescriptionMessage target_021f3ae0
-#define GetObjectNameString target_02031018
+#define GetObjectArtName target_02031018
 #define GetEditorTimelineScale target_02206258
 #define DrawTaggedTextOptionallyCentered target_0200bfd4
 #define ProcessScriptOperandWidth target_0200b9d8
 #define DrawRegionPreviewIcon target_02205fc4
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -42,8 +43,8 @@ extern "C" u8 *GetRuleDescriptionMessage(void *self, void *data, u8 kind);
 extern "C" s32 ReadRuleBits(void *data, s32 offset, s32 bits);
 extern "C" s32 ReadSignedRuleBits(void *data, s32 offset, s32 bits);
 extern "C" s32 ClampUnsigned_021e389c(s32 value, s32 min, s32 max);
-extern "C" void *ClearObjectNameEntry(void *table, u32 index);
-extern "C" void *GetObjectNameString(void *table, u32 a, s32 b);
+extern "C" void *GetObjectName(void *table, u32 index);
+extern "C" void *GetObjectArtName(void *table, u32 a, s32 b);
 extern "C" s32 GetEditorTimelineScale(void *self);
 extern "C" void sprintf(void *buf, const void *fmt, ...);
 extern "C" void CopyTextUntilMarker(void *dst, void *src, s32 mode);
@@ -54,13 +55,13 @@ extern "C" void DrawRegionPreviewIcon(void *self, s32 a, s32 b, s32 c, s32 d, vo
 extern "C" void ShowDescriptionBalloon(void *self, s32 x, s32 y, s32 kind);
 
 extern "C" u8 gMessageBank[];
-extern "C" u8 target_021cad24[];
+extern "C" u8 gSaveManagerHigh[];
 extern "C" void *target_021cb850;
 extern "C" u8 target_0220f364[];
 extern "C" u8 target_0220f36c[];
 extern "C" u8 target_021a0a50[];
 
-#define TABLE_B2C (*(void **)(target_021cad24 + 0xb2c))
+#define TABLE_B2C (*(void **)(gSaveManagerHigh + 0xb2c))
 #define SELF_768(s) (*(u32 *)((u8 *)(s) + 0x2b768))
 
 #define FormatId(self, data, offset, buf)                                        \
@@ -106,7 +107,7 @@ extern "C" s32 ov019_021f3fd4_usa_Function(void *self, s32 enabled, void *data, 
     case 1:
         v = ClampUnsigned_021e389c(ReadRuleBits(data, 4, 2), 0, 2);
         if (v == 0) {
-            SetMessageArg(&args, 2, ClearObjectNameEntry(TABLE_B2C, SELF_768(self)));
+            SetMessageArg(&args, 2, GetObjectName(TABLE_B2C, SELF_768(self)));
         } else if (v != 1) {
             SetMessageArg(&args, 0, defaultText);
         }
@@ -135,14 +136,14 @@ extern "C" s32 ov019_021f3fd4_usa_Function(void *self, s32 enabled, void *data, 
         }
         break;
     case 3:
-        SetMessageArg(&args, 1, ClearObjectNameEntry(target_021cb850, SELF_768(self)));
+        SetMessageArg(&args, 1, GetObjectName(target_021cb850, SELF_768(self)));
         v = ClampUnsigned_021e389c(ReadRuleBits(data, 4, 2), 0, 2);
         if (v == 0 || v == 1) {
             v = ClampUnsigned_021e389c(ReadRuleBits(data, 0x32, 2), 0, 2);
             if (v == 0) {
                 if (ClampUnsigned_021e389c(ReadRuleBits(data, 6, 4), 0, 0xe) != 0xf) {
                     v = ClampUnsigned_021e389c(ReadRuleBits(data, 6, 4), 0, 0xe);
-                    SetMessageArg(&args, 2, ClearObjectNameEntry(target_021cb850, v));
+                    SetMessageArg(&args, 2, GetObjectName(target_021cb850, v));
                 }
             } else if (v == 1) {
                 SetMessageArg(&args, 8, altText);
@@ -157,7 +158,7 @@ extern "C" s32 ov019_021f3fd4_usa_Function(void *self, s32 enabled, void *data, 
         v = ClampUnsigned_021e389c(ReadRuleBits(data, 0xc, 4), 0, 0xf);
         if (v >= 0 && v < 0xf) {
             v = ClampUnsigned_021e389c(ReadRuleBits(data, 0xc, 4), 0, 0xf);
-            SetMessageArg(&args, 2, ClearObjectNameEntry(TABLE_B2C, v));
+            SetMessageArg(&args, 2, GetObjectName(TABLE_B2C, v));
         }
         break;
     case 5:
@@ -165,7 +166,7 @@ extern "C" s32 ov019_021f3fd4_usa_Function(void *self, s32 enabled, void *data, 
         if (v == 0) {
             if ((u32)ClampUnsigned_021e389c(ReadRuleBits(data, 0xc, 8), 0, 4) < 4) {
                 v = ClampUnsigned_021e389c(ReadRuleBits(data, 0xc, 8), 0, 3);
-                SetMessageArg(&args, 3, GetObjectNameString(TABLE_B2C, SELF_768(self), v));
+                SetMessageArg(&args, 3, GetObjectArtName(TABLE_B2C, SELF_768(self), v));
             } else {
                 SetMessageArg(&args, 3, defaultText);
             }

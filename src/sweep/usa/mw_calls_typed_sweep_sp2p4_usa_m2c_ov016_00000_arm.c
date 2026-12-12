@@ -4,6 +4,8 @@
 #define InitSelectedSceneRecordWidget ov016_021e0984_usa_m2c_sweep_sp2p4_byte
 #define GetScenePromptConfig target_0203a2dc
 #define SetWidgetByteA6DIfPrimary target_0202a4c8
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,8 +15,8 @@ typedef s32 M2C_UNK;
 
  SetWidgetByteA6DIfPrimary();
  GetScenePromptConfig();
-extern M2C_UNK target_021a2d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManager;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 target_021a2c90;
 
 void SetSceneRecordIconByMode(void *arg0) {
@@ -32,7 +34,7 @@ void SetSceneRecordIconByMode(void *arg0) {
 }
 
 void InitSelectedSceneRecordWidget(void *arg0) {
-    SetWidgetByteA6DIfPrimary(&target_021a2d24, 0, M2C_FIELD(&target_021cad24, s32 *, 0xB48), 3);
+    SetWidgetByteA6DIfPrimary(&gSaveManager, 0, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB48), 3);
     switch (target_021a2c90) {
     case 0:
         GetScenePromptConfig(((void *)arg0) + 0xC144, 7);

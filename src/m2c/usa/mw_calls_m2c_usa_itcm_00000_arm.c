@@ -1,20 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawGlyphWithDefault itcm_01ff8724_usa_m2c
+#define CopyCanvasToVram itcm_01ff8724_usa_m2c
 #define CopyClampedBufferRange itcm_01ff8488_usa_m2c
 #define FlushCopyVramToCanvas itcm_01ff88b4_usa_m2c
 #define CopyCanvasSurface itcm_01ff8230_usa_m2c
-#define FillBufferRange itcm_01ff8398_usa_m2c
-#define DrawTextWithDefault itcm_01ff8938_usa_m2c
-#define CopyTilesWithDefault itcm_01ff87cc_usa_m2c
+#define FillCanvas itcm_01ff8398_usa_m2c
+#define CpuCopyCanvasToVram itcm_01ff8938_usa_m2c
+#define QueueCanvasToVram itcm_01ff87cc_usa_m2c
 #define FlushCopyCanvasToVram itcm_01ff8740_usa_m2c
-#define CopyTilesWithDefault2 itcm_01ff8898_usa_m2c
+#define CopyVramToCanvas itcm_01ff8898_usa_m2c
 #define FlushAndDmaCopy target_02002b00
 #define GetGraphicsTileBase target_02008ac0
+#define CpuCopyCanvasRangeToVram target_01ff8954
 #define InitCanvasSurface target_01ff82f0
-#define FillCanvasRowWithColor target_01ff83b0
+#define FillCanvasRange target_01ff83b0
 #define QueueCanvasToVramDmaCopy target_01ff87fc
-#define CopyTextGlyphsToBothScreens target_01ff8954
 #define MemCopy32 target_020955c4
 /* NAMES END */
 /* Canvas surface copies (CanvasSurface in wwdiy/canvas.h): whole
@@ -31,18 +31,18 @@ extern int gDmaQueue;
 
 /* Addresses are passed as integers, as the copy routines take them. */
 void InitCanvasSurface(CanvasSurface *surface, int widthTiles, unsigned int heightTiles);
-void FillCanvasRowWithColor(CanvasSurface *surface, int offset, int color, int size);
+void FillCanvasRange(CanvasSurface *surface, int offset, int color, int size);
 void target_01ff8488(CanvasSurface *surface, int offset, int source, int sourceOffset, int size);
 void target_01ff8740(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
 void QueueCanvasToVramDmaCopy(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
 void target_01ff88b4(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
-void CopyTextGlyphsToBothScreens(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
+void CpuCopyCanvasRangeToVram(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
 void FlushAndDmaCopy(void *queue, int source, int dest, int size, int flush);
 void MemCopy32(int source, int dest, int size);
 int GetGraphicsTileBase(int target);
 
 /* Copies the whole surface to VRAM at `vramOffset` (FlushCopyCanvasToVram). */
-void DrawGlyphWithDefault(CanvasSurface *surface, int target, int vramOffset) {
+void CopyCanvasToVram(CanvasSurface *surface, int target, int vramOffset) {
     target_01ff8740(surface, target, 0, vramOffset, surface->size);
 }
 
@@ -107,18 +107,18 @@ CanvasSurface *CopyCanvasSurface(CanvasSurface *dest, CanvasSurface *source) {
 }
 
 /* Fills the whole surface with one colour. */
-void FillBufferRange(CanvasSurface *surface, int color) {
-    FillCanvasRowWithColor(surface, 0, color, surface->size);
+void FillCanvas(CanvasSurface *surface, int color) {
+    FillCanvasRange(surface, 0, color, surface->size);
 }
 
 /* Copies the whole surface to VRAM at `vramOffset` with the CPU
- * (CopyTextGlyphsToBothScreens). */
-void DrawTextWithDefault(CanvasSurface *surface, int target, int vramOffset) {
-    CopyTextGlyphsToBothScreens(surface, target, 0, vramOffset, surface->size);
+ * (CpuCopyCanvasRangeToVram). */
+void CpuCopyCanvasToVram(CanvasSurface *surface, int target, int vramOffset) {
+    CpuCopyCanvasRangeToVram(surface, target, 0, vramOffset, surface->size);
 }
 
 /* Queues a DMA copy of the whole surface to VRAM at `vramOffset`. */
-void CopyTilesWithDefault(CanvasSurface *surface, int target, int vramOffset) {
+void QueueCanvasToVram(CanvasSurface *surface, int target, int vramOffset) {
     QueueCanvasToVramDmaCopy(surface, target, 0, vramOffset, surface->size);
 }
 
@@ -141,6 +141,6 @@ void FlushCopyCanvasToVram(CanvasSurface *surface, int target, int offset, int v
 
 /* Copies VRAM at `vramOffset` back into the whole surface
  * (FlushCopyVramToCanvas). */
-void CopyTilesWithDefault2(CanvasSurface *surface, int target, int vramOffset) {
+void CopyVramToCanvas(CanvasSurface *surface, int target, int vramOffset) {
     target_01ff88b4(surface, target, 0, vramOffset, surface->size);
 }

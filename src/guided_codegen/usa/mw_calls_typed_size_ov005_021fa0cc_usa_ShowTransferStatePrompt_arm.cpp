@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferStatePrompt ov005_021fa0cc_usa_ShowTransferStatePrompt
+#define gNoCallback target_020bfc00
 #define ShowTransferMenuPrompt target_021fcb2c
 #define IsSaveRecordMatchDefault target_02040060
 #define CheckShopRecordAvailable target_02040038
@@ -51,16 +52,16 @@ extern "C" void ShowTransferStatePrompt(u8 *s) {
                     s + 0x28b60);
     MemberCallbackRecord next = target_02204fa0[291];
     next.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(s, 0, next, target_020bfc00, target_020bfc00,
-                    target_020bfc00, target_020bfc00);
+    ConfigurePromptActions_02038290(s, 0, next, gNoCallback, gNoCallback,
+                    gNoCallback, gNoCallback);
     *(int *)(s + 0x25c4) = 0;
   } else if (CheckShopRecordAvailable(s + 0x191f4)) {
     ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7004c), s + 0x28610,
                     s + 0x28b60);
     MemberCallbackRecord next = target_02204fa0[290];
     next.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(s, 0, next, target_020bfc00, target_020bfc00,
-                    target_020bfc00, target_020bfc00);
+    ConfigurePromptActions_02038290(s, 0, next, gNoCallback, gNoCallback,
+                    gNoCallback, gNoCallback);
   } else
     SetTransferPromptCallbackSetFlag(s);
 }

@@ -3,8 +3,9 @@
 #define SetControlVisibility target_0200ea20
 #define _s32_div_f target_020b3f68
 #define SetSpriteAnimationIndex target_0200aa2c
-#define GetObjectTotalCapacity target_02031188
-#define GetObjectAnimationCapacity target_02031200
+#define gSaveManagerHigh target_021cad24
+#define CountObjectArtBlocks target_02031188
+#define CountArtBlocks target_02031200
 #define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned char u8;
@@ -12,10 +13,10 @@ struct Flags {
   u8 low : 3, enabled : 1, rest : 4;
 };
 extern "C" {
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern int target_021a2c98;
-int GetObjectTotalCapacity(u8 *, int);
-int GetObjectAnimationCapacity(u8 *, int, int);
+int CountObjectArtBlocks(u8 *, int);
+int CountArtBlocks(u8 *, int, int);
 long long _s32_div_f(int, int);
 void SetEntryAnimation(u8 *, int, int), SetControlVisibility(u8 *, int),
     SetSpriteAnimationIndex(u8 *, short);
@@ -25,13 +26,13 @@ extern "C" void UpdateObjectCapacityDigits(u8 *scene) {
   int count;
   int i;
   u8 **owner;
-  owner = (u8 **)(target_021cad24 + 0xb2c);
-  count = GetObjectTotalCapacity(*owner, target_021a2c98);
+  owner = (u8 **)(gSaveManagerHigh + 0xb2c);
+  count = CountObjectArtBlocks(*owner, target_021a2c98);
   if (((Flags *)(scene + 0x63ec))->enabled) {
     count = 0;
     for (i = 0; i < 4; i++)
       if ((scene + i)[0x1e828])
-        count += GetObjectAnimationCapacity(*owner, target_021a2c98, i);
+        count += CountArtBlocks(*owner, target_021a2c98, i);
   }
   SetEntryAnimation(scene + 0xd134, 0, ((Flags *)(scene + 0x63ec))->enabled != 0);
   if (!((Flags *)(scene + 0x63ec))->enabled && !count)

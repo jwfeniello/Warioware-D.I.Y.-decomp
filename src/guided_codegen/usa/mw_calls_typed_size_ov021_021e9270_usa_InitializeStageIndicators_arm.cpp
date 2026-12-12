@@ -1,20 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeStageIndicators ov021_021e9270_usa_InitializeStageIndicators
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
+#define gPlayTempo target_020c0b70
 #define _s32_div_f target_020b3f68
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundEffectAlt target_02005bb0
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define SetStageIndicatorAnimation target_021ebb28
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-extern u8 target_020c94f4[];
-extern int target_020c0b70;
+extern u8 gScreens[];
+extern int gPlayTempo;
 int _s32_div_f(int, int);
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, int),
-    PlaySoundEffectAlt(void *, int), ApplySpriteIfEnabled(void *, int),
+    PlaySoundEffectAlt(void *, int), PlaySoundIfEnabled(void *, int),
     SetStageIndicatorAnimation(void *, int);
 }
 
@@ -30,15 +32,15 @@ extern "C" void InitializeStageIndicators(u8 *scene) {
   u8 *item;
 
   i = 0;
-  (*(int *)(target_020c94f4 + 0x64)) = 0;
-  (*(int *)(target_020c94f4 + 0x68)) = 0;
-  (*(int *)(target_020c94f4 + 0x6C)) = 1;
+  (*(int *)(gScreens + 0x64)) = 0;
+  (*(int *)(gScreens + 0x68)) = 0;
+  (*(int *)(gScreens + 0x6C)) = 1;
   (*(u16 *)(scene + 0x44C7C)) =
       (u16)(((*(u16 *)(scene + 0x44C7C)) & ~0xC00) | 0x400);
-  (*(int *)(target_020c94f4 + 0x10)) =
-      (int)((*(int *)(target_020c94f4 + 0x10)) | 2);
-  (*(int *)(target_020c94f4 + 0x138)) =
-      (int)((*(int *)(target_020c94f4 + 0x138)) | 2);
+  (*(int *)(gScreens + 0x10)) =
+      (int)((*(int *)(gScreens + 0x10)) | 2);
+  (*(int *)(gScreens + 0x138)) =
+      (int)((*(int *)(gScreens + 0x138)) | 2);
   do {
     SetControlVisibility((void *)((((int)i) * 0x170) + (scene + 0x43138)), 0);
     i = (long)((int)i + 1);
@@ -48,7 +50,7 @@ extern "C" void InitializeStageIndicators(u8 *scene) {
     stride = (long)(j * 0x170);
     i = (long)(scene + 0x43588 + ((int)stride));
     (*(int *)(((u8 *)i) + 0xFC)) =
-        _s32_div_f(target_020c0b70 << 0xC, 0x78);
+        _s32_div_f(gPlayTempo << 0xC, 0x78);
     SetControlVisibility(((u8 *)i), 0);
     SetControlVisibility(scene + 0x43B48 + ((int)stride), 0);
     j += 1;
@@ -68,9 +70,9 @@ extern "C" void InitializeStageIndicators(u8 *scene) {
   SetControlVisibility(scene + 0x44B18, 1);
   (*(u16 *)(scene + 0x44C7C)) =
       (u16)(((*(u16 *)(scene + 0x44C7C)) & ~0xC00) | 0x400);
-  (*(int *)(scene + 0x44C14)) = _s32_div_f(target_020c0b70 << 0xC, 0x78);
+  (*(int *)(scene + 0x44C14)) = _s32_div_f(gPlayTempo << 0xC, 0x78);
   PlaySoundEffectAlt(scene + 0x411c8, 1);
-  ApplySpriteIfEnabled((scene + 0x411C8), 0x1BE);
+  PlaySoundIfEnabled((scene + 0x411C8), 0x1BE);
   score = (*(int *)(scene + 0x411F8));
   if (score > 0x3E7) {
     score = 0x3E7;

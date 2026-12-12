@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckTransferChoiceResult ov005_021fea1c_usa_CheckTransferChoiceResult
+#define gNoCallback target_020bfc00
 #define HandleTransferPromptChoiceState target_021fe940
 #define PlaySoundEffectAlt target_02005bb0
 #define ReadTransferSelectionAndReply target_021e5a34
@@ -16,7 +17,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 *target_021a2b34;
-extern MemberCallbackRecord target_02204fa0[], target_020bfc00;
+extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 int HandleTransferPromptChoiceState(u8 *, int, int, int), IsTransferChannelIdle(u8 *),
     HasTransferChannelResult(u8 *);
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
@@ -42,7 +43,7 @@ extern "C" int CheckTransferChoiceResult(u8 *s, int close,
           MemberCallbackRecord action = target_02204fa0[39];
           action.encodedThisAdjustment -= 112;
           *(MemberCallbackRecord *)(s + 0x158) = action;
-          *(MemberCallbackRecord *)(s + 0x2588) = target_020bfc00;
+          *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
         } else
           return 1;
       }

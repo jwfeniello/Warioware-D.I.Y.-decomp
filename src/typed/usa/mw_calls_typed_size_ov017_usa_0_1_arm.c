@@ -4,14 +4,15 @@
 /* NAMES END */
 typedef unsigned int u32;
 
-void  WrapValueToRange(int *a1, int a2, int a3)
+/* Brings *value into low..high by adding or subtracting the range length
+ * (high - low + 1) until it fits. */
+void  WrapValueToRange(int *value, int low, int high)
 {
-  int v3; 
+  int length;
 
-  v3 = a3 - a2 + 1;
-  while ( *a1 > a3 )
-    *a1 -= v3;
-  while ( *a1 < a2 )
-    *a1 += v3;
+  length = high - low + 1;
+  while ( *value > high )
+    *value -= length;
+  while ( *value < low )
+    *value += length;
 }
-

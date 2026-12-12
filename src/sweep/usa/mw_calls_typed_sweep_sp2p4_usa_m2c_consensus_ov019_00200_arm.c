@@ -15,7 +15,7 @@ void UpdatePopupSideArrows(MicrogameEditor *editor) {
     SetAnimationActive(&editor->controls2AC8[9], 0);
     SetAnimationActive(&editor->controls2AC8[12], 0);
     SetAnimationActive(&editor->controls2AC8[10], 0);
-    if ((s32) editor->sprite1F310.y > 0x60) {
+    if ((s32) editor->positionSprite.y > 0x60) {
         SetAnimationActive(&editor->controls2AC8[12], 1);
         SetAnimationActive(&editor->controls2AC8[10], 1);
         return;

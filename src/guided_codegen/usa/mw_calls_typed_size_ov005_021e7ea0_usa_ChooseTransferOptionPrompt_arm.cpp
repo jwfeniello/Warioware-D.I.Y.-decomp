@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChooseTransferOptionPrompt ov005_021e7ea0_usa_ChooseTransferOptionPrompt
+#define gNoCallback target_020bfc00
 #define ShowTransferMenuPrompt target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -43,8 +44,8 @@ extern "C" void ChooseTransferOptionPrompt(u8 *s) {
     second.encodedThisAdjustment -= 112;
     first = target_02204fa0[444];
     first.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(s, 0, first, second, target_020bfc00, target_020bfc00,
-                    target_020bfc00);
+    ConfigurePromptActions_02038290(s, 0, first, second, gNoCallback, gNoCallback,
+                    gNoCallback);
     SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70018), 0);
     *(int *)(s + 0x25c4) = 0;
   } else if (CheckShopRecordAvailable(s + 0x191f4)) {
@@ -52,8 +53,8 @@ extern "C" void ChooseTransferOptionPrompt(u8 *s) {
                     s + 0x28b60);
     MemberCallbackRecord next = target_02204fa0[470];
     next.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(s, 0, next, target_020bfc00, target_020bfc00,
-                    target_020bfc00, target_020bfc00);
+    ConfigurePromptActions_02038290(s, 0, next, gNoCallback, gNoCallback,
+                    gNoCallback, gNoCallback);
   } else
     IncrementTransferCountAndShowPrompt(s);
 }

@@ -4,6 +4,7 @@
 #define SetTransferPanelCallback target_021fbcd8_a2485581291
 #define LoadTransferScreenAssets target_021ef884
 #define LoadTransferRecordData target_02202a90
+#define gNoCallback target_020bfc00
 #define InitScene_021e1134 target_021e1134
 #define OpenTransferSelectionPanel target_021ea204
 #define StartTransferPromptAnimation target_02202800
@@ -39,7 +40,7 @@ struct Data_func_ov005_02202800_arg0 {
     u8 padding_0[9804];
     u8 field_264c;
 };
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_022057b8;
 extern M2C_UNK target_02206238;
 extern s32 target_020c0b78;
@@ -58,7 +59,7 @@ void InitTransferScreen(struct Data_func_ov005_021e1004_arg0 *arg0) {
 
     arg0->field_2550 = 1;
     InitScene_021e1134((struct Data_func_ov005_021e1134_arg0 *) arg0);
-    StartTransferPromptAnimation((struct Data_func_ov005_02202800_arg0 *) arg0, *(const Coord *)&target_020bfc00);
+    StartTransferPromptAnimation((struct Data_func_ov005_02202800_arg0 *) arg0, *(const Coord *)&gNoCallback);
     switch (target_020c0b78) {
     case 0:
         M2C_FIELD(arg0, s32 *, 0x25E4) = 2;

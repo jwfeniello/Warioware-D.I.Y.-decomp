@@ -2,6 +2,7 @@
 #define SetUpTransferModeControls ov005_021e3f78_usa_SetUpTransferModeControls
 #define SetTransferSlotEnabled target_0220185c
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define StartTransferPromptAnimation target_02202800
@@ -16,7 +17,7 @@
 typedef unsigned char u8;
 typedef MemberCallbackRecord CB;
 extern "C" {
-extern CB target_020bfc00, target_02205fa0[], target_02204fa0[];
+extern CB gNoCallback, target_02205fa0[], target_02204fa0[];
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void StartTransferPromptAnimation(u8 *, CB), SetTransferDialogText(u8 *, int, int),
@@ -30,7 +31,7 @@ struct Widget {
 };
 
 extern "C" void SetUpTransferModeControls(u8 *s, u8 mode) {
-  StartTransferPromptAnimation(s, target_020bfc00);
+  StartTransferPromptAnimation(s, gNoCallback);
   SetTransferDialogText(s, GetMessageString(gMessageBank, 0x7002f), 0);
   SetTransferSlotEnabled(s, 0, mode, 1);
   SetTransferSlotEnabled(s, 1, !mode, 1);

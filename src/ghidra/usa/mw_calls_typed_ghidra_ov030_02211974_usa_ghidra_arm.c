@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -12,7 +12,7 @@ typedef unsigned int undefined4;
 typedef int code();
 extern u8 target_0224f530[];
 extern u8 target_0224f548[];
-extern void MemFill32_0209561c();
+extern void MI_CpuFill8();
 extern void target_02211dbc();
 extern void target_022124d8();
 
@@ -36,7 +36,7 @@ void ov030_02211974_usa_ghidra(undefined *arg0)
     (*pcVar1)(((u32)target_0224f548),*(int *)(arg0 + 0x19d0),0);
     *(undefined4 *)(arg0 + 0x19d0) = 0;
   }
-  MemFill32_0209561c((uint)arg0,0,0x1c14);
+  MI_CpuFill8((uint)arg0,0,0x1c14);
   return;
 }
 

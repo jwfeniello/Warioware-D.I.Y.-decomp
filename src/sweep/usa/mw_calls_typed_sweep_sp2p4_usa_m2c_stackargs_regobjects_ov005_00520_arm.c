@@ -3,6 +3,7 @@
 #define OpenTransferPromptTransition_021f6c4c ov005_021f6c4c_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
 #define SaveTransferSlotSettings ov005_021f7f50_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
 #define SetTransferSlotEnabled target_0220185c
+#define gNoCallback target_020bfc00
 #define SaveTransferChanges target_021f8284
 #define ShowTransferModePanelLayout target_021fa784
 #define SetTransferPromptCallback target_021fc004_a1051944562
@@ -16,7 +17,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02205460;
 extern M2C_UNK target_02205500;
 void SaveTransferChanges(void *);
@@ -32,7 +33,7 @@ void OpenTransferPromptTransition_021f6c4c(void *arg0) {
     outgoing_0 = 0;
     outgoing_4 = 1;
     ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205500, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void SaveTransferSlotSettings(void *arg0, s32 arg1) {

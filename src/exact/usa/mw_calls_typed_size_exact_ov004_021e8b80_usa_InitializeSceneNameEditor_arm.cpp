@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeSceneNameEditor_021e8b80 ov004_021e8b80_usa_InitializeSceneNameEditor
 #define SetControlVisibility target_0200ea20
+#define gPalettes target_021a0a6c
+#define gBgLayers target_021a0ad0
 #define PickRandomMessageFromBank55 target_0203a7c8
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundDefault target_02007f08
@@ -16,10 +18,11 @@
 #define OpenTextInputEditor target_0203b350
 #define ShowControlWithParams target_02012198
 #define SetMenuPanelControlsVisibility target_021e751c
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
-extern u8 target_021a0a6c[], target_021a0ad0[], target_021f10b0[],
+extern u8 gPalettes[], gBgLayers[], target_021f10b0[],
     target_021f10c0[], target_021f10cc[], target_021f10dc[];
 extern MemberCallbackRecord target_021eb480[];
 void PickRandomMessageFromBank55(), LoadTwoResources(u8 *),
@@ -74,9 +77,9 @@ struct L {
 };
 extern "C" void InitializeSceneNameEditor_021e8b80(L *s) {
   LoadTwoResources(target_021f10b0);
-  LoadBackgroundDefault(target_021a0a6c, 20, target_021f10c0, 0);
+  LoadBackgroundDefault(gPalettes, 20, target_021f10c0, 0);
   LoadCharacterGraphicsFile(20, target_021f10cc, 0, 1);
-  LoadScreenTilemap(target_021a0ad0, target_021f10dc, 0, 0);
+  LoadScreenTilemap(gBgLayers, target_021f10dc, 0, 0);
   SetWidgetListVisibility(s->list, 0);
   SetControlVisibility(s->s0, 1);
   SetControlVisibility(s->s1, 1);
@@ -98,5 +101,5 @@ extern "C" void InitializeSceneNameEditor_021e8b80(L *s) {
   OpenTextInputEditor(s->obj, s->name);
   s->fn = PickRandomMessageFromBank55;
   ShowControlWithParams(s->btn, 1, 16, 1, 1);
-  s->btncb = target_020bfc00;
+  s->btncb = gNoCallback;
 }

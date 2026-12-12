@@ -1,12 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleRecordLabelTouch ov007_021e0e78_usa_Function
 #define GetTouchPosition target_020059b4
+#define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
 #define GetSpriteTileNumber target_0200aa84
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
-#define SetRect_0203734c target_0203734c
+#define NNS_G2dTextCanvasInit target_0203734c
 #define DrawOrientedText target_020175e4
 #define SetControlVisibility target_0200ea20
+#define gFont target_021a0a38
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -22,11 +24,11 @@ u16 *GetTouchPosition(u8 *);
 void PlaySoundEffect(u8 *, s32);
 s32 GetSpriteTileNumber(u8 *);
 void NNS_G2dCharCanvasInitForOBJ1D(u8 *, u32, s32, s32, s32);
-void SetRect_0203734c(u8 *, u8 *, u8 *, s32, s32);
+void NNS_G2dTextCanvasInit(u8 *, u8 *, u8 *, s32, s32);
 void DrawOrientedText(u8 *, s32, s32, s32, s32, u8 *);
 void SetControlVisibility(u8 *, s32);
-extern u8 target_020c97d8[];
-extern u8 target_021a0a38[];
+extern u8 gTouchInput[];
+extern u8 gFont[];
 extern u8 target_021e5260[];
 extern u8 target_021e5f02[];
 extern u8 target_021e5f04[];
@@ -102,8 +104,8 @@ extern "C" void HandleRecordLabelTouch(S *s, Wd *w)
     P2 b2;
     if (s->w11930 != s->w1192c || s->w11c38 != 0 || s->b11c3c != 0)
         return;
-    s32 x = *GetTouchPosition(target_020c97d8);
-    s32 y = GetTouchPosition(target_020c97d8)[1];
+    s32 x = *GetTouchPosition(gTouchInput);
+    s32 y = GetTouchPosition(gTouchInput)[1];
     if (x < 8 || x > 0xf0 || y < 0x50 || y > 0xa0)
         return;
     a2.v[0] = W(target_021e5260, 0x100);
@@ -134,7 +136,7 @@ extern "C" void HandleRecordLabelTouch(S *s, Wd *w)
     s32 v = GetSpriteTileNumber(s->o9094);
     NNS_G2dCharCanvasInitForOBJ1D(objA, v * 0x80 + 0x6400000, 10, 2, 4);
     ((ObjA *)objA)->vt->f1((ObjA *)objA, 0);
-    SetRect_0203734c(objB, objA, target_021a0a38, 0, 1);
+    NNS_G2dTextCanvasInit(objB, objA, gFont, 0, 1);
     DrawOrientedText(objB, 0, 9, 1, 0x20a, s->af3dc + a * 0x32a + b * 0x2d);
     s->h92c2 = w->h16;
     for (s32 i = 0x2b; i < 0x2e; i++)

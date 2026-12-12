@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplySelectedWidgetMode ov002_021e29a8_usa_ApplySelectedWidgetMode
+#define gNoCallback target_020bfc00
 #define AnimateWidgetModeTransition_Anim8D target_021e23e0
 #define AnimateWidgetModeTransition_Anim8F target_021e2548
 #define UnlockFinalMenuEntries target_021e26b0
@@ -9,14 +10,14 @@
 typedef unsigned char u8;
 
 extern "C" {
-extern MemberCallbackRecord target_020bfc00, target_021ef7c0[];
+extern MemberCallbackRecord gNoCallback, target_021ef7c0[];
 void AnimateWidgetModeTransition_Anim8D(u8 *, u8 *), AnimateWidgetModeTransition_Anim8F(u8 *, u8 *),
     UnlockFinalMenuEntries(u8 *, u8 *), RestartControlAnimation(u8 *, int);
 }
 
 extern "C" void ApplySelectedWidgetMode(u8 *scene,
                                                            u8 *widget) {
-  *(MemberCallbackRecord *)(widget + 180) = target_020bfc00;
+  *(MemberCallbackRecord *)(widget + 180) = gNoCallback;
   switch (*(int *)(scene + 0x2dc4c)) {
   case 5:
     AnimateWidgetModeTransition_Anim8D(scene, widget);

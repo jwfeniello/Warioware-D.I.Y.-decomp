@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateBlinkingRecordPanel ov008_021e2724_usa_UpdateBlinkingRecordPanel
+#define gNoCallback target_020bfc00
 #define LoadTwoResources target_0200136c
 #define ConstructSceneControlBase target_02008c18
 #define DestructImageBufferC target_02008c44
@@ -16,7 +17,7 @@ struct Panel {
 extern "C" {
 extern u8 target_021e63a4[], target_021a0b20[], target_021e6538[],
     target_021e654c[], target_021e6560[];
-extern MemberCallbackRecord target_021e5540[], target_020bfc00;
+extern MemberCallbackRecord target_021e5540[], gNoCallback;
 void LoadTwoResources(u8 *), ConstructSceneControlBase(Panel *), DestructImageBufferC(Panel *),
     LoadScreenTilemap(Panel *, u8 *, int, int),
     CopyTilemap(u8 *, int, int, Panel *), RestartControlAnimation(u8 *, int),
@@ -31,7 +32,7 @@ extern "C" void UpdateBlinkingRecordPanel(u8 *s) {
   LoadScreenTilemap(&panel, phase ? target_021e654c : target_021e6560, 0, 0);
   CopyTilemap(target_021a0b20, 4, 4, &panel);
   if (*(int *)(s + 0x25948) / 4096 >= 30) {
-    *(MemberCallbackRecord *)(s + 0x25998) = target_020bfc00;
+    *(MemberCallbackRecord *)(s + 0x25998) = gNoCallback;
     StartRecordPanelSlide(s);
   }
   DestructImageBufferC(&panel);

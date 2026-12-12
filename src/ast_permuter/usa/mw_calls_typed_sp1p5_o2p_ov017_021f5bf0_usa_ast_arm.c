@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUseLoadedGraphicsRecord ov017_021f5bf0_usa_ast
+#define gSaveManagerHigh target_021cad24
 #define UpdateGraphicsMenuObjects target_021f3ae8
 #define CopyCanvasLayerBuffer target_02012c1c
 #define GetSpriteTileOffsetForEngine target_020168f8
@@ -8,33 +9,37 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/graphics_editor.h"
 
-M2C_UNK * CopyCanvasLayerBuffer(M2C_UNK *, void *);
-extern M2C_UNK target_021b5d24;
-extern M2C_UNK target_021cad24;
-void GetSpriteTileOffsetForEngine(void *);
-void UpdateGraphicsMenuObjects(void *, s32);
+void CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source);
+extern u8 target_021b5d24[]; /* the game normally edited */
+extern GraphicsAppState gSaveManagerHigh;
+void GetSpriteTileOffsetForEngine(GraphicsTileLayer *);
+void UpdateGraphicsMenuObjects(GraphicsEditor *, s32);
 
-void SetUseLoadedGraphicsRecord(void *arg0, u8 arg1)
+/* Sets animationPlaying and animationPlayingCopy to `use`. When set, shows
+ * loadedFrames on the sub engine (subCanvas and their layers) and makes
+ * loadedRecord the current game (gSaveManagerHigh.game); when clear, makes
+ * target_021b5d24 the current game again. Then refreshes the menu
+ * objects. */
+void SetUseLoadedGraphicsRecord(GraphicsEditor *editor, u8 use)
 {
-  s32 var_r5;
-  *((u8 *) (((u8 *) arg0) + 0x1CDA8)) = (*((u8 *) (((u8 *) arg0) + 0x23E54)) = arg1);
-  if ((*((u8 *) (((u8 *) arg0) + 0x23E54))) != 0)
+  s32 i;
+  editor->animationPlaying = (editor->animationPlayingCopy = use);
+  if (editor->animationPlayingCopy != 0)
   {
-    var_r5 = 0;
+    i = 0;
     do
     {
-      CopyCanvasLayerBuffer((arg0 + 0x1D440) + (var_r5 << 7), (arg0 + 0x1D940) + (var_r5 << 7));
-      GetSpriteTileOffsetForEngine((void *) ((var_r5 * 0xC) + ((s32) (arg0 + 0x1CE04))));
-      var_r5 += 1;
+      CopyCanvasLayerBuffer(&editor->subCanvas[i], &editor->loadedFrames[i]);
+      GetSpriteTileOffsetForEngine(&editor->subLayers[i]);
+      i += 1;
     }
-    while (var_r5 < 4);
-    *((M2C_UNK **) (((u8 *) (&target_021cad24)) + 0xB2C)) = (M2C_UNK *) (*((M2C_UNK **) (((u8 *) arg0) + 0x23E58)));
-    UpdateGraphicsMenuObjects(arg0, 0);
+    while (i < GRAPHICS_CANVAS_FRAMES);
+    gSaveManagerHigh.game = editor->loadedRecord;
+    UpdateGraphicsMenuObjects(editor, 0);
     return;
   }
-  *((M2C_UNK **) (((u8 *) (&target_021cad24)) + 0xB2C)) = &target_021b5d24;
-  UpdateGraphicsMenuObjects(arg0, 0);
+  gSaveManagerHigh.game = target_021b5d24;
+  UpdateGraphicsMenuObjects(editor, 0);
 }
-

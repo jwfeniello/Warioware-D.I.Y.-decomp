@@ -7,6 +7,8 @@
 #define StopSoundAndFreeBuffer target_020061c8
 #define CommitSaveWithWorkerSync target_0202c25c
 #define ReleaseSceneResources target_021df424
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -22,8 +24,8 @@ typedef s32 M2C_UNK;
  ReleaseSceneResources();
 extern M2C_UNK target_020ca010;
 extern M2C_UNK target_0219f010;
-extern M2C_UNK target_021a2d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManager;
+extern M2C_UNK gSaveManagerHigh;
 
 void TailCallLocalFunc_021dea7c(void) {
     target_021dea88();
@@ -37,8 +39,8 @@ void ExitSceneAndCommitSave_021df6cc(void *arg0) {
     M2C_FIELD(&target_0219f010, s32 *, 0xD8) = 0;
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
     StopSoundAndFreeBuffer(&target_020ca010);
-    if (M2C_FIELD(&target_021cad24, u8 *, 0xB08) != 0) {
-        CommitSaveWithWorkerSync(&target_021a2d24);
+    if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) != 0) {
+        CommitSaveWithWorkerSync(&gSaveManager);
     }
     SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
 }

@@ -1,3 +1,23 @@
+/* The static initialiser of ov019 (0220a75c): the microgame editor's
+ * tables that hold pointers to scene member functions, which CodeWarrior
+ * fills in at start-up.
+ *
+ * - callback_XXXXXXXX: the entries of the editor's member callback table
+ *   (data_0220b5e0, 8 bytes each; entry n is at 0x0220b5e0 + n * 8). The
+ *   scene code copies them into control and panel callback slots after
+ *   taking 112 = 2 x 0x38 from their this adjustment (see
+ *   wwdiy/microgame_editor.h, docs/microgame_editor.md). Owner is the scene
+ *   class: its second base, at 0x38, is the scene's own control.
+ * - Event_XXXXXXXX / target_XXXXXXXX: the button layout tables the
+ *   constructor attaches the controls from, 0x40 bytes an entry
+ *   (EditorButtonLayout: x at +2, y at +4, half width and height at +6/+7)
+ *   with the button's touch handler as a member pointer at +0x18. Known
+ *   ones: 0220d0f0 optionButtons, 0220c2f0 rowButtons, 0220ce70
+ *   artPlaybackButtons, 0220c6f0 speedButtons.
+ *
+ * The method_ and callback_ names stay as generated: the mangled member
+ * names are the names the retail relocations use. This file and its twin
+ * (the _forms_ / _flat_ variant) are the same source. */
 struct FirstBase { char reserved[56]; };
 struct Base { int state;  };
 struct Owner : FirstBase, Base { int state; void method_021e330c(); void method_021e331c(); void method_021e33f8(); void method_021e3578(); void method_021e3728(); void method_021e38b0(); void method_021e3a68(); void method_021e40ac(); void method_021e422c(); void method_021e42c0(); void method_021e4608(); void method_021e4714(); void method_021e4be0(); void method_021e5250(); void method_021e583c(); void method_021e5970(); void method_021e5f58(); void method_021e608c(); void method_021e62ac(); void method_021e630c(); void method_021e74ec(); void method_021e7d88(); void method_021e7da8(); void method_021e7f18(); void method_021e8024(); void method_021e809c(); void method_021e80c0(); void method_021e8188(); void method_021e8250(); void method_021e8274(); void method_021e8338(); void method_021e8404(); void method_021e845c(); void method_021e855c(); void method_021e86a4(); void method_021e872c(); void method_021e88ec(); void method_021e8af0(); void method_021e8bb4(); void method_021e8c84(); void method_021e8d08(); void method_021e8d80(); void method_021e8ee0(); void method_021e9040(); void method_021e90f0(); void method_021e920c(); void method_021e921c(); void method_021e922c(); void method_021e93d4(); void method_021e943c(); void method_021e94c8(); void method_021e983c(); void method_021e98ac(); void method_021e98e0(); void method_021e992c(); void method_021e9948(); void method_021e9d0c(); void method_021e9d6c(); void method_021e9f38(); void method_021e9f94(); void method_021ea030(); void method_021ea0a4(); void method_021ea204(); void method_021ea530(); void method_021ea67c(); void method_021ea7a4(); void method_021ea85c(); void method_021ea970(); void method_021ea9f0(); void method_021eaa8c(); void method_021eac24(); void method_021eacf4(); void method_021ead0c(); void method_021eae04(); void method_021eaed4(); void method_021eb174(); void method_021eb220(); void method_021eb30c(); void method_021eb648(); void method_021eb874(); void method_021ebe20(); void method_021ec05c(); void method_021ecc10(); void method_021edf18(); void method_021ef828(); void method_021ef94c(); void method_021efb04(); void method_021efb48(); void method_021efc28(); void method_021efcd8(); void method_021efe10(); void method_021efec4(); void method_021eff6c(); void method_021effb0(); void method_021effe8(); void method_021f0008(); void method_021f0064(); void method_021f00d0(); void method_021f019c(); void method_021f020c(); void method_021f0308(); void method_021f03ec(); void method_021f0454(); void method_021f0494(); void method_021f0550(); void method_021f0574(); void method_021f0770(); void method_021f0858(); void method_021f0b78(); void method_021f0be0(); void method_021f0c5c(); void method_021f0ce0(); void method_021f0d80(); void method_021f1108(); void method_021f125c(); void method_022035dc(); void method_022036f0(); void method_02203a20(); void method_02203fc4(); void method_02204a00(); void method_02204ce8(); void method_02205014(); void method_022051d8(); };

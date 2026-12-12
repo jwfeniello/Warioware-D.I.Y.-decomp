@@ -1,8 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RenderGraphicsSelectionFrames ov017_021ec238_usa_RenderGraphicsSelectionFrames
+#define gGraphicsEditObject target_021a2bcc
+#define gGraphicsEditFrame target_021a2c88
 #define WritePackedTileRegion target_01ff8bc4
-#define GetObjectAnimationByte16 target_02031458
-#define GetObjectAnimationByte target_02030fec
+#define gGraphicsEditAnimation target_021a2c8c
+#define GetObjectArtFrameCount target_02031458
+#define GetObjectSize target_02030fec
 #define GetSpriteTileNumber target_0200aa84
 #define AllocWithFlags target_02002730
 #define GetObjectFrameTiles_02031498 target_02031498
@@ -16,25 +19,23 @@
 /* NAMES END */
 
 typedef unsigned char u8;
-struct Preview {
-  int type;
-  u8 *data;
-  unsigned size;
-  u8 pad[28];
-};
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
 extern struct GraphicsContext {
   u8 *data;
-} target_021cb850;
-extern int target_021a2bcc, target_021a2c8c, target_021a2c88;
-int GetObjectAnimationByte16(u8 *, int, int), GetObjectAnimationByte(u8 *, int),
-    GetSpriteTileNumber(u8 *);
+} target_021cb850; /* the microgame being edited */
+extern int gGraphicsEditObject, gGraphicsEditAnimation, gGraphicsEditFrame; /* object, animation, frame being edited */
+int GetObjectArtFrameCount(u8 *, int, int), GetObjectSize(u8 *, int),
+    GetSpriteTileNumber(unsigned char *);
 u8 *AllocWithFlags(int, int), *GetObjectFrameTiles_02031498(u8 *, int, int, int);
-void ConstructImageBuffer(Preview *), InitFramePreviewCanvas(Preview *, int),
-    DestructImageBuffer(Preview *), ReadPackedTileRegion(u8 *, u8 *),
-    WritePackedTileRegion(Preview *, u8 *), FreeHeapLocked(u8 *),
+void ConstructImageBuffer(GraphicsSurface *), InitFramePreviewCanvas(GraphicsSurface *, int),
+    DestructImageBuffer(GraphicsSurface *), ReadPackedTileRegion(GraphicsCanvas *, u8 *),
+    WritePackedTileRegion(GraphicsSurface *, u8 *), FreeHeapLocked(u8 *),
     FlushCopyGraphicsTiles(int, u8 *, int, unsigned);
-void RestartControlAnimation(u8 *, int);
+void RestartControlAnimation(void *, int);
+/* The callback table at 02202600 as word pairs. A local union: copying a
+ * GraphicsCallback makes the C++ compiler emit an assignment operator. */
 union Point {
   struct {
     int x, y;
@@ -43,38 +44,41 @@ union Point {
 };
 extern Point target_02202600[];
 }
-struct PreviewButton {
-  u8 pad[0xc8];
-  u8 icon[0xa8];
-};
-extern "C" void RenderGraphicsSelectionFrames(u8 *editor) {
+
+/* End callback of the slide to the frame stage of the frame picker (entry
+ * 36): restarts animation 7 of the scene's control with
+ * ShowFramePickerPrompt (entry 35) as its end callback, then draws every
+ * frame of the picked animation into the sprite tiles of
+ * framePreviewSprites[frame] on the main engine. The frame being edited is
+ * taken from its canvas, the others from the microgame data. */
+extern "C" void RenderGraphicsSelectionFrames(GraphicsEditor *editor) {
   u8 *ctx = (u8 *)&target_021cb850;
-  RestartControlAnimation(editor + 0x38, 7);
+  RestartControlAnimation(&editor->vtable38, 7);
   Point p = {target_02202600[35].x, target_02202600[35].y - 112};
-  *(Point *)(editor + 0xec) = p;
+  *(Point *)&editor->animationEndCallback = p;
   int count =
-      GetObjectAnimationByte16(*(u8 **)ctx, target_021a2bcc, *(int *)(editor + 0x1cdbc));
-  int type = GetObjectAnimationByte(*(u8 **)ctx, target_021a2bcc);
-  Preview preview;
+      GetObjectArtFrameCount(*(u8 **)ctx, gGraphicsEditObject, editor->pickerAnimation);
+  int size = GetObjectSize(*(u8 **)ctx, gGraphicsEditObject);
+  GraphicsSurface preview;
   ConstructImageBuffer(&preview);
-  InitFramePreviewCanvas(&preview, type);
+  InitFramePreviewCanvas(&preview, size);
   for (int i = 0; i < count; ++i) {
+    /* framePreviewSprites[i].image from the array's byte address (0x18A18):
+     * the member form folds the offsets and compiles differently. */
     unsigned short tile =
-        GetSpriteTileNumber(((PreviewButton *)(editor + 0x18a18))[i].icon);
-    if (target_021a2c8c == *(int *)(editor + 0x1cdbc) && target_021a2c88 == i) {
+        GetSpriteTileNumber(((GraphicsWidget *)((u8 *)editor + 0x18a18))[i].image);
+    if (gGraphicsEditAnimation == editor->pickerAnimation && gGraphicsEditFrame == i) {
       u8 *data =
-          AllocWithFlags(*(int *)(editor + target_021a2c88 * 256 +
-                                   *(int *)(editor + 0x1dd40) * 128 + 0x1ce48),
+          AllocWithFlags(editor->canvas[gGraphicsEditFrame][editor->canvasBuffer].surface.size,
                           0);
-      ReadPackedTileRegion(editor + 0x1ce40 + target_021a2c88 * 256 +
-                          *(int *)(editor + 0x1dd40) * 128,
+      ReadPackedTileRegion(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
                       data);
       WritePackedTileRegion(&preview, data);
       FreeHeapLocked(data);
     } else
-      WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(*(u8 **)ctx, target_021a2bcc,
-                                                *(int *)(editor + 0x1cdbc), i));
-    FlushCopyGraphicsTiles(24, preview.data, tile * 128, preview.size);
+      WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(*(u8 **)ctx, gGraphicsEditObject,
+                                                editor->pickerAnimation, i));
+    FlushCopyGraphicsTiles(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, preview.pixels, tile * 128, preview.size);
   }
   DestructImageBuffer(&preview);
 }

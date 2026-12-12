@@ -1,10 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenCategoryRecordScreen ov008_021e08e0_usa_OpenCategoryRecordScreen
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
 #define FillTilemapRange target_02008e20
 #define SetEntryAnimation target_02011960
 #define IsValidArchiveHeader target_0202da58
 #define gMessageBank target_021a2760
+#define gPalettes target_021a0a6c
 #define SetControlPositionAndRefresh target_0200ef44
 #define LoadScreenTilemap target_02009380
 #define GetMessageString target_0200c3cc
@@ -12,6 +15,10 @@
 #define LoadSceneResourceDefault target_02007a58
 #define CloseControlIfOpen target_0200e4a4
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gMainBg1 target_021a0ae4
+#define gSaveManagerHigh target_021cad24
+#define gSubBg1 target_021a0b34
+#define gNoCallback target_020bfc00
 #define LoadCharacterGraphicsFile target_020088e0
 #define DrawRecordSlotEntry target_021e3244
 #define LoadTwoResources target_0200136c
@@ -27,7 +34,7 @@
 #define ApplyDisplaySettings target_02003e9c
 #define SetWidgetPosition target_0200e560
 #define RefreshSelectedRecordPreview target_021e2d8c
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -37,27 +44,27 @@ struct Pair {
   int words[2];
 };
 extern "C" {
-struct Bg{u8 pad[16];s8 flag;u8 pad2[3];};extern Bg target_021a0ad0[8];
-extern u8 target_021a0ae4[];
-extern u8 target_021cad24[];
+struct Bg{u8 pad[16];s8 flag;u8 pad2[3];};extern Bg gBgLayers[8];
+extern u8 gMainBg1[];
+extern u8 gSaveManagerHigh[];
 extern u8 target_021e64d4[];
 extern u8 target_021e56f4[];
 extern u8 target_0219f010[];
-extern u8 target_021a0b34[];
+extern u8 gSubBg1[];
 extern u8 target_021e63a4[];
 extern u8 target_021e5da6[];
 extern u8 target_021e56d0[];
 extern u8 target_021a0b20[];
 extern u8 target_021a0b5c[];
 extern u8 gMessageBank[];
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_021a0af8[];
 extern u8 target_021b5d24[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021e5da8[];
 extern u8 target_021e64c4[];
 extern u8 target_021a0b48[];
-extern u8 target_020bfc00[];
+extern u8 gNoCallback[];
 extern int target_021a2bf0;
 extern int target_021a2bec;
 extern int target_021a2c34;
@@ -87,7 +94,7 @@ int GetSpriteShapeSizeIndex(int);
 void ApplyDisplaySettings(u8 *);
 void SetWidgetPosition(u8 *, int, int);
 void RefreshSelectedRecordPreview(u8 *);
-void DestructSceneBase(u8 *);
+void ResetScreenSettings(u8 *);
 }
 
 struct Panel {
@@ -103,36 +110,36 @@ extern "C" void OpenCategoryRecordScreen(u8 *s) {
   s32 var_r2;
   s32 var_r9;
 
-  *(u8 **)(target_021cad24 + 0xB2C) = target_021b5d24;
-  DestructSceneBase(target_020c94f4);
-  *(s32 *)(target_020c94f4 + 0x10) = 0x17;
-  *(s32 *)(target_020c94f4 + 0x138) = 0x1F;
-  *(s32 *)(target_020c94f4 + 0x14C) = 1;
-  *(s32 *)(target_020c94f4 + 0x158) = 4;
-  *(s32 *)(target_020c94f4 + 0x188) = 5;
-  *(s32 *)(target_020c94f4 + 0x18C) = 2;
-  *(s32 *)(target_020c94f4 + 0x190) = 1;
-  *(s32 *)(target_020c94f4 + 0x194) = 3;
-  *(s32 *)(target_020c94f4 + 0x1E8) = 0;
-  ApplyDisplaySettings(target_020c94f4);
+  *(u8 **)(gSaveManagerHigh + 0xB2C) = target_021b5d24;
+  ResetScreenSettings(gScreens);
+  *(s32 *)(gScreens + 0x10) = 0x17;
+  *(s32 *)(gScreens + 0x138) = 0x1F;
+  *(s32 *)(gScreens + 0x14C) = 1;
+  *(s32 *)(gScreens + 0x158) = 4;
+  *(s32 *)(gScreens + 0x188) = 5;
+  *(s32 *)(gScreens + 0x18C) = 2;
+  *(s32 *)(gScreens + 0x190) = 1;
+  *(s32 *)(gScreens + 0x194) = 3;
+  *(s32 *)(gScreens + 0x1E8) = 0;
+  ApplyDisplaySettings(gScreens);
   LoadTwoResources(target_021e63a4);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + target_021a0a6c,
+  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes,
                   target_021e64c4, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + target_021a0a6c,
+  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes,
                   target_021e64c4, 0);
   LoadCharacterGraphicsFile(0x34, target_021e64d4, 0, 1);
   LoadBgPaletteSlot(0x25, 0);
   LoadBgPaletteSlot(0x27, 0);
-  LoadScreenTilemap((u8*)target_021a0ad0, ((u8 **)target_021e56d0)[target_021a2c34], 0,
+  LoadScreenTilemap((u8*)gBgLayers, ((u8 **)target_021e56d0)[target_021a2c34], 0,
                   0);
   LoadScreenTilemap(target_021a0b48, ((u8 **)target_021e56f4)[target_021a2c34], 0,
                   0);
-  FillTilemapRange(target_021a0ae4, 0U);
+  FillTilemapRange(gMainBg1, 0U);
   FillTilemapRange(target_021a0af8, 0U);
   FillTilemapRange(target_021a0b20, 0U);
-  FillTilemapRange(target_021a0b34, 0U);
+  FillTilemapRange(gSubBg1, 0U);
   FillTilemapRange(target_021a0b5c, 0U);
-  target_021a0ad0[1].flag=1;target_021a0ad0[2].flag=1;target_021a0ad0[6].flag=1;target_021a0ad0[7].flag=1;
+  gBgLayers[1].flag=1;gBgLayers[2].flag=1;gBgLayers[6].flag=1;gBgLayers[7].flag=1;
   temp_r3 = target_021a2c34 << 6;
   SetControlPositionAndRefresh(((target_021a2c34 * 0x170) + (s + 0x22744)),
                   *(short *)(target_021e5da6 + temp_r3),
@@ -197,7 +204,7 @@ extern "C" void OpenCategoryRecordScreen(u8 *s) {
   } while (var_r9 < 2);
   SetEntryAnimation(s + 0x244DC, 0, target_021a2c34);
   ShowControlWithParams(s + 0x2FA44, 1, 0x10, 1, 1U);
-  *(Pair *)(s + 0x2faf8) = *(Pair *)target_020bfc00;
+  *(Pair *)(s + 0x2faf8) = *(Pair *)gNoCallback;
   RenderRecordSlotPreviews(s);
   RefreshSelectedRecordPreview(s);
   UpdateRecordSlotActions(s);

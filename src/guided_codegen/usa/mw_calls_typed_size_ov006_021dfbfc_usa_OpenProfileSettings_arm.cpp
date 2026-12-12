@@ -1,12 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenProfileSettings ov006_021dfbfc_usa_OpenProfileSettings
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define LoadScreenTilemap target_02009380
 #define SeekControlAnimationToEnd target_0200e360
 #define LoadTwoResources target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlOffsetY target_0200f53c
 #define ShowControlWithParams target_02012198
+#define gNoCallback target_020bfc00
+#define gBgLayers target_021a0ad0
 #define SetProfileControlsVisibility target_021e0dd8
 #define ShowProfileSettingsEntry target_021e0f88
 /* NAMES END */
@@ -22,9 +25,9 @@ void SeekControlAnimationToEnd(u8 *);
 int SetControlVisibility(u8 *, int);
 void SetControlOffsetY(u8 *, int);
 void ShowControlWithParams(u8 *, int, int, int, int);
-extern MemberCallbackRecord target_020bfc00;
-extern u8 target_020c94f4[];
-extern u8 target_021a0ad0[];
+extern MemberCallbackRecord gNoCallback;
+extern u8 gScreens[];
+extern u8 gBgLayers[];
 extern u8 target_021a0b0c[];
 extern u8 target_021a0b20[];
 void SetProfileControlsVisibility(u8 *);
@@ -39,12 +42,12 @@ extern u8 target_021e216c[];
 extern "C" void OpenProfileSettings(u8 *scene) {
 
   LoadTwoResources(target_021e2064);
-  FIELD_AT(target_020c94f4, volatile s32 *, 0x138) =
-      ((FIELD_AT(target_020c94f4, volatile s32 *, 0x138) & ~2) | 5);
-  FIELD_AT(target_020c94f4, volatile s32 *, 0x10) =
-      (FIELD_AT(target_020c94f4, volatile s32 *, 0x10) | 9);
+  FIELD_AT(gScreens, volatile s32 *, 0x138) =
+      ((FIELD_AT(gScreens, volatile s32 *, 0x138) & ~2) | 5);
+  FIELD_AT(gScreens, volatile s32 *, 0x10) =
+      (FIELD_AT(gScreens, volatile s32 *, 0x10) | 9);
   LoadScreenTilemap(target_021a0b20, target_021e212c, 0, 0);
-  LoadScreenTilemap(target_021a0ad0, target_021e2158, 0, 0);
+  LoadScreenTilemap(gBgLayers, target_021e2158, 0, 0);
   LoadScreenTilemap(target_021a0b0c, target_021e216c, 0, 0);
   SetProfileControlsVisibility(scene);
   SetControlVisibility(scene + 0x4CB8, 1);
@@ -71,5 +74,5 @@ extern "C" void OpenProfileSettings(u8 *scene) {
   SeekControlAnimationToEnd(scene + 0x3D40);
   SeekControlAnimationToEnd(scene + 0x4B48);
   ShowControlWithParams(scene + 0x5438, 1, 0x10, 1, 1U);
-  *(MemberCallbackRecord *)(scene + 0x54EC) = target_020bfc00;
+  *(MemberCallbackRecord *)(scene + 0x54EC) = gNoCallback;
 }

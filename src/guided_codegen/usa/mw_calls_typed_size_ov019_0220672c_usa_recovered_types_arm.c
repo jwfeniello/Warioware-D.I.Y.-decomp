@@ -1,13 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PrepareLessonTemplateRules ov019_0220672c_usa_recovered_types
+#define WriteRuleBits target_0202d610
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
-// Prepares the template microgame for a rule editor lesson: disables the
-// condition or action the lesson asks the player to make (the 2-bit field at
-// bits 52-53 of a condition or 68-69 of an action set to 1 disables it).
 #include "wwdiy/microgame.h"
 
-#define AppState target_021cad24
-#define WriteRuleBits target_0202d610
+#define AppState gSaveManagerHigh
 extern int AppState;
 void WriteRuleBits(u8 *record, int bit, int width, unsigned value);
 
@@ -21,6 +19,11 @@ void WriteRuleBits(u8 *record, int bit, int width, unsigned value);
 #define DisableAction(object, rule, slot) WriteRuleBits(ACTION(object, rule, slot), 68, 2, 1)
 #define ClearAction(object, rule, slot) WriteRuleBits(ACTION(object, rule, slot), 0, 4, 0)  // kind = none
 
+// Prepares the template microgame for a rule editor lesson: disables the
+// condition or action the lesson asks the player to make (the 2-bit field at
+// bits 52-53 of a condition or 68-69 of an action set to 1 disables it).
+// The win-condition lessons (8, 16, 24, 32) clear every win condition and
+// allow win-condition edits; lessons 21 and 29 also clear two actions.
 void PrepareLessonTemplateRules(void) {
     u8 *rules;
     int group;
@@ -57,7 +60,7 @@ void PrepareLessonTemplateRules(void) {
     case 32:
         // Clear every win condition.
         group = 0;
-        rules[0x2a90] = 1;  // game byte 0xe619
+        rules[GAME_LESSON_WIN_EDIT - GAME_RULES] = 1;
         do {
             slot = 0;
         clear_slot:
@@ -131,7 +134,7 @@ void PrepareLessonTemplateRules(void) {
         DisableAction(1, 0, 1);
         ClearAction(1, 0, 0);
         ClearAction(1, 0, 1);
-        rules[0x2a6d] = 0;  // game byte 0xe5f6
+        rules[GAME_OBJECT_ORDER - GAME_RULES] = 0;  // the first object of the order
         return;
     case 30:
         DisableAction(1, 2, 0);

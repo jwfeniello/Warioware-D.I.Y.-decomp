@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateRuleFrameControlVisibility ov015_021e1954_usa_m2c_sweep_sp2p4_natural
 #define SetControlVisibility target_0200ea20
+#define gSaveManagerHigh target_021cad24
 #define IsSceneRecordSlotFree target_02030b08
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +12,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  SetControlVisibility();
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern s32 target_020c0b68;
 extern s32 target_021a2c30;
 s32 IsSceneRecordSlotFree();
@@ -20,7 +21,7 @@ void UpdateRuleFrameControlVisibility(s32 arg0) {
     s32 var_r1;
     void *temp_r0;
 
-    if (IsSceneRecordSlotFree(M2C_FIELD(&target_021cad24, void **, 0xB2C), target_020c0b68) == 0) {
+    if (IsSceneRecordSlotFree(M2C_FIELD(&gSaveManagerHigh, void **, 0xB2C), target_020c0b68) == 0) {
         var_r1 = 1;
     } else {
         var_r1 = 0;

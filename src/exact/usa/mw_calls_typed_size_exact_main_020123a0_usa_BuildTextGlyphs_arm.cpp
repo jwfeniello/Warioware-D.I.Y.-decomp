@@ -14,7 +14,7 @@
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define GetSpriteTileNumber target_0200aa84
-#define DrawTextWithDefault target_01ff8938
+#define CpuCopyCanvasToVram target_01ff8938
 #define NNSi_G2dFontGetTextWidth target_0208a1cc
 #define DestructImageBuffer target_01ff81fc
 /* NAMES END */
@@ -42,7 +42,7 @@ extern "C" void *MemClear(void *, u32);
 extern "C" void NNSi_G2dTextCanvasDrawText(void *, int, int, int, int, char *, Dir);
 extern "C" void AttachChildToVector_02010eb0(u8 *self, u8 *item);
 extern "C" int GetSpriteTileNumber(u8 *);
-extern "C" void DrawTextWithDefault(void *, int, int);
+extern "C" void CpuCopyCanvasToVram(void *, int, int);
 extern "C" int NNSi_G2dFontGetTextWidth(u8 **font, u32 a, char *s);
 extern "C" u8 *GetEntryAt(u8 *self, u32 i);
 extern "C" void DestructImageBuffer(void *);
@@ -147,7 +147,7 @@ extern "C" void BuildTextGlyphs(u8 *self, u32 p1, u16 p2, s16 idx, u16 a4, u16 a
         NNSi_G2dTextCanvasDrawText(&f.s48, a7 / 2, a8 / 2, a12, 0x12, g2.buf, f.b44);
         AttachChildToVector_02010eb0(self, (u8 *)m);
         int w = GetSpriteTileNumber((u8 *)&m->idx);
-        DrawTextWithDefault(&g2.obj80, a6 | 8, w << 7);
+        CpuCopyCanvasToVram(&g2.obj80, a6 | 8, w << 7);
         int t = NNSi_G2dFontGetTextWidth(f.s48.font, f.s48.a, g2.buf) + a10;
         s16 x1 = (s16)(x + t / 2);
         m->x = x1;

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateLidState main_020269c0_usa_UpdateLidState
+#define gBackupDevice target_0219f920
 #define IsLidOrWorkerIdle target_02007558
 #define EnterLidSleep target_02026ae0
 #define WakeSubScreenFromLidClose target_02026d78
@@ -19,7 +20,7 @@ struct Lid {
   u8 mainScreen, subScreen;
 };
 extern "C" {
-extern char target_0219f920, target_020ca010;
+extern char gBackupDevice, target_020ca010;
 int IsLidOrWorkerIdle(void *), WakeSubScreenFromLidClose(Lid *);
 void HandleLidStateChange(Lid *), EnterLidSleep(Lid *), HandleOpenLid(Lid *),
     RetryCardOperation(void *), ForwardLidCall_02006238(void *, int),
@@ -37,10 +38,10 @@ extern "C" void UpdateLidState(Lid *s) {
       } else
         s->delay = 1;
     } else if (s->armed && !s->blocked && s->allowSleep &&
-               IsLidOrWorkerIdle(&target_0219f920) && WakeSubScreenFromLidClose(s))
+               IsLidOrWorkerIdle(&gBackupDevice) && WakeSubScreenFromLidClose(s))
       EnterLidSleep(s);
     if (s->delay > 0 && !--s->delay) {
-      if (s->allowSleep && IsLidOrWorkerIdle(&target_0219f920))
+      if (s->allowSleep && IsLidOrWorkerIdle(&gBackupDevice))
         EnterLidSleep(s);
       else
         s->delay = 1;

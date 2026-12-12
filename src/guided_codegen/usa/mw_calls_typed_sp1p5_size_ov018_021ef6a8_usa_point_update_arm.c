@@ -1,44 +1,38 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenArrangementBarMenu ov018_021ef6a8_usa_point_update
+#define gArrangementSelectedSlot target_021a2bfc
 #define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
 #define IsArrangementBarEditable target_021f7a8c
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/music_editor.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+extern MusicCallback target_0220a244[]; /* the scene's callback table */
+extern s32 gArrangementSelectedSlot;             /* selected slot */
+void ShowControlWithParams(void *, s32, s32, s32, s32);
+void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, s32, s32, s32);
+s32 IsArrangementBarEditable(ArrangementScene *, s32);
 
-extern M2C_UNK target_0220a244;
-extern s32 ShowControlWithParams();
-extern s32 ActivateButtonAndPlaySound();
-extern s32 target_021a2bfc;
-extern s32 IsArrangementBarEditable();
+/* Button handler: presses `button` (state 1, or 3 when the selected slot's
+ * bar may not be edited), shows the list control and gives it table
+ * handler 63. */
+void OpenArrangementBarMenu(ArrangementScene *scene, MusicWidget *button) {
+    s32 state;
 
-void OpenArrangementBarMenu(void *arg0, void *arg1) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-    s32 temp_r1;
-    s32 var_r3;
-
-    if (IsArrangementBarEditable((s32) arg0, target_021a2bfc) != 0) {
-        var_r3 = 1;
+    if (IsArrangementBarEditable(scene, gArrangementSelectedSlot) != 0) {
+        state = 1;
     } else {
-        var_r3 = 3;
+        state = 3;
     }
-    outgoing_0 = 0;
-    ActivateButtonAndPlaySound((s32) arg0, arg1, 0U, var_r3, outgoing_0);
-    outgoing_0 = 1;
-    ShowControlWithParams((s32) (arg0 + 0x1BC84), 2, 0x10, 8, (s8) outgoing_0);
+    ActivateButtonAndPlaySound(scene, button, 0, state, 0);
+    ShowControlWithParams(scene->listControl, 2, 0x10, 8, 1);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_0220a244, s32 *, 0x1F8);
-        point.y = VOL_FIELD(&target_0220a244, s32 *, 0x1FC) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x1BD38)) = point;
+        MusicCallback cb;
+        cb.word[0] = target_0220a244[63].word[0];
+        cb.word[1] = target_0220a244[63].word[1] - 0x70;
+        ((MusicListControl *)scene->listControl)->callback = cb;
     }
 }

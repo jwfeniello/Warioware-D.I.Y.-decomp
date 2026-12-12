@@ -1,13 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShuffleStageSequence ov023_021eb904_usa_ShuffleStageSequence
+#define gRandom target_01ffe200
 #define NextMicrogameRandomValue target_01ff8024
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define ApplySpriteIfEnabled target_02005b84
+#define gPlayTempo target_020c0b70
+#define PlaySoundIfEnabled target_02005b84
+#define gPlayMaxLives target_021a2c44
+#define gScreens target_020c94f4
 #define SetAnimationIfChanged target_0200aa6c
 #define SetSpritePosition_021e920c target_021e920c
 #define PlaySoundEffectAlt target_02005bb0
-#define SetSceneTrackPitch target_021e41c4
+#define SetPlayMusicTempo target_021e41c4
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
 #define PlaySoundEffect target_02005ba4
@@ -22,17 +26,17 @@ struct Widget {
   u8 tail[112];
 };
 extern "C" {
-extern int target_021a2c44, target_020c0b70;
-extern u8 target_020c94f4[], target_021ee920[], target_021ee5e8[];
+extern int gPlayMaxLives, gPlayTempo;
+extern u8 gScreens[], target_021ee920[], target_021ee5e8[];
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
     SetAnimationIfChanged(void *, int), SetSpritePosition_021e920c(Widget *, short, short),
-    PlaySoundEffectAlt(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
-    SetSceneTrackPitch(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
+    PlaySoundEffectAlt(u8 *, int), PlaySoundIfEnabled(u8 *, int),
+    SetPlayMusicTempo(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
     ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), PlaySoundEffect(u8 *, int),
     SetTrackTempoAndPitch(u8 *, u8 *);
 }
 extern "C" {
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 unsigned NextMicrogameRandomValue(void *);
 }
 
@@ -42,9 +46,9 @@ extern "C" void ShuffleStageSequence(u8 *s) {
   *(int *)(s + 284552) = 0;
   *(int *)(s + 284556) = 0;
   *(int *)(s + 286812) = 0;
-  if (NextMicrogameRandomValue(target_01ffe200) % 5 == 0)
+  if (NextMicrogameRandomValue(gRandom) % 5 == 0)
     (*(int *)(s + 0x4605c)) = 1;
-  unsigned roll = NextMicrogameRandomValue(target_01ffe200) % 10;
+  unsigned roll = NextMicrogameRandomValue(gRandom) % 10;
   if (roll == 0)
     (*(int *)(s + 0x46030)) = 1;
   else if (roll <= 4)
@@ -58,7 +62,7 @@ extern "C" void ShuffleStageSequence(u8 *s) {
   for (int i = 0; i < 17; i++)
     deck[i] = i;
   for (int i = 16; i > 0; i--) {
-    int j = NextMicrogameRandomValue(target_01ffe200) % (i + 1);
+    int j = NextMicrogameRandomValue(gRandom) % (i + 1);
     int t = deck[i];
     deck[i] = deck[j];
     deck[j] = t;
@@ -73,7 +77,7 @@ extern "C" void ShuffleStageSequence(u8 *s) {
         break;
       }
     }
-  if ((NextMicrogameRandomValue(target_01ffe200) & 1) && (*(int *)(s + 0x46030)) > 1)
+  if ((NextMicrogameRandomValue(gRandom) & 1) && (*(int *)(s + 0x46030)) > 1)
     for (int i = 16; i >= 0; i--) {
       int t = deck[i];
       if ((t == 1 || t == 4 || t == 6 || t == 9 || t == 14)) {
@@ -84,7 +88,7 @@ extern "C" void ShuffleStageSequence(u8 *s) {
     }
   for (int i = 0; i < (*(int *)(s + 0x46030)); i++)
     ((int *)(s + 0x46034))[i] = deck[i];
-  *(int *)(s + 0x44f90) = (target_020c0b70 << 12) / 120;
+  *(int *)(s + 0x44f90) = (gPlayTempo << 12) / 120;
   SetControlVisibility(s + 0x44e94, 1);
   *(short *)(s + 0x44ea8) = 177;
   *(short *)(s + 0x44eaa) = 137;
@@ -93,5 +97,5 @@ extern "C" void ShuffleStageSequence(u8 *s) {
   *(short *)(s + 0x457a4) = 48;
   *(short *)(s + 0x457a6) = 24;
   SetControlVisibility(s + 0x45790, 0);
-  ApplySpriteIfEnabled(s + 0x411c8, 490);
+  PlaySoundIfEnabled(s + 0x411c8, 490);
 }

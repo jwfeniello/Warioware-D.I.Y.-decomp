@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSceneDisplayLayers ov026_021e9afc_usa_UpdateSceneDisplayLayers
+#define gScreens target_020c94f4
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 #define SetSceneSpriteFromTransferValue target_021ec804
@@ -15,7 +16,7 @@ struct Display {
   u8 p3[0xcc];
   unsigned secondary;
 };
-extern Display target_020c94f4;
+extern Display gScreens;
 void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
 void SetSceneSpriteFromTransferValue(u8 *);
 extern int target_021ed4f4[][7], target_021ed59c[][9];
@@ -28,17 +29,17 @@ extern "C" void UpdateSceneDisplayLayers(u8 *scene,
   if (frame < 0)
     frame = 0;
   if (frame > 6)
-    target_020c94f4.primary &= ~4;
+    gScreens.primary &= ~4;
   else {
-    target_020c94f4.primary |= 4;
+    gScreens.primary |= 4;
     LoadSceneBackgroundCharData(22, target_021ed4f4[*(int *)(scene + 0x43e54)][frame], 0,
                     1);
     LoadTileResourceAt(target_021a0af8, 0, scene + 271156 + frame * 20);
   }
   if (frame > 8)
-    target_020c94f4.secondary &= ~4;
+    gScreens.secondary &= ~4;
   else {
-    target_020c94f4.secondary |= 4;
+    gScreens.secondary |= 4;
     LoadSceneBackgroundCharData(38, target_021ed59c[*(int *)(scene + 0x43e54)][frame], 0,
                     1);
     LoadTileResourceAt(target_021a0b48, 0, scene + 271296 + frame * 20);

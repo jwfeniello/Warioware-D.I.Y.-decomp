@@ -2,11 +2,17 @@
 #define PreviewInstrumentKeyNote ov018_021df4f4_usa_PreviewPatternKeyboardNote_v0
 #define SetEntryAnimation target_02011960
 #define PlayInstrumentPatternPreview target_021de4fc
-#define UpdateMusicTrackPanAndPitch_021de614 target_021de614
+#define PlayDrumPatternPreview target_021de614
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+/* The classes at 020c0544 and 020c0588 (RTTI): the key arrives as the
+ * first and is cast to the second for SetEntryAnimation. */
 class Rtti_020c0544 { public: virtual ~Rtti_020c0544(); };
 class Rtti_020c0588 { public: virtual ~Rtti_020c0588(); };
+/* A MusicWidget seen through its virtual function table; slot 11 reports
+ * whether the key is still sounding (probably), and the key's note is the
+ * widget's value (0xBC). */
 struct Key {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -16,39 +22,36 @@ struct Key {
     u8 note;
     u8 rest[368 - 189];
 };
-struct Slot { u8 b[8]; };
-struct Scene {
-    u8 pad0[0x458];
-    Key keys[35];
-    u8 pad1[0x8240 - 0x458 - 35 * 368];
-    Slot slots[5];
-    u8 *ctx;
-    int arg;
-    int track;
-    int pad2;
-    int timer;
-};
 extern "C" {
 void SetEntryAnimation(Rtti_020c0588 *, int, int);
-void PlayInstrumentPatternPreview(u8 *, int, int, int, int, Slot *, int, int, int);
-void UpdateMusicTrackPanAndPitch_021de614(u8 *, int, int, int, Slot *, int, int);
+void PlayInstrumentPatternPreview(MusicSong *, int, int, int, int, MusicSound *, int, int, int);
+void PlayDrumPatternPreview(MusicSong *, int, int, int, MusicSound *, int, int);
 }
 
-extern "C" void PreviewInstrumentKeyNote(Scene *s, Rtti_020c0544 *keyObj)
+#define PREVIEW_TEMPO MUSIC_TEMPO_DEFAULT /* 120 BPM */
+#define PREVIEW_PLAYER 16
+
+/* Plays the note of a pressed keyboard key in the picker (melodic tracks:
+ * the instrument's note, at full volume; rhythm: the drum) and stops the
+ * demo phrase. For a melodic track nothing plays while another of the keys
+ * widgets458[30]-[34] is busy. */
+extern "C" void PreviewInstrumentKeyNote(MusicInstrumentPicker *picker, Rtti_020c0544 *keyObject)
 {
-    Key *key = (Key *)keyObj;
-    SetEntryAnimation(dynamic_cast<Rtti_020c0588 *>(keyObj), 0, 1);
-    int track = s->track;
-    if (track != 4) {
+    Key *key = (Key *)keyObject;
+    SetEntryAnimation(dynamic_cast<Rtti_020c0588 *>(keyObject), 0, 1);
+    int track = picker->track;
+    if (track != MUSIC_RHYTHM_TRACK) {
         for (int i = 30; i <= 34; ++i) {
-            Key *other = &s->keys[i];
+            Key *other = (Key *)&picker->widgets458[i];
             if (other != key && other->IsBusy())
                 return;
         }
-        track = s->track;
-        PlayInstrumentPatternPreview(s->ctx, s->arg, track, 6, key->note, &s->slots[track], 16, 1, 0);
+        track = picker->track;
+        PlayInstrumentPatternPreview(picker->song, picker->pattern, track, PREVIEW_TEMPO, key->note,
+                                     &picker->sounds[track], PREVIEW_PLAYER, 1, 0);
     } else {
-        UpdateMusicTrackPanAndPitch_021de614(s->ctx, s->arg, 6, key->note, &s->slots[track], 16, 1);
+        PlayDrumPatternPreview(picker->song, picker->pattern, PREVIEW_TEMPO, key->note,
+                                             &picker->sounds[track], PREVIEW_PLAYER, 1);
     }
-    s->timer = 16;
+    picker->demoStep = PICKER_DEMO_STEPS;
 }

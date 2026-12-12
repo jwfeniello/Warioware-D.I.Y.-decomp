@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DC_InvalidateRange target_02093df0
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,7 +13,7 @@ typedef s32 M2C_UNK;
 extern M2C_UNK target_02252720;
 extern s32 target_02087204();
 extern s32 DC_InvalidateRange();
-extern s32 MemFill32_0209561c();
+extern s32 MI_CpuFill8();
 extern s32 target_0220cb6c();
 extern s32 target_0220ed38();
 
@@ -39,7 +39,7 @@ void ov030_0220cac4_usa_cache_types(s32 arg0) {
 loop_5:
     temp_r0_2 = M2C_FIELD(var_r2_2, s8 *, 0x18);
     if (((s32) temp_r0_2 < 0x20) || ((s32) temp_r0_2 > 0x7E)) {
-        MemFill32_0209561c((u32) (M2C_FIELD(&target_02252720, void **, 0xC) + 0x18), 0, 0xAU);
+        MI_CpuFill8((u32) (M2C_FIELD(&target_02252720, void **, 0xC) + 0x18), 0, 0xAU);
         return;
     }
     var_r1 += 1;

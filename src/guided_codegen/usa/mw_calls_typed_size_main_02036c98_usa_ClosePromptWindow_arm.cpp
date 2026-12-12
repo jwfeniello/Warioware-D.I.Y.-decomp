@@ -1,28 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClosePromptWindow_02036c98 main_02036c98_usa_ClosePromptWindow
+#define ClosePromptChoiceThird main_02036c98_usa_ClosePromptWindow
 #define SetCircleWindow target_02037f5c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_window.h"
+#include "wwdiy/scene.h"
+typedef unsigned char u8;
+// The prompt callbacks are C++ pointers to members of the receiver that
+// take the prompt list; SceneCallback keeps them as plain words.
+class PromptReceiver;
+typedef void (PromptReceiver::*PromptCallback)(SceneList *);
+#define PROMPT_CALLBACK(field) (*(PromptCallback *)&(field))
+#define PROMPT_RECEIVER(scene) ((PromptReceiver *)(scene)->receiver)
+extern "C" {
+extern PromptCallback gSceneNoCallback;
+// (scene, size, x, y, width, height, layer, tiles): draws the window into
+// `layer` at `size` steps of its opening; nonzero once it is fully open.
+int SetCircleWindow(SceneBase *, int, int, int, int, int, BgLayer *, void *);
+void SetControlVisibility(void *, int);
+}
 
-extern "C" void ClosePromptWindow_02036c98(u8 *scene) {
+// Closes the prompt window one step a frame (SetCircleWindow with fewer
+// steps each frame); after the last it hides the prompt list, stops its
+// step and calls onThird (SCENE_STEP_CLOSE_CHOICE_THIRD).
+extern "C" void ClosePromptChoiceThird(SceneBase *scene) {
   int width, height;
-  PromptLayer *layer = &target_021a0ae4;
-  int frame = (*(int *)(scene + 0x1a8) >> 12) + 1;
-  height = *(unsigned short *)(scene + 0x136);
-  width = *(unsigned short *)(scene + 0x134);
-  int y = *(short *)(scene + 0x132);
-  int x = *(short *)(scene + 0x130);
-  int color = *(int *)(scene + 0x140);
-  int maxSize = width >= height ? width : height;
-  int limit = maxSize / 2;
-  SetCircleWindow(scene, limit - frame, x, y, width, height, (u8 *)layer,
-                  color);
-  if (frame - 1 == limit) {
-    SetControlVisibility(scene + 0x19c, 0);
-    *(PromptCallback *)(scene + 0x1f8) = target_020bfc00;
-    if ((*(PromptCallback *)(scene + 0x170)))
-      ((*(PromptReceiver **)(scene + 0x154))
-           ->*(*(PromptCallback *)(scene + 0x170)))(scene + 0x19c);
+  BgLayer *layer = &gMainBg1;
+  int frame = (scene->promptList.timer >> 12) + 1;
+  height = scene->promptHeight;
+  width = scene->promptWidth;
+  int y = scene->promptY;
+  int x = scene->promptX;
+  void *tiles = scene->promptTiles;
+  int largest = width >= height ? width : height;
+  int steps = largest / 2;
+  SetCircleWindow(scene, steps - frame, x, y, width, height, layer, tiles);
+  if (frame - 1 == steps) {
+    SetControlVisibility(&scene->promptList, 0);
+    PROMPT_CALLBACK(scene->promptList.step) = gSceneNoCallback;
+    if (PROMPT_CALLBACK(scene->onThird))
+      (PROMPT_RECEIVER(scene)->*PROMPT_CALLBACK(scene->onThird))(&scene->promptList);
   }
 }

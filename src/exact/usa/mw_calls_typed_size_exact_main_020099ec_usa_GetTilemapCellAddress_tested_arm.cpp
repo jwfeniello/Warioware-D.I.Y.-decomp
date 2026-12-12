@@ -3,12 +3,12 @@
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
-#define RegisterGraphicsResourceData target_02095860
+#define MI_UncompressLZ8 target_02095860
 #define GetNscrScreenData target_020885a0
 #define AllocTilemapBuffer target_02008cb4
 #define CopyGraphicsDataToVram target_02008f1c
 /* NAMES END */
-typedef unsigned char u8;typedef unsigned short u16;struct Tilemap{int pad;u8* data;u16 reserved,width,height,format;};struct Screen{u16 width,height,color,format;unsigned bytes;u8 tiles[1];};extern "C"{void* LoadFile(const char*,int),*AllocWithFlags(unsigned,int);void FreeHeapLocked(void*),RegisterGraphicsResourceData(void*,void*),GetNscrScreenData(void*,Screen**),AllocTilemapBuffer(Tilemap*,u16,u16),CopyGraphicsDataToVram(Tilemap*,int,void*,int,unsigned);}
+typedef unsigned char u8;typedef unsigned short u16;struct Tilemap{int pad;u8* data;u16 reserved,width,height,format;};struct Screen{u16 width,height,color,format;unsigned bytes;u8 tiles[1];};extern "C"{void* LoadFile(const char*,int),*AllocWithFlags(unsigned,int);void FreeHeapLocked(void*),MI_UncompressLZ8(void*,void*),GetNscrScreenData(void*,Screen**),AllocTilemapBuffer(Tilemap*,u16,u16),CopyGraphicsDataToVram(Tilemap*,int,void*,int,unsigned);}
 
 #define BPP (map->format == 1 ? 1 : 2)
 extern "C" u8 *GetTilemapCellAddress(Tilemap *map, unsigned x, unsigned y) {

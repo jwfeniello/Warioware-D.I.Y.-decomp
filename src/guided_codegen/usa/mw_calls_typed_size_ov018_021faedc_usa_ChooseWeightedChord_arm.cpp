@@ -1,33 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChooseWeightedChord ov018_021faedc_usa_ChooseWeightedChord
+#define gRandom target_01ffe200
 #define NextMicrogameRandomValue target_01ff8024
 /* NAMES END */
 typedef unsigned char u8;
-typedef signed char s8;
-struct Chord {
-  u8 flag, mode;
-  s8 notes[5];
-};
+#include "wwdiy/music_editor.h"
 extern "C" {
-extern u8 target_01ffe200[];
+extern u8 gRandom[]; /* random number state */
 unsigned NextMicrogameRandomValue(void *);
 }
 
-extern "C" Chord ChooseWeightedChord(u8 *s, int allowed,
-                                                        int preferred,
-                                                        u8 exclude) {
+/* Returns a random chord of the style's seven whose bit is in `allowed`
+ * and not in `excluded`. Each such chord counts once, once more if its
+ * bit is 1 or 16, and once more if it is in `preferred`. */
+extern "C" GeneratorChord ChooseWeightedChord(SongGeneratorPanel *panel, int allowed,
+                                              int preferred, u8 excluded) {
   int choices[28];
   int count = 0;
   for (int i = 0; i < 7; ++i) {
-    if (!(exclude & ((*(Chord **)(s + 0x3560))[i].flag)) &&
-        (allowed & ((*(Chord **)(s + 0x3560))[i].flag))) {
+    if (!(excluded & panel->chordTable[i].bit) && (allowed & panel->chordTable[i].bit)) {
       choices[count++] = i;
-      if (((*(Chord **)(s + 0x3560))[i].flag) & 17)
+      if (panel->chordTable[i].bit & 17)
         choices[count++] = i;
-      if (preferred & ((*(Chord **)(s + 0x3560))[i].flag))
+      if (preferred & panel->chordTable[i].bit)
         choices[count++] = i;
     }
   }
-  int which = choices[NextMicrogameRandomValue(target_01ffe200) % count];
-  return (*(Chord **)(s + 0x3560))[which];
+  int which = choices[NextMicrogameRandomValue(gRandom) % count];
+  return panel->chordTable[which];
 }

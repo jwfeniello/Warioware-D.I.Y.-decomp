@@ -1,362 +1,417 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateUnlockFlags main_02028c98_usa_UpdateUnlockFlags
-#define IsUnlockRowComplete target_02029620
+#define IsItemRowObtained target_02029620
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "wwdiy/save.h"
+
+// Threshold tables: an unlock series i is reached when the counter reaches
+// table[i] (the numbers are the retail values).
+#define gUnlockMenuCompleteSteps target_020b7b98   // {4, 8, 12, 16} primary entries complete
+#define gUnlockCounter2cbcSteps target_020b7b64    // {10, 20}
+#define gUnlockMenu2CompleteSteps target_020b7bf4  // {4, 8, 16, 24, 32} secondary entries complete
+#define gUnlockGameCountSteps target_020b7c34      // {1, 10, 20, 30, 40, 50}
+#define gUnlockRecordCountSteps target_020b7c4c    // {1, 5, 10, 15, 20, 25}
+#define gUnlockComicCountSteps target_020b7c1c     // {1, 5, 10, 15, 20, 25}
+#define gUnlockGameTimeSteps target_020b7c64       // 1, 3, 5, 10, 20, 30, 50 hours
+#define gUnlockRecordTimeSteps target_020b7bb8     // 1, 3, 5, 10, 20 hours
+#define gUnlockComicTimeSteps target_020b7bcc      // 1, 3, 5, 10, 20 hours
+#define gUnlockCounter2cc0Steps target_020b7be0    // {1, 5, 10, 20, 30}
+#define gUnlockCounter2cccSteps target_020b7c08    // {5, 10, 30, 50, 100}
+#define gUnlockCounter2cd0Steps target_020b7ba8    // {5, 10, 30, 50}
+#define gUnlockCounter2cd4Steps target_020b7b88    // {1, 3, 5, 10}
+#define gUnlockCounter2cc8Steps target_020b7b6c    // {1, 2, 5}
+#define gUnlockDaySteps target_020b7b78            // {10, 20, 30, 50} days
 extern "C" {
-int IsUnlockRowComplete(u8 *, int, int);
-extern int target_020b7b98[];
-extern unsigned target_020b7b64[];
-extern unsigned target_020b7bf4[];
-extern unsigned target_020b7c34[];
-extern unsigned target_020b7c4c[];
-extern unsigned target_020b7c1c[];
-extern unsigned target_020b7c64[];
-extern unsigned target_020b7bb8[];
-extern unsigned target_020b7bcc[];
-extern unsigned target_020b7be0[];
-extern unsigned target_020b7c08[];
-extern unsigned target_020b7ba8[];
-extern unsigned target_020b7b88[];
-extern unsigned target_020b7b6c[];
-extern unsigned target_020b7b78[];
+int IsItemRowObtained(SaveRecord *, int kind, int row);
+extern int gUnlockMenuCompleteSteps[];
+extern unsigned gUnlockCounter2cbcSteps[];
+extern unsigned gUnlockMenu2CompleteSteps[];
+extern unsigned gUnlockGameCountSteps[];
+extern unsigned gUnlockRecordCountSteps[];
+extern unsigned gUnlockComicCountSteps[];
+extern unsigned gUnlockGameTimeSteps[];
+extern unsigned gUnlockRecordTimeSteps[];
+extern unsigned gUnlockComicTimeSteps[];
+extern unsigned gUnlockCounter2cc0Steps[];
+extern unsigned gUnlockCounter2cccSteps[];
+extern unsigned gUnlockCounter2cd0Steps[];
+extern unsigned gUnlockCounter2cd4Steps[];
+extern unsigned gUnlockCounter2cc8Steps[];
+extern unsigned gUnlockDaySteps[];
 }
-struct UnlockFlags {
-  u8 flag[120];
+
+// Indexes into SaveRecord.unlockStage. A series of unlocks is checked only
+// while its last unlock is still 0.
+enum Unlock {
+  UNLOCK_GAME_ROWS = 1,          // 1-5: IsItemRowObtained(kind 0, row)
+  UNLOCK_MENU_ENTRIES = 6,       // menu entries 0-6 and 18-20 unlocked
+  UNLOCK_ENTRY_SCORES = 7,       // 7-13: best score of menu entry 0-6
+  UNLOCK_RECORD_ROWS = 14,       // 14-18: IsItemRowObtained(kind 1, row)
+  UNLOCK_ALL_COMICS = 19,        // all 90 built-in comics obtained
+  UNLOCK_GAME_SLOTS_FULL = 20,   // 20-22: slots 0-89 of kind 0, 1, 2 in use
+  UNLOCK_MENU_COMPLETE = 41,     // 41-44
+  UNLOCK_COUNTER_2CBC = 45,      // 45-46
+  UNLOCK_MENU2_COMPLETE = 47,    // 47-51
+  UNLOCK_GAME_COUNT = 52,        // 52-57: lifetimeCounters[0]
+  UNLOCK_RECORD_COUNT = 58,      // 58-63: lifetimeCounters[1]
+  UNLOCK_COMIC_COUNT = 64,       // 64-69: lifetimeCounters[2]
+  UNLOCK_GAME_TIME = 70,         // 70-76: editTime[0]
+  UNLOCK_RECORD_TIME = 77,       // 77-81: editTime[1]
+  UNLOCK_COMIC_TIME = 82,        // 82-86: editTime[2]
+  UNLOCK_COLLECTION = 87,        // collection items 0-59 owned
+  UNLOCK_COUNTER_2CC4 = 88,
+  UNLOCK_COUNTER_2CC0 = 89,      // 89-93
+  UNLOCK_COUNTER_2CCC = 94,      // 94-98
+  UNLOCK_COUNTER_2CD0 = 99,      // 99-102
+  UNLOCK_COUNTER_2CD4 = 107,     // 107-110
+  UNLOCK_COUNTER_2CC8 = 111,     // 111-113
+  UNLOCK_DAYS = 114,             // 114-117: dayCount
+  UNLOCK_PROGRESS_8 = 118        // progressFlags[8] == 2
 };
 
-extern "C" int UpdateUnlockFlags(u8 *save) {
+// Unlock `first + i`. The retail code adds `i` to the save address first;
+// unlockStage[first + i] compiles differently.
+struct UnlockFlags {
+  u8 flag[SAVE_UNLOCKS];
+};
+#define UNLOCK_AT(first, i) \
+  (((UnlockFlags *)((u8 *)save + (i) + OFFSET_OF(SaveRecord, unlockStage)))->flag[first])
+
+// Checks every unlock condition of the save and sets the unlock's stage
+// (SaveRecord.unlockStage) from 0 to 1 when it holds. Returns 1 if any
+// unlock was set.
+extern "C" int UpdateUnlockFlags(SaveRecord *save) {
   int changed = 0;
-  for (int i = 0; i < 5; ++i) {
-    u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[1];
-    if (!flag && IsUnlockRowComplete(save, 0, i)) {
+  for (int i = 0; i < SAVE_ITEM_ROWS; ++i) {
+    u8 &flag = UNLOCK_AT(UNLOCK_GAME_ROWS, i);
+    if (!flag && IsItemRowObtained(save, SAVE_KIND_GAME, i)) {
       flag = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c37]) {
+  if (!save->unlockStage[UNLOCK_MENU_ENTRIES]) {
     int all = 1;
-    for (int i = 0; i < 22; ++i) {
+    for (int i = 0; i < MENU_ENTRIES; ++i) {
       if (i != 7 && i != 8 && (i < 9 || i > 17) && i != 21 &&
-          !(save + i)[0x2a82]) {
+          !save->menuEntryState[i]) {
         all = 0;
         break;
       }
     }
     if (all) {
-      save[0x2c37] = 1;
+      save->unlockStage[UNLOCK_MENU_ENTRIES] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c38]) {
-    if (*(u16 *)(save + 0x2a98) >= 40) {
-      save[0x2c38] = 1;
+  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 0]) {
+    if (save->menuEntryScores[0][0] >= 40) {
+      save->unlockStage[UNLOCK_ENTRY_SCORES + 0] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c39]) {
-    if (*(u16 *)(save + 0x2a9e) >= 40) {
-      save[0x2c39] = 1;
+  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 1]) {
+    if (save->menuEntryScores[1][0] >= 40) {
+      save->unlockStage[UNLOCK_ENTRY_SCORES + 1] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c3a]) {
-    if (*(u16 *)(save + 0x2aa4) >= 40) {
-      save[0x2c3a] = 1;
+  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 2]) {
+    if (save->menuEntryScores[2][0] >= 40) {
+      save->unlockStage[UNLOCK_ENTRY_SCORES + 2] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c3b]) {
-    if (*(u16 *)(save + 0x2aaa) >= 40) {
-      save[0x2c3b] = 1;
+  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 3]) {
+    if (save->menuEntryScores[3][0] >= 40) {
+      save->unlockStage[UNLOCK_ENTRY_SCORES + 3] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c3c]) {
-    if (*(u16 *)(save + 0x2ab0) >= 40) {
-      save[0x2c3c] = 1;
+  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 4]) {
+    if (save->menuEntryScores[4][0] >= 40) {
+      save->unlockStage[UNLOCK_ENTRY_SCORES + 4] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c3d]) {
-    if (*(u16 *)(save + 0x2ab6) >= 60) {
-      save[0x2c3d] = 1;
+  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 5]) {
+    if (save->menuEntryScores[5][0] >= 60) {
+      save->unlockStage[UNLOCK_ENTRY_SCORES + 5] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c3e]) {
-    if (*(u16 *)(save + 0x2abc) >= 30) {
-      save[0x2c3e] = 1;
+  if (!save->unlockStage[UNLOCK_ENTRY_SCORES + 6]) {
+    if (save->menuEntryScores[6][0] >= 30) {
+      save->unlockStage[UNLOCK_ENTRY_SCORES + 6] = 1;
       changed = 1;
     }
   }
-  for (int i = 0; i < 5; ++i) {
-    u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[14];
-    if (!flag && IsUnlockRowComplete(save, 1, i)) {
+  for (int i = 0; i < SAVE_ITEM_ROWS; ++i) {
+    u8 &flag = UNLOCK_AT(UNLOCK_RECORD_ROWS, i);
+    if (!flag && IsItemRowObtained(save, SAVE_KIND_RECORD, i)) {
       flag = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c44]) {
+  if (!save->unlockStage[UNLOCK_ALL_COMICS]) {
     int all = 1;
-    for (int i = 0; i < 90; ++i) {
-      if (!(save + i)[0xa0e]) {
+    for (int i = 0; i < SAVE_ITEMS; ++i) {
+      if (!save->itemStatus[SAVE_KIND_COMIC][i]) {
         all = 0;
         break;
       }
     }
     if (all) {
-      save[0x2c44] = 1;
+      save->unlockStage[UNLOCK_ALL_COMICS] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c45]) {
+  if (!save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_GAME]) {
     int all = 1;
-    for (int i = 89; i >= 0; --i) {
-      if (!((u16 *)(save + 0x6e0))[i]) {
+    for (int i = SAVE_ITEMS - 1; i >= 0; --i) {
+      if (!save->groupSlots[SAVE_KIND_GAME][i]) {
         all = 0;
         break;
       }
     }
     if (all) {
-      save[0x2c45] = 1;
+      save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_GAME] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c46]) {
+  if (!save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_RECORD]) {
     int all = 1;
-    for (int i = 89; i >= 0; --i) {
-      if (!((u16 *)(save + 0x796))[i]) {
+    for (int i = SAVE_ITEMS - 1; i >= 0; --i) {
+      if (!save->groupSlots[SAVE_KIND_RECORD][i]) {
         all = 0;
         break;
       }
     }
     if (all) {
-      save[0x2c46] = 1;
+      save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_RECORD] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c47]) {
+  if (!save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_COMIC]) {
     int all = 1;
-    for (int i = 89; i >= 0; --i) {
-      if (!((u16 *)(save + 0x84c))[i]) {
+    for (int i = SAVE_ITEMS - 1; i >= 0; --i) {
+      if (!save->groupSlots[SAVE_KIND_COMIC][i]) {
         all = 0;
         break;
       }
     }
     if (all) {
-      save[0x2c47] = 1;
+      save->unlockStage[UNLOCK_GAME_SLOTS_FULL + SAVE_KIND_COMIC] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c5d]) {
+  if (!save->unlockStage[UNLOCK_MENU_COMPLETE + 3]) {
     int value = 0;
     for (int j = 0; j < 30; ++j)
-      if ((save + j)[0xa6d] == 3)
+      if (save->entryStatusPrimary[j] == ENTRY_COMPLETE)
         ++value;
     for (int i = 0; i < 4; ++i) {
-      if (value < target_020b7b98[i])
+      if (value < gUnlockMenuCompleteSteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[41];
+      u8 &flag = UNLOCK_AT(UNLOCK_MENU_COMPLETE, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c5f]) {
-    unsigned value = *(unsigned *)(save + 0x2cbc);
+  if (!save->unlockStage[UNLOCK_COUNTER_2CBC + 1]) {
+    unsigned value = save->unknown2cbc;
     for (int i = 0; i < 2; ++i) {
-      if (value < target_020b7b64[i])
+      if (value < gUnlockCounter2cbcSteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[45];
+      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CBC, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c64]) {
+  if (!save->unlockStage[UNLOCK_MENU2_COMPLETE + 4]) {
     unsigned value = 0;
     for (int j = 0; j < 32; ++j)
-      if ((save + j)[0xa94] == 3)
+      if (save->entryStatusSecondary[j] == ENTRY_COMPLETE)
         ++value;
     for (int i = 0; i < 5; ++i) {
-      if (value < target_020b7bf4[i])
+      if (value < gUnlockMenu2CompleteSteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[47];
+      u8 &flag = UNLOCK_AT(UNLOCK_MENU2_COMPLETE, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c6a]) {
-    unsigned value = *(unsigned *)(save + 0x6bc);
+  if (!save->unlockStage[UNLOCK_GAME_COUNT + 5]) {
+    unsigned value = save->lifetimeCounters.words[SAVE_KIND_GAME];
     for (int i = 0; i < 6; ++i) {
-      if (value < target_020b7c34[i])
+      if (value < gUnlockGameCountSteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[52];
+      u8 &flag = UNLOCK_AT(UNLOCK_GAME_COUNT, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c70]) {
-    unsigned value = *(unsigned *)(save + 0x6c0);
+  if (!save->unlockStage[UNLOCK_RECORD_COUNT + 5]) {
+    unsigned value = save->lifetimeCounters.words[SAVE_KIND_RECORD];
     for (int i = 0; i < 6; ++i) {
-      if (value < target_020b7c4c[i])
+      if (value < gUnlockRecordCountSteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[58];
+      u8 &flag = UNLOCK_AT(UNLOCK_RECORD_COUNT, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c76]) {
-    unsigned value = *(unsigned *)(save + 0x6c4);
+  if (!save->unlockStage[UNLOCK_COMIC_COUNT + 5]) {
+    unsigned value = save->lifetimeCounters.words[SAVE_KIND_COMIC];
     for (int i = 0; i < 6; ++i) {
-      if (value < target_020b7c1c[i])
+      if (value < gUnlockComicCountSteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[64];
+      u8 &flag = UNLOCK_AT(UNLOCK_COMIC_COUNT, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c7d]) {
-    unsigned value = *(unsigned *)(save + 0x2cb0);
+  // The time series need more than the threshold (<=, not <).
+  if (!save->unlockStage[UNLOCK_GAME_TIME + 6]) {
+    unsigned value = save->editTime.words[SAVE_KIND_GAME];
     for (int i = 0; i < 7; ++i) {
-      if (value <= target_020b7c64[i])
+      if (value <= gUnlockGameTimeSteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[70];
+      u8 &flag = UNLOCK_AT(UNLOCK_GAME_TIME, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c82]) {
-    unsigned value = *(unsigned *)(save + 0x2cb4);
+  if (!save->unlockStage[UNLOCK_RECORD_TIME + 4]) {
+    unsigned value = save->editTime.words[SAVE_KIND_RECORD];
     for (int i = 0; i < 5; ++i) {
-      if (value <= target_020b7bb8[i])
+      if (value <= gUnlockRecordTimeSteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[77];
+      u8 &flag = UNLOCK_AT(UNLOCK_RECORD_TIME, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c87]) {
-    unsigned value = *(unsigned *)(save + 0x2cb8);
+  if (!save->unlockStage[UNLOCK_COMIC_TIME + 4]) {
+    unsigned value = save->editTime.words[SAVE_KIND_COMIC];
     for (int i = 0; i < 5; ++i) {
-      if (value <= target_020b7bcc[i])
+      if (value <= gUnlockComicTimeSteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[82];
+      u8 &flag = UNLOCK_AT(UNLOCK_COMIC_TIME, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c88]) {
+  if (!save->unlockStage[UNLOCK_COLLECTION]) {
     int all = 1;
     for (int i = 0; i < 60; ++i) {
-      if (!(save + i)[0x2bb1]) {
+      if (!save->collectedOwned[i]) {
         all = 0;
         break;
       }
     }
     if (all) {
-      save[0x2c88] = 1;
+      save->unlockStage[UNLOCK_COLLECTION] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c89]) {
-    if (*(unsigned *)(save + 0x2cc4)) {
-      save[0x2c89] = 1;
+  if (!save->unlockStage[UNLOCK_COUNTER_2CC4]) {
+    if (save->unknown2cc4) {
+      save->unlockStage[UNLOCK_COUNTER_2CC4] = 1;
       changed = 1;
     }
   }
-  if (!save[0x2c8e]) {
-    unsigned value = *(unsigned *)(save + 0x2cc0);
+  if (!save->unlockStage[UNLOCK_COUNTER_2CC0 + 4]) {
+    unsigned value = save->unknown2cc0;
     for (int i = 0; i < 5; ++i) {
-      if (value < target_020b7be0[i])
+      if (value < gUnlockCounter2cc0Steps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[89];
+      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CC0, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c93]) {
-    unsigned value = *(unsigned *)(save + 0x2ccc);
+  if (!save->unlockStage[UNLOCK_COUNTER_2CCC + 4]) {
+    unsigned value = save->unknown2ccc;
     for (int i = 0; i < 5; ++i) {
-      if (value < target_020b7c08[i])
+      if (value < gUnlockCounter2cccSteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[94];
+      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CCC, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c97]) {
-    unsigned value = *(unsigned *)(save + 0x2cd0);
+  if (!save->unlockStage[UNLOCK_COUNTER_2CD0 + 3]) {
+    unsigned value = save->unknown2cd0;
     for (int i = 0; i < 4; ++i) {
-      if (value < target_020b7ba8[i])
+      if (value < gUnlockCounter2cd0Steps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[99];
+      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CD0, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2c9f]) {
-    unsigned value = *(unsigned *)(save + 0x2cd4);
+  if (!save->unlockStage[UNLOCK_COUNTER_2CD4 + 3]) {
+    unsigned value = save->unknown2cd4;
     for (int i = 0; i < 4; ++i) {
-      if (value < target_020b7b88[i])
+      if (value < gUnlockCounter2cd4Steps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[107];
+      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CD4, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2ca2]) {
-    unsigned value = *(unsigned *)(save + 0x2cc8);
+  if (!save->unlockStage[UNLOCK_COUNTER_2CC8 + 2]) {
+    unsigned value = save->unknown2cc8;
     for (int i = 0; i < 3; ++i) {
-      if (value < target_020b7b6c[i])
+      if (value < gUnlockCounter2cc8Steps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[111];
+      u8 &flag = UNLOCK_AT(UNLOCK_COUNTER_2CC8, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2ca6]) {
-    unsigned value = save[0x2cd8];
+  if (!save->unlockStage[UNLOCK_DAYS + 3]) {
+    unsigned value = save->dayCount;
     for (int i = 0; i < 4; ++i) {
-      if (value < target_020b7b78[i])
+      if (value < gUnlockDaySteps[i])
         break;
-      u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[114];
+      u8 &flag = UNLOCK_AT(UNLOCK_DAYS, i);
       if (!flag) {
         flag = 1;
         changed = 1;
       }
     }
   }
-  if (!save[0x2ca7] && save[0x2b24] == 2) {
-    save[0x2ca7] = 1;
+  if (!save->unlockStage[UNLOCK_PROGRESS_8] && save->progressFlags[8] == 2) {
+    save->unlockStage[UNLOCK_PROGRESS_8] = 1;
     changed = 1;
   }
   return changed;

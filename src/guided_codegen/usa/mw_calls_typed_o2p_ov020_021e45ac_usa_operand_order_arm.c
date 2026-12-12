@@ -1,40 +1,43 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdatePaletteCycleAnimation ov020_021e45ac_usa_operand_order
+#define UpdatePlayPaletteCycle ov020_021e45ac_usa_operand_order
 #define _s32_div_f target_020b3f68_a2
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef unsigned long long u64;
+#include "wwdiy/microgame_play.h"
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned short undefined2;
-typedef unsigned long long ulonglong;
+/* Signed division: the quotient in the low word, the remainder in the
+ * high word. */
+extern u64 _s32_div_f(int, int);
 
-extern u64 _s32_div_f(s32, s32);
-extern u8 target_021a0a6c[];
-extern u8 target_021e761c[];
+/* data_ov020_021e761c: three rows of four colours the cycle steps through. */
+#define gPaletteCycleColors target_021e761c
+#define PALETTE_CYCLE_ROWS 3
+#define PALETTE_CYCLE_COLORS 4
+#define PALETTE_CYCLE_FIRST 0xF5      /* the OBJ palette entries 245-248 */
+#define PALETTE_CYCLE_TICKS_SHIFT 2   /* a new row every 4 ticks */
+extern unsigned short gPaletteCycleColors[PALETTE_CYCLE_ROWS][PALETTE_CYCLE_COLORS];
 
-void UpdatePaletteCycleAnimation(void *arg0,int arg1)
-
+/* Adds `frameTime` to the scene's paletteCycleTime and copies the colour
+ * row for that time (row (ticks / 4) % 3) into entries 245-248 of the main
+ * and sub OBJ palettes. Called by the score screen steps with the frame
+ * time of the scene's virtual base. */
+void UpdatePlayPaletteCycle(MicrogamePlay *play, int frameTime)
 {
-  undefined2 uVar1;
-  int iVar2;
-  int iVar3;
-  ulonglong uVar4;
-  
-  iVar3 = 0;
-  iVar2 = *(int *)((int)arg0 + 0x41204) + arg1;
-  *(int *)((int)arg0 + 0x41204) = iVar2;
-  uVar4 = _s32_div_f(((int)(iVar2 + ((uint)(iVar2 >> 0xb) >> 0x14)) >> 0xc & 0xffffU) >> 2,3);
+  unsigned short color;
+  int time;
+  int i;
+  u64 division;
+
+  i = 0;
+  time = play->paletteCycleTime + frameTime;
+  play->paletteCycleTime = time;
+  division = _s32_div_f(((time / PLAY_TICK) & 0xffffU) >> PALETTE_CYCLE_TICKS_SHIFT,
+                        PALETTE_CYCLE_ROWS);
   do {
-    uVar1 = *(undefined2 *)(&(*(u8 *)target_021e761c) + (int)(uVar4 >> 0x20) * 8 + iVar3 * 2);
-    iVar2 = (iVar3 + 0xf5) * 2;
-    *(undefined2 *)((*(s32 *)(target_021a0a6c+0x10)) + iVar2) = uVar1;
-    iVar3 = iVar3 + 1;
-    *(undefined2 *)((*(s32 *)(target_021a0a6c+0x28)) + iVar2) = uVar1;
-  } while (iVar3 < 4);
-  return;
+    color = gPaletteCycleColors[(int)(division >> 32)][i];
+    int entry = i + PALETTE_CYCLE_FIRST;
+    gPalettes[PALETTE_MAIN_OBJ].colors[entry] = color;
+    i = i + 1;
+    gPalettes[PALETTE_SUB_OBJ].colors[entry] = color;
+  } while (i < PALETTE_CYCLE_COLORS);
 }

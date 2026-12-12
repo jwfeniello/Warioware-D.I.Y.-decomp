@@ -18,6 +18,7 @@ int RandomRangeInclusive_01ff8090(RandomState *random, int low, int high) {
     return low + REMAINDER(target_020b4174_pair(NextMicrogameRandomValue(random), (high - low) + 1));
 }
 
+/* The same as RandomRangeInclusive_01ff8090. */
 int RandomRangeInclusive_01ff80b4(RandomState *random, int low, int high) {
     return low + REMAINDER(target_020b4174_pair(NextMicrogameRandomValue(random), (high - low) + 1));
 }

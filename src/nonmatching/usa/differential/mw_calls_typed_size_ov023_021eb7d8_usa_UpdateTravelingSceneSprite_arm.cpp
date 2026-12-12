@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTravelingSceneSprite ov023_021eb7d8_usa_UpdateTravelingSceneSprite
 #define SetControlVisibility target_0200ea20
+#define FX_SinCosTable_ target_020ba9c0
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
 #define SetAnimationIfChanged target_0200aa6c
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 target_021ee1d4[];
 extern u8 target_021ee708[];
-extern short target_020ba9c0[][2];
+extern short FX_SinCosTable_[][2];
 void ApplySceneLayerStep_021ed7c4(u8 *scene, int phase, u8 *steps, int count);
 void ApplySceneLayerStep_021ed69c(u8 *scene, int phase, u8 *steps, int count);
 void SetAnimationIfChanged(u8 *anim, int id);
@@ -38,7 +39,7 @@ extern "C" void UpdateTravelingSceneSprite(u8 *scene, int time)
 
     if (frame >= 32 && frame <= 100) {
         int x = LinearInterpolate(frame, 32, 100, 272, -32);
-        int angle = frame << 10; angle %= 65536; const short *e = target_020ba9c0[angle >> 4];
+        int angle = frame << 10; angle %= 65536; const short *e = FX_SinCosTable_[angle >> 4];
         SetControlVisibility(scene + 0x44314, 1);
         S16(scene, 0x4432a) = ((e[0] * 256) >> 16) + 97;
         S16(scene, 0x44328) = x;

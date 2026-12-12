@@ -16,6 +16,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -42,7 +43,7 @@ OpenMenuActionDialog(u8 *s, MemberCallbackRecord action) {
                   s + 0x28b60);
   MemberCallbackRecord cb = action;
   cb.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
+  ConfigurePromptWindow_02038514(s, cb, gNoCallback);
   ClearTransferContextFlags(s);
   PlaySoundEffectAlt(s + 0x4bb80, 15);
 }

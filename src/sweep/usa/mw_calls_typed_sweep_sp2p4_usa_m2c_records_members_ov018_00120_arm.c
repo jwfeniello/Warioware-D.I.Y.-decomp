@@ -9,7 +9,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetPromptTextImmediate target_02039814
 #define MemCopyAsm target_020956d8
-#define PlaySoundEditorOpenCloseSound target_021e9834
+#define MarkNoteEditorEdited target_021e9834
 #define ShowEditorPromptMessage target_021ea080
 #define ClearScoreSelection target_021ea0ec
 /* NAMES END */
@@ -28,7 +28,7 @@ void StopSoundHandle_02005be0(void *, s32);
 void SetSpriteAnimationIndex(void *, s16);
 void SetPromptTextImmediate(void *, s32);
 void MemCopyAsm(void *, u32, u32);
-void PlaySoundEditorOpenCloseSound(void *);
+void MarkNoteEditorEdited(void *);
 void ShowEditorPromptMessage(void *);
 void ClearScoreSelection(void *);
 
@@ -45,7 +45,7 @@ void RevertPendingScoreEdit(NoteEditor *editor) {
         SetPromptTextImmediate(editor, (s32)GetMessageString(&gMessageBank, 0x130065));
         MemCopyAsm(&editor->backups[3], (u32)&editor->backups[0], sizeof(MusicPattern));
         editor->editPending = 0;
-        PlaySoundEditorOpenCloseSound(editor);
+        MarkNoteEditorEdited(editor);
         ClearScoreSelection(editor);
     }
     SetSpriteAnimationIndex(editor->panelWidgets[4].image, (s16)((gMusicEditTrack * 3) + 0x114));

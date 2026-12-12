@@ -10,6 +10,8 @@
 #define DrainChannelAndReset target_0201db08
 #define CommitSaveWithWorkerSync target_0202c25c
 #define SetUpTransferModeControls target_021e3f78
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -22,17 +24,17 @@ typedef s32 M2C_UNK;
  CommitSaveWithWorkerSync();
  SetUpTransferModeControls();
  SetTransferPanelMode();
-extern M2C_UNK target_021a2d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManager;
+extern M2C_UNK gSaveManagerHigh;
 extern void *target_021a2b34;
 
 void ShutdownTransferChannelAndSave(void *arg0) {
     DrainChannelAndReset(target_021a2b34);
     SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
-    if (M2C_FIELD(&target_021cad24, u8 *, 0xB08) == 0) {
+    if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) == 0) {
         return;
     }
-    CommitSaveWithWorkerSync(&target_021a2d24);
+    CommitSaveWithWorkerSync(&gSaveManager);
 }
 
 void OpenTransferDialog2(void *arg0, void *arg1) {

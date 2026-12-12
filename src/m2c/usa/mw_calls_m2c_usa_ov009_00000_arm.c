@@ -4,12 +4,14 @@
 #define ExitSceneAndCommitSave_021e0044 ov009_021e0044_usa_m2c
 #define ForwardToSoundSelectionHandler ov009_021deb10_usa_m2c
 #define TailCallLocalFunc_021deb1c ov009_021deb1c_usa_m2c
+#define gSaveManager target_021a2d24
 #define SetSceneDirtyFlag target_020022b0
 #define StopSoundAndFreeBuffer target_020061c8
 #define CollectUnlockedItems target_020297b0
 #define CommitSaveWithWorkerSync target_0202c25c
 #define CallInitializeScenePromptControls target_0203566c
 #define ReleaseSceneResourceSlots target_021df5ac
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -27,11 +29,11 @@ typedef s32 M2C_UNK;
  ReleaseSceneResourceSlots();
 extern M2C_UNK target_020ca010;
 extern M2C_UNK target_0219f010;
-extern M2C_UNK target_021a2d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManager;
+extern M2C_UNK gSaveManagerHigh;
 
 void InitSceneAndStart(void *arg0) {
-    CollectUnlockedItems(&target_021a2d24);
+    CollectUnlockedItems(&gSaveManager);
     M2C_FIELD(&target_0219f010, s32 *, 0xD8) = 0x1E;
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 1;
     CallInitializeScenePromptControls(arg0);
@@ -42,8 +44,8 @@ void ExitSceneAndCommitSave_021e0044(void *arg0) {
     M2C_FIELD(&target_0219f010, s32 *, 0xD8) = 0;
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
     StopSoundAndFreeBuffer(&target_020ca010);
-    if (M2C_FIELD(&target_021cad24, u8 *, 0xB08) != 0) {
-        CommitSaveWithWorkerSync(&target_021a2d24);
+    if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) != 0) {
+        CommitSaveWithWorkerSync(&gSaveManager);
     }
     SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
 }

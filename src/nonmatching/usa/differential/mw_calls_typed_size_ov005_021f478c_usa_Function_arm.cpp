@@ -10,6 +10,7 @@
 #define GetTransferColumn0A24 target_021f0a24
 #define GetTransferColumn0B84 target_021f0b84
 #define DrawSceneText_02201974 target_02201974
+#define gScreens target_020c94f4
 #define IsTransferWidgetInactive target_02202b90
 #define IsTransferRecordScrolling target_021f2d08
 #define ParseTransferDate target_021de888
@@ -57,7 +58,7 @@ extern "C" s8 target_02203af8[];
 extern "C" s8 target_02203aec[];
 extern "C" u8 target_021a0b0c[];
 extern "C" u8 gMessageBank[];
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gScreens[];
 
 #define GI(g, o) (*(s32 *)((g) + (o)))
 
@@ -339,8 +340,8 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
         s32 v;
         QueueCanvasToVramDmaCopy(self + 0x28bd8, 0x16, b, b + 0x20, ((isMode2 ? 2 : 3) * 5 + 1) << 10);
         v = scroll + (isMode2 ? -0x58 : -0x30);
-        *(s32 *)(target_020c94f4 + 0xc8) = v;
-        *(s32 *)(target_020c94f4 + 0xd0) = v;
+        *(s32 *)(gScreens + 0xc8) = v;
+        *(s32 *)(gScreens + 0xd0) = v;
         self[0x25dc] = 0;
     }
     return 1;

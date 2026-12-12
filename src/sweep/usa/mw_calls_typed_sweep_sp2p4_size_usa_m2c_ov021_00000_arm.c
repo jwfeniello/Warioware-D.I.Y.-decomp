@@ -5,6 +5,8 @@
 #define PlaySoundEffect target_02005ba4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetTrackTempoAndPitch target_021e42ec
+#define gPlayTempo target_020c0b70
+#define gPlayMaxLives target_021a2c44
 #define _s32_div_f target_020b3f68
 /* NAMES END */
 typedef unsigned int u32;
@@ -17,8 +19,8 @@ typedef unsigned char u8;
  SetSpriteAnimationIndex();
  SetControlVisibility();
  SetTrackTempoAndPitch();
-extern s32 target_020c0b70;
-extern s32 target_021a2c44;
+extern s32 gPlayTempo;
+extern s32 gPlayMaxLives;
 s32 _s32_div_f();
 
 void UpdateResultsTempoAnimation(void *arg0) {
@@ -33,7 +35,7 @@ void UpdateResultsTempoAnimation(void *arg0) {
     } while (var_r8 < 3);
     var_r4 = 0;
     do {
-        if (var_r4 < (s32) target_021a2c44) {
+        if (var_r4 < (s32) gPlayMaxLives) {
             var_r1 = 1;
         } else {
             var_r1 = 0;
@@ -44,7 +46,7 @@ void UpdateResultsTempoAnimation(void *arg0) {
     SetSpriteAnimationIndex(arg0 + 0x44BE0, 7);
     SetControlVisibility(arg0 + 0x44B18, 1);
     M2C_FIELD(arg0, u16 *, 0x44C7C) = (u16) (M2C_FIELD(arg0, u16 *, 0x44C7C) & ~0xC00);
-    M2C_FIELD(arg0, s32 *, 0x44C14) = _s32_div_f(target_020c0b70 << 0xC, 0x78);
+    M2C_FIELD(arg0, s32 *, 0x44C14) = _s32_div_f(gPlayTempo << 0xC, 0x78);
     PlaySoundEffect(arg0 + 0x42890, 0x24A);
     SetTrackTempoAndPitch(arg0, arg0 + 0x42890);
 }

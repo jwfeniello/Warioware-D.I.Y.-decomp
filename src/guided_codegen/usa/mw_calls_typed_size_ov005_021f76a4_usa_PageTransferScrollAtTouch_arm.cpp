@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PageTransferScrollAtTouch ov005_021f76a4_usa_PageTransferScrollAtTouch
 #define SelectTransferScrollTarget target_021f37a0
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define PositionTransferScrollRows target_021f6f20
 #define ClampInt_021f384c target_021f384c
@@ -27,7 +28,7 @@ extern signed char target_02203af0[];
 void PositionTransferScrollRows(u8 *);
 }
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void ClampInt_021f384c(int *, int, int), PlaySoundEffect(void *, int),
     PlaySoundEffectAlt(void *, int);
@@ -43,7 +44,7 @@ int IsTransferRecordScrolling(u8 *), SelectTransferScrollTarget(u8 *, void *, in
 extern "C" void PageTransferScrollAtTouch(u8 *s, u8 *w) {
   State *state = target_021a2b90;
   Scroll *p = &state->list;
-  int y = GetTouchPosition(target_020c97d8)[1];
+  int y = GetTouchPosition(gTouchInput)[1];
   int top = *(short *)(s + 0x13b82), bottom = *(short *)(s + 0x13cf2);
   {
     CB cb = target_02204fa0[159];

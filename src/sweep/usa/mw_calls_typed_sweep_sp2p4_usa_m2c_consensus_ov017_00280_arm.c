@@ -12,11 +12,11 @@ typedef unsigned char u8;
 void PlaySoundEffect(void *, s32);
 void StopSoundHandle_02005be0(void *, s32);
 
-/* While the button is held: stops sound2670 and plays sound effect 0x30. */
+/* While the button is held: stops dragSound and plays sound effect 0x30. */
 void StopAndPlaySoundIfFlagged(GraphicsObjectMenu *menu, GraphicsWidget *button) {
     if (button->held == 0) {
         return;
     }
-    StopSoundHandle_02005be0(&menu->sound2670, 0);
+    StopSoundHandle_02005be0(&menu->dragSound, 0);
     PlaySoundEffect(&menu->soundEffects, 0x30);
 }

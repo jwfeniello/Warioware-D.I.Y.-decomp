@@ -10,7 +10,7 @@
 #define ClearFiveWords target_02001c34
 #define ConstructWidget_0200dcd0 target_0200dcd0
 #define ConstructListControl target_02011f90
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define ConstructSceneControlBase target_02008c18
@@ -27,7 +27,7 @@ typedef s32 M2C_UNK;
  ConstructWidget_0200dcd0();
  ConstructMenuControlBaseB();
  ConstructListControl();
- ConstructSceneBaseControls();
+ ConstructSceneBase();
  ConstructArrayElements();
  ConstructMenuControl();
 extern M2C_UNK ConstructImageBuffer;
@@ -43,7 +43,7 @@ extern M2C_UNK target_021e32d0;
 
 void * SceneConstructor_021de508(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x983C);
-    ConstructSceneBaseControls(arg0, &target_021e2a34);
+    ConstructSceneBase(arg0, &target_021e2a34);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e3200;
     M2C_FIELD(arg0, M2C_UNK **, 0x983C) = &target_021e32d0;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e3260;

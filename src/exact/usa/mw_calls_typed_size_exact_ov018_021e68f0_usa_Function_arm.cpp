@@ -17,11 +17,12 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
+#include "wwdiy/music_editor.h"
 
 extern "C" {
 extern u8 gMessageBank[];
 extern s32 gMusicEditTrack;
-extern u8 target_02207820[];
+extern MusicCallback target_02207820[]; /* member-function table */
 s32 GetMessageString(void *p, int id);
 void AnimatePromptText(void *self, int v, int z);
 void PlaySoundEffect(void *p, int v);
@@ -34,89 +35,95 @@ void SetSpriteAnimationIndex(void *p, s16 v);
 void SetControlVisibility(void *p, int on);
 }
 
-#define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
+/* motionFlags as bits: bit 0 is read as a bitfield, as in the matched
+ * translation. */
 struct Bits { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 3; };
-struct Vec { u32 x, y; };
-#define SETBIT0(p, m) (FLD(p, 0x2c, u8) = (FLD(p, 0x2c, u8) & ~1) | (m))
-#define SAY(id) AnimatePromptText(self, GetMessageString(gMessageBank, (id)), 0)
+#define SETBIT0(widget, m) ((widget)->motionFlags = ((widget)->motionFlags & ~1) | (m))
+#define SAY(id) AnimatePromptText(editor, GetMessageString(gMessageBank, (id)), 0)
 
-/* Toggles bit 0 of byte 0x2C of three panel widgets (0x4B6C, 0x4CDC, 0x4E4C)
- * and, unless editor field 0x26C2 is 2 or 3, of three more (0x359C, 0x370C,
- * 0x387C). Refused with a prompt (messages 0x130055/0x130056) and sound 3
- * when the bit is set and field 0x26C2 is 3, or when pressed by a button while
- * field 0x2B774 is 1 and the rhythm track is being edited. When the bit was
- * set, the three panel widgets are animated by 0x46 - 13 * field 0x2B774.
- * `button` is 0 when not called from a button press. */
-extern "C" void ToggleSoundSubPanel(u8 *self, int button)
+#define SOUND_REFUSED 3
+#define SOUND_PANEL_OPEN 8
+
+/* Opens or closes the sound sub panel: toggles bit 0 of motionFlags of
+ * panelWidgets[0], [2] and [1] and, unless the selection or microphone
+ * tool is chosen, of widgets314C[3]-[5] (the track settings sprites).
+ * Does nothing while panelWidgets[3].busy is set. Refused with a prompt
+ * (message 0x130055 / 0x130056) and sound 3 when closing with the
+ * microphone tool, or when pressed by a button while trackListShift is 1
+ * and the rhythm track is edited. When closing, the three panel widgets
+ * slide to y = 70 - 13 * trackListShift. Also sets the panel's track
+ * icons, shows panelWidgets[1] and gives panelWidgets[0] table entry 31 as
+ * its callback5C. `button` is 0 when not called from a button press. */
+extern "C" void ToggleSoundSubPanel(NoteEditor *editor, int button)
 {
-    u8 *a = self + 0x4b6c;
-    u8 *b = self + 0x4e4c;
-    u8 *c = self + 0x4cdc;
-    u8 *p, *q, *r;
+    MusicWidget *a = &editor->panelWidgets[0];
+    MusicWidget *b = &editor->panelWidgets[2];
+    MusicWidget *c = &editor->panelWidgets[1];
+    MusicWidget *p, *q, *r;
     int newBit;
     u32 m;
     s16 h;
-    s16 kind;
+    s16 tool;
 
-    newBit = !FLD(a, 0x2c, Bits).b0;
-    if (FLD(self, 0x4fdd, Bits).b4)
+    newBit = !((Bits *)&a->motionFlags)->b0;
+    if (editor->panelWidgets[3].busy)
         return;
-    if (!newBit && FLD(self, 0x26c2, s16) == 3) {
+    if (!newBit && editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
         SAY(0x130055);
-        PlaySoundEffect(self + 0x2347c, 3);
+        PlaySoundEffect(&editor->soundEffects, SOUND_REFUSED);
         return;
     }
-    if (button != 0 && FLD(self, 0x2b774, s32) == 1 && gMusicEditTrack == 4) {
+    if (button != 0 && editor->trackListShift == 1 && gMusicEditTrack == MUSIC_RHYTHM_TRACK) {
         SAY(0x130056);
-        PlaySoundEffect(self + 0x2347c, 3);
+        PlaySoundEffect(&editor->soundEffects, SOUND_REFUSED);
         return;
     }
     if (button != 0)
-        ActivateButtonAndPlaySound(self, button, 0, 1, 0);
+        ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
     if (newBit) {
         if (button != 0) {
             SAY(0x130000);
-            PlaySoundEffect(self + 0x2347c, 8);
+            PlaySoundEffect(&editor->soundEffects, SOUND_PANEL_OPEN);
         }
     } else {
-        h = (s16)(0x46 - FLD(self, 0x2b774, s32) * 13);
-        UpdateAnimationTimer(a + 0x24);
-        UpdateAnimationTimer(b + 0x24);
-        UpdateAnimationTimer(c + 0x24);
-        StartWidgetMotionDefault(a + 0x24, 0, -1, 0, 0, 4);
-        StartWidgetMotionDefault(a + 0x24, 8, -1, 0, h, 0);
-        StartWidgetMotionDefault(b + 0x24, 0, -1, 0, 0, 4);
-        StartWidgetMotionDefault(b + 0x24, 8, -1, 0, h, 0);
-        StartWidgetMotionDefault(c + 0x24, 0, -1, 0, 0, 4);
-        StartWidgetMotionDefault(c + 0x24, 8, -1, 0, h, 0);
-        UpdateTrackSelectorSprite(self);
+        h = (s16)(70 - editor->trackListShift * 13);
+        UpdateAnimationTimer(a->motion);
+        UpdateAnimationTimer(b->motion);
+        UpdateAnimationTimer(c->motion);
+        StartWidgetMotionDefault(a->motion, 0, -1, 0, 0, 4);
+        StartWidgetMotionDefault(a->motion, 8, -1, 0, h, 0);
+        StartWidgetMotionDefault(b->motion, 0, -1, 0, 0, 4);
+        StartWidgetMotionDefault(b->motion, 8, -1, 0, h, 0);
+        StartWidgetMotionDefault(c->motion, 0, -1, 0, 0, 4);
+        StartWidgetMotionDefault(c->motion, 8, -1, 0, h, 0);
+        UpdateTrackSelectorSprite(editor);
         if (button != 0)
             SAY(0x130059);
-        SetEntryAnimation(self + 0x4cdc, 0, 0);
+        SetEntryAnimation(&editor->panelWidgets[1], 0, 0);
     }
-    SetSpriteAnimationIndex(self + 0x5084, 0x10a);
-    SetSpriteAnimationIndex(self + 0x51f4, (s16)(gMusicEditTrack * 3 + 0x115));
-    SetControlVisibility(self + 0x4cdc, 1);
+    SetSpriteAnimationIndex(editor->panelWidgets[3].image, 0x10a);
+    SetSpriteAnimationIndex(editor->panelWidgets[4].image, (s16)(gMusicEditTrack * 3 + 0x115));
+    SetControlVisibility(&editor->panelWidgets[1], 1);
 
     m = newBit & 1;
-    FLD(a, 0x20, u8) |= 0x80;
+    a->flags |= 0x80;
     SETBIT0(a, m);
     SETBIT0(b, m);
     SETBIT0(c, m);
     {
-        Vec v = FLD(target_02207820, 0xf8, Vec);
-        v.y -= 0x70;
-        FLD(a, 0x5c, u32) = v.x;
-        FLD(a, 0x60, u32) = v.y;
+        MusicCallback callback = target_02207820[31];
+        callback.word[1] -= 0x70;
+        a->callback5C.word[0] = callback.word[0];
+        a->callback5C.word[1] = callback.word[1];
     }
-    p = self + 0x359c;
-    q = self + 0x370c;
-    r = self + 0x387c;
-    FLD(p, 0x20, u8) |= 0x80;
-    FLD(q, 0x20, u8) |= 0x80;
-    FLD(r, 0x20, u8) |= 0x80;
-    kind = FLD(self, 0x26c2, s16);
-    if (kind != 2 && kind != 3) {
+    p = &editor->widgets314C[3];
+    q = &editor->widgets314C[4];
+    r = &editor->widgets314C[5];
+    p->flags |= 0x80;
+    q->flags |= 0x80;
+    r->flags |= 0x80;
+    tool = editor->toolGroup.selected;
+    if (tool != NOTE_TOOL_SELECT && tool != NOTE_TOOL_MICROPHONE) {
         SETBIT0(p, m);
         SETBIT0(q, m);
         SETBIT0(r, m);

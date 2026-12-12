@@ -2,35 +2,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartCanvasScrollYPositive ov017_021ea2a8_usa_related_routine
 #define _s32_div_f target_020b3f68
-#define ApplySpriteOnce target_02005bbc
+#define PlaySoundOnce target_02005bbc
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ClampInt_021e4664 target_021e4664
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
 s32 _s32_div_f(s32, s32);
-void ApplySpriteOnce(void *, s32);
-void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void PlaySoundOnce(GraphicsSound *, s32);
+void ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
 void ClampInt_021e4664(s32 *, s32, s32);
 
-void StartCanvasScrollYPositive(void *arg0, void *arg1) {
-    s32 temp_r2;
-    s32 temp_r4;
-    u32 temp_r0;
+/* Press handler of a canvas scroll button (Y 1, down): while the
+ * button is held, sets scrollDirY, turns the canvas touch off, animates
+ * the button, starts the scroll sound (0xA7) unless it plays, and clamps
+ * targetScrollY so the shown part stays on the canvas: half of the
+ * canvas margin plus the shown height in canvas pixels
+ * (viewMaxHeight / zoomScale) on each side. */
+void StartCanvasScrollYPositive(GraphicsEditor *editor, GraphicsWidget *button) {
+    s32 half;
+    s32 canvasHeight;
+    u32 span;
 
-    if (((u32) (M2C_FIELD(arg1, u8 *, 0x21) << 0x19) >> 0x1F) == 0) {
+    if (button->held == 0) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x1DD78) = 1;
-    M2C_FIELD(arg0, s8 *, 0x1CDA0) = 0;
-    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, 0);
-    ApplySpriteOnce(arg0 + 0x2B7C, 0xA7);
-    temp_r4 = M2C_FIELD(arg0, s32 *, 0x1DD58);
-    temp_r0 = (temp_r4 - M2C_FIELD(arg0, s32 *, 0x1DD60)) + _s32_div_f(M2C_FIELD(arg0, s32 *, 0x1DDE0) << 0xC, M2C_FIELD(arg0, s32 *, 0x1DD98));
-    temp_r2 = (s32)temp_r0 / 2;
-    ClampInt_021e4664(arg0 + 0x1DD50, temp_r2, temp_r4 - (temp_r2));
+    editor->scrollDirY = 1;
+    editor->canvasTouchEnabled = 0;
+    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+    PlaySoundOnce(&editor->canvasScrollSound, 0xA7);
+    canvasHeight = editor->canvasHeight;
+    span = (canvasHeight - editor->imageHeight) + _s32_div_f(editor->viewMaxHeight << 12, editor->zoomScale);
+    half = (s32) span / 2;
+    ClampInt_021e4664(&editor->targetScrollY, half, canvasHeight - half);
 }

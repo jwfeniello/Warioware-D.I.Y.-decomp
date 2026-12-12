@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopySaveRecordWithChecksum main_0202d9d4_usa_m2c_abi_sweep_sp2p4_byte
+#define IsCreationBodyChecksumValid main_0202d9d4_usa_m2c_abi_sweep_sp2p4_byte
 #define GenerateRecordCodeChars main_0202dba0_usa_m2c_abi_sweep_sp2p4_natural
 #define FreeHeapLocked target_0200274c
 #define MemCopyAsm target_020956d8
@@ -25,7 +25,7 @@ s32 ByteChecksum();
 s32 GetSaveRecordSize();
 void * AllocWithFlags();
 
-s32 CopySaveRecordWithChecksum(M2C_UNK *arg0, void *arg1) {
+s32 IsCreationBodyChecksumValid(M2C_UNK *arg0, void *arg1) {
     s32 temp_r0;
     s32 var_r4;
     void *var_r5;

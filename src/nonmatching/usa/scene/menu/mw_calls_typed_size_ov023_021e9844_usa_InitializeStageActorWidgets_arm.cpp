@@ -2,7 +2,9 @@
 #define InitializeStageActorWidgets ov023_021e9844_usa_InitializeStageActorWidgets
 #define SetSpriteAnimParams target_020118bc
 #define AttachChildToVector_02010eb0 target_02010eb0
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadPaletteFromBuffer target_02007b0c
@@ -12,9 +14,11 @@
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
 #define InitStageActorWidget target_021ed56c
+#define gPlayMaxLives target_021a2c44
+#define gPlayTempo target_020c0b70
 #define SetAnimationIfChanged target_0200aa6c
-#define ApplySpriteIfEnabled target_02005b84
-#define SetSceneTrackPitch target_021e41c4
+#define PlaySoundIfEnabled target_02005b84
+#define SetPlayMusicTempo target_021e41c4
 #define PlaySoundEffect target_02005ba4
 #define SetTrackTempoAndPitch target_021e42ec
 #define UpdateAnimationTimer target_0200d814
@@ -37,12 +41,12 @@ struct Widget {
   u8 tail[112];
 };
 extern "C" {
-extern int target_021a2c44, target_020c0b70;
-extern u8 target_020c94f4[], target_021ee920[], target_021ee5e8[];
+extern int gPlayMaxLives, gPlayTempo;
+extern u8 gScreens[], target_021ee920[], target_021ee5e8[];
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
     SetAnimationIfChanged(void *, int), SetSpritePosition_021e920c(Widget *, short, short),
-    PlaySoundEffectAlt(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
-    SetSceneTrackPitch(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
+    PlaySoundEffectAlt(u8 *, int), PlaySoundIfEnabled(u8 *, int),
+    SetPlayMusicTempo(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
     ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), PlaySoundEffect(u8 *, int),
     SetTrackTempoAndPitch(u8 *, u8 *);
 }
@@ -57,7 +61,7 @@ int _s32_div_f(int, int);
 }
 extern "C" {
 extern u8 target_021f03f4[], target_021a0af8[], target_021eeb1c[],
-    target_021ee264[], target_021a0a6c[], target_021f0420[], target_021a0b70[],
+    target_021ee264[], gPalettes[], target_021f0420[], target_021a0b70[],
     target_021f0430[];
 void LoadTwoResources(void *), SetSceneLayerParams(void *, int, int),
     ApplyStageBackgroundCue(void *, int, void *, int),
@@ -85,30 +89,30 @@ extern "C" void InitializeStageActorWidgets(u8 *s) {
   (*(int *)(s + 0x45004)) = -1;
   (*(int *)(s + 0x45008)) = -1;
   PlaySoundEffectAlt(s + 0x46060, 1);
-  (*(int *)(target_020c94f4 + 0x10)) =
-      (int)((*(int *)(target_020c94f4 + 0x10)) | 2);
-  (*(int *)(target_020c94f4 + 0x138)) =
-      (int)((*(int *)(target_020c94f4 + 0x138)) | 2);
-  (*(int *)(target_020c94f4 + 0xC4)) = 0;
-  (*(int *)(target_020c94f4 + 0x118)) = 2;
-  (*(int *)(target_020c94f4 + 0x11C)) = 0x16;
-  (*(int *)(target_020c94f4 + 0x12C)) = 0;
-  (*(int *)(target_020c94f4 + 0x240)) = 2;
-  (*(int *)(target_020c94f4 + 0x244)) = 0x16;
-  (*(int *)(target_020c94f4 + 0x254)) = 0;
+  (*(int *)(gScreens + 0x10)) =
+      (int)((*(int *)(gScreens + 0x10)) | 2);
+  (*(int *)(gScreens + 0x138)) =
+      (int)((*(int *)(gScreens + 0x138)) | 2);
+  (*(int *)(gScreens + 0xC4)) = 0;
+  (*(int *)(gScreens + 0x118)) = 2;
+  (*(int *)(gScreens + 0x11C)) = 0x16;
+  (*(int *)(gScreens + 0x12C)) = 0;
+  (*(int *)(gScreens + 0x240)) = 2;
+  (*(int *)(gScreens + 0x244)) = 0x16;
+  (*(int *)(gScreens + 0x254)) = 0;
   LoadSceneResourceMemory(target_021a0b70, 0x10, target_02215d3c, 0, 1U);
   LoadSceneResourceMemory(target_021a0b70, 0x20, target_0221957c, 0, 1U);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + target_021a0a6c),
+  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes),
                   target_021f0440, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + target_021a0a6c),
+  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes),
                   target_021f0440, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + target_021a0a6c),
+  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                   target_021f0d50, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x28)) + target_021a0a6c),
+  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes),
                   target_021f0d50, 0);
-  **(short **)(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(0x14) + 4) = 0;
+  **(short **)(gPalettes + 12 * GetSpriteShapeSizeIndex(0x14) + 4) = 0;
 
-  **(short **)(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(0x24) + 4) = 0;
+  **(short **)(gPalettes + 12 * GetSpriteShapeSizeIndex(0x24) + 4) = 0;
   for (int i = 0; i < 3; i++) {
     u8 *w = s + 0x43344 + i * 368;
     SetSpriteAnimParams(w, *(int *)(s + 0x42314), *(int *)(s + 0x42318), 0);

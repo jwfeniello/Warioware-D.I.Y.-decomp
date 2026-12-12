@@ -7,9 +7,9 @@
 #define SetSelectionPromptLayout target_02038880
 #define ConfigurePromptPositions_0203822c target_0203822c
 #define AnimatePromptText target_0203956c
-#define SetSoundPatternColumnValue target_021f4d20
-#define SetSoundSlotParameter target_021f4ca0
-#define SetSoundSlotSelection target_021f4ce0
+#define SetSongTrackInstrument target_021f4d20
+#define SetSongTrackVolume target_021f4ca0
+#define SetSongTrackPan target_021f4ce0
 #define SetControlVisibility target_0200ea20
 #define SetControlPositionAndRefresh target_0200ef44
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
@@ -43,9 +43,9 @@ extern "C" void AnimatePromptText(void *, void *, s32);
 extern "C" void ResetInstrumentPickerSprites(void *);
 extern "C" void UploadDrumPreviewTiles(void *);
 extern "C" void MemCopyAsm(void *, void *, s32);
-extern "C" void SetSoundPatternColumnValue(void *, s32, s32);
-extern "C" void SetSoundSlotParameter(void *, s32, s32);
-extern "C" void SetSoundSlotSelection(void *, s32, s32);
+extern "C" void SetSongTrackInstrument(void *, s32, s32);
+extern "C" void SetSongTrackVolume(void *, s32, s32);
+extern "C" void SetSongTrackPan(void *, s32, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s32);
 extern "C" void SetAnimationIfChanged(void *, s32);
 extern "C" void SetControlVisibility(void *, s32);
@@ -109,8 +109,8 @@ extern "C" u8 target_0220ad1c[];
  * (SETTING_KIND 0, 1, 2). Lays out the selection prompt, shows the current
  * value, copies that setting from every pattern slot to the scene's table
  * (0x20a00, 0x20a18 or 0x20a30), backs up the song to 0x20a64, and passes
- * the value on (SetSoundPatternColumnValue, SetSoundSlotParameter or
- * SetSoundSlotSelection). Finally moves the widgets at 0xabec and 0xb114. */
+ * the value on (SetSongTrackInstrument, SetSongTrackVolume or
+ * SetSongTrackPan). Finally moves the widgets at 0xabec and 0xb114. */
 extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
 {
     /* pattern holding step 0x1c5f0 + 1 (0x1c5f0 counts steps across the song) */
@@ -141,7 +141,7 @@ extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
         if (TRACK == 4)
             UploadDrumPreviewTiles(scene + 0x25a8);
         COPYLOOP(0x20a00, MUSIC_PATTERN_INSTRUMENT_OFFSET);
-        SetSoundPatternColumnValue(scene, (u8)TRACK, v);
+        SetSongTrackInstrument(scene, (u8)TRACK, v);
         TAIL();
         if (F8(scene, 0x22459) == 0)
             ShowElementAtD4C(scene);
@@ -167,7 +167,7 @@ extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
             SetControlVisibility(scene + 0x1aebc, 0);
         }
         COPYLOOP(0x20a18, MUSIC_PATTERN_VOLUME_OFFSET);
-        SetSoundSlotParameter(scene, (u8)TRACK, (u8)F32(scene, 0x209f8));
+        SetSongTrackVolume(scene, (u8)TRACK, (u8)F32(scene, 0x209f8));
         TAIL();
         break;
     case 2:
@@ -212,7 +212,7 @@ extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
             }
         }
         COPYLOOP(0x20a30, MUSIC_PATTERN_PAN_OFFSET);
-        SetSoundSlotSelection(scene, (u8)TRACK, (u8)F32(scene, 0x209fc));
+        SetSongTrackPan(scene, (u8)TRACK, (u8)F32(scene, 0x209fc));
         TAIL();
         break;
     }

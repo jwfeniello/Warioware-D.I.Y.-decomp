@@ -1,142 +1,156 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadPresetRoundEntryC ov020_021e62c4_usa_m2c
-#define LoadPresetRoundEntryA ov020_021e5b2c_usa_m2c
-#define AdvanceRoundSpeedCounter ov020_021e57ac_usa_m2c
-#define LoadPresetRoundEntryB ov020_021e5ef8_usa_m2c
-#define LoadIntroductoryRoundEntry ov020_021e53e0_usa_m2c
-#define ClampInt_021e4fac target_021e4fac
+#define ApplyTempoRule48C ov020_021e62c4_usa_m2c
+#define ApplyTempoRule48A ov020_021e5b2c_usa_m2c
+#define ApplyTempoRulePerCycle ov020_021e57ac_usa_m2c
+#define ApplyTempoRule48B ov020_021e5ef8_usa_m2c
+#define ApplyTempoRule47 ov020_021e53e0_usa_m2c
+#define ClampInt target_021e4fac
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_play.h"
 
- ClampInt_021e4fac();
-extern s32 target_020c0b70;
+#define MIN_TEMPO 120
+#define MAX_TEMPO 240
 
-void LoadPresetRoundEntryC(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
-    if ((arg1 != 0) && (arg3 == 0)) {
-        if (arg4 == 1) {
-            target_020c0b70 += 0xA;
+void ClampInt(int *value, int min, int max);
+
+/* Tempo rule of a round set (the selectors call it with the round number
+ * gamesPlayed, the set size, the index in the set and the cycle = round /
+ * size):
+ * - the first game of every cycle after the first: +10 bpm in cycle 1,
+ *   +24 later;
+ * - games 4 and 8 of the first two cycles: +10 and the speed-up screen;
+ * - the last game of every cycle: the boss game, -20;
+ * - any other game from cycle 2 on: +4.
+ * The tempo stays within 120..240. The goto keeps the retail branch
+ * layout. */
+void ApplyTempoRule48C(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
+    if ((round != 0) && (index == 0)) {
+        if (cycle == 1) {
+            gPlayTempo += 10;
         } else {
-            target_020c0b70 += 0x18;
+            gPlayTempo += 24;
         }
     } else {
-        if ((arg3 != 4) && (arg3 != 8)) {
-            goto block_11;
+        if ((index != 4) && (index != 8)) {
+            goto last;
         }
-        if (arg4 <= 1U) {
-            M2C_FIELD(arg0, s8 *, 4) = 1;
-            target_020c0b70 += 0xA;
+        if (cycle <= 1U) {
+            list->speedUp = 1;
+            gPlayTempo += 10;
         } else {
-block_11:
-            if (arg3 == (arg2 - 1)) {
-                M2C_FIELD(arg0, s8 *, 5) = 1;
-                target_020c0b70 -= 0x14;
-            } else if ((s32) arg4 >= 2) {
-                target_020c0b70 += 4;
+last:
+            if (index == (count - 1)) {
+                list->boss = 1;
+                gPlayTempo -= 20;
+            } else if ((int) cycle >= 2) {
+                gPlayTempo += 4;
             }
         }
     }
-    ClampInt_021e4fac(&target_020c0b70, 0x78, 0xF0);
+    ClampInt(&gPlayTempo, MIN_TEMPO, MAX_TEMPO);
 }
 
-void LoadPresetRoundEntryA(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
-    if ((arg1 != 0) && (arg3 == 0)) {
-        if (arg4 == 1) {
-            target_020c0b70 += 0xA;
+/* The same rule as ApplyTempoRule48C. */
+void ApplyTempoRule48A(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
+    if ((round != 0) && (index == 0)) {
+        if (cycle == 1) {
+            gPlayTempo += 10;
         } else {
-            target_020c0b70 += 0x18;
+            gPlayTempo += 24;
         }
     } else {
-        if ((arg3 != 4) && (arg3 != 8)) {
-            goto block_11;
+        if ((index != 4) && (index != 8)) {
+            goto last;
         }
-        if (arg4 <= 1U) {
-            M2C_FIELD(arg0, s8 *, 4) = 1;
-            target_020c0b70 += 0xA;
+        if (cycle <= 1U) {
+            list->speedUp = 1;
+            gPlayTempo += 10;
         } else {
-block_11:
-            if (arg3 == (arg2 - 1)) {
-                M2C_FIELD(arg0, s8 *, 5) = 1;
-                target_020c0b70 -= 0x14;
-            } else if ((s32) arg4 >= 2) {
-                target_020c0b70 += 4;
+last:
+            if (index == (count - 1)) {
+                list->boss = 1;
+                gPlayTempo -= 20;
+            } else if ((int) cycle >= 2) {
+                gPlayTempo += 4;
             }
         }
     }
-    ClampInt_021e4fac(&target_020c0b70, 0x78, 0xF0);
+    ClampInt(&gPlayTempo, MIN_TEMPO, MAX_TEMPO);
 }
 
-void AdvanceRoundSpeedCounter(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
-    if ((arg1 != 0) && (arg3 == 0)) {
-        if ((s32) target_020c0b70 < 0xF0) {
-            M2C_FIELD(arg0, s8 *, 4) = 1;
+/* Tempo rule of a round set with a speed-up every cycle: the first game of
+ * every cycle after the first shows the speed-up screen (while the tempo
+ * is below 240) and adds 20 bpm in cycles 1 and 2, 30 later; the last
+ * game of a cycle is the boss game (no tempo change). Within 120..240. */
+void ApplyTempoRulePerCycle(PlayRoundList *list, unsigned round, int count, unsigned index, int cycle) {
+    if ((round != 0) && (index == 0)) {
+        if (gPlayTempo < MAX_TEMPO) {
+            list->speedUp = 1;
         }
-        if ((u32) (arg4 - 1) <= 1U) {
-            target_020c0b70 += 0x14;
+        if ((unsigned) (cycle - 1) <= 1U) {
+            gPlayTempo += 20;
         } else {
-            target_020c0b70 += 0x1E;
+            gPlayTempo += 30;
         }
-    } else if (arg3 == (arg2 - 1)) {
-        M2C_FIELD(arg0, s8 *, 5) = 1;
+    } else if (index == (count - 1)) {
+        list->boss = 1;
     }
-    ClampInt_021e4fac(&target_020c0b70, 0x78, 0xF0);
+    ClampInt(&gPlayTempo, MIN_TEMPO, MAX_TEMPO);
 }
 
-void LoadPresetRoundEntryB(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
-    if ((arg1 != 0) && (arg3 == 0)) {
-        if (arg4 == 1) {
-            target_020c0b70 += 0xA;
+/* The same rule as ApplyTempoRule48C. */
+void ApplyTempoRule48B(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
+    if ((round != 0) && (index == 0)) {
+        if (cycle == 1) {
+            gPlayTempo += 10;
         } else {
-            target_020c0b70 += 0x18;
+            gPlayTempo += 24;
         }
     } else {
-        if ((arg3 != 4) && (arg3 != 8)) {
-            goto block_11;
+        if ((index != 4) && (index != 8)) {
+            goto last;
         }
-        if (arg4 <= 1U) {
-            M2C_FIELD(arg0, s8 *, 4) = 1;
-            target_020c0b70 += 0xA;
+        if (cycle <= 1U) {
+            list->speedUp = 1;
+            gPlayTempo += 10;
         } else {
-block_11:
-            if (arg3 == (arg2 - 1)) {
-                M2C_FIELD(arg0, s8 *, 5) = 1;
-                target_020c0b70 -= 0x14;
-            } else if ((s32) arg4 >= 2) {
-                target_020c0b70 += 4;
+last:
+            if (index == (count - 1)) {
+                list->boss = 1;
+                gPlayTempo -= 20;
+            } else if ((int) cycle >= 2) {
+                gPlayTempo += 4;
             }
         }
     }
-    ClampInt_021e4fac(&target_020c0b70, 0x78, 0xF0);
+    ClampInt(&gPlayTempo, MIN_TEMPO, MAX_TEMPO);
 }
 
-void LoadIntroductoryRoundEntry(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
-    if ((arg1 != 0) && (arg3 == 0)) {
-        if (arg4 == 1) {
-            target_020c0b70 += 0xA;
+/* The rule of ApplyTempoRule48C with the speed-ups at games 4 and 7. */
+void ApplyTempoRule47(PlayRoundList *list, unsigned round, int count, unsigned index, unsigned cycle) {
+    if ((round != 0) && (index == 0)) {
+        if (cycle == 1) {
+            gPlayTempo += 10;
         } else {
-            target_020c0b70 += 0x18;
+            gPlayTempo += 24;
         }
     } else {
-        if ((arg3 != 4) && (arg3 != 7)) {
-            goto block_11;
+        if ((index != 4) && (index != 7)) {
+            goto last;
         }
-        if (arg4 <= 1U) {
-            M2C_FIELD(arg0, s8 *, 4) = 1;
-            target_020c0b70 += 0xA;
+        if (cycle <= 1U) {
+            list->speedUp = 1;
+            gPlayTempo += 10;
         } else {
-block_11:
-            if (arg3 == (arg2 - 1)) {
-                M2C_FIELD(arg0, s8 *, 5) = 1;
-                target_020c0b70 -= 0x14;
-            } else if ((s32) arg4 >= 2) {
-                target_020c0b70 += 4;
+last:
+            if (index == (count - 1)) {
+                list->boss = 1;
+                gPlayTempo -= 20;
+            } else if ((int) cycle >= 2) {
+                gPlayTempo += 4;
             }
         }
     }
-    ClampInt_021e4fac(&target_020c0b70, 0x78, 0xF0);
+    ClampInt(&gPlayTempo, MIN_TEMPO, MAX_TEMPO);
 }
-

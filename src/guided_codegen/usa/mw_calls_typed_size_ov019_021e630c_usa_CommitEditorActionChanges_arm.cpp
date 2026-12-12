@@ -4,15 +4,17 @@
 #define CallWriteRuleBits target_0202d684
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
+#define gNoCallback target_020bfc00
 #define PositionEditorPanel_0220421c target_0220421c
 #define SetAnimationActive target_0200ee2c
-#define CopyCurrentEditorCellData target_021fd558
+#define StoreEditingRule target_021fd558
 #define InvalidateEditorListItems target_021fc764
 #define ClearEditorControlsDirtyFlag target_022036c0
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtFrameCount target_02031458
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ReleaseHandle_0208c230 target_0208c230
 #define GetEditorModePanel target_022059e8
+#define gSaveManagerHigh target_021cad24
 #define StopSoundHandle_02005be0 target_02005be0
 #define SetAnimationCallback target_0200ee5c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
@@ -29,9 +31,17 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
-#define M2C_FIELD(ptr, t, k) (*(t)((u8 *)(ptr) + (k)))
+/* The edited game, read from data_021cad24 + 0xB2C as the retail
+ * relocation does (the same word as CurrentGame, 021cb850). */
+#define EDITED_GAME (*(s32 *)((u8 *)&gSaveManagerHigh + 0xB2C))
+#include "wwdiy/microgame_editor.h"
+#define SCENE ((MicrogameEditor *)editor)
+/* Byte offset of a MicrogameEditor member. objectInfoPanel is addressed as
+ * editor + offset in each call; &SCENE->objectInfoPanel compiles
+ * differently (the address is kept in a register). */
+#define SCENE_OFFSET(member) ((int)&((MicrogameEditor *)0)->member)
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 int StopSoundHandle_02005be0(u8 *, int);
 int SetAnimationActive(u8 *, int);
 int SetAnimationCallback(u8 *, int, MemberCallbackRecord);
@@ -39,17 +49,17 @@ int MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int);
 void WriteRuleBits(void *, int, int, int);
 int CallWriteRuleBits(void *, int, int, int);
 int ReadRuleBits(void *, int, int);
-int GetObjectAnimationByte16(int, int, int);
+int GetObjectArtFrameCount(int, int, int);
 int ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int);
 int ResetEditorIdleTimer(u8 *);
 int ReleaseHandle_0208c230(u8 *, int);
-extern int target_021cad24;
+extern int gSaveManagerHigh;
 int ClampUnsigned_021e389c(int, int, int);
 int SuspendEditorPanelControls(u8 *, u8 *);
 int InvalidateEditorListItems(u8 *);
 int AnimateEditorSlotControlMove(u8 *, int, int);
 int ClearEditorActionHighlights(u8 *);
-int CopyCurrentEditorCellData(u8 *);
+int StoreEditingRule(u8 *);
 int SetupActionPanelSlide(u8 *, u8 *);
 int SetupScrolledPanelSlideA(u8 *, u8 *);
 int GetEditorToolbarOffset(u8 *);
@@ -57,483 +67,426 @@ int ClearEditorControlsDirtyFlag(u8 *);
 int PositionEditorPanel_0220421c(u8 *, MemberCallbackRecord);
 u8 *GetEditorModePanel(u8 *);
 }
+/* The editing fields of MicrogameEditor (0x2B730-0x2B835), seen from
+ * editor + 0x2B000. The retail code addresses them from that base; going
+ * through MicrogameEditor compiles differently. Names follow
+ * wwdiy/microgame_editor.h; the header's pads are named here after their
+ * use in this function. */
 struct EditorActionState {
-  u8 gap177968[1840];
-  s32 mode;
-  u8 gap178024[52];
-  s32 objectIndex;
-  u8 gap178152[124];
-  s32 recordIndex;
-  s32 actionRecordIndex;
-  u8 selectionFlag;
-  u8 gap178164[3];
-  s32 f178164;
-  s32 option;
-  s32 choice;
-  s16 savedLeft;
+  u8 gap0[0x730];
+  s32 state;                /* 0x2B730 state.current */
+  u8 gap734[0x768 - 0x734];
+  s32 object;               /* 0x2B768 */
+  u8 gap76C[0x7E8 - 0x76C];
+  s32 conditionIndex;       /* 0x2B7E8 */
+  s32 actionIndex;          /* 0x2B7EC */
+  u8 newRule;      /* 0x2B7F0 */
+  u8 gap7F1[3];
+  s32 previewArt;         /* 0x2B7F4 */
+  s32 option;               /* 0x2B7F8 */
+  s32 artSpeed;               /* 0x2B7FC */
+  s16 savedLeft;            /* 0x2B800 savedArea */
   s16 savedTop;
   s16 savedRight;
   s16 savedBottom;
-  u8 gap178188[4];
-  s32 selectedX;
-  s32 selectedY;
-  s32 selectedObject;
-  s32 selectedItem;
-  s32 f178204;
-  s32 selectedChoice;
-  u8 gap178222[10];
-  s16 left;
-  s16 top;
-  s16 right;
-  s16 bottom;
+  u8 gap808[4];             /* 0x2B808 item */
+  s32 pickedKind;           /* 0x2B80C pickedOption: the kind picked in a grid (stored + 1) or another option */
+  s32 pickedValue;          /* 0x2B810 pickedValue: the value picked for most arguments */
+  s32 chosenObject;         /* 0x2B814 */
+  s32 chosenArt;            /* 0x2B818 */
+  s32 angle;                /* 0x2B81C */
+  s32 chosenSpeed;         /* 0x2B820 chosenSpeed */
+  u8 gap824[0x82E - 0x824];
+  s16 areaLeft;             /* 0x2B82E */
+  s16 areaTop;
+  s16 areaRight;
+  s16 areaBottom;
 };
+#define ED ((EditorActionState *)(editor + 0x2b000))
 
+/* The OK button of a set-up panel. First it closes the panel the way the
+ * state needs (the list views suspend their controls; the edit states
+ * 12, 28, 63 and 68 slide the mode panel back; others slide the action
+ * panel), stops sound29E0 and deactivates sceneControlC84. Then it writes
+ * the values picked on the panel into the copy of the rule being edited
+ * (editingRule, or editingWinGroup in states 66 and 67) with
+ * WriteRuleBits(entry, first bit, bit count, value); the bit fields are
+ * those of DecodeMicrogameRulesAndInitializeObjects. Where a changed value
+ * matters it sets actionChanged. States 12, 63 and 68, and 28 when
+ * newRule is clear, store the edited copies back into the game
+ * (StoreEditingRule). Finally it slides previewPanel to y 147 in
+ * most states (12, 28, 63 and 68 also redraw the list items),
+ * deactivates toolbar controls 13 and 14 (and 16-18 after states 12, 28,
+ * 63 and 68), slides objectInfoPanel off the right edge after an object
+ * argument, and resets the idle timer. State 3 also makes the chosen art
+ * the art the preview draws (previewArt). */
 extern "C" void CommitEditorActionChanges(u8 *editor,
-                                                             u8 *panel) {
-  s32 temp_r0;
-  s32 recordIndex;
-  s32 temp_r0_4;
-  s32 temp_r0_5;
-  s32 temp_r0_6;
-  s32 temp_r2;
+                                          u8 *panel) {
+  s32 state;
+  s32 conditionIndex;
+  s32 state2;
+  s32 state3;
+  s32 state4;
   s32 actionOffset;
   s32 mode;
-  u8 *optionData;
+  u8 *winGroup;
   u8 *nextControl;
-  u8 *actionRecords;
-  u8 *record;
+  u8 *actions;
+  u8 *condition;
 
-  temp_r0 = ((EditorActionState *)(editor + 0x2b000))->mode;
-  switch (temp_r0) {
-  case 0x41:
-  case 0xD:
+  state = ED->state;
+  switch (state) {
+  case EDITOR_WIN_CONDITION:
+  case EDITOR_RULE_ITEM:
     SuspendEditorPanelControls(editor, panel);
     break;
   case 0x1D:
-    M2C_FIELD(editor, u8 *, 0x58) = (u8)(M2C_FIELD(editor, u8 *, 0x58) | 0x80);
+    SCENE->control.flags = (u8)(SCENE->control.flags | CONTROL_BUSY);
     break;
-  case 0x44:
-  case 0x3F:
-  case 0x1C:
+  case EDITOR_EDIT_WIN_CONDITION:
+  case EDITOR_EDIT_ACTION:
+  case EDITOR_EDIT_CONDITION:
   case 0xC:
     ActivateButtonAndPlaySound(editor, panel, 0, 1, 0);
-    M2C_FIELD(editor, u8 *, 0x58) = (u8)(M2C_FIELD(editor, u8 *, 0x58) | 0x80);
+    SCENE->control.flags = (u8)(SCENE->control.flags | CONTROL_BUSY);
     SetupScrolledPanelSlideA(editor, GetEditorModePanel(editor));
     break;
   default:
     ActivateButtonAndPlaySound(editor, panel, 0, 1, 0);
-    M2C_FIELD(editor, u8 *, 0x58) = (u8)(M2C_FIELD(editor, u8 *, 0x58) | 0x80);
+    SCENE->control.flags = (u8)(SCENE->control.flags | CONTROL_BUSY);
     nextControl = GetEditorModePanel(editor);
     if (nextControl != 0) {
       SetupActionPanelSlide(editor, nextControl);
     }
     break;
   }
-  StopSoundHandle_02005be0(editor + 0x29E0, 0);
-  SetAnimationActive(editor + 0xC84, 0);
-  mode = ((EditorActionState *)(editor + 0x2b000))->mode;
-  actionOffset =
-      ((EditorActionState *)(editor + 0x2b000))->actionRecordIndex * 0xC;
-  recordIndex = ((EditorActionState *)(editor + 0x2b000))->recordIndex;
-  record = editor + 0x2B770 + (recordIndex * 8);
-  actionRecords = editor + 0x2B7A0;
-  optionData = editor + 0x2B848;
+  StopSoundHandle_02005be0(SCENE->sound29E0, 0);
+  SetAnimationActive((u8 *)&SCENE->sceneControlC84, 0);
+  mode = ED->state;
+  actionOffset = ED->actionIndex * 0xC;
+  conditionIndex = ED->conditionIndex;
+  condition = (u8 *)&SCENE->editingRule.conditions[conditionIndex];
+  actions = (u8 *)SCENE->editingRule.actions;
+  winGroup = (u8 *)&SCENE->editingWinGroup;
   switch (mode) {
   default:
     break;
   case 0x3:
-    WriteRuleBits(actionRecords + actionOffset, 0xC, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedItem);
-    ((EditorActionState *)(editor + 0x2b000))->f178164 =
-        (s32)((EditorActionState *)(editor + 0x2b000))->selectedItem;
-    if (GetObjectAnimationByte16(
-            M2C_FIELD(&target_021cad24, s32 *, 0xB2C),
-            ((EditorActionState *)(editor + 0x2b000))->objectIndex,
-            ((EditorActionState *)(editor + 0x2b000))->selectedItem) == 1) {
+    WriteRuleBits(actions + actionOffset, 0xC, 8, ED->chosenArt);
+    ED->previewArt =
+        (s32)ED->chosenArt;
+    /* State 3 falls into the code of state 4 when the art test passes:
+     * the case label sits inside the if, as the retail code is laid out.
+     * Both write the option and artSpeed, step to the next action and make
+     * it kind 7. */
+    if (GetObjectArtFrameCount(EDITED_GAME, ED->object, ED->chosenArt) == 1) {
     case 0x4: {
       WriteRuleBits(
-          (editor + 0x2b7a0 +
-           (((EditorActionState *)(editor + 0x2b000))->actionRecordIndex) * 12),
-          20, 8, ((EditorActionState *)(editor + 0x2b000))->option);
-      EditorActionState *state = (EditorActionState *)(editor + 0x2b000);
-      int current =
-          ((EditorActionState *)(editor + 0x2b000))->actionRecordIndex;
-      u8 *record = editor + 0x2b7a0 + current * 12;
-      int value = ((EditorActionState *)(editor + 0x2b000))->choice;
-      WriteRuleBits(record, 28, 8,
-                      (state->actionRecordIndex = current + 1, value));
+          (editor + SCENE_OFFSET(editingRule.actions) +
+           (ED->actionIndex) * 12),
+          20, 8, ED->option);
+      EditorActionState *view = ED;
+      int current = ED->actionIndex;
+      u8 *action = editor + SCENE_OFFSET(editingRule.actions) + current * 12;
+      int value = ED->artSpeed;
+      WriteRuleBits(action, 28, 8,
+                      (view->actionIndex = current + 1, value));
       WriteRuleBits(
-          (editor + 0x2b7a0 +
-           (((EditorActionState *)(editor + 0x2b000))->actionRecordIndex) * 12),
+          (editor + SCENE_OFFSET(editingRule.actions) +
+           (ED->actionIndex) * 12),
           0, 4, 7);
     }
     }
     break;
   case 0x6:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 7, 3), 0,
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 7, 3), 0,
                         1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 7, 3,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 7, 3, ED->pickedValue);
     break;
   case 0x5:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 4, 3), 0,
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 4, 3), 0,
                         1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 4, 3,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 4, 3, ED->pickedValue);
     break;
   case 0x7:
-    WriteRuleBits(actionRecords + actionOffset, 0xA, 3,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 0xA, 3, ED->pickedValue);
     break;
   case 0x8:
   case 0x9:
   case 0xB:
-    CallWriteRuleBits(actionRecords + actionOffset, 0x11, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->left);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x1B, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->top);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x25, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->right);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x2F, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->bottom);
-    ((EditorActionState *)(editor + 0x2b000))->savedLeft =
-        (s16)((EditorActionState *)(editor + 0x2b000))->left;
-    ((EditorActionState *)(editor + 0x2b000))->savedTop =
-        (s16)((EditorActionState *)(editor + 0x2b000))->top;
-    ((EditorActionState *)(editor + 0x2b000))->savedRight =
-        (s16)((EditorActionState *)(editor + 0x2b000))->right;
-    ((EditorActionState *)(editor + 0x2b000))->savedBottom =
-        (s16)((EditorActionState *)(editor + 0x2b000))->bottom;
+    CallWriteRuleBits(actions + actionOffset, 0x11, 0xA, ED->areaLeft);
+    CallWriteRuleBits(actions + actionOffset, 0x1B, 0xA, ED->areaTop);
+    CallWriteRuleBits(actions + actionOffset, 0x25, 0xA, ED->areaRight);
+    CallWriteRuleBits(actions + actionOffset, 0x2F, 0xA, ED->areaBottom);
+    ED->savedLeft =
+        (s16)ED->areaLeft;
+    ED->savedTop =
+        (s16)ED->areaTop;
+    ED->savedRight =
+        (s16)ED->areaRight;
+    ED->savedBottom =
+        (s16)ED->areaBottom;
     break;
   case 0xA:
-    WriteRuleBits(actionRecords + actionOffset, 0xD, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedObject);
+    WriteRuleBits(actions + actionOffset, 0xD, 4, ED->chosenObject);
     break;
   case 0xC:
-    CopyCurrentEditorCellData(editor);
+    StoreEditingRule(editor);
     break;
   case 0xE:
-    if ((((EditorActionState *)(editor + 0x2b000))->selectedX + 1) !=
-        ClampUnsigned_021e389c(ReadRuleBits(record, 0, 4), 0, 6)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if ((ED->pickedKind + 1) !=
+        ClampUnsigned_021e389c(ReadRuleBits(condition, 0, 4), 0, 6)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(record, 0, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedX + 1);
+    WriteRuleBits(condition, 0, 4, ED->pickedKind + 1);
     break;
   case 0xF:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(record, 4, 2), 0, 1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(condition, 4, 2), 0, 1)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(record, 4, 2,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(condition, 4, 2, ED->pickedValue);
     break;
   case 0x10:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(record, 4, 8), 0, 1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(condition, 4, 8), 0, 1)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(record, 4, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(condition, 4, 8, ED->pickedValue);
     break;
   case 0x11:
-    CallWriteRuleBits(record, 0xC, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->left);
-    CallWriteRuleBits(record, 0x14, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->right);
+    CallWriteRuleBits(condition, 0xC, 8, ED->areaLeft);
+    CallWriteRuleBits(condition, 0x14, 8, ED->areaRight);
     break;
   case 0x12:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(record, 4, 2), 0, 1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(condition, 4, 2), 0, 1)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(record, 4, 2,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(condition, 4, 2, ED->pickedValue);
     break;
   case 0x13:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(record, 0x32, 2), 0, 1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(condition, 0x32, 2), 0, 1)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(record, 0x32, 2,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(condition, 0x32, 2, ED->pickedValue);
     break;
   case 0x14:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(record, 0x32, 2), 0, 1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(condition, 0x32, 2), 0, 1)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(record, 0x32, 2,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(condition, 0x32, 2, ED->pickedValue);
     break;
   case 0x15:
-    WriteRuleBits(record, 6, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedObject);
+    WriteRuleBits(condition, 6, 4, ED->chosenObject);
     break;
   case 0x16:
-    CallWriteRuleBits(record, 0xA, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->left);
-    CallWriteRuleBits(record, 0x14, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->top);
-    CallWriteRuleBits(record, 0x1E, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->right);
-    CallWriteRuleBits(record, 0x28, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->bottom);
+    CallWriteRuleBits(condition, 0xA, 0xA, ED->areaLeft);
+    CallWriteRuleBits(condition, 0x14, 0xA, ED->areaTop);
+    CallWriteRuleBits(condition, 0x1E, 0xA, ED->areaRight);
+    CallWriteRuleBits(condition, 0x28, 0xA, ED->areaBottom);
     break;
   case 0x17:
-    WriteRuleBits(record, 0xC, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedObject);
+    WriteRuleBits(condition, 0xC, 4, ED->chosenObject);
     break;
   case 0x18:
-    WriteRuleBits(record, 0x10, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(condition, 0x10, 8, ED->pickedValue);
     break;
   case 0x19:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(record, 4, 8), 0, 1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(condition, 4, 8), 0, 1)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(record, 4, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(condition, 4, 8, ED->pickedValue);
     break;
   case 0x1A:
-    WriteRuleBits(record, 0xC, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedItem);
+    WriteRuleBits(condition, 0xC, 8, ED->chosenArt);
     break;
   case 0x1B:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedX !=
-        ClampUnsigned_021e389c(ReadRuleBits(record, 4, 8), 0, 5)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if (ED->pickedKind !=
+        ClampUnsigned_021e389c(ReadRuleBits(condition, 4, 8), 0, 5)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(record, 4, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedX);
+    WriteRuleBits(condition, 4, 8, ED->pickedKind);
     break;
   case 0x1C:
-    ((EditorActionState *)(editor + 0x2b000))->actionRecordIndex = 0;
-    if (((EditorActionState *)(editor + 0x2b000))->selectionFlag == 0) {
-      CopyCurrentEditorCellData(editor);
+    ED->actionIndex = 0;
+    if (ED->newRule == 0) {
+      StoreEditingRule(editor);
     }
     break;
   case 0x1E:
-    if ((((EditorActionState *)(editor + 0x2b000))->selectedX + 1) !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 0, 4), 0,
+    if ((ED->pickedKind + 1) !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 0, 4), 0,
                         7)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 0, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedX + 1);
+    WriteRuleBits(actions + actionOffset, 0, 4, ED->pickedKind + 1);
     break;
   case 0x1F:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedX !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 4, 4), 0,
+    if (ED->pickedKind !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 4, 4), 0,
                         5)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 4, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedX);
+    WriteRuleBits(actions + actionOffset, 4, 4, ED->pickedKind);
     break;
   case 0x20:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 8, 2), 0,
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 8, 2), 0,
                         1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 8, 2,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 8, 2, ED->pickedValue);
     break;
   case 0x21:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 0xA, 2),
-                        0, 1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 0xA, 2), 0, 1)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 0xA, 2,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 0xA, 2, ED->pickedValue);
     break;
   case 0x22:
-    CallWriteRuleBits(actionRecords + actionOffset, 0x10, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->left);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x1A, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->top);
+    CallWriteRuleBits(actions + actionOffset, 0x10, 0xA, ED->areaLeft);
+    CallWriteRuleBits(actions + actionOffset, 0x1A, 0xA, ED->areaTop);
     break;
   case 0x23:
-    WriteRuleBits(actionRecords + actionOffset, 0xC, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedObject);
+    WriteRuleBits(actions + actionOffset, 0xC, 4, ED->chosenObject);
     break;
   case 0x24:
-    CallWriteRuleBits(actionRecords + actionOffset, 0x10, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->left);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x1A, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->top);
+    CallWriteRuleBits(actions + actionOffset, 0x10, 0xA, ED->areaLeft);
+    CallWriteRuleBits(actions + actionOffset, 0x1A, 0xA, ED->areaTop);
     break;
   case 0x25:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 0x24, 2),
-                        0, 2)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 0x24, 2), 0, 2)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 0x24, 2,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 0x24, 2, ED->pickedValue);
     break;
   case 0x26:
-    CallWriteRuleBits(actionRecords + actionOffset, 0x26, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->left);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x30, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->top);
+    CallWriteRuleBits(actions + actionOffset, 0x26, 0xA, ED->areaLeft);
+    CallWriteRuleBits(actions + actionOffset, 0x30, 0xA, ED->areaTop);
     break;
   case 0x27:
-    WriteRuleBits(actionRecords + actionOffset, 0x3A, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->f178204);
+    WriteRuleBits(actions + actionOffset, 0x3A, 4, ED->angle);
     break;
   case 0x28:
-    WriteRuleBits(actionRecords + actionOffset, 0x3E, 3,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedChoice);
+    WriteRuleBits(actions + actionOffset, 0x3E, 3, ED->chosenSpeed);
     break;
   case 0x29:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 8, 4), 0,
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 8, 4), 0,
                         1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 8, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 8, 4, ED->pickedValue);
     break;
   case 0x2A:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 0xC, 3),
-                        0, 1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 0xC, 3), 0, 1)) {
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 0xC, 3,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 0xC, 3, ED->pickedValue);
     break;
   case 0x2B:
-    WriteRuleBits(actionRecords + actionOffset, 0xF, 3,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 0xF, 3, ED->pickedValue);
     break;
   case 0x2C:
   case 0x2D:
   case 0x2F:
-    CallWriteRuleBits(actionRecords + actionOffset, 0x16, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->left);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x20, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->top);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x2A, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->right);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x34, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->bottom);
+    CallWriteRuleBits(actions + actionOffset, 0x16, 0xA, ED->areaLeft);
+    CallWriteRuleBits(actions + actionOffset, 0x20, 0xA, ED->areaTop);
+    CallWriteRuleBits(actions + actionOffset, 0x2A, 0xA, ED->areaRight);
+    CallWriteRuleBits(actions + actionOffset, 0x34, 0xA, ED->areaBottom);
     break;
   case 0x2E:
-    WriteRuleBits(actionRecords + actionOffset, 0x12, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedObject);
+    WriteRuleBits(actions + actionOffset, 0x12, 4, ED->chosenObject);
     break;
   case 0x30:
-    WriteRuleBits(actionRecords + actionOffset, 8, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedObject);
+    WriteRuleBits(actions + actionOffset, 8, 4, ED->chosenObject);
     break;
   case 0x31:
-    WriteRuleBits(actionRecords + actionOffset, 8, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedX);
+    WriteRuleBits(actions + actionOffset, 8, 4, ED->pickedKind);
     break;
   case 0x32:
-    WriteRuleBits(actionRecords + actionOffset, 0xC, 3,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 0xC, 3, ED->pickedValue);
     break;
   case 0x33:
-    CallWriteRuleBits(actionRecords + actionOffset, 0xF, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->left);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x19, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->top);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x23, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->right);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x2D, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->bottom);
+    CallWriteRuleBits(actions + actionOffset, 0xF, 0xA, ED->areaLeft);
+    CallWriteRuleBits(actions + actionOffset, 0x19, 0xA, ED->areaTop);
+    CallWriteRuleBits(actions + actionOffset, 0x23, 0xA, ED->areaRight);
+    CallWriteRuleBits(actions + actionOffset, 0x2D, 0xA, ED->areaBottom);
     break;
   case 0x34:
-    WriteRuleBits(actionRecords + actionOffset, 0x37, 3,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedChoice);
+    WriteRuleBits(actions + actionOffset, 0x37, 3, ED->chosenSpeed);
     break;
   case 0x35:
-    WriteRuleBits(actionRecords + actionOffset, 8, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedObject);
+    WriteRuleBits(actions + actionOffset, 8, 4, ED->chosenObject);
     break;
   case 0x36:
-    CallWriteRuleBits(actionRecords + actionOffset, 0xC, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->left);
-    CallWriteRuleBits(actionRecords + actionOffset, 0x16, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->top);
+    CallWriteRuleBits(actions + actionOffset, 0xC, 0xA, ED->areaLeft);
+    CallWriteRuleBits(actions + actionOffset, 0x16, 0xA, ED->areaTop);
     break;
   case 0x37:
-    WriteRuleBits(actionRecords + actionOffset, 0x20, 0xA,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedChoice);
+    WriteRuleBits(actions + actionOffset, 0x20, 0xA, ED->chosenSpeed);
     break;
   case 0x38:
-    WriteRuleBits(actionRecords + actionOffset, 4, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 4, 8, ED->pickedValue);
     break;
   case 0x39:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedY !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 4, 8), 0,
+    if (ED->pickedValue !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 4, 8), 0,
                         1)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 4, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY);
+    WriteRuleBits(actions + actionOffset, 4, 8, ED->pickedValue);
     break;
   case 0x3A:
-    WriteRuleBits(actionRecords + actionOffset, 0xC, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedItem);
-    if (GetObjectAnimationByte16(
-            M2C_FIELD(&target_021cad24, s32 *, 0xB2C),
-            ((EditorActionState *)(editor + 0x2b000))->objectIndex,
-            ((EditorActionState *)(editor + 0x2b000))->selectedItem) == 1) {
+    WriteRuleBits(actions + actionOffset, 0xC, 8, ED->chosenArt);
+    if (GetObjectArtFrameCount(EDITED_GAME, ED->object, ED->chosenArt) == 1) {
     case 0x3B:
-      WriteRuleBits(actionRecords + actionOffset, 0x14, 8,
-                      ((EditorActionState *)(editor + 0x2b000))->option);
-      WriteRuleBits(actionRecords + actionOffset, 0x1C, 8,
-                      ((EditorActionState *)(editor + 0x2b000))->choice);
+      WriteRuleBits(actions + actionOffset, 0x14, 8, ED->option);
+      WriteRuleBits(actions + actionOffset, 0x1C, 8, ED->artSpeed);
     }
     break;
   case 0x3C:
-    if (((EditorActionState *)(editor + 0x2b000))->selectedX !=
-        ClampUnsigned_021e389c(ReadRuleBits(actionRecords + actionOffset, 4, 8), 0,
+    if (ED->pickedKind !=
+        ClampUnsigned_021e389c(ReadRuleBits(actions + actionOffset, 4, 8), 0,
                         7)) {
-      M2C_FIELD(editor, s8 *, 0x2B7F2) = 1;
+      SCENE->actionChanged = 1;
     }
-    WriteRuleBits(actionRecords + actionOffset, 4, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedX);
+    WriteRuleBits(actions + actionOffset, 4, 8, ED->pickedKind);
     break;
   case 0x3D:
-    WriteRuleBits(actionRecords + actionOffset, 0xC, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedX);
+    WriteRuleBits(actions + actionOffset, 0xC, 8, ED->pickedKind);
     break;
   case 0x3E:
-    WriteRuleBits(actionRecords + actionOffset, 4, 8,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedX);
+    WriteRuleBits(actions + actionOffset, 4, 8, ED->pickedKind);
     break;
   case 0x3F:
-    CopyCurrentEditorCellData(editor);
+    StoreEditingRule(editor);
     break;
   case 0x44:
-    CopyCurrentEditorCellData(editor);
+    StoreEditingRule(editor);
     break;
   case 0x42:
-    WriteRuleBits(optionData + recordIndex, 4, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedObject);
+    WriteRuleBits(winGroup + conditionIndex, 4, 4, ED->chosenObject);
     break;
   case 0x43:
-    WriteRuleBits(optionData + recordIndex, 0, 4,
-                    ((EditorActionState *)(editor + 0x2b000))->selectedY + 1);
+    WriteRuleBits(winGroup + conditionIndex, 0, 4, ED->pickedValue + 1);
     break;
   }
-  temp_r0_4 = ((EditorActionState *)(editor + 0x2b000))->mode;
-  switch (temp_r0_4) {
+  state2 = ED->state;
+  switch (state2) {
   default:
     break;
   case 0x4:
@@ -579,62 +532,62 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
   case 0x3D:
   case 0x3E:
   case 0x43:
-    PositionEditorPanel_0220421c(editor, target_020bfc00);
+    PositionEditorPanel_0220421c(editor, gNoCallback);
     break;
   case 0x3:
   case 0x3A:
-    PositionEditorPanel_0220421c(editor, target_020bfc00);
+    PositionEditorPanel_0220421c(editor, gNoCallback);
     break;
   case 0x5:
-    PositionEditorPanel_0220421c(editor, target_020bfc00);
+    PositionEditorPanel_0220421c(editor, gNoCallback);
     break;
   case 0x6:
-    PositionEditorPanel_0220421c(editor, target_020bfc00);
+    PositionEditorPanel_0220421c(editor, gNoCallback);
     break;
   case 0xC:
   case 0x3F:
-    PositionEditorPanel_0220421c(editor, target_020bfc00);
+    PositionEditorPanel_0220421c(editor, gNoCallback);
     ClearEditorActionHighlights(editor);
     ClearEditorControlsDirtyFlag(editor);
     InvalidateEditorListItems(editor);
-    ReleaseHandle_0208c230(editor + 0x29E8, 8);
+    ReleaseHandle_0208c230(SCENE->sound29E8, 8);
     break;
   case 0x44:
-    PositionEditorPanel_0220421c(editor, target_020bfc00);
+    PositionEditorPanel_0220421c(editor, gNoCallback);
     ClearEditorControlsDirtyFlag(editor);
     InvalidateEditorListItems(editor);
     break;
   case 0x1C:
-    PositionEditorPanel_0220421c(editor, target_020bfc00);
+    PositionEditorPanel_0220421c(editor, gNoCallback);
     InvalidateEditorListItems(editor);
-    if (((EditorActionState *)(editor + 0x2b000))->selectionFlag == 0) {
+    if (ED->newRule == 0) {
       ClearEditorControlsDirtyFlag(editor);
-      M2C_FIELD(editor, u8 *, 0xF0BC) =
-          (u8)(M2C_FIELD(editor, u8 *, 0xF0BC) & ~1);
+      SCENE->controlsEDB0[2].inputFlags =
+          (u8)(SCENE->controlsEDB0[2].inputFlags & ~CONTROL_ENABLED);
       AnimateEditorSlotControlMove(editor, 1, 3);
-      M2C_FIELD(editor, u8 *, 0xEF4C) =
-          (u8)(M2C_FIELD(editor, u8 *, 0xEF4C) & ~1);
-      ReleaseHandle_0208c230(editor + 0x29E8, 8);
+      SCENE->controlsEDB0[1].inputFlags =
+          (u8)(SCENE->controlsEDB0[1].inputFlags & ~CONTROL_ENABLED);
+      ReleaseHandle_0208c230(SCENE->sound29E8, 8);
     }
     break;
   case 0xF:
-    PositionEditorPanel_0220421c(editor, target_020bfc00);
+    PositionEditorPanel_0220421c(editor, gNoCallback);
     break;
   }
-  temp_r0_5 = ((EditorActionState *)(editor + 0x2b000))->mode;
-  switch (temp_r0_5) {
+  state3 = ED->state;
+  switch (state3) {
   case 12:
   case 28:
   case 63:
   case 68:
-    SetAnimationActive(editor + 0x41C8, 0);
-    SetAnimationActive(editor + 0x4338, 0);
-    SetAnimationActive(editor + 0x44A8, 0);
+    SetAnimationActive((u8 *)&SCENE->controls2AC8[16], 0);
+    SetAnimationActive((u8 *)&SCENE->controls2AC8[17], 0);
+    SetAnimationActive((u8 *)&SCENE->controls2AC8[18], 0);
   }
-  SetAnimationActive(editor + 0x3D78, 0);
-  SetAnimationActive(editor + 0x3EE8, 0);
-  temp_r0_6 = ((EditorActionState *)(editor + 0x2b000))->mode;
-  switch (temp_r0_6) {
+  SetAnimationActive((u8 *)&SCENE->controls2AC8[13], 0);
+  SetAnimationActive((u8 *)&SCENE->controls2AC8[14], 0);
+  state4 = ED->state;
+  switch (state4) {
   case 46:
   case 0x15:
   case 0x17:
@@ -644,8 +597,8 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
   case 0x30:
   case 0x23:
   case 0xA:
-    MoveWidgetToAbsolutePositionAlt(editor + 0xD8D0, 0x100, GetEditorToolbarOffset(editor), 8, 4);
-    SetAnimationCallback(editor + 0xD8D0, 0, target_020bfc00);
+    MoveWidgetToAbsolutePositionAlt(editor + SCENE_OFFSET(objectInfoPanel), 0x100, GetEditorToolbarOffset(editor), 8, 4);
+    SetAnimationCallback(editor + SCENE_OFFSET(objectInfoPanel), 0, gNoCallback);
     break;
   }
   ResetEditorIdleTimer(editor);

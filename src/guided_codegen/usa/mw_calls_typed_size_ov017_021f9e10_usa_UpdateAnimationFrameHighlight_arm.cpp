@@ -1,31 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateAnimationFrameHighlight ov017_021f9e10_usa_UpdateAnimationFrameHighlight
-#define SetSpriteAnimationIndex target_0200aa2c
-#define GetObjectAnimationByte16 target_02031458
+#define gGraphicsSelectorObject target_021a2ba4
 #define DynamicCast target_020b6384
+#define SetSpriteAnimationIndex target_0200aa2c
+#define gSaveManagerHigh target_021cad24
+#define GetObjectArtFrameCount target_02031458
 #define DrawObjectFrameTilePreview target_021fe128
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern int target_021a2ba4;
-extern u8 target_021cad24[], target_020c0544[], target_020c0588[];
-int GetObjectAnimationByte16(void *, int, int);
-u8 *DynamicCast(u8 *, void *, void *, int);
-void DrawObjectFrameTilePreview(u8 *, u8 *, int, int, int), SetSpriteAnimationIndex(u8 *, short);
+extern int gGraphicsSelectorObject; /* object of the animation selector */
+extern GraphicsAppState gSaveManagerHigh;
+extern u8 target_020c0544[], target_020c0588[]; /* type descriptors for DynamicCast */
+int GetObjectArtFrameCount(void *, int, int); /* frame count of an animation */
+GraphicsWidget *DynamicCast(GraphicsWidget *, void *, void *, int);
+void DrawObjectFrameTilePreview(GraphicsWidget *, GraphicsSurface *, int, int, int),
+    SetSpriteAnimationIndex(u8 *, short);
 }
 
-extern "C" void UpdateAnimationFrameHighlight(u8 *scene,
-                                                                 u8 *widget) {
-  unsigned anim = widget[0xbc];
-  int frames = GetObjectAnimationByte16(*(void **)(target_021cad24 + 0xb2c),
-                               target_021a2ba4, anim);
-  int frame = (*(unsigned *)(widget + 0x24) >> 12) % frames;
+#define FRAMES_PER_ANIMATION 4
+#define ICON_FRAME 0x86         /* + i: frame i exists */
+#define ICON_SHOWN_FRAME 0x8a   /* + i: frame i is the one shown */
+#define ICON_NO_FRAME 0x8e      /* + i: no frame i */
+
+/* Animation callback (table entry 103) of an animation preview widget
+ * (id = animation): picks the frame for the widget's animation time
+ * (timer >> 12, modulo the frame count), draws it into
+ * animationPreviews[animation] and sets the four frame marks of the
+ * animation: one per existing frame, a blank for the missing ones and
+ * the shown frame highlighted. */
+extern "C" void UpdateAnimationFrameHighlight(GraphicsObjectMenu *menu,
+                                                                 GraphicsWidget *widget) {
+  unsigned animation = widget->id;
+  int frames = GetObjectArtFrameCount(gSaveManagerHigh.game,
+                               gGraphicsSelectorObject, animation);
+  int frame = (*(unsigned *)widget->motion >> 12) % frames;
   if (widget)
     widget = DynamicCast(widget, target_020c0544, target_020c0588, -1);
-  DrawObjectFrameTilePreview(widget, scene + 0x2500 + 40 * anim, target_021a2ba4, anim,
+  DrawObjectFrameTilePreview(widget, &menu->animationPreviews[animation], gGraphicsSelectorObject, animation,
                   frame);
-  u8 *row = scene + 0xd930 + anim * 0x5c0;
-  for (int i = 0; i < 4; ++i)
-    SetSpriteAnimationIndex(row + 0x170 * i + 0xc8, i < frames ? i + 0x86 : i + 0x8e);
-  SetSpriteAnimationIndex(row + 0x170 * frame + 0xc8, frame + 0x8a);
+  /* the marks taken as rows of four: indexing frameMarks[animation * 4]
+   * compiles differently */
+  GraphicsWidget *marks =
+      ((GraphicsWidget (*)[FRAMES_PER_ANIMATION])menu->frameMarks)[animation];
+  for (int i = 0; i < FRAMES_PER_ANIMATION; ++i)
+    SetSpriteAnimationIndex(marks[i].image, i < frames ? i + ICON_FRAME : i + ICON_NO_FRAME);
+  SetSpriteAnimationIndex(marks[frame].image, frame + ICON_SHOWN_FRAME);
 }

@@ -2,6 +2,7 @@
 #define StartTransferScrollDrag ov005_021f72b0_usa_StartTransferScrollDrag
 #define PlaySoundEffect target_02005ba4
 #define SetEntryAnimation target_02011960
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define RefreshTransferRecordList target_021f43c0
 #define DrawTransferModeTilemap target_021fb9c4
@@ -39,7 +40,7 @@ struct Store {
 };
 extern "C" {
 extern Store *target_021a2b90;
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 void PlaySoundEffect(void *, int), SetEntryAnimation(void *, int, int),
     RefreshTransferRecordList(u8 *, int);
 unsigned short *GetTouchPosition(void *);
@@ -58,8 +59,8 @@ extern "C" void StartTransferScrollDrag(u8 *s, u8 *w) {
     cb.encodedThisAdjustment -= 112;
     *(CB *)(w + 0x5c) = cb;
   }
-  p->x = GetTouchPosition(target_020c97d8)[0];
-  p->y = GetTouchPosition(target_020c97d8)[1];
+  p->x = GetTouchPosition(gTouchInput)[0];
+  p->y = GetTouchPosition(gTouchInput)[1];
   for (int i = 0; i < 9; i++)
     SetEntryAnimation(&((Widget *)(s + 0x11bcc))[i + 13], 0, 1);
   SetEntryAnimation(s + 0x13b6c, 0, 1);

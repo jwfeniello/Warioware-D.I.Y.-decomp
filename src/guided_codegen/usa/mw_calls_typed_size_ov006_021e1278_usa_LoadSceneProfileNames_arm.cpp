@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadSceneProfileNames ov006_021e1278_usa_LoadSceneProfileNames
+#define gSaveManager target_021a2d24
 #define ShowControlWithParams target_02012198
 #define SetSoundModeBySetting target_020060b8
 #define StopSoundStreamIfActive target_020183dc
@@ -13,11 +14,11 @@ extern u8 target_020ca010[], target_021a2d5f[], target_021a2d4c[],
 void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *, int),
     StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
 }
-extern "C" u8 target_021a2d24[];
+extern "C" u8 gSaveManager[];
 
 extern "C" void LoadSceneProfileNames(u8 *s) {
   {
-    u8 *input = target_021a2d24 + 59;
+    u8 *input = gSaveManager + 59;
     if (input) {
       for (int i = 0; i < 19; i++) {
         s[0x10b60 + i] = *input++;
@@ -25,7 +26,7 @@ extern "C" void LoadSceneProfileNames(u8 *s) {
     }
   }
   {
-    u8 *input = target_021a2d24 + 40;
+    u8 *input = gSaveManager + 40;
     if (input) {
       for (int i = 0; i < 19; i++) {
         s[0x10b73 + i] = *input++;

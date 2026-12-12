@@ -2,6 +2,7 @@
 #define SetMenuDisplayStateAndZoom ov002_021e66e0_usa_Function
 #define ApplyDisplaySettings target_02003e9c
 #define StartMenuZoom target_021eb2c8
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 extern "C" {
@@ -58,12 +59,12 @@ struct Global020c94f4 {
     u32 pad218[9];
     u32 f23c;
 };
-extern Global020c94f4 target_020c94f4;
+extern Global020c94f4 gScreens;
 }
 
 extern "C" void SetMenuDisplayStateAndZoom(void *self, int state, int a, int b)
 {
-    Global020c94f4 *g = &target_020c94f4;
+    Global020c94f4 *g = &gScreens;
     if (a) {
         switch (state) {
         case 0:

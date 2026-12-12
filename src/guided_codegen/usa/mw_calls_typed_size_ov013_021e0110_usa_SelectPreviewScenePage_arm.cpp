@@ -3,6 +3,7 @@
 #define SetControlVisibility target_0200ea20
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
+#define gBgLayers target_021a0ad0
 #define LoadTileResourceAt target_02008fac
 #define ResetScrollState target_02017330
 #define ShowPreviewEntryAnimations target_021e1684
@@ -15,7 +16,7 @@ struct Widget {
   u8 tail[14];
 };
 extern "C" {
-extern u8 target_021a0ad0[], gMessageBank[];
+extern u8 gBgLayers[], gMessageBank[];
 void LoadTileResourceAt(u8 *, int, void *), SetControlVisibility(u8 *, int),
     ResetScrollState(u8 *), ShowPreviewEntryAnimations(u8 *);
 int AreAllSoundPatternsActive(u8 *);
@@ -32,7 +33,7 @@ extern "C" void SelectPreviewScenePage(u8 *s) {
     Widget *w = ((Widget *)(s + 0x2670)) + i;
     setWidgetPriority(w, i != sel);
   }
-  LoadTileResourceAt(target_021a0ad0, 0, s + 0x2528 + *(int *)(s + 0x18624) * 20);
+  LoadTileResourceAt(gBgLayers, 0, s + 0x2528 + *(int *)(s + 0x18624) * 20);
   switch (*(int *)(s + 0x18624)) {
   case 0:
     SetControlVisibility(s + 0x2ff0, 1);

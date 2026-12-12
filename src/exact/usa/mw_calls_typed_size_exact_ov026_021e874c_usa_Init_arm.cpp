@@ -5,12 +5,14 @@
 #define sprintf target_020ab084
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
+#define gPlayMode target_021a2c38
 #define LoadTwoResources target_0200136c
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
-#define CopyTilesWithDefault target_01ff87cc
+#define FillCanvas target_01ff8398
+#define QueueCanvasToVram target_01ff87cc
 #define FillTilemapRange target_02008e20
 #define AttachChildToVector_02010eb0 target_02010eb0
+#define gPlaySet target_021a2c78
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -20,8 +22,8 @@ extern "C" void LoadTwoResources(void *);
 extern "C" void sprintf(char *, const char *, ...);
 extern "C" void LoadScreenTilemap(void *, const void *, s32, s32);
 extern "C" void InitCanvasSurface(void *, s32, s32);
-extern "C" void FillBufferRange(void *, s32);
-extern "C" void CopyTilesWithDefault(void *, s32, s32);
+extern "C" void FillCanvas(void *, s32);
+extern "C" void QueueCanvasToVram(void *, s32, s32);
 extern "C" void FillTilemapRange(void *, s32);
 extern "C" s32 LoadAndRegisterPaletteFile(void *, const void *, s32);
 extern "C" s32 LoadAndRegisterTextureFile(void *, const void *, s32);
@@ -29,8 +31,8 @@ extern "C" void CheckFileExistsWhenIdle(void *, s32);
 extern "C" void AttachChildToVector_02010eb0(void *, void *);
 
 extern "C" u8 target_021eda88[];
-extern "C" s32 target_021a2c38;
-extern "C" s32 target_021a2c78;
+extern "C" s32 gPlayMode;
+extern "C" s32 gPlaySet;
 extern "C" const char *target_021ed2f8[];
 extern "C" const char *target_021ed220[];
 extern "C" const char *target_021ed314[];
@@ -84,9 +86,9 @@ extern "C" void Init(Self *self)
     self->f64 = 0;
     self->f65 = 0;
     self->f66 = 1;
-    switch (target_021a2c38) {
+    switch (gPlayMode) {
     case 2:
-        sub = target_021a2c78;
+        sub = gPlaySet;
         switch (sub) {
         case 6: case 15: case 19:
             MODE(self) = 3; break;
@@ -136,12 +138,12 @@ extern "C" void Init(Self *self)
         LoadScreenTilemap(&self->c[i], target_021ed384[i], 0, 0);
     }
     InitCanvasSurface(self->grp, 1, 1);
-    FillBufferRange(self->grp, 0);
+    FillCanvas(self->grp, 0);
     LoadScreenTilemap(&self->d0, target_021ed1a8[MODE(self)], 0, 0);
     LoadScreenTilemap(&self->d1, target_021ed190[MODE(self)], 0, 0);
     LoadScreenTilemap(&self->d2, target_021ed208[MODE(self)], 0, 0);
     LoadScreenTilemap(&self->d3, target_021ed1f0[MODE(self)], 0, 0);
-    CopyTilesWithDefault(self->grp, 0x27, 0);
+    QueueCanvasToVram(self->grp, 0x27, 0);
     FillTilemapRange(target_021a0b5c, 0);
     self->h0 = LoadAndRegisterPaletteFile(self->r0, target_021ed238[MODE(self)], 0);
     self->h1 = LoadAndRegisterTextureFile(self->r1, target_021ed250[MODE(self)], 0);
@@ -153,6 +155,6 @@ extern "C" void Init(Self *self)
     case 1: CheckFileExistsWhenIdle(target_020ca010, 0x3b); break;
     default: CheckFileExistsWhenIdle(target_020ca010, 0x39); break;
     }
-    if (target_021a2c38 == 7)
+    if (gPlayMode == 7)
         AttachChildToVector_02010eb0(self->obj38, self->obj43ce4);
 }

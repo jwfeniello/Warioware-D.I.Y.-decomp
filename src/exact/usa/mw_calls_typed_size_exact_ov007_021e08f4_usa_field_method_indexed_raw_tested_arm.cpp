@@ -2,6 +2,7 @@
 #define HandleRecordTouchInput ov007_021e08f4_usa_field_method_indexed_raw
 #define GetAbsoluteX target_0200eed4
 #define GetTouchPosition target_020059b4
+#define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
 #define GetAbsoluteY target_0200eeec
 /* NAMES END */
@@ -50,7 +51,7 @@ struct Obj {
 extern "C" s16 GetAbsoluteX(Obj *);
 extern "C" s16 GetAbsoluteY(Obj *);
 extern "C" u16 *GetTouchPosition(void *);
-extern "C" u8 target_020c97d8[];
+extern "C" u8 gTouchInput[];
 extern "C" void PlaySoundEffect(void *, s32);
 extern "C" s16 *target_021e5478[];
 
@@ -61,8 +62,8 @@ extern "C" s16 *target_021e5478[];
 extern "C" void HandleRecordTouchInput(Game *game, Obj *obj)
 {
     int self = obj->slot - 1;
-    u16 tx = *GetTouchPosition(target_020c97d8);
-    u16 ty = GetTouchPosition(target_020c97d8)[1];
+    u16 tx = *GetTouchPosition(gTouchInput);
+    u16 ty = GetTouchPosition(gTouchInput)[1];
     int dx = tx - game->originX;
     int dy = ty - game->originY;
     if (dy < -4)

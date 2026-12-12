@@ -4,6 +4,7 @@
 #define SelectSceneWidgetIfChanged ov016_021e1060_usa_context
 #define SelectScenePaletteIfChanged ov016_021e1020_usa_context
 #define UpdateWidgetAbsoluteYAnimation ov016_021e1868_usa_context
+#define gScreens target_020c94f4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define GetAbsoluteY target_0200eeec
 #define UpdateSceneSelectionPalette target_021e3268
@@ -20,7 +21,7 @@ typedef s32 M2C_UNK;
  UpdateSceneSelectionPalette();
  UpdateSceneSelectionWidget();
  RefreshScenePaletteWidgets();
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 extern s32 GetAbsoluteY();
 
 void RefreshScenePaletteIfChanged(void *arg0, void *arg1) {
@@ -57,13 +58,13 @@ void SelectScenePaletteIfChanged(void *arg0, void *arg1) {
 }
 
 void UpdateWidgetAbsoluteYAnimation(s32 arg0, s32 arg1) {
-    M2C_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x138) | 1);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1DC) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = (s32) (0 - (GetAbsoluteY((void *) arg1) - 0xC0));
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) | 9);
-    M2C_FIELD(&target_020c94f4, s32 *, 0xB4) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xB8) = (s32) (0 - (GetAbsoluteY((void *) arg1) - 0xC0));
-    M2C_FIELD(&target_020c94f4, s32 *, 0xCC) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xD0) = (s32) (0 - GetAbsoluteY((void *) arg1));
+    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) | 1);
+    M2C_FIELD(&gScreens, s32 *, 0x1DC) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1E0) = (s32) (0 - (GetAbsoluteY((void *) arg1) - 0xC0));
+    M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) | 9);
+    M2C_FIELD(&gScreens, s32 *, 0xB4) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xB8) = (s32) (0 - (GetAbsoluteY((void *) arg1) - 0xC0));
+    M2C_FIELD(&gScreens, s32 *, 0xCC) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xD0) = (s32) (0 - GetAbsoluteY((void *) arg1));
 }
 

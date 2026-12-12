@@ -1,47 +1,68 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenObjectNameEditor ov017_021fc054_usa_OpenObjectNameEditor
+#define OpenNewAnimationNameEditor ov017_021fc054_usa_OpenObjectNameEditor
 #define SetScrollValueBottom_021fb984 target_021fb984
 #define CloseControlIfOpen target_0200e4a4
 #define SetAnimationActive target_0200ee2c
-#define GetObjectNameString target_02031018
+#define gGraphicsObjectExisted target_021a2c68
+#define gGraphicsMenuObject target_021a2c64
+#define gGraphicsMenuAnimation target_021a2ba0
+#define gSaveManagerHigh target_021cad24
+#define GetObjectArtName target_02031018
 #define ResetTextEditorState target_0203b330
 #define EnableButtonAndRefresh target_0200e47c
 #define OpenTextInputEditorAlt target_0203b390
 #define ShowGraphicsFrameEditorPanel_021fd698 target_021fd698
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern int target_021a2c68, target_021a2c64, target_021a2ba0;
-extern u8 target_021cad24[];
-extern MemberCallbackRecord target_02205524[];
-u8 *GetObjectNameString(u8 *, int, int);
-void ResetTextEditorState(u8 *), SetScrollValueBottom_021fb984(u8 *, int), CloseControlIfOpen(u8 *),
-    SetAnimationActive(u8 *, int), EnableButtonAndRefresh(u8 *),
-    OpenTextInputEditorAlt(u8 *, u8 *), ShowGraphicsFrameEditorPanel_021fd698(u8 *, int);
+/* 021a2c68: 1 when the object screen edits an object that already
+ * existed, 0 for an object created on entry (ChooseCreationMenuDestination). */
+extern int gGraphicsObjectExisted;
+extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
+extern GraphicsAppState gSaveManagerHigh;
+extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
+/* Returns the name of animation (object, animation). */
+u8 *GetObjectArtName(u8 *, int, int);
+void ResetTextEditorState(GraphicsTextEditor *), SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
+    CloseControlIfOpen(GraphicsWidget *), SetAnimationActive(GraphicsWidget *, int),
+    EnableButtonAndRefresh(GraphicsWidget *), OpenTextInputEditorAlt(GraphicsTextEditor *, u8 *),
+    ShowGraphicsFrameEditorPanel_021fd698(GraphicsObjectMenu *, int);
 }
 
-extern "C" void OpenObjectNameEditor(u8 *s) {
-  s[0x58] &= ~128;
-  ResetTextEditorState(s + 0xfbd8);
-  if (target_021a2c68 == 1) {
-    SetScrollValueBottom_021fb984(s + 0xfbd8, 2);
-    CloseControlIfOpen(s + 0x1a808);
-    SetAnimationActive(s + 0x1a808, 1);
-    CloseControlIfOpen(s + 0x1a978);
-    SetAnimationActive(s + 0x1a978, 1);
+/* Entries of the callback table. */
+#define CALLBACK_CANCEL_NAME 36 /* CloseObjectNameEditor */
+#define CALLBACK_COMMIT_NAME 37 /* SaveEditedObjectName */
+
+/* Animation end callback (table entry 28) after the cost of a new
+ * animation was counted: opens the name editor on the new animation's
+ * name, with SaveEditedObjectName to confirm and CloseObjectNameEditor to
+ * cancel. For an object that already existed both editor buttons are
+ * opened and the button icon is 2; for a new object only buttons[1] is
+ * enabled and the icon is 4. */
+extern "C" void OpenNewAnimationNameEditor(GraphicsObjectMenu *menu) {
+  menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
+  ResetTextEditorState(&menu->nameEditor);
+  if (gGraphicsObjectExisted == 1) {
+    SetScrollValueBottom_021fb984(&menu->nameEditor, 2);
+    CloseControlIfOpen(&menu->nameEditor.buttons[0]);
+    SetAnimationActive(&menu->nameEditor.buttons[0], 1);
+    CloseControlIfOpen(&menu->nameEditor.buttons[1]);
+    SetAnimationActive(&menu->nameEditor.buttons[1], 1);
   } else {
-    SetScrollValueBottom_021fb984(s + 0xfbd8, 4);
-    EnableButtonAndRefresh(s + 0x1a978);
+    SetScrollValueBottom_021fb984(&menu->nameEditor, 4);
+    EnableButtonAndRefresh(&menu->nameEditor.buttons[1]);
   }
-  OpenTextInputEditorAlt(s + 0xfbd8,
-                  GetObjectNameString(*(u8 **)(target_021cad24 + 0xb2c),
-                                  target_021a2c64, target_021a2ba0));
-  *(int *)(s + 0xfbe4) = 0;
-  MemberCallbackRecord cb0 = target_02205524[37];
-  cb0.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 111112) = cb0;
-  MemberCallbackRecord cb1 = target_02205524[36];
-  cb1.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 111120) = cb1;
-  ShowGraphicsFrameEditorPanel_021fd698(s, 0);
+  OpenTextInputEditorAlt(&menu->nameEditor,
+                         GetObjectArtName(gSaveManagerHigh.game, gGraphicsMenuObject, gGraphicsMenuAnimation));
+  menu->nameEditor.timer = 0;
+  MemberCallbackRecord commit = target_02205524[CALLBACK_COMMIT_NAME];
+  commit.encodedThisAdjustment -= 112;
+  *(MemberCallbackRecord *)&menu->nameEditor.confirmCallback = commit;
+  MemberCallbackRecord cancel = target_02205524[CALLBACK_CANCEL_NAME];
+  cancel.encodedThisAdjustment -= 112;
+  *(MemberCallbackRecord *)&menu->nameEditor.cancelCallback = cancel;
+  ShowGraphicsFrameEditorPanel_021fd698(menu, 0);
 }

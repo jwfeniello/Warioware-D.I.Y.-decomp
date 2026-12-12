@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitPromptSprite main_02046ad8_usa_InitPromptSprite
+#define gNoCallback target_020bfc00
 #define ConstructImageBuffer target_01ff81c4
 #define InitSoundHandle target_02005b54
 #define ConstructMenuControlBase target_0200fe84
@@ -13,7 +14,7 @@ extern "C" void ConstructImageBuffer(u8 *), InitSoundHandle(u8 *);
 #include "src/guided_codegen/usa/member_callback.h"
 extern "C" {
 extern u8 target_020c2860[];
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 void ConstructMenuControlBase(u8 *), ConstructPromptSprite(u8 *);
 }
 
@@ -47,10 +48,10 @@ extern "C" u8 *InitPromptSprite(u8 *self) {
   flags.c = 0;
   flags.d = 0;
   flags.e = 0;
-  *(MemberCallbackRecord *)(self + 0x2e8) = target_020bfc00;
-  *(MemberCallbackRecord *)(self + 0x2e0) = target_020bfc00;
-  *(MemberCallbackRecord *)(self + 0x2f0) = target_020bfc00;
-  *(MemberCallbackRecord *)(self + 0x2f8) = target_020bfc00;
+  *(MemberCallbackRecord *)(self + 0x2e8) = gNoCallback;
+  *(MemberCallbackRecord *)(self + 0x2e0) = gNoCallback;
+  *(MemberCallbackRecord *)(self + 0x2f0) = gNoCallback;
+  *(MemberCallbackRecord *)(self + 0x2f8) = gNoCallback;
   *(int *)(self + 0x308) = 0;
   self[0xdc] = 1;
   *(int *)(self + 0xe0) = 1;

@@ -2,9 +2,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021df23c ov020_021df23c_usa_idavirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame_play.h"
 
-struct VirtualInterface0 {
+/* The scene's control (the base class at +0x38); slot 8 is
+ * DrawWidgetChildren in ov020's vtable. */
+struct SceneControl {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -13,11 +15,11 @@ struct VirtualInterface0 {
     virtual void method_5();
     virtual void method_6();
     virtual void method_7();
-    virtual void invoke();
+    virtual void slot8();
 };
 
-extern "C" void  CallMember38Virtual08_021df23c(void *a1)
+/* Scene vtable slot 9: calls slot 8 of the control. */
+extern "C" void CallMember38Virtual08_021df23c(MicrogamePlay *play)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
+  ((SceneControl *)play->control)->slot8();
 }
-

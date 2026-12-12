@@ -54,7 +54,7 @@
  * steps. */
 #define MICROGAME_TICK 0x1000
 #define MICROGAME_STEP_TIME 0x7800       /* one step, 20.12 ticks (AdvanceTempoTiming) */
-#define MICROGAME_DEFAULT_TEMPO 120      /* ConstructMicrogameRuntime */
+#define MICROGAME_DEFAULT_TEMPO 120      /* DestructMicrogameRuntime */
 #define MICROGAME_TEMPO_BASE 120         /* ticks per frame = tempo / 120 */
 
 /* Length setting (game byte GAME_LENGTH_SETTING). */
@@ -63,7 +63,7 @@ enum MicrogameLength {
     MICROGAME_LENGTH_LONG = 1,           /* 64 steps */
     MICROGAME_LENGTH_UNTIMED = 2         /* no time limit; sets MicrogameRuntime.untimed */
 };
-/* data_020b7d0c holds the step count per length: { 32, 64 }. Time
+/* gMicrogameLengthSteps holds the step count per length: { 32, 64 }. Time
  * conditions are capped to it. */
 #define MICROGAME_SHORT_STEPS 32
 #define MICROGAME_LONG_STEPS 64
@@ -74,9 +74,9 @@ enum MicrogameLength {
 #define MICROGAME_END_DELAY_STEPS 8
 #define MICROGAME_BAR_STEPS 32
 #define MICROGAME_END_EXTRA_STEPS 2
-/* The countdown before time runs out: IsSequenceBeatMinus13/9/5 fire as the
+/* The countdown before time runs out: IsMicrogameCountdown3Due/9/5 fire as the
  * step counter leaves (length - 13), (length - 9) and (length - 5). ov020
- * shows "3", "2", "1" on them (UpdateSceneSequence). */
+ * shows "3", "2", "1" on them (StepPlayMicrogame). */
 #define MICROGAME_COUNTDOWN_3 13
 #define MICROGAME_COUNTDOWN_2 9
 #define MICROGAME_COUNTDOWN_1 5
@@ -101,11 +101,11 @@ enum MicrogameLength {
  * action and PlaceMicrogameObjectAndUpdate. */
 #define MICROGAME_START_PLACE_ATTEMPTS 24
 #define MICROGAME_PLACE_ATTEMPTS 8
-/* data_020b7d28: speed setting 0-4 -> 20.12 pixels per tick
+/* gMicrogameSpeeds: speed setting 0-4 -> 20.12 pixels per tick
  * (0.5, 1, 1.5, 3, 6). */
 #define MICROGAME_SPEEDS 5
 
-/* Art size: GetObjectAnimationByte(game, object) gives n, and the art is
+/* Art size: GetObjectSize(game, object) gives n, and the art is
  * (n + 1) * 16 pixels square, made of 8x8 4-bit tiles. */
 #define MICROGAME_ART_SIZE(n) (((n) + 1) * 16)
 
@@ -117,9 +117,9 @@ enum AnimationPlayback {
     PLAYBACK_ONCE = 1,     /* stops on the last frame; sets animationEnded once */
     PLAYBACK_LOOP = 2
 };
-/* MicrogameObject.rate: an index into data_020b7d3c, the time per frame in
+/* MicrogameObject.rate: an index into gAnimationFrameTimes, the time per frame in
  * 20.12 ticks: 60, 30, 15, 7.5, 3.75. -1 uses the art's own setting
- * (GetObjectAnimationByte15). */
+ * (GetObjectArtRate). */
 #define ANIMATION_RATES 5
 #define ANIMATION_RATE_DEFAULT (-1)
 
@@ -171,7 +171,9 @@ enum ActionKind {
     ACTION_LOSE = 3,
     ACTION_ANIMATION = 4,    /* mode 0 play args[0..2] (art, playback, rate), 1 stop */
     ACTION_SOUND = 5,        /* queues sound mode * 8 + args[0] */
-    ACTION_EFFECT = 6        /* Display::effect(mode, tempo) */
+    ACTION_EFFECT = 6,       /* Display::effect(mode, tempo) */
+    ACTION_START_POSITION = 7 /* rule 0 action 1 only: mode 1 = attached to
+                               * args[2]; START_* fields in wwdiy/microgame.h */
 };
 /* RuleAction.mode of ACTION_MOVE. */
 enum MoveMode {
@@ -182,6 +184,13 @@ enum MoveMode {
     MOVE_IN_AREA = 4,        /* MOTION_WANDERING; MicrogameObject.movementArgs */
     MOVE_FOLLOW = 5          /* MOTION_FOLLOWING */
 };
+/* The saved bit field of ACTION_MOVE's mode (DecodeMicrogameRulesAndInitializeObjects,
+ * DrawMoveModeIconSprite). */
+#define ACTION_MOVE_MODE_BIT 4
+#define ACTION_MOVE_MODE_WIDTH 4
+/* Icons 23-28 of the ov019 editor's image 2 show the six move modes
+ * (DrawMoveModeIconSprite: icon MOVE_MODE_ICON_FIRST + mode). */
+#define MOVE_MODE_ICON_FIRST 23
 /* movementArgs[MOVE_MODE] of MOVE_IN_AREA (StartMicrogameBoundedMotion). */
 enum AreaPattern {
     AREA_RANDOM_DIRECTION = 2,
@@ -198,9 +207,9 @@ enum EffectMode {
 /* ---- Runtime fields -------------------------------------------------- */
 
 /* MicrogameRuntime.clock .. sendUpdates (0x08-0x24) is one tempo timing block,
- * the same layout as MusicTiming in wwdiy/music_editor.h. ConstructFadeState
+ * the same layout as MusicTiming in wwdiy/music_editor.h. ConstructTempoTiming
  * (0x020346c0) builds it with bpm 120, InitTempoTiming starts it at a step,
- * and StepMicrogameSimulation (0x020348c4) advances it by one tick at the end
+ * and AdvanceTempoTiming (0x020348c4) advances it by one tick at the end
  * of every tick of AdvanceMicrogameSimulation. When stepReached is set the
  * engine calls Display::update(step, tempo, flipX), which plays that step of
  * the song (PlayMicrogameMusicStep). */
@@ -218,6 +227,11 @@ typedef struct MicrogameTiming {
 MICROGAME_ENGINE_FIELD(MicrogameTiming, step, 0x0C);
 MICROGAME_ENGINE_FIELD(MicrogameTiming, stepReached, 0x18);
 #define MICROGAME_TIMING(runtime) ((MicrogameTiming *)(runtime)->clock)
+/* With swing on, even steps are long and odd steps short; together they
+ * last two plain steps (InitTempoTiming, SeekTempoTiming). */
+#define TIMING_SWING_LONG_STEP 0xA000
+#define TIMING_SWING_SHORT_STEP 0x5000
+MICROGAME_ENGINE_CHECK(TIMING_SWING_LONG_STEP + TIMING_SWING_SHORT_STEP == 2 * MICROGAME_STEP_TIME);
 MICROGAME_ENGINE_CHECK(OFFSET_OF(MicrogameRuntime, clock) + OFFSET_OF(MicrogameTiming, step) ==
                        OFFSET_OF(MicrogameRuntime, displaySetting));
 MICROGAME_ENGINE_CHECK(OFFSET_OF(MicrogameRuntime, clock) + OFFSET_OF(MicrogameTiming, stepReached) ==
@@ -230,6 +244,10 @@ MICROGAME_ENGINE_CHECK(OFFSET_OF(MicrogameRuntime, clock) + OFFSET_OF(MicrogameT
 #define GAME_SONG_SIZE (7 + 2 * 0x114)
 MICROGAME_ENGINE_CHECK(GAME_SONG == GAME_TIMER_SETTING);
 MICROGAME_ENGINE_CHECK(GAME_SONG + GAME_SONG_SIZE == GAME_RULES);
+/* The song is a MusicSong cut to its first GAME_SONG_PATTERNS patterns;
+ * InitGameSongPatterns clears both, and GetGameSongNote /
+ * _0203154c read pattern 0's notes and drums. */
+#define GAME_SONG_PATTERNS 2
 
 MICROGAME_ENGINE_FIELD(MicrogameRuntime, game, 0x00);
 MICROGAME_ENGINE_FIELD(MicrogameRuntime, display, 0x04);
@@ -288,14 +306,15 @@ MICROGAME_ENGINE_CHECK(sizeof(MicrogameObject) == MICROGAME_OBJECT_SIZE);
  * Display (wwdiy/microgame.h) leaves some virtual slots unnamed. The engine
  * calls these through the vtable; the byte offset in the vtable is slot * 4. */
 #define DISPLAY_SLOT_RESTART 4     /* RestartMicrogameRuntime, after copying flipX/flipY */
-#define DISPLAY_SLOT_PAUSE 5       /* StartPlaybackVirtual, which sets paused */
-#define DISPLAY_SLOT_RESUME 6      /* StopPlaybackVirtual, which clears paused */
+#define DISPLAY_SLOT_PAUSE 5       /* PauseMicrogame, which sets paused */
+#define DISPLAY_SLOT_RESUME 6      /* ResumeMicrogame, which clears paused */
 #define DISPLAY_SLOT_9 9           /* CallChildVirtual24 */
 /* RenderAllMicrogameObjects: (object, layer). Layer 0 for every object, then
  * 1, 2, ... in the game's object order (GetMicrogameObjectSlotOrder). */
 #define DISPLAY_SLOT_SET_LAYER 11
 
-/* The data fields at the start of the display object. */
+/* The data fields at the start of the display object (MicrogameDisplay
+ * below). */
 typedef struct DisplayFields {
     void **vtable;
     int pad4;
@@ -303,5 +322,261 @@ typedef struct DisplayFields {
     unsigned char flipY;
 } DisplayFields;
 MICROGAME_ENGINE_FIELD(DisplayFields, flipX, 0x08);
+
+/* ---- The main display ---------------------------------------------------
+ * The Display of the main binary (vtable data_020c0ea0; the slot list is in
+ * wwdiy/microgame.h). ov020 keeps one at scene + 0x3F824 for the runtime,
+ * the ov019 editor two (SetMicrogameDisplayGame with DISPLAY_TARGET_MAIN and
+ * DISPLAY_TARGET_SUB). It draws each object as a sprite of its own and the
+ * background as a BG, plays the game's song and sounds, and shows the
+ * effects. Constructor ConstructMicrogameDisplay, destructors
+ * DestructMicrogameDisplay / DeleteMicrogameDisplay. */
+
+/* One object's sprite (0x118 bytes, ConstructDisplaySprite). The first 0xC8 bytes
+ * are the widget base (ConstructWidget_0200dc94). */
+typedef struct DisplaySprite {
+    void *vtable;
+    unsigned char pad4[0x10 - 0x4];
+    short drawX;                 /* 0x10 probably the screen point the art is centred on */
+    short drawY;                 /* 0x12 (BuildObjectSpriteAttributes) */
+    short x;                     /* 0x14 the object's play position + DISPLAY_SCREEN_OFFSET */
+    short y;                     /* 0x16 (DrawMicrogameDisplayObject, slot 10) */
+    unsigned char drawOrder;     /* 0x18 OAM order (NNS_G2dEntryOamManExOam): 0, or the
+                                  *      object's place in the object order + 1 */
+    unsigned char pad19[0x20 - 0x19];
+    unsigned char flags;         /* 0x20 widget flags; bit 3 visible */
+    unsigned char pad21[0x38 - 0x21];
+    short shakeX;                /* 0x38 minus the BG shift while the screen shakes;
+                                  *      probably an x offset */
+    unsigned char pad3A[0x40 - 0x3A];
+    unsigned char flags40;       /* 0x40 bit 0 must be set for the sprite to be drawn */
+    unsigned char pad41[0xBC - 0x41];
+    unsigned char id;            /* 0xBC the object number (InitMicrogameDisplay) */
+    unsigned char padBD[0xC8 - 0xBD];
+    unsigned char *game;         /* 0xC8 the loaded game; nothing is drawn without it */
+    unsigned char shown;         /* 0xCC nonzero to draw */
+    unsigned char padCD[3];
+    int target;                  /* 0xD0 VRAM target flags: GRAPHICS_MAIN_ENGINE picks the
+                                  *      main OAM list, else the sub one */
+    unsigned short priority;     /* 0xD4 OAM priority, 3 */
+    unsigned short firstTile;    /* 0xD6 OAM tile of objectTiles block 0 (DISPLAY_FIRST_TILE) */
+    unsigned short palette;      /* 0xD8 OAM palette: MicrogameDisplay.objPalette */
+    unsigned short padDA;
+    int unknownDC;               /* 0xDC 1 at construction */
+    int object;                  /* 0xE0 */
+    int art;                     /* 0xE4 */
+    int frame;                   /* 0xE8 */
+    unsigned char unknownEC;     /* 0xEC 0 at construction */
+    unsigned char padED[3];
+    int unknownF0;               /* 0xF0 1 at construction */
+    int rate;                    /* 0xF4 index into gDisplayFrameTimes; -1 the art's own */
+    int elapsed;                 /* 0xF8 20.12 ticks of the animation played */
+    short offsetX;               /* 0xFC added to drawX/drawY */
+    short offsetY;               /* 0xFE */
+    unsigned char pad100;
+    unsigned char switchOn;      /* 0x101 the object's switch (slot 10's last argument) */
+    unsigned char flipX;         /* 0x102 copies of MicrogameDisplay.flipX/flipY */
+    unsigned char flipY;         /* 0x103 */
+    /* 0x104 a widget kept at the art's top-right corner, showing its own
+     * animation + switchOn (PositionObjectSpriteOverlays). */
+    unsigned char *cornerWidget;
+    unsigned char *centreWidget; /* 0x108 a widget kept at the object's position */
+    int block;                   /* 0x10C first art block of the frame (UpdateObjectAnimationRecord) */
+    unsigned char *pixels;       /* 0x110 that block in the game (GetArtBlockPixels) */
+    int size;                    /* 0x114 art size n: (n + 1) * 16 pixels square */
+} DisplaySprite;
+MICROGAME_ENGINE_FIELD(DisplaySprite, drawX, 0x10);
+MICROGAME_ENGINE_FIELD(DisplaySprite, x, 0x14);
+MICROGAME_ENGINE_FIELD(DisplaySprite, drawOrder, 0x18);
+MICROGAME_ENGINE_FIELD(DisplaySprite, flags, 0x20);
+MICROGAME_ENGINE_FIELD(DisplaySprite, shakeX, 0x38);
+MICROGAME_ENGINE_FIELD(DisplaySprite, flags40, 0x40);
+MICROGAME_ENGINE_FIELD(DisplaySprite, id, 0xBC);
+MICROGAME_ENGINE_FIELD(DisplaySprite, game, 0xC8);
+MICROGAME_ENGINE_FIELD(DisplaySprite, target, 0xD0);
+MICROGAME_ENGINE_FIELD(DisplaySprite, palette, 0xD8);
+MICROGAME_ENGINE_FIELD(DisplaySprite, object, 0xE0);
+MICROGAME_ENGINE_FIELD(DisplaySprite, rate, 0xF4);
+MICROGAME_ENGINE_FIELD(DisplaySprite, offsetX, 0xFC);
+MICROGAME_ENGINE_FIELD(DisplaySprite, switchOn, 0x101);
+MICROGAME_ENGINE_FIELD(DisplaySprite, cornerWidget, 0x104);
+MICROGAME_ENGINE_FIELD(DisplaySprite, block, 0x10C);
+MICROGAME_ENGINE_FIELD(DisplaySprite, size, 0x114);
+MICROGAME_ENGINE_CHECK(sizeof(DisplaySprite) == 0x118);
+/* DisplaySprite.flags bit 3: visible (SetControlVisibility). */
+#define DISPLAY_SPRITE_VISIBLE_BIT 3
+#define DISPLAY_SPRITE_SIZE 0x118
+MICROGAME_ENGINE_CHECK(sizeof(DisplaySprite) == DISPLAY_SPRITE_SIZE);
+
+/* The display object. */
+typedef struct MicrogameDisplay {
+    void **vtable;               /* 0x0000 data_020c0ea0 */
+    unsigned char *game;         /* 0x0004 the game shown (SetMicrogameDisplayGame); null for none */
+    unsigned char flipX;         /* 0x0008 as DisplayFields */
+    unsigned char flipY;         /* 0x0009 */
+    unsigned char pad000A[2];
+    int target;                  /* 0x000C VRAM target flags, DISPLAY_TARGET_MAIN or _SUB;
+                                  *        slot 10 copies it to the sprites */
+    int bgPalette;               /* 0x0010 BG palette row of the background */
+    int objPalette;              /* 0x0014 OBJ palette row of the sprites */
+    DisplaySprite sprites[MICROGAME_OBJECTS]; /* 0x0018 one per object */
+    unsigned char normalPalette[0xC];   /* 0x1080 BNorm.NCLR (Menu/Misc) */
+    unsigned char negativePalette[0xC]; /* 0x108C BNega.NCLR, used while frozen */
+    /* 0x1098 sound handles (8 bytes each) of sound players
+     * DISPLAY_NOTE_PLAYER + track, one per melodic track. */
+    unsigned char notePlayers[4][8];
+    unsigned char drumPlayer[8];        /* 0x10B8 DISPLAY_DRUM_PLAYER */
+    unsigned char sound10C0[8];         /* 0x10C0 */
+    unsigned char soundPlayer[8];       /* 0x10C8 DISPLAY_SOUND_PLAYER (slot 17) */
+    unsigned char resultPlayer[8];      /* 0x10D0 wonSound / lostSound (slots 19, 20) */
+    int flashTime;               /* 0x10D8 20.12 ticks of the flash left (effect 0) */
+    int shakeTime;               /* 0x10DC 20.12 ticks of the shake left (effect 1) */
+    /* 0x10E0 a widget list of particles (effect 2; AnimateSceneChildSprites
+     * sends them from the top of the screen to the bottom), or null. */
+    unsigned char *particles;
+    unsigned char frozen;        /* 0x10E4 set by effect 3: negative palettes, no more effects */
+    unsigned char pad10E5[0x10EC - 0x10E5];
+    /* 0x10EC the background: a 24 x 16-tile 4-bit canvas (192 x 128) that
+     * WriteTileRegionIfLoaded fills from GAME_BACKGROUND. It starts a larger
+     * image object (ConstructMenuWidget, FreeImageBufferB). */
+    CanvasSurface background;
+    unsigned char pad1114[0x116C - 0x1114];
+    /* 0x116C the BG that shows `background` (InitWidgetArray,
+     * InitPreviewDescriptor(&backgroundLayer, &background, 23, 1),
+     * DrawTileGraphicToLayers in slot 9). */
+    unsigned char backgroundLayer[0xC];
+    /* 0x1178 DISPLAY_OBJECT_TILES_SIZE bytes: the art blocks of every frame
+     * in OBJ tile order (BuildObjectAnimationTiles), copied to OBJ VRAM at
+     * DISPLAY_OBJECT_TILES_VRAM. */
+    unsigned char *objectTiles;
+    /* 0x117C added once per used object by CountMicrogameObjectOams,
+     * which counts the OAM entries the objects need; probably OAM entries
+     * of an object's extra widgets. 0 at construction. */
+    int extraOams;
+    short wonSound;              /* 0x1180 sound played by slot 19 (0xBC); -1 none */
+    short lostSound;             /* 0x1182 sound played by slot 20 (0xBD); -1 none */
+    unsigned char musicOn;       /* 0x1184 PlayMicrogameMusicStep plays only while set; 1 */
+    unsigned char pad1185[3];
+} MicrogameDisplay;
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, game, 0x0004);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, flipX, 0x0008);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, target, 0x000C);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, objPalette, 0x0014);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, sprites, 0x0018);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, normalPalette, 0x1080);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, notePlayers, 0x1098);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, drumPlayer, 0x10B8);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, soundPlayer, 0x10C8);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, resultPlayer, 0x10D0);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, flashTime, 0x10D8);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, particles, 0x10E0);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, frozen, 0x10E4);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, background, 0x10EC);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, backgroundLayer, 0x116C);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, objectTiles, 0x1178);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, wonSound, 0x1180);
+MICROGAME_ENGINE_FIELD(MicrogameDisplay, musicOn, 0x1184);
+/* ov020 keeps the display between the runtime (0xD640 + 0x321E4) and the
+ * round list (0x409AC). */
+MICROGAME_ENGINE_CHECK(sizeof(MicrogameDisplay) == 0x1188);
+MICROGAME_ENGINE_CHECK(OFFSET_OF(DisplayFields, flipX) == OFFSET_OF(MicrogameDisplay, flipX));
+/* As with MICROGAME_SHIFTED_OBJECT: some display routines reach sprite i
+ * through display + i * 0x118 and add the offset of `sprites` (0x18) to
+ * the field offset; &display->sprites[i] compiles differently there. */
+#define DISPLAY_SHIFTED_BASE(display, i) ((unsigned char *)(display) + (i) * DISPLAY_SPRITE_SIZE)
+#define DISPLAY_SHIFTED_SPRITE(base) \
+    ((DisplaySprite *)((unsigned char *)(base) + OFFSET_OF(MicrogameDisplay, sprites)))
+
+/* The play area is drawn at (32, 32) on the screen: slot 10 adds this to
+ * the position, slots 13 and 14 subtract it from the touch point, and slot
+ * 12 accepts touches at x 32-223, y 32-159. */
+#define DISPLAY_SCREEN_OFFSET 32
+/* MicrogameDisplay.target values (GRAPHICS_* flags of wwdiy/canvas.h). */
+#define DISPLAY_TARGET_MAIN 0x18   /* GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ: ov020, ov019 */
+#define DISPLAY_TARGET_SUB 0x28    /* GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ: ov019's second display */
+/* MicrogameDisplay.objectTiles: 256 art blocks of 0x80 bytes, at OBJ VRAM
+ * offset 0x18000 (0x020343ac). OBJ tiles count in 0x80-byte units there,
+ * so block b is OBJ tile DISPLAY_FIRST_TILE + b. */
+#define DISPLAY_OBJECT_TILES_SIZE 0x8000
+#define DISPLAY_OBJECT_TILES_VRAM 0x18000
+#define DISPLAY_FIRST_TILE 768
+#define DISPLAY_BLOCK_SHIFT 7      /* bytes = block << 7 */
+/* Art of size 2 (48 x 48 pixels) has no OBJ shape of its own: its 6 x 6
+ * tiles are drawn as four OBJs, 32x32, 16x32, 32x16 and 16x16, at these
+ * tile offsets from the frame's first block (BuildObjectAnimationTiles
+ * copies the tiles in that order, BuildObjectSpriteAttributes draws them).
+ * The other sizes are one square OBJ of 16, 32 or 64 pixels. */
+#define DISPLAY_ART_SIZE_48 2
+#define DISPLAY_48_TALL_TILE 4
+#define DISPLAY_48_WIDE_TILE 6
+#define DISPLAY_48_SMALL_TILE 8
+/* The OBJ budget: AnimateSceneChildSprites shows at most this many OAM
+ * entries less those the objects use. */
+#define DISPLAY_OAM_BUDGET 96
+
+/* Sound players and sequence archives (PlayMicrogameMusicStep,
+ * PlayMicrogameSound, StopMicrogameDisplaySounds). Note n
+ * (0-24) of instrument i is sequence (i % 8) * 25 + n of archive i / 8;
+ * drum d of kit k is sequence k * 14 + d of archive 6; sound s is
+ * sequence s of archive 7. */
+#define DISPLAY_NOTE_PLAYER 11     /* + track 0-3 */
+#define DISPLAY_DRUM_PLAYER 15
+#define DISPLAY_SOUND_PLAYER 7
+#define DISPLAY_DRUM_ARCHIVE 6
+#define DISPLAY_SOUND_ARCHIVE 7
+/* The song plays faster and higher with the tempo: the tempo ratio is
+ * tempo * 256 / 120, and the pitch rises by 384 (6 semitones of 64) per
+ * 120 bpm, rounded down to whole semitones. */
+#define DISPLAY_TEMPO_RATIO_ONE 256
+#define DISPLAY_PITCH_PER_TEMPO 384
+#define DISPLAY_SEMITONE 64
+/* Effect lengths in 20.12 ticks. The flash lightens the BG palette by
+ * |ticks left * 4 - 32| (the most at the start and the end); the shake
+ * moves BG0, BG3 and the sprites by +-2 pixels, switching every 4 ticks. */
+#define DISPLAY_FLASH_TIME 0x10000
+#define DISPLAY_SHAKE_TIME (30 << 12)
+#define DISPLAY_SHAKE_PIXELS 2
+
+/* ---- Tutorial scripts -----------------------------------------------------
+ * The tutorial scripts of the main binary (0x02034a4c-0x02034f8c): the
+ * files TutG1_1.E-TutG3_8.E, TutR1_1.E and TutM1_1.E (names in
+ * gTutorialFileNames), each an array of 0x44-byte commands. */
+typedef struct TutorialCommand {
+    int opcode;                  /* 0x00 0 or TUTORIAL_OP_END ends the file */
+    int unknown4;
+    int label;                   /* 0x08 the label of a TUTORIAL_OP_LABEL */
+    int args[14];
+} TutorialCommand;
+MICROGAME_ENGINE_CHECK(sizeof(TutorialCommand) == 0x44);
+#define TUTORIAL_OP_LABEL 36       /* JumpToScriptLabel looks for these */
+#define TUTORIAL_OP_END 0x4A
+
+typedef struct TutorialScript {
+    int unknown0;
+    TutorialCommand *commands;   /* 0x04 the loaded file (heap), null for none */
+    TutorialCommand current;     /* 0x08 a copy of commands[index]; opcode 0 when stopped */
+    unsigned char pad4C[0x8C - 0x4C];
+    int callStack[8][2];         /* 0x8C (file, index) pairs (PushScriptCallFrame) */
+    int depth;                   /* 0xCC entries used in callStack */
+    int file;                    /* 0xD0 index into gTutorialFileNames, the file names; -1 none */
+    int index;                   /* 0xD4 the command being run */
+    int count;                   /* 0xD8 commands before the end */
+    int messageBank;             /* 0xDC freed by StopTutorialScript; -1 none */
+    int kind;                    /* 0xE0 enum SaveKind: a game, record or comic tutorial */
+    int series;                  /* 0xE4 the series of a game tutorial, 0-2 */
+    int level;                   /* 0xE8 the lesson in the series */
+} TutorialScript;
+MICROGAME_ENGINE_FIELD(TutorialScript, current, 0x08);
+MICROGAME_ENGINE_FIELD(TutorialScript, callStack, 0x8C);
+MICROGAME_ENGINE_FIELD(TutorialScript, depth, 0xCC);
+MICROGAME_ENGINE_FIELD(TutorialScript, messageBank, 0xDC);
+MICROGAME_ENGINE_FIELD(TutorialScript, file, 0xD0);
+MICROGAME_ENGINE_FIELD(TutorialScript, count, 0xD8);
+MICROGAME_ENGINE_FIELD(TutorialScript, level, 0xE8);
+/* Tutorial file numbers: TutG1_1-6 are 0-5, TutG2_1-8 6-13, TutG3_1-8
+ * 14-21, TutR1_1 22, TutM1_1 23. */
+#define TUTORIAL_FILE_SERIES_2 6
+#define TUTORIAL_FILE_RECORD 22
+#define TUTORIAL_FILE_COMIC 23
 
 #endif

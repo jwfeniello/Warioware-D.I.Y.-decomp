@@ -1,28 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FindMatchingGeneratorPhrases ov018_021fab04_usa_FindMatchingGeneratorPhrases
-#define NextMicrogameRandomValue target_01ff8024
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
-extern "C" {
-extern u8 target_01ffe200[];
-unsigned NextMicrogameRandomValue(void *);
-}
+#include "wwdiy/music_editor.h"
 
-struct Phrase {
-  u8 count, kind, flags;
-  s8 degree[4];
-};
-struct Player {
-  u8 pad[0x3580];
-  Phrase *phrases;
-};
-
+/* Stores in `out` (at most `capacity`) the indexes of the phrases of
+ * phraseTable that start on the scale degree of `degree` (mod 7), have at
+ * most `limit` notes and carry all the flags in `flag` plus the flag of
+ * chord bit `chordBit` (1 -> 8, 2 -> 16, 4 or 32 -> 32, 8 -> 64, 16 or
+ * 64 -> 128). Returns how many were stored. */
 extern "C" int FindMatchingGeneratorPhrases(
-    Player *s, int *out, int capacity, int chord, unsigned limit, s8 note,
+    SongGeneratorPanel *panel, int *out, int capacity, int chordBit, unsigned limit, s8 degree,
     u8 flag) {
   u8 flags = flag;
-  switch (chord) {
+  switch (chordBit) {
   case 32:
     flags |= 32;
     break;
@@ -46,12 +38,11 @@ extern "C" int FindMatchingGeneratorPhrases(
     break;
   }
   int count = 0, i = 0;
-  int degree = note % 7;
-  Phrase *p;
-  u8 len;
-  for (; s->phrases[i].count && count < capacity; ++i) {
-    p = &s->phrases[i];
-    if (p->degree[0] % 7 == degree && s->phrases[i].count <= limit &&
+  int start = degree % 7;
+  GeneratorPhrase *p;
+  for (; panel->phraseTable[i].count && count < capacity; ++i) {
+    p = &panel->phraseTable[i];
+    if (p->degrees[0] % 7 == start && panel->phraseTable[i].count <= limit &&
         flags == (flags & p->flags))
       out[count++] = i;
   }

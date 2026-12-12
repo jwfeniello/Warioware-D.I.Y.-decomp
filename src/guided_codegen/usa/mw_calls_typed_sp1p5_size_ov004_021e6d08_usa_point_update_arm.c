@@ -1,11 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleSceneActionButton ov004_021e6d08_usa_point_update
+#define gSaveManagerHigh target_021cad24
 #define ShowControlWithParams target_02012198
 #define OpenRecordEntry target_0202bff0
 #define ActivateButtonAndPlaySound target_02037bd4
 #define OpenSceneActionPrompt_021e6848 target_021e6848
 #define GetSceneSelectionIndex_021ea560 target_021ea560
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -16,14 +18,14 @@ typedef s32 M2C_UNK;
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 extern M2C_UNK target_021b5d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern M2C_UNK target_021eb480;
 extern s32 ShowControlWithParams();
 extern s32 OpenRecordEntry();
 extern s32 ActivateButtonAndPlaySound();
 extern s32 OpenSceneActionPrompt_021e6848();
 extern s32 GetSceneSelectionIndex_021ea560();
-extern u32 target_021a2d24;
+extern u32 gSaveManager;
 extern u8 target_021a2b5d;
 
 void HandleSceneActionButton(void *arg0, s32 arg1) {
@@ -38,10 +40,10 @@ void HandleSceneActionButton(void *arg0, s32 arg1) {
     outgoing_0 = 0;
     ActivateButtonAndPlaySound((s32) arg0, (void *) arg1, 0U, 1, outgoing_0);
     temp_r0 = (s32) GetSceneSelectionIndex_021ea560(arg0, temp_r5);
-    VOL_FIELD(&target_021cad24, s32 *, 0xB48) = temp_r0;
+    VOL_FIELD(&gSaveManagerHigh, s32 *, 0xB48) = temp_r0;
     outgoing_0 = temp_r0;
-    OpenRecordEntry(&target_021a2d24, (s32) &target_021b5d24, 0, 6, outgoing_0);
-    if (VOL_FIELD(&target_021cad24, u8 *, 0xB08) != 0) {
+    OpenRecordEntry(&gSaveManager, (s32) &target_021b5d24, 0, 6, outgoing_0);
+    if (VOL_FIELD(&gSaveManagerHigh, u8 *, 0xB08) != 0) {
         OpenSceneActionPrompt_021e6848(arg0);
         return;
     }

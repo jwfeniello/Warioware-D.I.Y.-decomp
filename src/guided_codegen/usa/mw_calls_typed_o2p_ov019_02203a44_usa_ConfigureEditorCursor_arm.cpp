@@ -1,59 +1,79 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureEditorCursor ov019_02203a44_usa_ConfigureEditorCursor
+#define ShowSetupStagePreview ov019_02203a44_usa_ConfigureEditorCursor
 #define SetControlVisibility target_0200ea20
+#define SetEditorListControlsVisibility target_02034430
+#define gNoCallback target_020bfc00
 #define SetAllObjectsField target_02034460
 #define StartEditorObjectMotionPreview target_021f908c
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define LoadEditorCursorTilemap_021f7950 target_021f7950
-#define SetEditorListControlsVisibility target_02034430
 #define PositionEditorPanel_02204164 target_02204164
 /* NAMES END */
-#include "src/guided_codegen/usa/ov019_editor_panel.h"
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-void SetAllObjectsField(u8 *, int), StartEditorObjectMotionPreview(u8 *), GetSpriteTileOffsetForEngine(u8 *),
-    LoadEditorCursorTilemap_021f7950(u8 *, int);
+extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gNoCallback;    /* the empty callback */
+void SetAllObjectsField(EditorDisplay *, int), StartEditorObjectMotionPreview(MicrogameEditor *),
+    GetSpriteTileOffsetForEngine(unsigned char *tileGraphic),
+    LoadEditorCursorTilemap_021f7950(MicrogameEditor *, int);
+void SetControlVisibility(void *control, int visible),
+    SetEditorListControlsVisibility(EditorDisplay *, int visible),
+    PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
 }
+#define STAGE_STEP_CALLBACK 88
+#define AREA_STEP_CALLBACK 90
+
+/* Callback `i` of the table as a member of the scene control at 0x38: its
+ * this adjustment is stored doubled (112 = 2 x 0x38). */
 static inline MemberCallbackRecord cursorCallback(int i) {
   MemberCallbackRecord p = target_0220b5e0[i];
   p.encodedThisAdjustment -= 112;
   return p;
 }
 
-extern "C" void ConfigureEditorCursor(u8 *s) {
-  SetAllObjectsField(s + 0x5ed08, 0);
-  SetEditorListControlsVisibility(s + 0x5ed08, 1);
-  SetControlVisibility(s + 62320, 0);
-  SetControlVisibility(s + 63464, 0);
-  SetControlVisibility(s + 65064, 0);
-  SetControlVisibility(s + 69608, 0);
-  SetControlVisibility(s + 71664, 0);
-  if ((*(int *)(s + 177968)) == 51 || (*(int *)(s + 177968)) == 52)
-    SetEditorListControlsVisibility(s + 0x5ed08, 0);
-  switch ((*(int *)(s + 177968))) {
+/* Shows previewPanel with no page but the stage (ruleDisplay's objects,
+ * hidden in states 51 and 52). In the area set-ups (states 9, 45, 51,
+ * 52) the selected object is hidden until a motion preview is placed,
+ * which is then started. Draws tileGraphics[1], loads the cursor tilemap,
+ * slides previewPanel to y 0 and gives it onUpdate callback 90 in the area
+ * states (and 22), 88 otherwise. */
+extern "C" void ShowSetupStagePreview(MicrogameEditor *editor) {
+  SetAllObjectsField(&editor->ruleDisplay, 0);
+  SetEditorListControlsVisibility(&editor->ruleDisplay, 1);
+  SetControlVisibility(&editor->panelF370, 0);
+  SetControlVisibility(&editor->panelF7E8, 0);
+  SetControlVisibility(&editor->panelFE28, 0);
+  SetControlVisibility(&editor->examplePanel, 0);
+  SetControlVisibility(&editor->panel117F0, 0);
+  if (editor->state.current == 51 || editor->state.current == 52)
+    SetEditorListControlsVisibility(&editor->ruleDisplay, 0);
+  switch (editor->state.current) {
   case 9:
   case 45:
   case 51:
   case 52:
-    if (!s[0x2b82c])
-      SetControlVisibility(s + 0x5ed20 + (*(int *)(s + 178024)) * 280, 0);
+    if (!editor->motionPreview)
+      SetControlVisibility(&editor->ruleDisplay.sprites[editor->object], 0);
     else
-      StartEditorObjectMotionPreview(s);
+      StartEditorObjectMotionPreview(editor);
     break;
   }
-  GetSpriteTileOffsetForEngine(s + 0x2b984);
-  LoadEditorCursorTilemap_021f7950(s, 0);
-  PositionEditorPanel_02204164(s, target_020bfc00);
-  switch ((*(int *)(s + 177968))) {
+  GetSpriteTileOffsetForEngine(editor->tileGraphics[1]);
+  LoadEditorCursorTilemap_021f7950(editor, 0);
+  PositionEditorPanel_02204164(editor, gNoCallback);
+  switch (editor->state.current) {
   case 9:
   case 22:
   case 45:
   case 51:
   case 52:
-    *(MemberCallbackRecord *)(s + 0xec5c) = cursorCallback(90);
+    *(MemberCallbackRecord *)&editor->previewPanel.onUpdate = cursorCallback(AREA_STEP_CALLBACK);
     break;
   default:
-    *(MemberCallbackRecord *)(s + 0xec5c) = cursorCallback(88);
+    *(MemberCallbackRecord *)&editor->previewPanel.onUpdate = cursorCallback(STAGE_STEP_CALLBACK);
     break;
   }
-  SetControlVisibility(s + 0xec00, 1);
+  SetControlVisibility(&editor->previewPanel, 1);
 }

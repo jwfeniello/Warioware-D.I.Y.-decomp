@@ -1,13 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gNoCallback target_020bfc00
+#define gBgLayers target_021a0ad0
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadScreenTilemap target_02009380
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadCharacterGraphicsFile target_020088e0
 #define gMessageBank target_021a2760
+#define gSaveManagerHigh target_021cad24
 #define LoadPaletteFile_02007a6c target_02007a6c
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetEntryAnimation target_02011960
+#define gScreens target_020c94f4
 #define LoadSceneResourceDefault target_02007a58
+#define gSubBg1 target_021a0b34
 #define LoadMessageBank target_0200c2e0
 #define LoadTwoResources target_0200136c
 #define LoadSceneCharResource target_0200aff0
@@ -18,8 +23,11 @@
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gPalettes target_021a0a6c
+#define gMainBg1 target_021a0ae4
+#define gSaveManager target_021a2d24
 #define FreeSceneBuffers target_021df56c
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define ResetBackgroundLayers target_02009b20
 #define ReloadBackgroundPalettes target_02009b8c
@@ -41,9 +49,9 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" u8 gMessageBank[];
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gScreens[];
 extern "C" u8 target_021e0f54[];
-extern "C" u8 target_021a0a6c[];
+extern "C" u8 gPalettes[];
 extern "C" u8 target_021e0f64[];
 extern "C" u8 target_021e0f78[];
 extern "C" u8 target_021e0f8c[];
@@ -53,13 +61,13 @@ extern "C" u8 target_021e0fc8[];
 extern "C" u8 target_021e0fdc[];
 extern "C" u8 target_021e0ff0[];
 extern "C" u8 target_021e100c[];
-extern "C" u8 target_021a0ad0[];
+extern "C" u8 gBgLayers[];
 extern "C" u8 target_021a0b20[];
-extern "C" u8 target_021a0b34[];
+extern "C" u8 gSubBg1[];
 extern "C" u8 target_021e1020[];
 extern "C" u8 target_021a0b5c[];
 extern "C" u8 target_021e1034[];
-extern "C" u8 target_021a0ae4[];
+extern "C" u8 gMainBg1[];
 extern "C" u32 target_021e0628[];
 extern "C" u32 target_021e063c[];
 extern "C" u8 target_021e104c[];
@@ -72,8 +80,8 @@ extern "C" u8 target_021e03b0[];
 extern "C" s32 target_021e0580[];
 extern "C" u32 target_021a2b88;
 extern "C" u32 target_021e037c[];
-extern "C" u8 target_021a2d24[];
-extern "C" u32 target_020bfc00[];
+extern "C" u8 gSaveManager[];
+extern "C" u32 gNoCallback[];
 extern "C" u32 target_021e0678[];
 extern "C" u32 target_021e0650[];
 extern "C" u32 target_021e0664[];
@@ -81,11 +89,11 @@ extern "C" u8 target_021a0b48[];
 extern "C" u8 target_021e108c[];
 extern "C" u8 target_021e1098[];
 extern "C" u8 target_021a4d24[];
-extern "C" u8 target_021cad24[];
+extern "C" u8 gSaveManagerHigh[];
 
 extern "C" s32 FreeSceneBuffers(...);
 extern "C" s32 LoadMessageBank(...);
-extern "C" s32 DestructSceneBase(...);
+extern "C" s32 ResetScreenSettings(...);
 extern "C" s32 ApplyDisplaySettings(...);
 extern "C" s32 LoadTwoResources(...);
 extern "C" s32 GetSpriteShapeSizeIndex(...);
@@ -119,8 +127,8 @@ extern "C" s32 SizePromptToText(...);
 extern "C" s32 ConfigurePromptWindow_02038514(...);
 
 #define PW(o) (*(s32 *)(p + (o)))
-#define GW(o) (*(s32 *)(target_020c94f4 + (o)))
-#define SLOT(r) (target_021a0a6c + (r) * 0xc)
+#define GW(o) (*(s32 *)(gScreens + (o)))
+#define SLOT(r) (gPalettes + (r) * 0xc)
 #define NODE(p) ((p) != 0 ? (p) + 0x38 : 0)
 
 extern "C" void ov001_021deaa4_usa_Function(u8 *p)
@@ -131,7 +139,7 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
     FreeSceneBuffers(p);
     LoadMessageBank(gMessageBank, 1);
     LoadMessageBank(gMessageBank, 2);
-    DestructSceneBase(target_020c94f4);
+    ResetScreenSettings(gScreens);
     GW(0x130) = 2;
     GW(0x10) = 0x13;
     GW(0x138) = 0x1b;
@@ -147,7 +155,7 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
     GW(0x158) = 5;
     GW(0x170) = 3;
     GW(0x188) = 7;
-    ApplyDisplaySettings(target_020c94f4);
+    ApplyDisplaySettings(gScreens);
     LoadTwoResources(target_021e0f54);
 
     r = GetSpriteShapeSizeIndex(0x14);
@@ -168,19 +176,19 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
     LoadCharacterGraphicsFile(0x27, target_021e0ff0, 0, 1);
     LoadSceneCharResource(0x10, target_021e100c, 0, 1);
     LoadSceneCharResource(0x20, target_021e100c, 0, 1);
-    ResetBackgroundLayers(target_021a0ad0);
-    ReloadBackgroundPalettes(target_021a0ad0);
+    ResetBackgroundLayers(gBgLayers);
+    ReloadBackgroundPalettes(gBgLayers);
     SetSceneLayerParams(target_021a0b20, 3, 0);
-    SetSceneLayerParams(target_021a0b34, 3, 0);
-    LoadScreenTilemap(target_021a0ad0, target_021e1020, 0, 0);
+    SetSceneLayerParams(gSubBg1, 3, 0);
+    LoadScreenTilemap(gBgLayers, target_021e1020, 0, 0);
     LoadScreenTilemap(target_021a0b5c, target_021e1034, 0, 0);
-    target_021a0ad0[0x10] = 1;
-    target_021a0ad0[0x24] = 1;
-    target_021a0ad0[0x60] = 1;
-    target_021a0ad0[0x74] = 1;
-    target_021a0ad0[0x88] = 1;
-    target_021a0ad0[0x9c] = 1;
-    FillTilemapRange(target_021a0ae4, 0);
+    gBgLayers[0x10] = 1;
+    gBgLayers[0x24] = 1;
+    gBgLayers[0x60] = 1;
+    gBgLayers[0x74] = 1;
+    gBgLayers[0x88] = 1;
+    gBgLayers[0x9c] = 1;
+    FillTilemapRange(gMainBg1, 0);
 
     for (i = 0; i < 5; i++) {
         LoadCanvasCharFileWithFormat(p + 0x24d8 + i * 0x28, target_021e0628[i], 0, 1);
@@ -215,14 +223,14 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
 
     s32 found = target_021a2b88 != 0;
     for (i = 0; i <= 4; i++) {
-        if (target_021a2d24[target_021e037c[i] + 0x2b1c] != 0) {
+        if (gSaveManager[target_021e037c[i] + 0x2b1c] != 0) {
             if (!found)
                 target_021a2b88 = i;
             found = 1;
         } else {
             SetEntryAnimation(p + 0x2714 + i * 0x170, 0, 1);
-            PW(i * 0x170 + 0x2780) = target_020bfc00[0];
-            PW(i * 0x170 + 0x2784) = target_020bfc00[1];
+            PW(i * 0x170 + 0x2780) = gNoCallback[0];
+            PW(i * 0x170 + 0x2784) = gNoCallback[1];
         }
     }
 
@@ -230,7 +238,7 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
     LoadPaletteFile_02007a6c(SLOT(r), target_021e0678[target_021a2b88], 0, 0, 0x40);
     LoadCharacterGraphicsFile(0x25, target_021e0628[target_021a2b88], 0, 1);
     LoadCharacterGraphicsFile(0x26, target_021e0650[target_021a2b88], 0, 1);
-    LoadScreenTilemap(target_021a0b34, target_021e063c[target_021a2b88], 0, 0);
+    LoadScreenTilemap(gSubBg1, target_021e063c[target_021a2b88], 0, 0);
     LoadScreenTilemap(target_021a0b48, target_021e0664[target_021a2b88], 0, 0);
     for (i = 5; i <= 9; i++)
         SetEntryAnimation(p + 0x2714 + i * 0x170, 0, 0);
@@ -243,7 +251,7 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
         *(s16 *)(p + 0x3588) = x;
         *(s16 *)(p + 0x358a) = y;
     }
-    StartSlideInFromLeft(p + 0x3f2c, 0x68, 8, NODE(p), target_020bfc00[0], target_020bfc00[1]);
+    StartSlideInFromLeft(p + 0x3f2c, 0x68, 8, NODE(p), gNoCallback[0], gNoCallback[1]);
     ShowBackgroundMessageForSelection(p);
     PW(0x40f4) = (s32)NODE(p);
     p[0x40bd] = (p[0x40bd] & ~1) | 1;
@@ -266,27 +274,27 @@ extern "C" void ov001_021deaa4_usa_Function(u8 *p)
     GW(0x1c4) = 0;
     GW(0x1c8) = r;
     ShowControlWithParams(p + 0x409c, 1, 0x10, 1, 1);
-    PW(0x4150) = target_020bfc00[0];
-    PW(0x4154) = target_020bfc00[1];
+    PW(0x4150) = gNoCallback[0];
+    PW(0x4154) = gNoCallback[1];
     LoadTwoResources(target_021e108c);
     LoadScreenTilemap(p + 0x2618, target_021e1098, 0, 0);
 
     if ((*(u32 *)(target_021a4d24 + 0xb2c) & 0x1000) == 0) {
         DisplayMenuDateAndTime(p);
-        s32 z0 = target_020bfc00[0];
-        s32 z1 = target_020bfc00[1];
+        s32 z0 = gNoCallback[0];
+        s32 z1 = gNoCallback[1];
         ConfigurePromptActions_02038290(p, 0, target_021e0580[0x50 / 4], target_021e0580[0x54 / 4] - 0x70,
                         target_021e0580[0], target_021e0580[1] - 0x70, z0, z1, z0, z1, z0, z1);
-    } else if (target_021cad24[0xb28] != 0) {
+    } else if (gSaveManagerHigh[0xb28] != 0) {
         r = GetMessageString(gMessageBank, 0x10008);
         SizePromptToText(p, p + 0x2618, r, 0x200, 1, 0xb, 0xc, 0x14);
-        ConfigurePromptWindow_02038514(p, target_020bfc00[0], target_020bfc00[1], target_020bfc00[0], target_020bfc00[1]);
-        target_021cad24[0xb28] = 0;
-    } else if (target_021cad24[0xb29] != 0) {
+        ConfigurePromptWindow_02038514(p, gNoCallback[0], gNoCallback[1], gNoCallback[0], gNoCallback[1]);
+        gSaveManagerHigh[0xb28] = 0;
+    } else if (gSaveManagerHigh[0xb29] != 0) {
         r = GetMessageString(gMessageBank, 0x10009);
         SizePromptToText(p, p + 0x2618, r, 0x200, 1, 0xb, 0xc, 0x14);
         ConfigurePromptWindow_02038514(p, target_021e0580[0x68 / 4], target_021e0580[0x6c / 4] - 0x70,
-                        target_020bfc00[0], target_020bfc00[1]);
-        target_021cad24[0xb29] = 0;
+                        gNoCallback[0], gNoCallback[1]);
+        gSaveManagerHigh[0xb29] = 0;
     }
 }

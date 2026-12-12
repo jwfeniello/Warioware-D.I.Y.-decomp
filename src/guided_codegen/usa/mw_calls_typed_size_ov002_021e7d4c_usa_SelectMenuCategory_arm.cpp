@@ -2,6 +2,7 @@
 #define SelectMenuCategory ov002_021e7d4c_usa_SelectMenuCategory
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define SetMenuPanelControlsVisibility target_021e751c
 #define SetMenuActionButtons target_021e9c2c
 #define ApplyMenuCategoryLayout target_021ea520
@@ -23,7 +24,7 @@ struct Choices {
   int base[3];
 };
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 extern Choices target_021ed2a0;
 extern int target_021a2bdc, target_021a2be0, target_021a2c60, target_021a2c04;
 void SetMenuPanelControlsVisibility(u8 *),
@@ -40,7 +41,7 @@ extern "C" void SelectMenuCategory(u8 *scene, int choice,
                                                       int immediate) {
   if (immediate) {
     SetMenuPanelControlsVisibility(scene);
-    SetMenuActionButtons(scene, 1, 2, target_020bfc00);
+    SetMenuActionButtons(scene, 1, 2, gNoCallback);
     ApplyMenuCategoryLayout(scene, target_021a2bdc);
     SetMenuCategoryControlVisibility(scene);
   }

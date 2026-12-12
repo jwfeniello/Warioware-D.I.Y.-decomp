@@ -1,48 +1,35 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ToggleEditorOptionFlagButton ov017_021ea130_usa_pointees
+#define ToggleGuideButton ov017_021ea130_usa_pointees
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
 
-struct Data_AnimatePromptTextFromTable_arg1_field4 {
-    u8 padding_0[16];
-    u32 field_10;
-};
-struct Data_AnimatePromptTextFromTable_arg1 {
-    u8 padding_0[4];
-    struct Data_AnimatePromptTextFromTable_arg1_field4 * field_4;
-};
-struct Data_func_ov017_021ea130_arg0 {
-    u8 padding_0[118174];
-    u8 field_1cd9e;
-    u8 padding_1cd9f[28854];
-    u8 field_23e55;
-};
-void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
-void AnimatePromptTextFromTable(void *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
+void ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
+void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
 
-void ToggleEditorOptionFlagButton(struct Data_func_ov017_021ea130_arg0 *arg0, s32 arg1) {
-    s32 outgoing_0;
-    u32 var_r1;
+/* Press handler of the canvas overlay button (probably a grid): toggles
+ * guideShown, animates the button (last argument -1 when it is now
+ * on), shows the prompt for the new state and sets canvasChanged. */
+void ToggleGuideButton(GraphicsEditor *editor, GraphicsWidget *button) {
+    unsigned int on;
 
-    if (arg0->field_23e55 == 0) {
-        var_r1 = 1;
+    /* Stored through a local: storing 1 or 0 in each branch compiles
+     * differently. */
+    if (editor->guideShown == 0) {
+        on = 1;
     } else {
-        var_r1 = 0;
+        on = 0;
     }
-    arg0->field_23e55 = var_r1;
-    if (var_r1 & 0xFF) {
-        outgoing_0 = -1;
-        ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, 1, outgoing_0);
+    editor->guideShown = on;
+    if (editor->guideShown) {
+        ActivateButtonAndPlaySound(editor, button, 0, 1, -1);
     } else {
-        outgoing_0 = 0;
-        ActivateButtonAndPlaySound(arg0, (void *) arg1, 1U, 1, outgoing_0);
+        ActivateButtonAndPlaySound(editor, button, 1, 1, 0);
     }
-    AnimatePromptTextFromTable(arg0, (struct Data_AnimatePromptTextFromTable_arg1 *) arg1, (s32) arg0->field_23e55, 0);
-    arg0->field_1cd9e = 1;
+    AnimatePromptTextFromTable(editor, button, (s32) editor->guideShown, 0);
+    editor->canvasChanged = 1;
 }
-

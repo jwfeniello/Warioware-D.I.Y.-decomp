@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplySceneLayerStepAndVisibility ov023_021ea234_usa_m2c_sweep_sp2p4_byte_s
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 /* NAMES END */
 typedef unsigned int u32;
@@ -12,7 +13,7 @@ typedef s32 M2C_UNK;
 
  SetControlVisibility();
  ApplySceneLayerStep_021ed7c4();
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 extern M2C_UNK target_021ee558;
 
 void ApplySceneLayerStepAndVisibility(void *arg0) {
@@ -31,6 +32,6 @@ void ApplySceneLayerStepAndVisibility(void *arg0) {
     } while (var_r8_2 < 4);
     SetControlVisibility(((void *)arg0) + 0x44E94, 0);
     ApplySceneLayerStep_021ed7c4(arg0, 0, &target_021ee558, 7);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) & ~2);
+    M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~2);
 }
 

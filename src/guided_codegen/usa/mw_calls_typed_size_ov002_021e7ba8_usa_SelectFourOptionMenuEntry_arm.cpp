@@ -2,6 +2,7 @@
 #define SelectFourOptionMenuEntry ov002_021e7ba8_usa_SelectFourOptionMenuEntry
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
+#define gNoCallback target_020bfc00
 #define SetMenuPanelControlsVisibility target_021e751c
 #define ResetMenuOptionState target_021e6690
 #define SetMenuMessageTextIfReady target_021eb284
@@ -25,7 +26,7 @@ struct Choices {
   int base[3];
 };
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 extern Choices target_021ed2a0;
 extern int target_021a2bdc, target_021a2be0, target_021a2c60, target_021a2c04;
 void SetMenuPanelControlsVisibility(u8 *),
@@ -46,7 +47,7 @@ extern "C" void SelectFourOptionMenuEntry(u8 *scene,
   if (immediate) {
     SetMenuPanelControlsVisibility(scene);
     SetControlVisibility(scene + 0x3e8c, 1);
-    SetPairedWidgetVisibility(scene, 1, target_020bfc00);
+    SetPairedWidgetVisibility(scene, 1, gNoCallback);
   }
   for (int i = 0; i < 4; i++) {
     u8 *item = scene + 0x3f64 + (i + 5) * 368;

@@ -2,17 +2,22 @@
 #define UpdateIntroSequence_021e9838 ov025_021e9838_usa_UpdateIntroSequence
 #define StartWidgetMotionDefault target_0200d75c
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define LoadTileResourceAt target_02008fac
 #define CopyTilemapRectangle target_0200906c
 #define UpdateAnimationTimer target_0200d814
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 #define LoadPaletteFromBuffer target_02007b0c
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gPlayTempo target_020c0b70
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneBackgroundCharData target_02008a28
 #define PushAnimationKeyframe target_0200d7bc
 #define _s32_div_f target_020b3f68
 #define SetWidgetSpritePriority target_0200a90c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 #define StartInterpolationReversed target_0200c558
 /* NAMES END */
@@ -20,13 +25,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern u8 *target_020c0b70;
-extern u8 target_020c94f4[];
-extern u8 target_021a0a6c[];
+extern u8 *gPlayTempo;
+extern u8 gScreens[];
+extern u8 gPalettes[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b48[];
-extern u8 target_021a0ae4[];
-extern u8 target_021a0b34[];
+extern u8 gMainBg1[];
+extern u8 gSubBg1[];
 extern u8 target_021f098c[];
 extern u8 target_021f0e10[];
 int GetSpriteShapeSizeIndex(int id);
@@ -41,15 +46,15 @@ int _s32_div_f(int id, u8 *table);
 void SetControlVisibility(u8 *sprite, int visible);
 void SetSpriteAnimationIndex(u8 *anim, int id);
 void SetWidgetSpritePriority(u8 *anim);
-void ApplySpriteIfEnabled(u8 *p, int v);
+void PlaySoundIfEnabled(u8 *p, int v);
 void PlaySoundEffect(u8 *p, int v);
 int StartInterpolationReversed(int t, int t0, int t1, int v0, int v1);
 }
 
 #define I32(p, off) (*(int *)((p) + (off)))
 #define S16(p, off) (*(short *)((p) + (off)))
-#define SLOT(id) (target_021a0a6c + GetSpriteShapeSizeIndex(id) * 12)
-#define TEXT(id) ((u16)_s32_div_f((id), target_020c0b70))
+#define SLOT(id) (gPalettes + GetSpriteShapeSizeIndex(id) * 12)
+#define TEXT(id) ((u16)_s32_div_f((id), gPlayTempo))
 
 extern "C" int UpdateIntroSequence_021e9838(u8 *self, int time)
 {
@@ -117,10 +122,10 @@ extern "C" int UpdateIntroSequence_021e9838(u8 *self, int time)
     switch (I32(self, 0x44fe4)) {
     case 0:
         if (frame > 0x3c) {
-            I32(target_020c94f4, 0x10) |= 2;
-            I32(target_020c94f4, 0x138) |= 2;
-            CopyTilemapRectangle(target_021a0ae4, 0, 0, 0x40, 0x18, self + 0x42380, 0, 0);
-            CopyTilemapRectangle(target_021a0b34, 0, 0, 0x40, 0x18, self + 0x423e4, 0, 0);
+            I32(gScreens, 0x10) |= 2;
+            I32(gScreens, 0x138) |= 2;
+            CopyTilemapRectangle(gMainBg1, 0, 0, 0x40, 0x18, self + 0x42380, 0, 0);
+            CopyTilemapRectangle(gSubBg1, 0, 0, 0x40, 0x18, self + 0x423e4, 0, 0);
             LoadTileResourceAt(target_021a0af8, 0, self + 0x42394);
             LoadTileResourceAt(target_021a0b48, 0, self + 0x423f8);
         } else if (frame > 9) {
@@ -133,7 +138,7 @@ extern "C" int UpdateIntroSequence_021e9838(u8 *self, int time)
         if (frame > 0xb4) {
             SetControlVisibility(self + 0x438dc, 1);
             if (self[0x44fe3] == 0) {
-                ApplySpriteIfEnabled(self + 0x411c8, 0x1ee);
+                PlaySoundIfEnabled(self + 0x411c8, 0x1ee);
                 self[0x44fe3] = 1;
             }
         }
@@ -146,13 +151,13 @@ extern "C" int UpdateIntroSequence_021e9838(u8 *self, int time)
         }
         pos = I32(self, 0x44fdc) >> 12;
         if (pos <= 0x100) {
-            I32(target_020c94f4, 0xbc) = pos;
-            I32(target_020c94f4, 0x1e4) = pos;
+            I32(gScreens, 0xbc) = pos;
+            I32(gScreens, 0x1e4) = pos;
         } else {
-            I32(target_020c94f4, 0xbc) = pos - 0x100;
-            I32(target_020c94f4, 0x1e4) = pos - 0x100;
-            CopyTilemapRectangle(target_021a0ae4, 0, 0, 0x30, 0x18, self + 0x42380, 0x20, 0);
-            CopyTilemapRectangle(target_021a0b34, 0, 0, 0x30, 0x18, self + 0x423e4, 0x20, 0);
+            I32(gScreens, 0xbc) = pos - 0x100;
+            I32(gScreens, 0x1e4) = pos - 0x100;
+            CopyTilemapRectangle(gMainBg1, 0, 0, 0x30, 0x18, self + 0x42380, 0x20, 0);
+            CopyTilemapRectangle(gSubBg1, 0, 0, 0x30, 0x18, self + 0x423e4, 0x20, 0);
         }
         pos = I32(self, 0x44fdc) >> 12;
         S16(self, 0x438f0) = 0x80 - pos;

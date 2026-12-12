@@ -5,40 +5,50 @@
 #define ClampInt_021e93b8 target_021e93b8
 #define _s32_div_f target_020b3f68
 /* NAMES END */
+/* WarioWare D.I.Y., ARM946E-S. */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/canvas.h"
 
 s32 _s32_div_f(s32, s32);
-void SetCanvasPixel(void *, s32, s32, u8);
-void ClampInt_021e93b8(s32 *, s32, s32);
+void SetCanvasPixel(CanvasSurface *, s32 x, s32 y, u8 colour);
+void ClampInt_021e93b8(s32 *, s32 min, s32 max);
 
-void DrawPositionPreviewIcon(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 sp4;
-    s32 sp0;
-    s32 temp_r2;
-    s32 var_r5;
-    s32 var_r5_2;
+/* The icon: a 20 x 14 pixel frame with the point inside it. */
+#define ICON_WIDTH 20
+#define ICON_HEIGHT 14
+#define FRAME_COLOUR 4
+#define POINT_COLOUR 7
 
-    var_r5 = 0;
+/* Draws a small map of a position on `surface` at (originX, originY): a
+ * 20 x 14 frame in colour 4 and a 2 x 2 point in colour 7 at
+ * (x x 20 / 192, y x 14 / 128), kept inside the frame. `editor` is not
+ * used. */
+void DrawPositionPreviewIcon(s32 editor, s32 x, s32 y, s32 surface, s32 originX, s32 originY) {
+    s32 pointX;
+    s32 pointY;
+    s32 i;
+    s32 j;
+
+    i = 0;
     do {
-        SetCanvasPixel((void *) arg3, arg4 + var_r5, arg5, 4U);
-        SetCanvasPixel((void *) arg3, arg4 + var_r5, arg5 + 0xD, 4U);
-        var_r5 += 1;
-    } while (var_r5 < 0x14);
-    var_r5_2 = 1;
+        SetCanvasPixel((CanvasSurface *) surface, originX + i, originY, FRAME_COLOUR);
+        SetCanvasPixel((CanvasSurface *) surface, originX + i, originY + (ICON_HEIGHT - 1), FRAME_COLOUR);
+        i += 1;
+    } while (i < ICON_WIDTH);
+    j = 1;
     do {
-        SetCanvasPixel((void *) arg3, arg4, arg5 + var_r5_2, 4U);
-        SetCanvasPixel((void *) arg3, arg4 + 0x13, arg5 + var_r5_2, 4U);
-        var_r5_2 += 1;
-    } while (var_r5_2 < 0xD);
-    sp4 = _s32_div_f(arg1 * 0x14, 0xC0);
-    sp0 = (s32) ((arg2 * 0xE) + ((u32) ((arg2 * 0xE) >> 6) >> 0x19)) >> 7;
-    ClampInt_021e93b8(&sp4, 1, 0x12);
-    ClampInt_021e93b8(&sp0, 1, 0xC);
-    SetCanvasPixel((void *) arg3, (arg4 + sp4) - 1, (arg5 + sp0) - 1, 7U);
-    SetCanvasPixel((void *) arg3, arg4 + sp4, (arg5 + sp0) - 1, 7U);
-    SetCanvasPixel((void *) arg3, (arg4 + sp4) - 1, arg5 + sp0, 7U);
-    SetCanvasPixel((void *) arg3, arg4 + sp4, arg5 + sp0, 7U);
+        SetCanvasPixel((CanvasSurface *) surface, originX, originY + j, FRAME_COLOUR);
+        SetCanvasPixel((CanvasSurface *) surface, originX + (ICON_WIDTH - 1), originY + j, FRAME_COLOUR);
+        j += 1;
+    } while (j < ICON_HEIGHT - 1);
+    pointX = _s32_div_f(x * ICON_WIDTH, 0xC0);
+    pointY = y * ICON_HEIGHT / 128;
+    ClampInt_021e93b8(&pointX, 1, ICON_WIDTH - 2);
+    ClampInt_021e93b8(&pointY, 1, ICON_HEIGHT - 2);
+    SetCanvasPixel((CanvasSurface *) surface, (originX + pointX) - 1, (originY + pointY) - 1, POINT_COLOUR);
+    SetCanvasPixel((CanvasSurface *) surface, originX + pointX, (originY + pointY) - 1, POINT_COLOUR);
+    SetCanvasPixel((CanvasSurface *) surface, (originX + pointX) - 1, originY + pointY, POINT_COLOUR);
+    SetCanvasPixel((CanvasSurface *) surface, originX + pointX, originY + pointY, POINT_COLOUR);
 }
-

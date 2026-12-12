@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenSelectedTransferEntry ov005_021ed5c0_usa_OpenSelectedTransferEntry
+#define gNoCallback target_020bfc00
 #define ShowTransferMenuPrompt target_021fcb2c
 #define GetTransferRecordInPair target_021ed528
 #define GetCurrentTransferEntryName target_021ee154
@@ -49,11 +50,11 @@ extern "C" void OpenSelectedTransferEntry(u8 *s) {
       ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
       MemberCallbackRecord cb = target_02204fa0[317];
       cb.encodedThisAdjustment -= 112;
-      ConfigurePromptActions_02038290(s, s + 0x28610, cb, target_020bfc00, target_020bfc00,
-                      target_020bfc00, target_020bfc00);
+      ConfigurePromptActions_02038290(s, s + 0x28610, cb, gNoCallback, gNoCallback,
+                      gNoCallback, gNoCallback);
     }
   } else {
     ConfigureTransferTransition(s, target_022057d0, 1, 0, 1);
-    SetTransferPromptCallback(s, 0, target_020bfc00);
+    SetTransferPromptCallback(s, 0, gNoCallback);
   }
 }

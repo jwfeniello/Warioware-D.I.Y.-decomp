@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadEditorRecordControls ov019_021fdb88_usa_LoadEditorRecordControls
 #define SetAnimationActive target_0200ee2c
-#define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
+#define ReadRuleBits target_0202d690
 #define ReadSignedRuleBits target_0202d6f8
 #define GetAbsoluteX target_0200eed4
 #define IsObjectRuleSlotUsed target_02030a34
@@ -11,11 +11,11 @@
 #define SetControlVisibility target_0200ea20
 #define MoveControlToControl target_0200ef78
 #define ShowSlidingEditorControl_02203498 target_02203498
-#define ShowEditorCursorWidget target_02203568
+#define ShowObjectInfoPanel target_02203568
 #define SeekControlAnimationToEnd target_0200e360
 #define LoadEditorBackgrounds target_021f168c
-#define ApplySpriteIfEnabled target_02005b84
-#define DrawMenuRowMessages_021f6a54 target_021f6a54
+#define PlaySoundIfEnabled target_02005b84
+#define DrawObjectRuleList target_021f6a54
 #define LoadEditorToolbarTilesTop target_021f72fc
 #define LoadEditorRowTilesNext target_021f7370
 #define LoadEditorModePanelTilemapA target_021f7d38
@@ -23,68 +23,95 @@
 #define RefreshObjectAnimationSlotPreviews target_021f8e24
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;
-int ReadRuleBits(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
-    ReadSignedRuleBits(u8 *, int, int), GetAbsoluteX(u8 *),
-    IsObjectRuleSlotUsed(u8 *, int, int), IsSceneEnabled();
-void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
-    MoveControlToControl(u8 *, u8 *), ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int),
-    ShowEditorCursorWidget(u8 *), SetAnimationActive(u8 *, int), SeekControlAnimationToEnd(u8 *),
-    LoadEditorBackgrounds(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
-    DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
-    LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
+extern u8 *target_021cb850;  /* CurrentGame: the game being edited */
+int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+    ReadSignedRuleBits(const void *bits, int start, int width), GetAbsoluteX(EditorPanel *),
+    IsObjectRuleSlotUsed(u8 *game, int object, int rule), IsSceneEnabled();
+void SetEditorInputMode1(MicrogameEditor *), SetControlVisibility(EditorControl *, int),
+    MoveControlToControl(EditorControl *, EditorControl *),
+    ShowSlidingEditorControl_02203498(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+    ShowObjectInfoPanel(MicrogameEditor *), SetAnimationActive(EditorControl *, int),
+    SeekControlAnimationToEnd(EditorControl *), LoadEditorBackgrounds(MicrogameEditor *, int),
+    PlaySoundIfEnabled(u8 *sound, int),
+    DrawObjectRuleList(MicrogameEditor *), LoadEditorToolbarTilesTop(MicrogameEditor *),
+    LoadEditorRowTilesNext(MicrogameEditor *), LoadEditorModePanelTilemapA(MicrogameEditor *),
+    RefreshObjectSlotEditButtons(MicrogameEditor *), RefreshObjectAnimationSlotPreviews(MicrogameEditor *);
 }
 
+/* Fields of rule 0 read here (bit start, width). */
+#define START_ART 12, 8        /* action 0: the start art (previewArt) */
+#define START_PLAYBACK 20, 8   /* action 0: the art's playback (`option`) */
+#define START_SPEED 28, 8      /* action 0: the art's speed (artSpeed) */
+#define START_X 17, 10         /* action 1: start position, signed */
+#define START_Y 27, 10
+/* Field reads with the bit and width given by one of the macros above.
+ * The port build counts call arguments in the source text, where such a
+ * call shows two; through these wrappers it is not miscounted. */
+#define READ_FIELD(bits, field) ReadRuleBits(bits, field)
+#define READ_SIGNED_FIELD(bits, field) ReadSignedRuleBits(bits, field)
+#define TOOLBAR(i) controls2AC8[i]
+#define RULE_CURSOR ruleButtons[6]
+#define RULE_LIST_SOUND 362
+
+/* Stores a clamped value. The plain assignment compiles differently. */
 template <class Out, class A0, class A1, class A2>
-inline void storeClampedValue(Out &output, A0 arg0, A1 arg1, A2 arg2) {
-  output = ClampUnsigned_021e389c(arg0, arg1, arg2);
+inline void storeClampedValue(Out &output, A0 value, A1 min, A2 max) {
+  output = ClampUnsigned_021e389c(value, min, max);
 }
 
-extern "C" void LoadEditorRecordControls(u8 *s,
-                                                            int refresh) {
-  u8 *rec;
-  u8 **const model = &target_021cb850;
-  u8 *fieldBase = s + 0x2b768;
-  rec = *model + 0xbb89 + *(int *)(fieldBase) * 720;
-  *(int *)(s + 178164) =
-      ClampUnsigned_021e389c(ReadRuleBits(rec + 48, 12, 8), 0, 3);
-  *(int *)(s + 178168) =
-      ClampUnsigned_021e389c(ReadRuleBits(rec + 48, 20, 8), 0, 2);
-  storeClampedValue(*(int *)(s + 178172), ReadRuleBits(rec + 48, 28, 8), 0,
-                    4);
-  *(short *)(s + 178176) = ReadSignedRuleBits(rec + 60, 17, 10);
-  *(short *)(s + 178178) = ReadSignedRuleBits(rec + 60, 27, 10);
-  *(int *)(s + 0x2b808) = 0;
-  *(int *)(s + 0x2b850) = 0;
-  *(int *)(s + 0x2b814) = *(int *)(fieldBase);
-  s[0x58] |= 128;
-  SetEditorInputMode1(s);
-  SetControlVisibility(s + 0x15158, 1);
-  MoveControlToControl(s + 0x15158, s + 0x148b8 + *(int *)(s + 0x2b76c) * 368);
-  ShowSlidingEditorControl_02203498(s, s + 0x147e0, refresh, 1);
-  if (GetAbsoluteX(s + 0xd8d0) == 256)
-    ShowEditorCursorWidget(s);
-  SetAnimationActive(s + 0x2da8, 1);
-  SetAnimationActive(s + 0x2f18, IsObjectRuleSlotUsed(*model, *(int *)(s + 0x2b768),
-                                              *(int *)(s + 0x2b76c)));
-  SetAnimationActive(s + 14264, 0);
-  SetAnimationActive(s + 15000, 0);
-  SetAnimationActive(s + 16472, 0);
-  SetAnimationActive(s + 16840, 0);
-  SetAnimationActive(s + 17208, 0);
-  SetAnimationActive(s + 17576, 0);
-  SetAnimationActive(s + 21256, 0);
-  SetAnimationActive(s + 21624, 0);
-  SeekControlAnimationToEnd(s + 0x4058);
-  LoadEditorBackgrounds(s, 0);
-  DrawMenuRowMessages_021f6a54(s);
-  LoadEditorToolbarTilesTop(s);
-  LoadEditorRowTilesNext(s);
-  LoadEditorModePanelTilemapA(s);
-  RefreshObjectSlotEditButtons(s);
+/* Opens the rule list of the selected object. Reads the object's start
+ * settings from its rule 0: previewArt (0-3), option (0-2), artSpeed
+ * (0-4) from action 0 and the start position into savedArea[0], [1] from
+ * action 1. Clears item and savedListScroll, sets chosenObject to the
+ * object and the scene control's CONTROL_BUSY, sets input mode 1, puts
+ * the rule cursor on the selected rule's button and slides rulePanel in
+ * (`refresh` reverses the direction). Shows the object info panel if it
+ * is off screen (x 256). Toolbar: [2] active, [3] when the rule's slot is
+ * used, [9], [11], [15]-[18], [28], [29] inactive. Redraws the rule rows
+ * and tiles and the edit buttons; with `refresh`, also the art previews
+ * of chosenObject. Plays sound 362 on sound29E8 when the scene is
+ * enabled. */
+extern "C" void LoadEditorRecordControls(MicrogameEditor *editor, int refresh) {
+  SavedRule *startRule;
+  u8 **const game = &target_021cb850;
+  int *object = &editor->object;
+  startRule = (SavedRule *)(*game + GAME_RULES + *object * GAME_RULES_PER_OBJECT);
+  editor->previewArt = ClampUnsigned_021e389c(READ_FIELD(&startRule->actions[0], START_ART), 0, 3);
+  editor->option = ClampUnsigned_021e389c(READ_FIELD(&startRule->actions[0], START_PLAYBACK), 0, 2);
+  storeClampedValue(editor->artSpeed, READ_FIELD(&startRule->actions[0], START_SPEED), 0, 4);
+  editor->savedArea[0] = READ_SIGNED_FIELD(&startRule->actions[1], START_X);
+  editor->savedArea[1] = READ_SIGNED_FIELD(&startRule->actions[1], START_Y);
+  editor->item = 0;
+  editor->savedListScroll = 0;
+  editor->chosenObject = *object;
+  editor->control.flags |= CONTROL_BUSY;
+  SetEditorInputMode1(editor);
+  SetControlVisibility(&editor->RULE_CURSOR, 1);
+  MoveControlToControl(&editor->RULE_CURSOR, &editor->ruleButtons[editor->rule]);
+  ShowSlidingEditorControl_02203498(editor, &editor->rulePanel, refresh, 1);
+  if (GetAbsoluteX(&editor->objectInfoPanel) == 256)
+    ShowObjectInfoPanel(editor);
+  SetAnimationActive(&editor->TOOLBAR(2), 1);
+  SetAnimationActive(&editor->TOOLBAR(3), IsObjectRuleSlotUsed(*game, editor->object, editor->rule));
+  SetAnimationActive(&editor->TOOLBAR(9), 0);
+  SetAnimationActive(&editor->TOOLBAR(11), 0);
+  SetAnimationActive(&editor->TOOLBAR(15), 0);
+  SetAnimationActive(&editor->TOOLBAR(16), 0);
+  SetAnimationActive(&editor->TOOLBAR(17), 0);
+  SetAnimationActive(&editor->TOOLBAR(18), 0);
+  SetAnimationActive(&editor->TOOLBAR(28), 0);
+  SetAnimationActive(&editor->TOOLBAR(29), 0);
+  SeekControlAnimationToEnd(&editor->TOOLBAR(15));
+  LoadEditorBackgrounds(editor, 0);
+  DrawObjectRuleList(editor);
+  LoadEditorToolbarTilesTop(editor);
+  LoadEditorRowTilesNext(editor);
+  LoadEditorModePanelTilemapA(editor);
+  RefreshObjectSlotEditButtons(editor);
   if (refresh)
-    RefreshObjectAnimationSlotPreviews(s);
+    RefreshObjectAnimationSlotPreviews(editor);
   if (IsSceneEnabled())
-    ApplySpriteIfEnabled(s + 0x29e8, 362);
+    PlaySoundIfEnabled(editor->sound29E8, RULE_LIST_SOUND);
 }

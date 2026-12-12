@@ -46,9 +46,9 @@ void StartEditorObjectMotionPreview(MicrogameEditor *editor) {
     }
     if (editor->motionPreview != 0) {
         SetControlVisibility(&editor->ruleDisplay.sprites[editor->object], 1U);
-        editor->ruleDisplay.sprites[editor->object].padC = 0;
+        editor->ruleDisplay.sprites[editor->object].time = 0;
         PlaceMicrogameObjectAndUpdate(&editor->runtime, editor->object, editor->areaLeft, editor->areaTop, (s32) editor->areaRight, (s32) editor->areaBottom, placeFlag);
         StartMicrogameBoundedMotion(&editor->runtime, editor->object);
-        SubmitMicrogameObjectPosition(&editor->runtime, editor->object, editor->previewSpeed, 0);
+        SubmitMicrogameObjectPosition(&editor->runtime, editor->object, editor->previewArt, 0);
     }
 }

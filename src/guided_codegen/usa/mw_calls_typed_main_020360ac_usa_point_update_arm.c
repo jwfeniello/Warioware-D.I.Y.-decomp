@@ -1,29 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HideTransferIconsAndSetPos_148 main_020360ac_usa_point_update
+#define PressPromptChoiceSecond main_020360ac_usa_point_update
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/scene.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* Probably the press handler of the choice window's second button:
+ * locks the three choice buttons (SCENE_CONTROL_LOCKED) and makes
+ * SCENE_STEP_CONFIRM_SECOND the prompt list's next step, which confirms the
+ * choice. */
+void PressPromptChoiceSecond(SceneBase *scene) {
+    SceneCallback next;
 
-extern M2C_UNK target_020c1478;
-
-void HideTransferIconsAndSetPos_148(void *arg0) {
-    s32 sp4;
-    s32 sp0;
-    s32 temp_r1;
-
-    VOL_FIELD(arg0, u8 *, 0x574) = (u8) (VOL_FIELD(arg0, u8 *, 0x574) | 0x80);
-    VOL_FIELD(arg0, u8 *, 0x6E4) = (u8) (VOL_FIELD(arg0, u8 *, 0x6E4) | 0x80);
-    VOL_FIELD(arg0, u8 *, 0x854) = (u8) (VOL_FIELD(arg0, u8 *, 0x854) | 0x80);
-    VOL_FIELD(arg0, s32 *, 0x1A8) = 0;
-    {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_020c1478, s32 *, 0x148);
-        point.y = VOL_FIELD(&target_020c1478, s32 *, 0x14C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x1F8)) = point;
-    }
+    scene->promptButtons[PROMPT_CHOICE_FIRST].flags |= SCENE_CONTROL_LOCKED;
+    scene->promptButtons[PROMPT_CHOICE_SECOND].flags |= SCENE_CONTROL_LOCKED;
+    scene->promptButtons[PROMPT_CHOICE_THIRD].flags |= SCENE_CONTROL_LOCKED;
+    scene->promptList.timer = 0;
+    next.function = gSceneSteps[SCENE_STEP_CONFIRM_SECOND].function;
+    next.adjust = gSceneSteps[SCENE_STEP_CONFIRM_SECOND].adjust - SCENE_CALLBACK_ADJUST;
+    scene->promptList.step = next;
 }

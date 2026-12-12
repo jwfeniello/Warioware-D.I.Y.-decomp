@@ -3,19 +3,19 @@
 #define WriteChecksummedSaveBlock main_0202c45c_usa_typed
 #define ReadCartridgeBackupData target_020071f8
 #define ByteChecksum target_0202d3e8
-#define TogglePreviewSlot target_0202c408
+#define ToggleSaveBlockBank target_0202c408
 /* NAMES END */
 typedef unsigned int u32;
 
 extern int ReadCartridgeBackupData();
 extern unsigned int ByteChecksum();
-extern void TogglePreviewSlot();
+extern void ToggleSaveBlockBank();
 
 void  WriteChecksummedSaveBlock(int a1, int a2, unsigned int *a3, unsigned int a4)
 {
   int v8; 
 
-  TogglePreviewSlot((void *)a1, a2);
+  ToggleSaveBlockBank((void *)a1, a2);
   v8 = *(char *)(a1 + a2 + 24);
   *a3 = ByteChecksum((int)(a3 + 1), a4);
   ReadCartridgeBackupData(((void *)0x219F920u), ((v8 + 2 * a2) << 16) + 0x20000, (int *)a3, a4 + 4);

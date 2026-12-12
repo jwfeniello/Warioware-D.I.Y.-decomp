@@ -5,7 +5,7 @@
 #define SetHelpMessageByMode_021e989c ov021_021e989c_usa_m2c
 #define CallUpdatePhaseMeterDisplay ov021_021e90d8_usa_m2c
 #define PlaySoundEffect1C2 ov021_021eb814_usa_m2c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffectAlt target_02005bb0
 #define InitializeAffineSceneIntro target_021ebbb4
 #define UpdatePhaseMeterDisplay target_021ec054
@@ -14,7 +14,7 @@
 typedef unsigned int u32;
 typedef int s32;
 
- ApplySpriteIfEnabled();
+ PlaySoundIfEnabled();
  PlaySoundEffectAlt();
  InitializeAffineSceneIntro();
  UpdatePhaseMeterDisplay();
@@ -36,7 +36,7 @@ void SetHelpMessageByMode_021e989c(s32 arg0) {
     } else {
         var_r1 = 0x1C0;
     }
-    ApplySpriteIfEnabled(arg0 + 0x411C8, var_r1);
+    PlaySoundIfEnabled(arg0 + 0x411C8, var_r1);
 }
 
 void CallUpdatePhaseMeterDisplay(void) {
@@ -44,6 +44,6 @@ void CallUpdatePhaseMeterDisplay(void) {
 }
 
 void PlaySoundEffect1C2(s32 arg0) {
-    ApplySpriteIfEnabled(arg0 + 0x411C8, 0x1C2);
+    PlaySoundIfEnabled(arg0 + 0x411C8, 0x1C2);
 }
 

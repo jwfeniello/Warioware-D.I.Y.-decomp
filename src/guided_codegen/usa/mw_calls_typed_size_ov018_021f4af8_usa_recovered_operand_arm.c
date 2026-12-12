@@ -2,9 +2,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshSoundPatternView_021f4af8 ov018_021f4af8_usa_recovered_operand
 #define SetControlVisibility target_0200ea20_a2
-#define GetCurrentSoundSelectionValue target_021f78e4_a1
+#define GetShownSongOption target_021f78e4_a1
 #define _s32_div_f target_020b3f68_a2
-#define GetCurrentSoundSelectionByte target_021f78a0_a1
+#define GetShownSongTempo target_021f78a0_a1
 #define SetSpriteAnimationIndex target_0200aa2c_a2
 #define MoveWidgetToAbsolutePositionAlt target_0200f084_a5
 #define UpdateSongLengthTimeDigits target_021f38f0_a1
@@ -21,72 +21,83 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned long long u64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/music_editor.h"
 
-extern s32 GetCurrentSoundSelectionValue(void *);
+extern s32 GetShownSongOption(ArrangementScene *);
 extern u64 _s32_div_f(s32, s32);
-extern u8 GetCurrentSoundSelectionByte(void *);
-extern void SetSpriteAnimationIndex(void *, s16);
-extern void SetControlVisibility(void *, s32);
-extern void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
-extern void RefreshArrangementBarImages(void *);
-extern void UpdateTempoIndexDigits(void *);
-extern void UpdatePlaybackTimeDigits(void *);
-extern void UpdateSongLengthTimeDigits(void *);
-extern void UpdateSoundPatternHighlights(void *);
-extern void BuildSoundPatternBeatMasks(void *);
-void  SetEntryAnimation(void *, s32, s32, s32);
+extern u8 GetShownSongTempo(ArrangementScene *);
+extern void SetSpriteAnimationIndex(u8 *, s16);
+extern void SetControlVisibility(MusicWidget *, s32);
+extern void MoveWidgetToAbsolutePositionAlt(MusicWidget *, s16, s32, u16, u8);
+extern void RefreshArrangementBarImages(ArrangementScene *);
+extern void UpdateTempoIndexDigits(ArrangementScene *);
+extern void UpdatePlaybackTimeDigits(ArrangementScene *);
+extern void UpdateSongLengthTimeDigits(ArrangementScene *);
+extern void UpdateSoundPatternHighlights(ArrangementScene *);
+extern void BuildSoundPatternBeatMasks(ArrangementScene *);
+void  SetEntryAnimation(MusicWidget *, s32, s32);
 
-void RefreshSoundPatternView_021f4af8(void *arg0, s32 arg1, s32 arg2) {
+#define ANIM_OPTION_OFF 0xA6 /* songSettings[1] */
+#define ANIM_OPTION_ON 0xA8
+/* Tempo slider knob x: 0xAB + 36 * tempo / 6 for tempo 0-6, then
+ * 0xCF + 36 * (tempo - 6) / 12. */
+#define KNOB_LEFT 0xAB
+#define KNOB_MIDDLE 0xCF
+
+/* Refreshes the arrangement view after the song changed (undo, redo):
+ * beat masks, bar images, song length digits and pattern highlights. If
+ * `optionChanged`, shows widgetsCE94[8] or [9] and the option sprite for
+ * the song option, slides widgetsCE94[5] to y -21 (option 0) or 11, and
+ * stores the option in timing.option. If `tempoChanged`, places the tempo
+ * slider knob songSettings[5], sets the tempo sprite widgetsCE94[4],
+ * refreshes the time and tempo digits and stores the BPM in timing.bpm. */
+void RefreshSoundPatternView_021f4af8(ArrangementScene *scene, s32 optionChanged, s32 tempoChanged) {
     u8 outgoing_0;
-    s32 var_r1;
-    u8 temp_r0_2;
-    s32 var_ip;
+    s32 bpm;
+    u8 tempo;
+    s32 knobX;
+    u8 tempo_2;
 
-    u8 temp_r0_3;
-    void *temp_r0;
-
-    BuildSoundPatternBeatMasks(arg0);
-    RefreshArrangementBarImages(arg0);
-    UpdateSongLengthTimeDigits(arg0);
-    UpdateSoundPatternHighlights(arg0);
-    if (arg1 != 0) {
-        temp_r0 = arg0 + 0xDA14;
-        if (GetCurrentSoundSelectionValue(arg0) == 0) {
-            SetControlVisibility((void *)((int)arg0 + 0xda14), 1);
-            SetControlVisibility((void *)((int)arg0 + 0xdb84), 0);
-            SetSpriteAnimationIndex((void *)((int)arg0 + 0xb1dc), 0xa6);
+    BuildSoundPatternBeatMasks(scene);
+    RefreshArrangementBarImages(scene);
+    UpdateSongLengthTimeDigits(scene);
+    UpdateSoundPatternHighlights(scene);
+    if (optionChanged != 0) {
+        if (GetShownSongOption(scene) == 0) {
+            SetControlVisibility(&scene->widgetsCE94[8], 1);
+            SetControlVisibility(&scene->widgetsCE94[9], 0);
+            SetSpriteAnimationIndex(scene->songSettings[1].image, ANIM_OPTION_OFF);
             outgoing_0 = 4;
-            MoveWidgetToAbsolutePositionAlt((void *)((int)arg0 + 0xd5c4), 0xa2, -0x15, 8, outgoing_0);
+            MoveWidgetToAbsolutePositionAlt(&scene->widgetsCE94[5], 0xa2, -0x15, 8, outgoing_0);
         } else {
-            SetControlVisibility((void *)((int)arg0 + 0xda14), 0);
-            SetControlVisibility((void *)((int)arg0 + 0xdb84), 1);
-            SetSpriteAnimationIndex((void *)((int)arg0 + 0xb1dc), 0xa8);
+            SetControlVisibility(&scene->widgetsCE94[8], 0);
+            SetControlVisibility(&scene->widgetsCE94[9], 1);
+            SetSpriteAnimationIndex(scene->songSettings[1].image, ANIM_OPTION_ON);
             outgoing_0 = 4;
-            MoveWidgetToAbsolutePositionAlt((void *)((int)arg0 + 0xd5c4), 0xa2, 0xb, 8, outgoing_0);
+            MoveWidgetToAbsolutePositionAlt(&scene->widgetsCE94[5], 0xa2, 0xb, 8, outgoing_0);
         }
-        M2C_FIELD(arg0, s32 *, 0x1C5E8) = GetCurrentSoundSelectionValue(arg0);
+        scene->timing.option = GetShownSongOption(scene);
     }
-    if (arg2 != 0) {
-        temp_r0_2 = GetCurrentSoundSelectionByte(arg0);
-        if (temp_r0_2 == 0) {
-            var_ip = 0xAB;
-        } else if ((u32) temp_r0_2 < 6U) {
-            var_ip = (s32) _s32_div_f(temp_r0_2 * 0x24, 6) + 0xAB;
+    if (tempoChanged != 0) {
+        tempo = GetShownSongTempo(scene);
+        if (tempo == 0) {
+            knobX = KNOB_LEFT;
+        } else if ((u32) tempo < MUSIC_TEMPO_DEFAULT) {
+            knobX = (s32) _s32_div_f(tempo * 36, 6) + KNOB_LEFT;
         } else {
-            var_ip = (s32) _s32_div_f((temp_r0_2 - 6) * 0x24, 0xc) + 0xCF;
+            knobX = (s32) _s32_div_f((tempo - MUSIC_TEMPO_DEFAULT) * 36, 12) + KNOB_MIDDLE;
         }
-        M2C_FIELD(arg0, s16 *, 0xB6E8) = var_ip;
-        SetEntryAnimation(arg0 + 0xD454, 0, (s32) temp_r0_2, (s32) (arg0 + 0xB600));
-        UpdateSongLengthTimeDigits(arg0);
-        UpdatePlaybackTimeDigits(arg0);
-        UpdateTempoIndexDigits(arg0);
-        temp_r0_3 = GetCurrentSoundSelectionByte(arg0);
-        if (temp_r0_3 == -1U) {
-            var_r1 = 0x78;
+        scene->songSettings[5].x = knobX;
+        SetEntryAnimation(&scene->widgetsCE94[4], 0, (s32) tempo);
+        UpdateSongLengthTimeDigits(scene);
+        UpdatePlaybackTimeDigits(scene);
+        UpdateTempoIndexDigits(scene);
+        tempo_2 = GetShownSongTempo(scene);
+        if (tempo_2 == -1U) {
+            bpm = 120;
         } else {
-            var_r1 = (temp_r0_3 * 0xA) + 0x3C;
+            bpm = MUSIC_TEMPO_BPM(tempo_2);
         }
-        M2C_FIELD(arg0, s32 *, 0x1C5EC) = var_r1;
+        scene->timing.bpm = bpm;
     }
 }

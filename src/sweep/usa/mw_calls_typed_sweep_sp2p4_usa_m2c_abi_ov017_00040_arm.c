@@ -4,8 +4,8 @@
 #define ClearFieldAndResetCastSprite_021ea334 ov017_021ea334_usa_m2c_abi_sweep_sp2p4_natural
 #define ClearFieldAndResetCastSprite_021ea418 ov017_021ea418_usa_m2c_abi_sweep_sp2p4_natural
 #define ClearFieldAndResetCastSprite_021ea4f8 ov017_021ea4f8_usa_m2c_abi_sweep_sp2p4_natural
-#define SetEntryAnimation target_02011960
 #define DynamicCast target_020b6384
+#define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;

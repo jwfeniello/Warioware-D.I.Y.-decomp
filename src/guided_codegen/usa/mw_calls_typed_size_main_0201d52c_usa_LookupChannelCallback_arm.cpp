@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LookupChannelCallback main_0201d52c_usa_LookupChannelCallback
+#define gNoCallback target_020bfc00
 /* NAMES END */
 class Receiver;
 typedef void (Receiver::*Callback)();
@@ -14,7 +15,7 @@ struct HandlerEntry {
 extern "C" {
 extern Entry target_020b76cc[];
 extern HandlerEntry target_020b76d4[];
-extern Callback target_020bfc00;
+extern Callback gNoCallback;
 }
 
 extern "C" Callback LookupChannelCallback(int a, int b) {
@@ -23,5 +24,5 @@ extern "C" Callback LookupChannelCallback(int a, int b) {
       return target_020b76d4[i].callback;
     }
   }
-  return target_020bfc00;
+  return gNoCallback;
 }

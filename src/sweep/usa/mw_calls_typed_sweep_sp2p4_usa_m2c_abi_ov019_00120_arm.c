@@ -3,9 +3,9 @@
 #define ActivateButtonWithSound ov019_021f0008_usa_m2c_abi_sweep_sp2p4_natural
 #define HandleEditorButtonRelease ov019_021f0064_usa_m2c_abi_sweep_sp2p4_natural
 #define HandleEditorButtonPress ov019_021f019c_usa_m2c_abi_sweep_sp2p4_byte
-#define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
 #define DynamicCast target_020b6384
+#define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -67,7 +67,7 @@ u32 HandleEditorButtonPress(MicrogameEditor *editor, void *control) {
     void *animated;
 
     animated = control;
-    blocked = (u32) (editor->controls1D538[5].touchState << 25) >> 31;  /* CONTROL_HELD */
+    blocked = (u32) (editor->timeRangeControls[5].touchState << 25) >> 31;  /* CONTROL_HELD */
     if (blocked != 0) {
         return blocked;
     }

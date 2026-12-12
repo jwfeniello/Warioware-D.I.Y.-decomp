@@ -3,6 +3,7 @@
 #define SetSceneSpriteFromTransferValue ov026_021ec804_usa_m2c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetTransferContext_020263b8 target_020263b8
+#define gPlayMode target_021a2c38
 #define Transfer_GetWord31A4 target_0202645c
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,11 +12,11 @@ typedef short s16;
 
  SetSpriteAnimationIndex();
  GetTransferContext_020263b8();
-extern s32 target_021a2c38;
+extern s32 gPlayMode;
 s32 Transfer_GetWord31A4();
 
 void SetSceneSpriteFromTransferValue(s32 arg0) {
-    if (target_021a2c38 != 7) {
+    if (gPlayMode != 7) {
         return;
     }
     GetTransferContext_020263b8();

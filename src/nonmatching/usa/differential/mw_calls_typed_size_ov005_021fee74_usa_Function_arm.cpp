@@ -14,7 +14,7 @@
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
 #define DisplayTransferEntryNumber target_021fed60
 #define FindTransferRecordSlot target_02202ae0
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define HideTransferPanelControls4 target_02202574
 #define UpdateTransferEntrySprites target_022026c4
 /* NAMES END */
@@ -49,7 +49,7 @@ void NNSi_G2dTextCanvasDrawTaggedText(void *, int, int, int, void *, void (*)(vo
 void SetSpriteAnimationIndex(void *, int);
 void DisplayTransferEntryNumber(u8 *, int, int, int);
 int FindTransferRecordSlot(u8 *, int, u8 *, int);
-void CopyTilesWithDefault(void *, int, int);
+void QueueCanvasToVram(void *, int, int);
 void HideTransferPanelControls4(u8 *);
 void UpdateTransferEntrySprites(u8 *, u8 *);
 }
@@ -146,7 +146,7 @@ extern "C" void ov005_021fee74_usa_Function(u8 *self, int b) {
       }
     }
   }
-  CopyTilesWithDefault(self + 0x28bd8, 0x16, 0x20);
+  QueueCanvasToVram(self + 0x28bd8, 0x16, 0x20);
   HideTransferPanelControls4(self);
   if (target_021a2b84 >= 0)
     UpdateTransferEntrySprites(self, self + 0x9b44 + target_021a2b84 * 0x170);

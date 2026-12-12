@@ -1,35 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CompareRecordDataSmall main_02032054_usa_flowtables
+#define AreRecordsEqual main_02032054_usa_flowtables
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
 typedef unsigned char u8;
 #define NULL 0
 
-s32 CompareRecordDataSmall(u8 *arg0, u8 *arg1) {
-    s32 var_ip;
-    u8 *var_r0;
-    u8 *var_r1;
-    u8 temp_r2;
-    u8 temp_r3;
+/* The size of a creation of this kind (GetSaveRecordSize). */
+#define RECORD_SIZE 0x2000
 
-    var_r0 = arg0;
-    var_r1 = arg1;
-    if (var_r1 == NULL) {
+/* Returns 1 when two records (song creations, SAVE_KIND_RECORD) are equal over all RECORD_SIZE
+ * bytes, 0 when they differ or `other` is null. */
+int AreRecordsEqual(u8 *creation, u8 *other) {
+    int i;
+    u8 *a;
+    u8 *b;
+    u8 byteB;
+    u8 byteA;
+
+    a = creation;
+    b = other;
+    if (b == NULL) {
         return 0;
     }
-    var_ip = 0;
-    while (var_ip < 0x2000) {
-        temp_r3 = *var_r1;
-        var_r1 += 1;
-        temp_r2 = *var_r0;
-        var_r0 += 1;
-        if (temp_r3 != temp_r2) {
+    i = 0;
+    while (i < RECORD_SIZE) {
+        byteB = *b;
+        b += 1;
+        byteA = *a;
+        a += 1;
+        if (byteB != byteA) {
             return 0;
         }
-        var_ip += 1;
+        i += 1;
     }
     return 1;
 }
-

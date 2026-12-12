@@ -5,6 +5,7 @@
 #define AssignVisibleRecordRows target_021e3360
 #define DrawRecordListRow target_021e3cb0
 #define _s32_div_f target_020b3f68
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
@@ -46,7 +47,7 @@ extern "C" void AssignVisibleRecordRows(Self *);
 extern "C" void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
 extern "C" void DrawRecordListRow(Self *, int);
 extern "C" int _s32_div_f(int, int);
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gScreens[];
 extern "C" u8 target_021e5f00[];
 extern "C" u8 target_021e6000[];
 extern "C" u8 target_021e6300[];
@@ -61,7 +62,7 @@ extern "C" void RefreshVisibleRecordRows(Self *self) {
     self->x93c--;
     self->x92c = StartInterpolationReversed(8 - self->x93c, 0, 8, self->x934, self->x930);
   }
-  I32(target_020c94f4, 0xd0) = self->x92c % 32 - 0x52;
+  I32(gScreens, 0xd0) = self->x92c % 32 - 0x52;
   int scroll = self->x92c;
   int q = scroll / 16;
   int m = scroll % 16;

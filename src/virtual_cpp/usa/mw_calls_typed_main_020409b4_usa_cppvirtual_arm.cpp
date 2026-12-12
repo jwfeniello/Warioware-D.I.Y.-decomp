@@ -3,7 +3,7 @@
 #define DestructResourceWidget main_020409b4_usa_cppvirtual
 #define DestructImageBuffer target_01ff81fc
 #define DestructImageBufferC target_02008c44
-#define ConstructResource target_0200794c
+#define DestructPaletteResource target_0200794c
 #define DestructWidgetList_02011b80 target_02011b80
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
@@ -37,7 +37,7 @@ struct DispatchSlot20 {
     virtual void method_19();
     virtual int method_20(...);
 };
-extern "C" M2C_UNK ** ConstructResource(...);
+extern "C" M2C_UNK ** DestructPaletteResource(...);
 extern "C" M2C_UNK ** DestructWidgetList_02011b80(...);
 extern "C" u8 target_020c209c[];
 extern "C" void * DestructImageBuffer(...);
@@ -55,7 +55,7 @@ extern "C" undefined * DestructResourceWidget(undefined *arg0)
   DestructImageBuffer(arg0 + 0x138);
   DestructImageBuffer(arg0 + 0x110);
   DestructImageBuffer(arg0 + 0xe8);
-  ConstructResource(arg0 + 0xdc);
+  DestructPaletteResource(arg0 + 0xdc);
   DestructWidgetList_02011b80(arg0);
   OperatorDelete_02002878(arg0);
   return arg0;

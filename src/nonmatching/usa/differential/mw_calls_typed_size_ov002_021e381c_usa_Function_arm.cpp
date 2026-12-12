@@ -1,8 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gNoCallback target_020bfc00
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SetSelectedEntryPanelCallback target_021e5c04
 #define ShowMenuEntryControl target_021e647c
 #define CancelPendingSaveOperation target_0202c010
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned int u32;
 extern "C" {
@@ -11,9 +13,9 @@ void SetSelectedEntryPanelCallback(void *, int);
 void ShowMenuEntryControl(void *, int, int);
 void CancelPendingSaveOperation(void *);
 extern u32 target_021a2cc4;
-extern u32 target_020bfc00[];
+extern u32 gNoCallback[];
 extern u8 target_021ef7c0[];
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 }
 #define B(o) ((u8 *)self + (o))
 #define W32(o) (*(u32 *)B(o))
@@ -27,12 +29,12 @@ extern "C" void ov002_021e381c_usa_Function(void *self, int arg)
     SetSelectedEntryPanelCallback(self, 0);
     ShowMenuEntryControl(self, 3, 0);
     W32(0x2dc7c) = 0x2000;
-    W32(0x90c0) = target_020bfc00[0]; W32(0x90c4) = target_020bfc00[1];
-    W32(0x69b0) = target_020bfc00[0]; W32(0x69b4) = target_020bfc00[1];
-    W32(0x6a08) = target_020bfc00[0]; W32(0x6a0c) = target_020bfc00[1];
+    W32(0x90c0) = gNoCallback[0]; W32(0x90c4) = gNoCallback[1];
+    W32(0x69b0) = gNoCallback[0]; W32(0x69b4) = gNoCallback[1];
+    W32(0x6a08) = gNoCallback[0]; W32(0x6a0c) = gNoCallback[1];
     u32 x = W32(0x6bf8), y = W32(0x6bfc);
     if (!DIFFERS(x, y, T(0x1a8), T(0x1ac) - 0x70)) {
-        CancelPendingSaveOperation(target_021a2d24);
+        CancelPendingSaveOperation(gSaveManager);
         W32(0x6bf8) = T(0x308);
         W32(0x6bfc) = T(0x30c) - 0x70;
         return;

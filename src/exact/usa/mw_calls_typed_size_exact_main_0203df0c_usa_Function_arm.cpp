@@ -1,12 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleKeyboardKeyTouch_0203df0c main_0203df0c_usa_Function
 #define SetPositionRelativeToAbsolute target_0200fd44
+#define gNoCallback target_020bfc00
 #define GetMenuItemPositionY target_020402fc
 #define GetKeyboardKeyXPosition target_02040340
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetControlVisibility target_0200ea20
 #define HitTestControlAtAbsolutePos target_0204037c
-#define ConvertKeyboardTextBuffer target_02028a3c
+#define SwapGroupSlots target_02028a3c
 #define PositionKeyboardKeyControl target_0203ff2c
 #define GetSaveRecordTableEntry target_0202a41c
 #define StopSoundHandle_02005be0 target_02005be0
@@ -65,13 +66,13 @@ struct Scene {
 
 extern "C" {
 extern Pair target_020c1bf4[];
-extern Pair target_020bfc00;
+extern Pair gNoCallback;
 s32 HitTestControlAtAbsolutePos(Scene *self, Elem *obj);
 void SetPositionRelativeToAbsolute(Elem *p, u8 *parent);
 s32 GetMenuItemPositionY(Scene *self, s32 rem, s32 quot);
 s32 GetKeyboardKeyXPosition(Scene *self, s32 rem, s32 quot);
 void MoveWidgetToAbsolutePositionAlt(Elem *p, s32 a, s32 b, s32 c, s32 d);
-void ConvertKeyboardTextBuffer(u32 a, u32 b, s32 from, s32 to);
+void SwapGroupSlots(u32 a, u32 b, s32 from, s32 to);
 void PositionKeyboardKeyControl(Scene *self, s32 idx);
 void SetControlVisibility(u8 *p, s32 v);
 s32 GetSaveRecordTableEntry(u32 a, u32 b, s32 c);
@@ -121,10 +122,10 @@ extern "C" void HandleKeyboardKeyTouch_0203df0c(Scene *self, Elem *obj)
             s32 b = GetKeyboardKeyXPosition(self, r, q);
             MoveWidgetToAbsolutePositionAlt(&self->elems[i], a, b
 , 0x10, 0xc);
-            self->elems[i].pos = target_020bfc00;
+            self->elems[i].pos = gNoCallback;
             self->elems[i].anim = SlotAnim(self, old);
             if (self->selected != sel) {
-                ConvertKeyboardTextBuffer(self->card, self->save, old, sel);
+                SwapGroupSlots(self->card, self->save, old, sel);
                 self->selected = sel;
             }
             break;
@@ -141,7 +142,7 @@ extern "C" void HandleKeyboardKeyTouch_0203df0c(Scene *self, Elem *obj)
     s32 b = GetKeyboardKeyXPosition(self, idx % 0x12, idx / 0x12);
     MoveWidgetToAbsolutePositionAlt(obj, a, b, 0x10, 0xc);
     obj->anim = CursorAnim(self);
-    obj->pos = target_020bfc00;
+    obj->pos = gNoCallback;
     PositionKeyboardKeyControl(self, self->selected);
     SetControlVisibility(self->cursor, 0);
     self->x99ac = 0;

@@ -10,6 +10,7 @@
 #define QueueTransferRequestIfReady ov005_021e9b50_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define HandleTransferChannelChoiceState target_021ffa80
 #define RequestTransferChannelItem target_021ff748
+#define gNoCallback target_020bfc00
 #define IsTransferPanelTransitionComplete target_021fafc0
 #define QueueTransferChannelRequest target_021ff5e0
 #define IsTransferModeNot1Or2 target_021e8a3c
@@ -24,7 +25,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_021c5d28;
 extern M2C_UNK target_02204fa0;
 s32 IsTransferModeNot1Or2(void *);
@@ -39,7 +40,7 @@ void WaitTransferPanelTransitionStateB(void *arg0) {
     if (IsTransferPanelTransitionComplete() == 0) {
         return;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 
 void ShowTransferStatusMessage(void *arg0) {
@@ -80,7 +81,7 @@ void ClearCallbackWhenTransferChoiceDone(void *arg0) {
     if (HandleTransferChannelChoiceState(arg0, 1, 0, 1) == 0) {
         return;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 
 void ResetTransferPositionAndUpdate(void *arg0) {

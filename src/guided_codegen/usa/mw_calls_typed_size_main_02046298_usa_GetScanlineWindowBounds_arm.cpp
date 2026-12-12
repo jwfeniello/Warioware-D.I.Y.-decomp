@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetScanlineWindowBounds main_02046298_usa_GetScanlineWindowBounds
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
-extern "C" u8 target_020c94f4[];
+extern "C" u8 gScreens[];
 struct ScanlineBuffer {
   u16 rows[192];
 };
@@ -41,12 +42,12 @@ GetScanlineWindowBounds(u8 *window, int *leftOut, int *topOut,
         bottom = 192;
     } else {
       if (*(void **)(window + 0xd4)) {
-        *(u16 **)(target_020c94f4 + 0x25c) =
+        *(u16 **)(gScreens + 0x25c) =
             (u16 *)(window + 0xda + buffer * 384);
-        *(void **)(target_020c94f4 + 0x260) = *(void **)(window + 0xd4);
-        *(int *)(target_020c94f4 + 0x264) = 2;
-        target_020c94f4[0x259] = 1;
-        target_020c94f4[0x258] = 1;
+        *(void **)(gScreens + 0x260) = *(void **)(window + 0xd4);
+        *(int *)(gScreens + 0x264) = 2;
+        gScreens[0x259] = 1;
+        gScreens[0x258] = 1;
       }
       y = *(u16 *)(window + buffer * 384 + 0xd8);
       left = (y >> 8) & 255;

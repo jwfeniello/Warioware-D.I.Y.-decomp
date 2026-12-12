@@ -1,7 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitMenuRecordSelection ov004_021e9e98_usa_CommitMenuRecordSelection
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
+#define gEditLock target_021a2c24
 #define RequestSceneMode target_02002298
 #define LoadSaveRecordToBuffer target_0202be60
+#define gPalettes target_021a0a6c
+#define gBgLayers target_021a0ad0
 #define LoadTwoResources target_0200136c
 #define ReleaseWidgetBuffers target_0203b2e8
 #define LoadSceneResourceDefault target_02007a58
@@ -15,6 +20,7 @@
 #define ShowMenuTransitionMessage target_021e4cbc
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define GetSceneRecordProgress target_0202a4b4
+#define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define MoveSpriteToObjectPos target_0200f144
@@ -36,9 +42,9 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
 extern "C" {
 extern Action target_021eb480[];
-extern u8 target_021f0db8[], target_021a0a6c[], target_021f0e5c[],
-    target_021f0e84[], target_021a0ad0[], target_021a2b73, target_021a2b5d,
-    target_021a2d24[];
+extern u8 target_021f0db8[], gPalettes[], target_021f0e5c[],
+    target_021f0e84[], gBgLayers[], target_021a2b73, target_021a2b5d,
+    gSaveManager[];
 void LoadTwoResources(u8 *), ReleaseWidgetBuffers(u8 *),
     LoadSceneResourceDefault(u8 *, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
     LoadTileResourceAt(u8 *, int, u8 *), SetWidgetListVisibility(u8 *, int),
@@ -48,9 +54,9 @@ void LoadTwoResources(u8 *), ReleaseWidgetBuffers(u8 *),
 int GetSpriteShapeSizeIndex(int), GetSceneRecordProgress(u8 *, int, int);
 }
 extern "C" {
-extern u8 target_020c97d8[], target_021a5d24[], target_021a4d24[];
+extern u8 gTouchInput[], target_021a5d24[], target_021a4d24[];
 extern short target_021a2b76;
-extern int target_021a2c24;
+extern int gEditLock;
 void RequestSceneMode(u8 *, int), LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int),
     PlaySoundEffect(u8 *, int), ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
     MoveSpriteToObjectPos(u8 *, u8 *, int, int), SetupMenuSlotSprite(u8 *, int, int),
@@ -65,12 +71,12 @@ struct Runtime {
   int mode;
 };
 
-extern "C" Runtime target_021cad24;
+extern "C" Runtime gSaveManagerHigh;
 extern "C" void CommitMenuRecordSelection(u8 *s) {
   RequestSceneMode(*(u8 **)(s + 16), 13);
-  u8 *record = target_021a2d24 + 0x3000;
-  LoadSaveRecordToBuffer(target_021a2d24, record, 0, 9,
-                  target_021cad24.mode);
-  target_021cad24.active = record;
-  target_021a2c24 = 1;
+  u8 *record = gSaveManager + 0x3000;
+  LoadSaveRecordToBuffer(gSaveManager, record, 0, 9,
+                  gSaveManagerHigh.mode);
+  gSaveManagerHigh.active = record;
+  gEditLock = 1;
 }

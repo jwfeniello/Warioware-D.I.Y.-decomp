@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadRecord target_02081cd8
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 typedef unsigned int u32;
@@ -15,7 +15,7 @@ typedef unsigned char u8;
  target_020831a8();
  target_0208330c();
  target_02083a74();
- MemFill32_0209561c();
+ MI_CpuFill8();
  MemCopyAsm();
 extern s32 ReadRecord();
 extern u8 target_020c7a34;
@@ -92,7 +92,7 @@ void main_02083260_usa_m2c(u8 *arg0, u8 *arg1) {
 }
 
 void main_02082cf8_usa_m2c(void) {
-    MemFill32_0209561c(&target_021cf388, 0, 0x170);
+    MI_CpuFill8(&target_021cf388, 0, 0x170);
 }
 
 s32 main_020819c0_usa_m2c(u8 *arg0, u32 arg1, void *arg2) {

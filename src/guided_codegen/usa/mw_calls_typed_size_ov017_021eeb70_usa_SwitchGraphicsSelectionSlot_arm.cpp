@@ -1,33 +1,47 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SwitchGraphicsSelectionSlot ov017_021eeb70_usa_SwitchGraphicsSelectionSlot
+#define SwapCanvasUndoBuffer ov017_021eeb70_usa_SwitchGraphicsSelectionSlot
+#define AnimatePromptTextFromTable target_02037cf8
+#define gGraphicsEditTarget target_021a2c94
 #define CopyCanvasLayerBuffer target_02012c1c
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define PlaySoundEffect target_02005ba4
-#define AnimatePromptTextFromTable target_02037cf8
 /* NAMES END */
 
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
+#include "wwdiy/graphics_editor.h"
+
+/* Entry 124 of the callback table: ResetAnimationAndClearSceneFlag_021eec68. */
+#define CALLBACK_RESET_BUTTON 124
+
+/* ov017_graphics_tool.h declares AnimatePromptTextFromTable with u8 *
+ * parameters, hence the casts. */
 extern "C" {
-extern int target_021a2c94;
-void CopyCanvasLayerBuffer(u8 *, u8 *), GetSpriteTileOffsetForEngine(u8 *),
-    PlaySoundEffect(u8 *, int);
+extern int gGraphicsEditTarget; /* enum GraphicsEditTarget */
+void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *), GetSpriteTileOffsetForEngine(GraphicsTileLayer *),
+    PlaySoundEffect(GraphicsSound *, int);
 }
-extern "C" void SwitchGraphicsSelectionSlot(u8 *editor,
-                                                               u8 *control) {
-  AnimatePromptTextFromTable(editor, control, editor[0x1cda4] ? 1 : 2, 0);
+
+/* Probably undo and redo: switches canvasBuffer, so every frame shows the
+ * surface that SaveCanvasUndoSnapshot kept from before the last action.
+ * Shows prompt 1 or 2 by undoDone and sets the button's callbackA4 to
+ * ResetAnimationAndClearSceneFlag_021eec68. For an object, copies every
+ * frame to the sub engine canvases and refreshes their layers. Plays sound
+ * 15 or 16 by undoDone. */
+extern "C" void SwapCanvasUndoBuffer(GraphicsEditor *editor,
+                                                               GraphicsWidget *control) {
+  AnimatePromptTextFromTable((u8 *)editor, (u8 *)control, editor->undoDone ? 1 : 2, 0);
   {
-    MemberCallbackRecord p = {target_02202600[124].functionAddress,
-                              target_02202600[124].encodedThisAdjustment - 112};
-    *(MemberCallbackRecord *)(control + 0xa4) = p;
+    MemberCallbackRecord p = {target_02202600[CALLBACK_RESET_BUTTON].functionAddress,
+                              target_02202600[CALLBACK_RESET_BUTTON].encodedThisAdjustment - 112};
+    *(MemberCallbackRecord *)&control->callbackA4 = p;
   }
-  *(int *)(editor + 0x1dd40) = !*(int *)(editor + 0x1dd40);
-  if (target_021a2c94 == 1) {
-    for (int i = 0; i < 4; ++i) {
-      CopyCanvasLayerBuffer(editor + 0x1d440 + i * 128,
-                      editor + 0x1ce40 + i * 256 +
-                          *(int *)(editor + 0x1dd40) * 128);
-      GetSpriteTileOffsetForEngine(editor + 0x1ce04 + i * 12);
+  editor->canvasBuffer = !editor->canvasBuffer;
+  if (gGraphicsEditTarget == GRAPHICS_EDIT_OBJECT) {
+    for (int i = 0; i < GRAPHICS_CANVAS_FRAMES; ++i) {
+      CopyCanvasLayerBuffer(&editor->subCanvas[i],
+                      &editor->canvas[i][editor->canvasBuffer]);
+      GetSpriteTileOffsetForEngine(&editor->subLayers[i]);
     }
   }
-  PlaySoundEffect(editor + 0x2b64, editor[0x1cda4] ? 15 : 16);
+  PlaySoundEffect(&editor->soundEffects, editor->undoDone ? 15 : 16);
 }

@@ -2,7 +2,7 @@
 #define LoadMenuScreenBackgrounds ov002_021e69a8_usa_LoadMenuScreenBackgrounds
 #define LoadScreenTilemap target_02009380
 #define LoadBackgroundDefault target_02007f08
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define LoadCharacterGraphicsFile target_020088e0
 #define FillTilemapRange target_02008e20
 #define InitAndSetField40 target_020176ac
@@ -10,6 +10,9 @@
 #define LoadTileResourceAt target_02008fac
 #define FillTilemapSequence target_02009770
 #define GetBackgroundLayerIndex target_02009c9c
+#define gFont target_021a0a38
+#define gPalettes target_021a0a6c
+#define gBgLayers target_021a0ad0
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundGraphicsFromHeader target_02008154
 #define DmaCopyGraphicsTiles_020084d0 target_020084d0
@@ -23,14 +26,14 @@ struct Flags {
 extern "C" {
 extern int target_021a2bdc;
 extern unsigned target_021ed24c[];
-extern char target_021a0a38[], target_021a0a6c[], target_021a0ad0[],
+extern char gFont[], gPalettes[], gBgLayers[],
     target_021ed30c[], target_021ed32c[], target_021ed35c[],
     target_021f2414[], target_021f2420[], target_021f257c[], target_021f2590[],
     target_021f25a0[], target_021f25b0[], target_021f25c0[], target_021f25d4[],
     target_021f25e8[], target_021f25f8[], target_021f260c[], target_021f261c[],
     target_021f262c[], target_021f263c[], target_021f264c[], target_021f2660[],
     target_021f2678[];
-void CopyTilesWithDefault(unsigned, unsigned, unsigned);
+void QueueCanvasToVram(unsigned, unsigned, unsigned);
 void QueueCanvasToVramDmaCopy(unsigned, unsigned, unsigned, unsigned, unsigned);
 void LoadTwoResources(unsigned);
 void LoadBackgroundDefault(unsigned, unsigned, unsigned, unsigned);
@@ -57,14 +60,14 @@ extern "C" void LoadMenuScreenBackgrounds(unsigned scene,
   unsigned title;
 
   LoadTwoResources(((unsigned)target_021f2414));
-  unsigned palettes = (unsigned)target_021a0a6c;
-  unsigned layers = (unsigned)target_021a0ad0;
+  unsigned palettes = (unsigned)gPalettes;
+  unsigned layers = (unsigned)gBgLayers;
   if (upper != 0) {
     switch (page) {
 
     case 0:
       LoadBackgroundDefault(palettes, 0x24, ((unsigned)target_021f2420), 0);
-      CopyTilesWithDefault(scene + 0x2638, 0x24, 0);
+      QueueCanvasToVram(scene + 0x2638, 0x24, 0);
       LoadScreenTilemap(layers + 0x50, target_021f2590, 0, 0);
       LoadScreenTilemap(layers + 0x64, target_021f25a0, 0, 0);
       FillTilemapRange(layers + 0x8C, 0U);
@@ -72,14 +75,14 @@ extern "C" void LoadMenuScreenBackgrounds(unsigned scene,
       break;
     case 1:
       LoadBackgroundDefault(palettes, 0x24, ((unsigned)target_021f2420), 0);
-      CopyTilesWithDefault(scene + 0x2638, 0x24, 0);
+      QueueCanvasToVram(scene + 0x2638, 0x24, 0);
       LoadScreenTilemap(layers + 0x50, target_021f2590, 0, 0);
       break;
     case 2:
     case 3:
       LoadBackgroundDefault(palettes, 0x24, ((unsigned)target_021f25b0), 0);
-      CopyTilesWithDefault(((target_021a2bdc * 0x28) + (scene + 0x24F8)), 0x24, 0);
-      CopyTilesWithDefault(scene + 0x2660, 0x25, 0);
+      QueueCanvasToVram(((target_021a2bdc * 0x28) + (scene + 0x24F8)), 0x24, 0);
+      QueueCanvasToVram(scene + 0x2660, 0x25, 0);
       LoadScreenTilemap(
           layers + 0x50, (const void *)(*(unsigned *)(((unsigned)target_021ed35c) + (target_021a2bdc * 4))), 0,
           0);
@@ -88,7 +91,7 @@ extern "C" void LoadMenuScreenBackgrounds(unsigned scene,
     case 4:
     case 5:
       LoadBackgroundDefault(palettes, 0x24, ((unsigned)target_021f25b0), 0);
-      CopyTilesWithDefault(((target_021a2bdc * 0x28) + (scene + 0x24F8)), 0x24, 0);
+      QueueCanvasToVram(((target_021a2bdc * 0x28) + (scene + 0x24F8)), 0x24, 0);
       LoadScreenTilemap(
           layers + 0x50, (const void *)(*(unsigned *)(((unsigned)target_021ed35c) + (target_021a2bdc * 4))), 0,
           0);
@@ -101,7 +104,7 @@ extern "C" void LoadMenuScreenBackgrounds(unsigned scene,
       break;
     case 7:
       LoadBackgroundDefault(palettes, 0x24, ((unsigned)target_021f25b0), 0);
-      CopyTilesWithDefault(scene + 0x24F8, 0x24, 0);
+      QueueCanvasToVram(scene + 0x24F8, 0x24, 0);
       LoadCharacterGraphicsFile(0x25, ((unsigned)target_021f25c0), 0, 1);
       LoadScreenTilemap(layers + 0x50, (const void *)(target_021ed24c[0x110 / 4]), 0,
                       0);
@@ -114,7 +117,7 @@ extern "C" void LoadMenuScreenBackgrounds(unsigned scene,
     case 0:
     case 1:
       LoadBackgroundDefault(palettes, 0x14, ((unsigned)target_021f2420), 0);
-      CopyTilesWithDefault(scene + 0x2638, 0x14, 0);
+      QueueCanvasToVram(scene + 0x2638, 0x14, 0);
       LoadScreenTilemap(layers, target_021f25d4, 0, 0);
       FillTilemapRange(layers + 0x28, 0U);
       InitAndSetField40(scene + 0x22E4, 0);
@@ -122,7 +125,7 @@ extern "C" void LoadMenuScreenBackgrounds(unsigned scene,
     case 2:
     case 3:
       LoadBackgroundDefault(palettes, 0x14, ((unsigned)target_021f2420), 0);
-      CopyTilesWithDefault(scene + 0x2638, 0x14, 0);
+      QueueCanvasToVram(scene + 0x2638, 0x14, 0);
       QueueCanvasToVramDmaCopy(((target_021a2bdc * 0x28) + (scene + 0x2598)), 0x17, 0, 0,
                       0x4000);
       QueueCanvasToVramDmaCopy(((target_021a2bdc * 0x28) + (scene + 0x2598)), 0x16, 0, 0,
@@ -183,7 +186,7 @@ extern "C" void LoadMenuScreenBackgrounds(unsigned scene,
       }
       LoadScreenTilemap(layers + 0x28, (const void *)(title), 0, 0);
       FillTilemapRange(layers + 0x3C, 0U);
-      DrawTextToBackgroundLayer(scene + 0x22E4, 0x17, 1, ((unsigned)target_021a0a38), 2,
+      DrawTextToBackgroundLayer(scene + 0x22E4, 0x17, 1, ((unsigned)gFont), 2,
                       0x15);
       break;
     }

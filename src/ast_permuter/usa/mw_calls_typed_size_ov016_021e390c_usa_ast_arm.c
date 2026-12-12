@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowRecordScenePrompt_021e390c ov016_021e390c_usa_ast
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define FillTilemapSequence target_02009770
@@ -20,7 +21,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
 
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 extern M2C_UNK target_021a0b0c;
 extern s32 gMessageBank;
 s8 * GetMessageString(M2C_UNK *, s32);
@@ -40,8 +41,8 @@ void ShowRecordScenePrompt_021e390c(void *arg0)
   s32 temp_r5;
   s32 var_r8;
   s32 var_r9;
-  *((s32 *) (((u8 *) (&target_020c94f4)) + 0x138)) = (s32) (((*((s32 *) (((u8 *) (&target_020c94f4)) + 0x138))) & (~1)) | 8);
-  *((s32 *) (((u8 *) (&target_020c94f4)) + 0x10)) = (s32) ((*((s32 *) (((u8 *) (&target_020c94f4)) + 0x10))) | 0xC);
+  *((s32 *) (((u8 *) (&gScreens)) + 0x138)) = (s32) (((*((s32 *) (((u8 *) (&gScreens)) + 0x138))) & (~1)) | 8);
+  *((s32 *) (((u8 *) (&gScreens)) + 0x10)) = (s32) ((*((s32 *) (((u8 *) (&gScreens)) + 0x10))) | 0xC);
   FillTilemapSequence(&target_021a0b0c, 4U, 0x10, 0xD358U, 0x18U, 3U);
   SetSceneControlsVisibility_021e2e78(arg0);
   DrawPromptText((s32 *) arg0, arg0 + 0x24E8, GetMessageString(&gMessageBank, 0x90008));

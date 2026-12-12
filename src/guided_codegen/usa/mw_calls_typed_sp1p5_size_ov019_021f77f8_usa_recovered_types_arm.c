@@ -1,10 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadObjectToolbarBgTilemap ov019_021f77f8_usa_recovered_types
+#define LoadEditorTabBackground ov019_021f77f8_usa_recovered_types
+#define gBgLayers target_021a0ad0
 #define LoadScreenTilemap target_02009380
+#define gScreens target_020c94f4
+#define ConstructSceneControlBase target_02008c18
 #define FillTilemapRange target_02008e20
 #define LoadTwoResources target_0200136c
-#define ConstructSceneControlBase target_02008c18
 #define DestructImageBufferC target_02008c44
 #define CopyTilemapRectangle target_0200906c
 #define DrawTileGraphicToLayers target_020169b0
@@ -13,13 +15,15 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-extern M2C_UNK target_020c94f4;
-extern M2C_UNK target_021a0ad0;
-extern M2C_UNK target_021a0b0c;
-extern M2C_UNK target_0220f170;
+extern u8 gScreens[];   /* background layer settings */
+extern u8 gBgLayers[];   /* probably a main-screen tile layer */
+extern u8 target_021a0b0c[];   /* another tile layer */
+extern char target_0220f170[]; /* "Menu/GTC" */
+extern char target_0220f198[]; /* "GTCE0.NSCR" */
+extern char target_0220f370[]; /* "GTCE1.NSCR" */
+extern char target_0220f37c[]; /* "GTCE2.NSCR" */
 extern s32 LoadTwoResources();
 extern s32 ConstructSceneControlBase();
 extern s32 DestructImageBufferC();
@@ -27,50 +31,45 @@ extern s32 FillTilemapRange();
 extern s32 CopyTilemapRectangle();
 extern s32 LoadScreenTilemap();
 extern s32 DrawTileGraphicToLayers();
-extern s32 target_0220f198;
-extern s32 target_0220f370;
-extern s32 target_0220f37c;
 
-void LoadObjectToolbarBgTilemap(void *arg0, u8 arg1) {
-    s32 outgoing_c;
-    s32 outgoing_8;
-    void *outgoing_4;
-    u32 outgoing_0;
-    struct { void *methods; void *data; u16 dimensions[4]; u8 flags; } sp10;
-    s32 temp_r0;
+/* Words of the layer settings set in the first tab, probably layer
+ * priorities. */
+#define LAYER_SETTING_64 (*(s32 *)(gScreens + 0x64))
+#define LAYER_SETTING_70 (*(s32 *)(gScreens + 0x70))
 
-    LoadTwoResources((s32) &target_0220f170);
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x2B744);
-    switch (temp_r0) {
+/* Loads the background of the current tab from Menu/GTC: GTCE0.NSCR when
+ * `firstScreen` is set, else GTCE1.NSCR, onto the main tile layer, and
+ * clears the second layer. Tab 0 also draws tileGraphics[0] and sets
+ * layer settings 0x64 and 0x70 to 2 and 3; tab 1 copies a 24 x 16 tile
+ * area of GTCE2.NSCR (a temporary tilemap) to (4, 4). */
+void LoadEditorTabBackground(MicrogameEditor *editor, u8 firstScreen) {
+    /* A tilemap buffer like MicrogameEditor.tilemaps (ConstructSceneControlBase). */
+    struct { void *methods; void *data; u16 dimensions[4]; u8 flags; } tilemap;
+
+    LoadTwoResources(target_0220f170);
+    switch (editor->tab) {
     case 0:
-        if (arg1 != 0) {
-            LoadScreenTilemap(&target_021a0ad0, &target_0220f198, 0, 0);
+        if (firstScreen != 0) {
+            LoadScreenTilemap(gBgLayers, target_0220f198, 0, 0);
         } else {
-            LoadScreenTilemap(&target_021a0ad0, &target_0220f370, 0, 0);
+            LoadScreenTilemap(gBgLayers, target_0220f370, 0, 0);
         }
-        FillTilemapRange(&target_021a0b0c, 0U);
-        outgoing_0 = 1;
-        outgoing_4 = 0;
-        outgoing_8 = 0;
-        DrawTileGraphicToLayers(arg0 + 0x2B978, 0, 0, 1, (u8) outgoing_0, (s32) outgoing_4, outgoing_8);
-        M2C_FIELD(&target_020c94f4, s32 *, 0x64) = 2;
-        M2C_FIELD(&target_020c94f4, s32 *, 0x70) = 3;
+        FillTilemapRange(target_021a0b0c, 0);
+        DrawTileGraphicToLayers(editor->tileGraphics[0], 0, 0, 1, 1, 0, 0);
+        LAYER_SETTING_64 = 2;
+        LAYER_SETTING_70 = 3;
         return;
     case 1:
-        if (arg1 != 0) {
-            LoadScreenTilemap(&target_021a0ad0, &target_0220f198, 0, 0);
+        if (firstScreen != 0) {
+            LoadScreenTilemap(gBgLayers, target_0220f198, 0, 0);
         } else {
-            LoadScreenTilemap(&target_021a0ad0, &target_0220f370, 0, 0);
+            LoadScreenTilemap(gBgLayers, target_0220f370, 0, 0);
         }
-        ConstructSceneControlBase((u32) &sp10);
-        LoadScreenTilemap(&sp10, &target_0220f37c, 0, 0);
-        outgoing_0 = 0x10;
-        outgoing_4 = &sp10;
-        outgoing_8 = 4;
-        outgoing_c = 4;
-        CopyTilemapRectangle(&target_021a0ad0, 4, 4, 0x18U, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-        FillTilemapRange(&target_021a0b0c, 0U);
-        DestructImageBufferC(&sp10);
+        ConstructSceneControlBase(&tilemap);
+        LoadScreenTilemap(&tilemap, target_0220f37c, 0, 0);
+        CopyTilemapRectangle(gBgLayers, 4, 4, 24, 16, &tilemap, 4, 4);
+        FillTilemapRange(target_021a0b0c, 0);
+        DestructImageBufferC(&tilemap);
         return;
     }
 }

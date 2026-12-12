@@ -1,31 +1,35 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShuffleIndexArray ov020_021e5384_usa_typed_bounded_dwarf
+#define ShuffleIndexes ov020_021e5384_usa_typed_bounded_dwarf
 #define NextMicrogameRandomValue target_01ff8024
 #define RuntimeU32Div target_020b4174
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame_play.h"
 
 extern int NextMicrogameRandomValue();
+/* Unsigned division: the quotient in the low word, the remainder in the
+ * high word. */
 extern unsigned long long RuntimeU32Div();
 
-void  ShuffleIndexArray(int *a1, void *a2, int a3)
+/* Fills order[0..count-1] with 0..count-1 and shuffles it with random
+ * (Fisher-Yates: each slot from the end swaps with a random one at or
+ * before it). */
+void ShuffleIndexes(RandomState *random, int *order, int count)
 {
-  int i; 
-  int j; 
-  unsigned int v7; 
-  int v8; 
-  int v9; 
+  int i;
+  int j;
+  unsigned int value;
+  int other;
+  int saved;
 
-  for ( i = 0; i < a3; ++i )
-    *((u32 *)a2 + i) = i;
-  for ( j = a3 - 1; j > 0; --j )
+  for (i = 0; i < count; ++i)
+    order[i] = i;
+  for (j = count - 1; j > 0; --j)
   {
-    v7 = NextMicrogameRandomValue(a1);
-    v8 = RuntimeU32Div(v7, j + 1) >> 32;
-    v9 = *((u32 *)a2 + j);
-    *((u32 *)a2 + j) = *((u32 *)a2 + v8);
-    *((u32 *)a2 + v8) = v9;
+    value = NextMicrogameRandomValue(random);
+    other = RuntimeU32Div(value, j + 1) >> 32;
+    saved = order[j];
+    order[j] = order[other];
+    order[other] = saved;
   }
 }
-

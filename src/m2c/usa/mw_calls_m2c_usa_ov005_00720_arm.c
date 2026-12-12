@@ -19,8 +19,9 @@
 #define Transfer_Call02021df4 target_020265b0
 #define Transfer_Call02021e3c target_02026604
 #define DoNothing_0202d8d8 target_0202d8d8
-#define ValidateRecordChecksum target_0202d95c
-#define CopySaveRecordWithChecksum target_0202d9d4
+#define gSaveManagerHigh target_021cad24
+#define IsCreationHeaderChecksumValid target_0202d95c
+#define IsCreationBodyChecksumValid target_0202d9d4
 #define IsValidArchiveHeader target_0202da58
 #define GetTransferBuffer_02202904 target_02202904
 /* NAMES END */
@@ -46,11 +47,11 @@ extern M2C_UNK target_021a2d80;
 extern M2C_UNK target_021a2dc0;
 extern M2C_UNK target_021a2dcc;
 extern M2C_UNK target_021a3024;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern M2C_UNK target_02204fa0;
 extern u8 *target_021a2b90;
-s32 ValidateRecordChecksum();
-s32 CopySaveRecordWithChecksum();
+s32 IsCreationHeaderChecksumValid();
+s32 IsCreationBodyChecksumValid();
 s32 IsValidArchiveHeader();
 s32 GetTransferBuffer_02202904();
 
@@ -66,7 +67,7 @@ void CommitTransferAndSave(void) {
     MemCopyAsm(target_021a2b90 + 0x68, &target_021a2dc0, 0xC);
     MemCopyAsm(target_021a2b90 + 0x8C, &target_021a2dcc, 0x258);
     MemCopyAsm(target_021a2b90 + 0x2E4, &target_021a3024, 0x3B6);
-    M2C_FIELD(&target_021cad24, s8 *, 0xB08) = 1;
+    M2C_FIELD(&gSaveManagerHigh, s8 *, 0xB08) = 1;
 }
 
 void ParseAndCheckTransferDateAt0A(s32 arg0, s32 arg1) {
@@ -142,7 +143,7 @@ s32 ValidateTransferArchive(s32 arg0, s32 arg1) {
     }
     DoNothing_0202d8d8(var_r4);
     if (var_r4 != 0) {
-        if ((IsValidArchiveHeader(var_r4) != 0) && (ValidateRecordChecksum(var_r4, arg0 + 0x4BA80) != 0) && (CopySaveRecordWithChecksum(var_r4, arg0 + 0x39FB4) != 0)) {
+        if ((IsValidArchiveHeader(var_r4) != 0) && (IsCreationHeaderChecksumValid(var_r4, arg0 + 0x4BA80) != 0) && (IsCreationBodyChecksumValid(var_r4, arg0 + 0x39FB4) != 0)) {
             var_r5 = 1;
         } else {
             var_r5 = 0;

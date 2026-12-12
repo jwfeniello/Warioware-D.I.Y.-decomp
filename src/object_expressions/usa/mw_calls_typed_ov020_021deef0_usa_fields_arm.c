@@ -4,112 +4,111 @@
 #define DestructControlWithVirtualCleanup target_02012838_a1
 #define DestructWidget_02012898 target_02012898_a1
 #define DestructWidgetList_02012908 target_02012908_a1
-#define ConstructResource target_0200794c_a1
+#define DestructPaletteResource target_0200794c_a1
 #define DestroyArray target_020b6020_a4
 #define DestroySoundHandle target_02005b70_a1
 #define DestructImageBuffer target_01ff81fc_a1
 #define DestructImageBufferC target_02008c44_a1
 #define DestructWidget_0203d6e4 target_0203d6e4
-#define ConstructMicrogameRuntime target_01ff9ca0_a1
+#define DestructMicrogameRuntime target_01ff9ca0_a1
 #define DestroyMemberAt20 target_0200cd04_a1
-#define DestroyEditorSubResources target_02033344_a1
-#define DestructSceneControlBaseMembers target_0203553c_a2
+#define DestructMicrogameDisplay target_02033344_a1
+#define DestructSceneBase target_0203553c_a2
 #define FreeSoundDataBuffers target_02005e68_a1
 #define ShutdownSceneThread target_021e08a8_a1
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/microgame_play.h"
 
-typedef unsigned int uint;
-typedef unsigned char uchar;
-typedef int bool;
-typedef unsigned int undefined4;
-extern M2C_UNK ** DestructControlWithVirtualCleanup(M2C_UNK **);
-extern M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
-extern s32 ConstructMicrogameRuntime(s32);
-extern s32 DestroySoundHandle(s32);
-extern s32 DestroyMemberAt20(s32);
-extern s32 target_02012898();
-extern s32 DestructWidget_02012898(s32);
-extern s32 DestructWidget_0203d6e4();
-extern u32 * DestructImageBuffer(u32 *);
-extern u32 * ConstructResource(u32 *);
-extern u32 * DestructImageBufferC(u32 *);
-extern u8 * DestroyEditorSubResources(u8 *);
-extern u8 target_020ca010[];
-extern u8 target_021e7cbc[];
-extern void * DestructSceneControlBaseMembers(void *, void *);
+/* The control's vtable (ov020 data). */
+#define gPlayControlVtable target_021e7cbc
+
+extern int ** DestructControlWithVirtualCleanup(void *);
+extern int ** DestructWidgetList_02012908(void *);
+extern int DestructMicrogameRuntime(MicrogameRuntime *);
+extern int DestroySoundHandle(void *);
+extern int DestroyMemberAt20(void *);
+/* DestructWidget_02012898 again under the plain link name: the array calls
+ * pass target_02012898 while the direct calls use DestructWidget_02012898, and
+ * same_code tells the two relocations apart. */
+extern int target_02012898();
+extern int DestructWidget_02012898(void *);
+extern int DestructWidget_0203d6e4();
+extern unsigned int * DestructImageBuffer(CanvasSurface *);
+extern unsigned int * DestructPaletteResource(void *);
+extern unsigned int * DestructImageBufferC(void *);
+extern unsigned char * DestructMicrogameDisplay(void *);
+extern unsigned char target_020ca010[];
+extern unsigned char gPlayControlVtable[];
+extern void * DestructSceneBase(void *, void *);
 extern void FreeSoundDataBuffers(void *);
-extern void DestroyArray(void *, s32, s32, void *);
-extern void ShutdownSceneThread(void *);
+extern void DestroyArray(void *, int, int, void *);
+extern void ShutdownSceneThread(MicrogamePlay *);
 
-void * DestructMicrogameRuntimeSceneBase(void *arg0,void *arg1)
-
+/* The scene's base-object destructor, run by a subclass's destructor with
+ * its table of vtables (`vtables`): takes the scene's vtable and the virtual
+ * base's from that table (the virtual base found through vtable[-3]), sets
+ * the control's, then destroys the members as DestructMicrogameRuntimeScene
+ * does and passes the rest of the table to the base class. */
+void * DestructMicrogameRuntimeSceneBase(MicrogamePlay *play, void **vtables)
 {
-  int iVar1;
-  
-  iVar1 = *(int *)arg1;
-  *(int *)arg0 = iVar1;
-  { int fieldOffset = *(int *)(*(int *)arg0 + -0xc); unsigned fieldValue = *(volatile unsigned *)((int)arg1 + 0x1c); *(undefined4 *)((int)arg0 + fieldOffset) = fieldValue; }
-  *(undefined4 *)((int)arg0 + 0x38) = ((u32)target_021e7cbc);
-  ShutdownSceneThread(arg0);
-  FreeSoundDataBuffers((void *)((u32)target_020ca010));
-  DestroySoundHandle((int)arg0 + 0x411d0);
-  DestroySoundHandle((int)arg0 + 0x411c8);
-  DestroySoundHandle((int)arg0 + 0x411c0);
-  DestroyEditorSubResources((uchar *)((int)arg0 + 0x3f824));
-  ConstructMicrogameRuntime((int)arg0 + 0xd640);
-  DestroySoundHandle((int)arg0 + 0xd624);
-  DestroyMemberAt20((int)arg0 + 0xd588);
-  DestructWidget_02012898((int)arg0 + 0xd3f4);
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xd318));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xd23c));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xd160));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xd084));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xcfa8));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xcecc));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xcdf0));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xcd14));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xcc38));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xcb5c));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xca80));
-  DestructControlWithVirtualCleanup((int **)((int)arg0 + 0xc9a4));
-  DestroyArray((void *)((int)arg0 + 0xbe04),8,0x174,DestructWidget_0203d6e4);
-  DestroyArray((void *)((int)arg0 + 0x7844),0x30,0x174,DestructWidget_0203d6e4);
-  DestructWidget_02012898((int)arg0 + 0x76d4);
-  DestructWidget_02012898((int)arg0 + 0x7564);
-  DestructWidget_02012898((int)arg0 + 0x73f4);
-  DestructWidget_02012898((int)arg0 + 0x7284);
-  DestructWidget_02012898((int)arg0 + 0x7114);
-  DestructWidgetList_02012908((int **)((int)arg0 + 0x703c));
-  DestroyArray((void *)((int)arg0 + 0x6d5c),2,0x170,target_02012898);
-  DestructWidgetList_02012908((int **)((int)arg0 + 0x6c84));
-  DestructWidgetList_02012908((int **)((int)arg0 + 0x6bac));
-  DestroyArray((void *)((int)arg0 + 0x675c),3,0x170,target_02012898);
-  DestructWidgetList_02012908((int **)((int)arg0 + 0x6684));
-  DestroyArray((void *)((int)arg0 + 0x2d04),0x28,0x170,target_02012898);
-  DestructWidgetList_02012908((int **)((int)arg0 + 0x2c2c));
-  DestructWidget_02012898((int)arg0 + 0x2abc);
-  DestructWidget_02012898((int)arg0 + 0x294c);
-  DestructWidget_02012898((int)arg0 + 0x27dc);
-  DestructWidgetList_02012908((int **)((int)arg0 + 0x2704));
-  DestructWidgetList_02012908((int **)((int)arg0 + 0x262c));
-  DestructImageBufferC((uint *)((int)arg0 + 0x2618));
-  DestructImageBufferC((uint *)((int)arg0 + 0x2604));
-  DestructImageBufferC((uint *)((int)arg0 + 0x25f0));
-  ConstructResource((uint *)((int)arg0 + 0x25e4));
-  ConstructResource((uint *)((int)arg0 + 0x25d8));
-  ConstructResource((uint *)((int)arg0 + 0x25cc));
-  ConstructResource((uint *)((int)arg0 + 0x25c0));
-  ConstructResource((uint *)((int)arg0 + 0x25b4));
-  ConstructResource((uint *)((int)arg0 + 0x25a8));
-  DestructImageBuffer((uint *)((int)arg0 + 0x2580));
-  DestructImageBuffer((uint *)((int)arg0 + 0x2558));
-  DestructImageBuffer((uint *)((int)arg0 + 0x2530));
-  DestructImageBuffer((uint *)((int)arg0 + 0x2508));
-  DestructSceneControlBaseMembers(arg0,(void *)((int)arg1 + 4));
-  return arg0;
+  play->vtable = (void **)vtables[0];
+  *(void **)((unsigned char *)play + PLAY_VIRTUAL_BASE_OFFSET(play)) = vtables[7];
+  *(void **)play->control = gPlayControlVtable;
+  ShutdownSceneThread(play);
+  FreeSoundDataBuffers(target_020ca010);
+  DestroySoundHandle(play->music2);
+  DestroySoundHandle(play->music);
+  DestroySoundHandle(play->effectSounds);
+  DestructMicrogameDisplay(play->display);
+  DestructMicrogameRuntime(&play->runtime);
+  DestroySoundHandle(play->fade.sound);
+  DestroyMemberAt20(play->fade.motion);
+  DestructWidget_02012898(&play->pauseButton);
+  DestructControlWithVirtualCleanup(&play->labels[11]);
+  DestructControlWithVirtualCleanup(&play->labels[10]);
+  DestructControlWithVirtualCleanup(&play->labels[9]);
+  DestructControlWithVirtualCleanup(&play->labels[8]);
+  DestructControlWithVirtualCleanup(&play->labels[7]);
+  DestructControlWithVirtualCleanup(&play->labels[6]);
+  DestructControlWithVirtualCleanup(&play->labels[5]);
+  DestructControlWithVirtualCleanup(&play->labels[4]);
+  DestructControlWithVirtualCleanup(&play->labels[3]);
+  DestructControlWithVirtualCleanup(&play->labels[2]);
+  DestructControlWithVirtualCleanup(&play->labels[1]);
+  DestructControlWithVirtualCleanup(&play->labels[0]);
+  DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructWidget_0203d6e4);
+  DestroyArray(play->buttons7844, 48, PLAY_BUTTON_SIZE, DestructWidget_0203d6e4);
+  DestructWidget_02012898(&play->widgets7114[4]);
+  DestructWidget_02012898(&play->widgets7114[3]);
+  DestructWidget_02012898(&play->widgets7114[2]);
+  DestructWidget_02012898(&play->widgets7114[1]);
+  DestructWidget_02012898(&play->widgets7114[0]);
+  DestructWidgetList_02012908(&play->list703C);
+  DestroyArray(play->scoreButtons, 2, PLAY_WIDGET_SIZE, target_02012898);
+  DestructWidgetList_02012908(&play->scorePanel);
+  DestructWidgetList_02012908(&play->gameOverPanel);
+  DestroyArray(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, target_02012898);
+  DestructWidgetList_02012908(&play->pauseMenu);
+  DestroyArray(play->widgets2D04, 40, PLAY_WIDGET_SIZE, target_02012898);
+  DestructWidgetList_02012908(&play->list2C2C);
+  DestructWidget_02012898(&play->commandText);
+  DestructWidget_02012898(&play->countdown);
+  DestructWidget_02012898(&play->widget27DC);
+  DestructWidgetList_02012908(&play->stepList);
+  DestructWidgetList_02012908(&play->list262C);
+  DestructImageBufferC(play->bgResources[2]);
+  DestructImageBufferC(play->bgResources[1]);
+  DestructImageBufferC(play->bgResources[0]);
+  DestructPaletteResource(play->resources[5]);
+  DestructPaletteResource(play->resources[4]);
+  DestructPaletteResource(play->resources[3]);
+  DestructPaletteResource(play->resources[2]);
+  DestructPaletteResource(play->resources[1]);
+  DestructPaletteResource(play->resources[0]);
+  DestructImageBuffer(&play->surfaces[3]);
+  DestructImageBuffer(&play->surfaces[2]);
+  DestructImageBuffer(&play->surfaces[1]);
+  DestructImageBuffer(&play->surfaces[0]);
+  DestructSceneBase(play, vtables + 1);
+  return play;
 }
-

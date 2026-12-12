@@ -1,24 +1,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitTrackEntries main_0202e688_usa_InitTrackEntries
+#define InitBlankMusicPattern main_0202e688_usa_InitTrackEntries
 /* NAMES END */
-typedef signed char s8;
-struct Tracks {
-  s8 first[4][32], second[4][32], volume[5], pan[5], instrument[5], padding,
-      enabled;
-};
+#include "wwdiy/music.h"
 
-extern "C" void InitTrackEntries(Tracks *data) {
+// Makes a blank music pattern: no notes and no drums, volume index 3, pan
+// centred (index 2), instrument 0 and drum kit 0, and extra[1] set (the mark
+// of a blank pattern that IsGameTrackInUse tests).
+extern "C" void InitBlankMusicPattern(MusicPattern *pattern) {
   int i, j, k;
-  for (i = 0; i < 4; i++)
-    for (j = 0; j < 32; j++)
-      data->first[i][j] = -1;
-  for (k = 0; k < 4; k++)
-    for (i = 0; i < 32; i++)
-      data->second[k][i] = -1;
-  for (j = 0; j < 5; j++) {
-    data->volume[j] = 3;
-    data->pan[j] = 2;
-    data->instrument[j] = 0;
+  for (i = 0; i < MUSIC_MELODIC_TRACKS; i++)
+    for (j = 0; j < MUSIC_STEPS; j++)
+      pattern->notes[i][j] = MUSIC_NO_NOTE;
+  for (k = 0; k < MUSIC_DRUM_ROWS; k++)
+    for (i = 0; i < MUSIC_STEPS; i++)
+      pattern->drums[k][i] = MUSIC_NO_NOTE;
+  for (j = 0; j < MUSIC_TRACKS; j++) {
+    pattern->volume[j] = 3;
+    pattern->pan[j] = 2;
+    pattern->instrument[j] = 0;  // instrument[4] is drum_kit
   }
-  data->enabled = 1;
+  pattern->extra[1] = 1;
 }

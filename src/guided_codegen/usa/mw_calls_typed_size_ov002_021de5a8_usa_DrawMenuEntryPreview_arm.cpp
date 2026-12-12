@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMenuEntryPreview ov002_021de5a8_usa_DrawMenuEntryPreview
+#define gBgLayers target_021a0ad0
+#define gPalettes target_021a0a6c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define IsValidSlotIndex target_021de4e0
@@ -9,7 +11,7 @@
 #define LoadPaletteFile_02007a6c target_02007a6c
 #define FillTilemapRange target_02008e20
 #define CopyTilemapRectangle target_0200906c
-#define FillTileRectRange target_02009578
+#define SetTilemapRectPalette target_02009578
 #define SetBackgroundTileRegion672 target_020429c0
 #define SetBackgroundTileRegion960 target_020429ec
 #define DrawAlignedSpriteLabel target_02041598
@@ -24,13 +26,13 @@ struct PaletteList {
 };
 extern "C" {
 extern const PaletteList target_021ed4c4;
-extern u8 target_021a0a6c[], target_021f2404[], target_021a0ad0[],
+extern u8 gPalettes[], target_021f2404[], gBgLayers[],
     gMessageBank[];
 int IsValidSlotIndex(int), GetSpriteShapeSizeIndex(int), GetBackgroundLayerIndex(int);
 void LoadPaletteData(u8 *, int, u8 *, int, int),
     LoadPaletteFile_02007a6c(u8 *, u8 *, int, int, int), FillTilemapRange(u8 *, int),
     CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
-    FillTileRectRange(u8 *, int, int, int, int, int),
+    SetTilemapRectPalette(u8 *, int, int, int, int, int),
     SetBackgroundTileRegion672(u8 *, int, int, int, int, int),
     SetBackgroundTileRegion960(u8 *, int, int, int, int, int),
     DrawAlignedSpriteLabel(u8 *, u8 *, u8 *, int, int, int, int, int, int, int),
@@ -53,13 +55,13 @@ extern "C" void DrawMenuEntryPreview(u8 *s, int entry) {
     kind = 2;
   int paletteIndex = GetSpriteShapeSizeIndex(36);
   int pal = paletteIndex * 12;
-  LoadPaletteData(target_021a0a6c + pal, 160, *(u8 **)(s + 0x2e8), 0, 32);
-  LoadPaletteFile_02007a6c(target_021a0a6c + pal, target_021f2404, 224, index << 5, 32);
+  LoadPaletteData(gPalettes + pal, 160, *(u8 **)(s + 0x2e8), 0, 32);
+  LoadPaletteFile_02007a6c(gPalettes + pal, target_021f2404, 224, index << 5, 32);
   int layerIndex = GetBackgroundLayerIndex(*(int *)(s + 216));
   int layer = layerIndex * 20;
-  FillTilemapRange(target_021a0ad0 + layer, 0);
-  CopyTilemapRectangle(target_021a0ad0 + layer, 0, 0, 23, 15, s + 392, 0, 0);
-  FillTileRectRange(target_021a0ad0 + layer, 0, 0, 23, 15, 7);
+  FillTilemapRange(gBgLayers + layer, 0);
+  CopyTilemapRectangle(gBgLayers + layer, 0, 0, 23, 15, s + 392, 0, 0);
+  SetTilemapRectPalette(gBgLayers + layer, 0, 0, 23, 15, 7);
   SetBackgroundTileRegion672(s, 32, 16, 19, 9, 7);
   SetBackgroundTileRegion960(s, 12, 89, 21, 3, 5);
   if (*(u8 **)(s + 544))

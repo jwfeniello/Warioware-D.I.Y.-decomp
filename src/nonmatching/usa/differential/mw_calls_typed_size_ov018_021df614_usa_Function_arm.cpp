@@ -2,6 +2,7 @@
 #define StartWidgetMotionDefault target_0200d75c
 #define StartWidgetMotion target_0200d78c
 #define UpdateAnimationTimer target_0200d814
+#define gRandom target_01ffe200
 #define RandomRangeInclusive_01ff8090 target_01ff8090
 #define SetControlVisibility target_0200ea20
 #define PushAnimationKeyframe target_0200d7bc
@@ -17,7 +18,7 @@ typedef short s16;
 extern "C" {
 extern u8 target_020c0544[];
 extern u8 target_020c0588[];
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 extern u8 target_02207820[];
 void *DynamicCast(void *p, void *from, void *to, int a);
 void SetEntryAnimation(void *p, int a, int b);
@@ -75,7 +76,7 @@ extern "C" void ov018_021df614_usa_Function(Scene *self, void *obj)
         u32 r, cur;
         self->flags |= 0x80;
         do {
-            u32 v = RandomRangeInclusive_01ff8090(target_01ffe200, 0, 0x2f);
+            u32 v = RandomRangeInclusive_01ff8090(gRandom, 0, 0x2f);
             self->pick = v;
             r = v & 0xff;
             cur = (u8)self->song->patterns[self->patternIndex].instrument[self->track];
@@ -115,7 +116,7 @@ extern "C" void ov018_021df614_usa_Function(Scene *self, void *obj)
         /* Rhythm track: instrument[track] here is drum_kit, but retail
          * indexes through the track. */
         do {
-            self->pick = r = RandomRangeInclusive_01ff8090(target_01ffe200, 0, 7);
+            self->pick = r = RandomRangeInclusive_01ff8090(gRandom, 0, 7);
             r &= 0xff;
         } while (r == (u8)self->song->patterns[self->patternIndex].instrument[self->track]);
         o = &self->slots2[r % 8 + 1];

@@ -3,37 +3,32 @@
 #define IsObjectSlotUsed target_02030964
 #define IsObjectRuleSlotUsed target_02030a34
 /* NAMES END */
-typedef unsigned char u8;
-struct RuleAction {
-  u8 bits[12];
-};
+#include "wwdiy/microgame_engine.h"
+
 extern "C" {
 int IsObjectSlotUsed(u8 *, int), IsObjectRuleSlotUsed(u8 *, int, int);
 }
-struct Rule {
-  u8 triggers[48];
-  RuleAction acts[6];
-};
-struct ObjectRules {
-  Rule rules[6];
-};
-struct Game {
-  u8 pad[0xbb89];
-  ObjectRules objects[15];
+// A saved game up to its packed rules.
+struct GameRules {
+  u8 bytes[GAME_RULES];
+  SavedObjectRules objects[MICROGAME_OBJECTS];
 };
 
-extern "C" int CopyObjectRuleAction(u8 *game, u8 *from,
-                                                      int src, int dst,
-                                                      int rule, int action) {
+// Copies action `action` of rule `rule` of object `src` in the game `from`
+// to the same action of object `dst` in `game`. Both objects must have art
+// in `game`, and the rule must have actions in `from`. Returns 1 when
+// copied.
+extern "C" int CopyObjectRuleAction(u8 *game, u8 *from, int src, int dst, int rule,
+                                    int action) {
   if (!from)
     return 0;
-  if (src < 0 || src >= 15)
+  if (src < 0 || src >= MICROGAME_OBJECTS)
     return 0;
-  if (dst < 0 || dst >= 15)
+  if (dst < 0 || dst >= MICROGAME_OBJECTS)
     return 0;
-  if (rule < 0 || rule >= 6)
+  if (rule < 0 || rule >= MICROGAME_RULES)
     return 0;
-  if (action < 0 || action >= 6)
+  if (action < 0 || action >= MICROGAME_RULE_ITEMS)
     return 0;
   if (!IsObjectSlotUsed(game, src))
     return 0;
@@ -41,7 +36,7 @@ extern "C" int CopyObjectRuleAction(u8 *game, u8 *from,
     return 0;
   if (!IsObjectRuleSlotUsed(from, src, rule))
     return 0;
-  RuleAction *dest = &((Game *)game)->objects[dst].rules[rule].acts[action];
-  (*dest) = ((ObjectRules *)(from + 0xbb89))[src].rules[rule].acts[action];
+  SavedAction *dest = &((GameRules *)game)->objects[dst].rules[rule].actions[action];
+  (*dest) = ((SavedObjectRules *)(from + GAME_RULES))[src].rules[rule].actions[action];
   return 1;
 }

@@ -1,12 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetPreviewPlayback ov013_021e06a0_usa_ResetPreviewPlayback
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gSaveManagerHigh target_021cad24
 #define InitTempoTiming target_020346e8
 #define PositionArrangementTimelineMarkers target_021e1d4c
 #define SetPreviewPlaybackTimedAnimation target_021e1e60
 #define UpdateAnimationTimer target_0200d814
 #define SetEntryAnimation target_02011960
 #define HideBgLayers_021e1984 target_021e1984
+#define gEditLock target_021a2c24
 #define RestartControlAnimation target_0200f274
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
@@ -15,8 +17,8 @@
 #include "src/guided_codegen/usa/prompt_positions.h"
 typedef MemberCallbackRecord CB;
 extern "C" {
-extern u8 target_0219f010[], target_021cad24[], target_020ca010[];
-extern int target_021a2c24;
+extern u8 target_0219f010[], gSaveManagerHigh[], target_020ca010[];
+extern int gEditLock;
 extern CB target_021e3440[];
 void InitTempoTiming(u8 *, int), PositionArrangementTimelineMarkers(u8 *), SetPreviewPlaybackTimedAnimation(u8 *),
     UpdateAnimationTimer(u8 *), SetSpriteAnimationIndex(u8 *, short),
@@ -34,7 +36,7 @@ extern "C" void ResetPreviewPlayback(u8 *s, u8 *w) {
   PositionArrangementTimelineMarkers(s);
   SetPreviewPlaybackTimedAnimation(s);
   UpdateAnimationTimer(s + 0x6d34);
-  if ((*(u8 **)(target_021cad24 + 0xb2c))[256])
+  if ((*(u8 **)(gSaveManagerHigh + 0xb2c))[256])
     SetSpriteAnimationIndex(s + 0x6dd8, 79);
   else
     SetSpriteAnimationIndex(s + 0x6dd8, 76);

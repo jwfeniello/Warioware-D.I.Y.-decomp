@@ -3,17 +3,19 @@
 #define SetControlVisibility target_0200ea20
 #define SeekControlAnimationToEnd target_0200e360
 #define SetEntryAnimation target_02011960
-#define GetMenuEntryStatus target_0202a48c
+#define GetItemStatus target_0202a48c
 #define SetMenuPanelControlsVisibility target_021e751c
 #define SetMenuSecondaryActionButtons target_021e9fe4
 #define RefreshMenuEntryAndChildren target_021ea6d4
 #define IsMenuUnlockFlagSet target_021e9774
 #define GetSaveRecordTableEntry target_0202a41c
 #define UpdateSelectedEntryActions target_021e9494
-#define IsMenuStateIdle target_02034e88
+#define IsTutorialScriptDone target_02034e88
 #define GetMessageString target_0200c3cc
 #define SetMenuMessageTextExpanded target_02043ae4
 #define RestartControlAnimation target_0200f274
+#define gNoCallback target_020bfc00
+#define gSaveManager target_021a2d24
 #define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
@@ -36,13 +38,13 @@ void SetEntryAnimation(u8 *p, int v, int w);
 int GetSaveRecordTableEntry(u8 *save, int a, int idx);
 void UpdateSelectedEntryActions(u8 *self, int arg);
 void SeekControlAnimationToEnd(u8 *p);
-int IsMenuStateIdle(u8 *p);
+int IsTutorialScriptDone(u8 *p);
 void *GetMessageString(u8 *p, u32 id);
 void SetMenuMessageTextExpanded(u8 *p, void *r);
-int GetMenuEntryStatus(u8 *save, int a, int idx);
+int GetItemStatus(u8 *save, int a, int idx);
 void RestartControlAnimation(u8 *p, int v);
 
-extern Pair8 target_020bfc00;
+extern Pair8 gNoCallback;
 struct SaveData {
     u8 pad0[0x2a82];
     u8 tiles[22];
@@ -51,7 +53,7 @@ struct SaveData {
     u8 pad2ab8[4];
     u16 x2abc;
 };
-extern SaveData target_021a2d24;
+extern SaveData gSaveManager;
 extern u8 target_021cc990[];
 extern u8 gMessageBank[];
 extern u8 target_021ef7c0[];
@@ -71,12 +73,12 @@ struct Tile { u8 d[0x170]; };
 extern "C" void OpenRecordTileMenu(u8 *self, int arg)
 {
     int i;
-    SaveData *save = &target_021a2d24;
+    SaveData *save = &gSaveManager;
 
     u8 any;
 
     SetMenuPanelControlsVisibility(self);
-    SetMenuSecondaryActionButtons(self, 1, 7, target_020bfc00);
+    SetMenuSecondaryActionButtons(self, 1, 7, gNoCallback);
     RefreshMenuEntryAndChildren(self, self + 0x1062c);
     SetControlVisibility(self + 0xaf6c, 1);
     any = 0;
@@ -125,7 +127,7 @@ extern "C" void OpenRecordTileMenu(u8 *self, int arg)
     SeekControlAnimationToEnd(self + 0x10d9c);
     SeekControlAnimationToEnd(self + 0x10f0c);
 
-    if (IsMenuStateIdle(target_021cc990)) {
+    if (IsTutorialScriptDone(target_021cc990)) {
         void *r = GetMessageString(gMessageBank, 0x50034);
         SetMenuMessageTextExpanded(self + 0x23e8, r);
     }
@@ -134,7 +136,7 @@ extern "C" void OpenRecordTileMenu(u8 *self, int arg)
     if (SAVE.tiles[5] == 0) {
         int ok = 1;
         for (i = 0; i < 90; i++) {
-            if (GetMenuEntryStatus((u8 *)&SAVE, 0, i) == 0 || GetMenuEntryStatus((u8 *)&SAVE, 0, i) == 3) {
+            if (GetItemStatus((u8 *)&SAVE, 0, i) == 0 || GetItemStatus((u8 *)&SAVE, 0, i) == 3) {
                 ok = 0;
                 break;
             }

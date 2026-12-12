@@ -16,8 +16,8 @@
 #define DestructWidget_020129c0 target_020129c0
 #define InitCallbackWidget target_02011bc0
 #define ConstructListControl target_02011f90
-#define ConstructFadeState target_020346c0
-#define ConstructSceneBaseControls target_02035084
+#define ConstructTempoTiming target_020346c0
+#define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
 #define ConstructSceneMenuControls target_0203a888
 #define ConstructSceneTextWidget target_02045d24
@@ -52,8 +52,8 @@ extern u8 target_021ed740[];
 extern u8 target_021ed7b0[];
 extern void * InitCallbackWidget();
 extern void * ConstructListControl();
-extern void * ConstructFadeState();
-extern void * ConstructSceneBaseControls();
+extern void * ConstructTempoTiming();
+extern void * ConstructSceneBase();
 extern void * ConstructPromptSprite();
 extern void * ConstructSceneMenuControls();
 extern void * ConstructSceneTextWidget();
@@ -69,7 +69,7 @@ undefined * ConstructCreationModeScene(undefined *arg0)
   int iVar2;
   
   ConstructResourceHandle(arg0 + 0x29eac);
-  ConstructSceneBaseControls(arg0,(undefined *)((u32)target_021ed184));
+  ConstructSceneBase(arg0,(undefined *)((u32)target_021ed184));
   *(undefined4 *)arg0 = ((u32)target_021ed6e0);
   *(undefined4 *)(arg0 + 0x29eac) = ((u32)target_021ed7b0);
   *(undefined4 *)(arg0 + 0x38) = ((u32)target_021ed740);
@@ -161,7 +161,7 @@ undefined * ConstructCreationModeScene(undefined *arg0)
   ConstructListControl(arg0 + 0x1e414);
   InitPromptSprite(arg0 + 0x1e4f0);
   InitWidgetArray(arg0 + 0x1e82c);
-  ConstructFadeState(arg0 + 0x1e838);
+  ConstructTempoTiming(arg0 + 0x1e838);
   ConstructSceneMenuControls(arg0 + 0x1e854);
   iVar1 = 0;
   *(undefined4 *)(arg0 + 0x24c8) = 0;

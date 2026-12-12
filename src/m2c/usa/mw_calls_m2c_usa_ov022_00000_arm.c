@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSceneFramesForMode ov022_021e9bdc_usa_m2c
+#define gScreens target_020c94f4
 #define SetPrimarySceneFrame target_021eb180
 #define SetSecondarySceneFrame target_021eb1f8
 /* NAMES END */
@@ -12,11 +13,11 @@ typedef s32 M2C_UNK;
 
  SetPrimarySceneFrame();
  SetSecondarySceneFrame();
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 
 void SetSceneFramesForMode(void *arg0) {
-    M2C_FIELD(&target_020c94f4, s32 *, 0x6C) = 1;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x194) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0x6C) = 1;
+    M2C_FIELD(&gScreens, s32 *, 0x194) = 1;
     SetPrimarySceneFrame(arg0, 0xA);
     SetSecondarySceneFrame(arg0, 0x42, 1, 0);
 }

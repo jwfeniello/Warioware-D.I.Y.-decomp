@@ -5,11 +5,12 @@
 #define CallResetButtonAndStopSoundB ov017_021eb934_usa_m2c
 #define ShowGraphicsEditorModePrompt ov017_021ecb2c_usa_m2c
 #define SetPromptTextImmediate target_02039814
+#define ResetButtonAndStopSound target_021eb6fc
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ResetButtonAndStopSound target_021eb6fc
+#define StartGraphicsEditorExit target_021f4fec
 #define RefreshGraphicsEditorState target_021eca68
-#define StopGraphicsEditorSoundsAndOpenPanel target_021f4fec
+#define gGraphicsEditTarget target_021a2c94
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -21,21 +22,23 @@ typedef s32 M2C_UNK;
 void SetPromptTextImmediate();
 void ResetButtonAndStopSound();
 void RefreshGraphicsEditorState();
-void StopGraphicsEditorSoundsAndOpenPanel();
+void StartGraphicsEditorExit();
 extern M2C_UNK gMessageBank;
-extern s32 target_021a2c94; /* enum GraphicsEditTarget */
+extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 s32 GetMessageString();
 
+/* Calls ResetButtonAndStopSound with the arguments this callback received
+ * (they stay in r0 and r1). */
 void CallResetButtonAndStopSoundA(void) {
     ResetButtonAndStopSound();
 }
 
-/* Opens the panel through StopGraphicsEditorSoundsAndOpenPanel, then sets
+/* Opens the panel through StartGraphicsEditorExit, then sets
  * the active bit of slide panel widgets 1 and 2 and, when an object frame is
  * edited, of frame widgets 0 and 1. */
 void EnableGraphicsEditorLayerFlags(GraphicsEditor *editor) {
-    StopGraphicsEditorSoundsAndOpenPanel();
-    if (target_021a2c94 == GRAPHICS_EDIT_OBJECT) {
+    StartGraphicsEditorExit();
+    if (gGraphicsEditTarget == GRAPHICS_EDIT_OBJECT) {
         editor->frameWidgets[0].active = 1;
         editor->frameWidgets[1].active = 1;
     }
@@ -43,6 +46,7 @@ void EnableGraphicsEditorLayerFlags(GraphicsEditor *editor) {
     editor->slideWidgets[2].active = 1;
 }
 
+/* The same as CallResetButtonAndStopSoundA. */
 void CallResetButtonAndStopSoundB(void) {
     ResetButtonAndStopSound();
 }

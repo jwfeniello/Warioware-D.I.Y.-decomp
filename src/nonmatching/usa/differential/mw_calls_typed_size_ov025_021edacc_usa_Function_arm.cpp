@@ -6,7 +6,12 @@
 #define LoadSceneResourceMemory target_0200b1c0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PushAnimationKeyframe target_0200d7bc
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
+#define gPlayTempo target_020c0b70
+#define gTouchInput target_020c97d8
+#define gRandom target_01ffe200
+#define gPalettes target_021a0a6c
+#define gScreens target_020c94f4
 #define GetInputStateByte810 target_020059d8
 #define _s32_div_f target_020b3f68
 #define PlaySoundEffect target_02005ba4
@@ -24,19 +29,19 @@ typedef short s16;
 typedef unsigned char u8;
 
 extern "C" {
-extern s32 target_020c0b70;
-extern u8 target_020c97d8[];
-extern u8 target_01ffe200[];
+extern s32 gPlayTempo;
+extern u8 gTouchInput[];
+extern u8 gRandom[];
 extern s16 target_021efd88[];
 extern s16 target_021efd90[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021f0d2c[];
 extern u8 target_021f0a4c[];
 extern u8 target_021a0b70[];
 extern u8 target_021f765c[];
 extern u8 target_021f1858[];
 extern u8 target_021f3310[];
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 
 s32 GetInputStateByte810(void *p);
 void UpdateAnimationTimer(void *p);
@@ -45,7 +50,7 @@ void StartWidgetMotionDefault(void *p, u16 v, s32 a, s32 b, s32 c, s32 d);
 void PushAnimationKeyframe(void *p, u16 v, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 void SetControlVisibility(void *p, s32 v);
 void PlaySoundEffect(void *p, s32 v);
-void ApplySpriteIfEnabled(void *p, s32 v);
+void PlaySoundIfEnabled(void *p, s32 v);
 s32 RandomRangeInclusive_01ff80b4(void *p, s32 lo, s32 hi);
 void SetSpritePosition_021e982c(void *p, s32 a, s32 b);
 s32 GetSpriteShapeSizeIndex(s32 v);
@@ -59,10 +64,10 @@ void ov025_021edacc_usa_Function(u8 *self, s32 time);
 }
 
 #define AT(T, off) (*(T *)(self + (off)))
-#define G32(off) (*(s32 *)(target_020c94f4 + (off)))
-#define SCALE(v) ((u16)_s32_div_f((v), target_020c0b70))
+#define G32(off) (*(s32 *)(gScreens + (off)))
+#define SCALE(v) ((u16)_s32_div_f((v), gPlayTempo))
 #define LOAD_SLOT(n, ref) \
-    LoadPaletteFromBuffer(target_021a0a6c + GetSpriteShapeSizeIndex(n) * 0xc, (ref), 0)
+    LoadPaletteFromBuffer(gPalettes + GetSpriteShapeSizeIndex(n) * 0xc, (ref), 0)
 
 void ov025_021edacc_usa_Function(u8 *self, s32 time) {
     s32 sec = time >> 12;
@@ -74,7 +79,7 @@ void ov025_021edacc_usa_Function(u8 *self, s32 time) {
             shift = -((sec - 0x6e) * 8);
     } else if (state == 1) {
         s32 t = sec - 0x76;
-        if (AT(u8, 0x44fec) == 0 && GetInputStateByte810(target_020c97d8) != 0) {
+        if (AT(u8, 0x44fec) == 0 && GetInputStateByte810(gTouchInput) != 0) {
             s32 order[4];
             s32 i;
             AT(s16, 0x44470) = 0;
@@ -88,7 +93,7 @@ void ov025_021edacc_usa_Function(u8 *self, s32 time) {
             for (i = 0; i < 4; i++)
                 order[i] = i;
             for (i = 0; i < 4; i++) {
-                s32 j = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 3);
+                s32 j = RandomRangeInclusive_01ff80b4(gRandom, 0, 3);
                 s32 tmp = order[i];
                 order[i] = order[j];
                 order[j] = tmp;
@@ -154,7 +159,7 @@ void ov025_021edacc_usa_Function(u8 *self, s32 time) {
             LoadSpriteTileResource(self);
             G32(0x190) = 0;
             AT(s32, 0x44fe8) = 1;
-            ApplySpriteIfEnabled(self + 0x411c8, 0x1f7);
+            PlaySoundIfEnabled(self + 0x411c8, 0x1f7);
         }
     } else if (state == 1) {
         if (sec >= 0x166) {
@@ -184,7 +189,7 @@ void ov025_021edacc_usa_Function(u8 *self, s32 time) {
             SetControlVisibility(self + 0x43bbc, 1);
             G32(0x190) = 1;
             AT(s32, 0x44fe8) = 2;
-            ApplySpriteIfEnabled(self + 0x411c8, 0x1f8);
+            PlaySoundIfEnabled(self + 0x411c8, 0x1f8);
         }
     }
 

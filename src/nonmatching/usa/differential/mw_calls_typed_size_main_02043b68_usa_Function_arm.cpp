@@ -2,7 +2,7 @@
 #define GetTilemapCell target_0200967c
 #define SetTilemapCell target_020094f0
 #define FillTilemapRange target_02008e20
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define CopyTilemapRectangle target_0200906c
 #define FillTilemapSequence target_02009770
 #define FillTileRect_02008ec0 target_02008ec0
@@ -18,7 +18,7 @@ typedef void (*Method)(void *, int);
 extern "C" {
 extern u8 target_021a0b48[];
 void FillTilemapRange(void *, int);
-void CopyTilesWithDefault(void *, int, int);
+void QueueCanvasToVram(void *, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void FillTilemapSequence(void *, int, int, int, int, int);
 int GetTilemapCell(void *, int, int);
@@ -32,7 +32,7 @@ void main_02043b68_usa_Function(u8 *obj, int pos) {
   if (pos < 0) {
     Method m = (*(Method **)(obj + 0x50))[1];
     m(obj + 0x3c, 2);
-    CopyTilesWithDefault(obj, 0x26, 0x200);
+    QueueCanvasToVram(obj, 0x26, 0x200);
     return;
   }
   int wide = U8(obj, 0xcd) != 0;

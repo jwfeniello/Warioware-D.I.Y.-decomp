@@ -5,6 +5,7 @@
 #define LoadEditorTextFieldTilemap ov012_021e7ae0_usa_m2c
 #define DrawSelectedObjectName_021e7484 ov012_021e7484_usa_m2c
 #define LoadScreenTilemap target_02009380
+#define gBgLayers target_021a0ad0
 #define LoadTwoResources target_0200136c
 #define SetSpriteAnimation target_02002288
 #define SetSceneDirtyFlag target_020022b0
@@ -12,8 +13,9 @@
 #define ClearAndInitRecord_0202e7c0 target_0202e7c0
 #define DrawSpriteText_020376c4 target_020376c4
 #define gMessageBank target_021a2760
+#define gSaveManagerHigh target_021cad24
 #define GetMessageString target_0200c3cc
-#define ClearObjectNameEntry target_02030f94
+#define GetObjectName target_02030f94
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -31,11 +33,11 @@ typedef s32 M2C_UNK;
  ClearAndInitRecord_0202e7c0();
  DrawSpriteText_020376c4();
 extern M2C_UNK target_0219f010;
-extern M2C_UNK target_021a0ad0;
+extern M2C_UNK gBgLayers;
 extern M2C_UNK target_021a0b0c;
 extern M2C_UNK gMessageBank;
 extern M2C_UNK target_021a5d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern M2C_UNK target_021ef1d0;
 extern M2C_UNK target_021ef368;
 extern M2C_UNK target_021ef378;
@@ -46,7 +48,7 @@ extern s32 target_021a2ca0;
 extern s32 target_021a2ca8;
 extern s8 target_020c0b54;
 s32 GetMessageString();
-s32 ClearObjectNameEntry();
+s32 GetObjectName();
 
 void ExitSceneWithAnimationMode0(void *arg0) {
     SetSpriteAnimation(M2C_FIELD(arg0, s32 *, 0x10), 0x1C);
@@ -69,13 +71,13 @@ void LoadEditorTextFieldTilemap(void *arg0) {
     temp_r0 = M2C_FIELD(arg0, s16 *, 0x296A);
     switch (temp_r0) {
     case 0:
-        LoadScreenTilemap(&target_021a0ad0, &target_021ef368, 0, 0);
+        LoadScreenTilemap(&gBgLayers, &target_021ef368, 0, 0);
         break;
     case 2:
-        LoadScreenTilemap(&target_021a0ad0, &target_021ef378, 0, 0);
+        LoadScreenTilemap(&gBgLayers, &target_021ef378, 0, 0);
         break;
     case 3:
-        LoadScreenTilemap(&target_021a0ad0, &target_021ef388, 0, 0);
+        LoadScreenTilemap(&gBgLayers, &target_021ef388, 0, 0);
         break;
     }
     FillTilemapRange(&target_021a0b0c, 0);
@@ -87,7 +89,7 @@ void DrawSelectedObjectName_021e7484(s32 arg0) {
     if (target_021a2ca8 == 0) {
         return;
     }
-    var_r1 = ClearObjectNameEntry(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2c98);
+    var_r1 = GetObjectName(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C), target_021a2c98);
     if (var_r1 == 0) {
         var_r1 = GetMessageString(&gMessageBank, 0x24);
     }

@@ -1,24 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSoundPanelSelectionFlag ov018_021eb4fc_usa_UpdateSoundPanelSelectionFlag
+#define UpdateScoreBlendStep ov018_021eb4fc_usa_UpdateSoundPanelSelectionFlag
 /* NAMES END */
 typedef signed char s8;
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 
-extern "C" void UpdateSoundPanelSelectionFlag(s8 *scene) {
-  int mode = *(int *)(scene + 0x2b744);
-  if (mode == 1) {
-    scene[0x2b769] = 1;
+/* Sets blendStep to 1 while a selection is being made, moved or shown, or
+ * a note is being drawn (drawStep != -1), else to -1; the frame update
+ * then moves blendLevel up or down by it. */
+extern "C" void UpdateScoreBlendStep(NoteEditor *editor) {
+  int state = editor->selectState;
+  if (state == NOTE_SELECT_STRETCHING) {
+    editor->blendStep = 1;
     return;
   }
-  if (mode == 2) {
-    scene[0x2b769] = 1;
+  if (state == NOTE_SELECT_SELECTED) {
+    editor->blendStep = 1;
     return;
   }
-  if (mode == 3) {
-    scene[0x2b769] = 1;
+  if (state == NOTE_SELECT_MOVING) {
+    editor->blendStep = 1;
     return;
   }
-  if (*(int *)(scene + 0x2b754) != -1)
-    scene[0x2b769] = 1;
+  if (editor->drawStep != -1)
+    editor->blendStep = 1;
   else
-    scene[0x2b769] = -1;
+    editor->blendStep = -1;
 }

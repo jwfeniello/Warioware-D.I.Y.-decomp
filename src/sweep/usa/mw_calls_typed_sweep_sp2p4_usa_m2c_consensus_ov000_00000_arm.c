@@ -3,6 +3,7 @@
 #define DestructScene_ov000 ov000_021de6a4_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructSceneDeleting_ov000 ov000_021de7dc_usa_m2c_consensus_sweep_sp2p4_byte
 #define LoadMenuTilePanels ov000_021e1a88_usa_m2c_consensus_sweep_sp2p4_byte
+#define gScreens target_020c94f4
 #define DestroyArray target_020b6020
 #define DestructWidgetList_02012908 target_02012908
 #define DestructWidget_02012898 target_02012898
@@ -12,7 +13,7 @@
 #define SetControlVisibility target_0200ea20
 #define DestructImageBuffer target_01ff81fc
 #define DestructImageBufferC target_02008c44
-#define DestructSceneControlBaseMembers target_0203553c
+#define DestructSceneBase target_0203553c
 #define FreeSceneResources_021e0f54 target_021e0f54
 #define OperatorDelete_02002878 target_02002878
 #define StartScreenFadeOnce target_02005f30
@@ -31,7 +32,7 @@ typedef s32 M2C_UNK;
 
 M2C_UNK ** DestructControlWithVirtualCleanup(M2C_UNK **);
 M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 extern M2C_UNK target_020ca010;
 extern M2C_UNK target_021e2a34;
 extern M2C_UNK target_021e3200;
@@ -42,7 +43,7 @@ s32 DestroyMemberAt20(void *);
 s32 DestructWidget_02012898(void *);
 void * DestructImageBuffer(void *);
 void * DestructImageBufferC(void *);
-void * DestructSceneControlBaseMembers(void *, void *);
+void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
 void StartScreenFadeOnce(void *, s32);
 void ResetMenuSoundState(void *, s32);
@@ -73,7 +74,7 @@ void * DestructScene_ov000(void *arg0) {
     DestructWidgetList_02012908(((void *)arg0) + 0x2BE8);
     DestroyArray(((void *)arg0) + 0x28D0, 0x27, 0x14, DestructImageBufferC);
     DestroyArray(((void *)arg0) + 0x24E8, 0x19, 0x28, DestructImageBuffer);
-    DestructSceneControlBaseMembers(arg0, &target_021e2a34);
+    DestructSceneBase(arg0, &target_021e2a34);
     return arg0;
 }
 
@@ -96,23 +97,23 @@ void * DestructSceneDeleting_ov000(void *arg0) {
     DestructWidgetList_02012908(((void *)arg0) + 0x2BE8);
     DestroyArray(((void *)arg0) + 0x28D0, 0x27, 0x14, DestructImageBufferC);
     DestroyArray(((void *)arg0) + 0x24E8, 0x19, 0x28, DestructImageBuffer);
-    DestructSceneControlBaseMembers(arg0, &target_021e2a34);
+    DestructSceneBase(arg0, &target_021e2a34);
     OperatorDelete_02002878(arg0);
     return arg0;
 }
 
 void LoadMenuTilePanels(void *arg0) {
-    M2C_FIELD(&target_020c94f4, s32 *, 0xB8) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xC0) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E8) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xB4) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1DC) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xBC) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E4) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = 0x13;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x138) = 0x11;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x68) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xB8) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1E0) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xC0) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1E8) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xB4) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1DC) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0xBC) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x1E4) = 0;
+    M2C_FIELD(&gScreens, s32 *, 0x10) = 0x13;
+    M2C_FIELD(&gScreens, s32 *, 0x138) = 0x11;
+    M2C_FIELD(&gScreens, s32 *, 0x68) = 0;
     LoadTilePanelSmall(arg0, 0x25);
     LoadTilePanelSmallAlt(arg0, 0x24);
     LoadTilePanelLarge(arg0, 0x26);

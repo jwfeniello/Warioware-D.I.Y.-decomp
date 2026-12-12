@@ -8,7 +8,7 @@
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
-#define DestructSceneControlBaseMembers target_0203553c
+#define DestructSceneBase target_0203553c
 #define ReleaseSceneResourceSlots target_021df5ac
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
@@ -27,7 +27,7 @@ s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
 s32 DestructWidget_02012898(void *);
 void * DestructImageBuffer(void *);
-void * DestructSceneControlBaseMembers(void *, void *);
+void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
 void DestroyArray(void *, s32, s32, void *);
 void ReleaseSceneResourceSlots(void *);
@@ -52,7 +52,7 @@ void * DestructScene_ov009(void *arg0) {
     DestroyArray(((void *)arg0) + 0x3CC0, 1, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(((void *)arg0) + 0x3BE8);
     DestroyArray(((void *)arg0) + 0x2568, 0x80, 0x28, DestructImageBuffer);
-    DestructSceneControlBaseMembers(arg0, &target_021e1cec);
+    DestructSceneBase(arg0, &target_021e1cec);
     return arg0;
 }
 
@@ -76,7 +76,7 @@ void * DeletingSceneDestructor_021de85c(void *arg0) {
     DestroyArray(((void *)arg0) + 0x3CC0, 1, 0x170, DestructWidget_02012898);
     DestructWidgetList_02012908(((void *)arg0) + 0x3BE8);
     DestroyArray(((void *)arg0) + 0x2568, 0x80, 0x28, DestructImageBuffer);
-    DestructSceneControlBaseMembers(arg0, &target_021e1cec);
+    DestructSceneBase(arg0, &target_021e1cec);
     OperatorDelete_02002878(arg0);
     return arg0;
 }

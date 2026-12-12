@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayScriptedTouchGesture main_020492b8_usa_PlayScriptedTouchGesture
+#define gTouchInput target_020c97d8
 #define FreeHeapLocked target_0200274c
 #define ResolveScriptVariableOperandS32 target_0204ce94
 #define AllocWithFlags target_02002730
@@ -14,7 +15,7 @@ struct InputSample {
   short x, y, down, flags;
 };
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 InputSample *AllocWithFlags(int, int);
 void FreeHeapLocked(void *),
     StartTouchPlayback(u8 *, void *, unsigned, int, int, int),
@@ -97,16 +98,16 @@ extern "C" int PlayScriptedTouchGesture(u8 *script) {
         ++sample;
       }
     }
-    StartTouchPlayback(target_020c97d8, *(u8 **)(script + 0x308),
+    StartTouchPlayback(gTouchInput, *(u8 **)(script + 0x308),
                     *(unsigned *)(script + 0xe0), script[0xdc], 0, 0);
     if (((unsigned)script[0xe4] << 30) >> 31)
       ReadScriptedTouchPosition(script);
   }
-  if (*(int *)(target_020c97d8 + 0x814) == 1) {
+  if (*(int *)(gTouchInput + 0x814) == 1) {
     script[0x21] &= ~1;
     return 0;
   }
-  ClearField814(target_020c97d8);
+  ClearField814(gTouchInput);
   if (*(u8 **)(script + 0x308)) {
     FreeHeapLocked(*(u8 **)(script + 0x308));
     *(u8 **)(script + 0x308) = 0;

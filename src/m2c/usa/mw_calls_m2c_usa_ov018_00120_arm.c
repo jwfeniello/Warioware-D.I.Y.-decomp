@@ -1,12 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawPromptWindowFrame ov018_021ea640_usa_m2c
+#define LoadUpperScoreBackground ov018_021ea640_usa_m2c
 #define OpenScriptTextWindow ov018_021ebde8_usa_m2c
 #define ResetTrackPan ov018_021ebd6c_usa_m2c
 #define InitScriptSubobject32BC ov018_021ec014_usa_m2c
 #define SndPlayerSetTrackPan target_0208c3d0
 #define CopyGraphicsDataToVram target_02008f1c
 #define SetControlVisibility target_0200ea20
+#define gBgLayers target_021a0ad0
 #define SeekControlAnimationToEnd target_0200e360
 #define gMusicEditTrack target_021a2c48
 /* NAMES END */
@@ -18,17 +19,17 @@ typedef int s32;
  SeekControlAnimationToEnd();
  SetControlVisibility();
  SndPlayerSetTrackPan();
-extern s32 target_021a0ad0;
+extern s32 gBgLayers;
 extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 
 /* Copies the upper score background into VRAM: images[3] for a melodic
  * track, images[4] for the rhythm track. */
-void DrawPromptWindowFrame(NoteEditor *editor) {
+void LoadUpperScoreBackground(NoteEditor *editor) {
     if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
-        CopyGraphicsDataToVram(&target_021a0ad0, 0, editor->images[3].data, 0, (s32) editor->images[3].size);
+        CopyGraphicsDataToVram(&gBgLayers, 0, editor->images[3].data, 0, (s32) editor->images[3].size);
         return;
     }
-    CopyGraphicsDataToVram(&target_021a0ad0, 0, editor->images[4].data, 0, (s32) editor->images[4].size);
+    CopyGraphicsDataToVram(&gBgLayers, 0, editor->images[4].data, 0, (s32) editor->images[4].size);
 }
 
 /* Calls SetControlVisibility on widgets44D4[3]. The visibility argument is

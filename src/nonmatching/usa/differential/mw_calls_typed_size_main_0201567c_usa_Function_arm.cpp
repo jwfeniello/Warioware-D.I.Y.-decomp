@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetTiledPixelAddress target_02012d9c
+#define FX_SinCosTable_ target_020ba9c0
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -11,7 +12,7 @@ typedef long long s64;
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
 extern "C" u8 *GetTiledPixelAddress(int, int, int, int);
-extern "C" s16 target_020ba9c0[];
+extern "C" s16 FX_SinCosTable_[];
 
 static inline s32 fxmul(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 
@@ -45,8 +46,8 @@ extern "C" int main_0201567c_usa_Function(u8 *self, int scale, int step) {
       s32 s = fxmul(scale, sq);
       u32 h = (u32)(((s64)s * 0x28BE60DB9391LL) >> 32) + 0x800;
       int idx = ((u16)(h >> 12)) >> 4;
-      s32 a = target_020ba9c0[idx * 2];
-      s32 b = target_020ba9c0[idx * 2 + 1];
+      s32 a = FX_SinCosTable_[idx * 2];
+      s32 b = FX_SinCosTable_[idx * 2 + 1];
       s32 xb = fxmul(xacc, b);
       s32 xa = fxmul(xacc, a);
       s32 ya = fxmul(yacc, a);

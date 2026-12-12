@@ -1,48 +1,60 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AnimateObjectEditorCapacity ov017_021fcde8_usa_AnimateObjectEditorCapacity
+#define AnimateAnimationCopyCost ov017_021fcde8_usa_AnimateObjectEditorCapacity
+#define gGraphicsMenuObject target_021a2c64
 #define DrawNumber target_02037970
+#define gGraphicsMenuAnimation target_021a2ba0
+#define gGraphicsSelectorObject target_021a2ba4
+#define gMainBg1 target_021a0ae4
 #define GetFreeObjectTileCount target_0203135c
 #define CountObjectAnimations target_02031408
-#define GetObjectAnimationCapacity target_02031200
-#define GetObjectAnimationByte16 target_02031458
+#define CountArtBlocks target_02031200
+#define GetObjectArtFrameCount target_02031458
 #define CopyTilemap target_02008fe0
 #define DrawNumberAlt target_02037ad4
 #define PlaySoundEffect target_02005ba4
-#define GetObjectFrameTileCount target_0203127c
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern int target_021a2c64, target_021a2ba0, target_021a2ba4;
-extern u8 *target_021cb850;
-extern u8 target_021a0ae4[];
-int GetObjectFrameTileCount(u8 *, int), GetFreeObjectTileCount(u8 *),
-    CountObjectAnimations(u8 *, int), GetObjectAnimationCapacity(u8 *, int, int),
-    GetObjectAnimationByte16(u8 *, int, int);
-void CopyTilemap(u8 *, int, int, u8 *),
-    DrawNumber(u8 *, int, int, int, int, int),
-    DrawNumberAlt(u8 *, int, int, int, int, int), PlaySoundEffect(u8 *, int);
+extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* destination object and animation of the copy */
+extern int gGraphicsSelectorObject;                  /* object copied from */
+extern u8 *target_021cb850;  /* the current game: GraphicsAppState.game of 021cad24 */
+extern u8 gMainBg1[]; /* the tilemap the cost summary is drawn into */
+int GetFreeObjectTileCount(u8 *), CountObjectAnimations(u8 *, int),
+    CountArtBlocks(u8 *, int, int);
+/* Returns the frame count of animation (object, animation). */
+int GetObjectArtFrameCount(u8 *, int, int);
+void CopyTilemap(u8 *, int, int, GraphicsImageC *), DrawNumber(u8 *, int, int, int, int, int),
+    DrawNumberAlt(u8 *, int, int, int, int, int), PlaySoundEffect(GraphicsSound *, int);
 }
 
-extern "C" int AnimateObjectEditorCapacity(u8 *s,
-                                                              u8 *clock) {
+#define SOUND_COUNT 39
+#define COST_END_DELAY 30 /* frames shown after the count */
+
+/* Animated form of DrawObjectEditorCapacity (table entry 104), run every
+ * frame with the control whose timer counts the frames: counts the copy's
+ * cost off the available tiles, one per frame, with sound 39 on every
+ * other one. Returns 1 from 30 frames after the count on. Unlike
+ * DrawObjectEditorCapacity it does not recompute frameCost. */
+extern "C" int AnimateAnimationCopyCost(GraphicsObjectMenu *menu, GraphicsWidget *clock) {
   int frame;
   int available;
   u8 **const game = &target_021cb850;
   int cost;
-  frame = *(int *)(clock + 12) >> 12;
+  frame = clock->timer >> 12;
   available = GetFreeObjectTileCount(*game);
-  if (CountObjectAnimations(*game, target_021a2c64) == 1)
-    available += GetObjectAnimationCapacity(*game, target_021a2c64, target_021a2ba0);
-  cost = GetObjectAnimationByte16(*game, target_021a2ba4, *(int *)(s + 0xfbd0)) *
-         (*(int *)(s + 0xfbcc));
+  if (CountObjectAnimations(*game, gGraphicsMenuObject) == 1)
+    available += CountArtBlocks(*game, gGraphicsMenuObject, gGraphicsMenuAnimation);
+  cost = GetObjectArtFrameCount(*game, gGraphicsSelectorObject, menu->animation) * (menu->frameCost);
   if (frame <= cost && (frame & 1))
-    PlaySoundEffect(s + 0x2668, 39);
+    PlaySoundEffect(&menu->soundEffects, SOUND_COUNT);
   if (frame > cost)
     frame = cost;
-  u8 *const layer = target_021a0ae4;
-  CopyTilemap(layer, 3, 5, s + 0x262c);
+  u8 *const layer = gMainBg1;
+  CopyTilemap(layer, 3, 5, &menu->tilemaps[3]);
   DrawNumberAlt(layer, 9, 7, available - frame, 3, 15);
   DrawNumber(layer, 17, 7, cost - frame, 3, 15);
   DrawNumber(layer, 25, 7, available - cost, 3, 15);
-  return *(int *)(clock + 12) >= (cost + 30) * 4096;
+  return clock->timer >= (cost + COST_END_DELAY) * 4096;
 }

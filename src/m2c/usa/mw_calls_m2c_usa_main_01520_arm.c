@@ -5,23 +5,23 @@
 #define ClearBuffer3800_020320d0 main_020320d0_usa_m2c
 #define ClearBuffer3800_02032160 main_02032160_usa_m2c
 #define MemFill32 target_02095568
-#define CopySoundRecordData target_02031da4
-#define ClearAndInitTrackData target_02031ebc
+#define CopyMusicPattern target_02031da4
+#define InitBlankRecord target_02031ebc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
- CopySoundRecordData();
- ClearAndInitTrackData();
+ CopyMusicPattern();
+ InitBlankRecord();
  MemFill32();
 
 void CopySoundRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    CopySoundRecordData((u8 *) ((arg3 * 0x114) + (arg0 + 7)), (u8 *) ((arg2 * 0x114) + (arg1 + 7)));
+    CopyMusicPattern((u8 *) ((arg3 * 0x114) + (arg0 + 7)), (u8 *) ((arg2 * 0x114) + (arg1 + 7)));
 }
 
 void CallClearAndInitTrackData(void) {
-    ClearAndInitTrackData();
+    InitBlankRecord();
 }
 
 void ClearBuffer3800_020320d0(void *arg0) {

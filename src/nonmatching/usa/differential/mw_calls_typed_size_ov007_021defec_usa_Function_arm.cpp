@@ -5,17 +5,21 @@
 #define LoadScreenTilemap target_02009380
 #define LoadBgPaletteSlot target_020085c0
 #define InitCanvasSurface target_01ff82f0
-#define SetRect_0203734c target_0203734c
+#define NNS_G2dTextCanvasInit target_0203734c
 #define DrawOrientedText target_020175e4
 #define _s32_div_f target_020b3f68
+#define gFont target_021a0a38
+#define gNoCallback target_020bfc00
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
+#define gScreens target_020c94f4
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadSceneCharResource target_0200aff0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MemCopyAsm target_020956d8
+#define gSaveManager target_021a2d24
 #define ShutdownSceneResources_021e009c target_021e009c
 #define InitializeScenePromptControls target_02035678
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadTwoResources target_0200136c
 #define GetSpriteShapeSizeIndex target_02007eb0
@@ -29,7 +33,7 @@
 #define LoadValidatedArchiveRecordB target_0202bddc
 #define CloseSceneFileAndWaitDevice target_0202c1a4
 #define IsValidArchiveHeader target_0202da58
-#define DrawTextDefaultFont target_0208b098
+#define NNS_G2dCharCanvasInitForBG target_0208b098
 #define GetBackgroundMapAddress target_02009d54
 #define NNS_G2dMapScrToCharText target_0208b14c
 #define FormatTwoLineText target_0202d44c
@@ -42,6 +46,8 @@
 #define RefreshVisibleRecordRows target_021e2c84
 #define sprintf target_020ab084
 #define ShowControlWithParams target_02012198
+#define gPalettes target_021a0a6c
+#define gBgLayers target_021a0ad0
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -68,7 +74,7 @@ struct Pair {
 extern "C" {
 void ShutdownSceneResources_021e009c(void *);
 void InitializeScenePromptControls(void *);
-void DestructSceneBase(void *);
+void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
 void LoadTwoResources(void *);
 int GetSpriteShapeSizeIndex(int);
@@ -90,10 +96,10 @@ void CloseSceneFileAndWaitDevice(void *, void *);
 int IsValidArchiveHeader(void *);
 void MemCopyAsm(void *, void *, int);
 void InitCanvasSurface(void *, int, int);
-void DrawTextDefaultFont(VObj *, int, int, int, int);
+void NNS_G2dCharCanvasInitForBG(VObj *, int, int, int, int);
 void *GetBackgroundMapAddress(int);
 void NNS_G2dMapScrToCharText(void *, int, int, int, int, int, int, int);
-void SetRect_0203734c(Text *, VObj *, void *, int, int);
+void NNS_G2dTextCanvasInit(Text *, VObj *, void *, int, int);
 void FormatTwoLineText(void *, u16 *);
 void DrawOrientedText(Text *, int, int, int, int, void *);
 void SetControlVisibility(void *, int);
@@ -110,14 +116,14 @@ u64 _s32_div_f(int, int);
 void sprintf(char *, void *, int, int, int);
 void ShowControlWithParams(void *, int, int, int, int);
 
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_021e6e40[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021e6e4c[];
 extern u8 target_021e6e58[];
 extern u8 target_021e6e64[];
 extern u8 target_021e6e74[];
-extern u8 target_021a0ad0[];
+extern u8 gBgLayers[];
 extern u8 target_021e6e84[];
 extern u8 target_021e6e90[];
 extern u8 target_021e6ea4[];
@@ -134,29 +140,29 @@ extern u8 target_021e44c0[];
 extern u8 target_021e48c0[];
 extern u8 target_021e4340[];
 extern u8 target_021a5d24[];
-extern u8 target_021a2d24[];
-extern u8 target_021a0a38[];
-extern Pair target_020bfc00;
+extern u8 gSaveManager[];
+extern u8 gFont[];
+extern Pair gNoCallback;
 extern s16 *target_021e5478[];
 extern u8 target_021e6ec8[];
 }
 
 #define W(o) (*(s32 *)(self + (o)))
 #define B(o) (*(u8 *)(self + (o)))
-#define G(o) (*(s32 *)(target_020c94f4 + (o)))
+#define G(o) (*(s32 *)(gScreens + (o)))
 #define BASE() (self ? self + 0x38 : (u8 *)0)
 #define REG(a, tbl, n) \
   AttachSpriteWidgetToVector(self + (a), self + (a) + 0xd8, tbl, n, BASE(), W(0x24d0), W(0x24d4), 0)
 #define SLOT(o) AttachChildToVector_02010eb0(self + 0x38, self + (o))
 #define LOADRES(id, name) \
-  LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(id) * 12, name, 0)
-#define LAYER(o) (target_021a0ad0 + (o))
+  LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(id) * 12, name, 0)
+#define LAYER(o) (gBgLayers + (o))
 #define ROW(i) (self + (i) * 12)
 
 extern "C" void ov007_021defec_usa_Function(u8 *self) {
   ShutdownSceneResources_021e009c(self);
   InitializeScenePromptControls(self);
-  DestructSceneBase(target_020c94f4);
+  ResetScreenSettings(gScreens);
   G(0x130) = 0;
   G(0x188) = 1;
   G(0x14c) = 0;
@@ -168,7 +174,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   G(0x70) = 3;
   G(0x10) = 0x19;
   G(0x138) = 0x11;
-  ApplyDisplaySettings(target_020c94f4);
+  ApplyDisplaySettings(gScreens);
   LoadTwoResources(target_021e6e40);
   LOADRES(0x14, target_021e6e4c);
   LOADRES(0x24, target_021e6e4c);
@@ -254,11 +260,11 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
       VObj obj;
       Text text;
       u16 name[0x26];
-      if (LoadValidatedArchiveRecordB(target_021a2d24, f, 1, *(s32 *)(row + 0xf360) == 1,
+      if (LoadValidatedArchiveRecordB(gSaveManager, f, 1, *(s32 *)(row + 0xf360) == 1,
                           *(s32 *)(row + 0xf364) * 0x12 + j) == 0) {
         continue;
       }
-      CloseSceneFileAndWaitDevice(target_021a2d24, f);
+      CloseSceneFileAndWaitDevice(gSaveManager, f);
       if (IsValidArchiveHeader(f) == 0) {
         continue;
       }
@@ -268,9 +274,9 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
       slot[0xf408] = f[0xce];
       u8 *cell = self + (i * 0x12 + j) * 0x28;
       InitCanvasSurface(cell + 0x17418, 0x18, 4);
-      DrawTextDefaultFont(&obj, *(s32 *)(cell + 0x1741c), 0x18, 4, 4);
+      NNS_G2dCharCanvasInitForBG(&obj, *(s32 *)(cell + 0x1741c), 0x18, 4, 4);
       NNS_G2dMapScrToCharText(GetBackgroundMapAddress(0x24), 0x18, 4, 5, 0x14, 0x20, 0x180, 0);
-      SetRect_0203734c(&text, &obj, target_021a0a38, 0, 1);
+      NNS_G2dTextCanvasInit(&text, &obj, gFont, 0, 1);
       obj.vt[1](&obj, 1);
       f[0xa3] = 0;
       if (nick != 0 && *(s8 *)nick != 0) {
@@ -281,8 +287,8 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
     }
     if (found == 0) {
       u8 *icon = self + i * 0x170;
-      *(u32 *)(icon + 0x41c0) = target_020bfc00.a;
-      *(u32 *)(icon + 0x41c4) = target_020bfc00.b;
+      *(u32 *)(icon + 0x41c0) = gNoCallback.a;
+      *(u32 *)(icon + 0x41c4) = gNoCallback.b;
       SetControlVisibility(self + 0x3fe4 + (i + 1) * 0x170, 0);
     } else {
       *(s32 *)(row + 0xf368) = W(0xf3d8);
@@ -347,7 +353,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
       InitCanvasSurface(cell + 0x11fb8, 0xa, 2);
       NNS_G2dCharCanvasInitForOBJ1D(&obj, *(s32 *)(cell + 0x11fbc), 0xa, 2, 4);
       obj.vt[1](&obj, 0);
-      SetRect_0203734c(&text, &obj, target_021a0a38, 0, 1);
+      NNS_G2dTextCanvasInit(&text, &obj, gFont, 0, 1);
       DrawOrientedText(&text, 0, 9, 1, 0x20a, self + 0xf3dc + i * 0x32a + j * 0x2d);
     }
   }
@@ -367,7 +373,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
       sprintf(buf, target_021e6ec8, mins, tens, ones);
       NNS_G2dCharCanvasInitForOBJ1D(&obj, *(s32 *)(cell + 0x13bdc), 4, 2, 4);
       obj.vt[1](&obj, 0);
-      SetRect_0203734c(&text, &obj, target_021a0a38, 0, 1);
+      NNS_G2dTextCanvasInit(&text, &obj, gFont, 0, 1);
       DrawOrientedText(&text, 0x10, 9, 1, 0x212, buf);
     }
   }
@@ -380,7 +386,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
       InitCanvasSurface(cell + 0x157f8, 8, 2);
       NNS_G2dCharCanvasInitForOBJ1D(&obj, *(s32 *)(cell + 0x157fc), 8, 2, 4);
       obj.vt[1](&obj, 0);
-      SetRect_0203734c(&text, &obj, target_021a0a38, 0, 1);
+      NNS_G2dTextCanvasInit(&text, &obj, gFont, 0, 1);
       DrawOrientedText(&text, 0, 9, 1, 0x20a, self + 0xf3f5 + i * 0x32a + j * 0x2d);
     }
   }
@@ -392,6 +398,6 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   B(0xcb5c) &= ~0x20;
   B(0xe8f4) &= ~0x20;
   ShowControlWithParams(self + 0xf24c, 1, 0x10, 1, 1);
-  *(u32 *)(self + 0xf300) = target_020bfc00.a;
-  *(u32 *)(self + 0xf304) = target_020bfc00.b;
+  *(u32 *)(self + 0xf300) = gNoCallback.a;
+  *(u32 *)(self + 0xf304) = gNoCallback.b;
 }

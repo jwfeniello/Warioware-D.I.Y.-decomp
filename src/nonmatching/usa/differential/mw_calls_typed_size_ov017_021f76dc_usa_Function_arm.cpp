@@ -9,7 +9,11 @@
 #define gMessageBank target_021a2760
 #define LoadMessageBank target_0200c2e0
 #define SetWidgetPositionY target_0200f610
+#define gNoCallback target_020bfc00
 #define SetWidgetPositionX target_0200f5e0
+#define gScreens target_020c94f4
+#define gEditLock target_021a2c24
+#define gGraphicsObjectExisted target_021a2c68
 #define LoadTwoResources target_0200136c
 #define LoadBackgroundDefault target_02007f08
 #define FreeHeapLocked target_0200274c
@@ -17,10 +21,11 @@
 #define SetControlOffsetYAndRefresh target_0200f67c
 #define SetControlVisibility target_0200ea20
 #define StartWidgetMotionDefault target_0200d75c
-#define ReleaseGraphicsEditorResources_021f88f8 target_021f88f8
+#define gPalettes target_021a0a6c
+#define ReleaseObjectMenuResources target_021f88f8
 #define InitializeScenePromptControls target_02035678
 #define GetMessageString target_0200c3cc
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define SetSceneLayerParams target_02008ddc
 #define LoadCharacterGraphicsFile target_020088e0
@@ -43,15 +48,15 @@
 #define WritePackedTileRegion target_01ff8bc4
 #define InitPreviewDescriptor target_02016854
 #define ApplyTextFieldBuffer target_02037518
-#define UpdateEditorControlPair target_021fdc98
+#define ShowObjectNameLabel target_021fdc98
 #define SetObjectAnimationControlsVisibility_021ff690 target_021ff690
 #define ResetTextEditorState target_0203b330
-#define ClearObjectNameEntry target_02030f94
+#define GetObjectName target_02030f94
 #define OpenTextInputEditorAlt target_0203b390
-#define RestoreGraphicsEditorPositions target_021fbd7c
+#define SetUpObjectNameEditor target_021fbd7c
 #define EnableButtonAndRefresh target_0200e47c
 #define OpenObjectFrameEditor target_021f8a0c
-#define RefreshObjectAnimationControls target_021fe5a8
+#define UpdateObjectMenuButtons target_021fe5a8
 #define ResetGlobalMask1E8 target_02038dd0
 #define SetAnimationCallback target_0200ee5c
 #define ShowControlWithParams target_02012198
@@ -59,6 +64,10 @@
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsSceneEnabled target_02039dbc
 #define StartScreenFadeOnce target_02005f30
+#define gGraphicsMenuObject target_021a2c64
+#define gBgLayers target_021a0ad0
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -68,11 +77,11 @@ typedef unsigned char u8;
 
 typedef void (*VFn)(...);
 
-extern "C" void ReleaseGraphicsEditorResources_021f88f8(...);
+extern "C" void ReleaseObjectMenuResources(...);
 extern "C" void InitializeScenePromptControls(...);
 extern "C" void LoadMessageBank(...);
 extern "C" s32 GetMessageString(...);
-extern "C" void DestructSceneBase(...);
+extern "C" void ResetScreenSettings(...);
 extern "C" void ApplyDisplaySettings(...);
 extern "C" void LoadTwoResources(...);
 extern "C" void SetSceneLayerParams(...);
@@ -109,15 +118,15 @@ extern "C" s32 GetOffset100(...);
 extern "C" void WritePackedTileRegion(...);
 extern "C" void InitPreviewDescriptor(...);
 extern "C" void ApplyTextFieldBuffer(...);
-extern "C" void UpdateEditorControlPair(...);
+extern "C" void ShowObjectNameLabel(...);
 extern "C" void SetObjectAnimationControlsVisibility_021ff690(...);
 extern "C" void ResetTextEditorState(...);
-extern "C" s32 ClearObjectNameEntry(...);
+extern "C" s32 GetObjectName(...);
 extern "C" void OpenTextInputEditorAlt(...);
-extern "C" void RestoreGraphicsEditorPositions(...);
+extern "C" void SetUpObjectNameEditor(...);
 extern "C" void EnableButtonAndRefresh(...);
 extern "C" void OpenObjectFrameEditor(...);
-extern "C" void RefreshObjectAnimationControls(...);
+extern "C" void UpdateObjectMenuButtons(...);
 extern "C" void SeekControlAnimationToEnd(...);
 extern "C" void ResetGlobalMask1E8(...);
 extern "C" void SetAnimationCallback(...);
@@ -128,24 +137,24 @@ extern "C" s32 IsSceneEnabled(...);
 extern "C" void StartScreenFadeOnce(...);
 
 extern "C" u8 gMessageBank[];
-extern "C" u8 target_020c94f4[];
-extern "C" s32 target_021a2c24;
-extern "C" s32 target_021a2c64;
-extern "C" s32 target_021a2c68;
+extern "C" u8 gScreens[];
+extern "C" s32 gEditLock;
+extern "C" s32 gGraphicsMenuObject;
+extern "C" s32 gGraphicsObjectExisted;
 extern "C" u8 *target_021cb850;
 extern "C" u8 target_02206ca4[];
 extern "C" u8 target_021a0af8[];
 extern "C" u8 target_02206cb0[];
-extern "C" u8 target_021a0a6c[];
+extern "C" u8 gPalettes[];
 extern "C" u8 target_02206cc0[];
 extern "C" u8 target_02206ccc[];
 extern "C" u8 target_02206cd8[];
 extern "C" u8 target_02206ce8[];
-extern "C" u8 target_021a0ad0[];
-extern "C" u8 target_021a0ae4[];
+extern "C" u8 gBgLayers[];
+extern "C" u8 gMainBg1[];
 extern "C" u8 target_021a0b0c[];
 extern "C" u8 target_021a0b20[];
-extern "C" u8 target_021a0b34[];
+extern "C" u8 gSubBg1[];
 extern "C" u8 target_021a0b48[];
 extern "C" u8 target_021a0b5c[];
 extern "C" u8 target_02206cf8[];
@@ -172,7 +181,7 @@ extern "C" u8 target_0220144c[];
 extern "C" u8 target_0220110c[];
 extern "C" u8 target_02205524[];
 extern "C" u8 target_0220114c[];
-extern "C" u8 target_020bfc00[];
+extern "C" u8 gNoCallback[];
 extern "C" u8 target_020ca010[];
 
 #define P(o) (s + (o))
@@ -194,39 +203,39 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     s32 flag;
     s32 r;
 
-    ReleaseGraphicsEditorResources_021f88f8(s);
+    ReleaseObjectMenuResources(s);
     InitializeScenePromptControls(s);
     LoadMessageBank(gMessageBank, 0x10);
     LoadMessageBank(gMessageBank, 0x11);
     LoadMessageBank(gMessageBank, 0xe);
     LoadMessageBank(gMessageBank, 0xf);
-    DestructSceneBase(target_020c94f4);
-    g = target_020c94f4;
+    ResetScreenSettings(gScreens);
+    g = gScreens;
     GW(g, 0x130) = 0;
     GW(g, 0x138) = 0x1b;
     GW(g, 0x190) = 1;
     GW(g, 0x14c) = 1;
     GW(g, 0x158) = 4;
     GW(g, 0x188) = 5;
-    if (target_021a2c24 == 1) {
+    if (gEditLock == 1) {
         GW(g, 0x138) = 0x1b & ~2;
     }
-    ApplyDisplaySettings(target_020c94f4);
+    ApplyDisplaySettings(gScreens);
     LoadTwoResources(target_02206ca4);
     SetSceneLayerParams(target_021a0af8, 1, 0);
     LoadScreenTilemap(P(0x2654), target_02206cb0, 0, 0);
-    LoadBackgroundDefault(target_021a0a6c, 0x34, target_02206cc0, 0);
-    LoadBackgroundDefault(target_021a0a6c, 0x38, target_02206ccc, 0);
+    LoadBackgroundDefault(gPalettes, 0x34, target_02206cc0, 0);
+    LoadBackgroundDefault(gPalettes, 0x38, target_02206ccc, 0);
     LoadCharacterGraphicsFile(0x34, target_02206cd8, 0, 1);
     LoadSceneCharResource(0x30, target_02206ce8, 0, 1);
     for (i = 0; i < 8; i++) {
-        target_021a0ad0[0x10 + i * 0x14] = 1;
+        gBgLayers[0x10 + i * 0x14] = 1;
     }
-    FillTilemapRange(target_021a0ae4, 0);
+    FillTilemapRange(gMainBg1, 0);
     FillTilemapRange(target_021a0af8, 0);
     FillTilemapRange(target_021a0b0c, 0);
     FillTilemapRange(target_021a0b20, 0);
-    FillTilemapRange(target_021a0b34, 0);
+    FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
     FillTilemapRange(target_021a0b5c, 0);
     if (W(0x24c8) != 0) {
@@ -366,7 +375,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
         StartWidgetMotionDefault(e + 0x24, 8, -1, 0, 0, 0);
     }
 
-    SetEntryAnimation(P(0x9758), 0, target_021a2c24);
+    SetEntryAnimation(P(0x9758), 0, gEditLock);
     *(u8 **)P(0x9b68) = SUB38;
     *(u8 **)P(0x9f20) = SUB38;
     *(u8 **)P(0xa2d8) = SUB38;
@@ -425,18 +434,18 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     WritePackedTileRegion(P(0x25c8), r);
     InitPreviewDescriptor(P(0x1b224), P(0x25c8), 0x27, 2);
     ApplyTextFieldBuffer(P(0x95e8));
-    UpdateEditorControlPair(s);
-    SetSpriteAnimationIndex(P(0x9a68), target_021a2c68 == 0 ? 0x9e : 0x9f);
+    ShowObjectNameLabel(s);
+    SetSpriteAnimationIndex(P(0x9a68), gGraphicsObjectExisted == 0 ? 0x9e : 0x9f);
     SetObjectAnimationControlsVisibility_021ff690(s);
-    if (target_021a2c68 == 0) {
+    if (gGraphicsObjectExisted == 0) {
         ResetTextEditorState(P(0xfbd8));
-        r = ClearObjectNameEntry(target_021cb850, target_021a2c64);
+        r = GetObjectName(target_021cb850, gGraphicsMenuObject);
         OpenTextInputEditorAlt(P(0xfbd8), r);
-        RestoreGraphicsEditorPositions(s);
+        SetUpObjectNameEditor(s);
         EnableButtonAndRefresh(P(0xc84));
-    } else if (target_021a2c68 == 1) {
+    } else if (gGraphicsObjectExisted == 1) {
         OpenObjectFrameEditor(s);
-        RefreshObjectAnimationControls(s);
+        UpdateObjectMenuButtons(s);
         SeekControlAnimationToEnd(P(0x28c0));
         SeekControlAnimationToEnd(P(0x2a30));
         SeekControlAnimationToEnd(P(0x2ba0));
@@ -447,15 +456,15 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
         SeekControlAnimationToEnd(P(0x32d0));
         SeekControlAnimationToEnd(P(0x3440));
     }
-    if (target_021a2c24 == 3) {
+    if (gEditLock == 3) {
         VCALL(s, 0x40)(s);
         ResetGlobalMask1E8(s);
-        SetAnimationCallback(P(0x99a0), 0, *(s32 *)target_020bfc00, *(s32 *)(target_020bfc00 + 4));
+        SetAnimationCallback(P(0x99a0), 0, *(s32 *)gNoCallback, *(s32 *)(gNoCallback + 4));
         SeekControlAnimationToEnd(P(0x99a0));
     }
     ShowControlWithParams(P(0xf7d8), 1, 0x10, 1, 1);
-    W(0xf88c) = *(s32 *)target_020bfc00;
-    W(0xf890) = *(s32 *)(target_020bfc00 + 4);
+    W(0xf88c) = *(s32 *)gNoCallback;
+    W(0xf890) = *(s32 *)(gNoCallback + 4);
     r = GetMessageString(gMessageBank, 0xe0022);
     g = target_021cb850;
     g[0x34] = 0;

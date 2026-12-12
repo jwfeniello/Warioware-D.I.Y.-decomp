@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadNetworkProfile ov030_0223c9fc_usa_LoadNetworkProfile
 #define memcmp target_020a8d1c
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 typedef unsigned char u8;
@@ -12,7 +12,7 @@ struct Record {
 extern "C" {
 extern u8 *target_022557a8, target_0224ee94[];
 extern u64 target_0224f13c[];
-void MemFill32_0209561c(void *, int, int);
+void MI_CpuFill8(void *, int, int);
 void MemCopyAsm(void *, void *, int);
 int memcmp(void *, void *, int);
 void target_02214714(int, void *);

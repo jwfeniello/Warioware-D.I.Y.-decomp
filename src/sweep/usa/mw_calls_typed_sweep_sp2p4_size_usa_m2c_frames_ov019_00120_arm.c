@@ -4,7 +4,8 @@
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitCanvasSurface target_01ff82f0
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
+#define gSaveManagerHigh target_021cad24
 #define FindObjectSlotIndex target_02030f50
 #define DrawObjectSlotPreview target_021f1960
 /* NAMES END */
@@ -16,14 +17,14 @@ typedef s32 M2C_UNK;
 M2C_UNK ConstructImageBuffer();
 M2C_UNK DestructImageBuffer();
 M2C_UNK InitCanvasSurface();
-M2C_UNK FillBufferRange();
-extern M2C_UNK target_021cad24;
+M2C_UNK FillCanvas();
+extern M2C_UNK gSaveManagerHigh;
 void * FindObjectSlotIndex();
 void DrawObjectSlotPreview();
 
 /* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
  * The relocation names data_021cad24, so it is addressed from there. */
-#define EDITED_GAME (*(s32 *)((u8 *)&target_021cad24 + 0xB2C))
+#define EDITED_GAME (*(s32 *)((u8 *)&gSaveManagerHigh + 0xB2C))
 
 /* Draws the preview of each of the 15 object slots into object button
  * 1 + slot, using a cleared 4 x 4 scratch image. */
@@ -37,7 +38,7 @@ void DrawAllObjectSlotPreviews(MicrogameEditor *editor) {
 
     ConstructImageBuffer(&scratch.start);
     InitCanvasSurface(&scratch.start, 4, 4);
-    FillBufferRange(&scratch.start, 0);
+    FillCanvas(&scratch.start, 0);
     slot = 0;
     do {
         DrawObjectSlotPreview(editor, &scratch.start, slot, FindObjectSlotIndex(EDITED_GAME, slot), &editor->objectButtons[slot + 1]);

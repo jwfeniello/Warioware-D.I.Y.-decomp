@@ -7,10 +7,12 @@
 #define ChangeTransferStateAlt ov005_021e5d84_usa_m2c_objects_sweep_sp2p4_args
 #define ResumeTransferPromptIfIdle ov005_021e6204_usa_m2c_objects_sweep_sp2p4_args
 #define SetTransferPanelCallback target_021fbcd8
+#define gNoCallback target_020bfc00
 #define HideTransferPromptAndRestart target_021fbd50
 #define StartTransferPromptAnimation target_02202800
 #define CommitSaveWithWorkerSync target_0202c25c
 #define CloseTransferDialog target_021ff514
+#define gSaveManager target_021a2d24
 #define IsChannelIdle target_0201dc28
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
 /* NAMES END */
@@ -26,8 +28,8 @@ M2C_UNK SetTransferPanelCallback();
 M2C_UNK HideTransferPromptAndRestart();
 M2C_UNK CloseTransferDialog();
 M2C_UNK StartTransferPromptAnimation();
-extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gNoCallback;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_02205248;
 extern M2C_UNK target_022055c8;
 extern M2C_UNK target_02205ff0;
@@ -47,15 +49,15 @@ void ChangeTransferStateWithArg_021e53e0(void *arg0, M2C_UNK arg1) {
 }
 
 void CommitSaveAndStartTransferPrompt(void *arg0) {
-    CommitSaveWithWorkerSync(&target_021a2d24);
+    CommitSaveWithWorkerSync(&gSaveManager);
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02206078, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void StartTransferPromptAnimationReset(void *arg0) {
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02206038, const Copy2 *, 0x0), 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void ChangeTransferStateAlt(void *arg0) {

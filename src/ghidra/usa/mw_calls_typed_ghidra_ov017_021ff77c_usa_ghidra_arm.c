@@ -1,21 +1,22 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsGlobalMode2Or4_021ff77c ov017_021ff77c_usa_ghidra
+#define IsEditLock2Or4 ov017_021ff77c_usa_ghidra
+#define gEditLock target_021a2c24
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
-typedef unsigned int uint;
-typedef int bool;
-extern u8 target_021a2c24[];
+/* The edit lock (021a2c24): 0 none, 1 everything, 2 per item (the lock
+ * bytes of the microgame); 3 also selects other pattern and stamp save
+ * blocks; 4 is not known. */
+extern u8 gEditLock[];
 
-int IsGlobalMode2Or4_021ff77c(void)
-
+/* Returns 1 while the edit lock is 2 or 4. RefreshObjectAnimationControls
+ * hides the copy button then. */
+int IsEditLock2Or4(void)
 {
-  if ((*(s32 *)target_021a2c24) == 2) {
+  if ((*(s32 *)gEditLock) == 2) {
     return 1;
   }
-  return (uint)((*(s32 *)target_021a2c24) == 4);
+  return (unsigned int)((*(s32 *)gEditLock) == 4);
 }
-

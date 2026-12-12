@@ -2,6 +2,7 @@
 #define SelectSceneGridEntry ov010_021df4a0_usa_SelectSceneGridEntry
 #define SetControlVisibility target_0200ea20
 #define StartWidgetMotionDefault target_0200d75c
+#define gSaveManagerHigh target_021cad24
 #define PlaySoundEffect target_02005ba4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define UpdateAnimationTimer target_0200d814
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 typedef MemberCallbackRecord CB;
 extern "C" {
 extern CB target_021e1920[];
-extern u8 target_021a5955[], target_021cad24[];
+extern u8 target_021a5955[], gSaveManagerHigh[];
 void PlaySoundEffect(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, short, short, int, int),
     SetControlVisibility(u8 *, int), UpdateAnimationTimer(u8 *),
     StartWidgetMotionDefault(u8 *, unsigned short, short, short, short, int);
@@ -48,6 +49,6 @@ extern "C" void SelectSceneGridEntry(u8 *s, u8 *w) {
       ((u8 *)states)[(*(int *)(s + 0x27314))] = 4;
     if (((u8 *)states)[(*(int *)(s + 0x27314))] == 5)
       ((u8 *)states)[(*(int *)(s + 0x27314))] = 6;
-    target_021cad24[0xb08] = 1;
+    gSaveManagerHigh[0xb08] = 1;
   }
 }

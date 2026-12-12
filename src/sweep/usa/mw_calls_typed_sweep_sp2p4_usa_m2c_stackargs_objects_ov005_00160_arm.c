@@ -10,6 +10,7 @@
 #define StartTransferPromptWithSound target_021fb6cc
 #define StartPendingTransferPromptAction target_021fc0dc
 #define SetTransferDialogText target_021fc71c
+#define gNoCallback target_020bfc00
 #define StartTransferPromptIfEnabled target_021e6ce8
 #define ResetControlCallbackState target_021fce5c
 #define SetTransferSelectionAnimation target_021fce78
@@ -26,7 +27,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_02205d40;
 extern M2C_UNK target_02205e70;
@@ -57,7 +58,7 @@ void ShowTransferPromptDialog_021e7d68(void *arg0) {
 
     StartTransferPromptWithSound(arg0);
     StartTransferPromptIfEnabled(arg0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
     StartPendingTransferPromptAction(arg0, M2C_FIELD(&target_02205e70, const Copy2 *, 0x0));
     ResetTransferPromptFields(arg0);
     ResetControlCallbackState(arg0);

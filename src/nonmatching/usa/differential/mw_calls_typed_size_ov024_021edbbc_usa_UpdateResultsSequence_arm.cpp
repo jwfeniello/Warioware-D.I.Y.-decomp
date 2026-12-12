@@ -1,13 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateResultsSequence ov024_021edbbc_usa_UpdateResultsSequence
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadPaletteFromBuffer target_02007b0c
 #define StartWidgetMotionDefault target_0200d75c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define LoadSceneResourceMemory target_0200b1c0
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
+#define gTouchInput target_020c97d8
+#define gPalettes target_021a0a6c
 #define SelectPrimaryResource target_021ef100
 #define SetPrimarySceneVariant target_021ef200
 #define SelectLowerBackgroundLayer target_021ef180
@@ -34,8 +37,8 @@ extern "C" {
 extern Cue target_021eff84[];
 extern Cue target_021f00c4[];
 
-extern u8 target_020c97d8[];
-extern u8 target_021a0a6c[];
+extern u8 gTouchInput[];
+extern u8 gPalettes[];
 extern u8 target_021a0b70[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b48[];
@@ -55,7 +58,7 @@ void UpdateResultsSpriteAnimation(u8 *self, int v);
 int GetInputStateByte810(u8 *pad);
 void PlaySoundEffect(u8 *p, int v);
 void PlaySoundEffectAlt(u8 *p, int v);
-void ApplySpriteIfEnabled(u8 *p, int v);
+void PlaySoundIfEnabled(u8 *p, int v);
 void SetSpriteAnimationIndex(u8 *anim, int id);
 void SetControlVisibility(u8 *sprite, int visible);
 int GetSpriteShapeSizeIndex(int id);
@@ -87,10 +90,10 @@ struct Disp {
     u8 pad254[0xc];
     int f254;
 };
-extern "C" Disp target_020c94f4;
+extern "C" Disp gScreens;
 #define I32(p, off) (*(int *)((p) + (off)))
 #define S16(p, off) (*(short *)((p) + (off)))
-#define SLOT(id) (target_021a0a6c + GetSpriteShapeSizeIndex(id) * 12)
+#define SLOT(id) (gPalettes + GetSpriteShapeSizeIndex(id) * 12)
 
 #define APPLY_CUES(self, table, t)                         \
     do {                                                   \
@@ -122,7 +125,7 @@ extern "C" void UpdateResultsSequence(u8 *self, int time)
         break;
     case 1: {
         t = frame - 0x76;
-        if (self[0x45bc8] == 0 && GetInputStateByte810(target_020c97d8) != 0) {
+        if (self[0x45bc8] == 0 && GetInputStateByte810(gTouchInput) != 0) {
             self[0x45bc8] = 1;
             PlaySoundEffect(self + 0x462fc, 0x12f);
             SetSpriteAnimationIndex(self + 0x460e4, 8);
@@ -156,10 +159,10 @@ extern "C" void UpdateResultsSequence(u8 *self, int time)
     switch (I32(self, 0x45bc4)) {
     case 0:
         if (frame >= 0x76) {
-            target_020c94f4.f10 &= ~2;
-            target_020c94f4.f138 &= ~2;
-            target_020c94f4.fc8 = 0;
-            target_020c94f4.f1f0 = 0;
+            gScreens.f10 &= ~2;
+            gScreens.f138 &= ~2;
+            gScreens.fc8 = 0;
+            gScreens.f1f0 = 0;
             LoadPaletteFromBuffer(SLOT(0x18), target_0221c9f0, 0);
             LoadSceneResourceMemory(target_021a0b70, 0x10, target_0221d488, 0, 1);
             LoadPaletteFromBuffer(SLOT(0x14), target_0221c9f0, 0);
@@ -182,7 +185,7 @@ extern "C" void UpdateResultsSequence(u8 *self, int time)
                 SetControlVisibility(self + 0x42d68 + i * 0x170, 0);
             SetControlVisibility(self + 0x43608, 0);
             SetControlVisibility(self + 0x43778, 0);
-            ApplySpriteIfEnabled(self + 0x411c8, 0x203);
+            PlaySoundIfEnabled(self + 0x411c8, 0x203);
         }
         break;
     case 1:
@@ -218,7 +221,7 @@ extern "C" void UpdateResultsSequence(u8 *self, int time)
                 limit = 999;
             UpdateResultsSpriteAnimation(self, limit);
             PlaySoundEffectAlt(self + 0x462fc, 0);
-            ApplySpriteIfEnabled(self + 0x411c8, 0x204);
+            PlaySoundIfEnabled(self + 0x411c8, 0x204);
         }
         break;
     case 2:
@@ -229,10 +232,10 @@ extern "C" void UpdateResultsSequence(u8 *self, int time)
         fade = 0;
     if (fade < -16)
         fade = -16;
-    target_020c94f4.f118 = 2;
-    target_020c94f4.f11c = 0x16;
-    target_020c94f4.f12c = fade;
-    target_020c94f4.f240 = 2;
-    target_020c94f4.f244 = 0x16;
-    target_020c94f4.f254 = fade;
+    gScreens.f118 = 2;
+    gScreens.f11c = 0x16;
+    gScreens.f12c = fade;
+    gScreens.f240 = 2;
+    gScreens.f244 = 0x16;
+    gScreens.f254 = fade;
 }

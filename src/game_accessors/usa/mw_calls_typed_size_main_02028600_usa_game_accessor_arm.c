@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearSelectionRow main_02028600_usa_game_accessor
+#define ClearMenuEntryScores main_02028600_usa_game_accessor
 /* NAMES END */
-struct Slots { unsigned char reserved[0x2a98]; short rows[][3]; };
+#include "wwdiy/save.h"
 
-void ClearSelectionRow(struct Slots *state, int row) {
+/* Clears the three scores of one ov002 menu entry. */
+void ClearMenuEntryScores(SaveRecord *save, int entry) {
     int i;
-    for (i = 0; i < 3; ++i) {
-        state->rows[row][i] = 0;
+    for (i = 0; i < MENU_ENTRY_SCORES; ++i) {
+        save->menuEntryScores[entry][i] = 0;
     }
 }

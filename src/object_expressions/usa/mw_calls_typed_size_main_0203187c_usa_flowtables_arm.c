@@ -4,23 +4,30 @@
 #define IsObjectSlotUsed target_02030964
 #define strcmp target_020ab570
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/microgame_engine.h"
 
-s32 IsObjectSlotUsed();
-s32 strcmp();
+int IsObjectSlotUsed(u8 *game, int object);
+int strcmp(const char *a, const char *b);
 
-s32 IsMicrogameObjectNameTaken(s32 arg0, M2C_UNK arg1, s32 arg2) {
-    s32 var_r6;
+/* SavedObject.name of `object`. The retail code adds object * 0x88 to the
+ * name's address in the first record; ((SavedObject *)(game +
+ * GAME_OBJECT_RECORDS))[object].name compiles differently. */
+#define OBJECT_NAME(game, object) \
+    ((const char *)((object) * GAME_OBJECT_RECORD_SIZE + \
+                    ((game) + GAME_OBJECT_RECORDS + OFFSET_OF(SavedObject, name))))
 
-    var_r6 = 0;
-    while (var_r6 < 0xF) {
-        if ((var_r6 != arg2) && (IsObjectSlotUsed(arg0, var_r6) != 0) && (strcmp((var_r6 * 0x88) + (arg0 + 0xB106), arg1) == 0)) {
+/* Returns 1 when a used object other than `except` already has the name
+ * `name` (SavedObject.name), else 0. */
+int IsMicrogameObjectNameTaken(u8 *game, const char *name, int except) {
+    int object;
+
+    object = 0;
+    while (object < MICROGAME_OBJECTS) {
+        if (object != except && IsObjectSlotUsed(game, object) != 0 &&
+            strcmp(OBJECT_NAME(game, object), name) == 0) {
             return 1;
         }
-        var_r6 += 1;
+        object += 1;
     }
     return 0;
 }
-

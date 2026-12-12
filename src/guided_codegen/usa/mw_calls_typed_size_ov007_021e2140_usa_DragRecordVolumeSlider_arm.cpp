@@ -1,18 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DragRecordVolumeSlider ov007_021e2140_usa_DragRecordVolumeSlider
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void PlaySoundEffect(void *, int);
 }
 
 extern "C" void DragRecordVolumeSlider(u8 *s, u8 *widget) {
   int x = *(int *)(s + 0x11f5c) +
-          (*GetTouchPosition(target_020c97d8) - *(int *)(s + 0x11f54));
+          (*GetTouchPosition(gTouchInput) - *(int *)(s + 0x11f54));
   if (x > 243)
     x = 243;
   if (x < 197)

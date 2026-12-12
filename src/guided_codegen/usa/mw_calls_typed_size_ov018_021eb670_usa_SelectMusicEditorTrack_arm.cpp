@@ -2,16 +2,17 @@
 #define SelectMusicEditorTrack ov018_021eb670_usa_SelectMusicEditorTrack
 #define gMusicEditTrack target_021a2c48
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetMusicSettingSpriteFrame107 target_021eae58
-#define SetMusicSettingSpriteFrame10C target_021eaeac
-#define PasteSelectedNotes target_021e9dac
 #define StartWidgetMotionDefault target_0200d75c
 #define gMessageBank target_021a2760
+#define SetMusicSettingSpriteFrame107 target_021eae58
+#define SetMusicSettingSpriteFrame10C target_021eaeac
 #define GetMessageString target_0200c3cc
+#define gKeyboardKeyShapes target_021fb13c
 #define UpdateTrackSelectorSprite target_021eadfc
 #define ShowTrackSelectionControls target_021ea1b8
 #define LoadScoreBackgroundForTrack target_021ea350
 #define DrawScoreGridTiles target_021ea40c
+#define PasteSelectedNotes target_021e9dac
 #define RefreshScoreNoteSprites target_021ea7ec
 #define SetMusicCursorPosition target_021eaf00
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
@@ -23,89 +24,89 @@
 #define UpdateAnimationTimer target_0200d814
 #define CopySoundTrackIcon target_021dee6c
 #define PlaySoundEffect target_02005ba4
-#define gMusicEditSong target_021a2c50
-#define gMusicEditPatternIndex target_021a2bac
-#define ConfigureScoreTouchRegion target_021ea214
-#define SetPromptTextImmediate target_02039814
-#define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
-#define CopyTrackSettingsFromEditor target_021e973c
-#define PlaySoundEditorOpenCloseSound target_021e9834
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 extern "C" {
-extern u8 *gMusicEditSong;
-extern int gMusicEditPatternIndex, gMusicEditTrack;
+extern int gMusicEditTrack;
 extern u8 gMessageBank[];
-void ConfigureScoreTouchRegion(u8 *), SetMusicSettingSpriteFrame107(u8 *, int),
-    SetMusicSettingSpriteFrame10C(u8 *, int), SetPromptTextImmediate(u8 *, int),
-    SetSoundEditorPanelFlags_021e6f48(u8 *, int), CopyTrackSettingsFromEditor(u8 *), PlaySoundEditorOpenCloseSound(u8 *);
+void SetMusicSettingSpriteFrame107(NoteEditor *, int), SetMusicSettingSpriteFrame10C(NoteEditor *, int);
 int GetMessageString(u8 *, int);
 }
-struct W {
-  u8 head[200], image[168];
-};
+/* A flags byte as bit fields: bit 0 and bit 7 are written through this
+ * view, as the retail code's bit-field inserts show. */
 struct F {
   u8 low : 1, middle : 6, high : 1;
 };
 extern "C" {
-extern u8 target_020c0b57;
-extern const u8 target_021fb13c[];
-void UpdateTrackSelectorSprite(u8 *), ShowTrackSelectionControls(u8 *), LoadScoreBackgroundForTrack(u8 *),
-    DrawScoreGridTiles(u8 *), PasteSelectedNotes(u8 *), RefreshScoreNoteSprites(u8 *),
-    target_021eaa44(u8 *), target_021eac94(u8 *), SetMusicCursorPosition(u8 *),
-    UpdateNoteSelectionHighlight_021eaf3c(u8 *), UpdateTrackIndicatorSprite(u8 *), HideScoreControlsWhileBusy(u8 *),
+extern u8 target_020c0b57;          /* editor mode flag (ToggleSoundEditorMode) */
+extern const u8 gKeyboardKeyShapes[];  /* enum KeyShape per note slot */
+void UpdateTrackSelectorSprite(NoteEditor *), ShowTrackSelectionControls(NoteEditor *),
+    LoadScoreBackgroundForTrack(NoteEditor *), DrawScoreGridTiles(NoteEditor *), PasteSelectedNotes(NoteEditor *),
+    RefreshScoreNoteSprites(NoteEditor *), target_021eaa44(NoteEditor *), target_021eac94(NoteEditor *),
+    SetMusicCursorPosition(NoteEditor *), UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *),
+    UpdateTrackIndicatorSprite(NoteEditor *), HideScoreControlsWhileBusy(NoteEditor *),
     NNS_SndPlayerStopSeqByPlayerNo(int, int), SetControlVisibility(void *, int),
-    AnimatePromptText(u8 *, int, int), SetSpriteAnimationIndex(u8 *, short),
+    AnimatePromptText(NoteEditor *, int, int), SetSpriteAnimationIndex(u8 *, short),
     UpdateAnimationTimer(u8 *),
     StartWidgetMotionDefault(u8 *, unsigned short, short, short, short, int),
-    CopySoundTrackIcon(u8 *, u8 *), SetMusicSettingSpriteFrame107(u8 *, int),
-    SetMusicSettingSpriteFrame10C(u8 *, int), PlaySoundEffect(u8 *, int);
+    CopySoundTrackIcon(MusicInstrumentPicker *, MusicWidget *), PlaySoundEffect(MusicSound *, int);
 }
 
-/* Switches the music editor to `track` (0-3 melodic, 4 rhythm). If
+#define FIRST_TRACK_PLAYER 11  /* sequence player of track 0 */
+#define DRUM_ANIMATION 83      /* animation of drum 0; drum d is 83 + d */
+#define TRACK_MESSAGE 0x130070 /* + track */
+#define SOUND_TRACK 85
+
+/* Switches the note editor to `track` (0-3 melodic, 4 rhythm). If
  * target_020c0b57 is set, stops the old track's player (11 + track) and
- * hides five controls. Shows message 0x130070 + track, swaps the keyboard
- * between 14 drum icons (animation 83 + drum) and 25 keys (animation
- * 248 + 2 * target_021fb13c[key]; PlayMelodicTrackNote uses + 249 for a
- * played key), moves the track selector to y = track * 24, then redraws
- * the score for the new track. If a selection exists (editor +0x2bf1c !=
- * +0x2bf20), the selection controls are shown and PasteSelectedNotes runs
- * after the redraw. Plays sound effect 85. */
-extern "C" void SelectMusicEditorTrack(u8 *editor, int track) {
+ * hides overview[44]-[48]. Shows message 0x130070 + track, enables the
+ * microphone tool button only for a melodic track (and hides it for the
+ * rhythm track), swaps the keyboard between the 14 drum icons (animation
+ * 83 + drum) and the 25 keys (KEY_ANIMATION + 2 * shape), and slides the
+ * track selector (overview[1]) to y = track * 24. With a selection
+ * shown, only the first selection panel button stays enabled. Then copies
+ * the track to picker.track, redraws the track icon, score background,
+ * grid and notes for the new track (pasting a selection that exists,
+ * selectFirstStep != selectEndStep, after the redraw) and plays sound
+ * effect 85. */
+extern "C" void SelectMusicEditorTrack(NoteEditor *editor, int track) {
   if (track == gMusicEditTrack)
     return;
   if (target_020c0b57) {
-    NNS_SndPlayerStopSeqByPlayerNo(gMusicEditTrack + 11, 0);
+    NNS_SndPlayerStopSeqByPlayerNo(gMusicEditTrack + FIRST_TRACK_PLAYER, 0);
     for (int i = 0; i < 5; ++i)
-      SetControlVisibility(&((W *)(editor + 0x6214))[44 + i], 0);
+      SetControlVisibility(&editor->overview[44 + i], 0);
   }
-  AnimatePromptText(editor, GetMessageString(gMessageBank, 0x130070 + track), 0);
-  ((F *)(editor + 0x2b5c))->low = track != 4;
-  ((F *)(editor + 0x2b50))->high = track == 4;
-  if (track == 4 && gMusicEditTrack != 4)
-    for (int i = 0; i < 14; ++i)
-      SetSpriteAnimationIndex(((W *)(editor + 0x1bb3c))[i].image, i + 83);
-  if (track != 4 && gMusicEditTrack == 4)
-    for (int i = 0; i < 25; ++i)
-      SetSpriteAnimationIndex(((W *)(editor + 0x1d034))[i].image,
-                      target_021fb13c[i] * 2 + 248);
+  AnimatePromptText(editor, GetMessageString(gMessageBank, TRACK_MESSAGE + track), 0);
+  ((F *)&editor->toolButtons[NOTE_TOOL_MICROPHONE].widget.motionFlags)->low = track != MUSIC_RHYTHM_TRACK;
+  ((F *)&editor->toolButtons[NOTE_TOOL_MICROPHONE].widget.flags)->high = track == MUSIC_RHYTHM_TRACK;
+  /* The image address is added after indexing; drumIcons[i].image
+   * compiles differently. */
+  if (track == MUSIC_RHYTHM_TRACK && gMusicEditTrack != MUSIC_RHYTHM_TRACK)
+    for (int i = 0; i < MUSIC_DRUM_IDS; ++i)
+      SetSpriteAnimationIndex((u8 *)&editor->drumIcons[i] + 0xC8 /* image */, i + DRUM_ANIMATION);
+  if (track != MUSIC_RHYTHM_TRACK && gMusicEditTrack == MUSIC_RHYTHM_TRACK)
+    for (int i = 0; i < MUSIC_NOTE_SLOTS; ++i)
+      SetSpriteAnimationIndex((u8 *)&editor->keys[i] + 0xC8 /* image */,
+                      gKeyboardKeyShapes[i] * 2 + KEY_ANIMATION);
   gMusicEditTrack = track;
   UpdateTrackSelectorSprite(editor);
-  SetSpriteAnimationIndex(editor + 0x4f14, 273);
-  u8 *w = editor + 0x6384; /* track selector */
-  UpdateAnimationTimer(w + 36);
-  StartWidgetMotionDefault(w + 36, 0, -1, 0, *(short *)(w + 58), 4);
-  StartWidgetMotionDefault(w + 36, 16, -1, 0, gMusicEditTrack * 24, 0);
-  if (*(int *)(editor + 0x2b744) == 2) {
-    ((F *)(editor + 0x3fd8))->low = 1;
-    ((F *)(editor + 0x4148))->low = 0;
-    ((F *)(editor + 0x42b8))->low = 0;
+  SetSpriteAnimationIndex(editor->panelWidgets[2].image, 273);
+  MusicWidget *selector = &editor->overview[1];
+  UpdateAnimationTimer(selector->motion);
+  StartWidgetMotionDefault(selector->motion, 0, -1, 0, selector->motionY, 4);
+  StartWidgetMotionDefault(selector->motion, 16, -1, 0, gMusicEditTrack * 24, 0);
+  if (editor->selectState == NOTE_SELECT_SELECTED) {
+    ((F *)&editor->widgets314C[10].motionFlags)->low = 1;
+    ((F *)&editor->widgets314C[11].motionFlags)->low = 0;
+    ((F *)&editor->widgets314C[12].motionFlags)->low = 0;
   }
-  int has_selection = *(int *)(editor + 0x2bf1c) != *(int *)(editor + 0x2bf20);
+  int has_selection = editor->selectFirstStep != editor->selectEndStep;
   if (has_selection)
     ShowTrackSelectionControls(editor);
-  *(int *)(editor + 0x2b724) = gMusicEditTrack; /* copy of the edited track */
-  CopySoundTrackIcon(editor + 0x234b4, editor + 0x359c);
+  editor->picker.track = gMusicEditTrack;
+  CopySoundTrackIcon(&editor->picker, &editor->widgets314C[3]);
   LoadScoreBackgroundForTrack(editor);
   DrawScoreGridTiles(editor);
   if (has_selection)
@@ -119,5 +120,5 @@ extern "C" void SelectMusicEditorTrack(u8 *editor, int track) {
   UpdateNoteSelectionHighlight_021eaf3c(editor);
   UpdateTrackIndicatorSprite(editor);
   HideScoreControlsWhileBusy(editor);
-  PlaySoundEffect(editor + 0x2347c, 85);
+  PlaySoundEffect(&editor->soundEffects, SOUND_TRACK);
 }

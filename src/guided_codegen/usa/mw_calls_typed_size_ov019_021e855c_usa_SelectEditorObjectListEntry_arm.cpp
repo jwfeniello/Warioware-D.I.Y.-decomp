@@ -1,18 +1,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEditorObjectListEntry ov019_021e855c_usa_SelectEditorObjectListEntry
-#define IsEditorModeAvailable target_02206698
-#define SetEditorControlByIndex target_02206510
+#define IsWinConditionsLocked target_02206698
+#define IsRuleItemLocked target_02206510
 #define MoveSpriteToObjectPos target_0200f144
 #define SetControlVisibility target_0200ea20
 #define MoveControlToControl target_0200ef78
 #define HideEditorPanelWithMotion target_02039864
-#define ShowEditorCursorWidget target_02203568
+#define ShowObjectInfoPanel target_02203568
 #define PositionEditorPanel_02204278 target_02204278
 #define RefreshEditorObjectToolbar target_021fd5b0
 #define PlaySoundEffect target_02005ba4
 #define ResetEditorIdleTimer target_02039d3c
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
+
+/* The layout that gives the callback table its type: the scene's own
+ * control (Parent) sits at 0x38 = 56, so casting a scene member function
+ * to a member of the control adjusts `this` by 56. */
 struct Receiver {
   u8 base[56];
 };
@@ -21,46 +26,60 @@ struct Parent {
 };
 struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
-typedef void (Parent::*Binding)();
+typedef void (Parent::*Callback)();
+/* EditorControl.flags as bit fields: bit 3 is CONTROL_VISIBLE. */
 struct Flags {
-  u8 low : 3, focus : 1, high : 4;
+  u8 low : 3, visible : 1, high : 4;
 };
 extern "C" {
-extern Action target_0220b5e0[];
-int IsEditorModeAvailable(u8 *), SetEditorControlByIndex(u8 *, int, int, int);
-void MoveSpriteToObjectPos(u8 *, u8 *, int, int), SetControlVisibility(u8 *, int),
-    MoveControlToControl(u8 *, u8 *), HideEditorPanelWithMotion(u8 *), ShowEditorCursorWidget(u8 *),
-    PositionEditorPanel_02204278(u8 *, Binding), RefreshEditorObjectToolbar(u8 *, int, int, int),
-    PlaySoundEffect(u8 *, int), ResetEditorIdleTimer(u8 *);
+extern Action target_0220b5e0[];   /* the editor's member callbacks */
+int IsWinConditionsLocked(MicrogameEditor *),
+    IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
+void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int), SetControlVisibility(EditorControl *, int),
+    MoveControlToControl(EditorControl *, EditorControl *), HideEditorPanelWithMotion(MicrogameEditor *),
+    ShowObjectInfoPanel(MicrogameEditor *), PositionEditorPanel_02204278(MicrogameEditor *, Callback),
+    RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int), PlaySoundEffect(void *, int),
+    ResetEditorIdleTimer(MicrogameEditor *);
 }
 
-extern "C" void SelectEditorObjectListEntry(u8 *s,
-                                                               u8 *widget) {
-  if (*(int *)(s + 0x2b814) == widget[188] - 1)
+/* The object cursor of the object list. */
+#define OBJECT_CURSOR objectButtons[16]
+
+/* Touch handler of an object button (id = object + 1): unless that object
+ * is already chosen or the current part is locked (IsWinConditionsLocked
+ * for a win condition, IsRuleItemLocked for a rule item; both
+ * return 1 when locked), makes it chosenObject and moves the object cursor
+ * to the button (sliding when it is already shown). Hides the panel and
+ * shows the cursor widget. In EDITOR_TOP it also selects the object, slides
+ * the set-up panel off with callback 219 and refreshes the object toolbar.
+ * Plays sound 14 and resets the idle timer. */
+extern "C" void SelectEditorObjectListEntry(MicrogameEditor *editor,
+                                            EditorControl *button) {
+  if (editor->chosenObject == button->id - 1)
     return;
-  int mode = *(int *)(s + 0x2b730);
-  if (mode) {
-    if (mode == 66) {
-      if (IsEditorModeAvailable(s))
+  int state = editor->state.current;
+  if (state != EDITOR_TOP) {
+    if (state == EDITOR_PICK_WIN_CONDITION) {
+      if (IsWinConditionsLocked(editor))
         return;
-    } else if (SetEditorControlByIndex(s, *(int *)(s + 0x2b768), *(int *)(s + 0x2b76c),
-                               *(int *)(s + 0x2b808)))
+    } else if (IsRuleItemLocked(editor, editor->object, editor->rule,
+                                       editor->item))
       return;
   }
-  *(int *)(s + 0x2b814) = widget[188] - 1;
-  if (((Flags *)(s + 0xc1f0))->focus)
-    MoveSpriteToObjectPos(s + 0xc1d0, widget, 8, 4);
+  editor->chosenObject = button->id - 1;
+  if (((Flags *)&editor->OBJECT_CURSOR.flags)->visible)
+    MoveSpriteToObjectPos(&editor->OBJECT_CURSOR, button, 8, 4);
   else {
-    SetControlVisibility(s + 0xc1d0, 1);
-    MoveControlToControl(s + 0xc1d0, widget);
+    SetControlVisibility(&editor->OBJECT_CURSOR, 1);
+    MoveControlToControl(&editor->OBJECT_CURSOR, button);
   }
-  HideEditorPanelWithMotion(s);
-  ShowEditorCursorWidget(s);
-  if (!*(int *)(s + 0x2b730)) {
-    *(int *)(s + 0x2b768) = *(int *)(s + 0x2b814);
-    PositionEditorPanel_02204278(s, static_cast<Binding>(target_0220b5e0[219]));
-    RefreshEditorObjectToolbar(s, 0, 0, 1);
+  HideEditorPanelWithMotion(editor);
+  ShowObjectInfoPanel(editor);
+  if (editor->state.current == EDITOR_TOP) {
+    editor->object = editor->chosenObject;
+    PositionEditorPanel_02204278(editor, static_cast<Callback>(target_0220b5e0[219]));
+    RefreshEditorObjectToolbar(editor, 0, 0, 1);
   }
-  PlaySoundEffect(s + 0x29d8, 14);
-  ResetEditorIdleTimer(s);
+  PlaySoundEffect(editor->soundEffects, 14);
+  ResetEditorIdleTimer(editor);
 }

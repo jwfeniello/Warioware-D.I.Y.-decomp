@@ -1,8 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawGraphicsEditorBrushPanel_021f33b0 ov017_021f33b0_usa_ast
-#define IsSceneModeInRange3To5 target_021e3080
-#define GetBrushSizeIndex target_021f5e64
+#define gMainBg1 target_021a0ae4
+#define GetZoomLevelIndex target_021f5e64
+#define IsGraphicsEditTargetPart target_021e3080
 #define LoadTwoResources target_0200136c
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
@@ -10,35 +11,34 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
 
-typedef int bool;
-
-extern s32 IsSceneModeInRange3To5();
-extern s32 GetBrushSizeIndex();
-extern u8 target_021a0ae4[];
-extern u8 target_02202c10[];
+extern s32 IsGraphicsEditTargetPart();
+extern s32 GetZoomLevelIndex();
+extern u8 gMainBg1[];   /* the BG layer the panel is drawn on */
+extern u8 target_02202c10[];   /* tilemap per zoom level (GetZoomLevelIndex, really the zoom index) */
 extern u8 target_022052c4[];
 extern void LoadTwoResources();
 extern void FillTilemapRange();
 extern void LoadScreenTilemap();
 
-void DrawGraphicsEditorBrushPanel_021f33b0(void *arg0)
+/* Draws the tilemap of the current zoom level (target_02202c10[zoom
+ * index]) on the BG layer at gMainBg1 while brushPanelShown is set,
+ * else clears that layer. Does nothing for a part edit (targets 3-5)
+ * outside a piece edit. Probably a grid or frame that depends on the zoom;
+ * UpdateCanvasZoom redraws it when a zoom change ends. */
+void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor)
 {
-  int iVar1;
-  u32 new_var;
-  LoadTwoResources((int *) ((u32) target_022052c4));
-  if (((*((u8 *) (((int) arg0) + 0x1cd9c))) == '\0') && ((iVar1 = IsSceneModeInRange3To5(arg0), iVar1 != 0)))
-  {
+  int zoomIndex;
+  u8 *layer;
+  LoadTwoResources(target_022052c4);
+  if (editor->subEdit == 0 && IsGraphicsEditTargetPart(editor) != 0)
+    return;
+  layer = gMainBg1; /* kept in a local: passing gMainBg1 again compiles differently */
+  if (editor->brushPanelShown == 0) {
+    FillTilemapRange(gMainBg1, 0);
     return;
   }
-  new_var = (u32) target_021a0ae4;
-  if ((*((u8 *) (((int) arg0) + 0x1cda5))) == '\0')
-  {
-    FillTilemapRange((void *) ((u32) target_021a0ae4), 0);
-    return;
-  }
-  iVar1 = GetBrushSizeIndex(arg0);
-  LoadScreenTilemap((void *) new_var, *((int **) ((iVar1 * 4) + ((u32) target_02202c10))), 0, 0);
-  return;
+  zoomIndex = GetZoomLevelIndex(editor);
+  LoadScreenTilemap(layer, ((int **)target_02202c10)[zoomIndex], 0, 0);
 }
-

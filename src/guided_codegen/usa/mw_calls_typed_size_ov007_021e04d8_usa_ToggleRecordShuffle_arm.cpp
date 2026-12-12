@@ -4,6 +4,7 @@
 #define PlaySoundEffect target_02005ba4
 #define BuildRecordPlayOrder target_021e3be4
 #define ScrollSelectedRecordIntoView target_021e3f40
+#define gRandom target_01ffe200
 #define BuildRecordBankPlaylist target_021e39ac
 #define CopyWordPair_021e16f4 target_021e16f4
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
@@ -13,7 +14,7 @@ struct Entry {
   int bank, slot;
 };
 extern "C" {
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 void ActivateButtonAndPlaySound(void *, void *, int, int, int),
     BuildRecordPlayOrder(void *, u8), ScrollSelectedRecordIntoView(void *),
     PlaySoundEffect(void *, int), BuildRecordBankPlaylist(void *, int),

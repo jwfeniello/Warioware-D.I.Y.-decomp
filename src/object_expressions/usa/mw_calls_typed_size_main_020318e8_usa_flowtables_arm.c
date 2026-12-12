@@ -4,21 +4,31 @@
 #define HasObjectAnimationFrames target_0203099c
 #define strcmp target_020ab570
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/microgame_engine.h"
 
-s32 HasObjectAnimationFrames(s32, s32, s32);
-s32 strcmp(u8 *, u8 *);
+int HasObjectAnimationFrames(u8 *game, int object, int art);
+int strcmp(const char *a, const char *b);
 
-s32 IsObjectAnimationNameTaken(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    s32 var_r7;
+/* SavedArt.name of art `art` of `object`, addressed in the retail order:
+ * art * 0x1c + (object * 0x88 + (address of the first art's name)). The
+ * struct form ((SavedObject *)...)[object].arts[art].name compiles
+ * differently. */
+#define ART_NAME(game, object, art) \
+    ((const char *)((art) * sizeof(SavedArt) + \
+                    ((object) * GAME_OBJECT_RECORD_SIZE + \
+                     ((game) + GAME_OBJECT_RECORDS + OFFSET_OF(SavedObject, arts) + \
+                      OFFSET_OF(SavedArt, name)))))
 
-    for (var_r7 = 0; var_r7 < 4; var_r7 += 1) {
-    if ((var_r7 != arg3) && (HasObjectAnimationFrames(arg0, arg2, var_r7) != 0) && (strcmp((u8 *) ((var_r7 * 0x1C) + ((arg2 * 0x88) + (arg0 + 0xB11F))), (u8 *) arg1) == 0)) {
-        return 1;
-    }
+/* Returns 1 when an art of `object` other than `except` that has frames
+ * already has the name `name` (SavedArt.name), else 0. */
+int IsObjectAnimationNameTaken(u8 *game, const char *name, int object, int except) {
+    int art;
+
+    for (art = 0; art < MICROGAME_ARTS; art += 1) {
+        if (art != except && HasObjectAnimationFrames(game, object, art) != 0 &&
+            strcmp(ART_NAME(game, object, art), name) == 0) {
+            return 1;
+        }
     }
     return 0;
 }
-

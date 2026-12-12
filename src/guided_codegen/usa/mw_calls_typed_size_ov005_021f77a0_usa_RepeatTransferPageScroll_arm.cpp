@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RepeatTransferPageScroll ov005_021f77a0_usa_RepeatTransferPageScroll
 #define SelectTransferScrollTarget target_021f37a0
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define IsTransferRecordScrolling target_021f2d08
 #define PositionTransferScrollRows target_021f6f20
@@ -27,7 +28,7 @@ extern signed char target_02203af0[];
 void PositionTransferScrollRows(u8 *);
 }
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void ClampInt_021f384c(int *, int, int), PlaySoundEffect(void *, int),
     PlaySoundEffectAlt(void *, int);
@@ -46,7 +47,7 @@ extern "C" void RepeatTransferPageScroll(u8 *s) {
   int step = target_02203af8[state->list.mode];
   if (--p->repeat >= 0 || IsTransferRecordScrolling(s))
     return;
-  int y = GetTouchPosition(target_020c97d8)[1];
+  int y = GetTouchPosition(gTouchInput)[1];
   int top = *(short *)(s + 0x13b82), bottom = *(short *)(s + 0x13cf2);
   if (y < top)
     SelectTransferScrollTarget(s, 0, p->visible - step);

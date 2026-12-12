@@ -7,6 +7,9 @@
 #define gMessageBank target_021a2760
 #define BuildTextGlyphs target_020123a0
 #define GetMessageString target_0200c3cc
+#define gBgLayers target_021a0ad0
+#define gMainBg1 target_021a0ae4
+#define gScreens target_020c94f4
 #define CopyTilemapRectangle target_0200906c
 /* NAMES END */
 typedef unsigned char u8;
@@ -26,8 +29,8 @@ struct ObjAttr {
 };
 extern "C" {
 extern const Layout target_021e2110[];
-extern u8 target_021a0ad0[], target_021a0ae4[];
-extern int target_020c94f4[];
+extern u8 gBgLayers[], gMainBg1[];
+extern int gScreens[];
 void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
     UpdateAnimationTimer(u8 *), SetSpritePosition_021e0834(u8 *, short, short),
     SetSpriteAnimationIndex(u8 *, int);

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateWidgetMotionAnimation main_02037d88_usa_optimizer_match
+#define StartWidgetMotionPath main_02037d88_usa_optimizer_match
 #define StartWidgetMotion target_0200d78c_a7
 #define Abs_020a7c48 target_020a7c48_a1
 #define _s32_div_f target_020b3f68_a2
@@ -8,69 +8,43 @@
 #define UpdateAnimationTimer target_0200d814_a1
 #define SetControlVisibility target_0200ea20_a2
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef unsigned long long u64;
+#include "wwdiy/scene.h"
 
-typedef int bool;
-typedef unsigned long long ulonglong;
-struct Data_SetSpriteAnimationIndex_arg0 {
-    u8 padding_0[28];
-    u32 field_1c;
-    u8 padding_20[12];
-    u32 field_2c;
-    u8 padding_30[72];
-    s16 field_78;
-};
-struct Data_UpdateAnimationTimer_arg0 {
-    u8 padding_0[36];
-    u32 field_24;
-};
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_UpdateWidgetMotionAnimation_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
-    u8 padding_18[332];
-    u16 field_164;
-};
-extern s32 Abs_020a7c48(s32);
-extern u64 _s32_div_f(s32, s32);
-extern void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
-extern void StartWidgetMotion(void *, u16, s16, s16, s16, u8, u8);
-extern void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
-extern void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+extern int Abs_020a7c48(int);
+/* The run-time library's signed division: the quotient in the low word.
+ * Written as `/ 10`, the call compiles differently. */
+extern unsigned long long _s32_div_f(int, int);
+extern void SetSpriteAnimationIndex(unsigned char *image, short animation);
+/* (motion, time, animation, x, y, ?, ?): adds a keyframe to a widget's
+ * motion (PushAnimationKeyframe); the meaning of the last two is unknown. */
+extern void StartWidgetMotion(unsigned char *motion, unsigned short time, short animation,
+                              short x, short y, unsigned char, unsigned char);
+extern void UpdateAnimationTimer(unsigned char *motion);
+extern void SetControlVisibility(SceneSprite *, int);
 
-void UpdateWidgetMotionAnimation(struct Data_UpdateWidgetMotionAnimation_arg0 *arg0,short arg1,short arg2,short arg3,short arg4,
-                  short arg5)
-
+/* Shows a sprite widget at the origin with `animation`, OAM priority 3, and
+ * gives it a motion from (startX, startY): it waits 2 frames, moves
+ * horizontally to endX (|startX - endX| / 10 frames), then vertically to
+ * endY (|startY - endY| / 8 frames). */
+void StartWidgetMotionPath(SceneSprite *sprite, short animation, short startX,
+                                 short startY, short endX, short endY)
 {
-  int iVar1;
-  s32 arg1_00;
-  ulonglong uVar2;
-  
-  arg0->field_14 = 0;
-  arg0->field_16 = 0;
-  SetControlVisibility((struct Data_SetControlVisibility_arg0 *)arg0,1);
-  SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *)(arg0->padding_18 + 0xb0),arg1);
-  arg0->field_164 = (arg0->field_164 & ~0xc00) | 0xc00;
-  UpdateAnimationTimer((struct Data_UpdateAnimationTimer_arg0 *)(arg0->padding_18 + 0xc));
-  StartWidgetMotion(arg0->padding_18 + 0xc,0,arg1,arg2,arg3,'\x01','\x01');
-  StartWidgetMotion(arg0->padding_18 + 0xc,2,arg1,arg2,arg3,'\x01','\x01');
-  iVar1 = Abs_020a7c48((int)arg2 - (int)arg4);
-  uVar2 = _s32_div_f(iVar1,10);
-  arg1_00 = (s32)uVar2 + 2;
-  StartWidgetMotion(arg0->padding_18 + 0xc,arg1_00,arg1,arg4,arg3,'\x04','\x01');
-  iVar1 = Abs_020a7c48((int)arg3 - (int)arg5);
-  StartWidgetMotion(arg0->padding_18 + 0xc,
-                arg1_00 + iVar1 / 8,arg1,arg4,arg5,
-                '\0','\t');
-  return;
+  int distance;
+  int arrival;
+  unsigned long long division;
+
+  sprite->x = 0;
+  sprite->y = 0;
+  SetControlVisibility(sprite, 1);
+  SetSpriteAnimationIndex(sprite->image, animation);
+  sprite->attributes = (sprite->attributes & ~SCENE_SPRITE_PRIORITY_MASK) | (3 << SCENE_SPRITE_PRIORITY_SHIFT);
+  UpdateAnimationTimer(sprite->motion);
+  StartWidgetMotion(sprite->motion, 0, animation, startX, startY, 1, 1);
+  StartWidgetMotion(sprite->motion, 2, animation, startX, startY, 1, 1);
+  distance = Abs_020a7c48((int)startX - (int)endX);
+  division = _s32_div_f(distance, 10);
+  arrival = (int)division + 2;
+  StartWidgetMotion(sprite->motion, arrival, animation, endX, startY, 4, 1);
+  distance = Abs_020a7c48((int)startY - (int)endY);
+  StartWidgetMotion(sprite->motion, arrival + distance / 8, animation, endX, endY, 0, 9);
 }

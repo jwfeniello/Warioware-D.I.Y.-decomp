@@ -2,13 +2,18 @@
 #define UpdateMicrogameRandomEvent ov021_021e9b64_usa_Function
 #define SetControlVisibility target_0200ea20
 #define NextMicrogameRandomValue target_01ff8024
+#define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetWidgetSpritePriority target_0200a90c
+#define FX_SinCosTable_ target_020ba9c0
 #define _s32_div_f target_020b3f68
 #define RuntimeU32Div target_020b4174
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define PlaySoundEffect target_02005ba4
 #define SetTrackTempoAndPitch target_021e42ec
+#define gPlayTempo target_020c0b70
+#define gPlayMaxLives target_021a2c44
+#define gRandom target_01ffe200
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -28,11 +33,11 @@ void SetWidgetSpritePriority(void *anim);
 void PlaySoundEffect(void *p, int v);
 void SetTrackTempoAndPitch(void *o, void *p);
 
-extern s32 target_020c0b70;
-extern u8 target_020c94f4[];
-extern s32 target_021a2c44;
-extern u8 target_01ffe200[];
-extern s16 target_020ba9c0[];
+extern s32 gPlayTempo;
+extern u8 gScreens[];
+extern s32 gPlayMaxLives;
+extern u8 gRandom[];
+extern s16 FX_SinCosTable_[];
 }
 
 struct Anim { u8 p0[0xc]; s32 d4; s32 d8; s16 dc; u8 p1[0x34 - 0x16]; };
@@ -49,7 +54,7 @@ struct Self {
     s32 px, py, vx, vy; u8 flag; u8 p3[3];
     Rec recs[7];
 };
-#define RNG target_01ffe200
+#define RNG gRandom
 #define UMOD(a, b) ((u32)(RuntimeU32Div((a), (b)) >> 32))
 #define SET_BITS(p) ((p)->bits = (u16)(((p)->bits & ~0xc00) | 0x400))
 
@@ -66,15 +71,15 @@ extern "C" void UpdateMicrogameRandomEvent(Self *o)
     s32 q;
     s32 i;
 
-    *(s32 *)(target_020c94f4 + 0x64) = 0;
-    *(s32 *)(target_020c94f4 + 0x68) = 1;
-    *(s32 *)(target_020c94f4 + 0x6c) = 2;
-    q = _s32_div_f(target_020c0b70 << 12, 0x78);
+    *(s32 *)(gScreens + 0x64) = 0;
+    *(s32 *)(gScreens + 0x68) = 1;
+    *(s32 *)(gScreens + 0x6c) = 2;
+    q = _s32_div_f(gPlayTempo << 12, 0x78);
 
     for (i = 0; i < 3; i++)
         SetControlVisibility(&o->a[i], 1);
     for (i = 0; i < 4; i++)
-        SetControlVisibility(&o->b[i], i < target_021a2c44 ? 1 : 0);
+        SetControlVisibility(&o->b[i], i < gPlayMaxLives ? 1 : 0);
 
     SetAnim(&o->b[o->idx], 0xd);
     o->b[o->idx].q = q;
@@ -121,8 +126,8 @@ extern "C" void UpdateMicrogameRandomEvent(Self *o)
             m = 3;
         }
         a = (s32)(u16)vals[i] >> 4;
-        o->recs[i].dx = m * target_020ba9c0[a * 2 + 1];
-        o->recs[i].dy = m * target_020ba9c0[a * 2];
+        o->recs[i].dx = m * FX_SinCosTable_[a * 2 + 1];
+        o->recs[i].dy = m * FX_SinCosTable_[a * 2];
         o->recs[i].c = 0x30;
         o->recs[i].d = 0xaa;
         o->recs[i].r = r;

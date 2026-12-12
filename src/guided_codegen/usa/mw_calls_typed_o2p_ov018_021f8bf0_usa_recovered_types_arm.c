@@ -5,86 +5,27 @@
 #define PlaySoundEffect target_02005ba4_a2
 #define MoveSpriteToObjectPos target_0200f144_a4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 
-typedef unsigned int uint;
-typedef int bool;
-
-struct Data_MoveSpriteToObjectPos_arg0 {
-    u8 padding_0[20];
-    s16 field_14;
-    s16 field_16;
-    u8 padding_18[32];
-    s16 field_38;
-    s16 field_3a;
-    u8 padding_3c[12];
-    u32 field_48;
-};
-struct Data_MoveSpriteToObjectPos_arg1 {
-    u8 padding_0[20];
-    s16 field_14;
-    s16 field_16;
-    u8 padding_18[32];
-    s16 field_38;
-    s16 field_3a;
-};
-struct Data_SetEntryAnimation_arg0_fielde4 {
-    u16 field_0;
-    u8 padding_2[2];
-    u32 field_4;
-};
-struct Data_SetEntryAnimation_arg0 {
-    u8 padding_0[4];
-    u32 field_4;
-    u8 padding_8[220];
-    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
-    u8 padding_e8[12];
-    u32 field_f4;
-    u8 padding_f8[72];
-    s16 field_140;
-    u8 padding_142[44];
-    s16 field_16e;
-};
-struct Data_func_ov018_021f8bf0_arg0 {
-    u8 padding_0[228];
-    u16 field_e4;
-    u8 padding_e6[1218];
-    u16 field_5a8;
-    u16 field_5aa;
-    u8 padding_5ac[164];
-    u8 field_650;
-};
-struct Data_func_ov018_021f8bf0_arg1 {
-    u8 padding_0[20];
-    s16 field_14;
-    s16 field_16;
-    u8 padding_18[32];
-    s16 field_38;
-    s16 field_3a;
-    u8 padding_3c[128];
-    u8 field_bc;
-};
 extern void PlaySoundEffect(void *, int);
-extern void MoveSpriteToObjectPos(struct Data_MoveSpriteToObjectPos_arg0 *, struct Data_MoveSpriteToObjectPos_arg1 *, u16, s32);
-extern void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+extern void MoveSpriteToObjectPos(MusicWidget *, MusicWidget *, unsigned short, int);
+extern void SetEntryAnimation(MusicWidget *, int, int);
 
-void SelectSongGeneratorOptionButton1(struct Data_func_ov018_021f8bf0_arg0 *arg0,struct Data_func_ov018_021f8bf0_arg1 *arg1)
+/* Option button handler of the song generator's first option prompt (random or chosen): if
+ * `button` is not the chosen option, gives the old option its normal
+ * animation (animBase) and `button` the highlighted one (animBase + 1),
+ * stores its value as the choice in the cursor randomOptions[2], slides the
+ * cursor onto it and plays sound 14. */
+void SelectSongGeneratorOptionButton1(SongGeneratorPanel *panel, MusicWidget *button)
 
 {
-  if ((uint)arg0->field_650 == (uint)arg1->field_bc) {
+  if (panel->randomOptions[2].value == button->value) {
     return;
   }
-  SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *)
-                (arg0->padding_e6 + (uint)arg0->field_650 * 0x170 + 0x1ce),0,(uint)arg0->field_e4);
-  SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *)(arg0->padding_e6 + (uint)arg1->field_bc * 0x170 + 0x1ce)
-                ,0,arg0->field_e4 + 1);
-  arg0->field_650 = arg1->field_bc;
-  MoveSpriteToObjectPos((struct Data_MoveSpriteToObjectPos_arg0 *)(arg0->padding_e6 + 0x4ae),
-                (struct Data_MoveSpriteToObjectPos_arg1 *)arg1,8,4);
-  PlaySoundEffect((u8 *)arg0 + 0xc0, 14);
-  return;
+  SetEntryAnimation(&panel->randomOptions[panel->randomOptions[2].value], 0, panel->animBase);
+  SetEntryAnimation(&panel->randomOptions[button->value], 0, panel->animBase + 1);
+  panel->randomOptions[2].value = button->value;
+  MoveSpriteToObjectPos(&panel->randomOptions[2], button, 8, 4);
+  PlaySoundEffect(&panel->sound, 14);
 }

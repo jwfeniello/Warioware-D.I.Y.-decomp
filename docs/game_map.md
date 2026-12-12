@@ -124,7 +124,8 @@ field's offset at compile time, so a wrong size fails to build.
 | Music editor (ov018) | [music_editor.h](../include/wwdiy/music_editor.h), [music.h](../include/wwdiy/music.h) | [music_editor.md](music_editor.md) |
 | Graphics editor (ov017) | [graphics_editor.h](../include/wwdiy/graphics_editor.h) | [graphics_editor.md](graphics_editor.md) |
 | Microgame editor (ov019) | [microgame_editor.h](../include/wwdiy/microgame_editor.h), [rule_editor.h](../include/wwdiy/rule_editor.h) | [microgame_editor.md](microgame_editor.md) |
-| Microgame engine (ITCM, main, ov020) | [microgame_engine.h](../include/wwdiy/microgame_engine.h), [microgame.h](../include/wwdiy/microgame.h), [canvas.h](../include/wwdiy/canvas.h) | [microgame_engine.md](microgame_engine.md) |
+| Microgame engine (ITCM, main, ov020) | [microgame_engine.h](../include/wwdiy/microgame_engine.h), [microgame.h](../include/wwdiy/microgame.h), [microgame_play.h](../include/wwdiy/microgame_play.h), [canvas.h](../include/wwdiy/canvas.h), [save.h](../include/wwdiy/save.h) | [microgame_engine.md](microgame_engine.md) |
+| Scene base class of every screen (main) | [scene.h](../include/wwdiy/scene.h) | [microgame_engine.md](microgame_engine.md#the-scene-base) |
 
 ## Overlays
 
@@ -147,10 +148,10 @@ field's offset at compile time, so a wrong size fails to build.
 | ov014 | 22 KB | 85 | Record tabs and slot picker, with transfer channel controls. | low |
 | ov015 | 22 KB | 62 | Rule editor: categories and rule frames. | medium |
 | ov016 | 32 KB | 89 | Record selection prompt with palettes and pulse animations. | low |
-| ov017 | 166 KB | 394 | Graphics editor: canvas, tools, frames, zoom, help screens. | high |
-| ov018 | 190 KB | 377 | Music editor: songs, patterns, tracks, instruments, score display, note entry. | high |
-| ov019 | 201 KB | 338 | Microgame editor: objects, rules, tilemaps, animation frames, timeline, lessons. | medium |
-| ov020 | 40 KB | 124 | Microgame runtime: rounds, presets, timers, scores. | medium |
+| ov017 | 166 KB | 394 | Graphics editor: the paint screen (canvas, tools, frames, zoom, undo) and the object screen (objects, animations, sizes, names). See [graphics_editor.md](graphics_editor.md). | high |
+| ov018 | 190 KB | 377 | Music editor: the note editor, the song arrangement screen, the instrument picker and the song generator. See [music_editor.md](music_editor.md). | high |
+| ov019 | 201 KB | 338 | Microgame editor: objects, rules and their set-up panels, win conditions, the preview window, lessons. See [microgame_editor.md](microgame_editor.md). | medium |
+| ov020 | 40 KB | 124 | Microgame play scene: the step machine, rounds and sets, tempo speed-ups, lives, score, pause. See [microgame_engine.md](microgame_engine.md). | high |
 | ov021 | 160 KB | 61 | Microgame presentation: affine intros, stage indicators. Slot B. | low |
 | ov022 | 277 KB | 55 | Microgame presentation: scene frames and sprites. Slot B. | low |
 | ov023 | 389 KB | 57 | Microgame stage: actors, tokens, endings (`ConstructMicrogamePlayScene`). Slot B. | low |

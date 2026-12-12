@@ -4,18 +4,24 @@
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadScreenTilemap target_02009380
 #define AttachSpriteWidgetToVector target_020114b0
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
+#define gScreens target_020c94f4
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
+#define gNoCallback target_020bfc00
 #define LoadCharacterGraphicsFile target_020088e0
 #define gMessageBank target_021a2760
 #define LoadTwoResources target_0200136c
 #define LoadSceneCharResource target_0200aff0
 #define IsSceneEntryTypeSelectable target_021dffe4
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gBgLayers target_021a0ad0
 #define ReleaseSceneResources target_021df424
 #define InitializeScenePromptControls target_02035678
 #define LoadMessageBank target_0200c2e0
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define ResetBackgroundLayers target_02009b20
 #define FillTilemapRange target_02008e20
@@ -44,9 +50,9 @@ struct V2 {
 
 extern "C" {
 extern u8 gMessageBank[];
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 extern u8 target_021e7bd0[];
-extern u8 target_021a0a6c[];
+extern u8 gPalettes[];
 extern u8 target_021e7bdc[];
 extern u8 target_021e7bec[];
 extern u8 target_021e7bfc[];
@@ -54,7 +60,7 @@ extern u8 target_021e7c08[];
 extern u8 target_021e7c18[];
 extern u8 target_021e7c28[];
 extern u8 target_021e7c38[];
-extern u8 target_021a0ad0[];
+extern u8 gBgLayers[];
 extern u8 target_021e7c48[];
 extern u8 target_021e7c58[];
 extern u8 target_021e7c68[];
@@ -68,17 +74,17 @@ extern u8 target_021e0128[];
 extern u8 target_021e2190[];
 extern u8 target_021e1ed8[];
 extern u8 target_021e1d50[];
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 extern u8 target_021a4d24[];
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern s8 target_021e00b0[];
-extern V2 target_020bfc00;
+extern V2 gNoCallback;
 extern u8 target_021e1920[];
 
 void ReleaseSceneResources(u8 *);
 void InitializeScenePromptControls(u8 *);
 void LoadMessageBank(void *, int);
-void DestructSceneBase(void *);
+void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
 void LoadTwoResources(void *);
 int GetSpriteShapeSizeIndex(int);
@@ -110,23 +116,23 @@ void ConfigurePromptWindow_02038514(u8 *, V2, V2);
 #define W(o) (*(s32 *)(self + (o)))
 #define H(o) (*(u16 *)(self + (o)))
 #define B(o) (*(u8 *)(self + (o)))
-#define G(o) (*(s32 *)(target_020c94f4 + (o)))
+#define G(o) (*(s32 *)(gScreens + (o)))
 #define D(o) (*(u32 *)(target_021a4d24 + (o)))
-#define C(o) (*(u32 *)(target_021a2d24 + (o)))
+#define C(o) (*(u32 *)(gSaveManager + (o)))
 #define MINU(v, m) ((v) > (u32)(m) ? (u32)(m) : (v))
 #define BASE (self ? self + 0x38 : (u8 *)0)
 
 typedef void (*VFn)(void *, int);
 
 extern "C" void ov010_021dea88_usa_Function(u8 *self) {
-  u8 *a = target_021a0ad0;
+  u8 *a = gBgLayers;
   int i;
   int flag;
 
   ReleaseSceneResources(self);
   InitializeScenePromptControls(self);
   LoadMessageBank(gMessageBank, 0x39);
-  DestructSceneBase(target_020c94f4);
+  ResetScreenSettings(gScreens);
   G(0x148) = 1;
   G(0x158) = 4;
   G(0x64) = 1;
@@ -135,12 +141,12 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
   G(0x190) = 2;
   G(0x10) = 0x17;
   G(0x138) = 0x13;
-  ApplyDisplaySettings(target_020c94f4);
+  ApplyDisplaySettings(gScreens);
   LoadTwoResources(target_021e7bd0);
-  LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x14) * 0xc, target_021e7bdc, 0);
-  LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x24) * 0xc, target_021e7bec, 0);
-  LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e7bfc, 0);
-  LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e7bfc, 0);
+  LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x14) * 0xc, target_021e7bdc, 0);
+  LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x24) * 0xc, target_021e7bec, 0);
+  LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e7bfc, 0);
+  LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e7bfc, 0);
   LoadCharacterGraphicsFile(0x14, target_021e7c08, 0, 1);
   LoadCharacterGraphicsFile(0x24, target_021e7c18, 0, 1);
   LoadCharacterGraphicsFile(0x25, target_021e7c28, 0, 1);
@@ -196,8 +202,8 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
   DisplayDecimalDigits(self, MINU(D(0xcc8), 0x3e7), 3, 0x17);
   DisplayDecimalDigits(self, MINU(D(0xcbc), 0x3e7), 3, 0x1a);
   DisplayDecimalDigits(self, MINU(D(0xcc0), 0x270f), 4, 0x1d);
-  if (UpdateUnlockFlags(target_021a2d24))
-    target_021cad24[0xb08] = 1;
+  if (UpdateUnlockFlags(gSaveManager))
+    gSaveManagerHigh[0xb08] = 1;
   W(0x27310) = 0;
   W(0x27314) = 0;
   SetControlVisibility(self + 0x26f54, 0);
@@ -237,7 +243,7 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
       target_021a4d24[0xc31] = 4;
     if (target_021a4d24[0xc31] == 5)
       target_021a4d24[0xc31] = 6;
-    target_021cad24[0xb08] = 1;
+    gSaveManagerHigh[0xb08] = 1;
   }
   SetControlVisibility(self + 0x63d4, 0);
   if (IsEntryType5Or6(self, 0)) {
@@ -255,11 +261,11 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
     (*(VFn **)o)[4](o, 0xe000);
   }
   ShowSceneGridEntryDetails(self);
-  if (target_021cad24[0xb08])
-    CommitSaveWithWorkerSync(target_021a2d24);
+  if (gSaveManagerHigh[0xb08])
+    CommitSaveWithWorkerSync(gSaveManager);
   ShowControlWithParams(self + 0x27234, 1, 0x10, 1, 1);
-  W(0x272e8) = target_020bfc00.x;
-  W(0x272ec) = target_020bfc00.y;
+  W(0x272e8) = gNoCallback.x;
+  W(0x272ec) = gNoCallback.y;
   if (flag && !(D(0xb2c) & 0x800)) {
     SizePromptToText(self, self + 0x24d8,
                     GetMessageString(gMessageBank, 0x390000), 0x200, 1, 0xb,
@@ -267,6 +273,6 @@ extern "C" void ov010_021dea88_usa_Function(u8 *self) {
     V2 p;
     p.x = *(s32 *)(target_021e1920 + 0xa8);
     p.y = *(s32 *)(target_021e1920 + 0xac) - 0x70;
-    ConfigurePromptWindow_02038514(self, p, target_020bfc00);
+    ConfigurePromptWindow_02038514(self, p, gNoCallback);
   }
 }

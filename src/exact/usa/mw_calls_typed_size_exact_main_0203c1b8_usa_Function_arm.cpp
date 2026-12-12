@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawTextEditorObjectLabel main_0203c1b8_usa_Function
 #define SetControlVisibility target_0200ea20
+#define gFont target_021a0a38
 #define GetObjectKindLabelText target_0203cccc
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
@@ -29,7 +30,7 @@ struct Obj {
 };
 
 extern "C" {
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 u8 *GetObjectKindLabelText(void *);
 void SetControlVisibility(void *, int);
 void ConstructImageBuffer(Builder *);
@@ -40,7 +41,7 @@ void DrawGlyph(void *, void *, int, int, void *, void *, void *, int);
 
 extern "C" void DrawTextEditorObjectLabel(Obj *obj) {
     u8 *text = GetObjectKindLabelText(obj);
-    u8 *table = target_021a0a38;
+    u8 *table = gFont;
     for (int i = 0; i < 0x41; i++)
         SetControlVisibility(&obj->entries[i], 0);
     Builder b;

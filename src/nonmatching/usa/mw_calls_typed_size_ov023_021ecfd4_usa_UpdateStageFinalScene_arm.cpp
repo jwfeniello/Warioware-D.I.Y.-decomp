@@ -1,15 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateStageFinalScene ov023_021ecfd4_usa_UpdateStageFinalScene
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetAnimationIfChanged target_0200aa6c
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define ApplyStageBackgroundCue target_021edba4
 #define LoadSceneResourceDefault target_02007a58
 #define LoadSceneResourceFile target_0200b0d8
 #define ApplySceneLayerStep_021edde4 target_021edde4
 #define PlaySoundEffectAlt target_02005bb0
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 #define ApplySceneLayerStep_021ed69c target_021ed69c
 #define PlaySoundEffect target_02005ba4
@@ -17,8 +19,10 @@
 #define ApplySceneTileLayerStep target_021ed9a8
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneResourceMemory target_0200b1c0
+#define gPlayMaxLives target_021a2c44
+#define gPlayTempo target_020c0b70
 #define SetSpritePosition_021e920c target_021e920c
-#define SetSceneTrackPitch target_021e41c4
+#define SetPlayMusicTempo target_021e41c4
 #define SetTrackTempoAndPitch target_021e42ec
 #define UpdateAnimationTimer target_0200d814
 #define StartWidgetMotionDefault target_0200d75c
@@ -36,12 +40,12 @@ struct Widget {
   u8 tail[112];
 };
 extern "C" {
-extern int target_021a2c44, target_020c0b70;
-extern u8 target_020c94f4[], target_021ee920[], target_021ee5e8[];
+extern int gPlayMaxLives, gPlayTempo;
+extern u8 gScreens[], target_021ee920[], target_021ee5e8[];
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
     SetAnimationIfChanged(void *, int), SetSpritePosition_021e920c(Widget *, short, short),
-    PlaySoundEffectAlt(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
-    SetSceneTrackPitch(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
+    PlaySoundEffectAlt(u8 *, int), PlaySoundIfEnabled(u8 *, int),
+    SetPlayMusicTempo(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
     ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), PlaySoundEffect(u8 *, int),
     SetTrackTempoAndPitch(u8 *, u8 *);
 }
@@ -56,7 +60,7 @@ int _s32_div_f(int, int);
 }
 extern "C" {
 extern u8 target_021f03f4[], target_021a0af8[], target_021eeb1c[],
-    target_021ee264[], target_021a0a6c[], target_021f0420[], target_021a0b70[],
+    target_021ee264[], gPalettes[], target_021f0420[], target_021a0b70[],
     target_021f0430[];
 void LoadTwoResources(void *), SetSceneLayerParams(void *, int, int),
     ApplyStageBackgroundCue(void *, int, void *, int),
@@ -89,7 +93,7 @@ extern "C" int UpdateStageFinalScene(u8 *s, int arg1) {
   brightness = 0;
   if (((*(u8 *)(s + 0x4501C)) == 0) && (frame >= 0x10)) {
     PlaySoundEffectAlt(s + 0x411c8, 16);
-    ApplySpriteIfEnabled((s + 0x411C8), 0x1E7);
+    PlaySoundIfEnabled((s + 0x411C8), 0x1E7);
     (*(u8 *)(s + 0x4501C)) = 1U;
   }
   if (((*(u8 *)(s + 0x46068)) == 0) && (frame >= 0x88)) {
@@ -110,9 +114,9 @@ extern "C" int UpdateStageFinalScene(u8 *s, int arg1) {
       SetControlVisibility(s + 0x44E94, 0);
       SetControlVisibility(s + 0x44D24, 0);
       LoadTwoResources(target_021f03f4);
-      LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x18)) + target_021a0a6c,
+      LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes,
                       target_021f0420, 0);
-      LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x28)) + target_021a0a6c,
+      LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes,
                       target_021f0420, 0);
       LoadSceneResourceFile(target_021a0b70, 0x10, target_021f0430, 0, 1U);
       LoadSceneResourceFile(target_021a0b70, 0x20, target_021f0430, 0, 1U);
@@ -135,8 +139,8 @@ extern "C" int UpdateStageFinalScene(u8 *s, int arg1) {
       ((EndingPosition *)(s + 284196))->x = 207;
       ((EndingPosition *)(s + 284196))->y = 117;
       SetControlVisibility(s + 0x45610, 1);
-      (*(int *)(target_020c94f4 + 0x68)) = 0;
-      (*(int *)(target_020c94f4 + 0x190)) = 0;
+      (*(int *)(gScreens + 0x68)) = 0;
+      (*(int *)(gScreens + 0x190)) = 0;
       ApplyStageBackgroundCue(s, 0, target_021ee0b0, 2);
       ApplySceneLayerStep_021edde4(s, 0, target_021ee854, 0x11);
     }
@@ -172,7 +176,7 @@ extern "C" int UpdateStageFinalScene(u8 *s, int arg1) {
       SetControlVisibility(s + 0x451C0, 0);
       SetControlVisibility(s + 0x45330, 0);
       SetControlVisibility(s + 0x45610, 0);
-      LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + target_021a0a6c),
+      LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                       target_021f0d50, 0);
       LoadSceneResourceMemory(target_021a0b70, 0x10, target_02215d3c, 0, 1U);
       (*(short *)(s + 0x44EA8)) = 0xB1;
@@ -198,12 +202,12 @@ extern "C" int UpdateStageFinalScene(u8 *s, int arg1) {
   if (brightness < -0x10) {
     brightness = -0x10;
   }
-  (*(int *)(target_020c94f4 + 0x118)) = 2;
-  (*(int *)(target_020c94f4 + 0x11C)) = 0x16;
-  (*(int *)(target_020c94f4 + 0x12C)) = brightness;
-  (*(int *)(target_020c94f4 + 0x240)) = 2;
-  (*(int *)(target_020c94f4 + 0x244)) = 0x16;
-  (*(int *)(target_020c94f4 + 0x254)) = brightness;
+  (*(int *)(gScreens + 0x118)) = 2;
+  (*(int *)(gScreens + 0x11C)) = 0x16;
+  (*(int *)(gScreens + 0x12C)) = brightness;
+  (*(int *)(gScreens + 0x240)) = 2;
+  (*(int *)(gScreens + 0x244)) = 0x16;
+  (*(int *)(gScreens + 0x254)) = brightness;
   if (frame >= 0x178) {
     return 1;
   }

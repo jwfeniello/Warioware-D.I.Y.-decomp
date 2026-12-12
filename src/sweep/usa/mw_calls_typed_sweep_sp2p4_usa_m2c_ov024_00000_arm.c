@@ -3,7 +3,7 @@
 #define UpdateSceneActorAnimation ov024_021eda70_usa_m2c_sweep_sp2p4_natural
 #define SetSpriteAnimationIndex target_0200aa2c
 #define StartWidgetMotionDefault target_0200d75c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define SetAnimationIfChanged target_0200aa6c
 #define UpdateAnimationTimer target_0200d814
 #define SetControlVisibility target_0200ea20
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- ApplySpriteIfEnabled();
+ PlaySoundIfEnabled();
  SetSpriteAnimationIndex();
  SetAnimationIfChanged();
  StartWidgetMotionDefault();
@@ -39,6 +39,6 @@ void UpdateSceneActorAnimation(void *arg0) {
     SetSpriteAnimationIndex(arg0 + 0x45E04, 2);
     SetSpriteAnimationIndex(arg0 + 0x460E4, 7);
     SetSpriteAnimationIndex(arg0 + 0x46254, 9);
-    ApplySpriteIfEnabled(arg0 + 0x411C8, 0x202);
+    PlaySoundIfEnabled(arg0 + 0x411C8, 0x202);
 }
 

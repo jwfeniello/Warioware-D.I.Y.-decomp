@@ -13,6 +13,7 @@
 #define SelectTransferDialogSprites target_021fc8ec
 #define ClearTransferPromptIfIdle target_021fc6c4
 #define RouteTransferPrompt target_02200620
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -61,5 +62,5 @@ extern "C" void CopyTransferSlotRecords(u8 *s) {
     }
   }
   ConfigureTransferTransition(s, target_022059b0, 1, 0, 1);
-  SetTransferPromptCallback(s, 0, target_020bfc00);
+  SetTransferPromptCallback(s, 0, gNoCallback);
 }

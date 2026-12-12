@@ -5,12 +5,13 @@
 #define ShowSongGeneratorOptionPrompt3 ov018_021f92bc_usa_m2c_stackargs_objects_sweep_sp2p4_both_s
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
+#define gNoCallback target_020bfc00
+#define SetSelectionPromptLayout target_02038880
 #define gMessageBank target_021a2760
 #define DynamicCast target_020b6384
 #define GetMessageString target_0200c3cc
-#define SetSelectionPromptLayout target_02038880
-#define HideSoundOptionControls target_021f99f8
 #define ConfigurePromptPositions_0203822c target_0203822c
+#define HideSoundOptionControls target_021f99f8
 #define EnableButtonAndRefresh target_0200e47c
 #define RestartControlAnimation target_0200f274
 #define SetWidgetListVisibility target_020116a4
@@ -26,7 +27,7 @@ typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 #define NULL 0
 
-extern MusicCallback target_020bfc00; /* empty callback */
+extern MusicCallback gNoCallback; /* empty callback */
 extern MusicCallback target_0220c3dc[]; /* callback table of the panel */
 extern MusicCallback target_0220c45c;
 extern MusicCallback target_0220c474;
@@ -100,27 +101,27 @@ void ShowSongGeneratorOptionPrompt1(SongGeneratorPanel *panel) {
         outgoing_4 = target_0220c3dc[0x60 / 8].word[1];
         outgoing_8 = target_0220c3dc[0xA0 / 8].word[0];
         outgoing_c = target_0220c3dc[0xA0 / 8].word[1];
-        outgoing_10 = target_020bfc00.word[0];
-        outgoing_14 = target_020bfc00.word[1];
-        ConfigurePromptPositions_0203822c(window, (s32) panel->prompt, target_0220c4cc, target_0220c3dc[0x60 / 8], target_0220c3dc[0xA0 / 8], target_020bfc00);
-        SetControlVisibility(&panel->list9E4, 1);
-        SetControlVisibility(&panel->list2B74, 1);
-        SetControlVisibility(&panel->widgets2C4C[0], 1);
-        SetControlVisibility(&panel->widgets2C4C[1], 1);
-        SetControlVisibility(&panel->widgets2C4C[2], 1);
-        SetControlVisibility(&panel->widgets2C4C[3], 1);
-        SetControlVisibility(&panel->widgets2C4C[4], 0);
-        SetControlVisibility(&panel->widgets2C4C[5], 0);
-        SetEntryAnimation(&panel->widgets2C4C[0], 0, (s32) panel->animBase);
-        SetEntryAnimation(&panel->widgets2C4C[1], 1, (s32) panel->animBase);
-        SetEntryAnimation(&panel->widgets2C4C[2], 2, (s32) panel->animBase);
-        SetEntryAnimation(&panel->widgets2C4C[3], 0, panel->animBase + 1);
+        outgoing_10 = gNoCallback.word[0];
+        outgoing_14 = gNoCallback.word[1];
+        ConfigurePromptPositions_0203822c(window, (s32) panel->prompt, target_0220c4cc, target_0220c3dc[0x60 / 8], target_0220c3dc[0xA0 / 8], gNoCallback);
+        SetControlVisibility(&panel->levelPrompt, 1);
+        SetControlVisibility(&panel->summaryList, 1);
+        SetControlVisibility(&panel->summary[0], 1);
+        SetControlVisibility(&panel->summary[1], 1);
+        SetControlVisibility(&panel->summary[2], 1);
+        SetControlVisibility(&panel->summary[3], 1);
+        SetControlVisibility(&panel->summary[4], 0);
+        SetControlVisibility(&panel->summary[5], 0);
+        SetEntryAnimation(&panel->summary[0], 0, (s32) panel->animBase);
+        SetEntryAnimation(&panel->summary[1], 1, (s32) panel->animBase);
+        SetEntryAnimation(&panel->summary[2], 2, (s32) panel->animBase);
+        SetEntryAnimation(&panel->summary[3], 0, panel->animBase + 1);
     }
 }
 
 /* The second option prompt (message messageBase + 2): as the first, with
  * the list at 0x135C and five widgets at 0x2C4C, the fifth animated by
- * choice350C. */
+ * level. */
 void ShowSongGeneratorOptionPrompt2(SongGeneratorPanel *panel) {
     s16 outgoing_30;
     s32 outgoing_2c;
@@ -163,28 +164,28 @@ void ShowSongGeneratorOptionPrompt2(SongGeneratorPanel *panel) {
         outgoing_4 = target_0220c3dc[0x90 / 8].word[1];
         outgoing_8 = target_0220c3dc[0x88 / 8].word[0];
         outgoing_c = target_0220c3dc[0x88 / 8].word[1];
-        outgoing_10 = target_020bfc00.word[0];
-        outgoing_14 = target_020bfc00.word[1];
-        ConfigurePromptPositions_0203822c(window, (s32) panel->prompt, target_0220c474, target_0220c3dc[0x90 / 8], target_0220c3dc[0x88 / 8], target_020bfc00);
-        SetControlVisibility(&panel->list135C, 1);
-        SetControlVisibility(&panel->list2B74, 1);
-        SetControlVisibility(&panel->widgets2C4C[0], 1);
-        SetControlVisibility(&panel->widgets2C4C[1], 1);
-        SetControlVisibility(&panel->widgets2C4C[2], 1);
-        SetControlVisibility(&panel->widgets2C4C[3], 1);
-        SetControlVisibility(&panel->widgets2C4C[4], 1);
-        SetControlVisibility(&panel->widgets2C4C[5], 0);
-        SetEntryAnimation(&panel->widgets2C4C[0], 0, (s32) panel->animBase);
-        SetEntryAnimation(&panel->widgets2C4C[1], 0, (s32) panel->animBase);
-        SetEntryAnimation(&panel->widgets2C4C[2], 1, (s32) panel->animBase);
-        SetEntryAnimation(&panel->widgets2C4C[3], 0, panel->animBase + 1);
-        SetEntryAnimation(&panel->widgets2C4C[4], 1, panel->animBase + panel->choice350C);
+        outgoing_10 = gNoCallback.word[0];
+        outgoing_14 = gNoCallback.word[1];
+        ConfigurePromptPositions_0203822c(window, (s32) panel->prompt, target_0220c474, target_0220c3dc[0x90 / 8], target_0220c3dc[0x88 / 8], gNoCallback);
+        SetControlVisibility(&panel->stylePrompt, 1);
+        SetControlVisibility(&panel->summaryList, 1);
+        SetControlVisibility(&panel->summary[0], 1);
+        SetControlVisibility(&panel->summary[1], 1);
+        SetControlVisibility(&panel->summary[2], 1);
+        SetControlVisibility(&panel->summary[3], 1);
+        SetControlVisibility(&panel->summary[4], 1);
+        SetControlVisibility(&panel->summary[5], 0);
+        SetEntryAnimation(&panel->summary[0], 0, (s32) panel->animBase);
+        SetEntryAnimation(&panel->summary[1], 0, (s32) panel->animBase);
+        SetEntryAnimation(&panel->summary[2], 1, (s32) panel->animBase);
+        SetEntryAnimation(&panel->summary[3], 0, panel->animBase + 1);
+        SetEntryAnimation(&panel->summary[4], 1, panel->animBase + panel->level);
     }
 }
 
 /* The third option prompt (message messageBase + 3), with the list at
  * 0x2124. When the step value is 0 (random choices) it also shows
- * widgets21FC[1] and [2], the latter animated by choice350C, and sets the
+ * widgets21FC[1] and [2], the latter animated by level, and sets the
  * callbacks; otherwise it shows widgets21FC[0] and restarts the list's
  * animation. */
 void ShowSongGeneratorOptionPrompt3(SongGeneratorPanel *panel) {
@@ -228,12 +229,12 @@ void ShowSongGeneratorOptionPrompt3(SongGeneratorPanel *panel) {
         ConfigurePromptWindow_020386ec(window, panel->prompt, target_0220c45c);
         SetControlVisibility(&panel->list2124, 1);
         SetWidgetListVisibility(&panel->list2124, 0);
-        if (panel->widgets2B4[2].value == 0) {
+        if (panel->randomOptions[2].value == 0) {
             SetControlVisibility(&panel->widgets21FC[1], 1);
             UpdateEditorAnimationE8(&panel->widgets21FC[1]);
             panel->widgets21FC[1].imageF4 = 0;
             SetControlVisibility(&panel->widgets21FC[2], 1);
-            SetEntryAnimation(&panel->widgets21FC[2], 0, panel->animBase + panel->choice350C);
+            SetEntryAnimation(&panel->widgets21FC[2], 0, panel->animBase + panel->level);
             EnableButtonAndRefresh(&panel->widgets21FC[2]);
             panel->widgets21FC[2].callback = target_0220c3dc[0x38 / 8];
             panel->list2124.callback5C = target_0220c3dc[0x70 / 8];

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferConnectionActions ov005_021ffc6c_usa_UpdateTransferConnectionActions
+#define gNoCallback target_020bfc00
 #define IsChannelIdle target_0201dc28
 #define HasTransferField0C target_0201daf4
 #define IsTransferIdleFlagClear target_0220286c
@@ -17,7 +18,7 @@ typedef unsigned char u8;
 struct Screen;
 typedef void (Screen::*Action)();
 extern "C" {
-extern Action target_020bfc00;
+extern Action gNoCallback;
 extern MemberCallbackRecord target_02204fa0[];
 extern u8 *target_021a2b34;
 int IsChannelIdle(u8 *), HasTransferField0C(u8 *), IsTransferIdleFlagClear(u8 *),
@@ -44,7 +45,7 @@ extern "C" void UpdateTransferConnectionActions(u8 *s) {
     if (!GetTransferStateByte(connection)) {
       int valid = GetTransferChannelStatus(s) >= 0;
       if (valid) {
-        SetTransferPromptCallback(s, 0, target_020bfc00);
+        SetTransferPromptCallback(s, 0, gNoCallback);
         s[0x264c] &= ~0x80;
         if (first) {
           MemberCallbackRecord cb = target_02204fa0[34];

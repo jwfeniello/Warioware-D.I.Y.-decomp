@@ -1,33 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectSoundPanelLayout ov018_021f75bc_usa_SelectSoundPanelLayout
+#define SetArrangementButtonsEnabled ov018_021f75bc_usa_SelectSoundPanelLayout
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
+#include "wwdiy/music_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback; /* empty callback */
 void SetSpriteAnimationIndex(u8 *, int);
 }
-extern "C" void SelectSoundPanelLayout(u8 *editor,
-                                                          int enabled) {
+
+/* Enables or disables the two buttons widgetsA90C[0] and [1]: enabled
+ * they get animations 155 / 152 and the scene's table callbacks 21 / 46
+ * (0220a244, with 112 subtracted from the `this` adjustment as for all
+ * table callbacks) in callback6C; disabled they get animations 157 / 154
+ * and the empty callback. SetSoundEditorMode disables them in
+ * ARRANGE_BAR_SELECTED. */
+extern "C" void SetArrangementButtonsEnabled(ArrangementScene *scene, int enabled) {
   if (enabled) {
-    SetSpriteAnimationIndex(editor + 0xab44, 152);
+    SetSpriteAnimationIndex(scene->widgetsA90C[1].image, 152);
     {
       MemberCallbackRecord p = {target_0220a244[46].functionAddress,
                                 target_0220a244[46].encodedThisAdjustment -
                                     112};
-      *(MemberCallbackRecord *)(editor + 0xaae8) = p;
+      *(MemberCallbackRecord *)&scene->widgetsA90C[1].callback6C = p;
     }
-    SetSpriteAnimationIndex(editor + 0xa9d4, 155);
+    SetSpriteAnimationIndex(scene->widgetsA90C[0].image, 155);
     {
       MemberCallbackRecord p = {target_0220a244[21].functionAddress,
                                 target_0220a244[21].encodedThisAdjustment -
                                     112};
-      *(MemberCallbackRecord *)(editor + 0xa978) = p;
+      *(MemberCallbackRecord *)&scene->widgetsA90C[0].callback6C = p;
     }
   } else {
-    SetSpriteAnimationIndex(editor + 0xab44, 154);
-    *(MemberCallbackRecord *)(editor + 0xaae8) = target_020bfc00;
-    SetSpriteAnimationIndex(editor + 0xa9d4, 157);
-    *(MemberCallbackRecord *)(editor + 0xa978) = target_020bfc00;
+    SetSpriteAnimationIndex(scene->widgetsA90C[1].image, 154);
+    *(MemberCallbackRecord *)&scene->widgetsA90C[1].callback6C = gNoCallback;
+    SetSpriteAnimationIndex(scene->widgetsA90C[0].image, 157);
+    *(MemberCallbackRecord *)&scene->widgetsA90C[0].callback6C = gNoCallback;
   }
 }

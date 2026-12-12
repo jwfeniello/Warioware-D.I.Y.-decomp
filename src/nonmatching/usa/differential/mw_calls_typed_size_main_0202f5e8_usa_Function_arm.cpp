@@ -1,25 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyObjectAnimation main_0202f5e8_usa_Function
 #define CopyNameWithAlternateSuffix target_02031a70
 #define GetTiledPixelAddress_0200811c target_0200811c
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define MemCopy32 target_020955c4
 #define AppendAnimationFrame target_0202eed8
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtFrameCount target_02031458
 #define CreateObjectAnimation target_0202ed94
 #define IsObjectAnimationNameTaken target_020318e8
-#define GetAnimationSlotByte15 target_0202e5f0
+#define GetSavedArtRate target_0202e5f0
 #define SetAnimationSlotByte target_0202e5d4
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-int GetObjectAnimationByte16(u8 *, int, int);
+int GetObjectArtFrameCount(u8 *, int, int);
 int CreateObjectAnimation(u8 *, int, int);
 void CopyNameWithAlternateSuffix(u8 *, u8 *, u8 *, int);
 int IsObjectAnimationNameTaken(u8 *, u8 *, int, int);
-int GetObjectAnimationByte(u8 *, int);
-int GetAnimationSlotByte15(u8 *, int);
+int GetObjectSize(u8 *, int);
+int GetSavedArtRate(u8 *, int);
 void SetAnimationSlotByte(u8 *, int, int);
 // Block copy; the comparator treats r3 as read (conditional ldm), so the
 // value retail leaves there is passed too.
@@ -31,7 +32,7 @@ u8 *GetTiledPixelAddress_0200811c(u8 *, int, int, int);
 // Slots: 15 groups of 0x88 bytes at 0xb104; each group holds 4 entries of
 // 0x1c bytes at +0x1b (tile count at +0x16, tile indices at +0x17..).
 // Tiles: 128-byte 4bpp cells at 0x3104.
-extern "C" int main_0202f5e8_usa_Function(u8 *s, int a, int b, int c, int d,
+extern "C" int CopyObjectAnimation(u8 *s, int a, int b, int c, int d,
                                          u8 flag, int dx, int dy) {
   if (a < 0 || a >= 15)
     return 0;
@@ -41,7 +42,7 @@ extern "C" int main_0202f5e8_usa_Function(u8 *s, int a, int b, int c, int d,
     return 0;
   if (d < 0 || d >= 4)
     return 0;
-  if (!GetObjectAnimationByte16(s, a, c))
+  if (!GetObjectArtFrameCount(s, a, c))
     return 0;
   if (!CreateObjectAnimation(s, b, d))
     return 0;
@@ -59,9 +60,9 @@ extern "C" int main_0202f5e8_usa_Function(u8 *s, int a, int b, int c, int d,
         CopyNameWithAlternateSuffix(s, s + 0xb11f + gb + ed, dst, 1);
     }
   }
-  int ka = GetObjectAnimationByte(s, a);
-  int kb = GetObjectAnimationByte(s, b);
-  SetAnimationSlotByte(s + 0xb104 + gb, d, GetAnimationSlotByte15(s + 0xb104 + ga, c));
+  int ka = GetObjectSize(s, a);
+  int kb = GetObjectSize(s, b);
+  SetAnimationSlotByte(s + 0xb104 + gb, d, GetSavedArtRate(s + 0xb104 + ga, c));
   u8 *tiles = s + 0x3104;
   u8 *sa = s + ga + ec + 0xb000;
   u8 *sb = s + gb + ed + 0xb000;

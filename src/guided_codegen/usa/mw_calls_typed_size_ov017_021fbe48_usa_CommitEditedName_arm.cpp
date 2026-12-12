@@ -1,62 +1,72 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CommitEditedName ov017_021fbe48_usa_CommitEditedName
+#define CommitObjectName ov017_021fbe48_usa_CommitEditedName
+#define gNoCallback target_020bfc00
+#define gGraphicsMenuObject target_021a2c64
 #define WriteEditedText_0203b55c target_0203b55c
+#define gMessageBank target_021a2760
 #define RestartControlAnimation target_0200f274
 #define ResetTextEditorState target_0203b330
 #define SetAnimationActive target_0200ee2c
 #define SetAnimationCallback target_0200ee5c
-#define UpdateEditorControlPair target_021fdc98
-#define SetGraphicsToolEnabled target_021fefa4
-#define IsMicrogameObjectNameTaken target_0203187c
-#define ClearObjectNameEntry target_02030f94
-#define IsObjectAnimationNameTaken target_020318e8
-#define GetObjectNameString target_02031018
-#define PlaySoundEffect target_02005ba4
-#define SizePromptToText target_020388fc
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
+#define ShowObjectNameLabel target_021fdc98
+#define SetObjectNameLabelsActive target_021fefa4
 #define ConfigurePromptWindow_02038514 target_02038514
+#define SizePromptToText target_020388fc
+#define IsMicrogameObjectNameTaken target_0203187c
+#define GetObjectName target_02030f94
+#define GetMessageString target_0200c3cc
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
-extern "C" {
-extern u8 *target_021cb850;
-extern int target_021a2c64, target_021a2ba0;
-extern MemberCallbackRecord target_02205524[];
-void WriteEditedText_0203b55c(u8 *, u8 *, int), RestartControlAnimation(u8 *, int),
-    ResetTextEditorState(u8 *);
-int IsObjectAnimationNameTaken(u8 *, u8 *, int, int);
-u8 *GetObjectNameString(u8 *, int, int);
-}
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern int target_021a2ba4;
-void SetAnimationActive(u8 *, int),
-    SetAnimationCallback(u8 *, int, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), UpdateEditorControlPair(u8 *),
-    SetGraphicsToolEnabled(u8 *, int);
+extern u8 *target_021cb850; /* the current game: GraphicsAppState.game of 021cad24 */
+extern int gGraphicsMenuObject; /* object chosen on the object screen */
+extern u8 gMessageBank[];
+/* The object screen's callback table and the empty callback. */
+extern MemberCallbackRecord target_02205524[], gNoCallback;
+void WriteEditedText_0203b55c(GraphicsTextEditor *, u8 *, int), RestartControlAnimation(void *, int),
+    ResetTextEditorState(GraphicsTextEditor *), SetAnimationActive(GraphicsWidget *, int),
+    SetAnimationCallback(void *, int, MemberCallbackRecord),
+    ShowObjectNameLabel(GraphicsObjectMenu *), SetObjectNameLabelsActive(GraphicsObjectMenu *, int),
+    ConfigurePromptWindow_02038514(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, u8 *, int, int, int, int, int);
 int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
-u8 *ClearObjectNameEntry(u8 *, int);
+/* Returns the object's name (and terminates it). */
+u8 *GetObjectName(u8 *, int);
+u8 *GetMessageString(u8 *, int);
 }
 
-extern "C" void CommitEditedName(u8 *s) {
-  u8 name[19];
-  WriteEditedText_0203b55c(s + 0xfbd8, name, 0);
+#define CALLBACK_CLOSE_NAME_EDITOR 39 /* ClearFlagAndRefresh_021fc49c */
+#define PROMPT_NAME_TAKEN 0x100009
+#define NAME_BUFFER 19                /* 18 characters and the terminator */
+
+/* Confirm callback of the object name editor (table entry 41): takes the
+ * edited name; when no other object of the microgame has it, clears
+ * objectSize, writes the name into the object, closes the editor (its
+ * animation ends in ClearFlagAndRefresh_021fc49c), turns off its
+ * buttons[1], clears controlC84's callback and refreshes the controls.
+ * Otherwise shows prompt 0x100009 and resets the editor. */
+extern "C" void CommitObjectName(GraphicsObjectMenu *menu) {
+  u8 name[NAME_BUFFER];
+  WriteEditedText_0203b55c(&menu->nameEditor, name, 0);
   u8 **game = &target_021cb850;
-  if (!IsMicrogameObjectNameTaken((*game), name, target_021a2c64)) {
-    s[0xfbc0] = 0;
-    WriteEditedText_0203b55c(s + 0xfbd8, ClearObjectNameEntry((*game), target_021a2c64), 0);
-    RestartControlAnimation(s + 0xfbd8, 8);
-    MemberCallbackRecord cb = target_02205524[39];
+  if (!IsMicrogameObjectNameTaken((*game), name, gGraphicsMenuObject)) {
+    menu->objectSize = 0;
+    WriteEditedText_0203b55c(&menu->nameEditor, GetObjectName((*game), gGraphicsMenuObject), 0);
+    RestartControlAnimation(&menu->nameEditor, 8);
+    MemberCallbackRecord cb = target_02205524[CALLBACK_CLOSE_NAME_EDITOR];
     cb.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0xfc8c) = cb;
-    SetAnimationActive(s + 0x1a978, 0);
-    SetAnimationCallback(s + 0xc84, 0, target_020bfc00);
-    UpdateEditorControlPair(s);
-    SetGraphicsToolEnabled(s, 0);
+    *(MemberCallbackRecord *)&menu->nameEditor.callback = cb;
+    SetAnimationActive(&menu->nameEditor.buttons[1], 0);
+    SetAnimationCallback(menu->controlC84, 0, gNoCallback);
+    ShowObjectNameLabel(menu);
+    SetObjectNameLabelsActive(menu, 0);
   } else {
-    SizePromptToText(s, s + 0x2618, GetMessageString(gMessageBank, 0x100009),
+    SizePromptToText(menu, &menu->tilemaps[2], GetMessageString(gMessageBank, PROMPT_NAME_TAKEN),
                     512, 1, 11, 12, 20);
-    ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
-    ResetTextEditorState(s + 0xfbd8);
+    ConfigurePromptWindow_02038514(menu, gNoCallback, gNoCallback);
+    ResetTextEditorState(&menu->nameEditor);
   }
 }

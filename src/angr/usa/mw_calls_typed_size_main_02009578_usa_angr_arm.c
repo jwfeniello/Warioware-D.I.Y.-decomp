@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FillTileRectRange main_02009578_usa_angr
+#define SetTilemapRectPalette main_02009578_usa_angr
 #define SetTilemapCellPalette target_0200952c
 /* NAMES END */
 typedef unsigned int u32;
@@ -9,7 +9,7 @@ typedef _Bool bool;
 
 extern void SetTilemapCellPalette(void *, unsigned int, int, int);
 
-void FillTileRectRange(void* a0, unsigned int a1, int a2, unsigned int a3, unsigned int a4, int a5)
+void SetTilemapRectPalette(void* a0, unsigned int a1, int a2, unsigned int a3, unsigned int a4, int a5)
 {
     unsigned int v0;  
     int v1;  

@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowCreationModePrompt ov012_021dfd4c_usa_Function
 #define MemCopyAsm target_020956d8
+#define gSaveManagerHigh target_021cad24
+#define gNoCallback target_020bfc00
 #define IsValidArchiveHeader target_0202da58
 #define SelectFirstAvailableCreationSlot_021e4774 target_021e4774
 #define DrawSongOverviewNotes target_021e8c5c
@@ -53,17 +55,17 @@ struct Cad {
   u8 pad2[0x1c];
   u8 *cur;
 };
-extern Cad target_021cad24;
+extern Cad gSaveManagerHigh;
 extern u8 target_021a8d24[];
 extern u8 *target_021cb850;
 extern u8 target_021b5d24[];
 extern u8 target_021b1685[];
 extern u8 target_021a5e2b[];
 extern u8 gMessageBank[];
-extern Pair target_020bfc00;
+extern Pair gNoCallback;
 }
 
-#define CUR (target_021cad24.cur)
+#define CUR (gSaveManagerHigh.cur)
 
 extern "C" void ShowCreationModePrompt(u8 *self) {
   if (target_021a2b66[0] != 0) {
@@ -83,7 +85,7 @@ extern "C" void ShowCreationModePrompt(u8 *self) {
         }
         break;
       case 1: {
-        if (target_021cad24.mode == 0) {
+        if (gSaveManagerHigh.mode == 0) {
           u8 **cb = &CUR;
           *cb = target_021b5d24;
           target_021a2b66[0] = 0;
@@ -105,7 +107,7 @@ extern "C" void ShowCreationModePrompt(u8 *self) {
         RefreshCreationModeStatusDisplay(self);
         int str = GetMessageString(gMessageBank, 0xa0005);
         SizePromptToText(self, self + 0x27e4, str, 0x260, 1, 0xb, 0xc, 0x14);
-        Pair t = target_020bfc00;
+        Pair t = gNoCallback;
         ConfigurePromptWindow_02038514(self, t, t);
         PlaySoundEffect(self + 0x285c, 0x23);
         break;
@@ -121,5 +123,5 @@ extern "C" void ShowCreationModePrompt(u8 *self) {
     target_021e00d8(self);
   }
   ShowControlWithParams(self + 0x1e414, 1, 0x10, 1, 1);
-  *(Pair *)(self + 0x1e4c8) = target_020bfc00;
+  *(Pair *)(self + 0x1e4c8) = gNoCallback;
 }

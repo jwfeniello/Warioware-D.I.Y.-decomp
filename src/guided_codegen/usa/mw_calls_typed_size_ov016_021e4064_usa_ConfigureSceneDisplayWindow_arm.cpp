@@ -1,16 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureSceneDisplayWindow ov016_021e4064_usa_ConfigureSceneDisplayWindow
+#define gScreens target_020c94f4
 #define SetWindowRect target_02042ad8
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern int target_020c94f4[];
+extern int gScreens[];
 void SetWindowRect(u8 *, int, int, int, int);
 }
 
 extern "C" void ConfigureSceneDisplayWindow(u8 *scene,
                                                                int mode) {
-  int *window = target_020c94f4;
+  int *window = gScreens;
   switch (mode) {
   case 0:
   case 1:

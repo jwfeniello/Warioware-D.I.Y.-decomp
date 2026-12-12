@@ -6,7 +6,7 @@
 #define GetRecordStatPrimary target_0202a5a0
 #define GetSaveGroupEntryValue target_0202a350
 #define IsValidArchiveHeader target_0202da58
-#define LoadSaveArchiveResource target_0202b670
+#define LoadCreation target_0202b670
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -20,7 +20,7 @@ M2C_UNK DoNothing_0202d8d8();
 extern s32 GetRecordStatPrimary();
 s32 GetSaveGroupEntryValue();
 s32 IsValidArchiveHeader();
-void LoadSaveArchiveResource();
+void LoadCreation();
 
 void LoadTransferRecordArchive(s32 arg0, s32 arg1) {
     s32 *temp_r4;
@@ -33,7 +33,7 @@ void LoadTransferRecordArchive(s32 arg0, s32 arg1) {
     do {
         temp_r4 = arg0 + 0x23004 + (var_r7 << 8);
         ClearBuffer100(temp_r4);
-        LoadSaveArchiveResource(arg0, temp_r4, arg1, 0U, var_r7, GetSaveGroupEntryValue(arg0, arg1, 0U, var_r7), 1, 0x100, 0, arg0);
+        LoadCreation(arg0, temp_r4, arg1, 0U, var_r7, GetSaveGroupEntryValue(arg0, arg1, 0U, var_r7), 1, 0x100, 0, arg0);
         DoNothing_0202d8d8(temp_r4);
         IsValidArchiveHeader(temp_r4);
         var_r8 = 0;

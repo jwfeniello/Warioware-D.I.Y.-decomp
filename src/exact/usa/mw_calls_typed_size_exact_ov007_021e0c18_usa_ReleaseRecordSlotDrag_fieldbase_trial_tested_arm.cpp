@@ -1,18 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleSceneSoundInput ov007_021e0c18_usa_ReleaseRecordSlotDrag_v0
+#define gNoCallback target_020bfc00
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define PlaySoundEffectAlt target_02005bb0
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;typedef MemberCallbackRecord CB;extern "C"{extern CB target_020bfc00;extern const short*const target_021e5478[];extern const short target_021e5c00[];void PlaySoundEffectAlt(u8*,int),PlaySoundEffect(u8*,int),MoveWidgetToAbsolutePositionAlt(u8*,short,short,int,int);}
+typedef unsigned char u8;typedef MemberCallbackRecord CB;extern "C"{extern CB gNoCallback;extern const short*const target_021e5478[];extern const short target_021e5c00[];void PlaySoundEffectAlt(u8*,int),PlaySoundEffect(u8*,int),MoveWidgetToAbsolutePositionAlt(u8*,short,short,int,int);}
 
 extern "C" void HandleSceneSoundInput(u8*s,u8*w){
   int index=w[0xbc]-1;
   int*record=(int*)(s+0xf368+index*12);
   short y=target_021e5c00[34];
-  *(CB*)(w+0x74)=target_020bfc00;
-  *(CB*)(w+0x5c)=target_020bfc00;
+  *(CB*)(w+0x74)=gNoCallback;
+  *(CB*)(w+0x5c)=gNoCallback;
   u8* fieldBase=s+0xf3d8;
   MoveWidgetToAbsolutePositionAlt(w,target_021e5478[*(int*)(fieldBase)-1][*record],y,8,4);
   MoveWidgetToAbsolutePositionAlt(s+0x4fb4,target_021e5478[*(int*)(fieldBase)-1][*record],y,8,4);

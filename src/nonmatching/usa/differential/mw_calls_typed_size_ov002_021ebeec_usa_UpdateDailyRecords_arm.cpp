@@ -1,16 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateDailyRecords ov002_021ebeec_usa_UpdateDailyRecords
-#define GetMenuEntryStatus target_0202a48c
-#define SetMenuEntryStatus target_0202a478
+#define GetItemStatus target_0202a48c
+#define SetItemStatus target_0202a478
 #define GetLatestDate target_0202d3c4
-#define IsMenuStateIdle target_02034e88
+#define IsTutorialScriptDone target_02034e88
 #define GetDateTimeFields target_0200131c
 #define LoadValidatedArchiveRecordB target_0202bddc
-#define ClearSaveRecordIfEnabled target_0202878c
+#define IsCreationFromThisSave target_0202878c
 #define RollRecordRatingBonus target_021f26e0
 #define ClampInt_021eaaec target_021eaaec
 #define SetRecordFlagBit target_021dfe10
 #define SetDailyRecordEntry target_0202a688
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,27 +21,27 @@ typedef int s32;
 
 extern "C" {
 int GetLatestDate(void);
-int IsMenuStateIdle(u8 *p);
+int IsTutorialScriptDone(u8 *p);
 void GetDateTimeFields(int day, u32 *year, u32 *month, u32 *mday, u32 *wday);
 int LoadValidatedArchiveRecordB(u8 *save, u8 *data, int a, int kind, int idx);
-int ClearSaveRecordIfEnabled(u8 *save, u8 *data, int a);
+int IsCreationFromThisSave(u8 *save, u8 *data, int a);
 u32 RollRecordRatingBonus(u8 *data, u16 id, int days);
 void ClampInt_021eaaec(int *p, int a, int now);
 void SetRecordFlagBit(u8 *save, int a, int b);
-int GetMenuEntryStatus(u8 *save, int a, int idx);
-void SetMenuEntryStatus(u8 *save, int a, int idx, int v);
+int GetItemStatus(u8 *save, int a, int idx);
+void SetItemStatus(u8 *save, int a, int idx, int v);
 void SetDailyRecordEntry(u8 *save, int a, int idx, int v);
 
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 extern u8 target_021cc990[];
 extern s32 target_021ed24c[];
 extern u8 target_021a5d24[];
 extern s32 target_021ed3bc[];
 extern u32 target_021ed3d4[];
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 }
 
-#define SAVE target_021a2d24
+#define SAVE gSaveManager
 #define DATA target_021a5d24
 #define S8(off) (*(u8 *)(SAVE + (off)))
 #define S16(off) (*(u16 *)(SAVE + (off)))
@@ -58,7 +60,7 @@ extern "C" int UpdateDailyRecords(void)
     if (last >= now)
         return 0;
 
-    if (IsMenuStateIdle(target_021cc990)) {
+    if (IsTutorialScriptDone(target_021cc990)) {
         year = 0;
         wday = 0;
         month = 1;
@@ -88,7 +90,7 @@ extern "C" int UpdateDailyRecords(void)
                     continue;
                 row = a4 + sl * 12;
                 bonus = 0;
-                if (k == 0 && ClearSaveRecordIfEnabled(SAVE, DATA, 1) != 0 && DATA[0xa5] == 0)
+                if (k == 0 && IsCreationFromThisSave(SAVE, DATA, 1) != 0 && DATA[0xa5] == 0)
                     bonus = 1;
                 any = 0;
                 if (kind == 0)
@@ -178,24 +180,24 @@ extern "C" int UpdateDailyRecords(void)
                 int s = n * 18;
                 SetRecordFlagBit(SAVE, n + 2, 1);
                 for (i = s; i < s + 18; i++) {
-                    if (GetMenuEntryStatus(SAVE, 0, i) == 0)
-                        SetMenuEntryStatus(SAVE, 0, i, 3);
+                    if (GetItemStatus(SAVE, 0, i) == 0)
+                        SetItemStatus(SAVE, 0, i, 3);
                 }
-                if (GetMenuEntryStatus(SAVE, 0, n + 0x5a) == 0)
-                    SetMenuEntryStatus(SAVE, 0, n + 0x5a, 3);
+                if (GetItemStatus(SAVE, 0, n + 0x5a) == 0)
+                    SetItemStatus(SAVE, 0, n + 0x5a, 3);
                 break;
             }
         }
 
         for (j = 0; j < 17; j++) {
-            if (GetMenuEntryStatus(SAVE, 2, j) != 0 && GetMenuEntryStatus(SAVE, 2, j + 1) == 0) {
+            if (GetItemStatus(SAVE, 2, j) != 0 && GetItemStatus(SAVE, 2, j + 1) == 0) {
                 int m;
                 S32(0x2b2c) |= 0x100;
                 for (m = 0; m < 0x5a; m += 18) {
                     int idx = j + 1 + m;
                     if (idx >= 0x5a)
                         break;
-                    SetMenuEntryStatus(SAVE, 2, idx, 1);
+                    SetItemStatus(SAVE, 2, idx, 1);
                     SetDailyRecordEntry(SAVE, 2, idx, GetLatestDate());
                 }
                 break;
@@ -204,6 +206,6 @@ extern "C" int UpdateDailyRecords(void)
     }
 
     S16(0x26) = now;
-    target_021cad24[0xb08] = 1;
+    gSaveManagerHigh[0xb08] = 1;
     return 1;
 }

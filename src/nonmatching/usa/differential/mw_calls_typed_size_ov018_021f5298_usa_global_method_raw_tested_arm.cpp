@@ -1,9 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gScreens target_020c94f4
+#define gArrangementHighlightedSlot target_021a2bf4
 #define gMusicSong target_021a2c1c
 #define SetControlVisibility target_0200ea20
 #define _s32_div_f target_020b3f68
-#define UpdateTrackPlayMarker target_021f706c
+#define UpdateTrackNoteIndicator target_021f706c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -17,15 +19,15 @@ struct Scroll { u8 pad[0x1f4]; s32 x; };
 struct Marks { s16 lane[5]; };
 
 extern "C" int _s32_div_f(int, int);
-extern "C" Scroll target_020c94f4;
-extern "C" s32 target_021a2bf4; /* pattern shown */
+extern "C" Scroll gScreens;
+extern "C" s32 gArrangementHighlightedSlot; /* pattern shown */
 extern "C" MusicSong *gMusicSong;
 extern "C" const Marks target_021fef88;   /* initial marker x per lane */
 extern "C" const s16 target_021fef9c[];   /* first animation per lane */
 extern "C" const s32 target_021fefcc[];   /* x offset per step of a beat */
 extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" void SetControlVisibility(void *, int);
-extern "C" void UpdateTrackPlayMarker(void *, int, int, int);
+extern "C" void UpdateTrackNoteIndicator(void *, int, int, int);
 
 struct Object_021a0b5c {
     void method_0200906c(s32, s32, s32, s32, void *, s32, s32);
@@ -35,7 +37,7 @@ extern "C" Object_021a0b5c target_021a0b5c;
 #define F16(o) (*(s16 *)(scene + (o)))
 #define F32(o) (*(s32 *)(scene + (o)))
 
-/* Draws the arrangement view for pattern target_021a2bf4 without
+/* Draws the arrangement view for pattern gArrangementHighlightedSlot without
  * scrolling: probably copies a tilemap block for this pattern and the next
  * (picked by odd/even pattern), places the cursor sprites at 0xda28 from the
  * playback time at 0x1c600, sets two sprites per pattern (animations
@@ -44,7 +46,7 @@ extern "C" Object_021a0b5c target_021a0b5c;
  * lane's play marker, as UpdateScrollingArrangementScore does. */
 extern "C" void ov018_021f5298_usa_global_method_raw(u8 *scene)
 {
-    int cur = target_021a2bf4;
+    int cur = gArrangementHighlightedSlot;
     int next = cur + 1;
     int time = F32(0x1c600);
     int v;
@@ -65,28 +67,28 @@ extern "C" void ov018_021f5298_usa_global_method_raw(u8 *scene)
         target_021a0b5c.method_0200906c(0x18, 6, 0x10, 0xf, scene + 0x2528, 0x18, 6);
     else
         target_021a0b5c.method_0200906c(0x18, 6, 0x10, 0xf, scene + 0x2528, 0, 6);
-    target_020c94f4.x = -0x20;
+    gScreens.x = -0x20;
     v = _s32_div_f((time - cur * 0xf0000) * 0xc0, 0xf0000) + 0x20;
     F16(0xda28) = (s16)v;
     F16(0xdb98) = (s16)v;
     F16(0xdd08) = v - 1;
-    F16(0x18128) = -target_020c94f4.x;
-    F16(0x18408) = 2 - target_020c94f4.x;
+    F16(0x18128) = -gScreens.x;
+    F16(0x18408) = 2 - gScreens.x;
     if (cur % 2 != 0)
         SetSpriteAnimationIndex(scene + 0x181dc, 0xe2);
     else
         SetSpriteAnimationIndex(scene + 0x181dc, 0xe1);
     SetSpriteAnimationIndex(scene + 0x184bc, cur * 2 + 0xb2);
-    F16(0x18298) = 0xc0 - target_020c94f4.x;
-    F16(0x18578) = 0xc2 - target_020c94f4.x;
+    F16(0x18298) = 0xc0 - gScreens.x;
+    F16(0x18578) = 0xc2 - gScreens.x;
     if (next % 2 != 0)
         SetSpriteAnimationIndex(scene + 0x1834c, 0xe2);
     else
         SetSpriteAnimationIndex(scene + 0x1834c, 0xe1);
     SetSpriteAnimationIndex(scene + 0x1862c, next * 2 + 0xb2);
 
-    first = target_021a2bf4 * 8;
-    x0 = 0xf - target_020c94f4.x;
+    first = gArrangementHighlightedSlot * 8;
+    x0 = 0xf - gScreens.x;
     marks = target_021fef88;
     st = scene + 0x1c000;
     for (i = 0; i < 11; i++) {
@@ -132,5 +134,5 @@ extern "C" void ov018_021f5298_usa_global_method_raw(u8 *scene)
             active = 1;
     }
     for (i = 0; i < 5; i++)
-        UpdateTrackPlayMarker(scene, i, marks.lane[i], active);
+        UpdateTrackNoteIndicator(scene, i, marks.lane[i], active);
 }

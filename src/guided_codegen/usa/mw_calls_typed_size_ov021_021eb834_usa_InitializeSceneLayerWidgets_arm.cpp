@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeSceneLayerWidgets ov021_021eb834_usa_InitializeSceneLayerWidgets
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -7,17 +8,17 @@
 #define LoadSceneResourceDefault target_02007a58
 #define LoadTwoResources target_0200136c
 #define PlaySoundEffectAlt target_02005bb0
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define AttachChildToVector_02010eb0 target_02010eb0
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-extern u8 target_021ee15c[], target_021a0a6c[], target_021eee54[],
+extern u8 target_021ee15c[], gPalettes[], target_021eee54[],
     target_021ee248[];
 int GetSpriteShapeSizeIndex(int);
 void LoadTwoResources(void *), PlaySoundEffectAlt(void *, int),
-    ApplySpriteIfEnabled(void *, int), SetSpriteAnimParams(void *, int, int, int),
+    PlaySoundIfEnabled(void *, int), SetSpriteAnimParams(void *, int, int, int),
     SetSpriteAnimationIndex(void *, int), AttachChildToVector_02010eb0(void *, void *),
     LoadPaletteFromBuffer(void *, void *, int), LoadSceneResourceDefault(void *, void *, int);
 }
@@ -27,7 +28,7 @@ extern "C" void InitializeSceneLayerWidgets(u8 *scene) {
 
   LoadTwoResources(target_021ee15c);
   PlaySoundEffectAlt(scene + 0x411c8, 16);
-  ApplySpriteIfEnabled((scene + 0x411C8), 0x1BD);
+  PlaySoundIfEnabled((scene + 0x411C8), 0x1BD);
   SetSpriteAnimParams(scene + 0x44C88, (*(int *)(scene + 0x42304)),
                   (*(int *)(scene + 0x42308)), 0);
   (*(short *)(scene + 0x44DF4)) = 0x18;
@@ -49,12 +50,12 @@ extern "C" void InitializeSceneLayerWidgets(u8 *scene) {
   } while (i < 2);
   (*(int *)(scene + 0x461A4)) = 4;
   (*(int *)(scene + 0x461A8)) = 0;
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + target_021a0a6c),
+  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
                   target_021eee54, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x28)) + target_021a0a6c),
+  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes),
                   target_021eee54, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + target_021a0a6c,
+  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes,
                   target_021ee248, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + target_021a0a6c,
+  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes,
                   target_021ee248, 0);
 }

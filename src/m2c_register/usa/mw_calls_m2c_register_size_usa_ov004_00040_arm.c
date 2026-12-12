@@ -5,6 +5,7 @@
 #define SetSceneSettingValue_0B5A_2B7A target_021ea444
 #define GetSceneSelectionIndex_021ea560 target_021ea560
 #define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,7 +16,7 @@ typedef s32 M2C_UNK;
 
  SetSceneSettingValue_2B7E_2B7C();
  SetSceneSettingValue_0B5A_2B7A();
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern u8 target_021a2b71;
 s16 GetSceneSelectionIndex_021ea4b8();
 s16 GetSceneSelectionIndex_021ea560();
@@ -35,7 +36,7 @@ void ApplySceneSettingSelection(void *arg0, u8 arg1) {
         if (GetSceneSelectionIndex_021ea560() != -1) {
             return;
         }
-        var_r6 = (s16) M2C_FIELD(&target_021cad24, s32 *, 0xB48);
+        var_r6 = (s16) M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB48);
         SetSceneSettingValue_0B5A_2B7A(var_r5, var_r4, var_r6);
         if ((s32) var_r6 > 0xC) {
             var_r6 = 0xC;

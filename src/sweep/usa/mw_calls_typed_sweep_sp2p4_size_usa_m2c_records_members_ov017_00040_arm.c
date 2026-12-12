@@ -1,8 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CancelGraphicsSubTool ov017_021e7fa8_usa_m2c_records_members_sweep_sp2p4_natural_s
-#define StartScreenFadeOnce target_02005f30
 #define IsSceneEnabled target_02039dbc
+#define StartScreenFadeOnce target_02005f30
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define LoadTwoResources target_0200136c
 #define ResetMenuSoundState target_02005f8c
@@ -13,9 +13,9 @@
 #define ApplyGraphicsEditorToolMode target_021e6d18
 #define RefreshGraphicsSelectionView target_021ef75c
 #define ApplyGraphicsSelection target_021f1dd4
-#define RenderStampListIcons target_021f20c4
+#define RenderColorButtonIcons target_021f20c4
 #define LoadImageResourceToSprite target_021f293c
-#define UpdateToggleButtonFrame1DDFC target_021f4250
+#define UpdateOptionToolIcon target_021f4250
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -39,9 +39,9 @@ void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 void ApplyGraphicsEditorToolMode(GraphicsEditor *);
 void RefreshGraphicsSelectionView(GraphicsEditor *);
 void ApplyGraphicsSelection(GraphicsEditor *);
-void RenderStampListIcons(GraphicsEditor *);
+void RenderColorButtonIcons(GraphicsEditor *);
 void LoadImageResourceToSprite(GraphicsEditor *, M2C_UNK *);
-void UpdateToggleButtonFrame1DDFC(GraphicsEditor *);
+void UpdateOptionToolIcon(GraphicsEditor *);
 
 /* Button press: finishes the selection and any tool step. Leaving the stamp
  * or text tool resets main control 21's sprite, reloads the sprite image
@@ -68,10 +68,10 @@ void CancelGraphicsSubTool(GraphicsEditor *editor, s32 button) {
         SetSpriteAnimationIndex(editor->buttons[21].image, 0xF0);
         LoadTwoResources(&target_022052c4);
         LoadImageResourceToSprite(editor, &target_022054fc);
-        UpdateToggleButtonFrame1DDFC(editor);
-        SetAnimationActive(&editor->widgetsD8B8[4], 0);
+        UpdateOptionToolIcon(editor);
+        SetAnimationActive(&editor->toolPanel[4], 0);
     }
-    RenderStampListIcons(editor);
+    RenderColorButtonIcons(editor);
     RefreshGraphicsSelectionView(editor);
     SelectNodeEntry(&editor->toolGroup, editor->previousTool);
     ApplyGraphicsEditorToolMode(editor);

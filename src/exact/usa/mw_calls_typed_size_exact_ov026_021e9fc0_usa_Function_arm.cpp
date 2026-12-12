@@ -3,9 +3,11 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define SetFrameTimeFixed target_021ec7dc
+#define gScreens target_020c94f4
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
 #define ShowSceneActorsAndBackgrounds target_021ebcac
+#define gPalettes target_021a0a6c
 #define LoadTwoResources target_0200136c
 #define IsSceneVariantSoundEnabled target_021e428c
 /* NAMES END */
@@ -32,7 +34,7 @@ extern "C" void SetFrameTimeFixed(void *, void *);
 extern "C" void SetControlVisibility(void *, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" void ShowSceneActorsAndBackgrounds(void *);
-extern "C" Entry target_021a0a6c[];
+extern "C" Entry gPalettes[];
 extern "C" u8 target_021eda94[];
 extern "C" s16 target_021ec9dc[];
 extern "C" s16 target_021ec988[];
@@ -42,18 +44,18 @@ extern "C" s16 target_021eca0c[];
 extern "C" s16 target_021ec9e8[];
 extern "C" s16 target_021ec958[];
 extern "C" s16 target_021ec9a0[];
-extern "C" Regs target_020c94f4;
+extern "C" Regs gScreens;
 
 extern "C" void InitSceneActorsWithBackgroundLoad(Self *self)
 {
     s32 i;
 
-    target_020c94f4.f10 &= ~1;
-    target_020c94f4.f138 &= ~1;
-    target_020c94f4.f10 |= 2;
+    gScreens.f10 &= ~1;
+    gScreens.f138 &= ~1;
+    gScreens.f10 |= 2;
     LoadTwoResources(target_021eda88);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x14)], target_021eda94, 0);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x24)], target_021eda94, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021eda94, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021eda94, 0);
     if (IsSceneVariantSoundEnabled(self) == 0) {
         for (i = 0; i < 4; i++) {
             Obj *o = &self->objs[i];
@@ -81,7 +83,7 @@ extern "C" void InitSceneActorsWithBackgroundLoad(Self *self)
             SetFrameTimeFixed(self, o->anim);
         }
         ShowSceneActorsAndBackgrounds(self);
-        target_020c94f4.f10 |= 2;
+        gScreens.f10 |= 2;
     } else {
         for (i = 0; i < 4; i++) {
             if (self->flag != 0)

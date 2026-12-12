@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DragRecordScrollThumb ov007_021e1b84_usa_DragRecordScrollThumb
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundEffectAlt target_02005bb0
@@ -11,7 +12,7 @@ struct Part {
   short y;
 };
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void PlaySoundEffect(void *, int), PlaySoundEffectAlt(void *, int),
     SetControlPositionAndRefresh(void *, short, short);
@@ -22,7 +23,7 @@ struct Group {
 };
 
 extern "C" void DragRecordScrollThumb(u8 *s) {
-  int touch = GetTouchPosition(target_020c97d8)[1];
+  int touch = GetTouchPosition(gTouchInput)[1];
   int y = (*(int *)(s + 0x11f68)) + (touch - (*(int *)(s + 0x11f58)));
   int top = (*(int *)(s + 0x11f88)), range = (*(int *)(s + 0x11fac)),
       bottom = top + range;

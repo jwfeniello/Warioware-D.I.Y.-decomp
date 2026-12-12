@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSceneControlsVisibility_021e966c ov021_021e966c_usa_m2c
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned int u32;
@@ -10,14 +11,14 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  SetControlVisibility();
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gScreens;
 
 void SetSceneControlsVisibility_021e966c(s32 arg0) {
     s32 var_r7;
     s32 var_r8;
 
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) & ~2);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x138) & ~2);
+    M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~2);
+    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) & ~2);
     SetControlVisibility(arg0 + 0x44B18, 0);
     var_r8 = 0;
     do {

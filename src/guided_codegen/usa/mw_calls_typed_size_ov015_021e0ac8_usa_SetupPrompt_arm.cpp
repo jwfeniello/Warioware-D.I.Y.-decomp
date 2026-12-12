@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupPrompt_021e0ac8 ov015_021e0ac8_usa_SetupPrompt
+#define gNoCallback target_020bfc00
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -18,6 +19,6 @@ extern "C" void SetupPrompt_021e0ac8(u8 *editor) {
   pos1.encodedThisAdjustment -= 112;
   pos0 = target_021e3040[8];
   pos0.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, pos0, pos1, target_020bfc00, target_020bfc00,
-                  target_020bfc00);
+  ConfigurePromptActions_02038290(editor, 0, pos0, pos1, gNoCallback, gNoCallback,
+                  gNoCallback);
 }

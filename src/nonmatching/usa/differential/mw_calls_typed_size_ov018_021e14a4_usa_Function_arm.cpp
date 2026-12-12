@@ -5,6 +5,8 @@
 #define PlaySoundEffect target_02005ba4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetTouchHistoryEntry target_02005950
+#define gKeyInput target_020c975c
+#define gTouchInput target_020c97d8
 #define ClampInt_021de4e0 target_021de4e0
 #define SelectMusicEditorTrack target_021eb670
 #define InitTempoTiming target_020346e8
@@ -13,14 +15,15 @@
 #define StartAnimationSimple target_0200d730
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
+#define gNoCallback target_020bfc00
 #define StartAnimatedSoundNotes target_021ec0dc
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define DrawDashedCanvasRectangle target_02013820
 #define GetSpriteTileOffsetForEngine target_020168f8
-#define ConfigureScoreTouchRegion target_021ea214
+#define ConfigureScoreWindow target_021ea214
 #define ScrollScorePageRight target_021e9080
 #define ScrollScorePageLeft target_021e919c
-#define ComputeMusicPlaybackPosition target_02034728
+#define SeekTempoTiming target_02034728
 #define UpdatePlayheadSprites target_021eb160
 #define SelectSoundPanelEntry_021e50c4 target_021e50c4
 #define SetWidgetValueAndAnimate target_02039324
@@ -36,11 +39,15 @@
 #define StopSoundHandle_02005be0 target_02005be0
 #define UpdateMicPitchLevel target_02018410
 #define DrawNextMessageGlyph target_02039198
-#define UpdatePaletteScrollAnimation target_020378f8
+#define UpdatePromptPaletteCycle target_020378f8
 #define ResetEditorIdleTimer target_02039d3c
 #define DecrementCounter_02039d1c target_02039d1c
 #define IncrementCounter target_02039d4c
+#define gEditLock target_021a2c24
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
+#define gRandom target_01ffe200
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -63,17 +70,17 @@ struct Obj {
 extern "C" {
 void StartAnimatedSoundNotes(void *);
 void SetControlVisibility(void *, int);
-void FillBufferRange(void *, int);
+void FillCanvas(void *, int);
 void DrawDashedCanvasRectangle(void *, s32, s32, s32, s32, int, int, s32 *);
 void GetSpriteTileOffsetForEngine(void *);
-void ConfigureScoreTouchRegion(void *);
+void ConfigureScoreWindow(void *);
 void PlaySoundEffect(void *, int);
 void ScrollScorePageRight(void *);
 void ScrollScorePageLeft(void *);
 void ClampInt_021de4e0(s32 *, int, int);
 void SelectMusicEditorTrack(void *, s32);
 void SetSpriteAnimationIndex(void *, int);
-void ComputeMusicPlaybackPosition(void *, s32);
+void SeekTempoTiming(void *, s32);
 void UpdatePlayheadSprites(void *);
 void InitTempoTiming(void *, int);
 void SetEntryAnimation(void *, int, int);
@@ -96,13 +103,13 @@ u16 *GetTouchHistoryEntry(void *, int);
 void StopSoundHandle_02005be0(void *, int);
 void UpdateMicPitchLevel(void *);
 void DrawNextMessageGlyph(void *);
-void UpdatePaletteScrollAnimation(void *, int, s32);
+void UpdatePromptPaletteCycle(void *, int, s32);
 void ResetEditorIdleTimer(void *);
 int DecrementCounter_02039d1c(void *);
 void IncrementCounter(void *, int);
 
 extern u8 target_021a2b3c[];
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 extern s32 target_021a2c40;
 extern MusicSong *gMusicEditSong;
@@ -110,22 +117,22 @@ extern s32 gMusicEditPatternIndex;
 extern u8 *target_021a2c4c;
 extern s32 target_020c0b60;
 extern u8 target_020c0b57;
-extern u8 target_020c975c[];
-extern u8 target_020c94f4[];
-extern Pair target_020bfc00;
+extern u8 gKeyInput[];
+extern u8 gScreens[];
+extern Pair gNoCallback;
 extern u8 target_02207820[];
 extern u8 target_0219f010[];
-extern u8 target_021a0ad0[];
+extern u8 gBgLayers[];
 extern u8 gMessageBank[];
-extern u8 target_01ffe200[];
-extern u8 target_020c97d8[];
+extern u8 gRandom[];
+extern u8 gTouchInput[];
 }
 
 #define W(o) (*(s32 *)(editor + (o)))
 #define H(o) (*(s16 *)(editor + (o)))
 #define B(o) (*(u8 *)(editor + (o)))
 #define SB(o) (*(s8 *)(editor + (o)))
-#define G(o) (*(s32 *)(target_020c94f4 + (o)))
+#define G(o) (*(s32 *)(gScreens + (o)))
 #define VB(o) (*(s32 *)(editor + ((s32 *)*(u8 **)editor)[-3] + (o)))
 #define MODE() H(0x26c2)      /* 3: notes come from the microphone */
 #define TIMING (editor + 0x2be4c) /* tempo timing state (InitTempoTiming) */
@@ -145,8 +152,8 @@ extern u8 target_020c97d8[];
 #define EDIT_DRUM(row, step)     EDIT_BYTE((row) * MUSIC_STEPS + (step) + MUSIC_SONG_PATTERNS_OFFSET + MUSIC_PATTERN_DRUMS_OFFSET)
 #define SET_ORIGIN()                              \
   do {                                            \
-    *(u32 *)(editor + 0x94) = target_020bfc00.a;    \
-    *(u32 *)(editor + 0x98) = target_020bfc00.b;    \
+    *(u32 *)(editor + 0x94) = gNoCallback.a;    \
+    *(u32 *)(editor + 0x98) = gNoCallback.b;    \
   } while (0)
 #define PICK(a, b, c) (MODE() == 3 ? (a) : (target_021a2c40 == 1 ? (b) : (c)))
 
@@ -157,15 +164,15 @@ extern u8 target_020c97d8[];
  * the step), and playing and flashing the notes and rhythm hits of the step.
  * Then runs per-frame helpers and counters. */
 extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
-  if ((target_021a2b3c[5] & 2) && target_021a2c24 != 3 && !(B(0x58) & 0x80) &&
+  if ((target_021a2b3c[5] & 2) && gEditLock != 3 && !(B(0x58) & 0x80) &&
       gMusicEditTrack != 4 && MODE() != 3 && !(B(0x21cf4) & 0x80) && !(B(0x21c2d) & 0x40) &&
       !(B(0x21cf5) & 0x40) && !(B(0x4b8d) & 0x40) && !(B(0x21dbc) & 8)) {
     StartAnimatedSoundNotes(editor);
   }
 
   s8 delta = SB(0x2b769);
-  u32 pressed = target_020c975c[0x78] ? *(u32 *)target_020c975c : 0;
-  u32 held = target_020c975c[0x78] ? *(u32 *)(target_020c975c + 8) : 0;
+  u32 pressed = gKeyInput[0x78] ? *(u32 *)gKeyInput : 0;
+  u32 held = gKeyInput[0x78] ? *(u32 *)(gKeyInput + 8) : 0;
   if (delta != 0) {
     s8 old = VOLUME();
     VOLUME() = old + delta;
@@ -199,11 +206,11 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
   s32 phase = W(0x2b744);
   if (phase == 1 || phase == 2 || phase == 3) {
     s32 speed = VB(0x18) >> 12;
-    FillBufferRange(editor + 0x2be78, 0);
+    FillCanvas(editor + 0x2be78, 0);
     DrawDashedCanvasRectangle(editor + 0x2be78, W(0x2bf00) + W(0x2bf10) + 1, W(0x2bf04) + W(0x2bf14),
                     W(0x2bf08) - 1 + W(0x2bf10), W(0x2bf0c) - 1 + W(0x2bf14), 1, 12, &speed);
     GetSpriteTileOffsetForEngine(editor + 0x2be6c);
-    ConfigureScoreTouchRegion(editor);
+    ConfigureScoreWindow(editor);
   }
 
   if (!(B(0x58) & 0x80) && !(B(0x3094) & 0x80) && W(0x2b754) == -1 && MODE() != 3 &&
@@ -258,7 +265,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
   }
 
   if (W(0x2b740) == 1) {
-    ComputeMusicPlaybackPosition(TIMING, VB(0x1c));
+    SeekTempoTiming(TIMING, VB(0x1c));
     UpdatePlayheadSprites(editor);
     if (STEP_REACHED != 0) {
       if (STEP() == MUSIC_STEPS) {
@@ -282,7 +289,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
             SetControlVisibility(editor + 0x1a84c, 0);
           }
           if (STEP() == 0) {
-            CopyTilemapRectangle(target_021a0ad0, 3, 1, 0x18, 0x13, editor + 0x25d8, 3, 1);
+            CopyTilemapRectangle(gBgLayers, 3, 1, 0x18, 0x13, editor + 0x25d8, 3, 1);
             SetControlVisibility(editor + 0x1a774, 0);
             SetControlVisibility(editor + 0x1ab2c, 1);
             for (int i = 0; i < 2; i++) {
@@ -349,7 +356,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
                 B(0x2cfb0) = pick;
                 SetEntryAnimation(editor + 0x1ad74, 0, 1);
                 s32 s = STEP();
-                int r = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 1);
+                int r = RandomRangeInclusive_01ff80b4(gRandom, 0, 1);
                 SetEntryAnimation(editor + 0x1ac04 + (s % 8 + 2) * 0x170, 1, r);
               }
             } else {
@@ -419,10 +426,10 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
   }
 
   if (MODE() == 1) {
-    u16 x = GetTouchHistoryEntry(target_020c97d8, 12)[0];
-    if (GetTouchHistoryEntry(target_020c97d8, 0)[0] == x) {
-      u16 y = GetTouchHistoryEntry(target_020c97d8, 12)[1];
-      if (GetTouchHistoryEntry(target_020c97d8, 0)[1] == y) {
+    u16 x = GetTouchHistoryEntry(gTouchInput, 12)[0];
+    if (GetTouchHistoryEntry(gTouchInput, 0)[0] == x) {
+      u16 y = GetTouchHistoryEntry(gTouchInput, 12)[1];
+      if (GetTouchHistoryEntry(gTouchInput, 0)[1] == y) {
         StopSoundHandle_02005be0(editor + 0x23484, 0);
       }
     }
@@ -431,7 +438,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
   child->vt[3](child, VB(0x1c));
   UpdateMicPitchLevel(editor + 0x2bf78);
   DrawNextMessageGlyph(editor);
-  UpdatePaletteScrollAnimation(editor, 0x20, VB(0x1c));
+  UpdatePromptPaletteCycle(editor, 0x20, VB(0x1c));
   if (MODE() == 3) {
     ResetEditorIdleTimer(editor);
   }

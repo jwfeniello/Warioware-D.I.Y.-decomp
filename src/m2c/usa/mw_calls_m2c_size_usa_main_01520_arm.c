@@ -5,20 +5,20 @@
 #define SumRecordFieldAAcrossObjects main_02031ca4_usa_m2c
 #define IsObjectSlotUsed target_02030964
 #define IsObjectRuleSlotUsed target_02030a34
-#define CountActiveRuleEntries_0202dde8 target_0202dde8
-#define CountActiveRuleEntries target_0202de40
-#define GetAnimationSlotByte16 target_0202e664
-#define GetObjectAnimationByte target_02030fec
+#define CountRuleConditions target_0202dde8
+#define CountRuleActions target_0202de40
+#define GetSavedArtFrameCount target_0202e664
+#define GetObjectSize target_02030fec
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 
-s32 CountActiveRuleEntries_0202dde8();
-s32 CountActiveRuleEntries();
-s32 GetAnimationSlotByte16();
+s32 CountRuleConditions();
+s32 CountRuleActions();
+s32 GetSavedArtFrameCount();
 s32 IsObjectSlotUsed();
 s32 IsObjectRuleSlotUsed();
-s32 GetObjectAnimationByte();
+s32 GetObjectSize();
 
 s32 SumRecordFieldBAcrossObjects(s32 arg0) {
     s32 temp_r0;
@@ -32,7 +32,7 @@ s32 SumRecordFieldBAcrossObjects(s32 arg0) {
         if ((IsObjectSlotUsed(arg0, var_r7) != 0) && (IsObjectRuleSlotUsed(arg0, var_r7, 0) != 0)) {
             var_r8 = 1;
             do {
-                temp_r0 = CountActiveRuleEntries((var_r8 * 0x78) + ((var_r7 * 0x2D0) + (arg0 + 0xBB89)));
+                temp_r0 = CountRuleActions((var_r8 * 0x78) + ((var_r7 * 0x2D0) + (arg0 + 0xBB89)));
                 var_r8 += 1;
                 var_r6 += temp_r0;
             } while (var_r8 < 6);
@@ -51,10 +51,10 @@ s32 SumObjectAnimationBytesForGroup(s32 arg0, s32 arg1) {
     var_r6 = 0;
     var_r7 = 0;
     do {
-        if ((IsObjectSlotUsed(arg0, var_r7) != 0) && (arg1 == GetObjectAnimationByte(arg0, var_r7))) {
+        if ((IsObjectSlotUsed(arg0, var_r7) != 0) && (arg1 == GetObjectSize(arg0, var_r7))) {
             var_r8 = 0;
             do {
-                temp_r0 = GetAnimationSlotByte16(arg0 + 0xB104 + (var_r7 * 0x88), var_r8);
+                temp_r0 = GetSavedArtFrameCount(arg0 + 0xB104 + (var_r7 * 0x88), var_r8);
                 var_r8 += 1;
                 var_r6 += temp_r0;
             } while (var_r8 < 4);
@@ -76,7 +76,7 @@ s32 SumRecordFieldAAcrossObjects(s32 arg0) {
         if ((IsObjectSlotUsed(arg0, var_r7) != 0) && (IsObjectRuleSlotUsed(arg0, var_r7, 0) != 0)) {
             var_r8 = 1;
             do {
-                temp_r0 = CountActiveRuleEntries_0202dde8((var_r8 * 0x78) + ((var_r7 * 0x2D0) + (arg0 + 0xBB89)));
+                temp_r0 = CountRuleConditions((var_r8 * 0x78) + ((var_r7 * 0x2D0) + (arg0 + 0xBB89)));
                 var_r8 += 1;
                 var_r6 += temp_r0;
             } while (var_r8 < 6);

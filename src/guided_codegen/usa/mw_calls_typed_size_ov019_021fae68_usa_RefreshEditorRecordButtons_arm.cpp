@@ -1,173 +1,158 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshEditorRecordButtons ov019_021fae68_usa_RefreshEditorRecordButtons
 #define SetAnimationActive target_0200ee2c
-#define IsEditorFeatureUnlocked_ObjectRuleBits target_02206530
-#define IsEditorFeatureUnlocked_RuleValue target_022065a0
+#define gEditLock target_021a2c24
+#define IsRuleConditionLocked target_02206530
+#define IsRuleActionLocked target_022065a0
 #define SetEntryAnimation target_02011960
-#define CountActiveRuleEntries_0202dde8 target_0202dde8
-#define CountActiveRuleEntries target_0202de40
-#define IsCurrentEditorCellType target_02206328
-#define IsNextRuleSlotIndex target_02206380
+#define IsFirstEmptyConditionItem target_02206328
+#define IsFirstEmptyActionItem target_02206380
 #define IsEditorRuleValueTwo target_02206610
 #define IsEditorRuleConditionSet target_02206654
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
-struct RecordPanel {
-  u8 prefix[0x768];
-  int object, slot;
-  u8 gap[152];
-  int action;
-};
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 target_021cad24[];
-extern int target_021a2c24;
-void SetEntryAnimation(u8 *, int, int), SetAnimationActive(u8 *, int);
-int CountActiveRuleEntries_0202dde8(u8 *), CountActiveRuleEntries(u8 *), IsCurrentEditorCellType(u8 *, int),
-    IsNextRuleSlotIndex(u8 *, int), IsEditorFeatureUnlocked_ObjectRuleBits(u8 *, int, int, int),
-    IsEditorRuleValueTwo(u8 *, int, int, int), IsEditorFeatureUnlocked_RuleValue(u8 *, int, int, int),
-    IsEditorRuleConditionSet(u8 *, int, int, int);
+extern u8 gSaveManagerHigh[];
+extern int gEditLock;   /* edit permission (EDIT_SESSION_LESSON in a lesson) */
+void SetEntryAnimation(EditorControl *, int, int), SetAnimationActive(EditorControl *, int);
+/* Probably CountRuleConditions / CountRuleActions (renames file). */
+int target_0202dde8(u8 *rule), target_0202de40(u8 *rule);
+/* Nonzero when the item is probably the first empty condition / action. */
+int IsFirstEmptyConditionItem(MicrogameEditor *, int), IsFirstEmptyActionItem(MicrogameEditor *, int);
+/* The lock tests return 1 when the part may NOT be edited. */
+int IsRuleConditionLocked(MicrogameEditor *, int object, int rule, int condition),
+    IsEditorRuleValueTwo(MicrogameEditor *, int, int, int),
+    IsRuleActionLocked(MicrogameEditor *, int object, int rule, int action),
+    IsEditorRuleConditionSet(MicrogameEditor *, int, int, int);
 }
+/* The game being edited; addressed from 021cad24 like the retail code. */
+#define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))
+#define TOOLBAR(i) controls2AC8[i]
+#define ITEM_CURSOR ruleItemButtons[12]
 
-extern "C" void RefreshEditorRecordButtons(u8 *editor) {
-  s32 canMoveActionForward;
-  s32 canMoveActionBack;
-  s32 enableActionOption;
-  s32 enableAction;
-  s32 canMoveForward;
-  s32 canMoveBack;
-  s32 enableSecond;
-  s32 enableFirst;
-  u8 *objectRecords;
-  u8 *slotOffset;
+/* Updates the toolbar for the selected rule item (`item`; conditions 0-5,
+ * actions 6-11). On the empty item after the last (IsFirstEmptyConditionItem
+ * / IsFirstEmptyActionItem) only [8] is active. Otherwise, with the item's
+ * lock test: [6] is active when it is not locked, [7] when it is, [8]
+ * never; [19] when IsEditorRuleValueTwo / IsEditorRuleConditionSet holds,
+ * or when not locked, not a lesson and the rule has other conditions
+ * (actions); [20] when not locked, not a lesson and the item is not the
+ * first; [21] the same when it is not the last; [22] never. Resets the
+ * animations of [19] and the item cursor. */
+extern "C" void RefreshEditorRecordButtons(MicrogameEditor *editor) {
+  s32 canMoveActionLater;
+  s32 canMoveActionEarlier;
+  s32 canRemoveAction;
+  s32 actionEditable;
+  s32 canMoveLater;
+  s32 canMoveEarlier;
+  s32 canRemove;
+  s32 editable;
+  u8 *objectRules;
+  u8 *rule;
 
-  objectRecords = (((RecordPanel *)(editor + 0x2b000))->object * 0x2D0) +
-                  (*(u8 **)(target_021cad24 + 0xb2c) + 0xBB89);
-  slotOffset = objectRecords + ((RecordPanel *)(editor + 0x2b000))->slot * 0x78;
-  SetEntryAnimation((editor + 0x4618), 0, 0);
-  if ((s32)((RecordPanel *)(editor + 0x2b000))->action < 6) {
-    if (IsCurrentEditorCellType(editor, ((RecordPanel *)(editor + 0x2b000))->action) !=
-        0) {
-      SetAnimationActive((editor + 0x3368), 0);
-      SetAnimationActive((editor + 0x3648), 1);
-      SetAnimationActive((editor + 0x4618), 0);
-      SetAnimationActive((editor + 0x4788), 0);
-      SetAnimationActive((editor + 0x48f8), 0);
-      SetAnimationActive((editor + 0x4a68), 0);
+  objectRules = (editor->object * GAME_RULES_PER_OBJECT) +
+                (EDITED_GAME + GAME_RULES);
+  rule = objectRules + editor->rule * GAME_RULE_SIZE;
+  SetEntryAnimation(&editor->TOOLBAR(19), 0, 0);
+  if ((s32)editor->item < EDITOR_FIRST_ACTION_ITEM) {
+    if (IsFirstEmptyConditionItem(editor, editor->item) != 0) {
+      SetAnimationActive(&editor->TOOLBAR(6), 0);
+      SetAnimationActive(&editor->TOOLBAR(8), 1);
+      SetAnimationActive(&editor->TOOLBAR(19), 0);
+      SetAnimationActive(&editor->TOOLBAR(20), 0);
+      SetAnimationActive(&editor->TOOLBAR(21), 0);
+      SetAnimationActive(&editor->TOOLBAR(22), 0);
     } else {
-      if (IsEditorFeatureUnlocked_ObjectRuleBits(editor, ((RecordPanel *)(editor + 0x2b000))->object,
-                          ((RecordPanel *)(editor + 0x2b000))->slot,
-                          ((RecordPanel *)(editor + 0x2b000))->action) == 0) {
-        enableFirst = 1;
+      if (IsRuleConditionLocked(editor, editor->object, editor->rule, editor->item) == 0) {
+        editable = 1;
       } else {
-        enableFirst = 0;
+        editable = 0;
       }
-      SetAnimationActive((editor + 0x3368), enableFirst);
+      SetAnimationActive(&editor->TOOLBAR(6), editable);
       SetAnimationActive(
-          (editor + 0x34d8),
-          IsEditorFeatureUnlocked_ObjectRuleBits(editor, ((RecordPanel *)(editor + 0x2b000))->object,
-                          ((RecordPanel *)(editor + 0x2b000))->slot,
-                          ((RecordPanel *)(editor + 0x2b000))->action));
-      SetAnimationActive((editor + 0x3648), 0);
-      if ((IsEditorRuleValueTwo(editor, ((RecordPanel *)(editor + 0x2b000))->object,
-                           ((RecordPanel *)(editor + 0x2b000))->slot,
-                           ((RecordPanel *)(editor + 0x2b000))->action) != 0) ||
-          ((IsEditorFeatureUnlocked_ObjectRuleBits(editor, ((RecordPanel *)(editor + 0x2b000))->object,
-                            ((RecordPanel *)(editor + 0x2b000))->slot,
-                            ((RecordPanel *)(editor + 0x2b000))->action) ==
-            0) &&
-           (target_021a2c24 != 4) && (CountActiveRuleEntries_0202dde8(slotOffset) != 1))) {
-        enableSecond = 1;
+          &editor->TOOLBAR(7),
+          IsRuleConditionLocked(editor, editor->object, editor->rule, editor->item));
+      SetAnimationActive(&editor->TOOLBAR(8), 0);
+      if ((IsEditorRuleValueTwo(editor, editor->object, editor->rule, editor->item) != 0) ||
+          ((IsRuleConditionLocked(editor, editor->object, editor->rule, editor->item) == 0) &&
+           (gEditLock != EDIT_SESSION_LESSON) && (target_0202dde8(rule) != 1))) {
+        canRemove = 1;
       } else {
-        enableSecond = 0;
+        canRemove = 0;
       }
-      SetAnimationActive((editor + 0x4618), enableSecond);
-      if ((IsEditorFeatureUnlocked_ObjectRuleBits(editor, ((RecordPanel *)(editor + 0x2b000))->object,
-                           ((RecordPanel *)(editor + 0x2b000))->slot,
-                           ((RecordPanel *)(editor + 0x2b000))->action) == 0) &&
-          (target_021a2c24 != 4) &&
-          ((s32)((RecordPanel *)(editor + 0x2b000))->action >= 1)) {
-        canMoveBack = 1;
+      SetAnimationActive(&editor->TOOLBAR(19), canRemove);
+      if ((IsRuleConditionLocked(editor, editor->object, editor->rule, editor->item) == 0) &&
+          (gEditLock != EDIT_SESSION_LESSON) &&
+          ((s32)editor->item >= 1)) {
+        canMoveEarlier = 1;
       } else {
-        canMoveBack = 0;
+        canMoveEarlier = 0;
       }
-      SetAnimationActive((editor + 0x4788), canMoveBack);
-      if ((IsEditorFeatureUnlocked_ObjectRuleBits(editor, ((RecordPanel *)(editor + 0x2b000))->object,
-                           ((RecordPanel *)(editor + 0x2b000))->slot,
-                           ((RecordPanel *)(editor + 0x2b000))->action) == 0) &&
-          (target_021a2c24 != 4) &&
-          ((s32)((RecordPanel *)(editor + 0x2b000))->action <=
-           (s32)(CountActiveRuleEntries_0202dde8(slotOffset) - 2))) {
-        canMoveForward = 1;
+      SetAnimationActive(&editor->TOOLBAR(20), canMoveEarlier);
+      if ((IsRuleConditionLocked(editor, editor->object, editor->rule, editor->item) == 0) &&
+          (gEditLock != EDIT_SESSION_LESSON) &&
+          ((s32)editor->item <= (s32)(target_0202dde8(rule) - 2))) {
+        canMoveLater = 1;
       } else {
-        canMoveForward = 0;
+        canMoveLater = 0;
       }
-      SetAnimationActive((editor + 0x48f8), canMoveForward);
-      SetAnimationActive((editor + 0x4a68), 0);
+      SetAnimationActive(&editor->TOOLBAR(21), canMoveLater);
+      SetAnimationActive(&editor->TOOLBAR(22), 0);
     }
-  } else if (IsNextRuleSlotIndex(
-                 editor, ((RecordPanel *)(editor + 0x2b000))->action) != 0) {
-    SetAnimationActive((editor + 0x3368), 0);
-    SetAnimationActive((editor + 0x3648), 1);
-    SetAnimationActive((editor + 0x4618), 0);
-    SetAnimationActive((editor + 0x4788), 0);
-    SetAnimationActive((editor + 0x48f8), 0);
-    SetAnimationActive((editor + 0x4a68), 0);
+  } else if (IsFirstEmptyActionItem(editor, editor->item) != 0) {
+    SetAnimationActive(&editor->TOOLBAR(6), 0);
+    SetAnimationActive(&editor->TOOLBAR(8), 1);
+    SetAnimationActive(&editor->TOOLBAR(19), 0);
+    SetAnimationActive(&editor->TOOLBAR(20), 0);
+    SetAnimationActive(&editor->TOOLBAR(21), 0);
+    SetAnimationActive(&editor->TOOLBAR(22), 0);
   } else {
-    if (IsEditorFeatureUnlocked_RuleValue(editor,
-                        (s32)((RecordPanel *)(editor + 0x2b000))->object,
-                        (s32)((RecordPanel *)(editor + 0x2b000))->slot,
-                        ((RecordPanel *)(editor + 0x2b000))->action - 6) == 0) {
-      enableAction = 1;
+    if (IsRuleActionLocked(editor, (s32)editor->object, (s32)editor->rule,
+                                          editor->item - EDITOR_FIRST_ACTION_ITEM) == 0) {
+      actionEditable = 1;
     } else {
-      enableAction = 0;
+      actionEditable = 0;
     }
-    SetAnimationActive((editor + 0x3368), enableAction);
+    SetAnimationActive(&editor->TOOLBAR(6), actionEditable);
     SetAnimationActive(
-        (editor + 0x34d8),
-        IsEditorFeatureUnlocked_RuleValue(editor,
-                        (s32)((RecordPanel *)(editor + 0x2b000))->object,
-                        (s32)((RecordPanel *)(editor + 0x2b000))->slot,
-                        ((RecordPanel *)(editor + 0x2b000))->action - 6));
-    SetAnimationActive((editor + 0x3648), 0);
-    if ((IsEditorRuleConditionSet(editor, ((RecordPanel *)(editor + 0x2b000))->object,
-                         ((RecordPanel *)(editor + 0x2b000))->slot,
-                         (((RecordPanel *)(editor + 0x2b000))->action - 6)) !=
-         0) ||
-        ((IsEditorFeatureUnlocked_RuleValue(
-              editor, (s32)((RecordPanel *)(editor + 0x2b000))->object,
-              (s32)((RecordPanel *)(editor + 0x2b000))->slot,
-              ((RecordPanel *)(editor + 0x2b000))->action - 6) == 0) &&
-         (target_021a2c24 != 4) && (CountActiveRuleEntries(slotOffset) != 1))) {
-      enableActionOption = 1;
+        &editor->TOOLBAR(7),
+        IsRuleActionLocked(editor, (s32)editor->object, (s32)editor->rule,
+                                          editor->item - EDITOR_FIRST_ACTION_ITEM));
+    SetAnimationActive(&editor->TOOLBAR(8), 0);
+    if ((IsEditorRuleConditionSet(editor, editor->object, editor->rule,
+                                  (editor->item - EDITOR_FIRST_ACTION_ITEM)) != 0) ||
+        ((IsRuleActionLocked(editor, (s32)editor->object, (s32)editor->rule,
+                                            editor->item - EDITOR_FIRST_ACTION_ITEM) == 0) &&
+         (gEditLock != EDIT_SESSION_LESSON) && (target_0202de40(rule) != 1))) {
+      canRemoveAction = 1;
     } else {
-      enableActionOption = 0;
+      canRemoveAction = 0;
     }
-    SetAnimationActive((editor + 0x4618), enableActionOption);
-    if ((IsEditorFeatureUnlocked_RuleValue(
-             editor, (s32)((RecordPanel *)(editor + 0x2b000))->object,
-             (s32)((RecordPanel *)(editor + 0x2b000))->slot,
-             ((RecordPanel *)(editor + 0x2b000))->action - 6) == 0) &&
-        (target_021a2c24 != 4) &&
-        ((s32)(((RecordPanel *)(editor + 0x2b000))->action - 6) >= 1)) {
-      canMoveActionBack = 1;
+    SetAnimationActive(&editor->TOOLBAR(19), canRemoveAction);
+    if ((IsRuleActionLocked(editor, (s32)editor->object, (s32)editor->rule,
+                                           editor->item - EDITOR_FIRST_ACTION_ITEM) == 0) &&
+        (gEditLock != EDIT_SESSION_LESSON) &&
+        ((s32)(editor->item - EDITOR_FIRST_ACTION_ITEM) >= 1)) {
+      canMoveActionEarlier = 1;
     } else {
-      canMoveActionBack = 0;
+      canMoveActionEarlier = 0;
     }
-    SetAnimationActive((editor + 0x4788), canMoveActionBack);
-    if ((IsEditorFeatureUnlocked_RuleValue(
-             editor, (s32)((RecordPanel *)(editor + 0x2b000))->object,
-             (s32)((RecordPanel *)(editor + 0x2b000))->slot,
-             ((RecordPanel *)(editor + 0x2b000))->action - 6) == 0) &&
-        (target_021a2c24 != 4) &&
-        ((s32)(((RecordPanel *)(editor + 0x2b000))->action - 6) <=
-         (s32)(CountActiveRuleEntries(slotOffset) - 2))) {
-      canMoveActionForward = 1;
+    SetAnimationActive(&editor->TOOLBAR(20), canMoveActionEarlier);
+    if ((IsRuleActionLocked(editor, (s32)editor->object, (s32)editor->rule,
+                                           editor->item - EDITOR_FIRST_ACTION_ITEM) == 0) &&
+        (gEditLock != EDIT_SESSION_LESSON) &&
+        ((s32)(editor->item - EDITOR_FIRST_ACTION_ITEM) <=
+         (s32)(target_0202de40(rule) - 2))) {
+      canMoveActionLater = 1;
     } else {
-      canMoveActionForward = 0;
+      canMoveActionLater = 0;
     }
-    SetAnimationActive((editor + 0x48f8), canMoveActionForward);
-    SetAnimationActive((editor + 0x4a68), 0);
+    SetAnimationActive(&editor->TOOLBAR(21), canMoveActionLater);
+    SetAnimationActive(&editor->TOOLBAR(22), 0);
   }
-  SetEntryAnimation((editor + 0x16650), 0, 0);
+  SetEntryAnimation(&editor->ITEM_CURSOR, 0, 0);
 }

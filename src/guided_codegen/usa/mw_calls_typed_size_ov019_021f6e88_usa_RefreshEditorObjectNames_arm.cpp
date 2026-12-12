@@ -1,40 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshEditorObjectNames ov019_021f6e88_usa_RefreshEditorObjectNames
+#define RefreshEditorArtNames ov019_021f6e88_usa_RefreshEditorObjectNames
+#define HasObjectAnimationFrames target_0203099c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define GetObjectNameString target_02031018
-#define HasObjectAnimationFrames target_0203099c
+#define GetObjectArtName target_02031018
 #define DrawSpriteText_020376c4 target_020376c4
-#define SetControlVisibility target_0200ea20
-#define SetEntryAnimation target_02011960
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 gMessageBank[], *target_021cb850;
-u8 *GetMessageString(u8 *, int), *GetObjectNameString(u8 *, int, int);
-int HasObjectAnimationFrames(u8 *, int, int);
-void DrawSpriteText_020376c4(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    SetEntryAnimation(u8 *, int, int);
-}
-struct Widget {
-  u8 pad[32], flags, rest[335];
-};
-struct ObjectMenu {
-  u8 prefix[0x185a8];
-  Widget items[32];
-};
-
-extern "C" {
-extern u8 target_021cad24[], target_021a2d24[];
+extern u8 gMessageBank[];
+u8 *GetMessageString(u8 *, int), *GetObjectArtName(u8 *game, int object, int art);
+int HasObjectAnimationFrames(u8 *game, int object, int art);
+void DrawSpriteText_020376c4(EditorControl *, u8 *, int);
 }
 
-extern "C" void RefreshEditorObjectNames(u8 *s) {
-  for (int i = 0; i < 4; ++i) {
+extern "C" {
+/* data_021a2d24 + 0x28B2C is CurrentGame (0x021CB850), the game being
+ * edited; the relocation names 021a2d24, so it is addressed from there. */
+extern u8 gSaveManager[];
+}
+#define EDITED_GAME (*(u8 **)(gSaveManager + 0x28b2c))
+#define ARTS_PER_OBJECT 4
+/* artButtons[ART_NAME_LABELS + art] show the names of the arts. */
+#define ART_NAME_LABELS 28
+
+/* Draws the name of each of the selected object's four arts on
+ * artButtons[28 + art] (third argument 14): the art's name when it has
+ * frames (HasObjectAnimationFrames), else message 36. */
+extern "C" void RefreshEditorArtNames(MicrogameEditor *editor) {
+  for (int i = 0; i < ARTS_PER_OBJECT; ++i) {
     u8 *name = GetMessageString(gMessageBank, 36);
-    if (HasObjectAnimationFrames((*(u8 **)(target_021a2d24 + 0x28b2c)),
-                        *(int *)(s + 0x2b768), i))
-      name = GetObjectNameString((*(u8 **)(target_021a2d24 + 0x28b2c)),
-                             *(int *)(s + 0x2b768), i);
-    DrawSpriteText_020376c4((u8 *)&((ObjectMenu *)s)->items[i + 28], name, 14);
+    if (HasObjectAnimationFrames(EDITED_GAME, editor->object, i))
+      name = GetObjectArtName(EDITED_GAME, editor->object, i);
+    DrawSpriteText_020376c4(&editor->artButtons[i + ART_NAME_LABELS], name, 14);
   }
 }

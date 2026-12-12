@@ -7,6 +7,7 @@
 #define ResetTransferSelectionPreview_Mode0 ov005_021e62a4_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
 #define SetTransferPromptCallback target_021fc004_a1051944562
 #define ConfigureTransferTransition target_0220276c_a1051944562
+#define gNoCallback target_020bfc00
 #define SetTransferSlotEnabled target_0220185c
 #define ShowTransferModePanelLayout target_021fa784
 #define CloseTransferDialog target_021ff514
@@ -22,7 +23,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_022056a8;
 extern M2C_UNK target_02205fe8;
 extern M2C_UNK target_02205ff8;
@@ -56,7 +57,7 @@ void CloseTransferPromptAndTransition(void *arg0) {
     outgoing_0 = 1;
     outgoing_4 = 1;
     ConfigureTransferTransition(arg0, M2C_FIELD(&target_02206048, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void OpenTransferPromptTransitionNoFlag(void *arg0) {
@@ -68,7 +69,7 @@ void OpenTransferPromptTransitionNoFlag(void *arg0) {
     outgoing_0 = 0;
     outgoing_4 = 1;
     ConfigureTransferTransition(arg0, M2C_FIELD(&target_022056a8, const Copy2 *, 0x0), 0U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void StartTransferTransitionWithFlag(void *arg0) {
@@ -81,7 +82,7 @@ void StartTransferTransitionWithFlag(void *arg0) {
     outgoing_0 = 1;
     outgoing_4 = 1;
     ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205ff8, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void ResetTransferSelectionPreview_Mode0(void *arg0) {
@@ -94,6 +95,6 @@ void ResetTransferSelectionPreview_Mode0(void *arg0) {
     outgoing_0 = 0;
     outgoing_4 = 1;
     ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205fe8, const Copy2 *, 0x0), 0U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 

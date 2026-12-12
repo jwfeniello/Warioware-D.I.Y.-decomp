@@ -13,7 +13,7 @@
 #define SetTransferDialogText target_021fc71c
 #define DrawSceneText_021fc840 target_021fc840
 #define SetTransferSelectionPreview target_02201e48
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define CloseTransferDialog target_021ff514
@@ -45,7 +45,7 @@ extern "C" void DrawSceneText_021fc840(u8 *p, void *a);
 extern "C" void ConfigureTransferSceneLayers(u8 *p, s32 a);
 extern "C" void SetTransferSelectionPreview(u8 *p, s32 a, s32 b, s32 c);
 extern "C" void DrawSceneText_02201974(u8 *p, void *s, s32 x, s32 y, s32 e, s32 f);
-extern "C" void CopyTilesWithDefault(void *p, s32 a, s32 b);
+extern "C" void QueueCanvasToVram(void *p, s32 a, s32 b);
 extern "C" void ConfigureTransferPrompt(u8 *p, s32 a, s32 b, Pair s);
 extern "C" void StartTransferPromptAction(u8 *p, Pair s);
 extern "C" void CloseTransferDialog(u8 *p, s32 a);
@@ -92,7 +92,7 @@ extern "C" void ShowTransferPromptDialog_021e5630(u8 *p, s32 a, s32 b, s32 c)
         ((VFn2 *)(*(u8 **)(p + 0x28c14)))[1](p + 0x28c00, 0);
         DrawSceneText_02201974(p, target_021a2d5f, S16(0x101a8) - 0x1e, S16(0x101aa) - 8, 8, 1);
         DrawSceneText_02201974(p, *(void **)(p + 0x39fb0), S16(0x10318) - 0x1b, S16(0x1031a) - 8, 8, 1);
-        CopyTilesWithDefault(p + 0x28bd8, 0x16, 0x20);
+        QueueCanvasToVram(p + 0x28bd8, 0x16, 0x20);
         ConfigureTransferPrompt(p, 1, 1, *(Pair *)(target_02204fa0 + 0x728));
         StartTransferPromptAction(p, target_02206058);
     } else {

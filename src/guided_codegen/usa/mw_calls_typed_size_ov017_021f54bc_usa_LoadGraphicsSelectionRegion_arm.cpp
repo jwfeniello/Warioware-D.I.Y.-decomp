@@ -1,10 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadGraphicsSelectionRegion ov017_021f54bc_usa_LoadGraphicsSelectionRegion
+#define LoadRecordBackgroundPart ov017_021f54bc_usa_LoadGraphicsSelectionRegion
+#define gGraphicsEditFrame target_021a2c88
+#define gGraphicsPartHeight target_021a2bc0
+#define gGraphicsPartX target_021a2bc4
+#define gGraphicsPartY target_021a2b8c
+#define gGraphicsPartWidth target_021a2c84
 #define LoadTwoResources target_0200136c
 #define FreeHeapLocked target_0200274c
 #define ClearAndInitRecord_0202e7c0 target_0202e7c0
 #define LoadFile target_02001304
-#define LoadAndValidateSaveRecord target_0202d79c
+#define ValidateLoadedCreation target_0202d79c
 #define ReleaseImageBuffer target_01ff8364
 #define ConstructImageBuffer target_01ff81c4
 #define InitCanvasSurface target_01ff82f0
@@ -16,42 +21,48 @@
 /* NAMES END */
 
 typedef unsigned char u8;
-struct Surface {
-  unsigned words[10];
-};
+#include "wwdiy/graphics_editor.h"
+
+#define RECORD_BYTES 0x10000
+#define RECORD_BACKGROUND 0x100 /* 192x128 background, 24 x 16 tiles, packed */
+
 extern "C" {
-extern int target_021a2c88, target_021a2bc0, target_021a2bc4, target_021a2b8c,
-    target_021a2c84;
+extern int gGraphicsEditFrame; /* frame being edited */
+extern int gGraphicsPartHeight, gGraphicsPartX, gGraphicsPartY, gGraphicsPartWidth; /* part height, x, y, width (tiles) */
 extern u8 target_02205520[];
 void LoadTwoResources(u8 *), FreeHeapLocked(u8 *), ClearAndInitRecord_0202e7c0(u8 *),
-    LoadFile(u8 *, u8 *), LoadAndValidateSaveRecord(u8 *, int, int),
-    ReleaseImageBuffer(u8 *), ConstructImageBuffer(Surface *),
-    InitCanvasSurface(Surface *, int, int), WritePackedTileRegion(Surface *, u8 *),
-    CopyCanvasLayerBuffer(u8 *, u8 *),
-    CopySurfacePixelRegion(u8 *, int, int, int, int, Surface *, int, int),
-    DestructImageBuffer(Surface *);
+    LoadFile(u8 *, u8 *), ValidateLoadedCreation(u8 *, int, int),
+    ReleaseImageBuffer(GraphicsCanvas *), ConstructImageBuffer(GraphicsSurface *),
+    InitCanvasSurface(GraphicsSurface *, int, int), WritePackedTileRegion(GraphicsSurface *, u8 *),
+    CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source),
+    CopySurfacePixelRegion(GraphicsCanvas *, int, int, int, int, GraphicsSurface *, int, int),
+    DestructImageBuffer(GraphicsSurface *);
 u8 *AllocWithFlags(int, int);
 }
-extern "C" void LoadGraphicsSelectionRegion(u8 *editor,
+
+/* Reads the record file `source` into loadedRecord and puts the part
+ * region (part x/y/width/height) of its background into loadedFrames[0],
+ * sized like the current frame's canvas. */
+extern "C" void LoadRecordBackgroundPart(GraphicsEditor *editor,
                                                                u8 *source) {
   LoadTwoResources(target_02205520);
-  if (*(u8 **)(editor + 0x23e58)) {
-    FreeHeapLocked(*(u8 **)(editor + 0x23e58));
-    *(u8 **)(editor + 0x23e58) = 0;
+  if (editor->loadedRecord) {
+    FreeHeapLocked(editor->loadedRecord);
+    editor->loadedRecord = 0;
   }
-  *(u8 **)(editor + 0x23e58) = AllocWithFlags(65536, 1);
-  ClearAndInitRecord_0202e7c0(*(u8 **)(editor + 0x23e58));
-  LoadFile(source, *(u8 **)(editor + 0x23e58));
-  LoadAndValidateSaveRecord(*(u8 **)(editor + 0x23e58), 0, 0);
-  for (int i = 0; i < 4; ++i)
-    ReleaseImageBuffer(editor + 0x1d940 + i * 128);
-  Surface image;
+  editor->loadedRecord = AllocWithFlags(RECORD_BYTES, 1);
+  ClearAndInitRecord_0202e7c0(editor->loadedRecord);
+  LoadFile(source, editor->loadedRecord);
+  ValidateLoadedCreation(editor->loadedRecord, 0, 0);
+  for (int i = 0; i < GRAPHICS_CANVAS_FRAMES; ++i)
+    ReleaseImageBuffer(&editor->loadedFrames[i]);
+  GraphicsSurface image;
   ConstructImageBuffer(&image);
   InitCanvasSurface(&image, 24, 16);
-  WritePackedTileRegion(&image, *(u8 **)(editor + 0x23e58) + 256);
-  CopyCanvasLayerBuffer(editor + 0x1d940, editor + 0x1ce40 + target_021a2c88 * 256);
-  CopySurfacePixelRegion(editor + 0x1d940, 0, 0, target_021a2c84 * 8,
-                  target_021a2bc0 * 8, &image, target_021a2bc4 * 8,
-                  target_021a2b8c * 8);
+  WritePackedTileRegion(&image, editor->loadedRecord + RECORD_BACKGROUND);
+  CopyCanvasLayerBuffer(&editor->loadedFrames[0], editor->canvas[gGraphicsEditFrame]);
+  CopySurfacePixelRegion(&editor->loadedFrames[0], 0, 0, gGraphicsPartWidth * 8,
+                  gGraphicsPartHeight * 8, &image, gGraphicsPartX * 8,
+                  gGraphicsPartY * 8);
   DestructImageBuffer(&image);
 }

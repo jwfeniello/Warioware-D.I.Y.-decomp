@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HideTransferPromptWidgets ov005_021fba44_usa_context
 #define ApplyTouchScrollOffset ov005_021fbc68_usa_context
+#define gScreens target_020c94f4
 #define ClampInt_021f384c target_021f384c
 #define IsTransferStateActive target_021fbc44
 /* NAMES END */
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  ClampInt_021f384c();
-extern s32 target_020c94f4;
+extern s32 gScreens;
 extern s32 IsTransferStateActive();
 
 void HideTransferPromptWidgets(void *arg0) {
@@ -34,9 +35,9 @@ s32 * ApplyTouchScrollOffset(void *arg0, s32 arg1) {
         sp0 = 0 - M2C_FIELD(arg1, s16 *, 0x3A);
         ClampInt_021f384c(&sp0, -0xC0, 0xC0);
         ClampInt_021f384c(&sp4, -0xFF, 0xFF);
-        var_r0 = (u32) &target_020c94f4;
-        M2C_FIELD((u32) &target_020c94f4, s32 *, 0x1F4) = sp4;
-        M2C_FIELD((u32) &target_020c94f4, s32 *, 0x1F8) = sp0;
+        var_r0 = (u32) &gScreens;
+        M2C_FIELD((u32) &gScreens, s32 *, 0x1F4) = sp4;
+        M2C_FIELD((u32) &gScreens, s32 *, 0x1F8) = sp0;
     }
     return (s32 *) var_r0;
 }

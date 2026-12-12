@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RenderRecordSlotPreviews ov008_021e2c6c_usa_RenderRecordSlotPreviews
+#define gRandom target_01ffe200
 #define IsValidArchiveHeader target_0202da58
 #define NextMicrogameRandomValue target_01ff8024
 #define Alloc target_02002840
@@ -7,7 +8,8 @@
 #define ResetMicrogameRuntime target_01ff9ccc
 #define DecodeMicrogameRulesAndInitializeObjects target_01ff9e48
 #define InitCanvasSurface target_01ff82f0
-#define ConstructMicrogameRuntime target_01ff9ca0
+#define DrawMicrogameThumbnail target_0202c934
+#define DestructMicrogameRuntime target_01ff9ca0
 #define OperatorDelete_02002878 target_02002878
 #define InitPreviewDescriptor target_02016854
 #define GetSpriteTileOffsetForEngine target_020168f8
@@ -18,12 +20,12 @@ struct Canvas {
 };
 extern "C" {
 extern int target_021a2bec, target_021a2c34;
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 int IsValidArchiveHeader(u8 *), NextMicrogameRandomValue(u8 *);
 u8 *Alloc(unsigned), *ConstructMicrogameRuntime_01ff9bc0(u8 *);
 void ResetMicrogameRuntime(u8 *, int), DecodeMicrogameRulesAndInitializeObjects(u8 *),
     InitCanvasSurface(Canvas *, int, int),
-    target_0202c934(u8 *, Canvas *, int, int, int), ConstructMicrogameRuntime(u8 *),
+    DrawMicrogameThumbnail(u8 *, Canvas *, int, int, int), DestructMicrogameRuntime(u8 *),
     OperatorDelete_02002878(u8 *), InitPreviewDescriptor(u8 *, Canvas *, int, int),
     GetSpriteTileOffsetForEngine(u8 *);
 }
@@ -40,14 +42,14 @@ extern "C" void RenderRecordSlotPreviews(u8 *s) {
       work = Alloc(0x321e4);
       if (work)
         work = ConstructMicrogameRuntime_01ff9bc0(work);
-      ResetMicrogameRuntime(work, NextMicrogameRandomValue(target_01ffe200));
+      ResetMicrogameRuntime(work, NextMicrogameRandomValue(gRandom));
       *(u8 **)work = record;
       DecodeMicrogameRulesAndInitializeObjects(work);
       Canvas *c = &((Canvas *)(s + 0x224d8))[i];
       InitCanvasSurface(c, 24, 16);
-      target_0202c934(work, c, 1, 0, 1);
+      DrawMicrogameThumbnail(work, c, 1, 0, 1);
       if (work) {
-        ConstructMicrogameRuntime(work);
+        DestructMicrogameRuntime(work);
         OperatorDelete_02002878(work);
       }
     }

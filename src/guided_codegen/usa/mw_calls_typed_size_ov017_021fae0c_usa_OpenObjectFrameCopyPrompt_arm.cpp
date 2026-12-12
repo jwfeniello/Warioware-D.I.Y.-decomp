@@ -1,80 +1,111 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenObjectFrameCopyPrompt ov017_021fae0c_usa_OpenObjectFrameCopyPrompt
-#define SetControlVisibility target_0200ea20
 #define SetMessageArg target_0200c250
+#define gGraphicsSelectorObject target_021a2ba4
+#define SetControlVisibility target_0200ea20
+#define InitTextStringBuffer target_0200c034
+#define ExpandTextMarkers target_0200c084
+#define GetObjectName target_02030f94
+#define GetObjectArtName target_02031018
+#define gNoCallback target_020bfc00
+#define gSaveManagerHigh target_021cad24
+#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
-#define GetObjectAnimationByte target_02030fec
-#define RenderResizedFramePreview_021fde64 target_021fde64
-#define ShowObjectAnimationFrames target_021ff4e0
+#define gGraphicsMenuObject target_021a2c64
+#define GetObjectSize target_02030fec
+#define RenderResizedFramePreview target_021fde64
+#define SetUpAnimationPlayer target_021ff4e0
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
 #define FillTilemapRange target_02008e20
 #define CloseControlIfOpen target_0200e4a4
-#define InitTextStringBuffer target_0200c034
-#define ExpandTextMarkers target_0200c084
 #define OpenObjectFrameCopyPrompt_02038b48 target_02038b48
 #define FreeTextStringBuffer target_0200c05c
 #define ConfigurePromptActions_02038290 target_02038290
-#define ClearObjectNameEntry target_02030f94
-#define GetObjectNameString target_02031018
 #define GetMessageString target_0200c3cc
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 typedef MemberCallbackRecord CB;
+/* A message being built: InitTextStringBuffer allocates `buffer`,
+ * SetMessageArg fills the markers ExpandTextMarkers replaces. */
 struct Text {
   int header;
   u8 *buffer;
   u8 rest[68];
 };
 extern "C" {
-extern CB target_02205524[], target_020bfc00;
-extern u8 target_021cad24[], target_02206ca4[], target_021a0ad0[],
-    target_02206dac[], target_021a0b0c[], gMessageBank[];
-extern int target_021a2c64, target_021a2ba4;
-u8 GetObjectAnimationByte(u8 *, int);
-void RenderResizedFramePreview_021fde64(u8 *, int), ShowObjectAnimationFrames(u8 *, int),
+/* The object screen's callback table and the empty callback. */
+extern CB target_02205524[], gNoCallback;
+extern GraphicsAppState gSaveManagerHigh;
+extern u8 target_02206ca4[], target_02206dac[]; /* resources of the prompt screen */
+extern u8 gBgLayers[], target_021a0b0c[]; /* BG layer records */
+extern u8 gMessageBank[];
+extern int gGraphicsMenuObject; /* object chosen on the object screen (the copy destination) */
+extern int gGraphicsSelectorObject; /* object of the animation selector (the copy source) */
+u8 GetObjectSize(u8 *, int); /* object size 0-3 */
+void RenderResizedFramePreview(GraphicsObjectMenu *, int),
+    SetUpAnimationPlayer(GraphicsObjectMenu *, int),
     LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int),
-    FillTilemapRange(u8 *, int), SetControlVisibility(u8 *, int),
-    CloseControlIfOpen(u8 *), InitTextStringBuffer(Text *),
+    FillTilemapRange(u8 *, int), SetControlVisibility(GraphicsWidgetList *, int),
+    CloseControlIfOpen(GraphicsWidget *), InitTextStringBuffer(Text *),
     SetMessageArg(Text *, int, u8 *), ExpandTextMarkers(Text *, u8 *),
-    OpenObjectFrameCopyPrompt_02038b48(u8 *, u8 *, u8 *, int), FreeTextStringBuffer(Text *),
-    ConfigurePromptActions_02038290(u8 *, int, CB, CB, CB, CB, CB);
-u8 *ClearObjectNameEntry(u8 *, int), *GetObjectNameString(u8 *, int, int),
+    OpenObjectFrameCopyPrompt_02038b48(GraphicsObjectMenu *, u8 *, GraphicsImageC *, int),
+    FreeTextStringBuffer(Text *),
+    ConfigurePromptActions_02038290(GraphicsObjectMenu *, int, CB, CB, CB, CB, CB);
+/* GetObjectName returns the object's name (and terminates it);
+ * GetObjectArtName the name of one of its animations. */
+u8 *GetObjectName(u8 *, int), *GetObjectArtName(u8 *, int, int),
     *GetMessageString(u8 *, int);
 }
 
-extern "C" void OpenObjectFrameCopyPrompt(u8 *scene) {
-  u8 **owner = (u8 **)(target_021cad24 + 0xb2c);
-  scene[88] &= ~128;
-  int size = GetObjectAnimationByte(*owner, target_021a2c64);
-  *(int *)(scene + 0xfbd4) = target_021a2ba4;
-  RenderResizedFramePreview_021fde64(scene, size);
-  ShowObjectAnimationFrames(scene, size);
+/* Entries of the callback table. */
+#define CALLBACK_BACK_TO_COPY 27     /* OpenFrameCopyOrResize */
+#define CALLBACK_COPY 53             /* CopyAnimationBetweenObjects */
+#define CALLBACK_DRAW_CAPACITY 102   /* DrawObjectEditorCapacity */
+#define CALLBACK_ANIMATE_CAPACITY 104 /* AnimateObjectEditorCapacity */
+#define PROMPT_CONFIRM_COPY 0x100000 /* with the source object and animation names */
+
+/* Asks whether to copy the chosen animation (table entries 55 and 60):
+ * draws the frames at the destination object's size, loads the prompt
+ * screen, hides the menu buttons, the animation list and the resize
+ * panel, closes the OK button and shows prompt 0x100000 with the source
+ * object's name and the animation's name. Its actions are
+ * CopyAnimationBetweenObjects, OpenFrameCopyOrResize (back) and the
+ * capacity drawing and animation. */
+extern "C" void OpenObjectFrameCopyPrompt(GraphicsObjectMenu *menu) {
+  u8 **game = &gSaveManagerHigh.game;
+  menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
+  int size = GetObjectSize(*game, gGraphicsMenuObject);
+  menu->selectorObject = gGraphicsSelectorObject;
+  RenderResizedFramePreview(menu, size);
+  SetUpAnimationPlayer(menu, size);
   LoadTwoResources(target_02206ca4);
-  LoadScreenTilemap(target_021a0ad0, target_02206dac, 0, 0);
+  LoadScreenTilemap(gBgLayers, target_02206dac, 0, 0);
   FillTilemapRange(target_021a0b0c, 0);
-  SetControlVisibility(scene + 0x2678, 0);
-  SetControlVisibility(scene + 0x35b0, 0);
-  SetControlVisibility(scene + 0x8a28, 0);
-  CloseControlIfOpen(scene + 0x3160);
+  SetControlVisibility(&menu->menuList, 0);
+  SetControlVisibility(&menu->animationList, 0);
+  SetControlVisibility(&menu->resizePanel, 0);
+  CloseControlIfOpen(&menu->menuButtons[MENU_BUTTON_OK]);
   Text text;
   InitTextStringBuffer(&text);
-  SetMessageArg(&text, 2, ClearObjectNameEntry(*owner, target_021a2ba4));
+  SetMessageArg(&text, 2, GetObjectName(*game, gGraphicsSelectorObject));
   SetMessageArg(
       &text, 3,
-      GetObjectNameString(*owner, target_021a2ba4, *(int *)(scene + 0xfbd0)));
-  ExpandTextMarkers(&text, GetMessageString(gMessageBank, 0x100000));
-  OpenObjectFrameCopyPrompt_02038b48(scene, text.buffer, scene + 0x2604, 512);
-  CB p53, p27, p102, p104;
-  p104 = target_02205524[104];
-  p104.encodedThisAdjustment -= 112;
-  p102 = target_02205524[102];
-  p102.encodedThisAdjustment -= 112;
-  p27 = target_02205524[27];
-  p27.encodedThisAdjustment -= 112;
-  p53 = target_02205524[53];
-  p53.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(scene, 0, p53, p27, p102, p104, target_020bfc00);
+      GetObjectArtName(*game, gGraphicsSelectorObject, menu->animation));
+  ExpandTextMarkers(&text, GetMessageString(gMessageBank, PROMPT_CONFIRM_COPY));
+  OpenObjectFrameCopyPrompt_02038b48(menu, text.buffer, &menu->tilemaps[1], 512);
+  CB copy, back, drawCapacity, animateCapacity;
+  animateCapacity = target_02205524[CALLBACK_ANIMATE_CAPACITY];
+  animateCapacity.encodedThisAdjustment -= 112;
+  drawCapacity = target_02205524[CALLBACK_DRAW_CAPACITY];
+  drawCapacity.encodedThisAdjustment -= 112;
+  back = target_02205524[CALLBACK_BACK_TO_COPY];
+  back.encodedThisAdjustment -= 112;
+  copy = target_02205524[CALLBACK_COPY];
+  copy.encodedThisAdjustment -= 112;
+  ConfigurePromptActions_02038290(menu, 0, copy, back, drawCapacity, animateCapacity, gNoCallback);
   FreeTextStringBuffer(&text);
 }

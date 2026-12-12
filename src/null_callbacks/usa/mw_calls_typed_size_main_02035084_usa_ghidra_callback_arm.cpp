@@ -1,8 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructSceneBaseControls main_02035084_usa_ghidra_callback
+#define ConstructSceneBase main_02035084_usa_ghidra_callback
 #define ConstructWidgetList_02011758 target_02011758_a1
 #define ConstructWidget_0200dcd0 target_0200dcd0_a1
+#define ConstructStreamBaseVirtual target_02028464_a2
 #define InitSoundHandle target_02005b54_a1
 #define ConstructImageBuffer target_01ff81c4_a1
 #define ConstructMenuControlBase target_0200fe84_a1
@@ -11,288 +12,120 @@
 #define ConstructPanel target_02043d54_a1
 #define ConstructSceneControlBase target_02008c18_a1
 #define InitAudioStreamFields target_02016fac_a1
-#define ConstructStreamBaseVirtual target_02028464_a2
 /* NAMES END */
+#include "wwdiy/scene.h"
 typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 
-typedef unsigned int uint;
-struct Data_ConstructImageBuffer_arg0 {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-    u32 field_10;
-    u16 field_14;
-    u8 padding_16[2];
-    u32 field_18;
-    u32 field_1c;
-    u32 field_20;
-    u32 field_24;
-};
-struct Data_InitSoundHandle_arg0 {
-    u8 padding_0[4];
-    u8 field_4;
-};
-struct Data_ConstructSceneControlBase_arg0 {
-    u32 field_0;
-    u32 field_4;
-    u16 field_8;
-    u16 field_a;
-    u16 field_c;
-    u16 field_e;
-    u8 field_10;
-};
-struct Data_ConstructWidget_0200dcd0_arg0_field0 {
-    u8 padding_0[8];
-    u32 field_8;
-};
-struct Data_ConstructMenuControlBaseB_arg0 {
-    u32 field_0;
-    u8 padding_4[208];
-    u8 field_d4;
-};
-struct Data_ConstructWidgetList_02011758_arg0 {
-    u32 field_0;
-    u8 padding_4[184];
-    u8 field_bc;
-    u8 padding_bd[175];
-    u16 field_16c;
-    u16 field_16e;
-};
-struct Data_InitAudioStreamFields_arg0 {
-    u32 field_0;
-    u8 padding_4[44];
-    u32 field_30;
-    u32 field_34;
-    u32 field_38;
-    u32 field_3c;
-    u32 field_40;
-    u32 field_44;
-    u32 field_48;
-    u32 field_4c;
-    u8 field_50;
-    u8 field_51;
-};
-struct Data_ConstructStreamBaseVirtual_arg0 {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-    u32 field_10;
-    u32 field_14;
-};
-struct Data_ConstructStreamBaseVirtual_arg1 {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-};
-struct Data_ConstructSceneBaseControls_arg0 {
-    u32 field_0;
-    u8 padding_4[52];
-    u32 field_38;
-    u8 padding_3c[212];
-    u32 field_110;
-    u32 field_114;
-    u32 field_118;
-    u32 field_11c;
-    u8 padding_120[16];
-    u16 field_130;
-    u16 field_132;
-    u16 field_134;
-    u16 field_136;
-    u16 field_138;
-    u16 field_13a;
-    u16 field_13c;
-    u16 field_13e;
-    u32 field_140;
-    u32 field_144;
-    u16 field_148;
-    u8 padding_14a[2];
-    u32 field_14c;
-    u32 field_150;
-    u32 field_154;
-    u8 padding_158[8];
-    u32 field_160;
-    u32 field_164;
-    u32 field_168;
-    u32 field_16c;
-    u32 field_170;
-    u32 field_174;
-    u32 field_178;
-    u32 field_17c;
-    u32 field_180;
-    u32 field_184;
-    u32 field_188;
-    u32 field_18c;
-    u8 padding_190[4];
-    u16 field_194;
-    u16 field_196;
-    u8 field_198;
-    u8 padding_199[8519];
-    u32 field_22e0;
-    u8 padding_22e4[84];
-    u32 field_2338;
-    u8 padding_233c[140];
-    u32 field_23c8;
-    u32 field_23cc;
-    u32 field_23d0;
-    u32 field_23d4;
-    u32 field_23d8;
-    u32 field_23dc;
-    u32 field_23e0;
-    u8 field_23e4;
-    u8 field_23e5;
-    u8 field_23e6;
-    u8 padding_23e7[217];
-    u32 field_24c0;
-    u8 field_24c4;
-    u8 field_24c5;
-};
-struct Data_ConstructSceneBaseControls_arg1 {
-    u32 field_0;
-    u8 padding_4[16];
-    u32 field_14;
-};
-struct Data_InitMessageWindow_arg0 {
-    u8 padding_0[176];
-    u32 field_b0;
-    u32 field_b4;
-    u32 field_b8;
-    u32 field_bc;
-    u32 field_c0;
-    u8 field_c4;
-    u8 field_c5;
-    u8 field_c6;
-    u8 padding_c7[1];
-    u16 field_c8;
-    u16 field_ca;
-    u8 field_cc;
-    u8 field_cd;
-};
-struct Data_ConstructPanel_arg0 {
-    u32 field_0;
-    u8 padding_4[412];
-    u32 field_1a0;
-    u32 field_1a4;
-    u8 padding_1a8[4544];
-    u16 field_1368;
-    u8 padding_136a[114];
-    u32 field_13dc;
-    u32 field_13e0;
-    u32 field_13e4;
-    u32 field_13e8;
-    u32 field_13ec;
-    u8 field_13f0;
-    u8 field_13f1;
-    u8 field_13f2;
-    u8 field_13f3;
-    u8 field_13f4;
-    u8 field_13f5;
-    u8 padding_13f6[2];
-    u8 field_13f8;
-    u8 padding_13f9[1];
-    u16 field_13fa;
-    u16 field_13fc;
-    u16 field_13fe;
-    u8 field_1400;
-};
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" M2C_UNK ** ConstructWidget_0200dcd0(struct Data_ConstructWidget_0200dcd0_arg0_field0 **);
-extern "C" s32 ConstructMenuControlBase(s32);
-extern "C" u8 target_020c19f8[];
-extern "C" void * InitSoundHandle(struct Data_InitSoundHandle_arg0 *);
-extern "C" void * ConstructMenuControlBaseB(struct Data_ConstructMenuControlBaseB_arg0 *);
-extern "C" void * ConstructWidgetList_02011758(struct Data_ConstructWidgetList_02011758_arg0 *);
-extern "C" void * InitMessageWindow(struct Data_InitMessageWindow_arg0 *);
-extern "C" void * ConstructPanel(struct Data_ConstructPanel_arg0 *);
-extern "C" void ConstructImageBuffer(struct Data_ConstructImageBuffer_arg0 *);
-extern "C" void ConstructSceneControlBase(struct Data_ConstructSceneControlBase_arg0 *);
-extern "C" void InitAudioStreamFields(struct Data_InitAudioStreamFields_arg0 *);
-extern "C" void ConstructStreamBaseVirtual(struct Data_ConstructStreamBaseVirtual_arg0 *, struct Data_ConstructStreamBaseVirtual_arg1 *);
+// Clears a callback field. It is stored through a pointer-to-member type,
+// as the retail code was compiled; SceneCallback is plain words.
+#define CLEAR_CALLBACK(field) (*(Callback *)&(field) = 0)
 
-extern "C" void * ConstructSceneBaseControls(struct Data_ConstructSceneBaseControls_arg0 *arg0,struct Data_ConstructSceneBaseControls_arg1 *arg1)
+// The table of vtables a derived class passes in: [0] the scene's vtable,
+// [1..4] go to the stream base (ConstructStreamBaseVirtual), [5] the
+// vtable of the virtual base, which sits at the offset in vtable[-3].
+struct SceneVtables {
+    u32 scene;
+    u32 streamBase[4];
+    u32 virtualBase;
+};
+
+extern "C" void *ConstructWidget_0200dcd0(void *);
+extern "C" int ConstructMenuControlBase(int);
+extern "C" u8 target_020c19f8[];   // the scene control's vtable
+extern "C" void *InitSoundHandle(void *);
+extern "C" void *ConstructMenuControlBaseB(void *);
+extern "C" void *ConstructWidgetList_02011758(void *);
+extern "C" void *InitMessageWindow(void *);
+extern "C" void *ConstructPanel(void *);
+extern "C" void ConstructImageBuffer(void *);
+extern "C" void ConstructSceneControlBase(void *);
+extern "C" void InitAudioStreamFields(void *);
+extern "C" void ConstructStreamBaseVirtual(void *, void *);
+
+// Constructs the scene base (SceneBase in wwdiy/scene.h): the stream base
+// and the control, the vtables from `vtables`, then every member object,
+// and clears or presets the plain fields; `receiver` points at the control.
+extern "C" void * ConstructSceneBase(SceneBase *scene, SceneVtables *vtables)
 
 {
-  uint uVar1;
-  struct Data_ConstructSceneBaseControls_arg0 *pDVar2;
-  
-  ConstructStreamBaseVirtual((struct Data_ConstructStreamBaseVirtual_arg0 *)arg0,(struct Data_ConstructStreamBaseVirtual_arg1 *)arg1->padding_4);
-  ConstructMenuControlBase((int)&arg0->field_38);
-  uVar1 = arg1->field_0;
-  arg0->field_0 = uVar1;
-  *(uint *)(arg0->padding_4 + *(int *)(uVar1 - 0xc) + -4) = arg1->field_14;
-  arg0->field_38 = ((u32)target_020c19f8);
-  InitSoundHandle((struct Data_InitSoundHandle_arg0 *)arg0->padding_120);
-  InitSoundHandle((struct Data_InitSoundHandle_arg0 *)(arg0->padding_120 + 8));
-  ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)(arg0->padding_199 + 3));
-  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0xdb));
-  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x24b));
-  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x3bb));
-  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x52b));
-  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x69b));
-  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x80b));
-  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x97b));
-  ConstructWidget_0200dcd0((struct Data_ConstructWidget_0200dcd0_arg0_field0 **)(arg0->padding_199 + 0xaeb));
-  ConstructWidget_0200dcd0((struct Data_ConstructWidget_0200dcd0_arg0_field0 **)(arg0->padding_199 + 0xbb3));
-  ConstructWidget_0200dcd0((struct Data_ConstructWidget_0200dcd0_arg0_field0 **)(arg0->padding_199 + 0xc7b));
-  ConstructPanel((struct Data_ConstructPanel_arg0 *)(arg0->padding_199 + 0xd43));
-  InitAudioStreamFields((struct Data_InitAudioStreamFields_arg0 *)arg0->padding_22e4);
-  ConstructImageBuffer((struct Data_ConstructImageBuffer_arg0 *)arg0->padding_233c);
-  ConstructImageBuffer((struct Data_ConstructImageBuffer_arg0 *)(arg0->padding_233c + 0x28));
-  ConstructSceneControlBase((struct Data_ConstructSceneControlBase_arg0 *)(arg0->padding_233c + 0x50));
-  InitMessageWindow((struct Data_InitMessageWindow_arg0 *)(arg0->padding_23e7 + 1));
-  arg0->field_110 = 0;
-  arg0->field_114 = 0;
-  arg0->field_118 = 0;
-  arg0->field_11c = 0;
-  arg0->field_130 = 0;
-  arg0->field_132 = 0;
-  arg0->field_134 = 0;
-  arg0->field_136 = 0;
-  arg0->field_138 = 0;
-  arg0->field_13a = 0;
-  arg0->field_13c = 0;
-  arg0->field_13e = 0;
-  arg0->field_140 = 0;
-  arg0->field_144 = 0;
-  arg0->field_148 = 0;
-  arg0->field_14c = 0;
-  arg0->field_150 = 0;
-  pDVar2 = arg0;
-  if (arg0 != (struct Data_ConstructSceneBaseControls_arg0 *)0x0) {
-    pDVar2 = (struct Data_ConstructSceneBaseControls_arg0 *)&arg0->field_38;
-  }
-  arg0->field_154 = (uint)pDVar2;
-  *reinterpret_cast<Callback *>(&(arg0->field_160)) = 0;
-  *reinterpret_cast<Callback *>(&(arg0->field_168)) = 0;
-  *reinterpret_cast<Callback *>(&(arg0->field_170)) = 0;
-  *reinterpret_cast<Callback *>(&(arg0->field_178)) = 0;
-  *reinterpret_cast<Callback *>(&(arg0->field_180)) = 0;
-  *reinterpret_cast<Callback *>(&(arg0->field_188)) = 0;
-  arg0->field_196 = 0xc;
-  arg0->field_194 = 0xb;
-  arg0->field_198 = '\x01';
-  arg0->field_22e0 = 0;
-  arg0->field_2338 = 0;
-  arg0->field_23c8 = 0;
-  arg0->field_23cc = 0;
-  arg0->field_23d0 = 0;
-  arg0->field_23d4 = 0;
-  arg0->field_23d8 = 0;
-  arg0->field_23dc = 2;
-  arg0->field_23e0 = 2;
-  arg0->field_23e4 = '\x0e';
-  arg0->field_23e5 = '\x01';
-  arg0->field_23e6 = '\x01';
-  arg0->field_24c0 = 0;
-  arg0->field_24c4 = '\0';
-  arg0->field_24c5 = '\0';
-  return arg0;
-}
+  u32 vtable;
+  SceneBase *control;
 
+  ConstructStreamBaseVirtual(scene, vtables->streamBase);
+  ConstructMenuControlBase((int)&scene->control);
+  vtable = vtables->scene;
+  scene->vtable = (void *)vtable;
+  // the virtual base's vtable pointer, at the offset in vtable[-3]
+  *(u32 *)((u8 *)scene + *(int *)(vtable - 0xc)) = vtables->virtualBase;
+  scene->control.vtable = target_020c19f8;
+  InitSoundHandle(scene->sounds[0]);
+  InitSoundHandle(scene->sounds[1]);
+  ConstructMenuControlBaseB(&scene->promptList);
+  ConstructWidgetList_02011758(&scene->promptButtons[0]);
+  ConstructWidgetList_02011758(&scene->promptButtons[1]);
+  ConstructWidgetList_02011758(&scene->promptButtons[2]);
+  ConstructWidgetList_02011758(&scene->promptButtons[3]);
+  ConstructWidgetList_02011758(&scene->promptButtons[4]);
+  ConstructWidgetList_02011758(&scene->promptButtons[5]);
+  ConstructWidgetList_02011758(&scene->promptButtons[6]);
+  ConstructWidget_0200dcd0(&scene->widgets[0]);
+  ConstructWidget_0200dcd0(&scene->widgets[1]);
+  ConstructWidget_0200dcd0(&scene->widgets[2]);
+  ConstructPanel(scene->panel);
+  InitAudioStreamFields(scene->audioStream);
+  ConstructImageBuffer(&scene->barImages[0]);
+  ConstructImageBuffer(&scene->barImages[1]);
+  ConstructSceneControlBase(scene->barTilemap);
+  InitMessageWindow(scene->messageWindow);
+  scene->sprites.files[0] = 0;
+  scene->sprites.files[1] = 0;
+  scene->sprites.palette = 0;
+  scene->sprites.characters = 0;
+  scene->promptX = 0;
+  scene->promptY = 0;
+  scene->promptWidth = 0;
+  scene->promptHeight = 0;
+  scene->textX = 0;
+  scene->textY = 0;
+  scene->textWidth = 0;
+  scene->textHeight = 0;
+  scene->promptTiles = 0;
+  scene->promptMessage = 0;
+  scene->textFirstTile = 0;
+  scene->textTop = 0;
+  scene->promptControl = 0;
+  // the implicit conversion to the control base: null stays null
+  control = scene;
+  if (scene != 0) {
+    control = (SceneBase *)&scene->control;
+  }
+  scene->receiver = control;
+  CLEAR_CALLBACK(scene->onFirst);
+  CLEAR_CALLBACK(scene->onSecond);
+  CLEAR_CALLBACK(scene->onThird);
+  CLEAR_CALLBACK(scene->onOpen);
+  CLEAR_CALLBACK(scene->confirmFirst);
+  CLEAR_CALLBACK(scene->confirmOther);
+  scene->closeSound = 12;
+  scene->openSound = 11;
+  scene->unknown198 = 1;
+  scene->paletteCycleTime = 0;
+  scene->unknown2338 = 0;
+  scene->barMessage = 0;
+  scene->barShownMessage = 0;
+  scene->barDefaultMessage = 0;
+  scene->barPendingMessage = 0;
+  scene->barText = 0;
+  scene->unknown23DC = 2;
+  scene->unknown23E0 = 2;
+  scene->unknown23E4 = 14;
+  scene->barAlternate = 1;
+  scene->unknown23E6 = 1;
+  scene->unknown24C0 = 0;
+  scene->unknown24C4 = 0;
+  scene->unknown24C5 = 0;
+  return scene;
+}

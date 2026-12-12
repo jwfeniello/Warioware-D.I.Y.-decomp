@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupScenePrompt_021e9930 ov005_021e9930_usa_SetupScenePrompt
+#define gNoCallback target_020bfc00
 #define ExpandTextMarkers target_0200c084
 #define SetMessageArg target_0200c250
 #define ShowTransferMenuPrompt target_021fcb2c
@@ -26,8 +27,8 @@ extern "C" void SetupScenePrompt_021e9930(u8 *editor) {
     MemberCallbackRecord pos0;
     pos0 = target_02204fa0[409];
     pos0.encodedThisAdjustment -= 112;
-    ConfigurePromptActions_02038290(editor, editor + 0x28610, pos0, target_020bfc00,
-                    target_020bfc00, target_020bfc00, target_020bfc00);
+    ConfigurePromptActions_02038290(editor, editor + 0x28610, pos0, gNoCallback,
+                    gNoCallback, gNoCallback, gNoCallback);
     *(int *)(editor + 0x2534) = 0;
   }
 }

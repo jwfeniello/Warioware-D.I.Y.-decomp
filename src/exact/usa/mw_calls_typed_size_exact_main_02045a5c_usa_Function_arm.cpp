@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FillScenePanelCanvasRows main_02045a5c_usa_Function
-#define FillCanvasRowWithColor target_01ff83b0
+#define FillCanvasRange target_01ff83b0
 #define CopyClampedBufferRange target_01ff8488
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define CopyTileRowsAndClearPadding target_02043444
 #define MirrorSpriteTiles target_020434c4
 #define GetSpriteTileNumber target_0200aa84
@@ -18,8 +18,8 @@ typedef void (*BlitFn)(void *, void *, int, int, int, int, int, u32);
 
 extern "C" {
 void CopyClampedBufferRange(void *, int, void *, int, void *);
-void FillBufferRange(void *, int);
-void FillCanvasRowWithColor(void *, int, int, int);
+void FillCanvas(void *, int);
+void FillCanvasRange(void *, int, int, int);
 void CopyTileRowsAndClearPadding(void *, void *, int, int, int, int, int, u32);
 void MirrorSpriteTiles(void *, void *, int, int, int, int, int, u32);
 int GetSpriteTileNumber(void *);
@@ -36,14 +36,14 @@ void FillScenePanelCanvasRows(u8 *obj, int dir, u32 n) {
     int i;
     if (dir == 0) {
       for (int j = 2; (int)n - 1 < j * 8; j--)
-        FillCanvasRowWithColor(obj + 0x100, j << 10, 0, 0x400);
+        FillCanvasRange(obj + 0x100, j << 10, 0, 0x400);
       a2 = 0;
       a3 = TILE_OFS((int)n - 1);
       a4 = TILE_OFS((int)n - 2);
       fn = CopyTileRowsAndClearPadding;
     } else {
       for (int j = 0; (int)n - 1 < (2 - j) * 8; j++)
-        FillCanvasRowWithColor(obj + 0x100, j << 10, 0, 0x400);
+        FillCanvasRange(obj + 0x100, j << 10, 0, 0x400);
       a2 = TILE_OFS(0x18 - (int)n);
       a3 = 0x8e0;
       a4 = TILE_OFS(0x18 - ((int)n - 1));
@@ -58,7 +58,7 @@ void FillScenePanelCanvasRows(u8 *obj, int dir, u32 n) {
       a4 += 0x100;
     }
   } else {
-    FillBufferRange(obj + 0x100, 0);
+    FillCanvas(obj + 0x100, 0);
   }
   u8 *d = PTR(obj, 0x104);
   UploadSpriteTilesToVram(0x28, d, GetSpriteTileNumber(obj + 0x700) << 7, PTR(obj, 0x108), 0);

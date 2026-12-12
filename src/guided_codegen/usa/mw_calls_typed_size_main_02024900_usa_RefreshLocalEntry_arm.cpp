@@ -5,7 +5,7 @@
 #define GetNetworkStatusFlags target_020249b4
 #define AreEntriesEquivalent target_02024aec
 #define ResetWorkerEntry target_02024eac
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 /* NAMES END */
 struct Entry {
   unsigned data[3];
@@ -34,7 +34,7 @@ int GetNetworkStatusFlags(Entry *);
 int AreEntriesEquivalent(void *, Entry *, Entry *);
 void ResetWorkerEntry(Book *, unsigned),
     MemCopyAsm(void *, void *, unsigned),
-    MemFill32_0209561c(void *, int, unsigned);
+    MI_CpuFill8(void *, int, unsigned);
 }
 extern "C" {
 unsigned long long target_02245694(void *);

@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseSceneWidgetPulse ov016_021e1d6c_usa_CloseSceneWidgetPulse
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define StartWidgetMotion target_0200d78c
 #define RestartControlAnimation target_0200f274
 #define AnimateSceneWidgetExit target_021e2d30
@@ -14,8 +16,8 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021e53f0[], target_020bfc00;
-extern int target_020c94f4[];
+extern MemberCallbackRecord target_021e53f0[], gNoCallback;
+extern int gScreens[];
 extern u8 target_021a0b48[], target_0219f010[];
 void SetWidgetListVisibility(u8 *, int), SaveWidgetPositionAndReset(u8 *),
     SetControlVisibility(u8 *, int), UpdateAnimationTimer(u8 *),
@@ -28,17 +30,17 @@ void AnimateSceneWidgetExit(u8 *, u8 *), ShowNextWidgetPair(u8 *, u8 *);
 }
 
 extern "C" void CloseSceneWidgetPulse(u8 *s, u8 *widget) {
-  ((volatile int *)target_020c94f4)[78] =
-      (((volatile int *)target_020c94f4)[78] | 1) & ~4;
+  ((volatile int *)gScreens)[78] =
+      (((volatile int *)gScreens)[78] | 1) & ~4;
   {
-    int fn = ((volatile int *)&target_020bfc00)[0],
-        adj = ((volatile int *)&target_020bfc00)[1];
+    int fn = ((volatile int *)&gNoCallback)[0],
+        adj = ((volatile int *)&gNoCallback)[1];
     ((int *)(widget + 92))[0] = fn;
     ((int *)(widget + 92))[1] = adj;
   }
   {
-    int fn = ((volatile int *)&target_020bfc00)[0],
-        adj = ((volatile int *)&target_020bfc00)[1];
+    int fn = ((volatile int *)&gNoCallback)[0],
+        adj = ((volatile int *)&gNoCallback)[1];
     ((int *)(widget + 180))[0] = fn;
     ((int *)(widget + 180))[1] = adj;
   }

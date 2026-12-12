@@ -1,6 +1,6 @@
 ﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EncodeBase64 ov030_0221405c_usa_EncodeBase64
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 #define MemCopyAsm target_020956d8
 /* NAMES END */
 typedef unsigned char u8;
@@ -10,7 +10,7 @@ typedef signed char s8;
 
 extern "C" {
 extern s8 *target_0224f9e0;
-void MemFill32_0209561c(void *, int, unsigned);
+void MI_CpuFill8(void *, int, unsigned);
 void MemCopyAsm(const void *, void *, unsigned);
 }
 
@@ -31,7 +31,7 @@ extern "C" int EncodeBase64(const u8 *src, unsigned len, u8 *dst, unsigned dstSi
         chars = bits / 6 + ((bits % 6) ? 1 : 0);
         if (remain >= 3)
             remain = 3;
-        MemFill32_0209561c(buf, 0, 3);
+        MI_CpuFill8(buf, 0, 3);
         MemCopyAsm(src, buf, remain);
         out[0] = target_0224f9e0[buf[0] >> 2];
         if (chars < 2)

@@ -6,27 +6,26 @@
 #define LoadFile target_02001304
 /* NAMES END */
 typedef unsigned char u8;
-struct Resource {
-  void *data;
-  int size;
-};
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern char target_022054d4[];
-extern const char *target_0220313c[][3];
+extern char target_022054d4[]; /* passed to LoadTwoResources */
+extern const char *target_0220313c[][3]; /* font file names per font set */
 void LoadTwoResources(const char *), FreeHeapLocked(void *),
-    NNS_G2dFontInitAuto(Resource *, void *);
+    NNS_G2dFontInitAuto(GraphicsFont *, void *);
 void *LoadFile(const char *, int);
 }
 
-struct Scene{u8 pad[0x24f8];void*slots[3];Resource res[3];u8 pad2[0x1de34-0x2504-24];int set;};
-extern "C" void LoadGraphicsEditorResourceSet(Scene *scene) {
+/* Loads the three fonts of the current font set: for each, frees the old
+ * file, loads target_0220313c[fontSet][i] and initialises the font on it. */
+extern "C" void LoadGraphicsEditorResourceSet(GraphicsEditor *editor) {
   LoadTwoResources(target_022054d4);
   for (int i = 0; i < 3; ++i) {
-    if (scene->slots[i]) {
-      FreeHeapLocked(scene->slots[i]);
-      scene->slots[i] = 0;
+    if (editor->fontFiles[i]) {
+      FreeHeapLocked(editor->fontFiles[i]);
+      editor->fontFiles[i] = 0;
     }
-    scene->slots[i] = LoadFile(target_0220313c[scene->set][i], 0);
-    NNS_G2dFontInitAuto(&scene->res[i], scene->slots[i]);
+    editor->fontFiles[i] = LoadFile(target_0220313c[editor->fontSet][i], 0);
+    NNS_G2dFontInitAuto(&editor->fonts[i], editor->fontFiles[i]);
   }
 }

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TestMicrogameObjectOverlap itcm_01ff97f0_usa_TestMicrogameObjectOverlap
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 /* NAMES END */
 // Pixel-exact collision test between two microgame objects.
 //
@@ -12,8 +12,8 @@
 #include "wwdiy/microgame.h"
 
 // Size class of an object (0 = 16x16 ... 3 = 64x64), from the microgame data.
-extern "C" int GetObjectAnimationByte(u8 *game, int objectIndex);
-#define GetObjectSizeClass GetObjectAnimationByte
+extern "C" int GetObjectSize(u8 *game, int objectIndex);
+#define GetObjectSizeClass GetObjectSize
 
 // Converts a 20.12 fixed-point position to whole pixels.
 static inline int pixel(int position) {

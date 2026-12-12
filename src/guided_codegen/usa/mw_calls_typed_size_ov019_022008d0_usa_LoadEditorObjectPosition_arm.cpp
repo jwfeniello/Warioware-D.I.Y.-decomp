@@ -4,285 +4,240 @@
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
 #define SetControlVisibility target_0200ea20
-#define SetEditorControlByIndex target_02206510
+#define GetObjectSize target_02030fec
 #define SetEntryAnimation target_02011960
+#define SetEditorObjectPositionClamped target_021fb9cc
 #define ClearFlagAndRefresh_0200d49c target_0200d49c
-#define GetObjectAnimationByte target_02030fec
+#define IsObjectInFrontOf target_02031b7c
 #define gMessageBank target_021a2760
+#define gNoCallback target_020bfc00
+#define GetMessageString target_0200c3cc
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define DrawEditorPromptBackground target_02038ca0
 #define ResetEditorPanelControlVisibility target_021fc9c0
-#define GetMessageString target_0200c3cc
 #define RestartMicrogameRuntime target_01ff9d5c
-#define ConfigureEditorCursor target_02203a44
+#define ShowSetupStagePreview target_02203a44
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define LoadEditorRegionTilemap_021f81ac target_021f81ac
 #define SetObjectAnimationPreviewParams target_02032f98
 #define UpdateEditorObjectAnimationRecord target_02032fd8
-#define SetEditorObjectPositionClamped target_021fb9cc
-#define CheckObjectOrder target_02031b7c
-#define GetAbsoluteX target_0200eed4
-#define IsObjectRuleSlotUsed target_02030a34
-#define IsSceneEnabled target_02039dbc
-#define SetEditorInputMode1 target_022043bc
-#define MoveControlToControl target_0200ef78
-#define ShowSlidingEditorControl_02203498 target_02203498
-#define ShowEditorCursorWidget target_02203568
-#define SetAnimationActive target_0200ee2c
-#define SeekControlAnimationToEnd target_0200e360
-#define LoadEditorBackgrounds target_021f168c
-#define ApplySpriteIfEnabled target_02005b84
-#define DrawMenuRowMessages_021f6a54 target_021f6a54
-#define LoadEditorToolbarTilesTop target_021f72fc
-#define LoadEditorRowTilesNext target_021f7370
-#define LoadEditorModePanelTilemapA target_021f7d38
-#define RefreshObjectSlotEditButtons target_021fab54
-#define RefreshObjectAnimationSlotPreviews target_021f8e24
-#define RefreshEditorRangeControls target_021fb614
-#define PositionEditorList target_02203818
-#define LoadEditorFrameTilemap target_021f80b0
-#define GetObjectAnimationByte15 target_020310a4
-#define ActivateEditorPanel_02203dd0 target_02203dd0
-#define DrawObjectAnimationName target_021f1790
-#define DrawMenuLabels_021f6f14 target_021f6f14
-#define LoadEditorOptionTilemap_021f80f8 target_021f80f8
-#define RefreshAnimationFrameControls target_021f9654
-#define StartEditorObjectMotionPreview target_021f908c
-#define UpdateRegionPopupButtons target_021fc8a0
-#define DrawEditorRegionPreviewBox target_022018bc
 /* NAMES END */
 typedef unsigned char u8;
-extern "C" {
-extern u8 *target_021cb850;
-int ReadRuleBits(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
-    ReadSignedRuleBits(u8 *, int, int), GetAbsoluteX(u8 *),
-    IsObjectRuleSlotUsed(u8 *, int, int), IsSceneEnabled();
-void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
-    MoveControlToControl(u8 *, u8 *), ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int),
-    ShowEditorCursorWidget(u8 *), SetAnimationActive(u8 *, int), SeekControlAnimationToEnd(u8 *),
-    LoadEditorBackgrounds(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
-    DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
-    LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
-}
-extern "C" {
-extern u8 target_021cad24[], gMessageBank[];
-void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
-    PositionEditorList(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
-    ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
-int GetMessageString(u8 *, int), SetEditorControlByIndex(u8 *, int, int, int);
-}
-extern "C" {
-int GetObjectAnimationByte15(u8 *, int, int);
-void ActivateEditorPanel_02203dd0(u8 *), DrawObjectAnimationName(u8 *, int, int),
-    DrawMenuLabels_021f6f14(u8 *), LoadEditorOptionTilemap_021f80f8(u8 *), RefreshAnimationFrameControls(u8 *);
-}
-struct OptionFlag {
-  unsigned char set : 1;
-};
-extern "C" {
-void RestartMicrogameRuntime(u8 *), StartEditorObjectMotionPreview(u8 *), ConfigureEditorCursor(u8 *),
-    UpdateRegionPopupButtons(u8 *), GetSpriteTileOffsetForEngine(u8 *), LoadEditorRegionTilemap_021f81ac(u8 *, int),
-    DrawEditorRegionPreviewBox(u8 *);
-}
 #include "src/guided_codegen/usa/member_callback.h"
-struct ToolFlags {
-  unsigned char a : 3, active : 1;
-};
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
-void SetObjectAnimationPreviewParams(u8 *, u8 *, int, int, int),
-    UpdateEditorObjectAnimationRecord(u8 *, u8 *, int), SetEntryAnimation(u8 *, int, int),
-    SetEditorObjectPositionClamped(u8 *, int, int, int), ClearFlagAndRefresh_0200d49c(u8 *);
-int CheckObjectOrder(u8 *, int, int), GetObjectAnimationByte(u8 *, int);
+extern u8 *target_021cb850;  /* CurrentGame: the game being edited */
+extern u8 gMessageBank[];
+extern MemberCallbackRecord gNoCallback;  /* the empty callback */
+int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
+    ReadSignedRuleBits(const void *bits, int start, int width), GetMessageString(u8 *, int),
+    /* Probably IsRuleItemLocked (renames file): 1 when the item may not be edited. */
+    target_02206510(MicrogameEditor *, int object, int rule, int item);
+void SetControlVisibility(void *, int),
+    ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    ResetEditorPanelControlVisibility(MicrogameEditor *);
+void RestartMicrogameRuntime(MicrogameRuntime *), ShowSetupStagePreview(MicrogameEditor *),
+    GetSpriteTileOffsetForEngine(u8 *tileGraphic),
+    LoadEditorRegionTilemap_021f81ac(MicrogameEditor *, int);
+void SetObjectAnimationPreviewParams(EditorSprite *, u8 *game, int object, int art, int),
+    UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
+    SetEntryAnimation(EditorControl *, int, int),
+    SetEditorObjectPositionClamped(MicrogameEditor *, int x, int y, int sound),
+    ClearFlagAndRefresh_0200d49c(u8 *animation);
+/* GetObjectSize: the object's size n, (n + 1) * 16 pixels. */
+int IsObjectInFrontOf(u8 *game, int object, int other), GetObjectSize(u8 *game, int object);
 }
+/* EditorControl.inputFlags bit 0 (CONTROL_ENABLED) as a bit-field. */
+struct EnabledBit {
+  unsigned char enabled : 1;
+};
+/* EditorControl.flags bit 3 (CONTROL_VISIBLE) as a bit-field. */
+struct VisibleBit {
+  unsigned char a : 3, visible : 1;
+};
 
-extern "C" void LoadEditorObjectPosition(u8 *s,
-                                                            int refresh) {
-  *(u8 **)(s + 0x2b9a0) = s + 0x5ed08;
-  RestartMicrogameRuntime(s + 0x2b99c);
-  if (!refresh && (s[0x2b7f0] || s[0x2b7f2])) {
-    switch ((*(int *)(s + 177968))) {
+#define TOOLBAR(i) controls2AC8[i]
+/* SavedObject bytes 0x85 and 0x86 (unknown85/86 in wwdiy/microgame.h),
+ * read signed: probably the object's default start position as an offset
+ * from (96, 64). */
+#define OBJECT_START_X(game, object) \
+  (*(signed char *)(((game) + (object) * GAME_OBJECT_RECORD_SIZE) + (GAME_OBJECT_RECORDS + 0x85)))
+#define OBJECT_START_Y(game, object) \
+  (*(signed char *)(((game) + (object) * GAME_OBJECT_RECORD_SIZE) + (GAME_OBJECT_RECORDS + 0x86)))
+#define AREA_CENTRE_X 96
+#define AREA_CENTRE_Y 64
+#define AREA_ORIGIN 32
+/* Positions of the action being edited (bit start, width; signed). */
+#define ACTION(editor) (&(editor)->editingRule.actions[(editor)->actionIndex])
+
+/* Opens the position set-up (positionPanel) of states 8 and 11 (start
+ * position), 34, 36, 38, 44, 47 and 54. Makes ruleDisplay the runtime's
+ * display and restarts the runtime. The position (areaLeft, areaTop)
+ * starts, for a new rule or changed action unless `refresh` is set, at
+ * the object's current position (states 34, 44; 38 when action bits 8-9
+ * are 0, else the stored point at bits 16/26), at (96, 64) + the
+ * object's default offset (state 8) or at (96, 64); otherwise it is read
+ * from the action (bits 17/27, 22/32, 16/26, 38/48 or 12/22 by state).
+ * Clears pad2B828 and slides the panel in. positionSprite shows the object
+ * with previewArt at the position + 32 (its callback74 cleared). In
+ * states 11, 47, 36 and 54 the position is relative to another object
+ * (action bits 13-16, 18-21, 12-15, 8-11): referenceSprite shows that object
+ * (layer 2 when IsObjectInFrontOf(object, other), else 1) and
+ * positionControls[1] its size; otherwise both are hidden. positionControls[2]
+ * shows the object's size at the position. Moves the object there
+ * (SetEditorObjectPositionClamped) and, relative to another object, puts
+ * its ruleDisplay sprite at that object's sprite + position - (96, 64).
+ * Draws the state's title prompt on images[1], enables toolbar [9] and
+ * [11] and disables [10] and [12], and gives positionSprite and
+ * positionControls[0] CONTROL_BUSY when the item is locked. */
+extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
+  editor->runtime.display = (Display *)&editor->ruleDisplay;
+  RestartMicrogameRuntime(&editor->runtime);
+  if (!refresh && (editor->newRule || editor->actionChanged)) {
+    switch (editor->state.current) {
     case 34:
     case 44:
-      (*(short *)(s + 0x2b82e)) =
-          *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178676) / 4096;
-      (*(short *)(s + 0x2b830)) =
-          *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178680) / 4096;
+      editor->areaLeft = editor->runtime.objects[editor->object].x / 4096;
+      editor->areaTop = editor->runtime.objects[editor->object].y / 4096;
       break;
     case 38:
-      switch (ClampUnsigned_021e389c(
-          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 8, 2), 0,
-          1)) {
+      switch (ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 8, 2), 0, 1)) {
       case 0:
-        (*(short *)(s + 0x2b82e)) =
-            *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178676) / 4096;
-        (*(short *)(s + 0x2b830)) =
-            *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178680) / 4096;
+        editor->areaLeft = editor->runtime.objects[editor->object].x / 4096;
+        editor->areaTop = editor->runtime.objects[editor->object].y / 4096;
         break;
       case 1:
-        (*(short *)(s + 0x2b82e)) =
-            ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 16, 10);
-        (*(short *)(s + 0x2b830)) =
-            ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 26, 10);
+        editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 16, 10);
+        editor->areaTop = ReadSignedRuleBits(ACTION(editor), 26, 10);
         break;
       }
       break;
     case 8:
-      (*(short *)(s + 0x2b82e)) =
-          96 +
-          *(signed char *)((target_021cb850 + (*(int *)(s + 178024)) * 136) +
-                           0xb189);
-      (*(short *)(s + 0x2b830)) =
-          64 +
-          *(signed char *)((target_021cb850 + (*(int *)(s + 178024)) * 136) +
-                           0xb18a);
+      editor->areaLeft = AREA_CENTRE_X + OBJECT_START_X(target_021cb850, editor->object);
+      editor->areaTop = AREA_CENTRE_Y + OBJECT_START_Y(target_021cb850, editor->object);
       break;
     default:
-      (*(short *)(s + 0x2b82e)) = 96;
-      (*(short *)(s + 0x2b830)) = 64;
+      editor->areaLeft = AREA_CENTRE_X;
+      editor->areaTop = AREA_CENTRE_Y;
       break;
     }
   } else {
-    switch ((*(int *)(s + 177968))) {
+    switch (editor->state.current) {
     case 8:
     case 11:
-      (*(short *)(s + 0x2b82e)) =
-          ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 17, 10);
-      (*(short *)(s + 0x2b830)) =
-          ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 27, 10);
+      editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 17, 10);
+      editor->areaTop = ReadSignedRuleBits(ACTION(editor), 27, 10);
       break;
     case 44:
     case 47:
-      (*(short *)(s + 0x2b82e)) =
-          ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 22, 10);
-      (*(short *)(s + 0x2b830)) =
-          ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 32, 10);
+      editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 22, 10);
+      editor->areaTop = ReadSignedRuleBits(ACTION(editor), 32, 10);
       break;
     case 34:
     case 36:
-      (*(short *)(s + 0x2b82e)) =
-          ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 16, 10);
-      (*(short *)(s + 0x2b830)) =
-          ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 26, 10);
+      editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 16, 10);
+      editor->areaTop = ReadSignedRuleBits(ACTION(editor), 26, 10);
       break;
     case 38:
-      (*(short *)(s + 0x2b82e)) =
-          ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 38, 10);
-      (*(short *)(s + 0x2b830)) =
-          ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 48, 10);
+      editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 38, 10);
+      editor->areaTop = ReadSignedRuleBits(ACTION(editor), 48, 10);
       break;
     case 54:
-      (*(short *)(s + 0x2b82e)) =
-          ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 12, 10);
-      (*(short *)(s + 0x2b830)) =
-          ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 22, 10);
+      editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 12, 10);
+      editor->areaTop = ReadSignedRuleBits(ACTION(editor), 22, 10);
       break;
     }
   }
-  (*(int *)(s + 178216)) = 0;
-  ShowSlidingEditorControl_022032e4(s, s + 0x1ede8, refresh, 1);
-  u8 *widget = s + 0x1f310;
-  short px = (*(short *)(s + 0x2b82e)) + 32,
-        py = (*(short *)(s + 0x2b830)) + 32;
-  int object;
-  u8 **const model = &target_021cb850;
-  *(MemberCallbackRecord *)(s + 0x1f384) = target_020bfc00;
-  SetObjectAnimationPreviewParams(widget, (*model), (*(int *)(s + 178024)),
-                  (*(int *)(s + 178164)), 0);
-  *(short *)(s + 0x1f324) = px;
-  *(short *)(s + 0x1f326) = py;
-  SetControlVisibility(s + 0x1f428, 0);
-  object = -1;
-  switch ((*(int *)(s + 177968))) {
+  editor->pad2B828 = 0;
+  ShowSlidingEditorControl_022032e4(editor, &editor->positionPanel, refresh, 1);
+  EditorSprite *sprite = &editor->positionSprite;
+  short x = editor->areaLeft + AREA_ORIGIN,
+        y = editor->areaTop + AREA_ORIGIN;
+  int other;
+  u8 **const game = &target_021cb850;
+  *(MemberCallbackRecord *)&editor->positionSprite.callback74 = gNoCallback;
+  SetObjectAnimationPreviewParams(sprite, (*game), editor->object, editor->previewArt, 0);
+  editor->positionSprite.x = x;
+  editor->positionSprite.y = y;
+  SetControlVisibility(&editor->referenceSprite, 0);
+  other = -1;
+  switch (editor->state.current) {
   case 11:
-    object = ClampUnsigned_021e389c(
-        ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 13, 4), 0,
-        14);
+    other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 13, 4), 0, 14);
     break;
   case 47:
-    object = ClampUnsigned_021e389c(
-        ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 18, 4), 0,
-        14);
+    other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 18, 4), 0, 14);
     break;
   case 36:
-    object = ClampUnsigned_021e389c(
-        ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 12, 4), 0,
-        14);
+    other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 12, 4), 0, 14);
     break;
   case 54:
-    object = ClampUnsigned_021e389c(
-        ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 8, 4), 0,
-        14);
+    other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 8, 4), 0, 14);
     break;
   }
-  SetControlVisibility(s + 0x1f030, 0);
-  if (object != -1) {
-    SetControlVisibility(s + 0x1f428, 1);
-    UpdateEditorObjectAnimationRecord(s + 0x1f428, (*model), object);
-    *(short *)(s + 0x1f4fc) =
-        CheckObjectOrder((*model), (*(int *)(s + 178024)), object) ? 2 : 1;
-    SetControlVisibility(s + 0x1f030, 1);
-    SetEntryAnimation(s + 0x1f030, 0, GetObjectAnimationByte((*model), object));
+  SetControlVisibility(&editor->positionControls[1], 0);
+  if (other != -1) {
+    SetControlVisibility(&editor->referenceSprite, 1);
+    UpdateEditorObjectAnimationRecord(&editor->referenceSprite, (*game), other);
+    editor->referenceSprite.layer = IsObjectInFrontOf((*game), editor->object, other) ? 2 : 1;
+    SetControlVisibility(&editor->positionControls[1], 1);
+    SetEntryAnimation(&editor->positionControls[1], 0, GetObjectSize((*game), other));
   }
-  SetEntryAnimation(s + 0x1f1a0, 0,
-                  GetObjectAnimationByte((*model), (*(int *)(s + 178024))));
-  *(short *)(s + 0x1f1b4) = px;
-  *(short *)(s + 0x1f1b6) = py;
-  SetEditorObjectPositionClamped(s, (*(short *)(s + 0x2b82e)), (*(short *)(s + 0x2b830)), 0);
-  if (object != -1) {
-    u8 *table = s + 0x5ed20;
-    u8 *src = table + *(int *)(s + 0x1f508) * 280;
-    int ax = px + *(short *)(src + 20);
-    int ay = py + *(short *)(src + 22);
-    u8 *dst = table + (*(int *)(s + 178024)) * 280;
-    *(short *)(dst + 20) = ax - 128;
-    *(short *)(dst + 22) = ay - 96;
+  SetEntryAnimation(&editor->positionControls[2], 0, GetObjectSize((*game), editor->object));
+  editor->positionControls[2].x = x;
+  editor->positionControls[2].y = y;
+  SetEditorObjectPositionClamped(editor, editor->areaLeft, editor->areaTop, 0);
+  if (other != -1) {
+    EditorSprite *sprites = editor->ruleDisplay.sprites;
+    EditorSprite *reference = &sprites[editor->referenceSprite.object];
+    int screenX = x + reference->x;
+    int screenY = y + reference->y;
+    EditorSprite *moved = &sprites[editor->object];
+    moved->x = screenX - 128;
+    moved->y = screenY - 96;
   }
-  ConfigureEditorCursor(s);
-  int msg;
-  switch ((*(int *)(s + 177968))) {
+  ShowSetupStagePreview(editor);
+  int title;
+  switch (editor->state.current) {
   case 44:
-    msg = 1310820;
+    title = 0x140064;
     break;
   case 47:
-    msg = 1310818;
+    title = 0x140062;
     break;
   case 34:
-    msg = 1310829;
+    title = 0x14006D;
     break;
   case 36:
-    msg = 1310828;
+    title = 0x14006C;
     break;
   case 38:
-    msg = 1310824;
+    title = 0x140068;
     break;
   case 54:
-    msg = 1310814;
+    title = 0x14005E;
     break;
   default:
-    msg = 0x140095;
+    title = 0x140095;
     break;
   }
-  DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(gMessageBank, msg));
-  ResetEditorPanelControlVisibility(s);
-  ((OptionFlag *)(s + 14308))->set = 1;
-  ((OptionFlag *)(s + 15044))->set = 1;
-  ((OptionFlag *)(s + 14676))->set = 0;
-  ((OptionFlag *)(s + 15412))->set = 0;
-  ClearFlagAndRefresh_0200d49c(s + 0x394c);
-  ClearFlagAndRefresh_0200d49c(s + 0x3c2c);
-  GetSpriteTileOffsetForEngine(s + 0x2b978);
-  LoadEditorRegionTilemap_021f81ac(s, !((ToolFlags *)(s + 0x1f448))->active);
+  DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, title));
+  ResetEditorPanelControlVisibility(editor);
+  ((EnabledBit *)&editor->TOOLBAR(9).inputFlags)->enabled = 1;
+  ((EnabledBit *)&editor->TOOLBAR(11).inputFlags)->enabled = 1;
+  ((EnabledBit *)&editor->TOOLBAR(10).inputFlags)->enabled = 0;
+  ((EnabledBit *)&editor->TOOLBAR(12).inputFlags)->enabled = 0;
+  ClearFlagAndRefresh_0200d49c(editor->TOOLBAR(10).animation);
+  ClearFlagAndRefresh_0200d49c(editor->TOOLBAR(12).animation);
+  GetSpriteTileOffsetForEngine(editor->tileGraphics[0]);
+  LoadEditorRegionTilemap_021f81ac(editor, !((VisibleBit *)&editor->referenceSprite.flags)->visible);
   {
-    int active =
-        SetEditorControlByIndex(s, (*(int *)(s + 178024)), (*(int *)(s + 178028)),
-                        (*(int *)(s + 178184)));
-    s[127792] = (s[127792] & ~128) | ((active & 1) << 7);
+    int locked = target_02206510(editor, editor->object, editor->rule, editor->item);
+    editor->positionSprite.flags = (editor->positionSprite.flags & ~CONTROL_BUSY) | ((locked & 1) << 7);
   }
   {
-    int active =
-        SetEditorControlByIndex(s, (*(int *)(s + 178024)), (*(int *)(s + 178028)),
-                        (*(int *)(s + 178184)));
-    s[126688] = (s[126688] & ~128) | ((active & 1) << 7);
+    int locked = target_02206510(editor, editor->object, editor->rule, editor->item);
+    editor->positionControls[0].flags = (editor->positionControls[0].flags & ~CONTROL_BUSY) | ((locked & 1) << 7);
   }
 }

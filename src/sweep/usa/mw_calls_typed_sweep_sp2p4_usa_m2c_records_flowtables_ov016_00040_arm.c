@@ -2,7 +2,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawSelectedEntryMessage ov016_021e3aa0_usa_m2c_records_flowtables_sweep_sp2p4_loop1
 #define SetControlVisibility target_0200ea20
+#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
+#define gEditLock target_021a2c24
 #define GetMessageString target_0200c3cc
 #define SeekControlAnimationToEnd target_0200e360
 #define LoadTwoResources target_0200136c
@@ -35,9 +37,9 @@ struct Data_func_ov016_021e3bec_arg0 {
     u32 field_2514;
 };
 extern M2C_UNK target_021e41ec;
-extern s32 target_021a0ad0;
+extern s32 gBgLayers;
 extern s32 gMessageBank;
-extern s32 target_021a2c24;
+extern s32 gEditLock;
 extern s32 target_021a2c90;
 extern s32 target_021e6108;
 s8 * GetMessageString(M2C_UNK *, s32);
@@ -56,7 +58,7 @@ void DrawSelectedEntryMessage(struct Data_func_ov016_021e3aa0_arg0 *arg0, s32 ar
     LoadTwoResources(&target_021e6108);
     arg0->field_c6d8 = (u32) arg1;
     if ((arg1 >= 0) && (arg1 < 2)) {
-        LoadScreenTilemap(&target_021a0ad0, *(u32 *)((u8 *)&target_021e41ec + (((arg1 + 9) * 4))), 0, 0);
+        LoadScreenTilemap(&gBgLayers, *(u32 *)((u8 *)&target_021e41ec + (((arg1 + 9) * 4))), 0, 0);
         if (((u32) (arg0->padding_0[0x54C8] << 0x1C) >> 0x1F) != 0) {
             var_r4 = 1;
         } else {
@@ -75,7 +77,7 @@ void DrawSelectedEntryMessage(struct Data_func_ov016_021e3aa0_arg0 *arg0, s32 ar
         SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x348] + 0x6000), var_r1);
         if (arg0->field_c6d8 == 0) {
             var_r2 = 0x1C0006;
-        } else if (target_021a2c24 == 3) {
+        } else if (gEditLock == 3) {
             var_r2 = 0x1C0003;
         } else {
             var_r2 = 0x1C0000;

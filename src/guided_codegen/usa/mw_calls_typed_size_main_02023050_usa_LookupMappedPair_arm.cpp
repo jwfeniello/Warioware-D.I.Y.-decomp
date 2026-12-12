@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LookupMappedPair main_02023050_usa_LookupMappedPair
+#define gNoCallback target_020bfc00
 /* NAMES END */
 struct Pair {
   int first, second;
@@ -13,7 +14,7 @@ struct Map {
 };
 extern "C" {
 extern Map target_020b7a3c;
-extern Pair target_020bfc00;
+extern Pair gNoCallback;
 }
 
 extern "C" Pair LookupMappedPair(void *, int x, int y) {
@@ -23,5 +24,5 @@ extern "C" Pair LookupMappedPair(void *, int x, int y) {
       return map.entries[i].value;
     }
   }
-  return target_020bfc00;
+  return gNoCallback;
 }

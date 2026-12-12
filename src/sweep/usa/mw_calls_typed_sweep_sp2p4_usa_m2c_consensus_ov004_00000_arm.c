@@ -13,8 +13,9 @@
 #define ConstructSceneControlBase target_02008c18
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
-#define ConstructResource target_0200794c
+#define DestructPaletteResource target_0200794c
 #define ConstructWidget_0200dcd0 target_0200dcd0
+#define gSaveManager target_021a2d24
 #define GetSceneRecordProgress target_0202a4b4
 #define DestructImageBuffer target_01ff81fc
 #define DestructWidget_021df430 target_021df430
@@ -23,13 +24,13 @@
 #define DestructMenuWidget target_0203aa6c
 #define DestroySceneObject target_02045da8
 #define DestructWidget_0203a420 target_0203a420
-#define DestructSceneControlBaseMembers target_0203553c
+#define DestructSceneBase target_0203553c
 #define ConstructSceneArrays target_021de560
 #define ConstructImageBuffer target_01ff81c4
 #define ReleaseMenuSceneResources target_021e3f28
 #define ConstructWithVtable_021df3fc target_021df3fc
 #define ConstructListControl target_02011f90
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
 #define ConstructSceneMenuControls target_0203a888
 #define ConstructSceneTextWidget target_02045d24
@@ -45,7 +46,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-M2C_UNK ** ConstructResource(M2C_UNK **);
+M2C_UNK ** DestructPaletteResource(M2C_UNK **);
 M2C_UNK ** ConstructWidget_0200dcd0(M2C_UNK **);
 M2C_UNK ** DestructWidgetList_02011b80(M2C_UNK **);
 M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
@@ -56,7 +57,7 @@ extern M2C_UNK target_021eba04;
 extern M2C_UNK target_021ed46c;
 extern M2C_UNK target_021ed4cc;
 extern M2C_UNK target_021ed53c;
-extern s32 target_021a2d24;
+extern s32 gSaveManager;
 s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
 s32 DestructWidget_02012898(void *);
@@ -67,8 +68,8 @@ void * DestructImageBufferC(void *);
 void * ConstructMenuControlBaseB(void *);
 void * ConstructWidgetList_02011758(void *);
 void * ConstructListControl(void *);
-void * ConstructSceneBaseControls(void *, void *);
-void * DestructSceneControlBaseMembers(void *, void *);
+void * ConstructSceneBase(void *, void *);
+void * DestructSceneBase(void *, void *);
 void * ConstructPromptSprite(void *);
 void * ConstructSceneMenuControls(void *);
 void * ConstructSceneTextWidget(void *);
@@ -87,7 +88,7 @@ void ReleaseMenuSceneResources(void *);
 
 void * ConstructMenuListScene_021dee3c(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x23EA4);
-    ConstructSceneBaseControls(arg0, &target_021eba04);
+    ConstructSceneBase(arg0, &target_021eba04);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021ed46c;
     M2C_FIELD(arg0, M2C_UNK **, 0x23EA4) = &target_021ed53c;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021ed4cc;
@@ -151,11 +152,11 @@ void * ConstructMenuListScene_021dee3c(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2C44) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C48) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C4C) = 0;
-    M2C_FIELD(arg0, u8 *, 0x2B38) = GetSceneRecordProgress(&target_021a2d24, 0, 0);
-    M2C_FIELD(arg0, u8 *, 0x2B39) = GetSceneRecordProgress(&target_021a2d24, 0, 1);
-    M2C_FIELD(arg0, u8 *, 0x2B3A) = GetSceneRecordProgress(&target_021a2d24, 0, 2);
-    M2C_FIELD(arg0, u8 *, 0x2B3C) = GetSceneRecordProgress(&target_021a2d24, 1, 0);
-    M2C_FIELD(arg0, u8 *, 0x2B3D) = GetSceneRecordProgress(&target_021a2d24, 2, 0);
+    M2C_FIELD(arg0, u8 *, 0x2B38) = GetSceneRecordProgress(&gSaveManager, 0, 0);
+    M2C_FIELD(arg0, u8 *, 0x2B39) = GetSceneRecordProgress(&gSaveManager, 0, 1);
+    M2C_FIELD(arg0, u8 *, 0x2B3A) = GetSceneRecordProgress(&gSaveManager, 0, 2);
+    M2C_FIELD(arg0, u8 *, 0x2B3C) = GetSceneRecordProgress(&gSaveManager, 1, 0);
+    M2C_FIELD(arg0, u8 *, 0x2B3D) = GetSceneRecordProgress(&gSaveManager, 2, 0);
     M2C_FIELD(arg0, s8 *, 0x2B3B) = (s8) (M2C_FIELD(arg0, u8 *, 0x2B3A) + (M2C_FIELD(arg0, u8 *, 0x2B38) + M2C_FIELD(arg0, u8 *, 0x2B39)));
     M2C_FIELD(arg0, s8 *, 0x2B4A) = 0;
     M2C_FIELD(arg0, s32 *, 0x2B50) = 0;
@@ -212,9 +213,9 @@ void * DestructMenuListScene(void *arg0) {
     DestroySceneObject(((void *)arg0) + 0x3BB8);
     DestructWidget_0203a420(((void *)arg0) + 0x3A28);
     ConstructSceneArrays(((void *)arg0) + 0x3160);
-    ConstructResource(((void *)arg0) + 0x3154);
-    ConstructResource(((void *)arg0) + 0x3148);
-    ConstructResource(((void *)arg0) + 0x313C);
+    DestructPaletteResource(((void *)arg0) + 0x3154);
+    DestructPaletteResource(((void *)arg0) + 0x3148);
+    DestructPaletteResource(((void *)arg0) + 0x313C);
     DestructImageBuffer(((void *)arg0) + 0x3114);
     DestructImageBuffer(((void *)arg0) + 0x30EC);
     DestructImageBufferC(((void *)arg0) + 0x30D8);
@@ -230,7 +231,7 @@ void * DestructMenuListScene(void *arg0) {
     DestroyArray(((void *)arg0) + 0x2D04, 2, 0x14, DestructImageBufferC);
     DestroyArray(((void *)arg0) + 0x2CB4, 4, 0x14, DestructImageBufferC);
     DestroyArray(((void *)arg0) + 0x2C50, 5, 0x14, DestructImageBufferC);
-    DestructSceneControlBaseMembers(arg0, &target_021eba04);
+    DestructSceneBase(arg0, &target_021eba04);
     return arg0;
 }
 
@@ -283,9 +284,9 @@ void * DeletingDestructMenuListScene(void *arg0) {
     DestroySceneObject(((void *)arg0) + 0x3BB8);
     DestructWidget_0203a420(((void *)arg0) + 0x3A28);
     ConstructSceneArrays(((void *)arg0) + 0x3160);
-    ConstructResource(((void *)arg0) + 0x3154);
-    ConstructResource(((void *)arg0) + 0x3148);
-    ConstructResource(((void *)arg0) + 0x313C);
+    DestructPaletteResource(((void *)arg0) + 0x3154);
+    DestructPaletteResource(((void *)arg0) + 0x3148);
+    DestructPaletteResource(((void *)arg0) + 0x313C);
     DestructImageBuffer(((void *)arg0) + 0x3114);
     DestructImageBuffer(((void *)arg0) + 0x30EC);
     DestructImageBufferC(((void *)arg0) + 0x30D8);
@@ -301,7 +302,7 @@ void * DeletingDestructMenuListScene(void *arg0) {
     DestroyArray(((void *)arg0) + 0x2D04, 2, 0x14, DestructImageBufferC);
     DestroyArray(((void *)arg0) + 0x2CB4, 4, 0x14, DestructImageBufferC);
     DestroyArray(((void *)arg0) + 0x2C50, 5, 0x14, DestructImageBufferC);
-    DestructSceneControlBaseMembers(arg0, &target_021eba04);
+    DestructSceneBase(arg0, &target_021eba04);
     OperatorDelete_02002878(arg0);
     return arg0;
 }

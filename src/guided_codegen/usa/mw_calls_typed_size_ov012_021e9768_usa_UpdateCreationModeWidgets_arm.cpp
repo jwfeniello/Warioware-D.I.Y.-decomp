@@ -1,15 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateCreationModeWidgets ov012_021e9768_usa_UpdateCreationModeWidgets
 #define SetControlVisibility target_0200ea20
+#define gEditLock target_021a2c24
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern int target_021a2c24, target_021a2ca4;
+extern int gEditLock, target_021a2ca4;
 void SetControlVisibility(u8 *, int);
 }
 
 extern "C" void UpdateCreationModeWidgets(u8 *scene) {
-  switch (target_021a2c24) {
+  switch (gEditLock) {
   case 1:
     SetControlVisibility(scene + 12692, 0);
     SetControlVisibility(scene + 13060, 0);

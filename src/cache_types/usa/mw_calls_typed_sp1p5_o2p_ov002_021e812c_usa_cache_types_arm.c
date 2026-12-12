@@ -5,7 +5,7 @@
 #define MoveControlToControl target_0200ef78
 #define SortMenuEntriesByScore target_021eb5e4
 #define gMessageBank target_021a2760
-#define IsMenuStateIdle target_02034e88
+#define IsTutorialScriptDone target_02034e88
 #define RefreshMenuEntryTextTables target_021eb9d4
 #define GetMessageString target_0200c3cc
 #define SeekControlAnimationToEnd target_0200e360
@@ -32,7 +32,7 @@ extern s32 gMessageBank;
 extern s32 target_021a2c7c;
 extern s32 target_021a2cc0;
 extern s32 target_021a2cc4;
-s32 IsMenuStateIdle(void *);
+s32 IsTutorialScriptDone(void *);
 s32 RefreshMenuEntryTextTables(void *);
 s8 * GetMessageString(M2C_UNK *, s32);
 u32 SeekControlAnimationToEnd(void *);
@@ -85,7 +85,7 @@ void RefreshMenuEntryDisplay(void *arg0, s32 arg1, s32 arg2, s32 arg3)
   UpdateMenuEntryTabsAndPreview(arg0, 1);
   RefreshMenuEntryAndChildren(arg0, arg0 + 0x1062C);
   DrawMenuEntryDetails(arg0);
-  if (IsMenuStateIdle(&target_021cc990) == 0)
+  if (IsTutorialScriptDone(&target_021cc990) == 0)
   {
     return;
   }

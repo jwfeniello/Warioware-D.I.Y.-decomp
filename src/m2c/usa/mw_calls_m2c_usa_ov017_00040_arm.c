@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetObjectAndRefreshPanelFlipH ov017_021e98f4_usa_m2c
+#define PressFlipHorizontalButton ov017_021e98f4_usa_m2c
 #define ResetObjectAndRefreshPanel131c ov017_021e9944_usa_m2c
 #define ActivateButtonAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
@@ -21,7 +21,7 @@ void CommitCanvasRectFill();
 
 /* Button press: marks the canvas changed, finishes a pending rectangle fill
  * and mirrors the selection horizontally. */
-void ResetObjectAndRefreshPanelFlipH(GraphicsEditor *editor, s32 button) {
+void PressFlipHorizontalButton(GraphicsEditor *editor, s32 button) {
     ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
     AnimatePromptTextFromTable(editor, (void *) button, 0U, 0);
     editor->canvasChanged = 1;

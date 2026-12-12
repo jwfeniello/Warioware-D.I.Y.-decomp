@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckTransferMenuReadiness ov005_021eb4f4_usa_CheckTransferMenuReadiness
 #define SetTransferPromptCallback target_021fc004
+#define gNoCallback target_020bfc00
 #define ShowTransferMenuPrompt target_021fcb2c
 #define ClearTransferPromptIfIdle target_021fc6c4
 #define RouteTransferPrompt target_02200620
@@ -41,16 +42,16 @@ extern "C" void CheckTransferMenuReadiness(u8 *s) {
   if (ClearTransferPromptIfIdle(s) ||
       RouteTransferPrompt(s, target_02205af0, target_02204fa0[142]))
     return;
-  SetTransferPromptCallback(s, 0, target_020bfc00);
+  SetTransferPromptCallback(s, 0, gNoCallback);
   s[0x264c] &= ~128;
   if (target_021a2b90[0x1041]) {
     ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7007d), s + 0x28610,
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02204fa0[360];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
+    ConfigurePromptWindow_02038514(s, cb, gNoCallback);
   } else {
     ConfigureTransferTransition(s, target_02205ad8, 1, 1, 1);
-    SetTransferPromptCallback(s, 0, target_020bfc00);
+    SetTransferPromptCallback(s, 0, gNoCallback);
   }
 }

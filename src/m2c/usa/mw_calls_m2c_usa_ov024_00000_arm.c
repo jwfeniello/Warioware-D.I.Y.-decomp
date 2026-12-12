@@ -4,7 +4,7 @@
 #define DisplayClampedScore_021ec2bc ov024_021ec2bc_usa_m2c
 #define PlaySoundEffect1FF ov024_021ee564_usa_m2c
 #define SetHelpMessageByMode_021ec6d0 ov024_021ec6d0_usa_m2c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffectAlt target_02005bb0
 #define UpdateResultsSpriteAnimation target_021eef68
 #define GetSceneVariantSoundFlag target_021e42cc
@@ -14,7 +14,7 @@ typedef int s32;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- ApplySpriteIfEnabled();
+ PlaySoundIfEnabled();
  PlaySoundEffectAlt();
  UpdateResultsSpriteAnimation();
 s32 GetSceneVariantSoundFlag();
@@ -34,7 +34,7 @@ void DisplayClampedScore_021ec2bc(void *arg0) {
 }
 
 void PlaySoundEffect1FF(s32 arg0) {
-    ApplySpriteIfEnabled(arg0 + 0x411C8, 0x1FF);
+    PlaySoundIfEnabled(arg0 + 0x411C8, 0x1FF);
 }
 
 void SetHelpMessageByMode_021ec6d0(s32 arg0) {
@@ -45,6 +45,6 @@ void SetHelpMessageByMode_021ec6d0(s32 arg0) {
     } else {
         var_r1 = 0x1FD;
     }
-    ApplySpriteIfEnabled(arg0 + 0x411C8, var_r1);
+    PlaySoundIfEnabled(arg0 + 0x411C8, var_r1);
 }
 

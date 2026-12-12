@@ -1,6 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenRecordSelectionScreen ov016_021e2ffc_usa_OpenRecordSelectionScreen
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
+#define gEditLock target_021a2c24
+#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
@@ -20,10 +23,10 @@ struct Flags {
   u8 enabled : 1, rest : 7;
 };
 extern "C" {
-extern int target_020c94f4[];
-extern int target_021a2c90, target_021e41ec[], target_021a2c24;
+extern int gScreens[];
+extern int target_021a2c90, target_021e41ec[], gEditLock;
 extern short target_021e41a0[];
-extern u8 target_021e6108[], target_021a0ad0[], gMessageBank[];
+extern u8 target_021e6108[], gBgLayers[], gMessageBank[];
 extern MemberCallbackRecord target_021e53f0[];
 void LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, int, int, int),
     SetSceneControlsVisibility_021e2e78(u8 *), DrawPromptText(u8 *, u8 *, u8 *),
@@ -35,10 +38,10 @@ u8 *GetMessageString(u8 *, int);
 
 extern "C" void OpenRecordSelectionScreen(u8 *s) {
   LoadTwoResources(target_021e6108);
-  target_020c94f4[78] = (target_020c94f4[78] & ~1) | 8;
-  target_020c94f4[4] = (((volatile int *)target_020c94f4)[4]) | 4;
+  gScreens[78] = (gScreens[78] & ~1) | 8;
+  gScreens[4] = (((volatile int *)gScreens)[4]) | 4;
   int mode = *(volatile int *)&target_021a2c90;
-  LoadScreenTilemap(target_021a0ad0, target_021e41ec[mode + 3], 0, 0);
+  LoadScreenTilemap(gBgLayers, target_021e41ec[mode + 3], 0, 0);
   SetSceneControlsVisibility_021e2e78(s);
   DrawPromptText(
       s, s + 0x24e8,
@@ -56,7 +59,7 @@ extern "C" void OpenRecordSelectionScreen(u8 *s) {
     SetControlVisibility(s + 0x56f0 + i * 0x170, shown);
     SetAnimationActive(s + 0x56f0 + i * 0x170, shown);
   }
-  SetControlVisibility(s + 0x56f0, target_021a2c24 != 3);
+  SetControlVisibility(s + 0x56f0, gEditLock != 3);
   SetControlVisibility(s + 0x2628, 1);
   *(short *)(s + 0x263e) = target_021e41a0[target_021a2c90];
   for (int i = 0; i < 8; i++) {

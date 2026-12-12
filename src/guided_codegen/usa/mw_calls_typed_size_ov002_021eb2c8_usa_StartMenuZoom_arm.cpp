@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartMenuZoom ov002_021eb2c8_usa_StartMenuZoom
+#define gScreens target_020c94f4
 #define SetMenuZoomScale target_021eb3fc
 /* NAMES END */
 typedef unsigned char u8;
@@ -14,7 +15,7 @@ struct Display {
   int x, y;
 };
 extern "C" {
-extern Display target_020c94f4;
+extern Display gScreens;
 extern int target_021a2bdc, target_021a2be0, target_021ed36c[],
     target_021ed37c[], target_021ed2b8[], target_021ed2c4[], target_021ed38c[],
     target_021ed39c[];
@@ -23,7 +24,7 @@ void SetMenuZoomScale(Zoom *);
 
 extern "C" void StartMenuZoom(Zoom *scene, int target,
                                                  int current, int mode) {
-  Display *display = &target_020c94f4;
+  Display *display = &gScreens;
   scene->target = target;
   scene->current = current;
   scene->increment = (scene->target - scene->current) / 8;

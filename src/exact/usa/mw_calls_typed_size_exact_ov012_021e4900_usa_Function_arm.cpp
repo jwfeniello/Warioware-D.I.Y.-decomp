@@ -5,8 +5,8 @@
 #define SetAnimationActive target_0200ee2c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define GetFreeObjectTileCount target_0203135c
-#define GetObjectAnimationByte16 target_02031458
-#define GetObjectAnimationCapacity target_02031200
+#define GetObjectArtFrameCount target_02031458
+#define CountArtBlocks target_02031200
 #define EnableButtonAndRefresh target_0200e47c
 #define CloseControlIfOpen target_0200e4a4
 #define CountObjectAnimations target_02031408
@@ -14,6 +14,7 @@
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed int s32;
@@ -25,8 +26,8 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
 extern "C" {
 int GetFreeObjectTileCount(void *);
-int GetObjectAnimationByte16(void *, int, int);
-int GetObjectAnimationCapacity(void *, int, int);
+int GetObjectArtFrameCount(void *, int, int);
+int CountArtBlocks(void *, int, int);
 void SetEntryAnimation(void *, int, int);
 void EnableButtonAndRefresh(void *);
 void CloseControlIfOpen(void *);
@@ -43,7 +44,7 @@ extern u8 *target_021cb850;
 extern s32 target_021a2c98;
 extern u8 target_021b5d24[];
 extern u8 target_021ecd00[];
-extern Callback target_020bfc00;
+extern Callback gNoCallback;
 }
 
 #define MARK(i) self[0x1e828 + (i)]
@@ -69,8 +70,8 @@ extern "C" void HandleObjectAnimationMenuAction(u8 *self, int arg) {
   rem = GetFreeObjectTileCount(target_021b5d24);
   gp = &target_021cb850;
   for (j = 0; j < 4; j++) {
-    if (GetObjectAnimationByte16(*gp, target_021a2c98, j) != 0) {
-      d = rem - GetObjectAnimationCapacity(*gp, target_021a2c98, j);
+    if (GetObjectArtFrameCount(*gp, target_021a2c98, j) != 0) {
+      d = rem - CountArtBlocks(*gp, target_021a2c98, j);
       if (d >= 0) {
         rem = d;
         any = 1;
@@ -104,6 +105,6 @@ extern "C" void HandleObjectAnimationMenuAction(u8 *self, int arg) {
     }
     PlaySoundEffect(self + 0x285c, 3);
     ShowSelectionPromptMessage(self, 0xa0002, self + 0x27f8, 0x260);
-    ConfigurePromptWindow_02038514(self, target_020bfc00, static_cast<Callback>(((Action *)target_021ecd00)[0x180 / 8]));
+    ConfigurePromptWindow_02038514(self, gNoCallback, static_cast<Callback>(((Action *)target_021ecd00)[0x180 / 8]));
   }
 }

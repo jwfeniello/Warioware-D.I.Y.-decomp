@@ -3,38 +3,58 @@
 #define SetEntryAnimation target_02011960
 #define UpdateEditorTimelineCounter target_021fb778
 #define Abs_020a7c48 target_020a7c48
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8;
-struct Flag { u8 enabled : 1; };
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;
-void SetEntryAnimation(u8 *, int, int), UpdateEditorTimelineCounter(u8 *, u8 *, u8 *, int);
+void SetEntryAnimation(EditorControl *, int, int),
+    UpdateEditorTimelineCounter(MicrogameEditor *, EditorControl *cursor, EditorPanel *counter, int time);
 int Abs_020a7c48(int);
-extern u8 target_021cad24[], target_021a2d24[];
+/* data_021a2d24 + 0x28B2C is CurrentGame (021cb850), the game being
+ * edited; the relocation names 021a2d24. */
+extern u8 gSaveManager[];
 }
 
-#define MODE() ((*(u8 **)(target_021a2d24 + 0x28b2c))[0xe605])
+#define EDITED_GAME (*(u8 **)(gSaveManager + 0x28b2c))
+#define LONG_GAME() (EDITED_GAME[GAME_LENGTH_SETTING])
+/* EditorControl.inputFlags bit 0 (CONTROL_ENABLED) as a bit-field, as the
+ * retail code writes it. */
+struct EnabledBit {
+  u8 enabled : 1;
+};
 
-extern "C" void RefreshEditorRangeControls(u8 *s)
+/* Refreshes the timeline controls for the game length (GAME_LENGTH_SETTING,
+ * 1 for a long game): timeControls (probably the single time picker) and
+ * timeRangeControls (probably the time range picker) get animation 1 for a
+ * long game, 0 for a short one, and their [2] an originX of 3 or 0. Puts
+ * the counters on the timeline: timeControls[4] with timeCounter at
+ * areaLeft, timeRangeControls[4] with rangeStartCounter at areaLeft and
+ * timeRangeControls[5] with rangeEndCounter at areaRight. rangeEndCounter accepts
+ * touches only while the range is at least 14 (long game) or 7 long,
+ * probably so the two counters do not overlap. */
+extern "C" void RefreshEditorRangeControls(MicrogameEditor *editor)
 {
-    int mode = MODE() == 1;
-    SetEntryAnimation(s + 116744, 0, mode);
-    SetEntryAnimation(s + 116008, 0, mode);
-    if (MODE() == 1) {
-        *(short *)(s + 0x1c840) = 3;
-        *(short *)(s + 0x1d850) = 3;
+    int isLong = LONG_GAME() == 1;
+    SetEntryAnimation(&editor->timeControls[2], 0, isLong);
+    SetEntryAnimation(&editor->timeControls[0], 0, isLong);
+    if (LONG_GAME() == 1) {
+        editor->timeControls[2].originX = 3;
+        editor->timeRangeControls[2].originX = 3;
     } else {
-        *(short *)(s + 0x1c840) = 0;
-        *(short *)(s + 0x1d850) = 0;
+        editor->timeControls[2].originX = 0;
+        editor->timeRangeControls[2].originX = 0;
     }
-    SetEntryAnimation(s + 120856, 0, mode);
-    SetEntryAnimation(s + 120120, 0, mode);
-    UpdateEditorTimelineCounter(s, s + 117480, s + 117848, *(short *)(s + 178222));
-    UpdateEditorTimelineCounter(s, s + 121592, s + 122328, *(short *)(s + 178222));
-    UpdateEditorTimelineCounter(s, s + 121960, s + 124384, *(short *)(s + 178226));
-    if (MODE() == 1) {
-        ((Flag *)(s + 0x1e60c))->enabled = Abs_020a7c48(*(short *)(s + 0x2b82e) - *(short *)(s + 0x2b832)) >= 14;
+    SetEntryAnimation(&editor->timeRangeControls[2], 0, isLong);
+    SetEntryAnimation(&editor->timeRangeControls[0], 0, isLong);
+    UpdateEditorTimelineCounter(editor, &editor->timeControls[4], &editor->timeCounter, editor->areaLeft);
+    UpdateEditorTimelineCounter(editor, &editor->timeRangeControls[4], &editor->rangeStartCounter, editor->areaLeft);
+    UpdateEditorTimelineCounter(editor, &editor->timeRangeControls[5], &editor->rangeEndCounter, editor->areaRight);
+    if (LONG_GAME() == 1) {
+        ((EnabledBit *)&editor->rangeEndCounter.inputFlags)->enabled =
+            Abs_020a7c48(editor->areaLeft - editor->areaRight) >= 14;
     } else {
-        ((Flag *)(s + 0x1e60c))->enabled = Abs_020a7c48(*(short *)(s + 0x2b82e) - *(short *)(s + 0x2b832)) >= 7;
+        ((EnabledBit *)&editor->rangeEndCounter.inputFlags)->enabled =
+            Abs_020a7c48(editor->areaLeft - editor->areaRight) >= 7;
     }
 }

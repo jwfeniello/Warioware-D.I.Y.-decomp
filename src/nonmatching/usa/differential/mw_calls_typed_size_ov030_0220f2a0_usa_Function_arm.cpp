@@ -2,7 +2,7 @@
 #define MemCopyAsm target_020956d8
 #define DC_InvalidateRange target_02093df0
 #define ReadU16Value target_020a6360
-#define MemFill32_0209561c target_0209561c
+#define MI_CpuFill8 target_0209561c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,7 +18,7 @@ void target_020780d0(void *, void *, u32);
 void target_02078160(void *, void *, u32, void *);
 void target_020a627c(void *, void *, void *, u32);
 u32 ReadU16Value(void *, void *, u32);
-void MemFill32_0209561c(void *, u32, u32);
+void MI_CpuFill8(void *, u32, u32);
 u16 target_0220f28c(u8);
 extern u8 *target_02252734;
 extern u8 target_0224bd08[];
@@ -68,7 +68,7 @@ extern "C" void ov030_0220f2a0_usa_Function(u8 *msg)
             g = G;
             crc = *(u16 *)(g + IDX(g) * 0x70 + 0x13b6);
             if (sum != crc && crc != 0) {
-                MemFill32_0209561c(SLOT(g), 0, 0x70);
+                MI_CpuFill8(SLOT(g), 0, 0x70);
                 continue;
             }
             {

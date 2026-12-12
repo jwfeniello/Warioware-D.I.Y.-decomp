@@ -2,12 +2,15 @@
 #define RefreshGraphicsFramePreviews ov017_021f489c_usa_RefreshGraphicsFramePreviews
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gGraphicsEditFrame target_021a2c88
 #define SetWidgetPosition target_0200e560
+#define gGraphicsEditObject target_021a2bcc
+#define gGraphicsEditAnimation target_021a2c8c
 #define WritePackedTileRegion target_01ff8bc4
 #define FlushCopyGraphicsTiles target_020086d8
 #define SetSpritePosition_021e30a0 target_021e30a0
-#define GetObjectAnimationByte target_02030fec
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectSize target_02030fec
+#define GetObjectArtFrameCount target_02031458
 #define GetObjectFrameTiles_02031498 target_02031498
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
@@ -34,11 +37,11 @@ struct Preview {
 
 extern "C" {
 extern u8 *target_021cb850;
-extern s32 target_021a2bcc;
-extern s32 target_021a2c8c;
-extern s32 target_021a2c88;
-int GetObjectAnimationByte(u8 *ctx, int a);
-int GetObjectAnimationByte16(u8 *ctx, int a, int b);
+extern s32 gGraphicsEditObject;
+extern s32 gGraphicsEditAnimation;
+extern s32 gGraphicsEditFrame;
+int GetObjectSize(u8 *ctx, int a);
+int GetObjectArtFrameCount(u8 *ctx, int a, int b);
 u8 *GetObjectFrameTiles_02031498(u8 *ctx, int a, int b, int c);
 void ConstructImageBuffer(Preview *p);
 void DestructImageBuffer(Preview *p);
@@ -65,8 +68,8 @@ void SetSpritePosition_021e30a0(u8 *obj, s16 x, s16 y);
 
 extern "C" void RefreshGraphicsFramePreviews(u8 *self, int upload)
 {
-    int type = GetObjectAnimationByte(target_021cb850, target_021a2bcc);
-    int n = GetObjectAnimationByte16(target_021cb850, target_021a2bcc, SEL);
+    int type = GetObjectSize(target_021cb850, gGraphicsEditObject);
+    int n = GetObjectArtFrameCount(target_021cb850, gGraphicsEditObject, SEL);
     Preview preview;
     int off;
 
@@ -121,21 +124,21 @@ extern "C" void RefreshGraphicsFramePreviews(u8 *self, int upload)
             SetSpriteAnimationIndex(o + 0xc8, (s16)(type + 0x76));
             o = OBJ(0x18a18, i);
             SetControlVisibility(o, 1);
-            if (SEL == target_021a2c8c && i == target_021a2c88) {
+            if (SEL == gGraphicsEditAnimation && i == gGraphicsEditFrame) {
                 SetControlVisibility(self + 0x19b58, 1);
                 SetWidgetPosition(self + 0x19b58, (s16)(x + 0x5e - (D90 + 1) * 8), (s16)(y + 0x74));
                 SetControlVisibility(self + 0x1b800, 1);
                 SetWidgetPosition(self + 0x1b800, (s16)(x + 0x74 - (D90 + 1) * 8), (s16)(y + 0x70));
             }
             tile = (u16)GetSpriteTileNumber(o + 0xc8);
-            if (target_021a2c8c == SEL && target_021a2c88 == i) {
+            if (gGraphicsEditAnimation == SEL && gGraphicsEditFrame == i) {
                 u8 *data = AllocWithFlags(
-                    FLD(self + target_021a2c88 * 256 + (((s32 *)(self + 0x1d000))[0xd40 / 4]) * 128, 0x1ce48, s32), 0);
-                ReadPackedTileRegion(self + 0x1ce40 + target_021a2c88 * 256 + (((s32 *)(self + 0x1d000))[0xd40 / 4]) * 128, data);
+                    FLD(self + gGraphicsEditFrame * 256 + (((s32 *)(self + 0x1d000))[0xd40 / 4]) * 128, 0x1ce48, s32), 0);
+                ReadPackedTileRegion(self + 0x1ce40 + gGraphicsEditFrame * 256 + (((s32 *)(self + 0x1d000))[0xd40 / 4]) * 128, data);
                 WritePackedTileRegion(&preview, data);
                 FreeHeapLocked(data);
             } else {
-                WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(target_021cb850, target_021a2bcc, SEL, i));
+                WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(target_021cb850, gGraphicsEditObject, SEL, i));
             }
             FlushCopyGraphicsTiles(0x28, preview.data, tile << 7, preview.size);
             if (upload) FlushCopyGraphicsTiles(0x18, preview.data, tile << 7, preview.size);

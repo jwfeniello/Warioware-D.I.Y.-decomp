@@ -1,15 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LayoutTextControlTilemap main_02041be4_usa_Function
 #define CopyTilemapRectangle target_0200906c
+#define gBgLayers target_021a0ad0
 #define RestartSpriteAnimation target_02042e00
 #define LoadPaletteData target_02007a08
 #define GetBackgroundLayerIndex target_02009c9c
 #define UpdateAnimationTimer target_0200d814
 #define StartWidgetMotion target_0200d78c
+#define gPalettes target_021a0a6c
 #define GetTextControlPos220 target_02042420
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define FillTilemapRange target_02008e20
-#define FillTileRectRange target_02009578
+#define SetTilemapRectPalette target_02009578
 #define FillTilemapSequence target_02009770
 #define SetBackgroundTileRegion target_02042a60
 #define SetEntryPointFromTableA target_020423c8
@@ -33,8 +35,8 @@ typedef signed int s32;
   } while (0)
 
 extern "C" {
-extern u8 target_021a0a6c[];
-extern u8 target_021a0ad0[];
+extern u8 gPalettes[];
+extern u8 gBgLayers[];
 extern const u8 target_020b8030[];
 extern const s16 target_020b805c[];
 extern const s16 target_020b8086[];
@@ -47,7 +49,7 @@ void LoadPaletteData(void *, int, s32, int, int);
 int GetBackgroundLayerIndex(s32);
 void FillTilemapRange(void *, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
-void FillTileRectRange(void *, int, int, int, int, int);
+void SetTilemapRectPalette(void *, int, int, int, int, int);
 void FillTilemapSequence(void *, int, int, int, int, int);
 void SetBackgroundTileRegion(void *, int, int, int, int, int, int);
 void SetEntryPointFromTableA(void *);
@@ -71,11 +73,11 @@ void LayoutTextControlTilemap(u8 *obj) {
     RestartSpriteAnimation(obj, S32(obj + i * 4, 0x294), 0);
   RestartSpriteAnimation(obj, S32(obj, 0x2ac), 0);
 
-  u8 *bg = target_021a0a6c + GetSpriteShapeSizeIndex(S32(obj, 0xd8)) * 0xc;
+  u8 *bg = gPalettes + GetSpriteShapeSizeIndex(S32(obj, 0xd8)) * 0xc;
   LoadPaletteData(bg, 0xa0, S32(obj, 0xe0), U8(obj, 0x1d0) << 5, 0x20);
   LoadPaletteData(bg, 0xb8, S32(obj, 0xe0), (U8(obj, 0x1d1) << 5) + 0x18, 8);
 
-  u8 *tm = target_021a0ad0 + GetBackgroundLayerIndex(S32(obj, 0xd8)) * 0x14;
+  u8 *tm = gBgLayers + GetBackgroundLayerIndex(S32(obj, 0xd8)) * 0x14;
   FillTilemapRange(tm, 0);
   switch (S32(obj, 0x1c8)) {
   case 0: {
@@ -92,9 +94,9 @@ void LayoutTextControlTilemap(u8 *obj) {
     CopyTilemapRectangle(tm, 9, 6, 6, 6, obj + 0x188, 0x18, U8(obj, 0x1d3) * 6);
     break;
   }
-  FillTileRectRange(tm, 0, 0, 0x18, 0x12, 5);
+  SetTilemapRectPalette(tm, 0, 0, 0x18, 0x12, 5);
   if (U8(obj, 0x1c5) != 0)
-    FillTilemapSequence(target_021a0ad0 + GetBackgroundLayerIndex(S32(obj, 0xd8)) * 0x14, 10, 4, 0x2a0, 0xc, 8);
+    FillTilemapSequence(gBgLayers + GetBackgroundLayerIndex(S32(obj, 0xd8)) * 0x14, 10, 4, 0x2a0, 0xc, 8);
   s32 m = S32(obj, 0x1c8);
   SetBackgroundTileRegion(obj, target_020b805c[m], target_020b8086[m], 0x10, 3, target_020b8030[m], 0x3c0);
   SetEntryPointFromTableA(obj);

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateScenePrompt ov005_021fc3b8_usa_UpdateScenePrompt
+#define gNoCallback target_020bfc00
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
 #define CheckScenePromptState target_02203548
 #define Transfer_GetByte31A8 target_0202644c
@@ -14,7 +15,7 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
+extern MemberCallbackRecord gNoCallback;
 int MarkTransferPromptRequestAndCheckIdle(u8 *), CheckScenePromptState(u8 *), Transfer_GetByte31A8(u8 *),
     IsScenePromptReady(u8 *), IsTransferWidgetActive(u8 *);
 u8 *GetTransferContext_020263b8();
@@ -43,6 +44,6 @@ extern "C" void UpdateScenePrompt(u8 *scene) {
   if (!IsTransferWidgetActive(scene))
     return;
   HideTransferPromptControls(scene);
-  SetTransferPromptCallback(scene, 0, target_020bfc00);
+  SetTransferPromptCallback(scene, 0, gNoCallback);
   PlaySoundEffectAlt(scene + 0x4bb80, 15);
 }

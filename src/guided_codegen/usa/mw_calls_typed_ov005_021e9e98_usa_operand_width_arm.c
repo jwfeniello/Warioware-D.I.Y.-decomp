@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TransferReplyWidgetSelection ov005_021e9e98_usa_operand_width
+#define gNoCallback target_020bfc00
 #define IsTransferWidgetActive target_02202b54
 #define ReadTransferSelectionAndReply target_021e5a34
 /* NAMES END */
@@ -12,7 +13,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 s32 IsTransferWidgetActive();
 u32 ReadTransferSelectionAndReply();
 
@@ -30,7 +31,7 @@ void TransferReplyWidgetSelection(void *arg0) {
     case 7:
     case 8:
     case 9:
-        M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+        M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
         return;
     default:
     case 1:

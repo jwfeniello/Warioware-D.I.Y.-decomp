@@ -4,6 +4,7 @@
 #define SetLetterAndNumberSprites target_02041808
 #define DrawDateTimeSprites target_020419f4
 #define GetControlTextId target_02042cfc
+#define gFont target_021a0a38
 #define LayoutTextControlTilemap target_02041be4
 #define DrawAlignedSpriteLabel target_02041598
 #define SetControlVisibility target_0200ea20
@@ -14,7 +15,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern signed char target_020b8038[];
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 void LayoutTextControlTilemap(u8 *), SetLetterAndNumberSprites(u8 *, int, int, u8 *),
     DrawDateTimeSprites(u8 *, void *, int, int, int),
     DrawAlignedSpriteLabel(u8 *, void *, u8 *, int, int, int, int, int, int, int),
@@ -58,7 +59,7 @@ extern "C" void ConfigureSceneControlText(u8 *control,
       SetControlVisibility(*(void **)(control + 0x228), 1);
       SetEntryAnimation(*(void **)(control + 0x228), 0, style == 1);
       data[0x5a] = 0;
-      int width = GetTextMaxLineWidth(target_021a0a38, 0, data + 0x48);
+      int width = GetTextMaxLineWidth(gFont, 0, data + 0x48);
       SetTextPositionOffset(control, *(void **)(control + 0x228), 56 - width);
     }
     SetLetterAndNumberSprites(control, control[0x1d0],

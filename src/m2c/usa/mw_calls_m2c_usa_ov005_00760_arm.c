@@ -11,6 +11,7 @@
 #define SeekKeyframeToEnd target_0200d3d8
 #define SetControlVisibility target_0200ea20
 #define CancelPendingSaveOperation target_0202c010
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -25,7 +26,7 @@ typedef s32 M2C_UNK;
  SeekKeyframeToEnd();
  SetControlVisibility();
  CancelPendingSaveOperation();
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 
 void SetTransferPromptEnabled(void *arg0, s32 arg1, s8 arg2) {
     M2C_FIELD(arg0, u8 *, 0x2808) = (u8) ((M2C_FIELD(arg0, u8 *, 0x2808) & ~1) | (arg1 & 1));
@@ -51,7 +52,7 @@ void RequestTransferPreviewRefresh(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x28E10) == 0) {
         return;
     }
-    CancelPendingSaveOperation(&target_021a2d24);
+    CancelPendingSaveOperation(&gSaveManager);
 }
 
 void ShowTransferSelectionMarker(s32 arg0, s32 arg1, void *arg2, s32 arg3) {

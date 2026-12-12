@@ -2,17 +2,18 @@
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define GetEntryAt target_0201168c
-#define DrawPromptWindowFrame target_021ea640
+#define LoadUpperScoreBackground target_021ea640
 #define SetPromptTextFromTable target_02037cb4
 #define InitTempoTiming target_020346e8
 #define UpdatePlayheadSprites target_021eb160
-#define SelectInstrumentEditingTab target_021e5240
+#define HandleNoteEditorStopButton target_021e5240
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gNoCallback target_020bfc00
 #define gMusicEditTrack target_021a2c48
 #define LoadResourceAtOffset target_02037c4c
 #define PlaySoundEffect target_02005ba4
-#define UpdateWidgetMotionAnimation target_02037d88
-#define ConfigureScoreTouchRegion target_021ea214
+#define StartWidgetMotionPath target_02037d88
+#define ConfigureScoreWindow target_021ea214
 #define StopSoundStreamIfActive target_020183dc
 #define SetMasterVolume target_0200620c
 #define UpdateAnimationTimer target_0200d814
@@ -30,7 +31,7 @@ struct Self;
 extern "C" {
 extern s16 target_021fcef8[];
 extern u8 target_021fb398[];
-extern u32 target_020bfc00[];
+extern u32 gNoCallback[];
 extern u8 target_020ca010[];
 extern u8 target_021a2b3c[];
 extern s32 target_021a2c40;
@@ -43,16 +44,16 @@ void SetPromptTextFromTable(Self *self, int v, int z);
 void LoadResourceAtOffset(Self *self, int v, int z);
 void PlaySoundEffect(void *p, int v);
 void SetEntryAnimation(void *p, int a, int b);
-void UpdateWidgetMotionAnimation(void *p, s16 a, s16 b, s16 c, int d, int e);
+void StartWidgetMotionPath(void *p, s16 a, s16 b, s16 c, int d, int e);
 void SetControlVisibility(void *p, int on);
-void ConfigureScoreTouchRegion(Self *self);
+void ConfigureScoreWindow(Self *self);
 void InitTempoTiming(void *p, int v);
 void StopSoundStreamIfActive(void *p);
 void SetMasterVolume(void *p, int a, int b);
 void UpdatePlayheadSprites(Self *self);
-void SelectInstrumentEditingTab(Self *self, void *p);
+void HandleNoteEditorStopButton(Self *self, void *p);
 void SetSpriteAnimationIndex(void *p, s16 v);
-void DrawPromptWindowFrame(Self *self);
+void LoadUpperScoreBackground(Self *self);
 void UpdateAnimationTimer(void *p);
 void PositionScrollWidget_021e9894(Self *self);
 void ToggleSoundSubPanel(Self *self, void *p);
@@ -169,7 +170,7 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     PlaySoundEffect(A(0x2347c), 5);
     SetEntryAnimation(A(0x342c), 0, 0);
     {
-    UpdateWidgetMotionAnimation(A(0x2207c), ((s16 *)(target_021fb398 + self->choice * 64))[4],
+    StartWidgetMotionPath(A(0x2207c), ((s16 *)(target_021fb398 + self->choice * 64))[4],
                                 ((s16 *)(target_021fb398 + self->choice * 64))[1],
                                 (s16)(((s16 *)(target_021fb398 + self->choice * 64))[2] + 0xc0),
                                 target_021fcef8[1], target_021fcef8[2]);
@@ -185,7 +186,7 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     SetControlVisibility(self->panels[1].b, 0);
     SetControlVisibility(self->panels[2].b, 0);
 
-    self->callback = *(Callback *)target_020bfc00;
+    self->callback = *(Callback *)gNoCallback;
     Sub *f = &self->sub;
     if (f->fl.on) {
         self->fl35c8.on = 1;
@@ -194,7 +195,7 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     }
     for (i = 0; i < 0x7f; i++)
         { Widget *w = &self->widgets[i]; w->priority = 0; }
-    ConfigureScoreTouchRegion(self);
+    ConfigureScoreWindow(self);
 
     if (self->mode == 3) {
         InitTempoTiming(A(0x2be4c), 0);
@@ -204,10 +205,10 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
         SetEntryAnimation(A(0x64f4), 0, target_021a2c40 == 1 ? 3 : 0);
         UpdatePlayheadSprites(self);
         if ((u32)(self->f2b740 - 1) <= 1)
-            SelectInstrumentEditingTab(self, A(0x44d4));
+            HandleNoteEditorStopButton(self, A(0x44d4));
         SetSpriteAnimationIndex(A(0x470c), 0xdd);
         self->table = target_02208198;
-        DrawPromptWindowFrame(self);
+        LoadUpperScoreBackground(self);
     }
 
     choice = self->choice;
@@ -224,7 +225,7 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
         self->fl38a8.on = 0;
         self->fl3b88.on = 0;
         self->fl3cf8.on = 1;
-        DrawPromptWindowFrame(self);
+        LoadUpperScoreBackground(self);
         break;
     case 3:
         InitTempoTiming(A(0x2be4c), -20);
@@ -232,12 +233,12 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
         SetEntryAnimation(A(0x64f4), 0, 6);
         UpdatePlayheadSprites(self);
         if ((u32)(self->f2b740 - 1) <= 1)
-            SelectInstrumentEditingTab(self, A(0x44d4));
+            HandleNoteEditorStopButton(self, A(0x44d4));
         SetPromptTextFromTable(self, entry, 0);
         self->table = target_02207dc4;
         SetEntryAnimation(A(0x4644), 2, 0);
         SetControlVisibility(self->panels[0].b, 0);
-        DrawPromptWindowFrame(self);
+        LoadUpperScoreBackground(self);
         self->f44 = 0;
         {
         Callback cb = *(Callback *)(target_02207820 + 0x398);

@@ -4,6 +4,7 @@
 #define CallClearBgFlagAndCallbacks ov002_021e5434_usa_m2c
 #define SaveAndCloseScene ov002_021e4e80_usa_m2c
 #define CloseSceneFileAndWaitDevice target_0202c1a4
+#define gSaveManager target_021a2d24
 #define SetSpriteAnimation target_02002288
 #define SetSceneDirtyFlag target_020022b0
 #define ClearBgFlagAndCallbacks target_021e5390
@@ -18,11 +19,11 @@ typedef s32 M2C_UNK;
  SetSceneDirtyFlag();
  CloseSceneFileAndWaitDevice();
  ClearBgFlagAndCallbacks();
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021a5d24;
 
 void SaveAndReleaseScene(void *arg0) {
-    CloseSceneFileAndWaitDevice(&target_021a2d24, &target_021a5d24);
+    CloseSceneFileAndWaitDevice(&gSaveManager, &target_021a5d24);
     SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
 }
 
@@ -31,7 +32,7 @@ void CallClearBgFlagAndCallbacks(void) {
 }
 
 void SaveAndCloseScene(void *arg0) {
-    CloseSceneFileAndWaitDevice(&target_021a2d24, &target_021a5d24);
+    CloseSceneFileAndWaitDevice(&gSaveManager, &target_021a5d24);
     SetSpriteAnimation(M2C_FIELD(arg0, s32 *, 0x10), 0x11);
 }
 

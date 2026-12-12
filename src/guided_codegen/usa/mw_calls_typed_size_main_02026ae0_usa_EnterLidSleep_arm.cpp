@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterLidSleep main_02026ae0_usa_EnterLidSleep
 #define OS_GetTick target_02094654
+#define gBackupDevice target_0219f920
 #define RetryCardOperation target_020076b4
 #define ForwardLidCall_02006238 target_02006238
 #define PM_GoSleepMode target_0209bd10
@@ -18,7 +19,7 @@ struct Lid {
   u8 mainScreen, subScreen;
 };
 extern "C" {
-extern char target_0219f920, target_020ca010;
+extern char gBackupDevice, target_020ca010;
 int IsLidOrWorkerIdle(void *), WakeSubScreenFromLidClose(Lid *);
 void HandleLidStateChange(Lid *), target_02026ae0(Lid *), HandleOpenLid(Lid *),
     RetryCardOperation(void *), ForwardLidCall_02006238(void *, int),
@@ -27,7 +28,7 @@ unsigned long long OS_GetTick();
 }
 
 extern "C" void EnterLidSleep(Lid *s) {
-  RetryCardOperation(&target_0219f920);
+  RetryCardOperation(&gBackupDevice);
   unsigned long long start = OS_GetTick();
   if (s->audio)
     ForwardLidCall_02006238(&target_020ca010, 1);

@@ -10,14 +10,12 @@
 #define DestroySoundHandle target_02005b70_a1
 #define FreeHeapLocked target_0200274c_a1
 #define DestroyMemberAt20 target_0200cd04_a1
-#define ConstructResource target_0200794c_a1
 #define FreeImageBufferB target_02012b0c_a1
-#define DestroyEditorSubResources target_02033344_a1
+#define DestructMicrogameDisplay target_02033344_a1
 #define gMessageBank target_021a2760
-#define ConstructMicrogameRuntime target_01ff9ca0_a1
 #define FreeTextStringBuffer target_0200c05c_a1
 #define DestructTextPanel target_02046c20_a1
-#define DestructSceneControlBaseMembers target_0203553c_a2
+#define DestructSceneBase target_0203553c_a2
 #define DestroySceneObject target_02045da8_a1
 /* NAMES END */
 typedef unsigned int u32;
@@ -25,193 +23,214 @@ typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
 
-typedef unsigned int uint;
-typedef unsigned char uchar;
-typedef unsigned int undefined4;
-extern "C" M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
-extern "C" s32 ConstructMicrogameRuntime(s32);
-extern "C" s32 FreeHeapLocked(s32);
-extern "C" s32 DestroySoundHandle(s32);
-extern "C" s32 FreeTextStringBuffer(s32);
-extern "C" s32 DestroyMemberAt20(s32);
-extern "C" s32 DestructWidget_02012898(...);
-extern "C" s32 target_02012898_a1(s32);
-extern "C" s32 target_0203237c(...);
-extern "C" s32 DestructWidgetParts_0203237c(s32);
-extern "C" u32 * target_01ff81fc(...);
-extern "C" u32 * DestructImageBuffer(u32 *);
-extern "C" u32 * ConstructResource(u32 *);
-extern "C" u32 * DestructImageBufferC(u32 *);
-extern "C" u32 * FreeImageBufferB(u32 *);
-extern "C" u32 * DestructTextPanel(u32 *);
-extern "C" u8 * DestroyEditorSubResources(u8 *);
-extern "C" u8 target_0220be54[];
-extern "C" u8 target_0220c104[];
-extern "C" u8 target_0220c164[];
-extern "C" u8 target_0220c1d4[];
-extern "C" void * DestructSceneControlBaseMembers(void *, void *);
-extern "C" void ** DestroySceneObject(void **);
-extern "C" void DestroyArray(void *, s32, s32, void *);
+#include "wwdiy/microgame_editor.h"
 
+/* The destructors called below. The non-void return types are kept:
+ * declaring those functions void compiles differently (the literal loads
+ * are scheduled in another order). */
+/* Declared in an extern "C" block, not one by one: the port build drops
+ * extern declarations of the arity aliases (target_..._aN) up to their
+ * first parenthesis, so the block starts with the vtables. DestroyArray
+ * takes the element destructor through `...`: the destructors have
+ * different types, which a native C++ compiler does not convert to one
+ * parameter type. */
+extern "C" {
+    /* The scene base's vtable and the editor's three vtables. */
+    extern u8 target_0220be54[];
+    extern u8 target_0220c104[];
+    extern u8 target_0220c164[];
+    extern u8 target_0220c1d4[];
+    M2C_UNK ** DestructWidgetList_02012908(void *);
+    void target_01ff9ca0_a1(void *);   /* destroys the runtime (proposed DestructMicrogameRuntime) */
+    s32 FreeHeapLocked(s32);
+    void DestroySoundHandle(void *);
+    s32 FreeTextStringBuffer(void *);
+    s32 DestroyMemberAt20(void *);
+    s32 DestructWidget_02012898(void *);
+    s32 target_02012898_a1(void *);          /* DestructWidget_02012898, called directly */
+    s32 target_0203237c(void *);                /* DestructWidgetParts_0203237c, passed as a pointer */
+    s32 DestructWidgetParts_0203237c(void *);
+    void target_01ff81fc(void *);              /* DestructImageBuffer, passed as a pointer */
+    void DestructImageBuffer(void *);
+    void target_0200794c_a1(void *);          /* destroys a palette (proposed DestructPaletteResource) */
+    u32 * DestructImageBufferC(void *);
+    u32 * FreeImageBufferB(void *);
+    u32 * DestructTextPanel(void *);
+    u8 * DestructMicrogameDisplay(void *);
+    void * DestructSceneBase(void *, void *);
+    void ** DestroySceneObject(void *);
+    void DestroyArray(void *array, s32 count, s32 size, ...);
+}
+
+/* The message bank. Method 0200c390 probably unloads a message group: the
+ * option captions are messages 0x15xxxx (DrawEditorOptionCaption). */
 struct Object_021a2760 {
     void method_0200c390(s32);
 };
 extern "C" Object_021a2760 gMessageBank;
-extern "C" void * DestructMicrogameEditorScene_021df03c(void *arg0)
+
+/* The editor scene's destructor: puts back the editor's three vtables,
+ * frees the four heap blocks in words24C8, unloads message groups 0x14
+ * and 0x15, destroys every member in the reverse order of the constructor
+ * (021de4e0) and ends with the scene base (vtable data_0220be54).
+ * listControl and widget7CA0 are destroyed through two parts each: a
+ * member at +0x24 (DestroyMemberAt20) and a sound handle at +0xC0.
+ * Returns the editor. */
+extern "C" MicrogameEditor *DestructMicrogameEditorScene_021df03c(MicrogameEditor *editor)
 
 {
-  *(undefined4 *)arg0 = ((u32)target_0220c104);
-  *(undefined4 *)((int)((u8 *)arg0) + 0x5fedc) = ((u32)target_0220c1d4);
-  *(undefined4 *)((int)((u8 *)arg0) + 0x38) = ((u32)target_0220c164);
-  if (*(int *)((int)((u8 *)arg0) + 0x24c8) != 0) {
-    FreeHeapLocked(*(int *)((int)((u8 *)arg0) + 0x24c8));
-    *(undefined4 *)((int)((u8 *)arg0) + 0x24c8) = 0;
+  editor->vtable = target_0220c104;
+  editor->resourceVtable = target_0220c1d4;
+  editor->control.vtable = target_0220c164;
+  if (editor->words24C8[0] != 0) {
+    FreeHeapLocked(editor->words24C8[0]);
+    editor->words24C8[0] = 0;
   }
-  if (*(int *)((int)((u8 *)arg0) + 0x24cc) != 0) {
-    FreeHeapLocked(*(int *)((int)((u8 *)arg0) + 0x24cc));
-    *(undefined4 *)((int)((u8 *)arg0) + 0x24cc) = 0;
+  if (editor->words24C8[1] != 0) {
+    FreeHeapLocked(editor->words24C8[1]);
+    editor->words24C8[1] = 0;
   }
-  if (*(int *)((int)((u8 *)arg0) + 0x24d0) != 0) {
-    FreeHeapLocked(*(int *)((int)((u8 *)arg0) + 0x24d0));
-    *(undefined4 *)((int)((u8 *)arg0) + 0x24d0) = 0;
+  if (editor->words24C8[2] != 0) {
+    FreeHeapLocked(editor->words24C8[2]);
+    editor->words24C8[2] = 0;
   }
-  if (*(int *)((int)((u8 *)arg0) + 0x24d4) != 0) {
-    FreeHeapLocked(*(int *)((int)((u8 *)arg0) + 0x24d4));
-    *(undefined4 *)((int)((u8 *)arg0) + 0x24d4) = 0;
+  if (editor->words24C8[3] != 0) {
+    FreeHeapLocked(editor->words24C8[3]);
+    editor->words24C8[3] = 0;
   }
-  gMessageBank.method_0200c390((s32)(0x14));
-  gMessageBank.method_0200c390((s32)(0x15));
-  FreeTextStringBuffer((int)((u8 *)arg0) + 0x5fe90);
-  DestroyEditorSubResources((uchar *)((int)((u8 *)arg0) + 0x5ed08));
-  DestroyEditorSubResources((uchar *)((int)((u8 *)arg0) + 0x5db80));
-  ConstructMicrogameRuntime((int)((u8 *)arg0) + 0x2b99c);
-  FreeImageBufferB((uint *)((int)((u8 *)arg0) + 0x2b8f8));
-  FreeImageBufferB((uint *)((int)((u8 *)arg0) + 0x2b878));
-  DestructTextPanel((uint *)((int)((u8 *)arg0) + 0x2b424));
-  target_02012898_a1((int)((u8 *)arg0) + 0x2b2b4);
-  DestroySoundHandle((int)((u8 *)arg0) + 0x2b298);
-  DestroyMemberAt20((int)((u8 *)arg0) + 0x2b1fc);
-  DestroySceneObject((void **)((int)((u8 *)arg0) + 0x2ade8));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x27468),0x28,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x27390));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x25e00),0xf,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x24870),0xf,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x232e0),0xf,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x23000),2,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x22f28));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x22db8),1,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x21828),0xf,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x21750));
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x21678));
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x215a0));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x212c0),2,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x20a20),6,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x20948));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x1f978),0xb,0x170,DestructWidget_02012898);
-  DestructWidgetParts_0203237c((int)((u8 *)arg0) + 0x1f860);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x1f788));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x1f618),1,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x1f540));
-  DestructWidgetParts_0203237c((int)((u8 *)arg0) + 0x1f428);
-  DestructWidgetParts_0203237c((int)((u8 *)arg0) + 0x1f310);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x1eec0),3,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x1ede8));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x1e6b8),5,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x1e5e0));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x1deb0),5,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x1ddd8));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x1d538),6,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x1d460));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x1cd30),5,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x1cc58));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x1c528),5,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x1c450));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x1b5f0),10,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x1b518));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x185a8),0x21,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x18148),4,0x118,target_0203237c);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x18070));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x17940),5,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x17868));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x16898),0xb,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x167c0));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x15510),0xd,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x15438));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x148b8),8,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x147e0));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x12840),0x16,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x12768));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x11d58),7,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x11c80));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x11b10),1,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x11a38));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x118c8),1,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x117f0));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x110c0),5,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x10fe8));
-  DestructWidgetParts_0203237c((int)((u8 *)arg0) + 0x10ed0);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xff00),0xb,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xfe28));
-  DestructWidgetParts_0203237c((int)((u8 *)arg0) + 0xfd10);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xf8c0),3,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xf7e8));
-  DestructWidgetParts_0203237c((int)((u8 *)arg0) + 0xf6d0);
-  DestructWidgetParts_0203237c((int)((u8 *)arg0) + 0xf5b8);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xf448),1,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xf370));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xedb0),4,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xecd8));
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xec00));
-  DestructWidgetParts_0203237c((int)((u8 *)arg0) + 0xeae8);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xd9a8),0xc,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xd8d0));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0xaad0),0x20,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0xa9f8));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x9468),0xf,0x170,DestructWidget_02012898);
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x7ed8),0xf,0x170,DestructWidget_02012898);
-  target_02012898_a1((int)((u8 *)arg0) + 0x7d68);
-  DestroySoundHandle((int)((u8 *)arg0) + 0x7d60);
-  DestroyMemberAt20((int)((u8 *)arg0) + 0x7cc4);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x7bc8));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x78e8),2,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x7810));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x6f70),6,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x6e98));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x6488),7,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x63b0));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x56c0),9,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x55e8));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x2ac8),0x1e,0x170,DestructWidget_02012898);
-  DestructWidgetList_02012908((int **)((int)((u8 *)arg0) + 0x29f0));
-  DestroySoundHandle((int)((u8 *)arg0) + 0x29e8);
-  DestroySoundHandle((int)((u8 *)arg0) + 0x29e0);
-  DestroySoundHandle((int)((u8 *)arg0) + 0x29d8);
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x29c4));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x29b0));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x299c));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x2988));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x2974));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x2960));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x294c));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x2938));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x2924));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x2910));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x28fc));
-  DestructImageBufferC((uint *)((int)((u8 *)arg0) + 0x28e8));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x28c0));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x2898));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x2870));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x2848));
-  DestroyArray((void *)((int)((u8 *)arg0) + 0x25f0),0xf,0x28,target_01ff81fc);
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x25c8));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x25a0));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x2578));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x2550));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x2528));
-  DestructImageBuffer((uint *)((int)((u8 *)arg0) + 0x2500));
-  ConstructResource((uint *)((int)((u8 *)arg0) + 0x24f4));
-  ConstructResource((uint *)((int)((u8 *)arg0) + 0x24e8));
-  DestructSceneControlBaseMembers(arg0,(void *)((u32)target_0220be54));
-  return arg0;
+  gMessageBank.method_0200c390(0x14);
+  gMessageBank.method_0200c390(0x15);
+  FreeTextStringBuffer(editor->textBuffer);
+  DestructMicrogameDisplay(&editor->ruleDisplay);
+  DestructMicrogameDisplay(&editor->stageDisplay);
+  target_01ff9ca0_a1(&editor->runtime);
+  FreeImageBufferB(editor->canvas2B8F8);
+  FreeImageBufferB(editor->canvas2B878);
+  DestructTextPanel(editor->promptSprite);
+  target_02012898_a1(&editor->control2B2B4);
+  DestroySoundHandle(&editor->listControl[0xC0]);
+  DestroyMemberAt20(&editor->listControl[0x24]);
+  DestroySceneObject(editor->textWidget);
+  DestroyArray(editor->controls27468, 40, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panel27390);
+  DestroyArray(editor->controls25E00, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
+  DestroyArray(editor->controls24870, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
+  DestroyArray(editor->controls232E0, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
+  DestroyArray(editor->controls23000, 2, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panel22F28);
+  DestroyArray(&editor->control22DB8, 1, sizeof(EditorControl), DestructWidget_02012898);
+  DestroyArray(editor->controls21828, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panel21750);
+  DestructWidgetList_02012908(&editor->panel21678);
+  DestructWidgetList_02012908(&editor->confirmPanel);
+  DestroyArray(editor->confirmRowMarkers, 2, sizeof(EditorControl), DestructWidget_02012898);
+  DestroyArray(editor->speedButtons, 6, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->speedPanel);
+  DestroyArray(editor->directionButtons, 11, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetParts_0203237c(&editor->sprite1F860);
+  DestructWidgetList_02012908(&editor->directionPanel);
+  DestroyArray(&editor->areaControl, 1, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->areaPanel);
+  DestructWidgetParts_0203237c(&editor->referenceSprite);
+  DestructWidgetParts_0203237c(&editor->positionSprite);
+  DestroyArray(editor->positionControls, 3, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->positionPanel);
+  DestroyArray(editor->rangeEndCounterControls, 5, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->rangeEndCounter);
+  DestroyArray(editor->rangeStartCounterControls, 5, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->rangeStartCounter);
+  DestroyArray(editor->timeRangeControls, 6, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->timeRangePanel);
+  DestroyArray(editor->timeCounterControls, 5, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->timeCounter);
+  DestroyArray(editor->timeControls, 5, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->timePanel);
+  DestroyArray(editor->artPlaybackButtons, 10, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->artPlaybackPanel);
+  DestroyArray(editor->artButtons, 33, sizeof(EditorControl), DestructWidget_02012898);
+  DestroyArray(editor->artSlotPreviews, 4, sizeof(EditorSprite), target_0203237c);
+  DestructWidgetList_02012908(&editor->artPanel);
+  DestroyArray(editor->rowButtons, 5, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->rowPanel);
+  DestroyArray(editor->optionButtons, 11, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->optionPanel);
+  DestroyArray(editor->ruleItemButtons, 13, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->ruleItemPanel);
+  DestroyArray(editor->ruleButtons, 8, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->rulePanel);
+  DestroyArray(editor->listControlsB, 22, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->listPanelB);
+  DestroyArray(editor->listControlsA, 7, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->listPanelA);
+  DestroyArray(&editor->control11B10, 1, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panel11A38);
+  DestroyArray(&editor->control118C8, 1, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panel117F0);
+  DestroyArray(editor->exampleControls, 5, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->examplePanel);
+  DestructWidgetParts_0203237c(&editor->sprite10ED0);
+  DestroyArray(editor->controlsFF00, 11, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panelFE28);
+  DestructWidgetParts_0203237c(&editor->spriteFD10);
+  DestroyArray(editor->controlsF8C0, 3, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panelF7E8);
+  DestructWidgetParts_0203237c(&editor->spriteF6D0);
+  DestructWidgetParts_0203237c(&editor->spriteF5B8);
+  DestroyArray(&editor->controlF448, 1, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panelF370);
+  DestroyArray(editor->controlsEDB0, 4, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panelECD8);
+  DestructWidgetList_02012908(&editor->previewPanel);
+  DestructWidgetParts_0203237c(&editor->artPreview);
+  DestroyArray(editor->objectInfoControls, 12, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->objectInfoPanel);
+  DestroyArray(editor->objectButtons, 32, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->objectPanel);
+  DestroyArray(editor->controls9468, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
+  DestroyArray(editor->controls7ED8, EDITOR_OBJECTS, sizeof(EditorControl), DestructWidget_02012898);
+  target_02012898_a1(&editor->control7D68);
+  DestroySoundHandle(&editor->widget7CA0[0xC0]);
+  DestroyMemberAt20(&editor->widget7CA0[0x24]);
+  DestructWidgetList_02012908(&editor->firstTabPanel);
+  DestroyArray(editor->controls78E8, 2, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panel7810);
+  DestroyArray(editor->topBarButtons, 6, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->topBar);
+  DestroyArray(editor->controls6488, 7, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panel63B0);
+  DestroyArray(editor->controls56C0, 9, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panel55E8);
+  DestroyArray(editor->controls2AC8, 30, sizeof(EditorControl), DestructWidget_02012898);
+  DestructWidgetList_02012908(&editor->panel29F0);
+  DestroySoundHandle(editor->sound29E8);
+  DestroySoundHandle(editor->sound29E0);
+  DestroySoundHandle(editor->soundEffects);
+  DestructImageBufferC(editor->tilemaps[11]);
+  DestructImageBufferC(editor->tilemaps[10]);
+  DestructImageBufferC(editor->tilemaps[9]);
+  DestructImageBufferC(editor->tilemaps[8]);
+  DestructImageBufferC(editor->tilemaps[7]);
+  DestructImageBufferC(editor->tilemaps[6]);
+  DestructImageBufferC(editor->tilemaps[5]);
+  DestructImageBufferC(editor->tilemaps[4]);
+  DestructImageBufferC(editor->tilemaps[3]);
+  DestructImageBufferC(editor->tilemaps[2]);
+  DestructImageBufferC(editor->tilemaps[1]);
+  DestructImageBufferC(editor->tilemaps[0]);
+  DestructImageBuffer(editor->images2848[3]);
+  DestructImageBuffer(editor->images2848[2]);
+  DestructImageBuffer(editor->images2848[1]);
+  DestructImageBuffer(editor->images2848[0]);
+  DestroyArray(editor->objectImages, EDITOR_OBJECTS, sizeof(CanvasSurface), target_01ff81fc);
+  DestructImageBuffer(editor->images[5]);
+  DestructImageBuffer(editor->images[4]);
+  DestructImageBuffer(editor->images[3]);
+  DestructImageBuffer(editor->images[2]);
+  DestructImageBuffer(editor->images[1]);
+  DestructImageBuffer(editor->images[0]);
+  target_0200794c_a1(editor->palettes[1]);
+  target_0200794c_a1(editor->palettes[0]);
+  DestructSceneBase(editor, target_0220be54);
+  return editor;
 }
 

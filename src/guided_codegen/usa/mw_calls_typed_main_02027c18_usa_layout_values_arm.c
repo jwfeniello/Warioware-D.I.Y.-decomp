@@ -4,6 +4,8 @@
 #define InitLidCallbacks target_02026910
 #define InitGameSystems target_02027f3c
 #define WaitRtcCommand_c5c0 target_0209c634
+#define gRandom target_01ffe200
+#define gBackupDevice target_0219f920
 #define SeedMicrogameRandomState target_01ff813c
 #define InitCartridgeDevice target_02006cb0
 /* NAMES END */
@@ -13,8 +15,8 @@ typedef unsigned char u8;
 extern int InitLidCallbacks();
 extern int InitGameSystems();
 extern int WaitRtcCommand_c5c0();
-extern u8 target_01ffe200[];
-extern u8 target_0219f920[];
+extern u8 gRandom[];
+extern u8 gBackupDevice[];
 extern u8 target_021a2b3c[];
 extern void SeedMicrogameRandomState();
 extern void InitCartridgeDevice();
@@ -25,8 +27,8 @@ int  InitGameStartup(void *a1)
 
   *((u32 *)a1 + 5) = 0;
   WaitRtcCommand_c5c0(v3);
-  SeedMicrogameRandomState(((void *)target_01ffe200), v3[2] + 60 * v3[1] + 3600 * v3[0]);
-  InitCartridgeDevice(((void *)target_0219f920));
+  SeedMicrogameRandomState(((void *)gRandom), v3[2] + 60 * v3[1] + 3600 * v3[0]);
+  InitCartridgeDevice(((void *)gBackupDevice));
   InitLidCallbacks((int)((void *)target_021a2b3c));
   return InitGameSystems((int)a1, 0);
 }

@@ -4,6 +4,7 @@
 #define WriteEditedText_0203b55c target_0203b55c
 #define DrawSceneEditTextLabels_021e1dd8 target_021e1dd8
 #define RestartControlAnimation target_0200f274
+#define gBgLayers target_021a0ad0
 #define SetRecordSlotPickerVisibility target_021e180c
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
@@ -18,7 +19,7 @@
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern u8 target_021b5d24[], target_021b5d40[], target_021e395c[],
-    target_021e3a14[], target_021a0ad0[];
+    target_021e3a14[], gBgLayers[];
 extern MemberCallbackRecord target_021e2c00[];
 void SetRecordSlotPickerVisibility(u8 *), LoadTwoResources(u8 *),
     LoadScreenTilemap(u8 *, u8 *, int, int), ResetTextEditorState(u8 *),

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplySceneResources ov026_021eb064_usa_ApplySceneResources
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
 #define IsSceneEnabled target_02039dbc
@@ -18,13 +19,13 @@ struct Resource {
   int data[3];
 };
 extern "C" {
-extern Resource target_021a0a6c[];
+extern Resource gPalettes[];
 extern u8 target_021edac8[], target_021eda88[], target_021ed7f0[],
     target_021ed8d4[];
 int IsSceneEnabled(u8 *), GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(Resource *, u8 *, int),
     LoadPaletteFromBuffer(Resource *, u8 *, int), LoadTwoResources(u8 *),
-    LoadSceneTileResources_021ebe70(u8 *), ApplySpriteIfEnabled(u8 *, int),
+    LoadSceneTileResources_021ebe70(u8 *), PlaySoundIfEnabled(u8 *, int),
     SetSpriteAnimParams(u8 *, int, int, int), SetSpriteAnimationIndex(u8 *, int),
     SetControlVisibility(u8 *, int), AttachChildToVector_02010eb0(u8 *, u8 *),
     PlaySoundEffectAlt(u8 *, int);
@@ -33,21 +34,21 @@ extern "C" void ApplySceneResources(u8 *state) {
   if (IsSceneEnabled(state)) {
     switch (*(int *)(state + 0x43e58)) {
     case 2:
-      ApplySpriteIfEnabled(state + 0x411c8, 0x1cd);
+      PlaySoundIfEnabled(state + 0x411c8, 0x1cd);
       break;
     case 0:
-      ApplySpriteIfEnabled(state + 0x411c8, 0x1d5);
+      PlaySoundIfEnabled(state + 0x411c8, 0x1d5);
       break;
     case 1:
-      ApplySpriteIfEnabled(state + 0x411c8, 0x1dd);
+      PlaySoundIfEnabled(state + 0x411c8, 0x1dd);
       break;
     default:
-      ApplySpriteIfEnabled(state + 0x411c8, 0x1cd);
+      PlaySoundIfEnabled(state + 0x411c8, 0x1cd);
       break;
     }
   }
   LoadTwoResources(target_021eda88);
-  LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(20)], target_021edac8, 0);
-  LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(36)], target_021edac8, 0);
+  LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(20)], target_021edac8, 0);
+  LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(36)], target_021edac8, 0);
   LoadSceneTileResources_021ebe70(state);
 }

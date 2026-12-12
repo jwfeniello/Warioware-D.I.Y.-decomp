@@ -4,6 +4,7 @@
 #define MoveSpriteToObjectPos target_0200f144
 #define SeekControlAnimationToEnd target_0200e360
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gPalettes target_021a0a6c
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -16,7 +17,7 @@ extern "C" {
 void SetControlVisibility(u8 *, int), MoveSpriteToObjectPos(u8 *, u8 *, int, int),
     SeekControlAnimationToEnd(u8 *);
 int GetSpriteShapeSizeIndex(int);
-extern Palette target_021a0a6c[];
+extern Palette gPalettes[];
 extern const u8 target_021e421c[];
 }
 struct Flags {
@@ -41,7 +42,7 @@ extern "C" void UpdateSceneSelectionPalette(u8 *scene,
                     scene + 0x2700 + (*(int *)(scene + 0xc6c8)) * 0x170, 8, 4);
     if (!shown)
       SeekControlAnimationToEnd((scene + 0x3280));
-    Palette *p = &target_021a0a6c[GetSpriteShapeSizeIndex(22)];
+    Palette *p = &gPalettes[GetSpriteShapeSizeIndex(22)];
     assignField(p->colors[0],
                 p->colors[target_021e421c[(*(int *)(scene + 0xc6c8))]]);
     ((Attribute *)(scene + 0x61cc))->palette = (u16)(*(int *)(scene + 0xc6c8));

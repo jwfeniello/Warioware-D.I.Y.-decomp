@@ -23,136 +23,136 @@ void * GetEditorModePanel(MicrogameEditor *editor) {
     case 3:
         return &editor->artPanel;
     case 4:
-        return &editor->panel1B518;
+        return &editor->artPlaybackPanel;
     case 5:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 6:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 7:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 8:
-        return &editor->panel1EDE8;
+        return &editor->positionPanel;
     case 9:
-        return &editor->panel1F540;
+        return &editor->areaPanel;
     case 10:
         return &editor->objectPanel;
     case 11:
-        return &editor->panel1EDE8;
+        return &editor->positionPanel;
     case 12:
-        return &editor->panel215A0;
+        return &editor->confirmPanel;
     case EDITOR_RULE_ITEM:
         return &editor->ruleItemPanel;
     case EDITOR_PICK_CONDITION:
-        return &editor->panel167C0;
+        return &editor->optionPanel;
     case 15:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 16:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 17:
         if (ClampUnsigned_021e389c(ReadRuleBits((s32) &editor->editingRule.conditions[editor->conditionIndex], 4, 8), 0U, 1U) == 0) {
-            panel = &editor->panel1C450;
+            panel = &editor->timePanel;
         } else {
-            panel = &editor->panel1D460;
+            panel = &editor->timeRangePanel;
         }
         return panel;
     case 18:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 19:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 20:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 21:
         return &editor->objectPanel;
     case 22:
-        return &editor->panel1F540;
+        return &editor->areaPanel;
     case 23:
         return &editor->objectPanel;
     case 24:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 25:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 26:
         return &editor->artPanel;
     case 27:
-        return &editor->panel167C0;
+        return &editor->optionPanel;
     case EDITOR_EDIT_CONDITION:
-        return &editor->panel215A0;
+        return &editor->confirmPanel;
     case EDITOR_PICK_ACTION:
-        return &editor->panel167C0;
+        return &editor->optionPanel;
     case 31:
-        return &editor->panel167C0;
+        return &editor->optionPanel;
     case 32:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 33:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 34:
-        return &editor->panel1EDE8;
+        return &editor->positionPanel;
     case 35:
         return &editor->objectPanel;
     case 36:
-        return &editor->panel1EDE8;
+        return &editor->positionPanel;
     case 37:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 38:
-        return &editor->panel1EDE8;
+        return &editor->positionPanel;
     case 39:
-        return &editor->panel1F788;
+        return &editor->directionPanel;
     case 40:
-        return &editor->panel20948;
+        return &editor->speedPanel;
     case 41:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 42:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 43:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 44:
-        return &editor->panel1EDE8;
+        return &editor->positionPanel;
     case 45:
-        return &editor->panel1F540;
+        return &editor->areaPanel;
     case 46:
         return &editor->objectPanel;
     case 47:
-        return &editor->panel1EDE8;
+        return &editor->positionPanel;
     case 48:
         return &editor->objectPanel;
     case 49:
-        return &editor->panel167C0;
+        return &editor->optionPanel;
     case 50:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 51:
-        return &editor->panel1F540;
+        return &editor->areaPanel;
     case 52:
-        return &editor->panel20948;
+        return &editor->speedPanel;
     case 53:
         return &editor->objectPanel;
     case 54:
-        return &editor->panel1EDE8;
+        return &editor->positionPanel;
     case 55:
-        return &editor->panel20948;
+        return &editor->speedPanel;
     case 56:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 57:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case 58:
         return &editor->artPanel;
     case 59:
-        return &editor->panel1B518;
+        return &editor->artPlaybackPanel;
     case 60:
-        return &editor->panel167C0;
+        return &editor->optionPanel;
     case 61:
-        return &editor->panel167C0;
+        return &editor->optionPanel;
     case 62:
-        return &editor->panel167C0;
+        return &editor->optionPanel;
     case EDITOR_EDIT_ACTION:
-        return &editor->panel215A0;
+        return &editor->confirmPanel;
     case EDITOR_WIN_CONDITION:
         return &editor->ruleItemPanel;
     case EDITOR_PICK_WIN_CONDITION:
         return &editor->objectPanel;
     case 67:
-        return &editor->panel17868;
+        return &editor->rowPanel;
     case EDITOR_EDIT_WIN_CONDITION:
-        return &editor->panel215A0;
+        return &editor->confirmPanel;
     default:
         return NULL;
     }

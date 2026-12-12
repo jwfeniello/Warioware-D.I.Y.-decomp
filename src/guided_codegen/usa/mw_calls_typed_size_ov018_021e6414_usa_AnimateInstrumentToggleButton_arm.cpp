@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AnimateInstrumentToggleButton ov018_021e6414_usa_AnimateInstrumentToggleButton
+#define AnimateUndoButton ov018_021e6414_usa_AnimateInstrumentToggleButton
 #define StartWidgetMotion target_0200d78c
-#define GetArrayElement16 target_02088374
 #define SumAnimFrameDurations target_0204f2b4
+#define GetArrayElement16 target_02088374
 #define PlaySoundEffect target_02005ba4
 #define UpdateAnimationTimer target_0200d814
 #define DynamicCast target_020b6384
@@ -10,6 +10,11 @@
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
+#include "wwdiy/music_editor.h"
+/* The note editor as C++ sees it: 0x38 bytes, then the base class whose
+ * vtable is vtable38. Handlers in the table at 02207820 are member
+ * functions of the scene; static_cast to the base's member pointer type
+ * gives the 8-byte callback that widgets store. */
 struct Receiver {
   u8 base[56];
 };
@@ -21,61 +26,75 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
 extern Action target_02207820[];
-extern u8 target_020c0544[], target_020c0588[];
-u8 *DynamicCast(u8 *, u8 *, u8 *, int);
-void PlaySoundEffect(u8 *, int), UpdateAnimationTimer(u8 *),
+extern u8 target_020c0544[], target_020c0588[]; /* RTTI of the widget classes */
+MusicWidget *DynamicCast(void *, u8 *, u8 *, int);
+void PlaySoundEffect(MusicSound *, int), UpdateAnimationTimer(u8 *),
     StartWidgetMotion(u8 *, int, int, int, int, int, int),
-    AnimatePromptTextFromTable(u8 *, u8 *, int, int);
-u8 *GetArrayElement16(u8 *, int);
+    AnimatePromptTextFromTable(NoteEditor *, void *, int, int);
+u8 *GetArrayElement16(void *, int);
 int SumAnimFrameDurations(u8 *);
 }
 
-extern "C" void AnimateInstrumentToggleButton(u8 *scene,
-                                                                 u8 *control) {
+/* Animation numbers in the texture file's animation table. */
+#define ANIM_PRESS 180
+#define ANIM_PRESS_END 174
+#define ANIM_ON 178
+#define ANIM_ON_END 177
+#define ANIM_OFF 179
+#define ANIM_OFF_END 176
+
+/* Animates a toggle button: while undoAvailable is 0 it only plays the press
+ * animation (sound 3, handler 34); otherwise it flips undone and plays
+ * the on animation (sound 17, handler 33) or the off animation (sound 18,
+ * handler 32). Each animation is followed by its end animation, timed
+ * with SumAnimFrameDurations; the handler goes to the button's
+ * callbackA4. Sets bit 7 of flags58. */
+extern "C" void AnimateUndoButton(NoteEditor *editor,
+                                              MusicWidget *control) {
   int firstDuration;
   int totalDuration;
-  u8 *button;
+  MusicWidget *button;
   button = control;
   if (button)
     button = DynamicCast(control, target_020c0544, target_020c0588, -1);
-  if (!scene[0x2b760]) {
-    PlaySoundEffect(scene + 0x2347c, 3);
+  if (!editor->undoAvailable) {
+    PlaySoundEffect(&editor->soundEffects, 3);
     u16 firstFrameCount =
-        SumAnimFrameDurations(GetArrayElement16(*(u8 **)(scene + 0x24d4), 180));
-    button[44] &= ~1;
-    UpdateAnimationTimer(button + 36);
-    StartWidgetMotion(button + 36, 0, 180, 0, 0, 0, 1);
-    StartWidgetMotion(button + 36, (u16)firstFrameCount, 174, 0, 0, 0, 9);
-    *(Binding *)(button + 164) = static_cast<Binding>(target_02207820[34]);
-    AnimatePromptTextFromTable(scene, control, 0, 0);
-  } else if (!scene[0x2b761]) {
-    scene[0x2b761] = 1;
+        SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_PRESS));
+    button->motionFlags &= ~1;
+    UpdateAnimationTimer(button->motion);
+    StartWidgetMotion(button->motion, 0, ANIM_PRESS, 0, 0, 0, 1);
+    StartWidgetMotion(button->motion, (u16)firstFrameCount, ANIM_PRESS_END, 0, 0, 0, 9);
+    *(Binding *)&button->callbackA4 = static_cast<Binding>(target_02207820[34]);
+    AnimatePromptTextFromTable(editor, control, 0, 0);
+  } else if (!editor->undone) {
+    editor->undone = 1;
     firstDuration =
-        SumAnimFrameDurations(GetArrayElement16(*(u8 **)(scene + 0x24d4), 178));
+        SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_ON));
     totalDuration =
         firstDuration +
-        SumAnimFrameDurations(GetArrayElement16(*(u8 **)(scene + 0x24d4), 177));
-    button[44] &= ~1;
-    UpdateAnimationTimer(button + 36);
-    StartWidgetMotion(button + 36, 0, 178, 0, 0, 0, 1);
-    StartWidgetMotion(button + 36, (u16)firstDuration, 177, 0, 0, 0, 9);
-    StartWidgetMotion(button + 36, (u16)totalDuration, -1, 0, 0, 0, 9);
-    *(Binding *)(button + 164) = static_cast<Binding>(target_02207820[33]);
-    PlaySoundEffect(scene + 0x2347c, 17);
+        SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_ON_END));
+    button->motionFlags &= ~1;
+    UpdateAnimationTimer(button->motion);
+    StartWidgetMotion(button->motion, 0, ANIM_ON, 0, 0, 0, 1);
+    StartWidgetMotion(button->motion, (u16)firstDuration, ANIM_ON_END, 0, 0, 0, 9);
+    StartWidgetMotion(button->motion, (u16)totalDuration, -1, 0, 0, 0, 9);
+    *(Binding *)&button->callbackA4 = static_cast<Binding>(target_02207820[33]);
+    PlaySoundEffect(&editor->soundEffects, 17);
   } else {
-    scene[0x2b761] = 0;
+    editor->undone = 0;
     int firstFrameCount =
-        SumAnimFrameDurations(GetArrayElement16(*(u8 **)(scene + 0x24d4), 179));
+        SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_OFF));
     int endFrame =
         firstFrameCount +
-        SumAnimFrameDurations(GetArrayElement16(*(u8 **)(scene + 0x24d4), 176));
-    button[44] &= ~1;
-    UpdateAnimationTimer(button + 36);
-    StartWidgetMotion(button + 36, 0, 179, 0, 0, 0, 1);
-    StartWidgetMotion(button + 36, (u16)firstFrameCount, 176, 0, 0, 0, 9);
-    StartWidgetMotion(button + 36, (u16)endFrame, -1, 0, 0, 0, 9);
-    *(Binding *)(button + 164) = static_cast<Binding>(target_02207820[32]);
-    PlaySoundEffect(scene + 0x2347c, 18);
+        SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_OFF_END));
+    button->motionFlags &= ~1;
+    UpdateAnimationTimer(button->motion);
+    StartWidgetMotion(button->motion, 0, ANIM_OFF, 0, 0, 0, 1);
+    StartWidgetMotion(button->motion, (u16)firstFrameCount, ANIM_OFF_END, 0, 0, 0, 9);
+    StartWidgetMotion(button->motion, (u16)endFrame, -1, 0, 0, 0, 9);
+    *(Binding *)&button->callbackA4 = static_cast<Binding>(target_02207820[32]);
+    PlaySoundEffect(&editor->soundEffects, 18);
   }
-  scene[88] |= 128;
+  editor->flags58 |= 128;
 }

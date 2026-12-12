@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PageScrollBarAtTouch ov009_021dfaf4_usa_PageScrollBarAtTouch
 #define PlaySoundEffect target_02005ba4
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
@@ -9,12 +10,12 @@ extern MemberCallbackRecord target_021e1b80[];
 void PlaySoundEffect(u8 *, int);
 }
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(u8 *);
 }
 
 extern "C" void PageScrollBarAtTouch(u8 *s, u8 *button) {
-  int touchY = GetTouchPosition(target_020c97d8)[1];
+  int touchY = GetTouchPosition(gTouchInput)[1];
   short top = *(short *)(s + 0xe05e);
   short bottom = *(short *)(s + 0xe1ce);
   MemberCallbackRecord cb0, cb1, cb2;

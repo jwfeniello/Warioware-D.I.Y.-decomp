@@ -4,30 +4,29 @@
 #define LoadEditorPanelTiles_Surface25C8 ov019_021f69e8_usa_m2c_sweep_sp2p4_volatile
 #define LoadEditorPanelTiles1180 ov019_021f73c0_usa_m2c_sweep_sp2p4_byte
 #define LoadEditorPanelTiles1400 ov019_021f7418_usa_m2c_sweep_sp2p4_byte
-#define UpdateRuleTypeIconSprite ov019_021f7470_usa_m2c_sweep_sp2p4_byte
-#define DrawRuleTypeIconSprite ov019_021f750c_usa_m2c_sweep_sp2p4_byte
+#define ShowConditionKindIcon ov019_021f7470_usa_m2c_sweep_sp2p4_byte
+#define ShowActionKindIcon ov019_021f750c_usa_m2c_sweep_sp2p4_byte
 #define LoadEditorPanelTiles3480 ov019_021f7684_usa_m2c_sweep_sp2p4_byte
 #define LoadEditorPanelTiles3700 ov019_021f76dc_usa_m2c_sweep_sp2p4_byte
-#define QueueCanvasToVramDmaCopy target_01ff87fc
-#define GetSpriteTileNumber target_0200aa84
 #define InitCanvasSurface target_01ff82f0
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
+#define QueueCanvasToVramDmaCopy target_01ff87fc
 #define ClearFlagAndRefresh_0200d49c target_0200d49c
 #define Copy32 target_02095540
 #define AnimateEditorSlotControlMove target_021fd270
 #define GetCanvasPixelAddress target_02012d44
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
+#define GetSpriteTileNumber target_0200aa84
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_editor.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  InitCanvasSurface();
- CopyTilesWithDefault();
+ QueueCanvasToVram();
  QueueCanvasToVramDmaCopy();
  ClearFlagAndRefresh_0200d49c();
  Copy32();
@@ -37,65 +36,84 @@ s32 GetCanvasPixelAddress();
 s32 ReadRuleBits();
 u32 ClampUnsigned_021e389c();
 
-void LoadEditorPanelTiles_Surface25A0(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_r4;
-    s32 temp_r9;
+/* Target of QueueCanvasToVramDmaCopy: sub-screen OBJ tiles. */
+#define SUB_OBJ (GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ)
 
-    InitCanvasSurface(arg0 + 0x25A0, 0x1C, arg4);
-    temp_r4 = VOL_FIELD(arg0, s32 *, 0x25A8);
-    temp_r9 = VOL_FIELD(arg0, s32 *, 0x25A4);
-    Copy32(GetCanvasPixelAddress(arg0 + 0x2578, 0, arg3 * 8), temp_r9, temp_r4);
-    CopyTilesWithDefault(arg0 + 0x25A0, arg1, arg2 << 5);
+/* Makes editor image 4 a 28-tile wide, `heightTiles` high surface, fills
+ * it with the pixels of image 3 from tile row `row` on, and copies it to
+ * VRAM `target` at tile `tile`. The size and pixels are read through a
+ * volatile pointer in this order; plain reads compile differently. */
+void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *editor, M2C_UNK target, s32 tile, s32 row, s32 heightTiles) {
+    s32 size;
+    s32 pixels;
+
+    InitCanvasSurface(EDITOR_IMAGE(editor, 4), 0x1C, heightTiles);
+    size = ((volatile CanvasSurface *)EDITOR_IMAGE(editor, 4))->size;
+    pixels = (s32) ((volatile CanvasSurface *)EDITOR_IMAGE(editor, 4))->pixels;
+    Copy32(GetCanvasPixelAddress(EDITOR_IMAGE(editor, 3), 0, row * CANVAS_TILE), pixels, size);
+    QueueCanvasToVram(EDITOR_IMAGE(editor, 4), target, tile * CANVAS_TILE_BYTES_4BPP);
 }
 
-void LoadEditorPanelTiles_Surface25C8(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_r4;
-    s32 temp_r9;
+/* The same with editor image 5. */
+void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *editor, M2C_UNK target, s32 tile, s32 row, s32 heightTiles) {
+    s32 size;
+    s32 pixels;
 
-    InitCanvasSurface(arg0 + 0x25C8, 0x1C, arg4);
-    temp_r4 = VOL_FIELD(arg0, s32 *, 0x25D0);
-    temp_r9 = VOL_FIELD(arg0, s32 *, 0x25CC);
-    Copy32(GetCanvasPixelAddress(arg0 + 0x2578, 0, arg3 * 8), temp_r9, temp_r4);
-    CopyTilesWithDefault(arg0 + 0x25C8, arg1, arg2 << 5);
+    InitCanvasSurface(EDITOR_IMAGE(editor, 5), 0x1C, heightTiles);
+    size = ((volatile CanvasSurface *)EDITOR_IMAGE(editor, 5))->size;
+    pixels = (s32) ((volatile CanvasSurface *)EDITOR_IMAGE(editor, 5))->pixels;
+    Copy32(GetCanvasPixelAddress(EDITOR_IMAGE(editor, 3), 0, row * CANVAS_TILE), pixels, size);
+    QueueCanvasToVram(EDITOR_IMAGE(editor, 5), target, tile * CANVAS_TILE_BYTES_4BPP);
 }
 
-void LoadEditorPanelTiles1180(void *arg0) {
-    QueueCanvasToVramDmaCopy(((void *)arg0) + 0x2550, 0x28, 0x1180, GetSpriteTileNumber(((void *)arg0) + 0xF158) << 7, 0x280);
-    M2C_FIELD(arg0, u8 *, 0xF0BC) = (u8) ((M2C_FIELD(arg0, u8 *, 0xF0BC) & ~1) | 1);
+/* Copies icon `icon` of editor image 2 into the sprite tiles of
+ * `control` (EDITOR_ICON_BYTES, sub-screen OBJ VRAM). */
+#define COPY_ICON(editor, icon, control)     QueueCanvasToVramDmaCopy(EDITOR_IMAGE(editor, 2), SUB_OBJ, (icon) * EDITOR_ICON_BYTES,                              GetSpriteTileNumber((control)->image) << 7, EDITOR_ICON_BYTES)
+
+/* Shows icon 7 on control EDB0[2] and sets its CONTROL_ENABLED bit. */
+void LoadEditorPanelTiles1180(MicrogameEditor *editor) {
+    COPY_ICON(editor, 7, &editor->controlsEDB0[2]);
+    editor->controlsEDB0[2].inputFlags = (u8) ((editor->controlsEDB0[2].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 
-void LoadEditorPanelTiles1400(void *arg0) {
-    QueueCanvasToVramDmaCopy(((void *)arg0) + 0x2550, 0x28, 0x1400, GetSpriteTileNumber(((void *)arg0) + 0xF158) << 7, 0x280);
-    M2C_FIELD(arg0, u8 *, 0xF0BC) = (u8) ((M2C_FIELD(arg0, u8 *, 0xF0BC) & ~1) | 1);
+/* Shows icon 8 on control EDB0[2] and sets its CONTROL_ENABLED bit. */
+void LoadEditorPanelTiles1400(MicrogameEditor *editor) {
+    COPY_ICON(editor, 8, &editor->controlsEDB0[2]);
+    editor->controlsEDB0[2].inputFlags = (u8) ((editor->controlsEDB0[2].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 
-void UpdateRuleTypeIconSprite(void *arg0) {
-    u32 temp_r5;
+/* Shows the icon of the kind of the condition being edited (icons 8-14,
+ * kind clamped to 0-6) on control EDB0[1] and restarts its animation. */
+void ShowConditionKindIcon(MicrogameEditor *editor) {
+    u32 kind;
 
-    temp_r5 = ClampUnsigned_021e389c(ReadRuleBits((s32) (((void *)arg0) + 0x2B770 + (M2C_FIELD(arg0, s32 *, 0x2B7E8) * 8)), 0, 4), 0, 6);
-    QueueCanvasToVramDmaCopy(((void *)arg0) + 0x2550, 0x28, (temp_r5 + 8) * 0x280, GetSpriteTileNumber(((void *)arg0) + 0xEFE8) << 7, 0x280);
-    AnimateEditorSlotControlMove(arg0, 1, 2);
-    ClearFlagAndRefresh_0200d49c(((void *)arg0) + 0xEF44);
-    M2C_FIELD(arg0, u8 *, 0xEF4C) = (u8) ((M2C_FIELD(arg0, u8 *, 0xEF4C) & ~1) | 1);
+    kind = ClampUnsigned_021e389c(ReadRuleBits((s32) &editor->editingRule.conditions[editor->conditionIndex], 0, 4), 0, CONDITION_OUTCOME);
+    COPY_ICON(editor, kind + 8, &editor->controlsEDB0[1]);
+    AnimateEditorSlotControlMove(editor, 1, 2);
+    ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[1].animation);
+    editor->controlsEDB0[1].inputFlags = (u8) ((editor->controlsEDB0[1].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 
-void DrawRuleTypeIconSprite(void *arg0) {
-    u32 temp_r5;
+/* Shows the icon of the kind of the action being edited (icons 14-21,
+ * kind clamped to 0-7) on control EDB0[1] and restarts its animation. */
+void ShowActionKindIcon(MicrogameEditor *editor) {
+    u32 kind;
 
-    temp_r5 = ClampUnsigned_021e389c(ReadRuleBits((M2C_FIELD(arg0, s32 *, 0x2B7EC) * 0xC) + (((void *)arg0) + 0x2B7A0), 0, 4), 0, 7);
-    QueueCanvasToVramDmaCopy(((void *)arg0) + 0x2550, 0x28, (temp_r5 + 0xE) * 0x280, GetSpriteTileNumber(((void *)arg0) + 0xEFE8) << 7, 0x280);
-    AnimateEditorSlotControlMove(arg0, 1, 2);
-    ClearFlagAndRefresh_0200d49c(((void *)arg0) + 0xEF44);
-    M2C_FIELD(arg0, u8 *, 0xEF4C) = (u8) ((M2C_FIELD(arg0, u8 *, 0xEF4C) & ~1) | 1);
+    kind = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 0, 4), 0, 7);
+    COPY_ICON(editor, kind + 0xE, &editor->controlsEDB0[1]);
+    AnimateEditorSlotControlMove(editor, 1, 2);
+    ClearFlagAndRefresh_0200d49c(editor->controlsEDB0[1].animation);
+    editor->controlsEDB0[1].inputFlags = (u8) ((editor->controlsEDB0[1].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 
-void LoadEditorPanelTiles3480(void *arg0) {
-    QueueCanvasToVramDmaCopy(((void *)arg0) + 0x2550, 0x28, 0x3480, GetSpriteTileNumber(((void *)arg0) + 0xF158) << 7, 0x280);
-    M2C_FIELD(arg0, u8 *, 0xF0BC) = (u8) ((M2C_FIELD(arg0, u8 *, 0xF0BC) & ~1) | 1);
+/* Shows icon 21 on control EDB0[2] and sets its CONTROL_ENABLED bit. */
+void LoadEditorPanelTiles3480(MicrogameEditor *editor) {
+    COPY_ICON(editor, 21, &editor->controlsEDB0[2]);
+    editor->controlsEDB0[2].inputFlags = (u8) ((editor->controlsEDB0[2].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
 
-void LoadEditorPanelTiles3700(void *arg0) {
-    QueueCanvasToVramDmaCopy(((void *)arg0) + 0x2550, 0x28, 0x3700, GetSpriteTileNumber(((void *)arg0) + 0xEFE8) << 7, 0x280);
-    M2C_FIELD(arg0, u8 *, 0xEF4C) = (u8) ((M2C_FIELD(arg0, u8 *, 0xEF4C) & ~1) | 1);
+/* Shows icon 22 on control EDB0[1] and sets its CONTROL_ENABLED bit. */
+void LoadEditorPanelTiles3700(MicrogameEditor *editor) {
+    COPY_ICON(editor, 22, &editor->controlsEDB0[1]);
+    editor->controlsEDB0[1].inputFlags = (u8) ((editor->controlsEDB0[1].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
 }
-

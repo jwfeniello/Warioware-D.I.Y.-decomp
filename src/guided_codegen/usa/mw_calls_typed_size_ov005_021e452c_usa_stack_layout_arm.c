@@ -7,7 +7,7 @@
 #define SetMessageArg target_0200c250
 #define ExpandTextMarkers target_0200c084
 #define FreeTextStringBuffer target_0200c05c
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define InitTextStringBuffer target_0200c034
 #define snprintf target_020ab05c
 /* NAMES END */
@@ -75,7 +75,7 @@ extern u32 gMessageBank;
 s8 *ExpandTextMarkers(struct Data_ExpandTextMarkers_arg0 *, s8 *);
 struct Data_GetMessageString_result *GetMessageString(M2C_UNK *, s32);
 void *FreeTextStringBuffer(struct Data_FreeTextStringBuffer_arg0 *);
-void CopyTilesWithDefault(struct Data_CopyTilesWithDefault_arg0 *, s32, s32);
+void QueueCanvasToVram(struct Data_CopyTilesWithDefault_arg0 *, s32, s32);
 void InitTextStringBuffer(struct Data_InitTextStringBuffer_arg0 *);
 void SetMessageArg(void *, s32, s32);
 void snprintf(u8 *, u32, M2C_UNK *, s32);
@@ -122,7 +122,7 @@ void DrawTransferMessageText(struct Data_func_ov005_021e452c_arg0 *arg0,
                   outgoing_4);
   FreeTextStringBuffer((struct Data_FreeTextStringBuffer_arg0 *)&object.data);
   arg0->field_28c24 = temp_r4;
-  CopyTilesWithDefault(
+  QueueCanvasToVram(
       (struct Data_CopyTilesWithDefault_arg0 *)(&arg0->padding_0[0x3D8] + 0x28800),
       0x16, 0x20);
 }

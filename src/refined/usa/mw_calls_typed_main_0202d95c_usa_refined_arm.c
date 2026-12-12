@@ -1,43 +1,45 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ValidateRecordChecksum main_0202d95c_usa_refined
+#define IsCreationHeaderChecksumValid main_0202d95c_usa_refined
+#define ByteChecksum target_0202d3e8
 #define FreeHeapLocked target_0200274c
 #define MemCopyAsm target_020956d8
-#define ByteChecksum target_0202d3e8
 #define AllocWithFlags target_02002730
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/save.h"
+
 typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
+#define FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-M2C_UNK FreeHeapLocked();
-M2C_UNK MemCopyAsm();
-s32 ByteChecksum();
-void * AllocWithFlags();
+s32 FreeHeapLocked();
+s32 MemCopyAsm();       /* (source, destination, size) */
+s32 ByteChecksum();     /* (data, size) */
+void *AllocWithFlags();
 
-s32 ValidateRecordChecksum(M2C_UNK *arg0, void *arg1) {
-    s32 var_r5;
-    volatile void *var_r4;
+/* Checks the header checksum of a creation: copies the 0x100-byte header to
+ * `scratch` (or a temporary heap block), zeroes the fields the checksum
+ * leaves out (packedSize and both checksums) and compares ByteChecksum of
+ * the copy with headerChecksum. Returns 1 when they match. */
+s32 IsCreationHeaderChecksumValid(CreationHeader *creation, void *scratch) {
+    s32 valid;
+    volatile void *copy;  /* volatile: a plain pointer compiles differently */
 
-    var_r4 = arg1;
-    if (var_r4 == NULL) {
-        var_r4 = AllocWithFlags(0x100, 0);
+    copy = scratch;
+    if (copy == NULL) {
+        copy = AllocWithFlags(SAVE_HEADER_SIZE, 0);
     }
-    MemCopyAsm(arg0, var_r4, 0x100);
-    M2C_FIELD(var_r4, s32 *, 0x10) = 0;
-    M2C_FIELD(var_r4, s32 *, 0x14) = 0;
-    M2C_FIELD(var_r4, s32 *, 4) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x10) == ByteChecksum(var_r4, 0x100)) {
-        var_r5 = 1;
+    MemCopyAsm(creation, copy, SAVE_HEADER_SIZE);
+    FIELD(copy, s32 *, OFFSET_OF(CreationHeader, headerChecksum)) = 0;
+    FIELD(copy, s32 *, OFFSET_OF(CreationHeader, bodyChecksum)) = 0;
+    FIELD(copy, s32 *, OFFSET_OF(CreationHeader, packedSize)) = 0;
+    if (creation->headerChecksum == ByteChecksum(copy, SAVE_HEADER_SIZE)) {
+        valid = 1;
     } else {
-        var_r5 = 0;
+        valid = 0;
     }
-    if (arg1 == NULL) {
-        FreeHeapLocked(var_r4);
+    if (scratch == NULL) {
+        FreeHeapLocked(copy);
     }
-    return var_r5;
+    return valid;
 }
-

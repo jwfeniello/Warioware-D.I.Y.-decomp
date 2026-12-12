@@ -2,70 +2,55 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleFrameOverlayButton ov017_021eb38c_usa_cache_types
 #define AnimatePromptTextFromTable target_02037cf8
-#define GetObjectAnimationByte16 target_02031458
+#define gSaveManagerHigh target_021cad24
+#define gGraphicsEditObject target_021a2bcc
+#define gGraphicsEditAnimation target_021a2c8c
+#define GetObjectArtFrameCount target_02031458
 #define PlaySoundEffect target_02005ba4
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ToggleBackgroundLayerButton target_021eb2c0
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
-struct Data_AnimatePromptTextFromTable_arg1_field4 {
-    u8 padding_0[16];
-    u32 field_10;
-};
-struct Data_AnimatePromptTextFromTable_arg1 {
-    u8 padding_0[4];
-    struct Data_AnimatePromptTextFromTable_arg1_field4 * field_4;
-};
-struct Data_func_ov017_021eb2c0_arg0 {
-    u8 padding_0[118185];
-    u8 field_1cda9;
-    u8 field_1cdaa;
-};
-struct Data_func_ov017_021eb38c_arg0 {
-    u8 padding_0[118185];
-    u8 field_1cda9;
-    u8 field_1cdaa;
-};
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2bcc;
-extern s32 target_021a2c8c;
-s32 GetObjectAnimationByte16(s32, s32, s32);
-void PlaySoundEffect(void *, s32);
-void ActivateButtonAndPlaySound(void *, void *, int, s32, s32);
-void AnimatePromptTextFromTable(void *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
-void ToggleBackgroundLayerButton(struct Data_func_ov017_021eb2c0_arg0 *, void *);
+extern GraphicsAppState gSaveManagerHigh;
+extern s32 gGraphicsEditObject; /* object being edited */
+extern s32 gGraphicsEditAnimation; /* animation being edited */
+s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count */
+void PlaySoundEffect(GraphicsSound *, s32);
+void ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, s32, s32);
+void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
+void ToggleBackgroundLayerButton(GraphicsEditor *, GraphicsWidget *);
 
-void ToggleFrameOverlayButton(struct Data_func_ov017_021eb38c_arg0 *arg0, void *arg1) {
-    s32 outgoing_0;
-    s32 var_r1;
-    s32 var_r2;
+/* Press handler of the onion skin button (frameWidgets[11]): refuses
+ * (sound 3, prompt 2) for a one-frame animation. Turning the onion skin on
+ * first turns the background off (through its button). Toggles
+ * onionSkinShown, animates the button and shows the prompt for the new
+ * state. */
+void ToggleFrameOverlayButton(GraphicsEditor *editor, GraphicsWidget *button) {
+    s32 shown;
+    s32 off;
 
-    if (GetObjectAnimationByte16(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, target_021a2c8c) == 1) {
-        PlaySoundEffect(&arg0->padding_0[0x364] + 0x2800, 3);
-        AnimatePromptTextFromTable(arg0, (struct Data_AnimatePromptTextFromTable_arg1 *) arg1, 2, 0);
+    if (GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation) == 1) {
+        PlaySoundEffect(&editor->soundEffects, 3);
+        AnimatePromptTextFromTable(editor, button, 2, 0);
         return;
     }
-    if ((arg0->field_1cda9 != 0) && (arg0->field_1cdaa == 0)) {
-        ToggleBackgroundLayerButton((struct Data_func_ov017_021eb2c0_arg0 *) arg0, &arg0->padding_0[0xC60] + 0xC000);
+    if ((editor->backgroundShown != 0) && (editor->onionSkinShown == 0)) {
+        ToggleBackgroundLayerButton(editor, &editor->frameWidgets[FRAME_BACKGROUND_BUTTON]);
     }
-    if (arg0->field_1cdaa == 0) {
-        var_r1 = 1;
+    if (editor->onionSkinShown == 0) {
+        shown = 1;
     } else {
-        var_r1 = 0;
+        shown = 0;
     }
-    arg0->field_1cdaa = var_r1;
-    if (!(var_r1 & 0xFF)) {
-        var_r2 = 1;
+    editor->onionSkinShown = shown;
+    if (editor->onionSkinShown == 0) {
+        off = 1;
     } else {
-        var_r2 = 0;
+        off = 0;
     }
-    outgoing_0 = 0;
-    u32 call_value_26_0 = (u32)(arg0);
-    ActivateButtonAndPlaySound(arg0, arg1, var_r2, 1, outgoing_0);
-    AnimatePromptTextFromTable(call_value_26_0, (struct Data_AnimatePromptTextFromTable_arg1 *) arg1, (s32) arg0->field_1cdaa, 0);
+    ActivateButtonAndPlaySound(editor, button, off, 1, 0);
+    AnimatePromptTextFromTable(editor, button, (s32) editor->onionSkinShown, 0);
 }

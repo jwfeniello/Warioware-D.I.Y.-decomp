@@ -5,6 +5,7 @@
 #define Transfer_Call0202220c target_020266c4
 #define SetMessageArg target_0200c250
 #define GetMessageString target_0200c3cc
+#define gNoCallback target_020bfc00
 #define GetTransferContext_020263b8 target_020263b8
 #define LookUpSaveRecordSlot target_0202669c
 #define Transfer_Call02021f44 target_02026634
@@ -29,7 +30,7 @@ struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
-extern Binding target_020bfc00;
+extern Binding gNoCallback;
 extern Action target_02204fa0[];
 extern u8 gMessageBank[], *target_021a2b90, target_021a2b5f;
 extern int target_021a2b84, target_021a2bc8;
@@ -117,6 +118,6 @@ extern "C" void ConfirmTransferRecordSlot(u8 *s) {
   ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, message));
   ShowTransferMenuPrompt(s, *(u8 **)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
   ConfigurePromptWindow_02038514(s, static_cast<Binding>(target_02204fa0[115]),
-                  target_020bfc00);
+                  gNoCallback);
   ResetTransferPromptFields(s);
 }

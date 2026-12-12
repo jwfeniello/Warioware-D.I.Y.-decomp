@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenTransferSlotActionDialog ov005_021e8f54_usa_OpenTransferSlotActionDialog
+#define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ResetTransferPromptFields target_021fff00
@@ -14,7 +15,7 @@ typedef void (Scene::*CB)();
 extern "C" {
 extern int target_021a2b80;
 extern CB target_02205fa0[];
-extern CB target_020bfc00;
+extern CB gNoCallback;
 
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
@@ -28,9 +29,9 @@ extern "C" void OpenTransferSlotActionDialog(u8 *s, int mode,
                                                                 int b, int c) {
   ResetTransferPromptFields(s);
   target_021a2b80 = *(int *)(s + 0x25b8);
-  CB n = target_020bfc00;
+  CB n = gNoCallback;
   ConfigureTransferSelectionBindings(s, 0, mode, b, c, target_02205fa0[139], target_02205fa0[140],
-                  n, n, *(volatile CB *)&target_020bfc00);
+                  n, n, *(volatile CB *)&gNoCallback);
   if (mode)
     SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70034), 0);
   else {

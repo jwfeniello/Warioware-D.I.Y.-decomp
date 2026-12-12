@@ -1,8 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SaveRecordWithPrompt ov008_021ded40_usa_Function
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 #define CheckFileExistsWhenIdle target_0200604c
 #define IsStorageFlag2Clear target_02039df4
 #define StartScreenFadeOnce target_02005f30
+#define gNoCallback target_020bfc00
 #define IsValidArchiveHeader target_0202da58
 #define LoadSaveRecordToBuffer target_0202be60
 #define SetRecordSlotHalfword target_0202a3dc
@@ -28,14 +31,14 @@ typedef MemberCallbackRecord CB;
 
 extern "C" {
 extern u8 target_021a5d24[];
-extern u8 target_021a2d24[];
+extern u8 gSaveManager[];
 extern s32 target_021a2c34;
 extern s32 target_021a2bec;
 extern u8 target_020ca010[];
-extern u8 target_021cad24[];
+extern u8 gSaveManagerHigh[];
 extern u8 gMessageBank[];
 extern u8 target_021a2cd4[];
-extern CB target_020bfc00;
+extern CB gNoCallback;
 s32 IsValidArchiveHeader(u8 *);
 void LoadSaveRecordToBuffer(u8 *, u8 *, s32, s32, s32);
 void CheckFileExistsWhenIdle(u8 *, s32);
@@ -60,7 +63,7 @@ extern "C" void SaveRecordWithPrompt(u8 *s)
     u8 *mgr = target_021a5d24;
     if (IsValidArchiveHeader(mgr) == 0) {
         for (i = 0; i < 2; i++)
-            LoadSaveRecordToBuffer(target_021a2d24, s + 0x24c8 + (i << 16), target_021a2c34, 10, i);
+            LoadSaveRecordToBuffer(gSaveManager, s + 0x24c8 + (i << 16), target_021a2c34, 10, i);
     }
     switch (target_021a2c34) {
     case 0:
@@ -82,8 +85,8 @@ extern "C" void SaveRecordWithPrompt(u8 *s)
     InitNameEntryScene(s);
     s32 flag = 0;
     if (IsValidArchiveHeader(mgr) != 0) {
-        u8 *d = target_021a2d24;
-        switch (W(target_021cad24, 0xb10)) {
+        u8 *d = gSaveManager;
+        switch (W(gSaveManagerHigh, 0xb10)) {
         case 0: {
             s32 r = GetSaveRecordTableEntry(d, target_021a2c34, W(d, 0x28b14));
             SetRecordSlotHalfword(d, target_021a2c34, target_021a2bec, r);
@@ -94,10 +97,10 @@ extern "C" void SaveRecordWithPrompt(u8 *s)
                             (u16)((W(d, 0x28b14) + 1) | 0xc000));
             break;
         }
-        target_021cad24[0xb08] = 1;
+        gSaveManagerHigh[0xb08] = 1;
         ClearBuffer100(mgr);
         for (i = 0; i < 2; i++)
-            LoadSaveRecordToBuffer(target_021a2d24, s + 0x24c8 + (i << 16), target_021a2c34, 10, i);
+            LoadSaveRecordToBuffer(gSaveManager, s + 0x24c8 + (i << 16), target_021a2c34, 10, i);
         PlaySoundEffect(s + 0x22654, 0x23);
         flag = 1;
     }
@@ -106,9 +109,9 @@ extern "C" void SaveRecordWithPrompt(u8 *s)
     if (flag) {
         u8 *r = GetMessageString(gMessageBank, target_021a2c34 + 0x30002);
         SizePromptToText(s, s + 0x22618, r, 0x280, 1, 0xb, 0xc, 0x14);
-        ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
-        if (target_021cad24[0xb08] != 0)
-            CommitSaveWithWorkerSync(target_021a2d24);
+        ConfigurePromptWindow_02038514(s, gNoCallback, gNoCallback);
+        if (gSaveManagerHigh[0xb08] != 0)
+            CommitSaveWithWorkerSync(gSaveManager);
     }
     target_021a2cd4[0x1c] = 0;
     W(target_021a2cd4, 0x18) = 0;

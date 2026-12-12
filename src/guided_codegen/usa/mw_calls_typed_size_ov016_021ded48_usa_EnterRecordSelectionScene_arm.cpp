@@ -1,5 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterRecordSelectionScene ov016_021ded48_usa_EnterRecordSelectionScene
+#define gEditLock target_021a2c24
+#define gSaveManagerHigh target_021cad24
+#define gNoCallback target_020bfc00
+#define gRandom target_01ffe200
+#define gSaveManager target_021a2d24
 #define CallInitializeScenePromptControls target_0203566c
 #define CalculateRecordRating target_021f2800
 #define GenerateRecordPreviewAndCode target_020307fc
@@ -15,10 +20,10 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_020bfc00;
-extern u8 target_01ffe200[], target_021a2d24[], target_021cad24[],
+extern MemberCallbackRecord gNoCallback;
+extern u8 gRandom[], gSaveManager[], gSaveManagerHigh[],
     target_020c0b54[], *target_021cb850;
-extern int target_021a2c24, target_021a2c90;
+extern int gEditLock, target_021a2c90;
 void CallInitializeScenePromptControls(u8 *), CalculateRecordRating(u8 *),
     GenerateRecordPreviewAndCode(u8 *, int, int, int), InitRecordFromProfile(u8 *, int, int, int),
     InitRecordSelectionEntry(u8 *, int, int, int), LoadSceneRecordSelections(u8 *),
@@ -29,9 +34,9 @@ int NextMicrogameRandomValue(u8 *), GetLatestDate();
 
 extern "C" void EnterRecordSelectionScene(u8 *s) {
   CallInitializeScenePromptControls(s);
-  u8 *data = target_021a2d24;
-  int time = NextMicrogameRandomValue(target_01ffe200);
-  bool alt = target_021a2c24 == 3 || target_021a2c24 == 2;
+  u8 *data = gSaveManager;
+  int time = NextMicrogameRandomValue(gRandom);
+  bool alt = gEditLock == 3 || gEditLock == 2;
   int record = alt ? ((int *)(data + 0x6c8))[target_021a2c90]
                    : ((int *)(data + 0x6bc))[target_021a2c90];
   int level = GetLatestDate();
@@ -44,18 +49,18 @@ extern "C" void EnterRecordSelectionScene(u8 *s) {
     break;
   }
   case 1:
-    InitRecordFromProfile(*(u8 **)(target_021cad24 + 0xb2c), record, time, level);
+    InitRecordFromProfile(*(u8 **)(gSaveManagerHigh + 0xb2c), record, time, level);
     break;
   case 2:
-    InitRecordSelectionEntry(*(u8 **)(target_021cad24 + 0xb2c), record, time, level);
+    InitRecordSelectionEntry(*(u8 **)(gSaveManagerHigh + 0xb2c), record, time, level);
     break;
   }
   LoadSceneRecordSelections(s);
-  if (target_021a2c24 != 2) {
+  if (gEditLock != 2) {
     target_021df020(s);
     InitSceneSelectionScreen(s, *target_020c0b54);
     ShowControlWithParams(s + 0xc2d4, 1, 16, 1, 1);
-    *(MemberCallbackRecord *)(s + 0xc388) = target_020bfc00;
+    *(MemberCallbackRecord *)(s + 0xc388) = gNoCallback;
   } else
     SetRecordSelectionSceneMode(s, 0);
 }

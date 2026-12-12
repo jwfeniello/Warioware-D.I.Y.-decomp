@@ -3,8 +3,8 @@
 #define DrawModeTypeLabelPanel main_02040f98_usa_m2c_abi_sweep_sp2p4_byte_s
 #define SetKeyboardButtonsVisible main_02042388_usa_m2c_abi_sweep_sp2p4_natural_s
 #define SetControlVisibility target_0200ea20
-#define FillCanvasRowWithColor target_01ff83b0
-#define CopyTilesWithDefault target_01ff87cc
+#define FillCanvasRange target_01ff83b0
+#define QueueCanvasToVram target_01ff87cc
 #define DrawMenuSubPageEntry target_02040e78
 #define DrawAlignedSpriteLabel target_02041598
 #define LayoutKeyboardTextControls target_020422a8
@@ -17,8 +17,8 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-M2C_UNK FillCanvasRowWithColor();
-M2C_UNK CopyTilesWithDefault();
+M2C_UNK FillCanvasRange();
+M2C_UNK QueueCanvasToVram();
 M2C_UNK SetControlVisibility();
 extern s32 DrawMenuSubPageEntry();
 void DrawAlignedSpriteLabel();
@@ -42,8 +42,8 @@ void DrawModeTypeLabelPanel(void *arg0, void *arg1, s32 arg2, u8 arg3) {
             SetControlVisibility(temp_r0, 0);
         }
         if (M2C_FIELD(arg0, u8 *, 0x1C5) != 0) {
-            FillCanvasRowWithColor(((void *)arg0) + 0x110, 0, 1, M2C_FIELD(arg0, s32 *, 0x118));
-            CopyTilesWithDefault(((void *)arg0) + 0x110, M2C_FIELD(arg0, s32 *, 0xD8), 0x5400);
+            FillCanvasRange(((void *)arg0) + 0x110, 0, 1, M2C_FIELD(arg0, s32 *, 0x118));
+            QueueCanvasToVram(((void *)arg0) + 0x110, M2C_FIELD(arg0, s32 *, 0xD8), 0x5400);
         }
     }
 }

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define gRandom target_01ffe200
 #define SetSpriteAnimationIndex target_0200aa2c
 #define GetSpriteTileNumber target_0200aa84
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
@@ -9,6 +10,7 @@
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
 #define PositionSceneMotionSprites target_021e13f0
 #define GetEntrySpriteIndex target_021e1788
+#define gFont target_021a0a38
 #define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
@@ -46,9 +48,9 @@ int GetEntrySpriteIndex(void *, s32);
 void SetSpriteAnimationIndex(void *, int);
 
 extern u8 target_021e47a0[];
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 extern u8 gMessageBank[];
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 extern u8 target_021e5ba0[];
 extern u8 target_021e5b94[];
 extern u8 target_021e5bb8[];
@@ -78,7 +80,7 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
     obj.vt[1](&obj, 0);
     Text text;
     text.obj = &obj;
-    text.font = target_021a0a38;
+    text.font = gFont;
     text.a = 0;
     text.b = 1;
     int str = GetMessageString(gMessageBank, TBL(i) + 0x3a0020);
@@ -106,7 +108,7 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
     NNSi_G2dTextCanvasDrawText(&text, 0x40, 8, 2, 0x212, str, p);
   }
 
-  int idx = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 2);
+  int idx = RandomRangeInclusive_01ff80b4(gRandom, 0, 2);
   u8 *t = 0;
   switch (COUNT) {
   case 1: t = PICK(target_021e5ba0); break;
@@ -117,7 +119,7 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
   case 6: t = PICK(target_021e5bc4); break;
   }
   int flag = 0;
-  if (RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 1) != 0) {
+  if (RandomRangeInclusive_01ff80b4(gRandom, 0, 1) != 0) {
     flag = 1;
   }
   if (t != 0) {
@@ -135,7 +137,7 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
       W(e, 8) = W(e, 0x1c);
       W(e, 0xc) = W(e, 0x20);
       W(e, 0x10) = 0;
-      W(e, 0x14) = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 0xffff);
+      W(e, 0x14) = RandomRangeInclusive_01ff80b4(gRandom, 0, 0xffff);
       W(e, 0x18) = 0;
       W(e, 0x34) = W(r, 0x18);
       W(e, 0x38) = W(r, 0x1c);

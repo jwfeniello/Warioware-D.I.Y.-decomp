@@ -1,21 +1,19 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetSceneRoundValue ov020_021e4c80_usa_typed_bounded
+#define ShowsRoundButtons ov020_021e4c80_usa_typed_bounded
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/microgame_play.h"
 
-extern u8 target_021a2c38[];
-extern u8 target_021a2c78[];
-extern u8 target_021a2c80[];
-
-int  GetSceneRoundValue()
+/* True for the PLAY_MODE_SETS round sets where StartSceneRound shows the
+ * round buttons: sets 5, 6, 14, 15, 18 and 19, and sets 9-13 when
+ * gPlayRoundRule equals the set. */
+int ShowsRoundButtons(MicrogamePlay *play)
 {
-  int result; 
+  int result;
 
-  if ( (*(u32 *)target_021a2c38) != 2 )
+  if (gPlayMode != PLAY_MODE_SETS)
     return 0;
-  switch ( (*(u32 *)target_021a2c78) )
+  switch (gPlaySet)
   {
     case 5:
     case 6:
@@ -30,7 +28,7 @@ int  GetSceneRoundValue()
     case 11:
     case 12:
     case 13:
-      result = (*(u32 *)target_021a2c78) == (*(u32 *)target_021a2c80);
+      result = gPlaySet == gPlayRoundRule;
       break;
     default:
       result = 0;
@@ -38,4 +36,3 @@ int  GetSceneRoundValue()
   }
   return result;
 }
-

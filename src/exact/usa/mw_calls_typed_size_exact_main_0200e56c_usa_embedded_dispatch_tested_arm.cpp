@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateWidgetTouchButtonState main_0200e56c_usa_embedded_dispatch
+#define gTouchInput target_020c97d8
 #define IsPointPairDifferent target_0200e7ac
 #define UpdateButton target_0200ea68
 #define GetTouchHistoryEntry target_02005950
@@ -18,7 +19,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_020c97d8;
+extern M2C_UNK gTouchInput;
 extern "C" s32 GetInputStateByte810(...);
 extern "C" s32 GetInputStateByte811(...);
 extern "C" s32 IsButtonJustPressed(...);
@@ -67,23 +68,23 @@ extern "C" s32 UpdateWidgetTouchButtonState(void *arg0, s32 arg1, s32 arg2) {
     if ((u32)(M2C_FIELD(s, u8 *, 0x21) << 28) >> 31 == 0) {
         result = 0;
         M2C_FIELD(s, s8 *, 0x1E) = 0;
-        u32 count = M2C_FIELD(&target_020c97d8, s32 *, 4) + 1;
+        u32 count = M2C_FIELD(&gTouchInput, s32 *, 4) + 1;
         if (count > 120)
             count = 120;
         for (u32 i = 0; i < count - 1; ++i)
-            result = (result | IsPointPairDifferent(&target_020c97d8, i)) != 0;
+            result = (result | IsPointPairDifferent(&gTouchInput, i)) != 0;
         s32 enable = 0;
         s32 active = 0;
-        s32 present = M2C_FIELD(GetTouchPosition(&target_020c97d8), u16 *, 4) != 0;
+        s32 present = M2C_FIELD(GetTouchPosition(&gTouchInput), u16 *, 4) != 0;
         if (present && ((MethodTable11 *)arg0)->invoke() != 0)
             active = 1;
         if (active && arg2 == 0)
             enable = 1;
-        present = M2C_FIELD(GetTouchPosition(&target_020c97d8), u16 *, 4) != 0;
-        s32 a = GetInputStateByte810(&target_020c97d8);
-        result = (arg1 | UpdateButton(arg0, present, enable, a, GetInputStateByte811(&target_020c97d8), result, arg1)) != 0;
+        present = M2C_FIELD(GetTouchPosition(&gTouchInput), u16 *, 4) != 0;
+        s32 a = GetInputStateByte810(&gTouchInput);
+        result = (arg1 | UpdateButton(arg0, present, enable, a, GetInputStateByte811(&gTouchInput), result, arg1)) != 0;
     } else {
-        u32 count = M2C_FIELD(&target_020c97d8, s32 *, 4) + 1;
+        u32 count = M2C_FIELD(&gTouchInput, s32 *, 4) + 1;
         if (count > 120)
             count = 120;
         s32 enable;
@@ -93,15 +94,15 @@ extern "C" s32 UpdateWidgetTouchButtonState(void *arg0, s32 arg1, s32 arg2) {
             enable = 0;
             M2C_FIELD(s, s8 *, 0x1E) = i;
             s32 active = 0;
-            s32 present = M2C_FIELD(GetTouchHistoryEntry(&target_020c97d8, i), u16 *, 4) != 0;
+            s32 present = M2C_FIELD(GetTouchHistoryEntry(&gTouchInput, i), u16 *, 4) != 0;
             if (present && ((MethodTable12 *)arg0)->invoke(i) != 0)
                 active = 1;
             if (active && last)
                 enable = 1;
-            present = M2C_FIELD(GetTouchHistoryEntry(&target_020c97d8, i), u16 *, 4) != 0;
-            s32 a = IsButtonJustPressed(&target_020c97d8, i);
-            s32 b = IsButtonJustReleased(&target_020c97d8, i);
-            result = (result | UpdateButton(arg0, present, enable, a, b, IsPointPairDifferent(&target_020c97d8, (u32)i), arg1)) != 0;
+            present = M2C_FIELD(GetTouchHistoryEntry(&gTouchInput, i), u16 *, 4) != 0;
+            s32 a = IsButtonJustPressed(&gTouchInput, i);
+            s32 b = IsButtonJustReleased(&gTouchInput, i);
+            result = (result | UpdateButton(arg0, present, enable, a, b, IsPointPairDifferent(&gTouchInput, (u32)i), arg1)) != 0;
         }
     }
     return result;

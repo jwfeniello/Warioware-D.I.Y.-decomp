@@ -9,8 +9,8 @@
 #define SetEntryAnimation target_02011960
 #define _s32_div_f target_020b3f68
 #define RuntimeU32Div target_020b4174
-#define FillCanvasRowWithColor target_01ff83b0
-#define CopyTilesWithDefault target_01ff87cc
+#define FillCanvasRange target_01ff83b0
+#define QueueCanvasToVram target_01ff87cc
 #define GetDateTimeFields target_0200131c
 #define LoadKeyboardTilemap target_02040c48
 #define DrawMenuSubPageEntry target_02040e78
@@ -37,8 +37,8 @@ typedef s32 M2C_UNK;
 extern u64 target_020b3f68_pair();
 s32 _s32_div_f(s32, s32);
 s32 RuntimeU32Div(s32, s32);
-void FillCanvasRowWithColor(void *, s32, s32, s32);
-void CopyTilesWithDefault(void *, s32, s32);
+void FillCanvasRange(void *, s32, s32, s32);
+void QueueCanvasToVram(void *, s32, s32);
 void GetDateTimeFields(s32, s32 *, s32 *, s32 *, s32 *);
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
@@ -85,8 +85,8 @@ void DrawModeTypeLabelPanel(void *arg0, void *arg1, s32 arg2, u8 arg3) {
             SetControlVisibility(temp_r0, 0);
         }
         if (M2C_FIELD(arg0, u8 *, 0x1C5) != 0) {
-            FillCanvasRowWithColor(((void *)arg0) + 0x110, 0, 1, M2C_FIELD(arg0, s32 *, 0x118));
-            CopyTilesWithDefault(((void *)arg0) + 0x110, M2C_FIELD(arg0, s32 *, 0xD8), 0x5400);
+            FillCanvasRange(((void *)arg0) + 0x110, 0, 1, M2C_FIELD(arg0, s32 *, 0x118));
+            QueueCanvasToVram(((void *)arg0) + 0x110, M2C_FIELD(arg0, s32 *, 0xD8), 0x5400);
         }
     }
 }

@@ -2,9 +2,10 @@
 #define DrawBackgroundMessage ov001_021dfd54_usa_DrawBackgroundMessage
 #define GetGraphicsTileBase target_02008ac0
 #define GetBackgroundMapAddress target_02009d54
-#define DrawTextDefaultFont target_0208b098
+#define NNS_G2dCharCanvasInitForBG target_0208b098
 #define NNS_G2dMapScrToCharText target_0208b14c
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
+#define gFont target_021a0a38
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define MemClear target_020b68d0
@@ -12,10 +13,10 @@
 #include "src/guided_codegen/usa/text_direction.h"
 extern "C" {
 u8 *GetGraphicsTileBase(int), *GetBackgroundMapAddress(int);
-void DrawTextDefaultFont(CharCanvas *, u8 *, int, int, int),
+void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
     NNS_G2dMapScrToCharText(u8 *, int, int, int, int, int, int, int);
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
-extern u8 target_021a0a38[], gMessageBank[];
+extern u8 gFont[], gMessageBank[];
 extern int target_021a2b88, target_021e0368[];
 const char *GetMessageString(u8 *, int);
 }
@@ -23,11 +24,11 @@ const char *GetMessageString(u8 *, int);
 extern "C" void DrawBackgroundMessage() {
   CharCanvas chars;
   TextCanvas canvas;
-  DrawTextDefaultFont(&chars, GetGraphicsTileBase(36) + 0x600, 10, 13, 4);
+  NNS_G2dCharCanvasInitForBG(&chars, GetGraphicsTileBase(36) + 0x600, 10, 13, 4);
   chars.methods->clear(&chars, 7);
   NNS_G2dMapScrToCharText(GetBackgroundMapAddress(36), 10, 13, 1, 1, 64, 48, 9);
   canvas.characters = &chars;
-  canvas.font = target_021a0a38;
+  canvas.font = gFont;
   canvas.horizontalSpacing = 0;
   canvas.verticalSpacing = 1;
   const char *text =

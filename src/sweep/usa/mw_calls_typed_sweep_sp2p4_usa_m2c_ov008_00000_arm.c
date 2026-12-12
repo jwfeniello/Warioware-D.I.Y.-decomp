@@ -17,6 +17,7 @@
 #define StartScreenFadeOnce target_02005f30
 #define CheckFileExistsWhenIdle target_0200604c
 #define LoadScreenTilemap target_02009380
+#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define IsStorageFlag2Clear target_02039df4
@@ -38,12 +39,14 @@
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define SetModeIfChanged target_020176c4
 #define CommitSaveWithWorkerSync target_0202c25c
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ActivateButtonAndPlaySound target_02037bd4
 #define ConstructPromptSprite target_02039e10
 #define ConstructSceneMenuControls target_0203a888
 #define OpenCategoryRecordScreen target_021e08e0
 #define RenderRecordSlotPreviews target_021e2c6c
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -73,7 +76,7 @@ typedef s32 M2C_UNK;
  GetSpriteTileOffsetForEngine();
  SetModeIfChanged();
  CommitSaveWithWorkerSync();
- ConstructSceneBaseControls();
+ ConstructSceneBase();
  ActivateButtonAndPlaySound();
  DrawEditorPromptBackground();
  ConstructPromptSprite();
@@ -88,10 +91,10 @@ typedef s32 M2C_UNK;
 M2C_UNK ConstructWidgetList_02011758();
 M2C_UNK DestructWidget_02012898();
 extern M2C_UNK target_020ca010;
-extern M2C_UNK target_021a0ad0;
+extern M2C_UNK gBgLayers;
 extern M2C_UNK gMessageBank;
-extern M2C_UNK target_021a2d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManager;
+extern M2C_UNK gSaveManagerHigh;
 extern M2C_UNK target_021e5710;
 extern M2C_UNK target_021e5978;
 extern M2C_UNK target_021e59d8;
@@ -107,7 +110,7 @@ s32 IsStorageFlag2Clear();
 
 void * ConstructRecordScene(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x3B19C);
-    ConstructSceneBaseControls(arg0, &target_021e5710);
+    ConstructSceneBase(arg0, &target_021e5710);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e5978;
     M2C_FIELD(arg0, M2C_UNK **, 0x3B19C) = &target_021e5a48;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e59d8;
@@ -184,8 +187,8 @@ void OpenCategoryRecordWhenReady(void *arg0) {
 
 void CommitRecordSlotSave(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    if (M2C_FIELD(&target_021cad24, u8 *, 0xB08) != 0) {
-        CommitSaveWithWorkerSync(&target_021a2d24);
+    if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) != 0) {
+        CommitSaveWithWorkerSync(&gSaveManager);
     }
     SetEntryAnimation((void *) ((M2C_FIELD(arg0, s32 *, 0x2FB24) * 0x170) + (s32) (((void *)arg0) + 0x24B74)), 0, 0);
     M2C_FIELD(arg0, s32 *, 0x2FB24) = -1;
@@ -219,13 +222,13 @@ void ShowRecordScenePrompt_021e209c(void *arg0) {
     LoadTwoResources(&target_021e63a4);
     switch (target_021a2c34) {
     case 0:
-        LoadScreenTilemap(&target_021a0ad0, &target_021e64e4, 0, 0);
+        LoadScreenTilemap(&gBgLayers, &target_021e64e4, 0, 0);
         break;
     case 1:
-        LoadScreenTilemap(&target_021a0ad0, &target_021e64f4, 0, 0);
+        LoadScreenTilemap(&gBgLayers, &target_021e64f4, 0, 0);
         break;
     case 2:
-        LoadScreenTilemap(&target_021a0ad0, &target_021e6504, 0, 0);
+        LoadScreenTilemap(&gBgLayers, &target_021e6504, 0, 0);
         break;
     }
     SetControlVisibility(arg0 + 0x252A4, 1);

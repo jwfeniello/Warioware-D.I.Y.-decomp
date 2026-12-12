@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HideEditorPanelWithMotion main_02039864_usa_linear_guards
 #define StartWidgetMotionDefault target_0200d75c
+#define gSceneSteps target_020c1478
 #define UpdateAnimationTimer target_0200d814
 #define SaveWidgetPositionAndReset target_0200ee98
 /* NAMES END */
@@ -27,7 +28,7 @@ typedef struct {
     Callback callback;   /* 0xec8 */
 } Guards;
 
-extern Callback target_020c1478[];
+extern Callback gSceneSteps[];
 extern void StartWidgetMotionDefault(void *, s32, s32, s32, s32, s32);
 extern void UpdateAnimationTimer(void *);
 extern void SaveWidgetPositionAndReset(void *);
@@ -48,7 +49,7 @@ void HideEditorPanelWithMotion(Guards *g) {
     UpdateAnimationTimer(g->anim);
     StartWidgetMotionDefault(g->anim, 0, -1, 0, value, 1);
     StartWidgetMotionDefault(g->anim, count, -1, 0, 32, 0);
-    cb = target_020c1478[22];
+    cb = gSceneSteps[22];
     cb.adjust -= 0x70;
     g->callback = cb;
 }

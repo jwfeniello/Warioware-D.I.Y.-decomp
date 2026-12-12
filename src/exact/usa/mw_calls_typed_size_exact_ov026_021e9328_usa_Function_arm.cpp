@@ -3,10 +3,11 @@
 #define SetControlVisibility target_0200ea20
 #define SetFrameTimeFixed target_021ec7dc
 #define SetSpriteAnimationIndex target_0200aa2c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffectAlt target_02005bb0
 #define IsSceneEnabled target_02039dbc
 #define ShowSceneActorsAndBackgrounds target_021ebcac
+#define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -22,7 +23,7 @@ extern "C" void SetFrameTimeFixed(void *, void *);
 extern "C" void SetControlVisibility(void *, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" void PlaySoundEffectAlt(void *, s32);
-extern "C" void ApplySpriteIfEnabled(void *, s32);
+extern "C" void PlaySoundIfEnabled(void *, s32);
 extern "C" s32 IsSceneEnabled(void);
 extern "C" void ShowSceneActorsAndBackgrounds(void *);
 extern "C" s16 target_021ec9dc[];
@@ -31,7 +32,7 @@ extern "C" s16 target_021ec934[];
 extern "C" s16 target_021eca00[];
 extern "C" s16 target_021eca0c[];
 struct G94 { u8 pad[0x10]; s32 flags; };
-extern "C" G94 target_020c94f4;
+extern "C" G94 gScreens;
 
 struct W { u8 head[0xc8]; u8 image[0xa8]; };
 extern "C" void UpdateSceneActorSprites_021e9328(u8 *self)
@@ -66,13 +67,13 @@ extern "C" void UpdateSceneActorSprites_021e9328(u8 *self)
     PlaySoundEffectAlt(self + 0x411c8, 1);
     if (IsSceneEnabled() != 0) {
         switch (KIND(self)) {
-        case 2: ApplySpriteIfEnabled(self + 0x411c8, 0x1c9); break;
-        case 0: ApplySpriteIfEnabled(self + 0x411c8, 0x1d1); break;
-        case 1: ApplySpriteIfEnabled(self + 0x411c8, 0x1d9); break;
-        default: ApplySpriteIfEnabled(self + 0x411c8, 0x1c9); break;
+        case 2: PlaySoundIfEnabled(self + 0x411c8, 0x1c9); break;
+        case 0: PlaySoundIfEnabled(self + 0x411c8, 0x1d1); break;
+        case 1: PlaySoundIfEnabled(self + 0x411c8, 0x1d9); break;
+        default: PlaySoundIfEnabled(self + 0x411c8, 0x1c9); break;
         }
     }
     ShowSceneActorsAndBackgrounds(self);
-    target_020c94f4.flags |= 2;
+    gScreens.flags |= 2;
     PlaySoundEffectAlt(self + 0x425dc, 0);
 }

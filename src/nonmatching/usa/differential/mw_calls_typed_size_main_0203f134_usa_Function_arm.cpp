@@ -1,7 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
-#define GetMenuEntryStatus target_0202a48c
+#define GetItemStatus target_0202a48c
 #define _s32_div_f target_020b3f68
+#define gSaveManager target_021a2d24
+#define gNoCallback target_020bfc00
 #define IsValidArchiveHeader target_0202da58
 #define StartWidgetMotionDefault target_0200d75c
 #define ClampKeyboardValues target_0203d36c
@@ -24,9 +26,9 @@
 #define GetKeyboardKeyXPosition target_02040340
 #define GetMenuItemPositionY target_020402fc
 #define SetWidgetPosition target_0200e560
-#define ClearSaveRecordIfEnabled target_0202878c
+#define IsCreationFromThisSave target_0202878c
 #define OperatorDelete_02002878 target_02002878
-#define UpdateTileCellData target_02028b90
+#define ClearGameSlotTables target_02028b90
 #define FillTilemapRange target_02008e20
 #define SetTilemapCell target_020094f0
 #define CopyTilemapRowAtPosition target_0203fd00
@@ -35,8 +37,9 @@
 #define SetEntryAnimation target_02011960
 #define PositionKeyboardKeyControl target_0203ff2c
 #define ClearAndInitRecord_0202e7c0 target_0202e7c0
-#define ClearAndInitTrackData target_02031ebc
+#define InitBlankRecord target_02031ebc
 #define ClearBuffer3800_020320d0 target_020320d0
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -57,7 +60,7 @@ extern "C" s32 GetSpriteTileNumber(void *, s32, s32);
 extern "C" void LoadCharacterDataFile(s32, void *, s32, s32, s32, s32);
 extern "C" void DoNothing_02009ec8(void *);
 extern "C" s16 GetSaveRecordTableEntry(s32, u32, s32);
-extern "C" s32 GetMenuEntryStatus(s32, u32, s32);
+extern "C" s32 GetItemStatus(s32, u32, s32);
 extern "C" s32 IsValidArchiveHeader(void *);
 extern "C" s32 FindRecordSlotIndex(void *, void *);
 extern "C" u64 _s32_div_f(s32, s32);
@@ -71,10 +74,10 @@ extern "C" s32 LoadValidatedArchiveRecord(void *, void *, u32, s32, s32, s32);
 extern "C" s16 GetKeyboardKeyXPosition(void *, s32, s32);
 extern "C" s16 GetMenuItemPositionY(void *, s32, s32);
 extern "C" void SetWidgetPosition(void *, s32, s32);
-extern "C" s32 ClearSaveRecordIfEnabled(s32, void *, s32);
+extern "C" s32 IsCreationFromThisSave(s32, void *, s32);
 extern "C" void ClampKeyboardValues(void *, void *, u32);
 extern "C" void OperatorDelete_02002878(void *);
-extern "C" void UpdateTileCellData(s32, u32, s32, s32);
+extern "C" void ClearGameSlotTables(s32, u32, s32, s32);
 extern "C" void FillTilemapRange(void *, s32);
 extern "C" void SetTilemapCell(s32, u32, u32, s32);
 extern "C" void CopyTilemapRowAtPosition(void *);
@@ -83,21 +86,21 @@ extern "C" void UpdateUnlockRowSprites(void *);
 extern "C" void SetEntryAnimation(void *, s32, s32);
 extern "C" void PositionKeyboardKeyControl(void *, s32);
 extern "C" void ClearAndInitRecord_0202e7c0(void *);
-extern "C" void ClearAndInitTrackData(void *);
+extern "C" void InitBlankRecord(void *);
 extern "C" void ClearBuffer3800_020320d0(void *);
 
 extern "C" u8 target_020c1fbc[];
 extern "C" u8 target_020c1fc8[];
 extern "C" u8 target_020c1fdc[];
-extern "C" u8 target_021a2d24[];
+extern "C" u8 gSaveManager[];
 extern "C" u8 target_021c5d28[];
 extern "C" u8 target_020c1bf4[];
 extern "C" u8 target_021a5d24[];
-extern "C" u8 target_020bfc00[];
-extern "C" u8 target_021cad24[];
+extern "C" u8 gNoCallback[];
+extern "C" u8 gSaveManagerHigh[];
 extern "C" u8 target_021a0af8[];
 
-#define RESULT_KIND(h, e) (F(e, u8, 0xE8) == 0 ? 0 : (ClearSaveRecordIfEnabled(h, e, 1) != 0 ? 1 : 2))
+#define RESULT_KIND(h, e) (F(e, u8, 0xE8) == 0 ? 0 : (IsCreationFromThisSave(h, e, 1) != 0 ? 1 : 2))
 #define SET_KIND(o, k) (F(o, u8, 0x172) = (u8)((F(o, u8, 0x172) & ~6) | ((((u32)(u8)(k)) << 30) >> 29)))
 
 extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 flagA, u8 flagB, u8 flagC) {
@@ -108,7 +111,7 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
     if (F(self, s32, 0x99E0) == 0) {
         F(self, s32, 0x99E0) = AllocWithFlags(0x3000, 0);
     }
-    MemCopy32(target_021a2d24, F(self, s32, 0x99E0), 0x3000);
+    MemCopy32(gSaveManager, F(self, s32, 0x99E0), 0x3000);
     F(self, s32, 0x9988) = mode;
     F(self, s32, 0x9990) = sel;
     F(self, s32, 0xE4) = bg;
@@ -141,7 +144,7 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
     }
     if (F(self, u32, 0x9984) == 0 && F(self, s32, 0x9988) == 1) {
         for (i = 1; i < 5; i++) {
-            if (target_021a2d24[i + 0x2A82] == 0) {
+            if (gSaveManager[i + 0x2A82] == 0) {
                 F(self, s32, 0x9998) = i;
                 break;
             }
@@ -161,8 +164,8 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
                 if (GetSaveRecordTableEntry(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 0) F(self, s32, 0x9990) = i;
                 break;
             case 1:
-                if (GetMenuEntryStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 0 &&
-                    GetMenuEntryStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 3) F(self, s32, 0x9990) = i;
+                if (GetItemStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 0 &&
+                    GetItemStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 3) F(self, s32, 0x9990) = i;
                 break;
             case 2:
                 if (IsValidArchiveHeader(target_021c5d28 + (i << 8)) != 0) F(self, s32, 0x9990) = i;
@@ -200,7 +203,7 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
     if (F(self, s32, 0x9988) == 2 && F(self, u8, 0x99A0) != 0) {
         tmp = Alloc(0x5B00);
         for (i = 0; i < 0x5B; i++) {
-            LoadValidatedArchiveRecord(target_021a2d24, tmp + (i << 8), F(self, u32, 0x9984), 0, i, F(self, s32, 0x99E0));
+            LoadValidatedArchiveRecord(gSaveManager, tmp + (i << 8), F(self, u32, 0x9984), 0, i, F(self, s32, 0x99E0));
         }
     }
     SetControlVisibility(self + 0x8524, 0);
@@ -223,15 +226,15 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
         if (n >= F(self, s32, 0x9998) * 0x12) continue;
         if (F(self, s32, 0x9988) != 2) {
             u8 *e = target_021a5d24;
-            if (LoadValidatedArchiveRecord(target_021a2d24, e, F(self, u32, 0x9984), F(self, s32, 0x9988), n, F(self, s32, 0x99E0)) == 0) continue;
+            if (LoadValidatedArchiveRecord(gSaveManager, e, F(self, u32, 0x9984), F(self, s32, 0x9988), n, F(self, s32, 0x99E0)) == 0) continue;
             if (F(self, s32, 0x9990) == n) SetControlVisibility(self + 0x8524, 1);
             SetControlVisibility(o, 1);
             F(o, u8, 0x172) &= ~1;
-            F(rec, u32, 0x144) = F(target_020bfc00, u32, 0);
-            F(rec, u32, 0x148) = F(target_020bfc00, u32, 4);
+            F(rec, u32, 0x144) = F(gNoCallback, u32, 0);
+            F(rec, u32, 0x148) = F(gNoCallback, u32, 4);
             if (F(self, s32, 0x9988) == 1) {
-                if (GetMenuEntryStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), n) != 3) {
-                    u32 v = GetMenuEntryStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), n) == 1 ? 1 : 0;
+                if (GetItemStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), n) != 3) {
+                    u32 v = GetItemStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), n) == 1 ? 1 : 0;
                     F(o, u8, 0x172) = (u8)(((F(o, u8, 0x172) & ~8) | ((v << 31) >> 28)) & ~6);
                 } else {
                     F(o, u8, 0x172) = (u8)((F(o, u8, 0x172) & ~8 & ~6) | 0x20);
@@ -256,8 +259,8 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
             F(o, u8, 0x172) &= ~1;
             ClampKeyboardValues(o, e, F(self, u32, 0x9984));
             SET_KIND(o, RESULT_KIND(F(self, s32, 0x99E0), e));
-            F(rec, u32, 0x144) = F(target_020bfc00, u32, 0);
-            F(rec, u32, 0x148) = F(target_020bfc00, u32, 4);
+            F(rec, u32, 0x144) = F(gNoCallback, u32, 0);
+            F(rec, u32, 0x148) = F(gNoCallback, u32, 4);
             if (F(self, u8, 0x99A0) != 0) {
                 for (s32 k = 0; k < 0x5B; k++) {
                     if (IsValidArchiveHeader(tmp + (k << 8)) != 0 && FindRecordSlotIndex(e, tmp + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
@@ -276,7 +279,7 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
         SetControlVisibility(o, 0);
         F(o, s32, 8) = 0;
         F(o, u8, 0x172) &= ~0x20;
-        u8 *e = F(target_021cad24, u8 *, 0xB2C);
+        u8 *e = F(gSaveManagerHigh, u8 *, 0xB2C);
         if (e != 0) {
             SetControlVisibility(o, 1);
             F(o, u8, 0x20) &= ~0x80;
@@ -284,7 +287,7 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
             SET_KIND(o, RESULT_KIND(F(self, s32, 0x99E0), e));
         }
         SetControlVisibility(self + 0x96A4, 0);
-        UpdateTileCellData(F(self, s32, 0x99E0), F(self, u32, 0x9984), 0x5A, F(self, s32, 0x9998));
+        ClearGameSlotTables(F(self, s32, 0x99E0), F(self, u32, 0x9984), 0x5A, F(self, s32, 0x9998));
     } else {
         SetControlVisibility(self + 0xE8 + F(self, s32, 0x9998) * 0x12 * 0x174, 0);
         if (((F(self, u8, 0x8544) >> 3) & 1) == 0) F(self, s32, 0x9990) = -1;
@@ -306,7 +309,7 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
     if (((F(self, u8, 0x8544) >> 3) & 1) == 0) {
         switch (F(self, u32, 0x9984)) {
         case 0: ClearAndInitRecord_0202e7c0(target_021a5d24); break;
-        case 1: ClearAndInitTrackData(target_021a5d24); break;
+        case 1: InitBlankRecord(target_021a5d24); break;
         case 2: ClearBuffer3800_020320d0(target_021a5d24); break;
         }
     }

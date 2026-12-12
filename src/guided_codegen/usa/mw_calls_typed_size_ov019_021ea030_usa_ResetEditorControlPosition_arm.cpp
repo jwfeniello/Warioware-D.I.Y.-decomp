@@ -1,15 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetEditorControlPosition ov019_021ea030_usa_ResetEditorControlPosition
 /* NAMES END */
-#include "src/guided_codegen/usa/ov019_editor_panel.h"
-extern "C" void ResetEditorControlPosition(u8 *editor) {
-  *(int *)(editor + 0xf6b0) = 0;
-  if (*(int *)(editor + 0xf37c) >= 0x8000) {
-    *(int *)(editor + 0xf37c) = 0;
+typedef unsigned char u8;
+#include "src/guided_codegen/usa/member_callback.h"
+#include "wwdiy/microgame_editor.h"
+extern "C" {
+extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+}
+/* An EditorPanel seen through its vtable; slot 3 is called with 0 when a
+ * preview step restarts (meaning unknown). */
+class PanelObject {
+public:
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void slot3(int);
+};
+
+/* Preview step run from panelF370's onUpdate: clears spriteF5B8's elapsed;
+ * once the panel's time reaches 8 ticks (20.12) it resets the time, makes
+ * callback 201 the next step (this adjustment reduced by 112), calls the
+ * panel's slot 3 with 0 and clears spriteF6D0's started. */
+extern "C" void ResetEditorControlPosition(MicrogameEditor *editor) {
+  editor->spriteF5B8.elapsed = 0;
+  if (editor->panelF370.time >= 0x8000) {
+    editor->panelF370.time = 0;
     MemberCallbackRecord p = {target_0220b5e0[201].functionAddress,
                               target_0220b5e0[201].encodedThisAdjustment - 112};
-    *(MemberCallbackRecord *)(editor + 0xf3cc) = p;
-    ((EditorControl *)(editor + 0xf370))->setState(0);
-    editor[0xf7bc] = 0;
+    *(MemberCallbackRecord *)&editor->panelF370.onUpdate = p;
+    ((PanelObject *)&editor->panelF370)->slot3(0);
+    editor->spriteF6D0.started = 0;
   }
 }

@@ -2,23 +2,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsSceneVariantSoundEnabled ov020_021e428c_usa_tables
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_play.h"
+#include "wwdiy/save.h"
 
-extern M2C_UNK target_021cad24;
-extern M2C_UNK target_021e763c;
-extern u32 target_021a2c38;
+/* data_ov020_021e763c: one byte per SaveManagerHigh.unknown28b54 value;
+ * the scene's init (021df314) also clears two sound ids of the scene in
+ * PLAY_MODE_SLOT_8 when the byte is 0. */
+#define gSlot8ResultTable target_021e763c
+extern unsigned char gSlot8ResultTable[];
+extern SaveManagerHigh gSaveManagerHigh;
 
-s32 IsSceneVariantSoundEnabled(void) {
-    if (target_021a2c38 != 8) {
+/* Returns 1, except in PLAY_MODE_SLOT_8 where it returns whether the byte
+ * of data_ov020_021e763c for SaveManagerHigh.unknown28b54 is set.
+ * GetSceneVariantSoundFlag returns runtime.won when this holds, else 1. */
+int IsSceneVariantSoundEnabled(void) {
+    if (gPlayMode != PLAY_MODE_SLOT_8) {
         return 1;
     }
-    if (((u8 *)&target_021e763c)[M2C_FIELD(&target_021cad24, s32 *, 0xB54)] != 0) {
+    if (gSlot8ResultTable[gSaveManagerHigh.unknown28b54] != 0) {
         return 1;
     }
     return 0;
 }
-

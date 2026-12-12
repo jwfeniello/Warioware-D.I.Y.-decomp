@@ -1,3 +1,17 @@
+/* Data of the object screen (GraphicsObjectMenu, include/wwdiy/graphics_editor.h).
+ *
+ * callback_XXXXXXXX: the object screen's callback table at 02205524, one
+ * pointer to member function per 8 bytes (entry n at 02205524 + 8 * n).
+ * The functions copy an entry with its this adjustment lowered by 0x70
+ * (GraphicsCallback). Entries 106-111 are vtable addresses, not functions.
+ *
+ * The Event_ tables describe widget arrays (0x40 bytes a widget; the
+ * object screen's setup 021f76dc loads them), with the press handler of a
+ * widget as its BaseMethod:
+ *   02205da4  menuButtons [0]-[6] (MENU_BUTTON_EXIT ... MENU_BUTTON_COPY_FROM_OBJECT)
+ *   02206424  animationWidgets: [20]-[23] the animation buttons
+ *   02205be4  sizePickerWidgets: [0]-[3] sizes, [5] OK, [6] back
+ *   02206024  objectWidgets: the 15 object buttons of the source selector */
 struct FirstBase { char reserved[56]; };
 struct Base { int state;  };
 struct Owner : FirstBase, Base { int state; void method_021f8a0c(); void method_021f8b90(); void method_021f8c04(); void method_021f8c24(); void method_021f8e4c(); void method_021f8e78(); void method_021f8e94(); void method_021f8fec(); void method_021f9178(); void method_021f9248(); void method_021f944c(); void method_021f952c(); void method_021f97ac(); void method_021f9944(); void method_021f9a3c(); void method_021f9a68(); void method_021f9d1c(); void method_021f9d54(); void method_021f9df0(); void method_021f9e10(); void method_021f9f10(); void method_021f9fa8(); void method_021fa038(); void method_021fa240(); void method_021fa388(); void method_021fa5a0(); void method_021fa66c(); void method_021fa688(); void method_021fa8a0(); void method_021fa8dc(); void method_021faa70(); void method_021fab40(); void method_021fabe4(); void method_021fae0c(); void method_021fb010(); void method_021fb258(); void method_021fb2b0(); void method_021fb528(); void method_021fb584(); void method_021fb6a8(); void method_021fb87c(); void method_021fb9a4(); void method_021fbb44(); void method_021fbbbc(); void method_021fbcb0(); void method_021fbe1c(); void method_021fbe48(); void method_021fbfd0(); void method_021fc054(); void method_021fc184(); void method_021fc2f0(); void method_021fc428(); void method_021fc49c(); void method_021fc4b4(); void method_021fc584(); void method_021fc6c0(); void method_021fc7a0(); void method_021fc8c4(); void method_021fca38(); void method_021fca50(); void method_021fca90(); void method_021fcca0(); void method_021fccb8(); void method_021fcde8(); void method_021fcf48(); void method_021fd0d4(); void method_021fd0e4(); };

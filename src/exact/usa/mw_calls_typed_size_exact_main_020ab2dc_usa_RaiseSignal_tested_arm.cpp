@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RaiseSignal main_020ab2dc_usa_RaiseSignal
+#define OSi_ThreadInfo target_021d4680
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
 #define RunExitHandlersThenExit target_020a79c8
@@ -9,10 +10,10 @@ typedef unsigned char u8;typedef void (*Signal)(int);
 struct Mutex {int words[6];};
 extern "C" Mutex target_021dde70[];
 #define MX(r) ((Mutex *)target_021dde70)
-extern "C" int target_021ddd80[],target_021ddda4[];extern "C" u8 target_021d4680[];
+extern "C" int target_021ddd80[],target_021ddda4[];extern "C" u8 OSi_ThreadInfo[];
 extern "C" Signal target_021de1a4[];extern "C" int target_02093d00(void*);extern "C" void OS_LockMutex(void*),OS_UnlockMutex(void*),RunExitHandlersThenExit(int);
 #pragma always_inline on
-#define CUR (*(int *)(*(u8 **)(target_021d4680+4)+0x6c))
+#define CUR (*(int *)(*(u8 **)(OSi_ThreadInfo+4)+0x6c))
 static inline int Cur(){return CUR;}
 static inline void begin_region(int r){
  if(!target_02093d00(MX(r))){target_021ddd80[r]=CUR;target_021ddda4[r]=1;}

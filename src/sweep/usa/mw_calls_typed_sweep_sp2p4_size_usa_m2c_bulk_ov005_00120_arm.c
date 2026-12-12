@@ -10,6 +10,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ConfigureSceneCallbacks_021e6860 target_021e6860
+#define gNoCallback target_020bfc00_a902
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -30,11 +31,11 @@ s32 GetMessageString();
 void ConfigureSceneCallbacks_021e6860();
 
 void ShowTransferButtonDialog(void *arg0) {
-    extern const Copy2 target_020bfc00_a902;
+    extern const Copy2 gNoCallback;
     extern const Copy2 target_02205668_a902;
     s32 var_r1;
 
-    StartTransferPromptAnimation(arg0, target_020bfc00_a902);
+    StartTransferPromptAnimation(arg0, gNoCallback);
     SetTransferSlotEnabled(arg0, 1, 1, 1);
     SetTransferSlotEnabled(arg0, 3, 1, 1);
     SetTransferSlotEnabled(arg0, 4, 1, 1);

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitSpriteSlotAtIndex main_02033b4c_usa_m2c_sweep_sp2p4_byte
+#define DrawMicrogameDisplayObject main_02033b4c_usa_m2c_sweep_sp2p4_byte
 #define WriteTileRegionIfLoaded main_0203416c_usa_m2c_sweep_sp2p4_byte
 #define WritePackedTileRegion target_01ff8bc4
 #define SetObjectAnimationPreviewParams target_02032f98
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK;
  WritePackedTileRegion();
  SetObjectAnimationPreviewParams();
 
-void InitSpriteSlotAtIndex(void *arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s16 arg4, s16 arg5, u8 arg6) {
+void DrawMicrogameDisplayObject(void *arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s16 arg4, s16 arg5, u8 arg6) {
     s32 temp_r1;
     s32 temp_r5;
     void *temp_r3;

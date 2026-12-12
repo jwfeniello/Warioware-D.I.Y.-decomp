@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateBurstParticles main_020164bc_usa_UpdateBurstParticles
 #define NextMicrogameRandomValue target_01ff8024
+#define gRandom target_01ffe200
 #define FX_Sqrt target_0208f6f8
 #define DrawCanvasLine target_0201321c
 /* NAMES END */
@@ -36,7 +37,7 @@ struct Burst {
 };
 
 extern "C" u32 NextMicrogameRandomValue(void *);
-extern "C" u8 target_01ffe200[];
+extern "C" u8 gRandom[];
 extern "C" int FX_Sqrt(int);
 extern "C" void DrawCanvasLine(Burst *, int, int, int, int, int);
 
@@ -48,13 +49,13 @@ extern "C" int UpdateBurstParticles(Burst *b) {
     int q = w >> 2;
     for (; i < b->count; i++) {
       int k = i % 8;
-      int len = NextMicrogameRandomValue(target_01ffe200) % (u32)q + 2;
+      int len = NextMicrogameRandomValue(gRandom) % (u32)q + 2;
       int dx, dy;
       if (k < 4) {
-        dx = NextMicrogameRandomValue(target_01ffe200) % 0x1001u;
+        dx = NextMicrogameRandomValue(gRandom) % 0x1001u;
         dy = FX_Sqrt(0x1000 - (int)(((s64)dx * dx + 0x800) >> 12));
       } else {
-        dy = NextMicrogameRandomValue(target_01ffe200) % 0x1001u;
+        dy = NextMicrogameRandomValue(gRandom) % 0x1001u;
         dx = FX_Sqrt(0x1000 - (int)(((s64)dy * dy + 0x800) >> 12));
       }
       if (k & 1)

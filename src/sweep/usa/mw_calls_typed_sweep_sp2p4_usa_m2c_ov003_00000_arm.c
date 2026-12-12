@@ -11,7 +11,7 @@
 #define DestructWidget_02012898 target_02012898
 #define ConstructResourceHandle target_0200138c
 #define ConstructListControl target_02011f90
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructSceneTextWidget target_02045d24
 /* NAMES END */
 typedef unsigned int u32;
@@ -24,7 +24,7 @@ typedef s32 M2C_UNK;
  ConstructResourceHandle();
  ConstructMenuControlBaseB();
  ConstructListControl();
- ConstructSceneBaseControls();
+ ConstructSceneBase();
  SetMenuMessageTextExpanded();
  ConstructSceneTextWidget();
  ConstructArrayElements();
@@ -40,7 +40,7 @@ s32 GetMessageString();
 
 void * ConstructMenuListScene_021de4e0(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x4C68);
-    ConstructSceneBaseControls(arg0, &target_021dfa6c);
+    ConstructSceneBase(arg0, &target_021dfa6c);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021dfbbc;
     M2C_FIELD(arg0, M2C_UNK **, 0x4C68) = &target_021dfc8c;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021dfc1c;

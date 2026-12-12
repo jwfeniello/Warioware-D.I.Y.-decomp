@@ -1,50 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshEditorObjectSlotList ov017_021fe8a8_usa_RefreshEditorObjectSlotList
+#define RefreshSourceObjectButtons ov017_021fe8a8_usa_RefreshEditorObjectSlotList
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
+#define gSaveManagerHigh target_021cad24
+#define gGraphicsSelectorObject target_021a2ba4
+#define gGraphicsMenuObject target_021a2c64
 #define IsObjectSlotUsed target_02030964
 #define MoveControlToControl target_0200ef78
-#define GetObjectAnimationByte16 target_02031458
-#define CountObjectAnimations target_02031408
-#define GetObjectAnimationCapacity target_02031200
-#define GetFreeObjectTileCount target_0203135c
-#define GetObjectAnimationByte15 target_020310a4
-#define SetSpriteAnimationIndex target_0200aa2c
-#define SetWidgetPosition target_0200e560
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern u8 target_021cad24[];
-extern int target_021a2ba4, target_021a2c64, target_021a2ba0;
-int IsObjectSlotUsed(u8 *, int), GetObjectAnimationByte16(u8 *, int, int),
-    CountObjectAnimations(u8 *, int), GetObjectAnimationCapacity(u8 *, int, int);
-unsigned short GetFreeObjectTileCount(u8 *);
-void SetEntryAnimation(u8 *, int, int), SetControlVisibility(u8 *, int),
-    MoveControlToControl(u8 *, u8 *);
-}
-struct Flag {
-  u8 low : 7, disabled : 1;
-};
-extern "C" {
-int GetObjectAnimationByte15(u8 *, int, int);
-extern short target_022010ac[];
-void SetSpriteAnimationIndex(u8 *, short), SetWidgetPosition(u8 *, short, short);
+extern GraphicsAppState gSaveManagerHigh;
+extern int gGraphicsSelectorObject; /* object to copy from */
+extern int gGraphicsMenuObject; /* object chosen on the object screen */
+int IsObjectSlotUsed(u8 *, int);
+void SetEntryAnimation(GraphicsWidget *, int, int), SetControlVisibility(GraphicsWidget *, int),
+    MoveControlToControl(GraphicsWidget *, GraphicsWidget *);
 }
 
-extern "C" void RefreshEditorObjectSlotList(u8 *scene) {
-  SetControlVisibility(scene + 0x7dd0, 0);
-  for (int i = 0; i < 15; i++) {
-    u8 *widget = scene + 0x6840 + i * 368;
-    if (IsObjectSlotUsed(*(u8 **)(target_021cad24 + 0xb2c), i)) {
-      if (target_021a2ba4 == i) {
-        MoveControlToControl(scene + 0x7dd0, widget);
-        SetControlVisibility(scene + 0x7dd0, 1);
+#define MICROGAME_OBJECTS 15
+
+/* Refreshes the object buttons of the animation source selector: a used
+ * object's button is shown normally and can be touched unless it is the
+ * object being edited (021a2c64); the cursor is on the object to copy
+ * from (021a2ba4). Unused objects get animation 1 (probably greyed) and
+ * cannot be touched. */
+extern "C" void RefreshSourceObjectButtons(GraphicsObjectMenu *menu) {
+  SetControlVisibility(&menu->objectWidgets[OBJECT_CURSOR], 0);
+  for (int i = 0; i < MICROGAME_OBJECTS; i++) {
+    GraphicsWidget *widget = &menu->objectWidgets[i];
+    if (IsObjectSlotUsed(gSaveManagerHigh.game, i)) {
+      if (gGraphicsSelectorObject == i) {
+        MoveControlToControl(&menu->objectWidgets[OBJECT_CURSOR], widget);
+        SetControlVisibility(&menu->objectWidgets[OBJECT_CURSOR], 1);
       }
       SetEntryAnimation(widget, 0, 0);
-      ((Flag *)(widget + 32))->disabled = (target_021a2c64 == i);
+      widget->touchDisabled = (gGraphicsMenuObject == i);
     } else {
       SetEntryAnimation(widget, 1, 0);
-      widget[32] |= 128;
+      widget->touchDisabled = 1;
     }
   }
 }

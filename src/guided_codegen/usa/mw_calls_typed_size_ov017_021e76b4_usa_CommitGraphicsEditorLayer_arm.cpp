@@ -7,38 +7,42 @@
 #define GetSpriteTileOffsetForEngine target_020168f8
 #define PlaySoundEffect target_02005ba4
 #define ResetEditorIdleTimer target_02039d3c
-#define GetGraphicsToolPaletteOffset target_021f5de8
+#define GetCanvasClearColor target_021f5de8
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-u8 *GetEntryAt(u8 *, int);
-void SetPromptTextFromTable(u8 *, u8 *, int), CopyCanvasLayerBuffer(u8 *, u8 *),
-    FillCanvasRectangle(u8 *, int, int, int, int, int), GetSpriteTileOffsetForEngine(u8 *),
-    PlaySoundEffect(u8 *, int), ResetEditorIdleTimer(u8 *);
-int GetGraphicsToolPaletteOffset(u8 *);
+u8 *GetEntryAt(GraphicsButtonGroup *, int);
+void SetPromptTextFromTable(GraphicsEditor *, u8 *, int), CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
+    FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int), GetSpriteTileOffsetForEngine(GraphicsTileLayer *),
+    PlaySoundEffect(GraphicsSound *, int), ResetEditorIdleTimer(GraphicsEditor *);
+int GetCanvasClearColor(GraphicsEditor *); /* canvas clear colour */
 }
 
-extern "C" void CommitGraphicsEditorLayer(u8 *scene) {
+/* Press handler of the selectionOptionGroup options: shows the option's prompt. While
+ * step 5 runs it marks the canvas changed, copies framesWithoutSelection back into
+ * every frame's current surface, for option 1 clears selectionRect of
+ * selectionFrame with the clear colour, and refreshes that frame's sub
+ * engine copy and tile layer. */
+extern "C" void CommitGraphicsEditorLayer(GraphicsEditor *editor) {
   SetPromptTextFromTable(
-      scene, GetEntryAt(scene + 0x5950, *(short *)(scene + 0x5a26)), 0);
-  if (*(int *)(scene + 0x1cd94) == 5) {
-    scene[0x1cd9e] = 1;
+      editor, GetEntryAt(&editor->selectionOptionGroup, editor->selectionOptionGroup.selected), 0);
+  if (editor->toolStep == 5) {
+    editor->canvasChanged = 1;
     for (int i = 0; i < 4; i++)
-      CopyCanvasLayerBuffer(scene + 0x1ce40 + i * 256 +
-                          *(int *)(scene + 0x1dd40) * 128,
-                      scene + 0x1d6c0 + i * 128);
-    if (*(short *)(scene + 0x5a26) == 1)
-      FillCanvasRectangle(scene + 0x1ce40 + *(int *)(scene + 0x1ddb0) * 256 +
-                          *(int *)(scene + 0x1dd40) * 128,
-                      *(int *)(scene + 0x1ddb4), *(int *)(scene + 0x1ddb8),
-                      *(int *)(scene + 0x1ddbc), *(int *)(scene + 0x1ddc0),
-                      GetGraphicsToolPaletteOffset(scene));
-    int i = *(int *)(scene + 0x1ddb0);
-    CopyCanvasLayerBuffer(scene + 0x1d440 + i * 128,
-                    scene + 0x1ce40 + i * 256 +
-                        *(int *)(scene + 0x1dd40) * 128);
-    GetSpriteTileOffsetForEngine(scene + 0x1ce04 + *(int *)(scene + 0x1ddb0) * 12);
+      CopyCanvasLayerBuffer(&editor->canvas[i][editor->canvasBuffer],
+                            &editor->framesWithoutSelection[i]);
+    if (editor->selectionOptionGroup.selected == 1)
+      FillCanvasRectangle(&editor->canvas[editor->selectionFrame][editor->canvasBuffer],
+                          editor->selectionRect[0], editor->selectionRect[1],
+                          editor->selectionRect[2], editor->selectionRect[3],
+                          GetCanvasClearColor(editor));
+    int frame = editor->selectionFrame;
+    CopyCanvasLayerBuffer(&editor->subCanvas[frame],
+                          &editor->canvas[frame][editor->canvasBuffer]);
+    GetSpriteTileOffsetForEngine(&editor->subLayers[editor->selectionFrame]);
   }
-  PlaySoundEffect(scene + 0x2b64, 5);
-  ResetEditorIdleTimer(scene);
+  PlaySoundEffect(&editor->soundEffects, 5);
+  ResetEditorIdleTimer(editor);
 }

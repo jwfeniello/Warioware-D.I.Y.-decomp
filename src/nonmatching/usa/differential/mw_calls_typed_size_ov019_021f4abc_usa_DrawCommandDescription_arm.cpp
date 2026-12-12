@@ -1,10 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCommandDescription ov019_021f4abc_usa_DrawCommandDescription
+#define gEditorSpaceText target_0220f360
 #define gMessageBank target_021a2760
 #define ShowDescriptionBalloon target_021f8fe4
 #define CopyUppercaseMessage target_0200c404
 #define ExpandTextMarkers target_0200c084
-#define ClearObjectNameEntry target_02030f94
+#define GetObjectName target_02030f94
+#define gSaveManagerHigh target_021cad24
 #define MemClear target_020b68d0
 #define GetMessageString target_0200c3cc
 #define InitTextStringBuffer target_0200c034
@@ -13,8 +15,8 @@
 #define ReadRuleBits target_0202d690
 #define ReadSignedRuleBits target_0202d6f8
 #define ClampUnsigned_021e389c target_021e389c
-#define GetObjectNameString target_02031018
-#define GetObjectAnimationByte16 target_02031458
+#define GetObjectArtName target_02031018
+#define GetObjectArtFrameCount target_02031458
 #define ProcessScriptOperandWidth target_0200b9d8
 #define DrawTaggedTextOptionallyCentered target_0200bfd4
 #define CopyTextUntilMarker target_0200b574
@@ -36,8 +38,8 @@ struct MsgBuilder {
 extern "C" {
 extern u8 gMessageBank[];
 extern u8 target_021a0a50[];
-extern u8 target_021cad24[];
-extern u16 target_0220f360[];
+extern u8 gSaveManagerHigh[];
+extern u16 gEditorSpaceText[];
 void MemClear(void *, int);
 void *GetMessageString(void *, int);
 void *CopyUppercaseMessage(void *, void *, int, int);
@@ -48,9 +50,9 @@ void ExpandTextMarkers(MsgBuilder *, void *);
 int ReadRuleBits(void *, int, int);
 int ReadSignedRuleBits(void *, int, int);
 int ClampUnsigned_021e389c(int, int, int);
-void *ClearObjectNameEntry(u32, int);
-void *GetObjectNameString(u32, u32, int);
-int GetObjectAnimationByte16(u32, u32, int);
+void *GetObjectName(u32, int);
+void *GetObjectArtName(u32, u32, int);
+int GetObjectArtFrameCount(u32, u32, int);
 void ProcessScriptOperandWidth(void);
 int DrawTaggedTextOptionallyCentered(int, int, int, int, void *, void (*)(void), int, int);
 void CopyTextUntilMarker(void *, void *, int);
@@ -64,12 +66,12 @@ void ShowDescriptionBalloon(u8 *, int, int, int);
 #define SBITS(pos) ((s16)ReadSignedRuleBits(bits, pos, 10))
 #define MSG(id) GetMessageString(gMessageBank, id)
 #define SETP(i, v) SetMessageArg(&mb, i, v)
-#define CAD (*(u32 *)(target_021cad24 + 0xb2c))
+#define CAD (*(u32 *)(gSaveManagerHigh + 0xb2c))
 #define SBF (*(u32 *)(self + 0x2b768))
 #define SET_ITEM(pos, mx)                                                     \
   do {                                                                        \
     int v_ = BITS(pos, 4, mx);                                                \
-    SETP(2, ClearObjectNameEntry(CAD, v_));                                        \
+    SETP(2, GetObjectName(CAD, v_));                                        \
   } while (0)
 #define SET_ITEM_IF(pos, mx1, mx2)                                            \
   do {                                                                        \
@@ -80,7 +82,7 @@ void ShowDescriptionBalloon(u8 *, int, int, int);
 #define SET_COUNT(v)                                                          \
   do {                                                                        \
     int c_ = (v);                                                             \
-    SETP(3, GetObjectNameString(CAD, SBF, c_));                                   \
+    SETP(3, GetObjectArtName(CAD, SBF, c_));                                   \
   } while (0)
 #define WIDTH(buf, src, n)                                                    \
   (CopyTextUntilMarker(buf, src, n), ExpandTextMarkers(&mb, buf),                  \
@@ -246,12 +248,12 @@ extern "C" int DrawCommandDescription(
       SET_ITEM_IF(8, 0xf, 0xf);
       break;
     default:
-      sl = target_0220f360;
+      sl = gEditorSpaceText;
       break;
     }
     break;
   case 2:
-    SETP(2, ClearObjectNameEntry(CAD, SBF));
+    SETP(2, GetObjectName(CAD, SBF));
     if (BITS(4, 8, 2) != 2) {
       sl = MSG(BITS(4, 8, 2) + 0x140143);
     } else {
@@ -273,7 +275,7 @@ extern "C" int DrawCommandDescription(
         SETP(1, p4);
       } else {
         int c = BITS(0xc, 8, 4);
-        if (GetObjectAnimationByte16(CAD, SBF, c) >= 2) {
+        if (GetObjectArtFrameCount(CAD, SBF, c) >= 2) {
           sl = MSG(BITS(0x14, 8, 2) + 0x1401ad);
           SET_COUNT(BITS(0xc, 8, 4));
         } else {
@@ -295,7 +297,7 @@ extern "C" int DrawCommandDescription(
         sl = MSG(0x1400a7);
         break;
       default:
-        sl = target_0220f360;
+        sl = gEditorSpaceText;
         break;
       }
     }
@@ -347,12 +349,12 @@ extern "C" int DrawCommandDescription(
         SET_ITEM(0xd, 0xe);
       break;
     default:
-      sl = target_0220f360;
+      sl = gEditorSpaceText;
       break;
     }
     break;
   case 8:
-    sl = target_0220f360;
+    sl = gEditorSpaceText;
     break;
   }
 

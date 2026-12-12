@@ -7,7 +7,11 @@
 #define UpdateArrangementPlayhead target_021f635c
 /* NAMES END */
 typedef unsigned int u32;
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 
+/* The widget list object at 0x38 (vtable38); slot 3 of its vtable takes the
+ * frame time. */
 struct VirtualInterface0 {
     virtual void method_0();
     virtual void method_1();
@@ -19,19 +23,23 @@ extern "C" void IncrementCounter(...);
 extern "C" void DrawScoreBarBackgroundsAndNumbers(...);
 extern "C" void UpdateArrangementPlayhead(...);
 
-extern "C" void  UpdateSoundEditorFrame(void *a1)
+/* Frame update of the arrangement scene: moves the playhead, redraws the
+ * bar backgrounds and numbers with the six words at 0x20A4C-0x20A60,
+ * updates the widget list at 0x38 with the frame time (a word of the
+ * virtual base, found through the vtable's offset at -12, +0x1C), draws
+ * the next message glyph and counts the frame. */
+extern "C" void UpdateSoundEditorFrame(ArrangementScene *scene)
 {
-  UpdateArrangementPlayhead(a1);
+  UpdateArrangementPlayhead(scene);
   DrawScoreBarBackgroundsAndNumbers(
-    a1,
-    *((u32 *)a1 + 33427),
-    *((u32 *)a1 + 33428),
-    *((u32 *)a1 + 33429),
-    *((u32 *)a1 + 33430),
-    *((u32 *)a1 + 33431),
-    *((u32 *)a1 + 33432));
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke(*(u32 *)((char *)a1 + *(u32 *)(*(u32 *)a1 - 12) + 28));
-  DrawNextMessageGlyph(a1);
-  IncrementCounter(a1, 1);
+    scene,
+    scene->barDrawArgs[0],
+    scene->barDrawArgs[1],
+    scene->barDrawArgs[2],
+    scene->barDrawArgs[3],
+    scene->barDrawArgs[4],
+    scene->barDrawArgs[5]);
+  ((VirtualInterface0 *)&scene->vtable38)->invoke(*(u32 *)((char *)scene + *(u32 *)(*(u32 *)scene - 12) + 28));
+  DrawNextMessageGlyph(scene);
+  IncrementCounter(scene, 1);
 }
-

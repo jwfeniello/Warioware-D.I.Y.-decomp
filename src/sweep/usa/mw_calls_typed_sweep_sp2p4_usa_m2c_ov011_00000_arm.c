@@ -5,6 +5,8 @@
 #define PlaySoundEffectAlt target_02005bb0
 #define StopSoundAndFreeBuffer target_020061c8
 #define CommitSaveWithWorkerSync target_0202c25c
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -17,14 +19,14 @@ typedef s32 M2C_UNK;
  StopSoundAndFreeBuffer();
  CommitSaveWithWorkerSync();
 extern M2C_UNK target_020ca010;
-extern M2C_UNK target_021a2d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManager;
+extern M2C_UNK gSaveManagerHigh;
 
 void ExitSceneAndCommitSave_021e0668(void *arg0) {
     StopSoundAndFreeBuffer(&target_020ca010);
     PlaySoundEffectAlt(((void *)arg0) + 0x150C8, 0x10);
-    if (M2C_FIELD(&target_021cad24, u8 *, 0xB08) != 0) {
-        CommitSaveWithWorkerSync(&target_021a2d24);
+    if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) != 0) {
+        CommitSaveWithWorkerSync(&gSaveManager);
     }
     SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
 }

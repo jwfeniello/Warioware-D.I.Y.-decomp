@@ -2,7 +2,9 @@
 #define Setup ov026_021e9078_usa_Setup
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define GetSpriteShapeSizeIndex target_02007eb0
+#define gPalettes target_021a0a6c
 #define LoadSceneResourceDefault target_02007a58
+#define gScreens target_020c94f4
 #define LoadSceneResourceFile target_0200b0d8
 #define LoadTwoResources target_0200136c
 #define UpdateSceneActorSprites_021ec074 target_021ec074
@@ -25,12 +27,12 @@ extern "C" void LoadSceneResourceDefault(void *, void *, s32);
 extern "C" void UpdateSceneActorSprites_021ec074(void *);
 extern "C" void AttachChildToVector_02010eb0(void *, void *);
 struct Disp { u8 pad0[0x10]; s32 f10; u8 pad1[0x1c]; s32 f30; u8 pad2[0xf4]; };
-extern "C" Disp target_020c94f4[2];
+extern "C" Disp gScreens[2];
 extern "C" const void *target_021ed268[];
 extern "C" const void *target_021ed2b0[];
 extern "C" u8 target_021a0b70[];
 extern "C" u8 target_021eda88[];
-extern "C" Entry target_021a0a6c[];
+extern "C" Entry gPalettes[];
 extern "C" u8 target_021eda94[];
 extern "C" u8 target_021edaa0[];
 extern "C" u8 target_021edaac[];
@@ -40,20 +42,20 @@ extern "C" void Setup(u8 *self)
     s32 i;
     Entry *e;
 
-    target_020c94f4[0].f10 &= ~1;
-    target_020c94f4[1].f10 &= ~1;
-    target_020c94f4[0].f30 = 7;
-    target_020c94f4[1].f30 = 7;
+    gScreens[0].f10 &= ~1;
+    gScreens[1].f10 &= ~1;
+    gScreens[0].f30 = 7;
+    gScreens[1].f30 = 7;
     LoadSceneResourceFile(target_021a0b70, 0x10, target_021ed268[MODE(self)], 0, 1);
     LoadSceneResourceFile(target_021a0b70, 0x20, target_021ed2b0[MODE(self)], 0, 1);
     LoadTwoResources(target_021eda88);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x14)], target_021eda94, 0);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x24)], target_021eda94, 0);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x18)], target_021edaa0, 0);
-    LoadSceneResourceDefault(&target_021a0a6c[GetSpriteShapeSizeIndex(0x28)], target_021edaac, 0);
-    e = &target_021a0a6c[GetSpriteShapeSizeIndex(0x14)];
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021eda94, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021eda94, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x18)], target_021edaa0, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x28)], target_021edaac, 0);
+    e = &gPalettes[GetSpriteShapeSizeIndex(0x14)];
     *e->p = 0;
-    e = &target_021a0a6c[GetSpriteShapeSizeIndex(0x24)];
+    e = &gPalettes[GetSpriteShapeSizeIndex(0x24)];
     *e->p = 0;
     UpdateSceneActorSprites_021ec074(self);
     AttachChildToVector_02010eb0(self + 0x2704, self + 0x43164);

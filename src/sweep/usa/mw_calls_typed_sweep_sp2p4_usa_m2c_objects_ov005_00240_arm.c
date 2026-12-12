@@ -6,6 +6,9 @@
 #define SetTransferPanelCallback target_021fbcd8
 #define HideTransferPromptAndRestart target_021fbd50
 #define StartTransferPromptAnimation target_02202800
+#define gNoCallback target_020bfc00
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -19,10 +22,10 @@ M2C_UNK CommitSaveWithWorkerSync();
 M2C_UNK SetTransferPanelCallback();
 M2C_UNK HideTransferPromptAndRestart();
 M2C_UNK StartTransferPromptAnimation();
-extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gNoCallback;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021a4d24;
-extern M2C_UNK target_021cad24;
+extern M2C_UNK gSaveManagerHigh;
 extern M2C_UNK target_02205248;
 extern M2C_UNK target_02205b98;
 
@@ -33,10 +36,10 @@ void ChangeTransferStateWithArg_021ea4cc(void *arg0, M2C_UNK arg1) {
 void SaveFlagC98AndShowTransferPrompt(void *arg0) {
     if (M2C_FIELD(&target_021a4d24, u8 *, 0xC98) == 0) {
         M2C_FIELD(&target_021a4d24, u8 *, 0xC98) = 1U;
-        M2C_FIELD(&target_021cad24, s8 *, 0xB08) = 1;
-        CommitSaveWithWorkerSync(&target_021a2d24);
+        M2C_FIELD(&gSaveManagerHigh, s8 *, 0xB08) = 1;
+        CommitSaveWithWorkerSync(&gSaveManager);
     }
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205b98, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 

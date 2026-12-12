@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadTileResourceAt target_02008fac
+#define gBgLayers target_021a0ad0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ShowTimedIntroCaption target_021e126c
 #define HideControlsIfIndexBelowLimit target_021e13bc
@@ -10,11 +11,16 @@
 #define SetAnimationIfChanged target_0200aa6c
 #define LoadScreenGraphicsByIndex target_021e1d7c
 #define LoadTilePanelSmallAlt target_021e1130
+#define gTouchInput target_020c97d8
 #define SetSceneLayerParams target_02008ddc
 #define PlaySoundEffect target_02005ba4
+#define gRandom target_01ffe200
+#define gPalettes target_021a0a6c
 #define LoadTilePanelLarge target_021e10c4
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define StartInterpolationReversed target_0200c558
+#define gSubBg1 target_021a0b34
+#define gMainBg1 target_021a0ae4
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define LoadTilePanelLargeAlt target_021e119c
 #define LinearInterpolate target_0200c4b8
@@ -26,6 +32,7 @@
 #define ResetMenuSoundState target_02005f8c
 #define InterpolateQuadratic target_0200c4e8
 #define FillTilemapRange target_02008e20
+#define gScreens target_020c94f4
 #define NextMicrogameRandomValue target_01ff8024
 #define AdvanceSequenceCounter target_02001c50
 #define LayoutTitleScreen target_021e16cc
@@ -46,9 +53,9 @@ typedef short s16;
 typedef int s32;
 
 extern "C" {
-extern u8 target_01ffe200[], target_020c94f4[], target_021a0b20[],
-    target_021a0ad0[], target_021a0b34[], target_021a0ae4[], target_020ca010[],
-    target_021a0a6c[], target_020c97d8[], target_021e33ec[], target_021e33f8[];
+extern u8 gRandom[], gScreens[], target_021a0b20[],
+    gBgLayers[], gSubBg1[], gMainBg1[], target_020ca010[],
+    gPalettes[], gTouchInput[], target_021e33ec[], target_021e33f8[];
 extern s32 target_021e1e68[], target_021e2a20[];
 void NextMicrogameRandomValue(void *);
 void AdvanceSequenceCounter(void *, s32);
@@ -68,7 +75,7 @@ void ScrollIntroBackgroundRows(u8 *);
 void LoadMenuTilePanels(u8 *);
 void LayoutIntroScreen(u8 *);
 void SetSpritePosition_021e0834(void *, int, int);
-void CopyTilesWithDefault(void *, int, int);
+void QueueCanvasToVram(void *, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void ResetMenuSoundState(void *, int);
 void StartScreenFadeOnce(void *, int);
@@ -97,7 +104,7 @@ typedef void (*VFunc)(void *, s32);
 #define W(o) (*(s32 *)(self + (o)))
 #define H(o) (*(s16 *)(self + (o)))
 #define B(o) (*(u8 *)(self + (o)))
-#define G(o) (*(s32 *)(target_020c94f4 + (o)))
+#define G(o) (*(s32 *)(gScreens + (o)))
 #define P(o) (self + (o))
 #define STATE W(0x97fc)
 #define LIMIT target_021e1e68[STATE]
@@ -110,7 +117,7 @@ typedef void (*VFunc)(void *, s32);
 extern "C" void ov000_021de96c_usa_Function(u8 *self) {
   s32 t;
   int i;
-  NextMicrogameRandomValue(target_01ffe200);
+  NextMicrogameRandomValue(gRandom);
   AdvanceSequenceCounter(self + 0x97fc, *(s32 *)(self + VBASE + 0x1c));
   t = W(0x9808) >> 12;
   switch ((unsigned)STATE) {
@@ -121,11 +128,11 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
       break;
     G(0xb8) = 0;
     G(0x1e0) = 0;
-    CopyTilesWithDefault(P(0x2510), 0x34, 0);
+    QueueCanvasToVram(P(0x2510), 0x34, 0);
     LoadScreenGraphicsByIndex(self, 0x14, 1);
     LoadScreenGraphicsByIndex(self, 0x24, 1);
     CopyTilemapRectangle(target_021a0b20, 0, 0, 0x20, 0x33, P(0x28f8), 0, 0);
-    CopyTilemapRectangle(target_021a0ad0, 0, 0, 0x20, 0x33, P(0x28f8), 0, 0x18);
+    CopyTilemapRectangle(gBgLayers, 0, 0, 0x20, 0x33, P(0x28f8), 0, 0x18);
     ResetMenuSoundState(target_020ca010, 0);
     StartScreenFadeOnce(target_020ca010, 0x14d);
     W(0x9800) = 1;
@@ -174,10 +181,10 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     SHOW(0x2cc0, 1);
     for (i = 0; i < 0x20; i++) {
       u8 *s;
-      STAR(i, 0x9344) = RandomRangeInclusive_01ff80b4(target_01ffe200, 0xa0, 0xe0) << 12;
-      STAR(i, 0x9348) = RandomRangeInclusive_01ff80b4(target_01ffe200, 0x1e, 0x50) << 12;
-      STAR(i, 0x934c) = RandomRangeInclusive_01ff80b4(target_01ffe200, -0x6000, -0x2000);
-      STAR(i, 0x9350) = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 0x4000);
+      STAR(i, 0x9344) = RandomRangeInclusive_01ff80b4(gRandom, 0xa0, 0xe0) << 12;
+      STAR(i, 0x9348) = RandomRangeInclusive_01ff80b4(gRandom, 0x1e, 0x50) << 12;
+      STAR(i, 0x934c) = RandomRangeInclusive_01ff80b4(gRandom, -0x6000, -0x2000);
+      STAR(i, 0x9350) = RandomRangeInclusive_01ff80b4(gRandom, 0, 0x4000);
       STAR(i, 0x9354) = 0x200;
       STAR(i, 0x9358) = i * 4;
       s = self + 0x6158 + i * 0x170;
@@ -445,8 +452,8 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     G(0x1e4) = 0;
     G(0x10) = 0x13;
     G(0x138) = 0x13;
-    CopyTilesWithDefault(P(0x25b0), 0x35, 0);
-    CopyTilesWithDefault(P(0x25d8), 0x34, 0);
+    QueueCanvasToVram(P(0x25b0), 0x35, 0);
+    QueueCanvasToVram(P(0x25d8), 0x34, 0);
     LoadScreenGraphicsByIndex(self, 0x14, 5);
     LoadScreenGraphicsByIndex(self, 0x14, 4);
     LoadScreenGraphicsByIndex(self, 0x24, 5);
@@ -456,11 +463,11 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     G(0x24) = 1;
     G(0x14c) = 1;
     SetSceneLayerParams(target_021a0b20, 3, 0);
-    SetSceneLayerParams(target_021a0ad0, 3, 0);
-    SetSceneLayerParams(target_021a0b34, 3, 0);
-    SetSceneLayerParams(target_021a0ae4, 3, 0);
+    SetSceneLayerParams(gBgLayers, 3, 0);
+    SetSceneLayerParams(gSubBg1, 3, 0);
+    SetSceneLayerParams(gMainBg1, 3, 0);
     CopyTilemapRectangle(target_021a0b20, 0x20, 0, 0x20, 0x18, P(0x295c), 0, 0);
-    CopyTilemapRectangle(target_021a0ad0, 0x20, 0, 0x20, 0x18, P(0x295c), 0, 0x18);
+    CopyTilemapRectangle(gBgLayers, 0x20, 0, 0x20, 0x18, P(0x295c), 0, 0x18);
     ScrollIntroScreenLayers(self);
     for (i = 10; i <= 0x18; i++)
       SetControlVisibility(SPR(i), 0);
@@ -478,13 +485,13 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     if (t >= 0xe2 && t <= 0x107) {
       W(0x981c) = StartInterpolationReversed(t, 0xe2, 0x107, 0x100000, -0x48000);
       CopyTilemapRectangle(target_021a0b20, 0, 0, 0x20, 0x18, P(0x2970), 0, 0);
-      CopyTilemapRectangle(target_021a0ad0, 0, 0, 0x20, 0x18, P(0x2970), 0, 0x18);
+      CopyTilemapRectangle(gBgLayers, 0, 0, 0x20, 0x18, P(0x2970), 0, 0x18);
     }
     G(0xb4) = W(0x981c) >> 12;
     G(0x1dc) = W(0x981c) >> 12;
     if (W(0x981c) < 0) {
       CopyTilemapRectangle(target_021a0b20, 0x37, 0, 9, 0x18, P(0x2984), 0x17, 0);
-      CopyTilemapRectangle(target_021a0ad0, 0x37, 0, 9, 0x18, P(0x2984), 0x17,
+      CopyTilemapRectangle(gBgLayers, 0x37, 0, 9, 0x18, P(0x2984), 0x17,
                       0x18);
     }
     ScrollIntroScreenLayers(self);
@@ -514,18 +521,18 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     G(0x138) = 0x12;
     G(0x24) = 2;
     G(0x14c) = 2;
-    SetSceneLayerParams(target_021a0b34, 2, 0);
-    SetSceneLayerParams(target_021a0ae4, 2, 0);
-    FillTilemapRange(target_021a0ae4, 0);
-    FillTilemapRange(target_021a0b34, 0);
+    SetSceneLayerParams(gSubBg1, 2, 0);
+    SetSceneLayerParams(gMainBg1, 2, 0);
+    FillTilemapRange(gMainBg1, 0);
+    FillTilemapRange(gSubBg1, 0);
     LoadTilePanelSmallAlt(self, 0x1a);
     LoadTilePanelLargeAlt(self, 0x1e);
     SHOW(0x50b0, 0);
     SHOW(0x5220, 0);
     SHOW(0x5da0, 0);
     SHOW(0x5f10, 0);
-    **(u16 **)(target_021a0a6c + 4) = 0x7fff;
-    **(u16 **)(target_021a0a6c + 0x1c) = 0x7fff;
+    **(u16 **)(gPalettes + 4) = 0x7fff;
+    **(u16 **)(gPalettes + 0x1c) = 0x7fff;
     for (i = 0; i < 3; i++)
       B(0x9835 + i) = 0;
     B(0x9838) = 0;
@@ -535,29 +542,29 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
     if (t <= 0x1e) {
       LoadTilePanelSmall(self, 0x1c);
       LoadTilePanelLarge(self, 0x20);
-      **(u16 **)(target_021a0a6c + 4) = 0x7fff;
-      **(u16 **)(target_021a0a6c + 0x1c) = 0x7fff;
+      **(u16 **)(gPalettes + 4) = 0x7fff;
+      **(u16 **)(gPalettes + 0x1c) = 0x7fff;
     } else if (t <= 0x50) {
       G(0x10) = 0x13;
       G(0x138) = 0x13;
       if (t % 10 < 5) {
-        LoadTileResourceAt(target_021a0ad0, 0, P(0x2b00));
-        LoadTileResourceAt(target_021a0ad0 + 0x14, 0, P(0x2ad8));
-        LoadTileResourceAt(target_021a0ad0 + 0x50, 0, P(0x2b50));
-        LoadTileResourceAt(target_021a0ad0 + 0x64, 0, P(0x2b28));
+        LoadTileResourceAt(gBgLayers, 0, P(0x2b00));
+        LoadTileResourceAt(gBgLayers + 0x14, 0, P(0x2ad8));
+        LoadTileResourceAt(gBgLayers + 0x50, 0, P(0x2b50));
+        LoadTileResourceAt(gBgLayers + 0x64, 0, P(0x2b28));
       } else {
-        LoadTileResourceAt(target_021a0ad0, 0, P(0x2b14));
-        LoadTileResourceAt(target_021a0ad0 + 0x14, 0, P(0x2aec));
-        LoadTileResourceAt(target_021a0ad0 + 0x50, 0, P(0x2b64));
-        LoadTileResourceAt(target_021a0ad0 + 0x64, 0, P(0x2b3c));
+        LoadTileResourceAt(gBgLayers, 0, P(0x2b14));
+        LoadTileResourceAt(gBgLayers + 0x14, 0, P(0x2aec));
+        LoadTileResourceAt(gBgLayers + 0x50, 0, P(0x2b64));
+        LoadTileResourceAt(gBgLayers + 0x64, 0, P(0x2b3c));
       }
     } else if (t <= 0x6e) {
       G(0x10) = 0x12;
       G(0x138) = 0x12;
-      LoadTileResourceAt(target_021a0ad0, 0, P(0x2b00));
-      LoadTileResourceAt(target_021a0ae4, 0, P(0x2ad8));
+      LoadTileResourceAt(gBgLayers, 0, P(0x2b00));
+      LoadTileResourceAt(gMainBg1, 0, P(0x2ad8));
       LoadTileResourceAt(target_021a0b20, 0, P(0x2b50));
-      LoadTileResourceAt(target_021a0b34, 0, P(0x2b28));
+      LoadTileResourceAt(gSubBg1, 0, P(0x2b28));
     } else if (t <= 0x8c) {
       int r = LinearInterpolate(t, 0x6e, 0x8c, 0, 0xc6);
       s16 v;
@@ -640,13 +647,13 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
       G(0x1e4) = r;
     }
     if (B(0x983a) == 0) {
-      CopyTilesWithDefault(P(0x28a8), 0x24, 0);
+      QueueCanvasToVram(P(0x28a8), 0x24, 0);
       CopyTilemapRectangle(target_021a0b20, 0x20, 0, 0x20, 0x18, P(0x2bc8), 0, 0);
       B(0x983a) = 1;
     } else if (B(0x983b) == 0) {
       G(0x10) = 0x13;
       LoadScreenGraphicsByIndex(self, 0x14, 0x13);
-      CopyTilesWithDefault(P(0x28a8), 0x14, 0);
+      QueueCanvasToVram(P(0x28a8), 0x14, 0);
       B(0x983b) = 1;
     }
     ScrollIntroBackgroundRows(self);
@@ -660,12 +667,12 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
       if (t < 0xb40) {
         u16 a, b;
         if (B(0x982c) != 0) {
-          a = GetTouchPosition(target_020c97d8)[0];
-          b = GetTouchPosition(target_020c97d8)[1];
+          a = GetTouchPosition(gTouchInput)[0];
+          b = GetTouchPosition(gTouchInput)[1];
           SetSpriteAnimationIndex(P(0x90f8), 0);
           *(u16 *)(self + 0x9044) = a;
           *(u16 *)(self + 0x9046) = b;
-          if (GetInputStateByte811(target_020c97d8) == 0)
+          if (GetInputStateByte811(gTouchInput) == 0)
             break;
           SHOW(0x9030, 0);
           PlaySoundEffect(P(0x120), 0x131);
@@ -674,14 +681,14 @@ extern "C" void ov000_021de96c_usa_Function(u8 *self) {
           B(0x9834) = 0;
           B(0x9839) = 0;
         } else {
-          if (GetInputStateByte810(target_020c97d8) == 0)
+          if (GetInputStateByte810(gTouchInput) == 0)
             break;
           B(0x982c) = 1;
-          LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x18) * 0xc,
+          LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x18) * 0xc,
                           target_021e33ec, 0);
           LoadSceneCharResource(0x10, target_021e33f8, 0, 1);
-          a = GetTouchPosition(target_020c97d8)[0];
-          b = GetTouchPosition(target_020c97d8)[1];
+          a = GetTouchPosition(gTouchInput)[0];
+          b = GetTouchPosition(gTouchInput)[1];
           SetSpriteAnimationIndex(P(0x90f8), 0);
           *(u16 *)(self + 0x9044) = a;
           *(u16 *)(self + 0x9046) = b;

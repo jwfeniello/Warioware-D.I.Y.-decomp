@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawMicrogameThumbnail main_0202c934_usa_Function
 #define SetCanvasPixel target_01ff89bc
 #define GetTiledPixel4bpp target_0202ccb8
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define CountActiveMicrogameObjects target_020313b4
 #define GetMicrogameObjectSlotOrder target_02031618
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define GetObjectFrameTiles_020314c0 target_020314c0
 /* NAMES END */
 typedef unsigned int u32;
@@ -15,20 +16,20 @@ typedef unsigned char u8;
 #define AT(type, base, off) (*(type *)((u8 *)(base) + (off)))
 
 extern "C" {
-void FillBufferRange(void *bmp, s32 a);
+void FillCanvas(void *bmp, s32 a);
 void SetCanvasPixel(void *bmp, s32 x, s32 y, s32 color);
 s32 GetTiledPixel4bpp(void *img, s32 x, s32 y, s32 stride);
 s32 CountActiveMicrogameObjects(void *obj);
 s32 GetMicrogameObjectSlotOrder(void *obj, s32 i);
-s32 GetObjectAnimationByte(void *obj, s32 id);
+s32 GetObjectSize(void *obj, s32 id);
 void *GetObjectFrameTiles_020314c0(void *obj, s32 id, u32 a, s32 b);
 }
 
-extern "C" void main_0202c934_usa_Function(u8 *self, u8 *bmp, s32 drawParts, s32 drawBorder, s32 scale) {
+extern "C" void DrawMicrogameThumbnail(u8 *self, u8 *bmp, s32 drawParts, s32 drawBorder, s32 scale) {
     u8 *obj = *(u8 **)self;
     s32 w, h, x0, y0, x, y, i;
 
-    FillBufferRange(bmp, 0);
+    FillCanvas(bmp, 0);
     w = 0xc0 / scale;
     h = 0x80 / scale;
     x0 = (AT(s32, bmp, 0xc) * 8 - w) / 2;
@@ -45,7 +46,7 @@ extern "C" void main_0202c934_usa_Function(u8 *self, u8 *bmp, s32 drawParts, s32
     if (drawParts) {
         for (i = CountActiveMicrogameObjects(obj) - 1; i >= 0; i--) {
             s32 id = GetMicrogameObjectSlotOrder(obj, i);
-            s32 size = (GetObjectAnimationByte(obj, id) + 1) << 4;
+            s32 size = (GetObjectSize(obj, id) + 1) << 4;
             u8 *ent = self + 0x50 + id * 0x2a14;
             void *img = GetObjectFrameTiles_020314c0(obj, id, AT(u32, ent, 0x54), 0);
             s32 cnt = size / scale;

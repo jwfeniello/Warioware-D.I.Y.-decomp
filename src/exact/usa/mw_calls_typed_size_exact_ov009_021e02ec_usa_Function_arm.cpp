@@ -1,8 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMenuListScrollAnimation ov009_021e02ec_usa_Function
+#define gScreens target_020c94f4
 #define DrawTaggedEntryLabel target_021e0dcc
 #define SetControlVisibility target_0200ea20
 #define DrawMenuEntrySelection target_021e06fc
+#define gSaveManager target_021a2d24
+#define gSaveManagerHigh target_021cad24
 #define AdvanceSequenceCounter target_02001c50
 #define SetWidgetSpritePriority target_0200a90c
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
@@ -14,11 +17,11 @@ typedef short s16;
 typedef int s32;
 
 extern "C" {
-extern u8 target_020c94f4[];
-extern u8 target_021a2d24[];
+extern u8 gScreens[];
+extern u8 gSaveManager[];
 extern u8 target_021a5855[];
 extern u8 target_021a58d5[];
-struct CAD { u8 pad[0xb08]; u8 f; }; extern CAD target_021cad24;
+struct CAD { u8 pad[0xb08]; u8 f; }; extern CAD gSaveManagerHigh;
 void AdvanceSequenceCounter(void *, int);
 void DrawTaggedEntryLabel(u8 *, int);
 void SetControlVisibility(void *, int);
@@ -64,11 +67,11 @@ extern "C" void UpdateMenuListScrollAnimation(u8 *self) {
     SetWidgetSpritePriority(self + 0x110c0);
     if (W(0x11250) > 0x10000) {
       SetControlVisibility(self + 0x10db0, 0);
-      *(s32 *)(target_020c94f4 + 0x10) = 0x13;
+      *(s32 *)(gScreens + 0x10) = 0x13;
       W(0x11248) = 2;
       W(0x1125c) = 0;
       for (i = 0; i < 0x80; i++) {
-        if (*(self + target_021a2d24[0x2b31 + i] + 0x3b68) != 0) {
+        if (*(self + gSaveManager[0x2b31 + i] + 0x3b68) != 0) {
           W(0x1125c) = i;
           break;
         }
@@ -92,7 +95,7 @@ extern "C" void UpdateMenuListScrollAnimation(u8 *self) {
       W(0x11264) = r4;
       r5 = 1;
     }
-    *(s32 *)(target_020c94f4 + 0xc0) = W(0x11264) % 0x98;
+    *(s32 *)(gScreens + 0xc0) = W(0x11264) % 0x98;
     H(0x3e46) = (-W(0x11264)) % 0xab;
     H(0xcede) = -W(0x11264);
     if (W(0x11250) > 0x18000 && r5 != 0) {
@@ -105,7 +108,7 @@ extern "C" void UpdateMenuListScrollAnimation(u8 *self) {
       W(0x11260) = idx;
       if (target_021a58d5[idx] == 1) {
         target_021a58d5[idx] = 2;
-        target_021cad24.f = 1;
+        gSaveManagerHigh.f = 1;
       }
       DrawMenuEntrySelection(self, W(0x11260));
       B(0x3c08) &= ~0x80;

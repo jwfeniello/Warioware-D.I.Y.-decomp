@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSecondarySceneFrame ov022_021eb1f8_usa_SetSecondarySceneFrame
+#define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
@@ -21,7 +22,7 @@ struct Point {
   int x, y;
 };
 extern "C" {
-extern Display target_020c94f4;
+extern Display gScreens;
 extern int target_021ed1c4[];
 extern Point target_021ebb44[][4];
 extern u8 target_021a0af8[], target_021a0b48[];
@@ -32,10 +33,10 @@ extern "C" void SetSecondarySceneFrame(u8 *scene, int frame,
                                                           int animate,
                                                           int all) {
   if (frame < 0) {
-    target_020c94f4.second &= ~4;
+    gScreens.second &= ~4;
     return;
   }
-  target_020c94f4.second |= 4;
+  gScreens.second |= 4;
   LoadSceneBackgroundCharData(38, target_021ed1c4[frame], 0, 1);
   LoadTileResourceAt(target_021a0b48, 0, scene + 0x425c8 + frame * 20);
   int count = *(int *)(scene + 0x411f4);

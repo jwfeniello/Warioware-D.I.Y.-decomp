@@ -1,6 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CreateScene main_02026e10_usa_CreateScene
 #define Alloc target_02002840
+#define gBgLayers target_021a0ad0
+#define gPalettes target_021a0a6c
+#define gBackupDevice target_0219f920
+#define gSaveManager target_021a2d24
 #define RetryCardOperation target_020076b4
 #define LoadSceneOverlays target_02027794
 #define DestroyControlArray8 target_02009b64
@@ -23,7 +27,7 @@
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern char target_0219f920, target_021a0ad0, target_021a0a6c, target_021a2d24,
+extern char gBackupDevice, gBgLayers, gPalettes, gSaveManager,
     target_0000001e, target_02206b34, target_02206b90;
 extern void *target_0220644c[];
 void RetryCardOperation(void *), LoadSceneOverlays(void *, unsigned),
@@ -48,7 +52,7 @@ u8 *ConstructGraphicsEditorScene_021f669c(u8 *);
 }
 
 extern "C" u8 *CreateScene(void *manager, unsigned scene) {
-  RetryCardOperation(&target_0219f920);
+  RetryCardOperation(&gBackupDevice);
   LoadSceneOverlays(manager, scene);
   u8 *object = 0;
   switch (scene) {
@@ -63,11 +67,11 @@ extern "C" u8 *CreateScene(void *manager, unsigned scene) {
       object = target_021de508(object);
     break;
   case 2:
-    DestroyControlArray8(&target_021a0ad0);
-    ResetBackgroundLayers(&target_021a0ad0);
-    FreeDynamicBufferArray7(&target_021a0a6c);
-    InitPaletteBuffers(&target_021a0a6c);
-    CallFreeSaveDataBuffer(&target_021a2d24);
+    DestroyControlArray8(&gBgLayers);
+    ResetBackgroundLayers(&gBgLayers);
+    FreeDynamicBufferArray7(&gPalettes);
+    InitPaletteBuffers(&gPalettes);
+    CallFreeSaveDataBuffer(&gSaveManager);
     object = Alloc(0x44c8);
     if (object)
       object = target_021de4e0(object);

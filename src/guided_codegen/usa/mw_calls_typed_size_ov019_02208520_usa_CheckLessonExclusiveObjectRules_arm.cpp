@@ -1,12 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckLessonWinOneEachOn ov019_02208520_usa_CheckLessonExclusiveObjectRules
+#define ReadRuleBits target_0202d690
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
-// Lesson check: three win-condition groups each need exactly one of
-// objects 1, 2 and 3 switched on (one group per object).
 #include "wwdiy/microgame.h"
 
-#define AppState target_021cad24
-#define ReadRuleBits target_0202d690
+#define AppState gSaveManagerHigh
 extern "C" {
 extern u8 AppState[];
 unsigned ReadRuleBits(u8 *record, int bit, int width);
@@ -14,6 +13,8 @@ unsigned ReadRuleBits(u8 *record, int bit, int width);
 // The microgame being edited.
 #define EDITED_GAME (*(u8 **)(AppState + 0xb2c))
 
+// Lesson check: three win-condition groups each need exactly one of
+// objects 1, 2 and 3 switched on (one group per object).
 extern "C" int CheckLessonWinOneEachOn() {
   u8 on[15], seen[15];
   int row = 0;

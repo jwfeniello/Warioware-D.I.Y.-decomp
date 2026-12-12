@@ -2,13 +2,15 @@
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define _s32_div_f target_020b3f68
 #define GetTouchHistoryEntry target_02005950
-#define IsEditorFeatureUnlocked target_022063dc
+#define gTouchInput target_020c97d8
+#define IsNewRuleLocked target_022063dc
 #define CountActiveMicrogameObjects target_020313b4
 #define ClampInt_021e93b8 target_021e93b8
 #define SetWidgetPosition target_0200e560
 #define MoveControlToControl target_0200ef78
 #define PositionObjectSelectionCursor target_021e9ab0
 #define PlaySoundById target_0208e930
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -20,7 +22,7 @@ typedef int s32;
 #define S16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 #define U16(p, o) (*(u16 *)((u8 *)(p) + (o)))
 
-extern "C" int IsEditorFeatureUnlocked(void);
+extern "C" int IsNewRuleLocked(void);
 extern "C" u16 *GetTouchHistoryEntry(void *, int);
 extern "C" int _s32_div_f(int, int);
 extern "C" int CountActiveMicrogameObjects(int);
@@ -30,15 +32,15 @@ extern "C" void MoveControlToControl(void *, void *);
 extern "C" void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
 extern "C" void PositionObjectSelectionCursor(u8 *);
 extern "C" void PlaySoundById(void *, int);
-extern "C" u8 target_020c97d8[];
-extern "C" u8 target_021cad24[];
+extern "C" u8 gTouchInput[];
+extern "C" u8 gSaveManagerHigh[];
 
 #define CUR(self) I32(self, 0x2b768)
 #define ORDER(self) ((s8 *)((self) + 0x2b74d))
 #define ENTRY(self, id) ((self) + 0x21828 + (id) * 0x170)
 
 extern "C" void ov019_021f125c_usa_Function(u8 *self, u8 *p) {
-  if (IsEditorFeatureUnlocked() != 0)
+  if (IsNewRuleLocked() != 0)
     return;
   if (((p[0x21] >> 6) & 1) == 0)
     return;
@@ -47,15 +49,15 @@ extern "C" void ov019_021f125c_usa_Function(u8 *self, u8 *p) {
   int kind = p[0x1e];
   s16 p54 = S16(p, 0x54);
   s16 p14 = S16(p, 0x14);
-  u16 ax = GetTouchHistoryEntry(target_020c97d8, kind)[0];
+  u16 ax = GetTouchHistoryEntry(gTouchInput, kind)[0];
   s16 p56 = S16(p, 0x56);
   s16 p16 = S16(p, 0x16);
-  u16 ay = GetTouchHistoryEntry(target_020c97d8, kind)[1];
+  u16 ay = GetTouchHistoryEntry(gTouchInput, kind)[1];
   s16 dx = ax - (p14 + p54);
   int t = _s32_div_f(dx * 11, 5);
   s16 dy = ay - (p16 + p56);
   int x = _s32_div_f((t - dy) * 0x37, 0x92);
-  int n = CountActiveMicrogameObjects(I32(target_021cad24, 0xb2c));
+  int n = CountActiveMicrogameObjects(I32(gSaveManagerHigh, 0xb2c));
   s16 base = S16(ENTRY(self, CUR(self)), 0x14);
   int half = (15 - n) / 2;
   ClampInt_021e93b8(&x, half * 11 + 0x33 - base,

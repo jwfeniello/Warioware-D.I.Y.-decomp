@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyTransferBufferEntry ov005_021ee9ec_usa_m2c_callsite_objects_sweep_sp2p4_both_s
+#define gNoCallback target_020bfc00
 #define ValidateTransferArchive target_022013c0
 #define GetTransferBuffer_02202904 target_02202904_a4
 #define MemCopyAsm target_020956d8
@@ -14,7 +15,7 @@ typedef s32 M2C_UNK;
 #define NULL 0
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern s32 target_021a2b80;
 extern s32 target_021a2bb8;
 extern s32 target_021a2bd0;
@@ -35,6 +36,6 @@ void CopyTransferBufferEntry(void *arg0) {
     } else if (ValidateTransferArchive(arg0, target_021a2b80) == 0) {
         *target_021a2b90 = 1;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 

@@ -1,9 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReloadSceneResources ov021_021e90e4_usa_ReloadSceneResources
 #define LoadTileResourceAt target_02008fac
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadScenePaletteData target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 #define ReleaseImageBuffer target_01ff8364
 #define ReleaseTileBuffer target_02008dec
 /* NAMES END */
@@ -33,8 +36,8 @@ struct Resources {
 };
 extern "C" {
 extern Resources target_021ed694;
-extern u8 target_021a0a6c[], target_021a0af8[], target_021a0b48[],
-    target_021a0ae4[], target_021a0b34[];
+extern u8 gPalettes[], target_021a0af8[], target_021a0b48[],
+    gMainBg1[], gSubBg1[];
 int GetSpriteShapeSizeIndex(int);
 void ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *), target_021ec50c(u8 *),
     LoadScenePaletteData(u8 *, int, int, int, int),
@@ -48,14 +51,14 @@ extern "C" void ReloadSceneResources(u8 *scene) {
     ReleaseTileBuffer(scene + 0x423f4 + i * 20);
   }
   target_021ec50c(scene);
-  LoadScenePaletteData(target_021a0a6c + GetSpriteShapeSizeIndex(20) * 12,
+  LoadScenePaletteData(gPalettes + GetSpriteShapeSizeIndex(20) * 12,
                   target_021ed694.ids[65], 0, 0, 64);
-  LoadScenePaletteData(target_021a0a6c + GetSpriteShapeSizeIndex(36) * 12,
+  LoadScenePaletteData(gPalettes + GetSpriteShapeSizeIndex(36) * 12,
                   target_021ed694.ids[95], 0, 0, 64);
   LoadSceneBackgroundCharData(22, target_021ed694.ids[71], 0, 1);
   LoadTileResourceAt(target_021a0af8, 0, scene + 0x42444);
   LoadSceneBackgroundCharData(38, target_021ed694.ids[77], 0, 1);
   LoadTileResourceAt(target_021a0b48, 0, scene + 0x424bc);
-  LoadTileResourceAt(target_021a0ae4, 0, scene + 0x427dc);
-  LoadTileResourceAt(target_021a0b34, 0, scene + 0x4287c);
+  LoadTileResourceAt(gMainBg1, 0, scene + 0x427dc);
+  LoadTileResourceAt(gSubBg1, 0, scene + 0x4287c);
 }

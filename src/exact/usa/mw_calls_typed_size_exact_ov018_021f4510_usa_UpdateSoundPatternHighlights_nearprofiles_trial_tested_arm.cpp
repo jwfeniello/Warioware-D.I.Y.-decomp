@@ -3,26 +3,27 @@
 #define gMusicSong target_021a2c1c
 /* NAMES END */
 typedef unsigned char u8;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 
-/* A 0x170-byte widget; the palette field selects its colour set. */
-struct Widget {
-    u8 pre[0x164];
-    unsigned short lower : 12, palette : 4;
-    u8 tail[10];
-};
 extern "C" MusicSong *gMusicSong;
 
-/* Colours the pattern button of each arrangement slot (second set of slot
- * widgets at 0xE66C): palette 2 for slots at or past the song's pattern_count,
- * 0 for the slots that are played. */
-extern "C" void UpdateSoundPatternHighlights(u8 *editor)
+#define BAR_PALETTE_NORMAL 0
+#define BAR_PALETTE_UNUSED 2 /* slots at or past pattern_count */
+
+/* Bar of slot i, indexed through a byte-pointer cast: the member form
+ * folds the field offset into the base and compiles differently. */
+#define SLOT_BAR(scene, i) \
+  (((MusicWidget *)(u8 *)(scene)->widgets)[ARRANGE_SLOT_WIDGETS + (i)])
+
+/* Colours the slot bars: palette 2 for slots at or past the song's
+ * pattern_count (not played), 0 for the slots that are played. */
+extern "C" void UpdateSoundPatternHighlights(ArrangementScene *scene)
 {
     for (int i = 0; i < (u8)gMusicSong->pattern_slots; i++) {
         if (i >= (u8)gMusicSong->pattern_count) {
-            ((Widget *)(editor + 0xe66c))[i + 25].palette = 2;
+            SLOT_BAR(scene, i).palette = BAR_PALETTE_UNUSED;
         } else {
-            ((Widget *)(editor + 0xe66c))[i + 25].palette = 0;
+            SLOT_BAR(scene, i).palette = BAR_PALETTE_NORMAL;
         }
     }
 }

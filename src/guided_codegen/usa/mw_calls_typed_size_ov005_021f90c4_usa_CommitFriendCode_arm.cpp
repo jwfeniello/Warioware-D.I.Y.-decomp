@@ -16,6 +16,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 typedef unsigned long long U64;
@@ -99,7 +100,7 @@ extern "C" void CommitFriendCode(u8 *s) {
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02204fa0[127];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
+    ConfigurePromptWindow_02038514(s, cb, gNoCallback);
   } else {
     UpdateTransferEntryScrollAnimation(s, 0);
     UpdateTransferChoiceWidgets(s, (u8 *)((unsigned)(s + 0x4adc) + 0x2e0), 1, 0);

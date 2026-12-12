@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyBufferIfLoaded main_02009498_usa_ast
+#define gDmaQueue target_020c88a4
 #define FlushAndDmaCopy target_02002b00_a2317996156
 /* NAMES END */
 typedef unsigned int u32;
@@ -16,7 +17,7 @@ struct Data_CopyBufferIfLoaded_arg0 {
     u8 padding_a[6];
     u8 field_10;
 };
-extern s32 target_020c88a4;
+extern s32 gDmaQueue;
 
 void CopyBufferIfLoaded(struct Data_CopyBufferIfLoaded_arg0 *arg0, s32 arg1)
 {
@@ -31,7 +32,7 @@ void CopyBufferIfLoaded(struct Data_CopyBufferIfLoaded_arg0 *arg0, s32 arg1)
     if ((temp_r1 != 0) && (arg1 != 0))
     {
       outgoing_0 = 1;
-      FlushAndDmaCopy(&target_020c88a4, (s32) temp_r1, arg1, new_var, outgoing_0);
+      FlushAndDmaCopy(&gDmaQueue, (s32) temp_r1, arg1, new_var, outgoing_0);
     }
   }
 }

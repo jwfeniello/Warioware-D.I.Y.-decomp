@@ -19,6 +19,7 @@
 #define UpdateTransferContextByte target_021ffffc
 #define CompleteTransferModeSelection target_021ec0f0
 #define StartAlternateTransferPromptAction target_021fc350
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -60,7 +61,7 @@ extern "C" void OpenTransferSessionPrompt(u8 *s) {
                     s + 0x28b4c);
     MemberCallbackRecord cb = target_02204fa0[196];
     cb.encodedThisAdjustment -= 112;
-    ConfigurePromptWindow_02038600(s, cb, target_020bfc00);
+    ConfigurePromptWindow_02038600(s, cb, gNoCallback);
   } else {
     ResetTransferPromptFields(s);
     SelectMatchingChannelPeer(session);

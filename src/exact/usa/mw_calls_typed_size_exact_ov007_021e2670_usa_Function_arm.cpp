@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayRecordInstrumentSelection ov007_021e2670_usa_Function
 #define SetEntryAnimation target_02011960
-#define ComputeMusicPlaybackPosition target_02034728
+#define SeekTempoTiming target_02034728
 #define RefreshRecordPlaybackOrder target_021e37d0
 #define PlayRecordInstrumentVoice target_021e28b0
 #define PlayRecordSequenceVoice target_021e2a44
@@ -17,7 +17,7 @@ typedef int s32;
 
 extern "C" {
 void SetEntryAnimation(u8 *, s32, s32);
-void ComputeMusicPlaybackPosition(u8 *, s32);
+void SeekTempoTiming(u8 *, s32);
 void RefreshRecordPlaybackOrder(u8 *);
 void PlayRecordInstrumentVoice(u8 *, s32, s32, s32, s32);
 void PlayRecordSequenceVoice(u8 *, s32, s32, s32);
@@ -39,7 +39,7 @@ extern "C" void PlayRecordInstrumentSelection(u8 *s)
                 SetEntryAnimation(s + 0xafac, 0, 1);
             }
         } else {
-            ComputeMusicPlaybackPosition(s + 0x11f14, W(VBASE(s), 0x1c));
+            SeekTempoTiming(s + 0x11f14, W(VBASE(s), 0x1c));
         }
     }
     if (T[0xf2c] == 0)
@@ -58,14 +58,14 @@ extern "C" void PlayRecordInstrumentSelection(u8 *s)
         s32 c = (s8)base[i * 32];
         if (c != -1) {
             PlayRecordInstrumentVoice(s, row, i + 0xb, i, c);
-            ComputeMusicPlaybackPosition(s + 0x11f14, 0);
+            SeekTempoTiming(s + 0x11f14, 0);
         }
     }
     for (i = 0; i < 4; i++) {
         s32 c = (s8)base[0x80 + i * 32];
         if (c != -1) {
             PlayRecordSequenceVoice(s, row, 0xf, c);
-            ComputeMusicPlaybackPosition(s + 0x11f14, 0);
+            SeekTempoTiming(s + 0x11f14, 0);
         }
     }
     s32 q = col % 4;

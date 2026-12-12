@@ -1,41 +1,27 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShiftRecordRuleEntries main_0202dee0_usa_loadtypes
+#define ShiftOutWinCondition main_0202dee0_usa_loadtypes
 #define WriteRuleBits target_0202d610
-#define MemFill32_0209561c target_0209561c
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
-
-typedef _Bool bool;
+#include "wwdiy/microgame.h"
 
 extern int WriteRuleBits();
-extern int MemFill32_0209561c();
+extern int target_0209561c();  /* (destination, value, size); probably MI_CpuFill8 */
 
-void ShiftRecordRuleEntries(u8 *a0, int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8, unsigned int a9, unsigned int a10, unsigned int a11, unsigned int a12, unsigned int a13, unsigned int a14, unsigned int a15, unsigned int a16, unsigned int a17, unsigned int a18, unsigned int a19)
+/* Removes win condition `index` of a group of six one-byte entries: the
+ * later ones move up and the freed slots at the end are cleared. */
+void ShiftOutWinCondition(u8 *group, int index)
 {
-    int iter;  
-    unsigned int v0;  
-
-    v0 = a3;
-    iter = a1;
-    if (a1 >= 0)
-        goto LABEL_202def0;
-    return;
-LABEL_202def0:
-    if (6 > iter)
-        goto LABEL_202def8;
-    return;
-LABEL_202def8:
-    for (; iter < 5; iter += 1)
+    if (index < 0 || index >= 6)
+        return;
+    for (; index < 5; index += 1)
     {
-        a0[iter] = a0[1 + iter];
+        group[index] = group[1 + index];
     }
-    for (; iter < 6; iter += 1)
+    for (; index < 6; index += 1)
     {
-        MemFill32_0209561c(&a0[iter], 0, 1);
-        WriteRuleBits(&a0[iter], 0, 4, 0);
+        target_0209561c(&group[index], 0, 1);
+        WriteRuleBits(&group[index], RULE_KIND_BIT, RULE_KIND_WIDTH, 0);
     }
     return;
 }
-

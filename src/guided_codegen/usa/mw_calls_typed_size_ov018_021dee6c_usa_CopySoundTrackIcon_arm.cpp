@@ -3,28 +3,34 @@
 #define GetSpriteTileNumber target_0200aa84
 #define GetCanvasPixel target_01ff8a38
 #define SetCanvasPixel target_01ff89bc
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 extern "C" {
 int GetSpriteTileNumber(u8 *), GetCanvasPixel(u8 *, int, int);
-void SetCanvasPixel(u8 *, int, int, int), CopyTilesWithDefault(u8 *, int, int);
+void SetCanvasPixel(u8 *, int, int, int), QueueCanvasToVram(u8 *, int, int);
 }
 
-extern "C" void CopySoundTrackIcon(u8 *s, u8 *w) {
-  unsigned short tile = GetSpriteTileNumber(w + 0xc8);
-  int track = *(int *)(s + 0x8270);
-  int index =
-      (*(u8 **)(s + 0x8268) + 276 * (*(int *)(s + 0x826c)) + track)[0x111];
-  if (track == 4)
-    index += 48;
+/* Draws the icon of the track's instrument in the shown pattern (for the
+ * rhythm track, its kit, after the 48 instrument icons) into the tiles of
+ * `widget`: copies the 16x16 icon from the icon sheet into the icon buffer
+ * and uploads it. */
+extern "C" void CopySoundTrackIcon(MusicInstrumentPicker *picker, MusicWidget *widget) {
+  unsigned short tile = GetSpriteTileNumber(widget->image);
+  int track = picker->track;
+  int index = (u8)picker->song->patterns[picker->pattern].instrument[track];
+  if (track == MUSIC_RHYTHM_TRACK)
+    index += PICKER_RHYTHM_ICONS;
   int row = index / 16, col = index % 16;
+  /* long counters compared as int: plain int counters compile differently. */
   long x, y;
-  for (y = 0; (int)y < 16; y++) {
-    for (x = 0; (int)x < 16; x++) {
-      int pixel = GetCanvasPixel(s + 0x100, x + 16 * col, y + 16 * row);
-      SetCanvasPixel(s + 0xd8, x, y, pixel);
+  for (y = 0; (int)y < PICKER_ICON_SIZE; y++) {
+    for (x = 0; (int)x < PICKER_ICON_SIZE; x++) {
+      int pixel = GetCanvasPixel(picker->images[PICKER_INSTRUMENT_ICONS], x + PICKER_ICON_SIZE * col,
+                                 y + PICKER_ICON_SIZE * row);
+      SetCanvasPixel(picker->images[PICKER_ICON_BUFFER], x, y, pixel);
     }
   }
-  CopyTilesWithDefault(s + 0xd8, 24, tile * 128);
+  QueueCanvasToVram(picker->images[PICKER_ICON_BUFFER], 24, tile * 128);
 }

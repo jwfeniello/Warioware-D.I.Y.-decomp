@@ -1,8 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadLatestSave main_0202a80c_usa_LoadLatestSave
+#define gMenuEntryCounts target_020c0df0
 /* NAMES END */
-// Loads the newer valid copy of the save record from the cartridge into the
-// save manager, then updates the day counters.
 #include "wwdiy/save.h"
 
 #define FreeSaveDataBuffer target_0202b2c0
@@ -16,18 +15,18 @@
 #define VerifySaveRecordChecksum target_0202d2dc
 #define SaveMatchesMacAddress target_02028870
 #define GetCurrentDayNumber target_0202d37c
-#define SaveDevice target_0219f920
+#define gBackupDevice target_0219f920  // cartridge backup (save) device
 #define SoundSettings target_020ca010
-#define MenuEntryCounts target_020c0df0
+#define MenuEntryCounts gMenuEntryCounts
 extern "C" {
-extern u8 SaveDevice[], SoundSettings[];
+extern u8 gBackupDevice[], SoundSettings[];
 extern int MenuEntryCounts[];
-void FreeSaveDataBuffer(u8 *), InitFileHandle(void *),
+void FreeSaveDataBuffer(SaveManager *), InitFileHandle(void *),
     ReadDeviceDataWithRetry(void *, unsigned, void *, unsigned),
-    ResetSaveDataAndMarkDirty(u8 *), MemFill32(unsigned, void *, unsigned),
+    ResetSaveDataAndMarkDirty(SaveManager *), MemFill32(unsigned, void *, unsigned),
     FreeHeapLocked(void *), SetSoundModeBySetting(void *, int);
 u8 *AllocWithFlags(unsigned, int);
-int VerifySaveRecordChecksum(u8 *, SaveRecord *), SaveMatchesMacAddress(u8 *);
+int VerifySaveRecordChecksum(SaveManager *, SaveRecord *), SaveMatchesMacAddress(SaveManager *);
 u16 GetCurrentDayNumber();
 }
 template <class T, int N> struct ArrayBlock {
@@ -37,34 +36,39 @@ template <class T, int N> struct ArrayBlock {
   (*(ArrayBlock<typeof((out)[0]), sizeof(out) / sizeof((out)[0])> *)(out) = \
        *(ArrayBlock<typeof((out)[0]), sizeof(out) / sizeof((out)[0])> *)(in))
 
-extern "C" void LoadLatestSave(u8 *save) {
-  SaveRecord *dest = (SaveRecord *)save;
-  FreeSaveDataBuffer(save);
-  save[0x28b08] = 0;
-  save[0x28b28] = 0;
-  save[0x28b29] = 0;
-  *(int *)(save + 0x28b2c) = 0;
-  for (int i = 0; i < 3; ++i) {
-    *(int *)(save + 4 * i + 0x28b30) = 0;
-    *(int *)(save + 4 * i + 0x28b3c) = 0;
-    *(int *)(save + 4 * i + 0x28b48) = 0;
+// Loads the newer valid copy of the save record from the cartridge into the
+// save manager (or starts a new save when neither copy is valid), clears the
+// work buffers, then updates the day counters: a new day adds to dayCount
+// and resets the daily item limit.
+extern "C" void LoadLatestSave(SaveManager *manager) {
+  SaveRecord *dest = &manager->record;
+  FreeSaveDataBuffer(manager);
+  manager->dirty = 0;
+  manager->dayWentBack = 0;
+  manager->savedLaterElsewhere = 0;
+  manager->writeRecord = 0;
+  for (int i = 0; i < SAVE_KINDS; ++i) {
+    manager->pairSlot[i] = 0;
+    manager->unknown28b3c[i] = 0;
+    manager->selection[i] = 0;
   }
-  *(int *)(save + 0x28b54) = 0;
-  InitFileHandle(save + 0x28b58);
+  manager->unknown28b54 = 0;
+  InitFileHandle(manager->file);
   u8 *buffer = AllocWithFlags(SAVE_COPIES * SAVE_RECORD_SIZE, 0);
-  ReadDeviceDataWithRetry(SaveDevice, 0, buffer, SAVE_COPIES * SAVE_RECORD_SIZE);
-  SaveRecord *copies[2];
-  for (int i = 0; i < 2; ++i) {
+  ReadDeviceDataWithRetry(gBackupDevice, 0, buffer, SAVE_COPIES * SAVE_RECORD_SIZE);
+  SaveRecord *copies[SAVE_COPIES];
+  for (int i = 0; i < SAVE_COPIES; ++i) {
     copies[i] = (SaveRecord *)(buffer + SAVE_RECORD_SIZE * i);
-    if (!VerifySaveRecordChecksum(save, copies[i]))
+    if (!VerifySaveRecordChecksum(manager, copies[i]))
       copies[i] = 0;
   }
+  // The sequence numbers are compared modulo 256.
   SaveRecord *latest = 0;
-  for (int i = 0; i < 2; ++i) {
+  for (int i = 0; i < SAVE_COPIES; ++i) {
     if (!latest || (copies[i] && (signed char)(copies[i]->sequence -
                                                latest->sequence) >= 0)) {
       latest = copies[i];
-      *(int *)(save + 0x28b04) = i;
+      manager->copyIndex = i;
     }
   }
   if (latest) {
@@ -74,7 +78,7 @@ extern "C" void LoadLatestSave(u8 *save) {
     CopySaveField(dest->magic, latest->magic);
     dest->unknown0010 = latest->unknown0010;
     dest->sequence = latest->sequence;
-    CopySaveField(dest->unknown0018, latest->unknown0018);
+    CopySaveField(dest->blockBank, latest->blockBank);
     dest->unknown0020 = latest->unknown0020;
     dest->unknown0022 = latest->unknown0022;
     dest->unknown0024 = latest->unknown0024;
@@ -97,7 +101,7 @@ extern "C" void LoadLatestSave(u8 *save) {
     CopySaveField(dest->groupSlots, latest->groupSlots);
     CopySaveField(dest->extraSlots, latest->extraSlots);
     CopySaveField(dest->smallSlots, latest->smallSlots);
-    CopySaveField(dest->rewardOwned, latest->rewardOwned);
+    CopySaveField(dest->itemStatus, latest->itemStatus);
     CopySaveField(dest->entryStatusPrimary, latest->entryStatusPrimary);
     CopySaveField(dest->unknown0a8b, latest->unknown0a8b);
     CopySaveField(dest->entryStatusSecondary, latest->entryStatusSecondary);
@@ -118,8 +122,8 @@ extern "C" void LoadLatestSave(u8 *save) {
     CopySaveField(dest->menuStatPrimary, latest->menuStatPrimary);
     CopySaveField(dest->menuStatSecondary, latest->menuStatSecondary);
     CopySaveField(dest->obtainedDay, latest->obtainedDay);
-    CopySaveField(dest->unknown2a82, latest->unknown2a82);
-    CopySaveField(dest->unknown2a98, latest->unknown2a98);
+    CopySaveField(dest->menuEntryState, latest->menuEntryState);
+    CopySaveField(dest->menuEntryScores, latest->menuEntryScores);
     CopySaveField(dest->progressFlags, latest->progressFlags);
     dest->flags = latest->flags;
     dest->collectedCount = latest->collectedCount;
@@ -127,7 +131,7 @@ extern "C" void LoadLatestSave(u8 *save) {
     CopySaveField(dest->collectedOwned, latest->collectedOwned);
     CopySaveField(dest->unlockStage, latest->unlockStage);
     dest->unknown2cac = latest->unknown2cac;
-    dest->unknown2cb0 = latest->unknown2cb0;
+    dest->editTime = latest->editTime;
     dest->unknown2cbc = latest->unknown2cbc;
     dest->unknown2cc0 = latest->unknown2cc0;
     dest->unknown2cc4 = latest->unknown2cc4;
@@ -145,39 +149,40 @@ extern "C" void LoadLatestSave(u8 *save) {
     dest->unknown2d7f = latest->unknown2d7f;
     CopySaveField(dest->unknown2d80, latest->unknown2d80);
     u16 savedDay = dest->saveDay;
-    save[0x28b28] = GetCurrentDayNumber() < savedDay;
+    manager->dayWentBack = GetCurrentDayNumber() < savedDay;
     int later = 0;
-    if (!SaveMatchesMacAddress(save)) {
+    // Saved on another console on a later day than today.
+    if (!SaveMatchesMacAddress(manager)) {
       u16 laterDay = dest->saveDay;
       if (GetCurrentDayNumber() > laterDay)
         later = 1;
     }
-    save[0x28b29] = later;
+    manager->savedLaterElsewhere = later;
   } else {
-    *(int *)(save + 0x28b04) = 0;
-    ResetSaveDataAndMarkDirty(save);
+    manager->copyIndex = 0;
+    ResetSaveDataAndMarkDirty(manager);
   }
-  MemFill32(0, save + 0x3000, 0x10000);
-  MemFill32(0, save + 0x13000, 0x10000);
+  MemFill32(0, manager->workBuffers[0], SAVE_WORK_BUFFER_SIZE);
+  MemFill32(0, manager->workBuffers[1], SAVE_WORK_BUFFER_SIZE);
   u16 day = GetCurrentDayNumber();
   if (!(dest->flags & SAVE_FLAG_STARTED)) {
     dest->saveDay = day;
     dest->lastDay = day;
-    save[0x28b28] = 0;
-    save[0x28b29] = 0;
+    manager->dayWentBack = 0;
+    manager->savedLaterElsewhere = 0;
   }
   // A new day: count it and reset the daily item limit.
   if (dest->lastDay < day) {
     ++dest->dayCount;
-    if (dest->dayCount > 99)
-      dest->dayCount = 99;
+    if (dest->dayCount > SAVE_MAX_DAYS)
+      dest->dayCount = SAVE_MAX_DAYS;
     dest->itemsToday = 0;
   }
   dest->lastDay = day;
   FreeHeapLocked(buffer);
   SetSoundModeBySetting(SoundSettings, (dest->flags & SAVE_FLAG_SOUND_MODE) != 0);
   int selected = dest->selectedEntry;
-  if (selected >= MenuEntryCounts[3])
+  if (selected >= MenuEntryCounts[MENU_PRIMARY_TOTAL])
     selected = 0;
-  *(int *)(save + 0x28b48) = selected;
+  manager->selection[0] = selected;
 }

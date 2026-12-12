@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSceneControls_021e4258 ov002_021e4258_usa_UpdateSceneControls
+#define gEditLock target_021a2c24
 #define ResetMenuSoundState target_02005f8c
 #define ShowControlWithParams target_02012198
 #define ActivateButtonAndPlaySound target_02037bd4
@@ -7,7 +8,7 @@
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern u8 target_020ca010[];
-extern u8 target_021a2c24[];
+extern u8 gEditLock[];
 extern u8 target_021ef7c0[];
 void ResetMenuSoundState(u8 *, int);
 void ShowControlWithParams(u8 *, int, int, int, int);
@@ -24,7 +25,7 @@ extern "C" void UpdateSceneControls_021e4258(u8 *editor,
     callback.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(editor + 0x22140) = callback;
   }
-  if (*(int *)(target_021a2c24) != 2)
+  if (*(int *)(gEditLock) != 2)
     return;
   ResetMenuSoundState(target_020ca010, 16);
 }

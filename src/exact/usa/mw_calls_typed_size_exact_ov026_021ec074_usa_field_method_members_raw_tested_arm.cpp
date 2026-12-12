@@ -4,6 +4,8 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define SetWidgetSpritePriority target_0200a90c
+#define gPlaySet target_021a2c78
+#define gPlayMode target_021a2c38
 #define SetSpritePosition_021eb9c4 target_021eb9c4
 /* NAMES END */
 typedef int s32;
@@ -61,8 +63,8 @@ extern s16 target_021eca0c[];
 extern s16 target_021eca24[];
 extern s16 target_021eca30[];
 extern s16 target_021eca48[];
-extern s32 target_021a2c38;
-extern s32 target_021a2c78;
+extern s32 gPlayMode;
+extern s32 gPlaySet;
 void SetSpritePosition_021eb9c4(Sprite *, s16, s16);
 void SetWidgetSpritePriority(Anim *);
 void SetSpriteAnimationIndex(Anim *, s16);
@@ -146,13 +148,13 @@ extern "C" void UpdateSceneActorSprites_021ec074(Scene *self) {
             SetSpriteAnimationIndex(&self->badge.anim, (s16)self->badgeKind);
             break;
         case 2:
-            switch (target_021a2c78) {
+            switch (gPlaySet) {
             case 9:
             case 10:
             case 11:
             case 12:
             case 13:
-                SetSpriteAnimationIndex(&self->badge.anim, (s16)(target_021a2c78 - 7));
+                SetSpriteAnimationIndex(&self->badge.anim, (s16)(gPlaySet - 7));
                 break;
             default:
                 SetSpriteAnimationIndex(&self->badge.anim, 7);
@@ -164,7 +166,7 @@ extern "C" void UpdateSceneActorSprites_021ec074(Scene *self) {
         self->badge.y = 0x10;
         SetControlVisibility(&self->badge, 0);
     }
-    if (target_021a2c38 == 7) {
+    if (gPlayMode == 7) {
         SetSpriteAnimParams(&self->extra, self->largeA, self->largeB, 0);
         self->extra.depth = 0x28;
         SetSpriteAnimationIndex(&self->extra.anim, 0x1d);

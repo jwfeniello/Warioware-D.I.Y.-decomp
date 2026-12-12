@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceWhenTransferStepDone ov005_021fe778_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define InitializeTransferPromptLists ov005_021ffbb4_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define gNoCallback target_020bfc00
 #define IsChannelIdle target_0201dc28
 #define HandleTransferPromptChoiceState target_021fe940
 #define CloseTransferDialog target_021ff514
@@ -15,7 +16,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02204fa0;
 extern void *target_021a2b34;
 s32 IsChannelIdle(void *);
@@ -38,6 +39,6 @@ void InitializeTransferPromptLists(void *arg0) {
     if (IsChannelIdle(target_021a2b34) == 0) {
         return;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
 }
 

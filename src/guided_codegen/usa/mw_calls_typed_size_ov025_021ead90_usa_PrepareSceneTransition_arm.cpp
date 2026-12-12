@@ -1,7 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PrepareSceneTransition ov025_021ead90_usa_PrepareSceneTransition
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define LoadTileResourceAt target_02008fac
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneBackgroundCharData target_02008a28
@@ -23,21 +25,21 @@ struct Resources {
 };
 extern "C" {
 extern Resources target_021efd88;
-extern Display target_020c94f4;
-extern u8 target_021a0a6c[], target_021f0b30[], target_021f0bac[],
+extern Display gScreens;
+extern u8 gPalettes[], target_021f0b30[], target_021f0bac[],
     target_021a0af8[], target_021a0b48[];
 int GetSpriteShapeSizeIndex(int);
 void LoadPaletteFromBuffer(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
     LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
 }
 extern "C" void PrepareSceneTransition(u8 *scene) {
-  target_020c94f4.primary |= 4;
-  target_020c94f4.secondary |= 4;
-  target_020c94f4.scroll1 = 0;
-  target_020c94f4.scroll2 = 0;
-  LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(20), target_021f0b30,
+  gScreens.primary |= 4;
+  gScreens.secondary |= 4;
+  gScreens.scroll1 = 0;
+  gScreens.scroll2 = 0;
+  LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(20), target_021f0b30,
                   0);
-  LoadPaletteFromBuffer(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(36), target_021f0bac,
+  LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(36), target_021f0bac,
                   0);
   LoadSceneBackgroundCharData(22, target_021efd88.ids[40], 0, 1);
   if (scene[0x44fe0])

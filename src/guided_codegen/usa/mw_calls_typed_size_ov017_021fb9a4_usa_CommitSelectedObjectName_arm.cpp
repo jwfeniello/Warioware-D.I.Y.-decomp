@@ -1,63 +1,71 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CommitSelectedObjectName ov017_021fb9a4_usa_CommitSelectedObjectName
+#define CommitAnimationName ov017_021fb9a4_usa_CommitSelectedObjectName
+#define gNoCallback target_020bfc00
+#define gGraphicsSelectorObject target_021a2ba4
 #define WriteEditedText_0203b55c target_0203b55c
 #define SetAnimationCallback target_0200ee5c
+#define gMessageBank target_021a2760
 #define RestartControlAnimation target_0200f274
 #define ResetTextEditorState target_0203b330
-#define IsObjectAnimationNameTaken target_020318e8
-#define GetObjectNameString target_02031018
 #define SetAnimationActive target_0200ee2c
 #define PlaySoundEffect target_02005ba4
-#define UpdateEditorControlPair target_021fdc98
-#define SetGraphicsToolEnabled target_021fefa4
-#define IsMicrogameObjectNameTaken target_0203187c
-#define ClearObjectNameEntry target_02030f94
-#define SizePromptToText target_020388fc
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
+#define SizePromptToText target_020388fc
+#define IsObjectAnimationNameTaken target_020318e8
+#define GetObjectArtName target_02031018
+#define GetMessageString target_0200c3cc
 /* NAMES END */
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "src/guided_codegen/usa/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
 extern "C" {
-extern u8 *target_021cb850;
-extern int target_021a2c64, target_021a2ba0;
-extern MemberCallbackRecord target_02205524[];
-void WriteEditedText_0203b55c(u8 *, u8 *, int), RestartControlAnimation(u8 *, int),
-    ResetTextEditorState(u8 *);
+extern u8 *target_021cb850; /* the current game: GraphicsAppState.game of 021cad24 */
+extern int gGraphicsSelectorObject; /* object of the animation selector */
+extern u8 gMessageBank[];
+/* The object screen's callback table and the empty callback. */
+extern MemberCallbackRecord target_02205524[], gNoCallback;
+void WriteEditedText_0203b55c(GraphicsTextEditor *, u8 *, int), RestartControlAnimation(void *, int),
+    ResetTextEditorState(GraphicsTextEditor *), SetAnimationActive(GraphicsWidget *, int),
+    SetAnimationCallback(void *, int, MemberCallbackRecord), PlaySoundEffect(GraphicsSound *, int),
+    ConfigurePromptWindow_02038514(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, u8 *, int, int, int, int, int);
 int IsObjectAnimationNameTaken(u8 *, u8 *, int, int);
-u8 *GetObjectNameString(u8 *, int, int);
+u8 *GetObjectArtName(u8 *, int, int); /* the name of an animation */
+u8 *GetMessageString(u8 *, int);
 }
 
-extern "C" {
-extern int target_021a2ba4;
-void SetAnimationActive(u8 *, int),
-    SetAnimationCallback(u8 *, int, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), UpdateEditorControlPair(u8 *),
-    SetGraphicsToolEnabled(u8 *, int);
-int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
-u8 *ClearObjectNameEntry(u8 *, int);
-}
+#define CALLBACK_CLOSE_NAME_EDITOR 43 /* OpenFrameEditorObjectSelector_021fbbbc */
+#define PROMPT_NAME_TAKEN 0x100008
+#define SOUND_NAME_SAVED 8
+#define NAME_BUFFER 19                /* 18 characters and the terminator */
 
-extern "C" void CommitSelectedObjectName(u8 *s) {
-  u8 name[19];
-  WriteEditedText_0203b55c(s + 0xfbd8, name, 0);
+/* Confirm callback of the animation name editor (table entry 94): takes
+ * the edited name; when no other animation of the object has it, writes
+ * it into the animation's name, closes the editor (its animation ends in
+ * OpenFrameEditorObjectSelector_021fbbbc), turns off its buttons[1],
+ * clears the frame panel and controlC84 callbacks and plays sound 8.
+ * Otherwise shows prompt 0x100008 and resets the editor. */
+extern "C" void CommitAnimationName(GraphicsObjectMenu *menu) {
+  u8 name[NAME_BUFFER];
+  WriteEditedText_0203b55c(&menu->nameEditor, name, 0);
   u8 **game = &target_021cb850;
-  if (!IsObjectAnimationNameTaken((*game), name, target_021a2ba4, *(int *)(s + 0xfbd0))) {
+  if (!IsObjectAnimationNameTaken((*game), name, gGraphicsSelectorObject, menu->animation)) {
     WriteEditedText_0203b55c(
-        s + 0xfbd8,
-        GetObjectNameString((*game), target_021a2ba4, *(int *)(s + 0xfbd0)), 0);
-    RestartControlAnimation(s + 0xfbd8, 8);
-    MemberCallbackRecord cb = target_02205524[43];
+        &menu->nameEditor,
+        GetObjectArtName((*game), gGraphicsSelectorObject, menu->animation), 0);
+    RestartControlAnimation(&menu->nameEditor, 8);
+    MemberCallbackRecord cb = target_02205524[CALLBACK_CLOSE_NAME_EDITOR];
     cb.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0xfc8c) = cb;
-    SetAnimationActive(s + 0x1a978, 0);
-    SetAnimationCallback(s + 0x9ec8, 0, target_020bfc00);
-    SetAnimationCallback(s + 0xc84, 0, target_020bfc00);
-    PlaySoundEffect(s + 0x2668, 8);
+    *(MemberCallbackRecord *)&menu->nameEditor.callback = cb;
+    SetAnimationActive(&menu->nameEditor.buttons[1], 0);
+    SetAnimationCallback(&menu->framePanel, 0, gNoCallback);
+    SetAnimationCallback(menu->controlC84, 0, gNoCallback);
+    PlaySoundEffect(&menu->soundEffects, SOUND_NAME_SAVED);
   } else {
-    SizePromptToText(s, s + 0x2618, GetMessageString(gMessageBank, 0x100008),
+    SizePromptToText(menu, &menu->tilemaps[2], GetMessageString(gMessageBank, PROMPT_NAME_TAKEN),
                     512, 1, 11, 12, 20);
-    ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
-    ResetTextEditorState(s + 0xfbd8);
+    ConfigurePromptWindow_02038514(menu, gNoCallback, gNoCallback);
+    ResetTextEditorState(&menu->nameEditor);
   }
 }

@@ -1,43 +1,45 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadMicrogameRuleBits main_02030d60_usa_ast
+#define IsObjectInWinConditions main_02030d60_usa_ast
 #define ReadRuleBits target_0202d690
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame.h"
 
 extern unsigned int ReadRuleBits();
 
-int ReadMicrogameRuleBits(int a1, int a2)
+/* Returns 1 when a win condition of any group names `object` (bits 4-7 of
+ * the byte; see WinCondition), looking at each group up to its first empty
+ * slot. Addresses are computed in ints, as generated. */
+int IsObjectInWinConditions(int game, int object)
 {
-  int v2;
-  int v4;
-  int v5;
-  int i;
-  unsigned int v7;
-  unsigned int v8;
-  v2 = 0;
-  v4 = a1;
-  v4 = v4 + 58809;
-  while (v2 < 6)
+  int group;
+  int winConditions;
+  int groupAddress;
+  int slot;
+  unsigned int kind;
+  unsigned int conditionObject;
+  group = 0;
+  winConditions = game;
+  winConditions = winConditions + GAME_WIN_CONDITIONS;
+  while (group < 6)
   {
-    for (i = 0; i < 6; ++i)
+    for (slot = 0; slot < 6; ++slot)
     {
-      v5 = v4 + (6 * v2);
-      v7 = ReadRuleBits(v5 + i, 0, 4);
-      v8 = ReadRuleBits(v5 + i, 4, 4);
-      if (v7 == 0)
+      groupAddress = winConditions + (6 * group);
+      kind = ReadRuleBits(groupAddress + slot, RULE_KIND_BIT, RULE_KIND_WIDTH);
+      conditionObject = ReadRuleBits(groupAddress + slot, 4, 4);
+      if (kind == 0)
       {
         break;
       }
-      if (a2 == v8)
+      if (object == conditionObject)
       {
         return 1;
       }
     }
 
-    ++v2;
+    ++group;
   }
 
   return 0;
 }
-

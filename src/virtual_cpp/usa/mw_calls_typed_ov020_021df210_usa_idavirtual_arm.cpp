@@ -2,17 +2,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallVirtualSlot3OnMember_021df210 ov020_021df210_usa_idavirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame_play.h"
 
-struct VirtualInterface0 {
+/* The scene's control (the base class at +0x38); slot 3 is
+ * CallVirtualSetupSequence in ov020's vtable. */
+struct SceneControl {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
-    virtual void invoke(u32);
+    virtual void slot3(int value);
 };
 
-extern "C" void  CallVirtualSlot3OnMember_021df210(void *a1)
+/* Scene vtable slot 5: calls slot 3 of the control with the virtual base's
+ * field +0x1C (PLAY_VIRTUAL_BASE_TIME). */
+extern "C" void CallVirtualSlot3OnMember_021df210(MicrogamePlay *play)
 {
-  ((VirtualInterface0 *)((char *)a1 + 56))->invoke(*(u32 *)((char *)a1 + *(u32 *)(*(u32 *)a1 - 12) + 28));
+  ((SceneControl *)play->control)->slot3(
+      *(int *)((unsigned char *)play + PLAY_VIRTUAL_BASE_OFFSET(play) + PLAY_VIRTUAL_BASE_TIME));
 }
-

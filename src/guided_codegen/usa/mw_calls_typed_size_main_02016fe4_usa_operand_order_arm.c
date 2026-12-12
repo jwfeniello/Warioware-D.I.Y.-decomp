@@ -2,9 +2,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawTextToBackgroundLayer main_02016fe4_usa_operand_order
 #define GetBackgroundMapAddress target_02009d54
-#define DrawTextDefaultFont target_0208b098
+#define NNS_G2dCharCanvasInitForBG target_0208b098
 #define NNS_G2dMapScrToCharText target_0208b14c
 #define MemFill32 target_02095568
+#define gBgLayers target_021a0ad0
 #define GetGraphicsTileBase target_02008ac0
 #define GetBackgroundLayerIndex target_02009c9c
 /* NAMES END */
@@ -15,10 +16,10 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-M2C_UNK DrawTextDefaultFont();
+M2C_UNK NNS_G2dCharCanvasInitForBG();
 M2C_UNK NNS_G2dMapScrToCharText();
 M2C_UNK MemFill32();
-extern M2C_UNK target_021a0ad0;
+extern M2C_UNK gBgLayers;
 extern s32 target_020c08e8;
 extern s32 target_021a2b30;
 s32 GetGraphicsTileBase();
@@ -31,13 +32,13 @@ void DrawTextToBackgroundLayer(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
 
     M2C_FIELD(arg0, s32 *, 0) = arg1;
     M2C_FIELD(arg0, s32 *, 4) = arg3;
-    M2C_FIELD(((GetBackgroundLayerIndex(M2C_FIELD(arg0, s32 *, 0)) * 0x14) + (s32) &target_021a0ad0), s8 *, 0x10) = 0;
+    M2C_FIELD(((GetBackgroundLayerIndex(M2C_FIELD(arg0, s32 *, 0)) * 0x14) + (s32) &gBgLayers), s8 *, 0x10) = 0;
     M2C_FIELD(arg0, s32 *, 0x4C) = arg4;
     if (!(target_021a2b30 & 1)) {
         target_020c08e8 = arg5;
         target_021a2b30 |= 1;
     }
-    DrawTextDefaultFont(((void *)arg0) + 8, GetGraphicsTileBase(M2C_FIELD(arg0, s32 *, 0)) + (arg2 << 5), 0x40, M2C_FIELD(arg0, s32 *, 0x4C), 4);
+    NNS_G2dCharCanvasInitForBG(((void *)arg0) + 8, GetGraphicsTileBase(M2C_FIELD(arg0, s32 *, 0)) + (arg2 << 5), 0x40, M2C_FIELD(arg0, s32 *, 0x4C), 4);
     MemFill32(0, GetBackgroundMapAddress(M2C_FIELD(arg0, s32 *, 0)), 0x1000);
     NNS_G2dMapScrToCharText(GetBackgroundMapAddress(M2C_FIELD(arg0, s32 *, 0)), 0x40, M2C_FIELD(arg0, s32 *, 0x4C), 0, target_020c08e8, 0x40, arg2, 0xD);
     field = (s32) M2C_FIELD(arg0, s32 *, 4);

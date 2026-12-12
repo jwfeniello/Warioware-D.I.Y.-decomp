@@ -1,7 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitSceneDisplayResources ov000_021e08b8_usa_Function
 #define AttachChildToVector_02010eb0 target_02010eb0
+#define gBgLayers target_021a0ad0
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define LoadTwoResources target_0200136c
 #define LoadAndRegisterPaletteFile target_0200b288
 #define LoadAndRegisterTextureFile target_0200b360
@@ -13,6 +15,7 @@
 #define LoadTileResourceAt target_02008fac
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetWidgetSpritePriority target_0200a90c
+#define gPalettes target_021a0a6c
 #define FreeSceneResources_021e0f54 target_021e0f54
 #define InitializeScenePromptControls target_02035678
 #define LoadFile target_02001304
@@ -20,9 +23,9 @@
 #define LoadMessageBank target_0200c2e0
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadScreenTilemap target_02009380
-#define DestructSceneBase target_02003b50
+#define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define ResetBackgroundLayers target_02009b20
 #define ReloadBackgroundPalettes target_02009b8c
 #define SetSpriteAnimParams target_020118bc
@@ -43,12 +46,12 @@ void LoadCanvasCharFileWithFormat(void *, u32, int, int);
 void LoadScreenTilemap(void *, u32, int, int);
 u32 LoadAndRegisterPaletteFile(void *, void *, int);
 u32 LoadAndRegisterTextureFile(void *, void *, int);
-void DestructSceneBase(void *);
+void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
 int GetSpriteShapeSizeIndex(int);
 void LoadSceneResourceDefault(void *, void *, int);
 void LoadScreenGraphicsByIndex(void *, int, int);
-void CopyTilesWithDefault(void *, int, int);
+void QueueCanvasToVram(void *, int, int);
 void LoadSceneCharResource(int, void *, int, int);
 void ResetBackgroundLayers(void *);
 void ReloadBackgroundPalettes(void *);
@@ -64,8 +67,8 @@ void CheckFileExistsWhenIdle(void *, int);
 extern u8 target_021e3408[], target_021e3410[], gMessageBank[], target_021e3424[];
 extern u32 target_021e2fec[], target_021e3158[];
 extern u8 target_021e3430[], target_021e3438[], target_021e3440[], target_021e344c[];
-extern u8 target_020c94f4[], target_021a0a6c[], target_021e3458[], target_021e3464[];
-extern u8 target_021a0ad0[], target_021a0b20[], target_021e2a20[], target_021e2110[], target_021e1ea8[], target_020ca010[];
+extern u8 gScreens[], gPalettes[], target_021e3458[], target_021e3464[];
+extern u8 gBgLayers[], target_021a0b20[], target_021e2a20[], target_021e2110[], target_021e1ea8[], target_020ca010[];
 }
 struct E28 { u8 b[0x28]; };
 struct E14 { u8 b[0x14]; };
@@ -104,7 +107,7 @@ struct Big : B0, LB {
   u8 pad9804[0x9810 - 0x9804];
   u32 r9810;
 };
-#define G(o) (*(u32 *)(target_020c94f4 + (o)))
+#define G(o) (*(u32 *)(gScreens + (o)))
 #define SETMODE(n, v) S->objs[n].mode = (u16)((S->objs[n].mode & ~0xc00) | (v))
 
 extern "C" void InitSceneDisplayResources(Big *S)
@@ -122,30 +125,30 @@ extern "C" void InitSceneDisplayResources(Big *S)
     S->r24cc = LoadAndRegisterTextureFile(&S->r24d4, target_021e3438, 0);
     S->r24d8 = LoadAndRegisterPaletteFile(&S->r24e0, target_021e3440, 0);
     S->r24dc = LoadAndRegisterTextureFile(&S->r24e4, target_021e344c, 0);
-    DestructSceneBase(target_020c94f4);
+    ResetScreenSettings(gScreens);
     G(0x130) = 0; G(0x138) = 0x11; G(0x194) = 0; G(0x190) = 2; G(0x198) = 2; G(0x18c) = 3;
     G(0x13c) = 2; G(0x14c) = 0; G(0x15c) = 0; G(0x178) = 1; G(0x148) = 1; G(0x158) = 5;
     G(0x170) = 3; G(0x188) = 7; G(4) = 0; G(0x10) = 0x11; G(0x68) = 2; G(0x70) = 1;
     G(0x6c) = 2; G(0x64) = 3; G(0x14) = 2; G(0x24) = 0; G(0x34) = 0; G(0x4c) = 0;
     G(0x20) = 1; G(0x30) = 6; G(0x48) = 3; G(0x60) = 5;
-    ApplyDisplaySettings(target_020c94f4);
-    LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e3458, 0);
-    LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e3458, 0);
+    ApplyDisplaySettings(gScreens);
+    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e3458, 0);
+    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e3458, 0);
     LoadScreenGraphicsByIndex(S, 0x14, 0);
     LoadScreenGraphicsByIndex(S, 0x24, 0);
-    CopyTilesWithDefault(S->e28, 0x34, 0);
+    QueueCanvasToVram(S->e28, 0x34, 0);
     LoadSceneCharResource(0x10, target_021e3464, 0, 1);
     LoadSceneCharResource(0x20, target_021e3464, 0, 1);
-    ResetBackgroundLayers(target_021a0ad0);
-    ReloadBackgroundPalettes(target_021a0ad0);
-    target_021a0ad0[0x60] = 1;
-    target_021a0ad0[0x10] = 1;
+    ResetBackgroundLayers(gBgLayers);
+    ReloadBackgroundPalettes(gBgLayers);
+    gBgLayers[0x60] = 1;
+    gBgLayers[0x10] = 1;
     SetSceneLayerParams(target_021a0b20, 2, 0);
-    SetSceneLayerParams(target_021a0ad0, 2, 0);
+    SetSceneLayerParams(gBgLayers, 2, 0);
     LoadTileResourceAt(target_021a0b20, 0, &S->e14[0]);
-    LoadTileResourceAt(target_021a0ad0, 0, &S->e14[1]);
-    target_021a0ad0[0x74] = 1;
-    target_021a0ad0[0x24] = 1;
+    LoadTileResourceAt(gBgLayers, 0, &S->e14[1]);
+    gBgLayers[0x74] = 1;
+    gBgLayers[0x24] = 1;
     S->w.p = (u32)(static_cast<LB *>(S));
     S->w.a = 0x80; S->w.b = 0x60; S->w.c = 0x80; S->w.d = 0x60;
     Pt pt;

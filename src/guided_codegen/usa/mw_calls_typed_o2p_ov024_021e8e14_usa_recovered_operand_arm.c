@@ -11,8 +11,8 @@
 #define LoadAndRegisterPaletteFile target_0200b288_a3
 #define LoadAndRegisterTextureFile target_0200b360_a3
 #define InitCanvasSurface target_01ff82f0_a3
-#define FillBufferRange target_01ff8398_a2
-#define CopyTilesWithDefault target_01ff87cc_a3
+#define FillCanvas target_01ff8398_a2
+#define QueueCanvasToVram target_01ff87cc_a3
 #define FillTilemapRange target_02008e20_a2
 /* NAMES END */
 typedef unsigned int u32;
@@ -174,8 +174,8 @@ extern u8 target_0221bd2c[];
 extern u8 target_0221fcd4[];
 extern u8 target_0222018c[];
 extern void InitCanvasSurface(struct Data_InitCanvasSurface_arg0 *, s32, u32);
-extern void FillBufferRange(struct Data_FillBufferRange_arg0 *, s32);
-extern void CopyTilesWithDefault(struct Data_CopyTilesWithDefault_arg0 *, s32, s32);
+extern void FillCanvas(struct Data_FillBufferRange_arg0 *, s32);
+extern void QueueCanvasToVram(struct Data_CopyTilesWithDefault_arg0 *, s32, s32);
 extern void FillTilemapRange(struct Data_FillTilemapRange_arg0 *, u16);
 extern void LoadScreenTilemap(struct Data_LoadScreenTilemap_arg0 *, M2C_UNK *, s32, s32);
 
@@ -194,7 +194,7 @@ void InitMicrogameSceneDisplay_021e8e14(struct Data_func_ov024_021e8e14_arg0 *ar
     index0 = index0 + 1;
   } while (index0 < 7); }
   InitCanvasSurface((struct Data_InitCanvasSurface_arg0 *)(arg0->padding_42328 + 4),1,1);
-  FillBufferRange((struct Data_FillBufferRange_arg0 *)(arg0->padding_42328 + 4),0);
+  FillCanvas((struct Data_FillBufferRange_arg0 *)(arg0->padding_42328 + 4),0);
   { int index0 = 0;
   do {
     LoadScreenTilemap((struct Data_LoadScreenTilemap_arg0 *)(arg0->padding_42354 + index0 * 0x14),
@@ -252,7 +252,7 @@ void InitMicrogameSceneDisplay_021e8e14(struct Data_func_ov024_021e8e14_arg0 *ar
                   *(int **)(index0 * 4 + ((u32)target_021f05d0)),0,0);
     index0 = index0 + 1;
   } while (index0 < 0xd); }
-  CopyTilesWithDefault((struct Data_CopyTilesWithDefault_arg0 *)(arg0->padding_42328 + 4),0x27,0);
+  QueueCanvasToVram((struct Data_CopyTilesWithDefault_arg0 *)(arg0->padding_42328 + 4),0x27,0);
   FillTilemapRange((struct Data_FillTilemapRange_arg0 *)((u32)target_021a0b5c),0);
   if (arg0->field_422ec != 0) {
     FreeHeapLocked(arg0->field_422ec);

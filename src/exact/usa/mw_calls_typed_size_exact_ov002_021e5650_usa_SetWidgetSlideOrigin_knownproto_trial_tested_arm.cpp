@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ComputeWidgetAbsoluteBounds ov002_021e5650_usa_SetWidgetSlideOrigin_v0
+#define gScreens target_020c94f4
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 /* NAMES END */
@@ -14,13 +15,13 @@ struct SlideState {
     Pair origin;
 };
 extern "C" {
-extern SlideState target_020c94f4;
+extern SlideState gScreens;
 short GetAbsoluteX(u8 *), GetAbsoluteY(u8 *);
 }
 
 extern "C" void ComputeWidgetAbsoluteBounds(void *, u8 *widget)
 {
-    SlideState *st = &target_020c94f4;
+    SlideState *st = &gScreens;
     st->flags |= 12;
     st->origin.v[0] = -GetAbsoluteX(widget);
     st->origin.v[1] = -GetAbsoluteY(widget);

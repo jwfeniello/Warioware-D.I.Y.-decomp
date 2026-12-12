@@ -8,9 +8,9 @@
 #define StopSound_021ed554 ov023_021ed554_usa_m2c
 #define SetAnimationFrame7 ov023_021ea2dc_usa_m2c
 #define ApplySceneLayerStep_021ed7c4 target_021ed7c4
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define FillTilemapRange target_02008e20
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffectAlt target_02005bb0
 #define SetStageActorSpriteAnimation target_021ed604
 #define GetSceneVariantSoundFlag target_021e42cc
@@ -21,8 +21,8 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- CopyTilesWithDefault();
- ApplySpriteIfEnabled();
+ QueueCanvasToVram();
+ PlaySoundIfEnabled();
  PlaySoundEffectAlt();
  FillTilemapRange();
  SetStageActorSpriteAnimation();
@@ -51,7 +51,7 @@ void SetHelpMessageByMode_021ea350(s32 arg0) {
     } else {
         var_r1 = 0x1E4;
     }
-    ApplySpriteIfEnabled(arg0 + 0x411C8, var_r1);
+    PlaySoundIfEnabled(arg0 + 0x411C8, var_r1);
 }
 
 void ResetAnimation6(void *arg0) {
@@ -63,8 +63,8 @@ void SetAnimationFrame6(void *arg0, s32 arg1) {
 }
 
 void ClearSceneTilemaps_021ea2f8(s32 arg0) {
-    CopyTilesWithDefault(arg0 + 0x428CC, 0x16, 0);
-    CopyTilesWithDefault(arg0 + 0x428CC, 0x26, 0);
+    QueueCanvasToVram(arg0 + 0x428CC, 0x16, 0);
+    QueueCanvasToVram(arg0 + 0x428CC, 0x26, 0);
     FillTilemapRange(&target_021a0af8, 0);
     FillTilemapRange(&target_021a0b48, 0);
 }

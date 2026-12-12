@@ -15,8 +15,6 @@
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define SetControlVisibility target_0200ea20
-#define DrawEditorGlyphWithSprite target_021f1524
-#define StampCanvasBrushLine target_02013704
 #define StepCanvasBrushOutline target_02013918
 #define StepCanvasPatternLineRow target_02013b30
 #define StepCanvasLineFillRow target_02013bf0
@@ -27,139 +25,164 @@
 #define ResizeCanvasBuffer target_02015528
 #define FreeCanvasToolBuffer target_02015e9c
 #define UpdateBurstParticleTool target_020163fc
+#define DrawEditorGlyphWithSprite target_021f1524
+#define gGraphicsEditFrame target_021a2c88
+#define StampCanvasBrushLine target_02013704
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/graphics_editor.h"
 
- SetControlVisibility();
- DrawEditorGlyphWithSprite();
- ApplyGraphicsSelection();
- FinishGraphicsToolStep_021f4ea4();
-extern s32 target_021a2c88;
-s32 StampCanvasBrushLine();
-s32 StepCanvasBrushOutline();
-s32 StepCanvasPatternLineRow();
-s32 StepCanvasLineFillRow();
-s32 StepBrushEllipse();
-s32 StepInsetBrushEllipse();
-s32 StepFilledPatternEllipse();
-s32 FloodFillStep();
-s32 ResizeCanvasBuffer();
-s32 FreeCanvasToolBuffer();
-s32 UpdateBurstParticleTool();
+void SetControlVisibility(GraphicsWidget *, s32);
+void DrawEditorGlyphWithSprite(GraphicsEditor *, s32);
+void ApplyGraphicsSelection(GraphicsEditor *);
+void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
+extern s32 gGraphicsEditFrame; /* frame being edited */
 
-void ApplyCanvasToolStep_BrushLine(void *arg0) {
-    if (StampCanvasBrushLine(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* The ITCM canvas tool steps: each draws one step into the canvas and
+ * returns nonzero when the operation is complete. */
+s32 StampCanvasBrushLine(GraphicsCanvas *);
+s32 StepCanvasBrushOutline(GraphicsCanvas *);
+s32 StepCanvasPatternLineRow(GraphicsCanvas *);
+s32 StepCanvasLineFillRow(GraphicsCanvas *);
+s32 StepBrushEllipse(GraphicsCanvas *);
+s32 StepInsetBrushEllipse(GraphicsCanvas *);
+s32 StepFilledPatternEllipse(GraphicsCanvas *);
+s32 FloodFillStep(GraphicsCanvas *);
+s32 ResizeCanvasBuffer(GraphicsCanvas *);
+s32 FreeCanvasToolBuffer(GraphicsCanvas *);
+s32 UpdateBurstParticleTool(GraphicsCanvas *);
+
+/* The canvas being drawn on: canvas[frame][canvasBuffer]. */
+#define CURRENT_CANVAS(editor) (&(editor)->canvas[gGraphicsEditFrame][(editor)->canvasBuffer])
+
+/* Per-frame updates of a running tool step (toolStep). Each runs one ITCM
+ * step on the current canvas; when it reports done, the selection is
+ * applied, the step is finished and toolStep is cleared. */
+
+void ApplyCanvasToolStep_BrushLine(GraphicsEditor *editor) {
+    if (StampCanvasBrushLine(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void ApplyCanvasBrushOutlineStep(void *arg0) {
-    if (StepCanvasBrushOutline(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* Tool step with StepCanvasBrushOutline. */
+void ApplyCanvasBrushOutlineStep(GraphicsEditor *editor) {
+    if (StepCanvasBrushOutline(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void ApplyCanvasToolStep_PatternLine(void *arg0) {
-    if (StepCanvasPatternLineRow(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* Tool step with StepCanvasPatternLineRow. */
+void ApplyCanvasToolStep_PatternLine(GraphicsEditor *editor) {
+    if (StepCanvasPatternLineRow(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void ApplyCanvasToolStep_LineFill(void *arg0) {
-    if (StepCanvasLineFillRow(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* Tool step with StepCanvasLineFillRow. */
+void ApplyCanvasToolStep_LineFill(GraphicsEditor *editor) {
+    if (StepCanvasLineFillRow(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void ApplyCanvasBrushEllipseStep(void *arg0) {
-    if (StepBrushEllipse(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* Tool step with StepBrushEllipse. */
+void ApplyCanvasBrushEllipseStep(GraphicsEditor *editor) {
+    if (StepBrushEllipse(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void ApplyCanvasInsetEllipseStep(void *arg0) {
-    if (StepInsetBrushEllipse(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* Tool step with StepInsetBrushEllipse. */
+void ApplyCanvasInsetEllipseStep(GraphicsEditor *editor) {
+    if (StepInsetBrushEllipse(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void ApplyCanvasFilledEllipseStep(void *arg0) {
-    if (StepFilledPatternEllipse(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* Tool step with StepFilledPatternEllipse. */
+void ApplyCanvasFilledEllipseStep(GraphicsEditor *editor) {
+    if (StepFilledPatternEllipse(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void ApplyCanvasFloodFillStep(void *arg0) {
-    if (FloodFillStep(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* Tool step with FloodFillStep. */
+void ApplyCanvasFloodFillStep(GraphicsEditor *editor) {
+    if (FloodFillStep(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void ApplyCanvasToolStep_ResizeBuffer(void *arg0) {
-    if (ResizeCanvasBuffer(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* Tool step with ResizeCanvasBuffer. */
+void ApplyCanvasToolStep_ResizeBuffer(GraphicsEditor *editor) {
+    if (ResizeCanvasBuffer(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void ApplyCanvasToolStep_FreeBuffer(void *arg0) {
-    if (FreeCanvasToolBuffer(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* Tool step with FreeCanvasToolBuffer. */
+void ApplyCanvasToolStep_FreeBuffer(GraphicsEditor *editor) {
+    if (FreeCanvasToolBuffer(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void ApplyCanvasToolStep_BurstParticle(void *arg0) {
-    if (UpdateBurstParticleTool(((void *)arg0) + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7)) == 0) {
+/* Tool step with UpdateBurstParticleTool. */
+void ApplyCanvasToolStep_BurstParticle(GraphicsEditor *editor) {
+    if (UpdateBurstParticleTool(CURRENT_CANVAS(editor)) == 0) {
         return;
     }
-    ApplyGraphicsSelection(arg0);
-    FinishGraphicsToolStep_021f4ea4(arg0);
-    M2C_FIELD(arg0, s32 *, 0x1CD94) = 0;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
 }
 
-void UpdateGraphicsEditorControlVisibility(void *arg0) {
-    s32 var_r1;
+/* Hides the tool highlight, draws the glyph surface back to sprite VRAM,
+ * and shows widget 6 of toolPanel only for the stamp tool when no stamp
+ * drag (step 2) runs and the chosen stamp is at least 3 tiles wide. */
+void UpdateGraphicsEditorControlVisibility(GraphicsEditor *editor) {
+    s32 visible;
 
-    SetControlVisibility(((void *)arg0) + 0x1C7D0, 0);
-    DrawEditorGlyphWithSprite(arg0, 0x28);
-    if ((M2C_FIELD(arg0, s16 *, 0x2C62) == 6) && (M2C_FIELD(arg0, s32 *, 0x1CD94) != 2) && ((u32) M2C_FIELD(arg0, u32 *, 0x2648) >= 3U)) {
-        var_r1 = 1;
+    SetControlVisibility(&editor->toolCursors[TOOL_HIGHLIGHT], 0);
+    DrawEditorGlyphWithSprite(editor, GRAPHICS_SPRITE_VRAM);
+    if ((editor->toolGroup.selected == GRAPHICS_TOOL_STAMP) && (editor->toolStep != 2) && ((u32) editor->stampImage.widthTiles >= 3U)) {
+        visible = 1;
     } else {
-        var_r1 = 0;
+        visible = 0;
     }
-    SetControlVisibility(((void *)arg0) + 0xE158, var_r1);
+    SetControlVisibility(&editor->toolPanel[6], visible);
 }
-

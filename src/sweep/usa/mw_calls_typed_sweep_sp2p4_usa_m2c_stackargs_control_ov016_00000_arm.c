@@ -10,7 +10,7 @@
 #define ConstructWidget_0200dcd0 target_0200dcd0
 #define DestructImageBufferC target_02008c44
 #define ConstructListControl target_02011f90
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
 #define ConstructSceneMenuControls target_0203a888
 #define InitSceneControlBase target_02040814
@@ -34,7 +34,7 @@ void * DestructImageBufferC(void *);
 void * ConstructMenuControlBaseB(void *);
 void * ConstructWidgetList_02011758(void *);
 void * ConstructListControl(void *);
-void * ConstructSceneBaseControls(void *, void *);
+void * ConstructSceneBase(void *, void *);
 void * ConstructPromptSprite(void *);
 void * ConstructSceneMenuControls(void *);
 void * InitSceneControlBase(void *);
@@ -48,7 +48,7 @@ void * ConstructPromptScene(void *arg0) {
     void *outgoing_0;
 
     ConstructResourceHandle(arg0 + 0x17D40);
-    ConstructSceneBaseControls(arg0, &target_021e55fc);
+    ConstructSceneBase(arg0, &target_021e55fc);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e5a5c;
     M2C_FIELD(arg0, M2C_UNK **, 0x17D40) = &target_021e5b2c;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e5abc;

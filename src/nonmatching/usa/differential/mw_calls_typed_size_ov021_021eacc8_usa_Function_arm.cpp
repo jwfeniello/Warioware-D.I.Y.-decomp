@@ -4,7 +4,7 @@
 #define LoadTileResourceAt target_02008fac
 #define LoadPaletteFromBuffer target_02007b0c
 #define SetLayerBlendAlpha target_021ed220
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define LoadScenePaletteData target_02007bac
 #define LoadSceneResourceMemory target_0200b1c0
 #define SetStageLayerBlendLevel target_021ed250
@@ -13,6 +13,12 @@
 #define PlaySoundEffect target_02005ba4
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define NextMicrogameRandomValue target_01ff8024
+#define gScreens target_020c94f4
+#define gTouchInput target_020c97d8
+#define gPalettes target_021a0a6c
+#define gMainBg1 target_021a0ae4
+#define gBgLayers target_021a0ad0
+#define gRandom target_01ffe200
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed short s16;
@@ -26,7 +32,7 @@ void SetStageLayerBlendLevel(void *o, int v);
 void ApplySpriteLayout(void *o, int v);
 int GetInputStateByte810(void *p);
 void PlaySoundEffect(void *p, int v);
-void ApplySpriteIfEnabled(void *p, int v);
+void PlaySoundIfEnabled(void *p, int v);
 int GetSpriteShapeSizeIndex(int id);
 void LoadScenePaletteData(void *entry, u32 res, int a, int b, int c);
 void LoadPaletteFromBuffer(void *entry, void *res, int a);
@@ -36,15 +42,15 @@ void LoadTileResourceAt(void *ctx, int a, void *data);
 void LoadSceneResourceMemory(void *ctx, int a, void *data, int b, int c);
 u32 NextMicrogameRandomValue(void *rng);
 
-extern u8 target_020c94f4[];
-extern u8 target_020c97d8[];
-extern u8 target_021a0a6c[];
+extern u8 gScreens[];
+extern u8 gTouchInput[];
+extern u8 gPalettes[];
 extern u32 target_021ed694[];
 extern s32 target_021ed548[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b48[];
-extern u8 target_021a0ae4[];
-extern u8 target_021a0ad0[];
+extern u8 gMainBg1[];
+extern u8 gBgLayers[];
 extern u8 target_021a0b70[];
 extern u8 target_0220f108[];
 extern u8 target_0220a6ec[];
@@ -52,15 +58,15 @@ extern u8 target_0220cd34[];
 extern u8 target_0220b370[];
 extern u8 target_021eee54[];
 extern u8 target_02200440[];
-extern u8 target_01ffe200[];
+extern u8 gRandom[];
 }
 
 #define O32(off) (*(s32 *)(o + (off)))
 #define S16(off) (*(s16 *)(o + (off)))
 #define SPR 0x170
 #define STATE O32(0x461ac)
-#define G32(off) (*(u32 *)(target_020c94f4 + (off)))
-#define ENTRY(id) (target_021a0a6c + GetSpriteShapeSizeIndex(id) * 0xc)
+#define G32(off) (*(u32 *)(gScreens + (off)))
+#define ENTRY(id) (gPalettes + GetSpriteShapeSizeIndex(id) * 0xc)
 
 #define SET_GROUPS(on)                                         \
     do {                                                       \
@@ -77,8 +83,8 @@ extern u8 target_01ffe200[];
 
 #define SET_SCORE(k)                                           \
     do {                                                       \
-        LoadTileResourceAt(target_021a0ae4, 0, o + 0x42764 + (k) * 0x14); \
-        target_021a0ad0[0x24] = 1;                             \
+        LoadTileResourceAt(gMainBg1, 0, o + 0x42764 + (k) * 0x14); \
+        gBgLayers[0x24] = 1;                             \
     } while (0)
 
 extern "C" void ov021_021eacc8_usa_Function(u8 *o, s32 t)
@@ -116,7 +122,7 @@ extern "C" void ov021_021eacc8_usa_Function(u8 *o, s32 t)
         break;
     case 1: {
         s32 r = f - 0x76;
-        if (GetInputStateByte810(target_020c97d8)) {
+        if (GetInputStateByte810(gTouchInput)) {
             if ((*(u8 *)(o + 0x45548) >> 3) & 1)
                 PlaySoundEffect(o + 0x42890, 0x12e);
             SetControlVisibility(o + 0x45528, 0);
@@ -182,7 +188,7 @@ extern "C" void ov021_021eacc8_usa_Function(u8 *o, s32 t)
             v = 0;
         if (v > 8)
             v = 9;
-        r = NextMicrogameRandomValue(target_01ffe200) & 0xff;
+        r = NextMicrogameRandomValue(gRandom) & 0xff;
         sel = 0;
         for (j = 0; j < 8; j++) {
             s32 w = target_021ed548[v * 8 + j];
@@ -196,7 +202,7 @@ extern "C" void ov021_021eacc8_usa_Function(u8 *o, s32 t)
         for (i = 0; i < 10; i++)
             SetControlVisibility(o + 0x450d8 + i * SPR, i <= 6 ? 1 : 0);
         STATE = 1;
-        ApplySpriteIfEnabled(o + 0x411c8, 0x1c4);
+        PlaySoundIfEnabled(o + 0x411c8, 0x1c4);
         break;
     }
     case 1:
@@ -223,7 +229,7 @@ extern "C" void ov021_021eacc8_usa_Function(u8 *o, s32 t)
         for (i = 0; i < 10; i++)
             SetControlVisibility(o + 0x450d8 + i * SPR, 0);
         STATE = 2;
-        ApplySpriteIfEnabled(o + 0x411c8, 0x1c5);
+        PlaySoundIfEnabled(o + 0x411c8, 0x1c5);
         break;
     }
 }

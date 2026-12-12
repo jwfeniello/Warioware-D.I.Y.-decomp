@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateCircleWindowTransition main_02045e6c_usa_Function
+#define gScreens target_020c94f4
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 #define GetScanlineWindowBounds target_02046298
@@ -100,7 +101,7 @@ struct G {
 #define SCALE(k, v) ((u16)((s32)((k) * (v)) / 4096))
 
 extern "C" {
-extern G target_020c94f4;
+extern G gScreens;
 void AdvanceComponentTimeIfActive(void *);
 int LinearInterpolate(s32, int, int, int, int);
 void SetDisplaySettings(void *, int);
@@ -117,11 +118,11 @@ void GetScanlineWindowBounds(void *, s32 *, s32 *, s32 *, s32 *);
 void UpdateCircleWindowTransition(Obj *obj) {
   Obj2 *o2 = (Obj2 *)obj;
   AdvanceComponentTimeIfActive(obj);
-  target_020c94f4.x258 = 0;
-  target_020c94f4.x25c = 0;
-  target_020c94f4.x260 = 0;
-  target_020c94f4.x264 = 0;
-  target_020c94f4.x259 = 1;
+  gScreens.x258 = 0;
+  gScreens.x25c = 0;
+  gScreens.x260 = 0;
+  gScreens.x264 = 0;
+  gScreens.x259 = 1;
   if (!obj->visible)
     return;
   if (!o2->active)
@@ -189,7 +190,7 @@ void UpdateCircleWindowTransition(Obj *obj) {
   }
   if (o2->pos == 0)
     return;
-  G *g = &target_020c94f4;
+  G *g = &gScreens;
   if (o2->posA) {
     if (o2->posB)
       GetScanlineWindowBounds(obj, &g->p0.a, &g->p0.b, &g->p0.c, &g->p0.d);

@@ -1,10 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateStageLayerTransition ov021_021eb548_usa_UpdateStageLayerTransition
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
+#define gPalettes target_021a0a6c
 #define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneResourceDefault target_02007a58
+#define gPlayTempo target_020c0b70
 #define StartSceneSpriteRandomMove target_021ece3c
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define CopyTilemapRectangle target_0200906c
 #define _s32_div_f target_020b3f68
 #define LoadTwoResources target_0200136c
@@ -12,27 +15,27 @@
 #define SetLayerBlendAlpha target_021ed220
 #define SetStageLayerBlendLevel target_021ed250
 #define PlaySoundEffectAlt target_02005bb0
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
 #define SetSpriteAnimParams target_020118bc
 #define AttachChildToVector_02010eb0 target_02010eb0
 #define LoadPaletteFromBuffer target_02007b0c
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021ee15c[], target_021a0a6c[], target_021eee54[],
+extern u8 target_021ee15c[], gPalettes[], target_021eee54[],
     target_021ee248[];
 int GetSpriteShapeSizeIndex(int);
 void LoadTwoResources(void *), PlaySoundEffectAlt(void *, int),
-    ApplySpriteIfEnabled(void *, int), SetSpriteAnimParams(void *, int, int, int),
+    PlaySoundIfEnabled(void *, int), SetSpriteAnimParams(void *, int, int, int),
     SetSpriteAnimationIndex(void *, int), AttachChildToVector_02010eb0(void *, void *),
     LoadPaletteFromBuffer(void *, void *, int), LoadSceneResourceDefault(void *, void *, int);
 }
 extern "C" {
-extern int target_020c0b70;
-extern u8 target_020c94f4[], target_021a0af8[], target_021a0b48[];
+extern int gPlayTempo;
+extern u8 gScreens[], target_021a0af8[], target_021a0b48[];
 void StartSceneSpriteRandomMove(void *), SetLayerBlendAlpha(void *, int),
     SetStageLayerBlendLevel(void *, int), SetControlVisibility(void *, int),
-    CopyTilesWithDefault(void *, int, int),
+    QueueCanvasToVram(void *, int, int),
     CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 int _s32_div_f(int, int);
 }
@@ -53,7 +56,7 @@ extern "C" void UpdateStageLayerTransition(u8 *scene,
   frame = timer >> 0xC;
   if (frame < 0xAB) {
     if (((*(u8 *)(scene + 0x4619C)) == 0) &&
-        (frame >= (int)(0x96 - _s32_div_f(0xB40, target_020c0b70)))) {
+        (frame >= (int)(0x96 - _s32_div_f(0xB40, gPlayTempo)))) {
       StartSceneSpriteRandomMove(scene);
     }
     if (frame > 0x96) {
@@ -63,19 +66,19 @@ extern "C" void UpdateStageLayerTransition(u8 *scene,
   } else {
     if ((*(u8 *)(scene + 0x4619D)) == 0) {
       SetControlVisibility(scene + 0x2704, 0);
-      (*(int *)(target_020c94f4 + 0x10)) =
-          (int)((*(int *)(target_020c94f4 + 0x10)) & ~2);
-      (*(int *)(target_020c94f4 + 0x138)) =
-          (int)((*(int *)(target_020c94f4 + 0x138)) & ~2);
+      (*(int *)(gScreens + 0x10)) =
+          (int)((*(int *)(gScreens + 0x10)) & ~2);
+      (*(int *)(gScreens + 0x138)) =
+          (int)((*(int *)(gScreens + 0x138)) & ~2);
       LoadTwoResources(target_021ee15c);
-      LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + target_021a0a6c,
+      LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes,
                       target_021ee248, 0);
-      updatePalette((0xC * GetSpriteShapeSizeIndex(0x24)) + target_021a0a6c,
+      updatePalette((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes,
                          target_021ee248, 0);
-      CopyTilesWithDefault(scene + 0x423A4, 0x16, 0);
+      QueueCanvasToVram(scene + 0x423A4, 0x16, 0);
       CopyTilemapRectangle(target_021a0af8, 0, 0, 0x20U, 0x18U, scene + 0x42430, 0,
                       0x19);
-      CopyTilesWithDefault(scene + 0x423A4, 0x26, 0);
+      QueueCanvasToVram(scene + 0x423A4, 0x26, 0);
       CopyTilemapRectangle(target_021a0b48, 0, 0, 0x20U, 0x18U, scene + 0x42430, 0,
                       0);
       SetControlVisibility(scene + 0x44DF8, 1);
@@ -103,7 +106,7 @@ extern "C" void UpdateStageLayerTransition(u8 *scene,
     }
   }
   if (((*(u8 *)(scene + 0x4619C)) == 0) &&
-      (frame >= (int)(0xF0 - _s32_div_f(0xB40, target_020c0b70)))) {
+      (frame >= (int)(0xF0 - _s32_div_f(0xB40, gPlayTempo)))) {
     StartSceneSpriteRandomMove(scene);
   }
 }

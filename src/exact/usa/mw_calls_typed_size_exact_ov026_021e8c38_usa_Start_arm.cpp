@@ -1,10 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundIfEnabled target_02005b84
+#define gScreens target_020c94f4
 #define IsSceneEnabled target_02039dbc
 #define PlaySoundEffect target_02005ba4
 #define ShowSceneActorsAndBackgrounds target_021ebcac
+#define gPlayMaxLives target_021a2c44
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -82,7 +84,7 @@ struct Flags {
 };
 
 extern "C" s32 IsSceneEnabled(void);
-extern "C" void ApplySpriteIfEnabled(void *, s32);
+extern "C" void PlaySoundIfEnabled(void *, s32);
 extern "C" void PlaySoundEffect(void *, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" void SetControlVisibility(void *, s32);
@@ -92,8 +94,8 @@ extern "C" s16 target_021ec9dc[];
 extern "C" s16 target_021eca0c[];
 extern "C" s16 target_021ec958[];
 extern "C" s16 target_021ec9a0[];
-extern "C" s32 target_021a2c44;
-extern "C" Flags target_020c94f4;
+extern "C" s32 gPlayMaxLives;
+extern "C" Flags gScreens;
 
 #define AT(o) ((u8 *)self + (o))
 
@@ -103,16 +105,16 @@ extern "C" void ov026_021e8c38_usa_Start(Start *self)
         return;
     if (IsSceneEnabled() != 0) {
         switch (self->kind) {
-        case 2: ApplySpriteIfEnabled(AT(0x411c8), 0x1c8); break;
-        case 0: ApplySpriteIfEnabled(AT(0x411c8), 0x1d0); break;
-        case 1: ApplySpriteIfEnabled(AT(0x411c8), 0x1d8); break;
-        default: ApplySpriteIfEnabled(AT(0x411c8), 0x1c8); break;
+        case 2: PlaySoundIfEnabled(AT(0x411c8), 0x1c8); break;
+        case 0: PlaySoundIfEnabled(AT(0x411c8), 0x1d0); break;
+        case 1: PlaySoundIfEnabled(AT(0x411c8), 0x1d8); break;
+        default: PlaySoundIfEnabled(AT(0x411c8), 0x1c8); break;
         }
         PlaySoundEffect(AT(0x425dc), 0x115);
     }
     self->Refresh();
     SetSpriteAnimationIndex(AT(0x430bc), target_021ec9e8[self->mode]);
-    for (s32 i = 0; i < target_021a2c44; i++) {
+    for (s32 i = 0; i < gPlayMaxLives; i++) {
         if (self->tagged != 0)
             SetControlVisibility(&((Elem *)AT(0x42a34))[i], 1);
         SetSpriteAnimationIndex(((Elem *)AT(0x42a34))[i].label, target_021ec9dc[self->mode]);
@@ -131,6 +133,6 @@ extern "C" void ov026_021e8c38_usa_Start(Start *self)
     SetSpriteAnimationIndex(AT(0x4367c), target_021ec9a0[self->mode]);
     SetControlVisibility(AT(0x435b4), 1);
     ShowSceneActorsAndBackgrounds(self);
-    target_020c94f4.a |= 4;
-    target_020c94f4.b |= 4;
+    gScreens.a |= 4;
+    gScreens.b |= 4;
 }

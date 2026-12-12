@@ -1,32 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RemoveRuleTrigger main_0202dc20_usa_RemoveRuleTrigger
+#define RemoveRuleCondition main_0202dc20_usa_RemoveRuleTrigger
 #define WriteRuleBits target_0202d610
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_0202dcec target_0202dcec
-#define MemFill32_0209561c target_0209561c
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/microgame.h"
+
 extern "C" {
 int ReadRuleBits(const u8 *, int, int), ClampUnsigned_0202dcec(int, int, int);
-void WriteRuleBits(u8 *, int, int, unsigned), MemFill32_0209561c(u8 *, int, int);
+void WriteRuleBits(u8 *, int, int, unsigned);
+void target_0209561c(u8 *destination, int value, int size);  // probably MI_CpuFill8
 }
-struct RuleField8 {
-  u8 bytes[8];
-};
 
-extern "C" void RemoveRuleTrigger(u8 *rule, int index) {
+// Removes condition `index` of a packed rule: the later conditions move up
+// and the freed slots at the end are cleared. A condition with a lesson
+// state (RULE_LOCK_*) stays in place and is only disabled.
+extern "C" void RemoveRuleCondition(SavedRule *rule, int index) {
   if (index < 0 || index >= 6)
     return;
-  u8 *record = (rule + 0 + index * 8);
-  if (ClampUnsigned_0202dcec(ReadRuleBits(record, 52, 2), 0, 2)) {
-    WriteRuleBits(record, 52, 2, 1);
+  u8 *condition = rule->conditions[index].bits;
+  if (ClampUnsigned_0202dcec(ReadRuleBits(condition, RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH),
+                             RULE_LOCK_NONE, RULE_LOCK_OPEN)) {
+    WriteRuleBits(condition, RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH, RULE_LOCK_DISABLED);
     return;
   }
   for (; index < 5; index++) {
-    ((RuleField8 *)(rule + 0))[index] = ((RuleField8 *)(rule + 0))[index + 1];
+    rule->conditions[index] = rule->conditions[index + 1];
   }
   for (; index < 6; index++) {
-    MemFill32_0209561c((rule + 0 + index * 8), 0, 8);
-    WriteRuleBits((rule + 0 + index * 8), 0, 4, 0);
+    target_0209561c(rule->conditions[index].bits, 0, GAME_CONDITION_SIZE);
+    WriteRuleBits(rule->conditions[index].bits, RULE_KIND_BIT, RULE_KIND_WIDTH, 0);
   }
 }

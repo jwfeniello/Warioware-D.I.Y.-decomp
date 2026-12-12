@@ -3,8 +3,11 @@
 #define CallMember38Virtual08A_021e469c ov017_021e469c_usa_cppvirtual
 /* NAMES END */
 typedef unsigned int u32;
+#include "wwdiy/graphics_editor.h"
 
-struct DispatchSlot8 {
+/* The scene's own control at 0x38, seen as a C++ object; only the slot
+ * used here matters. */
+struct SceneControl {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -16,10 +19,10 @@ struct DispatchSlot8 {
     virtual int method_8(...);
 };
 
-extern "C" void CallMember38Virtual08A_021e469c(void *arg0)
+/* Calls virtual method 8 of the scene's control at 0x38. */
+extern "C" void CallMember38Virtual08A_021e469c(GraphicsEditor *editor)
 
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((SceneControl *)&editor->vtable38)->method_8();
   return;
 }
-

@@ -6,40 +6,39 @@
 #define StopSoundHandle_02005be0 target_02005be0
 #define ShowControlWithParams target_02012198
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/music_editor.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-
-extern M2C_UNK target_02207820;
-void PlaySoundEffect(void *, s32);
-void StopSoundHandle_02005be0(void *, s32);
-void ShowControlWithParams(void *, s32, s32, s32, u8);
+extern MusicCallback target_02207820[]; /* the note editor's callback table */
+void PlaySoundEffect(MusicSound *, s32);
+void StopSoundHandle_02005be0(MusicSound *, s32);
+void ShowControlWithParams(MusicListControl *, s32, s32, s32, u8);
 void NNS_SndPlayerStopSeqByPlayerNo(s32, s32);
 
-void StopPlaybackAndShowControl(void *arg0) {
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    u8 outgoing_0;
-    s32 temp_r1;
-    s32 var_r5;
+#define FIRST_TRACK_PLAYER 11  /* sequence players 11-15: probably the five tracks */
+#define LOCK_CONTROL(editor) ((MusicListControl *)(editor)->listControl22B34)
 
-    StopSoundHandle_02005be0(arg0 + 0x23484, 0);
-    PlaySoundEffect(arg0 + 0x2347C, 0xAE);
-    outgoing_0 = 1;
-    ShowControlWithParams(arg0 + 0x22B34, 2, 0x10, 1, outgoing_0);
+/* Probably runs when an edit is refused because editing is locked: stops
+ * sound23484, plays sound effect 0xAE, shows the list control at 0x22B34
+ * with table callback 135, and stops the sequences on players 11-15. */
+void StopPlaybackAndShowControl(NoteEditor *editor) {
+    s32 player;
+
+    StopSoundHandle_02005be0(&editor->sound23484, 0);
+    PlaySoundEffect(&editor->soundEffects, 0xAE);
+    ShowControlWithParams(LOCK_CONTROL(editor), 2, 0x10, 1, 1);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_02207820, s32 *, 0x438);
-        point.y = VOL_FIELD(&target_02207820, s32 *, 0x43C) - 0x70;
-        *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x22BE8)) = point;
+        MusicCallback callback = target_02207820[135];
+        callback.word[1] -= 0x70;
+        /* Cast again rather than kept in a local: a local pointer
+         * compiles differently. */
+        LOCK_CONTROL(editor)->callback = callback;
     }
-    var_r5 = 0;
+    player = 0;
     do {
-        NNS_SndPlayerStopSeqByPlayerNo(var_r5 + 0xB, 0x10);
-        var_r5 += 1;
-    } while (var_r5 < 4);
-    NNS_SndPlayerStopSeqByPlayerNo(0xF, 0x10);
+        NNS_SndPlayerStopSeqByPlayerNo(player + FIRST_TRACK_PLAYER, 0x10);
+        player += 1;
+    } while (player < 4);
+    NNS_SndPlayerStopSeqByPlayerNo(FIRST_TRACK_PLAYER + 4, 0x10);
 }

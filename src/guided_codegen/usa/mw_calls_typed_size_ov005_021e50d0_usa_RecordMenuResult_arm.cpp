@@ -3,6 +3,8 @@
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define ShowTransferMenuPrompt target_021fcb2c
+#define gSaveManagerHigh target_021cad24
+#define gSaveManager target_021a2d24
 #define PlaySoundEffectAlt target_02005bb0
 #define CommitSaveWithWorkerSync target_0202c25c
 #define ConfigurePromptWindow_020386ec target_020386ec
@@ -17,6 +19,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -33,7 +36,7 @@ u8 *SelectTransferDialogSprites(u8 *, int);
 extern "C" {
 extern MemberCallbackRecord target_02206148, target_02205708;
 extern unsigned target_021a59e8, target_021a59f0;
-extern u8 target_021cad24[], target_021a2d24[];
+extern u8 gSaveManagerHigh[], gSaveManager[];
 void ResetTransferPromptFields(u8 *),
     ConfigurePromptWindow_02038600(u8 *, MemberCallbackRecord, MemberCallbackRecord),
     SetTransferPromptEnabled(u8 *, int, int), SetTransferDialogText(u8 *, int, int),
@@ -47,7 +50,7 @@ extern "C" void RecordMenuResult(u8 *s) {
                   s + 0x28b4c);
   MemberCallbackRecord cb = target_02205fa0[39];
   cb.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
+  ConfigurePromptWindow_02038514(s, cb, gNoCallback);
   PlaySoundEffectAlt(s + 0x4bb80, 15);
   {
     unsigned maximum = 9999;
@@ -57,6 +60,6 @@ extern "C" void RecordMenuResult(u8 *s) {
     if (next > maximum)
       *counter = maximum;
   }
-  target_021cad24[0xb08] = 1;
-  CommitSaveWithWorkerSync(target_021a2d24);
+  gSaveManagerHigh[0xb08] = 1;
+  CommitSaveWithWorkerSync(gSaveManager);
 }

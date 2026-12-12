@@ -14,6 +14,7 @@
 #define StartTransferPromptAction target_021fc26c
 #define QueueTransferChannelRequest target_021ff5e0
 #define QueueTransferChannelItem target_021ff694
+#define gNoCallback target_020bfc00
 #define IsChannelIdle target_0201dc28
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_Call02021df4 target_020265b0
@@ -35,7 +36,7 @@ M2C_UNK StartTransferPromptAction();
 M2C_UNK QueueTransferChannelRequest();
 M2C_UNK QueueTransferChannelItem();
 M2C_UNK SetTransferSlotEnabled();
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02205140;
 extern M2C_UNK target_02205320;
 extern M2C_UNK target_022057d8;
@@ -82,7 +83,7 @@ void FinishTransferPromptWhenIdle(void *arg0) {
         return;
     }
     HideTransferPromptControls(arg0);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }
 
 void ShowTransferPromptAlt(void *arg0) {

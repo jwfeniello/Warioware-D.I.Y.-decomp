@@ -11,7 +11,7 @@
 #define ConstructWidget_0200dcd0 target_0200dcd0
 #define ConstructListControl target_02011f90
 #define ConstructWaveChannel target_020184f8
-#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase target_02035084
 #define ConstructPromptSprite target_02039e10
 #define ConstructSceneMenuControls target_0203a888
 /* NAMES END */
@@ -29,7 +29,7 @@ typedef s32 M2C_UNK;
  ConstructMenuControlBaseB();
  ConstructListControl();
  ConstructWaveChannel();
- ConstructSceneBaseControls();
+ ConstructSceneBase();
  ConstructPromptSprite();
  ConstructSceneMenuControls();
  ConstructArrayElements();
@@ -42,7 +42,7 @@ extern M2C_UNK target_021e1c88;
 
 void * ConstructOverlay06Scene(void *arg0) {
     ConstructResourceHandle(((void *)arg0) + 0x11BF0);
-    ConstructSceneBaseControls(arg0, &target_021e18e4);
+    ConstructSceneBase(arg0, &target_021e18e4);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021e1bb8;
     M2C_FIELD(arg0, M2C_UNK **, 0x11BF0) = &target_021e1c88;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021e1c18;

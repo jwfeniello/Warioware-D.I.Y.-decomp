@@ -3,16 +3,17 @@
 #define ClampInt_021de4e0 target_021de4e0
 #define gMusicEditSong target_021a2c50
 #define _s32_div_f target_020b3f68
-#define CopyTrackSettingsFromEditor target_021e973c
+#define SaveUndoPattern target_021e973c
 #define gMusicEditTrack target_021a2c48
 #define gMusicEditPatternIndex target_021a2bac
-#define PlaySoundEffect target_02005ba4
-#define IsSoundSlotEnabled target_021ec084
 #define GetTouchHistoryEntry target_02005950
+#define PlaySoundEffect target_02005ba4
+#define IsEditedPatternLocked target_021ec084
 #define GetTouchYRelative_021e6d90 target_021e6d90
-#define ApplySpriteOnce target_02005bbc
+#define PlaySoundOnce target_02005bbc
 #define RemoveDuplicateDrumNotes target_021eb550
 #define RefreshScoreNoteSprites target_021ea7ec
+#define gTouchInput target_020c97d8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -20,26 +21,21 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-#include "wwdiy/music.h"
+#include "wwdiy/music_editor.h"
 
-#define F8(p, o) (*(u8 *)((u8 *)(p) + (o)))
-#define FS16(p, o) (*(s16 *)((u8 *)(p) + (o)))
-#define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
-
-struct Bits { u8 a : 6; u8 busy : 1; };
-extern "C" s32 IsSoundSlotEnabled(void *);
+extern "C" s32 IsEditedPatternLocked(NoteEditor *);
 extern "C" u16 *GetTouchHistoryEntry(void *, s32);
-extern "C" s32 GetTouchYRelative_021e6d90(void *, s32);
-extern "C" void ApplySpriteOnce(void *, s32);
-extern "C" void PlaySoundEffect(void *, s32);
+extern "C" s32 GetTouchYRelative_021e6d90(MusicWidget *, s32);
+extern "C" void PlaySoundOnce(MusicSound *, s32);
+extern "C" void PlaySoundEffect(MusicSound *, s32);
 extern "C" s32 _s32_div_f(s32, s32);
 extern "C" void ClampInt_021de4e0(s32 *, s32, s32);
-extern "C" void CopyTrackSettingsFromEditor(void *);
-extern "C" void RemoveDuplicateDrumNotes(void *, s32);
-extern "C" void RefreshScoreNoteSprites(void *);
-extern "C" void target_021eac94(void *);
-extern "C" void target_021e8754(void *, void *);
-extern "C" u8 target_020c97d8[];
+extern "C" void SaveUndoPattern(NoteEditor *);
+extern "C" void RemoveDuplicateDrumNotes(NoteEditor *, s32);
+extern "C" void RefreshScoreNoteSprites(NoteEditor *);
+extern "C" void target_021eac94(NoteEditor *);
+extern "C" void target_021e8754(NoteEditor *, MusicWidget *);
+extern "C" u8 gTouchInput[]; /* touch state passed to GetTouchHistoryEntry */
 extern "C" s32 gMusicEditTrack;
 /* gMusicEditSong seen as an array of pattern-sized records that start at the
  * song itself: record n holds the notes and drums of patterns[n] after the
@@ -57,13 +53,18 @@ extern "C" s32 gMusicEditPatternIndex;
 /* Drum row `row` of the pattern being edited. */
 inline s8 *EditDrumRow(SongPatternView *song, s32 row) { return song[gMusicEditPatternIndex].drums[row]; }
 
-/* Erase tool on the note grid (editor field 0x26C2 == 1): finds the step
- * under the touch (12-pixel columns from the first visible step, field
- * 0x2B74C) and removes the note there if it is the touched slot (6 pixels per
- * slot), or every drum hit of the touched drum (11 pixels per drum), then
- * packs the drum rows. CopyTrackSettingsFromEditor runs before the first
- * change (flag byte 0x2B770). Then passes the touch on to target_021e8754. */
-extern "C" void EraseScoreNoteAtTouch(u8 *editor, u8 *touch)
+#define GRID_HALF_WIDTH 0x60 /* the touch x is relative to the grid's centre */
+#define NOTE_ROW_HEIGHT 6    /* pixels per note slot */
+#define DRUM_ROW_HEIGHT 11   /* pixels per drum */
+#define SOUND_ERASE 0x57
+
+/* Erase tool on the note grid, while the stylus moves: finds the step under
+ * the touch (12-pixel columns from firstVisibleStep) and removes the note
+ * there if it is the touched slot (6 pixels per slot), or every hit of the
+ * touched drum (11 pixels per drum), then packs the drum rows. The pattern
+ * is backed up (SaveUndoPattern) before the first change of the
+ * stroke (eraseBackedUp). Then passes the touch on to target_021e8754. */
+extern "C" void EraseScoreNoteAtTouch(NoteEditor *editor, MusicWidget *grid)
 {
     /* The four values share one stack array, as in the retail code. */
     s32 t[4];
@@ -72,57 +73,57 @@ extern "C" void EraseScoreNoteAtTouch(u8 *editor, u8 *touch)
 #define column t[2]
 #define step t[3]
     s32 touchId, touchX, touchY;
-    s32 hit, slot, i;
+    s32 hit, slot;
 
-    if (IsSoundSlotEnabled(editor) != 0)
+    if (IsEditedPatternLocked(editor) != 0)
         return;
-    if (((Bits *)(editor + 0x4b8d))->busy)
+    if (editor->panelWidgets[0].held)
         return;
-    touchId = F8(touch, 0x1e);
-    touchX = FS16(touch, 0x10);
-    touchX = (s16)(*GetTouchHistoryEntry(target_020c97d8, touchId) - touchX);
-    touchY = GetTouchYRelative_021e6d90(touch, touchId);
-    if (FS16(editor, 0x26c2) == 1) {
-        ApplySpriteOnce(editor + 0x23484, 0x56);
-        column = _s32_div_f(touchX + 0x60, 0xc);
-        ClampInt_021de4e0(&column, 0, 0xf);
-        step = F32(editor, 0x2b74c) + column;
-        ClampInt_021de4e0(&step, 0, 0x1f);
+    touchId = grid->touchId;
+    touchX = grid->touchLeft;
+    touchX = (s16)(*GetTouchHistoryEntry(gTouchInput, touchId) - touchX);
+    touchY = GetTouchYRelative_021e6d90(grid, touchId);
+    if (editor->toolGroup.selected == NOTE_TOOL_ERASE) {
+        PlaySoundOnce(&editor->sound23484, 0x56);
+        column = _s32_div_f(touchX + GRID_HALF_WIDTH, NOTE_EDITOR_STEP_WIDTH);
+        ClampInt_021de4e0(&column, 0, NOTE_EDITOR_VISIBLE_STEPS - 1);
+        step = editor->firstVisibleStep + column;
+        ClampInt_021de4e0(&step, 0, MUSIC_STEPS - 1);
         hit = 0;
-        if (gMusicEditTrack != 4) { /* melodic track */
-            slotAt = _s32_div_f(0x4a - touchY, 6);
-            ClampInt_021de4e0(&slotAt, 0, 0x18);
+        if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
+            slotAt = _s32_div_f(0x4a - touchY, NOTE_ROW_HEIGHT);
+            ClampInt_021de4e0(&slotAt, 0, MUSIC_NOTE_SLOTS - 1);
             slot = slotAt;
-            ClampInt_021de4e0(&step, 0, 0x1f);
+            ClampInt_021de4e0(&step, 0, MUSIC_STEPS - 1);
             if (slot == gMusicEditSong[gMusicEditPatternIndex].notes[gMusicEditTrack][step]) {
-                PlaySoundEffect(editor + 0x2347c, 0x57);
-                if (editor[0x2b770] == 0) {
-                    CopyTrackSettingsFromEditor(editor);
-                    editor[0x2b770] = 1;
+                PlaySoundEffect(&editor->soundEffects, SOUND_ERASE);
+                if (editor->eraseBackedUp == 0) {
+                    SaveUndoPattern(editor);
+                    editor->eraseBackedUp = 1;
                 }
                 gMusicEditSong[gMusicEditPatternIndex].notes[gMusicEditTrack][step] = MUSIC_NO_NOTE;
             }
         } else {
-            drumAt = _s32_div_f(0x4e - touchY, 0xb);
-            ClampInt_021de4e0(&drumAt, 0, 0xd);
+            drumAt = _s32_div_f(0x4e - touchY, DRUM_ROW_HEIGHT);
+            ClampInt_021de4e0(&drumAt, 0, MUSIC_DRUM_IDS - 1);
             s32 drum = drumAt;
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < MUSIC_DRUM_ROWS; i++) {
                 if (drum != MUSIC_NO_NOTE && drum == EditDrumRow(gMusicEditSong, i)[step]) {
-                    if (editor[0x2b770] == 0) {
-                        CopyTrackSettingsFromEditor(editor);
-                        editor[0x2b770] = 1;
+                    if (editor->eraseBackedUp == 0) {
+                        SaveUndoPattern(editor);
+                        editor->eraseBackedUp = 1;
                     }
                     EditDrumRow(gMusicEditSong, i)[step] = MUSIC_NO_NOTE;
                     hit = 1;
                 }
             }
             if (hit) {
-                PlaySoundEffect(editor + 0x2347c, 0x57);
+                PlaySoundEffect(&editor->soundEffects, SOUND_ERASE);
                 RemoveDuplicateDrumNotes(editor, step);
             }
         }
         RefreshScoreNoteSprites(editor);
         target_021eac94(editor);
     }
-    target_021e8754(editor, touch);
+    target_021e8754(editor, grid);
 }

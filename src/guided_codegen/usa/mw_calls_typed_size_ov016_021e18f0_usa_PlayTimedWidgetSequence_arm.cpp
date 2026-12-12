@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayTimedWidgetSequence ov016_021e18f0_usa_PlayTimedWidgetSequence
 #define StartWidgetMotionDefault target_0200d75c
+#define gScreens target_020c94f4
+#define gNoCallback target_020bfc00
 #define PushAnimationKeyframe target_0200d7bc
 #define UpdateAnimationTimer target_0200d814
 #define UpdateWidgetAbsoluteYAnimation target_021e1868
@@ -12,8 +14,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-extern int target_020c94f4[];
-extern MemberCallbackRecord target_020bfc00, target_021e53f0[];
+extern int gScreens[];
+extern MemberCallbackRecord gNoCallback, target_021e53f0[];
 void UpdateWidgetAbsoluteYAnimation(u8 *, u8 *), UpdateAnimationTimer(u8 *),
     StartWidgetMotionDefault(u8 *, u16, int, int, int, int),
     PushAnimationKeyframe(u8 *, u16, int, int, int, int, int, int),
@@ -24,17 +26,17 @@ int SumAnimFrameDurations(void *);
 
 extern "C" void PlayTimedWidgetSequence(u8 *s, u8 *widget) {
   UpdateWidgetAbsoluteYAnimation(s, widget);
-  target_020c94f4[78] = target_020c94f4[78] | 1;
-  target_020c94f4[4] = ((volatile int *)target_020c94f4)[4] | 5;
+  gScreens[78] = gScreens[78] | 1;
+  gScreens[4] = ((volatile int *)gScreens)[4] | 5;
   {
-    int fn = ((volatile int *)&target_020bfc00)[0],
-        adjustment = ((volatile int *)&target_020bfc00)[1];
+    int fn = ((volatile int *)&gNoCallback)[0],
+        adjustment = ((volatile int *)&gNoCallback)[1];
     ((int *)(widget + 92))[0] = fn;
     ((int *)(widget + 92))[1] = adjustment;
   }
   {
-    int fn = ((volatile int *)&target_020bfc00)[0],
-        adjustment = ((volatile int *)&target_020bfc00)[1];
+    int fn = ((volatile int *)&gNoCallback)[0],
+        adjustment = ((volatile int *)&gNoCallback)[1];
     ((int *)(widget + 180))[0] = fn;
     ((int *)(widget + 180))[1] = adjustment;
   }

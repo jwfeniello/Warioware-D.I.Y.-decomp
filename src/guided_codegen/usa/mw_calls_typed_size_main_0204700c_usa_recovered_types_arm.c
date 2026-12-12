@@ -6,7 +6,7 @@
 #define PopScriptCallStack target_0203502c
 #define ScriptCallSubroutine target_020499a0
 #define RunScriptCallFrame target_020499f8
-#define IsMenuStateIdle target_02034e88
+#define IsTutorialScriptDone target_02034e88
 #define ConfigureScriptAnimation target_020474e0
 #define WaitForScriptConditions target_020475ac
 #define UpdateScriptPanelGuide target_020476d8
@@ -82,7 +82,7 @@ M2C_UNK PopScriptCallStack();
 M2C_UNK ScriptCallSubroutine();
 M2C_UNK RunScriptCallFrame();
 extern M2C_UNK target_021cc990;
-s32 IsMenuStateIdle();
+s32 IsTutorialScriptDone();
 u8 ConfigureScriptAnimation();
 u8 WaitForScriptConditions();
 u8 UpdateScriptPanelGuide();
@@ -380,7 +380,7 @@ u8 ExecuteScriptCommand(void *arg0, u32 arg1) {
     default:
     case 0x0:
     case 0x4A:
-        if (IsMenuStateIdle(menu_state) != 0) {
+        if (IsTutorialScriptDone(menu_state) != 0) {
             ResetScriptSceneState(arg0);
         }
         break;

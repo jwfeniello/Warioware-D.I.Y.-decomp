@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetAnimationActive target_0200ee2c
+#define gNoCallback target_020bfc00
 #define PositionEditorPanel_0220421c target_0220421c
 #define WriteRuleBits target_0202d610
 #define GetEditorModePanel target_022059e8
@@ -16,8 +17,8 @@
 #define HideEditorPanelWithMotion target_02039864
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
-#define CountActiveRuleEntries_0202dde8 target_0202dde8
-#define CountActiveRuleEntries target_0202de40
+#define CountRuleConditions target_0202dde8
+#define CountRuleActions target_0202de40
 #define GetEditorToolbarOffset target_02203634
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetAnimationCallback target_0200ee5c
@@ -35,7 +36,7 @@ struct MemberFn {
 };
 
 extern "C" {
-extern MemberFn target_020bfc00;
+extern MemberFn gNoCallback;
 extern u8 target_0220b5e0[];
 extern u8 *target_021cb850;
 void ActivateButtonAndPlaySound(u8 *o, u32 a1, int a2, int a3, int a4);
@@ -51,8 +52,8 @@ void HideEditorPanelWithMotion(u8 *o);
 void PlaySoundEffect(u8 *p, int v);
 void StopSoundHandle_02005be0(u8 *p, int v);
 void WriteRuleBits(u8 *p, int a, int b, int c);
-int CountActiveRuleEntries_0202dde8(u8 *p);
-int CountActiveRuleEntries(u8 *p);
+int CountRuleConditions(u8 *p);
+int CountRuleActions(u8 *p);
 void ClearEditorControlsDirtyFlag(u8 *o);
 void PositionEditorPanel_0220421c(u8 *o, MemberFn fn);
 u32 ReadRuleBits(u8 *p, int a, int b);
@@ -160,8 +161,8 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
         break;
     }
 
-    s32 limitA = CountActiveRuleEntries_0202dde8(SLOT_ENTRY());
-    s32 limitB = CountActiveRuleEntries(SLOT_ENTRY());
+    s32 limitA = CountRuleConditions(SLOT_ENTRY());
+    s32 limitB = CountRuleActions(SLOT_ENTRY());
 
     st = STATE;
     if (st == 3 || st == 0xd) {
@@ -179,16 +180,16 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
 
     switch (STATE) {
     case 3:
-        PositionEditorPanel_0220421c(o, target_020bfc00);
+        PositionEditorPanel_0220421c(o, gNoCallback);
         CLEAR_BIT0(0xf0bc);
         break;
     case 14:
-        PositionEditorPanel_0220421c(o, target_020bfc00);
+        PositionEditorPanel_0220421c(o, gNoCallback);
         if ((B(0x2b7f0) == 0 && B(0x2b7f1) == 0) || W(0x2b7e8) < limitA)
             CLEAR_BIT0(0xf0bc);
         break;
     case 30: {
-        PositionEditorPanel_0220421c(o, target_020bfc00);
+        PositionEditorPanel_0220421c(o, gNoCallback);
         u8 f0 = B(0x2b7f0);
         if ((f0 == 0 && B(0x2b7f1) == 0) || W(0x2b7ec) < limitB) {
             if (f0 == 0)
@@ -198,21 +199,21 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
     }
     case 5: case 15: case 16: case 18: case 23: case 25: case 27: case 31:
     case 56: case 57: case 60: case 62:
-        PositionEditorPanel_0220421c(o, target_020bfc00);
+        PositionEditorPanel_0220421c(o, gNoCallback);
         CLEAR_BIT0(0xef4c);
         break;
     case 32: case 41: case 48: case 49: case 53:
-        PositionEditorPanel_0220421c(o, target_020bfc00);
+        PositionEditorPanel_0220421c(o, gNoCallback);
         CLEAR_BIT0(0xeddc);
         break;
     case 6: case 7: case 8: case 9: case 11: case 17: case 19: case 20: case 21:
     case 22: case 24: case 26: case 33: case 34: case 35: case 36: case 37: case 38:
     case 39: case 40: case 42: case 43: case 44: case 45: case 47: case 50: case 51:
     case 52: case 54: case 55: case 58: case 67:
-        PositionEditorPanel_0220421c(o, target_020bfc00);
+        PositionEditorPanel_0220421c(o, gNoCallback);
         break;
     case 4: case 59: case 63: {
-        PositionEditorPanel_0220421c(o, target_020bfc00);
+        PositionEditorPanel_0220421c(o, gNoCallback);
         int r = ClampUnsigned_021e389c(ReadRuleBits(rows + row, 0, 4), 0, 7);
         if (r == 1) {
             if (ClampUnsigned_021e389c(ReadRuleBits(rows + row, 4, 4), 0, 5) == 1)
@@ -238,7 +239,7 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
     switch (STATE) {
     case 0xa: case 0x15: case 0x17: case 0x23: case 0x2e: case 0x30: case 0x35: case 0x42:
         MoveWidgetToAbsolutePositionAlt(o + 0xd8d0, 0x100, GetEditorToolbarOffset(o), 8, 4);
-        SetAnimationCallback(o + 0xd8d0, 0, target_020bfc00);
+        SetAnimationCallback(o + 0xd8d0, 0, gNoCallback);
         break;
     case 0xd:
         PositionSelectedObjectSlotMarker(o);

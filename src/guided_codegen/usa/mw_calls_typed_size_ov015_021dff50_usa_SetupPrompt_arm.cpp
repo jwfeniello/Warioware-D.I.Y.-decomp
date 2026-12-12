@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetupPrompt_021dff50 ov015_021dff50_usa_SetupPrompt
+#define gNoCallback target_020bfc00
 #define ActivateButtonAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
@@ -18,6 +19,6 @@ extern "C" void SetupPrompt_021dff50(u8 *editor, u8 *control) {
   MemberCallbackRecord pos0;
   pos0 = target_021e3040[4];
   pos0.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(editor, 0, pos0, target_020bfc00, target_020bfc00,
-                  target_020bfc00, target_020bfc00);
+  ConfigurePromptActions_02038290(editor, 0, pos0, gNoCallback, gNoCallback,
+                  gNoCallback, gNoCallback);
 }

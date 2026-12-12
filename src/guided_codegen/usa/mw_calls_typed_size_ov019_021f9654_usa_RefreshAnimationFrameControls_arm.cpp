@@ -3,31 +3,45 @@
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
 #define SetObjectAnimationPreviewParams target_02032f98
-#define UpdateFrameSelectionControls target_021fb548
-#define GetObjectAnimationByte16 target_02031458
+#define RefreshArtSpeedButtons target_021fb548
+#define GetObjectArtFrameCount target_02031458
+#define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 *target_021cb850;
-void SetControlVisibility(u8 *, int), SetObjectAnimationPreviewParams(u8 *, u8 *, int, int, int),
-    SetEntryAnimation(u8 *, int, int), UpdateFrameSelectionControls(u8 *);
-int GetObjectAnimationByte16(u8 *, int, int);
+void SetControlVisibility(EditorSprite *, int), SetObjectAnimationPreviewParams(EditorSprite *, u8 *game, int object, int art, int),
+    SetEntryAnimation(EditorControl *, int, int), RefreshArtSpeedButtons(MicrogameEditor *);
+/* Byte 0x16 of the art entry: its frame count. */
+int GetObjectArtFrameCount(u8 *game, int object, int art);
 }
 
 extern "C" {
-extern u8 target_021cad24[], target_021a2d24[];
+/* data_021a2d24 + 0x28B2C is CurrentGame (0x021CB850), the game being
+ * edited; the relocation names 021a2d24, so it is addressed from there. */
+extern u8 gSaveManager[];
 }
+#define EDITED_GAME (*(u8 **)(gSaveManager + 0x28b2c))
+/* controlsFF00[FRAME_BUTTONS + frame] are the four frame buttons. */
+#define FRAME_BUTTONS 6
+#define FRAMES_PER_ART 4
+#define FRAME_USED 0      /* animations of a frame button */
+#define FRAME_EMPTY 8
+#define FRAME_FIRST 4     /* set on the first frame button afterwards */
 
-extern "C" void RefreshAnimationFrameControls(u8 *s) {
-  SetControlVisibility(s + 0x10ed0, 1);
-  SetObjectAnimationPreviewParams(s + 0x10ed0, (*(u8 **)(target_021a2d24 + 0x28b2c)),
-                  *(int *)(s + 0x2b768), *(int *)(s + 0x2b818), 0);
-  *(int *)(s + 0x10fc0) = *(int *)(s + 0x2b7f8);
-  *(int *)(s + 0x10fc4) = *(int *)(s + 0x2b7fc);
-  int n = GetObjectAnimationByte16((*(u8 **)(target_021a2d24 + 0x28b2c)),
-                          *(int *)(s + 0x2b768), *(int *)(s + 0x2b818));
-  for (int i = 0; i < 4; ++i)
-    SetEntryAnimation(s + 0xff00 + (i + 6) * 368, 0, i < n ? 0 : 8);
-  SetEntryAnimation(s + 0x107a0, 0, 4);
-  UpdateFrameSelectionControls(s);
+/* Shows sprite10ED0 playing the selected object's chosen art with
+ * `option` as its playback and artSpeed as its speed, gives the four frame
+ * buttons animation 0 for the art's frames and 8 for the others, sets the
+ * first one's animation to 4 and refreshes the frame selection. */
+extern "C" void RefreshAnimationFrameControls(MicrogameEditor *editor) {
+  SetControlVisibility(&editor->sprite10ED0, 1);
+  SetObjectAnimationPreviewParams(&editor->sprite10ED0, EDITED_GAME,
+                  editor->object, editor->chosenArt, 0);
+  editor->sprite10ED0.playback = editor->option;
+  editor->sprite10ED0.speedOverride = editor->artSpeed;
+  int frames = GetObjectArtFrameCount(EDITED_GAME, editor->object, editor->chosenArt);
+  for (int i = 0; i < FRAMES_PER_ART; ++i)
+    SetEntryAnimation(&editor->controlsFF00[i + FRAME_BUTTONS], 0, i < frames ? FRAME_USED : FRAME_EMPTY);
+  SetEntryAnimation(&editor->controlsFF00[FRAME_BUTTONS], 0, FRAME_FIRST);
+  RefreshArtSpeedButtons(editor);
 }

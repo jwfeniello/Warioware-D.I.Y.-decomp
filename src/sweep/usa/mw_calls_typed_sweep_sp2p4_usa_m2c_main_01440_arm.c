@@ -3,11 +3,13 @@
 #define CopyMicrogameObjectNames main_02030260_usa_m2c_sweep_sp2p4_natural
 #define GenerateRecordPreviewAndCode main_020307fc_usa_m2c_sweep_sp2p4_byte
 #define IsObjectRuleSlotUsed main_02030a34_usa_m2c_sweep_sp2p4_byte
+#define gSaveManager target_021a2d24
 #define CallIfEnabled target_020075e0
 #define GenerateRecordCodeChars target_0202dba0
 #define BuildGamePreviewTiles target_02031678
 #define MemCopyAsm target_020956d8
-#define CountActiveRuleEntries target_0202de40
+#define gBackupDevice target_0219f920
+#define CountRuleActions target_0202de40
 #define IsObjectSlotUsed target_02030964
 /* NAMES END */
 typedef unsigned int u32;
@@ -23,10 +25,10 @@ typedef s32 M2C_UNK;
  GenerateRecordCodeChars();
  BuildGamePreviewTiles();
  MemCopyAsm();
-extern M2C_UNK target_0219f920;
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gBackupDevice;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021a2d7a;
-s32 CountActiveRuleEntries();
+s32 CountRuleActions();
 s32 IsObjectSlotUsed();
 
 s32 CopyMicrogameObjectNames(s32 arg0, s32 arg1) {
@@ -49,9 +51,9 @@ s32 CopyMicrogameObjectNames(s32 arg0, s32 arg1) {
 
 void GenerateRecordPreviewAndCode(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
     MemCopyAsm(&target_021a2d7a, ((void *)arg0) + 0xDA, 6);
-    M2C_FIELD(arg0, u16 *, 0xE0) = (u16) M2C_FIELD(&target_021a2d24, u16 *, 0x54);
-    M2C_FIELD(arg0, s32 *, 0xE4) = (s32) M2C_FIELD(&target_021a2d24, s32 *, 0x50);
-    CallIfEnabled(&target_0219f920, ((void *)arg0) + 0xF0);
+    M2C_FIELD(arg0, u16 *, 0xE0) = (u16) M2C_FIELD(&gSaveManager, u16 *, 0x54);
+    M2C_FIELD(arg0, s32 *, 0xE4) = (s32) M2C_FIELD(&gSaveManager, s32 *, 0x50);
+    CallIfEnabled(&gBackupDevice, ((void *)arg0) + 0xF0);
     if (M2C_FIELD(arg0, u8 *, 0xA5) == 1) {
         M2C_FIELD(arg0, u8 *, 0xA5) = 0U;
     }
@@ -74,7 +76,7 @@ s32 IsObjectRuleSlotUsed(void *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     if ((arg2 >= 0) && (arg2 < 6)) {
-        if (CountActiveRuleEntries((arg2 * 0x78) + ((arg1 * 0x2D0) + (((void *)arg0) + 0xBB89))) != 0) {
+        if (CountRuleActions((arg2 * 0x78) + ((arg1 * 0x2D0) + (((void *)arg0) + 0xBB89))) != 0) {
             var_r0 = 1;
         } else {
             var_r0 = 0;

@@ -3,6 +3,8 @@
 #define ShowTransferMenuPrompt target_021fcb2c
 #define ClearTransferPromptIfIdle target_021fc6c4
 #define RouteTransferPrompt target_02200620
+#define gSaveManagerHigh target_021cad24
+#define gSaveManager target_021a2d24
 #define RestoreTransferState target_021e6ec4
 #define CommitSaveWithWorkerSync target_0202c25c
 #define GetCappedSceneCounter target_021f08d0
@@ -18,6 +20,7 @@
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ConfigurePromptWindow_02038514 target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -42,7 +45,7 @@ void ConfigureTransferTransition(u8 *, MemberCallbackRecord, int, int, int),
 extern "C" {
 extern MemberCallbackRecord target_02205660;
 extern unsigned target_021a59ec;
-extern u8 target_021a4d24[], target_021cad24[], target_021a2d24[];
+extern u8 target_021a4d24[], gSaveManagerHigh[], gSaveManager[];
 void RestoreTransferState(u8 *), CommitSaveWithWorkerSync(u8 *);
 int GetCappedSceneCounter(u8 *);
 }
@@ -56,12 +59,12 @@ extern "C" void ShowTransferResultNotice(u8 *s) {
                   s + 0x28b4c);
   MemberCallbackRecord cb = target_02204fa0[209];
   cb.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
+  ConfigurePromptWindow_02038514(s, cb, gNoCallback);
   unsigned maximum = 9999;
   unsigned *const counter = &target_021a59ec;
   if (++*counter > maximum)
     *counter = maximum;
   target_021a4d24[0xd7f] = GetCappedSceneCounter(s);
-  target_021cad24[0xb08] = 1;
-  CommitSaveWithWorkerSync(target_021a2d24);
+  gSaveManagerHigh[0xb08] = 1;
+  CommitSaveWithWorkerSync(gSaveManager);
 }

@@ -12,8 +12,8 @@
 #define ConstructResourceHandle target_0200138c
 #define DestroySoundHandle target_02005b70
 #define ConstructListControl target_02011f90
-#define ConstructFadeState target_020346c0
-#define ConstructSceneBaseControls target_02035084
+#define ConstructTempoTiming target_020346c0
+#define ConstructSceneBase target_02035084
 #define ConstructSceneTextWidget target_02045d24
 #define InitPromptSprite target_02046ad8
 #define ConstructSoundMenuControl_021de6f0 target_021de6f0
@@ -34,8 +34,8 @@ M2C_UNK ConstructMenuControlBaseB();
 M2C_UNK ConstructWidgetList_02011758();
 M2C_UNK ConstructListControl();
 M2C_UNK DestructWidget_02012898();
-M2C_UNK ConstructFadeState();
-M2C_UNK ConstructSceneBaseControls();
+M2C_UNK ConstructTempoTiming();
+M2C_UNK ConstructSceneBase();
 M2C_UNK ConstructSceneTextWidget();
 M2C_UNK InitPromptSprite();
 M2C_UNK ConstructArrayElements();
@@ -54,7 +54,7 @@ extern MusicSong *gMusicSong;
  * of a blank pattern). */
 ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     ConstructResourceHandle(&scene->vtable2245C);
-    ConstructSceneBaseControls(scene, &target_0220a600);
+    ConstructSceneBase(scene, &target_0220a600);
     scene->vtable = &target_0220aa30; /* probably vtables */
     scene->vtable2245C = &target_0220ab00;
     scene->vtable38 = &target_0220aa90;
@@ -71,12 +71,12 @@ ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     ConstructSoundMenuControl_021de6f0(&scene->picker);
     ConstructMenuControlBaseB(&scene->listA834);
     ConstructArrayElements(scene->widgetsA90C, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->listAECC);
-    ConstructArrayElements(scene->widgetsAFA4, 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->listB844);
-    ConstructArrayElements(scene->widgetsB91C, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->listBD6C);
-    ConstructArrayElements(scene->widgetsBE44, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->songSettingsList);
+    ConstructArrayElements(scene->songSettings, 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->usedSlotMenu);
+    ConstructArrayElements(scene->usedSlotButtons, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->blankSlotMenu);
+    ConstructArrayElements(scene->blankSlotButtons, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->listC124);
     ConstructArrayElements(scene->widgetsC1FC, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->listC64C);
@@ -91,17 +91,17 @@ ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     ConstructArrayElements(scene->beatMarks, 0x3B, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructMenuControlBaseB(&scene->timeDigitList);
     ConstructArrayElements(scene->timeDigits, 6, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->list1904C);
-    ConstructArrayElements(scene->widgets19124, 0xD, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->list1A3D4);
-    ConstructArrayElements(scene->widgets1A4AC, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->list1B02C);
-    ConstructArrayElements(scene->widgets1B104, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->trackPickerList);
+    ConstructArrayElements(scene->trackPicker, 0xD, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->volumePickerList);
+    ConstructArrayElements(scene->volumePicker, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructMenuControlBaseB(&scene->panPickerList);
+    ConstructArrayElements(scene->panPicker, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
     ConstructListControl(scene->listControl);
     ConstructWidgetList_02011758(&scene->widget1BD60);
     ConstructSceneTextWidget(scene->sceneObject);
     InitPromptSprite(scene->textPanel);
-    ConstructFadeState(&scene->timing);
+    ConstructTempoTiming(&scene->timing);
     scene->paletteHandle = 0;
     scene->textureHandle = 0;
     scene->paletteFile = 0;

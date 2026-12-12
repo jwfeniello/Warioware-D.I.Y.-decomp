@@ -7,6 +7,7 @@
 #define GetSaveRecordSize target_0202d410
 #define StartCardLoadThread target_020074dc
 #define DC_FlushRange target_02093e28
+#define gBackupDevice target_0219f920
 #define GetSaveBlockOffset target_020285b4
 #define ComputeRecordChecksum target_0202d8dc
 #define ComputeSaveRecordChecksum target_0202d914
@@ -25,7 +26,7 @@ M2C_UNK StartCardLoadThread();
 M2C_UNK FillEmptyGroupSlots();
 M2C_UNK SetMenuSlotHalfword();
 M2C_UNK DC_FlushRange();
-extern M2C_UNK target_0219f920;
+extern M2C_UNK gBackupDevice;
 s32 GetSaveBlockOffset();
 s32 GetSaveRecordSize();
 void ComputeRecordChecksum();
@@ -45,7 +46,7 @@ void WriteSaveRecordToCard(void *arg0, u8 arg1, s32 arg2) {
     temp_r8 = M2C_FIELD(arg0, void **, 0x28B2C);
     DC_FlushRange((s32) temp_r8, GetSaveRecordSize(arg1));
     temp_r7 = GetSaveBlockOffset(arg1, (u8) M2C_FIELD(arg0, s32 *, 0x28B24));
-    StartCardLoadThread(&target_0219f920, temp_r7, (s32) temp_r8, GetSaveRecordSize(arg1));
+    StartCardLoadThread(&gBackupDevice, temp_r7, (s32) temp_r8, GetSaveRecordSize(arg1));
     M2C_FIELD(((arg1 * 0xB6) + (s32) arg0 + (arg2 * 2)), s16 *, 0x6E0) = (s16) (M2C_FIELD(arg0, s32 *, 0x28B24) + 1);
 }
 
@@ -63,7 +64,7 @@ void WriteSaveRecord(void *arg0, u8 arg1) {
     temp_r7 = M2C_FIELD(arg0, void **, 0x28B2C);
     DC_FlushRange((s32) temp_r7, GetSaveRecordSize(arg1));
     temp_r6 = GetSaveBlockOffset(arg1, (u8) M2C_FIELD(arg0, s32 *, 0x28B24));
-    StartCardLoadThread(&target_0219f920, temp_r6, (s32) temp_r7, GetSaveRecordSize(arg1));
+    StartCardLoadThread(&gBackupDevice, temp_r6, (s32) temp_r7, GetSaveRecordSize(arg1));
     M2C_FIELD(((arg1 * 6) + (s32) arg0 + (M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x28B3C) * 2)), s16 *, 0x93E) = (s16) (M2C_FIELD(arg0, s32 *, 0x28B24) + 1);
     FillEmptyGroupSlots(arg0, arg1, M2C_FIELD(arg0, s32 *, 0x28B24));
 }
@@ -82,7 +83,7 @@ void WriteSaveRecordWithChecksum(void *arg0, u8 arg1) {
     temp_r7 = M2C_FIELD(arg0, void **, 0x28B2C);
     DC_FlushRange((s32) temp_r7, GetSaveRecordSize(arg1));
     temp_r6 = GetSaveBlockOffset(arg1, (u8) M2C_FIELD(arg0, s32 *, 0x28B24));
-    StartCardLoadThread(&target_0219f920, temp_r6, (s32) temp_r7, GetSaveRecordSize(arg1));
+    StartCardLoadThread(&gBackupDevice, temp_r6, (s32) temp_r7, GetSaveRecordSize(arg1));
     FillEmptyGroupSlots(arg0, arg1, M2C_FIELD(arg0, s32 *, 0x28B24));
 }
 
@@ -100,7 +101,7 @@ void WriteSaveRecordWithGroupSlots(void *arg0, u8 arg1) {
     temp_r7 = M2C_FIELD(arg0, void **, 0x28B2C);
     DC_FlushRange((s32) temp_r7, GetSaveRecordSize(arg1));
     temp_r6 = GetSaveBlockOffset(arg1, (u8) M2C_FIELD(arg0, s32 *, 0x28B24));
-    StartCardLoadThread(&target_0219f920, temp_r6, (s32) temp_r7, GetSaveRecordSize(arg1));
+    StartCardLoadThread(&gBackupDevice, temp_r6, (s32) temp_r7, GetSaveRecordSize(arg1));
     SetMenuSlotHalfword(arg0, arg1, M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x28B48), (u16) (M2C_FIELD(arg0, s32 *, 0x28B24) + 1));
     FillEmptyGroupSlots(arg0, arg1, M2C_FIELD(arg0, s32 *, 0x28B24));
 }

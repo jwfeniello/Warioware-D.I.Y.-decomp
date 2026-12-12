@@ -4,6 +4,7 @@
 #define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
 #define PlaySoundEffect target_02005ba4
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define gTouchInput target_020c97d8
 #define GetMenuSlotValue target_021e7c00
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern s32 target_020c97d8;
+extern s32 gTouchInput;
 extern u8 target_021a2b5d;
 s16 GetSceneSelectionIndex_021ea4b8(void *, u8);
 u16 GetMenuSlotValue(M2C_UNK *);
@@ -27,7 +28,7 @@ void HandleMenuSlotSelection(void *arg0) {
 
     temp_r6 = M2C_FIELD(arg0, s16 *, 0x187B2);
     temp_r5 = target_021a2b5d;
-    if ((s32) temp_r6 < (s32) GetMenuSlotValue(&target_020c97d8)) {
+    if ((s32) temp_r6 < (s32) GetMenuSlotValue(&gTouchInput)) {
         M2C_FIELD(arg0, s16 *, 0x2B6E) = -3;
         if (M2C_FIELD(arg0, u8 *, 0x2B3F) != GetSceneSelectionIndex_021ea4b8(arg0, temp_r5)) {
             M2C_FIELD(arg0, s32 *, 0x2B54) = 1;

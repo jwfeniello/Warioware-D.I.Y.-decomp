@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenScenePaletteScreen ov016_021e3470_usa_OpenScenePaletteScreen
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
+#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define LoadTwoResources target_0200136c
 #define LoadScreenTilemap target_02009380
@@ -13,6 +15,7 @@
 #define RefreshScenePaletteWidgets target_021e3684
 #define UpdateScenePaletteButton target_021e37c4
 #define GetMessageString target_0200c3cc
+#define gEditLock target_021a2c24
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -20,10 +23,10 @@ struct Flags {
   u8 enabled : 1, rest : 7;
 };
 extern "C" {
-extern int target_020c94f4[];
-extern int target_021a2c90, target_021e41ec[], target_021a2c24;
+extern int gScreens[];
+extern int target_021a2c90, target_021e41ec[], gEditLock;
 extern short target_021e41a0[];
-extern u8 target_021e6108[], target_021a0ad0[], gMessageBank[];
+extern u8 target_021e6108[], gBgLayers[], gMessageBank[];
 extern MemberCallbackRecord target_021e53f0[];
 void LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, int, int, int),
     SetSceneControlsVisibility_021e2e78(u8 *), DrawPromptText(u8 *, u8 *, u8 *),
@@ -35,10 +38,10 @@ u8 *GetMessageString(u8 *, int);
 
 extern "C" void OpenScenePaletteScreen(u8 *s) {
   LoadTwoResources(target_021e6108);
-  target_020c94f4[78] = (target_020c94f4[78] & ~1) | 8;
-  target_020c94f4[4] = (((volatile int *)target_020c94f4)[4] & ~8) | 4;
+  gScreens[78] = (gScreens[78] & ~1) | 8;
+  gScreens[4] = (((volatile int *)gScreens)[4] & ~8) | 4;
   int mode = *(volatile int *)&target_021a2c90;
-  LoadScreenTilemap(target_021a0ad0, target_021e41ec[mode + 6], 0, 0);
+  LoadScreenTilemap(gBgLayers, target_021e41ec[mode + 6], 0, 0);
   SetSceneControlsVisibility_021e2e78(s);
   DrawPromptText(
       s, s + 0x24e8,

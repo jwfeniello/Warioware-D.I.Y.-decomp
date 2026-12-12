@@ -1,68 +1,63 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawObjectSlotIconToCanvas main_0202cce8_usa_refined
+#define DrawObjectArtIcon main_0202cce8_usa_refined
 #define SetCanvasPixel target_01ff89bc
 #define IsObjectSlotUsed target_02030964
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define GetObjectFrameTiles_02031498 target_02031498
 #define GetTiledPixel4bpp target_0202ccb8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/microgame_engine.h"
 
-M2C_UNK SetCanvasPixel();
-s32 IsObjectSlotUsed();
-s32 GetObjectAnimationByte();
-s32 GetObjectFrameTiles_02031498();
-u8 GetTiledPixel4bpp();
+void SetCanvasPixel(CanvasSurface *canvas, int x, int y, unsigned char color);
+int IsObjectSlotUsed(u8 *game, int object);
+int GetObjectSize(u8 *game, int object);           /* art size n */
+u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int art, int frame);
+/* Pixel (x, y) of 4-bit tiles laid out `widthTiles` tiles to a row. */
+u8 GetTiledPixel4bpp(u8 *tiles, int x, int y, int widthTiles);
 
-void DrawObjectSlotIconToCanvas(s32 arg0, M2C_UNK *arg1, s32 arg2, M2C_UNK arg3) {
-    s32 temp_r4;
-    s32 temp_r0;
-    s32 temp_r6;
-    s32 var_r7;
-    s32 var_r8;
-    s32 var_r8_2;
-    s32 var_r8_3;
-    u8 var_r3;
+#define ICON_SIZE 16          /* the icon is 16 x 16 pixels */
+#define ICON_LEFT 8           /* drawn at (8, 8), framed one pixel outside */
+#define ICON_BACKGROUND 0xE   /* colour for transparent pixels */
+#define ICON_FRAME 1          /* colour of the frame */
 
-    if (IsObjectSlotUsed(arg0, arg2) == 0) {
+/* Draws a 16 x 16 icon of frame 0 of art `art` of object `object` at (8, 8)
+ * on `canvas`, taking every (n + 1)th pixel of the (n + 1) * 16 pixel art, with
+ * transparent pixels in colour 0xE, and a frame of colour 1 around it. */
+void DrawObjectArtIcon(u8 *game, CanvasSurface *canvas, int object, int art) {
+    int step;
+    u8 *tiles;
+    int widthTiles;
+    int y;
+    int x;
+    int i;
+    int j;
+    u8 color;
+
+    if (IsObjectSlotUsed(game, object) == 0) {
         return;
     }
-    temp_r0 = GetObjectFrameTiles_02031498(arg0, arg2, arg3, 0);
-    if (temp_r0 == 0) {
+    tiles = GetObjectFrameTiles_02031498(game, object, art, 0);
+    if (tiles == 0) {
         return;
     }
-    temp_r4 = GetObjectAnimationByte(arg0, arg2) + 1;
-    var_r7 = 0;
-    temp_r6 = temp_r4 * 2;
-    do {
-        var_r8 = 0;
-loop_6:
-        var_r3 = GetTiledPixel4bpp(temp_r0, var_r8 * temp_r4, var_r7 * temp_r4, temp_r6);
-        if (var_r3 == 0) {
-            var_r3 = 0xE;
+    step = GetObjectSize(game, object) + 1;
+    widthTiles = step * 2;   /* MICROGAME_ART_SIZE(n) / 8 */
+    for (y = 0; y < ICON_SIZE; y++) {
+        for (x = 0; x < ICON_SIZE; x++) {
+            color = GetTiledPixel4bpp(tiles, x * step, y * step, widthTiles);
+            if (color == 0) {
+                color = ICON_BACKGROUND;
+            }
+            SetCanvasPixel(canvas, x + ICON_LEFT, y + ICON_LEFT, color);
         }
-        SetCanvasPixel(arg1, var_r8 + 8, var_r7 + 8, var_r3);
-        var_r8 += 1;
-        if (var_r8 < 0x10) {
-            goto loop_6;
-        }
-        var_r7 += 1;
-    } while (var_r7 < 0x10);
-    var_r8_2 = -1;
-    do {
-        SetCanvasPixel(arg1, var_r8_2 + 8, 7, 1U);
-        SetCanvasPixel(arg1, var_r8_2 + 8, 0x18, 1U);
-        var_r8_2 += 1;
-    } while (var_r8_2 < 0x11);
-    var_r8_3 = -1;
-    do {
-        SetCanvasPixel(arg1, 7, var_r8_3 + 8, 1U);
-        SetCanvasPixel(arg1, 0x18, var_r8_3 + 8, 1U);
-        var_r8_3 += 1;
-    } while (var_r8_3 < 0x11);
+    }
+    for (i = -1; i < ICON_SIZE + 1; i++) {
+        SetCanvasPixel(canvas, i + ICON_LEFT, ICON_LEFT - 1, ICON_FRAME);
+        SetCanvasPixel(canvas, i + ICON_LEFT, ICON_LEFT + ICON_SIZE, ICON_FRAME);
+    }
+    for (j = -1; j < ICON_SIZE + 1; j++) {
+        SetCanvasPixel(canvas, ICON_LEFT - 1, j + ICON_LEFT, ICON_FRAME);
+        SetCanvasPixel(canvas, ICON_LEFT + ICON_SIZE, j + ICON_LEFT, ICON_FRAME);
+    }
 }
-

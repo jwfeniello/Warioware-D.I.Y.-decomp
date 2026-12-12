@@ -1,74 +1,76 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SaveGraphicsEditorRecord_021f61d4 ov017_021f61d4_usa_semantic_lines
+#define SaveOwnPatternsAndStamps ov017_021f61d4_usa_semantic_lines
+#define gSaveManager target_021a2d24
 #define WriteChecksummedSaveBlock target_0202c45c_a4
+#define gGraphicsEditTarget target_021a2c94
+#define gSaveManagerHigh target_021cad24
+#define gEditLock target_021a2c24
 #define CommitSaveWithWorkerSync target_0202c25c_a1
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/graphics_editor.h"
 
-typedef unsigned int uint;
-typedef int bool;
-struct Data_func_ov017_021f61d4_arg0 {
-    u8 padding_0[9500];
-    u32 field_251c;
-    u32 field_2520;
-    u8 padding_2524[108712];
-    u8 field_1cdcc;
-    u8 field_1cdcd;
-};
 extern s32 CommitSaveWithWorkerSync(s32);
-extern u8 target_021a2c24[];
-extern u8 target_021a2c94[];
-extern u8 target_021a2d24[];
-extern u8 target_021cad24[];
+extern s32 gEditLock; /* edit lock */
+extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
+extern u8 gSaveManager[]; /* the save data */
+extern GraphicsAppState gSaveManagerHigh;
 extern void WriteChecksummedSaveBlock(s32, s32, u32 *, u32);
 
-void SaveGraphicsEditorRecord_021f61d4(struct Data_func_ov017_021f61d4_arg0 *arg0)
+#define PATTERN_SET_BYTES 0xE00
+#define STAMP_SET_BYTES 0xB000
+#define EDIT_LOCK_3 3
 
+/* Save block of a set: patterns 0-3, stamps 4-7, +1 for a record slot and
+ * +2 while the edit lock is 3 (as LoadGraphicsEditorBuffers reads them). */
+
+/* Writes the own patterns and stamps back to their save blocks when they
+ * changed (patternsChanged, stampsChanged), marks the save as needed and,
+ * when it is, commits it. */
+void SaveOwnPatternsAndStamps(GraphicsEditor *editor)
 {
-  if (arg0->field_1cdcc != '\0') {
-    if ((*(s32 *)target_021a2c24) == 3) {
-      if ((*(s32 *)target_021a2c94) == 2) {
-        WriteChecksummedSaveBlock(((u32)target_021a2d24),3,(uint *)arg0->field_251c,0xe00);
+  if (editor->patternsChanged != 0) {
+    if (gEditLock == EDIT_LOCK_3) {
+      if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT) {
+        WriteChecksummedSaveBlock(((u32)gSaveManager), 3, (u32 *)editor->patternData, PATTERN_SET_BYTES);
       }
       else {
-        WriteChecksummedSaveBlock(((u32)target_021a2d24),2,(uint *)arg0->field_251c,0xe00);
+        WriteChecksummedSaveBlock(((u32)gSaveManager), 2, (u32 *)editor->patternData, PATTERN_SET_BYTES);
       }
     }
-    else if ((*(s32 *)target_021a2c94) == 2) {
-      WriteChecksummedSaveBlock(((u32)target_021a2d24),1,(uint *)arg0->field_251c,0xe00);
+    else if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT) {
+      WriteChecksummedSaveBlock(((u32)gSaveManager), 1, (u32 *)editor->patternData, PATTERN_SET_BYTES);
     }
     else {
-      WriteChecksummedSaveBlock(((u32)target_021a2d24),0,(uint *)arg0->field_251c,0xe00);
+      WriteChecksummedSaveBlock(((u32)gSaveManager), 0, (u32 *)editor->patternData, PATTERN_SET_BYTES);
     }
-    arg0->field_1cdcc = '\0';
-    (*(s8 *)(target_021cad24+0xb08)) = '\x01';
+    editor->patternsChanged = 0;
+    gSaveManagerHigh.saveNeeded = 1;
   }
-  if (arg0->field_1cdcd != '\0') {
-    if ((*(s32 *)target_021a2c24) == 3) {
-      if ((*(s32 *)target_021a2c94) == 2) {
-        WriteChecksummedSaveBlock(((u32)target_021a2d24),7,(uint *)arg0->field_2520,0xb000);
+  if (editor->stampsChanged != 0) {
+    if (gEditLock == EDIT_LOCK_3) {
+      if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT) {
+        WriteChecksummedSaveBlock(((u32)gSaveManager), 7, (u32 *)editor->stampData, STAMP_SET_BYTES);
       }
       else {
-        WriteChecksummedSaveBlock(((u32)target_021a2d24),6,(uint *)arg0->field_2520,0xb000);
+        WriteChecksummedSaveBlock(((u32)gSaveManager), 6, (u32 *)editor->stampData, STAMP_SET_BYTES);
       }
     }
-    else if ((*(s32 *)target_021a2c94) == 2) {
-      WriteChecksummedSaveBlock(((u32)target_021a2d24),5,(uint *)arg0->field_2520,0xb000);
+    else if (gGraphicsEditTarget == GRAPHICS_EDIT_RECORD_SLOT) {
+      WriteChecksummedSaveBlock(((u32)gSaveManager), 5, (u32 *)editor->stampData, STAMP_SET_BYTES);
     }
     else {
-      WriteChecksummedSaveBlock(((u32)target_021a2d24),4,(uint *)arg0->field_2520,0xb000);
+      WriteChecksummedSaveBlock(((u32)gSaveManager), 4, (u32 *)editor->stampData, STAMP_SET_BYTES);
     }
-    arg0->field_1cdcd = '\0';
-    (*(s8 *)(target_021cad24+0xb08)) = '\x01';
+    editor->stampsChanged = 0;
+    gSaveManagerHigh.saveNeeded = 1;
   }
-  if ((*(u8 *)(target_021cad24+0xb08)) == '\0') {
+  if (gSaveManagerHigh.saveNeeded == 0) {
     return;
   }
-  CommitSaveWithWorkerSync(((u32)target_021a2d24));
+  CommitSaveWithWorkerSync(((u32)gSaveManager));
   return;
 }
-

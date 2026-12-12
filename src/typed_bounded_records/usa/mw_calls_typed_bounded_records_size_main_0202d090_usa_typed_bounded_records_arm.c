@@ -1,96 +1,50 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawScaledObjectFramePreview main_0202d090_usa_typed_bounded_records
+#define IsObjectFrameAreaEmpty main_0202d090_usa_typed_bounded_records
 #define DestructImageBuffer target_01ff81fc
-#define GetObjectAnimationByte target_02030fec
+#define GetObjectSize target_02030fec
 #define GetObjectFrameTiles_02031498 target_02031498
 #define ConstructImageBuffer target_01ff81c4
 #define InitCanvasSurface target_01ff82f0
 #define DrawScaledObjectFrame target_0202ce24
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "wwdiy/canvas.h"
+
 typedef unsigned char u8;
+int GetObjectSize(u8 *game, int object);
+u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int art, int frame);
+CanvasSurface *DestructImageBuffer(CanvasSurface *canvas);
+void ConstructImageBuffer(CanvasSurface *canvas);
+void InitCanvasSurface(CanvasSurface *canvas, int widthTiles, int heightTiles);
+void DrawScaledObjectFrame(u8 *game, CanvasSurface *canvas, int object, int art, int frame,
+                           int left, int top, int width, int height, int scale);
 
-struct Data_ConstructImageBuffer_arg0 {
-    u32 field_0;
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-    u32 field_10;
-    u16 field_14;
-    u8 padding_16[2];
-    u32 field_18;
-    u32 field_1c;
-    u32 field_20;
-    u32 field_24;
-};
-struct Data_DestructImageBuffer_arg0 {
-    u32 field_0;
-    u32 field_4;
-};
-struct Data_InitCanvasSurface_arg0 {
-    u8 padding_0[4];
-    u32 field_4;
-    u32 field_8;
-    u32 field_c;
-    u32 field_10;
-    u16 field_14;
-    u8 padding_16[2];
-    u32 field_18;
-    u32 field_1c;
-    u32 field_20;
-    u32 field_24;
-};
-struct Data_DrawScaledObjectFrame_arg1 {
-    u8 padding_0[24];
-    u32 field_18;
-    u8 padding_1c[4];
-    u32 field_20;
-};
-extern int GetObjectAnimationByte();
-extern int GetObjectFrameTiles_02031498();
-extern void * DestructImageBuffer();
-extern void ConstructImageBuffer();
-extern void InitCanvasSurface();
-extern void DrawScaledObjectFrame();
-
-int  DrawScaledObjectFramePreview(void *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+/* Returns 1 when the `width` x `height` area at (left, top) of frame `frame`
+ * of art `art` of object `object` is fully transparent: it is copied at
+ * scale 1 into a temporary 4-bit canvas, which is then checked for a
+ * nonzero byte. Returns 0 when the object has no such frame. */
+int IsObjectFrameAreaEmpty(u8 *game, int object, int art, int frame, int left, int top,
+                                 int width, int height)
 {
-  unsigned char *v13; 
-  unsigned int i; 
-  int v15; 
-  struct Data_ConstructImageBuffer_arg0 v16; 
-  int v17; 
+  unsigned char *pixels;
+  unsigned int i;
+  int value;
+  CanvasSurface canvas;
 
-  v17 = a4;
-  GetObjectAnimationByte((int)a1, a2);
-  if ( GetObjectFrameTiles_02031498((int)a1, a2, a3, a4) == 0 )
+  GetObjectSize(game, object);  /* result not used */
+  if (GetObjectFrameTiles_02031498(game, object, art, frame) == 0)
     return 0;
-  ConstructImageBuffer(&v16);
-  InitCanvasSurface((struct Data_InitCanvasSurface_arg0 *)&v16, a7 / 8, a8 / 8);
-  DrawScaledObjectFrame(
-    (int)a1,
-    (struct Data_DrawScaledObjectFrame_arg1 *)&v16,
-    a2,
-    a3,
-    a4,
-    a5,
-    a6,
-    a7,
-    a8,
-    1);
-  v13 = (unsigned char *)v16.field_4;
-  for ( i = 0; i < v16.field_8; ++i )
-  {
-    v15 = *v13++;
-    if ( v15 != 0 )
-    {
-      DestructImageBuffer((struct Data_DestructImageBuffer_arg0 *)&v16);
+  ConstructImageBuffer(&canvas);
+  InitCanvasSurface(&canvas, width / CANVAS_TILE, height / CANVAS_TILE);
+  DrawScaledObjectFrame(game, &canvas, object, art, frame, left, top, width, height, 1);
+  pixels = canvas.pixels;
+  for (i = 0; i < canvas.size; ++i) {
+    value = *pixels++;
+    if (value != 0) {
+      DestructImageBuffer(&canvas);
       return 0;
     }
   }
-  DestructImageBuffer((struct Data_DestructImageBuffer_arg0 *)&v16);
+  DestructImageBuffer(&canvas);
   return 1;
 }
-

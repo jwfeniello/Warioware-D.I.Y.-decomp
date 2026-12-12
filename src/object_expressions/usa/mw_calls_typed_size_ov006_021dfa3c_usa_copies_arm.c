@@ -1,10 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSceneTextEditorPrompt ov006_021dfa3c_usa_copies
+#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define LoadScreenTilemap target_02009380
+#define gNoCallback target_020bfc00
+#define gBgLayers target_021a0ad0
 #define SeekControlAnimationToEnd target_0200e360
 #define LoadTwoResources target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -27,10 +30,10 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-extern M2C_UNK target_020bfc00;
-extern M2C_UNK target_020c94f4;
+extern M2C_UNK gNoCallback;
+extern M2C_UNK gScreens;
 extern M2C_UNK target_021a0b20;
-extern s32 target_021a0ad0;
+extern s32 gBgLayers;
 extern s32 gMessageBank;
 extern s32 target_021e2064;
 extern s32 target_021e212c;
@@ -63,10 +66,10 @@ void ShowSceneTextEditorPrompt(void *arg0) {
     struct ObjectFields *object=(struct ObjectFields *)arg0;
 
     LoadTwoResources(&target_021e2064);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) ((M2C_FIELD(&target_020c94f4, s32 *, 0x138) & ~2) | 5);
-    M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) | 4);
+    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) ((M2C_FIELD(&gScreens, s32 *, 0x138) & ~2) | 5);
+    M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) | 4);
     LoadScreenTilemap(&target_021a0b20, &target_021e212c, 0, 0);
-    LoadScreenTilemap(&target_021a0ad0, &target_021e2148, 0, 0);
+    LoadScreenTilemap(&gBgLayers, &target_021e2148, 0, 0);
     SetProfileControlsVisibility(arg0);
     SetControlVisibility(arg0 + 0x3010, 1);
     SetControlVisibility(arg0 + 0x4CB8, 1);
@@ -86,7 +89,7 @@ void ShowSceneTextEditorPrompt(void *arg0) {
     ShowControlWithParams(arg0 + 0x5438, 1, 0x10, 1, 1U);
     {
         struct CopyPair32 { u32 first, second; };
-        *(struct CopyPair32 *)&(object->field_54ec) = *(const struct CopyPair32 *)&(M2C_FIELD(&target_020bfc00, s32 *, 0));
+        *(struct CopyPair32 *)&(object->field_54ec) = *(const struct CopyPair32 *)&(M2C_FIELD(&gNoCallback, s32 *, 0));
     }
 }
 

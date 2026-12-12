@@ -5,7 +5,7 @@
 #define UpdateBurstParticleTool main_020163fc_usa_context
 #define FreeHeapLocked target_0200274c
 #define DrawDashedCanvasLine target_0201351c
-#define FillBufferRange target_01ff8398
+#define FillCanvas target_01ff8398
 #define CopyTiledPixelRegion_02015f54 target_02015f54
 #define UpdateBurstParticles target_020164bc
 /* NAMES END */
@@ -15,7 +15,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- FillBufferRange();
+ FillCanvas();
  FreeHeapLocked();
  DrawDashedCanvasLine();
 extern s32 CopyTiledPixelRegion_02015f54();
@@ -46,7 +46,7 @@ s32 FreeCanvasToolBuffer(void *arg0) {
         return 1;
     }
     if (CopyTiledPixelRegion_02015f54(arg0) != 0) {
-        FillBufferRange(arg0, M2C_FIELD(arg0, s32 *, 0x78));
+        FillCanvas(arg0, M2C_FIELD(arg0, s32 *, 0x78));
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x6C);
         if (temp_r0 != 0) {
             FreeHeapLocked(temp_r0);
@@ -83,7 +83,7 @@ s32 UpdateBurstParticleTool(void *arg0) {
         return 1;
     }
     if (UpdateBurstParticles(arg0) != 0) {
-        FillBufferRange(arg0, M2C_FIELD(arg0, s32 *, 0x78));
+        FillCanvas(arg0, M2C_FIELD(arg0, s32 *, 0x78));
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x6C);
         if (temp_r0 != 0) {
             FreeHeapLocked(temp_r0);

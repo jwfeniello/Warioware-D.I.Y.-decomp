@@ -7,57 +7,56 @@
 #define UpdateTrackSelectorSprite target_021eadfc
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
 extern "C" {
 extern int gMusicEditTrack;
-extern u8 target_02207820[];
-void ToggleSoundSubPanel(void *, void *), UpdateTrackSelectorSprite(void *),
+extern MusicCallback target_02207820[]; /* member-function table */
+void ToggleSoundSubPanel(NoteEditor *, MusicWidget *), UpdateTrackSelectorSprite(NoteEditor *),
     UpdateAnimationTimer(void *),
     StartWidgetMotionDefault(void *, unsigned short, int, int, int, int);
 }
-struct Pair {
-  int x, y;
-};
+/* MusicWidget.motionFlags as bits: bit 0 is tested as a bitfield, since
+ * `(motionFlags & 1) == 0` compiles differently. */
 struct Flags {
   unsigned char active : 1;
   unsigned char unused : 7;
 };
 
-/* If bit 0 of editor +0x4b98 is clear: calls ToggleSoundSubPanel and, for a
- * melodic track, stores the position from target_02207820 +0x280 (y moved
- * up by 112) at editor +0x4bc8. If it is set and a melodic track is being
- * edited: starts two motions on each of three objects (editor +0x4b90,
- * +0x4d00, +0x4e70), the second by 70 - 13 * (editor +0x2b774), sets bit 0
- * of their byte +8 and updates the track selector sprite. */
-extern "C" void StartPanelScrollTracks(u8 *editor) {
-  u8 *first;
-  u8 *second;
-  u8 *third;
+/* While bit 0 of panelWidgets[0].motionFlags is clear (the sub panel is
+ * closed): calls ToggleSoundSubPanel and, for a melodic track, gives
+ * panelWidgets[0] table entry 80 as its callback5C. Otherwise, for a
+ * melodic track, slides panelWidgets[0], [2] and [1] to
+ * y = 70 - 13 * trackListShift, sets bit 0 of their motionFlags and
+ * updates the track selector sprite. */
+extern "C" void StartPanelScrollTracks(NoteEditor *editor) {
+  MusicWidget *first;
+  MusicWidget *second;
+  MusicWidget *third;
   short distance;
-  if (((Flags *)(editor + 0x4b98))->active == 0) {
+  if (((Flags *)&editor->panelWidgets[0].motionFlags)->active == 0) {
     ToggleSoundSubPanel(editor, 0);
-    if (gMusicEditTrack != 4) {
-      Pair pos = *(Pair *)(target_02207820 + 0x280);
-      pos.y -= 112;
-      *(int *)(editor + 0x4bc8) = pos.x;
-      *(int *)(editor + 0x4bcc) = pos.y;
+    if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
+      MusicCallback callback = target_02207820[80];
+      callback.word[1] -= 112;
+      editor->panelWidgets[0].callback5C = callback;
     }
-  } else if (gMusicEditTrack != 4) {
-    first = editor + 0x4B6C;
-    second = editor + 0x4E4C;
-    third = editor + 0x4CDC;
-    distance = 0x46 - ((*(int *)(editor + 0x2B774)) * 0xD);
-    UpdateAnimationTimer(first + 0x24);
-    UpdateAnimationTimer(second + 0x24);
-    UpdateAnimationTimer(third + 0x24);
-    StartWidgetMotionDefault((first + 0x24), 0U, -1, 0, 0, 4);
-    StartWidgetMotionDefault((first + 0x24), 8U, -1, 0, (int)distance, 0);
-    StartWidgetMotionDefault((second + 0x24), 0U, -1, 0, 0, 4);
-    StartWidgetMotionDefault((second + 0x24), 8U, -1, 0, (int)distance, 0);
-    StartWidgetMotionDefault((third + 0x24), 0U, -1, 0, 0, 4);
-    StartWidgetMotionDefault((third + 0x24), 8U, -1, 0, (int)distance, 0);
-    (*(u8 *)(first + 0x2C)) = (u8)(((*(u8 *)(first + 0x2C)) & ~1) | 1);
-    (*(u8 *)(second + 0x2C)) = (u8)(((*(u8 *)(second + 0x2C)) & ~1) | 1);
-    (*(u8 *)(third + 0x2C)) = (u8)(((*(u8 *)(third + 0x2C)) & ~1) | 1);
+  } else if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
+    first = &editor->panelWidgets[0];
+    second = &editor->panelWidgets[2];
+    third = &editor->panelWidgets[1];
+    distance = 70 - editor->trackListShift * 13;
+    UpdateAnimationTimer(first->motion);
+    UpdateAnimationTimer(second->motion);
+    UpdateAnimationTimer(third->motion);
+    StartWidgetMotionDefault(first->motion, 0U, -1, 0, 0, 4);
+    StartWidgetMotionDefault(first->motion, 8U, -1, 0, (int)distance, 0);
+    StartWidgetMotionDefault(second->motion, 0U, -1, 0, 0, 4);
+    StartWidgetMotionDefault(second->motion, 8U, -1, 0, (int)distance, 0);
+    StartWidgetMotionDefault(third->motion, 0U, -1, 0, 0, 4);
+    StartWidgetMotionDefault(third->motion, 8U, -1, 0, (int)distance, 0);
+    first->motionFlags = (u8)((first->motionFlags & ~1) | 1);
+    second->motionFlags = (u8)((second->motionFlags & ~1) | 1);
+    third->motionFlags = (u8)((third->motionFlags & ~1) | 1);
     UpdateTrackSelectorSprite(editor);
   }
 }

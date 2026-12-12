@@ -2,10 +2,15 @@
 #define UpdateGraphicsMenuObjects ov017_021f3ae8_usa_UpdateGraphicsMenuObjects
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gGraphicsEditObject target_021a2bcc
+#define gGraphicsEditAnimation target_021a2c8c
+#define gGraphicsEditFrame target_021a2c88
+#define gNoCallback target_020bfc00
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
 #define SetControlPositionAndRefresh target_0200ef44
-#define GetObjectAnimationByte15 target_020310a4
-#define GetObjectAnimationByte16 target_02031458
+#define gGraphicsEditTarget target_021a2c94
+#define GetObjectArtRate target_020310a4
+#define GetObjectArtFrameCount target_02031458
 #define SetAnimationIfChanged target_0200aa6c
 #define SetWidgetPosition target_0200e560
 /* NAMES END */
@@ -17,16 +22,16 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-extern s32 target_021a2c94;
-extern s32 target_021a2bcc;
-extern s32 target_021a2c8c;
-extern s32 target_021a2c88;
+extern s32 gGraphicsEditTarget;
+extern s32 gGraphicsEditObject;
+extern s32 gGraphicsEditAnimation;
+extern s32 gGraphicsEditFrame;
 extern u8 *target_021cb850;
 extern u32 target_02202600[];
-extern u32 target_020bfc00[];
+extern u32 gNoCallback[];
 void SetControlVisibility(void *obj, int visible);
-int GetObjectAnimationByte15(u8 *a, s32 b, s32 c);
-int GetObjectAnimationByte16(u8 *a, s32 b, s32 c);
+int GetObjectArtRate(u8 *a, s32 b, s32 c);
+int GetObjectArtFrameCount(u8 *a, s32 b, s32 c);
 void SetSpriteAnimationIndex(void *obj, s16 v);
 void SetAnimationIfChanged(void *obj, s16 v);
 void SetWidgetPosition(void *obj, s16 x, s16 y);
@@ -40,25 +45,25 @@ void SetControlPositionAndRefresh(void *obj, s16 x, s16 y);
 #define D90 FLD(self, 0x1cd90, s32)
 #define SETMODE(p) (FLD(p, 0x164, u16) = (u16)((FLD(p, 0x164, u16) & ~0xc00) | 0x800))
 #define CLRMODE(p) (FLD(p, 0x164, u16) = (u16)(FLD(p, 0x164, u16) & ~0xc00))
-#define CURSOBJ() (target_021cb850 + 0xb104 + target_021a2bcc * 0x88)
+#define CURSOBJ() (target_021cb850 + 0xb104 + gGraphicsEditObject * 0x88)
 
 extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
 {
     int i, n;
     s16 x, y;
 
-    if (!(FLD(self, 0x1cd9c, u8) == 0 && target_021a2c94 == 1)) {
+    if (!(FLD(self, 0x1cd9c, u8) == 0 && gGraphicsEditTarget == 1)) {
         SetControlVisibility(self + 0xef20, 0);
         return;
     }
     SetControlVisibility(self + 0xef20, 1);
-    n = GetObjectAnimationByte15(target_021cb850, target_021a2bcc, target_021a2c8c);
+    n = GetObjectArtRate(target_021cb850, gGraphicsEditObject, gGraphicsEditAnimation);
     SetSpriteAnimationIndex(self + 0x110e0, (s16)(n + 0xc5));
     FLD(self, 0x1110c, s32) = 0;
     SetControlVisibility(self + 0x11018, A9 == 0);
     SetControlVisibility(self + 0x11188, A8 != 0 && A9 == 0);
 
-    n = GetObjectAnimationByte16(target_021cb850, target_021a2bcc, target_021a2c8c);
+    n = GetObjectArtFrameCount(target_021cb850, gGraphicsEditObject, gGraphicsEditAnimation);
     for (i = 0; i < 4; i++) {
         u8 *o = self + 0x10a58 + i * 0x170;
         SetControlVisibility(o, A8 != 0 && A9 == 0);
@@ -67,7 +72,7 @@ extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
     for (i = 0; i < 4; i++) {
         u8 *o = self + 0x10498 + i * 0x170;
         int v;
-        if (i == target_021a2c88) v = 0x8c;
+        if (i == gGraphicsEditFrame) v = 0x8c;
         else if (i < n) v = 0x88;
         else v = 0x90;
         SetSpriteAnimationIndex(o + 0xc8, (s16)(i + v));
@@ -118,7 +123,7 @@ extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
         SetControlPositionAndRefresh(self + 0x11468, (s16)((s8)o[0x85] + 0x80), (s16)((s8)o[0x86] + 0x60));
         SETMODE(self + 0x115cc - 0x164);
     } else {
-        s32 g = target_021a2c88;
+        s32 g = gGraphicsEditFrame;
         x = (s16)((g % 2) * 100 + 0x58);
         y = (s16)((g / 2) * 0x46 + 0x3d);
         if (immediate) SetControlPositionAndRefresh(self + 0x11468, x, y);
@@ -132,8 +137,8 @@ extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
 
     if (A8 == 0 && A9 == 0) {
         for (i = 0; i < 4; i++) SetControlVisibility(self + 0xeff8 + i * 0xd8, 1);
-        FLD(self, 0xef7c, u32) = target_020bfc00[0];
-        FLD(self, 0xef80, u32) = target_020bfc00[1];
+        FLD(self, 0xef7c, u32) = gNoCallback[0];
+        FLD(self, 0xef80, u32) = gNoCallback[1];
     } else if (FLD(self, 0xef7c, s32) == 0) {
         FLD(self, 0xef2c, s32) = -0x8000;
         FLD(self, 0xef7c, u32) = target_02202600[0xa8 / 4];

@@ -1,57 +1,72 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectMixedRoundEntry ov020_021e7234_usa_SelectMixedRoundEntry
+#define SelectMixedRound ov020_021e7234_usa_SelectMixedRoundEntry
+#define ShuffleIndexes target_021e5384
 #define GetSaveRecordTableEntry target_0202a41c
-#define ClampInt_021e4fac target_021e4fac
-#define ShuffleIndexArray target_021e5384
+#define ClampInt target_021e4fac
 /* NAMES END */
 
-#include "src/guided_codegen/usa/ov020_round_list.h"
+#include "wwdiy/microgame_play.h"
+#include "wwdiy/save.h"
 extern "C" {
-extern u8 target_021a2d24[], target_01ffe200[];
-extern unsigned short target_021e76ec[];
-extern int target_020c0b70;
-int GetSaveRecordTableEntry(u8 *, int, int);
-void ClampInt_021e4fac(int *, int, int), ShuffleIndexArray(u8 *, int *, int);
+extern SaveManager gSaveManager;
+void ShuffleIndexes(RandomState *, int *order, int count);
+/* SaveRecord.groupSlots[kind][slot]: nonzero when the slot holds a creation. */
+int GetSaveRecordTableEntry(SaveManager *, int kind, int slot);
+void ClampInt(int *value, int min, int max);
 }
-extern "C" void SelectMixedRoundEntry(RoundList *list) {
-  int round = *(int *)(list->scene + 0x411f8);
-  int index = round % 13, cycle = round / 13;
+
+/* 13 games per cycle; the last is the boss game. */
+#define CYCLE_GAMES 13
+#define BOSS_INDEX 12
+#define TEMPO_MIN 120
+#define TEMPO_MAX 240
+
+/* Round selector of sets 18 and 20: all 90 built-in games and the games in
+ * the save's first 90 game slots, refilled and shuffled at the start and
+ * whenever round reaches a multiple of the count. Tempo as in
+ * SelectAllPresetRoundEntry: +10 bpm at the start of cycles 1-4 and +24
+ * later, +10 and the speed-up screen at games 4 and 8 of cycles 0-4, -20
+ * for the boss round (game 12), +4 for other games from cycle 5; within
+ * 120..240. The boss round plays boss game 90 + cycle % 5. */
+extern "C" void SelectMixedRound(PlayRoundList *list) {
+  int round = list->scene->gamesPlayed;
+  int index = round % CYCLE_GAMES, cycle = round / CYCLE_GAMES;
   if (round && index == 0) {
     if ((unsigned)(cycle - 1) <= 3)
-      target_020c0b70 += 10;
+      gPlayTempo += 10;
     else
-      target_020c0b70 += 24;
+      gPlayTempo += 24;
   } else if ((index == 4 || index == 8) && cycle <= 4) {
-    list->speedChanged = 1;
-    target_020c0b70 += 10;
-  } else if (index == 12) {
-    list->special = 1;
-    target_020c0b70 -= 20;
+    list->speedUp = 1;
+    gPlayTempo += 10;
+  } else if (index == BOSS_INDEX) {
+    list->boss = 1;
+    gPlayTempo -= 20;
   } else if (cycle >= 5)
-    target_020c0b70 += 4;
-  ClampInt_021e4fac(&target_020c0b70, 120, 240);
+    gPlayTempo += 4;
+  ClampInt(&gPlayTempo, TEMPO_MIN, TEMPO_MAX);
   if (round == 0 || (list->count && round % list->count == 0)) {
     list->count = 0;
-    for (int i = 0; i < 90; i++) {
-      list->entries[list->count].kind = 1;
+    for (int i = 0; i < PLAY_ROUND_BUILTIN_GAMES; i++) {
+      list->entries[list->count].kind = PLAY_ROUND_BUILTIN;
       list->entries[list->count++].id = i;
     }
-    for (int i = 0; i < 90; i++) {
-      if (GetSaveRecordTableEntry(target_021a2d24, 0, i)) {
-        list->entries[list->count].kind = 0;
+    for (int i = 0; i < PLAY_ROUND_BUILTIN_GAMES; i++) {
+      if (GetSaveRecordTableEntry(&gSaveManager, SAVE_KIND_GAME, i)) {
+        list->entries[list->count].kind = PLAY_ROUND_SAVED;
         list->entries[list->count++].id = i;
       }
     }
     for (int i = 0; i < list->count; i++)
       list->order[i] = i;
-    ShuffleIndexArray(target_01ffe200, list->order, list->count);
+    ShuffleIndexes(&gRandom, list->order, list->count);
   }
-  if (!list->special) {
+  if (!list->boss) {
     int n = round % list->count;
     list->selectedKind = list->entries[list->order[n]].kind;
     list->selectedId = list->entries[list->order[n]].id;
   } else {
-    list->selectedKind = 1;
-    list->selectedId = 90 + cycle % 5;
+    list->selectedKind = PLAY_ROUND_BUILTIN;
+    list->selectedId = PLAY_ROUND_BOSS_FIRST + cycle % 5;
   }
 }

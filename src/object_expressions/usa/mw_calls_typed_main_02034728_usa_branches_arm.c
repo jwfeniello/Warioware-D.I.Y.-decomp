@@ -1,70 +1,74 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ComputeMusicPlaybackPosition main_02034728_usa_branches
+#define SeekTempoTiming main_02034728_usa_branches
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/microgame_engine.h"
 typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-u16 _s32_div_f();
+/* Signed division (runtime helper): numerator / denominator. */
+s32 _s32_div_f();
 
-void ComputeMusicPlaybackPosition(void *arg0, s32 arg1) {
-    s32 temp_r0;
-    u16 temp_r0_2;
+/* Moves a tempo timing block by `elapsed` (20.12 ticks at 120 bpm, may be
+ * negative). Before the move it settles the step boundary already
+ * crossed: forward past the end of the step (MICROGAME_STEP_TIME, or with
+ * swing the long even and short odd steps) to the next step, backward
+ * below 0 to the previous one, setting stepReached; swingActive is
+ * reloaded from swing whenever the boundary from an odd step to the next
+ * even step is crossed, either way. Then both stepTime and position move
+ * by elapsed * bpm / 120. */
+void SeekTempoTiming(MicrogameTiming *timing, s32 elapsed) {
+    s32 time;
+    s32 delta;
 
-    M2C_FIELD(arg0, s8 *, 0x18) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0xC) & 1) {
-            temp_r0 = M2C_FIELD(arg0, s32 *, 0x10);
-            if (temp_r0 >= 0x5000) {
-                M2C_FIELD(arg0, s8 *, 0x18) = 1;
-                M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + 1);
-                M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) - 0x5000);
-                M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 4);
+    timing->stepReached = 0;
+    if (timing->swingActive != 0) {
+        if (timing->step & 1) {
+            time = timing->stepTime;
+            if (time >= TIMING_SWING_SHORT_STEP) {
+                timing->stepReached = 1;
+                timing->step = (s32) (timing->step + 1);
+                timing->stepTime = (s32) (timing->stepTime - TIMING_SWING_SHORT_STEP);
+                timing->swingActive = (s32) timing->swing;
             }
-            if ((arg1 < 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-                M2C_FIELD(arg0, s8 *, 0x18) = 1;
-                M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - 1);
-                M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 0xA000);
+            if ((elapsed < 0) && ((s32) timing->stepTime < 0)) {
+                timing->stepReached = 1;
+                timing->step = (s32) (timing->step - 1);
+                timing->stepTime = (s32) (timing->stepTime + TIMING_SWING_LONG_STEP);
             }
         } else {
-            temp_r0 = M2C_FIELD(arg0, s32 *, 0x10);
-            if (temp_r0 >= 0xA000) {
-                M2C_FIELD(arg0, s8 *, 0x18) = 1;
-                M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + 1);
-                M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) - 0xA000);
+            time = timing->stepTime;
+            if (time >= TIMING_SWING_LONG_STEP) {
+                timing->stepReached = 1;
+                timing->step = (s32) (timing->step + 1);
+                timing->stepTime = (s32) (timing->stepTime - TIMING_SWING_LONG_STEP);
             }
-            if ((arg1 < 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-                M2C_FIELD(arg0, s8 *, 0x18) = 1;
-                M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - 1);
-                M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 0x5000);
-                M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 4);
+            if ((elapsed < 0) && ((s32) timing->stepTime < 0)) {
+                timing->stepReached = 1;
+                timing->step = (s32) (timing->step - 1);
+                timing->stepTime = (s32) (timing->stepTime + TIMING_SWING_SHORT_STEP);
+                timing->swingActive = (s32) timing->swing;
             }
         }
     } else {
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x10) >= 0x7800) {
-            M2C_FIELD(arg0, s8 *, 0x18) = 1;
-            M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + 1);
-            M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) - 0x7800);
-            if (!(M2C_FIELD(arg0, s32 *, 0xC) & 1)) {
-                M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 4);
+        if ((s32) timing->stepTime >= MICROGAME_STEP_TIME) {
+            timing->stepReached = 1;
+            timing->step = (s32) (timing->step + 1);
+            timing->stepTime = (s32) (timing->stepTime - MICROGAME_STEP_TIME);
+            if (!(timing->step & 1)) {
+                timing->swingActive = (s32) timing->swing;
             }
         }
-        if ((arg1 < 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-            M2C_FIELD(arg0, s8 *, 0x18) = 1;
-            M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - 1);
-            M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 0x7800);
-            if (M2C_FIELD(arg0, s32 *, 0xC) & 1) {
-                M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 4);
+        if ((elapsed < 0) && ((s32) timing->stepTime < 0)) {
+            timing->stepReached = 1;
+            timing->step = (s32) (timing->step - 1);
+            timing->stepTime = (s32) (timing->stepTime + MICROGAME_STEP_TIME);
+            if (timing->step & 1) {
+                timing->swingActive = (s32) timing->swing;
             }
         }
     }
-    temp_r0_2 = _s32_div_f(arg1 * M2C_FIELD(arg0, s32 *, 8), 0x78);
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) + temp_r0_2);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + temp_r0_2);
+    delta = _s32_div_f(elapsed * timing->bpm, MICROGAME_TEMPO_BASE);
+    timing->position = (s32) (timing->position + delta);
+    timing->stepTime = (s32) (timing->stepTime + delta);
 }
-

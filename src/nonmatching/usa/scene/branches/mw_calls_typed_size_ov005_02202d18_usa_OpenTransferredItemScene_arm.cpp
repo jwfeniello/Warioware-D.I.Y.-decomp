@@ -1,38 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenTransferredItemScene ov005_02202d18_usa_OpenTransferredItemScene
 #define RequestSceneMode target_02002298
+#define gSaveManagerHigh target_021cad24
+#define gEditLock target_021a2c24
+#define gPlayTempo target_020c0b70
+#define gPlayMaxLives target_021a2c44
+#define gPlayGame target_021a2c54
+#define gPlayHighScores target_021a2c6c
+#define gPlayHighScoreCount target_021a2c70
+#define gPlaySet target_021a2c78
+#define gPlayRoundRule target_021a2c80
+#define gPlayList target_020c0b74
+#define gPlayListLength target_021a2cac
+#define gPlayMode target_021a2c38
 #define GetTransferBuffer_02202904 target_02202904
 #define DoNothing_02027bb4 target_02027bb4
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-extern u8 target_021cad24[], target_0219f010[], target_021a2b3c[];
-extern int target_021a2c24, target_020c0b70, target_021a2c44, target_021a2c54,
-    target_021a2c6c, target_021a2c70, target_021a2c78, target_021a2c80,
-    target_020c0b74, target_021a2cac, target_021a2c38;
+extern u8 gSaveManagerHigh[], target_0219f010[], target_021a2b3c[];
+extern int gEditLock, gPlayTempo, gPlayMaxLives, gPlayGame,
+    gPlayHighScores, gPlayHighScoreCount, gPlaySet, gPlayRoundRule,
+    gPlayList, gPlayListLength, gPlayMode;
 void *GetTransferBuffer_02202904(u8 *, int, int *);
 void DoNothing_02027bb4(), RequestSceneMode(void *, int);
 }
 
 extern "C" void OpenTransferredItemScene(u8 *s, int type) {
-  *(void **)(target_021cad24 + 0xb2c) = GetTransferBuffer_02202904(s, type, 0);
+  *(void **)(gSaveManagerHigh + 0xb2c) = GetTransferBuffer_02202904(s, type, 0);
   target_0219f010[0xd3] = 0;
   target_021a2b3c[5] |= 128;
-  target_021a2c24 = 5;
+  gEditLock = 5;
   switch (type) {
   case 0:
     DoNothing_02027bb4();
     RequestSceneMode(*(void **)(s + 16), 19);
-    target_020c0b70 = 120;
-    target_021a2c44 = 0;
-    target_021a2c54 = 0;
-    target_021a2c6c = 0;
-    target_021a2c70 = 0;
-    target_021a2c78 = 0;
-    target_021a2c80 = 0;
-    target_020c0b74 = 0;
-    target_021a2cac = 0;
-    target_021a2c38 = 7;
+    gPlayTempo = 120;
+    gPlayMaxLives = 0;
+    gPlayGame = 0;
+    gPlayHighScores = 0;
+    gPlayHighScoreCount = 0;
+    gPlaySet = 0;
+    gPlayRoundRule = 0;
+    gPlayList = 0;
+    gPlayListLength = 0;
+    gPlayMode = 7;
     break;
   case 1:
     RequestSceneMode(*(void **)(s + 16), 25);

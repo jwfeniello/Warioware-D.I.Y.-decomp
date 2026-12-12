@@ -3,14 +3,14 @@
 #define UpdatePreviewTempoAnimation ov013_021e1f64_usa_linear_expressions
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
-#define ComputeRecordTempoValue target_02031e90
+#define GetSongLengthSeconds target_02031e90
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
 
-extern u32 ComputeRecordTempoValue(u32);
+extern u32 GetSongLengthSeconds(u32);
 extern u64 _s32_div_f(u32, u32);
 extern u8 target_021cb850[];
 extern void SetSpriteAnimationIndex(u32, u32);
@@ -25,7 +25,7 @@ void UpdatePreviewTempoAnimation(void * arg0) {
     u64 result6;
     u64 result7;
     value0 = *(u32 *)(((u32)target_021cb850));
-    result1 = ComputeRecordTempoValue((value0 + 0x100));
+    result1 = GetSongLengthSeconds((value0 + 0x100));
     value2 = *(u32 *)(((u32)target_021cb850));
     value3 = *(u8 *)((value2 + 0x102));
     if ((value3 == 0)) {

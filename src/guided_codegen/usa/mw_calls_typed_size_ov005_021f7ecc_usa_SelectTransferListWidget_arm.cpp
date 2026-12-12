@@ -3,6 +3,7 @@
 #define RefreshTransferPanelEntrySprites target_02201b00
 #define RefreshTransferSlotActions target_021f8304
 #define DrawTransferEntryStatusText target_021f84b0
+#define gNoCallback target_020bfc00
 #define SetTransferPanelCallback target_021fbcd8
 #define StartTransferPromptAnimation target_02202800
 /* NAMES END */
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 struct Screen;
 typedef void (Screen::*Callback)();
 extern "C" {
-extern Callback target_020bfc00, target_02204fa0[], target_02205468;
+extern Callback gNoCallback, target_02204fa0[], target_02205468;
 extern int target_021a2b84;
 void SetTransferPanelCallback(u8 *, Callback, int), StartTransferPromptAnimation(u8 *, Callback),
     RefreshTransferPanelEntrySprites(u8 *, u8 *, Callback), RefreshTransferSlotActions(u8 *),

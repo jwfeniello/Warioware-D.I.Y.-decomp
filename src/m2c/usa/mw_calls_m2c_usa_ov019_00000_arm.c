@@ -2,32 +2,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshEditorModePanelA ov019_021e583c_usa_m2c
 #define CallWithFlagFalse ov019_021e330c_usa_m2c
-#define FadeInScreen_021e0738 ov019_021e0738_usa_m2c
-#define FadeOutScreen_021e0710 ov019_021e0710_usa_m2c
+#define SlideEditorTopBarIn ov019_021e0738_usa_m2c
+#define SlideEditorTopBarOut ov019_021e0710_usa_m2c
 #define ExitEditorSceneAndCommitSave_021e031c ov019_021e031c_usa_m2c
 #define RefreshEditorModePanelB ov019_021e5f58_usa_m2c
 #define CallSceneManagerFunc0202fee4_021e029c ov019_021e029c_usa_m2c
-#define ProcessField53138 ov019_021e023c_usa_m2c
+#define SetEditorPreviewRandomSequence ov019_021e023c_usa_m2c
 #define CallSceneManagerFunc02030260 ov019_021e0250_usa_m2c
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
+#define gSaveManager target_021a2d24
+#define SetRandomSequence target_01ff8178
 #define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define DrawMenuRowMessages_021f6a54 target_021f6a54
-#define DrawMenuRowMessages_021f7188 target_021f7188
+#define CopyRecordBlockE5B9 target_0202fee4
+#define CopyMicrogameObjectNames target_02030260
+#define SetEditorPanelInputDisabled target_021e31d0
+#define DrawObjectRuleList target_021f6a54
+#define DrawWinConditionGroupList target_021f7188
 #define LoadEditorModePanelTilemapA target_021f7d38
 #define LoadEditorMenuRowsTilemap target_021f84ec
 #define RefreshObjectSlotEditButtons target_021fab54
 #define RefreshEditorRecordButtons target_021fae68
-#define RefreshEditorSlotButtons target_021fccf0
+#define RefreshWinGroupToolbar target_021fccf0
 #define RefreshEditorListEntryButtons target_021fd060
-#define SetPairAndClear target_01ff8178
 #define SetWidgetByteA94IfPrimary target_0202a4ec
 #define CommitSaveWithWorkerSync target_0202c25c
-#define CopyRecordBlockE5B9 target_0202fee4
-#define CopyMicrogameObjectNames target_02030260
 #define CallInitializeScenePromptControls target_0203566c
 #define SceneInit_021e078c target_021e078c
-#define SetEditorPanelInputDisabled target_021e31d0
 #define PrepareLessonTemplateRules target_0220672c
+#define gSaveManagerHigh target_021cad24
+#define gEditLock target_021a2c24
 #define GetMenuSlotStateSecondary target_0202a4fc
 /* NAMES END */
 typedef int s32;
@@ -35,7 +38,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 
- SetPairAndClear();
+ SetRandomSequence();
  MoveWidgetToAbsolutePositionAlt();
  SetWidgetByteA94IfPrimary();
  CommitSaveWithWorkerSync();
@@ -47,19 +50,19 @@ typedef s32 M2C_UNK;
  target_021f1b0c();
  target_021f33e4();
  LoadEditorPanelTiles_Surface25A0();
- DrawMenuRowMessages_021f6a54();
- DrawMenuRowMessages_021f7188();
+ DrawObjectRuleList();
+ DrawWinConditionGroupList();
  LoadEditorModePanelTilemapA();
  LoadEditorMenuRowsTilemap();
  RefreshObjectSlotEditButtons();
  RefreshEditorRecordButtons();
- RefreshEditorSlotButtons();
+ RefreshWinGroupToolbar();
  RefreshEditorListEntryButtons();
  PrepareLessonTemplateRules();
-extern M2C_UNK target_021a2d24;
+extern M2C_UNK gSaveManager;
 extern M2C_UNK target_021b5d24;
-extern M2C_UNK target_021cad24;
-extern s32 target_021a2c24;   /* EDIT_SESSION_LESSON while a lesson runs */
+extern M2C_UNK gSaveManagerHigh;
+extern s32 gEditLock;   /* EDIT_SESSION_LESSON while a lesson runs */
 extern s32 target_021c5d24;
 extern u8 target_021a2b70;
 s32 GetMenuSlotStateSecondary();
@@ -75,7 +78,7 @@ void RefreshEditorModePanelA(MicrogameEditor *editor) {
 
     switch (editor->state.current) {
     case EDITOR_OBJECT_RULE:
-        DrawMenuRowMessages_021f6a54();
+        DrawObjectRuleList();
         LoadEditorModePanelTilemapA(editor);
         RefreshObjectSlotEditButtons(editor);
         break;
@@ -89,9 +92,9 @@ void RefreshEditorModePanelA(MicrogameEditor *editor) {
         RefreshEditorRecordButtons(editor);
         break;
     case EDITOR_WIN_GROUP:
-        DrawMenuRowMessages_021f7188();
+        DrawWinConditionGroupList();
         LoadEditorMenuRowsTilemap(editor);
-        RefreshEditorSlotButtons(editor);
+        RefreshWinGroupToolbar(editor);
         break;
     case EDITOR_WIN_CONDITION:
         scroll = editor->listScroll;
@@ -112,12 +115,12 @@ void CallWithFlagFalse(MicrogameEditor *editor) {
 }
 
 /* Slides the top bar down to y 0 over 8 frames. */
-void FadeInScreen_021e0738(MicrogameEditor *editor) {
+void SlideEditorTopBarIn(MicrogameEditor *editor) {
     MoveWidgetToAbsolutePositionAlt(&editor->topBar, 0, 0, 8, 4);
 }
 
 /* Slides the top bar up to y -32 over 8 frames. */
-void FadeOutScreen_021e0710(MicrogameEditor *editor) {
+void SlideEditorTopBarOut(MicrogameEditor *editor) {
     MoveWidgetToAbsolutePositionAlt(&editor->topBar, 0, -0x20, 8, 4);
 }
 
@@ -128,13 +131,13 @@ void ExitEditorSceneAndCommitSave_021e031c(MicrogameEditor *editor) {
     s32 slot;
 
     CallInitializeScenePromptControls();
-    if (target_021a2c24 == EDIT_SESSION_LESSON) {
+    if (gEditLock == EDIT_SESSION_LESSON) {
         target_021a2b70 = 1;
         PrepareLessonTemplateRules(editor);
-        slot = *(s32 *)((u8 *)&target_021cad24 + 0xB54);
-        if (GetMenuSlotStateSecondary(&target_021a2d24, 0, slot) == 1) {
-            SetWidgetByteA94IfPrimary(&target_021a2d24, 0, slot, 2);
-            CommitSaveWithWorkerSync(&target_021a2d24);
+        slot = *(s32 *)((u8 *)&gSaveManagerHigh + 0xB54);
+        if (GetMenuSlotStateSecondary(&gSaveManager, 0, slot) == 1) {
+            SetWidgetByteA94IfPrimary(&gSaveManager, 0, slot, 2);
+            CommitSaveWithWorkerSync(&gSaveManager);
         }
     }
     SceneInit_021e078c(editor);
@@ -147,7 +150,7 @@ void RefreshEditorModePanelB(MicrogameEditor *editor) {
 
     switch (editor->state.current) {
     case EDITOR_OBJECT_RULE:
-        DrawMenuRowMessages_021f6a54();
+        DrawObjectRuleList();
         LoadEditorModePanelTilemapA(editor);
         RefreshObjectSlotEditButtons(editor);
         break;
@@ -161,9 +164,9 @@ void RefreshEditorModePanelB(MicrogameEditor *editor) {
         RefreshEditorRecordButtons(editor);
         break;
     case EDITOR_WIN_GROUP:
-        DrawMenuRowMessages_021f7188();
+        DrawWinConditionGroupList();
         LoadEditorMenuRowsTilemap(editor);
-        RefreshEditorSlotButtons(editor);
+        RefreshWinGroupToolbar(editor);
         break;
     case EDITOR_WIN_CONDITION:
         scroll = editor->listScroll;
@@ -185,10 +188,10 @@ void CallSceneManagerFunc0202fee4_021e029c(void) {
 }
 
 /* Gives the preview's random generator a fixed sequence:
- * SetPairAndClear(&editor->runtime.random, sequence, count) stores the
+ * SetRandomSequence(&editor->runtime.random, sequence, count) stores the
  * sequence and its length and restarts it. */
-void ProcessField53138(MicrogameEditor *editor, unsigned *sequence, int count) {
-    SetPairAndClear(&editor->runtime.random, sequence, count);
+void SetEditorPreviewRandomSequence(MicrogameEditor *editor, unsigned *sequence, int count) {
+    SetRandomSequence(&editor->runtime.random, sequence, count);
 }
 
 /* CopyMicrogameObjectNames(&data_021b5d24, data_021c5d24). */

@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowGraphicsMainModeControls ov017_021ef5c4_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
 #define SetControlVisibility target_0200ea20
+#define gGraphicsEditColor target_021a2b78
 #define SetEntryAnimation target_02011960
 #define SelectNodeEntry target_02011cc8
 #define RefreshGraphicsCanvasControls target_021ef030
@@ -13,7 +14,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
-extern s16 target_021a2b78; /* colour, probably */
+extern s16 gGraphicsEditColor; /* colour, probably */
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 void SelectNodeEntry(void *, s16);
@@ -48,10 +49,10 @@ void ShowGraphicsMainModeControls(GraphicsEditor *editor) {
     GRAPHICS_SET_ACTIVE(&editor->toolButtons[3].widget, editor->subEditLarge);
     GRAPHICS_SET_ACTIVE(&editor->toolButtons[7].widget, editor->subEditLarge);
     SetControlVisibility(&editor->frameList, 0);
-    SelectNodeEntry(&editor->colorGroup, target_021a2b78);
-    SetControlVisibility(&editor->widgets1C380[0], 1);
-    SetEntryAnimation(&editor->widgetsD8B8[7], 0, (s32) editor->subEditLarge);
-    SetControlVisibility(&editor->widgetsD8B8[7], 1);
-    SetControlVisibility(&editor->widgetsD8B8[6], 0);
-    SetControlVisibility(&editor->listEF20, 0);
+    SelectNodeEntry(&editor->colorGroup, gGraphicsEditColor);
+    SetControlVisibility(&editor->toolCursors[0], 1);
+    SetEntryAnimation(&editor->toolPanel[7], 0, (s32) editor->subEditLarge);
+    SetControlVisibility(&editor->toolPanel[7], 1);
+    SetControlVisibility(&editor->toolPanel[6], 0);
+    SetControlVisibility(&editor->playerList, 0);
 }

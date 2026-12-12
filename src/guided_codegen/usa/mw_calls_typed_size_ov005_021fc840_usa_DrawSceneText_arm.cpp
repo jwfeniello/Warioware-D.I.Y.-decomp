@@ -3,14 +3,16 @@
 #define NNSi_G2dGetTextDirection target_02037360
 #define HandleResourceChunk1A target_0200b8a0
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
+#define gFont target_021a0a38
 #define GetSpriteTileNumber target_0200aa84
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
-#define SetRect_0203734c target_0203734c
+#define NNS_G2dTextCanvasInit target_0203734c
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
 #define GetUtf8SequenceLength target_020011ec
 #define NNSi_G2dFontGetTextWidth target_0208a1cc
 #define gMessageBank target_021a2760
+#define gBgLayers target_021a0ad0
 #define NNSi_G2dTextCanvasDrawString target_0208b5ac
 #define GetMessageString target_0200c3cc
 #define FindTransferTextLine target_021de820
@@ -22,10 +24,10 @@ struct Direction {
 };
 #include "src/guided_codegen/usa/prompt_char_canvas.h"
 extern "C" {
-extern u8 target_021a0a38[];
+extern u8 gFont[];
 int GetSpriteTileNumber(u8 *);
 void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
-void SetRect_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
+void NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
 Direction NNSi_G2dGetTextDirection(void *);
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
 int GetUtf8SequenceLength(const char *);
@@ -36,12 +38,12 @@ struct TextExtent {
   int width, height;
 };
 extern "C" {
-extern u8 HandleResourceChunk1A[], gMessageBank[], target_021a0ad0[],
+extern u8 HandleResourceChunk1A[], gMessageBank[], gBgLayers[],
     *target_021a2b90;
 void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, u8 *, void *,
                      Direction);
 void NNSi_G2dTextCanvasDrawString(TextCanvas *, int, int, int, const char *, int, Direction);
-void CopyTilesWithDefault(u8 *, int, int);
+void QueueCanvasToVram(u8 *, int, int);
 const char *GetMessageString(u8 *, int), *FindTransferTextLine(u8 *, int, int);
 TextExtent DrawTextWithRect(TextCanvas *, const char *);
 }
@@ -55,5 +57,5 @@ extern "C" void DrawSceneText_021fc840(u8 *scene, const char *text) {
     NNSi_G2dTextCanvasDrawTaggedText((TextCanvas *)(scene + 0x28c68), 11, 4, 1, text,
                     HandleResourceChunk1A, 0,
                     NNSi_G2dGetTextDirection(*(void **)(scene + 0x28c6c)));
-  CopyTilesWithDefault(scene + 0x28c28, 23, 0x7c00);
+  QueueCanvasToVram(scene + 0x28c28, 23, 0x7c00);
 }

@@ -5,71 +5,78 @@
 #define GetEntryAt target_0201168c
 #define DynamicCast target_020b6384
 #define SetControlVisibility target_0200ea20
-#define LightenPaletteColors target_02007c60
-#define LoadPaletteData target_02007a08
 /* NAMES END */
-typedef unsigned char u8;
-struct PaletteSlot {
-  int flags;
-  void *colors;
-  int size;
-};
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/microgame_play.h"
 extern "C" {
-extern PaletteSlot target_021a0a6c[];
+// GetSpriteShapeSizeIndex turns VRAM target flags into a gPalettes index.
 int GetSpriteShapeSizeIndex(int);
-void LoadPaletteResourceAt(PaletteSlot *, int, u8 *),
-    LightenPaletteColors(PaletteSlot *, int, int, u8 *, int),
-    LoadPaletteData(PaletteSlot *, int, void *, int, int);
+// (palette, byte offset, palette resource)
+void LoadPaletteResourceAt(PaletteBuffer *, int, u8 *);
 }
 extern "C" {
+// RTTI of the list entry type and of the particle widget type.
 extern u8 target_020c0544[], target_020c0588[];
 void SetControlVisibility(u8 *, int);
 u8 *GetEntryAt(u8 *, unsigned),
     *DynamicCast(u8 *, const void *, const void *, int);
 }
 
+// The widget list's entry count (+0xcc); a particle widget's step per
+// frame (+0x30, 20.12) and flags (+0x20; bit 4 set while it moves).
+#define LIST_COUNT 0xcc
+#define PARTICLE_STEP 0x30
+#define PARTICLE_FLAGS 0x20
+#define PARTICLE_MOVING 16
+#define PALETTE_ROW_BYTES 32
+
+// Display slot 18 (effect), for an effect action (enum EffectMode):
+// 0 starts the flash, 1 the shake (UpdateSceneFlashAndShake runs both), 2
+// shows the particles moving at the tempo, 3 freezes: the particles stop
+// and the main screen's BG and OBJ palette rows become the negative
+// palette. Nothing happens once frozen.
 extern "C" void
-StartMicrogameSceneEffect(u8 *scene, int effect, int rate) {
-  if (scene[0x10e4])
+StartMicrogameSceneEffect(MicrogameDisplay *display, int effect, int tempo) {
+  if (display->frozen)
     return;
   switch (effect) {
-  case 0:
-    *(int *)(scene + 0x10d8) = 65536;
+  case EFFECT_0:
+    display->flashTime = DISPLAY_FLASH_TIME;
     break;
-  case 1:
-    *(int *)(scene + 0x10dc) = 30 << 12;
+  case EFFECT_1:
+    display->shakeTime = DISPLAY_SHAKE_TIME;
     break;
-  case 2:
-    if ((*(u8 **)(scene + 0x10e0))) {
-      SetControlVisibility((*(u8 **)(scene + 0x10e0)), 1);
+  case EFFECT_ONCE:
+    if (display->particles) {
+      SetControlVisibility(display->particles, 1);
       int i = 0;
-      int step = (rate << 12) / 120;
-      for (; i < *(unsigned *)((*(u8 **)(scene + 0x10e0)) + 0xcc); i++) {
-        u8 *object = GetEntryAt((*(u8 **)(scene + 0x10e0)), i);
-        if (object)
-          object =
-              DynamicCast(object, target_020c0544, target_020c0588, -1);
-        *(int *)(object + 0x30) = step;
-        object[0x20] |= 16;
+      int step = (tempo << MICROGAME_FIXED_SHIFT) / MICROGAME_TEMPO_BASE;
+      for (; i < *(unsigned *)(display->particles + LIST_COUNT); i++) {
+        u8 *particle = GetEntryAt(display->particles, i);
+        if (particle)
+          particle =
+              DynamicCast(particle, target_020c0544, target_020c0588, -1);
+        *(int *)(particle + PARTICLE_STEP) = step;
+        particle[PARTICLE_FLAGS] |= PARTICLE_MOVING;
       }
     }
     break;
-  case 3:
-    scene[0x10e4] = 1;
-    if ((*(u8 **)(scene + 0x10e0))) {
-      for (unsigned i = 0; i < *(unsigned *)((*(u8 **)(scene + 0x10e0)) + 0xcc);
+  case EFFECT_FREEZE:
+    display->frozen = 1;
+    if (display->particles) {
+      for (unsigned i = 0; i < *(unsigned *)(display->particles + LIST_COUNT);
            i++) {
-        u8 *object = GetEntryAt((*(u8 **)(scene + 0x10e0)), i);
-        if (object)
-          object =
-              DynamicCast(object, target_020c0544, target_020c0588, -1);
-        object[0x20] &= ~16;
+        u8 *particle = GetEntryAt(display->particles, i);
+        if (particle)
+          particle =
+              DynamicCast(particle, target_020c0544, target_020c0588, -1);
+        particle[PARTICLE_FLAGS] &= ~PARTICLE_MOVING;
       }
     }
-    LoadPaletteResourceAt(&target_021a0a6c[GetSpriteShapeSizeIndex(20)],
-                    *(int *)(scene + 16) * 32, scene + 4236);
-    LoadPaletteResourceAt(&target_021a0a6c[GetSpriteShapeSizeIndex(24)],
-                    *(int *)(scene + 20) * 32, scene + 4236);
+    LoadPaletteResourceAt(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG)],
+                          display->bgPalette * PALETTE_ROW_BYTES, display->negativePalette);
+    LoadPaletteResourceAt(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ)],
+                          display->objPalette * PALETTE_ROW_BYTES, display->negativePalette);
     break;
   }
 }

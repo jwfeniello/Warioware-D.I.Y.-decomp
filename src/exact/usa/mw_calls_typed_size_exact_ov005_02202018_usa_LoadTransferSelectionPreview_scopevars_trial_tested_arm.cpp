@@ -1,12 +1,13 @@
 ﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadTransferSelectionPreview ov005_02202018_usa_LoadTransferSelectionPreview_v0
 #define GetTransferRecordData target_021f5bb4
+#define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define DispatchByModeType target_02041238
 #define StartWidgetFadeOutAnimation target_02042694
 /* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;extern "C"{extern u8* target_021a2bb8;extern u8 target_021a5d24[];extern MemberCallbackRecord target_020bfc00;u8* GetTransferRecordData(u8*,int);void SetControlVisibility(u8*,int),DispatchByModeType(u8*,int,u8*,int,int),StartWidgetFadeOutAnimation(u8*);}
+typedef unsigned char u8;extern "C"{extern u8* target_021a2bb8;extern u8 target_021a5d24[];extern MemberCallbackRecord gNoCallback;u8* GetTransferRecordData(u8*,int);void SetControlVisibility(u8*,int),DispatchByModeType(u8*,int,u8*,int,int),StartWidgetFadeOutAnimation(u8*);}
 
 extern "C" void LoadTransferSelectionPreview(u8 *s) {
     u8 *alternate; int kind; int flag; int mode; u8 *third; int empty; u8 *selected; int index; u8 *first, *second;
@@ -15,7 +16,7 @@ extern "C" void LoadTransferSelectionPreview(u8 *s) {
     kind = *(int *)(s + 0x28e30);
     flag = s[0x28e38];
     SetControlVisibility(s + 0x22bdc, 1);
-    *(MemberCallbackRecord *)(s + 0x22e90) = target_020bfc00;
+    *(MemberCallbackRecord *)(s + 0x22e90) = gNoCallback;
     int type = *(int *)(s + 0x28e3c);
     if (type == 3) {
         first = GetTransferRecordData(s, *(int *)(s + 0x28e34));

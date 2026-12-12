@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PlaySoundEffectFromField1180 main_0203411c_usa_m2c_consensus_sweep_sp2p4_byte
-#define PlaySoundEffectFromField1182 main_02034144_usa_m2c_consensus_sweep_sp2p4_byte
+#define PlayMicrogameWonSound main_0203411c_usa_m2c_consensus_sweep_sp2p4_byte
+#define PlayMicrogameLostSound main_02034144_usa_m2c_consensus_sweep_sp2p4_byte
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned int u32;
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 
 void PlaySoundEffect(void *, s32);
 
-void PlaySoundEffectFromField1180(void *arg0) {
+void PlayMicrogameWonSound(void *arg0) {
     s16 temp_r1;
 
     temp_r1 = M2C_FIELD(arg0, s16 *, 0x1180);
@@ -22,7 +22,7 @@ void PlaySoundEffectFromField1180(void *arg0) {
     PlaySoundEffect(((void *)arg0) + 0x10D0, (s32) temp_r1);
 }
 
-void PlaySoundEffectFromField1182(void *arg0) {
+void PlayMicrogameLostSound(void *arg0) {
     s16 temp_r1;
 
     temp_r1 = M2C_FIELD(arg0, s16 *, 0x1182);

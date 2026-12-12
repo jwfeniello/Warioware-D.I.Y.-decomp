@@ -3,8 +3,8 @@
 #define SaveSongUndoSnapshot ov018_021f4584_usa_m2c_records_members_sweep_sp2p4_byte
 #define SaveSongUndoSnapshotNoAnim ov018_021f4620_usa_m2c_records_members_sweep_sp2p4_natural
 #define SaveSongUndoSnapshotFromSource ov018_021f46b4_usa_m2c_records_members_sweep_sp2p4_byte
-#define gMusicSong target_021a2c1c
 #define MemCopyAsm target_020956d8
+#define gMusicSong target_021a2c1c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define UpdateAnimationTimer target_0200d814
 /* NAMES END */

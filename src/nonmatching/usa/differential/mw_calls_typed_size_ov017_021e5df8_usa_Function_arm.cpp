@@ -1,16 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplySpriteOnce target_02005bbc
+#define PlaySoundOnce target_02005bbc
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
 #define StartSlideInVertical target_0200f5a4
+#define gGraphicsEditFrame target_021a2c88
 #define BlitCanvasBrush target_0201308c
 #define SwapWords_021e5de4 target_021e5de4
 #define Abs_020a7c48 target_020a7c48
-#define CheckGraphicsToolRestriction target_021f5f7c
+#define IsGraphicsEditLocked target_021f5f7c
 #define SnapSelectionRect target_021f6358
 #define SaveCanvasUndoSnapshot target_021f1a80
-#define PlayGraphicsEditorChangeSound target_021f3434
-#define GetGraphicsToolPaletteOffset target_021f5de8
+#define UpdateUndoButton target_021f3434
+#define GetCanvasClearColor target_021f5de8
 #define SampleCanvasBrush target_0201318c
 #define ComputeAbsDistanceStep target_02013630
 #define SetLineEndpoints_020138d0 target_020138d0
@@ -32,11 +33,11 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-int CheckGraphicsToolRestriction(u8 *o);
+int IsGraphicsEditLocked(u8 *o);
 void SnapSelectionRect(u8 *o);
 void SaveCanvasUndoSnapshot(u8 *o);
-void PlayGraphicsEditorChangeSound(u8 *o);
-int GetGraphicsToolPaletteOffset(u8 *o);
+void UpdateUndoButton(u8 *o);
+int GetCanvasClearColor(u8 *o);
 void BlitCanvasBrush(u8 *c, s32 x, s32 y);
 void SampleCanvasBrush(u8 *c, s32 x, s32 y, u8 *p);
 void ComputeAbsDistanceStep(u8 *c, s32 a, s32 b, s32 d, s32 e, int f);
@@ -48,7 +49,7 @@ void InitAlternateCanvasShapeBounds(u8 *c, s32 a, s32 b, s32 d, s32 e);
 void CopyCanvasLayerBuffer(u8 *a, u8 *b);
 void PlaySoundEffect(u8 *a, int b);
 void StopSoundHandle_02005be0(u8 *a, int b);
-void ApplySpriteOnce(u8 *a, int b);
+void PlaySoundOnce(u8 *a, int b);
 void SetControlVisibility(u8 *a, int b);
 void StartSlideInVertical(u8 *a, int b);
 void SwapWords_021e5de4(s32 *a, s32 *b);
@@ -58,7 +59,7 @@ void ClearFieldAndResetCastSprite_021ea334(u8 *o, u8 *p);
 void ClearFieldAndResetCastSprite_021ea418(u8 *o, u8 *p);
 void ClearFieldAndResetCastSprite_021ea4f8(u8 *o, u8 *p);
 
-extern s32 target_021a2c88;
+extern s32 gGraphicsEditFrame;
 extern u8 target_02202600[];
 extern u8 target_021ff8c8[];
 }
@@ -72,7 +73,7 @@ extern u8 target_021ff8c8[];
 #define Y0 O32(0x1dda4)
 #define X1 O32(0x1dda8)
 #define Y1 O32(0x1ddac)
-#define CUR (o + 0x1ce40 + (target_021a2c88 << 8) + (O32(0x1dd40) << 7))
+#define CUR (o + 0x1ce40 + (gGraphicsEditFrame << 8) + (O32(0x1dd40) << 7))
 #define POS(off)                                                              \
     O32(0x94) = T32(off);                                                     \
     O32(0x98) = T32((off) + 4) - 0x70;                                        \
@@ -82,7 +83,7 @@ extern u8 target_021ff8c8[];
 extern "C" void ov017_021e5df8_usa_Function(u8 *o)
 {
     s32 st;
-    if (CheckGraphicsToolRestriction(o) != 0)
+    if (IsGraphicsEditLocked(o) != 0)
         return;
     O8(0x1cda0) = 1;
     SnapSelectionRect(o);
@@ -112,7 +113,7 @@ extern "C" void ov017_021e5df8_usa_Function(u8 *o)
         O8(0x1cda1) = 1;
         ComputeAbsDistanceStep(CUR, X0, Y0, X1, Y1, STATE == 8 ? 0 : 1);
         POS(0x298);
-        ApplySpriteOnce(o + 0x2b6c, STATE + 0xab);
+        PlaySoundOnce(o + 0x2b6c, STATE + 0xab);
         break;
     case 11:
     case 12: {
@@ -135,14 +136,14 @@ extern "C" void ov017_021e5df8_usa_Function(u8 *o)
         }
         SetLineEndpoints_020138d0(CUR, X0 + ax, Y0 + ay, X1 + bx, Y1 + b);
         POS(0x290);
-        ApplySpriteOnce(o + 0x2b6c, STATE + 0xa8);
+        PlaySoundOnce(o + 0x2b6c, STATE + 0xa8);
         break;
     }
     case 13:
         O8(0x1cda1) = 1;
         SetLineEndpoints_02013ae8(CUR, X0, Y0, X1, Y1);
         POS(0x288);
-        ApplySpriteOnce(o + 0x2b6c, 0xa6);
+        PlaySoundOnce(o + 0x2b6c, 0xa6);
         break;
     case 14:
     case 15:
@@ -153,19 +154,19 @@ extern "C" void ov017_021e5df8_usa_Function(u8 *o)
         } else {
             POS(0x278);
         }
-        ApplySpriteOnce(o + 0x2b6c, STATE + 0xa5);
+        PlaySoundOnce(o + 0x2b6c, STATE + 0xa5);
         break;
     case 16:
         O8(0x1cda1) = 1;
         InitAlternateCanvasShapeBounds(CUR, X0, Y0, X1, Y1);
         POS(0x270);
-        ApplySpriteOnce(o + 0x2b6c, 0xa6);
+        PlaySoundOnce(o + 0x2b6c, 0xa6);
         break;
     }
 
     st = STATE;
     if ((st >= 1 && st <= 3) || (st >= 17 && st <= 19))
-        PlayGraphicsEditorChangeSound(o);
+        UpdateUndoButton(o);
 
     switch (STATE) {
     case 4: {
@@ -194,16 +195,16 @@ extern "C" void ov017_021e5df8_usa_Function(u8 *o)
         O8(0x9c44) &= ~1;
         O8(0x90c4) &= ~1;
         O8(0x93a4) &= ~1;
-        O32(0x1cdac) = target_021a2c88;
+        O32(0x1cdac) = gGraphicsEditFrame;
         for (i = 0; i < 4; i++)
             CopyCanvasLayerBuffer(o + 0x1d6c0 + (i << 7), o + 0x1ce40 + (i << 8) + (O32(0x1dd40) << 7));
-        O32(0x1ddb0) = target_021a2c88;
+        O32(0x1ddb0) = gGraphicsEditFrame;
         O32(0x1ddb4) = X0;
         O32(0x1ddb8) = Y0;
         O32(0x1ddbc) = X1;
         O32(0x1ddc0) = Y1;
         if (*(s16 *)(o + 0x5a26) == 1) {
-            int r = GetGraphicsToolPaletteOffset(o);
+            int r = GetCanvasClearColor(o);
             FillCanvasRectangle(CUR, X0, Y0, X1, Y1, r);
         }
         break;

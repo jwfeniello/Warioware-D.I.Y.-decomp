@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LayoutCreationModePanels ov012_021e9324_usa_pair_copies
 #define SetControlVisibility target_0200ea20
+#define gNoCallback target_020bfc00
 #define SetEntryAnimation target_02011960
 #define MoveControlToControl target_0200ef78
 #define MoveSpriteToObjectPos target_0200f144
@@ -62,7 +63,7 @@ struct Data_func_ov012_021e9324_arg0 {
     u8 padding_183a8[25724];
     u32 field_1e824;
 };
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern s32 target_021a2bd4;
 typedef struct { u32 first, second; } RecoveredPair;
 void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
@@ -107,8 +108,8 @@ void LayoutCreationModePanels(struct Data_func_ov012_021e9324_arg0 *arg0, s32 ar
         AnimateCreationModePanels((struct Data_func_ov012_021e2da4_arg0 *) arg0);
         return;
     }
-    *(RecoveredPair *)&arg0->field_183a0 = *(const RecoveredPair *)&target_020bfc00;
-    *(RecoveredPair *)&arg0->field_18348 = *(const RecoveredPair *)&target_020bfc00;
+    *(RecoveredPair *)&arg0->field_183a0 = *(const RecoveredPair *)&gNoCallback;
+    *(RecoveredPair *)&arg0->field_18348 = *(const RecoveredPair *)&gNoCallback;
     SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x64] + 0x18C00), 0);
     SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x8C] + 0x1A800), 0);
 }

@@ -15,6 +15,9 @@
 #define DrawOrientedTaggedText target_0200bf04
 #define MeasureTextLine target_0200b678
 #define SelectMessageEntry target_02044bc4
+#define gTouchInput target_020c97d8
+#define gKeyInput target_020c975c
+#define gFont target_021a0a38
 /* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -40,9 +43,9 @@ extern "C" void DrawOrientedTaggedText(void *, int, int, int, s8 *, void (*)(voi
 extern "C" int MeasureTextLine(void *, int, s8 *, int);
 extern "C" void SelectMessageEntry(u8 *, int);
 extern "C" void UploadSpriteFrame(u8 *, int, int);
-extern "C" u8 target_020c97d8[];
-extern "C" u8 target_020c975c[];
-extern "C" u8 target_021a0a38[];
+extern "C" u8 gTouchInput[];
+extern "C" u8 gKeyInput[];
+extern "C" u8 gFont[];
 extern "C" s16 target_020b80f0[];
 
 struct Flags {
@@ -111,7 +114,7 @@ extern "C" void UpdateMessageTextPanel(Self *self) {
       return;
     }
   }
-  if (GetInputStateByte810(target_020c97d8) != 0 || (I32(target_020c975c, 4) & 1)) {
+  if (GetInputStateByte810(gTouchInput) != 0 || (I32(gKeyInput, 4) & 1)) {
     if (!self->fl.b4) {
       self->fl.b5 = 1;
     } else {
@@ -183,7 +186,7 @@ outer : {
     if (y >= 0x14)
       goto tail;
     DrawOrientedTaggedText(self->text, self->cursor.x + 8, y + 4, self->cursor.color, buf, ParseMessage, 0);
-    int w = MeasureTextLine(target_021a0a38, 2, buf, 0);
+    int w = MeasureTextLine(gFont, 2, buf, 0);
     self->cursor.x = self->cursor.x + w;
     if (!self->fl.b5)
       self->wait = self->speed;

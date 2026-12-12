@@ -14,8 +14,11 @@
 #define RequestTransferChannelItem target_021ff748
 #define QueueTransferChannelRequest target_021ff5e0
 #define SelectTransferDialogSprites target_021fc8ec
+#define gSaveManagerHigh target_021cad24
+#define gSaveManager target_021a2d24
 #define PlaySoundEffectAlt target_02005bb0
 #define CommitSaveWithWorkerSync target_0202c25c
+#define gNoCallback target_020bfc00
 /* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
@@ -32,7 +35,7 @@ u8 *SelectTransferDialogSprites(u8 *, int);
 extern "C" {
 extern MemberCallbackRecord target_02206148, target_02205708;
 extern unsigned target_021a59e8, target_021a59f0;
-extern u8 target_021cad24[], target_021a2d24[];
+extern u8 gSaveManagerHigh[], gSaveManager[];
 void ResetTransferPromptFields(u8 *),
     ConfigurePromptWindow_02038600(u8 *, MemberCallbackRecord, MemberCallbackRecord),
     SetTransferPromptEnabled(u8 *, int, int), SetTransferDialogText(u8 *, int, int),
@@ -46,7 +49,7 @@ extern "C" void OpenMenuResultDialog(u8 *s) {
                   s + 0x28b4c);
   MemberCallbackRecord cb = target_02205fa0[52];
   cb.encodedThisAdjustment -= 112;
-  ConfigurePromptWindow_02038600(s, cb, target_020bfc00);
+  ConfigurePromptWindow_02038600(s, cb, gNoCallback);
   SetTransferPromptEnabled(s, 1, 0);
   PlaySoundEffect(s + 0x4bb80, 38);
   SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70036), 0);

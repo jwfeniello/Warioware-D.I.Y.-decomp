@@ -1,7 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectFramePickerObject ov017_021ec058_usa_m2c_records_interproc_sweep_sp2p4_natural_o2p
-#define GetObjectAnimationByte16 target_02031458
+#define gSaveManagerHigh target_021cad24
+#define gGraphicsEditObject target_021a2bcc
+#define GetObjectArtFrameCount target_02031458
 #define PlaySoundEffect target_02005ba4
 #define SetAnimationActive target_0200ee2c
 #define MoveSpriteToObjectPos target_0200f144
@@ -14,9 +16,9 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
-extern GraphicsAppState target_021cad24;
-extern s32 target_021a2bcc; /* object being edited */
-s32 GetObjectAnimationByte16(u8 *game, s32 object, s32 animation);
+extern GraphicsAppState gSaveManagerHigh;
+extern s32 gGraphicsEditObject; /* object being edited */
+s32 GetObjectArtFrameCount(u8 *game, s32 object, s32 animation);
 void PlaySoundEffect(void *, s32);
 void SetAnimationActive(GraphicsWidget *, s32);
 void MoveSpriteToObjectPos(GraphicsWidget *, GraphicsWidget *, u16, s32);
@@ -31,7 +33,7 @@ void SelectFramePickerObject(GraphicsEditor *editor, GraphicsWidget *button) {
     s32 i;
 
     animation = button->id - 0x14;
-    if ((GetObjectAnimationByte16(target_021cad24.game, target_021a2bcc, animation) != 0) && (editor->pickerAnimation != animation)) {
+    if ((GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject, animation) != 0) && (editor->pickerAnimation != animation)) {
         editor->pickerAnimation = animation;
         MoveSpriteToObjectPos(&editor->pickerWidgets[PICKER_CURSOR], button, 8U, 4);
         i = 0; /* do-while as in the retail code */

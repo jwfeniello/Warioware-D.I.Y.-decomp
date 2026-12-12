@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSliderControlDrag main_0203e670_usa_Function
+#define gKeyInput target_020c975c
 #define StartAnimationSimple target_0200d730
 #define DynamicCast target_020b6384
 #define SetEntryAnimation target_02011960
@@ -18,7 +19,7 @@ typedef unsigned int u32;
 #define F(p, t, o) (*(t *)((u8 *)(p) + (o)))
 
 extern "C" {
-extern u8 target_020c975c[];
+extern u8 gKeyInput[];
 extern u8 target_020c0544[];
 extern u8 target_020c0588[];
 u8 *DynamicCast(u8 *obj, void *src, void *dst, s32 off);
@@ -54,7 +55,7 @@ extern "C" void UpdateSliderControlDrag(Self *self, u8 *obj)
     if (self->page <= 0) {
         return;
     }
-    u32 flags = target_020c975c[0x78] != 0 ? F(target_020c975c, u32, 0) : 0;
+    u32 flags = gKeyInput[0x78] != 0 ? F(gKeyInput, u32, 0) : 0;
     if (flags & 0x11) {
         return;
     }

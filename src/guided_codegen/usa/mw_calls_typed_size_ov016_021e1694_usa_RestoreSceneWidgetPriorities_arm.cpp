@@ -1,9 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreSceneWidgetPriorities ov016_021e1694_usa_RestoreSceneWidgetPriorities
+#define gScreens target_020c94f4
 #define SetWidgetListVisibility target_020116a4
 #define SetControlVisibility target_0200ea20
 #define UpdateSceneWidgetMotion target_021e2c14
+#define gNoCallback target_020bfc00
 #define LoadTileResourceAt target_02008fac
+#define gBgLayers target_021a0ad0
 #define SaveWidgetPositionAndReset target_0200ee98
 #define UpdateAnimationTimer target_0200d814
 #define StartWidgetMotion target_0200d78c
@@ -13,8 +16,8 @@
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
-extern MemberCallbackRecord target_021e53f0[], target_020bfc00;
-extern int target_020c94f4[];
+extern MemberCallbackRecord target_021e53f0[], gNoCallback;
+extern int gScreens[];
 extern u8 target_021a0b48[], target_0219f010[];
 void SetWidgetListVisibility(u8 *, int), SaveWidgetPositionAndReset(u8 *),
     SetControlVisibility(u8 *, int), UpdateAnimationTimer(u8 *),
@@ -23,7 +26,7 @@ void SetWidgetListVisibility(u8 *, int), SaveWidgetPositionAndReset(u8 *),
     PlaySoundEffect(u8 *, int);
 }
 extern "C" {
-extern u8 target_021a0b20[], target_021a0ad0[], target_021a0af8[];
+extern u8 target_021a0b20[], gBgLayers[], target_021a0af8[];
 }
 extern "C" void UpdateSceneWidgetMotion(u8 *, u8 *);
 struct Attribute {
@@ -32,13 +35,13 @@ struct Attribute {
 
 extern "C" void RestoreSceneWidgetPriorities(u8 *s,
                                                                 u8 *widget) {
-  target_020c94f4[101] = 2;
-  target_020c94f4[78] &= ~4;
-  target_020c94f4[4] &= ~4;
+  gScreens[101] = 2;
+  gScreens[78] &= ~4;
+  gScreens[4] &= ~4;
   LoadTileResourceAt(target_021a0b20, 0, s + 0x2538);
-  LoadTileResourceAt(target_021a0ad0, 0, s + 0x25b0);
-  *(MemberCallbackRecord *)(widget + 164) = target_020bfc00;
-  *(MemberCallbackRecord *)(widget + 180) = target_020bfc00;
+  LoadTileResourceAt(gBgLayers, 0, s + 0x25b0);
+  *(MemberCallbackRecord *)(widget + 164) = gNoCallback;
+  *(MemberCallbackRecord *)(widget + 180) = gNoCallback;
   SetWidgetListVisibility(s + 0x64b8, 1);
   SetControlVisibility(s + 0x6fa0, 0);
   SetControlVisibility(s + 0x7110, 0);

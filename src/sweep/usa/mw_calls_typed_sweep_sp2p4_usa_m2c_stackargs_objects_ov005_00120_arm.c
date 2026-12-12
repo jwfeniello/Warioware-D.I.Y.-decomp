@@ -6,6 +6,7 @@
 #define SetTransferControlCallback_021e7710 ov005_021e7710_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define ShowMenuTransferMessage target_021e7218
 #define StartTransferTransitionWithSound target_021faf08
+#define gNoCallback target_020bfc00
 #define ConfigureTransferCallbacksAndReset target_021e7a48
 #define StartPendingTransferPromptAction target_021fc0dc
 /* NAMES END */
@@ -17,7 +18,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern M2C_UNK target_02205ee8;
 extern M2C_UNK target_02205f30;
 void ShowMenuTransferMessage();
@@ -26,7 +27,7 @@ void StartTransferTransitionWithSound();
 void StartPendingTransferPromptAction();
 
 void HandleTransferMessageResult(void *arg0) {
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     if (M2C_FIELD(arg0, u8 *, 0x25B4) != 0) {
         ConfigureTransferCallbacksAndReset(arg0);
         return;

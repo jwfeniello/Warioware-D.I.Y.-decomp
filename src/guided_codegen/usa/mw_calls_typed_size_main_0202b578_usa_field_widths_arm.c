@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadCardFileWithRetry main_0202b578_usa_field_widths
+#define ReadBuiltinCreationFile main_0202b578_usa_field_widths
 #define RetryCardOperation target_020076b4
 #define FileReadAsync target_02098f04
 #define FileRead target_02098f14
@@ -8,43 +8,47 @@
 #define FileResetSeekState target_02098dc0
 #define FS_SeekFile target_02098f24
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/save.h"
 
-extern s32 target_0219f920;
-s32 RetryCardOperation(M2C_UNK *);
-s32 FS_OpenFile(M2C_UNK *, s32);
-s32 FileResetSeekState(M2C_UNK *);
-s32 FS_SeekFile(void *, s32, s32);
-void FileReadAsync(M2C_UNK *, s32 *, s32);
-void FileRead(M2C_UNK *, s32, s32);
+#define gBackupDevice target_0219f920  /* cartridge backup (save) device */
+extern int gBackupDevice;
+int RetryCardOperation(int *device);
+int FS_OpenFile(u8 *file, const char *path);
+int FileResetSeekState(u8 *file);
+int FS_SeekFile(u8 *file, int offset, int whence);
+void FileReadAsync(u8 *file, void *dest, int size);
+void FileRead(u8 *file, void *dest, int size);
 
-void ReadCardFileWithRetry(void *arg0, s32 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
-    if (FS_OpenFile(arg0 + 0x28B58, (s32) arg3) == 0) {
+/* Reads the ROM file `path` (a built-in creation) into `buffer` through the
+ * save manager's file handle. With `withHeader` clear the first 0x100 bytes
+ * (the CreationHeader) are skipped and left alone in `buffer`. With `async`
+ * set the read is only started and loadState becomes SAVE_LOAD_FILE
+ * (UpdatePreviewWorker finishes it); otherwise the file is read and closed.
+ * `kind` is not used. */
+void ReadBuiltinCreationFile(SaveManager *manager, u8 *buffer, int kind, const char *path,
+                           u8 withHeader, int size, u8 async) {
+    if (FS_OpenFile(manager->file, path) == 0) {
         return;
     }
-    if (arg4 == 0) {
-        RetryCardOperation(&target_0219f920);
-        FS_SeekFile(arg0 + 0x28B58, 0x100, 0);
+    if (withHeader == 0) {
+        RetryCardOperation(&gBackupDevice);
+        FS_SeekFile(manager->file, SAVE_HEADER_SIZE, 0);
     }
-    if (arg6 != 0) {
-        RetryCardOperation(&target_0219f920);
-        if (arg4 != 0) {
-            FileReadAsync(arg0 + 0x28B58, arg1, (s32) arg5);
+    if (async != 0) {
+        RetryCardOperation(&gBackupDevice);
+        if (withHeader != 0) {
+            FileReadAsync(manager->file, buffer, size);
         } else {
-            FileReadAsync(arg0 + 0x28B58, (u8 *)arg1 + 0x100, (s32) arg5 - 0x100);
+            FileReadAsync(manager->file, buffer + SAVE_HEADER_SIZE, size - SAVE_HEADER_SIZE);
         }
-        M2C_FIELD(arg0, s32 *, 0x28B18) = 1;
+        manager->loadState = SAVE_LOAD_FILE;
         return;
     }
-    RetryCardOperation(&target_0219f920);
-    if ((u8) arg4 != 0) {
-        FileRead(arg0 + 0x28B58, (s32) arg1, (s32) arg5);
+    RetryCardOperation(&gBackupDevice);
+    if (withHeader != 0) {
+        FileRead(manager->file, buffer, size);
     } else {
-        FileRead(arg0 + 0x28B58, (s32) ((u8 *)arg1 + 0x100), (s32) arg5 - 0x100);
+        FileRead(manager->file, buffer + SAVE_HEADER_SIZE, size - SAVE_HEADER_SIZE);
     }
-    FileResetSeekState(arg0 + 0x28B58);
+    FileResetSeekState(manager->file);
 }

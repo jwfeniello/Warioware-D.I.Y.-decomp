@@ -1,53 +1,73 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadSaveArchiveResource main_0202b670_usa_Function
-#define ReadCardFileWithRetry target_0202b578
-#define LookupSaveArchiveTable0 target_0202d188
-#define LookupModeTableA target_0202d284
+#define LoadCreation main_0202b670_usa_Function
+#define ReadBuiltinCreationFile target_0202b578
+#define LoadTwoResources target_0200136c
+#define GetBuiltinMnPath target_0202d188
+#define GetBuiltinGameBPath target_0202d284
 #define MemCopy32 target_020955c4
 #define StartCardReadThread target_02006ec8
 #define ReadDeviceDataWithRetry target_02006d1c
-#define LoadTwoResources target_0200136c
-#define LookupSaveArchiveTable1 target_0202d1dc
-#define LookupSaveArchiveTable2 target_0202d230
-#define LookupModeTableB target_0202d2b0
+#define ClearGameSlotTables target_02028b90
+#define GetBuiltinTPath target_0202d1dc
+#define GetBuiltinTSPath target_0202d230
+#define GetBuiltinGameDPath target_0202d2b0
 #define GetSaveBlockOffset target_020285b4
-#define ValidateRecordChecksum target_0202d95c
+#define IsCreationHeaderChecksumValid target_0202d95c
 #define IsValidArchiveHeader target_0202da58
-#define UpdateTileCellData target_02028b90
 #define ClearBuffer100 target_0202d760
 /* NAMES END */
+// Loads a creation into `buffer`. Where it comes from depends on `source`:
+// a built-in file of the ROM, a header kept by the save manager, the work
+// buffer, or the creation's block on the cartridge. A creation read from the
+// cartridge that fails its checksum or header check is dropped: its slot is
+// emptied and the buffer's header cleared.
+#include "wwdiy/save.h"
+
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
 
-#define AT(type, base, off) (*(type *)((u8 *)(base) + (off)))
-
+#define gBackupDevice target_0219f920  // cartridge backup (save) device
+#define gLoadResources target_020c0e00 // passed to LoadTwoResources first
 extern "C" {
-extern u8 target_020c0e00[];
-extern u8 target_0219f920[];
-void LoadTwoResources(void *a);
-u32 LookupSaveArchiveTable0(u32 a, u32 b);
-u32 LookupSaveArchiveTable1(u32 a, u32 b);
-u32 LookupSaveArchiveTable2(u32 a, u32 b);
-u32 LookupModeTableA(u32 a, u32 b);
-u32 LookupModeTableB(u32 a, u32 b);
-void ReadCardFileWithRetry(void *self, u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e);
-void MemCopy32(void *dst, void *src, u32 size);
-u32 GetSaveBlockOffset(u32 a, u32 b);
-void StartCardReadThread(void *obj, u32 a, void *b, u32 c);
-void ReadDeviceDataWithRetry(void *obj, u32 a, void *b, u32 c);
-s32 ValidateRecordChecksum(void *buf, u32 a);
-s32 IsValidArchiveHeader(void *buf);
-void UpdateTileCellData(u8 *a, u32 b, u32 c, void *d);
-void ClearBuffer100(void *buf);
+extern u8 gLoadResources[];
+extern u8 gBackupDevice[];
+void LoadTwoResources(void *resources);
+// File paths of built-in creations: (kind, index) -> "G/Mn/MNnn.GP" and so on.
+const char *GetBuiltinMnPath(u32 kind, u32 index);  // Mn files (G/Mn/MNnn.GP ...)
+const char *GetBuiltinTPath(u32 kind, u32 index);  // T files (G/T/Tnn.GP ...)
+const char *GetBuiltinTSPath(u32 kind, u32 index);  // TS files (G/TS/TSnn.GP ...)
+const char *GetBuiltinGameBPath(u32 kind, u32 index);         // G/B/Bnn.GP, kind 0 only
+const char *GetBuiltinGameDPath(u32 kind, u32 index);         // G/D/Dnn.GP, kind 0 only
+void ReadBuiltinCreationFile(SaveManager *manager, u8 *buffer, u32 kind, const char *path,
+                           u32 withHeader, u32 size, u32 async);
+void MemCopy32(const void *source, void *dest, u32 size);
+u32 GetSaveBlockOffset(u32 kind, u32 id);
+void StartCardReadThread(void *device, u32 offset, void *dest, u32 size);
+void ReadDeviceDataWithRetry(void *device, u32 offset, void *dest, u32 size);
+s32 IsCreationHeaderChecksumValid(void *buffer, u32 a);
+s32 IsValidArchiveHeader(void *buffer);
+void ClearGameSlotTables(SaveRecord *save, u32 kind, u32 slot, void *unused);
+void ClearBuffer100(void *buffer);
 }
 
-#pragma always_inline on
-struct State { u8 pad[0x28b0c]; u32 a, kind, b, busy; };
-#define S(p) ((State *)(p))
-struct Sub16 { u32 v[4]; };
-struct Rec {
+// Values of `source`.
+enum LoadSource {
+  LOAD_SLOT = 0,          // SaveRecord.groupSlots[kind][index]
+  LOAD_BUILTIN = 1,       // built-in item `index`, if obtained
+  LOAD_HEADER = 2,        // SaveManager.headers[index] (the header only)
+  LOAD_SMALL_SLOT = 3,    // SaveRecord.smallSlots[kind][index]
+  LOAD_BUILTIN_T = 4,      // T files
+  LOAD_BUILTIN_TS = 5,     // TS files
+  LOAD_EXTRA_SLOT = 6,    // SaveRecord.extraSlots[index], kind 0 only
+  LOAD_BUILTIN_B = 7,     // G/B/Bnn.GP
+  LOAD_BUILTIN_D = 8,     // G/D/Dnn.GP
+  LOAD_PAIR_SLOT = 10     // SaveRecord.groupPairSlots[kind][index]
+};
+
+// CreationHeader as this routine copies it: the compiler copies a struct
+// member by member, so this member list fixes the code of the copy
+// (copying a CreationHeader compiles differently). Same size, 0x100 bytes.
+struct HeaderCopy {
     u16 f00, f02;
     u32 f04;
     u8 f08[8];
@@ -69,111 +89,146 @@ struct Rec {
     u32 fe4;
     u8 fe8, fe9;
     u16 fea, fec, fee;
-    Sub16 ff0;
+    struct { u32 v[4]; } ff0;
 };
 
-static inline void SetBusy(u8 *self) { S(self)->busy = 2; }
+#pragma always_inline on
+static inline void SetBusy(SaveManager *manager) { manager->loadState = SAVE_LOAD_CARD; }
 
-#define LOAD_AND_CHECK()                                                                  x = GetSaveBlockOffset(a, idx & 0xff);                                                   if (direct) {                                                                             SetBusy(self);                                                           if (small) {                                                                              StartCardReadThread(target_0219f920, x, buf, size);                                   } else {                                                                                  StartCardReadThread(target_0219f920, x + 0x100, buf + 0x100, size - 0x100);           }                                                                                 } else {                                                                                  if (small) {                                                                              ReadDeviceDataWithRetry(target_0219f920, x, buf, size);                                   } else {                                                                                  ReadDeviceDataWithRetry(target_0219f920, x + 0x100, buf + 0x100, size - 0x100);           }                                                                                 }                                                                                     if (ValidateRecordChecksum(buf, 0) != 0 && IsValidArchiveHeader(buf) != 0) {                          return;                                                                           }
+// Reads creation `id` of `kind` from its cartridge block: in a card thread
+// when `direct`, else at once; the whole block or, without `withHeader`,
+// all but the header. Returns from the caller when the data is valid.
+#define LOAD_AND_CHECK() \
+    offset = GetSaveBlockOffset(kind, id & 0xff); \
+    if (direct) { \
+        SetBusy(manager); \
+        if (withHeader) { \
+            StartCardReadThread(gBackupDevice, offset, buffer, size); \
+        } else { \
+            StartCardReadThread(gBackupDevice, offset + SAVE_HEADER_SIZE, buffer + SAVE_HEADER_SIZE, \
+                                size - SAVE_HEADER_SIZE); \
+        } \
+    } else { \
+        if (withHeader) { \
+            ReadDeviceDataWithRetry(gBackupDevice, offset, buffer, size); \
+        } else { \
+            ReadDeviceDataWithRetry(gBackupDevice, offset + SAVE_HEADER_SIZE, buffer + SAVE_HEADER_SIZE, \
+                                    size - SAVE_HEADER_SIZE); \
+        } \
+    } \
+    if (IsCreationHeaderChecksumValid(buffer, 0) != 0 && IsValidArchiveHeader(buffer) != 0) { \
+        return; \
+    }
 
-extern "C" void LoadSaveArchiveResource(u8 *self, u8 *buf, u32 a, u32 kind, u32 b, u16 flags,
-                                           u8 small, u32 size, u8 direct, u8 *data) {
-    u32 x;
-    s32 idx;
+// `entry` is the slot entry (id + 1 and SLOT_* flags) for the slot sources;
+// `withHeader`, `size` and `direct` are passed on to the readers.
+extern "C" void LoadCreation(SaveManager *manager, u8 *buffer, u32 kind, u32 source,
+                                        u32 index, u16 entry, u8 withHeader, u32 size, u8 direct,
+                                        SaveRecord *save) {
+    u32 offset;
+    const char *path;
+    s32 id;
 
-    LoadTwoResources(target_020c0e00);
-    S(self)->a = a;
-    S(self)->kind = kind;
-    S(self)->b = b;
-    if (AT(s32, self, 0x28b18) != 0) {
+    LoadTwoResources(gLoadResources);
+    manager->loadKind = kind;
+    manager->loadSource = source;
+    manager->loadIndex = index;
+    if (manager->loadState != SAVE_LOAD_IDLE) {
         return;
     }
-    switch (kind) {
-    case 1:
-        if ((data + a * 0x5f + b)[0x950] == 0) {
+    switch (source) {
+    case LOAD_BUILTIN:
+        if (save->itemStatus[kind][index] == ITEM_NONE) {
             return;
         }
-        x = LookupSaveArchiveTable0(a, b);
-        ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
+        path = GetBuiltinMnPath(kind, index);
+        ReadBuiltinCreationFile(manager, buffer, kind, path, withHeader, size, direct);
         return;
-    case 4:
-        x = LookupSaveArchiveTable1(a, b);
-        ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
+    case LOAD_BUILTIN_T:
+        path = GetBuiltinTPath(kind, index);
+        ReadBuiltinCreationFile(manager, buffer, kind, path, withHeader, size, direct);
         return;
-    case 5:
-        x = LookupSaveArchiveTable2(a, b);
-        ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
+    case LOAD_BUILTIN_TS:
+        path = GetBuiltinTSPath(kind, index);
+        ReadBuiltinCreationFile(manager, buffer, kind, path, withHeader, size, direct);
         return;
-    case 7:
-        x = LookupModeTableA(a, b);
-        ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
+    case LOAD_BUILTIN_B:
+        path = GetBuiltinGameBPath(kind, index);
+        ReadBuiltinCreationFile(manager, buffer, kind, path, withHeader, size, direct);
         return;
-    case 8:
-        x = LookupModeTableB(a, b);
-        ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
+    case LOAD_BUILTIN_D:
+        path = GetBuiltinGameDPath(kind, index);
+        ReadBuiltinCreationFile(manager, buffer, kind, path, withHeader, size, direct);
         return;
-    case 0:
-    case 3:
-    case 10:
-        idx = (flags & 0xff) - 1;
-        switch (flags & 0xf000) {
-        case 0xe000:
-            if (small) {
-                MemCopy32(self + 0x13000, buf, size);
+    case LOAD_SLOT:
+    case LOAD_SMALL_SLOT:
+    case LOAD_PAIR_SLOT:
+        id = (entry & 0xff) - 1;
+        switch (entry & SLOT_FLAGS) {
+        case SLOT_PLACEHOLDER:
+            // Not written yet: the data is still in the second work buffer.
+            if (withHeader) {
+                MemCopy32(manager->workBuffers[1], buffer, size);
             } else {
-                MemCopy32(((u8 (*)[0x100])(self + 0x13000))[1], buf + 0x100, size - 0x100);
+                // Indexed as rows of SAVE_HEADER_SIZE bytes; adding the size
+                // to the pointer compiles differently.
+                MemCopy32(((u8 (*)[SAVE_HEADER_SIZE])manager->workBuffers[1])[1],
+                          buffer + SAVE_HEADER_SIZE, size - SAVE_HEADER_SIZE);
             }
             return;
-        case 0xc000:
-            if (idx == -1) {
+        case SLOT_BUILTIN:
+            if (id == -1) {
                 return;
             }
-            x = LookupSaveArchiveTable0(a, idx);
-            ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
+            path = GetBuiltinMnPath(kind, id);
+            ReadBuiltinCreationFile(manager, buffer, kind, path, withHeader, size, direct);
             return;
-        case 0xb000:
-            if (idx == -1) {
+        case SLOT_BUILTIN_B:
+            if (id == -1) {
                 return;
             }
-            x = LookupModeTableA(a, idx);
-            ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
+            path = GetBuiltinGameBPath(kind, id);
+            ReadBuiltinCreationFile(manager, buffer, kind, path, withHeader, size, direct);
             return;
         }
-        if (idx == -1) {
+        if (id == -1) {
             return;
         }
         LOAD_AND_CHECK()
-        switch (kind) {
-        case 10:
-            ((u16 *)(data + a * 4) + b)[0x36a] = 0;
+        // Invalid data: empty the slot.
+        switch (source) {
+        case LOAD_PAIR_SLOT:
+            save->groupPairSlots[kind][index] = 0;
             break;
-        case 0: {
-            u16 *slot = (u16 *)(data + a * 0xb6) + b + 0x300;
-            slot[0x70] = 0;
-            UpdateTileCellData(data, a, b, slot);
+        case LOAD_SLOT: {
+            // The fourth argument of ClearGameSlotTables is not used; retail
+            // passes this address, 0x600 bytes into the save plus the slot.
+            u16 *slot = (u16 *)((u8 *)save + kind * 0xb6) + index + 0x300;
+            slot[(OFFSET_OF(SaveRecord, groupSlots) - 0x600) / 2] = 0;  // groupSlots[kind][index]
+            ClearGameSlotTables(save, kind, index, slot);
             break;
         }
-        case 3:
-            ((u16 *)(data + a * 6) + b)[0x49f] = 0;
+        case LOAD_SMALL_SLOT:
+            save->smallSlots[kind][index] = 0;
             break;
         }
-        ClearBuffer100(buf);
+        ClearBuffer100(buffer);
         return;
-    case 6:
-        idx = (flags & 0xff) - 1;
-        if (idx == -1) {
+    case LOAD_EXTRA_SLOT:
+        id = (entry & 0xff) - 1;
+        if (id == -1) {
             return;
         }
         LOAD_AND_CHECK()
-        if (a != 0) {
+        if (kind != SAVE_KIND_GAME) {
             return;
         }
-        ((u16 *)data + b)[0x481] = 0;
+        save->extraSlots[index] = 0;
         return;
-    case 2:
+    case LOAD_HEADER:
         {
-            Rec *src = (Rec *)(self + 0x23004) + b;
-            *(Rec *)buf = *src;
+            HeaderCopy *src = (HeaderCopy *)manager->headers + index;
+            *(HeaderCopy *)buffer = *src;
         }
         return;
     }

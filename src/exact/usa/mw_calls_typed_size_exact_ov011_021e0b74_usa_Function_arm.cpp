@@ -2,6 +2,7 @@
 #define HandleRecordListTouchMotion ov011_021e0b74_usa_Function
 #define SetAnimationIfChanged target_0200aa6c
 #define LinearInterpolate target_0200c4b8
+#define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
 #define GetTouchPosition target_020059b4
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -21,7 +22,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern u8 target_020c97d8[];
+extern u8 gTouchInput[];
 void SetAnimationIfChanged(u8 *, int);
 void SetSpriteAnimationIndex(u8 *, int);
 int LinearInterpolate(int, int, int, int, int);
@@ -155,7 +156,7 @@ extern "C" void HandleRecordListTouchMotion(Scene *S, int i) {
     }
 
     PositionSceneMotionSprites(s, i, e->x, (short)e->y);
-    if (!GetInputStateByte810(target_020c97d8))
+    if (!GetInputStateByte810(gTouchInput))
         return;
     if (S->f14958 > 0xd2000)
         return;
@@ -163,8 +164,8 @@ extern "C" void HandleRecordListTouchMotion(Scene *S, int i) {
         return;
     int hx, hy, tx;
     u8 *o;
-    tx = *GetTouchPosition(target_020c97d8);
-    int ty = GetTouchPosition(target_020c97d8)[1];
+    tx = *GetTouchPosition(gTouchInput);
+    int ty = GetTouchPosition(gTouchInput)[1];
     o = OBJ(i);
     short py = S->objs[i].y, px = S->objs[i].x;
     hx = (short)(px + ((Obj *)o)->ox);

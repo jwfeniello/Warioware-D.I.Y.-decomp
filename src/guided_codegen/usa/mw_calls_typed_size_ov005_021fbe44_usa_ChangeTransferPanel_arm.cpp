@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChangeTransferPanel ov005_021fbe44_usa_ChangeTransferPanel
+#define gNoCallback target_020bfc00
 #define SetSpriteAnimationIndex target_0200aa2c
 #define IsTransferSendModeActive target_021fa288
 #define SetTransferPromptEnabled target_02201bec
@@ -16,7 +17,7 @@ struct Widget {
   u8 body[32], flags, tail[335];
 };
 extern "C" {
-extern Action target_020bfc00;
+extern Action gNoCallback;
 void SetTransferPromptEnabled(u8 *, int, int), SetTransferPromptCallback(u8 *, int, Action),
     HideTransferPanelControls3(u8 *), HideTransferPanelControls4(u8 *), SetSpriteAnimationIndex(u8 *, short),
     SetControlVisibility(u8 *, int);
@@ -32,7 +33,7 @@ extern "C" void ChangeTransferPanel(u8 *s) {
   if (*(Action *)(s + 0x253c))
     (((Screen *)s)->**(Action *)(s + 0x253c))(0, s[0x254c], 0);
   SetTransferPromptEnabled(s, 0, 0);
-  SetTransferPromptCallback(s, 0, target_020bfc00);
+  SetTransferPromptCallback(s, 0, gNoCallback);
   *(int *)(s + 0x2534) = 0;
   HideTransferPanelControls3(s);
   for (int i = 0; i < 23; ++i)
@@ -41,7 +42,7 @@ extern "C" void ChangeTransferPanel(u8 *s) {
   if (*(Action *)(s + 0x2544))
     (((Screen *)s)->**(Action *)(s + 0x2544))(1, s[0x254c], 0);
   *(Action *)(s + 0x253c) = *(Action *)(s + 0x2544);
-  *(Action *)(s + 0x2544) = target_020bfc00;
+  *(Action *)(s + 0x2544) = gNoCallback;
   s[0x254f] = 0;
   PanelIcon *icons = (PanelIcon *)(s + 0x27dc);
   short icon = 0;

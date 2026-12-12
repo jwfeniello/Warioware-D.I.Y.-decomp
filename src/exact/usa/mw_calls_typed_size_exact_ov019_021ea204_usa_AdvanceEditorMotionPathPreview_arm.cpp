@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceEditorMotionPathPreview ov019_021ea204_usa_AdvanceEditorMotionPathPreview
+#define gPreviewMoveSteps target_022089dc
 #define ClampInt_021ea514 target_021ea514
 #define SetWidgetPosition target_0200e560
 #define ReadRuleBits target_0202d690
@@ -12,61 +13,78 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
 typedef int s32;
+#include "wwdiy/microgame_editor.h"
 
 extern "C" {
+/* The SDK's sine/cosine table (probably FX_SinCosTable_): 4096 pairs of
+ * (sin, cos) in 4.12, indexed by a 16-bit angle >> 4. */
 extern const s16 target_020ba9c0[];
-extern s32 target_022089dc[];
+extern s32 gPreviewMoveSteps[];  /* preview step per chosenSpeed, 20.12 */
 void ClampInt_021ea514(s32 *p, s32 lo, s32 hi);
-void SetWidgetPosition(u8 *p, s16 x, s16 y);
+void SetWidgetPosition(EditorSprite *p, s16 x, s16 y);
 u32 ReadRuleBits(u8 *p, int a, int b);
 int ClampUnsigned_021e389c(u32 v, int a, int b);
-void target_01ffc2e4(u8 *p, s32 v);
-void ApplyMicrogameObjectVelocity(u8 *p, s32 v);
-void SubmitMicrogameObjectPosition(u8 *p, s32 a, s32 b, int c);
+/* probably UpdateMicrogameObjectMotion (steers the object by its motion) */
+void target_01ffc2e4(MicrogameRuntime *p, s32 v);
+void ApplyMicrogameObjectVelocity(MicrogameRuntime *p, s32 v);
+void SubmitMicrogameObjectPosition(MicrogameRuntime *p, s32 object, s32 art, int frame);
 }
 
-#define W(off) (*(s32 *)(o + (off)))
-#define H(off) (*(s16 *)(o + (off)))
 #define SIN(i) target_020ba9c0[(i) * 2]
 #define COS(i) target_020ba9c0[(i) * 2 + 1]
+/* The preview sprite moved by previewX/previewY (20.12, whole pixels on
+ * screen). */
 #define PLACE()                                                                   \
-    SetWidgetPosition(o + 0xf5b8, (s16)(W(0x2b840) / 4096), (s16)(W(0x2b844) / 4096))
+    SetWidgetPosition(&editor->spriteF5B8, (s16)(editor->previewX / 4096), (s16)(editor->previewY / 4096))
+/* Bit 36 of the action: the direction mode; 2 is "none". */
+#define DIRECTION_MODE_BIT 0x24
+#define DIRECTION_NONE 2
 
-extern "C" void AdvanceEditorMotionPathPreview(u8 *o)
+/* Advances the motion preview of the rule being edited by one step:
+ *   39: moves 1.5 pixels in direction `angle` (0-7, eighths of a turn
+ *       from 3/4), keeping previewY within +-96;
+ *   40: moves by the chosen speed along `angle` (a 16-bit angle), keeping
+ *       previewY within +-96; with direction mode "none" it stops once
+ *       the sprite's originX reaches (96 - x) x 2;
+ *   52: moves the selected object one step in the runtime and draws it
+ *       with previewArt;
+ *   55: moves by the chosen speed along `angle`, previewX at most 112.
+ * States 39, 40 and 55 then place spriteF5B8 at the preview position. */
+extern "C" void AdvanceEditorMotionPathPreview(MicrogameEditor *editor)
 {
-    switch (W(0x2b730)) {
-    case 0x27: {
-        int i = (u16)(W(0x2b81c) * 0x2000 + 0xc000) >> 4;
-        W(0x2b840) += (COS(i) * 0x1800) / 4096;
-        W(0x2b844) += (SIN(i) * 0x1800) / 4096;
-        ClampInt_021ea514((s32 *)(o + 0x2b844), -0x60000, 0x60000);
+    switch (editor->state.current) {
+    case 39: {
+        int i = (u16)(editor->angle * 0x2000 + 0xc000) >> 4;
+        editor->previewX += (COS(i) * 0x1800) / 4096;
+        editor->previewY += (SIN(i) * 0x1800) / 4096;
+        ClampInt_021ea514(&editor->previewY, -0x60000, 0x60000);
         PLACE();
         break;
     }
-    case 0x28: {
-        u8 *row = o + 0x2b7a0 + W(0x2b7ec) * 12;
-        s32 speed = target_022089dc[W(0x2b820)];
-        if (ClampUnsigned_021e389c(ReadRuleBits(row, 0x24, 2), 0, 2) == 2) {
-            if (H(0xf5f0) >= (0x60 - H(0xf5cc)) * 2)
+    case 40: {
+        u8 *action = (u8 *)&editor->editingRule.actions[editor->actionIndex];
+        s32 speed = gPreviewMoveSteps[editor->chosenSpeed];
+        if (ClampUnsigned_021e389c(ReadRuleBits(action, DIRECTION_MODE_BIT, 2), 0, 2) == DIRECTION_NONE) {
+            if (editor->spriteF5B8.originX >= (0x60 - editor->spriteF5B8.x) * 2)
                 return;
         }
-        W(0x2b840) += (speed * COS(W(0x2b81c) >> 4)) / 4096;
-        W(0x2b844) += (speed * SIN(W(0x2b81c) >> 4)) / 4096;
-        ClampInt_021ea514((s32 *)(o + 0x2b844), -0x60000, 0x60000);
+        editor->previewX += (speed * COS(editor->angle >> 4)) / 4096;
+        editor->previewY += (speed * SIN(editor->angle >> 4)) / 4096;
+        ClampInt_021ea514(&editor->previewY, -0x60000, 0x60000);
         PLACE();
         break;
     }
-    case 0x34:
-        target_01ffc2e4(o + 0x2b99c, W(0x2b768));
-        ApplyMicrogameObjectVelocity(o + 0x2b99c, W(0x2b768));
-        SubmitMicrogameObjectPosition(o + 0x2b99c, W(0x2b768), W(0x2b7f4), 0);
+    case 52:
+        target_01ffc2e4(&editor->runtime, editor->object);
+        ApplyMicrogameObjectVelocity(&editor->runtime, editor->object);
+        SubmitMicrogameObjectPosition(&editor->runtime, editor->object, editor->previewArt, 0);
         break;
-    case 0x37: {
-        s32 speed = target_022089dc[W(0x2b820)];
-        W(0x2b840) += (speed * COS(W(0x2b81c) >> 4)) / 4096;
-        W(0x2b844) += (speed * SIN(W(0x2b81c) >> 4)) / 4096;
-        if (W(0x2b840) > 0x70000)
-            W(0x2b840) = 0x70000;
+    case 55: {
+        s32 speed = gPreviewMoveSteps[editor->chosenSpeed];
+        editor->previewX += (speed * COS(editor->angle >> 4)) / 4096;
+        editor->previewY += (speed * SIN(editor->angle >> 4)) / 4096;
+        if (editor->previewX > 0x70000)
+            editor->previewX = 0x70000;
         PLACE();
         break;
     }

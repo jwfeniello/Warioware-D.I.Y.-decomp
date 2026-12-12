@@ -1,25 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JumpToScriptLabel main_02034f04_usa_JumpToScriptLabel
-#define JumpToScriptRecord target_02034f8c
+#define JumpToTutorialCommand target_02034f8c
 /* NAMES END */
-struct Command {
-  int opcode, unused, label, args[14];
-};
-struct Script {
-  int pad;
-  Command *commands;
-  char reserved[0xd0];
-  int count;
-};
-extern "C" void JumpToScriptRecord(Script *, int);
+#include "wwdiy/microgame_engine.h"
+extern "C" void JumpToTutorialCommand(TutorialScript *, int);
 
-extern "C" int JumpToScriptLabel(Script *script, int label,
-                                                   int start) {
+// Looks for the first TUTORIAL_OP_LABEL command with label `label` from
+// command `start` on; jumps there (JumpToTutorialCommand) and returns its
+// index, or returns -1 when there is none.
+extern "C" int JumpToScriptLabel(TutorialScript *script, int label,
+                                 int start) {
   int count = script->count;
   for (int i = start; i < count; i++) {
-    Command cmd = script->commands[i];
-    if (cmd.opcode == 36 && cmd.label == label) {
-      JumpToScriptRecord(script, i);
+    TutorialCommand command = script->commands[i];
+    if (command.opcode == TUTORIAL_OP_LABEL && command.label == label) {
+      JumpToTutorialCommand(script, i);
       return i;
     }
   }

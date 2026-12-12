@@ -2,44 +2,47 @@
 #define AnimateEntryCapacityRefund ov012_021e5d78_usa_AnimateEntryCapacityRefund
 #define DrawNumber target_02037970
 #define SetAnimationActive target_0200ee2c
+#define gSaveManagerHigh target_021cad24
+#define gBgLayers target_021a0ad0
 #define GetFreeObjectTileCount target_0203135c
-#define GetObjectTotalCapacity target_02031188
+#define CountObjectArtBlocks target_02031188
 #define PlaySoundEffect target_02005ba4
 #define CopyTilemap target_02008fe0
 #define DrawNumberAlt target_02037ad4
 #define SetCreationCapacitySprite target_021e87d4
-#define ClearGameObject target_02030328
+#define DeleteObjectArt target_02030328
 #define RefreshObjectSlotButtons target_021e8460
-#define GetObjectAnimationCapacity target_02031200
+#define gMainBg1 target_021a0ae4
+#define CountArtBlocks target_02031200
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
 extern u8 *target_021cb850;
-extern u8 target_021b5d24[], target_021cad24[], target_021a0ae4[],
-    target_021a0ad0[];
+extern u8 target_021b5d24[], gSaveManagerHigh[], gMainBg1[],
+    gBgLayers[];
 extern int target_021a2c98, target_021a2ca8;
-u16 GetFreeObjectTileCount(u8 *), GetObjectTotalCapacity(u8 *, int);
-int GetObjectAnimationCapacity(u8 *, int, int);
+u16 GetFreeObjectTileCount(u8 *), CountObjectArtBlocks(u8 *, int);
+int CountArtBlocks(u8 *, int, int);
 void PlaySoundEffect(u8 *, int), CopyTilemap(u8 *, int, int, u8 *),
     DrawNumberAlt(u8 *, int, int, int, int, int),
     DrawNumber(u8 *, int, int, int, int, int), SetCreationCapacitySprite(u8 *, int),
-    ClearGameObject(u8 *, int), target_021e7318(u8 *), RefreshObjectSlotButtons(u8 *),
+    DeleteObjectArt(u8 *, int), target_021e7318(u8 *), RefreshObjectSlotButtons(u8 *),
     target_021e896c(u8 *, int, int), SetAnimationActive(u8 *, int);
 }
 
 extern "C" int AnimateEntryCapacityRefund(u8 *scene,
                                                              u8 *animation) {
   int amount;
-  u8 **owner = (u8 **)(target_021cad24 + 0xb2c);
+  u8 **owner = (u8 **)(gSaveManagerHigh + 0xb2c);
   amount = *(int *)(animation + 12) >> 12;
   u16 available = GetFreeObjectTileCount((*owner));
-  u16 needed = GetObjectTotalCapacity((*owner), target_021a2ca8 - 1);
+  u16 needed = CountObjectArtBlocks((*owner), target_021a2ca8 - 1);
   if (needed >= amount && (amount & 1))
     PlaySoundEffect(scene + 0x285c, 39);
   if (amount > needed)
     amount = needed;
-  u8 *layer = (target_021a0ad0 + 20);
+  u8 *layer = (gBgLayers + 20);
   CopyTilemap(layer, 3, 5, scene + 0x2820);
   DrawNumberAlt(layer, 9, 7, available + amount, 3, 15);
   DrawNumber(layer, 17, 7, needed - amount, 3, 15);
@@ -47,7 +50,7 @@ extern "C" int AnimateEntryCapacityRefund(u8 *scene,
   SetCreationCapacitySprite(scene, available + amount);
   if (*(int *)(animation + 12) < (needed + 30) * 4096)
     return 0;
-  ClearGameObject((*owner), target_021a2ca8 - 1);
+  DeleteObjectArt((*owner), target_021a2ca8 - 1);
   target_021e7318(scene);
   RefreshObjectSlotButtons(scene);
   target_021e896c(scene, target_021a2ca8 - 1, 0);

@@ -1,12 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PrepareScriptSceneData main_0204aebc_usa_PrepareScriptSceneData
+#define gSaveManager target_021a2d24
 #define SetObjectOrder target_020315fc
 #define ResetAllMicrogameSlots target_0203075c
 #define ClearObjectRule target_02030520
-#define ClearGameObject target_02030328
+#define DeleteObjectArt target_02030328
 #define LoadSaveRecordToBuffer target_0202be60
 #define FreeSaveDataBuffer target_0202b2c0
-#define InitBothTrackEntries target_020304f0
+#define InitGameSongPatterns target_020304f0
 #define ClearScriptSceneData target_0202e7e4
 #define ClearObjectAnimationEntry target_0203039c
 #define AppendAnimationFrame target_0202eed8
@@ -23,7 +24,7 @@
 /* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
-extern u8 target_021b5d24[], target_021a2d24[], target_021c3d24[],
+extern u8 target_021b5d24[], gSaveManager[], target_021c3d24[],
     target_021a2d5f[], target_021b5d6c[];
 extern int target_021cb860[];
 extern u8 *target_021cb850;
@@ -34,7 +35,7 @@ void ClearMicrogameScriptData(u8 *);
 void ClearBackgroundBuffer(u8 *);
 void ClearObjectAnimationEntry(u8 *, int, int);
 void AppendAnimationFrame(u8 *, int, int);
-void InitBothTrackEntries(u8 *);
+void InitGameSongPatterns(u8 *);
 void ClearObjectRule(u8 *, int, int);
 void ResetAllMicrogameSlots(u8 *);
 void RemoveRuleActionChecked(u8 *, int, int, int);
@@ -43,7 +44,7 @@ void ResetAllMicrogameObjects(u8 *);
 void ClearAllObjectRules(u8 *, int);
 void ClearAllGameObjects(u8 *);
 void ClearScriptSceneData(u8 *);
-void ClearGameObject(u8 *, int);
+void DeleteObjectArt(u8 *, int);
 void SetObjectOrder(u8 *, int, int);
 }
 
@@ -56,12 +57,12 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
     script[0xd5] = 1;
     u8 *const buffer = target_021b5d24;
     target_021cb860[slot] = value;
-    LoadSaveRecordToBuffer(target_021a2d24, buffer, slot, 3, value);
+    LoadSaveRecordToBuffer(gSaveManager, buffer, slot, 3, value);
     if (!IsValidArchiveHeader(buffer)) {
-      LoadSaveRecordToBuffer(target_021a2d24, buffer, slot, 4, value);
+      LoadSaveRecordToBuffer(gSaveManager, buffer, slot, 4, value);
     }
-    FreeSaveDataBuffer(target_021a2d24);
-    AllocAndLoadSceneBuffer(target_021a2d24, buffer, slot);
+    FreeSaveDataBuffer(gSaveManager);
+    AllocAndLoadSceneBuffer(gSaveManager, buffer, slot);
     switch (*(int *)(target_021cc990 + 0xd0)) {
     case 0:
       break;
@@ -76,7 +77,7 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
       break;
     }
     case 3: {
-      InitBothTrackEntries(buffer);
+      InitGameSongPatterns(buffer);
       break;
     }
     case 4: {
@@ -101,7 +102,7 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
       break;
     }
     case 9: {
-      InitBothTrackEntries(buffer);
+      InitGameSongPatterns(buffer);
       break;
     }
     case 10: {
@@ -126,37 +127,37 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
       break;
     }
     case 15: {
-      *(signed char *)(target_021a2d24 + 0x1a) = -1;
+      *(signed char *)(gSaveManager + 0x1a) = -1;
       ClearMicrogameScriptData(buffer);
       target_021c3d24[0x605] = 0;
       ClearAllGameObjects(buffer);
-      InitBothTrackEntries(buffer);
+      InitGameSongPatterns(buffer);
       ClearScriptSceneData(buffer);
       break;
     }
     case 16: {
-      ClearGameObject(buffer, 0);
-      ClearGameObject(buffer, 1);
-      ClearGameObject(buffer, 2);
+      DeleteObjectArt(buffer, 0);
+      DeleteObjectArt(buffer, 1);
+      DeleteObjectArt(buffer, 2);
       ClearScriptSceneData(buffer);
       target_021c3d24[0x605] = 1;
       break;
     }
     case 17: {
-      InitBothTrackEntries(buffer);
-      ClearGameObject(buffer, 2);
+      InitGameSongPatterns(buffer);
+      DeleteObjectArt(buffer, 2);
       ClearScriptSceneData(buffer);
       target_021c3d24[0x605] = 1;
       break;
     }
     case 18: {
-      ClearGameObject(buffer, 2);
+      DeleteObjectArt(buffer, 2);
       ClearScriptSceneData(buffer);
       target_021c3d24[0x605] = 1;
       break;
     }
     case 19: {
-      ClearGameObject(buffer, 2);
+      DeleteObjectArt(buffer, 2);
       ClearObjectRule(buffer, 0, 1);
       ClearAllObjectRules(buffer, 2);
       ResetAllMicrogameSlots(buffer);
@@ -178,20 +179,20 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
       break;
     }
     case 22: {
-      FreeSaveDataBuffer(target_021a2d24);
-      LoadSaveRecordToBuffer(target_021a2d24, buffer, slot, 4, value);
+      FreeSaveDataBuffer(gSaveManager);
+      LoadSaveRecordToBuffer(gSaveManager, buffer, slot, 4, value);
       break;
     }
     case 23: {
-      FreeSaveDataBuffer(target_021a2d24);
-      LoadSaveRecordToBuffer(target_021a2d24, buffer, slot, 4, value);
+      FreeSaveDataBuffer(gSaveManager);
+      LoadSaveRecordToBuffer(gSaveManager, buffer, slot, 4, value);
       break;
     }
     case 67: {
-      FreeSaveDataBuffer(target_021a2d24);
-      LoadSaveRecordToBuffer(target_021a2d24, buffer, 0, 7, 0);
+      FreeSaveDataBuffer(gSaveManager);
+      LoadSaveRecordToBuffer(gSaveManager, buffer, 0, 7, 0);
       target_021b5d24[0x5a] = 0;
-      u8 *src = target_021a2d24 + 0x3b;
+      u8 *src = gSaveManager + 0x3b;
       u8 *dst = target_021b5d6c;
       if (src)
         for (int i = 0; i < 19; i++)

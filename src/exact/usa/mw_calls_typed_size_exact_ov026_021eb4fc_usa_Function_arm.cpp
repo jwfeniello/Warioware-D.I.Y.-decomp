@@ -2,6 +2,7 @@
 #define SetSceneSpriteForTransferValue ov026_021eb4fc_usa_Function
 #define SetAnimationIfChanged target_0200aa6c
 #define SetAnimationTotalDuration target_0200ac00
+#define gPlayMaxLives target_021a2c44
 #define SetControlVisibility target_0200ea20
 #define SetSceneSpriteFromTransferValue target_021ec804
 #define SelectTimedEntry target_021ebc74
@@ -29,7 +30,7 @@ extern s16 target_021eca18[];
 extern s16 target_021ec9b8[];
 extern s16 target_021ec964[];
 extern s16 target_021eca3c[];
-extern s32 target_021a2c44;
+extern s32 gPlayMaxLives;
 extern u8 target_021ecbac[];
 }
 
@@ -47,7 +48,7 @@ extern "C" s32 SetSceneSpriteForTransferValue(u8 *p, s32 t)
     SetSceneBackground(p, SelectTimedEntry(p, f, target_021ecbac, 0xf, 0xc));
     if (f >= 0x78) {
         SetAnimationIfChanged(AT(0x430bc), target_021ec97c[IDX]);
-        for (i = 0; i < target_021a2c44; i++)
+        for (i = 0; i < gPlayMaxLives; i++)
             SetAnimationIfChanged(SLOTS[i].tail, (s16)(target_021ec9dc[IDX] + 1));
         if (*(s32 *)(p + 0x43e58) != -1)
             SetControlVisibility(AT(0x43b74), 1);
@@ -62,8 +63,8 @@ extern "C" s32 SetSceneSpriteForTransferValue(u8 *p, s32 t)
         SetAnimationIfChanged(AT(0x4350c), target_021ec964[IDX]);
         SetAnimationIfChanged(AT(0x4367c), target_021eca3c[IDX]);
         n = _s32_div_f(f - 0x23, 10) + 1;
-        if (n > target_021a2c44)
-            n = target_021a2c44;
+        if (n > gPlayMaxLives)
+            n = gPlayMaxLives;
         for (j = 0; j < n; j++) {
             Slot *q = &SLOTS[j];
             SetAnimationIfChanged(q->tail, (s16)(target_021ec9dc[IDX] + 3));

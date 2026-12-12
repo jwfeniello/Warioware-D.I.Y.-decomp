@@ -3,6 +3,7 @@
 #define SetEditorListScrollFromTouchA ov019_021f0c5c_usa_context
 #define SetEditorListScrollFromTouchB ov019_021f0ce0_usa_context
 #define GetEditorRemainingSpace target_021f0d64
+#define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define _s32_div_f target_020b3f68
 /* NAMES END */
@@ -18,7 +19,7 @@ typedef struct TouchPoint {
     u16 y;
 } TouchPoint;
 
-extern M2C_UNK target_020c97d8;
+extern M2C_UNK gTouchInput;
 extern TouchPoint *GetTouchPosition();
 extern s32 GetEditorRemainingSpace();
 /* The division helper is called by name: the names block maps it to its
@@ -50,7 +51,7 @@ void SetEditorListScrollFromTouchA(MicrogameEditor *editor, EditorControl *bar) 
     maxScroll = GetEditorRemainingSpace(editor);
     offset = bar->top56;
     top = bar->top52;
-    editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(&target_020c97d8)->y - (top + offset)), editor->scrollTrackLength));
+    editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(&gTouchInput)->y - (top + offset)), editor->scrollTrackLength));
 }
 
 /* The same code as SetEditorListScrollFromTouchA. */
@@ -74,5 +75,5 @@ void SetEditorListScrollFromTouchB(MicrogameEditor *editor, EditorControl *bar) 
     maxScroll = GetEditorRemainingSpace(editor);
     offset = bar->top56;
     top = bar->top52;
-    editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(&target_020c97d8)->y - (top + offset)), editor->scrollTrackLength));
+    editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(&gTouchInput)->y - (top + offset)), editor->scrollTrackLength));
 }

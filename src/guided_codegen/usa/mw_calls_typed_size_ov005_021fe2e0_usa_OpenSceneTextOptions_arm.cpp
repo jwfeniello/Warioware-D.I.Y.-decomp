@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenSceneTextOptions_021fe2e0 ov005_021fe2e0_usa_OpenSceneTextOptions
+#define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define StartTransferPromptAction target_021fc26c
@@ -15,7 +16,7 @@
 typedef unsigned char u8;
 typedef MemberCallbackRecord CB;
 extern "C" {
-extern CB target_02205fa0[], target_02206060, target_020bfc00;
+extern CB target_02205fa0[], target_02206060, gNoCallback;
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void StartTransferPromptAction(u8 *, CB), ConfigureTransferPrompt(u8 *, int, int, CB),
@@ -37,7 +38,7 @@ extern "C" void OpenSceneTextOptions_021fe2e0(u8 *s) {
   second.encodedThisAdjustment -= 112;
   first = target_02205fa0[96];
   first.encodedThisAdjustment -= 112;
-  ConfigurePromptActions_02038290(s, s + 0x28610, first, second, target_020bfc00,
-                  target_020bfc00, target_020bfc00);
+  ConfigurePromptActions_02038290(s, s + 0x28610, first, second, gNoCallback,
+                  gNoCallback, gNoCallback);
   RegisterTransferChannelItem(*(int *)(s + 0x28e7c));
 }

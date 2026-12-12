@@ -1,36 +1,47 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectUnlockedRoundEntry ov020_021e6f9c_usa_SelectUnlockedRoundEntry
-#define ShuffleIndexArray target_021e5384
+#define SelectSavedRound ov020_021e6f9c_usa_SelectUnlockedRoundEntry
+#define ShuffleIndexes target_021e5384
 #define GetSaveRecordTableEntry target_0202a41c
-#define ClampInt_021e4fac target_021e4fac
+#define ClampInt target_021e4fac
 /* NAMES END */
-#include "src/guided_codegen/usa/ov020_round_list.h"
+#include "wwdiy/microgame_play.h"
+#include "wwdiy/save.h"
 extern "C" {
-extern u8 target_01ffe200[];
-void ShuffleIndexArray(u8 *, int *, int);
-extern int target_020c0b70;
-extern u8 target_021a2d24[];
-int GetSaveRecordTableEntry(u8 *, int, int);
-void ClampInt_021e4fac(int *, int, int);
+extern SaveManager gSaveManager;
+void ShuffleIndexes(RandomState *, int *order, int count);
+/* SaveRecord.groupSlots[kind][slot]: nonzero when the slot holds a creation. */
+int GetSaveRecordTableEntry(SaveManager *, int kind, int slot);
+void ClampInt(int *value, int min, int max);
 }
-extern "C" void SelectUnlockedRoundEntry(RoundList *list) {
-  int round = *(int *)(list->scene + 0x411f8);
-  if (round && round % 5 == 0 && target_020c0b70 < 220) {
-    list->speedChanged = 1;
-    target_020c0b70 += 10;
+
+/* +10 bpm and the speed-up screen every 5 games while below 220. */
+#define TEMPO_STEP_GAMES 5
+#define TEMPO_STEP 10
+#define TEMPO_MIN 120
+#define TEMPO_MAX 220
+
+/* Round selector of set 14: the games in the save's first 90 game slots,
+ * refilled and shuffled at the start and whenever round reaches a multiple
+ * of their count. The tempo rises 10 every 5 games (with the speed-up
+ * screen) up to 220. */
+extern "C" void SelectSavedRound(PlayRoundList *list) {
+  int round = list->scene->gamesPlayed;
+  if (round && round % TEMPO_STEP_GAMES == 0 && gPlayTempo < TEMPO_MAX) {
+    list->speedUp = 1;
+    gPlayTempo += TEMPO_STEP;
   }
-  ClampInt_021e4fac(&target_020c0b70, 120, 220);
+  ClampInt(&gPlayTempo, TEMPO_MIN, TEMPO_MAX);
   if (round == 0 || (list->count && round % list->count == 0)) {
     list->count = 0;
-    for (int i = 0; i < 90; i++) {
-      if (GetSaveRecordTableEntry(target_021a2d24, 0, i)) {
-        list->entries[list->count].kind = 0;
+    for (int i = 0; i < PLAY_ROUND_BUILTIN_GAMES; i++) {
+      if (GetSaveRecordTableEntry(&gSaveManager, SAVE_KIND_GAME, i)) {
+        list->entries[list->count].kind = PLAY_ROUND_SAVED;
         list->entries[list->count++].id = i;
       }
     }
     for (int i = 0; i < list->count; i++)
       list->order[i] = i;
-    ShuffleIndexArray(target_01ffe200, list->order, list->count);
+    ShuffleIndexes(&gRandom, list->order, list->count);
   }
   int n = round % list->count;
   list->selectedKind = list->entries[list->order[n]].kind;

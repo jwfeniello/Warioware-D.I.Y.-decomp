@@ -2,6 +2,7 @@
 #define SetTransferBrowserVisibility ov005_021f2860_usa_SetTransferBrowserVisibility
 #define SetTransferSlotEnabled target_0220185c
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 #define SetTransferPromptEnabled target_02201bec
 #define HideTransferPanel target_02202e40
 #define SetTransferSelectionPreview target_02201e48
@@ -25,7 +26,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define HideTransferPanelControls4 target_02202574
 #define DrawTransferModeTilemap target_021fb9c4
-#define CopyTilesWithDefault target_01ff87cc
+#define QueueCanvasToVram target_01ff87cc
 #define ResetTransferModeWidgets11To12 target_021ebcf4
 #define SetupTransferModePanelText target_021ebd38
 /* NAMES END */
@@ -54,11 +55,11 @@ void SetTransferPromptEnabled(u8 *, int, int), SetTransferSlotEnabled(u8 *, int,
 }
 extern "C" {
 void DrawTransferModeTilemap(u8 *), SetTransferPromptCallback(u8 *, int, MemberCallbackRecord),
-    CopyTilesWithDefault(u8 *, int, int), ConfigureTransferSceneLayers(u8 *, int),
+    QueueCanvasToVram(u8 *, int, int), ConfigureTransferSceneLayers(u8 *, int),
     ResetTransferModeWidgets11To12(u8 *), SetupTransferModePanelText(u8 *, u8 *);
 }
 extern "C" {
-extern u8 target_020c94f4[];
+extern u8 gScreens[];
 void DisableAllTransferSlots(u8 *), SetTransferBrowserControlsVisibility(u8 *),
     target_021f478c(u8 *, int, int), target_021f3d1c(u8 *, int, int, int);
 }
@@ -109,8 +110,8 @@ extern "C" void SetTransferBrowserVisibility(u8 *s, int show,
   SetTransferBrowserControlsVisibility(s);
   if (leaving) {
     SetTransferSelectionPreview(s, 0, 0, 0);
-    *(int *)(target_020c94f4 + 0xc8) = 0;
-    *(int *)(target_020c94f4 + 0xd0) = 0;
+    *(int *)(gScreens + 0xc8) = 0;
+    *(int *)(gScreens + 0xd0) = 0;
   }
   if (entering || leaving)
     HideTransferPanel(s);

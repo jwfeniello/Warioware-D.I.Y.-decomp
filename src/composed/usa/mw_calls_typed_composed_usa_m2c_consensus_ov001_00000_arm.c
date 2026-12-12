@@ -2,6 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestSceneModeChange_021dfbe4 ov001_021dfbe4_usa_m2c_consensus_composed
 #define RequestSceneMode target_02002298
+#define gNoCallback target_020bfc00
 #define SetSceneDirtyFlag target_020022b0
 /* NAMES END */
 typedef unsigned int u32;
@@ -12,7 +13,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_020bfc00;
+extern M2C_UNK gNoCallback;
 extern s32 target_021a2b88;
 extern s32 target_021a2b94;
 extern s32 target_021a2b98;
@@ -25,7 +26,7 @@ void RequestSceneMode();
 void SetSceneDirtyFlag();
 
 void RequestSceneModeChange_021dfbe4(void *arg0) {
-    M2C_FIELD(arg0, Copy2 *, 0x40f8) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
+    M2C_FIELD(arg0, Copy2 *, 0x40f8) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
     switch (target_021a2b88) {
     case 0:
         RequestSceneMode(M2C_FIELD(arg0, void **, 0x10), 5);

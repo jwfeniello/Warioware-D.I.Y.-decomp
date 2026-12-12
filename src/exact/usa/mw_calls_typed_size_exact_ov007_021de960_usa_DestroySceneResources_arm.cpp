@@ -6,7 +6,7 @@
 #define DestroySoundHandle target_02005b70
 #define DestructImageBuffer target_01ff81fc
 #define ShutdownSceneResources_021e009c target_021e009c
-#define DestructSceneControlBaseMembers target_0203553c
+#define DestructSceneBase target_0203553c
 #define DestructImageBufferC target_02008c44
 #define DestroyMemberAt20 target_0200cd04
 #define OperatorDelete_02002878 target_02002878
@@ -19,7 +19,7 @@ u8 *ShutdownSceneResources_021e009c(u8 *);
 void OperatorDelete_02002878(u8 *);
 u8 *DestroyArray(u8 *, int, int, void (*)(u8 *));
 void DestructImageBuffer(u8 *);
-void DestructSceneControlBaseMembers(u8 *, u8 *);
+void DestructSceneBase(u8 *, u8 *);
 void DestroySoundHandle(u8 *);
 void DestructImageBufferC(u8 *);
 void DestroyMemberAt20(u8 *);
@@ -65,6 +65,6 @@ extern "C" u8 *DestroySceneResources_021de960(u8 *s) {
   DestroyArray(s + 0x25c4, 8, 368, DestructWidget_02012898);
   DestructWidgetList_02012908(s + 0x24ec);
   DestructImageBufferC(s + 0x24d8);
-  DestructSceneControlBaseMembers(s, target_021e545c);
+  DestructSceneBase(s, target_021e545c);
   return s;
 }

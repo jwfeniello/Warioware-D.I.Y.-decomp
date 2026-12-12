@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PositionSongPreviewCursor ov012_021e904c_usa_PositionSongPreviewCursor
 #define _s32_div_f target_020b3f68
+#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned char u8;
 struct Layout {
@@ -13,7 +14,7 @@ struct Owner {
 };
 extern "C" {
 extern Layout target_021edb50;
-extern Owner target_021cad24;
+extern Owner gSaveManagerHigh;
 int _s32_div_f(int, int);
 }
 
@@ -24,7 +25,7 @@ extern "C" void PositionSongPreviewCursor(u8 *scene) {
   *(short *)(scene + 0x10ea8) =
       target_021edb50.x +
       _s32_div_f(*(int *)(scene + 0x1e84c) * 96, 240) / 4096;
-  int mode = target_021cad24.save[0xe605];
+  int mode = gSaveManagerHigh.save[0xe605];
   *(short *)(scene + 0x11542) = 59;
   if (mode == 1 && !*(int *)(scene + 0x1e820)) {
     *(short *)(scene + 0x11542) -= 16;
