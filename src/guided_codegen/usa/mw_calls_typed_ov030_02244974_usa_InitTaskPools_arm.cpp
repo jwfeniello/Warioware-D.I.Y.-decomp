@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitTaskPools ov030_02244974_usa_InitTaskPools
+#define DC_InvalidateRange target_02093df0
+#define memcmp target_020a8d1c
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef void (*Callback)(int);
@@ -20,10 +25,10 @@ extern Keys *target_022557ec[];
 void *target_022438b4(int, int), *target_02242854(int, void *, int),
     *target_02242820(int), *target_022441c0();
 void target_02244280(void *, void *), target_02244270(void *, void *),
-    target_02093df0(void *, int);
-int target_020a8d1c(void *, void *, int);
+    DC_InvalidateRange(void *, int);
+int memcmp(void *, void *, int);
 }
-extern "C" void ov030_02244974_usa_InitTaskPools() {
+extern "C" void InitTaskPools() {
   target_02255848 = (TaskPool *)target_022438b4(128, 4);
   for (int i = 0; i < 2; i++) {
     target_02255848[i].count = target_0224f00c[i];

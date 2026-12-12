@@ -1,4 +1,46 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartButtonPressAnimation ov008_021e2610_usa_point_update
+#define SetSpriteAnimationIndex target_0200aa2c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define RestartControlAnimation target_0200f274
+#define IsValidArchiveHeader target_0202da58_a2
+#define ClearSaveRecordIfEnabled target_0202878c
+#define GetMessageString target_0200c3cc
+#define CallIfEnabled target_020075e0_a3
+#define ConstructSceneControlBase target_02008c18_a3
+#define PushControlAnimationKeyframe target_0200d840_a3
+#define SetControlVisibility target_0200ea20_a4
+#define SetEntryAnimation target_02011960_a4
+#define DrawTileGraphicToLayers target_020169b0_a7
+#define ClearAndInitRecord_0203029c target_0203029c_a2
+#define CallClearAndInitTrackData target_02031fa4_a2
+#define ClearBuffer3800_02032160 target_02032160_a2
+#define StartRecordPanelSlide target_021e2464_a4
+#define DrawRecordSlotText target_021e2bc4_a3
+#define DestructImageBufferC target_02008c44_a6
+#define DestructRecordScene target_021de7b8
+#define DestructRecordSceneDeleting target_021dea04
+#define LoadTwoResources target_0200136c
+#define RequestSceneMode target_02002298
+#define PlaySoundEffect target_02005ba4
+#define FillTilemapRange target_02008e20
+#define CopyTilemap target_02008fe0
+#define DrawTiledWindow target_0200910c
+#define LoadScreenTilemap target_02009380
+#define UpdateAnimationTimer target_0200d814
+#define SetWidgetPosition target_0200e560
+#define SetAnimationActive target_0200ee2c
+#define MoveSpriteToObjectPos target_0200f144
+#define InitPreviewDescriptor target_02016854
+#define SetRecordSlotHalfword target_0202a3dc
+#define CommitSaveWithWorkerSync target_0202c25c
+#define MemCopyAsm target_020956d8
+#define RefreshSelectedRecordPreview target_021e2d8c
+#define UpdateRecordSlotActions target_021e2f18
+#define FocusSelectedRecordSlot target_021e3118
+#define DrawRecordSlotEntry target_021e3244
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -61,61 +103,61 @@ extern s8 target_020c0b55;
 extern s8 target_020c0b56;
 extern s8 target_021a2b67;
 extern s8 target_021a2b68;
-s32  target_0202da58_a2(void *, s32);
+s32  IsValidArchiveHeader(void *, s32);
 s32  target_0202da58_a4(void *, s32, s32, s32);
-s32 target_0202878c(void *, void *, s32);
+s32 ClearSaveRecordIfEnabled(void *, void *, s32);
 s32 target_0202da58(void *);
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void  target_020075e0_a3(void *, s32, s32);
-void  target_02008c18_a3(void *, s32, s32);
-void  target_0200d840_a3(void *, s32, s32);
-void  target_0200ea20_a4(void *, s32, s32, s32);
-void  target_02011960_a4(void *, s32, s32, s32);
-void  target_020169b0_a7(void *, s32, s32, s32, u8, s32, s32);
-void  target_0203029c_a2(s32, s32);
-void  target_02031fa4_a2(M2C_UNK *, s32);
-void  target_02032160_a2(void *, s32);
-void  target_021e2464_a4(void *, s32, s32, s32);
-void  target_021e2bc4_a3(void *, s32, s32);
+s8 * GetMessageString(M2C_UNK *, s32);
+void  CallIfEnabled(void *, s32, s32);
+void  ConstructSceneControlBase(void *, s32, s32);
+void  PushControlAnimationKeyframe(void *, s32, s32);
+void  SetControlVisibility(void *, s32, s32, s32);
+void  SetEntryAnimation(void *, s32, s32, s32);
+void  DrawTileGraphicToLayers(void *, s32, s32, s32, u8, s32, s32);
+void  ClearAndInitRecord_0203029c(s32, s32);
+void  CallClearAndInitTrackData(M2C_UNK *, s32);
+void  ClearBuffer3800_02032160(void *, s32);
+void  StartRecordPanelSlide(void *, s32, s32, s32);
+void  DrawRecordSlotText(void *, s32, s32);
 void  target_021e2bc4_a4(void *, s32, s32, s32);
-void *  target_02008c44_a6(void *, s32, s32, s32, s32, s32);
+void *  DestructImageBufferC(void *, s32, s32, s32, s32, s32);
 void * target_02008c44(void *);
-void * target_021de7b8(void *);
-void * target_021dea04(void *);
-void target_0200136c(M2C_UNK *);
-void target_02002298(void *, s32);
-void target_02005ba4(void *, s32);
+void * DestructRecordScene(void *);
+void * DestructRecordSceneDeleting(void *);
+void LoadTwoResources(M2C_UNK *);
+void RequestSceneMode(void *, s32);
+void PlaySoundEffect(void *, s32);
 void target_02008c18(void *);
-void target_02008e20(void *, u16);
-void target_02008fe0(void *, s32, s32, void *);
-void target_0200910c(void *, u32, u32, s32, s32, void *);
-void target_02009380(void *, M2C_UNK *, s32, s32);
-void target_0200aa2c(void *, s16);
-void target_0200d814(void *);
-void target_0200e560(void *, s16, s16);
-void target_0200ee2c(void *, s32);
-void target_0200f084(void *, s16, s32, u16, u8);
-void target_0200f144(void *, void *, u16, s32);
-void target_0200f274(void *, u16);
-void target_02016854(void *, void *, s32, s16);
-void target_0202a3dc(M2C_UNK *, s32, s32, s16);
-void target_0202c25c(M2C_UNK *);
-void target_020956d8(void *, u32, u32);
-void target_021e2d8c(void *);
-void target_021e2f18(void *);
-void target_021e3118(void *);
-void target_021e3244(void *);
+void FillTilemapRange(void *, u16);
+void CopyTilemap(void *, s32, s32, void *);
+void DrawTiledWindow(void *, u32, u32, s32, s32, void *);
+void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
+void SetSpriteAnimationIndex(void *, s16);
+void UpdateAnimationTimer(void *);
+void SetWidgetPosition(void *, s16, s16);
+void SetAnimationActive(void *, s32);
+void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
+void MoveSpriteToObjectPos(void *, void *, u16, s32);
+void RestartControlAnimation(void *, u16);
+void InitPreviewDescriptor(void *, void *, s32, s16);
+void SetRecordSlotHalfword(M2C_UNK *, s32, s32, s16);
+void CommitSaveWithWorkerSync(M2C_UNK *);
+void MemCopyAsm(void *, u32, u32);
+void RefreshSelectedRecordPreview(void *);
+void UpdateRecordSlotActions(void *);
+void FocusSelectedRecordSlot(void *);
+void DrawRecordSlotEntry(void *);
 
-void ov008_021e2610_usa_point_update(void *arg0) {
+void StartButtonPressAnimation(void *arg0) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     u8 outgoing_0;
     s32 temp_r1;
 
-    target_0200aa2c(arg0 + 0x25894, 0x7B);
+    SetSpriteAnimationIndex(arg0 + 0x25894, 0x7B);
     outgoing_0 = 1;
-    target_0200f084(arg0 + 0x257CC, 0xC8, 0x68, 0x3CU, outgoing_0);
-    target_0200f274(arg0 + 0x2593C, 0x3CU);
+    MoveWidgetToAbsolutePositionAlt(arg0 + 0x257CC, 0xC8, 0x68, 0x3CU, outgoing_0);
+    RestartControlAnimation(arg0 + 0x2593C, 0x3CU);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&target_021e5540, s32 *, 0x180);

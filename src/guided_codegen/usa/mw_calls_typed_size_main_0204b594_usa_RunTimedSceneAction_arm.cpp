@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RunTimedSceneAction main_0204b594_usa_RunTimedSceneAction
+#define ReadScriptBoolean target_0204c52c
+#define DynamicCast target_020b6384
+/* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern u8 target_020c165c[];
@@ -25,18 +30,18 @@ public:
   virtual void action17();
 };
 
-extern "C" int main_0204b594_usa_RunTimedSceneAction(u8 *script) {
+extern "C" int RunTimedSceneAction(u8 *script) {
   u8 *command;
   if (!script[0xd5]) {
     script[0xd5] = 1;
     u8 *object = *(u8 **)(script + 8);
     if (object)
-      object = target_020b6384(object, target_020c0544, target_020c165c, -1);
+      object = DynamicCast(object, target_020c0544, target_020c165c, -1);
     if (object) {
       command = (u8 *)&target_021cc998;
       u8 first = 0, second = 0;
-      target_0204c52c(script, &first, command + 4);
-      target_0204c52c(script, &second, command + 12);
+      ReadScriptBoolean(script, &first, command + 4);
+      ReadScriptBoolean(script, &second, command + 12);
       typedef void (*Action)(u8 *);
       if (first) {
         if (second)

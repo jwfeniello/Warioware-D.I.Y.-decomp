@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AnimateSoundCursorTowardSlot ov018_021f2be4_usa_switch_mode
+#define SetAnimationIfChanged target_0200aa6c
+#define DynamicCast target_020b6384
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,10 +37,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 extern s32 target_020c0544;
 extern s32 target_020c0588;
-s32 target_020b6384(s32 *, M2C_UNK *, M2C_UNK *, s32);
-void target_0200aa6c(void *, s32);
+s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+void SetAnimationIfChanged(void *, s32);
 
-void ov018_021f2be4_usa_switch_mode(void *arg0, void *arg1) {
+void AnimateSoundCursorTowardSlot(void *arg0, void *arg1) {
     s16 temp_r1;
     s16 temp_r1_2;
     u32 temp_r1_3;
@@ -47,7 +52,7 @@ void ov018_021f2be4_usa_switch_mode(void *arg0, void *arg1) {
 
     var_r0 = arg1;
     if (arg1 != NULL) {
-        var_r0 = (void *) target_020b6384((s32 *) var_r0, &target_020c0544, &target_020c0588, -1);
+        var_r0 = (void *) DynamicCast((s32 *) var_r0, &target_020c0544, &target_020c0588, -1);
     }
     temp_r2 = M2C_FIELD(arg1, s16 *, 0x14);
     temp_r1 = M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x209FC) * 0x170) + (s32) arg0), s16 *, 0x1B118);
@@ -59,12 +64,12 @@ void ov018_021f2be4_usa_switch_mode(void *arg0, void *arg1) {
             case 0:
             case 4:
             case 6:
-                target_0200aa6c(var_r0 + 0xC8, 0x64);
+                SetAnimationIfChanged(var_r0 + 0xC8, 0x64);
                 break;
             case 1:
             case 5:
             case 7:
-                target_0200aa6c(var_r0 + 0xC8, 0x65);
+                SetAnimationIfChanged(var_r0 + 0xC8, 0x65);
                 break;
                 break;
             }
@@ -77,12 +82,12 @@ void ov018_021f2be4_usa_switch_mode(void *arg0, void *arg1) {
             case 0:
             case 2:
             case 4:
-                target_0200aa6c(var_r0 + 0xC8, 0x62);
+                SetAnimationIfChanged(var_r0 + 0xC8, 0x62);
                 return;
             case 1:
             case 3:
             case 5:
-                target_0200aa6c(var_r0 + 0xC8, 0x63);
+                SetAnimationIfChanged(var_r0 + 0xC8, 0x63);
                 return;
             }
         }
@@ -91,10 +96,10 @@ void ov018_021f2be4_usa_switch_mode(void *arg0, void *arg1) {
             M2C_FIELD(arg1, s16 *, 0x14) = (s16) (temp_r2 + 2);
             temp_r0 = var_r0 + 0xC8;
             if (M2C_FIELD(arg0, s32 *, 0x1C5CC) == 1) {
-                target_0200aa6c(temp_r0, 0x69);
+                SetAnimationIfChanged(temp_r0, 0x69);
                 return;
             }
-            target_0200aa6c(temp_r0, 0x67);
+            SetAnimationIfChanged(temp_r0, 0x67);
             return;
         }
         if ((s32) temp_r2 <= (s32) temp_r1) {
@@ -103,9 +108,9 @@ void ov018_021f2be4_usa_switch_mode(void *arg0, void *arg1) {
         M2C_FIELD(arg1, s16 *, 0x14) = (s16) (temp_r2 - 2);
         temp_r0_2 = var_r0 + 0xC8;
         if (M2C_FIELD(arg0, s32 *, 0x1C5CC) == 1) {
-            target_0200aa6c(temp_r0_2, 0x68);
+            SetAnimationIfChanged(temp_r0_2, 0x68);
             return;
         }
-        target_0200aa6c(temp_r0_2, 0x66);
+        SetAnimationIfChanged(temp_r0_2, 0x66);
     }
 }

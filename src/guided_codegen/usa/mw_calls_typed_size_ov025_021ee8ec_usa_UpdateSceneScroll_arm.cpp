@@ -1,6 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSceneScroll_021ee8ec ov025_021ee8ec_usa_UpdateSceneScroll
+#define CopyTilemapRectangle target_0200906c
+#define LinearInterpolate target_0200c4b8
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-int target_0200c4b8(int, int, int, int, int);
+int LinearInterpolate(int, int, int, int, int);
 struct Display {
   u8 pad[0xbc];
   int primary;
@@ -9,14 +14,14 @@ struct Display {
 };
 extern Display target_020c94f4;
 extern u8 target_021a0ae4[], target_021a0b34[];
-void target_0200906c(u8 *, int, int, int, int, u8 *, int, int);
+void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int);
 }
-extern "C" void ov025_021ee8ec_usa_UpdateSceneScroll(u8 *scene, int time) {
+extern "C" void UpdateSceneScroll_021ee8ec(u8 *scene, int time) {
   int frame = time >> 12;
   if (!scene[0x44fe2]) {
     if (frame >= 61 && frame <= 240)
       (*(int *)(scene + 0x44fdc)) =
-          target_0200c4b8(frame, 61, 240, 0, 384 << 12);
+          LinearInterpolate(frame, 61, 240, 0, 384 << 12);
     else if (frame < 60)
       (*(int *)(scene + 0x44fdc)) = 0;
     if ((*(int *)(scene + 0x44fdc)) >= (384 << 12)) {
@@ -27,8 +32,8 @@ extern "C" void ov025_021ee8ec_usa_UpdateSceneScroll(u8 *scene, int time) {
   if (((*(int *)(scene + 0x44fdc)) >> 12) > 256) {
     target_020c94f4.primary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
     target_020c94f4.secondary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
-    target_0200906c(target_021a0ae4, 0, 0, 48, 24, scene + 0x42894, 32, 0);
-    target_0200906c(target_021a0b34, 0, 0, 48, 24, scene + 0x428a8, 32, 0);
+    CopyTilemapRectangle(target_021a0ae4, 0, 0, 48, 24, scene + 0x42894, 32, 0);
+    CopyTilemapRectangle(target_021a0b34, 0, 0, 48, 24, scene + 0x428a8, 32, 0);
   } else {
     target_020c94f4.primary = ((*(int *)(scene + 0x44fdc)) >> 12);
     target_020c94f4.secondary = ((*(int *)(scene + 0x44fdc)) >> 12);

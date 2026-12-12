@@ -18,6 +18,7 @@ from functools import lru_cache
 import struct
 from tempfile import TemporaryDirectory
 from pathlib import Path
+from source_names import link_view
 from unicorn import (
     Uc,
     UcError,
@@ -720,7 +721,7 @@ def compare_fill(module, address, size, thumb, path, cases, first_seed, fill, sn
     if compiled is None:
         return {"status": "fail", "reason": error}
     symbol, code = compiled
-    returns = return_kind(Path(path).read_text(errors="replace"), symbol)
+    returns = return_kind(link_view(Path(path).read_text(errors="replace")), symbol)
     covered = set()
     counts = {"pass": 0, "partial": 0, "fail": 0, "skip": 0}
     for case in range(first_seed, first_seed + cases):

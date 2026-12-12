@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FinishEditorRectSelection ov019_021f0770_usa_ast
+#define PlaySoundEffect target_02005ba4
+#define SwapHalfwords_021f0844 target_021f0844
+#define StopSoundHandle_02005be0 target_02005be0
+#define StartEditorObjectMotionPreview target_021f908c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,12 +37,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-void target_02005ba4(void *, s32);
-void target_02005be0(void *, s32);
-void target_021f0844(s16 *, s16 *);
-void target_021f908c(void *);
+void PlaySoundEffect(void *, s32);
+void StopSoundHandle_02005be0(void *, s32);
+void SwapHalfwords_021f0844(s16 *, s16 *);
+void StartEditorObjectMotionPreview(void *);
 
-void ov019_021f0770_usa_ast(void *arg0, void *arg1)
+void FinishEditorRectSelection(void *arg0, void *arg1)
 {
   struct ObjectFields
   {
@@ -56,28 +63,28 @@ void ov019_021f0770_usa_ast(void *arg0, void *arg1)
   {
     if (((s32) ((struct ObjectFields *) arg0)->field_2b82e) > ((s32) ((struct ObjectFields *) arg0)->field_2b832))
     {
-      target_021f0844(arg0 + 0x2B82E, arg0 + 0x2B832);
+      SwapHalfwords_021f0844(arg0 + 0x2B82E, arg0 + 0x2B832);
     }
     if (((s32) ((struct ObjectFields *) arg0)->field_2b830) > ((s32) ((struct ObjectFields *) arg0)->field_2b834))
     {
-      target_021f0844(arg0 + 0x2B830, arg0 + 0x2B834);
+      SwapHalfwords_021f0844(arg0 + 0x2B830, arg0 + 0x2B834);
     }
     if (((struct ObjectFields *) arg0)->field_2b730 != 0x16)
     {
-      target_021f908c(arg0);
+      StartEditorObjectMotionPreview(arg0);
     }
     temp_r0 = arg0;
     temp_r0 = temp_r0 + 0x29D8;
     if (((struct ObjectFields *) arg0)->field_2b83e != 0)
     {
-      target_02005ba4(temp_r0, 0x33);
+      PlaySoundEffect(temp_r0, 0x33);
     }
     else
     {
-      target_02005ba4(temp_r0, 0x30);
+      PlaySoundEffect(temp_r0, 0x30);
     }
     ((struct ObjectFields *) arg0)->field_2b83e = 0U;
-    target_02005be0(arg0 + 0x29E0, 0);
+    StopSoundHandle_02005be0(arg0 + 0x29E0, 0);
   }
 }
 

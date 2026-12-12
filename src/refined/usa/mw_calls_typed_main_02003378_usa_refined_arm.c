@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartCardRead main_02003378_usa_refined
+#define SendCardReadCommand target_020030c8
+#define WaitCardReadStatus target_02003274
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,18 +36,18 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 extern M2C_UNK target_020c94a8;
-extern s32 target_020030c8();
-extern s32 target_02003274();
+extern s32 SendCardReadCommand();
+extern s32 WaitCardReadStatus();
 
-s32 main_02003378_usa_refined(u32 arg0) {
+s32 StartCardRead(u32 arg0) {
     if (M2C_FIELD(&target_020c94a8, s32 *, 0x3C) == 1) {
         return 1;
     }
-    if ((s32) target_020030c8(arg0, M2C_FIELD(&target_020c94a8, s32 *, 0x44)) == 0) {
+    if ((s32) SendCardReadCommand(arg0, M2C_FIELD(&target_020c94a8, s32 *, 0x44)) == 0) {
         return 0;
     }
     M2C_FIELD(&target_020c94a8, s32 *, 0x3C) = 1;
     M2C_FIELD(&target_020c94a8, u32 *, 8) = arg0;
-    return target_02003274(-1);
+    return WaitCardReadStatus(-1);
 }
 

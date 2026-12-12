@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSceneSpriteFrames_ov021 ov021_021e9708_usa_m2c_consensus_tables_sweep_sp2p4_array5_s
+#define LoadSceneTileSprites ov021_021e98c8_usa_m2c_consensus_tables_sweep_sp2p4_array5_s
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadScenePaletteData target_02007bac
+#define LoadSceneBackgroundCharData target_02008a28
+#define LoadTileResourceAt target_02008fac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,12 +46,12 @@ extern M2C_UNK target_021ed694;
 extern M2C_UNK target_021ed760;
 extern M2C_UNK target_021ed858;
 extern M2C_UNK target_021eedd8;
-s32 target_02007eb0(s32);
-u32 target_02007bac(void *, void *, s32, s32, u32);
-void target_02008a28(s32, u32 *, s32, s32);
-void target_02008fac(void *, s32, void *);
+s32 GetSpriteShapeSizeIndex(s32);
+u32 LoadScenePaletteData(void *, void *, s32, s32, u32);
+void LoadSceneBackgroundCharData(s32, u32 *, s32, s32);
+void LoadTileResourceAt(void *, s32, void *);
 
-void ov021_021e9708_usa_m2c_consensus_tables_sweep_sp2p4_array5_s(s32 arg0, s32 arg1) {
+void LoadSceneSpriteFrames_ov021(s32 arg0, s32 arg1) {
     s32 temp_r0;
     s32 var_r4;
     s32 var_r5;
@@ -61,19 +69,19 @@ void ov021_021e9708_usa_m2c_consensus_tables_sweep_sp2p4_array5_s(s32 arg0, s32 
         if (var_r4 >= 6) {
             M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) & ~4);
         } else {
-            target_02007bac((void *) ((0xC * target_02007eb0(0x14)) + (s32) &target_021a0a6c), &target_021eedd8, 0, 0, 0x40U);
-            target_02008a28(0x16, *(u32 *)((u8 *)&target_021ed858 + ((var_r4 * 4))), 0, 1);
-            target_02008fac(&target_021a0af8, 0, (void *) ((var_r4 * 0x14) + (arg0 + 0x4269C)));
+            LoadScenePaletteData((void *) ((0xC * GetSpriteShapeSizeIndex(0x14)) + (s32) &target_021a0a6c), &target_021eedd8, 0, 0, 0x40U);
+            LoadSceneBackgroundCharData(0x16, *(u32 *)((u8 *)&target_021ed858 + ((var_r4 * 4))), 0, 1);
+            LoadTileResourceAt(&target_021a0af8, 0, (void *) ((var_r4 * 0x14) + (arg0 + 0x4269C)));
         }
         if (var_r5 >= 0) {
-            target_02007bac((void *) ((0xC * target_02007eb0(0x24)) + (s32) &target_021a0a6c), &target_021eedd8, 0, 0, 0x40U);
-            target_02008a28(0x26, *(u32 *)((u8 *)&target_021ed760 + ((var_r5 * 4))), 0, 1);
-            target_02008fac(&target_021a0b48, 0, (void *) ((var_r5 * 0x14) + (arg0 + 0x42714)));
+            LoadScenePaletteData((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &target_021a0a6c), &target_021eedd8, 0, 0, 0x40U);
+            LoadSceneBackgroundCharData(0x26, *(u32 *)((u8 *)&target_021ed760 + ((var_r5 * 4))), 0, 1);
+            LoadTileResourceAt(&target_021a0b48, 0, (void *) ((var_r5 * 0x14) + (arg0 + 0x42714)));
         }
     }
 }
 
-void ov021_021e98c8_usa_m2c_consensus_tables_sweep_sp2p4_array5_s(s32 arg0, s32 arg1) {
+void LoadSceneTileSprites(s32 arg0, s32 arg1) {
     s32 temp_r1;
     s32 var_r4;
     s32 var_r5;
@@ -91,18 +99,18 @@ void ov021_021e98c8_usa_m2c_consensus_tables_sweep_sp2p4_array5_s(s32 arg0, s32 
         M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) & ~4);
     } else {
         M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) | 4);
-        target_02007bac((void *) ((0xC * target_02007eb0(0x14)) + (s32) &target_021a0a6c), &target_021eedd8, 0, 0, 0x40U);
-        target_02008a28(0x16, *(u32 *)((u8 *)&target_021ed858 + ((var_r4 * 4))), 0, 1);
-        target_02008fac(&target_021a0af8, 0, (void *) ((var_r4 * 0x14) + (arg0 + 0x4269C)));
+        LoadScenePaletteData((void *) ((0xC * GetSpriteShapeSizeIndex(0x14)) + (s32) &target_021a0a6c), &target_021eedd8, 0, 0, 0x40U);
+        LoadSceneBackgroundCharData(0x16, *(u32 *)((u8 *)&target_021ed858 + ((var_r4 * 4))), 0, 1);
+        LoadTileResourceAt(&target_021a0af8, 0, (void *) ((var_r4 * 0x14) + (arg0 + 0x4269C)));
     }
     if (var_r5 >= 0) {
-        target_02007bac((void *) ((0xC * target_02007eb0(0x24)) + (s32) &target_021a0a6c), &target_021eedd8, 0, 0, 0x40U);
-        target_02008a28(0x26, *(u32 *)((u8 *)&target_021ed760 + ((var_r5 * 4))), 0, 1);
-        target_02008fac(&target_021a0b48, 0, (void *) ((var_r5 * 0x14) + (arg0 + 0x42714)));
+        LoadScenePaletteData((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &target_021a0a6c), &target_021eedd8, 0, 0, 0x40U);
+        LoadSceneBackgroundCharData(0x26, *(u32 *)((u8 *)&target_021ed760 + ((var_r5 * 4))), 0, 1);
+        LoadTileResourceAt(&target_021a0b48, 0, (void *) ((var_r5 * 0x14) + (arg0 + 0x42714)));
         return;
     }
-    target_02007bac((void *) ((0xC * target_02007eb0(0x24)) + (s32) &target_021a0a6c), M2C_FIELD(&target_021ed694, void **, 0x190), 0, 0, 0x40U);
-    target_02008a28(0x26, M2C_FIELD(&target_021ed694, u32 **, 0x148), 0, 1);
-    target_02008fac(&target_021a0b48, 0, arg0 + 0x42520);
+    LoadScenePaletteData((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &target_021a0a6c), M2C_FIELD(&target_021ed694, void **, 0x190), 0, 0, 0x40U);
+    LoadSceneBackgroundCharData(0x26, M2C_FIELD(&target_021ed694, u32 **, 0x148), 0, 1);
+    LoadTileResourceAt(&target_021a0b48, 0, arg0 + 0x42520);
 }
 

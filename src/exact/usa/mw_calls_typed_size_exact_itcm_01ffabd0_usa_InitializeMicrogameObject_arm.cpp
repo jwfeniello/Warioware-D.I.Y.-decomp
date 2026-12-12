@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitializeMicrogameObject itcm_01ffabd0_usa_InitializeMicrogameObject
+#define IsObjectSlotUsed target_02030964
+#define IsObjectRuleSlotUsed target_02030a34
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+/* NAMES END */
 // Puts one microgame object into its starting state when a microgame begins.
 //
 // Rule 0 of every object holds its start settings, decoded by
@@ -60,18 +66,18 @@ struct Obj { u8 b[OBJECT_SIZE]; };
 #define TIME_RANDOM         1  // mode: a random time between low and high
 
 extern "C" {
-int target_02030964(u8 *, int), target_02030a34(u8 *, int, int),
-    target_01ff80b4(u8 *, int, int);
+int IsObjectSlotUsed(u8 *, int), IsObjectRuleSlotUsed(u8 *, int, int),
+    RandomRangeInclusive_01ff80b4(u8 *, int, int);
 void target_01ffd420(u8 *, int, int),
     target_01ffd5a8(u8 *, int, int, int, int, int, int, int);
 }
-#define IsObjectDefined target_02030964          // (game, object)
-#define RuleHasActions target_02030a34           // (game, object, rule)
-#define RandomRange target_01ff80b4              // (random, low, high), inclusive
+#define IsObjectDefined IsObjectSlotUsed          // (game, object)
+#define RuleHasActions IsObjectRuleSlotUsed           // (game, object, rule)
+#define RandomRange RandomRangeInclusive_01ff80b4              // (random, low, high), inclusive
 #define UpdateAttachedObjectPositions target_01ffd420
 #define PlaceMicrogameObjectInRegion target_01ffd5a8
 
-extern "C" void itcm_01ffabd0_usa_InitializeMicrogameObject(u8 *s, int id) {
+extern "C" void InitializeMicrogameObject(u8 *s, int id) {
   int nv;
   int off = id * OBJECT_SIZE;
   (s + 0x50)[off] = 0;  // inactive unless the object exists and has a start rule

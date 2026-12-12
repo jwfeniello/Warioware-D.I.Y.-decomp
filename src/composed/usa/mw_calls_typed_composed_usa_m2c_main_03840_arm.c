@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetCardCommandRegisters main_02094164_usa_m2c_composed
+#define SetCardCommandWord target_0209393c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,15 +40,15 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-extern s32 target_0209393c();
+extern s32 SetCardCommandWord();
 extern s32 target_021d48d8;
 
-s32 main_02094164_usa_m2c_composed(u32 arg0) {
+s32 SetCardCommandRegisters(u32 arg0) {
     switch (arg0) {
     case 0:
         return 0x02256900;
     case 2:
-        if ((M2C_FIELD(&target_021d48d8, s32 *, 4) == 0) || (((s32) target_0209393c() & 3) == 1)) {
+        if ((M2C_FIELD(&target_021d48d8, s32 *, 4) == 0) || (((s32) SetCardCommandWord() & 3) == 1)) {
             return 0;
         }
         return 0x023E0000;

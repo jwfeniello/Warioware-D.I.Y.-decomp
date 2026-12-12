@@ -1,8 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LightenPaletteColors main_02007c60_usa_LightenPaletteColors
+/* NAMES END */
 typedef unsigned short u16;
 typedef unsigned char u8;
 struct Palette { int pad; u16 *colors; };
 
-extern "C" void main_02007c60_usa_LightenPaletteColors(Palette *dest, int start, int count, Palette *source, int scale)
+extern "C" void LightenPaletteColors(Palette *dest, int start, int count, Palette *source, int scale)
 {
     u16 *out = dest->colors + start;
     u16 *in = source ? source->colors : out;

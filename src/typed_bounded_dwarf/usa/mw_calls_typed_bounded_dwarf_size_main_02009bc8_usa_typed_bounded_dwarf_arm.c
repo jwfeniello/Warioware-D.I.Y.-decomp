@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetAllBackgroundLayers main_02009bc8_usa_typed_bounded_dwarf
+#define FillBackgroundLayerDma target_02008e38
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,9 +50,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern u8 target_021a0ad0[];
-extern void target_02008e38();
+extern void FillBackgroundLayerDma();
 
-void  main_02009bc8_usa_typed_bounded_dwarf(int *a1)
+void  ResetAllBackgroundLayers(int *a1)
 {
   int i; 
   unsigned short *v2; 
@@ -56,7 +60,7 @@ void  main_02009bc8_usa_typed_bounded_dwarf(int *a1)
   for ( i = 0; i < 8; ++i )
   {
     v2 = (unsigned short *)((char *)((void *)target_021a0ad0) + 20 * i);
-    target_02008e38(v2, 0, 0, v2[4]);
+    FillBackgroundLayerDma(v2, 0, 0, v2[4]);
     *((u8 *)v2 + 16) = 1;
   }
 }

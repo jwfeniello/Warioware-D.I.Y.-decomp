@@ -1,10 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitCallbackWidget main_02011bc0_usa_InitCallbackWidget
+#define ConstructMenuControlBase target_0200fe84
+/* NAMES END */
 typedef unsigned char u8;
 class Receiver;
 typedef void (Receiver::*Callback)(void *);
 extern "C" {
 extern Callback target_020c050c[], target_020bfc00;
 extern int target_020c0808[];
-void target_0200fe84(u8 *);
+void ConstructMenuControlBase(u8 *);
 }
 
 #pragma always_inline on
@@ -12,8 +16,8 @@ static inline void SetCallback(u8 *self, Callback cb) {
   *(Callback *)(self + 0xe0) = *&cb;
 }
 
-extern "C" u8 *main_02011bc0_usa_InitCallbackWidget(u8 *self) {
-  target_0200fe84(self);
+extern "C" u8 *InitCallbackWidget(u8 *self) {
+  ConstructMenuControlBase(self);
   *(int **)self = target_020c0808;
   *(short *)(self + 0xd6) = 0;
   *(short *)(self + 0xd8) = 0;

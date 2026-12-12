@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ProcessSceneDataTable ov011_021e1fd0_usa_m2c_records_sweep_sp2p4_natural_s
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,7 +42,7 @@ struct Data_func_ov011_021e1fd0_arg0 {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 
-void ov011_021e1fd0_usa_m2c_records_sweep_sp2p4_natural_s(struct Data_func_ov011_021e1fd0_arg0 *arg0, s32 arg1) {
+void ProcessSceneDataTable(struct Data_func_ov011_021e1fd0_arg0 *arg0, s32 arg1) {
     s32 temp_r2;
 
     arg0->field_14b6c += arg0->field_14b74;

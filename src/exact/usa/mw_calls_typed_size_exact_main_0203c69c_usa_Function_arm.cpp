@@ -1,3 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawTextEditorGlyphCanvas main_0203c69c_usa_Function
+#define GetSpriteTileNumber target_0200aa84
+#define ConstructImageBuffer target_01ff81c4
+#define DestructImageBuffer target_01ff81fc
+#define InitCanvasSurface target_01ff82f0
+#define FillBufferRange target_01ff8398
+#define DrawGlyphWithDefault target_01ff8724
+/* NAMES END */
 typedef unsigned char u8;
 
 #define I32(p, o) (*(int *)((u8 *)(p) + (o)))
@@ -8,20 +17,20 @@ struct Builder {
 
 struct Elem { u8 pad[0xc8]; u8 sub[0x170 - 0xc8]; };
 extern "C" {
-int target_0200aa84(void *);
-void target_01ff81c4(Builder *);
-void target_01ff81fc(Builder *);
-void target_01ff82f0(Builder *, int, int);
-void target_01ff8398(Builder *, int);
-void target_01ff8724(Builder *, int, int);
+int GetSpriteTileNumber(void *);
+void ConstructImageBuffer(Builder *);
+void DestructImageBuffer(Builder *);
+void InitCanvasSurface(Builder *, int, int);
+void FillBufferRange(Builder *, int);
+void DrawGlyphWithDefault(Builder *, int, int);
 }
 
-extern "C" void main_0203c69c_usa_Function(u8 *obj) {
+extern "C" void DrawTextEditorGlyphCanvas(u8 *obj) {
     Builder b;
-    target_01ff81c4(&b);
-    target_01ff82f0(&b, 2, 2);
-    target_01ff8398(&b, 0);
+    ConstructImageBuffer(&b);
+    InitCanvasSurface(&b, 2, 2);
+    FillBufferRange(&b, 0);
     for (int i = 0; i < I32(obj, 0xb4d8); i++)
-        target_01ff8724(&b, 0x18, target_0200aa84(((Elem *)(obj + 0x7870))[i].sub) << 7);
-    target_01ff81fc(&b);
+        DrawGlyphWithDefault(&b, 0x18, GetSpriteTileNumber(((Elem *)(obj + 0x7870))[i].sub) << 7);
+    DestructImageBuffer(&b);
 }

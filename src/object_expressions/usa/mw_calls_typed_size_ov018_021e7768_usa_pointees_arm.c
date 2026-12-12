@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetMusicSettingAndApply ov018_021e7768_usa_pointees
+#define SetWidgetTextFromTable target_02037c78_a4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,9 +37,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern s32 target_021a2bac;
 extern s32 target_021a2c48;
 extern s32 target_021a2c50;
-void  target_02037c78_a4(void *, void *, s32, s32);
+void  SetWidgetTextFromTable(void *, void *, s32, s32);
 
-void ov018_021e7768_usa_pointees(void *arg0, s32 arg1) {
+void SetMusicSettingAndApply(void *arg0, s32 arg1) {
     u32 var_r2;
 
     var_r2 = M2C_FIELD(arg0, u8 *, 0x2B728);
@@ -43,6 +47,6 @@ void ov018_021e7768_usa_pointees(void *arg0, s32 arg1) {
     if (target_021a2c48 == 4) {
         var_r2 += 0x30;
     }
-    target_02037c78_a4(arg0, (void *) arg1, (s32) var_r2, target_021a2c48);
+    SetWidgetTextFromTable(arg0, (void *) arg1, (s32) var_r2, target_021a2c48);
 }
 

@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PlaceMicrogameObjectAndUpdate itcm_01ffd884_usa_parameter_types
+#define UpdateAttachedObjectPositions target_01ffd420
+#define PlaceMicrogameObjectInRegion target_01ffd5a8
+#define DrawMicrogameObjectFrame target_01ffdbdc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,11 +36,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-void target_01ffd420(void **, u8 *, M2C_UNK *);
-void target_01ffd5a8(u32 *, s32, s32, s32, s32, s32, u8, s32);
-void target_01ffdbdc(void **, s32);
+void UpdateAttachedObjectPositions(void **, u8 *, M2C_UNK *);
+void PlaceMicrogameObjectInRegion(u32 *, s32, s32, s32, s32, s32, u8, s32);
+void DrawMicrogameObjectFrame(void **, s32);
 
-void itcm_01ffd884_usa_parameter_types(void **arg0, s32 arg1, void **arg2, s32 arg3, int arg4, s32 arg5, u8 arg6) {
+void PlaceMicrogameObjectAndUpdate(void **arg0, s32 arg1, void **arg2, s32 arg3, int arg4, s32 arg5, u8 arg6) {
     s32 outgoing_c;
     u8 outgoing_8;
     s32 outgoing_4;
@@ -45,12 +51,12 @@ void itcm_01ffd884_usa_parameter_types(void **arg0, s32 arg1, void **arg2, s32 a
     outgoing_4 = arg5;
     outgoing_8 = (s32) arg6;
     outgoing_c = 8;
-    target_01ffd5a8((u32 *) arg0, arg1, (s32) arg2, arg3, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    target_01ffd420(arg0, (u8 *) arg1, NULL);
+    PlaceMicrogameObjectInRegion((u32 *) arg0, arg1, (s32) arg2, arg3, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
+    UpdateAttachedObjectPositions(arg0, (u8 *) arg1, NULL);
     var_r4 = 0;
     do {
         if (var_r4 != arg1) {
-            target_01ffdbdc(arg0, var_r4);
+            DrawMicrogameObjectFrame(arg0, var_r4);
         }
         var_r4 += 1;
     } while (var_r4 < 0xF);

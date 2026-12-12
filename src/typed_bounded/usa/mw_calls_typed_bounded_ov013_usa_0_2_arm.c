@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ExitSceneToMode17 ov013_021e1a84_usa_typed_bounded
+#define RequestSceneMode target_02002298
+#define InitTempoTiming target_020346e8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -49,13 +54,13 @@ extern u8 target_021a2b75[];
 extern u8 target_021a2c1c[];
 extern u8 target_021a2c20[];
 extern u8 target_021cad24[];
-extern void target_02002298();
-extern void target_020346e8();
+extern void RequestSceneMode();
+extern void InitTempoTiming();
 
-void  ov013_021e1a84_usa_typed_bounded(void *a1)
+void  ExitSceneToMode17(void *a1)
 {
-  target_020346e8((char *)a1 + 99884, 0);
-  target_02002298(*((void **)a1 + 4), 17);
+  InitTempoTiming((char *)a1 + 99884, 0);
+  RequestSceneMode(*((void **)a1 + 4), 17);
   (*(u32 *)target_021a2c20) = (*(u32 *)(target_021cad24 + 0xb2c));
   (*(u32 *)target_021a2c1c) = (*(u32 *)(target_021cad24 + 0xb2c)) + 256;
   (*(u8 *)target_021a2b75) = 0;

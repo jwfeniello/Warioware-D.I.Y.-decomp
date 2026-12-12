@@ -1,3 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ChooseGeneratorChordTone ov018_021faf94_usa_ChooseGeneratorChordTone
+#define NextMicrogameRandomValue target_01ff8024
+#define GetScaleDegreeForPitch target_021fadf0
+#define GetScaleNotePitch target_021fad88
+#define FitPitchToEditorRange target_021facec
+/* NAMES END */
 typedef signed char s8;
 typedef unsigned char u8;
 struct Chord {
@@ -7,12 +14,12 @@ struct Chord {
 extern "C" {
 extern const s8 target_02200504[][7];
 extern u8 target_01ffe200[];
-unsigned target_01ff8024(void *);
-int target_021fadf0(u8 *, int);
-s8 target_021fad88(u8 *, int, int), target_021facec(u8 *, int, int, int);
+unsigned NextMicrogameRandomValue(void *);
+int GetScaleDegreeForPitch(u8 *, int);
+s8 GetScaleNotePitch(u8 *, int, int), FitPitchToEditorRange(u8 *, int, int, int);
 }
 
-extern "C" int ov018_021faf94_usa_ChooseGeneratorChordTone(u8 *s, Chord chord,
+extern "C" int ChooseGeneratorChordTone(u8 *s, Chord chord,
                                                            int previous,
                                                            int skip) {
   int range = 4, count = 0, picks[10];
@@ -21,15 +28,15 @@ extern "C" int ov018_021faf94_usa_ChooseGeneratorChordTone(u8 *s, Chord chord,
       int note = chord.notes[i];
       if (note == -1 || (i == 3 && skip))
         continue;
-      int pitch = target_021fad88(s, note, 1);
-      u8 degree = (target_021fadf0(s, pitch) - 1) % 7;
+      int pitch = GetScaleNotePitch(s, note, 1);
+      u8 degree = (GetScaleDegreeForPitch(s, pitch) - 1) % 7;
       if (target_02200504[s[0x350e]][degree] == -1)
         continue;
       if (!i && previous == -1)
         return chord.notes[0];
       s8 offset = 0;
       if (previous != -1)
-        offset = target_021facec(s, previous, pitch, range);
+        offset = FitPitchToEditorRange(s, previous, pitch, range);
       if (offset != -1) {
         picks[count++] = i;
         if (previous - (pitch + offset))
@@ -44,5 +51,5 @@ extern "C" int ov018_021faf94_usa_ChooseGeneratorChordTone(u8 *s, Chord chord,
   }
   if (!count)
     return chord.notes[0];
-  return chord.notes[picks[target_01ff8024(target_01ffe200) % count]];
+  return chord.notes[picks[NextMicrogameRandomValue(target_01ffe200) % count]];
 }

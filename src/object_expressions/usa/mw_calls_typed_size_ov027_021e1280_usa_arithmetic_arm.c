@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSceneControlsVisibility_021e1280 ov027_021e1280_usa_arithmetic
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_0200ea20();
+M2C_UNK SetControlVisibility();
 
-void ov027_021e1280_usa_arithmetic(s32 arg0) {
+void SetSceneControlsVisibility_021e1280(s32 arg0) {
     s32 temp_r0_2;
     s32 temp_r1;
     s32 temp_r6;
@@ -47,9 +51,9 @@ void ov027_021e1280_usa_arithmetic(s32 arg0) {
 loop_2:
         temp_r1 = var_r8 + (var_r7 * 4);
         if (var_r8 < (s32) (((s32) M2C_FIELD(temp_r0, s32 *, 0xD170) >> 0xC) + 1)) {
-            target_0200ea20((temp_r1 * 0x170) + (arg0 + 0xA8A8), 1);
+            SetControlVisibility((temp_r1 * 0x170) + (arg0 + 0xA8A8), 1);
         } else {
-            target_0200ea20((temp_r1 * 0x170) + (arg0 + 0xA8A8), 0);
+            SetControlVisibility((temp_r1 * 0x170) + (arg0 + 0xA8A8), 0);
         }
         var_r8 += 1;
         if (var_r8 < 4) {

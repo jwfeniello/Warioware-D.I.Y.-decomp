@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PositionEditorListAndPanel ov019_02203a20_usa_m2c_objects_sweep_sp2p4_args
+#define PositionEditorPanel_022041c0 target_022041c0
+#define PositionEditorList target_02203818
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,12 +42,12 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_022041c0();
+M2C_UNK PositionEditorPanel_022041c0();
 extern M2C_UNK target_020bfc00;
-void target_02203818();
+void PositionEditorList();
 
-void ov019_02203a20_usa_m2c_objects_sweep_sp2p4_args(void *arg0) {
-    target_02203818();
-    target_022041c0(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+void PositionEditorListAndPanel(void *arg0) {
+    PositionEditorList();
+    PositionEditorPanel_022041c0(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
 }
 

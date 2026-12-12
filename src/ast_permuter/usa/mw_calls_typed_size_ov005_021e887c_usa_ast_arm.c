@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTransferPromptCallback40 ov005_021e887c_usa_ast
+#define SetTransferPromptCallback target_021fc004_a2268080218
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -41,13 +45,13 @@ extern M2C_UNK target_02205fa0;
 void target_021fc004(void *, s32, s32, s32);
 
 
-void ov005_021e887c_usa_ast(void *arg0)
+void SetTransferPromptCallback40(void *arg0)
 {
-  extern void target_021fc004_a2268080218(void *, s32, Copy2);
+  extern void SetTransferPromptCallback(void *, s32, Copy2);
   Copy2 local_0_2;
   *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&target_02205fa0)) + 0x40));
   *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_02205fa0)) + 0x44))) - 0x70;
-  target_021fc004_a2268080218(arg0, 1, local_0_2);
+  SetTransferPromptCallback(arg0, 1, local_0_2);
 }
 
 

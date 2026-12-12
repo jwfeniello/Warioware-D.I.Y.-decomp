@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateFallingSceneParticles ov011_021e24f4_usa_UpdateFallingSceneParticles
+#define ResetFallingSceneParticle target_021e25f4
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define SetSpriteAnimationIndex target_0200aa2c
+/* NAMES END */
 typedef unsigned char u8;
 struct Particle {
   int x, y, dx, dy;
@@ -15,8 +21,8 @@ struct Sprites {
 };
 extern "C" {
 extern u8 target_01ffe200[];
-int target_01ff80b4(u8 *, int, int);
-void target_0200aa2c(u8 *, short), target_021e25f4(u8 *, int);
+int RandomRangeInclusive_01ff80b4(u8 *, int, int);
+void SetSpriteAnimationIndex(u8 *, short), ResetFallingSceneParticle(u8 *, int);
 }
 
 struct Field2 { u8 before[0x150a8]; int scale; };
@@ -28,7 +34,7 @@ static inline int FxMul(int a, int b) { return (int)(((long long)a * b + 0x800) 
 static inline void Place(u8 *sp, short pal, int x, int y) { *(short *)(sp + 0xb878) = pal; *(short *)(sp + 0xb720) = x; *(short *)(sp + 0xb722) = y; }
 static inline void Pos(u8 *sp, int x, int y) { *(short *)(sp + 0xb720) = x; *(short *)(sp + 0xb722) = y; }
 
-extern "C" void ov011_021e24f4_usa_UpdateFallingSceneParticles(u8 *s) {
+extern "C" void UpdateFallingSceneParticles(u8 *s) {
   for (int i = 0; i < 24; i++) {
     u8 *q = s + i * 16;
     int scale = *(int *)(s + 0x150a8);
@@ -41,7 +47,7 @@ extern "C" void ov011_021e24f4_usa_UpdateFallingSceneParticles(u8 *s) {
     int x = ((Field *)s)->items[i].x >> 12;
     int y = ((Field *)s)->items[i].y >> 12;
     if (y > 520) {
-      target_021e25f4(s, i);
+      ResetFallingSceneParticle(s, i);
       x = *px >> 12;
       y = *py >> 12;
     }

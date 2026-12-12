@@ -1,12 +1,17 @@
-extern "C" int target_020a7c54(int);
-extern "C" void target_02012e3c(void *, int, int, int);
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawCanvasBrushLine main_02013418_usa_DrawCanvasBrushLine
+#define Abs_020a7c54 target_020a7c54
+#define StampCanvasBrush target_02012e3c
+/* NAMES END */
+extern "C" int Abs_020a7c54(int);
+extern "C" void StampCanvasBrush(void *, int, int, int);
 
-extern "C" void main_02013418_usa_DrawCanvasBrushLine(void *canvas, int x,
+extern "C" void DrawCanvasBrushLine(void *canvas, int x,
                                                       int y, int endX, int endY,
                                                       int color) {
   int error;
-  int dx = target_020a7c54(endX - x);
-  int dy = target_020a7c54(endY - y);
+  int dx = Abs_020a7c54(endX - x);
+  int dy = Abs_020a7c54(endY - y);
   int step = (x < endX && y < endY) ? 1 : -1;
   if (dx > dy) {
     if (x > endX) {
@@ -19,7 +24,7 @@ extern "C" void main_02013418_usa_DrawCanvasBrushLine(void *canvas, int x,
     }
     error = dx / 2;
     for (; x <= endX; ++x) {
-      target_02012e3c(canvas, x, y, color);
+      StampCanvasBrush(canvas, x, y, color);
       error -= dy;
       if (error < 0) {
         error += dx;
@@ -37,7 +42,7 @@ extern "C" void main_02013418_usa_DrawCanvasBrushLine(void *canvas, int x,
     }
     error = dy / 2;
     for (; y <= endY; ++y) {
-      target_02012e3c(canvas, x, y, color);
+      StampCanvasBrush(canvas, x, y, color);
       error -= dx;
       if (error < 0) {
         error += dy;

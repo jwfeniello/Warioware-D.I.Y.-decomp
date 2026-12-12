@@ -1,13 +1,23 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSoundManager main_02005bf8_usa_InitSoundManager
+#define AlignSoundBuffer target_02005ca0
+#define ClearWord target_0208c33c
+#define ProcessSoundUpdateLocked target_0208bf3c
+#define NNS_SndPlayerSetVolume target_0208c368
+#define FreeSoundDataBuffers target_02005e68
+#define AllocWithFlags target_02002730
+#define CreateHeapInRegion target_0208db34
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-void target_02005ca0(u8 *), target_0208c33c(u8 *), target_0208bf3c(),
-    target_0208c368(u8 *, int), target_02005e68(u8 *);
-void *target_02002730(unsigned, int), *target_0208db34(void *, unsigned);
+void AlignSoundBuffer(u8 *), ClearWord(u8 *), ProcessSoundUpdateLocked(),
+    NNS_SndPlayerSetVolume(u8 *, int), FreeSoundDataBuffers(u8 *);
+void *AllocWithFlags(unsigned, int), *CreateHeapInRegion(void *, unsigned);
 }
 
-extern "C" u8 *main_02005bf8_usa_InitSoundManager(u8 *self) {
-  target_02005ca0(self + 0xd4008);
-  target_0208c33c(self + 0xd50e0);
+extern "C" u8 *InitSoundManager(u8 *self) {
+  AlignSoundBuffer(self + 0xd4008);
+  ClearWord(self + 0xd50e0);
   self[0xd50e4] = 0;
   for (int i = 0; i < 3; i++)
     ((int *)(self + 0xd5030))[i] = 0;

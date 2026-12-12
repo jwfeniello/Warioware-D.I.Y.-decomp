@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemFill32_0209561c target_0209561c
+#define MemCopyAsm target_020956d8
+#define SaveNetworkProfile target_0223cadc
+#define DC_InvalidateRange target_02093df0
+#define HaltForever target_02094ec0
+#define Fill16 target_020954c8
+#define WM_GetDispersionScanPeriod target_0209ebfc
+#define CallWithZeroFlag3 target_0209ef90
+#define memcmp target_020a8d1c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -19,11 +30,11 @@ typedef s64 M2C_UNK64;
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
  target_02092cbc();
- target_02093df0();
- target_02094ec0();
- target_020954c8();
- target_0209561c();
- target_020956d8();
+ DC_InvalidateRange();
+ HaltForever();
+ Fill16();
+ MemFill32_0209561c();
+ MemCopyAsm();
  target_0209e85c();
  target_0209ec90();
  target_02214714();
@@ -33,7 +44,7 @@ typedef s64 M2C_UNK64;
  target_0223bfd4();
  target_0223c21c();
  target_0223c3ac();
- target_0223cadc();
+ SaveNetworkProfile();
  target_0223ced8();
  target_0223d1e0();
  target_0223d204();
@@ -46,9 +57,9 @@ extern s32 target_0224ee50;
 extern void *target_022557a0;
 extern void *target_022557a4;
 extern void *target_022557a8;
-s16 target_0209ebfc();
-s32 target_0209ef90();
-s32 target_020a8d1c();
+s16 WM_GetDispersionScanPeriod();
+s32 CallWithZeroFlag3();
+s32 memcmp();
 s32 target_02243d7c();
 s32 target_02243e04();
 s32 target_02243e8c();
@@ -66,8 +77,8 @@ void ov030_0223cbb8_usa_variable_lifetimes(void *arg0) {
     s32 var_r6;
 
     temp_r4 = target_022557a8;
-    target_0209561c(temp_r4 + 0x400, 0, 0xEF);
-    target_020956d8(arg0, (s32) (temp_r4 + 0x440), 0x20);
+    MemFill32_0209561c(temp_r4 + 0x400, 0, 0xEF);
+    MemCopyAsm(arg0, (s32) (temp_r4 + 0x440), 0x20);
     temp_r0 = VOL_FIELD(arg0, s32 *, 0x20);
     switch (temp_r0) {
     case 1:
@@ -92,14 +103,14 @@ void ov030_0223cbb8_usa_variable_lifetimes(void *arg0) {
     VOL_FIELD(temp_r4, u8 *, 0x4E6) = (u8) (VOL_FIELD(temp_r4, u8 *, 0x4E6) & ~0xFC);
     var_r6 = 0;
     do {
-        target_020956d8(var_r8, (s32) var_r7, var_r5);
+        MemCopyAsm(var_r8, (s32) var_r7, var_r5);
         var_r6 += 1;
         var_r7 += 0x10;
         var_r8 += 0x20;
     } while (var_r6 < 4);
     VOL_FIELD(temp_r4, s8 *, 0x4E7) = 2;
-    target_0209561c(temp_r4 + 0x4F0, 0, 4);
+    MemFill32_0209561c(temp_r4 + 0x4F0, 0, 4);
     VOL_FIELD(temp_r4, s8 *, 0x4F5) = 1;
     VOL_FIELD(temp_r4, s8 *, 0x4F6) = 1;
-    target_0223cadc();
+    SaveNetworkProfile();
 }

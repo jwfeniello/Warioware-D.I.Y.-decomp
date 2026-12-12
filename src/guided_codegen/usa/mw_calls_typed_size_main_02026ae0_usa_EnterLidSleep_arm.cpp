@@ -1,3 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EnterLidSleep main_02026ae0_usa_EnterLidSleep
+#define OS_GetTick target_02094654
+#define RetryCardOperation target_020076b4
+#define ForwardLidCall_02006238 target_02006238
+#define PM_GoSleepMode target_0209bd10
+#define IsLidOrWorkerIdle target_02007558
+#define WakeSubScreenFromLidClose target_02026d78
+#define HandleLidStateChange target_02026b84
+#define HandleOpenLid target_02026c6c
+/* NAMES END */
 typedef unsigned char u8;
 struct Lid {
   int delay;
@@ -8,20 +19,20 @@ struct Lid {
 };
 extern "C" {
 extern char target_0219f920, target_020ca010;
-int target_02007558(void *), target_02026d78(Lid *);
-void target_02026b84(Lid *), target_02026ae0(Lid *), target_02026c6c(Lid *),
-    target_020076b4(void *), target_02006238(void *, int),
-    target_0209bd10(int, int, int);
-unsigned long long target_02094654();
+int IsLidOrWorkerIdle(void *), WakeSubScreenFromLidClose(Lid *);
+void HandleLidStateChange(Lid *), target_02026ae0(Lid *), HandleOpenLid(Lid *),
+    RetryCardOperation(void *), ForwardLidCall_02006238(void *, int),
+    PM_GoSleepMode(int, int, int);
+unsigned long long OS_GetTick();
 }
 
-extern "C" void main_02026ae0_usa_EnterLidSleep(Lid *s) {
-  target_020076b4(&target_0219f920);
-  unsigned long long start = target_02094654();
+extern "C" void EnterLidSleep(Lid *s) {
+  RetryCardOperation(&target_0219f920);
+  unsigned long long start = OS_GetTick();
   if (s->audio)
-    target_02006238(&target_020ca010, 1);
-  while (((target_02094654() - start) * 64) / 33514 < 10) {
+    ForwardLidCall_02006238(&target_020ca010, 1);
+  while (((OS_GetTick() - start) * 64) / 33514 < 10) {
   }
-  target_0209bd10(12, 0, 0);
+  PM_GoSleepMode(12, 0, 0);
   s->awake = 0;
 }

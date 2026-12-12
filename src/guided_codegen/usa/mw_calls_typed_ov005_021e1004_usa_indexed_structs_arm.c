@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitTransferScreen ov005_021e1004_usa_indexed_structs
+#define SetTransferPanelCallback target_021fbcd8_a2485581291
+#define LoadTransferScreenAssets target_021ef884
+#define LoadTransferRecordData target_02202a90
+#define InitScene_021e1134 target_021e1134
+#define OpenTransferSelectionPanel target_021ea204
+#define StartTransferPromptAnimation target_02202800
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -57,24 +66,24 @@ extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_022057b8;
 extern M2C_UNK target_02206238;
 extern s32 target_020c0b78;
-void target_021e1134(struct Data_func_ov005_021e1134_arg0 *);
-void target_021ea204(struct Data_func_ov005_021ea204_arg0 *);
-void target_021ef884(void *, s32, s32);
+void InitScene_021e1134(struct Data_func_ov005_021e1134_arg0 *);
+void OpenTransferSelectionPanel(struct Data_func_ov005_021ea204_arg0 *);
+void LoadTransferScreenAssets(void *, s32, s32);
 void target_021fbcd8(struct Data_func_ov005_021fbcd8_arg0 *, s8, s32, s32);
-void target_02202800();
-void target_02202a90(void *, s32, s32);
+void StartTransferPromptAnimation();
+void LoadTransferRecordData(void *, s32, s32);
 
 
 typedef struct { s32 x,y; } Coord;
 
-void ov005_021e1004_usa_indexed_structs(struct Data_func_ov005_021e1004_arg0 *arg0) {
-    extern void target_021fbcd8_a2485581291();
-    extern void target_021fbcd8_a2485581291();
+void InitTransferScreen(struct Data_func_ov005_021e1004_arg0 *arg0) {
+    extern void SetTransferPanelCallback();
+    extern void SetTransferPanelCallback();
     s32 var_r6;
 
     arg0->field_2550 = 1;
-    target_021e1134((struct Data_func_ov005_021e1134_arg0 *) arg0);
-    target_02202800((struct Data_func_ov005_02202800_arg0 *) arg0, *(const Coord *)&target_020bfc00);
+    InitScene_021e1134((struct Data_func_ov005_021e1134_arg0 *) arg0);
+    StartTransferPromptAnimation((struct Data_func_ov005_02202800_arg0 *) arg0, *(const Coord *)&target_020bfc00);
     switch (target_020c0b78) {
     case 0:
         M2C_FIELD(arg0, s32 *, 0x25E4) = 2;
@@ -82,23 +91,23 @@ void ov005_021e1004_usa_indexed_structs(struct Data_func_ov005_021e1004_arg0 *ar
         M2C_FIELD(arg0, s32 *, 0x25EC) = 0;
         M2C_FIELD(arg0, s8 *, 0x25F4) = 1;
         do {
-            target_02202a90(arg0, var_r6, 1);
+            LoadTransferRecordData(arg0, var_r6, 1);
             var_r6 += 1;
         } while (var_r6 < 3);
-        target_021fbcd8_a2485581291((struct Data_func_ov005_021fbcd8_arg0 *) arg0, *(const Coord *)&target_022057b8, 1);
+        SetTransferPanelCallback((struct Data_func_ov005_021fbcd8_arg0 *) arg0, *(const Coord *)&target_022057b8, 1);
         break;
     case 1:
         M2C_FIELD(arg0, s32 *, 0x25E4) = 2;
         M2C_FIELD(arg0, s32 *, 0x25EC) = 1;
         M2C_FIELD(arg0, s32 *, 0x25F0) = 0;
         s32 call_value_26_2 = (s32)(1);
-        target_02202a90(arg0, 0, 1);
-        target_021ef884(arg0, 1, 1);
-        target_021ef884(arg0, 0, call_value_26_2);
-        target_021fbcd8_a2485581291((struct Data_func_ov005_021fbcd8_arg0 *) arg0, *(const Coord *)&target_02206238, 1);
+        LoadTransferRecordData(arg0, 0, 1);
+        LoadTransferScreenAssets(arg0, 1, 1);
+        LoadTransferScreenAssets(arg0, 0, call_value_26_2);
+        SetTransferPanelCallback((struct Data_func_ov005_021fbcd8_arg0 *) arg0, *(const Coord *)&target_02206238, 1);
         break;
     case 2:
-        target_021ea204((struct Data_func_ov005_021ea204_arg0 *) arg0);
+        OpenTransferSelectionPanel((struct Data_func_ov005_021ea204_arg0 *) arg0);
         break;
     }
     target_020c0b78 = 3;

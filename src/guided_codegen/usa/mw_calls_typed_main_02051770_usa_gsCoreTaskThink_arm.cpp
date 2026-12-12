@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsifree target_0205122c
+/* NAMES END */
 struct CoreTask {
   unsigned reserved, timeout, startTime, pad[2];
   int running, canceled, padding;
@@ -16,7 +19,7 @@ CoreManager *target_02051608();
 unsigned target_02050664();
 void target_02051a64(CoreTask *), target_02051740(CoreTask *, int),
     target_0205052c(void *), target_02050538(void *),
-    target_0205122c(CoreTask *);
+    gsifree(CoreTask *);
 }
 
 extern "C" int main_02051770_usa_gsCoreTaskThink(CoreTask *task) {
@@ -44,7 +47,7 @@ extern "C" int main_02051770_usa_gsCoreTaskThink(CoreTask *task) {
       for (int i = 0; i < 40; i++) {
         if (core->tasks[i] == task) {
           core->tasks[i] = 0;
-          target_0205122c(task);
+          gsifree(task);
           break;
         }
       }

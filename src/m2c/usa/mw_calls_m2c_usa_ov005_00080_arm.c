@@ -1,4 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferSelectionPreviewControlsMode0 ov005_021e65dc_usa_m2c
+#define UpdateTransferSelectionPreviewControlsMode1 ov005_021e65ec_usa_m2c
+#define ResumeTransferPromptIfIdleNoFlag ov005_021e6284_usa_m2c
+#define ResumeTransferPromptIfIdleWithFlag ov005_021e6294_usa_m2c
+#define UpdateTransferSelectionResponse ov005_021e59a8_usa_m2c
+#define SetTransferToggleOn ov005_021e5d18_usa_m2c
+#define SetTransferToggleOff ov005_021e5d28_usa_m2c
+#define SetTransferToggleState target_021e5cbc
+#define ResumeTransferPromptIfIdle target_021e6204
+#define UpdateTransferSelectionPreviewControls target_021e660c
+#define HideTransferIconsAndSetPos_148 target_020360ac
+#define DispatchTransferResponse target_021e69ec
+#define IsTransferIdleFlagClear target_0220286c
+#define IsTransferWidgetActive target_02202b54
+#define ReadTransferSelectionAndReply target_021e5a34
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,40 +35,40 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_020360ac();
- target_021e5cbc();
- target_021e6204();
- target_021e660c();
- target_021e69ec();
-s32 target_0220286c();
-s32 target_02202b54();
-u8 target_021e5a34();
+ HideTransferIconsAndSetPos_148();
+ SetTransferToggleState();
+ ResumeTransferPromptIfIdle();
+ UpdateTransferSelectionPreviewControls();
+ DispatchTransferResponse();
+s32 IsTransferIdleFlagClear();
+s32 IsTransferWidgetActive();
+u8 ReadTransferSelectionAndReply();
 
-void ov005_021e65dc_usa_m2c(M2C_UNK arg0, M2C_UNK arg1) {
-    target_021e660c(arg0, arg1, 0);
+void UpdateTransferSelectionPreviewControlsMode0(M2C_UNK arg0, M2C_UNK arg1) {
+    UpdateTransferSelectionPreviewControls(arg0, arg1, 0);
 }
 
-void ov005_021e65ec_usa_m2c(M2C_UNK arg0, M2C_UNK arg1) {
-    target_021e660c(arg0, arg1, 1);
+void UpdateTransferSelectionPreviewControlsMode1(M2C_UNK arg0, M2C_UNK arg1) {
+    UpdateTransferSelectionPreviewControls(arg0, arg1, 1);
 }
 
-void ov005_021e6284_usa_m2c(void *arg0) {
-    target_021e6204(arg0, 0);
+void ResumeTransferPromptIfIdleNoFlag(void *arg0) {
+    ResumeTransferPromptIfIdle(arg0, 0);
 }
 
-void ov005_021e6294_usa_m2c(void *arg0) {
-    target_021e6204(arg0, 1);
+void ResumeTransferPromptIfIdleWithFlag(void *arg0) {
+    ResumeTransferPromptIfIdle(arg0, 1);
 }
 
-void ov005_021e59a8_usa_m2c(void *arg0) {
+void UpdateTransferSelectionResponse(void *arg0) {
     u8 temp_r5;
 
-    if (target_0220286c() == 0) {
+    if (IsTransferIdleFlagClear() == 0) {
         return;
     }
     if (((u32) (M2C_FIELD(arg0, u8 *, 0x1BC) << 0x1C) >> 0x1F) != 0) {
-        temp_r5 = target_021e5a34(M2C_FIELD(arg0, void **, 0x28E7C), 0);
-        if (target_02202b54(arg0) == 0) {
+        temp_r5 = ReadTransferSelectionAndReply(M2C_FIELD(arg0, void **, 0x28E7C), 0);
+        if (IsTransferWidgetActive(arg0) == 0) {
             return;
         }
         if ((u32) (temp_r5 - 1) > 1U) {
@@ -60,18 +77,18 @@ void ov005_021e59a8_usa_m2c(void *arg0) {
         if ((s32) M2C_FIELD(arg0, s32 *, 0x2534) < 0x3C) {
             return;
         }
-        target_020360ac(arg0);
+        HideTransferIconsAndSetPos_148(arg0);
         M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) | 0x80);
         return;
     }
-    target_021e69ec(arg0);
+    DispatchTransferResponse(arg0);
 }
 
-void ov005_021e5d18_usa_m2c(void *arg0, void *arg1) {
-    target_021e5cbc(arg0, arg1, 1U);
+void SetTransferToggleOn(void *arg0, void *arg1) {
+    SetTransferToggleState(arg0, arg1, 1U);
 }
 
-void ov005_021e5d28_usa_m2c(void *arg0, void *arg1) {
-    target_021e5cbc(arg0, arg1, 0U);
+void SetTransferToggleOff(void *arg0, void *arg1) {
+    SetTransferToggleState(arg0, arg1, 0U);
 }
 

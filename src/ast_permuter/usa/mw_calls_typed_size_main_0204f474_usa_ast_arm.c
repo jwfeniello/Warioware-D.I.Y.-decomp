@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructObjectArray3 main_0204f474_usa_ast
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 extern M2C_UNK target_020c29cc;
 
-void main_0204f474_usa_ast(void *arg0)
+void ConstructObjectArray3(void *arg0)
 {
   s32 var_r3;
   void *temp_r1;

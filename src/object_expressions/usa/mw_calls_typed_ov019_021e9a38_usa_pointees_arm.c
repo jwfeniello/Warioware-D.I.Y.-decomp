@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetEditorPlaybackSpeedWidget ov019_021e9a38_usa_pointees
+#define SetEntryAnimation target_02011960
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[358];
@@ -44,9 +48,9 @@ struct Data_func_ov019_021e9a38_arg0 {
     u32 field_2b748;
 };
 extern M2C_UNK target_0220cd30;
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
 
-void ov019_021e9a38_usa_pointees(struct Data_func_ov019_021e9a38_arg0 *arg0, s32 arg1) {
+void SetEditorPlaybackSpeedWidget(struct Data_func_ov019_021e9a38_arg0 *arg0, s32 arg1) {
     int var_r2;
     s16 var_r2_2;
 
@@ -61,6 +65,6 @@ void ov019_021e9a38_usa_pointees(struct Data_func_ov019_021e9a38_arg0 *arg0, s32
         var_r2_2 += 1;
     }
     arg0->field_610a = (u16) var_r2_2;
-    target_02011960((struct Data_func_02011960_arg0 *) (&arg0->padding_0[0xD0] + 0x6000), 0, (s32) arg0->field_2b748);
+    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (&arg0->padding_0[0xD0] + 0x6000), 0, (s32) arg0->field_2b748);
 }
 

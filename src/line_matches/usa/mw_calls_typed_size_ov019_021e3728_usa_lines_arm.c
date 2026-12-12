@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleEditorPanelButton_021e3728 ov019_021e3728_usa_lines
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ResetEditorIdleTimer target_02039d3c
+#define BeginEditorPanelCloseTransition target_02204474
+#define BeginEditorPanelReturnTransition target_02204da0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,12 +63,12 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void target_02037bd4();
-extern void target_02039d3c();
-extern void target_02204474();
-extern void target_02204da0();
+extern void ActivateButtonAndPlaySound();
+extern void ResetEditorIdleTimer();
+extern void BeginEditorPanelCloseTransition();
+extern void BeginEditorPanelReturnTransition();
 
-void ov019_021e3728_usa_lines(undefined *arg0,undefined *arg1)
+void HandleEditorPanelButton_021e3728(undefined *arg0,undefined *arg1)
 
 {
   switch(*(undefined4 *)(arg0 + 0x2b730)) {
@@ -204,14 +211,14 @@ void ov019_021e3728_usa_lines(undefined *arg0,undefined *arg1)
   default:
     return;
   }
-  target_02037bd4((int)arg0,arg1,'\0',1,0);
+  ActivateButtonAndPlaySound((int)arg0,arg1,'\0',1,0);
   if (arg0[0x2b854] == '\0') {
-    target_02204474(arg0);
+    BeginEditorPanelCloseTransition(arg0);
   }
   else {
-    target_02204da0(arg0);
+    BeginEditorPanelReturnTransition(arg0);
   }
-  target_02039d3c(arg0);
+  ResetEditorIdleTimer(arg0);
 code_r0x021e3894:
   return;
 }

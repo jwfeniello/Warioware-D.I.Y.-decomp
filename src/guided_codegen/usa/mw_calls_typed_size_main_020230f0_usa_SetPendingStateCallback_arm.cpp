@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetPendingStateCallback main_020230f0_usa_SetPendingStateCallback
+#define MemClearWrapper target_02020b8c
+/* NAMES END */
 class State;
 typedef int (State::*Callback)();
 class State {
@@ -5,11 +9,11 @@ public:
   char pad[3960];
   Callback pending;
 };
-extern "C" void target_02020b8c(int);
+extern "C" void MemClearWrapper(int);
 
-extern "C" void main_020230f0_usa_SetPendingStateCallback(State *s,
+extern "C" void SetPendingStateCallback(State *s,
                                                           Callback cb) {
   if (s->pending)
-    target_02020b8c(3481);
+    MemClearWrapper(3481);
   s->pending = cb;
 }

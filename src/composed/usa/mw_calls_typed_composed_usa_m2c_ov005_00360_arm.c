@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PrepareTransferBufferAndPrompt ov005_021ef0e0_usa_m2c_composed
+#define ComputeRecordChecksum target_0202d8dc
+#define ComputeSaveRecordChecksum target_0202d914
+#define ResetTransferStreamState target_0220348c
+#define GetTransferBuffer_0220298c target_0220298c
+#define GetTransferPromptPayloadBuffer target_022029dc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,26 +44,26 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_0202d8dc();
-M2C_UNK target_0202d914();
-M2C_UNK target_0220348c();
+M2C_UNK ComputeRecordChecksum();
+M2C_UNK ComputeSaveRecordChecksum();
+M2C_UNK ResetTransferStreamState();
 extern M2C_UNK target_02205fa0;
 extern s32 target_021a2b80;
-s32 target_0220298c();
-s32 target_022029dc();
+s32 GetTransferBuffer_0220298c();
+s32 GetTransferPromptPayloadBuffer();
 
-void ov005_021ef0e0_usa_m2c_composed(void *arg0) {
+void PrepareTransferBufferAndPrompt(void *arg0) {
     struct {
         s32 sp0;
     } frame;
 
     s32 temp_r4;
 
-    temp_r4 = target_0220298c(arg0, target_021a2b80, NULL);
-    target_0202d8dc();
-    target_0202d914(temp_r4);
+    temp_r4 = GetTransferBuffer_0220298c(arg0, target_021a2b80, NULL);
+    ComputeRecordChecksum();
+    ComputeSaveRecordChecksum(temp_r4);
     frame.sp0 = 0;
-    target_0220348c(arg0, target_022029dc(arg0, target_021a2b80, &frame.sp0), frame.sp0);
+    ResetTransferStreamState(arg0, GetTransferPromptPayloadBuffer(arg0, target_021a2b80, &frame.sp0), frame.sp0);
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x360);
 }
 

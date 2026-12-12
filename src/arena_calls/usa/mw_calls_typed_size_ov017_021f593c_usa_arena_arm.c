@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadGraphicsSlotFile_021f593c ov017_021f593c_usa_arena
+#define CopyCanvasLayerBuffer target_02012c1c_a2
+#define LoadFile target_02001304_a2
+#define LoadTwoResources target_0200136c_a1
+#define FreeHeapLocked target_0200274c_a1
+#define ClearAndInitRecord_0202e7c0 target_0202e7c0_a1
+#define AllocWithFlags target_02002730_a2
+#define ReleaseImageBuffer target_01ff8364_a1
+#define WritePackedTileRegion target_01ff8bc4_a2
+#define LoadAndValidateSaveRecord target_0202d79c_a3
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,14 +72,14 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_01ff8364_arg0 {
+struct Data_ReleaseImageBuffer_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
     u32 field_c;
     u32 field_10;
 };
-struct Data_func_01ff8bc4_arg0 {
+struct Data_WritePackedTileRegion_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[4];
@@ -80,7 +92,7 @@ struct Data_func_01ff8bc4_arg0 {
     s32 field_20;
     s32 field_24;
 };
-struct Data_func_02012c1c_arg1 {
+struct Data_CopyCanvasLayerBuffer_arg1 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -94,7 +106,7 @@ struct Data_func_02012c1c_arg1 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_02012c1c_arg0 {
+struct Data_CopyCanvasLayerBuffer_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -113,7 +125,7 @@ struct Data_func_02012c1c_arg0 {
     u32 field_6c;
     u32 field_70;
 };
-struct Data_func_0202d79c_arg0 {
+struct Data_LoadAndValidateSaveRecord_arg0 {
     u16 field_0;
     u16 field_2;
     u32 field_4;
@@ -178,41 +190,41 @@ struct Data_func_ov017_021f593c_arg0 {
     u8 padding_1d9b4[25764];
     struct Data_func_ov017_021f593c_arg0_field23e58 * field_23e58;
 };
-extern M2C_UNK * target_02012c1c_a2(struct Data_func_02012c1c_arg0 *, struct Data_func_02012c1c_arg1 *);
-extern s32 target_02001304_a2(s32, s32);
-extern s32 target_0200136c_a1(s32);
-extern s32 target_0200274c_a1(s32);
-extern s32 target_0202e7c0_a1(s32);
+extern M2C_UNK * CopyCanvasLayerBuffer(struct Data_CopyCanvasLayerBuffer_arg0 *, struct Data_CopyCanvasLayerBuffer_arg1 *);
+extern s32 LoadFile(s32, s32);
+extern s32 LoadTwoResources(s32);
+extern s32 FreeHeapLocked(s32);
+extern s32 ClearAndInitRecord_0202e7c0(s32);
 extern u8 target_02205520[];
-extern void * target_02002730_a2(u32, s32);
-extern void target_01ff8364_a1(struct Data_func_01ff8364_arg0 *);
-extern void target_01ff8bc4_a2(struct Data_func_01ff8bc4_arg0 *, u8 *);
-extern void target_0202d79c_a3(struct Data_func_0202d79c_arg0 *, s32, s32);
+extern void * AllocWithFlags(u32, s32);
+extern void ReleaseImageBuffer(struct Data_ReleaseImageBuffer_arg0 *);
+extern void WritePackedTileRegion(struct Data_WritePackedTileRegion_arg0 *, u8 *);
+extern void LoadAndValidateSaveRecord(struct Data_LoadAndValidateSaveRecord_arg0 *, s32, s32);
 
-void ov017_021f593c_usa_arena(struct Data_func_ov017_021f593c_arg0 *arg0,int arg1)
+void LoadGraphicsSlotFile_021f593c(struct Data_func_ov017_021f593c_arg0 *arg0,int arg1)
 
 {
   struct Data_func_ov017_021f593c_arg0_field23e58 *arg0_00;
   int iVar1;
   
-  target_0200136c_a1(((u32)target_02205520));
+  LoadTwoResources(((u32)target_02205520));
   if (arg0->field_23e58 != (struct Data_func_ov017_021f593c_arg0_field23e58 *)0x0) {
-    target_0200274c_a1((int)arg0->field_23e58);
+    FreeHeapLocked((int)arg0->field_23e58);
     arg0->field_23e58 = (struct Data_func_ov017_021f593c_arg0_field23e58 *)0x0;
   }
-  arg0_00 = target_02002730_a2(0x10000,1);
+  arg0_00 = AllocWithFlags(0x10000,1);
   arg0->field_23e58 = arg0_00;
-  target_0202e7c0_a1((int)arg0_00);
-  target_02001304_a2(arg1,(int)arg0->field_23e58);
-  target_0202d79c_a3((struct Data_func_0202d79c_arg0 *)arg0->field_23e58,0,0);
+  ClearAndInitRecord_0202e7c0((int)arg0_00);
+  LoadFile(arg1,(int)arg0->field_23e58);
+  LoadAndValidateSaveRecord((struct Data_LoadAndValidateSaveRecord_arg0 *)arg0->field_23e58,0,0);
   iVar1 = 0;
   do {
-    target_01ff8364_a1((struct Data_func_01ff8364_arg0 *)(arg0->padding_1ce6c + iVar1 * 0x80 + 0xad4));
+    ReleaseImageBuffer((struct Data_ReleaseImageBuffer_arg0 *)(arg0->padding_1ce6c + iVar1 * 0x80 + 0xad4));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 4);
-  target_02012c1c_a2((struct Data_func_02012c1c_arg0 *)(arg0->padding_1ce6c + 0xad4),
-                (struct Data_func_02012c1c_arg1 *)(arg0->padding_0 + 0x1ce40));
-  target_01ff8bc4_a2((struct Data_func_01ff8bc4_arg0 *)(arg0->padding_1ce6c + 0xad4),
+  CopyCanvasLayerBuffer((struct Data_CopyCanvasLayerBuffer_arg0 *)(arg0->padding_1ce6c + 0xad4),
+                (struct Data_CopyCanvasLayerBuffer_arg1 *)(arg0->padding_0 + 0x1ce40));
+  WritePackedTileRegion((struct Data_WritePackedTileRegion_arg0 *)(arg0->padding_1ce6c + 0xad4),
                 &arg0->field_23e58->field_100);
   return;
 }

@@ -1,4 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CreateMicrogamePreviewRuntime ov012_021e7014_usa_m2c_abi_sweep_sp2p4_natural
+#define SetCreationCapacitySprite ov012_021e87d4_usa_m2c_abi_sweep_sp2p4_byte
+#define SetCreationPreviewSprite ov012_021e88a0_usa_m2c_abi_sweep_sp2p4_natural
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define InitCanvasSurface target_01ff82f0
+#define _s32_div_f target_020b3f68
+#define ConstructMicrogameRuntime target_01ff9ca0
+#define ResetMicrogameRuntime target_01ff9ccc
+#define DecodeMicrogameRulesAndInitializeObjects target_01ff9e48
+#define OperatorDelete_02002878 target_02002878
+#define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
+#define Alloc target_02002840
+#define NextMicrogameRandomValue target_01ff8024
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,36 +46,36 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_01ff82f0();
-M2C_UNK target_01ff9ca0();
-M2C_UNK target_01ff9ccc();
-M2C_UNK target_01ff9e48();
-M2C_UNK target_02002878();
-M2C_UNK target_0200aa2c();
-M2C_UNK target_0200ea20();
+M2C_UNK InitCanvasSurface();
+M2C_UNK ConstructMicrogameRuntime();
+M2C_UNK ResetMicrogameRuntime();
+M2C_UNK DecodeMicrogameRulesAndInitializeObjects();
+M2C_UNK OperatorDelete_02002878();
+M2C_UNK SetSpriteAnimationIndex();
+M2C_UNK SetControlVisibility();
 M2C_UNK target_0202c934();
 extern M2C_UNK target_01ffe200;
 extern M2C_UNK target_021cad24;
 extern u64 target_020b3f68_pair();
-s32 * target_01ff9bc0();
-s32 * target_02002840();
-s32 target_01ff8024();
-s32 target_020b3f68();
+s32 * ConstructMicrogameRuntime_01ff9bc0();
+s32 * Alloc();
+s32 NextMicrogameRandomValue();
+s32 _s32_div_f();
 
-void ov012_021e7014_usa_m2c_abi_sweep_sp2p4_natural(s32 arg0) {
+void CreateMicrogamePreviewRuntime(s32 arg0) {
     s32 *var_r4;
 
-    var_r4 = target_02002840(0x321E4);
+    var_r4 = Alloc(0x321E4);
     if (var_r4 != NULL) {
-        var_r4 = target_01ff9bc0();
+        var_r4 = ConstructMicrogameRuntime_01ff9bc0();
     }
-    target_01ff9ccc(var_r4, target_01ff8024(&target_01ffe200));
+    ResetMicrogameRuntime(var_r4, NextMicrogameRandomValue(&target_01ffe200));
     *var_r4 = M2C_FIELD(&target_021cad24, s32 *, 0xB2C);
-    target_01ff9e48(var_r4);
-    target_01ff82f0(arg0 + 0x25A0, 0x18, 0x10);
-    target_01ff82f0(arg0 + 0x25C8, 0x18, 0x10);
-    target_01ff82f0(arg0 + 0x25F0, 8, 8);
-    target_01ff82f0(arg0 + 0x2618, 8, 8);
+    DecodeMicrogameRulesAndInitializeObjects(var_r4);
+    InitCanvasSurface(arg0 + 0x25A0, 0x18, 0x10);
+    InitCanvasSurface(arg0 + 0x25C8, 0x18, 0x10);
+    InitCanvasSurface(arg0 + 0x25F0, 8, 8);
+    InitCanvasSurface(arg0 + 0x2618, 8, 8);
     target_0202c934(var_r4, arg0 + 0x25A0, 0, 0, 1);
     target_0202c934(var_r4, arg0 + 0x25C8, 1, 0, 1);
     target_0202c934(var_r4, arg0 + 0x25F0, 0, 1, 4);
@@ -67,51 +83,51 @@ void ov012_021e7014_usa_m2c_abi_sweep_sp2p4_natural(s32 arg0) {
     if (var_r4 == NULL) {
         return;
     }
-    target_01ff9ca0(var_r4);
-    target_02002878(var_r4);
+    ConstructMicrogameRuntime(var_r4);
+    OperatorDelete_02002878(var_r4);
 }
 
-void ov012_021e87d4_usa_m2c_abi_sweep_sp2p4_byte(void *arg0, s32 arg1) {
+void SetCreationCapacitySprite(void *arg0, s32 arg1) {
     s32 var_r1;
     s32 var_r1_2;
 
-    target_0200aa2c(((void *)arg0) + 0xDA04, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0x93));
-    target_0200aa2c(((void *)arg0) + 0xDB74, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68(arg1, 0xA), 0xA)) + 0x93));
-    target_0200aa2c(((void *)arg0) + 0xDCE4, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68(arg1, 0x64), 0xA)) + 0x93));
-    target_0200ea20(((void *)arg0) + 0xD93C, 1);
+    SetSpriteAnimationIndex(((void *)arg0) + 0xDA04, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0x93));
+    SetSpriteAnimationIndex(((void *)arg0) + 0xDB74, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0xA), 0xA)) + 0x93));
+    SetSpriteAnimationIndex(((void *)arg0) + 0xDCE4, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0x64), 0xA)) + 0x93));
+    SetControlVisibility(((void *)arg0) + 0xD93C, 1);
     if (arg1 >= 0xA) {
         var_r1 = 1;
     } else {
         var_r1 = 0;
     }
-    target_0200ea20(((void *)arg0) + 0xDAAC, var_r1);
+    SetControlVisibility(((void *)arg0) + 0xDAAC, var_r1);
     if (arg1 >= 0x64) {
         var_r1_2 = 1;
     } else {
         var_r1_2 = 0;
     }
-    target_0200ea20(((void *)arg0) + 0xDC1C, var_r1_2);
+    SetControlVisibility(((void *)arg0) + 0xDC1C, var_r1_2);
 }
 
-void ov012_021e88a0_usa_m2c_abi_sweep_sp2p4_natural(s32 arg0, s32 arg1) {
+void SetCreationPreviewSprite(s32 arg0, s32 arg1) {
     s32 var_r1;
     s32 var_r1_2;
 
-    target_0200aa2c(arg0 + 0xDA04, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0xA7));
-    target_0200aa2c(arg0 + 0xDB74, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68(arg1, 0xA), 0xA)) + 0xA7));
-    target_0200aa2c(arg0 + 0xDCE4, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68(arg1, 0x64), 0xA)) + 0xA7));
-    target_0200ea20(arg0 + 0xD93C, 1);
+    SetSpriteAnimationIndex(arg0 + 0xDA04, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0xA7));
+    SetSpriteAnimationIndex(arg0 + 0xDB74, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0xA), 0xA)) + 0xA7));
+    SetSpriteAnimationIndex(arg0 + 0xDCE4, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0x64), 0xA)) + 0xA7));
+    SetControlVisibility(arg0 + 0xD93C, 1);
     if (arg1 >= 0xA) {
         var_r1 = 1;
     } else {
         var_r1 = 0;
     }
-    target_0200ea20(arg0 + 0xDAAC, var_r1);
+    SetControlVisibility(arg0 + 0xDAAC, var_r1);
     if (arg1 >= 0x64) {
         var_r1_2 = 1;
     } else {
         var_r1_2 = 0;
     }
-    target_0200ea20(arg0 + 0xDC1C, var_r1_2);
+    SetControlVisibility(arg0 + 0xDC1C, var_r1_2);
 }
 

@@ -1,8 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadMessageGlyph main_02042ebc_usa_ReadMessageGlyph
+#define GetUtf8SequenceLength target_020011ec
+/* NAMES END */
 #include "src/guided_codegen/usa/message_command.h"
 
-extern "C" int target_020011ec(const char *);
+extern "C" int GetUtf8SequenceLength(const char *);
 
-extern "C" int main_02042ebc_usa_ReadMessageGlyph(const char *text, char *glyph,
+extern "C" int ReadMessageGlyph(const char *text, char *glyph,
                                                   u8 *color,
                                                   MessageCommand *command,
                                                   TagCallback callback) {
@@ -22,7 +26,7 @@ extern "C" int main_02042ebc_usa_ReadMessageGlyph(const char *text, char *glyph,
           break;
       }
     } else {
-      unsigned length = target_020011ec(tag.next);
+      unsigned length = GetUtf8SequenceLength(tag.next);
       if (length < 31) {
         for (unsigned i = 0; i < length; i++) {
           *glyph++ = *tag.next++;

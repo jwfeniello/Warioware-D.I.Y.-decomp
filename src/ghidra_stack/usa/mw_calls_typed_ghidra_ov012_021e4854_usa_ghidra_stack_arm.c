@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectObjectPreviewSlot ov012_021e4854_usa_ghidra_stack
+#define SetAnimationActive target_0200ee2c
+#define PlaySoundEffect target_02005ba4
+#define MoveSpriteToObjectPos target_0200f144
+#define LoadObjectPreviewFrames target_021e7208
+#define UpdateObjectCapacityIndicator target_021e9488
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -57,28 +65,28 @@ typedef int code();
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 extern u8 target_021a2c98[];
-extern void target_02005ba4();
-extern void target_0200ee2c();
-extern void target_0200f144();
-extern void target_021e7208();
+extern void PlaySoundEffect();
+extern void SetAnimationActive();
+extern void MoveSpriteToObjectPos();
+extern void LoadObjectPreviewFrames();
 extern void target_021e896c();
-extern void target_021e9488();
+extern void UpdateObjectCapacityIndicator();
 
-void ov012_021e4854_usa_ghidra_stack(undefined *arg0,undefined *arg1)
+void SelectObjectPreviewSlot(undefined *arg0,undefined *arg1)
 
 {
   if (arg0[0x5ec8] == arg1[0xbc]) {
     return;
   }
-  target_02005ba4(arg0 + 0x285c,0xe);
+  PlaySoundEffect(arg0 + 0x285c,0xe);
   arg0[0x5ec8] = arg1[0xbc];
-  target_0200f144(arg0 + 0x5e0c,arg1,8,4);
+  MoveSpriteToObjectPos(arg0 + 0x5e0c,arg1,8,4);
   (*(u32 *)target_021a2c98) = (uint)(byte)arg1[0xbc];
-  target_021e7208(arg0);
+  LoadObjectPreviewFrames(arg0);
   target_021e896c(arg0,(*(u32 *)target_021a2c98),0);
-  target_0200ee2c(arg0 + 0xcca4,0);
-  target_0200ee2c(arg0 + 0xd05c,0);
-  target_021e9488(arg0);
+  SetAnimationActive(arg0 + 0xcca4,0);
+  SetAnimationActive(arg0 + 0xd05c,0);
+  UpdateObjectCapacityIndicator(arg0);
   return;
 }
 

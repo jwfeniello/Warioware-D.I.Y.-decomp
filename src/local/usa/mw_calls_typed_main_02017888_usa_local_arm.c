@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FlushAndStartDmaTransfer main_02017888_usa_local
+#define DC_FlushRange target_02093e28
+#define MemFill32 target_02095568
+#define WaitCardCommand target_0209b210
+#define ReturnZero_02093934 target_02093934
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,23 +37,23 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_02093e28();
-M2C_UNK target_02095568();
-M2C_UNK target_0209b210();
-s32 target_02093934();
+M2C_UNK DC_FlushRange();
+M2C_UNK MemFill32();
+M2C_UNK WaitCardCommand();
+s32 ReturnZero_02093934();
 
-u32 main_02017888_usa_local(void *arg0) {
+u32 FlushAndStartDmaTransfer(void *arg0) {
     u32 temp_r0_2;
     u32 temp_r0;
 
-    target_02095568(0, M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
-    target_02093e28(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
+    MemFill32(0, M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
+    DC_FlushRange(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8));
     temp_r0_2 = (u32) (M2C_FIELD(arg0, u8 *, 0x2C) << 0x1F) >> 0x1F;
     if (temp_r0_2 != 0) {
         return temp_r0_2;
     }
-    if (target_02093934() == 0) {
-        target_0209b210(arg0 + 0x10);
+    if (ReturnZero_02093934() == 0) {
+        WaitCardCommand(arg0 + 0x10);
     }
     temp_r0 = (M2C_FIELD(arg0, u8 *, 0x2C) & ~1) | 1;
     M2C_FIELD(arg0, u8 *, 0x2C) = temp_r0;

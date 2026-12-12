@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearChannelPendingFlags main_0201eab0_usa_m2c_records_sweep_sp2p4_natural_s
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +32,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0201eab0_arg0 {
+struct Data_ClearChannelPendingFlags_arg0 {
     u8 padding_0[9155];
     u8 field_23c3;
     u8 field_23c4;
@@ -39,7 +42,7 @@ struct Data_func_0201eab0_arg0 {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 
-void main_0201eab0_usa_m2c_records_sweep_sp2p4_natural_s(struct Data_func_0201eab0_arg0 *arg0, s32 arg1) {
+void ClearChannelPendingFlags(struct Data_ClearChannelPendingFlags_arg0 *arg0, s32 arg1) {
     if (arg1 != 0) {
         arg0->field_23c5 = 1;
         arg0->field_23c6 = 1;

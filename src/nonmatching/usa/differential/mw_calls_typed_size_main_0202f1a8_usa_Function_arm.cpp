@@ -1,23 +1,40 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsObjectSlotUsed target_02030964
+#define MemCopyAsm target_020956d8
+#define IsMicrogameObjectNameTaken target_0203187c
+#define CopyNameWithCyclingSuffix target_02031964
+#define GetObjectAnimationByte16 target_02031458
+#define MemCopy32 target_020955c4
+#define GetObjectAnimationCapacity target_02031200
+#define GetObjectTotalCapacity target_02031188
+#define GetFreeObjectTileCount target_0203135c
+#define CreateMicrogameObject target_0202ea98
+#define MemFill32_0209561c target_0209561c
+#define CreateObjectAnimation target_0202ed94
+#define GetAnimationSlotByte15 target_0202e5f0
+#define SetAnimationSlotByte target_0202e5d4
+#define AppendAnimationFrame target_0202eed8
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern "C" int target_02030964(u8 *, int);
-extern "C" u16 target_02031200(u8 *, int, int);
-extern "C" u16 target_02031188(u8 *, int);
-extern "C" u32 target_0203135c(u8 *);
-extern "C" void target_0202ea98(u8 *, int, u8);
-extern "C" void target_020956d8(const void *, void *, u32, ...);
-extern "C" int target_0203187c(u8 *, u8 *, int);
-extern "C" void target_02031964(u8 *, u8 *, u8 *, int);
-extern "C" void target_0209561c(void *, int, u32);
-extern "C" int target_02031458(u8 *, int, int);
-extern "C" int target_0202ed94(u8 *, int, int);
-extern "C" int target_0202e5f0(u8 *, int, ...);
-extern "C" void target_0202e5d4(u8 *, int, int);
-extern "C" void target_020955c4(const void *, void *, u32);
-extern "C" int target_0202eed8(u8 *, int, int);
+extern "C" int IsObjectSlotUsed(u8 *, int);
+extern "C" u16 GetObjectAnimationCapacity(u8 *, int, int);
+extern "C" u16 GetObjectTotalCapacity(u8 *, int);
+extern "C" u32 GetFreeObjectTileCount(u8 *);
+extern "C" void CreateMicrogameObject(u8 *, int, u8);
+extern "C" void MemCopyAsm(const void *, void *, u32, ...);
+extern "C" int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
+extern "C" void CopyNameWithCyclingSuffix(u8 *, u8 *, u8 *, int);
+extern "C" void MemFill32_0209561c(void *, int, u32);
+extern "C" int GetObjectAnimationByte16(u8 *, int, int);
+extern "C" int CreateObjectAnimation(u8 *, int, int);
+extern "C" int GetAnimationSlotByte15(u8 *, int, ...);
+extern "C" void SetAnimationSlotByte(u8 *, int, int);
+extern "C" void MemCopy32(const void *, void *, u32);
+extern "C" int AppendAnimationFrame(u8 *, int, int);
 
 extern "C" int main_0202f1a8_usa_Function(u8 *dst, u8 *src, int srcIdx,
                                           int dstIdx, u8 *mask) {
@@ -27,59 +44,59 @@ extern "C" int main_0202f1a8_usa_Function(u8 *dst, u8 *src, int srcIdx,
     return 0;
   if (dstIdx < 0 || dstIdx >= 15)
     return 0;
-  if (target_02030964(src, srcIdx) == 0)
+  if (IsObjectSlotUsed(src, srcIdx) == 0)
     return 0;
-  if (target_02030964(dst, dstIdx) != 0)
+  if (IsObjectSlotUsed(dst, dstIdx) != 0)
     return 0;
   u16 cnt = 0;
   if (mask != 0) {
     for (int i = 0; i < 4; i++) {
       if (mask[i] != 0)
-        cnt = cnt + target_02031200(src, srcIdx, i);
+        cnt = cnt + GetObjectAnimationCapacity(src, srcIdx, i);
     }
   } else {
-    cnt = target_02031188(src, srcIdx);
+    cnt = GetObjectTotalCapacity(src, srcIdx);
   }
-  if (cnt > target_0203135c(dst))
+  if (cnt > GetFreeObjectTileCount(dst))
     return 0;
   u8 *sRec = src + 0xb104 + srcIdx * 0x88;
-  target_0202ea98(dst, dstIdx, sRec[0]);
+  CreateMicrogameObject(dst, dstIdx, sRec[0]);
   u8 *dRec = dst + 0xb104 + dstIdx * 0x88;
-  target_020956d8(sRec + 2, dRec + 2, 0x13, sRec);
+  MemCopyAsm(sRec + 2, dRec + 2, 0x13, sRec);
   int found = 0;
   for (int k = 0; k < 15; k++) {
-    if (target_0203187c(dst, dRec + 2, dstIdx)) {
-      target_02031964(dst, dRec + 2, dRec + 2, 1);
+    if (IsMicrogameObjectNameTaken(dst, dRec + 2, dstIdx)) {
+      CopyNameWithCyclingSuffix(dst, dRec + 2, dRec + 2, 1);
       found = 1;
       break;
     }
   }
   if (found) {
     for (int k = 0; k < 15; k++) {
-      if (target_0203187c(dst, dRec + 2, dstIdx))
-        target_02031964(dst, dRec + 2, dRec + 2, 1);
+      if (IsMicrogameObjectNameTaken(dst, dRec + 2, dstIdx))
+        CopyNameWithCyclingSuffix(dst, dRec + 2, dRec + 2, 1);
     }
   }
-  target_0209561c(dst + 0xbb89 + dstIdx * 0x2d0, 0, 0x2d0);
+  MemFill32_0209561c(dst + 0xbb89 + dstIdx * 0x2d0, 0, 0x2d0);
   for (int i = 0; i < 4; i++) {
-    if (target_02031458(src, srcIdx, i) == 0)
+    if (GetObjectAnimationByte16(src, srcIdx, i) == 0)
       continue;
     if (mask != 0 && mask[i] == 0)
       continue;
-    if (target_0202ed94(dst, dstIdx, i) == 0)
+    if (CreateObjectAnimation(dst, dstIdx, i) == 0)
       continue;
-    target_0202e5d4(dRec, i, target_0202e5f0(sRec, i, dst + 0xb104));
-    target_020956d8(sRec + 0x1b + i * 0x1c, dRec + 0x1b + i * 0x1c, 0x13);
+    SetAnimationSlotByte(dRec, i, GetAnimationSlotByte15(sRec, i, dst + 0xb104));
+    MemCopyAsm(sRec + 0x1b + i * 0x1c, dRec + 0x1b + i * 0x1c, 0x13);
     u8 *sCh = src + srcIdx * 0x88 + i * 0x1c;
     u8 *dCh = dst + dstIdx * 0x88 + i * 0x1c;
     u32 n = sRec[0] + 1;
-    target_020955c4(src + 0x3104 + sCh[0xb11b] * 128,
+    MemCopy32(src + 0x3104 + sCh[0xb11b] * 128,
                     dst + 0x3104 + dCh[0xb11b] * 128, (u16)(n * n) * 128);
-    for (int j = 1; j < target_02031458(src, srcIdx, i); j++) {
-      if (target_0202eed8(dst, dstIdx, i) == 0)
+    for (int j = 1; j < GetObjectAnimationByte16(src, srcIdx, i); j++) {
+      if (AppendAnimationFrame(dst, dstIdx, i) == 0)
         return 0;
       u32 m = sRec[0] + 1;
-      target_020955c4(src + 0x3104 + (sCh + j)[0xb11b] * 128,
+      MemCopy32(src + 0x3104 + (sCh + j)[0xb11b] * 128,
                       dst + 0x3104 + (dCh + j)[0xb11b] * 128,
                       (u16)(m * m) * 128);
     }

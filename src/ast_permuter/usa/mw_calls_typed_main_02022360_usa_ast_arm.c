@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RequestStateChange_317C main_02022360_usa_ast
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 
-s32 main_02022360_usa_ast(void *arg0, s8 arg1)
+s32 RequestStateChange_317C(void *arg0, s8 arg1)
 {
   u8 *new_var;
   new_var = (u8 *) arg0;

@@ -1,6 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetScriptInputEvent main_0204cf50_usa_GetScriptInputEvent
+/* NAMES END */
 typedef unsigned char u8;
 
-extern "C" int main_0204cf50_usa_GetScriptInputEvent(
+extern "C" int GetScriptInputEvent(
     void *context, int held, u8 active, int repeat, u8 release, u8 *seen,
     u8 *prior, u8 *repeated, u8 onRepeat, u8 onPress, u8 onRelease) {
   u8 result = 0;

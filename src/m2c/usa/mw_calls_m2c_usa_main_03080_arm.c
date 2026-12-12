@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OS_Sleep target_020936b0
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,8 +29,8 @@ typedef s64 M2C_UNK64;
  target_0207a324();
  target_02093548();
  target_02093600();
- target_020936b0();
- target_020956d8();
+ OS_Sleep();
+ MemCopyAsm();
 extern M2C_UNK target_020c796c;
 extern M2C_UNK target_021cd9b8;
 extern M2C_UNK target_021cd9f8;
@@ -51,7 +55,7 @@ void main_0207b2f8_usa_m2c(s32 arg0) {
 void main_0207b624_usa_m2c(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
     s8 var_r1;
 
-    target_020956d8(&target_020c796c, arg0 + 6, 6);
+    MemCopyAsm(&target_020c796c, arg0 + 6, 6);
     if (target_02087284(arg0, arg0 + 6, arg1 - 6, arg2, arg3) < 0) {
         var_r1 = 1;
     } else {
@@ -74,7 +78,7 @@ void main_0207b038_usa_m2c(void) {
         target_02093548();
         return;
     }
-    target_020936b0();
+    OS_Sleep();
 }
 
 void main_0207ac30_usa_m2c(void) {

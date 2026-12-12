@@ -1,17 +1,25 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenTransferPromptOrClearSelection ov005_021f1370_usa_OpenTransferPromptOrClearSelection
+#define GetTransferContext_020263b8 target_020263b8
+#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define TryOpenTransferPrompt target_022005a0
+#define Transfer_Call02022360 target_020267d0
+#define Transfer_Call02022294 target_020266e4
+/* NAMES END */
 typedef unsigned char u8;
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
 extern Callback target_020bfc00, target_02205220;
-int target_021fc1d8(u8 *), target_022005a0(u8 *, Callback, Callback),
-    target_020263b8();
-void target_020267d0(int, int), target_020266e4(int, int);
+int MarkTransferPromptRequestAndCheckIdle(u8 *), TryOpenTransferPrompt(u8 *, Callback, Callback),
+    GetTransferContext_020263b8();
+void Transfer_Call02022360(int, int), Transfer_Call02022294(int, int);
 }
 
-extern "C" void ov005_021f1370_usa_OpenTransferPromptOrClearSelection(u8 *s) {
-  if (target_021fc1d8(s) &&
-      !target_022005a0(s, target_02205220, target_020bfc00)) {
-    target_020267d0(target_020263b8(), 0);
-    target_020266e4(target_020263b8(), 0);
+extern "C" void OpenTransferPromptOrClearSelection(u8 *s) {
+  if (MarkTransferPromptRequestAndCheckIdle(s) &&
+      !TryOpenTransferPrompt(s, target_02205220, target_020bfc00)) {
+    Transfer_Call02022360(GetTransferContext_020263b8(), 0);
+    Transfer_Call02022294(GetTransferContext_020263b8(), 0);
   }
 }

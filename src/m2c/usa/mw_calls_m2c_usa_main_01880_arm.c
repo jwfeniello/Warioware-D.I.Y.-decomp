@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FormatRecordLabelText main_02042e48_usa_m2c
+#define sprintf target_020ab084
+#define GetMessageString target_0200c3cc
+#define CountTextCharacters target_0200b4f0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,18 +24,18 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_020ab084();
+ sprintf();
 extern M2C_UNK target_020c20fc;
 extern M2C_UNK target_020c2104;
 extern M2C_UNK target_021a2760;
-s32 target_0200b4f0();
-s32 target_0200c3cc();
+s32 CountTextCharacters();
+s32 GetMessageString();
 
-void main_02042e48_usa_m2c(M2C_UNK arg0, M2C_UNK arg1, s32 arg2) {
-    if (target_0200b4f0(arg1) > 1) {
-        target_020ab084(arg0, &target_020c20fc, arg1, target_0200c3cc(&target_021a2760, arg2 + 0x11));
+void FormatRecordLabelText(M2C_UNK arg0, M2C_UNK arg1, s32 arg2) {
+    if (CountTextCharacters(arg1) > 1) {
+        sprintf(arg0, &target_020c20fc, arg1, GetMessageString(&target_021a2760, arg2 + 0x11));
         return;
     }
-    target_020ab084(arg0, &target_020c2104, arg1, target_0200c3cc(&target_021a2760, arg2 + 0x11));
+    sprintf(arg0, &target_020c2104, arg1, GetMessageString(&target_021a2760, arg2 + 0x11));
 }
 

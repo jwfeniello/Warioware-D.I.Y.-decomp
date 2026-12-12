@@ -1,3 +1,20 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EnterSongArrangementScene ov018_021ecf38_usa_Function
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define SelectArrangementSlot target_021f6df4
+#define SetSoundEditorMode target_021f66a4
+#define IsSoundPatternInactive_021ed3c8 target_021ed3c8
+#define SelectSoundPattern target_021f6550
+#define InitSongArrangementScene target_021ed9a0
+#define InitScorePlaybackView target_021f5fec
+#define UpdateSongLengthTimeDigits target_021f38f0
+#define UpdateTempoIndexDigits target_021f3698
+#define GetMessageString target_0200c3cc
+#define DrawEditorPromptBackground target_02038ca0
+#define SeekKeyframeToEnd target_0200d3d8
+#define GetArrangementBarX target_021f44b0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -11,20 +28,20 @@ typedef signed char s8;
 #define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 #define FP(p, o) (*(u8 **)((u8 *)(p) + (o)))
 
-extern "C" void target_021ed9a0(void *);
-extern "C" void target_021f5fec(void *);
-extern "C" void target_021f6df4(void *, s32, s32);
-extern "C" void target_021f38f0(void *);
-extern "C" void target_021f3698(void *);
-extern "C" void target_021f66a4(void *, s32);
-extern "C" void *target_0200c3cc(void *, s32);
-extern "C" void target_02038ca0(void *, void *, void *);
-extern "C" void target_0200d3d8(void *);
-extern "C" s32 target_021ed3c8(void *, s32);
-extern "C" void target_02011960(void *, s32, s32);
-extern "C" void target_021f6550(void *, s32);
-extern "C" void target_0200ea20(void *, s32);
-extern "C" s32 target_021f44b0(void *, s32);
+extern "C" void InitSongArrangementScene(void *);
+extern "C" void InitScorePlaybackView(void *);
+extern "C" void SelectArrangementSlot(void *, s32, s32);
+extern "C" void UpdateSongLengthTimeDigits(void *);
+extern "C" void UpdateTempoIndexDigits(void *);
+extern "C" void SetSoundEditorMode(void *, s32);
+extern "C" void *GetMessageString(void *, s32);
+extern "C" void DrawEditorPromptBackground(void *, void *, void *);
+extern "C" void SeekKeyframeToEnd(void *);
+extern "C" s32 IsSoundPatternInactive_021ed3c8(void *, s32);
+extern "C" void SetEntryAnimation(void *, s32, s32);
+extern "C" void SelectSoundPattern(void *, s32);
+extern "C" void SetControlVisibility(void *, s32);
+extern "C" s32 GetArrangementBarX(void *, s32);
 
 extern "C" u8 target_021a2b75;
 extern "C" u8 *target_021a2c1c;
@@ -48,7 +65,7 @@ struct Big { u8 pad[0x1c5cc]; s32 mode; u8 pad2[0x1c9e4 - 0x1c5d0]; u8 flag; };
 #define BIG(a) ((Big *)(a))
 #define SPR(a, i) ((a) + 0xe66c + (i) * 0x170)
 
-extern "C" void ov018_021ecf38_usa_Function(u8 *a)
+extern "C" void EnterSongArrangementScene(u8 *a)
 {
     u8 *p;
     s32 n, val, i, found;
@@ -85,28 +102,28 @@ extern "C" void ov018_021ecf38_usa_Function(u8 *a)
         target_021a2c20 = target_021a5d24;
         target_021a2c1c = target_021a5e24;
     }
-    target_021ed9a0(a);
-    target_021f5fec(a);
-    target_021f6df4(a, 0, 1);
-    target_021f38f0(a);
-    target_021f3698(a);
-    target_021f66a4(a, 0);
+    InitSongArrangementScene(a);
+    InitScorePlaybackView(a);
+    SelectArrangementSlot(a, 0, 1);
+    UpdateSongLengthTimeDigits(a);
+    UpdateTempoIndexDigits(a);
+    SetSoundEditorMode(a, 0);
     if (target_021a2b75 != 0 || a[0x1c9e4] != 0) {
-        target_021f66a4(a, 5);
-        target_02038ca0(a, a + 0x24d8, target_0200c3cc(target_021a2760, 0x16000c));
-        target_0200d3d8(a + 0xca8);
+        SetSoundEditorMode(a, 5);
+        DrawEditorPromptBackground(a, a + 0x24d8, GetMessageString(target_021a2760, 0x16000c));
+        SeekKeyframeToEnd(a + 0xca8);
         target_021a2bf4 = 0;
         for (i = 0; i < target_021a2c1c[6]; i++) {
-            if (target_021ed3c8(*(u8 *volatile *)&target_021a2c1c, i) != 0) {
+            if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&target_021a2c1c, i) != 0) {
                 target_021a2bf4 = i;
                 break;
             }
         }
-        target_02011960(SPR(a, target_021a2bfc), 0, 0);
-        target_021f6550(a, target_021a2bf4);
-        target_021f6df4(a, target_021a2bf4, 1);
-        target_0200ea20(a + 0xd174, 0);
-        target_0200ea20(a + 0xd2e4, 0);
+        SetEntryAnimation(SPR(a, target_021a2bfc), 0, 0);
+        SelectSoundPattern(a, target_021a2bf4);
+        SelectArrangementSlot(a, target_021a2bf4, 1);
+        SetControlVisibility(a + 0xd174, 0);
+        SetControlVisibility(a + 0xd2e4, 0);
     }
     if (target_021a2b75 == 0)
         return;
@@ -114,11 +131,11 @@ extern "C" void ov018_021ecf38_usa_Function(u8 *a)
     F16(p, 0x164) = (F16(p, 0x164) & ~0xf000) | 0x1000;
     p = SPR(a, target_021a2bfc + 0x19);
     F8(p, 0x20) |= 0x80;
-    target_0200ea20(a + 0xc124, 1);
-    target_0200ea20(a + 0xc1fc, 0);
-    target_0200ea20(a + 0xc36c, 0);
+    SetControlVisibility(a + 0xc124, 1);
+    SetControlVisibility(a + 0xc1fc, 0);
+    SetControlVisibility(a + 0xc36c, 0);
     h = FS16(target_0220b5de, (target_021a2bfc + 0x19) << 6);
-    val = target_021f44b0(a, target_021a2bfc);
+    val = GetArrangementBarX(a, target_021a2bfc);
     FS16(a, 0xc4f0) = h;
     FS16(a, 0xc4f2) = val;
     found = 0;
@@ -126,23 +143,23 @@ extern "C" void ov018_021ecf38_usa_Function(u8 *a)
     for (i = 0; i < target_021a2c1c[6]; i++) {
         if (i == target_021a2bfc)
             continue;
-        if (target_021ed3c8(*(u8 *volatile *)&target_021a2c1c, i) != 0) {
+        if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&target_021a2c1c, i) != 0) {
             found = 1;
             target_021a2bf4 = i;
             break;
         }
     }
-    target_02011960(a + 0xe66c, 0, 0);
-    target_02011960(SPR(a, target_021a2bfc), 0, 0);
-    target_021f6550(a, target_021a2bf4);
-    target_021f6df4(a, target_021a2bf4, 1);
+    SetEntryAnimation(a + 0xe66c, 0, 0);
+    SetEntryAnimation(SPR(a, target_021a2bfc), 0, 0);
+    SelectSoundPattern(a, target_021a2bf4);
+    SelectArrangementSlot(a, target_021a2bf4, 1);
     if (found)
         return;
-    target_0200ea20(a + 0xc724, 0);
-    target_0200ea20(a + 0xdcf4, 0);
-    target_0200ea20(a + 0x12e4c, 0);
-    target_0200ea20(a + 0xda14, 0);
-    target_0200ea20(a + 0xdb84, 0);
-    target_0200ea20(a + 0x12cdc, 0);
-    target_02011960(SPR(a, target_021a2bf4), 0, 0);
+    SetControlVisibility(a + 0xc724, 0);
+    SetControlVisibility(a + 0xdcf4, 0);
+    SetControlVisibility(a + 0x12e4c, 0);
+    SetControlVisibility(a + 0xda14, 0);
+    SetControlVisibility(a + 0xdb84, 0);
+    SetControlVisibility(a + 0x12cdc, 0);
+    SetEntryAnimation(SPR(a, target_021a2bf4), 0, 0);
 }

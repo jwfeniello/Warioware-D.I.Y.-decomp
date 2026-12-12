@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetControlVisibility main_0200ea20_usa_SetControlVisibility
+/* NAMES END */
 
 typedef unsigned char u8;
 struct Bits {
@@ -7,7 +10,7 @@ struct Control {
   u8 pad[32];
   Bits flags, state;
 };
-extern "C" void main_0200ea20_usa_SetControlVisibility(Control *control,
+extern "C" void SetControlVisibility(Control *control,
                                                        u8 visible) {
   control->flags.b3 = visible;
   if (!control->flags.b3) {

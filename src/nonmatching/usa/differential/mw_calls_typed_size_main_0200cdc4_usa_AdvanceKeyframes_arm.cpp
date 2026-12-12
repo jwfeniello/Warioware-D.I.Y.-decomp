@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceKeyframes main_0200cdc4_usa_AdvanceKeyframes
+#define EvaluateAnimationCurve target_0200cb10
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -33,9 +37,9 @@ struct Track {
   u32 count;
 };
 
-extern "C" s16 target_0200cb10(int, int, int, int, int, int);
+extern "C" s16 EvaluateAnimationCurve(int, int, int, int, int, int);
 
-extern "C" void main_0200cdc4_usa_AdvanceKeyframes(Track *t, int dt) {
+extern "C" void AdvanceKeyframes(Track *t, int dt) {
   if (t->mode & 4)
     return;
   if (dt == 0)
@@ -135,9 +139,9 @@ extern "C" void main_0200cdc4_usa_AdvanceKeyframes(Track *t, int dt) {
 found:
   t->v12 = cur->v2;
   t->state = (t->state & ~4) | ((cur->flags & 4) ? 4 : 0);
-  t->v14 = target_0200cb10(cur->interp, t->time >> 12, cur->time, nxt->time,
+  t->v14 = EvaluateAnimationCurve(cur->interp, t->time >> 12, cur->time, nxt->time,
                            cur->v4, nxt->v4);
-  t->v16 = target_0200cb10(cur->interp, t->time >> 12, cur->time, nxt->time,
+  t->v16 = EvaluateAnimationCurve(cur->interp, t->time >> 12, cur->time, nxt->time,
                            cur->v6, nxt->v6);
   t->state = (t->state & ~1) | ((cur->flags & 1) ? 1 : 0);
   t->state = (t->state & ~2) | ((cur->flags & 2) ? 2 : 0);

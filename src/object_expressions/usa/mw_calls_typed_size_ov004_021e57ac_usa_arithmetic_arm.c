@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateMenuEntryButtons ov004_021e57ac_usa_arithmetic
+#define ActivateButtonAndPlaySound target_02037bd4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_02037bd4();
+M2C_UNK ActivateButtonAndPlaySound();
 
-void ov004_021e57ac_usa_arithmetic(void *arg0) {
+void UpdateMenuEntryButtons(void *arg0) {
     s32 temp_r7;
     s32 var_r8;
     u32 temp_r0;
@@ -44,20 +48,20 @@ void ov004_021e57ac_usa_arithmetic(void *arg0) {
         default:
             break;
         case 0:
-            target_02037bd4(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, 9, 0);
-            target_02037bd4(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0x20, 0);
+            ActivateButtonAndPlaySound(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, 9, 0);
+            ActivateButtonAndPlaySound(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0x20, 0);
             break;
         case 1:
-            target_02037bd4(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, ((s32) (var_r8 + ((u32) (var_r8 >> 2) >> 0x1D)) >> 3) + 4, 0);
-            target_02037bd4(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0, 0);
+            ActivateButtonAndPlaySound(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, ((s32) (var_r8 + ((u32) (var_r8 >> 2) >> 0x1D)) >> 3) + 4, 0);
+            ActivateButtonAndPlaySound(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0, 0);
             break;
         case 2:
-            target_02037bd4(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, (s32) (var_r8 + ((u32) (var_r8 >> 2) >> 0x1D)) >> 3, 0);
-            target_02037bd4(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0, 0);
+            ActivateButtonAndPlaySound(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, (s32) (var_r8 + ((u32) (var_r8 >> 2) >> 0x1D)) >> 3, 0);
+            ActivateButtonAndPlaySound(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0, 0);
             break;
         case 3:
-            target_02037bd4(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, 8, 0);
-            target_02037bd4(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0, 0);
+            ActivateButtonAndPlaySound(arg0, (var_r8 * 0x170) + (arg0 + 0x1B430), 0, 8, 0);
+            ActivateButtonAndPlaySound(arg0, ((var_r8 + 0x21) * 0x170) + (arg0 + 0x1B430), 0, 0, 0);
             break;
         }
         var_r8 += 1;

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DisplaySetupRow target_0222d038
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,7 +42,7 @@ extern s32 target_0222c720();
 extern s32 target_0222c7a4();
 extern s32 target_0222c828();
 extern s32 target_0222ce50();
-extern s32 target_0222d038();
+extern s32 DisplaySetupRow();
 extern s32 target_0222d510();
 extern s32 target_0222d580();
 extern s32 target_0222d5f0();

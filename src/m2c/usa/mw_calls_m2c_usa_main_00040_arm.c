@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IteratorNotEqual_020017cc main_020017cc_usa_m2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,7 +23,7 @@ typedef s64 M2C_UNK64;
 
 
 
-s32 main_020017cc_usa_m2c(M2C_UNK *arg0, M2C_UNK *arg1) {
+s32 IteratorNotEqual_020017cc(M2C_UNK *arg0, M2C_UNK *arg1) {
     if (M2C_FIELD(arg0, s32 *, 4) != M2C_FIELD(arg1, s32 *, 4)) {
         return 1;
     }

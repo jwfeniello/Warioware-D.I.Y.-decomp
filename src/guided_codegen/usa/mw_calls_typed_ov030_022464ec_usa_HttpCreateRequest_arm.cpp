@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HttpCreateRequest ov030_022464ec_usa_HttpCreateRequest
+#define StringToHex target_022489cc
+/* NAMES END */
 typedef unsigned char u8;
 typedef void *(*Alloc)(int, int);
 typedef void (*Free)(void *);
@@ -24,10 +28,10 @@ extern Free target_02255858;
 extern char target_02251ed4[], target_02251edc[], target_0224f010[];
 void target_0224728c(void *, int);
 int target_02247280(char *), target_02247218(char *, char *, int),
-    target_022489cc(char *, int), target_02248c8c(char *, int);
+    StringToHex(char *, int), target_02248c8c(char *, int);
 void target_022472a0(void *, const void *, int);
 }
-extern "C" Request *ov030_022464ec_usa_HttpCreateRequest(char *url, int method,
+extern "C" Request *HttpCreateRequest(char *url, int method,
                                                          void *buffer, int size,
                                                          void *callback,
                                                          void *user) {
@@ -93,7 +97,7 @@ extern "C" Request *ov030_022464ec_usa_HttpCreateRequest(char *url, int method,
       if (escape == 2)
         escape--;
       else if (escape == 1) {
-        signed char ch = target_022489cc(host + (i - 1), 2);
+        signed char ch = StringToHex(host + (i - 1), 2);
         --escape;
         if (ch < 0) {
           target_02255850 = 4;
@@ -126,7 +130,7 @@ extern "C" Request *ov030_022464ec_usa_HttpCreateRequest(char *url, int method,
       if (escape == 2)
         --escape;
       else if (escape == 1) {
-        signed char c = target_022489cc(host + (i - 1), 2);
+        signed char c = StringToHex(host + (i - 1), 2);
         (req->url + prefix)[out - 1] = c;
         --escape;
         if (c == '/')

@@ -1,10 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitAlternateCanvasShapeBounds main_02014a08_usa_InitAlternateCanvasShapeBounds
+/* NAMES END */
 struct Bounds {
   char pad[44];
   int left, top, right, bottom, unknown, step, radius, error;
 };
 
 extern "C" void
-main_02014a08_usa_InitAlternateCanvasShapeBounds(Bounds *b, int left, int top,
+InitAlternateCanvasShapeBounds(Bounds *b, int left, int top,
                                                  int right, int bottom) {
   if (left > right) {
     int t = left;

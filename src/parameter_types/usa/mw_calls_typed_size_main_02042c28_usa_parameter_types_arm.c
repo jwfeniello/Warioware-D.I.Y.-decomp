@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawSpriteLabelText main_02042c28_usa_parameter_types
+#define DrawOrientedText target_020175e4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,9 +60,9 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void target_020175e4();
+extern void DrawOrientedText();
 
-void main_02042c28_usa_parameter_types(undefined4 param_1,int param_2,int param_3,int param_4,int param_5,byte param_6,
+void DrawSpriteLabelText(undefined4 param_1,int param_2,int param_3,int param_4,int param_5,byte param_6,
                   u8 param_7,byte param_8)
 
 {
@@ -67,12 +71,12 @@ void main_02042c28_usa_parameter_types(undefined4 param_1,int param_2,int param_
   if (param_2 != 0 && param_3 != 0) {
     if (param_7 != '\0') {
       uVar1 = (uint)param_8;
-      target_020175e4((void *)param_2,param_4,param_5 + -1,uVar1,0x412,(void *)param_3);
-      target_020175e4((void *)param_2,param_4 + -1,param_5,uVar1,0x412,(void *)param_3);
-      target_020175e4((void *)param_2,param_4 + 1,param_5,uVar1,0x412,(void *)param_3);
-      target_020175e4((void *)param_2,param_4,param_5 + 1,uVar1,0x412,(void *)param_3);
+      DrawOrientedText((void *)param_2,param_4,param_5 + -1,uVar1,0x412,(void *)param_3);
+      DrawOrientedText((void *)param_2,param_4 + -1,param_5,uVar1,0x412,(void *)param_3);
+      DrawOrientedText((void *)param_2,param_4 + 1,param_5,uVar1,0x412,(void *)param_3);
+      DrawOrientedText((void *)param_2,param_4,param_5 + 1,uVar1,0x412,(void *)param_3);
     }
-    target_020175e4((void *)param_2,param_4,param_5,(uint)param_6,0x412,(void *)param_3);
+    DrawOrientedText((void *)param_2,param_4,param_5,(uint)param_6,0x412,(void *)param_3);
   }
   return;
 }

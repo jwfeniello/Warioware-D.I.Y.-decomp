@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadBgScreenDataD target_02091c04
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,7 +40,7 @@ typedef s64 M2C_UNK64;
  target_0224312c();
  target_022434d0();
  target_02243524();
-extern M2C_UNK target_02091c04;
+extern M2C_UNK LoadBgScreenDataD;
 extern M2C_UNK target_022317a0;
 extern M2C_UNK target_02251234;
 extern M2C_UNK target_02251248;
@@ -90,7 +93,7 @@ void ov030_02231328_usa_m2c(void) {
 }
 
 void ov030_02231470_usa_m2c(void) {
-    target_02229e60(&target_02251270, &target_02091c04);
+    target_02229e60(&target_02251270, &LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     *(u16 *)0x04000008 = (*(u16 *)0x04000008 & ~3) | 3;
@@ -118,7 +121,7 @@ void ov030_02230adc_usa_m2c(void) {
 }
 
 void ov030_022310fc_usa_m2c(void) {
-    target_02229e60(&target_0225125c, &target_02091c04);
+    target_02229e60(&target_0225125c, &LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     *(u16 *)0x04000008 = (*(u16 *)0x04000008 & ~3) | 3;
@@ -182,7 +185,7 @@ void ov030_02231524_usa_m2c(void) {
 }
 
 void ov030_02230d00_usa_m2c(void) {
-    target_02229e60(&target_02251248, &target_02091c04);
+    target_02229e60(&target_02251248, &LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     *(u16 *)0x04000008 = (*(u16 *)0x04000008 & ~3) | 3;
@@ -209,7 +212,7 @@ void ov030_02230de8_usa_m2c(void) {
 }
 
 void ov030_02230b0c_usa_m2c(void) {
-    target_02229e60(&target_02251234, &target_02091c04);
+    target_02229e60(&target_02251234, &LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     M2C_FIELD((void *)0x0400000A, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x0400000A, u16 *, 0) & ~3) | 3);

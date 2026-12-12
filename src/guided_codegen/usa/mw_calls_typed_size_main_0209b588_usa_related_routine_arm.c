@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WaitForPendingCardOps main_0209b588_usa_related_routine
+#define OS_GetProcMode target_02094bd0
+#define StoreIfNonNullAndReturn target_0209b674
+#define InvokePendingCallback target_0209b680
+#define OS_GetIrqDisableFlag target_02094bc4
+#define CallWithTempHandler target_0209bb44
+#define TailCall_02097064 target_02097058
+#define WaitForPendingInterrupts target_0209b5c8
+#define HandleReply target_0209b748
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,27 +41,27 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern M2C_UNK target_0209b674;
-extern s32 target_0209b680();
+extern M2C_UNK StoreIfNonNullAndReturn;
+extern s32 InvokePendingCallback();
 extern s32 target_021d66e8;
 extern u16 target_021d66cc;
 extern u32 target_020c7fb4[];
-s32 target_02094bc4();
-s32 target_02094bd0(void);
+s32 OS_GetIrqDisableFlag();
+s32 OS_GetProcMode(void);
 s32 target_020971b0(s32, s32);
-s32 target_0209bb44();
-void target_02097058(void);
+s32 CallWithTempHandler();
+void TailCall_02097064(void);
 void target_02097164(s32, void *);
 void target_0209725c(void);
 void target_0209b588();
-void target_0209b5c8();
-void target_0209b748();
+void WaitForPendingInterrupts();
+void HandleReply();
 
 
 
-extern int target_02094bd0(void);
+extern int OS_GetProcMode(void);
 
-void main_0209b588_usa_related_routine(void)
+void WaitForPendingCardOps(void)
 {
   s32 *new_var;
   new_var = &target_021d66e8;
@@ -60,7 +71,7 @@ void main_0209b588_usa_related_routine(void)
   }
   do
   {
-    if (target_02094bd0() == 0x12) target_0209725c();
+    if (OS_GetProcMode() == 0x12) target_0209725c();
   }
   while ((*new_var) != 0);
 }

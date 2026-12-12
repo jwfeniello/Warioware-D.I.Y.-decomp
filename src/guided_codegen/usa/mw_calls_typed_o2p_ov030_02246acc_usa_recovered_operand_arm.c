@@ -1,4 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EnableIrqMask target_0209281c
+#define HaltForever target_02094ec0
+#define DGT_Hash1Reset target_0209986c
+#define DGT_Hash1GetDigest_R target_02099974
+#define PM_SetLCDPower target_0209c234
+#define SetRequestQueue target_02245d60
+#define FindNextHeaderLine target_02246144
+#define CompareHeaderToken target_02246284
+#define GetHeaderValue target_02246db0
+#define StringToHex target_022489cc
+#define ReadByteValue target_020a6338
+#define DisableIrqMask target_0209284c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -59,29 +73,29 @@ typedef int code();
 extern M2C_UNK * target_02245e14();
 extern s32 target_0207a228();
 extern s32 target_0207ac6c();
-extern s32 target_0209281c();
-extern s32 target_02094ec0();
-extern s32 target_0209986c();
+extern s32 EnableIrqMask();
+extern s32 HaltForever();
+extern s32 DGT_Hash1Reset();
 extern s32 target_020998ac();
-extern s32 target_02099974();
-extern s32 target_0209c234();
+extern s32 DGT_Hash1GetDigest_R();
+extern s32 PM_SetLCDPower();
 extern s32 target_020a61c0();
 extern s32 target_022409c8();
-extern s32 target_02245d60();
+extern s32 SetRequestQueue();
 extern s32 target_02245e6c();
-extern s32 target_02246144();
+extern s32 FindNextHeaderLine();
 extern s32 target_02246214();
-extern s32 target_02246284();
+extern s32 CompareHeaderToken();
 extern s32 target_02246354();
 extern s32 target_02246acc();
-extern s32 target_02246db0();
+extern s32 GetHeaderValue();
 extern s32 target_02247158();
 extern s32 target_022471a4();
 extern s32 target_02247218();
-extern s32 target_022489cc();
+extern s32 StringToHex();
 extern s32 target_02248c8c();
 extern s8 target_022460c8();
-extern u8 target_020a6338();
+extern u8 ReadByteValue();
 extern u8 target_0224f00c[];
 extern u8 target_0224f010[];
 extern u8 target_02251ed4[];
@@ -107,7 +121,7 @@ extern void * target_02242908();
 extern void * target_022438b4();
 extern void target_0207a64c();
 extern void target_0207a804();
-extern void target_0209284c();
+extern void DisableIrqMask();
 extern void target_02242820();
 extern void target_02242854();
 extern void target_022441c0();

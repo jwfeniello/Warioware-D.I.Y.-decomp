@@ -1,35 +1,46 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadFileIntoBuffer main_02001248_usa_ReadFileIntoBuffer
+#define InitFileHandle target_02098a98
+#define RetryCardOperation target_020076b4
+#define DC_FlushRange target_02093e28
+#define FreeHeapLocked target_0200274c
+#define FileResetSeekState target_02098dc0
+#define FS_OpenFile target_02098d78
+#define FileRead target_02098f14
+#define AllocWithFlags target_02002730
+/* NAMES END */
 struct File {
   unsigned header[9], start, end;
   unsigned tail[7];
 };
 extern "C" {
 extern char target_0219f920;
-void target_02098a98(File *), target_020076b4(void *),
-    target_02093e28(void *, unsigned), target_0200274c(void *),
-    target_02098dc0(File *);
-int target_02098d78(File *, const char *),
-    target_02098f14(File *, void *, unsigned);
-void *target_02002730(unsigned, int);
+void InitFileHandle(File *), RetryCardOperation(void *),
+    DC_FlushRange(void *, unsigned), FreeHeapLocked(void *),
+    FileResetSeekState(File *);
+int FS_OpenFile(File *, const char *),
+    FileRead(File *, void *, unsigned);
+void *AllocWithFlags(unsigned, int);
 }
 
-extern "C" void *main_02001248_usa_ReadFileIntoBuffer(const char *path,
+extern "C" void *ReadFileIntoBuffer(const char *path,
                                                       void *data,
                                                       unsigned *length) {
   File file;
-  target_02098a98(&file);
-  int opened = target_02098d78(&file, path);
-  target_020076b4(&target_0219f920);
+  InitFileHandle(&file);
+  int opened = FS_OpenFile(&file, path);
+  RetryCardOperation(&target_0219f920);
   if (opened) {
     if (!*length)
       *length = file.end - file.start;
     if (!data)
-      data = target_02002730(*length, 0);
-    target_02093e28(data, *length);
-    if (target_02098f14(&file, data, *length) != *length && data) {
-      target_0200274c(data);
+      data = AllocWithFlags(*length, 0);
+    DC_FlushRange(data, *length);
+    if (FileRead(&file, data, *length) != *length && data) {
+      FreeHeapLocked(data);
       data = 0;
     }
-    target_02098dc0(&file);
+    FileResetSeekState(&file);
   }
   return data;
 }

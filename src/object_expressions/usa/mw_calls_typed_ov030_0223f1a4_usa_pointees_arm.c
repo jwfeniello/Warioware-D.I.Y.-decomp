@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitFileHandle target_02098a98
+#define FileResetSeekState target_02098dc0
+#define FS_OpenFile target_02098d78
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,10 +35,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_02098a98();
-M2C_UNK target_02098dc0();
+M2C_UNK InitFileHandle();
+M2C_UNK FileResetSeekState();
 extern u16 *target_022557c0;
-s32 target_02098d78();
+s32 FS_OpenFile();
 s32 target_020a1ee0();
 s32 target_020a1f60();
 s32 target_020a2450();
@@ -49,8 +54,8 @@ M2C_UNK * ov030_0223f1a4_usa_pointees(s32 *arg0) {
         var_r4 = NULL;
         goto block_5;
     }
-    target_02098a98(&sp0.value);
-    if (target_02098d78(&sp0.value, *arg0) == 0) {
+    InitFileHandle(&sp0.value);
+    if (FS_OpenFile(&sp0.value, *arg0) == 0) {
         return NULL;
     }
     var_r4 = &sp0.value;
@@ -63,7 +68,7 @@ block_5:
         }
     }
     if (var_r4 == &sp0.value) {
-        target_02098dc0();
+        FileResetSeekState();
     }
     return var_r5;
 }

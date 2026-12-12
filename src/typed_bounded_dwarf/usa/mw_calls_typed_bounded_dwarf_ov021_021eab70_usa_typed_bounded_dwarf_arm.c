@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSceneSpriteTiles_ov021 ov021_021eab70_usa_typed_bounded_dwarf
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadSceneBackgroundCharData target_02008a28
+#define LoadTileResourceAt target_02008fac
+#define LoadScenePaletteData target_02007bac
+#define ApplySpriteIfEnabled target_02005b84
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,19 +54,19 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02007eb0();
-extern int target_02008a28();
-extern int target_02008fac();
+extern int GetSpriteShapeSizeIndex();
+extern int LoadSceneBackgroundCharData();
+extern int LoadTileResourceAt();
 extern u8 target_020c94f4[];
 extern u8 target_021a0a6c[];
 extern u8 target_021a0af8[];
 extern u8 target_021a0b48[];
 extern u8 target_021ed694[];
-extern unsigned int target_02007bac();
-extern void target_02005b84();
-extern void target_0200ea20();
+extern unsigned int LoadScenePaletteData();
+extern void ApplySpriteIfEnabled();
+extern void SetControlVisibility();
 
-void  ov021_021eab70_usa_typed_bounded_dwarf(void *a1)
+void  LoadSceneSpriteTiles_ov021(void *a1)
 {
   int v2; 
   int v3; 
@@ -67,18 +76,18 @@ void  ov021_021eab70_usa_typed_bounded_dwarf(void *a1)
   (*(u32 *)(target_020c94f4 + 0x6c)) = 2;
   (*(u32 *)(target_020c94f4 + 0x120)) = 20;
   (*(u32 *)(target_020c94f4 + 0x248)) = 20;
-  v2 = target_02007eb0(20);
-  target_02007bac((char *)((void *)target_021a0a6c) + 12 * v2, (*(u32 *)(target_021ed694 + 0x1c)), 0, 0, 0x40u);
-  v3 = target_02007eb0(36);
-  target_02007bac((char *)((void *)target_021a0a6c) + 12 * v3, (*(u32 *)(target_021ed694 + 0x5c)), 0, 0, 0x40u);
-  target_02008a28(22, (unsigned int *)(*(u32 *)(target_021ed694 + 0xdc)), 0, 1);
-  target_02008fac((int)((void *)target_021a0af8), 0, (int)a1 + 271668);
-  target_02008a28(38, (unsigned int *)(*(u32 *)(target_021ed694 + 0x2c)), 0, 1);
-  target_02008fac((int)((void *)target_021a0b48), 0, (int)a1 + 271748);
+  v2 = GetSpriteShapeSizeIndex(20);
+  LoadScenePaletteData((char *)((void *)target_021a0a6c) + 12 * v2, (*(u32 *)(target_021ed694 + 0x1c)), 0, 0, 0x40u);
+  v3 = GetSpriteShapeSizeIndex(36);
+  LoadScenePaletteData((char *)((void *)target_021a0a6c) + 12 * v3, (*(u32 *)(target_021ed694 + 0x5c)), 0, 0, 0x40u);
+  LoadSceneBackgroundCharData(22, (unsigned int *)(*(u32 *)(target_021ed694 + 0xdc)), 0, 1);
+  LoadTileResourceAt((int)((void *)target_021a0af8), 0, (int)a1 + 271668);
+  LoadSceneBackgroundCharData(38, (unsigned int *)(*(u32 *)(target_021ed694 + 0x2c)), 0, 1);
+  LoadTileResourceAt((int)((void *)target_021a0b48), 0, (int)a1 + 271748);
   *((u16 *)a1 + 141246) = 304;
   *((u16 *)a1 + 141247) = 130;
-  target_0200ea20((char *)a1 + 282472, 1);
+  SetControlVisibility((char *)a1 + 282472, 1);
   *((u32 *)a1 + 71787) = 0;
-  target_02005b84((int)a1 + 266696, 451);
+  ApplySpriteIfEnabled((int)a1 + 266696, 451);
 }
 

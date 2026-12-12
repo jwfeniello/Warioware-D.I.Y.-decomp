@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectTransferChoicePrev ov017_021e8930_usa_ghidra
+#define ZoomOutGraphicsCanvas target_021e877c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,9 +55,9 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern void target_021e877c();
+extern void ZoomOutGraphicsCanvas();
 
-void ov017_021e8930_usa_ghidra(undefined *arg0,int arg1)
+void SelectTransferChoicePrev(undefined *arg0,int arg1)
 
 {
   if (*(int *)(arg0 + 0x1dd84) <= *(int *)(arg0 + 0x1dd94)) {
@@ -62,7 +66,7 @@ void ov017_021e8930_usa_ghidra(undefined *arg0,int arg1)
     }
     arg0[0x1cdce] = 0;
   }
-  target_021e877c(arg0,(undefined *)arg1);
+  ZoomOutGraphicsCanvas(arg0,(undefined *)arg1);
   return;
 }
 

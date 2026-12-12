@@ -1,4 +1,7 @@
 ﻿/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Copy32 target_02095540
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-extern void target_02095540(u32, u32, u32);
+extern void Copy32(u32, u32, u32);
 
 typedef struct Entry {
     u8 a;
@@ -61,5 +64,5 @@ void ov030_0220d074_usa_linear_guards(s32 arg0, void * arg1, u8 arg2, Obj * arg3
         e->level = level;
         e->kind = arg2;
     }
-    target_02095540((u32)arg1, (u32)(dst + off), 0xc0);
+    Copy32((u32)arg1, (u32)(dst + off), 0xc0);
 }

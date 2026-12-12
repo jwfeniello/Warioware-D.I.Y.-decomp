@@ -1,16 +1,22 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DaysBetweenTransferDates ov005_021de5a8_usa_DaysBetweenTransferDates
+#define DaysInTransferMonth target_021de52c
+#define SwapWords_021de774 target_021de774
+#define IsLeapYear target_021de4e0
+/* NAMES END */
 extern "C" {
-int target_021de4e0(int), target_021de52c(int, int);
-void target_021de774(int *, int *);
+int IsLeapYear(int), DaysInTransferMonth(int, int);
+void SwapWords_021de774(int *, int *);
 }
 
-extern "C" int ov005_021de5a8_usa_DaysBetweenTransferDates(int y, int m, int d,
+extern "C" int DaysBetweenTransferDates(int y, int m, int d,
                                                            int y2, int m2,
                                                            int d2) {
   int days = 0, reverse = 0;
   if (y > y2 || (y == y2 && m > m2) || (y == y2 && m == m2 && d > d2)) {
-    target_021de774(&y, &y2);
-    target_021de774(&m, &m2);
-    target_021de774(&d, &d2);
+    SwapWords_021de774(&y, &y2);
+    SwapWords_021de774(&m, &m2);
+    SwapWords_021de774(&d, &d2);
     reverse = 1;
   }
   if (y == y2) {
@@ -18,18 +24,18 @@ extern "C" int ov005_021de5a8_usa_DaysBetweenTransferDates(int y, int m, int d,
       days = d2 - d;
     else {
       for (int month = m + 1; month <= m2 - 1; month++)
-        days += target_021de52c(y, month);
-      days += target_021de52c(y, m) - d;
+        days += DaysInTransferMonth(y, month);
+      days += DaysInTransferMonth(y, m) - d;
       days += d2;
     }
   } else {
     for (int year = y + 1; year <= y2 - 1; year++)
-      days += target_021de4e0(year) ? 366 : 365;
+      days += IsLeapYear(year) ? 366 : 365;
     for (int month = m + 1; month <= 12; month++)
-      days += target_021de52c(y, month);
-    days += target_021de52c(y, m) - d;
+      days += DaysInTransferMonth(y, month);
+    days += DaysInTransferMonth(y, m) - d;
     for (int month = 1; month <= m2 - 1; month++)
-      days += target_021de52c(y2, month);
+      days += DaysInTransferMonth(y2, month);
     days += d2;
   }
   if (reverse)

@@ -1,15 +1,20 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateControlCallbacks_021fe4c8 ov005_021fe4c8_usa_UpdateControlCallbacks
+#define ReadTransferSelectionAndReply target_021e5a34
+#define PlaySoundEffectAlt target_02005bb0
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern u8 target_02205fa0[];
-void target_02005bb0(u8 *, int);
-u8 target_021e5a34(u8 *, int);
+void PlaySoundEffectAlt(u8 *, int);
+u8 ReadTransferSelectionAndReply(u8 *, int);
 }
-extern "C" void ov005_021fe4c8_usa_UpdateControlCallbacks(u8 *editor) {
-  u8 result24 = target_021e5a34((u8 *)(*(int *)(editor + 0x28e7c)), 0);
+extern "C" void UpdateControlCallbacks_021fe4c8(u8 *editor) {
+  u8 result24 = ReadTransferSelectionAndReply((u8 *)(*(int *)(editor + 0x28e7c)), 0);
   if (result24 != 4)
     return;
-  u8 result48 = target_021e5a34((u8 *)(*(int *)(editor + 0x28e7c)), 1);
-  target_02005bb0(editor + 0x4bb80, 15);
+  u8 result48 = ReadTransferSelectionAndReply((u8 *)(*(int *)(editor + 0x28e7c)), 1);
+  PlaySoundEffectAlt(editor + 0x4bb80, 15);
   {
     MemberCallbackRecord callback =
         *(MemberCallbackRecord *)(target_02205fa0 + 0x478);

@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HitTestTouchPoint main_0200e2b8_usa_HitTestTouchPoint
+#define GetTouchHistoryEntry target_02005950
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Widget {
@@ -17,15 +21,15 @@ struct Widget {
 };
 extern "C" {
 extern u8 target_020c97d8[];
-u16 *target_02005950(u8 *, int);
+u16 *GetTouchHistoryEntry(u8 *, int);
 }
 
-extern "C" int main_0200e2b8_usa_HitTestTouchPoint(Widget *w, int index) {
-  if (!(target_02005950(target_020c97d8, index)[2] != 0 ? 1 : 0))
+extern "C" int HitTestTouchPoint(Widget *w, int index) {
+  if (!(GetTouchHistoryEntry(target_020c97d8, index)[2] != 0 ? 1 : 0))
     return 0;
   short y = w->y;
-  y = target_02005950(target_020c97d8, index)[1] - y;
+  y = GetTouchHistoryEntry(target_020c97d8, index)[1] - y;
   short x = w->x;
-  x = target_02005950(target_020c97d8, index)[0] - x;
+  x = GetTouchHistoryEntry(target_020c97d8, index)[0] - x;
   return w->hit(x, y);
 }

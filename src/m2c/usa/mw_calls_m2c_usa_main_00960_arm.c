@@ -1,4 +1,27 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Wireless_HandleChannelStateResponse main_020207e4_usa_m2c
+#define OnChannelEventState5F main_02020890_usa_m2c
+#define MemClearWrapper main_02020b8c_usa_m2c
+#define Wireless_OnChannelEventState5E main_02020790_usa_m2c
+#define CallClearField30Flags main_02020a1c_usa_m2c
+#define CallClearFields38To40 main_02020a48_usa_m2c
+#define FinishPendingOperationChecked main_02020d3c_usa_m2c
+#define OnChannelEventState5E main_020207ac_usa_m2c
+#define MarkOperationStarted main_02020d9c_usa_m2c
+#define ConstructTransferWorker main_02020e00_usa_m2c
+#define Wireless_OnChannelEventState5F main_02020874_usa_m2c
+#define InitByteFlags target_02020c78
+#define FlagChannelEventMatch target_0201eef0
+#define FlagChannelEventPending target_0201ef1c
+#define RequestChannelState target_0201ef74
+#define ClearFields38To40 target_02018850
+#define ClearField30Flags target_02018b8c
+#define HandleChannelStateResponse target_02020800
+#define InitWideStringNameEntry target_02020b98
+#define InitWorkerStorageSlots target_02022f34
+#define ClearWorkerSlots target_02023c3c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,51 +41,51 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02018850();
- target_02018b8c();
- target_0201eef0();
- target_0201ef1c();
- target_0201ef74();
+ ClearFields38To40();
+ ClearField30Flags();
+ FlagChannelEventMatch();
+ FlagChannelEventPending();
+ RequestChannelState();
  target_020207ac();
- target_02020800();
+ HandleChannelStateResponse();
  target_02020890();
  target_02020b8c();
- target_02020b98();
- target_02020c78();
- target_02022f34();
- target_02023c3c();
+ InitWideStringNameEntry();
+ InitByteFlags();
+ InitWorkerStorageSlots();
+ ClearWorkerSlots();
 extern void *target_021a2b34;
 
-void main_020207e4_usa_m2c(void *arg0) {
-    target_02020800(target_021a2b34, arg0);
+void Wireless_HandleChannelStateResponse(void *arg0) {
+    HandleChannelStateResponse(target_021a2b34, arg0);
 }
 
-void main_02020890_usa_m2c(void *arg0, void *arg1) {
+void OnChannelEventState5F(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        target_0201ef74(arg0, 5);
-        target_0201ef1c(arg0, 0xB);
+        RequestChannelState(arg0, 5);
+        FlagChannelEventPending(arg0, 0xB);
         return;
     }
-    target_0201eef0(arg0, 0xB);
+    FlagChannelEventMatch(arg0, 0xB);
 }
 
-void main_02020b8c_usa_m2c(void) {
+void MemClearWrapper(void) {
     target_02020b8c();
 }
 
-void main_02020790_usa_m2c(void *arg0) {
+void Wireless_OnChannelEventState5E(void *arg0) {
     target_020207ac(target_021a2b34, arg0);
 }
 
-void main_02020a1c_usa_m2c(void) {
-    target_02018b8c();
+void CallClearField30Flags(void) {
+    ClearField30Flags();
 }
 
-void main_02020a48_usa_m2c(void) {
-    target_02018850();
+void CallClearFields38To40(void) {
+    ClearFields38To40();
 }
 
-void main_02020d3c_usa_m2c(void *arg0) {
+void FinishPendingOperationChecked(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 4) != 0) {
         target_02020b8c(0x1C4);
     }
@@ -76,16 +99,16 @@ void main_02020d3c_usa_m2c(void *arg0) {
     M2C_FIELD(arg0, s8 *, 2) = 1;
 }
 
-void main_020207ac_usa_m2c(void *arg0, void *arg1) {
+void OnChannelEventState5E(void *arg0, void *arg1) {
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        target_0201ef74(arg0, 5);
-        target_0201ef1c(arg0, 0xB);
+        RequestChannelState(arg0, 5);
+        FlagChannelEventPending(arg0, 0xB);
         return;
     }
-    target_0201eef0(arg0, 0xB);
+    FlagChannelEventMatch(arg0, 0xB);
 }
 
-void main_02020d9c_usa_m2c(void *arg0) {
+void MarkOperationStarted(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 2) != 0) {
         target_02020b8c(0x1CD);
     }
@@ -99,13 +122,13 @@ void main_02020d9c_usa_m2c(void *arg0) {
     M2C_FIELD(arg0, s8 *, 4) = 1;
 }
 
-u8 * main_02020e00_usa_m2c(u8 *arg0) {
+u8 * ConstructTransferWorker(u8 *arg0) {
     M2C_FIELD(arg0, u8 *, 0) = 0;
     M2C_FIELD(arg0, s8 *, 1) = 0;
     M2C_FIELD(arg0, s8 *, 2) = 0;
     M2C_FIELD(arg0, s8 *, 3) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    target_02020b98(arg0 + 8);
+    InitWideStringNameEntry(arg0 + 8);
     M2C_FIELD(arg0, s32 *, 0x78) = 0;
     M2C_FIELD(arg0, s32 *, 0x7C) = 0;
     M2C_FIELD(arg0, s32 *, 0x80) = 0;
@@ -127,9 +150,9 @@ u8 * main_02020e00_usa_m2c(u8 *arg0) {
     M2C_FIELD(arg0, s32 *, 0xF90) = 0;
     M2C_FIELD(arg0, s32 *, 0xF94) = 0;
     M2C_FIELD(arg0, s32 *, 0xF98) = 0;
-    target_02020c78(arg0 + 0xFBC);
-    target_02020c78(arg0 + 0xFC1);
-    target_02020c78(arg0 + 0xFEA);
+    InitByteFlags(arg0 + 0xFBC);
+    InitByteFlags(arg0 + 0xFC1);
+    InitByteFlags(arg0 + 0xFEA);
     M2C_FIELD(arg0, s8 *, 0x3110) = 0;
     M2C_FIELD(arg0, s8 *, 0x3111) = 1;
     M2C_FIELD(arg0, s8 *, 0x3112) = 0;
@@ -201,12 +224,12 @@ u8 * main_02020e00_usa_m2c(u8 *arg0) {
     M2C_FIELD(arg0, s8 *, 0x31F6) = 0;
     M2C_FIELD(arg0, s8 *, 0x31F7) = 0;
     M2C_FIELD(arg0, s8 *, 0x31F8) = 0;
-    target_02022f34(arg0);
-    target_02023c3c(arg0);
+    InitWorkerStorageSlots(arg0);
+    ClearWorkerSlots(arg0);
     return arg0;
 }
 
-void main_02020874_usa_m2c(void *arg0) {
+void Wireless_OnChannelEventState5F(void *arg0) {
     target_02020890(target_021a2b34, arg0);
 }
 

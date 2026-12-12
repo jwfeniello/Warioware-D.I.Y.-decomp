@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Fill16 target_020954c8
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,14 +22,14 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_020954c8();
- target_020956d8();
+ Fill16();
+ MemCopyAsm();
  target_02225071();
 
 void ov030_022250fc_usa_m2c_sweep_sp2p4_byte(s32 *arg0, s32 *arg1) {
-    target_020954c8(0, ((void *)arg1) + 0xC, 0x20);
+    Fill16(0, ((void *)arg1) + 0xC, 0x20);
     M2C_FIELD(arg1, u16 *, 0xA) = (u16) *arg0;
-    target_020956d8(((void *)arg0) + 4, ((void *)arg1) + 0xC, M2C_FIELD(arg1, u16 *, 0xA));
+    MemCopyAsm(((void *)arg0) + 4, ((void *)arg1) + 0xC, M2C_FIELD(arg1, u16 *, 0xA));
 }
 
 void ov030_02225120_usa_m2c_sweep_sp2p4_byte(s32 *arg0, s32 *arg1, s32 arg2) {

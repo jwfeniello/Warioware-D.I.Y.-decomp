@@ -1,14 +1,24 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DragTempoSlider ov018_021ef088_usa_DragTempoSlider
+#define GetTouchPosition target_020059b4
+#define GetCurrentSoundSelectionByte target_021f78a0
+#define PlaySoundEffect target_02005ba4
+#define SetEntryAnimation target_02011960
+#define UpdateSongLengthTimeDigits target_021f38f0
+#define UpdatePlaybackTimeDigits target_021f374c
+#define UpdateTempoIndexDigits target_021f3698
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_020c97d8[], *target_021a2c1c;
-unsigned short *target_020059b4(u8 *);
-int target_021f78a0(u8 *);
-void target_02005ba4(u8 *, int), target_02011960(u8 *, int, int),
-    target_021f38f0(u8 *), target_021f374c(u8 *), target_021f3698(u8 *);
+unsigned short *GetTouchPosition(u8 *);
+int GetCurrentSoundSelectionByte(u8 *);
+void PlaySoundEffect(u8 *, int), SetEntryAnimation(u8 *, int, int),
+    UpdateSongLengthTimeDigits(u8 *), UpdatePlaybackTimeDigits(u8 *), UpdateTempoIndexDigits(u8 *);
 }
 
-extern "C" void ov018_021ef088_usa_DragTempoSlider(u8 *s, u8 *w) {
-  int touch = target_020059b4(target_020c97d8)[0];
+extern "C" void DragTempoSlider(u8 *s, u8 *w) {
+  int touch = GetTouchPosition(target_020c97d8)[0];
   int x = *(int *)(s + 0x1c5d4) + touch - *(int *)(s + 0x1c5d8);
   if (x > 243)
     x = 243;
@@ -42,17 +52,17 @@ extern "C" void ov018_021ef088_usa_DragTempoSlider(u8 *s, u8 *w) {
   }
   *(int *)(s + 0x1c5dc) = x;
   if (tempo != target_021a2c1c[1])
-    target_02005ba4(s + 0x25a0, 58);
+    PlaySoundEffect(s + 0x25a0, 58);
   target_021a2c1c[1] = tempo;
-  target_02011960(s + 0xd454, 0, (u8)tempo);
-  int t = target_021f78a0(s);
+  SetEntryAnimation(s + 0xd454, 0, (u8)tempo);
+  int t = GetCurrentSoundSelectionByte(s);
   int bpm;
   if (t == -1)
     bpm = 120;
   else
     bpm = t * 10 + 60;
   *(int *)(s + 0x1c5ec) = bpm;
-  target_021f38f0(s);
-  target_021f374c(s);
-  target_021f3698(s);
+  UpdateSongLengthTimeDigits(s);
+  UpdatePlaybackTimeDigits(s);
+  UpdateTempoIndexDigits(s);
 }

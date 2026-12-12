@@ -1,8 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShouldFinishRound ov020_021e4fc8_usa_ShouldFinishRound
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern int target_021a2c38, target_021a2c44;
 }
-extern "C" int ov020_021e4fc8_usa_ShouldFinishRound(u8 *self) {
+extern "C" int ShouldFinishRound(u8 *self) {
   u8 *scene = *(u8 **)self;
   if (!scene)
     return 1;

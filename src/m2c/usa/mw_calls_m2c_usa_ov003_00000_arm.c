@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallShutdownCalendarScene ov003_021de7cc_usa_m2c
+#define CallInitializeCalendarScene ov003_021de7d8_usa_m2c
+#define FreeField10_021df3b0 ov003_021df3b0_usa_m2c
+#define RequestSceneModeForSelection ov003_021df2cc_usa_m2c
+#define RequestSceneMode target_02002298
+#define SetSceneDirtyFlag target_020022b0
+#define InitializeCalendarScene target_021de7e4
+#define ShutdownCalendarScene target_021def6c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,36 +28,36 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02002298();
- target_020022b0();
- target_021de7e4();
- target_021def6c();
+ RequestSceneMode();
+ SetSceneDirtyFlag();
+ InitializeCalendarScene();
+ ShutdownCalendarScene();
 extern s32 target_021a2c24;
 extern s32 target_021a2cbc;
 
-void ov003_021de7cc_usa_m2c(void) {
-    target_021def6c();
+void CallShutdownCalendarScene(void) {
+    ShutdownCalendarScene();
 }
 
-void ov003_021de7d8_usa_m2c(void) {
-    target_021de7e4();
+void CallInitializeCalendarScene(void) {
+    InitializeCalendarScene();
 }
 
-void ov003_021df3b0_usa_m2c(void *arg0) {
-    target_020022b0(M2C_FIELD(arg0, s32 *, 0x10));
+void FreeField10_021df3b0(void *arg0) {
+    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
 }
 
-void ov003_021df2cc_usa_m2c(void *arg0) {
+void RequestSceneModeForSelection(void *arg0) {
     switch (target_021a2cbc) {
     case 0:
-        target_02002298(M2C_FIELD(arg0, s32 *, 0x10), 3);
+        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 3);
         target_021a2c24 = 0;
         return;
     case 1:
-        target_02002298(M2C_FIELD(arg0, s32 *, 0x10), 0x1F);
+        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 0x1F);
         return;
     case 2:
-        target_02002298(M2C_FIELD(arg0, s32 *, 0x10), 0x1E);
+        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 0x1E);
         return;
     }
 }

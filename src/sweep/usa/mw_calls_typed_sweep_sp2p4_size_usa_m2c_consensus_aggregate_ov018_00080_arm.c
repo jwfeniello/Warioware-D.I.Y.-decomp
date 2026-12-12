@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AnimateTilemapRevealStep ov018_021e94b0_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define CopyTilemapRectangle target_0200906c
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,16 +44,16 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_021a0ad0;
-void target_0200906c(void *, s32, s32, u32, u32, void *, s32, s32);
-void target_0200ea20(void *, s32);
+void CopyTilemapRectangle(void *, s32, s32, u32, u32, void *, s32, s32);
+void SetControlVisibility(void *, s32);
 
-void ov018_021e94b0_usa_m2c_consensus_sweep_sp2p4_aggregate_s(s32 arg0, void *arg1) {
+void AnimateTilemapRevealStep(s32 arg0, void *arg1) {
     u32 temp_r6;
 
     temp_r6 = ((s32) M2C_FIELD(arg1, s32 *, 0xC) >> 0xC) + 1;
-    target_0200906c(&target_021a0ad0, 3, 1, temp_r6, 0x13U, arg0 + 0x25C4, 3, 1);
+    CopyTilemapRectangle(&target_021a0ad0, 3, 1, temp_r6, 0x13U, arg0 + 0x25C4, 3, 1);
     if (temp_r6 == 0x18) {
-        target_0200ea20(arg0 + 0x1A3BC, 1);
+        SetControlVisibility(arg0 + 0x1A3BC, 1);
         M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     }
 }

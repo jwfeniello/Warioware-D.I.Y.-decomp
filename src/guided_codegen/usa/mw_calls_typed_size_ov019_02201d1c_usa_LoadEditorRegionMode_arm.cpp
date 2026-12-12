@@ -1,61 +1,109 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadEditorRegionMode ov019_02201d1c_usa_LoadEditorRegionMode
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_021e389c target_021e389c
+#define ReadSignedRuleBits target_0202d6f8
+#define MoveControlToControl target_0200ef78
+#define ShowSlidingEditorControl_022032e4 target_022032e4
+#define DrawEditorPromptBackground target_02038ca0
+#define ResetEditorPanelControlVisibility target_021fc9c0
+#define GetMessageString target_0200c3cc
+#define StartEditorObjectMotionPreview target_021f908c
+#define ConfigureEditorCursor target_02203a44
+#define ActivateEditorPanel_02203c30 target_02203c30
+#define DrawMenuLabels_021f7084 target_021f7084
+#define LoadEditorRegionModeTilemap target_021f8464
+#define GetAbsoluteX target_0200eed4
+#define IsObjectRuleSlotUsed target_02030a34
+#define IsSceneEnabled target_02039dbc
+#define SetEditorInputMode1 target_022043bc
+#define SetControlVisibility target_0200ea20
+#define ShowSlidingEditorControl_02203498 target_02203498
+#define ShowEditorCursorWidget target_02203568
+#define SetAnimationActive target_0200ee2c
+#define SeekControlAnimationToEnd target_0200e360
+#define LoadEditorBackgrounds target_021f168c
+#define ApplySpriteIfEnabled target_02005b84
+#define DrawMenuRowMessages_021f6a54 target_021f6a54
+#define LoadEditorToolbarTilesTop target_021f72fc
+#define LoadEditorRowTilesNext target_021f7370
+#define LoadEditorModePanelTilemapA target_021f7d38
+#define RefreshObjectSlotEditButtons target_021fab54
+#define RefreshObjectAnimationSlotPreviews target_021f8e24
+#define RefreshEditorRangeControls target_021fb614
+#define PositionEditorList target_02203818
+#define LoadEditorFrameTilemap target_021f80b0
+#define SetEditorControlByIndex target_02206510
+#define GetObjectAnimationByte15 target_020310a4
+#define ActivateEditorPanel_02203dd0 target_02203dd0
+#define DrawObjectAnimationName target_021f1790
+#define DrawMenuLabels_021f6f14 target_021f6f14
+#define LoadEditorOptionTilemap_021f80f8 target_021f80f8
+#define RefreshAnimationFrameControls target_021f9654
+#define RestartMicrogameRuntime target_01ff9d5c
+#define UpdateRegionPopupButtons target_021fc8a0
+#define GetSpriteTileOffsetForEngine target_020168f8
+#define LoadEditorRegionTilemap_021f81ac target_021f81ac
+#define DrawEditorRegionPreviewBox target_022018bc
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 *target_021cb850;
-int target_0202d690(u8 *, int, int), target_021e389c(int, int, int),
-    target_0202d6f8(u8 *, int, int), target_0200eed4(u8 *),
-    target_02030a34(u8 *, int, int), target_02039dbc();
-void target_022043bc(u8 *), target_0200ea20(u8 *, int),
-    target_0200ef78(u8 *, u8 *), target_02203498(u8 *, u8 *, int, int),
-    target_02203568(u8 *), target_0200ee2c(u8 *, int), target_0200e360(u8 *),
-    target_021f168c(u8 *, int), target_02005b84(u8 *, int),
-    target_021f6a54(u8 *), target_021f72fc(u8 *), target_021f7370(u8 *),
-    target_021f7d38(u8 *), target_021fab54(u8 *), target_021f8e24(u8 *);
+int ReadRuleBits(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
+    ReadSignedRuleBits(u8 *, int, int), GetAbsoluteX(u8 *),
+    IsObjectRuleSlotUsed(u8 *, int, int), IsSceneEnabled();
+void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
+    MoveControlToControl(u8 *, u8 *), ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int),
+    ShowEditorCursorWidget(u8 *), SetAnimationActive(u8 *, int), SeekControlAnimationToEnd(u8 *),
+    LoadEditorBackgrounds(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
+    DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
+    LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
 }
 struct Flags {
   unsigned char low : 7, active : 1;
 };
 extern "C" {
 extern u8 target_021cad24[], target_021a2760[];
-void target_022032e4(u8 *, u8 *, int, int), target_021fb614(u8 *),
-    target_02203818(u8 *), target_02038ca0(u8 *, u8 *, int),
-    target_021fc9c0(u8 *), target_021f80b0(u8 *);
-int target_0200c3cc(u8 *, int), target_02206510(u8 *, int, int, int);
+void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
+    PositionEditorList(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
+    ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
+int GetMessageString(u8 *, int), SetEditorControlByIndex(u8 *, int, int, int);
 }
 extern "C" {
-int target_020310a4(u8 *, int, int);
-void target_02203dd0(u8 *), target_021f1790(u8 *, int, int),
-    target_021f6f14(u8 *), target_021f80f8(u8 *), target_021f9654(u8 *);
+int GetObjectAnimationByte15(u8 *, int, int);
+void ActivateEditorPanel_02203dd0(u8 *), DrawObjectAnimationName(u8 *, int, int),
+    DrawMenuLabels_021f6f14(u8 *), LoadEditorOptionTilemap_021f80f8(u8 *), RefreshAnimationFrameControls(u8 *);
 }
 struct OptionFlag {
   unsigned char set : 1;
 };
 extern "C" {
-void target_01ff9d5c(u8 *), target_021f908c(u8 *), target_02203a44(u8 *),
-    target_021fc8a0(u8 *), target_020168f8(u8 *), target_021f81ac(u8 *, int),
-    target_022018bc(u8 *);
+void RestartMicrogameRuntime(u8 *), StartEditorObjectMotionPreview(u8 *), ConfigureEditorCursor(u8 *),
+    UpdateRegionPopupButtons(u8 *), GetSpriteTileOffsetForEngine(u8 *), LoadEditorRegionTilemap_021f81ac(u8 *, int),
+    DrawEditorRegionPreviewBox(u8 *);
 }
 extern "C" {
-void target_02203c30(u8 *), target_021f7084(u8 *), target_021f8464(u8 *);
+void ActivateEditorPanel_02203c30(u8 *), DrawMenuLabels_021f7084(u8 *), LoadEditorRegionModeTilemap(u8 *);
 }
 
-extern "C" void ov019_02201d1c_usa_LoadEditorRegionMode(u8 *s, int refresh) {
+extern "C" void LoadEditorRegionMode(u8 *s, int refresh) {
   if (!refresh && (s[0x2b7f0] || s[0x2b7f2]))
     (*(int *)(s + 178208)) = 2;
   else {
     switch ((*(int *)(s + 177968))) {
     case 40:
-      (*(int *)(s + 178208)) = target_021e389c(
-          target_0202d690(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 62, 3), 0,
+      (*(int *)(s + 178208)) = ClampUnsigned_021e389c(
+          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 62, 3), 0,
           4);
       break;
     case 52:
-      (*(int *)(s + 178208)) = target_021e389c(
-          target_0202d690(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 55, 3), 0,
+      (*(int *)(s + 178208)) = ClampUnsigned_021e389c(
+          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 55, 3), 0,
           4);
       break;
     case 55:
-      (*(int *)(s + 178208)) = target_021e389c(
-          target_0202d690(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 32, 10), 0,
+      (*(int *)(s + 178208)) = ClampUnsigned_021e389c(
+          ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 32, 10), 0,
           4);
       break;
     }
@@ -64,20 +112,20 @@ extern "C" void ov019_02201d1c_usa_LoadEditorRegionMode(u8 *s, int refresh) {
     s[0x2b82c] = 1;
     s[0x2b83e] = 0;
     *(short *)(s + 178222) =
-        target_0202d6f8(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 15, 10);
+        ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 15, 10);
     *(short *)(s + 178224) =
-        target_0202d6f8(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 25, 10);
+        ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 25, 10);
     *(short *)(s + 178226) =
-        target_0202d6f8(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 35, 10);
+        ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 35, 10);
     *(short *)(s + 178228) =
-        target_0202d6f8(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 45, 10);
+        ReadSignedRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 45, 10);
   }
-  target_022032e4(s, s + 0x20948, refresh, 1);
-  target_0200ef78(s + 0x21150, s + 0x20a20 + (*(int *)(s + 178208)) * 368);
+  ShowSlidingEditorControl_022032e4(s, s + 0x20948, refresh, 1);
+  MoveControlToControl(s + 0x21150, s + 0x20a20 + (*(int *)(s + 178208)) * 368);
   if ((*(int *)(s + 177968)) == 52) {
     *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178692) = 3;
-    *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178712) = target_021e389c(
-        target_0202d690(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 8, 4), 0, 3);
+    *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178712) = ClampUnsigned_021e389c(
+        ReadRuleBits(s + 0x2b7a0 + (*(int *)(s + 178156)) * 12, 8, 4), 0, 3);
     *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178716) = 0;
     *(int *)((s + (*(int *)(s + 178024)) * 0x2a14) + 178696) =
         (*(int *)(s + 178208));
@@ -85,15 +133,15 @@ extern "C" void ov019_02201d1c_usa_LoadEditorRegionMode(u8 *s, int refresh) {
   switch ((*(int *)(s + 177968))) {
   case 40:
   case 55:
-    target_02203c30(s);
+    ActivateEditorPanel_02203c30(s);
     break;
   case 52:
-    target_021f908c(s);
-    target_02203a44(s);
+    StartEditorObjectMotionPreview(s);
+    ConfigureEditorCursor(s);
     break;
   }
-  target_02038ca0(s, s + 0x2528, target_0200c3cc(target_021a2760, 0x14006a));
-  target_021fc9c0(s);
-  target_021f7084(s);
-  target_021f8464(s);
+  DrawEditorPromptBackground(s, s + 0x2528, GetMessageString(target_021a2760, 0x14006a));
+  ResetEditorPanelControlVisibility(s);
+  DrawMenuLabels_021f7084(s);
+  LoadEditorRegionModeTilemap(s);
 }

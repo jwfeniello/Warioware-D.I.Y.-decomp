@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateConnectionStage main_02023de0_usa_refined
+#define AbortConnectionStage target_02023524
+#define PollStateFlags target_0202359c
+#define CancelPendingConnectionOp target_02023970
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -34,14 +40,14 @@ M2C_UNK target_02215d24();
 M2C_UNK target_02215d88();
 M2C_UNK target_02215dd8();
 M2C_UNK target_02216230();
-extern s32 target_02023524();
-extern s32 target_0202359c();
+extern s32 AbortConnectionStage();
+extern s32 PollStateFlags();
 s32 target_02215ee8();
 s32 target_0221605c();
 s32 target_022162bc();
-void target_02023970();
+void CancelPendingConnectionOp();
 
-void main_02023de0_usa_refined(u8 *arg0) {
+void UpdateConnectionStage(u8 *arg0) {
     u8 var_r4;
     u8 temp_r0;
     s32 var_r9;
@@ -58,7 +64,7 @@ void main_02023de0_usa_refined(u8 *arg0) {
     }
     if ((temp_r0 != 0) && (target_02215ee8() != 0) && (var_r4 == 0)) {
         M2C_FIELD(arg0, s8 *, 0xF67) = 1;
-        target_02023524(arg0, 0);
+        AbortConnectionStage(arg0, 0);
         return;
     }
     var_r5 = 1;
@@ -71,7 +77,7 @@ void main_02023de0_usa_refined(u8 *arg0) {
             var_r9 = 3;
         } else {
             var_r9 = 2;
-            target_02023970(arg0);
+            CancelPendingConnectionOp(arg0);
         }
     }
     switch (var_r9) {
@@ -95,7 +101,7 @@ void main_02023de0_usa_refined(u8 *arg0) {
         break;
     }
     if (var_r5 != 0) {
-        target_0202359c(arg0, 1, 1);
+        PollStateFlags(arg0, 1, 1);
     }
     if (var_r6 != 0) {
         return;
@@ -118,7 +124,7 @@ void main_02023de0_usa_refined(u8 *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0xF66) != 0) {
         return;
     }
-    target_02023524(arg0, 1);
+    AbortConnectionStage(arg0, 1);
     M2C_FIELD(arg0, s8 *, 0xF64) = 0;
 }
 

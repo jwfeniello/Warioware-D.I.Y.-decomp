@@ -1,4 +1,83 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadScriptedTouchPosition main_0204d0bc_usa_field_access
+#define GetTouchPosition target_020059b4
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define LoadTwoResources target_0200136c
+#define ResetMenuSoundState target_02005f8c
+#define ResetBackgroundLayers target_02009b20
+#define LoadAndRegisterPaletteFile target_0200b288
+#define LoadAndRegisterTextureFile target_0200b360
+#define AttachSpriteWidgetToVector target_020114b0
+#define ShowControlWithParams target_02012198
+#define HideControlAndRefresh target_02045e50
+#define CheckScriptSceneReady target_02046d6c
+#define ShutdownSceneResources_0204e794 target_0204e794
+#define SumAnimFrameDurations target_0204f2b4
+#define SetSpriteParam08 target_0204f530
+#define SetSpriteParam0C target_0204f558
+#define CallWithStride4 target_0204fbf4
+#define RecvIntoBuffer target_02060e18
+#define GetArrayElement16 target_02088374
+#define OS_CreateThread target_02093140
+#define WakeThreadLocked target_020934dc
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define InitStaticObjectsWithAtExit target_020a78f4
+#define DestructAndReturnSelf_020a8cb0 target_020a8cb0
+#define memcmp target_020a8d1c
+#define Strlen_020ab40c target_020ab40c
+#define strncmp target_020ab684
+#define ResolveScriptVariableOperandS8 target_0204d2f8
+#define ResolveScriptVariableOperandS8B target_0204d3b4
+#define GetMessageString target_0200c3cc
+#define SetThreeChildrenAndFlag target_0204f4ac
+#define GetSceneRecordProgress target_0202a4b4
+#define GetSlotValue3Alt target_0204f4e0
+#define OS_GetTick target_02094654
+#define GetScriptVariableSlot target_02048db8
+#define DestructSceneObjects target_0204d598
+#define DeletingDestructSceneObjects target_0204d67c
+#define DoNothing_02000b98 target_02000b98
+#define DestructSceneBase target_02003b50
+#define ApplyDisplaySettings target_02003e9c
+#define PlaySoundEffect target_02005ba4
+#define LoadBackgroundDefault target_02007f08
+#define LoadBgPaletteSlot target_020085c0
+#define LoadCharacterGraphicsFile target_020088e0
+#define FillTilemapRange target_02008e20
+#define LoadScreenTilemap target_02009380
+#define SetSpriteAnimationIndex target_0200aa2c
+#define LoadSceneCharResource target_0200aff0
+#define FreeResourceSlot target_0200c390
+#define SetControlVisibility target_0200ea20
+#define RestartControlAnimation target_0200f274
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define SetWidgetListVisibility target_020116a4
+#define SetSpriteAnimParams target_020118bc
+#define SetSceneRecordProgress target_0202a4a0
+#define InitializeScenePromptControls target_02035678
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define SizePromptToText target_020388fc
+#define InitSceneScriptControls target_02039d9c
+#define GetScenePromptConfig target_0203a2dc
+#define InitSceneScriptSpriteControl target_02046ca8
+#define BindSceneScriptControls target_0204ed34
+#define SetSceneEntryChildVisibility target_0204f500
+#define ApplySpriteEntryParams target_0204f580
+#define FreeEntryListWithCallbacks target_0204f7b8
+#define gsimalloc target_020511fc
+#define gsirealloc target_02051214
+#define gsifree target_0205122c
+#define MD5Init target_0208766c
+#define MD5Update target_02087678
+#define OS_GetMacAddress target_02094c8c
+#define MemFill32_0209561c target_0209561c
+#define MemCopyAsm target_020956d8
+#define MemCopyBytes target_020a8c44
+#define MemMove target_020a8c64
+#define StrToLongBase10 target_020ad0a4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,20 +125,20 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0200136c();
-extern int target_02005f8c();
-extern int target_02009b20();
-extern int target_0200b288();
-extern int target_0200b360();
-extern int target_020114b0();
-extern int target_02012198();
-extern int target_02045e50();
-extern int target_02046d6c();
-extern int target_0204e794();
-extern int target_0204f2b4();
-extern int target_0204f530();
-extern int target_0204f558();
-extern int target_0204fbf4();
+extern int LoadTwoResources();
+extern int ResetMenuSoundState();
+extern int ResetBackgroundLayers();
+extern int LoadAndRegisterPaletteFile();
+extern int LoadAndRegisterTextureFile();
+extern int AttachSpriteWidgetToVector();
+extern int ShowControlWithParams();
+extern int HideControlAndRefresh();
+extern int CheckScriptSceneReady();
+extern int ShutdownSceneResources_0204e794();
+extern int SumAnimFrameDurations();
+extern int SetSpriteParam08();
+extern int SetSpriteParam0C();
+extern int CallWithStride4();
 extern int target_020500e8();
 extern int target_020500fc();
 extern int target_02050140();
@@ -81,7 +160,7 @@ extern int target_0205cc78();
 extern int target_0205eb30();
 extern int target_0205f760();
 extern int target_02060b9c();
-extern int target_02060e18();
+extern int RecvIntoBuffer();
 extern int target_02060f68();
 extern int target_02063a80();
 extern int target_02065750();
@@ -110,24 +189,24 @@ extern int target_0207ccc8();
 extern int target_0207cce4();
 extern int target_0207cd58();
 extern int target_0207cd80();
-extern int target_02088374();
+extern int GetArrayElement16();
 extern int target_02092cfc();
-extern int target_02093140();
-extern int target_020934dc();
+extern int OS_CreateThread();
+extern int WakeThreadLocked();
 extern int target_0209397c();
 extern int target_02093a10();
 extern int target_02093b50();
-extern int target_02094b6c();
-extern int target_02094b80();
+extern int DisableIrq();
+extern int SetIrqDisableBit();
 extern int target_020a67b8();
-extern int target_020a78f4();
-extern int target_020a8cb0();
-extern int target_020a8d1c();
-extern int target_020ab40c();
-extern int target_020ab684();
+extern int InitStaticObjectsWithAtExit();
+extern int DestructAndReturnSelf_020a8cb0();
+extern int memcmp();
+extern int Strlen_020ab40c();
+extern int strncmp();
 extern signed char * target_020ab7b4();
-extern signed char target_0204d2f8();
-extern signed char target_0204d3b4();
+extern signed char ResolveScriptVariableOperandS8();
+extern signed char ResolveScriptVariableOperandS8B();
 extern u8 target_020b8718[];
 extern u8 target_020c28d0[];
 extern u8 target_020c29cc[];
@@ -197,10 +276,10 @@ extern u8 target_021ce02c[];
 extern u8 target_021ceb80[];
 extern u8 target_021cf380[];
 extern u8 target_021d4680[];
-extern unsigned char * target_0200c3cc();
-extern unsigned int * target_0204f4ac();
-extern unsigned int target_0202a4b4();
-extern unsigned int target_0204f4e0();
+extern unsigned char * GetMessageString();
+extern unsigned int * SetThreeChildrenAndFlag();
+extern unsigned int GetSceneRecordProgress();
+extern unsigned int GetSlotValue3Alt();
 extern unsigned int target_02050664();
 extern unsigned int target_02051608();
 extern unsigned int target_020551f8();
@@ -208,54 +287,54 @@ extern unsigned int target_02055200();
 extern unsigned int target_0206f3e4();
 extern unsigned int target_020937b0();
 extern unsigned int target_020937e4();
-extern unsigned long long target_02094654();
-extern unsigned short * target_020059b4();
+extern unsigned long long OS_GetTick();
+extern unsigned short * GetTouchPosition();
 extern unsigned short target_0206f448();
 extern unsigned short target_0207b388();
 extern unsigned short target_0207b458();
-extern void * target_02048db8();
-extern void * target_0204d598();
-extern void * target_0204d67c();
+extern void * GetScriptVariableSlot();
+extern void * DestructSceneObjects();
+extern void * DeletingDestructSceneObjects();
 extern void * target_020672cc();
 extern void * target_0207cbe0();
-extern void target_02000b98();
-extern void target_02003b50();
-extern void target_02003e9c();
-extern void target_02005ba4();
-extern void target_02007f08();
-extern void target_020085c0();
-extern void target_020088e0();
-extern void target_02008e20();
-extern void target_02009380();
-extern void target_0200aa2c();
-extern void target_0200aff0();
-extern void target_0200c390();
-extern void target_0200ea20();
-extern void target_0200f084();
-extern void target_0200f274();
-extern void target_02010eb0();
-extern void target_020116a4();
-extern void target_020118bc();
-extern void target_0202a4a0();
-extern void target_02035678();
-extern void target_020386ec();
-extern void target_020388fc();
-extern void target_02039d9c();
-extern void target_0203a2dc();
-extern void target_02046ca8();
-extern void target_0204ed34();
-extern void target_0204f500();
-extern void target_0204f580();
-extern void target_0204f7b8();
+extern void DoNothing_02000b98();
+extern void DestructSceneBase();
+extern void ApplyDisplaySettings();
+extern void PlaySoundEffect();
+extern void LoadBackgroundDefault();
+extern void LoadBgPaletteSlot();
+extern void LoadCharacterGraphicsFile();
+extern void FillTilemapRange();
+extern void LoadScreenTilemap();
+extern void SetSpriteAnimationIndex();
+extern void LoadSceneCharResource();
+extern void FreeResourceSlot();
+extern void SetControlVisibility();
+extern void MoveWidgetToAbsolutePositionAlt();
+extern void RestartControlAnimation();
+extern void AttachChildToVector_02010eb0();
+extern void SetWidgetListVisibility();
+extern void SetSpriteAnimParams();
+extern void SetSceneRecordProgress();
+extern void InitializeScenePromptControls();
+extern void ConfigurePromptWindow_020386ec();
+extern void SizePromptToText();
+extern void InitSceneScriptControls();
+extern void GetScenePromptConfig();
+extern void InitSceneScriptSpriteControl();
+extern void BindSceneScriptControls();
+extern void SetSceneEntryChildVisibility();
+extern void ApplySpriteEntryParams();
+extern void FreeEntryListWithCallbacks();
 extern void target_0204fd30();
 extern void target_02050520();
 extern void target_0205052c();
 extern void target_02050538();
 extern void target_020506bc();
 extern void target_02050bc4();
-extern void target_020511fc();
-extern void target_02051214();
-extern void target_0205122c();
+extern void gsimalloc();
+extern void gsirealloc();
+extern void gsifree();
 extern void target_02051740();
 extern void target_02051a64();
 extern void target_02058030();
@@ -276,31 +355,31 @@ extern void target_0207ad40();
 extern void target_0207baa0();
 extern void target_0207be18();
 extern void target_0207c868();
-extern void target_0208766c();
-extern void target_02087678();
+extern void MD5Init();
+extern void MD5Update();
 extern void target_02093548();
-extern void target_02094c8c();
-extern void target_0209561c();
-extern void target_020956d8();
-extern void target_020a8c44();
-extern void target_020a8c64();
-extern void target_020ad0a4();
+extern void OS_GetMacAddress();
+extern void MemFill32_0209561c();
+extern void MemCopyAsm();
+extern void MemCopyBytes();
+extern void MemMove();
+extern void StrToLongBase10();
 
-void  main_0204d0bc_usa_field_access(void *a1)
+void  ReadScriptedTouchPosition(void *a1)
 {
   unsigned short *v2; 
   unsigned short v3; 
 
   if ( *((u32 *)a1 + 72) != 0 )
   {
-    v2 = (unsigned short *)target_020059b4(((void *)target_020c97d8));
+    v2 = (unsigned short *)GetTouchPosition(((void *)target_020c97d8));
     v3 = 1;
     while ( v2 != 0 )
     {
       if ( v2[2] != 0 )
       {
         *(u32 *)(*((u32 *)a1 + 72) + 244) = 0;
-        target_0200f084(*((void **)a1 + 72), (short)*v2, (short)(v2[1] + 192), v3, 1u);
+        MoveWidgetToAbsolutePositionAlt(*((void **)a1 + 72), (short)*v2, (short)(v2[1] + 192), v3, 1u);
         return;
       }
       v2 += 4 * *((unsigned char *)a1 + 220);

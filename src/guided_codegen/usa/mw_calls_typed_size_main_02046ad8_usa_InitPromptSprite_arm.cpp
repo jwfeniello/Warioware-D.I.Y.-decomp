@@ -1,21 +1,28 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitPromptSprite main_02046ad8_usa_InitPromptSprite
+#define ConstructImageBuffer target_01ff81c4
+#define InitSoundHandle target_02005b54
+#define ConstructMenuControlBase target_0200fe84
+#define ConstructPromptSprite target_02039e10
+/* NAMES END */
 typedef unsigned char u8;
 struct TextFlags {
   u8 a : 1, b : 1, c : 1, d : 1, e : 1, reserved : 3;
 };
-extern "C" void target_01ff81c4(u8 *), target_02005b54(u8 *);
+extern "C" void ConstructImageBuffer(u8 *), InitSoundHandle(u8 *);
 #include "src/guided_codegen/usa/member_callback.h"
 extern "C" {
 extern u8 target_020c2860[];
 extern MemberCallbackRecord target_020bfc00;
-void target_0200fe84(u8 *), target_02039e10(u8 *);
+void ConstructMenuControlBase(u8 *), ConstructPromptSprite(u8 *);
 }
 
-extern "C" u8 *main_02046ad8_usa_InitPromptSprite(u8 *self) {
-  target_0200fe84(self);
+extern "C" u8 *InitPromptSprite(u8 *self) {
+  ConstructMenuControlBase(self);
   *(u8 **)self = target_020c2860;
-  target_01ff81c4(self + 0xe8);
-  target_02039e10(self + 0x150);
-  target_02005b54(self + 0x300);
+  ConstructImageBuffer(self + 0xe8);
+  ConstructPromptSprite(self + 0x150);
+  InitSoundHandle(self + 0x300);
   self[0xd5] = 1;
   *(short *)(self + 0xda) = 0;
   *(int *)(self + 0x110) = 0;

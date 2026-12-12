@@ -1,4 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ScrollScorePageRight ov018_021e9080_usa_ghidra_callback
+#define SetControlVisibility target_0200ea20_a2
+#define ClampInt_021de4e0 target_021de4e0_a3
+#define PasteSelectedNotes target_021e9dac_a1
+#define ShowTrackSelectionControls target_021ea1b8_a1
+#define DrawScoreGridTiles target_021ea40c_a1
+#define RefreshScoreNoteSprites target_021ea7ec_a1
+#define SetMusicCursorPosition target_021eaf00_a1
+#define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c_a1
+#define UpdatePlayheadSprites target_021eb160_a1
+#define PositionSoundPanelWidget target_021eb3a4_a1
+#define UpdateSoundPanelSelectionFlag target_021eb4fc_a1
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -59,7 +73,7 @@ typedef int code(...);
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
@@ -214,52 +228,52 @@ class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 extern "C" s32 target_021eaa44_a1(struct Data_func_ov018_021eaa44_arg0 *);
 extern "C" u32 target_021e8754_a2(struct Data_func_ov018_021e8754_arg0 *, struct Data_func_ov018_021e8754_arg1 *);
-extern "C" void target_0200ea20_a2(struct Data_func_0200ea20_arg0 *, s32);
-extern "C" void target_021de4e0_a3(s32 *, s32, s32);
-extern "C" void target_021e9dac_a1(struct Data_func_ov018_021e9dac_arg0 *);
-extern "C" void target_021ea1b8_a1(struct Data_func_ov018_021ea1b8_arg0 *);
-extern "C" void target_021ea40c_a1(struct Data_func_ov018_021ea40c_arg0 *);
-extern "C" void target_021ea7ec_a1(struct Data_func_ov018_021ea7ec_arg0 *);
+extern "C" void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+extern "C" void ClampInt_021de4e0(s32 *, s32, s32);
+extern "C" void PasteSelectedNotes(struct Data_func_ov018_021e9dac_arg0 *);
+extern "C" void ShowTrackSelectionControls(struct Data_func_ov018_021ea1b8_arg0 *);
+extern "C" void DrawScoreGridTiles(struct Data_func_ov018_021ea40c_arg0 *);
+extern "C" void RefreshScoreNoteSprites(struct Data_func_ov018_021ea7ec_arg0 *);
 extern "C" void target_021eac94_a1(void *);
-extern "C" void target_021eaf00_a1(struct Data_func_ov018_021eaf00_arg0 *);
-extern "C" void target_021eaf3c_a1(struct Data_func_ov018_021eaf3c_arg0 *);
-extern "C" void target_021eb160_a1(struct Data_func_ov018_021eb160_arg0 *);
-extern "C" void target_021eb3a4_a1(struct Data_func_ov018_021eb3a4_arg0 *);
-extern "C" void target_021eb4fc_a1(struct Data_func_ov018_021eb4fc_arg0 *);
+extern "C" void SetMusicCursorPosition(struct Data_func_ov018_021eaf00_arg0 *);
+extern "C" void UpdateNoteSelectionHighlight_021eaf3c(struct Data_func_ov018_021eaf3c_arg0 *);
+extern "C" void UpdatePlayheadSprites(struct Data_func_ov018_021eb160_arg0 *);
+extern "C" void PositionSoundPanelWidget(struct Data_func_ov018_021eb3a4_arg0 *);
+extern "C" void UpdateSoundPanelSelectionFlag(struct Data_func_ov018_021eb4fc_arg0 *);
 
-extern "C" void ov018_021e9080_usa_ghidra_callback(struct Data_func_ov018_021e9080_arg0 *arg0)
+extern "C" void ScrollScorePageRight(struct Data_func_ov018_021e9080_arg0 *arg0)
 
 {
   bool bVar1;
   
   bVar1 = arg0->field_2bf1c != arg0->field_2bf20;
   if (bVar1) {
-    target_021ea1b8_a1((struct Data_func_ov018_021ea1b8_arg0 *)arg0);
+    ShowTrackSelectionControls((struct Data_func_ov018_021ea1b8_arg0 *)arg0);
   }
   arg0->field_2b74c = arg0->field_2b74c + 1;
-  target_021de4e0_a3(&arg0->field_2b74c,0,0x10);
-  target_021ea40c_a1((struct Data_func_ov018_021ea40c_arg0 *)arg0);
+  ClampInt_021de4e0(&arg0->field_2b74c,0,0x10);
+  DrawScoreGridTiles((struct Data_func_ov018_021ea40c_arg0 *)arg0);
   target_021e8754_a2((struct Data_func_ov018_021e8754_arg0 *)arg0,
                       (struct Data_func_ov018_021e8754_arg1 *)(arg0->padding_9c + 0x21b70));
   if (arg0->field_2b754 < arg0->field_2b74c) {
     arg0->field_2b754 = -1;
-    target_021eb4fc_a1((struct Data_func_ov018_021eb4fc_arg0 *)arg0);
+    UpdateSoundPanelSelectionFlag((struct Data_func_ov018_021eb4fc_arg0 *)arg0);
     arg0->field_2b758 = 0;
-    target_0200ea20_a2((struct Data_func_0200ea20_arg0 *)(arg0->padding_9c + 0x21d00),0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *)(arg0->padding_9c + 0x21d00),0);
   }
   if (bVar1) {
-    target_021e9dac_a1((struct Data_func_ov018_021e9dac_arg0 *)arg0);
+    PasteSelectedNotes((struct Data_func_ov018_021e9dac_arg0 *)arg0);
   }
-  target_021ea7ec_a1((struct Data_func_ov018_021ea7ec_arg0 *)arg0);
+  RefreshScoreNoteSprites((struct Data_func_ov018_021ea7ec_arg0 *)arg0);
   target_021eaa44_a1((struct Data_func_ov018_021eaa44_arg0 *)arg0);
   target_021eac94_a1(arg0);
-  target_021eaf00_a1((struct Data_func_ov018_021eaf00_arg0 *)arg0);
-  target_021eaf3c_a1((struct Data_func_ov018_021eaf3c_arg0 *)arg0);
+  SetMusicCursorPosition((struct Data_func_ov018_021eaf00_arg0 *)arg0);
+  UpdateNoteSelectionHighlight_021eaf3c((struct Data_func_ov018_021eaf3c_arg0 *)arg0);
   if (arg0->field_2b74c == 0x10) {
-    target_021eb3a4_a1((struct Data_func_ov018_021eb3a4_arg0 *)arg0);
+    PositionSoundPanelWidget((struct Data_func_ov018_021eb3a4_arg0 *)arg0);
     *reinterpret_cast<Callback *>(&(arg0->field_94)) = 0;
   }
-  target_021eb160_a1((struct Data_func_ov018_021eb160_arg0 *)arg0);
+  UpdatePlayheadSprites((struct Data_func_ov018_021eb160_arg0 *)arg0);
   return;
 }
 

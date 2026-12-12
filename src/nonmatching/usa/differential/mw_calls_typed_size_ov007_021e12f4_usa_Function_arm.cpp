@@ -1,3 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyWordPair_021e16f4 target_021e16f4
+#define PlaySoundEffectAlt target_02005bb0
+#define PlaySoundEffect target_02005ba4
+#define SetControlVisibility target_0200ea20
+#define OpenSelectedRecordSlot target_021e2be8
+#define DrawRecordCardLabels target_021e30b0
+#define ComputePlaybackTempoStep target_021e40bc
+#define UpdateSceneControls_021e3714 target_021e3714
+#define InitTempoTiming target_020346e8
+/* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
 
@@ -11,15 +22,15 @@ typedef int s32;
 
 extern "C" {
 extern s32 target_020bfc00[];
-void target_02005bb0(u8 *, s32);
-void target_02005ba4(u8 *, s32);
-void target_0200ea20(u8 *, s32);
-void target_021e16f4(u8 *, u8 *);
-s32 target_021e2be8(u8 *, s32);
-void target_021e30b0(u8 *);
-void target_021e40bc(u8 *);
-void target_021e3714(u8 *);
-void target_020346e8(u8 *, s32);
+void PlaySoundEffectAlt(u8 *, s32);
+void PlaySoundEffect(u8 *, s32);
+void SetControlVisibility(u8 *, s32);
+void CopyWordPair_021e16f4(u8 *, u8 *);
+s32 OpenSelectedRecordSlot(u8 *, s32);
+void DrawRecordCardLabels(u8 *);
+void ComputePlaybackTempoStep(u8 *);
+void UpdateSceneControls_021e3714(u8 *);
+void InitTempoTiming(u8 *, s32);
 }
 
 extern "C" void ov007_021e12f4_usa_Function(u8 *s, u8 *w)
@@ -30,10 +41,10 @@ extern "C" void ov007_021e12f4_usa_Function(u8 *s, u8 *w)
     W(w, 0x5c) = target_020bfc00[0];
     W(w, 0x60) = target_020bfc00[1];
     s[0x19050] = 0;
-    target_02005bb0(s + 0xf350, 1);
-    target_02005ba4(s + 0xf350, 0x33);
+    PlaySoundEffectAlt(s + 0xf350, 1);
+    PlaySoundEffect(s + 0xf350, 0x33);
     for (s32 i = 0x2b; i <= 0x2e; i++)
-        target_0200ea20(s + 0x51fc + i * 0x170, 0);
+        SetControlVisibility(s + 0x51fc + i * 0x170, 0);
 
     u8 *T = s + 0x11000;
     if (CUR != -1) {
@@ -44,10 +55,10 @@ extern "C" void ov007_021e12f4_usa_Function(u8 *s, u8 *w)
         s32 i = SRC;
         if (CUR < i) {
             for (; i > CUR; i--) {
-                target_021e16f4(REC(i), REC(i - 1));
+                CopyWordPair_021e16f4(REC(i), REC(i - 1));
                 OFF(i) = -16;
             }
-            target_021e16f4(REC(CUR), (u8 *)save);
+            CopyWordPair_021e16f4(REC(CUR), (u8 *)save);
             OFF(CUR) = -((CUR - SRC) << 4);
             if (SRC > TOP + 5) {
                 for (s32 j = 0; j < 6; j++) {
@@ -72,10 +83,10 @@ extern "C" void ov007_021e12f4_usa_Function(u8 *s, u8 *w)
             W(s, 0x11c40) = CUR;
         } else {
             for (; i < CUR - 1; i++) {
-                target_021e16f4(REC(i), REC(i + 1));
+                CopyWordPair_021e16f4(REC(i), REC(i + 1));
                 OFF(i) = 16;
             }
-            target_021e16f4(REC(CUR - 1), (u8 *)save);
+            CopyWordPair_021e16f4(REC(CUR - 1), (u8 *)save);
             OFF(CUR - 1) = -((CUR - 1 - SRC) << 4);
             if (SRC < TOP) {
                 for (s32 j = 0; j < 6; j++) {
@@ -101,15 +112,15 @@ extern "C" void ov007_021e12f4_usa_Function(u8 *s, u8 *w)
         }
     }
     W(s, 0x11c38) = 8;
-    if (target_021e2be8(s, W(s, 0x11c44 + W(s, 0x11c40) * 4)) != 0) {
-        target_021e30b0(s);
+    if (OpenSelectedRecordSlot(s, W(s, 0x11c44 + W(s, 0x11c40) * 4)) != 0) {
+        DrawRecordCardLabels(s);
         u8 *p = *(u8 **)(s + 0x11fb0);
         W(s, 0x11f18) = p[0x100];
         s32 b = (*(u8 **)(s + 0x11fb0))[0x101];
         W(s, 0x11f1c) = (b == -1) ? 0x78 : b * 10 + 0x3c;
-        target_021e40bc(s);
+        ComputePlaybackTempoStep(s);
     } else {
-        target_021e3714(s);
+        UpdateSceneControls_021e3714(s);
     }
-    target_020346e8(s + 0x11f14, 0);
+    InitTempoTiming(s + 0x11f14, 0);
 }

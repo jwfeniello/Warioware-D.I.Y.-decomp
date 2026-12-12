@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RequestChannelTransitionIfIdle main_0201dba4_usa_m2c_records_sweep_sp2p4_natural
+#define RequestChannelDrain main_0201dbf8_usa_m2c_records_sweep_sp2p4_natural
+#define QueueChannelTransition target_0201e300
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,39 +35,39 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0201dba4_arg0 {
+struct Data_RequestChannelTransitionIfIdle_arg0 {
     u8 padding_0[9080];
     u32 field_2378;
     u8 padding_237c[67];
     u8 field_23bf;
 };
-struct Data_func_0201dbf8_arg0 {
+struct Data_RequestChannelDrain_arg0 {
     u8 padding_0[9080];
     u32 field_2378;
     u8 padding_237c[67];
     u8 field_23bf;
     u8 field_23c0;
 };
-struct Data_func_0201e300_arg0 {
+struct Data_QueueChannelTransition_arg0 {
     u8 padding_0[9164];
     u32 field_23cc;
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_0201e300(struct Data_func_0201e300_arg0 *, s32);
-void target_0201856c(s32);
+s32 QueueChannelTransition(struct Data_QueueChannelTransition_arg0 *, s32);
+void MemCopyWrapper(s32);
 
-void main_0201dba4_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_0201dba4_arg0 *arg0) {
+void RequestChannelTransitionIfIdle(struct Data_RequestChannelTransitionIfIdle_arg0 *arg0) {
     if ((arg0->field_23bf == 0) && (arg0->field_2378 == 0)) {
 
     } else {
-        target_0201856c(0x1556);
+        MemCopyWrapper(0x1556);
     }
     if ((arg0->field_23bf == 0) && (arg0->field_2378 == 0)) {
-        target_0201e300((struct Data_func_0201e300_arg0 *) arg0, 3);
+        QueueChannelTransition((struct Data_QueueChannelTransition_arg0 *) arg0, 3);
     }
 }
 
-void main_0201dbf8_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_0201dbf8_arg0 *arg0) {
+void RequestChannelDrain(struct Data_RequestChannelDrain_arg0 *arg0) {
     if ((arg0->field_23bf == 0) && (arg0->field_2378 == 0)) {
         return;
     }

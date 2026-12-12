@@ -1,4 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetAnimationTimer_0200d4b4 main_0200d4b4_usa_flag_updates
+#define GetTouchOffsetX target_0200e268
+#define GetTouchOffsetY target_0200e290
+#define InterpolateQuadratic target_0200c4e8
+#define CubicInterpolate target_0200c51c
+#define InterpolateCosineEnvelope target_0200c574
+#define InterpolateSquaredPhaseEnvelope target_0200c614
+#define EvaluateCubicCurve target_0200c6c0
+#define EvaluateFloatCurveSegment target_0200c734
+#define InterpolateBounceOut target_0200c8a8
+#define Printf target_020aaedc
+#define _s32_div_f target_020b3f68
+#define RuntimeU32Div target_020b4174
+#define GetTouchPosition target_020059b4
+#define InitSoundHandle target_02005b54
+#define ConstructAnimation target_0200ccd0
+#define InterpolateQuadraticInOut target_0200ca50
+#define InterpolateCubicInOut target_0200cab0
+#define InitAnimationTrack target_0200cd1c
+#define PushAnimationKeyframe target_0200d7bc
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+#define AbortProgram target_020a78d0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -35,30 +60,30 @@ extern M2C_UNK target_020c97d8;
 extern s32 target_020b3d50();
 extern s32 target_020c04f0;
 extern s32 target_020c06dc;
-s16 target_0200e268(void *);
-s16 target_0200e290(void *);
-s32 target_0200c4e8(s32, s32, s32, s32, s32);
-s32 target_0200c51c(s32, s32, s32, s32, s32);
-s32 target_0200c574(s32, u16, s32, s32, s32);
-s32 target_0200c614(s32, u16, s32, s32, s32);
-s32 target_0200c6c0(s32, u16, s32, s32, s32);
-s32 target_0200c734(s32, u16, s32, s32, s32);
-s32 target_0200c8a8(s32, u16, s32, s32, s32);
-s32 target_020aaedc(M2C_UNK *);
-s32 target_020b3f68(s32, s32);
-s32 target_020b4174(s32, s32);
-u16 * target_020059b4(void *);
-void * target_02005b54(void *);
-void * target_0200ccd0(void *);
-void target_0200ca50(s32, u16, s32, s32, s32);
-void target_0200cab0(s32, u16, s32, s32, s32);
-void target_0200cd1c(void *);
-void target_0200d7bc(void *, u16, s16, s16, s16, u8, u8, s16);
-void target_0200d814(void *);
-void target_0200ea20(void *, s32);
-void target_020a78d0(void);
+s16 GetTouchOffsetX(void *);
+s16 GetTouchOffsetY(void *);
+s32 InterpolateQuadratic(s32, s32, s32, s32, s32);
+s32 CubicInterpolate(s32, s32, s32, s32, s32);
+s32 InterpolateCosineEnvelope(s32, u16, s32, s32, s32);
+s32 InterpolateSquaredPhaseEnvelope(s32, u16, s32, s32, s32);
+s32 EvaluateCubicCurve(s32, u16, s32, s32, s32);
+s32 EvaluateFloatCurveSegment(s32, u16, s32, s32, s32);
+s32 InterpolateBounceOut(s32, u16, s32, s32, s32);
+s32 Printf(M2C_UNK *);
+s32 _s32_div_f(s32, s32);
+s32 RuntimeU32Div(s32, s32);
+u16 * GetTouchPosition(void *);
+void * InitSoundHandle(void *);
+void * ConstructAnimation(void *);
+void InterpolateQuadraticInOut(s32, u16, s32, s32, s32);
+void InterpolateCubicInOut(s32, u16, s32, s32, s32);
+void InitAnimationTrack(void *);
+void PushAnimationKeyframe(void *, u16, s16, s16, s16, u8, u8, s16);
+void UpdateAnimationTimer(void *);
+void SetControlVisibility(void *, s32);
+void AbortProgram(void);
 
-void main_0200d4b4_usa_flag_updates(void *arg0) {
+void ResetAnimationTimer_0200d4b4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, u8 *, 0x1C) = (u8) (M2C_FIELD(arg0, u8 *, 0x1C) & ~0x20);

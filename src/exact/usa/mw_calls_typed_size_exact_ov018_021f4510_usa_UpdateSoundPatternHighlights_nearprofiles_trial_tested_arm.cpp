@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSoundPatternHighlights ov018_021f4510_usa_UpdateSoundPatternHighlights_v0
+/* NAMES END */
 typedef unsigned char u8;
 struct Widget {
     u8 pre[0x164];
@@ -6,7 +9,7 @@ struct Widget {
 };
 extern "C" u8 *target_021a2c1c;
 
-extern "C" void ov018_021f4510_usa_UpdateSoundPatternHighlights_v0(u8 *s)
+extern "C" void UpdateSoundPatternHighlights(u8 *s)
 {
     for (int i = 0; i < target_021a2c1c[6]; i++) {
         if (i >= target_021a2c1c[2]) {

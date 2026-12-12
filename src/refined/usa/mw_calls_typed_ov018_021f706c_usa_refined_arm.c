@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTrackPlayMarker ov018_021f706c_usa_refined
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,20 +34,20 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_0200ea20();
+M2C_UNK SetControlVisibility();
 extern s32 target_021a2c0c;
 extern u8 target_021a2b75;
 
-void ov018_021f706c_usa_refined(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void UpdateTrackPlayMarker(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_ip;
     s32 temp_lr;
 
     if ((M2C_FIELD(arg0, u8 *, 0x1C5D0) != 0) && (M2C_FIELD(arg0, u8 *, 0x1C5D2) != 0) && (arg1 != M2C_FIELD(arg0, s32 *, 0x209EC))) {
-        target_0200ea20((void *) (((arg1 + 0xB) * 0x170) + (s32) (arg0 + 0xCE94)), 0);
+        SetControlVisibility((void *) (((arg1 + 0xB) * 0x170) + (s32) (arg0 + 0xCE94)), 0);
         return;
     }
     if ((target_021a2b75 != 0) && (arg1 != target_021a2c0c)) {
-        target_0200ea20((void *) (((arg1 + 0xB) * 0x170) + (s32) (arg0 + 0xCE94)), 0);
+        SetControlVisibility((void *) (((arg1 + 0xB) * 0x170) + (s32) (arg0 + 0xCE94)), 0);
         return;
     }
     if (arg2 > 0) {
@@ -66,10 +70,10 @@ void ov018_021f706c_usa_refined(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 M2C_FIELD((((arg1 + 0xB) * 0x170) + (s32) arg0), s16 *, 0xCEA8) = (s16) arg2;
                 return;
             }
-            target_0200ea20((void *) (((arg1 + 0xB) * 0x170) + (s32) (arg0 + 0xCE94)), 0);
+            SetControlVisibility((void *) (((arg1 + 0xB) * 0x170) + (s32) (arg0 + 0xCE94)), 0);
             return;
         }
     }
-    target_0200ea20((void *) (((arg1 + 0xB) * 0x170) + (s32) (arg0 + 0xCE94)), 0);
+    SetControlVisibility((void *) (((arg1 + 0xB) * 0x170) + (s32) (arg0 + 0xCE94)), 0);
 }
 

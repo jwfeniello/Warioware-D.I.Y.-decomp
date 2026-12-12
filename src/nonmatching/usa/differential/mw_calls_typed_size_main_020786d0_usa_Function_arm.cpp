@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -10,13 +14,13 @@ struct Message {
 };
 
 extern "C" void target_02093b50(void *, Message **, int);
-extern "C" u32 target_02094b6c(void);
+extern "C" u32 DisableIrq(void);
 extern "C" void target_020937b0(void);
 extern "C" void target_02093a10(void *, int, int);
 extern "C" void target_0209397c(void *, s32, int);
 extern "C" void target_02078590(Message *);
 extern "C" void target_020937e4(void);
-extern "C" void target_02094b80(u32);
+extern "C" void SetIrqDisableBit(u32);
 
 extern "C" void main_020786d0_usa_Function(void *queue)
 {
@@ -30,7 +34,7 @@ extern "C" void main_020786d0_usa_Function(void *queue)
         if (m == 0)
             return;
         r = m->func(m);
-        irq = target_02094b6c();
+        irq = DisableIrq();
         target_020937b0();
         target_02093a10(queue, 0, 0);
         if (m->owner)
@@ -39,6 +43,6 @@ extern "C" void main_020786d0_usa_Function(void *queue)
             target_0209397c(m->thread, r, 0);
         target_02078590(m);
         target_020937e4();
-        target_02094b80(irq);
+        SetIrqDisableBit(irq);
     }
 }

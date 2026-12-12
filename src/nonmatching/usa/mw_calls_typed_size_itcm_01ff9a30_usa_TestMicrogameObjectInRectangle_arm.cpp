@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TestMicrogameObjectInRectangle itcm_01ff9a30_usa_TestMicrogameObjectInRectangle
+#define GetObjectAnimationByte target_02030fec
+/* NAMES END */
 // Tests whether any opaque pixel of a microgame object lies inside a screen
 // rectangle. Used by rule conditions such as "object touches this area".
 //
@@ -8,8 +12,8 @@
 #include "wwdiy/microgame.h"
 
 // Size class of an object (0 = 16x16 ... 3 = 64x64), from the microgame data.
-extern "C" int target_02030fec(u8 *game, int objectIndex);
-#define GetObjectSizeClass target_02030fec
+extern "C" int GetObjectAnimationByte(u8 *game, int objectIndex);
+#define GetObjectSizeClass GetObjectAnimationByte
 
 // Converts a 20.12 fixed-point position to whole pixels.
 static inline int pixel(int position) {
@@ -18,7 +22,7 @@ static inline int pixel(int position) {
 
 // Rectangle endpoints are inclusive, in screen pixels. Returns 1 if any opaque
 // pixel of the object's current frame falls inside.
-extern "C" int itcm_01ff9a30_usa_TestMicrogameObjectInRectangle(
+extern "C" int TestMicrogameObjectInRectangle(
     const MicrogameObject *object, u8 *game, int x1, int y1, int x2, int y2) {
     int sizeClass = GetObjectSizeClass(game, object->index);
     int centerX = pixel(object->x), centerY = pixel(object->y);

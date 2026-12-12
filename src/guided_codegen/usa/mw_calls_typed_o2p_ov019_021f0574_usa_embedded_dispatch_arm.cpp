@@ -1,4 +1,39 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BeginOrMoveEditorRectSelection ov019_021f0574_usa_embedded_dispatch
+#define GetTouchOffsetX target_0200e268
+#define GetTouchOffsetY target_0200e290
+#define ApplySpriteOnce target_02005bbc
+#define ResetEditorDragCursor target_022011e0
+#define SetControlVisibility target_0200ea20
+#define CloseEditorPopupWithSound target_02201864
+#define GetTouchYRelative_021f0b50 target_021f0b50
+#define CountPackedEntries target_0202de9c
+#define IsObjectSlotUsed target_02030964
+#define ClearObjectNameEntry target_02030f94
+#define CountActiveMicrogameObjects target_020313b4
+#define DrawRuleParameterText target_021f668c
+#define IsEditorModeAvailable target_02206698
+#define GetTouchHistoryEntry target_02005950
+#define FreeTextStringBuffer target_0200c05c
+#define InitCanvasSurface target_01ff82f0
+#define FillBufferRange target_01ff8398
+#define CopyClampedBufferRange target_01ff8488
+#define SetMicrogameObjectPosAndUpdateOthers target_01ffd8f4
+#define SubmitMicrogameObjectPosition target_01ffdcbc
+#define PlaySoundEffect target_02005ba4
+#define StopSoundHandle_02005be0 target_02005be0
+#define InitTextStringBuffer target_0200c034
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define WriteRuleBits target_0202d610
+#define SetRect_0203734c target_0203734c
+#define DrawSpriteText_020376c4 target_020376c4
+#define ResetEditorIdleTimer target_02039d3c
+#define DrawTextDefaultFont target_0208b098
+#define SwapHalfwords_021f0844 target_021f0844
+#define StartEditorObjectMotionPreview target_021f908c
+#define SnapEditorRegionToGrid target_021fd3ac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +64,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_01ff82f0_arg0 {
+struct Data_InitCanvasSurface_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -42,44 +77,44 @@ struct Data_func_01ff82f0_arg0 {
     u32 field_20;
     u32 field_24;
 };
-struct Data_func_01ff8398_arg0 {
+struct Data_FillBufferRange_arg0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_01ff8488_arg0 {
+struct Data_CopyClampedBufferRange_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
 };
-struct Data_func_01ffd8f4_arg0_field4_field0 {
+struct Data_SetMicrogameObjectPosAndUpdateOthers_arg0_field4_field0 {
     u8 padding_0[40];
     u32 field_28;
 };
-struct Data_func_01ffd8f4_arg0 {
+struct Data_SetMicrogameObjectPosAndUpdateOthers_arg0 {
     u8 padding_0[4];
-    struct Data_func_01ffd8f4_arg0_field4_field0 ** field_4;
+    struct Data_SetMicrogameObjectPosAndUpdateOthers_arg0_field4_field0 ** field_4;
     u8 padding_8[60];
     u8 field_44;
     u8 field_45;
 };
-struct Data_func_01ffdcbc_arg0_field4_field0 {
+struct Data_SubmitMicrogameObjectPosition_arg0_field4_field0 {
     u8 padding_0[40];
     u32 field_28;
 };
-struct Data_func_01ffdcbc_arg0 {
+struct Data_SubmitMicrogameObjectPosition_arg0 {
     u8 padding_0[4];
-    struct Data_func_01ffdcbc_arg0_field4_field0 ** field_4;
+    struct Data_SubmitMicrogameObjectPosition_arg0_field4_field0 ** field_4;
     u8 padding_8[60];
     u8 field_44;
     u8 field_45;
 };
-struct Data_func_02005950_result {
+struct Data_GetTouchHistoryEntry_result {
     s16 field_0;
     s16 field_2;
     u16 field_4;
     u16 field_6;
 };
-struct Data_func_02005950_arg0 {
+struct Data_GetTouchHistoryEntry_arg0 {
     u32 field_0;
     u8 padding_4[2064];
     u32 field_814;
@@ -87,36 +122,36 @@ struct Data_func_02005950_arg0 {
     u32 field_81c;
     u32 field_820;
 };
-struct Data_func_02005bbc_arg0 {
+struct Data_ApplySpriteOnce_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_02005be0_arg0 {
+struct Data_StopSoundHandle_02005be0_arg0 {
     u32 field_0;
     u8 field_4;
 };
-struct Data_func_0200c034_arg0 {
+struct Data_InitTextStringBuffer_arg0 {
     u32 field_0;
     u32 field_4;
 };
-struct Data_func_0200c05c_arg0 {
+struct Data_FreeTextStringBuffer_arg0 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200e268_arg0 {
+struct Data_GetTouchOffsetX_arg0 {
     u8 padding_0[16];
     s16 field_10;
 };
-struct Data_func_0200e290_arg0 {
+struct Data_GetTouchOffsetY_arg0 {
     u8 padding_0[18];
     s16 field_12;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -134,12 +169,12 @@ struct Data_func_0200f084_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_0203734c_arg0 {
+struct Data_SetRect_0203734c_arg0 {
     u32 field_0;
     u8 padding_4[8];
     u32 field_c;
 };
-struct Data_func_020376c4_arg0 {
+struct Data_DrawSpriteText_020376c4_arg0 {
     u8 padding_0[200];
     u16 field_c8;
     u8 padding_ca[22];
@@ -152,11 +187,11 @@ struct Data_func_020376c4_arg0 {
     u8 padding_166[6];
     s16 field_16c;
 };
-struct Data_func_02039d3c_arg0 {
+struct Data_ResetEditorIdleTimer_arg0 {
     u8 padding_0[9408];
     u32 field_24c0;
 };
-struct Data_func_0208b098_arg0 {
+struct Data_DrawTextDefaultFont_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -578,43 +613,43 @@ extern M2C_UNK target_021cad24;
 extern M2C_UNK target_0220b5e0;
 extern s32 target_021a0a50;
 extern s32 target_021cb850;
-extern struct Data_func_02005950_arg0 target_020c97d8;
-extern "C" s16 target_0200e268(struct Data_func_0200e268_arg0 *);
-extern "C" s16 target_0200e290(struct Data_func_0200e290_arg0 *);
-extern "C" s16 target_021f0b50(struct Data_func_ov019_021f0b50_arg0 *);
-extern "C" s32 target_0202de9c(s32);
-extern "C" s32 target_02030964(s32, s32);
-extern "C" s32 target_02030f94(s32, s32);
-extern "C" s32 target_020313b4(s32);
-extern "C" s32 target_021f668c(struct Data_func_ov019_021f668c_arg0 *, s32, u8 *, struct Data_func_ov019_021f668c_arg3 *, s32, s32, u8, M2C_UNK *, M2C_UNK *);
-extern "C" s32 target_02206698(void *);
-extern "C" struct Data_func_02005950_result * target_02005950(struct Data_func_02005950_arg0 *, s32);
-extern "C" void * target_0200c05c(struct Data_func_0200c05c_arg0 *);
-extern "C" void target_01ff82f0(struct Data_func_01ff82f0_arg0 *, s32, u32);
-extern "C" void target_01ff8398(struct Data_func_01ff8398_arg0 *, s32);
-extern "C" void target_01ff8488(struct Data_func_01ff8488_arg0 *, s32, s32, s32, s32);
-extern "C" void target_01ffd8f4(struct Data_func_01ffd8f4_arg0 *, s32, s32, s32);
-extern "C" void target_01ffdcbc(struct Data_func_01ffdcbc_arg0 *, s32, s32, s32);
-extern "C" void target_02005ba4(void *, s32);
-extern "C" void target_02005bbc(struct Data_func_02005bbc_arg0 *, s32);
-extern "C" void target_02005be0(struct Data_func_02005be0_arg0 *, s32);
-extern "C" void target_0200c034(struct Data_func_0200c034_arg0 *);
-extern "C" void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-extern "C" void target_0200f084(struct Data_func_0200f084_arg0 *, s16, s32, u16, u8);
-extern "C" void target_0202d610(s32, s32, s32, s32);
-extern "C" void target_0203734c(struct Data_func_0203734c_arg0 *, M2C_UNK *, M2C_UNK *, s32, s32);
-extern "C" void target_020376c4(struct Data_func_020376c4_arg0 *, M2C_UNK *, s32);
-extern "C" void target_02039d3c(struct Data_func_02039d3c_arg0 *);
-extern "C" void target_0208b098(struct Data_func_0208b098_arg0 *, s32, s32, s32, s32);
-extern "C" void target_021f0844(s16 *, s16 *);
-extern "C" void target_021f908c(struct Data_func_ov019_021f908c_arg0 *);
-extern "C" void target_021fd3ac(struct Data_func_ov019_021fd3ac_arg0 *);
-extern "C" void target_022011e0(struct Data_func_ov019_022011e0_arg0 *, s32);
-extern "C" void target_02201864(struct Data_func_ov019_02201864_arg0 *);
+extern struct Data_GetTouchHistoryEntry_arg0 target_020c97d8;
+extern "C" s16 GetTouchOffsetX(struct Data_GetTouchOffsetX_arg0 *);
+extern "C" s16 GetTouchOffsetY(struct Data_GetTouchOffsetY_arg0 *);
+extern "C" s16 GetTouchYRelative_021f0b50(struct Data_func_ov019_021f0b50_arg0 *);
+extern "C" s32 CountPackedEntries(s32);
+extern "C" s32 IsObjectSlotUsed(s32, s32);
+extern "C" s32 ClearObjectNameEntry(s32, s32);
+extern "C" s32 CountActiveMicrogameObjects(s32);
+extern "C" s32 DrawRuleParameterText(struct Data_func_ov019_021f668c_arg0 *, s32, u8 *, struct Data_func_ov019_021f668c_arg3 *, s32, s32, u8, M2C_UNK *, M2C_UNK *);
+extern "C" s32 IsEditorModeAvailable(void *);
+extern "C" struct Data_GetTouchHistoryEntry_result * GetTouchHistoryEntry(struct Data_GetTouchHistoryEntry_arg0 *, s32);
+extern "C" void * FreeTextStringBuffer(struct Data_FreeTextStringBuffer_arg0 *);
+extern "C" void InitCanvasSurface(struct Data_InitCanvasSurface_arg0 *, s32, u32);
+extern "C" void FillBufferRange(struct Data_FillBufferRange_arg0 *, s32);
+extern "C" void CopyClampedBufferRange(struct Data_CopyClampedBufferRange_arg0 *, s32, s32, s32, s32);
+extern "C" void SetMicrogameObjectPosAndUpdateOthers(struct Data_SetMicrogameObjectPosAndUpdateOthers_arg0 *, s32, s32, s32);
+extern "C" void SubmitMicrogameObjectPosition(struct Data_SubmitMicrogameObjectPosition_arg0 *, s32, s32, s32);
+extern "C" void PlaySoundEffect(void *, s32);
+extern "C" void ApplySpriteOnce(struct Data_ApplySpriteOnce_arg0 *, s32);
+extern "C" void StopSoundHandle_02005be0(struct Data_StopSoundHandle_02005be0_arg0 *, s32);
+extern "C" void InitTextStringBuffer(struct Data_InitTextStringBuffer_arg0 *);
+extern "C" void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+extern "C" void MoveWidgetToAbsolutePositionAlt(struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *, s16, s32, u16, u8);
+extern "C" void WriteRuleBits(s32, s32, s32, s32);
+extern "C" void SetRect_0203734c(struct Data_SetRect_0203734c_arg0 *, M2C_UNK *, M2C_UNK *, s32, s32);
+extern "C" void DrawSpriteText_020376c4(struct Data_DrawSpriteText_020376c4_arg0 *, M2C_UNK *, s32);
+extern "C" void ResetEditorIdleTimer(struct Data_ResetEditorIdleTimer_arg0 *);
+extern "C" void DrawTextDefaultFont(struct Data_DrawTextDefaultFont_arg0 *, s32, s32, s32, s32);
+extern "C" void SwapHalfwords_021f0844(s16 *, s16 *);
+extern "C" void StartEditorObjectMotionPreview(struct Data_func_ov019_021f908c_arg0 *);
+extern "C" void SnapEditorRegionToGrid(struct Data_func_ov019_021fd3ac_arg0 *);
+extern "C" void ResetEditorDragCursor(struct Data_func_ov019_022011e0_arg0 *, s32);
+extern "C" void CloseEditorPopupWithSound(struct Data_func_ov019_02201864_arg0 *);
 
 
 struct CallTable11 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int method9(); virtual int method10(); virtual int method11(); };
-extern "C" void ov019_021f0574_usa_embedded_dispatch(struct Data_func_ov019_021f0574_arg0 *arg0, struct Data_func_ov019_021f0574_arg1 *arg1) {
+extern "C" void BeginOrMoveEditorRectSelection(struct Data_func_ov019_021f0574_arg0 *arg0, struct Data_func_ov019_021f0574_arg1 *arg1) {
     s32 var_r0;
 
     if ((((CallTable11 *)((u8 *)arg0 + 0x37b8))->method11() != 0) || (((CallTable11 *)((u8 *)arg0 + 0x3928))->method11() != 0)) {
@@ -622,14 +657,14 @@ extern "C" void ov019_021f0574_usa_embedded_dispatch(struct Data_func_ov019_021f
         return;
     }
     if (arg0->field_2b82c == 0) {
-        arg0->field_2b82e = target_0200e268((struct Data_func_0200e268_arg0 *) arg1) + 0x60;
-        arg0->field_2b830 = target_0200e290((struct Data_func_0200e290_arg0 *) arg1) + 0x40;
+        arg0->field_2b82e = GetTouchOffsetX((struct Data_GetTouchOffsetX_arg0 *) arg1) + 0x60;
+        arg0->field_2b830 = GetTouchOffsetY((struct Data_GetTouchOffsetY_arg0 *) arg1) + 0x40;
         arg0->field_2b832 = arg0->field_2b82e;
         arg0->field_2b834 = arg0->field_2b830;
         arg0->field_2b83e = 0;
         arg0->field_2b82c = 1;
         if (arg0->field_2b730 != 0x16) {
-            target_0200ea20((struct Data_func_0200ea20_arg0 *) ((arg0->field_2b768 * 0x118) + (s32) (&arg0->padding_cb1[0x6F] + 0x5E000)), 0);
+            SetControlVisibility((struct Data_SetControlVisibility_arg0 *) ((arg0->field_2b768 * 0x118) + (s32) (&arg0->padding_cb1[0x6F] + 0x5E000)), 0);
         }
         if (M2C_FIELD(&target_020c975c, u8 *, 0x78) != 0) {
             var_r0 = M2C_FIELD(&target_020c975c, s32 *, 0);
@@ -640,19 +675,19 @@ extern "C" void ov019_021f0574_usa_embedded_dispatch(struct Data_func_ov019_021f
             arg0->field_2b82e = (arg0->field_2b82e + 4) & ~7;
             arg0->field_2b830 = (arg0->field_2b830 + 4) & ~7;
         }
-        target_02005bbc((struct Data_func_02005bbc_arg0 *) (&arg0->padding_0[0x9E0] + 0x2000), 0x2F);
-        target_022011e0((struct Data_func_ov019_022011e0_arg0 *) arg0, 1);
+        ApplySpriteOnce((struct Data_ApplySpriteOnce_arg0 *) (&arg0->padding_0[0x9E0] + 0x2000), 0x2F);
+        ResetEditorDragCursor((struct Data_func_ov019_022011e0_arg0 *) arg0, 1);
         return;
     }
-    if (((s32) (target_0200e268((struct Data_func_0200e268_arg0 *) arg1) + 0x60) >= (s32) arg0->field_2b82e) && ((s32) (target_0200e268((struct Data_func_0200e268_arg0 *) arg1) + 0x60) <= (s32) arg0->field_2b832) && ((s32) (target_0200e290((struct Data_func_0200e290_arg0 *) arg1) + 0x40) >= (s32) arg0->field_2b830) && ((s32) (target_0200e290((struct Data_func_0200e290_arg0 *) arg1) + 0x40) <= (s32) arg0->field_2b834)) {
+    if (((s32) (GetTouchOffsetX((struct Data_GetTouchOffsetX_arg0 *) arg1) + 0x60) >= (s32) arg0->field_2b82e) && ((s32) (GetTouchOffsetX((struct Data_GetTouchOffsetX_arg0 *) arg1) + 0x60) <= (s32) arg0->field_2b832) && ((s32) (GetTouchOffsetY((struct Data_GetTouchOffsetY_arg0 *) arg1) + 0x40) >= (s32) arg0->field_2b830) && ((s32) (GetTouchOffsetY((struct Data_GetTouchOffsetY_arg0 *) arg1) + 0x40) <= (s32) arg0->field_2b834)) {
         arg0->field_2b83e = 1;
         arg0->field_2b836 = (u16) arg0->field_2b82e;
         arg0->field_2b83a = (u16) arg0->field_2b832;
         arg0->field_2b838 = (u16) arg0->field_2b830;
         arg0->field_2b83c = (u16) arg0->field_2b834;
-        target_02005bbc((struct Data_func_02005bbc_arg0 *) (&arg0->padding_0[0x9E0] + 0x2000), 0x32);
-        target_022011e0((struct Data_func_ov019_022011e0_arg0 *) arg0, 1);
+        ApplySpriteOnce((struct Data_ApplySpriteOnce_arg0 *) (&arg0->padding_0[0x9E0] + 0x2000), 0x32);
+        ResetEditorDragCursor((struct Data_func_ov019_022011e0_arg0 *) arg0, 1);
         return;
     }
-    target_02201864((struct Data_func_ov019_02201864_arg0 *) arg0);
+    CloseEditorPopupWithSound((struct Data_func_ov019_02201864_arg0 *) arg0);
 }

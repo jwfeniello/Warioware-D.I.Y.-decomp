@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallReleaseMenuSceneResources ov004_021e4190_usa_m2c
+#define ReleaseMenuSceneResources target_021e3f28
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,9 +22,9 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_021e3f28();
+ ReleaseMenuSceneResources();
 
-void ov004_021e4190_usa_m2c(void) {
-    target_021e3f28();
+void CallReleaseMenuSceneResources(void) {
+    ReleaseMenuSceneResources();
 }
 

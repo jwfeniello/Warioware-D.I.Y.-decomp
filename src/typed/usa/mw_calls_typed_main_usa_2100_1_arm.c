@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetupExceptionCatchInfo main_020b5d14_usa_typed
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -35,7 +38,7 @@ typedef s64 M2C_UNK64;
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 
 
-void  main_020b5d14_usa_typed(unsigned char **a1, int a2, int a3)
+void  SetupExceptionCatchInfo(unsigned char **a1, int a2, int a3)
 {
   unsigned char *v3; 
 

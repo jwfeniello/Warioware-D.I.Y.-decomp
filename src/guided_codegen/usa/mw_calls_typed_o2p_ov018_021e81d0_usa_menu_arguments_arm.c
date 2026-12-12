@@ -1,4 +1,55 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleScoreTouchRelease ov018_021e81d0_usa_menu_arguments
+#define SetWidgetPositionY target_0200f610
+#define _s32_div_f target_020b3f68
+#define StopSoundHandle_02005be0 target_02005be0
+#define SetControlVisibility target_0200ea20
+#define PlaySoundEditorOpenCloseSound target_021e9834
+#define IsSoundSlotEnabled target_021ec084
+#define PlaySoundEffect target_02005ba4
+#define SetSpriteAnimationIndex target_0200aa2c
+#define StartPanelScrollTracks target_021e01e4
+#define CopySceneTrackRowToSave target_021e98dc
+#define CopySelectedNotes target_021e9c48
+#define RefreshScoreNoteSprites target_021ea7ec
+#define UpdateSoundPanelSelectionFlag target_021eb4fc
+#define RemoveDuplicateDrumNotes target_021eb550
+#define GetTouchYRelative_021e6d90 target_021e6d90
+#define FindAvailableSoundNoteRow target_021ec028
+#define GetTouchHistoryEntry target_02005950
+#define ApplySpriteOnce target_02005bbc
+#define StartWidgetMotionDefault target_0200d75c
+#define UpdateAnimationTimer target_0200d814
+#define ShowControlWithParams target_02012198
+#define AnimatePromptTextFromTable target_02037cf8
+#define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
+#define MemCopyAsm target_020956d8
+#define ClampInt_021de4e0 target_021de4e0
+#define CopySoundTrackIcon target_021dee6c
+#define UploadDrumPreviewTiles target_021def24
+#define SwapBytes target_021e81bc
+#define CopyTrackSettingsFromEditor target_021e973c
+#define CopyTrackRowToScene2B9A9 target_021e977c
+#define CopyTrackSettingsFromEditorAlt target_021e97b8
+#define CopyTrackRowToScene2BABD target_021e97f8
+#define PositionScrollWidget_021e9894 target_021e9894
+#define BackupSongNoteData target_021e9918
+#define ClearSelectedNoteRange target_021e9b68
+#define PasteSelectedNotes target_021e9dac
+#define RevertPendingScoreEdit target_021e9fbc
+#define ShowTrackSelectionControls target_021ea1b8
+#define DrawScoreGridTiles target_021ea40c
+#define SetMusicSettingSpriteFrame107 target_021eae58
+#define SetMusicSettingSpriteFrame10C target_021eaeac
+#define SetMusicCursorPosition target_021eaf00
+#define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
+#define UpdatePlayheadSprites target_021eb160
+#define SetBarSpriteAndPosition target_021eb22c
+#define PositionSoundPanelWidget target_021eb3a4
+#define PlayMelodicTrackNote target_021eb994
+#define PlayDrumTrackNote target_021ebb68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +80,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02005950_arg0 {
+struct Data_GetTouchHistoryEntry_arg0 {
     u32 field_0;
     u8 padding_4[2064];
     u32 field_814;
@@ -37,15 +88,15 @@ struct Data_func_02005950_arg0 {
     u32 field_81c;
     u32 field_820;
 };
-struct Data_func_02005bbc_arg0 {
+struct Data_ApplySpriteOnce_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_02005be0_arg0 {
+struct Data_StopSoundHandle_02005be0_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
     u32 field_1c;
     u8 padding_20[12];
@@ -53,16 +104,16 @@ struct Data_func_0200aa2c_arg0 {
     u8 padding_30[72];
     s16 field_78;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u8 padding_0[36];
     u32 field_24;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_02012198_arg0 {
+struct Data_ShowControlWithParams_arg0 {
     u8 padding_0[12];
     u32 field_c;
     u8 padding_10[188];
@@ -71,13 +122,13 @@ struct Data_func_02012198_arg0 {
     u32 field_d4;
     u8 field_d8;
 };
-struct Data_func_02037cf8_arg1_field4 {
+struct Data_AnimatePromptTextFromTable_arg1_field4 {
     u8 padding_0[16];
     u32 field_10;
 };
-struct Data_func_02037cf8_arg1 {
+struct Data_AnimatePromptTextFromTable_arg1 {
     u8 padding_0[4];
-    struct Data_func_02037cf8_arg1_field4 * field_4;
+    struct Data_AnimatePromptTextFromTable_arg1_field4 * field_4;
 };
 struct Data_func_ov018_021dee6c_arg0 {
     u8 padding_0[33384];
@@ -434,66 +485,66 @@ extern M2C_UNK target_02207820;
 extern s32 target_021a2bac;
 extern s32 target_021a2c48;
 extern s32 target_021a2c50;
-extern struct Data_func_02005950_arg0 target_020c97d8;
-s16 target_021e6d90(struct Data_func_ov018_021e6d90_arg0 *, u8);
-s32 target_020b3f68(s32, s32);
+extern struct Data_GetTouchHistoryEntry_arg0 target_020c97d8;
+s16 GetTouchYRelative_021e6d90(struct Data_func_ov018_021e6d90_arg0 *, u8);
+s32 _s32_div_f(s32, s32);
 s32 target_021eaa44(struct Data_func_ov018_021eaa44_arg0 *);
-s32 target_021ec028(s32, s32);
-s32 target_021ec084(void);
-u16 * target_02005950(struct Data_func_02005950_arg0 *, s32);
+s32 FindAvailableSoundNoteRow(s32, s32);
+s32 IsSoundSlotEnabled(void);
+u16 * GetTouchHistoryEntry(struct Data_GetTouchHistoryEntry_arg0 *, s32);
 u32 target_021e8754(struct Data_func_ov018_021e8754_arg0 *, struct Data_func_ov018_021e8754_arg1 *);
-void target_02005ba4(void *, s32);
-void target_02005bbc(struct Data_func_02005bbc_arg0 *, s32);
-void target_02005be0(struct Data_func_02005be0_arg0 *, s32);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_0200d75c(s16, u8, s32, s32, s32, s32);
-void target_0200d814(struct Data_func_0200d814_arg0 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200f610(void *, s32);
-void target_02012198(struct Data_func_02012198_arg0 *, s32, s32, s32, u8);
-void target_02037cf8(void *, struct Data_func_02037cf8_arg1 *, s32, s32);
-void target_0208c240(s32, s32);
-void target_020956d8(u16 *, u32, u32);
-void target_021de4e0(s32 *, s32, s32);
-void target_021dee6c(struct Data_func_ov018_021dee6c_arg0 *, void *);
-void target_021def24(void *);
-void target_021e01e4(struct Data_func_ov018_021e01e4_arg0 *);
-void target_021e81bc(s8 *, s8 *);
-void target_021e973c(void *);
-void target_021e977c(void *);
-void target_021e97b8(void *);
-void target_021e97f8(void *);
-void target_021e9834(struct Data_func_ov018_021e9834_arg0 *);
-void target_021e9894(struct Data_func_ov018_021e9894_arg0 *);
-void target_021e98dc(void *);
-void target_021e9918(void *);
-void target_021e9b68(struct Data_func_ov018_021e9b68_arg0 *);
-void target_021e9c48(struct Data_func_ov018_021e9c48_arg0 *);
-void target_021e9dac(struct Data_func_ov018_021e9dac_arg0 *);
-void target_021e9fbc(struct Data_func_ov018_021e9fbc_arg0 *);
-void target_021ea1b8(struct Data_func_ov018_021ea1b8_arg0 *);
-void target_021ea40c(struct Data_func_ov018_021ea40c_arg0 *);
-void target_021ea7ec(struct Data_func_ov018_021ea7ec_arg0 *);
+void PlaySoundEffect(void *, s32);
+void ApplySpriteOnce(struct Data_ApplySpriteOnce_arg0 *, s32);
+void StopSoundHandle_02005be0(struct Data_StopSoundHandle_02005be0_arg0 *, s32);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void StartWidgetMotionDefault(s16, u8, s32, s32, s32, s32);
+void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetWidgetPositionY(void *, s32);
+void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
+void AnimatePromptTextFromTable(void *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
+void NNS_SndPlayerStopSeqByPlayerNo(s32, s32);
+void MemCopyAsm(u16 *, u32, u32);
+void ClampInt_021de4e0(s32 *, s32, s32);
+void CopySoundTrackIcon(struct Data_func_ov018_021dee6c_arg0 *, void *);
+void UploadDrumPreviewTiles(void *);
+void StartPanelScrollTracks(struct Data_func_ov018_021e01e4_arg0 *);
+void SwapBytes(s8 *, s8 *);
+void CopyTrackSettingsFromEditor(void *);
+void CopyTrackRowToScene2B9A9(void *);
+void CopyTrackSettingsFromEditorAlt(void *);
+void CopyTrackRowToScene2BABD(void *);
+void PlaySoundEditorOpenCloseSound(struct Data_func_ov018_021e9834_arg0 *);
+void PositionScrollWidget_021e9894(struct Data_func_ov018_021e9894_arg0 *);
+void CopySceneTrackRowToSave(void *);
+void BackupSongNoteData(void *);
+void ClearSelectedNoteRange(struct Data_func_ov018_021e9b68_arg0 *);
+void CopySelectedNotes(struct Data_func_ov018_021e9c48_arg0 *);
+void PasteSelectedNotes(struct Data_func_ov018_021e9dac_arg0 *);
+void RevertPendingScoreEdit(struct Data_func_ov018_021e9fbc_arg0 *);
+void ShowTrackSelectionControls(struct Data_func_ov018_021ea1b8_arg0 *);
+void DrawScoreGridTiles(struct Data_func_ov018_021ea40c_arg0 *);
+void RefreshScoreNoteSprites(struct Data_func_ov018_021ea7ec_arg0 *);
 void target_021eac94(void *);
-void target_021eae58(void *, s32);
-void target_021eaeac(void *, s32);
-void target_021eaf00(struct Data_func_ov018_021eaf00_arg0 *);
-void target_021eaf3c(struct Data_func_ov018_021eaf3c_arg0 *);
-void target_021eb160(struct Data_func_ov018_021eb160_arg0 *);
-void target_021eb22c(struct Data_func_ov018_021eb22c_arg0 *, s32);
-void target_021eb3a4(struct Data_func_ov018_021eb3a4_arg0 *);
-void target_021eb4fc(struct Data_func_ov018_021eb4fc_arg0 *);
-void target_021eb550(s32, s32);
-void target_021eb994(struct Data_func_ov018_021eb994_arg0 *, s32, s32, s32, u8, u8);
-void target_021ebb68(void *, s32, s8, s32, u8);
+void SetMusicSettingSpriteFrame107(void *, s32);
+void SetMusicSettingSpriteFrame10C(void *, s32);
+void SetMusicCursorPosition(struct Data_func_ov018_021eaf00_arg0 *);
+void UpdateNoteSelectionHighlight_021eaf3c(struct Data_func_ov018_021eaf3c_arg0 *);
+void UpdatePlayheadSprites(struct Data_func_ov018_021eb160_arg0 *);
+void SetBarSpriteAndPosition(struct Data_func_ov018_021eb22c_arg0 *, s32);
+void PositionSoundPanelWidget(struct Data_func_ov018_021eb3a4_arg0 *);
+void UpdateSoundPanelSelectionFlag(struct Data_func_ov018_021eb4fc_arg0 *);
+void RemoveDuplicateDrumNotes(s32, s32);
+void PlayMelodicTrackNote(struct Data_func_ov018_021eb994_arg0 *, s32, s32, s32, u8, u8);
+void PlayDrumTrackNote(void *, s32, s8, s32, u8);
 
-void ov018_021e81d0_usa_menu_arguments(struct Data_func_ov018_021e81d0_arg0 *arg0) {
+void HandleScoreTouchRelease(struct Data_func_ov018_021e81d0_arg0 *arg0) {
     s32 var_r1;
     s32 var_r5;
     u32 temp_r0;
     u32 temp_r0_2;
 
-    if (target_021ec084() != 0) {
+    if (IsSoundSlotEnabled() != 0) {
         return;
     }
     if (((u32) (arg0->field_4b8d << 0x19) >> 0x1F) != 0) {
@@ -502,50 +553,50 @@ void ov018_021e81d0_usa_menu_arguments(struct Data_func_ov018_021e81d0_arg0 *arg
     arg0->field_2b771 = 0;
     temp_r0 = arg0->field_2b758;
     if (temp_r0 != 0) {
-        target_0200ea20((struct Data_func_0200ea20_arg0 *) temp_r0, 1);
+        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) temp_r0, 1);
     }
     if (arg0->field_2b754 != -1U) {
-        target_021e9834((struct Data_func_ov018_021e9834_arg0 *) arg0);
+        PlaySoundEditorOpenCloseSound((struct Data_func_ov018_021e9834_arg0 *) arg0);
         if (target_021a2c48 == 4) {
             var_r5 = 0;
             do {
-                target_021eb550((s32) arg0, var_r5);
+                RemoveDuplicateDrumNotes((s32) arg0, var_r5);
                 var_r5 += 1;
             } while (var_r5 < 0x20);
-            target_021ea7ec((struct Data_func_ov018_021ea7ec_arg0 *) arg0);
+            RefreshScoreNoteSprites((struct Data_func_ov018_021ea7ec_arg0 *) arg0);
         }
         target_021eac94(arg0);
         arg0->field_2b754 = -1U;
     }
     if (arg0->field_2b770 != 0) {
-        target_021e9834((struct Data_func_ov018_021e9834_arg0 *) arg0);
+        PlaySoundEditorOpenCloseSound((struct Data_func_ov018_021e9834_arg0 *) arg0);
         arg0->field_2b770 = 0;
     }
-    target_021eb4fc((struct Data_func_ov018_021eb4fc_arg0 *) arg0);
+    UpdateSoundPanelSelectionFlag((struct Data_func_ov018_021eb4fc_arg0 *) arg0);
     arg0->field_2b758 = 0;
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_0[0x19C] + 0x21C00), 0);
-    target_02005be0((struct Data_func_02005be0_arg0 *) (&arg0->padding_0[0x84] + 0x23400), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x19C] + 0x21C00), 0);
+    StopSoundHandle_02005be0((struct Data_StopSoundHandle_02005be0_arg0 *) (&arg0->padding_0[0x84] + 0x23400), 0);
     temp_r0_2 = arg0->field_2b744;
     switch (temp_r0_2) {
     case 1:
-        target_021e98dc(arg0);
-        target_021e9c48((struct Data_func_ov018_021e9c48_arg0 *) arg0);
+        CopySceneTrackRowToSave(arg0);
+        CopySelectedNotes((struct Data_func_ov018_021e9c48_arg0 *) arg0);
         arg0->field_2b774 = 1;
-        target_021e01e4((struct Data_func_ov018_021e01e4_arg0 *) arg0);
+        StartPanelScrollTracks((struct Data_func_ov018_021e01e4_arg0 *) arg0);
         if (target_021a2c48 == 4) {
-            target_0200aa2c((struct Data_func_0200aa2c_arg0 *) (&arg0->padding_0[0x1F4] + 0x5000), (s16) ((target_021a2c48 * 3) + 0x116));
+            SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0x1F4] + 0x5000), (s16) ((target_021a2c48 * 3) + 0x116));
         }
         if ((arg0->field_2bf10 == 0) && (arg0->field_2bf14 == 0)) {
-            target_0200f610(&arg0->padding_0[0x3AC] + 0x3C00, 0x20);
-            target_0200f610(&arg0->padding_0[0x11C] + 0x4000, 0x20);
-            target_0200f610(&arg0->padding_0[0x28C] + 0x4000, 0x20);
+            SetWidgetPositionY(&arg0->padding_0[0x3AC] + 0x3C00, 0x20);
+            SetWidgetPositionY(&arg0->padding_0[0x11C] + 0x4000, 0x20);
+            SetWidgetPositionY(&arg0->padding_0[0x28C] + 0x4000, 0x20);
             arg0->field_3fd8 = (arg0->field_3fd8 & ~1) | 1;
             arg0->field_42b8 = (arg0->field_42b8 & ~1) | 1;
             arg0->field_4148 &= ~1;
         }
         arg0->field_2bf18 = (u32) target_021a2c48;
-        arg0->field_2bf1c = arg0->field_2b74c + target_020b3f68((s32) arg0->field_2bf00, 0xC);
-        arg0->field_2bf20 = arg0->field_2b74c + target_020b3f68((s32) arg0->field_2bf08, 0xC);
+        arg0->field_2bf1c = arg0->field_2b74c + _s32_div_f((s32) arg0->field_2bf00, 0xC);
+        arg0->field_2bf20 = arg0->field_2b74c + _s32_div_f((s32) arg0->field_2bf08, 0xC);
         
     case 3:
         arg0->field_2b744 = 2;
@@ -555,13 +606,13 @@ void ov018_021e81d0_usa_menu_arguments(struct Data_func_ov018_021e81d0_arg0 *arg
         arg0->field_2bf0c += arg0->field_2bf14;
         arg0->field_2bf10 = 0;
         arg0->field_2bf14 = 0;
-        target_02005be0((struct Data_func_02005be0_arg0 *) (&arg0->padding_0[0x84] + 0x23400), 0);
+        StopSoundHandle_02005be0((struct Data_StopSoundHandle_02005be0_arg0 *) (&arg0->padding_0[0x84] + 0x23400), 0);
         if (arg0->field_2b744 == 3) {
             var_r1 = 0x33;
         } else {
             var_r1 = 0x30;
         }
-        target_02005ba4(&arg0->padding_0[0x7C] + 0x23400, var_r1);
+        PlaySoundEffect(&arg0->padding_0[0x7C] + 0x23400, var_r1);
         return;
     }
 }

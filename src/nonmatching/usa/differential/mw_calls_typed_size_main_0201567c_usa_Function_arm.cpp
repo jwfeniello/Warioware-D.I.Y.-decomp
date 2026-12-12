@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetTiledPixelAddress target_02012d9c
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -7,7 +10,7 @@ typedef long long s64;
 
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
-extern "C" u8 *target_02012d9c(int, int, int, int);
+extern "C" u8 *GetTiledPixelAddress(int, int, int, int);
 extern "C" s16 target_020ba9c0[];
 
 static inline s32 fxmul(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
@@ -19,8 +22,8 @@ extern "C" int main_0201567c_usa_Function(u8 *self, int scale, int step) {
   int halfH = I32(self, 0x44) >> 1;
   int ret = 0;
   s32 *table = (s32 *)I32(self, 0x64);
-  u8 *p0 = target_02012d9c(I32(self, 0x70), I32(self, 0x18), I32(self, 0x30), ctx);
-  u8 *p1 = target_02012d9c(I32(self, 0x70), I32(self, 0x1c) - 1,
+  u8 *p0 = GetTiledPixelAddress(I32(self, 0x70), I32(self, 0x18), I32(self, 0x30), ctx);
+  u8 *p1 = GetTiledPixelAddress(I32(self, 0x70), I32(self, 0x1c) - 1,
                            (I32(self, 0x24) - 1) - (I32(self, 0x30) - I32(self, 0x20)), ctx);
   int row = I32(self, 0x30);
   int t = row - I32(self, 0x54) - 1;
@@ -56,16 +59,16 @@ extern "C" int main_0201567c_usa_Function(u8 *self, int scale, int step) {
         *p0 = fill;
         *p1 = fill;
       } else {
-        *p0 = *target_02012d9c(I32(self, 0x6c), I32(self, 0x50) + x1, I32(self, 0x54) + y1, ctx);
-        *p1 = *target_02012d9c(I32(self, 0x6c), I32(self, 0x50) - 1 - x1, I32(self, 0x54) - 1 - y1,
+        *p0 = *GetTiledPixelAddress(I32(self, 0x6c), I32(self, 0x50) + x1, I32(self, 0x54) + y1, ctx);
+        *p1 = *GetTiledPixelAddress(I32(self, 0x6c), I32(self, 0x50) - 1 - x1, I32(self, 0x54) - 1 - y1,
                                ctx);
       }
       if (x2 < -halfW || x2 >= halfW || y2 < -halfH || y2 >= halfH) {
         *p2 = fill;
         *p3 = fill;
       } else {
-        *p2 = *target_02012d9c(I32(self, 0x6c), I32(self, 0x50) + x2, I32(self, 0x54) + y2, ctx);
-        *p3 = *target_02012d9c(I32(self, 0x6c), I32(self, 0x50) - 1 - x2, I32(self, 0x54) - 1 - y2,
+        *p2 = *GetTiledPixelAddress(I32(self, 0x6c), I32(self, 0x50) + x2, I32(self, 0x54) + y2, ctx);
+        *p3 = *GetTiledPixelAddress(I32(self, 0x6c), I32(self, 0x50) - 1 - x2, I32(self, 0x54) - 1 - y2,
                                ctx);
       }
       p0++;

@@ -1,4 +1,27 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitControlAnimAndPosition_Ov001 ov001_021e0028_usa_point_update
+#define ShowControlWithParams target_02012198
+#define ArrangeSoundPreviewBank target_021e037c
+#define FreeSceneResources_021e0f54 target_021e0f54
+#define ReleaseImageBuffer target_01ff8364
+#define CopyTilesWithDefault target_01ff87cc
+#define LoadTwoResources target_0200136c
+#define FreeHeapLocked target_0200274c
+#define ResetMenuSoundState target_02005f8c
+#define LoadPaletteFile_02007a6c target_02007a6c
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadCharacterGraphicsFile target_020088e0
+#define ReleaseTileBuffer target_02008dec
+#define LoadTileResourceAt target_02008fac
+#define LoadScreenTilemap target_02009380
+#define FreeResourceSlot target_0200c390
+#define SetAnimationCallback target_0200ee5c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SetEntryAnimation target_02011960
+#define ActivateButtonAndPlaySound target_02037bd4
+#define MathOp208f764ThenConvert target_0208f6e8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,38 +60,38 @@ extern M2C_UNK target_021a0a6c;
 extern M2C_UNK target_021a0b34;
 extern M2C_UNK target_021a0b48;
 extern M2C_UNK target_021a5840;
-extern M2C_UNK target_021e037c;
+extern M2C_UNK ArrangeSoundPreviewBank;
 extern M2C_UNK target_021e0580;
 extern M2C_UNK target_021e0650;
 extern M2C_UNK target_021e0664;
 extern M2C_UNK target_021e0678;
-extern M2C_UNK target_021e0f54;
-extern s32 target_01ff8364();
-extern s32 target_01ff87cc();
-extern s32 target_0200136c();
-extern s32 target_0200274c();
-extern s32 target_02005f8c();
-extern s32 target_02007a6c();
-extern s32 target_02007eb0();
-extern s32 target_020088e0();
-extern s32 target_02008dec();
-extern s32 target_02008fac();
-extern s32 target_02009380();
-extern s32 target_0200c390();
-extern s32 target_0200ee5c();
-extern s32 target_0200f084();
-extern s32 target_02011960();
-extern s32 target_02012198();
-extern s32 target_02037bd4();
-extern s32 target_0208f6e8();
+extern M2C_UNK FreeSceneResources_021e0f54;
+extern s32 ReleaseImageBuffer();
+extern s32 CopyTilesWithDefault();
+extern s32 LoadTwoResources();
+extern s32 FreeHeapLocked();
+extern s32 ResetMenuSoundState();
+extern s32 LoadPaletteFile_02007a6c();
+extern s32 GetSpriteShapeSizeIndex();
+extern s32 LoadCharacterGraphicsFile();
+extern s32 ReleaseTileBuffer();
+extern s32 LoadTileResourceAt();
+extern s32 LoadScreenTilemap();
+extern s32 FreeResourceSlot();
+extern s32 SetAnimationCallback();
+extern s32 MoveWidgetToAbsolutePositionAlt();
+extern s32 SetEntryAnimation();
+extern s32 ShowControlWithParams();
+extern s32 ActivateButtonAndPlaySound();
+extern s32 MathOp208f764ThenConvert();
 extern s32 target_021a2760;
 extern s32 target_021a2b88;
 
-void ov001_021e0028_usa_point_update(void *arg0) {
+void InitControlAnimAndPosition_Ov001(void *arg0) {
     s8 outgoing_0;
 
     outgoing_0 = 1;
-    target_02012198((s32) (arg0 + 0x409C), 2, 0x10, 1, outgoing_0);
+    ShowControlWithParams((s32) (arg0 + 0x409C), 2, 0x10, 1, outgoing_0);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&target_021e0580, s32 *, 0x30);

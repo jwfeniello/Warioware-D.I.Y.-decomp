@@ -1,3 +1,29 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PlaySoundEffect target_02005ba4
+#define SetAnimationIfChanged target_0200aa6c
+#define CopyTilemapRectangle target_0200906c
+#define SetControlVisibility target_0200ea20
+#define UpdateAnimationTimer target_0200d814
+#define StartWidgetMotionDefault target_0200d75c
+#define StartWidgetMotion target_0200d78c
+#define PushAnimationKeyframe target_0200d7bc
+#define ApplySpriteIfEnabled target_02005b84
+#define LoadSceneResourceMemory target_0200b1c0
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadPaletteFromBuffer target_02007b0c
+#define FillTileRect_02008ec0 target_02008ec0
+#define GetMessageString target_0200c3cc
+#define BuildTextGlyphs target_020123a0
+#define SelectPrimaryResource target_021ef100
+#define SetPrimarySceneVariant target_021ef200
+#define SelectLowerBackgroundLayer target_021ef180
+#define UpdateLowerBackgroundLayer target_021ef2e0
+#define UpdateSceneScrollOffset_021ef5f8 target_021ef5f8
+#define SelectPrimaryEntry target_021ef3c0
+#define LoadTileResourcePairMain target_021ef4d0
+#define SelectSecondaryEntry target_021ef448
+#define LoadTileResourcePairSub target_021ef564
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -8,31 +34,31 @@ struct Entry5 {
   s32 a, b, c, d, e;
 };
 
-extern "C" void target_0200ea20(void *, int);
-extern "C" void target_0200d814(void *);
-extern "C" void target_0200d75c(void *, int, int, int, int, int);
-extern "C" void target_0200d78c(void *, int, int, int, int, int, int);
-extern "C" void target_0200d7bc(void *, int, int, int, int, int, int, int);
-extern "C" void target_02005ba4(void *, int);
-extern "C" void target_02005b84(void *, int);
-extern "C" void target_0200b1c0(void *, int, void *, int, int);
-extern "C" int target_02007eb0(int);
-extern "C" void target_02007b0c(void *, u32, int);
-extern "C" void target_0200906c(void *, int, int, int, int, void *, int, int);
-extern "C" void target_02008ec0(void *, int, int, int, int, int);
-extern "C" void target_0200aa6c(void *, int);
-extern "C" int target_0200c3cc(void *, int);
-extern "C" void target_020123a0(void *, u32, int, int, int, int, int, int, int,
+extern "C" void SetControlVisibility(void *, int);
+extern "C" void UpdateAnimationTimer(void *);
+extern "C" void StartWidgetMotionDefault(void *, int, int, int, int, int);
+extern "C" void StartWidgetMotion(void *, int, int, int, int, int, int);
+extern "C" void PushAnimationKeyframe(void *, int, int, int, int, int, int, int);
+extern "C" void PlaySoundEffect(void *, int);
+extern "C" void ApplySpriteIfEnabled(void *, int);
+extern "C" void LoadSceneResourceMemory(void *, int, void *, int, int);
+extern "C" int GetSpriteShapeSizeIndex(int);
+extern "C" void LoadPaletteFromBuffer(void *, u32, int);
+extern "C" void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
+extern "C" void FillTileRect_02008ec0(void *, int, int, int, int, int);
+extern "C" void SetAnimationIfChanged(void *, int);
+extern "C" int GetMessageString(void *, int);
+extern "C" void BuildTextGlyphs(void *, u32, int, int, int, int, int, int, int,
                                 int, int, void *, int, int, int);
-extern "C" void target_021ef100(u8 *, s32);
-extern "C" void target_021ef200(u8 *, s32);
-extern "C" void target_021ef180(u8 *, s32);
-extern "C" void target_021ef2e0(u8 *, s32);
-extern "C" void target_021ef5f8(u8 *, int);
-extern "C" void target_021ef3c0(u8 *, s32);
-extern "C" void target_021ef4d0(u8 *, s32);
-extern "C" void target_021ef448(u8 *, s32);
-extern "C" void target_021ef564(u8 *, s32);
+extern "C" void SelectPrimaryResource(u8 *, s32);
+extern "C" void SetPrimarySceneVariant(u8 *, s32);
+extern "C" void SelectLowerBackgroundLayer(u8 *, s32);
+extern "C" void UpdateLowerBackgroundLayer(u8 *, s32);
+extern "C" void UpdateSceneScrollOffset_021ef5f8(u8 *, int);
+extern "C" void SelectPrimaryEntry(u8 *, s32);
+extern "C" void LoadTileResourcePairMain(u8 *, s32);
+extern "C" void SelectSecondaryEntry(u8 *, s32);
+extern "C" void LoadTileResourcePairSub(u8 *, s32);
 
 extern "C" u8 target_020c94f4[];
 extern "C" u8 target_021a0b70[];
@@ -47,11 +73,11 @@ extern "C" Entry5 target_021efd40[];
 #define AT(off) (p + (off))
 #define W32(off) (*(s32 *)(p + (off)))
 #define H16(off) (*(u16 *)(p + (off)))
-#define SHOW(off, v) target_0200ea20(AT(off), (v))
-#define RESET(h) (H16(h) = 0, H16((h) + 2) = 0, target_0200d814(AT((h) + 0x10)))
-#define K(o, a, b, c, d, e) target_0200d75c(AT(o), a, b, c, d, e)
-#define K7(o, a, b, c, d, e, f) target_0200d78c(AT(o), a, b, c, d, e, f)
-#define K8(o, a, b, c, d, e, f, g) target_0200d7bc(AT(o), a, b, c, d, e, f, g)
+#define SHOW(off, v) SetControlVisibility(AT(off), (v))
+#define RESET(h) (H16(h) = 0, H16((h) + 2) = 0, UpdateAnimationTimer(AT((h) + 0x10)))
+#define K(o, a, b, c, d, e) StartWidgetMotionDefault(AT(o), a, b, c, d, e)
+#define K7(o, a, b, c, d, e, f) StartWidgetMotion(AT(o), a, b, c, d, e, f)
+#define K8(o, a, b, c, d, e, f, g) PushAnimationKeyframe(AT(o), a, b, c, d, e, f, g)
 #define CLR2(off) (p[off] &= ~2)
 #define G32(off) (*(s32 *)(target_020c94f4 + (off)))
 
@@ -212,19 +238,19 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
       SHOW(0x44c78, 0);
       SHOW(0x44de8, 0);
       SHOW(0x457f8, 0);
-      target_02005ba4(AT(0x462fc), 0x245);
-      target_02005b84(AT(0x411c8), 0x1fa);
+      PlaySoundEffect(AT(0x462fc), 0x245);
+      ApplySpriteIfEnabled(AT(0x411c8), 0x1fa);
     }
     break;
   case 4: {
     s16 sum = (s16)(*(s16 *)AT(0x44f6e) + *(s16 *)AT(0x44f92));
     if (sum < -64) {
       if (p[0x45bc0] == 0) {
-        target_0200b1c0(target_021a0b70, 0x10, target_021f2df0, 0, 0);
+        LoadSceneResourceMemory(target_021a0b70, 0x10, target_021f2df0, 0, 0);
         p[0x45bc0] = 1;
       } else if (p[0x45bc1] == 0) {
-        int r = target_02007eb0(0x18);
-        target_02007b0c(target_021a0a6c + r * 12,
+        int r = GetSpriteShapeSizeIndex(0x18);
+        LoadPaletteFromBuffer(target_021a0a6c + r * 12,
                         target_021f04b8[W32(0x4475c)], 0);
         p[0x45bc1] = 1;
       }
@@ -240,7 +266,7 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
       W32(0x45bbc) = v;
       int a = v >> 12;
       int b = a / 8;
-      target_0200906c(target_021a0b34, 0, 0, 0x20, 0x18 - b, AT(0x44880), 0,
+      CopyTilemapRectangle(target_021a0b34, 0, 0, 0x20, 0x18 - b, AT(0x44880), 0,
                       b);
       G32(0x1e8) = a % 8;
       G32(0x1e4) = 0;
@@ -252,8 +278,8 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
       W32(0x45bbc) = v;
       int a = v >> 12;
       int b = a / 8;
-      target_02008ec0(target_021a0b34, 0, 0, b, 0x18, 0);
-      target_0200906c(target_021a0b34, b, 0, 0x20 - b, 0x18, AT(0x44880), 0,
+      FillTileRect_02008ec0(target_021a0b34, 0, 0, b, 0x18, 0);
+      CopyTilemapRectangle(target_021a0b34, b, 0, 0x20 - b, 0x18, AT(0x44880), 0,
                       0);
       G32(0x1e8) = 0;
       G32(0x1e4) = (-a) % 8;
@@ -261,29 +287,29 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
     break;
   case 1:
     if (t >= 0x1b9 && p[0x46304] == 0) {
-      target_02005ba4(AT(0x462fc), 0x243);
+      PlaySoundEffect(AT(0x462fc), 0x243);
       p[0x46304] = 1;
     }
     if (t >= 0x1c3)
-      target_0200aa6c(AT(0x44bd0), 7);
+      SetAnimationIfChanged(AT(0x44bd0), 7);
     else if (t >= 0x187)
-      target_0200aa6c(AT(0x44bd0), 6);
+      SetAnimationIfChanged(AT(0x44bd0), 6);
     if (t >= 0x1cd) {
       SHOW(0x453a8, 1);
-      target_0200aa6c(AT(0x45470), 8);
+      SetAnimationIfChanged(AT(0x45470), 8);
     }
     if (t >= 0x227) {
       SHOW(0x45968, 1);
-      target_0200aa6c(AT(0x45a30), 0x10);
+      SetAnimationIfChanged(AT(0x45a30), 0x10);
     }
     break;
   case 2:
     if (p[0x46305] == 0 && t >= 0x262) {
-      target_02005ba4(AT(0x462fc), 0x12b);
+      PlaySoundEffect(AT(0x462fc), 0x12b);
       p[0x46305] = 1;
     }
     if (p[0x46306] == 0 && t >= 0x2a3) {
-      target_02005ba4(AT(0x462fc), 0x12b);
+      PlaySoundEffect(AT(0x462fc), 0x12b);
       p[0x46306] = 1;
     }
     break;
@@ -368,8 +394,8 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
   }
 
   if (flag) {
-    int r = target_0200c3cc(target_021a2760, id);
-    target_020123a0(AT(0x45ad8), *(u32 *)AT(0x422f4), 0, 0x20, 5, 0, 0x10,
+    int r = GetMessageString(target_021a2760, id);
+    BuildTextGlyphs(AT(0x45ad8), *(u32 *)AT(0x422f4), 0, 0x20, 5, 0, 0x10,
                     0x20, 0x20, r, 0, AT(0x41218), 0xc, 2, 1);
     SHOW(0x45ad8, 1);
   }
@@ -378,22 +404,22 @@ extern "C" int ov024_021e9aec_usa_Function(u8 *p, int arg) {
     int d = t - 0x348;
     for (int i = 0; i < 15; i++) {
       if (d <= target_021efe58[i].a) {
-        target_021ef100(p, target_021efe58[i].b);
-        target_021ef200(p, target_021efe58[i].c);
-        target_021ef180(p, target_021efe58[i].d);
-        target_021ef2e0(p, target_021efe58[i].e);
-        target_021ef5f8(p, 1);
+        SelectPrimaryResource(p, target_021efe58[i].b);
+        SetPrimarySceneVariant(p, target_021efe58[i].c);
+        SelectLowerBackgroundLayer(p, target_021efe58[i].d);
+        UpdateLowerBackgroundLayer(p, target_021efe58[i].e);
+        UpdateSceneScrollOffset_021ef5f8(p, 1);
         break;
       }
     }
   } else {
     for (int i = 0; i < 14; i++) {
       if (t <= target_021efd40[i].a) {
-        target_021ef3c0(p, target_021efd40[i].b);
-        target_021ef4d0(p, target_021efd40[i].c);
+        SelectPrimaryEntry(p, target_021efd40[i].b);
+        LoadTileResourcePairMain(p, target_021efd40[i].c);
         if (t > 0x78)
-          target_021ef448(p, target_021efd40[i].d);
-        target_021ef564(p, target_021efd40[i].e);
+          SelectSecondaryEntry(p, target_021efd40[i].d);
+        LoadTileResourcePairSub(p, target_021efd40[i].e);
         break;
       }
     }

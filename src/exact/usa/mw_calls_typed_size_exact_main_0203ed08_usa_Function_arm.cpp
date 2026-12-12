@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleControlTouchHit main_0203ed08_usa_Function
+#define GetAbsoluteX target_0200eed4
+#define GetAbsoluteY target_0200eeec
+#define HitTestControlAtAbsolutePos target_0204037c
+#define PlaySoundEffect target_02005ba4
+#define PositionKeyboardKeyControl target_0203ff2c
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -11,27 +19,27 @@ struct Self {
 };
 
 extern "C" {
-s32 target_0200eed4(u8 *p);
-s32 target_0200eeec(u8 *p);
-s32 target_0204037c(Self *self, u8 *obj);
-void target_02005ba4(u8 *p, s32 v);
-void target_0203ff2c(Self *self, s32 idx);
+s32 GetAbsoluteX(u8 *p);
+s32 GetAbsoluteY(u8 *p);
+s32 HitTestControlAtAbsolutePos(Self *self, u8 *obj);
+void PlaySoundEffect(u8 *p, s32 v);
+void PositionKeyboardKeyControl(Self *self, s32 idx);
 }
 
-extern "C" void main_0203ed08_usa_Function(Self *self, u8 *obj)
+extern "C" void HandleControlTouchHit(Self *self, u8 *obj)
 {
     s32 old = self->sel;
     s32 x = 0;
     s32 y = 0;
     if (F(obj, u8 *, 8) != 0) {
-        x = target_0200eed4(F(obj, u8 *, 8));
-        y = target_0200eeec(F(obj, u8 *, 8));
+        x = GetAbsoluteX(F(obj, u8 *, 8));
+        y = GetAbsoluteY(F(obj, u8 *, 8));
     }
     F(obj, s16, 0x14) = -x;
     F(obj, s16, 0x16) = -y;
-    self->sel = target_0204037c(self, obj);
+    self->sel = HitTestControlAtAbsolutePos(self, obj);
     if (self->sel != old) {
-        target_02005ba4(self->sound, 0xea);
+        PlaySoundEffect(self->sound, 0xea);
     }
-    target_0203ff2c(self, self->sel);
+    PositionKeyboardKeyControl(self, self->sel);
 }

@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartNetworkSendBuffer main_020252b0_usa_ghidra_stack
+#define IsTransferReadyToSend target_02025148
+#define MemClearWrapper target_02020b8c
+#define BeginPendingOperation target_02025620
+#define ClearPendingOperationFlag_02025678 target_02025678
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,29 +63,29 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_02025148();
+extern s32 IsTransferReadyToSend();
 extern s32 target_02216c28();
-extern void target_02020b8c();
-extern void target_02025620();
-extern void target_02025678();
+extern void MemClearWrapper();
+extern void BeginPendingOperation();
+extern void ClearPendingOperationFlag_02025678();
 
-void main_020252b0_usa_ghidra_stack(undefined *arg0,int arg1,int arg2,uint arg3)
+void StartNetworkSendBuffer(undefined *arg0,int arg1,int arg2,uint arg3)
 
 {
   int iVar1;
   
   if (arg3 < 0x80) {
-    target_02020b8c(0x1a82);
+    MemClearWrapper(0x1a82);
   }
-  iVar1 = target_02025148(arg0);
+  iVar1 = IsTransferReadyToSend(arg0);
   if (iVar1 == 0 || arg1 == 0) {
     arg0[0xfc7] = 1;
     return;
   }
-  target_02025620(arg0);
+  BeginPendingOperation(arg0);
   iVar1 = target_02216c28(arg1,arg2,arg3);
   if (iVar1 == 0) {
-    target_02025678(arg0);
+    ClearPendingOperationFlag_02025678(arg0);
     return;
   }
   return;

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RequestSceneModeTransition ov015_021e0e1c_usa_refined
+#define RequestSceneMode target_02002298
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02002298_arg0 {
+struct Data_RequestSceneMode_arg0 {
     u8 padding_0[112];
     u32 field_70;
     u8 padding_74[45];
@@ -52,10 +56,10 @@ extern s32 target_021a2c70;
 extern s32 target_021a2c78;
 extern s32 target_021a2c80;
 extern s32 target_021a2cac;
-void target_02002298(struct Data_func_02002298_arg0 *, s32);
+void RequestSceneMode(struct Data_RequestSceneMode_arg0 *, s32);
 
-void ov015_021e0e1c_usa_refined(struct Data_func_ov015_021e0e1c_arg0 *arg0) {
-    target_02002298((struct Data_func_02002298_arg0 *) arg0->field_10, 0x13);
+void RequestSceneModeTransition(struct Data_func_ov015_021e0e1c_arg0 *arg0) {
+    RequestSceneMode((struct Data_RequestSceneMode_arg0 *) arg0->field_10, 0x13);
     target_021a2c44 = 0;
     target_020c0b70 = 0x78;
     target_021a2c54 = 0;

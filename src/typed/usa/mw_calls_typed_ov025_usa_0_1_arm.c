@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSceneTileResources ov025_021eb168_usa_typed
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadPaletteFromBuffer target_02007b0c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,17 +38,17 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02007eb0();
-extern unsigned int target_02007b0c();
+extern int GetSpriteShapeSizeIndex();
+extern unsigned int LoadPaletteFromBuffer();
 
-void  ov025_021eb168_usa_typed()
+void  LoadSceneTileResources()
 {
   int v0; 
   int v1; 
 
-  v0 = target_02007eb0(20);
-  target_02007b0c((char *)((void *)0x21A0A6Cu) + 12 * v0, ((void *)0x21F0B30u), 0);
-  v1 = target_02007eb0(36);
-  target_02007b0c((char *)((void *)0x21A0A6Cu) + 12 * v1, ((void *)0x21F0BACu), 0);
+  v0 = GetSpriteShapeSizeIndex(20);
+  LoadPaletteFromBuffer((char *)((void *)0x21A0A6Cu) + 12 * v0, ((void *)0x21F0B30u), 0);
+  v1 = GetSpriteShapeSizeIndex(36);
+  LoadPaletteFromBuffer((char *)((void *)0x21A0A6Cu) + 12 * v1, ((void *)0x21F0BACu), 0);
 }
 

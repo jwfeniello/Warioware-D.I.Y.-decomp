@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadBackgroundGraphicsFromHeader main_02008154_usa_input_switch
+#define FlushAndStartDmaCopy target_02002ac0
+#define GetGraphicsTileBase target_02008ac0
+#define GetHeaderU16_02 target_02090efc
+#define GetHeaderU16_04 target_02090f0c
+#define GetHeaderU16_12 target_02090f1c
+#define GetHeaderU16_14 target_02090f2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,15 +39,15 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_02002ac0();
+M2C_UNK FlushAndStartDmaCopy();
 extern M2C_UNK target_020c88a4;
-s32 target_02008ac0();
-s32 target_02090efc();
-s32 target_02090f0c();
-s32 target_02090f1c();
-s32 target_02090f2c();
+s32 GetGraphicsTileBase();
+s32 GetHeaderU16_02();
+s32 GetHeaderU16_04();
+s32 GetHeaderU16_12();
+s32 GetHeaderU16_14();
 
-void main_02008154_usa_input_switch(s32 arg0)
+void LoadBackgroundGraphicsFromHeader(s32 arg0)
 {
   s32 temp_r0;
   s32 temp_r0_2;
@@ -67,7 +76,7 @@ void main_02008154_usa_input_switch(s32 arg0)
     if (var_r4 & 4)
     {
       var_r5 = 0;
-      temp_r0 = target_02090efc();
+      temp_r0 = GetHeaderU16_02();
       switch (temp_r0)
       {
         case 0x30:
@@ -162,13 +171,13 @@ void main_02008154_usa_input_switch(s32 arg0)
 
       if (var_r5 != 0)
       {
-        target_02002ac0(&target_020c88a4, target_02008ac0(var_r4 & (~0x28)), 0, var_r5, 1);
+        FlushAndStartDmaCopy(&target_020c88a4, GetGraphicsTileBase(var_r4 & (~0x28)), 0, var_r5, 1);
       }
     }
     if (var_r4 & 8)
     {
       var_r5_2 = 0;
-      temp_r0_2 = target_02090f0c();
+      temp_r0_2 = GetHeaderU16_04();
       switch (temp_r0_2)
       {
         case 32:
@@ -206,7 +215,7 @@ void main_02008154_usa_input_switch(s32 arg0)
 
       if (var_r5_2 != 0)
       {
-        target_02002ac0(&target_020c88a4, target_02008ac0(var_r4 & (~0x24)), 0, var_r5_2, 1);
+        FlushAndStartDmaCopy(&target_020c88a4, GetGraphicsTileBase(var_r4 & (~0x24)), 0, var_r5_2, 1);
       }
     }
   }
@@ -217,7 +226,7 @@ void main_02008154_usa_input_switch(s32 arg0)
   if (var_r4 & 4)
   {
     var_r5_3 = 0;
-    temp_r0_3 = target_02090f1c();
+    temp_r0_3 = GetHeaderU16_12();
     switch (temp_r0_3)
     {
       case 0x0:
@@ -239,7 +248,7 @@ void main_02008154_usa_input_switch(s32 arg0)
 
     if (var_r5_3 != 0)
     {
-      target_02002ac0(&target_020c88a4, target_02008ac0(var_r4 & (~0x18)), 0, var_r5_3, 1);
+      FlushAndStartDmaCopy(&target_020c88a4, GetGraphicsTileBase(var_r4 & (~0x18)), 0, var_r5_3, 1);
     }
   }
   if (!(var_r4 & 8))
@@ -247,7 +256,7 @@ void main_02008154_usa_input_switch(s32 arg0)
     return;
   }
   var_r5_4 = 0;
-  temp_r0_4 = target_02090f2c();
+  temp_r0_4 = GetHeaderU16_14();
   switch (temp_r0_4)
   {
     case 0x0:
@@ -267,7 +276,7 @@ void main_02008154_usa_input_switch(s32 arg0)
   {
     return;
   }
-  target_02002ac0(&target_020c88a4, target_02008ac0(var_r4 & (~0x14)), 0, var_r5_4, 1);
+  FlushAndStartDmaCopy(&target_020c88a4, GetGraphicsTileBase(var_r4 & (~0x14)), 0, var_r5_4, 1);
 }
 
 

@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSampledValue main_02017f24_usa_UpdateSampledValue
+#define GetRingBufferEntry target_02018080
+/* NAMES END */
 typedef unsigned char u8;
 struct State {
   u8 value, pad[3];
@@ -6,9 +10,9 @@ struct State {
   char pad2[43], entries[32];
   unsigned capacity;
 };
-extern "C" u8 *target_02018080(void *, unsigned);
+extern "C" u8 *GetRingBufferEntry(void *, unsigned);
 
-extern "C" void main_02017f24_usa_UpdateSampledValue(State *s, unsigned count) {
+extern "C" void UpdateSampledValue(State *s, unsigned count) {
   unsigned values[32];
   unsigned old = s->count;
   unsigned empty = s->empty, reuse = s->reuse;
@@ -23,7 +27,7 @@ extern "C" void main_02017f24_usa_UpdateSampledValue(State *s, unsigned count) {
   }
   int present = 0;
   for (unsigned i = 0; i < count; ++i) {
-    values[i] = *target_02018080(s->entries, i);
+    values[i] = *GetRingBufferEntry(s->entries, i);
     if (values[i])
       ++present;
   }

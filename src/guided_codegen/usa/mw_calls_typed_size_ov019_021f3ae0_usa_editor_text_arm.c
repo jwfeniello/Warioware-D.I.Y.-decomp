@@ -1,4 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetRuleDescriptionMessage ov019_021f3ae0_usa_editor_text
+#define GetMessageString target_0200c3cc
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_021e389c target_021e389c
+#define ReadSignedRuleBits target_0202d6f8
+#define InitCanvasSurface target_01ff82f0
+#define FillBufferRange target_01ff8398
+#define CopyClampedBufferRange target_01ff8488
+#define InitTextStringBuffer target_0200c034
+#define FreeTextStringBuffer target_0200c05c
+#define SetControlVisibility target_0200ea20
+#define WriteRuleBits target_0202d610
+#define CountActiveRuleEntries target_0202de40
+#define SetRect_0203734c target_0203734c
+#define DrawTextDefaultFont target_0208b098
+#define CountActiveRuleEntries_0202dde8 target_0202dde8
+#define CountPackedEntries target_0202de9c
+#define DrawCommandDescription target_021f4abc
+#define DrawRuleParameterText target_021f668c
+#define IsEditorModeAvailable target_02206698
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,33 +52,33 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK * target_0200c3cc();
-M2C_UNK target_01ff82f0();
-M2C_UNK target_01ff8398();
-M2C_UNK target_01ff8488();
-M2C_UNK target_0200c034();
-M2C_UNK target_0200c05c();
-M2C_UNK target_0200ea20();
-M2C_UNK target_0202d610();
-M2C_UNK target_0202de40();
-M2C_UNK target_0203734c();
-M2C_UNK target_0208b098();
+M2C_UNK * GetMessageString();
+M2C_UNK InitCanvasSurface();
+M2C_UNK FillBufferRange();
+M2C_UNK CopyClampedBufferRange();
+M2C_UNK InitTextStringBuffer();
+M2C_UNK FreeTextStringBuffer();
+M2C_UNK SetControlVisibility();
+M2C_UNK WriteRuleBits();
+M2C_UNK CountActiveRuleEntries();
+M2C_UNK SetRect_0203734c();
+M2C_UNK DrawTextDefaultFont();
 extern M2C_UNK target_021a0a50;
 extern M2C_UNK target_021a2760;
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_0220f360;
 extern s32 target_021cb850;
-s32 target_0202d690();
-s32 target_0202d6f8();
-s32 target_0202dde8();
-s32 target_0202de9c();
+s32 ReadRuleBits();
+s32 ReadSignedRuleBits();
+s32 CountActiveRuleEntries_0202dde8();
+s32 CountPackedEntries();
 s32 target_021f3fd4();
-s32 target_021f4abc();
-s32 target_021f668c();
-s32 target_02206698();
-u32 target_021e389c();
+s32 DrawCommandDescription();
+s32 DrawRuleParameterText();
+s32 IsEditorModeAvailable();
+u32 ClampUnsigned_021e389c();
 
-M2C_UNK * ov019_021f3ae0_usa_editor_text(void *menu, void *arg1, void *arg2) {
+M2C_UNK * GetRuleDescriptionMessage(void *menu, void *arg1, void *arg2) {
     s32 temp_r0_7;
     u32 temp_r0;
     u32 temp_r0_10;
@@ -68,78 +90,78 @@ M2C_UNK * ov019_021f3ae0_usa_editor_text(void *menu, void *arg1, void *arg2) {
     u32 temp_r0_8;
     u32 temp_r0_9;
 
-    temp_r0 = target_021e389c(target_0202d690(arg1, 0, 4), 0, 7);
+    temp_r0 = ClampUnsigned_021e389c(ReadRuleBits(arg1, 0, 4), 0, 7);
     switch (temp_r0) {
 case 1: 
-        temp_r0_2 = target_021e389c(target_0202d690(arg1, 4, 2), 0, 2);
+        temp_r0_2 = ClampUnsigned_021e389c(ReadRuleBits(arg1, 4, 2), 0, 2);
         switch (temp_r0_2) {
         case 0:
-            return target_0200c3cc(&target_021a2760, arg2 + 0x14019B);
+            return GetMessageString(&target_021a2760, arg2 + 0x14019B);
         case 1:
-            return target_0200c3cc(&target_021a2760, arg2 + 0x14019D);
+            return GetMessageString(&target_021a2760, arg2 + 0x14019D);
         default:
-            return target_0200c3cc(&target_021a2760, arg2 + 0x14019F);
+            return GetMessageString(&target_021a2760, arg2 + 0x14019F);
         }
         break;
     case 2: 
-        temp_r0_3 = target_021e389c(target_0202d690(arg1, 4, 8), 0, 2);
+        temp_r0_3 = ClampUnsigned_021e389c(ReadRuleBits(arg1, 4, 8), 0, 2);
         switch (temp_r0_3) {
         case 0:
-            if (target_0202d6f8(arg1, 0xC, 8) != 0x41) {
-                return target_0200c3cc(&target_021a2760, arg2 + 0x140192);
+            if (ReadSignedRuleBits(arg1, 0xC, 8) != 0x41) {
+                return GetMessageString(&target_021a2760, arg2 + 0x140192);
             }
-            return target_0200c3cc(&target_021a2760, 0x140197);
+            return GetMessageString(&target_021a2760, 0x140197);
         case 1:
-            if (target_0202d6f8(arg1, 0xC, 8) != 0x41) {
-                return target_0200c3cc(&target_021a2760, arg2 + 0x140194);
+            if (ReadSignedRuleBits(arg1, 0xC, 8) != 0x41) {
+                return GetMessageString(&target_021a2760, arg2 + 0x140194);
             }
-            return target_0200c3cc(&target_021a2760, 0x140198);
+            return GetMessageString(&target_021a2760, 0x140198);
         default:
-            return target_0200c3cc(&target_021a2760, 0x140196);
+            return GetMessageString(&target_021a2760, 0x140196);
         }
         break;
     case 3: 
-        temp_r0_4 = target_021e389c(target_0202d690(arg1, 4, 2), 0, 2);
+        temp_r0_4 = ClampUnsigned_021e389c(ReadRuleBits(arg1, 4, 2), 0, 2);
         switch (temp_r0_4) {
         case 0:
-            temp_r0_5 = target_021e389c(target_0202d690(arg1, 0x32, 2), 0, 2);
+            temp_r0_5 = ClampUnsigned_021e389c(ReadRuleBits(arg1, 0x32, 2), 0, 2);
             switch (temp_r0_5) {
             case 0:
-                return target_0200c3cc(&target_021a2760, arg2 + 0x140158);
+                return GetMessageString(&target_021a2760, arg2 + 0x140158);
             case 1:
-                return target_0200c3cc(&target_021a2760, arg2 + 0x14015A);
+                return GetMessageString(&target_021a2760, arg2 + 0x14015A);
             default:
-                return target_0200c3cc(&target_021a2760, arg2 + 0x140158);
+                return GetMessageString(&target_021a2760, arg2 + 0x140158);
             }
             break;
         case 1:
-            temp_r0_6 = target_021e389c(target_0202d690(arg1, 0x32, 2), 0, 2);
+            temp_r0_6 = ClampUnsigned_021e389c(ReadRuleBits(arg1, 0x32, 2), 0, 2);
             switch (temp_r0_6) {
             case 0:
-                return target_0200c3cc(&target_021a2760, arg2 + 0x14015C);
+                return GetMessageString(&target_021a2760, arg2 + 0x14015C);
             case 1:
-                return target_0200c3cc(&target_021a2760, arg2 + 0x14015E);
+                return GetMessageString(&target_021a2760, arg2 + 0x14015E);
             default:
-                return target_0200c3cc(&target_021a2760, arg2 + 0x14015C);
+                return GetMessageString(&target_021a2760, arg2 + 0x14015C);
             }
             break;
         default:
-            return target_0200c3cc(&target_021a2760, arg2 + 0x140160);
+            return GetMessageString(&target_021a2760, arg2 + 0x140160);
         }
         break;
     case 4: 
-        temp_r0_7 = (s32) target_021e389c(target_0202d690(arg1, 0xC, 4), 0, 0xF);
+        temp_r0_7 = (s32) ClampUnsigned_021e389c(ReadRuleBits(arg1, 0xC, 4), 0, 0xF);
         if ((temp_r0_7 >= 0) && (temp_r0_7 < 0xF)) {
-            temp_r0_8 = target_021e389c(target_0202d690(arg1, 0x10, 8), 0, 4);
+            temp_r0_8 = ClampUnsigned_021e389c(ReadRuleBits(arg1, 0x10, 8), 0, 4);
             switch (temp_r0_8) {
             case 0:
-                return target_0200c3cc(&target_021a2760, arg2 + 0x140182);
+                return GetMessageString(&target_021a2760, arg2 + 0x140182);
             case 1:
-                return target_0200c3cc(&target_021a2760, arg2 + 0x140184);
+                return GetMessageString(&target_021a2760, arg2 + 0x140184);
             case 2:
-                return target_0200c3cc(&target_021a2760, arg2 + 0x140186);
+                return GetMessageString(&target_021a2760, arg2 + 0x140186);
             case 3:
-                return target_0200c3cc(&target_021a2760, arg2 + 0x140188);
+                return GetMessageString(&target_021a2760, arg2 + 0x140188);
             default:
                 return &target_0220f360;
             }
@@ -148,33 +170,33 @@ case 1:
         }
         break;
     case 5: 
-        temp_r0_9 = target_021e389c(target_0202d690(arg1, 4, 8), 0, 2);
+        temp_r0_9 = ClampUnsigned_021e389c(ReadRuleBits(arg1, 4, 8), 0, 2);
         switch (temp_r0_9) {
         case 0:
-            return target_0200c3cc(&target_021a2760, arg2 + 0x140151);
+            return GetMessageString(&target_021a2760, arg2 + 0x140151);
         case 1:
-            return target_0200c3cc(&target_021a2760, arg2 + 0x140154);
+            return GetMessageString(&target_021a2760, arg2 + 0x140154);
         default:
-            return target_0200c3cc(&target_021a2760, arg2 + 0x140153);
+            return GetMessageString(&target_021a2760, arg2 + 0x140153);
         }
         break;
     case 6: 
-        temp_r0_10 = target_021e389c(target_0202d690(arg1, 4, 8), 0, 6);
+        temp_r0_10 = ClampUnsigned_021e389c(ReadRuleBits(arg1, 4, 8), 0, 6);
         switch (temp_r0_10) {
 case 0: 
-            return target_0200c3cc(&target_021a2760, arg2 + 0x140167);
+            return GetMessageString(&target_021a2760, arg2 + 0x140167);
         case 1: 
-            return target_0200c3cc(&target_021a2760, arg2 + 0x140169);
+            return GetMessageString(&target_021a2760, arg2 + 0x140169);
         case 2: 
-            return target_0200c3cc(&target_021a2760, arg2 + 0x14016B);
+            return GetMessageString(&target_021a2760, arg2 + 0x14016B);
         case 3: 
-            return target_0200c3cc(&target_021a2760, arg2 + 0x14016D);
+            return GetMessageString(&target_021a2760, arg2 + 0x14016D);
         case 4: 
-            return target_0200c3cc(&target_021a2760, arg2 + 0x14016F);
+            return GetMessageString(&target_021a2760, arg2 + 0x14016F);
         case 5: 
-            return target_0200c3cc(&target_021a2760, arg2 + 0x140171);
+            return GetMessageString(&target_021a2760, arg2 + 0x140171);
         default: 
-            return target_0200c3cc(&target_021a2760, 0x140173);
+            return GetMessageString(&target_021a2760, 0x140173);
         }
         break;
     case 7: 

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AccumulateTimerSample main_020013c4_usa_cppvirtual
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -62,7 +65,7 @@ struct DispatchSlot4 {
 };
 
 
-extern "C" void main_020013c4_usa_cppvirtual(undefined *arg0,int arg1)
+extern "C" void AccumulateTimerSample(undefined *arg0,int arg1)
 
 {
   if (arg0[0x14] == '\0') {

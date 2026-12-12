@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetMicrogameObjectTimers main_02033850_usa_m2c_consensus_access_sweep_sp2p4_calls_s
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,9 +35,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_020c94f4;
-void target_0200ea20();
+void SetControlVisibility();
 
-void main_02033850_usa_m2c_consensus_access_sweep_sp2p4_calls_s(s32 arg0) {
+void ResetMicrogameObjectTimers(s32 arg0) {
     s32 temp_r3;
     s32 var_ip;
     void *temp_r0;
@@ -49,6 +53,6 @@ void main_02033850_usa_m2c_consensus_access_sweep_sp2p4_calls_s(s32 arg0) {
     if (temp_r0 == NULL) {
         return;
     }
-    target_0200ea20(temp_r0, 0);
+    SetControlVisibility(temp_r0, 0);
 }
 

@@ -1,7 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BuildRecordBankPlaylist ov007_021e39ac_usa_BuildRecordBankPlaylist
+#define SizeRecordListScrollThumb target_021e3b00
+/* NAMES END */
 typedef unsigned char u8;
-extern "C" void target_021e3b00(void *);
+extern "C" void SizeRecordListScrollThumb(void *);
 
-extern "C" void ov007_021e39ac_usa_BuildRecordBankPlaylist(u8 *s, int group) {
+extern "C" void BuildRecordBankPlaylist(u8 *s, int group) {
   *(int *)(s + 0x11384) = 0;
   if (group == 0) {
     for (int order = 0; order < 10; order++) {
@@ -31,5 +35,5 @@ extern "C" void ov007_021e39ac_usa_BuildRecordBankPlaylist(u8 *s, int group) {
   *(int *)(s + 0x11938) = (*(int *)(s + 0x11384) - 5) * 16;
   if (*(int *)(s + 0x11938) < 0)
     *(int *)(s + 0x11938) = 0;
-  target_021e3b00(s);
+  SizeRecordListScrollThumb(s);
 }

@@ -1,17 +1,25 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateAveragedSceneMeter ov006_021e0174_usa_UpdateAveragedSceneMeter
+#define ShowControlWithParams target_02012198
+#define SetSoundModeBySetting target_020060b8
+#define StopSoundStreamIfActive target_020183dc
+#define CallResetPitchDetector target_02017b9c
+#define ActivateButtonAndPlaySound target_02037bd4
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern MemberCallbackRecord target_021e17a0[];
 extern u8 target_020ca010[], target_021a2d5f[], target_021a2d4c[],
     target_021a4d24[];
-void target_02012198(u8 *, int, int, int, int), target_020060b8(u8 *, int),
-    target_020183dc(u8 *), target_02017b9c(u8 *);
+void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *, int),
+    StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
 }
 struct Meter {
   u8 before[0x11bc0];
   int history[8];
 };
 
-extern "C" void ov006_021e0174_usa_UpdateAveragedSceneMeter(u8 *s) {
+extern "C" void UpdateAveragedSceneMeter(u8 *s) {
   for (int i = 7; i > 0; i--) {
     *(int *)(s + i * 4 + 0x11bc0) = ((int *)(s + i * 4 + 0x11bc0))[-1];
   }
@@ -36,5 +44,5 @@ extern "C" void ov006_021e0174_usa_UpdateAveragedSceneMeter(u8 *s) {
     level = 1;
   else
     level = 0;
-  target_02037bd4(s, s + 0x3f88, 0, level, 0);
+  ActivateButtonAndPlaySound(s, s + 0x3f88, 0, level, 0);
 }

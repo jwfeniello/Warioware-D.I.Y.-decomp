@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define __sinit_ov001_021e0470 ov001_021e0470_usa_InitializeEventTables
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord Callback;
 extern "C" {
@@ -6,7 +9,7 @@ extern Callback target_021e0994[];
 extern Callback target_021e0c94[];
 }
 
-extern "C" void ov001_021e0470_usa_InitializeEventTables() {
+extern "C" void __sinit_ov001_021e0470() {
   Callback action0 = target_021e0580[5];
   action0.encodedThisAdjustment += -112;
   target_021e0994[3] = action0;

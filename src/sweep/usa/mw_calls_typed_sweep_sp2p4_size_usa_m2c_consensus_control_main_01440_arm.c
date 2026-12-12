@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetSceneRecordSlots main_020308a0_usa_m2c_consensus_control_sweep_sp2p4_indexed_0_0_do_s
+#define ClearBackgroundBuffer target_0202ea58
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,13 +34,13 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_0202ea58(void *);
+s32 ClearBackgroundBuffer(void *);
 
-void main_020308a0_usa_m2c_consensus_control_sweep_sp2p4_indexed_0_0_do_s(void *arg0) {
+void ResetSceneRecordSlots(void *arg0) {
     s32 var_r2;
     void *temp_r0;
 
-    target_0202ea58(arg0);
+    ClearBackgroundBuffer(arg0);
     var_r2 = 0;
     M2C_FIELD(arg0, s8 *, 0xBA71) = 0;
     do {

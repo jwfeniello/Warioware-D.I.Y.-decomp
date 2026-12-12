@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceWidgetMotion main_02011a18_usa_AdvanceWidgetMotion
+#define SetWidgetSpritePriority target_0200a90c
+#define AdvanceComponentTimeIfActive target_0200df2c
+/* NAMES END */
 typedef long long Wide;
 struct MotionWidget {
   char prefix[0x14];
@@ -10,10 +15,10 @@ struct MotionWidget {
 };
 extern "C" {
 extern const short target_020ba9c0[];
-void target_0200a90c(void *), target_0200df2c(MotionWidget *, int);
+void SetWidgetSpritePriority(void *), AdvanceComponentTimeIfActive(MotionWidget *, int);
 }
 
-extern "C" void main_02011a18_usa_AdvanceWidgetMotion(MotionWidget *w, int dt) {
+extern "C" void AdvanceWidgetMotion(MotionWidget *w, int dt) {
   w->angularSpeed += (Wide)dt * w->angularAcceleration / 4096;
   w->angle += (Wide)dt * w->angularSpeed / 4096;
   w->speed += (Wide)dt * w->acceleration / 4096;
@@ -25,6 +30,6 @@ extern "C" void main_02011a18_usa_AdvanceWidgetMotion(MotionWidget *w, int dt) {
   w->screenX = w->x >> 12;
   w->screenY = w->y >> 12;
   w->rotation = heading;
-  target_0200a90c(w->graphics);
-  target_0200df2c(w, dt);
+  SetWidgetSpritePriority(w->graphics);
+  AdvanceComponentTimeIfActive(w, dt);
 }

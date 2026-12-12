@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReleaseWidgetBuffers main_0203b2e8_usa_cppvirtual
+#define FreeHeapLocked target_0200274c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -74,20 +78,20 @@ struct DispatchSlot18 {
     virtual void method_17();
     virtual int method_18(...);
 };
-extern "C" void target_0200274c(...);
+extern "C" void FreeHeapLocked(...);
 
-extern "C" void main_0203b2e8_usa_cppvirtual(undefined *arg0)
+extern "C" void ReleaseWidgetBuffers(undefined *arg0)
 
 {
   ((DispatchSlot18 *)(arg0))->method_18();
   if (*(int *)(arg0 + 0xd8) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0xd8) = 0;
   }
   if (*(int *)(arg0 + 0xdc) == 0) {
     return;
   }
-  target_0200274c();
+  FreeHeapLocked();
   *(undefined4 *)(arg0 + 0xdc) = 0;
   return;
 }

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshMenuEntryAndChildren ov002_021ea6d4_usa_typed
+#define SeekControlAnimationToEnd target_0200e360
+#define GetEntryAt target_0201168c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,19 +38,19 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern unsigned int target_0200e360();
-extern void * target_0201168c();
+extern unsigned int SeekControlAnimationToEnd();
+extern void * GetEntryAt();
 
-void  ov002_021ea6d4_usa_typed(void *a1, int a2)
+void  RefreshMenuEntryAndChildren(void *a1, int a2)
 {
   unsigned int i; 
   void *v4; 
 
-  target_0200e360((void *)a2);
+  SeekControlAnimationToEnd((void *)a2);
   for ( i = 0; i < *(u32 *)(a2 + 204); ++i )
   {
-    v4 = target_0201168c((void *)a2, i);
-    target_0200e360(v4);
+    v4 = GetEntryAt((void *)a2, i);
+    SeekControlAnimationToEnd(v4);
   }
 }
 

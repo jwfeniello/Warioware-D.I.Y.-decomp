@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTilemapCell main_020094f0_usa_cache_types
+#define GetTilemapCellAddress target_020099ec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,21 +33,21 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_020094f0_arg0 {
+struct Data_SetTilemapCell_arg0 {
     u8 padding_0[14];
     u16 field_e;
 };
-struct Data_func_020099ec_arg0 {
+struct Data_GetTilemapCellAddress_arg0 {
     u8 padding_0[10];
     u16 field_a;
 };
-u16 * target_020099ec(struct Data_func_020099ec_arg0 *, u32, s32);
+u16 * GetTilemapCellAddress(struct Data_GetTilemapCellAddress_arg0 *, u32, s32);
 
-void main_020094f0_usa_cache_types(struct Data_func_020094f0_arg0 *arg0, u16 arg1, s32 arg2, s32 arg3)
+void SetTilemapCell(struct Data_SetTilemapCell_arg0 *arg0, u16 arg1, s32 arg2, s32 arg3)
 {
   u16 *temp_r0;
   s32 var_r1;
-  temp_r0 = target_020099ec((struct Data_func_020099ec_arg0 *) arg0, (u32) arg1, arg2);
+  temp_r0 = GetTilemapCellAddress((struct Data_GetTilemapCellAddress_arg0 *) arg0, (u32) arg1, arg2);
   if (arg0->field_e == 1)
   {
     var_r1 = 1;

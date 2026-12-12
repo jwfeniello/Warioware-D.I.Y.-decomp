@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReleaseSceneResources_021df3d4 ov006_021df3d4_usa_cppvirtual
+#define FreeHeapLocked target_0200274c
+#define ReleaseTileBuffer target_02008dec
+#define ReleaseImageBuffer target_01ff8364
+#define FreeResourceSlot target_0200c390
+#define OpenFileOrPanic target_02018384
+#define DestroySceneWidgetResources target_02035ad4
+#define ReleaseWidgetBuffers target_0203b2e8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -66,33 +76,33 @@ struct DispatchSlot9 {
     virtual int method_9(...);
 };
 extern "C" u8 target_021a2760[];
-extern "C" void target_01ff8364(...);
-extern "C" void target_0200274c(...);
-extern "C" void target_02008dec(...);
-extern "C" void target_0200c390(...);
-extern "C" void target_02018384(...);
-extern "C" void target_02035ad4(...);
-extern "C" void target_0203b2e8(...);
+extern "C" void ReleaseImageBuffer(...);
+extern "C" void FreeHeapLocked(...);
+extern "C" void ReleaseTileBuffer(...);
+extern "C" void FreeResourceSlot(...);
+extern "C" void OpenFileOrPanic(...);
+extern "C" void DestroySceneWidgetResources(...);
+extern "C" void ReleaseWidgetBuffers(...);
 
-extern "C" void ov006_021df3d4_usa_cppvirtual(undefined *arg0)
+extern "C" void ReleaseSceneResources_021df3d4(undefined *arg0)
 
 {
-  target_02035ad4();
-  target_01ff8364(arg0 + 0x24d8);
-  target_02008dec(arg0 + 0x2500);
-  target_02008dec(arg0 + 0x2514);
+  DestroySceneWidgetResources();
+  ReleaseImageBuffer(arg0 + 0x24d8);
+  ReleaseTileBuffer(arg0 + 0x2500);
+  ReleaseTileBuffer(arg0 + 0x2514);
   ((DispatchSlot9 *)((arg0 + 0x38)))->method_9();
   if (*(int *)(arg0 + 0x24c8) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x24c8) = 0;
   }
   if (*(int *)(arg0 + 0x24cc) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x24cc) = 0;
   }
-  target_0203b2e8(arg0 + 0x5514);
-  target_02018384(arg0 + 0x10b88);
-  target_0200c390((undefined *)((u32)target_021a2760),0x18);
+  ReleaseWidgetBuffers(arg0 + 0x5514);
+  OpenFileOrPanic(arg0 + 0x10b88);
+  FreeResourceSlot((undefined *)((u32)target_021a2760),0x18);
   return;
 }
 

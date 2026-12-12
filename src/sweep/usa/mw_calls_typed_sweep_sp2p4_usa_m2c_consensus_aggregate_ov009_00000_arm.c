@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ActivateControlResetMotionC ov009_021df8e0_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ActivateControlResetMotionD ov009_021dfa98_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ActivateButtonAndPlaySound target_02037bd4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,17 +43,17 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-void target_02037bd4(void *, void *, u8, s32, s32);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 
-void ov009_021df8e0_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0, void *arg1) {
-    target_02037bd4(arg0, arg1, 0U, 0, 0);
+void ActivateControlResetMotionC(void *arg0, void *arg1) {
+    ActivateButtonAndPlaySound(arg0, arg1, 0U, 0, 0);
     M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0x7c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }
 
-void ov009_021dfa98_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0, void *arg1) {
-    target_02037bd4(arg0, arg1, 0U, 0, 0);
+void ActivateControlResetMotionD(void *arg0, void *arg1) {
+    ActivateButtonAndPlaySound(arg0, arg1, 0U, 0, 0);
     M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0x7c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);

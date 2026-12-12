@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferLocalClock ov005_02201128_usa_UpdateTransferLocalClock
+#define DaysInTransferMonth target_021de52c
+#define GetTransferContext_020263b8 target_020263b8
+#define Transfer_GetByte31A9 target_0202648c
+/* NAMES END */
 typedef unsigned U;
 struct Date {
   U year, month, day, weekday;
@@ -12,12 +18,12 @@ struct Transfer {
 };
 extern "C" {
 extern Transfer *target_021a2b90;
-int target_020263b8(), target_0202648c(int), target_02216590(Date *, Time *),
-    target_021de52c(int, int);
+int GetTransferContext_020263b8(), Transfer_GetByte31A9(int), target_02216590(Date *, Time *),
+    DaysInTransferMonth(int, int);
 }
 
-extern "C" void ov005_02201128_usa_UpdateTransferLocalClock() {
-  if (target_0202648c(target_020263b8())) {
+extern "C" void UpdateTransferLocalClock() {
+  if (Transfer_GetByte31A9(GetTransferContext_020263b8())) {
     Date date;
     Time time;
     if (target_02216590(&date, &time)) {
@@ -43,7 +49,7 @@ extern "C" void ov005_02201128_usa_UpdateTransferLocalClock() {
         hour -= 24;
         target_021a2b90->date.day++;
         if (target_021a2b90->date.day >
-            (U)target_021de52c(target_021a2b90->date.year + 2000,
+            (U)DaysInTransferMonth(target_021a2b90->date.year + 2000,
                                target_021a2b90->date.month)) {
           target_021a2b90->date.day = 1;
           ++target_021a2b90->date.month;
@@ -63,7 +69,7 @@ extern "C" void ov005_02201128_usa_UpdateTransferLocalClock() {
             if (target_021a2b90->date.year)
               target_021a2b90->date.year--;
           }
-          target_021a2b90->date.day = target_021de52c(
+          target_021a2b90->date.day = DaysInTransferMonth(
               target_021a2b90->date.year + 2000, target_021a2b90->date.month);
         }
       }

@@ -1,4 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyObjectFrameTilesToCanvas main_0202cf38_usa_m2c_sweep_sp2p4_frame_38_s
+#define CopyObjectFrameTileRegion main_0202cfec_usa_m2c_sweep_sp2p4_frame_30_s
+#define ConstructImageBuffer target_01ff81c4
+#define DestructImageBuffer target_01ff81fc
+#define InitCanvasSurface target_01ff82f0
+#define ReadPackedTileRegion target_01ff8ab0
+#define WritePackedTileRegion target_01ff8bc4
+#define GetObjectAnimationByte target_02030fec
+#define GetObjectFrameTiles_02031498 target_02031498
+#define FillTileRect target_01ff842c
+#define CopySurfacePixelRegion target_01ff84c8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,17 +38,17 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_01ff81c4();
-M2C_UNK target_01ff81fc();
-M2C_UNK target_01ff82f0();
-M2C_UNK target_01ff842c();
-M2C_UNK target_01ff84c8();
-M2C_UNK target_01ff8ab0();
-M2C_UNK target_01ff8bc4();
-s32 target_02030fec();
-s32 target_02031498();
+M2C_UNK ConstructImageBuffer();
+M2C_UNK DestructImageBuffer();
+M2C_UNK InitCanvasSurface();
+M2C_UNK FillTileRect();
+M2C_UNK CopySurfacePixelRegion();
+M2C_UNK ReadPackedTileRegion();
+M2C_UNK WritePackedTileRegion();
+s32 GetObjectAnimationByte();
+s32 GetObjectFrameTiles_02031498();
 
-void main_0202cf38_usa_m2c_sweep_sp2p4_frame_38_s(s32 arg0, void *arg1, s32 arg2, M2C_UNK arg3, s32 arg4, s32 arg5, s32 arg6) {
+void CopyObjectFrameTilesToCanvas(s32 arg0, void *arg1, s32 arg2, M2C_UNK arg3, s32 arg4, s32 arg5, s32 arg6) {
     struct {
         M2C_UNK sp10;
         u8 pad_14[36];
@@ -44,19 +57,19 @@ void main_0202cf38_usa_m2c_sweep_sp2p4_frame_38_s(s32 arg0, void *arg1, s32 arg2
     s32 temp_r0;
     s32 temp_r6;
 
-    temp_r6 = (target_02030fec(arg0, arg2) + 1) * 2;
-    temp_r0 = target_02031498(arg0, arg2, arg3, arg4);
+    temp_r6 = (GetObjectAnimationByte(arg0, arg2) + 1) * 2;
+    temp_r0 = GetObjectFrameTiles_02031498(arg0, arg2, arg3, arg4);
     if (temp_r0 != 0) {
-        target_01ff81c4(&frame.sp10);
-        target_01ff82f0(&frame.sp10, temp_r6, temp_r6);
-        target_01ff8bc4(&frame.sp10, temp_r0);
-        target_01ff84c8(&frame.sp10, arg5, arg6, M2C_FIELD(arg1, s32 *, 0xC) * 8, M2C_FIELD(arg1, s32 *, 0x10) * 8, arg1, 0, 0);
-        target_01ff8ab0(&frame.sp10, temp_r0);
-        target_01ff81fc(&frame.sp10);
+        ConstructImageBuffer(&frame.sp10);
+        InitCanvasSurface(&frame.sp10, temp_r6, temp_r6);
+        WritePackedTileRegion(&frame.sp10, temp_r0);
+        CopySurfacePixelRegion(&frame.sp10, arg5, arg6, M2C_FIELD(arg1, s32 *, 0xC) * 8, M2C_FIELD(arg1, s32 *, 0x10) * 8, arg1, 0, 0);
+        ReadPackedTileRegion(&frame.sp10, temp_r0);
+        DestructImageBuffer(&frame.sp10);
     }
 }
 
-void main_0202cfec_usa_m2c_sweep_sp2p4_frame_30_s(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+void CopyObjectFrameTileRegion(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     struct {
         M2C_UNK sp8;
         u8 pad_c[36];
@@ -65,15 +78,15 @@ void main_0202cfec_usa_m2c_sweep_sp2p4_frame_30_s(s32 arg0, s32 arg1, M2C_UNK ar
     s32 temp_r0;
     s32 temp_r5;
 
-    temp_r5 = (target_02030fec() + 1) * 2;
-    temp_r0 = target_02031498(arg0, arg1, arg2, arg3);
+    temp_r5 = (GetObjectAnimationByte() + 1) * 2;
+    temp_r0 = GetObjectFrameTiles_02031498(arg0, arg1, arg2, arg3);
     if (temp_r0 != 0) {
-        target_01ff81c4(&frame.sp8);
-        target_01ff82f0(&frame.sp8, temp_r5, temp_r5);
-        target_01ff8bc4(&frame.sp8, temp_r0);
-        target_01ff842c(&frame.sp8, arg4, arg5, arg6, arg7, 0);
-        target_01ff8ab0(&frame.sp8, temp_r0);
-        target_01ff81fc(&frame.sp8);
+        ConstructImageBuffer(&frame.sp8);
+        InitCanvasSurface(&frame.sp8, temp_r5, temp_r5);
+        WritePackedTileRegion(&frame.sp8, temp_r0);
+        FillTileRect(&frame.sp8, arg4, arg5, arg6, arg7, 0);
+        ReadPackedTileRegion(&frame.sp8, temp_r0);
+        DestructImageBuffer(&frame.sp8);
     }
 }
 

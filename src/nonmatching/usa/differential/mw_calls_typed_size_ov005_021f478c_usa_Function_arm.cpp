@@ -1,3 +1,26 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetControlVisibility target_0200ea20
+#define DecodeClampedDate target_021eff84
+#define _s32_div_f target_020b3f68
+#define CopyTransferThreeCharCode target_021deb70
+#define GetMessageString target_0200c3cc
+#define CopyNumberSeparatorString target_021debb4
+#define IsTransferEntryRecent target_021efa98
+#define GetTransferColumn0A24 target_021f0a24
+#define GetTransferColumn0B84 target_021f0b84
+#define DrawSceneText_02201974 target_02201974
+#define IsTransferWidgetInactive target_02202b90
+#define IsTransferRecordScrolling target_021f2d08
+#define ParseTransferDate target_021de888
+#define SetupBgWithResource target_02008fc8
+#define GetTransferRecordSlotAtOffset target_021f5b68
+#define GetTransferRecordData target_021f5bb4
+#define GetTransferRecordByte target_021f5c58
+#define ClampKeyboardValues target_0203d36c
+#define GetTransferRecordActionValue target_021f5cd0
+#define SetSpriteAnimationIndex target_0200aa2c
+#define QueueCanvasToVramDmaCopy target_01ff87fc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -6,27 +29,27 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned long long u64;
 
-extern "C" s32 target_02202b90(u8 *self);
-extern "C" s32 target_021f2d08(u8 *self);
-extern "C" void target_021de888(s32 *a, s32 *b, s32 *c, u8 *entry);
-extern "C" s32 target_021efa98(u8 *self, s32 a, s32 b, s32 c);
-extern "C" void target_0200ea20(u8 *obj, s32 visible);
-extern "C" u8 *target_0200c3cc(void *obj, s32 id);
-extern "C" void target_02008fc8(void *obj, s32 a, u8 *tex, s32 b, s32 c);
-extern "C" s32 target_021f5b68(u8 *self, s32 index);
-extern "C" u8 *target_021f5bb4(u8 *self, s32 id);
-extern "C" s32 target_021f5c58(u8 *self, s32 id);
-extern "C" void target_0203d36c(u8 *obj, u8 *item, s32 zero);
-extern "C" s32 target_021f5cd0(u8 *self, s32 id);
-extern "C" u8 *target_021f0a24(u8 *self, s32 id);
-extern "C" u8 *target_021f0b84(u8 *self, s32 id);
-extern "C" void target_021eff84(u8 *self, s32 *a, s32 *b, s32 *c, u8 *entry);
-extern "C" void target_0200aa2c(u8 *obj, s32 anim);
-extern "C" void target_02201974(u8 *self, u8 *text, s32 x, s32 y, s32 a, s32 b);
-extern "C" u64 target_020b3f68(s32 num, s32 den);
-extern "C" void target_021deb70(u8 *buf, s32 digit);
-extern "C" void target_021debb4(u8 *buf);
-extern "C" void target_01ff87fc(u8 *obj, s32 a, s32 b, s32 c, s32 d);
+extern "C" s32 IsTransferWidgetInactive(u8 *self);
+extern "C" s32 IsTransferRecordScrolling(u8 *self);
+extern "C" void ParseTransferDate(s32 *a, s32 *b, s32 *c, u8 *entry);
+extern "C" s32 IsTransferEntryRecent(u8 *self, s32 a, s32 b, s32 c);
+extern "C" void SetControlVisibility(u8 *obj, s32 visible);
+extern "C" u8 *GetMessageString(void *obj, s32 id);
+extern "C" void SetupBgWithResource(void *obj, s32 a, u8 *tex, s32 b, s32 c);
+extern "C" s32 GetTransferRecordSlotAtOffset(u8 *self, s32 index);
+extern "C" u8 *GetTransferRecordData(u8 *self, s32 id);
+extern "C" s32 GetTransferRecordByte(u8 *self, s32 id);
+extern "C" void ClampKeyboardValues(u8 *obj, u8 *item, s32 zero);
+extern "C" s32 GetTransferRecordActionValue(u8 *self, s32 id);
+extern "C" u8 *GetTransferColumn0A24(u8 *self, s32 id);
+extern "C" u8 *GetTransferColumn0B84(u8 *self, s32 id);
+extern "C" void DecodeClampedDate(u8 *self, s32 *a, s32 *b, s32 *c, u8 *entry);
+extern "C" void SetSpriteAnimationIndex(u8 *obj, s32 anim);
+extern "C" void DrawSceneText_02201974(u8 *self, u8 *text, s32 x, s32 y, s32 a, s32 b);
+extern "C" u64 _s32_div_f(s32 num, s32 den);
+extern "C" void CopyTransferThreeCharCode(u8 *buf, s32 digit);
+extern "C" void CopyNumberSeparatorString(u8 *buf);
+extern "C" void QueueCanvasToVramDmaCopy(u8 *obj, s32 a, s32 b, s32 c, s32 d);
 
 extern "C" u8 *target_021a2b90;
 extern "C" s8 target_02203af8[];
@@ -64,7 +87,7 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
     if (self[0x25dc] == 0 && force == 0) {
         return 0;
     }
-    if (target_02202b90(self) == 0 && force == 0) {
+    if (IsTransferWidgetInactive(self) == 0 && force == 0) {
         return 0;
     }
     G = target_021a2b90 + 0x364;
@@ -74,7 +97,7 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
     }
     isMode1 = GI(target_021a2b90, 0xf64) == 1;
     isMode2 = GI(target_021a2b90, 0xf64) == 2;
-    hide = target_021f2d08(self);
+    hide = IsTransferRecordScrolling(self);
     kind = GI(G, 0xc00);
     count = GI(G, 0xc38);
     rows = target_02203af8[kind];
@@ -96,8 +119,8 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
         l.a = 2000;
         l.b = 1;
         l.c = 1;
-        target_021de888(&l.a, &l.b, &l.c, g2 + 0x1a64 + GI(G, 0xc30) * 0xb0 + 0xa);
-        okA = target_021efa98(self, l.a, l.b, l.c);
+        ParseTransferDate(&l.a, &l.b, &l.c, g2 + 0x1a64 + GI(G, 0xc30) * 0xb0 + 0xa);
+        okA = IsTransferEntryRecent(self, l.a, l.b, l.c);
     }
     {
         s32 m = GI(target_021a2b90, 0xf64) == 2 ? 0x58 : 0x35;
@@ -110,10 +133,10 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
         s32 i;
         (*(void (**)(u8 *, s32))(*(u8 **)(self + 0x28c14) + 4))(obj, 0);
         for (i = 0; i < 8; i++) {
-            target_0200ea20(self + 0x14694 + i * 0x170, 0);
-            target_0200ea20(self + 0x15214 + i * 0x174, 0);
-            target_0200ea20(self + 0x15db4 + i * 0x170, 0);
-            target_0200ea20(self + 0x16934 + i * 0x170, 0);
+            SetControlVisibility(self + 0x14694 + i * 0x170, 0);
+            SetControlVisibility(self + 0x15214 + i * 0x174, 0);
+            SetControlVisibility(self + 0x15db4 + i * 0x170, 0);
+            SetControlVisibility(self + 0x16934 + i * 0x170, 0);
         }
     }
     scale = (*(u16 *)(target_021a0b0c + 0xe) == 1 ? 1 : 2) * 0xa0;
@@ -121,9 +144,9 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
     str1 = 0;
     str2 = 0;
     if (draw != 0) {
-        str0 = target_0200c3cc(target_021a2760, 0x700a9);
-        str1 = target_0200c3cc(target_021a2760, 0x700a8);
-        str2 = target_0200c3cc(target_021a2760, 0x700a7);
+        str0 = GetMessageString(target_021a2760, 0x700a9);
+        str1 = GetMessageString(target_021a2760, 0x700a8);
+        str2 = GetMessageString(target_021a2760, 0x700a7);
     }
     nrows = rows + (scroll != 0 ? 1 : 0);
     total = nrows * cols;
@@ -148,7 +171,7 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
             } else {
                 v = first + cols > count ? 1 : 0;
             }
-            target_02008fc8(target_021a0b0c, scale * row, tex, scale * v, scale);
+            SetupBgWithResource(target_021a0b0c, scale * row, tex, scale * v, scale);
         }
         x0 = x1 + 0x25;
         dy = row * 0x28 - scroll;
@@ -165,9 +188,9 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
             if (idx >= GI(G, 0xc38)) {
                 break;
             }
-            id = target_021f5b68(self, idx - GI(G, 0xc04) * cols);
-            item = target_021f5bb4(self, id);
-            st = target_021f5c58(self, id);
+            id = GetTransferRecordSlotAtOffset(self, idx - GI(G, 0xc04) * cols);
+            item = GetTransferRecordData(self, id);
+            st = GetTransferRecordByte(self, id);
             isNone = st == 0;
             isDone = st == 2;
             has = item != 0;
@@ -180,19 +203,19 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
 
                 if (!hide) {
                     o = self + 0x14694 + slot * 0x170;
-                    target_0200ea20(o, has);
+                    SetControlVisibility(o, has);
                     *(s16 *)(o + 0x14) = xa;
                     *(s16 *)(o + 0x16) = yA;
                     *(u16 *)(o + 0x1a) = (u16)h10;
                 }
                 xb = y84 + col * 0x72;
                 o = self + 0x15214 + slot * 0x174;
-                target_0200ea20(o, has);
+                SetControlVisibility(o, has);
                 if (has && item != 0) {
                     *(s16 *)(o + 0x14) = xb;
                     *(s16 *)(o + 0x16) = yB;
-                    target_0203d36c(o, item, 0);
-                    o[0x172] = (o[0x172] & ~1) | (target_021f5cd0(self, id) & 1);
+                    ClampKeyboardValues(o, item, 0);
+                    o[0x172] = (o[0x172] & ~1) | (GetTransferRecordActionValue(self, id) & 1);
                 }
                 o = self + 0x15db4 + slot * 0x170;
                 vis = 1;
@@ -208,14 +231,14 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
                         l.c4 = 1;
                         k = GI(G, 0xc00);
                         if (k == 0) {
-                            target_021eff84(self, &l.a4, &l.b4, &l.c4, target_021f0a24(self, id));
+                            DecodeClampedDate(self, &l.a4, &l.b4, &l.c4, GetTransferColumn0A24(self, id));
                         } else if (k == 1) {
-                            target_021eff84(self, &l.a4, &l.b4, &l.c4, target_021f0b84(self, id));
+                            DecodeClampedDate(self, &l.a4, &l.b4, &l.c4, GetTransferColumn0B84(self, id));
                         } else if (k == 2) {
                             ok = okA;
                         }
                         if (l.a4 != 0) {
-                            ok = target_021efa98(self, l.a4, l.b4, l.c4);
+                            ok = IsTransferEntryRecent(self, l.a4, l.b4, l.c4);
                         }
                         if (ok != 0) {
                             anim = 0x66;
@@ -224,14 +247,14 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
                         }
                     }
                 }
-                target_0200ea20(o, vis);
-                target_0200aa2c(o + 0xc8, anim);
+                SetControlVisibility(o, vis);
+                SetSpriteAnimationIndex(o + 0xc8, anim);
                 *(s16 *)(o + 0x14) = xb;
                 *(s16 *)(o + 0x16) = yB;
                 if (isMode1) {
                     u16 n;
                     o = self + 0x16934 + slot * 0x170;
-                    target_0200ea20(o, (slot < total && !isDone) ? 1 : 0);
+                    SetControlVisibility(o, (slot < total && !isDone) ? 1 : 0);
                     *(s16 *)(o + 0x14) = 0x46;
                     *(s16 *)(o + 0x16) = yC;
                     n = (u16)((has ? (id + 1) * 5 : 0) + 0x1c5);
@@ -251,7 +274,7 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
                         item[0x34] = 0;
                         s = item + 0x1c;
                     }
-                    target_02201974(self, s, x0, rowY, 0, 1);
+                    DrawSceneText_02201974(self, s, x0, rowY, 0, 1);
                 }
                 if (isMode2) {
                     y += 0xf;
@@ -278,31 +301,31 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
                         l.ec = 1;
                         k = GI(G, 0xc00);
                         if (k == 0) {
-                            target_021eff84(self, 0, &l.f0, &l.ec, target_021f0a24(self, id));
+                            DecodeClampedDate(self, 0, &l.f0, &l.ec, GetTransferColumn0A24(self, id));
                         } else if (k == 1) {
-                            target_021eff84(self, 0, &l.f0, &l.ec, target_021f0b84(self, id));
+                            DecodeClampedDate(self, 0, &l.f0, &l.ec, GetTransferColumn0B84(self, id));
                         }
                         if (l.f0 >= 10) {
-                            d = target_020b3f68(l.f0, 10);
-                            target_021deb70(l.buf, (s32)d);
+                            d = _s32_div_f(l.f0, 10);
+                            CopyTransferThreeCharCode(l.buf, (s32)d);
                         } else {
-                            target_021debb4(l.buf);
+                            CopyNumberSeparatorString(l.buf);
                         }
-                        d = target_020b3f68(l.f0, 10);
-                        target_021deb70(l.buf + 3, (s32)(d >> 32));
-                        target_021debb4(l.buf + 6);
+                        d = _s32_div_f(l.f0, 10);
+                        CopyTransferThreeCharCode(l.buf + 3, (s32)(d >> 32));
+                        CopyNumberSeparatorString(l.buf + 6);
                         if (l.ec >= 10) {
-                            d = target_020b3f68(l.ec, 10);
-                            target_021deb70(l.buf + 9, (s32)d);
+                            d = _s32_div_f(l.ec, 10);
+                            CopyTransferThreeCharCode(l.buf + 9, (s32)d);
                         } else {
-                            target_021debb4(l.buf + 9);
+                            CopyNumberSeparatorString(l.buf + 9);
                         }
-                        d = target_020b3f68(l.ec, 10);
-                        target_021deb70(l.buf + 0xc, (s32)(d >> 32));
+                        d = _s32_div_f(l.ec, 10);
+                        CopyTransferThreeCharCode(l.buf + 0xc, (s32)(d >> 32));
                         l.buf[0xf] = 0;
                         s = l.buf;
                     }
-                    target_02201974(self, s, x0 + xoff, y, 0, 1);
+                    DrawSceneText_02201974(self, s, x0 + xoff, y, 0, 1);
                 }
             }
             x0 += 0x72;
@@ -313,7 +336,7 @@ extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
         s32 sc = GI(G, 0xc14);
         s32 b = (sc / 8) << 10;
         s32 v;
-        target_01ff87fc(self + 0x28bd8, 0x16, b, b + 0x20, ((isMode2 ? 2 : 3) * 5 + 1) << 10);
+        QueueCanvasToVramDmaCopy(self + 0x28bd8, 0x16, b, b + 0x20, ((isMode2 ? 2 : 3) * 5 + 1) << 10);
         v = scroll + (isMode2 ? -0x58 : -0x30);
         *(s32 *)(target_020c94f4 + 0xc8) = v;
         *(s32 *)(target_020c94f4 + 0xd0) = v;

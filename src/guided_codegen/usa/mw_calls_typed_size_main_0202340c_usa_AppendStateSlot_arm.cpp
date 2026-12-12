@@ -1,10 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AppendStateSlot main_0202340c_usa_AppendStateSlot
+#define SetConnectionState target_020239dc
+/* NAMES END */
 struct State {
   char pad[3872];
   int slots[16];
 };
-extern "C" void target_020239dc(State *, int, int);
+extern "C" void SetConnectionState(State *, int, int);
 
-extern "C" void main_0202340c_usa_AppendStateSlot(State *s, int value) {
+extern "C" void AppendStateSlot(State *s, int value) {
   for (int i = 0; i < 16; ++i) {
     if (s->slots[i] == 3) {
       s->slots[i] = value;
@@ -13,5 +17,5 @@ extern "C" void main_0202340c_usa_AppendStateSlot(State *s, int value) {
       return;
     }
   }
-  target_020239dc(s, 5, 3750);
+  SetConnectionState(s, 5, 3750);
 }

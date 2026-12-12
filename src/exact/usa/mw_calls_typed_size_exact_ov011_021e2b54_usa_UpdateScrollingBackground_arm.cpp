@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateScrollingBackground ov011_021e2b54_usa_UpdateScrollingBackground
+#define LoadTileResourceAt target_02008fac
+#define SetControlVisibility target_0200ea20
+#define CopyTilemapRectangle target_0200906c
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -32,7 +38,7 @@ struct Step { u8 kind; u8 pad[3]; s32 arg; };
 struct Area { s32 x, y, w, h; };
 struct Spr { u8 pad[4]; s16 y; u8 pad2[0x40 - 6]; };
 extern "C" {
-void target_02008fac(...), target_0200906c(...), target_0200ea20(...);
+void LoadTileResourceAt(...), CopyTilemapRectangle(...), SetControlVisibility(...);
 extern Win target_020c94f4;
 extern u8 target_021a0ad0[];
 extern u8 target_021a0af8[];
@@ -44,7 +50,7 @@ extern Spr target_021e4120[];
 }
 #define W(o) (target_020c94f4.v[(o) / 4])
 
-extern "C" void ov011_021e2b54_usa_UpdateScrollingBackground(Scene *S) {
+extern "C" void UpdateScrollingBackground(Scene *S) {
   S->scroll += (int)(((long long)S->speed * 0x1111 + 2048) >> 12);
   if (S->scroll > 0x200000)
     S->scroll -= 0x200000;
@@ -81,8 +87,8 @@ extern "C" void ov011_021e2b54_usa_UpdateScrollingBackground(Scene *S) {
       if (y1 > -0x20 && y1 < 0xe0)
         off = 0;
       if (off) {
-        target_0200ea20(&S->entries[e], 1);
-        target_0200ea20(&S->entries[e + 4], 1);
+        SetControlVisibility(&S->entries[e], 1);
+        SetControlVisibility(&S->entries[e + 4], 1);
         S->idx++;
       }
     }
@@ -97,15 +103,15 @@ extern "C" void ov011_021e2b54_usa_UpdateScrollingBackground(Scene *S) {
       u32 h = target_021e38c8[a].h;
       int i = 0;
       do {
-        target_0200906c(&S->layers[i], x, y, w, h, &S->layers2[i], x, y);
+        CopyTilemapRectangle(&S->layers[i], x, y, w, h, &S->layers2[i], x, y);
         i++;
       } while (i < 3);
       if (S->flip == 0) {
-        target_02008fac(target_021a0af8, 0, &S->layers[S->next]);
-        target_02008fac(target_021a0b48, 0, &S->layers[S->next]);
+        LoadTileResourceAt(target_021a0af8, 0, &S->layers[S->next]);
+        LoadTileResourceAt(target_021a0b48, 0, &S->layers[S->next]);
       } else {
-        target_02008fac(target_021a0ad0, 0, &S->layers[S->next]);
-        target_02008fac(target_021a0b20, 0, &S->layers[S->next]);
+        LoadTileResourceAt(target_021a0ad0, 0, &S->layers[S->next]);
+        LoadTileResourceAt(target_021a0b20, 0, &S->layers[S->next]);
       }
       S->idx++;
     }
@@ -138,8 +144,8 @@ extern "C" void ov011_021e2b54_usa_UpdateScrollingBackground(Scene *S) {
         n = 0;
       if (S->flip == 0) {
         S->flip = 1;
-        target_02008fac(target_021a0ad0, 0, &S->layers[n]);
-        target_02008fac(target_021a0b20, 0, &S->layers[n]);
+        LoadTileResourceAt(target_021a0ad0, 0, &S->layers[n]);
+        LoadTileResourceAt(target_021a0b20, 0, &S->layers[n]);
         W(0x64) = 3;
         W(0x6c) = 2;
         W(0x18c) = 3;
@@ -149,8 +155,8 @@ extern "C" void ov011_021e2b54_usa_UpdateScrollingBackground(Scene *S) {
         return;
       }
       S->flip = 0;
-      target_02008fac(target_021a0af8, 0, &S->layers[n]);
-      target_02008fac(target_021a0b48, 0, &S->layers[n]);
+      LoadTileResourceAt(target_021a0af8, 0, &S->layers[n]);
+      LoadTileResourceAt(target_021a0b48, 0, &S->layers[n]);
       W(0x64) = 2;
       W(0x6c) = 3;
       W(0x18c) = 2;

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReleaseTextKeyboardResources main_0203dc58_usa_cppvirtual
+#define FreeHeapLocked target_0200274c
+#define CloseSceneFileAndWaitDevice target_0202c1a4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -67,18 +72,18 @@ struct DispatchSlot9 {
 };
 extern "C" u8 target_021a2d24[];
 extern "C" u8 target_021a5d24[];
-extern "C" void target_0200274c(...);
-extern "C" void target_0202c1a4(...);
+extern "C" void FreeHeapLocked(...);
+extern "C" void CloseSceneFileAndWaitDevice(...);
 
-extern "C" void main_0203dc58_usa_cppvirtual(undefined *arg0)
+extern "C" void ReleaseTextKeyboardResources(undefined *arg0)
 
 {
-  target_0202c1a4((undefined *)((u32)target_021a2d24),(undefined *)((u32)target_021a5d24));
+  CloseSceneFileAndWaitDevice((undefined *)((u32)target_021a2d24),(undefined *)((u32)target_021a5d24));
   ((DispatchSlot9 *)(arg0))->method_9();
   if (*(int *)(arg0 + 0x99e0) == 0) {
     return;
   }
-  target_0200274c();
+  FreeHeapLocked();
   *(undefined4 *)(arg0 + 0x99e0) = 0;
   return;
 }

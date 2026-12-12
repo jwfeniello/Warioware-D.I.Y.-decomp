@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdjustSelectionAndPlaySound ov004_021e7734_usa_game_expression
+#define MoveSpriteToObjectPos target_0200f144
+#define SetSceneSettingValue_0B5A_2B7A target_021ea444
+#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
+#define GetSceneSelectionIndex_021ea560 target_021ea560
+#define PlaySoundEffect target_02005ba4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,26 +38,26 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_0200f144();
-M2C_UNK target_021ea444();
+M2C_UNK MoveSpriteToObjectPos();
+M2C_UNK SetSceneSettingValue_0B5A_2B7A();
 extern u8 target_021a2b5d;
-s32 target_021ea4b8(void *, u8);
-s32 target_021ea560();
-u32 target_02005ba4();
+s32 GetSceneSelectionIndex_021ea4b8(void *, u8);
+s32 GetSceneSelectionIndex_021ea560();
+u32 PlaySoundEffect();
 
-void ov004_021e7734_usa_game_expression(void *arg0, void *arg1) {
+void AdjustSelectionAndPlaySound(void *arg0, void *arg1) {
     s16 temp_r5_2;
     u8 temp_r5;
     u8 temp_r6;
 
     temp_r6 = target_021a2b5d;
     temp_r5 = M2C_FIELD(arg1, u8 *, 0xBC);
-    { s32 result = target_021ea4b8(arg0, temp_r6); temp_r5_2 = result + temp_r5; }
-    if (temp_r5_2 == target_021ea560(arg0, temp_r6)) {
+    { s32 result = GetSceneSelectionIndex_021ea4b8(arg0, temp_r6); temp_r5_2 = result + temp_r5; }
+    if (temp_r5_2 == GetSceneSelectionIndex_021ea560(arg0, temp_r6)) {
         return;
     }
-    target_02005ba4(arg0 + 0x120, 0xE);
-    target_021ea444(arg0, temp_r6, temp_r5_2);
-    target_0200f144(arg0 + 0x198E0, arg1, 8, 4);
+    PlaySoundEffect(arg0 + 0x120, 0xE);
+    SetSceneSettingValue_0B5A_2B7A(arg0, temp_r6, temp_r5_2);
+    MoveSpriteToObjectPos(arg0 + 0x198E0, arg1, 8, 4);
 }
 

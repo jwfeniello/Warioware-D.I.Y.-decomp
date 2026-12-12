@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SnapEditorRegionToGrid ov019_021fd3ac_usa_grid_bounds
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,7 +40,7 @@ struct Data_func_ov019_021fd3ac_arg0 {
     s16 field_2b834;
 };
 
-void ov019_021fd3ac_usa_grid_bounds(struct Data_func_ov019_021fd3ac_arg0 *arg0) {
+void SnapEditorRegionToGrid(struct Data_func_ov019_021fd3ac_arg0 *arg0) {
     s16 temp_r1;
     s16 temp_r2;
     s16 temp_r1_2;

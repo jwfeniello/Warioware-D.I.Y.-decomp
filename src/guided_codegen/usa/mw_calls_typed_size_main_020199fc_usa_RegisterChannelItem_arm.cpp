@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RegisterChannelItem main_020199fc_usa_RegisterChannelItem
+#define MemCopyWrapper target_0201856c
+#define GetActiveChannelMask_0201996c target_0201996c
+#define SetChannelSlotMode target_02018774
+/* NAMES END */
 struct Item {
   char pad[4];
   int state;
@@ -10,19 +16,19 @@ struct Manager {
   Item *items[16];
 };
 extern "C" {
-void target_0201856c(int);
-unsigned target_0201996c(Manager *, int);
-void target_02018774(Item *, int);
+void MemCopyWrapper(int);
+unsigned GetActiveChannelMask_0201996c(Manager *, int);
+void SetChannelSlotMode(Item *, int);
 }
 
-extern "C" int main_020199fc_usa_RegisterChannelItem(Manager *s, Item *item) {
+extern "C" int RegisterChannelItem(Manager *s, Item *item) {
   if (!item)
-    target_0201856c(1329);
+    MemCopyWrapper(1329);
   if (item->state)
-    target_0201856c(1330);
+    MemCopyWrapper(1330);
   if (item != (Item *)((char *)s + 0x8f4) &&
       item != (Item *)((char *)s + 0x944) && item->type > 12)
-    target_0201856c(1333);
+    MemCopyWrapper(1333);
   for (int i = 0; i < 16; ++i)
     if (s->items[i] == item)
       return 0;
@@ -45,14 +51,14 @@ extern "C" int main_020199fc_usa_RegisterChannelItem(Manager *s, Item *item) {
         break;
     }
   }
-  item->mask |= ~target_0201996c(s, 0);
+  item->mask |= ~GetActiveChannelMask_0201996c(s, 0);
   for (int i = 0; i < 16; ++i)
     if (!s->items[i]) {
       s->items[i] = item;
       item->status = 256;
-      target_02018774(item, 1);
+      SetChannelSlotMode(item, 1);
       return 1;
     }
-  target_0201856c(1385);
+  MemCopyWrapper(1385);
   return 0;
 }

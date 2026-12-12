@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearTransferState main_0202570c_usa_m2c_stackargs_sweep_sp2p4_natural
+#define SetWorkerBusyFlagChecked main_020257b8_usa_m2c_stackargs_sweep_sp2p4_natural
+#define MemClearWrapper target_02020b8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,9 +36,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern void **target_021a2b38;
-void target_02020b8c(s32);
+void MemClearWrapper(s32);
 
-void main_0202570c_usa_m2c_stackargs_sweep_sp2p4_natural(s32 arg0, s32 arg1) {
+void ClearTransferState(s32 arg0, s32 arg1) {
     void *temp_r4;
 
     temp_r4 = *target_021a2b38;
@@ -47,37 +52,37 @@ void main_0202570c_usa_m2c_stackargs_sweep_sp2p4_natural(s32 arg0, s32 arg1) {
         return;
     }
     if (temp_r4 == NULL) {
-        target_02020b8c(0x1BDC);
+        MemClearWrapper(0x1BDC);
     }
     if (M2C_FIELD(temp_r4, u8 *, 0) == 0) {
-        target_02020b8c(0x1BDD);
+        MemClearWrapper(0x1BDD);
     }
     if (M2C_FIELD(temp_r4, u8 *, 0xFDD) == 0) {
-        target_02020b8c(0x1BDE);
+        MemClearWrapper(0x1BDE);
     }
     if (M2C_FIELD(temp_r4, u8 *, 0xFDE) != 0) {
-        target_02020b8c(0x1BDF);
+        MemClearWrapper(0x1BDF);
     }
     M2C_FIELD(temp_r4, u8 *, 0xFDE) = 1U;
     M2C_FIELD(temp_r4, s32 *, 0xFE0) = arg0;
     M2C_FIELD(temp_r4, s32 *, 0xFE4) = arg1;
 }
 
-void main_020257b8_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
+void SetWorkerBusyFlagChecked(void) {
     void *temp_r4;
 
     temp_r4 = *target_021a2b38;
     if (temp_r4 == NULL) {
-        target_02020b8c(0x1BF0);
+        MemClearWrapper(0x1BF0);
     }
     if (M2C_FIELD(temp_r4, u8 *, 0) == 0) {
-        target_02020b8c(0x1BF1);
+        MemClearWrapper(0x1BF1);
     }
     if (M2C_FIELD(temp_r4, u8 *, 0xFE8) == 0) {
-        target_02020b8c(0x1BF2);
+        MemClearWrapper(0x1BF2);
     }
     if (M2C_FIELD(temp_r4, u8 *, 0xFE9) != 0) {
-        target_02020b8c(0x1BF3);
+        MemClearWrapper(0x1BF3);
     }
     if (temp_r4 != NULL) {
         M2C_FIELD(temp_r4, u8 *, 0xFE9) = 1U;

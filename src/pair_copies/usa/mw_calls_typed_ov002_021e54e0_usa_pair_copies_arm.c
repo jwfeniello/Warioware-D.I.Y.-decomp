@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TickMenuEntryBadgeDelay ov002_021e54e0_usa_pair_copies
+#define RefreshMenuStatPanel target_021eae70
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -50,9 +54,9 @@ struct Data_func_ov002_021eae70_arg0 {
 };
 extern M2C_UNK target_020bfc00;
 typedef struct { u32 first, second; } RecoveredPair;
-void target_021eae70(struct Data_func_ov002_021eae70_arg0 *, s32);
+void RefreshMenuStatPanel(struct Data_func_ov002_021eae70_arg0 *, s32);
 
-void ov002_021e54e0_usa_pair_copies(struct Data_func_ov002_021e54e0_arg0 *arg0, struct Data_func_ov002_021e54e0_arg1 *arg1) {
+void TickMenuEntryBadgeDelay(struct Data_func_ov002_021e54e0_arg0 *arg0, struct Data_func_ov002_021e54e0_arg1 *arg1) {
     u32 temp_r3;
     u8 temp_r3_2;
 
@@ -64,7 +68,7 @@ void ov002_021e54e0_usa_pair_copies(struct Data_func_ov002_021e54e0_arg0 *arg0, 
     temp_r3_2 = arg0->field_2dc52 | 0x40;
     arg0->field_2dc52 = temp_r3_2;
     if (((u32) (temp_r3_2 << 0x18) >> 0x1F) == 0) {
-        target_021eae70((struct Data_func_ov002_021eae70_arg0 *) arg0, 1);
+        RefreshMenuStatPanel((struct Data_func_ov002_021eae70_arg0 *) arg0, 1);
     }
     *(RecoveredPair *)&arg1->field_5c = *(const RecoveredPair *)&target_020bfc00;
 }

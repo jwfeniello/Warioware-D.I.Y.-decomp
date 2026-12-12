@@ -1,13 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetScaleNotePitch ov018_021fad88_usa_GetScaleNotePitch
+#define GetScaleDegreeForPitch target_021fadf0
+/* NAMES END */
 typedef signed char s8;
 typedef unsigned char u8;
 extern "C" {
 extern const s8 target_02200504[][7];
-int target_021fadf0(u8 *, int);
+int GetScaleDegreeForPitch(u8 *, int);
 }
 
-extern "C" int ov018_021fad88_usa_GetScaleNotePitch(u8 *scene, int n,
+extern "C" int GetScaleNotePitch(u8 *scene, int n,
                                                     int delta) {
-  int key = target_021fadf0(scene, n);
+  int key = GetScaleDegreeForPitch(scene, n);
   int total = key + delta;
   const s8 *bank = *(s8 **)(scene + 0x3560);
   int root = bank[2];

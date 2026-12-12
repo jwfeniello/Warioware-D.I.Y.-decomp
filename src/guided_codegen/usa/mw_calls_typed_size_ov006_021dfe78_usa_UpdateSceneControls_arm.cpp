@@ -1,12 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSceneControls_021dfe78 ov006_021dfe78_usa_UpdateSceneControls
+#define ShowControlWithParams target_02012198
+#define ActivateButtonAndPlaySound target_02037bd4
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern u8 target_021e17a0[];
-void target_02012198(u8 *, int, int, int, int);
+void ShowControlWithParams(u8 *, int, int, int, int);
 }
-extern "C" void ov006_021dfe78_usa_UpdateSceneControls(u8 *editor,
+extern "C" void UpdateSceneControls_021dfe78(u8 *editor,
                                                        u8 *control) {
-  target_02037bd4(editor, control, 0, 1, 0);
-  target_02012198(editor + 0x5438, 2, 16, 8, 1);
+  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
+  ShowControlWithParams(editor + 0x5438, 2, 16, 8, 1);
   {
     MemberCallbackRecord callback =
         *(MemberCallbackRecord *)(target_021e17a0 + 0x110);

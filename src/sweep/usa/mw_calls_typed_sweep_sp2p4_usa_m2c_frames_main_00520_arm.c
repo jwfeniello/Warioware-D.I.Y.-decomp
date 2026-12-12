@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RebuildWidgetList main_02011360_usa_m2c_sweep_sp2p4_frame_c
+#define CopyWidgetVector target_020113c4
+#define DestroyVectorStorage_02001dd4 target_02001dd4
+#define UpdateTimerDelta target_0201139c
+#define SwapListNodes target_0201147c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,21 +32,21 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK * target_020113c4();
-M2C_UNK target_02001dd4();
-void target_0201139c();
-void target_0201147c();
+M2C_UNK * CopyWidgetVector();
+M2C_UNK DestroyVectorStorage_02001dd4();
+void UpdateTimerDelta();
+void SwapListNodes();
 
-void main_02011360_usa_m2c_sweep_sp2p4_frame_c(s32 arg0) {
+void RebuildWidgetList(s32 arg0) {
     struct {
         M2C_UNK sp0;
         u8 pad_4[8];
     } frame;
 
 
-    target_0201139c(arg0 + 0xC8);
-    target_020113c4(&frame.sp0, arg0 + 0xC8);
-    target_0201147c(&frame.sp0, arg0 + 0xC8);
-    target_02001dd4(&frame.sp0);
+    UpdateTimerDelta(arg0 + 0xC8);
+    CopyWidgetVector(&frame.sp0, arg0 + 0xC8);
+    SwapListNodes(&frame.sp0, arg0 + 0xC8);
+    DestroyVectorStorage_02001dd4(&frame.sp0);
 }
 

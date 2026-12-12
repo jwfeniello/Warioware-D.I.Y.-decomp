@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AnimateSelectedSoundSlot ov018_021dfb44_usa_cache_types
+#define AnimateSoundSlotSelection target_021dff6c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,11 +64,11 @@ struct Data_func_ov018_021dff6c_arg0 {
     u8 field_8274;
 };
 extern M2C_UNK target_02207820;
-void target_021dff6c(struct Data_func_ov018_021dff6c_arg0 *, struct Data_func_ov018_021dff6c_arg1 *);
+void AnimateSoundSlotSelection(struct Data_func_ov018_021dff6c_arg0 *, struct Data_func_ov018_021dff6c_arg1 *);
 
-void ov018_021dfb44_usa_cache_types(struct Data_func_ov018_021dfb44_arg0 *arg0, struct Data_func_ov018_021dfb44_arg1 *arg1)
+void AnimateSelectedSoundSlot(struct Data_func_ov018_021dfb44_arg0 *arg0, struct Data_func_ov018_021dfb44_arg1 *arg1)
 {
-  target_021dff6c((struct Data_func_ov018_021dff6c_arg0 *) arg0, (struct Data_func_ov018_021dff6c_arg1 *) (((6 - (((unsigned int)((u8) arg0->field_8275)) >> 3)) * 0x170) + ((s32) ((&arg0->padding_0[0x58]) + 0x400))));
+  AnimateSoundSlotSelection((struct Data_func_ov018_021dff6c_arg0 *) arg0, (struct Data_func_ov018_021dff6c_arg1 *) (((6 - (((unsigned int)((u8) arg0->field_8275)) >> 3)) * 0x170) + ((s32) ((&arg0->padding_0[0x58]) + 0x400))));
   {
     struct CopyPair2
     {

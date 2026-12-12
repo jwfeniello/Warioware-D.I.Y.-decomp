@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsiMemoryCallbacksSet main_020511e0_usa_m2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,7 +40,7 @@ void main_02051614_usa_m2c(void) {
     target_02050544(target_02051608() + 0x10);
 }
 
-void main_020511e0_usa_m2c(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void gsiMemoryCallbacksSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(&target_021cca7c, s32 *, 8) = arg0;
     M2C_FIELD(&target_021cca7c, s32 *, 0xC) = arg1;
     M2C_FIELD(&target_021cca7c, s32 *, 0x10) = arg2;

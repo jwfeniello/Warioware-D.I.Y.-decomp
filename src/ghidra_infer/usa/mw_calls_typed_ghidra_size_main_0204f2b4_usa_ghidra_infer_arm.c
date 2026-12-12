@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SumAnimFrameDurations main_0204f2b4_usa_ghidra_infer
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -58,7 +61,7 @@ typedef int code();
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 
 
-int main_0204f2b4_usa_ghidra_infer(ushort *param_1)
+int SumAnimFrameDurations(ushort *param_1)
 
 {
   uint uVar1;

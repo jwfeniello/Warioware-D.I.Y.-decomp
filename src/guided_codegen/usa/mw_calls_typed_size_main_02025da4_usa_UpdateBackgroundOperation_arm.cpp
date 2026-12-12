@@ -1,3 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateBackgroundOperation main_02025da4_usa_UpdateBackgroundOperation
+#define SetConnectionState target_020239dc
+#define MemClearWrapper target_02020b8c
+#define StartNetworkRequestIfReadyC target_020258d0
+#define StartNetworkTransfer target_02025bb8
+#define FinishPendingOperation target_02020ce8
+#define MarkOperationStarted target_02020d9c
+#define FinishBackgroundOperation target_02020c98
+#define FinishPendingOperationChecked target_02020d3c
+/* NAMES END */
 typedef unsigned char u8;
 struct Phase {
   u8 enabled, opening, pending, closing, ready;
@@ -33,16 +44,16 @@ struct State {
   int x, y;
 };
 extern "C" {
-void target_0224a9f4(), target_02020b8c(int);
+void target_0224a9f4(), MemClearWrapper(int);
 int target_0224aa14(), target_0224aa34(), target_0224a99c(),
     target_0224a894(void *, void *);
-void target_020258d0(State *, int, int, Task *, int),
-    target_02025bb8(State *, int, int, int), target_020239dc(State *, int, int);
-void target_02020ce8(Phase *), target_02020d9c(Phase *),
-    target_02020c98(Phase *), target_02020d3c(Phase *);
+void StartNetworkRequestIfReadyC(State *, int, int, Task *, int),
+    StartNetworkTransfer(State *, int, int, int), SetConnectionState(State *, int, int);
+void FinishPendingOperation(Phase *), MarkOperationStarted(Phase *),
+    FinishBackgroundOperation(Phase *), FinishPendingOperationChecked(Phase *);
 }
 
-extern "C" void main_02025da4_usa_UpdateBackgroundOperation(State *s) {
+extern "C" void UpdateBackgroundOperation(State *s) {
   Phase *phase = &s->phase;
   int failed = 0;
   target_0224a9f4();
@@ -85,7 +96,7 @@ extern "C" void main_02025da4_usa_UpdateBackgroundOperation(State *s) {
         s->task.id = s->id;
         s->task.type = 2;
         s->task.value = s->value;
-        target_020258d0(s, s->a, s->b, &s->task, 1);
+        StartNetworkRequestIfReadyC(s, s->a, s->b, &s->task, 1);
         if (s->operation)
           return;
       }
@@ -94,25 +105,25 @@ extern "C" void main_02025da4_usa_UpdateBackgroundOperation(State *s) {
       if (!s->complete)
         s->failed = 1;
       if (!s->failed)
-        target_02025bb8(s, s->arg, s->x, s->y);
+        StartNetworkTransfer(s, s->arg, s->x, s->y);
       break;
     default:
-      target_02020b8c(7670);
+      MemClearWrapper(7670);
       break;
     }
   }
   if (!phase->enabled && phase->pending) {
     if (target_0224a99c())
-      target_020239dc(s, 4, 7692);
-    target_02020ce8(phase);
-    target_02020d9c(phase);
+      SetConnectionState(s, 4, 7692);
+    FinishPendingOperation(phase);
+    MarkOperationStarted(phase);
   }
   if (phase->enabled && phase->ready && s->logged && !s->waiting &&
       s->next == 3) {
     if (!target_0224a894(s->account, s->context)) {
-      target_02020c98(phase);
-      target_02020d3c(phase);
+      FinishBackgroundOperation(phase);
+      FinishPendingOperationChecked(phase);
     } else
-      target_020239dc(s, 4, 7717);
+      SetConnectionState(s, 4, 7717);
   }
 }

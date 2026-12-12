@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StopActiveChannelIfFlagged main_020178dc_usa_local
+#define MIC_StopAutoSampling target_0209b2a4
+#define ReturnZero_02093934 target_02093934
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,10 +35,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_0209b2a4();
-s32 target_02093934();
+M2C_UNK MIC_StopAutoSampling();
+s32 ReturnZero_02093934();
 
-u32 main_020178dc_usa_local(void *arg0) {
+u32 StopActiveChannelIfFlagged(void *arg0) {
     u32 temp_r0_2;
     s32 temp_r0;
 
@@ -41,8 +46,8 @@ u32 main_020178dc_usa_local(void *arg0) {
     if (temp_r0_2 == 0) {
         return temp_r0_2;
     }
-    if (target_02093934() == 0) {
-        target_0209b2a4();
+    if (ReturnZero_02093934() == 0) {
+        MIC_StopAutoSampling();
     }
     temp_r0 = M2C_FIELD(arg0, u8 *, 0x2C) & ~1;
     M2C_FIELD(arg0, u8 *, 0x2C) = temp_r0;

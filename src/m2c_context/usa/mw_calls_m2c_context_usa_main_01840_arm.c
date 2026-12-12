@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LayoutMenuPanelByMode main_02041bbc_usa_context
+#define LayoutTextControlTilemap target_02041be4
+#define LayoutMenuPanelBackground target_02042078
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,16 +23,16 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02041be4();
- target_02042078();
+ LayoutTextControlTilemap();
+ LayoutMenuPanelBackground();
 
-void main_02041bbc_usa_context(s32 arg0, s32 arg1) {
+void LayoutMenuPanelByMode(s32 arg0, s32 arg1) {
     switch (arg1) {
     case 0:
-        target_02041be4((void *) arg0);
+        LayoutTextControlTilemap((void *) arg0);
         return;
     case 1:
-        target_02042078((void *) arg0);
+        LayoutMenuPanelBackground((void *) arg0);
         return;
     }
 }

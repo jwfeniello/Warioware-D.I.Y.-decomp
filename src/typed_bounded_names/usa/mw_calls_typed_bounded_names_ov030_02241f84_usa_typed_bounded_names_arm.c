@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HaltForever target_02094ec0
+#define FS_OpenFile target_02098d78
+#define FileResetSeekState target_02098dc0
+#define InitFileHandle target_02098a98
+#define RegisterGraphicsResourceData target_02095860
+#define FileRead target_02098f14
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,16 +54,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02094ec0();
-extern int target_02098d78();
-extern int target_02098dc0();
+extern int HaltForever();
+extern int FS_OpenFile();
+extern int FileResetSeekState();
 extern int target_022420ac();
 extern int target_022438b4();
 extern int target_022438d8();
-extern unsigned int * target_02098a98();
+extern unsigned int * InitFileHandle();
 extern void * target_02242908();
-extern void target_02095860();
-extern void target_02098f14();
+extern void RegisterGraphicsResourceData();
+extern void FileRead();
 
 int * ov030_02241f84_usa_typed_bounded_names(int *a1, unsigned int *a2, int a3)
 {
@@ -67,9 +75,9 @@ int * ov030_02241f84_usa_typed_bounded_names(int *a1, unsigned int *a2, int a3)
   unsigned int v12[18]; 
 
   target_02242908(*(void **)((*(u32 *)0x22557d0u) + 132));
-  target_02098a98(v12);
-  if ( target_02098d78(v12, (char *)a1) == 0 )
-    target_02094ec0();
+  InitFileHandle(v12);
+  if ( FS_OpenFile(v12, (char *)a1) == 0 )
+    HaltForever();
   v6 = v12[10] - v12[9];
   if ( a2 != 0 )
     *a2 = v6;
@@ -78,15 +86,15 @@ int * ov030_02241f84_usa_typed_bounded_names(int *a1, unsigned int *a2, int a3)
   else
     v7 = a3;
   v11 = (unsigned int *)target_022438b4(v6, v7);
-  target_02098f14(v12, (int)v11, v6);
-  target_02098dc0(v12);
+  FileRead(v12, (int)v11, v6);
+  FileResetSeekState(v12);
   if ( v7 > 0 )
     return (int *)v11;
   v9 = *v11 >> 8;
   if ( a2 != 0 )
     *a2 = v9;
   v10 = (unsigned int *)target_022438b4(v9, a3);
-  target_02095860(v11, v10);
+  RegisterGraphicsResourceData(v11, v10);
   target_022438d8((unsigned int *)&v11);
   return (int *)v10;
 }

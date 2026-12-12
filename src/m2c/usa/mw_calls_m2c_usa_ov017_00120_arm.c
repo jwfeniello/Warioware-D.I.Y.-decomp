@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CommitGraphicsFrameAndShowPrompt ov017_021ed890_usa_m2c
+#define SetEnabledTrue ov017_021edb3c_usa_m2c
+#define CallRefreshGraphicsEditorState ov017_021ee1e8_usa_m2c
+#define SetEnabledFalse ov017_021ede4c_usa_m2c
+#define RefreshGraphicsEditorState target_021eca68
+#define DrawObjectSizeChange_021eda54 target_021eda54
+#define SetObjectAnimationByte target_02031070
+#define SetPromptTextImmediate target_02039814
+#define GetMessageString target_0200c3cc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,31 +29,31 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02031070();
- target_02039814();
- target_021eca68();
- target_021eda54();
+ SetObjectAnimationByte();
+ SetPromptTextImmediate();
+ RefreshGraphicsEditorState();
+ DrawObjectSizeChange_021eda54();
 extern M2C_UNK target_021a2760;
 extern M2C_UNK target_021cad24;
 extern s32 target_021a2bcc;
 extern s32 target_021a2c8c;
-s32 target_0200c3cc();
+s32 GetMessageString();
 
-void ov017_021ed890_usa_m2c(void *arg0) {
-    target_02031070(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, target_021a2c8c, (u8) M2C_FIELD(arg0, s32 *, 0x1CDB4));
-    target_02039814(arg0, target_0200c3cc(&target_021a2760, 0xF002C));
-    target_021eca68(arg0);
+void CommitGraphicsFrameAndShowPrompt(void *arg0) {
+    SetObjectAnimationByte(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, target_021a2c8c, (u8) M2C_FIELD(arg0, s32 *, 0x1CDB4));
+    SetPromptTextImmediate(arg0, GetMessageString(&target_021a2760, 0xF002C));
+    RefreshGraphicsEditorState(arg0);
 }
 
-void ov017_021edb3c_usa_m2c(s32 arg0) {
-    target_021eda54(arg0, 1);
+void SetEnabledTrue(s32 arg0) {
+    DrawObjectSizeChange_021eda54(arg0, 1);
 }
 
-void ov017_021ee1e8_usa_m2c(void) {
-    target_021eca68();
+void CallRefreshGraphicsEditorState(void) {
+    RefreshGraphicsEditorState();
 }
 
-void ov017_021ede4c_usa_m2c(s32 arg0) {
-    target_021eda54(arg0, 0);
+void SetEnabledFalse(s32 arg0) {
+    DrawObjectSizeChange_021eda54(arg0, 0);
 }
 

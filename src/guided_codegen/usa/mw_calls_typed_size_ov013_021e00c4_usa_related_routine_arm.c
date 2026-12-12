@@ -1,4 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectPreviewPageAndAnimate ov013_021e00c4_usa_related_routine
+#define SceneThunk_CallMember38Virtual08_021e3440 target_021e3440
+#define SelectPreviewScenePage target_021e0110
+#define SetAnimationCallback target_0200ee5c_a2268080218
+#define GetMessageString target_0200c3cc
+#define SelectTransferDialogSprites target_021fc8ec
+#define PlaySoundEffect target_02005ba4
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define SetTransferPromptCallback target_021fc004
+#define ShowTransferMenuPrompt target_021fcb2c
+#define RequestTransferChannelItem target_021ff748
+#define RefreshTransferPanelEntrySprites target_02201b00
+#define SetTransferWidgetAnimations target_022025a8
+#define ConfigureTransferTransition target_0220276c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -40,29 +56,29 @@ typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_021e3440;
+extern M2C_UNK SceneThunk_CallMember38Virtual08_021e3440;
 extern M2C_UNK target_02206030;
 extern M2C_UNK target_02206080;
 extern s32 target_021a2760;
 extern u32 target_021a59e4;
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void * target_021fc8ec(void *, u32);
-void target_02005ba4(void *, s32);
-void target_020386ec(void *, void *, s32, s32);
-void target_021e0110(void *);
-void target_021fc004(void *, s32, s32, s32);
-void target_021fcb2c(void *, s8 *, void *, void *);
-void target_021ff748(void *, s8);
-void target_02201b00(void *, void *, s32, s32);
-void target_022025a8(void *, u32);
-void target_0220276c(void *, s32, u8, u8, s32);
+s8 * GetMessageString(M2C_UNK *, s32);
+void * SelectTransferDialogSprites(void *, u32);
+void PlaySoundEffect(void *, s32);
+void ConfigurePromptWindow_020386ec(void *, void *, s32, s32);
+void SelectPreviewScenePage(void *);
+void SetTransferPromptCallback(void *, s32, s32, s32);
+void ShowTransferMenuPrompt(void *, s8 *, void *, void *);
+void RequestTransferChannelItem(void *, s8);
+void RefreshTransferPanelEntrySprites(void *, void *, s32, s32);
+void SetTransferWidgetAnimations(void *, u32);
+void ConfigureTransferTransition(void *, s32, u8, u8, s32);
 
-void ov013_021e00c4_usa_related_routine(void *arg0)
+void SelectPreviewPageAndAnimate(void *arg0)
 {
-  extern void target_0200ee5c_a2268080218(void *, s32, Copy2);
+  extern void SetAnimationCallback(void *, s32, Copy2);
   Copy2 local_0_2;
-  target_021e0110(arg0);
-  *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&target_021e3440)) + 0));
-  *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_021e3440)) + 4))) - 0x70;
-  target_0200ee5c_a2268080218((u8 *)arg0+0x6470, 0, local_0_2);
+  SelectPreviewScenePage(arg0);
+  *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&SceneThunk_CallMember38Virtual08_021e3440)) + 0));
+  *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&SceneThunk_CallMember38Virtual08_021e3440)) + 4))) - 0x70;
+  SetAnimationCallback((u8 *)arg0+0x6470, 0, local_0_2);
 }

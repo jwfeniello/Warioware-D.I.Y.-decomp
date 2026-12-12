@@ -1,7 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TransposeGeneratedNotes ov018_021fa330_usa_TransposeGeneratedNotes
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern "C" void ov018_021fa330_usa_TransposeGeneratedNotes(u8 *s, s8 *notes,
+extern "C" void TransposeGeneratedNotes(u8 *s, s8 *notes,
                                                            int amount, int low,
                                                            int high) {
   int min = 24, max = 0;

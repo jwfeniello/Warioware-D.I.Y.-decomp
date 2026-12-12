@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OS_GetTick target_02094654
+#define WM_StartMP target_0209f8ac
+#define TailCall_0209fee0 target_020a0828
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,7 +23,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_02094654();
+ OS_GetTick();
  target_02214570();
  target_0223effc();
  target_0223fcd0();
@@ -26,8 +31,8 @@ typedef s64 M2C_UNK64;
  target_022419e4();
 extern M2C_UNK (*target_022557c4)(M2C_UNK, M2C_UNK *, u16, u16);
 extern void *target_022557cc;
-s32 target_0209f8ac();
-s32 target_020a0828();
+s32 WM_StartMP();
+s32 TailCall_0209fee0();
 s32 target_0223cddc();
 void target_02240124();
 
@@ -36,7 +41,7 @@ s32 ov030_0224008c_usa_m2c_sweep_sp2p4_natural(void) {
         return 1;
     }
     target_0223fcd0(4);
-    if (target_0209f8ac(target_02240124, M2C_FIELD(&target_022557c4, void **, 4) + 0x1060, (u16) M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x12A4), M2C_FIELD(&target_022557c4, void **, 4) + 0xF80, (s32) (u16) M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x12A0), 1) == 2) {
+    if (WM_StartMP(target_02240124, M2C_FIELD(&target_022557c4, void **, 4) + 0x1060, (u16) M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x12A4), M2C_FIELD(&target_022557c4, void **, 4) + 0xF80, (s32) (u16) M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x12A0), 1) == 2) {
         return 1;
     }
     target_0223fd4c();
@@ -48,7 +53,7 @@ s32 ov030_0224038c_usa_m2c_sweep_sp2p4_natural(void) {
         return 0;
     }
     target_0223fcd0(3);
-    if (target_020a0828(M2C_FIELD(&target_022557c4, void **, 4) + 0x1E00) == 2) {
+    if (TailCall_0209fee0(M2C_FIELD(&target_022557c4, void **, 4) + 0x1E00) == 2) {
         return 1;
     }
     target_0223fd4c();
@@ -72,9 +77,9 @@ void ov030_02240e34_usa_m2c_sweep_sp2p4_byte(void *arg0, void *arg1) {
     M2C_FIELD(target_022557cc, s32 *, 0xAC8) = (s32) M2C_FIELD(arg1, s32 *, 0x14);
     M2C_FIELD(target_022557cc, u8 *, 0xA92) = (u8) M2C_FIELD(arg1, u8 *, 0x18);
     M2C_FIELD(target_022557cc, s8 *, 0xACC) = 2;
-    target_02094654();
+    OS_GetTick();
     target_02214570(target_022557cc + 0x64C);
-    target_02094654();
+    OS_GetTick();
     M2C_FIELD(target_022557cc, s32 *, 0xAA4) = target_0223cddc();
 }
 

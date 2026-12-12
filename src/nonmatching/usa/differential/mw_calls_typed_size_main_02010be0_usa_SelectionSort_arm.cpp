@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectionSort main_02010be0_usa_SelectionSort
+#define SwapWords_02010af4 target_02010af4
+/* NAMES END */
 typedef unsigned int u32;
 
 typedef int (*LessFunc)(u32 a, u32 b);
@@ -7,10 +11,10 @@ struct Compare {
 };
 
 extern "C" {
-void target_02010af4(u32 *a, u32 *b);
+void SwapWords_02010af4(u32 *a, u32 *b);
 }
 
-extern "C" void main_02010be0_usa_SelectionSort(u32 *first, u32 *last, Compare *comp)
+extern "C" void SelectionSort(u32 *first, u32 *last, Compare *comp)
 {
     u32 *end;
     u32 *p;
@@ -31,6 +35,6 @@ extern "C" void main_02010be0_usa_SelectionSort(u32 *first, u32 *last, Compare *
             }
         }
         if (best != p)
-            target_02010af4(best, p);
+            SwapWords_02010af4(best, p);
     }
 }

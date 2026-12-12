@@ -1,4 +1,32 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructWidgetList_02011758 target_02011758
+#define ConstructArrayElements target_020b5f70
+#define DestructWidget_02012898 target_02012898
+#define ConstructWithVtable_021def14 target_021def14
+#define ConstructSceneControlBase target_02008c18
+#define ConstructWidget_0200dcd0 target_0200dcd0
+#define ConstructImageBuffer target_01ff81c4
+#define DestructWidget_0203d6e4 target_0203d6e4
+#define InitSoundHandle target_02005b54
+#define DestructImageBufferC target_02008c44
+#define ConstructPromptSprite target_02039e10
+#define RecoveredRoutine_0203d4f4 target_0203d4f4
+#define AllocWithFlags target_02002730
+#define OS_GetMacAddress target_02094c8c
+#define ExpandTextMarkers target_0200c084
+#define ConstructListControl target_02011f90
+#define ConstructSceneBaseControls target_02035084
+#define ConstructMenuSceneControls target_0203d560
+#define InitSceneControlBase target_02040814
+#define ConstructTransferPanelState target_021def48
+#define ConstructResourceHandle target_0200138c
+#define Alloc target_02002840
+#define InitTextStringBuffer target_0200c034
+#define MemFill32_0209561c target_0209561c
+#define ClearQuad_021deefc target_021deefc
+#define ReplaceOwnedObject_021dfba8 target_021dfba8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -61,37 +89,37 @@ typedef int code(...);
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" M2C_UNK ** target_0200dcd0(...);
-extern "C" M2C_UNK ** target_021def14(...);
-extern "C" s32 target_02012898(...);
-extern "C" s32 target_0203d6e4(...);
-extern "C" s32 target_02094c8c(...);
-extern "C" s8 * target_0200c084(...);
+extern "C" M2C_UNK ** ConstructWidget_0200dcd0(...);
+extern "C" M2C_UNK ** ConstructWithVtable_021def14(...);
+extern "C" s32 DestructWidget_02012898(...);
+extern "C" s32 DestructWidget_0203d6e4(...);
+extern "C" s32 OS_GetMacAddress(...);
+extern "C" s8 * ExpandTextMarkers(...);
 extern "C" u8 target_02206464[];
 extern "C" u8 target_02206e84[];
 extern "C" u8 target_02206ee4[];
 extern "C" u8 target_02206f54[];
 extern "C" u8 target_022082b0[];
-extern "C" void * target_02005b54(...);
-extern "C" void * target_02008c44(...);
-extern "C" void * target_02011758(...);
-extern "C" void * target_02011f90(...);
-extern "C" void * target_02035084(...);
-extern "C" void * target_02039e10(...);
-extern "C" void * target_0203d4f4(...);
-extern "C" void * target_0203d560(...);
-extern "C" void * target_02040814(...);
-extern "C" void * target_021def48(...);
-extern "C" void target_01ff81c4(...);
-extern "C" void target_0200138c(...);
-extern "C" u32 target_02002730(...);
-extern "C" void *target_02002840(...);
-extern "C" void target_02008c18(...);
-extern "C" void target_0200c034(...);
-extern "C" void target_0209561c(...);
-extern "C" void target_020b5f70(...);
-extern "C" void target_021deefc(...);
-extern "C" void target_021dfba8(...);
+extern "C" void * InitSoundHandle(...);
+extern "C" void * DestructImageBufferC(...);
+extern "C" void * ConstructWidgetList_02011758(...);
+extern "C" void * ConstructListControl(...);
+extern "C" void * ConstructSceneBaseControls(...);
+extern "C" void * ConstructPromptSprite(...);
+extern "C" void * RecoveredRoutine_0203d4f4(...);
+extern "C" void * ConstructMenuSceneControls(...);
+extern "C" void * InitSceneControlBase(...);
+extern "C" void * ConstructTransferPanelState(...);
+extern "C" void ConstructImageBuffer(...);
+extern "C" void ConstructResourceHandle(...);
+extern "C" u32 AllocWithFlags(...);
+extern "C" void *Alloc(...);
+extern "C" void ConstructSceneControlBase(...);
+extern "C" void InitTextStringBuffer(...);
+extern "C" void MemFill32_0209561c(...);
+extern "C" void ConstructArrayElements(...);
+extern "C" void ClearQuad_021deefc(...);
+extern "C" void ReplaceOwnedObject_021dfba8(...);
 
 extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
 
@@ -103,14 +131,14 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
   undefined *puVar4;
   undefined1 auStack_1c [8];
   
-  target_0200138c(arg0 + 0x4bb9c);
-  target_02035084(arg0,(undefined *)((u32)target_02206464));
+  ConstructResourceHandle(arg0 + 0x4bb9c);
+  ConstructSceneBaseControls(arg0,(undefined *)((u32)target_02206464));
   *(undefined4 *)arg0 = ((u32)target_02206e84);
   *(undefined4 *)(arg0 + 0x4bb9c) = ((u32)target_02206f54);
   *(undefined4 *)(arg0 + 0x38) = ((u32)target_02206ee4);
   puVar4 = arg0 + 0x24c8;
   do {
-    target_021deefc(puVar4);
+    ClearQuad_021deefc(puVar4);
     puVar4 = puVar4 + 0x10;
   } while (puVar4 < arg0 + 0x2528);
   *(undefined4 *)(arg0 + 0x2528) = 0;
@@ -186,93 +214,93 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
   arg0[0x261f] = 0;
   arg0[0x2620] = 0;
   arg0[0x2621] = 0;
-  target_021def14(arg0 + 0x262c);
-  target_021def14(arg0 + 0x2704);
-  target_020b5f70((int)(arg0 + 0x27dc),7,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x31ec);
-  target_020b5f70((int)(arg0 + 0x32c4),3,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x3714);
-  target_020b5f70((int)(arg0 + 0x37ec),2,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0x3acc),4,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0x408c),3,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x44dc);
-  target_020b5f70((int)(arg0 + 0x45b4),3,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x4a04);
-  target_020b5f70((int)(arg0 + 0x4adc),0x17,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x6bec);
-  target_021def14(arg0 + 0x6cc4);
-  target_021def14(arg0 + 0x6d9c);
-  target_020b5f70((int)(arg0 + 0x6e74),0x1a,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x93d4);
-  target_020b5f70((int)(arg0 + 0x94ac),4,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x9a6c);
-  target_020b5f70((int)(arg0 + 0x9b44),5,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0xa274),5,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0xa9a4),10,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0xb804),0x1e,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0xe324);
-  target_020b5f70((int)(arg0 + 0xe3fc),10,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0xf25c),10,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x100bc);
-  target_020b5f70((int)(arg0 + 0x10194),2,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x10474);
-  target_020b5f70((int)(arg0 + 0x1054c),3,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0x1099c),6,0x174,target_0203d4f4,((u32)target_0203d6e4));
-  target_020b5f70((int)(arg0 + 0x11254),6,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x11af4);
-  target_020b5f70((int)(arg0 + 0x11bcc),0x18,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x13e4c);
-  target_020b5f70((int)(arg0 + 0x13f24),4,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x144e4);
-  target_021def14(arg0 + 0x145bc);
-  target_020b5f70((int)(arg0 + 0x14694),8,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0x15214),8,0x174,target_0203d4f4,((u32)target_0203d6e4));
-  target_020b5f70((int)(arg0 + 0x15db4),8,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0x16934),8,0x170,target_02011758,((u32)target_02012898));
-  target_021def14(arg0 + 0x174b4);
-  target_020b5f70((int)(arg0 + 0x1758c),8,0x170,target_02011758,((u32)target_02012898));
-  target_02011758(arg0 + 0x1810c);
-  target_021def14(arg0 + 0x1827c);
-  target_02011758(arg0 + 0x18354);
-  target_02011758(arg0 + 0x184c4);
-  target_021def14(arg0 + 0x18634);
-  target_021def14(arg0 + 0x1870c);
-  target_020b5f70((int)(arg0 + 0x187e4),3,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0x18c34),3,0x170,target_02011758,((u32)target_02012898));
-  target_02011758(arg0 + 0x19084);
-  target_0203d560(arg0 + 0x191f4);
+  ConstructWithVtable_021def14(arg0 + 0x262c);
+  ConstructWithVtable_021def14(arg0 + 0x2704);
+  ConstructArrayElements((int)(arg0 + 0x27dc),7,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x31ec);
+  ConstructArrayElements((int)(arg0 + 0x32c4),3,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x3714);
+  ConstructArrayElements((int)(arg0 + 0x37ec),2,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0x3acc),4,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0x408c),3,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x44dc);
+  ConstructArrayElements((int)(arg0 + 0x45b4),3,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x4a04);
+  ConstructArrayElements((int)(arg0 + 0x4adc),0x17,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x6bec);
+  ConstructWithVtable_021def14(arg0 + 0x6cc4);
+  ConstructWithVtable_021def14(arg0 + 0x6d9c);
+  ConstructArrayElements((int)(arg0 + 0x6e74),0x1a,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x93d4);
+  ConstructArrayElements((int)(arg0 + 0x94ac),4,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x9a6c);
+  ConstructArrayElements((int)(arg0 + 0x9b44),5,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0xa274),5,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0xa9a4),10,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0xb804),0x1e,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0xe324);
+  ConstructArrayElements((int)(arg0 + 0xe3fc),10,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0xf25c),10,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x100bc);
+  ConstructArrayElements((int)(arg0 + 0x10194),2,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x10474);
+  ConstructArrayElements((int)(arg0 + 0x1054c),3,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0x1099c),6,0x174,RecoveredRoutine_0203d4f4,((u32)DestructWidget_0203d6e4));
+  ConstructArrayElements((int)(arg0 + 0x11254),6,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x11af4);
+  ConstructArrayElements((int)(arg0 + 0x11bcc),0x18,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x13e4c);
+  ConstructArrayElements((int)(arg0 + 0x13f24),4,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x144e4);
+  ConstructWithVtable_021def14(arg0 + 0x145bc);
+  ConstructArrayElements((int)(arg0 + 0x14694),8,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0x15214),8,0x174,RecoveredRoutine_0203d4f4,((u32)DestructWidget_0203d6e4));
+  ConstructArrayElements((int)(arg0 + 0x15db4),8,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0x16934),8,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWithVtable_021def14(arg0 + 0x174b4);
+  ConstructArrayElements((int)(arg0 + 0x1758c),8,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWidgetList_02011758(arg0 + 0x1810c);
+  ConstructWithVtable_021def14(arg0 + 0x1827c);
+  ConstructWidgetList_02011758(arg0 + 0x18354);
+  ConstructWidgetList_02011758(arg0 + 0x184c4);
+  ConstructWithVtable_021def14(arg0 + 0x18634);
+  ConstructWithVtable_021def14(arg0 + 0x1870c);
+  ConstructArrayElements((int)(arg0 + 0x187e4),3,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0x18c34),3,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWidgetList_02011758(arg0 + 0x19084);
+  ConstructMenuSceneControls(arg0 + 0x191f4);
   *(undefined4 *)(arg0 + 0x22bd8) = 0;
-  target_02040814(arg0 + 0x22bdc);
-  target_020b5f70((int)(arg0 + 0x22e98),0x24,0x170,target_02011758,((u32)target_02012898));
-  target_02011758(arg0 + 0x26258);
-  target_02011758(arg0 + 0x263c8);
-  target_021def14(arg0 + 0x26538);
-  target_020b5f70((int)(arg0 + 0x26610),0xc,0x170,target_02011758,((u32)target_02012898));
-  target_02039e10(arg0 + 0x27750);
-  target_02039e10(arg0 + 0x278e0);
-  target_020b5f70((int)(arg0 + 0x27a70),3,0x170,target_02011758,((u32)target_02012898));
-  target_020b5f70((int)(arg0 + 0x27ec0),4,0x170,target_02011758,((u32)target_02012898));
-  target_0200dcd0(arg0 + 0x28480);
-  target_0200dcd0(arg0 + 0x28548);
-  target_0200dcd0(arg0 + 0x28610);
-  target_0200dcd0(arg0 + 0x286d8);
-  target_02011f90(arg0 + 0x287a0);
-  target_020b5f70((int)(arg0 + 0x2887c),4,0x14,target_02008c18,((u32)target_02008c44));
-  target_020b5f70((int)(arg0 + 0x288cc),0x1a,0x14,target_02008c18,((u32)target_02008c44));
-  target_02008c18(arg0 + 0x28ad4);
-  target_02008c18(arg0 + 0x28ae8);
-  target_02008c18(arg0 + 0x28afc);
-  target_02008c18(arg0 + 0x28b10);
-  target_02008c18(arg0 + 0x28b24);
-  target_02008c18(arg0 + 0x28b38);
-  target_02008c18(arg0 + 0x28b4c);
-  target_02008c18(arg0 + 0x28b60);
-  target_02008c18(arg0 + 0x28b74);
-  target_01ff81c4(arg0 + 0x28b88);
-  target_01ff81c4(arg0 + 0x28bd8);
-  target_01ff81c4(arg0 + 0x28c28);
-  target_01ff81c4(arg0 + 0x28c78);
-  target_0200c034(arg0 + 0x28cc8);
+  InitSceneControlBase(arg0 + 0x22bdc);
+  ConstructArrayElements((int)(arg0 + 0x22e98),0x24,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWidgetList_02011758(arg0 + 0x26258);
+  ConstructWidgetList_02011758(arg0 + 0x263c8);
+  ConstructWithVtable_021def14(arg0 + 0x26538);
+  ConstructArrayElements((int)(arg0 + 0x26610),0xc,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructPromptSprite(arg0 + 0x27750);
+  ConstructPromptSprite(arg0 + 0x278e0);
+  ConstructArrayElements((int)(arg0 + 0x27a70),3,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructArrayElements((int)(arg0 + 0x27ec0),4,0x170,ConstructWidgetList_02011758,((u32)DestructWidget_02012898));
+  ConstructWidget_0200dcd0(arg0 + 0x28480);
+  ConstructWidget_0200dcd0(arg0 + 0x28548);
+  ConstructWidget_0200dcd0(arg0 + 0x28610);
+  ConstructWidget_0200dcd0(arg0 + 0x286d8);
+  ConstructListControl(arg0 + 0x287a0);
+  ConstructArrayElements((int)(arg0 + 0x2887c),4,0x14,ConstructSceneControlBase,((u32)DestructImageBufferC));
+  ConstructArrayElements((int)(arg0 + 0x288cc),0x1a,0x14,ConstructSceneControlBase,((u32)DestructImageBufferC));
+  ConstructSceneControlBase(arg0 + 0x28ad4);
+  ConstructSceneControlBase(arg0 + 0x28ae8);
+  ConstructSceneControlBase(arg0 + 0x28afc);
+  ConstructSceneControlBase(arg0 + 0x28b10);
+  ConstructSceneControlBase(arg0 + 0x28b24);
+  ConstructSceneControlBase(arg0 + 0x28b38);
+  ConstructSceneControlBase(arg0 + 0x28b4c);
+  ConstructSceneControlBase(arg0 + 0x28b60);
+  ConstructSceneControlBase(arg0 + 0x28b74);
+  ConstructImageBuffer(arg0 + 0x28b88);
+  ConstructImageBuffer(arg0 + 0x28bd8);
+  ConstructImageBuffer(arg0 + 0x28c28);
+  ConstructImageBuffer(arg0 + 0x28c78);
+  InitTextStringBuffer(arg0 + 0x28cc8);
   *(undefined4 *)(arg0 + 0x28d14) = 3;
   *(undefined4 *)(arg0 + 0x28d18) = 0;
   *(undefined4 *)(arg0 + 0x28d1c) = 0;
@@ -337,8 +365,8 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
   *(undefined4 *)(arg0 + 0x4b1b4) = 0;
   *(undefined4 *)(arg0 + 0x4b1b8) = 0;
   arg0[0x4ba7c] = 0;
-  target_02005b54(arg0 + 0x4bb80);
-  target_02005b54(arg0 + 0x4bb88);
+  InitSoundHandle(arg0 + 0x4bb80);
+  InitSoundHandle(arg0 + 0x4bb88);
   *(undefined4 *)(arg0 + 0x4bb90) = 0;
   *(undefined4 *)(arg0 + 0x4bb94) = 0;
   arg0[0x4bb98] = 0;
@@ -348,16 +376,16 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
     *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + iVar2 * 8 + 0x28d54))) = 0;
     iVar2 = iVar3;
   } while (iVar3 < 0x17);
-  arg0_00 = (undefined *)target_02002840(0x128);
+  arg0_00 = (undefined *)Alloc(0x128);
   puVar4 = arg0_00;
   if (arg0_00 != (undefined *)0x0) {
-    puVar4 = (unsigned char *)(target_021def48(arg0_00));
+    puVar4 = (unsigned char *)(ConstructTransferPanelState(arg0_00));
   }
-  target_021dfba8(arg0 + 0x28e7c,puVar4);
-  target_0209561c(*(uint *)(arg0 + 0x39fa4),0,0x11100);
-  *(undefined4 *)(arg0 + 0x39fac) = target_02002730(0x20,0);
-  *(undefined4 *)(arg0 + 0x39fb0) = target_02002730(0x20,0);
-  target_0200c084(arg0 + 0x28cc8,(undefined *)((u32)target_022082b0));
+  ReplaceOwnedObject_021dfba8(arg0 + 0x28e7c,puVar4);
+  MemFill32_0209561c(*(uint *)(arg0 + 0x39fa4),0,0x11100);
+  *(undefined4 *)(arg0 + 0x39fac) = AllocWithFlags(0x20,0);
+  *(undefined4 *)(arg0 + 0x39fb0) = AllocWithFlags(0x20,0);
+  ExpandTextMarkers(arg0 + 0x28cc8,(undefined *)((u32)target_022082b0));
   iVar2 = 0;
   do {
     iVar3 = iVar2 + 1;
@@ -369,7 +397,7 @@ extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
     puVar4 = arg0 + 0x38;
   }
   *(undefined **)(arg0 + 0x90) = puVar4;
-  target_02094c8c((int)auStack_1c);
+  OS_GetMacAddress((int)auStack_1c);
   return arg0;
 }
 

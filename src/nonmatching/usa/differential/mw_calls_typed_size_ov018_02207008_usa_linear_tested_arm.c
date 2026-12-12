@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define __sinit_ov018_02207008 ov018_02207008_usa_linear
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -43,7 +46,7 @@ extern u8 target_0220b09c[];
 extern u8 target_0220b29c[];
 extern u8 target_0220b5dc[];
 
-void ov018_02207008_usa_linear(void) {
+void __sinit_ov018_02207008(void) {
     u32 value1 = *(u32 *)((((u32)target_0220a244) + 0x13c));
     *(u32 *)((((u32)target_0220ad1c) + 0x18)) = (*(u32 *)((((u32)target_0220a244) + 0x138)));
     *(u32 *)((((u32)target_0220ad1c) + 0x1c)) = (value1 - 0x70);

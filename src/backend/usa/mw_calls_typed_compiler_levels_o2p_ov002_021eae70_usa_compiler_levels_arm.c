@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshMenuStatPanel ov002_021eae70_usa_compiler_levels
+#define SetControlVisibility target_0200ea20
+#define AnimateEntryScoreWidget target_021e65f4_a3
+#define DisplayMenuStatRows target_021ea950
+#define DisplayMenuRecordStats target_021eab08
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -35,12 +42,12 @@ extern s32 target_020c0b64;
 extern s32 target_021a2c04;
 extern s32 target_021a2c60;
 extern s32 target_021a2d24;
-void  target_021e65f4_a3(void *, s32, s32);
-void target_0200ea20(void *, s32);
-void target_021ea950(void *, M2C_UNK *);
-void target_021eab08(void *, M2C_UNK *);
+void  AnimateEntryScoreWidget(void *, s32, s32);
+void SetControlVisibility(void *, s32);
+void DisplayMenuStatRows(void *, M2C_UNK *);
+void DisplayMenuRecordStats(void *, M2C_UNK *);
 
-void ov002_021eae70_usa_compiler_levels(void *arg0, s32 arg1) {
+void RefreshMenuStatPanel(void *arg0, s32 arg1) {
     s32 *var_r1;
     s32 var_r8;
 
@@ -50,13 +57,13 @@ void ov002_021eae70_usa_compiler_levels(void *arg0, s32 arg1) {
     }
     if (target_021a2c04 == 0) {
         if (target_021a2c60 == 0) {
-            target_0200ea20(arg0 + 0x1107C, 1);
-            target_021e65f4_a3(arg0, (s32) (arg0 + 0x1107C), arg1);
+            SetControlVisibility(arg0 + 0x1107C, 1);
+            AnimateEntryScoreWidget(arg0, (s32) (arg0 + 0x1107C), arg1);
         }
         if (arg1 != 0) {
             var_r8 = 1;
             do {
-                target_0200ea20((void *) ((var_r8 * 0x170) + (s32) (arg0 + 0x11154)), 0);
+                SetControlVisibility((void *) ((var_r8 * 0x170) + (s32) (arg0 + 0x11154)), 0);
                 var_r8 += 1;
             } while (var_r8 < 0x10);
             if (target_020c0b64 == 4) {
@@ -65,9 +72,9 @@ void ov002_021eae70_usa_compiler_levels(void *arg0, s32 arg1) {
                 var_r1 = &target_021a2d24;
             }
             if (((u32) (M2C_FIELD(arg0, u8 *, 0x2DC53) << 0x1E) >> 0x1F) != 0) {
-                target_021eab08(arg0, var_r1);
+                DisplayMenuRecordStats(arg0, var_r1);
             } else {
-                target_021ea950(arg0, var_r1);
+                DisplayMenuStatRows(arg0, var_r1);
             }
             M2C_FIELD(arg0, u8 *, 0x2DC52) = (u8) (M2C_FIELD(arg0, u8 *, 0x2DC52) | 0x80);
             return;
@@ -75,7 +82,7 @@ void ov002_021eae70_usa_compiler_levels(void *arg0, s32 arg1) {
         M2C_FIELD(arg0, u8 *, 0x2DC52) = (u8) (M2C_FIELD(arg0, u8 *, 0x2DC52) & ~0x80);
         return;
     }
-    target_0200ea20(arg0 + 0x1107C, 0);
+    SetControlVisibility(arg0 + 0x1107C, 0);
     M2C_FIELD(arg0, u8 *, 0x2DC52) = (u8) (M2C_FIELD(arg0, u8 *, 0x2DC52) & ~0x80);
 }
 

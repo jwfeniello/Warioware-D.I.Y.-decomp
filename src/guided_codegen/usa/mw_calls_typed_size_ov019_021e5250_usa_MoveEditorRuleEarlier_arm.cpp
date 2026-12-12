@@ -1,7 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MoveEditorRuleEarlier ov019_021e5250_usa_MoveEditorRuleEarlier
+/* NAMES END */
 // Moves the selected rule, rule item, win-condition group or win condition
 // one place earlier, swapping it with its neighbour.
 #include "wwdiy/rule_editor.h"
-extern "C" void ov019_021e5250_usa_MoveEditorRuleEarlier(u8 *editor,
+extern "C" void MoveEditorRuleEarlier(u8 *editor,
                                                          u8 *widget) {
   EntryScratch pair;
   SavedRule savedRule;

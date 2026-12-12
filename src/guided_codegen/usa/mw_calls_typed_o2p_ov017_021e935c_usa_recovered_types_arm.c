@@ -1,4 +1,45 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ToggleSelectionFrameButton ov017_021e935c_usa_recovered_types
+#define DrawSelectionFrame target_021f2d0c
+#define ActivateButtonAndPlaySound target_02037bd4
+#define AnimatePromptTextFromTable target_02037cf8
+#define ClampCanvasScrollAndUpdateArrows target_021f180c
+#define CountUtf8Characters target_02001174
+#define IsSceneEnabled target_02039dbc
+#define DynamicCast target_020b6384
+#define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
+#define GetFrameTileDataPtr target_021f5f54
+#define GetMessageString target_0200c3cc
+#define _s32_div_f target_020b3f68
+#define LoadTwoResources target_0200136c
+#define PlaySoundEffect target_02005ba4
+#define ApplySpriteOnce target_02005bbc
+#define StartScreenFadeOnce target_02005f30
+#define ResetMenuSoundState target_02005f8c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define SetEntryAnimation target_02011960
+#define SelectNodeEntry target_02011cc8
+#define ResetAllNodeEntries target_02011d3c
+#define UpdateWidgetMotionAnimation target_02037d88
+#define SetWidgetValueAndAnimate target_02039324
+#define AnimatePromptText target_0203956c
+#define ClampInt_021e4664 target_021e4664
+#define ResetGraphicsCanvasForAssetType target_021e4ff0
+#define ApplyGraphicsEditorToolMode target_021e6d18
+#define WrapValueToRange target_021e98b0
+#define ApplyGraphicsSelection target_021f1dd4
+#define RenderStampListIcons target_021f20c4
+#define LoadStampSheetAndRenderIcons target_021f2358
+#define RenderTextStampGlyphs target_021f266c
+#define LoadImageResourceToSprite target_021f293c
+#define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0
+#define ResetGraphicsFrameAnim target_021f34a4
+#define UpdateToggleButtonFrame1DDFC target_021f4250
+#define WriteCanvasToEditTarget target_021f51f4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,11 +70,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02005bbc_arg0 {
+struct Data_ApplySpriteOnce_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_02005f30_arg0 {
+struct Data_StartScreenFadeOnce_arg0 {
     u8 padding_0[872658];
     u8 field_d50d2;
     u8 padding_d50d3[1];
@@ -41,60 +82,60 @@ struct Data_func_02005f30_arg0 {
     u8 padding_d50d8[8];
     u32 field_d50e0;
 };
-struct Data_func_02005f8c_arg0 {
+struct Data_ResetMenuSoundState_arg0 {
     u8 padding_0[872658];
     u8 field_d50d2;
     u8 padding_d50d3[13];
     u32 field_d50e0;
 };
-struct Data_func_0200aa2c_arg0_field1c {
+struct Data_SetSpriteAnimationIndex_arg0_field1c {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field24 {
+struct Data_SetSpriteAnimationIndex_arg0_field24 {
     u8 padding_0[4];
     u16 field_4;
 };
-struct Data_func_0200aa2c_arg0_field3c {
+struct Data_SetSpriteAnimationIndex_arg0_field3c {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54_fieldc {
+struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54 {
+struct Data_SetSpriteAnimationIndex_arg0_field54 {
     u8 padding_0[12];
-    struct Data_func_0200aa2c_arg0_field54_fieldc * field_c;
+    struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc * field_c;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
-    struct Data_func_0200aa2c_arg0_field1c * field_1c;
+    struct Data_SetSpriteAnimationIndex_arg0_field1c * field_1c;
     u8 padding_20[4];
-    struct Data_func_0200aa2c_arg0_field24 * field_24;
+    struct Data_SetSpriteAnimationIndex_arg0_field24 * field_24;
     u8 padding_28[4];
     u32 field_2c;
     u8 padding_30[12];
-    struct Data_func_0200aa2c_arg0_field3c * field_3c;
+    struct Data_SetSpriteAnimationIndex_arg0_field3c * field_3c;
     u8 padding_40[16];
     u32 field_50;
-    struct Data_func_0200aa2c_arg0_field54 * field_54;
+    struct Data_SetSpriteAnimationIndex_arg0_field54 * field_54;
     u32 field_58;
     u8 padding_5c[28];
     s16 field_78;
 };
-struct Data_func_0200c3cc_result {
+struct Data_GetMessageString_result {
     u8 padding_0[1];
     s8 field_1;
     s8 field_2;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u8 padding_28[4];
@@ -110,16 +151,16 @@ struct Data_func_0200ee2c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -127,26 +168,26 @@ struct Data_func_02011960_arg0 {
     u8 padding_142[44];
     s16 field_16e;
 };
-struct Data_func_02011cc8_arg0 {
+struct Data_SelectNodeEntry_arg0 {
     u8 padding_0[204];
     u32 field_cc;
     u8 padding_d0[6];
     s16 field_d6;
     u16 field_d8;
 };
-struct Data_func_02011d3c_arg0 {
+struct Data_ResetAllNodeEntries_arg0 {
     u8 padding_0[204];
     u32 field_cc;
 };
-struct Data_func_02037cf8_arg1_field4 {
+struct Data_AnimatePromptTextFromTable_arg1_field4 {
     u8 padding_0[16];
     u32 field_10;
 };
-struct Data_func_02037cf8_arg1 {
+struct Data_AnimatePromptTextFromTable_arg1 {
     u8 padding_0[4];
-    struct Data_func_02037cf8_arg1_field4 * field_4;
+    struct Data_AnimatePromptTextFromTable_arg1_field4 * field_4;
 };
-struct Data_func_02037cf8_arg0 {
+struct Data_AnimatePromptTextFromTable_arg0 {
     u8 padding_0[3624];
     u16 field_e28;
     s16 field_e2a;
@@ -161,12 +202,12 @@ struct Data_func_02037cf8_arg0 {
     u8 padding_ed0[5384];
     u32 field_23d8;
 };
-struct Data_func_02037d88_arg0_fielde4 {
+struct Data_UpdateWidgetMotionAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02037d88_arg0 {
+struct Data_UpdateWidgetMotionAnimation_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -187,7 +228,7 @@ struct Data_func_02037d88_arg0 {
     u8 padding_41[7];
     u32 field_48;
     u8 padding_4c[152];
-    struct Data_func_02037d88_arg0_fielde4 * field_e4;
+    struct Data_UpdateWidgetMotionAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -195,11 +236,11 @@ struct Data_func_02037d88_arg0 {
     u8 padding_142[34];
     u16 field_164;
 };
-struct Data_func_02039324_arg0_field23b4 {
+struct Data_SetWidgetValueAndAnimate_arg0_field23b4 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_02039324_arg0 {
+struct Data_SetWidgetValueAndAnimate_arg0 {
     u8 padding_0[3624];
     s16 field_e28;
     s16 field_e2a;
@@ -220,7 +261,7 @@ struct Data_func_02039324_arg0 {
     u32 field_2340;
     u32 field_2344;
     u8 padding_2348[108];
-    struct Data_func_02039324_arg0_field23b4 * field_23b4;
+    struct Data_SetWidgetValueAndAnimate_arg0_field23b4 * field_23b4;
     u8 padding_23b8[16];
     u32 field_23c8;
     u32 field_23cc;
@@ -232,7 +273,7 @@ struct Data_func_02039324_arg0 {
     u8 field_23e4;
     u8 field_23e5;
 };
-struct Data_func_0203956c_arg0 {
+struct Data_AnimatePromptText_arg0 {
     u8 padding_0[3624];
     s16 field_e28;
     s16 field_e2a;
@@ -1704,52 +1745,52 @@ extern s32 target_020c0588;
 extern s32 target_021a2760;
 extern s32 target_021a2c88;
 extern s32 target_022054fc;
-extern struct Data_func_02005f8c_arg0 target_020ca010;
+extern struct Data_ResetMenuSoundState_arg0 target_020ca010;
 extern u32 target_021a2bb4;
 extern u32 target_021a2c94;
 extern u8 target_022052c4;
-s32 target_02001174(u8 *);
-s32 target_02039dbc(void);
-s32 target_020b6384(u32 *, M2C_UNK *, M2C_UNK *, s32);
-s32 target_021f4ea4(struct Data_func_ov017_021f4ea4_arg0 *);
-s32 target_021f5f54(struct Data_func_ov017_021f5f54_arg0 *, s32);
-struct Data_func_0200c3cc_result * target_0200c3cc(M2C_UNK *, s32);
-u32 target_021f2d0c(struct Data_func_ov017_021f2d0c_arg0 *);
-u8 * target_020b3f68(s32, s32);
-void target_0200136c(u8 *);
-void target_02005ba4(void *, s32);
-void target_02005bbc(struct Data_func_02005bbc_arg0 *, s32);
-void target_02005f30(struct Data_func_02005f30_arg0 *, s32);
-void target_02005f8c(struct Data_func_02005f8c_arg0 *, s32);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200ee2c(struct Data_func_0200ee2c_arg0 *, s32);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_02011cc8(struct Data_func_02011cc8_arg0 *, s16);
-void target_02011d3c(struct Data_func_02011d3c_arg0 *);
-void target_02037bd4(void *, u32 *, s32, s32, s32);
-void target_02037cf8(struct Data_func_02037cf8_arg0 *, struct Data_func_02037cf8_arg1 *, s32, s32);
-void target_02037d88(struct Data_func_02037d88_arg0 *, s16, s16, s16, s16, s16);
-void target_02039324(struct Data_func_02039324_arg0 *, s32);
-void target_0203956c(struct Data_func_0203956c_arg0 *, s32, s32);
-void target_021e4664(s32 *, s32, s32);
-void target_021e4ff0(struct Data_func_ov017_021e4ff0_arg0 *, s32, s32);
-void target_021e6d18(struct Data_func_ov017_021e6d18_arg0 *);
-void target_021e98b0(s32 *, s32, s32);
+s32 CountUtf8Characters(u8 *);
+s32 IsSceneEnabled(void);
+s32 DynamicCast(u32 *, M2C_UNK *, M2C_UNK *, s32);
+s32 FinishGraphicsToolStep_021f4ea4(struct Data_func_ov017_021f4ea4_arg0 *);
+s32 GetFrameTileDataPtr(struct Data_func_ov017_021f5f54_arg0 *, s32);
+struct Data_GetMessageString_result * GetMessageString(M2C_UNK *, s32);
+u32 DrawSelectionFrame(struct Data_func_ov017_021f2d0c_arg0 *);
+u8 * _s32_div_f(s32, s32);
+void LoadTwoResources(u8 *);
+void PlaySoundEffect(void *, s32);
+void ApplySpriteOnce(struct Data_ApplySpriteOnce_arg0 *, s32);
+void StartScreenFadeOnce(struct Data_StartScreenFadeOnce_arg0 *, s32);
+void ResetMenuSoundState(struct Data_ResetMenuSoundState_arg0 *, s32);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void SelectNodeEntry(struct Data_SelectNodeEntry_arg0 *, s16);
+void ResetAllNodeEntries(struct Data_ResetAllNodeEntries_arg0 *);
+void ActivateButtonAndPlaySound(void *, u32 *, s32, s32, s32);
+void AnimatePromptTextFromTable(struct Data_AnimatePromptTextFromTable_arg0 *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
+void UpdateWidgetMotionAnimation(struct Data_UpdateWidgetMotionAnimation_arg0 *, s16, s16, s16, s16, s16);
+void SetWidgetValueAndAnimate(struct Data_SetWidgetValueAndAnimate_arg0 *, s32);
+void AnimatePromptText(struct Data_AnimatePromptText_arg0 *, s32, s32);
+void ClampInt_021e4664(s32 *, s32, s32);
+void ResetGraphicsCanvasForAssetType(struct Data_func_ov017_021e4ff0_arg0 *, s32, s32);
+void ApplyGraphicsEditorToolMode(struct Data_func_ov017_021e6d18_arg0 *);
+void WrapValueToRange(s32 *, s32, s32);
 void target_021efc38(struct Data_func_ov017_021efc38_arg0 *, s32);
-void target_021f180c(struct Data_func_ov017_021f180c_arg0 *);
-void target_021f1dd4(struct Data_func_ov017_021f1dd4_arg0 *);
-void target_021f20c4(struct Data_func_ov017_021f20c4_arg0 *);
-void target_021f2358(struct Data_func_ov017_021f2358_arg0 *);
-void target_021f266c(struct Data_func_ov017_021f266c_arg0 *);
-void target_021f293c(struct Data_func_ov017_021f293c_arg0 *, M2C_UNK *);
+void ClampCanvasScrollAndUpdateArrows(struct Data_func_ov017_021f180c_arg0 *);
+void ApplyGraphicsSelection(struct Data_func_ov017_021f1dd4_arg0 *);
+void RenderStampListIcons(struct Data_func_ov017_021f20c4_arg0 *);
+void LoadStampSheetAndRenderIcons(struct Data_func_ov017_021f2358_arg0 *);
+void RenderTextStampGlyphs(struct Data_func_ov017_021f266c_arg0 *);
+void LoadImageResourceToSprite(struct Data_func_ov017_021f293c_arg0 *, M2C_UNK *);
 void target_021f311c(struct Data_func_ov017_021f311c_arg0 *);
-void target_021f33b0(struct Data_func_ov017_021f33b0_arg0 *);
-void target_021f34a4(struct Data_func_ov017_021f34a4_arg0 *);
-void target_021f4250(struct Data_func_ov017_021f4250_arg0 *);
-void target_021f51f4(void *);
+void DrawGraphicsEditorBrushPanel_021f33b0(struct Data_func_ov017_021f33b0_arg0 *);
+void ResetGraphicsFrameAnim(struct Data_func_ov017_021f34a4_arg0 *);
+void UpdateToggleButtonFrame1DDFC(struct Data_func_ov017_021f4250_arg0 *);
+void WriteCanvasToEditTarget(void *);
 
-void ov017_021e935c_usa_recovered_types(struct Data_func_ov017_021e935c_arg0 *arg0, struct Data_func_ov017_021e935c_arg1 *arg1) {
+void ToggleSelectionFrameButton(struct Data_func_ov017_021e935c_arg0 *arg0, struct Data_func_ov017_021e935c_arg1 *arg1) {
     s32 outgoing_0;
     s32 var_ip;
     u8 temp_r0;
@@ -1762,8 +1803,8 @@ void ov017_021e935c_usa_recovered_types(struct Data_func_ov017_021e935c_arg0 *ar
         var_r2 = 0;
     }
     arg0->field_1cda7 = var_r2;
-    target_021f180c((struct Data_func_ov017_021f180c_arg0 *) arg0);
-    target_021f2d0c((struct Data_func_ov017_021f2d0c_arg0 *) arg0);
+    ClampCanvasScrollAndUpdateArrows((struct Data_func_ov017_021f180c_arg0 *) arg0);
+    DrawSelectionFrame((struct Data_func_ov017_021f2d0c_arg0 *) arg0);
     target_021f311c((struct Data_func_ov017_021f311c_arg0 *) arg0);
     temp_r0 = arg0->field_1cda7;
     if (temp_r0 == 0) {
@@ -1777,6 +1818,6 @@ void ov017_021e935c_usa_recovered_types(struct Data_func_ov017_021e935c_arg0 *ar
         var_r2_2 = 0;
     }
     outgoing_0 = var_ip;
-    target_02037bd4(arg0, &arg1->field_0, var_r2_2, 1, outgoing_0);
-    target_02037cf8((struct Data_func_02037cf8_arg0 *) arg0, (struct Data_func_02037cf8_arg1 *) arg1, (s32) arg0->field_1cda7, 0);
+    ActivateButtonAndPlaySound(arg0, &arg1->field_0, var_r2_2, 1, outgoing_0);
+    AnimatePromptTextFromTable((struct Data_AnimatePromptTextFromTable_arg0 *) arg0, (struct Data_AnimatePromptTextFromTable_arg1 *) arg1, (s32) arg0->field_1cda7, 0);
 }

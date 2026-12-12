@@ -1,5 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateChildWidgetsWithTime main_0200fef8_usa_UpdateChildWidgetsWithTime
+#define AdvanceComponentTimeIfActive target_0200df2c
+#define InitializeReverseResourceCursor target_0200ffb8
+#define InitializeReverseWidgetEnd target_02010028
+#define IteratorNotEqual_0200ffa0 target_0200ffa0
+#define GetVectorLastElementPtr target_0200fff4
+#define PopVectorBack_02010008 target_02010008
+/* NAMES END */
 #include "src/guided_codegen/usa/widget_children.h"
-extern "C" void target_0200df2c(Collection *, int);
+extern "C" void AdvanceComponentTimeIfActive(Collection *, int);
 class Widget {
 public:
   virtual void slot0();
@@ -9,16 +18,16 @@ public:
   virtual void update(int);
 };
 
-extern "C" void main_0200fef8_usa_UpdateChildWidgetsWithTime(Collection *owner,
+extern "C" void UpdateChildWidgetsWithTime(Collection *owner,
                                                              int arg) {
-  target_0200df2c(owner, arg);
+  AdvanceComponentTimeIfActive(owner, arg);
   if (!owner->flags.visible || !owner->state.active)
     return;
   Iterator it, previous, end;
-  target_0200ffb8(&it, &owner->list);
-  while ((target_02010028(&end, &owner->list), target_0200ffa0(&it, &end))) {
-    Item *item = *target_0200fff4(&it);
+  InitializeReverseResourceCursor(&it, &owner->list);
+  while ((InitializeReverseWidgetEnd(&end, &owner->list), IteratorNotEqual_0200ffa0(&it, &end))) {
+    Item *item = *GetVectorLastElementPtr(&it);
     ((Widget *)item)->update(arg);
-    target_02010008(&previous, &it, 0);
+    PopVectorBack_02010008(&previous, &it, 0);
   }
 }

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsEntryType5Or6 ov010_021e0018_usa_ghidra_widths
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -58,7 +61,7 @@ typedef int code();
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 extern u8 target_021a5955[];
 
-int ov010_021e0018_usa_ghidra_widths(undefined *arg0,int arg1)
+int IsEntryType5Or6(undefined *arg0,int arg1)
 
 {
   if (*(u8 *)(arg1 + ((u32)target_021a5955)) == '\x05') {

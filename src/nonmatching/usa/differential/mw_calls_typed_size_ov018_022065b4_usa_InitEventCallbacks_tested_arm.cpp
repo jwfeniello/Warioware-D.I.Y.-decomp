@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define __sinit_ov018_022065b4 ov018_022065b4_usa_InitEventCallbacks
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord Callback;
 extern "C" Callback target_020bfc00[];
@@ -11,7 +14,7 @@ extern "C" Callback target_02208798[];
 extern "C" Callback target_02208ad8[];
 extern "C" Callback target_022094d8[];
 static inline Callback adjustCallback(Callback cb,int adjustment){cb.encodedThisAdjustment+=adjustment;return cb;}
-extern "C" void ov018_022065b4_usa_InitEventCallbacks(){
+extern "C" void __sinit_ov018_022065b4(){
 target_02208ad8[11]=target_02207820[53];
 target_02208ad8[19]=target_02207820[103];
 target_02208ad8[27]=target_02207820[46];

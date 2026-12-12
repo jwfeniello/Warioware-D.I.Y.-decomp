@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AccessPointCreate ov030_0220c300_usa_AccessPointCreate
+#define FillWords_02095524 target_02095524
+/* NAMES END */
 typedef unsigned char u8;
 typedef u8 *(*Alloc)(int, int);
 struct Params {
@@ -9,13 +13,13 @@ struct Flags {
   unsigned char mode : 4, kind : 2, high : 2;
 };
 extern "C" u8 *target_02252720[5];
-extern "C" void target_02095524(int, void *, int), target_0221434c(),
+extern "C" void FillWords_02095524(int, void *, int), target_0221434c(),
     target_0220c894();
 extern "C" u8 *target_0220c7f0(int, int);
 extern "C" int target_02084af0(void *, int);
-extern "C" int ov030_0220c300_usa_AccessPointCreate(Params *p) {
+extern "C" int AccessPointCreate(Params *p) {
   target_02252720[3] = p->alloc(1, 0x24);
-  target_02095524(0, target_02252720[3], 0x24);
+  FillWords_02095524(0, target_02252720[3], 0x24);
   u8 *work = target_02252720[3];
   *(Alloc *)work = p->alloc;
   *(void **)(work + 4) = p->release;
@@ -26,10 +30,10 @@ extern "C" int ov030_0220c300_usa_AccessPointCreate(Params *p) {
   target_02252720[0] = target_0220c7f0(2, 0x2300);
   target_02252720[1] = target_0220c7f0(4, 0x58);
   target_02252720[2] = target_0220c7f0(8, 12);
-  target_02095524(0, target_02252720[4], 0xd18);
-  target_02095524(0, target_02252720[0], 0x2300);
-  target_02095524(0, target_02252720[1], 0x58);
-  target_02095524(0, target_02252720[2], 12);
+  FillWords_02095524(0, target_02252720[4], 0xd18);
+  FillWords_02095524(0, target_02252720[0], 0x2300);
+  FillWords_02095524(0, target_02252720[1], 0x58);
+  FillWords_02095524(0, target_02252720[2], 12);
   u8 *state = target_02252720[4];
   state[0xd0a] = p->channel;
   state[0xd0b] = (state[0xd0b] & ~3) | (p->system & 3);

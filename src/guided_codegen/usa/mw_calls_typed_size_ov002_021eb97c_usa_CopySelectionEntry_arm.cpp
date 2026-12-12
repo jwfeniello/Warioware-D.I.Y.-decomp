@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopySelectionEntry ov002_021eb97c_usa_CopySelectionEntry
+/* NAMES END */
 typedef unsigned char u8;
 struct Name {
   u8 bytes[25];
@@ -12,7 +15,7 @@ struct Entry {
   Info info;
 };
 
-extern "C" Entry *ov002_021eb97c_usa_CopySelectionEntry(Entry *d,
+extern "C" Entry *CopySelectionEntry(Entry *d,
                                                         const Entry *s) {
   d->kind = s->kind;
   d->index = s->index;

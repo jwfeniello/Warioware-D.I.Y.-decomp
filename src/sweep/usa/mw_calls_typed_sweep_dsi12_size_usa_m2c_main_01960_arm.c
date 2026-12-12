@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ProcessTextBuffer main_02046980_usa_m2c_sweep_dsi12_volatile_s
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,7 +23,7 @@ typedef s64 M2C_UNK64;
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_020c94f4;
 
-void main_02046980_usa_m2c_sweep_dsi12_volatile_s(void *arg0) {
+void ProcessTextBuffer(void *arg0) {
     u8 var_r1;
     u8 var_r2;
     u8 var_r2_2;

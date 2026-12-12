@@ -1,3 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitCanvasEffectBuffers main_020152f8_usa_InitCanvasEffectBuffers
+#define FreeHeapLocked target_0200274c
+#define AllocWithFlags target_02002730
+#define MemCopy32 target_020955c4
+#define LoadFile target_02001304
+/* NAMES END */
 struct Effect {
   int unknown;
   void *data;
@@ -9,28 +16,28 @@ struct Effect {
   int reserved, mode;
 };
 extern "C" {
-void target_0200274c(void *);
-void *target_02002730(int, int);
-void target_020955c4(void *, void *, int);
-void *target_02001304(int, int);
+void FreeHeapLocked(void *);
+void *AllocWithFlags(int, int);
+void MemCopy32(void *, void *, int);
+void *LoadFile(int, int);
 }
 
-extern "C" void main_020152f8_usa_InitCanvasEffectBuffers(Effect *s, int mode,
+extern "C" void InitCanvasEffectBuffers(Effect *s, int mode,
                                                           int resource) {
   if (s->imageA) {
-    target_0200274c(s->imageA);
+    FreeHeapLocked(s->imageA);
     s->imageA = 0;
   }
   if (s->imageB) {
-    target_0200274c(s->imageB);
+    FreeHeapLocked(s->imageB);
     s->imageB = 0;
   }
   if (s->work) {
-    target_0200274c(s->work);
+    FreeHeapLocked(s->work);
     s->work = 0;
   }
   if (s->extra) {
-    target_0200274c(s->extra);
+    FreeHeapLocked(s->extra);
     s->extra = 0;
   }
   s->mode = mode;
@@ -67,9 +74,9 @@ extern "C" void main_020152f8_usa_InitCanvasEffectBuffers(Effect *s, int mode,
     s->widthShift = 8;
     break;
   }
-  s->imageA = target_02002730(s->size, 0);
-  target_020955c4(s->data, s->imageA, s->size);
-  s->imageB = target_02002730(s->size, 0);
-  target_020955c4(s->data, s->imageB, s->size);
-  s->work = target_02001304(resource, 0);
+  s->imageA = AllocWithFlags(s->size, 0);
+  MemCopy32(s->data, s->imageA, s->size);
+  s->imageB = AllocWithFlags(s->size, 0);
+  MemCopy32(s->data, s->imageB, s->size);
+  s->work = LoadFile(resource, 0);
 }

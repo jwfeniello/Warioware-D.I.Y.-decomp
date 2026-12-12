@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetSceneRoundValue ov020_021e4c80_usa_typed_bounded
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -49,7 +52,7 @@ extern u8 target_021a2c38[];
 extern u8 target_021a2c78[];
 extern u8 target_021a2c80[];
 
-int  ov020_021e4c80_usa_typed_bounded()
+int  GetSceneRoundValue()
 {
   int result; 
 

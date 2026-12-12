@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadMessageEntryText main_02044b0c_usa_m2c_records_sweep_sp2p4_natural
+#define ExpandTextMarkers target_0200c084
+#define ResetMessageScrollState target_02045c94
+#define SetMessageArg target_0200c250
+#define UpdateMessageScrollPosition target_02044bfc
+#define FlushPendingStreamIfNeeded target_02044db0
+#define ComputeMessageScrollPosition target_02045c58
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,27 +38,27 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200c084_arg0 {
+struct Data_ExpandTextMarkers_arg0 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_02044b0c_arg0 {
+struct Data_LoadMessageEntryText_arg0 {
     u8 padding_0[5120];
     u8 field_1400;
 };
-struct Data_func_02044bfc_arg0 {
+struct Data_UpdateMessageScrollPosition_arg0 {
     u8 padding_0[5107];
     u8 field_13f3;
     u8 padding_13f4[12];
     u8 field_1400;
 };
-struct Data_func_02044db0_arg0 {
+struct Data_FlushPendingStreamIfNeeded_arg0 {
     u8 padding_0[5114];
     s16 field_13fa;
     s16 field_13fc;
     s16 field_13fe;
 };
-struct Data_func_02045c58_arg0 {
+struct Data_ComputeMessageScrollPosition_arg0 {
     u8 padding_0[5106];
     u8 field_13f2;
     u8 padding_13f3[2];
@@ -58,7 +67,7 @@ struct Data_func_02045c58_arg0 {
     s16 field_13fa;
     u16 field_13fc;
 };
-struct Data_func_02045c94_arg0 {
+struct Data_ResetMessageScrollState_arg0 {
     u8 padding_0[5012];
     u32 field_1394;
     u8 padding_1398[76];
@@ -68,32 +77,32 @@ struct Data_func_02045c94_arg0 {
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_021a2d5f;
-s8 * target_0200c084(struct Data_func_0200c084_arg0 *, s8 *);
-void * target_02045c94(struct Data_func_02045c94_arg0 *);
-void target_0200c250(void *, s32, s32);
-void target_02044bfc(struct Data_func_02044bfc_arg0 *);
-void target_02044db0(struct Data_func_02044db0_arg0 *);
-void target_02045c58(struct Data_func_02045c58_arg0 *);
+s8 * ExpandTextMarkers(struct Data_ExpandTextMarkers_arg0 *, s8 *);
+void * ResetMessageScrollState(struct Data_ResetMessageScrollState_arg0 *);
+void SetMessageArg(void *, s32, s32);
+void UpdateMessageScrollPosition(struct Data_UpdateMessageScrollPosition_arg0 *);
+void FlushPendingStreamIfNeeded(struct Data_FlushPendingStreamIfNeeded_arg0 *);
+void ComputeMessageScrollPosition(struct Data_ComputeMessageScrollPosition_arg0 *);
 
-void main_02044b0c_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_02044b0c_arg0 *arg0, s32 arg1) {
+void LoadMessageEntryText(struct Data_LoadMessageEntryText_arg0 *arg0, s32 arg1) {
     u8 temp_r3;
 
     temp_r3 = arg0->field_1400;
     if (((u32) (temp_r3 << 0x1D) >> 0x1F) != 0) {
         arg0->field_1400 = temp_r3 & ~4;
-        target_02044db0((struct Data_func_02044db0_arg0 *) arg0);
+        FlushPendingStreamIfNeeded((struct Data_FlushPendingStreamIfNeeded_arg0 *) arg0);
     } else if ((s32) (s8) arg0->padding_0[0x13F1] > 0) {
         arg0->field_1400 = temp_r3 & ~4;
-        target_02044bfc((struct Data_func_02044bfc_arg0 *) arg0);
+        UpdateMessageScrollPosition((struct Data_UpdateMessageScrollPosition_arg0 *) arg0);
     }
     arg0->field_1400 &= ~4;
-    target_0200c250(&arg0->padding_0[0x390] + 0x1000, 0xC, (s32) &target_021a2d5f);
-    target_0200c084((struct Data_func_0200c084_arg0 *) (&arg0->padding_0[0x390] + 0x1000), (s8 *) arg1);
+    SetMessageArg(&arg0->padding_0[0x390] + 0x1000, 0xC, (s32) &target_021a2d5f);
+    ExpandTextMarkers((struct Data_ExpandTextMarkers_arg0 *) (&arg0->padding_0[0x390] + 0x1000), (s8 *) arg1);
     M2C_FIELD(arg0, s32 *, 0x13E4) = 0;
     M2C_FIELD(arg0, s32 *, 0x13EC) = 0;
     arg0->padding_0[0x13F0] = 1;
     arg0->padding_0[0x13F4] = 8;
-    target_02045c58((struct Data_func_02045c58_arg0 *) arg0);
-    target_02045c94((struct Data_func_02045c94_arg0 *) arg0);
+    ComputeMessageScrollPosition((struct Data_ComputeMessageScrollPosition_arg0 *) arg0);
+    ResetMessageScrollState((struct Data_ResetMessageScrollState_arg0 *) arg0);
 }
 

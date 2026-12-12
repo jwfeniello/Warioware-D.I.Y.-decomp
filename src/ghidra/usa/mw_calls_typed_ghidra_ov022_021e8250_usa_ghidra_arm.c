@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SceneDestructor_021e8250 ov022_021e8250_usa_ghidra
+#define DestructWidget_02012898 target_02012898
+#define DestroyArray target_020b6020
+#define FreeHeapLocked target_0200274c
+#define DestructImageBuffer target_01ff81fc
+#define DestructImageBufferC target_02008c44
+#define DestroySoundHandle target_02005b70
+#define DestructMicrogameRuntimeSceneBase target_021deef0
+#define GetTransferRecordInPair target_021ed528
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,54 +67,54 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_02005b70();
-extern s32 target_02012898();
-extern s32 target_021deef0();
+extern s32 DestroySoundHandle();
+extern s32 DestructWidget_02012898();
+extern s32 DestructMicrogameRuntimeSceneBase();
 extern u8 target_021ecf44[];
 extern u8 target_021ed4c8[];
-extern u8 target_021ed528[];
+extern u8 GetTransferRecordInPair[];
 extern u8 target_021ed628[];
-extern void * target_01ff81fc();
-extern void * target_02008c44();
-extern void target_0200274c();
-extern void target_020b6020();
+extern void * DestructImageBuffer();
+extern void * DestructImageBufferC();
+extern void FreeHeapLocked();
+extern void DestroyArray();
 
-undefined * ov022_021e8250_usa_ghidra(undefined *arg0)
+undefined * SceneDestructor_021e8250(undefined *arg0)
 
 {
   *(undefined4 *)arg0 = ((u32)target_021ed4c8);
   *(undefined4 *)(arg0 + 0x44450) = ((u32)target_021ed628);
-  *(undefined4 *)(arg0 + 0x38) = ((u32)target_021ed528);
+  *(undefined4 *)(arg0 + 0x38) = ((u32)GetTransferRecordInPair);
   if (*(int *)(arg0 + 0x422ec) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x422ec));
+    FreeHeapLocked(*(int *)(arg0 + 0x422ec));
     *(undefined4 *)(arg0 + 0x422ec) = 0;
   }
   if (*(int *)(arg0 + 0x422f0) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x422f0));
+    FreeHeapLocked(*(int *)(arg0 + 0x422f0));
     *(undefined4 *)(arg0 + 0x422f0) = 0;
   }
   if (*(int *)(arg0 + 0x422fc) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x422fc));
+    FreeHeapLocked(*(int *)(arg0 + 0x422fc));
     *(undefined4 *)(arg0 + 0x422fc) = 0;
   }
   if (*(int *)(arg0 + 0x42300) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x42300));
+    FreeHeapLocked(*(int *)(arg0 + 0x42300));
     *(undefined4 *)(arg0 + 0x42300) = 0;
   }
-  target_02012898((int)(arg0 + 0x442d8));
-  target_02012898((int)(arg0 + 0x44160));
-  target_02012898((int)(arg0 + 0x43ff0));
-  target_02005b70((int)(arg0 + 0x43fe8));
-  target_02012898((int)(arg0 + 0x43e74));
-  target_02012898((int)(arg0 + 0x43d04));
-  target_020b6020((int)(arg0 + 0x43744),4,0x170,target_02012898);
-  target_020b6020((int)(arg0 + 0x43184),4,0x170,target_02012898);
-  target_020b6020((int)(arg0 + 0x42d34),3,0x170,target_02012898);
-  target_020b6020((int)(arg0 + 0x425c8),0x5f,0x14,target_02008c44);
-  target_020b6020((int)(arg0 + 0x424ec),0xb,0x14,target_02008c44);
-  target_01ff81fc(arg0 + 0x424c4);
-  target_020b6020((int)(arg0 + 0x4230c),0xb,0x28,target_01ff81fc);
-  target_021deef0(arg0,((u32)target_021ecf44));
+  DestructWidget_02012898((int)(arg0 + 0x442d8));
+  DestructWidget_02012898((int)(arg0 + 0x44160));
+  DestructWidget_02012898((int)(arg0 + 0x43ff0));
+  DestroySoundHandle((int)(arg0 + 0x43fe8));
+  DestructWidget_02012898((int)(arg0 + 0x43e74));
+  DestructWidget_02012898((int)(arg0 + 0x43d04));
+  DestroyArray((int)(arg0 + 0x43744),4,0x170,DestructWidget_02012898);
+  DestroyArray((int)(arg0 + 0x43184),4,0x170,DestructWidget_02012898);
+  DestroyArray((int)(arg0 + 0x42d34),3,0x170,DestructWidget_02012898);
+  DestroyArray((int)(arg0 + 0x425c8),0x5f,0x14,DestructImageBufferC);
+  DestroyArray((int)(arg0 + 0x424ec),0xb,0x14,DestructImageBufferC);
+  DestructImageBuffer(arg0 + 0x424c4);
+  DestroyArray((int)(arg0 + 0x4230c),0xb,0x28,DestructImageBuffer);
+  DestructMicrogameRuntimeSceneBase(arg0,((u32)target_021ecf44));
   return arg0;
 }
 

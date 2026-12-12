@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSceneBackground ov026_021ec000_usa_SetSceneBackground
+#define LoadSceneBackgroundCharData target_02008a28
+#define LoadTileResourceAt target_02008fac
+/* NAMES END */
 
 typedef unsigned char u8;
 extern "C" {
@@ -10,13 +15,13 @@ struct Display {
   unsigned secondary;
 };
 extern Display target_020c94f4;
-void target_02008a28(int, int, int, int), target_02008fac(u8 *, int, u8 *);
+void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
 extern int target_021ecb74[], target_021ed338[];
 extern u8 target_021a0ae4[];
 }
-extern "C" void ov026_021ec000_usa_SetSceneBackground(u8 *scene, int frame) {
+extern "C" void SetSceneBackground(u8 *scene, int frame) {
   target_020c94f4.primary |= 2;
   target_020c94f4.priority = 1;
-  target_02008a28(21, target_021ed338[target_021ecb74[frame]], 0, 1);
-  target_02008fac(target_021a0ae4, 0, scene + 0x42474 + frame * 20);
+  LoadSceneBackgroundCharData(21, target_021ed338[target_021ecb74[frame]], 0, 1);
+  LoadTileResourceAt(target_021a0ae4, 0, scene + 0x42474 + frame * 20);
 }

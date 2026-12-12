@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSceneLayerAndCounters ov014_021deda0_usa_cppvirtual
+#define UpdateSceneLayerScroll target_02038cf0
+#define UpdateScrollWithSpeedButton target_02038d04
+#define ScrollBackgroundStep target_02038d8c
+#define IncrementCounter target_02039d4c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -59,20 +66,20 @@ struct DispatchSlot3 {
     virtual void method_2();
     virtual int method_3(...);
 };
-extern "C" void target_02038cf0(...);
-extern "C" void target_02038d04(...);
-extern "C" void target_02038d8c(...);
-extern "C" void target_02039d4c(...);
+extern "C" void UpdateSceneLayerScroll(...);
+extern "C" void UpdateScrollWithSpeedButton(...);
+extern "C" void ScrollBackgroundStep(...);
+extern "C" void IncrementCounter(...);
 
-extern "C" void ov014_021deda0_usa_cppvirtual(undefined *arg0)
+extern "C" void UpdateSceneLayerAndCounters(undefined *arg0)
 
 {
-  target_02038cf0();
+  UpdateSceneLayerScroll();
   ((DispatchSlot3 *)((arg0 + 0x38)))->method_3(*(undefined4 *)(arg0 + *(int *)(*(int *)arg0 + -0xc) + 0x1c));
-  target_02038d04(arg0);
-  target_02038d8c(arg0);
+  UpdateScrollWithSpeedButton(arg0);
+  ScrollBackgroundStep(arg0);
   if (*(int *)(arg0 + 0x69a4) == 0) {
-    target_02039d4c(arg0,2);
+    IncrementCounter(arg0,2);
     return;
   }
   return;

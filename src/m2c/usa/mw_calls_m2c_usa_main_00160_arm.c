@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PlaySoundEffect main_02005ba4_usa_m2c
+#define PlaySoundEffectAlt main_02005bb0_usa_m2c
+#define ReleaseHandle_0208c230 target_0208c230
+#define PlaySoundById target_0208e930
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,14 +24,14 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0208c230();
- target_0208e930();
+ ReleaseHandle_0208c230();
+ PlaySoundById();
 
-void main_02005ba4_usa_m2c(void) {
-    target_0208e930();
+void PlaySoundEffect(void) {
+    PlaySoundById();
 }
 
-void main_02005bb0_usa_m2c(void) {
-    target_0208c230();
+void PlaySoundEffectAlt(void) {
+    ReleaseHandle_0208c230();
 }
 

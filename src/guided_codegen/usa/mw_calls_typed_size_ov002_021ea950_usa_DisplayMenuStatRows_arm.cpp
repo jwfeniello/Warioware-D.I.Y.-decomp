@@ -1,13 +1,22 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DisplayMenuStatRows ov002_021ea950_usa_DisplayMenuStatRows
+#define ClampInt_021eaaec target_021eaaec
+#define GetMenuStatPrimary target_0202a610
+#define GetMenuStatSecondary target_0202a64c
+#define SetSpritePosition_021e194c target_021e194c
+#define DisplayMenuNumber target_021eb0c8
+#define SetEntryAnimation target_02011960
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021a2d24[], target_021cad24[];
 extern short target_021ed268[];
-int target_0202a610(u8 *, int, int, int), target_0202a64c(u8 *, int, int, int);
-void target_021eaaec(int *, int, int), target_021e194c(u8 *, short, short),
-    target_021eb0c8(u8 *, u8 *, int, int), target_02011960(u8 *, int, int);
+int GetMenuStatPrimary(u8 *, int, int, int), GetMenuStatSecondary(u8 *, int, int, int);
+void ClampInt_021eaaec(int *, int, int), SetSpritePosition_021e194c(u8 *, short, short),
+    DisplayMenuNumber(u8 *, u8 *, int, int), SetEntryAnimation(u8 *, int, int);
 }
 
-extern "C" void ov002_021ea950_usa_DisplayMenuStatRows(u8 *scene, u8 *save) {
+extern "C" void DisplayMenuStatRows(u8 *scene, u8 *save) {
   int values[3];
   if (!save)
     save = target_021a2d24;
@@ -15,14 +24,14 @@ extern "C" void ov002_021ea950_usa_DisplayMenuStatRows(u8 *scene, u8 *save) {
   switch (*(int *)(target_021cad24 + 0xb10)) {
   case 0:
     for (int i = 0; i < 3; i++) {
-      values[i] = target_0202a610(save, 0, category, i);
-      target_021eaaec(&values[i], 0, 999);
+      values[i] = GetMenuStatPrimary(save, 0, category, i);
+      ClampInt_021eaaec(&values[i], 0, 999);
     }
     break;
   case 1:
     for (int i = 0; i < 3; i++) {
-      values[i] = target_0202a64c(save, 0, category, i);
-      target_021eaaec(&values[i], 0, 999);
+      values[i] = GetMenuStatSecondary(save, 0, category, i);
+      ClampInt_021eaaec(&values[i], 0, 999);
     }
     break;
   default:
@@ -37,10 +46,10 @@ extern "C" void ov002_021ea950_usa_DisplayMenuStatRows(u8 *scene, u8 *save) {
     y = target_021ed268[row];
     first = row * 3 + 1;
     for (i = 0; i < 3; i++) {
-      target_021e194c(scene + 0x11154 + (first + i) * 368,
+      SetSpritePosition_021e194c(scene + 0x11154 + (first + i) * 368,
                       (short)(40 - (3 - (i + 1)) * 8), y);
     }
-    target_021eb0c8(scene, scene + 0x11154 + first * 368, 3, values[row]);
+    DisplayMenuNumber(scene, scene + 0x11154 + first * 368, 3, values[row]);
   }
-  target_02011960(scene + 0x11154, 0, 0);
+  SetEntryAnimation(scene + 0x11154, 0, 0);
 }

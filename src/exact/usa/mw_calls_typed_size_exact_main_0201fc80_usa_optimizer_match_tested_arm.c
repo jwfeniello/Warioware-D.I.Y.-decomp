@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleChannelEvent main_0201fc80_usa_optimizer_match
+#define FlagChannelEventPending target_0201ef1c
+#define SendWirelessTouchCommand target_0201f3d4
+#define MemCopyWrapper target_0201856c
+#define FlagChannelEventMatch target_0201eef0
+#define RequestChannelState target_0201ef74
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,49 +37,49 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0201eef0_arg0 {
+struct Data_FlagChannelEventMatch_arg0 {
     u8 padding_0[9084];
     u32 field_237c;
     u8 padding_2380[60];
     u8 field_23bc;
 };
-struct Data_func_0201ef1c_arg0 {
+struct Data_FlagChannelEventPending_arg0 {
     u8 padding_0[9084];
     u32 field_237c;
     u8 padding_2380[60];
     u8 field_23bc;
 };
-struct Data_func_0201ef74_arg0 {
+struct Data_RequestChannelState_arg0 {
     u8 padding_0[9160];
     u32 field_23c8;
     u32 field_23cc;
 };
-struct Data_func_0201fc80_arg0_field1a5c {
+struct Data_HandleChannelEvent_arg0_field1a5c {
     u8 padding_0[50];
     u16 field_32;
 };
-struct Data_func_0201fc80_arg0 {
+struct Data_HandleChannelEvent_arg0 {
     u8 padding_0[6748];
-    struct Data_func_0201fc80_arg0_field1a5c * field_1a5c;
+    struct Data_HandleChannelEvent_arg0_field1a5c * field_1a5c;
     u8 padding_1a60[232];
     u16 field_1b48;
     u16 field_1b4a;
     u8 field_1b4c;
 };
-struct Data_func_0201fc80_arg1 {
+struct Data_HandleChannelEvent_arg1 {
     u8 padding_0[2];
     u16 field_2;
     u8 padding_4[4];
     u16 field_8;
     u16 field_a;
 };
-s32 target_0201f3d4(void *, u16 *);
-void target_0201856c(s32);
-void target_0201eef0(struct Data_func_0201eef0_arg0 *, s32);
-void target_0201ef1c(struct Data_func_0201ef1c_arg0 *, s32);
-void target_0201ef74(struct Data_func_0201ef74_arg0 *, s32);
+s32 SendWirelessTouchCommand(void *, u16 *);
+void MemCopyWrapper(s32);
+void FlagChannelEventMatch(struct Data_FlagChannelEventMatch_arg0 *, s32);
+void FlagChannelEventPending(struct Data_FlagChannelEventPending_arg0 *, s32);
+void RequestChannelState(struct Data_RequestChannelState_arg0 *, s32);
 
-void main_0201fc80_usa_optimizer_match(struct Data_func_0201fc80_arg0 *arg0, struct Data_func_0201fc80_arg1 *arg1) {
+void HandleChannelEvent(struct Data_HandleChannelEvent_arg0 *arg0, struct Data_HandleChannelEvent_arg1 *arg1) {
     u16 sp0;
     int i;
     u16 temp_r0;
@@ -81,8 +89,8 @@ void main_0201fc80_usa_optimizer_match(struct Data_func_0201fc80_arg0 *arg0, str
     u8 var_r5;
 
     if (arg1->field_2 != 0) {
-        target_0201ef74((struct Data_func_0201ef74_arg0 *) arg0, 5);
-        target_0201ef1c((struct Data_func_0201ef1c_arg0 *) arg0, 7);
+        RequestChannelState((struct Data_RequestChannelState_arg0 *) arg0, 5);
+        FlagChannelEventPending((struct Data_FlagChannelEventPending_arg0 *) arg0, 7);
         return;
     }
     sp0 = arg1->field_8;
@@ -95,12 +103,12 @@ void main_0201fc80_usa_optimizer_match(struct Data_func_0201fc80_arg0 *arg0, str
         arg0->field_1b4a |= (u16) (1 << (sp0 - 1));
     }
     sp0 += 1;
-    if (target_0201f3d4(arg0, &sp0) == 0) {
+    if (SendWirelessTouchCommand(arg0, &sp0) == 0) {
         if ((u32) sp0 > 0x10U) {
             var_r5 = arg0->field_1b4c;
             var_r4 = 0;
             if (arg0->field_1b4a == 0) {
-                target_0201856c(0x2133);
+                MemCopyWrapper(0x2133);
             }
             for (i = 0; i < 0x10; i++, var_r5++) {
                 if ((u32) var_r5 >= 0x10U) {
@@ -116,9 +124,9 @@ void main_0201fc80_usa_optimizer_match(struct Data_func_0201fc80_arg0 *arg0, str
                 arg0->field_1b4c = 0;
             }
             arg0->field_1a5c->field_32 = var_r4;
-            target_0201eef0((struct Data_func_0201eef0_arg0 *) arg0, 7);
+            FlagChannelEventMatch((struct Data_FlagChannelEventMatch_arg0 *) arg0, 7);
             return;
         }
-        target_0201ef1c((struct Data_func_0201ef1c_arg0 *) arg0, 7);
+        FlagChannelEventPending((struct Data_FlagChannelEventPending_arg0 *) arg0, 7);
     }
 }

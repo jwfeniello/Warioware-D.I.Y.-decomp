@@ -1,3 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetUniqueEntry main_02024db4_usa_SetUniqueEntry
+#define AreEntriesEquivalent target_02024aec
+#define MemClearWrapper target_02020b8c
+#define GetNetworkStatusFlags target_020249b4
+#define ResetWorkerEntry target_02024eac
+#define MemCopyAsm target_020956d8
+#define MemFill32_0209561c target_0209561c
+/* NAMES END */
 struct Entry {
   unsigned data[3];
 };
@@ -16,34 +25,34 @@ struct Book {
   unsigned char fresh;
 };
 extern "C" {
-void target_02020b8c(int);
+void MemClearWrapper(int);
 int target_022457a4(Entry *, Entry *);
 unsigned long long target_0224560c(Entry *);
 int target_02245634(void *, Entry *);
 int target_02218f98();
-int target_020249b4(Entry *);
-int target_02024aec(void *, Entry *, Entry *);
-void target_02024eac(Book *, unsigned),
-    target_020956d8(void *, void *, unsigned),
-    target_0209561c(void *, int, unsigned);
+int GetNetworkStatusFlags(Entry *);
+int AreEntriesEquivalent(void *, Entry *, Entry *);
+void ResetWorkerEntry(Book *, unsigned),
+    MemCopyAsm(void *, void *, unsigned),
+    MemFill32_0209561c(void *, int, unsigned);
 }
 
-extern "C" int main_02024db4_usa_SetUniqueEntry(Book *s, Entry *entry,
+extern "C" int SetUniqueEntry(Book *s, Entry *entry,
                                                 int index) {
   if (index < 0 || index >= s->count)
-    target_02020b8c(6368);
+    MemClearWrapper(6368);
   if (!target_02218f98())
     return 1;
-  if (!target_020249b4(entry))
+  if (!GetNetworkStatusFlags(entry))
     return 2;
-  if (target_02024aec(s->context, s->self, entry))
+  if (AreEntriesEquivalent(s->context, s->self, entry))
     return 5;
   for (unsigned i = 0; i < (unsigned)s->count; ++i)
     if (i != (unsigned)index &&
-        target_02024aec(s->context, &s->entries[i], entry))
-      target_02024eac(s, i);
+        AreEntriesEquivalent(s->context, &s->entries[i], entry))
+      ResetWorkerEntry(s, i);
   if (index >= 0 && index < s->count) {
-    target_020956d8(entry, &s->entries[index], 12);
+    MemCopyAsm(entry, &s->entries[index], 12);
     s->changed = 1;
     s->dirty = 1;
     return 0;

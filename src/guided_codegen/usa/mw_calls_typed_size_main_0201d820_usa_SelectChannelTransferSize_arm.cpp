@@ -1,11 +1,18 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectChannelTransferSize main_0201d820_usa_SelectChannelTransferSize
+#define GetChannelBuffer target_0201eb90
+#define GetReceiveBufferSize target_0201d3ec
+#define GetSendBufferSize target_0201d454
+#define FitsChannelPacketSize target_0201f358
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-int *target_0201eb90(u8 *);
-unsigned target_0201d3ec(void *), target_0201d454(void *);
-int target_0201f358(unsigned, unsigned, unsigned);
+int *GetChannelBuffer(u8 *);
+unsigned GetReceiveBufferSize(void *), GetSendBufferSize(void *);
+int FitsChannelPacketSize(unsigned, unsigned, unsigned);
 }
 
-extern "C" void main_0201d820_usa_SelectChannelTransferSize(u8 *s) {
+extern "C" void SelectChannelTransferSize(u8 *s) {
   unsigned best;
   unsigned mode;
   unsigned a;
@@ -14,14 +21,14 @@ extern "C" void main_0201d820_usa_SelectChannelTransferSize(u8 *s) {
   mode = s[0x24];
   best = 0;
   for (n = 2; n <= 512; n += 2) {
-    target_0201eb90(s)[3] = n;
-    target_0201eb90(s)[4] = n;
-    a = (unsigned short)target_0201d3ec(*(void **)(s + 0x1750));
-    b = (unsigned short)target_0201d454(*(void **)(s + 0x1750));
-    if (!target_0201f358(a, b, mode) || a > 508 || b > 510)
+    GetChannelBuffer(s)[3] = n;
+    GetChannelBuffer(s)[4] = n;
+    a = (unsigned short)GetReceiveBufferSize(*(void **)(s + 0x1750));
+    b = (unsigned short)GetSendBufferSize(*(void **)(s + 0x1750));
+    if (!FitsChannelPacketSize(a, b, mode) || a > 508 || b > 510)
       break;
     best = n;
   }
-  target_0201eb90(s)[3] = best;
-  target_0201eb90(s)[4] = best;
+  GetChannelBuffer(s)[3] = best;
+  GetChannelBuffer(s)[4] = best;
 }

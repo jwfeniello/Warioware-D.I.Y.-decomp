@@ -1,3 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetTouchHistoryEntry target_02005950
+#define GetTouchYRelative_021f0b50 target_021f0b50
+#define GetTouchOffsetX target_0200e268
+#define GetTouchOffsetY target_0200e290
+#define SnapEditorRegionToGrid target_021fd3ac
+#define SetMicrogameObjectPosAndUpdateOthers target_01ffd8f4
+#define SubmitMicrogameObjectPosition target_01ffdcbc
+#define ResetEditorIdleTimer target_02039d3c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -62,37 +72,37 @@ struct Self {
 extern "C" {
 extern u8 target_020c975c[];
 extern u8 target_020c97d8[];
-s32 target_0200e268(Obj *obj);
-s32 target_0200e290(Obj *obj);
-u16 *target_02005950(void *table, s32 index);
-s32 target_021f0b50(Obj *obj, s32 index);
-void target_021fd3ac(Self *self);
-void target_01ffd8f4(Sub *p, s32 idx, s32 x, s32 y);
-void target_01ffdcbc(Sub *p, s32 idx, s32 v, s32 z);
-void target_02039d3c(Self *self);
+s32 GetTouchOffsetX(Obj *obj);
+s32 GetTouchOffsetY(Obj *obj);
+u16 *GetTouchHistoryEntry(void *table, s32 index);
+s32 GetTouchYRelative_021f0b50(Obj *obj, s32 index);
+void SnapEditorRegionToGrid(Self *self);
+void SetMicrogameObjectPosAndUpdateOthers(Sub *p, s32 idx, s32 x, s32 y);
+void SubmitMicrogameObjectPosition(Sub *p, s32 idx, s32 v, s32 z);
+void ResetEditorIdleTimer(Self *self);
 
 void ov019_021f0858_usa_Function(Self *self, Obj *obj)
 {
     if (!obj->visible || self->enabled == 0)
         return;
     if (self->attached == 0) {
-        self->right = target_0200e268(obj) + 0x60;
-        self->bottom = target_0200e290(obj) + 0x40;
+        self->right = GetTouchOffsetX(obj) + 0x60;
+        self->bottom = GetTouchOffsetY(obj) + 0x40;
         if (G_FLAGS() & 0x300)
-            target_021fd3ac(self);
+            SnapEditorRegionToGrid(self);
     } else {
         s32 a, b;
         s32 idx = obj->index;
         a = obj->offsetX;
         b = obj->baseY;
-        self->left = self->baseLeft + (s16)(*target_02005950(target_020c97d8, idx) - b) - a;
+        self->left = self->baseLeft + (s16)(*GetTouchHistoryEntry(target_020c97d8, idx) - b) - a;
         a = obj->offsetX;
         b = obj->baseY;
-        self->right = self->baseRight + (s16)(*target_02005950(target_020c97d8, idx) - b) - a;
+        self->right = self->baseRight + (s16)(*GetTouchHistoryEntry(target_020c97d8, idx) - b) - a;
         a = obj->offsetY;
-        self->top = self->baseTop + target_021f0b50(obj, idx) - a;
+        self->top = self->baseTop + GetTouchYRelative_021f0b50(obj, idx) - a;
         a = obj->offsetY;
-        self->bottom = self->baseBottom + target_021f0b50(obj, idx) - a;
+        self->bottom = self->baseBottom + GetTouchYRelative_021f0b50(obj, idx) - a;
         if (G_FLAGS() & 0x300) {
             s32 x = self->left;
             s32 y = self->top;
@@ -106,16 +116,16 @@ void ov019_021f0858_usa_Function(Self *self, Obj *obj)
         switch (self->mode) {
         case 9:
         case 0x2d: {
-            u16 *p = target_02005950(target_020c97d8, idx);
-            u16 *q = target_02005950(target_020c97d8, idx + 1);
+            u16 *p = GetTouchHistoryEntry(target_020c97d8, idx);
+            u16 *q = GetTouchHistoryEntry(target_020c97d8, idx + 1);
             s32 dy = (s32)((u32)(p[1] - q[1]) << 16);
             s32 y = self->sub.recs[self->current].y;
-            p = target_02005950(target_020c97d8, idx);
-            q = target_02005950(target_020c97d8, idx + 1);
+            p = GetTouchHistoryEntry(target_020c97d8, idx);
+            q = GetTouchHistoryEntry(target_020c97d8, idx + 1);
             s32 dx = (s32)((u32)(p[0] - q[0]) << 16);
-            target_01ffd8f4(&self->sub, self->current,
+            SetMicrogameObjectPosAndUpdateOthers(&self->sub, self->current,
                 self->sub.recs[self->current].x + (dx >> 4), y + (dy >> 4));
-            target_01ffdcbc(&self->sub, self->current, self->value, 0);
+            SubmitMicrogameObjectPosition(&self->sub, self->current, self->value, 0);
             break;
         }
         case 0x33:
@@ -126,6 +136,6 @@ void ov019_021f0858_usa_Function(Self *self, Obj *obj)
             break;
         }
     }
-    target_02039d3c(self);
+    ResetEditorIdleTimer(self);
 }
 }

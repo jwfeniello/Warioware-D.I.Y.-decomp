@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HasCurrentRoundEntryValue ov020_021e1980_usa_typed
+#define GetTouchHistoryEntry target_02005950
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,14 +37,14 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern unsigned short * target_02005950();
+extern unsigned short * GetTouchHistoryEntry();
 
-int  ov020_021e1980_usa_typed(int *a1)
+int  HasCurrentRoundEntryValue(int *a1)
 {
   unsigned short *v1; 
 
   if ( a1[517] == 1 )
-    v1 = target_02005950(a1, 0);
+    v1 = GetTouchHistoryEntry(a1, 0);
   else
     v1 = (unsigned short *)(a1 + 514);
   return v1[2] != 0;

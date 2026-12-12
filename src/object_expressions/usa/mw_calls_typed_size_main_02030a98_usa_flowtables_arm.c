@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AnyMicrogameObjectHasRule main_02030a98_usa_flowtables
+#define CountActiveRuleEntries target_0202de40
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,14 +34,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-s32 target_0202de40(s32);
+s32 CountActiveRuleEntries(s32);
 
-s32 main_02030a98_usa_flowtables(s32 arg0) {
+s32 AnyMicrogameObjectHasRule(s32 arg0) {
     s32 var_r6;
 
     var_r6 = 0;
     while (var_r6 < 0xF) {
-        if (target_0202de40((var_r6 * 0x2D0) + (arg0 + 0xBB89)) != 0) {
+        if (CountActiveRuleEntries((var_r6 * 0x2D0) + (arg0 + 0xBB89)) != 0) {
             return 1;
         }
         var_r6 += 1;

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTilemapCellPalette main_0200952c_usa_m2c_context_sweep_sp2p4_natural
+#define GetTilemapCellAddress target_020099ec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,13 +29,13 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern s32 target_020099ec();
+extern s32 GetTilemapCellAddress();
 
-void main_0200952c_usa_m2c_context_sweep_sp2p4_natural(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
+void SetTilemapCellPalette(void *arg0, u32 arg1, s32 arg2, s32 arg3) {
     s32 var_r1;
     u16 *temp_r0;
 
-    temp_r0 = target_020099ec(arg0, arg1, arg2);
+    temp_r0 = GetTilemapCellAddress(arg0, arg1, arg2);
     if (M2C_FIELD(arg0, u16 *, 0xE) == 1) {
         var_r1 = 1;
     } else {

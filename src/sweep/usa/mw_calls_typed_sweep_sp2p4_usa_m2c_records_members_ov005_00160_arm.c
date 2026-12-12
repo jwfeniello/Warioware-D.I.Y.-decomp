@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IncrementTransferCountAndShowPrompt ov005_021e8054_usa_m2c_records_members_sweep_sp2p4_natural
+#define StartPendingTransferPromptAction target_021fc0dc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -52,9 +56,9 @@ struct Data_func_ov005_021fc0dc_arg0 {
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_02205e48;
-void target_021fc0dc(struct Data_func_ov005_021fc0dc_arg0 *, s32, s32);
+void StartPendingTransferPromptAction(struct Data_func_ov005_021fc0dc_arg0 *, s32, s32);
 
-void ov005_021e8054_usa_m2c_records_members_sweep_sp2p4_natural(struct Data_func_ov005_021e8054_arg0 *arg0) {
+void IncrementTransferCountAndShowPrompt(struct Data_func_ov005_021e8054_arg0 *arg0) {
     struct Data_func_ov005_021e8054_arg0_field22bd4 *temp_r1;
     u32 temp_r3;
 
@@ -68,6 +72,6 @@ void ov005_021e8054_usa_m2c_records_members_sweep_sp2p4_natural(struct Data_func
     }
     arg0->field_25ac = 0;
     arg0->field_264c |= 0x80;
-    target_021fc0dc((struct Data_func_ov005_021fc0dc_arg0 *) arg0, M2C_FIELD(&target_02205e48, s32 *, 0), M2C_FIELD(&target_02205e48, s32 *, 4));
+    StartPendingTransferPromptAction((struct Data_func_ov005_021fc0dc_arg0 *) arg0, M2C_FIELD(&target_02205e48, s32 *, 0), M2C_FIELD(&target_02205e48, s32 *, 4));
 }
 

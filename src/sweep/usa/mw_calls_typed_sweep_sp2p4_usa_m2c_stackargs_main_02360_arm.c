@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsifree target_0205122c
+#define strncmp target_020ab684
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,11 +37,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern M2C_UNK target_021ccd6c;
 extern s8 target_020c4400;
 s32 target_0205a618(void *);
-s32 target_020ab684(s8 *, M2C_UNK *, s32);
+s32 strncmp(s8 *, M2C_UNK *, s32);
 void target_02050014(s32);
 void target_02050028(s32, s32);
 void target_020505c4(void);
-void target_0205122c(void *);
+void gsifree(void *);
 void target_02056ee4(void *);
 void target_02057304(void *);
 void target_02057564(void);
@@ -65,12 +69,12 @@ s32 main_02057bc0_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0) {
         return 0;
     }
     target_02057564();
-    target_0205122c(M2C_FIELD(arg0, void **, 0x14));
-    target_0205122c(M2C_FIELD(arg0, void **, 0x18));
-    target_0205122c(M2C_FIELD(arg0, void **, 0x24));
-    target_0205122c(M2C_FIELD(arg0, void **, 0x2C));
-    target_0205122c(M2C_FIELD(arg0, void **, 0x12C));
-    target_0205122c(M2C_FIELD(arg0, void **, 0x188));
+    gsifree(M2C_FIELD(arg0, void **, 0x14));
+    gsifree(M2C_FIELD(arg0, void **, 0x18));
+    gsifree(M2C_FIELD(arg0, void **, 0x24));
+    gsifree(M2C_FIELD(arg0, void **, 0x2C));
+    gsifree(M2C_FIELD(arg0, void **, 0x12C));
+    gsifree(M2C_FIELD(arg0, void **, 0x188));
     temp_r0 = M2C_FIELD(arg0, s32 *, 0x4C);
     if (temp_r0 != -1) {
         target_02050028(temp_r0, 2);
@@ -108,17 +112,17 @@ void main_02057dc8_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = 0;
     if (M2C_FIELD(arg0, void **, 0x1B0) != NULL) {
         target_020505c4();
-        target_0205122c(M2C_FIELD(arg0, void **, 0x1B0));
+        gsifree(M2C_FIELD(arg0, void **, 0x1B0));
         M2C_FIELD(arg0, void **, 0x1B0) = NULL;
     }
-    target_0205122c(M2C_FIELD(arg0, s32 **, 0x14));
+    gsifree(M2C_FIELD(arg0, s32 **, 0x14));
     M2C_FIELD(arg0, s32 **, 0x14) = (s32 *) M2C_FIELD(arg0, s32 **, 0x12C);
     M2C_FIELD(arg0, s32 **, 0x12C) = NULL;
-    target_0205122c(M2C_FIELD(arg0, void **, 0x18));
+    gsifree(M2C_FIELD(arg0, void **, 0x18));
     M2C_FIELD(arg0, void **, 0x18) = NULL;
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
     M2C_FIELD(arg0, s16 *, 0x20) = 0;
-    target_0205122c(M2C_FIELD(arg0, void **, 0x24));
+    gsifree(M2C_FIELD(arg0, void **, 0x24));
     M2C_FIELD(arg0, void **, 0x24) = NULL;
     target_02050028(M2C_FIELD(arg0, s32 *, 0x4C), 2);
     target_02050014(M2C_FIELD(arg0, s32 *, 0x4C));
@@ -139,7 +143,7 @@ void main_02057dc8_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0) {
             temp_r2(arg0, ((void *)arg0) + 0x190);
         }
         M2C_FIELD(arg0, s32 *, 0x198) = 0;
-        if (target_020ab684(&target_020c4400, M2C_FIELD(arg0, s32 **, 0x14), 8) != 0) {
+        if (strncmp(&target_020c4400, M2C_FIELD(arg0, s32 **, 0x14), 8) != 0) {
             M2C_FIELD(arg0, s32 *, 0x194) = 0;
             M2C_FIELD(arg0, s32 *, 0x190) = 0;
         }

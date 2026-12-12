@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawAccessPointInfo ov030_02232d1c_usa_DrawAccessPointInfo
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Pt {
@@ -31,7 +34,7 @@ int target_0223c9e4(int);
 void *target_022427d8(int, int, int);
 void target_02242540(void *, int, int, int), target_02242630(void *, int, int);
 }
-extern "C" void ov030_02232d1c_usa_DrawAccessPointInfo() {
+extern "C" void DrawAccessPointInfo() {
   int count, item, i, first, j;
   first = target_0208f7e8(target_02255738.id, 28);
   count = target_02255738.screen->count;

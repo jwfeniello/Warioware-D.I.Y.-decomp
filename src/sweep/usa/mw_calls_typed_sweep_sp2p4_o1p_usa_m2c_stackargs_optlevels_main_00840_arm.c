@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetTransferChannelChecked main_0201d91c_usa_m2c_stackargs_sweep_sp2p4_natural_o1p
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,11 +34,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_0201856c(s32);
+void MemCopyWrapper(s32);
 
-s32 main_0201d91c_usa_m2c_stackargs_sweep_sp2p4_natural_o1p(void *arg0) {
+s32 GetTransferChannelChecked(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x1750) == 0) {
-        target_0201856c(0x14AA);
+        MemCopyWrapper(0x14AA);
     }
     return M2C_FIELD(arg0, s32 *, 0x1750);
 }

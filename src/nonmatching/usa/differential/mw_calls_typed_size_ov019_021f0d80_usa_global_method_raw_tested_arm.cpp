@@ -1,4 +1,19 @@
 /* WarioWare D.I.Y., ARM946E-S. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetControlPositionAndRefresh target_0200ef44
+#define SetSpriteAnimationIndex target_0200aa2c
+#define MoveControlToControl target_0200ef78
+#define ClearObjectNameEntry target_02030f94
+#define CountActiveMicrogameObjects target_020313b4
+#define PlaySoundEffect target_02005ba4
+#define SetControlVisibility target_0200ea20
+#define SaveWidgetPositionAndReset target_0200ee98
+#define PositionObjectSelectionCursor target_021e9ab0
+#define LoadEditorBackgrounds target_021f168c
+#define DrawSpriteLabel_021f17e0 target_021f17e0
+#define ShowEditorCursorWidget target_02203568
+#define PositionEditorPanel_02204278 target_02204278
+/* NAMES END */
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
@@ -44,22 +59,22 @@ struct Scene_21f0d80 {
     s32 selected2;
 };
 
-extern "C" void *target_02030f94(s32, s32);
-extern "C" s32 target_020313b4(s32);
+extern "C" void *ClearObjectNameEntry(s32, s32);
+extern "C" s32 CountActiveMicrogameObjects(s32);
 extern "C" s32 target_021cb850;
 extern "C" DerivedFn target_0220b5e0[];
 extern "C" u8 target_0220f344[];
-extern "C" void target_02005ba4(void *, s32);
-extern "C" void target_0200aa2c(void *, s32);
-extern "C" void target_0200ea20(void *, s32);
-extern "C" void target_0200ee98(void *);
-extern "C" void target_0200ef44(void *, s32, s32);
-extern "C" void target_0200ef78(void *, void *);
-extern "C" void target_021e9ab0(Scene_21f0d80 *);
-extern "C" void target_021f168c(Scene_21f0d80 *, s32);
-extern "C" void target_021f17e0(Scene_21f0d80 *, s32, Entry_21f0d80 *, void *, s32);
-extern "C" void target_02203568(Scene_21f0d80 *);
-extern "C" void target_02204278(Scene_21f0d80 *, BaseFn);
+extern "C" void PlaySoundEffect(void *, s32);
+extern "C" void SetSpriteAnimationIndex(void *, s32);
+extern "C" void SetControlVisibility(void *, s32);
+extern "C" void SaveWidgetPositionAndReset(void *);
+extern "C" void SetControlPositionAndRefresh(void *, s32, s32);
+extern "C" void MoveControlToControl(void *, void *);
+extern "C" void PositionObjectSelectionCursor(Scene_21f0d80 *);
+extern "C" void LoadEditorBackgrounds(Scene_21f0d80 *, s32);
+extern "C" void DrawSpriteLabel_021f17e0(Scene_21f0d80 *, s32, Entry_21f0d80 *, void *, s32);
+extern "C" void ShowEditorCursorWidget(Scene_21f0d80 *);
+extern "C" void PositionEditorPanel_02204278(Scene_21f0d80 *, BaseFn);
 
 struct Object_0220f170 {
     void method_0200136c();
@@ -90,20 +105,20 @@ extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21
     s32 count;
 
     self->active = 1;
-    target_0200ea20(self->widget_22f28, 1);
+    SetControlVisibility(self->widget_22f28, 1);
     target_0220f170.method_0200136c();
     target_021a0ad0.method_02009380(target_0220f344, 0, 0);
     target_021a0b0c.method_02009770(3, 4, 0x1e1, 0x20, 5);
-    target_0200ef78(&self->current, &self->a[self->selected]);
+    MoveControlToControl(&self->current, &self->a[self->selected]);
     sel = arg->selection;
     if (self->selected != sel) {
         self->selected = sel;
         self->selected2 = sel;
-        target_02203568(self);
-        target_02204278(self, static_cast<BaseFn>(target_0220b5e0[173]));
+        ShowEditorCursorWidget(self);
+        PositionEditorPanel_02204278(self, static_cast<BaseFn>(target_0220b5e0[173]));
     }
-    target_0200ee98(&self->a[self->selected]);
-    count = target_020313b4(target_021cb850);
+    SaveWidgetPositionAndReset(&self->a[self->selected]);
+    count = CountActiveMicrogameObjects(target_021cb850);
     for (found = 0; found < count; found++) {
         if (self->selected == self->ids[found]) {
             break;
@@ -116,14 +131,14 @@ extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21
             e->order = 0;
             e->mode = 0;
             c = &self->c[id];
-            target_0200aa2c(c->sub_c8, 0xdb);
+            SetSpriteAnimationIndex(c->sub_c8, 0xdb);
             c->order = 0;
             b = &self->b[id];
             d = &self->d[id];
             b->order = 0;
             d->mode = 0;
             d->order = 0;
-            target_0200ef78(&self->current, e);
+            MoveControlToControl(&self->current, e);
             self->current.order = 0;
         } else {
             e = &self->a[id];
@@ -136,21 +151,21 @@ extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21
             d = &self->d[id];
             d->mode = 2;
             d->order = i + 1;
-            target_0200aa2c(c->sub_c8, 0xda);
+            SetSpriteAnimationIndex(c->sub_c8, 0xda);
         }
         x = i - found + 0x5d;
         y = 0x4a - (x - 0x5d + 1) * 14;
-        target_0200ef44(c, x, y);
-        target_0200ef44(b, x, y);
-        target_0200ef44(d, (s16)(x - 0x2e), y);
+        SetControlPositionAndRefresh(c, x, y);
+        SetControlPositionAndRefresh(b, x, y);
+        SetControlPositionAndRefresh(d, (s16)(x - 0x2e), y);
         if (i <= found) {
             priority = 0xe;
         } else {
             priority = 0xc;
         }
-        target_021f17e0(self, id, d, target_02030f94(target_021cb850, id), priority);
+        DrawSpriteLabel_021f17e0(self, id, d, ClearObjectNameEntry(target_021cb850, id), priority);
     }
-    target_021e9ab0(self);
-    target_021f168c(self, 0);
-    target_02005ba4(self->sound_29d8, 0xd4);
+    PositionObjectSelectionCursor(self);
+    LoadEditorBackgrounds(self, 0);
+    PlaySoundEffect(self->sound_29d8, 0xd4);
 }

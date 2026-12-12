@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MoveSongRecord ov018_021f7238_usa_structured_loops
+#define CopySoundPattern target_021f719c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,10 +29,10 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern s32 target_021f719c();
+extern s32 CopySoundPattern();
 extern u8 *target_021a2c1c;
 
-void ov018_021f7238_usa_structured_loops(void *arg0, s32 arg1, s32 arg2) {
+void MoveSongRecord(void *arg0, s32 arg1, s32 arg2) {
     struct {
         M2C_UNK sp0;
         u8 pad_4[272];
@@ -39,22 +43,22 @@ void ov018_021f7238_usa_structured_loops(void *arg0, s32 arg1, s32 arg2) {
     u8 *temp_r2;
     u8 *temp_r2_2;
 
-    target_021f719c(arg0, (M2C_UNK *) ((arg1 * 0x114) + (s32) (target_021a2c1c + 7)), &frame.sp0);
+    CopySoundPattern(arg0, (M2C_UNK *) ((arg1 * 0x114) + (s32) (target_021a2c1c + 7)), &frame.sp0);
     if (arg1 < arg2) {
         var_r4 = arg1 + 1;
         while (var_r4 < arg2) {
             temp_r2 = target_021a2c1c + 7;
-            target_021f719c(arg0, (M2C_UNK *) ((var_r4 * 0x114) + (s32) temp_r2), (M2C_UNK *) (((var_r4 - 1) * 0x114) + (s32) temp_r2));
+            CopySoundPattern(arg0, (M2C_UNK *) ((var_r4 * 0x114) + (s32) temp_r2), (M2C_UNK *) (((var_r4 - 1) * 0x114) + (s32) temp_r2));
             var_r4 += 1;
         }
-        target_021f719c(arg0, &frame.sp0, (M2C_UNK *) (((arg2 - 1) * 0x114) + (s32) (target_021a2c1c + 7)));
+        CopySoundPattern(arg0, &frame.sp0, (M2C_UNK *) (((arg2 - 1) * 0x114) + (s32) (target_021a2c1c + 7)));
         return;
     }
     var_r4_2 = arg1 - 1;
     while (var_r4_2 >= arg2) {
         temp_r2_2 = target_021a2c1c + 7;
-        target_021f719c(arg0, (M2C_UNK *) ((var_r4_2 * 0x114) + (s32) temp_r2_2), (M2C_UNK *) (((var_r4_2 + 1) * 0x114) + (s32) temp_r2_2));
+        CopySoundPattern(arg0, (M2C_UNK *) ((var_r4_2 * 0x114) + (s32) temp_r2_2), (M2C_UNK *) (((var_r4_2 + 1) * 0x114) + (s32) temp_r2_2));
         var_r4_2 -= 1;
     }
-    target_021f719c(arg0, &frame.sp0, (M2C_UNK *) ((arg2 * 0x114) + (s32) (target_021a2c1c + 7)));
+    CopySoundPattern(arg0, &frame.sp0, (M2C_UNK *) ((arg2 * 0x114) + (s32) (target_021a2c1c + 7)));
 }

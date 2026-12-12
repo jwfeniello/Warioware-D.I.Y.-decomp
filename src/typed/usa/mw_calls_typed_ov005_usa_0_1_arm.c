@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyTransferThreeCharCode ov005_021deb70_usa_typed
+#define GetMessageString target_0200c3cc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,13 +37,13 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern signed char * target_0200c3cc();
+extern signed char * GetMessageString();
 
-void  ov005_021deb70_usa_typed(char *a1, int a2)
+void  CopyTransferThreeCharCode(char *a1, int a2)
 {
   char *v4; 
 
-  v4 = target_0200c3cc((int)((void *)0x21A2760u), 31);
+  v4 = GetMessageString((int)((void *)0x21A2760u), 31);
   *a1 = v4[3 * a2];
   a1[1] = v4[3 * a2 + 1];
   a1[2] = v4[3 * a2 + 2];

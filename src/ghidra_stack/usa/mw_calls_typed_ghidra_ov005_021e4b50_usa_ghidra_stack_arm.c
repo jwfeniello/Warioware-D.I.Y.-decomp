@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTransferPanelMode ov005_021e4b50_usa_ghidra_stack
+#define GetMessageString target_0200c3cc
+#define SetTransferDialogText target_021fc71c
+#define RefreshTransferPanelEntrySprites target_02201b00
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,13 +62,13 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s8 * target_0200c3cc();
+extern s8 * GetMessageString();
 extern u8 target_021a2760[];
 extern u8 target_02206150[];
-extern void target_021fc71c();
-extern void target_02201b00();
+extern void SetTransferDialogText();
+extern void RefreshTransferPanelEntrySprites();
 
-void ov005_021e4b50_usa_ghidra_stack(undefined *arg0,undefined *arg1,int arg2,int arg3)
+void SetTransferPanelMode(undefined *arg0,undefined *arg1,int arg2,int arg3)
 
 {
   undefined *arg1_00;
@@ -71,9 +77,9 @@ void ov005_021e4b50_usa_ghidra_stack(undefined *arg0,undefined *arg1,int arg2,in
     return;
   }
   *(int *)(arg0 + 0x25e4) = arg2;
-  target_02201b00(arg0,arg1,(*(s32 *)target_02206150),(*(s32 *)(target_02206150+0x4)));
-  arg1_00 = target_0200c3cc((undefined *)((u32)target_021a2760),arg3);
-  target_021fc71c(arg0,arg1_00,0);
+  RefreshTransferPanelEntrySprites(arg0,arg1,(*(s32 *)target_02206150),(*(s32 *)(target_02206150+0x4)));
+  arg1_00 = GetMessageString((undefined *)((u32)target_021a2760),arg3);
+  SetTransferDialogText(arg0,arg1_00,0);
   return;
 }
 

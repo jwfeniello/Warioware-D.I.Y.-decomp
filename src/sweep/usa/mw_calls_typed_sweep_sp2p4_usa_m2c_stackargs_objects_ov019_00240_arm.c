@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartEditorSpriteAnimation ov019_022035dc_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define GetEditorToolbarOffset target_02203634
+#define SetAnimationCallback target_0200ee5c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,18 +44,18 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-s16 target_02203634();
-void target_0200ee5c();
-void target_0200f084();
+s16 GetEditorToolbarOffset();
+void SetAnimationCallback();
+void MoveWidgetToAbsolutePositionAlt();
 
-s32 ov019_022035dc_usa_m2c_stackargs_objects_sweep_sp2p4_args(s32 arg0) {
+s32 StartEditorSpriteAnimation(s32 arg0) {
     u8 outgoing_0;
     s16 temp_r2;
 
-    temp_r2 = target_02203634((void *) arg0);
+    temp_r2 = GetEditorToolbarOffset((void *) arg0);
     outgoing_0 = 4;
-    target_0200f084(arg0 + 0xD8D0, 0x100, (s32) temp_r2, 8U, outgoing_0);
-    target_0200ee5c(arg0 + 0xD8D0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    MoveWidgetToAbsolutePositionAlt(arg0 + 0xD8D0, 0x100, (s32) temp_r2, 8U, outgoing_0);
+    SetAnimationCallback(arg0 + 0xD8D0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
     return 1;
 }
 

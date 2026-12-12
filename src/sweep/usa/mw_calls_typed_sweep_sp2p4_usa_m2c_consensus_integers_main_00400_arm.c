@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PushControlAnimationKeyframe main_0200d840_usa_m2c_consensus_integers_sweep_sp2p4_cast_implicit
+#define PushAnimationKeyframe target_0200d7bc
+#define UpdateAnimationTimer target_0200d814
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,15 +35,15 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_0200d7bc(void *, u16, s16, s16, s16, u8, u8, s16);
-void target_0200d814(void *);
+void PushAnimationKeyframe(void *, u16, s16, s16, s16, u8, u8, s16);
+void UpdateAnimationTimer(void *);
 
-void main_0200d840_usa_m2c_consensus_integers_sweep_sp2p4_cast_implicit(void *arg0, s32 arg1) {
-    target_0200d814(arg0);
-    target_0200d7bc(arg0, 0U, -1, 0, 0, 1U, 1U, -1);
-    target_0200d7bc(arg0, 0x10U, -1, 0, (0 - (s16) (arg1 * 2)), 2U, 1U, -1);
-    target_0200d7bc(arg0, 0x18U, -1, 0, 0, 0U, 1U, -1);
-    target_0200d7bc(arg0, 0x20U, -1, 0, 0, 0U, 1U, -1);
+void PushControlAnimationKeyframe(void *arg0, s32 arg1) {
+    UpdateAnimationTimer(arg0);
+    PushAnimationKeyframe(arg0, 0U, -1, 0, 0, 1U, 1U, -1);
+    PushAnimationKeyframe(arg0, 0x10U, -1, 0, (0 - (s16) (arg1 * 2)), 2U, 1U, -1);
+    PushAnimationKeyframe(arg0, 0x18U, -1, 0, 0, 0U, 1U, -1);
+    PushAnimationKeyframe(arg0, 0x20U, -1, 0, 0, 0U, 1U, -1);
     M2C_FIELD(arg0, u8 *, 8) = (u8) (M2C_FIELD(arg0, u8 *, 8) | 2);
 }
 

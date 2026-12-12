@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TransferReplyWidgetSelection ov005_021e9e98_usa_operand_width
+#define IsTransferWidgetActive target_02202b54
+#define ReadTransferSelectionAndReply target_021e5a34
+#define ShowControlWithParams target_02012198
+#define SetTransferPanelCallback target_021fbcd8
+#define ShowTransferSelectionDialog_021ea6ac target_021ea6ac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,21 +44,21 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_02012198();
-M2C_UNK target_021fbcd8();
+M2C_UNK ShowControlWithParams();
+M2C_UNK SetTransferPanelCallback();
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_02205490;
-s32 target_02202b54();
-u32 target_021e5a34();
-void target_021ea6ac();
+s32 IsTransferWidgetActive();
+u32 ReadTransferSelectionAndReply();
+void ShowTransferSelectionDialog_021ea6ac();
 
-void ov005_021e9e98_usa_operand_width(void *arg0) {
+void TransferReplyWidgetSelection(void *arg0) {
     u32 temp_r0;
 
-    if (target_02202b54() == 0) {
+    if (IsTransferWidgetActive() == 0) {
         return;
     }
-    temp_r0 = target_021e5a34(M2C_FIELD(arg0, s32 *, 0x28E7C), 1);
+    temp_r0 = ReadTransferSelectionAndReply(M2C_FIELD(arg0, s32 *, 0x28E7C), 1);
     M2C_FIELD(arg0, u32 *, 0x28E90) = temp_r0;
     switch (temp_r0) {
     case 0:

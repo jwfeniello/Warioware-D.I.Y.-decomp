@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FillTileRect itcm_01ff842c_usa_typed
+#define SetCanvasPixel target_01ff89bc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,9 +37,9 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern void target_01ff89bc();
+extern void SetCanvasPixel();
 
-void  itcm_01ff842c_usa_typed(void *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
+void  FillTileRect(void *a1, int a2, int a3, unsigned int a4, unsigned int a5, int a6)
 {
   unsigned int i; 
   unsigned int j; 
@@ -43,7 +47,7 @@ void  itcm_01ff842c_usa_typed(void *a1, int a2, int a3, unsigned int a4, unsigne
   for ( i = 0; i < a5; ++i )
   {
     for ( j = 0; j < a4; ++j )
-      target_01ff89bc(a1, a2 + j, a3 + i, a6);
+      SetCanvasPixel(a1, a2 + j, a3 + i, a6);
   }
 }
 

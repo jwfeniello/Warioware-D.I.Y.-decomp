@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetRequestQueue ov030_02245d60_usa_SetRequestQueue
+#define GetHeaderValue target_02246db0
+#define FindNextHeaderLine target_02246144
+#define CompareHeaderToken target_02246284
+/* NAMES END */
 typedef unsigned char u8;
 struct Response {
   int size, reserved, ready, pad[2];
@@ -17,14 +23,14 @@ extern Allocator target_02255854;
 extern Node *target_0225586c;
 extern int target_02255868;
 extern char target_02251ee8[];
-int target_02246db0(Response *, char *, int *);
+int GetHeaderValue(Response *, char *, int *);
 void target_02246354(Response *, char *, int, int);
 int target_0224720c(char *, char *);
-int target_02246144(Response *, int, int, int *);
-int target_02246284(Response *, int, int, char *, int);
+int FindNextHeaderLine(Response *, int, int, int *);
+int CompareHeaderToken(Response *, int, int, char *, int);
 int target_02246214(Response *, int, int);
 }
-extern "C" int ov030_02245d60_usa_SetRequestQueue(void *req) {
+extern "C" int SetRequestQueue(void *req) {
   int result = -1;
   Node *node = (Node *)target_02255854(sizeof(Node), 4);
   if (node) {

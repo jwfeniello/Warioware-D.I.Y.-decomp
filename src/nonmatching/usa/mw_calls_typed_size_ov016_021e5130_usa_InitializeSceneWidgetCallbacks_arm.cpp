@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define __sinit_ov016_021e5130 ov016_021e5130_usa_InitializeSceneWidgetCallbacks
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
@@ -12,7 +15,7 @@ static inline MemberCallbackRecord adjustAction(MemberCallbackRecord action) {
   return action;
 }
 
-extern "C" void ov016_021e5130_usa_InitializeSceneWidgetCallbacks() {
+extern "C" void __sinit_ov016_021e5130() {
   {
     MemberCallbackRecord action0 = target_021e53f0[19];
     action0.encodedThisAdjustment += -112;

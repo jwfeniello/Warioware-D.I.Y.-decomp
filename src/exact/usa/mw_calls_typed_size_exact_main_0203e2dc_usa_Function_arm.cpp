@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateWidgetTouchMotion main_0203e2dc_usa_Function
+#define GetTouchHistoryEntry target_02005950
+#define StartWidgetMotionDefault target_0200d75c
+#define UpdateAnimationTimer target_0200d814
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -6,9 +12,9 @@ typedef unsigned int u32;
 
 extern "C" {
 extern u8 target_020c97d8[];
-s16 *target_02005950(u8 *table, s32 idx);
-void target_0200d814(u8 *p);
-void target_0200d75c(u8 *p, s32 time, s32 a, s32 x, s32 y, s32 mode);
+s16 *GetTouchHistoryEntry(u8 *table, s32 idx);
+void UpdateAnimationTimer(u8 *p);
+void StartWidgetMotionDefault(u8 *p, s32 time, s32 a, s32 x, s32 y, s32 mode);
 }
 
 class Actor {
@@ -56,7 +62,7 @@ struct Scene {
     Actor *active;
 };
 
-extern "C" void main_0203e2dc_usa_Function(Scene *self, Obj *obj)
+extern "C" void UpdateWidgetTouchMotion(Scene *self, Obj *obj)
 {
     if (self->enabled == 0) {
         return;
@@ -93,11 +99,11 @@ extern "C" void main_0203e2dc_usa_Function(Scene *self, Obj *obj)
         self->changed = 1;
     }
     s32 c = obj->pal;
-    s32 x = target_02005950(target_020c97d8, c)[0];
-    s32 y = target_02005950(target_020c97d8, c)[1];
+    s32 x = GetTouchHistoryEntry(target_020c97d8, c)[0];
+    s32 y = GetTouchHistoryEntry(target_020c97d8, c)[1];
     s32 cx = obj->x;
     s32 cy = obj->y;
-    target_0200d814(obj->anim);
-    target_0200d75c(obj->anim, 0, -1, cx, cy, 4);
-    target_0200d75c(obj->anim, 4, -1, x, y, 0);
+    UpdateAnimationTimer(obj->anim);
+    StartWidgetMotionDefault(obj->anim, 0, -1, cx, cy, 4);
+    StartWidgetMotionDefault(obj->anim, 4, -1, x, y, 0);
 }

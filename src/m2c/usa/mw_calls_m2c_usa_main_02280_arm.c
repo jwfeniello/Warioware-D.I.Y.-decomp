@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FreeEntryListWithCallbacks target_0204f7b8
+#define GetField00 target_0204f800
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,13 +22,13 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0204f7b8();
+ FreeEntryListWithCallbacks();
  target_0206c62c();
  target_0206c644();
 extern s32 target_02054e28();
 extern s32 target_02055e04();
 extern s32 target_02055e84();
-s32 target_0204f800();
+s32 GetField00();
 s32 target_02056340();
 s32 target_0205638c();
 s32 target_0205640c();
@@ -48,8 +52,8 @@ s32 main_02054b08_usa_m2c(void) {
         return 3;
     }
     target_0206c62c(M2C_FIELD(temp_r0, s32 *, 0));
-    target_0204f7b8(M2C_FIELD(temp_r0, s32 *, 8));
-    target_0204f7b8(M2C_FIELD(temp_r0, s32 *, 4));
+    FreeEntryListWithCallbacks(M2C_FIELD(temp_r0, s32 *, 8));
+    FreeEntryListWithCallbacks(M2C_FIELD(temp_r0, s32 *, 4));
     M2C_FIELD(temp_r0, s32 *, 0xC) = 0;
     return 0;
 }
@@ -72,7 +76,7 @@ s32 main_02054d1c_usa_m2c(void) {
     if (M2C_FIELD(temp_r0, s32 *, 0xC) == 0) {
         return 1;
     }
-    if (target_0204f800(M2C_FIELD(temp_r0, s32 *, 8)) == 0) {
+    if (GetField00(M2C_FIELD(temp_r0, s32 *, 8)) == 0) {
         return 1;
     }
     return 0;

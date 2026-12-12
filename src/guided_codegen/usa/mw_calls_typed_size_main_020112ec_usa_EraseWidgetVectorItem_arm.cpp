@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EraseWidgetVectorItem main_020112ec_usa_EraseWidgetVectorItem
+#define MemClear target_020b68d0
+#define MemMove target_020a8c64
+/* NAMES END */
 struct Iter {
   void **position;
 };
@@ -6,17 +11,17 @@ struct Vector {
   int size;
 };
 extern "C" {
-void target_020b68d0(void *, unsigned);
-void *target_020a8c64(void *, const void *, unsigned);
+void MemClear(void *, unsigned);
+void *MemMove(void *, const void *, unsigned);
 }
 
-extern "C" void main_020112ec_usa_EraseWidgetVectorItem(Iter *out, Vector *v,
+extern "C" void EraseWidgetVectorItem(Iter *out, Vector *v,
                                                         Iter iter) {
   void **p = (*(volatile Iter *)&iter).position;
   char scratch;
-  target_020b68d0(&scratch, 1);
+  MemClear(&scratch, 1);
   int n = (int)((char *)(v->data + v->size) - (char *)p) / 4 - 1;
-  target_020a8c64(p, p + 1, n * 4);
+  MemMove(p, p + 1, n * 4);
   --v->size;
   out->position = p;
 }

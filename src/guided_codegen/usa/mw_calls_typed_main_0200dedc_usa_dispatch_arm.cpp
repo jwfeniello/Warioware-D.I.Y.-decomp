@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallVirtualSetupSequence main_0200dedc_usa_dispatch
+/* NAMES END */
 typedef unsigned char u8;
 struct DispatchObject {
   virtual void slot0();
@@ -9,7 +12,7 @@ struct DispatchObject {
   virtual void slot6();
   virtual void slot7();
 };
-extern "C" void main_0200dedc_usa_dispatch(DispatchObject *obj, int value) {
+extern "C" void CallVirtualSetupSequence(DispatchObject *obj, int value) {
   obj->slot4(value);
   obj->slot5(0, 0);
   obj->slot6();

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartWidgetMotion main_0200d78c_usa_ghidra_infer
+#define PushAnimationKeyframe target_0200d7bc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,13 +60,13 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void target_0200d7bc();
+extern void PushAnimationKeyframe();
 
-void main_0200d78c_usa_ghidra_infer(void *param_1,ushort param_2,short param_3,short param_4,short param_5,
+void StartWidgetMotion(void *param_1,ushort param_2,short param_3,short param_4,short param_5,
                   uchar param_6,uchar param_7)
 
 {
-  target_0200d7bc(param_1,param_2,param_3,param_4,param_5,param_6,param_7,-1);
+  PushAnimationKeyframe(param_1,param_2,param_3,param_4,param_5,param_6,param_7,-1);
   return;
 }
 

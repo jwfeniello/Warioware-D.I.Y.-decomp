@@ -3,6 +3,7 @@ import csv
 import json
 import re
 from modules import ROOT
+from source_names import BLOCK, DEFINE
 
 def index(records=None):
     locations = {}
@@ -22,10 +23,17 @@ def index(records=None):
             from static_tables import initializer_name
             locations[initializer_name(path)]=path.relative_to(ROOT).as_posix()+"#L1"
             continue
-        for line_num,line in enumerate(path.read_text().splitlines(),1):
-            m=re.search(r"\b((?:main|itcm|dtcm|ov\d+)_[0-9a-f]{8}_(?:usa|eur)\w*)\s*\(",line)
-            if m:
-                locations[m[1]]=str(path.relative_to(ROOT).as_posix())+"#L"+str(line_num)
+        text=path.read_text(errors="replace")
+        block=BLOCK.search(text)
+        names=dict(DEFINE.findall(block[1])) if block else {}
+        for line_num,line in enumerate(text.splitlines(),1):
+            if line.startswith("#define"):
+                continue
+            for m in re.finditer(r"\b(\w+)\s*\(",line):
+                link=names.get(m[1],m[1])
+                if re.fullmatch(r"(?:main|itcm|dtcm|ov\d+)_[0-9a-f]{8}_(?:usa|eur)\w*",link):
+                    locations[link]=str(path.relative_to(ROOT).as_posix())+"#L"+str(line_num)
+                    break
     rows=[]
     for sdk in (ROOT/"sdk_sources.json",ROOT/"gamespy_sources.json"):
         if sdk.exists():

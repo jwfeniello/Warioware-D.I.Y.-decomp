@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetWidgetHighlightState main_02040604_usa_angr
+#define DynamicCast target_020b6384
+/* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -22,19 +26,19 @@ typedef struct PairTable {
     Pair entry_48;
 } PairTable;
 
-extern st_2040604_0 *target_020b6384();
+extern st_2040604_0 *DynamicCast();
 extern int target_020c0544;
 extern int target_020c0588;
 extern Pair target_020bfc00;
 extern PairTable target_020c1bf4;
 
-void main_02040604_usa_angr(unsigned int a0, st_2040604_0 *a1)
+void ResetWidgetHighlightState(unsigned int a0, st_2040604_0 *a1)
 {
     st_2040604_0 *v0;
 
     v0 = a1;
     if (a1)
-        v0 = target_020b6384(v0, &target_020c0544, &target_020c0588, -0x1);
+        v0 = DynamicCast(v0, &target_020c0544, &target_020c0588, -0x1);
     v0->field_164 &= ~0xc00;
     a1->field_b4 = target_020bfc00;
     a1->field_5c = target_020c1bf4.entry_48;

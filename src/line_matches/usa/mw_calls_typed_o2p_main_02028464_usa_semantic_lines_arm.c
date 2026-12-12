@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructStreamBaseVirtual main_02028464_usa_semantic_lines
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,7 +63,7 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_02028464_arg0 {
+struct Data_ConstructStreamBaseVirtual_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -68,7 +71,7 @@ struct Data_func_02028464_arg0 {
     u32 field_10;
     u32 field_14;
 };
-struct Data_func_02028464_arg1 {
+struct Data_ConstructStreamBaseVirtual_arg1 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -76,7 +79,7 @@ struct Data_func_02028464_arg1 {
 };
 
 
-void main_02028464_usa_semantic_lines(struct Data_func_02028464_arg0 *arg0,struct Data_func_02028464_arg1 *arg1)
+void ConstructStreamBaseVirtual(struct Data_ConstructStreamBaseVirtual_arg0 *arg0,struct Data_ConstructStreamBaseVirtual_arg1 *arg1)
 
 {
   uint uVar1;

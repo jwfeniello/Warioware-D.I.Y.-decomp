@@ -1,20 +1,34 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateDailyRecords ov002_021ebeec_usa_UpdateDailyRecords
+#define GetMenuEntryStatus target_0202a48c
+#define SetMenuEntryStatus target_0202a478
+#define GetLatestDate target_0202d3c4
+#define IsMenuStateIdle target_02034e88
+#define GetDateTimeFields target_0200131c
+#define LoadValidatedArchiveRecordB target_0202bddc
+#define ClearSaveRecordIfEnabled target_0202878c
+#define RollRecordRatingBonus target_021f26e0
+#define ClampInt_021eaaec target_021eaaec
+#define SetRecordFlagBit target_021dfe10
+#define SetDailyRecordEntry target_0202a688
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-int target_0202d3c4(void);
-int target_02034e88(u8 *p);
-void target_0200131c(int day, u32 *year, u32 *month, u32 *mday, u32 *wday);
-int target_0202bddc(u8 *save, u8 *data, int a, int kind, int idx);
-int target_0202878c(u8 *save, u8 *data, int a);
-u32 target_021f26e0(u8 *data, u16 id, int days);
-void target_021eaaec(int *p, int a, int now);
-void target_021dfe10(u8 *save, int a, int b);
-int target_0202a48c(u8 *save, int a, int idx);
-void target_0202a478(u8 *save, int a, int idx, int v);
-void target_0202a688(u8 *save, int a, int idx, int v);
+int GetLatestDate(void);
+int IsMenuStateIdle(u8 *p);
+void GetDateTimeFields(int day, u32 *year, u32 *month, u32 *mday, u32 *wday);
+int LoadValidatedArchiveRecordB(u8 *save, u8 *data, int a, int kind, int idx);
+int ClearSaveRecordIfEnabled(u8 *save, u8 *data, int a);
+u32 RollRecordRatingBonus(u8 *data, u16 id, int days);
+void ClampInt_021eaaec(int *p, int a, int now);
+void SetRecordFlagBit(u8 *save, int a, int b);
+int GetMenuEntryStatus(u8 *save, int a, int idx);
+void SetMenuEntryStatus(u8 *save, int a, int idx, int v);
+void SetDailyRecordEntry(u8 *save, int a, int idx, int v);
 
 extern u8 target_021a2d24[];
 extern u8 target_021cc990[];
@@ -33,10 +47,10 @@ extern u8 target_021cad24[];
 #define ARR(base, k) ((u16 *)(SAVE + (base) + (k) * 0xb6))
 #define CLAMP9999(v) ((v) > 9999 ? 9999 : (v))
 
-extern "C" int ov002_021ebeec_usa_UpdateDailyRecords(void)
+extern "C" int UpdateDailyRecords(void)
 {
     int last = S16(0x26);
-    int now = target_0202d3c4();
+    int now = GetLatestDate();
     int k, sl, j;
     u32 year, month, mday, wday;
     int targetWday, lastWday;
@@ -44,12 +58,12 @@ extern "C" int ov002_021ebeec_usa_UpdateDailyRecords(void)
     if (last >= now)
         return 0;
 
-    if (target_02034e88(target_021cc990)) {
+    if (IsMenuStateIdle(target_021cc990)) {
         year = 0;
         wday = 0;
         month = 1;
         mday = 1;
-        target_0200131c((u16)last, &year, &month, &mday, &wday);
+        GetDateTimeFields((u16)last, &year, &month, &mday, &wday);
         targetWday = (u32)(last + 7 - wday) % 7;
         lastWday = last % 7;
 
@@ -70,11 +84,11 @@ extern "C" int ov002_021ebeec_usa_UpdateDailyRecords(void)
                 int bonus, any, start, d, w, dw, cw, day;
                 int end;
 
-                if (target_0202bddc(SAVE, DATA, 0, kind, sl) == 0)
+                if (LoadValidatedArchiveRecordB(SAVE, DATA, 0, kind, sl) == 0)
                     continue;
                 row = a4 + sl * 12;
                 bonus = 0;
-                if (k == 0 && target_0202878c(SAVE, DATA, 1) != 0 && DATA[0xa5] == 0)
+                if (k == 0 && ClearSaveRecordIfEnabled(SAVE, DATA, 1) != 0 && DATA[0xa5] == 0)
                     bonus = 1;
                 any = 0;
                 if (kind == 0)
@@ -86,7 +100,7 @@ extern "C" int ov002_021ebeec_usa_UpdateDailyRecords(void)
                 dw = d - w * 7;
                 cw = lastWday;
                 end = start + 0x62;
-                target_021eaaec(&end, 0, now);
+                ClampInt_021eaaec(&end, 0, now);
                 if (w < 0)
                     w = 0;
                 if (dw < 0)
@@ -99,7 +113,7 @@ extern "C" int ov002_021ebeec_usa_UpdateDailyRecords(void)
                         u32 v = 0;
                         u32 t;
                         if (w < 12) {
-                            v = target_021f26e0(DATA, a0[sl], d);
+                            v = RollRecordRatingBonus(DATA, a0[sl], d);
                             if (bonus) {
                                 S32(0x2cac) += v;
                                 if (S32(0x2cac) > 999999)
@@ -162,27 +176,27 @@ extern "C" int ov002_021ebeec_usa_UpdateDailyRecords(void)
                 int n = j + 1;
                 int i;
                 int s = n * 18;
-                target_021dfe10(SAVE, n + 2, 1);
+                SetRecordFlagBit(SAVE, n + 2, 1);
                 for (i = s; i < s + 18; i++) {
-                    if (target_0202a48c(SAVE, 0, i) == 0)
-                        target_0202a478(SAVE, 0, i, 3);
+                    if (GetMenuEntryStatus(SAVE, 0, i) == 0)
+                        SetMenuEntryStatus(SAVE, 0, i, 3);
                 }
-                if (target_0202a48c(SAVE, 0, n + 0x5a) == 0)
-                    target_0202a478(SAVE, 0, n + 0x5a, 3);
+                if (GetMenuEntryStatus(SAVE, 0, n + 0x5a) == 0)
+                    SetMenuEntryStatus(SAVE, 0, n + 0x5a, 3);
                 break;
             }
         }
 
         for (j = 0; j < 17; j++) {
-            if (target_0202a48c(SAVE, 2, j) != 0 && target_0202a48c(SAVE, 2, j + 1) == 0) {
+            if (GetMenuEntryStatus(SAVE, 2, j) != 0 && GetMenuEntryStatus(SAVE, 2, j + 1) == 0) {
                 int m;
                 S32(0x2b2c) |= 0x100;
                 for (m = 0; m < 0x5a; m += 18) {
                     int idx = j + 1 + m;
                     if (idx >= 0x5a)
                         break;
-                    target_0202a478(SAVE, 2, idx, 1);
-                    target_0202a688(SAVE, 2, idx, target_0202d3c4());
+                    SetMenuEntryStatus(SAVE, 2, idx, 1);
+                    SetDailyRecordEntry(SAVE, 2, idx, GetLatestDate());
                 }
                 break;
             }

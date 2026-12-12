@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferButton12Enabled ov005_021f1550_usa_m2c
+#define SetTransferSlotEnabled target_0220185c
+#define IsTransferRecordSetEmpty target_021efa54
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,14 +23,14 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0220185c();
+ SetTransferSlotEnabled();
 extern void *target_021a2b90;
-s32 target_021efa54();
+s32 IsTransferRecordSetEmpty();
 
-void ov005_021f1550_usa_m2c(void *arg0, M2C_UNK arg1) {
+void UpdateTransferButton12Enabled(void *arg0, M2C_UNK arg1) {
     s32 var_r2;
 
-    if (target_021efa54() == 0) {
+    if (IsTransferRecordSetEmpty() == 0) {
         var_r2 = 1;
     } else {
         var_r2 = 0;
@@ -37,6 +42,6 @@ void ov005_021f1550_usa_m2c(void *arg0, M2C_UNK arg1) {
             var_r2 = 0;
         }
     }
-    target_0220185c(arg0, 0x12, var_r2, arg1);
+    SetTransferSlotEnabled(arg0, 0x12, var_r2, arg1);
 }
 

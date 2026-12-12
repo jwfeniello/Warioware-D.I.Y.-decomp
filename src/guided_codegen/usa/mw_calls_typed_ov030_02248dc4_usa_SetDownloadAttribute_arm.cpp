@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetDownloadAttribute ov030_02248dc4_usa_SetDownloadAttribute
+/* NAMES END */
 struct Node {
   Node *prev, *next;
   char *key, *value;
@@ -19,7 +22,7 @@ int target_0205a414(int), target_0207682c(int, int *),
     target_0224bb54(int, int), target_0224bbac(int, int),
     target_02076870(int, int);
 }
-extern "C" int ov030_02248dc4_usa_SetDownloadAttribute(int index, char *text) {
+extern "C" int SetDownloadAttribute(int index, char *text) {
   if (*text) {
     if (target_0224a708(text) > 10) {
       target_022566b0 = 7;

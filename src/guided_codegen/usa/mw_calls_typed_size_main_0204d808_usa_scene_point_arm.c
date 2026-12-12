@@ -1,4 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitScriptPointScene main_0204d808_usa_scene_point
+#define SetThreeChildrenAndFlag target_0204f4ac
+#define LoadBgPaletteSlot target_020085c0
+#define FillTilemapRange target_02008e20
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define LoadScreenTilemap target_02009380
+#define LoadTwoResources target_0200136c
+#define LoadBackgroundDefault target_02007f08
+#define LoadCharacterGraphicsFile target_020088e0
+#define LoadAndRegisterPaletteFile target_0200b288
+#define LoadAndRegisterTextureFile target_0200b360
+#define DestructSceneBase target_02003b50
+#define ApplyDisplaySettings target_02003e9c
+#define ResetBackgroundLayers target_02009b20
+#define LoadSceneCharResource target_0200aff0
+#define SetControlVisibility target_0200ea20
+#define AttachSpriteWidgetToVector target_020114b0
+#define SetWidgetListVisibility target_020116a4
+#define SetSpriteAnimParams target_020118bc
+#define InitializeScenePromptControls target_02035678
+#define ShutdownSceneResources_0204e794 target_0204e794
+#define BindSceneScriptControls target_0204ed34
+#define SetSpriteParam08 target_0204f530
+#define SetSpriteParam0C target_0204f558
+#define GetArrayElement16 target_02088374
+#define SumAnimFrameDurations target_0204f2b4
+#define GetSlotValue3Alt target_0204f4e0
+#define PlaySoundEffect target_02005ba4
+#define RestartControlAnimation target_0200f274
+#define SetSceneEntryChildVisibility target_0204f500
+#define ApplySpriteEntryParams target_0204f580
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +62,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02003b50_arg0 {
+struct Data_DestructSceneBase_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -194,26 +227,26 @@ struct Data_func_02003b50_arg0 {
     u32 field_260;
     u32 field_264;
 };
-struct Data_func_02008e20_arg0 {
+struct Data_FillTilemapRange_arg0 {
     u8 padding_0[8];
     u16 field_8;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_02010eb0_arg0 {
+struct Data_AttachChildToVector_02010eb0_arg0 {
     u8 padding_0[204];
     u32 field_cc;
     u32 field_d0;
 };
-struct Data_func_020118bc_arg0 {
+struct Data_SetSpriteAnimParams_arg0 {
     u8 padding_0[224];
     u32 field_e0;
     u32 field_e4;
 };
-struct Data_func_02035678_arg0 {
+struct Data_InitializeScenePromptControls_arg0 {
     u8 padding_0[272];
     u32 field_110;
     u32 field_114;
@@ -255,7 +288,7 @@ struct Data_func_02035678_arg0 {
     u32 field_ce0;
     u32 field_ce4;
 };
-struct Data_func_0204d808_arg0 {
+struct Data_InitScriptPointScene_arg0 {
     u8 padding_0[148];
     u32 field_94;
     u32 field_98;
@@ -276,7 +309,7 @@ struct Data_func_0204d808_arg0 {
     u8 padding_bc96[54];
     u32 field_bccc;
 };
-struct Data_func_0204e794_arg0 {
+struct Data_ShutdownSceneResources_0204e794_arg0 {
     u8 padding_0[56];
     u32 field_38;
     u8 padding_3c[9356];
@@ -305,17 +338,17 @@ struct Data_func_0204f474_arg0 {
     u32 field_8;
     u32 field_c;
 };
-struct Data_func_0204f4ac_arg0 {
+struct Data_SetThreeChildrenAndFlag_arg0 {
     u8 padding_0[16];
     u32 field_10;
     u32 field_14;
     u32 field_18;
 };
-struct Data_func_0204f580_arg0 {
+struct Data_ApplySpriteEntryParams_arg0 {
     u8 padding_0[16];
     u32 field_10;
 };
-struct Data_func_02088374_arg0 {
+struct Data_GetArrayElement16_arg0 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
@@ -337,52 +370,52 @@ extern s32 target_020c2d40;
 extern s32 target_020c2d4c;
 extern s32 target_021a0a6c;
 extern s32 target_021a0ad0;
-extern struct Data_func_02003b50_arg0 target_020c94f4;
-extern struct Data_func_02008e20_arg0 target_021a0ae4;
-extern struct Data_func_02008e20_arg0 target_021a0af8;
-extern struct Data_func_02008e20_arg0 target_021a0b0c;
-extern struct Data_func_02008e20_arg0 target_021a0b20;
-extern struct Data_func_02008e20_arg0 target_021a0b34;
-s32 target_0204f530(void *, s32);
-s32 target_0204f558(void *, s32);
-s32 target_02088374(struct Data_func_02088374_arg0 *, u32);
-u16 target_0204f2b4(void);
-u32 * target_0200b288(void *, M2C_UNK *, s32);
-u32 * target_0200b360(void *, M2C_UNK *, s32);
-void * target_0204f4e0(void *, s32);
-void target_0200136c(M2C_UNK *);
-void target_02003b50(struct Data_func_02003b50_arg0 *);
-void target_02003e9c(void *);
-void target_02005ba4(void *, s32);
-void target_02007f08(M2C_UNK *, s32, M2C_UNK *, s32);
-void target_020085c0(s32, s32);
-void target_020088e0(s32, M2C_UNK *, s32, s32);
-void target_02008e20(struct Data_func_02008e20_arg0 *, u16);
-void target_02009380(void *, M2C_UNK *, s32, s32);
-void target_02009b20(M2C_UNK *);
-void target_0200aff0(s32, M2C_UNK *, s32, s32);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200f274(void *, u16);
-void target_02010eb0(struct Data_func_02010eb0_arg0 *, void *);
-void target_020114b0(void *, void *, M2C_UNK *, s32, void *, s32, s32, s32);
-void target_020116a4(void *, s32);
-void target_020118bc(struct Data_func_020118bc_arg0 *, s32, s32, s32);
-void target_02035678(struct Data_func_02035678_arg0 *);
-void target_0204e794(struct Data_func_0204e794_arg0 *);
-void target_0204ed34(void *);
-void target_0204f4ac(struct Data_func_0204f4ac_arg0 *, s8, void *, void *, void *);
-void target_0204f500(void *, s32, s32);
-void target_0204f580(struct Data_func_0204f580_arg0 *);
+extern struct Data_DestructSceneBase_arg0 target_020c94f4;
+extern struct Data_FillTilemapRange_arg0 target_021a0ae4;
+extern struct Data_FillTilemapRange_arg0 target_021a0af8;
+extern struct Data_FillTilemapRange_arg0 target_021a0b0c;
+extern struct Data_FillTilemapRange_arg0 target_021a0b20;
+extern struct Data_FillTilemapRange_arg0 target_021a0b34;
+s32 SetSpriteParam08(void *, s32);
+s32 SetSpriteParam0C(void *, s32);
+s32 GetArrayElement16(struct Data_GetArrayElement16_arg0 *, u32);
+u16 SumAnimFrameDurations(void);
+u32 * LoadAndRegisterPaletteFile(void *, M2C_UNK *, s32);
+u32 * LoadAndRegisterTextureFile(void *, M2C_UNK *, s32);
+void * GetSlotValue3Alt(void *, s32);
+void LoadTwoResources(M2C_UNK *);
+void DestructSceneBase(struct Data_DestructSceneBase_arg0 *);
+void ApplyDisplaySettings(void *);
+void PlaySoundEffect(void *, s32);
+void LoadBackgroundDefault(M2C_UNK *, s32, M2C_UNK *, s32);
+void LoadBgPaletteSlot(s32, s32);
+void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
+void FillTilemapRange(struct Data_FillTilemapRange_arg0 *, u16);
+void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
+void ResetBackgroundLayers(M2C_UNK *);
+void LoadSceneCharResource(s32, M2C_UNK *, s32, s32);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void RestartControlAnimation(void *, u16);
+void AttachChildToVector_02010eb0(struct Data_AttachChildToVector_02010eb0_arg0 *, void *);
+void AttachSpriteWidgetToVector(void *, void *, M2C_UNK *, s32, void *, s32, s32, s32);
+void SetWidgetListVisibility(void *, s32);
+void SetSpriteAnimParams(struct Data_SetSpriteAnimParams_arg0 *, s32, s32, s32);
+void InitializeScenePromptControls(struct Data_InitializeScenePromptControls_arg0 *);
+void ShutdownSceneResources_0204e794(struct Data_ShutdownSceneResources_0204e794_arg0 *);
+void BindSceneScriptControls(void *);
+void SetThreeChildrenAndFlag(struct Data_SetThreeChildrenAndFlag_arg0 *, s8, void *, void *, void *);
+void SetSceneEntryChildVisibility(void *, s32, s32);
+void ApplySpriteEntryParams(struct Data_ApplySpriteEntryParams_arg0 *);
 
-void main_0204d808_usa_scene_point(struct Data_func_0204d808_arg0 *arg0) {
-    struct Data_func_0204d808_arg0 *var_r0;
-    struct Data_func_0204d808_arg0 *var_r2;
-    struct Data_func_0204d808_arg0 *var_r3;
-    struct Data_func_0204d808_arg0 *var_r3_2;
+void InitScriptPointScene(struct Data_InitScriptPointScene_arg0 *arg0) {
+    struct Data_InitScriptPointScene_arg0 *var_r0;
+    struct Data_InitScriptPointScene_arg0 *var_r2;
+    struct Data_InitScriptPointScene_arg0 *var_r3;
+    struct Data_InitScriptPointScene_arg0 *var_r3_2;
 
-    target_0204e794((struct Data_func_0204e794_arg0 *) arg0);
-    target_02035678((struct Data_func_02035678_arg0 *) arg0);
-    target_02003b50(&target_020c94f4);
+    ShutdownSceneResources_0204e794((struct Data_ShutdownSceneResources_0204e794_arg0 *) arg0);
+    InitializeScenePromptControls((struct Data_InitializeScenePromptControls_arg0 *) arg0);
+    DestructSceneBase(&target_020c94f4);
     target_020c94f4.field_130 = 0;
     target_020c94f4.field_138 = 0x13;
     target_020c94f4.field_18c = 3;
@@ -390,41 +423,41 @@ void main_0204d808_usa_scene_point(struct Data_func_0204d808_arg0 *arg0) {
     target_020c94f4.field_4 = 0;
     target_020c94f4.field_10 = 0x1B;
     target_020c94f4.field_30 = 3;
-    target_02003e9c(&target_020c94f4);
-    target_0200136c(&target_020c2ce8);
-    target_02007f08(&target_021a0a6c, 0x34, &target_020c2cf0, 0);
-    target_02007f08(&target_021a0a6c, 0x38, &target_020c2cfc, 0);
-    target_020088e0(0x34, &target_020c2d08, 0, 1);
-    target_020088e0(0x35, &target_020c2d08, 0, 1);
-    target_0200aff0(0x30, &target_020c2d18, 0, 1);
-    target_02009b20(&target_021a0ad0);
+    ApplyDisplaySettings(&target_020c94f4);
+    LoadTwoResources(&target_020c2ce8);
+    LoadBackgroundDefault(&target_021a0a6c, 0x34, &target_020c2cf0, 0);
+    LoadBackgroundDefault(&target_021a0a6c, 0x38, &target_020c2cfc, 0);
+    LoadCharacterGraphicsFile(0x34, &target_020c2d08, 0, 1);
+    LoadCharacterGraphicsFile(0x35, &target_020c2d08, 0, 1);
+    LoadSceneCharResource(0x30, &target_020c2d18, 0, 1);
+    ResetBackgroundLayers(&target_021a0ad0);
     M2C_FIELD(&target_021a0ad0, s8 *, 0x10) = 1;
     M2C_FIELD(&target_021a0ad0, s8 *, 0x24) = 1;
     M2C_FIELD(&target_021a0ad0, s8 *, 0x38) = 1;
     M2C_FIELD(&target_021a0ad0, s8 *, 0x4C) = 1;
     M2C_FIELD(&target_021a0ad0, s8 *, 0x60) = 1;
     M2C_FIELD(&target_021a0ad0, s8 *, 0x74) = 1;
-    target_02008e20((struct Data_func_02008e20_arg0 *) &target_021a0ad0, 0U);
-    target_02008e20(&target_021a0ae4, 0U);
-    target_02008e20(&target_021a0af8, 0U);
-    target_02008e20(&target_021a0b0c, 0U);
-    target_02008e20(&target_021a0b20, 0U);
-    target_02008e20(&target_021a0b34, 0U);
-    target_02009380(&target_021a0ad0, M2C_FIELD(&target_020b86a8, s32 **, 0), 0, 0);
-    target_02009380(&target_021a0b20, M2C_FIELD(&target_020b86a8, s32 **, 8), 0, 0);
-    arg0->field_24c8 = (u32) target_0200b288(&arg0->padding_9c[0x434] + 0x2000, &target_020c2d28, 0);
-    arg0->field_24cc = (u32) target_0200b360(&arg0->padding_9c[0x38] + 0x2400, &target_020c2d34, 0);
-    target_0200136c(&target_020c2d40);
-    target_02009380(&arg0->padding_9c[0x3C] + 0x2400, &target_020c2d4c, 0, 0);
-    target_020085c0(0x14, 0);
-    target_020085c0(0x15, 0);
-    target_020085c0(0x16, 0);
-    target_020085c0(0x17, 0);
-    target_020085c0(0x24, 0);
-    target_020085c0(0x25, 0);
-    target_020085c0(0x26, 0);
-    target_020085c0(0x27, 0);
-    target_020085c0(0x27, 1);
+    FillTilemapRange((struct Data_FillTilemapRange_arg0 *) &target_021a0ad0, 0U);
+    FillTilemapRange(&target_021a0ae4, 0U);
+    FillTilemapRange(&target_021a0af8, 0U);
+    FillTilemapRange(&target_021a0b0c, 0U);
+    FillTilemapRange(&target_021a0b20, 0U);
+    FillTilemapRange(&target_021a0b34, 0U);
+    LoadScreenTilemap(&target_021a0ad0, M2C_FIELD(&target_020b86a8, s32 **, 0), 0, 0);
+    LoadScreenTilemap(&target_021a0b20, M2C_FIELD(&target_020b86a8, s32 **, 8), 0, 0);
+    arg0->field_24c8 = (u32) LoadAndRegisterPaletteFile(&arg0->padding_9c[0x434] + 0x2000, &target_020c2d28, 0);
+    arg0->field_24cc = (u32) LoadAndRegisterTextureFile(&arg0->padding_9c[0x38] + 0x2400, &target_020c2d34, 0);
+    LoadTwoResources(&target_020c2d40);
+    LoadScreenTilemap(&arg0->padding_9c[0x3C] + 0x2400, &target_020c2d4c, 0, 0);
+    LoadBgPaletteSlot(0x14, 0);
+    LoadBgPaletteSlot(0x15, 0);
+    LoadBgPaletteSlot(0x16, 0);
+    LoadBgPaletteSlot(0x17, 0);
+    LoadBgPaletteSlot(0x24, 0);
+    LoadBgPaletteSlot(0x25, 0);
+    LoadBgPaletteSlot(0x26, 0);
+    LoadBgPaletteSlot(0x27, 0);
+    LoadBgPaletteSlot(0x27, 1);
     volatile struct { int x; int y; } point;
     int x = M2C_FIELD(&target_020c28d0, u32 *, 0x58);
     int y = M2C_FIELD(&target_020c28d0, s32 *, 0x5C) - 0x70;
@@ -434,126 +467,126 @@ void main_0204d808_usa_scene_point(struct Data_func_0204d808_arg0 *arg0) {
     arg0->field_94 = x;
     arg0->field_98 = y;
     if (arg0 != NULL) {
-        var_r2 = (struct Data_func_0204d808_arg0 *) &arg0->padding_0[0x38];
+        var_r2 = (struct Data_InitScriptPointScene_arg0 *) &arg0->padding_0[0x38];
     }
-    target_020114b0(&arg0->padding_9c[0x50] + 0x2400, &arg0->padding_9c[0x128] + 0x2400, &target_020b8718, 0x64, var_r2, (s32) arg0->field_24d0, (s32) arg0->field_24d4, 0);
+    AttachSpriteWidgetToVector(&arg0->padding_9c[0x50] + 0x2400, &arg0->padding_9c[0x128] + 0x2400, &target_020b8718, 0x64, var_r2, (s32) arg0->field_24d0, (s32) arg0->field_24d4, 0);
     var_r3 = arg0;
     if (arg0 != NULL) {
-        var_r3 = (struct Data_func_0204d808_arg0 *) &arg0->padding_0[0x38];
+        var_r3 = (struct Data_InitScriptPointScene_arg0 *) &arg0->padding_0[0x38];
     }
     arg0->field_2544 = (u32) var_r3;
-    target_020116a4(&arg0->padding_9c[0x50] + 0x2400, 0);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_0[0x60] + 0xC000), 0, &arg0->padding_9c[0x128] + 0x2400, &arg0->padding_9c[0x178] + 0x2800, &arg0->padding_9c[0x198] + 0x3C00);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_0[0x7C] + 0xC000), 1, &arg0->padding_9c[0x298] + 0x2400, &arg0->padding_9c[0x2E8] + 0x2800, &arg0->padding_9c[0x308] + 0x3C00);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) ((u8 *)&arg0->field_98 + 0xC000), 2, &arg0->padding_9c[8] + 0x2800, &arg0->padding_9c[0x58] + 0x2C00, &arg0->padding_9c[0x78] + 0x4000);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x18] + 0xC000), 3, NULL, &arg0->padding_9c[0x1C8] + 0x2C00, &arg0->padding_9c[0x1E8] + 0x4000);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x34] + 0xC000), 4, NULL, &arg0->padding_9c[0x338] + 0x2C00, &arg0->padding_9c[0xA8] + 0x3000);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x50] + 0xC000), 5, NULL, &arg0->padding_9c[0x218] + 0x3000, &arg0->padding_0[0x24] + 0x3400);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x6C] + 0xC000), 6, NULL, &arg0->padding_9c[0xF8] + 0x3400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x88] + 0xC000), 7, NULL, &arg0->padding_9c[0x268] + 0x3400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0xA4] + 0xC000), 8, NULL, &arg0->padding_0[0x74] + 0x3800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0xC0] + 0xC000), 9, NULL, &arg0->padding_9c[0x148] + 0x3800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0xDC] + 0xC000), 0xA, NULL, &arg0->padding_9c[0x2B8] + 0x3800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0xF8] + 0xC000), 0xB, NULL, &arg0->padding_9c[0x28] + 0x3C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x114] + 0xC000), 0xC, NULL, NULL, &arg0->padding_9c[0x358] + 0x4000);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x130] + 0xC000), 0xD, NULL, NULL, &arg0->padding_9c[0xC8] + 0x4400);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x14C] + 0xC000), 0xE, NULL, NULL, &arg0->padding_9c[0x238] + 0x4400);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x168] + 0xC000), 0xF, NULL, NULL, &arg0->padding_0[0x44] + 0x4800);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x184] + 0xC000), 0x10, NULL, NULL, &arg0->padding_9c[0x118] + 0x4800);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x1A0] + 0xC000), 0x11, NULL, &arg0->padding_9c[0x288] + 0x4800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x1BC] + 0xC000), 0x12, NULL, (u8 *)&arg0->field_94 + 0x4C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x1D8] + 0xC000), 0x13, NULL, &arg0->padding_9c[0x168] + 0x4C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x1F4] + 0xC000), 0x14, NULL, &arg0->padding_9c[0x2D8] + 0x4C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x210] + 0xC000), 0x15, NULL, &arg0->padding_9c[0x48] + 0x5000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x22C] + 0xC000), 0x16, NULL, &arg0->padding_9c[0x1B8] + 0x5000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x248] + 0xC000), 0x17, NULL, &arg0->padding_9c[0x328] + 0x5000, NULL);
-    target_0204f4ac(((void *)arg0) + 0xC300, 0x18, NULL, &arg0->padding_9c[0x98] + 0x5400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x280] + 0xC000), 0x19, NULL, &arg0->padding_9c[0x208] + 0x5400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x29C] + 0xC000), 0x1A, NULL, &arg0->padding_0[0x14] + 0x5800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x2B8] + 0xC000), 0x1B, NULL, &arg0->padding_9c[0xE8] + 0x5800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x2D4] + 0xC000), 0x1C, NULL, &arg0->padding_9c[0x258] + 0x5800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x2F0] + 0xC000), 0x1D, NULL, &arg0->padding_0[0x64] + 0x5C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x30C] + 0xC000), 0x1E, NULL, &arg0->padding_9c[0x138] + 0x5C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x328] + 0xC000), 0x1F, NULL, &arg0->padding_9c[0x2A8] + 0x5C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x344] + 0xC000), 0x20, NULL, &arg0->padding_9c[0x18] + 0x6000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x360] + 0xC000), 0x21, NULL, &arg0->padding_9c[0x188] + 0x6000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_0[0x18] + 0xC400), 0x22, NULL, &arg0->padding_9c[0x2F8] + 0x6000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_0[0x34] + 0xC400), 0x23, NULL, &arg0->padding_9c[0x68] + 0x6400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x3B4] + 0xC000), 0x24, NULL, &arg0->padding_9c[0x1D8] + 0x6400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_0[0x6C] + 0xC400), 0x25, NULL, &arg0->padding_9c[0x348] + 0x6400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_0[0x88] + 0xC400), 0x26, NULL, &arg0->padding_9c[0xB8] + 0x6800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[8] + 0xC400), 0x27, NULL, &arg0->padding_9c[0x228] + 0x6800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x424] + 0xC000), 0x28, NULL, &arg0->padding_0[0x34] + 0x6C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x40] + 0xC400), 0x29, NULL, &arg0->padding_9c[0x108] + 0x6C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x5C] + 0xC400), 0x2A, NULL, &arg0->padding_9c[0x278] + 0x6C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x78] + 0xC400), 0x2B, NULL, &arg0->padding_0[0x84] + 0x7000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x494] + 0xC000), 0x2C, NULL, &arg0->padding_9c[0x158] + 0x7000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0xB0] + 0xC400), 0x2D, NULL, &arg0->padding_9c[0x2C8] + 0x7000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0xCC] + 0xC400), 0x2E, NULL, &arg0->padding_9c[0x38] + 0x7400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0xE8] + 0xC400), 0x2F, NULL, &arg0->padding_9c[0x1A8] + 0x7400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x504] + 0xC000), 0x30, NULL, &arg0->padding_9c[0x318] + 0x7400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x120] + 0xC400), 0x31, NULL, &arg0->padding_9c[0x88] + 0x7800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x13C] + 0xC400), 0x32, NULL, &arg0->padding_9c[0x1F8] + 0x7800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x158] + 0xC400), 0x33, NULL, &arg0->padding_0[4] + 0x7C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x574] + 0xC000), 0x34, NULL, &arg0->padding_9c[0xD8] + 0x7C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x190] + 0xC400), 0x35, NULL, &arg0->padding_9c[0x248] + 0x7C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x1AC] + 0xC400), 0x36, NULL, &arg0->padding_0[0x54] + 0x8000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x1C8] + 0xC400), 0x37, NULL, &arg0->padding_9c[0x128] + 0x8000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x5E4] + 0xC000), 0x38, NULL, &arg0->padding_9c[0x298] + 0x8000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x200] + 0xC400), 0x39, NULL, &arg0->padding_9c[8] + 0x8400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x21C] + 0xC400), 0x3A, NULL, &arg0->padding_9c[0x178] + 0x8400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x238] + 0xC400), 0x3B, NULL, &arg0->padding_9c[0x2E8] + 0x8400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x654] + 0xC000), 0x3C, NULL, &arg0->padding_9c[0x58] + 0x8800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x270] + 0xC400), 0x3D, NULL, &arg0->padding_9c[0x1C8] + 0x8800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x28C] + 0xC400), 0x3E, NULL, &arg0->padding_9c[0x338] + 0x8800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x2A8] + 0xC400), 0x3F, NULL, &arg0->padding_9c[0xA8] + 0x8C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x6C4] + 0xC000), 0x40, NULL, &arg0->padding_9c[0x218] + 0x8C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x2E0] + 0xC400), 0x41, NULL, &arg0->padding_0[0x24] + 0x9000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x2FC] + 0xC400), 0x42, NULL, &arg0->padding_9c[0xF8] + 0x9000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x318] + 0xC400), 0x43, NULL, &arg0->padding_9c[0x268] + 0x9000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x734] + 0xC000), 0x44, NULL, &arg0->padding_0[0x74] + 0x9400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x350] + 0xC400), 0x45, NULL, &arg0->padding_9c[0x148] + 0x9400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_0[8] + 0xC800), 0x46, NULL, &arg0->padding_9c[0x2B8] + 0x9400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_0[0x24] + 0xC800), 0x47, NULL, &arg0->padding_9c[0x28] + 0x9800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x7A4] + 0xC000), 0x48, NULL, &arg0->padding_9c[0x198] + 0x9800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_0[0x5C] + 0xC800), 0x49, NULL, &arg0->padding_9c[0x308] + 0x9800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_0[0x78] + 0xC800), 0x4A, NULL, &arg0->padding_9c[0x78] + 0x9C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) ((u8 *)&arg0->field_94 + 0xC800), 0x4B, NULL, &arg0->padding_9c[0x1E8] + 0x9C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x814] + 0xC000), 0x4C, NULL, &arg0->padding_9c[0x358] + 0x9C00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x30] + 0xC800), 0x4D, NULL, &arg0->padding_9c[0xC8] + 0xA000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x4C] + 0xC800), 0x4E, NULL, &arg0->padding_9c[0x238] + 0xA000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x68] + 0xC800), 0x4F, NULL, &arg0->padding_0[0x44] + 0xA400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x884] + 0xC000), 0x50, NULL, &arg0->padding_9c[0x118] + 0xA400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0xA0] + 0xC800), 0x51, NULL, &arg0->padding_9c[0x288] + 0xA400, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0xBC] + 0xC800), 0x52, NULL, (u8 *)&arg0->field_94 + 0xA800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0xD8] + 0xC800), 0x53, NULL, &arg0->padding_9c[0x168] + 0xA800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x8F4] + 0xC000), 0x54, NULL, &arg0->padding_9c[0x2D8] + 0xA800, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x110] + 0xC800), 0x55, NULL, &arg0->padding_9c[0x48] + 0xAC00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x12C] + 0xC800), 0x56, NULL, &arg0->padding_9c[0x1B8] + 0xAC00, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x148] + 0xC800), 0x57, NULL, &arg0->padding_9c[0x328] + 0xAC00, NULL);
-    target_0204f4ac(((void *)arg0) + 0xCA00, 0x58, NULL, &arg0->padding_9c[0x98] + 0xB000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x180] + 0xC800), 0x59, NULL, &arg0->padding_9c[0x208] + 0xB000, NULL);
-    target_0204f4ac((struct Data_func_0204f4ac_arg0 *) (&arg0->padding_9c[0x19C] + 0xC800), 0x5A, NULL, &arg0->padding_0[0x14] + 0xB400, NULL);
-    target_020118bc((struct Data_func_020118bc_arg0 *) (&arg0->padding_9c[0xE8] + 0xB400), (s32) arg0->field_24d0, (s32) arg0->field_24d4, 0);
+    SetWidgetListVisibility(&arg0->padding_9c[0x50] + 0x2400, 0);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_0[0x60] + 0xC000), 0, &arg0->padding_9c[0x128] + 0x2400, &arg0->padding_9c[0x178] + 0x2800, &arg0->padding_9c[0x198] + 0x3C00);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_0[0x7C] + 0xC000), 1, &arg0->padding_9c[0x298] + 0x2400, &arg0->padding_9c[0x2E8] + 0x2800, &arg0->padding_9c[0x308] + 0x3C00);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) ((u8 *)&arg0->field_98 + 0xC000), 2, &arg0->padding_9c[8] + 0x2800, &arg0->padding_9c[0x58] + 0x2C00, &arg0->padding_9c[0x78] + 0x4000);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x18] + 0xC000), 3, NULL, &arg0->padding_9c[0x1C8] + 0x2C00, &arg0->padding_9c[0x1E8] + 0x4000);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x34] + 0xC000), 4, NULL, &arg0->padding_9c[0x338] + 0x2C00, &arg0->padding_9c[0xA8] + 0x3000);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x50] + 0xC000), 5, NULL, &arg0->padding_9c[0x218] + 0x3000, &arg0->padding_0[0x24] + 0x3400);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x6C] + 0xC000), 6, NULL, &arg0->padding_9c[0xF8] + 0x3400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x88] + 0xC000), 7, NULL, &arg0->padding_9c[0x268] + 0x3400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0xA4] + 0xC000), 8, NULL, &arg0->padding_0[0x74] + 0x3800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0xC0] + 0xC000), 9, NULL, &arg0->padding_9c[0x148] + 0x3800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0xDC] + 0xC000), 0xA, NULL, &arg0->padding_9c[0x2B8] + 0x3800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0xF8] + 0xC000), 0xB, NULL, &arg0->padding_9c[0x28] + 0x3C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x114] + 0xC000), 0xC, NULL, NULL, &arg0->padding_9c[0x358] + 0x4000);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x130] + 0xC000), 0xD, NULL, NULL, &arg0->padding_9c[0xC8] + 0x4400);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x14C] + 0xC000), 0xE, NULL, NULL, &arg0->padding_9c[0x238] + 0x4400);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x168] + 0xC000), 0xF, NULL, NULL, &arg0->padding_0[0x44] + 0x4800);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x184] + 0xC000), 0x10, NULL, NULL, &arg0->padding_9c[0x118] + 0x4800);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x1A0] + 0xC000), 0x11, NULL, &arg0->padding_9c[0x288] + 0x4800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x1BC] + 0xC000), 0x12, NULL, (u8 *)&arg0->field_94 + 0x4C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x1D8] + 0xC000), 0x13, NULL, &arg0->padding_9c[0x168] + 0x4C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x1F4] + 0xC000), 0x14, NULL, &arg0->padding_9c[0x2D8] + 0x4C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x210] + 0xC000), 0x15, NULL, &arg0->padding_9c[0x48] + 0x5000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x22C] + 0xC000), 0x16, NULL, &arg0->padding_9c[0x1B8] + 0x5000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x248] + 0xC000), 0x17, NULL, &arg0->padding_9c[0x328] + 0x5000, NULL);
+    SetThreeChildrenAndFlag(((void *)arg0) + 0xC300, 0x18, NULL, &arg0->padding_9c[0x98] + 0x5400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x280] + 0xC000), 0x19, NULL, &arg0->padding_9c[0x208] + 0x5400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x29C] + 0xC000), 0x1A, NULL, &arg0->padding_0[0x14] + 0x5800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x2B8] + 0xC000), 0x1B, NULL, &arg0->padding_9c[0xE8] + 0x5800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x2D4] + 0xC000), 0x1C, NULL, &arg0->padding_9c[0x258] + 0x5800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x2F0] + 0xC000), 0x1D, NULL, &arg0->padding_0[0x64] + 0x5C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x30C] + 0xC000), 0x1E, NULL, &arg0->padding_9c[0x138] + 0x5C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x328] + 0xC000), 0x1F, NULL, &arg0->padding_9c[0x2A8] + 0x5C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x344] + 0xC000), 0x20, NULL, &arg0->padding_9c[0x18] + 0x6000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x360] + 0xC000), 0x21, NULL, &arg0->padding_9c[0x188] + 0x6000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_0[0x18] + 0xC400), 0x22, NULL, &arg0->padding_9c[0x2F8] + 0x6000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_0[0x34] + 0xC400), 0x23, NULL, &arg0->padding_9c[0x68] + 0x6400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x3B4] + 0xC000), 0x24, NULL, &arg0->padding_9c[0x1D8] + 0x6400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_0[0x6C] + 0xC400), 0x25, NULL, &arg0->padding_9c[0x348] + 0x6400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_0[0x88] + 0xC400), 0x26, NULL, &arg0->padding_9c[0xB8] + 0x6800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[8] + 0xC400), 0x27, NULL, &arg0->padding_9c[0x228] + 0x6800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x424] + 0xC000), 0x28, NULL, &arg0->padding_0[0x34] + 0x6C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x40] + 0xC400), 0x29, NULL, &arg0->padding_9c[0x108] + 0x6C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x5C] + 0xC400), 0x2A, NULL, &arg0->padding_9c[0x278] + 0x6C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x78] + 0xC400), 0x2B, NULL, &arg0->padding_0[0x84] + 0x7000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x494] + 0xC000), 0x2C, NULL, &arg0->padding_9c[0x158] + 0x7000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0xB0] + 0xC400), 0x2D, NULL, &arg0->padding_9c[0x2C8] + 0x7000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0xCC] + 0xC400), 0x2E, NULL, &arg0->padding_9c[0x38] + 0x7400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0xE8] + 0xC400), 0x2F, NULL, &arg0->padding_9c[0x1A8] + 0x7400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x504] + 0xC000), 0x30, NULL, &arg0->padding_9c[0x318] + 0x7400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x120] + 0xC400), 0x31, NULL, &arg0->padding_9c[0x88] + 0x7800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x13C] + 0xC400), 0x32, NULL, &arg0->padding_9c[0x1F8] + 0x7800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x158] + 0xC400), 0x33, NULL, &arg0->padding_0[4] + 0x7C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x574] + 0xC000), 0x34, NULL, &arg0->padding_9c[0xD8] + 0x7C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x190] + 0xC400), 0x35, NULL, &arg0->padding_9c[0x248] + 0x7C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x1AC] + 0xC400), 0x36, NULL, &arg0->padding_0[0x54] + 0x8000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x1C8] + 0xC400), 0x37, NULL, &arg0->padding_9c[0x128] + 0x8000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x5E4] + 0xC000), 0x38, NULL, &arg0->padding_9c[0x298] + 0x8000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x200] + 0xC400), 0x39, NULL, &arg0->padding_9c[8] + 0x8400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x21C] + 0xC400), 0x3A, NULL, &arg0->padding_9c[0x178] + 0x8400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x238] + 0xC400), 0x3B, NULL, &arg0->padding_9c[0x2E8] + 0x8400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x654] + 0xC000), 0x3C, NULL, &arg0->padding_9c[0x58] + 0x8800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x270] + 0xC400), 0x3D, NULL, &arg0->padding_9c[0x1C8] + 0x8800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x28C] + 0xC400), 0x3E, NULL, &arg0->padding_9c[0x338] + 0x8800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x2A8] + 0xC400), 0x3F, NULL, &arg0->padding_9c[0xA8] + 0x8C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x6C4] + 0xC000), 0x40, NULL, &arg0->padding_9c[0x218] + 0x8C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x2E0] + 0xC400), 0x41, NULL, &arg0->padding_0[0x24] + 0x9000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x2FC] + 0xC400), 0x42, NULL, &arg0->padding_9c[0xF8] + 0x9000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x318] + 0xC400), 0x43, NULL, &arg0->padding_9c[0x268] + 0x9000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x734] + 0xC000), 0x44, NULL, &arg0->padding_0[0x74] + 0x9400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x350] + 0xC400), 0x45, NULL, &arg0->padding_9c[0x148] + 0x9400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_0[8] + 0xC800), 0x46, NULL, &arg0->padding_9c[0x2B8] + 0x9400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_0[0x24] + 0xC800), 0x47, NULL, &arg0->padding_9c[0x28] + 0x9800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x7A4] + 0xC000), 0x48, NULL, &arg0->padding_9c[0x198] + 0x9800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_0[0x5C] + 0xC800), 0x49, NULL, &arg0->padding_9c[0x308] + 0x9800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_0[0x78] + 0xC800), 0x4A, NULL, &arg0->padding_9c[0x78] + 0x9C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) ((u8 *)&arg0->field_94 + 0xC800), 0x4B, NULL, &arg0->padding_9c[0x1E8] + 0x9C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x814] + 0xC000), 0x4C, NULL, &arg0->padding_9c[0x358] + 0x9C00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x30] + 0xC800), 0x4D, NULL, &arg0->padding_9c[0xC8] + 0xA000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x4C] + 0xC800), 0x4E, NULL, &arg0->padding_9c[0x238] + 0xA000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x68] + 0xC800), 0x4F, NULL, &arg0->padding_0[0x44] + 0xA400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x884] + 0xC000), 0x50, NULL, &arg0->padding_9c[0x118] + 0xA400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0xA0] + 0xC800), 0x51, NULL, &arg0->padding_9c[0x288] + 0xA400, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0xBC] + 0xC800), 0x52, NULL, (u8 *)&arg0->field_94 + 0xA800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0xD8] + 0xC800), 0x53, NULL, &arg0->padding_9c[0x168] + 0xA800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x8F4] + 0xC000), 0x54, NULL, &arg0->padding_9c[0x2D8] + 0xA800, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x110] + 0xC800), 0x55, NULL, &arg0->padding_9c[0x48] + 0xAC00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x12C] + 0xC800), 0x56, NULL, &arg0->padding_9c[0x1B8] + 0xAC00, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x148] + 0xC800), 0x57, NULL, &arg0->padding_9c[0x328] + 0xAC00, NULL);
+    SetThreeChildrenAndFlag(((void *)arg0) + 0xCA00, 0x58, NULL, &arg0->padding_9c[0x98] + 0xB000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x180] + 0xC800), 0x59, NULL, &arg0->padding_9c[0x208] + 0xB000, NULL);
+    SetThreeChildrenAndFlag((struct Data_SetThreeChildrenAndFlag_arg0 *) (&arg0->padding_9c[0x19C] + 0xC800), 0x5A, NULL, &arg0->padding_0[0x14] + 0xB400, NULL);
+    SetSpriteAnimParams((struct Data_SetSpriteAnimParams_arg0 *) (&arg0->padding_9c[0xE8] + 0xB400), (s32) arg0->field_24d0, (s32) arg0->field_24d4, 0);
     arg0->field_b598 = 0x80;
     arg0->field_b59a = 0x74;
     var_r3_2 = arg0;
     if (arg0 != NULL) {
-        var_r3_2 = (struct Data_func_0204d808_arg0 *) &arg0->padding_0[0x38];
+        var_r3_2 = (struct Data_InitScriptPointScene_arg0 *) &arg0->padding_0[0x38];
     }
     arg0->field_b5dc = (u32) var_r3_2;
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_9c[0xE8] + 0xB400), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_9c[0xE8] + 0xB400), 0);
     var_r0 = arg0;
     if (arg0 != NULL) {
-        var_r0 = (struct Data_func_0204d808_arg0 *) &arg0->padding_0[0x38];
+        var_r0 = (struct Data_InitScriptPointScene_arg0 *) &arg0->padding_0[0x38];
     }
     arg0->field_bccc = (u32) var_r0;
     arg0->field_bc95 = (arg0->field_bc95 & ~1) | 1;
-    target_02010eb0((struct Data_func_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x50] + 0x2400);
-    target_02010eb0((struct Data_func_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x100]);
-    target_02010eb0((struct Data_func_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0xE8] + 0xB400);
-    target_02010eb0((struct Data_func_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x240] + 0xC00);
-    target_02010eb0((struct Data_func_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_0[0x84] + 0xB800);
-    target_02010eb0((struct Data_func_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_0[0x74] + 0xBC00);
-    target_0204ed34(arg0);
+    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x50] + 0x2400);
+    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x100]);
+    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0xE8] + 0xB400);
+    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_9c[0x240] + 0xC00);
+    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_0[0x84] + 0xB800);
+    AttachChildToVector_02010eb0((struct Data_AttachChildToVector_02010eb0_arg0 *) &arg0->padding_0[0x38], &arg0->padding_0[0x74] + 0xBC00);
+    BindSceneScriptControls(arg0);
 }

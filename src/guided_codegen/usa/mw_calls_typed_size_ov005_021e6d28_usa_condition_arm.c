@@ -1,4 +1,34 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SendTransferModeAndPrompt ov005_021e6d28_usa_condition
+#define ShowTransferSelectionPreview target_021fae40
+#define QueueTransferChannelRequest target_021ff5e0
+#define ExpandTextMarkers target_0200c084
+#define SetMessageArg target_0200c250
+#define ConfigurePromptActions_02038290 target_02038290
+#define HideTransferPromptControls target_020387d4
+#define StartTransferTransitionWithSound target_021faf08
+#define StartTransferPromptAction target_021fc26c
+#define SetTransferDialogText target_021fc71c
+#define ShowTransferMenuPrompt target_021fcb2c
+#define ResetControlCallbackState target_021fce5c
+#define SetTransferSelectionAnimation target_021fce78
+#define QueueTransferChannelItem target_021ff694
+#define SetTransferSlotEnabled target_0220185c
+#define StartTransferPromptAnimation target_02202800
+#define ConfigureSceneCallbacks_021e67f0 target_021e67f0
+#define StartTransferPromptIfEnabled target_021e6ce8
+#define GetMessageString target_0200c3cc
+#define LoadSaveRecordFromArchive target_0202bef8
+#define CheckTransferDoneAndFlag target_021fffb4
+#define CheckTransferSecondaryDoneAndFlag target_021fffd8
+#define NormalizeTransferMode target_0220247c
+#define GetTransferMessageBuffer target_02202524
+#define SelectTransferDialogSprites target_021fc8ec
+#define RestoreTransferState target_021e6ec4
+#define ShowMenuTransferMessage target_021e7218
+#define ConfigureTransferCallbacksAndReset target_021e7a48
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,22 +67,22 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_0200c084();
-M2C_UNK target_0200c250();
-M2C_UNK target_02038290();
-M2C_UNK target_020387d4();
-M2C_UNK target_021fae40();
-M2C_UNK target_021faf08();
-M2C_UNK target_021fc26c();
-M2C_UNK target_021fc71c();
-M2C_UNK target_021fcb2c();
+M2C_UNK ExpandTextMarkers();
+M2C_UNK SetMessageArg();
+M2C_UNK ConfigurePromptActions_02038290();
+M2C_UNK HideTransferPromptControls();
+M2C_UNK ShowTransferSelectionPreview();
+M2C_UNK StartTransferTransitionWithSound();
+M2C_UNK StartTransferPromptAction();
+M2C_UNK SetTransferDialogText();
+M2C_UNK ShowTransferMenuPrompt();
 M2C_UNK target_021fcbf4();
-M2C_UNK target_021fce5c();
-M2C_UNK target_021fce78();
-M2C_UNK target_021ff5e0();
-M2C_UNK target_021ff694();
-M2C_UNK target_0220185c();
-M2C_UNK target_02202800();
+M2C_UNK ResetControlCallbackState();
+M2C_UNK SetTransferSelectionAnimation();
+M2C_UNK QueueTransferChannelRequest();
+M2C_UNK QueueTransferChannelItem();
+M2C_UNK SetTransferSlotEnabled();
+M2C_UNK StartTransferPromptAnimation();
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_021a2760;
 extern M2C_UNK target_021a2d24;
@@ -61,24 +91,24 @@ extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_02205eb0;
 extern M2C_UNK target_02205ed0;
 extern M2C_UNK target_02205f30;
-extern s32 target_021e67f0();
-extern s32 target_021e6ce8();
-s32 target_0200c3cc();
-s32 target_0202bef8();
-s32 target_021fffb4();
-s32 target_021fffd8();
-s32 target_0220247c();
-s32 target_02202524();
-void * target_021fc8ec();
-void target_021e6ec4();
-void target_021e7218();
-void target_021e7a48();
+extern s32 ConfigureSceneCallbacks_021e67f0();
+extern s32 StartTransferPromptIfEnabled();
+s32 GetMessageString();
+s32 LoadSaveRecordFromArchive();
+s32 CheckTransferDoneAndFlag();
+s32 CheckTransferSecondaryDoneAndFlag();
+s32 NormalizeTransferMode();
+s32 GetTransferMessageBuffer();
+void * SelectTransferDialogSprites();
+void RestoreTransferState();
+void ShowMenuTransferMessage();
+void ConfigureTransferCallbacksAndReset();
 
-void ov005_021e6d28_usa_condition(void *arg0) {
+void SendTransferModeAndPrompt(void *arg0) {
     M2C_UNK var_r1;
 
     M2C_FIELD(arg0, s32 *, 0x25B8) = (s32) M2C_FIELD(arg0, s32 *, 0x25CC);
-    target_021ff5e0(arg0, 0, arg0 + 0x25B8, 4);
+    QueueTransferChannelRequest(arg0, 0, arg0 + 0x25B8, 4);
     {
         switch (M2C_FIELD(arg0, u8 *, 0x25A1)) {
         default:
@@ -89,7 +119,7 @@ void ov005_021e6d28_usa_condition(void *arg0) {
             break;
         }
     }
-    target_021fae40(arg0, var_r1, 0, 0);
+    ShowTransferSelectionPreview(arg0, var_r1, 0, 0);
     M2C_FIELD(arg0, s8 *, 0x261C) = 0;
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xfc8);
 }

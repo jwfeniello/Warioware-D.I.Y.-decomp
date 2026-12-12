@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdatePositivePriorityChildren main_020014bc_usa_UpdatePositivePriorityChildren
+#define GetVectorEnd target_0200147c
+#define ErasePointerVectorItem target_02001590
+/* NAMES END */
 typedef unsigned char u8;
 struct Child {
   virtual void slot0();
@@ -23,13 +28,13 @@ struct Group {
   List list;
 };
 extern "C" {
-void target_0200147c(Cursor *, List *),
-    target_02001590(Cursor *, List *, Cursor);
+void GetVectorEnd(Cursor *, List *),
+    ErasePointerVectorItem(Cursor *, List *, Cursor);
 }
-extern "C" void main_020014bc_usa_UpdatePositivePriorityChildren(Group *group) {
+extern "C" void UpdatePositivePriorityChildren(Group *group) {
   Cursor it, next, end;
   it.current = group->list.data;
-  while (it.current != (target_0200147c(&end, &group->list), end.current)) {
+  while (it.current != (GetVectorEnd(&end, &group->list), end.current)) {
     Child *child = *it.current;
     if (!child)
       continue;
@@ -40,7 +45,7 @@ extern "C" void main_020014bc_usa_UpdatePositivePriorityChildren(Group *group) {
     if (child->expired) {
       if (child)
         child->destroy();
-      target_02001590(&next, &group->list, it);
+      ErasePointerVectorItem(&next, &group->list, it);
       it = next;
     } else
       ++it.current;

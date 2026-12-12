@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetControlTextId main_02042cfc_usa_m2c_composed
+#define GetEntryTextChar target_0202a6a0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,9 +42,9 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_021a2d24;
 extern M2C_UNK target_021cad24;
-u16 target_0202a6a0();
+u16 GetEntryTextChar();
 
-u16 main_02042cfc_usa_m2c_composed(void *arg0, void *arg1) {
+u16 GetControlTextId(void *arg0, void *arg1) {
     u8 temp_r2;
 
     temp_r2 = M2C_FIELD(arg1, u8 *, 0xA5);
@@ -52,7 +56,7 @@ u16 main_02042cfc_usa_m2c_composed(void *arg0, void *arg1) {
     case 5:
         return M2C_FIELD(arg1, u16 *, 0xEE);
     case 1:
-        return target_0202a6a0(&target_021a2d24, M2C_FIELD(arg0, s32 *, 0x1C8), M2C_FIELD(&target_021cad24, s32 *, 0xB14));
+        return GetEntryTextChar(&target_021a2d24, M2C_FIELD(arg0, s32 *, 0x1C8), M2C_FIELD(&target_021cad24, s32 *, 0xB14));
     default:
         return M2C_FIELD(arg1, u16 *, 0xAC);
     }

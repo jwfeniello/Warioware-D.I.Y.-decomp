@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsChannelRegistered main_02019c30_usa_typed_bounded
+#define ContainsMessage main_0201b97c_usa_typed_bounded
+#define MessagesEqual target_0201b7c4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,9 +50,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0201b7c4();
+extern int MessagesEqual();
 
-int  main_02019c30_usa_typed_bounded(int *a1, int *a2)
+int  IsChannelRegistered(int *a1, int *a2)
 {
   unsigned int i; 
 
@@ -59,13 +64,13 @@ int  main_02019c30_usa_typed_bounded(int *a1, int *a2)
   return 0;
 }
 
-int  main_0201b97c_usa_typed_bounded(int *a1, unsigned char *a2)
+int  ContainsMessage(int *a1, unsigned char *a2)
 {
   unsigned int i; 
 
   for ( i = 0; i < a1[555]; ++i )
   {
-    if ( target_0201b7c4((void *)a1[i + 491], a2) != 0 )
+    if ( MessagesEqual((void *)a1[i + 491], a2) != 0 )
       return 1;
   }
   return 0;

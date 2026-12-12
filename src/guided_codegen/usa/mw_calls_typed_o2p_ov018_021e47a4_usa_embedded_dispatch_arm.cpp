@@ -1,4 +1,35 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReleaseSoundEditorResources_021e47a4 ov018_021e47a4_usa_embedded_dispatch
+#define FreeHeapLocked target_0200274c
+#define ReleaseTileBuffer target_02008dec
+#define FreeResourceSlot target_0200c390
+#define SetDefaultParams target_02004f4c
+#define OpenFileOrPanic target_02018384
+#define DestroySceneWidgetResources target_02035ad4
+#define RandomRangeInclusive_01ff8090 target_01ff8090
+#define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
+#define DynamicCast target_020b6384
+#define _s32_div_f target_020b3f68
+#define ToggleSoundSubPanel target_021e68f0
+#define PlaySoundEffect target_02005ba4
+#define SetSpriteAnimationIndex target_0200aa2c
+#define StartWidgetMotionDefault target_0200d75c
+#define StartWidgetMotion target_0200d78c
+#define PushAnimationKeyframe target_0200d7bc
+#define UpdateAnimationTimer target_0200d814
+#define SetWidgetPosition target_0200e560
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define NNS_SndPlayerSetVolume target_0208c368
+#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTempoRatio target_0208c3f0
+#define CopySoundTrackIcon target_021dee6c
+#define SelectTrackInstrument target_021defe8
+#define RefreshSongEditorTileStrip target_021dfe80
+#define AnimateSoundSlotSelection target_021dff6c
+#define UpdateTrackSelectorSprite target_021eadfc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +60,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_01ff8090_arg0 {
+struct Data_RandomRangeInclusive_01ff8090_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[4];
@@ -45,56 +76,56 @@ struct Data_func_02004f40_arg0 {
     u32 field_70;
     u32 field_74;
 };
-struct Data_func_02004f4c_arg0 {
+struct Data_SetDefaultParams_arg0 {
     u8 padding_0[112];
     u32 field_70;
     u32 field_74;
 };
-struct Data_func_02008dec_arg0 {
+struct Data_ReleaseTileBuffer_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u16 field_8;
     u16 field_a;
     u16 field_c;
 };
-struct Data_func_0200aa2c_arg0_field1c {
+struct Data_SetSpriteAnimationIndex_arg0_field1c {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field24 {
+struct Data_SetSpriteAnimationIndex_arg0_field24 {
     u8 padding_0[4];
     u16 field_4;
 };
-struct Data_func_0200aa2c_arg0_field3c {
+struct Data_SetSpriteAnimationIndex_arg0_field3c {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54_fieldc {
+struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54 {
+struct Data_SetSpriteAnimationIndex_arg0_field54 {
     u8 padding_0[12];
-    struct Data_func_0200aa2c_arg0_field54_fieldc * field_c;
+    struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc * field_c;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
-    struct Data_func_0200aa2c_arg0_field1c * field_1c;
+    struct Data_SetSpriteAnimationIndex_arg0_field1c * field_1c;
     u8 padding_20[4];
-    struct Data_func_0200aa2c_arg0_field24 * field_24;
+    struct Data_SetSpriteAnimationIndex_arg0_field24 * field_24;
     u8 padding_28[4];
     u32 field_2c;
     u8 padding_30[12];
-    struct Data_func_0200aa2c_arg0_field3c * field_3c;
+    struct Data_SetSpriteAnimationIndex_arg0_field3c * field_3c;
     u8 padding_40[16];
     u32 field_50;
-    struct Data_func_0200aa2c_arg0_field54 * field_54;
+    struct Data_SetSpriteAnimationIndex_arg0_field54 * field_54;
     u32 field_58;
     u8 padding_5c[28];
     s16 field_78;
 };
-struct Data_func_0200d75c_arg0 {
+struct Data_StartWidgetMotionDefault_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -103,7 +134,7 @@ struct Data_func_0200d75c_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d78c_arg0 {
+struct Data_StartWidgetMotion_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -112,7 +143,7 @@ struct Data_func_0200d78c_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d7bc_arg0 {
+struct Data_PushAnimationKeyframe_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -121,7 +152,7 @@ struct Data_func_0200d7bc_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[8];
@@ -133,26 +164,26 @@ struct Data_func_0200d814_arg0 {
     u8 padding_1d[7];
     u32 field_24;
 };
-struct Data_func_0200e560_arg0 {
+struct Data_SetWidgetPosition_arg0 {
     u8 padding_0[56];
     u16 field_38;
     u16 field_3a;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -160,21 +191,21 @@ struct Data_func_02011960_arg0 {
     u8 padding_142[44];
     s16 field_16e;
 };
-struct Data_func_02018384_arg0 {
+struct Data_OpenFileOrPanic_arg0 {
     u8 padding_0[44];
     u8 field_2c;
     u8 padding_2d[4103];
     u8 field_1034;
 };
-struct Data_func_0208c3d0_arg0_field0 {
+struct Data_SndPlayerSetTrackPan_arg0_field0 {
     u8 padding_0[60];
     u8 field_3c;
 };
-struct Data_func_0208c3f0_arg0_field0 {
+struct Data_NNS_SndPlayerSetTempoRatio_arg0_field0 {
     u8 padding_0[60];
     u8 field_3c;
 };
-struct Data_func_0208e9f8_arg0_field0 {
+struct Data_NNS_SndArcPlayerStartSeqArcEx_arg0_field0 {
     u8 padding_0[52];
     u16 field_34;
     u8 padding_36[2];
@@ -880,65 +911,65 @@ extern M2C_UNK target_02207820;
 extern s32 target_020c0544;
 extern s32 target_020c0588;
 extern s32 target_021a2760;
-extern struct Data_func_01ff8090_arg0 target_01ffe200;
+extern struct Data_RandomRangeInclusive_01ff8090_arg0 target_01ffe200;
 extern struct Data_func_02004f40_arg0 target_020c975c;
 extern u32 target_021a2c48;
-extern "C" s32 target_01ff8090(struct Data_func_01ff8090_arg0 *, s32, s32);
-extern "C" s32 target_0208e9f8(struct Data_func_0208e9f8_arg0_field0 **, s32, s32, s32, s32, s32);
-extern "C" s32 target_020b6384(u32 *, M2C_UNK *, M2C_UNK *, s32);
-extern "C" u8 * target_020b3f68(s32, s32);
-extern "C" void * target_021e68f0(struct Data_func_ov018_021e68f0_arg0 *, u32 *);
-extern "C" void target_0200274c(void);
-extern "C" void target_02004f4c(struct Data_func_02004f4c_arg0 *);
-extern "C" void target_02005ba4(void *, s32);
-extern "C" void target_02008dec(struct Data_func_02008dec_arg0 *);
-extern "C" void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-extern "C" void target_0200c390(M2C_UNK *, s32);
-extern "C" void target_0200d75c(struct Data_func_0200d75c_arg0 *, u8, s32, s32, s32, s32);
-extern "C" void target_0200d78c(struct Data_func_0200d78c_arg0 *, u8, u8, s32, s32, s32, s32);
-extern "C" void target_0200d7bc(struct Data_func_0200d7bc_arg0 *, u16, s16, s16, s16, u8, u8, s16);
-extern "C" void target_0200d814(struct Data_func_0200d814_arg0 *);
-extern "C" void target_0200e560(struct Data_func_0200e560_arg0 *, s16, s16);
-extern "C" void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-extern "C" void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-extern "C" void target_02018384(struct Data_func_02018384_arg0 *);
-extern "C" void target_02035ad4(void);
-extern "C" void target_0208c368(u32 *, s8);
-extern "C" void target_0208c3d0(struct Data_func_0208c3d0_arg0_field0 **, s32, s8);
-extern "C" void target_0208c3f0(struct Data_func_0208c3f0_arg0_field0 **, u16);
-extern "C" void target_021dee6c(struct Data_func_ov018_021dee6c_arg0 *, struct Data_func_ov018_021dee6c_arg1 *);
-extern "C" void target_021defe8(struct Data_func_ov018_021defe8_arg0 *, struct Data_func_ov018_021defe8_arg1 *);
-extern "C" void target_021dfe80(struct Data_func_ov018_021dfe80_arg0 *);
-extern "C" void target_021dff6c(struct Data_func_ov018_021dff6c_arg0 *, struct Data_func_ov018_021dff6c_arg1 *);
-extern "C" void target_021eadfc(struct Data_func_ov018_021eadfc_arg0 *);
+extern "C" s32 RandomRangeInclusive_01ff8090(struct Data_RandomRangeInclusive_01ff8090_arg0 *, s32, s32);
+extern "C" s32 NNS_SndArcPlayerStartSeqArcEx(struct Data_NNS_SndArcPlayerStartSeqArcEx_arg0_field0 **, s32, s32, s32, s32, s32);
+extern "C" s32 DynamicCast(u32 *, M2C_UNK *, M2C_UNK *, s32);
+extern "C" u8 * _s32_div_f(s32, s32);
+extern "C" void * ToggleSoundSubPanel(struct Data_func_ov018_021e68f0_arg0 *, u32 *);
+extern "C" void FreeHeapLocked(void);
+extern "C" void SetDefaultParams(struct Data_SetDefaultParams_arg0 *);
+extern "C" void PlaySoundEffect(void *, s32);
+extern "C" void ReleaseTileBuffer(struct Data_ReleaseTileBuffer_arg0 *);
+extern "C" void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+extern "C" void FreeResourceSlot(M2C_UNK *, s32);
+extern "C" void StartWidgetMotionDefault(struct Data_StartWidgetMotionDefault_arg0 *, u8, s32, s32, s32, s32);
+extern "C" void StartWidgetMotion(struct Data_StartWidgetMotion_arg0 *, u8, u8, s32, s32, s32, s32);
+extern "C" void PushAnimationKeyframe(struct Data_PushAnimationKeyframe_arg0 *, u16, s16, s16, s16, u8, u8, s16);
+extern "C" void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+extern "C" void SetWidgetPosition(struct Data_SetWidgetPosition_arg0 *, s16, s16);
+extern "C" void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+extern "C" void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+extern "C" void OpenFileOrPanic(struct Data_OpenFileOrPanic_arg0 *);
+extern "C" void DestroySceneWidgetResources(void);
+extern "C" void NNS_SndPlayerSetVolume(u32 *, s8);
+extern "C" void SndPlayerSetTrackPan(struct Data_SndPlayerSetTrackPan_arg0_field0 **, s32, s8);
+extern "C" void NNS_SndPlayerSetTempoRatio(struct Data_NNS_SndPlayerSetTempoRatio_arg0_field0 **, u16);
+extern "C" void CopySoundTrackIcon(struct Data_func_ov018_021dee6c_arg0 *, struct Data_func_ov018_021dee6c_arg1 *);
+extern "C" void SelectTrackInstrument(struct Data_func_ov018_021defe8_arg0 *, struct Data_func_ov018_021defe8_arg1 *);
+extern "C" void RefreshSongEditorTileStrip(struct Data_func_ov018_021dfe80_arg0 *);
+extern "C" void AnimateSoundSlotSelection(struct Data_func_ov018_021dff6c_arg0 *, struct Data_func_ov018_021dff6c_arg1 *);
+extern "C" void UpdateTrackSelectorSprite(struct Data_func_ov018_021eadfc_arg0 *);
 
 
 struct CallTable9 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int method9(); };
-extern "C" void ov018_021e47a4_usa_embedded_dispatch(struct Data_func_ov018_021e47a4_arg0 *arg0) {
-    target_02035ad4();
-    target_02008dec((struct Data_func_02008dec_arg0 *) (&arg0->padding_3c[0xAC] + 0x2400));
-    target_02008dec((struct Data_func_02008dec_arg0 *) (&arg0->padding_3c[0xC0] + 0x2400));
-    target_02008dec((struct Data_func_02008dec_arg0 *) (&arg0->padding_1a0[0x370] + 0x2000));
+extern "C" void ReleaseSoundEditorResources_021e47a4(struct Data_func_ov018_021e47a4_arg0 *arg0) {
+    DestroySceneWidgetResources();
+    ReleaseTileBuffer((struct Data_ReleaseTileBuffer_arg0 *) (&arg0->padding_3c[0xAC] + 0x2400));
+    ReleaseTileBuffer((struct Data_ReleaseTileBuffer_arg0 *) (&arg0->padding_3c[0xC0] + 0x2400));
+    ReleaseTileBuffer((struct Data_ReleaseTileBuffer_arg0 *) (&arg0->padding_1a0[0x370] + 0x2000));
     ((CallTable9 *)((u8 *)arg0 + 0x38))->method9();
     if (arg0->field_24c8 != 0) {
-        target_0200274c();
+        FreeHeapLocked();
         arg0->field_24c8 = 0;
     }
     if (arg0->field_24cc != 0) {
-        target_0200274c();
+        FreeHeapLocked();
         arg0->field_24cc = 0;
     }
     if (arg0->field_24d8 != 0) {
-        target_0200274c();
+        FreeHeapLocked();
         arg0->field_24d8 = 0;
     }
     if (arg0->field_24dc != 0) {
-        target_0200274c();
+        FreeHeapLocked();
         arg0->field_24dc = 0;
     }
-    target_02004f4c((struct Data_func_02004f4c_arg0 *) &target_020c975c);
-    target_02018384((struct Data_func_02018384_arg0 *) (&arg0->padding_1a0[0x1D8] + 0x2BC00));
-    target_0200c390(&target_021a2760, 0x12);
-    target_0200c390(&target_021a2760, 0x13);
+    SetDefaultParams((struct Data_SetDefaultParams_arg0 *) &target_020c975c);
+    OpenFileOrPanic((struct Data_OpenFileOrPanic_arg0 *) (&arg0->padding_1a0[0x1D8] + 0x2BC00));
+    FreeResourceSlot(&target_021a2760, 0x12);
+    FreeResourceSlot(&target_021a2760, 0x13);
     M2C_FIELD(&target_021a2b3c, u8 *, 5) = (u8) (M2C_FIELD(&target_021a2b3c, u8 *, 5) & ~0x20);
 }

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetChannelRequest main_020186dc_usa_m2cvirtual
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_020186dc_arg0 {
+struct Data_ResetChannelRequest_arg0 {
     u8 padding_0[4];
     u32 field_4;
 };
@@ -38,9 +42,9 @@ struct MethodTable2 {
     virtual void reserved_1();
     virtual M2C_UNK invoke(...);
 };
-extern "C" void target_0201856c(s32);
+extern "C" void MemCopyWrapper(s32);
 
-extern "C" void main_020186dc_usa_m2cvirtual(struct Data_func_020186dc_arg0 *arg0) {
+extern "C" void ResetChannelRequest(struct Data_ResetChannelRequest_arg0 *arg0) {
     s32 var_r1;
     u32 temp_r0;
 
@@ -50,7 +54,7 @@ extern "C" void main_020186dc_usa_m2cvirtual(struct Data_func_020186dc_arg0 *arg
         var_r1 = 0;
     }
     if (var_r1 != 0) {
-        target_0201856c(0x1ED);
+        MemCopyWrapper(0x1ED);
     }
     ((MethodTable2 *)(arg0))->invoke();
     M2C_FIELD(arg0, s32 *, 0xC) = 0;

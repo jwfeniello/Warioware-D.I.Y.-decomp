@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetupScrolledPanelSlideB ov019_0220323c_usa_two_points
+#define SetControlPositionAndRefresh target_0200ef44
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,12 +36,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 extern int target_020c94f4,target_0220b5e0;
-extern void target_0200ef44(),target_0200f084();
+extern void SetControlPositionAndRefresh(),MoveWidgetToAbsolutePositionAlt();
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
-void ov019_0220323c_usa_two_points(void *actor, void *p){struct Point {s32 x,y;} first,second;
+void SetupScrolledPanelSlideB(void *actor, void *p){struct Point {s32 x,y;} first,second;
 s16 y=(s16)-M2C_FIELD(&target_020c94f4,s32 *,0xb4); s16 x=(s16)(-M2C_FIELD(actor,s32 *,0x2b85c)*8);
-target_0200ef44(p,y,x);target_0200f084(p,-256,x,7,2);
+SetControlPositionAndRefresh(p,y,x);MoveWidgetToAbsolutePositionAlt(p,-256,x,7,2);
 first.x=M2C_FIELD(&target_0220b5e0,s32 *,1928);
 first.y=M2C_FIELD(&target_0220b5e0,s32 *,1932)-0x70;
 *(struct Point*)((u8*)p+92)=first;

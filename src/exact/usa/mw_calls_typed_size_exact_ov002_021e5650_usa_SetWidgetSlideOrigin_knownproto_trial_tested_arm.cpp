@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ComputeWidgetAbsoluteBounds ov002_021e5650_usa_SetWidgetSlideOrigin_v0
+#define GetAbsoluteX target_0200eed4
+#define GetAbsoluteY target_0200eeec
+/* NAMES END */
 typedef unsigned char u8;
 struct Pair { int v[2]; };
 struct SlideState {
@@ -10,15 +15,15 @@ struct SlideState {
 };
 extern "C" {
 extern SlideState target_020c94f4;
-short target_0200eed4(u8 *), target_0200eeec(u8 *);
+short GetAbsoluteX(u8 *), GetAbsoluteY(u8 *);
 }
 
-extern "C" void ov002_021e5650_usa_SetWidgetSlideOrigin_v0(void *, u8 *widget)
+extern "C" void ComputeWidgetAbsoluteBounds(void *, u8 *widget)
 {
     SlideState *st = &target_020c94f4;
     st->flags |= 12;
-    st->origin.v[0] = -target_0200eed4(widget);
-    st->origin.v[1] = -target_0200eeec(widget);
+    st->origin.v[0] = -GetAbsoluteX(widget);
+    st->origin.v[1] = -GetAbsoluteY(widget);
     st->current = st->origin;
     switch (widget[188]) {
     case 7:

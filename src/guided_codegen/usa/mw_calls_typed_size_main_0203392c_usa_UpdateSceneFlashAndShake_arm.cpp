@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSceneFlashAndShake main_0203392c_usa_UpdateSceneFlashAndShake
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LightenPaletteColors target_02007c60
+#define LoadPaletteData target_02007a08
+#define UpdateScenePalettes target_02034480
+#define LoadPaletteResourceAt target_02007a24
+/* NAMES END */
 typedef unsigned char u8;
 struct PaletteSlot {
   int flags;
@@ -6,10 +14,10 @@ struct PaletteSlot {
 };
 extern "C" {
 extern PaletteSlot target_021a0a6c[];
-int target_02007eb0(int);
-void target_02007a24(PaletteSlot *, int, u8 *),
-    target_02007c60(PaletteSlot *, int, int, u8 *, int),
-    target_02007a08(PaletteSlot *, int, void *, int, int);
+int GetSpriteShapeSizeIndex(int);
+void LoadPaletteResourceAt(PaletteSlot *, int, u8 *),
+    LightenPaletteColors(PaletteSlot *, int, int, u8 *, int),
+    LoadPaletteData(PaletteSlot *, int, void *, int, int);
 }
 struct ScrollState {
   u8 pad[0xb4];
@@ -19,10 +27,10 @@ struct ScrollState {
 };
 extern "C" {
 extern ScrollState target_020c94f4;
-void target_02034480(u8 *);
+void UpdateScenePalettes(u8 *);
 }
 
-extern "C" void main_0203392c_usa_UpdateSceneFlashAndShake(u8 *scene,
+extern "C" void UpdateSceneFlashAndShake(u8 *scene,
                                                            int elapsed) {
   if (scene[0x10e4])
     return;
@@ -32,15 +40,15 @@ extern "C" void main_0203392c_usa_UpdateSceneFlashAndShake(u8 *scene,
       int amount = (*(int *)(scene + 0x10d8) / 4096) * 4 - 32;
       if (amount < 0)
         amount = -amount;
-      PaletteSlot *first = target_021a0a6c + target_02007eb0(20);
-      int second = target_02007eb0(24);
-      target_02007c60(first, *(int *)(scene + 16) * 16, 16, scene + 0x1080,
+      PaletteSlot *first = target_021a0a6c + GetSpriteShapeSizeIndex(20);
+      int second = GetSpriteShapeSizeIndex(24);
+      LightenPaletteColors(first, *(int *)(scene + 16) * 16, 16, scene + 0x1080,
                       amount);
-      target_02007a08(target_021a0a6c + second, *(int *)(scene + 20) * 32,
+      LoadPaletteData(target_021a0a6c + second, *(int *)(scene + 20) * 32,
                       first->colors, *(int *)(scene + 16) * 32, 32);
     } else {
       *(int *)(scene + 0x10d8) = 0;
-      target_02034480(scene);
+      UpdateScenePalettes(scene);
     }
   }
   if (*(int *)(scene + 0x10dc) > 0) {

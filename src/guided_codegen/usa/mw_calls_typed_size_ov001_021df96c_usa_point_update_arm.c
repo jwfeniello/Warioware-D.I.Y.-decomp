@@ -1,4 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ActivateButtonAndResetCursor_Ov001 ov001_021df96c_usa_point_update
+#define ResetMenuSoundState target_02005f8c
+#define ShowControlWithParams target_02012198
+#define ActivateButtonAndPlaySound target_02037bd4
+#define FreeSceneResources_021e0f54 target_021e0f54
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadPaletteFile_02007a6c target_02007a6c
+#define SetSpriteAnimationIndex target_0200aa2c_a3
+#define DrawBackgroundMessage target_021dfd54_a1
+#define SceneDestructor_021de6d8 target_021de6d8
+#define DeletingSceneDestructor_021de844 target_021de844
+#define ReleaseImageBuffer target_01ff8364
+#define LoadTwoResources target_0200136c
+#define RequestSceneMode target_02002298
+#define SetSceneDirtyFlag target_020022b0
+#define FreeHeapLocked target_0200274c
+#define LoadCharacterGraphicsFile target_020088e0
+#define ReleaseTileBuffer target_02008dec
+#define LoadScreenTilemap target_02009380
+#define FreeResourceSlot target_0200c390
+#define SetAnimationCallback target_0200ee5c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SetEntryAnimation target_02011960
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -47,44 +72,44 @@ extern s32 target_021a2b98;
 extern s32 target_021a2c60;
 extern s32 target_021e0994;
 extern s32 target_021e0c94;
-extern s32 target_021e0f54;
+extern s32 FreeSceneResources_021e0f54;
 extern s8 target_020c0b55;
 extern s8 target_020c0b56;
 extern s8 target_021a2b67;
 extern s8 target_021a2b68;
-s32 target_02007eb0(s32);
-u32 target_02007a6c(void *, M2C_UNK *, s32, s32, u32);
-void  target_0200aa2c_a3(void *, s16, s32);
-void  target_021dfd54_a1(s32);
-void * target_021de6d8(void *);
-void * target_021de844(void *);
-void target_01ff8364(void *);
-void target_0200136c(M2C_UNK *);
-void target_02002298(void *, s32);
-void target_020022b0(void *);
-void target_0200274c(void);
-void target_02005f8c(void *, s32);
-void target_020088e0(s32, M2C_UNK *, s32, s32);
-void target_02008dec(void *);
-void target_02009380(void *, M2C_UNK *, s32, s32);
-void target_0200c390(M2C_UNK *, s32);
-void target_0200ee5c(void *, s32, s32, s32);
-void target_0200f084(void *, s16, s32, u16, u8);
-void target_02011960(void *, s32, s32);
-void target_02012198(void *, s32, s32, s32, u8);
-void target_02037bd4(void *, void *, u8, s32, s32);
+s32 GetSpriteShapeSizeIndex(s32);
+u32 LoadPaletteFile_02007a6c(void *, M2C_UNK *, s32, s32, u32);
+void  SetSpriteAnimationIndex(void *, s16, s32);
+void  DrawBackgroundMessage(s32);
+void * SceneDestructor_021de6d8(void *);
+void * DeletingSceneDestructor_021de844(void *);
+void ReleaseImageBuffer(void *);
+void LoadTwoResources(M2C_UNK *);
+void RequestSceneMode(void *, s32);
+void SetSceneDirtyFlag(void *);
+void FreeHeapLocked(void);
+void ResetMenuSoundState(void *, s32);
+void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
+void ReleaseTileBuffer(void *);
+void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
+void FreeResourceSlot(M2C_UNK *, s32);
+void SetAnimationCallback(void *, s32, s32, s32);
+void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
+void SetEntryAnimation(void *, s32, s32);
+void ShowControlWithParams(void *, s32, s32, s32, u8);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 
-void ov001_021df96c_usa_point_update(void *arg0, void *arg1) {
+void ActivateButtonAndResetCursor_Ov001(void *arg0, void *arg1) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     s32 outgoing_0;
     s32 temp_r1;
 
     outgoing_0 = 0;
-    target_02037bd4(arg0, arg1, 0U, 1, outgoing_0);
-    target_02005f8c(&target_020ca010, 0x10);
+    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, outgoing_0);
+    ResetMenuSoundState(&target_020ca010, 0x10);
     outgoing_0 = 1;
-    target_02012198(arg0 + 0x409C, 2, 0x10, 1, (u8) outgoing_0);
+    ShowControlWithParams(arg0 + 0x409C, 2, 0x10, 1, (u8) outgoing_0);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&target_021e0580, s32 *, 0x98);

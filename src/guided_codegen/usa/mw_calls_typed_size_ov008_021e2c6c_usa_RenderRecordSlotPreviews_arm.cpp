@@ -1,3 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RenderRecordSlotPreviews ov008_021e2c6c_usa_RenderRecordSlotPreviews
+#define IsValidArchiveHeader target_0202da58
+#define NextMicrogameRandomValue target_01ff8024
+#define Alloc target_02002840
+#define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
+#define ResetMicrogameRuntime target_01ff9ccc
+#define DecodeMicrogameRulesAndInitializeObjects target_01ff9e48
+#define InitCanvasSurface target_01ff82f0
+#define ConstructMicrogameRuntime target_01ff9ca0
+#define OperatorDelete_02002878 target_02002878
+#define InitPreviewDescriptor target_02016854
+#define GetSpriteTileOffsetForEngine target_020168f8
+/* NAMES END */
 typedef unsigned char u8;
 struct Canvas {
   u8 bytes[40];
@@ -5,16 +19,16 @@ struct Canvas {
 extern "C" {
 extern int target_021a2bec, target_021a2c34;
 extern u8 target_01ffe200[];
-int target_0202da58(u8 *), target_01ff8024(u8 *);
-u8 *target_02002840(unsigned), *target_01ff9bc0(u8 *);
-void target_01ff9ccc(u8 *, int), target_01ff9e48(u8 *),
-    target_01ff82f0(Canvas *, int, int),
-    target_0202c934(u8 *, Canvas *, int, int, int), target_01ff9ca0(u8 *),
-    target_02002878(u8 *), target_02016854(u8 *, Canvas *, int, int),
-    target_020168f8(u8 *);
+int IsValidArchiveHeader(u8 *), NextMicrogameRandomValue(u8 *);
+u8 *Alloc(unsigned), *ConstructMicrogameRuntime_01ff9bc0(u8 *);
+void ResetMicrogameRuntime(u8 *, int), DecodeMicrogameRulesAndInitializeObjects(u8 *),
+    InitCanvasSurface(Canvas *, int, int),
+    target_0202c934(u8 *, Canvas *, int, int, int), ConstructMicrogameRuntime(u8 *),
+    OperatorDelete_02002878(u8 *), InitPreviewDescriptor(u8 *, Canvas *, int, int),
+    GetSpriteTileOffsetForEngine(u8 *);
 }
 
-extern "C" void ov008_021e2c6c_usa_RenderRecordSlotPreviews(u8 *s) {
+extern "C" void RenderRecordSlotPreviews(u8 *s) {
   u8 *work;
   u8 *record;
   int i;
@@ -22,23 +36,23 @@ extern "C" void ov008_021e2c6c_usa_RenderRecordSlotPreviews(u8 *s) {
     return;
   for (i = 0; i < 2; i++) {
     record = s + 0x24c8 + i * 65536;
-    if (target_0202da58(record)) {
-      work = target_02002840(0x321e4);
+    if (IsValidArchiveHeader(record)) {
+      work = Alloc(0x321e4);
       if (work)
-        work = target_01ff9bc0(work);
-      target_01ff9ccc(work, target_01ff8024(target_01ffe200));
+        work = ConstructMicrogameRuntime_01ff9bc0(work);
+      ResetMicrogameRuntime(work, NextMicrogameRandomValue(target_01ffe200));
       *(u8 **)work = record;
-      target_01ff9e48(work);
+      DecodeMicrogameRulesAndInitializeObjects(work);
       Canvas *c = &((Canvas *)(s + 0x224d8))[i];
-      target_01ff82f0(c, 24, 16);
+      InitCanvasSurface(c, 24, 16);
       target_0202c934(work, c, 1, 0, 1);
       if (work) {
-        target_01ff9ca0(work);
-        target_02002878(work);
+        ConstructMicrogameRuntime(work);
+        OperatorDelete_02002878(work);
       }
     }
   }
-  target_02016854(s + 0x2fb44, &((Canvas *)(s + 0x224d8))[target_021a2bec], 39,
+  InitPreviewDescriptor(s + 0x2fb44, &((Canvas *)(s + 0x224d8))[target_021a2bec], 39,
                   1);
-  target_020168f8(s + 0x2fb44);
+  GetSpriteTileOffsetForEngine(s + 0x2fb44);
 }

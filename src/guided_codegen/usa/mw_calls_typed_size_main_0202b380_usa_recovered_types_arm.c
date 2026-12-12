@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IncrementRecordCounter33ECAndInit main_0202b380_usa_recovered_types
+#define ResetSceneRecordSlots target_020308a0
+#define ClearTrackEntryFlags target_02032028
+#define DoNothing_020321e4 target_020321e4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,21 +39,21 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern M2C_UNK target_021a33e0;
 extern M2C_UNK target_021a33ec;
 extern M2C_UNK target_021cad24;
-extern s32 target_020308a0();
-extern s32 target_02032028();
-extern s32 target_020321e4(void *);
+extern s32 ResetSceneRecordSlots();
+extern s32 ClearTrackEntryFlags();
+extern s32 DoNothing_020321e4(void *);
 
-void main_0202b380_usa_recovered_types(s32 arg0, s32 arg1) {
+void IncrementRecordCounter33ECAndInit(s32 arg0, s32 arg1) {
     *(u32 *)((u8 *)&target_021a33ec + ((arg1 * 4))) = *(u32 *)((u8 *)&target_021a33ec + ((arg1 * 4))) + 1;
     switch (arg1) {
     case 0:
-        target_020308a0(M2C_FIELD(&target_021cad24, void **, 0xB2C));
+        ResetSceneRecordSlots(M2C_FIELD(&target_021cad24, void **, 0xB2C));
         return;
     case 1:
-        target_02032028(M2C_FIELD(&target_021cad24, void **, 0xB2C));
+        ClearTrackEntryFlags(M2C_FIELD(&target_021cad24, void **, 0xB2C));
         return;
     case 2:
-        target_020321e4(M2C_FIELD(&target_021cad24, void **, 0xB2C));
+        DoNothing_020321e4(M2C_FIELD(&target_021cad24, void **, 0xB2C));
         return;
     }
 }

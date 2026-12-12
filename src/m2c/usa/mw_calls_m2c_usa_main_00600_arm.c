@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ComputeAbsDistanceStep main_02013630_usa_m2c
+#define Abs_020a7c54 target_020a7c54
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,9 +22,9 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
-s32 target_020a7c54();
+s32 Abs_020a7c54();
 
-void main_02013630_usa_m2c(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5) {
+void ComputeAbsDistanceStep(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r0_3;
@@ -51,8 +55,8 @@ void main_02013630_usa_m2c(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u
             M2C_FIELD(arg0, s32 *, 0x30) = (s32) (temp_r0_2 + 1);
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x40) = target_020a7c54(arg3 - arg1);
-    M2C_FIELD(arg0, s32 *, 0x44) = target_020a7c54(arg4 - arg2);
+    M2C_FIELD(arg0, s32 *, 0x40) = Abs_020a7c54(arg3 - arg1);
+    M2C_FIELD(arg0, s32 *, 0x44) = Abs_020a7c54(arg4 - arg2);
     if (arg1 < arg3) {
         var_r1 = 1;
     } else {

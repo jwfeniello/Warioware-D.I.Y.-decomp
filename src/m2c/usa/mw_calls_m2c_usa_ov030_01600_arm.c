@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OS_CreateThread target_02093140
+#define WakeThreadLocked target_020934dc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -19,8 +23,8 @@ typedef s64 M2C_UNK64;
 
 
  target_02092cfc();
- target_02093140();
- target_020934dc();
+ OS_CreateThread();
+ WakeThreadLocked();
  target_02245260();
  target_02245434();
  target_022455a4();
@@ -77,8 +81,8 @@ void ov030_022455bc_usa_m2c(void) {
 }
 
 void ov030_022459f8_usa_m2c(M2C_UNK arg0) {
-    target_02093140(&target_02255870, target_02245a40, arg0, &target_02256130, 0x800, 0x10);
-    target_020934dc(&target_02255870);
+    OS_CreateThread(&target_02255870, target_02245a40, arg0, &target_02256130, 0x800, 0x10);
+    WakeThreadLocked(&target_02255870);
 }
 
 void ov030_02245a40_usa_m2c(M2C_UNK (*arg0)()) {

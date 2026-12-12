@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReleaseScenePanelResources ov024_021eed68_usa_ReleaseScenePanelResources
+#define ReleaseTileBuffer target_02008dec
+#define FreeResourceSlot target_0200c390
+#define ReleaseImageBuffer target_01ff8364
+/* NAMES END */
 typedef unsigned char u8;
 struct Panel {
   virtual void slot0();
@@ -20,10 +26,10 @@ struct Panel {
 };
 extern "C" {
 extern u8 target_021a2760[];
-void target_0200c390(u8 *, int), target_01ff8364(u8 *), target_02008dec(u8 *);
+void FreeResourceSlot(u8 *, int), ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *);
 }
 
-extern "C" void ov024_021eed68_usa_ReleaseScenePanelResources(u8 *scene) {
+extern "C" void ReleaseScenePanelResources(u8 *scene) {
   ((Panel *)(scene + 0x2704))->remove(scene + 0x44998);
   ((Panel *)(scene + 0x2704))->remove(scene + 0x44b08);
   ((Panel *)(scene + 0x2704))->remove(scene + 0x44c78);
@@ -37,10 +43,10 @@ extern "C" void ov024_021eed68_usa_ReleaseScenePanelResources(u8 *scene) {
     ((Panel *)(scene + 0x2704))->remove(scene + 0x45518 + i * 0x170);
   ((Panel *)(scene + 0x2704))->remove(scene + 0x45968);
   ((Panel *)(scene + 0x2704))->remove(scene + 0x45ad8);
-  target_0200c390(target_021a2760, 56);
+  FreeResourceSlot(target_021a2760, 56);
   for (int i = 0; i < 7; i++)
-    target_01ff8364(scene + 0x44768 + i * 40);
-  target_02008dec(scene + 0x44880);
+    ReleaseImageBuffer(scene + 0x44768 + i * 40);
+  ReleaseTileBuffer(scene + 0x44880);
   for (int i = 0; i < 13; i++)
-    target_02008dec(scene + 0x44894 + i * 20);
+    ReleaseTileBuffer(scene + 0x44894 + i * 20);
 }

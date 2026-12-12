@@ -1,3 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTouchSamples main_02005070_usa_UpdateTouchSamples
+#define CopyHalfwordQuad target_02004fdc
+#define GetTouchHistoryEntry target_02005950
+#define TP_GetCalibratedPoint target_0209af24
+#define Abs_020a7c48 target_020a7c48
+#define GetTouchStateField10 target_0209ad28
+#define WrapByteRange target_02005000
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -25,21 +34,21 @@ struct Touch {
 extern "C" {
 extern u8 target_021a2b3c[];
 extern Sample target_020b7500;
-int target_0209ad28(void);
-int target_02005000(int);
-void target_0209af24(Sample *, Sample *);
-void target_02004fdc(Sample *, Sample *);
-Sample *target_02005950(Touch *, int);
-int target_020a7c48(int);
+int GetTouchStateField10(void);
+int WrapByteRange(int);
+void TP_GetCalibratedPoint(Sample *, Sample *);
+void CopyHalfwordQuad(Sample *, Sample *);
+Sample *GetTouchHistoryEntry(Touch *, int);
+int Abs_020a7c48(int);
 }
 
-#define W(n) target_02005000(n)
+#define W(n) WrapByteRange(n)
 #define S(n) (&t->samples[n])
 
 // Reads the new touch panel samples since the last frame and smooths them:
 // short press/release glitches are removed, released samples keep the last
 // position, and a nearly still stylus is pinned to its most common position.
-extern "C" void main_02005070_usa_UpdateTouchSamples(Touch *t) {
+extern "C" void UpdateTouchSamples(Touch *t) {
     struct {
         Sample cur;
         Sample saved;
@@ -49,7 +58,7 @@ extern "C" void main_02005070_usa_UpdateTouchSamples(Touch *t) {
     int wasDown = t->latest.touch != 0;
     for (int i = 0; i < 4; ++i)
         (&f.saved.x)[i] = (&t->latest.x)[i];
-    int raw = target_0209ad28();
+    int raw = GetTouchStateField10();
     int last = raw - 1;
     if (last < 0)
         last += 0x100;
@@ -65,12 +74,12 @@ extern "C" void main_02005070_usa_UpdateTouchSamples(Touch *t) {
     for (int i = 0; i < n; ++i) {
         int idx = W(t->cur + 1 + i);
         Sample *p = S(idx);
-        target_0209af24(p, p);
+        TP_GetCalibratedPoint(p, p);
         if (S(idx)->touch) {
             if (S(idx)->valid == 0)
-                target_02004fdc(&t->latest, p);
+                CopyHalfwordQuad(&t->latest, p);
             else
-                target_02004fdc(p, &t->latest);
+                CopyHalfwordQuad(p, &t->latest);
         } else {
             S(idx)->x = t->latest.x;
             S(idx)->y = t->latest.y;
@@ -78,10 +87,10 @@ extern "C" void main_02005070_usa_UpdateTouchSamples(Touch *t) {
             t->latest.valid = S(idx)->valid;
         }
     }
-    target_0209af24(&f.cur, S(raw));
+    TP_GetCalibratedPoint(&f.cur, S(raw));
     if (f.cur.touch) {
         if (f.cur.valid)
-            target_02004fdc(&f.cur, &t->latest);
+            CopyHalfwordQuad(&f.cur, &t->latest);
     } else {
         f.cur.x = t->latest.x;
         f.cur.y = t->latest.y;
@@ -99,10 +108,10 @@ extern "C" void main_02005070_usa_UpdateTouchSamples(Touch *t) {
                 for (int j = i - run; j < i; ++j) {
                     int a = W(t->cur + 1 + j);
                     int b = W(t->cur + j);
-                    target_02004fdc(S(a), S(b));
+                    CopyHalfwordQuad(S(a), S(b));
                 }
                 if (p->touch == 0)
-                    target_02004fdc(p, S(W(idx - 1)));
+                    CopyHalfwordQuad(p, S(W(idx - 1)));
             }
             run = 1;
         }
@@ -136,8 +145,8 @@ extern "C" void main_02005070_usa_UpdateTouchSamples(Touch *t) {
     for (int i = 0; i < n; ++i) {
         int idx = W(t->cur + 1 + i);
         Sample *p = S(idx);
-        int dx = target_020a7c48(p->x - f.saved.x);
-        int dy = target_020a7c48(p->y - f.saved.y);
+        int dx = Abs_020a7c48(p->x - f.saved.x);
+        int dy = Abs_020a7c48(p->y - f.saved.y);
         if (p->touch) {
             if (dx > 2 || dy > 2) {
                 steady = 0;
@@ -206,34 +215,34 @@ extern "C" void main_02005070_usa_UpdateTouchSamples(Touch *t) {
         int i = t->count - 1;
         for (; i >= 0; --i) {
             if (found == 0) {
-                if (target_02005950(t, i)->touch == wasDown)
+                if (GetTouchHistoryEntry(t, i)->touch == wasDown)
                     continue;
                 found = 1;
-                if (target_02005950(t, i)->touch) {
+                if (GetTouchHistoryEntry(t, i)->touch) {
                     for (--i; i >= 0; --i)
-                        target_02004fdc(target_02005950(t, i), target_02005950(t, i + 1));
+                        CopyHalfwordQuad(GetTouchHistoryEntry(t, i), GetTouchHistoryEntry(t, i + 1));
                     break;
                 }
                 if (i == t->count - 1)
                     continue;
                 for (; i >= 0; --i)
-                    target_02004fdc(target_02005950(t, i), target_02005950(t, i + 1));
+                    CopyHalfwordQuad(GetTouchHistoryEntry(t, i), GetTouchHistoryEntry(t, i + 1));
                 break;
             } else {
-                if (target_02005950(t, i)->touch != wasDown)
+                if (GetTouchHistoryEntry(t, i)->touch != wasDown)
                     continue;
                 for (; i >= 0; --i)
-                    target_02004fdc(target_02005950(t, i), target_02005950(t, i + 1));
+                    CopyHalfwordQuad(GetTouchHistoryEntry(t, i), GetTouchHistoryEntry(t, i + 1));
                 break;
             }
         }
         if (target_021a2b3c[4] != 0 || (target_021a2b3c[5] & 1) == 0) {
             for (int k = t->count - 1; k >= 0; --k)
-                target_02004fdc(target_02005950(t, k), &target_020b7500);
+                CopyHalfwordQuad(GetTouchHistoryEntry(t, k), &target_020b7500);
         }
     }
 
-    target_02004fdc(&t->latest, S(t->cur));
+    CopyHalfwordQuad(&t->latest, S(t->cur));
     t->pressed = (!wasDown && t->latest.touch) ? 1 : 0;
     t->released = (wasDown && !t->latest.touch) ? 1 : 0;
     t->idle++;

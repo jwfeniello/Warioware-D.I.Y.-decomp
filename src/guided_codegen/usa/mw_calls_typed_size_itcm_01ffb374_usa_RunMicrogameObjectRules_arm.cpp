@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RunMicrogameObjectRules itcm_01ffb374_usa_RunMicrogameObjectRules
+/* NAMES END */
 // One rule pass: test every object's rule triggers, then run the actions of
 // the rules that fired, then check the win conditions.
 #include "wwdiy/microgame.h"
@@ -15,7 +18,7 @@ void ExecuteMicrogameRuleActions(MicrogameRuntime *, int object, int rule),
     PropagateObjectRuleFlags(MicrogameRuntime *, int object, int flagObject);
 }
 
-extern "C" void itcm_01ffb374_usa_RunMicrogameObjectRules(MicrogameRuntime *runtime,
+extern "C" void RunMicrogameObjectRules(MicrogameRuntime *runtime,
                                                           int tick) {
   // Sample all triggers before any object can change another object's switch.
   // Rule 0 holds the starting state and has no trigger.

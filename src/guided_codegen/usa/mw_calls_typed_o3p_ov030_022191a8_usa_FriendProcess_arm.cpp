@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FriendProcess ov030_022191a8_usa_FriendProcess
+#define GetReverseBuddiesCallback target_0221a7e4
+/* NAMES END */
 typedef unsigned char u8;
 struct Friend {
   int data[3];
@@ -19,7 +23,7 @@ struct Globals {
 };
 extern "C" {
 extern Globals target_02252a08;
-extern char target_0221a7e4[];
+extern char GetReverseBuddiesCallback[];
 int target_02215b50();
 int target_022198f0();
 int target_0221a7a8();
@@ -36,7 +40,7 @@ int target_02245634(void *, Friend *);
 int target_0205e0f0(int *, int *, int, int, char *, int);
 int target_0221a00c(int);
 }
-extern "C" void ov030_022191a8_usa_FriendProcess() {
+extern "C" void FriendProcess() {
   if (!target_02252a08.state || target_02215b50())
     return;
   if (!target_02252a08.state->list) {
@@ -94,7 +98,7 @@ extern "C" void ov030_022191a8_usa_FriendProcess() {
       }
     if (target_0221a00c(target_0205e0f0(target_02252a08.state->connection,
                                         target_02252a08.state->ids, count, 0,
-                                        target_0221a7e4, 0)))
+                                        GetReverseBuddiesCallback, 0)))
       return;
   }
   target_02252a08.state->pending = 0;

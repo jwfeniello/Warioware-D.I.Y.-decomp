@@ -1,6 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WriteRuleBits main_0202d610_usa_WriteRuleBits
+/* NAMES END */
 typedef unsigned char u8;
 
-extern "C" void main_0202d610_usa_WriteRuleBits(u8 *data, int bit, int width,
+extern "C" void WriteRuleBits(u8 *data, int bit, int width,
                                                 unsigned value) {
   if (width > 32)
     width = 32;

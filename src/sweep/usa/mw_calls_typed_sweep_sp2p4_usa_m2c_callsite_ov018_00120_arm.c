@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetMusicSettingSpriteFrame107 ov018_021eae58_usa_m2c_callsite_sweep_sp2p4_byte
+#define SetMusicSettingSpriteFrame10C ov018_021eaeac_usa_m2c_callsite_sweep_sp2p4_byte
+#define SetEntryAnimation target_02011960_a4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,19 +38,19 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern s32 target_021a2bac;
 extern s32 target_021a2c48;
 extern s32 target_021a2c50;
-void  target_02011960_a4(void *, s32, s32, s32);
+void  SetEntryAnimation(void *, s32, s32, s32);
 
-void ov018_021eae58_usa_m2c_callsite_sweep_sp2p4_byte(void *arg0, s32 arg1) {
+void SetMusicSettingSpriteFrame107(void *arg0, s32 arg1) {
     s32 temp_r3;
 
     temp_r3 = (target_021a2bac * 0x114) + target_021a2c50;
-    target_02011960_a4(((void *)arg0) + 0x370C, 0, arg1 + (M2C_FIELD((temp_r3 + target_021a2c48), u8 *, 0x107) * 2), temp_r3);
+    SetEntryAnimation(((void *)arg0) + 0x370C, 0, arg1 + (M2C_FIELD((temp_r3 + target_021a2c48), u8 *, 0x107) * 2), temp_r3);
 }
 
-void ov018_021eaeac_usa_m2c_callsite_sweep_sp2p4_byte(void *arg0, s32 arg1) {
+void SetMusicSettingSpriteFrame10C(void *arg0, s32 arg1) {
     s32 temp_r3;
 
     temp_r3 = (target_021a2bac * 0x114) + target_021a2c50;
-    target_02011960_a4(((void *)arg0) + 0x387C, 0, arg1 + (M2C_FIELD((temp_r3 + target_021a2c48), u8 *, 0x10C) * 2), temp_r3);
+    SetEntryAnimation(((void *)arg0) + 0x387C, 0, arg1 + (M2C_FIELD((temp_r3 + target_021a2c48), u8 *, 0x10C) * 2), temp_r3);
 }
 

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetGraphicsAnimCallback ov017_021f8e4c_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define SetAnimationCallback target_0200ee5c
+#define DrawFrameEditorObjectName target_021fe188
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,11 +43,11 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-void target_0200ee5c();
-void target_021fe188();
+void SetAnimationCallback();
+void DrawFrameEditorObjectName();
 
-void ov017_021f8e4c_usa_m2c_stackargs_objects_sweep_sp2p4_args(s32 arg0) {
-    target_021fe188((void *) arg0);
-    target_0200ee5c(arg0 + 0x9EC8, 1, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+void ResetGraphicsAnimCallback(s32 arg0) {
+    DrawFrameEditorObjectName((void *) arg0);
+    SetAnimationCallback(arg0 + 0x9EC8, 1, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
 }
 

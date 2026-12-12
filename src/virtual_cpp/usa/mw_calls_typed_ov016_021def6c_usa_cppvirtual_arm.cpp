@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallMember38Virtual08_021def6c ov016_021def6c_usa_cppvirtual
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -66,7 +69,7 @@ struct DispatchSlot8 {
 };
 
 
-extern "C" void ov016_021def6c_usa_cppvirtual(void *arg0)
+extern "C" void CallMember38Virtual08_021def6c(void *arg0)
 
 {
   ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();

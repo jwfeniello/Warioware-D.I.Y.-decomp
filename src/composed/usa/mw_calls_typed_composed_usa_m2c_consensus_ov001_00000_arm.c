@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RequestSceneModeChange_021dfbe4 ov001_021dfbe4_usa_m2c_consensus_composed
+#define RequestSceneMode target_02002298
+#define SetSceneDirtyFlag target_020022b0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,17 +50,17 @@ extern s8 target_020c0b55;
 extern s8 target_020c0b56;
 extern s8 target_021a2b67;
 extern s8 target_021a2b68;
-void target_02002298();
-void target_020022b0();
+void RequestSceneMode();
+void SetSceneDirtyFlag();
 
-void ov001_021dfbe4_usa_m2c_consensus_composed(void *arg0) {
+void RequestSceneModeChange_021dfbe4(void *arg0) {
     M2C_FIELD(arg0, Copy2 *, 0x40f8) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     switch (target_021a2b88) {
     case 0:
-        target_02002298(M2C_FIELD(arg0, void **, 0x10), 5);
+        RequestSceneMode(M2C_FIELD(arg0, void **, 0x10), 5);
         return;
     case 1:
-        target_02002298(M2C_FIELD(arg0, void **, 0x10), 4);
+        RequestSceneMode(M2C_FIELD(arg0, void **, 0x10), 4);
         target_021a2c60 = 0;
         target_021a2b94 = 0;
         target_021a2b98 = 0;
@@ -65,16 +70,16 @@ void ov001_021dfbe4_usa_m2c_consensus_composed(void *arg0) {
         target_021a2b68 = 0;
         return;
     case 2:
-        target_02002298(M2C_FIELD(arg0, void **, 0x10), 7);
+        RequestSceneMode(M2C_FIELD(arg0, void **, 0x10), 7);
         return;
     case 3:
-        target_02002298(M2C_FIELD(arg0, void **, 0x10), 6);
+        RequestSceneMode(M2C_FIELD(arg0, void **, 0x10), 6);
         return;
     case 4:
-        target_02002298(M2C_FIELD(arg0, void **, 0x10), 9);
+        RequestSceneMode(M2C_FIELD(arg0, void **, 0x10), 9);
         return;
     default:
-        target_020022b0(M2C_FIELD(arg0, void **, 0x10));
+        SetSceneDirtyFlag(M2C_FIELD(arg0, void **, 0x10));
         return;
     }
 }

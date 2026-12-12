@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateChannelRecordQueue_0201bfc8 main_0201bfc8_usa_lines
+#define SetRecordAndSize target_0201b79c_a2
+#define FindChannelSlotById target_0201bf60_a2
+#define ClearChannelRecord target_0201b554_a2
+#define CopyChannelRecord target_020196a0_a2
+#define ReleaseChannelSlotByPointer target_02019b7c_a2
+#define EnqueueChannelRecord target_0201b9c4_a2
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,14 +65,14 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_0201b79c_a2(u32 *, s32);
-extern s32 target_0201bf60_a2(s32, s32);
-extern u32 target_0201b554_a2(u32, u32);
-extern void * target_020196a0_a2(void *, u8 *);
-extern void target_02019b7c_a2(void *, void *);
-extern void target_0201b9c4_a2(s32, u8 *);
+extern s32 SetRecordAndSize(u32 *, s32);
+extern s32 FindChannelSlotById(s32, s32);
+extern u32 ClearChannelRecord(u32, u32);
+extern void * CopyChannelRecord(void *, u8 *);
+extern void ReleaseChannelSlotByPointer(void *, void *);
+extern void EnqueueChannelRecord(s32, u8 *);
 
-void main_0201bfc8_usa_lines(int *arg0,void *arg1)
+void UpdateChannelRecordQueue_0201bfc8(int *arg0,void *arg1)
 
 {
   bool bVar1;
@@ -76,12 +85,12 @@ void main_0201bfc8_usa_lines(int *arg0,void *arg1)
   bVar3 = *(u16 *)((int)arg1 + 0x14) != 0;
   if (arg0[0x22b] != 0) {
     if (bVar3) {
-      target_020196a0_a2(auStack_30,arg1);
+      CopyChannelRecord(auStack_30,arg1);
     }
-    arg0_00 = (uint *)target_0201bf60_a2((int)arg0,(int)arg1);
+    arg0_00 = (uint *)FindChannelSlotById((int)arg0,(int)arg1);
     if (arg0_00 != (uint *)0x0) {
-      target_02019b7c_a2(arg0,arg0_00);
-      target_0201b79c_a2(arg0_00,0);
+      ReleaseChannelSlotByPointer(arg0,arg0_00);
+      SetRecordAndSize(arg0_00,0);
     }
     for (uVar2 = 0; uVar2 < arg0[0x22b] - 1U; uVar2 = uVar2 + 1) {
       if ((bVar1) || ((void *)arg0[uVar2 + 0x1eb] == arg1)) {
@@ -90,9 +99,9 @@ void main_0201bfc8_usa_lines(int *arg0,void *arg1)
       }
     }
     arg0[0x22b] = arg0[0x22b] - 1U;
-    target_0201b554_a2((uint)arg0,(uint)arg1);
+    ClearChannelRecord((uint)arg0,(uint)arg1);
     if (bVar3) {
-      target_0201b9c4_a2((int)arg0,auStack_30);
+      EnqueueChannelRecord((int)arg0,auStack_30);
     }
   }
   return;

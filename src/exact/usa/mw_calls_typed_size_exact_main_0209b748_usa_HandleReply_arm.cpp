@@ -1,13 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleReply main_0209b748_usa_HandleReply
+#define InvokePendingCallback target_0209b680
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern "C" u8 target_021d66cc[];
-extern "C" void target_0209b680(int);
+extern "C" void InvokePendingCallback(int);
 
 // Decodes a reply word (command in bits 8-14, value in bits 0-7) and
 // completes the pending request.
-extern "C" void main_0209b748_usa_HandleReply(int unused, u32 data, int error) {
+extern "C" void HandleReply(int unused, u32 data, int error) {
     u16 cmd = (u16)((data & 0x7f00) >> 8);
     u16 result = data & 0xff;
     if (error != 0) {
@@ -20,7 +24,7 @@ extern "C" void main_0209b748_usa_HandleReply(int unused, u32 data, int error) {
             result = 2;
             break;
         }
-        target_0209b680(result);
+        InvokePendingCallback(result);
         return;
     }
     {
@@ -42,5 +46,5 @@ extern "C" void main_0209b748_usa_HandleReply(int unused, u32 data, int error) {
             break;
         }
     }
-    target_0209b680(result);
+    InvokePendingCallback(result);
 }

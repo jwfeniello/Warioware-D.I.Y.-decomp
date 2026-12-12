@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CommitCanvasRectFill ov017_021f1d0c_usa_layout
+#define GetGraphicsToolPaletteOffset target_021f5de8
+#define FillCanvasRectangle target_02013a84
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,10 +36,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 extern s32 target_021a2c88;
-s32 target_021f5de8(void *);
-void target_02013a84(void *, s32, s32, s32, s32, s32);
+s32 GetGraphicsToolPaletteOffset(void *);
+void FillCanvasRectangle(void *, s32, s32, s32, s32, s32);
 
-void ov017_021f1d0c_usa_layout(void *arg0) {
+void CommitCanvasRectFill(void *arg0) {
     struct ObjectFields {
         u8 reserved_0[23078];
         s16 field_5a26;
@@ -72,10 +77,10 @@ void ov017_021f1d0c_usa_layout(void *arg0) {
     if (object->field_1cdab == 0) {
         object->field_1cdab = 1U;
         if (object->field_5a26 == 1) {
-            temp_r0_2 = target_021f5de8(arg0);
+            temp_r0_2 = GetGraphicsToolPaletteOffset(arg0);
             outgoing_0 = object->field_1ddac;
             outgoing_4 = temp_r0_2;
-            target_02013a84(((u8 *)&object->field_1ce40) + (target_021a2c88 << 8) + (object->field_1dd40 << 7), object->field_1dda0, object->field_1dda4, object->field_1dda8, outgoing_0, outgoing_4);
+            FillCanvasRectangle(((u8 *)&object->field_1ce40) + (target_021a2c88 << 8) + (object->field_1dd40 << 7), object->field_1dda0, object->field_1dda4, object->field_1dda8, outgoing_0, outgoing_4);
         }
         object->field_9ad4 = (u8) (object->field_9ad4 & ~1);
         object->field_9c44 = (u8) ((object->field_9c44 & ~1) | 1);

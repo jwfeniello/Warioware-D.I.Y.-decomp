@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitWidgetAnimationTracks main_0200dd0c_usa_ghidra_callback
+#define InitAnimationTrack target_0200cd1c
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -50,10 +55,10 @@ struct Obj {
     u8 field_bc;
 };
 
-extern "C" void target_0200cd1c(...);
-extern "C" void target_0200ea20(...);
+extern "C" void InitAnimationTrack(...);
+extern "C" void SetControlVisibility(...);
 
-extern "C" void main_0200dd0c_usa_ghidra_callback(Obj *arg0)
+extern "C" void InitWidgetAnimationTracks(Obj *arg0)
 {
   arg0->field_4 = 0;
   arg0->field_8 = 0;
@@ -68,7 +73,7 @@ extern "C" void main_0200dd0c_usa_ghidra_callback(Obj *arg0)
   arg0->b20_0 = 1;
   arg0->field_1e = 0;
   arg0->b1f_0 = 0;
-  target_0200ea20(arg0, 1);
+  SetControlVisibility(arg0, 1);
   arg0->b20_4 = 1;
   arg0->b20_5 = 1;
   arg0->b20_6 = 0;
@@ -100,5 +105,5 @@ extern "C" void main_0200dd0c_usa_ghidra_callback(Obj *arg0)
   arg0->cb[11] = 0;
   arg0->cb[10] = 0;
   arg0->field_bc = 0;
-  target_0200cd1c(arg0->field_24);
+  InitAnimationTrack(arg0->field_24);
 }

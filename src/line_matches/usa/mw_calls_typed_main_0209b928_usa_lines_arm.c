@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SendPxiCommandLocked main_0209b928_usa_lines
+#define SetIrqDisableBit target_02094b80
+#define SendPxiCommandRetry target_0209bce4
+#define DisableIrq target_02094b6c
+#define TryAcquireBusyFlag target_0209b568
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,31 +58,31 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern s32 target_02094b6c();
-extern s32 target_02094b80();
-extern s32 target_0209b568();
-extern s32 target_0209bce4();
+extern s32 DisableIrq();
+extern s32 SetIrqDisableBit();
+extern s32 TryAcquireBusyFlag();
+extern s32 SendPxiCommandRetry();
 extern u8 target_021d66cc[];
 
-int main_0209b928_usa_lines(int arg0, int arg1, int arg2, int arg3, undefined4 slot_4)
+int SendPxiCommandLocked(int arg0, int arg1, int arg2, int arg3, undefined4 slot_4)
 
 {
   int arg0_00;
   int iVar1;
 
   
-  arg0_00 = target_02094b6c();
-  iVar1 = target_0209b568();
+  arg0_00 = DisableIrq();
+  iVar1 = TryAcquireBusyFlag();
   if (iVar1 == 0) {
-    target_02094b80(arg0_00);
+    SetIrqDisableBit(arg0_00);
     return 1;
   }
   (*(s32 *)(target_021d66cc+0x20)) = arg3;
   (*(u32 *)(target_021d66cc+0x24)) = slot_4;
   (*(s32 *)(target_021d66cc+0x28)) = arg2;
-  target_0209bce4(arg0 & 0xffU | 0x2006100);
-  target_0209bce4(arg1 & 0xffffU | 0x1010000);
-  target_02094b80(arg0_00);
+  SendPxiCommandRetry(arg0 & 0xffU | 0x2006100);
+  SendPxiCommandRetry(arg1 & 0xffffU | 0x1010000);
+  SetIrqDisableBit(arg0_00);
   return 0;
 }
 

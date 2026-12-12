@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define strncmp target_020ab684
+#define gsimalloc target_020511fc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -28,13 +32,13 @@ extern M2C_UNK target_020c5ac4;
 extern M2C_UNK target_020c5ad0;
 extern M2C_UNK target_020c5adc;
 extern s8 *target_020c5a00;
-s32 target_020511fc();
-s32 target_020ab684();
+s32 gsimalloc();
+s32 strncmp();
 
 s32 main_0206b8f0_usa_m2c(void *arg0, s32 arg1) {
     s32 temp_r0;
 
-    temp_r0 = target_020511fc(arg1);
+    temp_r0 = gsimalloc(arg1);
     M2C_FIELD(arg0, s32 *, 0) = temp_r0;
     if (temp_r0 == 0) {
         return 0;
@@ -52,23 +56,23 @@ s32 main_0206a8a0_usa_m2c(void) {
 
 void main_0206aef4_usa_m2c(s8 *arg0, s32 arg1) {
     *(arg0 + arg1) = 0;
-    if (target_020ab684(arg0, &target_020c5ab8, 8) == 0) {
+    if (strncmp(arg0, &target_020c5ab8, 8) == 0) {
         target_0206ac3c(arg0, arg1);
         return;
     }
-    if (target_020ab684(arg0, &target_020c5ac4, 9) == 0) {
+    if (strncmp(arg0, &target_020c5ac4, 9) == 0) {
         target_0206acec(arg0, arg1);
         return;
     }
-    if (target_020ab684(arg0, &target_020c5ac4, 9) == 0) {
+    if (strncmp(arg0, &target_020c5ac4, 9) == 0) {
         target_0206acec(arg0, arg1);
         return;
     }
-    if (target_020ab684(arg0, &target_020c5ad0, 8) == 0) {
+    if (strncmp(arg0, &target_020c5ad0, 8) == 0) {
         target_0206ad78(arg0, arg1);
         return;
     }
-    if (target_020ab684(arg0, &target_020c5adc, 8) != 0) {
+    if (strncmp(arg0, &target_020c5adc, 8) != 0) {
         return;
     }
     target_0206ae5c(arg0, arg1);

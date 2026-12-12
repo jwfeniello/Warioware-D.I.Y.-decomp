@@ -1,22 +1,29 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BeginTouchDialInput ov027_021e0740_usa_BeginTouchDialInput
+#define SetEntryAnimation target_02011960
+#define GetTouchPosition target_020059b4
+#define FX_Atan2Idx target_0208fa18
+#define InitTempoTiming target_020346e8
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
 extern u8 target_020c97d8[];
 extern MemberCallbackRecord target_021e2180[];
-u16 *target_020059b4(u8 *);
-u16 target_0208fa18(int, int);
-void target_02011960(u8 *, int, int), target_020346e8(u8 *, int);
+u16 *GetTouchPosition(u8 *);
+u16 FX_Atan2Idx(int, int);
+void SetEntryAnimation(u8 *, int, int), InitTempoTiming(u8 *, int);
 }
 
-extern "C" void ov027_021e0740_usa_BeginTouchDialInput(u8 *s, u8 *widget) {
-  int x = target_020059b4(target_020c97d8)[0] - 32;
-  int y = target_020059b4(target_020c97d8)[1] - 92;
+extern "C" void BeginTouchDialInput(u8 *s, u8 *widget) {
+  int x = GetTouchPosition(target_020c97d8)[0] - 32;
+  int y = GetTouchPosition(target_020c97d8)[1] - 92;
   if (x * x + y * y < 144) {
-    target_02011960(s + 0x2ad8, 0, 1);
-    target_02011960(s + 0x2c48, 0, *(int *)(s + 0xd160) * 2 + 1);
-    target_02011960(s + 0x2db8, 0, *(int *)(s + 0xd160) * 2 + 1);
-    target_020346e8(s + 0xd1a4, *(int *)(s + 0xd160) * 32);
+    SetEntryAnimation(s + 0x2ad8, 0, 1);
+    SetEntryAnimation(s + 0x2c48, 0, *(int *)(s + 0xd160) * 2 + 1);
+    SetEntryAnimation(s + 0x2db8, 0, *(int *)(s + 0xd160) * 2 + 1);
+    InitTempoTiming(s + 0xd1a4, *(int *)(s + 0xd160) * 32);
   } else {
     {
       MemberCallbackRecord action = target_021e2180[8];
@@ -29,6 +36,6 @@ extern "C" void ov027_021e0740_usa_BeginTouchDialInput(u8 *s, u8 *widget) {
       *(MemberCallbackRecord *)(widget + 92) = action;
     }
     s[0xd19c] = 1;
-    *(u16 *)(s + 0xd19e) = target_0208fa18(y, x);
+    *(u16 *)(s + 0xd19e) = FX_Atan2Idx(y, x);
   }
 }

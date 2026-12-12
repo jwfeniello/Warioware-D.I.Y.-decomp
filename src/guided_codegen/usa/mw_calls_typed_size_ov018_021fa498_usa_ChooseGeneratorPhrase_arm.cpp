@@ -1,13 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ChooseGeneratorPhrase ov018_021fa498_usa_ChooseGeneratorPhrase
+#define NextMicrogameRandomValue target_01ff8024
+/* NAMES END */
 typedef unsigned char u8;
 struct Entry {
   u8 used, genre, flags, pattern;
 };
 extern "C" {
 extern u8 target_01ffe200[];
-unsigned target_01ff8024(void *);
+unsigned NextMicrogameRandomValue(void *);
 }
 
-extern "C" int ov018_021fa498_usa_ChooseGeneratorPhrase(u8 *s, int kind,
+extern "C" int ChooseGeneratorPhrase(u8 *s, int kind,
                                                         u8 genre, u8 flags) {
   int options[64];
   unsigned i;
@@ -45,5 +49,5 @@ extern "C" int ov018_021fa498_usa_ChooseGeneratorPhrase(u8 *s, int kind,
   for (i = 0; p[i].used; ++i)
     if ((flags & p[i].flags) == flags && (genre & p[i].genre))
       options[count++] = i;
-  return options[target_01ff8024(target_01ffe200) % count];
+  return options[NextMicrogameRandomValue(target_01ffe200) % count];
 }

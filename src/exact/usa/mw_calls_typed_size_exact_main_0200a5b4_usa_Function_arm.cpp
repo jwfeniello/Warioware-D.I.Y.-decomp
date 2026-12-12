@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BuildSpriteOamEntries main_0200a5b4_usa_Function
+#define NNS_G2dMakeCellToOams target_02089b5c
+#define GetResourceSize target_02009ee8
+#define NNS_G2dEntryOamManagerAffine target_02088d2c
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -9,9 +15,9 @@ typedef unsigned int u32;
 #define U16(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define S16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 
-extern "C" int target_02009ee8(u8 *);
-extern "C" int target_02088d2c(u8 *, u8 *);
-extern "C" int target_02089b5c(u32 *, int, int, void *, void *, int, int);
+extern "C" int GetResourceSize(u8 *);
+extern "C" int NNS_G2dEntryOamManagerAffine(u8 *, u8 *);
+extern "C" int NNS_G2dMakeCellToOams(u32 *, int, int, void *, void *, int, int);
 extern "C" u8 target_021a0b70[];
 
 struct Oam {
@@ -52,7 +58,7 @@ struct F17 {
     (e)->mode += O9E.mode;       \
   } while (0)
 
-extern "C" int main_0200a5b4_usa_Function(u8 *self, u32 flags, Oam *buf) {
+extern "C" int BuildSpriteOamEntries(u8 *self, u32 flags, Oam *buf) {
   int h = I32(self, 0x1c);
   if (h != 0 && S16(self, 0x78) < 0)
     return 0;
@@ -60,7 +66,7 @@ extern "C" int main_0200a5b4_usa_Function(u8 *self, u32 flags, Oam *buf) {
     return 0;
   int off = ((flags & 0x10) == 0 ? 1 : 0) * 0x1c;
   u8 *tbl = target_021a0b70;
-  int r6 = target_02009ee8(self);
+  int r6 = GetResourceSize(self);
   if (F.f0) {
     int x = I32(self, 4);
     if (!(x > -0x80000 && x < 0x180000))
@@ -68,8 +74,8 @@ extern "C" int main_0200a5b4_usa_Function(u8 *self, u32 flags, Oam *buf) {
     int y = I32(self, 8);
     if (!(y > -0x20000 && y < 0xe0000))
       return 0;
-    int m = target_02088d2c(tbl + off, self + 0x8c);
-    int n = target_02089b5c((u32 *)buf, 0x80, r6, self + 0x7c, self + 4, m, F.f1);
+    int m = NNS_G2dEntryOamManagerAffine(tbl + off, self + 0x8c);
+    int n = NNS_G2dMakeCellToOams((u32 *)buf, 0x80, r6, self + 0x7c, self + 4, m, F.f1);
     if (n == 0xffff)
       return 0;
     for (int i = n - 1; i >= 0; i--) {
@@ -84,7 +90,7 @@ extern "C" int main_0200a5b4_usa_Function(u8 *self, u32 flags, Oam *buf) {
     int vec[2];
     vec[0] = *(u32 *)(self + 4);
     vec[1] = 0;
-    int n = target_02089b5c((u32 *)buf, 0x80, r6, 0, vec, 0, 0);
+    int n = NNS_G2dMakeCellToOams((u32 *)buf, 0x80, r6, 0, vec, 0, 0);
     if (n == 0xffff)
       return 0;
     for (int i = n - 1; i >= 0; i--) {

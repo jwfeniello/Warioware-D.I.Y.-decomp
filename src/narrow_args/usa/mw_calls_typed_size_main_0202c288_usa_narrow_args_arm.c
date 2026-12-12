@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ProcessDeviceEntryAndWait main_0202c288_usa_narrow_args
+#define WaitForDeviceWorker target_02007580
+#define SetGroupAndFindUnused target_0202c4b0
+#define WriteSaveRecordToCard target_0202c600_a2662840387
+#define ReadSaveBlock target_0202c4e0_a3197533978
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,22 +38,22 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 extern s32 target_0219f920;
-s32 target_0202c4b0(void *, s32);
+s32 SetGroupAndFindUnused(void *, s32);
 void  target_0202c600_a5(void *, u8, s32, s32, s32);
-void target_02007580(void *);
+void WaitForDeviceWorker(void *);
 void target_0202c4e0(void *, u8);
 
-void main_0202c288_usa_narrow_args(s32 *arg0, s32 arg1, s32 arg2) {
-    extern void target_0202c600_a2662840387(void *, s32, s32, s32, s32);
-    extern void target_0202c4e0_a3197533978(void *, s32);
+void ProcessDeviceEntryAndWait(s32 *arg0, s32 arg1, s32 arg2) {
+    extern void WriteSaveRecordToCard(void *, s32, s32, s32, s32);
+    extern void ReadSaveBlock(void *, s32);
     s32 outgoing_0;
 
-    if (target_0202c4b0(arg0, arg1) != 0) {
-        target_0202c4e0_a3197533978(arg0, arg1);
-        target_02007580(&target_0219f920);
+    if (SetGroupAndFindUnused(arg0, arg1) != 0) {
+        ReadSaveBlock(arg0, arg1);
+        WaitForDeviceWorker(&target_0219f920);
         outgoing_0 = 0;
-        target_0202c600_a2662840387(arg0, arg1, arg2, 0, outgoing_0);
-        target_02007580(&target_0219f920);
+        WriteSaveRecordToCard(arg0, arg1, arg2, 0, outgoing_0);
+        WaitForDeviceWorker(&target_0219f920);
     }
 }
 

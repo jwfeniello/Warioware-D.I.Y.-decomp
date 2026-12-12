@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetupMemoryRegionCommand main_02094080_usa_angr
+#define SetCardCommandWord target_0209393c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 
@@ -15,15 +19,15 @@ struct MainExState {
 };
 extern struct MainExState target_021d48d8;
 
-extern u32 target_0209393c(void);
+extern u32 SetCardCommandWord(void);
 
-void *main_02094080_usa_angr(int id)
+void *SetupMemoryRegionCommand(int id)
 {
     switch (id) {
     case 0:
         return (void *)target_023e0000;
     case 2:
-        if (!target_021d48d8.enabled || (target_0209393c() & 3) == 1) {
+        if (!target_021d48d8.enabled || (SetCardCommandWord() & 3) == 1) {
             return 0;
         } else {
             return (void *)0x2700000;

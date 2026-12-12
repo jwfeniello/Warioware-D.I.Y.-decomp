@@ -1,4 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EditorFramePreviewButtonHandler_021f9d54 ov017_021f9d54_usa_coord_pairs
+#define PlaySoundEffect target_02005ba4
+#define MoveSpriteToObjectPos target_0200f144
+#define RefreshObjectAnimationPreviews target_021fe09c
+#define ArrangeEditorFramePreviews target_021fe9f0
+#define SetAnimationCallback target_0200ee5c_a2268080218
+#define ClearObjectAnimationEntry target_0203039c
+#define CountObjectAnimations target_02031408
+#define GetObjectAnimationByte16 target_02031458
+#define GetObjectFrameTileCount target_0203127c
+#define GetObjectAnimationByte target_02030fec
+#define SetAnimationActive target_0200ee2c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define RestartControlAnimation target_0200f274
+#define ShowControlWithParams target_02012198
+#define ActivateButtonAndPlaySound target_02037bd4
+#define RenderResizedAnimationFrames target_021fdd2c
+#define RefreshObjectAnimationControls target_021fe5a8
+#define UpdateEditorCopyCapacity target_021feef0
+#define ShowObjectAnimationFrames target_021ff4e0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,28 +67,28 @@ extern s32 target_021a2ba4;
 extern s32 target_021a2c64;
 extern s32 target_021cb850;
 s32 target_0202f5e8(s32, s32, s32, s32, s32, u8, s32, s32);
-s32 target_0203039c(M2C_UNK *, s32, s32);
-s32 target_02031408(s32, s32);
-s32 target_02031458(s32, s32, s32);
-u16 target_0203127c(s32, s32);
-u8 target_02030fec(s32, s32);
-void target_02005ba4(void *, s32);
-void target_0200ee2c(void *, s32);
+s32 ClearObjectAnimationEntry(M2C_UNK *, s32, s32);
+s32 CountObjectAnimations(s32, s32);
+s32 GetObjectAnimationByte16(s32, s32, s32);
+u16 GetObjectFrameTileCount(s32, s32);
+u8 GetObjectAnimationByte(s32, s32);
+void PlaySoundEffect(void *, s32);
+void SetAnimationActive(void *, s32);
 void target_0200ee5c(void *, s32, s32, s32);
-void target_0200f084(void *, s16, s32, u16, u8);
-void target_0200f144(void *, void *, u16, s32);
-void target_0200f274(void *, u16);
-void target_02012198(void *, s32, s32, s32, u8);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_021fdd2c(void *, s32, s32, s32);
-void target_021fe09c(void *);
-void target_021fe5a8(void *);
-void target_021fe9f0(void *);
-void target_021feef0(void *);
-void target_021ff4e0(void *, s32);
+void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
+void MoveSpriteToObjectPos(void *, void *, u16, s32);
+void RestartControlAnimation(void *, u16);
+void ShowControlWithParams(void *, s32, s32, s32, u8);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void RenderResizedAnimationFrames(void *, s32, s32, s32);
+void RefreshObjectAnimationPreviews(void *);
+void RefreshObjectAnimationControls(void *);
+void ArrangeEditorFramePreviews(void *);
+void UpdateEditorCopyCapacity(void *);
+void ShowObjectAnimationFrames(void *, s32);
 
-void ov017_021f9d54_usa_coord_pairs(void *arg0, void *arg1) {
-    extern void target_0200ee5c_a2268080218(void *, s32, Copy2);
+void EditorFramePreviewButtonHandler_021f9d54(void *arg0, void *arg1) {
+    extern void SetAnimationCallback(void *, s32, Copy2);
     Copy2 local_0_2;
 
 
@@ -75,12 +97,12 @@ void ov017_021f9d54_usa_coord_pairs(void *arg0, void *arg1) {
     temp_r3 = M2C_FIELD(arg1, u8 *, 0xBC);
     if (target_021a2ba4 != temp_r3) {
         target_021a2ba4 = (s32) temp_r3;
-        target_021fe09c(arg0);
-        target_021fe9f0(arg0);
-        target_0200f144(arg0 + 0x7DD0, arg1, 8U, 4);
+        RefreshObjectAnimationPreviews(arg0);
+        ArrangeEditorFramePreviews(arg0);
+        MoveSpriteToObjectPos(arg0 + 0x7DD0, arg1, 8U, 4);
         local_0_2 = M2C_FIELD(&target_02205524, const Copy2 *, 0x220);
         local_0_2.word[1] = local_0_2.word[1] - 0x70;
-        target_0200ee5c_a2268080218(arg0 + 0x9B10, 0, local_0_2);
-        target_02005ba4(arg0 + 0x2668, 0xE);
+        SetAnimationCallback(arg0 + 0x9B10, 0, local_0_2);
+        PlaySoundEffect(arg0 + 0x2668, 0xE);
     }
 }

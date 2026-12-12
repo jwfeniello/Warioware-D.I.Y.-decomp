@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsSequenceBeatMinus13 itcm_01ffdd64_usa_ghidra
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -53,7 +56,7 @@ typedef int code();
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
 extern u8 target_020b7d0c[];
 
-int itcm_01ffdd64_usa_ghidra(undefined *arg0)
+int IsSequenceBeatMinus13(undefined *arg0)
 
 {
   int iVar1;

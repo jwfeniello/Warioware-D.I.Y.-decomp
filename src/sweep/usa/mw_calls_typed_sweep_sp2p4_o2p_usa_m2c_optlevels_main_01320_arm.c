@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadTransferRecordArchive main_0202b44c_usa_m2c_sweep_sp2p4_natural_o2p
+#define ClearBuffer100 target_0202d760
+#define DoNothing_0202d8d8 target_0202d8d8
+#define GetRecordStatPrimary target_0202a5a0
+#define GetSaveGroupEntryValue target_0202a350
+#define IsValidArchiveHeader target_0202da58
+#define LoadSaveArchiveResource target_0202b670
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,14 +39,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0202d760();
-M2C_UNK target_0202d8d8();
-extern s32 target_0202a5a0();
-s32 target_0202a350();
-s32 target_0202da58();
-void target_0202b670();
+M2C_UNK ClearBuffer100();
+M2C_UNK DoNothing_0202d8d8();
+extern s32 GetRecordStatPrimary();
+s32 GetSaveGroupEntryValue();
+s32 IsValidArchiveHeader();
+void LoadSaveArchiveResource();
 
-void main_0202b44c_usa_m2c_sweep_sp2p4_natural_o2p(s32 arg0, s32 arg1) {
+void LoadTransferRecordArchive(s32 arg0, s32 arg1) {
     s32 *temp_r4;
     s32 var_r7;
     s32 var_r8;
@@ -47,13 +56,13 @@ void main_0202b44c_usa_m2c_sweep_sp2p4_natural_o2p(s32 arg0, s32 arg1) {
     var_r7 = 0;
     do {
         temp_r4 = arg0 + 0x23004 + (var_r7 << 8);
-        target_0202d760(temp_r4);
-        target_0202b670(arg0, temp_r4, arg1, 0U, var_r7, target_0202a350(arg0, arg1, 0U, var_r7), 1, 0x100, 0, arg0);
-        target_0202d8d8(temp_r4);
-        target_0202da58(temp_r4);
+        ClearBuffer100(temp_r4);
+        LoadSaveArchiveResource(arg0, temp_r4, arg1, 0U, var_r7, GetSaveGroupEntryValue(arg0, arg1, 0U, var_r7), 1, 0x100, 0, arg0);
+        DoNothing_0202d8d8(temp_r4);
+        IsValidArchiveHeader(temp_r4);
         var_r8 = 0;
 loop_2:
-        temp_r0 = target_0202a5a0(arg0, arg1, var_r7, var_r8);
+        temp_r0 = GetRecordStatPrimary(arg0, arg1, var_r7, var_r8);
         temp_r1 = arg0 + (var_r7 << 8) + (var_r8 * 2) + 0x23000;
         var_r8 += 1;
         M2C_FIELD(temp_r1, u16 *, 0xB4) = temp_r0;

@@ -1,20 +1,27 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RunBackgroundWorker main_02026130_usa_RunBackgroundWorker
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define UpdateBackgroundConnectionState target_02021090
+#define OS_SleepThread target_02093424
+/* NAMES END */
 struct Worker {
   char pad[0x3110];
   unsigned char busy, ready, quit;
 };
 extern "C" {
-unsigned target_02094b6c();
-void target_02094b80(unsigned);
-void target_02021090(Worker *);
-void target_02093424(int);
+unsigned DisableIrq();
+void SetIrqDisableBit(unsigned);
+void UpdateBackgroundConnectionState(Worker *);
+void OS_SleepThread(int);
 }
 struct Guard {
   unsigned irq;
-  Guard() : irq(target_02094b6c()) {}
-  ~Guard() { target_02094b80(irq); }
+  Guard() : irq(DisableIrq()) {}
+  ~Guard() { SetIrqDisableBit(irq); }
 };
 
-extern "C" void main_02026130_usa_RunBackgroundWorker(Worker *s) {
+extern "C" void RunBackgroundWorker(Worker *s) {
   for (;;) {
     {
       Guard lock;
@@ -25,12 +32,12 @@ extern "C" void main_02026130_usa_RunBackgroundWorker(Worker *s) {
         break;
       }
     }
-    target_02021090(s);
+    UpdateBackgroundConnectionState(s);
     {
       Guard lock;
       s->busy = 0;
       s->ready = 1;
     }
-    target_02093424(0);
+    OS_SleepThread(0);
   }
 }

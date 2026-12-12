@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopySceneWidgetState main_0203d4b8_usa_packed
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 
-void main_0203d4b8_usa_packed(void *arg0, void *arg1) {
+void CopySceneWidgetState(void *arg0, void *arg1) {
     struct PackedBits4_1 { unsigned char : 4; unsigned char value : 1; };
     M2C_FIELD(arg0, u8 *, 0x170) = (u8) M2C_FIELD(arg1, u8 *, 0x170);
     M2C_FIELD(arg0, u8 *, 0x171) = (u8) M2C_FIELD(arg1, u8 *, 0x171);

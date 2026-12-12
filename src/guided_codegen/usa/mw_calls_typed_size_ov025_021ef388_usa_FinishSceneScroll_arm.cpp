@@ -1,8 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FinishSceneScroll ov025_021ef388_usa_FinishSceneScroll
+#define CopyTilemapRectangle target_0200906c
+#define StartInterpolationReversed target_0200c558
+#define PlaySoundEffect target_02005ba4
+/* NAMES END */
 
 typedef unsigned char u8;
 extern "C" {
-int target_0200c558(int, int, int, int, int);
-void target_02005ba4(u8 *, int);
+int StartInterpolationReversed(int, int, int, int, int);
+void PlaySoundEffect(u8 *, int);
 struct Display {
   u8 pad[0xbc];
   int primary;
@@ -11,23 +17,23 @@ struct Display {
 };
 extern Display target_020c94f4;
 extern u8 target_021a0ae4[], target_021a0b34[];
-void target_0200906c(u8 *, int, int, int, int, u8 *, int, int);
+void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int);
 }
-extern "C" int ov025_021ef388_usa_FinishSceneScroll(u8 *scene, int time) {
+extern "C" int FinishSceneScroll(u8 *scene, int time) {
   int frame = time >> 12;
   if (frame >= 151 && frame <= 240) {
     (*(int *)(scene + 0x44fdc)) =
-        target_0200c558(frame, 151, 240, 0, 384 << 12);
+        StartInterpolationReversed(frame, 151, 240, 0, 384 << 12);
     if (!scene[0x44ff8]) {
-      target_02005ba4(scene + 0x44ff0, 0x118);
+      PlaySoundEffect(scene + 0x44ff0, 0x118);
       scene[0x44ff8] = 1;
     }
   }
   if (((*(int *)(scene + 0x44fdc)) >> 12) > 256) {
     target_020c94f4.primary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
     target_020c94f4.secondary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
-    target_0200906c(target_021a0ae4, 0, 0, 48, 24, scene + 0x42380, 32, 0);
-    target_0200906c(target_021a0b34, 0, 0, 48, 24, scene + 0x423e4, 32, 0);
+    CopyTilemapRectangle(target_021a0ae4, 0, 0, 48, 24, scene + 0x42380, 32, 0);
+    CopyTilemapRectangle(target_021a0b34, 0, 0, 48, 24, scene + 0x423e4, 32, 0);
   } else {
     target_020c94f4.primary = ((*(int *)(scene + 0x44fdc)) >> 12);
     target_020c94f4.secondary = ((*(int *)(scene + 0x44fdc)) >> 12);

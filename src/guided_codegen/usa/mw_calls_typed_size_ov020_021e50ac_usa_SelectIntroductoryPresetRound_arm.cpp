@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectIntroductoryPresetRound ov020_021e50ac_usa_SelectIntroductoryPresetRound
+#define ShuffleIndexArray target_021e5384
+#define LoadIntroductoryRoundEntry target_021e53e0
+/* NAMES END */
 
 typedef unsigned char u8;
 struct Entry {
@@ -16,19 +21,19 @@ struct RoundList {
 extern "C" {
 extern int target_021a2c78;
 extern u8 target_01ffe200[];
-void target_021e5384(u8 *, int *, int);
-void target_021e53e0(RoundList *, int, int, int, int);
+void ShuffleIndexArray(u8 *, int *, int);
+void LoadIntroductoryRoundEntry(RoundList *, int, int, int, int);
 extern const unsigned short target_021e7664[];
 extern const unsigned short target_021e76d8[];
 extern const unsigned short target_021e76ce[];
 }
 
 extern "C" void
-ov020_021e50ac_usa_SelectIntroductoryPresetRound(RoundList *list) {
+SelectIntroductoryPresetRound(RoundList *list) {
   int round = *(int *)(list->scene + 0x411f8);
   int index = round % 11;
   int cycle = round / 11;
-  target_021e53e0(list, round, 11, index, cycle);
+  LoadIntroductoryRoundEntry(list, round, 11, index, cycle);
   if (index == 0 && cycle == 0) {
     list->count = 0;
     for (int i = 0; i < 4; i++) {
@@ -37,7 +42,7 @@ ov020_021e50ac_usa_SelectIntroductoryPresetRound(RoundList *list) {
     }
     for (int i = 0; i < list->count; i++)
       list->order[i] = i;
-    target_021e5384(target_01ffe200, list->order, list->count);
+    ShuffleIndexArray(target_01ffe200, list->order, list->count);
   } else if (index == 4 && cycle == 0) {
     list->count = 0;
     for (int i = 0; i < 5; i++) {
@@ -46,7 +51,7 @@ ov020_021e50ac_usa_SelectIntroductoryPresetRound(RoundList *list) {
     }
     for (int i = 0; i < list->count; i++)
       list->order[i] = i;
-    target_021e5384(target_01ffe200, list->order, list->count);
+    ShuffleIndexArray(target_01ffe200, list->order, list->count);
   } else if (index == 7 && cycle == 0) {
     list->count = 0;
     for (int i = 0; i < 5; i++) {
@@ -55,7 +60,7 @@ ov020_021e50ac_usa_SelectIntroductoryPresetRound(RoundList *list) {
     }
     for (int i = 0; i < list->count; i++)
       list->order[i] = i;
-    target_021e5384(target_01ffe200, list->order, list->count);
+    ShuffleIndexArray(target_01ffe200, list->order, list->count);
   } else if (index == 0) {
     list->count = 0;
     for (int i = 0; i < 18; i++) {
@@ -64,7 +69,7 @@ ov020_021e50ac_usa_SelectIntroductoryPresetRound(RoundList *list) {
     }
     for (int i = 0; i < list->count; i++)
       list->order[i] = i;
-    target_021e5384(target_01ffe200, list->order, list->count);
+    ShuffleIndexArray(target_01ffe200, list->order, list->count);
   }
   int id;
   if (!list->special) {

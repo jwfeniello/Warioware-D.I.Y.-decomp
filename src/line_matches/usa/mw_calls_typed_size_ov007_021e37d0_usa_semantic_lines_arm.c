@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshRecordPlaybackOrder ov007_021e37d0_usa_semantic_lines
+#define UpdateSceneControls_021e3714 target_021e3714
+#define OpenSelectedRecordSlot target_021e2be8
+#define InitTempoTiming target_020346e8
+#define DrawRecordCardLabels target_021e30b0
+#define BuildRecordPlayOrder target_021e3be4
+#define ScrollSelectedRecordIntoView target_021e3f40
+#define ComputePlaybackTempoStep target_021e40bc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,15 +66,15 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_021e2be8();
-extern void target_020346e8();
-extern void target_021e30b0();
-extern void target_021e3714();
-extern void target_021e3be4();
-extern void target_021e3f40();
-extern void target_021e40bc();
+extern s32 OpenSelectedRecordSlot();
+extern void InitTempoTiming();
+extern void DrawRecordCardLabels();
+extern void UpdateSceneControls_021e3714();
+extern void BuildRecordPlayOrder();
+extern void ScrollSelectedRecordIntoView();
+extern void ComputePlaybackTempoStep();
 
-void ov007_021e37d0_usa_semantic_lines(undefined *arg0)
+void RefreshRecordPlaybackOrder(undefined *arg0)
 
 {
   int iVar1;
@@ -78,15 +88,15 @@ void ov007_021e37d0_usa_semantic_lines(undefined *arg0)
   }
   if (*(int *)(arg0 + 0x11c40) >= *(int *)(arg0 + 0x11384)) {
     if (0 == *(int *)(arg0 + 0x11f38)) {
-      target_021e3714(arg0);
+      UpdateSceneControls_021e3714(arg0);
       *(undefined4 *)(arg0 + 0x11f30) = 0;
     }
     *(undefined4 *)(arg0 + 0x11c40) = 0;
-    target_021e3be4(arg0,arg0[0x11f3c]);
+    BuildRecordPlayOrder(arg0,arg0[0x11f3c]);
   }
-  iVar1 = target_021e2be8(arg0,*(int *)(arg0 + *(int *)(arg0 + 0x11c40) * 4 + 0x11c44));
+  iVar1 = OpenSelectedRecordSlot(arg0,*(int *)(arg0 + *(int *)(arg0 + 0x11c40) * 4 + 0x11c44));
   if (!(0 == iVar1)) {
-    target_021e30b0(arg0);
+    DrawRecordCardLabels(arg0);
     *(uint *)(arg0 + 0x11f18) = (uint)*(byte *)(*(int *)(arg0 + 0x11fb0) + 0x100);
     if (0xffffffff == *(byte *)(*(int *)(arg0 + 0x11fb0) + 0x101)) {
       iVar1 = 0x78;
@@ -95,13 +105,13 @@ void ov007_021e37d0_usa_semantic_lines(undefined *arg0)
       iVar1 = (uint)*(byte *)(*(int *)(arg0 + 0x11fb0) + 0x101) * 10 + 0x3c;
     }
     *(int *)(arg0 + 0x11f1c) = iVar1;
-    target_021e40bc(arg0);
+    ComputePlaybackTempoStep(arg0);
   }
   else {
-    target_021e3714(arg0);
+    UpdateSceneControls_021e3714(arg0);
   }
-  target_020346e8(arg0 + 0x11f14,0);
-  target_021e3f40(arg0);
+  InitTempoTiming(arg0 + 0x11f14,0);
+  ScrollSelectedRecordIntoView(arg0);
   return;
 }
 

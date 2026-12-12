@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetLayerBlendAlpha ov021_021ed220_usa_context
+#define SetStageLayerBlendLevel ov021_021ed250_usa_context
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,7 +24,7 @@ typedef s64 M2C_UNK64;
 
 extern M2C_UNK target_020c94f4;
 
-void ov021_021ed220_usa_context(s32 arg0, s32 arg1) {
+void SetLayerBlendAlpha(s32 arg0, s32 arg1) {
     s32 temp_r2;
     s32 var_r1;
 
@@ -38,7 +42,7 @@ void ov021_021ed220_usa_context(s32 arg0, s32 arg1) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x250) = temp_r2;
 }
 
-void ov021_021ed250_usa_context(s32 arg0, s32 arg1) {
+void SetStageLayerBlendLevel(s32 arg0, s32 arg1) {
     s32 var_r1;
 
     var_r1 = arg1;

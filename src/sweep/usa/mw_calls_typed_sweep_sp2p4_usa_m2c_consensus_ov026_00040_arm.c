@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartSceneSpriteMotion ov026_021ec780_usa_m2c_consensus_sweep_sp2p4_byte
+#define _s32_div_f target_020b3f68
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -26,11 +31,11 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern s32 target_020c0b70;
-s32 target_020b3f68(s32, s32);
-void target_0200f084(void *, s16, s32, u16, u8);
+s32 _s32_div_f(s32, s32);
+void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
 
-void ov026_021ec780_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0) {
-    target_0200f084(((void *)arg0) + 0x43A04, -0x80, 0x60, (u16) target_020b3f68(0xB40, target_020c0b70), 4U);
+void StartSceneSpriteMotion(void *arg0) {
+    MoveWidgetToAbsolutePositionAlt(((void *)arg0) + 0x43A04, -0x80, 0x60, (u16) _s32_div_f(0xB40, target_020c0b70), 4U);
     M2C_FIELD(arg0, s32 *, 0x43E60) = 2;
 }
 

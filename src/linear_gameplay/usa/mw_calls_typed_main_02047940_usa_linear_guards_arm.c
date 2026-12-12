@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsAnimationFinished main_02047940_usa_linear_guards
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 
-s32 main_02047940_usa_linear_guards(void * arg0) {
+s32 IsAnimationFinished(void * arg0) {
     u32 value0;
     u32 value1;
     u32 value2;

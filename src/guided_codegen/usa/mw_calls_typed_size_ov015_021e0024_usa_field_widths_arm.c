@@ -1,4 +1,25 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleRuleFrameSizeButton ov015_021e0024_usa_field_widths
+#define GetRuleFrameSizeCategory target_021e19c0
+#define PlaySoundEffect target_02005ba4
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetAnimationCallback target_0200ee5c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define DrawRuleBackgroundPreview target_021e1088
+#define UpdateRuleFrameControlVisibility target_021e1954
+#define LookupModeTableA target_0202d284_a4
+#define IsSceneRecordSlotFree target_02030b08_a3
+#define ClearSceneFlagIfAllowed target_0202ed64
+#define CopyObjectFrameTiles target_0202fd88
+#define RenderRulePreviewLayers target_021e1860_a2
+#define GetRuleFrameEntry target_021e1a2c
+#define GetBoundedSceneEditorEntry target_021e1a48
+#define RequestSceneMode target_02002298
+#define CopyObjectFrameTileRegion target_0202cfec
+#define MarkRuleFrameSelected target_020307e8
+#define RefreshRuleFrameIcons target_021e13f8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,26 +72,26 @@ extern s32 target_021a2c88;
 extern s32 target_021a2c8c;
 extern s32 target_021a2c94;
 extern s8 target_021a2b63;
-s32  target_0202d284_a4(s32, s32, s32, s32);
-s32  target_02030b08_a3(void *, s32, s32);
-s32 target_0202ed64();
-s32 target_0202fd88();
-u32 target_021e19c0();
-void  target_021e1860_a2(s32, s32);
-void * target_021e1a2c();
-void * target_021e1a48();
-void target_02002298();
-void target_02005ba4();
-void target_0200aa2c();
-void target_0200ee5c();
-void target_0200f084();
-void target_0202cfec();
-void target_020307e8();
-void target_021e1088();
-void target_021e13f8();
-void target_021e1954();
+s32  LookupModeTableA(s32, s32, s32, s32);
+s32  IsSceneRecordSlotFree(void *, s32, s32);
+s32 ClearSceneFlagIfAllowed();
+s32 CopyObjectFrameTiles();
+u32 GetRuleFrameSizeCategory();
+void  RenderRulePreviewLayers(s32, s32);
+void * GetRuleFrameEntry();
+void * GetBoundedSceneEditorEntry();
+void RequestSceneMode();
+void PlaySoundEffect();
+void SetSpriteAnimationIndex();
+void SetAnimationCallback();
+void MoveWidgetToAbsolutePositionAlt();
+void CopyObjectFrameTileRegion();
+void MarkRuleFrameSelected();
+void DrawRuleBackgroundPreview();
+void RefreshRuleFrameIcons();
+void UpdateRuleFrameControlVisibility();
 
-void ov015_021e0024_usa_field_widths(void *arg0, void *arg1) {
+void HandleRuleFrameSizeButton(void *arg0, void *arg1) {
     Copy2 local_4_2;
     u8 outgoing_0;
 
@@ -80,14 +101,14 @@ void ov015_021e0024_usa_field_widths(void *arg0, void *arg1) {
     temp_r1 = M2C_FIELD(arg1, u8 *, 0xBC) - 1;
     if (target_020c0b68 != temp_r1) {
         target_020c0b68 = temp_r1;
-        target_0200aa2c(arg0 + 0x156C4, (s16) (target_021e19c0(arg0, temp_r1) + 0x45));
+        SetSpriteAnimationIndex(arg0 + 0x156C4, (s16) (GetRuleFrameSizeCategory(arg0, temp_r1) + 0x45));
         outgoing_0 = 4;
-        target_0200f084(arg0 + 0x155FC, M2C_FIELD(arg1, s16 *, 0x14), (s32) M2C_FIELD(arg1, s16 *, 0x16), 8U, outgoing_0);
-        target_021e1088(arg0);
+        MoveWidgetToAbsolutePositionAlt(arg0 + 0x155FC, M2C_FIELD(arg1, s16 *, 0x14), (s32) M2C_FIELD(arg1, s16 *, 0x16), 8U, outgoing_0);
+        DrawRuleBackgroundPreview(arg0);
         local_4_2=M2C_FIELD(&target_021e3040,const Copy2 *,0x78);
         local_4_2.word[1]-=0x70;
-        target_0200ee5c(arg0 + 0x13A6C, 0, local_4_2);
-        target_021e1954(arg0);
-        target_02005ba4(arg0 + 0x125AC, 0xE);
+        SetAnimationCallback(arg0 + 0x13A6C, 0, local_4_2);
+        UpdateRuleFrameControlVisibility(arg0);
+        PlaySoundEffect(arg0 + 0x125AC, 0xE);
     }
 }

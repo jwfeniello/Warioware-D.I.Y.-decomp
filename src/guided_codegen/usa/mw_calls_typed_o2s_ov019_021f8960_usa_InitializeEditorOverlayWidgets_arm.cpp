@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitializeEditorOverlayWidgets ov019_021f8960_usa_InitializeEditorOverlayWidgets
+/* NAMES END */
 typedef unsigned char u8;
 struct Receiver {
   u8 base[56];
@@ -42,7 +45,7 @@ struct Scene : Receiver, Parent {
   Widget widgets[15];
 };
 
-extern "C" void ov019_021f8960_usa_InitializeEditorOverlayWidgets(Scene *s) {
+extern "C" void InitializeEditorOverlayWidgets(Scene *s) {
   Widget *w;
   int i = 0;
   do {

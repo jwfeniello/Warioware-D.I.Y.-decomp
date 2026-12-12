@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearRecordSlotAndChangeMode ov014_021e15e4_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define ClearRecordSlotIfUnused target_021e2378
+#define RequestSceneMode target_02002298
+#define ShowControlWithParams target_02012198
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -43,20 +49,20 @@ extern s32 target_021a2c10;
 extern s32 target_021a2c28;
 extern s32 target_021a2c88;
 extern s32 target_021a2c94;
-s32 target_021e2378(void *, s32);
-void target_02002298(void *, s32);
-void target_02012198(void *, s32, s32, s32, u8);
+s32 ClearRecordSlotIfUnused(void *, s32);
+void RequestSceneMode(void *, s32);
+void ShowControlWithParams(void *, s32, s32, s32, u8);
 
-void ov014_021e15e4_usa_m2c_consensus_sweep_sp2p4_aggregate_s(void *arg0) {
+void ClearRecordSlotAndChangeMode(void *arg0) {
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
     if (target_021a2c10 == 0) {
-        target_02002298(M2C_FIELD(arg0, void **, 0x10), 0xB);
+        RequestSceneMode(M2C_FIELD(arg0, void **, 0x10), 0xB);
         target_021a2c94 = 2;
         target_021a2c88 = target_021a2c28;
-        target_021e2378(arg0, target_021a2c28);
+        ClearRecordSlotIfUnused(arg0, target_021a2c28);
         return;
     }
-    target_02012198(arg0 + 0x69C4, 1, 0x10, 1, 1U);
+    ShowControlWithParams(arg0 + 0x69C4, 1, 0x10, 1, 1U);
     M2C_FIELD(arg0, Copy2 *, 0x6a78) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }
 

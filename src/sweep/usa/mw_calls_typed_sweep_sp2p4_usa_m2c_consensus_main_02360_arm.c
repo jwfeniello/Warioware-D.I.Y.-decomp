@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReceiveHeaders target_0205ce00
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,7 +42,7 @@ void target_0205c430(void *);
 void target_0205c708(void *);
 void target_0205c7e8(void *);
 void target_0205c994(void *);
-void target_0205ce00(void *);
+void ReceiveHeaders(void *);
 void target_0205d320(void *);
 
 s32 main_02059e60_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0) {
@@ -77,7 +80,7 @@ s32 main_02059e60_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0) {
         target_0205c994(arg0);
     }
     if (M2C_FIELD(arg0, s32 *, 0x10) == 9) {
-        target_0205ce00(arg0);
+        ReceiveHeaders(arg0);
     }
     if (M2C_FIELD(arg0, s32 *, 0x10) == 0xA) {
         target_0205d320(arg0);

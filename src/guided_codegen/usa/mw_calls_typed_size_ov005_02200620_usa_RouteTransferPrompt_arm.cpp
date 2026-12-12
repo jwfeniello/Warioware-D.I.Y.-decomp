@@ -1,54 +1,71 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RouteTransferPrompt ov005_02200620_usa_RouteTransferPrompt
+#define ShowMenuStatusDetails target_02200164
+#define IsTransferStateBReady target_020264d8
+#define Transfer_GetWord31B0 target_02026504
+#define OpenMenuActionDialog target_02200344
+#define SetTransferPromptCallback target_021fc004
+#define GetTransferContext_020263b8 target_020263b8
+#define IsTransferStatus3Or5 target_02200328
+#define IsTransferStateAReady target_020264ac
+#define Transfer_GetByte31F7 target_020267f0
+#define Transfer_GetByte31E7 target_02026714
+#define Transfer_Call0202178c target_02026418
+#define SetTransferFlag317E target_02026800
+#define SetTransferFlag314B target_02026724
+#define ClearTransferContextFlags target_022003f0
+/* NAMES END */
 typedef unsigned char u8;
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
 extern u8 *target_021a2b90;
 extern Callback target_020bfc00;
-int target_020263b8(), target_020264d8(int), target_02026504(int),
-    target_02200328(int), target_020264ac(int), target_020267f0(int),
-    target_02026714(int);
-void target_02200164(u8 *, Callback), target_02026418(int),
-    target_02026800(int), target_02026724(int), target_02200344(u8 *, Callback),
-    target_021fc004(u8 *, int, Callback), target_022003f0(u8 *);
+int GetTransferContext_020263b8(), IsTransferStateBReady(int), Transfer_GetWord31B0(int),
+    IsTransferStatus3Or5(int), IsTransferStateAReady(int), Transfer_GetByte31F7(int),
+    Transfer_GetByte31E7(int);
+void ShowMenuStatusDetails(u8 *, Callback), Transfer_Call0202178c(int),
+    SetTransferFlag317E(int), SetTransferFlag314B(int), OpenMenuActionDialog(u8 *, Callback),
+    SetTransferPromptCallback(u8 *, int, Callback), ClearTransferContextFlags(u8 *);
 }
 
-extern "C" int ov005_02200620_usa_RouteTransferPrompt(u8 *s, Callback first,
+extern "C" int RouteTransferPrompt(u8 *s, Callback first,
                                                       Callback second) {
-  int slot = target_020263b8();
+  int slot = GetTransferContext_020263b8();
   int pending = 0;
   int previous = *target_021a2b90;
   *target_021a2b90 = 0;
-  if (target_020264d8(slot)) {
-    int mode = target_02026504(slot);
+  if (IsTransferStateBReady(slot)) {
+    int mode = Transfer_GetWord31B0(slot);
     if (mode == 2 ? 1 : mode == 4 ? 1 : 0) {
-      target_02200164(s, first);
-      target_02026418(slot);
+      ShowMenuStatusDetails(s, first);
+      Transfer_Call0202178c(slot);
       return 1;
     }
-    if (target_02200328(target_02026504(slot))) {
-      target_02200164(s, target_020bfc00);
+    if (IsTransferStatus3Or5(Transfer_GetWord31B0(slot))) {
+      ShowMenuStatusDetails(s, target_020bfc00);
       return 1;
     }
     pending = 1;
   }
-  if (!target_020264d8(slot) && target_020264ac(slot))
+  if (!IsTransferStateBReady(slot) && IsTransferStateAReady(slot))
     return 0;
-  if (second && (target_020267f0(slot) || target_02026714(slot))) {
-    target_02026800(slot);
-    target_02026724(slot);
+  if (second && (Transfer_GetByte31F7(slot) || Transfer_GetByte31E7(slot))) {
+    SetTransferFlag317E(slot);
+    SetTransferFlag314B(slot);
     if (pending)
-      target_02200164(s, second);
+      ShowMenuStatusDetails(s, second);
     else
-      target_02200344(s, second);
-    target_021fc004(s, 0, target_020bfc00);
+      OpenMenuActionDialog(s, second);
+    SetTransferPromptCallback(s, 0, target_020bfc00);
     return 1;
   }
   if (previous) {
-    target_02200344(s, second);
-    target_021fc004(s, 0, target_020bfc00);
+    OpenMenuActionDialog(s, second);
+    SetTransferPromptCallback(s, 0, target_020bfc00);
     return 1;
   }
   if (pending)
-    target_022003f0(s);
+    ClearTransferContextFlags(s);
   return 0;
 }

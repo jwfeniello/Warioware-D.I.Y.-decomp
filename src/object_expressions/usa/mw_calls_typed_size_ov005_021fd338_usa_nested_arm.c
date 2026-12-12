@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowTransferModeTilemap ov005_021fd338_usa_nested
+#define ReleaseTransferLists target_021fd420
+#define SetTransferWidgetAnimations target_022025a8
+#define SetControlVisibility target_0200ea20
+#define DrawTransferModeTilemap target_021fb9c4
+#define ShowTransferChoiceWidgets_021fd478 target_021fd478
+#define ResetTransferWidgets4At94AC target_021fdb18
+#define RefreshTransferPanelEntrySprites target_02201b00_a2906135866
+#define SetTransferPromptEnabled target_02201bec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,17 +41,17 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 typedef struct { u32 words[2]; } GameWords2;
-extern s32 target_021fd420(s32);
-extern s32 target_022025a8(s32, s32);
+extern s32 ReleaseTransferLists(s32);
+extern s32 SetTransferWidgetAnimations(s32, s32);
 extern u8 target_022055f8[];
-extern void target_0200ea20(void *, s32);
-extern void target_021fb9c4(void *);
-extern void target_021fd478(void *);
-extern void target_021fdb18(void *);
-extern void target_02201b00_a2906135866(void *, void *, GameWords2);
-extern void target_02201bec(void *, s32, s8);
+extern void SetControlVisibility(void *, s32);
+extern void DrawTransferModeTilemap(void *);
+extern void ShowTransferChoiceWidgets_021fd478(void *);
+extern void ResetTransferWidgets4At94AC(void *);
+extern void RefreshTransferPanelEntrySprites(void *, void *, GameWords2);
+extern void SetTransferPromptEnabled(void *, s32, s8);
 
-void ov005_021fd338_usa_nested(void * arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u8 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13) {
+void ShowTransferModeTilemap(void * arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u8 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13) {
     struct Node_94ac { u8 prefix[1104]; u8 value; };
 
     *(u32 *)((((u32)arg0) + 0x28e48)) = arg1;
@@ -57,16 +68,16 @@ void ov005_021fd338_usa_nested(void * arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
     *(u32 *)((((u32)arg0) + 0x28e74)) = arg12;
     *(u32 *)((((u32)arg0) + 0x28e78)) = arg13;
     *(u32 *)((((u32)arg0) + 0x28d50)) = 1;
-    target_021fb9c4((void *)(((u32)arg0)));
-    target_022025a8(((u32)arg0), 1);
-    target_021fdb18((void *)(((u32)arg0)));
-    target_0200ea20((void *)((((u32)arg0) + 0x93d4)), 1);
+    DrawTransferModeTilemap((void *)(((u32)arg0)));
+    SetTransferWidgetAnimations(((u32)arg0), 1);
+    ResetTransferWidgets4At94AC((void *)(((u32)arg0)));
+    SetControlVisibility((void *)((((u32)arg0) + 0x93d4)), 1);
     *(u8 *)((((u32)arg0) + 0x25a1)) = 1;
-    target_02201bec((void *)(((u32)arg0)), 1, (s8)(0));
+    SetTransferPromptEnabled((void *)(((u32)arg0)), 1, (s8)(0));
     GameWords2 value1 = *(GameWords2 *)(((u32)target_022055f8));
-    target_02201b00_a2906135866((void *)(((u32)arg0)), (void *)((((u32)((u8 *)((struct Node_94ac *)((u8 *)arg0 + 38060)) + 1104)))), value1);
+    RefreshTransferPanelEntrySprites((void *)(((u32)arg0)), (void *)((((u32)((u8 *)((struct Node_94ac *)((u8 *)arg0 + 38060)) + 1104)))), value1);
     u32 value2 = *(u32 *)((((u32)arg0) + 0x28e7c));
-    target_021fd420(value2);
-    target_021fd478((void *)(((u32)arg0)));
+    ReleaseTransferLists(value2);
+    ShowTransferChoiceWidgets_021fd478((void *)(((u32)arg0)));
 }
 

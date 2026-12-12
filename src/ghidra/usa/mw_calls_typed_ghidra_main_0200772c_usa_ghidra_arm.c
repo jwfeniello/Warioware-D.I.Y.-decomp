@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AcquireFileLockWait main_0200772c_usa_ghidra
+#define OS_IsThreadTerminated target_02093410
+#define OS_Sleep target_020936b0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,18 +56,18 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern s32 target_02093410();
-extern s32 target_020936b0();
+extern s32 OS_IsThreadTerminated();
+extern s32 OS_Sleep();
 
-void main_0200772c_usa_ghidra(undefined *arg0)
+void AcquireFileLockWait(undefined *arg0)
 
 {
   int iVar1;
   
   while ((arg0[0x10d1] != '\0' ||
-         ((*(int *)(arg0 + 0x78) != 0 && (iVar1 = target_02093410((int)(arg0 + 0xc)), iVar1 == 0)))))
+         ((*(int *)(arg0 + 0x78) != 0 && (iVar1 = OS_IsThreadTerminated((int)(arg0 + 0xc)), iVar1 == 0)))))
   {
-    target_020936b0(5);
+    OS_Sleep(5);
   }
   arg0[0x10d1] = 1;
   return;

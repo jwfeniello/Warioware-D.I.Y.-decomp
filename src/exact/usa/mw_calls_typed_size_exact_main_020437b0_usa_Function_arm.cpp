@@ -1,3 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateMenuTextScroll main_020437b0_usa_Function
+#define HandleResourceChunk1A target_0200b8a0
+#define GetInputStateByte810 target_020059d8
+#define PlaySoundEffect target_02005ba4
+#define ClampByteMax target_02043a90
+#define ReadMessageGlyph target_02042ebc
+#define ResetChildAndCounters target_02043d28
+#define ResetTextCursorRow target_02043d08
+#define DrawOrientedTaggedText target_0200bf04
+#define MeasureTextLine target_0200b678
+#define CopyTilesWithDefault target_01ff87cc
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -23,29 +36,29 @@ extern "C" {
 extern u8 target_020c97d8[];
 extern u8 target_020c975c[];
 extern u8 target_021a0a38[];
-int target_020059d8(void *);
-void target_02005ba4(void *, int);
+int GetInputStateByte810(void *);
+void PlaySoundEffect(void *, int);
 void target_02043b68(void *, int);
-void target_02043a90(void *, int);
-int target_02042ebc(void *, s8 *, void *, ParseState *, void *);
-void target_0200b8a0();
-void target_02043d28(void *);
-void target_02043d08(void *);
-void target_0200bf04(void *, int, int, int, s8 *, void *, int);
-int target_0200b678(void *, int, s8 *, int);
-void target_01ff87cc(void *, int, int);
+void ClampByteMax(void *, int);
+int ReadMessageGlyph(void *, s8 *, void *, ParseState *, void *);
+void HandleResourceChunk1A();
+void ResetChildAndCounters(void *);
+void ResetTextCursorRow(void *);
+void DrawOrientedTaggedText(void *, int, int, int, s8 *, void *, int);
+int MeasureTextLine(void *, int, s8 *, int);
+void CopyTilesWithDefault(void *, int, int);
 
-void main_020437b0_usa_Function(u8 *obj) {
+void UpdateMenuTextScroll(u8 *obj) {
   int lim = 0x17;
   if (U8(obj, 0xcd) != 0)
     lim = 0x1e;
   if (FL(obj).busy)
     return;
-  if (target_020059d8(target_020c97d8) != 0 || (*(u32 *)(target_020c975c + 4) & 1)) {
+  if (GetInputStateByte810(target_020c97d8) != 0 || (*(u32 *)(target_020c975c + 4) & 1)) {
     if (!FL(obj).paused) {
       FL(obj).skip = 1;
     } else {
-      target_02005ba4(obj + 0xd0, 0x19);
+      PlaySoundEffect(obj + 0xd0, 0x19);
       FL(obj).paused = 0;
     }
   }
@@ -68,7 +81,7 @@ void main_020437b0_usa_Function(u8 *obj) {
     int c5 = U8(obj, 0xc5);
     if (c5 < lim - 2) {
       U8(obj, 0xc5) = c5 + 4;
-      target_02043a90(obj + 0xc5, (u8)(lim - 2));
+      ClampByteMax(obj + 0xc5, (u8)(lim - 2));
       target_02043b68(obj, U8(obj, 0xc5));
       return;
     }
@@ -87,10 +100,10 @@ void main_020437b0_usa_Function(u8 *obj) {
     do {
       st.code = 0xffff;
       st.more = 0;
-      S32(obj, 0xb8) += target_02042ebc(cur, buf, obj + 0xc6, &st, (void *)target_0200b8a0);
+      S32(obj, 0xb8) += ReadMessageGlyph(cur, buf, obj + 0xc6, &st, (void *)HandleResourceChunk1A);
       switch (st.code) {
       case 0:
-        target_02043d28(obj);
+        ResetChildAndCounters(obj);
         break;
       case 1:
         FL(obj).paused = 1;
@@ -108,13 +121,13 @@ void main_020437b0_usa_Function(u8 *obj) {
       return;
     }
     if (buf[0] == 10)
-      target_02043d08(obj);
+      ResetTextCursorRow(obj);
     if (S16(obj, 0xca) >= 0x14)
       return;
-    target_0200bf04(obj + 0x54, S16(obj, 0xc8) + 2, S16(obj, 0xca), U8(obj, 0xc6), buf,
-                    (void *)target_0200b8a0, 0);
-    S16(obj, 0xc8) += target_0200b678(target_021a0a38, 2, buf, 0);
-    target_01ff87cc(obj, 0x26, 0x200);
+    DrawOrientedTaggedText(obj + 0x54, S16(obj, 0xc8) + 2, S16(obj, 0xca), U8(obj, 0xc6), buf,
+                    (void *)HandleResourceChunk1A, 0);
+    S16(obj, 0xc8) += MeasureTextLine(target_021a0a38, 2, buf, 0);
+    CopyTilesWithDefault(obj, 0x26, 0x200);
     S32(obj, 0xc0) = U8(obj, 0xc4);
   } else {
     int c5 = U8(obj, 0xc5);

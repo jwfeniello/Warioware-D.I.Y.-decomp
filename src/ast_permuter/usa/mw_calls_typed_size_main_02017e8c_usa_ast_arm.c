@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceSampleRingBuffer main_02017e8c_usa_ast
+#define PushRingBufferByte target_02017ef0
+#define EstimateMode target_020180a4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,18 +34,18 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-u8 target_020180a4();
-void target_02017ef0();
+u8 EstimateMode();
+void PushRingBufferByte();
 
 
-void main_02017e8c_usa_ast(void *arg0)
+void AdvanceSampleRingBuffer(void *arg0)
 {
   u8 *new_var;
   u8 temp_r0;
   s8 temp_r0_2;
-  target_02017ef0(arg0 + 0xC);
-  temp_r0 = target_020180a4(arg0, 8U);
-  target_02017ef0(arg0 + 0x34, temp_r0);
+  PushRingBufferByte(arg0 + 0xC);
+  temp_r0 = EstimateMode(arg0, 8U);
+  PushRingBufferByte(arg0 + 0x34, temp_r0);
   *((s32 *) (((u8 *) arg0) + 4)) = (s32) ((*((s32 *) (((u8 *) arg0) + 4))) + 1);
   new_var = (u8 *) arg0;
   ;

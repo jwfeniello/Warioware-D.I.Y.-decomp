@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LookupMappedPair main_02023050_usa_LookupMappedPair
+/* NAMES END */
 struct Pair {
   int first, second;
 };
@@ -13,7 +16,7 @@ extern Map target_020b7a3c;
 extern Pair target_020bfc00;
 }
 
-extern "C" Pair main_02023050_usa_LookupMappedPair(void *, int x, int y) {
+extern "C" Pair LookupMappedPair(void *, int x, int y) {
   Map map = target_020b7a3c;
   for (unsigned i = 0; i < 4; ++i) {
     if (x == map.entries[i].x && y == map.entries[i].y) {

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshMenuSlotVisibility ov002_021e72a0_usa_field_access
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,9 +36,9 @@ extern s32 target_021a2c04;
 extern s32 target_021a2c60;
 extern s32 target_021a2c7c;
 extern s32 target_021a2cc4;
-u32 target_0200ea20();
+u32 SetControlVisibility();
 
-void ov002_021e72a0_usa_field_access(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
+void RefreshMenuSlotVisibility(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     struct {
         s32 sp10;
         s32 sp14;
@@ -49,7 +53,7 @@ void ov002_021e72a0_usa_field_access(void *arg0, s32 arg1, u32 arg2, s32 arg3) {
     frame.sp10 = M2C_FIELD(&target_021ed24c, s32 *, 0x4C);
     frame.sp14 = M2C_FIELD(&target_021ed24c, s32 *, 0x50);
     M2C_FIELD(arg0, u8 *, 0x21AC6) = arg2;
-    target_0200ea20(arg0 + 0x2165C, M2C_FIELD(arg0, u8 *, 0x21AC6));
+    SetControlVisibility(arg0 + 0x2165C, M2C_FIELD(arg0, u8 *, 0x21AC6));
     if ((target_021a2be0 == 0) && (target_021a2c60 != 2)) {
         var_r2 = 1;
     } else {

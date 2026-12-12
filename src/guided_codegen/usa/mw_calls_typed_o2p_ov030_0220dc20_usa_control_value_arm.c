@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopyAsm target_020956d8
+#define strncmp target_020ab684
+#define SearchAround target_0220e254
+#define SearchDifferentChannel target_0220e340
+#define SearchStealth target_0220e468
+#define RestartSearch target_0220e124
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +40,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 M2C_UNK target_0207a9a8();
 M2C_UNK target_02084f54();
-M2C_UNK target_020956d8();
+M2C_UNK MemCopyAsm();
 M2C_UNK target_0220ca8c();
 extern M2C_UNK target_0220d1d0;
 extern M2C_UNK target_0224bc24;
@@ -43,20 +51,20 @@ extern M2C_UNK target_0224f1c0;
 extern s32 target_0220dae0();
 extern s32 target_0220e2f8();
 s32 target_02084c60();
-s32 target_020ab684();
+s32 strncmp();
 s32 target_0220cb6c();
 s32 target_0220eba8();
 u32 target_020856c0();
 u8 target_0220ca70();
 u8 target_0220e204();
-u8 target_0220e254();
-u8 target_0220e340();
-u8 target_0220e468();
+u8 SearchAround();
+u8 SearchDifferentChannel();
+u8 SearchStealth();
 u8 target_0220e64c();
 u8 target_0220e710();
 void * target_0220c9b8();
 void * target_0220dd0c();
-void target_0220e124();
+void RestartSearch();
 
 s32 ov030_0220dc20_usa_control_value(void *arg0) {
     u32 temp_r0;
@@ -74,7 +82,7 @@ s32 ov030_0220dc20_usa_control_value(void *arg0) {
     if ((temp_r0 != 0) && (temp_r0 != 4)) {
 
     } else {
-        target_020956d8(&target_0224f1c0, var_r5 + 4, 8);
+        MemCopyAsm(&target_0224f1c0, var_r5 + 4, 8);
         M2C_FIELD(var_r5, s8 *, 3) = 8;
         M2C_FIELD(var_r5, s8 *, 1) = 6;
         var_r4 = (u8) (var_r4 + 1);
@@ -84,7 +92,7 @@ s32 ov030_0220dc20_usa_control_value(void *arg0) {
     if ((temp_r0_2 != 0) && (temp_r0_2 != 7)) {
 
     } else {
-        target_020956d8(&target_0224bc24, var_r5 + 4, 8);
+        MemCopyAsm(&target_0224bc24, var_r5 + 4, 8);
         M2C_FIELD(var_r5, s8 *, 3) = 8;
         M2C_FIELD(var_r5, s8 *, 1) = 9;
         var_r4 = (u8) (var_r4 + 1);
@@ -94,7 +102,7 @@ s32 ov030_0220dc20_usa_control_value(void *arg0) {
     if ((temp_r0_3 != 0) && (temp_r0_3 != 8)) {
 
     } else {
-        target_020956d8(&target_0224bc34, var_r5 + 4, 0xB);
+        MemCopyAsm(&target_0224bc34, var_r5 + 4, 0xB);
         M2C_FIELD(var_r5, s8 *, 3) = 0xB;
         M2C_FIELD(var_r5, s8 *, 1) = 0xA;
         var_r4 = (u8) (var_r4 + 1);

@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetFallingSceneParticle ov011_021e25f4_usa_ResetFallingSceneParticle
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define SetSpriteAnimationIndex target_0200aa2c
+/* NAMES END */
 typedef unsigned char u8;
 struct Particle {
   int x, y, dx, dy;
@@ -15,22 +20,22 @@ struct Sprites {
 };
 extern "C" {
 extern u8 target_01ffe200[];
-int target_01ff80b4(u8 *, int, int);
-void target_0200aa2c(u8 *, short), target_021e25f4(u8 *, int);
+int RandomRangeInclusive_01ff80b4(u8 *, int, int);
+void SetSpriteAnimationIndex(u8 *, short), target_021e25f4(u8 *, int);
 }
 
-extern "C" void ov011_021e25f4_usa_ResetFallingSceneParticle(u8 *s, int i) {
+extern "C" void ResetFallingSceneParticle(u8 *s, int i) {
   ((Field *)s)->items[i].x =
-      target_01ff80b4(target_01ffe200, 8 * 4096, 248 * 4096);
+      RandomRangeInclusive_01ff80b4(target_01ffe200, 8 * 4096, 248 * 4096);
   ((Field *)s)->items[i].y = -8 * 4096;
-  int speed = target_01ff80b4(target_01ffe200, 4096, 5 * 4096);
+  int speed = RandomRangeInclusive_01ff80b4(target_01ffe200, 4096, 5 * 4096);
   ((Field *)s)->items[i].dx = 0;
   ((Field *)s)->items[i].dy = speed;
-  int pattern = target_01ff80b4(target_01ffe200, 0, 1);
+  int pattern = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 1);
   if (speed > 3 * 4096)
-    target_0200aa2c(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 71);
+    SetSpriteAnimationIndex(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 71);
   else if (speed > 2 * 4096)
-    target_0200aa2c(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 70);
+    SetSpriteAnimationIndex(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 70);
   else
-    target_0200aa2c(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 69);
+    SetSpriteAnimationIndex(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 69);
 }

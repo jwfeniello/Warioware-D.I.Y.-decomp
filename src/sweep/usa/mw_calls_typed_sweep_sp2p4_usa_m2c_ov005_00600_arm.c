@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowTransferErrorIndicator ov005_021fb020_usa_m2c_sweep_sp2p4_byte
+#define PlaySoundEffectAlt target_02005bb0
+#define SetWidgetSpritePriority target_0200a90c
+#define SetSpriteAnimationIndex target_0200aa2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,11 +24,11 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_02005bb0();
- target_0200a90c();
- target_0200aa2c();
+ PlaySoundEffectAlt();
+ SetWidgetSpritePriority();
+ SetSpriteAnimationIndex();
 
-void ov005_021fb020_usa_m2c_sweep_sp2p4_byte(void *arg0) {
+void ShowTransferErrorIndicator(void *arg0) {
     void *temp_r4;
 
     if (M2C_FIELD(arg0, u8 *, 0x2620) == 0) {
@@ -32,9 +38,9 @@ void ov005_021fb020_usa_m2c_sweep_sp2p4_byte(void *arg0) {
     temp_r4 = ((void *)arg0) + 0x2F0C;
     if (((u32) (M2C_FIELD(temp_r4, u8 *, 0x20) << 0x1C) >> 0x1F) != 0) {
         M2C_FIELD(temp_r4, u8 *, 0xDF) = (u8) ((M2C_FIELD(temp_r4, u8 *, 0xDF) & ~1) | 1);
-        target_0200aa2c(((void *)temp_r4) + 0xC8, 0x3F);
-        target_0200a90c(((void *)temp_r4) + 0xC8);
+        SetSpriteAnimationIndex(((void *)temp_r4) + 0xC8, 0x3F);
+        SetWidgetSpritePriority(((void *)temp_r4) + 0xC8);
     }
-    target_02005bb0(((void *)arg0) + 0x4BB88, 0xF);
+    PlaySoundEffectAlt(((void *)arg0) + 0x4BB88, 0xF);
 }
 

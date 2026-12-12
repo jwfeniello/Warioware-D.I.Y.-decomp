@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadCuedSpriteTrackTiles ov025_021ef734_usa_typed_bounded_dwarf
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadSceneBackgroundCharData target_02008a28
+#define LoadTileResourceAt target_02008fac
+#define LoadPaletteFromBuffer target_02007b0c
+#define CopyTilemapRectangle target_0200906c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,9 +53,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02007eb0();
-extern int target_02008a28();
-extern int target_02008fac();
+extern int GetSpriteShapeSizeIndex();
+extern int LoadSceneBackgroundCharData();
+extern int LoadTileResourceAt();
 extern u8 target_021a0a6c[];
 extern u8 target_021a0ae4[];
 extern u8 target_021a0af8[];
@@ -55,23 +63,23 @@ extern u8 target_021a0b34[];
 extern u8 target_021a0b48[];
 extern u8 target_021f098c[];
 extern u8 target_021f0e10[];
-extern unsigned int target_02007b0c();
-extern void target_0200906c();
+extern unsigned int LoadPaletteFromBuffer();
+extern void CopyTilemapRectangle();
 
-void  ov025_021ef734_usa_typed_bounded_dwarf(int a1)
+void  LoadCuedSpriteTrackTiles(int a1)
 {
   int v2; 
   int v3; 
 
-  v2 = target_02007eb0(20);
-  target_02007b0c((char *)((void *)target_021a0a6c) + 12 * v2, ((void *)target_021f098c), 0);
-  v3 = target_02007eb0(36);
-  target_02007b0c((char *)((void *)target_021a0a6c) + 12 * v3, ((void *)target_021f098c), 0);
-  target_02008a28(53, ((void *)target_021f0e10), 0, 1);
-  target_0200906c(((void *)target_021a0ae4), 0, 0, 0x40u, 0x18u, (void *)(a1 + 272372), 0, 0);
-  target_0200906c(((void *)target_021a0b34), 0, 0, 0x40u, 0x18u, (void *)(a1 + 272392), 0, 0);
-  target_02008a28(54, ((void *)target_021f0e10), 0, 1);
-  target_02008fac((int)((void *)target_021a0af8), 0, a1 + 272332);
-  target_02008fac((int)((void *)target_021a0b48), 0, a1 + 272352);
+  v2 = GetSpriteShapeSizeIndex(20);
+  LoadPaletteFromBuffer((char *)((void *)target_021a0a6c) + 12 * v2, ((void *)target_021f098c), 0);
+  v3 = GetSpriteShapeSizeIndex(36);
+  LoadPaletteFromBuffer((char *)((void *)target_021a0a6c) + 12 * v3, ((void *)target_021f098c), 0);
+  LoadSceneBackgroundCharData(53, ((void *)target_021f0e10), 0, 1);
+  CopyTilemapRectangle(((void *)target_021a0ae4), 0, 0, 0x40u, 0x18u, (void *)(a1 + 272372), 0, 0);
+  CopyTilemapRectangle(((void *)target_021a0b34), 0, 0, 0x40u, 0x18u, (void *)(a1 + 272392), 0, 0);
+  LoadSceneBackgroundCharData(54, ((void *)target_021f0e10), 0, 1);
+  LoadTileResourceAt((int)((void *)target_021a0af8), 0, a1 + 272332);
+  LoadTileResourceAt((int)((void *)target_021a0b48), 0, a1 + 272352);
 }
 

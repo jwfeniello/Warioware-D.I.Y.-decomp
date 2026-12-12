@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectEntryAndPlaySound ov009_021dff60_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define PlaySoundEffect target_02005ba4
+#define PlaySoundEffectAlt target_02005bb0
+#define SetEntryAnimation target_02011960
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,21 +44,21 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-void target_02005ba4(void *, s32);
-void target_02005bb0(void *, s32);
-void target_02011960(void *, s32, s32);
+void PlaySoundEffect(void *, s32);
+void PlaySoundEffectAlt(void *, s32);
+void SetEntryAnimation(void *, s32, s32);
 
-void ov009_021dff60_usa_m2c_consensus_sweep_sp2p4_aggregate_s(s32 arg0, void *arg1) {
+void SelectEntryAndPlaySound(s32 arg0, void *arg1) {
     s32 var_r4;
 
     var_r4 = 1;
     M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     do {
-        target_02011960((void *) ((var_r4 * 0x170) + (arg0 + 0xD4C8)), 0, 0);
+        SetEntryAnimation((void *) ((var_r4 * 0x170) + (arg0 + 0xD4C8)), 0, 0);
         var_r4 += 1;
     } while (var_r4 <= 9);
-    target_02005bb0(arg0 + 0x120, 8);
-    target_02005ba4(arg0 + 0x120, 0x2D);
+    PlaySoundEffectAlt(arg0 + 0x120, 8);
+    PlaySoundEffect(arg0 + 0x120, 0x2D);
 }
 

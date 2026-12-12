@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplyUnlockRewards main_020296a8_usa_ApplyUnlockRewards
+/* NAMES END */
 // Advances every unlock at stage 1 or 2 by two stages. An unlock tied to a
 // reward bank also grants a random unowned reward of that bank (18 rewards
 // per bank, group 1), stamps the day, and advances two more stages.
@@ -19,7 +22,7 @@ u16 GetLatestDate();
 
 #define REWARDS_PER_BANK 18
 
-extern "C" int main_020296a8_usa_ApplyUnlockRewards(SaveRecord *save) {
+extern "C" int ApplyUnlockRewards(SaveRecord *save) {
   int changed = 0;
   for (int i = 0; i < 120; ++i) {
     u8 stage = save->unlockStage[i];

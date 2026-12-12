@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectFramePickerObject ov017_021ec058_usa_m2c_records_interproc_sweep_sp2p4_natural_o2p
+#define GetObjectAnimationByte16 target_02031458
+#define PlaySoundEffect target_02005ba4
+#define SetAnimationActive target_0200ee2c
+#define MoveSpriteToObjectPos target_0200f144
+#define RefreshGraphicsFramePreviews target_021f489c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +37,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u8 padding_28[4];
@@ -45,7 +53,7 @@ struct Data_func_0200ee2c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200f144_arg0 {
+struct Data_MoveSpriteToObjectPos_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -55,7 +63,7 @@ struct Data_func_0200f144_arg0 {
     u8 padding_3c[12];
     u32 field_48;
 };
-struct Data_func_0200f144_arg1 {
+struct Data_MoveSpriteToObjectPos_arg1 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -140,27 +148,27 @@ struct Data_func_ov017_021f489c_arg0 {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_021cad24;
 extern s32 target_021a2bcc;
-s32 target_02031458(s32, s32, s32);
-void target_02005ba4(void *, s32);
-void target_0200ee2c(struct Data_func_0200ee2c_arg0 *, s32);
-void target_0200f144(struct Data_func_0200f144_arg0 *, struct Data_func_0200f144_arg1 *, u16, s32);
-void target_021f489c(struct Data_func_ov017_021f489c_arg0 *, s32);
+s32 GetObjectAnimationByte16(s32, s32, s32);
+void PlaySoundEffect(void *, s32);
+void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void MoveSpriteToObjectPos(struct Data_MoveSpriteToObjectPos_arg0 *, struct Data_MoveSpriteToObjectPos_arg1 *, u16, s32);
+void RefreshGraphicsFramePreviews(struct Data_func_ov017_021f489c_arg0 *, s32);
 
-void ov017_021ec058_usa_m2c_records_interproc_sweep_sp2p4_natural_o2p(struct Data_func_ov017_021ec058_arg0 *arg0, struct Data_func_ov017_021ec058_arg1 *arg1) {
+void SelectFramePickerObject(struct Data_func_ov017_021ec058_arg0 *arg0, struct Data_func_ov017_021ec058_arg1 *arg1) {
     s32 temp_r4;
     s32 var_r8;
 
     temp_r4 = arg1->field_bc - 0x14;
-    if ((target_02031458(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, temp_r4) != 0) && (arg0->field_1cdbc != temp_r4)) {
+    if ((GetObjectAnimationByte16(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, temp_r4) != 0) && (arg0->field_1cdbc != temp_r4)) {
         arg0->field_1cdbc = (u32) temp_r4;
-        target_0200f144((struct Data_func_0200f144_arg0 *) (&arg0->padding_0[0x8F0] + 0x17000), (struct Data_func_0200f144_arg1 *) arg1, 8U, 4);
+        MoveSpriteToObjectPos((struct Data_MoveSpriteToObjectPos_arg0 *) (&arg0->padding_0[0x8F0] + 0x17000), (struct Data_MoveSpriteToObjectPos_arg1 *) arg1, 8U, 4);
         var_r8 = 0;
         do {
-            target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (((var_r8 + 0x23) * 0x170) + (s32) (&arg0->padding_0[0xAF0] + 0x14000)), 0);
+            SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (((var_r8 + 0x23) * 0x170) + (s32) (&arg0->padding_0[0xAF0] + 0x14000)), 0);
             var_r8 += 1;
         } while (var_r8 < 2);
-        target_021f489c((struct Data_func_ov017_021f489c_arg0 *) arg0, 0);
-        target_02005ba4(&arg0->padding_0[0x364] + 0x2800, 0xE);
+        RefreshGraphicsFramePreviews((struct Data_func_ov017_021f489c_arg0 *) arg0, 0);
+        PlaySoundEffect(&arg0->padding_0[0x364] + 0x2800, 0xE);
     }
 }
 

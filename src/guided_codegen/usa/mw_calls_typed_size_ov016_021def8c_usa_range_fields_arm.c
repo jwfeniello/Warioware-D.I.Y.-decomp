@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SceneViewToggleHandler ov016_021def8c_usa_range_fields
+#define ShowControlWithParams target_02012198
+#define SetWidgetSpriteAnimation target_021e2834
+#define InitSceneSelectionScreen target_021e2f24
+#define LoadSceneRecordSelections target_021e0464
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,25 +37,25 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_02012198();
-M2C_UNK target_021e2834();
-M2C_UNK target_021e2f24();
+M2C_UNK ShowControlWithParams();
+M2C_UNK SetWidgetSpriteAnimation();
+M2C_UNK InitSceneSelectionScreen();
 extern M2C_UNK target_020bfc00;
 extern s32 target_021a2c24;
 extern s32 target_021a2ca0;
 void target_021df020();
-void target_021e0464();
+void LoadSceneRecordSelections();
 
-void ov016_021def8c_usa_range_fields(s8 *arg0) {
+void SceneViewToggleHandler(s8 *arg0) {
     s32 var_z;
 
-    target_021e0464();
+    LoadSceneRecordSelections();
     if ((target_021a2c24 == 2) && (target_021a2ca0 == 0)) {
-        target_021e2834(arg0, 0);
+        SetWidgetSpriteAnimation(arg0, 0);
         return;
     }
     target_021df020(arg0);
-    target_021e2f24(arg0, 0U);
-    target_02012198(arg0 + 0xC2D4, 1, 0x10, 1, 1);
+    InitSceneSelectionScreen(arg0, 0U);
+    ShowControlWithParams(arg0 + 0xC2D4, 1, 0x10, 1, 1);
 struct Pair {s32 x,y;};*(struct Pair *)(arg0+0xC388)=*(const struct Pair *)&target_020bfc00;
 }

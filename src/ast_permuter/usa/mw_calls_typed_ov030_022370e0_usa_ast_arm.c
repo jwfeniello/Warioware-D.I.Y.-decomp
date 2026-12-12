@@ -1,4 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GX_VBlankIntr target_0208fd10
+#define GetGlobalU16_021d49b4 target_020945dc
+#define GetGlobalU16_021d49c4 target_020947d0
+#define HaltForever target_02094ec0
+#define memcmp target_020a8d1c
+#define DoNothing_0208fbc0 target_0208fbc0
+#define DisableDisplayCaptureMode target_0208fd44
+#define DC_InvalidateRange target_02093df0
+#define MemFill32_0209561c target_0209561c
+#define MemCopyAsm target_020956d8
+#define InitFileSystemOnce target_02098a70
+#define TP_Init target_0209a95c
+#define InitPxiSubsystemOnce target_0209c4ac
+#define DisplaySetupRow target_0222d038
+#define InitTaskPools target_02244974
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -47,12 +64,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern int target_0208f7e8();
 extern int target_0208f824();
-extern int target_0208fd10();
-extern int target_020945dc();
-extern int target_020947d0();
-extern int target_02094ec0();
+extern int GX_VBlankIntr();
+extern int GetGlobalU16_021d49b4();
+extern int GetGlobalU16_021d49c4();
+extern int HaltForever();
 extern int target_0209ec90();
-extern int target_020a8d1c();
+extern int memcmp();
 extern int target_0220c4a8();
 extern int target_0220c578();
 extern int target_02214714();
@@ -108,21 +125,21 @@ extern u8 target_022557a4[];
 extern u8 target_022557a8[];
 extern void * target_022427d8();
 extern void * target_022438b4();
-extern void target_0208fbc0();
-extern void target_0208fd44();
-extern void target_02093df0();
-extern void target_0209561c();
-extern void target_020956d8();
-extern void target_02098a70();
-extern void target_0209a95c();
-extern void target_0209c4ac();
+extern void DoNothing_0208fbc0();
+extern void DisableDisplayCaptureMode();
+extern void DC_InvalidateRange();
+extern void MemFill32_0209561c();
+extern void MemCopyAsm();
+extern void InitFileSystemOnce();
+extern void TP_Init();
+extern void InitPxiSubsystemOnce();
 extern void target_02229838();
 extern void target_0222a0a8();
 extern void target_0222a254();
 extern void target_0222a4a4();
 extern void target_0222b3a8();
 extern void target_0222ce50();
-extern void target_0222d038();
+extern void DisplaySetupRow();
 extern void target_0222de28();
 extern void target_02232dc4();
 extern void target_02232f3c();
@@ -150,7 +167,7 @@ extern void target_022438d8();
 extern void target_02243958();
 extern void target_022440e8();
 extern void target_02244710();
-extern void target_02244974();
+extern void InitTaskPools();
 extern void target_02244c20();
 extern void target_02244c28();
 

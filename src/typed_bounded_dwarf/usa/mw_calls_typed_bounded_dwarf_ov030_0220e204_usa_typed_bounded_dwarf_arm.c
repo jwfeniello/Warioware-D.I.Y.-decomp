@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OS_GetTick target_02094654
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -47,14 +50,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern u8 target_020ba8c8[];
 extern u8 target_020ba8d0[];
-extern unsigned long long target_02094654();
+extern unsigned long long OS_GetTick();
 extern void target_0220e770();
 
 unsigned char  ov030_0220e204_usa_typed_bounded_dwarf(void *a1)
 {
-  *((unsigned long long *)a1 + 406) = target_02094654();
+  *((unsigned long long *)a1 + 406) = OS_GetTick();
   *((u8 *)a1 + 3345) = 0;
-  *((unsigned long long *)a1 + 406) = target_02094654();
+  *((unsigned long long *)a1 + 406) = OS_GetTick();
   target_0220e770(
     (unsigned char *)((void *)target_020ba8c8),
     (int)((void *)target_020ba8d0),

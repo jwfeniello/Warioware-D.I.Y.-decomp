@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSpriteIfActive main_02009ecc_usa_typed
+#define UpdateNodeIfChanged target_02089b1c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,11 +37,11 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02089b1c();
+extern int UpdateNodeIfChanged();
 
-void  main_02009ecc_usa_typed(void *a1, int a2)
+void  UpdateSpriteIfActive(void *a1, int a2)
 {
   if ( *((u32 *)a1 + 7) != 0 )
-    target_02089b1c((int)a1 + 32, a2);
+    UpdateNodeIfChanged((int)a1 + 32, a2);
 }
 

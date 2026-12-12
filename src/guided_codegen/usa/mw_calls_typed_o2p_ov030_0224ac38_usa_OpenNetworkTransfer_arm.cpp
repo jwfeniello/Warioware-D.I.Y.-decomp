@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenNetworkTransfer ov030_0224ac38_usa_OpenNetworkTransfer
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern void *target_022568b0;
@@ -9,7 +12,7 @@ int target_0224b160(int *), target_02076704(void *, int, u8 *),
     target_02222b50(u8 *, u8 *, int, int, void (*)(), int);
 }
 
-extern "C" int ov030_0224ac38_usa_OpenNetworkTransfer(int id, u8 *buffer,
+extern "C" int OpenNetworkTransfer(int id, u8 *buffer,
                                                       int length, int arg,
                                                       int param) {
   u8 tmp[128];

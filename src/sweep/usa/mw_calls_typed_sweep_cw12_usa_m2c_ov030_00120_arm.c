@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Strlen_020ab40c target_020ab40c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -26,7 +29,7 @@ extern s8 target_0224f504;
 extern s8 target_0224f508;
 s32 target_02211ae8();
 s8 * target_020ab7b4();
-u32 target_020ab40c();
+u32 Strlen_020ab40c();
 
 s32 ov030_022112dc_usa_m2c_sweep_cw12_natural(s8 *arg0) {
     s8 sp0;
@@ -35,7 +38,7 @@ s32 ov030_022112dc_usa_m2c_sweep_cw12_natural(s8 *arg0) {
     if (target_02211ae8(arg0, &target_0224f4e8, &target_0224f4f4) != 0) {
         return 1;
     }
-    temp_r0 = target_020ab40c(target_020ab7b4(M2C_FIELD(arg0, s8 **, 0x19F8), &target_0224f4fc) + 4);
+    temp_r0 = Strlen_020ab40c(target_020ab7b4(M2C_FIELD(arg0, s8 **, 0x19F8), &target_0224f4fc) + 4);
     if (temp_r0 != 0) {
         target_02092cfc(&sp0, 7, &target_0224f504, temp_r0);
         if (target_02211ae8(arg0, &target_0224f508, &sp0) != 0) {

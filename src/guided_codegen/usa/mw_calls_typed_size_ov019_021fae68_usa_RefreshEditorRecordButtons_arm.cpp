@@ -1,3 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshEditorRecordButtons ov019_021fae68_usa_RefreshEditorRecordButtons
+#define SetAnimationActive target_0200ee2c
+#define IsEditorFeatureUnlocked_ObjectRuleBits target_02206530
+#define IsEditorFeatureUnlocked_RuleValue target_022065a0
+#define SetEntryAnimation target_02011960
+#define CountActiveRuleEntries_0202dde8 target_0202dde8
+#define CountActiveRuleEntries target_0202de40
+#define IsCurrentEditorCellType target_02206328
+#define IsNextRuleSlotIndex target_02206380
+#define IsEditorRuleValueTwo target_02206610
+#define IsEditorRuleConditionSet target_02206654
+/* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
 struct RecordPanel {
@@ -9,18 +22,18 @@ struct RecordPanel {
 extern "C" {
 extern u8 target_021cad24[];
 extern int target_021a2c24;
-void target_02011960(u8 *, int, int), target_0200ee2c(u8 *, int);
-int target_0202dde8(u8 *), target_0202de40(u8 *), target_02206328(u8 *, int),
-    target_02206380(u8 *, int), target_02206530(u8 *, int, int, int),
-    target_02206610(u8 *, int, int, int), target_022065a0(u8 *, int, int, int),
-    target_02206654(u8 *, int, int, int);
+void SetEntryAnimation(u8 *, int, int), SetAnimationActive(u8 *, int);
+int CountActiveRuleEntries_0202dde8(u8 *), CountActiveRuleEntries(u8 *), IsCurrentEditorCellType(u8 *, int),
+    IsNextRuleSlotIndex(u8 *, int), IsEditorFeatureUnlocked_ObjectRuleBits(u8 *, int, int, int),
+    IsEditorRuleValueTwo(u8 *, int, int, int), IsEditorFeatureUnlocked_RuleValue(u8 *, int, int, int),
+    IsEditorRuleConditionSet(u8 *, int, int, int);
 }
 struct FullRecordPanel {
   u8 prefix[0x2b000];
   RecordPanel state;
 };
 
-extern "C" void ov019_021fae68_usa_RefreshEditorRecordButtons(u8 *editor) {
+extern "C" void RefreshEditorRecordButtons(u8 *editor) {
   s32 canMoveActionForward;
   s32 canMoveActionBack;
   s32 enableActionOption;
@@ -35,45 +48,45 @@ extern "C" void ov019_021fae68_usa_RefreshEditorRecordButtons(u8 *editor) {
   objectRecords = (((RecordPanel *)(editor + 0x2b000))->object * 0x2D0) +
                   (*(u8 **)(target_021cad24 + 0xb2c) + 0xBB89);
   slotOffset = objectRecords + ((RecordPanel *)(editor + 0x2b000))->slot * 0x78;
-  target_02011960((editor + 0x4618), 0, 0);
+  SetEntryAnimation((editor + 0x4618), 0, 0);
   if ((s32)((RecordPanel *)(editor + 0x2b000))->action < 6) {
-    if (target_02206328(editor, ((RecordPanel *)(editor + 0x2b000))->action) !=
+    if (IsCurrentEditorCellType(editor, ((RecordPanel *)(editor + 0x2b000))->action) !=
         0) {
-      target_0200ee2c((editor + 0x3368), 0);
-      target_0200ee2c((editor + 0x3648), 1);
-      target_0200ee2c((editor + 0x4618), 0);
-      target_0200ee2c((editor + 0x4788), 0);
-      target_0200ee2c((editor + 0x48f8), 0);
-      target_0200ee2c((editor + 0x4a68), 0);
+      SetAnimationActive((editor + 0x3368), 0);
+      SetAnimationActive((editor + 0x3648), 1);
+      SetAnimationActive((editor + 0x4618), 0);
+      SetAnimationActive((editor + 0x4788), 0);
+      SetAnimationActive((editor + 0x48f8), 0);
+      SetAnimationActive((editor + 0x4a68), 0);
     } else {
-      if (target_02206530(editor, ((RecordPanel *)(editor + 0x2b000))->object,
+      if (IsEditorFeatureUnlocked_ObjectRuleBits(editor, ((RecordPanel *)(editor + 0x2b000))->object,
                           ((RecordPanel *)(editor + 0x2b000))->slot,
                           ((RecordPanel *)(editor + 0x2b000))->action) == 0) {
         enableFirst = 1;
       } else {
         enableFirst = 0;
       }
-      target_0200ee2c((editor + 0x3368), enableFirst);
-      target_0200ee2c(
+      SetAnimationActive((editor + 0x3368), enableFirst);
+      SetAnimationActive(
           (editor + 0x34d8),
-          target_02206530(editor, ((RecordPanel *)(editor + 0x2b000))->object,
+          IsEditorFeatureUnlocked_ObjectRuleBits(editor, ((RecordPanel *)(editor + 0x2b000))->object,
                           ((RecordPanel *)(editor + 0x2b000))->slot,
                           ((RecordPanel *)(editor + 0x2b000))->action));
-      target_0200ee2c((editor + 0x3648), 0);
-      if ((target_02206610(editor, ((RecordPanel *)(editor + 0x2b000))->object,
+      SetAnimationActive((editor + 0x3648), 0);
+      if ((IsEditorRuleValueTwo(editor, ((RecordPanel *)(editor + 0x2b000))->object,
                            ((RecordPanel *)(editor + 0x2b000))->slot,
                            ((RecordPanel *)(editor + 0x2b000))->action) != 0) ||
-          ((target_02206530(editor, ((RecordPanel *)(editor + 0x2b000))->object,
+          ((IsEditorFeatureUnlocked_ObjectRuleBits(editor, ((RecordPanel *)(editor + 0x2b000))->object,
                             ((RecordPanel *)(editor + 0x2b000))->slot,
                             ((RecordPanel *)(editor + 0x2b000))->action) ==
             0) &&
-           (target_021a2c24 != 4) && (target_0202dde8(slotOffset) != 1))) {
+           (target_021a2c24 != 4) && (CountActiveRuleEntries_0202dde8(slotOffset) != 1))) {
         enableSecond = 1;
       } else {
         enableSecond = 0;
       }
-      target_0200ee2c((editor + 0x4618), enableSecond);
-      if ((target_02206530(editor, ((RecordPanel *)(editor + 0x2b000))->object,
+      SetAnimationActive((editor + 0x4618), enableSecond);
+      if ((IsEditorFeatureUnlocked_ObjectRuleBits(editor, ((RecordPanel *)(editor + 0x2b000))->object,
                            ((RecordPanel *)(editor + 0x2b000))->slot,
                            ((RecordPanel *)(editor + 0x2b000))->action) == 0) &&
           (target_021a2c24 != 4) &&
@@ -82,30 +95,30 @@ extern "C" void ov019_021fae68_usa_RefreshEditorRecordButtons(u8 *editor) {
       } else {
         canMoveBack = 0;
       }
-      target_0200ee2c((editor + 0x4788), canMoveBack);
-      if ((target_02206530(editor, ((RecordPanel *)(editor + 0x2b000))->object,
+      SetAnimationActive((editor + 0x4788), canMoveBack);
+      if ((IsEditorFeatureUnlocked_ObjectRuleBits(editor, ((RecordPanel *)(editor + 0x2b000))->object,
                            ((RecordPanel *)(editor + 0x2b000))->slot,
                            ((RecordPanel *)(editor + 0x2b000))->action) == 0) &&
           (target_021a2c24 != 4) &&
           ((s32)((RecordPanel *)(editor + 0x2b000))->action <=
-           (s32)(target_0202dde8(slotOffset) - 2))) {
+           (s32)(CountActiveRuleEntries_0202dde8(slotOffset) - 2))) {
         canMoveForward = 1;
       } else {
         canMoveForward = 0;
       }
-      target_0200ee2c((editor + 0x48f8), canMoveForward);
-      target_0200ee2c((editor + 0x4a68), 0);
+      SetAnimationActive((editor + 0x48f8), canMoveForward);
+      SetAnimationActive((editor + 0x4a68), 0);
     }
-  } else if (target_02206380(
+  } else if (IsNextRuleSlotIndex(
                  editor, ((RecordPanel *)(editor + 0x2b000))->action) != 0) {
-    target_0200ee2c((editor + 0x3368), 0);
-    target_0200ee2c((editor + 0x3648), 1);
-    target_0200ee2c((editor + 0x4618), 0);
-    target_0200ee2c((editor + 0x4788), 0);
-    target_0200ee2c((editor + 0x48f8), 0);
-    target_0200ee2c((editor + 0x4a68), 0);
+    SetAnimationActive((editor + 0x3368), 0);
+    SetAnimationActive((editor + 0x3648), 1);
+    SetAnimationActive((editor + 0x4618), 0);
+    SetAnimationActive((editor + 0x4788), 0);
+    SetAnimationActive((editor + 0x48f8), 0);
+    SetAnimationActive((editor + 0x4a68), 0);
   } else {
-    if (target_022065a0(editor,
+    if (IsEditorFeatureUnlocked_RuleValue(editor,
                         (s32)((RecordPanel *)(editor + 0x2b000))->object,
                         (s32)((RecordPanel *)(editor + 0x2b000))->slot,
                         ((RecordPanel *)(editor + 0x2b000))->action - 6) == 0) {
@@ -113,29 +126,29 @@ extern "C" void ov019_021fae68_usa_RefreshEditorRecordButtons(u8 *editor) {
     } else {
       enableAction = 0;
     }
-    target_0200ee2c((editor + 0x3368), enableAction);
-    target_0200ee2c(
+    SetAnimationActive((editor + 0x3368), enableAction);
+    SetAnimationActive(
         (editor + 0x34d8),
-        target_022065a0(editor,
+        IsEditorFeatureUnlocked_RuleValue(editor,
                         (s32)((RecordPanel *)(editor + 0x2b000))->object,
                         (s32)((RecordPanel *)(editor + 0x2b000))->slot,
                         ((RecordPanel *)(editor + 0x2b000))->action - 6));
-    target_0200ee2c((editor + 0x3648), 0);
-    if ((target_02206654(editor, ((RecordPanel *)(editor + 0x2b000))->object,
+    SetAnimationActive((editor + 0x3648), 0);
+    if ((IsEditorRuleConditionSet(editor, ((RecordPanel *)(editor + 0x2b000))->object,
                          ((RecordPanel *)(editor + 0x2b000))->slot,
                          (((RecordPanel *)(editor + 0x2b000))->action - 6)) !=
          0) ||
-        ((target_022065a0(
+        ((IsEditorFeatureUnlocked_RuleValue(
               editor, (s32)((RecordPanel *)(editor + 0x2b000))->object,
               (s32)((RecordPanel *)(editor + 0x2b000))->slot,
               ((RecordPanel *)(editor + 0x2b000))->action - 6) == 0) &&
-         (target_021a2c24 != 4) && (target_0202de40(slotOffset) != 1))) {
+         (target_021a2c24 != 4) && (CountActiveRuleEntries(slotOffset) != 1))) {
       enableActionOption = 1;
     } else {
       enableActionOption = 0;
     }
-    target_0200ee2c((editor + 0x4618), enableActionOption);
-    if ((target_022065a0(
+    SetAnimationActive((editor + 0x4618), enableActionOption);
+    if ((IsEditorFeatureUnlocked_RuleValue(
              editor, (s32)((RecordPanel *)(editor + 0x2b000))->object,
              (s32)((RecordPanel *)(editor + 0x2b000))->slot,
              ((RecordPanel *)(editor + 0x2b000))->action - 6) == 0) &&
@@ -145,20 +158,20 @@ extern "C" void ov019_021fae68_usa_RefreshEditorRecordButtons(u8 *editor) {
     } else {
       canMoveActionBack = 0;
     }
-    target_0200ee2c((editor + 0x4788), canMoveActionBack);
-    if ((target_022065a0(
+    SetAnimationActive((editor + 0x4788), canMoveActionBack);
+    if ((IsEditorFeatureUnlocked_RuleValue(
              editor, (s32)((RecordPanel *)(editor + 0x2b000))->object,
              (s32)((RecordPanel *)(editor + 0x2b000))->slot,
              ((RecordPanel *)(editor + 0x2b000))->action - 6) == 0) &&
         (target_021a2c24 != 4) &&
         ((s32)(((RecordPanel *)(editor + 0x2b000))->action - 6) <=
-         (s32)(target_0202de40(slotOffset) - 2))) {
+         (s32)(CountActiveRuleEntries(slotOffset) - 2))) {
       canMoveActionForward = 1;
     } else {
       canMoveActionForward = 0;
     }
-    target_0200ee2c((editor + 0x48f8), canMoveActionForward);
-    target_0200ee2c((editor + 0x4a68), 0);
+    SetAnimationActive((editor + 0x48f8), canMoveActionForward);
+    SetAnimationActive((editor + 0x4a68), 0);
   }
-  target_02011960((editor + 0x16650), 0, 0);
+  SetEntryAnimation((editor + 0x16650), 0, 0);
 }

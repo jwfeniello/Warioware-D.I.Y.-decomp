@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetScriptSceneSlots main_0204d1ec_usa_typed_bounded
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -47,7 +50,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern u8 target_021cc990[];
 
-int  main_0204d1ec_usa_typed_bounded()
+int  ResetScriptSceneSlots()
 {
   int result; 
 

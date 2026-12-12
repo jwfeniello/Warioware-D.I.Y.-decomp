@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ForwardToTransferWorker main_02026270_usa_ghidra_stack
+#define AllocWorkerBufferAligned target_020261ac
+#define MemClearWrapper target_02020b8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,19 +61,19 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_020261ac();
+extern s32 AllocWorkerBufferAligned();
 extern u8 target_021a2b38[];
-extern void target_02020b8c();
+extern void MemClearWrapper();
 
-void main_02026270_usa_ghidra_stack(int arg0, int arg1, int slot_2)
+void ForwardToTransferWorker(int arg0, int arg1, int slot_2)
 
 {
 
   
   if ((slot_2 < 0) || (0x20 < slot_2)) {
-    target_02020b8c(0x20b2);
+    MemClearWrapper(0x20b2);
   }
-  target_020261ac((undefined *)*(*(u32 * *)target_021a2b38),arg1);
+  AllocWorkerBufferAligned((undefined *)*(*(u32 * *)target_021a2b38),arg1);
   return;
 }
 

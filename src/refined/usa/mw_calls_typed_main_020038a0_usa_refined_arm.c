@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RetryCardCommandB5 main_020038a0_usa_refined
+#define PollCardTransfer target_02003314
+#define SendCardCommandB5 target_020030fc
+#define WaitCardReadStatus target_02003274
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,24 +37,24 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 extern M2C_UNK target_020c94a8;
-extern s32 target_020030fc();
-extern s32 target_02003274();
-s32 target_02003314();
+extern s32 SendCardCommandB5();
+extern s32 WaitCardReadStatus();
+s32 PollCardTransfer();
 
-s32 main_020038a0_usa_refined(void) {
+s32 RetryCardCommandB5(void) {
     if ((M2C_FIELD(&target_020c94a8, s32 *, 0x28) == 5) || (M2C_FIELD(&target_020c94a8, s32 *, 0x28) & 0x80)) {
         M2C_FIELD(&target_020c94a8, s32 *, 0x28) = 5;
         return 0;
     }
-    if ((s32) target_020030fc(M2C_FIELD(&target_020c94a8, s32 *, 0x44)) == 0) {
-        target_02003314();
+    if ((s32) SendCardCommandB5(M2C_FIELD(&target_020c94a8, s32 *, 0x44)) == 0) {
+        PollCardTransfer();
         M2C_FIELD(&target_020c94a8, s32 *, 0x28) = 0x95;
         return 0;
     }
-    if (target_02003274(-1) != 0) {
+    if (WaitCardReadStatus(-1) != 0) {
         return 1;
     }
-    target_02003314();
+    PollCardTransfer();
     M2C_FIELD(&target_020c94a8, s32 *, 0x28) = 0x84;
     return 0;
 }

@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetTransferChannelStatus ov005_021ff998_usa_ast
+#define HasTransferField0C target_0201daf4
+#define GetTransferStateByte target_0201dc54
+#define GetTransferChannelMode target_0201dc78
+#define CountActiveChannels target_0201e204
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,12 +38,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 extern void *target_021a2b34;
-s32 target_0201daf4();
-s32 target_0201dc54();
-s32 target_0201dc78();
-u32 target_0201e204();
+s32 HasTransferField0C();
+s32 GetTransferStateByte();
+s32 GetTransferChannelMode();
+u32 CountActiveChannels();
 
-s32 ov005_021ff998_usa_ast(void *arg0)
+s32 GetTransferChannelStatus(void *arg0)
 {
   s32 temp_r0;
   u8 temp_r4;
@@ -49,15 +56,15 @@ s32 ov005_021ff998_usa_ast(void *arg0)
   temp_r4 = *((u8 *) (((u8 *) arg0) + 0x28E82));
   var_r6 = 0;
   var_r7 = 0;
-  if (target_0201dc54(temp_r8) != 0)
+  if (GetTransferStateByte(temp_r8) != 0)
   {
     return -1;
   }
-  if (target_0201daf4(temp_r8) == 0)
+  if (HasTransferField0C(temp_r8) == 0)
   {
     return 0x7007B;
   }
-  temp_r0 = target_0201dc78(temp_r8);
+  temp_r0 = GetTransferChannelMode(temp_r8);
   switch (temp_r0)
   {
     case 5:
@@ -74,7 +81,7 @@ s32 ov005_021ff998_usa_ast(void *arg0)
 
   }
 
-  if (target_0201e204(temp_r8) < 2U)
+  if (CountActiveChannels(temp_r8) < 2U)
   {
     var_r6 = 1;
   }

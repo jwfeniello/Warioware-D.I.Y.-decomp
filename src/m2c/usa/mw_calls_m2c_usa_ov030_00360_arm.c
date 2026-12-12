@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FillWords_02095524 target_02095524
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,7 +23,7 @@ typedef s64 M2C_UNK64;
 
  target_0207424c();
  target_02092cfc();
- target_02095524();
+ FillWords_02095524();
  target_02215c0c();
  target_022197a0();
  target_0221cb50();
@@ -117,6 +120,6 @@ void ov030_022208bc_usa_m2c(void) {
         var_r6 += 1;
         var_r7 += 0xC;
     } while (var_r6 < 0x9A);
-    target_02095524(0, &target_02252a5c, 0x738);
+    FillWords_02095524(0, &target_02252a5c, 0x738);
 }
 

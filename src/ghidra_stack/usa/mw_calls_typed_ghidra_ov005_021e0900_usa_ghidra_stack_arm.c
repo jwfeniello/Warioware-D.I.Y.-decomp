@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShutdownTransferScene ov005_021e0900_usa_ghidra_stack
+#define FreeHeapLocked target_0200274c
+#define PlaySoundEffectAlt target_02005bb0
+#define SetMasterVolume target_0200620c
+#define DrainChannelAndReset target_0201db08
+#define CallSceneManagerFunc0202c1a4 target_020402b8
+#define ReleaseTransferSceneResources target_021e0aa8
+#define InspectRelease target_021e3c58
+#define ClearSceneSlots target_021e3e18
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,34 +71,34 @@ extern u8 target_020c0b78[];
 extern u8 target_020ca010[];
 extern u8 target_0219f010[];
 extern u8 target_021a2b34[];
-extern void target_0200274c();
-extern void target_02005bb0();
-extern void target_0200620c();
-extern void target_0201db08();
-extern void target_020402b8();
-extern void target_021e0aa8();
-extern void target_021e3c58();
-extern void target_021e3e18();
+extern void FreeHeapLocked();
+extern void PlaySoundEffectAlt();
+extern void SetMasterVolume();
+extern void DrainChannelAndReset();
+extern void CallSceneManagerFunc0202c1a4();
+extern void ReleaseTransferSceneResources();
+extern void InspectRelease();
+extern void ClearSceneSlots();
 
-void ov005_021e0900_usa_ghidra_stack(undefined *arg0)
+void ShutdownTransferScene(undefined *arg0)
 
 {
-  target_021e3c58(arg0);
-  target_02005bb0(arg0 + 0x4bb80,0xf);
-  target_0200620c((undefined *)((u32)target_020ca010),(*(s32 *)(target_0219f010+0xdc)),0);
-  target_0201db08((*(u32 * *)target_021a2b34));
-  target_020402b8((int)(arg0 + 0x191f4));
-  target_021e3e18(arg0);
+  InspectRelease(arg0);
+  PlaySoundEffectAlt(arg0 + 0x4bb80,0xf);
+  SetMasterVolume((undefined *)((u32)target_020ca010),(*(s32 *)(target_0219f010+0xdc)),0);
+  DrainChannelAndReset((*(u32 * *)target_021a2b34));
+  CallSceneManagerFunc0202c1a4((int)(arg0 + 0x191f4));
+  ClearSceneSlots(arg0);
   if (*(int *)(arg0 + 0x39fac) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x39fac) = 0;
   }
   if (*(int *)(arg0 + 0x39fb0) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x39fb0) = 0;
   }
   if ((*(s32 *)target_020c0b78) == 3) {
-    target_021e0aa8();
+    ReleaseTransferSceneResources();
     return;
   }
   return;

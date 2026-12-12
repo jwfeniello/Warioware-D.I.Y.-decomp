@@ -1,6 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DecodeUnsignedNumber main_020b4a08_usa_DecodeUnsignedNumber
+/* NAMES END */
 typedef unsigned char u8;typedef unsigned int u32;
 typedef unsigned Value;typedef unsigned char First;
-extern "C" u8 *main_020b4a08_usa_DecodeUnsignedNumber(u8 *p,Value *out){
+extern "C" u8 *DecodeUnsignedNumber(u8 *p,Value *out){
  Value first=*(First *)p;
  if(!(first&1)){*out=first>>1;return p+1;}
  unsigned b=p[1];

@@ -1,4 +1,51 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitCartridgeDevice main_02006cb0_usa_resource_names
+#define RetryCardOperation target_020076b4
+#define AllocLowestFreeLockId target_02092c0c
+#define ReadCardHeaderMemoryInfo target_02003110
+#define AcquireDeviceLock target_02007780
+#define UnlockCartridge target_02092b9c
+#define ClearQuad_02093bcc target_02093bcc
+#define TransferCardData target_0200355c
+#define RetryCardCommandB5 target_020038a0
+#define ReadCardWithRetry target_02003928
+#define GetCardStatus target_02003ab4
+#define GetCardStatus_02003acc target_02003acc
+#define RetryDeviceTransfer target_02007600
+#define GetTiledPixelAddress_0200811c target_0200811c
+#define GetTilemapCell target_0200967c
+#define AllocNextFreeSlot target_0208dce0
+#define IsIdle target_0208dea0
+#define PlaySoundById target_0208e930
+#define OS_IsThreadTerminated target_02093410
+#define GetField70 target_020936a8
+#define OS_Sleep target_020936b0
+#define RuntimeU32Div target_020b4174
+#define CreateHeapInRegion target_0208db34
+#define GetTilemapCellAddress target_020099ec
+#define AllocWithFlags target_02002730
+#define FlushAndDmaCopy target_02002b00
+#define FlushAndStartDmaFill target_02002b4c
+#define CopyHalfwordQuad target_02004fdc
+#define AlignSoundBuffer target_02005ca0
+#define FreeSoundDataBuffers target_02005e68
+#define ReleaseTileBuffer target_02008dec
+#define SetTilemapCell target_020094f0
+#define SetTilemapCellPalette target_0200952c
+#define ProcessSoundUpdateLocked target_0208bf3c
+#define ClearWord target_0208c33c
+#define NNS_SndPlayerSetVolume target_0208c368
+#define NNS_SndHeapLoadState target_0208dd2c
+#define LockCartridge target_02092b80
+#define TryLockCartridge target_02092bb8
+#define OS_LockMutex target_02093be4
+#define OS_UnlockMutex target_02093c68
+#define DC_InvalidateRange target_02093df0
+#define DC_StoreRange target_02093e0c
+#define Copy32 target_02095540
+#define MemFill32 target_02095568
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,64 +80,64 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0200355c();
-extern int target_020038a0();
-extern int target_02003928();
-extern int target_02003ab4();
-extern int target_02003acc();
-extern int target_02007600();
-extern int target_020076b4();
-extern int target_0200811c();
-extern int target_0200967c();
-extern int target_0208dce0();
-extern int target_0208dea0();
-extern int target_0208e930();
-extern int target_02092c0c();
-extern int target_02093410();
-extern int target_020936a8();
-extern int target_020936b0();
-extern int target_020b4174();
-extern unsigned int target_0208db34();
-extern unsigned short * target_020099ec();
-extern void target_02002730();
-extern void target_02002b00();
-extern void target_02002b4c();
-extern int target_02003110();
-extern void target_02004fdc();
-extern void target_02005ca0();
-extern void target_02005e68();
-extern void target_02007780();
-extern void target_02008dec();
-extern void target_020094f0();
-extern void target_0200952c();
-extern void target_0208bf3c();
-extern void target_0208c33c();
-extern void target_0208c368();
-extern void target_0208dd2c();
-extern void target_02092b80();
-extern void target_02092b9c();
-extern void target_02092bb8();
-extern void target_02093bcc();
-extern void target_02093be4();
-extern void target_02093c68();
-extern void target_02093df0();
-extern void target_02093e0c();
-extern void target_02095540();
-extern void target_02095568();
+extern int TransferCardData();
+extern int RetryCardCommandB5();
+extern int ReadCardWithRetry();
+extern int GetCardStatus();
+extern int GetCardStatus_02003acc();
+extern int RetryDeviceTransfer();
+extern int RetryCardOperation();
+extern int GetTiledPixelAddress_0200811c();
+extern int GetTilemapCell();
+extern int AllocNextFreeSlot();
+extern int IsIdle();
+extern int PlaySoundById();
+extern int AllocLowestFreeLockId();
+extern int OS_IsThreadTerminated();
+extern int GetField70();
+extern int OS_Sleep();
+extern int RuntimeU32Div();
+extern unsigned int CreateHeapInRegion();
+extern unsigned short * GetTilemapCellAddress();
+extern void AllocWithFlags();
+extern void FlushAndDmaCopy();
+extern void FlushAndStartDmaFill();
+extern int ReadCardHeaderMemoryInfo();
+extern void CopyHalfwordQuad();
+extern void AlignSoundBuffer();
+extern void FreeSoundDataBuffers();
+extern void AcquireDeviceLock();
+extern void ReleaseTileBuffer();
+extern void SetTilemapCell();
+extern void SetTilemapCellPalette();
+extern void ProcessSoundUpdateLocked();
+extern void ClearWord();
+extern void NNS_SndPlayerSetVolume();
+extern void NNS_SndHeapLoadState();
+extern void LockCartridge();
+extern void UnlockCartridge();
+extern void TryLockCartridge();
+extern void ClearQuad_02093bcc();
+extern void OS_LockMutex();
+extern void OS_UnlockMutex();
+extern void DC_InvalidateRange();
+extern void DC_StoreRange();
+extern void Copy32();
+extern void MemFill32();
 
-void main_02006cb0_usa_resource_names(int *a1)
+void InitCartridgeDevice(int *a1)
 {
   int v2;
   int v3;
-  v2 = target_02092c0c((int) a1);
+  v2 = AllocLowestFreeLockId((int) a1);
   a1[1075] = v2;
   if (v2 != (-3))
   {
-    target_02007780(a1);
-    v3 = target_02003110();
+    AcquireDeviceLock(a1);
+    v3 = ReadCardHeaderMemoryInfo();
     if(v3==0) *((u8 *)a1+0x10d0)=0; else *((u8 *)a1+0x10d0)=1;
-    target_02092b9c((unsigned short) a1[1075]);
-    target_02093bcc(a1 + 1077);
-    target_020076b4(a1);
+    UnlockCartridge((unsigned short) a1[1075]);
+    ClearQuad_02093bcc(a1 + 1077);
+    RetryCardOperation(a1);
   }
 }

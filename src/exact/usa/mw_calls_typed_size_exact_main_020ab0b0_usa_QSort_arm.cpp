@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define QSort main_020ab0b0_usa_QSort
+/* NAMES END */
 #pragma optimize_for_size off
 typedef unsigned long size_t;
 typedef int (*_compare_function)(const void *, const void *);
@@ -17,7 +20,7 @@ typedef int (*_compare_function)(const void *, const void *);
         }                                   \
     } while (0)
 
-extern "C" void main_020ab0b0_usa_QSort(void *table_base, size_t num_members, size_t member_size, _compare_function compare_members) {
+extern "C" void QSort(void *table_base, size_t num_members, size_t member_size, _compare_function compare_members) {
     size_t l, r, j;
     char *lp;
     char *rp;

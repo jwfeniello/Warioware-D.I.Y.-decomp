@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateKeyboardPageArrows main_0203fe00_usa_m2c_consensus_sweep_sp2p4_natural
+#define GetAbsoluteX target_0200eed4
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,24 +30,24 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s16 target_0200eed4(void *);
-void target_0200ea20(void *, s32);
+s16 GetAbsoluteX(void *);
+void SetControlVisibility(void *, s32);
 
-void main_0203fe00_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0) {
+void UpdateKeyboardPageArrows(void *arg0) {
     s32 var_r1;
     s32 var_r1_2;
 
-    if (target_0200eed4(arg0 + 0x8804) != 0) {
+    if (GetAbsoluteX(arg0 + 0x8804) != 0) {
         var_r1 = 1;
     } else {
         var_r1 = 0;
     }
-    target_0200ea20(arg0 + 0x9254, var_r1);
-    if (((M2C_FIELD(arg0, s32 *, 0x9998) - 1) * -0xD8) != target_0200eed4(arg0 + 0x8804)) {
+    SetControlVisibility(arg0 + 0x9254, var_r1);
+    if (((M2C_FIELD(arg0, s32 *, 0x9998) - 1) * -0xD8) != GetAbsoluteX(arg0 + 0x8804)) {
         var_r1_2 = 1;
     } else {
         var_r1_2 = 0;
     }
-    target_0200ea20(arg0 + 0x93C4, var_r1_2);
+    SetControlVisibility(arg0 + 0x93C4, var_r1_2);
 }
 

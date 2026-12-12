@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SizeTransferScrollThumb ov005_021f6de4_usa_SizeTransferScrollThumb
+#define PositionTransferScrollRows target_021f6f20
+/* NAMES END */
 typedef unsigned char u8;
 struct Scroll {
   int mode;
@@ -14,10 +18,10 @@ extern "C" {
 extern State *target_021a2b90;
 extern signed char target_02203af0[];
 extern int target_02204fa0[], target_02204fa8;
-void target_021f6f20(u8 *);
+void PositionTransferScrollRows(u8 *);
 }
 
-extern "C" void ov005_021f6de4_usa_SizeTransferScrollThumb(u8 *s) {
+extern "C" void SizeTransferScrollThumb(u8 *s) {
   State *state = target_021a2b90;
   Scroll *p = &state->list;
   int ratio =
@@ -35,5 +39,5 @@ extern "C" void ov005_021f6de4_usa_SizeTransferScrollThumb(u8 *s) {
   for (int i = p->segments + 1; i < 9; i++)
     p->origins[i] = p->origins[p->segments];
   p->range = 141 - p->origins[8];
-  target_021f6f20(s);
+  PositionTransferScrollRows(s);
 }

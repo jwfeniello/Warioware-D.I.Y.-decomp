@@ -1,6 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSoundPanelSelectionFlag ov018_021eb4fc_usa_UpdateSoundPanelSelectionFlag
+/* NAMES END */
 typedef signed char s8;
 
-extern "C" void ov018_021eb4fc_usa_UpdateSoundPanelSelectionFlag(s8 *scene) {
+extern "C" void UpdateSoundPanelSelectionFlag(s8 *scene) {
   int mode = *(int *)(scene + 0x2b744);
   if (mode == 1) {
     scene[0x2b769] = 1;

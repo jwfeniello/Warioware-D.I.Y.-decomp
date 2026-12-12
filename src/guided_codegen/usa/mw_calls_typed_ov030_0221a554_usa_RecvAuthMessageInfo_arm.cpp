@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RecvAuthMessageInfo ov030_0221a554_usa_RecvAuthMessageInfo
+#define strcmp target_020ab570
+/* NAMES END */
 typedef unsigned char u8;
 struct Friend {
   int data[3];
@@ -16,7 +20,7 @@ extern Globals target_02252a08;
 int target_02244edc(Friend *);
 void *target_02218530();
 void target_0224578c(void *, Friend *, char *);
-int target_020ab570(char *, char *);
+int strcmp(char *, char *);
 void target_02245758(Friend *, int);
 void target_02244f24(Friend *);
 int target_02244e10(Friend *);
@@ -27,7 +31,7 @@ int target_02219dd0(Friend *, int, int);
 void target_02244f70(Friend *, int);
 void target_02219854(int);
 }
-extern "C" void ov030_0221a554_usa_RecvAuthMessageInfo(void *conn, u8 *msg) {
+extern "C" void RecvAuthMessageInfo(void *conn, u8 *msg) {
   int i, changed = 0, already = 0;
   char player[24];
   if (*(int *)msg)
@@ -36,7 +40,7 @@ extern "C" void ov030_0221a554_usa_RecvAuthMessageInfo(void *conn, u8 *msg) {
     if (target_02244edc((&target_02252a08.state->list[i])) == 1) {
       target_0224578c(target_02218530(), (&target_02252a08.state->list[i]),
                       player);
-      if (!target_020ab570(player, (char *)msg + 0x8e)) {
+      if (!strcmp(player, (char *)msg + 0x8e)) {
         target_02245758((&target_02252a08.state->list[i]), (*(int *)(msg + 4)));
         target_02244f24((&target_02252a08.state->list[i]));
         if (target_02244e10((&target_02252a08.state->list[i])))

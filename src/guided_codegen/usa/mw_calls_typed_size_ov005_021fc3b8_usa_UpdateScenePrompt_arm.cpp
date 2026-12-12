@@ -1,35 +1,48 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateScenePrompt ov005_021fc3b8_usa_UpdateScenePrompt
+#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define CheckScenePromptState target_02203548
+#define Transfer_GetByte31A8 target_0202644c
+#define IsScenePromptReady target_02201358
+#define IsTransferWidgetActive target_02202b54
+#define GetTransferContext_020263b8 target_020263b8
+#define InvokeTransferStateCallback target_021fc198
+#define HideTransferPromptControls target_020387d4
+#define SetTransferPromptCallback target_021fc004
+#define PlaySoundEffectAlt target_02005bb0
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-int target_021fc1d8(u8 *), target_02203548(u8 *), target_0202644c(u8 *),
-    target_02201358(u8 *), target_02202b54(u8 *);
-u8 *target_020263b8();
-void target_021fc198(u8 *), target_020387d4(u8 *),
-    target_021fc004(u8 *, int, MemberCallbackRecord),
-    target_02005bb0(u8 *, int);
+int MarkTransferPromptRequestAndCheckIdle(u8 *), CheckScenePromptState(u8 *), Transfer_GetByte31A8(u8 *),
+    IsScenePromptReady(u8 *), IsTransferWidgetActive(u8 *);
+u8 *GetTransferContext_020263b8();
+void InvokeTransferStateCallback(u8 *), HideTransferPromptControls(u8 *),
+    SetTransferPromptCallback(u8 *, int, MemberCallbackRecord),
+    PlaySoundEffectAlt(u8 *, int);
 }
-extern "C" void ov005_021fc3b8_usa_UpdateScenePrompt(u8 *scene) {
-  if (!target_021fc1d8(scene))
+extern "C" void UpdateScenePrompt(u8 *scene) {
+  if (!MarkTransferPromptRequestAndCheckIdle(scene))
     return;
   if (*(int *)(scene + 0x2588)) {
     if (!scene[0x2551])
       return;
-    if (target_02203548(scene))
+    if (CheckScenePromptState(scene))
       return;
-    if (target_0202644c(target_020263b8()))
+    if (Transfer_GetByte31A8(GetTransferContext_020263b8()))
       return;
-    if (target_02201358(scene))
+    if (IsScenePromptReady(scene))
       return;
-    target_021fc198(scene);
+    InvokeTransferStateCallback(scene);
   }
   if (*(int *)(scene + 0x2588))
     return;
   if (*(int *)(scene + 0x2534) < 60)
     return;
-  if (!target_02202b54(scene))
+  if (!IsTransferWidgetActive(scene))
     return;
-  target_020387d4(scene);
-  target_021fc004(scene, 0, target_020bfc00);
-  target_02005bb0(scene + 0x4bb80, 15);
+  HideTransferPromptControls(scene);
+  SetTransferPromptCallback(scene, 0, target_020bfc00);
+  PlaySoundEffectAlt(scene + 0x4bb80, 15);
 }

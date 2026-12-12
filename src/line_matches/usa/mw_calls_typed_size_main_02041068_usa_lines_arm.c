@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawSceneControlLabel main_02041068_usa_lines
+#define _s32_div_f target_020b3f68_a2
+#define SetEntryAnimation target_02011960_a3
+#define GetControlTextId target_02042cfc_a2
+#define SetControlVisibility target_0200ea20_a2
+#define DrawMenuSubPageEntry target_02040e78_a3
+#define DrawAlignedSpriteLabel target_02041598_a10
+#define SetLetterAndNumberSprites target_02041808_a4
+#define DrawDateTimeSprites target_020419f4_a5
+#define LayoutKeyboardTextControls target_020422a8_a2
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,18 +68,18 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern u16 target_02042cfc_a2(void *, void *);
-extern u64 target_020b3f68_a2(s32, s32);
+extern u16 GetControlTextId(void *, void *);
+extern u64 _s32_div_f(s32, s32);
 extern u8 target_020b8038[];
-extern void target_0200ea20_a2(void *, s32);
-extern void target_02011960_a3(void *, s32, s32);
-extern void target_02040e78_a3(void *, void *, s32);
-extern void target_02041598_a10(void *, M2C_UNK *, M2C_UNK *, s32, s32, u8, u8, u8, u8, u8);
-extern void target_02041808_a4(void *, u32, s8, void *);
-extern void target_020419f4_a5(void *, void *, s32, u8, u8);
-extern void target_020422a8_a2(void *, s32);
+extern void SetControlVisibility(void *, s32);
+extern void SetEntryAnimation(void *, s32, s32);
+extern void DrawMenuSubPageEntry(void *, void *, s32);
+extern void DrawAlignedSpriteLabel(void *, M2C_UNK *, M2C_UNK *, s32, s32, u8, u8, u8, u8, u8);
+extern void SetLetterAndNumberSprites(void *, u32, s8, void *);
+extern void DrawDateTimeSprites(void *, void *, s32, u8, u8);
+extern void LayoutKeyboardTextControls(void *, s32);
 
-void main_02041068_usa_lines(void *arg0,void *arg1,int arg2)
+void DrawSceneControlLabel(void *arg0,void *arg1,int arg2)
 
 {
   byte bVar1;
@@ -80,38 +92,38 @@ void main_02041068_usa_lines(void *arg0,void *arg1,int arg2)
   if (arg1 != (void *)0x0) {
     *(undefined1 *)((int)arg0 + 0x1c5) = 0;
     if (*(int *)((int)arg0 + 0x1c8) != 1) {
-      target_020422a8_a2(arg0,1);
+      LayoutKeyboardTextControls(arg0,1);
     }
-    target_02040e78_a3(arg0,arg1,arg2);
+    DrawMenuSubPageEntry(arg0,arg1,arg2);
     if (*(int *)((int)arg0 + 0x224) != 0) {
       *(undefined1 *)((int)arg1 + 0x5a) = 0;
-      target_02041598_a10(arg0,*(int **)((int)arg0 + 0x224),(int *)((int)arg1 + 0x48),8,2,'\x0e','\x01',
+      DrawAlignedSpriteLabel(arg0,*(int **)((int)arg0 + 0x224),(int *)((int)arg1 + 0x48),8,2,'\x0e','\x01',
                     '\x01','\0','\0');
     }
     if (*(void **)((int)arg0 + 0x228) != (void *)0x0) {
-      target_0200ea20_a2(*(void **)((int)arg0 + 0x228),0);
+      SetControlVisibility(*(void **)((int)arg0 + 0x228),0);
     }
-    target_02041808_a4(arg0,6,(&(*(u8 *)target_020b8038))[*(int *)((int)arg0 + 0x1c8)],arg1);
-    uVar2 = target_02042cfc_a2(arg0,arg1);
-    target_020419f4_a5(arg0,(void *)((int)arg0 + 0x270),(uint)uVar2,'\x01','\x01');
+    SetLetterAndNumberSprites(arg0,6,(&(*(u8 *)target_020b8038))[*(int *)((int)arg0 + 0x1c8)],arg1);
+    uVar2 = GetControlTextId(arg0,arg1);
+    DrawDateTimeSprites(arg0,(void *)((int)arg0 + 0x270),(uint)uVar2,'\x01','\x01');
     bVar1 = *(byte *)((int)arg1 + 0xce);
-    uVar4 = target_020b3f68_a2((uint)bVar1,0x3c);
-    uVar5 = target_020b3f68_a2((uint)bVar1,0x3c);
+    uVar4 = _s32_div_f((uint)bVar1,0x3c);
+    uVar5 = _s32_div_f((uint)bVar1,0x3c);
     arg0_00 = (int)(uVar5 >> 0x20);
     pvVar3 = *(void **)((int)arg0 + 0x288);
     if (pvVar3 != (void *)0x0) {
-      uVar4 = target_020b3f68_a2((int)uVar4,10);
-      target_02011960_a3(pvVar3,0,(int)(uVar4 >> 0x20));
+      uVar4 = _s32_div_f((int)uVar4,10);
+      SetEntryAnimation(pvVar3,0,(int)(uVar4 >> 0x20));
     }
     pvVar3 = *(void **)((int)arg0 + 0x28c);
     if (pvVar3 != (void *)0x0) {
-      uVar4 = target_020b3f68_a2(arg0_00,10);
-      target_02011960_a3(pvVar3,0,(int)uVar4);
+      uVar4 = _s32_div_f(arg0_00,10);
+      SetEntryAnimation(pvVar3,0,(int)uVar4);
     }
     pvVar3 = *(void **)((int)arg0 + 0x290);
     if (pvVar3 != (void *)0x0) {
-      uVar4 = target_020b3f68_a2(arg0_00,10);
-      target_02011960_a3(pvVar3,0,(int)(uVar4 >> 0x20));
+      uVar4 = _s32_div_f(arg0_00,10);
+      SetEntryAnimation(pvVar3,0,(int)(uVar4 >> 0x20));
     }
   }
   return;

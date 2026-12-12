@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitPendingWorkerEntry main_020219cc_usa_m2c_consensus_sweep_sp2p4_natural
+#define AddPendingWorkerEntry target_02023d6c
+#define ResetConnectionEntryState target_02024770
+#define MemClearWrapper target_02020b8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,11 +31,11 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_02024770(void *);
-void target_02020b8c(s32);
-void target_02023d6c(u8 *, s32, s32);
+s32 ResetConnectionEntryState(void *);
+void MemClearWrapper(s32);
+void AddPendingWorkerEntry(u8 *, s32, s32);
 
-void main_020219cc_usa_m2c_consensus_sweep_sp2p4_natural(s32 *arg0) {
+void InitPendingWorkerEntry(s32 *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x31AA) == 0) {
         return;
     }
@@ -37,20 +43,20 @@ void main_020219cc_usa_m2c_consensus_sweep_sp2p4_natural(s32 *arg0) {
         return;
     }
     if (M2C_FIELD(arg0, s32 *, 0xF80) != 0) {
-        target_02020b8c(0x61A);
+        MemClearWrapper(0x61A);
     }
     M2C_FIELD(arg0, s32 *, 0xF80) = 0;
-    if (!(target_02024770(arg0) & 4)) {
+    if (!(ResetConnectionEntryState(arg0) & 4)) {
         M2C_FIELD(arg0, s32 *, 0xF80) = 1;
-        target_02023d6c((u8 *) arg0, 1, 3);
+        AddPendingWorkerEntry((u8 *) arg0, 1, 3);
         return;
     }
-    if (!(target_02024770(arg0) & 2)) {
+    if (!(ResetConnectionEntryState(arg0) & 2)) {
         M2C_FIELD(arg0, s32 *, 0xF80) = 3;
-        target_02023d6c((u8 *) arg0, 1, 5);
+        AddPendingWorkerEntry((u8 *) arg0, 1, 5);
         return;
     }
     M2C_FIELD(arg0, s32 *, 0xF80) = 2;
-    target_02023d6c((u8 *) arg0, 1, 2);
+    AddPendingWorkerEntry((u8 *) arg0, 1, 2);
 }
 

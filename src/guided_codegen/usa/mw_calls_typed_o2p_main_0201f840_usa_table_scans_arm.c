@@ -1,4 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RequestChannelStateWithTouch main_0201f840_usa_table_scans
+#define RequestChannelState target_0201ef74
+#define MemCopyWrapper target_0201856c
+#define GetTouchPanelStatus target_0209eabc
+#define WM_StartScan target_0209f268
+#define WM_GetDispersionScanPeriod target_0209ebfc
+#define ReadChannelStateFlag target_0201ef4c
+#define Wireless_HandleScanResult target_02020104
+#define HasChannelEntries target_0201e46c
+#define HasChannelRequest target_0201e4a8
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define SendWirelessCommand30 target_020a0a8c
+#define GetChannelCurrentIndex target_0201e18c
+#define SetChannelModeAndConfigure target_02019fe8
+#define SetChannelActive target_0201a75c
+#define MarkChannelPeerActive target_0201de24
+#define ClearChannelPendingFlags target_0201eab0
+#define ResetChannelEntry target_0201eb48
+#define Wireless_HandleChannelEvent target_0201fc64
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -28,13 +50,13 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 static inline u32 MULTU_HI(u32 a, u32 b) { return (u32)(((u64)a * b) >> 32); }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02019fe8_arg0 {
+struct Data_SetChannelModeAndConfigure_arg0 {
   u8 padding_0[4];
   u8 field_4;
   u8 padding_5[3];
   u32 field_8;
 };
-struct Data_func_0201a75c_arg0 {
+struct Data_SetChannelActive_arg0 {
   u8 padding_0[4];
   u8 field_4;
   u8 padding_5[3];
@@ -46,36 +68,36 @@ struct Data_func_0201a75c_arg0 {
   u8 padding_8b0[3176];
   u16 field_1518;
 };
-struct Data_func_0201de24_arg0_field1750 {
+struct Data_MarkChannelPeerActive_arg0_field1750 {
   u8 padding_0[5400];
   u16 field_1518;
 };
-struct Data_func_0201de24_arg0 {
+struct Data_MarkChannelPeerActive_arg0 {
   u8 padding_0[5968];
-  struct Data_func_0201de24_arg0_field1750 *field_1750;
+  struct Data_MarkChannelPeerActive_arg0_field1750 *field_1750;
 };
-struct Data_func_0201e18c_arg0 {
+struct Data_GetChannelCurrentIndex_arg0 {
   u8 padding_0[6088];
   u8 field_17c8;
 };
-struct Data_func_0201e46c_arg0 {
+struct Data_HasChannelEntries_arg0 {
   u8 padding_0[9084];
   u32 field_237c;
   u8 padding_2380[60];
   u8 field_23bc;
 };
-struct Data_func_0201e4a8_arg0 {
+struct Data_HasChannelRequest_arg0 {
   u8 padding_0[9160];
   u32 field_23c8;
 };
-struct Data_func_0201eab0_arg0 {
+struct Data_ClearChannelPendingFlags_arg0 {
   u8 padding_0[9155];
   u8 field_23c3;
   u8 field_23c4;
   u8 field_23c5;
   u8 field_23c6;
 };
-struct Data_func_0201eb48_arg0_field1750 {
+struct Data_ResetChannelEntry_arg0_field1750 {
   u8 padding_0[4];
   u8 field_4;
   u8 padding_5[19];
@@ -116,7 +138,7 @@ struct Data_func_0201eb48_arg0_field1750 {
   u8 padding_1634[224];
   u32 field_1714;
 };
-struct Data_func_0201eb48_arg0_field1a5c {
+struct Data_ResetChannelEntry_arg0_field1a5c {
   u32 field_0;
   u16 field_4;
   u8 padding_6[2];
@@ -133,14 +155,14 @@ struct Data_func_0201eb48_arg0_field1a5c {
   u16 field_34;
   u16 field_36;
 };
-struct Data_func_0201eb48_arg0 {
+struct Data_ResetChannelEntry_arg0 {
   u8 padding_0[5968];
-  struct Data_func_0201eb48_arg0_field1750 *field_1750;
+  struct Data_ResetChannelEntry_arg0_field1750 *field_1750;
   u8 padding_1754[116];
   u8 field_17c8;
   u8 field_17c9;
   u8 padding_17ca[658];
-  struct Data_func_0201eb48_arg0_field1a5c *field_1a5c;
+  struct Data_ResetChannelEntry_arg0_field1a5c *field_1a5c;
   u8 field_1a60;
   u8 field_1a61;
   u8 field_1a62;
@@ -237,11 +259,11 @@ struct Data_func_0201ee1c_arg0 {
   u8 field_23c5;
   u8 field_23c6;
 };
-struct Data_func_0201ef4c_arg0 {
+struct Data_ReadChannelStateFlag_arg0 {
   u8 padding_0[9153];
   u8 field_23c1;
 };
-struct Data_func_0201ef74_arg0 {
+struct Data_RequestChannelState_arg0 {
   u8 padding_0[9160];
   u32 field_23c8;
   u32 field_23cc;
@@ -278,7 +300,7 @@ struct Data_func_0201f3d4_arg0 {
   u32 field_23c8;
   u32 field_23cc;
 };
-struct Data_func_0201f840_arg0_field1c74 {
+struct Data_RequestChannelStateWithTouch_arg0_field1c74 {
   u32 field_0;
   u16 field_4;
   u16 field_6;
@@ -289,18 +311,18 @@ struct Data_func_0201f840_arg0_field1c74 {
   u8 field_c;
   u8 field_d;
 };
-struct Data_func_0201f840_arg0 {
+struct Data_RequestChannelStateWithTouch_arg0 {
   u8 padding_0[7216];
   u32 field_1c30;
   u8 padding_1c34[64];
-  struct Data_func_0201f840_arg0_field1c74 *field_1c74;
+  struct Data_RequestChannelStateWithTouch_arg0_field1c74 *field_1c74;
   u8 padding_1c78[1865];
   u8 field_23c1;
   u8 padding_23c2[6];
   u32 field_23c8;
   u32 field_23cc;
 };
-struct Data_func_0209f268_arg1 {
+struct Data_WM_StartScan_arg1 {
   u32 field_0;
   u16 field_4;
   u16 field_6;
@@ -312,43 +334,43 @@ struct Data_func_0209f268_arg1 {
   u8 field_d;
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_0201e46c(struct Data_func_0201e46c_arg0 *);
-s32 target_0201e4a8(struct Data_func_0201e4a8_arg0 *);
-s32 target_02094b6c(void);
-s32 target_02094b80(s32);
-s32 target_0209eabc(void);
-s32 target_0209f268(M2C_UNK *, struct Data_func_0209f268_arg1 *);
-s32 target_020a0a8c(void *, s16, s16, s16, u16);
-u16 target_0209ebfc(void);
-u8 target_0201e18c(struct Data_func_0201e18c_arg0 *);
-u8 target_0201ef4c(struct Data_func_0201ef4c_arg0 *);
-void target_0201856c(s32);
-void target_02019fe8(struct Data_func_02019fe8_arg0 *, u8);
-void target_0201a75c(struct Data_func_0201a75c_arg0 *, u8, s32);
-void target_0201de24(struct Data_func_0201de24_arg0 *, u32);
-void target_0201eab0(struct Data_func_0201eab0_arg0 *, s32);
-void target_0201eb48(struct Data_func_0201eb48_arg0 *);
-void target_0201ef74(struct Data_func_0201ef74_arg0 *, s32);
-void target_0201fc64(void *);
-void target_02020104(void *);
+s32 HasChannelEntries(struct Data_HasChannelEntries_arg0 *);
+s32 HasChannelRequest(struct Data_HasChannelRequest_arg0 *);
+s32 DisableIrq(void);
+s32 SetIrqDisableBit(s32);
+s32 GetTouchPanelStatus(void);
+s32 WM_StartScan(M2C_UNK *, struct Data_WM_StartScan_arg1 *);
+s32 SendWirelessCommand30(void *, s16, s16, s16, u16);
+u16 WM_GetDispersionScanPeriod(void);
+u8 GetChannelCurrentIndex(struct Data_GetChannelCurrentIndex_arg0 *);
+u8 ReadChannelStateFlag(struct Data_ReadChannelStateFlag_arg0 *);
+void MemCopyWrapper(s32);
+void SetChannelModeAndConfigure(struct Data_SetChannelModeAndConfigure_arg0 *, u8);
+void SetChannelActive(struct Data_SetChannelActive_arg0 *, u8, s32);
+void MarkChannelPeerActive(struct Data_MarkChannelPeerActive_arg0 *, u32);
+void ClearChannelPendingFlags(struct Data_ClearChannelPendingFlags_arg0 *, s32);
+void ResetChannelEntry(struct Data_ResetChannelEntry_arg0 *);
+void RequestChannelState(struct Data_RequestChannelState_arg0 *, s32);
+void Wireless_HandleChannelEvent(void *);
+void Wireless_HandleScanResult(void *);
 
-s32 main_0201f840_usa_table_scans(struct Data_func_0201f840_arg0 *arg0) {
+s32 RequestChannelStateWithTouch(struct Data_RequestChannelStateWithTouch_arg0 *arg0) {
   s32 temp_r0;
-  struct Data_func_0201f840_arg0_field1c74 *temp_lr;
-  struct Data_func_0201f840_arg0_field1c74 *temp_lr_2;
-  struct Data_func_0201f840_arg0_field1c74 *temp_r5;
+  struct Data_RequestChannelStateWithTouch_arg0_field1c74 *temp_lr;
+  struct Data_RequestChannelStateWithTouch_arg0_field1c74 *temp_lr_2;
+  struct Data_RequestChannelStateWithTouch_arg0_field1c74 *temp_r5;
 
-  if (target_0201ef4c((struct Data_func_0201ef4c_arg0 *)arg0) != 0) {
-    target_0201856c(0x1F47);
+  if (ReadChannelStateFlag((struct Data_ReadChannelStateFlag_arg0 *)arg0) != 0) {
+    MemCopyWrapper(0x1F47);
   }
-  temp_r0 = target_0209eabc();
+  temp_r0 = GetTouchPanelStatus();
   if (temp_r0 == 0x8000) {
-    target_0201856c(0x1F55);
-    target_0201ef74((struct Data_func_0201ef74_arg0 *)arg0, 1);
+    MemCopyWrapper(0x1F55);
+    RequestChannelState((struct Data_RequestChannelState_arg0 *)arg0, 1);
     return 2;
   }
   if (temp_r0 == 0) {
-    target_0201ef74((struct Data_func_0201ef74_arg0 *)arg0, 1);
+    RequestChannelState((struct Data_RequestChannelState_arg0 *)arg0, 1);
     return 2;
   }
   {
@@ -361,16 +383,16 @@ s32 main_0201f840_usa_table_scans(struct Data_func_0201f840_arg0 *arg0) {
       }
       temp_r5 = arg0->field_1c74;
     } while (!(temp_r0 & (1 << (temp_r5->field_4 - 1))));
-    temp_r5->field_6 = target_0209ebfc();
+    temp_r5->field_6 = WM_GetDispersionScanPeriod();
     arg0->field_1c74->field_0 = arg0->field_1c30;
     arg0->field_23c1 = 1;
-    if (target_0209f268((s32 *)target_02020104,
-                        (struct Data_func_0209f268_arg1 *)arg0->field_1c74) ==
+    if (WM_StartScan((s32 *)Wireless_HandleScanResult,
+                        (struct Data_WM_StartScan_arg1 *)arg0->field_1c74) ==
         2) {
       return 1;
     }
     arg0->field_23c1 = 0;
-    target_0201ef74((struct Data_func_0201ef74_arg0 *)arg0, 5);
+    RequestChannelState((struct Data_RequestChannelState_arg0 *)arg0, 5);
     return 2;
   }
 }

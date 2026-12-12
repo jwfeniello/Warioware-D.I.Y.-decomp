@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyMicrogameObjectNames main_02030260_usa_m2c_sweep_sp2p4_natural
+#define GenerateRecordPreviewAndCode main_020307fc_usa_m2c_sweep_sp2p4_byte
+#define IsObjectRuleSlotUsed main_02030a34_usa_m2c_sweep_sp2p4_byte
+#define CallIfEnabled target_020075e0
+#define GenerateRecordCodeChars target_0202dba0
+#define BuildGamePreviewTiles target_02031678
+#define MemCopyAsm target_020956d8
+#define CountActiveRuleEntries target_0202de40
+#define IsObjectSlotUsed target_02030964
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,17 +29,17 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_020075e0();
- target_0202dba0();
- target_02031678();
- target_020956d8();
+ CallIfEnabled();
+ GenerateRecordCodeChars();
+ BuildGamePreviewTiles();
+ MemCopyAsm();
 extern M2C_UNK target_0219f920;
 extern M2C_UNK target_021a2d24;
 extern M2C_UNK target_021a2d7a;
-s32 target_0202de40();
-s32 target_02030964();
+s32 CountActiveRuleEntries();
+s32 IsObjectSlotUsed();
 
-s32 main_02030260_usa_m2c_sweep_sp2p4_natural(s32 arg0, s32 arg1) {
+s32 CopyMicrogameObjectNames(s32 arg0, s32 arg1) {
     s32 var_ip;
     s8 temp_r3;
     void *temp_r2;
@@ -46,16 +57,16 @@ s32 main_02030260_usa_m2c_sweep_sp2p4_natural(s32 arg0, s32 arg1) {
     return 1;
 }
 
-void main_020307fc_usa_m2c_sweep_sp2p4_byte(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
-    target_020956d8(&target_021a2d7a, ((void *)arg0) + 0xDA, 6);
+void GenerateRecordPreviewAndCode(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
+    MemCopyAsm(&target_021a2d7a, ((void *)arg0) + 0xDA, 6);
     M2C_FIELD(arg0, u16 *, 0xE0) = (u16) M2C_FIELD(&target_021a2d24, u16 *, 0x54);
     M2C_FIELD(arg0, s32 *, 0xE4) = (s32) M2C_FIELD(&target_021a2d24, s32 *, 0x50);
-    target_020075e0(&target_0219f920, ((void *)arg0) + 0xF0);
+    CallIfEnabled(&target_0219f920, ((void *)arg0) + 0xF0);
     if (M2C_FIELD(arg0, u8 *, 0xA5) == 1) {
         M2C_FIELD(arg0, u8 *, 0xA5) = 0U;
     }
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    target_0202dba0(arg0);
+    GenerateRecordCodeChars(arg0);
     M2C_FIELD(arg0, s16 *, 0xAC) = arg3;
     M2C_FIELD(arg0, s16 *, 0xEE) = arg3;
     M2C_FIELD(arg0, s32 *, 0xD4) = arg1;
@@ -63,17 +74,17 @@ void main_020307fc_usa_m2c_sweep_sp2p4_byte(void *arg0, s32 arg1, s32 arg2, s16 
     M2C_FIELD(arg0, s8 *, 0xB960) = 1;
     M2C_FIELD(arg0, s8 *, 0xB95B) = 6;
     M2C_FIELD(arg0, s8 *, 0xB95A) = 0;
-    target_02031678(arg0);
+    BuildGamePreviewTiles(arg0);
 }
 
-s32 main_02030a34_usa_m2c_sweep_sp2p4_byte(void *arg0, s32 arg1, s32 arg2) {
+s32 IsObjectRuleSlotUsed(void *arg0, s32 arg1, s32 arg2) {
     s32 var_r0;
 
-    if (target_02030964() == 0) {
+    if (IsObjectSlotUsed() == 0) {
         return 0;
     }
     if ((arg2 >= 0) && (arg2 < 6)) {
-        if (target_0202de40((arg2 * 0x78) + ((arg1 * 0x2D0) + (((void *)arg0) + 0xBB89))) != 0) {
+        if (CountActiveRuleEntries((arg2 * 0x78) + ((arg1 * 0x2D0) + (((void *)arg0) + 0xBB89))) != 0) {
             var_r0 = 1;
         } else {
             var_r0 = 0;

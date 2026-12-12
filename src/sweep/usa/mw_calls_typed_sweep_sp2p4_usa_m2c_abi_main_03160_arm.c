@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemMove target_020a8c64
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_020a8c64();
+M2C_UNK MemMove();
 extern M2C_UNK target_021d4680;
 extern s32 target_0207e784();
 
@@ -83,7 +86,7 @@ u32 main_0207e858_usa_m2c_abi_sweep_sp2p4_byte(s16 *arg0, u32 arg1) {
             temp_r1 = M2C_FIELD(temp_r5, u32 *, 0x60);
             if (temp_r0 < temp_r1) {
                 temp_r0_2 = M2C_FIELD(temp_r5, s16 **, 0x5C);
-                target_020a8c64(temp_r0_2, ((void *)temp_r0_2) + temp_r0, temp_r1 - temp_r0);
+                MemMove(temp_r0_2, ((void *)temp_r0_2) + temp_r0, temp_r1 - temp_r0);
                 M2C_FIELD(temp_r5, u32 *, 0x60) = (u32) (M2C_FIELD(temp_r5, u32 *, 0x60) - temp_r0);
                 return 0U;
             }

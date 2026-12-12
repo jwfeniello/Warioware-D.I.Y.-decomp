@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CancelPendingConnectionOp main_02023970_usa_ghidra
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -58,7 +61,7 @@ typedef int code();
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 extern s32 target_02215b30();
 
-void main_02023970_usa_ghidra(undefined *arg0)
+void CancelPendingConnectionOp(undefined *arg0)
 
 {
   int iVar1;

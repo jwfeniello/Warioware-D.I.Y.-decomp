@@ -1,25 +1,35 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetupScenePrompt_021fe848 ov005_021fe848_usa_SetupScenePrompt
+#define ExpandTextMarkers target_0200c084
+#define SetMessageArg target_0200c250
+#define StartTransferPromptAction target_021fc26c
+#define ShowTransferMenuPrompt target_021fcb2c
+#define ConfigureTransferPrompt target_021fff34
+#define GetMessageString target_0200c3cc
+#define ConfigurePromptWindow_02038514 target_02038514
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 class Receiver;
 typedef void (Receiver::*Callback)();
 extern "C" {
 extern Callback target_022050f0;
 extern MemberCallbackRecord target_02204fa0[];
-void target_0200c084(u8 *, int);
-void target_0200c250(u8 *, int, int);
-void target_021fc26c(u8 *, Callback);
-void target_021fcb2c(u8 *, int, u8 *, u8 *);
-void target_021fff34(u8 *, int, int, MemberCallbackRecord);
+void ExpandTextMarkers(u8 *, int);
+void SetMessageArg(u8 *, int, int);
+void StartTransferPromptAction(u8 *, Callback);
+void ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *);
+void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord);
 }
-extern "C" void ov005_021fe848_usa_SetupScenePrompt(u8 *editor) {
-  target_021fc26c(editor, target_022050f0);
-  target_021fff34(editor, 1, 0, target_02204fa0[8]);
-  target_0200c250(editor + 0x28cc8, 0, *(int *)(editor + 0x39fb0));
-  target_0200c084(editor + 0x28cc8,
-                  target_0200c3cc(target_021a2760, *(int *)(editor + 0x28e58)));
-  target_021fcb2c(editor, *(int *)(editor + 0x28ccc), editor + 0x28610,
+extern "C" void SetupScenePrompt_021fe848(u8 *editor) {
+  StartTransferPromptAction(editor, target_022050f0);
+  ConfigureTransferPrompt(editor, 1, 0, target_02204fa0[8]);
+  SetMessageArg(editor + 0x28cc8, 0, *(int *)(editor + 0x39fb0));
+  ExpandTextMarkers(editor + 0x28cc8,
+                  GetMessageString(target_021a2760, *(int *)(editor + 0x28e58)));
+  ShowTransferMenuPrompt(editor, *(int *)(editor + 0x28ccc), editor + 0x28610,
                   editor + 0x28b4c);
   MemberCallbackRecord pos0;
   pos0 = target_02204fa0[40];
   pos0.encodedThisAdjustment -= 112;
-  target_02038514(editor, pos0, target_020bfc00);
+  ConfigurePromptWindow_02038514(editor, pos0, target_020bfc00);
 }

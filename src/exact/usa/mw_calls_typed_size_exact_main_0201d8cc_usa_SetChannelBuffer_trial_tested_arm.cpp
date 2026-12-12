@@ -1,8 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetChannelBuffer main_0201d8cc_usa_SetChannelBuffer_v0
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-unsigned target_02094b6c();
-void target_02094b80(unsigned);
-void target_0201856c(int);
+unsigned DisableIrq();
+void SetIrqDisableBit(unsigned);
+void MemCopyWrapper(int);
 }
 
 struct Channel {
@@ -15,15 +21,15 @@ struct Channel {
 struct ScopeTag { ScopeTag() {} ~ScopeTag() {} };
 struct Saved2 { unsigned p; unsigned q; };
 
-extern "C" void main_0201d8cc_usa_SetChannelBuffer_v0(Channel *s, void *ptr)
+extern "C" void SetChannelBuffer(Channel *s, void *ptr)
 {
     ScopeTag scope;
-    unsigned prior = target_02094b6c();
+    unsigned prior = DisableIrq();
     if (s->active)
-        target_0201856c(0x14a4);
+        MemCopyWrapper(0x14a4);
     if (!ptr)
         ptr = s->buffer;
     s->current = ptr;
-    target_02094b80(prior);
+    SetIrqDisableBit(prior);
 
 }

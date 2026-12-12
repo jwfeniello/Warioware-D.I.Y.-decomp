@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EnableTransferPromptAndOpen ov005_021fdadc_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define RefreshTransferPanelEntrySprites target_02201b00
+#define SetTransferPromptEnabled target_02201bec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,12 +43,12 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_022055f8;
-void target_02201b00();
-void target_02201bec();
+void RefreshTransferPanelEntrySprites();
+void SetTransferPromptEnabled();
 
-void ov005_021fdadc_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0, void *arg1) {
+void EnableTransferPromptAndOpen(void *arg0, void *arg1) {
     M2C_FIELD(arg0, s8 *, 0x25A1) = 1;
-    target_02201bec(arg0, 1, 0);
-    target_02201b00(arg0, arg1, M2C_FIELD(&target_022055f8, const Copy2 *, 0x0));
+    SetTransferPromptEnabled(arg0, 1, 0);
+    RefreshTransferPanelEntrySprites(arg0, arg1, M2C_FIELD(&target_022055f8, const Copy2 *, 0x0));
 }
 

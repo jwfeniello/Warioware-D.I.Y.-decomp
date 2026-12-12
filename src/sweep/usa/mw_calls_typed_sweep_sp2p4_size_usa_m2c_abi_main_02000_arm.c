@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ScriptCmdCastObject main_02049064_usa_m2c_abi_sweep_sp2p4_byte_s
+#define DynamicCast target_020b6384
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,9 +36,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_020c0544;
 extern M2C_UNK target_020c27c8;
-void * target_020b6384();
+void * DynamicCast();
 
-s32 main_02049064_usa_m2c_abi_sweep_sp2p4_byte_s(void *arg0) {
+s32 ScriptCmdCastObject(void *arg0) {
     void *temp_r0;
     void *temp_r0_2;
     void *var_r0;
@@ -47,7 +51,7 @@ s32 main_02049064_usa_m2c_abi_sweep_sp2p4_byte_s(void *arg0) {
     }
     var_r0 = M2C_FIELD(arg0, void **, 8);
     if (var_r0 != NULL) {
-        var_r0 = target_020b6384(var_r0, &target_020c0544, &target_020c27c8, -1);
+        var_r0 = DynamicCast(var_r0, &target_020c0544, &target_020c27c8, -1);
     }
     if (var_r0 != NULL) {
         temp_r0_2 = ((void *)var_r0) + 0x234B4;

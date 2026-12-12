@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplyOamAndFlushImageUploads main_0200ad84_usa_ApplyOamAndFlushImageUploads
+#define NNS_G2dLoadImage1DMapping target_02089710
+#define NNS_G2dApplyOamManExToBaseModule target_02089364
+#define NNS_G2dApplyOamManagerToHW target_02088df0
+#define InitThreeSlotsInvalid target_020896ec
+#define FreeHeapLocked target_0200274c
+/* NAMES END */
 typedef unsigned char u8;
 struct OamManager {
   u8 bytes[28];
@@ -25,31 +33,31 @@ struct ImageProxy {
   int words[9];
 };
 extern "C" {
-void target_02089364(OamManagerEx *), target_02088df0(OamManager *),
-    target_020896ec(ImageProxy *),
-    target_02089710(Image *, int, int, ImageProxy *), target_0200274c(void *);
+void NNS_G2dApplyOamManExToBaseModule(OamManagerEx *), NNS_G2dApplyOamManagerToHW(OamManager *),
+    InitThreeSlotsInvalid(ImageProxy *),
+    NNS_G2dLoadImage1DMapping(Image *, int, int, ImageProxy *), FreeHeapLocked(void *);
 }
 
-extern "C" void main_0200ad84_usa_ApplyOamAndFlushImageUploads(Queue *q) {
+extern "C" void ApplyOamAndFlushImageUploads(Queue *q) {
   for (int i = 0; i < 2; i++) {
-    target_02089364(&q->ext[i]);
-    target_02088df0(&q->oam[i]);
+    NNS_G2dApplyOamManExToBaseModule(&q->ext[i]);
+    NNS_G2dApplyOamManagerToHW(&q->oam[i]);
   }
   if (q->count) {
     ImageProxy proxy;
-    target_020896ec(&proxy);
+    InitThreeSlotsInvalid(&proxy);
     for (unsigned i = 0; i < q->count; i++) {
       Queue *b = (Queue *)((u8 *)q + i * 16);
       Image **image = &b->uploads[0].image;
       if ((*image)->mapping >= 16 && (*image)->mapping <= 0x200010) {
         unsigned *flags = &b->uploads[0].flags;
         if (q->uploads[i].flags & 16)
-          target_02089710(*image, q->uploads[i].address, 1, &proxy);
+          NNS_G2dLoadImage1DMapping(*image, q->uploads[i].address, 1, &proxy);
         if (*flags & 32)
-          target_02089710(*image, q->uploads[i].address, 2, &proxy);
+          NNS_G2dLoadImage1DMapping(*image, q->uploads[i].address, 2, &proxy);
       }
       if (q->uploads[i].file) {
-        target_0200274c(q->uploads[i].file);
+        FreeHeapLocked(q->uploads[i].file);
         *(void **)((u8 *)q + (i << 4) + 0x1ba8) = 0;
       }
     }

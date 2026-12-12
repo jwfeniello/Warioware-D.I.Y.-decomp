@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetFrameSpriteAnimation ov022_021eb0ec_usa_m2c_stackargs_sweep_sp2p4_byte
+#define SetSpriteAnimationIndex target_0200aa2c
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,12 +36,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern u64 target_020b3f68_pair();
-s32 target_020b3f68(s32, s32);
-void target_0200aa2c(void *, s16);
+s32 _s32_div_f(s32, s32);
+void SetSpriteAnimationIndex(void *, s16);
 
-void ov022_021eb0ec_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0, s32 arg1) {
-    target_0200aa2c(((void *)arg0) + 0x42DFC, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68(arg1, 0x64), 0xA)) + 2));
-    target_0200aa2c(((void *)arg0) + 0x42F6C, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68(arg1, 0xA), 0xA)) + 2));
-    target_0200aa2c(((void *)arg0) + 0x430DC, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 2));
+void SetFrameSpriteAnimation(void *arg0, s32 arg1) {
+    SetSpriteAnimationIndex(((void *)arg0) + 0x42DFC, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0x64), 0xA)) + 2));
+    SetSpriteAnimationIndex(((void *)arg0) + 0x42F6C, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0xA), 0xA)) + 2));
+    SetSpriteAnimationIndex(((void *)arg0) + 0x430DC, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 2));
 }
 

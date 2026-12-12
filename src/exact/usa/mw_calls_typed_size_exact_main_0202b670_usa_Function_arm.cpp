@@ -1,3 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSaveArchiveResource main_0202b670_usa_Function
+#define ReadCardFileWithRetry target_0202b578
+#define LookupSaveArchiveTable0 target_0202d188
+#define LookupModeTableA target_0202d284
+#define MemCopy32 target_020955c4
+#define StartCardReadThread target_02006ec8
+#define ReadDeviceDataWithRetry target_02006d1c
+#define LoadTwoResources target_0200136c
+#define LookupSaveArchiveTable1 target_0202d1dc
+#define LookupSaveArchiveTable2 target_0202d230
+#define LookupModeTableB target_0202d2b0
+#define GetSaveBlockOffset target_020285b4
+#define ValidateRecordChecksum target_0202d95c
+#define IsValidArchiveHeader target_0202da58
+#define UpdateTileCellData target_02028b90
+#define ClearBuffer100 target_0202d760
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -8,21 +26,21 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 target_020c0e00[];
 extern u8 target_0219f920[];
-void target_0200136c(void *a);
-u32 target_0202d188(u32 a, u32 b);
-u32 target_0202d1dc(u32 a, u32 b);
-u32 target_0202d230(u32 a, u32 b);
-u32 target_0202d284(u32 a, u32 b);
-u32 target_0202d2b0(u32 a, u32 b);
-void target_0202b578(void *self, u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e);
-void target_020955c4(void *dst, void *src, u32 size);
-u32 target_020285b4(u32 a, u32 b);
-void target_02006ec8(void *obj, u32 a, void *b, u32 c);
-void target_02006d1c(void *obj, u32 a, void *b, u32 c);
-s32 target_0202d95c(void *buf, u32 a);
-s32 target_0202da58(void *buf);
-void target_02028b90(u8 *a, u32 b, u32 c, void *d);
-void target_0202d760(void *buf);
+void LoadTwoResources(void *a);
+u32 LookupSaveArchiveTable0(u32 a, u32 b);
+u32 LookupSaveArchiveTable1(u32 a, u32 b);
+u32 LookupSaveArchiveTable2(u32 a, u32 b);
+u32 LookupModeTableA(u32 a, u32 b);
+u32 LookupModeTableB(u32 a, u32 b);
+void ReadCardFileWithRetry(void *self, u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e);
+void MemCopy32(void *dst, void *src, u32 size);
+u32 GetSaveBlockOffset(u32 a, u32 b);
+void StartCardReadThread(void *obj, u32 a, void *b, u32 c);
+void ReadDeviceDataWithRetry(void *obj, u32 a, void *b, u32 c);
+s32 ValidateRecordChecksum(void *buf, u32 a);
+s32 IsValidArchiveHeader(void *buf);
+void UpdateTileCellData(u8 *a, u32 b, u32 c, void *d);
+void ClearBuffer100(void *buf);
 }
 
 #pragma always_inline on
@@ -58,14 +76,14 @@ struct Inner { u8 pad[0x23000]; Rec recs[16]; };
 
 static inline void SetBusy(u8 *self) { S(self)->busy = 2; }
 
-#define LOAD_AND_CHECK()                                                                  x = target_020285b4(a, idx & 0xff);                                                   if (direct) {                                                                             SetBusy(self);                                                           if (small) {                                                                              target_02006ec8(target_0219f920, x, buf, size);                                   } else {                                                                                  target_02006ec8(target_0219f920, x + 0x100, buf + 0x100, size - 0x100);           }                                                                                 } else {                                                                                  if (small) {                                                                              target_02006d1c(target_0219f920, x, buf, size);                                   } else {                                                                                  target_02006d1c(target_0219f920, x + 0x100, buf + 0x100, size - 0x100);           }                                                                                 }                                                                                     if (target_0202d95c(buf, 0) != 0 && target_0202da58(buf) != 0) {                          return;                                                                           }
+#define LOAD_AND_CHECK()                                                                  x = GetSaveBlockOffset(a, idx & 0xff);                                                   if (direct) {                                                                             SetBusy(self);                                                           if (small) {                                                                              StartCardReadThread(target_0219f920, x, buf, size);                                   } else {                                                                                  StartCardReadThread(target_0219f920, x + 0x100, buf + 0x100, size - 0x100);           }                                                                                 } else {                                                                                  if (small) {                                                                              ReadDeviceDataWithRetry(target_0219f920, x, buf, size);                                   } else {                                                                                  ReadDeviceDataWithRetry(target_0219f920, x + 0x100, buf + 0x100, size - 0x100);           }                                                                                 }                                                                                     if (ValidateRecordChecksum(buf, 0) != 0 && IsValidArchiveHeader(buf) != 0) {                          return;                                                                           }
 
-extern "C" void main_0202b670_usa_Function(u8 *self, u8 *buf, u32 a, u32 kind, u32 b, u16 flags,
+extern "C" void LoadSaveArchiveResource(u8 *self, u8 *buf, u32 a, u32 kind, u32 b, u16 flags,
                                            u8 small, u32 size, u8 direct, u8 *data) {
     u32 x;
     s32 idx;
 
-    target_0200136c(target_020c0e00);
+    LoadTwoResources(target_020c0e00);
     S(self)->a = a;
     S(self)->kind = kind;
     S(self)->b = b;
@@ -77,24 +95,24 @@ extern "C" void main_0202b670_usa_Function(u8 *self, u8 *buf, u32 a, u32 kind, u
         if ((data + a * 0x5f + b)[0x950] == 0) {
             return;
         }
-        x = target_0202d188(a, b);
-        target_0202b578(self, buf, a, x, small, size, direct);
+        x = LookupSaveArchiveTable0(a, b);
+        ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
         return;
     case 4:
-        x = target_0202d1dc(a, b);
-        target_0202b578(self, buf, a, x, small, size, direct);
+        x = LookupSaveArchiveTable1(a, b);
+        ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
         return;
     case 5:
-        x = target_0202d230(a, b);
-        target_0202b578(self, buf, a, x, small, size, direct);
+        x = LookupSaveArchiveTable2(a, b);
+        ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
         return;
     case 7:
-        x = target_0202d284(a, b);
-        target_0202b578(self, buf, a, x, small, size, direct);
+        x = LookupModeTableA(a, b);
+        ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
         return;
     case 8:
-        x = target_0202d2b0(a, b);
-        target_0202b578(self, buf, a, x, small, size, direct);
+        x = LookupModeTableB(a, b);
+        ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
         return;
     case 0:
     case 3:
@@ -103,24 +121,24 @@ extern "C" void main_0202b670_usa_Function(u8 *self, u8 *buf, u32 a, u32 kind, u
         switch (flags & 0xf000) {
         case 0xe000:
             if (small) {
-                target_020955c4(self + 0x13000, buf, size);
+                MemCopy32(self + 0x13000, buf, size);
             } else {
-                target_020955c4(((u8 (*)[0x100])(self + 0x13000))[1], buf + 0x100, size - 0x100);
+                MemCopy32(((u8 (*)[0x100])(self + 0x13000))[1], buf + 0x100, size - 0x100);
             }
             return;
         case 0xc000:
             if (idx == -1) {
                 return;
             }
-            x = target_0202d188(a, idx);
-            target_0202b578(self, buf, a, x, small, size, direct);
+            x = LookupSaveArchiveTable0(a, idx);
+            ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
             return;
         case 0xb000:
             if (idx == -1) {
                 return;
             }
-            x = target_0202d284(a, idx);
-            target_0202b578(self, buf, a, x, small, size, direct);
+            x = LookupModeTableA(a, idx);
+            ReadCardFileWithRetry(self, buf, a, x, small, size, direct);
             return;
         }
         if (idx == -1) {
@@ -134,14 +152,14 @@ extern "C" void main_0202b670_usa_Function(u8 *self, u8 *buf, u32 a, u32 kind, u
         case 0: {
             u16 *slot = (u16 *)(data + a * 0xb6) + b + 0x300;
             slot[0x70] = 0;
-            target_02028b90(data, a, b, slot);
+            UpdateTileCellData(data, a, b, slot);
             break;
         }
         case 3:
             ((u16 *)(data + a * 6) + b)[0x49f] = 0;
             break;
         }
-        target_0202d760(buf);
+        ClearBuffer100(buf);
         return;
     case 6:
         idx = (flags & 0xff) - 1;

@@ -1,4 +1,30 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshGraphicsCanvasControls ov017_021ef030_usa_paired_context_v0
+#define SetControlVisibility target_0200ea20
+#define IsSceneModeInRange3To5 target_021e3080
+#define _s32_div_f target_020b3f68
+#define SetSpriteAnimationIndex target_0200aa2c
+#define CloseControlIfOpen target_0200e4a4
+#define SetEntryAnimation target_02011960
+#define PositionGraphicsToolCursor_021f35e0 target_021f35e0
+#define UpdateGraphicsMenuObjects target_021f3ae8
+#define GetCanvasPixel target_01ff8a38
+#define GetTilemapCell target_0200967c
+#define GetBrushSizeIndex target_021f5e64
+#define GetTiledPixel4bpp target_0202ccb8
+#define FillBufferRange target_01ff8398
+#define FillTileRect target_01ff842c
+#define SetCanvasPixel target_01ff89bc
+#define LoadTwoResources target_0200136c
+#define FillTilemapRange target_02008e20
+#define LoadTileResourceAt target_02008fac
+#define CopyTilemap target_02008fe0
+#define DrawTiledWindow target_0200910c
+#define LoadScreenTilemap target_02009380
+#define SetTilemapCell target_020094f0
+#define ClampInt_021e4664 target_021e4664
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,11 +55,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_01ff8398_arg0 {
+struct Data_FillBufferRange_arg0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_01ff842c_arg0 {
+struct Data_FillTileRect_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[4];
@@ -46,7 +72,7 @@ struct Data_func_01ff842c_arg0 {
     s32 field_20;
     s32 field_24;
 };
-struct Data_func_01ff89bc_arg0 {
+struct Data_SetCanvasPixel_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[4];
@@ -59,7 +85,7 @@ struct Data_func_01ff89bc_arg0 {
     s32 field_20;
     s32 field_24;
 };
-struct Data_func_01ff8a38_arg0 {
+struct Data_GetCanvasPixel_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u8 padding_16[2];
@@ -68,26 +94,26 @@ struct Data_func_01ff8a38_arg0 {
     s32 field_20;
     s32 field_24;
 };
-struct Data_func_02008e20_arg0 {
+struct Data_FillTilemapRange_arg0 {
     u8 padding_0[8];
     u16 field_8;
 };
-struct Data_func_02008fac_arg2 {
+struct Data_LoadTileResourceAt_arg2 {
     u8 padding_0[4];
     u32 field_4;
     u16 field_8;
 };
-struct Data_func_02008fac_arg0 {
+struct Data_LoadTileResourceAt_arg0 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_02008fe0_arg3 {
+struct Data_CopyTilemap_arg3 {
     u8 padding_0[10];
     u16 field_a;
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_02008fe0_arg0 {
+struct Data_CopyTilemap_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -95,7 +121,7 @@ struct Data_func_02008fe0_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_0200910c_arg0 {
+struct Data_DrawTiledWindow_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -103,7 +129,7 @@ struct Data_func_0200910c_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_02009380_arg0 {
+struct Data_LoadScreenTilemap_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u16 field_8;
@@ -111,7 +137,7 @@ struct Data_func_02009380_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_020094f0_arg0 {
+struct Data_SetTilemapCell_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -119,50 +145,50 @@ struct Data_func_020094f0_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_0200967c_arg0 {
+struct Data_GetTilemapCell_arg0 {
     u8 padding_0[10];
     u16 field_a;
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_0200aa2c_arg0_field1c {
+struct Data_SetSpriteAnimationIndex_arg0_field1c {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field24 {
+struct Data_SetSpriteAnimationIndex_arg0_field24 {
     u8 padding_0[4];
     u16 field_4;
 };
-struct Data_func_0200aa2c_arg0_field3c {
+struct Data_SetSpriteAnimationIndex_arg0_field3c {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54_fieldc {
+struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54 {
+struct Data_SetSpriteAnimationIndex_arg0_field54 {
     u8 padding_0[12];
-    struct Data_func_0200aa2c_arg0_field54_fieldc * field_c;
+    struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc * field_c;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
-    struct Data_func_0200aa2c_arg0_field1c * field_1c;
+    struct Data_SetSpriteAnimationIndex_arg0_field1c * field_1c;
     u8 padding_20[4];
-    struct Data_func_0200aa2c_arg0_field24 * field_24;
+    struct Data_SetSpriteAnimationIndex_arg0_field24 * field_24;
     u8 padding_28[4];
     u32 field_2c;
     u8 padding_30[12];
-    struct Data_func_0200aa2c_arg0_field3c * field_3c;
+    struct Data_SetSpriteAnimationIndex_arg0_field3c * field_3c;
     u8 padding_40[16];
     u32 field_50;
-    struct Data_func_0200aa2c_arg0_field54 * field_54;
+    struct Data_SetSpriteAnimationIndex_arg0_field54 * field_54;
     u32 field_58;
     u8 padding_5c[28];
     s16 field_78;
 };
-struct Data_func_0200e4a4_arg0 {
+struct Data_CloseControlIfOpen_arg0 {
     u8 padding_0[36];
     u32 field_24;
     u8 padding_28[4];
@@ -184,21 +210,21 @@ struct Data_func_0200e4a4_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -566,60 +592,60 @@ struct Data_func_ov017_021f5e64_arg0 {
 extern M2C_UNK target_02202c10;
 extern s16 target_021a2b78;
 extern s32 target_021a2c94;
-extern struct Data_func_02008e20_arg0 target_021a0ae4;
-extern struct Data_func_02008fe0_arg0 target_021a0ad0;
+extern struct Data_FillTilemapRange_arg0 target_021a0ae4;
+extern struct Data_CopyTilemap_arg0 target_021a0ad0;
 extern u32 target_021a2bb4;
 extern u8 target_022052c4;
-s32 target_01ff8a38(struct Data_func_01ff8a38_arg0 *, s32, s32);
-s32 target_0200967c(struct Data_func_0200967c_arg0 *, u32, u32);
-s32 target_021e3080(void *);
-s32 target_021f5e64(struct Data_func_ov017_021f5e64_arg0 *);
-u8 * target_020b3f68(s32, s32);
-u8 target_0202ccb8(s32, s32, s32, s32);
-void target_01ff8398(struct Data_func_01ff8398_arg0 *, s32);
-void target_01ff842c(struct Data_func_01ff842c_arg0 *, s32, s32, u32, u32, s32);
-void target_01ff89bc(struct Data_func_01ff89bc_arg0 *, s32, s32, u8);
-void target_0200136c(u8 *);
-void target_02008e20(struct Data_func_02008e20_arg0 *, u16);
-void target_02008fac(struct Data_func_02008fac_arg0 *, s32, struct Data_func_02008fac_arg2 *);
-void target_02008fe0(struct Data_func_02008fe0_arg0 *, s32, s32, struct Data_func_02008fe0_arg3 *);
-void target_0200910c(struct Data_func_0200910c_arg0 *, u32, u32, s32, s32, void *);
-void target_02009380(struct Data_func_02009380_arg0 *, M2C_UNK *, s32, s32);
-void target_020094f0(struct Data_func_020094f0_arg0 *, u16, s32, s32);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_0200e4a4(struct Data_func_0200e4a4_arg0 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_021e4664(s32 *, s32, s32);
-void target_021f35e0(struct Data_func_ov017_021f35e0_arg0 *);
-void target_021f3ae8(struct Data_func_ov017_021f3ae8_arg0 *, s32);
+s32 GetCanvasPixel(struct Data_GetCanvasPixel_arg0 *, s32, s32);
+s32 GetTilemapCell(struct Data_GetTilemapCell_arg0 *, u32, u32);
+s32 IsSceneModeInRange3To5(void *);
+s32 GetBrushSizeIndex(struct Data_func_ov017_021f5e64_arg0 *);
+u8 * _s32_div_f(s32, s32);
+u8 GetTiledPixel4bpp(s32, s32, s32, s32);
+void FillBufferRange(struct Data_FillBufferRange_arg0 *, s32);
+void FillTileRect(struct Data_FillTileRect_arg0 *, s32, s32, u32, u32, s32);
+void SetCanvasPixel(struct Data_SetCanvasPixel_arg0 *, s32, s32, u8);
+void LoadTwoResources(u8 *);
+void FillTilemapRange(struct Data_FillTilemapRange_arg0 *, u16);
+void LoadTileResourceAt(struct Data_LoadTileResourceAt_arg0 *, s32, struct Data_LoadTileResourceAt_arg2 *);
+void CopyTilemap(struct Data_CopyTilemap_arg0 *, s32, s32, struct Data_CopyTilemap_arg3 *);
+void DrawTiledWindow(struct Data_DrawTiledWindow_arg0 *, u32, u32, s32, s32, void *);
+void LoadScreenTilemap(struct Data_LoadScreenTilemap_arg0 *, M2C_UNK *, s32, s32);
+void SetTilemapCell(struct Data_SetTilemapCell_arg0 *, u16, s32, s32);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void CloseControlIfOpen(struct Data_CloseControlIfOpen_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void ClampInt_021e4664(s32 *, s32, s32);
+void PositionGraphicsToolCursor_021f35e0(struct Data_func_ov017_021f35e0_arg0 *);
+void UpdateGraphicsMenuObjects(struct Data_func_ov017_021f3ae8_arg0 *, s32);
 
 typedef struct { u8 d[0x174]; } Widget174;
 typedef struct { u8 d[0x170]; } Widget170;
-#define W(off) ((struct Data_func_0200ea20_arg0 *)(&a->padding_0[0] + (off)))
-void ov017_021ef030_usa_paired_context_v0(struct Data_func_ov017_021ef030_arg0 *a) {
+#define W(off) ((struct Data_SetControlVisibility_arg0 *)(&a->padding_0[0] + (off)))
+void RefreshGraphicsCanvasControls(struct Data_func_ov017_021ef030_arg0 *a) {
     s32 offY, offX, halfY, halfX, w, h, scale, fitY, fitX;
     s32 i;
 
     h = a->field_1dde0;
     scale = a->field_1dd98;
     offY = a->field_1dd60;
-    halfY = ((s32)(a->field_1dd58 - offY) + (s32)target_020b3f68(h << 12, scale)) / 2;
+    halfY = ((s32)(a->field_1dd58 - offY) + (s32)_s32_div_f(h << 12, scale)) / 2;
     w = a->field_1dddc;
     offX = a->field_1dd5c;
-    halfX = ((s32)(a->field_1dd54 - offX) + (s32)target_020b3f68(w << 12, scale)) / 2;
+    halfX = ((s32)(a->field_1dd54 - offX) + (s32)_s32_div_f(w << 12, scale)) / 2;
     fitY = h < (offY * scale) / 4096;
     fitX = w < (offX * scale) / 4096;
     for (i = 0; i < 10; i++) {
-        target_0200ea20((struct Data_func_0200ea20_arg0 *)&((Widget174 *)(&a->padding_0[0] + 0x2c74))[i], 1);
+        SetControlVisibility((struct Data_SetControlVisibility_arg0 *)&((Widget174 *)(&a->padding_0[0] + 0x2c74))[i], 1);
     }
     for (i = 0; i < 32; i++) {
-        target_0200ea20((struct Data_func_0200ea20_arg0 *)&((Widget170 *)(&a->padding_0[0] + 0x8f28))[i], 1);
+        SetControlVisibility((struct Data_SetControlVisibility_arg0 *)&((Widget170 *)(&a->padding_0[0] + 0x8f28))[i], 1);
     }
-    target_0200ea20(W(0xb768), fitY && M2C_FIELD(a, s32 *, 0x1DD68) != halfY);
-    target_0200ea20(W(0xb8d8), fitY && M2C_FIELD(a, s32 *, 0x1DD68) != (s32)a->field_1dd58 - halfY);
-    target_0200ea20(W(0xbbb8), fitX && M2C_FIELD(a, s32 *, 0x1DD64) != (s32)a->field_1dd54 - halfX);
-    target_0200ea20(W(0xba48), fitX && M2C_FIELD(a, s32 *, 0x1DD64) != halfX);
+    SetControlVisibility(W(0xb768), fitY && M2C_FIELD(a, s32 *, 0x1DD68) != halfY);
+    SetControlVisibility(W(0xb8d8), fitY && M2C_FIELD(a, s32 *, 0x1DD68) != (s32)a->field_1dd58 - halfY);
+    SetControlVisibility(W(0xbbb8), fitX && M2C_FIELD(a, s32 *, 0x1DD64) != (s32)a->field_1dd54 - halfX);
+    SetControlVisibility(W(0xba48), fitX && M2C_FIELD(a, s32 *, 0x1DD64) != halfX);
     a->field_b77c = a->field_1dd44 + 0x80;
     a->field_b77e = 0x62 - a->field_1dde0 / 2 + a->field_1dd48;
     a->field_b8ec = a->field_1dd44 + 0x80;
@@ -628,17 +654,17 @@ void ov017_021ef030_usa_paired_context_v0(struct Data_func_ov017_021ef030_arg0 *
     a->field_ba5e = a->field_1dd48 + 0x60;
     a->field_bbcc = a->field_1dddc / 2 + 0x7E + a->field_1dd44;
     a->field_bbce = a->field_1dd48 + 0x60;
-    target_0200ea20(W(0x9098), a->field_24c4 == 0);
+    SetControlVisibility(W(0x9098), a->field_24c4 == 0);
     if (a->field_1cdcf != 0) {
         if (a->field_1cda3 == 0) {
-            target_0200e4a4((struct Data_func_0200e4a4_arg0 *)W(0x9098));
+            CloseControlIfOpen((struct Data_CloseControlIfOpen_arg0 *)W(0x9098));
         }
-        target_02011960((struct Data_func_02011960_arg0 *)W(0x9098), 1, 0);
+        SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *)W(0x9098), 1, 0);
     }
-    target_0200ea20(W(0xbd28), target_021a2c94 == 1);
-    target_021f35e0((struct Data_func_ov017_021f35e0_arg0 *)a);
-    target_0200ea20(W(0x1c380), target_021a2c94 == 1 || target_021a2c94 == 4);
-    target_0200ea20(W(0x1c4f0), target_021a2c94 == 4);
+    SetControlVisibility(W(0xbd28), target_021a2c94 == 1);
+    PositionGraphicsToolCursor_021f35e0((struct Data_func_ov017_021f35e0_arg0 *)a);
+    SetControlVisibility(W(0x1c380), target_021a2c94 == 1 || target_021a2c94 == 4);
+    SetControlVisibility(W(0x1c4f0), target_021a2c94 == 4);
     a->field_2bb8 = (a->field_2bb8 & ~1) | 1;
     a->field_3558 = (a->field_3558 & ~1) | 1;
     a->field_30fc = (a->field_30fc & ~1) | 1;
@@ -661,19 +687,19 @@ void ov017_021ef030_usa_paired_context_v0(struct Data_func_ov017_021ef030_arg0 *
     a->field_ad84 = (a->field_ad84 & ~1) | 1;
     a->field_aaa4 = (a->field_aaa4 & ~1) | 1;
     a->field_ac14 = (a->field_ac14 & ~1) | 1;
-    a->field_aef4 = (a->field_aef4 & ~1) | ((target_021e3080(a) == 0) & 1);
-    a->field_b064 = (a->field_b064 & ~1) | (target_021e3080(a) & 1);
+    a->field_aef4 = (a->field_aef4 & ~1) | ((IsSceneModeInRange3To5(a) == 0) & 1);
+    a->field_b064 = (a->field_b064 & ~1) | (IsSceneModeInRange3To5(a) & 1);
     a->field_b344 = (a->field_b344 & ~1) | 1;
     if (a->field_1cd9c == 0 &&
         target_021a2bb4 >= (a->field_2534 >> 1) - ((target_021a2c94 == 2 || target_021a2c94 == 5) ? 1 : 2)) {
-        target_0200ea20(W(0x9658), 1);
-        target_0200aa2c((struct Data_func_0200aa2c_arg0 *)W(0x9720), 0x5F);
+        SetControlVisibility(W(0x9658), 1);
+        SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *)W(0x9720), 0x5F);
         a->field_9678 &= ~0x80;
         a->field_9684 = (a->field_9684 & ~1) | 1;
     } else {
         a->field_9684 &= ~1;
     }
-    target_0200ea20(W(0xe2c8), 0);
-    target_0200ea20(W(0xe158), 0);
-    target_021f3ae8((struct Data_func_ov017_021f3ae8_arg0 *)a, 0);
+    SetControlVisibility(W(0xe2c8), 0);
+    SetControlVisibility(W(0xe158), 0);
+    UpdateGraphicsMenuObjects((struct Data_func_ov017_021f3ae8_arg0 *)a, 0);
 }

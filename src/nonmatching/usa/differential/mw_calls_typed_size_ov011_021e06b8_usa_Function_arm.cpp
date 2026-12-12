@@ -1,3 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetControlVisibility target_0200ea20
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define SetSpriteAnimationIndex target_0200aa2c
+#define GetSpriteTileNumber target_0200aa84
+#define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
+#define GetMessageString target_0200c3cc
+#define MemClear target_020b68d0
+#define NNSi_G2dTextCanvasDrawText target_0208b7c8
+#define PositionSceneMotionSprites target_021e13f0
+#define GetEntrySpriteIndex target_021e1788
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -23,16 +35,16 @@ struct Pair {
 };
 
 extern "C" {
-int target_0200aa84(void *);
-void target_0208b0c4(VObj *, int, int, int, int);
-int target_0200c3cc(void *, int);
-void target_020b68d0(Pair *, int);
-void target_0208b7c8(Text *, int, int, int, int, int, Pair);
-int target_01ff80b4(void *, int, int);
-void target_021e13f0(void *, int, s32, s32);
-void target_0200ea20(void *, int);
-int target_021e1788(void *, s32);
-void target_0200aa2c(void *, int);
+int GetSpriteTileNumber(void *);
+void NNS_G2dCharCanvasInitForOBJ1D(VObj *, int, int, int, int);
+int GetMessageString(void *, int);
+void MemClear(Pair *, int);
+void NNSi_G2dTextCanvasDrawText(Text *, int, int, int, int, int, Pair);
+int RandomRangeInclusive_01ff80b4(void *, int, int);
+void PositionSceneMotionSprites(void *, int, s32, s32);
+void SetControlVisibility(void *, int);
+int GetEntrySpriteIndex(void *, s32);
+void SetSpriteAnimationIndex(void *, int);
 
 extern u8 target_021e47a0[];
 extern u8 target_021a0a38[];
@@ -61,19 +73,19 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
       continue;
     }
     COUNT++;
-    int tile = target_0200aa84(SPR(i + 0xc) + 0xc8);
+    int tile = GetSpriteTileNumber(SPR(i + 0xc) + 0xc8);
     VObj obj;
-    target_0208b0c4(&obj, 0x6400000 + (tile << 7), 0x12, 2, 4);
+    NNS_G2dCharCanvasInitForOBJ1D(&obj, 0x6400000 + (tile << 7), 0x12, 2, 4);
     obj.vt[1](&obj, 0);
     Text text;
     text.obj = &obj;
     text.font = target_021a0a38;
     text.a = 0;
     text.b = 1;
-    int str = target_0200c3cc(target_021a2760, TBL(i) + 0x3a0020);
+    int str = GetMessageString(target_021a2760, TBL(i) + 0x3a0020);
     u8 *font = text.font;
     Pair p;
-    target_020b68d0(&p, 2);
+    MemClear(&p, 2);
     switch ((*(u8 **)(*(u8 **)font + 8))[7]) {
     case 0:
     case 7:
@@ -92,10 +104,10 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
       p.y = -1;
       break;
     }
-    target_0208b7c8(&text, 0x40, 8, 2, 0x212, str, p);
+    NNSi_G2dTextCanvasDrawText(&text, 0x40, 8, 2, 0x212, str, p);
   }
 
-  int idx = target_01ff80b4(target_01ffe200, 0, 2);
+  int idx = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 2);
   u8 *t = 0;
   switch (COUNT) {
   case 1: t = PICK(target_021e5ba0); break;
@@ -106,7 +118,7 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
   case 6: t = PICK(target_021e5bc4); break;
   }
   int flag = 0;
-  if (target_01ff80b4(target_01ffe200, 0, 1) != 0) {
+  if (RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 1) != 0) {
     flag = 1;
   }
   if (t != 0) {
@@ -124,7 +136,7 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
       W(e, 8) = W(e, 0x1c);
       W(e, 0xc) = W(e, 0x20);
       W(e, 0x10) = 0;
-      W(e, 0x14) = target_01ff80b4(target_01ffe200, 0, 0xffff);
+      W(e, 0x14) = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 0xffff);
       W(e, 0x18) = 0;
       W(e, 0x34) = W(r, 0x18);
       W(e, 0x38) = W(r, 0x1c);
@@ -148,21 +160,21 @@ extern "C" void ov011_021e06b8_usa_Function(u8 *self, int which) {
   for (int i = 0; i < 6; i++) {
     u8 *e = ENT(i);
     if (i < COUNT) {
-      target_021e13f0(self, i, W(e, 8), W(e, 0xc));
+      PositionSceneMotionSprites(self, i, W(e, 8), W(e, 0xc));
       u8 *s = SPR(i);
-      target_0200ea20(s, 1);
-      target_0200aa2c(s + 0xc8, target_021e1788(self, W(e, 0x44)));
+      SetControlVisibility(s, 1);
+      SetSpriteAnimationIndex(s + 0xc8, GetEntrySpriteIndex(self, W(e, 0x44)));
       s = SPR(i + 6);
-      target_0200ea20(s, 1);
-      target_0200aa2c(s + 0xc8, 0x37);
+      SetControlVisibility(s, 1);
+      SetSpriteAnimationIndex(s + 0xc8, 0x37);
       s = SPR(i + 0xc);
-      target_0200ea20(s, 1);
+      SetControlVisibility(s, 1);
       u16 *h = (u16 *)(s + 0x164);
       *h = (*h & ~0xf000) | 0x6000;
     } else {
-      target_0200ea20(SPR(i), 0);
-      target_0200ea20(SPR(i + 6), 0);
-      target_0200ea20(SPR(i + 0xc), 0);
+      SetControlVisibility(SPR(i), 0);
+      SetControlVisibility(SPR(i + 6), 0);
+      SetControlVisibility(SPR(i + 0xc), 0);
     }
   }
 }

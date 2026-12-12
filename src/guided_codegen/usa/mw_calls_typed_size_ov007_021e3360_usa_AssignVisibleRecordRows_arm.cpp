@@ -1,11 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AssignVisibleRecordRows ov007_021e3360_usa_AssignVisibleRecordRows
+#define GetTouchPosition target_020059b4
+#define PlaySoundEffect target_02005ba4
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_020c97d8[];
-unsigned short *target_020059b4(void *);
-void target_02005ba4(void *, int);
+unsigned short *GetTouchPosition(void *);
+void PlaySoundEffect(void *, int);
 }
 
-extern "C" void ov007_021e3360_usa_AssignVisibleRecordRows(u8 *s) {
+extern "C" void AssignVisibleRecordRows(u8 *s) {
   u8 used[6], bound[6];
   (*(int *)(s + 0x11940)) = *(int *)(s + 0x1192c) / 16;
   for (int i = 0; i < 6; i++) {

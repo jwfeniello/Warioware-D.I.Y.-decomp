@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define QueueDmaCopy main_02002918_usa_QueueDmaCopy
+#define EnqueueDmaRequest target_02002b8c
+/* NAMES END */
 struct SourceWord {
   unsigned address : 28, reserved : 4;
 };
@@ -10,9 +14,9 @@ struct Transfer {
   unsigned size;
   void *allocation;
 };
-extern "C" void target_02002b8c(void *, Transfer *);
+extern "C" void EnqueueDmaRequest(void *, Transfer *);
 
-extern "C" void main_02002918_usa_QueueDmaCopy(void *queue, unsigned src,
+extern "C" void QueueDmaCopy(void *queue, unsigned src,
                                                unsigned dst, unsigned size,
                                                int width, void *owned) {
   Transfer cmd;
@@ -23,5 +27,5 @@ extern "C" void main_02002918_usa_QueueDmaCopy(void *queue, unsigned src,
   cmd.dest.fill = 0;
   cmd.size = size;
   cmd.allocation = owned;
-  target_02002b8c(queue, &cmd);
+  EnqueueDmaRequest(queue, &cmd);
 }

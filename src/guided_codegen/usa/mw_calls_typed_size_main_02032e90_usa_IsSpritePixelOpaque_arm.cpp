@@ -1,6 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsSpritePixelOpaque main_02032e90_usa_IsSpritePixelOpaque
+/* NAMES END */
 typedef unsigned char u8;
 
-extern "C" int main_02032e90_usa_IsSpritePixelOpaque(u8 *sprite, int x, int y) {
+extern "C" int IsSpritePixelOpaque(u8 *sprite, int x, int y) {
   int pixel = 0;
   if (!*(void **)(sprite + 0xc8))
     return pixel;

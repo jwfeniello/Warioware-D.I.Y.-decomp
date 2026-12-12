@@ -1,3 +1,40 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateNetworkWorkerRequest main_020225b4_usa_Function
+#define AdvanceNetworkStateMachine target_02022d3c
+#define RequestSessionStart target_02022db8
+#define CancelPendingConnectionOp target_02023970
+#define FindOrInsertEntry target_02024bf8
+#define SetUniqueEntry target_02024db4
+#define ResetWorkerEntry target_02024eac
+#define CompactEntryList target_02024efc
+#define SetFlagFC1Guarded target_02025108
+#define IsWorkerResultReady target_02025184
+#define CheckConnectionOrSetError target_020251ac
+#define BeginWorkerUpdate target_020251f4
+#define BeginNetworkRequest target_02025244
+#define StartNetworkSendBuffer target_020252b0
+#define SetFlagFEAGuarded target_02025838
+#define StartNetworkRequestIfReadyB target_02025878
+#define StartNetworkRequestIfReadyC target_020258d0
+#define StartNetworkRequest target_02025928
+#define CallCheckNetworkRequestReady target_02025974
+#define StartNetworkRequestIfReady target_02025980
+#define StartNetworkRequestWithCallback target_020259e0
+#define StartNamedNetworkTransfer target_02025a54
+#define OpenNamedNetworkTransferIfReady target_02025ac0
+#define StartNetworkRequestIfReady_02025b18 target_02025b18
+#define StartNetworkTransfer target_02025bb8
+#define StartNetworkRequest7Args target_02025c24
+#define StartNetworkRequest6Args target_02025c9c
+#define IsSessionModeReady target_02022e04
+#define IsTransferIdleState target_02022f04
+#define GetActiveTransferHandle target_0202364c
+#define GetPendingNegatedValue target_02023664
+#define ClassifyConnectionError target_02023684
+#define MemCopyAsm target_020956d8
+#define ResetConnectionEntryState target_02024770
+#define CompareSaveRecordEntries target_02024fd8
+/* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
 
@@ -133,45 +170,45 @@ struct Self {
 };
 
 extern "C" {
-void target_02022d3c(...);
-void target_02022db8(...);
-void target_02023970(...);
-u32 target_02024bf8(...);
-u32 target_02024db4(...);
-void target_02024eac(...);
-void target_02024efc(...);
-void target_02025108(...);
-void target_02025184(...);
-void target_020251ac(...);
-void target_020251f4(...);
-void target_02025244(...);
-void target_020252b0(...);
-void target_02025838(...);
-void target_02025878(...);
-void target_020258d0(...);
-void target_02025928(...);
-void target_02025974(...);
-void target_02025980(...);
-void target_020259e0(...);
-void target_02025a54(...);
-void target_02025ac0(...);
-void target_02025b18(...);
-void target_02025bb8(...);
-void target_02025c24(...);
-void target_02025c9c(...);
-u8 target_02022e04(...);
-u8 target_02022f04(...);
-u32 target_0202364c(...);
-u32 target_02023664(...);
-u32 target_02023684(...);
-void target_020956d8(...);
-u32 target_02024770(...);
+void AdvanceNetworkStateMachine(...);
+void RequestSessionStart(...);
+void CancelPendingConnectionOp(...);
+u32 FindOrInsertEntry(...);
+u32 SetUniqueEntry(...);
+void ResetWorkerEntry(...);
+void CompactEntryList(...);
+void SetFlagFC1Guarded(...);
+void IsWorkerResultReady(...);
+void CheckConnectionOrSetError(...);
+void BeginWorkerUpdate(...);
+void BeginNetworkRequest(...);
+void StartNetworkSendBuffer(...);
+void SetFlagFEAGuarded(...);
+void StartNetworkRequestIfReadyB(...);
+void StartNetworkRequestIfReadyC(...);
+void StartNetworkRequest(...);
+void CallCheckNetworkRequestReady(...);
+void StartNetworkRequestIfReady(...);
+void StartNetworkRequestWithCallback(...);
+void StartNamedNetworkTransfer(...);
+void OpenNamedNetworkTransferIfReady(...);
+void StartNetworkRequestIfReady_02025b18(...);
+void StartNetworkTransfer(...);
+void StartNetworkRequest7Args(...);
+void StartNetworkRequest6Args(...);
+u8 IsSessionModeReady(...);
+u8 IsTransferIdleState(...);
+u32 GetActiveTransferHandle(...);
+u32 GetPendingNegatedValue(...);
+u32 ClassifyConnectionError(...);
+void MemCopyAsm(...);
+u32 ResetConnectionEntryState(...);
 u32 target_02245634(...);
-void target_02024fd8(...);
+void CompareSaveRecordEntries(...);
 void target_02216c7c(...);
 }
 
-extern "C" void main_020225b4_usa_Function(Self *p, u32 a1, u32 a2, u32 a3) {
+extern "C" void UpdateNetworkWorkerRequest(Self *p, u32 a1, u32 a2, u32 a3) {
     u32 r;
     if (p->f_31a9 == 0) {
         p->f_3117 = 0;
@@ -191,19 +228,19 @@ extern "C" void main_020225b4_usa_Function(Self *p, u32 a1, u32 a2, u32 a3) {
     }
     p->f_f74 = p->f_f70;
     if (p->f_3113) {
-        target_02022d3c(p);
+        AdvanceNetworkStateMachine(p);
         p->f_3113 = 0;
     }
     if (p->f_3114) {
-        target_02022db8(p, p->f_3115);
+        RequestSessionStart(p, p->f_3115);
         p->f_3114 = 0;
     }
     if (p->f_3116) {
-        target_02023970(p);
+        CancelPendingConnectionOp(p);
         p->f_3116 = 0;
     }
     if (p->f_3117) {
-        r = target_02024bf8(p, &p->f_3118, p->f_3124, p->f_3128, p->f_312c);
+        r = FindOrInsertEntry(p, &p->f_3118, p->f_3124, p->f_3128, p->f_312c);
         if (r != 1) {
             p->f_3117 = 0;
             p->f_31dc = 1;
@@ -211,7 +248,7 @@ extern "C" void main_020225b4_usa_Function(Self *p, u32 a1, u32 a2, u32 a3) {
         }
     }
     if (p->f_312d) {
-        r = target_02024db4(p, &p->f_3130, p->f_313c);
+        r = SetUniqueEntry(p, &p->f_3130, p->f_313c);
         if (r != 1) {
             p->f_312d = 0;
             p->f_31dc = 1;
@@ -219,18 +256,18 @@ extern "C" void main_020225b4_usa_Function(Self *p, u32 a1, u32 a2, u32 a3) {
         }
     }
     if (p->f_3140) {
-        target_02024eac(p, p->f_3144);
+        ResetWorkerEntry(p, p->f_3144);
         p->f_3140 = 0;
         p->f_31dc = 1;
     }
     if (p->f_3148) {
-        target_02024efc(p);
+        CompactEntryList(p);
         p->f_3148 = 0;
         p->f_31dc = 1;
     }
     if (p->f_3149) {
         p->f_3149 = 0;
-        target_02025108(p, p->f_314a);
+        SetFlagFC1Guarded(p, p->f_314a);
     }
     if (p->f_314b) {
         p->f_314b = 0;
@@ -239,23 +276,23 @@ extern "C" void main_020225b4_usa_Function(Self *p, u32 a1, u32 a2, u32 a3) {
     if (p->f_fc3) {
         if (p->f_314c) {
             p->f_314c = 0;
-            target_02025184(p);
+            IsWorkerResultReady(p);
         }
         if (p->f_314d) {
             p->f_314d = 0;
-            target_020251ac(p, p->f_3150, p->f_3154, p->f_3158);
+            CheckConnectionOrSetError(p, p->f_3150, p->f_3154, p->f_3158);
         }
         if (p->f_315c) {
             p->f_315c = 0;
-            target_020251f4(p);
+            BeginWorkerUpdate(p);
         }
         if (p->f_315d) {
             p->f_315d = 0;
-            target_02025244(p, p->f_3160, p->f_3164, p->f_3168);
+            BeginNetworkRequest(p, p->f_3160, p->f_3164, p->f_3168);
         }
         if (p->f_316c) {
             p->f_316c = 0;
-            target_020252b0(p, p->f_3170, p->f_3174, p->f_3178);
+            StartNetworkSendBuffer(p, p->f_3170, p->f_3174, p->f_3178);
         }
     } else {
         p->f_314c = 0;
@@ -266,7 +303,7 @@ extern "C" void main_020225b4_usa_Function(Self *p, u32 a1, u32 a2, u32 a3) {
     }
     if (p->f_317c) {
         p->f_317c = 0;
-        target_02025838(p, p->f_317d);
+        SetFlagFEAGuarded(p, p->f_317d);
     }
     if (p->f_317e) {
         p->f_317e = 0;
@@ -275,40 +312,40 @@ extern "C" void main_020225b4_usa_Function(Self *p, u32 a1, u32 a2, u32 a3) {
     if (p->f_fec) {
         switch (p->f_3180) {
         case 1:
-            target_02025878(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190);
+            StartNetworkRequestIfReadyB(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190);
             break;
         case 2:
-            target_020258d0(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190);
+            StartNetworkRequestIfReadyC(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190);
             break;
         case 3:
-            target_02025928(p, p->f_3184, p->f_3188);
+            StartNetworkRequest(p, p->f_3184, p->f_3188);
             break;
         case 4:
-            target_02025974(p, p->f_3184, p->f_3188, p->f_318c);
+            CallCheckNetworkRequestReady(p, p->f_3184, p->f_3188, p->f_318c);
             break;
         case 5:
-            target_02025980(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190, p->f_3194);
+            StartNetworkRequestIfReady(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190, p->f_3194);
             break;
         case 6:
-            target_020259e0(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190);
+            StartNetworkRequestWithCallback(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190);
             break;
         case 7:
-            target_02025a54(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190, p->f_3194, p->f_3198);
+            StartNamedNetworkTransfer(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190, p->f_3194, p->f_3198);
             break;
         case 8:
-            target_02025ac0(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190);
+            OpenNamedNetworkTransferIfReady(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190);
             break;
         case 9:
-            target_02025b18(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190, p->f_3194);
+            StartNetworkRequestIfReady_02025b18(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190, p->f_3194);
             break;
         case 10:
-            target_02025bb8(p, p->f_3184, p->f_3188, p->f_318c);
+            StartNetworkTransfer(p, p->f_3184, p->f_3188, p->f_318c);
             break;
         case 11:
-            target_02025c24(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190, p->f_3194, p->f_3198, p->f_319c);
+            StartNetworkRequest7Args(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190, p->f_3194, p->f_3198, p->f_319c);
             break;
         case 12:
-            target_02025c9c(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190, p->f_3194, p->f_3198);
+            StartNetworkRequest6Args(p, p->f_3184, p->f_3188, p->f_318c, p->f_3190, p->f_3194, p->f_3198);
             break;
         }
         p->f_3180 = 0;
@@ -317,20 +354,20 @@ extern "C" void main_020225b4_usa_Function(Self *p, u32 a1, u32 a2, u32 a3) {
     }
     p->f_31a4 = p->f_4;
     p->f_31a8 = p->f_f63;
-    p->f_31a9 = target_02022e04(p);
-    p->f_31aa = target_02022f04(p);
+    p->f_31a9 = IsSessionModeReady(p);
+    p->f_31aa = IsTransferIdleState(p);
     p->f_31ab = p->f_f84 != 0;
     p->f_31ac = (p->f_f8e != 0 && p->f_f84 != 0);
-    p->f_31b0 = target_0202364c(p);
-    p->f_31b4 = target_02023664(p);
+    p->f_31b0 = GetActiveTransferHandle(p);
+    p->f_31b4 = GetPendingNegatedValue(p);
     p->f_31b8 = p->f_f8f;
-    p->f_31bc = target_02023684(p);
+    p->f_31bc = ClassifyConnectionError(p);
     if (p->f_78 != 0 && p->f_31c0 != 0) {
-        target_020956d8(p->f_78, p->f_31c0, 0x40);
+        MemCopyAsm(p->f_78, p->f_31c0, 0x40);
     }
-    p->f_31c4 = (target_02024770(p) & 4) != 0;
+    p->f_31c4 = (ResetConnectionEntryState(p) & 4) != 0;
     p->f_31c8 = target_02245634(p->f_78, p->f_90);
-    target_02024fd8(p);
+    CompareSaveRecordEntries(p);
     p->f_31e4 = p->f_fc3;
     p->f_31e5 = (p->f_fc5 != 0 && p->f_fc1 == 0);
     p->f_31e6 = (p->f_fdd != 0 || p->f_fc6 != 0);

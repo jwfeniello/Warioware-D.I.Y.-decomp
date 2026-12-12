@@ -1,19 +1,33 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawTopFiveRankedMenuEntries ov002_021e78b4_usa_Function
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define GetRankedMenuRecord target_021eb42c
+#define IsMenuRecordValid target_021eb548
+#define SetAnimationActive target_0200ee2c
+#define RefreshMenuEntryTextTables target_021eb9d4
+#define SortMenuEntriesByScore target_021eb5e4
+#define BuildTopFiveMenuEntries target_021eba74
+#define DrawTextDefaultFont target_0208b098
+#define SetRect_0203734c target_0203734c
+#define CopyTilesWithDefault target_01ff87cc
+/* NAMES END */
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32;
 struct Str { u8 d[0x14]; void **vt; };
 struct Res { u8 d[0x10]; };
 extern "C" {
-void target_0200ea20(void *, int);
-void target_0200ee2c(void *, int);
-int target_021eb9d4(void *);
-void target_021eb5e4(void *, int, int);
-void target_021eba74(void *, int, int);
-u8 *target_021eb42c(void *, int, int, int);
-int target_021eb548(void *, void *);
-void target_02011960(void *, int, int);
-void target_0208b098(Str *, u32, int, int, int);
-void target_0203734c(Res *, Str *, void *, int, int);
+void SetControlVisibility(void *, int);
+void SetAnimationActive(void *, int);
+int RefreshMenuEntryTextTables(void *);
+void SortMenuEntriesByScore(void *, int, int);
+void BuildTopFiveMenuEntries(void *, int, int);
+u8 *GetRankedMenuRecord(void *, int, int, int);
+int IsMenuRecordValid(void *, void *);
+void SetEntryAnimation(void *, int, int);
+void DrawTextDefaultFont(Str *, u32, int, int, int);
+void SetRect_0203734c(Res *, Str *, void *, int, int);
 void target_021e8dd8(void *, Res *, void *, int);
-void target_01ff87cc(void *, int, int);
+void CopyTilesWithDefault(void *, int, int);
 extern u8 target_021ef7c0[];
 extern u8 target_021a0a38[];
 }
@@ -34,43 +48,43 @@ struct Self {
 };
 #define T(o) (*(u32 *)(target_021ef7c0 + (o)))
 
-extern "C" void ov002_021e78b4_usa_Function(Self *self)
+extern "C" void DrawTopFiveRankedMenuEntries(Self *self)
 {
-    target_0200ea20(self->f275c, 1);
-    target_0200ee2c(self->f275c, 1);
+    SetControlVisibility(self->f275c, 1);
+    SetAnimationActive(self->f275c, 1);
     V v;
     v.v[0] = T(0x1b8);
     v.v[1] = T(0x1bc) - 0x70;
     self->f27b8 = v;
     for (;;) {
-        if (!target_021eb9d4(self)) break;
-        target_021eb5e4(self, 0, 0);
+        if (!RefreshMenuEntryTextTables(self)) break;
+        SortMenuEntriesByScore(self, 0, 0);
     }
-    target_021eba74(self, 0, 0);
+    BuildTopFiveMenuEntries(self, 0, 0);
     u32 sel = 0;
     u32 prev = 0;
     for (int i = 0; i < 5; i++) {
-        u8 *e = target_021eb42c(self, 0, 0, i);
+        u8 *e = GetRankedMenuRecord(self, 0, 0, i);
         int i10 = i + 10;
         int i5 = i + 5;
-        if (!target_021eb548(self, e)) {
-            target_0200ea20(&self->cells[i10], 0);
-            target_0200ea20(&self->cells[i], 0);
-            target_0200ea20(&self->cells[i5], 0);
+        if (!IsMenuRecordValid(self, e)) {
+            SetControlVisibility(&self->cells[i10], 0);
+            SetControlVisibility(&self->cells[i], 0);
+            SetControlVisibility(&self->cells[i5], 0);
             continue;
         }
         u16 h = *(u16 *)(e + 2);
         if (h != prev) { prev = h; sel = (u8)i; }
-        target_0200ea20(&self->cells[i10], 1);
-        target_02011960(&self->cells[i10], 0, sel);
-        target_0200ea20(&self->cells[i], 1);
-        target_02011960(&self->cells[i], (s8)e[0], 0);
+        SetControlVisibility(&self->cells[i10], 1);
+        SetEntryAnimation(&self->cells[i10], 0, sel);
+        SetControlVisibility(&self->cells[i], 1);
+        SetEntryAnimation(&self->cells[i], (s8)e[0], 0);
         u8 sel2 = 0;
         u16 prev2 = 0;
         int mark = sel2;
         for (int j = 0; j < 5; j++) {
             Rec *o = &self->recs[j];
-            if (!target_021eb548(self, o)) continue;
+            if (!IsMenuRecordValid(self, o)) continue;
             u16 h2 = o->h;
             if (h2 != prev2) { prev2 = h2; sel2 = j & 0xff; }
             if (o->a == (s8)e[0] && o->b == (s8)e[1]) {
@@ -79,13 +93,13 @@ extern "C" void ov002_021e78b4_usa_Function(Self *self)
                 break;
             }
         }
-        target_02011960(&self->cells[i5], 0, mark);
+        SetEntryAnimation(&self->cells[i5], 0, mark);
     }
     Str s;
     Res r;
-    target_0208b098(&s, self->f268c, 0x17, 0x11, 4);
-    target_0203734c(&r, &s, target_021a0a38, 0, 0);
+    DrawTextDefaultFont(&s, self->f268c, 0x17, 0x11, 4);
+    SetRect_0203734c(&r, &s, target_021a0a38, 0, 0);
     ((void (*)(Str *, int))s.vt[1])(&s, 0);
-    for (int k = 0; k < 5; k++) target_021e8dd8(self, &r, target_021eb42c(self, 0, 0, k), k);
-    target_01ff87cc(self->f2688, 0x27, 0x20);
+    for (int k = 0; k < 5; k++) target_021e8dd8(self, &r, GetRankedMenuRecord(self, 0, 0, k), k);
+    CopyTilesWithDefault(self->f2688, 0x27, 0x20);
 }

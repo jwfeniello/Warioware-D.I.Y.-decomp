@@ -1,5 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CompareWildcardPattern main_02080830_usa_CompareWildcardPattern
+/* NAMES END */
 extern "C" int target_0208080c(const char *);
-extern "C" int main_02080830_usa_CompareWildcardPattern(const char *text,
+extern "C" int CompareWildcardPattern(const char *text,
                                                         const char *pattern) {
   for (;;) {
     char c, p;

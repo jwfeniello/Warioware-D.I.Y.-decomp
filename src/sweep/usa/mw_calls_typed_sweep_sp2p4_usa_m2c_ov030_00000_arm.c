@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,7 +21,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_020956d8();
+ MemCopyAsm();
  target_0220c9b8();
 extern M2C_UNK target_02252720;
 u32 target_0220ca70();
@@ -36,7 +39,7 @@ s32 ov030_0220c614_usa_m2c_sweep_sp2p4_natural(void *arg0) {
         if ((temp_r0_2 != 4) && (temp_r0_2 != 8)) {
 
         } else {
-            target_020956d8(M2C_FIELD(&target_02252720, void **, 0xC) + 0x18, arg0, 0xA);
+            MemCopyAsm(M2C_FIELD(&target_02252720, void **, 0xC) + 0x18, arg0, 0xA);
             var_r4 = 1;
         }
     }

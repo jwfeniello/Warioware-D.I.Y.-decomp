@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetGraphicsToolPaletteOffset ov017_021f5de8_usa_m2c_composed
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,7 +41,7 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern u32 target_021a2c94;
 
-s32 ov017_021f5de8_usa_m2c_composed(void *arg0) {
+s32 GetGraphicsToolPaletteOffset(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x1CD9C) != 0) {
         return 0;
     }

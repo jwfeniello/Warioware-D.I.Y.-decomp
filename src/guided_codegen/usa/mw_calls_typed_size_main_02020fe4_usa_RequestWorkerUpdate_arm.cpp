@@ -1,18 +1,27 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RequestWorkerUpdate main_02020fe4_usa_RequestWorkerUpdate
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define MemClearWrapper target_02020b8c
+#define UpdateNetworkWorkerRequest target_020225b4
+#define WakeThreadLocked target_020934dc
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-int target_02094b6c();
-void target_02094b80(int), target_0201856c(int), target_02020b8c(int),
-    target_020225b4(u8 *), target_020934dc(u8 *);
+int DisableIrq();
+void SetIrqDisableBit(int), MemCopyWrapper(int), MemClearWrapper(int),
+    UpdateNetworkWorkerRequest(u8 *), WakeThreadLocked(u8 *);
 }
 struct InterruptGuard {
   int saved;
-  InterruptGuard() : saved(target_02094b6c()) {}
-  ~InterruptGuard() { target_02094b80(saved); }
+  InterruptGuard() : saved(DisableIrq()) {}
+  ~InterruptGuard() { SetIrqDisableBit(saved); }
 };
 
-extern "C" void main_02020fe4_usa_RequestWorkerUpdate(u8 *state) {
+extern "C" void RequestWorkerUpdate(u8 *state) {
   if (!state[0] && state[0x3110])
-    target_02020b8c(750);
+    MemClearWrapper(750);
   if (!state[0] || state[1])
     return;
   int pending, stopped;
@@ -23,11 +32,11 @@ extern "C" void main_02020fe4_usa_RequestWorkerUpdate(u8 *state) {
   }
   ++*(unsigned *)(state + 0xf70);
   if (!pending)
-    target_020225b4(state);
+    UpdateNetworkWorkerRequest(state);
   {
     InterruptGuard guard;
     state[0x3110] = 1;
   }
   if (stopped)
-    target_020934dc(state + 0x1050);
+    WakeThreadLocked(state + 0x1050);
 }

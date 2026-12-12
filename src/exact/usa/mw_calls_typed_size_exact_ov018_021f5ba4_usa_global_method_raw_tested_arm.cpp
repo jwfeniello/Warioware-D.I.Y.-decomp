@@ -1,10 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawScoreBarBackgroundsAndNumbers ov018_021f5ba4_usa_global_method_raw
+#define SetSpriteAnimationIndex target_0200aa2c
+/* NAMES END */
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 
 extern "C" u8 target_020c94f4[];
-extern "C" void target_0200aa2c(void *, s16);
+extern "C" void SetSpriteAnimationIndex(void *, s16);
 
 struct Object_021a0b5c {
     void method_0200906c(s32, s32, s32, s32, void *, s32, s32);
@@ -19,7 +23,7 @@ struct Sprite {
 };
 
 static inline void setLabel(Sprite *sp, s16 v) {
-  target_0200aa2c(sp->label, v);
+  SetSpriteAnimationIndex(sp->label, v);
 }
 
 struct Panel {
@@ -33,7 +37,7 @@ struct Digit {
   int pos;
 };
 
-extern "C" void ov018_021f5ba4_usa_global_method_raw(Panel *s, int a, int b, int c, int d, int e, int pos) {
+extern "C" void DrawScoreBarBackgroundsAndNumbers(Panel *s, int a, int b, int c, int d, int e, int pos) {
   Digit digits[2];
   Object_021a0b5c *obj = &target_021a0b5c;
   if (target_020c94f4[0x258] == 0) {

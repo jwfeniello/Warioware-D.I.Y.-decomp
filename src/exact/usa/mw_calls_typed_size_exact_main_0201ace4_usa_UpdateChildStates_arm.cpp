@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateChildStates main_0201ace4_usa_UpdateChildStates
+#define UpdateChannelRecordQueue_0201bb20 target_0201bb20
+#define CountActiveChannelSlots target_020199c0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -6,12 +11,12 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 
-extern "C" u32 target_020199c0(u8 *self);
-extern "C" void target_0201bb20(u8 *self, int aid, int flag);
+extern "C" u32 CountActiveChannelSlots(u8 *self);
+extern "C" void UpdateChannelRecordQueue_0201bb20(u8 *self, int aid, int flag);
 
 #define E(i, o) (*(u8 *)(self + (i) * 12 + (o)))
 
-extern "C" void main_0201ace4_usa_UpdateChildStates(u8 *self) {
+extern "C" void UpdateChildStates(u8 *self) {
     u8 mark[16];
     int any = 0;
     int hasOne = 0;
@@ -36,21 +41,21 @@ extern "C" void main_0201ace4_usa_UpdateChildStates(u8 *self) {
     int ready = self[4] == 0 ? 1 : 0;
     if (!ready)
         return;
-    if (target_020199c0(self) < 2)
+    if (CountActiveChannelSlots(self) < 2)
         return;
     u8 aid;
     if (hasOne) {
         for (aid = 1; aid < 16; aid++) {
             u8 a = E(aid, 0x1520);
             if (a != 0)
-                target_0201bb20(self, aid, a);
+                UpdateChannelRecordQueue_0201bb20(self, aid, a);
         }
     } else {
         for (aid = 1; aid < 16; aid++) {
             if (mark[aid] != 0) {
                 u8 a = E(aid, 0x1520);
                 if (a == 0)
-                    target_0201bb20(self, aid, a);
+                    UpdateChannelRecordQueue_0201bb20(self, aid, a);
             }
         }
     }

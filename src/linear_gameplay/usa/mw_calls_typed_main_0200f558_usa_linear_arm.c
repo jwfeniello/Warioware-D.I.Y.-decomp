@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetScrollXY main_0200f558_usa_linear
+#define UpdateWidgetScrollYMotion target_0200f3f0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-extern void target_0200f3f0(u32, u32, u32, u32, u32);
+extern void UpdateWidgetScrollYMotion(u32, u32, u32, u32, u32);
 
-void main_0200f558_usa_linear(void * arg0, s32 arg1) {
-    target_0200f3f0(((u32)arg0), 0, 0, ((s32)(((0 - arg1) << 0x10u)) >> 0x10u), arg1);
+void SetScrollXY(void * arg0, s32 arg1) {
+    UpdateWidgetScrollYMotion(((u32)arg0), 0, 0, ((s32)(((0 - arg1) << 0x10u)) >> 0x10u), arg1);
 }
 

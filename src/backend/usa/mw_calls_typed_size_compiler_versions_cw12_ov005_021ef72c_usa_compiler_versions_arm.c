@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferRecordValue ov005_021ef72c_usa_compiler_versions
+#define GetTransferRecordInPair target_021ed528
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -58,9 +62,9 @@ typedef int code();
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 extern u8 target_021a2b80[];
 extern u8 target_021a2bd0[];
-extern void * target_021ed528();
+extern void * GetTransferRecordInPair();
 
-void ov005_021ef72c_usa_compiler_versions(int arg0,undefined *arg1,undefined *arg2)
+void UpdateTransferRecordValue(int arg0,undefined *arg1,undefined *arg2)
 
 {
   undefined *puVar1;
@@ -69,7 +73,7 @@ void ov005_021ef72c_usa_compiler_versions(int arg0,undefined *arg1,undefined *ar
     return;
   }
   if (*(int *)(*(int *)arg1 + 4) == 7) {
-    puVar1 = target_021ed528((int)arg2,(*(s32 *)target_021a2b80),(*(s32 *)target_021a2bd0));
+    puVar1 = GetTransferRecordInPair((int)arg2,(*(s32 *)target_021a2b80),(*(s32 *)target_021a2bd0));
     *(undefined4 *)(puVar1 + 0xc) = *(undefined4 *)(*(int *)arg1 + 8);
     return;
   }

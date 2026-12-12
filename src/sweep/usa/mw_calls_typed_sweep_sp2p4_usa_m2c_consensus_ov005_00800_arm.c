@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadTransferRecordData ov005_02202a90_usa_m2c_consensus_sweep_sp2p4_natural
+#define NormalizeTransferMode target_0220247c
+#define LoadTransferRecordArchive target_0202b44c
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -27,15 +33,15 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_021c5d28;
 extern s32 target_021a2d24;
-s32 target_0220247c(s32);
-void target_0202b44c(M2C_UNK *, s32);
-void target_020956d8(void *, u32, u32);
+s32 NormalizeTransferMode(s32);
+void LoadTransferRecordArchive(M2C_UNK *, s32);
+void MemCopyAsm(void *, u32, u32);
 
-void ov005_02202a90_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0, s32 arg1, s32 arg2) {
-    target_0202b44c(&target_021a2d24, target_0220247c(arg1));
+void LoadTransferRecordData(void *arg0, s32 arg1, s32 arg2) {
+    LoadTransferRecordArchive(&target_021a2d24, NormalizeTransferMode(arg1));
     if (arg2 == 0) {
         return;
     }
-    target_020956d8(&target_021c5d28, (arg1 * 0x5B00) + M2C_FIELD(arg0, s32 *, 0x39FA4), 0x5B00U);
+    MemCopyAsm(&target_021c5d28, (arg1 * 0x5B00) + M2C_FIELD(arg0, s32 *, 0x39FA4), 0x5B00U);
 }
 

@@ -1,3 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define _s32_div_f target_020b3f68
+#define GetTouchHistoryEntry target_02005950
+#define IsEditorFeatureUnlocked target_022063dc
+#define CountActiveMicrogameObjects target_020313b4
+#define ClampInt_021e93b8 target_021e93b8
+#define SetWidgetPosition target_0200e560
+#define MoveControlToControl target_0200ef78
+#define PositionObjectSelectionCursor target_021e9ab0
+#define PlaySoundById target_0208e930
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -8,16 +20,16 @@ typedef int s32;
 #define S16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 #define U16(p, o) (*(u16 *)((u8 *)(p) + (o)))
 
-extern "C" int target_022063dc(void);
-extern "C" u16 *target_02005950(void *, int);
-extern "C" int target_020b3f68(int, int);
-extern "C" int target_020313b4(int);
-extern "C" void target_021e93b8(int *, int, int);
-extern "C" void target_0200e560(void *, int, int);
-extern "C" void target_0200ef78(void *, void *);
-extern "C" void target_0200f084(void *, int, int, int, int);
-extern "C" void target_021e9ab0(u8 *);
-extern "C" void target_0208e930(void *, int);
+extern "C" int IsEditorFeatureUnlocked(void);
+extern "C" u16 *GetTouchHistoryEntry(void *, int);
+extern "C" int _s32_div_f(int, int);
+extern "C" int CountActiveMicrogameObjects(int);
+extern "C" void ClampInt_021e93b8(int *, int, int);
+extern "C" void SetWidgetPosition(void *, int, int);
+extern "C" void MoveControlToControl(void *, void *);
+extern "C" void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+extern "C" void PositionObjectSelectionCursor(u8 *);
+extern "C" void PlaySoundById(void *, int);
 extern "C" u8 target_020c97d8[];
 extern "C" u8 target_021cad24[];
 
@@ -26,7 +38,7 @@ extern "C" u8 target_021cad24[];
 #define ENTRY(self, id) ((self) + 0x21828 + (id) * 0x170)
 
 extern "C" void ov019_021f125c_usa_Function(u8 *self, u8 *p) {
-  if (target_022063dc() != 0)
+  if (IsEditorFeatureUnlocked() != 0)
     return;
   if (((p[0x21] >> 6) & 1) == 0)
     return;
@@ -35,23 +47,23 @@ extern "C" void ov019_021f125c_usa_Function(u8 *self, u8 *p) {
   int kind = p[0x1e];
   s16 p54 = S16(p, 0x54);
   s16 p14 = S16(p, 0x14);
-  u16 ax = target_02005950(target_020c97d8, kind)[0];
+  u16 ax = GetTouchHistoryEntry(target_020c97d8, kind)[0];
   s16 p56 = S16(p, 0x56);
   s16 p16 = S16(p, 0x16);
-  u16 ay = target_02005950(target_020c97d8, kind)[1];
+  u16 ay = GetTouchHistoryEntry(target_020c97d8, kind)[1];
   s16 dx = ax - (p14 + p54);
-  int t = target_020b3f68(dx * 11, 5);
+  int t = _s32_div_f(dx * 11, 5);
   s16 dy = ay - (p16 + p56);
-  int x = target_020b3f68((t - dy) * 0x37, 0x92);
-  int n = target_020313b4(I32(target_021cad24, 0xb2c));
+  int x = _s32_div_f((t - dy) * 0x37, 0x92);
+  int n = CountActiveMicrogameObjects(I32(target_021cad24, 0xb2c));
   s16 base = S16(ENTRY(self, CUR(self)), 0x14);
   int half = (15 - n) / 2;
-  target_021e93b8(&x, half * 11 + 0x33 - base,
+  ClampInt_021e93b8(&x, half * 11 + 0x33 - base,
                   ((n + 15) / 2 - 1) * 11 + 0x3b - base);
   int xv = x;
-  int yv = target_020b3f68(-xv * 5, 11);
-  target_0200e560(ENTRY(self, CUR(self)), (s16)xv, (s16)yv);
-  target_0200ef78(self + 0x22db8, ENTRY(self, CUR(self)));
+  int yv = _s32_div_f(-xv * 5, 11);
+  SetWidgetPosition(ENTRY(self, CUR(self)), (s16)xv, (s16)yv);
+  MoveControlToControl(self + 0x22db8, ENTRY(self, CUR(self)));
 
   s8 *order = ORDER(self);
   int before;
@@ -91,16 +103,16 @@ extern "C" void ov019_021f125c_usa_Function(u8 *self, u8 *p) {
     u8 *e = self + 0x21828 + off;
     int slot = j + half;
     U16(e, 0x164) = (U16(e, 0x164) & ~0xf000) | 0x2000;
-    target_0200f084(e, (s16)(slot * 11 + 0x36), (s16)(0x87 - slot * 5), 8, 4);
+    MoveWidgetToAbsolutePositionAlt(e, (s16)(slot * 11 + 0x36), (s16)(0x87 - slot * 5), 8, 4);
     if (before == after)
       continue;
     int d = j - after;
     s16 yx = d + 0x5d;
     s16 yy = 0x4a - (d + 1) * 14;
-    target_0200f084(self + 0x24870 + off, yx, yy, 8, 4);
-    target_0200f084(self + 0x232e0 + off, yx, yy, 8, 4);
-    target_0200f084(self + 0x25e00 + off, (s16)(yx - 0x2e), yy, 8, 4);
+    MoveWidgetToAbsolutePositionAlt(self + 0x24870 + off, yx, yy, 8, 4);
+    MoveWidgetToAbsolutePositionAlt(self + 0x232e0 + off, yx, yy, 8, 4);
+    MoveWidgetToAbsolutePositionAlt(self + 0x25e00 + off, (s16)(yx - 0x2e), yy, 8, 4);
   }
-  target_021e9ab0(self);
-  target_0208e930(self + 0x29d8, 0xd6);
+  PositionObjectSelectionCursor(self);
+  PlaySoundById(self + 0x29d8, 0xd6);
 }

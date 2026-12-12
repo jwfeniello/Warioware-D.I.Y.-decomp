@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SaveCanvasUndoSnapshot ov017_021f1a80_usa_m2c_records_members_sweep_sp2p4_natural_s
+#define CopyCanvasLayerBuffer target_02012c1c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02012c1c_arg0 {
+struct Data_CopyCanvasLayerBuffer_arg0 {
     u8 padding_0[8];
     u32 field_8;
     u8 padding_c[8];
@@ -46,7 +50,7 @@ struct Data_func_02012c1c_arg0 {
     u32 field_6c;
     u32 field_70;
 };
-struct Data_func_02012c1c_arg1 {
+struct Data_CopyCanvasLayerBuffer_arg1 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -67,9 +71,9 @@ struct Data_func_ov017_021f1a80_arg0 {
     u32 field_1dd40;
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK * target_02012c1c(struct Data_func_02012c1c_arg0 *, struct Data_func_02012c1c_arg1 *);
+M2C_UNK * CopyCanvasLayerBuffer(struct Data_CopyCanvasLayerBuffer_arg0 *, struct Data_CopyCanvasLayerBuffer_arg1 *);
 
-void ov017_021f1a80_usa_m2c_records_members_sweep_sp2p4_natural_s(struct Data_func_ov017_021f1a80_arg0 *arg0) {
+void SaveCanvasUndoSnapshot(struct Data_func_ov017_021f1a80_arg0 *arg0) {
     s32 var_r0;
     s32 var_r9;
     u32 temp_r1;
@@ -89,7 +93,7 @@ void ov017_021f1a80_usa_m2c_records_members_sweep_sp2p4_natural_s(struct Data_fu
         } else {
             var_r0 = 0;
         }
-        target_02012c1c(temp_r2 + (var_r0 << 7), temp_r2 + (temp_r1 << 7));
+        CopyCanvasLayerBuffer(temp_r2 + (var_r0 << 7), temp_r2 + (temp_r1 << 7));
         var_r9 += 1;
     } while (var_r9 < 4);
     if (arg0->field_1dd40 == 0) {

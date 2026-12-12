@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PropagateObjectRuleFlags itcm_01ffde6c_usa_ast
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,11 +35,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_020b7d0c;
-s32 target_020b3f68();
+s32 _s32_div_f();
 void target_01ffde6c();
 
 
-void itcm_01ffde6c_usa_ast(s32 arg0, s32 arg1, s32 arg2)
+void PropagateObjectRuleFlags(s32 arg0, s32 arg1, s32 arg2)
 {
   s32 temp_lr;
   s32 temp_r1;

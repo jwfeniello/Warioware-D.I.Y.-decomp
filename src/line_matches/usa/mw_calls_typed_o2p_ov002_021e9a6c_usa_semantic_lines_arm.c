@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitMenuButtonFromLayout ov002_021e9a6c_usa_semantic_lines
+#define SetEntryAnimation target_02011960_a3
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,7 +64,7 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[358];
@@ -76,9 +80,9 @@ struct Data_func_ov002_021e9a6c_arg1 {
     u16 field_1a;
     u16 field_1c;
 };
-extern void target_02011960_a3(struct Data_func_02011960_arg0 *, s32, s32);
+extern void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
 
-void ov002_021e9a6c_usa_semantic_lines(void *arg0, struct Data_func_ov002_021e9a6c_arg1 *arg1, uint slot_2)
+void InitMenuButtonFromLayout(void *arg0, struct Data_func_ov002_021e9a6c_arg1 *arg1, uint slot_2)
 
 {
   byte bVar1;
@@ -86,7 +90,7 @@ void ov002_021e9a6c_usa_semantic_lines(void *arg0, struct Data_func_ov002_021e9a
 
   
   arg1->field_4 = slot_2;
-  target_02011960_a3((struct Data_func_02011960_arg0 *)arg1,0,0);
+  SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *)arg1,0,0);
   uVar2 = *(s16 *)(slot_2 + 4);
   arg1->field_14 = *(s16 *)(slot_2 + 2);
   arg1->field_16 = uVar2;

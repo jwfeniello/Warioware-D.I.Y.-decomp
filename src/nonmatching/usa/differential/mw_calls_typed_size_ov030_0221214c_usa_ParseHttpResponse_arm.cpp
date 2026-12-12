@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ParseHttpResponse ov030_0221214c_usa_ParseHttpResponse
+#define Strlen_020ab40c target_020ab40c
+#define MemFill32_0209561c target_0209561c
+#define strncmp target_020ab684
+/* NAMES END */
 typedef unsigned char u8;
 
 #define PTR(p, o) (*(char **)((u8 *)(p) + (o)))
@@ -9,10 +15,10 @@ struct FieldBuffer {
 };
 
 extern "C" {
-void target_0209561c(void *, int, unsigned);
+void MemFill32_0209561c(void *, int, unsigned);
 char *target_020ab7b4(const char *, const char *);
-unsigned target_020ab40c(const char *);
-int target_020ab684(const char *, const char *, unsigned);
+unsigned Strlen_020ab40c(const char *);
+int strncmp(const char *, const char *, unsigned);
 int target_02211ff8(u8 *, FieldBuffer *, const char *, const char *);
 extern char target_0224f4fc[];
 extern char target_0224f6bc[];
@@ -24,17 +30,17 @@ extern char target_0224f6d4[];
 extern char target_0224f6d8[];
 }
 
-extern "C" int ov030_0221214c_usa_ParseHttpResponse(u8 *self, int mode) {
+extern "C" int ParseHttpResponse(u8 *self, int mode) {
     FieldBuffer buf;
     buf.data = (char *)(self + 0x1a38);
     buf.capacity = 0x20;
     buf.length = 0;
-    target_0209561c(self + 0x1a38, 0, 0x100);
+    MemFill32_0209561c(self + 0x1a38, 0, 0x100);
     char *text = PTR(self, 0x1a08);
     char *bodyMark = target_020ab7b4(text, target_0224f4fc);
     if (bodyMark == 0)
         return 0;
-    char *end = bodyMark + 4 + target_020ab40c(bodyMark + 4);
+    char *end = bodyMark + 4 + Strlen_020ab40c(bodyMark + 4);
     char *status = target_020ab7b4(text, target_0224f6bc);
     if (status == 0)
         return 0;
@@ -44,7 +50,7 @@ extern "C" int ov030_0221214c_usa_ParseHttpResponse(u8 *self, int mode) {
     status[4] = saved;
     if (r != 1)
         return 0;
-    if (mode == 1 || target_020ab684(status + 1, target_0224f6cc, 3) != 0)
+    if (mode == 1 || strncmp(status + 1, target_0224f6cc, 3) != 0)
         return 1;
 
     char *eol = target_020ab7b4(status + 5, target_0224f52c);
@@ -70,7 +76,7 @@ extern "C" int ov030_0221214c_usa_ParseHttpResponse(u8 *self, int mode) {
             *lineEnd = c2;
             return 0;
         }
-        unsigned n = target_020ab40c(value);
+        unsigned n = Strlen_020ab40c(value);
         *colon = c1;
         *lineEnd = c2;
         line = value + n + 2;
@@ -98,7 +104,7 @@ extern "C" int ov030_0221214c_usa_ParseHttpResponse(u8 *self, int mode) {
                 *sep = c2;
             return 0;
         }
-        unsigned n = target_020ab40c(value);
+        unsigned n = Strlen_020ab40c(value);
         *eq = c1;
         if (sep != 0)
             *sep = c2;

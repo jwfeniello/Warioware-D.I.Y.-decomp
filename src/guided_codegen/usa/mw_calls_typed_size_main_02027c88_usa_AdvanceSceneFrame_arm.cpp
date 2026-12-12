@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceSceneFrame main_02027c88_usa_AdvanceSceneFrame
+/* NAMES END */
 typedef unsigned char u8;
 struct Controller {
   virtual void slot0();
@@ -16,7 +19,7 @@ struct Controller {
 };
 static inline u8 *frame(Controller *c) { return (u8 *)c + (*(int **)c)[-3]; }
 
-extern "C" void main_02027c88_usa_AdvanceSceneFrame(Controller *c,
+extern "C" void AdvanceSceneFrame(Controller *c,
                                                     unsigned delta) {
   if (frame(c)[20])
     return;

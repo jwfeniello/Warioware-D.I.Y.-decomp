@@ -1,4 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructWidgetList_02011758 target_02011758
+#define DestructWidget_02012898 target_02012898
+#define DestructImageBuffer target_01ff81fc
+#define ConstructImageBuffer target_01ff81c4
+#define InitSoundHandle target_02005b54
+#define DestroySoundHandle target_02005b70
+#define HandleCreationNameEntryPrompt target_021e545c
+#define ConstructMenuControlBaseB target_0200feb4_a1
+#define ConstructFadeState target_020346c0_a1
+#define ConstructListControl target_02011f90_a1
+#define ConstructSceneBaseControls target_02035084_a2
+#define ConstructResourceHandle target_0200138c_a1
+#define ConstructSceneControlBase target_02008c18_a1
+#define ConstructArrayElements target_020b5f70_a5
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -57,25 +73,25 @@ typedef int code(...);
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern "C" s32 target_02005b54(...);
+extern "C" s32 InitSoundHandle(...);
 extern "C" s32 target_02005b54_a1(s32);
-extern "C" s32 target_02005b70(...);
-extern "C" s32 target_0200feb4_a1(s32);
-extern "C" s32 target_02011758(...);
-extern "C" s32 target_02012898(...);
-extern "C" u32 * target_01ff81fc(...);
-extern "C" u32 * target_020346c0_a1(u32 *);
+extern "C" s32 DestroySoundHandle(...);
+extern "C" s32 ConstructMenuControlBaseB(s32);
+extern "C" s32 ConstructWidgetList_02011758(...);
+extern "C" s32 DestructWidget_02012898(...);
+extern "C" u32 * DestructImageBuffer(...);
+extern "C" u32 * ConstructFadeState(u32 *);
 extern "C" u8 target_021a2b3c[];
-extern "C" u8 target_021e545c[];
+extern "C" u8 HandleCreationNameEntryPrompt[];
 extern "C" u8 target_021e55d4[];
 extern "C" u8 target_021e5634[];
 extern "C" u8 target_021e56a4[];
-extern "C" void * target_02011f90_a1(void *);
-extern "C" void * target_02035084_a2(void *, void *);
-extern "C" void target_01ff81c4(...);
-extern "C" void target_0200138c_a1(u32);
-extern "C" void target_02008c18_a1(u32);
-extern "C" void target_020b5f70_a5(void *, s32, s32, void *, void *);
+extern "C" void * ConstructListControl(void *);
+extern "C" void * ConstructSceneBaseControls(void *, void *);
+extern "C" void ConstructImageBuffer(...);
+extern "C" void ConstructResourceHandle(u32);
+extern "C" void ConstructSceneControlBase(u32);
+extern "C" void ConstructArrayElements(void *, s32, s32, void *, void *);
 
 struct Object_020b5f70 {
     void method_020b5f70(s32, s32, s32, s32);
@@ -215,41 +231,41 @@ extern "C" void * ov007_021de4e0_usa_field_method_members(void *arg0)
   int iVar4;
   
   owner->member_19054.method_0200138c();
-  owner->member_0.method_02035084((s32)((void *)((u32)target_021e545c)));
+  owner->member_0.method_02035084((s32)((void *)((u32)HandleCreationNameEntryPrompt)));
   *(undefined4 *)arg0 = ((u32)target_021e55d4);
   *(undefined4 *)((int)((u8 *)arg0) + 0x19054) = ((u32)target_021e56a4);
   owner->field_38 = ((u32)target_021e5634);
   owner->member_24d8.method_02008c18();
   owner->member_24ec.method_0200feb4();
-  owner->member_25c4.method_020b5f70((s32)(8), (s32)(0x170), (s32)(target_02011758), (s32)(target_02012898));
+  owner->member_25c4.method_020b5f70((s32)(8), (s32)(0x170), (s32)(ConstructWidgetList_02011758), (s32)(DestructWidget_02012898));
   owner->member_3144.method_0200feb4();
-  owner->member_321c.method_020b5f70((s32)(9), (s32)(0x170), (s32)(target_02011758), (s32)(target_02012898));
+  owner->member_321c.method_020b5f70((s32)(9), (s32)(0x170), (s32)(ConstructWidgetList_02011758), (s32)(DestructWidget_02012898));
   owner->member_3f0c.method_0200feb4();
-  owner->member_3fe4.method_020b5f70((s32)(0xc), (s32)(0x170), (s32)(target_02011758), (s32)(target_02012898));
+  owner->member_3fe4.method_020b5f70((s32)(0xc), (s32)(0x170), (s32)(ConstructWidgetList_02011758), (s32)(DestructWidget_02012898));
   owner->member_5124.method_0200feb4();
-  owner->member_51fc.method_020b5f70((s32)(0x3d), (s32)(0x170), (s32)(target_02011758), (s32)(target_02012898));
+  owner->member_51fc.method_020b5f70((s32)(0x3d), (s32)(0x170), (s32)(ConstructWidgetList_02011758), (s32)(DestructWidget_02012898));
   owner->member_a9ac.method_0200feb4();
-  owner->member_aa84.method_020b5f70((s32)(2), (s32)(0x170), (s32)(target_02011758), (s32)(target_02012898));
+  owner->member_aa84.method_020b5f70((s32)(2), (s32)(0x170), (s32)(ConstructWidgetList_02011758), (s32)(DestructWidget_02012898));
   owner->member_ad64.method_0200feb4();
-  owner->member_ae3c.method_020b5f70((s32)(2), (s32)(0x170), (s32)(target_02011758), (s32)(target_02012898));
+  owner->member_ae3c.method_020b5f70((s32)(2), (s32)(0x170), (s32)(ConstructWidgetList_02011758), (s32)(DestructWidget_02012898));
   owner->member_b11c.method_0200feb4();
-  owner->member_b1f4.method_020b5f70((s32)(1), (s32)(0x170), (s32)(target_02011758), (s32)(target_02012898));
+  owner->member_b1f4.method_020b5f70((s32)(1), (s32)(0x170), (s32)(ConstructWidgetList_02011758), (s32)(DestructWidget_02012898));
   owner->member_b364.method_0200feb4();
-  owner->member_b43c.method_020b5f70((s32)(0x10), (s32)(0x170), (s32)(target_02011758), (s32)(target_02012898));
+  owner->member_b43c.method_020b5f70((s32)(0x10), (s32)(0x170), (s32)(ConstructWidgetList_02011758), (s32)(DestructWidget_02012898));
   owner->member_cb3c.method_0200feb4();
-  owner->member_cc14.method_020b5f70((s32)(0x14), (s32)(0x170), (s32)(target_02011758), (s32)(target_02012898));
+  owner->member_cc14.method_020b5f70((s32)(0x14), (s32)(0x170), (s32)(ConstructWidgetList_02011758), (s32)(DestructWidget_02012898));
   owner->member_e8d4.method_0200feb4();
-  owner->member_e9ac.method_020b5f70((s32)(6), (s32)(0x170), (s32)(target_02011758), (s32)(target_02012898));
+  owner->member_e9ac.method_020b5f70((s32)(6), (s32)(0x170), (s32)(ConstructWidgetList_02011758), (s32)(DestructWidget_02012898));
   owner->member_f24c.method_02011f90();
-  owner->member_f328.method_020b5f70((s32)(4), (s32)(8), (s32)(target_02005b54), (s32)(target_02005b70));
+  owner->member_f328.method_020b5f70((s32)(4), (s32)(8), (s32)(InitSoundHandle), (s32)(DestroySoundHandle));
   owner->member_f348.method_02005b54();
   owner->member_f350.method_02005b54();
   owner->member_f358.method_02005b54();
   owner->member_11f14.method_020346c0();
-  owner->member_11fb8.method_020b5f70((s32)(0xb4), (s32)(0x28), (s32)(target_01ff81c4), (s32)(target_01ff81fc));
-  owner->member_13bd8.method_020b5f70((s32)(0xb4), (s32)(0x28), (s32)(target_01ff81c4), (s32)(target_01ff81fc));
-  owner->member_157f8.method_020b5f70((s32)(0xb4), (s32)(0x28), (s32)(target_01ff81c4), (s32)(target_01ff81fc));
-  owner->member_17418.method_020b5f70((s32)(0xb4), (s32)(0x28), (s32)(target_01ff81c4), (s32)(target_01ff81fc));
+  owner->member_11fb8.method_020b5f70((s32)(0xb4), (s32)(0x28), (s32)(ConstructImageBuffer), (s32)(DestructImageBuffer));
+  owner->member_13bd8.method_020b5f70((s32)(0xb4), (s32)(0x28), (s32)(ConstructImageBuffer), (s32)(DestructImageBuffer));
+  owner->member_157f8.method_020b5f70((s32)(0xb4), (s32)(0x28), (s32)(ConstructImageBuffer), (s32)(DestructImageBuffer));
+  owner->member_17418.method_020b5f70((s32)(0xb4), (s32)(0x28), (s32)(ConstructImageBuffer), (s32)(DestructImageBuffer));
   iVar2 = 0;
   owner->field_24c8 = 0;
   owner->field_24cc = 0;

@@ -1,9 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FormatTransferNumber ov005_021debec_usa_FormatTransferNumber
+#define SplitNumberIntoDigits target_021de7d4
+#define CopyNumberSeparatorString target_021debb4
+#define CopyTransferThreeCharCode target_021deb70
+/* NAMES END */
 extern "C" {
-void target_021de7d4(unsigned *, unsigned, unsigned), target_021debb4(char *),
-    target_021deb70(char *, unsigned);
+void SplitNumberIntoDigits(unsigned *, unsigned, unsigned), CopyNumberSeparatorString(char *),
+    CopyTransferThreeCharCode(char *, unsigned);
 }
 
-extern "C" void ov005_021debec_usa_FormatTransferNumber(char *dst,
+extern "C" void FormatTransferNumber(char *dst,
                                                         unsigned capacity,
                                                         unsigned value,
                                                         unsigned count,
@@ -16,18 +22,18 @@ extern "C" void ov005_021debec_usa_FormatTransferNumber(char *dst,
   } else {
     end = dst + capacity;
     leading = 1;
-    target_021de7d4(digits, count, value);
+    SplitNumberIntoDigits(digits, count, value);
     for (unsigned i = 0; i < count && dst < end; i++) {
       if (!(digits[count - 1 - i]) && leading && i != count - 1) {
         if (pad) {
-          target_021debb4(dst);
+          CopyNumberSeparatorString(dst);
           dst += 3;
         }
       } else {
         if (ascii)
           *dst++ = 48 + (digits[count - 1 - i]);
         else {
-          target_021deb70(dst, (digits[count - 1 - i]));
+          CopyTransferThreeCharCode(dst, (digits[count - 1 - i]));
           dst += 3;
         }
         leading = 0;

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplyTextFieldBuffer main_02037518_usa_typed_bounded
+#define DrawSpriteText_0203753c target_0203753c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,14 +50,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern u8 target_021cad24[];
-extern void target_0203753c();
+extern void DrawSpriteText_0203753c();
 
-void  main_02037518_usa_typed_bounded(void *a1)
+void  ApplyTextFieldBuffer(void *a1)
 {
   int *v1; 
 
   v1 = (int *)((*(u32 *)(target_021cad24 + 0xb2c)) + 28);
   *(u8 *)((*(u32 *)(target_021cad24 + 0xb2c)) + 52) = 0;
-  target_0203753c((int)a1, v1);
+  DrawSpriteText_0203753c((int)a1, v1);
 }
 

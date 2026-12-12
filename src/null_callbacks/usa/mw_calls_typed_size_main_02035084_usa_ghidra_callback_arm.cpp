@@ -1,4 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructSceneBaseControls main_02035084_usa_ghidra_callback
+#define ConstructWidgetList_02011758 target_02011758_a1
+#define ConstructWidget_0200dcd0 target_0200dcd0_a1
+#define InitSoundHandle target_02005b54_a1
+#define ConstructImageBuffer target_01ff81c4_a1
+#define ConstructMenuControlBase target_0200fe84_a1
+#define ConstructMenuControlBaseB target_0200feb4_a1
+#define InitMessageWindow target_020435b8_a1
+#define ConstructPanel target_02043d54_a1
+#define ConstructSceneControlBase target_02008c18_a1
+#define InitAudioStreamFields target_02016fac_a1
+#define ConstructStreamBaseVirtual target_02028464_a2
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -59,7 +73,7 @@ typedef int code(...);
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_01ff81c4_arg0 {
+struct Data_ConstructImageBuffer_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -72,11 +86,11 @@ struct Data_func_01ff81c4_arg0 {
     u32 field_20;
     u32 field_24;
 };
-struct Data_func_02005b54_arg0 {
+struct Data_InitSoundHandle_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_02008c18_arg0 {
+struct Data_ConstructSceneControlBase_arg0 {
     u32 field_0;
     u32 field_4;
     u16 field_8;
@@ -85,16 +99,16 @@ struct Data_func_02008c18_arg0 {
     u16 field_e;
     u8 field_10;
 };
-struct Data_func_0200dcd0_arg0_field0 {
+struct Data_ConstructWidget_0200dcd0_arg0_field0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_0200feb4_arg0 {
+struct Data_ConstructMenuControlBaseB_arg0 {
     u32 field_0;
     u8 padding_4[208];
     u8 field_d4;
 };
-struct Data_func_02011758_arg0 {
+struct Data_ConstructWidgetList_02011758_arg0 {
     u32 field_0;
     u8 padding_4[184];
     u8 field_bc;
@@ -102,7 +116,7 @@ struct Data_func_02011758_arg0 {
     u16 field_16c;
     u16 field_16e;
 };
-struct Data_func_02016fac_arg0 {
+struct Data_InitAudioStreamFields_arg0 {
     u32 field_0;
     u8 padding_4[44];
     u32 field_30;
@@ -116,7 +130,7 @@ struct Data_func_02016fac_arg0 {
     u8 field_50;
     u8 field_51;
 };
-struct Data_func_02028464_arg0 {
+struct Data_ConstructStreamBaseVirtual_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -124,13 +138,13 @@ struct Data_func_02028464_arg0 {
     u32 field_10;
     u32 field_14;
 };
-struct Data_func_02028464_arg1 {
+struct Data_ConstructStreamBaseVirtual_arg1 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
     u32 field_c;
 };
-struct Data_func_02035084_arg0 {
+struct Data_ConstructSceneBaseControls_arg0 {
     u32 field_0;
     u8 padding_4[52];
     u32 field_38;
@@ -192,12 +206,12 @@ struct Data_func_02035084_arg0 {
     u8 field_24c4;
     u8 field_24c5;
 };
-struct Data_func_02035084_arg1 {
+struct Data_ConstructSceneBaseControls_arg1 {
     u32 field_0;
     u8 padding_4[16];
     u32 field_14;
 };
-struct Data_func_020435b8_arg0 {
+struct Data_InitMessageWindow_arg0 {
     u8 padding_0[176];
     u32 field_b0;
     u32 field_b4;
@@ -213,7 +227,7 @@ struct Data_func_020435b8_arg0 {
     u8 field_cc;
     u8 field_cd;
 };
-struct Data_func_02043d54_arg0 {
+struct Data_ConstructPanel_arg0 {
     u32 field_0;
     u8 padding_4[412];
     u32 field_1a0;
@@ -242,50 +256,50 @@ struct Data_func_02043d54_arg0 {
 };
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" M2C_UNK ** target_0200dcd0_a1(struct Data_func_0200dcd0_arg0_field0 **);
-extern "C" s32 target_0200fe84_a1(s32);
+extern "C" M2C_UNK ** ConstructWidget_0200dcd0(struct Data_ConstructWidget_0200dcd0_arg0_field0 **);
+extern "C" s32 ConstructMenuControlBase(s32);
 extern "C" u8 target_020c19f8[];
-extern "C" void * target_02005b54_a1(struct Data_func_02005b54_arg0 *);
-extern "C" void * target_0200feb4_a1(struct Data_func_0200feb4_arg0 *);
-extern "C" void * target_02011758_a1(struct Data_func_02011758_arg0 *);
-extern "C" void * target_020435b8_a1(struct Data_func_020435b8_arg0 *);
-extern "C" void * target_02043d54_a1(struct Data_func_02043d54_arg0 *);
-extern "C" void target_01ff81c4_a1(struct Data_func_01ff81c4_arg0 *);
-extern "C" void target_02008c18_a1(struct Data_func_02008c18_arg0 *);
-extern "C" void target_02016fac_a1(struct Data_func_02016fac_arg0 *);
-extern "C" void target_02028464_a2(struct Data_func_02028464_arg0 *, struct Data_func_02028464_arg1 *);
+extern "C" void * InitSoundHandle(struct Data_InitSoundHandle_arg0 *);
+extern "C" void * ConstructMenuControlBaseB(struct Data_ConstructMenuControlBaseB_arg0 *);
+extern "C" void * ConstructWidgetList_02011758(struct Data_ConstructWidgetList_02011758_arg0 *);
+extern "C" void * InitMessageWindow(struct Data_InitMessageWindow_arg0 *);
+extern "C" void * ConstructPanel(struct Data_ConstructPanel_arg0 *);
+extern "C" void ConstructImageBuffer(struct Data_ConstructImageBuffer_arg0 *);
+extern "C" void ConstructSceneControlBase(struct Data_ConstructSceneControlBase_arg0 *);
+extern "C" void InitAudioStreamFields(struct Data_InitAudioStreamFields_arg0 *);
+extern "C" void ConstructStreamBaseVirtual(struct Data_ConstructStreamBaseVirtual_arg0 *, struct Data_ConstructStreamBaseVirtual_arg1 *);
 
-extern "C" void * main_02035084_usa_ghidra_callback(struct Data_func_02035084_arg0 *arg0,struct Data_func_02035084_arg1 *arg1)
+extern "C" void * ConstructSceneBaseControls(struct Data_ConstructSceneBaseControls_arg0 *arg0,struct Data_ConstructSceneBaseControls_arg1 *arg1)
 
 {
   uint uVar1;
-  struct Data_func_02035084_arg0 *pDVar2;
+  struct Data_ConstructSceneBaseControls_arg0 *pDVar2;
   
-  target_02028464_a2((struct Data_func_02028464_arg0 *)arg0,(struct Data_func_02028464_arg1 *)arg1->padding_4);
-  target_0200fe84_a1((int)&arg0->field_38);
+  ConstructStreamBaseVirtual((struct Data_ConstructStreamBaseVirtual_arg0 *)arg0,(struct Data_ConstructStreamBaseVirtual_arg1 *)arg1->padding_4);
+  ConstructMenuControlBase((int)&arg0->field_38);
   uVar1 = arg1->field_0;
   arg0->field_0 = uVar1;
   *(uint *)(arg0->padding_4 + *(int *)(uVar1 - 0xc) + -4) = arg1->field_14;
   arg0->field_38 = ((u32)target_020c19f8);
-  target_02005b54_a1((struct Data_func_02005b54_arg0 *)arg0->padding_120);
-  target_02005b54_a1((struct Data_func_02005b54_arg0 *)(arg0->padding_120 + 8));
-  target_0200feb4_a1((struct Data_func_0200feb4_arg0 *)(arg0->padding_199 + 3));
-  target_02011758_a1((struct Data_func_02011758_arg0 *)(arg0->padding_199 + 0xdb));
-  target_02011758_a1((struct Data_func_02011758_arg0 *)(arg0->padding_199 + 0x24b));
-  target_02011758_a1((struct Data_func_02011758_arg0 *)(arg0->padding_199 + 0x3bb));
-  target_02011758_a1((struct Data_func_02011758_arg0 *)(arg0->padding_199 + 0x52b));
-  target_02011758_a1((struct Data_func_02011758_arg0 *)(arg0->padding_199 + 0x69b));
-  target_02011758_a1((struct Data_func_02011758_arg0 *)(arg0->padding_199 + 0x80b));
-  target_02011758_a1((struct Data_func_02011758_arg0 *)(arg0->padding_199 + 0x97b));
-  target_0200dcd0_a1((struct Data_func_0200dcd0_arg0_field0 **)(arg0->padding_199 + 0xaeb));
-  target_0200dcd0_a1((struct Data_func_0200dcd0_arg0_field0 **)(arg0->padding_199 + 0xbb3));
-  target_0200dcd0_a1((struct Data_func_0200dcd0_arg0_field0 **)(arg0->padding_199 + 0xc7b));
-  target_02043d54_a1((struct Data_func_02043d54_arg0 *)(arg0->padding_199 + 0xd43));
-  target_02016fac_a1((struct Data_func_02016fac_arg0 *)arg0->padding_22e4);
-  target_01ff81c4_a1((struct Data_func_01ff81c4_arg0 *)arg0->padding_233c);
-  target_01ff81c4_a1((struct Data_func_01ff81c4_arg0 *)(arg0->padding_233c + 0x28));
-  target_02008c18_a1((struct Data_func_02008c18_arg0 *)(arg0->padding_233c + 0x50));
-  target_020435b8_a1((struct Data_func_020435b8_arg0 *)(arg0->padding_23e7 + 1));
+  InitSoundHandle((struct Data_InitSoundHandle_arg0 *)arg0->padding_120);
+  InitSoundHandle((struct Data_InitSoundHandle_arg0 *)(arg0->padding_120 + 8));
+  ConstructMenuControlBaseB((struct Data_ConstructMenuControlBaseB_arg0 *)(arg0->padding_199 + 3));
+  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0xdb));
+  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x24b));
+  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x3bb));
+  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x52b));
+  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x69b));
+  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x80b));
+  ConstructWidgetList_02011758((struct Data_ConstructWidgetList_02011758_arg0 *)(arg0->padding_199 + 0x97b));
+  ConstructWidget_0200dcd0((struct Data_ConstructWidget_0200dcd0_arg0_field0 **)(arg0->padding_199 + 0xaeb));
+  ConstructWidget_0200dcd0((struct Data_ConstructWidget_0200dcd0_arg0_field0 **)(arg0->padding_199 + 0xbb3));
+  ConstructWidget_0200dcd0((struct Data_ConstructWidget_0200dcd0_arg0_field0 **)(arg0->padding_199 + 0xc7b));
+  ConstructPanel((struct Data_ConstructPanel_arg0 *)(arg0->padding_199 + 0xd43));
+  InitAudioStreamFields((struct Data_InitAudioStreamFields_arg0 *)arg0->padding_22e4);
+  ConstructImageBuffer((struct Data_ConstructImageBuffer_arg0 *)arg0->padding_233c);
+  ConstructImageBuffer((struct Data_ConstructImageBuffer_arg0 *)(arg0->padding_233c + 0x28));
+  ConstructSceneControlBase((struct Data_ConstructSceneControlBase_arg0 *)(arg0->padding_233c + 0x50));
+  InitMessageWindow((struct Data_InitMessageWindow_arg0 *)(arg0->padding_23e7 + 1));
   arg0->field_110 = 0;
   arg0->field_114 = 0;
   arg0->field_118 = 0;
@@ -304,8 +318,8 @@ extern "C" void * main_02035084_usa_ghidra_callback(struct Data_func_02035084_ar
   arg0->field_14c = 0;
   arg0->field_150 = 0;
   pDVar2 = arg0;
-  if (arg0 != (struct Data_func_02035084_arg0 *)0x0) {
-    pDVar2 = (struct Data_func_02035084_arg0 *)&arg0->field_38;
+  if (arg0 != (struct Data_ConstructSceneBaseControls_arg0 *)0x0) {
+    pDVar2 = (struct Data_ConstructSceneBaseControls_arg0 *)&arg0->field_38;
   }
   arg0->field_154 = (uint)pDVar2;
   *reinterpret_cast<Callback *>(&(arg0->field_160)) = 0;

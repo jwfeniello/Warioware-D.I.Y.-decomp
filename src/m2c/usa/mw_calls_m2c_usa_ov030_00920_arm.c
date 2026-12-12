@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadBgScreenDataD target_02091c04
+#define PrepareAccessPointSprites target_02232280
+#define DrawAccessPointInfo target_02232d1c
+#define LoadBgCharDataE target_02091e44
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -43,8 +49,8 @@ typedef s64 M2C_UNK64;
  target_02231df4();
  target_02232084();
  target_022321d8();
- target_02232280();
- target_02232d1c();
+ PrepareAccessPointSprites();
+ DrawAccessPointInfo();
  target_02233234();
  target_0223d1e0();
  target_0223d248();
@@ -53,8 +59,8 @@ typedef s64 M2C_UNK64;
  target_0224312c();
  target_02243524();
 extern M2C_UNK target_0209182c;
-extern M2C_UNK target_02091c04;
-extern M2C_UNK target_02091e44;
+extern M2C_UNK LoadBgScreenDataD;
+extern M2C_UNK LoadBgCharDataE;
 extern M2C_UNK target_02251284;
 extern M2C_UNK target_0225129c;
 extern M2C_UNK target_022512b4;
@@ -100,9 +106,9 @@ void ov030_022317a0_usa_m2c(s32 arg0) {
 }
 
 void ov030_0223187c_usa_m2c(void) {
-    target_02229e60(&target_02251284, &target_02091e44);
+    target_02229e60(&target_02251284, &LoadBgCharDataE);
     target_02229e60(&target_0225129c, &target_0209182c);
-    target_02229e60(&target_022512b4, &target_02091c04);
+    target_02229e60(&target_022512b4, &LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     *(u16 *)0x04000008 = (*(u16 *)0x04000008 & ~3) | 3;
@@ -262,16 +268,16 @@ void ov030_02231fac_usa_m2c(void) {
     target_02229cf4(0x34, -1, 0);
     target_02229ea0(2);
     target_022321d8();
-    target_02232280();
+    PrepareAccessPointSprites();
     M2C_FIELD(M2C_FIELD(&target_02255738, void **, 4), s32 *, 0xC) = target_02242ec8(0, 0);
     M2C_FIELD(M2C_FIELD(&target_02255738, void **, 4), s32 *, 0x3C) = target_02244b80(1, target_022331d8, 0, 0x6E);
-    target_02232d1c();
+    DrawAccessPointInfo();
     target_02233234();
     target_0222de28(target_022323f4);
 }
 
 void ov030_02231df4_usa_m2c(void) {
-    target_02229e60(&target_022512c8, &target_02091c04);
+    target_02229e60(&target_022512c8, &LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     M2C_FIELD((void *)0x0400000A, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x0400000A, u16 *, 0) & ~3) | 3);

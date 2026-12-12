@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WriteChecksummedSaveBlock main_0202c45c_usa_typed
+#define ReadCartridgeBackupData target_020071f8
+#define ByteChecksum target_0202d3e8
+#define TogglePreviewSlot target_0202c408
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,17 +39,17 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_020071f8();
-extern unsigned int target_0202d3e8();
-extern void target_0202c408();
+extern int ReadCartridgeBackupData();
+extern unsigned int ByteChecksum();
+extern void TogglePreviewSlot();
 
-void  main_0202c45c_usa_typed(int a1, int a2, unsigned int *a3, unsigned int a4)
+void  WriteChecksummedSaveBlock(int a1, int a2, unsigned int *a3, unsigned int a4)
 {
   int v8; 
 
-  target_0202c408((void *)a1, a2);
+  TogglePreviewSlot((void *)a1, a2);
   v8 = *(char *)(a1 + a2 + 24);
-  *a3 = target_0202d3e8((int)(a3 + 1), a4);
-  target_020071f8(((void *)0x219F920u), ((v8 + 2 * a2) << 16) + 0x20000, (int *)a3, a4 + 4);
+  *a3 = ByteChecksum((int)(a3 + 1), a4);
+  ReadCartridgeBackupData(((void *)0x219F920u), ((v8 + 2 * a2) << 16) + 0x20000, (int *)a3, a4 + 4);
 }
 

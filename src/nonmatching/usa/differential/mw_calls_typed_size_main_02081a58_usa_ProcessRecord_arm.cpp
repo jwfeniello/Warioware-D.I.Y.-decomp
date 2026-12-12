@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ProcessRecord main_02081a58_usa_ProcessRecord
+#define MemFill32_0209561c target_0209561c
+#define RecoveredRoutine_02080ac0 target_02080ac0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -5,15 +10,15 @@ typedef unsigned char u8;
 typedef void (*FreeFunc)(u8 *);
 extern "C" FreeFunc target_021cdb84;
 extern "C" u32 target_0208158c(u8 *, u8 *);
-extern "C" void target_0209561c(void *, int, int);
+extern "C" void MemFill32_0209561c(void *, int, int);
 extern "C" void target_02080cf8(u8 *, u8 *);
 extern "C" void target_0208129c(u8 *, u8 *);
-extern "C" void target_02080ac0(u8 *, u8 *);
+extern "C" void RecoveredRoutine_02080ac0(u8 *, u8 *);
 extern "C" void target_0208089c(u8 *, u8 *);
 extern "C" void target_02081490(u8 *, u8 *);
 extern "C" void target_02081a2c(u8 *, u8 *, u32);
 
-extern "C" void main_02081a58_usa_ProcessRecord(u8 *self, u8 *rec)
+extern "C" void ProcessRecord(u8 *self, u8 *rec)
 {
     u32 state = self[0x455];
     u32 len;
@@ -41,7 +46,7 @@ extern "C" void main_02081a58_usa_ProcessRecord(u8 *self, u8 *rec)
         if (*(u32 *)(self + 0x1d4) == 0) {
             self[0x455] = 9;
         } else {
-            target_0209561c(self + 0x2e4, 0, 8);
+            MemFill32_0209561c(self + 0x2e4, 0, 8);
             self[0x455] = 7;
         }
         break;
@@ -60,7 +65,7 @@ extern "C" void main_02081a58_usa_ProcessRecord(u8 *self, u8 *rec)
                     target_02080cf8(self, p);
                 break;
             case 2:
-                target_02080ac0(self, p);
+                RecoveredRoutine_02080ac0(self, p);
                 break;
             case 0xb:
                 target_0208089c(self, p);

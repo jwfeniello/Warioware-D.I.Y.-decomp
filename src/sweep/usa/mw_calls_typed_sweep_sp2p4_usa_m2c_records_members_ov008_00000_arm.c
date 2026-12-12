@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowRecordSlotPrompt ov008_021e17f8_usa_m2c_records_members_sweep_sp2p4_natural
+#define GetMessageString target_0200c3cc
+#define CloseControlIfOpen target_0200e4a4
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define DrawEditorPromptBackground target_02038ca0
+#define RefreshSelectedRecordPreview target_021e2d8c
+#define FocusSelectedRecordSlot target_021e3118
+#define DrawRecordSlotEntry target_021e3244
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,24 +40,24 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200e4a4_arg0 {
+struct Data_CloseControlIfOpen_arg0 {
     u8 padding_0[44];
     u8 field_2c;
     u8 padding_2d[27];
     u32 field_48;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[358];
     s16 field_16e;
 };
-struct Data_func_02038ca0_arg0 {
+struct Data_DrawEditorPromptBackground_arg0 {
     u8 padding_0[3248];
     u8 field_cb0;
 };
@@ -64,16 +75,16 @@ struct Data_func_ov008_021e3118_arg0 {
 extern s32 target_021a2760;
 extern s32 target_021a2bec;
 extern s32 target_021a2c34;
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void target_0200e4a4(struct Data_func_0200e4a4_arg0 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_02038ca0(struct Data_func_02038ca0_arg0 *, void *, s32);
-void target_021e2d8c(void *);
-void target_021e3118(struct Data_func_ov008_021e3118_arg0 *);
-void target_021e3244(void *);
+s8 * GetMessageString(M2C_UNK *, s32);
+void CloseControlIfOpen(struct Data_CloseControlIfOpen_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void DrawEditorPromptBackground(struct Data_DrawEditorPromptBackground_arg0 *, void *, s32);
+void RefreshSelectedRecordPreview(void *);
+void FocusSelectedRecordSlot(struct Data_func_ov008_021e3118_arg0 *);
+void DrawRecordSlotEntry(void *);
 
-void ov008_021e17f8_usa_m2c_records_members_sweep_sp2p4_natural(struct Data_func_ov008_021e17f8_arg0 *arg0) {
+void ShowRecordSlotPrompt(struct Data_func_ov008_021e17f8_arg0 *arg0) {
     s32 var_r3;
 
     arg0->field_58 &= ~0x80;
@@ -84,12 +95,12 @@ void ov008_021e17f8_usa_m2c_records_members_sweep_sp2p4_natural(struct Data_func
         var_r3 = 0;
     }
     target_021a2bec = var_r3;
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x33] + 0x24000), 0);
-    target_0200e4a4((struct Data_func_0200e4a4_arg0 *) (&arg0->padding_59[0x33] + 0x24000));
-    target_02011960((struct Data_func_02011960_arg0 *) ((arg0->field_2fb24 * 0x170) + (s32) (&arg0->padding_59[0x31B] + 0x24800)), 0, (target_021a2c34 * 6) + 2);
-    target_021e2d8c(arg0);
-    target_021e3118((struct Data_func_ov008_021e3118_arg0 *) arg0);
-    target_021e3244(arg0);
-    target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, &arg0->padding_59[0xCF] + 0x22400, (s32) target_0200c3cc(&target_021a2760, 0x30009));
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x33] + 0x24000), 0);
+    CloseControlIfOpen((struct Data_CloseControlIfOpen_arg0 *) (&arg0->padding_59[0x33] + 0x24000));
+    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) ((arg0->field_2fb24 * 0x170) + (s32) (&arg0->padding_59[0x31B] + 0x24800)), 0, (target_021a2c34 * 6) + 2);
+    RefreshSelectedRecordPreview(arg0);
+    FocusSelectedRecordSlot((struct Data_func_ov008_021e3118_arg0 *) arg0);
+    DrawRecordSlotEntry(arg0);
+    DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, &arg0->padding_59[0xCF] + 0x22400, (s32) GetMessageString(&target_021a2760, 0x30009));
 }
 

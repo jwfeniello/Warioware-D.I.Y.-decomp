@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSceneScrollOffset_021dea00 ov001_021dea00_usa_virtual_method
+/* NAMES END */
 typedef unsigned char u8;
 struct Component {
   virtual void slot0();
@@ -6,7 +9,7 @@ struct Component {
   virtual void slot3(int);
 };
 extern "C" u8 target_020c94f4[];
-extern "C" void ov001_021dea00_usa_virtual_method(Component *obj) {
+extern "C" void UpdateSceneScrollOffset_021dea00(Component *obj) {
   u8 *self = (u8 *)obj;
   ((Component *)(self + 56))
       ->slot3(*(int *)((self + (*(int **)self)[-3]) + 28));

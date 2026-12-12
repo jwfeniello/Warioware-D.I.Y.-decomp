@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearThreeWords ov005_021e3bf0_usa_context
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,7 +23,7 @@ typedef s64 M2C_UNK64;
 
 
 
-void ov005_021e3bf0_usa_context(s32 *arg0) {
+void ClearThreeWords(s32 *arg0) {
     u32 var_r2;
 
     var_r2 = 0;

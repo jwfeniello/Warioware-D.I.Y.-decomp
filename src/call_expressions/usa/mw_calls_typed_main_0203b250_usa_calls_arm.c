@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitTextEditor main_0203b250_usa_calls
+#define DrawTextEditorObjectLabel target_0203c1b8
+#define UpdateTextEditorModeSprites target_0203c72c
+#define SetSelectedEntrySprite target_0203c8e4
+#define SetTextEditorCursorOrigin target_0203c940
+#define RefreshTextEditorLines target_0203c970
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,14 +64,14 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void target_0203c1b8();
-extern void target_0203c72c();
+extern void DrawTextEditorObjectLabel();
+extern void UpdateTextEditorModeSprites();
 extern void target_0203c7e0();
-extern void target_0203c8e4();
-extern void target_0203c940();
-extern void target_0203c970();
+extern void SetSelectedEntrySprite();
+extern void SetTextEditorCursorOrigin();
+extern void RefreshTextEditorLines();
 
-void main_0203b250_usa_calls(undefined *arg0,int arg1,int arg2,int arg3,int arg4)
+void InitTextEditor(undefined *arg0,int arg1,int arg2,int arg3,int arg4)
 
 {
   *(int *)(arg0 + 0xb4d8) = arg2;
@@ -71,12 +79,12 @@ void main_0203b250_usa_calls(undefined *arg0,int arg1,int arg2,int arg3,int arg4
     *(undefined4 *)(arg0 + 0xb4d8) = 0x24;
   }
   *(int *)(arg0 + 0xb4d0) = arg1;
-  target_0203c1b8(arg0);
+  DrawTextEditorObjectLabel(arg0);
   target_0203c7e0(arg0, arg3, arg4);
-  target_0203c8e4(arg0,1);
-  target_0203c72c(arg0);
-  target_0203c940(arg0);
-  target_0203c970(arg0);
+  SetSelectedEntrySprite(arg0,1);
+  UpdateTextEditorModeSprites(arg0);
+  SetTextEditorCursorOrigin(arg0);
+  RefreshTextEditorLines(arg0);
   return;
 }
 

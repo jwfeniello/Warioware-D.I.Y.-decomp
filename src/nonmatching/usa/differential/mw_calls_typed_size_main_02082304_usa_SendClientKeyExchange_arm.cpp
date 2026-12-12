@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SendClientKeyExchange main_02082304_usa_SendClientKeyExchange
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -10,14 +14,14 @@ extern "C" FreeFunc target_021cdb84;
 extern "C" u8 target_020ba8c0[];
 extern "C" void target_0207e57c(void *, u32, int, int, u8 *);
 extern "C" void target_02081e78(u8 *, s32);
-extern "C" void target_020956d8(void *, void *, u32);
+extern "C" void MemCopyAsm(void *, void *, u32);
 extern "C" void target_02084a50(u16 *, void *, s32, s32);
 extern "C" u32 target_0207fe70(void);
 extern "C" void target_0208443c(u16 *, u16 *, u16 *, s32, u16 *);
 extern "C" void target_0207febc(u32);
 extern "C" void target_02081a2c(u8 *, u8 *, s32);
 
-extern "C" void main_02082304_usa_SendClientKeyExchange(u8 *conn)
+extern "C" void SendClientKeyExchange(u8 *conn)
 {
     u8 *self = *(u8 **)(conn + 0xc);
     s32 k;
@@ -48,7 +52,7 @@ extern "C" void main_02082304_usa_SendClientKeyExchange(u8 *conn)
     msg[1] = 2;
     target_02081e78(msg + 2, k - 0x33);
     msg[k - 0x31] = 0;
-    target_020956d8(self, msg + k - 0x30, 0x30);
+    MemCopyAsm(self, msg + k - 0x30, 0x30);
     big = (u16 *)target_021cdb58(words << 3);
     if (big == 0) {
         target_021cdb84(msg);

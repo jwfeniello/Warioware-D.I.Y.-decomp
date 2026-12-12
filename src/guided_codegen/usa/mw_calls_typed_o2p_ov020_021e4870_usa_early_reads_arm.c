@@ -1,4 +1,63 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadSceneScrollInput ov020_021e4870_usa_early_reads
+#define GetInputStateByte810 target_020059d8
+#define NextMicrogameRandomValue target_01ff8024
+#define IsMicrogameTimeUp target_01ffd2b8
+#define IsSequenceBeatMinus13 target_01ffdd64
+#define IsSequenceBeatMinus9 target_01ffddbc
+#define IsSequenceBeatMinus5 target_01ffde14
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LinearInterpolate target_0200c4b8
+#define OS_CreateThread target_02093140
+#define WakeThreadIfNotDone target_020933e0
+#define OS_IsThreadTerminated target_02093410
+#define WakeThreadLocked target_020934dc
+#define HasCurrentRoundEntryValue target_021e1980
+#define GetSceneRoundValue target_021e4c80
+#define _s32_div_f target_020b3f68
+#define RuntimeU32Div target_020b4174
+#define GetMenuEntryStatus target_0202a48c
+#define CallWithStoredByte_021e7a94 target_021e7a94
+#define CopyTilesWithDefault target_01ff87cc
+#define CopyBufferRange target_01ff87e8
+#define CallChildVirtual24 target_01ffae74
+#define UpdateMicrogameInputAndSimulation target_01ffae8c
+#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundEffect target_02005ba4
+#define PlaySoundEffectAlt target_02005bb0
+#define ReloadSlotSound target_02006014
+#define LoadPaletteResourceAt target_02007a24
+#define SetupSpriteWithResource target_02007a40
+#define LoadObjPaletteSlot target_020086c4
+#define SetSceneLayerParams target_02008ddc
+#define FillTilemapRange target_02008e20
+#define LoadTileResourceAt target_02008fac
+#define SetupBgWithResource target_02008fc8
+#define SetWidgetSpritePriority target_0200a90c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define AttachSpriteWidgetToVector target_020114b0
+#define SetWidgetListVisibility target_020116a4
+#define SetSpriteAnimParams target_020118bc
+#define SetMenuEntryStatus target_0202a478
+#define SetDailyRecordEntry target_0202a688
+#define ProcessField116C target_020343f4
+#define LoadSceneGraphicsData target_02034408
+#define CopySceneWidgetState target_0203d4b8
+#define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
+#define ReleaseHandleAlt target_0208c2dc
+#define SetSceneTimerFields target_021e089c
+#define StartSceneRound target_021e3cc0
+#define ResetConditionalScenePosition target_021e4034
+#define SetSceneTrackPitch target_021e41c4
+#define LoadRoundSceneData target_021e490c
+#define ResetRecordBuffer_021e4e04 target_021e4e04
+#define SelectNextRoundEntry target_021e4e28
+#define ShuffleIndexArray target_021e5384
+#define LoadIntroductoryRoundEntry target_021e53e0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,24 +115,24 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_01ff8024();
-extern s32 target_01ffd2b8();
-extern s32 target_01ffdd64();
-extern s32 target_01ffddbc();
-extern s32 target_01ffde14();
-extern s32 target_02007eb0();
-extern s32 target_0200c4b8();
-extern s32 target_02093140();
-extern s32 target_020933e0();
-extern s32 target_02093410();
-extern s32 target_020934dc();
-extern s32 target_021e1980();
-extern s32 target_021e4c80();
-extern u64 target_020b3f68();
-extern u64 target_020b4174();
+extern s32 NextMicrogameRandomValue();
+extern s32 IsMicrogameTimeUp();
+extern s32 IsSequenceBeatMinus13();
+extern s32 IsSequenceBeatMinus9();
+extern s32 IsSequenceBeatMinus5();
+extern s32 GetSpriteShapeSizeIndex();
+extern s32 LinearInterpolate();
+extern s32 OS_CreateThread();
+extern s32 WakeThreadIfNotDone();
+extern s32 OS_IsThreadTerminated();
+extern s32 WakeThreadLocked();
+extern s32 HasCurrentRoundEntryValue();
+extern s32 GetSceneRoundValue();
+extern u64 _s32_div_f();
+extern u64 RuntimeU32Div();
 extern u8 target_01ffe200[];
-extern u8 target_020059d8();
-extern u8 target_0202a48c();
+extern u8 GetInputStateByte810();
+extern u8 GetMenuEntryStatus();
 extern u8 target_020c0b70[];
 extern u8 target_020c94f4[];
 extern u8 target_020c975c[];
@@ -104,47 +163,47 @@ extern u8 target_021e76ce[];
 extern u8 target_021e76d8[];
 extern u8 target_021e77e0[];
 extern u8 target_021e790c[];
-extern u8 target_021e7a94[];
-extern void target_01ff87cc();
-extern void target_01ff87e8();
-extern void target_01ffae74();
-extern void target_01ffae8c();
-extern void target_02005b84();
-extern void target_02005ba4();
-extern void target_02005bb0();
-extern void target_02006014();
-extern void target_02007a24();
-extern void target_02007a40();
-extern void target_020086c4();
-extern void target_02008ddc();
-extern void target_02008e20();
-extern void target_02008fac();
-extern void target_02008fc8();
-extern void target_0200a90c();
-extern void target_0200aa2c();
-extern void target_0200ea20();
-extern void target_02010eb0();
-extern void target_020114b0();
-extern void target_020116a4();
-extern void target_020118bc();
-extern void target_0202a478();
-extern void target_0202a688();
-extern void target_020343f4();
-extern void target_02034408();
-extern void target_0203d4b8();
-extern void target_0208c240();
-extern void target_0208c2dc();
-extern void target_021e089c();
-extern void target_021e3cc0();
-extern void target_021e4034();
-extern void target_021e41c4();
-extern void target_021e490c();
-extern void target_021e4e04();
-extern void target_021e4e28();
-extern void target_021e5384();
-extern void target_021e53e0();
+extern u8 CallWithStoredByte_021e7a94[];
+extern void CopyTilesWithDefault();
+extern void CopyBufferRange();
+extern void CallChildVirtual24();
+extern void UpdateMicrogameInputAndSimulation();
+extern void ApplySpriteIfEnabled();
+extern void PlaySoundEffect();
+extern void PlaySoundEffectAlt();
+extern void ReloadSlotSound();
+extern void LoadPaletteResourceAt();
+extern void SetupSpriteWithResource();
+extern void LoadObjPaletteSlot();
+extern void SetSceneLayerParams();
+extern void FillTilemapRange();
+extern void LoadTileResourceAt();
+extern void SetupBgWithResource();
+extern void SetWidgetSpritePriority();
+extern void SetSpriteAnimationIndex();
+extern void SetControlVisibility();
+extern void AttachChildToVector_02010eb0();
+extern void AttachSpriteWidgetToVector();
+extern void SetWidgetListVisibility();
+extern void SetSpriteAnimParams();
+extern void SetMenuEntryStatus();
+extern void SetDailyRecordEntry();
+extern void ProcessField116C();
+extern void LoadSceneGraphicsData();
+extern void CopySceneWidgetState();
+extern void NNS_SndPlayerStopSeqByPlayerNo();
+extern void ReleaseHandleAlt();
+extern void SetSceneTimerFields();
+extern void StartSceneRound();
+extern void ResetConditionalScenePosition();
+extern void SetSceneTrackPitch();
+extern void LoadRoundSceneData();
+extern void ResetRecordBuffer_021e4e04();
+extern void SelectNextRoundEntry();
+extern void ShuffleIndexArray();
+extern void LoadIntroductoryRoundEntry();
 
-int ov020_021e4870_usa_early_reads(void)
+int ReadSceneScrollInput(void)
 
 {
   uchar uVar1;
@@ -166,7 +225,7 @@ int ov020_021e4870_usa_early_reads(void)
       return 0;
     }
   }
-  uVar1 = target_020059d8((void *)((u32)target_020c97d8));
+  uVar1 = GetInputStateByte810((void *)((u32)target_020c97d8));
   if (uVar1 != '\0') {
     return 1;
   }

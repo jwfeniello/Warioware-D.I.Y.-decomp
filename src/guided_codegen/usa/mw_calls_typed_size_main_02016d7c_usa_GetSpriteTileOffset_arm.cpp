@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetSpriteTileOffset main_02016d7c_usa_GetSpriteTileOffset
+/* NAMES END */
 struct Graphic {
   char pad[20];
   unsigned short format;
@@ -8,7 +11,7 @@ struct Sprite {
   unsigned short tile;
 };
 
-extern "C" int main_02016d7c_usa_GetSpriteTileOffset(Sprite *s) {
+extern "C" int GetSpriteTileOffset(Sprite *s) {
   if (s->flags & 8) {
     switch (s->flags & 16 ? *(volatile int *)0x04000000 & 0x300010
                           : *(volatile int *)0x04001000 & 0x300010) {

@@ -1,4 +1,31 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TransferSlotActionButtonHandler ov005_021ee734_usa_reverse_pairs
+#define PlaySoundEffect target_02005ba4
+#define UpdateTransferSlotActions target_021ed7dc
+#define SetTransferSelectionPreview target_02201e48
+#define UpdateTransferNumberWidgets target_02202f1c
+#define SetTransferPromptCallback target_021fc004_a2268080218
+#define GetArrayElement16 target_02088374
+#define GetCurrentTransferEntryName target_021ee154
+#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define ReplaceTransferPromptCallback target_021fc664
+#define ExpandTextMarkers target_0200c084
+#define GetMessageString target_0200c3cc
+#define SelectTransferDialogSprites target_021fc8ec
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetMessageArg target_0200c250
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define BeginTransferPromptTransition target_021ee264
+#define SetTransferPanelCallback target_021fbcd8
+#define StartAlternateTransferPromptAction target_021fc350
+#define ShowTransferMenuPrompt target_021fcb2c
+#define SetTransferSlotEnabled target_0220185c
+#define DisableAllTransferSlots target_0220193c
+#define UpdateTransferEntrySprites target_022026c4
+#define StartTransferPromptAnimation target_02202800
+#define HideTransferPanel target_02202e40
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,45 +73,45 @@ extern s32 target_021a2760;
 extern s32 target_021a2b80;
 extern s32 target_021a2bd0;
 extern s32 target_021a2bd8;
-s32 target_02088374(void *, u32);
-s32 target_021ee154(void);
-s32 target_021fc1d8(void);
-s32 target_021fc664(void *, s32, s32);
-s8 * target_0200c084(void *, s8 *);
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void * target_021fc8ec(void *, u32);
-void target_02005ba4(void *, s32);
-void target_0200aa2c(void *, s16);
-void target_0200c250(void *, s32, s32);
-void target_020386ec(void *, void *, s32, s32);
-void target_021ed7dc(void *);
+s32 GetArrayElement16(void *, u32);
+s32 GetCurrentTransferEntryName(void);
+s32 MarkTransferPromptRequestAndCheckIdle(void);
+s32 ReplaceTransferPromptCallback(void *, s32, s32);
+s8 * ExpandTextMarkers(void *, s8 *);
+s8 * GetMessageString(M2C_UNK *, s32);
+void * SelectTransferDialogSprites(void *, u32);
+void PlaySoundEffect(void *, s32);
+void SetSpriteAnimationIndex(void *, s16);
+void SetMessageArg(void *, s32, s32);
+void ConfigurePromptWindow_020386ec(void *, void *, s32, s32);
+void UpdateTransferSlotActions(void *);
 void target_021eda80(void *, s32, s32);
-void target_021ee264(void *);
-void target_021fbcd8(void *, s8, s32, s32);
+void BeginTransferPromptTransition(void *);
+void SetTransferPanelCallback(void *, s8, s32, s32);
 void target_021fc004(void *, s32, s32, s32);
-void target_021fc350(void *, s32, s32);
-void target_021fcb2c(void *, s8 *, void *, void *);
-void target_0220185c(void *, s32, s32, s32);
-void target_0220193c(void *);
-void target_02201e48(void *, s32, s32, u32);
-void target_022026c4(void *, void *);
-void target_02202800(void *, s32, s32);
-void target_02202e40(void *);
-void target_02202f1c(void *, s32);
+void StartAlternateTransferPromptAction(void *, s32, s32);
+void ShowTransferMenuPrompt(void *, s8 *, void *, void *);
+void SetTransferSlotEnabled(void *, s32, s32, s32);
+void DisableAllTransferSlots(void *);
+void SetTransferSelectionPreview(void *, s32, s32, u32);
+void UpdateTransferEntrySprites(void *, void *);
+void StartTransferPromptAnimation(void *, s32, s32);
+void HideTransferPanel(void *);
+void UpdateTransferNumberWidgets(void *, s32);
 
-void ov005_021ee734_usa_reverse_pairs(void *arg0) {
-    extern void target_021fc004_a2268080218(void *, s32, Copy2);
+void TransferSlotActionButtonHandler(void *arg0) {
+    extern void SetTransferPromptCallback(void *, s32, Copy2);
     Copy2 local_0_2;
 
 
 
     target_021eda80(arg0, 1, 0);
-    target_021ed7dc(arg0);
-    target_02005ba4(arg0 + 0x4BB88, 0x24);
-    target_02201e48(arg0, 0, 0, 0U);
-    target_02202f1c(arg0, 0);
+    UpdateTransferSlotActions(arg0);
+    PlaySoundEffect(arg0 + 0x4BB88, 0x24);
+    SetTransferSelectionPreview(arg0, 0, 0, 0U);
+    UpdateTransferNumberWidgets(arg0, 0);
     local_0_2 = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x250);
     local_0_2.word[1] = local_0_2.word[1] - 0x70;
-    target_021fc004_a2268080218(arg0, 1, local_0_2);
+    SetTransferPromptCallback(arg0, 1, local_0_2);
     M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) & ~0x80);
 }

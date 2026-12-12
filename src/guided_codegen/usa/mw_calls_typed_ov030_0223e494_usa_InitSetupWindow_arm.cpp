@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSetupWindow ov030_0223e494_usa_InitSetupWindow
+#define SetLayoutScroll target_0223eb30
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Six {
@@ -24,10 +28,10 @@ void target_020913f0(void *, int, int), target_02242540(void *, int, int, int),
     target_022432e8(void *, int, int, int, int, int, int, void *),
     target_022433bc(void *, int, int, void *, int),
     target_02243698(int, int, int, int), target_02243580(int, int, void *),
-    target_0223eb30(int);
+    SetLayoutScroll(int);
 int target_0222a058();
 }
-extern "C" void ov030_0223e494_usa_InitSetupWindow(int message, int style,
+extern "C" void InitSetupWindow(int message, int style,
                                                    u8 mode, int arg, int arg2) {
   Six colors = *(Six *)(target_0224ef24 + 4);
   void *text = target_0222e034(target_022556f8, message, arg, arg2);
@@ -55,7 +59,7 @@ extern "C" void ov030_0223e494_usa_InitSetupWindow(int message, int style,
   target_02243698(0, 1, 31, colors.data[target_022557bc->style]);
   target_02243698(0, 3, 31, 1);
   target_02243580(0, 1, target_0224ef2e);
-  target_0223eb30(192);
+  SetLayoutScroll(192);
   *(volatile unsigned *)0x4000000 =
       (*(volatile unsigned *)0x4000000 & ~0xe000) | 0x6000;
   if (mode)

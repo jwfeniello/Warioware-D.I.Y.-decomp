@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CheckMicrogameRuleTriggers itcm_01ffb500_usa_CheckMicrogameRuleTriggers
+/* NAMES END */
 // Returns whether every condition of one rule of an object holds this tick.
 #include "wwdiy/microgame.h"
 
@@ -15,7 +18,7 @@ void UpdateMicrogameRuleContacts(MicrogameRuntime *, int object, int rule);
 int _s32_div_f(int, int);
 }
 
-extern "C" int itcm_01ffb500_usa_CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
+extern "C" int CheckMicrogameRuleTriggers(MicrogameRuntime *runtime,
                                                             int firstTick,
                                                             int objectIndex,
                                                             int ruleIndex) {

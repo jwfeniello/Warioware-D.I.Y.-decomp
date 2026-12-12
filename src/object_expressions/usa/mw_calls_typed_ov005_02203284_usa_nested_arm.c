@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartTransferWorkerThread ov005_02203284_usa_nested
+#define OS_CreateThread target_02093140
+#define WakeThreadLocked target_020934dc
+#define IsTransferPromptFinished target_02203400
+#define ProcessTransferCompressionBuffer target_022032f0
+#define ReleaseTransferBufferLock target_02203438
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +37,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02093140_arg0 {
+struct Data_OS_CreateThread_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[52];
@@ -54,29 +62,29 @@ struct Data_func_02093140_arg0 {
     u8 padding_a4[12];
     u32 field_b0;
 };
-struct Data_func_020934dc_arg0 {
+struct Data_WakeThreadLocked_arg0 {
     u8 padding_0[100];
     u32 field_64;
 };
-s32 target_02093140(struct Data_func_02093140_arg0 *, M2C_UNK *, s32, void *, s32, s32);
-s32 target_020934dc(struct Data_func_020934dc_arg0 *);
-s32 target_02203400(void *);
-void target_022032f0(void *);
-void target_02203438(void *);
+s32 OS_CreateThread(struct Data_OS_CreateThread_arg0 *, M2C_UNK *, s32, void *, s32, s32);
+s32 WakeThreadLocked(struct Data_WakeThreadLocked_arg0 *);
+s32 IsTransferPromptFinished(void *);
+void ProcessTransferCompressionBuffer(void *);
+void ReleaseTransferBufferLock(void *);
 
-void ov005_02203284_usa_nested(void *arg0) {
+void StartTransferWorkerThread(void *arg0) {
     struct Node_4b27c { u8 prefix[2048]; u8 value; };
     struct Parent_4b27c { u8 prefix[307836]; struct Node_4b27c node; };
 
     s32 outgoing_4;
     s32 outgoing_0;
 
-    target_02203400(arg0);
-    target_02203438(arg0);
+    IsTransferPromptFinished(arg0);
+    ReleaseTransferBufferLock(arg0);
     M2C_FIELD(arg0, s8 *, 0x4BA7C) = 1;
     outgoing_0 = 0x800;
     outgoing_4 = 0x1E;
-    target_02093140(arg0 + 0x4B1BC, (s32 *) target_022032f0, (s32) arg0, ((u8 *)((u8 *)&((struct Parent_4b27c *)arg0)->node + 2048)), outgoing_0, outgoing_4);
-    target_020934dc(arg0 + 0x4B1BC);
+    OS_CreateThread(arg0 + 0x4B1BC, (s32 *) ProcessTransferCompressionBuffer, (s32) arg0, ((u8 *)((u8 *)&((struct Parent_4b27c *)arg0)->node + 2048)), outgoing_0, outgoing_4);
+    WakeThreadLocked(arg0 + 0x4B1BC);
 }
 

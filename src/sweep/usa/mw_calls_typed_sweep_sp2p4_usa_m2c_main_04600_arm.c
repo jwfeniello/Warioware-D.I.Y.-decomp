@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SkipExceptionRecordHeader main_020b6788_usa_m2c_sweep_sp2p4_byte
+#define DecodeUnsignedNumber target_020b4a08
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,18 +22,18 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_020b4a08();
+ DecodeUnsignedNumber();
 
-void main_020b6788_usa_m2c_sweep_sp2p4_byte(u8 *arg0) {
+void SkipExceptionRecordHeader(u8 *arg0) {
     s32 sp0;
     u8 temp_r4;
     void *temp_r0;
 
     temp_r4 = *arg0;
-    temp_r0 = target_020b4a08(((void *)arg0) + 2, &sp0);
+    temp_r0 = DecodeUnsignedNumber(((void *)arg0) + 2, &sp0);
     if (!(temp_r4 & 0x40)) {
         return;
     }
-    target_020b4a08(temp_r0, &sp0);
+    DecodeUnsignedNumber(temp_r0, &sp0);
 }
 

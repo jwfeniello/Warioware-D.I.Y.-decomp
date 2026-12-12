@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferAndResetPosition ov005_021ea128_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SetStateHandler_021eaae8 ov005_021eaae8_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define RequestTransferRecordsIfReady ov005_021ead5c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define RequestTransferRecordsWithCallback ov005_021eaf6c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define GetTransferContext_020263b8 target_020263b8
+#define Transfer_GetWord31E8 target_02026780
+#define SetTransferRequest15D target_02026790
+#define RestoreTransferState target_021e6ec4
+#define CheckTransferRecordRequestTimeout target_021eaec8
+#define RequestTransferRecordsAndSetCallback target_021eb1cc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,34 +49,34 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK * target_020263b8(void);
+M2C_UNK * GetTransferContext_020263b8(void);
 extern M2C_UNK target_02204fa0;
 extern s32 target_02203afc;
 extern s32 target_02204fac;
 extern void *target_021a2b90;
-s32 target_02026780(void);
-void target_02026790(void **, void *, s32, s32);
-void target_021e6ec4(void *);
-void target_021eaec8(void *);
-void target_021eb1cc(void *);
+s32 Transfer_GetWord31E8(void);
+void SetTransferRequest15D(void **, void *, s32, s32);
+void RestoreTransferState(void *);
+void CheckTransferRecordRequestTimeout(void *);
+void RequestTransferRecordsAndSetCallback(void *);
 
-void ov005_021ea128_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
-    target_021e6ec4(arg0);
+void UpdateTransferAndResetPosition(void *arg0) {
+    RestoreTransferState(arg0);
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xc50);
 }
 
-void ov005_021eaae8_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
+void SetStateHandler_021eaae8(void *arg0) {
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xbd0);
 }
 
-void ov005_021ead5c_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
+void RequestTransferRecordsIfReady(void *arg0) {
     s32 sp0;
     s32 *temp_r4;
     s32 *var_r0;
     s32 temp_r0;
 
-    temp_r4 = target_020263b8();
-    temp_r0 = target_02026780();
+    temp_r4 = GetTransferContext_020263b8();
+    temp_r0 = Transfer_GetWord31E8();
     sp0 = temp_r0;
     if (temp_r0 < (s32) M2C_FIELD(&target_02204fa0, s32 *, 0xC)) {
         var_r0 = &sp0;
@@ -73,22 +85,22 @@ void ov005_021ead5c_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
     }
     M2C_FIELD(target_021a2b90, s32 *, 0x1BC4) = (s32) *var_r0;
     if ((M2C_FIELD(target_021a2b90, s32 *, 0x1BC4) != 0) && (sp0 >= 1)) {
-        target_02026790((void **) temp_r4, target_021a2b90 + 0x1BC8, sp0 - 1, 1);
+        SetTransferRequest15D((void **) temp_r4, target_021a2b90 + 0x1BC8, sp0 - 1, 1);
         M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xbb0);
         return;
     }
-    target_021eaec8(arg0);
+    CheckTransferRecordRequestTimeout(arg0);
 }
 
-void ov005_021eaf6c_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
+void RequestTransferRecordsWithCallback(void *arg0) {
     s32 sp0;
     s32 *temp_r4;
     s32 *var_r0;
     s32 temp_r0;
     s32 temp_r3;
 
-    temp_r4 = target_020263b8();
-    temp_r0 = target_02026780();
+    temp_r4 = GetTransferContext_020263b8();
+    temp_r0 = Transfer_GetWord31E8();
     sp0 = temp_r0;
     if (temp_r0 < 8) {
         var_r0 = &sp0;
@@ -98,10 +110,10 @@ void ov005_021eaf6c_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
     M2C_FIELD(target_021a2b90, s32 *, 0x1044) = (s32) *var_r0;
     temp_r3 = M2C_FIELD(target_021a2b90, s32 *, 0x1044);
     if ((temp_r3 != 0) && (sp0 >= temp_r3)) {
-        target_02026790((void **) temp_r4, target_021a2b90 + 0x1048, sp0 - temp_r3, temp_r3);
+        SetTransferRequest15D((void **) temp_r4, target_021a2b90 + 0x1048, sp0 - temp_r3, temp_r3);
         M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x498);
         return;
     }
-    target_021eb1cc(arg0);
+    RequestTransferRecordsAndSetCallback(arg0);
 }
 

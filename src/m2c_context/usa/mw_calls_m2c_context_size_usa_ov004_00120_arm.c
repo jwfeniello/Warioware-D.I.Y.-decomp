@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DecrementMenuScrollIndex ov004_021ea1f0_usa_context
+#define SetSceneSettingValue_0B5A_2B7A ov004_021ea444_usa_context
+#define SetSceneSettingValue_2B7E_2B7C ov004_021ea114_usa_context
+#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -22,10 +28,10 @@ extern s16 target_020c0b5a;
 extern s16 target_021a2b7a;
 extern s16 target_021a2b7c;
 extern s16 target_021a2b7e;
-extern s32 target_021ea4b8();
+extern s32 GetSceneSelectionIndex_021ea4b8();
 extern u8 target_021a2b71;
 
-void ov004_021ea1f0_usa_context(void *arg0, s32 arg1) {
+void DecrementMenuScrollIndex(void *arg0, s32 arg1) {
     switch (arg1) {
     case 1:
         if (target_021a2b7e != 0) {
@@ -33,14 +39,14 @@ void ov004_021ea1f0_usa_context(void *arg0, s32 arg1) {
         }
         return;
     case 4:
-        if (target_021ea4b8(arg0, arg1) != 0) {
+        if (GetSceneSelectionIndex_021ea4b8(arg0, arg1) != 0) {
             target_021a2b7c -= 1;
         }
         return;
     }
 }
 
-void ov004_021ea444_usa_context(s32 arg0, s16 arg1, s32 arg2) {
+void SetSceneSettingValue_0B5A_2B7A(s32 arg0, s16 arg1, s32 arg2) {
     switch (arg1) {
     case 1:
         target_020c0b5a = (s16) arg2;
@@ -61,7 +67,7 @@ void ov004_021ea444_usa_context(s32 arg0, s16 arg1, s32 arg2) {
     }
 }
 
-void ov004_021ea114_usa_context(s32 arg0, s16 arg1, s32 arg2) {
+void SetSceneSettingValue_2B7E_2B7C(s32 arg0, s16 arg1, s32 arg2) {
     switch (arg1) {
     case 1:
         target_021a2b7e = (s16) arg2;

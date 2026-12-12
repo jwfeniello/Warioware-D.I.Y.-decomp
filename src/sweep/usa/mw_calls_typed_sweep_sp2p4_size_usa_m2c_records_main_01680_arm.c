@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DecrementCounter_02039d1c main_02039d1c_usa_m2c_records_sweep_sp2p4_natural_s
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,14 +32,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02039d1c_arg0 {
+struct Data_DecrementCounter_02039d1c_arg0 {
     u8 padding_0[9408];
     u32 field_24c0;
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 
-s32 main_02039d1c_usa_m2c_records_sweep_sp2p4_natural_s(struct Data_func_02039d1c_arg0 *arg0) {
+s32 DecrementCounter_02039d1c(struct Data_DecrementCounter_02039d1c_arg0 *arg0) {
     u32 temp_r1;
 
     temp_r1 = arg0->field_24c0;

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsObjectSlotEnabled ov012_021e9e64_usa_ghidra_widths
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -59,7 +62,7 @@ typedef int code();
 extern u8 target_021a2c24[];
 extern u8 target_021cad24[];
 
-int ov012_021e9e64_usa_ghidra_widths(int arg0,int arg1)
+int IsObjectSlotEnabled(int arg0,int arg1)
 
 {
   if ((*(s32 *)target_021a2c24) == 0) {

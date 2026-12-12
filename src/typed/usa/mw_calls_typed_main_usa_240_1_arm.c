@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SwapListNodes main_0201147c_usa_typed
+#define SwapWords_02001c0c target_02001c0c
+#define SwapWords_02001c20 target_02001c20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,13 +38,13 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern void target_02001c0c();
-extern void target_02001c20();
+extern void SwapWords_02001c0c();
+extern void SwapWords_02001c20();
 
-void  main_0201147c_usa_typed(int *a1, unsigned int *a2)
+void  SwapListNodes(int *a1, unsigned int *a2)
 {
-  target_02001c0c((unsigned int *)a1 + 2, a2 + 2);
-  target_02001c20((void **)a1, (void **)a2);
-  target_02001c0c((unsigned int *)a1 + 1, a2 + 1);
+  SwapWords_02001c0c((unsigned int *)a1 + 2, a2 + 2);
+  SwapWords_02001c20((void **)a1, (void **)a2);
+  SwapWords_02001c0c((unsigned int *)a1 + 1, a2 + 1);
 }
 

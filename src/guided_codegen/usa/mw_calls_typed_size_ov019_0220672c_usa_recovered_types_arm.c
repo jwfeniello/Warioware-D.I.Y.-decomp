@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PrepareLessonTemplateRules ov019_0220672c_usa_recovered_types
+/* NAMES END */
 // Prepares the template microgame for a rule editor lesson: disables the
 // condition or action the lesson asks the player to make (the 2-bit field at
 // bits 52-53 of a condition or 68-69 of an action set to 1 disables it).
@@ -18,7 +21,7 @@ void WriteRuleBits(u8 *record, int bit, int width, unsigned value);
 #define DisableAction(object, rule, slot) WriteRuleBits(ACTION(object, rule, slot), 68, 2, 1)
 #define ClearAction(object, rule, slot) WriteRuleBits(ACTION(object, rule, slot), 0, 4, 0)  // kind = none
 
-void ov019_0220672c_usa_recovered_types(void) {
+void PrepareLessonTemplateRules(void) {
     u8 *rules;
     int group;
     int slot;

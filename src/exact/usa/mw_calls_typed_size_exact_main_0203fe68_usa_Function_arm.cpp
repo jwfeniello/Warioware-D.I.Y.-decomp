@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateUnlockRowSprites main_0203fe68_usa_Function
+#define SetEntryAnimation target_02011960
+#define SetSpriteAnimationIndex target_0200aa2c
+#define IsUnlockRowComplete target_02029620
+/* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
 
@@ -16,12 +22,12 @@ struct Self {
 
 extern "C" {
 extern u8 target_021a2d24[];
-void target_02011960(Entry *p, s32 a, s32 b);
-void target_0200aa2c(u8 *p, s32 v);
-s32 target_02029620(u8 *g, s32 a, s32 i);
+void SetEntryAnimation(Entry *p, s32 a, s32 b);
+void SetSpriteAnimationIndex(u8 *p, s32 v);
+s32 IsUnlockRowComplete(u8 *g, s32 a, s32 i);
 }
 
-extern "C" void main_0203fe68_usa_Function(Self *self)
+extern "C" void UpdateUnlockRowSprites(Self *self)
 {
     s32 mode = self->mode;
     if (mode == 2) {
@@ -29,13 +35,13 @@ extern "C" void main_0203fe68_usa_Function(Self *self)
     }
     for (s32 i = 0; i < 5; i++) {
         Entry *b = &self->entries[i];
-        target_02011960(b, mode, 0);
+        SetEntryAnimation(b, mode, 0);
         if (self->flag == 0 && mode == 1) {
-            target_02011960(b, self->mode, 0);
+            SetEntryAnimation(b, self->mode, 0);
             if (target_021a2d24[0x2a82 + i] == 0) {
-                target_0200aa2c(b->tail, 0xa4);
-            } else if (target_02029620(target_021a2d24, 0, i) == 0) {
-                target_02011960(b, 2, 0);
+                SetSpriteAnimationIndex(b->tail, 0xa4);
+            } else if (IsUnlockRowComplete(target_021a2d24, 0, i) == 0) {
+                SetEntryAnimation(b, 2, 0);
             }
         }
     }

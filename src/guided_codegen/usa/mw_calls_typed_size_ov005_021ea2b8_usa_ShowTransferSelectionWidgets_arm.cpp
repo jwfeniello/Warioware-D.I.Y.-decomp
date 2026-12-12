@@ -1,3 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowTransferSelectionWidgets ov005_021ea2b8_usa_ShowTransferSelectionWidgets
+#define SetTransferSlotEnabled target_0220185c
+#define SetControlVisibility target_0200ea20
+#define ShowTransferSelectionMarker target_02201c10
+#define DrawTransferModeTilemap target_021fb9c4
+#define SetTransferWidgetAnimations target_022025a8
+#define ShowTransferModePanelLayout target_021fa784
+#define IsTransferIdleFlagClear target_0220286c
+#define ConfigureTransferSceneLayers target_021fa5b0
+#define ResetTransferSelectionWidgets7To10 target_021ea668
+#define ShowTransferSelectionDialog_021ea6ac target_021ea6ac
+#define SetTransferPromptEnabled target_02201bec
+#define ReleaseTransferChannelItem target_021e6cbc
+#define ConfigureTransferPrompt target_021fff34
+#define ResetTransferChoiceWidgets5To6 target_021e8744
+#define ShowTransferChoiceMessage target_021e8788
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 typedef MemberCallbackRecord CB;
 struct Widget {
@@ -5,49 +23,49 @@ struct Widget {
 };
 extern "C" {
 extern CB target_02204fa0[];
-void target_021fb9c4(u8 *), target_02201bec(u8 *, int, int),
-    target_0220185c(u8 *, int, int, int), target_022025a8(u8 *, int),
-    target_021e6cbc(u8 *), target_021fa784(u8 *, int),
-    target_0200ea20(void *, int), target_021fff34(u8 *, int, int, CB),
-    target_021e8744(u8 *), target_021e8788(u8 *, void *);
+void DrawTransferModeTilemap(u8 *), SetTransferPromptEnabled(u8 *, int, int),
+    SetTransferSlotEnabled(u8 *, int, int, int), SetTransferWidgetAnimations(u8 *, int),
+    ReleaseTransferChannelItem(u8 *), ShowTransferModePanelLayout(u8 *, int),
+    SetControlVisibility(void *, int), ConfigureTransferPrompt(u8 *, int, int, CB),
+    ResetTransferChoiceWidgets5To6(u8 *), ShowTransferChoiceMessage(u8 *, void *);
 }
 extern "C" {
-int target_0220286c(u8 *);
-void target_021fa5b0(u8 *, int), target_02201c10(u8 *, int, void *, int),
-    target_021ea668(u8 *), target_021ea6ac(u8 *, void *);
+int IsTransferIdleFlagClear(u8 *);
+void ConfigureTransferSceneLayers(u8 *, int), ShowTransferSelectionMarker(u8 *, int, void *, int),
+    ResetTransferSelectionWidgets7To10(u8 *), ShowTransferSelectionDialog_021ea6ac(u8 *, void *);
 }
 
-extern "C" void ov005_021ea2b8_usa_ShowTransferSelectionWidgets(u8 *s, int show,
+extern "C" void ShowTransferSelectionWidgets(u8 *s, int show,
                                                                 int reset,
                                                                 int busy) {
   if (busy)
     return;
   if (show) {
     *(int *)(s + 0x28d50) = 3;
-    target_021fb9c4(s);
+    DrawTransferModeTilemap(s);
     *(CB *)(s + 0x28d5c) = target_02204fa0[391];
-    target_0220185c(s, 1, 1, 0);
+    SetTransferSlotEnabled(s, 1, 1, 0);
     *(CB *)(s + 0x28d64) = target_02204fa0[390];
-    target_0220185c(s, 2, 1, 0);
-    if (!target_0220286c(s)) {
-      target_0220185c(s, 1, 1, 1);
-      target_0220185c(s, 2, 1, 1);
+    SetTransferSlotEnabled(s, 2, 1, 0);
+    if (!IsTransferIdleFlagClear(s)) {
+      SetTransferSlotEnabled(s, 1, 1, 1);
+      SetTransferSlotEnabled(s, 2, 1, 1);
     }
-    target_022025a8(s, 0);
+    SetTransferWidgetAnimations(s, 0);
     if (reset)
       *(int *)(s + 0x25ec) = 0;
-    target_021fa784(s, 2);
-    target_021fa5b0(s, 1);
-    target_02201c10(s, 0, &((Widget *)(s + 0x6e74))[7], 1);
-    target_02201c10(s, 1, &((Widget *)(s + 0x6e74))[8], 1);
-    target_02201c10(s, 2, &((Widget *)(s + 0x6e74))[9], 1);
+    ShowTransferModePanelLayout(s, 2);
+    ConfigureTransferSceneLayers(s, 1);
+    ShowTransferSelectionMarker(s, 0, &((Widget *)(s + 0x6e74))[7], 1);
+    ShowTransferSelectionMarker(s, 1, &((Widget *)(s + 0x6e74))[8], 1);
+    ShowTransferSelectionMarker(s, 2, &((Widget *)(s + 0x6e74))[9], 1);
     s[0x25f4] = 0;
   }
-  target_0200ea20(&((Widget *)(s + 0x6e74))[7], show);
-  target_0200ea20(&((Widget *)(s + 0x6e74))[8], show);
-  target_0200ea20(&((Widget *)(s + 0x6e74))[9], show);
-  target_0200ea20(&((Widget *)(s + 0x6e74))[10], show);
-  target_021ea668(s);
+  SetControlVisibility(&((Widget *)(s + 0x6e74))[7], show);
+  SetControlVisibility(&((Widget *)(s + 0x6e74))[8], show);
+  SetControlVisibility(&((Widget *)(s + 0x6e74))[9], show);
+  SetControlVisibility(&((Widget *)(s + 0x6e74))[10], show);
+  ResetTransferSelectionWidgets7To10(s);
   if (show) {
     int index = 7;
     switch (*(int *)(s + 0x25ec)) {
@@ -64,6 +82,6 @@ extern "C" void ov005_021ea2b8_usa_ShowTransferSelectionWidgets(u8 *s, int show,
       index = 10;
       break;
     }
-    target_021ea6ac(s, &((Widget *)(s + 0x6e74))[index]);
+    ShowTransferSelectionDialog_021ea6ac(s, &((Widget *)(s + 0x6e74))[index]);
   }
 }

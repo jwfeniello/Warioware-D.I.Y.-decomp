@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DispatchCollectionItems main_02001750_usa_DispatchCollectionItems
+#define InitializeReverseEnd target_020017e4
+#define InitializeReverseCursor target_02001840
+#define PopVectorBack_02001820 target_02001820
+#define IteratorNotEqual_020017cc target_020017cc
+#define DecrementIterator target_0200180c
+/* NAMES END */
 struct Item;
 typedef void (*Method)(Item *);
 struct Item {
@@ -12,18 +20,18 @@ struct Collection {
   void *list;
 };
 extern "C" {
-void target_020017e4(Iterator *, void *), target_02001840(Iterator *, void *),
-    target_02001820(Iterator *, Iterator *, int);
-int target_020017cc(Iterator *, Iterator *);
-Item **target_0200180c(Iterator *);
+void InitializeReverseEnd(Iterator *, void *), InitializeReverseCursor(Iterator *, void *),
+    PopVectorBack_02001820(Iterator *, Iterator *, int);
+int IteratorNotEqual_020017cc(Iterator *, Iterator *);
+Item **DecrementIterator(Iterator *);
 }
 
-extern "C" void main_02001750_usa_DispatchCollectionItems(Collection *owner) {
+extern "C" void DispatchCollectionItems(Collection *owner) {
   Iterator it, previous, end;
-  target_020017e4(&it, &owner->list);
-  while ((target_02001840(&end, &owner->list), target_020017cc(&it, &end))) {
-    Item *item = *target_0200180c(&it);
+  InitializeReverseEnd(&it, &owner->list);
+  while ((InitializeReverseCursor(&end, &owner->list), IteratorNotEqual_020017cc(&it, &end))) {
+    Item *item = *DecrementIterator(&it);
     item->methods[7](item);
-    target_02001820(&previous, &it, 0);
+    PopVectorBack_02001820(&previous, &it, 0);
   }
 }

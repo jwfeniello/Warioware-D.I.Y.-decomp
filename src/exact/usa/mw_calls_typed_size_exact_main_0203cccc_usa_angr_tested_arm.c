@@ -1,4 +1,8 @@
 ﻿/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetObjectKindLabelText main_0203cccc_usa_angr
+#define GetMessageString target_0200c3cc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -49,21 +53,21 @@ typedef struct Obj {
     Sub sub;
 } Obj;
 
-extern int target_0200c3cc(int *, int);
+extern int GetMessageString(int *, int);
 extern int target_021a2760;
 
-int main_0203cccc_usa_angr(Obj *a0)
+int GetObjectKindLabelText(Obj *a0)
 {
     int r;
     if (a0->sub.mode == 0)
-        r = target_0200c3cc(&target_021a2760, a0->sub.kind + 26);
+        r = GetMessageString(&target_021a2760, a0->sub.kind + 26);
     else
-        r = target_0200c3cc(&target_021a2760, 31);
+        r = GetMessageString(&target_021a2760, 31);
     if (a0->sub.flag) {
         if (a0->sub.kind == 0)
-            return target_0200c3cc(&target_021a2760, 29);
+            return GetMessageString(&target_021a2760, 29);
         if (a0->sub.kind == 1)
-            return target_0200c3cc(&target_021a2760, 30);
+            return GetMessageString(&target_021a2760, 30);
     }
     return r;
 }

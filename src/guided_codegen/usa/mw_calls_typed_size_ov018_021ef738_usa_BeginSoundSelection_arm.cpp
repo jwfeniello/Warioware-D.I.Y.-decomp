@@ -1,15 +1,20 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BeginSoundSelection ov018_021ef738_usa_BeginSoundSelection
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowControlWithParams target_02012198
+/* NAMES END */
 #include "src/guided_codegen/usa/ov018_sound_panel.h"
 extern "C" {
-void target_02037bd4(u8 *, u8 *, int, int, int),
-    target_02012198(u8 *, int, int, int, int);
+void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
+    ShowControlWithParams(u8 *, int, int, int, int);
 extern u8 *target_021a2c1c, *target_021a2bf8, target_021a2b6b, target_021a2b60,
     target_021a2b6a;
 extern int target_021a2c20, target_021a2c08;
 }
-extern "C" void ov018_021ef738_usa_BeginSoundSelection(u8 *editor,
+extern "C" void BeginSoundSelection(u8 *editor,
                                                        u8 *control) {
-  target_02037bd4(editor, control, 0, 1, 0);
-  target_02012198(editor + 0x1bc84, 2, 16, 1, 1);
+  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
+  ShowControlWithParams(editor + 0x1bc84, 2, 16, 1, 1);
   {
     MemberCallbackRecord p = {target_0220a244[68].functionAddress,
                               target_0220a244[68].encodedThisAdjustment - 112};

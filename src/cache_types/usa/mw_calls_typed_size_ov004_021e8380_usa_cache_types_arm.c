@@ -1,4 +1,22 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleMenuRecordNextPage ov004_021e8380_usa_cache_types
+#define SetControlVisibility target_0200ea20
+#define ActivateButtonAndPlaySound target_02037bd4
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define DrawMenuRecordPage target_021e5d04
+#define StartFadeAndSetCursor_021e6990 target_021e6990
+#define IncrementPageIndexClamped target_021ea244
+#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
+#define GetSceneSelectionIndex_021ea560 target_021ea560
+#define GetMenuSlotValue target_021e7c00
+#define PlaySoundEffect target_02005ba4
+#define ResetMenuSoundState target_02005f8c
+#define MoveSpriteToObjectPos target_0200f144
+#define ShowControlWithParams target_02012198
+#define SetupMenuSlotSprite target_021e5a4c
+#define SetSceneSettingValue_0B5A_2B7A target_021ea444
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,17 +47,17 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_02012198_arg0 {
+struct Data_ShowControlWithParams_arg0 {
     u8 padding_0[12];
     u32 field_c;
     u8 padding_10[188];
@@ -100,23 +118,23 @@ extern M2C_UNK target_021eb480;
 extern s16 target_021a2b76;
 extern struct Data_func_ov004_021e7c00_arg0 target_020c97d8;
 extern u8 target_021a2b5d;
-s16 target_021ea4b8(void *, u8);
-s16 target_021ea560(void *, u8);
-u16 target_021e7c00(struct Data_func_ov004_021e7c00_arg0 *);
-void target_02005ba4(void *, s32);
-void target_02005f8c(void *, s32);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200f084(struct Data_func_0200f084_arg0 *, s16, s32, u16, u8);
-void target_0200f144(void *, void *, u16, s32);
-void target_02012198(struct Data_func_02012198_arg0 *, s32, s32, s32, u8);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_021e5a4c(void *, s32, s16);
-void target_021e5d04(struct Data_func_ov004_021e5d04_arg0 *, s16, u32);
-void target_021e6990(void *);
-void target_021ea244(struct Data_func_ov004_021ea244_arg0 *);
-void target_021ea444(void *, s16, s16);
+s16 GetSceneSelectionIndex_021ea4b8(void *, u8);
+s16 GetSceneSelectionIndex_021ea560(void *, u8);
+u16 GetMenuSlotValue(struct Data_func_ov004_021e7c00_arg0 *);
+void PlaySoundEffect(void *, s32);
+void ResetMenuSoundState(void *, s32);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void MoveWidgetToAbsolutePositionAlt(struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *, s16, s32, u16, u8);
+void MoveSpriteToObjectPos(void *, void *, u16, s32);
+void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void SetupMenuSlotSprite(void *, s32, s16);
+void DrawMenuRecordPage(struct Data_func_ov004_021e5d04_arg0 *, s16, u32);
+void StartFadeAndSetCursor_021e6990(void *);
+void IncrementPageIndexClamped(struct Data_func_ov004_021ea244_arg0 *);
+void SetSceneSettingValue_0B5A_2B7A(void *, s16, s16);
 
-void ov004_021e8380_usa_cache_types(struct Data_func_ov004_021e8380_arg0 *arg0, void *arg1)
+void HandleMenuRecordNextPage(struct Data_func_ov004_021e8380_arg0 *arg0, void *arg1)
 {
   s32 outgoing_0;
   s16 temp_r5;
@@ -126,16 +144,16 @@ void ov004_021e8380_usa_cache_types(struct Data_func_ov004_021e8380_arg0 *arg0, 
   if (((s32) temp_r4) < ((s32) ((*((unsigned char *)(((unsigned char *)(&target_021ea6dc)) + temp_r5))) - 1)))
   {
     outgoing_0 = 0;
-    target_02037bd4(arg0, arg1, 0U, 1, outgoing_0);
+    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, outgoing_0);
     outgoing_0 = 0;
-    target_02037bd4(arg0, (&arg0->padding_0[0xFD0]) + 0x22000, 0U, 1, outgoing_0);
-    target_0200ea20(((void *) arg0) + 0x23140, 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) ((&arg0->padding_0[0x2B0]) + 0x23000), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) ((&arg0->padding_0[0x420]) + 0x23000), 0);
+    ActivateButtonAndPlaySound(arg0, (&arg0->padding_0[0xFD0]) + 0x22000, 0U, 1, outgoing_0);
+    SetControlVisibility(((void *) arg0) + 0x23140, 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) ((&arg0->padding_0[0x2B0]) + 0x23000), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) ((&arg0->padding_0[0x420]) + 0x23000), 0);
     outgoing_0 = 4;
-    target_0200f084((struct Data_func_0200f084_arg0 *) ((&arg0->padding_0[0x4C]) + 0x23C00), (s16) ((-0x100) - (temp_r4 << 8)), 0, 0x14U, (u8) outgoing_0);
-    target_021ea244((struct Data_func_ov004_021ea244_arg0 *) arg0);
-    target_021e5d04((struct Data_func_ov004_021e5d04_arg0 *) arg0, temp_r5, (u32) arg0->field_2b71);
-    target_021e6990(arg0);
+    MoveWidgetToAbsolutePositionAlt((struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *) ((&arg0->padding_0[0x4C]) + 0x23C00), (s16) ((-0x100) - (temp_r4 << 8)), 0, 0x14U, (u8) outgoing_0);
+    IncrementPageIndexClamped((struct Data_func_ov004_021ea244_arg0 *) arg0);
+    DrawMenuRecordPage((struct Data_func_ov004_021e5d04_arg0 *) arg0, temp_r5, (u32) arg0->field_2b71);
+    StartFadeAndSetCursor_021e6990(arg0);
   }
 }

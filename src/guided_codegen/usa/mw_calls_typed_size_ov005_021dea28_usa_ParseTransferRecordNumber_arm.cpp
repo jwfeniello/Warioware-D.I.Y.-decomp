@@ -1,12 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ParseTransferRecordNumber ov005_021dea28_usa_ParseTransferRecordNumber
+#define StrToLongBase10 target_020ad0a4
+/* NAMES END */
 struct Digits {
   char value[9];
 };
 extern "C" {
 extern const Digits target_022039a8;
-int target_020ad0a4(const char *);
+int StrToLongBase10(const char *);
 }
 
-extern "C" int ov005_021dea28_usa_ParseTransferRecordNumber(const char *text) {
+extern "C" int ParseTransferRecordNumber(const char *text) {
   Digits digits = target_022039a8;
   if (text) {
     int i = 0;
@@ -19,5 +23,5 @@ extern "C" int ov005_021dea28_usa_ParseTransferRecordNumber(const char *text) {
     }
     digits.value[i] = 0;
   }
-  return target_020ad0a4(digits.value);
+  return StrToLongBase10(digits.value);
 }

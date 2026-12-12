@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfigureMenuWidget main_02040a8c_usa_m2cvirtual
+#define SetEntryPointFromTableA target_020423c8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_020423c8_arg0 {
+struct Data_SetEntryPointFromTableA_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -58,15 +62,15 @@ struct MethodTable19 {
     virtual void reserved_18();
     virtual M2C_UNK invoke(...);
 };
-extern "C" void target_020423c8(struct Data_func_020423c8_arg0 *);
+extern "C" void SetEntryPointFromTableA(struct Data_SetEntryPointFromTableA_arg0 *);
 
-extern "C" void main_02040a8c_usa_m2cvirtual(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void ConfigureMenuWidget(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if ((arg3 >= 0) && (arg3 < 3)) {
         M2C_FIELD(arg0, s32 *, 0x1C8) = arg3;
     }
     ((MethodTable19 *)(arg0))->invoke();
     M2C_FIELD(arg0, s32 *, 0xD8) = arg1;
     M2C_FIELD(arg0, s32 *, 0x1B0) = arg2;
-    target_020423c8((struct Data_func_020423c8_arg0 *) arg0);
+    SetEntryPointFromTableA((struct Data_SetEntryPointFromTableA_arg0 *) arg0);
 }
 

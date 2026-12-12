@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateScriptInterpreter main_02046f10_usa_UpdateScriptInterpreter
+#define IsMenuStateIdle target_02034e88
+#define UpdateChildWidgetsWithTime target_0200fef8
+#define AdvanceScriptCommand target_02034ec0
+#define UpdateScriptTouchInputAnimation target_0204cfe0
+#define ExecuteScriptCommand target_0204700c
+/* NAMES END */
 typedef unsigned char u8;
 struct ScriptFlags {
   u8 visible : 1, input : 1, pad : 2, skipAdvance : 1, rest : 3;
@@ -8,15 +16,15 @@ struct ScriptState {
 };
 extern "C" {
 extern ScriptState target_021cc990;
-void target_0200fef8(u8 *), target_02034ec0(ScriptState *),
-    target_0204cfe0(u8 *);
-int target_02034e88(ScriptState *), target_0204700c(u8 *, int);
+void UpdateChildWidgetsWithTime(u8 *), AdvanceScriptCommand(ScriptState *),
+    UpdateScriptTouchInputAnimation(u8 *);
+int IsMenuStateIdle(ScriptState *), ExecuteScriptCommand(u8 *, int);
 }
 
-extern "C" void main_02046f10_usa_UpdateScriptInterpreter(u8 *script) {
-  target_0200fef8(script);
+extern "C" void UpdateScriptInterpreter(u8 *script) {
+  UpdateChildWidgetsWithTime(script);
   ScriptState *state = &target_021cc990;
-  if (target_02034e88(state))
+  if (IsMenuStateIdle(state))
     return;
   unsigned short delayFrames = *(unsigned short *)(script + 0xda);
   if (delayFrames) {
@@ -32,18 +40,18 @@ extern "C" void main_02046f10_usa_UpdateScriptInterpreter(u8 *script) {
     operation = &state->operation;
     if (!operation)
       break;
-    result = target_0204700c(script, *operation);
+    result = ExecuteScriptCommand(script, *operation);
     if (flags->skipAdvance) {
       u8 bits = script[0xe4];
       bits &= ~(1u << 4);
       script[0xe4] = bits;
     } else {
       if (!script[0xd5])
-        target_02034ec0(state);
-      if (!result && *operation != 2 && !target_02034e88(state))
+        AdvanceScriptCommand(state);
+      if (!result && *operation != 2 && !IsMenuStateIdle(state))
         break;
     }
   } while (!script[0xd5]);
   if (flags->input)
-    target_0204cfe0(script);
+    UpdateScriptTouchInputAnimation(script);
 }

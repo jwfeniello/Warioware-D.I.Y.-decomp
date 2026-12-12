@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReturnToEditorMainState ov019_021efe10_usa_typed
+#define SetAnimationActive target_0200ee2c
+#define CheckFileExistsWhenIdle target_0200604c
+#define IsSceneEnabled target_02039dbc
+#define AdvanceSequenceCounter target_02001c50
+#define ApplySpriteIfEnabled target_02005b84
+#define RebuildObjectAnimationTiles target_020343ac
+#define HideEditorPanelWithMotion target_02039864
+#define RefreshEditorObjectToolbar target_021fd5b0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,28 +44,28 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0200604c();
-extern int target_02039dbc();
-extern void target_02001c50();
-extern void target_02005b84();
-extern void target_0200ee2c();
-extern void target_020343ac();
-extern void target_02039864();
-extern void target_021fd5b0();
+extern int CheckFileExistsWhenIdle();
+extern int IsSceneEnabled();
+extern void AdvanceSequenceCounter();
+extern void ApplySpriteIfEnabled();
+extern void SetAnimationActive();
+extern void RebuildObjectAnimationTiles();
+extern void HideEditorPanelWithMotion();
+extern void RefreshEditorObjectToolbar();
 
-void  ov019_021efe10_usa_typed(void *a1)
+void  ReturnToEditorMainState(void *a1)
 {
   *((u32 *)a1 + 44493) = 0;
-  target_02001c50((char *)a1 + 177968, 0);
+  AdvanceSequenceCounter((char *)a1 + 177968, 0);
   *((u8 *)a1 + 88) &= ~0x80u;
-  target_021fd5b0(a1, 0, 0, 0);
-  target_020343ac((char *)a1 + 383872);
-  target_02039864(a1);
-  target_0200604c(((void *)0x20CA010u), 30);
-  if ( target_02039dbc() != 0 )
-    target_02005b84((int)a1 + 10728, 360);
-  target_0200ee2c((char *)a1 + 12792, 1);
-  target_0200ee2c((char *)a1 + 21256, 0);
-  target_0200ee2c((char *)a1 + 21624, 0);
+  RefreshEditorObjectToolbar(a1, 0, 0, 0);
+  RebuildObjectAnimationTiles((char *)a1 + 383872);
+  HideEditorPanelWithMotion(a1);
+  CheckFileExistsWhenIdle(((void *)0x20CA010u), 30);
+  if ( IsSceneEnabled() != 0 )
+    ApplySpriteIfEnabled((int)a1 + 10728, 360);
+  SetAnimationActive((char *)a1 + 12792, 1);
+  SetAnimationActive((char *)a1 + 21256, 0);
+  SetAnimationActive((char *)a1 + 21624, 0);
 }
 

@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CheckLessonWinFirstOffSecondOn ov019_0220867c_usa_CheckLessonPairedObjectRules
+/* NAMES END */
 // Lesson check: some win-condition group needs object 1 off and object 2 on.
 #include "wwdiy/microgame.h"
 
@@ -10,7 +13,7 @@ unsigned ReadRuleBits(u8 *record, int bit, int width);
 // The microgame being edited.
 #define EDITED_GAME (*(u8 **)(AppState + 0xb2c))
 
-extern "C" int ov019_0220867c_usa_CheckLessonPairedObjectRules() {
+extern "C" int CheckLessonWinFirstOffSecondOn() {
   SavedRules *script = (SavedRules *)(EDITED_GAME + GAME_RULES);
   int found = 0;
   u8 on[15], off[15];

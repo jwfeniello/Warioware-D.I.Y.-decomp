@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadRecord target_02081cd8
+#define MemFill32_0209561c target_0209561c
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -24,9 +29,9 @@ typedef s64 M2C_UNK64;
  target_020831a8();
  target_0208330c();
  target_02083a74();
- target_0209561c();
- target_020956d8();
-extern s32 target_02081cd8();
+ MemFill32_0209561c();
+ MemCopyAsm();
+extern s32 ReadRecord();
 extern u8 target_020c7a34;
 extern u8 target_020c7b74;
 extern u8 target_020c7b75;
@@ -34,10 +39,10 @@ extern u8 target_021cf388;
 u8 * target_0207e2d4();
 
 s32 main_020825c4_usa_m2c(void *arg0) {
-    if (target_02081cd8() != 7) {
+    if (ReadRecord() != 7) {
         return 1;
     }
-    if (target_02081cd8(arg0) != 6) {
+    if (ReadRecord(arg0) != 6) {
         return 1;
     }
     return 0;
@@ -101,7 +106,7 @@ void main_02083260_usa_m2c(u8 *arg0, u8 *arg1) {
 }
 
 void main_02082cf8_usa_m2c(void) {
-    target_0209561c(&target_021cf388, 0, 0x170);
+    MemFill32_0209561c(&target_021cf388, 0, 0x170);
 }
 
 s32 main_020819c0_usa_m2c(u8 *arg0, u32 arg1, void *arg2) {
@@ -120,7 +125,7 @@ loop_1:
     if (sp0 > var_r6) {
         sp0 = var_r6;
     }
-    target_020956d8(temp_r0, var_r7, sp0);
+    MemCopyAsm(temp_r0, var_r7, sp0);
     target_0207e3b4(sp0, arg2);
     var_r6 -= sp0;
     var_r7 = &var_r7[sp0];

@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenTransferRecordEntryPreview ov005_022021d4_usa_ghidra_dwarf_records_proto_relocated
+#define NormalizeTransferMode target_0220247c_a1
+#define OpenRecordEntry target_0202bff0_a5
+#define LayoutKeyboardTextControls target_020422a8_a2
+#define SetTransferSelectionPreview target_02201e48_a4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,7 +67,7 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_020422a8_arg0 {
+struct Data_LayoutKeyboardTextControls_arg0 {
     u8 padding_0[456];
     u32 field_1c8;
     u8 padding_1cc[84];
@@ -100,14 +107,14 @@ struct Data_func_ov005_022021d4_arg0 {
     u32 field_28e24;
     u32 field_28e28;
 };
-extern s32 target_0202bff0_a5(u32 *, s32, s32, s32, s32);
-extern s32 target_0220247c_a1(s32);
+extern s32 OpenRecordEntry(u32 *, s32, s32, s32, s32);
+extern s32 NormalizeTransferMode(s32);
 extern u8 target_021a2d24[];
 extern u8 target_021a5d24[];
-extern void target_020422a8_a2(struct Data_func_020422a8_arg0 *, s32);
-extern void target_02201e48_a4(struct Data_func_ov005_02201e48_arg0 *, s32, s32, u32);
+extern void LayoutKeyboardTextControls(struct Data_LayoutKeyboardTextControls_arg0 *, s32);
+extern void SetTransferSelectionPreview(struct Data_func_ov005_02201e48_arg0 *, s32, s32, u32);
 
-void ov005_022021d4_usa_ghidra_dwarf_records_proto_relocated(struct Data_func_ov005_022021d4_arg0 *arg0,int arg1,int arg2,uint arg3)
+void OpenTransferRecordEntryPreview(struct Data_func_ov005_022021d4_arg0 *arg0,int arg1,int arg2,uint arg3)
 
 {
   int iVar1;
@@ -120,16 +127,16 @@ void ov005_022021d4_usa_ghidra_dwarf_records_proto_relocated(struct Data_func_ov
     arg0->field_28e12 = '\0';
     return;
   }
-  iVar1 = target_0220247c_a1(arg1);
-  target_020422a8_a2((struct Data_func_020422a8_arg0 *)(arg0->padding_25fc + 0x205e0),iVar1);
-  target_02201e48_a4((struct Data_func_ov005_02201e48_arg0 *)arg0,1,0,arg3);
+  iVar1 = NormalizeTransferMode(arg1);
+  LayoutKeyboardTextControls((struct Data_LayoutKeyboardTextControls_arg0 *)(arg0->padding_25fc + 0x205e0),iVar1);
+  SetTransferSelectionPreview((struct Data_func_ov005_02201e48_arg0 *)arg0,1,0,arg3);
   arg0->field_28e14 = arg1;
   arg0->field_28e18 = arg2;
   arg0->field_28e1c = arg3;
   arg0->field_28e12 = '\0';
   arg4 = arg0->field_28e18;
-  iVar1 = target_0220247c_a1(arg0->field_28e14);
-  iVar1 = target_0202bff0_a5((uint *)((u32)target_021a2d24),((u32)target_021a5d24),iVar1,0,arg4);
+  iVar1 = NormalizeTransferMode(arg0->field_28e14);
+  iVar1 = OpenRecordEntry((uint *)((u32)target_021a2d24),((u32)target_021a5d24),iVar1,0,arg4);
   if (iVar1 == 0) {
     return;
   }

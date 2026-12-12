@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferSlotAvailability ov005_021fcf48_usa_graphics_state
+#define SetTransferSlotEnabled target_0220185c
+#define IsValidArchiveHeader target_0202da58
+#define ClearSaveRecordIfEnabled target_0202878c
+#define IsEntryFlagSet target_020400d8
+#define IsTransferReceiveModeActive target_021ea9f4
+#define IsTransferSendModeActive target_021fa288
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,12 +38,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0202878c_arg0 {
+struct Data_ClearSaveRecordIfEnabled_arg0 {
     u8 padding_0[80];
     u32 field_50;
     u16 field_54;
 };
-struct Data_func_0202878c_arg1 {
+struct Data_ClearSaveRecordIfEnabled_arg1 {
     u8 padding_0[165];
     u8 field_a5;
     u8 field_a6;
@@ -43,7 +52,7 @@ struct Data_func_0202878c_arg1 {
     u8 padding_e2[2];
     u32 field_e4;
 };
-struct Data_func_0202da58_arg0 {
+struct Data_IsValidArchiveHeader_arg0 {
     u16 field_0;
     u16 field_2;
 };
@@ -76,15 +85,15 @@ struct Data_func_ov005_021fcf48_arg0 {
     u8 padding_22b88[76];
     u32 field_22bd4;
 };
-extern struct Data_func_0202da58_arg0 target_021a5d24;
-s32 target_0202878c(struct Data_func_0202878c_arg0 *, struct Data_func_0202878c_arg1 *, s32);
-s32 target_0202da58(struct Data_func_0202da58_arg0 *);
-s32 target_020400d8(s32, s32);
-s32 target_021ea9f4(struct Data_func_ov005_021ea9f4_arg0 *);
-s32 target_021fa288(struct Data_func_ov005_021fa288_arg0 *);
-void target_0220185c(void *, s32, s32, s32);
+extern struct Data_IsValidArchiveHeader_arg0 target_021a5d24;
+s32 ClearSaveRecordIfEnabled(struct Data_ClearSaveRecordIfEnabled_arg0 *, struct Data_ClearSaveRecordIfEnabled_arg1 *, s32);
+s32 IsValidArchiveHeader(struct Data_IsValidArchiveHeader_arg0 *);
+s32 IsEntryFlagSet(s32, s32);
+s32 IsTransferReceiveModeActive(struct Data_func_ov005_021ea9f4_arg0 *);
+s32 IsTransferSendModeActive(struct Data_func_ov005_021fa288_arg0 *);
+void SetTransferSlotEnabled(void *, s32, s32, s32);
 
-void ov005_021fcf48_usa_graphics_state(struct Data_func_ov005_021fcf48_arg0 *arg0, s32 arg1, s32 arg2) {
+void UpdateTransferSlotAvailability(struct Data_func_ov005_021fcf48_arg0 *arg0, s32 arg1, s32 arg2) {
     s32 var_r1;
     s32 var_r4_2;
     s32 var_r4;
@@ -97,11 +106,11 @@ void ov005_021fcf48_usa_graphics_state(struct Data_func_ov005_021fcf48_arg0 *arg
 
     temp_r1 = arg0->field_22b84;
     var_r5 = 0;
-    if ((temp_r1 >= 0) && (target_020400d8((s32) (&arg0->padding_0[0x1F4] + 0x19000), temp_r1) != 0)) {
+    if ((temp_r1 >= 0) && (IsEntryFlagSet((s32) (&arg0->padding_0[0x1F4] + 0x19000), temp_r1) != 0)) {
         var_r5 = 1;
     }
     var_r4 = 0;
-    if (((s32) arg0->field_22b84 >= 0) && (target_0202da58(&target_021a5d24) == 0)) {
+    if (((s32) arg0->field_22b84 >= 0) && (IsValidArchiveHeader(&target_021a5d24) == 0)) {
         var_r4 = 1;
     }
     if ((u32) arg0->field_25e4 <= 1U) {
@@ -130,20 +139,20 @@ void ov005_021fcf48_usa_graphics_state(struct Data_func_ov005_021fcf48_arg0 *arg
         if (arg0->field_25de == 0) {
             var_r2 = 0;
         }
-        target_0220185c(arg0, var_r1, var_r2, arg1);
-        target_0220185c(arg0, var_r6, 0, 1);
+        SetTransferSlotEnabled(arg0, var_r1, var_r2, arg1);
+        SetTransferSlotEnabled(arg0, var_r6, 0, 1);
         return;
     }
-    if (target_021fa288((struct Data_func_ov005_021fa288_arg0 *) arg0) != 0) {
+    if (IsTransferSendModeActive((struct Data_func_ov005_021fa288_arg0 *) arg0) != 0) {
         if ((var_r5 == 0) && (var_r4 == 0)) {
             var_r2_2 = 1;
         } else {
             var_r2_2 = 0;
         }
-        target_0220185c(arg0, 2, var_r2_2, arg1);
+        SetTransferSlotEnabled(arg0, 2, var_r2_2, arg1);
         return;
     }
-    if (target_021ea9f4((struct Data_func_ov005_021ea9f4_arg0 *) arg0) == 0) {
+    if (IsTransferReceiveModeActive((struct Data_func_ov005_021ea9f4_arg0 *) arg0) == 0) {
         return;
     }
     if (arg0->field_25ac != 0) {
@@ -153,9 +162,9 @@ void ov005_021fcf48_usa_graphics_state(struct Data_func_ov005_021fcf48_arg0 *arg
         return;
     }
     var_r4_2 = 0;
-    if ((s32)arg0->field_22b84 >= 0) { data=&target_021a5d24; if (target_0202da58(data)!=0) {
-        var_r4_2 = target_0202878c((struct Data_func_0202878c_arg0 *) arg0->field_22bd4, (struct Data_func_0202878c_arg1 *) data, 0);
+    if ((s32)arg0->field_22b84 >= 0) { data=&target_021a5d24; if (IsValidArchiveHeader(data)!=0) {
+        var_r4_2 = ClearSaveRecordIfEnabled((struct Data_ClearSaveRecordIfEnabled_arg0 *) arg0->field_22bd4, (struct Data_ClearSaveRecordIfEnabled_arg1 *) data, 0);
     }
     }
-    target_0220185c(arg0, 0x12, var_r4_2, arg1);
+    SetTransferSlotEnabled(arg0, 0x12, var_r4_2, arg1);
 }

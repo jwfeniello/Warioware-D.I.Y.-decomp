@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FreeEntryListWithCallbacks target_0204f7b8
+#define gsimalloc target_020511fc
+#define gsifree target_0205122c
+#define PollDiscoveryPackets target_0206f480
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,15 +24,15 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0204f7b8();
+ FreeEntryListWithCallbacks();
  target_0204fc98();
  target_02050014();
  target_02050660();
- target_020511fc();
- target_0205122c();
+ gsimalloc();
+ gsifree();
  target_0206c584();
  target_0206e734();
- target_0206f480();
+ PollDiscoveryPackets();
 s32 target_0204feec();
 s32 target_02050664();
 s32 target_0206dfc4();
@@ -74,7 +80,7 @@ s32 main_0206f0d8_usa_m2c(void *arg0) {
 }
 
 void main_0206eb88_usa_m2c(void) {
-    target_020511fc(0xA0);
+    gsimalloc(0xA0);
 }
 
 s32 main_0206e2f4_usa_m2c(void *arg0) {
@@ -93,7 +99,7 @@ s32 main_0206e2f4_usa_m2c(void *arg0) {
 }
 
 void main_0206f7c0_usa_m2c(void) {
-    target_0206f480();
+    PollDiscoveryPackets();
 }
 
 void main_0206e8b0_usa_m2c(s32 *arg0) {
@@ -111,8 +117,8 @@ void main_0206eb3c_usa_m2c(void *arg0) {
     }
     target_02050014(M2C_FIELD(arg0, s32 *, 0));
     target_0204fc98(M2C_FIELD(arg0, s32 *, 0xC));
-    target_0204f7b8(M2C_FIELD(arg0, s32 *, 0x10));
-    target_0205122c(arg0);
+    FreeEntryListWithCallbacks(M2C_FIELD(arg0, s32 *, 0x10));
+    gsifree(arg0);
     target_02050660();
 }
 

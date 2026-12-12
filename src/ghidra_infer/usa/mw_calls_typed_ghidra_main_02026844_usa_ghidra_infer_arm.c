@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TransferSetCommand5 main_02026844_usa_ghidra_infer
+#define SetWorkerCommand5 target_02022434
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,12 +60,12 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern u32 * target_02022434();
+extern u32 * SetWorkerCommand5();
 
-void main_02026844_usa_ghidra_infer(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
+void TransferSetCommand5(int *param_1,int param_2,int param_3,int param_4,int param_5,int param_6)
 
 {
-  target_02022434(*param_1,param_2,param_3,param_4,param_5,param_6);
+  SetWorkerCommand5(*param_1,param_2,param_3,param_4,param_5,param_6);
   return;
 }
 

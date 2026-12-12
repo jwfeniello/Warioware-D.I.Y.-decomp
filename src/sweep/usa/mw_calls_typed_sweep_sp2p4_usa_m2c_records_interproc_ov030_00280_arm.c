@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define strcpy target_020ab428
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,7 +54,7 @@ extern s32 target_02250838;
 s32 target_020acf44(M2C_UNK *, u32 *, s32);
 s32 target_02219f50(struct Data_func_ov030_02219f50_arg0 *, struct Data_func_ov030_02219f50_arg1 *);
 u32 target_02216d20(M2C_UNK *, u8 *, s8 *, s32);
-void target_020ab428(u8 *, u8 *);
+void strcpy(u8 *, u8 *);
 
 u8 ov030_02218e7c_usa_m2c_records_interproc_sweep_sp2p4_natural(s32 arg0, u8 *arg1, u8 *arg2, u8 *arg3) {
     struct Data_func_ov030_02219f50_arg1 sp4;
@@ -82,7 +85,7 @@ u8 ov030_02218e7c_usa_m2c_records_interproc_sweep_sp2p4_natural(s32 arg0, u8 *ar
             }
         }
         if (arg3 != NULL) {
-            target_020ab428(arg3, &sp4.field_108);
+            strcpy(arg3, &sp4.field_108);
         }
         return (u8) sp4.field_4;
     }

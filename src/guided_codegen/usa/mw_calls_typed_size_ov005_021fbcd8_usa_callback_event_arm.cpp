@@ -1,12 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTransferPanelCallback ov005_021fbcd8_usa_callback_event
+#define ChangeTransferPanel target_021fbe44
+/* NAMES END */
 typedef unsigned char u8;
 struct Receiver {};
 struct Pair {
   int x, y;
 };
 extern "C" Pair target_020bfc00;
-extern "C" void target_021fbe44(void *);
+extern "C" void ChangeTransferPanel(void *);
 typedef void (Receiver::*Callback)(int, u8, int);
-extern "C" void ov005_021fbcd8_usa_callback_event(u8 *self, Callback function,
+extern "C" void SetTransferPanelCallback(u8 *self, Callback function,
                                                   u8 flag) {
   *(Callback *)(self + 0x2544) = function;
   self[0x254c] = flag;
@@ -14,5 +18,5 @@ extern "C" void ov005_021fbcd8_usa_callback_event(u8 *self, Callback function,
   if ((*(Callback *)(self + 0x2544))) {
     (obj->*(*(Callback *)(self + 0x2544)))(1, flag, 1);
   }
-  target_021fbe44(self);
+  ChangeTransferPanel(self);
 }

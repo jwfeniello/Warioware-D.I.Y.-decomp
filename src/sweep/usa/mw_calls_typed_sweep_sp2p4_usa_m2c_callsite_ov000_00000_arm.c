@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HideControlsIfIndexBelowLimit ov000_021e13bc_usa_m2c_callsite_sweep_sp2p4_byte
+#define SetControlVisibility target_0200ea20_a4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,10 +34,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void  target_0200ea20_a4(void *, s32, s32, s32);
+void  SetControlVisibility(void *, s32, s32, s32);
 void target_0200ea20(void *, s32);
 
-void ov000_021e13bc_usa_m2c_callsite_sweep_sp2p4_byte(void *arg0, s32 arg1, s32 arg2) {
+void HideControlsIfIndexBelowLimit(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r3;
 
     temp_r3 = (s32) M2C_FIELD(arg0, s32 *, 0x9808) >> 0xC;
@@ -43,7 +47,7 @@ void ov000_021e13bc_usa_m2c_callsite_sweep_sp2p4_byte(void *arg0, s32 arg1, s32 
     if (temp_r3 <= arg2) {
         return;
     }
-    target_0200ea20_a4(((void *)arg0) + 0x9644, 0, arg2, temp_r3);
+    SetControlVisibility(((void *)arg0) + 0x9644, 0, arg2, temp_r3);
     target_0200ea20(((void *)arg0) + 0x9720, 0);
 }
 

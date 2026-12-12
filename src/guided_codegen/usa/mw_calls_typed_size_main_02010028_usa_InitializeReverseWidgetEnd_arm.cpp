@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitializeReverseWidgetEnd main_02010028_usa_InitializeReverseWidgetEnd
+/* NAMES END */
 struct Cursor {
   void **position;
 };
@@ -9,7 +12,7 @@ struct WidgetList {
   void **begin;
 };
 extern "C" void
-main_02010028_usa_InitializeReverseWidgetEnd(ReverseCursor *self,
+InitializeReverseWidgetEnd(ReverseCursor *self,
                                              WidgetList *list) {
   void **value = list->begin;
   Cursor end;

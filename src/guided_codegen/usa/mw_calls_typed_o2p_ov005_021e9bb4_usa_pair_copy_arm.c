@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TransferQueueChannelRequestState ov005_021e9bb4_usa_pair_copy
+#define HandleTransferChannelChoiceState target_021ffa80
+#define QueueTransferChannelRequest target_021ff5e0
+#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define ValidateTransferArchive target_022013c0
+#define IsTransferIdleFlagSet target_022028b8
+#define RestoreTransferState target_021e6ec4
+#define StartTransferPromptWithSound target_021fb6cc
+#define SetTransferPromptCallback target_021fc004
+#define ResetTransferRecordStatistics target_02202a14
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -250,20 +262,20 @@ struct Data_func_ov005_022028b8_arg0 {
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_02205fa0;
-s32 target_021fc1d8(void);
-s32 target_021ffa80(struct Data_func_ov005_021ffa80_arg0 *, s32, s32, s32);
-s32 target_022013c0(void *, s32);
-s32 target_022028b8(struct Data_func_ov005_022028b8_arg0 *);
-void target_021e6ec4(struct Data_func_ov005_021e6ec4_arg0 *);
-void target_021fb6cc(struct Data_func_ov005_021fb6cc_arg0 *);
-void target_021fc004(struct Data_func_ov005_021fc004_arg0 *, s32, s32, s32);
-void target_021ff5e0(struct Data_func_ov005_021ff5e0_arg0 *, s32, void *, s32);
-void target_02202a14(void *, void **);
+s32 MarkTransferPromptRequestAndCheckIdle(void);
+s32 HandleTransferChannelChoiceState(struct Data_func_ov005_021ffa80_arg0 *, s32, s32, s32);
+s32 ValidateTransferArchive(void *, s32);
+s32 IsTransferIdleFlagSet(struct Data_func_ov005_022028b8_arg0 *);
+void RestoreTransferState(struct Data_func_ov005_021e6ec4_arg0 *);
+void StartTransferPromptWithSound(struct Data_func_ov005_021fb6cc_arg0 *);
+void SetTransferPromptCallback(struct Data_func_ov005_021fc004_arg0 *, s32, s32, s32);
+void QueueTransferChannelRequest(struct Data_func_ov005_021ff5e0_arg0 *, s32, void *, s32);
+void ResetTransferRecordStatistics(void *, void **);
 
-void ov005_021e9bb4_usa_pair_copy(struct Data_func_ov005_021e9bb4_arg0 *arg0) {
+void TransferQueueChannelRequestState(struct Data_func_ov005_021e9bb4_arg0 *arg0) {
     u32 temp_r1;
 
-    if (target_021ffa80((struct Data_func_ov005_021ffa80_arg0 *) arg0, 1, 0, 0) == 0) {
+    if (HandleTransferChannelChoiceState((struct Data_func_ov005_021ffa80_arg0 *) arg0, 1, 0, 0) == 0) {
         return;
     }
     arg0->field_25bc = 0;
@@ -279,6 +291,6 @@ void ov005_021e9bb4_usa_pair_copy(struct Data_func_ov005_021e9bb4_arg0 *arg0) {
         arg0->field_25bc = 0x2000;
         break;
     }
-    target_021ff5e0((struct Data_func_ov005_021ff5e0_arg0 *) arg0, 0, &arg0->padding_0[0x1BC] + 0x2400, 4);
+    QueueTransferChannelRequest((struct Data_func_ov005_021ff5e0_arg0 *) arg0, 0, &arg0->padding_0[0x1BC] + 0x2400, 4);
     { typedef struct { u32 x; u32 y; } Pair; *(Pair *)&(arg0->field_2588) = *(const Pair *)&(M2C_FIELD(&target_02204fa0, u32 *, 0xC98)); }
 }

@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateMicrogameInputAndSimulation itcm_01ffae8c_usa_UpdateMicrogameInputAndSimulation
+/* NAMES END */
 // One frame of a running microgame: convert the tempo to elapsed ticks, find
 // the object under the stylus, advance the simulation, and play the sounds
 // that actions queued. The play area is 192 x 128 and may be mirrored.
@@ -20,7 +23,7 @@ void AdvanceMicrogameSimulation(MicrogameRuntime *, int elapsed);
 #define PLAY_WIDTH 192
 #define PLAY_HEIGHT 128
 
-extern "C" void itcm_01ffae8c_usa_UpdateMicrogameInputAndSimulation(MicrogameRuntime *s) {
+extern "C" void UpdateMicrogameInputAndSimulation(MicrogameRuntime *s) {
   if (s->paused)
     return;
   // Each frame advances tempo / 120 ticks (20.12 fixed point).

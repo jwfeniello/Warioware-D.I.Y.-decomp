@@ -1,4 +1,34 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ActivateEntryAndResetCursor ov011_021e0578_usa_point_update
+#define RestartControlAnimation target_0200f274
+#define ActivateButtonAndPlaySound target_02037bd4
+#define LoadPresetRoundEntryB target_021e5ef8
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define DestructWidget_02012898 target_02012898
+#define _s32_div_f target_020b3f68
+#define InitSoundHandle target_02005b54
+#define DestructImageBufferC target_02008c44
+#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructWidgetList_02011758 target_02011758
+#define ConstructListControl target_02011f90
+#define ConstructSceneBaseControls target_02035084
+#define ConstructSceneBase_021de4e0 target_021de4e0
+#define ConstructResourceHandle target_0200138c
+#define ClearFiveWords target_02001c34
+#define PlaySoundEffect target_02005ba4
+#define ResetMenuSoundState target_02005f8c
+#define ConstructSceneControlBase target_02008c18
+#define SetSpriteAnimationIndex target_0200aa2c
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+#define ShowControlWithParams target_02012198
+#define SndPlayerSetTrackPan target_0208c3d0
+#define ConstructArrayElements target_020b5f70
+#define SetSpritePosition_021e0318 target_021e0318
+#define SpawnSceneMotionEffect target_021e17ac
+#define SetSceneViewModeControls target_021e3190
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +59,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200138c_arg0 {
+struct Data_ConstructResourceHandle_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -43,18 +73,18 @@ struct Data_func_0200138c_arg0 {
     u32 field_1c;
     u32 field_20;
 };
-struct Data_func_02001c34_arg0 {
+struct Data_ClearFiveWords_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
     u32 field_c;
     u32 field_10;
 };
-struct Data_func_02005b54_arg0 {
+struct Data_InitSoundHandle_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_02008c18_arg0 {
+struct Data_ConstructSceneControlBase_arg0 {
     u32 field_0;
     u32 field_4;
     u16 field_8;
@@ -67,25 +97,25 @@ struct Data_Class_CScr {
     u32 field_0;
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[120];
     s16 field_78;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u8 padding_0[36];
     u32 field_24;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200feb4_arg0 {
+struct Data_ConstructMenuControlBaseB_arg0 {
     u32 field_0;
     u8 padding_4[208];
     u8 field_d4;
 };
-struct Data_func_02011758_arg0 {
+struct Data_ConstructWidgetList_02011758_arg0 {
     u32 field_0;
     u8 padding_4[184];
     u8 field_bc;
@@ -93,7 +123,7 @@ struct Data_func_02011758_arg0 {
     u16 field_16c;
     u16 field_16e;
 };
-struct Data_func_02011f90_arg0 {
+struct Data_ConstructListControl_arg0 {
     u32 field_0;
     u8 padding_4[29];
     u8 field_21;
@@ -104,7 +134,7 @@ struct Data_func_02011f90_arg0 {
     u32 field_d4;
     u8 field_d8;
 };
-struct Data_func_02012198_arg0 {
+struct Data_ShowControlWithParams_arg0 {
     u8 padding_0[12];
     u32 field_c;
     u8 padding_10[188];
@@ -113,12 +143,12 @@ struct Data_func_02012198_arg0 {
     u32 field_d4;
     u8 field_d8;
 };
-struct Data_func_02035084_arg1 {
+struct Data_ConstructSceneBaseControls_arg1 {
     u32 field_0;
     u8 padding_4[16];
     u32 field_14;
 };
-struct Data_func_02035084_arg0 {
+struct Data_ConstructSceneBaseControls_arg0 {
     u32 field_0;
     u8 padding_4[52];
     u32 field_38;
@@ -275,39 +305,39 @@ extern M2C_UNK target_021e34e0;
 extern M2C_UNK target_021e34fc;
 extern M2C_UNK target_021e5b20;
 extern M2C_UNK target_021e5e98;
-extern M2C_UNK target_021e5ef8;
+extern M2C_UNK LoadPresetRoundEntryB;
 extern M2C_UNK target_021e5f68;
 extern s32 target_01ffe200;
-extern struct Data_func_02035084_arg1 target_021e5bd4;
+extern struct Data_ConstructSceneBaseControls_arg1 target_021e5bd4;
 extern u64 target_020b3f68_pair();
-s32 target_01ff80b4(M2C_UNK *, s32, s32);
-s32 target_02012898(void *);
-s32 target_020b3f68(s32, s32);
-void * target_02005b54(struct Data_func_02005b54_arg0 *);
-void * target_02008c44(struct Data_Class_CScr *);
-void * target_0200feb4(struct Data_func_0200feb4_arg0 *);
-void * target_02011758(struct Data_func_02011758_arg0 *);
-void * target_02011f90(struct Data_func_02011f90_arg0 *);
-void * target_02035084(struct Data_func_02035084_arg0 *, struct Data_func_02035084_arg1 *);
-void * target_021de4e0(struct Data_func_ov011_021de4e0_arg0 *);
-void target_0200138c(struct Data_func_0200138c_arg0 *);
-void target_02001c34(struct Data_func_02001c34_arg0 *);
-void target_02005ba4(void *, s32);
-void target_02005f8c(void *, s32);
-void target_02008c18(struct Data_func_02008c18_arg0 *);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_0200d814(struct Data_func_0200d814_arg0 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200f274(void *, u16);
-void target_02012198(struct Data_func_02012198_arg0 *, s32, s32, s32, u8);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_0208c3d0(u32 *, s32, s8);
-void target_020b5f70(void *, s32, s32, void *, void *);
-void target_021e0318(struct Data_func_ov011_021e0318_arg0 *, s16, s16);
-void target_021e17ac(struct Data_func_ov011_021e17ac_arg0 *, s16, s16, s32);
-void target_021e3190(void *, u8);
+s32 RandomRangeInclusive_01ff80b4(M2C_UNK *, s32, s32);
+s32 DestructWidget_02012898(void *);
+s32 _s32_div_f(s32, s32);
+void * InitSoundHandle(struct Data_InitSoundHandle_arg0 *);
+void * DestructImageBufferC(struct Data_Class_CScr *);
+void * ConstructMenuControlBaseB(struct Data_ConstructMenuControlBaseB_arg0 *);
+void * ConstructWidgetList_02011758(struct Data_ConstructWidgetList_02011758_arg0 *);
+void * ConstructListControl(struct Data_ConstructListControl_arg0 *);
+void * ConstructSceneBaseControls(struct Data_ConstructSceneBaseControls_arg0 *, struct Data_ConstructSceneBaseControls_arg1 *);
+void * ConstructSceneBase_021de4e0(struct Data_func_ov011_021de4e0_arg0 *);
+void ConstructResourceHandle(struct Data_ConstructResourceHandle_arg0 *);
+void ClearFiveWords(struct Data_ClearFiveWords_arg0 *);
+void PlaySoundEffect(void *, s32);
+void ResetMenuSoundState(void *, s32);
+void ConstructSceneControlBase(struct Data_ConstructSceneControlBase_arg0 *);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void RestartControlAnimation(void *, u16);
+void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void SndPlayerSetTrackPan(u32 *, s32, s8);
+void ConstructArrayElements(void *, s32, s32, void *, void *);
+void SetSpritePosition_021e0318(struct Data_func_ov011_021e0318_arg0 *, s16, s16);
+void SpawnSceneMotionEffect(struct Data_func_ov011_021e17ac_arg0 *, s16, s16, s32);
+void SetSceneViewModeControls(void *, u8);
 
-void ov011_021e0578_usa_point_update(struct Data_func_ov011_021e0578_arg0 *arg0, void *arg1) {
+void ActivateEntryAndResetCursor(struct Data_func_ov011_021e0578_arg0 *arg0, void *arg1) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     s32 outgoing_0;
@@ -316,10 +346,10 @@ void ov011_021e0578_usa_point_update(struct Data_func_ov011_021e0578_arg0 *arg0,
     if (arg0->field_150bc == 0) {
         arg0->field_150bc = 1;
         outgoing_0 = 0;
-        target_02037bd4(arg0, arg1, 0U, 1, outgoing_0);
+        ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, outgoing_0);
         VOL_FIELD(arg1, s32 *, 0xC) = 0;
         arg0->padding_0[0x58] |= 0x80;
-        target_0200f274(arg1, 8U);
+        RestartControlAnimation(arg1, 8U);
         {
             struct Point { s32 x, y; } point;
             point.x = VOL_FIELD(&target_021e5b20, s32 *, 0x30);

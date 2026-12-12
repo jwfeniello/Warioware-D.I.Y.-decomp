@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadPackedTileRegion itcm_01ff8ab0_usa_ReadPackedTileRegion
+#define GetTilePixelAddress target_020080c8
+/* NAMES END */
 typedef unsigned char u8;
 struct Surface {
   u8 pad[12];
@@ -6,9 +10,9 @@ struct Surface {
   unsigned short expanded, unused;
   int left, right, top, bottom;
 };
-extern "C" u8 *target_020080c8(Surface *, int, int);
+extern "C" u8 *GetTilePixelAddress(Surface *, int, int);
 
-extern "C" void itcm_01ff8ab0_usa_ReadPackedTileRegion(Surface *s, u8 *packed) {
+extern "C" void ReadPackedTileRegion(Surface *s, u8 *packed) {
   if (!packed)
     return;
   int top, left, right, bottom;
@@ -16,7 +20,7 @@ extern "C" void itcm_01ff8ab0_usa_ReadPackedTileRegion(Surface *s, u8 *packed) {
   right = s->right / 8;
   top = s->top / 8;
   bottom = s->bottom / 8;
-  u8 *p = target_020080c8(s, s->left, s->top);
+  u8 *p = GetTilePixelAddress(s, s->left, s->top);
   if (!p)
     return;
   if (!s->expanded) {

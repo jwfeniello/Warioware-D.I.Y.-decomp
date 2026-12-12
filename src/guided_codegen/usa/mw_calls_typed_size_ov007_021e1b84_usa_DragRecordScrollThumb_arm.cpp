@@ -1,3 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DragRecordScrollThumb ov007_021e1b84_usa_DragRecordScrollThumb
+#define GetTouchPosition target_020059b4
+#define PlaySoundEffect target_02005ba4
+#define PlaySoundEffectAlt target_02005bb0
+#define SetControlPositionAndRefresh target_0200ef44
+/* NAMES END */
 typedef unsigned char u8;
 struct Part {
   u8 pad[0xe0];
@@ -5,9 +12,9 @@ struct Part {
 };
 extern "C" {
 extern u8 target_020c97d8[];
-unsigned short *target_020059b4(void *);
-void target_02005ba4(void *, int), target_02005bb0(void *, int),
-    target_0200ef44(void *, short, short);
+unsigned short *GetTouchPosition(void *);
+void PlaySoundEffect(void *, int), PlaySoundEffectAlt(void *, int),
+    SetControlPositionAndRefresh(void *, short, short);
 }
 struct Group {
   u8 pad[0x9900];
@@ -17,8 +24,8 @@ struct Widget {
   u8 body[368];
 };
 
-extern "C" void ov007_021e1b84_usa_DragRecordScrollThumb(u8 *s) {
-  int touch = target_020059b4(target_020c97d8)[1];
+extern "C" void DragRecordScrollThumb(u8 *s) {
+  int touch = GetTouchPosition(target_020c97d8)[1];
   int y = (*(int *)(s + 0x11f68)) + (touch - (*(int *)(s + 0x11f58)));
   int top = (*(int *)(s + 0x11f88)), range = (*(int *)(s + 0x11fac)),
       bottom = top + range;
@@ -33,15 +40,15 @@ extern "C" void ov007_021e1b84_usa_DragRecordScrollThumb(u8 *s) {
   (*(int *)(s + 0x11930)) = pos;
   int offset = (*(int *)(s + 0x1192c));
   int index = *(int *)(s + (*(int *)(s + 0x11c40)) * 4 + 0x11c44);
-  target_0200ef44(s + 0x872c, 124,
+  SetControlPositionAndRefresh(s + 0x872c, 124,
                   (index - offset / 16) * 16 + 90 - offset % 16);
   if (!s[0x19038]) {
     if (old == (*(int *)(s + 0x11930))) {
-      target_02005bb0(s + 0xf350, 1);
+      PlaySoundEffectAlt(s + 0xf350, 1);
       s[0x19038] = 1;
     }
   } else if (old != (*(int *)(s + 0x11930))) {
-    target_02005ba4(s + 0xf350, 46);
+    PlaySoundEffect(s + 0xf350, 46);
     s[0x19038] = 0;
   }
   for (int i = 0; i < 9; i++)

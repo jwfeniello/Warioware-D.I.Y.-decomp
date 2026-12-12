@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReloadBackgroundPalettes main_02009b8c_usa_m2c_sweep_sp2p4_natural_o2p
+#define FillBackgroundLayerDma target_02008e38
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,17 +34,17 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_02008e38();
+M2C_UNK FillBackgroundLayerDma();
 extern M2C_UNK target_021a0ad0;
 
-void main_02009b8c_usa_m2c_sweep_sp2p4_natural_o2p(void) {
+void ReloadBackgroundPalettes(void) {
     s32 temp_r0;
     s32 var_r7;
 
     var_r7 = 0;
     do {
         temp_r0 = (var_r7 * 0x14) + (s32) &target_021a0ad0;
-        target_02008e38(temp_r0, 0, 0, M2C_FIELD(temp_r0, u16 *, 8));
+        FillBackgroundLayerDma(temp_r0, 0, 0, M2C_FIELD(temp_r0, u16 *, 8));
         var_r7 += 1;
     } while (var_r7 < 8);
 }

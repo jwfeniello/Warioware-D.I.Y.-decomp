@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetEditorModePanel ov019_022059e8_usa_m2c_consensus_control_sweep_sp2p4_default_last_5
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_021e389c target_021e389c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,10 +35,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-u32 target_0202d690(s32, s32, s32);
-u32 target_021e389c(u32, u32, u32);
+u32 ReadRuleBits(s32, s32, s32);
+u32 ClampUnsigned_021e389c(u32, u32, u32);
 
-void * ov019_022059e8_usa_m2c_consensus_control_sweep_sp2p4_default_last_5(void *arg0) {
+void * GetEditorModePanel(void *arg0) {
     u32 temp_r0;
     void *var_r0;
 
@@ -69,7 +74,7 @@ void * ov019_022059e8_usa_m2c_consensus_control_sweep_sp2p4_default_last_5(void 
     case 0x10:
         return arg0 + 0x17868;
     case 0x11:
-        if (target_021e389c(target_0202d690((s32) (arg0 + 0x2B770 + (M2C_FIELD(arg0, s32 *, 0x2B7E8) * 8)), 4, 8), 0U, 1U) == 0) {
+        if (ClampUnsigned_021e389c(ReadRuleBits((s32) (arg0 + 0x2B770 + (M2C_FIELD(arg0, s32 *, 0x2B7E8) * 8)), 4, 8), 0U, 1U) == 0) {
             var_r0 = arg0 + 0x1C450;
         } else {
             var_r0 = arg0 + 0x1D460;

@@ -1,3 +1,25 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceSceneSelectionExit ov024_021ed19c_usa_AdvanceSceneSelectionExit
+#define SetControlVisibility target_0200ea20
+#define SetAnimationIfChanged target_0200aa6c
+#define InterpolateQuadratic target_0200c4e8
+#define GetSceneActorPositionIndex target_021ef6ec
+#define SetSceneActorPairPosition target_021ef748
+#define SelectPrimaryResource target_021ef100
+#define SetPrimarySceneVariant target_021ef200
+#define SelectLowerBackgroundLayer target_021ef180
+#define UpdateLowerBackgroundLayer target_021ef2e0
+#define UpdateSceneScrollOffset_021ef5f8 target_021ef5f8
+#define StartInterpolationReversed target_0200c558
+#define LinearInterpolate target_0200c4b8
+#define EnterEditorState40AndLoadGraphics target_021efc28
+#define ParseTransferDatesInRange target_021efc30
+#define _s32_div_f target_020b3f68
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetScenePanelVisibility target_021ef674
+#define PlaySoundEffect target_02005ba4
+#define CubicInterpolate target_0200c51c
+/* NAMES END */
 struct Record {
   int value, pad[4];
 };
@@ -6,26 +28,26 @@ extern "C" {
 extern u8 target_020c94f4[];
 extern short target_021ef900[], target_021ef908[];
 extern int target_020c0b70;
-int target_020b3f68(int, int), target_021ef6ec(void *, int, int);
-void target_0200aa2c(void *, int), target_0200ea20(void *, int),
-    target_021ef674(void *, int), target_021ef748(void *, int);
+int _s32_div_f(int, int), GetSceneActorPositionIndex(void *, int, int);
+void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
+    SetScenePanelVisibility(void *, int), SetSceneActorPairPosition(void *, int);
 }
 extern "C" {
-void target_0200aa6c(void *, int), target_02005ba4(void *, int),
-    target_021ef100(void *, int), target_021ef200(void *, int),
-    target_021ef180(void *, int), target_021ef2e0(void *, int),
-    target_021ef5f8(void *, int);
-int target_0200c51c(int, int, int, int, int),
-    target_0200c4e8(int, int, int, int, int),
-    target_0200c558(int, int, int, int, int),
-    target_0200c4b8(int, int, int, int, int);
+void SetAnimationIfChanged(void *, int), PlaySoundEffect(void *, int),
+    SelectPrimaryResource(void *, int), SetPrimarySceneVariant(void *, int),
+    SelectLowerBackgroundLayer(void *, int), UpdateLowerBackgroundLayer(void *, int),
+    UpdateSceneScrollOffset_021ef5f8(void *, int);
+int CubicInterpolate(int, int, int, int, int),
+    InterpolateQuadratic(int, int, int, int, int),
+    StartInterpolationReversed(int, int, int, int, int),
+    LinearInterpolate(int, int, int, int, int);
 }
 extern "C" {
-extern Record target_021efc28[], target_021efc2c[], target_021efc30[],
+extern Record EnterEditorState40AndLoadGraphics[], target_021efc2c[], ParseTransferDatesInRange[],
     target_021efc34[], target_021efc38[];
 }
 
-extern "C" void ov024_021ed19c_usa_AdvanceSceneSelectionExit(u8 *scene,
+extern "C" void AdvanceSceneSelectionExit(u8 *scene,
                                                              int timer) {
   int position;
   int frame;
@@ -35,26 +57,26 @@ extern "C" void ov024_021ed19c_usa_AdvanceSceneSelectionExit(u8 *scene,
 
   frame = timer >> 0xC;
   if (frame > 0x41) {
-    target_0200ea20(scene + 0x44018, 0);
+    SetControlVisibility(scene + 0x44018, 0);
   } else if (frame > 0x28) {
-    target_0200aa6c(scene + 0x43280,
-                    target_021ef6ec(scene, (*(int *)(scene + 0x411F4)), 9));
-    target_0200aa6c(scene + 0x440E0, 0x3F);
-    target_0200ea20(scene + 0x44018, 1);
+    SetAnimationIfChanged(scene + 0x43280,
+                    GetSceneActorPositionIndex(scene, (*(int *)(scene + 0x411F4)), 9));
+    SetAnimationIfChanged(scene + 0x440E0, 0x3F);
+    SetControlVisibility(scene + 0x44018, 1);
   }
   if ((frame >= 0x10) && (frame <= 0x28)) {
     k = 0;
     do {
-      target_0200ea20((void *)((k * 0x170) + (scene + 0x43328)), 1);
+      SetControlVisibility((void *)((k * 0x170) + (scene + 0x43328)), 1);
       k += 1;
     } while (k < 2);
-    position = target_0200c4e8(frame, 0x10, 0x28, 0x1C8000, 0x7A000);
+    position = InterpolateQuadratic(frame, 0x10, 0x28, 0x1C8000, 0x7A000);
     (*(int *)(scene + 0x44754)) = position;
-    target_021ef748(scene, ((*(int *)(scene + 0x44754)) >> 0xC));
+    SetSceneActorPairPosition(scene, ((*(int *)(scene + 0x44754)) >> 0xC));
   } else {
     j = 0;
     do {
-      target_0200ea20((void *)((j * 0x170) + (scene + 0x43328)), 0);
+      SetControlVisibility((void *)((j * 0x170) + (scene + 0x43328)), 0);
       j += 1;
     } while (j < 2);
   }
@@ -64,26 +86,26 @@ extern "C" void ov024_021ed19c_usa_AdvanceSceneSelectionExit(u8 *scene,
     *(short *)(scene + 0x4419E) = y;
   }
   if (frame > 0x41) {
-    target_0200ea20(scene + 0x44188, 0);
+    SetControlVisibility(scene + 0x44188, 0);
   } else if (frame > 0x28) {
-    target_0200aa6c(scene + 0x44250, 0xA);
+    SetAnimationIfChanged(scene + 0x44250, 0xA);
   }
   if (frame >= 0x63) {
     (*(short *)(scene + 0x4447C)) =
-        (short)target_0200c4e8(frame, 0x63, 0x69, 0x80, -0x80);
+        (short)InterpolateQuadratic(frame, 0x63, 0x69, 0x80, -0x80);
   } else if ((frame < 9) && (frame >= 1)) {
-    (*(short *)(scene + 0x4447C)) = target_0200c558(frame, 1, 8, 0x180, 0x80);
-    target_0200ea20(scene + 0x44468, 1);
+    (*(short *)(scene + 0x4447C)) = StartInterpolationReversed(frame, 1, 8, 0x180, 0x80);
+    SetControlVisibility(scene + 0x44468, 1);
   }
-  (*(int *)(scene + 0x44748)) = target_0200c4b8(
+  (*(int *)(scene + 0x44748)) = LinearInterpolate(
       frame, 0, 0xF0, (*(int *)(scene + 0x4474C)), (*(int *)(scene + 0x44750)));
   for (int i = 0; i < 14; ++i) {
-    if (frame <= (int)target_021efc28[i].value) {
-      target_021ef100(scene, target_021efc2c[i].value);
-      target_021ef200(scene, target_021efc30[i].value);
-      target_021ef180(scene, target_021efc34[i].value);
-      target_021ef2e0(scene, target_021efc38[i].value);
-      target_021ef5f8(scene, 1);
+    if (frame <= (int)EnterEditorState40AndLoadGraphics[i].value) {
+      SelectPrimaryResource(scene, target_021efc2c[i].value);
+      SetPrimarySceneVariant(scene, ParseTransferDatesInRange[i].value);
+      SelectLowerBackgroundLayer(scene, target_021efc34[i].value);
+      UpdateLowerBackgroundLayer(scene, target_021efc38[i].value);
+      UpdateSceneScrollOffset_021ef5f8(scene, 1);
       return;
     }
   }

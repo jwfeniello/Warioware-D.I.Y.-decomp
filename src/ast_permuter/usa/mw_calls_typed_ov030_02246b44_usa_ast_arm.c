@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetRequestQueue target_02245d60
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-extern s32 target_02245d60();
+extern s32 SetRequestQueue();
 extern s32 target_02245f6c();
 extern s32 target_02245f80();
 extern s32 target_02255850;
@@ -50,7 +53,7 @@ s32 ov030_02246b44_usa_ast(void *arg0)
     return -1;
   }
   target_02245f6c();
-  temp_r0 = target_02245d60(arg0);
+  temp_r0 = SetRequestQueue(arg0);
   if (!(temp_r0 < 0))
   {
     *((s32 *) (((u8 *) arg0) + 0)) = 1;

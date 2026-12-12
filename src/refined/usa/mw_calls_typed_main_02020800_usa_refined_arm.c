@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleChannelStateResponse main_02020800_usa_refined
+#define FlagChannelEventPending target_0201ef1c
+#define RequestChannelState target_0201ef74
+#define FlagChannelEventMatch target_0201eef0
+#define CloseConnectionSlot target_0201f2f0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,30 +37,30 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_0201eef0();
-M2C_UNK target_0201ef1c();
-M2C_UNK target_0201ef74();
-M2C_UNK target_0201f2f0();
+M2C_UNK FlagChannelEventMatch();
+M2C_UNK FlagChannelEventPending();
+M2C_UNK RequestChannelState();
+M2C_UNK CloseConnectionSlot();
 
-void main_02020800_usa_refined(void *arg0, void *arg1) {
+void HandleChannelStateResponse(void *arg0, void *arg1) {
     u16 temp_r1;
 
     if (M2C_FIELD(arg1, u16 *, 2) != 0) {
-        target_0201ef74(arg0, 5);
-        target_0201ef1c(arg0, 0xA);
+        RequestChannelState(arg0, 5);
+        FlagChannelEventPending(arg0, 0xA);
         return;
     }
     temp_r1 = M2C_FIELD(arg1, u16 *, 4);
     switch (temp_r1) {
     case 10:
-        target_0201eef0(arg0, 0xA);
-        target_0201f2f0(arg0, 1);
+        FlagChannelEventMatch(arg0, 0xA);
+        CloseConnectionSlot(arg0, 1);
         return;
     case 11:
         return;
     default:
-        target_0201ef74(arg0, 5);
-        target_0201ef1c(arg0, 0xA);
+        RequestChannelState(arg0, 5);
+        FlagChannelEventPending(arg0, 0xA);
         return;
     }
 }

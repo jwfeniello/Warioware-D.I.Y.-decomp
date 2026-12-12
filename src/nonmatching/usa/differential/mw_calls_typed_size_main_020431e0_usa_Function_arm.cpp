@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopy32 target_020955c4
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
@@ -9,7 +12,7 @@ struct Canvas {
 };
 
 extern "C" {
-void target_020955c4(void *, void *, int);
+void MemCopy32(void *, void *, int);
 
 void main_020431e0_usa_Function(Canvas *cv, int x, int w) {
   if (cv == 0)
@@ -38,8 +41,8 @@ void main_020431e0_usa_Function(Canvas *cv, int x, int w) {
       cnt -= left;
       u8 *t = buf + tile * (tsz * 8);
       if (cnt == 8 && h == 8 && row + 8 < 32) {
-        target_020955c4(t + tsz * 2, t, (h - 2) * tsz);
-        target_020955c4(t + stride * (tsz * 8), t + (h - 2) * tsz, tsz * 2);
+        MemCopy32(t + tsz * 2, t, (h - 2) * tsz);
+        MemCopy32(t + stride * (tsz * 8), t + (h - 2) * tsz, tsz * 2);
       } else {
         u32 l4 = left * 4;
         int sh = 32 - (l4 + cnt * 4);

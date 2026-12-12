@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetGraphicsToolPaletteOffset ov017_021f5de8_usa_m2c_consensus_control_sweep_sp2p4_default_last_4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern u32 target_021a2c94;
 
-s32 ov017_021f5de8_usa_m2c_consensus_control_sweep_sp2p4_default_last_4(void *arg0) {
+s32 GetGraphicsToolPaletteOffset(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0x1CD9C) != 0) {
         return 0;
     }

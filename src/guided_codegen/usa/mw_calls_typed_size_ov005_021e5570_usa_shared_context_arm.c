@@ -1,4 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IncrementTransferCountAndPrompt ov005_021e5570_usa_shared_context
+#define SetTransferPromptCallback target_021fc004_a2268080218
+#define ConfigureTransferTransition target_0220276c_a1051944562
+#define GetMessageString target_0200c3cc
+#define SelectTransferDialogSprites target_021fc8ec
+#define PlaySoundEffect target_02005ba4
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define StartTransferPromptWithSound target_021fb6cc
+#define ShowTransferMenuPrompt target_021fcb2c
+#define RequestTransferChannelItem target_021ff748
+#define RefreshTransferPanelEntrySprites target_02201b00
+#define SetTransferWidgetAnimations target_022025a8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -58,23 +72,23 @@ extern M2C_UNK target_02206030;
 extern M2C_UNK target_02206080;
 extern s32 target_021a2760;
 extern u32 target_021a59e4;
-s8 *target_0200c3cc(M2C_UNK *, s32);
-void *target_021fc8ec(void *, u32);
-void target_02005ba4(void *, s32);
-void target_020386ec(void *, void *, s32, s32);
-void target_021fb6cc(void *);
+s8 *GetMessageString(M2C_UNK *, s32);
+void *SelectTransferDialogSprites(void *, u32);
+void PlaySoundEffect(void *, s32);
+void ConfigurePromptWindow_020386ec(void *, void *, s32, s32);
+void StartTransferPromptWithSound(void *);
 void target_021fc004(void *, s32, s32, s32);
-void target_021fcb2c(void *, s8 *, void *, void *);
-void target_021ff748(void *, s8);
-void target_02201b00(void *, void *, s32, s32);
-void target_022025a8(void *, u32);
+void ShowTransferMenuPrompt(void *, s8 *, void *, void *);
+void RequestTransferChannelItem(void *, s8);
+void RefreshTransferPanelEntrySprites(void *, void *, s32, s32);
+void SetTransferWidgetAnimations(void *, u32);
 void target_0220276c(void *, s32, u8, u8, s32);
 
-void ov005_021e5570_usa_shared_context(void *arg0) {
+void IncrementTransferCountAndPrompt(void *arg0) {
   u32 *context = &target_021a59e4;
 
-  extern void target_021fc004_a2268080218(void *, s32, Copy2);
-  extern void target_0220276c_a1051944562();
+  extern void SetTransferPromptCallback(void *, s32, Copy2);
+  extern void ConfigureTransferTransition();
   u32 temp_r0;
 
   temp_r0 = (*context) + 1;
@@ -83,8 +97,8 @@ void ov005_021e5570_usa_shared_context(void *arg0) {
     (*context) = 0x270F;
   }
   M2C_FIELD(&target_021cad24, s8 *, 0xB08) = 1;
-  target_0220276c_a1051944562(
+  ConfigureTransferTransition(
       arg0, M2C_FIELD(&target_02206080, const Copy2 *, 0x0), 1U, 1, 1);
-  target_021fc004_a2268080218(arg0, 0,
+  SetTransferPromptCallback(arg0, 0,
                               M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
 }

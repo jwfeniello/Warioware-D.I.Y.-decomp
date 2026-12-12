@@ -1,8 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawNextMessageGlyph main_02039198_usa_DrawNextMessageGlyph
+#define MeasureMessageGlyph target_0200b7d4
+#define NNSi_G2dGetTextDirection target_02037360
+#define GetUtf8SequenceLength target_020011ec
+#define CopyTilesWithDefault target_01ff87cc
+#define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
+#define MeasureTextLine target_0200b678
+/* NAMES END */
 #include "src/guided_codegen/usa/text_direction.h"
 extern "C" {
 extern u8 target_021a0a38[];
-Direction target_02037360(void *);
-int target_020011ec(const char *);
+Direction NNSi_G2dGetTextDirection(void *);
+int GetUtf8SequenceLength(const char *);
 }
 struct TagState {
   TextCanvas canvas;
@@ -19,14 +28,14 @@ struct MessageScene {
   int x, y;
   u8 color;
 };
-extern "C" void target_0200b7d4(unsigned short, TagState *),
-    target_01ff87cc(u8 *, int, int);
-extern "C" void target_0208b9cc(TextCanvas *, int, int, int, const char *,
+extern "C" void MeasureMessageGlyph(unsigned short, TagState *),
+    CopyTilesWithDefault(u8 *, int, int);
+extern "C" void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *,
                                 void (*)(unsigned short, TagState *), void *,
                                 Direction);
-extern "C" int target_0200b678(void *, int, const char *, int);
+extern "C" int MeasureTextLine(void *, int, const char *, int);
 
-extern "C" void main_02039198_usa_DrawNextMessageGlyph(MessageScene *scene) {
+extern "C" void DrawNextMessageGlyph(MessageScene *scene) {
   if (!scene->cursor || !*scene->cursor)
     return;
   TagState tag;
@@ -35,12 +44,12 @@ extern "C" void main_02039198_usa_DrawNextMessageGlyph(MessageScene *scene) {
   while (*scene->cursor) {
     if (*scene->cursor == 26) {
       tag.next = scene->cursor + 1;
-      target_0200b7d4(*scene->cursor, &tag);
+      MeasureMessageGlyph(*scene->cursor, &tag);
       scene->cursor = tag.next;
       scene->color = tag.color;
       continue;
     }
-    int length = target_020011ec(scene->cursor);
+    int length = GetUtf8SequenceLength(scene->cursor);
     for (int i = 0; i < length; ++i)
       *out++ = *scene->cursor++;
     break;
@@ -53,8 +62,8 @@ extern "C" void main_02039198_usa_DrawNextMessageGlyph(MessageScene *scene) {
   int y = scene->y;
   int color = scene->color;
   int x = ((const volatile MessageScene *)scene)->x;
-  target_0208b9cc(&scene->canvas, x, y, color, glyph, target_0200b7d4, 0,
-                  target_02037360(scene->canvas.font));
-  scene->x += target_0200b678(target_021a0a38, 2, glyph, 0);
-  target_01ff87cc(scene->surface, 38, 512);
+  NNSi_G2dTextCanvasDrawTaggedText(&scene->canvas, x, y, color, glyph, MeasureMessageGlyph, 0,
+                  NNSi_G2dGetTextDirection(scene->canvas.font));
+  scene->x += MeasureTextLine(target_021a0a38, 2, glyph, 0);
+  CopyTilesWithDefault(scene->surface, 38, 512);
 }

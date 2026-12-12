@@ -1,7 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define __sinit_ov012_021ec558 ov012_021ec558_usa_InitEventCallbacks
+#define ShowTransferSelectionPrompt target_021ee190
+#define SetStageLayerBlendLevel target_021ed250
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord Callback;
 extern "C" Callback target_021ecd00[];
-extern "C" Callback target_021ed250[];
+extern "C" Callback SetStageLayerBlendLevel[];
 extern "C" Callback target_021ed2d0[];
 extern "C" Callback target_021ed350[];
 extern "C" Callback target_021ed458[];
@@ -11,16 +16,16 @@ extern "C" Callback target_021ed8d0[];
 extern "C" Callback target_021ed9d0[];
 extern "C" Callback target_021edb50[];
 extern "C" Callback target_021edcd0[];
-extern "C" Callback target_021ee190[];
+extern "C" Callback ShowTransferSelectionPrompt[];
 extern "C" Callback target_021ee910[];
 #define setCallback(d,s,adj) ((d)->functionAddress=(s)->functionAddress,(d)->encodedThisAdjustment=(s)->encodedThisAdjustment+(adj))
-extern "C" void ov012_021ec558_usa_InitEventCallbacks(){
+extern "C" void __sinit_ov012_021ec558(){
 setCallback(&target_021ed7d0[3],&target_021ecd00[81],-112);
 setCallback(&target_021ed7d0[11],&target_021ecd00[98],-112);
 setCallback(&target_021ed7d0[19],&target_021ecd00[39],-112);
 setCallback(&target_021ed7d0[27],&target_021ecd00[50],-112);
-setCallback(&target_021ed250[3],&target_021ecd00[47],-112);
-setCallback(&target_021ed250[11],&target_021ecd00[82],-112);
+setCallback(&SetStageLayerBlendLevel[3],&target_021ecd00[47],-112);
+setCallback(&SetStageLayerBlendLevel[11],&target_021ecd00[82],-112);
 setCallback(&target_021ed2d0[3],&target_021ecd00[115],-112);
 setCallback(&target_021ed2d0[11],&target_021ecd00[16],-112);
 setCallback(&target_021ed8d0[3],&target_021ecd00[34],-112);
@@ -46,12 +51,12 @@ setCallback(&target_021edcd0[107],&target_021ecd00[21],-112);
 setCallback(&target_021edcd0[115],&target_021ecd00[37],-112);
 setCallback(&target_021edcd0[139],&target_021ecd00[13],-112);
 setCallback(&target_021edcd0[147],&target_021ecd00[4],-112);
-setCallback(&target_021ee190[3],&target_021ecd00[0],-112);
-setCallback(&target_021ee190[11],&target_021ecd00[1],-112);
-setCallback(&target_021ee190[19],&target_021ecd00[5],-112);
-setCallback(&target_021ee190[27],&target_021ecd00[139],-112);
-setCallback(&target_021ee190[227],&target_021ecd00[6],-112);
-setCallback(&target_021ee190[235],&target_021ecd00[141],-112);
+setCallback(&ShowTransferSelectionPrompt[3],&target_021ecd00[0],-112);
+setCallback(&ShowTransferSelectionPrompt[11],&target_021ecd00[1],-112);
+setCallback(&ShowTransferSelectionPrompt[19],&target_021ecd00[5],-112);
+setCallback(&ShowTransferSelectionPrompt[27],&target_021ecd00[139],-112);
+setCallback(&ShowTransferSelectionPrompt[227],&target_021ecd00[6],-112);
+setCallback(&ShowTransferSelectionPrompt[235],&target_021ecd00[141],-112);
 setCallback(&target_021ee910[3],&target_021ecd00[137],-112);
 setCallback(&target_021ee910[11],&target_021ecd00[136],-112);
 setCallback(&target_021ee910[19],&target_021ecd00[135],-112);

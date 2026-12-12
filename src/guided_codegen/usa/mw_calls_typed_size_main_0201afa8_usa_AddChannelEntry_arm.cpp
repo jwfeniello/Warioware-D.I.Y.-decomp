@@ -1,15 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AddChannelEntry main_0201afa8_usa_AddChannelEntry
+#define EnqueueChannelRecordType7 target_0201bd40
+#define ClearChannelEntryStruct target_0201aed4
+#define RemoveChannelEntryAt target_0201b0d4
+/* NAMES END */
 #include "src/guided_codegen/usa/channel_entries.h"
 extern "C" {
-void target_0201b0d4(ChannelList *, unsigned);
-void target_0201bd40(ChannelList *, unsigned, unsigned);
-void target_0201aed4(ChannelList *, ChannelEntry *);
+void RemoveChannelEntryAt(ChannelList *, unsigned);
+void EnqueueChannelRecordType7(ChannelList *, unsigned, unsigned);
+void ClearChannelEntryStruct(ChannelList *, ChannelEntry *);
 }
 
-extern "C" void main_0201afa8_usa_AddChannelEntry(ChannelList *s,
+extern "C" void AddChannelEntry(ChannelList *s,
                                                   unsigned channel,
                                                   unsigned type, unsigned key) {
   if (s->count >= 32) {
-    target_0201bd40(s, channel, key);
+    EnqueueChannelRecordType7(s, channel, key);
     return;
   }
   for (unsigned i = 0; i < s->count; ++i) {
@@ -18,7 +24,7 @@ extern "C" void main_0201afa8_usa_AddChannelEntry(ChannelList *s,
       return;
   }
   ChannelEntry *e = &s->entries[s->count];
-  target_0201aed4(s, e);
+  ClearChannelEntryStruct(s, e);
   e->key = key;
   e->channel = channel;
   e->type = type;

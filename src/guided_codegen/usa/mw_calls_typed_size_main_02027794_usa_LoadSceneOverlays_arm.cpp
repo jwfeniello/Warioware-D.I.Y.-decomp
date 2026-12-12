@@ -1,7 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSceneOverlays main_02027794_usa_LoadSceneOverlays
+#define FS_LoadOverlay target_020997cc
+#define IsModeNot3 target_021e09b8
+#define IsModeNot2 target_021e09d4
+#define UnloadTransferOverlay target_021e0b80
+/* NAMES END */
 extern "C" {
-void target_020997cc(int, unsigned);
-int target_021e09b8(), target_021e09d4();
-void target_021e0b80();
+void FS_LoadOverlay(int, unsigned);
+int IsModeNot3(), IsModeNot2();
+void UnloadTransferOverlay();
 extern char target_00000000;
 extern char target_00000001;
 extern char target_00000002;
@@ -35,105 +42,105 @@ extern char target_0000001d;
 extern char target_0000001e;
 }
 
-extern "C" void main_02027794_usa_LoadSceneOverlays(void *, unsigned scene) {
+extern "C" void LoadSceneOverlays(void *, unsigned scene) {
   switch (scene) {
   case 1:
-    target_020997cc(0, (unsigned)&target_00000000);
+    FS_LoadOverlay(0, (unsigned)&target_00000000);
     break;
   case 2:
-    target_020997cc(0, (unsigned)&target_00000001);
+    FS_LoadOverlay(0, (unsigned)&target_00000001);
     break;
   case 3:
-    target_020997cc(0, (unsigned)&target_00000008);
+    FS_LoadOverlay(0, (unsigned)&target_00000008);
     break;
   case 4:
-    target_020997cc(0, (unsigned)&target_00000002);
-    target_020997cc(0, (unsigned)&target_0000001d);
+    FS_LoadOverlay(0, (unsigned)&target_00000002);
+    FS_LoadOverlay(0, (unsigned)&target_0000001d);
     break;
   case 5:
-    target_020997cc(0, (unsigned)&target_00000003);
+    FS_LoadOverlay(0, (unsigned)&target_00000003);
     break;
   case 6:
-    target_020997cc(0, (unsigned)&target_00000004);
+    FS_LoadOverlay(0, (unsigned)&target_00000004);
     break;
   case 7:
-    target_020997cc(0, (unsigned)&target_00000005);
+    FS_LoadOverlay(0, (unsigned)&target_00000005);
     break;
   case 9:
-    target_020997cc(0, (unsigned)&target_00000006);
+    FS_LoadOverlay(0, (unsigned)&target_00000006);
     break;
   case 10:
-    target_020997cc(0, (unsigned)&target_0000000c);
+    FS_LoadOverlay(0, (unsigned)&target_0000000c);
     break;
   case 11:
-    target_020997cc(0, (unsigned)&target_00000011);
+    FS_LoadOverlay(0, (unsigned)&target_00000011);
     break;
   case 12:
-    target_020997cc(0, (unsigned)&target_00000012);
+    FS_LoadOverlay(0, (unsigned)&target_00000012);
     break;
   case 13:
-    target_020997cc(0, (unsigned)&target_00000013);
+    FS_LoadOverlay(0, (unsigned)&target_00000013);
     break;
   case 14:
-    target_020997cc(0, (unsigned)&target_00000011);
+    FS_LoadOverlay(0, (unsigned)&target_00000011);
     break;
   case 15:
-    target_020997cc(0, (unsigned)&target_0000000f);
+    FS_LoadOverlay(0, (unsigned)&target_0000000f);
     break;
   case 16:
-    target_020997cc(0, (unsigned)&target_0000000d);
+    FS_LoadOverlay(0, (unsigned)&target_0000000d);
     break;
   case 17:
-    target_020997cc(0, (unsigned)&target_00000012);
+    FS_LoadOverlay(0, (unsigned)&target_00000012);
     break;
   case 18:
-    target_020997cc(0, (unsigned)&target_0000000e);
+    FS_LoadOverlay(0, (unsigned)&target_0000000e);
     break;
   case 20:
-    target_020997cc(0, (unsigned)&target_00000014);
-    target_020997cc(0, (unsigned)&target_00000015);
+    FS_LoadOverlay(0, (unsigned)&target_00000014);
+    FS_LoadOverlay(0, (unsigned)&target_00000015);
     break;
   case 21:
-    target_020997cc(0, (unsigned)&target_00000014);
-    target_020997cc(0, (unsigned)&target_00000016);
+    FS_LoadOverlay(0, (unsigned)&target_00000014);
+    FS_LoadOverlay(0, (unsigned)&target_00000016);
     break;
   case 22:
-    target_020997cc(0, (unsigned)&target_00000014);
-    target_020997cc(0, (unsigned)&target_00000017);
+    FS_LoadOverlay(0, (unsigned)&target_00000014);
+    FS_LoadOverlay(0, (unsigned)&target_00000017);
     break;
   case 23:
-    target_020997cc(0, (unsigned)&target_00000014);
-    target_020997cc(0, (unsigned)&target_00000018);
+    FS_LoadOverlay(0, (unsigned)&target_00000014);
+    FS_LoadOverlay(0, (unsigned)&target_00000018);
     break;
   case 24:
-    target_020997cc(0, (unsigned)&target_00000014);
-    target_020997cc(0, (unsigned)&target_00000019);
+    FS_LoadOverlay(0, (unsigned)&target_00000014);
+    FS_LoadOverlay(0, (unsigned)&target_00000019);
     break;
   case 19:
-    target_020997cc(0, (unsigned)&target_00000014);
-    target_020997cc(0, (unsigned)&target_0000001a);
+    FS_LoadOverlay(0, (unsigned)&target_00000014);
+    FS_LoadOverlay(0, (unsigned)&target_0000001a);
     break;
   case 25:
-    target_020997cc(0, (unsigned)&target_0000001b);
+    FS_LoadOverlay(0, (unsigned)&target_0000001b);
     break;
   case 26:
-    target_020997cc(0, (unsigned)&target_00000007);
+    FS_LoadOverlay(0, (unsigned)&target_00000007);
     break;
   case 27:
-    target_020997cc(0, (unsigned)&target_0000001c);
+    FS_LoadOverlay(0, (unsigned)&target_0000001c);
     break;
   case 28:
-    target_020997cc(0, (unsigned)&target_00000010);
-    target_020997cc(0, (unsigned)&target_0000001d);
+    FS_LoadOverlay(0, (unsigned)&target_00000010);
+    FS_LoadOverlay(0, (unsigned)&target_0000001d);
     break;
   case 30:
-    target_020997cc(0, (unsigned)&target_00000009);
+    FS_LoadOverlay(0, (unsigned)&target_00000009);
     break;
   case 31:
-    target_020997cc(0, (unsigned)&target_0000000a);
+    FS_LoadOverlay(0, (unsigned)&target_0000000a);
     break;
   case 32:
-    target_020997cc(0, (unsigned)&target_0000000b);
+    FS_LoadOverlay(0, (unsigned)&target_0000000b);
     break;
   }
 }

@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ComputeTransferRecordChecksums ov005_021f2424_usa_m2c_composed
+#define GetTransferBuffer_0220298c target_0220298c
+#define ComputeRecordChecksum target_0202d8dc
+#define ComputeSaveRecordChecksum target_0202d914
+#define ResetTransferStreamState target_0220348c
+#define GetTransferContext_020263b8 target_020263b8
+#define Transfer_Call02022360 target_020267d0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,15 +45,15 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_0202d8dc();
-M2C_UNK target_0202d914();
-M2C_UNK target_0220348c();
+M2C_UNK ComputeRecordChecksum();
+M2C_UNK ComputeSaveRecordChecksum();
+M2C_UNK ResetTransferStreamState();
 extern M2C_UNK target_02204fa0;
-s32 target_020263b8();
-s32 target_020267d0();
-s32 target_0220298c();
+s32 GetTransferContext_020263b8();
+s32 Transfer_Call02022360();
+s32 GetTransferBuffer_0220298c();
 
-void ov005_021f2424_usa_m2c_composed(void *arg0) {
+void ComputeTransferRecordChecksums(void *arg0) {
     struct {
         s32 sp0;
     } frame;
@@ -52,7 +61,7 @@ void ov005_021f2424_usa_m2c_composed(void *arg0) {
     s32 temp_r4;
     s32 var_r0;
 
-    if (target_020267d0(target_020263b8(), 1) == 0) {
+    if (Transfer_Call02022360(GetTransferContext_020263b8(), 1) == 0) {
         var_r0 = 1;
     } else {
         var_r0 = 0;
@@ -60,11 +69,11 @@ void ov005_021f2424_usa_m2c_composed(void *arg0) {
     if (var_r0 != 0) {
         return;
     }
-    temp_r4 = target_0220298c(arg0, 0, NULL);
-    target_0202d8dc();
-    target_0202d914(temp_r4);
+    temp_r4 = GetTransferBuffer_0220298c(arg0, 0, NULL);
+    ComputeRecordChecksum();
+    ComputeSaveRecordChecksum(temp_r4);
     frame.sp0 = 0;
-    target_0220348c(arg0, target_0220298c(arg0, 0, &frame.sp0), frame.sp0);
+    ResetTransferStreamState(arg0, GetTransferBuffer_0220298c(arg0, 0, &frame.sp0), frame.sp0);
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x6e0);
 }
 

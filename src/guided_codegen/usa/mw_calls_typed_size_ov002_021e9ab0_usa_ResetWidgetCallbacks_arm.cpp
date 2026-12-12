@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetWidgetCallbacks ov002_021e9ab0_usa_ResetWidgetCallbacks
+#define SetControlVisibility target_0200ea20
+#define SetAnimationCallback target_0200ee5c
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 
@@ -6,17 +11,17 @@ struct Flags {
 };
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
-void target_0200ea20(u8 *, int);
-void target_0200ee5c(u8 *, int, MemberCallbackRecord);
+void SetControlVisibility(u8 *, int);
+void SetAnimationCallback(u8 *, int, MemberCallbackRecord);
 }
 
 extern "C" void
-ov002_021e9ab0_usa_ResetWidgetCallbacks(void *, u8 *widget, int active,
+ResetWidgetCallbacks(void *, u8 *widget, int active,
                                         MemberCallbackRecord callback) {
   if (active)
-    target_0200ea20(widget, 1);
+    SetControlVisibility(widget, 1);
   ((Flags *)(widget + 32))->hidden = !active;
   *(MemberCallbackRecord *)(widget + 172) = target_020bfc00;
   *(MemberCallbackRecord *)(widget + 180) = target_020bfc00;
-  target_0200ee5c(widget, active, callback);
+  SetAnimationCallback(widget, active, callback);
 }

@@ -1,4 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructMicrogameSceneDerived ov024_021e80a8_usa_m2c_consensus_sweep_sp2p4_byte
+#define ConstructWidgetList_02011758 target_02011758
+#define ConstructArrayElements target_020b5f70
+#define ConstructSceneControlBase target_02008c18
+#define DestructImageBufferC target_02008c44
+#define DestructWidget_02012898 target_02012898
+#define ConstructImageBuffer target_01ff81c4
+#define DestructImageBuffer target_01ff81fc
+#define InitSoundHandle target_02005b54
+#define ConstructSceneBase_021e8080 target_021e8080
+#define ConstructResourceHandle target_0200138c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,66 +42,66 @@ extern M2C_UNK target_021f149c;
 extern M2C_UNK target_021f14fc;
 extern M2C_UNK target_021f15fc;
 extern s32 target_021f05ac;
-s32 target_02012898(void *);
-void * target_01ff81fc(void *);
-void * target_02005b54(void *);
-void * target_02008c44(void *);
-void * target_02011758(void *);
+s32 DestructWidget_02012898(void *);
+void * DestructImageBuffer(void *);
+void * InitSoundHandle(void *);
+void * DestructImageBufferC(void *);
+void * ConstructWidgetList_02011758(void *);
 void * target_021de4e0(void *, M2C_UNK *);
-void * target_021e8080(void *);
-void target_01ff81c4(void *);
-void target_0200138c(void *);
-void target_02008c18(void *);
-void target_020b5f70(void *, s32, s32, void *, void *);
+void * ConstructSceneBase_021e8080(void *);
+void ConstructImageBuffer(void *);
+void ConstructResourceHandle(void *);
+void ConstructSceneControlBase(void *);
+void ConstructArrayElements(void *, s32, s32, void *, void *);
 
-void * ov024_021e80a8_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0) {
-    target_0200138c(((void *)arg0) + 0x46308);
+void * ConstructMicrogameSceneDerived(void *arg0) {
+    ConstructResourceHandle(((void *)arg0) + 0x46308);
     target_021de4e0(arg0, &target_021f05ac);
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021f149c;
     M2C_FIELD(arg0, M2C_UNK **, 0x46308) = &target_021f15fc;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021f14fc;
-    target_01ff81c4(((void *)arg0) + 0x4232C);
-    target_020b5f70(((void *)arg0) + 0x42354, 0x33, 0x14, target_02008c18, target_02008c44);
-    target_020b5f70(((void *)arg0) + 0x42750, 0x27, 0x14, target_02008c18, target_02008c44);
-    target_020b5f70(((void *)arg0) + 0x42A5C, 8, 0x14, target_02008c18, target_02008c44);
-    target_020b5f70(((void *)arg0) + 0x42AFC, 9, 0x14, target_02008c18, target_02008c44);
-    target_020b5f70(((void *)arg0) + 0x42BB0, 2, 0x14, target_02008c18, target_02008c44);
-    target_020b5f70(((void *)arg0) + 0x42BD8, 8, 0x14, target_02008c18, target_02008c44);
-    target_020b5f70(((void *)arg0) + 0x42C78, 2, 0x14, target_02008c18, target_02008c44);
-    target_020b5f70(((void *)arg0) + 0x42CA0, 8, 0x14, target_02008c18, target_02008c44);
-    target_02008c18(((void *)arg0) + 0x42D40);
-    target_02008c18(((void *)arg0) + 0x42D54);
-    target_020b5f70(((void *)arg0) + 0x42D68, 3, 0x170, target_02011758, target_02012898);
-    target_02011758(((void *)arg0) + 0x431B8);
-    target_020b5f70(((void *)arg0) + 0x43328, 2, 0x170, target_02011758, target_02012898);
-    target_02011758(((void *)arg0) + 0x43608);
-    target_02011758(((void *)arg0) + 0x43778);
-    target_020b5f70(((void *)arg0) + 0x438E8, 4, 0x170, target_02011758, target_02012898);
-    target_02011758(((void *)arg0) + 0x43EA8);
-    target_02011758(((void *)arg0) + 0x44018);
-    target_020b5f70(((void *)arg0) + 0x44188, 2, 0x170, target_02011758, target_02012898);
-    target_02011758(((void *)arg0) + 0x44468);
-    target_02011758(((void *)arg0) + 0x445D8);
-    target_020b5f70(((void *)arg0) + 0x44768, 7, 0x28, target_01ff81c4, target_01ff81fc);
-    target_02008c18(((void *)arg0) + 0x44880);
-    target_020b5f70(((void *)arg0) + 0x44894, 0xD, 0x14, target_02008c18, target_02008c44);
-    target_02011758(((void *)arg0) + 0x44998);
-    target_02011758(((void *)arg0) + 0x44B08);
-    target_02011758(((void *)arg0) + 0x44C78);
-    target_02011758(((void *)arg0) + 0x44DE8);
-    target_020b5f70(((void *)arg0) + 0x44F58, 2, 0x170, target_02011758, target_02012898);
-    target_02011758(((void *)arg0) + 0x45238);
-    target_02011758(((void *)arg0) + 0x453A8);
-    target_020b5f70(((void *)arg0) + 0x45518, 2, 0x170, target_02011758, target_02012898);
-    target_02011758(((void *)arg0) + 0x457F8);
-    target_02011758(((void *)arg0) + 0x45968);
-    target_021e8080(((void *)arg0) + 0x45AD8);
-    target_02011758(((void *)arg0) + 0x45BCC);
-    target_02011758(((void *)arg0) + 0x45D3C);
-    target_02011758(((void *)arg0) + 0x45EAC);
-    target_02011758(((void *)arg0) + 0x4601C);
-    target_02011758(((void *)arg0) + 0x4618C);
-    target_02005b54(((void *)arg0) + 0x462FC);
+    ConstructImageBuffer(((void *)arg0) + 0x4232C);
+    ConstructArrayElements(((void *)arg0) + 0x42354, 0x33, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructArrayElements(((void *)arg0) + 0x42750, 0x27, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructArrayElements(((void *)arg0) + 0x42A5C, 8, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructArrayElements(((void *)arg0) + 0x42AFC, 9, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructArrayElements(((void *)arg0) + 0x42BB0, 2, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructArrayElements(((void *)arg0) + 0x42BD8, 8, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructArrayElements(((void *)arg0) + 0x42C78, 2, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructArrayElements(((void *)arg0) + 0x42CA0, 8, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructSceneControlBase(((void *)arg0) + 0x42D40);
+    ConstructSceneControlBase(((void *)arg0) + 0x42D54);
+    ConstructArrayElements(((void *)arg0) + 0x42D68, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x431B8);
+    ConstructArrayElements(((void *)arg0) + 0x43328, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x43608);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x43778);
+    ConstructArrayElements(((void *)arg0) + 0x438E8, 4, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x43EA8);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x44018);
+    ConstructArrayElements(((void *)arg0) + 0x44188, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x44468);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x445D8);
+    ConstructArrayElements(((void *)arg0) + 0x44768, 7, 0x28, ConstructImageBuffer, DestructImageBuffer);
+    ConstructSceneControlBase(((void *)arg0) + 0x44880);
+    ConstructArrayElements(((void *)arg0) + 0x44894, 0xD, 0x14, ConstructSceneControlBase, DestructImageBufferC);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x44998);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x44B08);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x44C78);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x44DE8);
+    ConstructArrayElements(((void *)arg0) + 0x44F58, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x45238);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x453A8);
+    ConstructArrayElements(((void *)arg0) + 0x45518, 2, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x457F8);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x45968);
+    ConstructSceneBase_021e8080(((void *)arg0) + 0x45AD8);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x45BCC);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x45D3C);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x45EAC);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x4601C);
+    ConstructWidgetList_02011758(((void *)arg0) + 0x4618C);
+    InitSoundHandle(((void *)arg0) + 0x462FC);
     M2C_FIELD(arg0, s32 *, 0x422EC) = 0;
     M2C_FIELD(arg0, s32 *, 0x422F0) = 0;
     M2C_FIELD(arg0, s32 *, 0x422F4) = 0;

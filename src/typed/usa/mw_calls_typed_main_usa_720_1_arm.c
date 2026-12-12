@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyMicrogameObjectNames main_02030260_usa_typed
+#define GetObjectNameString main_02031018_usa_typed
+#define IsSpritePixelHit main_02032d90_usa_typed
+#define IsObjectSlotUsed target_02030964
+#define IsSpritePixelOpaque target_02032e90
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,10 +40,10 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02030964();
-extern int target_02032e90();
+extern int IsObjectSlotUsed();
+extern int IsSpritePixelOpaque();
 
-int  main_02030260_usa_typed(int a1, int a2)
+int  CopyMicrogameObjectNames(int a1, int a2)
 {
   int i; 
   char v4; 
@@ -53,15 +60,15 @@ int  main_02030260_usa_typed(int a1, int a2)
   return 1;
 }
 
-int  main_02031018_usa_typed(int a1, int a2, int a3)
+int  GetObjectNameString(int a1, int a2, int a3)
 {
-  if ( target_02030964(a1, a2) == 0 )
+  if ( IsObjectSlotUsed(a1, a2) == 0 )
     return 0;
   *(u8 *)(a1 + 136 * a2 + 28 * a3 + 45361) = 0;
   return a1 + 45343 + 136 * a2 + 28 * a3;
 }
 
-int  main_02032d90_usa_typed(void *a1, int a2, int a3)
+int  IsSpritePixelHit(void *a1, int a2, int a3)
 {
   int v4; 
   int v5; 
@@ -84,6 +91,6 @@ int  main_02032d90_usa_typed(void *a1, int a2, int a3)
     return 0;
   if ( *((u32 *)a1 + 55) == 1 )
     return 1;
-  return target_02032e90(a1, v5, v6);
+  return IsSpritePixelOpaque(a1, v5, v6);
 }
 

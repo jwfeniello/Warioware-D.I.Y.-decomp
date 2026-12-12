@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ValidateIpAddressMask ov030_02234b8c_usa_ValidateIpAddressMask
+/* NAMES END */
 typedef unsigned char u8;
 
 extern "C" {
@@ -10,7 +13,7 @@ int target_022147d0(u8 *);
 
 // Checks the four 3-digit address octets (blank = space) against "255",
 // then the derived mask: in mode 1 its set bits must form one leading run.
-extern "C" int ov030_02234b8c_usa_ValidateIpAddressMask(void) {
+extern "C" int ValidateIpAddressMask(void) {
     u8 limit[4];
     int mode;
     u8 mask[4];

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CreateSceneResourceChild main_020021d4_usa_embedded_dispatch
+#define ConstructResourceHandle target_0200138c
+#define CreateChildSceneObject target_02002620
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,8 +61,8 @@ typedef int code(...);
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 extern u8 target_020bfdd0[];
-extern "C" void target_0200138c(...);
-extern "C" void target_02002620(...);
+extern "C" void ConstructResourceHandle(...);
+extern "C" void CreateChildSceneObject(...);
 
 
 struct DispatchSlot4 {
@@ -67,13 +72,13 @@ struct DispatchSlot4 {
     virtual void method_3();
     virtual int method_4(...);
 };
-extern "C" undefined4 * main_020021d4_usa_embedded_dispatch(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
+extern "C" undefined4 * CreateSceneResourceChild(undefined4 *param_1,undefined4 param_2,undefined4 param_3)
 
 {
   int iVar1;
   int iVar2;
   
-  target_0200138c((uint)param_1);
+  ConstructResourceHandle((uint)param_1);
   *param_1 = ((u32)target_020bfdd0);
   param_1[9] = 0;
   param_1[10] = param_2;
@@ -102,7 +107,7 @@ extern "C" undefined4 * main_020021d4_usa_embedded_dispatch(undefined4 *param_1,
   *(undefined1 *)(param_1 + 0x29) = 0;
   *(undefined1 *)((int)param_1 + 0xa5) = 0;
   int call_value_34_0 = (int)((int)param_1);
-  target_02002620(call_value_34_0, param_3);
+  CreateChildSceneObject(call_value_34_0, param_3);
   ((DispatchSlot4 *)(param_1[9]))->method_4();
   return param_1;
 }

@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShutdownSoundSystem target_0208beb4
+#define ReleaseHandle_0208c230 target_0208c230
+#define ClearWord target_0208c33c
+#define NNS_SndPlayerSetVolume target_0208c368
+#define NNS_SndPlayerSetTrackPitch target_0208c3b0
+#define NNS_SndArcPlayerSetup target_0208e894
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,16 +26,16 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0208beb4();
+ ShutdownSoundSystem();
  target_0208c14c();
  target_0208c164();
  target_0208c184();
- target_0208c230();
- target_0208c33c();
- target_0208c368();
- target_0208c3b0();
+ ReleaseHandle_0208c230();
+ ClearWord();
+ NNS_SndPlayerSetVolume();
+ NNS_SndPlayerSetTrackPitch();
  target_0208d698();
- target_0208e894();
+ NNS_SndArcPlayerSetup();
  target_0208e978();
  target_02244b80();
 extern M2C_UNK target_02251748;
@@ -40,15 +48,15 @@ void target_0223d268();
 void target_0223e064();
 
 void ov030_0223d204_usa_m2c_register(M2C_UNK arg0) {
-    target_0208c368(target_022557ac + 0x94, arg0);
+    NNS_SndPlayerSetVolume(target_022557ac + 0x94, arg0);
 }
 
 void ov030_0223d224_usa_m2c_register(M2C_UNK arg0, M2C_UNK arg1) {
-    target_0208c3b0(target_022557ac + 0x94, arg0, arg1);
+    NNS_SndPlayerSetTrackPitch(target_022557ac + 0x94, arg0, arg1);
 }
 
 void ov030_0223d248_usa_m2c_register(void) {
-    target_0208c230(target_022557ac + 0x94, 0);
+    ReleaseHandle_0208c230(target_022557ac + 0x94, 0);
 }
 
 void ov030_0223d0e4_usa_m2c_register(void) {
@@ -60,10 +68,10 @@ void ov030_0223d0e4_usa_m2c_register(void) {
 
     target_022557ac = target_022438b4(0xA0, 4);
     M2C_FIELD(target_022557ac, s32 *, 0x98) = target_02241f84(&target_02251748, &sp0, 0x20);
-    target_0208beb4();
+    ShutdownSoundSystem();
     target_0208d698(target_022557ac, M2C_FIELD(target_022557ac, s32 *, 0x98));
-    target_0208e894(0);
-    target_0208c33c(target_022557ac + 0x94);
+    NNS_SndArcPlayerSetup(0);
+    ClearWord(target_022557ac + 0x94);
     var_r7 = 0;
     var_r6 = 0x7F;
     var_r5 = 1;

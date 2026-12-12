@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CancelPendingSaveOperation target_0202c010
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -6,7 +9,7 @@ typedef unsigned int u32;
 extern "C" {
 extern u8 target_020c1bf4[];
 extern u8 target_021a2d24[];
-void target_0202c010(void *);
+void CancelPendingSaveOperation(void *);
 
 int main_0204020c_usa_Function(u8 *obj) {
   u8 *o = obj + 0x8000;
@@ -23,7 +26,7 @@ int main_0204020c_usa_Function(u8 *obj) {
   }
   if (ne)
     return 0;
-  target_0202c010(target_021a2d24);
+  CancelPendingSaveOperation(target_021a2d24);
   U32(o, 0x938) = U32(target_020c1bf4, 0x58);
   U32(o, 0x93c) = U32(target_020c1bf4, 0x5c);
   return 1;

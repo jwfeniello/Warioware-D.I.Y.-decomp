@@ -1,4 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowTransferSelectionPreview ov005_021fae40_usa_ast
+#define SetTransferSelectionPreview target_02201e48
+#define ConfigureTransferTransition target_0220276c
+#define IsCurrentEditorCellType target_02206328
+#define PlaySoundEffect target_02005ba4
+#define SetWidgetSpritePriority target_0200a90c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define ClampInt_021f384c target_021f384c
+#define StartTransferPromptAnimation target_02202800
+#define ConfigureTransferSceneLayers target_021fa5b0
+#define IsTransferEntryIdMismatched target_021fb094
+#define IsTransferStateActive target_021fbc44
+#define IsTransferIdleFlagClear target_0220286c
+#define SetControlVisibility target_0200ea20
+#define ChangeTransferPanel target_021fbe44
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,28 +54,28 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_02005ba4();
-M2C_UNK target_0200a90c();
-M2C_UNK target_0200aa2c();
-M2C_UNK target_021f384c();
-M2C_UNK target_02201e48();
-M2C_UNK target_0220276c();
-M2C_UNK target_02202800();
+M2C_UNK PlaySoundEffect();
+M2C_UNK SetWidgetSpritePriority();
+M2C_UNK SetSpriteAnimationIndex();
+M2C_UNK ClampInt_021f384c();
+M2C_UNK SetTransferSelectionPreview();
+M2C_UNK ConfigureTransferTransition();
+M2C_UNK StartTransferPromptAnimation();
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c94f4;
 extern M2C_UNK target_02203c80;
 extern M2C_UNK target_02205fa0;
-extern M2C_UNK target_02206328;
-extern s32 target_021fa5b0();
-extern s32 target_021fb094();
-s32 target_021fbc44();
-s32 target_0220286c();
-u32 target_0200ea20();
+extern M2C_UNK IsCurrentEditorCellType;
+extern s32 ConfigureTransferSceneLayers();
+extern s32 IsTransferEntryIdMismatched();
+s32 IsTransferStateActive();
+s32 IsTransferIdleFlagClear();
+u32 SetControlVisibility();
 void target_021fb0bc();
-void target_021fbe44();
+void ChangeTransferPanel();
 
 
-void ov005_021fae40_usa_ast(void *arg0, s32 arg1, s8 arg2, s8 arg3)
+void ShowTransferSelectionPreview(void *arg0, s32 arg1, s8 arg2, s8 arg3)
 {
   u8 *new_var;
   new_var = (u8 *) arg0;
@@ -78,8 +95,8 @@ void ov005_021fae40_usa_ast(void *arg0, s32 arg1, s8 arg2, s8 arg3)
   *((Copy2 *) (new_var + 0x2600)) = *((const Copy2 *) (((u8 *) (&target_020bfc00)) + 0x0));
   if ((*((u8 *) (new_var + 0x2620))) == 0)
   {
-    target_0220276c(arg0, *((const Copy2 *) (((u8 *) (&target_02206328)) + 0x0)), 0, 1, 0);
-    target_02201e48(arg0, 0, 0, 0);
+    ConfigureTransferTransition(arg0, *((const Copy2 *) (((u8 *) (&IsCurrentEditorCellType)) + 0x0)), 0, 1, 0);
+    SetTransferSelectionPreview(arg0, 0, 0, 0);
   }
   else
   {

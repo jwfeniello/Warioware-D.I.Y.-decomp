@@ -1,20 +1,26 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CommitSceneProgress ov020_021e40cc_usa_CommitSceneProgress
+#define PlaySoundEffectAlt target_02005bb0
+#define SetSceneDirtyFlag target_020022b0
+#define CommitSaveWithWorkerSync target_0202c25c
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern int target_021a2c38, target_021a2c78;
 extern u8 target_021a2b3c[], target_021a57a6[], target_021a2d24[];
-void target_020022b0(u8 *), target_02005bb0(u8 *, int), target_0202c25c(u8 *);
+void SetSceneDirtyFlag(u8 *), PlaySoundEffectAlt(u8 *, int), CommitSaveWithWorkerSync(u8 *);
 struct SaveFlags {
   u8 pad[0xb08];
   u8 dirty;
 };
 extern SaveFlags target_021cad24;
 }
-extern "C" void ov020_021e40cc_usa_CommitSceneProgress(u8 *self) {
-  target_020022b0(*(u8 **)(self + 0x10));
+extern "C" void CommitSceneProgress(u8 *self) {
+  SetSceneDirtyFlag(*(u8 **)(self + 0x10));
   target_021a2b3c[5] |= 64;
-  target_02005bb0(self + 0x411c8, 0);
-  target_02005bb0(self + 0x411d0, 0);
-  target_02005bb0(self + 0x411c0, 0);
+  PlaySoundEffectAlt(self + 0x411c8, 0);
+  PlaySoundEffectAlt(self + 0x411d0, 0);
+  PlaySoundEffectAlt(self + 0x411c0, 0);
   int mode = target_021a2c38;
   if (mode == 2) {
     int index;
@@ -28,5 +34,5 @@ extern "C" void ov020_021e40cc_usa_CommitSceneProgress(u8 *self) {
   } else if (mode == 10)
     target_021a57a6[target_021a2c78] = 2;
   if (mode != 10 && target_021cad24.dirty)
-    target_0202c25c(target_021a2d24);
+    CommitSaveWithWorkerSync(target_021a2d24);
 }

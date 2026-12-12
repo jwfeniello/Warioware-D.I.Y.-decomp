@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define QueueTransferWorkerCommands ov005_021f25d8_usa_pair_copy
+#define GetTransferContext_020263b8 target_020263b8
+#define GetCappedSceneCounter target_021f08d0
+#define Call_QueueWorkerCommand1 target_02026814
+#define Call_QueueWorkerCommand2 target_0202682c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -34,38 +41,38 @@ struct Data_func_ov005_021f25d8_arg0 {
     u32 field_2588;
     u32 field_258c;
 };
-M2C_UNK * target_020263b8(void);
+M2C_UNK * GetTransferContext_020263b8(void);
 extern M2C_UNK target_02203b08;
 extern M2C_UNK target_02204fa0;
 extern s32 target_02203b80;
 extern void *target_021a2b90;
-s32 target_02026814(u32 *, M2C_UNK *, void *, s32, u8 *);
-s32 target_0202682c(u32 *, M2C_UNK *, s32, void *, s32);
-u32 target_021f08d0(s32);
+s32 Call_QueueWorkerCommand1(u32 *, M2C_UNK *, void *, s32, u8 *);
+s32 Call_QueueWorkerCommand2(u32 *, M2C_UNK *, s32, void *, s32);
+u32 GetCappedSceneCounter(s32);
 
-void ov005_021f25d8_usa_pair_copy(struct Data_func_ov005_021f25d8_arg0 *arg0) {
+void QueueTransferWorkerCommands(struct Data_func_ov005_021f25d8_arg0 *arg0) {
     s32 outgoing_0;
     volatile void *temp_r4;
     s32 *temp_r5;
     void *temp_r6;
     void *temp_r8;
 
-    target_020263b8();
+    GetTransferContext_020263b8();
     M2C_FIELD(target_021a2b90, s8 *, 0x1D58) = 1;
-    temp_r5 = target_020263b8();
+    temp_r5 = GetTransferContext_020263b8();
     temp_r4 = target_021a2b90;
     temp_r6 = ((void *)temp_r4) + 0x1D74;
-    M2C_FIELD(temp_r6, u32 *, 8) = target_021f08d0((s32) arg0);
+    M2C_FIELD(temp_r6, u32 *, 8) = GetCappedSceneCounter((s32) arg0);
     M2C_FIELD(target_021a2b90, M2C_UNK **, 0x8C0) = &target_02203b08;
     M2C_FIELD(target_021a2b90, s32 *, 0x8C4) = 0;
     temp_r8 = target_021a2b90;
-    M2C_FIELD(temp_r8, s8 *, 0x8C8) = (s8) target_021f08d0((s32) arg0);
+    M2C_FIELD(temp_r8, s8 *, 0x8C8) = (s8) GetCappedSceneCounter((s32) arg0);
     if (M2C_FIELD(temp_r4, u8 *, 0x1D74) != 0) {
         outgoing_0 = 1;
-        target_0202682c((u32 *) temp_r5, &target_02203b80, M2C_FIELD(temp_r6, s32 *, 4), target_021a2b90 + 0x8C0, outgoing_0);
+        Call_QueueWorkerCommand2((u32 *) temp_r5, &target_02203b80, M2C_FIELD(temp_r6, s32 *, 4), target_021a2b90 + 0x8C0, outgoing_0);
     } else {
         outgoing_0 = ((void *)temp_r6) + 4;
-        target_02026814((u32 *) temp_r5, &target_02203b80, target_021a2b90 + 0x8C0, 1, (u8 *) outgoing_0);
+        Call_QueueWorkerCommand1((u32 *) temp_r5, &target_02203b80, target_021a2b90 + 0x8C0, 1, (u8 *) outgoing_0);
     }
     {
         typedef struct { u32 x; u32 y; } Pair;

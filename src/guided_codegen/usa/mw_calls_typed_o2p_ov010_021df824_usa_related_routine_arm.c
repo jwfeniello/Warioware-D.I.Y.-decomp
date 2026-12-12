@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SlideControlBackward ov010_021df824_usa_related_routine
+#define SetControlVisibility target_0200ea20_a2
+#define StartWidgetMotionDefault target_0200d75c_a6
+#define PlaySoundEffect target_02005ba4_a0
+#define SetSpriteAnimationIndex target_0200aa2c_a2
+#define UpdateAnimationTimer target_0200d814_a1
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,7 +68,7 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
     u32 field_1c;
     u8 padding_20[12];
@@ -68,11 +76,11 @@ struct Data_func_0200aa2c_arg0 {
     u8 padding_30[72];
     s16 field_78;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u8 padding_0[36];
     u32 field_24;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
@@ -90,36 +98,36 @@ struct Data_func_ov010_021df720_arg1 {
     u8 padding_0[44];
     u8 field_2c;
 };
-extern void target_02005ba4_a0();
-extern void target_0200aa2c_a2(struct Data_func_0200aa2c_arg0 *, s16);
-extern void target_0200d75c_a6(void *, u16, s16, s16, s16, u8);
-extern void target_0200d814_a1(struct Data_func_0200d814_arg0 *);
-extern void target_0200ea20_a2(struct Data_func_0200ea20_arg0 *, s32);
+extern void PlaySoundEffect();
+extern void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+extern void StartWidgetMotionDefault(void *, u16, s16, s16, s16, u8);
+extern void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+extern void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
 
-void ov010_021df824_usa_related_routine(struct Data_func_ov010_021df720_arg0 *arg0,struct Data_func_ov010_021df720_arg1 *arg1)
+void SlideControlBackward(struct Data_func_ov010_021df720_arg0 *arg0,struct Data_func_ov010_021df720_arg1 *arg1)
 
 {
   uint uVar1;
   
-  target_0200d814_a1((struct Data_func_0200d814_arg0 *)(arg1->padding_0 + 0x24));
-  target_0200d75c_a6(arg1->padding_0 + 0x24,0,0x21,0,0,'\0');
-  target_0200d75c_a6(arg1->padding_0 + 0x24,8,0x20,0,0,'\0');
+  UpdateAnimationTimer((struct Data_UpdateAnimationTimer_arg0 *)(arg1->padding_0 + 0x24));
+  StartWidgetMotionDefault(arg1->padding_0 + 0x24,0,0x21,0,0,'\0');
+  StartWidgetMotionDefault(arg1->padding_0 + 0x24,8,0x20,0,0,'\0');
   arg1->field_2c = arg1->field_2c & ~0x2u;
   uVar1 = arg0->field_27310 - 1;
   arg0->field_27310 = uVar1;
   if (!((int)uVar1 > 0)) {
-    target_0200ea20_a2((struct Data_func_0200ea20_arg0 *)(arg0->padding_0 + 0x26f54),0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *)(arg0->padding_0 + 0x26f54),0);
     arg0->field_27310 = 0;
   }
   else {
-    target_0200ea20_a2((struct Data_func_0200ea20_arg0 *)(arg0->padding_0 + 0x26f54),1);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *)(arg0->padding_0 + 0x26f54),1);
   }
-  target_0200ea20_a2((struct Data_func_0200ea20_arg0 *)(arg0->padding_0 + 0x270c4),1);
-  target_0200aa2c_a2((struct Data_func_0200aa2c_arg0 *)(((u8 *)(arg0->padding_0) + 0x26eac)),
+  SetControlVisibility((struct Data_SetControlVisibility_arg0 *)(arg0->padding_0 + 0x270c4),1);
+  SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *)(((u8 *)(arg0->padding_0) + 0x26eac)),
                 (short)((arg0->field_27310 + 0xa8) * 0x10000 >> 0x10));
   arg0->field_2731c = arg0->field_27318;
   arg0->field_27320 = arg0->field_27310 * -0x100;
   arg0->field_27324 = 0x10;
-  target_02005ba4_a0(((u8 *)(arg0) + 0x120), 5, ((u8 *)(arg0) + 0x27000), 16);
+  PlaySoundEffect(((u8 *)(arg0) + 0x120), 5, ((u8 *)(arg0) + 0x27000), 16);
   return;
 }

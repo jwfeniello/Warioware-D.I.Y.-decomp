@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NNS_FndDestroyExpHeap target_02087ebc
+#define EnableIrqMask target_0209281c
+#define HaltForever target_02094ec0
+#define NNS_FndAllocFromExpHeapEx target_02087ec8
+#define DisableIrqMask target_0209284c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,15 +25,15 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02087ebc();
- target_0209281c();
- target_02094ec0();
+ NNS_FndDestroyExpHeap();
+ EnableIrqMask();
+ HaltForever();
  target_022438d8();
  target_02244c28();
 extern s32 target_022557e8;
 extern void *target_022557e0;
-s32 target_02087ec8();
-s32 target_0209284c();
+s32 NNS_FndAllocFromExpHeapEx();
+s32 DisableIrqMask();
 void * target_022438b4();
 
 void ov030_02242820_usa_m2c(s32 arg0) {
@@ -52,7 +59,7 @@ void ov030_022429a8_usa_m2c(void) {
 }
 
 void ov030_02243844_usa_m2c(void) {
-    target_02087ebc(target_022557e8);
+    NNS_FndDestroyExpHeap(target_022557e8);
     target_022557e8 = 0;
 }
 
@@ -60,12 +67,12 @@ s32 ov030_02243868_usa_m2c(M2C_UNK arg0, M2C_UNK arg1) {
     s32 temp_r0;
     s32 temp_r5;
 
-    temp_r5 = target_0209284c(1);
-    temp_r0 = target_02087ec8(target_022557e8, arg0, arg1);
+    temp_r5 = DisableIrqMask(1);
+    temp_r0 = NNS_FndAllocFromExpHeapEx(target_022557e8, arg0, arg1);
     if (temp_r0 == 0) {
-        target_02094ec0();
+        HaltForever();
     }
-    target_0209281c(temp_r5);
+    EnableIrqMask(temp_r5);
     return temp_r0;
 }
 

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetChannelPeers main_0201f644_usa_typed
+#define RequestChannelStateWithTouch target_0201f840
+#define ResetChannelFlags target_0201ea30
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,20 +38,20 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0201f840();
-extern void target_0201ea30();
+extern int RequestChannelStateWithTouch();
+extern void ResetChannelFlags();
 
-void  main_0201f644_usa_typed(void *a1)
+void  ResetChannelPeers(void *a1)
 {
   unsigned int i; 
   unsigned int v3; 
 
-  target_0201ea30(a1);
+  ResetChannelFlags(a1);
   for ( i = 0; i < 6; ++i )
   {
     v3 = i + *((u32 *)a1 + 1821);
     *(u8 *)(v3 + 8) = -1;
   }
-  target_0201f840(a1);
+  RequestChannelStateWithTouch(a1);
 }
 

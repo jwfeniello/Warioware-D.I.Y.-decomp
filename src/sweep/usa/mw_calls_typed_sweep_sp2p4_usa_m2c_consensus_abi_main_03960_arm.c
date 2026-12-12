@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CountIrqListEntries main_02096898_usa_m2c_consensus_abi_sweep_sp2p4_natural
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,15 +36,15 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK *target_021d4a20;
-s32 target_02094b6c(void);
-s32 target_02094b80(s32);
+s32 DisableIrq(void);
+s32 SetIrqDisableBit(s32);
 
-s32 main_02096898_usa_m2c_consensus_abi_sweep_sp2p4_natural(void) {
+s32 CountIrqListEntries(void) {
     M2C_UNK *var_r1;
     s32 temp_r0;
     s32 var_r4;
 
-    temp_r0 = target_02094b6c();
+    temp_r0 = DisableIrq();
     var_r4 = 0;
     var_r1 = target_021d4a20;
     if (var_r1 != NULL) {
@@ -48,7 +53,7 @@ s32 main_02096898_usa_m2c_consensus_abi_sweep_sp2p4_natural(void) {
             var_r4 += 1;
         } while (var_r1 != NULL);
     }
-    target_02094b80(temp_r0);
+    SetIrqDisableBit(temp_r0);
     return var_r4;
 }
 

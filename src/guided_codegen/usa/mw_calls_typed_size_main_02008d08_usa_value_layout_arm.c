@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AllocateTileBuffer main_02008d08_usa_value_layout
+#define AllocWithFlags target_02002730
+#define ReleaseTileBuffer target_02008dec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,13 +35,13 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-u32 * target_02002730();
-void target_02008dec();
+u32 * AllocWithFlags();
+void ReleaseTileBuffer();
 
-void main_02008d08_usa_value_layout(void *arg0, u32 arg1) {
+void AllocateTileBuffer(void *arg0, u32 arg1) {
     s32 var_r3;
 
-    target_02008dec();
+    ReleaseTileBuffer();
     switch (arg1) {
     case 6:
     default:
@@ -73,5 +78,5 @@ void main_02008d08_usa_value_layout(void *arg0, u32 arg1) {
     }
     s32 first=M2C_FIELD(arg0, u16 *, 0xA)*M2C_FIELD(arg0, u16 *, 0xC); s32 area=first*var_r3;
     M2C_FIELD(arg0, s16 *, 8) = (u16) (area);
-    M2C_FIELD(arg0, u32 **, 4) = target_02002730((u32) M2C_FIELD(arg0, u16 *, 8), 0);
+    M2C_FIELD(arg0, u32 **, 4) = AllocWithFlags((u32) M2C_FIELD(arg0, u16 *, 8), 0);
 }

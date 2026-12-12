@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RenderObjectKindLabel main_0203c304_usa_Function
+#define GetObjectKindLabelText target_0203cccc
+#define ConstructImageBuffer target_01ff81c4
+#define DestructImageBuffer target_01ff81fc
+#define InitCanvasSurface target_01ff82f0
+#define DrawGlyph target_0203c3c8
+/* NAMES END */
 typedef unsigned char u8;
 
 struct Builder {
@@ -11,15 +19,15 @@ struct Decoder {
 
 extern "C" {
 extern Decoder target_021a0a38;
-u8 *target_0203cccc(void *);
-void target_01ff81c4(Builder *);
-void target_01ff81fc(Builder *);
-void target_01ff82f0(Builder *, int, int);
-void target_0203c3c8(void *, void *, int, int, void *, void *, void *, int);
+u8 *GetObjectKindLabelText(void *);
+void ConstructImageBuffer(Builder *);
+void DestructImageBuffer(Builder *);
+void InitCanvasSurface(Builder *, int, int);
+void DrawGlyph(void *, void *, int, int, void *, void *, void *, int);
 }
 
-extern "C" void main_0203c304_usa_Function(u8 *obj, int index, int mode) {
-    u8 *text = target_0203cccc(obj);
+extern "C" void RenderObjectKindLabel(u8 *obj, int index, int mode) {
+    u8 *text = GetObjectKindLabelText(obj);
     Decoder *dec = &target_021a0a38;
     for (int i = 0; i < index; i++) {
         dec->next(&text);
@@ -27,8 +35,8 @@ extern "C" void main_0203c304_usa_Function(u8 *obj, int index, int mode) {
             text++;
     }
     Builder b;
-    target_01ff81c4(&b);
-    target_01ff82f0(&b, 2, 2);
-    target_0203c3c8(obj, obj + 0x6e0 + index * 0x170, 0, mode, &b, dec, &text, 0);
-    target_01ff81fc(&b);
+    ConstructImageBuffer(&b);
+    InitCanvasSurface(&b, 2, 2);
+    DrawGlyph(obj, obj + 0x6e0 + index * 0x170, 0, mode, &b, dec, &text, 0);
+    DestructImageBuffer(&b);
 }

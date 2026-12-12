@@ -1,4 +1,96 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HideEditorHintAfterTimeout ov019_021ea9f0_usa_point_update
+#define CopyTilemapRectangle target_0200906c
+#define SetControlVisibility target_0200ea20
+#define GetAbsoluteY target_0200eeec
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define CheckFileExistsWhenIdle target_0200604c
+#define CountActiveRuleEntries_0202dde8 target_0202dde8
+#define CountActiveRuleEntries target_0202de40
+#define CountPackedEntries target_0202de9c
+#define IsObjectRuleSlotUsed target_02030a34
+#define IsEditorRuleSet target_02030ad8
+#define ClearObjectNameEntry target_02030f94
+#define CountActiveMicrogameObjects target_020313b4
+#define GetObjectAnimationByte16 target_02031458
+#define IsSceneEnabled target_02039dbc
+#define _s32_div_f target_020b3f68
+#define RuntimeU32Div target_020b4174
+#define GetMessageString target_0200c3cc
+#define SeekControlAnimationToEnd target_0200e360
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_021e389c target_021e389c
+#define ApplyMicrogameObjectVelocity target_01ffd0e0
+#define SetMicrogameObjectPosAndUpdateOthers target_01ffd8f4
+#define SubmitMicrogameObjectPosition target_01ffdcbc
+#define AdvanceSequenceCounter target_02001c50
+#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundEffect target_02005ba4
+#define PlaySoundEffectAlt target_02005bb0
+#define ApplySpriteOnce target_02005bbc
+#define StopSoundHandle_02005be0 target_02005be0
+#define FillTileRect_02008ec0 target_02008ec0
+#define SetSpriteAnimationIndex target_0200aa2c
+#define ClearFlagAndRefresh_0200d49c target_0200d49c
+#define ResetAnimationIfActive target_0200e460
+#define CloseControlIfOpen target_0200e4a4
+#define SetWidgetPosition target_0200e560
+#define SetAnimationActive target_0200ee2c
+#define SetControlPositionAndRefresh target_0200ef44
+#define UpdateEditorAnimationE8 target_02011910
+#define SetEntryAnimation target_02011960
+#define SetEntryAnimationIfChanged target_02011994
+#define InitPreviewDescriptor target_02016854
+#define UpdateEditorObjectAnimationRecord target_02032fd8
+#define DrawEditorPromptBackground target_02038ca0
+#define HideEditorPanelWithMotion target_02039864
+#define NNS_SndPlayerSetVolume target_0208c368
+#define SetEditorPanelInputDisabled target_021e31d0
+#define SelectFirstEditorTab target_021e8274
+#define ClampInt_021e93b8 target_021e93b8
+#define ClampInt_021ea514 target_021ea514
+#define ClampS16_021eb858 target_021eb858
+#define DrawSpriteLabel_021f17e0 target_021f17e0
+#define LoadEditorPanelTiles_Surface25A0 target_021f697c
+#define LoadEditorPanelTiles_Surface25C8 target_021f69e8
+#define LoadEditorPanelTiles1180 target_021f73c0
+#define LoadEditorPanelTiles1400 target_021f7418
+#define UpdateRuleTypeIconSprite target_021f7470
+#define DrawRuleTypeIconSprite target_021f750c
+#define DrawRuleSubtypeIconSprite target_021f75ac
+#define LoadEditorPanelTiles3480 target_021f7684
+#define LoadEditorPanelTiles3700 target_021f76dc
+#define LoadEditorPromptTilemap_021f7b18 target_021f7b18
+#define StartEditorObjectMotionPreview target_021f908c
+#define RefreshAnimationFrameControls target_021f9654
+#define SetEditorObjectPositionClamped target_021fb9cc
+#define UpdatePopupSideArrows target_021fc800
+#define UpdateRegionPopupButtons target_021fc8a0
+#define SnapEditorRegionToGrid target_021fd3ac
+#define RefreshEditorObjectToolbar target_021fd5b0
+#define LoadEditorRecordControls target_021fdb88
+#define OpenEditorListPanel target_021fde10
+#define LoadEditorChoiceGrid target_021fe0d0
+#define LoadEditorActionChoices target_021feafc
+#define OpenEditorChoiceGridPanel target_021ffe5c
+#define LoadEditorFramePicker target_0220044c
+#define LoadEditorOptionFields target_02200694
+#define LoadEditorObjectPosition target_022008d0
+#define ResetEditorDragCursor target_022011e0
+#define LoadEditorRegionBounds target_02201284
+#define DrawEditorRegionPreviewBox target_022018bc
+#define RefreshEditorCoordinateControls target_0220197c
+#define OpenEditorRuleValuePanel target_02201c10
+#define LoadEditorRegionMode target_02201d1c
+#define LoadEditorRecordTimeline target_02202038
+#define ConfigureSelectionPrompt_02202ad0 target_02202ad0
+#define OpenEditorObjectSlotPanel target_02202c3c
+#define PositionEditorList target_02203818
+#define PositionEditorSelectionList target_02203fc4
+#define PositionEditorPanel_022041c0 target_022041c0
+#define PositionEditorPanel_02204278 target_02204278
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,95 +121,95 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_01ffdcbc_arg0 {
+struct Data_SubmitMicrogameObjectPosition_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[60];
     u8 field_44;
     u8 field_45;
 };
-struct Data_func_02001c50_arg0 {
+struct Data_AdvanceSequenceCounter_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
 };
-struct Data_func_02005bbc_arg0 {
+struct Data_ApplySpriteOnce_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_02005be0_arg0 {
+struct Data_StopSoundHandle_02005be0_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_0200906c_arg0 {
+struct Data_CopyTilemapRectangle_arg0 {
     u8 padding_0[10];
     u16 field_a;
     u16 field_c;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[120];
     s16 field_78;
 };
-struct Data_func_0200d49c_arg0 {
+struct Data_ClearFlagAndRefresh_0200d49c_arg0 {
     u8 padding_0[8];
     u8 field_8;
 };
-struct Data_func_0200e360_arg0 {
+struct Data_SeekControlAnimationToEnd_arg0 {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_0200e460_arg0 {
+struct Data_ResetAnimationIfActive_arg0 {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_0200e4a4_arg0 {
+struct Data_CloseControlIfOpen_arg0 {
     u8 padding_0[44];
     u8 field_2c;
     u8 padding_2d[27];
     u32 field_48;
 };
-struct Data_func_0200e560_arg0 {
+struct Data_SetWidgetPosition_arg0 {
     u8 padding_0[56];
     u16 field_38;
     u16 field_3a;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[44];
     u8 field_2c;
 };
-struct Data_func_0200eeec_arg0 {
+struct Data_GetAbsoluteY_arg0 {
     u8 padding_0[22];
     s16 field_16;
     u8 padding_18[34];
     s16 field_3a;
 };
-struct Data_func_0200ef44_arg0 {
+struct Data_SetControlPositionAndRefresh_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[358];
     s16 field_16e;
 };
-struct Data_func_02011994_arg0 {
+struct Data_SetEntryAnimationIfChanged_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[358];
     s16 field_16e;
 };
-struct Data_func_02016854_arg0 {
+struct Data_InitPreviewDescriptor_arg0 {
     u8 padding_0[8];
     u16 field_8;
 };
-struct Data_func_02032fd8_arg0 {
+struct Data_UpdateEditorObjectAnimationRecord_arg0 {
     u8 padding_0[200];
     u32 field_c8;
     u8 padding_cc[20];
@@ -127,11 +219,11 @@ struct Data_func_02032fd8_arg0 {
     u8 padding_ec[12];
     u32 field_f8;
 };
-struct Data_func_02038ca0_arg0 {
+struct Data_DrawEditorPromptBackground_arg0 {
     u8 padding_0[3248];
     u8 field_cb0;
 };
-struct Data_func_02039864_arg0 {
+struct Data_HideEditorPanelWithMotion_arg0 {
     u8 padding_0[3624];
     u16 field_e28;
     s16 field_e2a;
@@ -371,102 +463,102 @@ extern M2C_UNK target_0220b5e0;
 extern s32 target_01ffe200;
 extern s32 target_021a2760;
 extern s32 target_021cb850;
-extern struct Data_func_0200906c_arg0 target_021a0b20;
-extern struct Data_func_0200906c_arg0 target_021a0b5c;
+extern struct Data_CopyTilemapRectangle_arg0 target_021a0b20;
+extern struct Data_CopyTilemapRectangle_arg0 target_021a0b5c;
 extern u64 target_020b4174_pair();
-s16 target_0200eeec(struct Data_func_0200eeec_arg0 *);
-s32 target_01ff80b4(M2C_UNK *, s32, s32);
-s32 target_0200604c(void *, s32);
-s32 target_0202dde8(s32);
-s32 target_0202de40(s32);
-s32 target_0202de9c(s32);
-s32 target_02030a34(void *, s32, s32);
-s32 target_02030ad8(s32, s32);
-s32 target_02030f94(s32, s32);
-s32 target_020313b4(s32);
-s32 target_02031458(s32, s32, s32);
-s32 target_02039dbc(void);
-s32 target_020b3f68(s32, s32);
-s32 target_020b4174(s32, s32);
-s8 * target_0200c3cc(M2C_UNK *, s32);
-u32 target_0200e360(struct Data_func_0200e360_arg0 *);
-u32 target_0202d690(s32, s32, s32);
-u32 target_021e389c(u32, u32, u32);
+s16 GetAbsoluteY(struct Data_GetAbsoluteY_arg0 *);
+s32 RandomRangeInclusive_01ff80b4(M2C_UNK *, s32, s32);
+s32 CheckFileExistsWhenIdle(void *, s32);
+s32 CountActiveRuleEntries_0202dde8(s32);
+s32 CountActiveRuleEntries(s32);
+s32 CountPackedEntries(s32);
+s32 IsObjectRuleSlotUsed(void *, s32, s32);
+s32 IsEditorRuleSet(s32, s32);
+s32 ClearObjectNameEntry(s32, s32);
+s32 CountActiveMicrogameObjects(s32);
+s32 GetObjectAnimationByte16(s32, s32, s32);
+s32 IsSceneEnabled(void);
+s32 _s32_div_f(s32, s32);
+s32 RuntimeU32Div(s32, s32);
+s8 * GetMessageString(M2C_UNK *, s32);
+u32 SeekControlAnimationToEnd(struct Data_SeekControlAnimationToEnd_arg0 *);
+u32 ReadRuleBits(s32, s32, s32);
+u32 ClampUnsigned_021e389c(u32, u32, u32);
 void target_01ffc2e4(u8 *, s32);
-void target_01ffd0e0(u8 *, s32);
-void target_01ffd8f4(void **, s32, s32, s32);
-void target_01ffdcbc(struct Data_func_01ffdcbc_arg0 *, s32, s32, s32);
-void target_02001c50(struct Data_func_02001c50_arg0 *, s32);
-void target_02005b84(void *, s32);
-void target_02005ba4(void *, s32);
-void target_02005bb0(void *, s32);
-void target_02005bbc(struct Data_func_02005bbc_arg0 *, s32);
-void target_02005be0(struct Data_func_02005be0_arg0 *, s32);
-void target_02008ec0(void *, s32, s32, u32, u32, s32);
-void target_0200906c(struct Data_func_0200906c_arg0 *, s32, s32, u32, u32, void *, s32, s32);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_0200d49c(struct Data_func_0200d49c_arg0 *);
-void target_0200e460(struct Data_func_0200e460_arg0 *);
-void target_0200e4a4(struct Data_func_0200e4a4_arg0 *);
-void target_0200e560(struct Data_func_0200e560_arg0 *, s16, s16);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200ee2c(struct Data_func_0200ee2c_arg0 *, s32);
-void target_0200ef44(struct Data_func_0200ef44_arg0 *, s16, s16);
-void target_02011910(void *);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_02011994(struct Data_func_02011994_arg0 *, s32, s32);
-void target_02016854(struct Data_func_02016854_arg0 *, void *, s32, s16);
-void target_02032fd8(struct Data_func_02032fd8_arg0 *, s32, s32);
-void target_02038ca0(struct Data_func_02038ca0_arg0 *, void *, s32);
-void target_02039864(struct Data_func_02039864_arg0 *);
-void target_0208c368(u32 *, s8);
-void target_021e31d0(struct Data_func_ov019_021e31d0_arg0 *, s32);
-void target_021e8274(void *, void *);
-void target_021e93b8(u32 *, s32, s32);
-void target_021ea514(u32 *, s32, s32);
-void target_021eb858(s16 *, s32, s16);
-void target_021f17e0(void *, s8, struct Data_func_ov019_021f17e0_arg2 *, M2C_UNK *, s32);
-void target_021f697c(struct Data_func_ov019_021f697c_arg0 *, s32, s32, s32, s32);
-void target_021f69e8(struct Data_func_ov019_021f69e8_arg0 *, s32, s32, s32, s32);
-void target_021f73c0(struct Data_func_ov019_021f73c0_arg0 *);
-void target_021f7418(struct Data_func_ov019_021f7418_arg0 *);
-void target_021f7470(struct Data_func_ov019_021f7470_arg0 *);
-void target_021f750c(struct Data_func_ov019_021f750c_arg0 *);
-void target_021f75ac(void *);
-void target_021f7684(struct Data_func_ov019_021f7684_arg0 *);
-void target_021f76dc(struct Data_func_ov019_021f76dc_arg0 *);
-void target_021f7b18(void *, s32);
-void target_021f908c(void *);
-void target_021f9654(struct Data_func_ov019_021f9654_arg0 *);
+void ApplyMicrogameObjectVelocity(u8 *, s32);
+void SetMicrogameObjectPosAndUpdateOthers(void **, s32, s32, s32);
+void SubmitMicrogameObjectPosition(struct Data_SubmitMicrogameObjectPosition_arg0 *, s32, s32, s32);
+void AdvanceSequenceCounter(struct Data_AdvanceSequenceCounter_arg0 *, s32);
+void ApplySpriteIfEnabled(void *, s32);
+void PlaySoundEffect(void *, s32);
+void PlaySoundEffectAlt(void *, s32);
+void ApplySpriteOnce(struct Data_ApplySpriteOnce_arg0 *, s32);
+void StopSoundHandle_02005be0(struct Data_StopSoundHandle_02005be0_arg0 *, s32);
+void FillTileRect_02008ec0(void *, s32, s32, u32, u32, s32);
+void CopyTilemapRectangle(struct Data_CopyTilemapRectangle_arg0 *, s32, s32, u32, u32, void *, s32, s32);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void ClearFlagAndRefresh_0200d49c(struct Data_ClearFlagAndRefresh_0200d49c_arg0 *);
+void ResetAnimationIfActive(struct Data_ResetAnimationIfActive_arg0 *);
+void CloseControlIfOpen(struct Data_CloseControlIfOpen_arg0 *);
+void SetWidgetPosition(struct Data_SetWidgetPosition_arg0 *, s16, s16);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void SetControlPositionAndRefresh(struct Data_SetControlPositionAndRefresh_arg0 *, s16, s16);
+void UpdateEditorAnimationE8(void *);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void SetEntryAnimationIfChanged(struct Data_SetEntryAnimationIfChanged_arg0 *, s32, s32);
+void InitPreviewDescriptor(struct Data_InitPreviewDescriptor_arg0 *, void *, s32, s16);
+void UpdateEditorObjectAnimationRecord(struct Data_UpdateEditorObjectAnimationRecord_arg0 *, s32, s32);
+void DrawEditorPromptBackground(struct Data_DrawEditorPromptBackground_arg0 *, void *, s32);
+void HideEditorPanelWithMotion(struct Data_HideEditorPanelWithMotion_arg0 *);
+void NNS_SndPlayerSetVolume(u32 *, s8);
+void SetEditorPanelInputDisabled(struct Data_func_ov019_021e31d0_arg0 *, s32);
+void SelectFirstEditorTab(void *, void *);
+void ClampInt_021e93b8(u32 *, s32, s32);
+void ClampInt_021ea514(u32 *, s32, s32);
+void ClampS16_021eb858(s16 *, s32, s16);
+void DrawSpriteLabel_021f17e0(void *, s8, struct Data_func_ov019_021f17e0_arg2 *, M2C_UNK *, s32);
+void LoadEditorPanelTiles_Surface25A0(struct Data_func_ov019_021f697c_arg0 *, s32, s32, s32, s32);
+void LoadEditorPanelTiles_Surface25C8(struct Data_func_ov019_021f69e8_arg0 *, s32, s32, s32, s32);
+void LoadEditorPanelTiles1180(struct Data_func_ov019_021f73c0_arg0 *);
+void LoadEditorPanelTiles1400(struct Data_func_ov019_021f7418_arg0 *);
+void UpdateRuleTypeIconSprite(struct Data_func_ov019_021f7470_arg0 *);
+void DrawRuleTypeIconSprite(struct Data_func_ov019_021f750c_arg0 *);
+void DrawRuleSubtypeIconSprite(void *);
+void LoadEditorPanelTiles3480(struct Data_func_ov019_021f7684_arg0 *);
+void LoadEditorPanelTiles3700(struct Data_func_ov019_021f76dc_arg0 *);
+void LoadEditorPromptTilemap_021f7b18(void *, s32);
+void StartEditorObjectMotionPreview(void *);
+void RefreshAnimationFrameControls(struct Data_func_ov019_021f9654_arg0 *);
 void target_021f9724(void *);
-void target_021fb9cc(void *, s16, s16, s32);
-void target_021fc800(void *);
-void target_021fc8a0(struct Data_func_ov019_021fc8a0_arg0 *);
-void target_021fd3ac(void *);
-void target_021fd5b0(struct Data_func_ov019_021fd5b0_arg0 *, s32, s32, s32);
-void target_021fdb88(struct Data_func_ov019_021fdb88_arg0 *, s32);
-void target_021fde10(struct Data_func_ov019_021fde10_arg0 *, s32);
-void target_021fe0d0(void *, s32);
-void target_021feafc(void *, s32);
-void target_021ffe5c(void *, s32);
-void target_0220044c(void *, s32);
-void target_02200694(void *, s32);
-void target_022008d0(void *, s32);
-void target_022011e0(struct Data_func_ov019_022011e0_arg0 *, s32);
-void target_02201284(void *, s32);
-void target_022018bc(void *);
-void target_0220197c(void *, s32);
-void target_02201c10(void *, s32);
-void target_02201d1c(void *, s32);
-void target_02202038(void *, s32);
-void target_02202ad0(struct Data_func_ov019_02202ad0_arg0 *);
-void target_02202c3c(struct Data_func_ov019_02202c3c_arg0 *, s32);
-void target_02203818(void *);
-void target_02203fc4(void *);
-void target_022041c0(struct Data_func_ov019_022041c0_arg0 *);
-void target_02204278(struct Data_func_ov019_02204278_arg0 *, s32, s32);
+void SetEditorObjectPositionClamped(void *, s16, s16, s32);
+void UpdatePopupSideArrows(void *);
+void UpdateRegionPopupButtons(struct Data_func_ov019_021fc8a0_arg0 *);
+void SnapEditorRegionToGrid(void *);
+void RefreshEditorObjectToolbar(struct Data_func_ov019_021fd5b0_arg0 *, s32, s32, s32);
+void LoadEditorRecordControls(struct Data_func_ov019_021fdb88_arg0 *, s32);
+void OpenEditorListPanel(struct Data_func_ov019_021fde10_arg0 *, s32);
+void LoadEditorChoiceGrid(void *, s32);
+void LoadEditorActionChoices(void *, s32);
+void OpenEditorChoiceGridPanel(void *, s32);
+void LoadEditorFramePicker(void *, s32);
+void LoadEditorOptionFields(void *, s32);
+void LoadEditorObjectPosition(void *, s32);
+void ResetEditorDragCursor(struct Data_func_ov019_022011e0_arg0 *, s32);
+void LoadEditorRegionBounds(void *, s32);
+void DrawEditorRegionPreviewBox(void *);
+void RefreshEditorCoordinateControls(void *, s32);
+void OpenEditorRuleValuePanel(void *, s32);
+void LoadEditorRegionMode(void *, s32);
+void LoadEditorRecordTimeline(void *, s32);
+void ConfigureSelectionPrompt_02202ad0(struct Data_func_ov019_02202ad0_arg0 *);
+void OpenEditorObjectSlotPanel(struct Data_func_ov019_02202c3c_arg0 *, s32);
+void PositionEditorList(void *);
+void PositionEditorSelectionList(void *);
+void PositionEditorPanel_022041c0(struct Data_func_ov019_022041c0_arg0 *);
+void PositionEditorPanel_02204278(struct Data_func_ov019_02204278_arg0 *, s32, s32);
 
-void ov019_021ea9f0_usa_point_update(struct Data_func_ov019_021ea9f0_arg0 *arg0) {
+void HideEditorHintAfterTimeout(struct Data_func_ov019_021ea9f0_arg0 *arg0) {
     M2C_UNK outgoing_14;
     M2C_UNK outgoing_10;
     s32 outgoing_c;
@@ -480,8 +572,8 @@ void ov019_021ea9f0_usa_point_update(struct Data_func_ov019_021ea9f0_arg0 *arg0)
         outgoing_4 = &arg0->padding_0[0x124] + 0x2800;
         outgoing_8 = 0;
         outgoing_c = 0;
-        target_0200906c(&target_021a0b20, 4, 7, 0x18U, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-        target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_0[0x3E8] + 0xF400), 0);
+        CopyTilemapRectangle(&target_021a0b20, 4, 7, 0x18U, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
+        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x3E8] + 0xF400), 0);
         arg0->field_f7f4 = 0;
         {
             struct Point { s32 x, y; } point;

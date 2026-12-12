@@ -1,3 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateLidState main_020269c0_usa_UpdateLidState
+#define IsLidOrWorkerIdle target_02007558
+#define EnterLidSleep target_02026ae0
+#define WakeSubScreenFromLidClose target_02026d78
+#define HandleLidStateChange target_02026b84
+#define HandleOpenLid target_02026c6c
+#define RetryCardOperation target_020076b4
+#define ForwardLidCall_02006238 target_02006238
+#define PM_GoSleepMode target_0209bd10
+#define OS_GetTick target_02094654
+/* NAMES END */
 typedef unsigned char u8;
 struct Lid {
   int delay;
@@ -8,31 +20,31 @@ struct Lid {
 };
 extern "C" {
 extern char target_0219f920, target_020ca010;
-int target_02007558(void *), target_02026d78(Lid *);
-void target_02026b84(Lid *), target_02026ae0(Lid *), target_02026c6c(Lid *),
-    target_020076b4(void *), target_02006238(void *, int),
-    target_0209bd10(int, int, int);
-unsigned long long target_02094654();
+int IsLidOrWorkerIdle(void *), WakeSubScreenFromLidClose(Lid *);
+void HandleLidStateChange(Lid *), EnterLidSleep(Lid *), HandleOpenLid(Lid *),
+    RetryCardOperation(void *), ForwardLidCall_02006238(void *, int),
+    PM_GoSleepMode(int, int, int);
+unsigned long long OS_GetTick();
 }
 
-extern "C" void main_020269c0_usa_UpdateLidState(Lid *s) {
+extern "C" void UpdateLidState(Lid *s) {
   s->changed = 0;
   if ((*(volatile unsigned short *)0x027fffa8 & 0x8000) >> 15) {
     if (!s->state) {
       if (s->blocked || s->hold) {
         s->delay = -1;
-        target_02026b84(s);
+        HandleLidStateChange(s);
       } else
         s->delay = 1;
     } else if (s->armed && !s->blocked && s->allowSleep &&
-               target_02007558(&target_0219f920) && target_02026d78(s))
-      target_02026ae0(s);
+               IsLidOrWorkerIdle(&target_0219f920) && WakeSubScreenFromLidClose(s))
+      EnterLidSleep(s);
     if (s->delay > 0 && !--s->delay) {
-      if (s->allowSleep && target_02007558(&target_0219f920))
-        target_02026ae0(s);
+      if (s->allowSleep && IsLidOrWorkerIdle(&target_0219f920))
+        EnterLidSleep(s);
       else
         s->delay = 1;
     }
   } else
-    target_02026c6c(s);
+    HandleOpenLid(s);
 }

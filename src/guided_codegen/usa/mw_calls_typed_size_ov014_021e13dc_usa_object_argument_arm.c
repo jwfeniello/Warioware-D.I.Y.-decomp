@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenRecordPanelPrompt ov014_021e13dc_usa_object_argument
+#define GetScenePromptConfig target_0203a2dc
+#define PlaySoundEffect target_02005ba4
+#define SetSpriteAnimationIndex target_0200aa2c
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define SizePromptToText target_020388fc
+#define GetMessageString target_0200c3cc
+#define PickRandomSceneVariant_021e268c target_021e268c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,32 +47,32 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_02005ba4();
-M2C_UNK target_0200aa2c();
-M2C_UNK target_020386ec();
-M2C_UNK target_020388fc();
-M2C_UNK target_0203a2dc();
+M2C_UNK PlaySoundEffect();
+M2C_UNK SetSpriteAnimationIndex();
+M2C_UNK ConfigurePromptWindow_020386ec();
+M2C_UNK SizePromptToText();
+M2C_UNK GetScenePromptConfig();
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_0219f010;
 extern M2C_UNK target_021a2760;
 extern s32 target_021a2c24;
-s32 target_0200c3cc();
-s32 target_021e268c();
+s32 GetMessageString();
+s32 PickRandomSceneVariant_021e268c();
 
-void ov014_021e13dc_usa_object_argument(s32 arg0) {
+void OpenRecordPanelPrompt(s32 arg0) {
     extern const Copy2 target_020bfc00_a902;
-    target_020388fc(arg0, arg0 + 0x2604, target_0200c3cc(&target_021a2760, target_021e268c(arg0)), 0x280, 1, 0xB, 0xC, 0x14);
-    target_020386ec(arg0, arg0 + 0x6834, target_020bfc00_a902);
-    target_0200aa2c(arg0 + 0x68FC, 0x53);
+    SizePromptToText(arg0, arg0 + 0x2604, GetMessageString(&target_021a2760, PickRandomSceneVariant_021e268c(arg0)), 0x280, 1, 0xB, 0xC, 0x14);
+    ConfigurePromptWindow_020386ec(arg0, arg0 + 0x6834, target_020bfc00_a902);
+    SetSpriteAnimationIndex(arg0 + 0x68FC, 0x53);
     switch (target_021a2c24) {
     case 0:
     case 4:
-        target_0203a2dc(arg0 + 0x6834, 0x10);
+        GetScenePromptConfig(arg0 + 0x6834, 0x10);
         break;
     case 2:
-        target_0203a2dc(arg0 + 0x6834, 0x12);
+        GetScenePromptConfig(arg0 + 0x6834, 0x12);
         break;
     }
-    target_02005ba4(arg0 + 0x120, 0x58);
+    PlaySoundEffect(arg0 + 0x120, 0x58);
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 1;
 }

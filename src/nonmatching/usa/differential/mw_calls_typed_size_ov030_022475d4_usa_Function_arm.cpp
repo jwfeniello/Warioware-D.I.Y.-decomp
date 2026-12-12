@@ -1,3 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StringToInt target_02248ab4
+#define GetHeaderValue target_02246db0
+#define CompareHeaderToken target_02246284
+#define SaveBuffer target_02247358
+#define ResolveHostname target_02246ca0
+#define IntToString target_02248b4c
+#define FindNextHeaderLine target_02246144
+#define StringToHex target_022489cc
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -11,7 +21,7 @@ typedef int s32;
 /* Send a block; a negative result aborts, zero reconnects and retries. */
 #define SEND(data, n)                                              \
   do {                                                             \
-    int r_ = target_02247358(req, sock, &sent, (void *)(data), n); \
+    int r_ = SaveBuffer(req, sock, &sent, (void *)(data), n); \
     if (r_ < 0)                                                    \
       goto done;                                                   \
     if (r_ == 0)                                                   \
@@ -34,7 +44,7 @@ extern "C" void target_02245f6c(void);
 extern "C" u8 *target_02245f3c(void);
 extern "C" void target_02245f80(void);
 extern "C" void target_02246034(void);
-extern "C" int target_02246ca0(u8 *);
+extern "C" int ResolveHostname(u8 *);
 extern "C" int target_0207ad60(PollFd *, int, int, int);
 extern "C" int target_02247090(u8 *, int);
 extern "C" void target_022474d4(int, int *);
@@ -43,23 +53,23 @@ extern "C" int target_022470dc(u8 *, int, int, int);
 extern "C" void target_02247498(int);
 extern "C" void target_02246ff0(void);
 extern "C" int target_02247280(void *);
-extern "C" int target_02247358(u8 *, int, int *, void *, int);
+extern "C" int SaveBuffer(u8 *, int, int *, void *, int);
 extern "C" u8 *target_02245b94(void *);
 extern "C" int target_022488d4(void *);
-extern "C" int target_02248b4c(s8 *, int);
+extern "C" int IntToString(s8 *, int);
 extern "C" int target_0224893c(s8 *, int);
 extern "C" int target_022471a4(u8 *, int, void *, int, int);
 extern "C" int target_02247158(u8 *, int, void *, int, int);
 extern "C" int target_02246354(u8 *, void *, int, int);
 extern "C" int target_02247218(void *, void *, int);
-extern "C" int target_02248ab4(void *, int);
-extern "C" int target_02246144(u8 *, int, int, int *);
-extern "C" int target_02246db0(u8 *, void *, int *);
-extern "C" int target_02246284(u8 *, int, int, void *, int);
+extern "C" int StringToInt(void *, int);
+extern "C" int FindNextHeaderLine(u8 *, int, int, int *);
+extern "C" int GetHeaderValue(u8 *, void *, int *);
+extern "C" int CompareHeaderToken(u8 *, int, int, void *, int);
 extern "C" int target_0224647c(u8 *, int, int, int, int);
 extern "C" int target_02246440(u8 *, int);
 extern "C" int target_0224740c(u8 *, int);
-extern "C" int target_022489cc(void *, int);
+extern "C" int StringToHex(void *, int);
 extern "C" int target_02246454(u8 *, int, int, int);
 extern "C" void target_02246acc(u8 *);
 extern "C" void target_02247574(void);
@@ -135,7 +145,7 @@ extern "C" void ov030_022475d4_usa_Function(void) {
     resp = PTR(req, 0x30);
     if (I32(req, 4) != 0)
       goto done;
-    host = target_02246ca0(req);
+    host = ResolveHostname(req);
     {
       if (host == 0) {
         err = 4;
@@ -291,7 +301,7 @@ extern "C" void ov030_022475d4_usa_Function(void) {
         SEND(target_02251f60, 0x31);
       }
       SEND(target_02251f94, 0x10);
-      value = target_02248b4c(buf, total);
+      value = IntToString(buf, total);
       if (value != 0)
         SEND(buf, value);
       SEND(target_02251f28, 2);
@@ -403,12 +413,12 @@ extern "C" void ov030_022475d4_usa_Function(void) {
       goto done;
     if (target_02247218(target_02256294, target_02251fbc, 5) != 0 || target_02256294[8] != 0x20)
       goto done;
-    if (target_02248ab4(target_02256294 + 9, 3) < 0)
+    if (StringToInt(target_02256294 + 9, 3) < 0)
       goto done;
-    if (target_02246144(resp, 0xc, I32(resp, 0), &cookie) < 0)
+    if (FindNextHeaderLine(resp, 0xc, I32(resp, 0), &cookie) < 0)
       goto done;
     {
-      int clen = target_02246db0(resp, target_02251fc4, &value);
+      int clen = GetHeaderValue(resp, target_02251fc4, &value);
       if (clen == 0) {
         err = 0;
         goto done;
@@ -418,14 +428,14 @@ extern "C" void ov030_022475d4_usa_Function(void) {
       if (clen > 0) {
         if (!target_02246354(resp, target_02256294, value, clen))
           goto done;
-        clen = target_02248ab4(target_02256294, clen);
+        clen = StringToInt(target_02256294, clen);
         if (clen < 0)
           goto done;
         I32(req, 0x14) = clen;
       } else {
         I32(req, 0x14) = -1;
       }
-      keep = target_02246db0(resp, target_02251fd4, &value);
+      keep = GetHeaderValue(resp, target_02251fd4, &value);
       if (keep == 0)
         goto done;
       if (keep < 0) {
@@ -433,21 +443,21 @@ extern "C" void ov030_022475d4_usa_Function(void) {
         ver[0] = target_02256294[5];
         ver[1] = target_02256294[7];
         ver[2] = 0;
-        keep = target_02248ab4(ver, 2) >= 0xb;
+        keep = StringToInt(ver, 2) >= 0xb;
       } else if (keep > 0x400) {
         keep = 0;
       } else {
-        keep = target_02246284(resp, value, value + keep, target_02251fe0, 0) == 0;
+        keep = CompareHeaderToken(resp, value, value + keep, target_02251fe0, 0) == 0;
       }
       int chunked;
       {
-        int n = target_02246db0(resp, target_02251fec, &value);
+        int n = GetHeaderValue(resp, target_02251fec, &value);
         if (n == 0)
           goto done;
         if (n > 0x400)
           chunked = 0;
         else if (n > 0)
-          chunked = target_02246284(resp, value, value + n, target_02252000, 0x3b) == 0;
+          chunked = CompareHeaderToken(resp, value, value + n, target_02252000, 0x3b) == 0;
         else
           chunked = 0;
       }
@@ -492,7 +502,7 @@ extern "C" void ov030_022475d4_usa_Function(void) {
               }
               if (value == 0)
                 goto done;
-              size = target_022489cc(target_02256294, value);
+              size = StringToHex(target_02256294, value);
               if (size < 0)
                 goto done;
               break;

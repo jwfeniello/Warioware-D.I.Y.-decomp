@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallDestructorCallback main_020b5e5c_usa_m2c_stackargs_sweep_sp2p4_natural
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 
-void main_020b5e5c_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0) {
+void CallDestructorCallback(void *arg0) {
     M2C_UNK (*temp_r2)(s32, M2C_UNK);
     s32 temp_r1;
 

@@ -1,8 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectTimedEntry ov026_021ebc74_usa_SelectTimedEntry
+/* NAMES END */
 struct TimedEntry {
   int value;
   int duration;
 };
-extern "C" int ov026_021ebc74_usa_SelectTimedEntry(void *, int time,
+extern "C" int SelectTimedEntry(void *, int time,
                                                    const TimedEntry *entries,
                                                    int count, int restart) {
   int index = 0;

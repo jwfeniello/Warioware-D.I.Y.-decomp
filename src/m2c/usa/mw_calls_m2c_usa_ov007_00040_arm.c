@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ComputePlaybackTempoStep ov007_021e40bc_usa_m2c
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,9 +22,9 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
-u16 target_020b3f68();
+u16 _s32_div_f();
 
-void ov007_021e40bc_usa_m2c(void *arg0) {
+void ComputePlaybackTempoStep(void *arg0) {
     s32 temp_r0;
     s32 var_r0;
     u8 temp_r1;
@@ -31,7 +35,7 @@ void ov007_021e40bc_usa_m2c(void *arg0) {
     } else {
         var_r0 = (temp_r1 * 0xA) + 0x3C;
     }
-    temp_r0 = (s32) target_020b3f68(var_r0 << 0xC, 0x78);
+    temp_r0 = (s32) _s32_div_f(var_r0 << 0xC, 0x78);
     M2C_FIELD(arg0, s32 *, 0xAF38) = temp_r0;
     M2C_FIELD(arg0, s32 *, 0xB0A8) = temp_r0;
 }

@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplyLookupResult main_02024d68_usa_ApplyLookupResult
+#define SendPacketAndRecordResult target_02024a88
+#define SetUniqueEntry target_02024db4
+/* NAMES END */
 struct Key {
   int a, b;
 };
@@ -5,13 +10,13 @@ struct Result {
   int a, b, c;
 };
 extern "C" {
-int target_02024a88(void *, Result *, Key *);
-int target_02024db4(void *, Result *, int);
+int SendPacketAndRecordResult(void *, Result *, Key *);
+int SetUniqueEntry(void *, Result *, int);
 }
 
-extern "C" int main_02024d68_usa_ApplyLookupResult(void *s, Key key, int mode) {
+extern "C" int ApplyLookupResult(void *s, Key key, int mode) {
   Result result;
-  if (!target_02024a88(s, &result, &key))
+  if (!SendPacketAndRecordResult(s, &result, &key))
     return 2;
-  return target_02024db4(s, &result, mode);
+  return SetUniqueEntry(s, &result, mode);
 }

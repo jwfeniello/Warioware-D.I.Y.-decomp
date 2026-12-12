@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReleaseAllChannelSlots main_02019bd4_usa_ghidra
+#define ReleaseChannelSlot target_0201c6ac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,9 +55,9 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern void target_0201c6ac();
+extern void ReleaseChannelSlot();
 
-void main_02019bd4_usa_ghidra(undefined *arg0)
+void ReleaseAllChannelSlots(undefined *arg0)
 
 {
   undefined *puVar1;
@@ -63,7 +67,7 @@ void main_02019bd4_usa_ghidra(undefined *arg0)
   do {
     puVar1 = *(undefined **)(arg0 + arg1 * 4 + 0x15e0);
     if ((puVar1 != (undefined *)0x0 && puVar1 != arg0 + 0x8f4) && puVar1 != arg0 + 0x944) {
-      target_0201c6ac(arg0,arg1,0);
+      ReleaseChannelSlot(arg0,arg1,0);
     }
     arg1 = arg1 + 1;
   } while (arg1 < 0x10);

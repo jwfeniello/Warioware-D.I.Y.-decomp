@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ExecuteMicrogameRuleActions itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define _s32_div_f target_020b3f68
+#define ComputeObjectVectorLength target_01ff909c
+/* NAMES END */
 // Runs the actions of one object's rule once its conditions are met.
 //
 // Each rule has up to six decoded actions (see
@@ -27,18 +33,18 @@ enum MoveMode {
 };
 
 extern "C" {
-int target_01ff80b4(RandomState *, int, int), target_020b3f68(int, int),
-    target_0208f860(int, int), target_01ff909c(int, int);
+int RandomRangeInclusive_01ff80b4(RandomState *, int, int), _s32_div_f(int, int),
+    target_0208f860(int, int), ComputeObjectVectorLength(int, int);
 void target_01ffd5a8(MicrogameRuntime *, int, int, int, int, int, int, int),
     target_01ffd420(MicrogameRuntime *, int, int),
     target_01ffd948(MicrogameRuntime *, int);
 extern int target_020b7d28[];
 extern short target_020ba9c0[][2];
 }
-#define RandomRange target_01ff80b4            // (random, low, high), inclusive
-#define Divide target_020b3f68                 // CodeWarrior signed division
+#define RandomRange RandomRangeInclusive_01ff80b4            // (random, low, high), inclusive
+#define Divide _s32_div_f                 // CodeWarrior signed division
 #define FX_Atan2 target_0208f860               // NitroSDK: atan2(y, x) in 4.12 radians
-#define VectorLength target_01ff909c
+#define VectorLength ComputeObjectVectorLength
 #define PlaceMicrogameObjectInRegion target_01ffd5a8
 #define UpdateAttachedObjectPositions target_01ffd420
 #define StartMicrogameBoundedMotion target_01ffd948
@@ -57,7 +63,7 @@ inline int angleFromRadians(int radians) {
   return Divide(radians << 15, FX_PI);
 }
 
-extern "C" void itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions(u8 *bytes,
+extern "C" void ExecuteMicrogameRuleActions(u8 *bytes,
                                                               int objectId,
                                                               int ruleIndex) {
   MicrogameRuntime *runtime = (MicrogameRuntime *)bytes;

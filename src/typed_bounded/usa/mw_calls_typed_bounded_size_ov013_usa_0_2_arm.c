@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AreAllSoundPatternsActive ov013_021e2044_usa_typed_bounded
+#define IsSoundPatternInactive_021dff98 target_021dff98
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,16 +49,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_021dff98();
+extern int IsSoundPatternInactive_021dff98();
 extern u8 target_021cad24[];
 
-int  ov013_021e2044_usa_typed_bounded()
+int  AreAllSoundPatternsActive()
 {
   int i; 
 
   for ( i = 0; i < 24; ++i )
   {
-    if ( target_021dff98((void *)((*(u32 *)(target_021cad24 + 0xb2c)) + 256), i) != 0 )
+    if ( IsSoundPatternInactive_021dff98((void *)((*(u32 *)(target_021cad24 + 0xb2c)) + 256), i) != 0 )
       return 0;
   }
   return 1;

@@ -1,17 +1,23 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateFrameResources_021e9ae4 ov022_021e9ae4_usa_UpdateFrameResources
+#define SetFrameSpriteAnimation target_021eb0ec
+#define SetPrimarySceneFrame target_021eb180
+#define SetSecondarySceneFrame target_021eb1f8
+/* NAMES END */
 #include "src/guided_codegen/usa/ov022_animation_step.h"
 
 extern "C" {
 extern AnimationStep target_021eb88c[];
 extern AnimationStep target_021eb91c[];
-void target_021eb0ec(u8 *, int);
+void SetFrameSpriteAnimation(u8 *, int);
 }
-extern "C" void ov022_021e9ae4_usa_UpdateFrameResources(u8 *scene, int time) {
+extern "C" void UpdateFrameResources_021e9ae4(u8 *scene, int time) {
   int frame = time >> 12;
   if (frame > 15) {
     int score = *(int *)(scene + 0x411f8);
     if (score > 999)
       score = 999;
-    target_021eb0ec(scene, score);
+    SetFrameSpriteAnimation(scene, score);
   }
   int layer, image;
   if (scene[0x43fe4]) {
@@ -31,6 +37,6 @@ extern "C" void ov022_021e9ae4_usa_UpdateFrameResources(u8 *scene, int time) {
       }
     }
   }
-  target_021eb180(scene, layer);
-  target_021eb1f8(scene, image, 1, 0);
+  SetPrimarySceneFrame(scene, layer);
+  SetSecondarySceneFrame(scene, image, 1, 0);
 }

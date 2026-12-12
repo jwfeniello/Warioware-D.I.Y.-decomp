@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallWithTempHandler main_0209bb44_usa_typed_bounded_dwarf
+#define SendPxiCommandLocked target_0209b928
+#define WaitForFsSyncCompletion target_0209c420
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,18 +50,18 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0209b928();
+extern int SendPxiCommandLocked();
 extern u8 target_020c7fb4[];
-extern void target_0209c420();
+extern void WaitForFsSyncCompletion();
 
-int  main_0209bb44_usa_typed_bounded_dwarf(int a1, int a2)
+int  CallWithTempHandler(int a1, int a2)
 {
   int ( *v2)(); 
 
   v2 = (*(u32 *)target_020c7fb4);
   (*(u32 *)target_020c7fb4) = 0x0209b618u;
-  target_0209c420();
+  WaitForFsSyncCompletion();
   (*(u32 *)target_020c7fb4) = v2;
-  return target_0209b928(14, 0, 0, a1, a2);
+  return SendPxiCommandLocked(14, 0, 0, a1, a2);
 }
 

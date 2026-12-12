@@ -1,16 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopy32 target_020955c4
+#define AllocWithFlags target_02002730
+#define FreeHeapLocked target_0200274c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" {
-u8 *target_02002730(u32 size, u32 a);
-void target_0200274c(void *p);
-void target_020955c4(void *src, void *dst, u32 size, u32 x);
+u8 *AllocWithFlags(u32 size, u32 a);
+void FreeHeapLocked(void *p);
+void MemCopy32(void *src, void *dst, u32 size, u32 x);
 }
 
 extern "C" void main_02031728_usa_Function(u8 *self, u32 a1, u32 a2, u32 a3) {
-    u8 *buf = target_02002730(0x8000, 0);
+    u8 *buf = AllocWithFlags(0x8000, 0);
     u8 pos = 0;
     u32 last = a3;
     s32 i, j, k;
@@ -21,7 +26,7 @@ extern "C" void main_02031728_usa_Function(u8 *self, u32 a1, u32 a2, u32 a3) {
                 u8 n = self[0xb104 + i * 0x88];
                 u8 *slot = &row[k + 0xb11b];
                 last = *slot;
-                target_020955c4(self + 0x3104 + last * 0x80, buf + pos * 0x80,
+                MemCopy32(self + 0x3104 + last * 0x80, buf + pos * 0x80,
                                 (u32)(u16)((n + 1) * (n + 1)) << 7, last);
                 *slot = pos;
                 n = self[0xb104 + i * 0x88];
@@ -29,6 +34,6 @@ extern "C" void main_02031728_usa_Function(u8 *self, u32 a1, u32 a2, u32 a3) {
             }
         }
     }
-    target_020955c4(buf, self + 0x3104, 0x8000, last);
-    target_0200274c(buf);
+    MemCopy32(buf, self + 0x3104, 0x8000, last);
+    FreeHeapLocked(buf);
 }

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTransferMode1 ov005_021e8638_usa_angr
+#define ShowTransferChoiceMessage target_021e8788
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -42,12 +46,12 @@ typedef struct st_21e8638_0 {
 } st_21e8638_0;
 
 
-extern void target_021e8788(void *, int);
+extern void ShowTransferChoiceMessage(void *, int);
 
-void ov005_021e8638_usa_angr(st_21e8638_0 *a0, int a1)
+void SetTransferMode1(st_21e8638_0 *a0, int a1)
 {
     a0->field_25e8 = 1;
-    target_021e8788(a0, a1);
+    ShowTransferChoiceMessage(a0, a1);
     return;
 }
 

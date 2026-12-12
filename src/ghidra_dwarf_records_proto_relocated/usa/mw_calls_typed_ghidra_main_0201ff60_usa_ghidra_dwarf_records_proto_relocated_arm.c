@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleChannelReplyFlags main_0201ff60_usa_ghidra_dwarf_records_proto_relocated
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,18 +63,18 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_0201ff60_arg0 {
+struct Data_HandleChannelReplyFlags_arg0 {
     u8 padding_0[6982];
     u8 field_1b46;
     u8 field_1b47;
 };
-struct Data_func_0201ff60_arg1 {
+struct Data_HandleChannelReplyFlags_arg1 {
     u8 padding_0[2];
     u16 field_2;
 };
 
 
-void main_0201ff60_usa_ghidra_dwarf_records_proto_relocated(struct Data_func_0201ff60_arg0 *arg0,struct Data_func_0201ff60_arg1 *arg1)
+void HandleChannelReplyFlags(struct Data_HandleChannelReplyFlags_arg0 *arg0,struct Data_HandleChannelReplyFlags_arg1 *arg1)
 
 {
   ushort uVar1;

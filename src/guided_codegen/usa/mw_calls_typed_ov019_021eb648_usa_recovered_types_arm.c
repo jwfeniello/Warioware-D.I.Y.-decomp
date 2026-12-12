@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NudgeEditorObjectPositionWithDpad ov019_021eb648_usa_recovered_types
+#define ClampS16_021eb858 target_021eb858
+#define SetEditorObjectPositionClamped target_021fb9cc
+#define UpdatePopupSideArrows target_021fc800
+#define ResetEditorDragCursor target_022011e0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -81,12 +88,12 @@ struct Data_func_ov019_022011e0_arg0 {
     u8 field_3f14;
 };
 extern M2C_UNK target_020c975c;
-void target_021eb858(s16 *, s32, s16);
-void target_021fb9cc(struct Data_func_ov019_021fb9cc_arg0 *, s16, s16, s32);
-void target_021fc800(void *);
-void target_022011e0(struct Data_func_ov019_022011e0_arg0 *, s32);
+void ClampS16_021eb858(s16 *, s32, s16);
+void SetEditorObjectPositionClamped(struct Data_func_ov019_021fb9cc_arg0 *, s16, s16, s32);
+void UpdatePopupSideArrows(void *);
+void ResetEditorDragCursor(struct Data_func_ov019_022011e0_arg0 *, s32);
 
-void ov019_021eb648_usa_recovered_types(struct Data_func_ov019_021eb648_arg0 *arg0, struct Data_func_ov019_021eb648_arg1 *arg1) {
+void NudgeEditorObjectPositionWithDpad(struct Data_func_ov019_021eb648_arg0 *arg0, struct Data_func_ov019_021eb648_arg1 *arg1) {
     s32 temp_r1_2;
     s32 var_r0;
     s32 var_r0_2;
@@ -118,10 +125,10 @@ void ov019_021eb648_usa_recovered_types(struct Data_func_ov019_021eb648_arg0 *ar
         } else {
             var_r1 = 0;
         }
-        target_022011e0((struct Data_func_ov019_022011e0_arg0 *) arg0, var_r1);
+        ResetEditorDragCursor((struct Data_func_ov019_022011e0_arg0 *) arg0, var_r1);
     }
     if (((u32) (arg1->field_21 << 0x19) >> 0x1F) != 0) {
-        target_021fb9cc((struct Data_func_ov019_021fb9cc_arg0 *) arg0, arg0->field_2b82e, arg0->field_2b830, 0);
+        SetEditorObjectPositionClamped((struct Data_func_ov019_021fb9cc_arg0 *) arg0, arg0->field_2b82e, arg0->field_2b830, 0);
         return;
     }
     if (M2C_FIELD(&target_020c975c, u8 *, 0x78) != 0) {
@@ -155,9 +162,9 @@ void ov019_021eb648_usa_recovered_types(struct Data_func_ov019_021eb648_arg0 *ar
         arg0->field_2b82e = (arg0->field_2b82e + 4) & ~7;
         arg0->field_2b830 = (arg0->field_2b830 + 4) & ~7;
     }
-    target_021eb858((s16 *) (&arg0->padding_0[0x2E] + 0x2B800), -0x1FF, (s16) (0xFFFFFE01U >> 0x17));
-    target_021eb858((s16 *) (&arg0->padding_59[0x7D7] + 0x2B000), -0x1FF, (s16) (0xFFFFFE01U >> 0x17));
-    target_021fb9cc((struct Data_func_ov019_021fb9cc_arg0 *) arg0, arg0->field_2b82e, arg0->field_2b830, 1);
+    ClampS16_021eb858((s16 *) (&arg0->padding_0[0x2E] + 0x2B800), -0x1FF, (s16) (0xFFFFFE01U >> 0x17));
+    ClampS16_021eb858((s16 *) (&arg0->padding_59[0x7D7] + 0x2B000), -0x1FF, (s16) (0xFFFFFE01U >> 0x17));
+    SetEditorObjectPositionClamped((struct Data_func_ov019_021fb9cc_arg0 *) arg0, arg0->field_2b82e, arg0->field_2b830, 1);
     if (M2C_FIELD(&target_020c975c, u8 *, 0x78) != 0) {
         var_r0_3 = M2C_FIELD(&target_020c975c, s32 *, 0);
     } else {
@@ -169,5 +176,5 @@ void ov019_021eb648_usa_recovered_types(struct Data_func_ov019_021eb648_arg0 *ar
     if (((u32) (arg0->field_cb0 << 0x1F) >> 0x1F) != 0) {
         return;
     }
-    target_021fc800(arg0);
+    UpdatePopupSideArrows(arg0);
 }

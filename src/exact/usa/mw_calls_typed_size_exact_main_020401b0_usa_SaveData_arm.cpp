@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SaveData main_020401b0_usa_SaveData
+#define MemCopy32 target_020955c4
+/* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
@@ -7,10 +11,10 @@ struct Self { u8 pad[0x99e0]; u32 *buf; };
 extern "C" {
 extern u32 target_021a2d24[];
 extern u8 target_021cad24[];
-void target_020955c4(const void *src, void *dst, u32 size);
+void MemCopy32(const void *src, void *dst, u32 size);
 }
 
-extern "C" void main_020401b0_usa_SaveData(Self *self)
+extern "C" void SaveData(Self *self)
 {
     u32 *src = self->buf;
     u32 *dst = target_021a2d24;
@@ -18,5 +22,5 @@ extern "C" void main_020401b0_usa_SaveData(Self *self)
         if (*src++ != *dst++) target_021cad24[0xb08] = 1;
     }
 
-    target_020955c4(self->buf, target_021a2d24, 0x3000);
+    MemCopy32(self->buf, target_021a2d24, 0x3000);
 }

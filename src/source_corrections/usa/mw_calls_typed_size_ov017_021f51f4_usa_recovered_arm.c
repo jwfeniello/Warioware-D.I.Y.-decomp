@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WriteCanvasToEditTarget ov017_021f51f4_usa_recovered
+#define GetGraphicsEditTargetData target_021f5ec8
+#define ReadPackedTileRegion target_01ff8ab0
+#define DestructImageBuffer target_01ff81fc
+#define ConstructImageBuffer target_01ff81c4
+#define InitCanvasSurface target_01ff82f0
+#define CopySurfacePixelRegion target_01ff84c8
+#define WritePackedTileRegion target_01ff8bc4
+#define ExtractSurfacePixelMask target_01ff8d74
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,16 +47,16 @@ extern s32 target_021a2bc4;
 extern s32 target_021a2c84;
 extern s32 target_021a2c88;
 extern u32 target_021a2c94;
-s32 target_021f5ec8(u32, u32, s32);
-void * target_01ff81fc(void *);
-void target_01ff81c4(void *);
-void target_01ff82f0(void *, s32, u32);
-void target_01ff84c8(void *, s32, s32, u32, u32, void *, s32, s32);
-void target_01ff8ab0(void *, u8 *);
-void target_01ff8bc4(void *, u8 *);
-void target_01ff8d74(void *, s8 *, s32);
+s32 GetGraphicsEditTargetData(u32, u32, s32);
+void * DestructImageBuffer(void *);
+void ConstructImageBuffer(void *);
+void InitCanvasSurface(void *, s32, u32);
+void CopySurfacePixelRegion(void *, s32, s32, u32, u32, void *, s32, s32);
+void ReadPackedTileRegion(void *, u8 *);
+void WritePackedTileRegion(void *, u8 *);
+void ExtractSurfacePixelMask(void *, s8 *, s32);
 
-void ov017_021f51f4_usa_recovered(void *arg0) {
+void WriteCanvasToEditTarget(void *arg0) {
     struct { u32 words[10]; } sp38;
     struct { u32 words[10]; } sp10;
     s32 temp_r1;
@@ -53,34 +64,34 @@ void ov017_021f51f4_usa_recovered(void *arg0) {
 
     switch (target_021a2c94) {
     case 0:
-        target_01ff8ab0(arg0 + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), (u8 *) target_021f5ec8((u32) arg0, target_021a2c94, target_021a2c88));
+        ReadPackedTileRegion(arg0 + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), (u8 *) GetGraphicsEditTargetData((u32) arg0, target_021a2c94, target_021a2c88));
         return;
     case 1:
         var_r4 = 0;
         do {
-            target_01ff8ab0(arg0 + 0x1CE40 + (var_r4 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), (u8 *) target_021f5ec8((u32) arg0, target_021a2c94, var_r4));
+            ReadPackedTileRegion(arg0 + 0x1CE40 + (var_r4 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), (u8 *) GetGraphicsEditTargetData((u32) arg0, target_021a2c94, var_r4));
             var_r4 += 1;
         } while (var_r4 < 4);
         return;
     case 2:
-        target_01ff8d74(arg0 + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), (s8 *) target_021f5ec8((u32) arg0, target_021a2c94, target_021a2c88), 1);
+        ExtractSurfacePixelMask(arg0 + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), (s8 *) GetGraphicsEditTargetData((u32) arg0, target_021a2c94, target_021a2c88), 1);
         return;
     case 3:
-        target_01ff81c4(&sp38);
-        target_01ff82f0(&sp38, 0x18, 0x10U);
-        target_01ff8bc4(&sp38, (u8 *) target_021f5ec8((u32) arg0, target_021a2c94, target_021a2c88));
-        target_01ff84c8(&sp38, target_021a2bc4 * 8, target_021a2b8c * 8, target_021a2c84 * 8, target_021a2bc0 * 8, arg0 + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), 0, 0);
-        target_01ff8ab0(&sp38, (u8 *) target_021f5ec8((u32) arg0, target_021a2c94, target_021a2c88));
-        target_01ff81fc(&sp38);
+        ConstructImageBuffer(&sp38);
+        InitCanvasSurface(&sp38, 0x18, 0x10U);
+        WritePackedTileRegion(&sp38, (u8 *) GetGraphicsEditTargetData((u32) arg0, target_021a2c94, target_021a2c88));
+        CopySurfacePixelRegion(&sp38, target_021a2bc4 * 8, target_021a2b8c * 8, target_021a2c84 * 8, target_021a2bc0 * 8, arg0 + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), 0, 0);
+        ReadPackedTileRegion(&sp38, (u8 *) GetGraphicsEditTargetData((u32) arg0, target_021a2c94, target_021a2c88));
+        DestructImageBuffer(&sp38);
         return;
     case 4:
-        target_01ff81c4(&sp10);
+        ConstructImageBuffer(&sp10);
         temp_r1 = (M2C_FIELD(arg0, s32 *, 0x1CD90) + 1) * 2;
-        target_01ff82f0(&sp10, temp_r1, (u32) temp_r1);
-        target_01ff8bc4(&sp10, (u8 *) target_021f5ec8((u32) arg0, target_021a2c94, target_021a2c88));
-        target_01ff84c8(&sp10, target_021a2bc4 * 8, target_021a2b8c * 8, target_021a2c84 * 8, target_021a2bc0 * 8, arg0 + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), 0, 0);
-        target_01ff8ab0(&sp10, (u8 *) target_021f5ec8((u32) arg0, target_021a2c94, target_021a2c88));
-        target_01ff81fc(&sp10);
+        InitCanvasSurface(&sp10, temp_r1, (u32) temp_r1);
+        WritePackedTileRegion(&sp10, (u8 *) GetGraphicsEditTargetData((u32) arg0, target_021a2c94, target_021a2c88));
+        CopySurfacePixelRegion(&sp10, target_021a2bc4 * 8, target_021a2b8c * 8, target_021a2c84 * 8, target_021a2bc0 * 8, arg0 + 0x1CE40 + (target_021a2c88 << 8) + (M2C_FIELD(arg0, s32 *, 0x1DD40) << 7), 0, 0);
+        ReadPackedTileRegion(&sp10, (u8 *) GetGraphicsEditTargetData((u32) arg0, target_021a2c94, target_021a2c88));
+        DestructImageBuffer(&sp10);
         
         return;
     case 5:

@@ -1,3 +1,18 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowGraphicsEditorConfirmPrompt ov017_021e7c70_usa_ghidra_callback_args
+#define ClosePromptAndRestoreState target_021eca38
+#define GetMessageString target_0200c3cc
+#define ConfigurePromptPositions_02038a28 target_02038a28
+#define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ApplyGraphicsSelection target_021f1dd4
+#define EnableGraphicsEditorLayerFlags target_021ecac0
+#define InitTextStringBuffer target_0200c034
+#define FreeTextStringBuffer target_0200c05c
+#define SetMessageArg target_0200c250
+#define ExpandTextMarkers target_0200c084
+#define GetObjectNameString target_02031018
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -49,18 +64,18 @@ class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 
 extern "C" {
-s32 target_021f4ea4(Self *);
-void target_02037bd4(Self *, u32 *, int, int, int);
-void target_021f1dd4(Self *);
-void target_021ecac0(Self *);
-void target_021eca38(Self *);
-u8 *target_0200c3cc(void *, int);
-void target_02038a28(Self *, u8 *, u8 *, int, Key, Key, Callback);
-void target_0200c034(Text *);
-void target_0200c05c(Text *);
-void target_0200c250(Text *, int, u32);
-void target_0200c084(Text *, u8 *);
-u32 target_02031018(s32, s32, s32);
+s32 FinishGraphicsToolStep_021f4ea4(Self *);
+void ActivateButtonAndPlaySound(Self *, u32 *, int, int, int);
+void ApplyGraphicsSelection(Self *);
+void EnableGraphicsEditorLayerFlags(Self *);
+void ClosePromptAndRestoreState(Self *);
+u8 *GetMessageString(void *, int);
+void ConfigurePromptPositions_02038a28(Self *, u8 *, u8 *, int, Key, Key, Callback);
+void InitTextStringBuffer(Text *);
+void FreeTextStringBuffer(Text *);
+void SetMessageArg(Text *, int, u32);
+void ExpandTextMarkers(Text *, u8 *);
+u32 GetObjectNameString(s32, s32, s32);
 extern u8 target_021a2760[];
 extern s32 target_021a2bcc;
 extern s32 target_021a2c24;
@@ -71,46 +86,46 @@ extern u8 target_021cad24[];
 extern Table target_02202600;
 }
 
-extern "C" void ov017_021e7c70_usa_ghidra_callback_args(Self *self, u32 *arg)
+extern "C" void ShowGraphicsEditorConfirmPrompt(Self *self, u32 *arg)
 {
     Text text;
 
-    if (target_021f4ea4(self) != 0)
+    if (FinishGraphicsToolStep_021f4ea4(self) != 0)
         return;
-    target_02037bd4(self, arg, self->b1cdcf, 1, 0);
-    target_021f1dd4(self);
-    target_021f4ea4(self);
+    ActivateButtonAndPlaySound(self, arg, self->b1cdcf, 1, 0);
+    ApplyGraphicsSelection(self);
+    FinishGraphicsToolStep_021f4ea4(self);
     self->w1cd94 = 0;
     if (target_021a2c24 == 1) {
-        target_021ecac0(self);
+        EnableGraphicsEditorLayerFlags(self);
         return;
     }
     switch (target_021a2c94) {
     case 0:
-        target_02038a28(self, self->buf, target_0200c3cc(target_021a2760, 0xe0014), 0x200,
+        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(target_021a2760, 0xe0014), 0x200,
                         KeyAdj(target_02202600.k268), KeyAdj(target_02202600.k260), 0);
-        target_021eca38(self);
+        ClosePromptAndRestoreState(self);
         break;
     case 3:
     case 4:
     case 5:
-        target_02038a28(self, self->buf, target_0200c3cc(target_021a2760, 0xe0015), 0x200,
+        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(target_021a2760, 0xe0015), 0x200,
                         KeyAdj(target_02202600.k258), KeyAdj(target_02202600.k250), 0);
-        target_021eca38(self);
+        ClosePromptAndRestoreState(self);
         break;
     case 1:
-        target_0200c034(&text);
-        target_0200c250(&text, 3, target_02031018(*(s32 *)(target_021cad24 + 0xb2c), target_021a2bcc, target_021a2c8c));
-        target_0200c084(&text, target_0200c3cc(target_021a2760, 0xe001a));
-        target_02038a28(self, self->buf, text.str, 0x200,
+        InitTextStringBuffer(&text);
+        SetMessageArg(&text, 3, GetObjectNameString(*(s32 *)(target_021cad24 + 0xb2c), target_021a2bcc, target_021a2c8c));
+        ExpandTextMarkers(&text, GetMessageString(target_021a2760, 0xe001a));
+        ConfigurePromptPositions_02038a28(self, self->buf, text.str, 0x200,
                         KeyAdj(target_02202600.k4c8), KeyAdj(target_02202600.k4b8), 0);
-        target_021eca38(self);
-        target_0200c05c(&text);
+        ClosePromptAndRestoreState(self);
+        FreeTextStringBuffer(&text);
         break;
     case 2:
-        target_02038a28(self, self->buf, target_0200c3cc(target_021a2760, target_021a2c88 + 0xe0016), 0x200,
+        ConfigurePromptPositions_02038a28(self, self->buf, GetMessageString(target_021a2760, target_021a2c88 + 0xe0016), 0x200,
                         KeyAdj(target_02202600.k238), KeyAdj(target_02202600.k4a0), 0);
-        target_021eca38(self);
+        ClosePromptAndRestoreState(self);
         break;
     }
 }

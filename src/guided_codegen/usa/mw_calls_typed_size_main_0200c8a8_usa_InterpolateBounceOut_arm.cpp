@@ -1,5 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InterpolateBounceOut main_0200c8a8_usa_InterpolateBounceOut
+/* NAMES END */
 
-extern "C" int main_0200c8a8_usa_InterpolateBounceOut(int x, int start, int end,
+extern "C" int InterpolateBounceOut(int x, int start, int end,
                                                       int first, int last) {
   if (x == end)
     return last;

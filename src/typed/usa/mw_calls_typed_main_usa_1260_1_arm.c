@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsifree target_0205122c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,7 +36,7 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern void target_0205122c();
+extern void gsifree();
 
 int  main_02058930_usa_typed(void *a1, int a2)
 {
@@ -41,7 +44,7 @@ int  main_02058930_usa_typed(void *a1, int a2)
   {
     if ( *(u32 *)a2 != 0 )
     {
-      target_0205122c(*(void **)a2);
+      gsifree(*(void **)a2);
       *(u32 *)a2 = 0;
     }
     *(u32 *)(a2 + 8) = 0;

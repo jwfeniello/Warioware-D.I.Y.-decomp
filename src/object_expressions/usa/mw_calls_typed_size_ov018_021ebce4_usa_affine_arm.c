@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplyTrackInstrumentToChannel ov018_021ebce4_usa_affine
+#define NNS_SndPlayerSetVolume target_0208c368
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,16 +34,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_0208c368();
+M2C_UNK NNS_SndPlayerSetVolume();
 extern M2C_UNK target_021fb128;
 extern s32 target_021a2bac;
 extern s32 target_021a2c50;
 
-void ov018_021ebce4_usa_affine(s32 arg0, s32 arg1) {
+void ApplyTrackInstrumentToChannel(s32 arg0, s32 arg1) {
     if (arg1 != 4) {
-        target_0208c368(arg0 + 0x2348C + (arg1 * 8), ((u8 *)&target_021fb128)[M2C_FIELD(((u8 *)((target_021a2c50 + (target_021a2bac * 0x114))) + (s32)(arg1)), u8 *, 0x107)]);
+        NNS_SndPlayerSetVolume(arg0 + 0x2348C + (arg1 * 8), ((u8 *)&target_021fb128)[M2C_FIELD(((u8 *)((target_021a2c50 + (target_021a2bac * 0x114))) + (s32)(arg1)), u8 *, 0x107)]);
         return;
     }
-    target_0208c368(arg0 + 0x234AC, ((u8 *)&target_021fb128)[M2C_FIELD(((target_021a2bac * 0x114) + target_021a2c50), u8 *, 0x10B)]);
+    NNS_SndPlayerSetVolume(arg0 + 0x234AC, ((u8 *)&target_021fb128)[M2C_FIELD(((target_021a2bac * 0x114) + target_021a2c50), u8 *, 0x10B)]);
 }
 

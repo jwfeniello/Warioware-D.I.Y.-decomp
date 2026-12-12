@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LookupHashTableEntry target_0204fe2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,7 +49,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0204fe2c();
+extern int LookupHashTableEntry();
 
 int  main_02066fe0_usa_typed_bounded_names(void **a1, int a2, void **a3)
 {
@@ -56,7 +59,7 @@ int  main_02066fe0_usa_typed_bounded_names(void **a1, int a2, void **a3)
 
   v3 = *a1;
   v7[0] = a2;
-  v5 = (void *)target_0204fe2c(v3[370], (int)v7);
+  v5 = (void *)LookupHashTableEntry(v3[370], (int)v7);
   if ( a3 != 0 )
     *a3 = v5;
   return v5 != 0;

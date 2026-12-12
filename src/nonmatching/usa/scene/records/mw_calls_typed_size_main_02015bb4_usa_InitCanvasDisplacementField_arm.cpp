@@ -1,3 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitCanvasDisplacementField main_02015bb4_usa_InitCanvasDisplacementField
+#define FreeHeapLocked target_0200274c
+#define AllocWithFlags target_02002730
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define HwDivide64ThenConvert target_0208f6d8
+#define MemCopy32 target_020955c4
+#define MemFill32 target_02095568
+#define NextMicrogameRandomValue target_01ff8024
+#define LoadFile target_02001304
+/* NAMES END */
 struct Effect {
   int unknown;
   void *data;
@@ -9,38 +20,38 @@ struct Effect {
   int reserved, mode;
 };
 extern "C" {
-void target_0200274c(void *);
-void *target_02002730(int, int);
-void target_020955c4(void *, void *, int);
-void *target_02001304(int, int);
+void FreeHeapLocked(void *);
+void *AllocWithFlags(int, int);
+void MemCopy32(void *, void *, int);
+void *LoadFile(int, int);
 }
 struct Vector {
   short x, y;
 };
 extern "C" {
-void target_02095568(int, void *, int);
-int target_0208f6d8(int, int);
+void MemFill32(int, void *, int);
+int HwDivide64ThenConvert(int, int);
 extern int target_01ffe200;
-int target_01ff8024(int *);
-int target_01ff80b4(int *, int, int);
+int NextMicrogameRandomValue(int *);
+int RandomRangeInclusive_01ff80b4(int *, int, int);
 }
 
-extern "C" void main_02015bb4_usa_InitCanvasDisplacementField(Effect *s,
+extern "C" void InitCanvasDisplacementField(Effect *s,
                                                               int mode) {
   if (s->imageA) {
-    target_0200274c(s->imageA);
+    FreeHeapLocked(s->imageA);
     s->imageA = 0;
   }
   if (s->imageB) {
-    target_0200274c(s->imageB);
+    FreeHeapLocked(s->imageB);
     s->imageB = 0;
   }
   if (s->work) {
-    target_0200274c(s->work);
+    FreeHeapLocked(s->work);
     s->work = 0;
   }
   if (s->extra) {
-    target_0200274c(s->extra);
+    FreeHeapLocked(s->extra);
     s->extra = 0;
   }
   s->mode = mode;
@@ -57,11 +68,11 @@ extern "C" void main_02015bb4_usa_InitCanvasDisplacementField(Effect *s,
     a = b;
   s->y1 = a;
   s->active = 1;
-  s->imageA = target_02002730(s->size, 0);
-  target_020955c4(s->data, s->imageA, s->size);
-  s->imageB = target_02002730(s->size, 0);
-  target_02095568(0, s->imageB, s->size);
-  s->work = target_02002730((s->width / 2 + 1) * (s->height / 2 + 1) * 4, 0);
+  s->imageA = AllocWithFlags(s->size, 0);
+  MemCopy32(s->data, s->imageA, s->size);
+  s->imageB = AllocWithFlags(s->size, 0);
+  MemFill32(0, s->imageB, s->size);
+  s->work = AllocWithFlags((s->width / 2 + 1) * (s->height / 2 + 1) * 4, 0);
   int x;
   int denom;
   int vx;
@@ -75,9 +86,9 @@ extern "C" void main_02015bb4_usa_InitCanvasDisplacementField(Effect *s,
       xx = x + 1;
       yy = y + 1;
       denom = (xx * xx + yy * yy) << 12;
-      vx = target_0208f6d8(xx << 12, denom);
-      vy = target_0208f6d8(yy << 12, denom);
-      int type = target_01ff8024(&target_01ffe200) & 3;
+      vx = HwDivide64ThenConvert(xx << 12, denom);
+      vy = HwDivide64ThenConvert(yy << 12, denom);
+      int type = NextMicrogameRandomValue(&target_01ffe200) & 3;
       int hi = 16, lo = -16;
       if (type == 0) {
         hi = -8;
@@ -86,13 +97,13 @@ extern "C" void main_02015bb4_usa_InitCanvasDisplacementField(Effect *s,
         hi = 64;
         lo = 8;
       }
-      int shift = target_01ff80b4(&target_01ffe200, lo, hi);
+      int shift = RandomRangeInclusive_01ff80b4(&target_01ffe200, lo, hi);
       vx += shift;
       vy -= shift;
-      vx = ((long long)vx * target_01ff80b4(&target_01ffe200, 2048, 16384) +
+      vx = ((long long)vx * RandomRangeInclusive_01ff80b4(&target_01ffe200, 2048, 16384) +
             2048) >>
            12;
-      vy = ((long long)vy * target_01ff80b4(&target_01ffe200, 2048, 16384) +
+      vy = ((long long)vy * RandomRangeInclusive_01ff80b4(&target_01ffe200, 2048, 16384) +
             2048) >>
            12;
       ((Vector *)s->work)[index].x = vx < 0 ? -vx : vx;

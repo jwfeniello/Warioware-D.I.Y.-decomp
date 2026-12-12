@@ -1,4 +1,75 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearGlobalFlagD3AndCall ov005_022017cc_usa_mode_action
+#define HideTransferPromptControls target_020387d4
+#define IsChannelIdle target_0201dc28
+#define AllocateSceneMemory target_02027ae0
+#define FreeSceneMemory target_02027b5c
+#define UpdatePreviewWorker target_0202c054
+#define IsSaveRecordMatch target_02040094
+#define NormalizeTransferMode target_0220247c
+#define GetMessageString target_0200c3cc
+#define DestructImageBufferC target_02008c44
+#define GetChannelBuffer target_0201eb90
+#define ReleaseImageBuffer target_01ff8364
+#define LoadTwoResources target_0200136c
+#define FreeHeapLocked target_0200274c
+#define PlaySoundEffect target_02005ba4
+#define ConstructSceneControlBase target_02008c18
+#define ReleaseTileBuffer target_02008dec
+#define LoadTileResourceAt target_02008fac
+#define CopyTilemap target_02008fe0
+#define LoadScreenTilemap target_02009380
+#define SetSpriteAnimationIndex target_0200aa2c
+#define FreeResourceSlot target_0200c390
+#define EnableButtonAndRefresh target_0200e47c
+#define CloseControlIfOpen target_0200e4a4
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define SetControlPositionAndRefresh target_0200ef44
+#define MoveControlToControl target_0200ef78
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveSpriteToObjectPos target_0200f144
+#define RestartControlAnimation target_0200f274
+#define SetEntryAnimation target_02011960
+#define OpenFileOrPanic target_02018384
+#define InitDefaultChannelConfig target_0201d7d0
+#define SelectChannelTransferSize target_0201d820
+#define StoreWordPairAt4 target_0201d94c
+#define AllocChannelBuffers target_0201d954
+#define DrainChannelAndReset target_0201db08
+#define RequestChannelTransitionIfIdle target_0201dba4
+#define OpenRecordEntry target_0202bff0
+#define DestroySceneWidgetResources target_02035ad4
+#define ActivateButtonAndPlaySound target_02037bd4
+#define DrawEditorPromptBackground target_02038ca0
+#define ReleaseWidgetBuffers target_0203b2e8
+#define LayoutKeyboardTextControls target_020422a8
+#define CopyRecordPreviewTiles target_02042790
+#define SetMenuMessageTextExpanded target_02043ae4
+#define StartRecordPanelSlide target_021e2464
+#define RefreshSelectedRecordPreview target_021e2d8c
+#define FocusSelectedRecordSlot target_021e3118
+#define DrawRecordSlotEntry target_021e3244
+#define DrawTransferMessageText target_021e452c
+#define LoadObjectPreviewFrames target_021e7208
+#define DrawCreationModeBackgrounds target_021e787c
+#define RefreshCreationModeStatusDisplay target_021e7c8c
+#define UpdateObjectCapacityIndicator target_021e9488
+#define DrawTransferModeTilemap target_021fb9c4
+#define ToggleTransferPanelLayout target_021fd248
+#define ReleaseTransferLists target_021fd420
+#define ShowTransferChoiceWidgets_021fd478 target_021fd478
+#define ResetTransferWidgets4At94AC target_021fdb18
+#define SetTransferSlotEnabled target_0220185c
+#define RefreshTransferPanelEntrySprites target_02201b00
+#define SetTransferPromptEnabled target_02201bec
+#define SetTransferSelectionControlVisibility target_02201cac
+#define SetTransferSelectionPreview target_02201e48
+#define LoadTransferSelectionPreview target_02202018
+#define OpenTransferRecordEntryPreview target_022021d4
+#define SetTransferWidgetAnimations target_022025a8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,13 +127,13 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_0201dc28();
-extern s32 target_02027ae0();
-extern s32 target_02027b5c();
-extern s32 target_0202c054();
-extern s32 target_02040094();
-extern s32 target_0220247c();
-extern s8 * target_0200c3cc();
+extern s32 IsChannelIdle();
+extern s32 AllocateSceneMemory();
+extern s32 FreeSceneMemory();
+extern s32 UpdatePreviewWorker();
+extern s32 IsSaveRecordMatch();
+extern s32 NormalizeTransferMode();
+extern s8 * GetMessageString();
 extern u8 target_0219f010[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0b20[];
@@ -86,75 +157,75 @@ extern u8 target_021ea1a8[];
 extern u8 target_021ecd00[];
 extern u8 target_022055f8[];
 extern u8 target_022084dc[];
-extern void * target_02008c44();
-extern void * target_0201eb90();
-extern void target_01ff8364();
-extern void target_0200136c();
-extern void target_0200274c();
-extern void target_02005ba4();
-extern void target_02008c18();
-extern void target_02008dec();
-extern void target_02008fac();
-extern void target_02008fe0();
-extern void target_02009380();
-extern void target_0200aa2c();
-extern void target_0200c390();
-extern void target_0200e47c();
-extern void target_0200e4a4();
-extern void target_0200ea20();
-extern void target_0200ee2c();
-extern void target_0200ef44();
-extern void target_0200ef78();
-extern void target_0200f084();
-extern void target_0200f144();
-extern void target_0200f274();
-extern void target_02011960();
-extern void target_02018384();
-extern void target_0201d7d0();
-extern void target_0201d820();
-extern void target_0201d94c();
-extern void target_0201d954();
-extern void target_0201db08();
-extern void target_0201dba4();
-extern void target_0202bff0();
-extern void target_02035ad4();
-extern void target_02037bd4();
-extern void target_020387d4();
-extern void target_02038ca0();
-extern void target_0203b2e8();
-extern void target_020422a8();
-extern void target_02042790();
-extern void target_02043ae4();
-extern void target_021e2464();
-extern void target_021e2d8c();
-extern void target_021e3118();
-extern void target_021e3244();
-extern void target_021e452c();
-extern void target_021e7208();
-extern void target_021e787c();
-extern void target_021e7c8c();
+extern void * DestructImageBufferC();
+extern void * GetChannelBuffer();
+extern void ReleaseImageBuffer();
+extern void LoadTwoResources();
+extern void FreeHeapLocked();
+extern void PlaySoundEffect();
+extern void ConstructSceneControlBase();
+extern void ReleaseTileBuffer();
+extern void LoadTileResourceAt();
+extern void CopyTilemap();
+extern void LoadScreenTilemap();
+extern void SetSpriteAnimationIndex();
+extern void FreeResourceSlot();
+extern void EnableButtonAndRefresh();
+extern void CloseControlIfOpen();
+extern void SetControlVisibility();
+extern void SetAnimationActive();
+extern void SetControlPositionAndRefresh();
+extern void MoveControlToControl();
+extern void MoveWidgetToAbsolutePositionAlt();
+extern void MoveSpriteToObjectPos();
+extern void RestartControlAnimation();
+extern void SetEntryAnimation();
+extern void OpenFileOrPanic();
+extern void InitDefaultChannelConfig();
+extern void SelectChannelTransferSize();
+extern void StoreWordPairAt4();
+extern void AllocChannelBuffers();
+extern void DrainChannelAndReset();
+extern void RequestChannelTransitionIfIdle();
+extern void OpenRecordEntry();
+extern void DestroySceneWidgetResources();
+extern void ActivateButtonAndPlaySound();
+extern void HideTransferPromptControls();
+extern void DrawEditorPromptBackground();
+extern void ReleaseWidgetBuffers();
+extern void LayoutKeyboardTextControls();
+extern void CopyRecordPreviewTiles();
+extern void SetMenuMessageTextExpanded();
+extern void StartRecordPanelSlide();
+extern void RefreshSelectedRecordPreview();
+extern void FocusSelectedRecordSlot();
+extern void DrawRecordSlotEntry();
+extern void DrawTransferMessageText();
+extern void LoadObjectPreviewFrames();
+extern void DrawCreationModeBackgrounds();
+extern void RefreshCreationModeStatusDisplay();
 extern void target_021e896c();
-extern void target_021e9488();
-extern void target_021fb9c4();
-extern void target_021fd248();
-extern void target_021fd420();
-extern void target_021fd478();
-extern void target_021fdb18();
-extern void target_0220185c();
-extern void target_02201b00();
-extern void target_02201bec();
-extern void target_02201cac();
-extern void target_02201e48();
-extern void target_02202018();
-extern void target_022021d4();
-extern void target_022025a8();
+extern void UpdateObjectCapacityIndicator();
+extern void DrawTransferModeTilemap();
+extern void ToggleTransferPanelLayout();
+extern void ReleaseTransferLists();
+extern void ShowTransferChoiceWidgets_021fd478();
+extern void ResetTransferWidgets4At94AC();
+extern void SetTransferSlotEnabled();
+extern void RefreshTransferPanelEntrySprites();
+extern void SetTransferPromptEnabled();
+extern void SetTransferSelectionControlVisibility();
+extern void SetTransferSelectionPreview();
+extern void LoadTransferSelectionPreview();
+extern void OpenTransferRecordEntryPreview();
+extern void SetTransferWidgetAnimations();
 
-void ov005_022017cc_usa_mode_action(undefined * slot_0)
+void ClearGlobalFlagD3AndCall(undefined * slot_0)
 
 {
 
   
   (*(u8 *)(target_0219f010+0xd3)) = 0;
-  target_020387d4(slot_0);
+  HideTransferPromptControls(slot_0);
   return;
 }

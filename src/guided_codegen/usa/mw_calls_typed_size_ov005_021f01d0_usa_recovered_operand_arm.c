@@ -1,4 +1,85 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ValidateAndLoadTransferRecords ov005_021f01d0_usa_recovered_operand
+#define ValidateRecordChecksum target_0202d95c_a2
+#define IsValidArchiveHeader target_0202da58_a1
+#define FindTransferRecordSlot target_02202ae0_a4
+#define InitFourSlotsInvalid target_021efe84_a2
+#define ProcessTransferStateTable target_021efea0_a2
+#define GetTransferRecordDateAndApply target_02201554_a2
+#define GetTransferRecordDateAndApplyAlt target_02201664_a2
+#define GetTransferMessageBuffer target_02202524_a2
+#define ForwardConnectionCommand target_02026894_a9
+#define strcmp target_020ab570_a2
+#define DaysBetweenTransferDates target_021de5a8_a2
+#define IsTransferRecordSetEmpty target_021efa54_a0
+#define HasTransferRecordName_021efb34 target_021efb34_a1
+#define HasTransferRecordName_021efb78 target_021efb78_a1
+#define HasMatchingTransferRecord target_021efbbc_a1
+#define ProcessLastTransferEntry target_021efc68_a1
+#define GetTransferEntryCappedCounter target_021f0774_a1
+#define CanShowTransferEntry target_021f0880_a1
+#define GetActiveTransferEntry target_021f0910_a0
+#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8_a1
+#define TryOpenTransferPrompt target_022005a0_a4
+#define DisableAllTransferSlots target_0220193c_a1
+#define IsTransferWidgetInactive target_02202b90_a1
+#define ExpandTextMarkers target_0200c084_a2
+#define GetMessageString target_0200c3cc_a2
+#define GetTransferContext_020263b8 target_020263b8_a0
+#define GetTransferRecordInPair target_021ed528_a3
+#define SelectTransferDialogSprites target_021fc8ec_a2
+#define SetMessageArg target_0200c250_a3
+#define GetCappedSceneCounter target_021f08d0_a1
+#define CopyTilesWithDefault target_01ff87cc_a3
+#define SetSpriteAnimationIndex target_0200aa2c_a2
+#define SetControlVisibility target_0200ea20_a2
+#define RestartControlAnimation target_0200f274_a2
+#define Transfer_Call02022294 target_020266e4_a1
+#define Transfer_Call02022360 target_020267d0_a1
+#define ConfigurePromptActions_02038290 target_02038290_a16
+#define ConfigurePromptWindow_020386ec target_020386ec_a4
+#define MemFill32_0209561c target_0209561c_a3
+#define MemClear target_020b68d0_a2
+#define ParseTransferDate target_021de888_a4
+#define ParseTransferRecordNumber target_021dea28_a1
+#define FormatTransferNumber target_021debec_a6
+#define UpdateTransferRecordValue target_021ef72c
+#define LoadTransferScreenAssets target_021ef884_a3
+#define ParseDateAndCheckTransferRecord target_021efae8_a2
+#define ParseTransferDatesInRange target_021efc30_a2
+#define GetTransferTimeRemaining target_021efc98_a5
+#define ReadTransferDateField target_021efdc0_a5
+#define ValidateTransferRecordBuffers target_021f007c_a5
+#define DrawTransferRecordDates target_021f031c_a4
+#define DrawTransferTimeRemaining target_021f0680_a2
+#define UpdateTransferButton12Enabled target_021f1550_a2
+#define ResetTransferRecordWidgetPair target_021f15b0_a1
+#define SetTransferDialogTextForRecords target_021f15f4_a1
+#define RefreshTransferRecordList target_021f43c0_a2
+#define SetTransferBrowserControlsVisibility target_021f46a4_a1
+#define ConfigureTransferSelectionBindings target_021f9d50_a15
+#define ConfigureTransferSceneLayers target_021fa5b0_a2
+#define ShowTransferModePanelLayout target_021fa784_a2
+#define ShowTransferSelectionPreview target_021fae40_a4
+#define SetTransferPanelCallback target_021fbcd8_a4
+#define SetTransferPromptCallback target_021fc004_a4
+#define StartAlternateTransferPromptAction target_021fc350_a3
+#define SetTransferDialogText target_021fc71c_a3
+#define ShowTransferMenuPrompt target_021fcb2c_a4
+#define QueueTransferPromptCallbacks target_022007c8_a5
+#define SetTransferSlotEnabled target_0220185c_a4
+#define DrawSceneText_02201974 target_02201974_a6
+#define RefreshTransferPanelEntrySprites target_02201b00_a4
+#define SetTransferPromptEnabled target_02201bec_a3
+#define SetTransferSelectionPreview target_02201e48_a4
+#define SetTransferWidgetAnimations target_022025a8_a2
+#define ConfigureTransferTransition target_0220276c_a5
+#define StartTransferPromptAnimation target_02202800_a3
+#define LoadTransferRecordData target_02202a90_a3
+#define UpdateTransferNumberWidgets target_02202f1c_a2
+#define ShowTransferModeIndicator target_0220356c_a3
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,63 +141,63 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_01ff87cc_arg0 {
+struct Data_CopyTilesWithDefault_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
 };
-struct Data_func_0200aa2c_arg0_field1c {
+struct Data_SetSpriteAnimationIndex_arg0_field1c {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field24 {
+struct Data_SetSpriteAnimationIndex_arg0_field24 {
     u8 padding_0[4];
     u16 field_4;
 };
-struct Data_func_0200aa2c_arg0_field3c {
+struct Data_SetSpriteAnimationIndex_arg0_field3c {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54_fieldc {
+struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54 {
+struct Data_SetSpriteAnimationIndex_arg0_field54 {
     u8 padding_0[12];
-    struct Data_func_0200aa2c_arg0_field54_fieldc * field_c;
+    struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc * field_c;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
-    struct Data_func_0200aa2c_arg0_field1c * field_1c;
+    struct Data_SetSpriteAnimationIndex_arg0_field1c * field_1c;
     u8 padding_20[4];
-    struct Data_func_0200aa2c_arg0_field24 * field_24;
+    struct Data_SetSpriteAnimationIndex_arg0_field24 * field_24;
     u8 padding_28[4];
     u32 field_2c;
     u8 padding_30[12];
-    struct Data_func_0200aa2c_arg0_field3c * field_3c;
+    struct Data_SetSpriteAnimationIndex_arg0_field3c * field_3c;
     u8 padding_40[16];
     u32 field_50;
-    struct Data_func_0200aa2c_arg0_field54 * field_54;
+    struct Data_SetSpriteAnimationIndex_arg0_field54 * field_54;
     u32 field_58;
     u8 padding_5c[28];
     s16 field_78;
 };
-struct Data_func_0200c084_arg0 {
+struct Data_ExpandTextMarkers_arg0 {
     u32 field_0;
     u32 field_4;
 };
-struct Data_func_0200c3cc_result {
+struct Data_GetMessageString_result {
     u8 padding_0[1];
     s8 field_1;
     s8 field_2;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200f274_arg0 {
+struct Data_RestartControlAnimation_arg0 {
     u8 padding_0[36];
     u32 field_24;
     u32 field_28;
@@ -131,7 +212,7 @@ struct Data_func_0200f274_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_020263b8_result_field0 {
+struct Data_GetTransferContext_020263b8_result_field0 {
     u8 field_0;
     u8 field_1;
     u8 field_2;
@@ -215,7 +296,7 @@ struct Data_func_020263b8_result_field0 {
     u8 field_31f7;
     u8 field_31f8;
 };
-struct Data_func_02026894_arg0_field0 {
+struct Data_ForwardConnectionCommand_arg0_field0 {
     u8 padding_0[12672];
     u32 field_3180;
     u32 field_3184;
@@ -226,16 +307,16 @@ struct Data_func_02026894_arg0_field0 {
     u32 field_3198;
     u32 field_319c;
 };
-struct Data_func_0202d95c_arg0 {
+struct Data_ValidateRecordChecksum_arg0 {
     u16 field_0;
     u8 padding_2[14];
     u32 field_10;
 };
-struct Data_func_0202da58_arg0 {
+struct Data_IsValidArchiveHeader_arg0 {
     u16 field_0;
     u16 field_2;
 };
-struct Data_func_02038290_arg0 {
+struct Data_ConfigurePromptActions_02038290_arg0 {
     u8 padding_0[316];
     u16 field_13c;
     u16 field_13e;
@@ -276,7 +357,7 @@ struct Data_func_02038290_arg0 {
     u8 padding_6e5[367];
     u8 field_854;
 };
-struct Data_func_020386ec_arg0 {
+struct Data_ConfigurePromptWindow_020386ec_arg0 {
     u8 padding_0[316];
     u16 field_13c;
     u16 field_13e;
@@ -2090,32 +2171,32 @@ struct Data_func_ov005_021f1d2c_arg0 {
     u8 padding_28d1c[4];
     u32 field_28d20;
 };
-extern s32 * target_02202524_a2(void *, s32);
-extern s32 target_02026894_a9(struct Data_func_02026894_arg0_field0 **, M2C_UNK *, u8 *, M2C_UNK *, s32, void *, void **, s32, void *);
-extern s32 target_0202d95c_a2(struct Data_func_0202d95c_arg0 *, void *);
-extern s32 target_0202da58_a1(struct Data_func_0202da58_arg0 *);
-extern s32 target_020ab570_a2(s8 *, s8 *);
-extern s32 target_021de5a8_a2(s32, s32);
-extern s32 target_021efa54_a0(void);
-extern s32 target_021efb34_a1(s32);
-extern s32 target_021efb78_a1(void *);
-extern s32 target_021efbbc_a1(void *);
-extern s32 target_021efc68_a1(s32);
-extern s32 target_021f0774_a1(void *);
-extern s32 target_021f0880_a1(void *);
-extern s32 target_021f0910_a0(void);
-extern s32 target_021fc1d8_a1(void *);
-extern s32 target_022005a0_a4(struct Data_func_ov005_022005a0_arg0 *, s32, s32, s32);
-extern s32 target_0220193c_a1(s32);
-extern s32 target_02202ae0_a4(struct Data_func_ov005_02202ae0_arg0 *, s32, struct Data_func_ov005_02202ae0_arg2 *, u32 *);
-extern s32 target_02202b90_a1(struct Data_func_ov005_02202b90_arg0 *);
-extern s8 * target_0200c084_a2(struct Data_func_0200c084_arg0 *, s8 *);
-extern struct Data_func_0200c3cc_result * target_0200c3cc_a2(M2C_UNK *, s32);
-extern struct Data_func_020263b8_result_field0 ** target_020263b8_a0(void);
-extern struct Data_func_ov005_021ed528_result * target_021ed528_a3(void *, s32, s32);
-extern struct Data_func_ov005_021fc8ec_result * target_021fc8ec_a2(void *, u32);
-extern u32 target_0200c250_a3(u32, u32, u32);
-extern u32 target_021f08d0_a1(s32);
+extern s32 * GetTransferMessageBuffer(void *, s32);
+extern s32 ForwardConnectionCommand(struct Data_ForwardConnectionCommand_arg0_field0 **, M2C_UNK *, u8 *, M2C_UNK *, s32, void *, void **, s32, void *);
+extern s32 ValidateRecordChecksum(struct Data_ValidateRecordChecksum_arg0 *, void *);
+extern s32 IsValidArchiveHeader(struct Data_IsValidArchiveHeader_arg0 *);
+extern s32 strcmp(s8 *, s8 *);
+extern s32 DaysBetweenTransferDates(s32, s32);
+extern s32 IsTransferRecordSetEmpty(void);
+extern s32 HasTransferRecordName_021efb34(s32);
+extern s32 HasTransferRecordName_021efb78(void *);
+extern s32 HasMatchingTransferRecord(void *);
+extern s32 ProcessLastTransferEntry(s32);
+extern s32 GetTransferEntryCappedCounter(void *);
+extern s32 CanShowTransferEntry(void *);
+extern s32 GetActiveTransferEntry(void);
+extern s32 MarkTransferPromptRequestAndCheckIdle(void *);
+extern s32 TryOpenTransferPrompt(struct Data_func_ov005_022005a0_arg0 *, s32, s32, s32);
+extern s32 DisableAllTransferSlots(s32);
+extern s32 FindTransferRecordSlot(struct Data_func_ov005_02202ae0_arg0 *, s32, struct Data_func_ov005_02202ae0_arg2 *, u32 *);
+extern s32 IsTransferWidgetInactive(struct Data_func_ov005_02202b90_arg0 *);
+extern s8 * ExpandTextMarkers(struct Data_ExpandTextMarkers_arg0 *, s8 *);
+extern struct Data_GetMessageString_result * GetMessageString(M2C_UNK *, s32);
+extern struct Data_GetTransferContext_020263b8_result_field0 ** GetTransferContext_020263b8(void);
+extern struct Data_func_ov005_021ed528_result * GetTransferRecordInPair(void *, s32, s32);
+extern struct Data_func_ov005_021fc8ec_result * SelectTransferDialogSprites(void *, u32);
+extern u32 SetMessageArg(u32, u32, u32);
+extern u32 GetCappedSceneCounter(s32);
 extern u8 target_020c94f4[];
 extern u8 target_021a2760[];
 extern u8 target_021a2b80[];
@@ -2135,82 +2216,82 @@ extern u8 target_02205740[];
 extern u8 target_022057a0[];
 extern u8 target_02205fa0[];
 extern u8 target_02206330[];
-extern void target_01ff87cc_a3(struct Data_func_01ff87cc_arg0 *, s32, s32);
-extern void target_0200aa2c_a2(struct Data_func_0200aa2c_arg0 *, s16);
-extern void target_0200ea20_a2(struct Data_func_0200ea20_arg0 *, s32);
-extern void target_0200f274_a2(struct Data_func_0200f274_arg0 *, u16);
-extern void target_020266e4_a1(s32 *);
-extern void target_020267d0_a1(s32 *);
-extern void target_02038290_a16(struct Data_func_02038290_arg0 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void target_020386ec_a4(struct Data_func_020386ec_arg0 *, void *, s32, s32);
-extern void target_0209561c_a3(u32, s32, u32);
-extern void target_020b68d0_a2(s8 *, s32);
-extern void target_021de888_a4(s32 *, s32 *, s32 *, s8 *);
-extern void target_021dea28_a1(s8 *);
-extern void target_021debec_a6(s8 *, s32, u32, s32, s32, s32);
-extern void target_021ef72c();
-extern void target_021ef884_a3(struct Data_func_ov005_021ef884_arg0 *, s32, s32);
-extern void target_021efae8_a2(s32, void *);
-extern void target_021efc30_a2(s32 *, s32 *);
-extern void target_021efc98_a5(u32, s32 *, s32 *, s32 *, s32 *);
-extern void target_021efdc0_a5(u32, s32 *, s32 *, s32 *, s32 *);
-extern void target_021efe84_a2(s32, s32);
-extern void target_021efea0_a2(struct Data_func_ov005_021efea0_arg0 *, s32);
-extern void target_021f007c_a5(struct Data_func_ov005_021f007c_arg0 *, void *, u8 *, u8 *, s32);
-extern void target_021f031c_a4(struct Data_func_ov005_021f031c_arg0 *, u32, s32 *, s32);
-extern void target_021f0680_a2(struct Data_func_ov005_021f0680_arg0 *, s32 *);
-extern void target_021f1550_a2(struct Data_func_ov005_021f1550_arg0 *, s32);
-extern void target_021f15b0_a1(struct Data_func_ov005_021f15b0_arg0 *);
-extern void target_021f15f4_a1(struct Data_func_ov005_021f15f4_arg0 *);
-extern void target_021f43c0_a2(struct Data_func_ov005_021f43c0_arg0 *, s32);
-extern void target_021f46a4_a1(struct Data_func_ov005_021f46a4_arg0 *);
-extern void target_021f9d50_a15(struct Data_func_ov005_021f9d50_arg0 *, s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void target_021fa5b0_a2(struct Data_func_ov005_021fa5b0_arg0 *, s32);
-extern void target_021fa784_a2(struct Data_func_ov005_021fa784_arg0 *, u32);
-extern void target_021fae40_a4(struct Data_func_ov005_021fae40_arg0 *, s32, s8, s8);
-extern void target_021fbcd8_a4(struct Data_func_ov005_021fbcd8_arg0 *, s8, s32, s32);
-extern void target_021fc004_a4(struct Data_func_ov005_021fc004_arg0 *, s32, s32, s32);
-extern void target_021fc350_a3(struct Data_func_ov005_021fc350_arg0 *, s32, s32);
-extern void target_021fc71c_a3(struct Data_func_ov005_021fc71c_arg0 *, s8 *, s32);
-extern void target_021fcb2c_a4(struct Data_func_ov005_021fcb2c_arg0 *, s8 *, struct Data_func_ov005_021fcb2c_arg2 *, void *);
-extern void target_022007c8_a5(struct Data_func_ov005_022007c8_arg0 *, s32, s32, s32, s32);
-extern int target_02201554_a2(s32, s32);
-extern int target_02201664_a2(s32, s32);
-extern void target_0220185c_a4(s32, s32, s32, s32);
-extern void target_02201974_a6(struct Data_func_ov005_02201974_arg0 *, M2C_UNK *, s32, s32, s32, u8);
-extern void target_02201b00_a4(struct Data_func_ov005_02201b00_arg0 *, struct Data_func_ov005_02201b00_arg1 *, s32, s32);
-extern void target_02201bec_a3(struct Data_func_ov005_02201bec_arg0 *, s32, s8);
-extern void target_02201e48_a4(struct Data_func_ov005_02201e48_arg0 *, s32, s32, u32);
-extern void target_022025a8_a2(struct Data_func_ov005_022025a8_arg0 *, u32);
-extern void target_0220276c_a5(struct Data_func_ov005_0220276c_arg0 *, s32, u8, u8, s32);
-extern void target_02202800_a3(struct Data_func_ov005_02202800_arg0 *, s32, s32);
-extern void target_02202a90_a3(struct Data_func_ov005_02202a90_arg0 *, s32, s32);
-extern void target_02202f1c_a2(struct Data_func_ov005_02202f1c_arg0 *, s32);
-extern void target_0220356c_a3(struct Data_func_ov005_0220356c_arg0 *, s32, s32);
+extern void CopyTilesWithDefault(struct Data_CopyTilesWithDefault_arg0 *, s32, s32);
+extern void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+extern void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+extern void RestartControlAnimation(struct Data_RestartControlAnimation_arg0 *, u16);
+extern void Transfer_Call02022294(s32 *);
+extern void Transfer_Call02022360(s32 *);
+extern void ConfigurePromptActions_02038290(struct Data_ConfigurePromptActions_02038290_arg0 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void ConfigurePromptWindow_020386ec(struct Data_ConfigurePromptWindow_020386ec_arg0 *, void *, s32, s32);
+extern void MemFill32_0209561c(u32, s32, u32);
+extern void MemClear(s8 *, s32);
+extern void ParseTransferDate(s32 *, s32 *, s32 *, s8 *);
+extern void ParseTransferRecordNumber(s8 *);
+extern void FormatTransferNumber(s8 *, s32, u32, s32, s32, s32);
+extern void UpdateTransferRecordValue();
+extern void LoadTransferScreenAssets(struct Data_func_ov005_021ef884_arg0 *, s32, s32);
+extern void ParseDateAndCheckTransferRecord(s32, void *);
+extern void ParseTransferDatesInRange(s32 *, s32 *);
+extern void GetTransferTimeRemaining(u32, s32 *, s32 *, s32 *, s32 *);
+extern void ReadTransferDateField(u32, s32 *, s32 *, s32 *, s32 *);
+extern void InitFourSlotsInvalid(s32, s32);
+extern void ProcessTransferStateTable(struct Data_func_ov005_021efea0_arg0 *, s32);
+extern void ValidateTransferRecordBuffers(struct Data_func_ov005_021f007c_arg0 *, void *, u8 *, u8 *, s32);
+extern void DrawTransferRecordDates(struct Data_func_ov005_021f031c_arg0 *, u32, s32 *, s32);
+extern void DrawTransferTimeRemaining(struct Data_func_ov005_021f0680_arg0 *, s32 *);
+extern void UpdateTransferButton12Enabled(struct Data_func_ov005_021f1550_arg0 *, s32);
+extern void ResetTransferRecordWidgetPair(struct Data_func_ov005_021f15b0_arg0 *);
+extern void SetTransferDialogTextForRecords(struct Data_func_ov005_021f15f4_arg0 *);
+extern void RefreshTransferRecordList(struct Data_func_ov005_021f43c0_arg0 *, s32);
+extern void SetTransferBrowserControlsVisibility(struct Data_func_ov005_021f46a4_arg0 *);
+extern void ConfigureTransferSelectionBindings(struct Data_func_ov005_021f9d50_arg0 *, s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void ConfigureTransferSceneLayers(struct Data_func_ov005_021fa5b0_arg0 *, s32);
+extern void ShowTransferModePanelLayout(struct Data_func_ov005_021fa784_arg0 *, u32);
+extern void ShowTransferSelectionPreview(struct Data_func_ov005_021fae40_arg0 *, s32, s8, s8);
+extern void SetTransferPanelCallback(struct Data_func_ov005_021fbcd8_arg0 *, s8, s32, s32);
+extern void SetTransferPromptCallback(struct Data_func_ov005_021fc004_arg0 *, s32, s32, s32);
+extern void StartAlternateTransferPromptAction(struct Data_func_ov005_021fc350_arg0 *, s32, s32);
+extern void SetTransferDialogText(struct Data_func_ov005_021fc71c_arg0 *, s8 *, s32);
+extern void ShowTransferMenuPrompt(struct Data_func_ov005_021fcb2c_arg0 *, s8 *, struct Data_func_ov005_021fcb2c_arg2 *, void *);
+extern void QueueTransferPromptCallbacks(struct Data_func_ov005_022007c8_arg0 *, s32, s32, s32, s32);
+extern int GetTransferRecordDateAndApply(s32, s32);
+extern int GetTransferRecordDateAndApplyAlt(s32, s32);
+extern void SetTransferSlotEnabled(s32, s32, s32, s32);
+extern void DrawSceneText_02201974(struct Data_func_ov005_02201974_arg0 *, M2C_UNK *, s32, s32, s32, u8);
+extern void RefreshTransferPanelEntrySprites(struct Data_func_ov005_02201b00_arg0 *, struct Data_func_ov005_02201b00_arg1 *, s32, s32);
+extern void SetTransferPromptEnabled(struct Data_func_ov005_02201bec_arg0 *, s32, s8);
+extern void SetTransferSelectionPreview(struct Data_func_ov005_02201e48_arg0 *, s32, s32, u32);
+extern void SetTransferWidgetAnimations(struct Data_func_ov005_022025a8_arg0 *, u32);
+extern void ConfigureTransferTransition(struct Data_func_ov005_0220276c_arg0 *, s32, u8, u8, s32);
+extern void StartTransferPromptAnimation(struct Data_func_ov005_02202800_arg0 *, s32, s32);
+extern void LoadTransferRecordData(struct Data_func_ov005_02202a90_arg0 *, s32, s32);
+extern void UpdateTransferNumberWidgets(struct Data_func_ov005_02202f1c_arg0 *, s32);
+extern void ShowTransferModeIndicator(struct Data_func_ov005_0220356c_arg0 *, s32, s32);
 
-void ov005_021f01d0_usa_recovered_operand(struct Data_func_ov005_021f01d0_arg0 *arg0,int arg1,int arg2,schar *arg3,
+void ValidateAndLoadTransferRecords(struct Data_func_ov005_021f01d0_arg0 *arg0,int arg1,int arg2,schar *arg3,
                         schar *arg4,int arg5,schar *arg6,schar *arg7,schar *arg8)
 
 {
   bool bVar1;
   bool bVar2;
   struct Data_func_ov005_021f01d0_arg0 *pDVar3;
-  struct Data_func_0202d95c_arg0 *arg0_00;
+  struct Data_ValidateRecordChecksum_arg0 *arg0_00;
   int iVar4;
   
   for (; arg1 < arg2; arg1 = arg1 + 1) {
     arg4[arg1] = '\0';
     bVar1 = false;
-if (arg7 != 0) bVar1 = (target_02201554_a2((int)arg0,(int)(arg7 + arg1 * 3)) == 0);
+if (arg7 != 0) bVar1 = (GetTransferRecordDateAndApply((int)arg0,(int)(arg7 + arg1 * 3)) == 0);
     if (((!bVar1) && (arg8 != (schar *)0x0)) &&
-       (target_02201664_a2((int)arg0,(int)(arg8 + arg1 * 3)) == 0)) {
+       (GetTransferRecordDateAndApplyAlt((int)arg0,(int)(arg8 + arg1 * 3)) == 0)) {
       bVar1 = true;
     }
     if (!bVar1) {
       bVar2 = false;
-      arg0_00 = (struct Data_func_0202d95c_arg0 *)(arg5 + arg1 * 0x100);
-      iVar4 = target_0202da58_a1((struct Data_func_0202da58_arg0 *)arg0_00);
-      if ((iVar4 != 0) && (iVar4 = target_0202d95c_a2(arg0_00,arg0[1].padding_2530 + 0xf5a8), iVar4 != 0)
+      arg0_00 = (struct Data_ValidateRecordChecksum_arg0 *)(arg5 + arg1 * 0x100);
+      iVar4 = IsValidArchiveHeader((struct Data_IsValidArchiveHeader_arg0 *)arg0_00);
+      if ((iVar4 != 0) && (iVar4 = ValidateRecordChecksum(arg0_00,arg0[1].padding_2530 + 0xf5a8), iVar4 != 0)
          ) {
         bVar2 = true;
       }
@@ -2220,10 +2301,10 @@ if (arg7 != 0) bVar1 = (target_02201554_a2((int)arg0,(int)(arg7 + arg1 * 3)) == 
     }
     if (arg6 != (schar *)0x0) {
       if (bVar1) {
-        target_021efe84_a2((int)arg0,(int)(arg6 + arg1 * 0x10));
+        InitFourSlotsInvalid((int)arg0,(int)(arg6 + arg1 * 0x10));
       }
       else {
-        target_021efea0_a2((struct Data_func_ov005_021efea0_arg0 *)arg0,(int)(arg6 + arg1 * 0x10));
+        ProcessTransferStateTable((struct Data_func_ov005_021efea0_arg0 *)arg0,(int)(arg6 + arg1 * 0x10));
       }
     }
     if (bVar1) {
@@ -2231,7 +2312,7 @@ if (arg7 != 0) bVar1 = (target_02201554_a2((int)arg0,(int)(arg7 + arg1 * 3)) == 
     }
     else {
       arg3[arg1] = '\x01';
-      iVar4 = target_02202ae0_a4((struct Data_func_ov005_02202ae0_arg0 *)arg0,0,
+      iVar4 = FindTransferRecordSlot((struct Data_func_ov005_02202ae0_arg0 *)arg0,0,
                                   (struct Data_func_ov005_02202ae0_arg2 *)(arg5 + arg1 * 0x100),(uint *)0x0
                                  );
       arg4[arg1] = (schar)iVar4;

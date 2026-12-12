@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSelectedEntryAndRefresh ov002_021e2394_usa_ghidra
+#define MoveSpriteToObjectPos target_0200f144
+#define PlayEntrySoundEffect_021e66b0 target_021e66b0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,18 +56,18 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern void target_0200f144();
-extern void target_021e66b0();
+extern void MoveSpriteToObjectPos();
+extern void PlayEntrySoundEffect_021e66b0();
 
-void ov002_021e2394_usa_ghidra(undefined *arg0,undefined *arg1)
+void SetSelectedEntryAndRefresh(undefined *arg0,undefined *arg1)
 
 {
   if (arg1[0xbc] == arg0[0xfe08]) {
     return;
   }
   arg0[0xfe08] = arg1[0xbc];
-  target_0200f144(arg0 + 0xfd4c,arg1,8,4);
-  target_021e66b0((int)arg0,arg1,0);
+  MoveSpriteToObjectPos(arg0 + 0xfd4c,arg1,8,4);
+  PlayEntrySoundEffect_021e66b0((int)arg0,arg1,0);
   return;
 }
 

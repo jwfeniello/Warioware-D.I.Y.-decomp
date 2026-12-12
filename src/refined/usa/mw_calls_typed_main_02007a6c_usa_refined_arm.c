@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadPaletteFile_02007a6c main_02007a6c_usa_refined
+#define FreeHeapLocked target_0200274c
+#define FindBlockPLTTAndInit target_02088554
+#define AllocDynamicBuffer target_02007994
+#define LoadPaletteData target_02007a08
+#define LoadFile target_02001304
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,13 +38,13 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_0200274c();
-M2C_UNK target_02088554();
-extern s32 target_02007994();
-extern s32 target_02007a08();
-s32 target_02001304();
+M2C_UNK FreeHeapLocked();
+M2C_UNK FindBlockPLTTAndInit();
+extern s32 AllocDynamicBuffer();
+extern s32 LoadPaletteData();
+s32 LoadFile();
 
-u32 main_02007a6c_usa_refined(void *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3, int arg4) {
+u32 LoadPaletteFile_02007a6c(void *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3, int arg4) {
     void *sp4;
     s32 temp_r0;
     u32 temp_r0_2;
@@ -44,8 +52,8 @@ u32 main_02007a6c_usa_refined(void *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3, int
 
     sp4 = NULL;
     var_r5 = arg4;
-    temp_r0 = target_02001304(arg1, 0);
-    target_02088554(temp_r0, &sp4);
+    temp_r0 = LoadFile(arg1, 0);
+    FindBlockPLTTAndInit(temp_r0, &sp4);
     temp_r0_2 = M2C_FIELD(sp4, u32 *, 8);
     if (var_r5 == 0) {
         var_r5 = temp_r0_2;
@@ -54,11 +62,11 @@ u32 main_02007a6c_usa_refined(void *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3, int
         var_r5 = temp_r0_2;
     }
     if (M2C_FIELD(arg0, s32 *, 4) == 0) {
-        target_02007994(arg0, var_r5 >> 1);
+        AllocDynamicBuffer(arg0, var_r5 >> 1);
     }
-    target_02007a08(arg0, arg2, M2C_FIELD(sp4, s32 *, 0xC), arg3, var_r5);
+    LoadPaletteData(arg0, arg2, M2C_FIELD(sp4, s32 *, 0xC), arg3, var_r5);
     if (temp_r0 != 0) {
-        target_0200274c(temp_r0);
+        FreeHeapLocked(temp_r0);
     }
     return var_r5;
 }

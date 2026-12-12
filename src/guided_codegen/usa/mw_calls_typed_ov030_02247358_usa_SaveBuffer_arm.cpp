@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SaveBuffer ov030_02247358_usa_SaveBuffer
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 void target_0224606c(void *, int, int *, int *);
@@ -6,7 +9,7 @@ extern u8 target_02256294[];
 void target_022472a0(u8 *, u8 *, int);
 int target_022471a4(int *, void *, u8 *, int, int);
 }
-extern "C" int ov030_02247358_usa_SaveBuffer(int *request, void *connection,
+extern "C" int SaveBuffer(int *request, void *connection,
                                              int *used, u8 *data, int size) {
   int left = size;
   while (left > 0) {

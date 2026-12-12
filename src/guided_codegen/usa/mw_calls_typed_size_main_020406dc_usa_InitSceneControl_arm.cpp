@@ -1,22 +1,29 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSceneControl main_020406dc_usa_InitSceneControl
+#define ConstructImageBuffer target_01ff81c4
+#define ConstructSceneControlBase target_02008c18
+#define ConstructMenuControlBase target_0200fe84
+#define ConstructPaletteResource target_02007930
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_020c209c[];
 extern MemberCallbackRecord target_020bfc00;
-void target_0200fe84(u8 *), target_02007930(u8 *), target_01ff81c4(u8 *),
-    target_02008c18(u8 *);
+void ConstructMenuControlBase(u8 *), ConstructPaletteResource(u8 *), ConstructImageBuffer(u8 *),
+    ConstructSceneControlBase(u8 *);
 }
 
-extern "C" u8 *main_020406dc_usa_InitSceneControl(u8 *control) {
-  target_0200fe84(control);
+extern "C" u8 *InitSceneControl(u8 *control) {
+  ConstructMenuControlBase(control);
   *(u8 **)control = target_020c209c;
-  target_02007930(control + 0xdc);
-  target_01ff81c4(control + 0xe8);
-  target_01ff81c4(control + 0x110);
-  target_01ff81c4(control + 0x138);
-  target_01ff81c4(control + 0x160);
-  target_02008c18(control + 0x188);
-  target_02008c18(control + 0x19c);
+  ConstructPaletteResource(control + 0xdc);
+  ConstructImageBuffer(control + 0xe8);
+  ConstructImageBuffer(control + 0x110);
+  ConstructImageBuffer(control + 0x138);
+  ConstructImageBuffer(control + 0x160);
+  ConstructSceneControlBase(control + 0x188);
+  ConstructSceneControlBase(control + 0x19c);
   *(int *)(control + 0xd8) = 0;
   *(int *)(control + 0x1b0) = 0;
   *(int *)(control + 0x1b4) = 0;

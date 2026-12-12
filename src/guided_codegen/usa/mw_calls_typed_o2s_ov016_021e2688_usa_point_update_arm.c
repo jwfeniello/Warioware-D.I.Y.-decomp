@@ -1,4 +1,41 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleRecordScreenSelection ov016_021e2688_usa_point_update
+#define SeekControlAnimationToEnd target_0200e360
+#define UpdateStorageNotificationState target_021e419c
+#define DynamicCast target_020b6384
+#define LoadTwoResources target_0200136c
+#define LoadCharacterGraphicsFile target_020088e0
+#define ShowControlWithParams target_02012198
+#define OpenRecordSelectionScreen target_021e2ffc
+#define OpenScenePaletteScreen target_021e3470
+#define ShowRecordScenePrompt_021e390c target_021e390c
+#define OpenTextPreviewEditor target_021e3dec
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteWidgetState target_021e3890
+#define GetPaletteWidgetState_021e38b8 target_021e38b8
+#define ResetMenuSoundState target_02005f8c
+#define ReloadBackgroundPalettes target_02009b8c
+#define StartWidgetMotionDefault target_0200d75c
+#define PushAnimationKeyframe target_0200d7bc
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+#define MoveSpriteToObjectPos target_0200f144
+#define RestartControlAnimation target_0200f274
+#define SetWidgetListVisibility target_020116a4
+#define SetEntryAnimation target_02011960
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ConfigureSceneDisplayControls target_021e296c
+#define AnimateSceneDisplayWidget target_021e2a0c
+#define InitializeSceneSelectionWidgets target_021e2abc
+#define StartWidgetPulseAnimation target_021e2cb0
+#define SetSceneControlsVisibility_021e2e78 target_021e2e78
+#define UpdateSceneSelectionPalette target_021e3268
+#define UpdateSceneSelectionWidget target_021e3358
+#define RefreshScenePaletteWidgets target_021e3684
+#define UpdateScenePaletteButton target_021e37c4
+#define ConfigureSceneDisplayWindow target_021e4064
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,13 +66,13 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02005f8c_arg0 {
+struct Data_ResetMenuSoundState_arg0 {
     u8 padding_0[872658];
     u8 field_d50d2;
     u8 padding_d50d3[13];
     u32 field_d50e0;
 };
-struct Data_func_0200d75c_arg0 {
+struct Data_StartWidgetMotionDefault_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -44,7 +81,7 @@ struct Data_func_0200d75c_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d7bc_arg0 {
+struct Data_PushAnimationKeyframe_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -53,7 +90,7 @@ struct Data_func_0200d7bc_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[8];
@@ -65,7 +102,7 @@ struct Data_func_0200d814_arg0 {
     u8 padding_1d[7];
     u32 field_24;
 };
-struct Data_func_0200e360_arg0 {
+struct Data_SeekControlAnimationToEnd_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u32 field_28;
@@ -93,12 +130,12 @@ struct Data_func_0200e360_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200f144_arg0 {
+struct Data_MoveSpriteToObjectPos_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -108,7 +145,7 @@ struct Data_func_0200f144_arg0 {
     u8 padding_3c[12];
     u32 field_48;
 };
-struct Data_func_0200f144_arg1 {
+struct Data_MoveSpriteToObjectPos_arg1 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -116,7 +153,7 @@ struct Data_func_0200f144_arg1 {
     s16 field_38;
     s16 field_3a;
 };
-struct Data_func_0200f274_arg0 {
+struct Data_RestartControlAnimation_arg0 {
     u8 padding_0[36];
     u32 field_24;
     u32 field_28;
@@ -131,20 +168,20 @@ struct Data_func_0200f274_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_020116a4_arg0 {
+struct Data_SetWidgetListVisibility_arg0 {
     u8 padding_0[204];
     u32 field_cc;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -152,7 +189,7 @@ struct Data_func_02011960_arg0 {
     u8 padding_142[44];
     s16 field_16e;
 };
-struct Data_func_02012198_arg0 {
+struct Data_ShowControlWithParams_arg0 {
     u8 padding_0[12];
     u32 field_c;
     u8 padding_10[16];
@@ -1253,7 +1290,7 @@ extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c94f4;
 extern M2C_UNK target_0219f010;
 extern M2C_UNK target_021a0a6c;
-extern M2C_UNK target_021e419c;
+extern M2C_UNK UpdateStorageNotificationState;
 extern M2C_UNK target_021e421c;
 extern M2C_UNK target_021e53f0;
 extern s32 target_020c0544;
@@ -1263,43 +1300,43 @@ extern s32 target_021a0ad0;
 extern s32 target_021a2c24;
 extern s32 target_021a2c90;
 extern s32 target_021a2ca0;
-extern struct Data_func_02005f8c_arg0 target_020ca010;
+extern struct Data_ResetMenuSoundState_arg0 target_020ca010;
 extern u8 target_021e6108;
-s32 target_02007eb0(s32);
-s32 target_020b6384(u32 *, M2C_UNK *, M2C_UNK *, s32);
-s32 target_021e3890(struct Data_func_ov016_021e3890_arg0 *);
-u16 target_021e38b8(struct Data_func_ov016_021e38b8_arg0 *);
-u32 target_0200e360(struct Data_func_0200e360_arg0 *);
-void target_0200136c(u8 *);
-void target_02005f8c(struct Data_func_02005f8c_arg0 *, s32);
-void target_020088e0(s32, M2C_UNK *, s32, s32);
-void target_02009b8c(M2C_UNK *);
-void target_0200d75c(struct Data_func_0200d75c_arg0 *, u8, s32, s32, s32, s32);
-void target_0200d7bc(struct Data_func_0200d7bc_arg0 *, u16, s16, s16, s16, u8, u8, s16);
-void target_0200d814(struct Data_func_0200d814_arg0 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200f144(struct Data_func_0200f144_arg0 *, struct Data_func_0200f144_arg1 *, u16, s32);
-void target_0200f274(struct Data_func_0200f274_arg0 *, u16);
-void target_020116a4(struct Data_func_020116a4_arg0 *, s32);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_02012198(struct Data_func_02012198_arg0 *, s32, s32, s32, u8);
-void target_02037bd4(void *, u32 *, u8, s32, s32);
-void target_021e296c(struct Data_func_ov016_021e296c_arg0 *);
-void target_021e2a0c(void *, struct Data_func_ov016_021e2a0c_arg1 *);
-void target_021e2abc(struct Data_func_ov016_021e2abc_arg0 *);
-void target_021e2cb0(void *);
-void target_021e2e78(struct Data_func_ov016_021e2e78_arg0 *);
-void target_021e2ffc(struct Data_func_ov016_021e2ffc_arg0 *);
-void target_021e3268(struct Data_func_ov016_021e3268_arg0 *, s32);
-void target_021e3358(struct Data_func_ov016_021e3358_arg0 *, s32);
-void target_021e3470(struct Data_func_ov016_021e3470_arg0 *);
-void target_021e3684(struct Data_func_ov016_021e3684_arg0 *, s32);
-void target_021e37c4(struct Data_func_ov016_021e37c4_arg0 *, s32);
-void target_021e390c(struct Data_func_ov016_021e390c_arg0 *);
-void target_021e3dec(struct Data_func_ov016_021e3dec_arg0 *);
-void target_021e4064(void *, u32);
+s32 GetSpriteShapeSizeIndex(s32);
+s32 DynamicCast(u32 *, M2C_UNK *, M2C_UNK *, s32);
+s32 GetPaletteWidgetState(struct Data_func_ov016_021e3890_arg0 *);
+u16 GetPaletteWidgetState_021e38b8(struct Data_func_ov016_021e38b8_arg0 *);
+u32 SeekControlAnimationToEnd(struct Data_SeekControlAnimationToEnd_arg0 *);
+void LoadTwoResources(u8 *);
+void ResetMenuSoundState(struct Data_ResetMenuSoundState_arg0 *, s32);
+void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
+void ReloadBackgroundPalettes(M2C_UNK *);
+void StartWidgetMotionDefault(struct Data_StartWidgetMotionDefault_arg0 *, u8, s32, s32, s32, s32);
+void PushAnimationKeyframe(struct Data_PushAnimationKeyframe_arg0 *, u16, s16, s16, s16, u8, u8, s16);
+void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void MoveSpriteToObjectPos(struct Data_MoveSpriteToObjectPos_arg0 *, struct Data_MoveSpriteToObjectPos_arg1 *, u16, s32);
+void RestartControlAnimation(struct Data_RestartControlAnimation_arg0 *, u16);
+void SetWidgetListVisibility(struct Data_SetWidgetListVisibility_arg0 *, s32);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
+void ActivateButtonAndPlaySound(void *, u32 *, u8, s32, s32);
+void ConfigureSceneDisplayControls(struct Data_func_ov016_021e296c_arg0 *);
+void AnimateSceneDisplayWidget(void *, struct Data_func_ov016_021e2a0c_arg1 *);
+void InitializeSceneSelectionWidgets(struct Data_func_ov016_021e2abc_arg0 *);
+void StartWidgetPulseAnimation(void *);
+void SetSceneControlsVisibility_021e2e78(struct Data_func_ov016_021e2e78_arg0 *);
+void OpenRecordSelectionScreen(struct Data_func_ov016_021e2ffc_arg0 *);
+void UpdateSceneSelectionPalette(struct Data_func_ov016_021e3268_arg0 *, s32);
+void UpdateSceneSelectionWidget(struct Data_func_ov016_021e3358_arg0 *, s32);
+void OpenScenePaletteScreen(struct Data_func_ov016_021e3470_arg0 *);
+void RefreshScenePaletteWidgets(struct Data_func_ov016_021e3684_arg0 *, s32);
+void UpdateScenePaletteButton(struct Data_func_ov016_021e37c4_arg0 *, s32);
+void ShowRecordScenePrompt_021e390c(struct Data_func_ov016_021e390c_arg0 *);
+void OpenTextPreviewEditor(struct Data_func_ov016_021e3dec_arg0 *);
+void ConfigureSceneDisplayWindow(void *, u32);
 
-void ov016_021e2688_usa_point_update(struct Data_func_ov016_021e2688_arg0 *arg0, u32 *arg1) {
+void HandleRecordScreenSelection(struct Data_func_ov016_021e2688_arg0 *arg0, u32 *arg1) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     u8 outgoing_0;
@@ -1309,10 +1346,10 @@ void ov016_021e2688_usa_point_update(struct Data_func_ov016_021e2688_arg0 *arg0,
     u32 temp_r1;
 
     var_r4 = arg1;
-    target_0200136c(&target_021e6108);
+    LoadTwoResources(&target_021e6108);
     arg0->field_58 &= ~0x80;
     if (var_r4 != NULL) {
-        var_r4 = (u32 *) target_020b6384(var_r4, &target_020c0544, &target_020c0570, -1);
+        var_r4 = (u32 *) DynamicCast(var_r4, &target_020c0544, &target_020c0570, -1);
     }
     if (var_r4 != NULL) {
         temp_r1 = arg0->field_c6c4;
@@ -1321,29 +1358,29 @@ void ov016_021e2688_usa_point_update(struct Data_func_ov016_021e2688_arg0 *arg0,
             break;
         case 1:
             if (arg0->field_c6c0 == 0) {
-                target_020088e0(0x14, M2C_FIELD(&target_021e419c, s32 **, 0x1C), 0, 1);
+                LoadCharacterGraphicsFile(0x14, M2C_FIELD(&UpdateStorageNotificationState, s32 **, 0x1C), 0, 1);
             }
-            target_021e2ffc((struct Data_func_ov016_021e2ffc_arg0 *) arg0);
+            OpenRecordSelectionScreen((struct Data_func_ov016_021e2ffc_arg0 *) arg0);
             break;
         case 2:
-            target_021e3470((struct Data_func_ov016_021e3470_arg0 *) arg0);
+            OpenScenePaletteScreen((struct Data_func_ov016_021e3470_arg0 *) arg0);
             break;
         case 3:
-            target_021e390c((struct Data_func_ov016_021e390c_arg0 *) arg0);
+            ShowRecordScenePrompt_021e390c((struct Data_func_ov016_021e390c_arg0 *) arg0);
             break;
         case 4:
-            target_021e3dec((struct Data_func_ov016_021e3dec_arg0 *) arg0);
+            OpenTextPreviewEditor((struct Data_func_ov016_021e3dec_arg0 *) arg0);
             break;
         }
         var_r8 = 0;
         do {
-            target_0200e360((struct Data_func_0200e360_arg0 *) ((var_r8 * 0x170) + (s32) (&arg0->padding_59[0x697] + 0x5000)));
+            SeekControlAnimationToEnd((struct Data_SeekControlAnimationToEnd_arg0 *) ((var_r8 * 0x170) + (s32) (&arg0->padding_59[0x697] + 0x5000)));
             var_r8 += 1;
         } while (var_r8 < 3);
-        target_0200e360((struct Data_func_0200e360_arg0 *) (&arg0->padding_59[0x2B] + 0xC00));
+        SeekControlAnimationToEnd((struct Data_SeekControlAnimationToEnd_arg0 *) (&arg0->padding_59[0x2B] + 0xC00));
         arg0->field_c6c0 = arg0->field_c6c4;
         outgoing_0 = 1;
-        target_02012198((struct Data_func_02012198_arg0 *) var_r4, 1, 0x10, 1, outgoing_0);
+        ShowControlWithParams((struct Data_ShowControlWithParams_arg0 *) var_r4, 1, 0x10, 1, outgoing_0);
         {
             struct Point { s32 x, y; } point;
             point.x = M2C_FIELD(&target_021e53f0, s32 *, 0x58);

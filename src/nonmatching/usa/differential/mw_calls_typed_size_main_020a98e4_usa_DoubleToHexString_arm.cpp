@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DoubleToHexString main_020a98e4_usa_DoubleToHexString
+/* NAMES END */
 typedef unsigned char u8;
 
 // MSL printf: format a double for %a / %A, writing backwards from buff.
@@ -40,7 +43,7 @@ extern const char target_020c8360[]; // "NAN"
 extern const char target_020c8364[]; // "nan"
 }
 
-extern "C" char *main_020a98e4_usa_DoubleToHexString(double num, char *buff,
+extern "C" char *DoubleToHexString(double num, char *buff,
                                                      PrintFormat format) {
   if (format.precision > 0x1fd)
     return 0;

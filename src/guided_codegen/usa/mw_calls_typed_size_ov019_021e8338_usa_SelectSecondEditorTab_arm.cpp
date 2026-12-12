@@ -1,24 +1,33 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectSecondEditorTab ov019_021e8338_usa_SelectSecondEditorTab
+#define SetEntryAnimation target_02011960
+#define SetAnimationTotalDuration target_0200ac00
+#define AnimatePromptTextFromTable target_02037cf8
+#define RefreshEditorObjectToolbar target_021fd5b0
+#define PlaySoundEffect target_02005ba4
+#define ResetEditorIdleTimer target_02039d3c
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-void target_02037cf8(u8 *, u8 *, int, int), target_02011960(u8 *, int, int),
-    target_0200ac00(u8 *), target_021fd5b0(u8 *, int, int, int),
-    target_02005ba4(u8 *, int), target_02039d3c(u8 *);
+void AnimatePromptTextFromTable(u8 *, u8 *, int, int), SetEntryAnimation(u8 *, int, int),
+    SetAnimationTotalDuration(u8 *), RefreshEditorObjectToolbar(u8 *, int, int, int),
+    PlaySoundEffect(u8 *, int), ResetEditorIdleTimer(u8 *);
 }
 
-extern "C" void ov019_021e8338_usa_SelectSecondEditorTab(u8 *s, u8 *w) {
+extern "C" void SelectSecondEditorTab(u8 *s, u8 *w) {
   if (*(int *)(s + 0x2b744) == 1)
     return;
   if (w)
-    target_02037cf8(s, w, 0, 0);
+    AnimatePromptTextFromTable(s, w, 0, 0);
   *(int *)(s + 0x2b744) = 1;
-  target_02011960(s + 0x5028, 0, *(int *)(s + 0x2b744) == 0);
-  target_02011960(s + 0x5198, 0, *(int *)(s + 0x2b744) == 1);
+  SetEntryAnimation(s + 0x5028, 0, *(int *)(s + 0x2b744) == 0);
+  SetEntryAnimation(s + 0x5198, 0, *(int *)(s + 0x2b744) == 1);
   if (!w) {
-    target_0200ac00(s + 0x50f0);
-    target_0200ac00(s + 0x5260);
+    SetAnimationTotalDuration(s + 0x50f0);
+    SetAnimationTotalDuration(s + 0x5260);
   }
-  target_021fd5b0(s, 0, 0, 0);
+  RefreshEditorObjectToolbar(s, 0, 0, 0);
   if (w)
-    target_02005ba4(s + 0x29d8, 13);
-  target_02039d3c(s);
+    PlaySoundEffect(s + 0x29d8, 13);
+  ResetEditorIdleTimer(s);
 }

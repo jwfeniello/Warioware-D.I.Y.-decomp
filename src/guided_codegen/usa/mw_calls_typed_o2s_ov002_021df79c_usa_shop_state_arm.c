@@ -1,4 +1,50 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateMenuRecordUnlockState ov002_021df79c_usa_shop_state
+#define LoadMenuScreenBackgrounds target_021e69a8
+#define SetMenuDisplayStateAndZoom target_021e66e0
+#define RefreshMenuEntryAndChildren target_021ea6d4
+#define SelectScriptAndLoadRecord target_02034c58
+#define RefreshMenuSlotVisibility target_021e72a0
+#define LoadMenuSlotTilemap target_021e74ac
+#define ConfigureRecordMenuActions target_021e97e8
+#define SeekControlAnimationToEnd target_0200e360
+#define SelectFourOptionMenuEntry target_021e7ba8
+#define SetMenuEntryAnimationState target_021eb1ec
+#define SetMenuMessageTextIfReady target_021eb284
+#define SortMenuEntriesByScore target_021eb5e4
+#define UpdateUnlockFlags target_02028c98
+#define ApplyUnlockRewards target_020296a8
+#define IsMenuStateIdle target_02034e88
+#define IsMenuCursorSelectable target_021e7700
+#define IsMenuRecordValid target_021eb548
+#define UpdateDailyRecords target_021ebeec
+#define GetRankedMenuRecord target_021eb42c
+#define ShowControlWithParams target_02012198
+#define ResetTileRowAndPointer target_0202b428
+#define CommitSaveWithWorkerSync target_0202c25c
+#define CallInitializeScenePromptControls target_0203566c
+#define SceneInit_021e0124 target_021e0124
+#define ShowSceneSelectionControls target_021e7668
+#define SelectMenuCategory target_021e7d4c
+#define UpdateMenuTextScroll target_020437b0
+#define ActivateMenuCursorSelection target_021e1b58
+#define PlaySoundEffect target_02005ba4
+#define StartAnimationSimple target_0200d730
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define RestartControlAnimation target_0200f274
+#define SetEntryAnimation target_02011960
+#define UpdatePaletteScrollAnimation target_020378f8
+#define UpdateSceneLayerScroll target_02038cf0
+#define UpdateScrollWithSpeedButton target_02038d04
+#define SetMenuControlsVisibility target_020463c0
+#define ShowMenuNotificationAndSetPos target_021e1cac
+#define ClearModeInputFlag target_021eb3c0
+#define SetMenuZoomScale target_021eb3fc
+#define AdvanceMenuMusicSequence target_021ec888
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +75,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200d730_arg0 {
+struct Data_StartAnimationSimple_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -38,7 +84,7 @@ struct Data_func_0200d730_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[8];
@@ -50,7 +96,7 @@ struct Data_func_0200d814_arg0 {
     u8 padding_1d[7];
     u32 field_24;
 };
-struct Data_func_0200e360_arg0 {
+struct Data_SeekControlAnimationToEnd_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u32 field_28;
@@ -78,12 +124,12 @@ struct Data_func_0200e360_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u8 padding_28[4];
@@ -99,7 +145,7 @@ struct Data_func_0200ee2c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200f274_arg0 {
+struct Data_RestartControlAnimation_arg0 {
     u8 padding_0[36];
     u32 field_24;
     u32 field_28;
@@ -114,16 +160,16 @@ struct Data_func_0200f274_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -131,7 +177,7 @@ struct Data_func_02011960_arg0 {
     u8 padding_142[44];
     s16 field_16e;
 };
-struct Data_func_02012198_arg0 {
+struct Data_ShowControlWithParams_arg0 {
     u8 padding_0[12];
     u32 field_c;
     u8 padding_10[16];
@@ -143,7 +189,7 @@ struct Data_func_02012198_arg0 {
     u32 field_d4;
     u8 field_d8;
 };
-struct Data_func_02028c98_arg0 {
+struct Data_UpdateUnlockFlags_arg0 {
     u8 padding_0[1724];
     u32 field_6bc;
     u32 field_6c0;
@@ -224,11 +270,11 @@ struct Data_func_02028c98_arg0 {
     u32 field_2cd4;
     u8 field_2cd8;
 };
-struct Data_func_0202b428_arg0 {
+struct Data_ResetTileRowAndPointer_arg0 {
     u8 padding_0[166700];
     u32 field_28b2c;
 };
-struct Data_func_0202c25c_arg0 {
+struct Data_CommitSaveWithWorkerSync_arg0 {
     u32 field_0;
     u8 padding_4[12];
     u32 field_10;
@@ -237,7 +283,7 @@ struct Data_func_0202c25c_arg0 {
     s32 field_28b04;
     u8 field_28b08;
 };
-struct Data_func_02034c58_arg0 {
+struct Data_SelectScriptAndLoadRecord_arg0 {
     u8 padding_0[4];
     void * field_4;
     u32 field_8;
@@ -248,27 +294,27 @@ struct Data_func_02034c58_arg0 {
     u32 field_d8;
     u32 field_dc;
 };
-struct Data_func_02034e88_arg0 {
+struct Data_IsMenuStateIdle_arg0 {
     u8 padding_0[8];
     u32 field_8;
     u8 padding_c[200];
     s32 field_d4;
     s32 field_d8;
 };
-struct Data_func_020378f8_arg0 {
+struct Data_UpdatePaletteScrollAnimation_arg0 {
     u8 padding_0[8928];
     u32 field_22e0;
 };
-struct Data_func_02038d04_arg0_field2300 {
+struct Data_UpdateScrollWithSpeedButton_arg0_field2300 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_02038d04_arg0 {
+struct Data_UpdateScrollWithSpeedButton_arg0 {
     u32 field_0;
     u8 padding_4[8928];
     u32 field_22e4;
     u8 padding_22e8[24];
-    struct Data_func_02038d04_arg0_field2300 * field_2300;
+    struct Data_UpdateScrollWithSpeedButton_arg0_field2300 * field_2300;
     u8 padding_2304[16];
     u32 field_2314;
     u32 field_2318;
@@ -281,15 +327,15 @@ struct Data_func_02038d04_arg0 {
     u8 field_2334;
     u8 field_2335;
 };
-struct Data_func_020437b0_arg0_field50 {
+struct Data_UpdateMenuTextScroll_arg0_field50 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_020437b0_arg0_field58_field0 {
+struct Data_UpdateMenuTextScroll_arg0_field58_field0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_020437b0_arg0 {
+struct Data_UpdateMenuTextScroll_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -297,9 +343,9 @@ struct Data_func_020437b0_arg0 {
     u16 field_32;
     u16 field_34;
     u8 padding_36[26];
-    struct Data_func_020437b0_arg0_field50 * field_50;
+    struct Data_UpdateMenuTextScroll_arg0_field50 * field_50;
     u8 padding_54[4];
-    struct Data_func_020437b0_arg0_field58_field0 ** field_58;
+    struct Data_UpdateMenuTextScroll_arg0_field58_field0 ** field_58;
     u8 padding_5c[12];
     u32 field_68;
     u8 padding_6c[76];
@@ -315,7 +361,7 @@ struct Data_func_020437b0_arg0 {
     u8 field_cc;
     u8 field_cd;
 };
-struct Data_func_020463c0_arg0 {
+struct Data_SetMenuControlsVisibility_arg0 {
     u8 padding_0[12];
     u32 field_c;
     u8 padding_10[10];
@@ -2623,59 +2669,59 @@ extern s32 target_021a2c7c;
 extern s32 target_021a2cc0;
 extern s32 target_021a2cc4;
 extern s32 target_021a5850;
-extern struct Data_func_0202b428_arg0 target_021a2d24;
-extern struct Data_func_02034c58_arg0 target_021cc990;
+extern struct Data_ResetTileRowAndPointer_arg0 target_021a2d24;
+extern struct Data_SelectScriptAndLoadRecord_arg0 target_021cc990;
 extern u32 target_020c0b64;
 extern u8 target_020c0b55;
 extern u8 target_021a2b67;
-s32 target_02028c98(struct Data_func_02028c98_arg0 *);
-s32 target_020296a8(M2C_UNK *);
-s32 target_02034e88(struct Data_func_02034e88_arg0 *);
-s32 target_021e7700(struct Data_func_ov002_021e7700_arg0 *);
-s32 target_021eb548(void *, struct Data_func_ov002_021eb548_arg1 *);
-s32 target_021ebeec(void *);
-struct Data_func_ov002_021eb42c_result * target_021eb42c(void *, s32, s32, s32);
-u32 target_0200e360(struct Data_func_0200e360_arg0 *);
-u8 target_020437b0(struct Data_func_020437b0_arg0 *);
-void * target_021e1b58(struct Data_func_ov002_021e1b58_arg0 *, struct Data_func_ov002_021e1b58_arg1 *);
-void target_02005ba4(void *, s32);
-void target_0200d730(struct Data_func_0200d730_arg0 *, s32, s32);
-void target_0200d814(struct Data_func_0200d814_arg0 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200ee2c(struct Data_func_0200ee2c_arg0 *, s32);
-void target_0200f274(struct Data_func_0200f274_arg0 *, u16);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_02012198(struct Data_func_02012198_arg0 *, s32, s32, s32, u8);
-void target_0202b428(struct Data_func_0202b428_arg0 *, s32);
-void target_0202c25c(struct Data_func_0202c25c_arg0 *);
-void target_02034c58(struct Data_func_02034c58_arg0 *, s32);
-void target_0203566c(void *);
-void target_020378f8(struct Data_func_020378f8_arg0 *, s32, s32);
-void target_02038cf0(void);
-void target_02038d04(struct Data_func_02038d04_arg0 *);
-void target_020463c0(struct Data_func_020463c0_arg0 *, s8, s16, s16);
-void target_021e0124(struct Data_func_ov002_021e0124_arg0 *);
-void target_021e1cac(struct Data_func_ov002_021e1cac_arg0 *);
-void target_021e66e0(void *, u32, s32, s32);
-void target_021e69a8(void *, u32, s32, s32);
-void target_021e72a0(struct Data_func_ov002_021e72a0_arg0 *, s32, u8, s32);
-void target_021e74ac(struct Data_func_ov002_021e74ac_arg0 *, s32);
-void target_021e7668(struct Data_func_ov002_021e7668_arg0 *);
-void target_021e7ba8(struct Data_func_ov002_021e7ba8_arg0 *, s32, s32);
-void target_021e7d4c(struct Data_func_ov002_021e7d4c_arg0 *, s32, s32);
-void target_021e97e8(struct Data_func_ov002_021e97e8_arg0 *, s32, s32);
-void target_021ea6d4(void *, struct Data_func_ov002_021ea6d4_arg1 *);
-void target_021eb1ec(struct Data_func_ov002_021eb1ec_arg0 *, s32, s32);
-void target_021eb284(struct Data_func_ov002_021eb284_arg0 *, s32);
-void target_021eb3c0(struct Data_func_ov002_021eb3c0_arg0 *);
-void target_021eb3fc(struct Data_func_ov002_021eb3fc_arg0 *);
-void target_021eb5e4(void *, void *, s32);
-void target_021ec888(struct Data_func_ov002_021ec888_arg0 *);
+s32 UpdateUnlockFlags(struct Data_UpdateUnlockFlags_arg0 *);
+s32 ApplyUnlockRewards(M2C_UNK *);
+s32 IsMenuStateIdle(struct Data_IsMenuStateIdle_arg0 *);
+s32 IsMenuCursorSelectable(struct Data_func_ov002_021e7700_arg0 *);
+s32 IsMenuRecordValid(void *, struct Data_func_ov002_021eb548_arg1 *);
+s32 UpdateDailyRecords(void *);
+struct Data_func_ov002_021eb42c_result * GetRankedMenuRecord(void *, s32, s32, s32);
+u32 SeekControlAnimationToEnd(struct Data_SeekControlAnimationToEnd_arg0 *);
+u8 UpdateMenuTextScroll(struct Data_UpdateMenuTextScroll_arg0 *);
+void * ActivateMenuCursorSelection(struct Data_func_ov002_021e1b58_arg0 *, struct Data_func_ov002_021e1b58_arg1 *);
+void PlaySoundEffect(void *, s32);
+void StartAnimationSimple(struct Data_StartAnimationSimple_arg0 *, s32, s32);
+void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void RestartControlAnimation(struct Data_RestartControlAnimation_arg0 *, u16);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
+void ResetTileRowAndPointer(struct Data_ResetTileRowAndPointer_arg0 *, s32);
+void CommitSaveWithWorkerSync(struct Data_CommitSaveWithWorkerSync_arg0 *);
+void SelectScriptAndLoadRecord(struct Data_SelectScriptAndLoadRecord_arg0 *, s32);
+void CallInitializeScenePromptControls(void *);
+void UpdatePaletteScrollAnimation(struct Data_UpdatePaletteScrollAnimation_arg0 *, s32, s32);
+void UpdateSceneLayerScroll(void);
+void UpdateScrollWithSpeedButton(struct Data_UpdateScrollWithSpeedButton_arg0 *);
+void SetMenuControlsVisibility(struct Data_SetMenuControlsVisibility_arg0 *, s8, s16, s16);
+void SceneInit_021e0124(struct Data_func_ov002_021e0124_arg0 *);
+void ShowMenuNotificationAndSetPos(struct Data_func_ov002_021e1cac_arg0 *);
+void SetMenuDisplayStateAndZoom(void *, u32, s32, s32);
+void LoadMenuScreenBackgrounds(void *, u32, s32, s32);
+void RefreshMenuSlotVisibility(struct Data_func_ov002_021e72a0_arg0 *, s32, u8, s32);
+void LoadMenuSlotTilemap(struct Data_func_ov002_021e74ac_arg0 *, s32);
+void ShowSceneSelectionControls(struct Data_func_ov002_021e7668_arg0 *);
+void SelectFourOptionMenuEntry(struct Data_func_ov002_021e7ba8_arg0 *, s32, s32);
+void SelectMenuCategory(struct Data_func_ov002_021e7d4c_arg0 *, s32, s32);
+void ConfigureRecordMenuActions(struct Data_func_ov002_021e97e8_arg0 *, s32, s32);
+void RefreshMenuEntryAndChildren(void *, struct Data_func_ov002_021ea6d4_arg1 *);
+void SetMenuEntryAnimationState(struct Data_func_ov002_021eb1ec_arg0 *, s32, s32);
+void SetMenuMessageTextIfReady(struct Data_func_ov002_021eb284_arg0 *, s32);
+void ClearModeInputFlag(struct Data_func_ov002_021eb3c0_arg0 *);
+void SetMenuZoomScale(struct Data_func_ov002_021eb3fc_arg0 *);
+void SortMenuEntriesByScore(void *, void *, s32);
+void AdvanceMenuMusicSequence(struct Data_func_ov002_021ec888_arg0 *);
 
 
 typedef struct { u32 first, second; } EditorPair;
 
-void ov002_021df79c_usa_shop_state(struct Data_func_ov002_021df79c_arg0 *arg0) {
+void UpdateMenuRecordUnlockState(struct Data_func_ov002_021df79c_arg0 *arg0) {
     u8 outgoing_0;
     s32 var_r4;
 
@@ -2689,34 +2735,34 @@ void ov002_021df79c_usa_shop_state(struct Data_func_ov002_021df79c_arg0 *arg0) {
         target_021a2cc0 = 0;
         if (target_021a2c60 == 0) {
             if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 0x2000)) {
-                target_02034c58(&target_021cc990, 0x18);
+                SelectScriptAndLoadRecord(&target_021cc990, 0x18);
             } else if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 0x4000)) {
-                target_02034c58(&target_021cc990, 0x19);
+                SelectScriptAndLoadRecord(&target_021cc990, 0x19);
             } else if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 0x8000)) {
-                target_02034c58(&target_021cc990, 0x1A);
+                SelectScriptAndLoadRecord(&target_021cc990, 0x1A);
             }
         }
     }
-    target_0203566c(arg0);
-    target_021e0124((struct Data_func_ov002_021e0124_arg0 *) arg0);
+    CallInitializeScenePromptControls(arg0);
+    SceneInit_021e0124((struct Data_func_ov002_021e0124_arg0 *) arg0);
     outgoing_0 = 1;
-    target_02012198((struct Data_func_02012198_arg0 *) (&arg0->padding_4[0x88] + 0x22000), 1, 0x10, 1, outgoing_0);
+    ShowControlWithParams((struct Data_ShowControlWithParams_arg0 *) (&arg0->padding_4[0x88] + 0x22000), 1, 0x10, 1, outgoing_0);
     *(EditorPair *)&arg0->field_22140 = *(const EditorPair *)&target_020bfc00;
     var_r4 = 0;
     switch (target_021a2c60) {
     case 1:
-        target_0202b428(&target_021a2d24, target_021a2b94);
+        ResetTileRowAndPointer(&target_021a2d24, target_021a2b94);
         { target_021a2c04 = target_021a2b94;
 target_021a2be0 = 0;
 target_021a2bdc = target_021a2b94;
 target_020c0b64 = 4; }
-        target_021e74ac((struct Data_func_ov002_021e74ac_arg0 *) arg0, 2);
-        target_021e66e0(arg0, target_020c0b64, 1, 1);
-        target_021e69a8(arg0, target_020c0b64, 1, 1);
-        target_021e72a0((struct Data_func_ov002_021e72a0_arg0 *) arg0, 1, 1U, 0);
-        target_021e97e8((struct Data_func_ov002_021e97e8_arg0 *) arg0, 1, 1);
-        target_021ea6d4(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x1E0] + 0x10800));
-        target_021eb284((struct Data_func_ov002_021eb284_arg0 *) arg0, target_021a2c04 + 0x50031);
+        LoadMenuSlotTilemap((struct Data_func_ov002_021e74ac_arg0 *) arg0, 2);
+        SetMenuDisplayStateAndZoom(arg0, target_020c0b64, 1, 1);
+        LoadMenuScreenBackgrounds(arg0, target_020c0b64, 1, 1);
+        RefreshMenuSlotVisibility((struct Data_func_ov002_021e72a0_arg0 *) arg0, 1, 1U, 0);
+        ConfigureRecordMenuActions((struct Data_func_ov002_021e97e8_arg0 *) arg0, 1, 1);
+        RefreshMenuEntryAndChildren(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x1E0] + 0x10800));
+        SetMenuMessageTextIfReady((struct Data_func_ov002_021eb284_arg0 *) arg0, target_021a2c04 + 0x50031);
         if (target_021a2c24 == 3) {
             M2C_FIELD(&target_020c975c, s8 *, 0x78) = 0;
         }
@@ -2729,41 +2775,41 @@ target_020c0b64 = 4; }
             if (target_021a2b67 == 0) {
                 target_020c0b64 = 2;
                 arg0->field_2dc44 = 2;
-                target_021e66e0(arg0, target_020c0b64, 1, 1);
-                target_021e69a8(arg0, target_020c0b64, 1, 1);
-                target_021eb1ec((struct Data_func_ov002_021eb1ec_arg0 *) arg0, 1, 0);
-                target_021e7d4c((struct Data_func_ov002_021e7d4c_arg0 *) arg0, target_021a2be0, 1);
-                target_021ea6d4(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x228] + 0x10400));
-                target_0200e360((struct Data_func_0200e360_arg0 *) (&arg0->padding_4[0xB4] + 0x17C00));
+                SetMenuDisplayStateAndZoom(arg0, target_020c0b64, 1, 1);
+                LoadMenuScreenBackgrounds(arg0, target_020c0b64, 1, 1);
+                SetMenuEntryAnimationState((struct Data_func_ov002_021eb1ec_arg0 *) arg0, 1, 0);
+                SelectMenuCategory((struct Data_func_ov002_021e7d4c_arg0 *) arg0, target_021a2be0, 1);
+                RefreshMenuEntryAndChildren(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x228] + 0x10400));
+                SeekControlAnimationToEnd((struct Data_SeekControlAnimationToEnd_arg0 *) (&arg0->padding_4[0xB4] + 0x17C00));
             } else {
                 target_020c0b64 = 1;
-                target_021e66e0(arg0, 1U, 1, 1);
-                target_021e69a8(arg0, target_020c0b64, 1, 1);
-                target_021e7ba8((struct Data_func_ov002_021e7ba8_arg0 *) arg0, 0, 1);
-                target_021ea6d4(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x270] + 0x10000));
+                SetMenuDisplayStateAndZoom(arg0, 1U, 1, 1);
+                LoadMenuScreenBackgrounds(arg0, target_020c0b64, 1, 1);
+                SelectFourOptionMenuEntry((struct Data_func_ov002_021e7ba8_arg0 *) arg0, 0, 1);
+                RefreshMenuEntryAndChildren(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x270] + 0x10000));
             }
         } else {
             target_020c0b64 = 4;
-            target_021e74ac((struct Data_func_ov002_021e74ac_arg0 *) arg0, target_021a2be0);
-            target_021e66e0(arg0, target_020c0b64, 1, 1);
-            target_021e69a8(arg0, target_020c0b64, 1, 1);
-            target_021eb1ec((struct Data_func_ov002_021eb1ec_arg0 *) arg0, 1, 0);
-            target_021e72a0((struct Data_func_ov002_021e72a0_arg0 *) arg0, 0, 0U, 0);
-            target_021e97e8((struct Data_func_ov002_021e97e8_arg0 *) arg0, 1, 1);
-            target_021ea6d4(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x1E0] + 0x10800));
-            target_0200e360((struct Data_func_0200e360_arg0 *) (&arg0->padding_4[0xB4] + 0x17C00));
+            LoadMenuSlotTilemap((struct Data_func_ov002_021e74ac_arg0 *) arg0, target_021a2be0);
+            SetMenuDisplayStateAndZoom(arg0, target_020c0b64, 1, 1);
+            LoadMenuScreenBackgrounds(arg0, target_020c0b64, 1, 1);
+            SetMenuEntryAnimationState((struct Data_func_ov002_021eb1ec_arg0 *) arg0, 1, 0);
+            RefreshMenuSlotVisibility((struct Data_func_ov002_021e72a0_arg0 *) arg0, 0, 0U, 0);
+            ConfigureRecordMenuActions((struct Data_func_ov002_021e97e8_arg0 *) arg0, 1, 1);
+            RefreshMenuEntryAndChildren(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x1E0] + 0x10800));
+            SeekControlAnimationToEnd((struct Data_SeekControlAnimationToEnd_arg0 *) (&arg0->padding_4[0xB4] + 0x17C00));
         }
-        target_021eb284((struct Data_func_ov002_021eb284_arg0 *) arg0, target_021a2b98 + 0x50008);
+        SetMenuMessageTextIfReady((struct Data_func_ov002_021eb284_arg0 *) arg0, target_021a2b98 + 0x50008);
         break;
     default:
     case 0:
         if (target_020c0b55 != 0) {
-            arg0->field_2dc52 = (arg0->field_2dc52 & ~1) | (target_021ebeec(arg0) & 1);
-            if (target_02034e88((struct Data_func_02034e88_arg0 *) &target_021cc990) != 0) {
-                if (target_02028c98((struct Data_func_02028c98_arg0 *) &target_021a2d24) != 0) {
+            arg0->field_2dc52 = (arg0->field_2dc52 & ~1) | (UpdateDailyRecords(arg0) & 1);
+            if (IsMenuStateIdle((struct Data_IsMenuStateIdle_arg0 *) &target_021cc990) != 0) {
+                if (UpdateUnlockFlags((struct Data_UpdateUnlockFlags_arg0 *) &target_021a2d24) != 0) {
                     M2C_FIELD(&target_021cad24, u8 *, 0xB08) = 1U;
                 }
-                if (target_020296a8((s32 *) &target_021a2d24) != 0) {
+                if (ApplyUnlockRewards((s32 *) &target_021a2d24) != 0) {
                     u32 *flags = (u32 *)&target_021a5850;
 u8 *slot = &M2C_FIELD(&target_021cad24, u8 *, 0xB08);
 u8 pending = 1;
@@ -2771,39 +2817,39 @@ u8 pending = 1;
                     *slot = pending;
                 }
                 if (M2C_FIELD(&target_021cad24, u8 *, 0xB08) != 0) {
-                    target_0202c25c((struct Data_func_0202c25c_arg0 *) &target_021a2d24);
+                    CommitSaveWithWorkerSync((struct Data_CommitSaveWithWorkerSync_arg0 *) &target_021a2d24);
                 }
                 if (((u32) (arg0->field_2dc52 << 0x1F) >> 0x1F) != 0) {
                     var_r4 = 1;
-                    target_021eb5e4(arg0, NULL, 0);
-                    arg0->field_2dc52 = (arg0->field_2dc52 & ~2) | ((u32) (target_021eb548(arg0, (struct Data_func_ov002_021eb548_arg1 *) target_021eb42c(arg0, 0, 0, 0)) << 0x1F) >> 0x1E);
+                    SortMenuEntriesByScore(arg0, NULL, 0);
+                    arg0->field_2dc52 = (arg0->field_2dc52 & ~2) | ((u32) (IsMenuRecordValid(arg0, (struct Data_func_ov002_021eb548_arg1 *) GetRankedMenuRecord(arg0, 0, 0, 0)) << 0x1F) >> 0x1E);
                 }
             } else {
                 arg0->field_2dc52 &= ~1;
             }
-            if (target_021e7700((struct Data_func_ov002_021e7700_arg0 *) arg0) != 0) {
+            if (IsMenuCursorSelectable((struct Data_func_ov002_021e7700_arg0 *) arg0) != 0) {
                 target_020c0b64 = 0;
-                target_021e66e0(arg0, 0U, 1, 1);
-                target_021e69a8(arg0, target_020c0b64, 1, 1);
-                target_021e7668((struct Data_func_ov002_021e7668_arg0 *) arg0);
+                SetMenuDisplayStateAndZoom(arg0, 0U, 1, 1);
+                LoadMenuScreenBackgrounds(arg0, target_020c0b64, 1, 1);
+                ShowSceneSelectionControls((struct Data_func_ov002_021e7668_arg0 *) arg0);
             } else {
-                target_021e69a8(arg0, target_020c0b64, 1, 1);
-                target_021e7ba8((struct Data_func_ov002_021e7ba8_arg0 *) arg0, 0, 1);
-                target_021ea6d4(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x270] + 0x10000));
+                LoadMenuScreenBackgrounds(arg0, target_020c0b64, 1, 1);
+                SelectFourOptionMenuEntry((struct Data_func_ov002_021e7ba8_arg0 *) arg0, 0, 1);
+                RefreshMenuEntryAndChildren(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x270] + 0x10000));
             }
         } else {
             target_020c0b64 = 4;
-            target_021e74ac((struct Data_func_ov002_021e74ac_arg0 *) arg0, target_021a2be0);
-            target_021e66e0(arg0, target_020c0b64, 1, 1);
-            target_021e69a8(arg0, target_020c0b64, 1, 1);
-            target_021e72a0((struct Data_func_ov002_021e72a0_arg0 *) arg0, 0, 0U, 0);
-            target_021e97e8((struct Data_func_ov002_021e97e8_arg0 *) arg0, 1, 1);
-            target_021ea6d4(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x1E0] + 0x10800));
+            LoadMenuSlotTilemap((struct Data_func_ov002_021e74ac_arg0 *) arg0, target_021a2be0);
+            SetMenuDisplayStateAndZoom(arg0, target_020c0b64, 1, 1);
+            LoadMenuScreenBackgrounds(arg0, target_020c0b64, 1, 1);
+            RefreshMenuSlotVisibility((struct Data_func_ov002_021e72a0_arg0 *) arg0, 0, 0U, 0);
+            ConfigureRecordMenuActions((struct Data_func_ov002_021e97e8_arg0 *) arg0, 1, 1);
+            RefreshMenuEntryAndChildren(arg0, (struct Data_func_ov002_021ea6d4_arg1 *) (&arg0->padding_4[0x1E0] + 0x10800));
         }
         break;
     }
     arg0->field_2dc44 = target_020c0b64;
     if (var_r4 == 0) {
-        target_021eb5e4(arg0, NULL, 0);
+        SortMenuEntriesByScore(arg0, NULL, 0);
     }
 }

@@ -1,3 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferConnectionActions ov005_021ffc6c_usa_UpdateTransferConnectionActions
+#define IsChannelIdle target_0201dc28
+#define HasTransferField0C target_0201daf4
+#define IsTransferIdleFlagClear target_0220286c
+#define IsTransferWidgetActive target_02202b54
+#define IsTransferWidgetInactive target_02202b90
+#define GetTransferStateByte target_0201dc54
+#define GetTransferChannelStatus target_021ff998
+#define DrainChannelAndReset target_0201db08
+#define SetTransferPromptCallback target_021fc004
+#define HideTransferPromptControls target_020387d4
+#define ShowTransferErrorDialog target_021ffddc
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 struct Screen;
@@ -6,40 +20,40 @@ extern "C" {
 extern Action target_020bfc00;
 extern MemberCallbackRecord target_02204fa0[];
 extern u8 *target_021a2b34;
-int target_0201dc28(u8 *), target_0201daf4(u8 *), target_0220286c(u8 *),
-    target_02202b54(u8 *), target_02202b90(u8 *), target_0201dc54(u8 *),
-    target_021ff998(u8 *);
-void target_0201db08(u8 *), target_021fc004(u8 *, int, Action),
-    target_020387d4(u8 *), target_021ffddc(u8 *);
+int IsChannelIdle(u8 *), HasTransferField0C(u8 *), IsTransferIdleFlagClear(u8 *),
+    IsTransferWidgetActive(u8 *), IsTransferWidgetInactive(u8 *), GetTransferStateByte(u8 *),
+    GetTransferChannelStatus(u8 *);
+void DrainChannelAndReset(u8 *), SetTransferPromptCallback(u8 *, int, Action),
+    HideTransferPromptControls(u8 *), ShowTransferErrorDialog(u8 *);
 }
 
-extern "C" void ov005_021ffc6c_usa_UpdateTransferConnectionActions(u8 *s) {
+extern "C" void UpdateTransferConnectionActions(u8 *s) {
   int first, second;
   u8 *connection = target_021a2b34;
-  if (!**(u8 **)(s + 0x28e7c) && target_0201dc28(connection)) {
-    int idle = !target_0201daf4(connection);
+  if (!**(u8 **)(s + 0x28e7c) && IsChannelIdle(connection)) {
+    int idle = !HasTransferField0C(connection);
     if (!idle)
-      target_0201db08(connection);
+      DrainChannelAndReset(connection);
   }
-  if (s[0x28e81] && !s[0x28e8d] && target_0220286c(s) &&
+  if (s[0x28e81] && !s[0x28e8d] && IsTransferIdleFlagClear(s) &&
       !*(int *)(s + 0x2544)) {
-    first = target_02202b54(s);
-    second = target_02202b90(s);
+    first = IsTransferWidgetActive(s);
+    second = IsTransferWidgetInactive(s);
     if (first == 0 && second == 0)
       return;
-    if (!target_0201dc54(connection)) {
-      int valid = target_021ff998(s) >= 0;
+    if (!GetTransferStateByte(connection)) {
+      int valid = GetTransferChannelStatus(s) >= 0;
       if (valid) {
-        target_021fc004(s, 0, target_020bfc00);
+        SetTransferPromptCallback(s, 0, target_020bfc00);
         s[0x264c] &= ~0x80;
         if (first) {
           MemberCallbackRecord cb = target_02204fa0[34];
           cb.encodedThisAdjustment -= 112;
           *(MemberCallbackRecord *)(s + 0x158) = cb;
-          target_020387d4(s);
+          HideTransferPromptControls(s);
           s[0x28e8d] = 1;
         } else if (second)
-          target_021ffddc(s);
+          ShowTransferErrorDialog(s);
       }
     }
   }

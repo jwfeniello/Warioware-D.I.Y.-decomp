@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfigureMenuWidgetSpriteGroup ov004_021dedb0_usa_idavirtual
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define SetSpriteAnimParams target_020118bc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -62,10 +67,10 @@ struct VirtualInterface0 {
     virtual void method_13();
     virtual void invoke(int *, void *);
 };
-extern "C" void target_02010eb0(...);
-extern "C" void target_020118bc(...);
+extern "C" void AttachChildToVector_02010eb0(...);
+extern "C" void SetSpriteAnimParams(...);
 
-extern "C" void  ov004_021dedb0_usa_idavirtual(void *a1, int a2, int *a3, int a4, void *a5, int a6, int a7, int a8)
+extern "C" void  ConfigureMenuWidgetSpriteGroup(void *a1, int a2, int *a3, int a4, void *a5, int a6, int a7, int a8)
 {
   int i; 
   u8 *v13; 
@@ -73,10 +78,10 @@ extern "C" void  ov004_021dedb0_usa_idavirtual(void *a1, int a2, int *a3, int a4
   for ( i = 0; i < a4; ++i )
   {
     v13 = (u8 *)(a2 + 380 * i);
-    target_020118bc(v13, a6, a7, a8);
+    SetSpriteAnimParams(v13, a6, a7, a8);
     ((VirtualInterface0 *)(v13))->invoke(&a3[16 * i], a5);
     v13[188] = i;
-    target_02010eb0(a1, v13);
+    AttachChildToVector_02010eb0(a1, v13);
   }
 }
 

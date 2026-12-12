@@ -1,3 +1,25 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define GetEntryAt target_0201168c
+#define DrawPromptWindowFrame target_021ea640
+#define SetPromptTextFromTable target_02037cb4
+#define InitTempoTiming target_020346e8
+#define UpdatePlayheadSprites target_021eb160
+#define SelectInstrumentEditingTab target_021e5240
+#define SetSpriteAnimationIndex target_0200aa2c
+#define LoadResourceAtOffset target_02037c4c
+#define PlaySoundEffect target_02005ba4
+#define UpdateWidgetMotionAnimation target_02037d88
+#define ConfigureScoreTouchRegion target_021ea214
+#define StopSoundStreamIfActive target_020183dc
+#define SetMasterVolume target_0200620c
+#define UpdateAnimationTimer target_0200d814
+#define PositionScrollWidget_021e9894 target_021e9894
+#define ToggleSoundSubPanel target_021e68f0
+#define HideScoreControlsWhileBusy target_021eb444
+#define ResetEditorIdleTimer target_02039d3c
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -16,26 +38,26 @@ extern s32 target_021a2c48;
 extern u8 target_02208198[];
 extern u8 target_02207dc4[];
 extern u8 target_02207820[];
-s32 target_0201168c(void *p, int idx);
-void target_02037cb4(Self *self, int v, int z);
-void target_02037c4c(Self *self, int v, int z);
-void target_02005ba4(void *p, int v);
-void target_02011960(void *p, int a, int b);
-void target_02037d88(void *p, s16 a, s16 b, s16 c, int d, int e);
-void target_0200ea20(void *p, int on);
-void target_021ea214(Self *self);
-void target_020346e8(void *p, int v);
-void target_020183dc(void *p);
-void target_0200620c(void *p, int a, int b);
-void target_021eb160(Self *self);
-void target_021e5240(Self *self, void *p);
-void target_0200aa2c(void *p, s16 v);
-void target_021ea640(Self *self);
-void target_0200d814(void *p);
-void target_021e9894(Self *self);
-void target_021e68f0(Self *self, void *p);
-void target_021eb444(Self *self);
-void target_02039d3c(Self *self);
+s32 GetEntryAt(void *p, int idx);
+void SetPromptTextFromTable(Self *self, int v, int z);
+void LoadResourceAtOffset(Self *self, int v, int z);
+void PlaySoundEffect(void *p, int v);
+void SetEntryAnimation(void *p, int a, int b);
+void UpdateWidgetMotionAnimation(void *p, s16 a, s16 b, s16 c, int d, int e);
+void SetControlVisibility(void *p, int on);
+void ConfigureScoreTouchRegion(Self *self);
+void InitTempoTiming(void *p, int v);
+void StopSoundStreamIfActive(void *p);
+void SetMasterVolume(void *p, int a, int b);
+void UpdatePlayheadSprites(Self *self);
+void SelectInstrumentEditingTab(Self *self, void *p);
+void SetSpriteAnimationIndex(void *p, s16 v);
+void DrawPromptWindowFrame(Self *self);
+void UpdateAnimationTimer(void *p);
+void PositionScrollWidget_021e9894(Self *self);
+void ToggleSoundSubPanel(Self *self, void *p);
+void HideScoreControlsWhileBusy(Self *self);
+void ResetEditorIdleTimer(Self *self);
 }
 
 struct Flag{u8 on:1;u8 rest:7;};
@@ -53,19 +75,19 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     s16 kind;
     int i;
 
-    v = target_0201168c(A(0x25ec), self->kind);
+    v = GetEntryAt(A(0x25ec), self->kind);
     if (self->kind == 2)
-        v = target_0201168c(A(0x2ca4), self->kind2);
+        v = GetEntryAt(A(0x2ca4), self->kind2);
     if (self->f2b744 != 2) {
-        target_02037cb4(self, v, 0);
+        SetPromptTextFromTable(self, v, 0);
         self->f2b744 = 0;
     } else {
-        target_02037c4c(self, v, 0);
+        LoadResourceAtOffset(self, v, 0);
     }
-    target_02005ba4(A(0x2347c), 5);
-    target_02011960(A(0x342c), 0, 0);
+    PlaySoundEffect(A(0x2347c), 5);
+    SetEntryAnimation(A(0x342c), 0, 0);
     {
-    target_02037d88(A(0x2207c), ((s16 *)(target_021fb398 + self->kind * 64))[4], ((s16 *)(target_021fb398 + self->kind * 64))[1], (s16)(((s16 *)(target_021fb398 + self->kind * 64))[2] + 0xc0), target_021fcef8[1], target_021fcef8[2]);
+    UpdateWidgetMotionAnimation(A(0x2207c), ((s16 *)(target_021fb398 + self->kind * 64))[4], ((s16 *)(target_021fb398 + self->kind * 64))[1], (s16)(((s16 *)(target_021fb398 + self->kind * 64))[2] + 0xc0), target_021fcef8[1], target_021fcef8[2]);
     }
     self->fl3fd8.on = 0;
     self->fl4148.on = 0;
@@ -74,9 +96,9 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     self->fl3cf8.on = 1;
     self->fl3e68.on = 1;
     self->fl168b8.on = 1;
-    target_0200ea20(self->panels[0].b, 0);
-    target_0200ea20(self->panels[1].b, 0);
-    target_0200ea20(self->panels[2].b, 0);
+    SetControlVisibility(self->panels[0].b, 0);
+    SetControlVisibility(self->panels[1].b, 0);
+    SetControlVisibility(self->panels[2].b, 0);
 
     self->pos = *(Pos *)target_020bfc00;
     Sub *f = &self->sub;
@@ -87,26 +109,26 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
     }
     for (i = 0; i < 0x7f; i++)
         { Widget *w = &self->widgets[i]; w->priority = 0; }
-    target_021ea214(self);
+    ConfigureScoreTouchRegion(self);
 
     if (self->mode == 3) {
-        target_020346e8(A(0x2be4c), 0);
-        target_020183dc(A(0x2bf78));
-        target_0200620c(target_020ca010, 0x7f, 1);
+        InitTempoTiming(A(0x2be4c), 0);
+        StopSoundStreamIfActive(A(0x2bf78));
+        SetMasterVolume(target_020ca010, 0x7f, 1);
         target_021a2b3c[5] &= ~0x20;
-        target_02011960(A(0x64f4), 0, target_021a2c40 == 1 ? 3 : 0);
-        target_021eb160(self);
+        SetEntryAnimation(A(0x64f4), 0, target_021a2c40 == 1 ? 3 : 0);
+        UpdatePlayheadSprites(self);
         if ((u32)(self->f2b740 - 1) <= 1)
-            target_021e5240(self, A(0x44d4));
-        target_0200aa2c(A(0x470c), 0xdd);
+            SelectInstrumentEditingTab(self, A(0x44d4));
+        SetSpriteAnimationIndex(A(0x470c), 0xdd);
         self->table = target_02208198;
-        target_021ea640(self);
+        DrawPromptWindowFrame(self);
     }
 
     kind = self->kind;
     switch (kind) {
     case 2:
-        target_0201168c(A(0x2ca4), self->kind2);
+        GetEntryAt(A(0x2ca4), self->kind2);
         self->fl2618.on = 0;
         self->fl2cd0.on = 1;
         self->fl32e8.on = 0;
@@ -117,20 +139,20 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
         self->fl38a8.on = 0;
         self->fl3b88.on = 0;
         self->fl3cf8.on = 1;
-        target_021ea640(self);
+        DrawPromptWindowFrame(self);
         break;
     case 3:
-        target_020346e8(A(0x2be4c), -20);
-        target_0200d814(A(0x6518));
-        target_02011960(A(0x64f4), 0, 6);
-        target_021eb160(self);
+        InitTempoTiming(A(0x2be4c), -20);
+        UpdateAnimationTimer(A(0x6518));
+        SetEntryAnimation(A(0x64f4), 0, 6);
+        UpdatePlayheadSprites(self);
         if ((u32)(self->f2b740 - 1) <= 1)
-            target_021e5240(self, A(0x44d4));
-        target_02037cb4(self, v, 0);
+            SelectInstrumentEditingTab(self, A(0x44d4));
+        SetPromptTextFromTable(self, v, 0);
         self->table = target_02207dc4;
-        target_02011960(A(0x4644), 2, 0);
-        target_0200ea20(self->panels[0].b, 0);
-        target_021ea640(self);
+        SetEntryAnimation(A(0x4644), 2, 0);
+        SetControlVisibility(self->panels[0].b, 0);
+        DrawPromptWindowFrame(self);
         self->f44 = 0;
         {
         Pos p = *(Pos *)(target_02207820 + 0x398);
@@ -138,7 +160,7 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
         self->pos = p;
         }
         self->fl2618.on = 0;
-        target_0200ea20(A(0x2b30), 0);
+        SetControlVisibility(A(0x2b30), 0);
         self->fl32e8.on = 0;
         self->fl3458.on = 1;
         self->fl35c8.on = 0;
@@ -147,18 +169,18 @@ extern "C" void ov018_021e48b0_usa_Function(Self *self)
         self->fl3a18.on = 0;
         self->fl3cf8.on = 0;
         self->fl3b88.on = 0;
-        target_021e9894(self);
+        PositionScrollWidget_021e9894(self);
         self->fl168b8.on = 0;
         if (!f->fl.on)
-            target_021e68f0(self, A(0x4fbc));
-        target_0200aa2c(A(0x51f4), (s16)(target_021a2c48 * 3 + 0x116));
+            ToggleSoundSubPanel(self, A(0x4fbc));
+        SetSpriteAnimationIndex(A(0x51f4), (s16)(target_021a2c48 * 3 + 0x116));
         for (i = 0; i < 0x7f; i++)
             { Widget *w = &self->widgets[i]; w->priority = 1; }
         break;
     default:
         self->f2b748 = kind;
     }
-    target_021eb444(self);
-    target_02039d3c(self);
+    HideScoreControlsWhileBusy(self);
+    ResetEditorIdleTimer(self);
 }
 typedef char chk1[(int)&((Self*)0)->widgets == 0xb08c ? 1 : -1];typedef char chk2[(int)&((Self*)0)->f2b748 == 0x2b748 ? 1 : -1];

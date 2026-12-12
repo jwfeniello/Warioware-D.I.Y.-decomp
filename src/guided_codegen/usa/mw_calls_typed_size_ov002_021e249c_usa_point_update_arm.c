@@ -1,4 +1,104 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RestartMenuControlAnimationA87 ov002_021e249c_usa_point_update
+#define SetControlVisibility target_0200ea20
+#define RestartControlAnimation target_0200f274
+#define SetEntryAnimation target_02011960
+#define Thunk_DestructMicrogameScene_021ed31c target_021ed31c
+#define Thunk_DestructMicrogameScene_021ed33c target_021ed33c
+#define SetTrackTempoAndShowControl target_021ed61c
+#define ApplySceneLayerStep_021ed69c target_021ed69c
+#define LoadCanvasCharFileWithFormat target_01ff8540
+#define CheckFileExistsWhenIdle target_0200604c
+#define UpdateUnlockFlags target_02028c98
+#define ApplyUnlockRewards target_020296a8
+#define IsMenuStateIdle target_02034e88
+#define CheckScriptSceneReady target_02046d6c
+#define IsMenuCursorSelectable target_021e7700
+#define GetRankedMenuRecord target_021eb42c
+#define IsMenuRecordValid target_021eb548
+#define UpdateDailyRecords target_021ebeec
+#define LoadAndRegisterPaletteFile target_0200b288
+#define LoadAndRegisterTextureFile target_0200b360
+#define SeekControlAnimationToEnd target_0200e360
+#define InitCanvasSurface target_01ff82f0
+#define LoadTwoResources target_0200136c
+#define DestructSceneBase target_02003b50
+#define ApplyDisplaySettings target_02003e9c
+#define PlaySoundEffect target_02005ba4
+#define StartScreenFadeOnce target_02005f30
+#define AllocDynamicBuffer target_02007994
+#define LoadSceneResourceDefault target_02007a58
+#define LoadBackgroundDefault target_02007f08
+#define LoadBgPaletteSlot target_020085c0
+#define LoadCharacterGraphicsFile target_020088e0
+#define AllocateTileBuffer target_02008d08
+#define SetSceneLayerParams target_02008ddc
+#define FillTilemapRange target_02008e20
+#define LoadScreenTilemap target_02009380
+#define ResetBackgroundLayers target_02009b20
+#define ReloadBackgroundPalettes target_02009b8c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define LoadSceneCharResource target_0200aff0
+#define LoadMessageBank target_0200c2e0
+#define StartAnimationSimple target_0200d730
+#define UpdateAnimationTimer target_0200d814
+#define SetAnimationActive target_0200ee2c
+#define MoveWidgetToAbsolutePosition target_0200efac
+#define SetScrollY target_0200f4f8
+#define StartSlideInVertical target_0200f5a4
+#define SetWidgetPositionX target_0200f5e0
+#define SetWidgetPositionY target_0200f610
+#define SetControlOffsetYAndRefresh target_0200f67c
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define AttachSpriteWidgetToVector target_020114b0
+#define SetSpriteAnimParams target_020118bc
+#define ShowControlWithParams target_02012198
+#define DrawTextToBackgroundLayer target_02016fe4
+#define InitAndSetField40 target_020176ac
+#define ResetTileRowAndPointer target_0202b428
+#define CommitSaveWithWorkerSync target_0202c25c
+#define SelectScriptAndLoadRecord target_02034c58
+#define CallInitializeScenePromptControls target_0203566c
+#define InitializeScenePromptControls target_02035678
+#define InitSceneFadeAnimation target_02039948
+#define InitSceneScriptControls target_02039d9c
+#define SetPositionAndUpdate target_0203d88c
+#define ConfigureMenuWidget target_02040a8c
+#define SetTextControl220 target_02042af0
+#define SetTextControl224 target_02042b08
+#define SetTextOffsetAndApply target_02042b20
+#define SetTextControl22C target_02042b3c
+#define SetTextControl230 target_02042b54
+#define SetRecordSlotPointer target_02042b6c
+#define SetMenuSpriteSlotPointer target_02042b98
+#define SetTextControlLayout target_02042bc4
+#define SetMenuSlotPointer target_02042bf4
+#define SetField2AC target_02042c20
+#define CallLoadCanvasTextScreen target_02043688
+#define SetBackgroundControlValue target_02043aa0
+#define HideControlAndRefresh target_02045e50
+#define SetMenuControlsVisibility target_020463c0
+#define InitSceneScriptSpriteControl target_02046ca8
+#define SceneInit_021e0124 target_021e0124
+#define SetSpritePosition_021e194c target_021e194c
+#define ReleaseSceneResources_021e1964 target_021e1964
+#define ShowMenuNotificationAndSetPos target_021e1cac
+#define SetMenuDisplayStateAndZoom target_021e66e0
+#define LoadMenuScreenBackgrounds target_021e69a8
+#define RefreshMenuSlotVisibility target_021e72a0
+#define LoadMenuSlotTilemap target_021e74ac
+#define SetMenuPanelControlsVisibility target_021e751c
+#define ShowSceneSelectionControls target_021e7668
+#define SelectFourOptionMenuEntry target_021e7ba8
+#define SelectMenuCategory target_021e7d4c
+#define ConfigureRecordMenuActions target_021e97e8
+#define RefreshMenuEntryAndChildren target_021ea6d4
+#define SetMenuEntryAnimationState target_021eb1ec
+#define SetMenuMessageTextIfReady target_021eb284
+#define StartMenuZoom target_021eb2c8
+#define SortMenuEntriesByScore target_021eb5e4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -50,8 +150,8 @@ extern M2C_UNK target_021a0b5c;
 extern M2C_UNK target_021a4d24;
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_021cc990;
-extern M2C_UNK target_021ed31c;
-extern M2C_UNK target_021ed33c;
+extern M2C_UNK Thunk_DestructMicrogameScene_021ed31c;
+extern M2C_UNK Thunk_DestructMicrogameScene_021ed33c;
 extern M2C_UNK target_021ed3f0;
 extern M2C_UNK target_021ed484;
 extern M2C_UNK target_021ef7c0;
@@ -74,8 +174,8 @@ extern s32 target_021a5850;
 extern s32 target_021ed444;
 extern s32 target_021ed51c;
 extern s32 target_021ed59c;
-extern s32 target_021ed61c;
-extern s32 target_021ed69c;
+extern s32 SetTrackTempoAndShowControl;
+extern s32 ApplySceneLayerStep_021ed69c;
 extern s32 target_021ed75c;
 extern s32 target_021edcdc;
 extern s32 target_021ee09c;
@@ -114,101 +214,101 @@ extern u32 target_020c0b64;
 extern u8 target_020c0b55;
 extern u8 target_021a2b67;
 extern u8 target_021a2b68;
-s32 target_01ff8540();
-s32 target_0200604c();
-s32 target_02028c98();
-s32 target_020296a8();
-s32 target_02034e88();
-s32 target_02046d6c();
-s32 target_021e7700();
-s32 target_021eb42c();
-s32 target_021eb548();
-s32 target_021ebeec();
-u32 * target_0200b288();
-u32 * target_0200b360();
-u32 target_0200e360();
-void target_01ff82f0();
-void target_0200136c();
-void target_02003b50();
-void target_02003e9c();
-void target_02005ba4();
-void target_02005f30();
-void target_02007994();
-void target_02007a58();
-void target_02007f08();
-void target_020085c0();
-void target_020088e0();
-void target_02008d08();
-void target_02008ddc();
-void target_02008e20();
-void target_02009380();
-void target_02009b20();
-void target_02009b8c();
-void target_0200aa2c();
-void target_0200aff0();
-void target_0200c2e0();
-void target_0200d730();
-void target_0200d814();
-void target_0200ea20();
-void target_0200ee2c();
-void target_0200efac();
-void target_0200f274();
-void target_0200f4f8();
-void target_0200f5a4();
-void target_0200f5e0();
-void target_0200f610();
-void target_0200f67c();
-void target_02010eb0();
-void target_020114b0();
-void target_020118bc();
-void target_02011960();
-void target_02012198();
-void target_02016fe4();
-void target_020176ac();
-void target_0202b428();
-void target_0202c25c();
-void target_02034c58();
-void target_0203566c();
-void target_02035678();
-void target_02039948();
-void target_02039d9c();
-void target_0203d88c();
-void target_02040a8c();
-void target_02042af0();
-void target_02042b08();
-void target_02042b20();
-void target_02042b3c();
-void target_02042b54();
-void target_02042b6c();
-void target_02042b98();
-void target_02042bc4();
-void target_02042bf4();
-void target_02042c20();
-void target_02043688();
-void target_02043aa0();
-void target_02045e50();
-void target_020463c0();
-void target_02046ca8();
-void target_021e0124();
-void target_021e194c();
-void target_021e1964();
-void target_021e1cac();
-void target_021e66e0();
-void target_021e69a8();
-void target_021e72a0();
-void target_021e74ac();
-void target_021e751c();
-void target_021e7668();
-void target_021e7ba8();
-void target_021e7d4c();
-void target_021e97e8();
-void target_021ea6d4();
-void target_021eb1ec();
-void target_021eb284();
-void target_021eb2c8();
-void target_021eb5e4();
+s32 LoadCanvasCharFileWithFormat();
+s32 CheckFileExistsWhenIdle();
+s32 UpdateUnlockFlags();
+s32 ApplyUnlockRewards();
+s32 IsMenuStateIdle();
+s32 CheckScriptSceneReady();
+s32 IsMenuCursorSelectable();
+s32 GetRankedMenuRecord();
+s32 IsMenuRecordValid();
+s32 UpdateDailyRecords();
+u32 * LoadAndRegisterPaletteFile();
+u32 * LoadAndRegisterTextureFile();
+u32 SeekControlAnimationToEnd();
+void InitCanvasSurface();
+void LoadTwoResources();
+void DestructSceneBase();
+void ApplyDisplaySettings();
+void PlaySoundEffect();
+void StartScreenFadeOnce();
+void AllocDynamicBuffer();
+void LoadSceneResourceDefault();
+void LoadBackgroundDefault();
+void LoadBgPaletteSlot();
+void LoadCharacterGraphicsFile();
+void AllocateTileBuffer();
+void SetSceneLayerParams();
+void FillTilemapRange();
+void LoadScreenTilemap();
+void ResetBackgroundLayers();
+void ReloadBackgroundPalettes();
+void SetSpriteAnimationIndex();
+void LoadSceneCharResource();
+void LoadMessageBank();
+void StartAnimationSimple();
+void UpdateAnimationTimer();
+void SetControlVisibility();
+void SetAnimationActive();
+void MoveWidgetToAbsolutePosition();
+void RestartControlAnimation();
+void SetScrollY();
+void StartSlideInVertical();
+void SetWidgetPositionX();
+void SetWidgetPositionY();
+void SetControlOffsetYAndRefresh();
+void AttachChildToVector_02010eb0();
+void AttachSpriteWidgetToVector();
+void SetSpriteAnimParams();
+void SetEntryAnimation();
+void ShowControlWithParams();
+void DrawTextToBackgroundLayer();
+void InitAndSetField40();
+void ResetTileRowAndPointer();
+void CommitSaveWithWorkerSync();
+void SelectScriptAndLoadRecord();
+void CallInitializeScenePromptControls();
+void InitializeScenePromptControls();
+void InitSceneFadeAnimation();
+void InitSceneScriptControls();
+void SetPositionAndUpdate();
+void ConfigureMenuWidget();
+void SetTextControl220();
+void SetTextControl224();
+void SetTextOffsetAndApply();
+void SetTextControl22C();
+void SetTextControl230();
+void SetRecordSlotPointer();
+void SetMenuSpriteSlotPointer();
+void SetTextControlLayout();
+void SetMenuSlotPointer();
+void SetField2AC();
+void CallLoadCanvasTextScreen();
+void SetBackgroundControlValue();
+void HideControlAndRefresh();
+void SetMenuControlsVisibility();
+void InitSceneScriptSpriteControl();
+void SceneInit_021e0124();
+void SetSpritePosition_021e194c();
+void ReleaseSceneResources_021e1964();
+void ShowMenuNotificationAndSetPos();
+void SetMenuDisplayStateAndZoom();
+void LoadMenuScreenBackgrounds();
+void RefreshMenuSlotVisibility();
+void LoadMenuSlotTilemap();
+void SetMenuPanelControlsVisibility();
+void ShowSceneSelectionControls();
+void SelectFourOptionMenuEntry();
+void SelectMenuCategory();
+void ConfigureRecordMenuActions();
+void RefreshMenuEntryAndChildren();
+void SetMenuEntryAnimationState();
+void SetMenuMessageTextIfReady();
+void StartMenuZoom();
+void SortMenuEntriesByScore();
 
-void ov002_021e249c_usa_point_update(void *arg0, void *arg1) {
+void RestartMenuControlAnimationA87(void *arg0, void *arg1) {
     M2C_UNK outgoing_4;
     M2C_UNK outgoing_0;
     s32 temp_r1;
@@ -216,10 +316,10 @@ void ov002_021e249c_usa_point_update(void *arg0, void *arg1) {
     M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(&target_021cad24, s8 *, 0xB08) = 1;
     M2C_FIELD(&target_021a4d24, s8 *, 0xA87) = 1;
-    target_02011960(arg0 + 0xB774, 1, 0);
-    target_0200ea20(arg0 + 0xDCD4, 1);
+    SetEntryAnimation(arg0 + 0xB774, 1, 0);
+    SetControlVisibility(arg0 + 0xDCD4, 1);
     M2C_FIELD(arg0, s8 *, 0x2DC59) = 1;
-    target_0200f274(arg0 + 0x21C9C, 0x1EU);
+    RestartControlAnimation(arg0 + 0x21C9C, 0x1EU);
     {
         struct Point { s32 x, y; } point;
         point.x = M2C_FIELD(&target_021ef7c0, s32 *, 0x1B0);

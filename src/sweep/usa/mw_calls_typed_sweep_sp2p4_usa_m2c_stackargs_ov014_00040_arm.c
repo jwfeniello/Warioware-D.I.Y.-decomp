@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsRecordSlotUsed ov014_021e2330_usa_m2c_stackargs_sweep_sp2p4_byte
+#define PickRandomSceneVariant_021e268c ov014_021e268c_usa_m2c_stackargs_sweep_sp2p4_natural
+#define NextMicrogameRandomValue target_01ff8024
+#define IsPaintLayerNonEmpty target_02032224
+#define RuntimeU32Div target_020b4174
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,15 +40,15 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern M2C_UNK target_01ffe200;
 extern M2C_UNK target_021a2cd4;
 extern u64 target_020b4174_pair();
-s32 target_01ff8024(void *);
-s32 target_02032224(void *, M2C_UNK *);
-s32 target_020b4174(s32, s32);
+s32 NextMicrogameRandomValue(void *);
+s32 IsPaintLayerNonEmpty(void *, M2C_UNK *);
+s32 RuntimeU32Div(s32, s32);
 
-s32 ov014_021e2330_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0, s32 *arg1, s32 arg2) {
+s32 IsRecordSlotUsed(void *arg0, s32 *arg1, s32 arg2) {
     if (arg1 == NULL) {
         return 0;
     }
-    if (target_02032224(arg1, (s32 *) arg2) != 0) {
+    if (IsPaintLayerNonEmpty(arg1, (s32 *) arg2) != 0) {
         return 1;
     }
     if (M2C_FIELD((((void *)arg1) + arg2), u8 *, 0x3100) != 0) {
@@ -50,10 +57,10 @@ s32 ov014_021e2330_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0, s32 *arg1, s32
     return 0;
 }
 
-s32 ov014_021e268c_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
+s32 PickRandomSceneVariant_021e268c(void) {
     if ((u32) M2C_FIELD(&target_021a2cd4, u32 *, 0x18) <= 0x1A5E0U) {
         return 2;
     }
-    return SECOND_REG(target_020b4174_pair(target_01ff8024(&target_01ffe200), 3)) + 5;
+    return SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(&target_01ffe200), 3)) + 5;
 }
 

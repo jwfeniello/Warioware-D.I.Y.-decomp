@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RunStaticInitializers main_020b5ea4_usa_stack_layout
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -28,7 +31,7 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 static inline u32 MULTU_HI(u32 a, u32 b) { return (u32)(((u64)a * b) >> 32); }
 #define CLZ(value) __clz(value)
 
-void main_020b5ea4_usa_stack_layout(void) {
+void RunStaticInitializers(void) {
   M2C_UNK (**var_r4)();
   M2C_UNK (*temp_r0)();
 

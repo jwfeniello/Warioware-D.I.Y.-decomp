@@ -1,3 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BuildGamePreviewTiles main_02031678_usa_BuildGamePreviewTiles
+#define Alloc target_02002840
+#define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
+#define ResetMicrogameRuntime target_01ff9ccc
+#define DecodeMicrogameRulesAndInitializeObjects target_01ff9e48
+#define ConstructImageBuffer target_01ff81c4
+#define InitCanvasSurface target_01ff82f0
+#define MemCopy32 target_020955c4
+#define ConstructMicrogameRuntime target_01ff9ca0
+#define OperatorDelete_02002878 target_02002878
+#define DestructImageBuffer target_01ff81fc
+/* NAMES END */
 typedef unsigned char u8;
 struct Tiles {
   u8 *owner;
@@ -5,29 +18,29 @@ struct Tiles {
   u8 rest[32];
 };
 extern "C" {
-u8 *target_02002840(unsigned), *target_01ff9bc0(u8 *);
-void target_01ff9ccc(u8 *, int), target_01ff9e48(u8 *),
-    target_01ff81c4(Tiles *), target_01ff82f0(Tiles *, int, int),
+u8 *Alloc(unsigned), *ConstructMicrogameRuntime_01ff9bc0(u8 *);
+void ResetMicrogameRuntime(u8 *, int), DecodeMicrogameRulesAndInitializeObjects(u8 *),
+    ConstructImageBuffer(Tiles *), InitCanvasSurface(Tiles *, int, int),
     target_0202c934(u8 *, Tiles *, int, int, int),
-    target_020955c4(const void *, void *, unsigned), target_01ff9ca0(u8 *),
-    target_02002878(u8 *), target_01ff81fc(Tiles *);
+    MemCopy32(const void *, void *, unsigned), ConstructMicrogameRuntime(u8 *),
+    OperatorDelete_02002878(u8 *), DestructImageBuffer(Tiles *);
 }
 
-extern "C" void main_02031678_usa_BuildGamePreviewTiles(u8 *game) {
-  u8 *preview = target_02002840(0x321e4);
+extern "C" void BuildGamePreviewTiles(u8 *game) {
+  u8 *preview = Alloc(0x321e4);
   if (preview)
-    preview = target_01ff9bc0(preview);
-  target_01ff9ccc(preview, *(int *)(game + 0x18));
+    preview = ConstructMicrogameRuntime_01ff9bc0(preview);
+  ResetMicrogameRuntime(preview, *(int *)(game + 0x18));
   *(u8 **)preview = game;
-  target_01ff9e48(preview);
+  DecodeMicrogameRulesAndInitializeObjects(preview);
   Tiles tiles;
-  target_01ff81c4(&tiles);
-  target_01ff82f0(&tiles, 12, 8);
+  ConstructImageBuffer(&tiles);
+  InitCanvasSurface(&tiles, 12, 8);
   target_0202c934(preview, &tiles, 1, 0, 2);
-  target_020955c4(tiles.data, game + 0xea80, 0xc00);
+  MemCopy32(tiles.data, game + 0xea80, 0xc00);
   if (preview) {
-    target_01ff9ca0(preview);
-    target_02002878(preview);
+    ConstructMicrogameRuntime(preview);
+    OperatorDelete_02002878(preview);
   }
-  target_01ff81fc(&tiles);
+  DestructImageBuffer(&tiles);
 }

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ScrollListDownStep ov009_021dfa24_usa_m2c_records_sweep_sp2p4_natural
+#define PlaySoundEffect target_02005ba4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -40,9 +44,9 @@ struct Data_func_ov009_021dfa24_arg0 {
     u32 field_11274;
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_02005ba4(void *, s32);
+void PlaySoundEffect(void *, s32);
 
-void ov009_021dfa24_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_ov009_021dfa24_arg0 *arg0) {
+void ScrollListDownStep(struct Data_func_ov009_021dfa24_arg0 *arg0) {
     s32 temp_r1_2;
     u32 temp_lr;
     u32 temp_r1;
@@ -64,6 +68,6 @@ void ov009_021dfa24_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_ov009_0
     if (temp_lr == arg0->field_11268) {
         return;
     }
-    target_02005ba4(&arg0->padding_0[0x120], 5);
+    PlaySoundEffect(&arg0->padding_0[0x120], 5);
 }
 

@@ -1,4 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenGraphicsEditorModeSubPanel ov017_021ecbbc_usa_m2c_records_sweep_sp2p4_natural
+#define SelectAnimationFrameButton ov017_021ed4e0_usa_m2c_records_sweep_sp2p4_natural
+#define GetMessageString target_0200c3cc
+#define SetPromptTextImmediate target_02039814
+#define PlaySoundEffect target_02005ba4
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define RefreshGraphicsEditorState target_021eca68
+#define BuildRotatedStampImage target_021f0180
+#define UpdateToggleButtonFrame1DDFC target_021f4250
+#define UpdateToggleButtonFrame1DE2C target_021f429c
+#define UpdateToggleButtonFrame1DE18 target_021f42e8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,12 +42,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_02039814_arg0 {
+struct Data_SetPromptTextImmediate_arg0 {
     u8 padding_0[9168];
     u32 field_23d0;
     u32 field_23d4;
@@ -100,19 +113,19 @@ struct Data_func_ov017_021f42e8_arg0 {
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern s32 target_021a2760;
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void target_02005ba4(void *, s32);
-void target_0200f084(struct Data_func_0200f084_arg0 *, s16, s32, u16, u8);
-void target_02039814(struct Data_func_02039814_arg0 *, s32);
-void target_021eca68(struct Data_func_ov017_021eca68_arg0 *);
+s8 * GetMessageString(M2C_UNK *, s32);
+void PlaySoundEffect(void *, s32);
+void MoveWidgetToAbsolutePositionAlt(struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *, s16, s32, u16, u8);
+void SetPromptTextImmediate(struct Data_SetPromptTextImmediate_arg0 *, s32);
+void RefreshGraphicsEditorState(struct Data_func_ov017_021eca68_arg0 *);
 void target_021efc38(struct Data_func_ov017_021efc38_arg0 *, s32);
-void target_021f0180(struct Data_func_ov017_021f0180_arg0 *, s32);
+void BuildRotatedStampImage(struct Data_func_ov017_021f0180_arg0 *, s32);
 void target_021f0d50(struct Data_func_ov017_021f0d50_arg0 *, s32);
-void target_021f4250(struct Data_func_ov017_021f4250_arg0 *);
-void target_021f429c(struct Data_func_ov017_021f429c_arg0 *);
-void target_021f42e8(struct Data_func_ov017_021f42e8_arg0 *);
+void UpdateToggleButtonFrame1DDFC(struct Data_func_ov017_021f4250_arg0 *);
+void UpdateToggleButtonFrame1DE2C(struct Data_func_ov017_021f429c_arg0 *);
+void UpdateToggleButtonFrame1DE18(struct Data_func_ov017_021f42e8_arg0 *);
 
-void ov017_021ecbbc_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_ov017_021ecbbc_arg0 *arg0) {
+void OpenGraphicsEditorModeSubPanel(struct Data_func_ov017_021ecbbc_arg0 *arg0) {
     s16 temp_r0;
     s16 temp_r0_2;
     s8 var_r0;
@@ -122,13 +135,13 @@ void ov017_021ecbbc_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_ov017_0
     temp_r0 = arg0->field_2c62;
     switch (temp_r0) {
     case 6:
-        target_02039814((struct Data_func_02039814_arg0 *) arg0, (s32) target_0200c3cc(&target_021a2760, 0xF000E));
+        SetPromptTextImmediate((struct Data_SetPromptTextImmediate_arg0 *) arg0, (s32) GetMessageString(&target_021a2760, 0xF000E));
         break;
     case 7:
-        target_02039814((struct Data_func_02039814_arg0 *) arg0, (s32) target_0200c3cc(&target_021a2760, 0xF000F));
+        SetPromptTextImmediate((struct Data_SetPromptTextImmediate_arg0 *) arg0, (s32) GetMessageString(&target_021a2760, 0xF000F));
         break;
     default:
-        target_02039814((struct Data_func_02039814_arg0 *) arg0, (s32) target_0200c3cc(&target_021a2760, 0xF000D));
+        SetPromptTextImmediate((struct Data_SetPromptTextImmediate_arg0 *) arg0, (s32) GetMessageString(&target_021a2760, 0xF000D));
         break;
     }
     temp_r0_2 = arg0->field_2c62;
@@ -141,8 +154,8 @@ void ov017_021ecbbc_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_ov017_0
         }
         M2C_FIELD(arg0, s8 *, 0x1DE18) = var_r0;
         M2C_FIELD(arg0, s32 *, 0x1DE1C) = (s32) M2C_FIELD(arg0, s32 *, 0x1CDB8);
-        target_021f42e8((struct Data_func_ov017_021f42e8_arg0 *) arg0);
-        target_021f0180((struct Data_func_ov017_021f0180_arg0 *) arg0, 0x38);
+        UpdateToggleButtonFrame1DE18((struct Data_func_ov017_021f42e8_arg0 *) arg0);
+        BuildRotatedStampImage((struct Data_func_ov017_021f0180_arg0 *) arg0, 0x38);
         break;
     case 7:
         if (M2C_FIELD(arg0, s32 *, 0x1CDB4) != 0) {
@@ -152,7 +165,7 @@ void ov017_021ecbbc_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_ov017_0
         }
         M2C_FIELD(arg0, s8 *, 0x1DE2C) = var_r0_2;
         M2C_FIELD(arg0, s32 *, 0x1DE30) = (s32) M2C_FIELD(arg0, s32 *, 0x1CDB8);
-        target_021f429c((struct Data_func_ov017_021f429c_arg0 *) arg0);
+        UpdateToggleButtonFrame1DE2C((struct Data_func_ov017_021f429c_arg0 *) arg0);
         target_021f0d50((struct Data_func_ov017_021f0d50_arg0 *) arg0, 0x38);
         break;
     default:
@@ -163,23 +176,23 @@ void ov017_021ecbbc_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_ov017_0
         }
         M2C_FIELD(arg0, s8 *, 0x1DDFC) = var_r0_3;
         M2C_FIELD(arg0, s32 *, 0x1DE00) = (s32) M2C_FIELD(arg0, s32 *, 0x1CDB8);
-        target_021f4250((struct Data_func_ov017_021f4250_arg0 *) arg0);
+        UpdateToggleButtonFrame1DDFC((struct Data_func_ov017_021f4250_arg0 *) arg0);
         target_021efc38((struct Data_func_ov017_021efc38_arg0 *) arg0, 0x38);
         break;
     }
-    target_021eca68((struct Data_func_ov017_021eca68_arg0 *) arg0);
+    RefreshGraphicsEditorState((struct Data_func_ov017_021eca68_arg0 *) arg0);
 }
 
-void ov017_021ed4e0_usa_m2c_records_sweep_sp2p4_natural(struct Data_func_ov017_021ed4e0_arg0 *arg0, struct Data_func_ov017_021ed4e0_arg1 *arg1) {
+void SelectAnimationFrameButton(struct Data_func_ov017_021ed4e0_arg0 *arg0, struct Data_func_ov017_021ed4e0_arg1 *arg1) {
     u8 outgoing_0;
 
     if (arg0->field_1de3c == (arg1->field_bc + 1)) {
         return;
     }
-    target_02005ba4(&arg0->padding_0[0x364] + 0x2800, (s32) M2C_FIELD(M2C_FIELD(arg1, void **, 4), s16 *, 0x14));
+    PlaySoundEffect(&arg0->padding_0[0x364] + 0x2800, (s32) M2C_FIELD(M2C_FIELD(arg1, void **, 4), s16 *, 0x14));
     arg0->field_1de3c = arg1->field_bc + 1;
     target_021f0d50((struct Data_func_ov017_021f0d50_arg0 *) arg0, 0x38);
     outgoing_0 = 4;
-    target_0200f084((struct Data_func_0200f084_arg0 *) (&arg0->padding_0[0x3F8] + 0x12C00), M2C_FIELD(arg1, s16 *, 0x14), (s32) M2C_FIELD(arg1, s16 *, 0x16), 8U, outgoing_0);
+    MoveWidgetToAbsolutePositionAlt((struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *) (&arg0->padding_0[0x3F8] + 0x12C00), M2C_FIELD(arg1, s16 *, 0x14), (s32) M2C_FIELD(arg1, s16 *, 0x16), 8U, outgoing_0);
 }
 

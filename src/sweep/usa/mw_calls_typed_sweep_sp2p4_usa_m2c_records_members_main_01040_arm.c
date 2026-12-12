@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearNetworkBuffer main_02024664_usa_m2c_records_members_sweep_sp2p4_natural
+#define MemClearWrapper target_02020b8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02024664_arg2 {
+struct Data_ClearNetworkBuffer_arg2 {
     u8 padding_0[2];
     u8 field_2;
     u8 field_3;
@@ -39,20 +43,20 @@ struct Data_func_02024664_arg2 {
     s32 field_8c;
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_02020b8c(s32);
+void MemClearWrapper(s32);
 
-void main_02024664_usa_m2c_records_members_sweep_sp2p4_natural(s32 arg0, s32 arg1, struct Data_func_02024664_arg2 *arg2) {
+void ClearNetworkBuffer(s32 arg0, s32 arg1, struct Data_ClearNetworkBuffer_arg2 *arg2) {
     if (arg2->field_80 == NULL) {
-        target_02020b8c(0x16D7);
+        MemClearWrapper(0x16D7);
     }
     if ((arg0 < 0) || (arg0 >= (s32) arg2->field_8c)) {
-        target_02020b8c(0x16D8);
+        MemClearWrapper(0x16D8);
     }
     if ((arg1 < 0) || (arg1 >= (s32) arg2->field_8c)) {
-        target_02020b8c(0x16D9);
+        MemClearWrapper(0x16D9);
     }
     if (arg0 != arg2->field_80[arg0]) {
-        target_02020b8c(0x16DC);
+        MemClearWrapper(0x16DC);
     }
     arg2->field_80[arg0] = (u32) arg1;
     arg2->field_2 = 1;

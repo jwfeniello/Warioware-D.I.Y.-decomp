@@ -1,13 +1,18 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawOrientedTaggedText main_0200bf04_usa_DrawOrientedTaggedText
+#define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
+#define MemClear target_020b68d0
+/* NAMES END */
 #include "src/guided_codegen/usa/text_direction.h"
-extern "C" void target_0208b9cc(TextCanvas *, int, int, int, const char *,
+extern "C" void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *,
                                 TagCallback, void *, Direction);
 extern "C" void
-main_0200bf04_usa_DrawOrientedTaggedText(TextCanvas *canvas, int x, int y,
+DrawOrientedTaggedText(TextCanvas *canvas, int x, int y,
                                          int color, const char *text,
                                          TagCallback callback, void *context) {
   Direction dir;
   void *font = canvas->font;
-  target_020b68d0(&dir, sizeof(dir));
+  MemClear(&dir, sizeof(dir));
   switch (static_cast<const CanvasFont *>(font)->info->glyph->flags) {
   case 0:
   case 7:
@@ -26,5 +31,5 @@ main_0200bf04_usa_DrawOrientedTaggedText(TextCanvas *canvas, int x, int y,
     dir.y = -1;
     break;
   }
-  target_0208b9cc(canvas, x, y, color, text, callback, context, dir);
+  NNSi_G2dTextCanvasDrawTaggedText(canvas, x, y, color, text, callback, context, dir);
 }

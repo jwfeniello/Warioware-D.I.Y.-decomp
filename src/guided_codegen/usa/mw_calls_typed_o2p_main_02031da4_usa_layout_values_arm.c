@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopySoundRecordData main_02031da4_usa_layout_values
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,7 +63,7 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_02031da4_arg0 {
+struct Data_CopySoundRecordData_arg0 {
     u8 padding_0[271];
     u8 field_10f;
     u8 field_110;
@@ -68,7 +71,7 @@ struct Data_func_02031da4_arg0 {
     u8 field_112;
     u8 field_113;
 };
-struct Data_func_02031da4_arg1 {
+struct Data_CopySoundRecordData_arg1 {
     u8 padding_0[271];
     u8 field_10f;
     u8 field_110;
@@ -77,13 +80,13 @@ struct Data_func_02031da4_arg1 {
     u8 field_113;
 };
 
-void main_02031da4_usa_layout_values(struct Data_func_02031da4_arg0 *arg0,struct Data_func_02031da4_arg1 *arg1)
+void CopySoundRecordData(struct Data_CopySoundRecordData_arg0 *arg0,struct Data_CopySoundRecordData_arg1 *arg1)
 
 {
   int iVar1;
-  struct Data_func_02031da4_arg0 *pDVar2;
+  struct Data_CopySoundRecordData_arg0 *pDVar2;
   uchar *puVar3;
-  struct Data_func_02031da4_arg1 *pDVar4;
+  struct Data_CopySoundRecordData_arg1 *pDVar4;
   uchar *puVar5;
   
   iVar1 = 0x80;
@@ -92,8 +95,8 @@ void main_02031da4_usa_layout_values(struct Data_func_02031da4_arg0 *arg0,struct
   do {
     iVar1 = iVar1 + -1;
     pDVar2->padding_0[0] = pDVar4->padding_0[0];
-    pDVar2 = (struct Data_func_02031da4_arg0 *)(pDVar2->padding_0 + 1);
-    pDVar4 = (struct Data_func_02031da4_arg1 *)(pDVar4->padding_0 + 1);
+    pDVar2 = (struct Data_CopySoundRecordData_arg0 *)(pDVar2->padding_0 + 1);
+    pDVar4 = (struct Data_CopySoundRecordData_arg1 *)(pDVar4->padding_0 + 1);
   } while (iVar1 != 0);
   iVar1 = 0x80;
   puVar5 = arg1->padding_0 + 0x80;

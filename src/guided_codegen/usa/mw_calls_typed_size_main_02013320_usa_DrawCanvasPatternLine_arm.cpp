@@ -1,12 +1,17 @@
-extern "C" int target_020a7c54(int);
-extern "C" void target_02012dc8(void *, int, int);
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawCanvasPatternLine main_02013320_usa_DrawCanvasPatternLine
+#define Abs_020a7c54 target_020a7c54
+#define DrawPatternPixel target_02012dc8
+/* NAMES END */
+extern "C" int Abs_020a7c54(int);
+extern "C" void DrawPatternPixel(void *, int, int);
 
-extern "C" void main_02013320_usa_DrawCanvasPatternLine(void *canvas, int x,
+extern "C" void DrawCanvasPatternLine(void *canvas, int x,
                                                         int y, int endX,
                                                         int endY) {
   int error;
-  int dx = target_020a7c54(endX - x);
-  int dy = target_020a7c54(endY - y);
+  int dx = Abs_020a7c54(endX - x);
+  int dy = Abs_020a7c54(endY - y);
   int step = (x < endX && y < endY) ? 1 : -1;
   if (dx > dy) {
     if (x > endX) {
@@ -19,7 +24,7 @@ extern "C" void main_02013320_usa_DrawCanvasPatternLine(void *canvas, int x,
     }
     error = dx / 2;
     for (; x <= endX; ++x) {
-      target_02012dc8(canvas, x, y);
+      DrawPatternPixel(canvas, x, y);
       error -= dy;
       if (error < 0) {
         error += dx;
@@ -37,7 +42,7 @@ extern "C" void main_02013320_usa_DrawCanvasPatternLine(void *canvas, int x,
     }
     error = dy / 2;
     for (; y <= endY; ++y) {
-      target_02012dc8(canvas, x, y);
+      DrawPatternPixel(canvas, x, y);
       error -= dx;
       if (error < 0) {
         error += dy;

@@ -1,4 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadAndValidateSaveRecord main_0202d79c_usa_register_locals
+#define MemFill32 target_02095568
+#define FreeHeapLocked target_0200274c
+#define ComputeRecordChecksum target_0202d8dc
+#define ComputeSaveRecordChecksum target_0202d914
+#define RebuildObjectOrder target_0202e804
+#define InitBothTrackEntries target_020304f0
+#define ClearAndInitTrackData target_02031ebc
+#define MemCopy32 target_020955c4
+#define RegisterGraphicsResourceData target_02095860
+#define AllocWithFlags target_02002730
+#define ValidateRecordChecksum target_0202d95c
+#define CopySaveRecordWithChecksum target_0202d9d4
+#define IsValidArchiveHeader target_0202da58
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -19,52 +35,52 @@ typedef s64 M2C_UNK64;
   (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-target_0200274c();
-target_0202d8dc();
-target_0202d914();
-target_0202e804();
-target_020304f0();
-target_02031ebc();
-target_02095568();
-target_020955c4();
-target_02095860();
-s32 target_02002730();
-s32 target_0202d95c();
-s32 target_0202d9d4();
-s32 target_0202da58();
-void main_0202d79c_usa_register_locals(void *buffer, s32 mode, s32 scratch) {
+FreeHeapLocked();
+ComputeRecordChecksum();
+ComputeSaveRecordChecksum();
+RebuildObjectOrder();
+InitBothTrackEntries();
+ClearAndInitTrackData();
+MemFill32();
+MemCopy32();
+RegisterGraphicsResourceData();
+s32 AllocWithFlags();
+s32 ValidateRecordChecksum();
+s32 CopySaveRecordWithChecksum();
+s32 IsValidArchiveHeader();
+void LoadAndValidateSaveRecord(void *buffer, s32 mode, s32 scratch) {
   register s32 workBuffer;
   register s32 packedSize;
 
-  if ((target_0202d95c(buffer, scratch) == 0) ||
-      (target_0202da58(buffer) == 0)) {
-    target_02095568(0, buffer, 0x100);
+  if ((ValidateRecordChecksum(buffer, scratch) == 0) ||
+      (IsValidArchiveHeader(buffer) == 0)) {
+    MemFill32(0, buffer, 0x100);
     return;
   }
   packedSize = VOL_FIELD(buffer, s32 *, 4);
   if (packedSize != 0) {
     workBuffer = scratch;
     if (scratch == 0) {
-      workBuffer = target_02002730(packedSize - 0x100, 0);
+      workBuffer = AllocWithFlags(packedSize - 0x100, 0);
     }
-    target_020955c4(buffer + 0x100, workBuffer, packedSize - 0x100);
-    target_02095860(workBuffer, buffer + 0x100);
+    MemCopy32(buffer + 0x100, workBuffer, packedSize - 0x100);
+    RegisterGraphicsResourceData(workBuffer, buffer + 0x100);
     if (scratch == 0) {
-      target_0200274c(workBuffer);
+      FreeHeapLocked(workBuffer);
     }
     VOL_FIELD(buffer, s32 *, 4) = 0;
   }
-  if (target_0202d9d4(buffer, scratch) == 0) {
+  if (CopySaveRecordWithChecksum(buffer, scratch) == 0) {
     switch (mode) {
     case 0:
-      target_02095568(0, buffer, 0x10000);
-      target_020304f0(buffer);
+      MemFill32(0, buffer, 0x10000);
+      InitBothTrackEntries(buffer);
       return;
     case 1:
-      target_02031ebc(buffer);
+      ClearAndInitTrackData(buffer);
       return;
     case 2:
-      target_02095568(0, buffer, 0x3800);
+      MemFill32(0, buffer, 0x3800);
       return;
     }
   } else {
@@ -73,9 +89,9 @@ void main_0202d79c_usa_register_locals(void *buffer, s32 mode, s32 scratch) {
     case 1:
       goto finished;
     case 0:
-      target_0202e804(buffer);
-      target_0202d8dc(buffer);
-      target_0202d914(buffer);
+      RebuildObjectOrder(buffer);
+      ComputeRecordChecksum(buffer);
+      ComputeSaveRecordChecksum(buffer);
       return;
     default:
       break;

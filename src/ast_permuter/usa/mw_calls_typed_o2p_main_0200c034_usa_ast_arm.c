@@ -1,4 +1,57 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitTextStringBuffer main_0200c034_usa_ast
+#define GetTouchOffsetX target_0200e268
+#define GetTouchOffsetY target_0200e290
+#define GetUtf8SequenceLength target_020011ec
+#define InterpolateQuadratic target_0200c4e8
+#define CubicInterpolate target_0200c51c
+#define InterpolateCosineEnvelope target_0200c574
+#define InterpolateSquaredPhaseEnvelope target_0200c614
+#define EvaluateCubicCurve target_0200c6c0
+#define EvaluateFloatCurveSegment target_0200c734
+#define InterpolateBounceOut target_0200c8a8
+#define EvaluateAnimationCurve target_0200cb10
+#define NNSi_G2dFontGetTextWidth target_0208a1cc
+#define Printf target_020aaedc
+#define Strlen_020ab40c target_020ab40c
+#define _fadd target_020b2e10
+#define FloatCompareLess target_020b33bc
+#define RuntimeFloatDivide target_020b3424
+#define FloatToInt target_020b3860
+#define IntToFloat target_020b3894
+#define RuntimeFloatMul target_020b38dc
+#define _fsub target_020b3ac8
+#define GetMessageString target_0200c3cc
+#define GetTouchHistoryEntry target_02005950
+#define GetTouchPosition target_020059b4
+#define InitVectorNode_0200dc38 target_0200dc38
+#define AdvanceKeyframes target_0200cdc4
+#define GetKeyframeVectorCapacity target_0200db7c
+#define InitSoundHandle target_02005b54
+#define ConstructAnimation target_0200ccd0
+#define LoadFile target_02001304
+#define LoadTwoResources target_0200136c
+#define SwapWords_02001c0c target_02001c0c
+#define AllocWithFlags target_02002730
+#define FreeHeapLocked target_0200274c
+#define Alloc target_02002840
+#define FreeResourceSlot target_0200c390
+#define InterpolateQuadraticInOut target_0200ca50
+#define InterpolateCubicInOut target_0200cab0
+#define InitAnimationTrack target_0200cd1c
+#define SeekKeyframeToEnd target_0200d3d8
+#define CopyWidgetVectorEntry target_0200d6f4
+#define PushAnimationKeyframe target_0200d7bc
+#define UpdateAnimationTimer target_0200d814
+#define SetWidgetPosition target_0200e560
+#define SetControlVisibility target_0200ea20
+#define AbortProgram target_020a78d0
+#define MemCopyBytes target_020a8c44
+#define strcpy target_020ab428
+#define strncpy target_020ab4f0
+#define MemClear target_020b68d0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,65 +104,65 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern s16 target_0200e268();
-extern s16 target_0200e290();
-extern s32 target_020011ec();
-extern s32 target_0200c4e8();
-extern s32 target_0200c51c();
-extern s32 target_0200c574();
-extern s32 target_0200c614();
-extern s32 target_0200c6c0();
-extern s32 target_0200c734();
-extern s32 target_0200c8a8();
-extern s32 target_0200cb10();
-extern s32 target_0208a1cc();
-extern s32 target_020aaedc();
-extern s32 target_020ab40c();
-extern s32 target_020b2e10();
-extern s32 target_020b33bc();
-extern s32 target_020b3424();
-extern s32 target_020b3860();
-extern s32 target_020b3894();
-extern s32 target_020b38dc();
-extern s32 target_020b3ac8();
-extern s8 * target_0200c3cc();
-extern u16 * target_02005950();
-extern u16 * target_020059b4();
-extern u32 * target_0200dc38();
-extern u32 target_0200cdc4();
-extern u32 target_0200db7c();
+extern s16 GetTouchOffsetX();
+extern s16 GetTouchOffsetY();
+extern s32 GetUtf8SequenceLength();
+extern s32 InterpolateQuadratic();
+extern s32 CubicInterpolate();
+extern s32 InterpolateCosineEnvelope();
+extern s32 InterpolateSquaredPhaseEnvelope();
+extern s32 EvaluateCubicCurve();
+extern s32 EvaluateFloatCurveSegment();
+extern s32 InterpolateBounceOut();
+extern s32 EvaluateAnimationCurve();
+extern s32 NNSi_G2dFontGetTextWidth();
+extern s32 Printf();
+extern s32 Strlen_020ab40c();
+extern s32 _fadd();
+extern s32 FloatCompareLess();
+extern s32 RuntimeFloatDivide();
+extern s32 FloatToInt();
+extern s32 IntToFloat();
+extern s32 RuntimeFloatMul();
+extern s32 _fsub();
+extern s8 * GetMessageString();
+extern u16 * GetTouchHistoryEntry();
+extern u16 * GetTouchPosition();
+extern u32 * InitVectorNode_0200dc38();
+extern u32 AdvanceKeyframes();
+extern u32 GetKeyframeVectorCapacity();
 extern u32 target_020b7544;
 extern u32 target_020ba9c0;
 extern u32 target_020c03d8;
 extern u32 target_020c04cc;
 extern u32 target_020c06dc;
 extern u32 target_020c97d8;
-extern void * target_02005b54();
-extern void * target_0200ccd0();
-extern void target_02001304();
-extern void target_0200136c();
-extern void target_02001c0c();
-extern void target_02002730();
-extern void target_0200274c();
-extern void target_02002840();
-extern void target_0200c390();
-extern void target_0200ca50();
-extern void target_0200cab0();
-extern void target_0200cd1c();
-extern void target_0200d3d8();
-extern void target_0200d6f4();
-extern void target_0200d7bc();
-extern void target_0200d814();
-extern void target_0200e560();
-extern void target_0200ea20();
-extern void target_020a78d0();
-extern void target_020a8c44();
-extern void target_020ab428();
-extern void target_020ab4f0();
-extern void target_020b68d0();
+extern void * InitSoundHandle();
+extern void * ConstructAnimation();
+extern void LoadFile();
+extern void LoadTwoResources();
+extern void SwapWords_02001c0c();
+extern void AllocWithFlags();
+extern void FreeHeapLocked();
+extern void Alloc();
+extern void FreeResourceSlot();
+extern void InterpolateQuadraticInOut();
+extern void InterpolateCubicInOut();
+extern void InitAnimationTrack();
+extern void SeekKeyframeToEnd();
+extern void CopyWidgetVectorEntry();
+extern void PushAnimationKeyframe();
+extern void UpdateAnimationTimer();
+extern void SetWidgetPosition();
+extern void SetControlVisibility();
+extern void AbortProgram();
+extern void MemCopyBytes();
+extern void strcpy();
+extern void strncpy();
+extern void MemClear();
 
 
-void main_0200c034_usa_ast(undefined *arg0)
+void InitTextStringBuffer(undefined *arg0)
 {
   int iVar1;
   int iVar2;

@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TransferRetryQueueState ov005_021e7bc4_usa_m2c_size_composed
+#define QueueTransferChannelItem target_021ff694
+#define CheckTransferSecondaryDoneAndFlag target_021fffd8
+#define CheckTransferRetryLimit target_0220139c
+#define GetTransferBuffer_02202904 target_02202904
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,22 +43,22 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_021ff694();
+M2C_UNK QueueTransferChannelItem();
 extern M2C_UNK target_02204fa0;
-s32 target_021fffd8();
-s32 target_0220139c();
-void * target_02202904();
+s32 CheckTransferSecondaryDoneAndFlag();
+s32 CheckTransferRetryLimit();
+void * GetTransferBuffer_02202904();
 
-void ov005_021e7bc4_usa_m2c_size_composed(void *arg0) {
+void TransferRetryQueueState(void *arg0) {
     struct {
         s32 sp0;
     } frame;
 
 
-    if ((target_021fffd8() == 0) && (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28E7C), s32 *, 0x5C) == 3)) {
-        if (target_0220139c(arg0) != 0) {
+    if ((CheckTransferSecondaryDoneAndFlag() == 0) && (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28E7C), s32 *, 0x5C) == 3)) {
+        if (CheckTransferRetryLimit(arg0) != 0) {
             frame.sp0 = 0;
-            target_021ff694(arg0, 0, target_02202904(arg0, M2C_FIELD(arg0, s32 *, 0x25B8), &frame.sp0), frame.sp0);
+            QueueTransferChannelItem(arg0, 0, GetTransferBuffer_02202904(arg0, M2C_FIELD(arg0, s32 *, 0x25B8), &frame.sp0), frame.sp0);
             M2C_FIELD(arg0, s32 *, 0x2614) = frame.sp0;
             M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xee8);
         }

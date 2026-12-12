@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallVirtualSlot3OnMember_021df210 ov020_021df210_usa_idavirtual
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -53,7 +56,7 @@ struct VirtualInterface0 {
 };
 
 
-extern "C" void  ov020_021df210_usa_idavirtual(void *a1)
+extern "C" void  CallVirtualSlot3OnMember_021df210(void *a1)
 {
   ((VirtualInterface0 *)((char *)a1 + 56))->invoke(*(u32 *)((char *)a1 + *(u32 *)(*(u32 *)a1 - 12) + 28));
 }

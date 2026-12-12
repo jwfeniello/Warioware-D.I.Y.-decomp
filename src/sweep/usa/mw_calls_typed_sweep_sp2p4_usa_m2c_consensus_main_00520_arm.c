@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SyncSpriteAffinePosition main_02011798_usa_m2c_consensus_sweep_sp2p4_byte
+#define ComputeSpriteAffinePosition target_02009f0c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,9 +29,9 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_02009f0c(void *, s16);
+void ComputeSpriteAffinePosition(void *, s16);
 
-void main_02011798_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0) {
+void SyncSpriteAffinePosition(void *arg0) {
     if (((u32) (M2C_FIELD(arg0, u8 *, 0x20) << 0x1C) >> 0x1F) == 0) {
         return;
     }
@@ -36,6 +40,6 @@ void main_02011798_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0xCC) = (s32) (M2C_FIELD(arg0, s16 *, 0x10) << 0xC);
     M2C_FIELD(arg0, s32 *, 0xD0) = (s32) (M2C_FIELD(arg0, s16 *, 0x12) << 0xC);
-    target_02009f0c(((void *)arg0) + 0xC8, M2C_FIELD(arg0, s16 *, 0x16C));
+    ComputeSpriteAffinePosition(((void *)arg0) + 0xC8, M2C_FIELD(arg0, s16 *, 0x16C));
 }
 

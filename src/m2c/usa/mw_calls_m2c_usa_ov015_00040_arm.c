@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetRuleFrameSizeCategory ov015_021e19c0_usa_m2c
+#define GetRuleFrameEntry target_021e1a2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,15 +22,15 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
-void * target_021e1a2c();
+void * GetRuleFrameEntry();
 
-u32 ov015_021e19c0_usa_m2c(void) {
+u32 GetRuleFrameSizeCategory(void) {
     s16 temp_r0_2;
     s16 temp_r1;
     u32 var_r0;
     void *temp_r0;
 
-    temp_r0 = target_021e1a2c();
+    temp_r0 = GetRuleFrameEntry();
     temp_r1 = M2C_FIELD(temp_r0, s16 *, 0x10);
     if ((s32) temp_r1 <= 0x20) {
         if ((s32) M2C_FIELD(temp_r0, s16 *, 0x12) <= 0x20) {

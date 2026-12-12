@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DestructMenuWidget main_0203aa6c_usa_typed
+#define InitSceneScriptControls main_02039d9c_usa_typed
+#define DestructWidget_02012898 target_02012898
+#define DestroyArray target_020b6020
+#define DestructImageBuffer target_01ff81fc
+#define DestructWidgetList_02011b80 target_02011b80
+#define DestroySoundHandle target_02005b70
+#define ReleaseWidgetBuffers target_0203b2e8
+#define InitializeWidgetGroups target_020440cc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,39 +44,39 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int ** target_02011b80();
-extern int target_02005b70();
-extern int target_02012898();
-extern void * target_01ff81fc();
-extern void target_0203b2e8();
-extern void target_020440cc();
-extern void target_020b6020();
+extern int ** DestructWidgetList_02011b80();
+extern int DestroySoundHandle();
+extern int DestructWidget_02012898();
+extern void * DestructImageBuffer();
+extern void ReleaseWidgetBuffers();
+extern void InitializeWidgetGroups();
+extern void DestroyArray();
 
-int ** main_0203aa6c_usa_typed(int **a1)
+int ** DestructMenuWidget(int **a1)
 {
   *a1 = (int *)0x20c1b7cu;
-  target_0203b2e8(a1);
-  target_02012898((int)(a1 + 11480));
-  target_02012898((int)(a1 + 11388));
-  target_02012898((int)(a1 + 11296));
-  target_02012898((int)(a1 + 11204));
-  target_02012898((int)(a1 + 11112));
-  target_02012898((int)(a1 + 11020));
-  target_020b6020((int)(a1 + 7708), 36, 368, 0x02012898u);
-  target_02012898((int)(a1 + 7616));
-  target_020b6020((int)(a1 + 6696), 10, 368, 0x02012898u);
-  target_020b6020((int)(a1 + 6420), 3, 368, 0x02012898u);
-  target_020b6020((int)(a1 + 440), 65, 368, 0x02012898u);
-  target_02005b70((int)(a1 + 438));
-  target_020b6020((int)(a1 + 78), 36, 40, 0x01ff81fcu);
-  target_01ff81fc(a1 + 68);
-  target_01ff81fc(a1 + 58);
-  target_02011b80(a1);
+  ReleaseWidgetBuffers(a1);
+  DestructWidget_02012898((int)(a1 + 11480));
+  DestructWidget_02012898((int)(a1 + 11388));
+  DestructWidget_02012898((int)(a1 + 11296));
+  DestructWidget_02012898((int)(a1 + 11204));
+  DestructWidget_02012898((int)(a1 + 11112));
+  DestructWidget_02012898((int)(a1 + 11020));
+  DestroyArray((int)(a1 + 7708), 36, 368, 0x02012898u);
+  DestructWidget_02012898((int)(a1 + 7616));
+  DestroyArray((int)(a1 + 6696), 10, 368, 0x02012898u);
+  DestroyArray((int)(a1 + 6420), 3, 368, 0x02012898u);
+  DestroyArray((int)(a1 + 440), 65, 368, 0x02012898u);
+  DestroySoundHandle((int)(a1 + 438));
+  DestroyArray((int)(a1 + 78), 36, 40, 0x01ff81fcu);
+  DestructImageBuffer(a1 + 68);
+  DestructImageBuffer(a1 + 58);
+  DestructWidgetList_02011b80(a1);
   return a1;
 }
 
-void  main_02039d9c_usa_typed(void *a1)
+void  InitSceneScriptControls(void *a1)
 {
-  target_020440cc((char *)a1 + 3804, *((u32 *)a1 + 70), *((u32 *)a1 + 71), 0);
+  InitializeWidgetGroups((char *)a1 + 3804, *((u32 *)a1 + 70), *((u32 *)a1 + 71), 0);
 }
 

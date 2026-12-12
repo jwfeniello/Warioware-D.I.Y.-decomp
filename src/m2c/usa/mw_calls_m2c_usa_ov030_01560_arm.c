@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SendWmCommand12 target_0209c270
+#define DoNothing_02000b98 target_02000b98
+#define gsiMemoryCallbacksSet target_020511e0
+#define ReadNvramWord0F target_0209c28c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,9 +24,9 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02000b98();
- target_020511e0();
- target_0209c270();
+ DoNothing_02000b98();
+ gsiMemoryCallbacksSet();
+ SendWmCommand12();
  target_0221573c();
  target_02244c54();
  target_02244d3c();
@@ -31,7 +37,7 @@ extern M2C_UNK target_02215cdc;
 extern M2C_UNK target_02215cf8;
 extern M2C_UNK target_02215d10;
 extern s32 target_02244dec();
-s32 target_0209c28c();
+s32 ReadNvramWord0F();
 s32 target_02214f28();
 s32 target_022159c4();
 s32 target_02244e40();
@@ -62,13 +68,13 @@ void ov030_02244ee8_usa_m2c(u32 *arg0, s32 arg1) {
 void ov030_02244938_usa_m2c(void) {
     s32 sp0;
 
-    if (target_0209c28c(&sp0) != 0) {
+    if (ReadNvramWord0F(&sp0) != 0) {
         return;
     }
     if (sp0 == 0xF) {
         return;
     }
-    target_0209c270(0xF);
+    SendWmCommand12(0xF);
 }
 
 s32 ov030_02244e78_usa_m2c(void) {
@@ -87,7 +93,7 @@ s32 ov030_02244cb0_usa_m2c(M2C_UNK arg0) {
     s32 var_r5;
 
     var_r5 = 0;
-    target_02000b98(0x02000C18);
+    DoNothing_02000b98(0x02000C18);
     temp_r4 = target_02214f28(arg0);
     if (target_022159c4() != 0) {
         target_0221573c(arg0);
@@ -104,7 +110,7 @@ s32 ov030_02244cb0_usa_m2c(M2C_UNK arg0) {
     } else {
         var_r4 = 0;
     }
-    target_020511e0(&target_02215cc8, &target_02215cf8, &target_02215cdc, &target_02215d10);
+    gsiMemoryCallbacksSet(&target_02215cc8, &target_02215cf8, &target_02215cdc, &target_02215d10);
     return var_r4;
 }
 
@@ -123,7 +129,7 @@ s32 ov030_02244e40_usa_m2c(u32 *arg0) {
 }
 
 void ov030_02244964_usa_m2c(void) {
-    target_0209c270(1);
+    SendWmCommand12(1);
 }
 
 s32 ov030_02244ec0_usa_m2c(void) {

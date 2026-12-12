@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetScanlineWindowBounds main_02046298_usa_GetScanlineWindowBounds
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" u8 target_020c94f4[];
@@ -10,7 +13,7 @@ struct WindowData {
 };
 
 extern "C" void
-main_02046298_usa_GetScanlineWindowBounds(u8 *window, int *leftOut, int *topOut,
+GetScanlineWindowBounds(u8 *window, int *leftOut, int *topOut,
                                           int *rightOut, int *bottomOut) {
   int left = 0, right = 0, top = 0, bottom = 192;
   if (((unsigned)window[0xc8] << 29) >> 31) {

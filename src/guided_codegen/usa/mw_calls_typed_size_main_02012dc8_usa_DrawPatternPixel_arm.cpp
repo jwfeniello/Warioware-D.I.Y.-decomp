@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawPatternPixel main_02012dc8_usa_DrawPatternPixel
+#define SetCanvasPixel target_01ff89bc
+/* NAMES END */
 typedef unsigned char u8;
 struct Brush {
   u8 *mask;
@@ -9,9 +13,9 @@ struct Canvas {
   unsigned x, other, y, more;
   Brush *brush;
 };
-extern "C" void target_01ff89bc(Canvas *, int, int, int);
+extern "C" void SetCanvasPixel(Canvas *, int, int, int);
 
-extern "C" void main_02012dc8_usa_DrawPatternPixel(Canvas *c, int x, int y) {
+extern "C" void DrawPatternPixel(Canvas *c, int x, int y) {
   Brush *p = c->brush;
   if (!p || !c->brush->pixels)
     return;
@@ -21,5 +25,5 @@ extern "C" void main_02012dc8_usa_DrawPatternPixel(Canvas *c, int x, int y) {
   unsigned row = (y + c->y) % c->brush->height;
   int ink = (pixels + col)[w * row];
   if (ink)
-    target_01ff89bc(c, x, y, ink);
+    SetCanvasPixel(c, x, y, ink);
 }

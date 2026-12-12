@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MessagesEqual main_0201b7c4_usa_MessagesEqual
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -6,13 +10,13 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 
-extern "C" void target_0201856c(int line);
+extern "C" void MemCopyWrapper(int line);
 
 #define B(p, o) (*(u8 *)((p) + (o)))
 #define H(p, o) (*(u16 *)((p) + (o)))
 #define W(p, o) (*(u32 *)((p) + (o)))
 
-extern "C" int main_0201b7c4_usa_MessagesEqual(u8 *a, u8 *b) {
+extern "C" int MessagesEqual(u8 *a, u8 *b) {
     if (a[0] != b[0] || B(a, 0x10) != B(b, 0x10))
         return 0;
     switch (a[0]) {
@@ -37,7 +41,7 @@ extern "C" int main_0201b7c4_usa_MessagesEqual(u8 *a, u8 *b) {
     case 10:
         return W(a, 4) == W(b, 4) && W(a, 8) == W(b, 8) && B(a, 0xc) == B(b, 0xc);
     default:
-        target_0201856c(0xc00);
+        MemCopyWrapper(0xc00);
         return 0;
     }
 }

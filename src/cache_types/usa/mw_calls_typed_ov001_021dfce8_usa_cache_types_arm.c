@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowBackgroundMessageForSelection ov001_021dfce8_usa_cache_types
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetAnimationCallback target_0200ee5c
+#define DrawBackgroundMessage target_021dfd54
+#define MathOp208f764ThenConvert target_0208f6e8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,16 +43,16 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_0200aa2c();
-M2C_UNK target_0200ee5c();
+M2C_UNK SetSpriteAnimationIndex();
+M2C_UNK SetAnimationCallback();
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c94f4;
 extern M2C_UNK target_021e035c;
 extern s32 target_021a2b88;
-s32 target_0208f6e8();
-void target_021dfd54();
+s32 MathOp208f764ThenConvert();
+void DrawBackgroundMessage();
 
-void ov001_021dfce8_usa_cache_types(void *arg0)
+void ShowBackgroundMessageForSelection(void *arg0)
 {
   s32 var_r5;
   if ((*((s32 *) (((u8 *) arg0) + 0x4498))) == (-1))
@@ -56,7 +63,7 @@ void ov001_021dfce8_usa_cache_types(void *arg0)
   {
     var_r5 = *((s32 *) (((u8 *) arg0) + 0x449C));
   }
-  target_0200ee5c(((void *) arg0) + 0x3F2C, 1, *((const Copy2 *) (((u8 *) (&target_020bfc00)) + 0x0)));
-  target_0200aa2c(((void *) arg0) + 0x3FF4, *((short *)(((unsigned char *)(&target_021e035c)) + (var_r5 * 2))));
-  target_021dfd54(arg0);
+  SetAnimationCallback(((void *) arg0) + 0x3F2C, 1, *((const Copy2 *) (((u8 *) (&target_020bfc00)) + 0x0)));
+  SetSpriteAnimationIndex(((void *) arg0) + 0x3FF4, *((short *)(((unsigned char *)(&target_021e035c)) + (var_r5 * 2))));
+  DrawBackgroundMessage(arg0);
 }

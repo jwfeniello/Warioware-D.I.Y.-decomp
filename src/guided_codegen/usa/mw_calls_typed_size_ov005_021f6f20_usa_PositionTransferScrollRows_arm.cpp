@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PositionTransferScrollRows ov005_021f6f20_usa_PositionTransferScrollRows
+/* NAMES END */
 typedef unsigned char u8;
 struct State {
   int mode, visible, from, to, item, offset, frame;
@@ -20,7 +23,7 @@ struct Block {
   u8 bytes[0x1200];
 };
 
-extern "C" void ov005_021f6f20_usa_PositionTransferScrollRows(u8 *s) {
+extern "C" void PositionTransferScrollRows(u8 *s) {
   State *p = (State *)(target_021a2b90 + 0xf64);
   for (int i = 0; i < 9; i++)
     *(short *)(s + i * 0x170 + 0x12e92) = p->origins[i];

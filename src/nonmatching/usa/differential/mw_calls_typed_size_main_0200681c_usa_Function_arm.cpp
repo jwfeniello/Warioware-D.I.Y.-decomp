@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define _s32_div_f target_020b3f68
+#define HwDivide64ThenConvert target_0208f6d8
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -11,8 +15,8 @@ struct EchoState {
   s16 *bufB;
 };
 
-extern "C" int target_020b3f68(int, int);
-extern "C" int target_0208f6d8(int, int);
+extern "C" int _s32_div_f(int, int);
+extern "C" int HwDivide64ThenConvert(int, int);
 
 extern "C" void main_0200681c_usa_Function(s16 *left, s16 *right, u32 len,
                                            int flag, EchoState *st) {
@@ -27,7 +31,7 @@ extern "C" void main_0200681c_usa_Function(s16 *left, s16 *right, u32 len,
   u32 cOff = (cur * 0x444) >> 1;
   s16 *bufA = st->bufA;
   s16 *bufB = st->bufB;
-  int h = target_020b3f68(st->level << 12, 0x7f) >> 1;
+  int h = _s32_div_f(st->level << 12, 0x7f) >> 1;
   u32 half = len >> 1;
   int scale = 0x1000 - h;
   int n = (int)(half * scale) >> 12;
@@ -46,10 +50,10 @@ extern "C" void main_0200681c_usa_Function(s16 *left, s16 *right, u32 len,
   for (int k = 0; k < n; k++) {
     int g = scale;
     if (k < ramp)
-      g = target_020b3f68(scale * k, ramp);
+      g = _s32_div_f(scale * k, ramp);
     if (k > rampEnd)
-      g = target_020b3f68(g * (n - k), ramp);
-    int p = target_0208f6d8(k << 12, scale);
+      g = _s32_div_f(g * (n - k), ramp);
+    int p = HwDivide64ThenConvert(k << 12, scale);
     int pos = p >> 12;
     if (half <= (u32)pos)
       break;

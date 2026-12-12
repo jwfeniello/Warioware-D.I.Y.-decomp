@@ -1,15 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyTilemap main_02008fe0_usa_CopyTilemap
+#define GetTilemapCell target_0200967c
+#define SetTilemapCell target_020094f0
+#define GetTilemapCellAddress target_020099ec
+/* NAMES END */
 typedef unsigned short u16;
 struct Tilemap {
   char pad[10];
   u16 width, height, format;
 };
 extern "C" {
-u16 *target_020099ec(Tilemap *, unsigned, unsigned);
-unsigned target_0200967c(Tilemap *, unsigned, unsigned);
-void target_020094f0(Tilemap *, unsigned, unsigned, unsigned);
+u16 *GetTilemapCellAddress(Tilemap *, unsigned, unsigned);
+unsigned GetTilemapCell(Tilemap *, unsigned, unsigned);
+void SetTilemapCell(Tilemap *, unsigned, unsigned, unsigned);
 }
 
-extern "C" void main_02008fe0_usa_CopyTilemap(Tilemap *dst, unsigned x,
+extern "C" void CopyTilemap(Tilemap *dst, unsigned x,
                                               unsigned y, Tilemap *src) {
   for (unsigned j = 0; j < src->height; j++) {
     if (j + y >= dst->height)
@@ -17,8 +23,8 @@ extern "C" void main_02008fe0_usa_CopyTilemap(Tilemap *dst, unsigned x,
     for (unsigned i = 0; i < src->width; i++) {
       if (i + x >= dst->width)
         break;
-      unsigned tile = target_0200967c(src, i, j);
-      target_020094f0(dst, i + x, j + y, tile);
+      unsigned tile = GetTilemapCell(src, i, j);
+      SetTilemapCell(dst, i + x, j + y, tile);
     }
   }
 }

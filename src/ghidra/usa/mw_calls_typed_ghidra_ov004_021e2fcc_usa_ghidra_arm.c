@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadStoragePaletteAndTextures ov004_021e2fcc_usa_ghidra
+#define FreeHeapLocked target_0200274c
+#define LoadBackgroundGraphicsFromHeader target_02008154
+#define LoadAndRegisterPaletteFile target_0200b288
+#define LoadAndRegisterTextureFile target_0200b360
+#define LoadTwoResources target_0200136c
+#define InitPaletteBuffers target_02007de0
+#define LoadBackgroundDefault target_02007f08
+#define InitResourceBufferPool target_0200ac60
+#define LoadSceneCharResource target_0200aff0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,8 +63,8 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern u32 * target_0200b288();
-extern u32 * target_0200b360();
+extern u32 * LoadAndRegisterPaletteFile();
+extern u32 * LoadAndRegisterTextureFile();
 extern u32 target_021a0a6c;
 extern u32 target_021a0b70;
 extern u32 target_021f0db8;
@@ -60,37 +72,37 @@ extern u32 target_021f0fec;
 extern u32 target_021f0ffc;
 extern u32 target_021f1010;
 extern u32 target_021f1020;
-extern void target_0200136c();
-extern void target_0200274c();
-extern void target_02007de0();
-extern void target_02007f08();
-extern void target_02008154();
-extern void target_0200ac60();
-extern void target_0200aff0();
+extern void LoadTwoResources();
+extern void FreeHeapLocked();
+extern void InitPaletteBuffers();
+extern void LoadBackgroundDefault();
+extern void LoadBackgroundGraphicsFromHeader();
+extern void InitResourceBufferPool();
+extern void LoadSceneCharResource();
 
-void ov004_021e2fcc_usa_ghidra(undefined *arg0)
+void LoadStoragePaletteAndTextures(undefined *arg0)
 
 {
   undefined *puVar1;
   
-  target_0200136c((undefined *)((u32)&target_021f0db8));
-  target_02007de0(((u32)&target_021a0a6c));
-  target_02008154(0x18);
-  target_02008154(0x28);
-  target_0200ac60((undefined *)((u32)&target_021a0b70));
+  LoadTwoResources((undefined *)((u32)&target_021f0db8));
+  InitPaletteBuffers(((u32)&target_021a0a6c));
+  LoadBackgroundGraphicsFromHeader(0x18);
+  LoadBackgroundGraphicsFromHeader(0x28);
+  InitResourceBufferPool((undefined *)((u32)&target_021a0b70));
   if (*(int *)(arg0 + 0x2c40) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x2c40));
+    FreeHeapLocked(*(int *)(arg0 + 0x2c40));
     *(undefined4 *)(arg0 + 0x2c40) = 0;
   }
   if (*(int *)(arg0 + 0x2c44) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x2c44));
+    FreeHeapLocked(*(int *)(arg0 + 0x2c44));
     *(undefined4 *)(arg0 + 0x2c44) = 0;
   }
-  target_02007f08(((u32)&target_021a0a6c),0x38,((u32)&target_021f0fec),0);
-  target_0200aff0(0x30,((u32)&target_021f0ffc),0,1);
-  puVar1 = target_0200b288((int)(arg0 + 0x2c48),((u32)&target_021f1010),0);
+  LoadBackgroundDefault(((u32)&target_021a0a6c),0x38,((u32)&target_021f0fec),0);
+  LoadSceneCharResource(0x30,((u32)&target_021f0ffc),0,1);
+  puVar1 = LoadAndRegisterPaletteFile((int)(arg0 + 0x2c48),((u32)&target_021f1010),0);
   *(undefined **)(arg0 + 0x2c40) = puVar1;
-  puVar1 = target_0200b360((int)(arg0 + 0x2c4c),((u32)&target_021f1020),0);
+  puVar1 = LoadAndRegisterTextureFile((int)(arg0 + 0x2c4c),((u32)&target_021f1020),0);
   *(undefined **)(arg0 + 0x2c44) = puVar1;
   return;
 }

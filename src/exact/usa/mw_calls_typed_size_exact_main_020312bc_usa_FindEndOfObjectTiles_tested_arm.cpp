@@ -1,10 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FindEndOfObjectTiles main_020312bc_usa_FindEndOfObjectTiles
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Animation { u8 count, tiles[4], name[23]; };
 struct Object { u8 size, header[21]; Animation animations[4]; u8 end[2]; };
 struct Game { u8 header[0x3104]; u8 art[256][128]; Object objects[15]; };
 
-extern "C" int main_020312bc_usa_FindEndOfObjectTiles(Game *game)
+extern "C" int FindEndOfObjectTiles(Game *game)
 {
     int obj, anim, frame;
     u8 *ob, *ab;

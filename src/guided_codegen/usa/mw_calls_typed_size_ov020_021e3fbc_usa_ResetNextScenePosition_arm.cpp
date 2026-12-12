@@ -1,8 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetNextScenePosition ov020_021e3fbc_usa_ResetNextScenePosition
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 #include "src/guided_codegen/usa/ov020_scene_step.h"
 typedef unsigned char u8;
-extern "C" void target_0200ea20(void *, int);
+extern "C" void SetControlVisibility(void *, int);
 extern "C" void
-ov020_021e3fbc_usa_ResetNextScenePosition(SceneStepObject *obj) {
+ResetNextScenePosition(SceneStepObject *obj) {
   u8 *self = (u8 *)obj;
   *(int *)(self + 0x411e4) = 0;
   *(int *)(self + 0x411e8) = 0;
@@ -13,6 +17,6 @@ ov020_021e3fbc_usa_ResetNextScenePosition(SceneStepObject *obj) {
                     target_021e77e0.positions[8].y - 112};
     *(ScenePoint *)(self + 0x2760) = p;
   }
-  target_0200ea20(self + 0xd3f4, 0);
+  SetControlVisibility(self + 0xd3f4, 0);
   obj->slot68();
 }

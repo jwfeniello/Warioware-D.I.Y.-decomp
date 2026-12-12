@@ -1,29 +1,47 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowMenuTransferMessage ov005_021e7218_usa_ShowMenuTransferMessage
+#define ShowTransferMenuPrompt target_021fcb2c
+#define SetMessageArg target_0200c250
+#define ExpandTextMarkers target_0200c084
+#define ConfigureTransferPrompt target_021fff34
+#define StartTransferPromptAction target_021fc26c
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define PlaySoundEffect target_02005ba4
+#define RequestTransferChannelItem target_021ff748
+#define QueueTransferChannelRequest target_021ff5e0
+#define SelectTransferDialogSprites target_021fc8ec
+#define ClearTransferContextFlags target_022003f0
+#define PlaySoundEffectAlt target_02005bb0
+#define IsTransferReceiveModeActive target_021ea9f4
+#define GetMessageString target_0200c3cc
+#define ConfigurePromptWindow_02038514 target_02038514
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
     target_02205e38;
-void target_021fff34(u8 *, int, int, MemberCallbackRecord),
-    target_021fc26c(u8 *, MemberCallbackRecord),
-    target_021fcb2c(u8 *, int, u8 *, u8 *),
-    target_020386ec(u8 *, u8 *, MemberCallbackRecord),
-    target_02005ba4(u8 *, int), target_021ff748(u8 *, u8),
-    target_021ff5e0(u8 *, int, u8 *, int);
-u8 *target_021fc8ec(u8 *, int);
+void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
+    StartTransferPromptAction(u8 *, MemberCallbackRecord),
+    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
+    ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord),
+    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
+    QueueTransferChannelRequest(u8 *, int, u8 *, int);
+u8 *SelectTransferDialogSprites(u8 *, int);
 }
 extern "C" {
 extern u8 target_0219f010[];
-void target_0200c250(u8 *, int, int), target_0200c084(u8 *, int),
-    target_022003f0(u8 *), target_02005bb0(u8 *, int);
-int target_021ea9f4(u8 *);
+void SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
+    ClearTransferContextFlags(u8 *), PlaySoundEffectAlt(u8 *, int);
+int IsTransferReceiveModeActive(u8 *);
 }
 
-extern "C" void ov005_021e7218_usa_ShowMenuTransferMessage(u8 *s) {
+extern "C" void ShowMenuTransferMessage(u8 *s) {
   *(int *)(s + 0x2534) = 0;
   if (s[0x25ae]) {
-    target_0200c250(s + 0x28cc8, 0, *(int *)(s + 0x39fb0));
+    SetMessageArg(s + 0x28cc8, 0, *(int *)(s + 0x39fb0));
     if (*(int *)(s + 0x25b0) == 1) {
-      target_0200c084(s + 0x28cc8, target_0200c3cc(target_021a2760, 0x7003a));
-      target_021fcb2c(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
+      ExpandTextMarkers(s + 0x28cc8, GetMessageString(target_021a2760, 0x7003a));
+      ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
     } else {
       s[0x25af] = 1;
       s[0x25ae] = 0;
@@ -32,7 +50,7 @@ extern "C" void ov005_021e7218_usa_ShowMenuTransferMessage(u8 *s) {
     }
     MemberCallbackRecord cb = target_02204fa0[337];
     cb.encodedThisAdjustment -= 112;
-    target_02038514(s, cb, target_020bfc00);
+    ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
   } else
     s[0x25ad] = 0;
 }

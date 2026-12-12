@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PollDiscoveryPackets main_0206f480_usa_PollDiscoveryPackets
+#define memcmp target_020a8d1c
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -42,12 +46,12 @@ extern "C" u8 target_020c5b48[];
 // those registers; the callees never use them.
 extern "C" int target_02050380(int, int, int, int);
 extern "C" int target_020500fc(int, void *, int, int, void *, int *);
-extern "C" int target_020a8d1c(const void *, const void *, int);
+extern "C" int memcmp(const void *, const void *, int);
 extern "C" int target_0206f3e4(int, int, int, int);
 extern "C" int target_0206f448(int);
 extern "C" void target_0206f47c(Peer *);
 
-extern "C" int main_0206f480_usa_PollDiscoveryPackets(int sock, Session *s) {
+extern "C" int PollDiscoveryPackets(int sock, Session *s) {
   int fromLen = 8;
   RecvFrame fr;
   Flags *g = &target_021cd208;
@@ -59,7 +63,7 @@ extern "C" int main_0206f480_usa_PollDiscoveryPackets(int sock, Session *s) {
     int n = target_020500fc(sock, target_021cd254, 0x200, 0, fr.from, &fromLen);
     if (n == -1)
       break;
-    if (target_020a8d1c(target_021cd254, target_020c5b48, 6) != 0)
+    if (memcmp(target_021cd254, target_020c5b48, 6) != 0)
       return 1;
     if (n < 0x15)
       return 1;

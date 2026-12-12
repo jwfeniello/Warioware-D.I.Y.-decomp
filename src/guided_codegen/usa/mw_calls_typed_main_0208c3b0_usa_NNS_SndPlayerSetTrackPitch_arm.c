@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NNS_SndPlayerSetTrackPitch main_0208c3b0_usa_NNS_SndPlayerSetTrackPitch
+#define SetTrackParam0C target_02095f74
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,11 +40,11 @@ struct Player {
 struct Handle {
     struct Player *player;
 };
-extern void target_02095f74(int, u32, int);
+extern void SetTrackParam0C(int, u32, int);
 
-void main_0208c3b0_usa_NNS_SndPlayerSetTrackPitch(volatile struct Handle *handle, u16 trackMask,
+void NNS_SndPlayerSetTrackPitch(volatile struct Handle *handle, u16 trackMask,
                                                   int value) {
     if (handle->player) {
-        target_02095f74(handle->player->playerNo, trackMask, value);
+        SetTrackParam0C(handle->player->playerNo, trackMask, value);
     }
 }

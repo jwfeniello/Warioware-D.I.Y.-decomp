@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PlaceMicrogameObjectInRegion itcm_01ffd5a8_usa_PlaceMicrogameObjectInRegion
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+/* NAMES END */
 // Places an object at a random spot of the area (x1, y1)-(x2, y2), keeping
 // its visible pixels inside. Unless `unrestricted`, tries up to `attempts`
 // spots for one that touches no other object, falling back to the spot
@@ -6,7 +10,7 @@
 
 #define GetObjectAnimationByte target_02030fec
 #define IsObjectSlotUsed target_02030964
-#define RandomRange target_01ff80b4
+#define RandomRange RandomRangeInclusive_01ff80b4
 #define TestMicrogameObjectOverlap target_01ff97f0
 extern "C" {
 int GetObjectAnimationByte(u8 *game, int object),  // size: (n + 1) * 16 px
@@ -16,7 +20,7 @@ int GetObjectAnimationByte(u8 *game, int object),  // size: (n + 1) * 16 px
 }
 static inline int pixel(int pos) { return (pos + OFF_SCREEN) / 4096 - 65536; }
 
-extern "C" void itcm_01ffd5a8_usa_PlaceMicrogameObjectInRegion(MicrogameRuntime *s, int id,
+extern "C" void PlaceMicrogameObjectInRegion(MicrogameRuntime *s, int id,
                                                                int x1, int y1,
                                                                int x2, int y2,
                                                                bool unrestricted,

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallVirtual08And0C main_02001490_usa_cppvirtual
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -66,7 +69,7 @@ struct DispatchSlot3 {
 };
 
 
-extern "C" void main_02001490_usa_cppvirtual(undefined *arg0)
+extern "C" void CallVirtual08And0C(undefined *arg0)
 
 {
   ((DispatchSlot2 *)(arg0))->method_2();

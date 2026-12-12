@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSlotPendingCallback main_0202453c_usa_backend
+#define MemClearWrapper target_02020b8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,21 +60,21 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void target_02020b8c();
+extern void MemClearWrapper();
 
-void main_0202453c_usa_backend(int arg0, undefined *arg1, char * slot_2)
+void SetSlotPendingCallback(int arg0, undefined *arg1, char * slot_2)
 
 {
 
   
   if (slot_2 == (char *)0x0) {
-    target_02020b8c(0x1679);
+    MemClearWrapper(0x1679);
   }
   if (*slot_2 == '\0') {
-    target_02020b8c(0x167a);
+    MemClearWrapper(0x167a);
   }
   if (slot_2[0x1041] != '\0') {
-    target_02020b8c(0x167b);
+    MemClearWrapper(0x167b);
   }
   slot_2[0x1041] = '\x01';
   *(int *)(slot_2 + 0x1044) = arg0;

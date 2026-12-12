@@ -1,4 +1,28 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartFadeAndSetCursor_021e2a44 ov002_021e2a44_usa_point_update
+#define SetMenuControlsVisibility target_020463c0
+#define UpdatePreviewWorker target_0202c054
+#define IsValidArchiveHeader target_0202da58
+#define IsSaveRecordMatch target_02040094
+#define IsMenuUnlockFlagSet target_021e9774
+#define AnimateMenuTileExit target_021e6104_a3
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define MoveControlToControl target_0200ef78
+#define RestartControlAnimation target_0200f274
+#define SetEntryAnimation target_02011960
+#define CancelPendingSaveOperation target_0202c010
+#define ActivateButtonAndPlaySound target_02037bd4
+#define CopyRecordPreviewTiles target_02042790
+#define ComputeMenuWindowCoordinates target_02046830
+#define AnimateWidgetModeTransition_Anim8D target_021e23e0
+#define AnimateWidgetModeTransition_Anim8F target_021e2548
+#define UnlockFinalMenuEntries target_021e26b0
+#define SetSelectedEntryPanelCallback target_021e5c04
+#define ShowMenuEntryControl target_021e647c
+#define LoadMenuTimingSettings target_021ec7e4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -48,35 +72,35 @@ extern s32 target_021a2d24;
 extern s32 target_021a5850;
 extern s32 target_021a5d24;
 extern u8 target_021a2b68;
-s32 target_0202c054();
-s32 target_0202da58();
-s32 target_02040094();
-s32 target_021e9774();
-void  target_021e6104_a3(void *, s32, s32);
-void target_0200ea20();
-void target_0200ee2c();
-void target_0200ef78();
-void target_0200f274();
-void target_02011960();
-void target_0202c010();
-void target_02037bd4();
-void target_02042790();
-void target_020463c0();
-void target_02046830();
-void target_021e23e0();
-void target_021e2548();
-void target_021e26b0();
-void target_021e5c04();
-void target_021e647c();
-void target_021ec7e4();
+s32 UpdatePreviewWorker();
+s32 IsValidArchiveHeader();
+s32 IsSaveRecordMatch();
+s32 IsMenuUnlockFlagSet();
+void  AnimateMenuTileExit(void *, s32, s32);
+void SetControlVisibility();
+void SetAnimationActive();
+void MoveControlToControl();
+void RestartControlAnimation();
+void SetEntryAnimation();
+void CancelPendingSaveOperation();
+void ActivateButtonAndPlaySound();
+void CopyRecordPreviewTiles();
+void SetMenuControlsVisibility();
+void ComputeMenuWindowCoordinates();
+void AnimateWidgetModeTransition_Anim8D();
+void AnimateWidgetModeTransition_Anim8F();
+void UnlockFinalMenuEntries();
+void SetSelectedEntryPanelCallback();
+void ShowMenuEntryControl();
+void LoadMenuTimingSettings();
 
-void ov002_021e2a44_usa_point_update(void *arg0, void *arg1) {
+void StartFadeAndSetCursor_021e2a44(void *arg0, void *arg1) {
     M2C_UNK outgoing_4;
     M2C_UNK outgoing_0;
     s32 temp_r1;
 
     M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    target_020463c0(arg0 + 0x21C9C, 2, 0x10, -1);
+    SetMenuControlsVisibility(arg0 + 0x21C9C, 2, 0x10, -1);
     {
         struct Point { s32 x, y; } point;
         point.x = M2C_FIELD(&target_021ef7c0, s32 *, 0x3A0);

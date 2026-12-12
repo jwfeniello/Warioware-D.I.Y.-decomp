@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EstimateMode main_020180a4_usa_EstimateMode
+#define Abs_020a7c48 target_020a7c48
+#define GetRingBufferEntry target_02018080
+#define HwDivide64ThenConvert target_0208f6d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -6,11 +12,11 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 
-extern "C" u8 *target_02018080(u8 *list, u32 index);
-extern "C" int target_020a7c48(int v);
-extern "C" int target_0208f6d8(int a, int b);
+extern "C" u8 *GetRingBufferEntry(u8 *list, u32 index);
+extern "C" int Abs_020a7c48(int v);
+extern "C" int HwDivide64ThenConvert(int a, int b);
 
-extern "C" u32 main_020180a4_usa_EstimateMode(u8 *self, u32 n) {
+extern "C" u32 EstimateMode(u8 *self, u32 n) {
     u8 near[0x20];
     u8 votes[0x20];
     int vals[0x20];
@@ -19,7 +25,7 @@ extern "C" u32 main_020180a4_usa_EstimateMode(u8 *self, u32 n) {
     int nonzero = 0;
     int leading = 0;
     for (u32 i = 0; i < n; i++) {
-        int v = *target_02018080(self + 0xc, i);
+        int v = *GetRingBufferEntry(self + 0xc, i);
         vals[i] = v;
         if (v != 0)
             nonzero++;
@@ -36,7 +42,7 @@ extern "C" u32 main_020180a4_usa_EstimateMode(u8 *self, u32 n) {
         if (vals[i] == 0)
             continue;
         for (u32 j = 0; j < n; j++) {
-            if (i != j && target_020a7c48(vals[i] - vals[j]) <= 1)
+            if (i != j && Abs_020a7c48(vals[i] - vals[j]) <= 1)
                 near[i]++;
         }
         if (near[i] != 0 && (int)i < 2)
@@ -54,7 +60,7 @@ extern "C" u32 main_020180a4_usa_EstimateMode(u8 *self, u32 n) {
             }
         }
         if (count != 0)
-            target_0208f6d8((sum << 12) + 0x800, count << 12);
+            HwDivide64ThenConvert((sum << 12) + 0x800, count << 12);
         else
             return 0;
     } else {
@@ -64,7 +70,7 @@ extern "C" u32 main_020180a4_usa_EstimateMode(u8 *self, u32 n) {
                 low = vals[i];
         }
         for (u32 i = 0; i < n; i++) {
-            if (target_020a7c48(vals[i] - low) > 1)
+            if (Abs_020a7c48(vals[i] - low) > 1)
                 vals[i] = 0;
         }
     }

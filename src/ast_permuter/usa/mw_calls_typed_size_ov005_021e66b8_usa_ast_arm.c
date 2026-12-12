@@ -1,4 +1,28 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTransferPromptPosAndClearPreview ov005_021e66b8_usa_ast
+#define SetTransferSelectionPreview target_02201e48
+#define SetTransferPromptCallback target_021fc004_a2268080218
+#define GetTransferMessageBuffer target_02202524
+#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define ExpandTextMarkers target_0200c084
+#define GetMessageString target_0200c3cc
+#define SelectTransferDialogSprites target_021fc8ec
+#define SetMessageArg target_0200c250
+#define ShowControlWithParams target_02012198
+#define ConfigurePromptActions_02038290 target_02038290
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define StartTransferPromptIfEnabled target_021e6ce8
+#define SetTransferPanelCallback target_021fbcd8
+#define StartTransferPromptAction target_021fc26c
+#define SetTransferDialogText target_021fc71c
+#define ShowTransferMenuPrompt target_021fcb2c
+#define ResetControlCallbackState target_021fce5c
+#define SetTransferSelectionAnimation target_021fce78
+#define RequestTransferChannelItem target_021ff748
+#define SetTransferSlotEnabled target_0220185c
+#define StartTransferPromptAnimation target_02202800
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,7 +61,7 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK * target_02202524(void *, s32);
+M2C_UNK * GetTransferMessageBuffer(void *, s32);
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_02205ec0;
@@ -45,37 +69,37 @@ extern M2C_UNK target_02205ed0;
 extern M2C_UNK target_02205f70;
 extern M2C_UNK target_02205fa0;
 extern s32 target_021a2760;
-s32 target_021fc1d8(void);
-s8 * target_0200c084(void *, s8 *);
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void * target_021fc8ec(void *, u32);
-void target_0200c250(void *, s32, s32);
-void target_02012198(void *, s32, s32, s32, u8);
-void target_02038290(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void target_020386ec(void *, void *, s32, s32);
-void target_021e6ce8(void *);
-void target_021fbcd8(void *, s8, s32, s32);
+s32 MarkTransferPromptRequestAndCheckIdle(void);
+s8 * ExpandTextMarkers(void *, s8 *);
+s8 * GetMessageString(M2C_UNK *, s32);
+void * SelectTransferDialogSprites(void *, u32);
+void SetMessageArg(void *, s32, s32);
+void ShowControlWithParams(void *, s32, s32, s32, u8);
+void ConfigurePromptActions_02038290(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void ConfigurePromptWindow_020386ec(void *, void *, s32, s32);
+void StartTransferPromptIfEnabled(void *);
+void SetTransferPanelCallback(void *, s8, s32, s32);
 void target_021fc004(void *, s32, s32, s32);
-void target_021fc26c(void *, s32, s32);
-void target_021fc71c(void *, s8 *, s32);
-void target_021fcb2c(void *, s8 *, void *, void *);
+void StartTransferPromptAction(void *, s32, s32);
+void SetTransferDialogText(void *, s8 *, s32);
+void ShowTransferMenuPrompt(void *, s8 *, void *, void *);
 void target_021fcbf4(void *, u8, s8, s32, s32);
-void target_021fce5c(void *);
-void target_021fce78(void *, s32, s32, s32);
-void target_021ff748(void *, s8);
-void target_0220185c(void *, s32, s32, s32);
-void target_02201e48(void *, s32, s32, u32);
-void target_02202800(void *, s32, s32);
+void ResetControlCallbackState(void *);
+void SetTransferSelectionAnimation(void *, s32, s32, s32);
+void RequestTransferChannelItem(void *, s8);
+void SetTransferSlotEnabled(void *, s32, s32, s32);
+void SetTransferSelectionPreview(void *, s32, s32, u32);
+void StartTransferPromptAnimation(void *, s32, s32);
 
 
-void ov005_021e66b8_usa_ast(void *arg0)
+void SetTransferPromptPosAndClearPreview(void *arg0)
 {
-  extern void target_021fc004_a2268080218(void *, s32, Copy2);
+  extern void SetTransferPromptCallback(void *, s32, Copy2);
   Copy2 local_0_2;
   *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&target_02205fa0)) + 0x10));
   *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_02205fa0)) + 0x14))) - 0x70;
-  target_021fc004_a2268080218(arg0, 1, local_0_2);
-  target_02201e48(arg0, 0, 0, 0U);
+  SetTransferPromptCallback(arg0, 1, local_0_2);
+  SetTransferSelectionPreview(arg0, 0, 0, 0U);
 }
 
 

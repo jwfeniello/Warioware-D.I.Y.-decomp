@@ -1,29 +1,39 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawGraphicsEditorHintText ov017_021eed38_usa_DrawGraphicsEditorHintText
+#define strcpy target_020ab428
+#define DrawTextDefaultFont target_0208b098
+#define NNSi_G2dTextCanvasDrawText target_0208b7c8
+#define GetUtf8SequenceLength target_020011ec
+#define NNSi_G2dFontGetTextWidth target_0208a1cc
+#define G2_GetBG1CharPtr target_02091228
+#define MemClear target_020b68d0
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 #include "src/guided_codegen/usa/text_direction.h"
 extern "C" {
 extern MemberCallbackRecord target_02202600[];
-void target_020ab428(char *, const char *),
-    target_0208b098(CharCanvas *, u8 *, int, int, int),
-    target_0208b7c8(TextCanvas *, int, int, int, int, const char *, Direction);
-int target_020011ec(const char *), target_0208a1cc(void *, int, const char *);
-u8 *target_02091228();
+void strcpy(char *, const char *),
+    DrawTextDefaultFont(CharCanvas *, u8 *, int, int, int),
+    NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
+int GetUtf8SequenceLength(const char *), NNSi_G2dFontGetTextWidth(void *, int, const char *);
+u8 *G2_GetBG1CharPtr();
 }
 struct TextPanel {
   u8 padding[20];
   short width;
 };
 
-extern "C" void ov017_021eed38_usa_DrawGraphicsEditorHintText(u8 *s, u8 *b) {
+extern "C" void DrawGraphicsEditorHintText(u8 *s, u8 *b) {
   if (*(char **)(s + 0x1de40)) {
     TextPanel *panel = (TextPanel *)(s + 0x13de4);
     do {
       char text[256];
-      target_020ab428(text, *(char **)(s + 0x1de40));
-      int length = target_020011ec(text);
+      strcpy(text, *(char **)(s + 0x1de40));
+      int length = GetUtf8SequenceLength(text);
       text[length] = 0;
       *(char **)(s + 0x1de40) += length;
       CharCanvas characters;
-      target_0208b098(&characters, target_02091228() + 0x6000, 22, 2, 4);
+      DrawTextDefaultFont(&characters, G2_GetBG1CharPtr() + 0x6000, 22, 2, 4);
       TextCanvas canvas;
       canvas.characters = &characters;
       canvas.font = s + 0x250c;
@@ -32,7 +42,7 @@ extern "C" void ov017_021eed38_usa_DrawGraphicsEditorHintText(u8 *s, u8 *b) {
       int pos = *(int *)(s + 0x1de44);
       Direction dir;
       void *font = canvas.font;
-      target_020b68d0(&dir, sizeof(dir));
+      MemClear(&dir, sizeof(dir));
       switch (static_cast<const CanvasFont *>(font)->info->glyph->flags) {
       case 0:
       case 7:
@@ -52,9 +62,9 @@ extern "C" void ov017_021eed38_usa_DrawGraphicsEditorHintText(u8 *s, u8 *b) {
         break;
       }
 
-      target_0208b7c8(&canvas, pos, 0, 1, 9, text, dir);
+      NNSi_G2dTextCanvasDrawText(&canvas, pos, 0, 1, 9, text, dir);
       *(int *)(s + 0x1de44) +=
-          target_0208a1cc(canvas.font, canvas.horizontalSpacing, text);
+          NNSi_G2dFontGetTextWidth(canvas.font, canvas.horizontalSpacing, text);
       b[188]++;
       if (*(int *)(s + 0x1de44) >= panel->width)
         return;

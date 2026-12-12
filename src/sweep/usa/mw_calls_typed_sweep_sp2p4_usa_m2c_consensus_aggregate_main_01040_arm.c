@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AbortConnectionStage main_02023524_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define MemClearWrapper target_02020b8c
+#define CommitQueuedStateTransitions target_02023464
+#define QueueStateReset target_020234d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,20 +44,20 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-void target_02020b8c(s32);
-void target_02023464(u8 *);
-void target_020234d8(u8 *, s32, s32);
+void MemClearWrapper(s32);
+void CommitQueuedStateTransitions(u8 *);
+void QueueStateReset(u8 *, s32, s32);
 
-void main_02023524_usa_m2c_consensus_sweep_sp2p4_aggregate(u8 *arg0, s32 arg1) {
+void AbortConnectionStage(u8 *arg0, s32 arg1) {
     if (M2C_FIELD(arg0, u8 *, 0xF60) == 0) {
-        target_02020b8c(0xEFC);
+        MemClearWrapper(0xEFC);
     }
     if (M2C_FIELD(arg0, s32 *, 0xF78) == 0) {
-        target_02020b8c(0xEFD);
+        MemClearWrapper(0xEFD);
     }
     M2C_FIELD(arg0, Copy2 *, 0xf78) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg0, s8 *, 0xF65) = 0;
-    target_020234d8(arg0, arg1, 3);
-    target_02023464(arg0);
+    QueueStateReset(arg0, arg1, 3);
+    CommitQueuedStateTransitions(arg0);
 }
 

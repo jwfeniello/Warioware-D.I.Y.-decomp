@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FloodFillStep main_02014eb4_usa_FloodFillStep
+#define FreeHeapLocked target_0200274c
+#define GetCanvasPixelAddress target_02012d44
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -16,10 +21,10 @@ struct Pt {
 #define NEXT(s) (*(Pt **)((s) + 0x68))
 #define VIS(s) (*(u8 **)((s) + 0x6c))
 
-extern "C" u8 *target_02012d44(u8 *, int, int);
-extern "C" void target_0200274c(void *);
+extern "C" u8 *GetCanvasPixelAddress(u8 *, int, int);
+extern "C" void FreeHeapLocked(void *);
 
-extern "C" int main_02014eb4_usa_FloodFillStep(u8 *self) {
+extern "C" int FloodFillStep(u8 *self) {
   if (VIS(self) == 0)
     return 1;
   if (CUR(self) == 0)
@@ -47,7 +52,7 @@ extern "C" int main_02014eb4_usa_FloodFillStep(u8 *self) {
     if (x < I32(self, 0x18) || x >= I32(self, 0x1c) || y < I32(self, 0x20) ||
         y >= I32(self, 0x24))
       continue;
-    u8 *px = target_02012d44(self, x, y);
+    u8 *px = GetCanvasPixelAddress(self, x, y);
     int found = 0;
     int col = I32(self, 0x78);
     int plain = 1;
@@ -116,19 +121,19 @@ extern "C" int main_02014eb4_usa_FloodFillStep(u8 *self) {
   }
   if (NEXT(self)[0].x == -1 && NEXT(self)[0].y == -1) {
     if (VIS(self) != 0) {
-      target_0200274c(VIS(self));
+      FreeHeapLocked(VIS(self));
       VIS(self) = 0;
     }
     if (*(void **)(self + 0x70) != 0) {
-      target_0200274c(*(void **)(self + 0x70));
+      FreeHeapLocked(*(void **)(self + 0x70));
       *(void **)(self + 0x70) = 0;
     }
     if (CUR(self) != 0) {
-      target_0200274c(CUR(self));
+      FreeHeapLocked(CUR(self));
       CUR(self) = 0;
     }
     if (NEXT(self) != 0) {
-      target_0200274c(NEXT(self));
+      FreeHeapLocked(NEXT(self));
       NEXT(self) = 0;
     }
     return 1;

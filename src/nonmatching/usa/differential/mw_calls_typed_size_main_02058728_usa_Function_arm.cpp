@@ -1,18 +1,24 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsimalloc target_020511fc
+#define DestructAndReturnSelf_020a8cb0 target_020a8cb0
+#define MD5Init target_0208766c
+#define MD5Update target_02087678
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" u32 target_020ba5e0;
-extern "C" u8 *target_020511fc(u32);
-extern "C" void target_020a8cb0(void *, int, u32);
-extern "C" void target_0208766c(void *);
+extern "C" u8 *gsimalloc(u32);
+extern "C" void DestructAndReturnSelf_020a8cb0(void *, int, u32);
+extern "C" void MD5Init(void *);
 extern "C" void target_0205330c(void *);
 extern "C" void target_02058030(u8 *, int, int);
 extern "C" void target_02050664(void);
 extern "C" void target_02050bc4(void);
 extern "C" u8 target_02050be0(int, int);
-extern "C" void target_02087678(void *, u8 *, int);
+extern "C" void MD5Update(void *, u8 *, int);
 extern "C" void target_0205340c(void *, u8 *, int);
 extern "C" int target_02056f1c(void *, u8 *, int);
 
@@ -25,15 +31,15 @@ extern "C" int main_02058728_usa_Function(u8 *self, u32 *out)
 
     if ((u32)(*(u32 *)(self + 0x5c) - *(u32 *)(self + 0x60)) < 0x32)
         return 2;
-    p = target_020511fc(0x704);
+    p = gsimalloc(0x704);
     out[0] = (u32)p;
     if (p == 0)
         return 3;
-    target_020a8cb0(p, 0, 0x704);
+    DestructAndReturnSelf_020a8cb0(p, 0, 0x704);
     p = (u8 *)out[0];
     out[2] = 1;
     out[3] = 0;
-    target_0208766c(p + 0x5a4);
+    MD5Init(p + 0x5a4);
     target_0205330c(p + 0x5fc);
     b[0] = 0x16;
     b[1] = 3;
@@ -58,7 +64,7 @@ extern "C" int main_02058728_usa_Function(u8 *self, u32 *out)
     *(u16 *)(b + 0x2e) = (u16)(((v >> 8) & 0xff) | ((v << 8) & 0xff00));
     b[0x30] = 1;
     b[0x31] = 0;
-    target_02087678(p + 0x5a4, b + 5, 0x2d);
+    MD5Update(p + 0x5a4, b + 5, 0x2d);
     target_0205340c(p + 0x5fc, b + 5, 0x2d);
     if (target_02056f1c(self + 0x54, b, 0x32) == 0)
         return 2;

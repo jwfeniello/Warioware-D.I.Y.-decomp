@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsButtonJustReleased main_02005a2c_usa_typed
+#define GetTouchPosition main_020059b4_usa_typed
+#define IsButtonJustPressed main_020059e8_usa_typed
+#define GetTouchHistoryEntry target_02005950
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,23 +39,23 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern unsigned short * target_02005950();
+extern unsigned short * GetTouchHistoryEntry();
 
-int  main_02005a2c_usa_typed(void *a1, int a2)
+int  IsButtonJustReleased(void *a1, int a2)
 {
-  return target_02005950(a1, a2 + 1)[2] != 0 && target_02005950(a1, a2)[2] == 0;
+  return GetTouchHistoryEntry(a1, a2 + 1)[2] != 0 && GetTouchHistoryEntry(a1, a2)[2] == 0;
 }
 
-unsigned short * main_020059b4_usa_typed(void *a1)
+unsigned short * GetTouchPosition(void *a1)
 {
   if ( *((u32 *)a1 + 517) == 1 )
-    return target_02005950(a1, 0);
+    return GetTouchHistoryEntry(a1, 0);
   else
     return (unsigned short *)((char *)a1 + 2056);
 }
 
-int  main_020059e8_usa_typed(void *a1, int a2)
+int  IsButtonJustPressed(void *a1, int a2)
 {
-  return target_02005950(a1, a2 + 1)[2] == 0 && target_02005950(a1, a2)[2] != 0;
+  return GetTouchHistoryEntry(a1, a2 + 1)[2] == 0 && GetTouchHistoryEntry(a1, a2)[2] != 0;
 }
 

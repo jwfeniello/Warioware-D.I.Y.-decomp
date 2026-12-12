@@ -1,43 +1,61 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CommitEditedName ov017_021fbe48_usa_CommitEditedName
+#define WriteEditedText_0203b55c target_0203b55c
+#define RestartControlAnimation target_0200f274
+#define ResetTextEditorState target_0203b330
+#define SetAnimationActive target_0200ee2c
+#define SetAnimationCallback target_0200ee5c
+#define UpdateEditorControlPair target_021fdc98
+#define SetGraphicsToolEnabled target_021fefa4
+#define IsMicrogameObjectNameTaken target_0203187c
+#define ClearObjectNameEntry target_02030f94
+#define IsObjectAnimationNameTaken target_020318e8
+#define GetObjectNameString target_02031018
+#define PlaySoundEffect target_02005ba4
+#define SizePromptToText target_020388fc
+#define GetMessageString target_0200c3cc
+#define ConfigurePromptWindow_02038514 target_02038514
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern u8 *target_021cb850;
 extern int target_021a2c64, target_021a2ba0;
 extern MemberCallbackRecord target_02205524[];
-void target_0203b55c(u8 *, u8 *, int), target_0200f274(u8 *, int),
-    target_0203b330(u8 *);
-int target_020318e8(u8 *, u8 *, int, int);
-u8 *target_02031018(u8 *, int, int);
+void WriteEditedText_0203b55c(u8 *, u8 *, int), RestartControlAnimation(u8 *, int),
+    ResetTextEditorState(u8 *);
+int IsObjectAnimationNameTaken(u8 *, u8 *, int, int);
+u8 *GetObjectNameString(u8 *, int, int);
 }
 
 extern "C" {
 extern int target_021a2ba4;
-void target_0200ee2c(u8 *, int),
-    target_0200ee5c(u8 *, int, MemberCallbackRecord),
-    target_02005ba4(u8 *, int), target_021fdc98(u8 *),
-    target_021fefa4(u8 *, int);
-int target_0203187c(u8 *, u8 *, int);
-u8 *target_02030f94(u8 *, int);
+void SetAnimationActive(u8 *, int),
+    SetAnimationCallback(u8 *, int, MemberCallbackRecord),
+    PlaySoundEffect(u8 *, int), UpdateEditorControlPair(u8 *),
+    SetGraphicsToolEnabled(u8 *, int);
+int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
+u8 *ClearObjectNameEntry(u8 *, int);
 }
 
-extern "C" void ov017_021fbe48_usa_CommitEditedName(u8 *s) {
+extern "C" void CommitEditedName(u8 *s) {
   u8 name[19];
-  target_0203b55c(s + 0xfbd8, name, 0);
+  WriteEditedText_0203b55c(s + 0xfbd8, name, 0);
   u8 **game = &target_021cb850;
-  if (!target_0203187c((*game), name, target_021a2c64)) {
+  if (!IsMicrogameObjectNameTaken((*game), name, target_021a2c64)) {
     s[0xfbc0] = 0;
-    target_0203b55c(s + 0xfbd8, target_02030f94((*game), target_021a2c64), 0);
-    target_0200f274(s + 0xfbd8, 8);
+    WriteEditedText_0203b55c(s + 0xfbd8, ClearObjectNameEntry((*game), target_021a2c64), 0);
+    RestartControlAnimation(s + 0xfbd8, 8);
     MemberCallbackRecord cb = target_02205524[39];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(s + 0xfc8c) = cb;
-    target_0200ee2c(s + 0x1a978, 0);
-    target_0200ee5c(s + 0xc84, 0, target_020bfc00);
-    target_021fdc98(s);
-    target_021fefa4(s, 0);
+    SetAnimationActive(s + 0x1a978, 0);
+    SetAnimationCallback(s + 0xc84, 0, target_020bfc00);
+    UpdateEditorControlPair(s);
+    SetGraphicsToolEnabled(s, 0);
   } else {
-    target_020388fc(s, s + 0x2618, target_0200c3cc(target_021a2760, 0x100009),
+    SizePromptToText(s, s + 0x2618, GetMessageString(target_021a2760, 0x100009),
                     512, 1, 11, 12, 20);
-    target_02038514(s, target_020bfc00, target_020bfc00);
-    target_0203b330(s + 0xfbd8);
+    ConfigurePromptWindow_02038514(s, target_020bfc00, target_020bfc00);
+    ResetTextEditorState(s + 0xfbd8);
   }
 }

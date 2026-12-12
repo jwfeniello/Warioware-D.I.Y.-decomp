@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSceneAnimCallbackPos_021def84 ov014_021def84_usa_linear_blocks
+#define SetAnimationCallback target_0200ee5c_a539956157
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,13 +35,13 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 typedef struct { u32 words[2]; } GameWords2;
 extern u8 target_021e2c00[];
-extern void target_0200ee5c_a539956157(void *, s32, GameWords2);
+extern void SetAnimationCallback(void *, s32, GameWords2);
 
-void ov014_021def84_usa_linear_blocks(void * arg0) {
+void SetSceneAnimCallbackPos_021def84(void * arg0) {
     u32 value0 = *(u32 *)((((u32)target_021e2c00) + 0x194));
     u32 value1 = *(u32 *)((((u32)target_021e2c00) + 0x190));
     GameWords2 value2 = (GameWords2){{value1, (value0 - 0x70)}};
-    target_0200ee5c_a539956157((void *)((((u32)arg0) + 0x66c4)), 0, value2);
+    SetAnimationCallback((void *)((((u32)arg0) + 0x66c4)), 0, value2);
     *(u8 *)((((u32)arg0) + 0x24c5)) = 0;
 }
 

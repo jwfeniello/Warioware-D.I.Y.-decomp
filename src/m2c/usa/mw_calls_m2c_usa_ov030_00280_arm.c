@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemFill32_0209561c target_0209561c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,7 +23,7 @@ typedef s64 M2C_UNK64;
 
  target_0205d740();
  target_0206c9dc();
- target_0209561c();
+ MemFill32_0209561c();
  target_02215b6c();
  target_02218694();
  target_022187e4();
@@ -90,7 +93,7 @@ void ov030_022187cc_usa_m2c(M2C_UNK *arg0, M2C_UNK *arg1) {
 
 void ov030_0221837c_usa_m2c(M2C_UNK *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     M2C_FIELD(&target_022529fc, M2C_UNK **, 4) = arg0;
-    target_0209561c(arg0, 0, 0x280);
+    MemFill32_0209561c(arg0, 0, 0x280);
     M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 0) = arg2;
     M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 4) = 0;
     M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 8) = arg3;

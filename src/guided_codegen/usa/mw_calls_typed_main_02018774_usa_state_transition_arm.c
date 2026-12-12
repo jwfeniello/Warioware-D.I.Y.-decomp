@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetChannelSlotMode main_02018774_usa_state_transition
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 struct State {
     unsigned char reserved[4];
     int mode;
@@ -5,12 +9,12 @@ struct State {
     unsigned char flag;
 };
 
-extern void target_0201856c(int code);
+extern void MemCopyWrapper(int code);
 
-void main_02018774_usa_state_transition(struct State *state, short enable) {
+void SetChannelSlotMode(struct State *state, short enable) {
     if (enable) {
         if (state->mode != 0)
-            target_0201856c(0x211);
+            MemCopyWrapper(0x211);
         state->mode = 1;
         return;
     }
@@ -23,7 +27,7 @@ void main_02018774_usa_state_transition(struct State *state, short enable) {
             else
                 next_mode = 4;
         } else {
-            target_0201856c(0x221);
+            MemCopyWrapper(0x221);
         }
     }
     state->mode = next_mode;

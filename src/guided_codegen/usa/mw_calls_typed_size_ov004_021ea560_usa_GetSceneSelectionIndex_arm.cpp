@@ -1,9 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetSceneSelectionIndex_021ea560 ov004_021ea560_usa_GetSceneSelectionIndex
+/* NAMES END */
 extern "C" {
 extern unsigned char target_021a2b71;
 extern short target_020c0b5a, target_021a2b7a;
 }
 
-extern "C" short ov004_021ea560_usa_GetSceneSelectionIndex(void *, int mode) {
+extern "C" short GetSceneSelectionIndex_021ea560(void *, int mode) {
   short value = 0;
   switch (mode) {
   case 1:

@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TailCall_0209fee0 main_020a0828_usa_m2c
+#define SetChannelValueAndUpdate main_020a0ce4_usa_m2c
+#define SendWirelessCommand19 main_020a09dc_usa_m2c
+#define CopyOrClearMemoryRange main_020a23d8_usa_m2c
+#define SendParam0D main_020a1ec8_usa_m2c
+#define IsValidChannel main_020a1eac_usa_m2c
+#define MemFill32_0209561c target_0209561c
+#define MemCopyAsm target_020956d8
+#define WMi_SetCallbackTable target_0209e060
+#define WMi_SendCommand target_0209e0d0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,28 +30,28 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0209561c();
- target_020956d8();
- target_0209e060();
+ MemFill32_0209561c();
+ MemCopyAsm();
+ WMi_SetCallbackTable();
  target_0209fee0();
  target_020a0d30();
 extern s32 *target_021dd62c;
-s32 target_0209e0d0();
+s32 WMi_SendCommand();
 s32 target_0209e218();
 s32 target_020a1eac();
 
-void main_020a0828_usa_m2c(void) {
+void TailCall_0209fee0(void) {
     target_0209fee0();
 }
 
-void main_020a0ce4_usa_m2c(u16 arg0, s32 arg1, u16 *arg2) {
+void SetChannelValueAndUpdate(u16 arg0, s32 arg1, u16 *arg2) {
     if (target_020a1eac() != 0) {
         M2C_FIELD(&target_021dd62c[arg0 - 1], s32 *, 0x14E8) = arg1;
     }
     target_020a0d30(arg0, arg1, arg2);
 }
 
-s32 main_020a09dc_usa_m2c(M2C_UNK arg0, u32 arg1) {
+s32 SendWirelessCommand19(M2C_UNK arg0, u32 arg1) {
     s32 temp_r0;
     s32 var_r0;
 
@@ -50,15 +62,15 @@ s32 main_020a09dc_usa_m2c(M2C_UNK arg0, u32 arg1) {
     if ((arg1 != 0) && (arg1 != 1)) {
         return 6;
     }
-    target_0209e060(0x19, arg0);
-    var_r0 = target_0209e0d0(0x19, 1, arg1);
+    WMi_SetCallbackTable(0x19, arg0);
+    var_r0 = WMi_SendCommand(0x19, 1, arg1);
     if (var_r0 == 0) {
         var_r0 = 2;
     }
     return var_r0;
 }
 
-void main_020a23d8_usa_m2c(u32 *arg0, u32 arg1, u32 arg2, s32 arg3) {
+void CopyOrClearMemoryRange(u32 *arg0, u32 arg1, u32 arg2, s32 arg3) {
     u32 temp_ip;
     u32 temp_r1;
     u32 var_lr;
@@ -84,20 +96,20 @@ void main_020a23d8_usa_m2c(u32 *arg0, u32 arg1, u32 arg2, s32 arg3) {
         return;
     }
     if (arg3 != 0) {
-        target_0209561c(M2C_FIELD(arg0, s32 *, 8) + var_lr, 0, var_r2 - var_lr);
+        MemFill32_0209561c(M2C_FIELD(arg0, s32 *, 8) + var_lr, 0, var_r2 - var_lr);
         return;
     }
-    target_020956d8(M2C_FIELD(arg0, s32 *, 4) + var_lr, M2C_FIELD(arg0, s32 *, 8) + var_lr, var_r2 - var_lr);
+    MemCopyAsm(M2C_FIELD(arg0, s32 *, 4) + var_lr, M2C_FIELD(arg0, s32 *, 8) + var_lr, var_r2 - var_lr);
 }
 
-void main_020a1ec8_usa_m2c(u16 arg0, u16 arg1) {
+void SendParam0D(u16 arg0, u16 arg1) {
     u16 sp0;
 
     sp0 = arg1;
     target_020a0d30(arg0, 0xD, &sp0);
 }
 
-s32 main_020a1eac_usa_m2c(u32 arg0) {
+s32 IsValidChannel(u32 arg0) {
     if ((arg0 >= 1U) && (arg0 <= 0xFU)) {
         return 1;
     }

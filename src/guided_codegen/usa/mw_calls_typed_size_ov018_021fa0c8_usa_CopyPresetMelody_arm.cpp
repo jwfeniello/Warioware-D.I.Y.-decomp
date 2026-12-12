@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyPresetMelody ov018_021fa0c8_usa_CopyPresetMelody
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 struct Preset {
@@ -17,7 +20,7 @@ struct Scene {
 inline s8 minNote(s8 a, s8 b) { return a < b ? a : b; }
 inline s8 maxNote(s8 a, s8 b) { return a >= b ? a : b; }
 
-extern "C" void ov018_021fa0c8_usa_CopyPresetMelody(Scene *s, Bar *out) {
+extern "C" void CopyPresetMelody(Scene *s, Bar *out) {
   s->lo = 24;
   s->hi = 0;
   for (int bar = 0; bar < (int(unsigned(s->count) >> 2)); ++bar) {

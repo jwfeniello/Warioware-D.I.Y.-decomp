@@ -1,4 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetSceneSelectionState ov011_021e0538_usa_field_argument
+#define UpdateAnimationTimer target_0200d814
+#define SetSceneViewModeControls target_021e3190
+#define RequestSceneMode target_02002298
+#define PlaySoundEffect target_02005ba4
+#define PlaySoundEffectAlt target_02005bb0
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define RestartControlAnimation target_0200f274
+#define SetRecordSlotHalfword target_0202a3dc
+#define UpdatePaletteScrollAnimation target_020378f8
+#define ActivateButtonAndPlaySound target_02037bd4
+#define DrawEditorPromptBackground target_02038ca0
+#define UpdateSceneLayerScroll target_02038cf0
+#define UpdateScrollWithSpeedButton target_02038d04
+#define ReleaseHandleAlt target_0208c2dc
+#define MemCopy32 target_020955c4
+#define GetMessageString target_0200c3cc
+#define GetSaveRecordSize target_0202d410
+#define GetRecordSlotHalfword target_0202a3f0
+#define IncrementCounter target_02039d4c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,22 +55,22 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_02002298();
-M2C_UNK target_02005ba4();
-M2C_UNK target_02005bb0();
-M2C_UNK target_0200aa2c();
-M2C_UNK target_0200ea20();
-M2C_UNK target_0200ee2c();
-M2C_UNK target_0200f084();
-M2C_UNK target_0200f274();
-M2C_UNK target_0202a3dc();
-M2C_UNK target_020378f8();
-M2C_UNK target_02037bd4();
-M2C_UNK target_02038ca0();
-M2C_UNK target_02038cf0();
-M2C_UNK target_02038d04();
-M2C_UNK target_0208c2dc();
-M2C_UNK target_020955c4();
+M2C_UNK RequestSceneMode();
+M2C_UNK PlaySoundEffect();
+M2C_UNK PlaySoundEffectAlt();
+M2C_UNK SetSpriteAnimationIndex();
+M2C_UNK SetControlVisibility();
+M2C_UNK SetAnimationActive();
+M2C_UNK MoveWidgetToAbsolutePositionAlt();
+M2C_UNK RestartControlAnimation();
+M2C_UNK SetRecordSlotHalfword();
+M2C_UNK UpdatePaletteScrollAnimation();
+M2C_UNK ActivateButtonAndPlaySound();
+M2C_UNK DrawEditorPromptBackground();
+M2C_UNK UpdateSceneLayerScroll();
+M2C_UNK UpdateScrollWithSpeedButton();
+M2C_UNK ReleaseHandleAlt();
+M2C_UNK MemCopy32();
 extern M2C_UNK target_020c94f4;
 extern M2C_UNK target_0219f0f0;
 extern M2C_UNK target_021a0a6c;
@@ -64,17 +89,17 @@ extern s8 target_020c0b55;
 extern s8 target_020c0b56;
 extern s8 target_021a2b67;
 extern s8 target_021a2b68;
-s32 target_0200c3cc();
-s32 target_0202d410();
-u16 target_0202a3f0();
-u32 target_02039d4c();
-void target_0200d814(void *);
-void target_021e3190(void *, u8);
+s32 GetMessageString();
+s32 GetSaveRecordSize();
+u16 GetRecordSlotHalfword();
+u32 IncrementCounter();
+void UpdateAnimationTimer(void *);
+void SetSceneViewModeControls(void *, u8);
 
-void ov011_021e0538_usa_field_argument(void *arg0, s32 arg1) {
+void ResetSceneSelectionState(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0x150BC) = 0;
     M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    target_0200d814(arg1 + 0x24);
+    UpdateAnimationTimer(arg1 + 0x24);
     M2C_FIELD(arg0, s8 *, 0x14948) = 0;
-    target_021e3190(arg0, M2C_FIELD(arg0, s8 *, 0x14948));
+    SetSceneViewModeControls(arg0, M2C_FIELD(arg0, s8 *, 0x14948));
 }

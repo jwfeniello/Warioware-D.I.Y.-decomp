@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitFallingSceneParticles ov011_021e23ec_usa_InitFallingSceneParticles
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define SetSpriteAnimationIndex target_0200aa2c
+#define ResetFallingSceneParticle target_021e25f4
+/* NAMES END */
 typedef unsigned char u8;
 struct Particle {
   int x, y, dx, dy;
@@ -15,25 +21,25 @@ struct Sprites {
 };
 extern "C" {
 extern u8 target_01ffe200[];
-int target_01ff80b4(u8 *, int, int);
-void target_0200aa2c(u8 *, short), target_021e25f4(u8 *, int);
+int RandomRangeInclusive_01ff80b4(u8 *, int, int);
+void SetSpriteAnimationIndex(u8 *, short), ResetFallingSceneParticle(u8 *, int);
 }
 
-extern "C" void ov011_021e23ec_usa_InitFallingSceneParticles(u8 *s) {
+extern "C" void InitFallingSceneParticles(u8 *s) {
   for (int i = 0; i < 24; i++) {
-    int x = target_01ff80b4(target_01ffe200, 8 * 4096, 248 * 4096);
-    int y = target_01ff80b4(target_01ffe200, 8 * 4096, 504 * 4096);
+    int x = RandomRangeInclusive_01ff80b4(target_01ffe200, 8 * 4096, 248 * 4096);
+    int y = RandomRangeInclusive_01ff80b4(target_01ffe200, 8 * 4096, 504 * 4096);
     ((Field *)s)->items[i].x = x;
     ((Field *)s)->items[i].y = y;
-    int speed = target_01ff80b4(target_01ffe200, 4096, 5 * 4096);
+    int speed = RandomRangeInclusive_01ff80b4(target_01ffe200, 4096, 5 * 4096);
     ((Field *)s)->items[i].dx = 0;
     ((Field *)s)->items[i].dy = speed;
-    int pattern = target_01ff80b4(target_01ffe200, 0, 1);
+    int pattern = RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 1);
     if (speed > 3 * 4096)
-      target_0200aa2c(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 69);
+      SetSpriteAnimationIndex(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 69);
     else if (speed > 2 * 4096)
-      target_0200aa2c(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 70);
+      SetSpriteAnimationIndex(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 70);
     else
-      target_0200aa2c(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 71);
+      SetSpriteAnimationIndex(((Sprite *)(s + 0xb70c))[i].animation, pattern * 3 + 71);
   }
 }

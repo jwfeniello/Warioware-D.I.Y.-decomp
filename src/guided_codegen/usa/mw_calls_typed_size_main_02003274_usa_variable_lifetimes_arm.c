@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WaitCardReadStatus main_02003274_usa_variable_lifetimes
+#define CardReadStatusByte target_02003068
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,16 +50,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern u8 target_020c94a8[];
-extern unsigned char target_02003068();
+extern unsigned char CardReadStatusByte();
 
-int  main_02003274_usa_variable_lifetimes(int a1)
+int  WaitCardReadStatus(int a1)
 {
   int v4; 
   unsigned int v3; 
   int v2; 
 
   v2 = 1;
-  v3 = target_02003068((*(u32 *)(target_020c94a8 + 0x44)));
+  v3 = CardReadStatusByte((*(u32 *)(target_020c94a8 + 0x44)));
   (*(u32 *)(target_020c94a8 + 0x30)) = v3;
   if ( (v3 & 0x80) != 0 )
     return 0;
@@ -68,7 +72,7 @@ int  main_02003274_usa_variable_lifetimes(int a1)
         return 0;
       v4 = (*(volatile u16 *)0x4000006u);
     }
-    v3 = target_02003068((*(u32 *)(target_020c94a8 + 0x44)));
+    v3 = CardReadStatusByte((*(u32 *)(target_020c94a8 + 0x44)));
     (*(u32 *)(target_020c94a8 + 0x30)) = v3;
     if ( (v3 & 0x80) != 0 )
       return 0;

@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenTransferPromptTransitionAlt_021e7d20 ov005_021e7d20_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define ResetTransferPromptTransition ov005_021e8818_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define SetTransferPromptCallback target_021fc004_a1051944562
+#define ConfigureTransferTransition target_0220276c_a1051944562
+#define ResetTransferPromptFields target_021fff00
+#define StartTransferPromptAction target_021fc26c_a1051944562
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -42,33 +50,33 @@ extern M2C_UNK target_02205e78;
 extern M2C_UNK target_02205f60;
 void target_021fc004(void *, s32, s32, s32);
 void target_021fc26c(void *, s32, s32);
-void target_021fff00(void *);
+void ResetTransferPromptFields(void *);
 void target_0220276c(void *, s32, u8, u8, s32);
 
-void ov005_021e7d20_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open(void *arg0) {
-    extern void target_021fc004_a1051944562();
-    extern void target_0220276c_a1051944562();
+void OpenTransferPromptTransitionAlt_021e7d20(void *arg0) {
+    extern void SetTransferPromptCallback();
+    extern void ConfigureTransferTransition();
     M2C_UNK outgoing_4;
     s32 outgoing_0;
 
     outgoing_0 = 1;
     outgoing_4 = 1;
-    target_0220276c_a1051944562(arg0, M2C_FIELD(&target_02205e78, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    target_021fc004_a1051944562(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205e78, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
 }
 
-void ov005_021e8818_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open(void *arg0) {
-    extern void target_021fc004_a1051944562();
-    extern void target_021fc26c_a1051944562();
-    extern void target_0220276c_a1051944562();
+void ResetTransferPromptTransition(void *arg0) {
+    extern void SetTransferPromptCallback();
+    extern void StartTransferPromptAction();
+    extern void ConfigureTransferTransition();
     M2C_UNK outgoing_4;
     s32 outgoing_0;
 
-    target_021fff00(arg0);
+    ResetTransferPromptFields(arg0);
     outgoing_0 = 0;
     outgoing_4 = 1;
-    target_0220276c_a1051944562(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    target_021fc004_a1051944562(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    target_021fc26c_a1051944562(arg0, M2C_FIELD(&target_02205f60, const Copy2 *, 0x0));
+    ConfigureTransferTransition(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    StartTransferPromptAction(arg0, M2C_FIELD(&target_02205f60, const Copy2 *, 0x0));
 }
 

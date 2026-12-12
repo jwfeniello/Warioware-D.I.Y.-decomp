@@ -1,3 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSampleBuffer main_02017760_usa_InitSampleBuffer
+#define FreeSampleBuffer target_02017828
+#define AllocWithFlags target_02002730
+#define DC_FlushRange target_02093e28
+#define SetMicSamplingRate target_02017858
+/* NAMES END */
 struct Stream {
   int state;
   void *allocation;
@@ -8,17 +15,17 @@ struct Stream {
   int active, position, pending;
 };
 extern "C" {
-void target_02017828(Stream *);
-void *target_02002730(unsigned, int);
-void target_02093e28(void *, unsigned);
-void target_02017858(Stream *, void *);
+void FreeSampleBuffer(Stream *);
+void *AllocWithFlags(unsigned, int);
+void DC_FlushRange(void *, unsigned);
+void SetMicSamplingRate(Stream *, void *);
 }
 
-extern "C" void main_02017760_usa_InitSampleBuffer(Stream *s, unsigned rate,
+extern "C" void InitSampleBuffer(Stream *s, unsigned rate,
                                                    unsigned duration,
                                                    unsigned format,
                                                    void *param) {
-  target_02017828(s);
+  FreeSampleBuffer(s);
   unsigned bytes;
   switch (format) {
   case 0:
@@ -30,11 +37,11 @@ extern "C" void main_02017760_usa_InitSampleBuffer(Stream *s, unsigned rate,
     break;
   }
   unsigned size = (((duration + 16) * (bytes * rate) / 1000) + 31) & ~31;
-  s->allocation = target_02002730(size, 1);
+  s->allocation = AllocWithFlags(size, 1);
   s->capacity = size;
-  target_02093e28(s->allocation, size);
+  DC_FlushRange(s->allocation, size);
   s->automatic = param == 0;
-  target_02017858(s, param);
+  SetMicSamplingRate(s, param);
   s->format = format;
   s->data = s->allocation;
   s->length = s->capacity;

@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResolveHostname ov030_02246ca0_usa_ResolveHostname
+/* NAMES END */
 typedef unsigned char u8;
 struct Powers {
   unsigned value[9];
@@ -7,7 +10,7 @@ int target_0207ac6c(char *, unsigned *);
 unsigned target_0207a228(char *);
 extern Powers target_0224f09c;
 }
-extern "C" unsigned ov030_02246ca0_usa_ResolveHostname(u8 *req) {
+extern "C" unsigned ResolveHostname(u8 *req) {
   char *url = *(char **)(req + 0x24);
   int end = *(int *)(req + 12);
   char old = url[end];

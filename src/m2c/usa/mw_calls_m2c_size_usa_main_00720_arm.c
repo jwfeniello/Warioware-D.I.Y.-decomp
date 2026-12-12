@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetActiveChannelMask_0201996c main_0201996c_usa_m2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,7 +23,7 @@ typedef s64 M2C_UNK64;
 
 
 
-u32 main_0201996c_usa_m2c(void *arg0, s32 arg1) {
+u32 GetActiveChannelMask_0201996c(void *arg0, s32 arg1) {
     u32 var_lr;
     u32 var_r4;
 

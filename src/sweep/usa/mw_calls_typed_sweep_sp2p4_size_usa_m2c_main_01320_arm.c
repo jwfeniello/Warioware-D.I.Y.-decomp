@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSaveDayAndMacCheck main_0202b1b0_usa_m2c_sweep_sp2p4_natural_s
+#define GetCurrentDayNumber target_0202d37c
+#define SaveMatchesMacAddress target_02028870
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,10 +23,10 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_02028870();
-u32 target_0202d37c();
+s32 SaveMatchesMacAddress();
+u32 GetCurrentDayNumber();
 
-void main_0202b1b0_usa_m2c_sweep_sp2p4_natural_s(void *arg0) {
+void UpdateSaveDayAndMacCheck(void *arg0) {
     s32 var_r2_2;
     s8 var_r2;
     s8 var_r5;
@@ -31,16 +36,16 @@ void main_0202b1b0_usa_m2c_sweep_sp2p4_natural_s(void *arg0) {
 
     M2C_FIELD(arg0, s8 *, 0x28B08) = 0;
     temp_r5 = M2C_FIELD(arg0, u16 *, 0x26);
-    if (target_0202d37c() < (u32) temp_r5) {
+    if (GetCurrentDayNumber() < (u32) temp_r5) {
         var_r2 = 1;
     } else {
         var_r2 = 0;
     }
     M2C_FIELD(arg0, s8 *, 0x28B28) = var_r2;
     var_r5 = 0;
-    if (target_02028870(arg0) == 0) {
+    if (SaveMatchesMacAddress(arg0) == 0) {
         temp_r6 = M2C_FIELD(arg0, u16 *, 0x26);
-        if (target_0202d37c() > (u32) temp_r6) {
+        if (GetCurrentDayNumber() > (u32) temp_r6) {
             var_r5 = 1;
         }
     }

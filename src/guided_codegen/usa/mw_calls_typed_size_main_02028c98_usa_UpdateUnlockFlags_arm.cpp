@@ -1,7 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateUnlockFlags main_02028c98_usa_UpdateUnlockFlags
+#define IsUnlockRowComplete target_02029620
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-int target_02029620(u8 *, int, int);
+int IsUnlockRowComplete(u8 *, int, int);
 extern int target_020b7b98[];
 extern unsigned target_020b7b64[];
 extern unsigned target_020b7bf4[];
@@ -26,11 +30,11 @@ struct UnlockSave {
   UnlockFlags unlock;
 };
 
-extern "C" int main_02028c98_usa_UpdateUnlockFlags(u8 *save) {
+extern "C" int UpdateUnlockFlags(u8 *save) {
   int changed = 0;
   for (int i = 0; i < 5; ++i) {
     u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[1];
-    if (!flag && target_02029620(save, 0, i)) {
+    if (!flag && IsUnlockRowComplete(save, 0, i)) {
       flag = 1;
       changed = 1;
     }
@@ -93,7 +97,7 @@ extern "C" int main_02028c98_usa_UpdateUnlockFlags(u8 *save) {
   }
   for (int i = 0; i < 5; ++i) {
     u8 &flag = ((UnlockFlags *)(save + i + 0x2c31))->flag[14];
-    if (!flag && target_02029620(save, 1, i)) {
+    if (!flag && IsUnlockRowComplete(save, 1, i)) {
       flag = 1;
       changed = 1;
     }

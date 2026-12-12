@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleButtonPressWithSound ov027_021df9f8_usa_m2c_records_members_sweep_sp2p4_natural_s
+#define PlaySoundEffect target_02005ba4
+#define ActivateButtonAndPlaySound target_02037bd4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,18 +42,18 @@ struct Data_func_ov027_021df9f8_arg0 {
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_021cad24;
-void target_02005ba4(void *, s32);
-void target_02037bd4(void *, void *, u8, s32, s32);
+void PlaySoundEffect(void *, s32);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
 
-void ov027_021df9f8_usa_m2c_records_members_sweep_sp2p4_natural_s(struct Data_func_ov027_021df9f8_arg0 *arg0, void *arg1) {
+void HandleButtonPressWithSound(struct Data_func_ov027_021df9f8_arg0 *arg0, void *arg1) {
     s32 outgoing_0;
     u32 temp_r2;
 
     if (arg0->field_d168 != 0) {
         outgoing_0 = 0;
-        target_02037bd4(arg0, arg1, 0U, 2, outgoing_0);
+        ActivateButtonAndPlaySound(arg0, arg1, 0U, 2, outgoing_0);
         arg0->field_d168 = 0;
-        target_02005ba4(&arg0->padding_0[0x154] + 0xD000, 0x35);
+        PlaySoundEffect(&arg0->padding_0[0x154] + 0xD000, 0x35);
         temp_r2 = arg0->field_d160 + 1;
         arg0->field_d164 = temp_r2;
         if ((s32) temp_r2 >= (s32) M2C_FIELD(M2C_FIELD(&target_021cad24, void **, 0xB2C), u8 *, 0x102)) {
@@ -57,9 +62,9 @@ void ov027_021df9f8_usa_m2c_records_members_sweep_sp2p4_natural_s(struct Data_fu
         return;
     }
     outgoing_0 = 0;
-    target_02037bd4(arg0, arg1, 0U, 1, outgoing_0);
+    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, outgoing_0);
     arg0->field_d168 = 1;
-    target_02005ba4(&arg0->padding_0[0x154] + 0xD000, 0x34);
+    PlaySoundEffect(&arg0->padding_0[0x154] + 0xD000, 0x34);
     arg0->field_d164 = arg0->field_d160;
 }
 

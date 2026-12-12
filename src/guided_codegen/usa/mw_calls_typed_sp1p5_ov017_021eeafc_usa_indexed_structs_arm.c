@@ -1,4 +1,43 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateZoomIndicatorScale ov017_021eeafc_usa_indexed_structs
+#define LinearInterpolate target_0200c4b8
+#define SetWidgetSpritePriority target_0200a90c
+#define SetControlVisibility target_0200ea20
+#define InitLidCallbacks target_02026910
+#define InitGameSystems target_02027f3c
+#define RunWithHandlerAndGetResult target_0209b9ac
+#define WaitRtcCommand_c5c0 target_0209c634
+#define memcmp target_020a8d1c
+#define FormatDecimalWidth target_0224a764
+#define AdvanceKeyframes target_0200cdc4
+#define _s32_div_f target_020b3f68
+#define SeedMicrogameRandomState target_01ff813c
+#define PlaySoundEffect target_02005ba4
+#define PlaySoundEffectAlt target_02005bb0
+#define InitCartridgeDevice target_02006cb0
+#define SetAnimationActive target_0200ee2c
+#define MemCopyWrapper target_0201856c
+#define RequestChannelClose_0201dd94 target_0201dd94
+#define RequestChannelTransition target_0201def8
+#define MemClearWrapper target_02020b8c
+#define DrawTextEditorObjectLabel target_0203c1b8
+#define UpdateTextEditorModeSprites target_0203c72c
+#define SetSelectedEntrySprite target_0203c8e4
+#define SetTextEditorCursorOrigin target_0203c940
+#define RefreshTextEditorLines target_0203c970
+#define NNSi_G2dTextCanvasDrawText target_0208b7c8
+#define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
+#define MTX_ScaleApply22 target_0208f680
+#define MemFill32_0209561c target_0209561c
+#define MemCopyAsm target_020956d8
+#define MemClear target_020b68d0
+#define UpdateObjectCapacityAnimation target_021e94fc
+#define UpdateSlotCountDigits target_021e95a0
+#define ShowTransferChoiceWidgets_021fd478 target_021fd478
+#define ResetTransferPromptState target_021ff934
+#define SaveNetworkProfile target_0223cadc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,71 +84,71 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0200c4b8();
-extern int target_02026910();
-extern int target_02027f3c();
+extern int LinearInterpolate();
+extern int InitLidCallbacks();
+extern int InitGameSystems();
 extern int target_0207c324();
-extern int target_0209b9ac();
-extern int target_0209c634();
-extern int target_020a8d1c();
+extern int RunWithHandlerAndGetResult();
+extern int WaitRtcCommand_c5c0();
+extern int memcmp();
 extern int target_02248fcc();
-extern int target_0224a764();
+extern int FormatDecimalWidth();
 extern u8 target_021cdb44[];
 extern u8 target_0225624c[];
 extern u8 target_02256254[];
-extern unsigned int target_0200cdc4();
-extern unsigned long long target_020b3f68();
-extern void target_01ff813c();
-extern void target_02005ba4();
-extern void target_02005bb0();
-extern void target_02006cb0();
-extern void target_0200a90c();
-extern void target_0200ea20();
-extern void target_0200ee2c();
-extern void target_0201856c();
-extern void target_0201dd94();
-extern void target_0201def8();
-extern void target_02020b8c();
-extern void target_0203c1b8();
-extern void target_0203c72c();
+extern unsigned int AdvanceKeyframes();
+extern unsigned long long _s32_div_f();
+extern void SeedMicrogameRandomState();
+extern void PlaySoundEffect();
+extern void PlaySoundEffectAlt();
+extern void InitCartridgeDevice();
+extern void SetWidgetSpritePriority();
+extern void SetControlVisibility();
+extern void SetAnimationActive();
+extern void MemCopyWrapper();
+extern void RequestChannelClose_0201dd94();
+extern void RequestChannelTransition();
+extern void MemClearWrapper();
+extern void DrawTextEditorObjectLabel();
+extern void UpdateTextEditorModeSprites();
 extern void target_0203c7e0();
-extern void target_0203c8e4();
-extern void target_0203c940();
-extern void target_0203c970();
+extern void SetSelectedEntrySprite();
+extern void SetTextEditorCursorOrigin();
+extern void RefreshTextEditorLines();
 extern void target_0207fdb0();
-extern void target_0208b7c8();
-extern void target_0208b9cc();
-extern void target_0208f680();
+extern void NNSi_G2dTextCanvasDrawText();
+extern void NNSi_G2dTextCanvasDrawTaggedText();
+extern void MTX_ScaleApply22();
 extern void target_02093548();
-extern void target_0209561c();
-extern void target_020956d8();
-extern void target_020b68d0();
+extern void MemFill32_0209561c();
+extern void MemCopyAsm();
+extern void MemClear();
 extern void target_021e896c();
-extern void target_021e94fc();
-extern void target_021e95a0();
-extern void target_021fd478();
-extern void target_021ff934();
+extern void UpdateObjectCapacityAnimation();
+extern void UpdateSlotCountDigits();
+extern void ShowTransferChoiceWidgets_021fd478();
+extern void ResetTransferPromptState();
 extern void target_02214378();
-extern void target_0223cadc();
+extern void SaveNetworkProfile();
 extern void target_022470a0();
 extern void target_02247498();
 extern void target_0224a720();
 
-void  ov017_021eeafc_usa_indexed_structs(void *a1)
+void  UpdateZoomIndicatorScale(void *a1)
 {
   int v2; 
   int v3; 
 
   v2 = *((int *)a1 + 20247) >> 12;
-  target_0200ea20((char *)a1 + 80976, v2 - 12 >= 0);
+  SetControlVisibility((char *)a1 + 80976, v2 - 12 >= 0);
   if ( v2 - 12 >= 0 )
   {
-    v3 = target_0200c4b8(v2 - 12, 0, 8, 0x2000, 4096);
+    v3 = LinearInterpolate(v2 - 12, 0, 8, 0x2000, 4096);
     if ( v2 - 12 >= 8 )
       v3 = 4096;
     u32 *scale=(u32 *)((char *)a1+81176);
     scale[3] = v3;
     scale[4] = v3;
-    target_0200a90c(scale);
+    SetWidgetSpritePriority(scale);
   }
 }

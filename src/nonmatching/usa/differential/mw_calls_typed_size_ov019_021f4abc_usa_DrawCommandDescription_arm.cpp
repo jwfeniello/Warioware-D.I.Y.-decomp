@@ -1,3 +1,26 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawCommandDescription ov019_021f4abc_usa_DrawCommandDescription
+#define ShowDescriptionBalloon target_021f8fe4
+#define CopyUppercaseMessage target_0200c404
+#define ExpandTextMarkers target_0200c084
+#define ClearObjectNameEntry target_02030f94
+#define MemClear target_020b68d0
+#define GetMessageString target_0200c3cc
+#define InitTextStringBuffer target_0200c034
+#define FreeTextStringBuffer target_0200c05c
+#define SetMessageArg target_0200c250
+#define ReadRuleBits target_0202d690
+#define ReadSignedRuleBits target_0202d6f8
+#define ClampUnsigned_021e389c target_021e389c
+#define GetObjectNameString target_02031018
+#define GetObjectAnimationByte16 target_02031458
+#define ProcessScriptOperandWidth target_0200b9d8
+#define DrawTaggedTextOptionallyCentered target_0200bfd4
+#define CopyTextUntilMarker target_0200b574
+#define MeasureTextLine target_0200b678
+#define DrawPositionPreviewIcon target_02205e54
+#define DrawRegionPreviewIcon target_02205fc4
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -14,38 +37,38 @@ extern u8 target_021a2760[];
 extern u8 target_021a0a50[];
 extern u8 target_021cad24[];
 extern u16 target_0220f360[];
-void target_020b68d0(void *, int);
-void *target_0200c3cc(void *, int);
-void *target_0200c404(void *, void *, int, int);
-void target_0200c034(MsgBuilder *);
-void target_0200c05c(MsgBuilder *);
-void target_0200c250(MsgBuilder *, int, void *);
-void target_0200c084(MsgBuilder *, void *);
-int target_0202d690(void *, int, int);
-int target_0202d6f8(void *, int, int);
-int target_021e389c(int, int, int);
-void *target_02030f94(u32, int);
-void *target_02031018(u32, u32, int);
-int target_02031458(u32, u32, int);
-void target_0200b9d8(void);
-int target_0200bfd4(int, int, int, int, void *, void (*)(void), int, int);
-void target_0200b574(void *, void *, int);
-int target_0200b678(void *, int, void *, int);
-void target_02205e54(u8 *, int, int, int, int, int);
-void target_02205fc4(u8 *, int, int, int, int, int, int, int);
-void target_021f8fe4(u8 *, int, int, int);
+void MemClear(void *, int);
+void *GetMessageString(void *, int);
+void *CopyUppercaseMessage(void *, void *, int, int);
+void InitTextStringBuffer(MsgBuilder *);
+void FreeTextStringBuffer(MsgBuilder *);
+void SetMessageArg(MsgBuilder *, int, void *);
+void ExpandTextMarkers(MsgBuilder *, void *);
+int ReadRuleBits(void *, int, int);
+int ReadSignedRuleBits(void *, int, int);
+int ClampUnsigned_021e389c(int, int, int);
+void *ClearObjectNameEntry(u32, int);
+void *GetObjectNameString(u32, u32, int);
+int GetObjectAnimationByte16(u32, u32, int);
+void ProcessScriptOperandWidth(void);
+int DrawTaggedTextOptionallyCentered(int, int, int, int, void *, void (*)(void), int, int);
+void CopyTextUntilMarker(void *, void *, int);
+int MeasureTextLine(void *, int, void *, int);
+void DrawPositionPreviewIcon(u8 *, int, int, int, int, int);
+void DrawRegionPreviewIcon(u8 *, int, int, int, int, int, int, int);
+void ShowDescriptionBalloon(u8 *, int, int, int);
 }
 
-#define BITS(pos, n, mx) target_021e389c(target_0202d690(bits, pos, n), 0, mx)
-#define SBITS(pos) ((s16)target_0202d6f8(bits, pos, 10))
-#define MSG(id) target_0200c3cc(target_021a2760, id)
-#define SETP(i, v) target_0200c250(&mb, i, v)
+#define BITS(pos, n, mx) ClampUnsigned_021e389c(ReadRuleBits(bits, pos, n), 0, mx)
+#define SBITS(pos) ((s16)ReadSignedRuleBits(bits, pos, 10))
+#define MSG(id) GetMessageString(target_021a2760, id)
+#define SETP(i, v) SetMessageArg(&mb, i, v)
 #define CAD (*(u32 *)(target_021cad24 + 0xb2c))
 #define SBF (*(u32 *)(self + 0x2b768))
 #define SET_ITEM(pos, mx)                                                     \
   do {                                                                        \
     int v_ = BITS(pos, 4, mx);                                                \
-    SETP(2, target_02030f94(CAD, v_));                                        \
+    SETP(2, ClearObjectNameEntry(CAD, v_));                                        \
   } while (0)
 #define SET_ITEM_IF(pos, mx1, mx2)                                            \
   do {                                                                        \
@@ -56,17 +79,17 @@ void target_021f8fe4(u8 *, int, int, int);
 #define SET_COUNT(v)                                                          \
   do {                                                                        \
     int c_ = (v);                                                             \
-    SETP(3, target_02031018(CAD, SBF, c_));                                   \
+    SETP(3, GetObjectNameString(CAD, SBF, c_));                                   \
   } while (0)
 #define WIDTH(buf, src, n)                                                    \
-  (target_0200b574(buf, src, n), target_0200c084(&mb, buf),                  \
-   target_0200b678(target_021a0a50, 0, mb.str, 0))
+  (CopyTextUntilMarker(buf, src, n), ExpandTextMarkers(&mb, buf),                  \
+   MeasureTextLine(target_021a0a50, 0, mb.str, 0))
 #define DRAW2(buf, n, pa, pb)                                                 \
   do {                                                                        \
     int a_ = SBITS(pa);                                                       \
     int b_ = SBITS(pb);                                                       \
     int w_ = WIDTH(buf, sl, n);                                               \
-    target_02205e54(self, b_, a_, arg5, base + w_, arg7 - 2);                 \
+    DrawPositionPreviewIcon(self, b_, a_, arg5, base + w_, arg7 - 2);                 \
   } while (0)
 #define DRAW4(buf, n, pa, pb, pc, pd)                                         \
   do {                                                                        \
@@ -75,10 +98,10 @@ void target_021f8fe4(u8 *, int, int, int);
     int c_ = SBITS(pc);                                                       \
     int d_ = SBITS(pd);                                                       \
     int w_ = WIDTH(buf, sl, n);                                               \
-    target_02205fc4(self, d_, c_, b_, a_, arg5, base + w_, arg7 - 2);         \
+    DrawRegionPreviewIcon(self, d_, c_, b_, a_, arg5, base + w_, arg7 - 2);         \
   } while (0)
 
-extern "C" int ov019_021f4abc_usa_DrawCommandDescription(
+extern "C" int DrawCommandDescription(
     u8 *self, int draw, void *bits, int alt, int arg4, int arg5, int arg6,
     int arg7, u8 arg8, void *arg9) {
   u16 out[0x40];
@@ -92,10 +115,10 @@ extern "C" int ov019_021f4abc_usa_DrawCommandDescription(
   int sub;
   int r;
 
-  target_020b68d0(out, 0x80);
+  MemClear(out, 0x80);
   p4 = MSG(0x1401a8);
   p5 = MSG(0x1401a9);
-  target_0200c034(&mb);
+  InitTextStringBuffer(&mb);
   SETP(0, arg9);
   sl = 0;
 
@@ -227,7 +250,7 @@ extern "C" int ov019_021f4abc_usa_DrawCommandDescription(
     }
     break;
   case 2:
-    SETP(2, target_02030f94(CAD, SBF));
+    SETP(2, ClearObjectNameEntry(CAD, SBF));
     if (BITS(4, 8, 2) != 2) {
       sl = MSG(BITS(4, 8, 2) + 0x140143);
     } else {
@@ -249,7 +272,7 @@ extern "C" int ov019_021f4abc_usa_DrawCommandDescription(
         SETP(1, p4);
       } else {
         int c = BITS(0xc, 8, 4);
-        if (target_02031458(CAD, SBF, c) >= 2) {
+        if (GetObjectAnimationByte16(CAD, SBF, c) >= 2) {
           sl = MSG(BITS(0x14, 8, 2) + 0x1401ad);
           SET_COUNT(BITS(0xc, 8, 4));
         } else {
@@ -281,7 +304,7 @@ extern "C" int ov019_021f4abc_usa_DrawCommandDescription(
       sl = MSG(0x140142);
       int a = BITS(4, 8, 7);
       int b = BITS(0xc, 8, 8);
-      SETP(4, target_0200c404(target_021a2760, nameBuf, 0x100,
+      SETP(4, CopyUppercaseMessage(target_021a2760, nameBuf, 0x100,
                               b + a * 8 + 0x140102));
     } else {
       sl = MSG(0x140142);
@@ -291,7 +314,7 @@ extern "C" int ov019_021f4abc_usa_DrawCommandDescription(
   case 6:
     if (BITS(4, 8, 4) != 4) {
       sl = MSG(0x1400ab);
-      SETP(5, target_0200c404(target_021a2760, itemBuf, 0x100,
+      SETP(5, CopyUppercaseMessage(target_021a2760, itemBuf, 0x100,
                               BITS(4, 8, 4) + 0x1400ac));
     } else {
       sl = MSG(0x1400ab);
@@ -337,8 +360,8 @@ extern "C" int ov019_021f4abc_usa_DrawCommandDescription(
     sl = MSG(arg8 + 0x1401ab);
 
   if (draw != 0 && sl != 0) {
-    target_0200c084(&mb, sl);
-    int base = target_0200bfd4(arg4, arg6, arg7, 2, mb.str, target_0200b9d8,
+    ExpandTextMarkers(&mb, sl);
+    int base = DrawTaggedTextOptionallyCentered(arg4, arg6, arg7, 2, mb.str, ProcessScriptOperandWidth,
                                0, arg8);
     int show = 0;
     int blank = 0;
@@ -526,16 +549,16 @@ extern "C" int ov019_021f4abc_usa_DrawCommandDescription(
 
     if (show) {
       int w = WIDTH(out, sl, len);
-      target_021f8fe4(self, (s16)(w + (base + 0x10)), (s16)(arg7 + 0x35), 1);
+      ShowDescriptionBalloon(self, (s16)(w + (base + 0x10)), (s16)(arg7 + 0x35), 1);
     } else if (blank) {
       int w = WIDTH(out, sl, len);
-      target_021f8fe4(self, (s16)(w + (base + 0x10)), (s16)(arg7 + 0x35), 0);
+      ShowDescriptionBalloon(self, (s16)(w + (base + 0x10)), (s16)(arg7 + 0x35), 0);
     } else if (bad) {
-      target_021f8fe4(self, (s16)(arg6 + 0x10), (s16)(arg7 + 0x35), 2);
+      ShowDescriptionBalloon(self, (s16)(arg6 + 0x10), (s16)(arg7 + 0x35), 2);
     }
   }
 
   int ret = BITS(0, 4, 7) == 0 ? 0 : 2;
-  target_0200c05c(&mb);
+  FreeTextStringBuffer(&mb);
   return ret;
 }

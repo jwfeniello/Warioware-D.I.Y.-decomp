@@ -1,9 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PositionArrangementTimelineMarkers ov013_021e1d4c_usa_PositionArrangementTimelineMarkers
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021cad24[];
 }
 
-extern "C" void ov013_021e1d4c_usa_PositionArrangementTimelineMarkers(u8 *s) {
+extern "C" void PositionArrangementTimelineMarkers(u8 *s) {
   short x = 0;
   short y = 0;
   int t = *(int *)(s + 0x18640);

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsimalloc main_020511fc_usa_ghidra_stack
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -58,7 +61,7 @@ typedef int code();
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 extern u8 target_021cca7c[];
 
-void main_020511fc_usa_ghidra_stack(int arg0)
+void gsimalloc(int arg0)
 
 {
   (*(*(s32 (**)())(target_021cca7c+0x8)))(arg0);

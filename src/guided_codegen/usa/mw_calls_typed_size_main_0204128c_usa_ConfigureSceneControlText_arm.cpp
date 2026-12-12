@@ -1,17 +1,30 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfigureSceneControlText main_0204128c_usa_ConfigureSceneControlText
+#define GetCharacterSpriteWidth target_020406a0
+#define SetLetterAndNumberSprites target_02041808
+#define DrawDateTimeSprites target_020419f4
+#define GetControlTextId target_02042cfc
+#define LayoutTextControlTilemap target_02041be4
+#define DrawAlignedSpriteLabel target_02041598
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define SetTextPositionOffset target_020424a0
+#define GetTextMaxLineWidth target_0200b738
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern signed char target_020b8038[];
 extern u8 target_021a0a38[];
-void target_02041be4(u8 *), target_02041808(u8 *, int, int, u8 *),
-    target_020419f4(u8 *, void *, int, int, int),
-    target_02041598(u8 *, void *, u8 *, int, int, int, int, int, int, int),
-    target_0200ea20(void *, int), target_02011960(void *, int, int),
-    target_020424a0(u8 *, void *, int);
-int target_02042cfc(u8 *, u8 *), target_020406a0(int),
-    target_0200b738(u8 *, int, u8 *);
+void LayoutTextControlTilemap(u8 *), SetLetterAndNumberSprites(u8 *, int, int, u8 *),
+    DrawDateTimeSprites(u8 *, void *, int, int, int),
+    DrawAlignedSpriteLabel(u8 *, void *, u8 *, int, int, int, int, int, int, int),
+    SetControlVisibility(void *, int), SetEntryAnimation(void *, int, int),
+    SetTextPositionOffset(u8 *, void *, int);
+int GetControlTextId(u8 *, u8 *), GetCharacterSpriteWidth(int),
+    GetTextMaxLineWidth(u8 *, int, u8 *);
 }
 
-extern "C" void main_0204128c_usa_ConfigureSceneControlText(u8 *control,
+extern "C" void ConfigureSceneControlText(u8 *control,
                                                             u8 *data) {
   if (!data)
     return;
@@ -24,35 +37,35 @@ extern "C" void main_0204128c_usa_ConfigureSceneControlText(u8 *control,
     control[0x1d1] = 8;
     control[0x1d3] = 8;
   }
-  target_02041be4(control);
+  LayoutTextControlTilemap(control);
   switch (*(int *)(control + 0x1c8)) {
   case 0: {
-    target_02041808(control, control[0x1d1],
+    SetLetterAndNumberSprites(control, control[0x1d1],
                     target_020b8038[*(int *)(control + 0x1c8)], data);
-    int count = target_02042cfc(control, data);
-    int alternate = target_020406a0(control[0x1d1]) == 1;
-    target_020419f4(control, control + 0x270, count, (u8)alternate, 1);
+    int count = GetControlTextId(control, data);
+    int alternate = GetCharacterSpriteWidth(control[0x1d1]) == 1;
+    DrawDateTimeSprites(control, control + 0x270, count, (u8)alternate, 1);
     break;
   }
   case 2: {
-    int style = target_020406a0(control[0x1d0]);
+    int style = GetCharacterSpriteWidth(control[0x1d0]);
     if (*(void **)(control + 0x224)) {
       data[0x5a] = 0;
-      target_02041598(control, *(void **)(control + 0x224), data + 0x48, 8, 2,
+      DrawAlignedSpriteLabel(control, *(void **)(control + 0x224), data + 0x48, 8, 2,
                       style, 0, 0, 1, 0);
     }
     if (*(void **)(control + 0x228)) {
-      target_0200ea20(*(void **)(control + 0x228), 1);
-      target_02011960(*(void **)(control + 0x228), 0, style == 1);
+      SetControlVisibility(*(void **)(control + 0x228), 1);
+      SetEntryAnimation(*(void **)(control + 0x228), 0, style == 1);
       data[0x5a] = 0;
-      int width = target_0200b738(target_021a0a38, 0, data + 0x48);
-      target_020424a0(control, *(void **)(control + 0x228), 56 - width);
+      int width = GetTextMaxLineWidth(target_021a0a38, 0, data + 0x48);
+      SetTextPositionOffset(control, *(void **)(control + 0x228), 56 - width);
     }
-    target_02041808(control, control[0x1d0],
+    SetLetterAndNumberSprites(control, control[0x1d0],
                     target_020b8038[*(int *)(control + 0x1c8)], data);
-    int count = target_02042cfc(control, data);
-    int alternate = target_020406a0(control[0x1d0]) == 1;
-    target_020419f4(control, control + 0x270, count, (u8)alternate, 1);
+    int count = GetControlTextId(control, data);
+    int alternate = GetCharacterSpriteWidth(control[0x1d0]) == 1;
+    DrawDateTimeSprites(control, control + 0x270, count, (u8)alternate, 1);
     break;
   }
   }

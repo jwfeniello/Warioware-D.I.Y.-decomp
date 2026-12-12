@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetBlockSizeClamped main_02018b30_usa_operand_order
+#define GetIndexedBlockAddress target_02018a0c
+#define GetPendingByteCount target_02018be8
+#define ClampBlockSizeA target_020189dc
+#define MemCopyWrapper target_0201856c
+#define ClampChannelLength target_02018934
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,18 +39,18 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_02018a0c(void *);
-s32 target_02018be8(void *);
-u32 target_020189dc(void *, s32);
-void target_0201856c(s32);
-void target_02018934(void *, u32);
+s32 GetIndexedBlockAddress(void *);
+s32 GetPendingByteCount(void *);
+u32 ClampBlockSizeA(void *, s32);
+void MemCopyWrapper(s32);
+void ClampChannelLength(void *, u32);
 void target_02018b30(void *);
-void target_020956d8(void *, u32, u32);
+void MemCopyAsm(void *, u32, u32);
 
 
 
 
-void main_02018b30_usa_operand_order(void *arg0, u32 sp4) {
+void SetBlockSizeClamped(void *arg0, u32 sp4) {
 
     u32 *var_r1;
 

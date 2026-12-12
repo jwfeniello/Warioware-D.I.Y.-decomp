@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define strcmp target_020ab570
+#define gsifree target_0205122c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,7 +22,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0205122c();
+ gsifree();
  target_02053858();
  target_02055f18();
  target_020767e4();
@@ -53,7 +57,7 @@ extern M2C_UNK target_020c752c;
 extern s32 target_020767d8();
 extern s8 target_021cd8c4;
 s32 target_02056984();
-s32 target_020ab570();
+s32 strcmp();
 void target_02076b54();
 
 s32 main_0207682c_usa_m2c(M2C_UNK arg0, s32 *arg1) {
@@ -67,7 +71,7 @@ s32 main_0207682c_usa_m2c(M2C_UNK arg0, s32 *arg1) {
 }
 
 void main_02076534_usa_m2c(void) {
-    target_0205122c();
+    gsifree();
 }
 
 s32 main_02076928_usa_m2c(s32 arg0) {
@@ -82,62 +86,62 @@ s32 main_02076928_usa_m2c(s32 arg0) {
 }
 
 void main_0207691c_usa_m2c(void) {
-    target_0205122c();
+    gsifree();
 }
 
 s32 main_02076954_usa_m2c(M2C_UNK *arg0) {
-    if (target_020ab570(arg0, &target_020c7120) == 0) {
+    if (strcmp(arg0, &target_020c7120) == 0) {
         return 0;
     }
-    if (target_020ab570(arg0, &target_020c7128) == 0) {
+    if (strcmp(arg0, &target_020c7128) == 0) {
         return 1;
     }
-    if (target_020ab570(arg0, &target_020c713c) == 0) {
+    if (strcmp(arg0, &target_020c713c) == 0) {
         return 2;
     }
-    if (target_020ab570(arg0, &target_020c714c) == 0) {
+    if (strcmp(arg0, &target_020c714c) == 0) {
         return 7;
     }
-    if (target_020ab570(arg0, &target_020c7160) == 0) {
+    if (strcmp(arg0, &target_020c7160) == 0) {
         return 8;
     }
-    if (target_020ab570(arg0, &target_020c7174) == 0) {
+    if (strcmp(arg0, &target_020c7174) == 0) {
         return 9;
     }
-    if (target_020ab570(arg0, &target_020c7188) == 0) {
+    if (strcmp(arg0, &target_020c7188) == 0) {
         return 0xA;
     }
-    if (target_020ab570(arg0, &target_020c7198) == 0) {
+    if (strcmp(arg0, &target_020c7198) == 0) {
         return 0xB;
     }
-    if (target_020ab570(arg0, &target_020c71a8) == 0) {
+    if (strcmp(arg0, &target_020c71a8) == 0) {
         return 0xC;
     }
-    if (target_020ab570(arg0, &target_020c71b8) == 0) {
+    if (strcmp(arg0, &target_020c71b8) == 0) {
         return 0xD;
     }
-    if (target_020ab570(arg0, &target_020c71cc) == 0) {
+    if (strcmp(arg0, &target_020c71cc) == 0) {
         return 0xE;
     }
-    if (target_020ab570(arg0, &target_020c71dc) == 0) {
+    if (strcmp(arg0, &target_020c71dc) == 0) {
         return 0xF;
     }
-    if (target_020ab570(arg0, &target_020c71f0) == 0) {
+    if (strcmp(arg0, &target_020c71f0) == 0) {
         return 0x10;
     }
-    if (target_020ab570(arg0, &target_020c7200) == 0) {
+    if (strcmp(arg0, &target_020c7200) == 0) {
         return 0x11;
     }
-    if (target_020ab570(arg0, &target_020c720c) == 0) {
+    if (strcmp(arg0, &target_020c720c) == 0) {
         return 0x12;
     }
-    if (target_020ab570(arg0, &target_020c7218) == 0) {
+    if (strcmp(arg0, &target_020c7218) == 0) {
         return 0x13;
     }
-    if (target_020ab570(arg0, &target_020c7228) == 0) {
+    if (strcmp(arg0, &target_020c7228) == 0) {
         return 0x14;
     }
-    if (target_020ab570(arg0, &target_020c7234) == 0) {
+    if (strcmp(arg0, &target_020c7234) == 0) {
         return 0x15;
     }
     return 0x16;

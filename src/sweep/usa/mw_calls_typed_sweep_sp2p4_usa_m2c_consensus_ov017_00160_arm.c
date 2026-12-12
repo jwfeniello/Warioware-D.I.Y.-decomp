@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitCanvasTextCursor ov017_021f12a8_usa_m2c_consensus_sweep_sp2p4_natural
+#define GetSpriteTileNumber target_0200aa84
+#define FillBufferRange target_01ff8398
+#define CopyTilesWithDefault target_01ff87cc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,16 +31,16 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_0200aa84(void *);
-void target_01ff8398(void *, s32);
-void target_01ff87cc(void *, s32, s32);
+s32 GetSpriteTileNumber(void *);
+void FillBufferRange(void *, s32);
+void CopyTilesWithDefault(void *, s32, s32);
 
-void ov017_021f12a8_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0) {
+void InitCanvasTextCursor(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x1DE50) = 0x10;
     M2C_FIELD(arg0, s16 *, 0x1DE52) = 0x10;
     M2C_FIELD(arg0, s32 *, 0x1DE4C) = 0;
-    target_01ff8398(arg0 + 0x2574, 0);
-    target_01ff87cc(arg0 + 0x2574, 0x28, target_0200aa84(arg0 + 0xDDD0) << 7);
+    FillBufferRange(arg0 + 0x2574, 0);
+    CopyTilesWithDefault(arg0 + 0x2574, 0x28, GetSpriteTileNumber(arg0 + 0xDDD0) << 7);
     M2C_FIELD(arg0, s8 *, 0x1DDEC) = 1;
     M2C_FIELD(arg0, s32 *, 0x1DDF0) = 0x28;
 }

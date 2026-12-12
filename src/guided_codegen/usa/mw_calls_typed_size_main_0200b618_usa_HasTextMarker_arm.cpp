@@ -1,11 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HasTextMarker main_0200b618_usa_HasTextMarker
+#define GetUtf8SequenceLength target_020011ec
+#define SkipTextControlCode_0200b544 target_0200b544
+#define strncpy target_020ab4f0
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-int target_020011ec(const u8 *);
-void target_0200b544(const u8 **);
-void *target_020ab4f0(void *, const void *, unsigned);
+int GetUtf8SequenceLength(const u8 *);
+void SkipTextControlCode_0200b544(const u8 **);
+void *strncpy(void *, const void *, unsigned);
 }
 
-extern "C" int main_0200b618_usa_HasTextMarker(const u8 *p, int tag) {
+extern "C" int HasTextMarker(const u8 *p, int tag) {
   while (*p) {
     if (*p == 26) {
       int length = (signed char)p[1];
@@ -17,7 +23,7 @@ extern "C" int main_0200b618_usa_HasTextMarker(const u8 *p, int tag) {
       }
       p += length;
     } else
-      p += target_020011ec(p);
+      p += GetUtf8SequenceLength(p);
   }
   return 0;
 }

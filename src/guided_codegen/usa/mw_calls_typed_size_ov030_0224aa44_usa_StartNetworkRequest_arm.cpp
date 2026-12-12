@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartNetworkRequest_0224aa44 ov030_0224aa44_usa_StartNetworkRequest
+/* NAMES END */
 extern "C" {
 extern void *target_022568b0;
 extern int target_022568c0[4];
@@ -8,7 +11,7 @@ int target_0224b160(int *), target_02076614(void *, int *, void (*)(), int),
 void target_0224b108(int, char *, int), target_0224bc04(int);
 }
 
-extern "C" int ov030_0224aa44_usa_StartNetworkRequest(int x, int y, int z,
+extern "C" int StartNetworkRequest_0224aa44(int x, int y, int z,
                                                       int w) {
   int result;
   if (target_0224b160(&result))

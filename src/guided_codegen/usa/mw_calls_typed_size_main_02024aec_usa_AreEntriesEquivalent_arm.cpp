@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AreEntriesEquivalent main_02024aec_usa_AreEntriesEquivalent
+#define MemClearWrapper target_02020b8c
+#define GetNetworkStatusFlags target_020249b4
+#define ResetWorkerEntry target_02024eac
+#define MemCopyAsm target_020956d8
+#define MemFill32_0209561c target_0209561c
+/* NAMES END */
 struct Entry {
   unsigned data[3];
 };
@@ -16,24 +24,24 @@ struct Book {
   unsigned char fresh;
 };
 extern "C" {
-void target_02020b8c(int);
+void MemClearWrapper(int);
 int target_022457a4(Entry *, Entry *);
 unsigned long long target_0224560c(Entry *);
 int target_02245634(void *, Entry *);
 int target_02218f98();
-int target_020249b4(Entry *);
+int GetNetworkStatusFlags(Entry *);
 int target_02024aec(void *, Entry *, Entry *);
-void target_02024eac(Book *, unsigned),
-    target_020956d8(void *, void *, unsigned),
-    target_0209561c(void *, int, unsigned);
+void ResetWorkerEntry(Book *, unsigned),
+    MemCopyAsm(void *, void *, unsigned),
+    MemFill32_0209561c(void *, int, unsigned);
 }
 
-extern "C" int main_02024aec_usa_AreEntriesEquivalent(void *context, Entry *a,
+extern "C" int AreEntriesEquivalent(void *context, Entry *a,
                                                       Entry *b) {
   if (!a)
-    target_02020b8c(6222);
+    MemClearWrapper(6222);
   if (!b)
-    target_02020b8c(6223);
+    MemClearWrapper(6223);
   if (target_022457a4(a, b))
     return 1;
   unsigned long long ia = target_0224560c(a), ib = target_0224560c(b);

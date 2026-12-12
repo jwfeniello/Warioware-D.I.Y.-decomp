@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructSceneMenuControls main_0203a888_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ConstructWidgetList_02011758 target_02011758
+#define ConstructArrayElements target_020b5f70
+#define DestructWidget_02012898 target_02012898
+#define ConstructImageBuffer target_01ff81c4
+#define DestructImageBuffer target_01ff81fc
+#define InitSoundHandle target_02005b54
+#define ConstructMenuControlBase target_0200fe84
+#define SetControlVisibility target_0200ea20
+#define ClearGridFlags target_0203ca04
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,34 +51,34 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 extern s32 target_020c1b7c;
-s32 target_02012898(void *);
-void * target_01ff81fc(void *);
-void * target_02005b54(void *);
-void * target_0200fe84(void);
-void * target_02011758(void *);
-void target_01ff81c4(void *);
-void target_0200ea20(void *, s32);
-void target_0203ca04(void *);
-void target_020b5f70(void *, s32, s32, void *, void *);
+s32 DestructWidget_02012898(void *);
+void * DestructImageBuffer(void *);
+void * InitSoundHandle(void *);
+void * ConstructMenuControlBase(void);
+void * ConstructWidgetList_02011758(void *);
+void ConstructImageBuffer(void *);
+void SetControlVisibility(void *, s32);
+void ClearGridFlags(void *);
+void ConstructArrayElements(void *, s32, s32, void *, void *);
 
-void * main_0203a888_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
-    target_0200fe84();
+void * ConstructSceneMenuControls(void *arg0) {
+    ConstructMenuControlBase();
     M2C_FIELD(arg0, s32 **, 0) = &target_020c1b7c;
-    target_01ff81c4(arg0 + 0xE8);
-    target_01ff81c4(arg0 + 0x110);
-    target_020b5f70(arg0 + 0x138, 0x24, 0x28, target_01ff81c4, target_01ff81fc);
-    target_02005b54(arg0 + 0x6D8);
-    target_020b5f70(arg0 + 0x6E0, 0x41, 0x170, target_02011758, target_02012898);
-    target_020b5f70(arg0 + 0x6450, 3, 0x170, target_02011758, target_02012898);
-    target_020b5f70(arg0 + 0x68A0, 0xA, 0x170, target_02011758, target_02012898);
-    target_02011758(arg0 + 0x7700);
-    target_020b5f70(arg0 + 0x7870, 0x24, 0x170, target_02011758, target_02012898);
-    target_02011758(arg0 + 0xAC30);
-    target_02011758(arg0 + 0xADA0);
-    target_02011758(arg0 + 0xAF10);
-    target_02011758(arg0 + 0xB080);
-    target_02011758(arg0 + 0xB1F0);
-    target_02011758(arg0 + 0xB360);
+    ConstructImageBuffer(arg0 + 0xE8);
+    ConstructImageBuffer(arg0 + 0x110);
+    ConstructArrayElements(arg0 + 0x138, 0x24, 0x28, ConstructImageBuffer, DestructImageBuffer);
+    InitSoundHandle(arg0 + 0x6D8);
+    ConstructArrayElements(arg0 + 0x6E0, 0x41, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(arg0 + 0x6450, 3, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructArrayElements(arg0 + 0x68A0, 0xA, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructWidgetList_02011758(arg0 + 0x7700);
+    ConstructArrayElements(arg0 + 0x7870, 0x24, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructWidgetList_02011758(arg0 + 0xAC30);
+    ConstructWidgetList_02011758(arg0 + 0xADA0);
+    ConstructWidgetList_02011758(arg0 + 0xAF10);
+    ConstructWidgetList_02011758(arg0 + 0xB080);
+    ConstructWidgetList_02011758(arg0 + 0xB1F0);
+    ConstructWidgetList_02011758(arg0 + 0xB360);
     M2C_FIELD(arg0, s32 *, 0xD8) = 0;
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
@@ -78,11 +90,11 @@ void * main_0203a888_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xB624) = 0;
     M2C_FIELD(arg0, s8 *, 0xB625) = 0;
     M2C_FIELD(arg0, s8 *, 0xB626) = 0;
-    target_0200ea20(arg0 + 0xAF10, 0);
+    SetControlVisibility(arg0 + 0xAF10, 0);
     M2C_FIELD(arg0, s16 *, 0xB628) = 0;
     M2C_FIELD(arg0, s16 *, 0xB62A) = 2;
     M2C_FIELD(arg0, s8 *, 0xB62C) = 0;
-    target_0203ca04(arg0);
+    ClearGridFlags(arg0);
     M2C_FIELD(arg0, Copy2 *, 0xb630) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg0, Copy2 *, 0xb638) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg0, Copy2 *, 0xb640) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);

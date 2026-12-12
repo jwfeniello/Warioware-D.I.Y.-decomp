@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadTextEditorTilemaps ov008_021e2ea0_usa_ghidra
+#define LoadScreenTilemap target_02009380
+#define LoadTwoResources target_0200136c
+#define FillTilemapRange target_02008e20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -58,17 +64,17 @@ extern u8 target_021a2c34[];
 extern u8 target_021e56e8[];
 extern u8 target_021e56f4[];
 extern u8 target_021e63a4[];
-extern void target_0200136c();
-extern void target_02008e20();
-extern void target_02009380();
+extern void LoadTwoResources();
+extern void FillTilemapRange();
+extern void LoadScreenTilemap();
 
-void ov008_021e2ea0_usa_ghidra(void)
+void LoadTextEditorTilemaps(void)
 
 {
-  target_0200136c((undefined *)((u32)target_021e63a4));
-  target_02009380((undefined *)((u32)target_021a0ad0),*(int *)((*(s32 *)target_021a2c34) * 4 + ((u32)target_021e56e8)),0,0);
-  target_02008e20((undefined *)((u32)target_021a0b20),0);
-  target_02009380((undefined *)((u32)target_021a0b48),*(int *)((*(s32 *)target_021a2c34) * 4 + ((u32)target_021e56f4)),0,0);
+  LoadTwoResources((undefined *)((u32)target_021e63a4));
+  LoadScreenTilemap((undefined *)((u32)target_021a0ad0),*(int *)((*(s32 *)target_021a2c34) * 4 + ((u32)target_021e56e8)),0,0);
+  FillTilemapRange((undefined *)((u32)target_021a0b20),0);
+  LoadScreenTilemap((undefined *)((u32)target_021a0b48),*(int *)((*(s32 *)target_021a2c34) * 4 + ((u32)target_021e56f4)),0,0);
   return;
 }
 

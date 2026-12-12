@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawMenuRowsForCurrentMode ov019_021e62ac_usa_m2c_consensus_sweep_sp2p4_natural
+#define DrawMenuRowMessages_021f6a54 target_021f6a54
+#define DrawMenuRowMessages_021f7188 target_021f7188
+#define LoadEditorModePanelTilemapA target_021f7d38
+#define LoadEditorMenuRowsTilemap target_021f84ec
+#define RefreshObjectSlotEditButtons target_021fab54
+#define RefreshEditorSlotButtons target_021fccf0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,27 +34,27 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_021f6a54(void *);
-void target_021f7188(void *);
-void target_021f7d38(void *);
-void target_021f84ec(void *);
-void target_021fab54(void *);
-void target_021fccf0(void *);
+void DrawMenuRowMessages_021f6a54(void *);
+void DrawMenuRowMessages_021f7188(void *);
+void LoadEditorModePanelTilemapA(void *);
+void LoadEditorMenuRowsTilemap(void *);
+void RefreshObjectSlotEditButtons(void *);
+void RefreshEditorSlotButtons(void *);
 
-void ov019_021e62ac_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0) {
+void DrawMenuRowsForCurrentMode(void *arg0) {
     s32 temp_r1;
 
     temp_r1 = M2C_FIELD(arg0, s32 *, 0x2B730);
     switch (temp_r1) {
     case 0x1:
-        target_021f6a54(arg0);
-        target_021f7d38(arg0);
-        target_021fab54(arg0);
+        DrawMenuRowMessages_021f6a54(arg0);
+        LoadEditorModePanelTilemapA(arg0);
+        RefreshObjectSlotEditButtons(arg0);
         break;
     case 0x40:
-        target_021f7188(arg0);
-        target_021f84ec(arg0);
-        target_021fccf0(arg0);
+        DrawMenuRowMessages_021f7188(arg0);
+        LoadEditorMenuRowsTilemap(arg0);
+        RefreshEditorSlotButtons(arg0);
         break;
     }
     M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);

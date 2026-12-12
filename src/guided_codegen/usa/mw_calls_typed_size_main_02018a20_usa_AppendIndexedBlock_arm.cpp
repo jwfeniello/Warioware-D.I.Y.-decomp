@@ -1,3 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AppendIndexedBlock main_02018a20_usa_AppendIndexedBlock
+#define MemCopyWrapper target_0201856c
+#define GetIndexedBlockAddress target_02018a0c
+#define ClampBlockSizeA target_020189dc
+#define SetBlockSizeClamped target_02018b30
+#define MemCopyAsm target_020956d8
+#define ClampBlockSizeB target_02018d64
+#define IsBlockReadComplete target_02018ba0
+/* NAMES END */
 typedef unsigned U;
 typedef unsigned char u8;
 struct Pool {
@@ -8,12 +18,12 @@ struct Pool {
   u8 *data;
 };
 extern "C" {
-void target_0201856c(int);
-U target_02018a0c(Pool *), target_020189dc(Pool *, U),
-    target_02018d64(Pool *, U);
-void target_02018b30(Pool *, U);
-int target_02018ba0(Pool *, U);
-void target_020956d8(void *, void *, U);
+void MemCopyWrapper(int);
+U GetIndexedBlockAddress(Pool *), ClampBlockSizeA(Pool *, U),
+    ClampBlockSizeB(Pool *, U);
+void SetBlockSizeClamped(Pool *, U);
+int IsBlockReadComplete(Pool *, U);
+void MemCopyAsm(void *, void *, U);
 }
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }
 
@@ -22,17 +32,17 @@ static inline const U &clampAvailable(const U &room, const U &block) {
   return block < room ? block : room;
 }
 
-extern "C" int main_02018a20_usa_AppendIndexedBlock(Pool *s, u8 *data, U size) {
+extern "C" int AppendIndexedBlock(Pool *s, u8 *data, U size) {
   if (s->count >= s->capacity)
-    target_0201856c(689);
-  U offset = target_020189dc(s, target_02018a0c(s));
+    MemCopyWrapper(689);
+  U offset = ClampBlockSizeA(s, GetIndexedBlockAddress(s));
   U amount = clampAvailable(s->size - offset, U(s->block));
   amount = smaller(size, amount);
   if (s->ready < 1)
-    target_0201856c(696);
-  target_020956d8(s->data + offset, data, amount);
+    MemCopyWrapper(696);
+  MemCopyAsm(s->data + offset, data, amount);
   ++s->count;
-  target_02018b30(s,
-                  larger(target_020189dc(s, target_02018a0c(s)), U(s->limit)));
+  SetBlockSizeClamped(s,
+                  larger(ClampBlockSizeA(s, GetIndexedBlockAddress(s)), U(s->limit)));
   return s->count - 1;
 }

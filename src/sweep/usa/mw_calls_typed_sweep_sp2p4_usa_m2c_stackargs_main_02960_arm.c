@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DoNothing_02000b98 target_02000b98
+#define gsifree target_0205122c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -44,8 +48,8 @@ s32 target_02055f18(u8 *, M2C_UNK *, M2C_UNK *, M2C_UNK *);
 s32 target_020560a0(u8 *, M2C_UNK *, M2C_UNK *, s32);
 s32 target_020775b4(void *, M2C_UNK **, s32 *, s32, s32);
 s32 target_02078214(void);
-void target_02000b98(s32);
-void target_0205122c(void *);
+void DoNothing_02000b98(s32);
+void gsifree(void *);
 void target_02077458(void *, s32, s32);
 void target_02077540(void *, s32, s32);
 void target_02078254(void);
@@ -113,12 +117,12 @@ s32 main_02078040_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0) {
             *temp_r4 = 0;
         }
     }
-    target_0205122c(sp8);
+    gsifree(sp8);
     return temp_r0;
 }
 
 s32 main_020781d8_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0) {
-    target_02000b98(0x02000BC0);
+    DoNothing_02000b98(0x02000BC0);
     if (target_020c7904 != NULL) {
         return 0;
     }

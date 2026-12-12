@@ -1,7 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfigureEditorCursor ov019_02203a44_usa_ConfigureEditorCursor
+#define SetControlVisibility target_0200ea20
+#define SetAllObjectsField target_02034460
+#define StartEditorObjectMotionPreview target_021f908c
+#define GetSpriteTileOffsetForEngine target_020168f8
+#define LoadEditorCursorTilemap_021f7950 target_021f7950
+#define SetEditorListControlsVisibility target_02034430
+#define PositionEditorPanel_02204164 target_02204164
+/* NAMES END */
 #include "src/guided_codegen/usa/ov019_editor_panel.h"
 extern "C" {
-void target_02034460(u8 *, int), target_021f908c(u8 *), target_020168f8(u8 *),
-    target_021f7950(u8 *, int);
+void SetAllObjectsField(u8 *, int), StartEditorObjectMotionPreview(u8 *), GetSpriteTileOffsetForEngine(u8 *),
+    LoadEditorCursorTilemap_021f7950(u8 *, int);
 }
 static inline MemberCallbackRecord cursorCallback(int i) {
   MemberCallbackRecord p = target_0220b5e0[i];
@@ -9,30 +19,30 @@ static inline MemberCallbackRecord cursorCallback(int i) {
   return p;
 }
 
-extern "C" void ov019_02203a44_usa_ConfigureEditorCursor(u8 *s) {
-  target_02034460(s + 0x5ed08, 0);
-  target_02034430(s + 0x5ed08, 1);
-  target_0200ea20(s + 62320, 0);
-  target_0200ea20(s + 63464, 0);
-  target_0200ea20(s + 65064, 0);
-  target_0200ea20(s + 69608, 0);
-  target_0200ea20(s + 71664, 0);
+extern "C" void ConfigureEditorCursor(u8 *s) {
+  SetAllObjectsField(s + 0x5ed08, 0);
+  SetEditorListControlsVisibility(s + 0x5ed08, 1);
+  SetControlVisibility(s + 62320, 0);
+  SetControlVisibility(s + 63464, 0);
+  SetControlVisibility(s + 65064, 0);
+  SetControlVisibility(s + 69608, 0);
+  SetControlVisibility(s + 71664, 0);
   if ((*(int *)(s + 177968)) == 51 || (*(int *)(s + 177968)) == 52)
-    target_02034430(s + 0x5ed08, 0);
+    SetEditorListControlsVisibility(s + 0x5ed08, 0);
   switch ((*(int *)(s + 177968))) {
   case 9:
   case 45:
   case 51:
   case 52:
     if (!s[0x2b82c])
-      target_0200ea20(s + 0x5ed20 + (*(int *)(s + 178024)) * 280, 0);
+      SetControlVisibility(s + 0x5ed20 + (*(int *)(s + 178024)) * 280, 0);
     else
-      target_021f908c(s);
+      StartEditorObjectMotionPreview(s);
     break;
   }
-  target_020168f8(s + 0x2b984);
-  target_021f7950(s, 0);
-  target_02204164(s, target_020bfc00);
+  GetSpriteTileOffsetForEngine(s + 0x2b984);
+  LoadEditorCursorTilemap_021f7950(s, 0);
+  PositionEditorPanel_02204164(s, target_020bfc00);
   switch ((*(int *)(s + 177968))) {
   case 9:
   case 22:
@@ -45,5 +55,5 @@ extern "C" void ov019_02203a44_usa_ConfigureEditorCursor(u8 *s) {
     *(MemberCallbackRecord *)(s + 0xec5c) = cursorCallback(88);
     break;
   }
-  target_0200ea20(s + 0xec00, 1);
+  SetControlVisibility(s + 0xec00, 1);
 }

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Copy32 target_02095540
+#define AccessPointCreate target_0220c300
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,14 +29,14 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_02095540();
+M2C_UNK Copy32();
 M2C_UNK target_0220c7c4();
 M2C_UNK target_0222de88();
 M2C_UNK target_02244b80();
 extern M2C_UNK target_0223a6ec;
 extern M2C_UNK target_0224ee24;
 extern s8 target_0225577c;
-s32 target_0220c300();
+s32 AccessPointCreate();
 void * target_0223c5d8();
 
 void ov030_0223a49c_usa_m2c_sweep_sp2p4_frame_10(void) {
@@ -50,14 +54,14 @@ void ov030_0223a49c_usa_m2c_sweep_sp2p4_frame_10(void) {
     void *temp_r4;
 
     temp_r4 = target_0223c5d8();
-    target_02095540(&target_0224ee24, &frame.sp4, 0xC);
+    Copy32(&target_0224ee24, &frame.sp4, 0xC);
     target_0222de88(0, &frame.sp0);
     if (frame.sp0 == 2) {
         frame.spE = 4;
     } else {
         frame.spE = M2C_FIELD(temp_r4, u8 *, 0xF4) + 1;
     }
-    temp_r0 = target_0220c300(&frame.sp4);
+    temp_r0 = AccessPointCreate(&frame.sp4);
     M2C_FIELD(&target_0225577c, s32 *, 4) = temp_r0;
     if ((temp_r0 != 0) && (frame.sp0 == 0)) {
         target_0220c7c4(M2C_FIELD(temp_r4, u8 *, 0xF4), temp_r4);

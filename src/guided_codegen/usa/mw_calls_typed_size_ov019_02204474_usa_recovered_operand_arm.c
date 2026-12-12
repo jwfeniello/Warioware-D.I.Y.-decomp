@@ -1,4 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BeginEditorPanelCloseTransition ov019_02204474_usa_recovered_operand
+#define SetAnimationActive target_0200ee2c
+#define SetControlVisibility target_0200ea20
+#define GetEditorToolbarOffset target_02203634
+#define PlaySoundEffect target_02005ba4
+#define StopSoundHandle_02005be0 target_02005be0
+#define SetAnimationCallback target_0200ee5c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define HideEditorPanelWithMotion target_02039864
+#define SetEditorInputMode2 target_02204418
+#define AnimateEditorPanel target_0220484c
+#define TransitionEditorMode target_02204984
+#define AnimateEditorControl target_02204bf0
+#define PositionEditorPanel_0220421c target_0220421c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,32 +45,32 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02005be0_arg0 {
+struct Data_StopSoundHandle_02005be0_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[44];
     u8 field_2c;
 };
-struct Data_func_0200ee5c_arg0 {
+struct Data_SetAnimationCallback_arg0 {
     u8 padding_0[172];
     u32 field_ac;
     u32 field_b0;
     u32 field_b4;
     u32 field_b8;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_02039864_arg0 {
+struct Data_HideEditorPanelWithMotion_arg0 {
     u8 padding_0[3624];
     u16 field_e28;
     s16 field_e2a;
@@ -197,24 +213,24 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_0220b5e0;
-s16 target_02203634();
+s16 GetEditorToolbarOffset();
 s32 target_021f1b0c();
-void target_02005ba4();
-void target_02005be0();
-void target_0200ea20();
-void target_0200ee2c();
-void target_0200ee5c();
-void target_0200f084();
-void target_02039864();
+void PlaySoundEffect();
+void StopSoundHandle_02005be0();
+void SetControlVisibility();
+void SetAnimationActive();
+void SetAnimationCallback();
+void MoveWidgetToAbsolutePositionAlt();
+void HideEditorPanelWithMotion();
 void target_021f33e4();
 void target_021fbc8c();
-void target_0220421c();
-void target_02204418();
-void target_0220484c();
-void target_02204984();
-void target_02204bf0();
+void PositionEditorPanel_0220421c();
+void SetEditorInputMode2();
+void AnimateEditorPanel();
+void TransitionEditorMode();
+void AnimateEditorControl();
 
-void ov019_02204474_usa_recovered_operand(struct Data_func_ov019_02204474_arg0 *arg0) {
+void BeginEditorPanelCloseTransition(struct Data_func_ov019_02204474_arg0 *arg0) {
     u8 outgoing_0;
     s16 temp_r2;
     s32 temp_r0;
@@ -233,7 +249,7 @@ void ov019_02204474_usa_recovered_operand(struct Data_func_ov019_02204474_arg0 *
         var_r4 = 0;
     }
     arg0->field_58 |= 0x80;
-    target_02204418(arg0);
+    SetEditorInputMode2(arg0);
     temp_r0_2 = arg0->field_2b730;
     switch (temp_r0_2) {
     case 0x2e: case 0x15:
@@ -244,61 +260,61 @@ void ov019_02204474_usa_recovered_operand(struct Data_func_ov019_02204474_arg0 *
     case 0x30:
     case 0x23:
     case 0xA:
-        temp_r2 = target_02203634((struct Data_func_ov019_02203634_arg0 *) arg0);
+        temp_r2 = GetEditorToolbarOffset((struct Data_func_ov019_02203634_arg0 *) arg0);
         outgoing_0 = 4;
-        target_0200f084((struct Data_func_0200f084_arg0 *) (&arg0->padding_59[0x877] + 0xD000), 0x100, (s32) temp_r2, 8U, outgoing_0);
-        target_0200ee5c((struct Data_func_0200ee5c_arg0 *) (&arg0->padding_59[0x877] + 0xD000), 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+        MoveWidgetToAbsolutePositionAlt((struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *) (&arg0->padding_59[0x877] + 0xD000), 0x100, (s32) temp_r2, 8U, outgoing_0);
+        SetAnimationCallback((struct Data_SetAnimationCallback_arg0 *) (&arg0->padding_59[0x877] + 0xD000), 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
         break;
     }
     if (var_r4 != 0) {
-        target_02204984((struct Data_func_ov019_02204984_arg0 *) arg0);
+        TransitionEditorMode((struct Data_func_ov019_02204984_arg0 *) arg0);
     } else {
-        target_0220484c((struct Data_func_ov019_0220484c_arg0 *) arg0);
+        AnimateEditorPanel((struct Data_func_ov019_0220484c_arg0 *) arg0);
     }
-    target_02204bf0((struct Data_func_ov019_02204bf0_arg0 *) arg0);
+    AnimateEditorControl((struct Data_func_ov019_02204bf0_arg0 *) arg0);
     target_021fbc8c((struct Data_func_ov019_021fbc8c_arg0 *) arg0, 1, var_r4);
-    target_02039864((struct Data_func_02039864_arg0 *) arg0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x2B] + 0xC00), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x26F] + 0x2800), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_0[0x38] + 0x2C00), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x14F] + 0x2C00), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x2F] + 0x3000), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x19F] + 0x3000), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x30F] + 0x3000), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x7F] + 0x3400), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x1EF] + 0x3400), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x2DF] + 0x4000), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x1BF] + 0x4400), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x32F] + 0x4400), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x9F] + 0x4800), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x20F] + 0x4800), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x11F] + 0x3C00), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x23F] + 0x3800), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x35F] + 0x3400), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x23F] + 0x3800), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x35F] + 0x3400), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x2AF] + 0x5000), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x1F] + 0x5400), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x37F] + 0x4800), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0xEF] + 0x4C00), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x25F] + 0x4C00), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_0[0x28] + 0x5000), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x13F] + 0x5000), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x36F] + 0x7800), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x19F] + 0xA800), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x787] + 0x14000), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x21F] + 0x21400), 0);
+    HideEditorPanelWithMotion((struct Data_HideEditorPanelWithMotion_arg0 *) arg0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x2B] + 0xC00), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x26F] + 0x2800), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_0[0x38] + 0x2C00), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x14F] + 0x2C00), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x2F] + 0x3000), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x19F] + 0x3000), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x30F] + 0x3000), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x7F] + 0x3400), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x1EF] + 0x3400), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x2DF] + 0x4000), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x1BF] + 0x4400), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x32F] + 0x4400), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x9F] + 0x4800), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x20F] + 0x4800), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x11F] + 0x3C00), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x23F] + 0x3800), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x35F] + 0x3400), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x23F] + 0x3800), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x35F] + 0x3400), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x2AF] + 0x5000), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x1F] + 0x5400), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x37F] + 0x4800), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0xEF] + 0x4C00), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x25F] + 0x4C00), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x28] + 0x5000), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x13F] + 0x5000), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x36F] + 0x7800), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x19F] + 0xA800), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x787] + 0x14000), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x21F] + 0x21400), 0);
     arg0->field_22f68 &= ~1;
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x2767] + 0x14000), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0xF] + 0x17800), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x3F7] + 0x1C000), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x407] + 0x1D000), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x17] + 0x18000), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0xBF] + 0x1B400), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x18F] + 0x1EC00), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x34E7] + 0x1C000), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0x32F] + 0x1F400), 0);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_59[0xEF] + 0x20800), 0);
-    target_02005ba4(&arg0->padding_59[0x17F] + 0x2800, 0xDF);
-    target_02005be0((struct Data_func_02005be0_arg0 *) (&arg0->padding_59[0x987] + 0x2000), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x2767] + 0x14000), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0xF] + 0x17800), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x3F7] + 0x1C000), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x407] + 0x1D000), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x17] + 0x18000), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0xBF] + 0x1B400), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x18F] + 0x1EC00), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x34E7] + 0x1C000), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0x32F] + 0x1F400), 0);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_59[0xEF] + 0x20800), 0);
+    PlaySoundEffect(&arg0->padding_59[0x17F] + 0x2800, 0xDF);
+    StopSoundHandle_02005be0((struct Data_StopSoundHandle_02005be0_arg0 *) (&arg0->padding_59[0x987] + 0x2000), 0);
 }

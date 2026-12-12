@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RecordErrorCode target_0204ffe8
+#define gsifree target_0205122c
+#define OS_Sleep target_020936b0
+#define ClearQuad_02093bcc target_02093bcc
+#define OS_LockMutex target_02093be4
+#define OS_UnlockMutex target_02093c68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,19 +26,19 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0204ffe8();
- target_0205122c();
- target_020936b0();
- target_02093bcc();
- target_02093be4();
- target_02093c68();
+ RecordErrorCode();
+ gsifree();
+ OS_Sleep();
+ ClearQuad_02093bcc();
+ OS_LockMutex();
+ OS_UnlockMutex();
 extern M2C_UNK target_021cca7c;
 extern u32 target_020c415c;
 s32 target_0207aa14();
 s32 target_0207ac6c();
 
 void main_02050198_usa_m2c(void) {
-    target_0204ffe8(0, -1);
+    RecordErrorCode(0, -1);
 }
 
 s32 main_020502fc_usa_m2c(M2C_UNK arg0, s32 arg1) {
@@ -61,11 +69,11 @@ void main_02050bc4_usa_m2c(s32 arg0) {
 }
 
 void main_02050520_usa_m2c(void) {
-    target_02093bcc();
+    ClearQuad_02093bcc();
 }
 
 void main_020506bc_usa_m2c(void) {
-    target_020936b0();
+    OS_Sleep();
 }
 
 s32 main_020501f4_usa_m2c(void) {
@@ -73,7 +81,7 @@ s32 main_020501f4_usa_m2c(void) {
 }
 
 void main_02050538_usa_m2c(void) {
-    target_02093c68();
+    OS_UnlockMutex();
 }
 
 s32 main_020501d8_usa_m2c(M2C_UNK arg0) {
@@ -86,10 +94,10 @@ s32 main_020501d8_usa_m2c(M2C_UNK arg0) {
 }
 
 void main_0205052c_usa_m2c(void) {
-    target_02093be4();
+    OS_LockMutex();
 }
 
 void main_020505c4_usa_m2c(void) {
-    target_0205122c();
+    gsifree();
 }
 

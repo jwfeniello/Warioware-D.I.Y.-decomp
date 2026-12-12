@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectSecondaryEntry ov024_021ef448_usa_SelectSecondaryEntry
+#define CopyTilesWithDefault target_01ff87cc
+#define LoadTileResourceAt target_02008fac
+#define LoadSceneBackgroundCharData target_02008a28
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 struct LayerState {
@@ -17,10 +23,10 @@ struct State {
 extern u8 target_021a0ae4[], target_021a0b34[];
 extern int target_021efa44[], target_021ef9a8[], target_021ef924[],
     target_021f111c[];
-void target_02008a28(int, int, int, int), target_01ff87cc(u8 *, int, int),
-    target_02008fac(u8 *, int, u8 *);
+void LoadSceneBackgroundCharData(int, int, int, int), CopyTilesWithDefault(u8 *, int, int),
+    LoadTileResourceAt(u8 *, int, u8 *);
 }
-extern "C" void ov024_021ef448_usa_SelectSecondaryEntry(u8 *state, int index) {
+extern "C" void SelectSecondaryEntry(u8 *state, int index) {
   if (index < 0) {
     ((FlagRecord *)target_020c94f4)->flags =
         ((FlagRecord *)target_020c94f4)->flags & ~2;
@@ -28,6 +34,6 @@ extern "C" void ov024_021ef448_usa_SelectSecondaryEntry(u8 *state, int index) {
   }
   ((FlagRecord *)target_020c94f4)->flags =
       ((FlagRecord *)target_020c94f4)->flags | 2;
-  target_01ff87cc(state + 0x44768 + target_021ef924[index] * 40, 37, 0);
-  target_02008fac(target_021a0b34, 0, state + 0x44894 + index * 20);
+  CopyTilesWithDefault(state + 0x44768 + target_021ef924[index] * 40, 37, 0);
+  LoadTileResourceAt(target_021a0b34, 0, state + 0x44894 + index * 20);
 }

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AddPostBase64Item target_02211bc4
+#define Strlen_020ab40c target_020ab40c
+#define Wcslen target_020ad12c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -44,10 +49,10 @@ extern s8 target_0224f454;
 extern s8 target_0224f46c;
 extern s8 target_0224f478;
 s32 target_02092cfc();
-s32 target_020ad12c();
+s32 Wcslen();
 s32 target_02211ae8();
-s32 target_02211bc4();
-u32 target_020ab40c();
+s32 AddPostBase64Item();
+u32 Strlen_020ab40c();
 
 s32 ov030_02210e74_usa_m2c_sweep_sp2p4_frame_28(s8 *arg0, s8 *arg1, s32 arg2) {
     struct {
@@ -57,46 +62,46 @@ s32 ov030_02210e74_usa_m2c_sweep_sp2p4_frame_28(s8 *arg0, s8 *arg1, s32 arg2) {
 
 
     target_02092cfc(&frame.sp4, 0x21, &target_0224f3d8, 3U, (s8 *)1);
-    if (target_02211bc4(arg0, &target_0224f3e4, &frame.sp4, target_020ab40c(&frame.sp4)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f3e4, &frame.sp4, Strlen_020ab40c(&frame.sp4)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f3ec, arg1, target_020ab40c(arg1)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f3ec, arg1, Strlen_020ab40c(arg1)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f3f4, arg1 + 0xE, target_020ab40c(arg1 + 0xE)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f3f4, arg1 + 0xE, Strlen_020ab40c(arg1 + 0xE)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f3fc, arg1 + 0x41, target_020ab40c(arg1 + 0x41)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f3fc, arg1 + 0x41, Strlen_020ab40c(arg1 + 0x41)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f404, arg1 + 0x6F, target_020ab40c(arg1 + 0x6F)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f404, arg1 + 0x6F, Strlen_020ab40c(arg1 + 0x6F)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f40c, arg1 + 0x15, target_020ab40c(arg1 + 0x15)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f40c, arg1 + 0x15, Strlen_020ab40c(arg1 + 0x15)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f414, arg1 + 0x1A, target_020ab40c(arg1 + 0x1A)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f414, arg1 + 0x1A, Strlen_020ab40c(arg1 + 0x1A)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f41c, arg1 + 0x1D, target_020ab40c(arg1 + 0x1D)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f41c, arg1 + 0x1D, Strlen_020ab40c(arg1 + 0x1D)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f424, arg1 + 0x1F, target_020ab40c(arg1 + 0x1F)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f424, arg1 + 0x1F, Strlen_020ab40c(arg1 + 0x1F)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f42c, arg1 + 0x2C, target_020ab40c(arg1 + 0x2C)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f42c, arg1 + 0x2C, Strlen_020ab40c(arg1 + 0x2C)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f434, arg1 + 0x2F, target_020ab40c(arg1 + 0x2F)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f434, arg1 + 0x2F, Strlen_020ab40c(arg1 + 0x2F)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f43c, arg1 + 0x34, target_020ab40c(arg1 + 0x34)) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f43c, arg1 + 0x34, Strlen_020ab40c(arg1 + 0x34)) != 0) {
         return 0;
     }
-    if (target_02211bc4(arg0, &target_0224f444, arg1 + 0x7E, target_020ad12c(arg1 + 0x7E) * 2) != 0) {
+    if (AddPostBase64Item(arg0, &target_0224f444, arg1 + 0x7E, Wcslen(arg1 + 0x7E) * 2) != 0) {
         return 0;
     }
-    if ((arg2 == 1) && (target_02211bc4(arg0, &target_0224f44c, arg1 + 0x4E, target_020ab40c(arg1 + 0x4E)) != 0)) {
+    if ((arg2 == 1) && (AddPostBase64Item(arg0, &target_0224f44c, arg1 + 0x4E, Strlen_020ab40c(arg1 + 0x4E)) != 0)) {
         return 0;
     }
     target_02092cfc(&frame.sp4, 0x21, &target_0224f454, 3U, (s8 *)1);

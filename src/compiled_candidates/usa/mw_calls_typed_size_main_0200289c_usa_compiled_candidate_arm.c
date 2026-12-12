@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PackCardTransferCommand main_0200289c_usa_compiled_candidate
+#define EnqueueDmaRequest target_02002b8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,9 +29,9 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_02002b8c(void *, void *);
+void EnqueueDmaRequest(void *, void *);
 
-void main_0200289c_usa_compiled_candidate(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void PackCardTransferCommand(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     struct {
         s32 sp0;
         s32 sp4;
@@ -56,5 +60,5 @@ void main_0200289c_usa_compiled_candidate(s32 *arg0, s32 arg1, s32 arg2, s32 arg
     frame.sp4 = (((frame.sp4 & ~0x40000000) | ((u32) (var_lr << 0x1F) >> 1)) & ~0x80000000) | 0x80000000;
     frame.sp8 = arg3;
     frame.spC = 0;
-    target_02002b8c(arg0, &frame.sp0);
+    EnqueueDmaRequest(arg0, &frame.sp0);
 }

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitEditorTutorialFlag ov019_022066d8_usa_tables
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,7 +36,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_02208a1c;
 
-void ov019_022066d8_usa_tables(void *arg0) {
+void InitEditorTutorialFlag(void *arg0) {
     if (((u8 *)&target_02208a1c)[M2C_FIELD(&target_021cad24, s32 *, 0xB54)] != 0) {
         M2C_FIELD(arg0, s8 *, 0x2B765) = 1;
         return;

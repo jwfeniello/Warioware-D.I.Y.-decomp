@@ -1,23 +1,33 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawWrappedMessage ov016_021e3bec_usa_DrawWrappedMessage
+#define MeasureMessageGlyph target_0200b7d4
+#define DrawTextDefaultFont target_0208b098
+#define CopyTilesWithDefault target_01ff87cc
+#define GetUtf8SequenceLength target_020011ec
+#define MeasureTextLine target_0200b678
+#define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
+#define MemClear target_020b68d0
+/* NAMES END */
 #include "src/guided_codegen/usa/message_command.h"
 
 extern "C" {
-void target_0208b098(CharCanvas *, u8 *, int, int, int),
-    target_01ff87cc(u8 *, int, int);
+void DrawTextDefaultFont(CharCanvas *, u8 *, int, int, int),
+    CopyTilesWithDefault(u8 *, int, int);
 extern u8 target_021a0a38[];
-void target_0200b7d4(unsigned short, TagCallbackInfo *);
-int target_020011ec(const char *),
-    target_0200b678(void *, int, const char *, int);
-void target_0208b9cc(TextCanvas *, int, int, int, const char *, TagCallback,
+void MeasureMessageGlyph(unsigned short, TagCallbackInfo *);
+int GetUtf8SequenceLength(const char *),
+    MeasureTextLine(void *, int, const char *, int);
+void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, TagCallback,
                      void *, Direction);
 }
 
-extern "C" void ov016_021e3bec_usa_DrawWrappedMessage(u8 *scene,
+extern "C" void DrawWrappedMessage(u8 *scene,
                                                       const char *text) {
   CharCanvas chars;
   TextCanvas canvas;
   TagCallbackInfo tag;
   char glyph[256];
-  target_0208b098(&chars, *(u8 **)(scene + 0x2514), 24, 3, 4);
+  DrawTextDefaultFont(&chars, *(u8 **)(scene + 0x2514), 24, 3, 4);
   canvas.characters = &chars;
   canvas.font = target_021a0a38;
   canvas.horizontalSpacing = 4;
@@ -30,11 +40,11 @@ extern "C" void ov016_021e3bec_usa_DrawWrappedMessage(u8 *scene,
       while (*text) {
         if (*text == 26) {
           tag.next = text + 1;
-          target_0200b7d4(*text, &tag);
+          MeasureMessageGlyph(*text, &tag);
           text = tag.next;
           continue;
         }
-        int length = target_020011ec(text);
+        int length = GetUtf8SequenceLength(text);
         for (int i = 0; i < length; i++)
           *out++ = *text++;
         break;
@@ -46,7 +56,7 @@ extern "C" void ov016_021e3bec_usa_DrawWrappedMessage(u8 *scene,
       }
       Direction dir;
       void *font = canvas.font;
-      target_020b68d0(&dir, sizeof(dir));
+      MemClear(&dir, sizeof(dir));
       switch (static_cast<const CanvasFont *>(font)->info->glyph->flags) {
       case 0:
       case 7:
@@ -66,9 +76,9 @@ extern "C" void ov016_021e3bec_usa_DrawWrappedMessage(u8 *scene,
         break;
       }
 
-      target_0208b9cc(&canvas, x, y, 2, glyph, target_0200b7d4, 0, dir);
-      x += target_0200b678(target_021a0a38, 2, glyph, 0);
+      NNSi_G2dTextCanvasDrawTaggedText(&canvas, x, y, 2, glyph, MeasureMessageGlyph, 0, dir);
+      x += MeasureTextLine(target_021a0a38, 2, glyph, 0);
     }
   }
-  target_01ff87cc(scene + 0x2510, 23, 0x6b00);
+  CopyTilesWithDefault(scene + 0x2510, 23, 0x6b00);
 }

@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawObjectSlotIconToCanvas main_0202cce8_usa_refined
+#define SetCanvasPixel target_01ff89bc
+#define IsObjectSlotUsed target_02030964
+#define GetObjectAnimationByte target_02030fec
+#define GetObjectFrameTiles_02031498 target_02031498
+#define GetTiledPixel4bpp target_0202ccb8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,13 +38,13 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_01ff89bc();
-s32 target_02030964();
-s32 target_02030fec();
-s32 target_02031498();
-u8 target_0202ccb8();
+M2C_UNK SetCanvasPixel();
+s32 IsObjectSlotUsed();
+s32 GetObjectAnimationByte();
+s32 GetObjectFrameTiles_02031498();
+u8 GetTiledPixel4bpp();
 
-void main_0202cce8_usa_refined(s32 arg0, M2C_UNK *arg1, s32 arg2, M2C_UNK arg3) {
+void DrawObjectSlotIconToCanvas(s32 arg0, M2C_UNK *arg1, s32 arg2, M2C_UNK arg3) {
     s32 temp_r4;
     s32 temp_r0;
     s32 temp_r6;
@@ -46,24 +54,24 @@ void main_0202cce8_usa_refined(s32 arg0, M2C_UNK *arg1, s32 arg2, M2C_UNK arg3) 
     s32 var_r8_3;
     u8 var_r3;
 
-    if (target_02030964(arg0, arg2) == 0) {
+    if (IsObjectSlotUsed(arg0, arg2) == 0) {
         return;
     }
-    temp_r0 = target_02031498(arg0, arg2, arg3, 0);
+    temp_r0 = GetObjectFrameTiles_02031498(arg0, arg2, arg3, 0);
     if (temp_r0 == 0) {
         return;
     }
-    temp_r4 = target_02030fec(arg0, arg2) + 1;
+    temp_r4 = GetObjectAnimationByte(arg0, arg2) + 1;
     var_r7 = 0;
     temp_r6 = temp_r4 * 2;
     do {
         var_r8 = 0;
 loop_6:
-        var_r3 = target_0202ccb8(temp_r0, var_r8 * temp_r4, var_r7 * temp_r4, temp_r6);
+        var_r3 = GetTiledPixel4bpp(temp_r0, var_r8 * temp_r4, var_r7 * temp_r4, temp_r6);
         if (var_r3 == 0) {
             var_r3 = 0xE;
         }
-        target_01ff89bc(arg1, var_r8 + 8, var_r7 + 8, var_r3);
+        SetCanvasPixel(arg1, var_r8 + 8, var_r7 + 8, var_r3);
         var_r8 += 1;
         if (var_r8 < 0x10) {
             goto loop_6;
@@ -72,14 +80,14 @@ loop_6:
     } while (var_r7 < 0x10);
     var_r8_2 = -1;
     do {
-        target_01ff89bc(arg1, var_r8_2 + 8, 7, 1U);
-        target_01ff89bc(arg1, var_r8_2 + 8, 0x18, 1U);
+        SetCanvasPixel(arg1, var_r8_2 + 8, 7, 1U);
+        SetCanvasPixel(arg1, var_r8_2 + 8, 0x18, 1U);
         var_r8_2 += 1;
     } while (var_r8_2 < 0x11);
     var_r8_3 = -1;
     do {
-        target_01ff89bc(arg1, 7, var_r8_3 + 8, 1U);
-        target_01ff89bc(arg1, 0x18, var_r8_3 + 8, 1U);
+        SetCanvasPixel(arg1, 7, var_r8_3 + 8, 1U);
+        SetCanvasPixel(arg1, 0x18, var_r8_3 + 8, 1U);
         var_r8_3 += 1;
     } while (var_r8_3 < 0x11);
 }

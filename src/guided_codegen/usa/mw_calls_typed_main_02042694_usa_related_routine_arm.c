@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartWidgetFadeOutAnimation main_02042694_usa_related_routine
+#define StartWidgetMotionDefault target_0200d75c
+#define UpdateAnimationTimer target_0200d814
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,14 +42,14 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_0200d75c();
-M2C_UNK target_0200d814();
+M2C_UNK StartWidgetMotionDefault();
+M2C_UNK UpdateAnimationTimer();
 extern M2C_UNK target_020c1ff8;
 
-void main_02042694_usa_related_routine(void *arg0) {
-    target_0200d814(arg0 + 0x24);
-    target_0200d75c(arg0 + 0x24, 0, -1, 0xFF, 0, 4);
-    target_0200d75c(arg0 + 0x24, 8, -1, 0, 0, 0);
+void StartWidgetFadeOutAnimation(void *arg0) {
+    UpdateAnimationTimer(arg0 + 0x24);
+    StartWidgetMotionDefault(arg0 + 0x24, 0, -1, 0xFF, 0, 4);
+    StartWidgetMotionDefault(arg0 + 0x24, 8, -1, 0, 0, 0);
     M2C_FIELD(arg0, Copy2 *, 0x5c) = M2C_FIELD(&target_020c1ff8, const Copy2 *, 0);
     M2C_FIELD(arg0, Copy2 *, 0xb4) = M2C_FIELD(&target_020c1ff8, const Copy2 *, 8);
 }

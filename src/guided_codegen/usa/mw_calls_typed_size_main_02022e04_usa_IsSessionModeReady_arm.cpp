@@ -1,10 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsSessionModeReady main_02022e04_usa_IsSessionModeReady
+#define GetLastConnectionState target_0202324c
+#define MemClearWrapper target_02020b8c
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-int target_0202324c(u8 *);
-void target_02020b8c(int);
+int GetLastConnectionState(u8 *);
+void MemClearWrapper(int);
 }
 
-extern "C" int main_02022e04_usa_IsSessionModeReady(u8 *s) {
+extern "C" int IsSessionModeReady(u8 *s) {
   int expected = 1;
   switch (*(int *)(s + 20)) {
   case 0:
@@ -13,9 +18,9 @@ extern "C" int main_02022e04_usa_IsSessionModeReady(u8 *s) {
     expected = 2;
     break;
   default:
-    target_02020b8c(0xc4e);
+    MemClearWrapper(0xc4e);
   }
-  if (!s[0xf60] && *(int *)(s + 0xf20) == 3 && expected == target_0202324c(s))
+  if (!s[0xf60] && *(int *)(s + 0xf20) == 3 && expected == GetLastConnectionState(s))
     return 1;
   return 0;
 }

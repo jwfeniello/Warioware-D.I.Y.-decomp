@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AnimateSceneDisplayWidget ov016_021e2a0c_usa_loadtypes
+#define StartWidgetMotionDefault target_0200d75c
+#define StartWidgetMotion target_0200d78c
+#define UpdateAnimationTimer target_0200d814
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,22 +52,22 @@ typedef struct st_21e2a0c_0 {
 } st_21e2a0c_0;
 
 
-extern int target_0200d75c();
-extern int target_0200d78c();
-extern int target_0200d814();
+extern int StartWidgetMotionDefault();
+extern int StartWidgetMotion();
+extern int UpdateAnimationTimer();
 
-void ov016_021e2a0c_usa_loadtypes(unsigned int a0, st_21e2a0c_0 *a1, unsigned int a2)
+void AnimateSceneDisplayWidget(unsigned int a0, st_21e2a0c_0 *a1, unsigned int a2)
 {
-    target_0200d814(&a1->field_24);
+    UpdateAnimationTimer(&a1->field_24);
     if (a2)
     {
-        target_0200d75c(&a1->field_24, 0, -0x1, -0xff, 0, 4);
-        target_0200d75c(&a1->field_24, 12, -0x1, 0, 0, 0);
+        StartWidgetMotionDefault(&a1->field_24, 0, -0x1, -0xff, 0, 4);
+        StartWidgetMotionDefault(&a1->field_24, 12, -0x1, 0, 0, 0);
     }
     else
     {
-        target_0200d75c(&a1->field_24, 0, -0x1, a1->field_38, 0, 2);
-        target_0200d78c(&a1->field_24, 8, -0x1, -0xff, 0, 0, 254);
+        StartWidgetMotionDefault(&a1->field_24, 0, -0x1, a1->field_38, 0, 2);
+        StartWidgetMotion(&a1->field_24, 8, -0x1, -0xff, 0, 0, 254);
     }
     a1->field_2c = a1->field_2c & ~0x1u;
     return;

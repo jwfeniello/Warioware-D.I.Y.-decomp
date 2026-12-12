@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawObjectTileUsageCounters ov012_021e5efc_usa_lines
+#define DrawNumber target_02037970
+#define GetObjectAnimationCapacity target_02031200
+#define GetFreeObjectTileCount target_0203135c
+#define CopyTilemap target_02008fe0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,16 +63,16 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern u16 target_02031200();
-extern u16 target_0203135c();
+extern u16 GetObjectAnimationCapacity();
+extern u16 GetFreeObjectTileCount();
 extern u8 target_021a0ae4[];
 extern u8 target_021a2c98[];
 extern u8 target_021b5d24[];
 extern u8 target_021cad24[];
-extern void target_02008fe0();
-extern void target_02037970();
+extern void CopyTilemap();
+extern void DrawNumber();
 
-void ov012_021e5efc_usa_lines(int arg0)
+void DrawObjectTileUsageCounters(int arg0)
 
 {
   ushort uVar1;
@@ -73,20 +80,20 @@ void ov012_021e5efc_usa_lines(int arg0)
   int arg3;
   int arg2;
   
-  uVar1 = target_0203135c(((u32)target_021b5d24));
+  uVar1 = GetFreeObjectTileCount(((u32)target_021b5d24));
   arg3 = 0;
   arg2 = 0;
   do {
     if (*(u8 *)(arg0 + arg2 + 0x1e828) != '\0') {
-      uVar2 = target_02031200((*(s32 *)(target_021cad24+0xb2c)),(*(s32 *)target_021a2c98),arg2);
+      uVar2 = GetObjectAnimationCapacity((*(s32 *)(target_021cad24+0xb2c)),(*(s32 *)target_021a2c98),arg2);
       arg3 = arg3 + (uint)uVar2;
     }
     arg2 = arg2 + 1;
   } while (arg2 < 4);
-  target_02008fe0((undefined *)((u32)target_021a0ae4),3,5,(undefined *)(arg0 + 0x280c));
-  target_02037970(((u32)target_021a0ae4),9,7,(uint)uVar1,3,0xf);
-  target_02037970(((u32)target_021a0ae4),0x11,7,arg3,3,0xf);
-  target_02037970(((u32)target_021a0ae4),0x19,7,(uint)uVar1 - arg3,4,0xf);
+  CopyTilemap((undefined *)((u32)target_021a0ae4),3,5,(undefined *)(arg0 + 0x280c));
+  DrawNumber(((u32)target_021a0ae4),9,7,(uint)uVar1,3,0xf);
+  DrawNumber(((u32)target_021a0ae4),0x11,7,arg3,3,0xf);
+  DrawNumber(((u32)target_021a0ae4),0x19,7,(uint)uVar1 - arg3,4,0xf);
   return;
 }
 

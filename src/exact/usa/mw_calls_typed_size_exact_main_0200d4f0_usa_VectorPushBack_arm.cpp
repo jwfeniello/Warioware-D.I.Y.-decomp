@@ -1,3 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define VectorPushBack main_0200d4f0_usa_VectorPushBack
+#define MemClear target_020b68d0
+#define CopyWidgetVectorEntry target_0200d6f4
+#define GetKeyframeVectorCapacity target_0200db7c
+#define Printf target_020aaedc
+#define AbortProgram target_020a78d0
+#define SwapWords_02001c0c target_02001c0c
+#define Alloc target_02002840
+#define InitVectorNode_0200dc38 target_0200dc38
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -22,19 +33,19 @@ struct Frame {
 };
 
 extern "C" {
-void target_020b68d0(void *tag, int n);
-void target_0200d6f4(Elem *dst, const Elem *src);
-u32 target_0200db7c(Vec *vec, u32 extra);
-void target_020aaedc(const char *msg);
-void target_020a78d0(void);
-Elem *target_02002840(u32 size);
-void target_02001c0c(void *a, void *b);
-void target_0200dc38(void *buffer);
+void MemClear(void *tag, int n);
+void CopyWidgetVectorEntry(Elem *dst, const Elem *src);
+u32 GetKeyframeVectorCapacity(Vec *vec, u32 extra);
+void Printf(const char *msg);
+void AbortProgram(void);
+Elem *Alloc(u32 size);
+void SwapWords_02001c0c(void *a, void *b);
+void InitVectorNode_0200dc38(void *buffer);
 extern char target_020c04f0[];
 extern char target_020c04d4[];
 }
 
-extern "C" void main_0200d4f0_usa_VectorPushBack(Vec *vec, const Elem *value)
+extern "C" void VectorPushBack(Vec *vec, const Elem *value)
 {
     Frame f;
     Elem *dst;
@@ -44,40 +55,40 @@ extern "C" void main_0200d4f0_usa_VectorPushBack(Vec *vec, const Elem *value)
     Elem *begin;
     Elem *tmp;
 
-    target_020b68d0(&f.tag[0], 1);
+    MemClear(&f.tag[0], 1);
     if (vec->size < vec->cap) {
         vec->size++;
-        target_0200d6f4(vec->data + (vec->size - 1), value);
+        CopyWidgetVectorEntry(vec->data + (vec->size - 1), value);
         return;
     }
-    target_020b68d0(&f.tag[1], 1);
-    target_020b68d0(&f.tag[6], 1);
-    target_0200db7c(vec, 1);
+    MemClear(&f.tag[1], 1);
+    MemClear(&f.tag[6], 1);
+    GetKeyframeVectorCapacity(vec, 1);
     f.buf = 0;
     f.count = 0;
     f.cap = 0;
     f.capRef = &vec->cap;
     f.pos = 0;
-    newCap = target_0200db7c(vec, vec->size + 1 - vec->cap);
-    target_020b68d0(&f.tag[2], 1);
+    newCap = GetKeyframeVectorCapacity(vec, vec->size + 1 - vec->cap);
+    MemClear(&f.tag[2], 1);
     if (newCap > 0x15555555) {
-        target_020aaedc(target_020c04f0);
-        target_020a78d0();
+        Printf(target_020c04f0);
+        AbortProgram();
     }
-    p = target_02002840(newCap * sizeof(Elem));
+    p = Alloc(newCap * sizeof(Elem));
     if (p == 0) {
-        target_020aaedc(target_020c04d4);
-        target_020a78d0();
+        Printf(target_020c04d4);
+        AbortProgram();
     }
     f.buf = p;
     f.cap = newCap;
     f.pos = vec->size;
-    target_020b68d0(&f.tag[3], 1);
-    target_0200d6f4(f.buf + f.pos + f.count, value);
+    MemClear(&f.tag[3], 1);
+    CopyWidgetVectorEntry(f.buf + f.pos + f.count, value);
     f.count++;
     begin = vec->data;
     src = begin + vec->size;
-    target_020b68d0(&f.tag[4], 1);
+    MemClear(&f.tag[4], 1);
     dst = f.buf + f.pos;
     while (src > begin) {
         src--;
@@ -87,12 +98,12 @@ extern "C" void main_0200d4f0_usa_VectorPushBack(Vec *vec, const Elem *value)
         f.pos--;
         f.count++;
     }
-    target_020b68d0(&f.tag[5], 1);
+    MemClear(&f.tag[5], 1);
     vec->size = 0;
-    target_02001c0c(&vec->cap, &f.cap);
+    SwapWords_02001c0c(&vec->cap, &f.cap);
     tmp = vec->data;
     vec->data = f.buf;
     f.buf = tmp;
-    target_02001c0c(&vec->size, &f.count);
-    target_0200dc38(&f.buf);
+    SwapWords_02001c0c(&vec->size, &f.count);
+    InitVectorNode_0200dc38(&f.buf);
 }

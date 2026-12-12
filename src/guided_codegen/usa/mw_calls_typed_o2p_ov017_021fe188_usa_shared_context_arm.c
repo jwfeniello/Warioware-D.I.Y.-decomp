@@ -1,4 +1,32 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawFrameEditorObjectName ov017_021fe188_usa_shared_context
+#define GetObjectNameString target_02031018
+#define GetObjectAnimationByte16 target_02031458
+#define GetMessageString target_0200c3cc
+#define DrawSpriteText_020376c4 target_020376c4
+#define IsObjectSlotUsed target_02030964
+#define ObjectRulesReferenceValue target_02030b3c
+#define GetObjectAnimationByte15 target_020310a4
+#define CountObjectAnimations target_02031408
+#define IsGlobalMode2Or4_021ff77c target_021ff77c
+#define GetObjectAnimationCapacity target_02031200
+#define GetObjectFrameTileCount target_0203127c
+#define GetFreeObjectTileCount target_0203135c
+#define _s32_div_f target_020b3f68
+#define GetObjectAnimationByte target_02030fec
+#define DestructGraphicsEditorPanel_021f6b84 target_021f6b84
+#define DeletingDestructGraphicsEditorPanel_021f6fd0 target_021f6fd0
+#define SetSpriteAnimationIndex target_0200aa2c
+#define StartWidgetMotion target_0200d78c
+#define UpdateAnimationTimer target_0200d814
+#define ResetAnimationIfActive target_0200e460
+#define SetWidgetPosition target_0200e560
+#define SetControlVisibility target_0200ea20
+#define MoveControlToControl target_0200ef78
+#define SetEntryAnimation target_02011960
+#define SetObjectAnimationControlsVisibility_021ff690 target_021ff690
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -28,49 +56,49 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 static inline u32 MULTU_HI(u32 a, u32 b) { return (u32)(((u64)a * b) >> 32); }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200aa2c_arg0_field1c {
+struct Data_SetSpriteAnimationIndex_arg0_field1c {
   u16 field_0;
   u8 padding_2[2];
   u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field24 {
+struct Data_SetSpriteAnimationIndex_arg0_field24 {
   u8 padding_0[4];
   u16 field_4;
 };
-struct Data_func_0200aa2c_arg0_field3c {
+struct Data_SetSpriteAnimationIndex_arg0_field3c {
   u8 padding_0[4];
   u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54_fieldc {
+struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc {
   u8 padding_0[4];
   u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54 {
+struct Data_SetSpriteAnimationIndex_arg0_field54 {
   u8 padding_0[12];
-  struct Data_func_0200aa2c_arg0_field54_fieldc *field_c;
+  struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc *field_c;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
   u8 padding_0[28];
-  struct Data_func_0200aa2c_arg0_field1c *field_1c;
+  struct Data_SetSpriteAnimationIndex_arg0_field1c *field_1c;
   u8 padding_20[4];
-  struct Data_func_0200aa2c_arg0_field24 *field_24;
+  struct Data_SetSpriteAnimationIndex_arg0_field24 *field_24;
   u8 padding_28[4];
   u32 field_2c;
   u8 padding_30[12];
-  struct Data_func_0200aa2c_arg0_field3c *field_3c;
+  struct Data_SetSpriteAnimationIndex_arg0_field3c *field_3c;
   u8 padding_40[16];
   u32 field_50;
-  struct Data_func_0200aa2c_arg0_field54 *field_54;
+  struct Data_SetSpriteAnimationIndex_arg0_field54 *field_54;
   u32 field_58;
   u8 padding_5c[28];
   s16 field_78;
 };
-struct Data_func_0200c3cc_result {
+struct Data_GetMessageString_result {
   u8 padding_0[1];
   s8 field_1;
   s8 field_2;
 };
-struct Data_func_0200d78c_arg0 {
+struct Data_StartWidgetMotion_arg0 {
   u8 padding_0[20];
   u16 field_14;
   u16 field_16;
@@ -79,7 +107,7 @@ struct Data_func_0200d78c_arg0 {
   u32 field_24;
   u32 field_28;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
   u32 field_0;
   u32 field_4;
   u8 padding_8[8];
@@ -91,7 +119,7 @@ struct Data_func_0200d814_arg0 {
   u8 padding_1d[7];
   u32 field_24;
 };
-struct Data_func_0200e460_arg0 {
+struct Data_ResetAnimationIfActive_arg0 {
   u8 padding_0[36];
   s32 field_24;
   u32 field_28;
@@ -110,17 +138,17 @@ struct Data_func_0200e460_arg0 {
   u16 *field_44;
   u32 field_48;
 };
-struct Data_func_0200e560_arg0 {
+struct Data_SetWidgetPosition_arg0 {
   u8 padding_0[56];
   u16 field_38;
   u16 field_3a;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
   u8 padding_0[32];
   u8 field_20;
   u8 field_21;
 };
-struct Data_func_0200ef78_arg1 {
+struct Data_MoveControlToControl_arg1 {
   u8 padding_0[20];
   s16 field_14;
   s16 field_16;
@@ -128,7 +156,7 @@ struct Data_func_0200ef78_arg1 {
   s16 field_38;
   s16 field_3a;
 };
-struct Data_func_0200ef78_arg0 {
+struct Data_MoveControlToControl_arg0 {
   u8 padding_0[20];
   u16 field_14;
   u16 field_16;
@@ -138,16 +166,16 @@ struct Data_func_0200ef78_arg0 {
   u8 padding_3c[12];
   u32 field_48;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
   u16 field_0;
   u8 padding_2[2];
   u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
   u8 padding_0[4];
   u32 field_4;
   u8 padding_8[220];
-  struct Data_func_02011960_arg0_fielde4 *field_e4;
+  struct Data_SetEntryAnimation_arg0_fielde4 *field_e4;
   u8 padding_e8[12];
   u32 field_f4;
   u8 padding_f8[72];
@@ -155,7 +183,7 @@ struct Data_func_02011960_arg0 {
   u8 padding_142[44];
   s16 field_16e;
 };
-struct Data_func_020376c4_arg0 {
+struct Data_DrawSpriteText_020376c4_arg0 {
   u8 padding_0[200];
   u16 field_c8;
   u8 padding_ca[22];
@@ -851,48 +879,48 @@ extern s32 target_021a2ba0;
 extern s32 target_021a2ba4;
 extern s32 target_021a2c64;
 extern s32 target_021cb850;
-s32 target_02030964(s32, s32);
-s32 target_02030b3c(s32, s32, s32);
-s32 target_02031018(s32, s32, s32);
-s32 target_020310a4(s32, s32, s32);
-s32 target_02031408(s32, s32);
-s32 target_02031458(s32, s32, s32);
-s32 target_021ff77c(void);
-struct Data_func_0200c3cc_result *target_0200c3cc(M2C_UNK *, s32);
-u16 target_02031200(s32, s32, s32);
-u16 target_0203127c(s32, s32);
-u16 target_0203135c(s32);
-u8 *target_020b3f68(s32, s32);
-u8 target_02030fec(s32, s32);
-void *target_021f6b84(struct Data_func_ov017_021f6b84_arg0 *);
-void *target_021f6fd0(struct Data_func_ov017_021f6fd0_arg0 *);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_0200d78c(struct Data_func_0200d78c_arg0 *, u8, u8, s32, s32, s32,
+s32 IsObjectSlotUsed(s32, s32);
+s32 ObjectRulesReferenceValue(s32, s32, s32);
+s32 GetObjectNameString(s32, s32, s32);
+s32 GetObjectAnimationByte15(s32, s32, s32);
+s32 CountObjectAnimations(s32, s32);
+s32 GetObjectAnimationByte16(s32, s32, s32);
+s32 IsGlobalMode2Or4_021ff77c(void);
+struct Data_GetMessageString_result *GetMessageString(M2C_UNK *, s32);
+u16 GetObjectAnimationCapacity(s32, s32, s32);
+u16 GetObjectFrameTileCount(s32, s32);
+u16 GetFreeObjectTileCount(s32);
+u8 *_s32_div_f(s32, s32);
+u8 GetObjectAnimationByte(s32, s32);
+void *DestructGraphicsEditorPanel_021f6b84(struct Data_func_ov017_021f6b84_arg0 *);
+void *DeletingDestructGraphicsEditorPanel_021f6fd0(struct Data_func_ov017_021f6fd0_arg0 *);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void StartWidgetMotion(struct Data_StartWidgetMotion_arg0 *, u8, u8, s32, s32, s32,
                      s32);
-void target_0200d814(struct Data_func_0200d814_arg0 *);
-void target_0200e460(struct Data_func_0200e460_arg0 *);
-void target_0200e560(struct Data_func_0200e560_arg0 *, s16, s16);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200ef78(struct Data_func_0200ef78_arg0 *,
-                     struct Data_func_0200ef78_arg1 *);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_020376c4(struct Data_func_020376c4_arg0 *, M2C_UNK *, s32);
-void target_021ff690(struct Data_func_ov017_021ff690_arg0 *);
+void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+void ResetAnimationIfActive(struct Data_ResetAnimationIfActive_arg0 *);
+void SetWidgetPosition(struct Data_SetWidgetPosition_arg0 *, s16, s16);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void MoveControlToControl(struct Data_MoveControlToControl_arg0 *,
+                     struct Data_MoveControlToControl_arg1 *);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void DrawSpriteText_020376c4(struct Data_DrawSpriteText_020376c4_arg0 *, M2C_UNK *, s32);
+void SetObjectAnimationControlsVisibility_021ff690(struct Data_func_ov017_021ff690_arg0 *);
 
-void ov017_021fe188_usa_shared_context(
+void DrawFrameEditorObjectName(
     struct Data_func_ov017_021fe188_arg0 *arg0) {
   s32 *context = &target_021cb850;
 
   s32 var_r0;
 
-  if (target_02031458((*context), target_021a2ba4, (s32)arg0->field_fbd0) !=
+  if (GetObjectAnimationByte16((*context), target_021a2ba4, (s32)arg0->field_fbd0) !=
       0) {
     var_r0 =
-        target_02031018((*context), target_021a2ba4, (s32)arg0->field_fbd0);
+        GetObjectNameString((*context), target_021a2ba4, (s32)arg0->field_fbd0);
   } else {
-    var_r0 = (s32)target_0200c3cc(&target_021a2760, 0x24);
+    var_r0 = (s32)GetMessageString(&target_021a2760, 0x24);
   }
-  target_020376c4(
-      (struct Data_func_020376c4_arg0 *)(&arg0->padding_0[0x110] + 0xA000),
+  DrawSpriteText_020376c4(
+      (struct Data_DrawSpriteText_020376c4_arg0 *)(&arg0->padding_0[0x110] + 0xA000),
       (s32 *)var_r0, 0xE);
 }

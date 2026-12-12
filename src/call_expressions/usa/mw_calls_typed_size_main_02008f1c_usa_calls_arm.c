@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyGraphicsDataToVram main_02008f1c_usa_calls
+#define CopyHalfwords target_020954f0_a3
+#define Copy32 target_02095540_a3
+#define MemCopy32 target_020955c4_a3
+#define MemCopyAsm target_020956d8_a3
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,16 +37,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-extern void target_020954f0_a3(s32, M2C_UNK *, s32);
-extern void target_02095540_a3(s32 *, M2C_UNK *, s32);
-extern void target_020955c4_a3(u32 *, s32, u32);
-extern void target_020956d8_a3(void *, u32, u32);
+extern void CopyHalfwords(s32, M2C_UNK *, s32);
+extern void Copy32(s32 *, M2C_UNK *, s32);
+extern void MemCopy32(u32 *, s32, u32);
+extern void MemCopyAsm(void *, u32, u32);
 void target_020954f0(s32, M2C_UNK *, s32);
 void target_02095540(s32 *, M2C_UNK *, s32);
 void target_020955c4(u32 *, s32, u32);
 void target_020956d8(void *, u32, u32);
 
-void main_02008f1c_usa_calls(void *arg0, s32 arg1, void *arg2, s32 arg3, u32 arg4) {
+void CopyGraphicsDataToVram(void *arg0, s32 arg1, void *arg2, s32 arg3, u32 arg4) {
     s32 temp_r1;
     s32 temp_r1_2;
 
@@ -47,18 +54,18 @@ void main_02008f1c_usa_calls(void *arg0, s32 arg1, void *arg2, s32 arg3, u32 arg
         temp_r1 = M2C_FIELD(arg0, s32 *, 4);
         if (temp_r1 != 0) {
             if (!(arg4 & 0x1F)) {
-                target_020955c4_a3((u32 *)((int)arg2 + arg3), temp_r1 + arg1, arg4);
+                MemCopy32((u32 *)((int)arg2 + arg3), temp_r1 + arg1, arg4);
             }
             if (!(arg4 & 3)) {
-                target_02095540_a3((int *)((int)arg2 + arg3), (int *)(*(int *)((int)arg0 + 4) + arg1), arg4);
+                Copy32((int *)((int)arg2 + arg3), (int *)(*(int *)((int)arg0 + 4) + arg1), arg4);
                 return;
             }
             temp_r1_2 = M2C_FIELD(arg0, s32 *, 4);
             if (!(arg4 & 1)) {
-                target_020954f0_a3((int)arg2 + arg3, (int *)(*(int *)((int)arg0 + 4) + arg1), arg4);
+                CopyHalfwords((int)arg2 + arg3, (int *)(*(int *)((int)arg0 + 4) + arg1), arg4);
                 return;
             }
-            target_020956d8_a3((void *)((int)arg2 + arg3), *(int *)((int)arg0 + 4) + arg1, arg4);
+            MemCopyAsm((void *)((int)arg2 + arg3), *(int *)((int)arg0 + 4) + arg1, arg4);
         }
     }
 }

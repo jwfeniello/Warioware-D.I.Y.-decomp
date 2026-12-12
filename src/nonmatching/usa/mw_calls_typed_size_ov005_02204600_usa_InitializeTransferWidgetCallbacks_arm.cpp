@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define __sinit_ov005_02204600 ov005_02204600_usa_InitializeTransferWidgetCallbacks
+/* NAMES END */
 #pragma always_inline on
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
@@ -29,7 +32,7 @@ static inline MemberCallbackRecord adjustAction(MemberCallbackRecord action) {
   return action;
 }
 
-extern "C" void ov005_02204600_usa_InitializeTransferWidgetCallbacks() {
+extern "C" void __sinit_ov005_02204600() {
   *(MemberCallbackRecord *)((u8 *)target_02206c38 + 24) = target_020bfc00[0];
   *(MemberCallbackRecord *)((u8 *)target_02206c38 + 88) = target_020bfc00[0];
   *(MemberCallbackRecord *)((u8 *)target_02206c38 + 152) = target_020bfc00[0];

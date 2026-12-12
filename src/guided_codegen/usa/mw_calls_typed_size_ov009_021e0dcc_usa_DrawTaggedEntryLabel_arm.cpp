@@ -1,29 +1,38 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawTaggedEntryLabel ov009_021e0dcc_usa_DrawTaggedEntryLabel
+#define InitCanvasSurface target_01ff82f0
+#define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
+#define SetRect_0203734c target_0203734c
+#define GetMessageString target_0200c3cc
+#define HandleResourceChunk1AAlt target_0200bd84
+#define DrawOrientedTaggedText target_0200bf04
+/* NAMES END */
 #include "src/guided_codegen/usa/text_direction.h"
 struct LabelTagState {
   int state, index;
   u8 remaining[32];
 };
 extern "C" {
-void target_01ff82f0(u8 *, int, int),
-    target_0208b0c4(CharCanvas *, u8 *, int, int, int),
-    target_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
+void InitCanvasSurface(u8 *, int, int),
+    NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int),
+    SetRect_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
 extern u8 target_021a0a38[], target_021a2760[], target_021a58d5[];
-const char *target_0200c3cc(u8 *, int);
-void target_0200bd84(unsigned short, TagCallbackInfo *),
-    target_0200bf04(TextCanvas *, int, int, int, const char *, TagCallback,
+const char *GetMessageString(u8 *, int);
+void HandleResourceChunk1AAlt(unsigned short, TagCallbackInfo *),
+    DrawOrientedTaggedText(TextCanvas *, int, int, int, const char *, TagCallback,
                     void *);
 }
 
-extern "C" void ov009_021e0dcc_usa_DrawTaggedEntryLabel(u8 *scene, int index) {
+extern "C" void DrawTaggedEntryLabel(u8 *scene, int index) {
   CharCanvas chars;
   TextCanvas canvas;
   LabelTagState tag;
-  target_01ff82f0(scene + 0x2568 + index * 40, 20, 2);
-  target_0208b0c4(&chars, *(u8 **)(scene + index * 40 + 0x256c), 20, 2, 4);
+  InitCanvasSurface(scene + 0x2568 + index * 40, 20, 2);
+  NNS_G2dCharCanvasInitForOBJ1D(&chars, *(u8 **)(scene + index * 40 + 0x256c), 20, 2, 4);
   chars.methods->clear(&chars, 0);
-  target_0203734c(&canvas, &chars, target_021a0a38, 0, 1);
-  const char *text = target_0200c3cc(target_021a2760, 0x210400 + index);
-  target_0200bf04(&canvas, 0, 4, 1, text, target_0200bd84, &tag);
+  SetRect_0203734c(&canvas, &chars, target_021a0a38, 0, 1);
+  const char *text = GetMessageString(target_021a2760, 0x210400 + index);
+  DrawOrientedTaggedText(&canvas, 0, 4, 1, text, HandleResourceChunk1AAlt, &tag);
   int value = (short)tag.index;
   if (value < 0)
     value = 0;

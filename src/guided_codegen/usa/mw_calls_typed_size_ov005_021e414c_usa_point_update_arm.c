@@ -1,4 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowTransferModePrompt_Slot11 ov005_021e414c_usa_point_update
+#define RestartControlAnimation target_0200f274
+#define SetTransferSlotEnabled target_0220185c
+#define ShowTransferModeIndicator target_0220356c
+#define SetTransferPromptCallback target_021fc004_a2268080218
+#define ConfigureTransferTransition target_0220276c_a1051944562
+#define GetMessageString target_0200c3cc
+#define SetControlVisibility target_0200ea20
+#define InitScene_021e1134 target_021e1134
+#define DrawTransferMessageText target_021e452c
+#define ShowTransferModePanel target_021e4690
+#define OpenMenuResultDialog target_021e4ba4
+#define OpenTransferSelectionPanel target_021ea204
+#define LoadTransferScreenAssets target_021ef884
+#define ShowTransferModePanelLayout target_021fa784
+#define SetTransferPanelCallback target_021fbcd8
+#define HideTransferPromptAndRestart target_021fbd50
+#define SetTransferDialogText target_021fc71c
+#define RefreshTransferPanelEntrySprites target_02201b00
+#define HideTransferPanelControls3 target_02201c78
+#define HideTransferPanelControls4 target_02202574
+#define StartTransferPromptAnimation target_02202800
+#define LoadTransferRecordData target_02202a90
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -49,32 +74,32 @@ extern M2C_UNK target_02206238;
 extern s32 target_020c0b78;
 extern s32 target_021a2760;
 extern s32 target_021a2d24;
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void target_0200ea20(void *, s32);
-void target_0200f274(void *, u16);
-void target_021e1134(void *);
-void target_021e452c(void *, s32, s32);
-void target_021e4690(void *, s32, s32, s32);
-void target_021e4ba4(void *);
-void target_021ea204(void *);
-void target_021ef884(void *, s32, s32);
-void target_021fa784(void *, u32);
-void target_021fbcd8(void *, s8, s32, s32);
-void target_021fbd50(void *, s32, u8, s32, s32);
+s8 * GetMessageString(M2C_UNK *, s32);
+void SetControlVisibility(void *, s32);
+void RestartControlAnimation(void *, u16);
+void InitScene_021e1134(void *);
+void DrawTransferMessageText(void *, s32, s32);
+void ShowTransferModePanel(void *, s32, s32, s32);
+void OpenMenuResultDialog(void *);
+void OpenTransferSelectionPanel(void *);
+void LoadTransferScreenAssets(void *, s32, s32);
+void ShowTransferModePanelLayout(void *, u32);
+void SetTransferPanelCallback(void *, s8, s32, s32);
+void HideTransferPromptAndRestart(void *, s32, u8, s32, s32);
 void target_021fc004(void *, s32, s32, s32);
-void target_021fc71c(void *, s8 *, s32);
-void target_0220185c(void *, s32, s32, s32);
-void target_02201b00(void *, void *, s32, s32);
-void target_02201c78(void *);
-void target_02202574(void *);
+void SetTransferDialogText(void *, s8 *, s32);
+void SetTransferSlotEnabled(void *, s32, s32, s32);
+void RefreshTransferPanelEntrySprites(void *, void *, s32, s32);
+void HideTransferPanelControls3(void *);
+void HideTransferPanelControls4(void *);
 void target_0220276c(void *, s32, u8, u8, s32);
-void target_02202800(void *, s32, s32);
-void target_02202a90(void *, s32, s32);
-void target_0220356c(void *, s32, s32);
+void StartTransferPromptAnimation(void *, s32, s32);
+void LoadTransferRecordData(void *, s32, s32);
+void ShowTransferModeIndicator(void *, s32, s32);
 
-void ov005_021e414c_usa_point_update(void *arg0) {
-    extern void target_021fc004_a2268080218(void *, s32, Copy2);
-    extern void target_0220276c_a1051944562();
+void ShowTransferModePrompt_Slot11(void *arg0) {
+    extern void SetTransferPromptCallback(void *, s32, Copy2);
+    extern void ConfigureTransferTransition();
     M2C_UNK outgoing_c;
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
@@ -83,13 +108,13 @@ void ov005_021e414c_usa_point_update(void *arg0) {
     void *var_r3;
 
     if ((s32) M2C_FIELD(arg0, s32 *, 0x25E0) > 0) {
-        target_0220185c(arg0, 0xB, 0, 0);
+        SetTransferSlotEnabled(arg0, 0xB, 0, 0);
         var_r3 = arg0;
         if (arg0 != NULL) {
             var_r3 = arg0 + 0x38;
         }
         M2C_FIELD(arg0, void **, 0x2684) = var_r3;
-        target_0200f274(arg0 + 0x262C, 8U);
+        RestartControlAnimation(arg0 + 0x262C, 8U);
         {
             struct Point { s32 x, y; } point;
             point.x = M2C_FIELD(&target_02204fa0, s32 *, 0x2B0);
@@ -101,7 +126,7 @@ void ov005_021e414c_usa_point_update(void *arg0) {
     }
     outgoing_0 = 0;
     outgoing_4 = 1;
-    target_0220276c_a1051944562(arg0, M2C_FIELD(&target_02206198, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    target_021fc004_a2268080218(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    target_0220356c(arg0, 0, 1);
+    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02206198, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    ShowTransferModeIndicator(arg0, 0, 1);
 }

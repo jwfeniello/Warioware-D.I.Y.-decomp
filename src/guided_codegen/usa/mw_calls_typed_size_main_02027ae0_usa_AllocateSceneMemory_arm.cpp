@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AllocateSceneMemory main_02027ae0_usa_AllocateSceneMemory
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define NNS_FndAllocFromExpHeapEx target_02087ec8
+#define NNS_FndFreeToExpHeap target_02087ef8
+#define FreeHeapLocked target_0200274c
+/* NAMES END */
 typedef unsigned char u8;
 struct Heap {
   u8 header[0x1c];
@@ -11,13 +19,13 @@ struct SceneRuntime {
 };
 extern "C" {
 extern SceneRuntime target_021a2b5c;
-int target_02094b6c();
-void target_02094b80(int), target_02087ef8(Heap *, u8 *), target_0200274c(u8 *);
-u8 *target_02087ec8(Heap *, unsigned, int);
+int DisableIrq();
+void SetIrqDisableBit(int), NNS_FndFreeToExpHeap(Heap *, u8 *), FreeHeapLocked(u8 *);
+u8 *NNS_FndAllocFromExpHeapEx(Heap *, unsigned, int);
 }
 
-extern "C" u8 *main_02027ae0_usa_AllocateSceneMemory(unsigned size) {
-  volatile int interrupts = target_02094b6c();
+extern "C" u8 *AllocateSceneMemory(unsigned size) {
+  volatile int interrupts = DisableIrq();
   if (size < 64)
     size = 64;
   unsigned reverse = 0;
@@ -25,7 +33,7 @@ extern "C" u8 *main_02027ae0_usa_AllocateSceneMemory(unsigned size) {
     reverse = target_021a2b5c.alternate;
     target_021a2b5c.alternate = !reverse;
   }
-  u8 *result = target_02087ec8(target_021a2b5c.heap, size, reverse ? -32 : 32);
-  target_02094b80(interrupts);
+  u8 *result = NNS_FndAllocFromExpHeapEx(target_021a2b5c.heap, size, reverse ? -32 : 32);
+  SetIrqDisableBit(interrupts);
   return result;
 }

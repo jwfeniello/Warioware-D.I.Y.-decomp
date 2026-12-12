@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetupMenuSpriteTilemap ov004_021e5fcc_usa_global_method
+#define LoadTwoResources target_0200136c_a1
+#define SetupSpriteWithResource target_02007a40_a5
+#define GetSpriteShapeSizeIndex target_02007eb0_a1
+#define ReplaceTransferPromptIfFlagged target_021ee398
+#define FillTileGrid target_020095d4_a2
+#define LoadScreenTilemap target_02009380_a4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -53,29 +62,29 @@ typedef int code(...);
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern "C" s32 target_0200136c_a1(s32);
-extern "C" s32 target_02007a40_a5(s32, s32, s32, s32, s32);
-extern "C" s32 target_02007eb0_a1(s32);
+extern "C" s32 LoadTwoResources(s32);
+extern "C" s32 SetupSpriteWithResource(s32, s32, s32, s32, s32);
+extern "C" s32 GetSpriteShapeSizeIndex(s32);
 extern "C" u8 target_021a0a6c[];
-extern "C" u8 target_021ee398[];
+extern "C" u8 ReplaceTransferPromptIfFlagged[];
 extern "C" u8 target_021f0db8[];
-extern "C" void target_02009380_a4(void *, M2C_UNK *, s32, s32);
-extern "C" void target_020095d4_a2(void *, s32);
+extern "C" void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
+extern "C" void FillTileGrid(void *, s32);
 
 struct Object_021a0b34 {
     void method_02009380(s32, s32, s32);
 };
 extern "C" Object_021a0b34 target_021a0b34;
-extern "C" void ov004_021e5fcc_usa_global_method(void *arg0,short arg1,uchar arg2)
+extern "C" void SetupMenuSpriteTilemap(void *arg0,short arg1,uchar arg2)
 
 {
   int iVar1;
   
-  target_0200136c_a1(((u32)target_021f0db8));
-  iVar1 = target_02007eb0_a1(0x24);
-  target_02007a40_a5(iVar1 * 0xc + ((u32)target_021a0a6c),0x160,(int)((u8 *)arg0) + 0x3154,(uint)arg2 << 5,0x20);
-  target_021a0b34.method_02009380((s32)(*(int **)(arg1 * 0x14 + ((u32)target_021ee398) + (uint)arg2 * 4)), (s32)(0), (s32)(0));
-  target_020095d4_a2((void *)((u32)(&target_021a0b34)),0xb);
+  LoadTwoResources(((u32)target_021f0db8));
+  iVar1 = GetSpriteShapeSizeIndex(0x24);
+  SetupSpriteWithResource(iVar1 * 0xc + ((u32)target_021a0a6c),0x160,(int)((u8 *)arg0) + 0x3154,(uint)arg2 << 5,0x20);
+  target_021a0b34.method_02009380((s32)(*(int **)(arg1 * 0x14 + ((u32)ReplaceTransferPromptIfFlagged) + (uint)arg2 * 4)), (s32)(0), (s32)(0));
+  FillTileGrid((void *)((u32)(&target_021a0b34)),0xb);
   return;
 }
 

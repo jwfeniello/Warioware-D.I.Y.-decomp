@@ -1,20 +1,34 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateBackgroundConnectionState main_02021090_usa_scene_event
+#define ProcessFriendsMatch target_0221735c
+#define StartPendingConnectionOp target_02023ab0
+#define UpdatePendingOperation target_02025334
+#define UpdateBackgroundOperation target_02025da4
+#define UpdateStateBusyFlag target_020262cc
+#define MemClearWrapper target_02020b8c
+#define CancelPendingConnectionOp target_02023970
+#define QueueStateTransition target_02023130
+#define RunQueuedStateTransitions target_02023280
+#define IsTransferIdleState target_02022f04
+#define GetLastConnectionState target_0202324c
+/* NAMES END */
 typedef unsigned char u8;struct Receiver {};typedef void (Receiver::*Action)();
-extern "C" void target_02215f40(),target_0221735c(),target_02023ab0(void*),target_02025334(void*),target_02025da4(void*),target_020262cc(void*),target_02020b8c(int),target_02023970(void*),target_02023130(void*,int),target_02023280(void*);extern "C" int target_022163ac(),target_02022f04(void*),target_0202324c(void*);
-extern "C" void main_02021090_usa_scene_event(u8 *self){
+extern "C" void target_02215f40(),ProcessFriendsMatch(),StartPendingConnectionOp(void*),UpdatePendingOperation(void*),UpdateBackgroundOperation(void*),UpdateStateBusyFlag(void*),MemClearWrapper(int),CancelPendingConnectionOp(void*),QueueStateTransition(void*,int),RunQueuedStateTransitions(void*);extern "C" int target_022163ac(),IsTransferIdleState(void*),GetLastConnectionState(void*);
+extern "C" void UpdateBackgroundConnectionState(u8 *self){
  if(self[0xf66])target_02215f40();
- if(self[0xf68])target_0221735c();
- target_02023ab0(self);
+ if(self[0xf68])ProcessFriendsMatch();
+ StartPendingConnectionOp(self);
  *(int *)(self+4)=0;
  if(self[0xf67]){switch(target_022163ac()){
  case 1:*(int *)(self+4)=1;break;case 2:*(int *)(self+4)=2;break;case 3:*(int *)(self+4)=3;break;default:*(int *)(self+4)=0;}}
  if(*(int *)(self+0xf84)==3 || *(int *)(self+0xf84)==5)return;
- target_02025334(self);target_02025da4(self);
+ UpdatePendingOperation(self);UpdateBackgroundOperation(self);
  if(*(Action *)(self+0xf78)) (((Receiver *)self)->*(*(Action *)(self+0xf78)))();
- target_020262cc(self);
+ UpdateStateBusyFlag(self);
  if(self[0xf64]){
- if(target_02022f04(self))target_02020b8c(0x3c8);
- if(self[0xf8e] && *(int *)(self+0xf84))target_02023970(self);
- else if(target_0202324c(self))target_02023130(self,0);
+ if(IsTransferIdleState(self))MemClearWrapper(0x3c8);
+ if(self[0xf8e] && *(int *)(self+0xf84))CancelPendingConnectionOp(self);
+ else if(GetLastConnectionState(self))QueueStateTransition(self,0);
  }
- if(!self[0xf8e] || !*(int *)(self+0xf84))target_02023280(self);
+ if(!self[0xf8e] || !*(int *)(self+0xf84))RunQueuedStateTransitions(self);
 }

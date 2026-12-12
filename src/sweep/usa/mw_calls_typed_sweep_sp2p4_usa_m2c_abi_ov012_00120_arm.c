@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PickRandomSceneVariant_021e9da8 ov012_021e9da8_usa_m2c_abi_sweep_sp2p4_natural
+#define NextMicrogameRandomValue target_01ff8024
+#define RuntimeU32Div target_020b4174
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,16 +35,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_020b4174();
+M2C_UNK RuntimeU32Div();
 extern M2C_UNK target_01ffe200;
 extern M2C_UNK target_021a2cd4;
 extern u64 target_020b4174_pair();
-s32 target_01ff8024();
+s32 NextMicrogameRandomValue();
 
-s32 ov012_021e9da8_usa_m2c_abi_sweep_sp2p4_natural(void) {
+s32 PickRandomSceneVariant_021e9da8(void) {
     if ((u32) M2C_FIELD(&target_021a2cd4, u32 *, 0x18) <= 0x1A5E0U) {
         return 0;
     }
-    return SECOND_REG(target_020b4174_pair(target_01ff8024(&target_01ffe200), 3)) + 5;
+    return SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(&target_01ffe200), 3)) + 5;
 }
 

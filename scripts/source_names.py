@@ -1,0 +1,181 @@
+"""Readable names for decompiled sources.
+
+Generated sources call other functions through link names such as
+`target_0208b098_a5` (the address, plus an arity suffix that steers the
+compiler) and define themselves under names such as `main_02037ebc_usa_ast`.
+The verification and port tools resolve those link names, so they stay in
+the compiled program.  This script puts the names from the symbol files
+(config/usa/arm9/**/symbols.txt) into the source text instead, and records
+the link name of each in one block at the top of the file:
+
+    /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+    #define DrawPromptWindowText main_02037ebc_usa_ast
+    #define ConstructTextBox target_0208b098_a5
+    /* NAMES END */
+
+The preprocessor turns the names back into link names, so the compiled bytes
+do not change.  Tools that read source text instead of compiling it call
+`link_view()` to get the original text back.
+
+    python scripts/source_names.py apply [--module ov018] [--dry-run] [paths...]
+    python scripts/source_names.py check [paths...]   # link_view round trip
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BEGIN = "/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */"
+END = "/* NAMES END */"
+BLOCK = re.compile(re.escape(BEGIN) + r"\n(.*?)" + re.escape(END) + r"\n", re.S)
+DEFINE = re.compile(r"#define (\w+) (\w+)")
+
+KEYWORDS = set("""auto break case char const continue default do double else enum extern float for goto if
+inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void
+volatile while asm bool catch class delete false friend mutable namespace new operator private protected public
+template this throw true try typename using virtual main""".split())
+
+
+def link_view(text):
+    """Source text with readable names replaced by their link names (block removed)."""
+    m = BLOCK.search(text)
+    if not m:
+        return text
+    names = dict(DEFINE.findall(m.group(1)))
+    text = text[:m.start()] + text[m.end():]
+    if not names:
+        return text
+    pattern = re.compile(r"\b(" + "|".join(map(re.escape, sorted(names, key=len, reverse=True))) + r")\b")
+    return pattern.sub(lambda n: names[n.group(1)], text)
+
+
+def load_symbols(region="usa"):
+    """{module: {address: name}} for every function in the symbol files."""
+    base = ROOT / "config" / region / "arm9"
+    files = {"main": base / "symbols.txt", "itcm": base / "itcm" / "symbols.txt"}
+    for d in sorted((base / "overlays").glob("ov*")):
+        files[d.name] = d / "symbols.txt"
+    table = {}
+    for module, path in files.items():
+        names = table.setdefault(module, {})
+        for line in path.read_text().splitlines():
+            m = re.match(r"(\S+) kind:function\(\w+,size=0x[0-9a-f]+\) addr:0x([0-9a-f]+)", line)
+            if m:
+                names[int(m.group(2), 16)] = m.group(1)
+    return table
+
+
+def is_placeholder(name):
+    return re.match(r"(func|target|data|FUN|sub)_", name) or re.search(r"_usa_", name)
+
+
+def resolve(table, module, address):
+    """Name of the function at address as seen from module, or None if unknown or ambiguous."""
+    address &= ~1
+    for m in ("main", "itcm", module):
+        if address in table.get(m, {}):
+            return table[m][address]
+    found = [names[address] for m, names in table.items() if m.startswith("ov") and address in names]
+    return found[0] if len(found) == 1 else None
+
+
+def apply(text, table):
+    """Return (new text, number of names) for one source, or (text, 0) if nothing applies."""
+    if BEGIN in text:
+        text = link_view(text)
+    impls = re.findall(r"\b((main|itcm|ov\d{3})_([0-9a-f]{8})_usa_\w+)\s*\(", text)
+    modules = {m for _, m, _ in impls}
+    if len(modules) != 1:
+        return text, 0
+    module = modules.pop()
+    tokens = set(re.findall(r"\b\w+\b", text))
+    chosen = {}    # readable -> link
+    by_address = {}  # address -> readable
+
+    def take(link, address):
+        name = resolve(table, module, address)
+        if (not name or is_placeholder(name) or name in tokens or name in KEYWORDS
+                or not re.fullmatch(r"[A-Za-z_]\w*", name)):
+            return
+        if name in chosen or address in by_address:
+            return
+        chosen[name] = link
+        by_address[address] = name
+
+    for impl, _, addr in dict.fromkeys(impls):
+        take(impl, int(addr, 16))
+    # The most used variant of each target gets the name; others keep the link name.
+    counts = {}
+    for link, addr in re.findall(r"\b(target_([0-9a-f]{8})(?:_a\d+)?)\b", text):
+        counts[(link, addr)] = counts.get((link, addr), 0) + 1
+    for (link, addr), _ in sorted(counts.items(), key=lambda kv: -kv[1]):
+        take(link, int(addr, 16))
+    if not chosen:
+        return text, 0
+    links = {v: k for k, v in chosen.items()}
+    pattern = re.compile(r"\b(" + "|".join(map(re.escape, sorted(links, key=len, reverse=True))) + r")\b")
+    body = pattern.sub(lambda n: links[n.group(1)], text)
+    # Struct tags derived from a callee (Data_func_<addr>_argN) take its name too.
+    def tag(m):
+        name = by_address.get(int(m.group(1), 16))
+        new = f"Data_{name}_{m.group(2)}" if name else None
+        return new if new and new not in tokens else m.group(0)
+    body = re.sub(r"\bData_func_([0-9a-f]{8})_(\w+?)\b", tag, body)
+    block = BEGIN + "\n" + "".join(f"#define {k} {v}\n" for k, v in chosen.items()) + END + "\n"
+    # A byte order mark stays first; the block goes after the leading comment
+    # line, if any, before any code.
+    bom = "﻿" if body.startswith("﻿") else ""
+    body = body[len(bom):]
+    first, sep, rest = body.partition("\n")
+    if first.startswith("/*") and first.rstrip().endswith("*/"):
+        return bom + first + sep + block + rest, len(chosen)
+    return bom + block + body, len(chosen)
+
+
+def candidates(paths, module):
+    if paths:
+        return [Path(p) for p in paths]
+    out = []
+    for p in sorted((ROOT / "src").rglob("*")):
+        if p.suffix not in (".c", ".cpp") or "_usa_" not in p.name or p.parts[-3:-1] == ("asm", "usa"):
+            continue
+        if module and f"_{module}_" not in p.name:
+            continue
+        out.append(p)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("command", choices=["apply", "check"])
+    ap.add_argument("--module")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("paths", nargs="*")
+    args = ap.parse_args()
+    files = candidates(args.paths, args.module)
+    if args.command == "check":
+        bad = 0
+        for p in files:
+            text = p.read_text(errors="replace")
+            if BEGIN in text and BLOCK.search(text) is None:
+                print("malformed block:", p)
+                bad += 1
+        print(f"{len(files)} files checked, {bad} malformed")
+        sys.exit(1 if bad else 0)
+    table = load_symbols()
+    changed = total = 0
+    for p in files:
+        raw = p.read_bytes()
+        text = raw.decode("utf-8", errors="surrogateescape").replace("\r\n", "\n")
+        new, n = apply(text, table)
+        if n and new != text:
+            changed += 1
+            total += n
+            if not args.dry_run:
+                p.write_bytes(new.encode("utf-8", errors="surrogateescape"))
+    print(f"{changed} of {len(files)} files renamed, {total} names")
+
+
+if __name__ == "__main__":
+    main()

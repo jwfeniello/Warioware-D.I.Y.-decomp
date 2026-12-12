@@ -1,4 +1,76 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define SetupSpriteWithResource target_02007a40
+#define SetControlVisibility target_0200ea20
+#define _s32_div_f target_020b3f68
+#define WakeThreadLocked target_020934dc
+#define CopyTilesWithDefault target_01ff87cc
+#define ApplySpriteIfEnabled target_02005b84
+#define SetSceneLayerParams target_02008ddc
+#define FillTilemapRange target_02008e20
+#define LoadTileResourceAt target_02008fac
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define OS_CreateThread target_02093140
+#define WakeThreadIfNotDone target_020933e0
+#define OS_IsThreadTerminated target_02093410
+#define HasCurrentRoundEntryValue target_021e1980
+#define GetSceneRoundValue target_021e4c80
+#define GetMenuEntryStatus target_0202a48c
+#define CallChildVirtual24 target_01ffae74
+#define PlaySoundEffectAlt target_02005bb0
+#define ReloadSlotSound target_02006014
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetMenuEntryStatus target_0202a478
+#define SetDailyRecordEntry target_0202a688
+#define ProcessField116C target_020343f4
+#define LoadSceneGraphicsData target_02034408
+#define SetSceneTrackPitch target_021e41c4
+#define LoadRoundSceneData target_021e490c
+#define CallWithStoredByte_021e7a94 target_021e7a94
+#define IsMicrogameTimeUp target_01ffd2b8
+#define IsSequenceBeatMinus13 target_01ffdd64
+#define IsSequenceBeatMinus9 target_01ffddbc
+#define IsSequenceBeatMinus5 target_01ffde14
+#define LoadSoundDataWhenIdle target_02005fb0
+#define LinearInterpolate target_0200c4b8
+#define ReadSceneScrollInput target_021e4870
+#define IsSpecialRoundMode target_021e4d1c
+#define ShouldFinishRound target_021e4fc8
+#define GetMessageString target_0200c3cc
+#define CopyBufferRange target_01ff87e8
+#define UpdateMicrogameInputAndSimulation target_01ffae8c
+#define SetSceneDirtyFlag target_020022b0
+#define FreeHeapLocked target_0200274c
+#define PlaySoundEffect target_02005ba4
+#define LoadPaletteResourceAt target_02007a24
+#define ScalePaletteColors target_02007d10
+#define LoadObjPaletteSlot target_020086c4
+#define SetupBgWithResource target_02008fc8
+#define SetWidgetSpritePriority target_0200a90c
+#define UpdateAnimationTimer target_0200d814
+#define RestartControlAnimation target_0200f274
+#define AttachSpriteWidgetToVector target_020114b0
+#define SetWidgetListVisibility target_020116a4
+#define SetSpriteAnimParams target_020118bc
+#define ShowControlWithParams target_02012198
+#define BuildTextGlyphs target_020123a0
+#define CommitSaveWithWorkerSync target_0202c25c
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ReleaseHandle_0208c230 target_0208c230
+#define sprintf target_020ab084
+#define MemClear target_020b68d0
+#define SetSceneTimerFields target_021e089c
+#define ResetScenePosition target_021e32a8
+#define SetupSceneObjects target_021e32fc
+#define StartSceneRound target_021e3cc0
+#define ResetNextScenePosition target_021e3fbc
+#define ResetConditionalScenePosition target_021e4034
+#define UpdatePaletteCycleAnimation target_021e45ac
+#define InsertRoundScore target_021e4794
+#define ResetRecordBuffer_021e4e04 target_021e4e04
+#define SelectNextRoundEntry target_021e4e28
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -55,82 +127,82 @@ extern s32 target_021a2760;
 extern s32 target_021a2c44;
 extern s32 target_021a2d24;
 extern s32 target_021e790c;
-extern s32 target_021e7a94;
+extern s32 CallWithStoredByte_021e7a94;
 extern s32 target_021e8074;
 extern u32 target_021a2c38;
 extern u32 target_021a2c78;
 extern u32 target_021a2c80;
 extern "C" u64 target_020b3f68_pair(...);
 extern void *target_021a2c6c;
-extern "C" s32 target_01ffd2b8(...);
-extern "C" s32 target_01ffdd64(...);
-extern "C" s32 target_01ffddbc(...);
-extern "C" s32 target_01ffde14(...);
-extern "C" s32 target_02005fb0(...);
-extern "C" s32 target_02007eb0(...);
-extern "C" s32 target_0200c4b8(...);
-extern "C" s32 target_02093140(...);
-extern "C" s32 target_020933e0(...);
-extern "C" s32 target_02093410(...);
-extern "C" s32 target_020934dc(...);
-extern "C" s32 target_020b3f68(...);
-extern "C" s32 target_021e1980(...);
-extern "C" s32 target_021e4870(...);
-extern "C" s32 target_021e4c80(...);
-extern "C" s32 target_021e4d1c(...);
-extern "C" s32 target_021e4fc8(...);
-extern "C" s8 * target_0200c3cc(...);
-extern "C" u8 target_0202a48c(...);
-extern "C" void target_01ff87cc(...);
-extern "C" void target_01ff87e8(...);
-extern "C" void target_01ffae74(...);
-extern "C" void target_01ffae8c(...);
-extern "C" void target_020022b0(...);
-extern "C" void target_0200274c(...);
-extern "C" void target_02005b84(...);
-extern "C" void target_02005ba4(...);
-extern "C" void target_02005bb0(...);
-extern "C" void target_02006014(...);
-extern "C" void target_02007a24(...);
-extern "C" void target_02007a40(...);
-extern "C" void target_02007d10(...);
-extern "C" void target_020086c4(...);
-extern "C" void target_02008ddc(...);
-extern "C" void target_02008e20(...);
-extern "C" void target_02008fac(...);
-extern "C" void target_02008fc8(...);
-extern "C" void target_0200a90c(...);
-extern "C" void target_0200aa2c(...);
-extern "C" void target_0200d814(...);
-extern "C" void target_0200ea20(...);
-extern "C" void target_0200f274(...);
-extern "C" void target_02010eb0(...);
-extern "C" void target_020114b0(...);
-extern "C" void target_020116a4(...);
-extern "C" void target_020118bc(...);
-extern "C" void target_02012198(...);
-extern "C" void target_020123a0(...);
-extern "C" void target_0202a478(...);
-extern "C" void target_0202a688(...);
-extern "C" void target_0202c25c(...);
-extern "C" void target_020343f4(...);
-extern "C" void target_02034408(...);
-extern "C" void target_02037bd4(...);
-extern "C" void target_0208c230(...);
-extern "C" void target_020ab084(...);
-extern "C" void target_020b68d0(...);
-extern "C" void target_021e089c(...);
-extern "C" void target_021e32a8(...);
-extern "C" void target_021e32fc(...);
-extern "C" void target_021e3cc0(...);
-extern "C" void target_021e3fbc(...);
-extern "C" void target_021e4034(...);
-extern "C" void target_021e41c4(...);
-extern "C" void target_021e45ac(...);
-extern "C" void target_021e4794(...);
-extern "C" void target_021e490c(...);
-extern "C" void target_021e4e04(...);
-extern "C" void target_021e4e28(...);
+extern "C" s32 IsMicrogameTimeUp(...);
+extern "C" s32 IsSequenceBeatMinus13(...);
+extern "C" s32 IsSequenceBeatMinus9(...);
+extern "C" s32 IsSequenceBeatMinus5(...);
+extern "C" s32 LoadSoundDataWhenIdle(...);
+extern "C" s32 GetSpriteShapeSizeIndex(...);
+extern "C" s32 LinearInterpolate(...);
+extern "C" s32 OS_CreateThread(...);
+extern "C" s32 WakeThreadIfNotDone(...);
+extern "C" s32 OS_IsThreadTerminated(...);
+extern "C" s32 WakeThreadLocked(...);
+extern "C" s32 _s32_div_f(...);
+extern "C" s32 HasCurrentRoundEntryValue(...);
+extern "C" s32 ReadSceneScrollInput(...);
+extern "C" s32 GetSceneRoundValue(...);
+extern "C" s32 IsSpecialRoundMode(...);
+extern "C" s32 ShouldFinishRound(...);
+extern "C" s8 * GetMessageString(...);
+extern "C" u8 GetMenuEntryStatus(...);
+extern "C" void CopyTilesWithDefault(...);
+extern "C" void CopyBufferRange(...);
+extern "C" void CallChildVirtual24(...);
+extern "C" void UpdateMicrogameInputAndSimulation(...);
+extern "C" void SetSceneDirtyFlag(...);
+extern "C" void FreeHeapLocked(...);
+extern "C" void ApplySpriteIfEnabled(...);
+extern "C" void PlaySoundEffect(...);
+extern "C" void PlaySoundEffectAlt(...);
+extern "C" void ReloadSlotSound(...);
+extern "C" void LoadPaletteResourceAt(...);
+extern "C" void SetupSpriteWithResource(...);
+extern "C" void ScalePaletteColors(...);
+extern "C" void LoadObjPaletteSlot(...);
+extern "C" void SetSceneLayerParams(...);
+extern "C" void FillTilemapRange(...);
+extern "C" void LoadTileResourceAt(...);
+extern "C" void SetupBgWithResource(...);
+extern "C" void SetWidgetSpritePriority(...);
+extern "C" void SetSpriteAnimationIndex(...);
+extern "C" void UpdateAnimationTimer(...);
+extern "C" void SetControlVisibility(...);
+extern "C" void RestartControlAnimation(...);
+extern "C" void AttachChildToVector_02010eb0(...);
+extern "C" void AttachSpriteWidgetToVector(...);
+extern "C" void SetWidgetListVisibility(...);
+extern "C" void SetSpriteAnimParams(...);
+extern "C" void ShowControlWithParams(...);
+extern "C" void BuildTextGlyphs(...);
+extern "C" void SetMenuEntryStatus(...);
+extern "C" void SetDailyRecordEntry(...);
+extern "C" void CommitSaveWithWorkerSync(...);
+extern "C" void ProcessField116C(...);
+extern "C" void LoadSceneGraphicsData(...);
+extern "C" void ActivateButtonAndPlaySound(...);
+extern "C" void ReleaseHandle_0208c230(...);
+extern "C" void sprintf(...);
+extern "C" void MemClear(...);
+extern "C" void SetSceneTimerFields(...);
+extern "C" void ResetScenePosition(...);
+extern "C" void SetupSceneObjects(...);
+extern "C" void StartSceneRound(...);
+extern "C" void ResetNextScenePosition(...);
+extern "C" void ResetConditionalScenePosition(...);
+extern "C" void SetSceneTrackPitch(...);
+extern "C" void UpdatePaletteCycleAnimation(...);
+extern "C" void InsertRoundScore(...);
+extern "C" void LoadRoundSceneData(...);
+extern "C" void ResetRecordBuffer_021e4e04(...);
+extern "C" void SelectNextRoundEntry(...);
 
 
 struct MethodTable50 {
@@ -425,8 +497,8 @@ extern "C" void ov020_021e11f0_usa_embedded_dispatch(void *arg0) {
         return;
     }
     M2C_FIELD(arg0, s32 *, 0x411E8) = (s32) M2C_FIELD(arg0, s32 *, 0x411E4);
-    M2C_FIELD(arg0, s32 *, 0x411E4) = (s32) (M2C_FIELD(arg0, s32 *, 0x411E4) + target_020b3f68(target_020c0b70 << 0xC, 0x78));
-    if ((target_021a2c38 == 1) && (target_021e1980(&target_020c97d8) != 0)) {
+    M2C_FIELD(arg0, s32 *, 0x411E4) = (s32) (M2C_FIELD(arg0, s32 *, 0x411E4) + _s32_div_f(target_020c0b70 << 0xC, 0x78));
+    if ((target_021a2c38 == 1) && (HasCurrentRoundEntryValue(&target_020c97d8) != 0)) {
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x411E8);
         if (temp_r0 < 0xF000) {
             M2C_FIELD(arg0, s32 *, 0x411E4) = 0xF000;
@@ -436,17 +508,17 @@ extern "C" void ov020_021e11f0_usa_embedded_dispatch(void *arg0) {
             M2C_FIELD(arg0, s32 *, 0x411E4) = 0x69000;
         } else {
             M2C_FIELD(arg0, s32 *, 0x411E4) = 0x78000;
-            target_02005bb0(((u8 *)arg0) + 0x411C8, 0);
+            PlaySoundEffectAlt(((u8 *)arg0) + 0x411C8, 0);
         }
     }
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x411E4);
     ((MethodTable48 *)(arg0))->invoke(temp_r4);
-    if (target_021e4c80() != 0) {
+    if (GetSceneRoundValue() != 0) {
         var_r8 = 0;
         do {
             temp_r1 = (((s32) (temp_r4 + ((u32) (temp_r4 >> 0xB) >> 0x14)) >> 0xC) - 0x1E) - (var_r8 * 0xA);
             temp_r2 = var_r8 * 0x174;
-            temp_r1_2 = target_020b3f68(temp_r1 * temp_r1, 0xA) + 0x38;
+            temp_r1_2 = _s32_div_f(temp_r1 * temp_r1, 0xA) + 0x38;
             temp_r0_2 = ((u8 *)arg0) + 0xBE04 + temp_r2;
             temp_ip = M2C_FIELD(temp_r0_2, u8 *, 0x40);
             if (temp_r1_2 <= 0x6E) {
@@ -490,26 +562,26 @@ extern "C" void ov020_021e11f0_usa_embedded_dispatch(void *arg0) {
             break;
         }
         if ((target_021a2c38 == 2) && (target_021a2c78 == 1)) {
-            target_02006014(&target_020ca010, (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, s32 *, 0x4120C), 0xD)) & 1) + 1);
+            ReloadSlotSound(&target_020ca010, (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, s32 *, 0x4120C), 0xD)) & 1) + 1);
         }
         outgoing_0 = 0x1000;
         outgoing_4 = 0x12;
-        target_02093140(((u8 *)arg0) + 0x4122C, (s32 *) target_021e490c, (s32) arg0, ((u8 *)arg0) + 0x422EC, outgoing_0, outgoing_4);
-        target_020934dc(((u8 *)arg0) + 0x4122C);
+        OS_CreateThread(((u8 *)arg0) + 0x4122C, (s32 *) LoadRoundSceneData, (s32) arg0, ((u8 *)arg0) + 0x422EC, outgoing_0, outgoing_4);
+        WakeThreadLocked(((u8 *)arg0) + 0x4122C);
     } else if (((temp_r1_3 >= 0x3C000) || ((s32) M2C_FIELD(arg0, s32 *, 0x411E4) < 0x3C000)) && (temp_r1_3 < 0x69000) && ((s32) M2C_FIELD(arg0, s32 *, 0x411E4) >= 0x69000)) {
-        if (target_02093410(((u8 *)arg0) + 0x4122C) == 0) {
-            target_020934dc(((u8 *)arg0) + 0x4122C);
-            target_020933e0(((u8 *)arg0) + 0x4122C);
+        if (OS_IsThreadTerminated(((u8 *)arg0) + 0x4122C) == 0) {
+            WakeThreadLocked(((u8 *)arg0) + 0x4122C);
+            WakeThreadIfNotDone(((u8 *)arg0) + 0x4122C);
         }
-        target_02010eb0(((u8 *)arg0) + 0x2704, ((u8 *)arg0) + 0xC9A4);
-        target_02010eb0(((u8 *)arg0) + 0x2704, ((u8 *)arg0) + 0xCA80);
-        target_020343f4(((u8 *)arg0) + 0x3F824);
-        target_02034408(((u8 *)arg0) + 0x3F824, 0x18);
+        AttachChildToVector_02010eb0(((u8 *)arg0) + 0x2704, ((u8 *)arg0) + 0xC9A4);
+        AttachChildToVector_02010eb0(((u8 *)arg0) + 0x2704, ((u8 *)arg0) + 0xCA80);
+        ProcessField116C(((u8 *)arg0) + 0x3F824);
+        LoadSceneGraphicsData(((u8 *)arg0) + 0x3F824, 0x18);
     }
     if ((s32) M2C_FIELD(arg0, s32 *, 0x411E4) >= 0x78000) {
         var_r7 = 0;
         do {
-            target_0200ea20((void *) ((var_r7 * 0x174) + (s32) (((u8 *)arg0) + 0xBE04)), 0);
+            SetControlVisibility((void *) ((var_r7 * 0x174) + (s32) (((u8 *)arg0) + 0xBE04)), 0);
             var_r7 += 1;
         } while (var_r7 < 8);
         M2C_FIELD(arg0, s8 *, 0xD665) = 0;
@@ -518,21 +590,21 @@ extern "C" void ov020_021e11f0_usa_embedded_dispatch(void *arg0) {
         } else {
             var_r1 = 1;
         }
-        target_0200aa2c(((u8 *)arg0) + 0x28A4, var_r1);
-        M2C_FIELD(arg0, s32 *, 0x28D8) = target_020b3f68(target_020c0b70 << 0xC, 0x78);
+        SetSpriteAnimationIndex(((u8 *)arg0) + 0x28A4, var_r1);
+        M2C_FIELD(arg0, s32 *, 0x28D8) = _s32_div_f(target_020c0b70 << 0xC, 0x78);
         if (M2C_FIELD(arg0, u8 *, 0xD664) == 0) {
             var_r1_2 = 1;
         } else {
             var_r1_2 = 0;
         }
-        target_0200ea20(((u8 *)arg0) + 0x27DC, var_r1_2);
+        SetControlVisibility(((u8 *)arg0) + 0x27DC, var_r1_2);
         temp_r3 = M2C_FIELD(&target_021e77e0, s32 *, 0x4C) - 0x70;
         M2C_FIELD(arg0, s32 *, 0x2760) = (s32) M2C_FIELD(&target_021e77e0, s32 *, 0x48);
         outgoing_8 = M2C_FIELD(&target_021e77e0, s32 *, 0x48);
         outgoing_c = temp_r3;
         M2C_FIELD(arg0, s32 *, 0x2764) = temp_r3;
-        target_0200ea20(((u8 *)arg0) + 0xC9A4, 1, outgoing_8, outgoing_c);
-        target_0200ea20(((u8 *)arg0) + 0xCA80, 1);
+        SetControlVisibility(((u8 *)arg0) + 0xC9A4, 1, outgoing_8, outgoing_c);
+        SetControlVisibility(((u8 *)arg0) + 0xCA80, 1);
         M2C_FIELD(&target_020c94f4, s32 *, 0x60) = 6;
         M2C_FIELD(&target_020c94f4, s32 *, 0x188) = 6;
         M2C_FIELD(&target_020c94f4, s32 *, 0x64) = 2;
@@ -547,47 +619,47 @@ extern "C" void ov020_021e11f0_usa_embedded_dispatch(void *arg0) {
         M2C_FIELD(&target_020c94f4, s32 *, 0x138) = temp_r5;
         M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (temp_r4_2 | 1);
         M2C_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) (temp_r5 | 1);
-        target_01ff87cc(((u8 *)arg0) + 0x2508, 0x14, 0);
-        target_01ff87cc(((u8 *)arg0) + 0x2530, 0x24, 0);
-        target_02008fac(&target_021a0ad0, 0, ((u8 *)arg0) + 0x25F0);
-        target_02008fac(&target_021a0b20, 0, ((u8 *)arg0) + 0x2604);
-        target_02008ddc(&target_021a0b0c, 1, 0);
-        target_02008ddc(&target_021a0b5c, 1, 0);
-        target_02008e20(&target_021a0b0c, 0U);
-        target_02008e20(&target_021a0b5c, 0U);
-        target_01ffae74(((u8 *)arg0) + 0xD640);
+        CopyTilesWithDefault(((u8 *)arg0) + 0x2508, 0x14, 0);
+        CopyTilesWithDefault(((u8 *)arg0) + 0x2530, 0x24, 0);
+        LoadTileResourceAt(&target_021a0ad0, 0, ((u8 *)arg0) + 0x25F0);
+        LoadTileResourceAt(&target_021a0b20, 0, ((u8 *)arg0) + 0x2604);
+        SetSceneLayerParams(&target_021a0b0c, 1, 0);
+        SetSceneLayerParams(&target_021a0b5c, 1, 0);
+        FillTilemapRange(&target_021a0b0c, 0U);
+        FillTilemapRange(&target_021a0b5c, 0U);
+        CallChildVirtual24(((u8 *)arg0) + 0xD640);
         temp_r4_3 = M2C_FIELD(target_021a2c54, u8 *, 0xA8);
         temp_r5_2 = M2C_FIELD(target_021a2c54, u8 *, 0xA9);
-        temp_r0_3 = target_02007eb0(0x14);
+        temp_r0_3 = GetSpriteShapeSizeIndex(0x14);
         outgoing_0 = 0x12;
-        target_02007a40((void *) ((0xC * temp_r0_3) + (s32) &target_021a0a6c), 0x180, ((u8 *)arg0) + 0x25C0, temp_r5_2 << 5, outgoing_0);
-        temp_r0_4 = target_02007eb0(0x14);
+        SetupSpriteWithResource((void *) ((0xC * temp_r0_3) + (s32) &target_021a0a6c), 0x180, ((u8 *)arg0) + 0x25C0, temp_r5_2 << 5, outgoing_0);
+        temp_r0_4 = GetSpriteShapeSizeIndex(0x14);
         outgoing_0 = 0xE;
         temp_r5_3 = temp_r4_3 * 0x10;
-        target_02007a40((void *) ((0xC * temp_r0_4) + (s32) &target_021a0a6c), 0x192, ((u8 *)arg0) + 0x25C0, (temp_r5_3 + 9) * 2, outgoing_0);
-        temp_r0_5 = target_02007eb0(0x24);
+        SetupSpriteWithResource((void *) ((0xC * temp_r0_4) + (s32) &target_021a0a6c), 0x192, ((u8 *)arg0) + 0x25C0, (temp_r5_3 + 9) * 2, outgoing_0);
+        temp_r0_5 = GetSpriteShapeSizeIndex(0x24);
         outgoing_0 = 0x20;
-        target_02007a40((void *) ((0xC * temp_r0_5) + (s32) &target_021a0a6c), 0x180, ((u8 *)arg0) + 0x25CC, temp_r4_3 << 5, outgoing_0);
-        temp_r0_6 = target_02007eb0(0x28);
+        SetupSpriteWithResource((void *) ((0xC * temp_r0_5) + (s32) &target_021a0a6c), 0x180, ((u8 *)arg0) + 0x25CC, temp_r4_3 << 5, outgoing_0);
+        temp_r0_6 = GetSpriteShapeSizeIndex(0x28);
         outgoing_0 = 8;
-        target_02007a40((void *) ((0xC * temp_r0_6) + (s32) &target_021a0a6c), 0x1E2, ((u8 *)arg0) + 0x25D8, (temp_r5_3 + 1) * 2, outgoing_0);
+        SetupSpriteWithResource((void *) ((0xC * temp_r0_6) + (s32) &target_021a0a6c), 0x1E2, ((u8 *)arg0) + 0x25D8, (temp_r5_3 + 1) * 2, outgoing_0);
         M2C_FIELD(arg0, s8 *, 0x409A8) = 1;
         if ((target_021a2c38 == 2) && (target_021a2c78 == 1)) {
             temp_r4_4 = SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, s32 *, 0x4120C) - 1, 0xD)) * 4;
-            target_02005b84(((u8 *)arg0) + 0x411C8, temp_r4_4 + 0x182);
-            target_02005b84(((u8 *)arg0) + 0x411D0, temp_r4_4 + 0x20E);
-            target_021e41c4(arg0);
+            ApplySpriteIfEnabled(((u8 *)arg0) + 0x411C8, temp_r4_4 + 0x182);
+            ApplySpriteIfEnabled(((u8 *)arg0) + 0x411D0, temp_r4_4 + 0x20E);
+            SetSceneTrackPitch(arg0);
             if (M2C_FIELD(arg0, u8 *, 0xD664) == 0) {
                 M2C_FIELD(arg0, s8 *, 0x409A8) = 0;
             }
         }
         ((MethodTable50 *)(arg0))->invoke();
-        if ((M2C_FIELD(arg0, s32 *, 0x411B8) == 1) && (target_0202a48c(&target_021a2d24, 0, M2C_FIELD(arg0, s32 *, 0x411BC)) == 3)) {
-            target_0202a478(&target_021a2d24, 0, M2C_FIELD(arg0, s32 *, 0x411BC), 1);
+        if ((M2C_FIELD(arg0, s32 *, 0x411B8) == 1) && (GetMenuEntryStatus(&target_021a2d24, 0, M2C_FIELD(arg0, s32 *, 0x411BC)) == 3)) {
+            SetMenuEntryStatus(&target_021a2d24, 0, M2C_FIELD(arg0, s32 *, 0x411BC), 1);
             M2C_FIELD(&target_021cad24, s8 *, 0xB08) = 1;
             temp_r2_2 = M2C_FIELD(arg0, s32 *, 0x411BC);
             if (temp_r2_2 < 0x5A) {
-                target_0202a688(&target_021a2d24, 0, temp_r2_2, (s16) M2C_FIELD(&target_021a2d24, u16 *, 0x26));
+                SetDailyRecordEntry(&target_021a2d24, 0, temp_r2_2, (s16) M2C_FIELD(&target_021a2d24, u16 *, 0x26));
             }
         }
     }

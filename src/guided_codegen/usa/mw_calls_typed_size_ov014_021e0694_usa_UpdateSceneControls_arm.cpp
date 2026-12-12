@@ -1,16 +1,24 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSceneControls_021e0694 ov014_021e0694_usa_UpdateSceneControls
+#define SetControlVisibility target_0200ea20
+#define RestartControlAnimation target_0200f274
+#define DrawEditorPromptBackground target_02038ca0
+#define ActivateButtonAndPlaySound target_02037bd4
+#define GetMessageString target_0200c3cc
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern u8 target_021a2c28[];
 extern u8 target_021e2c00[];
-void target_0200ea20(u8 *, int);
-void target_0200f274(u8 *, int);
-void target_02038ca0(u8 *, u8 *, int);
+void SetControlVisibility(u8 *, int);
+void RestartControlAnimation(u8 *, int);
+void DrawEditorPromptBackground(u8 *, u8 *, int);
 }
-extern "C" void ov014_021e0694_usa_UpdateSceneControls(u8 *editor,
+extern "C" void UpdateSceneControls_021e0694(u8 *editor,
                                                        u8 *control) {
-  target_02037bd4(editor, control, 0, 1, 0);
+  ActivateButtonAndPlaySound(editor, control, 0, 1, 0);
   *(int *)(editor + 0x12964) = *(int *)(target_021a2c28);
-  target_0200f274(editor + 0x38, 8);
+  RestartControlAnimation(editor + 0x38, 8);
   {
     MemberCallbackRecord callback =
         *(MemberCallbackRecord *)(target_021e2c00 + 0x40);
@@ -18,8 +26,8 @@ extern "C" void ov014_021e0694_usa_UpdateSceneControls(u8 *editor,
     *(MemberCallbackRecord *)(editor + 0xec) = callback;
   }
   *(u8 *)(editor + 0x58) = (*(u8 *)(editor + 0x58) | 128);
-  target_0200ea20(editor + 0xc84, 1);
+  SetControlVisibility(editor + 0xc84, 1);
   *(u8 *)(editor + 0xcb0) = ((*(u8 *)(editor + 0xcb0) & ~1) | 1);
-  int result140 = target_0200c3cc(target_021a2760, 1703945);
-  target_02038ca0(editor, editor + 0x24d8, result140);
+  int result140 = GetMessageString(target_021a2760, 1703945);
+  DrawEditorPromptBackground(editor, editor + 0x24d8, result140);
 }

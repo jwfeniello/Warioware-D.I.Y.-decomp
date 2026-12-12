@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShutdownSceneResources_0204e794 main_0204e794_usa_cppvirtual
+#define FreeHeapLocked target_0200274c
+#define ReleaseTileBuffer target_02008dec
+#define DestroySceneWidgetResources target_02035ad4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -65,24 +71,24 @@ struct DispatchSlot9 {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" void target_0200274c(...);
-extern "C" void target_02008dec(...);
-extern "C" void target_02035ad4(...);
+extern "C" void FreeHeapLocked(...);
+extern "C" void ReleaseTileBuffer(...);
+extern "C" void DestroySceneWidgetResources(...);
 
-extern "C" void main_0204e794_usa_cppvirtual(undefined *arg0)
+extern "C" void ShutdownSceneResources_0204e794(undefined *arg0)
 
 {
-  target_02035ad4();
-  target_02008dec(arg0 + 0x24d8);
+  DestroySceneWidgetResources();
+  ReleaseTileBuffer(arg0 + 0x24d8);
   ((DispatchSlot9 *)((arg0 + 0x38)))->method_9();
   if (*(int *)(arg0 + 0x24c8) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x24c8) = 0;
   }
   if (*(int *)(arg0 + 0x24cc) == 0) {
     return;
   }
-  target_0200274c();
+  FreeHeapLocked();
   *(undefined4 *)(arg0 + 0x24cc) = 0;
   return;
 }

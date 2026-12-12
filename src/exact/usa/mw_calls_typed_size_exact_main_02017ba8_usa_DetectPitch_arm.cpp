@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DetectPitch main_02017ba8_usa_DetectPitch
+#define ResetPitchDetector target_02017b60
+#define MATH_FFT target_020a6680
+#define FX_Sqrt target_0208f6f8
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef long long s64;
@@ -17,19 +23,19 @@ struct PitchState {
   int ampThreshold;        // 0xfa0
 };
 
-extern "C" void target_02017b60(PitchState *, short *);
-extern "C" void target_020a6680(int (*)[2], int, PitchState *);
+extern "C" void ResetPitchDetector(PitchState *, short *);
+extern "C" void MATH_FFT(int (*)[2], int, PitchState *);
 // The sqrt helper pushes r3 only for stack alignment; the harness counts that as an input,
 // so the fourth argument passes the value retail leaves in r3 (the last |sample|).
-extern "C" int target_0208f6f8(int);
+extern "C" int FX_Sqrt(int);
 extern "C" u16 target_020b757c[];
 
-extern "C" void main_02017ba8_usa_DetectPitch(PitchState *st, short *samples) {
+extern "C" void DetectPitch(PitchState *st, short *samples) {
   int i;
   int v;
   int first = -1;
   int last = -1;
-  target_02017b60(st, samples);
+  ResetPitchDetector(st, samples);
   st->peak = 0;
   for (i = 0; i < 256; i++) {
     if (samples[i] < 0)
@@ -55,11 +61,11 @@ extern "C" void main_02017ba8_usa_DetectPitch(PitchState *st, short *samples) {
     (&st->fft[0][0])[i2] = (samples[k] * st->window[k]) / st->peak;
     (&st->fft[0][0])[i2 + 1] = 0;
   }
-  target_020a6680(st->fft, 8, st);
+  MATH_FFT(st->fft, 8, st);
   st->magnitude[0] = 0;
   for (i = 1; i < 128; i++) {
     int re = st->fft[i][0], im = st->fft[i][1];
-    st->magnitude[i] = target_0208f6f8(re * re + im * im);
+    st->magnitude[i] = FX_Sqrt(re * re + im * im);
   }
   int j;
   for (j = 3; j <= 0x7d; j++) {

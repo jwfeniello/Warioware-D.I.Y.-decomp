@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BeginPreviewIfReady_0203ef88 main_0203ef88_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define UpdatePreviewWorker target_0202c054
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -40,10 +44,10 @@ typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 extern s32 target_021a2d24;
 extern s32 target_021a5d24;
-s32 target_0202c054(void *, M2C_UNK *);
+s32 UpdatePreviewWorker(void *, M2C_UNK *);
 
-void main_0203ef88_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
-    if (target_0202c054(&target_021a2d24, &target_021a5d24) == 0) {
+void BeginPreviewIfReady_0203ef88(void *arg0) {
+    if (UpdatePreviewWorker(&target_021a2d24, &target_021a5d24) == 0) {
         return;
     }
     M2C_FIELD(arg0, Copy2 *, 0x8938) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);

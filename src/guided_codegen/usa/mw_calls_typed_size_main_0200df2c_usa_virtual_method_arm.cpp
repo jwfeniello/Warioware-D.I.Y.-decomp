@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceComponentTimeIfActive main_0200df2c_usa_virtual_method
+/* NAMES END */
 typedef unsigned char u8;
 struct Component {
   virtual void slot0();
@@ -15,7 +18,7 @@ struct Component {
   virtual void slot12();
   virtual void slot13(int);
 };
-extern "C" void main_0200df2c_usa_virtual_method(Component *obj, int arg1) {
+extern "C" void AdvanceComponentTimeIfActive(Component *obj, int arg1) {
   u8 *self = (u8 *)obj;
   if ((unsigned)(self[32] << 27) >> 31) {
     *(int *)(self + 12) += arg1;

@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectFirstSoundSetting ov018_021e73b8_usa_SelectFirstSoundSetting
+#define SetWidgetTextFromTable target_02037c78
+#define RefreshTrackVolumeSprite target_021eb2a8
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define PlaySoundEffect target_02005ba4
+#define ApplyTrackInstrumentToChannel target_021ebce4
+/* NAMES END */
 typedef unsigned char u8;
 struct Pattern {
   u8 notes[256], first[5], second[5], third[5], pad[5];
@@ -11,12 +19,12 @@ extern Song *target_021a2c50;
 extern int target_021a2bac, target_021a2c48;
 }
 extern "C" {
-void target_02037c78(u8 *, u8 *, int), target_021eb2a8(u8 *),
-    target_0200f084(u8 *, int, int, int, int), target_02005ba4(u8 *, int),
-    target_021ebce4(u8 *, int);
+void SetWidgetTextFromTable(u8 *, u8 *, int), RefreshTrackVolumeSprite(u8 *),
+    MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int), PlaySoundEffect(u8 *, int),
+    ApplyTrackInstrumentToChannel(u8 *, int);
 }
 
-extern "C" void ov018_021e73b8_usa_SelectFirstSoundSetting(u8 *scene,
+extern "C" void SelectFirstSoundSetting(u8 *scene,
                                                            u8 *widget) {
   Pattern *p = &target_021a2c50->patterns[target_021a2bac];
   int idx = target_021a2c48;
@@ -27,9 +35,9 @@ extern "C" void ov018_021e73b8_usa_SelectFirstSoundSetting(u8 *scene,
     return;
   f[idx] = v;
 
-  target_02037c78(scene, widget, 0);
-  target_021eb2a8(scene);
-  target_0200f084(scene + 0x20e44, *(short *)(widget + 20),
+  SetWidgetTextFromTable(scene, widget, 0);
+  RefreshTrackVolumeSprite(scene);
+  MoveWidgetToAbsolutePositionAlt(scene + 0x20e44, *(short *)(widget + 20),
                   *(short *)(widget + 22), 8, 4);
-  target_02005ba4(scene + 0x2347c, 14);
+  PlaySoundEffect(scene + 0x2347c, 14);
 }

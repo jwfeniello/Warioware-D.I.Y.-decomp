@@ -1,6 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TransportProcess ov030_022220b8_usa_TransportProcess
+#define OS_GetTick target_02094654
+#define UnsignedLongLongDivide target_020b3f00
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned long long u64;
-extern "C" u64 target_02094654(), target_020b3f00(u64, u64);
+extern "C" u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
 struct Peer {
   u8 *buffer;
   int pad[2], sent, pad2, total, pad3;
@@ -13,7 +18,7 @@ extern "C" int target_02217810(u8 **), target_02217860(int), target_022177f4(),
     target_02222310(int), target_0222272c(int);
 extern "C" void target_02221be0(), target_02222348(int, void *, int, int);
 extern "C" Peer *target_022222f8(int);
-extern "C" void ov030_022220b8_usa_TransportProcess() {
+extern "C" void TransportProcess() {
   if (!target_0225319c)
     return;
   u8 *ids;
@@ -24,8 +29,8 @@ extern "C" void ov030_022220b8_usa_TransportProcess() {
     if (target_02217860(id)) {
       u8 *peer = (u8 *)target_022222f8(id);
       if (*(Timeout *)(target_0225319c + 0x608) && *(unsigned *)(peer + 0x2c)) {
-        u64 now = target_02094654();
-        if ((unsigned)target_020b3f00((now - *(u64 *)(peer + 0x24)) << 6,
+        u64 now = OS_GetTick();
+        if ((unsigned)UnsignedLongLongDivide((now - *(u64 *)(peer + 0x24)) << 6,
                                       0x82ea) > *(unsigned *)(peer + 0x2c)) {
           (*(Timeout *)(target_0225319c + 0x608))(id);
           *(u64 *)(peer + 0x24) = now;

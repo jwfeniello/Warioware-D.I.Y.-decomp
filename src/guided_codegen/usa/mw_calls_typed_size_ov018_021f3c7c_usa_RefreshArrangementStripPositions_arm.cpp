@@ -1,32 +1,44 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshArrangementStripPositions ov018_021f3c7c_usa_RefreshArrangementStripPositions
+#define SetControlVisibility target_0200ea20
+#define IsArrangementModeAtMost2 target_021f79a0
+#define GetArrangementBarX target_021f44b0
+#define IsArrangementMode5 target_021f7928
+#define SetArrangementStripSpritePosition target_021f4464
+#define SetSpriteAnimationIndex target_0200aa2c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SelectSoundPanelLayout target_021f75bc
+#define DrawGlyphToImageBuffer target_02039a64
+/* NAMES END */
 typedef unsigned char u8;
 struct W {
   u8 pre[200], image[168];
 };
 extern "C" {
 extern u8 *target_021a2c1c, target_0220b5dc[], target_0220b5de[];
-int target_021f7928(u8 *), target_021f79a0(u8 *);
-short target_021f44b0(u8 *, int);
-void target_0200ea20(void *, int), target_021f4464(u8 *, int, short, short),
-    target_0200aa2c(void *, short),
-    target_0200f084(void *, short, short, int, int), target_021f75bc(u8 *, int);
-int target_02039a64(u8 *, u8 *, void *, int);
+int IsArrangementMode5(u8 *), IsArrangementModeAtMost2(u8 *);
+short GetArrangementBarX(u8 *, int);
+void SetControlVisibility(void *, int), SetArrangementStripSpritePosition(u8 *, int, short, short),
+    SetSpriteAnimationIndex(void *, short),
+    MoveWidgetToAbsolutePositionAlt(void *, short, short, int, int), SelectSoundPanelLayout(u8 *, int);
+int DrawGlyphToImageBuffer(u8 *, u8 *, void *, int);
 }
 
-extern "C" void ov018_021f3c7c_usa_RefreshArrangementStripPositions(u8 *s) {
-  if (target_021f7928(s)) {
-    target_0200ea20(s + 0xaecc, 0);
-    target_0200ea20(s + 0xa834, 0);
-    if (!target_021f79a0(s))
-      target_0200ea20(s + 0x186d4, 0);
+extern "C" void RefreshArrangementStripPositions(u8 *s) {
+  if (IsArrangementMode5(s)) {
+    SetControlVisibility(s + 0xaecc, 0);
+    SetControlVisibility(s + 0xa834, 0);
+    if (!IsArrangementModeAtMost2(s))
+      SetControlVisibility(s + 0x186d4, 0);
   } else {
-    target_0200ea20(s + 0xaecc, 1);
-    target_0200ea20(s + 0xa834, 1);
-    if (!target_021f79a0(s))
-      target_0200ea20(s + 0x186d4, 1);
+    SetControlVisibility(s + 0xaecc, 1);
+    SetControlVisibility(s + 0xa834, 1);
+    if (!IsArrangementModeAtMost2(s))
+      SetControlVisibility(s + 0x186d4, 1);
   }
   for (int i = 0; i < target_021a2c1c[6]; ++i) {
-    *(short *)(s + i * 368 + 0xe682) = target_021f44b0(s, i) - 20;
-    short y = target_021f44b0(s, i);
-    target_021f4464(s, i, *(short *)(target_0220b5dc + i * 64 + 0x642), y);
+    *(short *)(s + i * 368 + 0xe682) = GetArrangementBarX(s, i) - 20;
+    short y = GetArrangementBarX(s, i);
+    SetArrangementStripSpritePosition(s, i, *(short *)(target_0220b5dc + i * 64 + 0x642), y);
   }
 }

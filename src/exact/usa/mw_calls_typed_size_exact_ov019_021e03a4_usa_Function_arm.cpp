@@ -1,3 +1,24 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateMicrogameEditorFrame ov019_021e03a4_usa_Function
+#define QueueCanvasToVramDmaCopy target_01ff87fc
+#define ReleaseImageBuffer target_01ff8364
+#define SetControlVisibility target_0200ea20
+#define AdvanceSequenceCounter target_02001c50
+#define UpdateMicrogameInputAndSimulation target_01ffae8c
+#define SetEntryAnimationIfChanged target_02011994
+#define IsMicrogameEndDelayElapsed target_01ffd368
+#define IsMicrogameTimeUp target_01ffd2b8
+#define CloseEditorPreview target_021e40ac
+#define IsEditorFeatureUnlocked target_022063dc
+#define GetMessageString target_0200c3cc
+#define SetPromptTextImmediate target_02039814
+#define UpdatePreviewTimeDisplay target_021e9c3c
+#define DrawNextMessageGlyph target_02039198
+#define NNS_SndPlayerSetVolume target_0208c368
+#define GetSpriteTileNumber target_0200aa84
+#define DecrementCounter_02039d1c target_02039d1c
+#define IncrementCounter target_02039d4c
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
@@ -12,24 +33,24 @@ extern "C" {
 extern u8 target_0219f010[];
 extern u8 target_021a2760[];
 extern u8 target_021cad24[];
-void target_02001c50(u8 *p, u32 v);
-void target_01ff8364(u8 *p);
-void target_01ffae8c(u8 *p);
-void target_0200ea20(u8 *p, int v);
-void target_02011994(u8 *p, int a, int b);
-int target_01ffd368(u8 *p);
-int target_01ffd2b8(u8 *p);
-void target_021e40ac(u8 *o, u8 *p);
-int target_022063dc(u8 *o);
-u32 target_0200c3cc(u8 *p, u32 id);
-void target_02039814(u8 *o, u32 v);
-void target_021e9c3c(u8 *o);
-void target_02039198(u8 *o);
-void target_0208c368(u8 *p, s32 v);
-int target_0200aa84(u8 *p);
-void target_01ff87fc(u8 *p, int a, int b, int c, int d);
-int target_02039d1c(u8 *o);
-void target_02039d4c(u8 *o, int v);
+void AdvanceSequenceCounter(u8 *p, u32 v);
+void ReleaseImageBuffer(u8 *p);
+void UpdateMicrogameInputAndSimulation(u8 *p);
+void SetControlVisibility(u8 *p, int v);
+void SetEntryAnimationIfChanged(u8 *p, int a, int b);
+int IsMicrogameEndDelayElapsed(u8 *p);
+int IsMicrogameTimeUp(u8 *p);
+void CloseEditorPreview(u8 *o, u8 *p);
+int IsEditorFeatureUnlocked(u8 *o);
+u32 GetMessageString(u8 *p, u32 id);
+void SetPromptTextImmediate(u8 *o, u32 v);
+void UpdatePreviewTimeDisplay(u8 *o);
+void DrawNextMessageGlyph(u8 *o);
+void NNS_SndPlayerSetVolume(u8 *p, s32 v);
+int GetSpriteTileNumber(u8 *p);
+void QueueCanvasToVramDmaCopy(u8 *p, int a, int b, int c, int d);
+int DecrementCounter_02039d1c(u8 *o);
+void IncrementCounter(u8 *o, int v);
 }
 
 struct VIface {
@@ -44,35 +65,35 @@ struct VIface {
 #define B(off) (*(u8 *)(o + (off)))
 #define W(off) (*(s32 *)(o + (off)))
 
-extern "C" void ov019_021e03a4_usa_Function(u8 *o)
+extern "C" void UpdateMicrogameEditorFrame(u8 *o)
 {
-    target_02001c50(o + 0x2b730, VBASE_FIELD(o));
-    target_01ff8364(o + 0x2870);
-    target_01ff8364(o + 0x2848);
+    AdvanceSequenceCounter(o + 0x2b730, VBASE_FIELD(o));
+    ReleaseImageBuffer(o + 0x2870);
+    ReleaseImageBuffer(o + 0x2848);
 
     if (B(0x2b9c1) == 0) {
-        target_01ffae8c(o + 0x2b99c);
+        UpdateMicrogameInputAndSimulation(o + 0x2b99c);
         if (B(0x2b765) != 0) {
             if (B(0x2b9dc) != 0 || B(0x2b9dd) != 0) {
-                target_0200ea20(o + 0x6d28, 1);
-                target_02011994(o + 0x6d28, 0, B(0x2b9dd));
+                SetControlVisibility(o + 0x6d28, 1);
+                SetEntryAnimationIfChanged(o + 0x6d28, 0, B(0x2b9dd));
             } else {
-                target_0200ea20(o + 0x6d28, 0);
+                SetControlVisibility(o + 0x6d28, 0);
             }
         }
-        if (target_01ffd368(o + 0x2b99c) != 0) {
+        if (IsMicrogameEndDelayElapsed(o + 0x2b99c) != 0) {
             B(0x2b764) = B(0x2b9dc);
-            target_021e40ac(o, o + 0x56c0);
-            if (target_022063dc(o) == 0)
-                target_02039814(o, target_0200c3cc(target_021a2760, 0x150017));
+            CloseEditorPreview(o, o + 0x56c0);
+            if (IsEditorFeatureUnlocked(o) == 0)
+                SetPromptTextImmediate(o, GetMessageString(target_021a2760, 0x150017));
         }
-        target_021e9c3c(o);
+        UpdatePreviewTimeDisplay(o);
     }
 
     {
         ((VIface *)(o + 0x38))->f3(VBASE_FIELD(o));
     }
-    target_02039198(o);
+    DrawNextMessageGlyph(o);
 
     if (target_0219f010[0xd3] != 0) {
         W(0x2b760) -= 4;
@@ -82,7 +103,7 @@ extern "C" void ov019_021e03a4_usa_Function(u8 *o)
         W(0x2b760) -= 4;
         if (W(0x2b760) < 0x3f)
             W(0x2b760) = 0x3f;
-    } else if (target_01ffd2b8(o + 0x2b99c) != 0 || B(0x2b9c1) != 0) {
+    } else if (IsMicrogameTimeUp(o + 0x2b99c) != 0 || B(0x2b9c1) != 0) {
         W(0x2b760) += 4;
         if (W(0x2b760) > 0x7f)
             W(0x2b760) = 0x7f;
@@ -91,21 +112,21 @@ extern "C" void ov019_021e03a4_usa_Function(u8 *o)
         if (W(0x2b760) < 0)
             W(0x2b760) = 0;
     }
-    target_0208c368(o + 0x29e8, W(0x2b760));
+    NNS_SndPlayerSetVolume(o + 0x29e8, W(0x2b760));
 
     if (B(0x2b9c1) != 0) {
-        int y = target_0200aa84(o + 0x19d70) << 7;
+        int y = GetSpriteTileNumber(o + 0x19d70) << 7;
         int x = (int)((u32)((W(0x44) / 4096 / 4) << 28) >> 18);
-        target_01ff87fc(o + 0x28c0, 0x18, x, y, 0x400);
-        target_01ff87fc(o + 0x28c0, 0x18, x, y + 0x400, 0x400);
-        target_01ff87fc(o + 0x28c0, 0x28, x, y, 0x400);
-        target_01ff87fc(o + 0x28c0, 0x28, x, y + 0x400, 0x400);
+        QueueCanvasToVramDmaCopy(o + 0x28c0, 0x18, x, y, 0x400);
+        QueueCanvasToVramDmaCopy(o + 0x28c0, 0x18, x, y + 0x400, 0x400);
+        QueueCanvasToVramDmaCopy(o + 0x28c0, 0x28, x, y, 0x400);
+        QueueCanvasToVramDmaCopy(o + 0x28c0, 0x28, x, y + 0x400, 0x400);
     }
 
-    if (target_02039d1c(o) != 0) {
+    if (DecrementCounter_02039d1c(o) != 0) {
         u32 *counter = (u32 *)(*(u8 **)(target_021cad24 + 0xb2c) + 0xea6c);
         if (counter[2] < 0x9e340)
             counter[2]++;
     }
-    target_02039d4c(o, 0);
+    IncrementCounter(o, 0);
 }

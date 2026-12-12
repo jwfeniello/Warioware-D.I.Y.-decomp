@@ -1,3 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateConnectionStages main_020240dc_usa_UpdateConnectionStages
+#define MemClearWrapper target_02020b8c
+#define SetConnectionState target_020239dc
+#define StartConnectionStage target_020248b0
+#define RefreshLocalEntry target_02024900
+#define AbortConnectionStage target_02023524
+#define PollStateFlags target_0202359c
+#define SetSlotPendingCallback target_0202453c
+#define MarkSlotPending target_02024700
+#define ClearNetworkBuffer target_02024664
+#define ClearWorkerEntryIfFlagged target_020245a0
+#define DoNothing_02024660 target_02024660
+/* NAMES END */
 typedef unsigned char u8;
 typedef void (*Callback)();
 struct Stage {
@@ -20,19 +34,19 @@ struct State {
   Stage first, second;
 };
 extern "C" {
-void target_02020b8c(int), target_022171ec(),
-    target_020239dc(State *, int, int), target_020248b0(State *),
-    target_02024900(State *), target_02023524(State *, int);
-int target_02215a14(int), target_0202359c(State *, int, int);
+void MemClearWrapper(int), target_022171ec(),
+    SetConnectionState(State *, int, int), StartConnectionStage(State *),
+    RefreshLocalEntry(State *), AbortConnectionStage(State *, int);
+int target_02215a14(int), PollStateFlags(State *, int, int);
 void target_02216f68(void *, void *, int, int, int, int, int, void *, unsigned);
 int target_022175dc(void *, int, Callback, State *),
     target_022176e4(int, Callback, State *, Callback, State *, Callback,
                     State *);
-void target_02219060(Callback, State *), target_0202453c(), target_02024700(),
-    target_02024664(), target_020245a0(), target_02024660();
+void target_02219060(Callback, State *), SetSlotPendingCallback(), MarkSlotPending(),
+    ClearNetworkBuffer(), ClearWorkerEntryIfFlagged(), DoNothing_02024660();
 }
 
-extern "C" void main_020240dc_usa_UpdateConnectionStages(State *s) {
+extern "C" void UpdateConnectionStages(State *s) {
   int start;
   int stop;
   int complete;
@@ -54,13 +68,13 @@ extern "C" void main_020240dc_usa_UpdateConnectionStages(State *s) {
       else {
         s->started = 0;
         if (!target_02215a14(0))
-          target_02020b8c(5280);
+          MemClearWrapper(5280);
       }
     } else if (s->error && target_02215a14(0)) {
       s->first.active = 0;
       s->first.done = 0;
       if (!target_02215a14(0))
-        target_02020b8c(5296);
+        MemClearWrapper(5296);
     }
     return;
   }
@@ -71,13 +85,13 @@ extern "C" void main_020240dc_usa_UpdateConnectionStages(State *s) {
       if (!s->second.status)
         s->complete = 1;
       else if (!target_02215a14(0))
-        target_02020b8c(5329);
+        MemClearWrapper(5329);
     } else if (s->error)
       s->second.active = 0;
     return;
   }
   if (!complete) {
-    switch (target_0202359c(s, 1, 1)) {
+    switch (PollStateFlags(s, 1, 1)) {
     case 1:
       stop = 1;
       break;
@@ -91,31 +105,31 @@ extern "C" void main_020240dc_usa_UpdateConnectionStages(State *s) {
       s->started = 0;
   }
   if (s->first.active)
-    target_02020b8c(5393);
+    MemClearWrapper(5393);
   if (start && !complete && !stop) {
     target_022171ec();
     target_02216f68((char *)s + 0x10c, s->context, s->arg1, s->arg2, s->arg3, 0,
                     0, s->entries, s->count);
     s->first.active = 1;
-    if (!target_022175dc(s->login, 0, target_0202453c, s)) {
+    if (!target_022175dc(s->login, 0, SetSlotPendingCallback, s)) {
       s->first.active = 0;
       target_022171ec();
       if (!target_02215a14(0))
-        target_020239dc(s, 4, 5510);
+        SetConnectionState(s, 4, 5510);
     } else
       s->started = 1;
   }
   if (s->second.active)
-    target_02020b8c(5534);
+    MemClearWrapper(5534);
   if (second && !complete && !stop) {
     s->complete = 0;
     s->second.active = 1;
-    target_02219060(target_02024700, s);
-    if (!target_022176e4(0, target_020245a0, s, target_02024660, s,
-                         target_02024664, s)) {
+    target_02219060(MarkSlotPending, s);
+    if (!target_022176e4(0, ClearWorkerEntryIfFlagged, s, DoNothing_02024660, s,
+                         ClearNetworkBuffer, s)) {
       s->second.active = 0;
       if (!target_02215a14(0))
-        target_020239dc(s, 4, 5564);
+        SetConnectionState(s, 4, 5564);
     }
   }
   if (complete || stop) {
@@ -125,10 +139,10 @@ extern "C" void main_020240dc_usa_UpdateConnectionStages(State *s) {
       s->complete = 0;
       target_022171ec();
     } else if (s->refresh) {
-      target_020248b0(s);
-      target_02024900(s);
+      StartConnectionStage(s);
+      RefreshLocalEntry(s);
       s->refresh = 0;
     }
-    target_02023524(s, stop);
+    AbortConnectionStage(s, stop);
   }
 }

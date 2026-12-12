@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSceneWithArgs_021df354 ov028_021df354_usa_m2c
+#define CallReleaseSceneBuffers ov028_021de97c_usa_m2c
+#define MarkField10Dirty_021df500 ov028_021df500_usa_m2c
+#define SetSceneDirtyFlag target_020022b0
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ReleaseSceneBuffers target_021df180
+#define StartSceneFadeAndSetPos target_021df420
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,21 +27,21 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_020022b0();
- target_02037bd4();
- target_021df180();
- target_021df420();
+ SetSceneDirtyFlag();
+ ActivateButtonAndPlaySound();
+ ReleaseSceneBuffers();
+ StartSceneFadeAndSetPos();
 
-void ov028_021df354_usa_m2c(void *arg0, M2C_UNK arg1) {
-    target_02037bd4(arg0, arg1, 0, 1, 0);
-    target_021df420(arg0, arg1);
+void InitSceneWithArgs_021df354(void *arg0, M2C_UNK arg1) {
+    ActivateButtonAndPlaySound(arg0, arg1, 0, 1, 0);
+    StartSceneFadeAndSetPos(arg0, arg1);
 }
 
-void ov028_021de97c_usa_m2c(void) {
-    target_021df180();
+void CallReleaseSceneBuffers(void) {
+    ReleaseSceneBuffers();
 }
 
-void ov028_021df500_usa_m2c(void *arg0) {
-    target_020022b0(M2C_FIELD(arg0, s32 *, 0x10));
+void MarkField10Dirty_021df500(void *arg0) {
+    SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
 }
 

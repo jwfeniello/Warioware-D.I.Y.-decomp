@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HideControlAndSetEntryAnimation_021e96cc ov018_021e96cc_usa_ghidra
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -52,14 +57,14 @@ typedef int code();
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
 extern u8 target_021fb3a0[];
-extern void target_0200aa2c();
-extern void target_0200ea20();
+extern void SetSpriteAnimationIndex();
+extern void SetControlVisibility();
 
-void ov018_021e96cc_usa_ghidra(undefined *arg0,undefined *arg1)
+void HideControlAndSetEntryAnimation_021e96cc(undefined *arg0,undefined *arg1)
 
 {
-  target_0200ea20(arg1,0);
-  target_0200aa2c(arg0 + 0xad9c,*(short *)(&(*(u8 *)target_021fb3a0) + *(short *)(arg0 + 0x26c2) * 0x40));
+  SetControlVisibility(arg1,0);
+  SetSpriteAnimationIndex(arg0 + 0xad9c,*(short *)(&(*(u8 *)target_021fb3a0) + *(short *)(arg0 + 0x26c2) * 0x40));
   return;
 }
 

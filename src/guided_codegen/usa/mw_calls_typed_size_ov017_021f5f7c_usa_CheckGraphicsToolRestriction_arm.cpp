@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CheckGraphicsToolRestriction ov017_021f5f7c_usa_CheckGraphicsToolRestriction
+/* NAMES END */
 
 typedef unsigned char u8;
 extern "C" {
@@ -5,7 +8,7 @@ extern int target_021a2c24, target_021a2c94, target_021a2bcc, target_021a2c8c,
     target_021a2c88;
 extern u8 target_021cad24[];
 }
-extern "C" int ov017_021f5f7c_usa_CheckGraphicsToolRestriction(u8 *editor) {
+extern "C" int CheckGraphicsToolRestriction(u8 *editor) {
   if (target_021a2c24 == 1)
     return 1;
   if (target_021a2c24 == 2) {

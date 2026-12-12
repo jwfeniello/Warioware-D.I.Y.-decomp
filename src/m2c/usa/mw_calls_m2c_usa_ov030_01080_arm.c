@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSetupWindow target_0223e494
+#define LoadBgScreenDataD target_02091c04
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,11 +40,11 @@ typedef s64 M2C_UNK64;
  target_0223832c();
  target_0223d1e0();
  target_0223d248();
- target_0223e494();
+ InitSetupWindow();
  target_022429e0();
  target_0224312c();
  target_02243524();
-extern M2C_UNK target_02091c04;
+extern M2C_UNK LoadBgScreenDataD;
 extern M2C_UNK target_022514b8;
 extern M2C_UNK target_022514cc;
 extern s8 target_02255760;
@@ -73,7 +77,7 @@ s32 ov030_02237ea0_usa_m2c(void) {
 }
 
 void ov030_02237ae4_usa_m2c(void) {
-    target_02229e60(&target_022514b8, &target_02091c04);
+    target_02229e60(&target_022514b8, &LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     *(u16 *)0x04000008 = (*(u16 *)0x04000008 & ~3) | 3;
@@ -94,7 +98,7 @@ void ov030_02237dd0_usa_m2c(void) {
         target_02255758 = 0;
         target_0223d248();
         target_0223d1e0(9);
-        target_0223e494(0xD, 1, 1, -1, 0);
+        InitSetupWindow(0xD, 1, 1, -1, 0);
         target_02229820();
         target_0222de28(target_02237e54);
         return;
@@ -160,7 +164,7 @@ void ov030_02237970_usa_m2c(void) {
     if (target_022429bc(0) != 0) {
         return;
     }
-    target_0223e494(0x44, 5, 1, -1, 0);
+    InitSetupWindow(0x44, 5, 1, -1, 0);
     target_0222de28(target_022379c0);
 }
 
@@ -179,7 +183,7 @@ void ov030_022381cc_usa_m2c(void) {
         target_0225575c = 0;
         target_0223d248();
         target_0223d1e0(9);
-        target_0223e494(0xD, 1, 1, -1, 0);
+        InitSetupWindow(0xD, 1, 1, -1, 0);
         target_02229820();
         target_0222de28(target_022382a4);
         return;
@@ -187,7 +191,7 @@ void ov030_022381cc_usa_m2c(void) {
         target_0225575c = 0;
         target_0223d248();
         target_0223d1e0(0x12);
-        target_0223e494(0xE, 1, 1, -1, 0);
+        InitSetupWindow(0xE, 1, 1, -1, 0);
         target_02229820();
         target_0222de28(target_022382a4);
         return;
@@ -195,7 +199,7 @@ void ov030_022381cc_usa_m2c(void) {
 }
 
 void ov030_02237efc_usa_m2c(void) {
-    target_02229e60(&target_022514cc, &target_02091c04);
+    target_02229e60(&target_022514cc, &LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     *(u16 *)0x04000008 = (*(u16 *)0x04000008 & ~3) | 3;

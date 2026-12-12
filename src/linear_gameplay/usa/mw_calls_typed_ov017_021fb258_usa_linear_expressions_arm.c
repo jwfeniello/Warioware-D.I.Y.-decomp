@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenFrameCopyOrResize ov017_021fb258_usa_linear_expressions
+#define GetObjectAnimationByte target_02030fec
+#define OpenFrameCopyGrid target_021fa038
+#define OpenFrameResizeScreen target_021fa688
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,23 +36,23 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-extern s32 target_02030fec(s32, u32);
+extern s32 GetObjectAnimationByte(s32, u32);
 extern u8 target_021a2ba4[];
 extern u8 target_021a2c64[];
 extern u8 target_021cb850[];
-extern void target_021fa038(void *);
-extern void target_021fa688(void *);
+extern void OpenFrameCopyGrid(void *);
+extern void OpenFrameResizeScreen(void *);
 
-void ov017_021fb258_usa_linear_expressions(s32 arg0) {
+void OpenFrameCopyOrResize(s32 arg0) {
     s32 result2;
     s32 result5;
-    result2 = target_02030fec((*(u32 *)(((u32)target_021cb850))), (*(u32 *)(((u32)target_021a2c64))));
-    result5 = target_02030fec((*(u32 *)(((u32)target_021cb850))), (*(u32 *)(((u32)target_021a2ba4))));
+    result2 = GetObjectAnimationByte((*(u32 *)(((u32)target_021cb850))), (*(u32 *)(((u32)target_021a2c64))));
+    result5 = GetObjectAnimationByte((*(u32 *)(((u32)target_021cb850))), (*(u32 *)(((u32)target_021a2ba4))));
     if (((u32)(result2) == (u32)(result5))) {
-        target_021fa038((void *)(arg0));
+        OpenFrameCopyGrid((void *)(arg0));
         return;
     }
-    target_021fa688((void *)(arg0));
+    OpenFrameResizeScreen((void *)(arg0));
     return;
 }
 

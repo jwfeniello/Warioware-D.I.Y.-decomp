@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OS_Sleep target_020936b0
+#define HaltForever target_02094ec0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,8 +22,8 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_020936b0();
- target_02094ec0();
+ OS_Sleep();
+ HaltForever();
  target_0222521d();
  target_0223cccc();
  target_022438b4();
@@ -72,8 +76,8 @@ void * ov030_0222df98_usa_m2c_sweep_sp2p4_byte(M2C_UNK arg0) {
 void ov030_0222e4a0_usa_m2c_sweep_sp2p4_natural(void) {
     target_022556f4 = target_022438b4(0xC, -4);
     if (target_022292b1(0xF, 0x40, &target_0222e618, &target_0222e630, &target_0222e640, 0x800) != 1) {
-        target_02094ec0();
+        HaltForever();
     }
-    target_020936b0(0xA);
+    OS_Sleep(0xA);
 }
 

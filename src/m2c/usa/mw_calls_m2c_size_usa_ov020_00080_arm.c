@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadPresetRoundEntryC ov020_021e62c4_usa_m2c
+#define LoadPresetRoundEntryA ov020_021e5b2c_usa_m2c
+#define AdvanceRoundSpeedCounter ov020_021e57ac_usa_m2c
+#define LoadPresetRoundEntryB ov020_021e5ef8_usa_m2c
+#define LoadIntroductoryRoundEntry ov020_021e53e0_usa_m2c
+#define ClampInt_021e4fac target_021e4fac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,10 +26,10 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_021e4fac();
+ ClampInt_021e4fac();
 extern s32 target_020c0b70;
 
-void ov020_021e62c4_usa_m2c(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
+void LoadPresetRoundEntryC(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if ((arg1 != 0) && (arg3 == 0)) {
         if (arg4 == 1) {
             target_020c0b70 += 0xA;
@@ -45,10 +53,10 @@ block_11:
             }
         }
     }
-    target_021e4fac(&target_020c0b70, 0x78, 0xF0);
+    ClampInt_021e4fac(&target_020c0b70, 0x78, 0xF0);
 }
 
-void ov020_021e5b2c_usa_m2c(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
+void LoadPresetRoundEntryA(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if ((arg1 != 0) && (arg3 == 0)) {
         if (arg4 == 1) {
             target_020c0b70 += 0xA;
@@ -72,10 +80,10 @@ block_11:
             }
         }
     }
-    target_021e4fac(&target_020c0b70, 0x78, 0xF0);
+    ClampInt_021e4fac(&target_020c0b70, 0x78, 0xF0);
 }
 
-void ov020_021e57ac_usa_m2c(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
+void AdvanceRoundSpeedCounter(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) {
     if ((arg1 != 0) && (arg3 == 0)) {
         if ((s32) target_020c0b70 < 0xF0) {
             M2C_FIELD(arg0, s8 *, 4) = 1;
@@ -88,10 +96,10 @@ void ov020_021e57ac_usa_m2c(void *arg0, u32 arg1, s32 arg2, u32 arg3, s32 arg4) 
     } else if (arg3 == (arg2 - 1)) {
         M2C_FIELD(arg0, s8 *, 5) = 1;
     }
-    target_021e4fac(&target_020c0b70, 0x78, 0xF0);
+    ClampInt_021e4fac(&target_020c0b70, 0x78, 0xF0);
 }
 
-void ov020_021e5ef8_usa_m2c(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
+void LoadPresetRoundEntryB(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if ((arg1 != 0) && (arg3 == 0)) {
         if (arg4 == 1) {
             target_020c0b70 += 0xA;
@@ -115,10 +123,10 @@ block_11:
             }
         }
     }
-    target_021e4fac(&target_020c0b70, 0x78, 0xF0);
+    ClampInt_021e4fac(&target_020c0b70, 0x78, 0xF0);
 }
 
-void ov020_021e53e0_usa_m2c(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
+void LoadIntroductoryRoundEntry(void *arg0, u32 arg1, s32 arg2, u32 arg3, u32 arg4) {
     if ((arg1 != 0) && (arg3 == 0)) {
         if (arg4 == 1) {
             target_020c0b70 += 0xA;
@@ -142,6 +150,6 @@ block_11:
             }
         }
     }
-    target_021e4fac(&target_020c0b70, 0x78, 0xF0);
+    ClampInt_021e4fac(&target_020c0b70, 0x78, 0xF0);
 }
 

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SendCardCommandWaitIdle main_02002c48_usa_m2c_sweep_sp2p4_natural_o2p
+#define WriteCardCommand target_02002c8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,10 +34,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_02002c8c();
+s32 WriteCardCommand();
 
-s32 main_02002c48_usa_m2c_sweep_sp2p4_natural_o2p(u8 arg0, s32 arg1) {
-    if (target_02002c8c(arg0, 0U) == 0) {
+s32 SendCardCommandWaitIdle(u8 arg0, s32 arg1) {
+    if (WriteCardCommand(arg0, 0U) == 0) {
         return 0;
     }
     *(s32 *)0x040001A4 = arg1 | 0xA0800000;

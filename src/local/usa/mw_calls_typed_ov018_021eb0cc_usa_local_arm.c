@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTrackIndicatorSprite ov018_021eb0cc_usa_local
+#define SetSpriteAnimationIndex target_0200aa2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,9 +36,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 extern s32 target_021a2c48;
 extern u8 target_020c0b57;
-void target_0200aa2c(void *, s16);
+void SetSpriteAnimationIndex(void *, s16);
 
-void ov018_021eb0cc_usa_local(void *arg0) {
+void UpdateTrackIndicatorSprite(void *arg0) {
     s32 var_r1;
     s32 var_r1_2;
 
@@ -43,7 +47,7 @@ void ov018_021eb0cc_usa_local(void *arg0) {
     } else {
         var_r1 = 0x99;
     }
-    target_0200aa2c(arg0 + 0xA94C, var_r1);
+    SetSpriteAnimationIndex(arg0 + 0xA94C, var_r1);
     if ((target_020c0b57 != 0) && (M2C_FIELD(arg0, u8 *, 0x2BE68) == 0)) {
         var_r1_2 = (target_021a2c48 * 0x18) + 0x3A;
     } else {

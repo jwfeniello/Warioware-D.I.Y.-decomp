@@ -1,22 +1,29 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateChannelPendingFlag main_0201ebe0_usa_UpdateChannelPendingFlag
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define HasChannelRequest target_0201e4a8
+#define HasChannelEntries target_0201e46c
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-unsigned target_02094b6c();
-void target_02094b80(unsigned);
+unsigned DisableIrq();
+void SetIrqDisableBit(unsigned);
 }
-extern "C" int target_0201e4a8(u8 *);
-extern "C" int target_0201e46c(u8 *);
+extern "C" int HasChannelRequest(u8 *);
+extern "C" int HasChannelEntries(u8 *);
 struct InterruptGuard {
   unsigned prior;
-  InterruptGuard() : prior(target_02094b6c()) {}
-  ~InterruptGuard() { target_02094b80(prior); }
+  InterruptGuard() : prior(DisableIrq()) {}
+  ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
 
-extern "C" void main_0201ebe0_usa_UpdateChannelPendingFlag(u8 *s) {
+extern "C" void UpdateChannelPendingFlag(u8 *s) {
   {
     InterruptGuard irq;
-    int value = target_0201e4a8(s);
+    int value = HasChannelRequest(s);
     if (!value)
-      value = target_0201e46c(s);
+      value = HasChannelEntries(s);
     s[0x23bf] = value;
   }
 }

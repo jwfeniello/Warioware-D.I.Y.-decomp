@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadByteValue target_020a6338
+#define DGT_Hash1Reset target_0209986c
+#define DGT_Hash1GetDigest_R target_02099974
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,10 +36,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 extern void target_020a61c0(void *table, int polynomial);
-extern u8 target_020a6338(void *table, void *data, int size);
-extern void target_0209986c(void *context);
+extern u8 ReadByteValue(void *table, void *data, int size);
+extern void DGT_Hash1Reset(void *context);
 extern void target_020998ac(void *context, void *data, int size);
-extern void target_02099974(void *digest, void *context);
+extern void DGT_Hash1GetDigest_R(void *digest, void *context);
 
 u64 ov030_02245000_usa_DWC_Acc_CreateFriendKey(int profile, unsigned game, int method)
 {
@@ -48,13 +53,13 @@ u64 ov030_02245000_usa_DWC_Acc_CreateFriendKey(int profile, unsigned game, int m
     switch (method) {
     case 0:
         target_020a61c0(table, 7);
-        checksum = target_020a6338(table, code, sizeof(code)) & 0x7f;
+        checksum = ReadByteValue(table, code, sizeof(code)) & 0x7f;
         break;
     case 1:
     default:
-        target_0209986c(context);
+        DGT_Hash1Reset(context);
         target_020998ac(context, code, sizeof(code));
-        target_02099974(digest, context);
+        DGT_Hash1GetDigest_R(digest, context);
         checksum = (digest[0] >> 1) & 0x7f;
         break;
     }

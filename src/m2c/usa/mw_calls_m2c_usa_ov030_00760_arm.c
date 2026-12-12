@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadBgScreenDataD target_02091c04
+#define InitSetupWindow target_0223e494
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,7 +42,7 @@ typedef s64 M2C_UNK64;
  target_0222ef4c();
  target_0223c5c4();
  target_0223d1e0();
- target_0223e494();
+ InitSetupWindow();
  target_02242078();
  target_022426f0();
  target_022429e0();
@@ -46,7 +50,7 @@ typedef s64 M2C_UNK64;
  target_022438b4();
  target_0224391c();
  target_02244c98();
-extern M2C_UNK target_02091c04;
+extern M2C_UNK LoadBgScreenDataD;
 extern M2C_UNK target_02251158;
 extern M2C_UNK target_0225116c;
 extern s32 target_022556f8;
@@ -113,7 +117,7 @@ void ov030_0222edac_usa_m2c(void) {
 }
 
 void ov030_0222f30c_usa_m2c(void) {
-    target_02229e60(&target_0225116c, &target_02091c04);
+    target_02229e60(&target_0225116c, &LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     *(u16 *)0x04000008 = (*(u16 *)0x04000008 & ~3) | 3;
@@ -166,7 +170,7 @@ void ov030_0222f0d4_usa_m2c(void) {
         return;
     case 1:
         target_0223d1e0(6);
-        target_0223e494(0x18, 0, 1, -1, 0);
+        InitSetupWindow(0x18, 0, 1, -1, 0);
         target_02229820();
         target_0222de28(target_0222f278);
         return;
@@ -196,7 +200,7 @@ void ov030_0222e918_usa_m2c(void) {
 }
 
 void ov030_0222ef4c_usa_m2c(void) {
-    target_02229e60(&target_02251158, &target_02091c04);
+    target_02229e60(&target_02251158, &LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     *(u16 *)0x04000008 = (*(u16 *)0x04000008 & ~3) | 3;

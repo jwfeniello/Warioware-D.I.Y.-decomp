@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsUnlockRowComplete main_02029620_usa_hybrid
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 
-s32 main_02029620_usa_hybrid(void *arg0, s32 arg1, s32 arg2) {
+s32 IsUnlockRowComplete(void *arg0, s32 arg1, s32 arg2) {
     s32 var_r1;
     u8 temp_r0;
 

@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTransferPromptControls ov005_021e527c_usa_m2c_stackargs_objects_sweep_sp2p4_both_s
+#define ShowTransferModePanelLayout target_021fa784
+#define SetTransferSlotEnabled target_0220185c
+#define SetControlVisibility target_0200ea20
+#define DrawTransferPanelText target_021fc768
+#define ShowTransferModeTilemap target_021fd338
+#define CloseTransferDialog target_021ff514
+#define SetTransferPromptEnabled target_02201bec
+#define SetTransferWidgetAnimations target_022025a8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,16 +50,16 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_02205fa0;
-void target_0200ea20();
-void target_021fa784();
-void target_021fc768();
-void target_021fd338();
-void target_021ff514();
-void target_0220185c();
-void target_02201bec();
-void target_022025a8();
+void SetControlVisibility();
+void ShowTransferModePanelLayout();
+void DrawTransferPanelText();
+void ShowTransferModeTilemap();
+void CloseTransferDialog();
+void SetTransferSlotEnabled();
+void SetTransferPromptEnabled();
+void SetTransferWidgetAnimations();
 
-void ov005_021e527c_usa_m2c_stackargs_objects_sweep_sp2p4_both_s(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void SetTransferPromptControls(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 outgoing_24;
     s32 outgoing_20;
     s32 outgoing_1c;
@@ -62,11 +73,11 @@ void ov005_021e527c_usa_m2c_stackargs_objects_sweep_sp2p4_both_s(void *arg0, s32
 
     if (arg3 == 0) {
         if (arg1 != 0) {
-            target_02201bec(arg0, 1, 0);
+            SetTransferPromptEnabled(arg0, 1, 0);
             M2C_FIELD(arg0, Copy2 *, 0x28d5c) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x128);
-            target_0220185c(arg0, 1, 1, 0);
+            SetTransferSlotEnabled(arg0, 1, 1, 0);
             M2C_FIELD(arg0, Copy2 *, 0x28d64) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x120);
-            target_0220185c(arg0, 2, 1, 0);
+            SetTransferSlotEnabled(arg0, 2, 1, 0);
             outgoing_0 = 0x70051;
             outgoing_4 = -1;
             outgoing_8 = 0x70050;
@@ -77,17 +88,17 @@ void ov005_021e527c_usa_m2c_stackargs_objects_sweep_sp2p4_both_s(void *arg0, s32
             outgoing_1c = M2C_FIELD(&target_02205fa0, s32 *, 0x114);
             outgoing_20 = M2C_FIELD(&target_02204fa0, s32 *, 0x748);
             outgoing_24 = M2C_FIELD(&target_02204fa0, s32 *, 0x74C);
-            target_021fd338(arg0, 0x70010, 0x7009F, 0x7004F, outgoing_0, outgoing_4, outgoing_8, outgoing_c, M2C_FIELD(&target_02205fa0, const Copy2 *, 0x118), M2C_FIELD(&target_02205fa0, const Copy2 *, 0x110), M2C_FIELD(&target_02204fa0, const Copy2 *, 0x748));
+            ShowTransferModeTilemap(arg0, 0x70010, 0x7009F, 0x7004F, outgoing_0, outgoing_4, outgoing_8, outgoing_c, M2C_FIELD(&target_02205fa0, const Copy2 *, 0x118), M2C_FIELD(&target_02205fa0, const Copy2 *, 0x110), M2C_FIELD(&target_02204fa0, const Copy2 *, 0x748));
             if (arg2 != 0) {
-                target_021fa784(arg0, 4U);
+                ShowTransferModePanelLayout(arg0, 4U);
             }
         } else if (arg2 == 0) {
-            target_022025a8(arg0, 0U);
-            target_021fa784(arg0, 2U);
-            target_021fc768(arg0, 0);
-            target_021ff514(arg0, 0);
+            SetTransferWidgetAnimations(arg0, 0U);
+            ShowTransferModePanelLayout(arg0, 2U);
+            DrawTransferPanelText(arg0, 0);
+            CloseTransferDialog(arg0, 0);
         }
-        target_0200ea20(arg0 + 0x93D4, arg1);
+        SetControlVisibility(arg0 + 0x93D4, arg1);
     }
 }
 

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshMenuSceneLayoutEntries ov004_021e38d4_usa_hybrid
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,7 +42,7 @@ typedef _Bool bool;
 
 void target_021e396c(void *, void *, void *);
 
-void ov004_021e38d4_usa_hybrid(void *arg0, u32 arg1) {
+void RefreshMenuSceneLayoutEntries(void *arg0, u32 arg1) {
     switch (arg1) {
     case 0:
         target_021e396c(arg0, arg0 + 0x101D8, arg0 + 0x104B8);

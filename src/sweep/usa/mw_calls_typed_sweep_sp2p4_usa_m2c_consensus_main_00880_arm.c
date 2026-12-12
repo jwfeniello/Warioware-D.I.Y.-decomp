@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define QueryChannelIfActive main_0201ebb8_usa_m2c_consensus_sweep_sp2p4_natural
+#define WM_GetLinkLevel target_0209eadc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,12 +29,12 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_0209eadc(void);
+s32 WM_GetLinkLevel(void);
 
-s32 main_0201ebb8_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0) {
+s32 QueryChannelIfActive(void *arg0) {
     if ((M2C_FIELD(arg0, u8 *, 0x23BF) == 0) && (M2C_FIELD(arg0, s32 *, 0x2378) == 0)) {
         return 0;
     }
-    return target_0209eadc();
+    return WM_GetLinkLevel();
 }
 

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetCurrentDayNumber main_0202d37c_usa_m2c_sweep_sp2p4_frame_10
+#define WaitRtcCommand_c518 target_0209c588
+#define RTC_ConvertDateToDay target_0209cd70
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,10 +30,10 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_0209c588();
-s32 target_0209cd70();
+s32 WaitRtcCommand_c518();
+s32 RTC_ConvertDateToDay();
 
-u16 main_0202d37c_usa_m2c_sweep_sp2p4_frame_10(void) {
+u16 GetCurrentDayNumber(void) {
     struct {
         M2C_UNK sp0;
         u8 pad_4[12];
@@ -37,8 +42,8 @@ u16 main_0202d37c_usa_m2c_sweep_sp2p4_frame_10(void) {
     s32 var_r4;
 
     var_r4 = 0;
-    if (target_0209c588(&frame.sp0) == 0) {
-        var_r4 = target_0209cd70(&frame.sp0);
+    if (WaitRtcCommand_c518(&frame.sp0) == 0) {
+        var_r4 = RTC_ConvertDateToDay(&frame.sp0);
         if (var_r4 > 0xFFFF) {
             var_r4 = 0xFFFF;
         }

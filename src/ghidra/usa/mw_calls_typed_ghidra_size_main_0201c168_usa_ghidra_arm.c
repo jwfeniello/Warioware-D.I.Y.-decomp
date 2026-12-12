@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReleaseChannelEntriesById main_0201c168_usa_ghidra
+#define UpdateChannelRecordQueue_0201bfc8 target_0201bfc8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,9 +55,9 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern void target_0201bfc8();
+extern void UpdateChannelRecordQueue_0201bfc8();
 
-void main_0201c168_usa_ghidra(undefined *arg0,int arg1)
+void ReleaseChannelEntriesById(undefined *arg0,int arg1)
 
 {
   undefined *arg1_00;
@@ -67,7 +71,7 @@ void main_0201c168_usa_ghidra(undefined *arg0,int arg1)
       bVar2 = (uint)(byte)arg1_00[0x10] == arg1;
       if (bVar2) {
         *(undefined2 *)(arg1_00 + 0x14) = 0;
-        target_0201bfc8(arg0,arg1_00);
+        UpdateChannelRecordQueue_0201bfc8(arg0,arg1_00);
         break;
       }
     }

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DestructWithVirtualCleanup main_02012800_usa_cppvirtual
+#define DestructWidgetList_02011b80 target_02011b80
+#define OperatorDelete_02002878 target_02002878
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -74,17 +79,17 @@ struct DispatchSlot18 {
     virtual void method_17();
     virtual int method_18(...);
 };
-extern "C" M2C_UNK ** target_02011b80(...);
+extern "C" M2C_UNK ** DestructWidgetList_02011b80(...);
 extern "C" u8 target_020c07b4[];
-extern "C" void target_02002878(...);
+extern "C" void OperatorDelete_02002878(...);
 
-extern "C" undefined * main_02012800_usa_cppvirtual(undefined *arg0)
+extern "C" undefined * DestructWithVirtualCleanup(undefined *arg0)
 
 {
   *(undefined4 *)arg0 = ((u32)target_020c07b4);
   ((DispatchSlot18 *)(arg0))->method_18();
-  target_02011b80(arg0);
-  target_02002878(arg0);
+  DestructWidgetList_02011b80(arg0);
+  OperatorDelete_02002878(arg0);
   return arg0;
 }
 

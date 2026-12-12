@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetRecordCoordinates main_02042520_usa_SetRecordCoordinates
+/* NAMES END */
 typedef signed short s16;
 typedef unsigned char u8;
 struct Result {
@@ -9,7 +12,7 @@ struct Context {
   int index;
 };
 extern const s16 target_020b8092[], target_020b8080[];
-void main_02042520_usa_SetRecordCoordinates(struct Context *context, int slot,
+void SetRecordCoordinates(struct Context *context, int slot,
                                             struct Result *result) {
   if (!result)
     return;

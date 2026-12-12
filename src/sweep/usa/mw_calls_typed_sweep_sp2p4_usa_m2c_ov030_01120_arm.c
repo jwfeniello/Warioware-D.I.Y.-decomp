@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSetupWindow target_0223e494
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -22,7 +25,7 @@ typedef s64 M2C_UNK64;
  target_0222de28();
  target_0223d1e0();
  target_0223d248();
- target_0223e494();
+ InitSetupWindow();
 extern u8 target_02255768;
 s32 target_0223c2ec();
 void target_02238ce8();
@@ -42,7 +45,7 @@ void ov030_02238b6c_usa_m2c_sweep_sp2p4_natural(void) {
     temp_r0 = target_0223c2ec(&sp4);
     if (temp_r0 == 0) {
         M2C_FIELD(&target_02255768, u8 *, 0) = 2;
-        target_0223e494(0xF, 1, 1, -1, 0);
+        InitSetupWindow(0xF, 1, 1, -1, 0);
         target_0223d1e0(0x12);
         target_02229820();
         target_0222de28(target_02238e24);
@@ -62,7 +65,7 @@ loop_6:
     }
     if (var_r2 == temp_r0) {
         M2C_FIELD(&target_02255768, u8 *, 0) = 3;
-        target_0223e494(0xE, 1, 1, -1, 0);
+        InitSetupWindow(0xE, 1, 1, -1, 0);
         target_0223d1e0(0x12);
         target_02229820();
         target_0222de28(target_02238e24);

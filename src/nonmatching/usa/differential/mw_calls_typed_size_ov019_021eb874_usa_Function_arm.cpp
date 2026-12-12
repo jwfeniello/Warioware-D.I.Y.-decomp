@@ -1,3 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetEditorDragCursor target_022011e0
+#define StopSoundHandle_02005be0 target_02005be0
+#define GetMessageString target_0200c3cc
+#define DrawEditorPromptBackground target_02038ca0
+#define SnapEditorRegionToGrid target_021fd3ac
+#define ApplySpriteOnce target_02005bbc
+#define PlaySoundEffect target_02005ba4
+#define SetMicrogameObjectPosAndUpdateOthers target_01ffd8f4
+#define SubmitMicrogameObjectPosition target_01ffdcbc
+#define StartEditorObjectMotionPreview target_021f908c
+#define UpdateRegionPopupButtons target_021fc8a0
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned int u32;
@@ -6,17 +19,17 @@ typedef int s32;
 extern "C" {
 extern u8 target_020c975c[];
 extern u8 target_021a2760[];
-void target_022011e0(u8 *o, int v);
-u32 target_0200c3cc(u8 *p, u32 id);
-void target_02038ca0(u8 *o, u8 *p, u32 v);
-void target_021fd3ac(u8 *o);
-void target_02005bbc(u8 *p, int v);
-void target_02005ba4(u8 *p, int v);
-void target_02005be0(u8 *p, int v);
-void target_01ffd8f4(u8 *p, s32 idx, s32 x, s32 y);
-void target_01ffdcbc(u8 *p, s32 a, s32 b, int c);
-void target_021f908c(u8 *o);
-void target_021fc8a0(u8 *o);
+void ResetEditorDragCursor(u8 *o, int v);
+u32 GetMessageString(u8 *p, u32 id);
+void DrawEditorPromptBackground(u8 *o, u8 *p, u32 v);
+void SnapEditorRegionToGrid(u8 *o);
+void ApplySpriteOnce(u8 *p, int v);
+void PlaySoundEffect(u8 *p, int v);
+void StopSoundHandle_02005be0(u8 *p, int v);
+void SetMicrogameObjectPosAndUpdateOthers(u8 *p, s32 idx, s32 x, s32 y);
+void SubmitMicrogameObjectPosition(u8 *p, s32 a, s32 b, int c);
+void StartEditorObjectMotionPreview(u8 *o);
+void UpdateRegionPopupButtons(u8 *o);
 }
 
 #define B(off) (*(u8 *)(o + (off)))
@@ -58,19 +71,19 @@ extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
     if (W(0x2b828) >= 0)
         W(0x2b828)++;
     if (W(0x2b828) == 0x78)
-        target_022011e0(o, 1);
+        ResetEditorDragCursor(o, 1);
 
     if (B(0x2b82c) == 0) {
         if (W(0x2b828) >= 0x1e0) {
             W(0x2b828) = -1;
-            target_02038ca0(o, o + 0x2528, target_0200c3cc(target_021a2760, 0x140097));
+            DrawEditorPromptBackground(o, o + 0x2528, GetMessageString(target_021a2760, 0x140097));
         }
     } else {
         if (W(0x2b828) == -1)
             W(0x2b828) = 0x78;
         if (W(0x2b828) > 0x78) {
             W(0x2b828) = 0x78;
-            target_022011e0(o, 1);
+            ResetEditorDragCursor(o, 1);
         }
     }
 
@@ -103,7 +116,7 @@ extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
     H(0x2b832) = x1;
     H(0x2b834) = y1;
     if (step == 8)
-        target_021fd3ac(o);
+        SnapEditorRegionToGrid(o);
 
     SHIFT_LOW(0x2b82e, 0x2b82e, 0x2b832)
     SHIFT_LOW(0x2b832, 0x2b82e, 0x2b832)
@@ -117,14 +130,14 @@ extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
     if (B(0x2b82c) != 0) {
         if (H(0x2b82e) != x0 || H(0x2b830) != y0 || (PAD_HELD & 0xcf3)) {
             B(0x2b83e) = 1;
-            target_02005bbc(o + 0x29e0, 0x32);
+            ApplySpriteOnce(o + 0x29e0, 0x32);
             s32 st = W(0x2b730);
             if (st == 9 || st == 0x2d) {
                 u8 *obj = o + 0x2b9ec + W(0x2b768) * 0x2a14;
-                target_01ffd8f4(o + 0x2b99c, W(0x2b768),
+                SetMicrogameObjectPosAndUpdateOthers(o + 0x2b99c, W(0x2b768),
                                 *(s32 *)(obj + 8) + ((H(0x2b82e) - x0) << 12),
                                 *(s32 *)(obj + 0xc) + ((H(0x2b830) - y0) << 12));
-                target_01ffdcbc(o + 0x2b99c, W(0x2b768), W(0x2b7f4), 0);
+                SubmitMicrogameObjectPosition(o + 0x2b99c, W(0x2b768), W(0x2b7f4), 0);
             } else if (st == 0x33) {
                 OBJ_AT(0x2ba20) = H(0x2b82e);
                 OBJ_AT(0x2ba24) = H(0x2b830);
@@ -134,20 +147,20 @@ extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
         } else {
             if (B(0x2b83e) != 0) {
                 if (W(0x2b730) != 0x16)
-                    target_021f908c(o);
+                    StartEditorObjectMotionPreview(o);
                 B(0x2b83e) = 0;
             }
             if (B(0x29e4) != 0)
-                target_02005ba4(o + 0x29d8, 0x33);
-            target_02005be0(o + 0x29e0, 0);
+                PlaySoundEffect(o + 0x29d8, 0x33);
+            StopSoundHandle_02005be0(o + 0x29e0, 0);
         }
     } else {
-        target_02005be0(o + 0x29e0, 0);
+        StopSoundHandle_02005be0(o + 0x29e0, 0);
     }
 
     if (PAD_HELD != 0)
         return;
     if (B(0xcb0) & 1)
         return;
-    target_021fc8a0(o);
+    UpdateRegionPopupButtons(o);
 }

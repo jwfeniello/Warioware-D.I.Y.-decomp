@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SendWirelessTouchCommand main_0201f3d4_usa_ast
+#define RequestChannelState target_0201ef74
+#define GetTouchPanelStatus target_0209eabc
+#define SendWirelessCommand30 target_020a0a8c
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,25 +52,25 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0209eabc();
-extern int target_020a0a8c();
-extern void target_0201856c();
-extern void target_0201ef74();
+extern int GetTouchPanelStatus();
+extern int SendWirelessCommand30();
+extern void MemCopyWrapper();
+extern void RequestChannelState();
 
-int main_0201f3d4_usa_ast(void *a1, unsigned short *a2)
+int SendWirelessTouchCommand(void *a1, unsigned short *a2)
 {
   int v4;
-  v4 = target_0209eabc();
+  v4 = GetTouchPanelStatus();
   if (v4 == 0x8000)
   {
-    target_0201856c(7469);
-    target_0201ef74(a1, 1);
+    MemCopyWrapper(7469);
+    RequestChannelState(a1, 1);
     return 0;
   }
   else
     if (!(v4 != 0))
   {
-    target_0201ef74(a1, 1);
+    RequestChannelState(a1, 1);
     return 0;
   }
   else
@@ -76,13 +83,13 @@ int main_0201f3d4_usa_ast(void *a1, unsigned short *a2)
       }
     }
 
-    if (target_020a0a8c(0x0201fc64u, 3, 17, *a2, 0x1Eu) == 2)
+    if (SendWirelessCommand30(0x0201fc64u, 3, 17, *a2, 0x1Eu) == 2)
     {
       return 1;
     }
     else
     {
-      target_0201ef74(a1, 5);
+      RequestChannelState(a1, 5);
       return 0;
     }
   }

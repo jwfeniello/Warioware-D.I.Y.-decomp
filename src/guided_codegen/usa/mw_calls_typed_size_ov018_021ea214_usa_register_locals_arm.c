@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfigureScoreTouchRegion ov018_021ea214_usa_register_locals
+#define ClampInt_021de4e0 target_021de4e0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,8 +49,8 @@ static inline u32 MULTU_HI(u32 a, u32 b) { return (u32)(((u64)a * b) >> 32); }
 #define __SPAIR64__(hi, lo) ((s64)__PAIR64__(hi, lo))
 #define __PAIR32__(hi, lo) (((u32)(u16)(hi) << 16) | (u16)(lo))
 extern u8 target_020c94f4[];
-extern void target_021de4e0();
-void ov018_021ea214_usa_register_locals(void *editor) {
+extern void ClampInt_021de4e0();
+void ConfigureScoreTouchRegion(void *editor) {
   register int mode;
   register int edge;
   int left;
@@ -78,10 +82,10 @@ void ov018_021ea214_usa_register_locals(void *editor) {
       left = edge;
       right = *((u32 *)editor + 44994) + *((u32 *)editor + 44996) + 24;
       bottom = 160;
-      target_021de4e0(&left, 0, 255);
-      target_021de4e0(&right, 0, 255);
-      target_021de4e0(&top, 0, 191);
-      target_021de4e0(&bottom, 0, 191);
+      ClampInt_021de4e0(&left, 0, 255);
+      ClampInt_021de4e0(&right, 0, 255);
+      ClampInt_021de4e0(&top, 0, 191);
+      ClampInt_021de4e0(&bottom, 0, 191);
       (*(u32 *)(target_020c94f4 + 0xe4)) = left;
       (*(u32 *)(target_020c94f4 + 0xe8)) = top;
       (*(u32 *)(target_020c94f4 + 0xec)) = right;

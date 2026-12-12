@@ -1,10 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RemoveOwnedChannelEntries main_0201b298_usa_RemoveOwnedChannelEntries
+#define EnqueueChannelRecordType7 target_0201bd40
+#define RemoveChannelEntryAt target_0201b0d4
+/* NAMES END */
 #include "src/guided_codegen/usa/channel_entries.h"
 extern "C" {
-void target_0201bd40(ChannelList *, unsigned, unsigned);
-void target_0201b0d4(ChannelList *, unsigned);
+void EnqueueChannelRecordType7(ChannelList *, unsigned, unsigned);
+void RemoveChannelEntryAt(ChannelList *, unsigned);
 }
 
-extern "C" void main_0201b298_usa_RemoveOwnedChannelEntries(ChannelList *s,
+extern "C" void RemoveOwnedChannelEntries(ChannelList *s,
                                                             ChannelOwner *owner,
                                                             int notify) {
   if (owner->type == 13)
@@ -18,8 +23,8 @@ extern "C" void main_0201b298_usa_RemoveOwnedChannelEntries(ChannelList *s,
       ChannelEntry *e = &s->entries[i];
       if (e->owner == owner) {
         if (notify)
-          target_0201bd40(s, e->channel, e->key);
-        target_0201b0d4(s, i);
+          EnqueueChannelRecordType7(s, e->channel, e->key);
+        RemoveChannelEntryAt(s, i);
         found = 1;
         break;
       }

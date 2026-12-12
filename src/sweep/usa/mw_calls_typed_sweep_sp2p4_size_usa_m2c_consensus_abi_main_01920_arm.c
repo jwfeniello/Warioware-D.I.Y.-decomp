@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MovePanelObjectByOffset main_0204585c_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
+#define MovePanelObjectAndGuide target_020458c4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,15 +34,15 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_020458c4(void *, void *, s16, s16, u16, u8);
+s32 MovePanelObjectAndGuide(void *, void *, s16, s16, u16, u8);
 
-void main_0204585c_usa_m2c_consensus_abi_sweep_sp2p4_natural_s(void *arg0, void *arg1, void *arg2, s32 arg3, s16 arg4) {
+void MovePanelObjectByOffset(void *arg0, void *arg1, void *arg2, s32 arg3, s16 arg4) {
     s32 temp_lr;
 
     if ((arg1 != NULL) && (arg2 != NULL)) {
         temp_lr = M2C_FIELD(arg2, s32 *, 0xC);
         M2C_FIELD(arg0, s32 *, 0x13E8) = (s32) (u8) temp_lr;
-        target_020458c4(arg0, arg1, (s16) (arg3 + (s16) M2C_FIELD(arg2, s32 *, 4)), (s16) (arg4 + (s16) M2C_FIELD(arg2, s32 *, 8)), (u16) (s32) (u8) temp_lr, 1U);
+        MovePanelObjectAndGuide(arg0, arg1, (s16) (arg3 + (s16) M2C_FIELD(arg2, s32 *, 4)), (s16) (arg4 + (s16) M2C_FIELD(arg2, s32 *, 8)), (u16) (s32) (u8) temp_lr, 1U);
     }
 }
 

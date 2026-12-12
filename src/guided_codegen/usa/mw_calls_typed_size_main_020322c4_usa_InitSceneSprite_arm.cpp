@@ -1,14 +1,18 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSceneSprite main_020322c4_usa_InitSceneSprite
+#define ConstructWidget_0200dc94 target_0200dc94
+/* NAMES END */
 typedef unsigned char u8;
 struct SpriteFlags {
   u8 reserved : 4, a : 1, b : 1, c : 1, active : 1;
 };
 extern "C" {
 extern u8 target_020c0e58[];
-void target_0200dc94(u8 *);
+void ConstructWidget_0200dc94(u8 *);
 }
 
-extern "C" u8 *main_020322c4_usa_InitSceneSprite(u8 *sprite) {
-  target_0200dc94(sprite);
+extern "C" u8 *InitSceneSprite(u8 *sprite) {
+  ConstructWidget_0200dc94(sprite);
   *(u8 **)sprite = target_020c0e58;
   *(int *)(sprite + 0xc8) = 0;
   *(u8 *)(sprite + 0xcc) = 0;

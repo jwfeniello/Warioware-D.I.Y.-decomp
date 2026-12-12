@@ -1,13 +1,19 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CountMessageLines main_020430ec_usa_CountMessageLines
+#define ReadMessageGlyph target_02042ebc
+#define ParseMessage target_0200ba7c
+#define MeasureTextLine target_0200b678
+/* NAMES END */
 #include "src/guided_codegen/usa/message_command.h"
 
 extern "C" {
-int target_02042ebc(const char *, char *, u8 *, MessageCommand *, TagCallback);
-void target_0200ba7c(unsigned short, TagCallbackInfo *);
+int ReadMessageGlyph(const char *, char *, u8 *, MessageCommand *, TagCallback);
+void ParseMessage(unsigned short, TagCallbackInfo *);
 extern u8 target_021a0a38[];
-int target_0200b678(const void *, int, const char *, const char **);
+int MeasureTextLine(const void *, int, const char *, const char **);
 }
 
-extern "C" int main_020430ec_usa_CountMessageLines(const char *text) {
+extern "C" int CountMessageLines(const char *text) {
   if (!text)
     return 0;
   char glyph[32];
@@ -17,7 +23,7 @@ extern "C" int main_020430ec_usa_CountMessageLines(const char *text) {
   while (true) {
     cmd.kind = 0xffff;
     cmd.flag = 0;
-    text += target_02042ebc(text, glyph, &color, &cmd, target_0200ba7c);
+    text += ReadMessageGlyph(text, glyph, &color, &cmd, ParseMessage);
     if (cmd.kind == 0xffff) {
       if (!*glyph)
         break;
@@ -26,7 +32,7 @@ extern "C" int main_020430ec_usa_CountMessageLines(const char *text) {
           ++result;
         current = 0;
       }
-      current += target_0200b678(target_021a0a38, 2, glyph, 0);
+      current += MeasureTextLine(target_021a0a38, 2, glyph, 0);
     } else {
       int stop = 0;
       switch (cmd.kind) {

@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Base64Decode ov030_0220f124_usa_Base64Decode
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -7,7 +10,7 @@ extern "C" {
 u32 target_0220f0b4(u8);
 }
 
-extern "C" s32 ov030_0220f124_usa_Base64Decode(const u8 *src, u8 *dst, u32 len, u32 cap)
+extern "C" s32 Base64Decode(const u8 *src, u8 *dst, u32 len, u32 cap)
 {
     u32 out = (len * 3) >> 2;
     s32 rem, full, i, j, k;

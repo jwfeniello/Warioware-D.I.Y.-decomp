@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DownloadStartup ov030_02249238_usa_DownloadStartup
+/* NAMES END */
 typedef unsigned char u8;
 typedef void *(*Alloc)(int, int);
 typedef void (*Free)(void *);
@@ -25,7 +28,7 @@ int target_0224a5f4(), target_0224a5b0(), target_02245930(Alloc, Free, int),
 void target_0224a5c8();
 int target_02248f04(u8 *, u8 *, int), target_02248f4c(int);
 }
-extern "C" int ov030_02249238_usa_DownloadStartup(Alloc alloc, Free release,
+extern "C" int DownloadStartup(Alloc alloc, Free release,
                                                   char *url, char *token,
                                                   char *game, char *secret,
                                                   void *callback) {

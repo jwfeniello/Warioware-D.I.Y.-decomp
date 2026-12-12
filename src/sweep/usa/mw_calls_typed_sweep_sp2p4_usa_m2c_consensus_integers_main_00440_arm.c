@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetScrollY main_0200f4f8_usa_m2c_consensus_integers_sweep_sp2p4_cast_implicit
+#define UpdateWidgetScrollYMotion target_0200f3f0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_0200f3f0(void *, s16, s32, s16, s16);
+void UpdateWidgetScrollYMotion(void *, s16, s32, s16, s16);
 
-void main_0200f4f8_usa_m2c_consensus_integers_sweep_sp2p4_cast_implicit(void *arg0, s32 arg1) {
-    target_0200f3f0(arg0, 0, 0, 0, (0 - arg1));
+void SetScrollY(void *arg0, s32 arg1) {
+    UpdateWidgetScrollYMotion(arg0, 0, 0, 0, (0 - arg1));
 }
 

@@ -1,3 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CompleteChannelRequest main_0201c3f8_usa_CompleteChannelRequest
+#define MemCopyWrapper target_0201856c
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define RemoveOwnedChannelEntries target_0201b298
+#define ClearChannelEntry target_0201c3ac
+#define SetChannelSlotMode target_02018774
+/* NAMES END */
 struct Owner {
   char pad[33];
   unsigned char closed;
@@ -15,10 +24,10 @@ struct Manager {
   Request requests[10];
 };
 extern "C" {
-unsigned target_02094b6c();
-void target_02094b80(unsigned), target_0201856c(int),
-    target_0201b298(Manager *, Owner *, int),
-    target_0201c3ac(Manager *, Request *), target_02018774(Owner *, int);
+unsigned DisableIrq();
+void SetIrqDisableBit(unsigned), MemCopyWrapper(int),
+    RemoveOwnedChannelEntries(Manager *, Owner *, int),
+    ClearChannelEntry(Manager *, Request *), SetChannelSlotMode(Owner *, int);
 }
 
 // Empty scope object with a user-declared constructor and destructor; it
@@ -29,13 +38,13 @@ struct ScopeTag {
 };
 
 extern "C" void
-main_0201c3f8_usa_CompleteChannelRequest(Manager *s, unsigned key, int result) {
+CompleteChannelRequest(Manager *s, unsigned key, int result) {
   Request *found;
   ScopeTag scope;
-  unsigned irq = target_02094b6c();
+  unsigned irq = DisableIrq();
   found = 0;
   if (!s->count)
-    target_0201856c(3769);
+    MemCopyWrapper(3769);
   if (s->count)
     --s->count;
   for (unsigned i = 0; i < 10; ++i) {
@@ -46,9 +55,9 @@ main_0201c3f8_usa_CompleteChannelRequest(Manager *s, unsigned key, int result) {
   }
   if (found) {
     if (found->done)
-      target_0201856c(3787);
+      MemCopyWrapper(3787);
     found->done = 1;
     found->result = result;
   }
-  target_02094b80(irq);
+  SetIrqDisableBit(irq);
 }

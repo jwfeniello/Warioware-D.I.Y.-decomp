@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectRecordTabAndMoveCursor ov014_021e09d8_usa_m2c_sweep_sp2p4_byte_s
+#define SetControlVisibility target_0200ea20
+#define MoveSpriteToObjectPos target_0200f144
+#define RefreshSelectedTab target_021e18a8
+#define SelectRecordTabItem target_021e1c78
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,13 +25,13 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_0200ea20();
- target_0200f144();
- target_021e18a8();
- target_021e1c78();
+ SetControlVisibility();
+ MoveSpriteToObjectPos();
+ RefreshSelectedTab();
+ SelectRecordTabItem();
 extern s32 target_021a2c28;
 
-void ov014_021e09d8_usa_m2c_sweep_sp2p4_byte_s(void *arg0) {
+void SelectRecordTabAndMoveCursor(void *arg0) {
     s32 temp_ip;
     s32 temp_r1;
     s32 var_lr;
@@ -44,11 +51,11 @@ void ov014_021e09d8_usa_m2c_sweep_sp2p4_byte_s(void *arg0) {
     target_021a2c28 = M2C_FIELD(arg0, s32 *, 0x12964);
     M2C_FIELD(arg0, s32 *, 0x12964) = -1;
     M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
-    target_0200f144(((void *)arg0) + 0x4984, (target_021a2c28 * 0x170) + temp_r1, 8, 4);
+    MoveSpriteToObjectPos(((void *)arg0) + 0x4984, (target_021a2c28 * 0x170) + temp_r1, 8, 4);
     M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) & ~0x80);
-    target_0200ea20(((void *)arg0) + 0x344C, 1);
-    target_0200ea20(((void *)arg0) + 0x3974, 0);
-    target_021e18a8(arg0);
-    target_021e1c78(arg0, target_021a2c28);
+    SetControlVisibility(((void *)arg0) + 0x344C, 1);
+    SetControlVisibility(((void *)arg0) + 0x3974, 0);
+    RefreshSelectedTab(arg0);
+    SelectRecordTabItem(arg0, target_021a2c28);
 }
 

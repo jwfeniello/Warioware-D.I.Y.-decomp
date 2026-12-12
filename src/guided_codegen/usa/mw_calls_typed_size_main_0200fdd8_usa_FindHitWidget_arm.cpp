@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FindHitWidget main_0200fdd8_usa_FindHitWidget
+/* NAMES END */
 typedef unsigned char u8;
 struct Widget {
   virtual void method0();
@@ -25,7 +28,7 @@ struct Widget {
   void *owner;
 };
 
-extern "C" Widget *main_0200fdd8_usa_FindHitWidget(Widget *w, short x,
+extern "C" Widget *FindHitWidget(Widget *w, short x,
                                                    short y) {
   if (!w->owner)
     return 0;

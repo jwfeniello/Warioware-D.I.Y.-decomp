@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshSelectedTab ov014_021e18a8_usa_RefreshSelectedTab
+#define GetMessageString target_0200c3cc
+#define ResetScrollState target_02017330
+#define LoadSelectedTabTilemap target_021e1994
+#define UpdateRecordTabModeControls target_021e1a10
+#define UpdateRecordTabSelection target_021e1ad0
+/* NAMES END */
 typedef unsigned char u8;
 struct Attr {
   unsigned short low : 10, priority : 2, rest : 4;
@@ -5,12 +13,12 @@ struct Attr {
 extern "C" {
 extern int target_021a2c10;
 extern u8 target_021a2760[];
-u8 *target_0200c3cc(u8 *, int);
-void target_02017330(u8 *), target_021e1994(u8 *), target_021e1a10(u8 *),
-    target_021e1ad0(u8 *);
+u8 *GetMessageString(u8 *, int);
+void ResetScrollState(u8 *), LoadSelectedTabTilemap(u8 *), UpdateRecordTabModeControls(u8 *),
+    UpdateRecordTabSelection(u8 *);
 }
 
-extern "C" void ov014_021e18a8_usa_RefreshSelectedTab(u8 *s) {
+extern "C" void RefreshSelectedTab(u8 *s) {
   for (int i = 0; i < 2; i++) {
     u8 *widget = s + 0x2714 + i * 0x174;
     int priority = i != target_021a2c10;
@@ -18,15 +26,15 @@ extern "C" void ov014_021e18a8_usa_RefreshSelectedTab(u8 *s) {
   }
   switch (target_021a2c10) {
   case 0:
-    *(u8 **)(s + 0x2324) = target_0200c3cc(target_021a2760, 0x1b0001);
+    *(u8 **)(s + 0x2324) = GetMessageString(target_021a2760, 0x1b0001);
     break;
   case 1:
-    *(u8 **)(s + 0x2324) = target_0200c3cc(target_021a2760, 0x1b0002);
+    *(u8 **)(s + 0x2324) = GetMessageString(target_021a2760, 0x1b0002);
     break;
   }
-  target_02017330(s + 0x22e4);
+  ResetScrollState(s + 0x22e4);
   s[0x2334] = 1;
-  target_021e1994(s);
-  target_021e1a10(s);
-  target_021e1ad0(s);
+  LoadSelectedTabTilemap(s);
+  UpdateRecordTabModeControls(s);
+  UpdateRecordTabSelection(s);
 }

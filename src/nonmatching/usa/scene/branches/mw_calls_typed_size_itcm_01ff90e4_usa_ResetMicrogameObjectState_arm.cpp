@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetMicrogameObjectState itcm_01ff90e4_usa_ResetMicrogameObjectState
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned long long Mask;
 struct RuleState {
@@ -39,7 +42,7 @@ inline void resetBounds(u8 *object, int a) {
   extents[0xe0 / 4] = 0;
 }
 
-extern "C" void itcm_01ff90e4_usa_ResetMicrogameObjectState(u8 *object) {
+extern "C" void ResetMicrogameObjectState(u8 *object) {
   *(u8 *)(object + 0) = 0;
   *(u8 *)(object + 1) = 0;
   *(u8 *)(object + 2) = 0;

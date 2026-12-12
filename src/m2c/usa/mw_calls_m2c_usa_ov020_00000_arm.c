@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallShutdownSceneThread ov020_021df250_usa_m2c
+#define TailCallLocalFunc_021df25c ov020_021df25c_usa_m2c
+#define CallSetupSceneObjectsA ov020_021df26c_usa_m2c
+#define ShutdownSceneThread target_021e08a8
+#define SetupSceneObjects target_021e32fc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -19,18 +26,18 @@ typedef s64 M2C_UNK64;
 
 
  target_021df314();
- target_021e08a8();
- target_021e32fc();
+ ShutdownSceneThread();
+ SetupSceneObjects();
 
-void ov020_021df250_usa_m2c(void) {
-    target_021e08a8();
+void CallShutdownSceneThread(void) {
+    ShutdownSceneThread();
 }
 
-void ov020_021df25c_usa_m2c(void) {
+void TailCallLocalFunc_021df25c(void) {
     target_021df314();
 }
 
-void ov020_021df26c_usa_m2c(void) {
-    target_021e32fc();
+void CallSetupSceneObjectsA(void) {
+    SetupSceneObjects();
 }
 

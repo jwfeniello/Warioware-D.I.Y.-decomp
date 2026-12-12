@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowGraphicsMainModeControls ov017_021ef5c4_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define SelectNodeEntry target_02011cc8
+#define RefreshGraphicsCanvasControls target_021ef030
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,15 +38,15 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern s16 target_021a2b78;
-void target_0200ea20(void *, s32);
-void target_02011960(void *, s32, s32);
-void target_02011cc8(void *, s16);
-void target_021ef030(void *);
+void SetControlVisibility(void *, s32);
+void SetEntryAnimation(void *, s32, s32);
+void SelectNodeEntry(void *, s16);
+void RefreshGraphicsCanvasControls(void *);
 
-void ov017_021ef5c4_usa_m2c_stackargs_sweep_sp2p4_natural_o2p(void *arg0) {
+void ShowGraphicsMainModeControls(void *arg0) {
     s32 var_r2;
 
-    target_021ef030(arg0);
+    RefreshGraphicsCanvasControls(arg0);
     M2C_FIELD(arg0, u8 *, 0x90C4) = (u8) (M2C_FIELD(arg0, u8 *, 0x90C4) & ~1);
     M2C_FIELD(arg0, u8 *, 0x93A4) = (u8) ((M2C_FIELD(arg0, u8 *, 0x93A4) & ~1) | 1);
     M2C_FIELD(arg0, u8 *, 0xAD84) = (u8) ((M2C_FIELD(arg0, u8 *, 0xAD84) & ~1) | (M2C_FIELD(arg0, u8 *, 0x1CD9D) & 1));
@@ -56,12 +63,12 @@ void ov017_021ef5c4_usa_m2c_stackargs_sweep_sp2p4_natural_o2p(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x3558) = (u8) ((M2C_FIELD(arg0, u8 *, 0x3558) & ~1) | (M2C_FIELD(arg0, u8 *, 0x1CD9D) & 1));
     M2C_FIELD(arg0, u8 *, 0x30FC) = (u8) ((M2C_FIELD(arg0, u8 *, 0x30FC) & ~1) | (M2C_FIELD(arg0, u8 *, 0x1CD9D) & 1));
     M2C_FIELD(arg0, u8 *, 0x36CC) = (u8) ((M2C_FIELD(arg0, u8 *, 0x36CC) & ~1) | (M2C_FIELD(arg0, u8 *, 0x1CD9D) & 1));
-    target_0200ea20(arg0 + 0xBD28, 0);
-    target_02011cc8(arg0 + 0x654C, target_021a2b78);
-    target_0200ea20(arg0 + 0x1C380, 1);
-    target_02011960(arg0 + 0xE2C8, 0, (s32) M2C_FIELD(arg0, u8 *, 0x1CD9D));
-    target_0200ea20(arg0 + 0xE2C8, 1);
-    target_0200ea20(arg0 + 0xE158, 0);
-    target_0200ea20(arg0 + 0xEF20, 0);
+    SetControlVisibility(arg0 + 0xBD28, 0);
+    SelectNodeEntry(arg0 + 0x654C, target_021a2b78);
+    SetControlVisibility(arg0 + 0x1C380, 1);
+    SetEntryAnimation(arg0 + 0xE2C8, 0, (s32) M2C_FIELD(arg0, u8 *, 0x1CD9D));
+    SetControlVisibility(arg0 + 0xE2C8, 1);
+    SetControlVisibility(arg0 + 0xE158, 0);
+    SetControlVisibility(arg0 + 0xEF20, 0);
 }
 

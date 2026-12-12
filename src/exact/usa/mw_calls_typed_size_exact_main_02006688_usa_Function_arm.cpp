@@ -1,11 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MixStereoSamples main_02006688_usa_Function
+#define _s32_div_f target_020b3f68
+#define RuntimeU32Div target_020b4174
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-u32 target_020b4174(u32 num, u32 den);
-s32 target_020b3f68(s32 num, s32 den);
+u32 RuntimeU32Div(u32 num, u32 den);
+s32 _s32_div_f(s32 num, s32 den);
 }
 
 struct State {
@@ -17,7 +22,7 @@ struct State {
 
 #define CLAMP16(v) ((v) > 0x7fff ? 0x7fff : ((v) < -0x8000 ? -0x8000 : (v)))
 
-extern "C" void main_02006688_usa_Function(s16 *left, s16 *right, u32 count, int skip, void *arg)
+extern "C" void MixStereoSamples(s16 *left, s16 *right, u32 count, int skip, void *arg)
 {
     u32 level;
     s32 drive;
@@ -38,14 +43,14 @@ extern "C" void main_02006688_usa_Function(s16 *left, s16 *right, u32 count, int
     if (state->counter >= 15)
         state->counter = 0;
     level = state->level;
-    drive = target_020b3f68((level * 3) << 14, 0x7f) + 0x8000;
-    volume = target_020b3f68((0x7f - level) * 0x19a, 0x7f) + 0x99 + 0x100;
+    drive = _s32_div_f((level * 3) << 14, 0x7f) + 0x8000;
+    volume = _s32_div_f((0x7f - level) * 0x19a, 0x7f) + 0x99 + 0x100;
     off = (count * state->counter) >> 1;
     rate = state->rate;
     if (rate != 0 && *rate != 0)
-        volume = target_020b4174(*rate << 12, 0xfa);
+        volume = RuntimeU32Div(*rate << 12, 0xfa);
     hist = state->hist;
-    feedback = target_020b3f68(drive, 0x50);
+    feedback = _s32_div_f(drive, 0x50);
 
     for (i = 0; i < (count >> 1); i++) {
         s32 r;

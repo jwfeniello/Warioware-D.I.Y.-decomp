@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowTransferOptionMessage_Flag0 ov005_021ebad8_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define ShowTransferOptionMessage_Flag1 ov005_021ebb3c_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define SetupTransferModePanelText ov005_021ebd38_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define GetMessageString target_0200c3cc
+#define SetTransferDialogText target_021fc71c
+#define RefreshTransferPanelEntrySprites target_02201b00
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -40,45 +48,45 @@ typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_02205a70;
 extern s32 target_021a2760;
 extern s32 target_021a2bd8;
-s8 * target_0200c3cc();
-void target_021fc71c();
-void target_02201b00();
+s8 * GetMessageString();
+void SetTransferDialogText();
+void RefreshTransferPanelEntrySprites();
 
-void ov005_021ebad8_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0, s32 arg1) {
+void ShowTransferOptionMessage_Flag0(void *arg0, s32 arg1) {
     s32 var_r1;
 
     target_021a2bd8 = 0;
-    target_02201b00(arg0, (void *) arg1, M2C_FIELD(&target_02205a70, const Copy2 *, 0x0));
+    RefreshTransferPanelEntrySprites(arg0, (void *) arg1, M2C_FIELD(&target_02205a70, const Copy2 *, 0x0));
     if (target_021a2bd8 == 0) {
         var_r1 = 0x70002;
     } else {
         var_r1 = 0x70003;
     }
-    target_021fc71c(arg0, target_0200c3cc(&target_021a2760, var_r1), 0);
+    SetTransferDialogText(arg0, GetMessageString(&target_021a2760, var_r1), 0);
 }
 
-void ov005_021ebb3c_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0, s32 arg1) {
+void ShowTransferOptionMessage_Flag1(void *arg0, s32 arg1) {
     s32 var_r1;
 
     target_021a2bd8 = 1;
-    target_02201b00(arg0, (void *) arg1, M2C_FIELD(&target_02205a70, const Copy2 *, 0x0));
+    RefreshTransferPanelEntrySprites(arg0, (void *) arg1, M2C_FIELD(&target_02205a70, const Copy2 *, 0x0));
     if (target_021a2bd8 == 0) {
         var_r1 = 0x70002;
     } else {
         var_r1 = 0x70003;
     }
-    target_021fc71c(arg0, target_0200c3cc(&target_021a2760, var_r1), 0);
+    SetTransferDialogText(arg0, GetMessageString(&target_021a2760, var_r1), 0);
 }
 
-void ov005_021ebd38_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0, s32 arg1) {
+void SetupTransferModePanelText(void *arg0, s32 arg1) {
     s32 var_r1;
 
-    target_02201b00(arg0, (void *) arg1, M2C_FIELD(&target_02205a70, const Copy2 *, 0x0));
+    RefreshTransferPanelEntrySprites(arg0, (void *) arg1, M2C_FIELD(&target_02205a70, const Copy2 *, 0x0));
     if (target_021a2bd8 == 0) {
         var_r1 = 0x70002;
     } else {
         var_r1 = 0x70003;
     }
-    target_021fc71c(arg0, target_0200c3cc(&target_021a2760, var_r1), 0);
+    SetTransferDialogText(arg0, GetMessageString(&target_021a2760, var_r1), 0);
 }
 

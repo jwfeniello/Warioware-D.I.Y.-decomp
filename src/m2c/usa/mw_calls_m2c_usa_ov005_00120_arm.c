@@ -1,4 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallConfigureTransferCallbacksAndReset ov005_021e7a1c_usa_m2c
+#define StartTransferPromptMode4 ov005_021e79d8_usa_m2c
+#define InitTransferSceneControls ov005_021e71cc_usa_m2c
+#define ResumeTransferSceneIfInactive ov005_021e76d0_usa_m2c
+#define UpdateTransferSelectionPreviewControlsMode2 ov005_021e65fc_usa_m2c
+#define CallConfigureSceneCallbacks_021e6860 ov005_021e7564_usa_m2c
+#define ConfigureSceneCallbacks_021e6860 target_021e6860
+#define UpdateTransferSelectionPreviewControls target_021e660c
+#define ConfigureSceneCallbacks_021e67f0 target_021e67f0
+#define ConfigureTransferCallbacksAndReset target_021e7a48
+#define ConfigureTransferSceneLayers target_021fa5b0
+#define StartTransferPromptAction target_021fc26c
+#define ResetControlCallbackState target_021fce5c
+#define RequestTransferChannelItem target_021ff748
+#define IsTransferWidgetInactive target_02202b90
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,50 +35,50 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_021e660c();
- target_021e67f0();
- target_021e6860();
- target_021e7a48();
- target_021fa5b0();
- target_021fc26c();
+ UpdateTransferSelectionPreviewControls();
+ ConfigureSceneCallbacks_021e67f0();
+ ConfigureSceneCallbacks_021e6860();
+ ConfigureTransferCallbacksAndReset();
+ ConfigureTransferSceneLayers();
+ StartTransferPromptAction();
  target_021fcbf4();
- target_021fce5c();
- target_021ff748();
+ ResetControlCallbackState();
+ RequestTransferChannelItem();
 extern M2C_UNK target_02205eb8;
 extern M2C_UNK target_02205ef0;
-s32 target_02202b90();
+s32 IsTransferWidgetInactive();
 
-void ov005_021e7a1c_usa_m2c(void) {
-    target_021e7a48();
+void CallConfigureTransferCallbacksAndReset(void) {
+    ConfigureTransferCallbacksAndReset();
 }
 
-void ov005_021e79d8_usa_m2c(void *arg0) {
+void StartTransferPromptMode4(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x25DE) = 1;
-    target_021ff748(arg0, 4);
+    RequestTransferChannelItem(arg0, 4);
     M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) | 0x80);
-    target_021fc26c(arg0, M2C_FIELD(&target_02205eb8, s32 *, 0), M2C_FIELD(&target_02205eb8, s32 *, 4));
+    StartTransferPromptAction(arg0, M2C_FIELD(&target_02205eb8, s32 *, 0), M2C_FIELD(&target_02205eb8, s32 *, 4));
 }
 
-void ov005_021e71cc_usa_m2c(void *arg0) {
-    target_021fa5b0(arg0, 1);
-    target_021fce5c(arg0);
+void InitTransferSceneControls(void *arg0) {
+    ConfigureTransferSceneLayers(arg0, 1);
+    ResetControlCallbackState(arg0);
     target_021fcbf4(arg0, 0, M2C_FIELD(arg0, u8 *, 0x25AA), M2C_FIELD(arg0, s32 *, 0x25D0), M2C_FIELD(arg0, s32 *, 0x25D4));
-    target_021e6860(arg0);
+    ConfigureSceneCallbacks_021e6860(arg0);
 }
 
-void ov005_021e76d0_usa_m2c(void *arg0) {
-    if (target_02202b90() == 0) {
+void ResumeTransferSceneIfInactive(void *arg0) {
+    if (IsTransferWidgetInactive() == 0) {
         return;
     }
     M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) & ~0x80);
-    target_021e67f0(arg0, M2C_FIELD(&target_02205ef0, s32 *, 0), M2C_FIELD(&target_02205ef0, s32 *, 4));
+    ConfigureSceneCallbacks_021e67f0(arg0, M2C_FIELD(&target_02205ef0, s32 *, 0), M2C_FIELD(&target_02205ef0, s32 *, 4));
 }
 
-void ov005_021e65fc_usa_m2c(void *arg0, s32 arg1) {
-    target_021e660c(arg0, arg1, 2);
+void UpdateTransferSelectionPreviewControlsMode2(void *arg0, s32 arg1) {
+    UpdateTransferSelectionPreviewControls(arg0, arg1, 2);
 }
 
-void ov005_021e7564_usa_m2c(void) {
-    target_021e6860();
+void CallConfigureSceneCallbacks_021e6860(void) {
+    ConfigureSceneCallbacks_021e6860();
 }
 

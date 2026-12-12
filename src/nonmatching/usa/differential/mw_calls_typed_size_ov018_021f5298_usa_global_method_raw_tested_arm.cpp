@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define _s32_div_f target_020b3f68
+#define UpdateTrackPlayMarker target_021f706c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -8,16 +14,16 @@ struct Config { u8 pad[6]; u8 count; };
 struct Scroll { u8 pad[0x1f4]; s32 y; };
 struct Row5 { s16 v[5]; };
 
-extern "C" int target_020b3f68(int, int);
+extern "C" int _s32_div_f(int, int);
 extern "C" Scroll target_020c94f4;
 extern "C" s32 target_021a2bf4;
 extern "C" Config *target_021a2c1c;
 extern "C" const Row5 target_021fef88;
 extern "C" const s16 target_021fef9c[];
 extern "C" const s32 target_021fefcc[];
-extern "C" void target_0200aa2c(void *, s16);
-extern "C" void target_0200ea20(void *, int);
-extern "C" void target_021f706c(void *, int, int, int);
+extern "C" void SetSpriteAnimationIndex(void *, s16);
+extern "C" void SetControlVisibility(void *, int);
+extern "C" void UpdateTrackPlayMarker(void *, int, int, int);
 
 struct Object_021a0b5c {
     void method_0200906c(s32, s32, s32, s32, void *, s32, s32);
@@ -52,24 +58,24 @@ extern "C" void ov018_021f5298_usa_global_method_raw(u8 *self)
     else
         target_021a0b5c.method_0200906c(0x18, 6, 0x10, 0xf, self + 0x2528, 0, 6);
     target_020c94f4.y = -0x20;
-    v = target_020b3f68((pos - cur * 0xf0000) * 0xc0, 0xf0000) + 0x20;
+    v = _s32_div_f((pos - cur * 0xf0000) * 0xc0, 0xf0000) + 0x20;
     F16(0xda28) = (s16)v;
     F16(0xdb98) = (s16)v;
     F16(0xdd08) = v - 1;
     F16(0x18128) = -target_020c94f4.y;
     F16(0x18408) = 2 - target_020c94f4.y;
     if (cur % 2 != 0)
-        target_0200aa2c(self + 0x181dc, 0xe2);
+        SetSpriteAnimationIndex(self + 0x181dc, 0xe2);
     else
-        target_0200aa2c(self + 0x181dc, 0xe1);
-    target_0200aa2c(self + 0x184bc, cur * 2 + 0xb2);
+        SetSpriteAnimationIndex(self + 0x181dc, 0xe1);
+    SetSpriteAnimationIndex(self + 0x184bc, cur * 2 + 0xb2);
     F16(0x18298) = 0xc0 - target_020c94f4.y;
     F16(0x18578) = 0xc2 - target_020c94f4.y;
     if (next % 2 != 0)
-        target_0200aa2c(self + 0x1834c, 0xe2);
+        SetSpriteAnimationIndex(self + 0x1834c, 0xe2);
     else
-        target_0200aa2c(self + 0x1834c, 0xe1);
-    target_0200aa2c(self + 0x1862c, next * 2 + 0xb2);
+        SetSpriteAnimationIndex(self + 0x1834c, 0xe1);
+    SetSpriteAnimationIndex(self + 0x1862c, next * 2 + 0xb2);
 
     base8 = target_021a2bf4 * 8;
     y0 = 0xf - target_020c94f4.y;
@@ -93,10 +99,10 @@ extern "C" void ov018_021f5298_usa_global_method_raw(u8 *self)
             off = (j * 11 + i) * 0x170;
             item = self + 0x13204 + off;
             if (bits != 0) {
-                target_0200aa2c(item + 0xc8, bits + target_021fef9c[j]);
-                target_0200ea20(item, 1);
+                SetSpriteAnimationIndex(item + 0xc8, bits + target_021fef9c[j]);
+                SetControlVisibility(item, 1);
             } else {
-                target_0200ea20(item, 0);
+                SetControlVisibility(item, 0);
             }
             F16(off + 0x13218) = y;
             F16(off + 0x1321a) = j * 0x14 + 0x46;
@@ -118,5 +124,5 @@ extern "C" void ov018_021f5298_usa_global_method_raw(u8 *self)
             flag = 1;
     }
     for (i = 0; i < 5; i++)
-        target_021f706c(self, i, arr.v[i], flag);
+        UpdateTrackPlayMarker(self, i, arr.v[i], flag);
 }

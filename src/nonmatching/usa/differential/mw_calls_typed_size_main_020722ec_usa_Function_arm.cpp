@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopyBytes target_020a8c44
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
@@ -22,7 +25,7 @@ extern "C" void target_02071db4(u8 *, Packet *, s8 *, int, int);
 extern "C" void target_020a67b8(s8 *, char *, int *);
 extern "C" void target_02071794(u8 *, s8 *);
 extern "C" void target_020716f4(u8 *, Packet *, s8 *, int);
-extern "C" void target_020a8c44(void *, const void *, int);
+extern "C" void MemCopyBytes(void *, const void *, int);
 extern "C" int target_02072070(u8 *, u32);
 extern "C" void target_02071f48(u8 *, s8 *, int);
 extern "C" void target_02050140(int, u8 *, int, int, int, int);
@@ -89,7 +92,7 @@ extern "C" void main_020722ec_usa_Function(u8 *obj, s8 *buf, int len, int arg) {
     if (len > 0x20)
       len = 0x20;
     pkt.buf[0] = 5;
-    target_020a8c44(pkt.buf + pkt.len, data, len);
+    MemCopyBytes(pkt.buf + pkt.len, data, len);
     pkt.len += len;
     break;
   case 4:

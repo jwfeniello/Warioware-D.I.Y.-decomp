@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleEditorSubpanelCloseButton ov019_021e7da8_usa_m2c_records_members_objects_sweep_sp2p4_args_s
+#define ActivateButtonAndPlaySound target_02037bd4
+#define StopSoundHandle_02005be0 target_02005be0
+#define ResetEditorIdleTimer target_02039d3c
+#define InvalidateEditorListItems target_021fc764
+#define AnimateEditorSlotControlMove target_021fd270
+#define SetupScrolledPanelSlideB target_0220323c
+#define PositionEditorPanel_0220421c target_0220421c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,11 +39,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02005be0_arg0 {
+struct Data_StopSoundHandle_02005be0_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_02039d3c_arg0 {
+struct Data_ResetEditorIdleTimer_arg0 {
     u8 padding_0[9408];
     u32 field_24c0;
 };
@@ -93,15 +103,15 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-void target_02005be0();
-void target_02037bd4();
-void target_02039d3c();
-void target_021fc764();
-void target_021fd270();
-void target_0220323c();
-void target_0220421c();
+void StopSoundHandle_02005be0();
+void ActivateButtonAndPlaySound();
+void ResetEditorIdleTimer();
+void InvalidateEditorListItems();
+void AnimateEditorSlotControlMove();
+void SetupScrolledPanelSlideB();
+void PositionEditorPanel_0220421c();
 
-void ov019_021e7da8_usa_m2c_records_members_objects_sweep_sp2p4_args_s(struct Data_func_ov019_021e7da8_arg0 *arg0, s32 arg1) {
+void HandleEditorSubpanelCloseButton(struct Data_func_ov019_021e7da8_arg0 *arg0, s32 arg1) {
     s32 outgoing_0;
     u32 temp_r0;
     u32 temp_r2;
@@ -110,25 +120,25 @@ void ov019_021e7da8_usa_m2c_records_members_objects_sweep_sp2p4_args_s(struct Da
     switch (temp_r2) {
     case 0x1C:
         outgoing_0 = 0;
-        target_02037bd4(arg0, (void *) arg1, 0U, 1, outgoing_0);
+        ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, 1, outgoing_0);
         break;
     case 0x3F:
         outgoing_0 = 0;
-        target_02037bd4(arg0, (void *) arg1, 0U, 4, outgoing_0);
+        ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, 4, outgoing_0);
         break;
     case 0x44:
         outgoing_0 = 0;
-        target_02037bd4(arg0, (void *) arg1, 0U, 7, outgoing_0);
+        ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, 7, outgoing_0);
         break;
     }
     arg0->field_58 |= 0x80;
-    target_0220323c((struct Data_func_ov019_0220323c_arg0 *) arg0, (struct Data_func_ov019_0220323c_arg1 *) (&arg0->padding_59[0x547] + 0x21000));
-    target_021fc764((struct Data_func_ov019_021fc764_arg0 *) arg0);
-    target_02005be0((struct Data_func_02005be0_arg0 *) (&arg0->padding_59[0x987] + 0x2000), 0);
-    target_0220421c((struct Data_func_ov019_0220421c_arg0 *) arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetupScrolledPanelSlideB((struct Data_func_ov019_0220323c_arg0 *) arg0, (struct Data_func_ov019_0220323c_arg1 *) (&arg0->padding_59[0x547] + 0x21000));
+    InvalidateEditorListItems((struct Data_func_ov019_021fc764_arg0 *) arg0);
+    StopSoundHandle_02005be0((struct Data_StopSoundHandle_02005be0_arg0 *) (&arg0->padding_59[0x987] + 0x2000), 0);
+    PositionEditorPanel_0220421c((struct Data_func_ov019_0220421c_arg0 *) arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
     arg0->field_ef4c &= ~1;
     if (((u32) (arg0->field_eddc << 0x1F) >> 0x1F) != 0) {
-        target_021fd270(arg0, 0, 2);
+        AnimateEditorSlotControlMove(arg0, 0, 2);
         arg0->field_eddc &= ~1;
     }
     arg0->field_4084 &= ~1;
@@ -146,6 +156,6 @@ void ov019_021e7da8_usa_m2c_records_members_objects_sweep_sp2p4_args_s(struct Da
         arg0->field_2b7ec += 1;
         break;
     }
-    target_02039d3c((struct Data_func_02039d3c_arg0 *) arg0);
+    ResetEditorIdleTimer((struct Data_ResetEditorIdleTimer_arg0 *) arg0);
 }
 

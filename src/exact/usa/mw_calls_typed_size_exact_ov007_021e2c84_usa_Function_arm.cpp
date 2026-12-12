@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshVisibleRecordRows ov007_021e2c84_usa_Function
+#define StartInterpolationReversed target_0200c558
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define AssignVisibleRecordRows target_021e3360
+#define DrawRecordListRow target_021e3cb0
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -33,11 +41,11 @@ struct Self {
   u8 xfb5;
 };
 
-extern "C" int target_0200c558(int, int, int, int, int);
-extern "C" void target_021e3360(Self *);
-extern "C" void target_0200f084(void *, int, int, int, int);
-extern "C" void target_021e3cb0(Self *, int);
-extern "C" int target_020b3f68(int, int);
+extern "C" int StartInterpolationReversed(int, int, int, int, int);
+extern "C" void AssignVisibleRecordRows(Self *);
+extern "C" void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+extern "C" void DrawRecordListRow(Self *, int);
+extern "C" int _s32_div_f(int, int);
 extern "C" u8 target_020c94f4[];
 extern "C" u8 target_021e5f00[];
 extern "C" u8 target_021e6000[];
@@ -48,23 +56,23 @@ extern "C" u8 target_021e6600[];
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 #define S16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 
-extern "C" void ov007_021e2c84_usa_Function(Self *self) {
+extern "C" void RefreshVisibleRecordRows(Self *self) {
   if (self->x93c != 0) {
     self->x93c--;
-    self->x92c = target_0200c558(8 - self->x93c, 0, 8, self->x934, self->x930);
+    self->x92c = StartInterpolationReversed(8 - self->x93c, 0, 8, self->x934, self->x930);
   }
   I32(target_020c94f4, 0xd0) = self->x92c % 32 - 0x52;
   int scroll = self->x92c;
   int q = scroll / 16;
   int m = scroll % 16;
   if (self->x940 != q)
-    target_021e3360(self);
+    AssignVisibleRecordRows(self);
   self->w[36].y = (self->xc44[self->xc40] - q) * 16 + 0x5a - m;
   if (self->x93c != 0)
-    target_0200f084((u8 *)self + 0x872c, 0x7c,
+    MoveWidgetToAbsolutePositionAlt((u8 *)self + 0x872c, 0x7c,
                     (s16)((self->xc44[self->xc40] - q) * 16 + 0x5a - m), 0, 4);
   else
-    target_0200f084((u8 *)self + 0x872c, 0x7c,
+    MoveWidgetToAbsolutePositionAlt((u8 *)self + 0x872c, 0x7c,
                     (s16)((self->xc44[self->xc40] - q) * 16 + 0x5a - m), 8, 4);
 
   int idx;
@@ -77,8 +85,8 @@ extern "C" void ov007_021e2c84_usa_Function(Self *self) {
   for (int i = 0; i < 6; i++) {
     idx = self->x944[i];
     if (self->xfb5 == 0)
-      target_021e3cb0(self, i);
-    int r = target_0200c558(8 - self->xc38, 0, 8, self->x968[idx] << 12, 0);
+      DrawRecordListRow(self, i);
+    int r = StartInterpolationReversed(8 - self->xc38, 0, 8, self->x968[idx] << 12, 0);
     int off = (r >> 12) - m;
     int d = (self->x944[i] - q) * 16;
     self->w[i].y = off + (b0 + d);
@@ -93,7 +101,7 @@ extern "C" void ov007_021e2c84_usa_Function(Self *self) {
       self->w[50 + j].y = self->xf88[j];
     self->w[59].y = self->w[50].y - 2;
     self->w[60].y = self->w[58].y + 2;
-    int r = target_020b3f68(self->x92c << 12, self->x938);
+    int r = _s32_div_f(self->x92c << 12, self->x938);
     s16 t = (s16)((r * self->xfac) / 4096);
     for (int j = 0; j < 9; j++)
       self->w[50 + j].y += t;

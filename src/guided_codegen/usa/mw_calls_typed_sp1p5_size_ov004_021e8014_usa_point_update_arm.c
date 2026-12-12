@@ -1,4 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowMenuControlWithSoundMode5 ov004_021e8014_usa_point_update
+#define ShowControlWithParams target_02012198
+#define ActivateButtonAndPlaySound target_02037bd4
+#define PlaySoundEffect target_02005ba4
+#define ResetMenuSoundState target_02005f8c
+#define SetControlVisibility target_0200ea20
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveSpriteToObjectPos target_0200f144
+#define SetMenuSlotHalfword target_0202a434
+#define CommitSaveWithWorkerSync target_0202c25c
+#define SetSelectedItemFlag target_021e4c04
+#define SetupMenuSlotSprite target_021e5a4c
+#define DrawMenuRecordPage target_021e5d04
+#define StartFadeAndSetCursor_021e6990 target_021e6990
+#define GetMenuSlotValue target_021e7c00
+#define IncrementPageIndexClamped target_021ea244
+#define DecrementCounter_021ea278 target_021ea278
+#define SetSceneSettingValue_0B5A_2B7A target_021ea444
+#define GetSceneSelectionIndex_021ea4b8 target_021ea4b8
+#define GetSceneSelectionIndex_021ea560 target_021ea560
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,29 +60,29 @@ extern M2C_UNK target_021cad24;
 extern M2C_UNK target_021ea6dc;
 extern M2C_UNK target_021eb480;
 extern s16 target_021a2b76;
-extern s32 target_02005ba4();
-extern s32 target_02005f8c();
-extern s32 target_0200ea20();
-extern s32 target_0200f084();
-extern s32 target_0200f144();
-extern s32 target_02012198();
-extern s32 target_0202a434();
-extern s32 target_0202c25c();
-extern s32 target_02037bd4();
+extern s32 PlaySoundEffect();
+extern s32 ResetMenuSoundState();
+extern s32 SetControlVisibility();
+extern s32 MoveWidgetToAbsolutePositionAlt();
+extern s32 MoveSpriteToObjectPos();
+extern s32 ShowControlWithParams();
+extern s32 SetMenuSlotHalfword();
+extern s32 CommitSaveWithWorkerSync();
+extern s32 ActivateButtonAndPlaySound();
 extern s32 target_021e4764();
-extern s32 target_021e4c04();
-extern s32 target_021e5a4c();
-extern s32 target_021e5d04();
-extern s32 target_021e6990();
-extern s32 target_021e7c00();
-extern s32 target_021ea244();
-extern s32 target_021ea278();
-extern s32 target_021ea444();
-extern s32 target_021ea4b8();
-extern s32 target_021ea560();
+extern s32 SetSelectedItemFlag();
+extern s32 SetupMenuSlotSprite();
+extern s32 DrawMenuRecordPage();
+extern s32 StartFadeAndSetCursor_021e6990();
+extern s32 GetMenuSlotValue();
+extern s32 IncrementPageIndexClamped();
+extern s32 DecrementCounter_021ea278();
+extern s32 SetSceneSettingValue_0B5A_2B7A();
+extern s32 GetSceneSelectionIndex_021ea4b8();
+extern s32 GetSceneSelectionIndex_021ea560();
 extern u8 target_021a2b5d;
 
-void ov004_021e8014_usa_point_update(void *arg0, void *arg1) {
+void ShowMenuControlWithSoundMode5(void *arg0, void *arg1) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     s32 outgoing_0;
@@ -69,9 +91,9 @@ void ov004_021e8014_usa_point_update(void *arg0, void *arg1) {
     if (VOL_FIELD(arg0, s32 *, 0x2B44) == 0) {
         VOL_FIELD(arg0, s8 *, 0x23A9C) = 5;
         outgoing_0 = 0;
-        target_02037bd4((s32) arg0, arg1, 0U, 1, outgoing_0);
+        ActivateButtonAndPlaySound((s32) arg0, arg1, 0U, 1, outgoing_0);
         outgoing_0 = 1;
-        target_02012198((s32) (arg0 + 0x239E0), 2, 0x10, 1, (s8) outgoing_0);
+        ShowControlWithParams((s32) (arg0 + 0x239E0), 2, 0x10, 1, (s8) outgoing_0);
         {
             struct Point { s32 x, y; } point;
             point.x = VOL_FIELD(&target_021eb480, s32 *, 0x400);

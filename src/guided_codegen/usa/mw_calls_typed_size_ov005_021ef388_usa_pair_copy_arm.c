@@ -1,4 +1,39 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TransferForwardRecordPairCommand ov005_021ef388_usa_pair_copy
+#define GetTransferContext_020263b8 target_020263b8
+#define ForwardConnectionCommand target_02026894
+#define GetTransferRecordInPair target_021ed528
+#define UpdateTransferRecordValue target_021ef72c
+#define GetMessageString target_0200c3cc
+#define Call_QueueWorkerCommand1 target_02026814
+#define Call_QueueWorkerCommand2 target_0202682c
+#define Call_QueueWorkerCommand8 target_0202686c
+#define ComputeRecordChecksum target_0202d8dc
+#define ComputeSaveRecordChecksum target_0202d914
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define DaysBetweenTransferDates target_021de5a8
+#define LoadTransferScreenAssets target_021ef884
+#define GetTransferTimeRemaining target_021efc98
+#define ValidateTransferRecordBuffers target_021f007c
+#define GetActiveTransferEntry target_021f0910
+#define SetTransferBrowserControlsVisibility target_021f46a4
+#define ConfigureTransferSelectionBindings target_021f9d50
+#define ShowTransferSelectionPreview target_021fae40
+#define SetTransferPanelCallback target_021fbcd8
+#define StartAlternateTransferPromptAction target_021fc350
+#define SetTransferDialogText target_021fc71c
+#define SelectTransferDialogSprites target_021fc8ec
+#define ShowTransferMenuPrompt target_021fcb2c
+#define DisableAllTransferSlots target_0220193c
+#define SetTransferPromptEnabled target_02201bec
+#define StartTransferPromptAnimation target_02202800
+#define GetTransferBuffer_0220298c target_0220298c
+#define GetTransferPromptPayloadBuffer target_022029dc
+#define LoadTransferRecordData target_02202a90
+#define UpdateTransferNumberWidgets target_02202f1c
+#define ResetTransferStreamState target_0220348c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,51 +71,51 @@ extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_02205840;
 extern M2C_UNK target_02205fa0;
 extern M2C_UNK target_02206280;
-extern s32 target_0200c3cc();
-extern s32 target_020263b8();
-extern s32 target_02026814();
-extern s32 target_0202682c();
-extern s32 target_0202686c();
-extern s32 target_02026894();
-extern s32 target_0202d8dc();
-extern s32 target_0202d914();
-extern s32 target_020386ec();
+extern s32 GetMessageString();
+extern s32 GetTransferContext_020263b8();
+extern s32 Call_QueueWorkerCommand1();
+extern s32 Call_QueueWorkerCommand2();
+extern s32 Call_QueueWorkerCommand8();
+extern s32 ForwardConnectionCommand();
+extern s32 ComputeRecordChecksum();
+extern s32 ComputeSaveRecordChecksum();
+extern s32 ConfigurePromptWindow_020386ec();
 extern s32 target_021a2b80;
 extern s32 target_021a2bd0;
-extern s32 target_021de5a8();
-extern s32 target_021ed528();
-extern s32 target_021ef72c();
-extern s32 target_021ef884();
-extern s32 target_021efc98();
-extern s32 target_021f007c();
-extern s32 target_021f0910();
-extern s32 target_021f46a4();
-extern s32 target_021f9d50();
-extern s32 target_021fae40();
-extern s32 target_021fbcd8();
-extern s32 target_021fc350();
-extern s32 target_021fc71c();
-extern s32 target_021fc8ec();
-extern s32 target_021fcb2c();
-extern s32 target_0220193c();
-extern s32 target_02201bec();
-extern s32 target_02202800();
-extern s32 target_0220298c();
-extern s32 target_022029dc();
-extern s32 target_02202a90();
-extern s32 target_02202f1c();
-extern s32 target_0220348c();
+extern s32 DaysBetweenTransferDates();
+extern s32 GetTransferRecordInPair();
+extern s32 UpdateTransferRecordValue();
+extern s32 LoadTransferScreenAssets();
+extern s32 GetTransferTimeRemaining();
+extern s32 ValidateTransferRecordBuffers();
+extern s32 GetActiveTransferEntry();
+extern s32 SetTransferBrowserControlsVisibility();
+extern s32 ConfigureTransferSelectionBindings();
+extern s32 ShowTransferSelectionPreview();
+extern s32 SetTransferPanelCallback();
+extern s32 StartAlternateTransferPromptAction();
+extern s32 SetTransferDialogText();
+extern s32 SelectTransferDialogSprites();
+extern s32 ShowTransferMenuPrompt();
+extern s32 DisableAllTransferSlots();
+extern s32 SetTransferPromptEnabled();
+extern s32 StartTransferPromptAnimation();
+extern s32 GetTransferBuffer_0220298c();
+extern s32 GetTransferPromptPayloadBuffer();
+extern s32 LoadTransferRecordData();
+extern s32 UpdateTransferNumberWidgets();
+extern s32 ResetTransferStreamState();
 extern u8 target_02203b20;
 extern u8 target_02203b28;
 extern void *target_021a2b90;
 
-void ov005_021ef388_usa_pair_copy(void *arg0) {
+void TransferForwardRecordPairCommand(void *arg0) {
     s32 *temp_r5;
     s8 *temp_r0;
 
-    temp_r5 = target_020263b8();
-    temp_r0 = target_021ed528((s32) arg0, target_021a2b80, target_021a2bd0);
+    temp_r5 = GetTransferContext_020263b8();
+    temp_r0 = GetTransferRecordInPair((s32) arg0, target_021a2b80, target_021a2bd0);
     *temp_r0 = 1;
-    target_02026894((s32) temp_r5, (s32) &target_02203b5c, (s32) (temp_r0 + 4), 1, &target_02203928, 1, target_021ef72c, arg0);
+    ForwardConnectionCommand((s32) temp_r5, (s32) &target_02203b5c, (s32) (temp_r0 + 4), 1, &target_02203928, 1, UpdateTransferRecordValue, arg0);
     { typedef struct { u32 x; u32 y; } Pair; *(Pair *)&(M2C_FIELD(arg0, s32 *, 0x2588)) = *(const Pair *)&(M2C_FIELD(&target_02205fa0, s32 *, 0x330)); }
 }

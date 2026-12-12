@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsifree target_0205122c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_0205122c(void *);
+void gsifree(void *);
 
 void main_02077b48_usa_m2c_stackargs_sweep_sp2p4_natural_s(s32 arg0, s32 arg1, s32 *arg2) {
     s32 var_r5;
@@ -52,20 +55,20 @@ void main_02077b48_usa_m2c_stackargs_sweep_sp2p4_natural_s(s32 arg0, s32 arg1, s
                     if (M2C_FIELD(temp_r1, s32 *, 4) == 8) {
                         temp_r0 = M2C_FIELD(temp_r1, void **, 8);
                         if (temp_r0 != NULL) {
-                            target_0205122c(temp_r0);
+                            gsifree(temp_r0);
                         }
                     }
                     temp_r1_2 = arg2[var_r5] + (var_r6 * 0x10);
                     if (M2C_FIELD(temp_r1_2, s32 *, 4) == 5) {
-                        target_0205122c(M2C_FIELD(temp_r1_2, void **, 8));
+                        gsifree(M2C_FIELD(temp_r1_2, void **, 8));
                     }
                     var_r6 += 1;
                 } while (var_r6 < arg0);
             }
-            target_0205122c((void *) arg2[var_r5]);
+            gsifree((void *) arg2[var_r5]);
             var_r5 += 1;
         } while (var_r5 < arg1);
     }
-    target_0205122c(arg2);
+    gsifree(arg2);
 }
 

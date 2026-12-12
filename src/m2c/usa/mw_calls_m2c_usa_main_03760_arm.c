@@ -1,4 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TryLockCartridge main_02092bb8_usa_m2c
+#define RegisterHandlerNoFlag_02092af4 main_02092af4_usa_m2c
+#define LockCardBusWithCallback main_02092b04_usa_m2c
+#define SelectMode3 main_020925e4_usa_m2c
+#define RegisterHandlerNoFlag main_020929f4_usa_m2c
+#define LockCartridge main_02092b80_usa_m2c
+#define SelectMode5 main_02092604_usa_m2c
+#define SelectMode7 main_02092624_usa_m2c
+#define SelectMode4 main_020925f4_usa_m2c
+#define SelectMode1 main_020925c4_usa_m2c
+#define TryLockCardBus main_02092b30_usa_m2c
+#define SelectMode2 main_020925d4_usa_m2c
+#define SelectMode6 main_02092614_usa_m2c
+#define RegisterHandlerNoFlag_02092a78 main_02092a78_usa_m2c
+#define SelectMode0 main_020925b4_usa_m2c
+#define UnlockCartridge main_02092b9c_usa_m2c
+#define ClearExmemcntBit11 target_02092bd4
+#define ClearExmemcntBit7 target_02092b50
+#define SetExmemcntBit7 target_02092b68
+#define SetExmemcntBit11 target_02092bec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,72 +47,72 @@ typedef s64 M2C_UNK64;
  target_02092a78();
  target_02092a88();
  target_02092af4();
-void target_02092b50();
-void target_02092b68();
-void target_02092bd4();
-void target_02092bec();
+void ClearExmemcntBit7();
+void SetExmemcntBit7();
+void ClearExmemcntBit11();
+void SetExmemcntBit11();
 
-void main_02092bb8_usa_m2c(s16 arg0) {
-    target_02092af4(arg0, (void *)0x027FFFE0, target_02092bd4);
+void TryLockCartridge(s16 arg0) {
+    target_02092af4(arg0, (void *)0x027FFFE0, ClearExmemcntBit11);
 }
 
-void main_02092af4_usa_m2c(s16 arg0, void *arg1, void (*arg2)()) {
+void RegisterHandlerNoFlag_02092af4(s16 arg0, void *arg1, void (*arg2)()) {
     target_02092a88(arg0, arg1, arg2, 0);
 }
 
-void main_02092b04_usa_m2c(s32 arg0) {
-    target_02092a04(arg0, (void *)0x027FFFE8, target_02092b68, 1);
+void LockCardBusWithCallback(s32 arg0) {
+    target_02092a04(arg0, (void *)0x027FFFE8, SetExmemcntBit7, 1);
 }
 
-void main_020925e4_usa_m2c(void) {
+void SelectMode3(void) {
     target_0209252c(3);
 }
 
-void main_020929f4_usa_m2c(s16 arg0, void *arg1, void (*arg2)()) {
+void RegisterHandlerNoFlag(s16 arg0, void *arg1, void (*arg2)()) {
     target_020929a8(arg0, arg1, arg2, 0);
 }
 
-void main_02092b80_usa_m2c(s16 arg0) {
-    target_020929f4(arg0, (void *)0x027FFFE0, target_02092bd4);
+void LockCartridge(s16 arg0) {
+    target_020929f4(arg0, (void *)0x027FFFE0, ClearExmemcntBit11);
 }
 
-void main_02092604_usa_m2c(void) {
+void SelectMode5(void) {
     target_0209252c(5);
 }
 
-void main_02092624_usa_m2c(void) {
+void SelectMode7(void) {
     target_0209252c(7);
 }
 
-void main_020925f4_usa_m2c(void) {
+void SelectMode4(void) {
     target_0209252c(4);
 }
 
-void main_020925c4_usa_m2c(void) {
+void SelectMode1(void) {
     target_0209252c(1);
 }
 
-void main_02092b30_usa_m2c(s16 arg0) {
-    target_02092a88(arg0, (void *)0x027FFFE8, target_02092b50, 1);
+void TryLockCardBus(s16 arg0) {
+    target_02092a88(arg0, (void *)0x027FFFE8, ClearExmemcntBit7, 1);
 }
 
-void main_020925d4_usa_m2c(void) {
+void SelectMode2(void) {
     target_0209252c(2);
 }
 
-void main_02092614_usa_m2c(void) {
+void SelectMode6(void) {
     target_0209252c(6);
 }
 
-void main_02092a78_usa_m2c(s32 arg0, void *arg1, void (*arg2)()) {
+void RegisterHandlerNoFlag_02092a78(s32 arg0, void *arg1, void (*arg2)()) {
     target_02092a04(arg0, arg1, arg2, 0);
 }
 
-void main_020925b4_usa_m2c(void) {
+void SelectMode0(void) {
     target_0209252c(0);
 }
 
-void main_02092b9c_usa_m2c(s32 arg0) {
-    target_02092a78(arg0, (void *)0x027FFFE0, target_02092bec);
+void UnlockCartridge(s32 arg0) {
+    target_02092a78(arg0, (void *)0x027FFFE0, SetExmemcntBit11);
 }
 

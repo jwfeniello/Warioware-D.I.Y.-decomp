@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawCircleTextRowWindows main_0204647c_usa_typed
+#define GetAbsoluteX target_0200eed4
+#define GetAbsoluteY target_0200eeec
+#define SetupTextRowWindows target_0204656c
+#define DrawCircleScanlineWindow target_02046620
+#define DrawTextRowGradient target_0204668c
+#define SetTextRowWindows target_02046700
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,14 +42,14 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern short target_0200eed4();
-extern short target_0200eeec();
-extern void target_0204656c();
-extern void target_02046620();
-extern void target_0204668c();
-extern void target_02046700();
+extern short GetAbsoluteX();
+extern short GetAbsoluteY();
+extern void SetupTextRowWindows();
+extern void DrawCircleScanlineWindow();
+extern void DrawTextRowGradient();
+extern void SetTextRowWindows();
 
-void  main_0204647c_usa_typed(void *a1)
+void  DrawCircleTextRowWindows(void *a1)
 {
   int v2; 
   int v3; 
@@ -54,24 +63,24 @@ void  main_0204647c_usa_typed(void *a1)
   switch ( *((u8 *)a1 + 202) )
   {
     case 0:
-      v2 = target_0200eed4(a1);
-      v3 = target_0200eeec(a1);
-      target_0204656c(a1, v2, v3, *((u16 *)a1 + 13), *((u16 *)a1 + 14), *((u16 *)a1 + 102));
+      v2 = GetAbsoluteX(a1);
+      v3 = GetAbsoluteY(a1);
+      SetupTextRowWindows(a1, v2, v3, *((u16 *)a1 + 13), *((u16 *)a1 + 14), *((u16 *)a1 + 102));
       break;
     case 1:
-      v4 = target_0200eed4(a1);
-      v5 = target_0200eeec(a1);
-      target_02046620(a1, v4, v5, *((unsigned short *)a1 + 102));
+      v4 = GetAbsoluteX(a1);
+      v5 = GetAbsoluteY(a1);
+      DrawCircleScanlineWindow(a1, v4, v5, *((unsigned short *)a1 + 102));
       break;
     case 2:
-      v6 = target_0200eed4(a1);
-      v7 = target_0200eeec(a1);
-      target_0204668c(a1, v6, v7, *((unsigned short *)a1 + 13), *((u16 *)a1 + 14));
+      v6 = GetAbsoluteX(a1);
+      v7 = GetAbsoluteY(a1);
+      DrawTextRowGradient(a1, v6, v7, *((unsigned short *)a1 + 13), *((u16 *)a1 + 14));
       break;
     case 3:
-      v8 = target_0200eed4(a1);
-      v9 = target_0200eeec(a1);
-      target_02046700(a1, v8, v9, *((unsigned short *)a1 + 13), *((u16 *)a1 + 14));
+      v8 = GetAbsoluteX(a1);
+      v9 = GetAbsoluteY(a1);
+      SetTextRowWindows(a1, v8, v9, *((unsigned short *)a1 + 13), *((u16 *)a1 + 14));
       break;
     default:
       return;

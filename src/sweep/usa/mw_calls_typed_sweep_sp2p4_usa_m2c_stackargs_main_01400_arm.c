@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GenerateRecordCodeChars main_0202dba0_usa_m2c_stackargs_sweep_sp2p4_natural
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,9 +35,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern u64 target_020b3f68_pair();
-s32 target_020b3f68(s32, s32);
+s32 _s32_div_f(s32, s32);
 
-void main_0202dba0_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0) {
+void GenerateRecordCodeChars(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0xCF) = 0x6F;
     M2C_FIELD(arg0, s8 *, 0xD0) = (s8) (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, u8 *, 0x37) + (M2C_FIELD(arg0, u8 *, 0x35) + M2C_FIELD(arg0, u8 *, 0x36)), 0x1A)) + 0x61);
     M2C_FIELD(arg0, s8 *, 0xD1) = (s8) (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, u8 *, 0x3A) + (M2C_FIELD(arg0, u8 *, 0x38) + M2C_FIELD(arg0, u8 *, 0x39)), 0x1A)) + 0x61);

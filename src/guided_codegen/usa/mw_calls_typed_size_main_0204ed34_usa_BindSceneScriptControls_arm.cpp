@@ -1,13 +1,23 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BindSceneScriptControls main_0204ed34_usa_BindSceneScriptControls
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define InitSceneScriptControls target_02039d9c
+#define HideControlAndRefresh target_02045e50
+#define SetSpriteAnimParams target_020118bc
+#define SetControlVisibility target_0200ea20
+#define InitSceneScriptSpriteControl target_02046ca8
+#define CheckScriptSceneReady target_02046d6c
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef void (*Bind)(u8 *, const void *, u8 *);
 extern "C" {
 extern MemberCallbackRecord target_020c28d0[];
 extern u8 target_020b86d8[];
-void target_02010eb0(u8 *, u8 *), target_02039d9c(u8 *), target_02045e50(u8 *),
-    target_020118bc(u8 *, int, int, int), target_0200ea20(u8 *, int),
-    target_02046ca8(u8 *, int, int, int, int);
-int target_02046d6c(u8 *);
+void AttachChildToVector_02010eb0(u8 *, u8 *), InitSceneScriptControls(u8 *), HideControlAndRefresh(u8 *),
+    SetSpriteAnimParams(u8 *, int, int, int), SetControlVisibility(u8 *, int),
+    InitSceneScriptSpriteControl(u8 *, int, int, int, int);
+int CheckScriptSceneReady(u8 *);
 }
 struct Head {
   u8 pad[0x38];
@@ -34,24 +44,24 @@ struct Control {
   virtual void bind(const void *, u8 *);
 };
 
-extern "C" void main_0204ed34_usa_BindSceneScriptControls(u8 *scene) {
-  target_02010eb0(scene + 0x38, scene + 0xbd50);
-  if (target_02046d6c(scene + 0xbd50)) {
-    target_02039d9c(scene);
+extern "C" void BindSceneScriptControls(u8 *scene) {
+  AttachChildToVector_02010eb0(scene + 0x38, scene + 0xbd50);
+  if (CheckScriptSceneReady(scene + 0xbd50)) {
+    InitSceneScriptControls(scene);
     *(u8 **)(scene + 0xf34) = (u8 *)(Parent *)(Scene *)scene;
     {
       MemberCallbackRecord callback = target_020c28d0[3];
       callback.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)(scene + 0xf80) = callback;
     }
-    target_02045e50(scene + 0xb884);
+    HideControlAndRefresh(scene + 0xb884);
     *(u8 **)(scene + 0xb8dc) = (u8 *)(Parent *)(Scene *)scene;
-    target_020118bc(scene + 0xb714, *(int *)(scene + 0x24d0),
+    SetSpriteAnimParams(scene + 0xb714, *(int *)(scene + 0x24d0),
                     *(int *)(scene + 0x24d4), 0);
     ((Control *)(scene + 0xb714))
         ->bind(target_020b86d8, (u8 *)(Parent *)(Scene *)scene);
-    target_0200ea20(scene + 0xb714, 0);
-    target_02046ca8(scene + 0xbd50, *(int *)(scene + 0x24d0),
+    SetControlVisibility(scene + 0xb714, 0);
+    InitSceneScriptSpriteControl(scene + 0xbd50, *(int *)(scene + 0x24d0),
                     *(int *)(scene + 0x24d4), 0, 38);
     *(u8 **)(scene + 0xbda8) = (u8 *)(Parent *)(Scene *)scene;
     *(u8 **)(scene + 0xbe68) = scene + 0xbc74;

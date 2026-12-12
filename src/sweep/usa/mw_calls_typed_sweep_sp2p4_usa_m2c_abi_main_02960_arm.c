@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DoNothing_02000b98 target_02000b98
+#define gsifree target_0205122c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,8 +34,8 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_02000b98();
-M2C_UNK target_0205122c();
+M2C_UNK DoNothing_02000b98();
+M2C_UNK gsifree();
 extern s32 target_020775b4();
 extern void *target_020c7904;
 s32 target_02078214();
@@ -54,12 +58,12 @@ s32 main_02078040_usa_m2c_abi_sweep_sp2p4_natural(void *arg0) {
             *temp_r4 = NULL;
         }
     }
-    target_0205122c(sp8);
+    gsifree(sp8);
     return temp_r0;
 }
 
 s32 main_020781d8_usa_m2c_abi_sweep_sp2p4_natural(void *arg0) {
-    target_02000b98(0x02000BC0);
+    DoNothing_02000b98(0x02000BC0);
     if (target_020c7904 != NULL) {
         return 0;
     }

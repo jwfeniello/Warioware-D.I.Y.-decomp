@@ -1,20 +1,31 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdatePatternPlaybackPosition ov027_021e0990_usa_UpdatePatternPlaybackPosition
+#define ComputeMusicPlaybackPosition target_02034728
+#define InitTempoTiming target_020346e8
+#define UpdateSoundItemEntryAnimation target_021e1030
+#define RefreshSelectedItemHighlight target_021e1204
+#define _s32_div_f target_020b3f68
+#define PlaySceneInstrumentVoice target_021e0c74
+#define PlaySceneSequenceVoice target_021e0e3c
+#define UpdatePatternPlaybackRotation target_021e11bc
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 extern "C" {
 extern u8 target_021cad24[];
-int target_020b3f68(int, int);
-void target_02034728(u8 *, int), target_020346e8(u8 *, int),
-    target_021e1030(u8 *, int), target_021e1204(u8 *),
-    target_021e0c74(u8 *, int, int, int, int),
-    target_021e0e3c(u8 *, int, int, int), target_021e11bc(u8 *);
+int _s32_div_f(int, int);
+void ComputeMusicPlaybackPosition(u8 *, int), InitTempoTiming(u8 *, int),
+    UpdateSoundItemEntryAnimation(u8 *, int), RefreshSelectedItemHighlight(u8 *),
+    PlaySceneInstrumentVoice(u8 *, int, int, int, int),
+    PlaySceneSequenceVoice(u8 *, int, int, int), UpdatePatternPlaybackRotation(u8 *);
 }
 
 struct SongTrack {
   signed char notes[4][32], drums[4][32], config[20];
 };
 
-extern "C" void ov027_021e0990_usa_UpdatePatternPlaybackPosition(u8 *s) {
+extern "C" void UpdatePatternPlaybackPosition(u8 *s) {
   s32 currentPattern;
   s32 previousPattern;
   s32 nextPattern;
@@ -41,9 +52,9 @@ extern "C" void ov027_021e0990_usa_UpdatePatternPlaybackPosition(u8 *s) {
           (*(s32 *)(s + 0xD1CC) * *(int *)(s + ((int **)s)[0][-3] + 28)) >> 0xC;
     }
     if (*(u8 *)(s + 0xD19C) != 0) {
-      songStep += target_020b3f68(*(s32 *)(s + 0xD1A0), 3);
+      songStep += _s32_div_f(*(s32 *)(s + 0xD1A0), 3);
     }
-    target_02034728(s + 0xD1A4, songStep);
+    ComputeMusicPlaybackPosition(s + 0xD1A4, songStep);
   }
   if (*(u8 *)(s + 0xD1BC) != 0) {
     patternBeforeAdvance = *(s32 *)(s + 0xD160);
@@ -58,11 +69,11 @@ extern "C" void ov027_021e0990_usa_UpdatePatternPlaybackPosition(u8 *s) {
           *(s32 *)(s + 0xD164) = 0;
         }
       }
-      target_020346e8(s + 0xD1A4, *(s32 *)(s + 0xD160) << 5);
-      target_02034728(s + 0xD1A4, *(int *)(s + ((int **)s)[0][-3] + 28));
+      InitTempoTiming(s + 0xD1A4, *(s32 *)(s + 0xD160) << 5);
+      ComputeMusicPlaybackPosition(s + 0xD1A4, *(int *)(s + ((int **)s)[0][-3] + 28));
       if (*(u8 *)(s + 0xD168) == 0) {
-        target_021e1030(s, *(s32 *)(s + 0xD160));
-        target_021e1204(s);
+        UpdateSoundItemEntryAnimation(s, *(s32 *)(s + 0xD160));
+        RefreshSelectedItemHighlight(s);
       }
     }
     int position = *(volatile s32 *)(s + 0xD1B0);
@@ -78,10 +89,10 @@ extern "C" void ov027_021e0990_usa_UpdatePatternPlaybackPosition(u8 *s) {
       if (followingPattern >= (*(u8 **)(target_021cad24 + 0xb2c))[0x102]) {
         *(s32 *)(s + 0xD164) = 0;
       }
-      target_020346e8(s + 0xD1A4, (*(s32 *)(s + 0xD160) + 1) << 5);
-      target_02034728(s + 0xD1A4, *(int *)(s + ((int **)s)[0][-3] + 28));
-      target_021e1030(s, *(s32 *)(s + 0xD160));
-      target_021e1204(s);
+      InitTempoTiming(s + 0xD1A4, (*(s32 *)(s + 0xD160) + 1) << 5);
+      ComputeMusicPlaybackPosition(s + 0xD1A4, *(int *)(s + ((int **)s)[0][-3] + 28));
+      UpdateSoundItemEntryAnimation(s, *(s32 *)(s + 0xD160));
+      RefreshSelectedItemHighlight(s);
     }
     tick = *(s32 *)(s + 0xD1B0);
     pattern = tick / 32;
@@ -92,8 +103,8 @@ extern "C" void ov027_021e0990_usa_UpdatePatternPlaybackPosition(u8 *s) {
     do {
       if ((*(u8 *)(((s + channel)) + 0xD169) != 0) &&
           (note = tracks[pattern].notes[channel][tick % 32], (note != -1))) {
-        target_021e0c74(s, pattern, channel + 0xB, channel, note);
-        target_02034728(s + 0xD1A4, 0);
+        PlaySceneInstrumentVoice(s, pattern, channel + 0xB, channel, note);
+        ComputeMusicPlaybackPosition(s + 0xD1A4, 0);
       }
       channel += 1;
     } while (channel < 4);
@@ -102,11 +113,11 @@ extern "C" void ov027_021e0990_usa_UpdatePatternPlaybackPosition(u8 *s) {
       if ((*(u8 *)(s + 0xD16D) != 0) &&
           (drumNote = tracks[pattern].drums[drum][tick % 32],
            (drumNote != -1))) {
-        target_021e0e3c(s, pattern, 0xF, drumNote);
-        target_02034728(s + 0xD1A4, 0);
+        PlaySceneSequenceVoice(s, pattern, 0xF, drumNote);
+        ComputeMusicPlaybackPosition(s + 0xD1A4, 0);
       }
       drum += 1;
     } while (drum < 4);
   }
-  target_021e11bc(s);
+  UpdatePatternPlaybackRotation(s);
 }

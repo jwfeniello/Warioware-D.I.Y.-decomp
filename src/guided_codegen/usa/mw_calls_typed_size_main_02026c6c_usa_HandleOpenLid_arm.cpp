@@ -1,3 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleOpenLid main_02026c6c_usa_HandleOpenLid
+#define FsSyncCall_ba88 target_0209bb10
+#define WakeSubScreenFromLidClose target_02026d78
+#define ForwardLidCall_02006238 target_02006238
+#define GX_DispOn target_0208fd80
+#define IsLidOrWorkerIdle target_02007558
+#define HandleLidStateChange target_02026b84
+#define EnterLidSleep target_02026ae0
+#define RetryCardOperation target_020076b4
+#define PM_GoSleepMode target_0209bd10
+#define OS_GetTick target_02094654
+/* NAMES END */
 typedef unsigned char u8;
 struct Lid {
   int delay;
@@ -8,28 +21,28 @@ struct Lid {
 };
 extern "C" {
 extern char target_0219f920, target_020ca010;
-int target_02007558(void *), target_02026d78(Lid *);
-void target_02026b84(Lid *), target_02026ae0(Lid *), target_02026c6c(Lid *),
-    target_020076b4(void *), target_02006238(void *, int),
-    target_0209bd10(int, int, int);
-unsigned long long target_02094654();
+int IsLidOrWorkerIdle(void *), WakeSubScreenFromLidClose(Lid *);
+void HandleLidStateChange(Lid *), EnterLidSleep(Lid *), target_02026c6c(Lid *),
+    RetryCardOperation(void *), ForwardLidCall_02006238(void *, int),
+    PM_GoSleepMode(int, int, int);
+unsigned long long OS_GetTick();
 }
 extern "C" {
-void target_0208fd80(), target_0209bb10(int, int);
+void GX_DispOn(), FsSyncCall_ba88(int, int);
 }
 
-extern "C" void main_02026c6c_usa_HandleOpenLid(Lid *s) {
+extern "C" void HandleOpenLid(Lid *s) {
   int ready = 1;
   if (s->state && s->delay == -1) {
     if (s->armed)
-      ready = target_02026d78(s);
+      ready = WakeSubScreenFromLidClose(s);
     else if (s->hold) {
-      target_0208fd80();
+      GX_DispOn();
       *(volatile unsigned *)0x04001000 |= 0x10000;
       if (s->mainScreen)
-        target_0209bb10(0, 1);
+        FsSyncCall_ba88(0, 1);
       if (s->subScreen)
-        target_0209bb10(1, 1);
+        FsSyncCall_ba88(1, 1);
     }
   }
   if (ready && !s->awake) {
@@ -37,6 +50,6 @@ extern "C" void main_02026c6c_usa_HandleOpenLid(Lid *s) {
     s->changed = !s->awake;
     s->awake = 1;
     if (s->audio)
-      target_02006238(&target_020ca010, 0);
+      ForwardLidCall_02006238(&target_020ca010, 0);
   }
 }

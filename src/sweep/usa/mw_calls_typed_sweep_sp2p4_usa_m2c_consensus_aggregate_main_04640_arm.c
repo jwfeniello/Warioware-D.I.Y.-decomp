@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define __sinit_020b7478 main_020b7478_usa_m2c_consensus_sweep_sp2p4_aggregate
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -40,7 +43,7 @@ typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020c1bf4;
 extern M2C_UNK target_020c1dbc;
 
-void main_020b7478_usa_m2c_consensus_sweep_sp2p4_aggregate(void) {
+void __sinit_020b7478(void) {
     M2C_FIELD(&target_020c1dbc, Copy2 *, 0x18) = M2C_FIELD(&target_020c1bf4, const Copy2 *, 0x10);
     M2C_FIELD(&target_020c1dbc, Copy2 *, 0x58) = M2C_FIELD(&target_020c1bf4, const Copy2 *, 0x68);
     M2C_FIELD(&target_020c1dbc, Copy2 *, 0x98) = M2C_FIELD(&target_020c1bf4, const Copy2 *, 0x20);

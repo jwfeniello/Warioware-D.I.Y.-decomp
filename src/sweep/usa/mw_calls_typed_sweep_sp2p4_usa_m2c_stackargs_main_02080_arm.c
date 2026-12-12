@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSceneEntryChildVisibility main_0204f500_usa_m2c_stackargs_sweep_sp2p4_natural
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_0200ea20(void *, s32);
+void SetControlVisibility(void *, s32);
 
-void main_0204f500_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0, s32 arg1, s32 arg2) {
+void SetSceneEntryChildVisibility(void *arg0, s32 arg1, s32 arg2) {
     void *temp_r0;
 
     if (arg1 < 0) {
@@ -45,6 +49,6 @@ void main_0204f500_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0, s32 arg1, s
     if (temp_r0 == NULL) {
         return;
     }
-    target_0200ea20(temp_r0, arg2);
+    SetControlVisibility(temp_r0, arg2);
 }
 

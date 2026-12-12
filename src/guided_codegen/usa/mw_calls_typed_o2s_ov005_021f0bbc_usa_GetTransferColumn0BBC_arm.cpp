@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetTransferColumn0BBC ov005_021f0bbc_usa_GetTransferColumn0BBC
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" u8 *target_021a2b90;
 struct Layout {
@@ -16,7 +19,7 @@ struct Store {
   u8 data[1];
 };
 
-extern "C" u8 *ov005_021f0bbc_usa_GetTransferColumn0BBC(void *, int i) {
+extern "C" u8 *GetTransferColumn0BBC(void *, int i) {
   u8 *s = target_021a2b90;
   u8 *p = 0;
   p = ((Layout *)p)->bytes;

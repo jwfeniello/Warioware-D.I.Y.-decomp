@@ -1,9 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSpriteAttributes main_02032c98_usa_SetSpriteAttributes
+/* NAMES END */
 struct SpriteAttributes {
   unsigned positionAndFlags;
   unsigned short tileAndPalette, pad;
 };
 
-extern "C" void main_02032c98_usa_SetSpriteAttributes(
+extern "C" void SetSpriteAttributes(
     SpriteAttributes *out, unsigned x, unsigned y, unsigned priority,
     unsigned mode, unsigned mosaic, unsigned effect, unsigned shape,
     unsigned depth, unsigned tile, unsigned palette, unsigned transform) {

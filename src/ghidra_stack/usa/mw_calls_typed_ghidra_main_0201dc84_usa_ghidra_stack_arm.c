@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CancelChannelPendingState main_0201dc84_usa_ghidra_stack
+#define QueueChannelTransition target_0201e300
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,10 +61,10 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_0201e300();
-extern void target_0201856c();
+extern s32 QueueChannelTransition();
+extern void MemCopyWrapper();
 
-int main_0201dc84_usa_ghidra_stack(undefined *arg0,int arg1)
+int CancelChannelPendingState(undefined *arg0,int arg1)
 
 {
   if (*(int *)(arg0 + 0x23cc) == 1) {
@@ -67,11 +72,11 @@ int main_0201dc84_usa_ghidra_stack(undefined *arg0,int arg1)
   }
   if (*(int *)(arg0 + 0x23cc) != 0) {
     if (*(int *)(arg0 + 0x2378) != 3) {
-      target_0201856c(0x15ec);
+      MemCopyWrapper(0x15ec);
     }
     *(undefined4 *)(arg0 + 0x23cc) = 0;
     if (arg1 != 0) {
-      target_0201e300(arg0,0);
+      QueueChannelTransition(arg0,0);
     }
   }
   return 1;

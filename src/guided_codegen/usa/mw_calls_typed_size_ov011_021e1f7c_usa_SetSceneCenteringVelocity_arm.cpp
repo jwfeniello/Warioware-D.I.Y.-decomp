@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSceneCenteringVelocity ov011_021e1f7c_usa_SetSceneCenteringVelocity
+/* NAMES END */
 typedef unsigned char u8;
 struct Slot {
   int state, timer;
@@ -8,7 +11,7 @@ struct Event {
   int x, y, frame;
 };
 
-extern "C" void ov011_021e1f7c_usa_SetSceneCenteringVelocity(u8 *s, int i) {
+extern "C" void SetSceneCenteringVelocity(u8 *s, int i) {
   u8 *p = s + 84 * i;
   int x = *(int *)(p + 0x14974) - 128;
   int y = *(int *)(p + 0x14978) - 104;

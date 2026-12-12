@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetFrameEditorAnimation ov017_021fefd0_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define SeekControlAnimationToEnd target_0200e360
+#define SetAnimationCallback target_0200ee5c
+#define SetControlPositionAndRefresh target_0200ef44
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,20 +45,20 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-u32 target_0200e360();
-void target_0200ee5c();
-void target_0200ef44();
-void target_0200f084();
+u32 SeekControlAnimationToEnd();
+void SetAnimationCallback();
+void SetControlPositionAndRefresh();
+void MoveWidgetToAbsolutePositionAlt();
 
-void ov017_021fefd0_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0, s32 arg1, s32 arg2) {
+void SetFrameEditorAnimation(void *arg0, s32 arg1, s32 arg2) {
     u8 outgoing_0;
 
     if (arg1 != 0) {
-        target_0200ef44(arg0 + 0x9B10, 0, 0);
+        SetControlPositionAndRefresh(arg0 + 0x9B10, 0, 0);
         outgoing_0 = 4;
-        target_0200f084(arg0 + 0x9B10, 0x48, 0, 8U, outgoing_0);
-        target_0200e360(arg0 + 0x9B10);
+        MoveWidgetToAbsolutePositionAlt(arg0 + 0x9B10, 0x48, 0, 8U, outgoing_0);
+        SeekControlAnimationToEnd(arg0 + 0x9B10);
     }
-    target_0200ee5c(arg0 + 0x9B10, arg2, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetAnimationCallback(arg0 + 0x9B10, arg2, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
 }
 

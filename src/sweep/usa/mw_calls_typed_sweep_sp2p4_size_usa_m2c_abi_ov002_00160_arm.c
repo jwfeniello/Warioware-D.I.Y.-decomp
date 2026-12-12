@@ -1,4 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SortMenuEntriesByScore ov002_021eb5e4_usa_m2c_abi_sweep_sp2p4_natural_s
+#define MemFill32_0209561c target_0209561c
+#define FreeHeapLocked target_0200274c
+#define QSort target_020ab0b0
+#define GetMenuEntryStatusByKind target_021ebd1c
+#define CompareScoreRecords target_021ebe98
+#define AllocWithFlags target_02002730
+#define CollectScoredMenuEntries target_021ebc28
+#define RankMenuEntriesByScore target_021eb87c
+#define GetSaveTableEntryD88OrE3E target_021ebd98
+#define GetSaveTableEntry2154Or220A target_021ebe18
+#define GetSaveTableEntryC1EOrCD4 target_021ebe58
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,20 +44,20 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0200274c();
-M2C_UNK target_0209561c();
-M2C_UNK target_020ab0b0();
+M2C_UNK FreeHeapLocked();
+M2C_UNK MemFill32_0209561c();
+M2C_UNK QSort();
 extern M2C_UNK target_021a2d24;
-s16 target_021ebd1c();
-s32 target_021ebd98();
-s32 target_021ebe18();
-s32 target_021ebe58();
-s32 target_021ebe98();
-u32 target_02002730();
-u32 target_021ebc28();
-void target_021eb87c();
+s16 GetMenuEntryStatusByKind();
+s32 GetSaveTableEntryD88OrE3E();
+s32 GetSaveTableEntry2154Or220A();
+s32 GetSaveTableEntryC1EOrCD4();
+s32 CompareScoreRecords();
+u32 AllocWithFlags();
+u32 CollectScoredMenuEntries();
+void RankMenuEntriesByScore();
 
-void ov002_021eb5e4_usa_m2c_abi_sweep_sp2p4_natural_s(s32 arg0, s32 (*arg1)(s32, s32 unused2, u32 unused3, s32), M2C_UNK *arg2) {
+void SortMenuEntriesByScore(s32 arg0, s32 (*arg1)(s32, s32 unused2, u32 unused3, s32), M2C_UNK *arg2) {
     M2C_UNK *var_r7;
     s32 temp_r3;
     s32 var_ip;
@@ -60,13 +74,13 @@ void ov002_021eb5e4_usa_m2c_abi_sweep_sp2p4_natural_s(s32 arg0, s32 (*arg1)(s32,
         if (var_r7 == NULL) {
             var_r7 = &target_021a2d24;
         }
-        temp_r4 = target_02002730(0x21C0, 0);
-        temp_r5 = target_02002730(0x21C0, 0);
-        temp_r6 = target_02002730(0x21C0, 0);
-        target_0209561c(arg0 + 0x2E8B4, 0, 0x5A);
-        target_0209561c(arg0 + 0x2E90E, 0, 0x5A);
-        target_0209561c(arg0 + 0x2E968, 0, 0x5A);
-        target_0209561c(arg0 + 0x2E9C2, 0, 0x5A);
+        temp_r4 = AllocWithFlags(0x21C0, 0);
+        temp_r5 = AllocWithFlags(0x21C0, 0);
+        temp_r6 = AllocWithFlags(0x21C0, 0);
+        MemFill32_0209561c(arg0 + 0x2E8B4, 0, 0x5A);
+        MemFill32_0209561c(arg0 + 0x2E90E, 0, 0x5A);
+        MemFill32_0209561c(arg0 + 0x2E968, 0, 0x5A);
+        MemFill32_0209561c(arg0 + 0x2E9C2, 0, 0x5A);
         var_ip = 0;
         do {
             var_lr = 0;
@@ -80,23 +94,23 @@ loop_5:
             }
             var_ip += 1;
         } while (var_ip < 3);
-        temp_r10 = target_021ebc28(arg0, var_r7, temp_r4, arg1, target_021ebd1c, target_021ebd98);
-        temp_r8 = target_021ebc28(arg0, var_r7, temp_r5, arg1, target_021ebd1c, target_021ebe18);
-        temp_r7 = target_021ebc28(arg0, var_r7, temp_r6, arg1, target_021ebd1c, target_021ebe58);
-        target_020ab0b0(temp_r4, temp_r10, 0x30, target_021ebe98);
-        target_020ab0b0(temp_r5, temp_r8, 0x30, target_021ebe98);
-        target_020ab0b0(temp_r6, temp_r7, 0x30, target_021ebe98);
-        target_021eb87c(arg0, temp_r4, temp_r10, arg0 + 0x2DD74, arg0 + 0x2E314, arg0 + 0x2E8B4, arg0 + 0x2E968);
-        target_021eb87c(arg0, temp_r5, temp_r8, arg0 + 0x2DF54, arg0 + 0x2E4F4, 0, 0);
-        target_021eb87c(arg0, temp_r6, temp_r7, arg0 + 0x2E134, arg0 + 0x2E6D4, arg0 + 0x2E90E, arg0 + 0x2E9C2);
+        temp_r10 = CollectScoredMenuEntries(arg0, var_r7, temp_r4, arg1, GetMenuEntryStatusByKind, GetSaveTableEntryD88OrE3E);
+        temp_r8 = CollectScoredMenuEntries(arg0, var_r7, temp_r5, arg1, GetMenuEntryStatusByKind, GetSaveTableEntry2154Or220A);
+        temp_r7 = CollectScoredMenuEntries(arg0, var_r7, temp_r6, arg1, GetMenuEntryStatusByKind, GetSaveTableEntryC1EOrCD4);
+        QSort(temp_r4, temp_r10, 0x30, CompareScoreRecords);
+        QSort(temp_r5, temp_r8, 0x30, CompareScoreRecords);
+        QSort(temp_r6, temp_r7, 0x30, CompareScoreRecords);
+        RankMenuEntriesByScore(arg0, temp_r4, temp_r10, arg0 + 0x2DD74, arg0 + 0x2E314, arg0 + 0x2E8B4, arg0 + 0x2E968);
+        RankMenuEntriesByScore(arg0, temp_r5, temp_r8, arg0 + 0x2DF54, arg0 + 0x2E4F4, 0, 0);
+        RankMenuEntriesByScore(arg0, temp_r6, temp_r7, arg0 + 0x2E134, arg0 + 0x2E6D4, arg0 + 0x2E90E, arg0 + 0x2E9C2);
         if (temp_r4 != 0) {
-            target_0200274c(temp_r4);
+            FreeHeapLocked(temp_r4);
         }
         if (temp_r5 != 0) {
-            target_0200274c(temp_r5);
+            FreeHeapLocked(temp_r5);
         }
         if (temp_r6 != 0) {
-            target_0200274c(temp_r6);
+            FreeHeapLocked(temp_r6);
         }
     }
 }

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopyBytes target_020a8c44
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -26,11 +29,11 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 s32 target_020530fc(s32 *);
-void target_020a8c44(s8 *, s8 *, s32);
+void MemCopyBytes(s8 *, s8 *, s32);
 
 void main_02053140_usa_m2c_consensus_sweep_sp2p4_byte(s32 *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    target_020a8c44(((void *)arg0) + 4 + ((4 - (arg2 & 3)) & 3), (s8 *) arg1, arg2);
+    MemCopyBytes(((void *)arg0) + 4 + ((4 - (arg2 & 3)) & 3), (s8 *) arg1, arg2);
     M2C_FIELD(arg0, s32 *, 0) = (s32) ((u32) (arg2 + 3) >> 2);
     target_020530fc(arg0);
 }

@@ -1,4 +1,94 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectSongGeneratorOptionButton3 ov018_021f9200_usa_register_args
+#define SetEntryAnimation target_02011960_a3
+#define PlaySoundEffect target_02005ba4_a0
+#define MoveSpriteToObjectPos target_0200f144_a4
+#define DestructWidgetList_02012908 target_02012908_a1
+#define DestroySceneObject target_02045da8_a1
+#define DestructTextPanel target_02046c20_a1
+#define GetArrangementBarX target_021f44b0_a1
+#define NextMicrogameRandomValue target_01ff8024_a1
+#define LoadTwoResources target_0200136c_a1
+#define DestroySoundHandle target_02005b70
+#define DestroyMemberAt20 target_0200cd04_a1
+#define ConstructMenuControlBase target_0200fe84_a1
+#define AttachSpriteWidgetToVector target_020114b0_a8
+#define DestructWidget_02012898 target_02012898
+#define DynamicCast target_020b6384_a4
+#define IsSoundPatternInactive_021ed3c8 target_021ed3c8_a2
+#define GetCurrentSoundSelectionValue target_021f78e4_a1
+#define IsArrangementMode5 target_021f7928_a1
+#define IsArrangementMode1 target_021f7940_a1
+#define HasActiveSoundPattern target_021f7958_a1
+#define BuildGeneratorMelodicPhrase target_021fa5a8_a4
+#define GetMessageString target_0200c3cc_a2
+#define GetArrayElement16 target_02088374_a2
+#define _s32_div_f target_020b3f68_a2
+#define RuntimeU32Div target_020b4174_a2
+#define GetCurrentSoundSelectionByte target_021f78a0_a1
+#define DestructImageBuffer target_01ff81fc_a1
+#define DestructImageBufferC target_02008c44_a1
+#define ConstructMenuControlBaseB target_0200feb4_a1
+#define ConstructWidgetList_02011758 target_02011758
+#define DestructSceneControlBaseMembers target_0203553c_a2
+#define DestructInstrumentPickerPanel target_021e0a34_a1
+#define OperatorDelete_02002878 target_02002878_a0
+#define ConstructSceneControlBase target_02008c18_a1
+#define CopyTilemapRectangle target_0200906c_a8
+#define LoadScreenTilemap target_02009380_a4
+#define SetSpriteAnimationIndex target_0200aa2c_a2
+#define StartWidgetMotion target_0200d78c_a7
+#define UpdateAnimationTimer target_0200d814_a1
+#define EnableButtonAndRefresh target_0200e47c_a1
+#define SetControlVisibility target_0200ea20_a2
+#define MoveWidgetToAbsolutePositionAlt target_0200f084_a5
+#define AttachChildToVector_02010eb0 target_02010eb0_a2
+#define InitTempoTiming target_020346e8_a2
+#define ConfigurePromptActions_02038290 target_02038290_a16
+#define HideTransferPromptControls target_020387d4_a0
+#define SetSelectionPromptLayout target_02038880_a17
+#define MemCopyAsm target_020956d8_a3
+#define ConstructArrayElements target_020b5f70_a5
+#define DestroyArray target_020b6020_a4
+#define ReleaseSongArrangementResources target_021eeb3c_a1
+#define RefreshArrangementBarImages target_021f3560_a1
+#define UpdateTempoIndexDigits target_021f3698_a1
+#define UpdatePlaybackTimeDigits target_021f374c_a1
+#define UpdateSongLengthTimeDigits target_021f38f0_a1
+#define UpdateSoundPatternMarker target_021f39e0_a1
+#define RefreshArrangementBarControls_021f3af0 target_021f3af0_a1
+#define RefreshArrangementStripPositions target_021f3c7c_a1
+#define UpdateArrangementPreviewPlayback target_021f3d84_a1
+#define UpdateSoundPatternHighlights target_021f4510_a1
+#define SaveSongUndoSnapshotNoAnim target_021f4620_a1
+#define RestoreSoundEditorSnapshot target_021f4778_a1
+#define RefreshSoundPatternView_021f4af8 target_021f4af8_a3
+#define UpdateScrollingArrangementScore target_021f4e44_a1
+#define UpdateScrollingScoreNotes target_021f574c_a1
+#define DoNothing_021f5ba0 target_021f5ba0_a0
+#define SelectSoundPattern target_021f6550_a2
+#define BuildSoundPatternBeatMasks target_021f6f18_a1
+#define UpdateTrackPlayMarker target_021f706c_a4
+#define CopySoundPattern target_021f719c_a2
+#define SelectSoundPanelLayout target_021f75bc_a2
+#define LinkCastChildToSelfAndResetPos target_021f8604_a1
+#define ShowSoundSelectionPrompt_021f8ac0 target_021f8ac0_a1
+#define HideSoundOptionControls target_021f99f8_a1
+#define GenerateChordSequence_021f9a60 target_021f9a60_a1
+#define ChooseGeneratedRhythmPatterns target_021f9c64_a1
+#define GenerateArrangementBars target_021f9cf4_a2
+#define GenerateMelodyPhraseNotes target_021f9d40_a3
+#define ProcessGeneratedSongTracks target_021f9ee0_a2
+#define FillChordRootRhythmTrack target_021f9f20_a2
+#define FillPercussionRowsForTracks target_021f9fdc_a2
+#define FillSoundPercussionRows target_021fa018_a2
+#define CopyPresetMelody target_021fa0c8_a2
+#define CopyPresetBass target_021fa1c0_a2
+#define CopyGeneratedPatternToSongRecords target_021fa2ac_a2
+#define TransposeGeneratedNotes target_021fa330_a5
+#define ChooseWeightedChord target_021faedc_a5
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,7 +150,7 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_01ff8024_arg0 {
+struct Data_NextMicrogameRandomValue_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[4];
@@ -71,11 +161,11 @@ struct Data_func_01ff8024_arg0 {
     u32 field_1c;
     u32 field_20;
 };
-struct Data_func_01ff81fc_arg0 {
+struct Data_DestructImageBuffer_arg0 {
     u32 field_0;
     u32 field_4;
 };
-struct Data_func_020346e8_arg0 {
+struct Data_InitTempoTiming_arg0 {
     u32 field_0;
     u8 padding_4[8];
     u32 field_c;
@@ -83,7 +173,7 @@ struct Data_func_020346e8_arg0 {
     u32 field_14;
     u8 field_18;
 };
-struct Data_func_02008c18_arg0 {
+struct Data_ConstructSceneControlBase_arg0 {
     u32 field_0;
     u32 field_4;
     u16 field_8;
@@ -92,11 +182,11 @@ struct Data_func_02008c18_arg0 {
     u16 field_e;
     u8 field_10;
 };
-struct Data_func_02008c44_arg0 {
+struct Data_DestructImageBufferC_arg0 {
     u32 field_0;
     u32 field_4;
 };
-struct Data_func_0200906c_arg0 {
+struct Data_CopyTilemapRectangle_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -104,7 +194,7 @@ struct Data_func_0200906c_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_02009380_arg0 {
+struct Data_LoadScreenTilemap_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u16 field_8;
@@ -112,64 +202,64 @@ struct Data_func_02009380_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_0200aa2c_arg0_field1c {
+struct Data_SetSpriteAnimationIndex_arg0_field1c {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field24 {
+struct Data_SetSpriteAnimationIndex_arg0_field24 {
     u8 padding_0[4];
     u16 field_4;
 };
-struct Data_func_0200aa2c_arg0_field3c {
+struct Data_SetSpriteAnimationIndex_arg0_field3c {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54_fieldc {
+struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54 {
+struct Data_SetSpriteAnimationIndex_arg0_field54 {
     u8 padding_0[12];
-    struct Data_func_0200aa2c_arg0_field54_fieldc * field_c;
+    struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc * field_c;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
-    struct Data_func_0200aa2c_arg0_field1c * field_1c;
+    struct Data_SetSpriteAnimationIndex_arg0_field1c * field_1c;
     u8 padding_20[4];
-    struct Data_func_0200aa2c_arg0_field24 * field_24;
+    struct Data_SetSpriteAnimationIndex_arg0_field24 * field_24;
     u8 padding_28[4];
     u32 field_2c;
     u8 padding_30[12];
-    struct Data_func_0200aa2c_arg0_field3c * field_3c;
+    struct Data_SetSpriteAnimationIndex_arg0_field3c * field_3c;
     u8 padding_40[16];
     u32 field_50;
-    struct Data_func_0200aa2c_arg0_field54 * field_54;
+    struct Data_SetSpriteAnimationIndex_arg0_field54 * field_54;
     u32 field_58;
     u8 padding_5c[28];
     s16 field_78;
 };
-struct Data_func_02088374_result {
+struct Data_GetArrayElement16_result {
     u16 field_0;
     u8 padding_2[10];
     u32 field_c;
 };
-struct Data_func_02088374_arg0 {
+struct Data_GetArrayElement16_arg0 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200c3cc_result {
+struct Data_GetMessageString_result {
     u8 padding_0[1];
     s8 field_1;
     s8 field_2;
 };
-struct Data_func_0200cd04_arg0 {
+struct Data_DestroyMemberAt20_arg0 {
     u8 padding_0[32];
     u32 field_20;
     u32 field_24;
 };
-struct Data_func_0200d78c_arg0 {
+struct Data_StartWidgetMotion_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -178,7 +268,7 @@ struct Data_func_0200d78c_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[8];
@@ -190,12 +280,12 @@ struct Data_func_0200d814_arg0 {
     u8 padding_1d[7];
     u32 field_24;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200e47c_arg0 {
+struct Data_EnableButtonAndRefresh_arg0 {
     u8 padding_0[36];
     u32 field_24;
     u8 padding_28[4];
@@ -217,7 +307,7 @@ struct Data_func_0200e47c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -235,7 +325,7 @@ struct Data_func_0200f084_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_0200f144_arg0 {
+struct Data_MoveSpriteToObjectPos_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -245,7 +335,7 @@ struct Data_func_0200f144_arg0 {
     u8 padding_3c[12];
     u32 field_48;
 };
-struct Data_func_0200f144_arg1 {
+struct Data_MoveSpriteToObjectPos_arg1 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -253,12 +343,12 @@ struct Data_func_0200f144_arg1 {
     s16 field_38;
     s16 field_3a;
 };
-struct Data_func_0200feb4_arg0_field0 {
+struct Data_ConstructMenuControlBaseB_arg0_field0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_0200feb4_arg0 {
-    struct Data_func_0200feb4_arg0_field0 * field_0;
+struct Data_ConstructMenuControlBaseB_arg0 {
+    struct Data_ConstructMenuControlBaseB_arg0_field0 * field_0;
     u8 padding_4[192];
     u8 field_c4;
     u8 padding_c5[3];
@@ -267,16 +357,16 @@ struct Data_func_0200feb4_arg0 {
     u32 field_d0;
     u8 field_d4;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -284,25 +374,25 @@ struct Data_func_02011960_arg0 {
     u8 padding_142[44];
     s16 field_16e;
 };
-struct Data_func_02010eb0_arg0 {
+struct Data_AttachChildToVector_02010eb0_arg0 {
     u8 padding_0[200];
     u32 * field_c8;
     u32 field_cc;
     u32 field_d0;
 };
-struct Data_func_02012898_arg0 {
+struct Data_DestructWidget_02012898_arg0 {
     u8 padding_0[68];
     u32 field_44;
     u32 field_48;
     u8 padding_4c[116];
     u32 * field_c0;
 };
-struct Data_func_02012908_arg0_field0 {
+struct Data_DestructWidgetList_02012908_arg0_field0 {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_02012908_arg0 {
-    struct Data_func_02012908_arg0_field0 * field_0;
+struct Data_DestructWidgetList_02012908_arg0 {
+    struct Data_DestructWidgetList_02012908_arg0_field0 * field_0;
     u8 padding_4[64];
     u32 field_44;
     u32 field_48;
@@ -312,7 +402,7 @@ struct Data_func_02012908_arg0 {
     u32 field_c8;
     u32 field_cc;
 };
-struct Data_func_0203553c_arg1 {
+struct Data_DestructSceneControlBaseMembers_arg1 {
     u32 field_0;
     u8 padding_4[4];
     u32 field_8;
@@ -320,44 +410,44 @@ struct Data_func_0203553c_arg1 {
     u8 padding_10[4];
     u32 field_14;
 };
-struct Data_func_0203553c_arg0_field38 {
+struct Data_DestructSceneControlBaseMembers_arg0_field38 {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_0203553c_arg0_field19c {
+struct Data_DestructSceneControlBaseMembers_arg0_field19c {
     u8 padding_0[36];
     u32 field_24;
     u8 padding_28[32];
     u32 field_48;
 };
-struct Data_func_0203553c_arg0_fieldedc {
+struct Data_DestructSceneControlBaseMembers_arg0_fieldedc {
     u8 padding_0[36];
     u32 field_24;
     u8 padding_28[32];
     u32 field_48;
 };
-struct Data_func_0203553c_arg0_field1084 {
+struct Data_DestructSceneControlBaseMembers_arg0_field1084 {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_0203553c_arg0_field143c {
+struct Data_DestructSceneControlBaseMembers_arg0_field143c {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_0203553c_arg0_field1964 {
+struct Data_DestructSceneControlBaseMembers_arg0_field1964 {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_0203553c_arg0_field1d1c {
+struct Data_DestructSceneControlBaseMembers_arg0_field1d1c {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_0203553c_arg0 {
+struct Data_DestructSceneControlBaseMembers_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
     u8 padding_c[44];
-    struct Data_func_0203553c_arg0_field38 * field_38;
+    struct Data_DestructSceneControlBaseMembers_arg0_field38 * field_38;
     u8 padding_3c[196];
     u32 field_100;
     u32 field_104;
@@ -369,7 +459,7 @@ struct Data_func_0203553c_arg0 {
     u8 padding_124[4];
     u32 * field_128;
     u8 padding_12c[112];
-    struct Data_func_0203553c_arg0_field19c * field_19c;
+    struct Data_DestructSceneControlBaseMembers_arg0_field19c * field_19c;
     u8 padding_1a0[196];
     u32 field_264;
     u32 field_268;
@@ -389,7 +479,7 @@ struct Data_func_0203553c_arg0 {
     u8 padding_e60[116];
     u32 * field_ed4;
     u8 padding_ed8[4];
-    struct Data_func_0203553c_arg0_fieldedc * field_edc;
+    struct Data_DestructSceneControlBaseMembers_arg0_fieldedc * field_edc;
     u8 padding_ee0[212];
     u32 field_fb4;
     u32 field_fb8;
@@ -405,13 +495,13 @@ struct Data_func_0203553c_arg0 {
     u8 padding_1034[72];
     u32 field_107c;
     u32 field_1080;
-    struct Data_func_0203553c_arg0_field1084 * field_1084;
+    struct Data_DestructSceneControlBaseMembers_arg0_field1084 * field_1084;
     u8 padding_1088[948];
-    struct Data_func_0203553c_arg0_field143c * field_143c;
+    struct Data_DestructSceneControlBaseMembers_arg0_field143c * field_143c;
     u8 padding_1440[1316];
-    struct Data_func_0203553c_arg0_field1964 * field_1964;
+    struct Data_DestructSceneControlBaseMembers_arg0_field1964 * field_1964;
     u8 padding_1968[948];
-    struct Data_func_0203553c_arg0_field1d1c * field_1d1c;
+    struct Data_DestructSceneControlBaseMembers_arg0_field1d1c * field_1d1c;
     u8 padding_1d20[1360];
     u32 field_2270;
     u8 padding_2274[200];
@@ -447,7 +537,7 @@ struct Data_func_0203553c_arg0 {
     u8 padding_241e[50];
     u32 field_2450;
 };
-struct Data_func_02038290_arg0 {
+struct Data_ConfigurePromptActions_02038290_arg0 {
     u8 padding_0[316];
     u16 field_13c;
     u16 field_13e;
@@ -488,7 +578,7 @@ struct Data_func_02038290_arg0 {
     u8 padding_6e5[367];
     u8 field_854;
 };
-struct Data_func_02038880_arg0 {
+struct Data_SetSelectionPromptLayout_arg0 {
     u8 padding_0[304];
     u16 field_130;
     u16 field_132;
@@ -509,7 +599,7 @@ struct Data_func_02038880_arg0 {
     u16 field_196;
     u8 field_198;
 };
-struct Data_func_02045da8_arg0 {
+struct Data_DestroySceneObject_arg0 {
     u32 field_0;
     u8 padding_4[64];
     u32 field_44;
@@ -517,14 +607,14 @@ struct Data_func_02045da8_arg0 {
     u8 padding_4c[116];
     u32 * field_c0;
 };
-struct Data_func_02046c20_arg0_field0 {
+struct Data_DestructTextPanel_arg0_field0 {
     u8 padding_0[36];
     u32 field_24;
     u8 padding_28[32];
     u32 field_48;
 };
-struct Data_func_02046c20_arg0 {
-    struct Data_func_02046c20_arg0_field0 * field_0;
+struct Data_DestructTextPanel_arg0 {
+    struct Data_DestructTextPanel_arg0_field0 * field_0;
     u8 padding_4[196];
     u32 field_c8;
     u32 field_cc;
@@ -2460,30 +2550,30 @@ struct Data_func_ov018_021faedc_arg1 {
     u8 padding_0[13664];
     u8 * field_3560;
 };
-extern M2C_UNK ** target_02012908_a1(struct Data_func_02012908_arg0 *);
-extern M2C_UNK ** target_02045da8_a1(struct Data_func_02045da8_arg0 *);
-extern M2C_UNK ** target_02046c20_a1(struct Data_func_02046c20_arg0 *);
-extern s16 target_021f44b0_a1(struct Data_func_ov018_021f44b0_arg0 *);
-extern s32 target_01ff8024_a1(struct Data_func_01ff8024_arg0 *);
-extern s32 target_0200136c_a1(s32);
-extern s32 target_02005b70();
+extern M2C_UNK ** DestructWidgetList_02012908(struct Data_DestructWidgetList_02012908_arg0 *);
+extern M2C_UNK ** DestroySceneObject(struct Data_DestroySceneObject_arg0 *);
+extern M2C_UNK ** DestructTextPanel(struct Data_DestructTextPanel_arg0 *);
+extern s16 GetArrangementBarX(struct Data_func_ov018_021f44b0_arg0 *);
+extern s32 NextMicrogameRandomValue(struct Data_NextMicrogameRandomValue_arg0 *);
+extern s32 LoadTwoResources(s32);
+extern s32 DestroySoundHandle();
 extern s32 target_02005b70_a1(s32);
-extern s32 target_0200cd04_a1(struct Data_func_0200cd04_arg0 *);
-extern s32 target_0200fe84_a1(s32);
-extern s32 target_020114b0_a8(void *, void *, s32 *, s32, void *, s32, s32, s32);
-extern s32 target_02012898();
-extern s32 target_02012898_a1(struct Data_func_02012898_arg0 *);
-extern s32 target_020b6384_a4(s32 *, M2C_UNK *, M2C_UNK *, s32);
-extern s32 target_021ed3c8_a2(u8 *, s32);
-extern s32 target_021f78e4_a1(struct Data_func_ov018_021f78e4_arg0 *);
-extern s32 target_021f7928_a1(struct Data_func_ov018_021f7928_arg0 *);
-extern s32 target_021f7940_a1(struct Data_func_ov018_021f7940_arg0 *);
-extern s32 target_021f7958_a1(void *);
-extern s32 target_021fa5a8_a4(struct Data_func_ov018_021fa5a8_arg0 *, u32, s32, u8);
-extern struct Data_func_0200c3cc_result * target_0200c3cc_a2(M2C_UNK *, s32);
-extern struct Data_func_02088374_result * target_02088374_a2(struct Data_func_02088374_arg0 *, u32);
-extern u64 target_020b3f68_a2(s32, s32);
-extern u64 target_020b4174_a2(u32, u32);
+extern s32 DestroyMemberAt20(struct Data_DestroyMemberAt20_arg0 *);
+extern s32 ConstructMenuControlBase(s32);
+extern s32 AttachSpriteWidgetToVector(void *, void *, s32 *, s32, void *, s32, s32, s32);
+extern s32 DestructWidget_02012898();
+extern s32 target_02012898_a1(struct Data_DestructWidget_02012898_arg0 *);
+extern s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+extern s32 IsSoundPatternInactive_021ed3c8(u8 *, s32);
+extern s32 GetCurrentSoundSelectionValue(struct Data_func_ov018_021f78e4_arg0 *);
+extern s32 IsArrangementMode5(struct Data_func_ov018_021f7928_arg0 *);
+extern s32 IsArrangementMode1(struct Data_func_ov018_021f7940_arg0 *);
+extern s32 HasActiveSoundPattern(void *);
+extern s32 BuildGeneratorMelodicPhrase(struct Data_func_ov018_021fa5a8_arg0 *, u32, s32, u8);
+extern struct Data_GetMessageString_result * GetMessageString(M2C_UNK *, s32);
+extern struct Data_GetArrayElement16_result * GetArrayElement16(struct Data_GetArrayElement16_arg0 *, u32);
+extern u64 _s32_div_f(s32, s32);
+extern u64 RuntimeU32Div(u32, u32);
 extern u8 target_01ffe200[];
 extern u8 target_020c0544[];
 extern u8 target_020c165c[];
@@ -2496,7 +2586,7 @@ extern u8 target_021a2bf4[];
 extern u8 target_021a2bfc[];
 extern u8 target_021a2c0c[];
 extern u8 target_021a2c1c[];
-extern u8 target_021f78a0_a1(struct Data_func_ov018_021f78a0_arg0 *);
+extern u8 GetCurrentSoundSelectionByte(struct Data_func_ov018_021f78a0_arg0 *);
 extern u8 target_021fef88[];
 extern u8 target_021fef92[];
 extern u8 target_021fef9c[];
@@ -2534,86 +2624,86 @@ extern u8 target_0220c774[];
 extern u8 target_0220c8f4[];
 extern u8 target_0220cb34[];
 extern u8 target_0220cb40[];
-extern void * target_01ff81fc_a1(struct Data_func_01ff81fc_arg0 *);
-extern void * target_02008c44_a1(struct Data_func_02008c44_arg0 *);
-extern void * target_0200feb4_a1(struct Data_func_0200feb4_arg0 *);
-extern void * target_02011758();
-extern void * target_0203553c_a2(struct Data_func_0203553c_arg0 *, struct Data_func_0203553c_arg1 *);
-extern void * target_021e0a34_a1(struct Data_func_ov018_021e0a34_arg0 *);
-extern void target_02002878_a0(void);
-extern void target_02005ba4_a0();
-extern void target_02008c18_a1(struct Data_func_02008c18_arg0 *);
-extern void target_0200906c_a8(struct Data_func_0200906c_arg0 *, s32, s32, u32, u32, void *, s32, s32);
-extern void target_02009380_a4(struct Data_func_02009380_arg0 *, M2C_UNK *, s32, s32);
-extern void target_0200aa2c_a2(struct Data_func_0200aa2c_arg0 *, s16);
-extern void target_0200d78c_a7(struct Data_func_0200d78c_arg0 *, u8, u8, s32, s32, s32, s32);
-extern void target_0200d814_a1(struct Data_func_0200d814_arg0 *);
-extern void target_0200e47c_a1(struct Data_func_0200e47c_arg0 *);
-extern void target_0200ea20_a2(struct Data_func_0200ea20_arg0 *, s32);
-extern void target_0200f084_a5(struct Data_func_0200f084_arg0 *, s16, s32, u16, u8);
-extern void target_0200f144_a4(struct Data_func_0200f144_arg0 *, struct Data_func_0200f144_arg1 *, u16, s32);
-extern void target_02010eb0_a2(struct Data_func_02010eb0_arg0 *, void *);
-extern void target_02011960_a3(struct Data_func_02011960_arg0 *, s32, s32);
-extern void target_020346e8_a2(struct Data_func_020346e8_arg0 *, s32);
-extern void target_02038290_a16(struct Data_func_02038290_arg0 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void target_020387d4_a0(void);
-extern void target_02038880_a17(struct Data_func_02038880_arg0 *, s16, s16, u16, u16, s16, s16, u16, u16, void *, s32, s32, s32, s32, s32, s32, s16);
-extern void target_020956d8_a3(void *, u32, u32);
-extern void target_020b5f70_a5(void *, s32, s32, void *, void *);
-extern void target_020b6020_a4(void *, s32, s32, void *);
-extern void target_021eeb3c_a1(struct Data_func_ov018_021eeb3c_arg0 *);
-extern void target_021f3560_a1(struct Data_func_ov018_021f3560_arg0 *);
-extern void target_021f3698_a1(struct Data_func_ov018_021f3698_arg0 *);
-extern void target_021f374c_a1(struct Data_func_ov018_021f374c_arg0 *);
-extern void target_021f38f0_a1(struct Data_func_ov018_021f38f0_arg0 *);
-extern void target_021f39e0_a1(struct Data_func_ov018_021f39e0_arg0 *);
-extern void target_021f3af0_a1(struct Data_func_ov018_021f3af0_arg0 *);
-extern void target_021f3c7c_a1(struct Data_func_ov018_021f3c7c_arg0 *);
-extern void target_021f3d84_a1(struct Data_func_ov018_021f3d84_arg0 *);
-extern void target_021f4510_a1(void *);
-extern void target_021f4620_a1(struct Data_func_ov018_021f4620_arg0 *);
-extern void target_021f4778_a1(struct Data_func_ov018_021f4778_arg0 *);
-extern void target_021f4af8_a3(struct Data_func_ov018_021f4af8_arg0 *, s32, s32);
-extern void target_021f4e44_a1(struct Data_func_ov018_021f4e44_arg0 *);
+extern void * DestructImageBuffer(struct Data_DestructImageBuffer_arg0 *);
+extern void * DestructImageBufferC(struct Data_DestructImageBufferC_arg0 *);
+extern void * ConstructMenuControlBaseB(struct Data_ConstructMenuControlBaseB_arg0 *);
+extern void * ConstructWidgetList_02011758();
+extern void * DestructSceneControlBaseMembers(struct Data_DestructSceneControlBaseMembers_arg0 *, struct Data_DestructSceneControlBaseMembers_arg1 *);
+extern void * DestructInstrumentPickerPanel(struct Data_func_ov018_021e0a34_arg0 *);
+extern void OperatorDelete_02002878(void);
+extern void PlaySoundEffect();
+extern void ConstructSceneControlBase(struct Data_ConstructSceneControlBase_arg0 *);
+extern void CopyTilemapRectangle(struct Data_CopyTilemapRectangle_arg0 *, s32, s32, u32, u32, void *, s32, s32);
+extern void LoadScreenTilemap(struct Data_LoadScreenTilemap_arg0 *, M2C_UNK *, s32, s32);
+extern void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+extern void StartWidgetMotion(struct Data_StartWidgetMotion_arg0 *, u8, u8, s32, s32, s32, s32);
+extern void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+extern void EnableButtonAndRefresh(struct Data_EnableButtonAndRefresh_arg0 *);
+extern void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+extern void MoveWidgetToAbsolutePositionAlt(struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *, s16, s32, u16, u8);
+extern void MoveSpriteToObjectPos(struct Data_MoveSpriteToObjectPos_arg0 *, struct Data_MoveSpriteToObjectPos_arg1 *, u16, s32);
+extern void AttachChildToVector_02010eb0(struct Data_AttachChildToVector_02010eb0_arg0 *, void *);
+extern void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+extern void InitTempoTiming(struct Data_InitTempoTiming_arg0 *, s32);
+extern void ConfigurePromptActions_02038290(struct Data_ConfigurePromptActions_02038290_arg0 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void HideTransferPromptControls(void);
+extern void SetSelectionPromptLayout(struct Data_SetSelectionPromptLayout_arg0 *, s16, s16, u16, u16, s16, s16, u16, u16, void *, s32, s32, s32, s32, s32, s32, s16);
+extern void MemCopyAsm(void *, u32, u32);
+extern void ConstructArrayElements(void *, s32, s32, void *, void *);
+extern void DestroyArray(void *, s32, s32, void *);
+extern void ReleaseSongArrangementResources(struct Data_func_ov018_021eeb3c_arg0 *);
+extern void RefreshArrangementBarImages(struct Data_func_ov018_021f3560_arg0 *);
+extern void UpdateTempoIndexDigits(struct Data_func_ov018_021f3698_arg0 *);
+extern void UpdatePlaybackTimeDigits(struct Data_func_ov018_021f374c_arg0 *);
+extern void UpdateSongLengthTimeDigits(struct Data_func_ov018_021f38f0_arg0 *);
+extern void UpdateSoundPatternMarker(struct Data_func_ov018_021f39e0_arg0 *);
+extern void RefreshArrangementBarControls_021f3af0(struct Data_func_ov018_021f3af0_arg0 *);
+extern void RefreshArrangementStripPositions(struct Data_func_ov018_021f3c7c_arg0 *);
+extern void UpdateArrangementPreviewPlayback(struct Data_func_ov018_021f3d84_arg0 *);
+extern void UpdateSoundPatternHighlights(void *);
+extern void SaveSongUndoSnapshotNoAnim(struct Data_func_ov018_021f4620_arg0 *);
+extern void RestoreSoundEditorSnapshot(struct Data_func_ov018_021f4778_arg0 *);
+extern void RefreshSoundPatternView_021f4af8(struct Data_func_ov018_021f4af8_arg0 *, s32, s32);
+extern void UpdateScrollingArrangementScore(struct Data_func_ov018_021f4e44_arg0 *);
 extern void target_021f5298_a1(struct Data_func_ov018_021f5298_arg0 *);
-extern void target_021f574c_a1(struct Data_func_ov018_021f574c_arg0 *);
-extern void target_021f5ba0_a0(void);
-extern void target_021f6550_a2(struct Data_func_ov018_021f6550_arg0 *, u32);
-extern void target_021f6f18_a1(struct Data_func_ov018_021f6f18_arg0 *);
-extern void target_021f706c_a4(struct Data_func_ov018_021f706c_arg0 *, s32, s16, s32);
-extern void target_021f719c_a2(void *, struct Data_func_ov018_021f719c_arg1 *);
-extern void target_021f75bc_a2(struct Data_func_ov018_021f75bc_arg0 *, s32);
-extern void target_021f8604_a1(struct Data_func_ov018_021f8604_arg0 *);
-extern void target_021f8ac0_a1(struct Data_func_ov018_021f8ac0_arg0 *);
-extern void target_021f99f8_a1(struct Data_func_ov018_021f99f8_arg0 *);
-extern void target_021f9a60_a1(struct Data_func_ov018_021f9a60_arg0 *);
-extern void target_021f9c64_a1(struct Data_func_ov018_021f9c64_arg0 *);
-extern void target_021f9cf4_a2(struct Data_func_ov018_021f9cf4_arg0 *, s32);
-extern void target_021f9d40_a3(struct Data_func_ov018_021f9d40_arg0 *, u8 *, s32);
-extern void target_021f9ee0_a2(struct Data_func_ov018_021f9ee0_arg0 *, s32);
-extern void target_021f9f20_a2(struct Data_func_ov018_021f9f20_arg0 *, s32);
-extern void target_021f9fdc_a2(struct Data_func_ov018_021f9fdc_arg0 *, s32);
-extern void target_021fa018_a2(struct Data_func_ov018_021fa018_arg0 *, s32);
-extern void target_021fa0c8_a2(struct Data_func_ov018_021fa0c8_arg0 *, s32);
-extern void target_021fa1c0_a2(struct Data_func_ov018_021fa1c0_arg0 *, s32);
-extern void target_021fa2ac_a2(struct Data_func_ov018_021fa2ac_arg0 *, s32);
-extern void target_021fa330_a5(struct Data_func_ov018_021fa330_arg0 *, s8 *, s32, s32, s32);
-extern void target_021faedc_a5(u8 *, struct Data_func_ov018_021faedc_arg1 *, u8, u8, u8);
+extern void UpdateScrollingScoreNotes(struct Data_func_ov018_021f574c_arg0 *);
+extern void DoNothing_021f5ba0(void);
+extern void SelectSoundPattern(struct Data_func_ov018_021f6550_arg0 *, u32);
+extern void BuildSoundPatternBeatMasks(struct Data_func_ov018_021f6f18_arg0 *);
+extern void UpdateTrackPlayMarker(struct Data_func_ov018_021f706c_arg0 *, s32, s16, s32);
+extern void CopySoundPattern(void *, struct Data_func_ov018_021f719c_arg1 *);
+extern void SelectSoundPanelLayout(struct Data_func_ov018_021f75bc_arg0 *, s32);
+extern void LinkCastChildToSelfAndResetPos(struct Data_func_ov018_021f8604_arg0 *);
+extern void ShowSoundSelectionPrompt_021f8ac0(struct Data_func_ov018_021f8ac0_arg0 *);
+extern void HideSoundOptionControls(struct Data_func_ov018_021f99f8_arg0 *);
+extern void GenerateChordSequence_021f9a60(struct Data_func_ov018_021f9a60_arg0 *);
+extern void ChooseGeneratedRhythmPatterns(struct Data_func_ov018_021f9c64_arg0 *);
+extern void GenerateArrangementBars(struct Data_func_ov018_021f9cf4_arg0 *, s32);
+extern void GenerateMelodyPhraseNotes(struct Data_func_ov018_021f9d40_arg0 *, u8 *, s32);
+extern void ProcessGeneratedSongTracks(struct Data_func_ov018_021f9ee0_arg0 *, s32);
+extern void FillChordRootRhythmTrack(struct Data_func_ov018_021f9f20_arg0 *, s32);
+extern void FillPercussionRowsForTracks(struct Data_func_ov018_021f9fdc_arg0 *, s32);
+extern void FillSoundPercussionRows(struct Data_func_ov018_021fa018_arg0 *, s32);
+extern void CopyPresetMelody(struct Data_func_ov018_021fa0c8_arg0 *, s32);
+extern void CopyPresetBass(struct Data_func_ov018_021fa1c0_arg0 *, s32);
+extern void CopyGeneratedPatternToSongRecords(struct Data_func_ov018_021fa2ac_arg0 *, s32);
+extern void TransposeGeneratedNotes(struct Data_func_ov018_021fa330_arg0 *, s8 *, s32, s32, s32);
+extern void ChooseWeightedChord(u8 *, struct Data_func_ov018_021faedc_arg1 *, u8, u8, u8);
 
-void ov018_021f9200_usa_register_args(struct Data_func_ov018_021f9200_arg0 *arg0,struct Data_func_ov018_021f9200_arg1 *arg1)
+void SelectSongGeneratorOptionButton3(struct Data_func_ov018_021f9200_arg0 *arg0,struct Data_func_ov018_021f9200_arg1 *arg1)
 
 {
   if ((uint)arg0->field_1d90 == (uint)arg1->field_bc) {
     return;
   }
-  target_02011960_a3((struct Data_func_02011960_arg0 *)
+  SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *)
                 (arg0->padding_e6 + (uint)arg0->field_1d90 * 0x170 + 0x134e),0,(uint)arg0->field_e4)
   ;
-  target_02011960_a3((struct Data_func_02011960_arg0 *)
+  SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *)
                 (arg0->padding_e6 + (uint)arg1->field_bc * 0x170 + 0x134e),0,arg0->field_e4 + 1);
   arg0->field_1d90 = arg1->field_bc;
-  target_0200f144_a4((struct Data_func_0200f144_arg0 *)(arg0->padding_e6 + 0x1bee),
-                (struct Data_func_0200f144_arg1 *)arg1,8,4);
-  target_02005ba4_a0(((u8 *)(arg0) + 0xc0), 14);
+  MoveSpriteToObjectPos((struct Data_MoveSpriteToObjectPos_arg0 *)(arg0->padding_e6 + 0x1bee),
+                (struct Data_MoveSpriteToObjectPos_arg1 *)arg1,8,4);
+  PlaySoundEffect(((u8 *)(arg0) + 0xc0), 14);
   return;
 }

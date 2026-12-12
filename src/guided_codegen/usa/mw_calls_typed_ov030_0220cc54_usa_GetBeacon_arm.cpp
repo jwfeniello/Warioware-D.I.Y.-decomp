@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetBeacon ov030_0220cc54_usa_GetBeacon
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" u8 *target_0220c9b8(int);
 extern "C" void target_0220e088(int), target_0220d0e0(int, void *);
@@ -6,7 +9,7 @@ extern "C" int target_0220ca70(), target_0220ce54(u8 *, int, u8 *),
 struct Flags {
   unsigned char mode : 4, unused : 4;
 };
-extern "C" void ov030_0220cc54_usa_GetBeacon(u8 *beacon) {
+extern "C" void GetBeacon(u8 *beacon) {
   int result = -1;
   u8 channel;
   u8 *state = target_0220c9b8(16);

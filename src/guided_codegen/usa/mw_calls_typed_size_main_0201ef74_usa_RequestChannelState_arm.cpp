@@ -1,15 +1,20 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RequestChannelState main_0201ef74_usa_RequestChannelState
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-unsigned target_02094b6c();
-void target_02094b80(unsigned);
+unsigned DisableIrq();
+void SetIrqDisableBit(unsigned);
 }
 struct InterruptGuard {
   unsigned prior;
-  InterruptGuard() : prior(target_02094b6c()) {}
-  ~InterruptGuard() { target_02094b80(prior); }
+  InterruptGuard() : prior(DisableIrq()) {}
+  ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
 
-extern "C" void main_0201ef74_usa_RequestChannelState(u8 *s, int request) {
+extern "C" void RequestChannelState(u8 *s, int request) {
   InterruptGuard irq;
   int allow = 0;
   int current = *(int *)(s + 0x23c8), next;

@@ -1,4 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DeletingDestructMicrogameEditorScene_021df938 ov019_021df938_usa_calls
+#define DestructWidget_02012898 target_02012898
+#define DestroyArray target_020b6020
+#define DestructWidgetList_02012908 target_02012908
+#define DestructImageBufferC target_02008c44
+#define DestructImageBuffer target_01ff81fc
+#define DestructWidgetParts_0203237c target_0203237c
+#define DestroySoundHandle target_02005b70
+#define FreeHeapLocked target_0200274c
+#define ConstructResource target_0200794c
+#define FreeImageBufferB target_02012b0c
+#define DestroyMemberAt20 target_0200cd04
+#define DestroyEditorSubResources target_02033344
+#define FreeResourceSlot target_0200c390
+#define DestroySceneObject target_02045da8
+#define DestructTextPanel target_02046c20
+#define ConstructMicrogameRuntime target_01ff9ca0
+#define FreeTextStringBuffer target_0200c05c
+#define DestructSceneControlBaseMembers target_0203553c
+#define OperatorDelete_02002878 target_02002878
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,187 +78,187 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern M2C_UNK ** target_0200794c();
-extern M2C_UNK ** target_02012908();
-extern M2C_UNK ** target_02012b0c();
-extern M2C_UNK ** target_02045da8();
-extern M2C_UNK ** target_02046c20();
-extern s32 target_01ff9ca0();
-extern s32 target_02005b70();
-extern s32 target_0200cd04();
-extern s32 target_02012898();
-extern s32 target_0203237c();
+extern M2C_UNK ** ConstructResource();
+extern M2C_UNK ** DestructWidgetList_02012908();
+extern M2C_UNK ** FreeImageBufferB();
+extern M2C_UNK ** DestroySceneObject();
+extern M2C_UNK ** DestructTextPanel();
+extern s32 ConstructMicrogameRuntime();
+extern s32 DestroySoundHandle();
+extern s32 DestroyMemberAt20();
+extern s32 DestructWidget_02012898();
+extern s32 DestructWidgetParts_0203237c();
 extern u8 target_021a2760[];
 extern u8 target_0220be54[];
 extern u8 target_0220c104[];
 extern u8 target_0220c164[];
 extern u8 target_0220c1d4[];
-extern void * target_01ff81fc();
-extern void * target_02008c44();
-extern void * target_0200c05c();
-extern void * target_02033344();
-extern void * target_0203553c();
-extern void target_0200274c();
-extern void target_02002878();
-extern void target_0200c390();
-extern void target_020b6020();
+extern void * DestructImageBuffer();
+extern void * DestructImageBufferC();
+extern void * FreeTextStringBuffer();
+extern void * DestroyEditorSubResources();
+extern void * DestructSceneControlBaseMembers();
+extern void FreeHeapLocked();
+extern void OperatorDelete_02002878();
+extern void FreeResourceSlot();
+extern void DestroyArray();
 
-undefined * ov019_021df938_usa_calls(undefined *arg0)
+undefined * DeletingDestructMicrogameEditorScene_021df938(undefined *arg0)
 
 {
   *(undefined4 *)arg0 = ((u32)target_0220c104);
   *(undefined4 *)(arg0 + 0x5fedc) = ((u32)target_0220c1d4);
   *(undefined4 *)(arg0 + 0x38) = ((u32)target_0220c164);
   if (*(int *)(arg0 + 0x24c8) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x24c8) = 0;
   }
   if (*(int *)(arg0 + 0x24cc) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x24cc) = 0;
   }
   if (*(int *)(arg0 + 0x24d0) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x24d0) = 0;
   }
   if (*(int *)(arg0 + 0x24d4) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x24d4) = 0;
   }
-  target_0200c390(((void *)target_021a2760), 20);
-  target_0200c390((undefined *)((u32)target_021a2760),0x15);
-  target_0200c05c(arg0 + 0x5fe90);
-  target_02033344(arg0 + 0x5ed08);
-  target_02033344(arg0 + 0x5db80);
-  target_01ff9ca0(arg0 + 0x2b99c);
-  target_02012b0c(arg0 + 0x2b8f8);
-  target_02012b0c(arg0 + 0x2b878);
-  target_02046c20(arg0 + 0x2b424);
-  target_02012898(arg0 + 0x2b2b4);
-  target_02005b70(arg0 + 0x2b298);
-  target_0200cd04(arg0 + 0x2b1fc);
-  target_02045da8(arg0 + 0x2ade8);
-  target_020b6020(arg0 + 0x27468,0x28,0x170,target_02012898);
-  target_02012908(arg0 + 0x27390);
-  target_020b6020(arg0 + 0x25e00,0xf,0x170,target_02012898);
-  target_020b6020(arg0 + 0x24870,0xf,0x170,target_02012898);
-  target_020b6020(arg0 + 0x232e0,0xf,0x170,target_02012898);
-  target_020b6020(arg0 + 0x23000,2,0x170,target_02012898);
-  target_02012908(arg0 + 0x22f28);
-  target_020b6020(arg0 + 0x22db8,1,0x170,target_02012898);
-  target_020b6020(arg0 + 0x21828,0xf,0x170,target_02012898);
-  target_02012908(arg0 + 0x21750);
-  target_02012908(arg0 + 0x21678);
-  target_02012908(arg0 + 0x215a0);
-  target_020b6020(arg0 + 0x212c0,2,0x170,target_02012898);
-  target_020b6020(arg0 + 0x20a20,6,0x170,target_02012898);
-  target_02012908(arg0 + 0x20948);
-  target_020b6020(arg0 + 0x1f978,0xb,0x170,target_02012898);
-  target_0203237c(arg0 + 0x1f860);
-  target_02012908(arg0 + 0x1f788);
-  target_020b6020(arg0 + 0x1f618,1,0x170,target_02012898);
-  target_02012908(arg0 + 0x1f540);
-  target_0203237c(arg0 + 0x1f428);
-  target_0203237c(arg0 + 0x1f310);
-  target_020b6020(arg0 + 0x1eec0,3,0x170,target_02012898);
-  target_02012908(arg0 + 0x1ede8);
-  target_020b6020(arg0 + 0x1e6b8,5,0x170,target_02012898);
-  target_02012908(arg0 + 0x1e5e0);
-  target_020b6020(arg0 + 0x1deb0,5,0x170,target_02012898);
-  target_02012908(arg0 + 0x1ddd8);
-  target_020b6020(arg0 + 0x1d538,6,0x170,target_02012898);
-  target_02012908(arg0 + 0x1d460);
-  target_020b6020(arg0 + 0x1cd30,5,0x170,target_02012898);
-  target_02012908(arg0 + 0x1cc58);
-  target_020b6020(arg0 + 0x1c528,5,0x170,target_02012898);
-  target_02012908(arg0 + 0x1c450);
-  target_020b6020(arg0 + 0x1b5f0,10,0x170,target_02012898);
-  target_02012908(arg0 + 0x1b518);
-  target_020b6020(arg0 + 0x185a8,0x21,0x170,target_02012898);
-  target_020b6020(arg0 + 0x18148,4,0x118,target_0203237c);
-  target_02012908(arg0 + 0x18070);
-  target_020b6020(arg0 + 0x17940,5,0x170,target_02012898);
-  target_02012908(arg0 + 0x17868);
-  target_020b6020(arg0 + 0x16898,0xb,0x170,target_02012898);
-  target_02012908(arg0 + 0x167c0);
-  target_020b6020(arg0 + 0x15510,0xd,0x170,target_02012898);
-  target_02012908(arg0 + 0x15438);
-  target_020b6020(arg0 + 0x148b8,8,0x170,target_02012898);
-  target_02012908(arg0 + 0x147e0);
-  target_020b6020(arg0 + 0x12840,0x16,0x170,target_02012898);
-  target_02012908(arg0 + 0x12768);
-  target_020b6020(arg0 + 0x11d58,7,0x170,target_02012898);
-  target_02012908(arg0 + 0x11c80);
-  target_020b6020(arg0 + 0x11b10,1,0x170,target_02012898);
-  target_02012908(arg0 + 0x11a38);
-  target_020b6020(arg0 + 0x118c8,1,0x170,target_02012898);
-  target_02012908(arg0 + 0x117f0);
-  target_020b6020(arg0 + 0x110c0,5,0x170,target_02012898);
-  target_02012908(arg0 + 0x10fe8);
-  target_0203237c(arg0 + 0x10ed0);
-  target_020b6020(arg0 + 0xff00,0xb,0x170,target_02012898);
-  target_02012908(arg0 + 0xfe28);
-  target_0203237c(arg0 + 0xfd10);
-  target_020b6020(arg0 + 0xf8c0,3,0x170,target_02012898);
-  target_02012908(arg0 + 0xf7e8);
-  target_0203237c(arg0 + 0xf6d0);
-  target_0203237c(arg0 + 0xf5b8);
-  target_020b6020(arg0 + 0xf448,1,0x170,target_02012898);
-  target_02012908(arg0 + 0xf370);
-  target_020b6020(arg0 + 0xedb0,4,0x170,target_02012898);
-  target_02012908(arg0 + 0xecd8);
-  target_02012908(arg0 + 0xec00);
-  target_0203237c(arg0 + 0xeae8);
-  target_020b6020(arg0 + 0xd9a8,0xc,0x170,target_02012898);
-  target_02012908(arg0 + 0xd8d0);
-  target_020b6020(arg0 + 0xaad0,0x20,0x170,target_02012898);
-  target_02012908(arg0 + 0xa9f8);
-  target_020b6020(arg0 + 0x9468,0xf,0x170,target_02012898);
-  target_020b6020(arg0 + 0x7ed8,0xf,0x170,target_02012898);
-  target_02012898(arg0 + 0x7d68);
-  target_02005b70(arg0 + 0x7d60);
-  target_0200cd04(arg0 + 0x7cc4);
-  target_02012908(arg0 + 0x7bc8);
-  target_020b6020(arg0 + 0x78e8,2,0x170,target_02012898);
-  target_02012908(arg0 + 0x7810);
-  target_020b6020(arg0 + 0x6f70,6,0x170,target_02012898);
-  target_02012908(arg0 + 0x6e98);
-  target_020b6020(arg0 + 0x6488,7,0x170,target_02012898);
-  target_02012908(arg0 + 0x63b0);
-  target_020b6020(arg0 + 0x56c0,9,0x170,target_02012898);
-  target_02012908(arg0 + 0x55e8);
-  target_020b6020(arg0 + 0x2ac8,0x1e,0x170,target_02012898);
-  target_02012908(arg0 + 0x29f0);
-  target_02005b70(arg0 + 0x29e8);
-  target_02005b70(arg0 + 0x29e0);
-  target_02005b70(arg0 + 0x29d8);
-  target_02008c44(arg0 + 0x29c4);
-  target_02008c44(arg0 + 0x29b0);
-  target_02008c44(arg0 + 0x299c);
-  target_02008c44(arg0 + 0x2988);
-  target_02008c44(arg0 + 0x2974);
-  target_02008c44(arg0 + 0x2960);
-  target_02008c44(arg0 + 0x294c);
-  target_02008c44(arg0 + 0x2938);
-  target_02008c44(arg0 + 0x2924);
-  target_02008c44(arg0 + 0x2910);
-  target_02008c44(arg0 + 0x28fc);
-  target_02008c44(arg0 + 0x28e8);
-  target_01ff81fc(arg0 + 0x28c0);
-  target_01ff81fc(arg0 + 0x2898);
-  target_01ff81fc(arg0 + 0x2870);
-  target_01ff81fc(arg0 + 0x2848);
-  target_020b6020(arg0 + 0x25f0,0xf,0x28,target_01ff81fc);
-  target_01ff81fc(arg0 + 0x25c8);
-  target_01ff81fc(arg0 + 0x25a0);
-  target_01ff81fc(arg0 + 0x2578);
-  target_01ff81fc(arg0 + 0x2550);
-  target_01ff81fc(arg0 + 0x2528);
-  target_01ff81fc(arg0 + 0x2500);
-  target_0200794c(arg0 + 0x24f4);
-  target_0200794c(arg0 + 0x24e8);
-  target_0203553c(arg0,(undefined *)((u32)target_0220be54));
-  target_02002878(arg0);
+  FreeResourceSlot(((void *)target_021a2760), 20);
+  FreeResourceSlot((undefined *)((u32)target_021a2760),0x15);
+  FreeTextStringBuffer(arg0 + 0x5fe90);
+  DestroyEditorSubResources(arg0 + 0x5ed08);
+  DestroyEditorSubResources(arg0 + 0x5db80);
+  ConstructMicrogameRuntime(arg0 + 0x2b99c);
+  FreeImageBufferB(arg0 + 0x2b8f8);
+  FreeImageBufferB(arg0 + 0x2b878);
+  DestructTextPanel(arg0 + 0x2b424);
+  DestructWidget_02012898(arg0 + 0x2b2b4);
+  DestroySoundHandle(arg0 + 0x2b298);
+  DestroyMemberAt20(arg0 + 0x2b1fc);
+  DestroySceneObject(arg0 + 0x2ade8);
+  DestroyArray(arg0 + 0x27468,0x28,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x27390);
+  DestroyArray(arg0 + 0x25e00,0xf,0x170,DestructWidget_02012898);
+  DestroyArray(arg0 + 0x24870,0xf,0x170,DestructWidget_02012898);
+  DestroyArray(arg0 + 0x232e0,0xf,0x170,DestructWidget_02012898);
+  DestroyArray(arg0 + 0x23000,2,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x22f28);
+  DestroyArray(arg0 + 0x22db8,1,0x170,DestructWidget_02012898);
+  DestroyArray(arg0 + 0x21828,0xf,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x21750);
+  DestructWidgetList_02012908(arg0 + 0x21678);
+  DestructWidgetList_02012908(arg0 + 0x215a0);
+  DestroyArray(arg0 + 0x212c0,2,0x170,DestructWidget_02012898);
+  DestroyArray(arg0 + 0x20a20,6,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x20948);
+  DestroyArray(arg0 + 0x1f978,0xb,0x170,DestructWidget_02012898);
+  DestructWidgetParts_0203237c(arg0 + 0x1f860);
+  DestructWidgetList_02012908(arg0 + 0x1f788);
+  DestroyArray(arg0 + 0x1f618,1,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x1f540);
+  DestructWidgetParts_0203237c(arg0 + 0x1f428);
+  DestructWidgetParts_0203237c(arg0 + 0x1f310);
+  DestroyArray(arg0 + 0x1eec0,3,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x1ede8);
+  DestroyArray(arg0 + 0x1e6b8,5,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x1e5e0);
+  DestroyArray(arg0 + 0x1deb0,5,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x1ddd8);
+  DestroyArray(arg0 + 0x1d538,6,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x1d460);
+  DestroyArray(arg0 + 0x1cd30,5,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x1cc58);
+  DestroyArray(arg0 + 0x1c528,5,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x1c450);
+  DestroyArray(arg0 + 0x1b5f0,10,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x1b518);
+  DestroyArray(arg0 + 0x185a8,0x21,0x170,DestructWidget_02012898);
+  DestroyArray(arg0 + 0x18148,4,0x118,DestructWidgetParts_0203237c);
+  DestructWidgetList_02012908(arg0 + 0x18070);
+  DestroyArray(arg0 + 0x17940,5,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x17868);
+  DestroyArray(arg0 + 0x16898,0xb,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x167c0);
+  DestroyArray(arg0 + 0x15510,0xd,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x15438);
+  DestroyArray(arg0 + 0x148b8,8,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x147e0);
+  DestroyArray(arg0 + 0x12840,0x16,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x12768);
+  DestroyArray(arg0 + 0x11d58,7,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x11c80);
+  DestroyArray(arg0 + 0x11b10,1,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x11a38);
+  DestroyArray(arg0 + 0x118c8,1,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x117f0);
+  DestroyArray(arg0 + 0x110c0,5,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x10fe8);
+  DestructWidgetParts_0203237c(arg0 + 0x10ed0);
+  DestroyArray(arg0 + 0xff00,0xb,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0xfe28);
+  DestructWidgetParts_0203237c(arg0 + 0xfd10);
+  DestroyArray(arg0 + 0xf8c0,3,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0xf7e8);
+  DestructWidgetParts_0203237c(arg0 + 0xf6d0);
+  DestructWidgetParts_0203237c(arg0 + 0xf5b8);
+  DestroyArray(arg0 + 0xf448,1,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0xf370);
+  DestroyArray(arg0 + 0xedb0,4,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0xecd8);
+  DestructWidgetList_02012908(arg0 + 0xec00);
+  DestructWidgetParts_0203237c(arg0 + 0xeae8);
+  DestroyArray(arg0 + 0xd9a8,0xc,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0xd8d0);
+  DestroyArray(arg0 + 0xaad0,0x20,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0xa9f8);
+  DestroyArray(arg0 + 0x9468,0xf,0x170,DestructWidget_02012898);
+  DestroyArray(arg0 + 0x7ed8,0xf,0x170,DestructWidget_02012898);
+  DestructWidget_02012898(arg0 + 0x7d68);
+  DestroySoundHandle(arg0 + 0x7d60);
+  DestroyMemberAt20(arg0 + 0x7cc4);
+  DestructWidgetList_02012908(arg0 + 0x7bc8);
+  DestroyArray(arg0 + 0x78e8,2,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x7810);
+  DestroyArray(arg0 + 0x6f70,6,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x6e98);
+  DestroyArray(arg0 + 0x6488,7,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x63b0);
+  DestroyArray(arg0 + 0x56c0,9,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x55e8);
+  DestroyArray(arg0 + 0x2ac8,0x1e,0x170,DestructWidget_02012898);
+  DestructWidgetList_02012908(arg0 + 0x29f0);
+  DestroySoundHandle(arg0 + 0x29e8);
+  DestroySoundHandle(arg0 + 0x29e0);
+  DestroySoundHandle(arg0 + 0x29d8);
+  DestructImageBufferC(arg0 + 0x29c4);
+  DestructImageBufferC(arg0 + 0x29b0);
+  DestructImageBufferC(arg0 + 0x299c);
+  DestructImageBufferC(arg0 + 0x2988);
+  DestructImageBufferC(arg0 + 0x2974);
+  DestructImageBufferC(arg0 + 0x2960);
+  DestructImageBufferC(arg0 + 0x294c);
+  DestructImageBufferC(arg0 + 0x2938);
+  DestructImageBufferC(arg0 + 0x2924);
+  DestructImageBufferC(arg0 + 0x2910);
+  DestructImageBufferC(arg0 + 0x28fc);
+  DestructImageBufferC(arg0 + 0x28e8);
+  DestructImageBuffer(arg0 + 0x28c0);
+  DestructImageBuffer(arg0 + 0x2898);
+  DestructImageBuffer(arg0 + 0x2870);
+  DestructImageBuffer(arg0 + 0x2848);
+  DestroyArray(arg0 + 0x25f0,0xf,0x28,DestructImageBuffer);
+  DestructImageBuffer(arg0 + 0x25c8);
+  DestructImageBuffer(arg0 + 0x25a0);
+  DestructImageBuffer(arg0 + 0x2578);
+  DestructImageBuffer(arg0 + 0x2550);
+  DestructImageBuffer(arg0 + 0x2528);
+  DestructImageBuffer(arg0 + 0x2500);
+  ConstructResource(arg0 + 0x24f4);
+  ConstructResource(arg0 + 0x24e8);
+  DestructSceneControlBaseMembers(arg0,(undefined *)((u32)target_0220be54));
+  OperatorDelete_02002878(arg0);
   return arg0;
 }
 

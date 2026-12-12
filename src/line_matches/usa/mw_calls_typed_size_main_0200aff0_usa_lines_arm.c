@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSceneCharResource main_0200aff0_usa_lines
+#define FreeHeapLocked target_0200274c
+#define NNS_G2dLoadImage1DMapping target_02089710
+#define FindBlockCHARAndInit target_020884bc
+#define InitThreeSlotsInvalid target_020896ec
+#define RegisterGraphicsResourceData target_02095860
+#define LoadFile target_02001304
+#define AllocWithFlags target_02002730
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,44 +40,44 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_0200274c();
-M2C_UNK target_020884bc();
-M2C_UNK target_020896ec();
-M2C_UNK target_02089710();
-M2C_UNK target_02095860();
-u32 * target_02001304();
-u32 * target_02002730();
+M2C_UNK FreeHeapLocked();
+M2C_UNK FindBlockCHARAndInit();
+M2C_UNK InitThreeSlotsInvalid();
+M2C_UNK NNS_G2dLoadImage1DMapping();
+M2C_UNK RegisterGraphicsResourceData();
+u32 * LoadFile();
+u32 * AllocWithFlags();
 
-void main_0200aff0_usa_lines(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
+void LoadSceneCharResource(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     struct { u8 bytes[36]; } sp4;
     void *sp0;
     u32 *var_r6;
     s32 temp_r2;
     u32 *temp_r0;
 
-    var_r6 = target_02001304(arg1, 0);
+    var_r6 = LoadFile(arg1, 0);
     if (arg3 != 0) {
-        temp_r0 = target_02002730((u32) *var_r6 >> 8, 0);
-        target_02095860(var_r6, temp_r0);
+        temp_r0 = AllocWithFlags((u32) *var_r6 >> 8, 0);
+        RegisterGraphicsResourceData(var_r6, temp_r0);
         if (var_r6 != NULL) {
-            target_0200274c(var_r6);
+            FreeHeapLocked(var_r6);
         }
         var_r6 = temp_r0;
     }
     sp0 = NULL;
-    target_020884bc(var_r6, &sp0);
-    target_020896ec(&sp4);
+    FindBlockCHARAndInit(var_r6, &sp0);
+    InitThreeSlotsInvalid(&sp4);
     temp_r2 = M2C_FIELD(sp0, s32 *, 8);
     if ((temp_r2 >= 0x10) && (temp_r2 <= 0x200010)) {
         if (arg0 & 0x10) {
-            target_02089710(sp0, arg2, 1, &sp4);
+            NNS_G2dLoadImage1DMapping(sp0, arg2, 1, &sp4);
         }
         if (arg0 & 0x20) {
-            target_02089710(sp0, arg2, 2, &sp4);
+            NNS_G2dLoadImage1DMapping(sp0, arg2, 2, &sp4);
         }
     }
     if (var_r6 != NULL) {
-        target_0200274c(var_r6);
+        FreeHeapLocked(var_r6);
     }
 }
 

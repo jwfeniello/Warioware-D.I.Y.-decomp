@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CheckLessonWinAllThreeOn ov019_0220843c_usa_CheckLessonObjectRuleSet
+/* NAMES END */
 // Lesson check: some win-condition group needs objects 1, 2 and 3 all
 // switched on, and no group tests a switch being off.
 #include "wwdiy/microgame.h"
@@ -11,7 +14,7 @@ unsigned ReadRuleBits(u8 *record, int bit, int width);
 // The microgame being edited.
 #define EDITED_GAME (*(u8 **)(AppState + 0xb2c))
 
-extern "C" int ov019_0220843c_usa_CheckLessonObjectRuleSet() {
+extern "C" int CheckLessonWinAllThreeOn() {
   SavedRules *script = (SavedRules *)(EDITED_GAME + GAME_RULES);
   int found = 0;
   u8 on[15];

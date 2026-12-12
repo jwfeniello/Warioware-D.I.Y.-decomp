@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PollStateFlags main_0202359c_usa_PollStateFlags
+#define CancelPendingConnectionOp target_02023970
+/* NAMES END */
 typedef unsigned char u8;
 struct State {
   char pad[0xf20];
@@ -6,9 +10,9 @@ struct State {
   int state, extra;
   u8 flagA, flagB;
 };
-extern "C" void target_02023970(State *, int);
+extern "C" void CancelPendingConnectionOp(State *, int);
 
-extern "C" int main_0202359c_usa_PollStateFlags(State *s, int clear,
+extern "C" int PollStateFlags(State *s, int clear,
                                                 int polling) {
   int result = 0;
   if (polling) {
@@ -19,7 +23,7 @@ extern "C" int main_0202359c_usa_PollStateFlags(State *s, int clear,
     } else if (s->flagA) {
       if (s->state) {
         result = 2;
-        target_02023970(s, clear);
+        CancelPendingConnectionOp(s, clear);
       } else {
         if (clear)
           s->flagA = 0;

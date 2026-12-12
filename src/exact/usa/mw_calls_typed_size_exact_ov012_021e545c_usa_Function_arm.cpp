@@ -1,4 +1,34 @@
 /* WarioWare D.I.Y. USA ov012 021e545c: scene setup (hand written). */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleCreationNameEntryPrompt ov012_021e545c_usa_Function
+#define SetAnimationActive target_0200ee2c
+#define SetControlVisibility target_0200ea20
+#define ShowCreationModePanel target_021e3f2c
+#define ApplyTextFieldBuffer target_02037518
+#define CreateMicrogamePreviewRuntime target_021e7014
+#define GetFreeObjectTileCount target_0203135c
+#define SetCreationCapacitySprite target_021e87d4
+#define RefreshObjectSlotButtons target_021e8460
+#define DrawSongOverviewNotes target_021e8c5c
+#define PositionCreationModeTabControls target_021e9280
+#define FreeHeapLocked target_0200274c
+#define LoadTwoResources target_0200136c
+#define LoadFile target_02001304
+#define NNS_G2dFontInitAuto target_02089fc4
+#define ClearTextFieldTerminator target_020315e4
+#define DrawRemappedSpriteText target_02039bd8
+#define RefreshCreationModeScreen target_021e9884
+#define SetControlPositionAndRefresh target_0200ef44
+#define SetupScrollerNoOffset target_0200f388
+#define ShowControlWithParams target_02012198
+#define PlaySoundEffect target_02005ba4
+#define GetMessageString target_0200c3cc
+#define SizePromptToText target_020388fc
+#define ConfigurePromptWindow_02038514 target_02038514
+#define CheckFileExistsWhenIdle target_0200604c
+#define IsSceneEnabled target_02039dbc
+#define StartScreenFadeOnce target_02005f30
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -38,36 +68,36 @@ struct Scene {
 };
 
 extern "C" {
-void target_021e3f2c(...);
-void target_02037518(...);
-void target_021e7014(...);
+void ShowCreationModePanel(...);
+void ApplyTextFieldBuffer(...);
+void CreateMicrogamePreviewRuntime(...);
 void target_021e7318(...);
-s32 target_0203135c(...);
-void target_021e87d4(...);
-void target_021e8460(...);
+s32 GetFreeObjectTileCount(...);
+void SetCreationCapacitySprite(...);
+void RefreshObjectSlotButtons(...);
 void target_021e896c(...);
-void target_021e8c5c(...);
+void DrawSongOverviewNotes(...);
 void target_021e914c(...);
-void target_021e9280(...);
-void target_0200274c();
-void target_0200136c(void *);
-s32 target_02001304(void *, s32);
-void target_02089fc4(void *, s32);
-s32 target_020315e4(...);
-void target_02039bd8(void *, void *, s32, s32, s32, s32);
-void target_021e9884(...);
-void target_0200ee2c(void *, s32);
-void target_0200ef44(void *, s32, s32);
-void target_0200f388(void *, s32, s32, s32, Pair);
-void target_0200ea20(void *, s32);
-void target_02012198(...);
-void target_02005ba4(...);
-s32 target_0200c3cc(...);
-void target_020388fc(...);
-void target_02038514(void *, Pair, Pair);
-void target_0200604c(...);
-s32 target_02039dbc(...);
-void target_02005f30(...);
+void PositionCreationModeTabControls(...);
+void FreeHeapLocked();
+void LoadTwoResources(void *);
+s32 LoadFile(void *, s32);
+void NNS_G2dFontInitAuto(void *, s32);
+s32 ClearTextFieldTerminator(...);
+void DrawRemappedSpriteText(void *, void *, s32, s32, s32, s32);
+void RefreshCreationModeScreen(...);
+void SetAnimationActive(void *, s32);
+void SetControlPositionAndRefresh(void *, s32, s32);
+void SetupScrollerNoOffset(void *, s32, s32, s32, Pair);
+void SetControlVisibility(void *, s32);
+void ShowControlWithParams(...);
+void PlaySoundEffect(...);
+s32 GetMessageString(...);
+void SizePromptToText(...);
+void ConfigurePromptWindow_02038514(void *, Pair, Pair);
+void CheckFileExistsWhenIdle(...);
+s32 IsSceneEnabled(...);
+void StartScreenFadeOnce(...);
 
 extern void *target_021cb850;
 extern s32 target_021a2ca8;
@@ -79,48 +109,48 @@ extern u8 target_021a2b66;
 extern u8 target_021a2760[];
 extern u8 target_020ca010[];
 
-void ov012_021e545c_usa_Function(Scene *self)
+void HandleCreationNameEntryPrompt(Scene *self)
 {
     void **gp;
-    target_021e3f2c(self);
-    target_02037518(self->f_920c);
-    target_021e7014(self);
+    ShowCreationModePanel(self);
+    ApplyTextFieldBuffer(self->f_920c);
+    CreateMicrogamePreviewRuntime(self);
     target_021e7318(self);
     gp = &target_021cb850;
-    target_021e87d4(self, target_0203135c(*gp));
-    target_021e8460(self);
+    SetCreationCapacitySprite(self, GetFreeObjectTileCount(*gp));
+    RefreshObjectSlotButtons(self);
     target_021e896c(self, target_021a2ca8 - 1, 0);
-    target_021e8c5c(self);
+    DrawSongOverviewNotes(self);
     target_021e914c(self);
-    target_021e9280(self, 0);
+    PositionCreationModeTabControls(self, 0);
     if (self->f_29ea0 != 0) {
-        target_0200274c();
+        FreeHeapLocked();
         self->f_29ea0 = 0;
     }
-    target_0200136c(target_021ef320);
-    self->f_29ea0 = target_02001304(target_021ef328, 0);
-    target_02089fc4(self->f_29ea4, self->f_29ea0);
-    target_02039bd8(self->f_1dbb4, self->f_29ea4, target_020315e4(*gp), 0, 1, 1);
-    target_021e9884(self);
+    LoadTwoResources(target_021ef320);
+    self->f_29ea0 = LoadFile(target_021ef328, 0);
+    NNS_G2dFontInitAuto(self->f_29ea4, self->f_29ea0);
+    DrawRemappedSpriteText(self->f_1dbb4, self->f_29ea4, ClearTextFieldTerminator(*gp), 0, 1, 1);
+    RefreshCreationModeScreen(self);
 
     { Vec v; v.p.x = ((Vec *)(target_021ecd00 + 0x2c8))->p.x; v.p.y = ((Vec *)(target_021ecd00 + 0x2c8))->p.y - 0x70; self->f_cd58 = v; }
     { Vec v; v.p.x = ((Vec *)(target_021ecd00 + 0xc8))->p.x; v.p.y = ((Vec *)(target_021ecd00 + 0xc8))->p.y - 0x70; self->f_d110 = v; }
-    target_0200ee2c(self->f_cca4, 0);
-    target_0200ee2c(self->f_d05c, 0);
-    target_0200ef44(self->f_d6f4, 0, 0);
-    target_0200f388(self->f_d6f4, 0x48, 8, 0, target_020bfc00);
-    target_0200ee2c(self->f_d6f4, 1);
-    target_0200ea20(self->f_94ec, target_021a2b66 == 0 ? 1 : 0);
-    target_0200ea20(self->f_937c, target_021a2b66 == 0 ? 1 : 0);
-    target_02012198(self->f_1e414, 1, 0x10, 1, 1);
-    target_02005ba4(self->f_285c, 0x23);
+    SetAnimationActive(self->f_cca4, 0);
+    SetAnimationActive(self->f_d05c, 0);
+    SetControlPositionAndRefresh(self->f_d6f4, 0, 0);
+    SetupScrollerNoOffset(self->f_d6f4, 0x48, 8, 0, target_020bfc00);
+    SetAnimationActive(self->f_d6f4, 1);
+    SetControlVisibility(self->f_94ec, target_021a2b66 == 0 ? 1 : 0);
+    SetControlVisibility(self->f_937c, target_021a2b66 == 0 ? 1 : 0);
+    ShowControlWithParams(self->f_1e414, 1, 0x10, 1, 1);
+    PlaySoundEffect(self->f_285c, 0x23);
     {
-        s32 r = target_0200c3cc(target_021a2760, target_021a2ca8 != 0 ? 0xa0004 : 0xa0003);
-        target_020388fc(self, self->f_27e4, r, 0x260, 1, 0xb, 0xc, 0x14);
+        s32 r = GetMessageString(target_021a2760, target_021a2ca8 != 0 ? 0xa0004 : 0xa0003);
+        SizePromptToText(self, self->f_27e4, r, 0x260, 1, 0xb, 0xc, 0x14);
     }
-    target_02038514(self, target_020bfc00, target_020bfc00);
-    target_0200604c(target_020ca010, 0x16);
-    if (target_02039dbc() != 0)
-        target_02005f30(target_020ca010, 0x161);
+    ConfigurePromptWindow_02038514(self, target_020bfc00, target_020bfc00);
+    CheckFileExistsWhenIdle(target_020ca010, 0x16);
+    if (IsSceneEnabled() != 0)
+        StartScreenFadeOnce(target_020ca010, 0x161);
 }
 }

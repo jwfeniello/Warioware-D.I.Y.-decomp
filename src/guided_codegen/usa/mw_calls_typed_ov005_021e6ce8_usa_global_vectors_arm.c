@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartTransferPromptIfEnabled ov005_021e6ce8_usa_global_vectors
+#define SetTransferPanelCallback target_021fbcd8_a2485581291
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,13 +50,13 @@ void target_021fbcd8(struct Data_func_ov005_021fbcd8_arg0 *, s8, s32, s32);
 
 typedef struct { s32 x, y; } CoordinatePair;
 
-void ov005_021e6ce8_usa_global_vectors(struct Data_func_ov005_021e6ce8_arg0 *arg0) {
-    extern void target_021fbcd8_a2485581291();
+void StartTransferPromptIfEnabled(struct Data_func_ov005_021e6ce8_arg0 *arg0) {
+    extern void SetTransferPanelCallback();
     if (arg0->field_25a8 == 0) {
         return;
     }
     arg0->field_25a9 = 1;
     struct Data_func_ov005_021fbcd8_arg0 * call_value_6_0 = (struct Data_func_ov005_021fbcd8_arg0 *)((struct Data_func_ov005_021fbcd8_arg0 *) arg0);
-    target_021fbcd8_a2485581291(call_value_6_0, M2C_FIELD(&target_02205f70, const CoordinatePair *, 0), 1);
+    SetTransferPanelCallback(call_value_6_0, M2C_FIELD(&target_02205f70, const CoordinatePair *, 0), 1);
     arg0->field_25a8 = 1;
 }

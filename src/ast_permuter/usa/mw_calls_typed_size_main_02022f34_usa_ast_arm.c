@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitWorkerStorageSlots main_02022f34_usa_ast
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -40,7 +43,7 @@ typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 
 
-void main_02022f34_usa_ast(void *arg0)
+void InitWorkerStorageSlots(void *arg0)
 {
   s32 var_r3;
   void *temp_r1;

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowPreviewEntryAnimations ov013_021e1684_usa_lines
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -58,24 +63,24 @@ typedef int code();
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 extern u8 target_021a2c24[];
 extern u8 target_021cad24[];
-extern void target_0200ea20();
-extern void target_02011960();
+extern void SetControlVisibility();
+extern void SetEntryAnimation();
 
-void ov013_021e1684_usa_lines(undefined *arg0)
+void ShowPreviewEntryAnimations(undefined *arg0)
 
 {
   if ((*(s32 *)target_021a2c24) == 1) {
     if (*(short *)(arg0 + 0x265e) == 0) {
-      target_0200ea20(arg0 + 0x5b50,0);
-      target_0200ea20(arg0 + 0x5d98,1);
+      SetControlVisibility(arg0 + 0x5b50,0);
+      SetControlVisibility(arg0 + 0x5d98,1);
     }
-    target_0200ea20(arg0 + 0x2ba0,0);
-    target_0200ea20(arg0 + 0x2d10,0);
-    target_0200ea20(arg0 + 0x2e80,0);
-    target_0200ea20(arg0 + 0x5fe0,0);
-    target_02011960(arg0 + 0x5c28,0,4);
-    target_02011960(arg0 + 0x5e70,0,2);
-    target_0200ea20(arg0 + 0x6228,0);
+    SetControlVisibility(arg0 + 0x2ba0,0);
+    SetControlVisibility(arg0 + 0x2d10,0);
+    SetControlVisibility(arg0 + 0x2e80,0);
+    SetControlVisibility(arg0 + 0x5fe0,0);
+    SetEntryAnimation(arg0 + 0x5c28,0,4);
+    SetEntryAnimation(arg0 + 0x5e70,0,2);
+    SetControlVisibility(arg0 + 0x6228,0);
     return;
   }
   if ((*(s32 *)target_021a2c24) != 2) {
@@ -84,7 +89,7 @@ void ov013_021e1684_usa_lines(undefined *arg0)
   if (*(u8 *)((*(s32 *)(target_021cad24+0xb2c)) + 0xe9) == '\0') {
     return;
   }
-  target_0200ea20(arg0 + 0x6228,0);
+  SetControlVisibility(arg0 + 0x6228,0);
   return;
 }
 

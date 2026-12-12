@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowControlsAndClearCallback ov012_021e6b04_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,11 +42,11 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-void target_0200ea20(void *, s32);
+void SetControlVisibility(void *, s32);
 
-void ov012_021e6b04_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0, void *arg1) {
-    target_0200ea20(arg0 + 0x9A54, 1);
-    target_0200ea20(arg0 + 0xC9C4, 1);
+void ShowControlsAndClearCallback(void *arg0, void *arg1) {
+    SetControlVisibility(arg0 + 0x9A54, 1);
+    SetControlVisibility(arg0 + 0xC9C4, 1);
     M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
     M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }

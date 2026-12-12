@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsifree target_0205122c
+#define FreeEntryListWithCallbacks target_0204f7b8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,8 +34,8 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0204f7b8();
-M2C_UNK target_0205122c();
+M2C_UNK FreeEntryListWithCallbacks();
+M2C_UNK gsifree();
 M2C_UNK target_02067160();
 M2C_UNK target_0206723c();
 M2C_UNK target_0206a260();
@@ -70,11 +74,11 @@ s32 main_02060814_usa_m2c_abi_sweep_sp2p4_byte(s32 **arg0, s32 arg1, s32 arg2) {
     temp_r1 = M2C_FIELD(sp0, s32 **, 8);
     if (temp_r1 != NULL) {
         temp_r5 = M2C_FIELD(temp_r1, s32 *, 0);
-        target_0205122c(M2C_FIELD(temp_r1, s32 **, 8));
+        gsifree(M2C_FIELD(temp_r1, s32 **, 8));
         M2C_FIELD(M2C_FIELD(sp0, s32 **, 8), s32 *, 8) = 0;
-        target_0205122c(M2C_FIELD(M2C_FIELD(sp0, s32 **, 8), s32 **, 0xC));
+        gsifree(M2C_FIELD(M2C_FIELD(sp0, s32 **, 8), s32 **, 0xC));
         M2C_FIELD(M2C_FIELD(sp0, s32 **, 8), s32 *, 0xC) = 0;
-        target_0205122c(M2C_FIELD(sp0, s32 **, 8));
+        gsifree(M2C_FIELD(sp0, s32 **, 8));
         M2C_FIELD(sp0, s32 **, 8) = NULL;
         if (target_02067394(sp0) != 0) {
             target_02067160(arg0, sp0);
@@ -85,18 +89,18 @@ s32 main_02060814_usa_m2c_abi_sweep_sp2p4_byte(s32 **arg0, s32 arg1, s32 arg2) {
     temp_r1_2 = M2C_FIELD(sp0, s32 **, 0xC);
     if (temp_r1_2 != NULL) {
         temp_r5_2 = M2C_FIELD(temp_r1_2, s32 *, 0);
-        target_0205122c(M2C_FIELD(temp_r1_2, s32 **, 8));
+        gsifree(M2C_FIELD(temp_r1_2, s32 **, 8));
         M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 *, 8) = 0;
-        target_0205122c(M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 **, 0xC));
+        gsifree(M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 **, 0xC));
         M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 *, 0xC) = 0;
-        target_0205122c(M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 **, 0x10));
+        gsifree(M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 **, 0x10));
         M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 *, 0x10) = 0;
-        target_0205122c(M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 **, 0x14));
+        gsifree(M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 **, 0x14));
         M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 *, 0x14) = 0;
-        target_0205122c(M2C_FIELD(sp0, s32 **, 0xC));
+        gsifree(M2C_FIELD(sp0, s32 **, 0xC));
         M2C_FIELD(sp0, s32 **, 0xC) = NULL;
         if (M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 *, 0x38) != 0) {
-            target_0204f7b8();
+            FreeEntryListWithCallbacks();
             M2C_FIELD(M2C_FIELD(sp0, s32 **, 0xC), s32 *, 0x38) = 0;
         }
         if (target_02067394(sp0) != 0) {

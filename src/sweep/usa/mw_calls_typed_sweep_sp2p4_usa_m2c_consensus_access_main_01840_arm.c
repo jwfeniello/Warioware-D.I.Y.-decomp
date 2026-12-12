@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawMenuEntryBarChart main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls
+#define _s32_div_f target_020b3f68
+#define GetEntryTextValue target_02042d58
+#define CopyClampedBufferRange target_01ff8488
+#define SetControlVisibility target_0200ea20
+#define DrawDateTimeSprites target_020419f4
+#define LayoutMenuPanelBackground target_02042078
+#define DrawBarChart target_020427e8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,15 +42,15 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_021cad24;
 extern s32 target_021a2d24;
-s32 target_020b3f68();
-u16 target_02042d58();
-void target_01ff8488();
-void target_0200ea20();
-void target_020419f4();
-void target_02042078();
-void target_020427e8();
+s32 _s32_div_f();
+u16 GetEntryTextValue();
+void CopyClampedBufferRange();
+void SetControlVisibility();
+void DrawDateTimeSprites();
+void LayoutMenuPanelBackground();
+void DrawBarChart();
 
-void main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
+void DrawMenuEntryBarChart(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
     s32 *var_r6;
     s32 temp_r9;
     s32 var_r1;
@@ -60,7 +70,7 @@ void main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls(void *arg0, s32 *a
         if (var_r5 == -1) {
             var_r5 = M2C_FIELD(&target_021cad24, s32 *, 0xB14);
         }
-        temp_r4 = target_02042d58(arg0, arg1, var_r6, var_r5);
+        temp_r4 = GetEntryTextValue(arg0, arg1, var_r6, var_r5);
         temp_r0 = M2C_FIELD(arg0, void **, 0x2AC);
         if (temp_r0 != NULL) {
             temp_r9 = M2C_FIELD(var_r6, u16 *, 0x26) - temp_r4;
@@ -69,14 +79,14 @@ void main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls(void *arg0, s32 *a
             } else {
                 var_r1 = 0;
             }
-            target_0200ea20(temp_r0, var_r1);
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2AC), s8 *, 0xBC) = (s8) target_020b3f68(temp_r9, 7);
+            SetControlVisibility(temp_r0, var_r1);
+            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2AC), s8 *, 0xBC) = (s8) _s32_div_f(temp_r9, 7);
             M2C_FIELD(M2C_FIELD(arg0, void **, 0x2AC), s16 *, 0x16) = 0xC0;
         }
-        target_020419f4(arg0, arg0 + 0x294, (s32) temp_r4, 0U, 0);
-        target_01ff8488(arg0 + 0x138, 0, M2C_FIELD(arg0, s32 *, 0x164), 0, M2C_FIELD(arg0, s32 *, 0x168));
-        target_020427e8(arg0, (s32) arg1, var_r6, M2C_FIELD(arg0, s32 *, 0x1CC), var_r5);
+        DrawDateTimeSprites(arg0, arg0 + 0x294, (s32) temp_r4, 0U, 0);
+        CopyClampedBufferRange(arg0 + 0x138, 0, M2C_FIELD(arg0, s32 *, 0x164), 0, M2C_FIELD(arg0, s32 *, 0x168));
+        DrawBarChart(arg0, (s32) arg1, var_r6, M2C_FIELD(arg0, s32 *, 0x1CC), var_r5);
     }
-    target_02042078(arg0);
+    LayoutMenuPanelBackground(arg0);
 }
 

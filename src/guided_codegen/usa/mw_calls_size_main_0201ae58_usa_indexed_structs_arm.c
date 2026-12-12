@@ -1,4 +1,30 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetChannelSlotEntry main_0201ae58_usa_indexed_structs
+#define MemCopyAsm target_020956d8
+#define MemCopyWrapper target_0201856c
+#define ResetChannelRequest target_020186dc
+#define AssertChannelStateMatches target_02018744
+#define SetRecordBlockField30 target_02018c00
+#define ClearChannelEntryStruct target_0201aed4
+#define AddChannelEntry target_0201afa8
+#define MarkChannelEntry target_0201b050
+#define ClearChannelRecord target_0201b554
+#define EnqueueChannelRecord target_0201b9c4
+#define UpdateChannelRecordQueue_0201bb20 target_0201bb20
+#define EnqueueChannelRecordType7 target_0201bd40
+#define QueueChannelCommandRecord target_0201be58
+#define UpdateChannelRecordQueue_0201bfc8 target_0201bfc8
+#define RemoveMatchingChannelRecords target_0201c0ac
+#define UpdateChannelEntryValue target_0201c788
+#define UpdateChannelEntryMask target_0201c8e8
+#define DispatchChannelEntry target_0201ce94
+#define MarkChannelRequestDone target_0201cf28
+#define MarkChannelRequestBit target_0201cf74
+#define CountActiveChannelSlots target_020199c0
+#define ContainsMessage target_0201b97c
+#define ComputeChannelMask target_0201c684
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,32 +44,32 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0201856c();
- target_020186dc();
- target_02018744();
- target_02018c00();
+ MemCopyWrapper();
+ ResetChannelRequest();
+ AssertChannelStateMatches();
+ SetRecordBlockField30();
  target_0201ae58();
- target_0201aed4();
- target_0201afa8();
- target_0201b050();
- target_0201b554();
- target_0201b9c4();
- target_0201bb20();
- target_0201bd40();
- target_0201be58();
- target_0201bfc8();
- target_0201c0ac();
- target_0201c788();
- target_0201c8e8();
- target_0201ce94();
- target_0201cf28();
- target_0201cf74();
- target_020956d8();
-extern s32 target_020199c0();
-extern s32 target_0201b97c();
-extern s32 target_0201c684();
+ ClearChannelEntryStruct();
+ AddChannelEntry();
+ MarkChannelEntry();
+ ClearChannelRecord();
+ EnqueueChannelRecord();
+ UpdateChannelRecordQueue_0201bb20();
+ EnqueueChannelRecordType7();
+ QueueChannelCommandRecord();
+ UpdateChannelRecordQueue_0201bfc8();
+ RemoveMatchingChannelRecords();
+ UpdateChannelEntryValue();
+ UpdateChannelEntryMask();
+ DispatchChannelEntry();
+ MarkChannelRequestDone();
+ MarkChannelRequestBit();
+ MemCopyAsm();
+extern s32 CountActiveChannelSlots();
+extern s32 ContainsMessage();
+extern s32 ComputeChannelMask();
 
-void main_0201ae58_usa_indexed_structs(u8 *arg0, u32 arg1, u8 arg2, u16 arg3, s32 arg4) {
+void SetChannelSlotEntry(u8 *arg0, u32 arg1, u8 arg2, u16 arg3, s32 arg4) {
     u8 *temp_r4;
     s32 temp_ip;
     s8 var_r5;
@@ -66,6 +92,6 @@ void main_0201ae58_usa_indexed_structs(u8 *arg0, u32 arg1, u8 arg2, u16 arg3, s3
     M2C_FIELD(temp_r1, s8 *, 0x1528) = 1;
     temp_r2 = M2C_FIELD(arg0, u32 *, 8);
     if ((temp_r2 != 0) && (arg4 != 0)) {
-        target_020956d8(arg4, M2C_FIELD(temp_r1, u32 *, 0x1524), temp_r2, arg3);
+        MemCopyAsm(arg4, M2C_FIELD(temp_r1, u32 *, 0x1524), temp_r2, arg3);
     }
 }

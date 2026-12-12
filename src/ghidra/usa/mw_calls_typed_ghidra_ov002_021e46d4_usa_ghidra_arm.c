@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplySelectedMenuBadge ov002_021e46d4_usa_ghidra
+#define GetMenuBadgeIndex target_021ec6dc
+#define SetEntryAnimation target_02011960
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,20 +56,20 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern s32 target_021ec6dc();
+extern s32 GetMenuBadgeIndex();
 extern u8 target_021a2cc4[];
 extern u8 target_021a5a97[];
-extern void target_02011960();
+extern void SetEntryAnimation();
 
-void ov002_021e46d4_usa_ghidra(undefined *arg0)
+void ApplySelectedMenuBadge(undefined *arg0)
 
 {
   byte bVar1;
   int iVar2;
   
-  iVar2 = target_021ec6dc((int)arg0,(*(s32 *)target_021a2cc4));
+  iVar2 = GetMenuBadgeIndex((int)arg0,(*(s32 *)target_021a2cc4));
   bVar1 = arg0[0xfe08];
-  target_02011960(arg0 + 0x176b8,0,(uint)bVar1);
+  SetEntryAnimation(arg0 + 0x176b8,0,(uint)bVar1);
   *(byte *)(iVar2 + ((u32)target_021a5a97)) = bVar1;
   return;
 }

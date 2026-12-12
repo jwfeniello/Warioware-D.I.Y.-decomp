@@ -1,27 +1,38 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetBackgroundMapAddress main_02009d54_usa_GetBackgroundMapAddress
+#define G2_GetBG0ScrPtr target_02090f3c
+#define G2_GetBG1ScrPtr target_02090f90
+#define G2_GetBG2ScrPtr target_02090fe4
+#define G2_GetBG3ScrPtr target_020910dc
+#define GetSubBg0ScreenBase target_02090f70
+#define GetSubBg1ScreenBase target_02090fc4
+#define G2S_GetBG2ScrPtr target_02091068
+#define G2S_GetBG3ScrPtr target_02091160
+/* NAMES END */
 extern "C" {
-void *target_02090f3c();
-void *target_02090f90();
-void *target_02090fe4();
-void *target_020910dc();
-void *target_02090f70();
-void *target_02090fc4();
-void *target_02091068();
-void *target_02091160();
+void *G2_GetBG0ScrPtr();
+void *G2_GetBG1ScrPtr();
+void *G2_GetBG2ScrPtr();
+void *G2_GetBG3ScrPtr();
+void *GetSubBg0ScreenBase();
+void *GetSubBg1ScreenBase();
+void *G2S_GetBG2ScrPtr();
+void *G2S_GetBG3ScrPtr();
 }
 
-extern "C" void *main_02009d54_usa_GetBackgroundMapAddress(unsigned flags) {
+extern "C" void *GetBackgroundMapAddress(unsigned flags) {
   switch (flags & 48) {
   case 16: {
     if ((flags & 12) == 4) {
       switch (flags & 3) {
       case 0:
-        return target_02090f3c();
+        return G2_GetBG0ScrPtr();
       case 1:
-        return target_02090f90();
+        return G2_GetBG1ScrPtr();
       case 2:
-        return target_02090fe4();
+        return G2_GetBG2ScrPtr();
       case 3:
-        return target_020910dc();
+        return G2_GetBG3ScrPtr();
       }
     }
     break;
@@ -30,13 +41,13 @@ extern "C" void *main_02009d54_usa_GetBackgroundMapAddress(unsigned flags) {
     if ((flags & 12) == 4) {
       switch (flags & 3) {
       case 0:
-        return target_02090f70();
+        return GetSubBg0ScreenBase();
       case 1:
-        return target_02090fc4();
+        return GetSubBg1ScreenBase();
       case 2:
-        return target_02091068();
+        return G2S_GetBG2ScrPtr();
       case 3:
-        return target_02091160();
+        return G2S_GetBG3ScrPtr();
       }
     }
     break;

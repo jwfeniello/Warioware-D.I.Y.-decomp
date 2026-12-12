@@ -1,3 +1,19 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StringReplaceRange main_020b1ab8_usa_StringReplaceRange
+#define MemMove target_020a8c64
+#define MemCopyBytes target_020a8c44
+#define DestroyMemberAt4_020b1f40 target_020b1f40
+#define DestroyMemberAt4_020b1f08 target_020b1f08
+#define Strlen_020ab40c target_020ab40c
+#define AllocArray target_0200285c
+#define Construct target_020b1764
+#define strcpy target_020ab428
+#define ThrowException target_020b67e8
+#define Alloc target_02002840
+#define OperatorDelete_02002878 target_02002878
+#define StringReplaceAll target_020b1e64
+#define StringDestruct target_020b18b4
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -10,19 +26,19 @@ extern u8 target_020c862c[];
 extern u8 target_020c86c4[];
 extern u8 target_020c8670[];
 extern u8 target_020c85ac[];
-void target_020b1f40(void);
-void target_020b1f08(void);
-u32 target_020ab40c(const char *);
-void *target_0200285c(u32);
-void target_020b1764(void *, void *, u32);
-void target_020ab428(char *, const char *);
-void target_020b67e8(void *, void *, void *);
-void *target_02002840(u32);
-void target_020a8c44(void *, const void *, u32);
-void target_020a8c64(void *, const void *, u32);
-void target_02002878(void *);
-void target_020b1e64(void *, const char *, const char *);
-void target_020b18b4(void *);
+void DestroyMemberAt4_020b1f40(void);
+void DestroyMemberAt4_020b1f08(void);
+u32 Strlen_020ab40c(const char *);
+void *AllocArray(u32);
+void Construct(void *, void *, u32);
+void strcpy(char *, const char *);
+void ThrowException(void *, void *, void *);
+void *Alloc(u32);
+void MemCopyBytes(void *, const void *, u32);
+void MemMove(void *, const void *, u32);
+void OperatorDelete_02002878(void *);
+void StringReplaceAll(void *, const char *, const char *);
+void StringDestruct(void *);
 }
 
 struct StdException {
@@ -34,16 +50,16 @@ struct StdException {
     do {                                                        \
         StdException err;                                       \
         err.vtbl = target_020c8640;                             \
-        u32 len_ = target_020ab40c(msg);                        \
-        void *buf_ = target_0200285c(len_ + 1);                 \
-        target_020b1764(err.text, buf_, 0);                     \
-        target_020ab428(err.text[0], msg);                      \
+        u32 len_ = Strlen_020ab40c(msg);                        \
+        void *buf_ = AllocArray(len_ + 1);                 \
+        Construct(err.text, buf_, 0);                     \
+        strcpy(err.text[0], msg);                      \
         err.vtbl = vt;                                          \
-        target_020b67e8(type, &err, (void *)dtor);              \
+        ThrowException(type, &err, (void *)dtor);              \
     } while (0)
 
 // MSL basic_string<char>::replace(pos, n1, first, last).
-extern "C" u32 *main_020b1ab8_usa_StringReplaceRange(u32 *self, u32 pos, u32 n1, const char *first, const char *last) {
+extern "C" u32 *StringReplaceRange(u32 *self, u32 pos, u32 n1, const char *first, const char *last) {
     int isLong = (self[0] & 1) != 0;
     u32 cap, size;
     char *data;
@@ -57,13 +73,13 @@ extern "C" u32 *main_020b1ab8_usa_StringReplaceRange(u32 *self, u32 pos, u32 n1,
         data = (char *)self[2];
     }
     if (pos > size)
-        THROW_MSG(target_020c86a8, target_020c8618, target_020c86c4, target_020b1f40);
+        THROW_MSG(target_020c86a8, target_020c8618, target_020c86c4, DestroyMemberAt4_020b1f40);
     u32 cut = size - pos;
     if (!(cut < n1))
         cut = n1;
     u32 len = last - first;
     if (len > 0x7ffffffe || size - cut > 0x7ffffffe - len)
-        THROW_MSG(target_020c86fc, target_020c862c, target_020c8670, target_020b1f08);
+        THROW_MSG(target_020c86fc, target_020c862c, target_020c8670, DestroyMemberAt4_020b1f08);
     u32 newSize = len + (size - cut);
     u32 tail = size - (pos + cut);
     if (newSize >= cap) {
@@ -71,15 +87,15 @@ extern "C" u32 *main_020b1ab8_usa_StringReplaceRange(u32 *self, u32 pos, u32 n1,
         u32 need = newSize + 1;
         while (newCap < need)
             newCap = (newCap * 2 + 0xf) & ~0xfu;
-        char *buf = (char *)target_02002840(newCap);
+        char *buf = (char *)Alloc(newCap);
         if (pos != 0)
-            target_020a8c44(buf, data, pos);
-        target_020a8c64(buf + pos, first, last - first);
+            MemCopyBytes(buf, data, pos);
+        MemMove(buf + pos, first, last - first);
         if (tail != 0)
-            target_020a8c44(buf + pos + len, data + pos + cut, tail);
+            MemCopyBytes(buf + pos + len, data + pos + cut, tail);
         buf[newSize] = target_020c85ac[1];
         if (isLong)
-            target_02002878(data);
+            OperatorDelete_02002878(data);
         else
             self[0] = (self[0] & ~1u) | 1;
         self[2] = (u32)buf;
@@ -90,15 +106,15 @@ extern "C" u32 *main_020b1ab8_usa_StringReplaceRange(u32 *self, u32 pos, u32 n1,
         for (u32 i = 0; i < 3; i++)
             tmp[i] = 0;
         if (tail != 0 && data + pos + len < last && last <= data + size) {
-            target_020b1e64(tmp, first, last);
+            StringReplaceAll(tmp, first, last);
             if ((tmp[0] & 1) == 0)
                 first = (char *)tmp + 1;
             else
                 first = (char *)tmp[2];
         }
         if (tail != 0)
-            target_020a8c64(data + pos + len, data + pos + cut, tail);
-        target_020a8c64(data + pos, first, len);
+            MemMove(data + pos + len, data + pos + cut, tail);
+        MemMove(data + pos, first, len);
         data[newSize] = target_020c85ac[0];
         if (isLong) {
             self[1] = newSize;
@@ -106,7 +122,7 @@ extern "C" u32 *main_020b1ab8_usa_StringReplaceRange(u32 *self, u32 pos, u32 n1,
             u8 *b = (u8 *)self;
             *b = (*b & 1) | (u8)((newSize & 0x7f) << 1);
         }
-        target_020b18b4(tmp);
+        StringDestruct(tmp);
     }
     return self;
 }

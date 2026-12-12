@@ -1,41 +1,65 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleTransferMenuSelection ov005_021e7444_usa_HandleTransferMenuSelection
+#define ShowTransferMenuPrompt target_021fcb2c
+#define ShowMenuTransferMessage target_021e7218
+#define OpenMenuTransferPrompt target_021e7ab0
+#define SetMessageArg target_0200c250
+#define ExpandTextMarkers target_0200c084
+#define ReadTransferSelectionAndReply target_021e5a34
+#define GetTransferMessageBuffer target_02202524
+#define ConfigureTransferPrompt target_021fff34
+#define StartTransferPromptAction target_021fc26c
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define PlaySoundEffect target_02005ba4
+#define RequestTransferChannelItem target_021ff748
+#define QueueTransferChannelRequest target_021ff5e0
+#define SelectTransferDialogSprites target_021fc8ec
+#define CloseTransferDialog target_021ff514
+#define PlaySoundEffectAlt target_02005bb0
+#define ShowTransferErrorIndicator target_021fb020
+#define IsTransferReceiveModeActive target_021ea9f4
+#define GetTransferChannelStatus target_021ff998
+#define GetMessageString target_0200c3cc
+#define ConfigurePromptWindow_02038514 target_02038514
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
     target_02205e38;
-void target_021fff34(u8 *, int, int, MemberCallbackRecord),
-    target_021fc26c(u8 *, MemberCallbackRecord),
-    target_021fcb2c(u8 *, int, u8 *, u8 *),
-    target_020386ec(u8 *, u8 *, MemberCallbackRecord),
-    target_02005ba4(u8 *, int), target_021ff748(u8 *, u8),
-    target_021ff5e0(u8 *, int, u8 *, int);
-u8 *target_021fc8ec(u8 *, int);
+void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
+    StartTransferPromptAction(u8 *, MemberCallbackRecord),
+    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
+    ConfigurePromptWindow_020386ec(u8 *, u8 *, MemberCallbackRecord),
+    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
+    QueueTransferChannelRequest(u8 *, int, u8 *, int);
+u8 *SelectTransferDialogSprites(u8 *, int);
 }
 extern "C" {
 extern MemberCallbackRecord target_02205120;
-void target_021e7218(u8 *), target_021e7ab0(u8 *),
-    target_0200c250(u8 *, int, int), target_0200c084(u8 *, int),
-    target_021ff514(u8 *, int), target_02005bb0(u8 *, int),
-    target_021fb020(u8 *);
-int target_021e5a34(u8 *, int), target_02202524(u8 *, int),
-    target_021ea9f4(u8 *), target_021ff998(u8 *);
+void ShowMenuTransferMessage(u8 *), OpenMenuTransferPrompt(u8 *),
+    SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
+    CloseTransferDialog(u8 *, int), PlaySoundEffectAlt(u8 *, int),
+    ShowTransferErrorIndicator(u8 *);
+int ReadTransferSelectionAndReply(u8 *, int), GetTransferMessageBuffer(u8 *, int),
+    IsTransferReceiveModeActive(u8 *), GetTransferChannelStatus(u8 *);
 }
 
-extern "C" void ov005_021e7444_usa_HandleTransferMenuSelection(u8 *s) {
+extern "C" void HandleTransferMenuSelection(u8 *s) {
   if (s[0x25ad])
-    target_021e7218(s);
+    ShowMenuTransferMessage(s);
   else {
-    switch (target_021e5a34(*(u8 **)(s + 0x28e7c), 1)) {
+    switch (ReadTransferSelectionAndReply(*(u8 **)(s + 0x28e7c), 1)) {
     case 3:
-      target_021e7ab0(s);
+      OpenMenuTransferPrompt(s);
       break;
     case 4: {
-      target_0200c250(s + 0x28cc8, 11,
-                      target_02202524(s, *(int *)(s + 0x25b8)));
-      target_0200c084(s + 0x28cc8, target_0200c3cc(target_021a2760, 0x7008a));
-      target_021fcb2c(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
+      SetMessageArg(s + 0x28cc8, 11,
+                      GetTransferMessageBuffer(s, *(int *)(s + 0x25b8)));
+      ExpandTextMarkers(s + 0x28cc8, GetMessageString(target_021a2760, 0x7008a));
+      ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
       MemberCallbackRecord cb = target_02204fa0[494];
       cb.encodedThisAdjustment -= 112;
-      target_02038514(s, cb, target_020bfc00);
+      ConfigurePromptWindow_02038514(s, cb, target_020bfc00);
       s[0x264c] &= ~128;
       break;
     }

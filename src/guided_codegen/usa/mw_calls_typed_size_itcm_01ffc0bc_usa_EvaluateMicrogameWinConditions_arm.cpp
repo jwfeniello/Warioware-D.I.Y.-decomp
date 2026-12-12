@@ -1,8 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EvaluateMicrogameWinConditions itcm_01ffc0bc_usa_EvaluateMicrogameWinConditions
+/* NAMES END */
 // Wins the microgame once every condition of any one group holds (see
 // WinCondition). Does nothing after the result is decided.
 #include "wwdiy/microgame.h"
 
-extern "C" void itcm_01ffc0bc_usa_EvaluateMicrogameWinConditions(MicrogameRuntime *runtime) {
+extern "C" void EvaluateMicrogameWinConditions(MicrogameRuntime *runtime) {
   if (runtime->won || runtime->lost)
     return;
   for (int group = 0; group < 6; ++group) {

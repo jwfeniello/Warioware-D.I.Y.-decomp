@@ -1,39 +1,48 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PositionSceneSelectionActors ov024_021ecb6c_usa_PositionSceneSelectionActors
+#define SetControlVisibility target_0200ea20
+#define SetSpriteAnimationIndex target_0200aa2c
+#define _s32_div_f target_020b3f68
+#define GetSceneActorPositionIndex target_021ef6ec
+#define SetScenePanelVisibility target_021ef674
+#define SetSceneActorPairPosition target_021ef748
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_020c94f4[];
 extern short target_021ef900[], target_021ef908[];
 extern int target_020c0b70;
-int target_020b3f68(int, int), target_021ef6ec(void *, int, int);
-void target_0200aa2c(void *, int), target_0200ea20(void *, int),
-    target_021ef674(void *, int), target_021ef748(void *, int);
+int _s32_div_f(int, int), GetSceneActorPositionIndex(void *, int, int);
+void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
+    SetScenePanelVisibility(void *, int), SetSceneActorPairPosition(void *, int);
 }
 
-extern "C" void ov024_021ecb6c_usa_PositionSceneSelectionActors(u8 *scene) {
+extern "C" void PositionSceneSelectionActors(u8 *scene) {
   int position;
   int selection;
   int i;
 
-  target_0200aa2c(scene + 0x43280,
-                  target_021ef6ec(scene, (*(int *)(scene + 0x411F4)), 0));
-  (*(int *)(scene + 0x432B4)) = target_020b3f68(target_020c0b70 << 0xC, 0x78);
-  target_0200ea20(scene + 0x431B8, 1);
+  SetSpriteAnimationIndex(scene + 0x43280,
+                  GetSceneActorPositionIndex(scene, (*(int *)(scene + 0x411F4)), 0));
+  (*(int *)(scene + 0x432B4)) = _s32_div_f(target_020c0b70 << 0xC, 0x78);
+  SetControlVisibility(scene + 0x431B8, 1);
   position = (*(int *)(scene + 0x44748));
   (*(int *)(scene + 0x4474C)) = position;
   (*(int *)(scene + 0x44750)) = (int)(position + 0x2AA000);
-  target_021ef674(scene, 1);
+  SetScenePanelVisibility(scene, 1);
   i = 0;
   do {
-    target_0200ea20((void *)((i * 0x170) + (scene + 0x438E8)), 1);
+    SetControlVisibility((void *)((i * 0x170) + (scene + 0x438E8)), 1);
     i += 1;
   } while (i < 4);
-  target_0200aa2c(scene + 0x44530, 0xD);
+  SetSpriteAnimationIndex(scene + 0x44530, 0xD);
   (*(short *)(scene + 0x4447C)) = 0x180;
   (*(short *)(scene + 0x4447E)) = 0x60;
-  target_0200ea20(scene + 0x44468, 0);
-  target_0200aa2c(scene + 0x440E0, 0);
+  SetControlVisibility(scene + 0x44468, 0);
+  SetSpriteAnimationIndex(scene + 0x440E0, 0);
   (*(short *)(scene + 0x4402C)) = 0x80;
   (*(short *)(scene + 0x4402E)) = 0x6E;
-  target_0200ea20(scene + 0x44018, 0);
+  SetControlVisibility(scene + 0x44018, 0);
   selection = (*(int *)(scene + 0x411F4)) - 1;
   if (selection < 0) {
     selection = 0;
@@ -41,19 +50,19 @@ extern "C" void ov024_021ecb6c_usa_PositionSceneSelectionActors(u8 *scene) {
   if (selection > 3) {
     selection = 3;
   }
-  target_0200aa2c(scene + 0x433F0, target_021ef908[selection]);
-  target_0200aa2c(scene + 0x43560, target_021ef900[selection]);
-  target_0200ea20(scene + 0x43328, 0);
-  target_0200ea20(scene + 0x43498, 0);
+  SetSpriteAnimationIndex(scene + 0x433F0, target_021ef908[selection]);
+  SetSpriteAnimationIndex(scene + 0x43560, target_021ef900[selection]);
+  SetControlVisibility(scene + 0x43328, 0);
+  SetControlVisibility(scene + 0x43498, 0);
   (*(int *)(scene + 0x44754)) = 0x1C8000;
-  target_021ef748(scene, (*(int *)(scene + 0x44754)) >> 12);
+  SetSceneActorPairPosition(scene, (*(int *)(scene + 0x44754)) >> 12);
   {
     short y = (short)(((int)(*(int *)(scene + 0x44754)) >> 0xC) - 0xC0);
     *(short *)(scene + 0x4419C) = 0x80;
     *(short *)(scene + 0x4419E) = y;
   }
-  target_0200aa2c(scene + 0x44250, 0xB);
-  target_0200ea20(scene + 0x44188, 1);
+  SetSpriteAnimationIndex(scene + 0x44250, 0xB);
+  SetControlVisibility(scene + 0x44188, 1);
   (*(int *)(target_020c94f4 + 0x68)) = 1;
   (*(int *)(target_020c94f4 + 0x6C)) = 1;
   (*(int *)(target_020c94f4 + 0x190)) = 1;

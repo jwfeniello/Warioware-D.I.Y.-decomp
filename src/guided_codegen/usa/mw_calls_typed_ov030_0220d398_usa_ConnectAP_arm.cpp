@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConnectAP ov030_0220d398_usa_ConnectAP
+#define OS_GetTick target_02094654
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned long long u64;
 extern "C" {
@@ -5,9 +9,9 @@ int target_020856c0();
 int target_0220d670(u8 *);
 int target_0220d68c(u8 *);
 void target_02085190(u8 *, u8 *, int);
-u64 target_02094654();
+u64 OS_GetTick();
 }
-extern "C" int ov030_0220d398_usa_ConnectAP(u8 *state) {
+extern "C" int ConnectAP(u8 *state) {
   int offset;
   u8 *base;
   int phase = target_020856c0();
@@ -39,7 +43,7 @@ extern "C" int ov030_0220d398_usa_ConnectAP(u8 *state) {
                     flags | target_0220d68c(state));
   } else if (phase == 9) {
     state[0xd15] = 0;
-    *(u64 *)(state + 0xcb0) = target_02094654();
+    *(u64 *)(state + 0xcb0) = OS_GetTick();
     return 10;
   }
   return 8;

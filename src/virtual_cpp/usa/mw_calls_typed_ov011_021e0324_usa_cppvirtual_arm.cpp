@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FreeSceneResources_021e0324 ov011_021e0324_usa_cppvirtual
+#define FreeHeapLocked target_0200274c
+#define FreeResourceSlot target_0200c390
+#define DestroySceneWidgetResources target_02035ad4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -66,28 +72,28 @@ struct DispatchSlot9 {
     virtual int method_9(...);
 };
 extern "C" u8 target_021a2760[];
-extern "C" void target_0200274c(...);
-extern "C" void target_0200c390(...);
-extern "C" void target_02035ad4(...);
+extern "C" void FreeHeapLocked(...);
+extern "C" void FreeResourceSlot(...);
+extern "C" void DestroySceneWidgetResources(...);
 
-extern "C" void ov011_021e0324_usa_cppvirtual(undefined *arg0)
+extern "C" void FreeSceneResources_021e0324(undefined *arg0)
 
 {
-  target_02035ad4();
+  DestroySceneWidgetResources();
   ((DispatchSlot9 *)((arg0 + 0x38)))->method_9();
   if (*(int *)(arg0 + 0x24c8) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x24c8) = 0;
   }
   if (*(int *)(arg0 + 0x24cc) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x24cc) = 0;
   }
   if (*(int *)(arg0 + 0x24d8) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(arg0 + 0x24d8) = 0;
   }
-  target_0200c390((undefined *)((u32)target_021a2760),0x3a);
+  FreeResourceSlot((undefined *)((u32)target_021a2760),0x3a);
   return;
 }
 

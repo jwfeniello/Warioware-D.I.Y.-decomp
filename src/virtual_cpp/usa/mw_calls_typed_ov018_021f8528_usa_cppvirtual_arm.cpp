@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetArrangementState ov018_021f8528_usa_cppvirtual
+#define ReleaseTileBuffer target_02008dec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -65,13 +69,13 @@ struct DispatchSlot9 {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" void target_02008dec(...);
+extern "C" void ReleaseTileBuffer(...);
 
-extern "C" void ov018_021f8528_usa_cppvirtual(void *arg0)
+extern "C" void ResetArrangementState(void *arg0)
 
 {
   ((DispatchSlot9 *)(arg0))->method_9();
-  target_02008dec((void *)((int)arg0 + 0xec));
+  ReleaseTileBuffer((void *)((int)arg0 + 0xec));
   *(undefined4 *)((int)arg0 + 0x3560) = 0;
   *(undefined4 *)((int)arg0 + 0x3564) = 0;
   *(undefined4 *)((int)arg0 + 0x3568) = 0;

@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TestObjectPixelAtPoint itcm_01ff9700_usa_TestObjectPixelAtPoint
+/* NAMES END */
 // Returns whether the screen point (x, y) lands on a solid pixel of the
 // object's current frame.
 #include "wwdiy/microgame.h"
@@ -5,7 +8,7 @@
 #define GetObjectAnimationByte target_02030fec
 extern "C" int GetObjectAnimationByte(u8 *game, int object);  // size: (n + 1) * 16 px
 
-extern "C" int itcm_01ff9700_usa_TestObjectPixelAtPoint(MicrogameObject *object, u8 *game,
+extern "C" int TestObjectPixelAtPoint(MicrogameObject *object, u8 *game,
                                                         int x, int y) {
   int side = (GetObjectAnimationByte(game, object->index) + 1) * 16;
   int px = (object->x + OFF_SCREEN) / 4096 - 65536;

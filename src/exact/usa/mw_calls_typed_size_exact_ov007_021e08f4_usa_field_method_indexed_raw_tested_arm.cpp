@@ -1,3 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleRecordTouchInput ov007_021e08f4_usa_field_method_indexed_raw
+#define GetAbsoluteX target_0200eed4
+#define GetTouchPosition target_020059b4
+#define PlaySoundEffect target_02005ba4
+#define GetAbsoluteY target_0200eeec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -40,11 +47,11 @@ struct Obj {
     u8 slot;
 };
 
-extern "C" s16 target_0200eed4(Obj *);
-extern "C" s16 target_0200eeec(Obj *);
-extern "C" u16 *target_020059b4(void *);
+extern "C" s16 GetAbsoluteX(Obj *);
+extern "C" s16 GetAbsoluteY(Obj *);
+extern "C" u16 *GetTouchPosition(void *);
 extern "C" u8 target_020c97d8[];
-extern "C" void target_02005ba4(void *, s32);
+extern "C" void PlaySoundEffect(void *, s32);
 extern "C" s16 *target_021e5478[];
 
 #pragma always_inline on
@@ -58,11 +65,11 @@ static inline void UpdateLabels(Game *g)
 }
 #pragma always_inline off
 
-extern "C" void ov007_021e08f4_usa_field_method_indexed_raw(Game *game, Obj *obj)
+extern "C" void HandleRecordTouchInput(Game *game, Obj *obj)
 {
     int self = obj->slot - 1;
-    u16 tx = *target_020059b4(target_020c97d8);
-    u16 ty = target_020059b4(target_020c97d8)[1];
+    u16 tx = *GetTouchPosition(target_020c97d8);
+    u16 ty = GetTouchPosition(target_020c97d8)[1];
     int dx = tx - game->originX;
     int dy = ty - game->originY;
     if (dy < -4)
@@ -73,12 +80,12 @@ extern "C" void ov007_021e08f4_usa_field_method_indexed_raw(Game *game, Obj *obj
     int by = game->baseY;
     obj->x = bx + dx;
     obj->y = by + dy;
-    game->items[11].method_0200f084(target_0200eed4(obj), target_0200eeec(obj), 0, 4);
+    game->items[11].method_0200f084(GetAbsoluteX(obj), GetAbsoluteY(obj), 0, 4);
     int limit = game->slots[self].pos;
     int j;
     int i, v;
     for (j = 0; j < limit; j++) {
-        if (target_0200eed4(obj) < target_021e5478[game->count - 1][j]) {
+        if (GetAbsoluteX(obj) < target_021e5478[game->count - 1][j]) {
             for (i = 0; i < 10; i++) {
                 v = game->slots[i].pos;
                 if (v != -1 && v < limit && v >= j) {
@@ -88,12 +95,12 @@ extern "C" void ov007_021e08f4_usa_field_method_indexed_raw(Game *game, Obj *obj
                 }
             }
             game->slots[self].pos = j;
-            target_02005ba4(game->sound, 0xef);
+            PlaySoundEffect(game->sound, 0xef);
             break;
         }
     }
     for (j = game->count - 1; j > limit; j--) {
-        if (target_0200eed4(obj) > target_021e5478[game->count - 1][j]) {
+        if (GetAbsoluteX(obj) > target_021e5478[game->count - 1][j]) {
             for (i = 0; i < 10; i++) {
                 v = game->slots[i].pos;
                 if (v != -1 && v > limit && v <= j) {
@@ -103,7 +110,7 @@ extern "C" void ov007_021e08f4_usa_field_method_indexed_raw(Game *game, Obj *obj
                 }
             }
             game->slots[self].pos = j;
-            target_02005ba4(game->sound, 0xef);
+            PlaySoundEffect(game->sound, 0xef);
             break;
         }
     }

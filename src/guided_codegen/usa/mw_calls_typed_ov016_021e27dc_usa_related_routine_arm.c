@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetWidgetMotion_021e27dc ov016_021e27dc_usa_related_routine
+#define DynamicCast target_020b6384
+#define EnableButtonAndRefresh target_0200e47c
+#define SetAnimationActive target_0200ee2c
+#define UpdateEditorAnimationE8 target_02011910
+#define SetEntryAnimation target_02011960
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -41,16 +49,16 @@ extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_0220c3dc;
 extern s32 target_020c0544;
 extern s32 target_020c0570;
-s32 target_020b6384(s32 *, M2C_UNK *, M2C_UNK *, s32);
-void target_0200e47c(void *);
-void target_0200ee2c(void *, s32);
-void target_02011910(void *);
-void target_02011960(void *, s32, s32);
+s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+void EnableButtonAndRefresh(void *);
+void SetAnimationActive(void *, s32);
+void UpdateEditorAnimationE8(void *);
+void SetEntryAnimation(void *, s32, s32);
 
-void ov016_021e27dc_usa_related_routine(void *arg0, s32 *arg1) {
+void ResetWidgetMotion_021e27dc(void *arg0, s32 *arg1) {
     s32 *item = arg1;
     if (item != NULL) {
-        item = (s32 *)target_020b6384(item, &target_020c0544, &target_020c0570, -1);
+        item = (s32 *)DynamicCast(item, &target_020c0544, &target_020c0570, -1);
     }
     if (item == NULL) {
         return;

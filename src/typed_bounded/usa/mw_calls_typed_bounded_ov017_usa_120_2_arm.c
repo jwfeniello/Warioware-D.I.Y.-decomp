@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetGraphicsEditTargetData ov017_021f5ec8_usa_typed_bounded
+#define GetOffset100 target_02031490
+#define GetObjectFrameTiles_02031498 target_02031498
+#define GetRecordSlotData target_02032274
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,15 +51,15 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02031490();
-extern int target_02031498();
-extern int target_02032274();
+extern int GetOffset100();
+extern int GetObjectFrameTiles_02031498();
+extern int GetRecordSlotData();
 extern u8 target_021a2bcc[];
 extern u8 target_021a2c88[];
 extern u8 target_021a2c8c[];
 extern u8 target_021cad24[];
 
-int  ov017_021f5ec8_usa_typed_bounded(unsigned int a1, unsigned int a2, int a3)
+int  GetGraphicsEditTargetData(unsigned int a1, unsigned int a2, int a3)
 {
   int result; 
 
@@ -61,15 +67,15 @@ int  ov017_021f5ec8_usa_typed_bounded(unsigned int a1, unsigned int a2, int a3)
   {
     case 0u:
     case 3u:
-      result = target_02031490((void *)(*(u32 *)(target_021cad24 + 0xb2c)));
+      result = GetOffset100((void *)(*(u32 *)(target_021cad24 + 0xb2c)));
       break;
     case 1u:
     case 4u:
-      result = target_02031498((*(u32 *)(target_021cad24 + 0xb2c)), (*(u32 *)target_021a2bcc), (*(u32 *)target_021a2c8c), a3);
+      result = GetObjectFrameTiles_02031498((*(u32 *)(target_021cad24 + 0xb2c)), (*(u32 *)target_021a2bcc), (*(u32 *)target_021a2c8c), a3);
       break;
     case 2u:
     case 5u:
-      result = target_02032274((*(u32 *)(target_021cad24 + 0xb2c)), (*(u32 *)target_021a2c88));
+      result = GetRecordSlotData((*(u32 *)(target_021cad24 + 0xb2c)), (*(u32 *)target_021a2c88));
       break;
     default:
       result = 0;

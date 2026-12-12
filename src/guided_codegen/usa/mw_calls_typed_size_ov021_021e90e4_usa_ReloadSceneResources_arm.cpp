@@ -1,3 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReloadSceneResources ov021_021e90e4_usa_ReloadSceneResources
+#define LoadTileResourceAt target_02008fac
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadScenePaletteData target_02007bac
+#define LoadSceneBackgroundCharData target_02008a28
+#define ReleaseImageBuffer target_01ff8364
+#define ReleaseTileBuffer target_02008dec
+/* NAMES END */
 
 typedef unsigned char u8;
 struct SpriteList {
@@ -26,27 +35,27 @@ extern "C" {
 extern Resources target_021ed694;
 extern u8 target_021a0a6c[], target_021a0af8[], target_021a0b48[],
     target_021a0ae4[], target_021a0b34[];
-int target_02007eb0(int);
-void target_01ff8364(u8 *), target_02008dec(u8 *), target_021ec50c(u8 *),
-    target_02007bac(u8 *, int, int, int, int),
-    target_02008a28(int, int, int, int), target_02008fac(u8 *, int, u8 *);
+int GetSpriteShapeSizeIndex(int);
+void ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *), target_021ec50c(u8 *),
+    LoadScenePaletteData(u8 *, int, int, int, int),
+    LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
 }
-extern "C" void ov021_021e90e4_usa_ReloadSceneResources(u8 *scene) {
+extern "C" void ReloadSceneResources(u8 *scene) {
   for (int i = 0; i < 6; i++)
     ((SpriteList *)(scene + 0x2704))->remove(scene + 0x42898 + i * 0x170);
   for (int i = 0; i < 3; i++) {
-    target_01ff8364(scene + 0x4232c + i * 40);
-    target_02008dec(scene + 0x423f4 + i * 20);
+    ReleaseImageBuffer(scene + 0x4232c + i * 40);
+    ReleaseTileBuffer(scene + 0x423f4 + i * 20);
   }
   target_021ec50c(scene);
-  target_02007bac(target_021a0a6c + target_02007eb0(20) * 12,
+  LoadScenePaletteData(target_021a0a6c + GetSpriteShapeSizeIndex(20) * 12,
                   target_021ed694.ids[65], 0, 0, 64);
-  target_02007bac(target_021a0a6c + target_02007eb0(36) * 12,
+  LoadScenePaletteData(target_021a0a6c + GetSpriteShapeSizeIndex(36) * 12,
                   target_021ed694.ids[95], 0, 0, 64);
-  target_02008a28(22, target_021ed694.ids[71], 0, 1);
-  target_02008fac(target_021a0af8, 0, scene + 0x42444);
-  target_02008a28(38, target_021ed694.ids[77], 0, 1);
-  target_02008fac(target_021a0b48, 0, scene + 0x424bc);
-  target_02008fac(target_021a0ae4, 0, scene + 0x427dc);
-  target_02008fac(target_021a0b34, 0, scene + 0x4287c);
+  LoadSceneBackgroundCharData(22, target_021ed694.ids[71], 0, 1);
+  LoadTileResourceAt(target_021a0af8, 0, scene + 0x42444);
+  LoadSceneBackgroundCharData(38, target_021ed694.ids[77], 0, 1);
+  LoadTileResourceAt(target_021a0b48, 0, scene + 0x424bc);
+  LoadTileResourceAt(target_021a0ae4, 0, scene + 0x427dc);
+  LoadTileResourceAt(target_021a0b34, 0, scene + 0x4287c);
 }

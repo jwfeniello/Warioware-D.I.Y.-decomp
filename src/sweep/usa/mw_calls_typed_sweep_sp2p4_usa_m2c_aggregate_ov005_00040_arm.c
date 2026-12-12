@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleTransferChannelRefresh ov005_021e4e54_usa_m2c_sweep_sp2p4_aggregate
+#define UpdateTransferChannelInfo target_021ff8f0
+#define ResetChannelIfMode4 target_021ff968
+#define IsTransferChannelIdle target_021ff5a0
+#define HandleTransferChannelChoiceState target_021ffa80
+#define IsTransferWidgetActive target_02202b54
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,24 +45,24 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_021ff8f0();
-M2C_UNK target_021ff968();
+M2C_UNK UpdateTransferChannelInfo();
+M2C_UNK ResetChannelIfMode4();
 extern M2C_UNK target_02205fa0;
-s32 target_021ff5a0();
-s32 target_021ffa80();
-s32 target_02202b54();
+s32 IsTransferChannelIdle();
+s32 HandleTransferChannelChoiceState();
+s32 IsTransferWidgetActive();
 
-s32 ov005_021e4e54_usa_m2c_sweep_sp2p4_aggregate(void *arg0) {
-    if (target_02202b54() == 0) {
+s32 HandleTransferChannelRefresh(void *arg0) {
+    if (IsTransferWidgetActive() == 0) {
         return 1;
     }
-    if (target_021ff5a0(arg0) != 0) {
-        target_021ff968(arg0);
-        target_021ff8f0(arg0);
+    if (IsTransferChannelIdle(arg0) != 0) {
+        ResetChannelIfMode4(arg0);
+        UpdateTransferChannelInfo(arg0);
         M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x170);
         return 1;
     }
-    if (target_021ffa80(arg0, 1, 1, 0) == 0) {
+    if (HandleTransferChannelChoiceState(arg0, 1, 1, 0) == 0) {
         return 1;
     }
     return 0;

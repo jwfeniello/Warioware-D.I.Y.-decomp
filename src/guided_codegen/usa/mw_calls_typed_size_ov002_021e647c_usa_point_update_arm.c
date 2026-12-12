@@ -1,4 +1,47 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowMenuEntryControl ov002_021e647c_usa_point_update
+#define ShowControlWithParams target_02012198
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define IsMenuStateIdle target_02034e88
+#define IsValidSlotIndex target_021de4e0
+#define RefreshMenuEntryTextTables target_021eb9d4
+#define GetMenuBadgeIndex target_021ec6dc
+#define GetMessageString target_0200c3cc
+#define GetRankedMenuRecord target_021eb42c
+#define SeekControlAnimationToEnd target_0200e360
+#define ShowMenuEntryDetailPanel target_021e96a8
+#define HasNonEmptyShopSlotEntry target_021e97a4
+#define CopyTilesWithDefault target_01ff87cc
+#define ApplyDisplaySettings target_02003e9c
+#define LoadPaletteData target_02007a08
+#define CopyTilemapRectangle target_0200906c
+#define FillTileGrid_02009718 target_02009718
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define MoveControlToControl target_0200ef78
+#define MoveSpriteToObjectPos target_0200f144
+#define RestartControlAnimation target_0200f274
+#define SetEntryAnimation target_02011960
+#define InitAndSetField40 target_020176ac
+#define SetRect_0203734c target_0203734c
+#define LoadMenuBackgroundResources target_02040bd0
+#define LayoutKeyboardTextControls target_020422a8
+#define ResetMenuPanelLayout target_0204263c
+#define SetMenuMessageTextExpanded target_02043ae4
+#define DrawTextDefaultFont target_0208b098
+#define SetRecordFlagBit target_021dfe10
+#define SetEntryDetailPanelCallback target_021e5e4c
+#define SetControlCallback_021e65b4 target_021e65b4
+#define SetMenuPanelControlsVisibility target_021e751c
+#define DrawTopFiveRankedMenuEntries target_021e78b4
+#define UpdateMenuEntryTabsAndPreview target_021e832c
+#define DrawMenuEntryDetails target_021e8550
+#define RefreshMenuEntryAndChildren target_021ea6d4
+#define StartMenuZoom target_021eb2c8
+#define SortMenuEntriesByScore target_021eb5e4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,12 +72,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_01ff87cc_arg0 {
+struct Data_CopyTilesWithDefault_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
 };
-struct Data_func_02007a08_arg0 {
+struct Data_LoadPaletteData_arg0 {
     u8 padding_0[4];
     u32 field_4;
 };
@@ -48,7 +91,7 @@ struct Data_func_02007f08_arg0 {
     u8 padding_20[8];
     u32 field_28;
 };
-struct Data_func_0200906c_arg0 {
+struct Data_CopyTilemapRectangle_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -56,7 +99,7 @@ struct Data_func_0200906c_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_02009718_arg0 {
+struct Data_FillTileGrid_02009718_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -64,12 +107,12 @@ struct Data_func_02009718_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_0200c3cc_result {
+struct Data_GetMessageString_result {
     u8 padding_0[1];
     s8 field_1;
     s8 field_2;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[8];
@@ -81,7 +124,7 @@ struct Data_func_0200d814_arg0 {
     u8 padding_1d[7];
     u32 field_24;
 };
-struct Data_func_0200e360_arg0 {
+struct Data_SeekControlAnimationToEnd_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u32 field_28;
@@ -109,12 +152,12 @@ struct Data_func_0200e360_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u8 padding_28[4];
@@ -130,7 +173,7 @@ struct Data_func_0200ee2c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ef78_arg1 {
+struct Data_MoveControlToControl_arg1 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -138,7 +181,7 @@ struct Data_func_0200ef78_arg1 {
     s16 field_38;
     s16 field_3a;
 };
-struct Data_func_0200ef78_arg0 {
+struct Data_MoveControlToControl_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -148,7 +191,7 @@ struct Data_func_0200ef78_arg0 {
     u8 padding_3c[12];
     u32 field_48;
 };
-struct Data_func_0200f144_arg0 {
+struct Data_MoveSpriteToObjectPos_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -158,7 +201,7 @@ struct Data_func_0200f144_arg0 {
     u8 padding_3c[12];
     u32 field_48;
 };
-struct Data_func_0200f144_arg1 {
+struct Data_MoveSpriteToObjectPos_arg1 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -166,7 +209,7 @@ struct Data_func_0200f144_arg1 {
     s16 field_38;
     s16 field_3a;
 };
-struct Data_func_0200f274_arg0 {
+struct Data_RestartControlAnimation_arg0 {
     u8 padding_0[36];
     u32 field_24;
     u32 field_28;
@@ -181,16 +224,16 @@ struct Data_func_0200f274_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -198,7 +241,7 @@ struct Data_func_02011960_arg0 {
     u8 padding_142[44];
     s16 field_16e;
 };
-struct Data_func_02012198_arg0 {
+struct Data_ShowControlWithParams_arg0 {
     u8 padding_0[12];
     u32 field_c;
     u8 padding_10[16];
@@ -210,13 +253,13 @@ struct Data_func_02012198_arg0 {
     u32 field_d4;
     u8 field_d8;
 };
-struct Data_func_020176ac_arg0_field1c {
+struct Data_InitAndSetField40_arg0_field1c {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_020176ac_arg0 {
+struct Data_InitAndSetField40_arg0 {
     u8 padding_0[28];
-    struct Data_func_020176ac_arg0_field1c * field_1c;
+    struct Data_InitAndSetField40_arg0_field1c * field_1c;
     u8 padding_20[16];
     u32 field_30;
     u32 field_34;
@@ -228,14 +271,14 @@ struct Data_func_020176ac_arg0 {
     u8 padding_4c[5];
     u8 field_51;
 };
-struct Data_func_02034e88_arg0 {
+struct Data_IsMenuStateIdle_arg0 {
     u8 padding_0[8];
     u32 field_8;
     u8 padding_c[200];
     s32 field_d4;
     s32 field_d8;
 };
-struct Data_func_0203734c_arg0 {
+struct Data_SetRect_0203734c_arg0 {
     u32 field_0;
     u8 padding_4[8];
     u32 field_c;
@@ -352,31 +395,31 @@ struct Data_func_0204020c_arg0 {
     u32 field_8938;
     u32 field_893c;
 };
-struct Data_func_02040bd0_arg0 {
+struct Data_LoadMenuBackgroundResources_arg0 {
     u8 padding_0[216];
     u32 field_d8;
 };
-struct Data_func_020422a8_arg0_field220 {
+struct Data_LayoutKeyboardTextControls_arg0_field220 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_020422a8_arg0_field224 {
+struct Data_LayoutKeyboardTextControls_arg0_field224 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_020422a8_arg0_field22c {
+struct Data_LayoutKeyboardTextControls_arg0_field22c {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_020422a8_arg0_field230 {
+struct Data_LayoutKeyboardTextControls_arg0_field230 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_020422a8_arg0 {
+struct Data_LayoutKeyboardTextControls_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -389,13 +432,13 @@ struct Data_func_020422a8_arg0 {
     u8 padding_198[48];
     u32 field_1c8;
     u8 padding_1cc[84];
-    struct Data_func_020422a8_arg0_field220 * field_220;
-    struct Data_func_020422a8_arg0_field224 * field_224;
+    struct Data_LayoutKeyboardTextControls_arg0_field220 * field_220;
+    struct Data_LayoutKeyboardTextControls_arg0_field224 * field_224;
     u8 padding_228[4];
-    struct Data_func_020422a8_arg0_field22c * field_22c;
-    struct Data_func_020422a8_arg0_field230 * field_230;
+    struct Data_LayoutKeyboardTextControls_arg0_field22c * field_22c;
+    struct Data_LayoutKeyboardTextControls_arg0_field230 * field_230;
 };
-struct Data_func_0204263c_arg0 {
+struct Data_ResetMenuPanelLayout_arg0 {
     u8 padding_0[36];
     u32 field_24;
     u32 field_28;
@@ -424,13 +467,13 @@ struct Data_func_0204263c_arg0 {
     u32 field_1bc;
     u32 field_1c0;
 };
-struct Data_func_02043ae4_arg0_field50 {
+struct Data_SetMenuMessageTextExpanded_arg0_field50 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_02043ae4_arg0 {
+struct Data_SetMenuMessageTextExpanded_arg0 {
     u8 padding_0[80];
-    struct Data_func_02043ae4_arg0_field50 * field_50;
+    struct Data_SetMenuMessageTextExpanded_arg0_field50 * field_50;
     u8 padding_54[16];
     u32 field_64;
     u32 field_68;
@@ -446,7 +489,7 @@ struct Data_func_02043ae4_arg0 {
     u16 field_ca;
     u8 field_cc;
 };
-struct Data_func_0208b098_arg0 {
+struct Data_DrawTextDefaultFont_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -1439,56 +1482,56 @@ extern s32 target_021a2c7c;
 extern s32 target_021a2cc0;
 extern s32 target_021a2cc4;
 extern struct Data_func_02007f08_arg0 target_021a0a6c;
-extern struct Data_func_0200906c_arg0 target_021a0b34;
-extern struct Data_func_02034e88_arg0 target_021cc990;
+extern struct Data_CopyTilemapRectangle_arg0 target_021a0b34;
+extern struct Data_IsMenuStateIdle_arg0 target_021cc990;
 extern struct Data_func_ov002_021dfe10_arg0 target_021a2d24;
 extern u32 target_020c0b64;
 extern u32 target_021a2c04;
-s32 target_02007eb0(s32);
-s32 target_02034e88(struct Data_func_02034e88_arg0 *);
+s32 GetSpriteShapeSizeIndex(s32);
+s32 IsMenuStateIdle(struct Data_IsMenuStateIdle_arg0 *);
 s32 target_0204020c(struct Data_func_0204020c_arg0 *);
-s32 target_021de4e0(s32);
-s32 target_021eb9d4(void *);
-s32 target_021ec6dc(s32);
-struct Data_func_0200c3cc_result * target_0200c3cc(M2C_UNK *, s32);
-struct Data_func_ov002_021eb42c_result * target_021eb42c(void *, s32, s32, s32);
-u32 target_0200e360(struct Data_func_0200e360_arg0 *);
+s32 IsValidSlotIndex(s32);
+s32 RefreshMenuEntryTextTables(void *);
+s32 GetMenuBadgeIndex(s32);
+struct Data_GetMessageString_result * GetMessageString(M2C_UNK *, s32);
+struct Data_func_ov002_021eb42c_result * GetRankedMenuRecord(void *, s32, s32, s32);
+u32 SeekControlAnimationToEnd(struct Data_SeekControlAnimationToEnd_arg0 *);
 u32 target_0203f134(struct Data_func_0203f134_arg0 *, s32, s32, s32, void *, u8, u8, u8);
-u32 target_021e96a8(struct Data_func_ov002_021e96a8_arg0 *);
-u32 target_021e97a4(s32);
-void target_01ff87cc(struct Data_func_01ff87cc_arg0 *, s32, s32);
-void target_02003e9c(void);
-void target_02007a08(struct Data_func_02007a08_arg0 *, s32, s32, s32, u32);
-void target_0200906c(struct Data_func_0200906c_arg0 *, s32, s32, u32, u32, void *, s32, s32);
-void target_02009718(struct Data_func_02009718_arg0 *, s32);
-void target_0200d814(struct Data_func_0200d814_arg0 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200ee2c(struct Data_func_0200ee2c_arg0 *, s32);
-void target_0200ef78(struct Data_func_0200ef78_arg0 *, struct Data_func_0200ef78_arg1 *);
-void target_0200f144(struct Data_func_0200f144_arg0 *, struct Data_func_0200f144_arg1 *, u16, s32);
-void target_0200f274(struct Data_func_0200f274_arg0 *, u16);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_02012198(struct Data_func_02012198_arg0 *, s32, s32, s32, u8);
-void target_020176ac(struct Data_func_020176ac_arg0 *, s32);
-void target_0203734c(struct Data_func_0203734c_arg0 *, M2C_UNK *, M2C_UNK *, s32, s32);
-void target_02040bd0(struct Data_func_02040bd0_arg0 *);
-void target_020422a8(struct Data_func_020422a8_arg0 *, s32);
-void target_0204263c(struct Data_func_0204263c_arg0 *);
-void target_02043ae4(struct Data_func_02043ae4_arg0 *, s32);
-void target_0208b098(struct Data_func_0208b098_arg0 *, s32, s32, s32, s32);
-void target_021dfe10(struct Data_func_ov002_021dfe10_arg0 *, s32, s32);
-void target_021e5e4c(struct Data_func_ov002_021e5e4c_arg0 *, s32);
-void target_021e65b4(struct Data_func_ov002_021e65b4_arg0 *);
-void target_021e751c(struct Data_func_ov002_021e751c_arg0 *);
-void target_021e78b4(struct Data_func_ov002_021e78b4_arg0 *);
-void target_021e832c(struct Data_func_ov002_021e832c_arg0 *, s32);
-void target_021e8550(struct Data_func_ov002_021e8550_arg0 *);
+u32 ShowMenuEntryDetailPanel(struct Data_func_ov002_021e96a8_arg0 *);
+u32 HasNonEmptyShopSlotEntry(s32);
+void CopyTilesWithDefault(struct Data_CopyTilesWithDefault_arg0 *, s32, s32);
+void ApplyDisplaySettings(void);
+void LoadPaletteData(struct Data_LoadPaletteData_arg0 *, s32, s32, s32, u32);
+void CopyTilemapRectangle(struct Data_CopyTilemapRectangle_arg0 *, s32, s32, u32, u32, void *, s32, s32);
+void FillTileGrid_02009718(struct Data_FillTileGrid_02009718_arg0 *, s32);
+void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void MoveControlToControl(struct Data_MoveControlToControl_arg0 *, struct Data_MoveControlToControl_arg1 *);
+void MoveSpriteToObjectPos(struct Data_MoveSpriteToObjectPos_arg0 *, struct Data_MoveSpriteToObjectPos_arg1 *, u16, s32);
+void RestartControlAnimation(struct Data_RestartControlAnimation_arg0 *, u16);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
+void InitAndSetField40(struct Data_InitAndSetField40_arg0 *, s32);
+void SetRect_0203734c(struct Data_SetRect_0203734c_arg0 *, M2C_UNK *, M2C_UNK *, s32, s32);
+void LoadMenuBackgroundResources(struct Data_LoadMenuBackgroundResources_arg0 *);
+void LayoutKeyboardTextControls(struct Data_LayoutKeyboardTextControls_arg0 *, s32);
+void ResetMenuPanelLayout(struct Data_ResetMenuPanelLayout_arg0 *);
+void SetMenuMessageTextExpanded(struct Data_SetMenuMessageTextExpanded_arg0 *, s32);
+void DrawTextDefaultFont(struct Data_DrawTextDefaultFont_arg0 *, s32, s32, s32, s32);
+void SetRecordFlagBit(struct Data_func_ov002_021dfe10_arg0 *, s32, s32);
+void SetEntryDetailPanelCallback(struct Data_func_ov002_021e5e4c_arg0 *, s32);
+void SetControlCallback_021e65b4(struct Data_func_ov002_021e65b4_arg0 *);
+void SetMenuPanelControlsVisibility(struct Data_func_ov002_021e751c_arg0 *);
+void DrawTopFiveRankedMenuEntries(struct Data_func_ov002_021e78b4_arg0 *);
+void UpdateMenuEntryTabsAndPreview(struct Data_func_ov002_021e832c_arg0 *, s32);
+void DrawMenuEntryDetails(struct Data_func_ov002_021e8550_arg0 *);
 void target_021e8dd8(void *, struct Data_func_ov002_021e8dd8_arg1 *, struct Data_func_ov002_021e8dd8_arg2 *);
-void target_021ea6d4(void *, struct Data_func_ov002_021ea6d4_arg1 *);
-void target_021eb2c8(struct Data_func_ov002_021eb2c8_arg0 *, s32, s32, s32);
-void target_021eb5e4(void *, void *, s32);
+void RefreshMenuEntryAndChildren(void *, struct Data_func_ov002_021ea6d4_arg1 *);
+void StartMenuZoom(struct Data_func_ov002_021eb2c8_arg0 *, s32, s32, s32);
+void SortMenuEntriesByScore(void *, void *, s32);
 
-void ov002_021e647c_usa_point_update(struct Data_func_ov002_021e647c_arg0 *arg0, s32 arg1, u16 arg2) {
+void ShowMenuEntryControl(struct Data_func_ov002_021e647c_arg0 *arg0, s32 arg1, u16 arg2) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     u8 outgoing_0;
@@ -1524,7 +1567,7 @@ void ov002_021e647c_usa_point_update(struct Data_func_ov002_021e647c_arg0 *arg0,
     }
     arg0->field_2dc50 = var_r4;
     outgoing_0 = 1;
-    target_02012198((struct Data_func_02012198_arg0 *) (&arg0->padding_0[0x8C] + 0x22000), 2, (s32) arg0->field_2dc50, 8, outgoing_0);
+    ShowControlWithParams((struct Data_ShowControlWithParams_arg0 *) (&arg0->padding_0[0x8C] + 0x22000), 2, (s32) arg0->field_2dc50, 8, outgoing_0);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&target_021ef7c0, u32 *, 0xC0);

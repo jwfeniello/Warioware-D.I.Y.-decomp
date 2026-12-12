@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HttpCreateRequest target_022464ec
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
@@ -35,7 +38,7 @@ extern u8 target_022567a0[];
 extern char target_02252190[];
 s32 target_02249588(void *a, void *b);
 s32 target_0224a620(void);
-void *target_022464ec(void *h, s32 one, void *a, void *b, void *fn, void *obj);
+void *HttpCreateRequest(void *h, s32 one, void *a, void *b, void *fn, void *obj);
 void target_0224a668(void);
 s32 target_02245d44(void *req, const char *s, s32 v);
 s32 target_02245cac(void *req, const char *s, void *v);
@@ -69,7 +72,7 @@ extern "C" s32 ov030_02249994_usa_Function(void **outObj, void **outReq, void *p
         target_022566b0 = 2;
         return 0;
     }
-    req = target_022464ec(target_022566a4, 1, a3, a4, (void *)target_02249638, obj);
+    req = HttpCreateRequest(target_022566a4, 1, a3, a4, (void *)target_02249638, obj);
     if (req == 0) {
         target_0224a668();
         target_022566b4(obj);

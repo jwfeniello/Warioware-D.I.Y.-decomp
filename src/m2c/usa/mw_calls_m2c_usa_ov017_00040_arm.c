@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetObjectAndRefreshPanelFlipH ov017_021e98f4_usa_m2c
+#define ResetObjectAndRefreshPanel131c ov017_021e9944_usa_m2c
+#define ActivateButtonAndPlaySound target_02037bd4
+#define AnimatePromptTextFromTable target_02037cf8
+#define CommitCanvasRectFill target_021f1d0c
+#define FlipSelectionBufferHorizontally target_021f1474
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,25 +26,25 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02037bd4();
- target_02037cf8();
+ ActivateButtonAndPlaySound();
+ AnimatePromptTextFromTable();
  target_021f131c();
- target_021f1474();
- target_021f1d0c();
+ FlipSelectionBufferHorizontally();
+ CommitCanvasRectFill();
 
-void ov017_021e98f4_usa_m2c(void *arg0, s32 arg1) {
-    target_02037bd4(arg0, arg1, 0U, 1, 0);
-    target_02037cf8(arg0, (void *) arg1, 0U, 0);
+void ResetObjectAndRefreshPanelFlipH(void *arg0, s32 arg1) {
+    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, 0);
+    AnimatePromptTextFromTable(arg0, (void *) arg1, 0U, 0);
     M2C_FIELD(arg0, s8 *, 0x1CD9E) = 1;
-    target_021f1d0c(arg0);
-    target_021f1474(arg0);
+    CommitCanvasRectFill(arg0);
+    FlipSelectionBufferHorizontally(arg0);
 }
 
-void ov017_021e9944_usa_m2c(void *arg0, s32 arg1) {
-    target_02037bd4(arg0, arg1, 0U, 1, 0);
-    target_02037cf8(arg0, (void *) arg1, 0U, 0);
+void ResetObjectAndRefreshPanel131c(void *arg0, s32 arg1) {
+    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, 0);
+    AnimatePromptTextFromTable(arg0, (void *) arg1, 0U, 0);
     M2C_FIELD(arg0, s8 *, 0x1CD9E) = 1;
-    target_021f1d0c(arg0);
+    CommitCanvasRectFill(arg0);
     target_021f131c(arg0);
 }
 

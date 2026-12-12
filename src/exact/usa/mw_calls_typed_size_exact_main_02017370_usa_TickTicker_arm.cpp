@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TickTicker main_02017370_usa_TickTicker
+#define DrawOrientedText target_020175e4
+#define MeasureMessageGlyph target_0200b7d4
+#define GetUtf8SequenceLength target_020011ec
+#define MemCopyBytes target_020a8c44
+#define GetTextMaxLineWidth target_0200b738
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,17 +28,17 @@ struct Frame {
     char buf[0x20]; /* retail sp+0x2c */
 };
 
-extern "C" void target_0200b7d4(int c, TextState *st);
-extern "C" int target_020011ec(const u8 *s);
-extern "C" void target_020a8c44(void *dst, const void *src, int n);
-extern "C" void target_020175e4(u8 *obj, int x, int a, int color, int flags, char *s);
-extern "C" int target_0200b738(u32 font, int a, char *s);
+extern "C" void MeasureMessageGlyph(int c, TextState *st);
+extern "C" int GetUtf8SequenceLength(const u8 *s);
+extern "C" void MemCopyBytes(void *dst, const void *src, int n);
+extern "C" void DrawOrientedText(u8 *obj, int x, int a, int color, int flags, char *s);
+extern "C" int GetTextMaxLineWidth(u32 font, int a, char *s);
 
 #define F32(o) (*(s32 *)(self + (o)))
 #define DRAW(x, w) ((*(DrawFn *)(*(u8 **)(self + 0x1c) + 8))(self + 8, 1, (x), 0, (w), F32(0x4c) << 3))
 #define WIDTH() (F32(0x34) + 0x20 > 0x200 ? 0x200 - F32(0x34) : 0x20)
 
-extern "C" void main_02017370_usa_TickTicker(u8 *self) {
+extern "C" void TickTicker(u8 *self) {
     Frame f;
     u8 *text = *(u8 **)(self + 0x40);
     if (text == 0)
@@ -61,10 +69,10 @@ extern "C" void main_02017370_usa_TickTicker(u8 *self) {
         if (c == 0x1a) {
             f.st.ptr++;
             F32(0x48) += *f.st.ptr;
-            target_0200b7d4(c, &f.st);
+            MeasureMessageGlyph(c, &f.st);
         } else {
-            int n = target_020011ec(f.st.ptr);
-            target_020a8c44(f.buf, *(u8 **)(self + 0x40) + F32(0x48), n);
+            int n = GetUtf8SequenceLength(f.st.ptr);
+            MemCopyBytes(f.buf, *(u8 **)(self + 0x40) + F32(0x48), n);
             F32(0x48) += n;
             f.buf[n] = 0;
             break;
@@ -72,13 +80,13 @@ extern "C" void main_02017370_usa_TickTicker(u8 *self) {
     }
     F32(0x38) = f.st.color;
     { s32 x = F32(0x34); s32 h = F32(0x4c) << 3; int w = x + 0x20 <= 0x200 ? 0x20 : 0x200 - x; (*(DrawFn *)(*(u8 **)(self + 0x1c) + 8))(self + 8, 1, x, 0, w, h); }
-    target_020175e4(self + 0x20, F32(0x34), 3, F32(0x38), 0x209, f.buf);
+    DrawOrientedText(self + 0x20, F32(0x34), 3, F32(0x38), 0x209, f.buf);
     s32 x = F32(0x34);
-    int adv = target_0200b738(*(u32 *)(self + 4), 0, f.buf);
+    int adv = GetTextMaxLineWidth(*(u32 *)(self + 4), 0, f.buf);
     F32(0x34) = F32(0x34) + adv;
     if (F32(0x34) > 0x200) {
         F32(0x34) -= 0x200;
         DRAW(0, 0x20);
-        target_020175e4(self + 0x20, x - 0x200, 3, F32(0x38), 0x209, f.buf);
+        DrawOrientedText(self + 0x20, x - 0x200, 3, F32(0x38), 0x209, f.buf);
     }
 }

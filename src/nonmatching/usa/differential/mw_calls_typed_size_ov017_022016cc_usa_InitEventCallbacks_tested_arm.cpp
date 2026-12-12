@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define __sinit_ov017_022016cc ov017_022016cc_usa_InitEventCallbacks
+#define TransitionEditorMode target_02204984
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord Callback;
 extern "C" Callback target_02202600[];
@@ -7,9 +11,9 @@ extern "C" Callback target_02203704[];
 extern "C" Callback target_02203944[];
 extern "C" Callback target_02203d04[];
 extern "C" Callback target_02204184[];
-extern "C" Callback target_02204984[];
+extern "C" Callback TransitionEditorMode[];
 static inline Callback adjustCallback(Callback cb,int adjustment){cb.encodedThisAdjustment+=adjustment;return cb;}
-extern "C" void ov017_022016cc_usa_InitEventCallbacks(){
+extern "C" void __sinit_ov017_022016cc(){
 target_02204184[3]=adjustCallback(target_02202600[6],-112);
 target_02204184[11]=adjustCallback(target_02202600[130],-112);
 target_02204184[19]=adjustCallback(target_02202600[62],-112);
@@ -105,10 +109,10 @@ target_02203544[11]=adjustCallback(target_02202600[67],-112);
 target_02203544[19]=adjustCallback(target_02202600[123],-112);
 target_02203544[27]=adjustCallback(target_02202600[119],-112);
 target_02203544[35]=adjustCallback(target_02202600[122],-112);
-target_02204984[163]=adjustCallback(target_02202600[26],-112);
-target_02204984[171]=adjustCallback(target_02202600[125],-112);
-target_02204984[179]=adjustCallback(target_02202600[133],-112);
-target_02204984[187]=adjustCallback(target_02202600[134],-112);
-target_02204984[267]=adjustCallback(target_02202600[118],-112);
-target_02204984[275]=adjustCallback(target_02202600[56],-112);
+TransitionEditorMode[163]=adjustCallback(target_02202600[26],-112);
+TransitionEditorMode[171]=adjustCallback(target_02202600[125],-112);
+TransitionEditorMode[179]=adjustCallback(target_02202600[133],-112);
+TransitionEditorMode[187]=adjustCallback(target_02202600[134],-112);
+TransitionEditorMode[267]=adjustCallback(target_02202600[118],-112);
+TransitionEditorMode[275]=adjustCallback(target_02202600[56],-112);
 }

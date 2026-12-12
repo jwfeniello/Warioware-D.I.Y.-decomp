@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsifree target_0205122c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -44,7 +47,7 @@ s32 target_0206723c_a1647642489(void **, void *, s32);
 void  target_02066350_a2(void **, s32);
 void target_02050014(s32);
 void target_02050028(s32, s32);
-void target_0205122c(void *);
+void gsifree(void *);
 void target_02060b9c(s32 **, void *, s8 *);
 void target_02060bcc(s32 **, void *, s32);
 void target_02065700(M2C_UNK **, u8 *);
@@ -89,15 +92,15 @@ void main_02062cfc_usa_m2c_repaired_sweep_sp2p4_byte(s32 **arg0, s32 arg1) {
             target_02054b08();
         }
     }
-    target_0205122c(M2C_FIELD(temp_r4, void **, 0x1F8));
+    gsifree(M2C_FIELD(temp_r4, void **, 0x1F8));
     M2C_FIELD(temp_r4, void **, 0x1F8) = NULL;
-    target_0205122c(M2C_FIELD(temp_r4, void **, 0x208));
+    gsifree(M2C_FIELD(temp_r4, void **, 0x208));
     M2C_FIELD(temp_r4, void **, 0x208) = NULL;
-    target_0205122c(M2C_FIELD(temp_r4, void **, 0x210));
+    gsifree(M2C_FIELD(temp_r4, void **, 0x210));
     M2C_FIELD(temp_r4, void **, 0x210) = NULL;
-    target_0205122c(M2C_FIELD(temp_r4, void **, 0x5E0));
+    gsifree(M2C_FIELD(temp_r4, void **, 0x5E0));
     M2C_FIELD(temp_r4, void **, 0x5E0) = NULL;
-    target_0205122c(M2C_FIELD(temp_r4, void **, 0x5F0));
+    gsifree(M2C_FIELD(temp_r4, void **, 0x5F0));
     M2C_FIELD(temp_r4, void **, 0x5F0) = NULL;
     if (M2C_FIELD(temp_r4, u8 **, 0x5C4) != NULL) {
         do {

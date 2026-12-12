@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetEntryPointFromTableB main_020423f4_usa_coord_state
+/* NAMES END */
 struct Point { short x; short y; };
 struct Entry {
     unsigned char reserved[0x14];
@@ -8,7 +11,7 @@ struct Entry {
 extern const short target_020b80b6[];
 extern const short target_020b809e[];
 
-void main_020423f4_usa_coord_state(struct Entry *entry) {
+void SetEntryPointFromTableB(struct Entry *entry) {
     int i = entry->index;
     entry->point.x = target_020b80b6[i];
     entry->point.y = target_020b809e[i];

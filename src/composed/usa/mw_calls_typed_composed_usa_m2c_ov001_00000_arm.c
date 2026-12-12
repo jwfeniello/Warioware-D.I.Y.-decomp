@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RequestSceneModeChange_021dfbe4 ov001_021dfbe4_usa_m2c_composed
+#define RequestSceneMode target_02002298
+#define SetSceneDirtyFlag target_020022b0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,8 +41,8 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_02002298();
-M2C_UNK target_020022b0();
+M2C_UNK RequestSceneMode();
+M2C_UNK SetSceneDirtyFlag();
 extern M2C_UNK target_020bfc00;
 extern s32 target_021a2b88;
 extern s32 target_021a2b94;
@@ -48,14 +53,14 @@ extern s8 target_020c0b56;
 extern s8 target_021a2b67;
 extern s8 target_021a2b68;
 
-void ov001_021dfbe4_usa_m2c_composed(void *arg0) {
+void RequestSceneModeChange_021dfbe4(void *arg0) {
     M2C_FIELD(arg0, Copy2 *, 0x40f8) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     switch (target_021a2b88) {
     case 0:
-        target_02002298(M2C_FIELD(arg0, s32 *, 0x10), 5U);
+        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 5U);
         return;
     case 1:
-        target_02002298(M2C_FIELD(arg0, s32 *, 0x10), 4U);
+        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 4U);
         target_021a2c60 = 0;
         target_021a2b94 = 0;
         target_021a2b98 = 0;
@@ -65,16 +70,16 @@ void ov001_021dfbe4_usa_m2c_composed(void *arg0) {
         target_021a2b68 = 0;
         return;
     case 2:
-        target_02002298(M2C_FIELD(arg0, s32 *, 0x10), 7U);
+        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 7U);
         return;
     case 3:
-        target_02002298(M2C_FIELD(arg0, s32 *, 0x10), 6U);
+        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 6U);
         return;
     case 4:
-        target_02002298(M2C_FIELD(arg0, s32 *, 0x10), 9U);
+        RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 9U);
         return;
     default:
-        target_020022b0(M2C_FIELD(arg0, s32 *, 0x10));
+        SetSceneDirtyFlag(M2C_FIELD(arg0, s32 *, 0x10));
         return;
     }
 }

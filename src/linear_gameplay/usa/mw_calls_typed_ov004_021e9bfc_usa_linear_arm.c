@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ExitSceneToMode15 ov004_021e9bfc_usa_linear
+#define CloseSceneFileAndWaitDevice target_0202c1a4
+#define RequestSceneMode target_02002298
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,19 +35,19 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-extern s32 target_0202c1a4(s32, s32);
+extern s32 CloseSceneFileAndWaitDevice(s32, s32);
 extern u8 target_021a2c24[];
 extern u8 target_021a2cd4[];
 extern u8 target_021a2d24[];
 extern u8 target_021b5d24[];
 extern u8 target_021cad24[];
-extern void target_02002298(u32, u32);
+extern void RequestSceneMode(u32, u32);
 
-void ov004_021e9bfc_usa_linear(void * arg0) {
-    target_0202c1a4(((u32)target_021a2d24), ((u32)target_021b5d24));
+void ExitSceneToMode15(void * arg0) {
+    CloseSceneFileAndWaitDevice(((u32)target_021a2d24), ((u32)target_021b5d24));
     *(u32 *)((((u32)target_021cad24) + 0xb2c)) = ((u32)target_021b5d24);
     u32 value1 = *(u32 *)((((u32)arg0) + 0x10));
-    target_02002298(value1, 0xfu);
+    RequestSceneMode(value1, 0xfu);
     *(u8 *)((((u32)target_021a2cd4) + 0x1c)) = 1;
     *(u32 *)(((u32)target_021a2c24)) = 2;
 }

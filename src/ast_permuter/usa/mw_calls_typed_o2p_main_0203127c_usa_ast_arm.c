@@ -1,4 +1,41 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetObjectFrameTileCount main_0203127c_usa_ast
+#define IsObjectSlotUsed target_02030964
+#define ReadSignedRuleBits target_0202d6f8
+#define IsValidArchiveHeader target_0202da58
+#define CountActiveRuleEntries target_0202de40
+#define AreTrackEntriesEmpty target_0202e728
+#define CreateMicrogameObject target_0202ea98
+#define AppendAnimationFrame target_0202eed8
+#define HasObjectAnimationFrames target_0203099c
+#define IsObjectRuleSlotUsed target_02030a34
+#define CountActiveMicrogameObjects target_020313b4
+#define GetObjectAnimationByte16 target_02031458
+#define IsMicrogameObjectNameTaken target_0203187c
+#define IsObjectAnimationNameTaken target_020318e8
+#define Strlen_020ab40c target_020ab40c
+#define strcmp target_020ab570
+#define GetMessageString target_0200c3cc
+#define GetObjectTotalCapacity target_02031188
+#define FindEndOfObjectTiles target_020312bc
+#define GetFreeObjectTileCount target_0203135c
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_0202dcec target_0202dcec
+#define GetObjectAnimationByte target_02030fec
+#define WriteRuleBits target_0202d610
+#define SetAnimationSlotByte target_0202e5d4
+#define InitTrackEntries target_0202e688
+#define CopyRuleEntries target_0202f5a8
+#define ClearMicrogameScriptData target_020302c0
+#define InitBothTrackEntries target_020304f0
+#define CopyNameWithCyclingSuffix target_02031964
+#define CopyNameWithAlternateSuffix target_02031a70
+#define MemFill32 target_02095568
+#define MemCopy32 target_020955c4
+#define MemFill32_0209561c target_0209561c
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,52 +88,52 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern s32 target_0202d6f8();
-extern s32 target_0202da58();
-extern s32 target_0202de40();
-extern s32 target_0202e728();
-extern s32 target_0202ea98();
-extern s32 target_0202eed8();
+extern s32 ReadSignedRuleBits();
+extern s32 IsValidArchiveHeader();
+extern s32 CountActiveRuleEntries();
+extern s32 AreTrackEntriesEmpty();
+extern s32 CreateMicrogameObject();
+extern s32 AppendAnimationFrame();
 extern s32 target_0202f5e8();
-extern s32 target_02030964();
-extern s32 target_0203099c();
-extern s32 target_02030a34();
-extern s32 target_020313b4();
-extern s32 target_02031458();
-extern s32 target_0203187c();
-extern s32 target_020318e8();
-extern s32 target_020ab40c();
-extern s32 target_020ab570();
-extern s8 * target_0200c3cc();
-extern u16 target_02031188();
+extern s32 IsObjectSlotUsed();
+extern s32 HasObjectAnimationFrames();
+extern s32 IsObjectRuleSlotUsed();
+extern s32 CountActiveMicrogameObjects();
+extern s32 GetObjectAnimationByte16();
+extern s32 IsMicrogameObjectNameTaken();
+extern s32 IsObjectAnimationNameTaken();
+extern s32 Strlen_020ab40c();
+extern s32 strcmp();
+extern s8 * GetMessageString();
+extern u16 GetObjectTotalCapacity();
 extern u16 target_0203127c();
-extern u16 target_020312bc();
-extern u16 target_0203135c();
-extern u32 target_0202d690();
-extern u32 target_0202dcec();
+extern u16 FindEndOfObjectTiles();
+extern u16 GetFreeObjectTileCount();
+extern u32 ReadRuleBits();
+extern u32 ClampUnsigned_0202dcec();
 extern u32 target_020b7d00;
 extern u32 target_021a2760;
-extern u8 target_02030fec();
-extern void target_0202d610();
-extern void target_0202e5d4();
-extern void target_0202e688();
-extern void target_0202f5a8();
-extern void target_020302c0();
-extern void target_020304f0();
+extern u8 GetObjectAnimationByte();
+extern void WriteRuleBits();
+extern void SetAnimationSlotByte();
+extern void InitTrackEntries();
+extern void CopyRuleEntries();
+extern void ClearMicrogameScriptData();
+extern void InitBothTrackEntries();
 extern void target_02031728();
-extern void target_02031964();
-extern void target_02031a70();
-extern void target_02095568();
-extern void target_020955c4();
-extern void target_0209561c();
-extern void target_020956d8();
+extern void CopyNameWithCyclingSuffix();
+extern void CopyNameWithAlternateSuffix();
+extern void MemFill32();
+extern void MemCopy32();
+extern void MemFill32_0209561c();
+extern void MemCopyAsm();
 
 
-ushort main_0203127c_usa_ast(int arg0, int arg1)
+ushort GetObjectFrameTileCount(int arg0, int arg1)
 {
   short sVar1;
   int iVar2;
-  iVar2 = target_02030964(arg0, arg1);
+  iVar2 = IsObjectSlotUsed(arg0, arg1);
   if (iVar2 == 0)
   {
     return 0;

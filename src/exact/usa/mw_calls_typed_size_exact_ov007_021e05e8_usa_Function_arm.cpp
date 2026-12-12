@@ -1,3 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleRecordPlayerTouch ov007_021e05e8_usa_Function
+#define PlaySoundEffect target_02005ba4
+#define SetEntryAnimation target_02011960
+#define GetTouchPosition target_020059b4
+#define GetAbsoluteX target_0200eed4
+#define GetAbsoluteY target_0200eeec
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define InitTempoTiming target_020346e8
+#define UpdateSceneControls_021e3714 target_021e3714
+#define HideBgLayers_021e2bb4 target_021e2bb4
+#define BuildRecordBankPlaylist target_021e39ac
+#define BuildRecordPlayOrder target_021e3be4
+#define OpenSelectedRecordSlot target_021e2be8
+#define DrawRecordCardLabels target_021e30b0
+#define ComputePlaybackTempoStep target_021e40bc
+#define SetControlPositionAndRefresh target_0200ef44
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -82,25 +100,25 @@ struct Layout {
   Pair p108;
 };
 
-extern "C" void target_02005ba4(void *, int);
-extern "C" void target_02011960(void *, int, int);
-extern "C" int target_0200eed4(Obj *);
-extern "C" int target_0200eeec(Obj *);
-extern "C" void target_0200f084(void *, int, int, int, int);
-extern "C" void target_020346e8(void *, int);
-extern "C" void target_021e3714(Scene *);
-extern "C" void target_021e2bb4(Scene *);
-extern "C" void target_021e39ac(Scene *, int);
-extern "C" void target_021e3be4(Scene *, int);
-extern "C" int target_021e2be8(Scene *, int);
-extern "C" void target_021e30b0(Scene *);
-extern "C" void target_021e40bc(Scene *);
-extern "C" void target_0200ef44(void *, int, s16);
-extern "C" u16 *target_020059b4(void *);
+extern "C" void PlaySoundEffect(void *, int);
+extern "C" void SetEntryAnimation(void *, int, int);
+extern "C" int GetAbsoluteX(Obj *);
+extern "C" int GetAbsoluteY(Obj *);
+extern "C" void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+extern "C" void InitTempoTiming(void *, int);
+extern "C" void UpdateSceneControls_021e3714(Scene *);
+extern "C" void HideBgLayers_021e2bb4(Scene *);
+extern "C" void BuildRecordBankPlaylist(Scene *, int);
+extern "C" void BuildRecordPlayOrder(Scene *, int);
+extern "C" int OpenSelectedRecordSlot(Scene *, int);
+extern "C" void DrawRecordCardLabels(Scene *);
+extern "C" void ComputePlaybackTempoStep(Scene *);
+extern "C" void SetControlPositionAndRefresh(void *, int, s16);
+extern "C" u16 *GetTouchPosition(void *);
 extern "C" Layout target_021e5260;
 extern "C" u8 target_020c97d8[];
 
-extern "C" void ov007_021e05e8_usa_Function(Scene *self, Obj *obj) {
+extern "C" void HandleRecordPlayerTouch(Scene *self, Obj *obj) {
   int idx = obj->idx;
   if (idx != 0 && self->entries[idx - 1].a == -1)
     return;
@@ -108,18 +126,18 @@ extern "C" void ov007_021e05e8_usa_Function(Scene *self, Obj *obj) {
   if (self->cur == idx)
     same = 1;
   if (!same || idx != 0)
-    target_02005ba4(self->snd, 0xe);
+    PlaySoundEffect(self->snd, 0xe);
   self->cur = idx;
   if (idx == 0)
-    target_02011960(self->slots[10].sprite, 0, 0);
+    SetEntryAnimation(self->slots[10].sprite, 0, 0);
   else
-    target_02011960(self->slots[10].sprite, 0, 1);
-  int a = target_0200eed4(obj);
-  int b = target_0200eeec(obj);
-  target_0200f084(self->slots[10].sprite, a, b, 8, 4);
-  target_020346e8(self->f14, 0);
-  target_021e3714(self);
-  target_021e2bb4(self);
+    SetEntryAnimation(self->slots[10].sprite, 0, 1);
+  int a = GetAbsoluteX(obj);
+  int b = GetAbsoluteY(obj);
+  MoveWidgetToAbsolutePositionAlt(self->slots[10].sprite, a, b, 8, 4);
+  InitTempoTiming(self->f14, 0);
+  UpdateSceneControls_021e3714(self);
+  HideBgLayers_021e2bb4(self);
   self->sel = 0;
   self->f928 = 0;
   self->scroll = 0;
@@ -130,11 +148,11 @@ extern "C" void ov007_021e05e8_usa_Function(Scene *self, Obj *obj) {
   for (int i = 0; i < 6; i++)
     self->order[i] = i;
   if (!same) {
-    target_021e39ac(self, self->cur);
-    target_021e3be4(self, self->f3c);
+    BuildRecordBankPlaylist(self, self->cur);
+    BuildRecordPlayOrder(self, self->f3c);
   }
-  if (target_021e2be8(self, self->ids[self->sel])) {
-    target_021e30b0(self);
+  if (OpenSelectedRecordSlot(self, self->ids[self->sel])) {
+    DrawRecordCardLabels(self);
     self->f18 = self->info->a;
     int v = self->info->b;
     if (v == -1)
@@ -142,7 +160,7 @@ extern "C" void ov007_021e05e8_usa_Function(Scene *self, Obj *obj) {
     else
       v = v * 10 + 0x3c;
     self->f1c = v;
-    target_021e40bc(self);
+    ComputePlaybackTempoStep(self);
   }
   for (int i = 0; i < 10; i++) {
     int s = self->entries[i].c;
@@ -151,7 +169,7 @@ extern "C" void ov007_021e05e8_usa_Function(Scene *self, Obj *obj) {
   }
   int scroll = self->scroll;
   int base = self->ids[self->sel];
-  target_0200ef44((u8 *)self + 0x872c, 0x7c,
+  SetControlPositionAndRefresh((u8 *)self + 0x872c, 0x7c,
                   (s16)((base - scroll / 16) * 16 + 0x5a - scroll % 16));
   if (idx != 0) {
     Pair p1;
@@ -162,11 +180,11 @@ extern "C" void ov007_021e05e8_usa_Function(Scene *self, Obj *obj) {
     p2 = target_021e5260.p18;
     p2.v[1] -= 0x70;
     obj->p5c = p2;
-    self->f54 = target_020059b4(target_020c97d8)[0];
-    self->f58 = target_020059b4(target_020c97d8)[1];
+    self->f54 = GetTouchPosition(target_020c97d8)[0];
+    self->f58 = GetTouchPosition(target_020c97d8)[1];
     self->f74 = obj->x;
     self->f78 = obj->y;
     self->slots[idx].mark = 0;
-    target_02005ba4(self->snd2, 0xee);
+    PlaySoundEffect(self->snd2, 0xee);
   }
 }

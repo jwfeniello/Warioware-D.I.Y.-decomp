@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IncrementDecimalDigits main_020b01ec_usa_angr
+/* NAMES END */
 typedef struct Counter {
     char pad_0[2];
     short count;
@@ -5,7 +8,7 @@ typedef struct Counter {
     unsigned char digits[1];
 } Counter;
 
-void main_020b01ec_usa_angr(Counter *self, unsigned int len)
+void IncrementDecimalDigits(Counter *self, unsigned int len)
 {
     unsigned char *first = self->digits;
     unsigned char *p = first + len - 1;

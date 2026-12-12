@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSceneOverlaysAndInit main_020273f0_usa_typed
+#define ClearTileCellAndUpdate main_02028b6c_usa_typed
+#define ResetTileRowAndPointer main_0202b428_usa_typed
+#define LoadSceneOverlays target_02027794
+#define DoNothing_021e0bb8 target_021e0bb8
+#define UpdateTileCellData target_02028b90
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,30 +41,30 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02027794();
-extern int target_021e0bb8();
-extern void target_02028b90();
+extern int LoadSceneOverlays();
+extern int DoNothing_021e0bb8();
+extern void UpdateTileCellData();
 
-int  main_020273f0_usa_typed(int a1, int a2)
+int  LoadSceneOverlaysAndInit(int a1, int a2)
 {
   int result; 
 
-  result = target_02027794(a1, a2);
+  result = LoadSceneOverlays(a1, a2);
   if ( a2 == 7 )
-    return target_021e0bb8(result);
+    return DoNothing_021e0bb8(result);
   return result;
 }
 
-void  main_02028b6c_usa_typed(int a1, int a2, int a3)
+void  ClearTileCellAndUpdate(int a1, int a2, int a3)
 {
   int v3; 
 
   v3 = a1 + 182 * a2 + 2 * a3 + 1536;
   *(u16 *)(v3 + 224) = 0;
-  target_02028b90(a1, a2, a3, v3);
+  UpdateTileCellData(a1, a2, a3, v3);
 }
 
-void  main_0202b428_usa_typed(int a1, int a2)
+void  ResetTileRowAndPointer(int a1, int a2)
 {
   *(u16 *)(a1 + 182 * a2 + 1940) = -8192;
   *(u32 *)(a1 + 166700) = a1 + 77824;

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadNvramWord0F main_0209c28c_usa_m2c_records_members_sweep_sp2p4_natural
+#define RunWithHandlerAndGetResult target_0209b9ac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,13 +34,13 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_0209b9ac();
+s32 RunWithHandlerAndGetResult();
 
-s32 main_0209c28c_usa_m2c_records_members_sweep_sp2p4_natural(u32 *arg0) {
+s32 ReadNvramWord0F(u32 *arg0) {
     u16 sp0;
     s32 temp_r0;
 
-    temp_r0 = target_0209b9ac(0xF, 6, &sp0);
+    temp_r0 = RunWithHandlerAndGetResult(0xF, 6, &sp0);
     if (temp_r0 != 0) {
         return temp_r0;
     }

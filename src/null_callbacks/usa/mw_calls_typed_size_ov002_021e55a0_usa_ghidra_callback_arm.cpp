@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TickMenuEntryScoreDelay ov002_021e55a0_usa_ghidra_callback
+#define SetUpMenuEntryBadge target_021e5fb0_a1
+#define ShowEntryScoreDigits target_021eafa8_a2
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -86,16 +91,16 @@ struct Data_func_ov002_021e55a0_arg1 {
 };
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" void target_021e5fb0_a1(struct Data_func_ov002_021e5fb0_arg0 *);
-extern "C" void target_021eafa8_a2(struct Data_func_ov002_021eafa8_arg0 *, s32);
+extern "C" void SetUpMenuEntryBadge(struct Data_func_ov002_021e5fb0_arg0 *);
+extern "C" void ShowEntryScoreDigits(struct Data_func_ov002_021eafa8_arg0 *, s32);
 
-extern "C" void ov002_021e55a0_usa_ghidra_callback(struct Data_func_ov002_021e55a0_arg0 *arg0,struct Data_func_ov002_021e55a0_arg1 *arg1)
+extern "C" void TickMenuEntryScoreDelay(struct Data_func_ov002_021e55a0_arg0 *arg0,struct Data_func_ov002_021e55a0_arg1 *arg1)
 
 {
   if (arg0->field_2dc74 == 0) {
     arg0->field_2dc52 = arg0->field_2dc52 | 0x40;
-    target_021eafa8_a2((struct Data_func_ov002_021eafa8_arg0 *)arg0,1);
-    target_021e5fb0_a1((struct Data_func_ov002_021e5fb0_arg0 *)arg0);
+    ShowEntryScoreDigits((struct Data_func_ov002_021eafa8_arg0 *)arg0,1);
+    SetUpMenuEntryBadge((struct Data_func_ov002_021e5fb0_arg0 *)arg0);
     *reinterpret_cast<Callback *>(&(arg1->field_5c)) = 0;
     return;
   }

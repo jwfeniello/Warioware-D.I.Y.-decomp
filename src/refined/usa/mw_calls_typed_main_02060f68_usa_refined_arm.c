@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemMove target_020a8c64
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_020a8c64();
+M2C_UNK MemMove();
 extern s32 target_02060c04();
 
 s32 main_02060f68_usa_refined(s32 **arg0, s32 arg1, void *arg2, s32 *arg3, s32 arg4, M2C_UNK *arg5) {
@@ -69,7 +72,7 @@ loop_2:
     }
     if (arg4 != 0) {
         if (var_r4 > 0) {
-            target_020a8c64(temp_r6, temp_r6 + var_r4, var_r5 + 1);
+            MemMove(temp_r6, temp_r6 + var_r4, var_r5 + 1);
             var_r11 -= var_r4;
         }
     } else {

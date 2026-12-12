@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsGraphicsLayerCovered ov017_021f5854_usa_IsGraphicsLayerCovered
+/* NAMES END */
 typedef unsigned char u8;
 struct Layer {
   int unused;
@@ -13,7 +16,7 @@ struct Editor {
 };
 extern "C" int target_021a2c88;
 
-extern "C" int ov017_021f5854_usa_IsGraphicsLayerCovered(Editor *s) {
+extern "C" int IsGraphicsLayerCovered(Editor *s) {
   int index;
   int layer;
   layer = target_021a2c88;

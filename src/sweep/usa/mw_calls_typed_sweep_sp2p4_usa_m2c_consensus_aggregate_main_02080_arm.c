@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetSceneIfScriptReady main_0204e800_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ResetAndConfigureSceneEntrySprites main_0204eacc_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define IsMenuStateIdle target_02034e88
+#define SetSceneDirtyFlag target_020022b0
+#define ResetScriptSceneState target_02046dc0
+#define ConfigureSceneEntrySprites target_0204eee8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,22 +47,22 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_021cc990;
-s32 target_02034e88(void *);
-void target_020022b0(void *);
-void target_02046dc0(void *);
-void target_0204eee8(void *, s32, u32, u32);
+s32 IsMenuStateIdle(void *);
+void SetSceneDirtyFlag(void *);
+void ResetScriptSceneState(void *);
+void ConfigureSceneEntrySprites(void *, s32, u32, u32);
 
-void main_0204e800_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
-    if (target_02034e88(&target_021cc990) == 0) {
+void ResetSceneIfScriptReady(void *arg0) {
+    if (IsMenuStateIdle(&target_021cc990) == 0) {
         return;
     }
-    target_02046dc0(arg0 + 0xBD50);
-    target_020022b0(M2C_FIELD(arg0, void **, 0x10));
+    ResetScriptSceneState(arg0 + 0xBD50);
+    SetSceneDirtyFlag(M2C_FIELD(arg0, void **, 0x10));
     M2C_FIELD(arg0, Copy2 *, 0x94) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }
 
-void main_0204eacc_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0, void *arg1) {
+void ResetAndConfigureSceneEntrySprites(void *arg0, void *arg1) {
     M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    target_0204eee8(arg0, (s32) M2C_FIELD(arg1, u8 *, 0xBC), 0U, 1U);
+    ConfigureSceneEntrySprites(arg0, (s32) M2C_FIELD(arg1, u8 *, 0xBC), 0U, 1U);
 }
 

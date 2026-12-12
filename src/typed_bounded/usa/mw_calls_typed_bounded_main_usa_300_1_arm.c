@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyLinkPoolElement main_0201aa3c_usa_typed_bounded
+#define GetPoolElement target_0201aa14
+#define MemCopyWrapper target_0201856c
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,11 +51,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0201aa14();
-extern void target_0201856c();
-extern void target_020956d8();
+extern int GetPoolElement();
+extern void MemCopyWrapper();
+extern void MemCopyAsm();
 
-int  main_0201aa3c_usa_typed_bounded(void *a1, char a2, int a3, unsigned int a4)
+int  CopyLinkPoolElement(void *a1, char a2, int a3, unsigned int a4)
 {
   int v9; 
   unsigned int v10; 
@@ -60,10 +66,10 @@ int  main_0201aa3c_usa_typed_bounded(void *a1, char a2, int a3, unsigned int a4)
   v9 = *((u32 *)a1 + 8);
   if ( v9 == *((u32 *)a1 + 9) )
     return 0;
-  v10 = target_0201aa14(a1, *((u32 *)a1 + 8));
+  v10 = GetPoolElement(a1, *((u32 *)a1 + 8));
   if ( a4 > *((u32 *)a1 + 7) )
-    target_0201856c(2228);
-  target_020956d8((void *)a3, v10, a4);
+    MemCopyWrapper(2228);
+  MemCopyAsm((void *)a3, v10, a4);
   *(u8 *)(*((u32 *)a1 + 4) + v9) = a2;
   *(u32 *)(*((u32 *)a1 + 5) + 4 * v9) = a4;
   if ( *((u32 *)a1 + 9) >= *((u32 *)a1 + 6) )

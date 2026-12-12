@@ -1,4 +1,51 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleLidStateChange main_02026b84_usa_field_widths
+#define RetryCardOperation target_020076b4
+#define FsSyncCall_ba88 target_0209bb10
+#define PM_GetBackLight target_0209bc84
+#define PM_SetLCDPower target_0209c234
+#define ForwardLidCall_02006238 target_02006238
+#define DisableDisplayCaptureMode target_0208fd44
+#define ReadMicSamples target_02017914
+#define GetPendingByteCount target_02018be8
+#define GetPoolElement target_0201aa14
+#define GetNetworkStatusFlags target_020249b4
+#define IsObjectSlotUsed target_02030964
+#define AllocNextFreeSlot target_0208dce0
+#define IsIdle target_0208dea0
+#define AllocLowestFreeLockId target_02092c0c
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define FS_OpenFile target_02098d78
+#define FileResetSeekState target_02098dc0
+#define GetObjectAnimationByte target_02030fec
+#define UpdateAttachedObjectPositions target_01ffd420
+#define PlaceMicrogameObjectInRegion target_01ffd5a8
+#define DrawMicrogameObjectFrame target_01ffdbdc
+#define AllocWithFlags target_02002730
+#define FreeHeapLocked target_0200274c
+#define ReadCardHeaderMemoryInfo target_02003110
+#define ApplySpriteOnce target_02005bbc
+#define AcquireDeviceLock target_02007780
+#define DetectPitch target_02017ba8
+#define AdvanceSampleRingBuffer target_02017e8c
+#define ReleaseChannelSlotByPointer target_02019b7c
+#define ReleaseAllChannelSlots target_02019bd4
+#define ResetChannelSlots target_0201a040
+#define FreeChannelBuffers_0201a950 target_0201a950
+#define FreeChannelBuffers_0201ac50 target_0201ac50
+#define CallChannelFreeCallback target_0201e2ac
+#define MemClearWrapper target_02020b8c
+#define ActivateButtonAndPlaySound target_02037bd4
+#define NNS_SndHeapLoadState target_0208dd2c
+#define UnlockCartridge target_02092b9c
+#define ClearQuad_02093bcc target_02093bcc
+#define MemFill32 target_02095568
+#define MemFill32_0209561c target_0209561c
+#define InitFileHandle target_02098a98
+#define ClampInt_021e4664 target_021e4664
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,63 +103,63 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_020076b4();
-extern s32 target_02017914();
-extern s32 target_02018be8();
-extern s32 target_0201aa14();
-extern s32 target_020249b4();
-extern s32 target_02030964();
-extern s32 target_0208dce0();
-extern s32 target_0208dea0();
-extern s32 target_02092c0c();
-extern s32 target_02094b6c();
-extern s32 target_02094b80();
-extern s32 target_02098d78();
-extern s32 target_02098dc0();
-extern s32 target_0209bb10();
-extern s32 target_0209bc84();
-extern s32 target_0209c234();
+extern s32 RetryCardOperation();
+extern s32 ReadMicSamples();
+extern s32 GetPendingByteCount();
+extern s32 GetPoolElement();
+extern s32 GetNetworkStatusFlags();
+extern s32 IsObjectSlotUsed();
+extern s32 AllocNextFreeSlot();
+extern s32 IsIdle();
+extern s32 AllocLowestFreeLockId();
+extern s32 DisableIrq();
+extern s32 SetIrqDisableBit();
+extern s32 FS_OpenFile();
+extern s32 FileResetSeekState();
+extern s32 FsSyncCall_ba88();
+extern s32 PM_GetBackLight();
+extern s32 PM_SetLCDPower();
 extern s32 target_020a1f60();
 extern s32 target_020a2450();
 extern s32 target_020b3d50();
 extern s32 target_02244e78();
 extern u32 target_020a1ee0();
-extern u8 target_02030fec();
+extern u8 GetObjectAnimationByte();
 extern u8 target_020ca010[];
 extern u8 target_0219f920[];
 extern u8 target_021a2b34[];
 extern u8 target_0224f604[];
 extern u8 target_022557c0[];
 extern u8 target_04001000[];
-extern void target_01ffd420();
-extern void target_01ffd5a8();
-extern void target_01ffdbdc();
-extern void target_02002730();
-extern void target_0200274c();
-extern void target_02003110();
-extern void target_02005bbc();
-extern void target_02006238();
-extern void target_02007780();
-extern void target_02017ba8();
-extern void target_02017e8c();
-extern void target_02019b7c();
-extern void target_02019bd4();
-extern void target_0201a040();
-extern void target_0201a950();
-extern void target_0201ac50();
-extern void target_0201e2ac();
-extern void target_02020b8c();
-extern void target_02037bd4();
-extern void target_0208dd2c();
-extern void target_0208fd44();
-extern void target_02092b9c();
-extern void target_02093bcc();
-extern void target_02095568();
-extern void target_0209561c();
-extern void target_02098a98();
-extern void target_021e4664();
+extern void UpdateAttachedObjectPositions();
+extern void PlaceMicrogameObjectInRegion();
+extern void DrawMicrogameObjectFrame();
+extern void AllocWithFlags();
+extern void FreeHeapLocked();
+extern void ReadCardHeaderMemoryInfo();
+extern void ApplySpriteOnce();
+extern void ForwardLidCall_02006238();
+extern void AcquireDeviceLock();
+extern void DetectPitch();
+extern void AdvanceSampleRingBuffer();
+extern void ReleaseChannelSlotByPointer();
+extern void ReleaseAllChannelSlots();
+extern void ResetChannelSlots();
+extern void FreeChannelBuffers_0201a950();
+extern void FreeChannelBuffers_0201ac50();
+extern void CallChannelFreeCallback();
+extern void MemClearWrapper();
+extern void ActivateButtonAndPlaySound();
+extern void NNS_SndHeapLoadState();
+extern void DisableDisplayCaptureMode();
+extern void UnlockCartridge();
+extern void ClearQuad_02093bcc();
+extern void MemFill32();
+extern void MemFill32_0209561c();
+extern void InitFileHandle();
+extern void ClampInt_021e4664();
 
-int main_02026b84_usa_field_widths(int arg0)
+int HandleLidStateChange(int arg0)
 
 {
   int iVar1;
@@ -120,24 +167,24 @@ int main_02026b84_usa_field_widths(int arg0)
   int iStack_10;
   int iStack_c;
   
-  target_020076b4((undefined *)((u32)target_0219f920));
+  RetryCardOperation((undefined *)((u32)target_0219f920));
   if (((u32)*(u8 *)(arg0 + 5) << 25) >> 31 != 0) {
-    target_02006238(((u32)target_020ca010),1);
+    ForwardLidCall_02006238(((u32)target_020ca010),1);
   }
-  iVar1 = target_0209bc84((int)&iStack_c,(int)&iStack_10);
+  iVar1 = PM_GetBackLight((int)&iStack_c,(int)&iStack_10);
   if (iVar1 == 0) {
     *(u8 *)(arg0 + 6) = iStack_c == 1;
     *(u8 *)(arg0 + 7) = iStack_10 == 1;
-    target_0209bb10(2,0);
+    FsSyncCall_ba88(2,0);
   }
   else {
     *(undefined1 *)(arg0 + 6) = 0;
     *(undefined1 *)(arg0 + 7) = 0;
   }
-  target_0208fd44();
+  DisableDisplayCaptureMode();
   (*(u32 *)target_04001000) = (*(u32 *)target_04001000) & 0xfffeffff;
   if (((u32)*(u8 *)(arg0 + 5) << 28) >> 31 != 0) {
-    target_0209c234(0);
+    PM_SetLCDPower(0);
     *(byte *)(arg0 + 5) = *(byte *)(arg0 + 5) | 0x10;
   }
   *(undefined1 *)(arg0 + 4) = 1;

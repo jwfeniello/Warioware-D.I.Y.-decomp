@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CompareTrackPhrase ov018_021ebf30_usa_CompareTrackPhrase
+/* NAMES END */
 typedef unsigned char u8;
 struct Bar {
   signed char tracks[8][32];
@@ -12,7 +15,7 @@ extern u8 *target_021a2c50;
 extern int target_021a2bac;
 }
 
-extern "C" int ov018_021ebf30_usa_CompareTrackPhrase(Song *s, int track,
+extern "C" int CompareTrackPhrase(Song *s, int track,
                                                      int first) {
   if (track != 4) {
     int lo = first ? 0 : 16, hi = first ? 16 : 32;

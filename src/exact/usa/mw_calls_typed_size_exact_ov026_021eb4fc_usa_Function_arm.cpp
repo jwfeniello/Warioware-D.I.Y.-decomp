@@ -1,16 +1,26 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSceneSpriteForTransferValue ov026_021eb4fc_usa_Function
+#define SetAnimationIfChanged target_0200aa6c
+#define SetAnimationTotalDuration target_0200ac00
+#define SetControlVisibility target_0200ea20
+#define SetSceneSpriteFromTransferValue target_021ec804
+#define SelectTimedEntry target_021ebc74
+#define SetSceneBackground target_021ec000
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
 extern "C" {
-void target_021ec804(u8 *);
-s32 target_021ebc74(u8 *, s32, void *, s32, s32);
-void target_021ec000(u8 *, s32);
-void target_0200aa6c(void *, s32);
-void target_0200ac00(void *);
-void target_0200ea20(void *, s32);
-int target_020b3f68(int, int);
+void SetSceneSpriteFromTransferValue(u8 *);
+s32 SelectTimedEntry(u8 *, s32, void *, s32, s32);
+void SetSceneBackground(u8 *, s32);
+void SetAnimationIfChanged(void *, s32);
+void SetAnimationTotalDuration(void *);
+void SetControlVisibility(void *, s32);
+int _s32_div_f(int, int);
 extern s16 target_021ec97c[];
 extern s16 target_021ec9dc[];
 extern s16 target_021eca0c[];
@@ -28,44 +38,44 @@ struct Slot { u8 head[0xc8]; u8 tail[0x170 - 0xc8]; };
 #define IDX (*(s32 *)(p + 0x43e54))
 #define AT(o) ((void *)(p + (o)))
 
-extern "C" s32 ov026_021eb4fc_usa_Function(u8 *p, s32 t)
+extern "C" s32 SetSceneSpriteForTransferValue(u8 *p, s32 t)
 {
     s32 f;
     s32 i; s32 n; s32 j;
-    target_021ec804(p);
+    SetSceneSpriteFromTransferValue(p);
     f = t >> 12;
-    target_021ec000(p, target_021ebc74(p, f, target_021ecbac, 0xf, 0xc));
+    SetSceneBackground(p, SelectTimedEntry(p, f, target_021ecbac, 0xf, 0xc));
     if (f >= 0x78) {
-        target_0200aa6c(AT(0x430bc), target_021ec97c[IDX]);
+        SetAnimationIfChanged(AT(0x430bc), target_021ec97c[IDX]);
         for (i = 0; i < target_021a2c44; i++)
-            target_0200aa6c(SLOTS[i].tail, (s16)(target_021ec9dc[IDX] + 1));
+            SetAnimationIfChanged(SLOTS[i].tail, (s16)(target_021ec9dc[IDX] + 1));
         if (*(s32 *)(p + 0x43e58) != -1)
-            target_0200ea20(AT(0x43b74), 1);
-        target_0200aa6c(AT(0x437ec), (s16)(target_021eca0c[IDX] + 1));
-        target_0200aa6c(AT(0x4395c), (s16)(target_021eca0c[IDX] + 1));
-        target_0200aa6c(AT(0x4350c), target_021ec94c[IDX]);
-        target_0200aa6c(AT(0x4367c), target_021eca18[IDX]);
+            SetControlVisibility(AT(0x43b74), 1);
+        SetAnimationIfChanged(AT(0x437ec), (s16)(target_021eca0c[IDX] + 1));
+        SetAnimationIfChanged(AT(0x4395c), (s16)(target_021eca0c[IDX] + 1));
+        SetAnimationIfChanged(AT(0x4350c), target_021ec94c[IDX]);
+        SetAnimationIfChanged(AT(0x4367c), target_021eca18[IDX]);
     } else if (f >= 0x23) {
-        target_0200aa6c(AT(0x430bc), target_021ec9b8[IDX]);
-        target_0200aa6c(AT(0x437ec), (s16)(target_021eca0c[IDX] + 2));
-        target_0200aa6c(AT(0x4395c), (s16)(target_021eca0c[IDX] + 2));
-        target_0200aa6c(AT(0x4350c), target_021ec964[IDX]);
-        target_0200aa6c(AT(0x4367c), target_021eca3c[IDX]);
-        n = target_020b3f68(f - 0x23, 10) + 1;
+        SetAnimationIfChanged(AT(0x430bc), target_021ec9b8[IDX]);
+        SetAnimationIfChanged(AT(0x437ec), (s16)(target_021eca0c[IDX] + 2));
+        SetAnimationIfChanged(AT(0x4395c), (s16)(target_021eca0c[IDX] + 2));
+        SetAnimationIfChanged(AT(0x4350c), target_021ec964[IDX]);
+        SetAnimationIfChanged(AT(0x4367c), target_021eca3c[IDX]);
+        n = _s32_div_f(f - 0x23, 10) + 1;
         if (n > target_021a2c44)
             n = target_021a2c44;
         for (j = 0; j < n; j++) {
             Slot *q = &SLOTS[j];
-            target_0200aa6c(q->tail, (s16)(target_021ec9dc[IDX] + 3));
+            SetAnimationIfChanged(q->tail, (s16)(target_021ec9dc[IDX] + 3));
             if (p[0x43e66] != 0)
-                target_0200ea20(q, 1);
+                SetControlVisibility(q, 1);
         }
     } else {
-        target_0200ac00(AT(0x430bc));
-        target_0200ac00(AT(0x437ec));
-        target_0200ac00(AT(0x4395c));
-        target_0200ac00(AT(0x4350c));
-        target_0200ac00(AT(0x4367c));
+        SetAnimationTotalDuration(AT(0x430bc));
+        SetAnimationTotalDuration(AT(0x437ec));
+        SetAnimationTotalDuration(AT(0x4395c));
+        SetAnimationTotalDuration(AT(0x4350c));
+        SetAnimationTotalDuration(AT(0x4367c));
     }
     return f >= 0xf0;
 }

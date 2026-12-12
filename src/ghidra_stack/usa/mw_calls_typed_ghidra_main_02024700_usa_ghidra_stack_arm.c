@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MarkSlotPending main_02024700_usa_ghidra_stack
+#define MemClearWrapper target_02020b8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,15 +60,15 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void target_02020b8c();
+extern void MemClearWrapper();
 
-void main_02024700_usa_ghidra_stack(undefined *arg0, int slot_1)
+void MarkSlotPending(undefined *arg0, int slot_1)
 
 {
 
   
   if (slot_1 == 0) {
-    target_02020b8c(0x16ef);
+    MemClearWrapper(0x16ef);
   }
   *(undefined1 *)(slot_1 + 2) = 1;
   *(undefined1 *)(slot_1 + 3) = 1;

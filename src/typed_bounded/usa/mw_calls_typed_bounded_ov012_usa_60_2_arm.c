@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawCreatorNameText ov012_021e7594_usa_typed_bounded
+#define DrawSpriteText_0203779c target_0203779c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -47,14 +51,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern u8 target_021a0a38[];
 extern u8 target_021cad24[];
-extern void target_0203779c();
+extern void DrawSpriteText_0203779c();
 
-void  ov012_021e7594_usa_typed_bounded(void *a1)
+void  DrawCreatorNameText(void *a1)
 {
   int v1; 
 
   v1 = (*(u32 *)(target_021cad24 + 0xb2c));
   *(u8 *)((*(u32 *)(target_021cad24 + 0xb2c)) + 52) = 0;
-  target_0203779c((char *)a1 + 97948, (char *)(v1 + 28), ((void *)target_021a0a38), 18, 2, 3);
+  DrawSpriteText_0203779c((char *)a1 + 97948, (char *)(v1 + 28), ((void *)target_021a0a38), 18, 2, 3);
 }
 

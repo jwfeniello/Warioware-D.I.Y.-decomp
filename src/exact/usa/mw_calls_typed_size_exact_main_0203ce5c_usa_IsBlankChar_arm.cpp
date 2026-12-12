@@ -1,7 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsBlankChar main_0203ce5c_usa_IsBlankChar
+/* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
 
-extern "C" s32 main_0203ce5c_usa_IsBlankChar(void *obj, u8 *c)
+extern "C" s32 IsBlankChar(void *obj, u8 *c)
 {
     if (c[0] == 0 && c[1] == 0 && c[2] == 0) {
         return 1;

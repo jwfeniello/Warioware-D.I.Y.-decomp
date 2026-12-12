@@ -1,32 +1,41 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitializeSongGenerator ov018_021f7b48_usa_InitializeSongGenerator
+#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructWidgetList_02011758 target_02011758
+#define DestructWidget_02012898 target_02012898
+#define ConstructArrayElements target_020b5f70
+#define ConstructMenuControlBase target_0200fe84
+#define ConstructSceneControlBase target_02008c18
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern u8 target_0220c528[];
-void target_0200fe84(u8 *), target_02008c18(u8 *), target_0200feb4(u8 *),
-    target_02011758(u8 *), target_02012898(u8 *);
-void target_020b5f70(void *, int, int, void (*)(u8 *), void (*)(u8 *));
+void ConstructMenuControlBase(u8 *), ConstructSceneControlBase(u8 *), ConstructMenuControlBaseB(u8 *),
+    ConstructWidgetList_02011758(u8 *), DestructWidget_02012898(u8 *);
+void ConstructArrayElements(void *, int, int, void (*)(u8 *), void (*)(u8 *));
 }
 #define I(o) (*(int *)(s + (o)))
 #define S(o) (*(short *)(s + (o)))
 
-extern "C" u8 *ov018_021f7b48_usa_InitializeSongGenerator(u8 *s) {
+extern "C" u8 *InitializeSongGenerator(u8 *s) {
   int j;
   int k;
-  target_0200fe84(s);
+  ConstructMenuControlBase(s);
   *(u8 **)s = target_0220c528;
-  target_02008c18(s + 0xec);
-  target_0200feb4(s + 0x104);
-  target_0200feb4(s + 476);
-  target_020b5f70(s + 692, 5, 368, target_02011758, target_02012898);
-  target_0200feb4(s + 2532);
-  target_020b5f70(s + 2748, 6, 368, target_02011758, target_02012898);
-  target_0200feb4(s + 4956);
-  target_020b5f70(s + 5172, 9, 368, target_02011758, target_02012898);
-  target_0200feb4(s + 8484);
-  target_020b5f70(s + 8700, 3, 368, target_02011758, target_02012898);
-  target_0200feb4(s + 9804);
-  target_020b5f70(s + 10020, 3, 368, target_02011758, target_02012898);
-  target_0200feb4(s + 11124);
-  target_020b5f70(s + 11340, 6, 368, target_02011758, target_02012898);
+  ConstructSceneControlBase(s + 0xec);
+  ConstructMenuControlBaseB(s + 0x104);
+  ConstructMenuControlBaseB(s + 476);
+  ConstructArrayElements(s + 692, 5, 368, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(s + 2532);
+  ConstructArrayElements(s + 2748, 6, 368, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(s + 4956);
+  ConstructArrayElements(s + 5172, 9, 368, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(s + 8484);
+  ConstructArrayElements(s + 8700, 3, 368, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(s + 9804);
+  ConstructArrayElements(s + 10020, 3, 368, ConstructWidgetList_02011758, DestructWidget_02012898);
+  ConstructMenuControlBaseB(s + 11124);
+  ConstructArrayElements(s + 11340, 6, 368, ConstructWidgetList_02011758, DestructWidget_02012898);
   I(0xd8) = 0;
   I(0xdc) = 0;
   S(0xe0) = 0;

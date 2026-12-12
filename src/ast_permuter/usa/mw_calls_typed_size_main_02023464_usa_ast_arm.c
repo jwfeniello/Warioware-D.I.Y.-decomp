@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CommitQueuedStateTransitions main_02023464_usa_ast
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 
-void main_02023464_usa_ast(u8 *arg0)
+void CommitQueuedStateTransitions(u8 *arg0)
 {
   s32 temp_r1;
   s32 var_r3;

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleResourceChunk1A main_0200b8a0_usa_lines
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 
-void main_0200b8a0_usa_lines(s32 arg0, void *arg1) {
+void HandleResourceChunk1A(s32 arg0, void *arg1) {
     u16 temp_r0_3;
     u8 temp_r0;
     u8 temp_r0_2;

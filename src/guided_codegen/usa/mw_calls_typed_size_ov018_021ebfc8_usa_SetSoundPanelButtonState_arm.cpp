@@ -1,7 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSoundPanelButtonState ov018_021ebfc8_usa_SetSoundPanelButtonState
+#define SetEntryAnimation target_02011960
+/* NAMES END */
 typedef unsigned char u8;
-extern "C" void target_02011960(void *, int, int);
+extern "C" void SetEntryAnimation(void *, int, int);
 
-extern "C" void ov018_021ebfc8_usa_SetSoundPanelButtonState(u8 *s, int value) {
+extern "C" void SetSoundPanelButtonState(u8 *s, int value) {
   s[0x2b778] = value;
-  target_02011960(s + 0x32bc, s[0x2b778], 0);
+  SetEntryAnimation(s + 0x32bc, s[0x2b778], 0);
 }

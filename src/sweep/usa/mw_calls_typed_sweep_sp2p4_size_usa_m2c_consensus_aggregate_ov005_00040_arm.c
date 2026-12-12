@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartTransferPromptOption0 ov005_021e4ed4_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define StartTransferTransitionMode1 ov005_021e4f30_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define StartTransferTransitionMode2 ov005_021e4f84_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define HandleTransferChannelRefresh target_021e4e54
+#define QueueTransferRecordBuffers target_022024a8
+#define SetTransferChannelByte target_0220137c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,28 +46,28 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_02205fa0;
-s32 target_021e4e54(void *);
-s32 target_0220137c(void *);
-void target_022024a8(void *, s32, s32, s32, u8);
+s32 HandleTransferChannelRefresh(void *);
+s32 SetTransferChannelByte(void *);
+void QueueTransferRecordBuffers(void *, s32, s32, s32, u8);
 
-void ov005_021e4ed4_usa_m2c_consensus_sweep_sp2p4_aggregate_s(void *arg0) {
-    if (target_021e4e54(arg0) == 0) {
-        target_0220137c(arg0);
-        target_022024a8(arg0, 0, 1, 1, 1U);
+void StartTransferPromptOption0(void *arg0) {
+    if (HandleTransferChannelRefresh(arg0) == 0) {
+        SetTransferChannelByte(arg0);
+        QueueTransferRecordBuffers(arg0, 0, 1, 1, 1U);
         M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x168);
     }
 }
 
-void ov005_021e4f30_usa_m2c_consensus_sweep_sp2p4_aggregate_s(void *arg0) {
-    if (target_021e4e54(arg0) == 0) {
-        target_022024a8(arg0, 1, 1, 1, 1U);
+void StartTransferTransitionMode1(void *arg0) {
+    if (HandleTransferChannelRefresh(arg0) == 0) {
+        QueueTransferRecordBuffers(arg0, 1, 1, 1, 1U);
         M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x160);
     }
 }
 
-void ov005_021e4f84_usa_m2c_consensus_sweep_sp2p4_aggregate_s(void *arg0) {
-    if (target_021e4e54(arg0) == 0) {
-        target_022024a8(arg0, 2, 1, 1, 1U);
+void StartTransferTransitionMode2(void *arg0) {
+    if (HandleTransferChannelRefresh(arg0) == 0) {
+        QueueTransferRecordBuffers(arg0, 2, 1, 1, 1U);
         M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x158);
     }
 }

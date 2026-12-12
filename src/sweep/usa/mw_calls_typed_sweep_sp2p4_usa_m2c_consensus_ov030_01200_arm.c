@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +32,7 @@ extern M2C_UNK target_0225577c;
 s32 target_0220c66c(void);
 s32 target_02214f1c(void);
 void * target_0223cddc(void);
-void target_020956d8(void *, u32, u32);
+void MemCopyAsm(void *, u32, u32);
 void target_02229564(void);
 void target_0222de28(M2C_UNK *);
 void target_0222de38(s32, s32);
@@ -45,8 +48,8 @@ void ov030_0223a648_usa_m2c_consensus_sweep_sp2p4_byte(void) {
     if ((M2C_FIELD(&target_0225577c, s32 *, 4) != 0) && (target_0220c66c() == 0)) {
         return;
     }
-    target_020956d8((void *) target_02214f1c(), (u32) (((void *)temp_r4) + 0xF0), 0xEU);
-    target_020956d8((void *) target_02214f1c(), (u32) (((void *)temp_r4) + 0x1F0), 0xEU);
+    MemCopyAsm((void *) target_02214f1c(), (u32) (((void *)temp_r4) + 0xF0), 0xEU);
+    MemCopyAsm((void *) target_02214f1c(), (u32) (((void *)temp_r4) + 0x1F0), 0xEU);
     target_02229564();
     target_0224312c(0);
     target_02243524(0, 0x15);

@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PreviewInstrumentKeyNote ov018_021df4f4_usa_PreviewPatternKeyboardNote_v0
+#define SetEntryAnimation target_02011960
+#define PlayInstrumentPatternPreview target_021de4fc
+#define UpdateMusicTrackPanAndPitch_021de614 target_021de614
+/* NAMES END */
 typedef unsigned char u8;
 class Rtti_020c0544 { public: virtual ~Rtti_020c0544(); };
 class Rtti_020c0588 { public: virtual ~Rtti_020c0588(); };
@@ -23,15 +29,15 @@ struct Scene {
     int timer;
 };
 extern "C" {
-void target_02011960(Rtti_020c0588 *, int, int);
-void target_021de4fc(u8 *, int, int, int, int, Slot *, int, int, int);
-void target_021de614(u8 *, int, int, int, Slot *, int, int);
+void SetEntryAnimation(Rtti_020c0588 *, int, int);
+void PlayInstrumentPatternPreview(u8 *, int, int, int, int, Slot *, int, int, int);
+void UpdateMusicTrackPanAndPitch_021de614(u8 *, int, int, int, Slot *, int, int);
 }
 
-extern "C" void ov018_021df4f4_usa_PreviewPatternKeyboardNote_v0(Scene *s, Rtti_020c0544 *keyObj)
+extern "C" void PreviewInstrumentKeyNote(Scene *s, Rtti_020c0544 *keyObj)
 {
     Key *key = (Key *)keyObj;
-    target_02011960(dynamic_cast<Rtti_020c0588 *>(keyObj), 0, 1);
+    SetEntryAnimation(dynamic_cast<Rtti_020c0588 *>(keyObj), 0, 1);
     int track = s->track;
     if (track != 4) {
         for (int i = 30; i <= 34; ++i) {
@@ -40,9 +46,9 @@ extern "C" void ov018_021df4f4_usa_PreviewPatternKeyboardNote_v0(Scene *s, Rtti_
                 return;
         }
         track = s->track;
-        target_021de4fc(s->ctx, s->arg, track, 6, key->note, &s->slots[track], 16, 1, 0);
+        PlayInstrumentPatternPreview(s->ctx, s->arg, track, 6, key->note, &s->slots[track], 16, 1, 0);
     } else {
-        target_021de614(s->ctx, s->arg, 6, key->note, &s->slots[track], 16, 1);
+        UpdateMusicTrackPanAndPitch_021de614(s->ctx, s->arg, 6, key->note, &s->slots[track], 16, 1);
     }
     s->timer = 16;
 }

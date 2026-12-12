@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define strcpy target_020ab428
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -34,7 +37,7 @@ typedef s64 M2C_UNK64;
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern void target_02077b48();
-extern void target_020ab428();
+extern void strcpy();
 
 void  main_02077d74_usa_typed(void *a1)
 {
@@ -71,8 +74,8 @@ void  main_02077f54_usa_typed(void *a1)
 
 void  main_02076540_usa_typed(void *a1, int a2, int a3, int a4)
 {
-  target_020ab428((int)a1 + 4, a2);
-  target_020ab428((int)a1 + 24, a4);
+  strcpy((int)a1 + 4, a2);
+  strcpy((int)a1 + 24, a4);
   *((u32 *)a1 + 5) = a3;
   *(u32 *)a1 = 1;
 }

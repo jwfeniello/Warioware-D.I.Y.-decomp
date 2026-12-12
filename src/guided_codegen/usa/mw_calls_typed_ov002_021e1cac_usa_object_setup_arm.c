@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowMenuNotificationAndSetPos ov002_021e1cac_usa_object_setup
+#define ShowPendingMenuNotification target_021e77a8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,6 +36,6 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 struct Point {s32 x,y;};
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base)+(offset)))
-extern struct Point target_020bfc00;extern int target_021ef7c0;extern void target_021e77a8();
+extern struct Point target_020bfc00;extern int target_021ef7c0;extern void ShowPendingMenuNotification();
 
-void ov002_021e1cac_usa_object_setup(void *actor,void *p){struct Point point;target_021e77a8(actor);*(struct Point*)((u8*)p+180)=target_020bfc00;point.x=M2C_FIELD(&target_021ef7c0,s32 *,1048);point.y=M2C_FIELD(&target_021ef7c0,s32 *,1052)-112;*(struct Point*)((u8*)p+92)=point;}
+void ShowMenuNotificationAndSetPos(void *actor,void *p){struct Point point;ShowPendingMenuNotification(actor);*(struct Point*)((u8*)p+180)=target_020bfc00;point.x=M2C_FIELD(&target_021ef7c0,s32 *,1048);point.y=M2C_FIELD(&target_021ef7c0,s32 *,1052)-112;*(struct Point*)((u8*)p+92)=point;}

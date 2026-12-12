@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetGraphicsCanvasForAssetType ov017_021e4ff0_usa_event_modes
+#define InitPreviewDescriptor target_02016854
+#define SetupGraphicsCanvasView target_021e495c
+#define GetSpriteTileNumber target_0200aa84
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,11 +39,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern s32 target_021a2bc0;
 extern s32 target_021a2c84;
 extern u32 target_021a2c94;
-s32 target_0200aa84(void *);
-void target_02016854(void *, void *, s32, u16);
-void target_021e495c(void *, s32, u32, u32, s32, s32, s32, s32);
+s32 GetSpriteTileNumber(void *);
+void InitPreviewDescriptor(void *, void *, s32, u16);
+void SetupGraphicsCanvasView(void *, s32, u32, u32, s32, s32, s32, s32);
 
-void ov017_021e4ff0_usa_event_modes(void *arg0, s32 arg1, s32 arg2) {
+void ResetGraphicsCanvasForAssetType(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_r7;
     s32 temp_r7_2;
     s32 temp_r7_4;
@@ -49,15 +55,15 @@ void ov017_021e4ff0_usa_event_modes(void *arg0, s32 arg1, s32 arg2) {
 
     if (M2C_FIELD(arg0, u8 *, 0x1CD9C) != 0) {
         temp_r7 = arg1 * 0xC;
-        target_02016854(arg0 + 0x1CDD4 + temp_r7, arg0 + 0x1D240 + (arg1 << 7), 0x17, 2);
-        target_02016854(arg0 + 0x1CE04 + temp_r7, arg0 + 0x1D440 + (arg1 << 7), 0x27, 2);
+        InitPreviewDescriptor(arg0 + 0x1CDD4 + temp_r7, arg0 + 0x1D240 + (arg1 << 7), 0x17, 2);
+        InitPreviewDescriptor(arg0 + 0x1CE04 + temp_r7, arg0 + 0x1D440 + (arg1 << 7), 0x27, 2);
         if (M2C_FIELD(arg0, u8 *, 0x1CD9D) == 0) {
             M2C_FIELD(arg0, s32 *, 0x1DD84) = 8;
             M2C_FIELD(arg0, s32 *, 0x1DD4C) = 8;
             M2C_FIELD(arg0, s32 *, 0x1DD50) = 8;
             M2C_FIELD(arg0, s32 *, 0x1DDDC) = 0x80;
             M2C_FIELD(arg0, s32 *, 0x1DDE0) = 0x80;
-            target_021e495c(arg0, arg1, 0x10U, 0x10U, 0x10, 0x10, 8, arg2);
+            SetupGraphicsCanvasView(arg0, arg1, 0x10U, 0x10U, 0x10, 0x10, 8, arg2);
             return;
         }
         M2C_FIELD(arg0, s32 *, 0x1DD84) = 2;
@@ -65,26 +71,26 @@ void ov017_021e4ff0_usa_event_modes(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x1DD50) = 0x20;
         M2C_FIELD(arg0, s32 *, 0x1DDDC) = 0x80;
         M2C_FIELD(arg0, s32 *, 0x1DDE0) = 0x80;
-        target_021e495c(arg0, arg1, 0x40U, 0x40U, 0x40, 0x40, 2, arg2);
+        SetupGraphicsCanvasView(arg0, arg1, 0x40U, 0x40U, 0x40, 0x40, 2, arg2);
         return;
     }
     switch (target_021a2c94) {
     case 0:
     case 2:
         temp_r7_2 = arg1 * 0xC;
-        target_02016854(arg0 + 0x1CDD4 + temp_r7_2, arg0 + 0x1D240 + (arg1 << 7), 0x17, 2);
-        target_02016854(arg0 + 0x1CE04 + temp_r7_2, arg0 + 0x1D440 + (arg1 << 7), 0x27, 2);
+        InitPreviewDescriptor(arg0 + 0x1CDD4 + temp_r7_2, arg0 + 0x1D240 + (arg1 << 7), 0x17, 2);
+        InitPreviewDescriptor(arg0 + 0x1CE04 + temp_r7_2, arg0 + 0x1D440 + (arg1 << 7), 0x27, 2);
         M2C_FIELD(arg0, s32 *, 0x1DD44) = 0;
         M2C_FIELD(arg0, s32 *, 0x1DD48) = 0;
         M2C_FIELD(arg0, s32 *, 0x1DDDC) = 0xC0;
         M2C_FIELD(arg0, s32 *, 0x1DDE0) = 0x80;
-        target_021e495c(arg0, arg1, 0xC0U, 0x80U, 0xC0, 0x80, 1, arg2);
+        SetupGraphicsCanvasView(arg0, arg1, 0xC0U, 0x80U, 0xC0, 0x80, 1, arg2);
         break;
     case 1:
         temp_r8 = arg1 * 0xC;
-        temp_r7_3 = (u16) target_0200aa84((arg1 * 0x170) + (s32) (arg0 + 0xF918) + 0xC8);
-        target_02016854(arg0 + 0x1CDD4 + temp_r8, arg0 + 0x1D240 + (arg1 << 7), 0x17, 2);
-        target_02016854(arg0 + 0x1CE04 + temp_r8, arg0 + 0x1D440 + (arg1 << 7), 0x28, temp_r7_3);
+        temp_r7_3 = (u16) GetSpriteTileNumber((arg1 * 0x170) + (s32) (arg0 + 0xF918) + 0xC8);
+        InitPreviewDescriptor(arg0 + 0x1CDD4 + temp_r8, arg0 + 0x1D240 + (arg1 << 7), 0x17, 2);
+        InitPreviewDescriptor(arg0 + 0x1CE04 + temp_r8, arg0 + 0x1D440 + (arg1 << 7), 0x28, temp_r7_3);
         M2C_FIELD(arg0, s32 *, 0x1DD44) = -0x20;
         M2C_FIELD(arg0, s32 *, 0x1DD48) = 0;
         M2C_FIELD(arg0, s32 *, 0x1DDDC) = 0x80;
@@ -92,16 +98,16 @@ void ov017_021e4ff0_usa_event_modes(void *arg0, s32 arg1, s32 arg2) {
         temp_r0 = M2C_FIELD(arg0, u32 *, 0x1CD90);
         switch (temp_r0) {
         case 0:
-            target_021e495c(arg0, arg1, 0x40U, 0x40U, 0x10, 0x10, 8, arg2);
+            SetupGraphicsCanvasView(arg0, arg1, 0x40U, 0x40U, 0x10, 0x10, 8, arg2);
             return;
         case 1:
-            target_021e495c(arg0, arg1, 0x40U, 0x40U, 0x20, 0x20, 4, arg2);
+            SetupGraphicsCanvasView(arg0, arg1, 0x40U, 0x40U, 0x20, 0x20, 4, arg2);
             return;
         case 2:
-            target_021e495c(arg0, arg1, 0x40U, 0x40U, 0x30, 0x30, 2, arg2);
+            SetupGraphicsCanvasView(arg0, arg1, 0x40U, 0x40U, 0x30, 0x30, 2, arg2);
             return;
         case 3:
-            target_021e495c(arg0, arg1, 0x40U, 0x40U, 0x40, 0x40, 2, arg2);
+            SetupGraphicsCanvasView(arg0, arg1, 0x40U, 0x40U, 0x40, 0x40, 2, arg2);
             return;
         default: break;
         }
@@ -110,15 +116,15 @@ void ov017_021e4ff0_usa_event_modes(void *arg0, s32 arg1, s32 arg2) {
     case 4:
     case 5:
         temp_r7_4 = arg1 * 0xC;
-        target_02016854(arg0 + 0x1CDD4 + temp_r7_4, arg0 + 0x1D240 + (arg1 << 7), 0x17, 2);
-        target_02016854(arg0 + 0x1CE04 + temp_r7_4, arg0 + 0x1D440 + (arg1 << 7), 0x27, 2);
+        InitPreviewDescriptor(arg0 + 0x1CDD4 + temp_r7_4, arg0 + 0x1D240 + (arg1 << 7), 0x17, 2);
+        InitPreviewDescriptor(arg0 + 0x1CE04 + temp_r7_4, arg0 + 0x1D440 + (arg1 << 7), 0x27, 2);
         M2C_FIELD(arg0, s32 *, 0x1DD44) = 0;
         M2C_FIELD(arg0, s32 *, 0x1DD48) = 0;
         M2C_FIELD(arg0, s32 *, 0x1DDDC) = 0xC0;
         M2C_FIELD(arg0, s32 *, 0x1DDE0) = 0x80;
         temp_r2 = target_021a2c84 * 8;
         temp_r3 = target_021a2bc0 * 8;
-        target_021e495c(arg0, arg1, temp_r2, temp_r3, (s32) temp_r2, (s32) temp_r3, 1, arg2);
+        SetupGraphicsCanvasView(arg0, arg1, temp_r2, temp_r3, (s32) temp_r2, (s32) temp_r3, 1, arg2);
         break;
     default:
         break;

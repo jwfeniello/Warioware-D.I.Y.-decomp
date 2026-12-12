@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UnlockNextEntryRow main_02029f7c_usa_UnlockNextEntryRow
+/* NAMES END */
 // Unlocks the next row of primary menu entries: the first row always, a later
 // row once every entry of the row before it is complete (status 3).
 // Returns 1 when a later row was unlocked.
@@ -11,7 +14,7 @@ extern int MenuEntryCounts[];
 int GetMenuSlotStatePrimary(SaveRecord *, int group, int entry);
 }
 
-extern "C" int main_02029f7c_usa_UnlockNextEntryRow(SaveRecord *save) {
+extern "C" int UnlockNextEntryRow(SaveRecord *save) {
   int total = MenuEntryCounts[3];
   int i;
   // The first locked entry decides the row.

@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateButton main_0200ea68_usa_UpdateButton
+#define GetTouchOffsetX target_0200e268
+#define GetTouchOffsetY target_0200e290
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
@@ -52,13 +57,13 @@ struct Button {
 };
 
 extern "C" {
-s16 target_0200e268(Button *obj);
-s16 target_0200e290(Button *obj);
+s16 GetTouchOffsetX(Button *obj);
+s16 GetTouchOffsetY(Button *obj);
 }
 
 #define CALL(h) ((o->owner->*(o->h))(o))
 
-extern "C" int main_0200ea68_usa_UpdateButton(Button *o, int active, u8 pressed, int held,
+extern "C" int UpdateButton(Button *o, int active, u8 pressed, int held,
                                                u8 notify, u8 notifyMove, int result)
 {
     o->f2 = 1;
@@ -83,8 +88,8 @@ extern "C" int main_0200ea68_usa_UpdateButton(Button *o, int active, u8 pressed,
         } else {
             o->x50 = o->x10;
             o->x52 = o->x12;
-            o->x54 = target_0200e268(o);
-            o->x56 = target_0200e290(o);
+            o->x54 = GetTouchOffsetX(o);
+            o->x56 = GetTouchOffsetY(o);
         }
 
         if (pressed != 0) {

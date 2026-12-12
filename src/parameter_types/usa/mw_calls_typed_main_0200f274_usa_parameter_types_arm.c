@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RestartControlAnimation main_0200f274_usa_parameter_types
+#define StartWidgetMotionDefault target_0200d75c
+#define UpdateAnimationTimer target_0200d814
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,15 +61,15 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void target_0200d75c();
-extern void target_0200d814();
+extern void StartWidgetMotionDefault();
+extern void UpdateAnimationTimer();
 
-void main_0200f274_usa_parameter_types(int param_1,u8 param_2,undefined4 param_3,undefined4 param_4)
+void RestartControlAnimation(int param_1,u8 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  target_0200d814((void *)(param_1 + 0x24));
-  target_0200d75c((void *)(param_1 + 0x24),0,-1,0,0,'\0');
-  target_0200d75c((void *)(param_1 + 0x24),(ushort)param_2,-1,0,0,'\0');
+  UpdateAnimationTimer((void *)(param_1 + 0x24));
+  StartWidgetMotionDefault((void *)(param_1 + 0x24),0,-1,0,0,'\0');
+  StartWidgetMotionDefault((void *)(param_1 + 0x24),(ushort)param_2,-1,0,0,'\0');
   return;
 }
 

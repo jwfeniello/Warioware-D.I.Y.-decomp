@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallVirtual3AndDestroyBase ov028_021de934_usa_cppvirtual
+#define UpdateTransferCountDisplay target_021df880_a1
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -59,13 +63,13 @@ struct DispatchSlot3 {
     virtual void method_2();
     virtual int method_3(...);
 };
-extern "C" void target_021df880_a1(void *);
+extern "C" void UpdateTransferCountDisplay(void *);
 
-extern "C" void ov028_021de934_usa_cppvirtual(undefined *arg0)
+extern "C" void CallVirtual3AndDestroyBase(undefined *arg0)
 
 {
   ((DispatchSlot3 *)((arg0 + 0x38)))->method_3(*(undefined4 *)(arg0 + *(int *)(*(int *)arg0 + -0xc) + 0x1c));
-  target_021df880_a1(arg0);
+  UpdateTransferCountDisplay(arg0);
   return;
 }
 

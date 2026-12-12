@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetTransferRecordInPair ov005_021ed528_usa_GetTransferRecordInPair
+/* NAMES END */
 typedef unsigned char u8;
 struct Pair {
   u8 record[2][28];
@@ -7,7 +10,7 @@ extern int target_021a2bd8;
 extern u8 *target_021a2b90;
 }
 
-extern "C" u8 *ov005_021ed528_usa_GetTransferRecordInPair(void *, int group,
+extern "C" u8 *GetTransferRecordInPair(void *, int group,
                                                           int index) {
   switch (target_021a2bd8) {
   case 0:

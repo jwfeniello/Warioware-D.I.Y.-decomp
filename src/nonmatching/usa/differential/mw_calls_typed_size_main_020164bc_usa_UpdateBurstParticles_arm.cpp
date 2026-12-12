@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateBurstParticles main_020164bc_usa_UpdateBurstParticles
+#define NextMicrogameRandomValue target_01ff8024
+#define FX_Sqrt target_0208f6f8
+#define DrawCanvasLine target_0201321c
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef long long s64;
@@ -29,12 +35,12 @@ struct Burst {
   int color;     // 0x78
 };
 
-extern "C" u32 target_01ff8024(void *);
+extern "C" u32 NextMicrogameRandomValue(void *);
 extern "C" u8 target_01ffe200[];
-extern "C" int target_0208f6f8(int);
-extern "C" void target_0201321c(Burst *, int, int, int, int, int);
+extern "C" int FX_Sqrt(int);
+extern "C" void DrawCanvasLine(Burst *, int, int, int, int, int);
 
-extern "C" int main_020164bc_usa_UpdateBurstParticles(Burst *b) {
+extern "C" int UpdateBurstParticles(Burst *b) {
   int i = 0;
   if (b->speed == 0) {
     int w = b->width;
@@ -42,14 +48,14 @@ extern "C" int main_020164bc_usa_UpdateBurstParticles(Burst *b) {
     int q = w >> 2;
     for (; i < b->count; i++) {
       int k = i % 8;
-      int len = target_01ff8024(target_01ffe200) % (u32)q + 2;
+      int len = NextMicrogameRandomValue(target_01ffe200) % (u32)q + 2;
       int dx, dy;
       if (k < 4) {
-        dx = target_01ff8024(target_01ffe200) % 0x1001u;
-        dy = target_0208f6f8(0x1000 - (int)(((s64)dx * dx + 0x800) >> 12));
+        dx = NextMicrogameRandomValue(target_01ffe200) % 0x1001u;
+        dy = FX_Sqrt(0x1000 - (int)(((s64)dx * dx + 0x800) >> 12));
       } else {
-        dy = target_01ff8024(target_01ffe200) % 0x1001u;
-        dx = target_0208f6f8(0x1000 - (int)(((s64)dy * dy + 0x800) >> 12));
+        dy = NextMicrogameRandomValue(target_01ffe200) % 0x1001u;
+        dx = FX_Sqrt(0x1000 - (int)(((s64)dy * dy + 0x800) >> 12));
       }
       if (k & 1)
         dx = -dx;
@@ -81,7 +87,7 @@ extern "C" int main_020164bc_usa_UpdateBurstParticles(Burst *b) {
       int oy = b->pos[i].y;
       int nx = ox + ((int)(((s64)vx * d + 0x800) >> 12) >> 12);
       int ny = oy + ((int)(((s64)vy * d + 0x800) >> 12) >> 12);
-      target_0201321c(b, ox, oy, nx, ny, b->color);
+      DrawCanvasLine(b, ox, oy, nx, ny, b->color);
       if (commit) {
         b->pos[i].x = nx;
         b->pos[i].y = ny;

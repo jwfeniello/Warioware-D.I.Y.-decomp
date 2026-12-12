@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DownloadResponseList ov030_0224a32c_usa_DownloadResponseList
+#define GetHeaderField target_02246ebc
+#define DownloadDecodeBase64 target_022490c4
+/* NAMES END */
 typedef unsigned char u8;
 struct Entry {
   char name[33];
@@ -15,18 +20,18 @@ struct Request {
 extern "C" {
 extern char target_022521b8[];
 void target_0224a720(void *, int);
-int target_02246ebc(void *, char *, char **), target_02246fc0(void *, char **),
+int GetHeaderField(void *, char *, char **), target_02246fc0(void *, char **),
     target_0224a74c(char *, int);
 void target_0224a734(void *, char *, int);
 unsigned target_02248fa4(int);
-int target_022490c4(void *, char *, int);
+int DownloadDecodeBase64(void *, char *, int);
 }
-extern "C" int ov030_0224a32c_usa_DownloadResponseList(void *res,
+extern "C" int DownloadResponseList(void *res,
                                                        Request *req) {
   char *body, *header;
   int ok = 0;
   target_0224a720(req->entries, req->count * sizeof(Entry));
-  if (target_02246ebc(res, target_022521b8, &header) > 0 && header[0] == '0' &&
+  if (GetHeaderField(res, target_022521b8, &header) > 0 && header[0] == '0' &&
       !header[1])
     return 1;
   int length = target_02246fc0(res, &body);
@@ -76,7 +81,7 @@ extern "C" int ov030_0224a32c_usa_DownloadResponseList(void *res,
           case 1:
             if (target_02248fa4((pos - start)) > 102)
               goto done;
-            target_022490c4(e->description, body + start, (pos - start));
+            DownloadDecodeBase64(e->description, body + start, (pos - start));
             e->description[50] = 0;
             break;
           case 2:

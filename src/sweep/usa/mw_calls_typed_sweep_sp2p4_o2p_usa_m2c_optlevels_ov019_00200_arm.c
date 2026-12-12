@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InvalidateEditorListItems ov019_021fc764_usa_m2c_sweep_sp2p4_natural_o2p
+#define ClearEditorActionHighlights ov019_021fd344_usa_m2c_sweep_sp2p4_natural_o2p
+#define AnimateEditorSlotControlMove target_021fd270
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +35,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern s32 target_021fd270();
+extern s32 AnimateEditorSlotControlMove();
 
-void ov019_021fc764_usa_m2c_sweep_sp2p4_natural_o2p(void *arg0) {
+void InvalidateEditorListItems(void *arg0) {
     s32 temp_ip;
     s32 temp_r3;
     s32 var_ip;
@@ -59,17 +64,17 @@ void ov019_021fc764_usa_m2c_sweep_sp2p4_natural_o2p(void *arg0) {
     } while (var_ip < 0x16);
 }
 
-u32 ov019_021fd344_usa_m2c_sweep_sp2p4_natural_o2p(void *arg0) {
+u32 ClearEditorActionHighlights(void *arg0) {
     u32 temp_r0;
 
     M2C_FIELD(arg0, u8 *, 0xF0BC) = (u8) (M2C_FIELD(arg0, u8 *, 0xF0BC) & ~1);
-    target_021fd270(arg0, 1, 3);
+    AnimateEditorSlotControlMove(arg0, 1, 3);
     M2C_FIELD(arg0, u8 *, 0xEF4C) = (u8) (M2C_FIELD(arg0, u8 *, 0xEF4C) & ~1);
     temp_r0 = (u32) (M2C_FIELD(arg0, u8 *, 0xEDDC) << 0x1F) >> 0x1F;
     if (temp_r0 == 0) {
         return temp_r0;
     }
-    target_021fd270(arg0, 0, 3);
+    AnimateEditorSlotControlMove(arg0, 0, 3);
     M2C_FIELD(arg0, u8 *, 0xEDDC) = (u8) (M2C_FIELD(arg0, u8 *, 0xEDDC) & ~1);
     return (u32) (arg0 + 0xE000);
 }

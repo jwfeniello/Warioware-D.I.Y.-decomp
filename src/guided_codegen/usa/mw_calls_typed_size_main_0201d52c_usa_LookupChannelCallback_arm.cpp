@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LookupChannelCallback main_0201d52c_usa_LookupChannelCallback
+/* NAMES END */
 class Receiver;
 typedef void (Receiver::*Callback)();
 struct Entry {
@@ -14,7 +17,7 @@ extern HandlerEntry target_020b76d4[];
 extern Callback target_020bfc00;
 }
 
-extern "C" Callback main_0201d52c_usa_LookupChannelCallback(int a, int b) {
+extern "C" Callback LookupChannelCallback(int a, int b) {
   for (unsigned i = 0; i < 21; ++i) {
     if (a == target_020b76cc[i].first && b == target_020b76cc[i].second) {
       return target_020b76d4[i].callback;

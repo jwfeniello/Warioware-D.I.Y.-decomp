@@ -1,5 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetEditorControlPosition ov019_021ea030_usa_ResetEditorControlPosition
+/* NAMES END */
 #include "src/guided_codegen/usa/ov019_editor_panel.h"
-extern "C" void ov019_021ea030_usa_ResetEditorControlPosition(u8 *editor) {
+extern "C" void ResetEditorControlPosition(u8 *editor) {
   *(int *)(editor + 0xf6b0) = 0;
   if (*(int *)(editor + 0xf37c) >= 0x8000) {
     *(int *)(editor + 0xf37c) = 0;

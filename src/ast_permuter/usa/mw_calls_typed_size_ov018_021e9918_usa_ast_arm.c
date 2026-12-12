@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BackupSongNoteData ov018_021e9918_usa_ast
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,23 +42,23 @@ typedef _Bool bool;
 #define true 1
 
 
-extern int target_020956d8();
+extern int MemCopyAsm();
 extern unsigned int target_021a2bac;
 extern unsigned int target_021a2c50;
 
-void ov018_021e9918_usa_ast(void *a0)
+void BackupSongNoteData(void *a0)
 {
   int new_var;
   int i;
   i = 0;
   do
   {
-    target_020956d8((a0 + 179429) + (i * 32), ((target_021a2c50 + 7) + (target_021a2bac * 276)) + (i * 32), 32);
+    MemCopyAsm((a0 + 179429) + (i * 32), ((target_021a2c50 + 7) + (target_021a2bac * 276)) + (i * 32), 32);
     i += 1;
   }
   while (i < 4);
   new_var = (target_021a2c50 + 7) + (target_021a2bac * 276);
-  target_020956d8(a0 + 179557, new_var + 128, 128);
+  MemCopyAsm(a0 + 179557, new_var + 128, 128);
   return;
 }
 

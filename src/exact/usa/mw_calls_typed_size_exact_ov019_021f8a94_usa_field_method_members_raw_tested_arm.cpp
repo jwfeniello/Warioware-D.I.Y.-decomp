@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateObjectSelectorButtons ov019_021f8a94_usa_field_method_members_raw
+#define SetEntryAnimation target_02011960_a3
+#define IsObjectRuleSlotUsed target_02030a34_a3
+#define SetControlVisibility target_0200ea20_a2
+#define IsObjectSlotUsed target_02030964_a2
+#define IsObjectFollowChainClear target_02206288_a3
+#define MoveControlToControl target_0200ef78_a2
+#define MoveSpriteToObjectPos target_0200f144_a4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -57,14 +67,14 @@ typedef int code(...);
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern "C" s32 target_02030964_a2(s32, s32);
-extern "C" s32 target_02030a34_a3(void *, s32, s32);
-extern "C" s32 target_02206288_a3(void *, s32, s32);
+extern "C" s32 IsObjectSlotUsed(s32, s32);
+extern "C" s32 IsObjectRuleSlotUsed(void *, s32, s32);
+extern "C" s32 IsObjectFollowChainClear(void *, s32, s32);
 extern "C" u8 target_021cb850[];
-extern "C" void target_0200ea20_a2(void *, s32);
-extern "C" void target_0200ef78_a2(void *, void *);
-extern "C" void target_0200f144_a4(void *, void *, u16, s32);
-extern "C" void target_02011960_a3(void *, s32, s32);
+extern "C" void SetControlVisibility(void *, s32);
+extern "C" void MoveControlToControl(void *, void *);
+extern "C" void MoveSpriteToObjectPos(void *, void *, u16, s32);
+extern "C" void SetEntryAnimation(void *, s32, s32);
 
 struct Entry {
     u8 pad0[0x20];
@@ -85,46 +95,46 @@ struct Owner {
     s32 field_2b814;
 };
 
-extern "C" void ov019_021f8a94_usa_field_method_members_raw(Owner *owner, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+extern "C" void UpdateObjectSelectorButtons(Owner *owner, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
     int i;
     Entry *e;
     Entry *icon;
     i = 0;
     do {
         icon = &owner->entries[i + 0x11];
-        target_0200ea20_a2(icon, target_02030a34_a3(*(u32 **)target_021cb850, i, 0));
-        if (target_02030964_a2((int)*(u32 **)target_021cb850, i) == 0) {
+        SetControlVisibility(icon, IsObjectRuleSlotUsed(*(u32 **)target_021cb850, i, 0));
+        if (IsObjectSlotUsed((int)*(u32 **)target_021cb850, i) == 0) {
             icon = &owner->entries[i + 1];
-            target_02011960_a3(icon, 1, 0);
+            SetEntryAnimation(icon, 1, 0);
             icon->hidden = 1;
             icon->state = 0;
         } else if (arg3 == 0 && i == owner->field_2b768) {
             e = &owner->entries[i + 1];
-            target_02011960_a3(e, 0, 0);
+            SetEntryAnimation(e, 0, 0);
             e->hidden = 1;
             e->state = 1;
             icon->state = 1;
-        } else if (arg6 != 0 && target_02206288_a3(owner, owner->field_2b768, i) == 0) {
+        } else if (arg6 != 0 && IsObjectFollowChainClear(owner, owner->field_2b768, i) == 0) {
             e = &owner->entries[i + 1];
-            target_02011960_a3(e, 0, 0);
+            SetEntryAnimation(e, 0, 0);
             e->hidden = 1;
             e->state = 2;
             icon->state = 2;
-        } else if (arg5 == 0 && target_02030a34_a3(*(u32 **)target_021cb850, i, 0) == 0) {
+        } else if (arg5 == 0 && IsObjectRuleSlotUsed(*(u32 **)target_021cb850, i, 0) == 0) {
             e = &owner->entries[i + 1];
-            target_02011960_a3(e, 0, 0);
+            SetEntryAnimation(e, 0, 0);
             e->hidden = 1;
             e->state = 2;
             icon->state = 2;
-        } else if (arg4 == 0 && target_02030a34_a3(*(u32 **)target_021cb850, i, 0) != 0) {
+        } else if (arg4 == 0 && IsObjectRuleSlotUsed(*(u32 **)target_021cb850, i, 0) != 0) {
             e = &owner->entries[i + 1];
-            target_02011960_a3(e, 0, 0);
+            SetEntryAnimation(e, 0, 0);
             e->hidden = 1;
             e->state = 2;
             icon->state = 2;
         } else {
             e = &owner->entries[i + 1];
-            target_02011960_a3(e, 0, 0);
+            SetEntryAnimation(e, 0, 0);
             e->hidden = 0;
             e->state = 0;
             icon->state = 0;
@@ -133,12 +143,12 @@ extern "C" void ov019_021f8a94_usa_field_method_members_raw(Owner *owner, u8 arg
         }
         i++;
     } while (i < 0xf);
-    target_0200ea20_a2(&owner->entries[16], owner->field_2b814 != -1);
+    SetControlVisibility(&owner->entries[16], owner->field_2b814 != -1);
     int sel = owner->field_2b814;
     if (sel != -1) {
         if (arg1 != 0)
-            target_0200f144_a4(&owner->entries[16], &owner->entries[sel + 1], 8, 4);
+            MoveSpriteToObjectPos(&owner->entries[16], &owner->entries[sel + 1], 8, 4);
         else
-            target_0200ef78_a2(&owner->entries[16], &owner->entries[sel + 1]);
+            MoveControlToControl(&owner->entries[16], &owner->entries[sel + 1]);
     }
 }

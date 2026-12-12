@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawTransferModeTilemap ov005_021fb9c4_usa_cache_types
+#define CopyTilemapRectangle target_0200906c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,9 +36,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 extern M2C_UNK target_021a0b0c;
 extern u8 target_022039cc;
-void target_0200906c(void *, s32, s32, u32, u32, void *, s32, s32);
+void CopyTilemapRectangle(void *, s32, s32, u32, u32, void *, s32, s32);
 
-void ov005_021fb9c4_usa_cache_types(void *arg0) {
+void DrawTransferModeTilemap(void *arg0) {
     s32 outgoing_c;
     s32 outgoing_8;
     void *outgoing_4;
@@ -62,6 +66,6 @@ void ov005_021fb9c4_usa_cache_types(void *arg0) {
         outgoing_4 = arg0 + 0x28B38;
         outgoing_8 = 5;
         outgoing_c = temp_r2 * 3;
-        target_0200906c(&target_021a0b0c, 5, 4, 0x16U, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
+        CopyTilemapRectangle(&target_021a0b0c, 5, 4, 0x16U, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
     }
 }

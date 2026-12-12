@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetIrqDisableBit target_02094b80
+#define DisableIrq target_02094b6c
+#define ConnectStart target_0220d2a0
+#define ConnectAP target_0220d398
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,18 +24,18 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02094b80();
+ SetIrqDisableBit();
  target_0220c830();
  target_0220c9b8();
  target_0220ca10();
  target_0220cb7c();
 extern M2C_UNK target_02252720;
-s32 target_02094b6c();
+s32 DisableIrq();
 s32 target_0220cbb4();
 u32 target_0220ca70();
 u32 target_0220d25c();
-u32 target_0220d2a0();
-u32 target_0220d398();
+u32 ConnectStart();
+u32 ConnectAP();
 u32 target_0220d8f4();
 u32 target_0220dee8();
 u32 target_0220dfc4();
@@ -45,10 +51,10 @@ s32 ov030_0220c4a8_usa_m2c(void) {
     if (var_r5 == 1) {
         var_r5 = target_0220e794();
     } else if (var_r5 < 7U) {
-        temp_r4_2 = target_02094b6c();
+        temp_r4_2 = DisableIrq();
         var_r5 = target_0220dfc4();
         target_0220ca10();
-        target_02094b80(temp_r4_2);
+        SetIrqDisableBit(temp_r4_2);
     } else if (var_r5 < 9U) {
         var_r5 = target_0220d25c();
     } else if (var_r5 < 0xAU) {
@@ -78,10 +84,10 @@ u32 ov030_0220d25c_usa_m2c(void) {
     target_0220c9b8(0x10);
     switch (var_r4) {
     case 7:
-        var_r4 = target_0220d2a0();
+        var_r4 = ConnectStart();
         break;
     case 8:
-        var_r4 = target_0220d398();
+        var_r4 = ConnectAP();
         break;
     }
     return var_r4;

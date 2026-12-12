@@ -1,3 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RebuildEditorObjectDrawList ov019_021fcaf0_usa_Function
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define SetControlVisibility target_0200ea20
+#define CountActiveMicrogameObjects target_020313b4
+#define GetMicrogameObjectSlotOrder target_02031618
+#define RestartMicrogameRuntime target_01ff9d5c
+#define UpdatePreviewTimeDisplay target_021e9c3c
+#define IsObjectRuleSlotUsed target_02030a34
+#define GetObjectAnimationByte target_02030fec
+#define SetSpriteAnimationIndex target_0200aa2c
+#define PositionObjectSpriteOverlays target_02033068
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -22,50 +35,50 @@ struct Scene {
 
 extern "C" {
 extern void *target_021cb850;
-void target_01ff9d5c(void *p);
-void target_0200ea20(void *p, s32 v);
-void target_021e9c3c(void *self);
-void target_02010eb0(void *scene, void *node);
-s32 target_02030a34(void *p, s32 i, s32 z);
-s32 target_020313b4(void *p);
-s32 target_02031618(void *p, s32 i);
-s32 target_02030fec(void *p, s32 i);
-void target_0200aa2c(void *p, s32 v);
-void target_02033068(void *p);
+void RestartMicrogameRuntime(void *p);
+void SetControlVisibility(void *p, s32 v);
+void UpdatePreviewTimeDisplay(void *self);
+void AttachChildToVector_02010eb0(void *scene, void *node);
+s32 IsObjectRuleSlotUsed(void *p, s32 i, s32 z);
+s32 CountActiveMicrogameObjects(void *p);
+s32 GetMicrogameObjectSlotOrder(void *p, s32 i);
+s32 GetObjectAnimationByte(void *p, s32 i);
+void SetSpriteAnimationIndex(void *p, s32 v);
+void PositionObjectSpriteOverlays(void *p);
 
-void ov019_021fcaf0_usa_Function(u8 *self)
+void RebuildEditorObjectDrawList(u8 *self)
 {
     s32 i, n, k;
     u8 *e, *b, *a;
     void **gp;
 
     PTR(self, 0x2b9a0) = self + 0x5db80;
-    target_01ff9d5c(self + 0x2b99c);
-    target_0200ea20(self + 0x6d28, 0);
-    target_021e9c3c(self);
+    RestartMicrogameRuntime(self + 0x2b99c);
+    SetControlVisibility(self + 0x6d28, 0);
+    UpdatePreviewTimeDisplay(self);
     ((Scene *)SCENE)->v18();
-    target_02010eb0(SCENE, self + 0x7ca0);
+    AttachChildToVector_02010eb0(SCENE, self + 0x7ca0);
     gp = &target_021cb850;
     for (i = 0; i < 0xf; i++) {
-        if (target_02030a34(*gp, i, 0) == 0)
-            target_02010eb0(SCENE, ENTRY(i));
+        if (IsObjectRuleSlotUsed(*gp, i, 0) == 0)
+            AttachChildToVector_02010eb0(SCENE, ENTRY(i));
     }
-    for (n = target_020313b4(*gp) - 1; n >= 0; n--) {
-        k = target_02031618(*gp, n);
+    for (n = CountActiveMicrogameObjects(*gp) - 1; n >= 0; n--) {
+        k = GetMicrogameObjectSlotOrder(*gp, n);
         e = ENTRY(k);
         a = ITEM_A(k);
         b = ITEM_B(k);
         PTR(e, 0x104) = a;
         PTR(e, 0x108) = b;
-        target_02010eb0(SCENE, e);
-        target_0200aa2c(b + 0xc8, (s16)(target_02030fec(*gp, k) + 0x51));
-        target_0200ea20(a, F8(self, 0x2b74c));
-        target_02010eb0(SCENE, b);
+        AttachChildToVector_02010eb0(SCENE, e);
+        SetSpriteAnimationIndex(b + 0xc8, (s16)(GetObjectAnimationByte(*gp, k) + 0x51));
+        SetControlVisibility(a, F8(self, 0x2b74c));
+        AttachChildToVector_02010eb0(SCENE, b);
     }
-    target_02010eb0(SCENE, self + 0x7d68);
-    for (n = target_020313b4(*gp) - 1; n >= 0; n--)
-        target_02010eb0(SCENE, ITEM_A(target_02031618(*gp, n)));
+    AttachChildToVector_02010eb0(SCENE, self + 0x7d68);
+    for (n = CountActiveMicrogameObjects(*gp) - 1; n >= 0; n--)
+        AttachChildToVector_02010eb0(SCENE, ITEM_A(GetMicrogameObjectSlotOrder(*gp, n)));
     for (i = 0; i < 0xf; i++)
-        target_02033068(ENTRY(i));
+        PositionObjectSpriteOverlays(ENTRY(i));
 }
 }

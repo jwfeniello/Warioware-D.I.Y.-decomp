@@ -1,7 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InterpolateCosineEnvelope main_0200c574_usa_InterpolateCosineEnvelope
+/* NAMES END */
 typedef long long s64;
 typedef unsigned short Angle;
 extern "C" const short target_020ba9c0[];
-extern "C" int main_0200c574_usa_InterpolateCosineEnvelope(int now, int start,
+extern "C" int InterpolateCosineEnvelope(int now, int start,
                                                            int end, int first,
                                                            int last) {
   int duration = end - start;

@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CommitTrackInstrumentSelection ov018_021e71a4_usa_affine
+#define GetMessageString target_0200c3cc
+#define SetPromptTextImmediate target_02039814
+#define CopySoundTrackIcon target_021dee6c
+#define UploadDrumPreviewTiles target_021def24
+#define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
+#define ConfigureScoreTouchRegion target_021ea214
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -34,28 +43,28 @@ extern s32 target_021a2760;
 extern s32 target_021a2bac;
 extern s32 target_021a2c48;
 extern s32 target_021a2c50;
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void target_02039814(void *, s32);
-void target_021dee6c(void *, void *);
-void target_021def24(void *);
-void target_021e6f48(void *, s32);
-void target_021ea214(void *);
+s8 * GetMessageString(M2C_UNK *, s32);
+void SetPromptTextImmediate(void *, s32);
+void CopySoundTrackIcon(void *, void *);
+void UploadDrumPreviewTiles(void *);
+void SetSoundEditorPanelFlags_021e6f48(void *, s32);
+void ConfigureScoreTouchRegion(void *);
 
-void ov018_021e71a4_usa_affine(void *arg0) {
+void CommitTrackInstrumentSelection(void *arg0) {
     s32 var_r0;
 
     M2C_FIELD(((u8 *)(((target_021a2bac * 0x114) + target_021a2c50)) + (s32)(target_021a2c48)), s8 *, 0x111) = (s8) M2C_FIELD(arg0, s32 *, 0x2B76C);
-    target_021ea214(arg0);
-    target_021dee6c(arg0 + 0x234B4, arg0 + 0x359C);
+    ConfigureScoreTouchRegion(arg0);
+    CopySoundTrackIcon(arg0 + 0x234B4, arg0 + 0x359C);
     if (target_021a2c48 == 4) {
-        target_021def24(arg0 + 0x234B4);
+        UploadDrumPreviewTiles(arg0 + 0x234B4);
     }
     if (target_021a2c48 == 4) {
         var_r0 = 1;
     } else {
         var_r0 = 0;
     }
-    target_02039814(arg0, (s32) target_0200c3cc(&target_021a2760, var_r0 + 0x130040));
-    target_021e6f48(arg0, 0);
+    SetPromptTextImmediate(arg0, (s32) GetMessageString(&target_021a2760, var_r0 + 0x130040));
+    SetSoundEditorPanelFlags_021e6f48(arg0, 0);
 }
 

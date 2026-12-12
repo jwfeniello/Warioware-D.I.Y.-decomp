@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CheckRuleBitsSet main_0202e3b4_usa_ast
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_0202dcec target_0202dcec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,10 +50,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern unsigned int target_0202d690();
-extern unsigned int target_0202dcec();
+extern unsigned int ReadRuleBits();
+extern unsigned int ClampUnsigned_0202dcec();
 
-int main_0202e3b4_usa_ast(int a1, int a2, int a3)
+int CheckRuleBitsSet(int a1, int a2, int a3)
 {
   int v3;
   int i;
@@ -61,13 +66,13 @@ int main_0202e3b4_usa_ast(int a1, int a2, int a3)
   v3 = (a1 + (720 * a2)) + (120 * a3);
   for (i = 0; i < 6; ++i)
   {
-    v5 = target_0202d690(v3 + (8 * i), 0, 4);
-    if (target_0202dcec(v5, 0, 6u) == 0)
+    v5 = ReadRuleBits(v3 + (8 * i), 0, 4);
+    if (ClampUnsigned_0202dcec(v5, 0, 6u) == 0)
     {
       break;
     }
-    v6 = target_0202d690(v3 + (8 * i), 52, 2);
-    if (target_0202dcec(v6, 0, 2u) != 0)
+    v6 = ReadRuleBits(v3 + (8 * i), 52, 2);
+    if (ClampUnsigned_0202dcec(v6, 0, 2u) != 0)
     {
       return 1;
     }
@@ -78,13 +83,13 @@ int main_0202e3b4_usa_ast(int a1, int a2, int a3)
   v9 = v9 + 48;
   while (v8 < 6)
   {
-    v10 = target_0202d690(v9 + (12 * v8), 0, 4);
-    if (target_0202dcec(v10, 0, 7u) == 0)
+    v10 = ReadRuleBits(v9 + (12 * v8), 0, 4);
+    if (ClampUnsigned_0202dcec(v10, 0, 7u) == 0)
     {
       break;
     }
-    v11 = target_0202d690(v9 + (12 * v8), 68, 2);
-    if (target_0202dcec(v11, 0, 2u) != 0)
+    v11 = ReadRuleBits(v9 + (12 * v8), 68, 2);
+    if (ClampUnsigned_0202dcec(v11, 0, 2u) != 0)
     {
       return 1;
     }

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetMessageScrollState main_02045c94_usa_m2c_stackargs_sweep_sp2p4_byte
+#define CountMessageLines target_020430ec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_020430ec(u8 *);
+s32 CountMessageLines(u8 *);
 
-void * main_02045c94_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0) {
+void * ResetMessageScrollState(void *arg0) {
     s32 var_r0;
     u8 *temp_r0;
 
@@ -41,7 +45,7 @@ void * main_02045c94_usa_m2c_stackargs_sweep_sp2p4_byte(void *arg0) {
     if (temp_r0 == NULL) {
         return temp_r0;
     }
-    var_r0 = target_020430ec(temp_r0);
+    var_r0 = CountMessageLines(temp_r0);
     if (var_r0 == 1) {
         var_r0 = (s32) (((void *)arg0) + 0x1300);
         M2C_FIELD(var_r0, s16 *, 0xFE) = 5;

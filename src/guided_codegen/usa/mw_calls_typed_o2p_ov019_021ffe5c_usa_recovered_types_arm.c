@@ -1,4 +1,78 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenEditorChoiceGridPanel ov019_021ffe5c_usa_recovered_types
+#define GetMessageString target_0200c3cc
+#define ReadRuleBits target_0202d690
+#define DrawEditorPromptBackground target_02038ca0
+#define ClampUnsigned_021e389c target_021e389c
+#define UpdateObjectSelectorButtons target_021f8a94
+#define LoadEditorBackgrounds target_021f168c
+#define LoadTwoResources target_0200136c
+#define LoadBackgroundDefault target_02007f08
+#define FillTilemapRange target_02008e20
+#define LoadScreenTilemap target_02009380
+#define SetControlVisibility target_0200ea20
+#define HideInactiveEditorPanel target_021e9ca4
+#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowSlidingEditorControl_022032e4 target_022032e4
+#define ShowEditorCursorWidget target_02203568
+#define GetEditorToolbarOffset target_02203634
+#define ReadSignedRuleBits target_0202d6f8
+#define IsEditorRuleSet target_02030ad8
+#define GetObjectAnimationByte15 target_020310a4
+#define CountActiveMicrogameObjects target_020313b4
+#define GetObjectAnimationByte16 target_02031458
+#define IsSceneEnabled target_02039dbc
+#define SeekControlAnimationToEnd target_0200e360
+#define ApplySpriteIfEnabled target_02005b84
+#define FillTilemapSequence target_02009770
+#define SetAnimationActive target_0200ee2c
+#define SetAnimationCallback target_0200ee5c
+#define SetControlPositionAndRefresh target_0200ef44
+#define MoveControlToControl target_0200ef78
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define UpdateEditorObjectAnimationRecord target_02032fd8
+#define NNS_SndPlayerSetVolume target_0208c368
+#define DrawObjectAnimationName target_021f1790
+#define LoadEditorPanelTiles_Surface25A0 target_021f697c
+#define DrawMenuLabels_021f6c60 target_021f6c60
+#define DrawMenuLabels_021f6d74 target_021f6d74
+#define RefreshEditorObjectNames target_021f6e88
+#define DrawMenuLabels_021f6f14 target_021f6f14
+#define DrawMenuLabels_021f7084 target_021f7084
+#define DrawMenuRowMessages_021f7188 target_021f7188
+#define LoadEditorToolbarTilesBottom target_021f7734
+#define LoadEditorRowTilesOffset30 target_021f77a8
+#define DrawRuleIconSlotsTilemap target_021f7dc0
+#define LoadEditorModePanelTilemapB target_021f7e8c
+#define LoadEditorModePanelTilemapC target_021f7f14
+#define DrawRuleActionIconSlotsTilemap target_021f7f9c
+#define LoadEditorFrameTilemap target_021f80b0
+#define LoadEditorOptionTilemap_021f80f8 target_021f80f8
+#define LoadEditorTimelineTilemapA_021f82e4 target_021f82e4
+#define RestoreEditorBackgroundLayers target_021f840c
+#define LoadEditorRegionModeTilemap target_021f8464
+#define LoadEditorMenuRowsTilemap target_021f84ec
+#define DrawSceneMessage_021f884c target_021f884c
+#define StartEditorObjectMotionPreview target_021f908c
+#define RefreshAnimationFrameControls target_021f9654
+#define RefreshEditorRecordButtons target_021fae68
+#define RefreshEditorObjectAnimationSlots target_021fb330
+#define RefreshEditorSlotButtons target_021fccf0
+#define RefreshEditorListEntryButtons target_021fd060
+#define DrawEditorOptionCaption target_021fe924
+#define ShowEditorActionChoiceHelp target_021ffb18
+#define ShowSlidingEditorControl_022033b4 target_022033b4
+#define ShowSlidingEditorControl_02203498 target_02203498
+#define PositionEditorList target_02203818
+#define ConfigureEditorCursor target_02203a44
+#define ActivateEditorPanel_02203c30 target_02203c30
+#define ActivateEditorPanel_02203dd0 target_02203dd0
+#define ActivateEditorPanel_02203ea0 target_02203ea0
+#define PositionEditorPanel_0220421c target_0220421c
+#define SetEditorInputMode1 target_022043bc
+#define SetEditorInputMode2 target_02204418
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +103,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02007f08_arg0 {
+struct Data_LoadBackgroundDefault_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[8];
@@ -39,11 +113,11 @@ struct Data_func_02007f08_arg0 {
     u8 padding_20[8];
     u32 field_28;
 };
-struct Data_func_02008e20_arg0 {
+struct Data_FillTilemapRange_arg0 {
     u8 padding_0[8];
     u16 field_8;
 };
-struct Data_func_02009380_arg0 {
+struct Data_LoadScreenTilemap_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u16 field_8;
@@ -51,7 +125,7 @@ struct Data_func_02009380_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_02009770_arg0 {
+struct Data_FillTilemapSequence_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -59,12 +133,12 @@ struct Data_func_02009770_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_0200c3cc_result {
+struct Data_GetMessageString_result {
     u8 padding_0[1];
     s8 field_1;
     s8 field_2;
 };
-struct Data_func_0200e360_arg0 {
+struct Data_SeekControlAnimationToEnd_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u32 field_28;
@@ -92,12 +166,12 @@ struct Data_func_0200e360_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u8 padding_28[4];
@@ -113,7 +187,7 @@ struct Data_func_0200ee2c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ee5c_arg0 {
+struct Data_SetAnimationCallback_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u8 padding_28[4];
@@ -129,7 +203,7 @@ struct Data_func_0200ee5c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ef44_arg0 {
+struct Data_SetControlPositionAndRefresh_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -147,7 +221,7 @@ struct Data_func_0200ef44_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_0200ef78_arg1 {
+struct Data_MoveControlToControl_arg1 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -155,7 +229,7 @@ struct Data_func_0200ef78_arg1 {
     s16 field_38;
     s16 field_3a;
 };
-struct Data_func_0200ef78_arg0 {
+struct Data_MoveControlToControl_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -165,7 +239,7 @@ struct Data_func_0200ef78_arg0 {
     u8 padding_3c[12];
     u32 field_48;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -183,7 +257,7 @@ struct Data_func_0200f084_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_02032fd8_arg0 {
+struct Data_UpdateEditorObjectAnimationRecord_arg0 {
     u8 padding_0[200];
     u32 field_c8;
     u8 field_cc;
@@ -198,11 +272,11 @@ struct Data_func_02032fd8_arg0 {
     u32 field_110;
     u32 field_114;
 };
-struct Data_func_02038ca0_arg0 {
+struct Data_DrawEditorPromptBackground_arg0 {
     u8 padding_0[3248];
     u8 field_cb0;
 };
-struct Data_func_02038ca0_arg1 {
+struct Data_DrawEditorPromptBackground_arg1 {
     u8 padding_0[8];
     u32 field_8;
 };
@@ -3416,87 +3490,87 @@ extern s32 target_021a2760;
 extern s32 target_0220f31c;
 extern s32 target_0220f328;
 extern s32 target_0220f444;
-extern struct Data_func_02007f08_arg0 target_021a0a6c;
-extern struct Data_func_02009380_arg0 target_021a0ad0;
-extern struct Data_func_02009770_arg0 target_021a0b0c;
+extern struct Data_LoadBackgroundDefault_arg0 target_021a0a6c;
+extern struct Data_LoadScreenTilemap_arg0 target_021a0ad0;
+extern struct Data_FillTilemapSequence_arg0 target_021a0b0c;
 extern u8 target_0220f170;
-s16 target_02203634(struct Data_func_ov019_02203634_arg0 *);
-s32 target_0202d6f8(s32, s32, s32);
-s32 target_02030ad8(s32, s32);
-s32 target_020310a4(s32, s32, s32);
-s32 target_020313b4(s32);
-s32 target_02031458(s32, s32, s32);
-s32 target_02039dbc(void);
+s16 GetEditorToolbarOffset(struct Data_func_ov019_02203634_arg0 *);
+s32 ReadSignedRuleBits(s32, s32, s32);
+s32 IsEditorRuleSet(s32, s32);
+s32 GetObjectAnimationByte15(s32, s32, s32);
+s32 CountActiveMicrogameObjects(s32);
+s32 GetObjectAnimationByte16(s32, s32, s32);
+s32 IsSceneEnabled(void);
 s32 target_021f1b0c(struct Data_func_ov019_021f1b0c_arg0 *, s32, s32, s32);
-struct Data_func_0200c3cc_result * target_0200c3cc(M2C_UNK *, s32);
-u32 target_0200e360(struct Data_func_0200e360_arg0 *);
-u32 target_0202d690(s32, s32, s32);
-u32 target_021e389c(u32, u32, u32);
-void target_0200136c(u8 *);
-void target_02005b84(void *, s32);
-void target_02007f08(struct Data_func_02007f08_arg0 *, s32, M2C_UNK *, s32);
-void target_02008e20(struct Data_func_02008e20_arg0 *, u16);
-void target_02009380(struct Data_func_02009380_arg0 *, M2C_UNK *, s32, s32);
-void target_02009770(struct Data_func_02009770_arg0 *, u32, s32, u16, u32, u32);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200ee2c(struct Data_func_0200ee2c_arg0 *, s32);
-void target_0200ee5c(struct Data_func_0200ee5c_arg0 *, s32, s32, s32);
-void target_0200ef44(struct Data_func_0200ef44_arg0 *, s16, s16);
-void target_0200ef78(struct Data_func_0200ef78_arg0 *, struct Data_func_0200ef78_arg1 *);
-void target_0200f084(struct Data_func_0200f084_arg0 *, s16, s32, u16, u8);
-void target_02032fd8(struct Data_func_02032fd8_arg0 *, s32, s32);
-void target_02038ca0(struct Data_func_02038ca0_arg0 *, struct Data_func_02038ca0_arg1 *, s32);
-void target_0208c368(u32 *, s8);
-void target_021e9ca4(struct Data_func_ov019_021e9ca4_arg0 *);
-void target_021f168c(struct Data_func_ov019_021f168c_arg0 *, s32);
-void target_021f1790(struct Data_func_ov019_021f1790_arg0 *, s32, u32);
+struct Data_GetMessageString_result * GetMessageString(M2C_UNK *, s32);
+u32 SeekControlAnimationToEnd(struct Data_SeekControlAnimationToEnd_arg0 *);
+u32 ReadRuleBits(s32, s32, s32);
+u32 ClampUnsigned_021e389c(u32, u32, u32);
+void LoadTwoResources(u8 *);
+void ApplySpriteIfEnabled(void *, s32);
+void LoadBackgroundDefault(struct Data_LoadBackgroundDefault_arg0 *, s32, M2C_UNK *, s32);
+void FillTilemapRange(struct Data_FillTilemapRange_arg0 *, u16);
+void LoadScreenTilemap(struct Data_LoadScreenTilemap_arg0 *, M2C_UNK *, s32, s32);
+void FillTilemapSequence(struct Data_FillTilemapSequence_arg0 *, u32, s32, u16, u32, u32);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void SetAnimationCallback(struct Data_SetAnimationCallback_arg0 *, s32, s32, s32);
+void SetControlPositionAndRefresh(struct Data_SetControlPositionAndRefresh_arg0 *, s16, s16);
+void MoveControlToControl(struct Data_MoveControlToControl_arg0 *, struct Data_MoveControlToControl_arg1 *);
+void MoveWidgetToAbsolutePositionAlt(struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *, s16, s32, u16, u8);
+void UpdateEditorObjectAnimationRecord(struct Data_UpdateEditorObjectAnimationRecord_arg0 *, s32, s32);
+void DrawEditorPromptBackground(struct Data_DrawEditorPromptBackground_arg0 *, struct Data_DrawEditorPromptBackground_arg1 *, s32);
+void NNS_SndPlayerSetVolume(u32 *, s8);
+void HideInactiveEditorPanel(struct Data_func_ov019_021e9ca4_arg0 *);
+void LoadEditorBackgrounds(struct Data_func_ov019_021f168c_arg0 *, s32);
+void DrawObjectAnimationName(struct Data_func_ov019_021f1790_arg0 *, s32, u32);
 void target_021f33e4(struct Data_func_ov019_021f33e4_arg0 *, s32, s32, s32);
-void target_021f697c(struct Data_func_ov019_021f697c_arg0 *, s32, s32, s32, s32);
-void target_021f6c60(s32, s32, s32);
-void target_021f6d74(s32, s32, s32);
-void target_021f6e88(struct Data_func_ov019_021f6e88_arg0 *);
-void target_021f6f14(void *);
-void target_021f7084(void *);
-void target_021f7188(struct Data_func_ov019_021f7188_arg0 *);
-void target_021f7734(struct Data_func_ov019_021f7734_arg0 *);
-void target_021f77a8(struct Data_func_ov019_021f77a8_arg0 *);
-void target_021f7dc0(struct Data_func_ov019_021f7dc0_arg0 *, s32, u8 *);
-void target_021f7e8c(void);
-void target_021f7f14(void);
-void target_021f7f9c(struct Data_func_ov019_021f7f9c_arg0 *, s32, u8 *);
-void target_021f80b0(struct Data_func_ov019_021f80b0_arg0 *);
-void target_021f80f8(struct Data_func_ov019_021f80f8_arg0 *);
-void target_021f82e4(void);
-void target_021f840c(void *);
-void target_021f8464(void *);
-void target_021f84ec(void *);
-void target_021f884c(struct Data_func_ov019_021f884c_arg0 *, s32, s32);
-void target_021f8a94(struct Data_func_ov019_021f8a94_arg0 *, s32, s32, s32, s32, s32, s32);
-void target_021f908c(struct Data_func_ov019_021f908c_arg0 *);
-void target_021f9654(struct Data_func_ov019_021f9654_arg0 *);
-void target_021fae68(struct Data_func_ov019_021fae68_arg0 *);
-void target_021fb330(struct Data_func_ov019_021fb330_arg0 *);
+void LoadEditorPanelTiles_Surface25A0(struct Data_func_ov019_021f697c_arg0 *, s32, s32, s32, s32);
+void DrawMenuLabels_021f6c60(s32, s32, s32);
+void DrawMenuLabels_021f6d74(s32, s32, s32);
+void RefreshEditorObjectNames(struct Data_func_ov019_021f6e88_arg0 *);
+void DrawMenuLabels_021f6f14(void *);
+void DrawMenuLabels_021f7084(void *);
+void DrawMenuRowMessages_021f7188(struct Data_func_ov019_021f7188_arg0 *);
+void LoadEditorToolbarTilesBottom(struct Data_func_ov019_021f7734_arg0 *);
+void LoadEditorRowTilesOffset30(struct Data_func_ov019_021f77a8_arg0 *);
+void DrawRuleIconSlotsTilemap(struct Data_func_ov019_021f7dc0_arg0 *, s32, u8 *);
+void LoadEditorModePanelTilemapB(void);
+void LoadEditorModePanelTilemapC(void);
+void DrawRuleActionIconSlotsTilemap(struct Data_func_ov019_021f7f9c_arg0 *, s32, u8 *);
+void LoadEditorFrameTilemap(struct Data_func_ov019_021f80b0_arg0 *);
+void LoadEditorOptionTilemap_021f80f8(struct Data_func_ov019_021f80f8_arg0 *);
+void LoadEditorTimelineTilemapA_021f82e4(void);
+void RestoreEditorBackgroundLayers(void *);
+void LoadEditorRegionModeTilemap(void *);
+void LoadEditorMenuRowsTilemap(void *);
+void DrawSceneMessage_021f884c(struct Data_func_ov019_021f884c_arg0 *, s32, s32);
+void UpdateObjectSelectorButtons(struct Data_func_ov019_021f8a94_arg0 *, s32, s32, s32, s32, s32, s32);
+void StartEditorObjectMotionPreview(struct Data_func_ov019_021f908c_arg0 *);
+void RefreshAnimationFrameControls(struct Data_func_ov019_021f9654_arg0 *);
+void RefreshEditorRecordButtons(struct Data_func_ov019_021fae68_arg0 *);
+void RefreshEditorObjectAnimationSlots(struct Data_func_ov019_021fb330_arg0 *);
 void target_021fbc8c(struct Data_func_ov019_021fbc8c_arg0 *, s32, s32);
-void target_021fc9c0(struct Data_func_ov019_021fc9c0_arg0 *);
-void target_021fccf0(struct Data_func_ov019_021fccf0_arg0 *);
-void target_021fd060(struct Data_func_ov019_021fd060_arg0 *);
+void ResetEditorPanelControlVisibility(struct Data_func_ov019_021fc9c0_arg0 *);
+void RefreshEditorSlotButtons(struct Data_func_ov019_021fccf0_arg0 *);
+void RefreshEditorListEntryButtons(struct Data_func_ov019_021fd060_arg0 *);
 void target_021fe774(struct Data_func_ov019_021fe774_arg0 *);
-void target_021fe924(struct Data_func_ov019_021fe924_arg0 *, s32);
-void target_021ffb18(struct Data_func_ov019_021ffb18_arg0 *, s32);
-void target_022032e4(void *, struct Data_func_ov019_022032e4_arg1 *, s32, int);
-void target_022033b4(struct Data_func_ov019_022033b4_arg0 *, struct Data_func_ov019_022033b4_arg1 *, s32, s32);
-void target_02203498(void *, struct Data_func_ov019_02203498_arg1 *, s32, s32);
-void target_02203568(struct Data_func_ov019_02203568_arg0 *);
-void target_02203818(struct Data_func_ov019_02203818_arg0 *);
-void target_02203a44(struct Data_func_ov019_02203a44_arg0 *);
-void target_02203c30(struct Data_func_ov019_02203c30_arg0 *);
-void target_02203dd0(struct Data_func_ov019_02203dd0_arg0 *);
-void target_02203ea0(struct Data_func_ov019_02203ea0_arg0 *);
-void target_0220421c(struct Data_func_ov019_0220421c_arg0 *, s32, s32);
-void target_022043bc(void);
-void target_02204418(void);
+void DrawEditorOptionCaption(struct Data_func_ov019_021fe924_arg0 *, s32);
+void ShowEditorActionChoiceHelp(struct Data_func_ov019_021ffb18_arg0 *, s32);
+void ShowSlidingEditorControl_022032e4(void *, struct Data_func_ov019_022032e4_arg1 *, s32, int);
+void ShowSlidingEditorControl_022033b4(struct Data_func_ov019_022033b4_arg0 *, struct Data_func_ov019_022033b4_arg1 *, s32, s32);
+void ShowSlidingEditorControl_02203498(void *, struct Data_func_ov019_02203498_arg1 *, s32, s32);
+void ShowEditorCursorWidget(struct Data_func_ov019_02203568_arg0 *);
+void PositionEditorList(struct Data_func_ov019_02203818_arg0 *);
+void ConfigureEditorCursor(struct Data_func_ov019_02203a44_arg0 *);
+void ActivateEditorPanel_02203c30(struct Data_func_ov019_02203c30_arg0 *);
+void ActivateEditorPanel_02203dd0(struct Data_func_ov019_02203dd0_arg0 *);
+void ActivateEditorPanel_02203ea0(struct Data_func_ov019_02203ea0_arg0 *);
+void PositionEditorPanel_0220421c(struct Data_func_ov019_0220421c_arg0 *, s32, s32);
+void SetEditorInputMode1(void);
+void SetEditorInputMode2(void);
 
-void ov019_021ffe5c_usa_recovered_types(struct Data_func_ov019_021ffe5c_arg0 *arg0, s32 arg1) {
+void OpenEditorChoiceGridPanel(struct Data_func_ov019_021ffe5c_arg0 *arg0, s32 arg1) {
     s32 outgoing_8;
     s32 outgoing_4;
     s32 outgoing_0;
@@ -3514,105 +3588,105 @@ block_8:
         temp_r0 = arg0->field_2b730;
         switch (temp_r0) {
         case 0xA:
-            arg0->field_2b814 = target_021e389c(target_0202d690((arg0->field_2b7ec * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0xD, 4), 0U, 0xEU);
+            arg0->field_2b814 = ClampUnsigned_021e389c(ReadRuleBits((arg0->field_2b7ec * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0xD, 4), 0U, 0xEU);
             break;
         case 0x15:
-            arg0->field_2b814 = target_021e389c(target_0202d690((s32) (&arg0->padding_0[0x770] + 0x2B000 + (arg0->field_2b7e8 * 8)), 6, 4), 0U, 0xEU);
+            arg0->field_2b814 = ClampUnsigned_021e389c(ReadRuleBits((s32) (&arg0->padding_0[0x770] + 0x2B000 + (arg0->field_2b7e8 * 8)), 6, 4), 0U, 0xEU);
             break;
         case 0x17:
-            arg0->field_2b814 = target_021e389c(target_0202d690((s32) (&arg0->padding_0[0x770] + 0x2B000 + (arg0->field_2b7e8 * 8)), 0xC, 4), 0U, 0xEU);
+            arg0->field_2b814 = ClampUnsigned_021e389c(ReadRuleBits((s32) (&arg0->padding_0[0x770] + 0x2B000 + (arg0->field_2b7e8 * 8)), 0xC, 4), 0U, 0xEU);
             break;
         case 0x23:
-            arg0->field_2b814 = target_021e389c(target_0202d690((arg0->field_2b7ec * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0xC, 4), 0U, 0xEU);
+            arg0->field_2b814 = ClampUnsigned_021e389c(ReadRuleBits((arg0->field_2b7ec * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0xC, 4), 0U, 0xEU);
             break;
         case 0x2E:
-            arg0->field_2b814 = target_021e389c(target_0202d690((arg0->field_2b7ec * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0x12, 4), 0U, 0xEU);
+            arg0->field_2b814 = ClampUnsigned_021e389c(ReadRuleBits((arg0->field_2b7ec * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 0x12, 4), 0U, 0xEU);
             break;
         case 0x30:
-            arg0->field_2b814 = target_021e389c(target_0202d690((arg0->field_2b7ec * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 8, 4), 0U, 0xEU);
+            arg0->field_2b814 = ClampUnsigned_021e389c(ReadRuleBits((arg0->field_2b7ec * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 8, 4), 0U, 0xEU);
             break;
         case 0x35:
-            arg0->field_2b814 = target_021e389c(target_0202d690((arg0->field_2b7ec * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 8, 4), 0U, 0xEU);
+            arg0->field_2b814 = ClampUnsigned_021e389c(ReadRuleBits((arg0->field_2b7ec * 0xC) + (s32) (&arg0->padding_0[0x7A0] + 0x2B000), 8, 4), 0U, 0xEU);
             break;
         case 0x42:
-            arg0->field_2b814 = target_0202d690((s32) &(&arg0->padding_0[0x48] + 0x2B800)[arg0->field_2b7e8], 4, 4);
+            arg0->field_2b814 = ReadRuleBits((s32) &(&arg0->padding_0[0x48] + 0x2B800)[arg0->field_2b7e8], 4, 4);
             break;
         }
     }
 dispatch:
-    target_022032e4(arg0, (struct Data_func_ov019_022032e4_arg1 *) (&arg0->padding_0[0x1F8] + 0xA800), arg1, 1);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_0[0xAD0] + 0xA000), 0);
+    ShowSlidingEditorControl_022032e4(arg0, (struct Data_func_ov019_022032e4_arg1 *) (&arg0->padding_0[0x1F8] + 0xA800), arg1, 1);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0xAD0] + 0xA000), 0);
     temp_r0_2 = arg0->field_2b730;
     switch (temp_r0_2) {
     case 0xA:
-        target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, (struct Data_func_02038ca0_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) target_0200c3cc(&target_021a2760, 0x140092));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, (struct Data_DrawEditorPromptBackground_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) GetMessageString(&target_021a2760, 0x140092));
         break;
     case 0x15:
-        target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, (struct Data_func_02038ca0_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) target_0200c3cc(&target_021a2760, 0x14007C));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, (struct Data_DrawEditorPromptBackground_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) GetMessageString(&target_021a2760, 0x14007C));
         break;
     case 0x17:
-        target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, (struct Data_func_02038ca0_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) target_0200c3cc(&target_021a2760, 0x140082));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, (struct Data_DrawEditorPromptBackground_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) GetMessageString(&target_021a2760, 0x140082));
         break;
     case 0x23:
-        target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, (struct Data_func_02038ca0_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) target_0200c3cc(&target_021a2760, 0x14006B));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, (struct Data_DrawEditorPromptBackground_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) GetMessageString(&target_021a2760, 0x14006B));
         break;
     case 0x2E:
-        target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, (struct Data_func_02038ca0_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) target_0200c3cc(&target_021a2760, 0x140061));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, (struct Data_DrawEditorPromptBackground_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) GetMessageString(&target_021a2760, 0x140061));
         break;
     case 0x30:
-        target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, (struct Data_func_02038ca0_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) target_0200c3cc(&target_021a2760, 0x14005F));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, (struct Data_DrawEditorPromptBackground_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) GetMessageString(&target_021a2760, 0x14005F));
         break;
     case 0x35:
-        target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, (struct Data_func_02038ca0_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) target_0200c3cc(&target_021a2760, 0x14005D));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, (struct Data_DrawEditorPromptBackground_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) GetMessageString(&target_021a2760, 0x14005D));
         break;
     case 0x42:
-        target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, (struct Data_func_02038ca0_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) target_0200c3cc(&target_021a2760, 0x14009A));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, (struct Data_DrawEditorPromptBackground_arg1 *) (&arg0->padding_0[0x128] + 0x2400), (s32) GetMessageString(&target_021a2760, 0x14009A));
         break;
     }
-    target_021fc9c0((struct Data_func_ov019_021fc9c0_arg0 *) arg0);
-    target_0200136c(&target_0220f170);
-    target_02009380(&target_021a0ad0, &target_0220f444, 0, 0);
-    target_02008e20((struct Data_func_02008e20_arg0 *) &target_021a0b0c, 0U);
+    ResetEditorPanelControlVisibility((struct Data_func_ov019_021fc9c0_arg0 *) arg0);
+    LoadTwoResources(&target_0220f170);
+    LoadScreenTilemap(&target_021a0ad0, &target_0220f444, 0, 0);
+    FillTilemapRange((struct Data_FillTilemapRange_arg0 *) &target_021a0b0c, 0U);
     temp_r0_3 = arg0->field_2b730;
     switch (temp_r0_3) {
     case 0xA:
         outgoing_0 = 1;
         outgoing_4 = 0;
         outgoing_8 = 1;
-        target_021f8a94((struct Data_func_ov019_021f8a94_arg0 *) arg0, 0, 1, 0, outgoing_0, outgoing_4, outgoing_8);
-        target_021f168c((struct Data_func_ov019_021f168c_arg0 *) arg0, 0);
+        UpdateObjectSelectorButtons((struct Data_func_ov019_021f8a94_arg0 *) arg0, 0, 1, 0, outgoing_0, outgoing_4, outgoing_8);
+        LoadEditorBackgrounds((struct Data_func_ov019_021f168c_arg0 *) arg0, 0);
         break;
     case 0x0:
         outgoing_0 = 1;
         outgoing_4 = 1;
         outgoing_8 = 0;
-        target_021f8a94((struct Data_func_ov019_021f8a94_arg0 *) arg0, 0, 1, 1, outgoing_0, outgoing_4, outgoing_8);
-        target_021f168c((struct Data_func_ov019_021f168c_arg0 *) arg0, 1);
+        UpdateObjectSelectorButtons((struct Data_func_ov019_021f8a94_arg0 *) arg0, 0, 1, 1, outgoing_0, outgoing_4, outgoing_8);
+        LoadEditorBackgrounds((struct Data_func_ov019_021f168c_arg0 *) arg0, 1);
         break;
     case 0x17:
         outgoing_0 = 1;
         outgoing_4 = 0;
         outgoing_8 = 0;
-        target_021f8a94((struct Data_func_ov019_021f8a94_arg0 *) arg0, 0, 1, 1, outgoing_0, outgoing_4, outgoing_8);
-        target_021f168c((struct Data_func_ov019_021f168c_arg0 *) arg0, 0);
+        UpdateObjectSelectorButtons((struct Data_func_ov019_021f8a94_arg0 *) arg0, 0, 1, 1, outgoing_0, outgoing_4, outgoing_8);
+        LoadEditorBackgrounds((struct Data_func_ov019_021f168c_arg0 *) arg0, 0);
         break;
     case 0x42:
         outgoing_0 = 1;
         outgoing_4 = 0;
         outgoing_8 = 0;
-        target_021f8a94((struct Data_func_ov019_021f8a94_arg0 *) arg0, 0, 1, 1, outgoing_0, outgoing_4, outgoing_8);
-        target_0200136c(&target_0220f170);
-        target_02007f08(&target_021a0a6c, 0x34, &target_0220f31c, 0);
-        target_02007f08(&target_021a0a6c, 0x18, &target_0220f328, 0);
+        UpdateObjectSelectorButtons((struct Data_func_ov019_021f8a94_arg0 *) arg0, 0, 1, 1, outgoing_0, outgoing_4, outgoing_8);
+        LoadTwoResources(&target_0220f170);
+        LoadBackgroundDefault(&target_021a0a6c, 0x34, &target_0220f31c, 0);
+        LoadBackgroundDefault(&target_021a0a6c, 0x18, &target_0220f328, 0);
         break;
     default:
         outgoing_0 = 1;
         outgoing_4 = 0;
         outgoing_8 = 0;
-        target_021f8a94((struct Data_func_ov019_021f8a94_arg0 *) arg0, 0, 1, 0, outgoing_0, outgoing_4, outgoing_8);
-        target_021f168c((struct Data_func_ov019_021f168c_arg0 *) arg0, 0);
+        UpdateObjectSelectorButtons((struct Data_func_ov019_021f8a94_arg0 *) arg0, 0, 1, 0, outgoing_0, outgoing_4, outgoing_8);
+        LoadEditorBackgrounds((struct Data_func_ov019_021f168c_arg0 *) arg0, 0);
         break;
     }
-    target_02203568((struct Data_func_ov019_02203568_arg0 *) arg0);
-    target_021e9ca4((struct Data_func_ov019_021e9ca4_arg0 *) arg0);
+    ShowEditorCursorWidget((struct Data_func_ov019_02203568_arg0 *) arg0);
+    HideInactiveEditorPanel((struct Data_func_ov019_021e9ca4_arg0 *) arg0);
 }

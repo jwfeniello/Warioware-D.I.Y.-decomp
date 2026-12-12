@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetCappedSceneCounter ov005_021f08d0_usa_GetCappedSceneCounter
+#define ParseTransferRecordNumber target_021dea28
+/* NAMES END */
 typedef unsigned char u8;
 struct Counter {
   u8 reserved[2];
@@ -5,13 +9,13 @@ struct Counter {
 };
 extern "C" {
 extern u8 *target_021a2b90;
-unsigned target_021dea28(u8 *);
+unsigned ParseTransferRecordNumber(u8 *);
 }
 
-extern "C" unsigned ov005_021f08d0_usa_GetCappedSceneCounter() {
+extern "C" unsigned GetCappedSceneCounter() {
   u8 *state = target_021a2b90;
   if (*(int *)(state + 0x1bc4) <= 0)
     return 0;
-  unsigned count = target_021dea28((u8 *)((int)(state + 0x1bc8) + 2));
+  unsigned count = ParseTransferRecordNumber((u8 *)((int)(state + 0x1bc8) + 2));
   return count < 100 ? count : 99;
 }

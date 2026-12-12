@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NetworkSendPacket main_02024a1c_usa_ghidra_stack
+#define MemClearWrapper target_02020b8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -57,18 +61,18 @@ typedef int code();
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 extern s32 target_02245088();
-extern void target_02020b8c();
+extern void MemClearWrapper();
 
-int main_02024a1c_usa_ghidra_stack(undefined *arg0,undefined *arg1)
+int NetworkSendPacket(undefined *arg0,undefined *arg1)
 
 {
   int iVar1;
   
   if (*arg0 == '\0') {
-    target_02020b8c(0x17d1);
+    MemClearWrapper(0x17d1);
   }
   if (*(int *)(arg0 + 0x31c0) == 0) {
-    target_02020b8c(0x17d2);
+    MemClearWrapper(0x17d2);
   }
   if (arg1 == (undefined *)0x0) {
     return 0;

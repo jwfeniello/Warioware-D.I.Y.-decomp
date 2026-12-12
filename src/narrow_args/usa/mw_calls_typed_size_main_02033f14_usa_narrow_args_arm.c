@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSoundPlayerPanFromPosition main_02033f14_usa_narrow_args
+#define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
+#define SndPlayerSetTrackPan target_0208c3d0_a2397056289
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,11 +35,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-s32 target_0208e9f8(s32, s32, s32, s32, s32, s32);
+s32 NNS_SndArcPlayerStartSeqArcEx(s32, s32, s32, s32, s32, s32);
 void target_0208c3d0(void **, s32, s8);
 
-void main_02033f14_usa_narrow_args(s32 arg0, s32 arg1, s32 arg2) {
-    extern void target_0208c3d0_a2397056289(void **, s32, s32);
+void SetSoundPlayerPanFromPosition(s32 arg0, s32 arg1, s32 arg2) {
+    extern void SndPlayerSetTrackPan(void **, s32, s32);
     s32 outgoing_4;
     s32 outgoing_0;
     s32 var_r4;
@@ -48,7 +53,7 @@ void main_02033f14_usa_narrow_args(s32 arg0, s32 arg1, s32 arg2) {
     if (var_r4 > 0x7F) {
         var_r4 = 0x7F;
     }
-    target_0208e9f8(arg0 + 0x10C8, 7, -1, -1, outgoing_0, outgoing_4);
-    target_0208c3d0_a2397056289(arg0 + 0x10C8, 0xFFFF, var_r4);
+    NNS_SndArcPlayerStartSeqArcEx(arg0 + 0x10C8, 7, -1, -1, outgoing_0, outgoing_4);
+    SndPlayerSetTrackPan(arg0 + 0x10C8, 0xFFFF, var_r4);
 }
 

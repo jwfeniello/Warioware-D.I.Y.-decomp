@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowMenuTransitionMessage ov004_021e4cbc_usa_recovered_types
+#define GetMessageString target_0200c3cc
+#define SetMenuMessageTextExpanded target_02043ae4
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define CountMenuStorageEntries target_0202a29c
+#define HasStorageNotification target_0202a328
+#define SetupSpriteWithResource target_02007a40
+#define ActivateButtonAndPlaySound target_02037bd4
+#define InitMenuScene target_021dfe7c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,16 +49,16 @@ extern u8 target_021a2b5c;
 extern u8 target_021a2b5d;
 extern u8 target_021a2b62;
 extern u8 target_021a2b73;
-s32 target_02007eb0(s32);
-s32 target_0202a29c(M2C_UNK *, s32);
-s32 target_0202a328(void *);
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void target_02007a40(void *, s32, void *, s32, s32);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_02043ae4(void *, s32);
-void target_021dfe7c(void *);
+s32 GetSpriteShapeSizeIndex(s32);
+s32 CountMenuStorageEntries(M2C_UNK *, s32);
+s32 HasStorageNotification(void *);
+s8 * GetMessageString(M2C_UNK *, s32);
+void SetupSpriteWithResource(void *, s32, void *, s32, s32);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void SetMenuMessageTextExpanded(void *, s32);
+void InitMenuScene(void *);
 
-void ov004_021e4cbc_usa_recovered_types(void *arg0, u32 arg1) {
+void ShowMenuTransitionMessage(void *arg0, u32 arg1) {
     s32 var_r1;
     s32 var_r2;
 
@@ -55,29 +66,29 @@ void ov004_021e4cbc_usa_recovered_types(void *arg0, u32 arg1) {
     case 0:
         switch (target_021a2b5c) {
         case 0:
-            target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x8016C));
+            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x8016C));
             return;
         case 1:
-            target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x80167));
+            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x80167));
             return;
         case 2:
-            target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x80168));
+            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x80168));
             return;
         }
         break;
     case 1:
-        target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x80000));
+        SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x80000));
         return;
     case 2:
         switch (target_021a2b73) {
         case 0:
-            target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x80190));
+            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x80190));
             return;
         case 1:
-            target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x80192));
+            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x80192));
             return;
         case 2:
-            target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x80191));
+            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x80191));
             return;
         }
         break;
@@ -86,10 +97,10 @@ void ov004_021e4cbc_usa_recovered_types(void *arg0, u32 arg1) {
         var_r2 = 0;
 while (var_r2 < 0x20) { if (M2C_FIELD((arg0 + (var_r2 * 4)), s32 *, 0x2BB4) == 1) { var_r1 = 1; break; } var_r2++; }
         if (var_r1 != 0) {
-            target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x800E6));
+            SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x800E6));
             return;
         }
-        target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x800E5));
+        SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x800E5));
         return;
         return;
     default:

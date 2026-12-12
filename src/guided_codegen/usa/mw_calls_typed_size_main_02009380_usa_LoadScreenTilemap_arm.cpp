@@ -1,3 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadScreenTilemap main_02009380_usa_LoadScreenTilemap
+#define FreeHeapLocked target_0200274c
+#define LoadFile target_02001304
+#define AllocWithFlags target_02002730
+#define RegisterGraphicsResourceData target_02095860
+#define GetNscrScreenData target_020885a0
+#define AllocTilemapBuffer target_02008cb4
+#define CopyGraphicsDataToVram target_02008f1c
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Tilemap {
@@ -11,25 +21,25 @@ struct Screen {
   u8 tiles[1];
 };
 extern "C" {
-void *target_02001304(const char *, int), *target_02002730(unsigned, int);
-void target_0200274c(void *), target_02095860(void *, void *),
-    target_020885a0(void *, Screen **), target_02008cb4(Tilemap *, u16, u16),
-    target_02008f1c(Tilemap *, int, void *, int, unsigned);
+void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
+void FreeHeapLocked(void *), RegisterGraphicsResourceData(void *, void *),
+    GetNscrScreenData(void *, Screen **), AllocTilemapBuffer(Tilemap *, u16, u16),
+    CopyGraphicsDataToVram(Tilemap *, int, void *, int, unsigned);
 }
 
-extern "C" void main_02009380_usa_LoadScreenTilemap(Tilemap *map,
+extern "C" void LoadScreenTilemap(Tilemap *map,
                                                     const char *path, int dest,
                                                     int compressed) {
-  void *file = target_02001304(path, 0);
+  void *file = LoadFile(path, 0);
   if (compressed) {
-    void *unpacked = target_02002730(*(unsigned *)file >> 8, 0);
-    target_02095860(file, unpacked);
+    void *unpacked = AllocWithFlags(*(unsigned *)file >> 8, 0);
+    RegisterGraphicsResourceData(file, unpacked);
     if (file)
-      target_0200274c(file);
+      FreeHeapLocked(file);
     file = unpacked;
   }
   Screen *screen = 0;
-  target_020885a0(file, &screen);
+  GetNscrScreenData(file, &screen);
   switch (screen->format) {
   case 0:
     map->format = 0;
@@ -42,8 +52,8 @@ extern "C" void main_02009380_usa_LoadScreenTilemap(Tilemap *map,
     break;
   }
   if (!map->data)
-    target_02008cb4(map, screen->width / 8, screen->height / 8);
-  target_02008f1c(map, dest, screen->tiles, 0, screen->bytes);
+    AllocTilemapBuffer(map, screen->width / 8, screen->height / 8);
+  CopyGraphicsDataToVram(map, dest, screen->tiles, 0, screen->bytes);
   if (file)
-    target_0200274c(file);
+    FreeHeapLocked(file);
 }

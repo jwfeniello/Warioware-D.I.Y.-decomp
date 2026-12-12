@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReleaseMenuSceneResources ov004_021e3f28_usa_m2cvirtual
+#define ReleaseTileBuffer target_02008dec
+#define FreeDynamicBuffer target_020079c0
+#define ReleaseImageBuffer target_01ff8364
+#define FreeHeapLocked target_0200274c
+#define FreeResourceSlot target_0200c390
+#define DestroySceneWidgetResources target_02035ad4
+#define ReleaseWidgetBuffers target_0203b2e8
+#define ReleaseSceneImageBuffer target_021de6b0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -41,17 +52,17 @@ struct MethodTable9 {
     virtual void reserved_8();
     virtual M2C_UNK invoke(...);
 };
-extern "C" M2C_UNK target_01ff8364(...);
-extern "C" M2C_UNK target_0200274c(...);
-extern "C" M2C_UNK target_020079c0(...);
-extern "C" M2C_UNK target_02008dec(...);
-extern "C" M2C_UNK target_0200c390(...);
-extern "C" M2C_UNK target_02035ad4(...);
-extern "C" M2C_UNK target_0203b2e8(...);
-extern "C" M2C_UNK target_021de6b0(...);
+extern "C" M2C_UNK ReleaseImageBuffer(...);
+extern "C" M2C_UNK FreeHeapLocked(...);
+extern "C" M2C_UNK FreeDynamicBuffer(...);
+extern "C" M2C_UNK ReleaseTileBuffer(...);
+extern "C" M2C_UNK FreeResourceSlot(...);
+extern "C" M2C_UNK DestroySceneWidgetResources(...);
+extern "C" M2C_UNK ReleaseWidgetBuffers(...);
+extern "C" M2C_UNK ReleaseSceneImageBuffer(...);
 extern "C" M2C_UNK target_021a2760;
 
-extern "C" void ov004_021e3f28_usa_m2cvirtual(void *arg0) {
+extern "C" void ReleaseMenuSceneResources(void *arg0) {
     struct ObjectFields {
         u8 reserved_0[11328];
         s32 field_2c40;
@@ -71,80 +82,80 @@ extern "C" void ov004_021e3f28_usa_m2cvirtual(void *arg0) {
     s32 var_r7_8;
     s32 var_r7_9;
 
-    target_02035ad4();
-    target_021de6b0(((u8 *)arg0) + 0x3160);
-    target_0203b2e8(((u8 *)arg0) + 0x3FA8);
-    target_01ff8364(((u8 *)arg0) + 0x30EC);
-    target_01ff8364(((u8 *)arg0) + 0x3114);
+    DestroySceneWidgetResources();
+    ReleaseSceneImageBuffer(((u8 *)arg0) + 0x3160);
+    ReleaseWidgetBuffers(((u8 *)arg0) + 0x3FA8);
+    ReleaseImageBuffer(((u8 *)arg0) + 0x30EC);
+    ReleaseImageBuffer(((u8 *)arg0) + 0x3114);
     var_r7 = 0;
     do {
-        target_02008dec((var_r7 * 0x14) + (((u8 *)arg0) + 0x2C50));
+        ReleaseTileBuffer((var_r7 * 0x14) + (((u8 *)arg0) + 0x2C50));
         var_r7 += 1;
     } while (var_r7 < 5);
     var_r7_2 = 0;
     do {
-        target_02008dec((var_r7_2 * 0x14) + (((u8 *)arg0) + 0x2CB4));
+        ReleaseTileBuffer((var_r7_2 * 0x14) + (((u8 *)arg0) + 0x2CB4));
         var_r7_2 += 1;
     } while (var_r7_2 < 4);
     var_r7_3 = 0;
     do {
-        target_02008dec((var_r7_3 * 0x14) + (((u8 *)arg0) + 0x2D04));
+        ReleaseTileBuffer((var_r7_3 * 0x14) + (((u8 *)arg0) + 0x2D04));
         var_r7_3 += 1;
     } while (var_r7_3 < 2);
     var_r7_4 = 0;
     do {
-        target_02008dec((var_r7_4 * 0x14) + (((u8 *)arg0) + 0x2D2C));
+        ReleaseTileBuffer((var_r7_4 * 0x14) + (((u8 *)arg0) + 0x2D2C));
         var_r7_4 += 1;
     } while (var_r7_4 < 5);
     var_r7_5 = 0;
     do {
-        target_02008dec((var_r7_5 * 0x14) + (((u8 *)arg0) + 0x2D90));
+        ReleaseTileBuffer((var_r7_5 * 0x14) + (((u8 *)arg0) + 0x2D90));
         var_r7_5 += 1;
     } while (var_r7_5 < 4);
     var_r7_6 = 0;
     do {
-        target_02008dec((var_r7_6 * 0x14) + (((u8 *)arg0) + 0x2DE0));
+        ReleaseTileBuffer((var_r7_6 * 0x14) + (((u8 *)arg0) + 0x2DE0));
         var_r7_6 += 1;
     } while (var_r7_6 < 2);
     var_r7_7 = 0;
     do {
-        target_02008dec((var_r7_7 * 0x14) + (((u8 *)arg0) + 0x2E08));
+        ReleaseTileBuffer((var_r7_7 * 0x14) + (((u8 *)arg0) + 0x2E08));
         var_r7_7 += 1;
     } while (var_r7_7 < 4);
     var_r7_8 = 0;
     do {
-        target_02008dec((var_r7_8 * 0x14) + (((u8 *)arg0) + 0x2E58));
+        ReleaseTileBuffer((var_r7_8 * 0x14) + (((u8 *)arg0) + 0x2E58));
         var_r7_8 += 1;
     } while (var_r7_8 < 0xB);
     var_r7_9 = 0;
     do {
-        target_02008dec((var_r7_9 * 0x14) + (((u8 *)arg0) + 0x2F34));
+        ReleaseTileBuffer((var_r7_9 * 0x14) + (((u8 *)arg0) + 0x2F34));
         var_r7_9 += 1;
     } while (var_r7_9 < 2);
     var_r7_10 = 0;
     do {
-        target_02008dec((var_r7_10 * 0x14) + (((u8 *)arg0) + 0x2F5C));
+        ReleaseTileBuffer((var_r7_10 * 0x14) + (((u8 *)arg0) + 0x2F5C));
         var_r7_10 += 1;
     } while (var_r7_10 < 0xE);
     var_r7_11 = 0;
     do {
-        target_02008dec((var_r7_11 * 0x14) + (((u8 *)arg0) + 0x3074));
+        ReleaseTileBuffer((var_r7_11 * 0x14) + (((u8 *)arg0) + 0x3074));
         var_r7_11 += 1;
     } while (var_r7_11 < 4);
-    target_02008dec(((u8 *)arg0) + 0x30C4);
-    target_02008dec(((u8 *)arg0) + 0x30D8);
-    target_020079c0(((u8 *)arg0) + 0x313C);
-    target_020079c0(((u8 *)arg0) + 0x3148);
-    target_020079c0(((u8 *)arg0) + 0x3154);
+    ReleaseTileBuffer(((u8 *)arg0) + 0x30C4);
+    ReleaseTileBuffer(((u8 *)arg0) + 0x30D8);
+    FreeDynamicBuffer(((u8 *)arg0) + 0x313C);
+    FreeDynamicBuffer(((u8 *)arg0) + 0x3148);
+    FreeDynamicBuffer(((u8 *)arg0) + 0x3154);
     ((MethodTable9 *)(((u8 *)(arg0) + 0x38)))->invoke();
     if (object->field_2c40 != 0) {
-        target_0200274c();
+        FreeHeapLocked();
         object->field_2c40 = 0;
     }
     if (object->field_2c44 != 0) {
-        target_0200274c();
+        FreeHeapLocked();
         object->field_2c44 = 0;
     }
-    target_0200c390(&target_021a2760, 8);
+    FreeResourceSlot(&target_021a2760, 8);
 }
 

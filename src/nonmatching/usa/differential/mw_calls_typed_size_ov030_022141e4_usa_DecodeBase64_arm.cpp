@@ -1,9 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DecodeBase64 ov030_022141e4_usa_DecodeBase64
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 typedef int s32;
 
-extern "C" s32 ov030_022141e4_usa_DecodeBase64(const s8 *src, u32 len, u8 *dst, u32 cap)
+extern "C" s32 DecodeBase64(const s8 *src, u32 len, u8 *dst, u32 cap)
 {
     s32 bits;
     s32 outLen;

@@ -1,4 +1,23 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadExceptionActionEntry main_020b66c8_usa_recovered_locals
+#define DecodeUnsignedNumber target_020b4a08
+#define DecodeSignedNumber target_020b497c
+#define FindExceptionRecord target_020b4af8
+#define ExecuteUnwindActions target_020b4fa4
+#define FindMostRecentException target_020b5854
+#define IsInSpecification target_020b59a8
+#define ThrowCatchCompare target_020b64bc
+#define GetExceptionActionType target_020b4c00
+#define NextAction target_020b4c1c
+#define FindExceptionHandler target_020b5b38
+#define HandleUnexpected target_020b5ad8
+#define SetupExceptionCatchInfo target_020b5d14
+#define ThrowHandler target_020b5d70
+#define DynamicCastSearch target_020b6154
+#define CallTerminate target_020b646c
+#define RestoreExceptionContextAndJump target_020b67b8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,24 +48,24 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_020b4af8_arg1 {
+struct Data_FindExceptionRecord_arg1 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
 };
-struct Data_func_020b4c00_arg0 {
+struct Data_GetExceptionActionType_arg0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_020b4c1c_arg0 {
+struct Data_NextAction_arg0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_020b4fa4_arg1 {
+struct Data_ExecuteUnwindActions_arg1 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_020b5854_arg1 {
+struct Data_FindMostRecentException_arg1 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -54,7 +73,7 @@ struct Data_func_020b5854_arg1 {
     u32 field_10;
     u32 field_14;
 };
-struct Data_func_020b5854_arg0 {
+struct Data_FindMostRecentException_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -63,24 +82,24 @@ struct Data_func_020b5854_arg0 {
     u32 field_14;
     u32 field_18;
 };
-struct Data_func_020b59a8_arg1 {
+struct Data_IsInSpecification_arg1 {
     u32 field_0;
     u8 padding_4[8];
     u32 field_c;
 };
-struct Data_func_020b5ad8_arg0 {
+struct Data_HandleUnexpected_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
     u8 padding_c[12];
     u32 field_18;
 };
-struct Data_func_020b5ad8_arg2 {
+struct Data_HandleUnexpected_arg2 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
 };
-struct Data_func_020b5b38_arg1 {
+struct Data_FindExceptionHandler_arg1 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -88,7 +107,7 @@ struct Data_func_020b5b38_arg1 {
     u32 field_10;
     u32 field_14;
 };
-struct Data_func_020b5b38_arg0 {
+struct Data_FindExceptionHandler_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -97,14 +116,14 @@ struct Data_func_020b5b38_arg0 {
     u32 field_14;
     u32 field_18;
 };
-struct Data_func_020b5d14_arg0 {
+struct Data_SetupExceptionCatchInfo_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
     u8 padding_c[12];
     u32 field_18;
 };
-struct Data_func_020b5d70_arg0 {
+struct Data_ThrowHandler_arg0 {
     u8 padding_0[16];
     u32 field_10;
 };
@@ -117,18 +136,18 @@ struct Data_func_020b666c_arg0 {
     u16 field_68;
     u8 field_6a;
 };
-struct Data_func_020b66c8_arg1 {
+struct Data_ReadExceptionActionEntry_arg1 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_020b66c8_arg0 {
+struct Data_ReadExceptionActionEntry_arg0 {
     u8 padding_0[104];
     u16 field_68;
     u8 field_6a;
     u8 field_6b;
     u8 field_6c;
 };
-struct Data_func_020b67b8_arg0 {
+struct Data_RestoreExceptionContextAndJump_arg0 {
     u8 padding_0[44];
     u32 field_2c;
     u32 field_30;
@@ -144,25 +163,25 @@ struct Data_func_020b67b8_arg0 {
     u32 field_64;
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_020b497c(s8 *, s32 *);
-s32 target_020b4af8(s32, struct Data_func_020b4af8_arg1 *);
-s32 target_020b4fa4(u8 **, struct Data_func_020b4fa4_arg1 *, void *);
-s32 target_020b5854(struct Data_func_020b5854_arg0 *, struct Data_func_020b5854_arg1 *);
-s32 target_020b59a8(u8 *, struct Data_func_020b59a8_arg1 *);
-s32 target_020b64bc(u8 *, u8 *, u32 *);
-u32 target_020b4c00(struct Data_func_020b4c00_arg0 *);
-u32 target_020b4c1c(struct Data_func_020b4c1c_arg0 *);
-void * target_020b4a08(u8 *, s32 *);
-void * target_020b5b38(struct Data_func_020b5b38_arg0 *, struct Data_func_020b5b38_arg1 *, s32 *);
-void target_020b5ad8(struct Data_func_020b5ad8_arg0 *, u32 *, struct Data_func_020b5ad8_arg2 *, void *);
-void target_020b5d14(struct Data_func_020b5d14_arg0 *, s32, s32);
-void target_020b5d70(struct Data_func_020b5d70_arg0 *);
-void target_020b6154(s32 *, void *, u32 *);
-void target_020b646c(void);
-void target_020b66c8(struct Data_func_020b66c8_arg0 *, struct Data_func_020b66c8_arg1 *);
-void target_020b67b8(struct Data_func_020b67b8_arg0 *, void *);
+s32 DecodeSignedNumber(s8 *, s32 *);
+s32 FindExceptionRecord(s32, struct Data_FindExceptionRecord_arg1 *);
+s32 ExecuteUnwindActions(u8 **, struct Data_ExecuteUnwindActions_arg1 *, void *);
+s32 FindMostRecentException(struct Data_FindMostRecentException_arg0 *, struct Data_FindMostRecentException_arg1 *);
+s32 IsInSpecification(u8 *, struct Data_IsInSpecification_arg1 *);
+s32 ThrowCatchCompare(u8 *, u8 *, u32 *);
+u32 GetExceptionActionType(struct Data_GetExceptionActionType_arg0 *);
+u32 NextAction(struct Data_NextAction_arg0 *);
+void * DecodeUnsignedNumber(u8 *, s32 *);
+void * FindExceptionHandler(struct Data_FindExceptionHandler_arg0 *, struct Data_FindExceptionHandler_arg1 *, s32 *);
+void HandleUnexpected(struct Data_HandleUnexpected_arg0 *, u32 *, struct Data_HandleUnexpected_arg2 *, void *);
+void SetupExceptionCatchInfo(struct Data_SetupExceptionCatchInfo_arg0 *, s32, s32);
+void ThrowHandler(struct Data_ThrowHandler_arg0 *);
+void DynamicCastSearch(s32 *, void *, u32 *);
+void CallTerminate(void);
+void target_020b66c8(struct Data_ReadExceptionActionEntry_arg0 *, struct Data_ReadExceptionActionEntry_arg1 *);
+void RestoreExceptionContextAndJump(struct Data_RestoreExceptionContextAndJump_arg0 *, void *);
 
-void main_020b66c8_usa_recovered_locals(struct Data_func_020b66c8_arg0 *arg0, struct Data_func_020b66c8_arg1 *arg1) {
+void ReadExceptionActionEntry(struct Data_ReadExceptionActionEntry_arg0 *arg0, struct Data_ReadExceptionActionEntry_arg1 *arg1) {
     u32 temp_r1;
     u8 var_r2;
     u8 var_r0;
@@ -196,9 +215,9 @@ void main_020b66c8_usa_recovered_locals(struct Data_func_020b66c8_arg0 *arg0, st
     arg0->field_6c = var_r0;
     arg0->field_68 = VOL_FIELD(temp_r1, u8 *, 1) * 0x10;
     arg0->field_68 |= 0x4000;
-    temp_r0_2 = target_020b4a08(temp_r1 + 2, (s32 *) &arg0->padding_0[0x60]);
+    temp_r0_2 = DecodeUnsignedNumber(temp_r1 + 2, (s32 *) &arg0->padding_0[0x60]);
     if (temp_r4 != 0) {
-        target_020b4a08(temp_r0_2, (s32 *) &arg0->padding_0[0x64]);
+        DecodeUnsignedNumber(temp_r0_2, (s32 *) &arg0->padding_0[0x64]);
     }
     if (temp_r4 != 0) {
         if (temp_r5 != 0) {

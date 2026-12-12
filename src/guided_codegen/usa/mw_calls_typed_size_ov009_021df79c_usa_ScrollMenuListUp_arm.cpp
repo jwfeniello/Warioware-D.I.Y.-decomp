@@ -1,12 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ScrollMenuListUp ov009_021df79c_usa_ScrollMenuListUp
+#define PlaySoundEffect target_02005ba4
+#define ActivateButtonAndPlaySound target_02037bd4
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern MemberCallbackRecord target_021e1b80[];
-void target_02005ba4(u8 *, int);
+void PlaySoundEffect(u8 *, int);
 }
 
-extern "C" void ov009_021df79c_usa_ScrollMenuListUp(u8 *s, u8 *button) {
-  target_02005ba4(s + 0x120, 5);
-  target_02037bd4(s, button, 0, 1, 0);
+extern "C" void ScrollMenuListUp(u8 *s, u8 *button) {
+  PlaySoundEffect(s + 0x120, 5);
+  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
   MemberCallbackRecord callback0, callback1, callback2;
   callback0 = target_021e1b80[29];
   callback0.encodedThisAdjustment -= 112;
@@ -23,5 +28,5 @@ extern "C" void ov009_021df79c_usa_ScrollMenuListUp(u8 *s, u8 *button) {
     (*(int *)(s + 0x11268)) = 0;
   (*(int *)(s + 0x11270)) = 8;
   (*(int *)(s + 0x11274)) = 8;
-  target_02005ba4(s + 0x120, 5);
+  PlaySoundEffect(s + 0x120, 5);
 }

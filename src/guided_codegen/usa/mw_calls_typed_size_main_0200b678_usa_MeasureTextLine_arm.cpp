@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MeasureTextLine main_0200b678_usa_MeasureTextLine
+#define NNS_G2dFontFindGlyphIndex target_0208a018
+#define NNS_G2dFontGetCharWidthsFromIndex target_0208a060
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Font {
@@ -5,11 +10,11 @@ struct Font {
   int (*next)(const u8 **);
 };
 extern "C" {
-int target_0208a018(Font *, int);
-signed char *target_0208a060(Font *, int);
+int NNS_G2dFontFindGlyphIndex(Font *, int);
+signed char *NNS_G2dFontGetCharWidthsFromIndex(Font *, int);
 }
 
-extern "C" int main_0200b678_usa_MeasureTextLine(Font *font, int spacing,
+extern "C" int MeasureTextLine(Font *font, int spacing,
                                                  const u8 *input,
                                                  const u8 **next) {
   const u8 *text = input;
@@ -22,10 +27,10 @@ extern "C" int main_0200b678_usa_MeasureTextLine(Font *font, int spacing,
     if (c == 26) {
       text += *text - 1;
     } else {
-      int glyph = target_0208a018(font, c);
+      int glyph = NNS_G2dFontFindGlyphIndex(font, c);
       if (glyph == 65535)
         glyph = font->info[1];
-      width += spacing + target_0208a060(font, glyph)[2];
+      width += spacing + NNS_G2dFontGetCharWidthsFromIndex(font, glyph)[2];
     }
   }
   if (next)

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartWidgetMotionAnimated main_0200f954_usa_lines
+#define StartWidgetMotion target_0200d78c
+#define UpdateAnimationTimer target_0200d814
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,17 +61,17 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void target_0200d78c();
-extern void target_0200d814();
+extern void StartWidgetMotion();
+extern void UpdateAnimationTimer();
 
-void main_0200f954_usa_lines(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void StartWidgetMotionAnimated(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
 {
-  target_0200d814((void *)(param_1 + 0x24));
-  target_0200d78c((void *)(param_1 + 0x24),0,-1,0,0,'\0','\x01');
-  target_0200d78c((void *)(param_1 + 0x24),1,-1,0,0,'\0','\x03');
-  target_0200d78c((void *)(param_1 + 0x24),8,-1,0,0,'\0','\x02');
-  target_0200d78c((void *)(param_1 + 0x24),0x10,-1,0,0,'\0','\x02');
+  UpdateAnimationTimer((void *)(param_1 + 0x24));
+  StartWidgetMotion((void *)(param_1 + 0x24),0,-1,0,0,'\0','\x01');
+  StartWidgetMotion((void *)(param_1 + 0x24),1,-1,0,0,'\0','\x03');
+  StartWidgetMotion((void *)(param_1 + 0x24),8,-1,0,0,'\0','\x02');
+  StartWidgetMotion((void *)(param_1 + 0x24),0x10,-1,0,0,'\0','\x02');
   *(byte *)(param_1 + 0x2c) = *(byte *)(param_1 + 0x2c) & ~0x1u | 1;
   return;
 }

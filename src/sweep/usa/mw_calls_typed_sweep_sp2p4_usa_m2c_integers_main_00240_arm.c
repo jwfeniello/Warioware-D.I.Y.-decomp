@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadPaletteFromBuffer main_02007b0c_usa_m2c_integers_sweep_sp2p4_args_implicit
+#define FreeHeapLocked target_0200274c
+#define FindBlockPLTTAndInit target_02088554
+#define CopyHalfwords target_020954f0
+#define MemCopy32 target_020955c4
+#define AllocDynamicBuffer target_02007994
+#define AllocWithFlags target_02002730
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,31 +39,31 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0200274c();
-M2C_UNK target_02088554();
-M2C_UNK target_020954f0();
-M2C_UNK target_020955c4();
-extern s32 target_02007994();
-s32 target_02002730();
+M2C_UNK FreeHeapLocked();
+M2C_UNK FindBlockPLTTAndInit();
+M2C_UNK CopyHalfwords();
+M2C_UNK MemCopy32();
+extern s32 AllocDynamicBuffer();
+s32 AllocWithFlags();
 
-u32 main_02007b0c_usa_m2c_integers_sweep_sp2p4_args_implicit(void *arg0, void *arg1, s32 arg2) {
+u32 LoadPaletteFromBuffer(void *arg0, void *arg1, s32 arg2) {
     void *sp0;
     s32 temp_r0;
     s32 temp_r7_2;
     u32 temp_r7;
 
     temp_r7_2 = M2C_FIELD(arg1, s32 *, 8);
-    temp_r0 = target_02002730(temp_r7_2, 0);
-    target_020955c4(arg1, temp_r0, temp_r7_2);
+    temp_r0 = AllocWithFlags(temp_r7_2, 0);
+    MemCopy32(arg1, temp_r0, temp_r7_2);
     sp0 = NULL;
-    target_02088554(temp_r0, &sp0);
+    FindBlockPLTTAndInit(temp_r0, &sp0);
     temp_r7 = M2C_FIELD(sp0, u32 *, 8);
     if (M2C_FIELD(arg0, s32 *, 4) == 0) {
-        target_02007994(arg0, temp_r7 >> 1);
+        AllocDynamicBuffer(arg0, temp_r7 >> 1);
     }
-    target_020954f0(M2C_FIELD(sp0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 4) + arg2, temp_r7);
+    CopyHalfwords(M2C_FIELD(sp0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 4) + arg2, temp_r7);
     if (temp_r0 != 0) {
-        target_0200274c(temp_r0);
+        FreeHeapLocked(temp_r0);
     }
     return temp_r7;
 }

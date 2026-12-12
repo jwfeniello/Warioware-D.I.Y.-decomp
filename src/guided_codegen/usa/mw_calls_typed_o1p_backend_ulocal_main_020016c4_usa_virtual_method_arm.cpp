@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ComponentAdvanceAndUpdate main_020016c4_usa_virtual_method
+/* NAMES END */
 typedef unsigned char u8;
 struct Component {
   virtual void slot0();
@@ -9,7 +12,7 @@ struct Component {
   virtual void slot6();
   virtual void slot7();
 };
-extern "C" void main_020016c4_usa_virtual_method(Component *obj, int arg1) {
+extern "C" void ComponentAdvanceAndUpdate(Component *obj, int arg1) {
   u8 *self = (u8 *)obj;
   u8 *base = (self + (*(int **)self)[-3]);
   if (base[20])

@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FadeOutScreen_021f7604 ov017_021f7604_usa_m2c
+#define FadeInScreen_021f762c ov017_021f762c_usa_m2c
+#define RefreshSelectedObjectAnimationInfo ov017_021f7424_usa_m2c
+#define CallReleaseGraphicsEditorResources_021f88f8 ov017_021f75c0_usa_m2c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define CallInitializeScenePromptControls target_0203566c
+#define ReleaseGraphicsEditorResources_021f88f8 target_021f88f8
+#define GetObjectAnimationByte target_02030fec
+#define GetObjectFrameTileCount target_0203127c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,39 +29,39 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0200f084();
- target_0203566c();
+ MoveWidgetToAbsolutePositionAlt();
+ CallInitializeScenePromptControls();
  target_021f76dc();
- target_021f88f8();
+ ReleaseGraphicsEditorResources_021f88f8();
 extern M2C_UNK target_021cad24;
 extern s32 target_021a2c64;
 extern s32 target_021a2c68;
-s8 target_02030fec();
-u32 target_0203127c();
+s8 GetObjectAnimationByte();
+u32 GetObjectFrameTileCount();
 
-void ov017_021f7604_usa_m2c(s32 arg0) {
-    target_0200f084(arg0 + 0x8F50, 0, -0x20, 8, 4);
+void FadeOutScreen_021f7604(s32 arg0) {
+    MoveWidgetToAbsolutePositionAlt(arg0 + 0x8F50, 0, -0x20, 8, 4);
 }
 
-void ov017_021f762c_usa_m2c(s32 arg0) {
-    target_0200f084(arg0 + 0x8F50, 0, 0, 8, 4);
+void FadeInScreen_021f762c(s32 arg0) {
+    MoveWidgetToAbsolutePositionAlt(arg0 + 0x8F50, 0, 0, 8, 4);
 }
 
-void ov017_021f7424_usa_m2c(void *arg0) {
-    target_0203566c();
+void RefreshSelectedObjectAnimationInfo(void *arg0) {
+    CallInitializeScenePromptControls();
     switch (target_021a2c68) {
     case 0:
         M2C_FIELD(arg0, s8 *, 0xFBC0) = 0;
         break;
     case 1:
-        M2C_FIELD(arg0, s8 *, 0xFBC0) = target_02030fec(M2C_FIELD(&target_021cad24, void **, 0xB2C), target_021a2c64);
+        M2C_FIELD(arg0, s8 *, 0xFBC0) = GetObjectAnimationByte(M2C_FIELD(&target_021cad24, void **, 0xB2C), target_021a2c64);
         break;
     }
-    M2C_FIELD(arg0, u32 *, 0xFBCC) = target_0203127c(M2C_FIELD(&target_021cad24, void **, 0xB2C), target_021a2c64);
+    M2C_FIELD(arg0, u32 *, 0xFBCC) = GetObjectFrameTileCount(M2C_FIELD(&target_021cad24, void **, 0xB2C), target_021a2c64);
     target_021f76dc(arg0);
 }
 
-void ov017_021f75c0_usa_m2c(void) {
-    target_021f88f8();
+void CallReleaseGraphicsEditorResources_021f88f8(void) {
+    ReleaseGraphicsEditorResources_021f88f8();
 }
 

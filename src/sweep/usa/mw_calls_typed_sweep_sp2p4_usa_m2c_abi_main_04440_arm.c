@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadCharSafe main_020a8b64_usa_m2c_abi_sweep_sp2p4_natural
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 
-s32 main_020a8b64_usa_m2c_abi_sweep_sp2p4_natural(s16 *arg0, u8 *arg1, s32 arg2) {
+s32 ReadCharSafe(s16 *arg0, u8 *arg1, s32 arg2) {
     if (arg1 == NULL) {
         return 0;
     }

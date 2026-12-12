@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_020956d8();
+M2C_UNK MemCopyAsm();
 extern M2C_UNK (*target_021cdb84)(u8 *);
 extern s32 target_020817bc();
 extern u8 *(*target_021cdb58)(u32);
@@ -77,10 +80,10 @@ s32 main_020829fc_usa_ast(u8 *arg0, u32 arg1, u8 *arg2, s32 arg3, void *arg4)
       var_r7 = (s32) var_r9;
     }
     temp_r11 = var_r6 - var_r7;
-    target_020956d8(var_r10, temp_r0 + 5, (u32) var_r7);
+    MemCopyAsm(var_r10, temp_r0 + 5, (u32) var_r7);
     var_r10 = &var_r10[var_r7];
     var_r9 -= var_r7;
-    target_020956d8(var_r8, &(temp_r0 + 5)[var_r7], temp_r11);
+    MemCopyAsm(var_r8, &(temp_r0 + 5)[var_r7], temp_r11);
     *((u8 *) (((u8 *) temp_r0) + 0)) = 0x17;
     *((s8 *) (((u8 *) temp_r0) + 1)) = 3;
     *((s8 *) (((u8 *) temp_r0) + 2)) = 0;

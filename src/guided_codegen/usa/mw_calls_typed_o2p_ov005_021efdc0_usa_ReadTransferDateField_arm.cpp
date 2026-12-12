@@ -1,8 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadTransferDateField ov005_021efdc0_usa_ReadTransferDateField
+#define FindTransferTextLine target_021de820
+#define GetUtf8SequenceLength target_020011ec
+#define ParseTransferDate target_021de888
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-const char *target_021de820(const char *, int, int);
-int target_020011ec(const char *);
-void target_021de888(int *, int *, int *, const char *);
+const char *FindTransferTextLine(const char *, int, int);
+int GetUtf8SequenceLength(const char *);
+void ParseTransferDate(int *, int *, int *, const char *);
 }
 static inline const char *findComma(const char *p) {
   if (!p)
@@ -13,12 +19,12 @@ static inline const char *findComma(const char *p) {
       break;
     if (*p == 44)
       return p;
-    p += target_020011ec(p);
+    p += GetUtf8SequenceLength(p);
   }
   return 0;
 }
 
-extern "C" void ov005_021efdc0_usa_ReadTransferDateField(u8 *s, int type,
+extern "C" void ReadTransferDateField(u8 *s, int type,
                                                          int *year, int *month,
                                                          int *day,
                                                          const char *p) {
@@ -36,11 +42,11 @@ extern "C" void ov005_021efdc0_usa_ReadTransferDateField(u8 *s, int type,
     second = line = 1;
     break;
   }
-  p = target_021de820(p, 221, line);
+  p = FindTransferTextLine(p, 221, line);
   if (second) {
     p = findComma(p);
     if (p)
       ++p;
   }
-  target_021de888(year, month, day, p);
+  ParseTransferDate(year, month, day, p);
 }

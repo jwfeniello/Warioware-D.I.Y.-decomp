@@ -1,3 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateChildren main_0201005c_usa_UpdateChildren
+#define InitializeReverseResourceCursor target_0200ffb8
+#define InitializeReverseWidgetEnd target_02010028
+#define IteratorNotEqual_0200ffa0 target_0200ffa0
+#define PopVectorBack_02010008 target_02010008
+#define IsChildWidgetTouchable target_0200df5c
+#define GetVectorLastElementPtr target_0200fff4
+#define GetVectorElementPtr target_0200ffe0
+#define QuickSort target_0201034c
+#define ComparePriorityGreater target_02010044
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 
@@ -28,15 +40,15 @@ struct FrameB {
 };
 
 extern "C" {
-int target_0200df5c(struct Node *obj, int a, int b);
-void target_0200ffb8(Iter *out, void *list);
-void target_02010028(Iter *out, void *list);
-int target_0200ffa0(Iter *a, Iter *b);
-struct Node **target_0200fff4(Iter *it);
-void target_02010008(Iter *out, Iter *it, int unused);
-void target_0200ffe0(struct ListIt *out, void *list);
-void target_0201034c(struct ListIt first, struct ListIt last, void *compare);
-int target_02010044(void *a, void *b);
+int IsChildWidgetTouchable(struct Node *obj, int a, int b);
+void InitializeReverseResourceCursor(Iter *out, void *list);
+void InitializeReverseWidgetEnd(Iter *out, void *list);
+int IteratorNotEqual_0200ffa0(Iter *a, Iter *b);
+struct Node **GetVectorLastElementPtr(Iter *it);
+void PopVectorBack_02010008(Iter *out, Iter *it, int unused);
+void GetVectorElementPtr(struct ListIt *out, void *list);
+void QuickSort(struct ListIt first, struct ListIt last, void *compare);
+int ComparePriorityGreater(void *a, void *b);
 }
 
 struct Node {
@@ -80,9 +92,9 @@ static inline bool CanCall(Node *obj, void (Node::*p)()) { return p != 0 && !obj
 
 #define VCALL_CHECK(p) ((p)->Check())
 #define VCALL_UPDATE(p, a, b) ((p)->Update((a), (b)))
-#define CUR(it) (*target_0200fff4(it))
+#define CUR(it) (*GetVectorLastElementPtr(it))
 
-extern "C" int main_0201005c_usa_UpdateChildren(Node *obj, int changed, int redraw)
+extern "C" int UpdateChildren(Node *obj, int changed, int redraw)
 {
     FrameB fb;
     void (Node::*cb)();
@@ -93,14 +105,14 @@ extern "C" int main_0201005c_usa_UpdateChildren(Node *obj, int changed, int redr
 
     if (!obj->active)
         return changed;
-    changed = (changed | target_0200df5c(obj, changed, redraw)) != 0;
+    changed = (changed | IsChildWidgetTouchable(obj, changed, redraw)) != 0;
     redraw = (redraw | (VCALL_CHECK(obj) && !obj->hidden && obj->callback && !obj->noCallback)) != 0;
 
-    target_0200ffb8(&fb.it1, &obj->list);
-    while (target_02010028(&fb.end1, &obj->list), target_0200ffa0(&fb.it1, &fb.end1)) {
+    InitializeReverseResourceCursor(&fb.it1, &obj->list);
+    while (InitializeReverseWidgetEnd(&fb.end1, &obj->list), IteratorNotEqual_0200ffa0(&fb.it1, &fb.end1)) {
         child = CUR(&fb.it1);
         child->touched = 1;
-        target_02010008(&fb.tmp1, &fb.it1, 0);
+        PopVectorBack_02010008(&fb.tmp1, &fb.it1, 0);
     }
 
     if (!obj->enabled || !obj->visible)
@@ -108,12 +120,12 @@ extern "C" int main_0201005c_usa_UpdateChildren(Node *obj, int changed, int redr
 
     if (obj->sort != 0) {
         fb.first.p = obj->list;
-        target_0200ffe0(&fb.last, &obj->list);
-        target_0201034c(fb.first, fb.last, (void *)target_02010044);
+        GetVectorElementPtr(&fb.last, &obj->list);
+        QuickSort(fb.first, fb.last, (void *)ComparePriorityGreater);
     }
 
-    target_0200ffb8(&fb.it2, &obj->list);
-    while (target_02010028(&end2, &obj->list), target_0200ffa0(&fb.it2, &end2)) {
+    InitializeReverseResourceCursor(&fb.it2, &obj->list);
+    while (InitializeReverseWidgetEnd(&end2, &obj->list), IteratorNotEqual_0200ffa0(&fb.it2, &end2)) {
         if (obj->hidden || obj->stop)
             break;
         if (CUR(&fb.it2)->enabled && CUR(&fb.it2)->visible) {
@@ -137,7 +149,7 @@ extern "C" int main_0201005c_usa_UpdateChildren(Node *obj, int changed, int redr
             }
             redraw = (redraw | extra) != 0;
         }
-        target_02010008(&tmp2, &fb.it2, 0);
+        PopVectorBack_02010008(&tmp2, &fb.it2, 0);
     }
     return changed;
 }

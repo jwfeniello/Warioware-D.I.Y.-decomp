@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitializeReverseCursor main_02001840_usa_InitializeReverseCursor
+#define GetVectorEnd target_0200147c
+/* NAMES END */
 struct Cursor {
   void **position;
 };
@@ -6,10 +10,10 @@ struct ReverseCursor {
   Cursor base;
 };
 struct Sequence;
-extern "C" void target_0200147c(Cursor *, Sequence *);
+extern "C" void GetVectorEnd(Cursor *, Sequence *);
 
 extern "C" void
-main_02001840_usa_InitializeReverseCursor(ReverseCursor *self,
+InitializeReverseCursor(ReverseCursor *self,
                                           const Cursor *cursor) {
   volatile Cursor end, temp;
   void **value = cursor->position;

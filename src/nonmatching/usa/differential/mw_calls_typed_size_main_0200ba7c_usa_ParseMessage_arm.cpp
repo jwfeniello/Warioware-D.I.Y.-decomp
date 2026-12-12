@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ParseMessage main_0200ba7c_usa_ParseMessage
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -22,7 +25,7 @@ struct MsgCtx {
 
 #define U16AT(p, i) ((u16)((p)[i] | ((p)[(i) + 1] << 8)))
 
-extern "C" void main_0200ba7c_usa_ParseMessage(int kind, MsgCtx *ctx) {
+extern "C" void ParseMessage(int kind, MsgCtx *ctx) {
   if (kind != 0x1a)
     return;
   u8 *p = ctx->cursor;

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdatePatternPlaybackRotation ov027_021e11bc_usa_m2c_abi_sweep_sp2p4_byte
+#define SetWidgetSpritePriority target_0200a90c
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,18 +35,18 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0200a90c();
+M2C_UNK SetWidgetSpritePriority();
 extern u64 target_020b3f68_pair();
-s32 target_020b3f68();
+s32 _s32_div_f();
 
-void ov027_021e11bc_usa_m2c_abi_sweep_sp2p4_byte(void *arg0) {
+void UpdatePatternPlaybackRotation(void *arg0) {
     s32 var_r0;
 
-    var_r0 = target_020b3f68(SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, s32 *, 0xD1B8), 0xF0000)) << 8, 0xF0000);
+    var_r0 = _s32_div_f(SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, s32 *, 0xD1B8), 0xF0000)) << 8, 0xF0000);
     if (var_r0 < 0) {
         var_r0 += 0x100;
     }
     M2C_FIELD(arg0, s16 *, 0x3004) = (s16) (var_r0 << 8);
-    target_0200a90c(((void *)arg0) + 0x2FF0);
+    SetWidgetSpritePriority(((void *)arg0) + 0x2FF0);
 }
 

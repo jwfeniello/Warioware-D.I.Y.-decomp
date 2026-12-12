@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenSoundControlSelectionPrompt_021f1c64 ov018_021f1c64_usa_typed
+#define GetMessageString target_0200c3cc
+#define ActivateButtonAndPlaySound target_02037bd4
+#define SetSelectionPromptLayout target_02038880
+#define RestoreSoundControlGrid target_021f1d08
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,18 +40,18 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern signed char * target_0200c3cc();
-extern void target_02037bd4();
-extern void target_02038880();
-extern void target_021f1d08();
+extern signed char * GetMessageString();
+extern void ActivateButtonAndPlaySound();
+extern void SetSelectionPromptLayout();
+extern void RestoreSoundControlGrid();
 
-void  ov018_021f1c64_usa_typed(void *a1, int a2)
+void  OpenSoundControlSelectionPrompt_021f1c64(void *a1, int a2)
 {
   char *v3; 
 
-  target_02037bd4((int)a1, (void *)a2, 0, 1, 0);
-  v3 = target_0200c3cc((int)((void *)0x21A2760u), 1441801);
-  target_02038880(
+  ActivateButtonAndPlaySound((int)a1, (void *)a2, 0, 1, 0);
+  v3 = GetMessageString((int)((void *)0x21A2760u), 1441801);
+  SetSelectionPromptLayout(
     a1,
     1,
     0,
@@ -62,6 +69,6 @@ void  ov018_021f1c64_usa_typed(void *a1, int a2)
     2,
     11,
     12);
-  target_021f1d08(a1);
+  RestoreSoundControlGrid(a1);
 }
 

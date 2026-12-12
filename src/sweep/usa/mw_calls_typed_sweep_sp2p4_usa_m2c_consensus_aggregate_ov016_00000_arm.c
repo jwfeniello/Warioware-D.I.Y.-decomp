@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetPositionAndScroll ov016_021e1188_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ResetTouchStateAndScroll ov016_021e11b4_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SetScrollRange target_021e3fac
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,20 +45,20 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c94f4;
-void target_0200ea20(void *, s32);
-void target_021e3fac(void *, s32, s32);
+void SetControlVisibility(void *, s32);
+void SetScrollRange(void *, s32, s32);
 
-void ov016_021e1188_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0, void *arg1) {
+void ResetPositionAndScroll(void *arg0, void *arg1) {
     M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    target_021e3fac(arg0, 0x2000, 0x1000);
+    SetScrollRange(arg0, 0x2000, 0x1000);
 }
 
-void ov016_021e11b4_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
-    target_0200ea20(arg0 + 0x94D8, 0);
+void ResetTouchStateAndScroll(void *arg0) {
+    SetControlVisibility(arg0 + 0x94D8, 0);
     M2C_FIELD(arg0, Copy2 *, 0x978c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) ((M2C_FIELD(&target_020c94f4, s32 *, 0x138) & ~5) | 8);
     M2C_FIELD(&target_020c94f4, s32 *, 0x1EC) = 0;
     M2C_FIELD(&target_020c94f4, s32 *, 0x1F0) = 0;
-    target_021e3fac(arg0, 0x1000, 0x2000);
+    SetScrollRange(arg0, 0x1000, 0x2000);
 }
 

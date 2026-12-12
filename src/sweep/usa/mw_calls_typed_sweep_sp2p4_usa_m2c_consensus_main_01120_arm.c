@@ -1,4 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartNetworkRequestIfReady main_02025980_usa_m2c_consensus_sweep_sp2p4_natural
+#define StartNetworkRequestWithCallback main_020259e0_usa_m2c_consensus_sweep_sp2p4_natural
+#define StartNamedNetworkTransfer main_02025a54_usa_m2c_consensus_sweep_sp2p4_byte
+#define OpenNamedNetworkTransferIfReady main_02025ac0_usa_m2c_consensus_sweep_sp2p4_natural
+#define StartNetworkTransfer main_02025bb8_usa_m2c_consensus_sweep_sp2p4_natural
+#define CheckNetworkRequestReady target_02025d0c
+#define CheckAndResetState target_02025d84
+#define OpenNamedNetworkTransfer target_0224ad2c
+#define StartNetworkRequest_0224ae98 target_0224ae98
+#define OpenNetworkTransfer target_0224ac38
+#define CopyResultValues target_02025fe8
+#define CopyBufferChecked target_020260d4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -26,25 +40,25 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_020c0b24;
-s32 target_02025d0c(void *);
-s32 target_02025d84(void *, s32);
-s32 target_0224ac38(s32, s32, s32, s32, s32);
-s32 target_0224ad2c(s32, s32, M2C_UNK *, void *);
-u32 target_0224ae98(s32, s32, s32, s32, s32);
-void target_02025fe8(s32, void *);
-void target_020260d4(s32, s32, void *);
+s32 CheckNetworkRequestReady(void *);
+s32 CheckAndResetState(void *, s32);
+s32 OpenNetworkTransfer(s32, s32, s32, s32, s32);
+s32 OpenNamedNetworkTransfer(s32, s32, M2C_UNK *, void *);
+u32 StartNetworkRequest_0224ae98(s32, s32, s32, s32, s32);
+void CopyResultValues(s32, void *);
+void CopyBufferChecked(s32, s32, void *);
 
-s32 main_02025980_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0, s32 arg1, s32 *arg2, s32 arg3, void *arg4, s32 arg5, void *arg6) {
-    if (target_02025d0c(arg0) == 0) {
+s32 StartNetworkRequestIfReady(void *arg0, s32 arg1, s32 *arg2, s32 arg3, void *arg4, s32 arg5, void *arg6) {
+    if (CheckNetworkRequestReady(arg0) == 0) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0xFF0) = 1;
     M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return target_02025d84(arg0, (s32) target_0224ae98(arg1, (s32) arg2, arg3, (s32) arg4, arg5));
+    return CheckAndResetState(arg0, (s32) StartNetworkRequest_0224ae98(arg1, (s32) arg2, arg3, (s32) arg4, arg5));
 }
 
-s32 main_020259e0_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    if (target_02025d0c(arg0) == 0) {
+s32 StartNetworkRequestWithCallback(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    if (CheckNetworkRequestReady(arg0) == 0) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0xFFC) = arg2;
@@ -52,11 +66,11 @@ s32 main_020259e0_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0, s32 arg1, s3
     M2C_FIELD(arg0, s32 *, 0x1004) = arg4;
     M2C_FIELD(arg0, s32 *, 0xFF0) = 1;
     M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return target_02025d84(arg0, (s32) target_0224ae98(arg1, (s32) &target_020c0b24, 1, (s32) target_02025fe8, (s32) arg0));
+    return CheckAndResetState(arg0, (s32) StartNetworkRequest_0224ae98(arg1, (s32) &target_020c0b24, 1, (s32) CopyResultValues, (s32) arg0));
 }
 
-s32 main_02025a54_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    if (target_02025d0c(arg0) == 0) {
+s32 StartNamedNetworkTransfer(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    if (CheckNetworkRequestReady(arg0) == 0) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0x1008) = arg1;
@@ -64,20 +78,20 @@ s32 main_02025a54_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0, s32 arg1, s32 a
     M2C_FIELD(arg0, s32 *, 0x1010) = arg3;
     M2C_FIELD(arg0, s32 *, 0xFF0) = 2;
     M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return target_02025d84(arg0, target_0224ad2c(arg4, arg5, (s32 *) arg6, ((void *)arg0) + 0x1014));
+    return CheckAndResetState(arg0, OpenNamedNetworkTransfer(arg4, arg5, (s32 *) arg6, ((void *)arg0) + 0x1014));
 }
 
-s32 main_02025ac0_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
-    if (target_02025d0c(arg0) == 0) {
+s32 OpenNamedNetworkTransferIfReady(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
+    if (CheckNetworkRequestReady(arg0) == 0) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0xFF0) = 1;
     M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return target_02025d84(arg0, target_0224ad2c(arg1, arg2, (s32 *) arg3, arg4));
+    return CheckAndResetState(arg0, OpenNamedNetworkTransfer(arg1, arg2, (s32 *) arg3, arg4));
 }
 
-s32 main_02025bb8_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (target_02025d0c(arg0) == 0) {
+s32 StartNetworkTransfer(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (CheckNetworkRequestReady(arg0) == 0) {
         return 0;
     }
     M2C_FIELD(arg0, s32 *, 0x1030) = arg1;
@@ -85,6 +99,6 @@ s32 main_02025bb8_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0, s32 arg1, s3
     M2C_FIELD(arg0, s32 *, 0x103C) = arg3;
     M2C_FIELD(arg0, s32 *, 0xFF0) = 1;
     M2C_FIELD(arg0, s32 *, 0xFF8) = (s32) M2C_FIELD(arg0, s32 *, 0xF74);
-    return target_02025d84(arg0, target_0224ac38(M2C_FIELD(arg0, s32 *, 0x1030), M2C_FIELD(arg0, s32 *, 0x103C), 1, (s32) target_020260d4, (s32) arg0));
+    return CheckAndResetState(arg0, OpenNetworkTransfer(M2C_FIELD(arg0, s32 *, 0x1030), M2C_FIELD(arg0, s32 *, 0x103C), 1, (s32) CopyBufferChecked, (s32) arg0));
 }
 

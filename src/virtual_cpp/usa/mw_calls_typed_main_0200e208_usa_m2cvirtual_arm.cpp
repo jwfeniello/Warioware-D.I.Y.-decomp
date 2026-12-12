@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InvokeTouchCallbackIfTouching main_0200e208_usa_m2cvirtual
+#define GetTouchOffsetX target_0200e268
+#define GetTouchOffsetY target_0200e290
+#define GetTouchPosition target_020059b4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -43,15 +49,15 @@ struct MethodTable10 {
     virtual M2C_UNK invoke(...);
 };
 extern "C" M2C_UNK target_020c97d8;
-extern "C" s32 target_0200e268(...);
-extern "C" s32 target_0200e290(...);
-extern "C" void * target_020059b4(...);
+extern "C" s32 GetTouchOffsetX(...);
+extern "C" s32 GetTouchOffsetY(...);
+extern "C" void * GetTouchPosition(...);
 
-extern "C" s32 main_0200e208_usa_m2cvirtual(void **arg0) {
+extern "C" s32 InvokeTouchCallbackIfTouching(void **arg0) {
     s32 temp_r4;
     s32 var_r0;
 
-    if (M2C_FIELD(target_020059b4(&target_020c97d8), u16 *, 4) != 0) {
+    if (M2C_FIELD(GetTouchPosition(&target_020c97d8), u16 *, 4) != 0) {
         var_r0 = 1;
     } else {
         var_r0 = 0;
@@ -59,7 +65,7 @@ extern "C" s32 main_0200e208_usa_m2cvirtual(void **arg0) {
     if (var_r0 == 0) {
         return 0;
     }
-    temp_r4 = target_0200e268(arg0);
-    return ((MethodTable10 *)(arg0))->invoke(temp_r4, target_0200e290(arg0));
+    temp_r4 = GetTouchOffsetX(arg0);
+    return ((MethodTable10 *)(arg0))->invoke(temp_r4, GetTouchOffsetY(arg0));
 }
 

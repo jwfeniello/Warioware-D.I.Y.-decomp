@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetChannelContainerFields main_02017e5c_usa_ast
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +32,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02017e5c_arg0 {
+struct Data_ResetChannelContainerFields_arg0 {
     u8 field_0;
     u8 padding_1[3];
     u32 field_4;
@@ -40,7 +43,7 @@ struct Data_func_02017e5c_arg0 {
 };
 
 
-void main_02017e5c_usa_ast(struct Data_func_02017e5c_arg0 *arg0)
+void ResetChannelContainerFields(struct Data_ResetChannelContainerFields_arg0 *arg0)
 {
   arg0->field_30 = 0;
   arg0->field_2c = 0;

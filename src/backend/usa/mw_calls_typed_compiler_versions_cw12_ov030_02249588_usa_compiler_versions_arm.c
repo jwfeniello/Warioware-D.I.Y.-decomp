@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FormatDecimalWidth target_0224a764
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,7 +49,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern int target_02248fcc();
-extern int target_0224a764();
+extern int FormatDecimalWidth();
 extern void target_02214378();
 extern void target_0224a720();
 
@@ -61,7 +64,7 @@ int  ov030_02249588_usa_compiler_versions(char *a1, char *a2)
   result = 0;
   if ( *(unsigned long long *)v6 != 0 )
   {
-    if ( target_0224a764(v5, v6[0], v6[1], 13) >= 0 )
+    if ( FormatDecimalWidth(v5, v6[0], v6[1], 13) >= 0 )
     {
       target_02248fcc(a2, v5, 13);
       target_02248fcc(a1, (char *)0x27FFE0C, 4);

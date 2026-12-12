@@ -1,4 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyRecordSlotData ov014_021e23e4_usa_ast
+#define GetRecordSlotData target_02032274
+#define IsRecordSlotUsed target_021e2330
+#define ClearRecordSlotIfUnused target_021e2378
+#define MemCopy32 target_020955c4
+#define GetSpriteTileNumber target_0200aa84
+#define IsRecordTabAvailable target_021e25fc
+#define IsSceneModeFlagSet_021e2648 target_021e2648
+#define PickRandomSceneVariant_021e268c target_021e268c
+#define GetMessageString target_0200c3cc
+#define FillBufferRange target_01ff8398
+#define CopyTilesWithDefault target_01ff87cc
+#define SetCanvasPixel target_01ff89bc
+#define DrawScaledTileMask target_01ff8f88
+#define PlaySoundEffect target_02005ba4
+#define ResetMenuSoundState target_02005f8c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define MoveSpriteToObjectPos target_0200f144
+#define SetEntryAnimation target_02011960
+#define ShowControlWithParams target_02012198
+#define ResetScrollState target_02017330
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define SizePromptToText target_020388fc
+#define GetScenePromptConfig target_0203a2dc
+#define MemFill32 target_02095568
+#define LoadSelectedTabTilemap target_021e1994
+#define UpdateRecordTabModeControls target_021e1a10
+#define UpdateRecordTabSelection target_021e1ad0
+#define RefreshRecordTabSlots target_021e1b2c
+#define DrawSelectedRecordPreview target_021e1e3c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -42,39 +75,39 @@ extern s32 target_021a2c24;
 extern s32 target_021a2c28;
 extern s32 target_021b5d24;
 extern u8 target_021a2b6e;
-s32 target_0200aa84(void *);
-s32 target_02032274(s32, s32);
-s32 target_021e2330(void *, M2C_UNK *, s32);
-s32 target_021e2378(void *, s32);
-s32 target_021e25fc(void *, s32);
-s32 target_021e2648(void);
-s32 target_021e268c(void);
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void target_01ff8398(void *, s32);
-void target_01ff87cc(void *, s32, s32);
-void target_01ff89bc(void *, s32, s32, u8);
-void target_01ff8f88(void *, s32, s32, s32, s32);
-void target_02005ba4(void *, s32);
-void target_02005f8c(void *, s32);
-void target_0200aa2c(void *, s16);
-void target_0200ea20(void *, s32);
-void target_0200f144(void *, void *, u16, s32);
-void target_02011960(void *, s32, s32);
-void target_02012198(void *, s32, s32, s32, u8);
-void target_02017330(void *);
-void target_020386ec(void *, void *, s32, s32);
-void target_020388fc(void *, void *, s32, s32, u8, s16, s16, s32);
-void target_0203a2dc(void *, u32);
-void target_02095568(s32, void *, u32);
-void target_020955c4(u32 *, s32, u32);
-void target_021e1994(void *);
-void target_021e1a10(void *);
-void target_021e1ad0(void *);
-void target_021e1b2c(void *);
-void target_021e1e3c(void *);
+s32 GetSpriteTileNumber(void *);
+s32 GetRecordSlotData(s32, s32);
+s32 IsRecordSlotUsed(void *, M2C_UNK *, s32);
+s32 ClearRecordSlotIfUnused(void *, s32);
+s32 IsRecordTabAvailable(void *, s32);
+s32 IsSceneModeFlagSet_021e2648(void);
+s32 PickRandomSceneVariant_021e268c(void);
+s8 * GetMessageString(M2C_UNK *, s32);
+void FillBufferRange(void *, s32);
+void CopyTilesWithDefault(void *, s32, s32);
+void SetCanvasPixel(void *, s32, s32, u8);
+void DrawScaledTileMask(void *, s32, s32, s32, s32);
+void PlaySoundEffect(void *, s32);
+void ResetMenuSoundState(void *, s32);
+void SetSpriteAnimationIndex(void *, s16);
+void SetControlVisibility(void *, s32);
+void MoveSpriteToObjectPos(void *, void *, u16, s32);
+void SetEntryAnimation(void *, s32, s32);
+void ShowControlWithParams(void *, s32, s32, s32, u8);
+void ResetScrollState(void *);
+void ConfigurePromptWindow_020386ec(void *, void *, s32, s32);
+void SizePromptToText(void *, void *, s32, s32, u8, s16, s16, s32);
+void GetScenePromptConfig(void *, u32);
+void MemFill32(s32, void *, u32);
+void MemCopy32(u32 *, s32, u32);
+void LoadSelectedTabTilemap(void *);
+void UpdateRecordTabModeControls(void *);
+void UpdateRecordTabSelection(void *);
+void RefreshRecordTabSlots(void *);
+void DrawSelectedRecordPreview(void *);
 
 
-s32 ov014_021e23e4_usa_ast(void *arg0, s32 arg1, s32 arg2)
+s32 CopyRecordSlotData(void *arg0, s32 arg1, s32 arg2)
 {
   s32 temp_r4;
   s32 *new_var;
@@ -87,17 +120,17 @@ s32 ov014_021e23e4_usa_ast(void *arg0, s32 arg1, s32 arg2)
     return 0;
   }
   new_var = &target_021b5d24;
-  if (target_021e2330(arg0, new_var, arg1) == 0)
+  if (IsRecordSlotUsed(arg0, new_var, arg1) == 0)
   {
     return 0;
   }
-  if (target_021e2330(arg0, new_var, arg2) != 0)
+  if (IsRecordSlotUsed(arg0, new_var, arg2) != 0)
   {
     return 0;
   }
-  target_021e2378(arg0, arg2);
-  temp_r4 = target_02032274((s32) new_var, arg2);
-  target_020955c4((u32 *) target_02032274((s32) new_var, arg1), temp_r4, 0xC00U);
+  ClearRecordSlotIfUnused(arg0, arg2);
+  temp_r4 = GetRecordSlotData((s32) new_var, arg2);
+  MemCopy32((u32 *) GetRecordSlotData((s32) new_var, arg1), temp_r4, 0xC00U);
   return 1;
 }
 

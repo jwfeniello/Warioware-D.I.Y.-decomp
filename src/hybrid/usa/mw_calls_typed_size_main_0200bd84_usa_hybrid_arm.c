@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleResourceChunk1AAlt main_0200bd84_usa_hybrid
+#define NNSi_G2dFontGetTextWidth target_0208a1cc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,13 +33,13 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200bd84_arg1 {
+struct Data_HandleResourceChunk1AAlt_arg1 {
     u8 padding_0[16];
     u32 field_10;
 };
-s32 target_0208a1cc(void **, s32, s8 *);
+s32 NNSi_G2dFontGetTextWidth(void **, s32, s8 *);
 
-void main_0200bd84_usa_hybrid(s32 arg0, struct Data_func_0200bd84_arg1 *arg1) {
+void HandleResourceChunk1AAlt(s32 arg0, struct Data_HandleResourceChunk1AAlt_arg1 *arg1) {
     u16 temp_r1_2;
     u32 temp_r0;
     u8 temp_r0_2;
@@ -93,7 +97,7 @@ void main_0200bd84_usa_hybrid(s32 arg0, struct Data_func_0200bd84_arg1 *arg1) {
         } else {
             M2C_FIELD(temp_r4, s32 *, 4) = (s32) M2C_FIELD(temp_r0, u8 *, 4);
         }
-        M2C_FIELD(temp_r4, s32 *, 8) = target_0208a1cc(M2C_FIELD(arg1, void ***, 4), M2C_FIELD(arg1, s32 *, 8), (s8 *) arg1->field_10);
+        M2C_FIELD(temp_r4, s32 *, 8) = NNSi_G2dFontGetTextWidth(M2C_FIELD(arg1, void ***, 4), M2C_FIELD(arg1, s32 *, 8), (s8 *) arg1->field_10);
         return;
     }
 }

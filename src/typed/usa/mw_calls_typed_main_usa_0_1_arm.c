@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SendCardCommandWaitReady main_02002c04_usa_typed
+#define WriteCardCommand target_02002c8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,11 +37,11 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02002c8c();
+extern int WriteCardCommand();
 
-int  main_02002c04_usa_typed(unsigned char a1, int a2)
+int  SendCardCommandWaitReady(unsigned char a1, int a2)
 {
-  if ( target_02002c8c(a1, 0) == 0 )
+  if ( WriteCardCommand(a1, 0) == 0 )
     return 0;
   (*(volatile u32 *)0x40001A4u) = a2 | 0xA7000001;
   while ( ((*(volatile u32 *)0x40001A4u) & 0x800000) == 0 )

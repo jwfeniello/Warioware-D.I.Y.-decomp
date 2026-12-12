@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadTilePanelSmall ov000_021e1058_usa_m2c_tables_sweep_sp2p4_array5
+#define LoadTilePanelLarge ov000_021e10c4_usa_m2c_tables_sweep_sp2p4_array5
+#define LoadTilePanelSmallAlt ov000_021e1130_usa_m2c_tables_sweep_sp2p4_array5
+#define LoadTilePanelLargeAlt ov000_021e119c_usa_m2c_tables_sweep_sp2p4_array5
+#define CopyTilesWithDefault target_01ff87cc
+#define LoadTileResourceAt target_02008fac
+#define LoadScreenGraphicsByIndex target_021e1d7c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,37 +39,37 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_01ff87cc();
-M2C_UNK target_02008fac();
+M2C_UNK CopyTilesWithDefault();
+M2C_UNK LoadTileResourceAt();
 extern M2C_UNK target_021a0ad0;
 extern M2C_UNK target_021a0ae4;
 extern M2C_UNK target_021a0b20;
 extern M2C_UNK target_021a0b34;
 extern M2C_UNK target_021e1ee8;
 extern M2C_UNK target_021e1f84;
-void target_021e1d7c();
+void LoadScreenGraphicsByIndex();
 
-void ov000_021e1058_usa_m2c_tables_sweep_sp2p4_array5(void *arg0, s32 arg1) {
-    target_021e1d7c(arg0, 0x14, *(u32 *)((u8 *)&target_021e1f84 + ((arg1 * 4))));
-    target_01ff87cc((void *) ((*(u32 *)((u8 *)&target_021e1ee8 + ((arg1 * 4))) * 0x28) + (s32) (arg0 + 0x24E8)), 0x14, 0);
-    target_02008fac(&target_021a0ad0, 0, (void *) ((arg1 * 0x14) + (s32) (arg0 + 0x28D0)));
+void LoadTilePanelSmall(void *arg0, s32 arg1) {
+    LoadScreenGraphicsByIndex(arg0, 0x14, *(u32 *)((u8 *)&target_021e1f84 + ((arg1 * 4))));
+    CopyTilesWithDefault((void *) ((*(u32 *)((u8 *)&target_021e1ee8 + ((arg1 * 4))) * 0x28) + (s32) (arg0 + 0x24E8)), 0x14, 0);
+    LoadTileResourceAt(&target_021a0ad0, 0, (void *) ((arg1 * 0x14) + (s32) (arg0 + 0x28D0)));
 }
 
-void ov000_021e10c4_usa_m2c_tables_sweep_sp2p4_array5(void *arg0, s32 arg1) {
-    target_021e1d7c(arg0, 0x24, *(u32 *)((u8 *)&target_021e1f84 + ((arg1 * 4))));
-    target_01ff87cc((void *) ((*(u32 *)((u8 *)&target_021e1ee8 + ((arg1 * 4))) * 0x28) + (s32) (arg0 + 0x24E8)), 0x24, 0);
-    target_02008fac(&target_021a0b20, 0, (void *) ((arg1 * 0x14) + (s32) (arg0 + 0x28D0)));
+void LoadTilePanelLarge(void *arg0, s32 arg1) {
+    LoadScreenGraphicsByIndex(arg0, 0x24, *(u32 *)((u8 *)&target_021e1f84 + ((arg1 * 4))));
+    CopyTilesWithDefault((void *) ((*(u32 *)((u8 *)&target_021e1ee8 + ((arg1 * 4))) * 0x28) + (s32) (arg0 + 0x24E8)), 0x24, 0);
+    LoadTileResourceAt(&target_021a0b20, 0, (void *) ((arg1 * 0x14) + (s32) (arg0 + 0x28D0)));
 }
 
-void ov000_021e1130_usa_m2c_tables_sweep_sp2p4_array5(void *arg0, s32 arg1) {
-    target_021e1d7c(arg0, 0x14, *(u32 *)((u8 *)&target_021e1f84 + ((arg1 * 4))));
-    target_01ff87cc((void *) ((*(u32 *)((u8 *)&target_021e1ee8 + ((arg1 * 4))) * 0x28) + (s32) (arg0 + 0x24E8)), 0x15, 0);
-    target_02008fac(&target_021a0ae4, 0, (void *) ((arg1 * 0x14) + (s32) (arg0 + 0x28D0)));
+void LoadTilePanelSmallAlt(void *arg0, s32 arg1) {
+    LoadScreenGraphicsByIndex(arg0, 0x14, *(u32 *)((u8 *)&target_021e1f84 + ((arg1 * 4))));
+    CopyTilesWithDefault((void *) ((*(u32 *)((u8 *)&target_021e1ee8 + ((arg1 * 4))) * 0x28) + (s32) (arg0 + 0x24E8)), 0x15, 0);
+    LoadTileResourceAt(&target_021a0ae4, 0, (void *) ((arg1 * 0x14) + (s32) (arg0 + 0x28D0)));
 }
 
-void ov000_021e119c_usa_m2c_tables_sweep_sp2p4_array5(void *arg0, s32 arg1) {
-    target_021e1d7c(arg0, 0x24, *(u32 *)((u8 *)&target_021e1f84 + ((arg1 * 4))));
-    target_01ff87cc((void *) ((*(u32 *)((u8 *)&target_021e1ee8 + ((arg1 * 4))) * 0x28) + (s32) (arg0 + 0x24E8)), 0x25, 0);
-    target_02008fac(&target_021a0b34, 0, (void *) ((arg1 * 0x14) + (s32) (arg0 + 0x28D0)));
+void LoadTilePanelLargeAlt(void *arg0, s32 arg1) {
+    LoadScreenGraphicsByIndex(arg0, 0x24, *(u32 *)((u8 *)&target_021e1f84 + ((arg1 * 4))));
+    CopyTilesWithDefault((void *) ((*(u32 *)((u8 *)&target_021e1ee8 + ((arg1 * 4))) * 0x28) + (s32) (arg0 + 0x24E8)), 0x25, 0);
+    LoadTileResourceAt(&target_021a0b34, 0, (void *) ((arg1 * 0x14) + (s32) (arg0 + 0x28D0)));
 }
 

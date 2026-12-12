@@ -1,3 +1,24 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define _s32_div_f target_020b3f68
+#define ClampInt_021de4e0 target_021de4e0
+#define StartWidgetMotionDefault target_0200d75c
+#define UpdateAnimationTimer target_0200d814
+#define DrawScoreGridTiles target_021ea40c
+#define ResetEditorIdleTimer target_02039d3c
+#define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshDrumColumnNotes target_021ea6a8
+#define ApplySpriteOnce target_02005bbc
+#define GetTouchHistoryEntry target_02005950
+#define GetTouchYRelative_021e6d90 target_021e6d90
+#define PlayMelodicTrackNote target_021eb994
+#define PlayDrumTrackNote target_021ebb68
+#define SetBarSpriteAndPosition target_021eb22c
+#define FindAvailableSoundNoteRow target_021ec028
+#define SwapBytes target_021e81bc
+#define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
+#define ShowTrackSelectionControls target_021ea1b8
+#define PasteSelectedNotes target_021e9dac
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 struct Self;
@@ -8,28 +29,28 @@ extern int target_021a2c48;
 struct Song { u8 head[7]; s8 grid[8][32]; u8 tail[0x114 - 7 - 256]; };
 extern Song *target_021a2c50;
 extern int target_021a2bac;
-unsigned short *target_02005950(void *, int);
-int target_021e6d90(u8 *, int);
-int target_020b3f68(int, int);
-void target_021de4e0(int *, int, int);
-void target_0200d814(u8 *);
-void target_0200d75c(u8 *, int, int, int, int, int);
-void target_021eb994(Self *, int, int, int, int, int);
-void target_021ebb68(Self *, int, int, int, int);
-void target_021ea7ec(Self *);
-void target_021eb22c(Self *, int);
-int target_021ec028(Self *, int);
-void target_021e81bc(u8 *, u8 *);
-void target_021ea6a8(Self *, int);
+unsigned short *GetTouchHistoryEntry(void *, int);
+int GetTouchYRelative_021e6d90(u8 *, int);
+int _s32_div_f(int, int);
+void ClampInt_021de4e0(int *, int, int);
+void UpdateAnimationTimer(u8 *);
+void StartWidgetMotionDefault(u8 *, int, int, int, int, int);
+void PlayMelodicTrackNote(Self *, int, int, int, int, int);
+void PlayDrumTrackNote(Self *, int, int, int, int);
+void RefreshScoreNoteSprites(Self *);
+void SetBarSpriteAndPosition(Self *, int);
+int FindAvailableSoundNoteRow(Self *, int);
+void SwapBytes(u8 *, u8 *);
+void RefreshDrumColumnNotes(Self *, int);
 void target_021eac94(Self *);
-void target_021ea40c(Self *);
-void target_02039d3c(Self *);
-void target_021eaf3c(Self *);
-void target_02005bbc(u8 *, int);
-void target_021ea1b8(Self *);
+void DrawScoreGridTiles(Self *);
+void ResetEditorIdleTimer(Self *);
+void UpdateNoteSelectionHighlight_021eaf3c(Self *);
+void ApplySpriteOnce(u8 *, int);
+void ShowTrackSelectionControls(Self *);
 // 021e9dac reaches a copy helper (020956d8) that the comparison counts as reading r3;
 // retail leaves the 0x2bf04 bound there, so it is passed explicitly.
-void target_021e9dac(Self *);
+void PasteSelectedNotes(Self *);
 }
 
 struct Self;
@@ -88,16 +109,16 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *w) {
     short x;
     int idx = w[0x1e];
     short wx = *(short *)(w + 0x10);
-    x = (short)(*target_02005950(target_020c97d8, idx) - wx);
-    y = target_021e6d90(w, idx);
+    x = (short)(*GetTouchHistoryEntry(target_020c97d8, idx) - wx);
+    y = GetTouchYRelative_021e6d90(w, idx);
     short state = s->state;
     switch (state) {
     case 0: {
         int old = CUR;
         if (old == -1)
             return;
-        loc[2] = target_020b3f68(x + 0x60, 12);
-        target_021de4e0(&loc[2], 0, 15);
+        loc[2] = _s32_div_f(x + 0x60, 12);
+        ClampInt_021de4e0(&loc[2], 0, 15);
         CUR = s->f2b74c + loc[2];
         int mode = MODE;
         if (mode != 4) {
@@ -113,8 +134,8 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *w) {
         Spr *prev = PTR;
         PTR = &s->spr[CUR];
         if (MODE != 4) {
-            loc[1] = target_020b3f68(0x4a - y, 6);
-            target_021de4e0(&loc[1], 0, 0x18);
+            loc[1] = _s32_div_f(0x4a - y, 6);
+            ClampInt_021de4e0(&loc[1], 0, 0x18);
             int r = loc[1];
             s8 *row = GRID + MODE * 32;
             int was = (s8)row[old];
@@ -127,26 +148,26 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *w) {
                     dx = (short)(dx + prev->dx);
                     dy = (short)(dy + prev->dy);
                 }
-                target_0200d814(PTR->anim);
-                target_0200d75c(PTR->anim, 0, -1, dx, dy, 4);
-                target_0200d75c(PTR->anim, 8, -1, 0, 0, 0);
+                UpdateAnimationTimer(PTR->anim);
+                StartWidgetMotionDefault(PTR->anim, 0, -1, dx, dy, 4);
+                StartWidgetMotionDefault(PTR->anim, 8, -1, 0, 0, 0);
                 PTR->y = (short)(-r * 6 + 0x48);
-                target_021eb994(s, 0xb, MODE, r, 0, 0);
+                PlayMelodicTrackNote(s, 0xb, MODE, r, 0, 0);
             }
-            target_021ea7ec(s);
-            target_021eb22c(s, r);
+            RefreshScoreNoteSprites(s);
+            SetBarSpriteAndPosition(s, r);
         } else {
-            loc[0] = target_020b3f68(0x4e - y, 11);
-            target_021de4e0(&loc[0], 0, 0xd);
+            loc[0] = _s32_div_f(0x4e - y, 11);
+            ClampInt_021de4e0(&loc[0], 0, 0xd);
             int r = loc[0];
             s8 *row = GRID + 0x80;
             int was = (s8)row[old];
             if (!(CUR == old && r == was)) {
                 if (CUR != old) {
                     row[old] = -1;
-                    int k = target_021ec028(s, CUR);
+                    int k = FindAvailableSoundNoteRow(s, CUR);
                     s8 *b = GRID + 0x80;
-                    target_021e81bc((u8 *)(b + k * 32 + CUR), (u8 *)(b + CUR));
+                    SwapBytes((u8 *)(b + k * 32 + CUR), (u8 *)(b + CUR));
                 }
                 SONG.grid[4][CUR] = r;
                 short dx = (short)((old - CUR) * 12);
@@ -154,22 +175,22 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *w) {
                 if (prev) {
                     dx = (short)(dx + prev->dx);
                     dy = (short)(dy + prev->dy);
-                    target_0200d814(prev->anim);
+                    UpdateAnimationTimer(prev->anim);
                     prev->dx = 0;
                     prev->dy = 0;
                 }
-                target_0200d814(PTR->anim);
-                target_0200d75c(PTR->anim, 0, -1, dx, dy, 4);
-                target_0200d75c(PTR->anim, 8, -1, 0, 0, 0);
+                UpdateAnimationTimer(PTR->anim);
+                StartWidgetMotionDefault(PTR->anim, 0, -1, dx, dy, 4);
+                StartWidgetMotionDefault(PTR->anim, 8, -1, 0, 0, 0);
                 PTR->y = (short)(-r * 11 + 0x48);
-                target_021ebb68(s, 0xf, r, 0, 0);
+                PlayDrumTrackNote(s, 0xf, r, 0, 0);
             }
-            target_021ea6a8(s, old);
-            target_021ea6a8(s, CUR);
+            RefreshDrumColumnNotes(s, old);
+            RefreshDrumColumnNotes(s, CUR);
         }
         target_021eac94(s);
-        target_021ea40c(s);
-        target_02039d3c(s);
+        DrawScoreGridTiles(s);
+        ResetEditorIdleTimer(s);
         break;
     }
     case 2: {
@@ -179,29 +200,29 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *w) {
             int o0 = s->f2bf00;
             int o8 = s->f2bf08;
             if (x >= a) {
-                s->f2bf00 = target_020b3f68(a + 0x60, 12) * 12;
-                s->f2bf08 = (target_020b3f68(x + 0x60, 12) + 1) * 12;
+                s->f2bf00 = _s32_div_f(a + 0x60, 12) * 12;
+                s->f2bf08 = (_s32_div_f(x + 0x60, 12) + 1) * 12;
             } else {
-                s->f2bf08 = (target_020b3f68(a + 0x60, 12) + 1) * 12;
-                s->f2bf00 = target_020b3f68(x + 0x60, 12) * 12;
+                s->f2bf08 = (_s32_div_f(a + 0x60, 12) + 1) * 12;
+                s->f2bf00 = _s32_div_f(x + 0x60, 12) * 12;
             }
-            target_021de4e0(&s->f2bf00, 0, 0xc0);
-            target_021de4e0(&s->f2bf08, 0, 0xc0);
-            target_021ea40c(s);
+            ClampInt_021de4e0(&s->f2bf00, 0, 0xc0);
+            ClampInt_021de4e0(&s->f2bf08, 0, 0xc0);
+            DrawScoreGridTiles(s);
             if (!(s->f2bf00 == o0 && s->f2bf08 == o8))
-                target_021eaf3c(s);
-            target_02005bbc(s->snd, 0x2f);
-            target_02039d3c(s);
+                UpdateNoteSelectionHighlight_021eaf3c(s);
+            ApplySpriteOnce(s->snd, 0x2f);
+            ResetEditorIdleTimer(s);
             break;
         }
         case 3: {
             int o10 = s->f2bf10;
             int o14 = s->f2bf14;
-            s->f2bf10 = target_020b3f68(x - s->f2bef8, 12) * 12;
+            s->f2bf10 = _s32_div_f(x - s->f2bef8, 12) * 12;
             if (MODE != 4)
-                s->f2bf14 = target_020b3f68(y - s->f2befc, 6) * 6;
+                s->f2bf14 = _s32_div_f(y - s->f2befc, 6) * 6;
             else
-                s->f2bf14 = target_020b3f68(y - s->f2befc, 11) * 11;
+                s->f2bf14 = _s32_div_f(y - s->f2befc, 11) * 11;
             int lim = 0xb4 - s->f2bf00;
             if (s->f2bf10 > lim)
                 s->f2bf10 = lim;
@@ -223,13 +244,13 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *w) {
             if (s->f2bf14 < lo)
                 s->f2bf14 = lo;
             if (!(s->f2bf10 == o10 && s->f2bf14 == o14))
-                target_021ea1b8(s);
-            target_021e9dac(s);
-            target_021ea7ec(s);
+                ShowTrackSelectionControls(s);
+            PasteSelectedNotes(s);
+            RefreshScoreNoteSprites(s);
             target_021eac94(s);
-            target_021ea40c(s);
-            target_02039d3c(s);
-            target_02005bbc(s->snd, 0x32);
+            DrawScoreGridTiles(s);
+            ResetEditorIdleTimer(s);
+            ApplySpriteOnce(s->snd, 0x32);
             break;
         }
         }

@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RankMenuEntriesByScore ov002_021eb87c_usa_RankMenuEntriesByScore
+#define CopySelectionEntry target_021eb97c
+#define MemClear target_020b68d0
+/* NAMES END */
 typedef unsigned char u8;
 struct Entry {
   signed char bank, index;
@@ -5,17 +10,17 @@ struct Entry {
   char text[44];
 };
 extern "C" {
-void target_021eb97c(Entry *, Entry *);
+void CopySelectionEntry(Entry *, Entry *);
 }
-extern "C" void target_020b68d0(void *, unsigned);
+extern "C" void MemClear(void *, unsigned);
 
-extern "C" void ov002_021eb87c_usa_RankMenuEntriesByScore(
+extern "C" void RankMenuEntriesByScore(
     void *, Entry *entries, unsigned count, Entry *first, Entry *second,
     u8 *firstRanks, u8 *secondRanks) {
   if (!entries || !first || !second)
     return;
   int used[2];
-  target_020b68d0(used, sizeof(used));
+  MemClear(used, sizeof(used));
   Entry *lists[2] = {first, second};
   u8 *ranks[2] = {firstRanks, secondRanks};
   int last = 0;
@@ -27,7 +32,7 @@ extern "C" void ov002_021eb87c_usa_RankMenuEntriesByScore(
     int score = e->score;
     if (score) {
       if (used[bank] < 10) {
-        target_021eb97c(lists[bank] + used[bank], e);
+        CopySelectionEntry(lists[bank] + used[bank], e);
         used[bank]++;
       }
       if (score != last) {

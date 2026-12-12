@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitThenHaltLoop main_020937a0_usa_ghidra
+#define EnableIrq target_02094b58
+#define OS_Halt target_02094ed0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,15 +56,15 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern s32 target_02094b58();
-extern s32 target_02094ed0();
+extern s32 EnableIrq();
+extern s32 OS_Halt();
 
-int main_020937a0_usa_ghidra(void)
+int InitThenHaltLoop(void)
 
 {
-  target_02094b58();
+  EnableIrq();
   do {
-    target_02094ed0();
+    OS_Halt();
   } while( true );
 }
 

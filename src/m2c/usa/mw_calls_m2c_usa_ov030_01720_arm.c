@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OS_LockMutex target_02093be4
+#define OS_UnlockMutex target_02093c68
+#define MemFill32_0209561c target_0209561c
+#define Strlen_020a6724 target_020a6724
+#define StringToInt target_02248ab4
+#define IntToString target_02248b4c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -21,15 +29,15 @@ typedef s64 M2C_UNK64;
  target_02076534();
  target_02092cfc();
  target_0209397c();
- target_02093be4();
- target_02093c68();
- target_0209561c();
- target_020a6724();
+ OS_LockMutex();
+ OS_UnlockMutex();
+ MemFill32_0209561c();
+ Strlen_020a6724();
  target_020a6778();
  target_02222774();
  target_022472b8();
- target_02248ab4();
- target_02248b4c();
+ StringToInt();
+ IntToString();
  target_02249968();
  target_0224a5cc();
  target_0224a5e0();
@@ -47,9 +55,9 @@ s32 target_02215b50();
 s32 target_02246b44();
 
 void ov030_0224a668_usa_m2c(void) {
-    target_02093be4(&target_02256880);
+    OS_LockMutex(&target_02256880);
     target_0225687c = 0;
-    target_02093c68(&target_02256880);
+    OS_UnlockMutex(&target_02256880);
 }
 
 void ov030_0224a694_usa_m2c(M2C_UNK arg0) {
@@ -77,7 +85,7 @@ void ov030_02249614_usa_m2c(M2C_UNK arg0) {
 }
 
 void ov030_0224a5cc_usa_m2c(void) {
-    target_02093be4(&target_02256898);
+    OS_LockMutex(&target_02256898);
 }
 
 void ov030_0224a2a0_usa_m2c(void) {
@@ -87,7 +95,7 @@ void ov030_0224a2a0_usa_m2c(void) {
 s32 ov030_0224a620_usa_m2c(void) {
     s32 var_r4;
 
-    target_02093be4(&target_02256880);
+    OS_LockMutex(&target_02256880);
     if (target_0225687c == 0) {
         var_r4 = 1;
     } else {
@@ -96,20 +104,20 @@ s32 ov030_0224a620_usa_m2c(void) {
     if (var_r4 != 0) {
         target_0225687c = 1;
     }
-    target_02093c68(&target_02256880);
+    OS_UnlockMutex(&target_02256880);
     return var_r4;
 }
 
 void ov030_0224a5e0_usa_m2c(void) {
-    target_02093c68(&target_02256898);
+    OS_UnlockMutex(&target_02256898);
 }
 
 void ov030_0224a708_usa_m2c(void) {
-    target_020a6724();
+    Strlen_020a6724();
 }
 
 void ov030_0224a720_usa_m2c(s32 *arg0, s32 arg1) {
-    target_0209561c(arg0, 0, arg1);
+    MemFill32_0209561c(arg0, 0, arg1);
 }
 
 void ov030_0224a714_usa_m2c(void) {
@@ -117,11 +125,11 @@ void ov030_0224a714_usa_m2c(void) {
 }
 
 void ov030_0224a74c_usa_m2c(void) {
-    target_02248ab4();
+    StringToInt();
 }
 
 void ov030_0224a758_usa_m2c(void) {
-    target_02248b4c();
+    IntToString();
 }
 
 s32 ov030_0224aa14_usa_m2c(void) {

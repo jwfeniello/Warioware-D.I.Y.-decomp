@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DestructAndReturnSelf_020a8cb0 target_020a8cb0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,7 +36,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern s8 target_020c48cc;
 extern s8 target_020c48dc;
 s32 target_020672cc(void **, s32);
-s32 target_020a8cb0(void *, s32, s32);
+s32 DestructAndReturnSelf_020a8cb0(void *, s32, s32);
 void target_02069ec4(s8 *, s8 *, s32);
 void target_0206a260(s8 **, s8 *);
 
@@ -49,7 +52,7 @@ s32 main_0205db20_usa_recovered_operand(s32 **arg0, s32 arg1, s32 *arg2) {
         {
             s32 field_value_10 = M2C_FIELD(temp_r3, s32 *, 0x108);
             if (field_value_10 != 0) {
-                target_020a8cb0(arg2, 0, 0x214);
+                DestructAndReturnSelf_020a8cb0(arg2, 0, 0x214);
                 return 0;
             }
             if (arg2 == NULL) {

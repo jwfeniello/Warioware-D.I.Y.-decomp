@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DestroySceneWidgetResources main_02035ad4_usa_cppvirtual
+#define ReleaseImageBuffer target_01ff8364
+#define FreeHeapLocked target_0200274c
+#define ReleaseTileBuffer target_02008dec
+#define DestroyTextControl target_02043798
+#define ResetWidgetSubObjects target_02044530
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -65,31 +73,31 @@ struct DispatchSlot9 {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" void target_01ff8364(...);
-extern "C" void target_0200274c(...);
-extern "C" void target_02008dec(...);
-extern "C" void target_02043798(...);
-extern "C" void target_02044530(...);
+extern "C" void ReleaseImageBuffer(...);
+extern "C" void FreeHeapLocked(...);
+extern "C" void ReleaseTileBuffer(...);
+extern "C" void DestroyTextControl(...);
+extern "C" void ResetWidgetSubObjects(...);
 
-extern "C" void main_02035ad4_usa_cppvirtual(int slot_0)
+extern "C" void DestroySceneWidgetResources(int slot_0)
 
 {
 
   
-  target_01ff8364((undefined *)(slot_0 + 0x233c));
-  target_01ff8364((undefined *)(slot_0 + 0x2364));
-  target_02008dec((undefined *)(slot_0 + 0x238c));
+  ReleaseImageBuffer((undefined *)(slot_0 + 0x233c));
+  ReleaseImageBuffer((undefined *)(slot_0 + 0x2364));
+  ReleaseTileBuffer((undefined *)(slot_0 + 0x238c));
   ((DispatchSlot9 *)((slot_0 + 0x19c)))->method_9();
-  target_02043798((undefined *)(slot_0 + 0x23e8));
-  target_02044530((undefined *)(slot_0 + 0xedc));
+  DestroyTextControl((undefined *)(slot_0 + 0x23e8));
+  ResetWidgetSubObjects((undefined *)(slot_0 + 0xedc));
   if (*(int *)(slot_0 + 0x110) != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)(slot_0 + 0x110) = 0;
   }
   if (*(int *)(slot_0 + 0x114) == 0) {
     return;
   }
-  target_0200274c();
+  FreeHeapLocked();
   *(undefined4 *)(slot_0 + 0x114) = 0;
   return;
 }

@@ -1,4 +1,19 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadOamToSub main_02088a1c_usa_m2c
+#define CallFindBlockABNKAndInit main_02088218_usa_m2c
+#define SetField1CAndUpdate main_02088a0c_usa_m2c
+#define CallOnField08 main_020883ac_usa_m2c
+#define GetArrayElement16 main_02088374_usa_m2c
+#define ApplyUpdateFlags main_02088110_usa_m2c
+#define CallWithOamOffset main_02088a30_usa_m2c
+#define GetRangeCountAt4 main_0208911c_usa_m2c
+#define GetRangeCountAtA main_02089160_usa_m2c
+#define CopyHalfwords target_020954f0
+#define ResetStreamPosition_02088058 target_02088058
+#define PropagateFieldToList target_0208806c
+#define FindBlockABNKAndInit target_020881dc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,52 +33,52 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02088058();
- target_0208806c();
- target_020881dc();
+ ResetStreamPosition_02088058();
+ PropagateFieldToList();
+ FindBlockABNKAndInit();
  target_0208861c();
  target_020889ac();
- target_020954f0();
+ CopyHalfwords();
 
-void main_02088a1c_usa_m2c(M2C_UNK arg0, s32 arg1) {
-    target_020954f0(arg0, arg1 + 0x07000400);
+void LoadOamToSub(M2C_UNK arg0, s32 arg1) {
+    CopyHalfwords(arg0, arg1 + 0x07000400);
 }
 
-void main_02088218_usa_m2c(void) {
-    target_020881dc();
+void CallFindBlockABNKAndInit(void) {
+    FindBlockABNKAndInit();
 }
 
-void main_02088a0c_usa_m2c(void *arg0, s32 arg1) {
+void SetField1CAndUpdate(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
     target_020889ac();
 }
 
-void main_020883ac_usa_m2c(s32 arg0) {
+void CallOnField08(s32 arg0) {
     target_0208861c(arg0 + 8);
 }
 
-s32 main_02088374_usa_m2c(void *arg0, u32 arg1) {
+s32 GetArrayElement16(void *arg0, u32 arg1) {
     if ((u32) M2C_FIELD(arg0, u16 *, 0) > arg1) {
         return M2C_FIELD(arg0, s32 *, 4) + (arg1 * 0x10);
     }
     return 0;
 }
 
-void main_02088110_usa_m2c(M2C_UNK arg0, s32 arg1) {
+void ApplyUpdateFlags(M2C_UNK arg0, s32 arg1) {
     if (arg1 & 1) {
-        target_02088058();
+        ResetStreamPosition_02088058();
     }
     if (!(arg1 & 2)) {
         return;
     }
-    target_0208806c(arg0);
+    PropagateFieldToList(arg0);
 }
 
-void main_02088a30_usa_m2c(M2C_UNK arg0, s32 arg1) {
-    target_020954f0(arg0, arg1 + 0x07000000);
+void CallWithOamOffset(M2C_UNK arg0, s32 arg1) {
+    CopyHalfwords(arg0, arg1 + 0x07000000);
 }
 
-u16 main_0208911c_usa_m2c(void *arg0) {
+u16 GetRangeCountAt4(void *arg0) {
     s32 var_r2;
     u16 temp_ip;
     u16 temp_r3;
@@ -80,7 +95,7 @@ u16 main_0208911c_usa_m2c(void *arg0) {
     return (u16) ((temp_ip - temp_r3) + 1);
 }
 
-u16 main_02089160_usa_m2c(void *arg0) {
+u16 GetRangeCountAtA(void *arg0) {
     s32 var_r2;
     u16 temp_ip;
     u16 temp_r3;

@@ -1,14 +1,18 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CountCompletedGroupsOfFour ov004_021e3e34_usa_CountCompletedGroupsOfFour
+#define GetMenuSlotStatePrimary target_0202a4d8
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021a2d24[];
-int target_0202a4d8(u8 *, int, int);
+int GetMenuSlotStatePrimary(u8 *, int, int);
 }
 
-extern "C" u8 ov004_021e3e34_usa_CountCompletedGroupsOfFour() {
+extern "C" u8 CountCompletedGroupsOfFour() {
   int run = 0;
   u8 groups = 0;
   for (int i = 0; i < 16; i++) {
-    if (target_0202a4d8(target_021a2d24, 0, i) == 3) {
+    if (GetMenuSlotStatePrimary(target_021a2d24, 0, i) == 3) {
       ++run;
       if (run >= 4) {
         ++groups;

@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetCastObjectMode main_020405b0_usa_angr
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -18,7 +21,7 @@ public:
     u16 rest1 : 4;
 };
 
-extern "C" void main_020405b0_usa_angr(int a0, Rtti_020c0544 *a1)
+extern "C" void ResetCastObjectMode(int a0, Rtti_020c0544 *a1)
 {
     Rtti_020c0588 *t = dynamic_cast<Rtti_020c0588 *>(a1);
     t->mode = 0;

@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartControlMotion ov022_021eb36c_usa_recovered_operand
+#define _s32_div_f target_020b3f68
+#define StartWidgetMotionDefault target_0200d75c
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,12 +58,12 @@ typedef struct st_21eb36c_0 {
 
 
 extern int target_020c0b70;
-extern unsigned long long target_020b3f68(int, int);
-extern void target_0200d75c(void *, unsigned short, short, short, short, unsigned char);
-extern void target_0200d814(void *);
-extern void target_0200ea20(void *, int);
+extern unsigned long long _s32_div_f(int, int);
+extern void StartWidgetMotionDefault(void *, unsigned short, short, short, short, unsigned char);
+extern void UpdateAnimationTimer(void *);
+extern void SetControlVisibility(void *, int);
 
-void ov022_021eb36c_usa_recovered_operand(st_21eb36c_0 *a0, short a1, unsigned int a2, unsigned int a3)
+void StartControlMotion(st_21eb36c_0 *a0, short a1, unsigned int a2, unsigned int a3)
 {
     unsigned long long v4;  
     unsigned long long v3;  
@@ -67,17 +74,17 @@ void ov022_021eb36c_usa_recovered_operand(st_21eb36c_0 *a0, short a1, unsigned i
     v0 = a3;
     a0->field_43e88 = 0;
     a0->field_43e8a = 0;
-    target_0200d814(&a0->field_43e98);
-    v4 = target_020b3f68(1920, target_020c0b70);
-    target_0200d75c(&a0->field_43e98, v4, a1, 360, 80, 1);
-    v3 = target_020b3f68(3600, target_020c0b70);
-    target_0200d75c(&a0->field_43e98, v3, a1, 128, 80, 1);
-    v2 = target_020b3f68(27120, target_020c0b70);
-    target_0200d75c(&a0->field_43e98, v2, a1, 128, 80, 1);
-    v1 = target_020b3f68(28800, target_020c0b70);
-    target_0200d75c(&a0->field_43e98, v1, a1, -0x68, 80, 1);
+    UpdateAnimationTimer(&a0->field_43e98);
+    v4 = _s32_div_f(1920, target_020c0b70);
+    StartWidgetMotionDefault(&a0->field_43e98, v4, a1, 360, 80, 1);
+    v3 = _s32_div_f(3600, target_020c0b70);
+    StartWidgetMotionDefault(&a0->field_43e98, v3, a1, 128, 80, 1);
+    v2 = _s32_div_f(27120, target_020c0b70);
+    StartWidgetMotionDefault(&a0->field_43e98, v2, a1, 128, 80, 1);
+    v1 = _s32_div_f(28800, target_020c0b70);
+    StartWidgetMotionDefault(&a0->field_43e98, v1, a1, -0x68, 80, 1);
     u32 call_value_21_1 = (u32)(1);
     a0->field_43ea0 = a0->field_43ea0 & ~2;
-    target_0200ea20(&a0->field_43e74, call_value_21_1);
+    SetControlVisibility(&a0->field_43e74, call_value_21_1);
     return;
 }

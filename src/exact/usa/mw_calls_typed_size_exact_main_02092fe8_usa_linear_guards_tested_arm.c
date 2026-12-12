@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitOsThreadSystem main_02092fe8_usa_linear_guards
+#define OS_CreateThread target_02093140
+#define InitThenHaltLoop target_020937a0
+/* NAMES END */
 #pragma optimize_for_size off
 /* NitroSDK OS_InitThread. */
 typedef unsigned int u32;
@@ -39,9 +44,9 @@ typedef struct ThreadData {
     Thread launcher;      /* 0xf4 */
 } ThreadData;
 
-extern u32 target_02093140(Thread *, void (*)(void *), void *, void *, u32, u32);
+extern u32 OS_CreateThread(Thread *, void (*)(void *), void *, void *, u32, u32);
 extern u32 target_02093778(void *);
-extern void target_020937a0(void *);
+extern void InitThenHaltLoop(void *);
 extern ThreadData target_021d465c;
 extern u8 target_021d48d8[];
 extern unsigned long target_00000000[]; /* SDK_SYS_STACKSIZE */
@@ -54,7 +59,7 @@ extern u8 target_027e0080[]; /* arena DTCM start */
 #define STACK_HI_MAX ((u32)target_027e0000 + 0x3f80 - IRQ_STACKSIZE)
 #define STACK_TOP ((SYS_STACKSIZE <= 0) ? ((void *)((u32)target_027e0080 - SYS_STACKSIZE)) : ((void *)(STACK_HI_MAX - SYS_STACKSIZE)))
 
-void main_02092fe8_usa_linear_guards(void) {
+void InitOsThreadSystem(void) {
     void *stackTop;
     if (target_021d465c.initialized) {
         return;
@@ -82,7 +87,7 @@ void main_02092fe8_usa_linear_guards(void) {
     target_021d465c.info.irqDepth = 0;
     *(ThreadInfo **)0x27fffa0u = &target_021d465c.info;
     target_02093778(0);
-    target_02093140(&target_021d465c.idle, target_020937a0, 0, target_021d48d8, 0xc8u, 0x1fu);
+    OS_CreateThread(&target_021d465c.idle, InitThenHaltLoop, 0, target_021d48d8, 0xc8u, 0x1fu);
     target_021d465c.idle.priority = 0x20u;
     target_021d465c.idle.state = 1;
 }

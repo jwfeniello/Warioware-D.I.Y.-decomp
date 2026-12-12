@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyTiledPixelRegion_02015f54 main_02015f54_usa_Function
+#define GetTiledPixelAddress target_02012d9c
+#define MemCopy32 target_020955c4
+#define MemFill32 target_02095568
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -5,9 +11,9 @@ typedef unsigned int u32;
 
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
-extern "C" u8 *target_02012d9c(int, int, int, int);
-extern "C" void target_020955c4(int, int, int);
-extern "C" void target_02095568(u32, int, int);
+extern "C" u8 *GetTiledPixelAddress(int, int, int, int);
+extern "C" void MemCopy32(int, int, int);
+extern "C" void MemFill32(u32, int, int);
 
 static inline int FX_MUL(int a, int b) {
   return (int)(((long long)a * b + 0x800) >> 12);
@@ -17,13 +23,13 @@ struct Vec16 {
   s16 x, y;
 };
 
-extern "C" int main_02015f54_usa_Function(u8 *s) {
+extern "C" int CopyTiledPixelRegion_02015f54(u8 *s) {
   u8 done;
   int half;
   int w;
   w = I32(s, 0xc); half = I32(s, 0x40) >> 1; done = 0;
-  u8 *p0 = target_02012d9c(I32(s, 0x6c), I32(s, 0x18), I32(s, 0x30), w);
-  u8 *p3 = target_02012d9c(I32(s, 0x6c), I32(s, 0x1c) - 1,
+  u8 *p0 = GetTiledPixelAddress(I32(s, 0x6c), I32(s, 0x18), I32(s, 0x30), w);
+  u8 *p3 = GetTiledPixelAddress(I32(s, 0x6c), I32(s, 0x1c) - 1,
                            (I32(s, 0x24) - 1) - (I32(s, 0x30) - I32(s, 0x20)), w);
   int y = I32(s, 0x30);
   int dy = y - I32(s, 0x54);
@@ -47,10 +53,10 @@ extern "C" int main_02015f54_usa_Function(u8 *s) {
             sy < I32(s, 0x24)) {
           int ax = mx + (ox >> 12);
           int ay = my + (oy >> 12);
-          *target_02012d9c(I32(s, 0x70), sx, sy, w) = *p0;
-          *target_02012d9c(I32(s, 0x70), ax, sy, w) = *p1;
-          *target_02012d9c(I32(s, 0x70), sx, ay, w) = *p2;
-          *target_02012d9c(I32(s, 0x70), ax, ay, w) = *p3;
+          *GetTiledPixelAddress(I32(s, 0x70), sx, sy, w) = *p0;
+          *GetTiledPixelAddress(I32(s, 0x70), ax, sy, w) = *p1;
+          *GetTiledPixelAddress(I32(s, 0x70), sx, ay, w) = *p2;
+          *GetTiledPixelAddress(I32(s, 0x70), ax, ay, w) = *p3;
         }
         p0++;
         p1--;
@@ -86,9 +92,9 @@ extern "C" int main_02015f54_usa_Function(u8 *s) {
     v = lim;
   I32(s, 0x38) = v;
   if (done) {
-    target_020955c4(I32(s, 0x70), I32(s, 4), I32(s, 8));
+    MemCopy32(I32(s, 0x70), I32(s, 4), I32(s, 8));
     u32 c = I32(s, 0x78);
-    target_02095568(c | ((c << 24) | (c << 16) | (c << 8)), I32(s, 0x70),
+    MemFill32(c | ((c << 24) | (c << 16) | (c << 8)), I32(s, 0x70),
                     I32(s, 8));
     I32(s, 0x60)++;
   }

@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearWorkerEntryIfFlagged main_020245a0_usa_call_args
+#define MemClearWrapper target_02020b8c
+#define IsWorkerEntryFlagSet target_02024ba8
+#define MemCopyWrapper target_0201856c
+#define RequestChannelState target_0201ef74
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,12 +53,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-struct Data_func_0201ef74_arg0 {
+struct Data_RequestChannelState_arg0 {
     u8 padding_0[9160];
     u32 field_23c8;
     u32 field_23cc;
 };
-struct Data_func_020245a0_arg2 {
+struct Data_ClearWorkerEntryIfFlagged_arg2 {
     u8 padding_0[2];
     u8 field_2;
     u8 field_3;
@@ -69,22 +76,22 @@ struct Data_func_020245a0_arg2 {
     u8 padding_104a[2];
     u32 field_104c;
 };
-struct Data_func_02024ba8_arg0 {
+struct Data_IsWorkerEntryFlagSet_arg0 {
     u8 padding_0[124];
     u32 field_7c;
     u8 padding_80[12];
     u32 field_8c;
 };
-extern int target_02024ba8();
+extern int IsWorkerEntryFlagSet();
 extern int target_02218e64();
 extern int target_0224560c();
 extern int target_02245634();
 extern int target_022457a4();
-extern void target_0201856c();
-extern void target_0201ef74();
-extern void target_02020b8c(int);
+extern void MemCopyWrapper();
+extern void RequestChannelState();
+extern void MemClearWrapper(int);
 
-void  main_020245a0_usa_call_args(int a1, int a2, struct Data_func_020245a0_arg2 *a3)
+void  ClearWorkerEntryIfFlagged(int a1, int a2, struct Data_ClearWorkerEntryIfFlagged_arg2 *a3)
 {
   unsigned int v6; 
   signed int i; 
@@ -92,7 +99,7 @@ void  main_020245a0_usa_call_args(int a1, int a2, struct Data_func_020245a0_arg2
   unsigned int v9; 
 
   if ( a3 == 0 )
-    target_02020b8c(0x1698U);
+    MemClearWrapper(0x1698U);
   if ( a3->field_1048 != 0 )
   {
     a3->field_1049 = 1;
@@ -104,10 +111,10 @@ void  main_020245a0_usa_call_args(int a1, int a2, struct Data_func_020245a0_arg2
     }
     v6 = a3->field_1c;
     if ( a3->field_84 == 0 )
-      target_02020b8c(0x16abU);
+      MemClearWrapper(0x16abU);
     for ( i = 0; i < a3->field_8c; ++i )
     {
-      if ( target_02024ba8((struct Data_func_02024ba8_arg0 *)a3, i) != 0 )
+      if ( IsWorkerEntryFlagSet((struct Data_IsWorkerEntryFlagSet_arg0 *)a3, i) != 0 )
       {
         v8 = a3->field_88;
         if ( v8 != 0 )

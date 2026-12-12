@@ -1,4 +1,12 @@
-﻿typedef unsigned char u8;
+﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MTX_ScaleApply22 target_0208f680
+#define _s32_div_f target_020b3f68
+#define NNS_G2dMakeCellToOams target_02089b5c
+#define NNS_G2dEntryOamManExOam target_020892c4
+#define GetResourceSize target_02009ee8
+#define NNS_G2dEntryOamManagerAffine target_02088d2c
+/* NAMES END */
+typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef signed char s8;
@@ -11,12 +19,12 @@ typedef unsigned int u32;
 #define U16(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define S16(p, o) (*(s16 *)((u8 *)(p) + (o)))
 
-extern "C" int target_02009ee8(u8 *);
-extern "C" void target_0208f680(s32 *, void *, int, int);
-extern "C" int target_020b3f68(int, int);
-extern "C" int target_02088d2c(void *, void *);
-extern "C" int target_02089b5c(u32 *, int, int, void *, s32 *, int, int);
-extern "C" void target_020892c4(void *, u32 *, int);
+extern "C" int GetResourceSize(u8 *);
+extern "C" void MTX_ScaleApply22(s32 *, void *, int, int);
+extern "C" int _s32_div_f(int, int);
+extern "C" int NNS_G2dEntryOamManagerAffine(void *, void *);
+extern "C" int NNS_G2dMakeCellToOams(u32 *, int, int, void *, s32 *, int, int);
+extern "C" void NNS_G2dEntryOamManExOam(void *, u32 *, int);
 extern "C" s16 target_020ba9c0[];
 extern "C" u8 target_021a0b70[];
 extern "C" u8 target_021a0ba8[];
@@ -57,7 +65,7 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
   int sb = flags & 0x10;
   int o4 = (sb == 0) * 0x1c;
   int o7 = (sb == 0) * 0x30;
-  int r5 = target_02009ee8(self);
+  int r5 = GetResourceSize(self);
   int r6 = 0;
   if (I32(self, 0x1c) != 0) {
     pos[0] = I32(self, 4) + (S16(self, 0x68) << 12);
@@ -69,7 +77,7 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
       m[1] = target_020ba9c0[idx * 2];
       m[2] = -target_020ba9c0[idx * 2];
       m[3] = target_020ba9c0[idx * 2 + 1];
-      target_0208f680(m, self + 0x7c, (I32(self, 0x60) * I32(self, 0xc)) / 4096,
+      MTX_ScaleApply22(m, self + 0x7c, (I32(self, 0x60) * I32(self, 0xc)) / 4096,
                       (I32(self, 0x64) * I32(self, 0x10)) / 4096);
       int a = (I32(self, 0x60) * I32(self, 0xc)) / 4096;
       int b = (I32(self, 0x64) * I32(self, 0x10)) / 4096;
@@ -77,9 +85,9 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
         a = 10;
       if (b >= -10 && b <= 10)
         b = 10;
-      int ia = target_020b3f68(0x1000000, a);
-      int ib = target_020b3f68(0x1000000, b);
-      target_0208f680(m, self + 0x8c, ia, ib);
+      int ia = _s32_div_f(0x1000000, a);
+      int ib = _s32_div_f(0x1000000, b);
+      MTX_ScaleApply22(m, self + 0x8c, ia, ib);
     }
   } else {
     pos[0] = I32(self, 4);
@@ -90,13 +98,13 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
       return;
     if (pos[1] <= -0x20000 || pos[1] >= 0xe0000)
       return;
-    int r = target_02088d2c(target_021a0b70 + o4, self + 0x8c);
-    int n = target_02089b5c(buf, 0x80, r5, self + 0x7c, pos, r, (self[0x17] >> 1) & 1);
+    int r = NNS_G2dEntryOamManagerAffine(target_021a0b70 + o4, self + 0x8c);
+    int n = NNS_G2dMakeCellToOams(buf, 0x80, r5, self + 0x7c, pos, r, (self[0x17] >> 1) & 1);
     for (int k = n - 1; k >= 0; k--) {
       u32 *e = buf + k * 2;
       adjust1(self, e);
       e[0] = adjust0(self, e);
-      target_020892c4(target_021a0ba8 + o7, e, self[0x16]);
+      NNS_G2dEntryOamManExOam(target_021a0ba8 + o7, e, self[0x16]);
     }
     target_021a2708[sb == 0] += n;
   } else {
@@ -104,7 +112,7 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
       return;
     pos2[0] = pos[0];
     pos2[1] = 0;
-    int n = target_02089b5c(buf, 0x80, r5, 0, pos2, 0, 0);
+    int n = NNS_G2dMakeCellToOams(buf, 0x80, r5, 0, pos2, 0, 0);
     for (int k = n - 1; k >= 0; k--) {
       u32 *e = buf + k * 2;
       int yy = (s8)(e[0] & 0xff) + (pos[1] >> 12);
@@ -113,7 +121,7 @@ extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
       adjust1(self, e);
       u32 w = adjust0(self, e);
       e[0] = (w & ~0x3ffu) | (yy & 0xff);
-      target_020892c4(target_021a0ba8 + o7, e, self[0x16]);
+      NNS_G2dEntryOamManExOam(target_021a0ba8 + o7, e, self[0x16]);
     }
     target_021a2708[sb == 0] += n;
   }

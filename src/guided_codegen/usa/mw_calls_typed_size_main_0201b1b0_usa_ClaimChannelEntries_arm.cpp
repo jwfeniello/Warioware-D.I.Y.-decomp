@@ -1,15 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClaimChannelEntries main_0201b1b0_usa_ClaimChannelEntries
+#define ComputeChannelMask target_0201c684
+#define HasAvailableChannelEntries target_0201b138
+#define EnqueueClaimRecord target_0201bcfc
+/* NAMES END */
 #include "src/guided_codegen/usa/channel_entries.h"
 extern "C" {
-unsigned target_0201c684(ChannelList *, unsigned, unsigned);
-int target_0201b138(ChannelList *, ChannelOwner *);
-void target_0201bcfc(ChannelList *, ChannelEntry *);
+unsigned ComputeChannelMask(ChannelList *, unsigned, unsigned);
+int HasAvailableChannelEntries(ChannelList *, ChannelOwner *);
+void EnqueueClaimRecord(ChannelList *, ChannelEntry *);
 }
 
-extern "C" int main_0201b1b0_usa_ClaimChannelEntries(ChannelList *s,
+extern "C" int ClaimChannelEntries(ChannelList *s,
                                                      ChannelOwner *owner) {
-  if (!target_0201b138(s, owner))
+  if (!HasAvailableChannelEntries(s, owner))
     return 0;
-  unsigned mask = target_0201c684(s, owner->group, owner->mask);
+  unsigned mask = ComputeChannelMask(s, owner->group, owner->mask);
   unsigned type = owner->type;
   unsigned found = 0;
   for (unsigned i = 0; i < s->count; ++i) {
@@ -21,7 +27,7 @@ extern "C" int main_0201b1b0_usa_ClaimChannelEntries(ChannelList *s,
       if (!(found & (1u << channel))) {
         e->owner = owner;
         found |= 1u << channel;
-        target_0201bcfc(s, e);
+        EnqueueClaimRecord(s, e);
       }
     }
   }

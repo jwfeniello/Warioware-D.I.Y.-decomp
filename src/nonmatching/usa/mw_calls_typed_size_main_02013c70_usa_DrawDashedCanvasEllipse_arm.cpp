@@ -1,6 +1,10 @@
-extern "C" void target_01ff89bc(void *, int, int, int);
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawDashedCanvasEllipse main_02013c70_usa_DrawDashedCanvasEllipse
+#define SetCanvasPixel target_01ff89bc
+/* NAMES END */
+extern "C" void SetCanvasPixel(void *, int, int, int);
 
-extern "C" void main_02013c70_usa_DrawDashedCanvasEllipse(void *c, int left,
+extern "C" void DrawDashedCanvasEllipse(void *c, int left,
                                                           int top, int right,
                                                           int bottom, int first,
                                                           int second,
@@ -25,10 +29,10 @@ extern "C" void main_02013c70_usa_DrawDashedCanvasEllipse(void *c, int left,
   int oy = ((right + 1) & 1) == 0;
   int ry = right / 2;
   if (rx == ry && w <= 1) {
-    target_01ff89bc(c, cx, cy, ((*phase & 4) ? first : second));
-    target_01ff89bc(c, cx, cy + oy, ((*phase & 4) ? first : second));
-    target_01ff89bc(c, cx + ox, cy, ((*phase & 4) ? first : second));
-    target_01ff89bc(c, cx + ox, cy + oy, ((*phase & 4) ? first : second));
+    SetCanvasPixel(c, cx, cy, ((*phase & 4) ? first : second));
+    SetCanvasPixel(c, cx, cy + oy, ((*phase & 4) ? first : second));
+    SetCanvasPixel(c, cx + ox, cy, ((*phase & 4) ? first : second));
+    SetCanvasPixel(c, cx + ox, cy + oy, ((*phase & 4) ? first : second));
     return;
   }
   if (rx >= ry) {
@@ -43,19 +47,19 @@ extern "C" void main_02013c70_usa_DrawDashedCanvasEllipse(void *c, int left,
       }
       --*phase;
       int a = step * ry / divisor, b = rx * ry / divisor;
-      target_01ff89bc(c, ox + (rx + cx), oy + (a + cy),
+      SetCanvasPixel(c, ox + (rx + cx), oy + (a + cy),
                       ((*phase & 4) ? first : second));
-      target_01ff89bc(c, ox + (step + cx), oy + (b + cy),
+      SetCanvasPixel(c, ox + (step + cx), oy + (b + cy),
                       ((*phase & 4) ? first : second));
-      target_01ff89bc(c, cx - step, oy + (b + cy),
+      SetCanvasPixel(c, cx - step, oy + (b + cy),
                       ((*phase & 4) ? first : second));
-      target_01ff89bc(c, cx - rx, oy + (a + cy),
+      SetCanvasPixel(c, cx - rx, oy + (a + cy),
                       ((*phase & 4) ? first : second));
-      target_01ff89bc(c, cx - rx, cy - a, ((*phase & 4) ? first : second));
-      target_01ff89bc(c, cx - step, cy - b, ((*phase & 4) ? first : second));
-      target_01ff89bc(c, ox + (step + cx), cy - b,
+      SetCanvasPixel(c, cx - rx, cy - a, ((*phase & 4) ? first : second));
+      SetCanvasPixel(c, cx - step, cy - b, ((*phase & 4) ? first : second));
+      SetCanvasPixel(c, ox + (step + cx), cy - b,
                       ((*phase & 4) ? first : second));
-      target_01ff89bc(c, ox + (rx + cx), cy - a,
+      SetCanvasPixel(c, ox + (rx + cx), cy - a,
                       ((*phase & 4) ? first : second));
     }
   } else {
@@ -70,19 +74,19 @@ extern "C" void main_02013c70_usa_DrawDashedCanvasEllipse(void *c, int left,
       }
       --*phase;
       int a = step * rx / divisor, b = ry * rx / divisor;
-      target_01ff89bc(c, ox + (b + cx), oy + (step + cy),
+      SetCanvasPixel(c, ox + (b + cx), oy + (step + cy),
                       ((*phase & 4) ? first : second));
-      target_01ff89bc(c, ox + (a + cx), oy + (ry + cy),
+      SetCanvasPixel(c, ox + (a + cx), oy + (ry + cy),
                       ((*phase & 4) ? first : second));
-      target_01ff89bc(c, cx - a, oy + (ry + cy),
+      SetCanvasPixel(c, cx - a, oy + (ry + cy),
                       ((*phase & 4) ? first : second));
-      target_01ff89bc(c, cx - b, oy + (step + cy),
+      SetCanvasPixel(c, cx - b, oy + (step + cy),
                       ((*phase & 4) ? first : second));
-      target_01ff89bc(c, cx - b, cy - step, ((*phase & 4) ? first : second));
-      target_01ff89bc(c, cx - a, cy - ry, ((*phase & 4) ? first : second));
-      target_01ff89bc(c, ox + (a + cx), cy - ry,
+      SetCanvasPixel(c, cx - b, cy - step, ((*phase & 4) ? first : second));
+      SetCanvasPixel(c, cx - a, cy - ry, ((*phase & 4) ? first : second));
+      SetCanvasPixel(c, ox + (a + cx), cy - ry,
                       ((*phase & 4) ? first : second));
-      target_01ff89bc(c, ox + (b + cx), cy - step,
+      SetCanvasPixel(c, ox + (b + cx), cy - step,
                       ((*phase & 4) ? first : second));
     }
   }

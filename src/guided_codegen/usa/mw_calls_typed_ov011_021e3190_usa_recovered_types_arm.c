@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSceneViewModeControls ov011_021e3190_usa_recovered_types
+#define SetControlVisibility target_0200ea20
+#define PlaySoundEffect target_02005ba4
+#define ReleaseHandleAlt target_0208c2dc
+#define PlaySoundEffectAlt target_02005bb0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,33 +67,33 @@ extern u8 target_020c94f4[];
 extern u8 target_0219f0f0[];
 extern u8 target_021a0a6c[];
 extern u8 target_021a2b3c[];
-extern void target_02005ba4();
-extern void target_02005bb0();
-extern void target_0200ea20();
-extern void target_0208c2dc();
+extern void PlaySoundEffect();
+extern void PlaySoundEffectAlt();
+extern void SetControlVisibility();
+extern void ReleaseHandleAlt();
 
-void ov011_021e3190_usa_recovered_types(undefined *arg0,uchar arg1)
+void SetSceneViewModeControls(undefined *arg0,uchar arg1)
 
 {
   if (arg1 != '\0') {
     (*(u32 *)(target_020c94f4+0x10)) = 0x10;
     (*(u32 *)(target_020c94f4+0x138)) = 0x10;
-    target_0200ea20(arg0 + 0x27a4,0);
-    target_0200ea20(arg0 + 0x425c,0);
-    target_0200ea20(arg0 + 0x11f64,0);
-    target_0200ea20(arg0 + 0x1248c,0);
-    target_0200ea20(arg0 + 0xb634,0);
-    target_0200ea20(arg0 + 0xd98c,0);
-    target_0200ea20(arg0 + 0x13534,0);
-    target_0200ea20(arg0 + 0x1418c,1);
-    target_0200ea20(arg0 + 0x14790,0);
-    target_0200ea20(arg0 + 0x1486c,0);
+    SetControlVisibility(arg0 + 0x27a4,0);
+    SetControlVisibility(arg0 + 0x425c,0);
+    SetControlVisibility(arg0 + 0x11f64,0);
+    SetControlVisibility(arg0 + 0x1248c,0);
+    SetControlVisibility(arg0 + 0xb634,0);
+    SetControlVisibility(arg0 + 0xd98c,0);
+    SetControlVisibility(arg0 + 0x13534,0);
+    SetControlVisibility(arg0 + 0x1418c,1);
+    SetControlVisibility(arg0 + 0x14790,0);
+    SetControlVisibility(arg0 + 0x1486c,0);
     *(*(u16 * *)(target_021a0a6c+0x4)) = 0;
     *(*(u16 * *)(target_021a0a6c+0x1c)) = 0;
-    target_0208c2dc((undefined *)((u32)target_0219f0f0),1);
-    target_02005ba4(arg0 + 0x150c0,0x20);
+    ReleaseHandleAlt((undefined *)((u32)target_0219f0f0),1);
+    PlaySoundEffect(arg0 + 0x150c0,0x20);
     if (*(int *)(arg0 + 0x14bf8) != -1) {
-      target_02005bb0(arg0 + 0x150c8,0x10);
+      PlaySoundEffectAlt(arg0 + 0x150c8,0x10);
       *(undefined4 *)(arg0 + 0x14bf8) = 0xffffffff;
       *(undefined4 *)(arg0 + 0x14bfc) = 0xffffffff;
     }
@@ -111,21 +118,21 @@ void ov011_021e3190_usa_recovered_types(undefined *arg0,uchar arg1)
     }
     (*(u32 *)(target_020c94f4+0x138)) = 0x1e;
   }
-  target_0200ea20(arg0 + 0x27a4,1);
-  target_0200ea20(arg0 + 0x425c,1);
-  target_0200ea20(arg0 + 0x11f64,1);
-  target_0200ea20(arg0 + 0x1248c,1);
-  target_0200ea20(arg0 + 0xb634,1);
-  target_0200ea20(arg0 + 0xd98c,1);
-  target_0200ea20(arg0 + 0x13534,1);
-  target_0200ea20(arg0 + 0x1418c,0);
-  target_0200ea20(arg0 + 0x14790,(uint)(byte)arg0[0x14949]);
+  SetControlVisibility(arg0 + 0x27a4,1);
+  SetControlVisibility(arg0 + 0x425c,1);
+  SetControlVisibility(arg0 + 0x11f64,1);
+  SetControlVisibility(arg0 + 0x1248c,1);
+  SetControlVisibility(arg0 + 0xb634,1);
+  SetControlVisibility(arg0 + 0xd98c,1);
+  SetControlVisibility(arg0 + 0x13534,1);
+  SetControlVisibility(arg0 + 0x1418c,0);
+  SetControlVisibility(arg0 + 0x14790,(uint)(byte)arg0[0x14949]);
   u32 call_value_58_0 = (u32)((undefined *)((u32)target_0219f0f0));
-  target_0200ea20(arg0 + 0x1486c,(uint)(byte)arg0[0x1494a]);
+  SetControlVisibility(arg0 + 0x1486c,(uint)(byte)arg0[0x1494a]);
   *(*(u16 * *)(target_021a0a6c+0x4)) = 0x7fff;
   *(*(u16 * *)(target_021a0a6c+0x1c)) = 0x7fff;
-  target_0208c2dc(call_value_58_0, 0);
-  target_02005ba4(arg0 + 0x150c0,0x1f);
+  ReleaseHandleAlt(call_value_58_0, 0);
+  PlaySoundEffect(arg0 + 0x150c0,0x1f);
   (*(u8 *)(target_021a2b3c+0x5)) = (*(u8 *)(target_021a2b3c+0x5)) | 0x40;
   return;
 }

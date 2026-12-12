@@ -1,7 +1,11 @@
-extern "C" int target_020011ec(const char *);
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FindTransferTextLine ov005_021de820_usa_FindTransferTextLine
+#define GetUtf8SequenceLength target_020011ec
+/* NAMES END */
+extern "C" int GetUtf8SequenceLength(const char *);
 
 extern "C" const char *
-ov005_021de820_usa_FindTransferTextLine(const char *p, int length, int line) {
+FindTransferTextLine(const char *p, int length, int line) {
   if (!p || line <= 0)
     return p;
   const char *start = p;
@@ -14,7 +18,7 @@ ov005_021de820_usa_FindTransferTextLine(const char *p, int length, int line) {
       break;
     if (*p == 10)
       n++;
-    p += target_020011ec(p);
+    p += GetUtf8SequenceLength(p);
   }
   return p;
 }

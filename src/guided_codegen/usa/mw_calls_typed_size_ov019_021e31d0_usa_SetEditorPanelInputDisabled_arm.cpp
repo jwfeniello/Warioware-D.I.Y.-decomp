@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetEditorPanelInputDisabled ov019_021e31d0_usa_SetEditorPanelInputDisabled
+/* NAMES END */
 typedef unsigned char u8;
 struct Flags {
   u8 rest : 7, disabled : 1;
@@ -8,7 +11,7 @@ struct Widget {
   void disable(int v) { flags.disabled = v; }
 };
 
-extern "C" void ov019_021e31d0_usa_SetEditorPanelInputDisabled(u8 *s,
+extern "C" void SetEditorPanelInputDisabled(u8 *s,
                                                                bool value) {
   ((Flags *)(s + 10768))->disabled = value;
   ((Flags *)(s + 28344))->disabled = value;

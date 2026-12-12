@@ -1,20 +1,26 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadSceneValuesToScriptVariables main_020496b4_usa_ReadSceneValuesToScriptVariables
+#define DynamicCast target_020b6384
+#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define GetScriptVariableSlot target_02048db8
+/* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern u8 target_020c27f8[], target_020c27b0[];
 }
 
-extern "C" int main_020496b4_usa_ReadSceneValuesToScriptVariables(u8 *script) {
+extern "C" int ReadSceneValuesToScriptVariables(u8 *script) {
   u8 *command = (u8 *)&target_021cc998;
   {
     u8 *object = *(u8 **)(script + 8);
     if (object)
-      object = target_020b6384(object, target_020c0544, target_020c27f8, -1);
+      object = DynamicCast(object, target_020c0544, target_020c27f8, -1);
     if (object) {
       for (int i = 0; i < 4; i++) {
         u8 slot = 0;
-        target_0204c6d4(script, &slot, command + 4 + i * 8);
+        ResolveScriptVariableOperandU8(script, &slot, command + 4 + i * 8);
         if (slot < 8) {
-          ScriptValue *out = target_02048db8(target_021cc990, slot);
+          ScriptValue *out = GetScriptVariableSlot(target_021cc990, slot);
           if (out) {
             out->kind = 0;
             switch (i) {
@@ -39,13 +45,13 @@ extern "C" int main_020496b4_usa_ReadSceneValuesToScriptVariables(u8 *script) {
   {
     u8 *object = *(u8 **)(script + 8);
     if (object)
-      object = target_020b6384(object, target_020c0544, target_020c27b0, -1);
+      object = DynamicCast(object, target_020c0544, target_020c27b0, -1);
     if (object) {
       for (int i = 0; i < 4; i++) {
         u8 slot = 0;
-        target_0204c6d4(script, &slot, command + 4 + i * 8);
+        ResolveScriptVariableOperandU8(script, &slot, command + 4 + i * 8);
         if (slot < 8) {
-          ScriptValue *out = target_02048db8(target_021cc990, slot);
+          ScriptValue *out = GetScriptVariableSlot(target_021cc990, slot);
           if (out) {
             out->kind = 0;
             switch (i) {

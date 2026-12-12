@@ -1,3 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReceiveHeaders main_0205ce00_usa_ReceiveHeaders
+#define strncmp target_020ab684
+#define Strlen_020ab40c target_020ab40c
+#define gsimalloc target_020511fc
+#define gsifree target_0205122c
+#define MemMove target_020a8c64
+#define StrToLongBase10 target_020ad0a4
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -9,22 +18,22 @@ typedef unsigned short u16;
 // chunked transfer-encoding headers.
 
 extern "C" {
-char *target_020511fc(int);
-void target_0205122c(void *);
+char *gsimalloc(int);
+void gsifree(void *);
 int target_020576ac(u8 *, char *, int *);
 int target_02056f1c(u8 *, char *, int);
 int target_0205756c(u8 *);
-int target_020ab684(const char *, const char *, int);
+int strncmp(const char *, const char *, int);
 // strstr. The comparator counts r2 as read (a conditional load), so the
 // value retail leaves in r2 is passed as a third argument.
 char *target_020ab7b4(const char *, const char *, int);
-void target_020a8c64(void *, const void *, int);
+void MemMove(void *, const void *, int);
 void target_02057304(u8 *);
 void target_020574bc(u8 *, int, int);
-int target_020ab40c(const char *);
+int Strlen_020ab40c(const char *);
 void target_02092cbc(char *, const char *, int, int, char *);
 char *target_020505e4(const char *);
-int target_020ad0a4(const char *);
+int StrToLongBase10(const char *);
 int target_020501f4(int);
 void target_0205cc78(u8 *, char *, int);
 extern const char target_020c4760[];
@@ -44,10 +53,10 @@ extern const u16 target_020bf8e8[];
 
 #define IS_SPACE(c) ((unsigned)(c) < 0x80 ? (target_020bf8e8[c] & 0x100) : 0)
 
-extern "C" void main_0205ce00_usa_ReceiveHeaders(u8 *s) {
+extern "C" void ReceiveHeaders(u8 *s) {
   int crlf = 1;
   int len;
-  char *buf = target_020511fc(0x1000);
+  char *buf = gsimalloc(0x1000);
   if (!buf) {
     I32(s, 0x120) = 1;
     I32(s, 0x3c) = 1;
@@ -79,8 +88,8 @@ extern "C" void main_0205ce00_usa_ReceiveHeaders(u8 *s) {
     int r2 = 0x51eb851f;
     int low;
     if (DIV100(I32(s, 0x114), low) == 1 && (r2 = 2, 1) &&
-        (target_020ab684(hdr, target_020c4760, 2) == 0 ||
-         target_020ab684(hdr, target_020c47d8, 2) == 0)) {
+        (strncmp(hdr, target_020c4760, 2) == 0 ||
+         strncmp(hdr, target_020c47d8, 2) == 0)) {
       end = hdr;
       crlf = 0;
     } else {
@@ -109,7 +118,7 @@ extern "C" void main_0205ce00_usa_ReceiveHeaders(u8 *s) {
     int rest = old - (body - base);
     if (code == 1) {
       if (rest) {
-        target_020a8c64((void *)I32(s, 0xa0), body, rest + 1);
+        MemMove((void *)I32(s, 0xa0), body, rest + 1);
         I32(s, 0xa8) = rest;
       } else {
         target_02057304(s + 0x9c);
@@ -139,9 +148,9 @@ extern "C" void main_0205ce00_usa_ReceiveHeaders(u8 *s) {
           q++;
         *q = 0;
         if (*(signed char *)p == '/') {
-          int n1 = target_020ab40c((const char *)I32(s, 0x18));
-          int n2 = target_020ab40c(p);
-          I32(s, 0x12c) = (int)target_020511fc(n1 + 0xe + n2);
+          int n1 = Strlen_020ab40c((const char *)I32(s, 0x18));
+          int n2 = Strlen_020ab40c(p);
+          I32(s, 0x12c) = (int)gsimalloc(n1 + 0xe + n2);
           if (I32(s, 0x12c) == 0) {
             I32(s, 0x120) = 1;
             I32(s, 0x3c) = 1;
@@ -165,7 +174,7 @@ extern "C" void main_0205ce00_usa_ReceiveHeaders(u8 *s) {
         limit[i] = target_020ba5fc[i];
       char *num = length + 0x10;
       char *e = num;
-      int n = target_020ab40c(limit);
+      int n = Strlen_020ab40c(limit);
       while (e && *(signed char *)e != 0 && *(signed char *)e != '\n' &&
              *(signed char *)e != '\r' && *(signed char *)e != ' ')
         e++;
@@ -175,12 +184,12 @@ extern "C" void main_0205ce00_usa_ReceiveHeaders(u8 *s) {
         I32(s, 0x3c) = 0x10;
         goto done;
       }
-      if (n == digits && target_020ab684(num, limit, digits) >= 0) {
+      if (n == digits && strncmp(num, limit, digits) >= 0) {
         I32(s, 0x120) = 1;
         I32(s, 0x3c) = 0x10;
         goto done;
       }
-      I32(s, 0x128) = target_020ad0a4(num);
+      I32(s, 0x128) = StrToLongBase10(num);
       low = digits;
     }
     int chunked = target_020ab7b4(hdr, target_020c4810, low) != 0;
@@ -204,5 +213,5 @@ extern "C" void main_0205ce00_usa_ReceiveHeaders(u8 *s) {
       target_0205cc78(s, body, rest);
   }
 done:
-  target_0205122c(buf);
+  gsifree(buf);
 }

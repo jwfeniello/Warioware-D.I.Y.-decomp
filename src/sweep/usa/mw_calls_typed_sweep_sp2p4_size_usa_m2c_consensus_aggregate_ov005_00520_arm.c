@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferRecordScrollAnimation ov005_021f7120_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define ResetControlMotionAndFlagScrolling ov005_021f7850_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define IsTransferRecordScrolling target_021f2d08
+#define DynamicCast target_020b6384
+#define SetEntryAnimation target_02011960
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -40,31 +47,31 @@ typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 extern s32 target_020c0544;
 extern s32 target_020c0588;
-s32 target_020b6384(s32 *, M2C_UNK *, M2C_UNK *, s32);
-s32 target_021f2d08(void *);
-void target_02011960(void *, s32, s32);
+s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+s32 IsTransferRecordScrolling(void *);
+void SetEntryAnimation(void *, s32, s32);
 
-void ov005_021f7120_usa_m2c_consensus_sweep_sp2p4_aggregate_s(void *arg0, void *arg1) {
+void UpdateTransferRecordScrollAnimation(void *arg0, void *arg1) {
     void *var_r0;
 
     var_r0 = arg1;
     if (arg1 != NULL) {
-        var_r0 = (void *) target_020b6384((s32 *) var_r0, &target_020c0544, &target_020c0588, -1);
+        var_r0 = (void *) DynamicCast((s32 *) var_r0, &target_020c0544, &target_020c0588, -1);
     }
-    target_02011960(var_r0, 0, 0);
+    SetEntryAnimation(var_r0, 0, 0);
     M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0x7c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    if (target_021f2d08(arg0) != 0) {
+    if (IsTransferRecordScrolling(arg0) != 0) {
         M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) | 0x80);
     }
 }
 
-void ov005_021f7850_usa_m2c_consensus_sweep_sp2p4_aggregate_s(void *arg0, void *arg1) {
+void ResetControlMotionAndFlagScrolling(void *arg0, void *arg1) {
     M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0x7c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    if (target_021f2d08(arg0) != 0) {
+    if (IsTransferRecordScrolling(arg0) != 0) {
         M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) | 0x80);
     }
 }

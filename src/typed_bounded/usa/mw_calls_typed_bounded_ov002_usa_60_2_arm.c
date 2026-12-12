@@ -1,4 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectMenuCategoryAndRefresh ov002_021e7088_usa_typed_bounded
+#define SetMenuEntryAnimationState target_021eb1ec
+#define RefreshMenuEntryAndChildren target_021ea6d4
+#define RefreshMenuSlotVisibility target_021e72a0
+#define SelectFourOptionMenuEntry target_021e7ba8
+#define SelectMenuCategory target_021e7d4c
+#define SelectSingleMenuOption target_021e7f88
+#define RefreshMenuEntryDisplay target_021e812c
+#define SetSceneTransitionMode target_021e8fe4
+#define OpenRecordTileMenu target_021e907c
+#define ConfigureRecordMenuActions target_021e97e8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -50,51 +63,51 @@ extern u8 target_021a2be0[];
 extern u8 target_021a2c7c[];
 extern u8 target_021a2cc0[];
 extern u8 target_021a2cc4[];
-extern void target_021e72a0();
-extern void target_021e7ba8();
-extern void target_021e7d4c();
-extern void target_021e7f88();
-extern void target_021e812c();
-extern void target_021e8fe4();
-extern void target_021e907c();
-extern void target_021e97e8();
-extern void target_021ea6d4();
-extern void target_021eb1ec();
+extern void RefreshMenuSlotVisibility();
+extern void SelectFourOptionMenuEntry();
+extern void SelectMenuCategory();
+extern void SelectSingleMenuOption();
+extern void RefreshMenuEntryDisplay();
+extern void SetSceneTransitionMode();
+extern void OpenRecordTileMenu();
+extern void ConfigureRecordMenuActions();
+extern void RefreshMenuEntryAndChildren();
+extern void SetMenuEntryAnimationState();
 
-void  ov002_021e7088_usa_typed_bounded(void *a1, unsigned int a2)
+void  SelectMenuCategoryAndRefresh(void *a1, unsigned int a2)
 {
   switch ( a2 )
   {
     case 1u:
-      target_021e7ba8(a1, (*(u32 *)target_021a2bdc), 1);
-      target_021ea6d4(a1, (char *)a1 + 66164);
+      SelectFourOptionMenuEntry(a1, (*(u32 *)target_021a2bdc), 1);
+      RefreshMenuEntryAndChildren(a1, (char *)a1 + 66164);
       break;
     case 2u:
-      target_021eb1ec(a1, 1, 1);
-      target_021e7d4c(a1, (*(u32 *)target_021a2be0), 1);
-      target_021ea6d4(a1, (char *)a1 + 67116);
+      SetMenuEntryAnimationState(a1, 1, 1);
+      SelectMenuCategory(a1, (*(u32 *)target_021a2be0), 1);
+      RefreshMenuEntryAndChildren(a1, (char *)a1 + 67116);
       break;
     case 3u:
-      target_021eb1ec(a1, 1, 1);
-      target_021e7f88(a1, (*(u32 *)target_021a2be0), 1);
-      target_021ea6d4(a1, (char *)a1 + 67116);
+      SetMenuEntryAnimationState(a1, 1, 1);
+      SelectSingleMenuOption(a1, (*(u32 *)target_021a2be0), 1);
+      RefreshMenuEntryAndChildren(a1, (char *)a1 + 67116);
       break;
     case 4u:
-      target_021e72a0(a1, 0, 0, 0);
-      target_021e97e8(a1, 1, 1);
-      target_021ea6d4(a1, (char *)a1 + 68068);
+      RefreshMenuSlotVisibility(a1, 0, 0, 0);
+      ConfigureRecordMenuActions(a1, 1, 1);
+      RefreshMenuEntryAndChildren(a1, (char *)a1 + 68068);
       break;
     case 5u:
-      target_021eb1ec(a1, 1, 1);
-      target_021e812c(a1, (*(u32 *)target_021a2c7c), (*(u32 *)target_021a2cc0), (*(u32 *)target_021a2cc4));
+      SetMenuEntryAnimationState(a1, 1, 1);
+      RefreshMenuEntryDisplay(a1, (*(u32 *)target_021a2c7c), (*(u32 *)target_021a2cc0), (*(u32 *)target_021a2cc4));
       break;
     case 6u:
-      target_021eb1ec(a1, 1, 1);
-      target_021e8fe4(a1, (*(u32 *)target_021a2c7c));
+      SetMenuEntryAnimationState(a1, 1, 1);
+      SetSceneTransitionMode(a1, (*(u32 *)target_021a2c7c));
       break;
     case 7u:
-      target_021eb1ec(a1, 1, 1);
-      target_021e907c(a1, (*(u32 *)target_021a2cc4));
+      SetMenuEntryAnimationState(a1, 1, 1);
+      OpenRecordTileMenu(a1, (*(u32 *)target_021a2cc4));
       break;
     default:
       return;

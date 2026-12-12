@@ -1,9 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClassifyConnectionError main_02023684_usa_ClassifyConnectionError
+/* NAMES END */
 struct Connection {
   char pad[0xf94];
   int error, reason;
 };
 
-extern "C" int main_02023684_usa_ClassifyConnectionError(Connection *s) {
+extern "C" int ClassifyConnectionError(Connection *s) {
   int reason;
   int code;
   int result;

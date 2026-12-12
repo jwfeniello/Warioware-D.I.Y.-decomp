@@ -1,4 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectNextRoundEntry ov020_021e4e28_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
+#define SelectMixedRoundEntry target_021e7234
+#define ClampInt_021e4fac target_021e4fac
+#define SelectIntroductoryPresetRound target_021e50ac
+#define SelectRoundEntry target_021e54ac
+#define SelectPresetRoundEntry_021e582c target_021e582c
+#define SelectPresetRoundEntry_021e5bf8 target_021e5bf8
+#define SelectPresetRoundEntry_021e5fc4 target_021e5fc4
+#define SelectBankRoundEntry target_021e6390
+#define SelectAllPresetRoundEntry target_021e667c
+#define SelectPresetRoundEntry_021e6e74 target_021e6e74
+#define SelectUnlockedRoundEntry target_021e6f9c
+#define SelectFastRoundEntry target_021e70f8
+#define SelectMixedPresetEntry target_021e7480
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,21 +49,21 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern s32 target_020c0b70;
 extern u32 target_021a2c38;
 extern u32 target_021a2c78;
-void target_021e4fac(s32 *, s32, s32);
-void target_021e50ac(void *);
-void target_021e54ac(void *);
-void target_021e582c(void *);
-void target_021e5bf8(void *);
-void target_021e5fc4(void *);
-void target_021e6390(void *);
-void target_021e667c(void *);
-void target_021e6e74(void *);
-void target_021e6f9c(void *);
-void target_021e70f8(void *);
-void target_021e7234(void *);
-void target_021e7480(void *);
+void ClampInt_021e4fac(s32 *, s32, s32);
+void SelectIntroductoryPresetRound(void *);
+void SelectRoundEntry(void *);
+void SelectPresetRoundEntry_021e582c(void *);
+void SelectPresetRoundEntry_021e5bf8(void *);
+void SelectPresetRoundEntry_021e5fc4(void *);
+void SelectBankRoundEntry(void *);
+void SelectAllPresetRoundEntry(void *);
+void SelectPresetRoundEntry_021e6e74(void *);
+void SelectUnlockedRoundEntry(void *);
+void SelectFastRoundEntry(void *);
+void SelectMixedRoundEntry(void *);
+void SelectMixedPresetEntry(void *);
 
-void ov020_021e4e28_usa_m2c_consensus_abi_sweep_sp2p4_natural_s(void *arg0) {
+void SelectNextRoundEntry(void *arg0) {
     void *temp_r2;
 
     M2C_FIELD(arg0, s8 *, 4) = 0;
@@ -64,47 +80,47 @@ void ov020_021e4e28_usa_m2c_consensus_abi_sweep_sp2p4_natural_s(void *arg0) {
         default:
             break;
         case 0:
-            target_021e50ac(arg0);
+            SelectIntroductoryPresetRound(arg0);
             break;
         case 1:
-            target_021e54ac(arg0);
+            SelectRoundEntry(arg0);
             break;
         case 2:
-            target_021e582c(arg0);
+            SelectPresetRoundEntry_021e582c(arg0);
             break;
         case 3:
-            target_021e5bf8(arg0);
+            SelectPresetRoundEntry_021e5bf8(arg0);
             break;
         case 4:
-            target_021e5fc4(arg0);
+            SelectPresetRoundEntry_021e5fc4(arg0);
             break;
         case 5:
-            target_021e667c(arg0);
+            SelectAllPresetRoundEntry(arg0);
             break;
         case 6:
-            target_021e6e74(arg0);
+            SelectPresetRoundEntry_021e6e74(arg0);
             break;
         case 9:
         case 10:
         case 11:
         case 12:
         case 13:
-            target_021e6390(arg0);
+            SelectBankRoundEntry(arg0);
             break;
         case 14:
-            target_021e6f9c(arg0);
+            SelectUnlockedRoundEntry(arg0);
             break;
         case 15:
-            target_021e70f8(arg0);
+            SelectFastRoundEntry(arg0);
             break;
         case 18:
-            target_021e7234(arg0);
+            SelectMixedRoundEntry(arg0);
             break;
         case 19:
-            target_021e7480(arg0);
+            SelectMixedPresetEntry(arg0);
             break;
         case 20:
-            target_021e7234(arg0);
+            SelectMixedRoundEntry(arg0);
             break;
         }
         break;
@@ -119,6 +135,6 @@ void ov020_021e4e28_usa_m2c_consensus_abi_sweep_sp2p4_natural_s(void *arg0) {
         }
         break;
     }
-    target_021e4fac(&target_020c0b70, 0x78, 0x12C);
+    ClampInt_021e4fac(&target_020c0b70, 0x78, 0x12C);
 }
 

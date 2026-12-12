@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HideScoreControlsWhileBusy ov018_021eb444_usa_typed
+#define SetControlVisibility target_0200ea20
+#define IsSoundSlotEnabled target_021ec084
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetEntryAnimation target_02011960
+#define SetMusicSettingSpriteFrame107 target_021eae58
+#define SetMusicSettingSpriteFrame10C target_021eaeac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,29 +42,29 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_021ec084();
-extern void target_0200aa2c();
-extern void target_0200ea20();
-extern void target_02011960();
-extern void target_021eae58();
-extern void target_021eaeac();
+extern int IsSoundSlotEnabled();
+extern void SetSpriteAnimationIndex();
+extern void SetControlVisibility();
+extern void SetEntryAnimation();
+extern void SetMusicSettingSpriteFrame107();
+extern void SetMusicSettingSpriteFrame10C();
 
-void  ov018_021eb444_usa_typed(void *a1)
+void  HideScoreControlsWhileBusy(void *a1)
 {
-  if ( target_021ec084() != 0 )
+  if ( IsSoundSlotEnabled() != 0 )
   {
-    target_0200ea20((char *)a1 + 9708, 0);
-    target_0200ea20((char *)a1 + 15932, 0);
-    target_0200ea20((char *)a1 + 14828, 0);
-    target_0200ea20((char *)a1 + 15196, 0);
-    target_02011960((char *)a1 + 13724, 0, 1);
-    target_021eae58(a1, 1);
-    target_021eaeac(a1, 1);
+    SetControlVisibility((char *)a1 + 9708, 0);
+    SetControlVisibility((char *)a1 + 15932, 0);
+    SetControlVisibility((char *)a1 + 14828, 0);
+    SetControlVisibility((char *)a1 + 15196, 0);
+    SetEntryAnimation((char *)a1 + 13724, 0, 1);
+    SetMusicSettingSpriteFrame107(a1, 1);
+    SetMusicSettingSpriteFrame10C(a1, 1);
     *((u32 *)a1 + 3492) = 0;
     *((u32 *)a1 + 3584) = 0;
     *((u32 *)a1 + 3676) = 0;
-    target_0200aa2c((char *)a1 + 44444, -1);
-    target_0200ea20((char *)a1 + 44612, 0);
+    SetSpriteAnimationIndex((char *)a1 + 44444, -1);
+    SetControlVisibility((char *)a1 + 44612, 0);
   }
 }
 

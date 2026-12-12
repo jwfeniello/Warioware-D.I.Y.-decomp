@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartSoundStreamIfInactive main_020183a4_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
+#define StopSoundStreamIfActive main_020183dc_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
+#define FlushAndStartDmaTransfer target_02017888
+#define StopActiveChannelIfFlagged target_020178dc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,22 +36,22 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-u32 target_02017888(void *);
-u32 target_020178dc(void *);
+u32 FlushAndStartDmaTransfer(void *);
+u32 StopActiveChannelIfFlagged(void *);
 
-void main_020183a4_usa_m2c_stackargs_sweep_sp2p4_natural_o2p(void *arg0) {
+void StartSoundStreamIfInactive(void *arg0) {
     if (((u32) (M2C_FIELD(arg0, u8 *, 0x1034) << 0x1F) >> 0x1F) != 0) {
         return;
     }
-    target_02017888(arg0);
+    FlushAndStartDmaTransfer(arg0);
     M2C_FIELD(arg0, u8 *, 0x1034) = (u8) ((M2C_FIELD(arg0, u8 *, 0x1034) & ~1) | 1);
 }
 
-void main_020183dc_usa_m2c_stackargs_sweep_sp2p4_natural_o2p(void *arg0) {
+void StopSoundStreamIfActive(void *arg0) {
     if (((u32) (M2C_FIELD(arg0, u8 *, 0x1034) << 0x1F) >> 0x1F) == 0) {
         return;
     }
-    target_020178dc(arg0);
+    StopActiveChannelIfFlagged(arg0);
     M2C_FIELD(arg0, u8 *, 0x1034) = (u8) (M2C_FIELD(arg0, u8 *, 0x1034) & ~1);
 }
 

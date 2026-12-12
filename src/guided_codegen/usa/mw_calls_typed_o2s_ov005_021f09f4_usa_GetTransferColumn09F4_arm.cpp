@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetTransferColumn09F4 ov005_021f09f4_usa_GetTransferColumn09F4
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" u8 *target_021a2b90;
 struct Layout {
@@ -10,7 +13,7 @@ static inline u8 *align4(u8 *p) {
   return p;
 }
 
-extern "C" u8 *ov005_021f09f4_usa_GetTransferColumn09F4(void *, int i) {
+extern "C" u8 *GetTransferColumn09F4(void *, int i) {
   u8 *s = target_021a2b90;
   u8 *p = 0;
   p = ((Layout *)p)->bytes;

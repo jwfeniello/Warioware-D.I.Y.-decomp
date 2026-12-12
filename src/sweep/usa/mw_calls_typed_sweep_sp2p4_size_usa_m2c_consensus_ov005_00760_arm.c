@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define QueueOrPlaySoundEffect ov005_02201d50_usa_m2c_consensus_sweep_sp2p4_byte_s
+#define PlaySoundEffect target_02005ba4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,15 +29,15 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_02005ba4(void *, s32);
+void PlaySoundEffect(void *, s32);
 
-void ov005_02201d50_usa_m2c_consensus_sweep_sp2p4_byte_s(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
+void QueueOrPlaySoundEffect(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
     if (arg2 > 0) {
         M2C_FIELD(arg0, s32 *, 0x4BB90) = arg2;
         M2C_FIELD(arg0, s32 *, 0x4BB94) = arg1;
         M2C_FIELD(arg0, s8 *, 0x4BB98) = arg3;
         return;
     }
-    target_02005ba4(((void *)arg0) + 0x4BB88, arg1);
+    PlaySoundEffect(((void *)arg0) + 0x4BB88, arg1);
 }
 

@@ -1,42 +1,63 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetTransferContext_020263b8 target_020263b8
+#define Transfer_Call020222e8 target_02026704
+#define IsTransferPromptFinished target_02203400
+#define Transfer_GetByte31E4 target_020266f4
+#define StartTransferPayloadLoadAlt target_02203508
+#define StartTransferPayloadLoad target_022034c8
+#define GetTransferRecordColumnPtr target_021f096c
+#define GetTransferColumn0A24 target_021f0a24
+#define GetTransferColumn0AC8 target_021f0ac8
+#define GetTransferColumn0B84 target_021f0b84
+#define GetTransferColumn0BBC target_021f0bbc
+#define LoadTransferColumnTiles target_021f0bf0
+#define ValidateAndLoadTransferRecords target_021f01d0
+#define IsTransferWidgetInactive target_02202b90
+#define Transfer_Call02022294 target_020266e4
+#define Transfer_GetByte31E7 target_02026714
+#define SetTransferFlag314B target_02026724
+#define Transfer_Call02026748 target_02026738
+#define SetTransferRequest16C target_020267b0
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
-extern "C" int target_020263b8(void);
-extern "C" int target_02026704(int);
-extern "C" int target_02203400(void *);
-extern "C" int target_020266f4(int);
-extern "C" void target_02203508(void *, void *, int, int);
-extern "C" void target_022034c8(void *, void *, int, int);
-extern "C" int target_021f096c(void *, int);
-extern "C" int target_021f0a24(void *, int);
-extern "C" int target_021f0ac8(void *, int);
-extern "C" int target_021f0b84(void *, int);
-extern "C" int target_021f0bbc(void *, int);
-extern "C" void target_021f0bf0(void *);
-extern "C" void target_021f01d0(void *, int, int, u8 *, u8 *, u8 *, int, int,
+extern "C" int GetTransferContext_020263b8(void);
+extern "C" int Transfer_Call020222e8(int);
+extern "C" int IsTransferPromptFinished(void *);
+extern "C" int Transfer_GetByte31E4(int);
+extern "C" void StartTransferPayloadLoadAlt(void *, void *, int, int);
+extern "C" void StartTransferPayloadLoad(void *, void *, int, int);
+extern "C" int GetTransferRecordColumnPtr(void *, int);
+extern "C" int GetTransferColumn0A24(void *, int);
+extern "C" int GetTransferColumn0AC8(void *, int);
+extern "C" int GetTransferColumn0B84(void *, int);
+extern "C" int GetTransferColumn0BBC(void *, int);
+extern "C" void LoadTransferColumnTiles(void *);
+extern "C" void ValidateAndLoadTransferRecords(void *, int, int, u8 *, u8 *, u8 *, int, int,
                                 int);
-extern "C" int target_02202b90(void *);
-extern "C" int target_020266e4(int, int);
-extern "C" int target_02026714(int);
-extern "C" void target_02026724(int);
-extern "C" void target_02026738(int, u8 *, u8 *, u8 *);
-extern "C" void target_020267b0(int, u8 *, u8 *, int);
+extern "C" int IsTransferWidgetInactive(void *);
+extern "C" int Transfer_Call02022294(int, int);
+extern "C" int Transfer_GetByte31E7(int);
+extern "C" void SetTransferFlag314B(int);
+extern "C" void Transfer_Call02026748(int, u8 *, u8 *, u8 *);
+extern "C" void SetTransferRequest16C(int, u8 *, u8 *, int);
 extern "C" u8 *target_021a2b90;
 
 extern "C" void ov005_021f2db0_usa_Function(u8 *self, int flag) {
-  int h = target_020263b8();
-  if (target_02026704(h) != 0)
+  int h = GetTransferContext_020263b8();
+  if (Transfer_Call020222e8(h) != 0)
     return;
-  if (target_02203400(self) != 0)
+  if (IsTransferPromptFinished(self) != 0)
     return;
   u8 *S = target_021a2b90 + 0xf64;
   if (S[0xe2c] != 0) {
     if (self[0x2551] == 0)
       return;
-    if (target_020266f4(h) == 0)
+    if (Transfer_GetByte31E4(h) == 0)
       S[0xe2f] = 1;
     if (S[0xe2d] == 0) {
       S[0xe2d] = 1;
@@ -67,9 +88,9 @@ extern "C" void ov005_021f2db0_usa_Function(u8 *self, int flag) {
       }
       if (p != 0) {
         if (a == b)
-          target_02203508(self, p, a, 0);
+          StartTransferPayloadLoadAlt(self, p, a, 0);
         else
-          target_022034c8(self, p, a, 0);
+          StartTransferPayloadLoad(self, p, a, 0);
         S[0xe2e] = 1;
         return;
       }
@@ -86,8 +107,8 @@ extern "C" void ov005_021f2db0_usa_Function(u8 *self, int flag) {
       r5 = S + 0x7c54;
       v24 = S + 0x7cb8;
       fp = g + 0x1e58;
-      v20 = target_021f096c(self, 0);
-      v1c = target_021f0a24(self, 0);
+      v20 = GetTransferRecordColumnPtr(self, 0);
+      v1c = GetTransferColumn0A24(self, 0);
       v18 = 0;
       r6 = S + 0x668;
       r7 = I32(target_021a2b90, 0x15c8) * 0x118;
@@ -97,13 +118,13 @@ extern "C" void ov005_021f2db0_usa_Function(u8 *self, int flag) {
       r5 = S + 0xe948;
       v24 = S + 0xe966;
       fp = g + 0x8c80;
-      v20 = target_021f0ac8(self, 0);
-      v1c = target_021f0b84(self, 0);
-      v18 = target_021f0bbc(self, 0);
+      v20 = GetTransferColumn0AC8(self, 0);
+      v1c = GetTransferColumn0B84(self, 0);
+      v18 = GetTransferColumn0BBC(self, 0);
       r7 = I32(target_021a2b90, 0x1680) * 0x39b;
       r6 = S + 0x720;
       if (t == 0)
-        target_021f0bf0(self);
+        LoadTransferColumnTiles(self);
     } else if (mode == 2) {
       u8 *g = target_021a2b90;
       r5 = S + 0x14b64 + idx * 0x30;
@@ -122,7 +143,7 @@ extern "C" void ov005_021f2db0_usa_Function(u8 *self, int flag) {
         r5[i] = 2;
       done = 1;
     } else {
-      target_021f01d0(self, t, lim, r5, v24, fp, v20, v1c, v18);
+      ValidateAndLoadTransferRecords(self, t, lim, r5, v24, fp, v20, v1c, v18);
     }
     if (done != 0 && r6 != 0)
       *r6 = 1;
@@ -133,14 +154,14 @@ extern "C" void ov005_021f2db0_usa_Function(u8 *self, int flag) {
     S[0xe2f] = 0;
     self[0x25dc] = 1;
   }
-  if (target_02202b90(self) == 0)
+  if (IsTransferWidgetInactive(self) == 0)
     return;
   if (flag != 0)
     return;
-  if (target_020266e4(target_020263b8(), 1) == 0)
+  if (Transfer_Call02022294(GetTransferContext_020263b8(), 1) == 0)
     return;
-  if (target_02026714(h) != 0) {
-    target_02026724(h);
+  if (Transfer_GetByte31E7(h) != 0) {
+    SetTransferFlag314B(h);
     return;
   }
   if (I32(S, 0xe40) > 0)
@@ -169,8 +190,8 @@ extern "C" void ov005_021f2db0_usa_Function(u8 *self, int flag) {
   if (size > 0x111f4)
     size = 0;
   if (src != 0 && size != 0) {
-    target_02026738(h, src + 0x88, src + 0x93, src + 0x93);
-    target_020267b0(h, src, dst, size);
+    Transfer_Call02026748(h, src + 0x88, src + 0x93, src + 0x93);
+    SetTransferRequest16C(h, src, dst, size);
     S[0xe2c] = 1;
     S[0xe2d] = 0;
     I32(S, 0xe30) = I32(S, 0);

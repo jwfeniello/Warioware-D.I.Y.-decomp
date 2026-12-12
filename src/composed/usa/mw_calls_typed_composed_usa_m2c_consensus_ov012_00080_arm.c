@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectCreationModeTab ov012_021e7b80_usa_m2c_consensus_composed
+#define SetSelectionAndStopAnim target_021e7c18
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,9 +43,9 @@ typedef struct { u32 word[8]; } Copy8;
 extern s32 target_021a2bd4;
 extern s32 target_021a2ca4;
 extern s32 target_021a2ca8;
-void target_021e7c18();
+void SetSelectionAndStopAnim();
 
-void ov012_021e7b80_usa_m2c_consensus_composed(void *arg0) {
+void SelectCreationModeTab(void *arg0) {
     s16 temp_r1;
     s32 var_r1;
     s32 var_r1_2;
@@ -54,13 +58,13 @@ void ov012_021e7b80_usa_m2c_consensus_composed(void *arg0) {
         } else {
             var_r1 = 2;
         }
-        target_021e7c18(arg0, var_r1);
+        SetSelectionAndStopAnim(arg0, var_r1);
         return;
     case 1:
-        target_021e7c18(arg0, 3);
+        SetSelectionAndStopAnim(arg0, 3);
         return;
     case 2:
-        target_021e7c18(arg0, target_021a2ca4 + 4);
+        SetSelectionAndStopAnim(arg0, target_021a2ca4 + 4);
         return;
     case 3:
         if (target_021a2bd4 == 0) {
@@ -68,10 +72,10 @@ void ov012_021e7b80_usa_m2c_consensus_composed(void *arg0) {
         } else {
             var_r1_2 = 8;
         }
-        target_021e7c18(arg0, var_r1_2);
+        SetSelectionAndStopAnim(arg0, var_r1_2);
         return;
     default:
-        target_021e7c18(arg0, 0);
+        SetSelectionAndStopAnim(arg0, 0);
         return;
     }
 }

@@ -1,9 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FormatTwoLineText main_0202d44c_usa_FormatTwoLineText
+#define GetUtf8SequenceLength target_020011ec
+#define strncpy target_020ab4f0
+/* NAMES END */
 extern "C" {
-int target_020011ec(const unsigned char *);
-void *target_020ab4f0(void *, const void *, unsigned);
+int GetUtf8SequenceLength(const unsigned char *);
+void *strncpy(void *, const void *, unsigned);
 }
 
-extern "C" void main_0202d44c_usa_FormatTwoLineText(const unsigned char *text,
+extern "C" void FormatTwoLineText(const unsigned char *text,
                                                     char *out) {
   int leadA = 0;
   bool seenA = false;
@@ -27,8 +32,8 @@ extern "C" void main_0202d44c_usa_FormatTwoLineText(const unsigned char *text,
       seenA = 1;
       trailA = 0;
     }
-    lenA += target_020011ec(p);
-    p += target_020011ec(p);
+    lenA += GetUtf8SequenceLength(p);
+    p += GetUtf8SequenceLength(p);
   }
   for (int i = 0; i < 18; i++) {
     if (*p == ' ') {
@@ -43,8 +48,8 @@ extern "C" void main_0202d44c_usa_FormatTwoLineText(const unsigned char *text,
       seenB = 1;
       trailB = 0;
     }
-    lenB += target_020011ec(p);
-    p += target_020011ec(p);
+    lenB += GetUtf8SequenceLength(p);
+    p += GetUtf8SequenceLength(p);
   }
   if (leadA < leadB && seenA)
     leadB = leadA;
@@ -55,8 +60,8 @@ extern "C" void main_0202d44c_usa_FormatTwoLineText(const unsigned char *text,
     a = 0;
   if (b < 0)
     b = 0;
-  target_020ab4f0(out, text + leadA, a);
+  strncpy(out, text + leadA, a);
   out[a] = 10;
-  target_020ab4f0(out + a + 1, text + lenA + leadB, b);
+  strncpy(out + a + 1, text + lenA + leadB, b);
   out[a + 1 + b] = 0;
 }

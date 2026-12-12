@@ -1,4 +1,57 @@
 /* WarioWare D.I.Y., ARM946E-S. Scene init routine (ov018). */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSongArrangementScene ov018_021ed9a0_usa_Function
+#define SetControlVisibility target_0200ea20
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define LoadScreenTilemap target_02009380
+#define FillTilemapRange target_02008e20
+#define LoadBgPaletteSlot target_020085c0
+#define SetEntryAnimation target_02011960
+#define SetSpriteAnimationIndex target_0200aa2c
+#define IsArrangementMode5 target_021f7928
+#define LoadMessageBank target_0200c2e0
+#define SetSceneLayerParams target_02008ddc
+#define LoadTwoResources target_0200136c
+#define LoadCharacterGraphicsFile target_020088e0
+#define LoadSceneCharResource target_0200aff0
+#define _s32_div_f target_020b3f68
+#define IsSoundOptionFlag3Clear target_021f7a04
+#define IsSoundPatternInactive_021ed3c8 target_021ed3c8
+#define AccessPointCreate target_0220c300
+#define ReleaseSongArrangementResources target_021eeb3c
+#define InitializeScenePromptControls target_02035678
+#define GetMessageString target_0200c3cc
+#define DestructSceneBase target_02003b50
+#define ApplyDisplaySettings target_02003e9c
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadSceneResourceDefault target_02007a58
+#define ResetBackgroundLayers target_02009b20
+#define LoadAndRegisterPaletteFile target_0200b288
+#define LoadAndRegisterTextureFile target_0200b360
+#define LoadCanvasCharFileWithFormat target_01ff8540
+#define InitWidgets target_021de834
+#define AttachSpriteWidgetToVector target_020114b0
+#define CheckScriptSceneReady target_02046d6c
+#define InitSceneScriptControls target_02039d9c
+#define HideControlAndRefresh target_02045e50
+#define SetSpriteAnimParams target_020118bc
+#define InitSceneScriptSpriteControl target_02046ca8
+#define RefreshArrangementBarImages target_021f3560
+#define GetCurrentSoundSelectionByte target_021f78a0
+#define DrawSpriteText_0203753c target_0203753c
+#define GetCurrentSoundSelectionValue target_021f78e4
+#define HasActiveSoundPattern target_021f7958
+#define UpdateSoundPatternHighlights target_021f4510
+#define RefreshArrangementBarControls_021f3af0 target_021f3af0
+#define IsArrangementModeAtMost2 target_021f79a0
+#define InitializePromptTextLayers target_02038e58
+#define SetPromptTextImmediate target_02039814
+#define HideElementAtD4C target_0203984c
+#define InitSceneSubobjectD4C target_02039934
+#define SetDefaultMusicControlPositions target_021f7338
+#define CheckFileExistsWhenIdle target_0200604c
+#define ShowControlWithParams target_02012198
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -7,55 +60,55 @@ typedef unsigned char u8;
 
 typedef void (*VFn)(...);
 
-extern "C" void target_021eeb3c(...);
-extern "C" void target_02035678(...);
-extern "C" void target_0200c2e0(...);
-extern "C" s32 target_0200c3cc(...);
-extern "C" void target_02003b50(...);
-extern "C" void target_02003e9c(...);
-extern "C" void target_02008ddc(...);
-extern "C" void target_0200136c(...);
-extern "C" s32 target_02007eb0(...);
-extern "C" void target_02007a58(...);
-extern "C" void target_020088e0(...);
-extern "C" void target_0200aff0(...);
-extern "C" void target_02009b20(...);
-extern "C" void target_02008e20(...);
-extern "C" s32 target_021f7928(...);
-extern "C" void target_02009380(...);
-extern "C" s32 target_0200b288(...);
-extern "C" s32 target_0200b360(...);
-extern "C" void target_01ff8540(...);
-extern "C" void target_020085c0(...);
-extern "C" void target_021de834(...);
-extern "C" void target_020114b0(...);
-extern "C" s32 target_02010eb0(...);
-extern "C" s32 target_02046d6c(...);
-extern "C" void target_02039d9c(...);
-extern "C" void target_02045e50(...);
-extern "C" void target_020118bc(...);
-extern "C" void target_0200ea20(...);
-extern "C" void target_02046ca8(...);
-extern "C" void target_021f3560(...);
-extern "C" s32 target_021f78a0(...);
-extern "C" s32 target_020b3f68(...);
-extern "C" void target_02011960(...);
-extern "C" void target_0203753c(...);
-extern "C" s32 target_021f78e4(...);
-extern "C" s32 target_021f7a04(...);
-extern "C" void target_0200aa2c(...);
-extern "C" s32 target_021ed3c8(...);
-extern "C" s32 target_021f7958(...);
-extern "C" void target_021f4510(...);
-extern "C" void target_021f3af0(...);
-extern "C" s32 target_021f79a0(...);
-extern "C" void target_02038e58(...);
-extern "C" void target_02039814(...);
-extern "C" void target_0203984c(...);
-extern "C" void target_02039934(...);
-extern "C" void target_021f7338(...);
-extern "C" void target_0200604c(...);
-extern "C" void target_02012198(...);
+extern "C" void ReleaseSongArrangementResources(...);
+extern "C" void InitializeScenePromptControls(...);
+extern "C" void LoadMessageBank(...);
+extern "C" s32 GetMessageString(...);
+extern "C" void DestructSceneBase(...);
+extern "C" void ApplyDisplaySettings(...);
+extern "C" void SetSceneLayerParams(...);
+extern "C" void LoadTwoResources(...);
+extern "C" s32 GetSpriteShapeSizeIndex(...);
+extern "C" void LoadSceneResourceDefault(...);
+extern "C" void LoadCharacterGraphicsFile(...);
+extern "C" void LoadSceneCharResource(...);
+extern "C" void ResetBackgroundLayers(...);
+extern "C" void FillTilemapRange(...);
+extern "C" s32 IsArrangementMode5(...);
+extern "C" void LoadScreenTilemap(...);
+extern "C" s32 LoadAndRegisterPaletteFile(...);
+extern "C" s32 LoadAndRegisterTextureFile(...);
+extern "C" void LoadCanvasCharFileWithFormat(...);
+extern "C" void LoadBgPaletteSlot(...);
+extern "C" void InitWidgets(...);
+extern "C" void AttachSpriteWidgetToVector(...);
+extern "C" s32 AttachChildToVector_02010eb0(...);
+extern "C" s32 CheckScriptSceneReady(...);
+extern "C" void InitSceneScriptControls(...);
+extern "C" void HideControlAndRefresh(...);
+extern "C" void SetSpriteAnimParams(...);
+extern "C" void SetControlVisibility(...);
+extern "C" void InitSceneScriptSpriteControl(...);
+extern "C" void RefreshArrangementBarImages(...);
+extern "C" s32 GetCurrentSoundSelectionByte(...);
+extern "C" s32 _s32_div_f(...);
+extern "C" void SetEntryAnimation(...);
+extern "C" void DrawSpriteText_0203753c(...);
+extern "C" s32 GetCurrentSoundSelectionValue(...);
+extern "C" s32 IsSoundOptionFlag3Clear(...);
+extern "C" void SetSpriteAnimationIndex(...);
+extern "C" s32 IsSoundPatternInactive_021ed3c8(...);
+extern "C" s32 HasActiveSoundPattern(...);
+extern "C" void UpdateSoundPatternHighlights(...);
+extern "C" void RefreshArrangementBarControls_021f3af0(...);
+extern "C" s32 IsArrangementModeAtMost2(...);
+extern "C" void InitializePromptTextLayers(...);
+extern "C" void SetPromptTextImmediate(...);
+extern "C" void HideElementAtD4C(...);
+extern "C" void InitSceneSubobjectD4C(...);
+extern "C" void SetDefaultMusicControlPositions(...);
+extern "C" void CheckFileExistsWhenIdle(...);
+extern "C" void ShowControlWithParams(...);
 
 extern "C" u8 target_021a2760[];
 extern "C" u8 target_020c94f4[];
@@ -64,7 +117,7 @@ extern "C" u8 target_0220c2dc[];
 extern "C" u8 target_021a0a6c[];
 extern "C" u8 target_0220c2e8[];
 extern "C" u8 target_0220c2f4[];
-extern "C" u8 target_0220c300[];
+extern "C" u8 AccessPointCreate[];
 extern "C" u8 target_0220c30c[];
 extern "C" u8 target_021a0ad0[];
 extern "C" u8 target_021a0b5c[];
@@ -132,13 +185,13 @@ struct Scene : Head, Part {};
 #define SUB38 ((u8 *)static_cast<Part *>((Scene *)s))
 #define RES0 W(0x24d0)
 #define RES1 W(0x24d4)
-#define LOAD_ANIM(a, b, c, d) target_020114b0(P(a), P(b), c, d, SUB38, RES0, RES1, 0)
+#define LOAD_ANIM(a, b, c, d) AttachSpriteWidgetToVector(P(a), P(b), c, d, SUB38, RES0, RES1, 0)
 #define VCALL(obj, off) (*(VFn *)(*(u8 **)(obj) + (off)))
-#define LOAD_PAL(id, name) target_02007a58(target_021a0a6c + target_02007eb0(id) * 0xc, name, 0)
+#define LOAD_PAL(id, name) LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(id) * 0xc, name, 0)
 #define NO_EXTRA_FLAGS (target_021a2b6b == 0 && target_021a2b75 == 0 && B(0x1c9e4) == 0)
 #define SLOT(n) (((u8 (*)[0x170])P(0xe66c))[n])
 
-extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
+extern "C" void InitSongArrangementScene(u8 *s)
 {
     u8 *g;
     s32 i;
@@ -146,12 +199,12 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
     s32 r;
     s32 v;
 
-    target_021eeb3c(s);
-    target_02035678(s);
-    target_0200c2e0(target_021a2760, 0x16);
-    target_0200c2e0(target_021a2760, 0x17);
-    target_0200c2e0(target_021a2760, 0x13);
-    target_02003b50(target_020c94f4);
+    ReleaseSongArrangementResources(s);
+    InitializeScenePromptControls(s);
+    LoadMessageBank(target_021a2760, 0x16);
+    LoadMessageBank(target_021a2760, 0x17);
+    LoadMessageBank(target_021a2760, 0x13);
+    DestructSceneBase(target_020c94f4);
     g = target_020c94f4;
     GW(g, 0x130) = 0;
     GW(g, 0x158) = 3;
@@ -162,19 +215,19 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
     GW(g, 0x198) = 2;
     GW(g, 0x10) = 0x17;
     GW(g, 0x138) = 0x1f;
-    target_02003e9c(target_020c94f4);
-    target_02008ddc(target_021a0af8, 1, 0);
-    target_0200136c(target_0220c2dc);
+    ApplyDisplaySettings(target_020c94f4);
+    SetSceneLayerParams(target_021a0af8, 1, 0);
+    LoadTwoResources(target_0220c2dc);
     LOAD_PAL(0x14, target_0220c2e8);
     LOAD_PAL(0x24, target_0220c2e8);
     LOAD_PAL(0x18, target_0220c2f4);
     LOAD_PAL(0x28, target_0220c2f4);
-    target_020088e0(0x14, target_0220c300, 0, 1);
-    target_020088e0(0x24, target_0220c300, 0, 1);
-    target_0200aff0(0x10, target_0220c30c, 0, 1);
-    target_0200aff0(0x20, target_0220c30c, 0, 1);
-    target_02009b20(target_021a0ad0);
-    target_02008ddc(target_021a0b5c, 3, 0);
+    LoadCharacterGraphicsFile(0x14, AccessPointCreate, 0, 1);
+    LoadCharacterGraphicsFile(0x24, AccessPointCreate, 0, 1);
+    LoadSceneCharResource(0x10, target_0220c30c, 0, 1);
+    LoadSceneCharResource(0x20, target_0220c30c, 0, 1);
+    ResetBackgroundLayers(target_021a0ad0);
+    SetSceneLayerParams(target_021a0b5c, 3, 0);
     target_021a0ad0[0x10] = 1;
     target_021a0ad0[0x24] = 1;
     target_021a0ad0[0x38] = 1;
@@ -183,42 +236,42 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
     target_021a0ad0[0x74] = 1;
     target_021a0ad0[0x88] = 1;
     target_021a0ad0[0x9c] = 1;
-    target_02008e20(target_021a0ae4, 0);
-    target_02008e20(target_021a0af8, 0);
-    target_02008e20(target_021a0b0c, 0);
-    target_02008e20(target_021a0b20, 0);
-    target_02008e20(target_021a0b34, 0);
-    target_02008e20(target_021a0b48, 0);
-    target_02008e20(target_021a0b5c, 0);
-    if (target_021f7928(s) != 0) {
-        target_02009380(target_021a0ad0, target_0220c318, 0, 0);
+    FillTilemapRange(target_021a0ae4, 0);
+    FillTilemapRange(target_021a0af8, 0);
+    FillTilemapRange(target_021a0b0c, 0);
+    FillTilemapRange(target_021a0b20, 0);
+    FillTilemapRange(target_021a0b34, 0);
+    FillTilemapRange(target_021a0b48, 0);
+    FillTilemapRange(target_021a0b5c, 0);
+    if (IsArrangementMode5(s) != 0) {
+        LoadScreenTilemap(target_021a0ad0, target_0220c318, 0, 0);
     } else {
-        target_02009380(target_021a0ad0, target_0220c324, 0, 0);
+        LoadScreenTilemap(target_021a0ad0, target_0220c324, 0, 0);
     }
-    target_02009380(target_021a0b20, target_0220c330, 0, 0);
-    target_02009380(target_021a0b5c, target_0220c33c, 0, 0);
+    LoadScreenTilemap(target_021a0b20, target_0220c330, 0, 0);
+    LoadScreenTilemap(target_021a0b5c, target_0220c33c, 0, 0);
     target_021a0ad0[0x10] = 1;
     target_021a0ad0[0x60] = 1;
     target_021a0ad0[0x9c] = 1;
-    target_02009380(P(0x2528), target_0220c33c, 0, 0);
-    target_02009380(P(0x253c), target_0220c34c, 0, 0);
-    target_02009380(P(0x2550), target_0220c35c, 0, 0);
-    target_02009380(P(0x2564), target_0220c36c, 0, 0);
-    W(0x24c8) = target_0200b288(P(0x24d0), target_0220c37c, 1);
-    W(0x24cc) = target_0200b360(P(0x24d4), target_0220c388, 1);
-    target_0200136c(target_0220c394);
-    target_01ff8540(P(0x24d8), target_0220c3a0, 0, 0);
-    target_02009380(P(0x2500), target_0220c3b4, 0, 0);
-    target_02009380(P(0x2514), target_0220c3c8, 0, 0);
-    target_020085c0(0x14, 0);
-    target_020085c0(0x15, 0);
-    target_020085c0(0x16, 0);
-    target_020085c0(0x17, 0);
-    target_020085c0(0x24, 0);
-    target_020085c0(0x25, 0);
-    target_020085c0(0x26, 0);
-    target_020085c0(0x27, 0);
-    target_021de834(P(0x25a8), RES0, RES1, 0, 0x29);
+    LoadScreenTilemap(P(0x2528), target_0220c33c, 0, 0);
+    LoadScreenTilemap(P(0x253c), target_0220c34c, 0, 0);
+    LoadScreenTilemap(P(0x2550), target_0220c35c, 0, 0);
+    LoadScreenTilemap(P(0x2564), target_0220c36c, 0, 0);
+    W(0x24c8) = LoadAndRegisterPaletteFile(P(0x24d0), target_0220c37c, 1);
+    W(0x24cc) = LoadAndRegisterTextureFile(P(0x24d4), target_0220c388, 1);
+    LoadTwoResources(target_0220c394);
+    LoadCanvasCharFileWithFormat(P(0x24d8), target_0220c3a0, 0, 0);
+    LoadScreenTilemap(P(0x2500), target_0220c3b4, 0, 0);
+    LoadScreenTilemap(P(0x2514), target_0220c3c8, 0, 0);
+    LoadBgPaletteSlot(0x14, 0);
+    LoadBgPaletteSlot(0x15, 0);
+    LoadBgPaletteSlot(0x16, 0);
+    LoadBgPaletteSlot(0x17, 0);
+    LoadBgPaletteSlot(0x24, 0);
+    LoadBgPaletteSlot(0x25, 0);
+    LoadBgPaletteSlot(0x26, 0);
+    LoadBgPaletteSlot(0x27, 0);
+    InitWidgets(P(0x25a8), RES0, RES1, 0, 0x29);
     *(u8 **)P(0x2600) = SUB38;
     g = target_0220a244;
     {
@@ -249,38 +302,38 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
     LOAD_ANIM(0x1a3d4, 0x1a4ac, target_0220ae9c, 8);
     LOAD_ANIM(0x1b02c, 0x1b104, target_0220b09c, 8);
 
-    target_02010eb0(P(0x38), P(0xaecc));
-    target_02010eb0(P(0x38), P(0xb844));
-    target_02010eb0(P(0x38), P(0xbd6c));
-    target_02010eb0(P(0x38), P(0xc64c));
-    target_02010eb0(P(0x38), P(0xcdbc));
-    target_02010eb0(P(0x38), P(0x186d4));
-    target_02010eb0(P(0x38), P(0xe594));
-    target_02010eb0(P(0x38), P(0xca04));
-    target_02010eb0(P(0x38), P(0x1312c));
-    target_02010eb0(P(0x38), P(0xc124));
-    target_02010eb0(P(0x38), P(0xc84));
-    target_02010eb0(P(0x38), P(0x19c));
-    target_02010eb0(P(0x38), P(0xa834));
-    target_02010eb0(P(0x38), P(0x1904c));
-    target_02010eb0(P(0x38), P(0x1a3d4));
-    target_02010eb0(P(0x38), P(0x1b02c));
-    target_02010eb0(P(0x38), P(0x25a8));
-    target_02010eb0(P(0x38), P(0x1bd60));
-    target_02010eb0(P(0x38), P(0xedc));
-    target_02010eb0(P(0x38), P(0x1bed0));
-    target_02010eb0(P(0x38), P(0x1bc84));
-    target_02010eb0(P(0x38), P(0x1c2c0));
+    AttachChildToVector_02010eb0(P(0x38), P(0xaecc));
+    AttachChildToVector_02010eb0(P(0x38), P(0xb844));
+    AttachChildToVector_02010eb0(P(0x38), P(0xbd6c));
+    AttachChildToVector_02010eb0(P(0x38), P(0xc64c));
+    AttachChildToVector_02010eb0(P(0x38), P(0xcdbc));
+    AttachChildToVector_02010eb0(P(0x38), P(0x186d4));
+    AttachChildToVector_02010eb0(P(0x38), P(0xe594));
+    AttachChildToVector_02010eb0(P(0x38), P(0xca04));
+    AttachChildToVector_02010eb0(P(0x38), P(0x1312c));
+    AttachChildToVector_02010eb0(P(0x38), P(0xc124));
+    AttachChildToVector_02010eb0(P(0x38), P(0xc84));
+    AttachChildToVector_02010eb0(P(0x38), P(0x19c));
+    AttachChildToVector_02010eb0(P(0x38), P(0xa834));
+    AttachChildToVector_02010eb0(P(0x38), P(0x1904c));
+    AttachChildToVector_02010eb0(P(0x38), P(0x1a3d4));
+    AttachChildToVector_02010eb0(P(0x38), P(0x1b02c));
+    AttachChildToVector_02010eb0(P(0x38), P(0x25a8));
+    AttachChildToVector_02010eb0(P(0x38), P(0x1bd60));
+    AttachChildToVector_02010eb0(P(0x38), P(0xedc));
+    AttachChildToVector_02010eb0(P(0x38), P(0x1bed0));
+    AttachChildToVector_02010eb0(P(0x38), P(0x1bc84));
+    AttachChildToVector_02010eb0(P(0x38), P(0x1c2c0));
 
-    if (target_02046d6c(P(0x1c2c0)) != 0) {
-        target_02039d9c(s);
-        target_02045e50(P(0x1bed0));
+    if (CheckScriptSceneReady(P(0x1c2c0)) != 0) {
+        InitSceneScriptControls(s);
+        HideControlAndRefresh(P(0x1bed0));
         *(u8 **)P(0x1bf28) = SUB38;
-        target_020118bc(P(0x1bd60), RES0, RES1, 0);
+        SetSpriteAnimParams(P(0x1bd60), RES0, RES1, 0);
         ((Gadget *)P(0x1bd60))->Attach(target_021fefec, SUB38);
-        target_0200ea20(P(0x1bd60), 0);
+        SetControlVisibility(P(0x1bd60), 0);
         B(0x1bd78) = 1;
-        target_02046ca8(P(0x1c2c0), RES0, RES1, 0, 0);
+        InitSceneScriptSpriteControl(P(0x1c2c0), RES0, RES1, 0, 0);
         *(u8 **)P(0x1c318) = SUB38;
         *(u8 **)P(0x1c3d8) = P(0x1bc84);
         *(u8 **)P(0x1c3dc) = P(0xedc);
@@ -292,110 +345,110 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
     }
     *(u8 **)P(0x1bcdc) = SUB38;
     B(0x1bca5) = (u8)((B(0x1bca5) & ~1) | 1);
-    target_021f3560(s);
+    RefreshArrangementBarImages(s);
 
-    n = target_021f78a0(s);
+    n = GetCurrentSoundSelectionByte(s);
     if (n == 0) {
         v = 0xab;
     } else if ((u32)n < 6) {
-        v = target_020b3f68(n * 0x24, 6) + 0xab;
+        v = _s32_div_f(n * 0x24, 6) + 0xab;
     } else {
-        v = target_020b3f68((n - 6) * 0x24, 0xc) + 0xcf;
+        v = _s32_div_f((n - 6) * 0x24, 0xc) + 0xcf;
     }
     H(0xb6e8) = (u16)v;
-    target_02011960(P(0xd454), 0, n);
+    SetEntryAnimation(P(0xd454), 0, n);
     g = target_021a2c20;
     g[0x34] = 0;
-    target_0203753c(P(0xd004), g + 0x1c);
+    DrawSpriteText_0203753c(P(0xd004), g + 0x1c);
 
-    if (target_021f78e4(s) != 0) {
-        target_0200ea20(P(0xda14), 0);
-        target_0200ea20(P(0xdb84), 1);
-        if (target_021f7a04(s) == 0) {
-            target_02011960(P(0xb114), 0, 5);
+    if (GetCurrentSoundSelectionValue(s) != 0) {
+        SetControlVisibility(P(0xda14), 0);
+        SetControlVisibility(P(0xdb84), 1);
+        if (IsSoundOptionFlag3Clear(s) == 0) {
+            SetEntryAnimation(P(0xb114), 0, 5);
         } else {
-            target_02011960(P(0xb114), 0, 2);
+            SetEntryAnimation(P(0xb114), 0, 2);
         }
         if (!NO_EXTRA_FLAGS) {
-            target_0200aa2c(P(0xdc4c), 0x92);
+            SetSpriteAnimationIndex(P(0xdc4c), 0x92);
         } else {
-            target_0200aa2c(P(0xdc4c), 0x91);
+            SetSpriteAnimationIndex(P(0xdc4c), 0x91);
         }
     } else {
-        target_0200ea20(P(0xda14), 1);
-        target_0200ea20(P(0xdb84), 0);
-        if (target_021f7a04(s) == 0) {
-            target_02011960(P(0xb114), 0, 4);
+        SetControlVisibility(P(0xda14), 1);
+        SetControlVisibility(P(0xdb84), 0);
+        if (IsSoundOptionFlag3Clear(s) == 0) {
+            SetEntryAnimation(P(0xb114), 0, 4);
         }
         H(0xd5d8) = 0xa2;
         H(0xd5da) = H(0xd5d8) - 0xb7;
         if (!NO_EXTRA_FLAGS) {
-            target_0200aa2c(P(0xdadc), 0x8f);
+            SetSpriteAnimationIndex(P(0xdadc), 0x8f);
         }
     }
     if (target_021a2b75 != 0) {
-        target_0200aa2c(P(0xddbc), 0xb0);
+        SetSpriteAnimationIndex(P(0xddbc), 0xb0);
     }
-    if (target_021ed3c8(target_021a2c1c, target_021a2bfc) != 0) {
-        target_0200ea20(P(0xb844), 1);
-        target_0200ea20(P(0xbd6c), 0);
+    if (IsSoundPatternInactive_021ed3c8(target_021a2c1c, target_021a2bfc) != 0) {
+        SetControlVisibility(P(0xb844), 1);
+        SetControlVisibility(P(0xbd6c), 0);
     } else {
-        target_0200ea20(P(0xb844), 0);
-        target_0200ea20(P(0xbd6c), 1);
+        SetControlVisibility(P(0xb844), 0);
+        SetControlVisibility(P(0xbd6c), 1);
     }
-    if (target_021f7958(s) != 0) {
-        target_0200ea20(P(0xb91c), 1);
+    if (HasActiveSoundPattern(s) != 0) {
+        SetControlVisibility(P(0xb91c), 1);
     } else {
-        target_0200ea20(P(0xb91c), 0);
+        SetControlVisibility(P(0xb91c), 0);
     }
-    target_0200ea20(P(0xc64c), 0);
-    target_0200ea20(P(0xc124), 0);
-    target_02011960(P(0xd2e4), 0, target_021a2c24);
+    SetControlVisibility(P(0xc64c), 0);
+    SetControlVisibility(P(0xc124), 0);
+    SetEntryAnimation(P(0xd2e4), 0, target_021a2c24);
 
-    if (target_021a2c24 == 1 || target_021f7928(s) != 0) {
+    if (target_021a2c24 == 1 || IsArrangementMode5(s) != 0) {
         for (i = 0; i < target_021a2c1c[6]; i++) {
-            if (target_021ed3c8(*(u8 *volatile *)&target_021a2c1c, i) == 0) {
+            if (IsSoundPatternInactive_021ed3c8(*(u8 *volatile *)&target_021a2c1c, i) == 0) {
                 u8 *e = s + i * 0x170 + 0x10000;
                 *(V2 *)(e + 0xac8) = *(V2 *)target_020bfc00;
-                target_0200aa2c(SLOT(i + 0x19) + 0xc8, 0x151);
+                SetSpriteAnimationIndex(SLOT(i + 0x19) + 0xc8, 0x151);
             }
         }
-        target_0200ea20(P(0xca04), 0);
+        SetControlVisibility(P(0xca04), 0);
     }
-    if (target_021f7928(s) == 0) {
-        target_021f4510(s);
+    if (IsArrangementMode5(s) == 0) {
+        UpdateSoundPatternHighlights(s);
     } else {
         for (i = 0; i < target_021a2c1c[6]; i++) {
             u16 *h = (u16 *)(SLOT(i + 0x19) + 0x164);
             *h = (u16)(*h & ~0xf000);
         }
     }
-    target_021f3af0(s);
-    target_0200ea20(P(0x12fbc), 0);
+    RefreshArrangementBarControls_021f3af0(s);
+    SetControlVisibility(P(0x12fbc), 0);
     for (i = target_021a2c1c[6]; i < 0x18; i++) {
-        target_0200ea20(SLOT(i + 0x19), 0);
-        target_0200ea20(SLOT(i), 0);
+        SetControlVisibility(SLOT(i + 0x19), 0);
+        SetControlVisibility(SLOT(i), 0);
     }
-    if (target_021f79a0(s) != 0) {
-        target_0200ea20(P(0xb284), 0);
-        target_0200ea20(P(0xb3f4), 0);
-        target_0200ea20(P(0xb564), 0);
-        target_0200ea20(P(0xb6d4), 0);
-        target_0200ea20(P(0xd454), 0);
-        target_0200ea20(P(0x186d4), 0);
+    if (IsArrangementModeAtMost2(s) != 0) {
+        SetControlVisibility(P(0xb284), 0);
+        SetControlVisibility(P(0xb3f4), 0);
+        SetControlVisibility(P(0xb564), 0);
+        SetControlVisibility(P(0xb6d4), 0);
+        SetControlVisibility(P(0xd454), 0);
+        SetControlVisibility(P(0x186d4), 0);
     }
-    target_02038e58(s, 0, 0, 1);
-    if (target_021f7928(s) == 0 && target_021a2c24 != 3) {
-        r = target_0200c3cc(target_021a2760, 0x170008);
-        target_02039814(s, r);
+    InitializePromptTextLayers(s, 0, 0, 1);
+    if (IsArrangementMode5(s) == 0 && target_021a2c24 != 3) {
+        r = GetMessageString(target_021a2760, 0x170008);
+        SetPromptTextImmediate(s, r);
     }
-    target_0203984c(s);
-    target_02039934(s);
-    target_0200ea20(P(0x1904c), 0);
-    target_0200ea20(P(0x1a3d4), 0);
-    target_0200ea20(P(0x1b02c), 0);
-    target_0200ea20(P(0xad5c), 0);
-    target_021f7338(s);
+    HideElementAtD4C(s);
+    InitSceneSubobjectD4C(s);
+    SetControlVisibility(P(0x1904c), 0);
+    SetControlVisibility(P(0x1a3d4), 0);
+    SetControlVisibility(P(0x1b02c), 0);
+    SetControlVisibility(P(0xad5c), 0);
+    SetDefaultMusicControlPositions(s);
     g = target_0220a244;
     {
         V2 c;
@@ -409,8 +462,8 @@ extern "C" void ov018_021ed9a0_usa_Function(u8 *s)
     B(0xcddc) &= ~0x10;
     B(0x1314c) &= ~0x10;
     B(0x186f4) &= ~0x10;
-    target_02008e20(target_021a0b5c, 0);
-    target_0200604c(target_020ca010, 0x1d);
-    target_02012198(P(0x1bc84), 1, 0x10, 1, 1);
+    FillTilemapRange(target_021a0b5c, 0);
+    CheckFileExistsWhenIdle(target_020ca010, 0x1d);
+    ShowControlWithParams(P(0x1bc84), 1, 0x10, 1, 1);
     *(V2 *)P(0x1bd38) = *(V2 *)target_020bfc00;
 }

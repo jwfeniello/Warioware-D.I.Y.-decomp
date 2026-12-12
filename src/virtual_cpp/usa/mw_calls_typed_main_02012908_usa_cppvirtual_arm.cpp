@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DestructWidgetList_02012908 main_02012908_usa_cppvirtual
+#define DestroySoundHandle target_02005b70
+#define DestroyMemberAt20 target_0200cd04
+#define DestroyVectorStorage_02001dd4 target_02001dd4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -74,19 +80,19 @@ struct DispatchSlot18 {
     virtual void method_17();
     virtual int method_18(...);
 };
-extern "C" s32 target_02005b70(...);
-extern "C" s32 target_0200cd04(...);
+extern "C" s32 DestroySoundHandle(...);
+extern "C" s32 DestroyMemberAt20(...);
 extern "C" u8 target_020c085c[];
-extern "C" void ** target_02001dd4(...);
+extern "C" void ** DestroyVectorStorage_02001dd4(...);
 
-extern "C" undefined * main_02012908_usa_cppvirtual(undefined *arg0)
+extern "C" undefined * DestructWidgetList_02012908(undefined *arg0)
 
 {
   *(undefined4 *)arg0 = ((u32)target_020c085c);
   ((DispatchSlot18 *)(arg0))->method_18();
-  target_02001dd4(arg0 + 200);
-  target_02005b70(arg0 + 0xc0);
-  target_0200cd04(arg0 + 0x24);
+  DestroyVectorStorage_02001dd4(arg0 + 200);
+  DestroySoundHandle(arg0 + 0xc0);
+  DestroyMemberAt20(arg0 + 0x24);
   return arg0;
 }
 

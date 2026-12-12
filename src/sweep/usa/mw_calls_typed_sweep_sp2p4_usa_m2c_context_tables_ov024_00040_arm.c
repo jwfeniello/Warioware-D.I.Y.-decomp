@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetSceneActorPositionIndex ov024_021ef6ec_usa_m2c_context_tables_sweep_sp2p4_array0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_021ef8f8;
 
-s16 ov024_021ef6ec_usa_m2c_context_tables_sweep_sp2p4_array0(s32 arg0, s32 arg1, s32 arg2) {
+s16 GetSceneActorPositionIndex(s32 arg0, s32 arg1, s32 arg2) {
     s16 var_r0;
 
     if (arg1 <= 0) {

@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define fwrite main_020a8200_usa_stack_v0
+#define FileSetOrientation target_020ad0b8
+#define ResetBitStreamState target_020a7c68
+#define MemRChr target_020a8cf0
+/* NAMES END */
 #pragma optimize_for_size off
 typedef unsigned int u32;
 typedef int s32;
@@ -32,13 +38,13 @@ typedef struct _FILE {
     u32 buffer_len;
 } FILE;
 
-int target_020ad0b8(FILE *file, int mode);
-u8 *target_020a8cf0(const u8 *p, int c, u32 n);
-void target_020a7c68(FILE *file);
+int FileSetOrientation(FILE *file, int mode);
+u8 *MemRChr(const u8 *p, int c, u32 n);
+void ResetBitStreamState(FILE *file);
 int target_020a7d24(FILE *file, u32 *count);
 void *memcpy(void *dst, const void *src, unsigned int n);
 
-u32 main_020a8200_usa_stack_v0(const void *ptr, u32 memb_size, u32 num_memb, FILE *file)
+u32 fwrite(const void *ptr, u32 memb_size, u32 num_memb, FILE *file)
 {
     u8 *write_ptr;
     u32 num_bytes, bytes_to_go, bytes_written;
@@ -46,8 +52,8 @@ u32 main_020a8200_usa_stack_v0(const void *ptr, u32 memb_size, u32 num_memb, FIL
     int always_buffer;
     u8 *newline;
 
-    if (target_020ad0b8(file, 0) == 0)
-        target_020ad0b8(file, -1);
+    if (FileSetOrientation(file, 0) == 0)
+        FileSetOrientation(file, -1);
 
     bytes_to_go = memb_size * num_memb;
 
@@ -58,7 +64,7 @@ u32 main_020a8200_usa_stack_v0(const void *ptr, u32 memb_size, u32 num_memb, FIL
 
     if (file->state.io_state == 0 && (file->mode.io_mode & 2)) {
         file->state.io_state = 1;
-        target_020a7c68(file);
+        ResetBitStreamState(file);
     }
 
     if (file->state.io_state != 1) {
@@ -78,7 +84,7 @@ u32 main_020a8200_usa_stack_v0(const void *ptr, u32 memb_size, u32 num_memb, FIL
             if (num_bytes > bytes_to_go)
                 num_bytes = bytes_to_go;
             if (file->mode.buffer_mode == 1 && num_bytes)
-                if ((newline = target_020a8cf0(write_ptr, '\n', num_bytes)) != 0)
+                if ((newline = MemRChr(write_ptr, '\n', num_bytes)) != 0)
                     num_bytes = newline + 1 - write_ptr;
             if (num_bytes) {
                 memcpy(file->buffer_ptr, write_ptr, num_bytes);
@@ -113,7 +119,7 @@ u32 main_020a8200_usa_stack_v0(const void *ptr, u32 memb_size, u32 num_memb, FIL
             bytes_written += num_bytes;
         file->buffer = save_buffer;
         file->buffer_size = save_size;
-        target_020a7c68(file);
+        ResetBitStreamState(file);
         file->buffer_len = 0;
     }
 

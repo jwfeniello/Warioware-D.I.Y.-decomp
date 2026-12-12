@@ -1,12 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfigureScriptSceneAction main_0204c030_usa_ConfigureScriptSceneAction
+#define ResetScriptSceneActionGlobals target_0204c464
+#define LookupModeTableA target_0202d284
+#define CopyObjectFrameTileRegion target_0202cfec
+#define ClearSceneFlagIfAllowed target_0202ed64
+#define LoadSaveRecordToBuffer target_0202be60
+#define DynamicCast target_020b6384
+/* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern u8 target_020c165c[], target_021b5d24[], target_021b5e24[],
     target_021a2d24[];
 extern void *target_021cb850;
-int target_0202d284(int, int);
-void target_0202cfec(void *, int, int, int, int, int, int, int),
-    target_0202ed64(void *, int), target_0204c464(),
-    target_0202be60(u8 *, u8 *, int, int, int);
+int LookupModeTableA(int, int);
+void CopyObjectFrameTileRegion(void *, int, int, int, int, int, int, int),
+    ClearSceneFlagIfAllowed(void *, int), ResetScriptSceneActionGlobals(),
+    LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int);
 extern u8 target_021a2b63;
 extern u8 target_021a2b67;
 extern u8 target_021a2b68;
@@ -45,11 +54,11 @@ extern int target_020c0b6c;
 }
 
 extern "C" void
-main_0204c030_usa_ConfigureScriptSceneAction(u8 *script, int action, int option,
+ConfigureScriptSceneAction(u8 *script, int action, int option,
                                              int value, u8 extra) {
   u8 *scene = *(u8 **)(script + 8);
   if (scene)
-    scene = target_020b6384(scene, target_020c0544, target_020c165c, -1);
+    scene = DynamicCast(scene, target_020c0544, target_020c165c, -1);
   if (scene) {
     target_021a2c24 = 3;
     switch (action) {
@@ -78,11 +87,11 @@ main_0204c030_usa_ConfigureScriptSceneAction(u8 *script, int action, int option,
         target_021a2c8c = 0;
         target_021a2c88 = 0;
         target_021a2bbc = 0x340006;
-        target_020c0b6c = target_0202d284(0, 0);
+        target_020c0b6c = LookupModeTableA(0, 0);
         {
           void *volatile *manager = &target_021cb850;
-          target_0202cfec(*manager, 0, 0, 0, 0, 0, 64, 64);
-          target_0202ed64(*manager, 0);
+          CopyObjectFrameTileRegion(*manager, 0, 0, 0, 0, 0, 64, 64);
+          ClearSceneFlagIfAllowed(*manager, 0);
         }
         break;
       }
@@ -148,12 +157,12 @@ main_0204c030_usa_ConfigureScriptSceneAction(u8 *script, int action, int option,
     case 19:
       switch (option) {
       case 0:
-        target_0202be60(target_021a2d24, target_021b5d24, 0, 4, value);
-        target_0204c464();
+        LoadSaveRecordToBuffer(target_021a2d24, target_021b5d24, 0, 4, value);
+        ResetScriptSceneActionGlobals();
         target_021a2c38 = 6;
         break;
       case 1:
-        target_0204c464();
+        ResetScriptSceneActionGlobals();
         target_021a2c38 = 11;
         break;
       }

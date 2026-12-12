@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSongGeneratorState ov018_021f8c74_usa_m2c_consensus_access_sweep_sp2p4_calls
+#define NextMicrogameRandomValue target_01ff8024
+#define LinkCastChildToSelfAndResetPos target_021f8604
+#define ShowSongGeneratorOptionPrompt1 target_021f8d38
+#define ShowSongGeneratorOptionPrompt3 target_021f92bc
+#define RuntimeU32Div target_020b4174
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,27 +40,27 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_01ffe200;
 extern u64 target_020b4174_pair();
-s32 target_01ff8024();
-s32 target_020b4174();
-void target_021f8604();
-void target_021f8d38();
-void target_021f92bc();
+s32 NextMicrogameRandomValue();
+s32 RuntimeU32Div();
+void LinkCastChildToSelfAndResetPos();
+void ShowSongGeneratorOptionPrompt1();
+void ShowSongGeneratorOptionPrompt3();
 
-void ov018_021f8c74_usa_m2c_consensus_access_sweep_sp2p4_calls(void *arg0) {
+void UpdateSongGeneratorState(void *arg0) {
     u8 temp_r1;
 
     temp_r1 = M2C_FIELD(arg0, u8 *, 0x650);
     switch (temp_r1) {
     case 0:
-        M2C_FIELD(arg0, s8 *, 0x350E) = (s8) SECOND_REG(target_020b4174_pair(target_01ff8024(&target_01ffe200), 6));
-        M2C_FIELD(arg0, s8 *, 0x350C) = (s8) SECOND_REG(target_020b4174_pair(target_01ff8024(&target_01ffe200), 3));
-        target_021f92bc(arg0);
+        M2C_FIELD(arg0, s8 *, 0x350E) = (s8) SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(&target_01ffe200), 6));
+        M2C_FIELD(arg0, s8 *, 0x350C) = (s8) SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(&target_01ffe200), 3));
+        ShowSongGeneratorOptionPrompt3(arg0);
         return;
     case 1:
-        target_021f8d38(arg0);
+        ShowSongGeneratorOptionPrompt1(arg0);
         return;
     default:
-        target_021f8604(arg0);
+        LinkCastChildToSelfAndResetPos(arg0);
         return;
     }
 }

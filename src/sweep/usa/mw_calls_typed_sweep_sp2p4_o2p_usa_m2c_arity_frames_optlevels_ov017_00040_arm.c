@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DecrementCurrentEditorCounter ov017_021e93ec_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p
+#define IncrementCurrentEditorCounter ov017_021e944c_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p
+#define ApplyGraphicsListSelection target_021e94ac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +35,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern s32 target_021e94ac();
+extern s32 ApplyGraphicsListSelection();
 
-void ov017_021e93ec_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p(void *arg0, s32 arg1) {
+void DecrementCurrentEditorCounter(void *arg0, s32 arg1) {
     s16 temp_r2;
 
     temp_r2 = M2C_FIELD(arg0, s16 *, 0x2C62);
@@ -47,10 +52,10 @@ void ov017_021e93ec_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p(void *arg0, s32
         M2C_FIELD(arg0, s32 *, 0x1DDF4) = (s32) (M2C_FIELD(arg0, s32 *, 0x1DDF4) - 1);
         break;
     }
-    target_021e94ac(arg0, (void *) arg1);
+    ApplyGraphicsListSelection(arg0, (void *) arg1);
 }
 
-void ov017_021e944c_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p(void *arg0, s32 arg1) {
+void IncrementCurrentEditorCounter(void *arg0, s32 arg1) {
     s16 temp_r2;
 
     temp_r2 = M2C_FIELD(arg0, s16 *, 0x2C62);
@@ -65,6 +70,6 @@ void ov017_021e944c_usa_m2c_arity_frames_sweep_sp2p4_natural_o2p(void *arg0, s32
         M2C_FIELD(arg0, s32 *, 0x1DDF4) = (s32) (M2C_FIELD(arg0, s32 *, 0x1DDF4) + 1);
         break;
     }
-    target_021e94ac(arg0, (void *) arg1);
+    ApplyGraphicsListSelection(arg0, (void *) arg1);
 }
 

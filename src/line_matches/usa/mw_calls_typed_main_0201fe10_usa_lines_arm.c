@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CompleteChannelRequestWithCopy main_0201fe10_usa_lines
+#define MemCopyWrapper target_0201856c
+#define CompleteChannelRequest target_0201c3f8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,10 +61,10 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void target_0201856c();
-extern void target_0201c3f8();
+extern void MemCopyWrapper();
+extern void CompleteChannelRequest();
 
-void main_0201fe10_usa_lines(undefined *arg0,undefined *arg1)
+void CompleteChannelRequestWithCopy(undefined *arg0,undefined *arg1)
 
 {
   u16 sVar1;
@@ -67,18 +72,18 @@ void main_0201fe10_usa_lines(undefined *arg0,undefined *arg1)
   sVar1 = *(short *)(arg1 + 2);
   if (sVar1 != 0) {
     if (sVar1 != 10 && sVar1 != 0xf) {
-      target_0201856c(0x217a);
+      MemCopyWrapper(0x217a);
     }
-    target_0201c3f8(*(undefined **)(arg0 + 0x1750),*(int *)(arg1 + 0x20),'\x01');
+    CompleteChannelRequest(*(undefined **)(arg0 + 0x1750),*(int *)(arg1 + 0x20),'\x01');
     return;
   }
   if (*(u16 *)(arg1 + 8) != 0x14) {
-    target_0201856c(0x2185);
+    MemCopyWrapper(0x2185);
   }
   if (*(u16 *)(arg1 + 0xe) != 0) {
-    target_0201856c(0x2186);
+    MemCopyWrapper(0x2186);
   }
-  target_0201c3f8(*(undefined **)(arg0 + 0x1750),*(int *)(arg1 + 0x20),'\0');
+  CompleteChannelRequest(*(undefined **)(arg0 + 0x1750),*(int *)(arg1 + 0x20),'\0');
   return;
 }
 

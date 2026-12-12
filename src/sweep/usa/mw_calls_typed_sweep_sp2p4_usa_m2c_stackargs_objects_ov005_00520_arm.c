@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTransferControlCallback_021f6774 ov005_021f6774_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define BeginTransferSelectionTransition target_021ef9ec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,9 +42,9 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_022063a0;
-void target_021ef9ec();
+void BeginTransferSelectionTransition();
 
-void ov005_021f6774_usa_m2c_stackargs_objects_sweep_sp2p4_args(s32 arg0) {
-    target_021ef9ec((void *) arg0, M2C_FIELD(&target_022063a0, const Copy2 *, 0x0));
+void SetTransferControlCallback_021f6774(s32 arg0) {
+    BeginTransferSelectionTransition((void *) arg0, M2C_FIELD(&target_022063a0, const Copy2 *, 0x0));
 }
 

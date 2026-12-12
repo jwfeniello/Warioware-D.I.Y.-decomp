@@ -1,3 +1,19 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadEditorRecordTimeline ov019_02202038_usa_LoadEditorRecordTimeline
+#define SetControlVisibility target_0200ea20
+#define LoadEditorPanelTiles_Surface25A0 target_021f697c
+#define ClampInt_021e93b8 target_021e93b8
+#define GetMessageString target_0200c3cc
+#define DrawEditorPromptBackground target_02038ca0
+#define LoadEditorTimelineTilemapA_021f82e4 target_021f82e4
+#define SetEntryAnimation target_02011960
+#define CountActiveRuleEntries_0202dde8 target_0202dde8
+#define LoadEditorTimelineTilemapB_021f8378 target_021f8378
+#define SetEditorControlByIndex target_02206510
+#define GetSpriteTileOffsetForEngine target_020168f8
+#define ShowSlidingEditorControl_022033b4 target_022033b4
+#define IsEditorModeAvailable target_02206698
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -10,22 +26,22 @@ extern u8 target_021a2760;
 extern u8 target_0220dcb0;
 extern u8 target_0220ddb0;
 extern int target_021a2c24;
-int target_0200c3cc(u8 *, int);
-int target_0200ea20(u8 *, int);
-int target_02011960(u8 *, int, int);
-int target_020168f8(u8 *);
-int target_0202dde8(u8 *);
-int target_02038ca0(u8 *, u8 *, int);
-int target_021e93b8(u8 *, int, int);
+int GetMessageString(u8 *, int);
+int SetControlVisibility(u8 *, int);
+int SetEntryAnimation(u8 *, int, int);
+int GetSpriteTileOffsetForEngine(u8 *);
+int CountActiveRuleEntries_0202dde8(u8 *);
+int DrawEditorPromptBackground(u8 *, u8 *, int);
+int ClampInt_021e93b8(u8 *, int, int);
 int target_021f1b0c(u8 *, int, int, int);
 int target_021f33e4(u8 *, int, int, int);
-int target_021f697c(u8 *, int, int, int, int);
-int target_021f82e4(u8 *);
-int target_021f8378(u8 *);
+int LoadEditorPanelTiles_Surface25A0(u8 *, int, int, int, int);
+int LoadEditorTimelineTilemapA_021f82e4(u8 *);
+int LoadEditorTimelineTilemapB_021f8378(u8 *);
 int target_021fbc8c(u8 *, int, int);
-int target_022033b4(u8 *, u8 *, int, int);
-int target_02206510(u8 *, int, int, int);
-int target_02206698(u8 *);
+int ShowSlidingEditorControl_022033b4(u8 *, u8 *, int, int);
+int SetEditorControlByIndex(u8 *, int, int, int);
+int IsEditorModeAvailable(u8 *);
 }
 struct TimelineState {
   u8 gap177968[1840];
@@ -55,7 +71,7 @@ struct TimelineState {
   s32 scrollLimit;
 };
 
-extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
+extern "C" void LoadEditorRecordTimeline(u8 *editor,
                                                             s32 refresh) {
   s16 firstControlPosition;
   s16 secondControlPosition;
@@ -80,20 +96,20 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
   messageMode = ((TimelineState *)(editor + 0x2b000))->mode;
   switch (messageMode) {
   case 0xC:
-    target_02038ca0(editor, editor + 0x2528,
-                    target_0200c3cc(&target_021a2760, 0x14008E));
+    DrawEditorPromptBackground(editor, editor + 0x2528,
+                    GetMessageString(&target_021a2760, 0x14008E));
     break;
   case 0x1C:
-    target_02038ca0(editor, editor + 0x2528,
-                    target_0200c3cc(&target_021a2760, 0x140079));
+    DrawEditorPromptBackground(editor, editor + 0x2528,
+                    GetMessageString(&target_021a2760, 0x140079));
     break;
   case 0x3F:
-    target_02038ca0(editor, editor + 0x2528,
-                    target_0200c3cc(&target_021a2760, 0x140058));
+    DrawEditorPromptBackground(editor, editor + 0x2528,
+                    GetMessageString(&target_021a2760, 0x140058));
     break;
   case 0x44:
-    target_02038ca0(editor, editor + 0x2528,
-                    target_0200c3cc(&target_021a2760, 0x140099));
+    DrawEditorPromptBackground(editor, editor + 0x2528,
+                    GetMessageString(&target_021a2760, 0x140099));
     break;
   }
   (*(u8 *)(editor + 0x2F44)) = (u8)((*(u8 *)(editor + 0x2F44)) & ~1);
@@ -117,7 +133,7 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
     enableAction = target_021a2c24 != 1;
     if (enableAction != 0) {
       enableAction =
-          target_02206510(
+          SetEditorControlByIndex(
               editor, ((TimelineState *)(editor + 0x2b000))->objectIndex,
               ((TimelineState *)(editor + 0x2b000))->slotIndex,
               ((TimelineState *)(editor + 0x2b000))->actionIndex) == 0;
@@ -132,14 +148,14 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
     enableRecord = target_021a2c24 != 1;
     if (enableRecord != 0) {
       enableRecord =
-          target_02206510(
+          SetEditorControlByIndex(
               editor, ((TimelineState *)(editor + 0x2b000))->objectIndex,
               ((TimelineState *)(editor + 0x2b000))->slotIndex,
               ((TimelineState *)(editor + 0x2b000))->actionIndex) == 0;
     }
     (*(u8 *)(editor + 0x44D4)) =
         (u8)(((*(u8 *)(editor + 0x44D4)) & ~1) | (enableRecord & 1));
-    target_02011960(editor + 0x4338, 0, 0);
+    SetEntryAnimation(editor + 0x4338, 0, 0);
     if ((((TimelineState *)(editor + 0x2b000))->selectionFlagA == 0) &&
         (((TimelineState *)(editor + 0x2b000))->selectionFlagB == 0)) {
 
@@ -156,7 +172,7 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
     enableActionRecord = target_021a2c24 != 1;
     if (enableActionRecord != 0) {
       enableActionRecord =
-          target_02206510(
+          SetEditorControlByIndex(
               editor, ((TimelineState *)(editor + 0x2b000))->objectIndex,
               ((TimelineState *)(editor + 0x2b000))->slotIndex,
               ((TimelineState *)(editor + 0x2b000))->actionIndex) == 0;
@@ -166,7 +182,7 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
     (*(s16 *)(editor + 0x406E)) = firstControlPosition;
     (*(s16 *)(editor + 0x41DE)) = secondControlPosition;
     (*(s16 *)(editor + 0x434E)) = thirdControlPosition;
-    target_02011960(editor + 0x4338, 0, 3);
+    SetEntryAnimation(editor + 0x4338, 0, 3);
     if ((((TimelineState *)(editor + 0x2b000))->selectionFlagA == 0) &&
         (((TimelineState *)(editor + 0x2b000))->selectionFlagB == 0)) {
 
@@ -182,8 +198,8 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
     ((Flag *)(editor + 0x4364))->enabled = 1;
 
     ((Flag *)(editor + 0x44d4))->enabled =
-        (target_021a2c24 != 1) && (target_02206698(editor) == 0);
-    target_02011960(editor + 0x4338, 0, 6);
+        (target_021a2c24 != 1) && (IsEditorModeAvailable(editor) == 0);
+    SetEntryAnimation(editor + 0x4338, 0, 6);
     if ((((TimelineState *)(editor + 0x2b000))->selectionFlagA == 0) &&
         (((TimelineState *)(editor + 0x2b000))->selectionFlagB == 0)) {
 
@@ -198,10 +214,10 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
   switch (listMode) {
   case 0xC:
     target_021f1b0c(editor, 0, 0x11, 0);
-    target_021f697c(editor, 0x17, 1,
+    LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                     ((TimelineState *)(editor + 0x2b000))->scrollPosition,
                     0x11);
-    target_021f82e4(editor);
+    LoadEditorTimelineTilemapA_021f82e4(editor);
     break;
   case 0x1C:
     if ((((TimelineState *)(editor + 0x2b000))->selectionFlagA == 0) &&
@@ -212,24 +228,24 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
       target_021f1b0c(editor, 0, 0xE, 0);
       ((TimelineState *)(editor + 0x2b000))->scrollPosition =
           (s32)((((TimelineState *)(editor + 0x2b000))->recordIndex * 3) - 5);
-      target_021e93b8(editor + 0x2B858, 0,
+      ClampInt_021e93b8(editor + 0x2B858, 0,
                       ((TimelineState *)(editor + 0x2b000))->scrollLimit - 0xE);
-      target_021f697c(editor, 0x17, 1,
+      LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       ((TimelineState *)(editor + 0x2b000))->scrollPosition,
                       0xE);
-      target_021f8378(editor);
+      LoadEditorTimelineTilemapB_021f8378(editor);
     } else {
     showFullRecordList:
       target_021f1b0c(editor, 0, 0x11, 0);
       ((TimelineState *)(editor + 0x2b000))->scrollPosition =
           (s32)((((TimelineState *)(editor + 0x2b000))->recordIndex * 3) - 8);
-      target_021e93b8(editor + 0x2B858, 0,
+      ClampInt_021e93b8(editor + 0x2B858, 0,
                       ((TimelineState *)(editor + 0x2b000))->scrollLimit -
                           0x11);
-      target_021f697c(editor, 0x17, 1,
+      LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       ((TimelineState *)(editor + 0x2b000))->scrollPosition,
                       0x11);
-      target_021f82e4(editor);
+      LoadEditorTimelineTilemapA_021f82e4(editor);
     }
     break;
   case 0x3F:
@@ -241,29 +257,29 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
       target_021f1b0c(editor, 0, 0xE, 0);
       ((TimelineState *)(editor + 0x2b000))->scrollPosition =
           (s32)((((TimelineState *)(editor + 0x2b000))->actionRecordIndex +
-                 target_0202dde8(editor + 0x2B770)) *
+                 CountActiveRuleEntries_0202dde8(editor + 0x2B770)) *
                 3);
-      target_021e93b8(editor + 0x2B858, 0,
+      ClampInt_021e93b8(editor + 0x2B858, 0,
                       ((TimelineState *)(editor + 0x2b000))->scrollLimit - 0xE);
-      target_021f697c(editor, 0x17, 1,
+      LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       ((TimelineState *)(editor + 0x2b000))->scrollPosition,
                       0xE);
-      target_021f8378(editor);
+      LoadEditorTimelineTilemapB_021f8378(editor);
     } else {
     showFullActionList:
       target_021f1b0c(editor, 0, 0x11, 0);
       ((TimelineState *)(editor + 0x2b000))->scrollPosition =
           (s32)(((((TimelineState *)(editor + 0x2b000))->actionRecordIndex +
-                  target_0202dde8(editor + 0x2B770)) *
+                  CountActiveRuleEntries_0202dde8(editor + 0x2B770)) *
                  3) -
                 3);
-      target_021e93b8(editor + 0x2B858, 0,
+      ClampInt_021e93b8(editor + 0x2B858, 0,
                       ((TimelineState *)(editor + 0x2b000))->scrollLimit -
                           0x11);
-      target_021f697c(editor, 0x17, 1,
+      LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       ((TimelineState *)(editor + 0x2b000))->scrollPosition,
                       0x11);
-      target_021f82e4(editor);
+      LoadEditorTimelineTilemapA_021f82e4(editor);
     }
     break;
   case 0x44:
@@ -275,24 +291,24 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
       target_021f33e4(editor, 0, 0xE, 0);
       ((TimelineState *)(editor + 0x2b000))->scrollPosition =
           (s32)((((TimelineState *)(editor + 0x2b000))->recordIndex + 1) * 3);
-      target_021e93b8(editor + 0x2B858, 0,
+      ClampInt_021e93b8(editor + 0x2B858, 0,
                       ((TimelineState *)(editor + 0x2b000))->scrollLimit - 0xE);
-      target_021f697c(editor, 0x17, 1,
+      LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       ((TimelineState *)(editor + 0x2b000))->scrollPosition,
                       0xE);
-      target_021f8378(editor);
+      LoadEditorTimelineTilemapB_021f8378(editor);
     } else {
     showFullModeList:
       target_021f33e4(editor, 0, 0x11, 0);
       ((TimelineState *)(editor + 0x2b000))->scrollPosition =
           (s32)(((TimelineState *)(editor + 0x2b000))->recordIndex * 3);
-      target_021e93b8(editor + 0x2B858, 0,
+      ClampInt_021e93b8(editor + 0x2B858, 0,
                       ((TimelineState *)(editor + 0x2b000))->scrollLimit -
                           0x11);
-      target_021f697c(editor, 0x17, 1,
+      LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                       ((TimelineState *)(editor + 0x2b000))->scrollPosition,
                       0x11);
-      target_021f82e4(editor);
+      LoadEditorTimelineTilemapA_021f82e4(editor);
     }
     break;
   }
@@ -301,48 +317,48 @@ extern "C" void ov019_02202038_usa_LoadEditorRecordTimeline(u8 *editor,
   markerMode = ((TimelineState *)(editor + 0x2b000))->mode;
   switch (markerMode) {
   case 0xC:
-    target_0200ea20((editor + 0x212C0), 1);
+    SetControlVisibility((editor + 0x212C0), 1);
     (*(s16 *)(editor + 0x212FA)) =
         (s16)((((((TimelineState *)(editor + 0x2b000))->actionRecordIndex - 1) *
                 3) -
                1) *
               8);
-    target_0200ea20((editor + 0x21430), 1);
+    SetControlVisibility((editor + 0x21430), 1);
     (*(s16 *)(editor + 0x2146A)) =
         (s16)(((((TimelineState *)(editor + 0x2b000))->actionRecordIndex * 3) -
                1) *
               8);
     break;
   case 0x1C:
-    target_0200ea20((editor + 0x212C0), 1);
+    SetControlVisibility((editor + 0x212C0), 1);
     (*(s16 *)(editor + 0x212FA)) =
         (s16)(((((TimelineState *)(editor + 0x2b000))->recordIndex * 3) + 1) *
               8);
-    target_0200ea20((editor + 0x21430), 0);
+    SetControlVisibility((editor + 0x21430), 0);
     break;
   case 0x3F:
-    target_0200ea20((editor + 0x212C0), 1);
+    SetControlVisibility((editor + 0x212C0), 1);
     (*(s16 *)(editor + 0x212FA)) =
         (s16)((((((TimelineState *)(editor + 0x2b000))->actionRecordIndex +
-                 target_0202dde8(editor + 0x2B770) + 1) *
+                 CountActiveRuleEntries_0202dde8(editor + 0x2B770) + 1) *
                 3) +
                3) *
               8);
-    target_0200ea20((editor + 0x21430), 0);
+    SetControlVisibility((editor + 0x21430), 0);
     break;
   case 0x44:
-    target_0200ea20((editor + 0x212C0), 1);
+    SetControlVisibility((editor + 0x212C0), 1);
     (*(s16 *)(editor + 0x212FA)) =
         (s16)(((((TimelineState *)(editor + 0x2b000))->recordIndex * 3) - 1) *
               8);
-    target_0200ea20((editor + 0x21430), 0);
+    SetControlVisibility((editor + 0x21430), 0);
     break;
   default:
-    target_0200ea20((editor + 0x212C0), 0);
-    target_0200ea20((editor + 0x21430), 0);
+    SetControlVisibility((editor + 0x212C0), 0);
+    SetControlVisibility((editor + 0x21430), 0);
     break;
   }
-  target_022033b4(editor, editor + 0x215A0, refresh, 1);
-  target_020168f8(editor + 0x2B984);
+  ShowSlidingEditorControl_022033b4(editor, editor + 0x215A0, refresh, 1);
+  GetSpriteTileOffsetForEngine(editor + 0x2B984);
   target_021fbc8c(editor, 0, 0);
 }

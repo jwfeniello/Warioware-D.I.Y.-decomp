@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DestructSceneBase main_02003b50_usa_m2c_sweep_sp2p4_frame_18
+#define G2x_SetBGyAffine_ target_02091324
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,9 +29,9 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_02091324();
+M2C_UNK G2x_SetBGyAffine_();
 
-void main_02003b50_usa_m2c_sweep_sp2p4_frame_18(void *arg0) {
+void DestructSceneBase(void *arg0) {
     struct {
         s32 sp8;
         s32 spC;
@@ -43,10 +47,10 @@ void main_02003b50_usa_m2c_sweep_sp2p4_frame_18(void *arg0) {
     frame.sp14 = 0x1000;
     frame.spC = 0;
     frame.sp10 = 0;
-    target_02091324((void *)0x04000020, &frame.sp8, 0x100, 0xC0, 0, 0);
-    target_02091324((void *)0x04000030, &frame.sp8, 0x100, 0xC0, 0, 0);
-    target_02091324((void *)0x04001020, &frame.sp8, 0x100, 0xC0, 0, 0);
-    target_02091324((void *)0x04001030, &frame.sp8, 0x100, 0xC0, 0, 0);
+    G2x_SetBGyAffine_((void *)0x04000020, &frame.sp8, 0x100, 0xC0, 0, 0);
+    G2x_SetBGyAffine_((void *)0x04000030, &frame.sp8, 0x100, 0xC0, 0, 0);
+    G2x_SetBGyAffine_((void *)0x04001020, &frame.sp8, 0x100, 0xC0, 0, 0);
+    G2x_SetBGyAffine_((void *)0x04001030, &frame.sp8, 0x100, 0xC0, 0, 0);
     M2C_FIELD(arg0, s32 *, 0) = 1;
     M2C_FIELD(arg0, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 8) = 0;

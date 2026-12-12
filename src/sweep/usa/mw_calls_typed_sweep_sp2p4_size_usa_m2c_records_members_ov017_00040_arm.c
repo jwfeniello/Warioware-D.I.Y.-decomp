@@ -1,4 +1,22 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CancelGraphicsSubTool ov017_021e7fa8_usa_m2c_records_members_sweep_sp2p4_natural_s
+#define StartScreenFadeOnce target_02005f30
+#define IsSceneEnabled target_02039dbc
+#define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
+#define LoadTwoResources target_0200136c
+#define ResetMenuSoundState target_02005f8c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetAnimationActive target_0200ee2c
+#define SelectNodeEntry target_02011cc8
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ApplyGraphicsEditorToolMode target_021e6d18
+#define RefreshGraphicsSelectionView target_021ef75c
+#define ApplyGraphicsSelection target_021f1dd4
+#define RenderStampListIcons target_021f20c4
+#define LoadImageResourceToSprite target_021f293c
+#define UpdateToggleButtonFrame1DDFC target_021f4250
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,17 +47,17 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02005f30_arg0 {
+struct Data_StartScreenFadeOnce_arg0 {
     u8 padding_0[872658];
     u8 field_d50d2;
     u8 padding_d50d3[1];
     u32 field_d50d4;
 };
-struct Data_func_02005f8c_arg0 {
+struct Data_ResetMenuSoundState_arg0 {
     u8 padding_0[872658];
     u8 field_d50d2;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
     u32 field_1c;
     u8 padding_20[12];
@@ -47,11 +65,11 @@ struct Data_func_0200aa2c_arg0 {
     u8 padding_30[72];
     s16 field_78;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[44];
     u8 field_2c;
 };
-struct Data_func_02011cc8_arg0 {
+struct Data_SelectNodeEntry_arg0 {
     u8 padding_0[214];
     s16 field_d6;
     u16 field_d8;
@@ -151,24 +169,24 @@ struct Data_func_ov017_021f4ea4_arg0 {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern s32 target_022052c4;
 extern s32 target_022054fc;
-extern struct Data_func_02005f8c_arg0 target_020ca010;
-s32 target_02039dbc(void);
-s32 target_021f4ea4(struct Data_func_ov017_021f4ea4_arg0 *);
-void target_0200136c(M2C_UNK *);
-void target_02005f30(struct Data_func_02005f30_arg0 *, s32);
-void target_02005f8c(struct Data_func_02005f8c_arg0 *, s32);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_0200ee2c(struct Data_func_0200ee2c_arg0 *, s32);
-void target_02011cc8(struct Data_func_02011cc8_arg0 *, s16);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_021e6d18(struct Data_func_ov017_021e6d18_arg0 *);
-void target_021ef75c(struct Data_func_ov017_021ef75c_arg0 *);
-void target_021f1dd4(struct Data_func_ov017_021f1dd4_arg0 *);
-void target_021f20c4(struct Data_func_ov017_021f20c4_arg0 *);
-void target_021f293c(struct Data_func_ov017_021f293c_arg0 *, M2C_UNK *);
-void target_021f4250(struct Data_func_ov017_021f4250_arg0 *);
+extern struct Data_ResetMenuSoundState_arg0 target_020ca010;
+s32 IsSceneEnabled(void);
+s32 FinishGraphicsToolStep_021f4ea4(struct Data_func_ov017_021f4ea4_arg0 *);
+void LoadTwoResources(M2C_UNK *);
+void StartScreenFadeOnce(struct Data_StartScreenFadeOnce_arg0 *, s32);
+void ResetMenuSoundState(struct Data_ResetMenuSoundState_arg0 *, s32);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void SelectNodeEntry(struct Data_SelectNodeEntry_arg0 *, s16);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void ApplyGraphicsEditorToolMode(struct Data_func_ov017_021e6d18_arg0 *);
+void RefreshGraphicsSelectionView(struct Data_func_ov017_021ef75c_arg0 *);
+void ApplyGraphicsSelection(struct Data_func_ov017_021f1dd4_arg0 *);
+void RenderStampListIcons(struct Data_func_ov017_021f20c4_arg0 *);
+void LoadImageResourceToSprite(struct Data_func_ov017_021f293c_arg0 *, M2C_UNK *);
+void UpdateToggleButtonFrame1DDFC(struct Data_func_ov017_021f4250_arg0 *);
 
-void ov017_021e7fa8_usa_m2c_records_members_sweep_sp2p4_natural_s(struct Data_func_ov017_021e7fa8_arg0 *arg0, s32 arg1) {
+void CancelGraphicsSubTool(struct Data_func_ov017_021e7fa8_arg0 *arg0, s32 arg1) {
     s32 outgoing_0;
     s16 temp_r0;
     s32 var_r1;
@@ -176,26 +194,26 @@ void ov017_021e7fa8_usa_m2c_records_members_sweep_sp2p4_natural_s(struct Data_fu
     u8 temp_r0_2;
 
     outgoing_0 = 0;
-    target_02037bd4(arg0, (void *) arg1, 0U, 1, outgoing_0);
-    target_021f1dd4((struct Data_func_ov017_021f1dd4_arg0 *) arg0);
-    target_021f4ea4((struct Data_func_ov017_021f4ea4_arg0 *) arg0);
+    ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, 1, outgoing_0);
+    ApplyGraphicsSelection((struct Data_func_ov017_021f1dd4_arg0 *) arg0);
+    FinishGraphicsToolStep_021f4ea4((struct Data_func_ov017_021f4ea4_arg0 *) arg0);
     arg0->field_1cd94 = 0;
     temp_r0 = arg0->field_2c62;
     if ((temp_r0 != 6) && (temp_r0 != 7)) {
 
     } else {
-        target_0200aa2c((struct Data_func_0200aa2c_arg0 *) (&arg0->padding_0[0xE20] + 0xA000), 0xF0);
-        target_0200136c(&target_022052c4);
-        target_021f293c((struct Data_func_ov017_021f293c_arg0 *) arg0, &target_022054fc);
-        target_021f4250((struct Data_func_ov017_021f4250_arg0 *) arg0);
-        target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_0[0x278] + 0xDC00), 0);
+        SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0xE20] + 0xA000), 0xF0);
+        LoadTwoResources(&target_022052c4);
+        LoadImageResourceToSprite((struct Data_func_ov017_021f293c_arg0 *) arg0, &target_022054fc);
+        UpdateToggleButtonFrame1DDFC((struct Data_func_ov017_021f4250_arg0 *) arg0);
+        SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_0[0x278] + 0xDC00), 0);
     }
-    target_021f20c4((struct Data_func_ov017_021f20c4_arg0 *) arg0);
-    target_021ef75c((struct Data_func_ov017_021ef75c_arg0 *) arg0);
-    target_02011cc8((struct Data_func_02011cc8_arg0 *) (&arg0->padding_0[0x38C] + 0x2800), M2C_FIELD(arg0, s16 *, 0x1CD98));
-    target_021e6d18((struct Data_func_ov017_021e6d18_arg0 *) arg0);
-    if ((target_02039dbc() != 0) && (arg0->field_1cd9c == 0)) {
-        target_02005f8c(&target_020ca010, 0x10);
+    RenderStampListIcons((struct Data_func_ov017_021f20c4_arg0 *) arg0);
+    RefreshGraphicsSelectionView((struct Data_func_ov017_021ef75c_arg0 *) arg0);
+    SelectNodeEntry((struct Data_SelectNodeEntry_arg0 *) (&arg0->padding_0[0x38C] + 0x2800), M2C_FIELD(arg0, s16 *, 0x1CD98));
+    ApplyGraphicsEditorToolMode((struct Data_func_ov017_021e6d18_arg0 *) arg0);
+    if ((IsSceneEnabled() != 0) && (arg0->field_1cd9c == 0)) {
+        ResetMenuSoundState(&target_020ca010, 0x10);
         temp_r0_2 = arg0->field_1cdc4;
         if (arg0->field_1cd9c == 0) {
             if (temp_r0_2 != 0) {
@@ -203,7 +221,7 @@ void ov017_021e7fa8_usa_m2c_records_members_sweep_sp2p4_natural_s(struct Data_fu
             } else {
                 var_r1 = 0x164;
             }
-            target_02005f30((struct Data_func_02005f30_arg0 *) &target_020ca010, var_r1);
+            StartScreenFadeOnce((struct Data_StartScreenFadeOnce_arg0 *) &target_020ca010, var_r1);
             return;
         }
         if (temp_r0_2 != 0) {
@@ -211,7 +229,7 @@ void ov017_021e7fa8_usa_m2c_records_members_sweep_sp2p4_natural_s(struct Data_fu
         } else {
             var_r1_2 = 0x166;
         }
-        target_02005f30((struct Data_func_02005f30_arg0 *) &target_020ca010, var_r1_2);
+        StartScreenFadeOnce((struct Data_StartScreenFadeOnce_arg0 *) &target_020ca010, var_r1_2);
     }
 }
 

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ProcessSoundUpdateLocked target_0208bf3c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,14 +21,14 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0208bf3c();
+ ProcessSoundUpdateLocked();
  target_02244b80();
  target_02244c28();
 extern s32 target_022557b0;
 void target_0223d8f0();
 
 void ov030_0223d268_usa_m2c(void) {
-    target_0208bf3c();
+    ProcessSoundUpdateLocked();
 }
 
 s32 ov030_0223d0c8_usa_m2c(u32 arg0) {

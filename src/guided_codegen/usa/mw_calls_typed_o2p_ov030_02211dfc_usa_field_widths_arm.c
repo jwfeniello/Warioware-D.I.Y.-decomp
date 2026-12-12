@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopyAsm target_020956d8
+#define ClearQuad_02093bcc target_02093bcc
+#define MemFill32_0209561c target_0209561c
+#define strcpy target_020ab428
+#define WriteBasicHeader target_02211a28
+#define Strlen_020ab40c target_020ab40c
+#define DecodeBase64 target_022141e4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,10 +39,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_02093bcc();
-M2C_UNK target_0209561c();
-M2C_UNK target_020956d8();
-M2C_UNK target_020ab428();
+M2C_UNK ClearQuad_02093bcc();
+M2C_UNK MemFill32_0209561c();
+M2C_UNK MemCopyAsm();
+M2C_UNK strcpy();
 extern M2C_UNK target_0224f4b8;
 extern M2C_UNK target_0224f4d0;
 extern M2C_UNK target_0224f530;
@@ -51,12 +60,12 @@ extern s8 *target_02252768;
 extern s8 target_0224f560;
 extern s8 target_0224f5b4;
 s32 target_02092cfc();
-s32 target_02211a28();
+s32 WriteBasicHeader();
 s32 target_02211d64();
 s32 target_02211ea4();
 s8 * target_022123ec();
-u32 target_020ab40c();
-u32 target_022141e4();
+u32 Strlen_020ab40c();
+u32 DecodeBase64();
 void target_02211dbc();
 void target_022124d8();
 void target_022127f8();
@@ -74,7 +83,7 @@ s32 ov030_02211dfc_usa_field_widths(s8 *arg0, void *arg1, s32 arg2) {
     if (temp_r0 == NULL) {
         return 0;
     }
-    target_020956d8(M2C_FIELD(arg1, s8 **, 0), temp_r0, M2C_FIELD(arg1, u32 *, 0xC));
+    MemCopyAsm(M2C_FIELD(arg1, s8 **, 0), temp_r0, M2C_FIELD(arg1, u32 *, 0xC));
     temp_r7(&target_0224f604, M2C_FIELD(arg1, s8 **, 0), 0);
     if (temp_r0 == NULL) {
         return 0;

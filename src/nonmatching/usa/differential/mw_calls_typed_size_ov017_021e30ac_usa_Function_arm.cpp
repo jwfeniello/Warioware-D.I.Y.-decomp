@@ -1,4 +1,38 @@
 /* WarioWare D.I.Y., ARM946E-S. ov017 021e30ac: per-frame update of a scrollable canvas view. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetEntryAnimation target_02011960
+#define StopSoundHandle_02005be0 target_02005be0
+#define _s32_div_f target_020b3f68
+#define DrawDashedCanvasRectangle target_02013820
+#define QueueCanvasToVramDmaCopy target_01ff87fc
+#define CopyCanvasLayerBuffer target_02012c1c
+#define BlitCanvasBrush target_0201308c
+#define GetTouchHistoryEntry target_02005950
+#define ApplySpriteOnce target_02005bbc
+#define GetSpriteTileNumber target_0200aa84
+#define ClampS8_021e4680 target_021e4680
+#define UpdateGraphicsMenuObjects target_021f3ae8
+#define SprayCanvasBrush target_02012f54
+#define ClampInt_021e4664 target_021e4664
+#define GetObjectAnimationByte16 target_02031458
+#define GetSpriteTileOffsetForEngine target_020168f8
+#define DrawEditorGlyphWithSprite target_021f1524
+#define RuntimeU32Div target_020b4174
+#define OnGraphicsCanvasTouchDrag target_021e675c
+#define ClampCanvasScrollAndUpdateArrows target_021f180c
+#define DrawSelectionFrame target_021f2d0c
+#define DrawEditorBackgroundTiles target_021f2b74
+#define SetCanvasScrollButtonsVisible target_021f3a64
+#define GetGraphicsToolPaletteOffset target_021f5de8
+#define SnapSelectionRect target_021f6358
+#define DrawDashedCanvasLine target_0201351c
+#define DrawDashedCanvasEllipse target_02013c70
+#define DrawNextMessageGlyph target_02039198
+#define UpdatePaletteScrollAnimation target_020378f8
+#define UpdateCanvasZoom target_021f15a0
+#define DecrementCounter_02039d1c target_02039d1c
+#define IncrementCounter target_02039d4c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -7,39 +41,39 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned long long u64;
 
-extern "C" void target_021f1524(...);
-extern "C" s32 target_0200aa84(...);
-extern "C" void target_01ff87fc(...);
-extern "C" u64 target_020b4174(s32, s32);
-extern "C" s32 target_020b3f68(s32, s32);
-extern "C" void target_021e675c(...);
+extern "C" void DrawEditorGlyphWithSprite(...);
+extern "C" s32 GetSpriteTileNumber(...);
+extern "C" void QueueCanvasToVramDmaCopy(...);
+extern "C" u64 RuntimeU32Div(s32, s32);
+extern "C" s32 _s32_div_f(s32, s32);
+extern "C" void OnGraphicsCanvasTouchDrag(...);
 extern "C" void target_021e69cc(...);
-extern "C" void target_02011960(...);
-extern "C" void target_02005bbc(...);
-extern "C" void target_02005be0(...);
-extern "C" void target_021f180c(...);
-extern "C" void target_021f2d0c(...);
-extern "C" void target_021e4680(...);
-extern "C" void target_021f3ae8(...);
-extern "C" void target_021f2b74(...);
-extern "C" void target_021f3a64(...);
-extern "C" void target_02012f54(...);
-extern "C" s32 target_021f5de8(...);
-extern "C" void target_02012c1c(...);
-extern "C" void target_0201308c(...);
-extern "C" void target_021e4664(...);
-extern "C" void target_021f6358(...);
-extern "C" void target_02013820(...);
-extern "C" void target_0201351c(...);
-extern "C" void target_02013c70(...);
-extern "C" s32 target_02031458(...);
-extern "C" void target_020168f8(...);
-extern "C" u16 *target_02005950(...);
-extern "C" void target_02039198(...);
-extern "C" void target_020378f8(...);
-extern "C" void target_021f15a0(...);
-extern "C" s32 target_02039d1c(...);
-extern "C" void target_02039d4c(...);
+extern "C" void SetEntryAnimation(...);
+extern "C" void ApplySpriteOnce(...);
+extern "C" void StopSoundHandle_02005be0(...);
+extern "C" void ClampCanvasScrollAndUpdateArrows(...);
+extern "C" void DrawSelectionFrame(...);
+extern "C" void ClampS8_021e4680(...);
+extern "C" void UpdateGraphicsMenuObjects(...);
+extern "C" void DrawEditorBackgroundTiles(...);
+extern "C" void SetCanvasScrollButtonsVisible(...);
+extern "C" void SprayCanvasBrush(...);
+extern "C" s32 GetGraphicsToolPaletteOffset(...);
+extern "C" void CopyCanvasLayerBuffer(...);
+extern "C" void BlitCanvasBrush(...);
+extern "C" void ClampInt_021e4664(...);
+extern "C" void SnapSelectionRect(...);
+extern "C" void DrawDashedCanvasRectangle(...);
+extern "C" void DrawDashedCanvasLine(...);
+extern "C" void DrawDashedCanvasEllipse(...);
+extern "C" s32 GetObjectAnimationByte16(...);
+extern "C" void GetSpriteTileOffsetForEngine(...);
+extern "C" u16 *GetTouchHistoryEntry(...);
+extern "C" void DrawNextMessageGlyph(...);
+extern "C" void UpdatePaletteScrollAnimation(...);
+extern "C" void UpdateCanvasZoom(...);
+extern "C" s32 DecrementCounter_02039d1c(...);
+extern "C" void IncrementCounter(...);
 
 extern "C" u8 target_020c975c[];
 extern "C" u8 target_021cad24[];
@@ -146,10 +180,10 @@ struct Self {
     do {                                                                  \
         s32 _a = (page) << 10;                                            \
         s32 _b = (bank) << 7;                                             \
-        target_01ff87fc(P + 0x25ec, 0x18, _a, _b, 0x400);                 \
-        target_01ff87fc(P + 0x25ec, 0x18, _a, _b + 0x400, 0x400);         \
-        target_01ff87fc(P + 0x25ec, 0x28, _a, _b, 0x400);                 \
-        target_01ff87fc(P + 0x25ec, 0x28, _a, _b + 0x400, 0x400);         \
+        QueueCanvasToVramDmaCopy(P + 0x25ec, 0x18, _a, _b, 0x400);                 \
+        QueueCanvasToVramDmaCopy(P + 0x25ec, 0x18, _a, _b + 0x400, 0x400);         \
+        QueueCanvasToVramDmaCopy(P + 0x25ec, 0x28, _a, _b, 0x400);                 \
+        QueueCanvasToVramDmaCopy(P + 0x25ec, 0x28, _a, _b + 0x400, 0x400);         \
     } while (0)
 
 #define COPY_HI(srcp)                                                     \
@@ -173,15 +207,15 @@ struct Self {
         u8 *_r = *(u8 **)(target_021cad24 + 0xb2c) + 0xb104 + target_021a2bcc * 0x88; \
         r3v = (u32)(s32)*(s8 *)(_r + (slot));                               \
         L.v = (s8)((field) + *(s8 *)(_r + (slot)));                          \
-        target_021e4680(&L.v, (lo), (hi));                                    \
+        ClampS8_021e4680(&L.v, (lo), (hi));                                    \
         *(s8 *)(_r + (slot)) = L.v;                                           \
-        target_021f3ae8(self, 0);                                           \
+        UpdateGraphicsMenuObjects(self, 0);                                           \
         if (L.v == (lo))                                                      \
-            target_02011960(P + (btn_lo), 0, 2);                            \
+            SetEntryAnimation(P + (btn_lo), 0, 2);                            \
         if (L.v == (hi))                                                      \
-            target_02011960(P + (btn_hi), 0, 2);                            \
+            SetEntryAnimation(P + (btn_hi), 0, 2);                            \
         if (L.v == (lo) || L.v == (hi))                                         \
-            target_02005be0(P + 0x2b84, 0);                                 \
+            StopSoundHandle_02005be0(P + 0x2b84, 0);                                 \
     } while (0)
 
 extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
@@ -196,7 +230,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
 
     if ((S->f_1ddec) != 0) {
         (S->f_1ddec) = 0;
-        target_021f1524(self, (S->f_1ddf0));
+        DrawEditorGlyphWithSprite(self, (S->f_1ddf0));
     }
     {
         u8 *obj = P + 0x38;
@@ -205,7 +239,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
     (S->f_1cdc8)++;
 
     if ((S->bit3_14a38)) {
-        s32 bank = target_0200aa84(P + 0xf420);
+        s32 bank = GetSpriteTileNumber(P + 0xf420);
         s32 page = ((S->f_44) >> 14) & 0xf;
         if (page != (S->f_1cdd0)) {
             (S->f_1cdd0) = page;
@@ -242,7 +276,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         state = (S->f_1cd94);
         if (IS_SCROLL_STATE(state)) {
             if ((S->f_1dd7c) != 0 || (S->f_1dd80) != 0) {
-                if ((s32)(target_020b4174((S->f_1cdc8), (S->f_1dd84) / 2) >> 32) == 0) {
+                if ((s32)(RuntimeU32Div((S->f_1cdc8), (S->f_1dd84) / 2) >> 32) == 0) {
                     if ((S->f_1dd64) != (S->f_1dd4c)) {
                         (S->f_1dd7c) = 0;
                         (S->f_1dd4c) = (S->f_1dd64);
@@ -275,25 +309,25 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         if (dx != 0 || dy != 0) {
             u8 *obj = P + 0x1b970;
             if (VFN(obj, 0x2c)(obj) != 0)
-                target_021e675c(self, obj);
+                OnGraphicsCanvasTouchDrag(self, obj);
             target_021e69cc(self, obj);
         }
-        target_02011960(P + 0xb768, 0, 0);
-        target_02011960(P + 0xb8d8, 0, 0);
-        target_02011960(P + 0xbbb8, 0, 0);
-        target_02011960(P + 0xba48, 0, 0);
+        SetEntryAnimation(P + 0xb768, 0, 0);
+        SetEntryAnimation(P + 0xb8d8, 0, 0);
+        SetEntryAnimation(P + 0xbbb8, 0, 0);
+        SetEntryAnimation(P + 0xba48, 0, 0);
         dx += (S->f_1dd74);
         dy += (S->f_1dd78);
         if (dy < 0 || up)
-            target_02011960(P + 0xb768, 0, 1);
+            SetEntryAnimation(P + 0xb768, 0, 1);
         if (dy > 0 || down)
-            target_02011960(P + 0xb8d8, 0, 1);
+            SetEntryAnimation(P + 0xb8d8, 0, 1);
         if (dx > 0 || right)
-            target_02011960(P + 0xbbb8, 0, 1);
+            SetEntryAnimation(P + 0xbbb8, 0, 1);
         if (dx < 0 || left)
-            target_02011960(P + 0xba48, 0, 1);
+            SetEntryAnimation(P + 0xba48, 0, 1);
         if ((S->f_1dd7c) != 0 || (S->f_1dd80) != 0 || dx != 0 || dy != 0)
-            target_02005bbc(P + 0x2b7c, 0xa7);
+            ApplySpriteOnce(P + 0x2b7c, 0xa7);
 
         oldx = (S->f_1dd64);
         oldy = (S->f_1dd68);
@@ -303,12 +337,12 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         b = (S->bit3_b8f8) ? 1 : 0;
         c = (S->bit3_bbd8) ? 1 : 0;
         d = (S->bit3_ba68) ? 1 : 0;
-        target_021f180c(self);
+        ClampCanvasScrollAndUpdateArrows(self);
         if (a != ((S->bit3_b788) ? 1 : 0) || b != ((S->bit3_b8f8) ? 1 : 0) ||
             c != ((S->bit3_bbd8) ? 1 : 0) || d != ((S->bit3_ba68) ? 1 : 0))
-            target_021f2d0c(self);
+            DrawSelectionFrame(self);
         if (oldx == (S->f_1dd64) && oldy == (S->f_1dd68))
-            target_02005be0(P + 0x2b7c, 0);
+            StopSoundHandle_02005be0(P + 0x2b7c, 0);
 
         if (target_021a2c94 == 1) {
             if ((S->f_1dde4) != 0) {
@@ -320,41 +354,41 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
                 L.v2 = (s8)((S->f_1dde8) + *(s8 *)(_r + 0x86));
                 r3v = (S->f_1dde8) + *(s8 *)(_r + 0x86);
                 *(s8 *)(_r + 0x86) = (s8)r3v;
-                target_021e4680(&L.v2, -0x40, 0x40);
+                ClampS8_021e4680(&L.v2, -0x40, 0x40);
                 *(s8 *)(_r + 0x86) = L.v2;
-                target_021f3ae8(self, 0);
+                UpdateGraphicsMenuObjects(self, 0);
                 if (L.v2 == -0x40)
-                    target_02011960(P + 0xd220, 0, 2);
+                    SetEntryAnimation(P + 0xd220, 0, 2);
                 if (L.v2 == 0x40)
-                    target_02011960(P + 0xd390, 0, 2);
+                    SetEntryAnimation(P + 0xd390, 0, 2);
                 if (L.v2 == -0x40 || L.v2 == 0x40)
-                    target_02005be0(P + 0x2b84, 0);
+                    StopSoundHandle_02005be0(P + 0x2b84, 0);
             }
             if ((S->f_1dde4) != 0 || (S->f_1dde8) != 0)
-                target_021f2b74(self);
-            target_021f3a64(self);
+                DrawEditorBackgroundTiles(self);
+            SetCanvasScrollButtonsVisible(self);
         }
 
         state = (S->f_1cd94);
         if (state == 3) {
             u8 *obj = P + 0x1b970;
             if (VFN(obj, 0x2c)(obj) != 0) {
-                target_02005bbc(P + 0x2b6c, 0xb6);
-                target_02012f54(SRC_LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), 0);
+                ApplySpriteOnce(P + 0x2b6c, 0xb6);
+                SprayCanvasBrush(SRC_LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), 0);
                 r3v = 0;
             } else {
-                target_02005be0(P + 0x2b6c, 0);
+                StopSoundHandle_02005be0(P + 0x2b6c, 0);
             }
         } else if (state == 0x13) {
             u8 *obj = P + 0x1b970;
             if (VFN(obj, 0x2c)(obj) != 0) {
                 s32 t;
-                target_02005bbc(P + 0x2b6c, 0xb6);
-                t = target_021f5de8(self);
-                target_02012f54(SRC_LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), t);
+                ApplySpriteOnce(P + 0x2b6c, 0xb6);
+                t = GetGraphicsToolPaletteOffset(self);
+                SprayCanvasBrush(SRC_LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), t);
                 r3v = t;
             } else {
-                target_02005be0(P + 0x2b6c, 0);
+                StopSoundHandle_02005be0(P + 0x2b6c, 0);
             }
         }
     }
@@ -364,19 +398,19 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         if ((S->f_1cd9e) != 0 || target_021a2c94 == 1 || (S->f_23e55) != 0) {
             s32 my, mx;
             (S->f_1cd9e) = 0;
-            target_02012c1c(LAYER(GIDX), SRC_LAYER(GIDX));
+            CopyCanvasLayerBuffer(LAYER(GIDX), SRC_LAYER(GIDX));
             my = (S->f_1dda4);
             if (my > (S->f_1ddac))
                 my = (S->f_1ddac);
             mx = (S->f_1dda0);
             if (mx > (S->f_1dda8))
                 mx = (S->f_1dda8);
-            target_0201308c(LAYER(GIDX), (S->f_1ddcc) + mx + ((S->f_1de50) >> 1),
+            BlitCanvasBrush(LAYER(GIDX), (S->f_1ddcc) + mx + ((S->f_1de50) >> 1),
                             (S->f_1ddd0) + my + ((S->f_1de52) >> 1), (S->f_1ddd0) + my);
             r3v = (S->f_1ddd0) + my;
         }
     } else {
-        target_02012c1c(LAYER(GIDX), SRC_LAYER(GIDX));
+        CopyCanvasLayerBuffer(LAYER(GIDX), SRC_LAYER(GIDX));
         r3v = (u32)(P + 0x1ce40);
     }
 
@@ -390,21 +424,21 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
             w = (S->f_1dddc);
         if (h > (S->f_1dde0))
             h = (S->f_1dde0);
-        vw = target_020b3f68(w, zoom);
-        vh = target_020b3f68(h, zoom);
+        vw = _s32_div_f(w, zoom);
+        vh = _s32_div_f(h, zoom);
         if (state == 6) {
             (S->f_1ddcc) += dx;
             (S->f_1ddd0) += dy;
             if (dx != 0 || dy != 0) {
                 s32 my, mx;
-                target_02012c1c(LAYER(GIDX), SRC_LAYER(GIDX));
+                CopyCanvasLayerBuffer(LAYER(GIDX), SRC_LAYER(GIDX));
                 my = (S->f_1dda4);
                 if (my > (S->f_1ddac))
                     my = (S->f_1ddac);
                 mx = (S->f_1dda0);
                 if (mx > (S->f_1dda8))
                     mx = (S->f_1dda8);
-                target_0201308c(LAYER(GIDX), (S->f_1ddcc) + mx + ((S->f_1de50) >> 1),
+                BlitCanvasBrush(LAYER(GIDX), (S->f_1ddcc) + mx + ((S->f_1de50) >> 1),
                                 (S->f_1ddd0) + my + ((S->f_1de52) >> 1), (S->f_1de52));
                 r3v = (S->f_1de52);
             }
@@ -413,50 +447,50 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
             (S->f_1dda8) += dx;
             (S->f_1ddac) += dy;
             cx = (S->f_1dd64);
-            target_021e4664(P + 0x1dda8, cx - vw / 2, cx + vw / 2 - 1);
+            ClampInt_021e4664(P + 0x1dda8, cx - vw / 2, cx + vw / 2 - 1);
             cy = (S->f_1dd68);
-            target_021e4664(P + 0x1ddac, cy - vh / 2, cy + vh / 2 - 1);
+            ClampInt_021e4664(P + 0x1ddac, cy - vh / 2, cy + vh / 2 - 1);
             r3v = cy + vh / 2;
         }
     }
 
-    target_021f6358(self);
+    SnapSelectionRect(self);
     L.frame = (S->f_1cdc8);
     switch ((S->f_1cd94)) {
     case 2: {
         u32 hh, hw;
         s32 x, y;
-        target_0201308c(LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), GIDX);
+        BlitCanvasBrush(LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), GIDX);
         hh = (S->f_1de52) >> 1;
         hw = (S->f_1de50) >> 1;
         y = (S->f_1ddac);
         x = (S->f_1dda8);
-        target_02013820(LAYER(GIDX), x - hw - 1, y - hh - 1, x + hw, y + hh, 1, 0xc, &L.frame);
+        DrawDashedCanvasRectangle(LAYER(GIDX), x - hw - 1, y - hh - 1, x + hw, y + hh, 1, 0xc, &L.frame);
         r3v = x + hw;
         break;
     }
     case 0x11: {
         u32 hs;
         s32 x, y;
-        target_0201308c(LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), GIDX);
+        BlitCanvasBrush(LAYER(GIDX), (S->f_1dda8), (S->f_1ddac), GIDX);
         hs = target_021ff8d4[(S->f_1de38)] >> 1;
         y = (S->f_1ddac);
         x = (S->f_1dda8);
-        target_02013820(LAYER(GIDX), x - hs - 1, y - hs - 1, x + hs, y + hs, 1, 0xc, &L.frame);
+        DrawDashedCanvasRectangle(LAYER(GIDX), x - hs - 1, y - hs - 1, x + hs, y + hs, 1, 0xc, &L.frame);
         r3v = x + hs;
         break;
     }
     case 8:
     case 9:
     case 10:
-        target_0201351c(LAYER(GIDX), (S->f_1dda0), (S->f_1dda4), (S->f_1dda8), (S->f_1ddac), 1, 0xc, &L.frame);
+        DrawDashedCanvasLine(LAYER(GIDX), (S->f_1dda0), (S->f_1dda4), (S->f_1dda8), (S->f_1ddac), 1, 0xc, &L.frame);
         r3v = (S->f_1dda8);
         break;
     case 5:
     case 6: {
         s32 oy = (S->f_1ddd0);
         s32 ox = (S->f_1ddcc);
-        target_02013820(LAYER(GIDX), (S->f_1dda0) + ox, (S->f_1dda4) + oy, (S->f_1dda8) + ox,
+        DrawDashedCanvasRectangle(LAYER(GIDX), (S->f_1dda0) + ox, (S->f_1dda4) + oy, (S->f_1dda8) + ox,
                         (S->f_1ddac) + oy, 5, 0xe, &L.frame);
         r3v = (S->f_1dda8) + ox;
         break;
@@ -465,20 +499,20 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
     case 11:
     case 12:
     case 13:
-        target_02013820(LAYER(GIDX), (S->f_1dda0), (S->f_1dda4), (S->f_1dda8), (S->f_1ddac), 1, 0xc, &L.frame);
+        DrawDashedCanvasRectangle(LAYER(GIDX), (S->f_1dda0), (S->f_1dda4), (S->f_1dda8), (S->f_1ddac), 1, 0xc, &L.frame);
         r3v = (S->f_1dda8);
         break;
     case 14:
     case 15:
     case 16:
-        target_02013c70(LAYER(GIDX), (S->f_1dda0), (S->f_1dda4), (S->f_1dda8), (S->f_1ddac), 1, 0xc, &L.frame);
+        DrawDashedCanvasEllipse(LAYER(GIDX), (S->f_1dda0), (S->f_1dda4), (S->f_1dda8), (S->f_1ddac), 1, 0xc, &L.frame);
         r3v = (S->f_1dda8);
         break;
     }
 
     if ((S->f_23e54) == 0) {
         s32 m, n, lim;
-        target_02012c1c(P + 0x1d440 + (GIDX << 7), LAYER(GIDX));
+        CopyCanvasLayerBuffer(P + 0x1d440 + (GIDX << 7), LAYER(GIDX));
         m = (S->f_1dde0);
         if (m < (S->f_1dddc))
             m = (S->f_1dddc);
@@ -486,17 +520,17 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         if (n < (S->f_1dd5c))
             n = (S->f_1dd5c);
         r3v = m;
-        lim = target_020b3f68(m << 12, n);
+        lim = _s32_div_f(m << 12, n);
         if ((S->f_1dd98) > lim) {
             if ((S->f_1cd9c) == 0 || (S->f_1cd9d) != 0 || (S->f_1cda7) == 0) {
                 s32 scale, ry, rx, cy, cx;
                 L.frame = (u32)(S->f_1cdc8) >> 1;
                 scale = (S->f_1dd98);
-                ry = target_020b3f68(((S->f_1dde0) / 2) << 12, scale);
+                ry = _s32_div_f(((S->f_1dde0) / 2) << 12, scale);
                 cy = (S->f_1dd68);
-                rx = target_020b3f68(((S->f_1dddc) / 2) << 12, scale);
+                rx = _s32_div_f(((S->f_1dddc) / 2) << 12, scale);
                 cx = (S->f_1dd64);
-                target_02013820(P + 0x1d440 + (GIDX << 7), cx - rx, cy - ry, cx + rx - 1, cy + ry - 1, 5,
+                DrawDashedCanvasRectangle(P + 0x1d440 + (GIDX << 7), cx - rx, cy - ry, cx + rx - 1, cy + ry - 1, 5,
                                 3, &L.frame);
                 r3v = cx + rx - 1;
             }
@@ -510,10 +544,10 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         } else if (busy != 0 && (S->f_23e56) != 0) {
             COPY_HI(*(u8 **)(P + 0x1d944));
         } else if ((S->f_1cdaa) != 0 && busy == 0 && target_021a2c94 == 1 &&
-                   target_02031458(target_021cb850, target_021a2bcc, target_021a2c8c) >= 2) {
+                   GetObjectAnimationByte16(target_021cb850, target_021a2bcc, target_021a2c8c) >= 2) {
             s32 prev = GIDX - 1;
             if (prev < 0)
-                prev = target_02031458(target_021cb850, target_021a2bcc, target_021a2c8c) - 1;
+                prev = GetObjectAnimationByte16(target_021cb850, target_021a2bcc, target_021a2c8c) - 1;
             COPY_HI(*(u8 **)(P + (prev << 8) + ((S->f_1dd40) << 7) + 0x1ce44));
         } else if ((S->f_1cda9) != 0 && (S->f_1cd9c) == 0) {
             u8 *_s = *(u8 **)(P + 0x1d8c4);
@@ -529,24 +563,24 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         }
     }
 
-    target_020168f8(P + 0x1cdd4 + GIDX * 0xc);
-    target_020168f8(P + 0x1ce04 + GIDX * 0xc);
+    GetSpriteTileOffsetForEngine(P + 0x1cdd4 + GIDX * 0xc);
+    GetSpriteTileOffsetForEngine(P + 0x1ce04 + GIDX * 0xc);
     {
-        u16 a0 = *target_02005950(target_020c97d8, 0xc);
-        if (*target_02005950(target_020c97d8, 0) == a0) {
-            u16 a1 = target_02005950(target_020c97d8, 0xc)[1];
-            if (target_02005950(target_020c97d8, 0)[1] == a1)
-                target_02005be0(P + 0x2b74, 0);
+        u16 a0 = *GetTouchHistoryEntry(target_020c97d8, 0xc);
+        if (*GetTouchHistoryEntry(target_020c97d8, 0) == a0) {
+            u16 a1 = GetTouchHistoryEntry(target_020c97d8, 0xc)[1];
+            if (GetTouchHistoryEntry(target_020c97d8, 0)[1] == a1)
+                StopSoundHandle_02005be0(P + 0x2b74, 0);
         }
     }
     {
         u8 *obj = P + 0x1b970;
         if (VFN(obj, 0x2c)(obj) == 0)
-            target_02005be0(P + 0x2b74, 0);
+            StopSoundHandle_02005be0(P + 0x2b74, 0);
     }
-    target_02039198(self);
-    target_020378f8(self, 0x20, VBASE_1C());
-    target_021f15a0(self);
+    DrawNextMessageGlyph(self);
+    UpdatePaletteScrollAnimation(self, 0x20, VBASE_1C());
+    UpdateCanvasZoom(self);
 
     if ((S->f_1cda5) == 0) {
         *(s32 *)(target_020c94f4 + 0x68) = 0;
@@ -564,7 +598,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         if (page != (S->f_1cdd0)) {
             s32 bank;
             (S->f_1cdd0) = page;
-            bank = target_0200aa84(P + 0xf420);
+            bank = GetSpriteTileNumber(P + 0xf420);
             LOAD_TILES(page, bank);
             r3v = (bank << 7) + 0x400;
         }
@@ -575,7 +609,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
     case 1:
     case 3:
     case 4:
-        if (target_02039d1c(self) != 0) {
+        if (DecrementCounter_02039d1c(self) != 0) {
             u8 *base = *(u8 **)(target_021cad24 + 0xb2c);
             u32 n = *(u32 *)(base + 0xea6c);
             r3v = (u32)base;
@@ -584,5 +618,5 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         }
         break;
     }
-    target_02039d4c(self, (target_021a2c94 == 2 || target_021a2c94 == 5) ? 2 : 0, 0);
+    IncrementCounter(self, (target_021a2c94 == 2 || target_021a2c94 == 5) ? 2 : 0, 0);
 }

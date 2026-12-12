@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetTransferRecordColumnPtr ov005_021f096c_usa_angr
+/* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct st_21f096c_0 {
@@ -8,7 +11,7 @@ typedef struct st_21f096c_0 {
 typedef struct Z { char pad[0x100]; int f; } Z;
 extern st_21f096c_0 *target_021a2b90;
 
-unsigned int ov005_021f096c_usa_angr(unsigned int a0, unsigned int a1)
+unsigned int GetTransferRecordColumnPtr(unsigned int a0, unsigned int a1)
 {
     st_21f096c_0 *g = target_021a2b90;
     Z *z = 0;

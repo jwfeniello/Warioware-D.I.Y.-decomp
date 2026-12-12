@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetBgScrollAndCallbacks ov002_021e5458_usa_native_null
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,7 +36,7 @@ class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 extern "C" M2C_UNK target_020c94f4;
 
-extern "C" void ov002_021e5458_usa_native_null(void *arg0, s32 arg1) {
+extern "C" void ResetBgScrollAndCallbacks(void *arg0, s32 arg1) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x1E4) = 0;
     M2C_FIELD(&target_020c94f4, s32 *, 0x1E8) = 0;
     M2C_FIELD(&target_020c94f4, s32 *, 0x23C) = 0;

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define strncmp target_020ab684
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,7 +59,7 @@ extern s32 target_02058728();
 extern s32 target_02058930();
 extern s32 target_02058968();
 extern s32 target_02058b78();
-extern s32 target_020ab684();
+extern s32 strncmp();
 extern u32 target_020c440c;
 
 int main_02057f68_usa_ghidra(int arg0,int arg1)
@@ -75,7 +78,7 @@ int main_02057f68_usa_ghidra(int arg0,int arg1)
   if (*(int *)(puVar1 + 400) != 0 && *(int *)(puVar1 + 0x194) != arg1) {
     return 0;
   }
-  if ((arg1 == 0) && (iVar2 = target_020ab684(*(int *)(puVar1 + 0x14),((u32)&target_020c440c),8), iVar2 == 0)) {
+  if ((arg1 == 0) && (iVar2 = strncmp(*(int *)(puVar1 + 0x14),((u32)&target_020c440c),8), iVar2 == 0)) {
     return 0;
   }
   *(int *)(puVar1 + 0x194) = arg1;

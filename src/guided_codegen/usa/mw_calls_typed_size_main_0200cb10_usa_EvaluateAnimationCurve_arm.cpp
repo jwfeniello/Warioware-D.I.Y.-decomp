@@ -1,16 +1,28 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EvaluateAnimationCurve main_0200cb10_usa_EvaluateAnimationCurve
+#define InterpolateQuadratic target_0200c4e8
+#define CubicInterpolate target_0200c51c
+#define InterpolateCosineEnvelope target_0200c574
+#define InterpolateSquaredPhaseEnvelope target_0200c614
+#define EvaluateCubicCurve target_0200c6c0
+#define EvaluateFloatCurveSegment target_0200c734
+#define InterpolateBounceOut target_0200c8a8
+#define InterpolateQuadraticInOut target_0200ca50
+#define InterpolateCubicInOut target_0200cab0
+/* NAMES END */
 extern "C" {
-int target_0200c4e8(int, int, int, int, int);
-int target_0200c51c(int, int, int, int, int);
-int target_0200c574(int, int, int, int, int);
-int target_0200c614(int, int, int, int, int);
-int target_0200c6c0(int, int, int, int, int);
-int target_0200c734(int, int, int, int, int);
-int target_0200c8a8(int, int, int, int, int);
-int target_0200ca50(int, int, int, int, int);
-int target_0200cab0(int, int, int, int, int);
+int InterpolateQuadratic(int, int, int, int, int);
+int CubicInterpolate(int, int, int, int, int);
+int InterpolateCosineEnvelope(int, int, int, int, int);
+int InterpolateSquaredPhaseEnvelope(int, int, int, int, int);
+int EvaluateCubicCurve(int, int, int, int, int);
+int EvaluateFloatCurveSegment(int, int, int, int, int);
+int InterpolateBounceOut(int, int, int, int, int);
+int InterpolateQuadraticInOut(int, int, int, int, int);
+int InterpolateCubicInOut(int, int, int, int, int);
 }
 
-extern "C" int main_0200cb10_usa_EvaluateAnimationCurve(int mode, int x,
+extern "C" int EvaluateAnimationCurve(int mode, int x,
                                                         int start, int end,
                                                         int first, int last) {
   switch (mode) {
@@ -19,27 +31,27 @@ extern "C" int main_0200cb10_usa_EvaluateAnimationCurve(int mode, int x,
   case 1:
     return first + (long long)(last - first) * (x - start) / (end - start);
   case 2:
-    return target_0200c4e8(x, start, end, first, last);
+    return InterpolateQuadratic(x, start, end, first, last);
   case 3:
-    return target_0200c51c(x, start, end, first, last);
+    return CubicInterpolate(x, start, end, first, last);
   case 4:
-    return target_0200c4e8(end - (x - start), start, end, last, first);
+    return InterpolateQuadratic(end - (x - start), start, end, last, first);
   case 5:
-    return target_0200c51c(end - (x - start), start, end, last, first);
+    return CubicInterpolate(end - (x - start), start, end, last, first);
   case 6:
-    return target_0200c574(x, start, end, first, last);
+    return InterpolateCosineEnvelope(x, start, end, first, last);
   case 7:
-    return target_0200c614(x, start, end, first, last);
+    return InterpolateSquaredPhaseEnvelope(x, start, end, first, last);
   case 8:
-    return target_0200c6c0(x, start, end, first, last);
+    return EvaluateCubicCurve(x, start, end, first, last);
   case 9:
-    return target_0200c734(x, start, end, first, last);
+    return EvaluateFloatCurveSegment(x, start, end, first, last);
   case 10:
-    return target_0200c8a8(x, start, end, first, last);
+    return InterpolateBounceOut(x, start, end, first, last);
   case 11:
-    return target_0200ca50(x, start, end, first, last);
+    return InterpolateQuadraticInOut(x, start, end, first, last);
   case 12:
-    return target_0200cab0(x, start, end, first, last);
+    return InterpolateCubicInOut(x, start, end, first, last);
   }
   return 0;
 }

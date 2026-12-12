@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyChannelRecord main_020196a0_usa_linear_blocks
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 typedef struct { u32 words[3]; } GameWords3;
 
 
-void * main_020196a0_usa_linear_blocks(void * arg0, void * arg1) {
+void * CopyChannelRecord(void * arg0, void * arg1) {
     u8 value0 = *(u8 *)(((u32)arg1));
     *(u8 *)(((u32)arg0)) = value0;
     GameWords3 value1 = *(GameWords3 *)((((u32)arg1) + 0x4));

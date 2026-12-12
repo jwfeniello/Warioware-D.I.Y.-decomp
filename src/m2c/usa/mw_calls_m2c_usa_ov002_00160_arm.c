@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetRankedRecordValue2E315 ov002_021eb57c_usa_m2c
+#define GetRankedRecordValue2DD75 ov002_021eb5b0_usa_m2c
+#define ClampInt_021eaaec ov002_021eaaec_usa_m2c
+#define SetMenuZoomScale ov002_021eb3fc_usa_m2c
+#define ResetScriptSceneGlobals ov002_021ec758_usa_m2c
+#define MathOp208f764ThenConvert target_0208f6e8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,9 +37,9 @@ extern s32 target_021a2c70;
 extern s32 target_021a2c78;
 extern s32 target_021a2c80;
 extern s32 target_021a2cac;
-s32 target_0208f6e8();
+s32 MathOp208f764ThenConvert();
 
-s32 ov002_021eb57c_usa_m2c(s32 arg0, s32 arg1, s32 arg2) {
+s32 GetRankedRecordValue2E315(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_ip;
 
     temp_ip = (arg2 * 0x30) + ((arg1 * 0x1E0) + arg0);
@@ -41,7 +49,7 @@ s32 ov002_021eb57c_usa_m2c(s32 arg0, s32 arg1, s32 arg2) {
     return -1;
 }
 
-s32 ov002_021eb5b0_usa_m2c(s32 arg0, s32 arg1, s32 arg2) {
+s32 GetRankedRecordValue2DD75(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_ip;
 
     temp_ip = (arg2 * 0x30) + ((arg1 * 0x1E0) + arg0);
@@ -51,7 +59,7 @@ s32 ov002_021eb5b0_usa_m2c(s32 arg0, s32 arg1, s32 arg2) {
     return -1;
 }
 
-void ov002_021eaaec_usa_m2c(s32 *arg0, s32 arg1, s32 arg2) {
+void ClampInt_021eaaec(s32 *arg0, s32 arg1, s32 arg2) {
     if ((s32) *arg0 < arg1) {
         *arg0 = arg1;
     }
@@ -60,17 +68,17 @@ void ov002_021eaaec_usa_m2c(s32 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-void ov002_021eb3fc_usa_m2c(void *arg0) {
+void SetMenuZoomScale(void *arg0) {
     s32 temp_r0;
 
-    temp_r0 = target_0208f6e8(M2C_FIELD(arg0, s32 *, 0x2DC7C));
+    temp_r0 = MathOp208f764ThenConvert(M2C_FIELD(arg0, s32 *, 0x2DC7C));
     M2C_FIELD(&target_020c94f4, s32 *, 0x94) = temp_r0;
     M2C_FIELD(&target_020c94f4, s32 *, 0x98) = 0;
     M2C_FIELD(&target_020c94f4, s32 *, 0x9C) = 0;
     M2C_FIELD(&target_020c94f4, s32 *, 0xA0) = temp_r0;
 }
 
-void ov002_021ec758_usa_m2c(void) {
+void ResetScriptSceneGlobals(void) {
     target_021a2c38 = 0;
     target_021a2c54 = 0;
     target_021a2c6c = 0;

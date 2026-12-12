@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplyMicrogameObjectVelocity itcm_01ffd0e0_usa_range_fields
+#define UpdateAttachedObjectPositions target_01ffd420
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-void target_01ffd420(void **, u8 *, M2C_UNK *);
+void UpdateAttachedObjectPositions(void **, u8 *, M2C_UNK *);
 
-void itcm_01ffd0e0_usa_range_fields(u8 *arg0, s32 arg1) {
+void ApplyMicrogameObjectVelocity(u8 *arg0, s32 arg1) {
     s32 temp_r3;
     u32 temp_r2_2;
     u8 *temp_lr;
@@ -66,7 +70,7 @@ void itcm_01ffd0e0_usa_range_fields(u8 *arg0, s32 arg1) {
     case 3:
     case 4:
     case 5:
-        target_01ffd420((void **) arg0, (u8 *) arg1, NULL);
+        UpdateAttachedObjectPositions((void **) arg0, (u8 *) arg1, NULL);
         return;
         return;
     }

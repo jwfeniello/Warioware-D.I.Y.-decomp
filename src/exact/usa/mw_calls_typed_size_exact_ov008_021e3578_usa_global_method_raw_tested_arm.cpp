@@ -1,11 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadRecordSlotArchives ov008_021e3578_usa_global_method_raw
+#define ClearSaveRecordIfEnabled target_0202878c
+#define IsValidArchiveHeader target_0202da58
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 
-extern "C" s32 target_0202878c(...);
-extern "C" s32 target_0202da58(...);
+extern "C" s32 ClearSaveRecordIfEnabled(...);
+extern "C" s32 IsValidArchiveHeader(...);
 
 struct Global_021a2d24 {
     u8 pad[0x50];
@@ -47,11 +52,11 @@ struct Self {
     Rec recs[2];
 };
 
-extern "C" void ov008_021e3578_usa_global_method_raw(Self *self)
+extern "C" void LoadRecordSlotArchives(Self *self)
 {
     for (int i = 0; i < 2; i++) {
         Rec *r = &self->recs[i];
-        if (target_0202da58(r) == 0) {
+        if (IsValidArchiveHeader(r) == 0) {
             continue;
         }
         int flag = 0;
@@ -68,7 +73,7 @@ extern "C" void ov008_021e3578_usa_global_method_raw(Self *self)
                 flag = 1;
                 break;
             }
-            if (target_0202878c(&target_021a2d24, r, 1) != 0) {
+            if (ClearSaveRecordIfEnabled(&target_021a2d24, r, 1) != 0) {
                 break;
             }
             {

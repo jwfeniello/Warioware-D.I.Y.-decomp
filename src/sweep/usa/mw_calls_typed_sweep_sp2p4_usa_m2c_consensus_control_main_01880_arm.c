@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetControlTextId main_02042cfc_usa_m2c_consensus_control_sweep_sp2p4_default_last_4
+#define GetEntryTextChar target_0202a6a0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,9 +36,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_021cad24;
 extern s32 target_021a2d24;
-u16 target_0202a6a0(M2C_UNK *, s32, s32);
+u16 GetEntryTextChar(M2C_UNK *, s32, s32);
 
-u16 main_02042cfc_usa_m2c_consensus_control_sweep_sp2p4_default_last_4(void *arg0, void *arg1) {
+u16 GetControlTextId(void *arg0, void *arg1) {
     u8 temp_r2;
 
     temp_r2 = M2C_FIELD(arg1, u8 *, 0xA5);
@@ -46,7 +50,7 @@ u16 main_02042cfc_usa_m2c_consensus_control_sweep_sp2p4_default_last_4(void *arg
     case 5:
         return M2C_FIELD(arg1, u16 *, 0xEE);
     case 1:
-        return target_0202a6a0(&target_021a2d24, M2C_FIELD(arg0, s32 *, 0x1C8), M2C_FIELD(&target_021cad24, s32 *, 0xB14));
+        return GetEntryTextChar(&target_021a2d24, M2C_FIELD(arg0, s32 *, 0x1C8), M2C_FIELD(&target_021cad24, s32 *, 0xB14));
     default:
         return M2C_FIELD(arg1, u16 *, 0xAC);
     }

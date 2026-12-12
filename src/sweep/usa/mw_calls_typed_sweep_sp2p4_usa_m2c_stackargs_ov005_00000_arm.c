@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReplaceOwnedObject_021dfba8 ov005_021dfba8_usa_m2c_stackargs_sweep_sp2p4_natural
+#define DestroyTransferChannelMembers target_021dfb78
+#define OperatorDelete_02002878 target_02002878
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,10 +35,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void * target_021dfb78(void *);
-void target_02002878(void *);
+void * DestroyTransferChannelMembers(void *);
+void OperatorDelete_02002878(void *);
 
-void ov005_021dfba8_usa_m2c_stackargs_sweep_sp2p4_natural(void **arg0, void *arg1) {
+void ReplaceOwnedObject_021dfba8(void **arg0, void *arg1) {
     void *temp_r4;
 
     temp_r4 = *arg0;
@@ -41,8 +46,8 @@ void ov005_021dfba8_usa_m2c_stackargs_sweep_sp2p4_natural(void **arg0, void *arg
         return;
     }
     if (temp_r4 != NULL) {
-        target_021dfb78(temp_r4);
-        target_02002878(temp_r4);
+        DestroyTransferChannelMembers(temp_r4);
+        OperatorDelete_02002878(temp_r4);
     }
     *arg0 = arg1;
 }

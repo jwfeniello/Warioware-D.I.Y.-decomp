@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyHalfwords target_020954f0
+#define LoadBgScreenDataD target_02091c04
+#define LoadBgCharDataE target_02091e44
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,8 +23,8 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02091c04();
- target_020954f0();
+ LoadBgScreenDataD();
+ CopyHalfwords();
  target_02229564();
  target_02229764();
  target_02229808();
@@ -39,7 +44,7 @@ typedef s64 M2C_UNK64;
  target_02244b80();
  target_02244c28();
 M2C_UNK target_0209182c();
-M2C_UNK target_02091e44();
+M2C_UNK LoadBgCharDataE();
 extern M2C_UNK target_022516f4;
 extern M2C_UNK target_0225170c;
 extern M2C_UNK target_02251724;
@@ -63,7 +68,7 @@ void target_0223b99c();
 void target_0223b9f4();
 
 void ov030_0223b9f4_usa_m2c(M2C_UNK arg0) {
-    target_020954f0(M2C_FIELD(&target_02255794, M2C_UNK **, 4), (M2C_UNK *)0x05000000, 0x200);
+    CopyHalfwords(M2C_FIELD(&target_02255794, M2C_UNK **, 4), (M2C_UNK *)0x05000000, 0x200);
     target_02244c28(1, arg0);
 }
 
@@ -81,7 +86,7 @@ void ov030_0223b448_usa_m2c(void) {
 }
 
 void ov030_0223b99c_usa_m2c(M2C_UNK arg0) {
-    target_020954f0(M2C_FIELD(&target_02255794, M2C_UNK **, 4), M2C_FIELD(&target_02255794, M2C_UNK **, 8), 0x20);
+    CopyHalfwords(M2C_FIELD(&target_02255794, M2C_UNK **, 4), M2C_FIELD(&target_02255794, M2C_UNK **, 8), 0x20);
     target_02244c28(1, arg0);
 }
 
@@ -150,9 +155,9 @@ void ov030_0223b960_usa_m2c(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void ov030_0223b2c8_usa_m2c(void) {
-    target_02229e60(&target_022516f4, target_02091e44);
+    target_02229e60(&target_022516f4, LoadBgCharDataE);
     target_02229e60(&target_0225170c, target_0209182c);
-    target_02229e60(&target_02251724, target_02091c04);
+    target_02229e60(&target_02251724, LoadBgScreenDataD);
     M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
     M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
     *(u16 *)0x04000008 = (*(u16 *)0x04000008 & ~3) | 3;

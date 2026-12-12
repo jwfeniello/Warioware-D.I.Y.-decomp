@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsSendSlotComplete main_020188dc_usa_m2cvirtual
+#define ClampChannelLength target_02018934
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,14 +40,14 @@ struct MethodTable4 {
     virtual void reserved_3();
     virtual M2C_UNK invoke(...);
 };
-extern "C" void target_02018934(void *, u32);
+extern "C" void ClampChannelLength(void *, u32);
 
-extern "C" s32 main_020188dc_usa_m2cvirtual(void *arg0, s32 arg1, u8 arg2) {
+extern "C" s32 IsSendSlotComplete(void *arg0, s32 arg1, u8 arg2) {
     if (M2C_FIELD(arg0, u8 *, 0x20) != 0) {
         return 1;
     }
     if (arg2 != 0) {
-        target_02018934(arg0, (u32) arg1);
+        ClampChannelLength(arg0, (u32) arg1);
         return 0;
     }
     if ((((MethodTable4 *)(arg0))->invoke() == 0) && (arg1 == (M2C_FIELD(arg0, s32 *, 0x14) - 1))) {

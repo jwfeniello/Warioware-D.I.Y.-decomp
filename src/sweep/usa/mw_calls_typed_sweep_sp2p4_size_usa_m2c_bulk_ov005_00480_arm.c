@@ -1,4 +1,24 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshTransferRecordList ov005_021f43c0_usa_m2c_bulk_sweep_sp2p4_value_0_init_17_4_s
+#define SetTransferSelectionPreview target_02201e48
+#define SetTransferSlotEnabled target_0220185c
+#define CheckFlag20Condition target_02202898
+#define SelectTransferRecordIndex target_021f5b2c
+#define DecodeClampedDate target_021eff84
+#define RefreshTransferPanelEntrySprites target_02201b00
+#define OpenTransferRecordEntryPreview target_022021d4
+#define RequestTransferPreviewRefresh target_022022b0
+#define HideTransferPanelControls4 target_02202574
+#define SetTransferDigitEditCursor target_02202e78
+#define UpdateTransferNumberWidgets target_02202f1c
+#define GetTransferColumn0BBC target_021f0bbc
+#define GetTransferRecordSlotAtOffset target_021f5b68
+#define GetTransferRecordActionValue target_021f5cd0
+#define FindTransferRecordSlot target_02202ae0
+#define GetTransferRecordByte target_021f5c58
+#define GetTransferRecordData target_021f5bb4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,27 +57,27 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_021eff84();
-M2C_UNK target_0220185c();
-M2C_UNK target_02201b00();
-M2C_UNK target_02201e48();
-M2C_UNK target_022021d4();
-M2C_UNK target_022022b0();
-M2C_UNK target_02202574();
-M2C_UNK target_02202e78();
-M2C_UNK target_02202f1c();
+M2C_UNK DecodeClampedDate();
+M2C_UNK SetTransferSlotEnabled();
+M2C_UNK RefreshTransferPanelEntrySprites();
+M2C_UNK SetTransferSelectionPreview();
+M2C_UNK OpenTransferRecordEntryPreview();
+M2C_UNK RequestTransferPreviewRefresh();
+M2C_UNK HideTransferPanelControls4();
+M2C_UNK SetTransferDigitEditCursor();
+M2C_UNK UpdateTransferNumberWidgets();
 extern M2C_UNK target_020bfc00;
 extern s8 *target_021a2b90;
-s32 target_021f0bbc();
-s32 target_021f5b68();
-s32 target_021f5cd0();
-s32 target_02202898();
-s32 target_02202ae0();
-u8 target_021f5c58();
-void * target_021f5bb4();
-void target_021f5b2c();
+s32 GetTransferColumn0BBC();
+s32 GetTransferRecordSlotAtOffset();
+s32 GetTransferRecordActionValue();
+s32 CheckFlag20Condition();
+s32 FindTransferRecordSlot();
+u8 GetTransferRecordByte();
+void * GetTransferRecordData();
+void SelectTransferRecordIndex();
 
-void ov005_021f43c0_usa_m2c_bulk_sweep_sp2p4_value_0_init_17_4_s(void *arg0, s32 arg1) {
+void RefreshTransferRecordList(void *arg0, s32 arg1) {
     extern const Copy2 target_020bfc00_a902;
     s32 sp10;
     s32 spC;
@@ -78,32 +98,32 @@ void ov005_021f43c0_usa_m2c_bulk_sweep_sp2p4_value_0_init_17_4_s(void *arg0, s32
         var_r5 = 0;
         var_r6 = 0;
         if (arg1 < 0) {
-            target_021f5b2c(arg0, -1);
-            target_02202574(arg0);
+            SelectTransferRecordIndex(arg0, -1);
+            HideTransferPanelControls4(arg0);
             M2C_FIELD(arg0, s32 *, 0x255C) = 0;
             goto block_13;
         }
-        var_r4 = target_021f5b68(arg0, arg1);
+        var_r4 = GetTransferRecordSlotAtOffset(arg0, arg1);
         if (var_r4 < (s32) M2C_FIELD(target_021a2b90, s32 *, 0xF9C)) {
-            if (target_021f5c58(arg0, var_r4) == 1) {
+            if (GetTransferRecordByte(arg0, var_r4) == 1) {
                 var_r0 = 1;
             } else {
                 var_r0 = 0;
             }
             if (var_r0 != 0) {
-                target_021f5b2c(arg0, arg1);
-                target_02201b00(arg0, (arg1 * 0x170) + (s32) (arg0 + 0x14694), target_020bfc00_a902);
+                SelectTransferRecordIndex(arg0, arg1);
+                RefreshTransferPanelEntrySprites(arg0, (arg1 * 0x170) + (s32) (arg0 + 0x14694), target_020bfc00_a902);
                 if (M2C_FIELD(target_021a2b90, s32 *, 0xF64) == 1) {
                     sp10 = 0;
                     spC = 1;
                     sp8 = 1;
-                    target_021eff84(arg0, &sp10, &spC, &sp8, target_021f0bbc(arg0, var_r4));
+                    DecodeClampedDate(arg0, &sp10, &spC, &sp8, GetTransferColumn0BBC(arg0, var_r4));
                     if (sp10 != 0x7D0) {
                         var_r6 = 1;
-                        target_02202e78(arg0, (u8) spC, (u8) sp8);
+                        SetTransferDigitEditCursor(arg0, (u8) spC, (u8) sp8);
                     }
                 }
-                var_r5 = target_021f5cd0(arg0, var_r4);
+                var_r5 = GetTransferRecordActionValue(arg0, var_r4);
 block_13:
                 if ((s32) M2C_FIELD(target_021a2b90, s32 *, 0xF84) >= 0) {
                     var_r7 = 1;
@@ -115,40 +135,40 @@ block_13:
                 } else {
                     var_r9 = 0;
                 }
-                if (target_02202898(arg0) == 0) {
+                if (CheckFlag20Condition(arg0) == 0) {
                     var_r3 = 1;
                 } else {
                     var_r3 = 0;
                 }
-                target_0220185c(arg0, 0x10, var_r9, var_r3);
+                SetTransferSlotEnabled(arg0, 0x10, var_r9, var_r3);
                 if ((M2C_FIELD(target_021a2b90, s32 *, 0xF64) == 1) && (var_r7 != 0)) {
                     var_r9_2 = 1;
                 } else {
                     var_r9_2 = 0;
                 }
-                if (target_02202898(arg0) == 0) {
+                if (CheckFlag20Condition(arg0) == 0) {
                     var_r3_2 = 1;
                 } else {
                     var_r3_2 = 0;
                 }
-                target_0220185c(arg0, 0x11, var_r9_2, var_r3_2);
+                SetTransferSlotEnabled(arg0, 0x11, var_r9_2, var_r3_2);
                 M2C_FIELD(arg0, s32 *, 0x25CC) = 0;
                 M2C_FIELD(arg0, s8 *, 0x25AB) = 0;
-                target_022022b0(arg0);
+                RequestTransferPreviewRefresh(arg0);
                 sp4 = 0;
-                if ((var_r5 != 0) && (var_r4 >= 0) && (target_02202ae0(arg0, 0, target_021f5bb4(arg0, var_r4), &sp4) != 0)) {
-                    target_02201e48(arg0, 0, 1, 0);
-                    target_022021d4(arg0, 0, sp4, 4);
+                if ((var_r5 != 0) && (var_r4 >= 0) && (FindTransferRecordSlot(arg0, 0, GetTransferRecordData(arg0, var_r4), &sp4) != 0)) {
+                    SetTransferSelectionPreview(arg0, 0, 1, 0);
+                    OpenTransferRecordEntryPreview(arg0, 0, sp4, 4);
                 } else {
                     if (var_r7 != 0) {
-                        target_02201e48(arg0, 0, 1, 0);
+                        SetTransferSelectionPreview(arg0, 0, 1, 0);
                     }
-                    target_02201e48(arg0, var_r7, 0, 3);
+                    SetTransferSelectionPreview(arg0, var_r7, 0, 3);
                 }
                 if ((M2C_FIELD(target_021a2b90, s32 *, 0xF64) == 1) && (var_r7 != 0) && (var_r6 != 0)) {
                     return;
                 }
-                target_02202f1c(arg0, 0);
+                UpdateTransferNumberWidgets(arg0, 0);
             }
         }
     }

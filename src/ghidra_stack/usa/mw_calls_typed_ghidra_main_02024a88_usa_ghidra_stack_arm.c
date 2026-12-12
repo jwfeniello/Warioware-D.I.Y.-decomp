@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SendPacketAndRecordResult main_02024a88_usa_ghidra_stack
+#define NetworkSendPacket target_02024a1c
+#define MemClearWrapper target_02020b8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,22 +61,22 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_02024a1c();
+extern s32 NetworkSendPacket();
 extern s32 target_022456c8();
-extern void target_02020b8c();
+extern void MemClearWrapper();
 
-int main_02024a88_usa_ghidra_stack(undefined *arg0,undefined *arg1,undefined *arg2)
+int SendPacketAndRecordResult(undefined *arg0,undefined *arg1,undefined *arg2)
 
 {
   int iVar1;
   
   if (*arg0 == '\0') {
-    target_02020b8c(0x1804);
+    MemClearWrapper(0x1804);
   }
   if (arg2 == (undefined *)0x0 || arg1 == (undefined *)0x0) {
     return 0;
   }
-  iVar1 = target_02024a1c(arg0,arg2);
+  iVar1 = NetworkSendPacket(arg0,arg2);
   if (iVar1 == 0) {
     return 0;
   }

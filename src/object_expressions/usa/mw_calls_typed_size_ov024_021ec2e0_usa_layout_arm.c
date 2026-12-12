@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadScenePanelTiles ov024_021ec2e0_usa_layout
+#define LoadTileResourceAt target_02008fac
+#define LoadSceneBackgroundCharData target_02008a28
+#define SetControlVisibility target_0200ea20
+#define SetScenePanelVisibility target_021ef674
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,16 +37,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_02008a28();
-M2C_UNK target_02008fac();
-M2C_UNK target_0200ea20();
-M2C_UNK target_021ef674();
+M2C_UNK LoadSceneBackgroundCharData();
+M2C_UNK LoadTileResourceAt();
+M2C_UNK SetControlVisibility();
+M2C_UNK SetScenePanelVisibility();
 extern M2C_UNK target_020c94f4;
 extern M2C_UNK target_021a0ae4;
 extern M2C_UNK target_021a0b34;
 extern M2C_UNK target_021f04a8;
 
-void ov024_021ec2e0_usa_layout(void *arg0) {
+void LoadScenePanelTiles(void *arg0) {
     struct ObjectFields {
         u8 reserved_0[280412];
         s32 field_4475c;
@@ -55,38 +62,38 @@ void ov024_021ec2e0_usa_layout(void *arg0) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) & ~4);
     M2C_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x138) & ~4);
     do {
-        target_0200ea20((void *) ((var_r4 * 0x170) + (arg0 + 0x42D68)), 0);
+        SetControlVisibility((void *) ((var_r4 * 0x170) + (arg0 + 0x42D68)), 0);
         var_r4 += 1;
     } while (var_r4 < 3);
-    target_0200ea20(arg0 + 0x431B8, 0);
-    target_02008a28(0x15, M2C_FIELD(&target_021f04a8, M2C_UNK **, 0x58), 0, 1);
+    SetControlVisibility(arg0 + 0x431B8, 0);
+    LoadSceneBackgroundCharData(0x15, M2C_FIELD(&target_021f04a8, M2C_UNK **, 0x58), 0, 1);
     temp_r0 = ((struct ObjectFields *)arg0)->field_4475c;
     switch (temp_r0) {
     case 0:
-        target_02008fac(&target_021a0ae4, 0, arg0 + 0x42A5C);
+        LoadTileResourceAt(&target_021a0ae4, 0, arg0 + 0x42A5C);
         break;
     case 1:
-        target_02008fac(&target_021a0ae4, 0, arg0 + 0x42BB0);
+        LoadTileResourceAt(&target_021a0ae4, 0, arg0 + 0x42BB0);
         break;
     default:
-        target_02008fac(&target_021a0ae4, 0, arg0 + 0x42C78);
+        LoadTileResourceAt(&target_021a0ae4, 0, arg0 + 0x42C78);
         break;
     }
-    target_02008a28(0x25, M2C_FIELD(&target_021f04a8, M2C_UNK **, 0xB8), 0, 1);
+    LoadSceneBackgroundCharData(0x25, M2C_FIELD(&target_021f04a8, M2C_UNK **, 0xB8), 0, 1);
     temp_r0_2 = ((struct ObjectFields *)arg0)->field_4475c;
     switch (temp_r0_2) {
     case 0:
-        target_02008fac(&target_021a0b34, 0, arg0 + 0x42AFC);
+        LoadTileResourceAt(&target_021a0b34, 0, arg0 + 0x42AFC);
         break;
     case 1:
-        target_02008fac(&target_021a0b34, 0, arg0 + 0x42BD8);
+        LoadTileResourceAt(&target_021a0b34, 0, arg0 + 0x42BD8);
         break;
     default:
-        target_02008fac(&target_021a0b34, 0, arg0 + 0x42CA0);
+        LoadTileResourceAt(&target_021a0b34, 0, arg0 + 0x42CA0);
         break;
     }
     ((struct ObjectFields *)arg0)->field_44760 = -1;
     ((struct ObjectFields *)arg0)->field_44764 = -1;
-    target_021ef674(arg0, 0);
+    SetScenePanelVisibility(arg0, 0);
 }
 

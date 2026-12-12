@@ -1,24 +1,43 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleRecordListTouchMotion ov011_021e0b74_usa_Function
+#define SetAnimationIfChanged target_0200aa6c
+#define LinearInterpolate target_0200c4b8
+#define PlaySoundEffect target_02005ba4
+#define GetTouchPosition target_020059b4
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetTargetMotionMode target_021e1a54
+#define UpdateSceneMotionPattern target_021e1c88
+#define ProcessSceneDataTable target_021e1fd0
+#define PositionSceneMotionSprites target_021e13f0
+#define GetInputStateByte810 target_020059d8
+#define SetControlVisibility target_0200ea20
+#define SetRecordSpriteAnimation target_021e16f4
+#define SetSceneCenteringVelocity target_021e1f7c
+#define SpawnTargetBurstParticles target_021e20c4
+#define QueueSceneMotionEvent target_021e18b0
+#define SpawnSceneMotionEffect target_021e17ac
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
 extern u8 target_020c97d8[];
-void target_0200aa6c(u8 *, int);
-void target_0200aa2c(u8 *, int);
-int target_0200c4b8(int, int, int, int, int);
-void target_021e1a54(u8 *, int);
-void target_021e1c88(u8 *, int);
-void target_021e1fd0(u8 *, int);
-void target_021e13f0(u8 *, int, int, int);
-int target_020059d8(void *);
-u16 *target_020059b4(void *);
-void target_02005ba4(u8 *, int);
-void target_0200ea20(u8 *);
-void target_021e16f4(u8 *);
-void target_021e1f7c(u8 *, int);
-void target_021e20c4(u8 *, short, short, int);
-void target_021e18b0(u8 *, int, int);
-void target_021e17ac(u8 *, int, int, int);
+void SetAnimationIfChanged(u8 *, int);
+void SetSpriteAnimationIndex(u8 *, int);
+int LinearInterpolate(int, int, int, int, int);
+void SetTargetMotionMode(u8 *, int);
+void UpdateSceneMotionPattern(u8 *, int);
+void ProcessSceneDataTable(u8 *, int);
+void PositionSceneMotionSprites(u8 *, int, int, int);
+int GetInputStateByte810(void *);
+u16 *GetTouchPosition(void *);
+void PlaySoundEffect(u8 *, int);
+void SetControlVisibility(u8 *);
+void SetRecordSpriteAnimation(u8 *);
+void SetSceneCenteringVelocity(u8 *, int);
+void SpawnTargetBurstParticles(u8 *, short, short, int);
+void QueueSceneMotionEvent(u8 *, int, int);
+void SpawnSceneMotionEffect(u8 *, int, int, int);
 }
 
 struct Entry {
@@ -55,16 +74,16 @@ struct Scene {
 };
 #define OBJ(n) ((u8 *)&S->objs[n])
 
-extern "C" void ov011_021e0b74_usa_Function(Scene *S, int i) {
+extern "C" void HandleRecordListTouchMotion(Scene *S, int i) {
     u8 *s = (u8 *)S;
     Entry *e = &S->ent[i];
     e->f10++;
     if (e->f50) {
         if (e->kind == 6 && e->t < e->f3c - 0x3c) {
             if (e->f10 % 100 < 30)
-                target_0200aa6c(OBJ(i) + 0xc8, 0x2e);
+                SetAnimationIfChanged(OBJ(i) + 0xc8, 0x2e);
             else
-                target_0200aa6c(OBJ(i) + 0xc8, 0x2f);
+                SetAnimationIfChanged(OBJ(i) + 0xc8, 0x2f);
         }
         if (e->state == 2 && e->t < e->f3c - 0x3c) {
             e->f14 += 0x400;
@@ -92,15 +111,15 @@ extern "C" void ov011_021e0b74_usa_Function(Scene *S, int i) {
     case 1: {
         int v = ++e->t;
         if (v <= e->f34) {
-            e->x = target_0200c4b8(v, 0, e->f34, e->f1c, e->f24);
-            e->y = target_0200c4b8(e->t, 0, e->f34, e->f20, e->f28);
+            e->x = LinearInterpolate(v, 0, e->f34, e->f1c, e->f24);
+            e->y = LinearInterpolate(e->t, 0, e->f34, e->f20, e->f28);
         } else {
             e->x = e->f24;
             e->y = e->f28;
             e->state = 2;
             e->t = 0;
             if (S->mode == 1)
-                target_021e1a54(s, i);
+                SetTargetMotionMode(s, i);
         }
         break;
     }
@@ -108,16 +127,16 @@ extern "C" void ov011_021e0b74_usa_Function(Scene *S, int i) {
         if (e->f50) {
             int v = ++e->t;
             if (v >= e->f3c - 0x3c)
-                target_0200aa6c(OBJ(i) + 0xc8, (short)(e->kind + 0x30));
+                SetAnimationIfChanged(OBJ(i) + 0xc8, (short)(e->kind + 0x30));
             if (e->t >= e->f3c) {
                 e->state = 3;
                 e->t = 0;
             }
             if (S->mode == 1)
-                target_021e1c88(s, i);
+                UpdateSceneMotionPattern(s, i);
         } else {
             if (S->mode == 1)
-                target_021e1fd0(s, i);
+                ProcessSceneDataTable(s, i);
         }
         break;
     case 3:
@@ -126,17 +145,17 @@ extern "C" void ov011_021e0b74_usa_Function(Scene *S, int i) {
             if (v > e->f38)
                 e->t = e->f38;
             if (e->t <= e->f38) {
-                e->x = target_0200c4b8(e->t, 0, e->f38, e->f24, e->f2c);
-                e->y = target_0200c4b8(e->t, 0, e->f38, e->f28, e->f30);
+                e->x = LinearInterpolate(e->t, 0, e->f38, e->f24, e->f2c);
+                e->y = LinearInterpolate(e->t, 0, e->f38, e->f28, e->f30);
             }
         } else {
-            target_0200aa6c(OBJ(i + 6) + 0xc8, (short)(e->kind % 5 + 0x3d));
+            SetAnimationIfChanged(OBJ(i + 6) + 0xc8, (short)(e->kind % 5 + 0x3d));
         }
         break;
     }
 
-    target_021e13f0(s, i, e->x, (short)e->y);
-    if (!target_020059d8(target_020c97d8))
+    PositionSceneMotionSprites(s, i, e->x, (short)e->y);
+    if (!GetInputStateByte810(target_020c97d8))
         return;
     if (S->f14958 > 0xd2000)
         return;
@@ -144,8 +163,8 @@ extern "C" void ov011_021e0b74_usa_Function(Scene *S, int i) {
         return;
     int hx, hy, tx;
     u8 *o;
-    tx = *target_020059b4(target_020c97d8);
-    int ty = target_020059b4(target_020c97d8)[1];
+    tx = *GetTouchPosition(target_020c97d8);
+    int ty = GetTouchPosition(target_020c97d8)[1];
     o = OBJ(i);
     short py = S->objs[i].y, px = S->objs[i].x;
     hx = (short)(px + ((Obj *)o)->ox);
@@ -197,7 +216,7 @@ extern "C" void ov011_021e0b74_usa_Function(Scene *S, int i) {
         if (dx > 56 || dx < -56 || dy > 24 || dy < -32)
             return;
         if (miss) {
-            target_02005ba4(S->snd, 0x142);
+            PlaySoundEffect(S->snd, 0x142);
             return;
         }
         break;
@@ -208,8 +227,8 @@ extern "C" void ov011_021e0b74_usa_Function(Scene *S, int i) {
         return;
     if (--S->ent[i].f50 <= 0) {
         S->ent[i].f50 = 0;
-        target_0200ea20(o);
-        target_0200aa2c(OBJ(i + 6) + 0xc8, (short)(S->ent[i].kind % 5 + 0x38));
+        SetControlVisibility(o);
+        SetSpriteAnimationIndex(OBJ(i + 6) + 0xc8, (short)(S->ent[i].kind % 5 + 0x38));
         Obj *q = &S->objs[i + 12];
         q->alpha = 7;
         int old = S->count;
@@ -217,7 +236,7 @@ extern "C" void ov011_021e0b74_usa_Function(Scene *S, int i) {
         S->total++;
         if (S->count > 999)
             S->count = 999;
-        target_021e16f4(s);
+        SetRecordSpriteAnimation(s);
         if (S->count / 10 != old / 10) {
             S->f15094 = S->f15090 + 1;
             S->f15098 = 0;
@@ -229,17 +248,17 @@ extern "C" void ov011_021e0b74_usa_Function(Scene *S, int i) {
                 S->f1509c = 13;
         }
         if (S->mode == 1)
-            target_021e1f7c(s, i);
-        target_021e20c4(s, hx, hy, S->ent[i].kind);
+            SetSceneCenteringVelocity(s, i);
+        SpawnTargetBurstParticles(s, hx, hy, S->ent[i].kind);
         if ((unsigned)(S->ent[i].kind - 5) <= 1)
-            target_021e18b0(s, S->objs[i].x,
+            QueueSceneMotionEvent(s, S->objs[i].x,
                             S->objs[i].y);
         else
-            target_021e17ac(s, S->objs[i].x,
+            SpawnSceneMotionEffect(s, S->objs[i].x,
                             S->objs[i].y, 0);
     } else if (S->ent[i].kind == 5) {
-        target_02005ba4(S->snd, 0x13f);
+        PlaySoundEffect(S->snd, 0x13f);
     } else if (S->ent[i].kind == 6) {
-        target_02005ba4(S->snd, 0x141);
+        PlaySoundEffect(S->snd, 0x141);
     }
 }

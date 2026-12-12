@@ -1,3 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateMicrogameSceneSprites ov021_021ea394_usa_Function
+#define LoadTileResourceAt target_02008fac
+#define LoadScenePaletteData target_02007bac
+#define LoadSceneBackgroundCharData target_02008a28
+#define SetControlVisibility target_0200ea20
+#define SetWidgetSpritePriority target_0200a90c
+#define _s32_div_f target_020b3f68
+#define SetSpritePosition_021e9458 target_021e9458
+#define GetSpriteShapeSizeIndex target_02007eb0
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -5,14 +16,14 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-int target_020b3f68(int num, int den);
-void target_0200ea20(void *obj, int on);
-void target_0200a90c(void *anim);
-void target_021e9458(void *obj, int x, int y);
-int target_02007eb0(int id);
-void target_02007bac(void *entry, u32 res, int a, int b, int c);
-void target_02008a28(int id, u32 res, int a, int b);
-void target_02008fac(void *ctx, int a, void *data);
+int _s32_div_f(int num, int den);
+void SetControlVisibility(void *obj, int on);
+void SetWidgetSpritePriority(void *anim);
+void SetSpritePosition_021e9458(void *obj, int x, int y);
+int GetSpriteShapeSizeIndex(int id);
+void LoadScenePaletteData(void *entry, u32 res, int a, int b, int c);
+void LoadSceneBackgroundCharData(int id, u32 res, int a, int b);
+void LoadTileResourceAt(void *ctx, int a, void *data);
 
 extern s32 target_020c0b70;
 struct G94 { u8 p0[0x10]; u32 f10; u8 p1[0x138 - 0x14]; u32 f138; };
@@ -47,17 +58,17 @@ struct Self {
 };
 #define FX(a, b) ((a) * (b) / 4096)
 #define G32(off) (*(u32 *)(target_020c94f4 + (off)))
-#define ENTRY(id) (target_021a0a6c + target_02007eb0(id) * 0xc)
+#define ENTRY(id) (target_021a0a6c + GetSpriteShapeSizeIndex(id) * 0xc)
 #define RAW(off) ((u8 *)o + (off))
 
 #pragma always_inline on
 static inline void SetPos(Obj *p, s16 x, s16 y) { p->x = x; p->y = y; }
-static inline void StartAnim(Obj *p) { target_0200a90c(&p->anim); }
+static inline void StartAnim(Obj *p) { SetWidgetSpritePriority(&p->anim); }
 
-extern "C" void ov021_021ea394_usa_Function(Self *o, s32 t)
+extern "C" void UpdateMicrogameSceneSprites(Self *o, s32 t)
 {
     s32 f = t >> 12;
-    s32 q = target_020b3f68(target_020c0b70 << 12, 0x78);
+    s32 q = _s32_div_f(target_020c0b70 << 12, 0x78);
     s32 i;
 
     if (f > 0x18) {
@@ -87,7 +98,7 @@ extern "C" void ov021_021ea394_usa_Function(Self *o, s32 t)
     for (i = 0; i < 7; i++) {
         Obj *p;
         if (f > 0x48) {
-            target_0200ea20(&o->d[i], 0);
+            SetControlVisibility(&o->d[i], 0);
             continue;
         }
         if (f < o->recs[i].n)
@@ -96,34 +107,34 @@ extern "C" void ov021_021ea394_usa_Function(Self *o, s32 t)
         o->recs[i].x += FX(q, o->recs[i].dx);
         o->recs[i].y += FX(q, o->recs[i].dy);
         o->recs[i].c += FX(q, o->recs[i].d);
-        target_021e9458(p, (s16)(o->recs[i].x >> 12), (s16)(o->recs[i].y >> 12));
+        SetSpritePosition_021e9458(p, (s16)(o->recs[i].x >> 12), (s16)(o->recs[i].y >> 12));
         {
             s32 c = o->recs[i].c;
             p->anim.d4 = c;
             p->anim.d8 = c;
         }
-        target_0200a90c(&p->anim);
+        SetWidgetSpritePriority(&p->anim);
         if (o->recs[i].c > 0x2200)
-            target_0200ea20(p, 0);
+            SetControlVisibility(p, 0);
     }
 
     if (f < 0x2e || f > 0x36) {
-        target_02007bac(ENTRY(0x14), target_021ed694[0x1c / 4], 0, 0, 0x40);
-        target_02007bac(ENTRY(0x24), target_021ed694[0x5c / 4], 0, 0, 0x40);
-        target_02008a28(0x16, target_021ed694[0xdc / 4], 0, 1);
-        target_02008fac(target_021a0af8, 0, RAW(0x42534));
-        target_02008a28(0x26, target_021ed694[0x2c / 4], 0, 1);
-        target_02008fac(target_021a0b48, 0, RAW(0x42584));
+        LoadScenePaletteData(ENTRY(0x14), target_021ed694[0x1c / 4], 0, 0, 0x40);
+        LoadScenePaletteData(ENTRY(0x24), target_021ed694[0x5c / 4], 0, 0, 0x40);
+        LoadSceneBackgroundCharData(0x16, target_021ed694[0xdc / 4], 0, 1);
+        LoadTileResourceAt(target_021a0af8, 0, RAW(0x42534));
+        LoadSceneBackgroundCharData(0x26, target_021ed694[0x2c / 4], 0, 1);
+        LoadTileResourceAt(target_021a0b48, 0, RAW(0x42584));
     } else {
         s32 k = (f - 0x2e) / 2;
         if (k > 3)
             k = 3;
-        target_02007bac(ENTRY(0x14), target_021ed740[k], 0, 0, 0x40);
-        target_02007bac(ENTRY(0x24), target_021ed750[k], 0, 0, 0x40);
-        target_02008a28(0x16, target_021ed700[k], 0, 1);
-        target_02008fac(target_021a0af8, 0, RAW(0x425d4) + k * 0x14);
-        target_02008a28(0x26, target_021ed710[k], 0, 1);
-        target_02008fac(target_021a0b48, 0, RAW(0x42624) + k * 0x14);
+        LoadScenePaletteData(ENTRY(0x14), target_021ed740[k], 0, 0, 0x40);
+        LoadScenePaletteData(ENTRY(0x24), target_021ed750[k], 0, 0, 0x40);
+        LoadSceneBackgroundCharData(0x16, target_021ed700[k], 0, 1);
+        LoadTileResourceAt(target_021a0af8, 0, RAW(0x425d4) + k * 0x14);
+        LoadSceneBackgroundCharData(0x26, target_021ed710[k], 0, 1);
+        LoadTileResourceAt(target_021a0b48, 0, RAW(0x42624) + k * 0x14);
     }
 
     if (f > 0x5c && o->idx != 0) {
@@ -132,7 +143,7 @@ extern "C" void ov021_021ea394_usa_Function(Self *o, s32 t)
         k = 4 - (f - 0x5c) / 2;
         if (k < 1)
             k = 1;
-        target_02008fac(target_021a0ae4, 0, RAW(0x42764) + k * 0x14);
+        LoadTileResourceAt(target_021a0ae4, 0, RAW(0x42764) + k * 0x14);
         target_021a0ad0[0x24] = 1;
     } else if (f > 5) {
         s32 k;
@@ -140,16 +151,16 @@ extern "C" void ov021_021ea394_usa_Function(Self *o, s32 t)
         k = f - 6;
         if (k > 5)
             k = 5;
-        target_02008fac(target_021a0ae4, 0, RAW(0x42764) + k * 0x14);
+        LoadTileResourceAt(target_021a0ae4, 0, RAW(0x42764) + k * 0x14);
         target_021a0ad0[0x24] = 1;
     }
 
     target_020c94f4.f138 |= 2;
     if (f > 4)
-        target_02008fac(target_021a0b34, 0, RAW(0x4287c));
+        LoadTileResourceAt(target_021a0b34, 0, RAW(0x4287c));
     else if (f > 2)
-        target_02008fac(target_021a0b34, 0, RAW(0x42868));
+        LoadTileResourceAt(target_021a0b34, 0, RAW(0x42868));
     else
-        target_02008fac(target_021a0b34, 0, RAW(0x42854));
+        LoadTileResourceAt(target_021a0b34, 0, RAW(0x42854));
     target_021a0ad0[0x74] = 1;
 }

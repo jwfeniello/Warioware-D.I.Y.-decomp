@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenCreationTextEditor ov008_021e1cc4_usa_typed_bounded
+#define EnableButtonAndRefresh target_0200e47c
+#define OpenTextInputEditor target_0203b350
+#define OpenTextEditorMode target_021e1a78
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,18 +52,18 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern u8 target_021cad24[];
-extern void target_0200e47c();
-extern void target_0203b350();
-extern void target_021e1a78();
+extern void EnableButtonAndRefresh();
+extern void OpenTextInputEditor();
+extern void OpenTextEditorMode();
 
-void  ov008_021e1cc4_usa_typed_bounded(int a1)
+void  OpenCreationTextEditor(int a1)
 {
   void *v2; 
 
-  target_021e1a78((void *)a1);
+  OpenTextEditorMode((void *)a1);
   v2 = (void *)((*(u32 *)(target_021cad24 + 0xb2c)) + 28);
   *(u8 *)((*(u32 *)(target_021cad24 + 0xb2c)) + 52) = 0;
-  target_0203b350((void *)(a1 + 195408), v2);
-  target_0200e47c((void *)(a1 + 239488));
+  OpenTextInputEditor((void *)(a1 + 195408), v2);
+  EnableButtonAndRefresh((void *)(a1 + 239488));
 }
 

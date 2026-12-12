@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define QueueChannelEventRecord main_0201bd80_usa_m2c_sweep_sp2p4_frame_18_s
+#define EnqueueChannelPacketRecord main_0201bde8_usa_m2c_sweep_sp2p4_frame_16_s
+#define QueueChannelCommandRecord main_0201be58_usa_m2c_sweep_sp2p4_frame_18_s
+#define ContainsMessage target_0201b97c
+#define EnqueueChannelRecord target_0201b9c4
+#define ClearChannelRecord target_0201b554
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,11 +33,11 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern s32 target_0201b97c();
-extern s32 target_0201b9c4();
-void target_0201b554();
+extern s32 ContainsMessage();
+extern s32 EnqueueChannelRecord();
+void ClearChannelRecord();
 
-void main_0201bd80_usa_m2c_sweep_sp2p4_frame_18_s(s32 *arg0, void *arg1) {
+void QueueChannelEventRecord(s32 *arg0, void *arg1) {
     struct {
         u8 sp0;
         u8 pad_1[3];
@@ -46,18 +54,18 @@ void main_0201bd80_usa_m2c_sweep_sp2p4_frame_18_s(s32 *arg0, void *arg1) {
 
 
 
-    target_0201b554(arg0, (s32) &frame.sp0);
+    ClearChannelRecord(arg0, (s32) &frame.sp0);
     frame.sp0 = 8;
     frame.sp10 = (s8) M2C_FIELD(arg1, s32 *, 0x2C);
     frame.sp4 = M2C_FIELD(arg1, s32 *, 0x30);
     frame.sp8 = (s8) M2C_FIELD(arg1, s32 *, 0x28);
     frame.spC = M2C_FIELD(arg1, s32 *, 0x14);
-    if (target_0201b97c(arg0, &frame.sp0) == 0) {
-        target_0201b9c4((s32) arg0, &frame.sp0);
+    if (ContainsMessage(arg0, &frame.sp0) == 0) {
+        EnqueueChannelRecord((s32) arg0, &frame.sp0);
     }
 }
 
-void main_0201bde8_usa_m2c_sweep_sp2p4_frame_16_s(s32 *arg0, void *arg1) {
+void EnqueueChannelPacketRecord(s32 *arg0, void *arg1) {
     struct {
         u8 sp0;
         u8 pad_1[3];
@@ -76,19 +84,19 @@ void main_0201bde8_usa_m2c_sweep_sp2p4_frame_16_s(s32 *arg0, void *arg1) {
 
 
 
-    target_0201b554(arg0, (s32) &frame.sp0);
+    ClearChannelRecord(arg0, (s32) &frame.sp0);
     frame.sp0 = 9;
     frame.sp10 = (s8) M2C_FIELD(arg1, s32 *, 0x2C);
     frame.sp4 = M2C_FIELD(arg1, s32 *, 0x30);
     frame.sp8 = M2C_FIELD(arg1, s32 *, 0x18);
     frame.spC = (s8) M2C_FIELD(arg1, s32 *, 0x28);
-    if (target_0201b97c(arg0, &frame.sp0) == 0) {
+    if (ContainsMessage(arg0, &frame.sp0) == 0) {
         frame.sp14 = 0x1E;
-        target_0201b9c4((s32) arg0, &frame.sp0);
+        EnqueueChannelRecord((s32) arg0, &frame.sp0);
     }
 }
 
-void main_0201be58_usa_m2c_sweep_sp2p4_frame_18_s(s32 *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void QueueChannelCommandRecord(s32 *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4) {
     struct {
         u8 sp0;
         u8 pad_1[3];
@@ -105,14 +113,14 @@ void main_0201be58_usa_m2c_sweep_sp2p4_frame_18_s(s32 *arg0, u8 arg1, s32 arg2, 
 
 
 
-    target_0201b554(arg0, (s32) &frame.sp0);
+    ClearChannelRecord(arg0, (s32) &frame.sp0);
     frame.sp0 = 0xA;
     frame.sp10 = arg1;
     frame.sp4 = arg2;
     frame.sp8 = arg3;
     frame.spC = (s8) arg4;
-    if (target_0201b97c(arg0, &frame.sp0) == 0) {
-        target_0201b9c4((s32) arg0, &frame.sp0);
+    if (ContainsMessage(arg0, &frame.sp0) == 0) {
+        EnqueueChannelRecord((s32) arg0, &frame.sp0);
     }
 }
 

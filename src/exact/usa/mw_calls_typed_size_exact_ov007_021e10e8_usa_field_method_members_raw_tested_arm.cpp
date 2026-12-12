@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleRecordLayoutTouch ov007_021e10e8_usa_field_method_members_raw
+#define GetTouchPosition target_020059b4
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -9,11 +14,11 @@ struct Slot { s16 y; u8 pad[62]; };
 struct SlotTable { u32 header; Slot slots[1]; };
 
 extern "C" {
-Touch *target_020059b4(u8 *tbl);
+Touch *GetTouchPosition(u8 *tbl);
 extern u8 target_020c97d8[];
 extern SlotTable target_021e5f00;
 extern Slot target_021e5f04[];
-void target_0200ea20(void *obj, s32 on);
+void SetControlVisibility(void *obj, s32 on);
 }
 
 struct Layout {
@@ -51,10 +56,10 @@ struct Layout {
     s32 lastScroll;   // 0x19044
 };
 
-extern "C" void ov007_021e10e8_usa_field_method_members_raw(Layout *o)
+extern "C" void HandleRecordLayoutTouch(Layout *o)
 {
-    s32 tx = target_020059b4(target_020c97d8)->x;
-    s32 ty = target_020059b4(target_020c97d8)->y;
+    s32 tx = GetTouchPosition(target_020c97d8)->x;
+    s32 ty = GetTouchPosition(target_020c97d8)->y;
     s32 x = o->originX + (tx - o->touchX0);
     s32 y = o->originY + (ty - o->touchY0);
     s16 sx = x;
@@ -83,9 +88,9 @@ extern "C" void ov007_021e10e8_usa_field_method_members_raw(Layout *o)
         }
     }
     if (o->picked != -1)
-        target_0200ea20(o->marker, 1);
+        SetControlVisibility(o->marker, 1);
     else
-        target_0200ea20(o->marker, 0);
+        SetControlVisibility(o->marker, 0);
 
     if (o->target == o->scroll && o->count >= 6) {
         if (ty < 0x50) {

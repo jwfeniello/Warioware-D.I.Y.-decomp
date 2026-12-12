@@ -1,4 +1,8 @@
-﻿typedef unsigned char u8;
+﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OS_GetTick target_02094654
+#define SendReservationCommand target_0221ea94
+/* NAMES END */
+typedef unsigned char u8;
 typedef unsigned long long u64;
 
 #define I32(p, o) (*(int *)((u8 *)(p) + (o)))
@@ -6,7 +10,7 @@ typedef unsigned long long u64;
 
 extern "C" {
 u8 *target_02221b20(void);
-u64 target_02094654(void);
+u64 OS_GetTick(void);
 int target_02218530(void);
 int target_02245634(int, int);
 int target_0224544c(int);
@@ -14,7 +18,7 @@ int target_0205dcb0(int, int, int *);
 int target_0205db20(int, int, int *);
 int target_02216d20(const char *, char *, char *, int);
 long target_020acf44(const char *, char **, int);
-int target_0221ea94(int, int);
+int SendReservationCommand(int, int);
 extern char target_0225085c[];
 extern char target_02250854[];
 extern char target_02250858[];
@@ -53,7 +57,7 @@ extern "C" int ov030_0221ec50_usa_Function(int flag, int keep, int wanted) {
         if (looped && start == target_02221b20()[0x1a5]) {
             I32(target_02221b20(), 0x1c8) = 3000;
             u8 *g = target_02221b20();
-            U64(g, 0x1cc) = target_02094654();
+            U64(g, 0x1cc) = OS_GetTick();
             I32(target_02221b20(), 0x1bc) = 0;
             return 0;
         }
@@ -97,6 +101,6 @@ extern "C" int ov030_0221ec50_usa_Function(int flag, int keep, int wanted) {
             continue;
         if (handle == wanted)
             flag = 1;
-        return target_0221ea94(handle, flag);
+        return SendReservationCommand(handle, flag);
     }
 }

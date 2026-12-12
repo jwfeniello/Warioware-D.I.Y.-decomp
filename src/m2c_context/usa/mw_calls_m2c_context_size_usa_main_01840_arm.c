@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetDefaultTextPosition main_02042454_usa_context
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,7 +23,7 @@ typedef s64 M2C_UNK64;
 
 
 
-void main_02042454_usa_context(void *arg0, s32 arg1) {
+void SetDefaultTextPosition(void *arg0, s32 arg1) {
     if (arg1 != 0) {
         M2C_FIELD(arg1, s16 *, 0x14) = 0x34;
         M2C_FIELD(arg1, s16 *, 0x16) = 0xC;

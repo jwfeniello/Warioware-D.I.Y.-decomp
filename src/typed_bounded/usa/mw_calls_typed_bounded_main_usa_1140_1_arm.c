@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OperatorDelete_02092d24 target_02092d24
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,10 +48,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02092d24();
+extern int OperatorDelete_02092d24();
 
 int  main_02092ce4_usa_typed_bounded(int a1, int a2, int a3)
 {
-  return target_02092d24((void *)a1, 0x7FFFFFFF, a2, a3);
+  return OperatorDelete_02092d24((void *)a1, 0x7FFFFFFF, a2, a3);
 }
 

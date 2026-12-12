@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetIrqDisableBit target_02094b80
+#define DisableIrq target_02094b6c
+#define OS_InitTick target_02094564
+#define OS_InitAlarm target_02094790
+#define ClearWords0And8 target_020947e0
+#define GetGlobalU16_021d49b4 target_020945dc
+#define GetGlobalU16_021d49c4 target_020947d0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,50 +29,50 @@ typedef s64 M2C_UNK64;
 
  target_02085a54();
  target_020870dc();
- target_02094564();
- target_02094790();
- target_020947e0();
- target_02094b80();
-extern s32 target_020945dc();
-extern s32 target_020947d0();
-extern s32 target_02094b6c();
+ OS_InitTick();
+ OS_InitAlarm();
+ ClearWords0And8();
+ SetIrqDisableBit();
+extern s32 GetGlobalU16_021d49b4();
+extern s32 GetGlobalU16_021d49c4();
+extern s32 DisableIrq();
 extern s32 target_021cf50c;
 
 s32 main_02084c08_usa_context(void) {
     s32 temp_r0;
 
-    temp_r0 = target_02094b6c();
+    temp_r0 = DisableIrq();
     if (target_021cf50c == 0) {
-        target_02094b80(temp_r0);
+        SetIrqDisableBit(temp_r0);
         return 1;
     }
     if (M2C_FIELD(target_021cf50c, s32 *, 0x2260) != 1) {
-        target_02094b80(temp_r0);
+        SetIrqDisableBit(temp_r0);
         return 1;
     }
     target_021cf50c = 0;
-    target_02094b80(temp_r0);
+    SetIrqDisableBit(temp_r0);
     return 0;
 }
 
 s32 main_02084af0_usa_context(s32 arg0, u32 arg1) {
     s32 temp_r0;
 
-    temp_r0 = target_02094b6c();
+    temp_r0 = DisableIrq();
     if (target_021cf50c != 0) {
-        target_02094b80(temp_r0);
+        SetIrqDisableBit(temp_r0);
         return 1;
     }
     if (arg0 == 0) {
-        target_02094b80(temp_r0);
+        SetIrqDisableBit(temp_r0);
         return 1;
     }
     if (arg0 & 0x1F) {
-        target_02094b80(temp_r0);
+        SetIrqDisableBit(temp_r0);
         return 1;
     }
     if (arg1 < 0x2300U) {
-        target_02094b80(temp_r0);
+        SetIrqDisableBit(temp_r0);
         return 6;
     }
     target_021cf50c = arg0;
@@ -76,14 +85,14 @@ s32 main_02084af0_usa_context(s32 arg0, u32 arg1) {
     M2C_FIELD(target_021cf50c, s16 *, 0x22F8) = 0;
     target_02085a54();
     target_020870dc();
-    if (target_020945dc() == 0) {
-        target_02094564();
+    if (GetGlobalU16_021d49b4() == 0) {
+        OS_InitTick();
     }
-    if (target_020947d0() == 0) {
-        target_02094790();
+    if (GetGlobalU16_021d49c4() == 0) {
+        OS_InitAlarm();
     }
-    target_020947e0(target_021cf50c + 0x22CC);
-    target_02094b80(temp_r0);
+    ClearWords0And8(target_021cf50c + 0x22CC);
+    SetIrqDisableBit(temp_r0);
     return 0;
 }
 

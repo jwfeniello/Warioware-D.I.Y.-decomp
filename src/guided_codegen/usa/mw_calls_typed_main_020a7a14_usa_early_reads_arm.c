@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ExitProgram main_020a7a14_usa_early_reads
+#define OS_LockMutex target_02093be4
+#define OS_UnlockMutex target_02093c68
+#define CallDebugBreakSemihost target_020b687c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,11 +44,11 @@ extern u32 target_021ddc80[];
 extern u32 target_021ddd80[];
 extern u32 target_021ddda4[];
 s32 target_02093d00(void *);
-void target_02093be4(void *);
-void target_02093c68(void *);
-void target_020b687c(void);
+void OS_LockMutex(void *);
+void OS_UnlockMutex(void *);
+void CallDebugBreakSemihost(void);
 
-void main_020a7a14_usa_early_reads(void) {
+void ExitProgram(void) {
     s32 temp_r1;
     u32 temp_r1_2;
 
@@ -52,7 +58,7 @@ void main_020a7a14_usa_early_reads(void) {
     } else if (*target_021ddd80 == VOL_FIELD(VOL_FIELD(&target_021d4680, void **, 4), u32 *, 0x6C)) {
         *target_021ddda4 += 1;
     } else {
-        target_02093be4(&target_021dddc8);
+        OS_LockMutex(&target_021dddc8);
         *target_021ddd80 = VOL_FIELD(VOL_FIELD(&target_021d4680, void **, 4), u32 *, 0x6C);
         *target_021ddda4 = 1;
     }
@@ -67,12 +73,12 @@ void main_020a7a14_usa_early_reads(void) {
     temp_r1_2 = *target_021ddda4 - 1;
     *target_021ddda4 = temp_r1_2;
     if (temp_r1_2 == 0) {
-        target_02093c68(&target_021dddc8);
+        OS_UnlockMutex(&target_021dddc8);
     }
     if (VOL_FIELD(&target_021ddc70, M2C_UNK (**)(), 0) != NULL) {
         VOL_FIELD(&target_021ddc70, M2C_UNK (**)(), 0)();
         VOL_FIELD(&target_021ddc70, M2C_UNK (**)(), 0) = NULL;
     }
     target_020a8524(NULL);
-    target_020b687c();
+    CallDebugBreakSemihost();
 }

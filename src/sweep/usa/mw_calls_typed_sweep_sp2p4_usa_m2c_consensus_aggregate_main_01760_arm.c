@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructMenuSceneControls main_0203d560_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ConstructWidgetList_02011758 target_02011758
+#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructArrayElements target_020b5f70
+#define DestructWidget_02012898 target_02012898
+#define DestructWidget_0203d6e4 target_0203d6e4
+#define InitSoundHandle target_02005b54
+#define ConstructMenuControlBase target_0200fe84
+#define RecoveredRoutine_0203d4f4 target_0203d4f4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,28 +50,28 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c1d70;
-s32 target_02012898(void *);
-s32 target_0203d6e4(void *);
-void * target_02005b54(void *);
-void * target_0200fe84(void);
-void * target_0200feb4(void *);
-void * target_02011758(void *);
-void * target_0203d4f4(void *);
-void target_020b5f70(void *, s32, s32, void *, void *);
+s32 DestructWidget_02012898(void *);
+s32 DestructWidget_0203d6e4(void *);
+void * InitSoundHandle(void *);
+void * ConstructMenuControlBase(void);
+void * ConstructMenuControlBaseB(void *);
+void * ConstructWidgetList_02011758(void *);
+void * RecoveredRoutine_0203d4f4(void *);
+void ConstructArrayElements(void *, s32, s32, void *, void *);
 
-void * main_0203d560_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
-    target_0200fe84();
+void * ConstructMenuSceneControls(void *arg0) {
+    ConstructMenuControlBase();
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c1d70;
-    target_020b5f70(arg0 + 0xE8, 0x5B, 0x174, target_0203d4f4, target_0203d6e4);
-    target_02011758(arg0 + 0x8524);
-    target_02011758(arg0 + 0x8694);
-    target_0200feb4(arg0 + 0x8804);
-    target_0200feb4(arg0 + 0x88DC);
-    target_020b5f70(arg0 + 0x89B4, 8, 0x170, target_02011758, target_02012898);
-    target_02011758(arg0 + 0x9534);
-    target_02011758(arg0 + 0x96A4);
-    target_02011758(arg0 + 0x9814);
-    target_02005b54(arg0 + 0x99B8);
+    ConstructArrayElements(arg0 + 0xE8, 0x5B, 0x174, RecoveredRoutine_0203d4f4, DestructWidget_0203d6e4);
+    ConstructWidgetList_02011758(arg0 + 0x8524);
+    ConstructWidgetList_02011758(arg0 + 0x8694);
+    ConstructMenuControlBaseB(arg0 + 0x8804);
+    ConstructMenuControlBaseB(arg0 + 0x88DC);
+    ConstructArrayElements(arg0 + 0x89B4, 8, 0x170, ConstructWidgetList_02011758, DestructWidget_02012898);
+    ConstructWidgetList_02011758(arg0 + 0x9534);
+    ConstructWidgetList_02011758(arg0 + 0x96A4);
+    ConstructWidgetList_02011758(arg0 + 0x9814);
+    InitSoundHandle(arg0 + 0x99B8);
     M2C_FIELD(arg0, s32 *, 0xD8) = 0;
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, s16 *, 0xE0) = 0;

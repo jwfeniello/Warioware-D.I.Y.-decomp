@@ -1,11 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SizeRecordListScrollThumb ov007_021e3b00_usa_SizeRecordListScrollThumb
+#define GetTouchPosition target_020059b4
+#define PlaySoundEffect target_02005ba4
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_020c97d8[];
-unsigned short *target_020059b4(void *);
-void target_02005ba4(void *, int);
+unsigned short *GetTouchPosition(void *);
+void PlaySoundEffect(void *, int);
 }
 
-extern "C" void ov007_021e3b00_usa_SizeRecordListScrollThumb(u8 *s) {
+extern "C" void SizeRecordListScrollThumb(u8 *s) {
   int count = *(int *)(s + 0x11384);
   int ratio = (count <= 5 ? 4096 : 20480 / count);
   int height = (ratio * 64) / 4096 + 8;

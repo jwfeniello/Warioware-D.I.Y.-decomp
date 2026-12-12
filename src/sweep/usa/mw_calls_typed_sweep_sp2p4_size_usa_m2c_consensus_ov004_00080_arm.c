@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectMenuMessageOption0 ov004_021e735c_usa_m2c_consensus_sweep_sp2p4_natural_s
+#define SelectMenuMessageOption1 ov004_021e73f8_usa_m2c_consensus_sweep_sp2p4_natural_s
+#define MenuStorageSelectButtonHandler ov004_021e7494_usa_m2c_consensus_sweep_sp2p4_natural_s
+#define GetMessageString target_0200c3cc
+#define PlaySoundEffect target_02005ba4
+#define MoveSpriteToObjectPos target_0200f144
+#define ActivateButtonAndPlaySound target_02037bd4
+#define SetMenuMessageTextExpanded target_02043ae4
+#define HandleMenuButtonAction target_021e5594
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -27,43 +38,43 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern s32 target_021a2760;
 extern u8 target_021a2b73;
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void target_02005ba4(void *, s32);
-void target_0200f144(void *, void *, u16, s32);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_02043ae4(void *, s32);
-void target_021e5594(void *, u8);
+s8 * GetMessageString(M2C_UNK *, s32);
+void PlaySoundEffect(void *, s32);
+void MoveSpriteToObjectPos(void *, void *, u16, s32);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void SetMenuMessageTextExpanded(void *, s32);
+void HandleMenuButtonAction(void *, u8);
 
-void ov004_021e735c_usa_m2c_consensus_sweep_sp2p4_natural_s(void *arg0, void *arg1) {
+void SelectMenuMessageOption0(void *arg0, void *arg1) {
     if (target_021a2b73 != 0) {
-        target_0200f144(arg0 + 0x16690, arg1, 8U, 4);
-        target_02037bd4(arg0, arg0 + 0x16690, 0U, 0, 0);
+        MoveSpriteToObjectPos(arg0 + 0x16690, arg1, 8U, 4);
+        ActivateButtonAndPlaySound(arg0, arg0 + 0x16690, 0U, 0, 0);
         target_021a2b73 = 0;
-        target_021e5594(arg0, 0U);
-        target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x80190));
-        target_02005ba4(arg0 + 0x120, 0xE);
+        HandleMenuButtonAction(arg0, 0U);
+        SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x80190));
+        PlaySoundEffect(arg0 + 0x120, 0xE);
     }
 }
 
-void ov004_021e73f8_usa_m2c_consensus_sweep_sp2p4_natural_s(void *arg0, void *arg1) {
+void SelectMenuMessageOption1(void *arg0, void *arg1) {
     if (target_021a2b73 != 1) {
-        target_0200f144(arg0 + 0x16690, arg1, 8U, 4);
-        target_02037bd4(arg0, arg0 + 0x16690, 0U, 0, 0);
+        MoveSpriteToObjectPos(arg0 + 0x16690, arg1, 8U, 4);
+        ActivateButtonAndPlaySound(arg0, arg0 + 0x16690, 0U, 0, 0);
         target_021a2b73 = 1;
-        target_021e5594(arg0, 1U);
-        target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x80192));
-        target_02005ba4(arg0 + 0x120, 0xE);
+        HandleMenuButtonAction(arg0, 1U);
+        SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x80192));
+        PlaySoundEffect(arg0 + 0x120, 0xE);
     }
 }
 
-void ov004_021e7494_usa_m2c_consensus_sweep_sp2p4_natural_s(void *arg0, void *arg1) {
+void MenuStorageSelectButtonHandler(void *arg0, void *arg1) {
     if (target_021a2b73 != 2) {
-        target_0200f144(arg0 + 0x16690, arg1, 8U, 4);
-        target_02037bd4(arg0, arg0 + 0x16690, 0U, 0, 0);
+        MoveSpriteToObjectPos(arg0 + 0x16690, arg1, 8U, 4);
+        ActivateButtonAndPlaySound(arg0, arg0 + 0x16690, 0U, 0, 0);
         target_021a2b73 = 2;
-        target_021e5594(arg0, 2U);
-        target_02043ae4(arg0 + 0x23E8, (s32) target_0200c3cc(&target_021a2760, 0x80191));
-        target_02005ba4(arg0 + 0x120, 0xE);
+        HandleMenuButtonAction(arg0, 2U);
+        SetMenuMessageTextExpanded(arg0 + 0x23E8, (s32) GetMessageString(&target_021a2760, 0x80191));
+        PlaySoundEffect(arg0 + 0x120, 0xE);
     }
 }
 

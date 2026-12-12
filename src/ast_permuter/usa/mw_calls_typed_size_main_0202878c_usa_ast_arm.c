@@ -1,4 +1,123 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearSaveRecordIfEnabled main_0202878c_usa_ast
+#define CallIfEnabled target_020075e0_a2
+#define MemClear target_020b68d0_a2
+#define ConstructStreamBase target_02027398_a2
+#define NextMicrogameRandomValue target_01ff8024_a1
+#define IsLidOrWorkerIdle target_02007558_a1
+#define RetryCardOperation target_020076b4_a1
+#define InitPaletteBuffers target_02007de0_a1
+#define FreeDynamicBufferArray7 target_02007e24_a1
+#define ResetBackgroundLayers target_02009b20_a1
+#define DestroyControlArray8 target_02009b64_a1
+#define GetLastConnectionState target_0202324c_a1
+#define GetNetworkStatusFlags target_020249b4_a1
+#define SendPacketAndRecordResult target_02024a88_a3
+#define AreEntriesEquivalent target_02024aec_a3
+#define IsWorkerEntryFlagSet target_02024ba8_a2
+#define SetUniqueEntry target_02024db4_a3
+#define StartNetworkRequestIfReadyC target_020258d0_a5
+#define StartNetworkTransfer target_02025bb8_a4
+#define InitLidCallbacks target_02026910_a1
+#define UpdateLidState target_020269c0_a1
+#define EnterLidSleep target_02026ae0_a1
+#define HandleLidStateChange target_02026b84_a1
+#define HandleOpenLid target_02026c6c_a1
+#define WakeSubScreenFromLidClose target_02026d78_a1
+#define LoadSceneOverlays target_02027794_a2
+#define ShutdownGameSystems target_02027ed0_a1
+#define IsUnlockRowComplete target_02029620_a3
+#define GetSaveGroupEntry target_0202a448_a3
+#define GetMenuSlotStatePrimary target_0202a4d8_a3
+#define GetMenuSlotStateSecondary target_0202a4fc_a3
+#define AddCollectedItem target_0202a6d0_a3
+#define OS_SleepThread target_02093424_a1
+#define DisableIrq target_02094b6c_a0
+#define SetIrqDisableBit target_02094b80_a1
+#define FS_LoadOverlay target_020997cc_a2
+#define FS_UnloadOverlay target_02099820_a2
+#define FsSyncCall_ba88 target_0209bb10_a2
+#define PM_GetBackLight target_0209bc84_a2
+#define PM_SetLCDPower target_0209c234_a1
+#define WaitRtcCommand_c5c0 target_0209c634_a1
+#define ConstructMenuListScene_021dee3c target_021dee3c
+#define ConstructSoundEditorScene_021e039c target_021e039c
+#define IsModeNot3 target_021e09b8
+#define IsModeNot2 target_021e09d4
+#define CreateTransferScene target_021e09f0
+#define UnloadTransferOverlay target_021e0b80
+#define ConstructMicrogameSceneDerived target_021e80a8
+#define ConstructSongArrangementScene target_021ec4d4
+#define ConstructGraphicsEditorScene_021f669c target_021f669c
+#define GetCurrentDayNumber target_0202d37c_a0
+#define GetTransferContext_020263a8 target_020263a8_a0
+#define ResetSceneRuntimeTimers target_020280f4_a0
+#define ResetSceneRuntimeGlobals target_02028168_a0
+#define ResetSceneRuntimeCounters target_020281ec_a0
+#define ResetSceneRuntimeState target_02028250_a0
+#define ResetSceneRuntimeStateFlags target_0202828c_a0
+#define GetLatestDate target_0202d3c4_a0
+#define _s32_div_f target_020b3f68_a2
+#define RuntimeU32Div target_020b4174_a2
+#define AttachChildToVector_0200189c target_0200189c_a1
+#define CreateSceneResourceChild target_020021d4_a3
+#define ConstructSceneObject target_020284c0_a1
+#define ConstructScriptScene target_0204d474_a1
+#define SeedMicrogameRandomState target_01ff813c_a2
+#define ConstructResourceHandle target_0200138c_a1
+#define Alloc target_02002840_a1
+#define ProcessDmaQueue target_020029a0_a1
+#define ApplyDisplaySettings target_02003e9c_a0
+#define RunPendingDmaFill target_02004d94_a1
+#define RunSceneLoopStep target_02004e3c_a1
+#define UpdateTouchSamples target_02005070_a1
+#define UpdateSoundVolumeFade target_02005ec8_a1
+#define ForwardLidCall_02006238 target_02006238_a2
+#define InitCartridgeDevice target_02006cb0_a1
+#define FreeSceneResourceSlots target_02007e4c_a1
+#define UpdateSubScreenBgBuffers target_02009c10_a1
+#define ApplyOamAndFlushImageUploads target_0200ad84_a1
+#define FlushSpriteImageUploads target_0200aeac_a1
+#define InitializeRecordPairs target_0200afa8_a1
+#define CallUpdateChannelState target_0201dc48_a0
+#define MemClearWrapper target_02020b8c_a0
+#define FinishBackgroundOperation target_02020c98_a1
+#define FinishPendingOperation target_02020ce8_a1
+#define FinishPendingOperationChecked target_02020d3c_a1
+#define MarkOperationStarted target_02020d9c_a1
+#define UpdateBackgroundConnectionState target_02021090_a1
+#define SetConnectionState target_020239dc_a3
+#define ResetWorkerEntry target_02024eac_a2
+#define SetPendingFlagFC6 target_02025320_a1
+#define BeginPendingOperation target_02025620_a1
+#define ClearPendingOperationFlag_02025678 target_02025678_a1
+#define SetOperationBusyFlag target_020256ac_a1
+#define ClearPendingOperationFlag target_020256e0_a1
+#define ClearTransferState target_0202570c
+#define SetWorkerBusyFlagChecked target_020257b8
+#define Transfer_Call02020fe4_020263c8 target_020263c8_a1
+#define InitGameSystems target_02027f3c_a2
+#define ResetSceneRuntimeGlobalsA target_02028114_a0
+#define ResetSceneRuntimeGlobalsB target_02028198_a0
+#define ResetSceneRuntimeStateA target_0202820c_a0
+#define ResetSceneRuntimeStateB target_020282ac_a0
+#define ResetSceneRuntimeFieldsA target_020282f0_a0
+#define ResetSceneRuntimeFieldsB target_02028350_a0
+#define SwapHalfwords_02028b58 target_02028b58_a2
+#define CountOccupiedEntries target_02029f0c_a2
+#define CountActiveRowEntries target_02029f40_a3
+#define CallFreeSaveDataBuffer target_0202b1a4_a0
+#define DisableDisplayCaptureMode target_0208fd44_a0
+#define GX_DispOn target_0208fd80_a0
+#define OS_WaitVBlankIntr target_02094be8_a0
+#define OS_GetMacAddress target_02094c8c_a1
+#define MI_StopDma target_0209528c_a1
+#define MemFill32 target_02095568_a3
+#define MemFill32_0209561c target_0209561c_a3
+#define MemCopyAsm target_020956d8_a3
+#define MemCopyBytes target_020a8c44_a3
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,7 +179,7 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_01ff8024_arg0 {
+struct Data_NextMicrogameRandomValue_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[4];
@@ -71,7 +190,7 @@ struct Data_func_01ff8024_arg0 {
     u32 field_1c;
     u32 field_20;
 };
-struct Data_func_01ff813c_arg0 {
+struct Data_SeedMicrogameRandomState_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -79,7 +198,7 @@ struct Data_func_01ff813c_arg0 {
     u32 field_10;
     u32 field_14;
 };
-struct Data_func_0200138c_arg0 {
+struct Data_ConstructResourceHandle_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -93,7 +212,7 @@ struct Data_func_0200138c_arg0 {
     u32 field_1c;
     u32 field_20;
 };
-struct Data_func_020076b4_arg0 {
+struct Data_RetryCardOperation_arg0 {
     u8 padding_0[4300];
     u32 field_10cc;
 };
@@ -113,28 +232,28 @@ struct Data_func_02027d34_arg0 {
     u8 field_1d;
     u8 field_1e;
 };
-struct Data_func_02027ed0_arg0 {
+struct Data_ShutdownGameSystems_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
     u32 field_c;
 };
-struct Data_func_0200189c_arg0 {
+struct Data_AttachChildToVector_0200189c_arg0 {
     u8 padding_0[4];
     u32 * field_4;
     u32 field_8;
     u32 field_c;
 };
-struct Data_func_020021d4_arg0_field24_field0 {
+struct Data_CreateSceneResourceChild_arg0_field24_field0 {
     u8 padding_0[16];
     u32 field_10;
 };
-struct Data_func_020021d4_arg0_field24 {
-    struct Data_func_020021d4_arg0_field24_field0 * field_0;
+struct Data_CreateSceneResourceChild_arg0_field24 {
+    struct Data_CreateSceneResourceChild_arg0_field24_field0 * field_0;
     u8 padding_4[16];
     u32 field_14;
 };
-struct Data_func_020021d4_arg0 {
+struct Data_CreateSceneResourceChild_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -147,7 +266,7 @@ struct Data_func_020021d4_arg0 {
     u32 field_18;
     u32 field_1c;
     u32 field_20;
-    struct Data_func_020021d4_arg0_field24 * field_24;
+    struct Data_CreateSceneResourceChild_arg0_field24 * field_24;
     u32 ** field_28;
     u8 padding_2c[64];
     u32 field_6c;
@@ -163,11 +282,11 @@ struct Data_func_020021d4_arg0 {
     u8 field_a4;
     u8 field_a5;
 };
-struct Data_func_020029a0_arg0 {
+struct Data_ProcessDmaQueue_arg0 {
     u8 padding_0[3072];
     u32 field_c00;
 };
-struct Data_func_02004d94_arg0 {
+struct Data_RunPendingDmaFill_arg0 {
     u8 padding_0[600];
     u8 field_258;
     u8 field_259;
@@ -176,7 +295,7 @@ struct Data_func_02004d94_arg0 {
     u32 field_260;
     u32 field_264;
 };
-struct Data_func_02004e3c_arg0 {
+struct Data_RunSceneLoopStep_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -185,7 +304,7 @@ struct Data_func_02004e3c_arg0 {
     u32 field_70;
     u32 field_74;
 };
-struct Data_func_02005070_arg0 {
+struct Data_UpdateTouchSamples_arg0 {
     s32 field_0;
     u32 field_4;
     u8 padding_8[2048];
@@ -204,7 +323,7 @@ struct Data_func_02005070_arg0 {
     u32 field_824;
     u32 field_828;
 };
-struct Data_func_02005ec8_arg0 {
+struct Data_UpdateSoundVolumeFade_arg0 {
     u8 padding_0[872659];
     u8 field_d50d3;
     s32 field_d50d4;
@@ -212,7 +331,7 @@ struct Data_func_02005ec8_arg0 {
     u8 padding_d50dc[4];
     u32 field_d50e0;
 };
-struct Data_func_02006cb0_arg0 {
+struct Data_InitCartridgeDevice_arg0 {
     u8 padding_0[4300];
     u32 field_10cc;
     u8 field_10d0;
@@ -222,21 +341,21 @@ struct Data_func_02006cb0_arg0 {
     u32 field_10dc;
     u32 field_10e0;
 };
-struct Data_func_02007558_arg0 {
+struct Data_IsLidOrWorkerIdle_arg0 {
     u8 padding_0[4304];
     u8 field_10d0;
 };
-struct Data_func_020075e0_arg0 {
+struct Data_CallIfEnabled_arg0 {
     u8 padding_0[4304];
     u8 field_10d0;
 };
-struct Data_func_020075e0_arg1 {
+struct Data_CallIfEnabled_arg1 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
     u32 field_c;
 };
-struct Data_func_02009c10_arg0 {
+struct Data_UpdateSubScreenBgBuffers_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u16 field_8;
@@ -278,43 +397,43 @@ struct Data_func_02009c10_arg0 {
     u8 padding_96[6];
     u8 field_9c;
 };
-struct Data_func_0200ad84_arg0 {
+struct Data_ApplyOamAndFlushImageUploads_arg0 {
     u8 padding_0[7136];
     u32 field_1be0;
 };
-struct Data_func_0200aeac_arg0 {
+struct Data_FlushSpriteImageUploads_arg0 {
     u8 padding_0[7136];
     u32 field_1be0;
 };
-struct Data_func_02020c98_arg0 {
+struct Data_FinishBackgroundOperation_arg0 {
     u8 padding_0[1];
     u8 field_1;
     u8 field_2;
     u8 field_3;
     u8 field_4;
 };
-struct Data_func_02020ce8_arg0 {
+struct Data_FinishPendingOperation_arg0 {
     u8 padding_0[1];
     u8 field_1;
     u8 field_2;
     u8 field_3;
     u8 field_4;
 };
-struct Data_func_02020d3c_arg0 {
+struct Data_FinishPendingOperationChecked_arg0 {
     u8 padding_0[1];
     u8 field_1;
     u8 field_2;
     u8 field_3;
     u8 field_4;
 };
-struct Data_func_02020d9c_arg0 {
+struct Data_MarkOperationStarted_arg0 {
     u8 padding_0[1];
     u8 field_1;
     u8 field_2;
     u8 field_3;
     u8 field_4;
 };
-struct Data_func_02021090_arg0 {
+struct Data_UpdateBackgroundConnectionState_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[96];
@@ -397,7 +516,7 @@ struct Data_func_02021090_arg0 {
     u32 field_1038;
     u32 field_103c;
 };
-struct Data_func_0202324c_arg0 {
+struct Data_GetLastConnectionState_arg0 {
     u8 padding_0[3868];
     u32 field_f1c;
 };
@@ -555,7 +674,7 @@ struct Data_func_02026130_arg0 {
     u8 field_3111;
     u8 field_3112;
 };
-struct Data_func_02024a88_arg0 {
+struct Data_SendPacketAndRecordResult_arg0 {
     u8 field_0;
     u8 padding_1[12735];
     u32 field_31c0;
@@ -585,7 +704,7 @@ struct Data_func_02024d68_arg0 {
     u8 padding_94[12588];
     u32 field_31c0;
 };
-struct Data_func_02024db4_arg0 {
+struct Data_SetUniqueEntry_arg0 {
     u8 padding_0[2];
     u8 field_2;
     u8 field_3;
@@ -596,7 +715,7 @@ struct Data_func_02024db4_arg0 {
     u32 field_8c;
     u32 field_90;
 };
-struct Data_func_02024eac_arg0 {
+struct Data_ResetWorkerEntry_arg0 {
     u8 padding_0[2];
     u8 field_2;
     u8 field_3;
@@ -615,7 +734,7 @@ struct Data_func_02024efc_arg0 {
     u8 padding_84[8];
     u32 field_8c;
 };
-struct Data_func_020258d0_arg0 {
+struct Data_StartNetworkRequestIfReadyC_arg0 {
     u8 padding_0[3956];
     u32 field_f74;
     u8 padding_f78[116];
@@ -626,7 +745,7 @@ struct Data_func_020258d0_arg0 {
     u8 padding_ff5[3];
     u32 field_ff8;
 };
-struct Data_func_02025bb8_arg0 {
+struct Data_StartNetworkTransfer_arg0 {
     u8 padding_0[3956];
     u32 field_f74;
     u8 padding_f78[116];
@@ -642,7 +761,7 @@ struct Data_func_02025bb8_arg0 {
     u32 field_1038;
     u32 field_103c;
 };
-struct Data_func_020239dc_arg0 {
+struct Data_SetConnectionState_arg0 {
     u8 padding_0[3976];
     u32 field_f88;
 };
@@ -676,13 +795,13 @@ struct Data_func_02024900_arg0 {
     u32 field_a0;
     u8 field_a4;
 };
-struct Data_func_02024ba8_arg0 {
+struct Data_IsWorkerEntryFlagSet_arg0 {
     u8 padding_0[124];
     u32 field_7c;
     u8 padding_80[12];
     u32 field_8c;
 };
-struct Data_func_02025320_arg0 {
+struct Data_SetPendingFlagFC6_arg0 {
     u8 padding_0[4033];
     u8 field_fc1;
     u8 padding_fc2[4];
@@ -694,7 +813,7 @@ struct Data_func_02025148_arg0 {
     u8 padding_fc7[22];
     u8 field_fdd;
 };
-struct Data_func_02025620_arg0 {
+struct Data_BeginPendingOperation_arg0 {
     u8 padding_0[4039];
     u8 field_fc7;
     u8 padding_fc8[21];
@@ -704,28 +823,28 @@ struct Data_func_02025620_arg0 {
     u32 field_fe0;
     u32 field_fe4;
 };
-struct Data_func_02025678_arg0 {
+struct Data_ClearPendingOperationFlag_02025678_arg0 {
     u8 padding_0[4039];
     u8 field_fc7;
     u8 padding_fc8[21];
     u8 field_fdd;
 };
-struct Data_func_020256ac_arg0 {
+struct Data_SetOperationBusyFlag_arg0 {
     u8 padding_0[4072];
     u8 field_fe8;
     u8 field_fe9;
 };
-struct Data_func_020256e0_arg0 {
+struct Data_ClearPendingOperationFlag_arg0 {
     u8 padding_0[4072];
     u8 field_fe8;
 };
-struct Data_func_02093424_arg0_field4 {
+struct Data_OS_SleepThread_arg0_field4 {
     u8 padding_0[128];
     u32 field_80;
 };
-struct Data_func_02093424_arg0 {
+struct Data_OS_SleepThread_arg0 {
     u32 field_0;
-    struct Data_func_02093424_arg0_field4 * field_4;
+    struct Data_OS_SleepThread_arg0_field4 * field_4;
 };
 struct Data_func_02027c18_arg0 {
     u8 padding_0[16];
@@ -748,7 +867,7 @@ struct Data_func_02027c88_arg0 {
     u32 field_18;
     u8 field_1c;
 };
-struct Data_func_020284c0_arg0 {
+struct Data_ConstructSceneObject_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -769,23 +888,23 @@ struct Data_func_020284c0_arg0 {
     u32 field_54;
     u32 field_58;
 };
-struct Data_func_0204d474_arg0_field24ec {
+struct Data_ConstructScriptScene_arg0_field24ec {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_0204d474_arg0_fieldb714 {
+struct Data_ConstructScriptScene_arg0_fieldb714 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_0204d474_arg0_fieldb884 {
+struct Data_ConstructScriptScene_arg0_fieldb884 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_0204d474_arg0_fieldbc74 {
+struct Data_ConstructScriptScene_arg0_fieldbc74 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_0204d474_arg0 {
+struct Data_ConstructScriptScene_arg0 {
     u32 field_0;
     u8 padding_4[52];
     u32 field_38;
@@ -859,7 +978,7 @@ struct Data_func_0204d474_arg0 {
     u16 field_24e6;
     u8 field_24e8;
     u8 padding_24e9[3];
-    struct Data_func_0204d474_arg0_field24ec * field_24ec;
+    struct Data_ConstructScriptScene_arg0_field24ec * field_24ec;
     u8 padding_24f0[196];
     u32 field_25b4;
     u32 field_25b8;
@@ -881,7 +1000,7 @@ struct Data_func_0204d474_arg0 {
     u8 field_b70c;
     u8 padding_b70d[3];
     u32 field_b710;
-    struct Data_func_0204d474_arg0_fieldb714 * field_b714;
+    struct Data_ConstructScriptScene_arg0_fieldb714 * field_b714;
     u8 padding_b718[184];
     u8 field_b7d0;
     u8 padding_b7d1[11];
@@ -905,7 +1024,7 @@ struct Data_func_0204d474_arg0 {
     u8 padding_b87d[3];
     u16 field_b880;
     u16 field_b882;
-    struct Data_func_0204d474_arg0_fieldb884 * field_b884;
+    struct Data_ConstructScriptScene_arg0_fieldb884 * field_b884;
     u8 padding_b888[28];
     u8 field_b8a4;
     u8 field_b8a5;
@@ -920,7 +1039,7 @@ struct Data_func_0204d474_arg0 {
     u8 padding_b956[2];
     u32 field_b958;
     u8 padding_b95c[792];
-    struct Data_func_0204d474_arg0_fieldbc74 * field_bc74;
+    struct Data_ConstructScriptScene_arg0_fieldbc74 * field_bc74;
     u8 padding_bc78[28];
     u8 field_bc94;
     u8 field_bc95;
@@ -1023,7 +1142,7 @@ struct Data_func_0202862c_arg0 {
     u8 padding_2cd9[1];
     u16 field_2cda;
 };
-struct Data_func_0202878c_arg1 {
+struct Data_ClearSaveRecordIfEnabled_arg1 {
     u8 padding_0[165];
     u8 field_a5;
     u8 field_a6;
@@ -1032,7 +1151,7 @@ struct Data_func_0202878c_arg1 {
     u8 padding_e2[2];
     u32 field_e4;
 };
-struct Data_func_0202878c_arg0 {
+struct Data_ClearSaveRecordIfEnabled_arg0 {
     u8 padding_0[80];
     u32 field_50;
     u16 field_54;
@@ -1142,58 +1261,58 @@ struct Data_func_020297b0_arg0 {
     u8 padding_2b30[424];
     u8 field_2cd8;
 };
-extern s32 * target_02027398_a2(s32 *, s32 *);
-extern s32 target_01ff8024_a1(struct Data_func_01ff8024_arg0 *);
-extern s32 target_02007558_a1(struct Data_func_02007558_arg0 *);
-extern s32 target_020076b4_a1(struct Data_func_020076b4_arg0 *);
-extern s32 target_02007de0_a1(s32);
-extern s32 target_02007e24_a1(s32);
-extern s32 target_02009b20_a1(s32);
-extern s32 target_02009b64_a1(s32);
-extern s32 target_0202324c_a1(struct Data_func_0202324c_arg0 *);
-extern s32 target_020249b4_a1(s32);
-extern s32 target_02024a88_a3(struct Data_func_02024a88_arg0 *, s32 *, M2C_UNK *);
-extern s32 target_02024aec_a3(s32, s32, s32);
-extern s32 target_02024ba8_a2(struct Data_func_02024ba8_arg0 *, u32);
-extern s32 target_02024db4_a3(struct Data_func_02024db4_arg0 *, u16 *, s32);
-extern s32 target_020258d0_a5(struct Data_func_020258d0_arg0 *, s32, s32, s32, s32);
-extern s32 target_02025bb8_a4(struct Data_func_02025bb8_arg0 *, s32, s32, s32);
-extern s32 target_02026910_a1(s32);
-extern s32 target_020269c0_a1(s32);
-extern s32 target_02026ae0_a1(s32);
-extern s32 target_02026b84_a1(s32);
-extern s32 target_02026c6c_a1(s32);
-extern s32 target_02026d78_a1(s32);
-extern s32 target_02027794_a2(s32, s32);
-extern s32 target_02027ed0_a1(struct Data_func_02027ed0_arg0 *);
-extern s32 target_02029620_a3(void *, s32, s32);
-extern s32 target_0202a448_a3(s32, s32, s32);
-extern s32 target_0202a4d8_a3(s32, s32, s32);
-extern s32 target_0202a4fc_a3(s32, s32, s32);
-extern s32 target_0202a6d0_a3(void *, s32, s32);
-extern s32 target_02093424_a1(struct Data_func_02093424_arg0 *);
-extern s32 target_02094b6c_a0(void);
-extern s32 target_02094b80_a1(s32);
-extern s32 target_020997cc_a2(s32, u32);
-extern s32 target_02099820_a2(s32, u32);
-extern s32 target_0209bb10_a2(s32, s32);
-extern s32 target_0209bc84_a2(s32, s32);
-extern s32 target_0209c234_a1(s32);
-extern s32 target_0209c634_a1(s32);
+extern s32 * ConstructStreamBase(s32 *, s32 *);
+extern s32 NextMicrogameRandomValue(struct Data_NextMicrogameRandomValue_arg0 *);
+extern s32 IsLidOrWorkerIdle(struct Data_IsLidOrWorkerIdle_arg0 *);
+extern s32 RetryCardOperation(struct Data_RetryCardOperation_arg0 *);
+extern s32 InitPaletteBuffers(s32);
+extern s32 FreeDynamicBufferArray7(s32);
+extern s32 ResetBackgroundLayers(s32);
+extern s32 DestroyControlArray8(s32);
+extern s32 GetLastConnectionState(struct Data_GetLastConnectionState_arg0 *);
+extern s32 GetNetworkStatusFlags(s32);
+extern s32 SendPacketAndRecordResult(struct Data_SendPacketAndRecordResult_arg0 *, s32 *, M2C_UNK *);
+extern s32 AreEntriesEquivalent(s32, s32, s32);
+extern s32 IsWorkerEntryFlagSet(struct Data_IsWorkerEntryFlagSet_arg0 *, u32);
+extern s32 SetUniqueEntry(struct Data_SetUniqueEntry_arg0 *, u16 *, s32);
+extern s32 StartNetworkRequestIfReadyC(struct Data_StartNetworkRequestIfReadyC_arg0 *, s32, s32, s32, s32);
+extern s32 StartNetworkTransfer(struct Data_StartNetworkTransfer_arg0 *, s32, s32, s32);
+extern s32 InitLidCallbacks(s32);
+extern s32 UpdateLidState(s32);
+extern s32 EnterLidSleep(s32);
+extern s32 HandleLidStateChange(s32);
+extern s32 HandleOpenLid(s32);
+extern s32 WakeSubScreenFromLidClose(s32);
+extern s32 LoadSceneOverlays(s32, s32);
+extern s32 ShutdownGameSystems(struct Data_ShutdownGameSystems_arg0 *);
+extern s32 IsUnlockRowComplete(void *, s32, s32);
+extern s32 GetSaveGroupEntry(s32, s32, s32);
+extern s32 GetMenuSlotStatePrimary(s32, s32, s32);
+extern s32 GetMenuSlotStateSecondary(s32, s32, s32);
+extern s32 AddCollectedItem(void *, s32, s32);
+extern s32 OS_SleepThread(struct Data_OS_SleepThread_arg0 *);
+extern s32 DisableIrq(void);
+extern s32 SetIrqDisableBit(s32);
+extern s32 FS_LoadOverlay(s32, u32);
+extern s32 FS_UnloadOverlay(s32, u32);
+extern s32 FsSyncCall_ba88(s32, s32);
+extern s32 PM_GetBackLight(s32, s32);
+extern s32 PM_SetLCDPower(s32);
+extern s32 WaitRtcCommand_c5c0(s32);
 extern s32 target_021de4e0();
 extern s32 target_021de508();
 extern s32 target_021de824();
-extern s32 target_021dee3c();
+extern s32 ConstructMenuListScene_021dee3c();
 extern s32 target_021df008();
-extern s32 target_021e039c();
-extern s32 target_021e09b8();
-extern s32 target_021e09d4();
-extern s32 target_021e09f0();
-extern s32 target_021e0b80();
+extern s32 ConstructSoundEditorScene_021e039c();
+extern s32 IsModeNot3();
+extern s32 IsModeNot2();
+extern s32 CreateTransferScene();
+extern s32 UnloadTransferOverlay();
 extern s32 target_021e8080();
-extern s32 target_021e80a8();
-extern s32 target_021ec4d4();
-extern s32 target_021f669c();
+extern s32 ConstructMicrogameSceneDerived();
+extern s32 ConstructSongArrangementScene();
+extern s32 ConstructGraphicsEditorScene_021f669c();
 extern s32 target_02216a24();
 extern s32 target_02216b3c();
 extern s32 target_02218e64();
@@ -1210,16 +1329,16 @@ extern s32 target_0224a99c();
 extern s32 target_0224a9f4();
 extern s32 target_0224aa14();
 extern s32 target_0224aa34();
-extern u16 target_0202d37c_a0(void);
-extern u32 target_020263a8_a0(void);
-extern u32 target_020280f4_a0(void);
-extern u32 target_02028168_a0(void);
-extern u32 target_020281ec_a0(void);
-extern u32 target_02028250_a0(void);
-extern u32 target_0202828c_a0(void);
-extern u32 target_0202d3c4_a0(void);
-extern u64 target_020b3f68_a2(s32, s32);
-extern u64 target_020b4174_a2(u32, u32);
+extern u16 GetCurrentDayNumber(void);
+extern u32 GetTransferContext_020263a8(void);
+extern u32 ResetSceneRuntimeTimers(void);
+extern u32 ResetSceneRuntimeGlobals(void);
+extern u32 ResetSceneRuntimeCounters(void);
+extern u32 ResetSceneRuntimeState(void);
+extern u32 ResetSceneRuntimeStateFlags(void);
+extern u32 GetLatestDate(void);
+extern u64 _s32_div_f(s32, s32);
+extern u64 RuntimeU32Div(u32, u32);
 extern u8 target_01ffe200[];
 extern u8 target_020b7b64[];
 extern u8 target_020b7b6c[];
@@ -1258,78 +1377,78 @@ extern u8 target_02206b34[];
 extern u8 target_02206b90[];
 extern u8 target_027fffa8[];
 extern u8 target_04001000[];
-extern void * target_0200189c_a1(struct Data_func_0200189c_arg0 *);
-extern void * target_020021d4_a3(struct Data_func_020021d4_arg0 *, s32, s32);
-extern void * target_020284c0_a1(struct Data_func_020284c0_arg0 *);
-extern void * target_0204d474_a1(struct Data_func_0204d474_arg0 *);
-extern void target_01ff813c_a2(struct Data_func_01ff813c_arg0 *, s32);
-extern void target_0200138c_a1(struct Data_func_0200138c_arg0 *);
-extern void target_02002840_a1(u32);
-extern void target_020029a0_a1(struct Data_func_020029a0_arg0 *);
-extern void target_02003e9c_a0(void);
-extern void target_02004d94_a1(struct Data_func_02004d94_arg0 *);
-extern void target_02004e3c_a1(struct Data_func_02004e3c_arg0 *);
-extern void target_02005070_a1(struct Data_func_02005070_arg0 *);
-extern void target_02005ec8_a1(struct Data_func_02005ec8_arg0 *);
-extern void target_02006238_a2(s32, s32);
-extern void target_02006cb0_a1(struct Data_func_02006cb0_arg0 *);
-extern void target_020075e0_a2(struct Data_func_020075e0_arg0 *, struct Data_func_020075e0_arg1 *);
-extern void target_02007e4c_a1(s32);
-extern void target_02009c10_a1(struct Data_func_02009c10_arg0 *);
-extern void target_0200ad84_a1(struct Data_func_0200ad84_arg0 *);
-extern void target_0200aeac_a1(struct Data_func_0200aeac_arg0 *);
-extern void target_0200afa8_a1(s32);
-extern void target_0201dc48_a0(void);
-extern void target_02020b8c_a0(void);
-extern void target_02020c98_a1(struct Data_func_02020c98_arg0 *);
-extern void target_02020ce8_a1(struct Data_func_02020ce8_arg0 *);
-extern void target_02020d3c_a1(struct Data_func_02020d3c_arg0 *);
-extern void target_02020d9c_a1(struct Data_func_02020d9c_arg0 *);
-extern void target_02021090_a1(struct Data_func_02021090_arg0 *);
-extern void target_020239dc_a3(struct Data_func_020239dc_arg0 *, s32, s32);
-extern void target_02024eac_a2(struct Data_func_02024eac_arg0 *, u32);
-extern void target_02025320_a1(struct Data_func_02025320_arg0 *);
-extern void target_02025620_a1(struct Data_func_02025620_arg0 *);
-extern void target_02025678_a1(struct Data_func_02025678_arg0 *);
-extern void target_020256ac_a1(struct Data_func_020256ac_arg0 *);
-extern void target_020256e0_a1(struct Data_func_020256e0_arg0 *);
-extern void target_0202570c();
-extern void target_020257b8();
-extern void target_020263c8_a1(s32 *);
-extern void target_02027f3c_a2(u32, u32);
-extern void target_02028114_a0(void);
-extern void target_02028198_a0(void);
-extern void target_0202820c_a0(void);
-extern void target_020282ac_a0(void);
-extern void target_020282f0_a0(void);
-extern void target_02028350_a0(void);
-extern void target_02028b58_a2(u32, u32);
-extern void target_02029f0c_a2(void *, s32);
-extern void target_02029f40_a3(void *, s32, s32);
-extern void target_0202b1a4_a0(void);
-extern void target_0208fd44_a0(void);
-extern void target_0208fd80_a0(void);
-extern void target_02094be8_a0(void);
-extern void target_02094c8c_a1(void *);
-extern void target_0209528c_a1(u32);
-extern void target_02095568_a3(s32, void *, u32);
-extern void target_0209561c_a3(u32, s32, u32);
-extern void target_020956d8_a3(void *, u32, u32);
-extern void target_020a8c44_a3(s8 *, s8 *, s32);
-extern void target_020b68d0_a2(s8 *, s32);
+extern void * AttachChildToVector_0200189c(struct Data_AttachChildToVector_0200189c_arg0 *);
+extern void * CreateSceneResourceChild(struct Data_CreateSceneResourceChild_arg0 *, s32, s32);
+extern void * ConstructSceneObject(struct Data_ConstructSceneObject_arg0 *);
+extern void * ConstructScriptScene(struct Data_ConstructScriptScene_arg0 *);
+extern void SeedMicrogameRandomState(struct Data_SeedMicrogameRandomState_arg0 *, s32);
+extern void ConstructResourceHandle(struct Data_ConstructResourceHandle_arg0 *);
+extern void Alloc(u32);
+extern void ProcessDmaQueue(struct Data_ProcessDmaQueue_arg0 *);
+extern void ApplyDisplaySettings(void);
+extern void RunPendingDmaFill(struct Data_RunPendingDmaFill_arg0 *);
+extern void RunSceneLoopStep(struct Data_RunSceneLoopStep_arg0 *);
+extern void UpdateTouchSamples(struct Data_UpdateTouchSamples_arg0 *);
+extern void UpdateSoundVolumeFade(struct Data_UpdateSoundVolumeFade_arg0 *);
+extern void ForwardLidCall_02006238(s32, s32);
+extern void InitCartridgeDevice(struct Data_InitCartridgeDevice_arg0 *);
+extern void CallIfEnabled(struct Data_CallIfEnabled_arg0 *, struct Data_CallIfEnabled_arg1 *);
+extern void FreeSceneResourceSlots(s32);
+extern void UpdateSubScreenBgBuffers(struct Data_UpdateSubScreenBgBuffers_arg0 *);
+extern void ApplyOamAndFlushImageUploads(struct Data_ApplyOamAndFlushImageUploads_arg0 *);
+extern void FlushSpriteImageUploads(struct Data_FlushSpriteImageUploads_arg0 *);
+extern void InitializeRecordPairs(s32);
+extern void CallUpdateChannelState(void);
+extern void MemClearWrapper(void);
+extern void FinishBackgroundOperation(struct Data_FinishBackgroundOperation_arg0 *);
+extern void FinishPendingOperation(struct Data_FinishPendingOperation_arg0 *);
+extern void FinishPendingOperationChecked(struct Data_FinishPendingOperationChecked_arg0 *);
+extern void MarkOperationStarted(struct Data_MarkOperationStarted_arg0 *);
+extern void UpdateBackgroundConnectionState(struct Data_UpdateBackgroundConnectionState_arg0 *);
+extern void SetConnectionState(struct Data_SetConnectionState_arg0 *, s32, s32);
+extern void ResetWorkerEntry(struct Data_ResetWorkerEntry_arg0 *, u32);
+extern void SetPendingFlagFC6(struct Data_SetPendingFlagFC6_arg0 *);
+extern void BeginPendingOperation(struct Data_BeginPendingOperation_arg0 *);
+extern void ClearPendingOperationFlag_02025678(struct Data_ClearPendingOperationFlag_02025678_arg0 *);
+extern void SetOperationBusyFlag(struct Data_SetOperationBusyFlag_arg0 *);
+extern void ClearPendingOperationFlag(struct Data_ClearPendingOperationFlag_arg0 *);
+extern void ClearTransferState();
+extern void SetWorkerBusyFlagChecked();
+extern void Transfer_Call02020fe4_020263c8(s32 *);
+extern void InitGameSystems(u32, u32);
+extern void ResetSceneRuntimeGlobalsA(void);
+extern void ResetSceneRuntimeGlobalsB(void);
+extern void ResetSceneRuntimeStateA(void);
+extern void ResetSceneRuntimeStateB(void);
+extern void ResetSceneRuntimeFieldsA(void);
+extern void ResetSceneRuntimeFieldsB(void);
+extern void SwapHalfwords_02028b58(u32, u32);
+extern void CountOccupiedEntries(void *, s32);
+extern void CountActiveRowEntries(void *, s32, s32);
+extern void CallFreeSaveDataBuffer(void);
+extern void DisableDisplayCaptureMode(void);
+extern void GX_DispOn(void);
+extern void OS_WaitVBlankIntr(void);
+extern void OS_GetMacAddress(void *);
+extern void MI_StopDma(u32);
+extern void MemFill32(s32, void *, u32);
+extern void MemFill32_0209561c(u32, s32, u32);
+extern void MemCopyAsm(void *, u32, u32);
+extern void MemCopyBytes(s8 *, s8 *, s32);
+extern void MemClear(s8 *, s32);
 
 
-int main_0202878c_usa_ast(struct Data_func_0202878c_arg0 *arg0, struct Data_func_0202878c_arg1 *arg1, int arg2)
+int ClearSaveRecordIfEnabled(struct Data_ClearSaveRecordIfEnabled_arg0 *arg0, struct Data_ClearSaveRecordIfEnabled_arg1 *arg1, int arg2)
 {
-  struct Data_func_0202878c_arg0 *pDVar1;
+  struct Data_ClearSaveRecordIfEnabled_arg0 *pDVar1;
   int iVar2;
-  struct Data_func_020075e0_arg1 DStack_20;
+  struct Data_CallIfEnabled_arg1 DStack_20;
   pDVar1 = arg0;
   if (arg2 != 0)
   {
     ;
   }
-  if ((arg2 != 0) && (((struct Data_func_0202878c_arg0 *) ((uint) arg1->field_a5)) != ((struct Data_func_0202878c_arg0 *) 0x0)))
+  if ((arg2 != 0) && (((struct Data_ClearSaveRecordIfEnabled_arg0 *) ((uint) arg1->field_a5)) != ((struct Data_ClearSaveRecordIfEnabled_arg0 *) 0x0)))
   {
     iVar2 = 0;
   }
@@ -1350,8 +1469,8 @@ int main_0202878c_usa_ast(struct Data_func_0202878c_arg0 *arg0, struct Data_func
   }
   else
   {
-    target_020b68d0_a2((schar *) (&DStack_20), 0x10);
-    target_020075e0_a2((struct Data_func_020075e0_arg0 *) ((u32) target_0219f920), &DStack_20);
+    MemClear((schar *) (&DStack_20), 0x10);
+    CallIfEnabled((struct Data_CallIfEnabled_arg0 *) ((u32) target_0219f920), &DStack_20);
     for (iVar2 = 0; iVar2 < 4; iVar2 = iVar2 + 1)
     {
       if ((&DStack_20.field_0)[iVar2] != (*((uint *) ((arg1[1].padding_0 + (iVar2 * 4)) + 8))))

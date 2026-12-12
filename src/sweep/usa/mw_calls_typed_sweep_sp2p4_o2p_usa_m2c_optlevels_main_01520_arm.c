@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WaitDivisionResult main_02032284_usa_m2c_sweep_sp2p4_natural_o2p
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 
-s32 main_02032284_usa_m2c_sweep_sp2p4_natural_o2p(void) {
+s32 WaitDivisionResult(void) {
     do {
 
     } while (*(u16 *)0x040002B0 & 0x8000);

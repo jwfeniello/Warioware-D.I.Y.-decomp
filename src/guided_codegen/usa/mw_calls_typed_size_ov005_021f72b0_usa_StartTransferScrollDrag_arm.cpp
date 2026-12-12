@@ -1,3 +1,20 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartTransferScrollDrag ov005_021f72b0_usa_StartTransferScrollDrag
+#define PlaySoundEffect target_02005ba4
+#define SetEntryAnimation target_02011960
+#define GetTouchPosition target_020059b4
+#define RefreshTransferRecordList target_021f43c0
+#define DrawTransferModeTilemap target_021fb9c4
+#define SetTransferPromptEnabled target_02201bec
+#define SetTransferSlotEnabled target_0220185c
+#define SetTransferWidgetAnimations target_022025a8
+#define ReleaseTransferChannelItem target_021e6cbc
+#define ShowTransferModePanelLayout target_021fa784
+#define SetControlVisibility target_0200ea20
+#define ConfigureTransferPrompt target_021fff34
+#define ResetTransferChoiceWidgets5To6 target_021e8744
+#define ShowTransferChoiceMessage target_021e8788
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 typedef MemberCallbackRecord CB;
 struct Widget {
@@ -5,11 +22,11 @@ struct Widget {
 };
 extern "C" {
 extern CB target_02204fa0[];
-void target_021fb9c4(u8 *), target_02201bec(u8 *, int, int),
-    target_0220185c(u8 *, int, int, int), target_022025a8(u8 *, int),
-    target_021e6cbc(u8 *), target_021fa784(u8 *, int),
-    target_0200ea20(void *, int), target_021fff34(u8 *, int, int, CB),
-    target_021e8744(u8 *), target_021e8788(u8 *, void *);
+void DrawTransferModeTilemap(u8 *), SetTransferPromptEnabled(u8 *, int, int),
+    SetTransferSlotEnabled(u8 *, int, int, int), SetTransferWidgetAnimations(u8 *, int),
+    ReleaseTransferChannelItem(u8 *), ShowTransferModePanelLayout(u8 *, int),
+    SetControlVisibility(void *, int), ConfigureTransferPrompt(u8 *, int, int, CB),
+    ResetTransferChoiceWidgets5To6(u8 *), ShowTransferChoiceMessage(u8 *, void *);
 }
 struct Drag {
   u8 pad[0xd0];
@@ -23,14 +40,14 @@ struct Store {
 extern "C" {
 extern Store *target_021a2b90;
 extern u8 target_020c97d8[];
-void target_02005ba4(void *, int), target_02011960(void *, int, int),
-    target_021f43c0(u8 *, int);
-unsigned short *target_020059b4(void *);
+void PlaySoundEffect(void *, int), SetEntryAnimation(void *, int, int),
+    RefreshTransferRecordList(u8 *, int);
+unsigned short *GetTouchPosition(void *);
 }
 
-extern "C" void ov005_021f72b0_usa_StartTransferScrollDrag(u8 *s, u8 *w) {
+extern "C" void StartTransferScrollDrag(u8 *s, u8 *w) {
   Drag *p = &target_021a2b90->scroll;
-  target_02005ba4(s + 0x4bb88, 5);
+  PlaySoundEffect(s + 0x4bb88, 5);
   {
     CB cb = target_02204fa0[161];
     cb.encodedThisAdjustment -= 112;
@@ -41,15 +58,15 @@ extern "C" void ov005_021f72b0_usa_StartTransferScrollDrag(u8 *s, u8 *w) {
     cb.encodedThisAdjustment -= 112;
     *(CB *)(w + 0x5c) = cb;
   }
-  p->x = target_020059b4(target_020c97d8)[0];
-  p->y = target_020059b4(target_020c97d8)[1];
+  p->x = GetTouchPosition(target_020c97d8)[0];
+  p->y = GetTouchPosition(target_020c97d8)[1];
   for (int i = 0; i < 9; i++)
-    target_02011960(&((Widget *)(s + 0x11bcc))[i + 13], 0, 1);
-  target_02011960(s + 0x13b6c, 0, 1);
-  target_02011960(s + 0x13cdc, 0, 1);
+    SetEntryAnimation(&((Widget *)(s + 0x11bcc))[i + 13], 0, 1);
+  SetEntryAnimation(s + 0x13b6c, 0, 1);
+  SetEntryAnimation(s + 0x13cdc, 0, 1);
   p->origin = *(short *)(s + 0x12e92);
-  target_021f43c0(s, -1);
-  target_02005ba4(s + 0x4bb88, 44);
-  target_02005ba4(s + 0x4bb88, 46);
+  RefreshTransferRecordList(s, -1);
+  PlaySoundEffect(s + 0x4bb88, 44);
+  PlaySoundEffect(s + 0x4bb88, 46);
   p->moved = 0;
 }

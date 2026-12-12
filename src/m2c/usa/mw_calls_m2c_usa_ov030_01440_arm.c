@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfigureSoundChannelLocked target_020a0b2c
+#define StartOwnerBroadcast target_0223f03c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -19,14 +23,14 @@ typedef s64 M2C_UNK64;
 
 
  target_020989ec();
- target_020a0b2c();
- target_0223f03c();
+ ConfigureSoundChannelLocked();
+ StartOwnerBroadcast();
  target_02240930();
  target_02241000();
 extern void *target_022557cc;
 
 void ov030_0224157c_usa_m2c(void) {
-    target_0223f03c(M2C_FIELD(target_022557cc, s32 *, 0xAC8), M2C_FIELD(target_022557cc, u16 *, 0x648));
+    StartOwnerBroadcast(M2C_FIELD(target_022557cc, s32 *, 0xAC8), M2C_FIELD(target_022557cc, u16 *, 0x648));
 }
 
 s32 ov030_02241080_usa_m2c(void) {
@@ -47,6 +51,6 @@ void ov030_02241f6c_usa_m2c(M2C_UNK arg0) {
 }
 
 void ov030_022414c4_usa_m2c(void) {
-    target_020a0b2c(1);
+    ConfigureSoundChannelLocked(1);
 }
 

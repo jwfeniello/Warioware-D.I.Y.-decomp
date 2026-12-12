@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FillWords_02095524 target_02095524
+#define MemCopyAsm target_020956d8
+#define RestartSearch target_0220e124
+#define RecoveredRoutine_0220dbc0 target_0220dbc0
+#define GetIPAddress target_0220e97c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -21,11 +28,11 @@ typedef s64 M2C_UNK64;
  target_020850ec();
  target_02085394();
  target_020854b0();
- target_02095524();
- target_020956d8();
+ FillWords_02095524();
+ MemCopyAsm();
  target_0220c9b8();
  target_0220ca8c();
- target_0220e124();
+ RestartSearch();
  target_02212640();
  target_02212738();
 extern M2C_UNK target_0224bc74;
@@ -36,12 +43,12 @@ s32 target_022127a0();
 s32 target_022127e0();
 u32 target_020856c0();
 u8 target_0220ca70();
-u8 target_0220dbc0();
+u8 RecoveredRoutine_0220dbc0();
 u8 target_0220dc20();
 u8 target_0220de14();
 u8 target_0220dea4();
 u8 target_0220e918();
-u8 target_0220e97c();
+u8 GetIPAddress();
 u8 target_0220ea0c();
 u8 target_0220ea38();
 u8 target_0220eaa4();
@@ -53,15 +60,15 @@ u8 ov030_0220dae0_usa_m2c_sweep_sp2p4_byte(s32 arg0) {
     temp_r4 = target_0220c9b8(0x10);
     switch (arg0) {
     case 0:
-        target_02095524(0, ((void *)temp_r4) + 0x300, 0x144);
-        M2C_FIELD(temp_r4, u8 *, 0xD10) = target_0220dbc0(temp_r4);
+        FillWords_02095524(0, ((void *)temp_r4) + 0x300, 0x144);
+        M2C_FIELD(temp_r4, u8 *, 0xD10) = RecoveredRoutine_0220dbc0(temp_r4);
         break;
     case 1:
         M2C_FIELD(temp_r4, u8 *, 0xD10) = target_0220de14();
         M2C_FIELD(temp_r4, u8 *, 0xD0F) = target_0220dea4(temp_r4);
         break;
     case 2:
-        target_02095524(0, ((void *)temp_r4) + 0x300, 0x144);
+        FillWords_02095524(0, ((void *)temp_r4) + 0x300, 0x144);
         M2C_FIELD(temp_r4, u8 *, 0xD0F) = 0U;
         M2C_FIELD(temp_r4, u8 *, 0xD10) = target_0220dc20(temp_r4);
         break;
@@ -86,7 +93,7 @@ u8 ov030_0220dee8_usa_m2c_sweep_sp2p4_natural(void) {
             var_r5 = 7;
             M2C_FIELD((temp_r4 + (M2C_FIELD(temp_r4, u8 *, 0xD13) * 4)), s8 *, 0x444) = 0;
         } else if (((u32) var_r5 >= 3U) && ((u32) var_r5 <= 5U)) {
-            target_0220e124(var_r5);
+            RestartSearch(var_r5);
         }
         break;
     case 6:
@@ -124,7 +131,7 @@ u8 ov030_0220e81c_usa_m2c_sweep_sp2p4_natural(void) {
             var_r4 = target_0220e918(temp_r5);
             break;
         case 2:
-            var_r4 = target_0220e97c(temp_r5);
+            var_r4 = GetIPAddress(temp_r5);
             break;
         case 3:
             var_r4 = target_0220ea0c();
@@ -183,7 +190,7 @@ u8 ov030_0220ea38_usa_m2c_sweep_sp2p4_natural(void *arg0) {
 void ov030_0220eae8_usa_m2c_sweep_sp2p4_byte(void *arg0, void *arg1, void *arg2) {
     void *temp_r5;
 
-    target_020956d8(&target_0224bc74, arg2, 0x58);
+    MemCopyAsm(&target_0224bc74, arg2, 0x58);
     M2C_FIELD(arg2, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
     M2C_FIELD(arg2, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 4);
     if ((u32) M2C_FIELD(arg1, u8 *, 0xD0D) >= 6U) {

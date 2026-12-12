@@ -1,3 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowCreationModePrompt ov012_021dfd4c_usa_Function
+#define MemCopyAsm target_020956d8
+#define IsValidArchiveHeader target_0202da58
+#define SelectFirstAvailableCreationSlot_021e4774 target_021e4774
+#define DrawSongOverviewNotes target_021e8c5c
+#define DrawCreationModeBackgrounds target_021e787c
+#define RefreshCreationModeStatusDisplay target_021e7c8c
+#define GetMessageString target_0200c3cc
+#define SizePromptToText target_020388fc
+#define ConfigurePromptWindow_02038514 target_02038514
+#define PlaySoundEffect target_02005ba4
+#define ShowControlWithParams target_02012198
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -15,20 +29,20 @@ union Pair {
 
 
 extern "C" {
-int target_0202da58(void *);
+int IsValidArchiveHeader(void *);
 void target_021e00d8(void *);
 void target_021e5844(void *);
-void target_021e4774(void *);
-void target_020956d8(void *, void *, int);
-void target_021e8c5c(void *);
+void SelectFirstAvailableCreationSlot_021e4774(void *);
+void MemCopyAsm(void *, void *, int);
+void DrawSongOverviewNotes(void *);
 void target_021e914c(void *);
-void target_021e787c(void *);
-void target_021e7c8c(void *);
-int target_0200c3cc(void *, int);
-void target_020388fc(void *, void *, int, int, int, int, int, int);
-void target_02038514(void *, Pair, Pair);
-void target_02005ba4(void *, int);
-void target_02012198(void *, int, int, int, int);
+void DrawCreationModeBackgrounds(void *);
+void RefreshCreationModeStatusDisplay(void *);
+int GetMessageString(void *, int);
+void SizePromptToText(void *, void *, int, int, int, int, int, int);
+void ConfigurePromptWindow_02038514(void *, Pair, Pair);
+void PlaySoundEffect(void *, int);
+void ShowControlWithParams(void *, int, int, int, int);
 
 extern u8 target_021a2b66[];
 extern u8 target_021a5d24[];
@@ -54,10 +68,10 @@ extern Pair target_020bfc00;
 
 #define CUR (target_021cad24.cur)
 
-extern "C" void ov012_021dfd4c_usa_Function(u8 *self) {
+extern "C" void ShowCreationModePrompt(u8 *self) {
   if (target_021a2b66[0] != 0) {
     u8 *f = target_021a5d24;
-    if (target_0202da58(f) != 0) {
+    if (IsValidArchiveHeader(f) != 0) {
       switch (target_021a2cb0) {
       case 0:
         if (target_021a2ca8 == 0) {
@@ -68,7 +82,7 @@ extern "C" void ov012_021dfd4c_usa_Function(u8 *self) {
         } else {
           CUR = f;
           target_021e00d8(self);
-          target_021e4774(self);
+          SelectFirstAvailableCreationSlot_021e4774(self);
         }
         break;
       case 1: {
@@ -78,7 +92,7 @@ extern "C" void ov012_021dfd4c_usa_Function(u8 *self) {
           target_021a2b66[0] = 0;
           target_021a2c98 = target_021a2ca8 - 1;
           target_021e00d8(self);
-          target_020956d8(target_021b1685, *cb + 0xb961, 0x114);
+          MemCopyAsm(target_021b1685, *cb + 0xb961, 0x114);
         } else {
           u8 **cb = &CUR;
           *cb = target_021b5d24;
@@ -86,17 +100,17 @@ extern "C" void ov012_021dfd4c_usa_Function(u8 *self) {
           target_021a2b66[0] = 0;
           target_021a2c98 = target_021a2ca8 - 1;
           target_021e00d8(self);
-          target_020956d8(target_021a5e2b + target_021a2c9c * 0x114, *cb + 0xb961, 0x114);
+          MemCopyAsm(target_021a5e2b + target_021a2c9c * 0x114, *cb + 0xb961, 0x114);
         }
-        target_021e8c5c(self);
+        DrawSongOverviewNotes(self);
         target_021e914c(self);
-        target_021e787c(self);
-        target_021e7c8c(self);
-        int str = target_0200c3cc(target_021a2760, 0xa0005);
-        target_020388fc(self, self + 0x27e4, str, 0x260, 1, 0xb, 0xc, 0x14);
+        DrawCreationModeBackgrounds(self);
+        RefreshCreationModeStatusDisplay(self);
+        int str = GetMessageString(target_021a2760, 0xa0005);
+        SizePromptToText(self, self + 0x27e4, str, 0x260, 1, 0xb, 0xc, 0x14);
         Pair t = target_020bfc00;
-        target_02038514(self, t, t);
-        target_02005ba4(self + 0x285c, 0x23);
+        ConfigurePromptWindow_02038514(self, t, t);
+        PlaySoundEffect(self + 0x285c, 0x23);
         break;
       }
       }
@@ -109,6 +123,6 @@ extern "C" void ov012_021dfd4c_usa_Function(u8 *self) {
   } else {
     target_021e00d8(self);
   }
-  target_02012198(self + 0x1e414, 1, 0x10, 1, 1);
+  ShowControlWithParams(self + 0x1e414, 1, 0x10, 1, 1);
   *(Pair *)(self + 0x1e4c8) = target_020bfc00;
 }

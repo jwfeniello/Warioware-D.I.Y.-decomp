@@ -1,29 +1,39 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawBackgroundMessage ov001_021dfd54_usa_DrawBackgroundMessage
+#define GetGraphicsTileBase target_02008ac0
+#define GetBackgroundMapAddress target_02009d54
+#define DrawTextDefaultFont target_0208b098
+#define NNS_G2dMapScrToCharText target_0208b14c
+#define NNSi_G2dTextCanvasDrawText target_0208b7c8
+#define GetMessageString target_0200c3cc
+#define MemClear target_020b68d0
+/* NAMES END */
 #include "src/guided_codegen/usa/text_direction.h"
 extern "C" {
-u8 *target_02008ac0(int), *target_02009d54(int);
-void target_0208b098(CharCanvas *, u8 *, int, int, int),
-    target_0208b14c(u8 *, int, int, int, int, int, int, int);
-void target_0208b7c8(TextCanvas *, int, int, int, int, const char *, Direction);
+u8 *GetGraphicsTileBase(int), *GetBackgroundMapAddress(int);
+void DrawTextDefaultFont(CharCanvas *, u8 *, int, int, int),
+    NNS_G2dMapScrToCharText(u8 *, int, int, int, int, int, int, int);
+void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
 extern u8 target_021a0a38[], target_021a2760[];
 extern int target_021a2b88, target_021e0368[];
-const char *target_0200c3cc(u8 *, int);
+const char *GetMessageString(u8 *, int);
 }
 
-extern "C" void ov001_021dfd54_usa_DrawBackgroundMessage() {
+extern "C" void DrawBackgroundMessage() {
   CharCanvas chars;
   TextCanvas canvas;
-  target_0208b098(&chars, target_02008ac0(36) + 0x600, 10, 13, 4);
+  DrawTextDefaultFont(&chars, GetGraphicsTileBase(36) + 0x600, 10, 13, 4);
   chars.methods->clear(&chars, 7);
-  target_0208b14c(target_02009d54(36), 10, 13, 1, 1, 64, 48, 9);
+  NNS_G2dMapScrToCharText(GetBackgroundMapAddress(36), 10, 13, 1, 1, 64, 48, 9);
   canvas.characters = &chars;
   canvas.font = target_021a0a38;
   canvas.horizontalSpacing = 0;
   canvas.verticalSpacing = 1;
   const char *text =
-      target_0200c3cc(target_021a2760, target_021e0368[target_021a2b88]);
+      GetMessageString(target_021a2760, target_021e0368[target_021a2b88]);
   Direction dir;
   void *font = canvas.font;
-  target_020b68d0(&dir, sizeof(dir));
+  MemClear(&dir, sizeof(dir));
   switch (static_cast<const CanvasFont *>(font)->info->glyph->flags) {
   case 0:
   case 7:
@@ -43,5 +53,5 @@ extern "C" void ov001_021dfd54_usa_DrawBackgroundMessage() {
     break;
   }
 
-  target_0208b7c8(&canvas, 0, 5, 1, 0x209, text, dir);
+  NNSi_G2dTextCanvasDrawText(&canvas, 0, 5, 1, 0x209, text, dir);
 }

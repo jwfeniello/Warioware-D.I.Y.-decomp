@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ProcessWdsInfo target_0220f920
+#define OS_IsThreadTerminated target_02093410
+#define OS_GetTick target_02094654
+#define Strlen_020ab40c target_020ab40c
+#define strcmp target_020ab570
+#define SvlParseHttp target_02213e14
+#define UnsignedLongLongDivide target_020b3f00
+#define OS_Sleep target_020936b0
+#define MemCopyAsm target_020956d8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -52,16 +63,16 @@ extern int target_0205dd50();
 extern int target_0206c9f4();
 extern int target_0207fe50();
 extern int target_020856c0();
-extern int target_02093410();
-extern int target_02094654();
-extern int target_020ab40c();
-extern int target_020ab570();
+extern int OS_IsThreadTerminated();
+extern int OS_GetTick();
+extern int Strlen_020ab40c();
+extern int strcmp();
 extern int target_0220c4a8();
 extern int target_0220c578();
 extern int target_0220c66c();
 extern int target_0220f8b0();
-extern int target_0220f920();
-extern int target_02213e14();
+extern int ProcessWdsInfo();
+extern int SvlParseHttp();
 extern int target_02215c0c();
 extern int target_02215f40();
 extern int target_02216230();
@@ -99,7 +110,7 @@ extern u8 target_0225287c[];
 extern u8 target_02252a08[];
 extern u8 target_02252a1c[];
 extern unsigned char target_022209f4();
-extern unsigned int target_020b3f00();
+extern unsigned int UnsignedLongLongDivide();
 extern unsigned int target_0221a00c();
 extern unsigned int target_02220a58();
 extern unsigned int target_02220f80();
@@ -108,8 +119,8 @@ extern void * target_02221b20();
 extern void target_02071188();
 extern void target_0207406c();
 extern void target_020742c8();
-extern void target_020936b0();
-extern void target_020956d8();
+extern void OS_Sleep();
+extern void MemCopyAsm();
 extern void target_0220fc58();
 extern void target_0220fc74();
 extern void target_02211974();
@@ -160,7 +171,7 @@ int  ov030_02215f40_usa_compiled_candidate()
     {
       case 1:
         *(u32 *)(*(u32 *)(target_02252850 + 0x4)) = 0;
-        result = target_0220f920(0, v3, v0, v1);
+        result = ProcessWdsInfo(0, v3, v0, v1);
         *(u32 *)((*(u32 *)(target_02252850 + 0x4)) + 16) = result;
         break;
       case 2:

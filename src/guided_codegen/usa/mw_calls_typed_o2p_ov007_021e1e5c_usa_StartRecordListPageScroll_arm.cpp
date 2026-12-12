@@ -1,17 +1,22 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartRecordListPageScroll ov007_021e1e5c_usa_StartRecordListPageScroll
+#define GetTouchPosition target_020059b4
+#define PlaySoundEffect target_02005ba4
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_020c97d8[];
-unsigned short *target_020059b4(void *);
-void target_02005ba4(void *, int);
+unsigned short *GetTouchPosition(void *);
+void PlaySoundEffect(void *, int);
 }
 struct Callback {
   int fn, adjust;
 };
 extern "C" u8 target_021e5260[];
 
-extern "C" void ov007_021e1e5c_usa_StartRecordListPageScroll(u8 *s,
+extern "C" void StartRecordListPageScroll(u8 *s,
                                                              u8 *control) {
-  int y = target_020059b4(target_020c97d8)[1];
+  int y = GetTouchPosition(target_020c97d8)[1];
   int top = *(short *)(s + 0xa6e2);
   int bottom = *(short *)(s + 0xa852);
   {
@@ -43,5 +48,5 @@ extern "C" void ov007_021e1e5c_usa_StartRecordListPageScroll(u8 *s,
     *(int *)(s + 0x11934) = *(int *)(s + 0x1192c);
   }
   *(int *)(s + 0x11f7c) = 16;
-  target_02005ba4(s + 0xf350, 5);
+  PlaySoundEffect(s + 0xf350, 5);
 }

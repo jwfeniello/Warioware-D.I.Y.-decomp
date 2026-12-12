@@ -1,4 +1,59 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowShopRecordResultPrompt ov002_021e4448_usa_point_update
+#define PlaySoundEffect target_02005ba4
+#define ShowControlWithParams target_02012198
+#define SaveRecordAndUpdateControls target_020400f8
+#define GetTransferContext_020263b8 target_020263b8
+#define MemFill32_0209561c target_0209561c
+#define strcpy target_020ab428
+#define Call_QueueWorkerCommand1 target_02026814
+#define IsValidArchiveHeader target_0202da58
+#define GetObjectAnimationByte15 target_020310a4
+#define GetObjectAnimationByte16 target_02031458
+#define ResolveScriptVariableOperandS32 target_0204ce94
+#define FS_OpenFile target_02098d78
+#define FileResetSeekState target_02098dc0
+#define _s32_div_f target_020b3f68
+#define RuntimeU32Div target_020b4174
+#define GetMessageString target_0200c3cc
+#define SeekControlAnimationToEnd target_0200e360
+#define Strlen_020ab40c target_020ab40c
+#define GetCappedSceneCounter target_021f08d0
+#define DecodeBase64 target_022141e4
+#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define GetScriptVariableSlot target_02048db8
+#define ApplySpriteOnce target_02005bbc
+#define StopSoundHandle_02005be0 target_02005be0
+#define ResetMenuSoundState target_02005f8c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define StartWidgetMotionDefault target_0200d75c
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+#define UpdateObjectAnimationRecord target_02033140
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define SetSelectionPromptLayout target_02038880
+#define GX_SetGraphicsMode target_0208fdc8
+#define SetSubBgMode target_0208fe30
+#define G2x_SetBGyAffine_ target_02091324
+#define MI_StopDma target_0209528c
+#define InitFileHandle target_02098a98
+#define OpenRecordSlotPicker target_021e0ae8
+#define ConfigureSceneDisplayControls target_021e296c
+#define InitializeSceneSelectionWidgets target_021e2abc
+#define UpdateSceneSelectionPalette target_021e3268
+#define UpdateSceneSelectionWidget target_021e3358
+#define RefreshScenePaletteWidgets target_021e3684
+#define UpdateScenePaletteButton target_021e37c4
+#define OpenTextPreviewEditor target_021e3dec
+#define ConfigureSceneDisplayWindow target_021e4064
+#define ClampInt_021e4664 target_021e4664
+#define AnimateEntryScoreWidget target_021e65f4
+#define DisplayMenuStatRows target_021ea950
+#define DisplayMenuRecordStats target_021eab08
+#define WriteCanvasToEditTarget target_021f51f4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +85,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK * target_020263b8(void);
-M2C_UNK target_0209561c();
-M2C_UNK target_020ab428();
+M2C_UNK * GetTransferContext_020263b8(void);
+M2C_UNK MemFill32_0209561c();
+M2C_UNK strcpy();
 M2C_UNK target_0223b89c();
 M2C_UNK target_0223b8b4();
 M2C_UNK target_022433a8();
@@ -77,87 +132,87 @@ extern u32 target_021a2c94;
 extern u64 target_020b4174_pair();
 extern u8 target_021a2b6e;
 extern void *target_021a2b90;
-s32 target_02026814(s32, M2C_UNK *, void *, s32, u8 *);
-s32 target_0202da58(void *);
-s32 target_020310a4(s32, s32, s32);
-s32 target_02031458(s32, s32, s32);
-s32 target_0204ce94(void **, s32 *, u32 *);
+s32 Call_QueueWorkerCommand1(s32, M2C_UNK *, void *, s32, u8 *);
+s32 IsValidArchiveHeader(void *);
+s32 GetObjectAnimationByte15(s32, s32, s32);
+s32 GetObjectAnimationByte16(s32, s32, s32);
+s32 ResolveScriptVariableOperandS32(void **, s32 *, u32 *);
 s32 target_0205db20();
 s32 target_0205dcb0();
-s32 target_02098d78(M2C_UNK *, s32);
-s32 target_02098dc0(M2C_UNK *);
+s32 FS_OpenFile(M2C_UNK *, s32);
+s32 FileResetSeekState(M2C_UNK *);
 s32 target_020a1f60(M2C_UNK *, s32 *, u32);
 s32 target_020a2450(void *, void *);
-s32 target_020b3f68(s32, s32);
-s32 target_020b4174(s32, s32);
+s32 _s32_div_f(s32, s32);
+s32 RuntimeU32Div(s32, s32);
 s32 target_02218df8();
 s32 target_02245634();
 s32 target_02245f50();
 s32 target_02245f94();
 s32 target_02246fc0(void *, s32 *);
 s32 target_022471a4(void *, s32, s8 *, s32, s32);
-s8 * target_0200c3cc(M2C_UNK *, s32);
+s8 * GetMessageString(M2C_UNK *, s32);
 s8 * target_022123ec();
-u32 target_0200e360(void *);
+u32 SeekControlAnimationToEnd(void *);
 u32 target_0208f7e8();
 u32 target_020a1ee0(M2C_UNK *);
-u32 target_020ab40c();
-u32 target_021f08d0(s32);
-u32 target_022141e4();
-u8 target_0204c6d4(void **, u8 *, u32 *);
-void * target_02048db8(M2C_UNK *, u32);
+u32 Strlen_020ab40c();
+u32 GetCappedSceneCounter(s32);
+u32 DecodeBase64();
+u8 ResolveScriptVariableOperandU8(void **, u8 *, u32 *);
+void * GetScriptVariableSlot(M2C_UNK *, u32);
 void * target_02218530();
-void target_02005ba4(void *, s32);
-void target_02005bbc(void *, s32);
-void target_02005be0(void *, s32);
-void target_02005f8c(void *, s32);
-void target_0200aa2c(void *, s16);
-void target_0200d75c(s16, u8, s32, s32, s32, s32);
-void target_0200d814(void *);
-void target_0200ea20(void *, s32);
-void target_02012198(void *, s32, s32, s32, u8);
-void target_02033140(void *);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_020386ec(void *, void *, s32, s32);
-void target_02038880(void *, s16, s16, u16, u16, s16, s16, u16, u16, void *, s32, s32, s32, s32, s32, s32, s16);
-void target_020400f8(void *);
-void target_0208fdc8(u16, s32, s32);
-void target_0208fe30(s32);
-void target_02091324(void *, void *, s32, s32, s32, s32);
-void target_0209528c(s32);
-void target_02098a98(M2C_UNK *);
+void PlaySoundEffect(void *, s32);
+void ApplySpriteOnce(void *, s32);
+void StopSoundHandle_02005be0(void *, s32);
+void ResetMenuSoundState(void *, s32);
+void SetSpriteAnimationIndex(void *, s16);
+void StartWidgetMotionDefault(s16, u8, s32, s32, s32, s32);
+void UpdateAnimationTimer(void *);
+void SetControlVisibility(void *, s32);
+void ShowControlWithParams(void *, s32, s32, s32, u8);
+void UpdateObjectAnimationRecord(void *);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void ConfigurePromptWindow_020386ec(void *, void *, s32, s32);
+void SetSelectionPromptLayout(void *, s16, s16, u16, u16, s16, s16, u16, u16, void *, s32, s32, s32, s32, s32, s32, s16);
+void SaveRecordAndUpdateControls(void *);
+void GX_SetGraphicsMode(u16, s32, s32);
+void SetSubBgMode(s32);
+void G2x_SetBGyAffine_(void *, void *, s32, s32, s32, s32);
+void MI_StopDma(s32);
+void InitFileHandle(M2C_UNK *);
 void target_021defd8(void *);
-void target_021e0ae8(void *);
-void target_021e296c(void *);
-void target_021e2abc(s32);
-void target_021e3268(void *, s32);
-void target_021e3358(void *, s32);
-void target_021e3684(void *, s32);
-void target_021e37c4(void *, s32);
-void target_021e3dec(void *);
-void target_021e4064(void *, u32);
-void target_021e4664(s32 *, s32, s32);
-void target_021e65f4(void *, s32);
-void target_021ea950(void *, M2C_UNK *);
-void target_021eab08(void *, M2C_UNK *);
-void target_021f51f4(void *);
+void OpenRecordSlotPicker(void *);
+void ConfigureSceneDisplayControls(void *);
+void InitializeSceneSelectionWidgets(s32);
+void UpdateSceneSelectionPalette(void *, s32);
+void UpdateSceneSelectionWidget(void *, s32);
+void RefreshScenePaletteWidgets(void *, s32);
+void UpdateScenePaletteButton(void *, s32);
+void OpenTextPreviewEditor(void *);
+void ConfigureSceneDisplayWindow(void *, u32);
+void ClampInt_021e4664(s32 *, s32, s32);
+void AnimateEntryScoreWidget(void *, s32);
+void DisplayMenuStatRows(void *, M2C_UNK *);
+void DisplayMenuRecordStats(void *, M2C_UNK *);
+void WriteCanvasToEditTarget(void *);
 void target_02236414();
 void target_022365b0();
 void target_02236a88();
 void target_022472a0(s8 *, s8 *);
 
-void ov002_021e4448_usa_point_update(void *arg0) {
+void ShowShopRecordResultPrompt(void *arg0) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     u8 outgoing_0;
     s32 temp_r1;
 
-    target_02005ba4(arg0 + 0x120, 9);
+    PlaySoundEffect(arg0 + 0x120, 9);
     M2C_FIELD(arg0, u8 *, 0x59) = (u8) ((M2C_FIELD(arg0, u8 *, 0x59) & ~1) | 1);
     M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) | 0x80);
-    target_020400f8(arg0 + 0x18128);
+    SaveRecordAndUpdateControls(arg0 + 0x18128);
     outgoing_0 = 1;
-    target_02012198(arg0 + 0x2208C, 2, 0x10, 1, outgoing_0);
+    ShowControlWithParams(arg0 + 0x2208C, 2, 0x10, 1, outgoing_0);
     {
         struct Point { s32 x, y; } point;
         point.x = M2C_FIELD(&target_021ef7c0, s32 *, 0x2A8);

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetSlotValue3Alt main_0204f4e0_usa_m2c_register
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,7 +23,7 @@ typedef s64 M2C_UNK64;
 
 
 
-u32 main_0204f4e0_usa_m2c_register(s32 arg0, s32 arg1) {
+u32 GetSlotValue3Alt(s32 arg0, s32 arg1) {
     if ((arg1 >= 0) && (arg1 < 3)) {
         return M2C_FIELD((arg0 + (arg1 * 4)), u32 *, 0x10);
     }

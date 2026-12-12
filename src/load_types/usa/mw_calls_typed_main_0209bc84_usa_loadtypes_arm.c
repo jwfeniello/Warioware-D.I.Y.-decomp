@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PM_GetBackLight main_0209bc84_usa_loadtypes
+#define RunWithHandlerAndGetResult target_0209b9ac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,14 +49,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_0209b9ac();
+extern int RunWithHandlerAndGetResult();
 
-int  main_0209bc84_usa_loadtypes(int a1, int a2)
+int  PM_GetBackLight(int a1, int a2)
 {
   int result; 
   u16 v5; 
 
-  result = target_0209b9ac(15, 1, (int)&v5);
+  result = RunWithHandlerAndGetResult(15, 1, (int)&v5);
   if ( result == 0 )
   {
     if ( a1 != 0 )

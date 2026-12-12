@@ -1,11 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTransferResultCallbacks ov005_021e8a9c_usa_SetTransferResultCallbacks
+#define ReadTransferSelectionAndReply target_021e5a34
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern u8 target_02205fa0[];
-u8 target_021e5a34(u8 *, int);
+u8 ReadTransferSelectionAndReply(u8 *, int);
 }
 
-extern "C" void ov005_021e8a9c_usa_SetTransferResultCallbacks(u8 *s) {
-  int result = target_021e5a34(*(u8 **)(s + 0x28e7c), 1);
+extern "C" void SetTransferResultCallbacks(u8 *s) {
+  int result = ReadTransferSelectionAndReply(*(u8 **)(s + 0x28e7c), 1);
   switch (result) {
   case 1: {
     *(MemberCallbackRecord *)(s + 0x2588) =

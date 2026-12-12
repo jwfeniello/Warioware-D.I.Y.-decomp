@@ -1,3 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleRecordLabelTouch ov007_021e0e78_usa_Function
+#define GetTouchPosition target_020059b4
+#define PlaySoundEffect target_02005ba4
+#define GetSpriteTileNumber target_0200aa84
+#define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
+#define SetRect_0203734c target_0203734c
+#define DrawOrientedText target_020175e4
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -9,13 +19,13 @@ typedef unsigned int u32;
 #define UH(p, o) (*(u16 *)((u8 *)(p) + (o)))
 
 extern "C" {
-u16 *target_020059b4(u8 *);
-void target_02005ba4(u8 *, s32);
-s32 target_0200aa84(u8 *);
-void target_0208b0c4(u8 *, u32, s32, s32, s32);
-void target_0203734c(u8 *, u8 *, u8 *, s32, s32);
-void target_020175e4(u8 *, s32, s32, s32, s32, u8 *);
-void target_0200ea20(u8 *, s32);
+u16 *GetTouchPosition(u8 *);
+void PlaySoundEffect(u8 *, s32);
+s32 GetSpriteTileNumber(u8 *);
+void NNS_G2dCharCanvasInitForOBJ1D(u8 *, u32, s32, s32, s32);
+void SetRect_0203734c(u8 *, u8 *, u8 *, s32, s32);
+void DrawOrientedText(u8 *, s32, s32, s32, s32, u8 *);
+void SetControlVisibility(u8 *, s32);
 extern u8 target_020c97d8[];
 extern u8 target_021a0a38[];
 extern u8 target_021e5260[];
@@ -86,7 +96,7 @@ struct VT { void (*f0)(ObjA *); void (*f1)(ObjA *, s32); };
 struct ObjA { u8 d[0x14]; VT *vt; };
 typedef void (*VFunc)(u8 *, s32);
 
-extern "C" void ov007_021e0e78_usa_Function(S *s, Wd *w)
+extern "C" void HandleRecordLabelTouch(S *s, Wd *w)
 {
     u8 objA[24];
     u8 objB[16];
@@ -94,8 +104,8 @@ extern "C" void ov007_021e0e78_usa_Function(S *s, Wd *w)
     P2 b2;
     if (s->w11930 != s->w1192c || s->w11c38 != 0 || s->b11c3c != 0)
         return;
-    s32 x = *target_020059b4(target_020c97d8);
-    s32 y = target_020059b4(target_020c97d8)[1];
+    s32 x = *GetTouchPosition(target_020c97d8);
+    s32 y = GetTouchPosition(target_020c97d8)[1];
     if (x < 8 || x > 0xf0 || y < 0x50 || y > 0xa0)
         return;
     a2.v[0] = W(target_021e5260, 0x100);
@@ -105,7 +115,7 @@ extern "C" void ov007_021e0e78_usa_Function(S *s, Wd *w)
     b2.v[1] = W(target_021e5260, 0xfc) - 0x70;
     w->p5c = b2;
     s->b19050 = 1;
-    target_02005ba4(s->of350, 0x32);
+    PlaySoundEffect(s->of350, 0x32);
     s->w19044 = s->w1192c;
     s->w1903c = 0;
     s->w19040 = 0;
@@ -123,14 +133,14 @@ extern "C" void ov007_021e0e78_usa_Function(S *s, Wd *w)
     s->h9152 = (s16)s->w11f70;
     s32 a = s->pairs[idx].a;
     s32 b = s->pairs[idx].b;
-    s32 v = target_0200aa84(s->o9094);
-    target_0208b0c4(objA, v * 0x80 + 0x6400000, 10, 2, 4);
+    s32 v = GetSpriteTileNumber(s->o9094);
+    NNS_G2dCharCanvasInitForOBJ1D(objA, v * 0x80 + 0x6400000, 10, 2, 4);
     ((ObjA *)objA)->vt->f1((ObjA *)objA, 0);
-    target_0203734c(objB, objA, target_021a0a38, 0, 1);
-    target_020175e4(objB, 0, 9, 1, 0x20a, s->af3dc + a * 0x32a + b * 0x2d);
+    SetRect_0203734c(objB, objA, target_021a0a38, 0, 1);
+    DrawOrientedText(objB, 0, 9, 1, 0x20a, s->af3dc + a * 0x32a + b * 0x2d);
     s->h92c2 = w->h16;
     for (s32 i = 0x2b; i < 0x2e; i++)
-        target_0200ea20((u8 *)s + 0x51fc + i * 0x170, 1);
+        SetControlVisibility((u8 *)s + 0x51fc + i * 0x170, 1);
     s->w1195c = idx;
     s->w11960 = -1;
 }

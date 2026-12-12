@@ -1,4 +1,62 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowMenuScreenAndReleaseWidgets ov002_021ecf58_usa_point_update
+#define ShowControlWithParams target_02012198
+#define ReleaseWidgetBuffers target_0203b2e8
+#define SetMenuDisplayStateAndZoom target_021e66e0
+#define LoadMenuScreenBackgrounds target_021e69a8
+#define SelectMenuCategoryAndRefresh target_021e7088
+#define ClearSaveRecordIfEnabled target_0202878c
+#define IsValidArchiveHeader target_0202da58
+#define IsMenuStateIdle target_02034e88
+#define IsSaveRecordMatchDefault target_02040060
+#define IsValidSlotIndex target_021de4e0
+#define CanUseSelectedMenuEntry target_021ec65c
+#define IsCurrentEntryFlagSet target_021ec6a8
+#define GetMenuBadgeIndex target_021ec6dc
+#define RollRecordRatingBonus target_021f26e0
+#define GetMessageString target_0200c3cc
+#define SeekControlAnimationToEnd target_0200e360
+#define GetLatestDate target_0202d3c4
+#define ShowMenuEntryDetailPanel target_021e96a8
+#define HasNonEmptyShopSlotEntry target_021e97a4
+#define _s32_div_f target_020b3f68
+#define RuntimeU32Div target_020b4174
+#define GetMenuEntryStatus target_0202a48c
+#define GetDateTimeFields target_0200131c
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define SetAnimationCallback target_0200ee5c
+#define MoveSpriteToObjectPos target_0200f144
+#define SetWidgetPositionX target_0200f5e0
+#define SetWidgetPositionY target_0200f610
+#define SetControlOffsetYAndRefresh target_0200f67c
+#define SetWidgetListVisibility target_020116a4
+#define SetEntryAnimation target_02011960
+#define InitAndSetField40 target_020176ac
+#define SetMenuEntryStatus target_0202a478
+#define SetDailyRecordEntry target_0202a688
+#define LoadValidatedArchiveRecordB target_0202bddc
+#define ActivateButtonAndPlaySound target_02037bd4
+#define LayoutKeyboardTextControls target_020422a8
+#define MemClear target_020b68d0
+#define SetRecordFlagBit target_021dfe10
+#define ShowSelectedMenuMessage target_021e2c58
+#define RefreshRecordMenuActions target_021e2e2c
+#define SetSelectedEntryPanelCallback target_021e5c04
+#define SetControlCallback_021e6574 target_021e6574
+#define AnimateEntryScoreWidget target_021e65f4
+#define SetMenuPanelControlsVisibility target_021e751c
+#define InitMenuButtonFromLayout target_021e9a6c
+#define ResetWidgetCallbacks target_021e9ab0
+#define SetMenuActionButtons target_021e9c2c
+#define SetMenuSecondaryActionButtons target_021e9fe4
+#define RefreshMenuEntryAndChildren target_021ea6d4
+#define ClampInt_021eaaec target_021eaaec
+#define DisplayMenuNumber target_021eb0c8
+#define SetMenuEntryAnimationState target_021eb1ec
+#define CopySelectionEntry target_021eb97c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,23 +114,23 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_0202878c();
-extern s32 target_0202da58();
-extern s32 target_02034e88();
-extern s32 target_02040060();
-extern s32 target_021de4e0();
-extern s32 target_021ec65c();
-extern s32 target_021ec6a8();
-extern s32 target_021ec6dc();
-extern s32 target_021f26e0();
-extern s8 * target_0200c3cc();
-extern u32 target_0200e360();
-extern u32 target_0202d3c4();
-extern u32 target_021e96a8();
-extern u32 target_021e97a4();
-extern u64 target_020b3f68();
-extern u64 target_020b4174();
-extern u8 target_0202a48c();
+extern s32 ClearSaveRecordIfEnabled();
+extern s32 IsValidArchiveHeader();
+extern s32 IsMenuStateIdle();
+extern s32 IsSaveRecordMatchDefault();
+extern s32 IsValidSlotIndex();
+extern s32 CanUseSelectedMenuEntry();
+extern s32 IsCurrentEntryFlagSet();
+extern s32 GetMenuBadgeIndex();
+extern s32 RollRecordRatingBonus();
+extern s8 * GetMessageString();
+extern u32 SeekControlAnimationToEnd();
+extern u32 GetLatestDate();
+extern u32 ShowMenuEntryDetailPanel();
+extern u32 HasNonEmptyShopSlotEntry();
+extern u64 _s32_div_f();
+extern u64 RuntimeU32Div();
+extern u8 GetMenuEntryStatus();
 extern u8 target_020c0b64[];
 extern u8 target_021a2760[];
 extern u8 target_021a2b67[];
@@ -90,55 +148,55 @@ extern u8 target_021cc990[];
 extern u8 target_021ed3bc[];
 extern u8 target_021ed3d4[];
 extern u8 target_021ef7c0[];
-extern void target_0200131c();
-extern void target_0200ea20();
-extern void target_0200ee2c();
-extern void target_0200ee5c();
-extern void target_0200f144();
-extern void target_0200f5e0();
-extern void target_0200f610();
-extern void target_0200f67c();
-extern void target_020116a4();
-extern void target_02011960();
-extern void target_02012198();
-extern void target_020176ac();
-extern void target_0202a478();
-extern void target_0202a688();
-extern void target_0202bddc();
-extern void target_02037bd4();
-extern void target_0203b2e8();
-extern void target_020422a8();
-extern void target_020b68d0();
-extern void target_021dfe10();
-extern void target_021e2c58();
-extern void target_021e2e2c();
-extern void target_021e5c04();
-extern void target_021e6574();
-extern void target_021e65f4();
-extern void target_021e66e0();
-extern void target_021e69a8();
-extern void target_021e7088();
-extern void target_021e751c();
-extern void target_021e9a6c();
-extern void target_021e9ab0();
-extern void target_021e9c2c();
-extern void target_021e9fe4();
-extern void target_021ea6d4();
-extern void target_021eaaec();
-extern void target_021eb0c8();
-extern void target_021eb1ec();
-extern void target_021eb97c();
+extern void GetDateTimeFields();
+extern void SetControlVisibility();
+extern void SetAnimationActive();
+extern void SetAnimationCallback();
+extern void MoveSpriteToObjectPos();
+extern void SetWidgetPositionX();
+extern void SetWidgetPositionY();
+extern void SetControlOffsetYAndRefresh();
+extern void SetWidgetListVisibility();
+extern void SetEntryAnimation();
+extern void ShowControlWithParams();
+extern void InitAndSetField40();
+extern void SetMenuEntryStatus();
+extern void SetDailyRecordEntry();
+extern void LoadValidatedArchiveRecordB();
+extern void ActivateButtonAndPlaySound();
+extern void ReleaseWidgetBuffers();
+extern void LayoutKeyboardTextControls();
+extern void MemClear();
+extern void SetRecordFlagBit();
+extern void ShowSelectedMenuMessage();
+extern void RefreshRecordMenuActions();
+extern void SetSelectedEntryPanelCallback();
+extern void SetControlCallback_021e6574();
+extern void AnimateEntryScoreWidget();
+extern void SetMenuDisplayStateAndZoom();
+extern void LoadMenuScreenBackgrounds();
+extern void SelectMenuCategoryAndRefresh();
+extern void SetMenuPanelControlsVisibility();
+extern void InitMenuButtonFromLayout();
+extern void ResetWidgetCallbacks();
+extern void SetMenuActionButtons();
+extern void SetMenuSecondaryActionButtons();
+extern void RefreshMenuEntryAndChildren();
+extern void ClampInt_021eaaec();
+extern void DisplayMenuNumber();
+extern void SetMenuEntryAnimationState();
+extern void CopySelectionEntry();
 
-void ov002_021ecf58_usa_point_update(undefined *arg0)
+void ShowMenuScreenAndReleaseWidgets(undefined *arg0)
 
 {
   int iVar1;
   
-  target_0203b2e8(arg0 + 0x225e4);
-  target_021e66e0(arg0,(*(u32 *)target_020c0b64),0,1);
-  target_021e69a8(arg0,(*(u32 *)target_020c0b64),0,1);
-  target_021e7088(arg0,(*(u32 *)target_020c0b64));
-  target_02012198(arg0 + 0x2208c,1,0x10,1,'\x01');
+  ReleaseWidgetBuffers(arg0 + 0x225e4);
+  SetMenuDisplayStateAndZoom(arg0,(*(u32 *)target_020c0b64),0,1);
+  LoadMenuScreenBackgrounds(arg0,(*(u32 *)target_020c0b64),0,1);
+  SelectMenuCategoryAndRefresh(arg0,(*(u32 *)target_020c0b64));
+  ShowControlWithParams(arg0 + 0x2208c,1,0x10,1,'\x01');
   {
       struct Point { int x,y; } point;
       point.x = (*(u32 *)(target_021ef7c0+0x98));

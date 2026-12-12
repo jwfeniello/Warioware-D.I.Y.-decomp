@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OS_WaitVBlankIntr target_02094be8
+#define HaltForever target_02094ec0
+#define InitGame target_0222da90
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,10 +23,10 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02094be8();
- target_02094ec0();
+ OS_WaitVBlankIntr();
+ HaltForever();
  target_0220fd68();
- target_0222da90();
+ InitGame();
  target_0222db58();
  target_0222ddd0();
  target_0222de28();
@@ -76,7 +81,7 @@ void ov030_0222e1dc_usa_m2c(void) {
 
 void ov030_0222e50c_usa_m2c(void) {
     if (target_02229399() != 1) {
-        target_02094ec0();
+        HaltForever();
     }
     target_022438d8(&target_022556f4);
 }
@@ -113,7 +118,7 @@ s32 ov030_0222d96c_usa_m2c(s32 arg0, u8 arg1, u32 arg2) {
     temp_r6 = target_0220fd78();
     target_0220fd68(&target_02250ef0);
     M2C_FIELD(&target_022556cc, u8 *, 1) = 0U;
-    target_0222da90();
+    InitGame();
     target_0222db58();
     target_0223d0e4();
     target_0222de28(&target_0222e6fc);
@@ -123,7 +128,7 @@ s32 ov030_0222d96c_usa_m2c(s32 arg0, u8 arg1, u32 arg2) {
         target_02244ad0(0);
         target_0224406c();
         target_02244938();
-        target_02094be8();
+        OS_WaitVBlankIntr();
     } while (M2C_FIELD(&target_022556cc, u8 *, 1) == 0);
     target_0222ddd0();
     target_0220fd68(temp_r6);

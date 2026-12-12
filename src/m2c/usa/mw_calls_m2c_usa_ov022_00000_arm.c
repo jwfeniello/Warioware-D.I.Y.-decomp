@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSceneFramesForMode ov022_021e9bdc_usa_m2c
+#define SetPrimarySceneFrame target_021eb180
+#define SetSecondarySceneFrame target_021eb1f8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,14 +23,14 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_021eb180();
- target_021eb1f8();
+ SetPrimarySceneFrame();
+ SetSecondarySceneFrame();
 extern M2C_UNK target_020c94f4;
 
-void ov022_021e9bdc_usa_m2c(void *arg0) {
+void SetSceneFramesForMode(void *arg0) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x6C) = 1;
     M2C_FIELD(&target_020c94f4, s32 *, 0x194) = 1;
-    target_021eb180(arg0, 0xA);
-    target_021eb1f8(arg0, 0x42, 1, 0);
+    SetPrimarySceneFrame(arg0, 0xA);
+    SetSecondarySceneFrame(arg0, 0x42, 1, 0);
 }
 

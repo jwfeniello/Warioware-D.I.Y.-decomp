@@ -1,4 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleChannelPacketCommand main_0201c1dc_usa_ghidra
+#define SetChannelSlotEntry target_0201ae58
+#define AddChannelEntry target_0201afa8
+#define MarkChannelEntry target_0201b050
+#define QueueChannelCommandRecord target_0201be58
+#define RemoveMatchingChannelRecords target_0201c0ac
+#define UpdateChannelEntryValue target_0201c788
+#define UpdateChannelEntryMask target_0201c8e8
+#define DispatchChannelEntry target_0201ce94
+#define MarkChannelRequestDone target_0201cf28
+#define MarkChannelRequestBit target_0201cf74
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,18 +69,18 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void target_0201ae58();
-extern void target_0201afa8();
-extern void target_0201b050();
-extern void target_0201be58();
-extern void target_0201c0ac();
-extern void target_0201c788();
-extern void target_0201c8e8();
-extern void target_0201ce94();
-extern void target_0201cf28();
-extern void target_0201cf74();
+extern void SetChannelSlotEntry();
+extern void AddChannelEntry();
+extern void MarkChannelEntry();
+extern void QueueChannelCommandRecord();
+extern void RemoveMatchingChannelRecords();
+extern void UpdateChannelEntryValue();
+extern void UpdateChannelEntryMask();
+extern void DispatchChannelEntry();
+extern void MarkChannelRequestDone();
+extern void MarkChannelRequestBit();
 
-void main_0201c1dc_usa_ghidra(undefined *arg0,undefined *arg1,uchar arg2)
+void HandleChannelPacketCommand(undefined *arg0,undefined *arg1,uchar arg2)
 
 {
   uint arg1_00;
@@ -85,30 +98,30 @@ void main_0201c1dc_usa_ghidra(undefined *arg0,undefined *arg1,uchar arg2)
     arg0[0x151a] = 1;
     break;
   case 3:
-    target_0201ae58(arg0,(uint)(byte)arg1[4],arg1[5],*(ushort *)(arg1 + 6),0);
+    SetChannelSlotEntry(arg0,(uint)(byte)arg1[4],arg1[5],*(ushort *)(arg1 + 6),0);
     break;
   case 4:
-    target_0201afa8(arg0,arg2,arg1[8],*(int *)(arg1 + 4));
+    AddChannelEntry(arg0,arg2,arg1[8],*(int *)(arg1 + 4));
     break;
   case 5:
-    target_0201b050(arg0,arg2,*(int *)(arg1 + 4));
+    MarkChannelEntry(arg0,arg2,*(int *)(arg1 + 4));
     break;
   case 6:
-    target_0201cf28((int)arg0,arg1_00,*(int *)(arg1 + 4));
+    MarkChannelRequestDone((int)arg0,arg1_00,*(int *)(arg1 + 4));
     break;
   case 7:
-    target_0201cf74((int)arg0,arg1_00,*(int *)(arg1 + 4));
+    MarkChannelRequestBit((int)arg0,arg1_00,*(int *)(arg1 + 4));
     break;
   case 8:
-    target_0201c788(arg0,arg1_00,*(int *)(arg1 + 4),(uint)(byte)arg1[8],*(int *)(arg1 + 0xc));
+    UpdateChannelEntryValue(arg0,arg1_00,*(int *)(arg1 + 4),(uint)(byte)arg1[8],*(int *)(arg1 + 0xc));
     break;
   case 9:
-    target_0201be58(arg0,arg2,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
-    target_0201c8e8(arg0,arg1_00,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
+    QueueChannelCommandRecord(arg0,arg2,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
+    UpdateChannelEntryMask(arg0,arg1_00,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
     break;
   case 10:
-    target_0201c0ac(arg0,arg2,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
-    target_0201ce94(arg0,arg1_00,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
+    RemoveMatchingChannelRecords(arg0,arg2,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
+    DispatchChannelEntry(arg0,arg1_00,*(int *)(arg1 + 4),*(int *)(arg1 + 8),(uint)(byte)arg1[0xc]);
   }
   return;
 }

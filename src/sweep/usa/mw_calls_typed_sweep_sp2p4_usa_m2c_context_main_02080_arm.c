@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfigureSceneEntrySlot main_0204f2e8_usa_m2c_context_sweep_sp2p4_byte
+#define SetSceneEntrySlotPosition target_0204f5e0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,15 +29,15 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern s32 target_0204f5e0();
+extern s32 SetSceneEntrySlotPosition();
 
-void main_0204f2e8_usa_m2c_context_sweep_sp2p4_byte(void *arg0, s32 arg1, u16 arg2, s32 arg3, u16 arg4) {
+void ConfigureSceneEntrySlot(void *arg0, s32 arg1, u16 arg2, s32 arg3, u16 arg4) {
     if (arg1 < 0) {
         return;
     }
     if (arg1 >= 0x5B) {
         return;
     }
-    target_0204f5e0((arg1 * 0x1C) + (s32) (((void *)arg0) + 0xC060), arg4, (s32) arg2, arg3);
+    SetSceneEntrySlotPosition((arg1 * 0x1C) + (s32) (((void *)arg0) + 0xC060), arg4, (s32) arg2, arg3);
 }
 

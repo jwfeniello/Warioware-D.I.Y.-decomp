@@ -1,9 +1,20 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectBankRoundEntry ov020_021e6390_usa_SelectBankRoundEntry
+#define AdvanceRoundSpeedCounter target_021e57ac
+#define ShuffleIndexArray target_021e5384
+#define GetSaveRecordTableEntry target_0202a41c
+#define ClampInt_021e4fac target_021e4fac
+#define LoadIntroductoryRoundEntry target_021e53e0
+#define LoadPresetRoundEntryA target_021e5b2c
+#define LoadPresetRoundEntryB target_021e5ef8
+#define LoadPresetRoundEntryC target_021e62c4
+/* NAMES END */
 #include "src/guided_codegen/usa/ov020_round_list.h"
 extern "C" {
 extern int target_021a2c78;
 extern u8 target_01ffe200[];
-void target_021e5384(u8 *, int *, int);
-void target_021e57ac(RoundList *, int, int, int, int);
+void ShuffleIndexArray(u8 *, int *, int);
+void AdvanceRoundSpeedCounter(RoundList *, int, int, int, int);
 extern const unsigned short target_021e76c4[];
 extern const unsigned short target_021e76ba[];
 extern const unsigned short target_021e76b0[];
@@ -12,46 +23,46 @@ extern const unsigned short target_021e76b0[];
 extern "C" {
 extern int target_021a2c80, target_020c0b70;
 extern u8 target_021a2d24[];
-int target_0202a41c(u8 *, int, int);
-void target_021e4fac(int *, int, int);
-void target_021e53e0(RoundList *, int, int, int, int);
-void target_021e57ac(RoundList *, int, int, int, int);
-void target_021e5b2c(RoundList *, int, int, int, int);
-void target_021e5ef8(RoundList *, int, int, int, int);
-void target_021e62c4(RoundList *, int, int, int, int);
+int GetSaveRecordTableEntry(u8 *, int, int);
+void ClampInt_021e4fac(int *, int, int);
+void LoadIntroductoryRoundEntry(RoundList *, int, int, int, int);
+void AdvanceRoundSpeedCounter(RoundList *, int, int, int, int);
+void LoadPresetRoundEntryA(RoundList *, int, int, int, int);
+void LoadPresetRoundEntryB(RoundList *, int, int, int, int);
+void LoadPresetRoundEntryC(RoundList *, int, int, int, int);
 }
 
-extern "C" void ov020_021e6390_usa_SelectBankRoundEntry(RoundList *list) {
+extern "C" void SelectBankRoundEntry(RoundList *list) {
   int round = *(int *)(list->scene + 0x411f8);
   switch (target_021a2c80) {
   case 0: {
     int index = round % 11;
     int cycle = round / 11;
-    target_021e53e0(list, round, 11, index, cycle);
+    LoadIntroductoryRoundEntry(list, round, 11, index, cycle);
     break;
   }
   case 1: {
     int index = round % 13;
     int cycle = round / 13;
-    target_021e57ac(list, round, 13, index, cycle);
+    AdvanceRoundSpeedCounter(list, round, 13, index, cycle);
     break;
   }
   case 2: {
     int index = round % 12;
     int cycle = round / 12;
-    target_021e5b2c(list, round, 12, index, cycle);
+    LoadPresetRoundEntryA(list, round, 12, index, cycle);
     break;
   }
   case 3: {
     int index = round % 12;
     int cycle = round / 12;
-    target_021e5ef8(list, round, 12, index, cycle);
+    LoadPresetRoundEntryB(list, round, 12, index, cycle);
     break;
   }
   case 4: {
     int index = round % 13;
     int cycle = round / 13;
-    target_021e62c4(list, round, 13, index, cycle);
+    LoadPresetRoundEntryC(list, round, 13, index, cycle);
     break;
   }
   default:
@@ -61,19 +72,19 @@ extern "C" void ov020_021e6390_usa_SelectBankRoundEntry(RoundList *list) {
     }
     break;
   }
-  target_021e4fac(&target_020c0b70, 120, 220);
+  ClampInt_021e4fac(&target_020c0b70, 120, 220);
   if (round == 0 || (list->count && round % list->count == 0)) {
     list->count = 0;
     for (int i = (target_021a2c78 - 9) * 18; i < (target_021a2c78 - 8) * 18;
          i++) {
-      if (target_0202a41c(target_021a2d24, 0, i)) {
+      if (GetSaveRecordTableEntry(target_021a2d24, 0, i)) {
         list->entries[list->count].kind = 0;
         list->entries[list->count++].id = i;
       }
     }
     for (int i = 0; i < list->count; i++)
       list->order[i] = i;
-    target_021e5384(target_01ffe200, list->order, list->count);
+    ShuffleIndexArray(target_01ffe200, list->order, list->count);
   }
   int id;
   if (!list->special) {

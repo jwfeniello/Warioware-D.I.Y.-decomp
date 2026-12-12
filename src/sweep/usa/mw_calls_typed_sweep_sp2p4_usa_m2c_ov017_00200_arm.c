@@ -1,4 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetZoomLevelIcon ov017_021f3518_usa_m2c_sweep_sp2p4_byte
+#define UpdateGraphicsFrameCountButton ov017_021f39f8_usa_m2c_sweep_sp2p4_byte
+#define SetCanvasScrollButtonsVisible ov017_021f3a64_usa_m2c_sweep_sp2p4_byte
+#define UpdateToggleButtonFrame1DDFC ov017_021f4250_usa_m2c_sweep_sp2p4_byte
+#define UpdateToggleButtonFrame1DE2C ov017_021f429c_usa_m2c_sweep_sp2p4_byte
+#define UpdateToggleButtonFrame1DE18 ov017_021f42e8_usa_m2c_sweep_sp2p4_byte
+#define SetEntryAnimation target_02011960
+#define SetControlVisibility target_0200ea20
+#define SetSpriteAnimationIndex target_0200aa2c
+#define UpdateAnimationTimer target_0200d814
+#define GetObjectAnimationByte16 target_02031458
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,48 +31,48 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_0200aa2c();
- target_0200d814();
- target_0200ea20();
- target_02011960();
- target_02031458();
+ SetSpriteAnimationIndex();
+ UpdateAnimationTimer();
+ SetControlVisibility();
+ SetEntryAnimation();
+ GetObjectAnimationByte16();
 extern M2C_UNK target_021cad24;
 extern s32 target_021a2bcc;
 extern s32 target_021a2c8c;
 
-void ov017_021f3518_usa_m2c_sweep_sp2p4_byte(void *arg0) {
+void SetZoomLevelIcon(void *arg0) {
     s32 temp_r1;
 
     temp_r1 = M2C_FIELD(arg0, s32 *, 0x1DD84);
     switch (temp_r1) {
     case 1:
-        target_02011960(((void *)arg0) + 0x94E8, 0U, 0U);
+        SetEntryAnimation(((void *)arg0) + 0x94E8, 0U, 0U);
         return;
     case 2:
-        target_02011960(((void *)arg0) + 0x94E8, 0U, 1U);
+        SetEntryAnimation(((void *)arg0) + 0x94E8, 0U, 1U);
         return;
     case 4:
-        target_02011960(((void *)arg0) + 0x94E8, 0U, 2U);
+        SetEntryAnimation(((void *)arg0) + 0x94E8, 0U, 2U);
         return;
     case 8:
-        target_02011960(((void *)arg0) + 0x94E8, 0U, 3U);
+        SetEntryAnimation(((void *)arg0) + 0x94E8, 0U, 3U);
         return;
     case 16:
-        target_02011960(((void *)arg0) + 0x94E8, 0U, 4U);
+        SetEntryAnimation(((void *)arg0) + 0x94E8, 0U, 4U);
         return;
         return;
     }
 }
 
-void ov017_021f39f8_usa_m2c_sweep_sp2p4_byte(void *arg0) {
-    if (target_02031458(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, target_021a2c8c) <= 1) {
-        target_02011960(((void *)arg0) + 0xCDD0, 0U, 4U);
+void UpdateGraphicsFrameCountButton(void *arg0) {
+    if (GetObjectAnimationByte16(M2C_FIELD(&target_021cad24, s32 *, 0xB2C), target_021a2bcc, target_021a2c8c) <= 1) {
+        SetEntryAnimation(((void *)arg0) + 0xCDD0, 0U, 4U);
         return;
     }
-    target_02011960(((void *)arg0) + 0xCDD0, M2C_FIELD(arg0, u8 *, 0x1CDAA), 0U);
+    SetEntryAnimation(((void *)arg0) + 0xCDD0, M2C_FIELD(arg0, u8 *, 0x1CDAA), 0U);
 }
 
-void ov017_021f3a64_usa_m2c_sweep_sp2p4_byte(void *arg0) {
+void SetCanvasScrollButtonsVisible(void *arg0) {
     M2C_UNK var_r5;
     s32 temp_r2;
 
@@ -68,13 +81,13 @@ void ov017_021f3a64_usa_m2c_sweep_sp2p4_byte(void *arg0) {
     } else {
         var_r5 = 0;
     }
-    target_0200ea20(((void *)arg0) + 0xD220, var_r5);
-    target_0200ea20(((void *)arg0) + 0xD390, var_r5);
-    target_0200ea20(((void *)arg0) + 0xD500, var_r5);
-    target_0200ea20(((void *)arg0) + 0xD670, var_r5);
+    SetControlVisibility(((void *)arg0) + 0xD220, var_r5);
+    SetControlVisibility(((void *)arg0) + 0xD390, var_r5);
+    SetControlVisibility(((void *)arg0) + 0xD500, var_r5);
+    SetControlVisibility(((void *)arg0) + 0xD670, var_r5);
 }
 
-void ov017_021f4250_usa_m2c_sweep_sp2p4_byte(void *arg0) {
+void UpdateToggleButtonFrame1DDFC(void *arg0) {
     s16 var_r0;
     s32 temp_r0;
 
@@ -84,11 +97,11 @@ void ov017_021f4250_usa_m2c_sweep_sp2p4_byte(void *arg0) {
     } else {
         var_r0 = temp_r0 + 0x47;
     }
-    target_0200d814(((void *)arg0) + 0xDD2C);
-    target_0200aa2c(((void *)arg0) + 0xDDD0, var_r0);
+    UpdateAnimationTimer(((void *)arg0) + 0xDD2C);
+    SetSpriteAnimationIndex(((void *)arg0) + 0xDDD0, var_r0);
 }
 
-void ov017_021f429c_usa_m2c_sweep_sp2p4_byte(void *arg0) {
+void UpdateToggleButtonFrame1DE2C(void *arg0) {
     s16 var_r0;
     s32 temp_r0;
 
@@ -98,11 +111,11 @@ void ov017_021f429c_usa_m2c_sweep_sp2p4_byte(void *arg0) {
     } else {
         var_r0 = temp_r0 + 0x47;
     }
-    target_0200d814(((void *)arg0) + 0xDD2C);
-    target_0200aa2c(((void *)arg0) + 0xDDD0, var_r0);
+    UpdateAnimationTimer(((void *)arg0) + 0xDD2C);
+    SetSpriteAnimationIndex(((void *)arg0) + 0xDDD0, var_r0);
 }
 
-void ov017_021f42e8_usa_m2c_sweep_sp2p4_byte(void *arg0) {
+void UpdateToggleButtonFrame1DE18(void *arg0) {
     s16 var_r0;
     s32 temp_r0;
 
@@ -112,7 +125,7 @@ void ov017_021f42e8_usa_m2c_sweep_sp2p4_byte(void *arg0) {
     } else {
         var_r0 = temp_r0 + 0x47;
     }
-    target_0200d814(((void *)arg0) + 0xDD2C);
-    target_0200aa2c(((void *)arg0) + 0xDDD0, var_r0);
+    UpdateAnimationTimer(((void *)arg0) + 0xDD2C);
+    SetSpriteAnimationIndex(((void *)arg0) + 0xDDD0, var_r0);
 }
 

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenMenuSubPage main_020411f4_usa_m2c_abi_sweep_sp2p4_natural
+#define DrawMenuSubPageEntry target_02040e78
+#define LayoutKeyboardTextControls target_020422a8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,17 +35,17 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern s32 target_02040e78();
-void target_020422a8();
+extern s32 DrawMenuSubPageEntry();
+void LayoutKeyboardTextControls();
 
-void main_020411f4_usa_m2c_abi_sweep_sp2p4_natural(void *arg0, void *arg1, s32 arg2) {
+void OpenMenuSubPage(void *arg0, void *arg1, s32 arg2) {
     if (arg1 == NULL) {
         return;
     }
     M2C_FIELD(arg0, s8 *, 0x1C5) = 0;
     if (M2C_FIELD(arg0, s32 *, 0x1C8) != 2) {
-        target_020422a8(arg0, 2);
+        LayoutKeyboardTextControls(arg0, 2);
     }
-    target_02040e78(arg0, arg1, arg2);
+    DrawMenuSubPageEntry(arg0, arg1, arg2);
 }
 

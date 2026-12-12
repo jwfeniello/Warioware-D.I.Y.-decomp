@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ScriptCmdCastObject main_02049064_usa_m2c_stackargs_sweep_sp2p4_byte_s
+#define ScriptResetVariableSlot main_02049868_usa_m2c_stackargs_sweep_sp2p4_natural_s
+#define DynamicCast target_020b6384
+#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define GetScriptVariableSlot target_02048db8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -35,11 +42,11 @@ extern s32 target_020c27c8;
 extern s32 target_021a2c48;
 extern s32 target_021cc990;
 extern u32 target_021cc99c;
-s32 target_020b6384(s32 *, M2C_UNK *, M2C_UNK *, s32);
-u8 target_0204c6d4(void **, u8 *, u32 *);
-void * target_02048db8(M2C_UNK *, u32);
+s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+u8 ResolveScriptVariableOperandU8(void **, u8 *, u32 *);
+void * GetScriptVariableSlot(M2C_UNK *, u32);
 
-s32 main_02049064_usa_m2c_stackargs_sweep_sp2p4_byte_s(void *arg0) {
+s32 ScriptCmdCastObject(void *arg0) {
     s32 *temp_r0_2;
     s32 *var_r0;
     void *temp_r0;
@@ -52,7 +59,7 @@ s32 main_02049064_usa_m2c_stackargs_sweep_sp2p4_byte_s(void *arg0) {
     }
     var_r0 = M2C_FIELD(arg0, s32 **, 8);
     if (var_r0 != NULL) {
-        var_r0 = (s32 *) target_020b6384(var_r0, &target_020c0544, &target_020c27c8, -1);
+        var_r0 = (s32 *) DynamicCast(var_r0, &target_020c0544, &target_020c27c8, -1);
     }
     if (var_r0 != NULL) {
         temp_r0_2 = ((void *)var_r0) + 0x234B4;
@@ -65,14 +72,14 @@ s32 main_02049064_usa_m2c_stackargs_sweep_sp2p4_byte_s(void *arg0) {
     return 0;
 }
 
-s32 main_02049868_usa_m2c_stackargs_sweep_sp2p4_natural_s(void *arg0) {
+s32 ScriptResetVariableSlot(void *arg0) {
     u8 sp0;
     void *temp_r0;
 
     sp0 = 0;
-    target_0204c6d4((void **) arg0, &sp0, &target_021cc99c);
+    ResolveScriptVariableOperandU8((void **) arg0, &sp0, &target_021cc99c);
     if ((u32) sp0 < 8U) {
-        temp_r0 = target_02048db8(&target_021cc990, (u32) sp0);
+        temp_r0 = GetScriptVariableSlot(&target_021cc990, (u32) sp0);
         if (temp_r0 != NULL) {
             M2C_FIELD(temp_r0, s32 *, 0) = 0;
             M2C_FIELD(temp_r0, s32 *, 4) = (s32) target_021a2c48;

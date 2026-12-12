@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSceneFadeAndResetPos_021de91c ov000_021de91c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define InitSceneAndControlPosition ov000_021e0860_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ShowControlWithParams target_02012198
+#define InitSceneDisplayResources target_021e08b8
+#define LoadMenuTilePanels target_021e1a88
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,20 +45,20 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-void target_02012198(void *, s32, s32, s32, u8);
-void target_021e08b8(void *);
-void target_021e1a88(void *);
+void ShowControlWithParams(void *, s32, s32, s32, u8);
+void InitSceneDisplayResources(void *);
+void LoadMenuTilePanels(void *);
 
-void ov000_021de91c_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
-    target_021e08b8(arg0);
-    target_02012198(arg0 + 0x9268, 1, 0x1E, 1, 1U);
+void InitSceneFadeAndResetPos_021de91c(void *arg0) {
+    InitSceneDisplayResources(arg0);
+    ShowControlWithParams(arg0 + 0x9268, 1, 0x1E, 1, 1U);
     M2C_FIELD(arg0, Copy2 *, 0x931c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }
 
-void ov000_021e0860_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
-    target_021e08b8(arg0);
-    target_021e1a88(arg0);
-    target_02012198(arg0 + 0x9268, 1, 0x10, 1, 1U);
+void InitSceneAndControlPosition(void *arg0) {
+    InitSceneDisplayResources(arg0);
+    LoadMenuTilePanels(arg0);
+    ShowControlWithParams(arg0 + 0x9268, 1, 0x10, 1, 1U);
     M2C_FIELD(arg0, Copy2 *, 0x931c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }
 

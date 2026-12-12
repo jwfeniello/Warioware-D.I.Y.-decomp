@@ -1,4 +1,38 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateAnimationAndReleaseHandle ov020_021e0b4c_usa_point_update
+#define ShowControlWithParams target_02012198
+#define UpdateAnimationTimer target_0200d814
+#define ReleaseHandle_0208c230 target_0208c230_a2
+#define CallWithStoredByte_021e7a94 target_021e7a94
+#define _s32_div_f target_020b3f68
+#define ReadSceneScrollInput target_021e4870
+#define GetSceneRoundValue target_021e4c80
+#define GetMessageString target_0200c3cc
+#define CopyTilesWithDefault target_01ff87cc
+#define CopyBufferRange target_01ff87e8
+#define FreeHeapLocked target_0200274c
+#define LoadPaletteResourceAt target_02007a24
+#define LoadObjPaletteSlot target_020086c4
+#define SetSceneLayerParams target_02008ddc
+#define FillTilemapRange target_02008e20
+#define SetupBgWithResource target_02008fc8
+#define SetWidgetSpritePriority target_0200a90c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define AttachSpriteWidgetToVector target_020114b0
+#define SetWidgetListVisibility target_020116a4
+#define SetSpriteAnimParams target_020118bc
+#define BuildTextGlyphs target_020123a0
+#define sprintf target_020ab084
+#define MemClear target_020b68d0
+#define SetSceneTimerFields target_021e089c
+#define ResetScenePosition target_021e32a8
+#define SetupSceneObjects target_021e32fc
+#define StartSceneRound target_021e3cc0
+#define SelectNextRoundEntry target_021e4e28
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -52,60 +86,60 @@ extern s32 target_021a0ad0;
 extern s32 target_021a2760;
 extern s32 target_021a2c44;
 extern s32 target_021e790c;
-extern s32 target_021e7a94;
+extern s32 CallWithStoredByte_021e7a94;
 extern s32 target_021e8074;
 extern u32 target_021a2c38;
 extern u32 target_021a2c80;
 extern void *target_021a2c6c;
-s32 target_020b3f68();
-s32 target_021e4870();
-s32 target_021e4c80();
-s8 * target_0200c3cc();
-void target_01ff87cc();
-void target_01ff87e8();
-void target_0200274c();
-void target_02007a24();
-void target_020086c4();
-void target_02008ddc();
-void target_02008e20();
-void target_02008fc8();
-void target_0200a90c();
-void target_0200aa2c();
-void target_0200d814();
-void target_0200ea20();
-void target_02010eb0();
-void target_020114b0();
-void target_020116a4();
-void target_020118bc();
-void target_02012198();
-void target_020123a0();
+s32 _s32_div_f();
+s32 ReadSceneScrollInput();
+s32 GetSceneRoundValue();
+s8 * GetMessageString();
+void CopyTilesWithDefault();
+void CopyBufferRange();
+void FreeHeapLocked();
+void LoadPaletteResourceAt();
+void LoadObjPaletteSlot();
+void SetSceneLayerParams();
+void FillTilemapRange();
+void SetupBgWithResource();
+void SetWidgetSpritePriority();
+void SetSpriteAnimationIndex();
+void UpdateAnimationTimer();
+void SetControlVisibility();
+void AttachChildToVector_02010eb0();
+void AttachSpriteWidgetToVector();
+void SetWidgetListVisibility();
+void SetSpriteAnimParams();
+void ShowControlWithParams();
+void BuildTextGlyphs();
 void target_0208c230();
-void target_020ab084();
-void target_020b68d0();
-void target_021e089c();
-void target_021e32a8();
-void target_021e32fc();
-void target_021e3cc0();
-void target_021e4e28();
+void sprintf();
+void MemClear();
+void SetSceneTimerFields();
+void ResetScenePosition();
+void SetupSceneObjects();
+void StartSceneRound();
+void SelectNextRoundEntry();
 
 
-extern void target_0208c230_a2(void *, int);
+extern void ReleaseHandle_0208c230(void *, int);
 
-void ov020_021e0b4c_usa_point_update(void *arg0, s32 arg1) {
+void UpdateAnimationAndReleaseHandle(void *arg0, s32 arg1) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     u8 outgoing_0;
     s32 temp_r1;
 
-    target_0200d814(arg1 + 0x24);
+    UpdateAnimationTimer(arg1 + 0x24);
     M2C_FIELD(arg0, Copy2 *, 0x2760) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    target_0208c230_a2(arg0 + 0x411C8, 30);
+    ReleaseHandle_0208c230(arg0 + 0x411C8, 30);
     if (target_021a2c38 == 1) {
         outgoing_0 = 1;
-        target_02012198(arg0 + 0xD564, 2, 1, 1, outgoing_0);
+        ShowControlWithParams(arg0 + 0xD564, 2, 1, 1, outgoing_0);
     } else {
         outgoing_0 = 1;
-        target_02012198(arg0 + 0xD564, 2, 0x10, 1, outgoing_0);
+        ShowControlWithParams(arg0 + 0xD564, 2, 0x10, 1, outgoing_0);
     }
     {
         struct Point { s32 x, y; } point;

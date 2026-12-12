@@ -1,3 +1,19 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdatePendingOperation main_02025334_usa_UpdatePendingOperation
+#define MemClearWrapper target_02020b8c
+#define SetPendingFlagFC6 target_02025320
+#define MarkOperationStarted target_02020d9c
+#define SetOperationBusyFlag target_020256ac
+#define FinishPendingOperation target_02020ce8
+#define ClearPendingOperationFlag target_020256e0
+#define FinishPendingOperationChecked target_02020d3c
+#define BeginPendingOperation target_02025620
+#define FinishBackgroundOperation target_02020c98
+#define ClearPendingOperationFlag_02025678 target_02025678
+#define SetWorkerBusyFlagChecked target_020257b8
+#define ClearTransferState target_0202570c
+#define GetLastConnectionState target_0202324c
+/* NAMES END */
 typedef unsigned char u8;
 typedef void (*Callback)();
 struct Phase {
@@ -24,39 +40,39 @@ struct State {
   u8 ending, ended;
 };
 extern "C" {
-void target_02020b8c(int), target_02020d9c(Phase *), target_020256ac(State *),
-    target_02020ce8(Phase *), target_020256e0(State *),
-    target_02020d3c(Phase *), target_02025320(State *),
-    target_02025620(State *), target_02020c98(Phase *),
-    target_02025678(State *), target_020257b8(), target_0202570c();
-int target_02216b3c(Callback), target_0202324c(State *),
+void MemClearWrapper(int), MarkOperationStarted(Phase *), SetOperationBusyFlag(State *),
+    FinishPendingOperation(Phase *), ClearPendingOperationFlag(State *),
+    FinishPendingOperationChecked(Phase *), SetPendingFlagFC6(State *),
+    BeginPendingOperation(State *), FinishBackgroundOperation(Phase *),
+    ClearPendingOperationFlag_02025678(State *), SetWorkerBusyFlagChecked(), ClearTransferState();
+int target_02216b3c(Callback), GetLastConnectionState(State *),
     target_02216a24(Callback, void *, void *);
 }
 
-extern "C" void main_02025334_usa_UpdatePendingOperation(State *s) {
+extern "C" void UpdatePendingOperation(State *s) {
   Phase *p = &s->phase;
   if (s->error)
     s->phase.enabled = 0;
   if (p->closing) {
     if (!s->ending)
-      target_02020b8c(6866);
+      MemClearWrapper(6866);
     if (!s->ended)
       return;
     s->ending = 0;
     s->ended = 0;
-    target_02020d9c(p);
+    MarkOperationStarted(p);
     s->stalled = 0;
     s->active = 0;
   }
   if ((s->stalled || (!p->enabled && p->pending)) && !s->busy) {
     if (p->pending) {
       if (s->ending)
-        target_02020b8c(6890);
-      target_020256ac(s);
-      if (target_02216b3c(target_020257b8))
-        target_02020ce8(p);
+        MemClearWrapper(6890);
+      SetOperationBusyFlag(s);
+      if (target_02216b3c(SetWorkerBusyFlagChecked))
+        FinishPendingOperation(p);
       else
-        target_020256e0(s);
+        ClearPendingOperationFlag(s);
     }
     if (p->ready)
       s->stalled = 0;
@@ -64,7 +80,7 @@ extern "C" void main_02025334_usa_UpdatePendingOperation(State *s) {
       return;
   }
   if (p->closing)
-    target_02020b8c(6924);
+    MemClearWrapper(6924);
   if (s->busy) {
     if (!s->finished)
       return;
@@ -76,11 +92,11 @@ extern "C" void main_02025334_usa_UpdatePendingOperation(State *s) {
     switch (s->operation) {
     case 0:
       if (!p->opening)
-        target_02020b8c(6954);
+        MemClearWrapper(6954);
       if (p->opening) {
-        target_02020d3c(p);
+        FinishPendingOperationChecked(p);
         if (special)
-          target_02025320(s);
+          SetPendingFlagFC6(s);
       }
       break;
     case 1:
@@ -96,25 +112,25 @@ extern "C" void main_02025334_usa_UpdatePendingOperation(State *s) {
       }
       break;
     default:
-      target_02020b8c(7008);
+      MemClearWrapper(7008);
       break;
     }
     if (bad) {
-      target_02025320(s);
+      SetPendingFlagFC6(s);
       s->failed = 1;
     }
   }
-  if (p->enabled && p->ready && target_0202324c(s) && !s->waiting &&
+  if (p->enabled && p->ready && GetLastConnectionState(s) && !s->waiting &&
       s->next == 3 && !s->failed) {
     if (!s->a)
-      target_02020b8c(7036);
+      MemClearWrapper(7036);
     if (!s->b)
-      target_02020b8c(7037);
-    target_02025620(s);
-    if (target_02216a24(target_0202570c, s->a, s->b)) {
+      MemClearWrapper(7037);
+    BeginPendingOperation(s);
+    if (target_02216a24(ClearTransferState, s->a, s->b)) {
       s->active = 1;
-      target_02020c98(p);
+      FinishBackgroundOperation(p);
     } else
-      target_02025678(s);
+      ClearPendingOperationFlag_02025678(s);
   }
 }

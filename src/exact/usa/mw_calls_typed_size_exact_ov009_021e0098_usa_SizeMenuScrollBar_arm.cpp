@@ -1,9 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SizeMenuScrollBar ov009_021e0098_usa_SizeMenuScrollBar
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned char u8;
-extern "C" void target_0200ea20(u8 *, int);
+extern "C" void SetControlVisibility(u8 *, int);
 
-extern "C" void ov009_021e0098_usa_SizeMenuScrollBar(u8 *s) {
+extern "C" void SizeMenuScrollBar(u8 *s) {
   if ((*(int *)(s + 0x11258)) < 8) {
-    target_0200ea20(s + 0xd3f0, 0);
+    SetControlVisibility(s + 0xd3f0, 0);
     return;
   }
   int left = ((7 * 4096 / (*(int *)(s + 0x11258))) * 102) / 4096 + 16;

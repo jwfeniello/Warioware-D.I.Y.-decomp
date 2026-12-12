@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyBufferIfLoaded main_02009498_usa_ast
+#define FlushAndDmaCopy target_02002b00_a2317996156
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02009498_arg0 {
+struct Data_CopyBufferIfLoaded_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u16 field_8;
@@ -39,9 +43,9 @@ struct Data_func_02009498_arg0 {
 extern s32 target_020c88a4;
 void target_02002b00(M2C_UNK *, s32, s32, u8, s32);
 
-void main_02009498_usa_ast(struct Data_func_02009498_arg0 *arg0, s32 arg1)
+void CopyBufferIfLoaded(struct Data_CopyBufferIfLoaded_arg0 *arg0, s32 arg1)
 {
-  extern void target_02002b00_a2317996156(M2C_UNK *, s32, s32, s32, s32);
+  extern void FlushAndDmaCopy(M2C_UNK *, s32, s32, s32, s32);
   s32 outgoing_0;
   u16 new_var;
   u32 temp_r1;
@@ -52,7 +56,7 @@ void main_02009498_usa_ast(struct Data_func_02009498_arg0 *arg0, s32 arg1)
     if ((temp_r1 != 0) && (arg1 != 0))
     {
       outgoing_0 = 1;
-      target_02002b00_a2317996156(&target_020c88a4, (s32) temp_r1, arg1, new_var, outgoing_0);
+      FlushAndDmaCopy(&target_020c88a4, (s32) temp_r1, arg1, new_var, outgoing_0);
     }
   }
 }

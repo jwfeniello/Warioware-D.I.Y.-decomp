@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define QueueSceneMotionEvent ov011_021e18b0_usa_QueueSceneMotionEvent
+/* NAMES END */
 typedef unsigned char u8;
 struct Slot {
   int state, timer;
@@ -16,7 +19,7 @@ struct EntryRegion {
   Event event;
 };
 
-extern "C" void ov011_021e18b0_usa_QueueSceneMotionEvent(u8 *s, int x, int y) {
+extern "C" void QueueSceneMotionEvent(u8 *s, int x, int y) {
   for (int i = 0; i < 6; i++) {
     u8 *p = s + i * 16;
     if (p[0x14b94])

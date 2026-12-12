@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UnlockNextAlternateRow main_0202a0d0_usa_UnlockNextAlternateRow
+/* NAMES END */
 // Unlocks the next row of secondary menu entries: the first row always, a later
 // row once every entry of the row before it is complete (status 3).
 // Returns 1 when a later row was unlocked.
@@ -11,7 +14,7 @@ extern int MenuEntryCounts[];
 int GetMenuSlotStateSecondary(SaveRecord *, int group, int entry);
 }
 
-extern "C" int main_0202a0d0_usa_UnlockNextAlternateRow(SaveRecord *save) {
+extern "C" int UnlockNextAlternateRow(SaveRecord *save) {
   int total = MenuEntryCounts[0];
   int i;
   // The first locked entry decides the row.

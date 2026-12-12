@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopySessionRecord main_02022510_usa_CopySessionRecord
+/* NAMES END */
 struct Text { unsigned short t[26]; };
 struct Record {
   unsigned value0;
@@ -15,7 +18,7 @@ struct Record {
   unsigned char active;
 };
 
-extern "C" void main_02022510_usa_CopySessionRecord(Record *out,
+extern "C" void CopySessionRecord(Record *out,
                                                     const Record *in) {
   out->value0 = in->value0;
   out->value1 = in->value1;

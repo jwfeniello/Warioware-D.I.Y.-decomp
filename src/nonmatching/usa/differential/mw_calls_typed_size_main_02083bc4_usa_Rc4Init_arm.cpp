@@ -1,6 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Rc4Init main_02083bc4_usa_Rc4Init
+/* NAMES END */
 typedef unsigned char u8;
 
-extern "C" void main_02083bc4_usa_Rc4Init(u8 *ctx, const u8 *key, int keylen)
+extern "C" void Rc4Init(u8 *ctx, const u8 *key, int keylen)
 {
     u8 *s;
     int i;

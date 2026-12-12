@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DragTransferScrollThumb ov005_021f73f4_usa_DragTransferScrollThumb
+#define PositionTransferScrollRows target_021f6f20
+#define GetTouchPosition target_020059b4
+#define ClampInt_021f384c target_021f384c
+#define PlaySoundEffect target_02005ba4
+#define PlaySoundEffectAlt target_02005bb0
+/* NAMES END */
 typedef unsigned char u8;
 struct Scroll {
   int mode, visible, from, to, item, offset, frame;
@@ -15,16 +23,16 @@ extern "C" {
 extern State *target_021a2b90;
 extern signed char target_02203af0[];
 extern int target_02204fa0[], target_02204fa8;
-void target_021f6f20(u8 *);
+void PositionTransferScrollRows(u8 *);
 }
 extern "C" {
 extern u8 target_020c97d8[];
-unsigned short *target_020059b4(void *);
-void target_021f384c(int *, int, int), target_02005ba4(void *, int),
-    target_02005bb0(void *, int);
+unsigned short *GetTouchPosition(void *);
+void ClampInt_021f384c(int *, int, int), PlaySoundEffect(void *, int),
+    PlaySoundEffectAlt(void *, int);
 }
 
-extern "C" void ov005_021f73f4_usa_DragTransferScrollThumb(u8 *s) {
+extern "C" void DragTransferScrollThumb(u8 *s) {
   int old;
   int off;
   Scroll *p;
@@ -32,7 +40,7 @@ extern "C" void ov005_021f73f4_usa_DragTransferScrollThumb(u8 *s) {
   p = &target_021a2b90->list;
   old = p->visible;
   off = p->offset;
-  int y = p->origin + (target_020059b4(target_020c97d8)[1] - p->y);
+  int y = p->origin + (GetTouchPosition(target_020c97d8)[1] - p->y);
   int low = p->origins[0], high = low + p->range;
   if (y < low)
     y = low;
@@ -52,15 +60,15 @@ extern "C" void ov005_021f73f4_usa_DragTransferScrollThumb(u8 *s) {
   if (p->visible >= p->count - 1 || p->visible < 0)
     pos = 0;
   p->offset = pos;
-  target_021f384c(&p->visible, 0, p->count - 1);
+  ClampInt_021f384c(&p->visible, 0, p->count - 1);
   same = 0;
   if (old == p->visible && off == p->offset)
     same = 1;
   if (p->idle && !same)
-    target_02005ba4(s + 0x4bb88, 46);
+    PlaySoundEffect(s + 0x4bb88, 46);
   else if (!p->idle && same)
-    target_02005bb0(s + 0x4bb88, 1);
+    PlaySoundEffectAlt(s + 0x4bb88, 1);
   p->idle = same;
   s[0x25dc] = 1;
-  target_021f6f20(s);
+  PositionTransferScrollRows(s);
 }

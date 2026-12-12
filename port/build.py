@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.append(str(ROOT / 'port'))
 _argv, sys.argv = sys.argv, sys.argv[:1]
 from modules import modules
+from source_names import link_view
 import importlib.util
 _spec = importlib.util.spec_from_file_location('player_build', ROOT / 'player/build.py')
 player_build = importlib.util.module_from_spec(_spec)
@@ -80,11 +81,11 @@ def gather():
                 f.kind, f.impl, f.path = 'function', row['implementation'], ROOT / row['source'].split('#')[0]
             elif (part.name, addr) in nonmatching:
                 p = nonmatching[(part.name, addr)]
-                m = re.search(rf'({part.name}_{addr:08x}_usa_\w+)\s*\(', p.read_text(errors='replace'))
+                m = re.search(rf'({part.name}_{addr:08x}_usa_\w+)\s*\(', link_view(p.read_text(errors='replace')))
                 if m:
                     f.kind, f.impl, f.path = 'function', m.group(1), p
             if f.kind == 'function' and (f.path.parts[-3:-1] == ('asm', 'usa') or
-                                         re.search(r'\basm\s+\w[\w\s*]*\b' + re.escape(f.impl) + r'\s*\(', f.path.read_text(errors='replace'))):
+                                         re.search(r'\basm\s+\w[\w\s*]*\b' + re.escape(f.impl) + r'\s*\(', link_view(f.path.read_text(errors='replace')))):
                 f.kind = 'asm'
             if f.kind is None:
                 f.kind = 'missing'
@@ -511,7 +512,7 @@ def fill_passthrough(prelude, body, own_params, cpp, dropped=None):
 
 
 def function_unit(f):
-    source = f.path.read_text(errors='replace')
+    source = link_view(f.path.read_text(errors='replace'))
     # (Some USA entries point at a source written for the European build; its
     # target_ addresses are European, so such a function is left to the
     # interpreter rather than compiled.)
@@ -641,7 +642,7 @@ def main():
     texts = {}
     for f in jobs:
         if f.path not in texts:
-            texts[f.path] = f.path.read_text(errors='replace')
+            texts[f.path] = link_view(f.path.read_text(errors='replace'))
         params = definition_params(texts[f.path], f.impl)
         if isinstance(params, list):
             ARITY.setdefault(f.addr, len(params))

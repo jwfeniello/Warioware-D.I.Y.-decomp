@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsTransferPanelTransitionComplete ov005_021fafc0_usa_IsTransferPanelTransitionComplete
+/* NAMES END */
 typedef unsigned char u8;
 struct Flags {
   unsigned char low : 3, visible : 1, high : 4;
@@ -14,7 +17,7 @@ struct Entry {
 };
 extern "C" Entry target_02203c80[];
 
-extern "C" int ov005_021fafc0_usa_IsTransferPanelTransitionComplete(u8 *s) {
+extern "C" int IsTransferPanelTransitionComplete(u8 *s) {
   Entry *entry = target_02203c80 + *(int *)(s + 0x25fc);
   if (!s[0x261d]) {
     Widget *widget = (Widget *)(s + 0x307c);

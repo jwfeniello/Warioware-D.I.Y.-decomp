@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CycleGraphicsSubModeButton ov017_021ea8ec_usa_m2c_consensus_abi_sweep_sp2p4_byte
+#define ActivateButtonAndPlaySound target_02037bd4
+#define AnimatePromptTextFromTable target_02037cf8
+#define WrapValueToRange target_021e98b0
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,20 +38,20 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern u64 target_020b3f68_pair();
-s32 target_020b3f68(s32, s32);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_02037cf8(void *, void *, s32, s32);
-void target_021e98b0(s32 *, s32, s32);
+s32 _s32_div_f(s32, s32);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void AnimatePromptTextFromTable(void *, void *, s32, s32);
+void WrapValueToRange(s32 *, s32, s32);
 void target_021f0d50(void *, s32);
 
-void ov017_021ea8ec_usa_m2c_consensus_abi_sweep_sp2p4_byte(void *arg0, s32 arg1) {
+void CycleGraphicsSubModeButton(void *arg0, s32 arg1) {
     s32 temp_r6;
 
     M2C_FIELD(arg0, s32 *, 0x1DE38) = (s32) (M2C_FIELD(arg0, s32 *, 0x1DE38) + 1);
-    target_021e98b0(((void *)arg0) + 0x1DE38, 0, 2);
+    WrapValueToRange(((void *)arg0) + 0x1DE38, 0, 2);
     target_021f0d50(arg0, 0x38);
     temp_r6 = M2C_FIELD(arg0, s32 *, 0x1DE38);
-    target_02037bd4(arg0, (void *) arg1, 0U, (SECOND_REG(target_020b3f68_pair(temp_r6 + 2, 3)) * 2) + 1, temp_r6);
-    target_02037cf8(arg0, (void *) arg1, M2C_FIELD(arg0, s32 *, 0x1DE38), 0);
+    ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, (SECOND_REG(target_020b3f68_pair(temp_r6 + 2, 3)) * 2) + 1, temp_r6);
+    AnimatePromptTextFromTable(arg0, (void *) arg1, M2C_FIELD(arg0, s32 *, 0x1DE38), 0);
 }
 

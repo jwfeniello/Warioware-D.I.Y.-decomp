@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ProcessWdsInfo ov030_0220f920_usa_ProcessWdsInfo
+#define MemCopyAsm target_020956d8
+#define OS_GetTick target_02094654
+#define UnsignedLongLongDivide target_020b3f00
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long long u64;
@@ -12,10 +18,10 @@ extern char target_0220fd04[], target_0220fd18[], target_0220fd2c[],
 int target_0220f598(void *, char *, int, int), target_0220f670(char *),
     target_0220f738(char *), target_0220f80c(void *), target_0220fcd0(void *),
     target_0220f630(char *);
-u64 target_02094654(), target_020b3f00(u64, u64);
-void target_020956d8(void *, void *, int);
+u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
+void MemCopyAsm(void *, void *, int);
 }
-extern "C" int ov030_0220f920_usa_ProcessWdsInfo() {
+extern "C" int ProcessWdsInfo() {
   int i;
   u16 best;
   int result;
@@ -34,13 +40,13 @@ extern "C" int ov030_0220f920_usa_ProcessWdsInfo() {
     target_02252738.step = 3;
     if (!target_0220f670(target_0220fd18)) {
       if (!*(u64 *)(target_02252738.state + 4))
-        *(u64 *)(target_02252738.state + 4) = target_02094654();
+        *(u64 *)(target_02252738.state + 4) = OS_GetTick();
     } else
       target_02252738.step = 10;
     break;
   case 4:
-    if (target_020b3f00(
-            (target_02094654() - *(u64 *)(target_02252738.state + 4)) << 6,
+    if (UnsignedLongLongDivide(
+            (OS_GetTick() - *(u64 *)(target_02252738.state + 4)) << 6,
             0x82ea) < 3000)
       target_02252738.step = 2;
     else
@@ -78,16 +84,16 @@ extern "C" int ov030_0220f920_usa_ProcessWdsInfo() {
       target_02252738.step = 11;
       break;
     }
-    target_020956d8(target_02252738.state + 0x12 +
+    MemCopyAsm(target_02252738.state + 0x12 +
                         (*(int *)(target_02252738.state + 0x78c)) * 120,
                     (*(u8 **)target_02252738.state), 32);
-    target_020956d8(target_02252738.state + 0x56 +
+    MemCopyAsm(target_02252738.state + 0x56 +
                         (*(int *)(target_02252738.state + 0x78c)) * 120,
                     (*(u8 **)target_02252738.state) + 32, 32);
     *(int *)((*(u8 **)target_02252738.state) + 0x40) =
         (target_02252738.state +
          (*(int *)(target_02252738.state + 0x78c)) * 120)[0x77];
-    target_020956d8(target_02252738.state + 0x32 +
+    MemCopyAsm(target_02252738.state + 0x32 +
                         (*(int *)(target_02252738.state + 0x78c)) * 120,
                     (*(u8 **)target_02252738.state) + 0x44, 10);
     result = 2;

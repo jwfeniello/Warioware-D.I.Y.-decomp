@@ -1,3 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleKeyboardKeyTouch_0203df0c main_0203df0c_usa_Function
+#define SetPositionRelativeToAbsolute target_0200fd44
+#define GetMenuItemPositionY target_020402fc
+#define GetKeyboardKeyXPosition target_02040340
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SetControlVisibility target_0200ea20
+#define HitTestControlAtAbsolutePos target_0204037c
+#define ConvertKeyboardTextBuffer target_02028a3c
+#define PositionKeyboardKeyControl target_0203ff2c
+#define GetSaveRecordTableEntry target_0202a41c
+#define StopSoundHandle_02005be0 target_02005be0
+#define PlaySoundEffect target_02005ba4
+/* NAMES END */
 #pragma always_inline on
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -54,17 +68,17 @@ struct Scene {
 extern "C" {
 extern Pair target_020c1bf4[];
 extern Pair target_020bfc00;
-s32 target_0204037c(Scene *self, Elem *obj);
-void target_0200fd44(Elem *p, u8 *parent);
-s32 target_020402fc(Scene *self, s32 rem, s32 quot);
-s32 target_02040340(Scene *self, s32 rem, s32 quot);
-void target_0200f084(Elem *p, s32 a, s32 b, s32 c, s32 d);
-void target_02028a3c(u32 a, u32 b, s32 from, s32 to);
-void target_0203ff2c(Scene *self, s32 idx);
-void target_0200ea20(u8 *p, s32 v);
-s32 target_0202a41c(u32 a, u32 b, s32 c);
-void target_02005be0(u8 *p, s32 v);
-void target_02005ba4(u8 *p, s32 v);
+s32 HitTestControlAtAbsolutePos(Scene *self, Elem *obj);
+void SetPositionRelativeToAbsolute(Elem *p, u8 *parent);
+s32 GetMenuItemPositionY(Scene *self, s32 rem, s32 quot);
+s32 GetKeyboardKeyXPosition(Scene *self, s32 rem, s32 quot);
+void MoveWidgetToAbsolutePositionAlt(Elem *p, s32 a, s32 b, s32 c, s32 d);
+void ConvertKeyboardTextBuffer(u32 a, u32 b, s32 from, s32 to);
+void PositionKeyboardKeyControl(Scene *self, s32 idx);
+void SetControlVisibility(u8 *p, s32 v);
+s32 GetSaveRecordTableEntry(u32 a, u32 b, s32 c);
+void StopSoundHandle_02005be0(u8 *p, s32 v);
+void PlaySoundEffect(u8 *p, s32 v);
 }
 
 
@@ -77,7 +91,7 @@ static Pair CursorAnim(Scene *self) {
     return target_020c1bf4[0xa0 / 8];
 }
 
-extern "C" void main_0203df0c_usa_Function(Scene *self, Elem *obj)
+extern "C" void HandleKeyboardKeyTouch_0203df0c(Scene *self, Elem *obj)
 {
     if (self->enabled == 0) {
         return;
@@ -88,7 +102,7 @@ extern "C" void main_0203df0c_usa_Function(Scene *self, Elem *obj)
     if (self->selected != obj->slot) {
         return;
     }
-    s32 sel = target_0204037c(self, obj);
+    s32 sel = HitTestControlAtAbsolutePos(self, obj);
     if (sel != -1) {
         for (s32 i = 0; i < 0x5b; i++) {
             if (sel != self->elems[i].slot) {
@@ -100,47 +114,47 @@ extern "C" void main_0203df0c_usa_Function(Scene *self, Elem *obj)
             self->elems[i].state = 2;
 
             if (old == self->page * 0x12) {
-                target_0200fd44(&self->elems[i], 0);
+                SetPositionRelativeToAbsolute(&self->elems[i], 0);
             } else {
-                target_0200fd44(&self->elems[i], self->parent);
+                SetPositionRelativeToAbsolute(&self->elems[i], self->parent);
             }
             s32 q = old / 0x12;
             s32 r = old % 0x12;
-            s32 a = target_020402fc(self, r, q);
-            s32 b = target_02040340(self, r, q);
-            target_0200f084(&self->elems[i], a, b
+            s32 a = GetMenuItemPositionY(self, r, q);
+            s32 b = GetKeyboardKeyXPosition(self, r, q);
+            MoveWidgetToAbsolutePositionAlt(&self->elems[i], a, b
 , 0x10, 0xc);
             self->elems[i].pos = target_020bfc00;
             self->elems[i].anim = SlotAnim(self, old);
             if (self->selected != sel) {
-                target_02028a3c(self->card, self->save, old, sel);
+                ConvertKeyboardTextBuffer(self->card, self->save, old, sel);
                 self->selected = sel;
             }
             break;
         }
         if (sel == self->page * 0x12) {
-            target_0200fd44(obj, 0);
+            SetPositionRelativeToAbsolute(obj, 0);
         } else {
-            target_0200fd44(obj, self->parent);
+            SetPositionRelativeToAbsolute(obj, self->parent);
         }
     }
     s32 idx = self->selected;
-    s32 a = target_020402fc(self, idx % 0x12, idx / 0x12);
+    s32 a = GetMenuItemPositionY(self, idx % 0x12, idx / 0x12);
     idx = self->selected;
-    s32 b = target_02040340(self, idx % 0x12, idx / 0x12);
-    target_0200f084(obj, a, b, 0x10, 0xc);
+    s32 b = GetKeyboardKeyXPosition(self, idx % 0x12, idx / 0x12);
+    MoveWidgetToAbsolutePositionAlt(obj, a, b, 0x10, 0xc);
     obj->anim = CursorAnim(self);
     obj->pos = target_020bfc00;
-    target_0203ff2c(self, self->selected);
-    target_0200ea20(self->cursor, 0);
+    PositionKeyboardKeyControl(self, self->selected);
+    SetControlVisibility(self->cursor, 0);
     self->x99ac = 0;
     s32 on = 0;
-    if (self->canSave != 0 && target_0202a41c(self->card, self->save, 0x5a) != 0) {
+    if (self->canSave != 0 && GetSaveRecordTableEntry(self->card, self->save, 0x5a) != 0) {
         on = 1;
     }
-    target_0200ea20(self->button, on);
-    target_02005be0(self->timer, 0);
-    target_02005ba4(self->sound, 0xeb);
+    SetControlVisibility(self->button, on);
+    StopSoundHandle_02005be0(self->timer, 0);
+    PlaySoundEffect(self->sound, 0xeb);
     self->x99a8 = 0;
     if (self->onChange && self->owner) {
         (self->owner->*self->onChange)(self);

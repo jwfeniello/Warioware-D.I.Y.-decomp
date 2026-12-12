@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadLatestSave main_0202a80c_usa_LoadLatestSave
+/* NAMES END */
 // Loads the newer valid copy of the save record from the cartridge into the
 // save manager, then updates the day counters.
 #include "wwdiy/save.h"
@@ -34,7 +37,7 @@ template <class T, int N> struct ArrayBlock {
   (*(ArrayBlock<typeof((out)[0]), sizeof(out) / sizeof((out)[0])> *)(out) = \
        *(ArrayBlock<typeof((out)[0]), sizeof(out) / sizeof((out)[0])> *)(in))
 
-extern "C" void main_0202a80c_usa_LoadLatestSave(u8 *save) {
+extern "C" void LoadLatestSave(u8 *save) {
   SaveRecord *dest = (SaveRecord *)save;
   FreeSaveDataBuffer(save);
   save[0x28b08] = 0;

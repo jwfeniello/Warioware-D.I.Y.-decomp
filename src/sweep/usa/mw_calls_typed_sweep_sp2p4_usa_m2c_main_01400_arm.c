@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsValidArchiveHeader main_0202da58_usa_m2c_sweep_sp2p4_byte
+#define strncmp target_020ab684
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -19,10 +23,10 @@ typedef s64 M2C_UNK64;
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_020b7d00;
-s32 target_020ab684();
+s32 strncmp();
 
-s32 main_0202da58_usa_m2c_sweep_sp2p4_byte(void *arg0) {
-    if (target_020ab684(((void *)arg0) + 8, &target_020b7d00, 8) != 0) {
+s32 IsValidArchiveHeader(void *arg0) {
+    if (strncmp(((void *)arg0) + 8, &target_020b7d00, 8) != 0) {
         return 0;
     }
     if ((u32) M2C_FIELD(arg0, u16 *, 0) <= 0x10U) {

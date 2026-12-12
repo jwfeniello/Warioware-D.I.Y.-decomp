@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DestroySceneComponentBuffers main_02040b74_usa_cppvirtual
+#define ReleaseImageBuffer target_01ff8364
+#define ReleaseTileBuffer target_02008dec
+#define FreeDynamicBuffer target_020079c0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -65,21 +71,21 @@ struct DispatchSlot9 {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" void target_01ff8364(...);
-extern "C" void target_020079c0(...);
-extern "C" void target_02008dec(...);
+extern "C" void ReleaseImageBuffer(...);
+extern "C" void FreeDynamicBuffer(...);
+extern "C" void ReleaseTileBuffer(...);
 
-extern "C" void main_02040b74_usa_cppvirtual(undefined *arg0)
+extern "C" void DestroySceneComponentBuffers(undefined *arg0)
 
 {
   arg0[0x1c4] = 0;
-  target_020079c0(arg0 + 0xdc);
-  target_01ff8364(arg0 + 0xe8);
-  target_01ff8364(arg0 + 0x110);
-  target_01ff8364(arg0 + 0x138);
-  target_01ff8364(arg0 + 0x160);
-  target_02008dec(arg0 + 0x188);
-  target_02008dec(arg0 + 0x19c);
+  FreeDynamicBuffer(arg0 + 0xdc);
+  ReleaseImageBuffer(arg0 + 0xe8);
+  ReleaseImageBuffer(arg0 + 0x110);
+  ReleaseImageBuffer(arg0 + 0x138);
+  ReleaseImageBuffer(arg0 + 0x160);
+  ReleaseTileBuffer(arg0 + 0x188);
+  ReleaseTileBuffer(arg0 + 0x19c);
   ((DispatchSlot9 *)(arg0))->method_9();
   return;
 }

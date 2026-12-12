@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Strlen_020ab40c target_020ab40c
+#define strcpy target_020ab428
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,10 +40,10 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-s32 target_020ab40c();
+s32 Strlen_020ab40c();
 void target_020714bc();
 void target_02071580();
-void target_020ab428();
+void strcpy();
 
 void main_020716f4_usa_m2c_consensus_composed(s32 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     struct {
@@ -57,9 +61,9 @@ void main_020716f4_usa_m2c_consensus_composed(s32 *arg0, u8 *arg1, u8 *arg2, s32
     if ((s8) arg2[arg3 - 1] != 0) {
         return;
     }
-    target_020ab428(&frame.sp0, (s8 *) arg2);
-    target_02071580((s32) (((void *)arg0) + 0x44), target_020ab40c((u8 *) (((void *)arg0) + 0x44)), &frame.sp0, arg3 - 1);
+    strcpy(&frame.sp0, (s8 *) arg2);
+    target_02071580((s32) (((void *)arg0) + 0x44), Strlen_020ab40c((u8 *) (((void *)arg0) + 0x44)), &frame.sp0, arg3 - 1);
     target_020714bc((u8 *) &frame.sp0, arg3 - 1, &arg1[M2C_FIELD(arg1, s32 *, 0x578)]);
-    M2C_FIELD(arg1, s32 *, 0x578) = (s32) (M2C_FIELD(arg1, s32 *, 0x578) + (target_020ab40c(&arg1[M2C_FIELD(arg1, s32 *, 0x578)]) + 1));
+    M2C_FIELD(arg1, s32 *, 0x578) = (s32) (M2C_FIELD(arg1, s32 *, 0x578) + (Strlen_020ab40c(&arg1[M2C_FIELD(arg1, s32 *, 0x578)]) + 1));
 }
 

@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetStateIndexTable main_02024048_usa_ResetStateIndexTable
+#define MemClearWrapper target_02020b8c
+#define SetPendingStateCallback target_020230f0
+/* NAMES END */
 struct Pair {
   int first, second;
 };
@@ -14,21 +19,21 @@ struct State {
 };
 extern "C" {
 extern Pair target_020c0b28;
-void target_02020b8c(int);
-void target_020230f0(State *, Pair);
+void MemClearWrapper(int);
+void SetPendingStateCallback(State *, Pair);
 }
 
-extern "C" int main_02024048_usa_ResetStateIndexTable(State *s) {
+extern "C" int ResetStateIndexTable(State *s) {
   if (s->flagA)
-    target_02020b8c(5197);
+    MemClearWrapper(5197);
   s->activeA = 0;
   s->valueA = 0;
   if (s->flagB)
-    target_02020b8c(5201);
+    MemClearWrapper(5201);
   s->activeB = 0;
   s->valueB = 0;
   for (unsigned i = 0; i < s->count; ++i)
     s->values[i] = i;
-  target_020230f0(s, target_020c0b28);
+  SetPendingStateCallback(s, target_020c0b28);
   return 1;
 }

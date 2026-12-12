@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShuffleIndexArray ov020_021e5384_usa_typed_bounded_dwarf
+#define NextMicrogameRandomValue target_01ff8024
+#define RuntimeU32Div target_020b4174
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,10 +50,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_01ff8024();
-extern unsigned long long target_020b4174();
+extern int NextMicrogameRandomValue();
+extern unsigned long long RuntimeU32Div();
 
-void  ov020_021e5384_usa_typed_bounded_dwarf(int *a1, void *a2, int a3)
+void  ShuffleIndexArray(int *a1, void *a2, int a3)
 {
   int i; 
   int j; 
@@ -60,8 +65,8 @@ void  ov020_021e5384_usa_typed_bounded_dwarf(int *a1, void *a2, int a3)
     *((u32 *)a2 + i) = i;
   for ( j = a3 - 1; j > 0; --j )
   {
-    v7 = target_01ff8024(a1);
-    v8 = target_020b4174(v7, j + 1) >> 32;
+    v7 = NextMicrogameRandomValue(a1);
+    v8 = RuntimeU32Div(v7, j + 1) >> 32;
     v9 = *((u32 *)a2 + j);
     *((u32 *)a2 + j) = *((u32 *)a2 + v8);
     *((u32 *)a2 + v8) = v9;

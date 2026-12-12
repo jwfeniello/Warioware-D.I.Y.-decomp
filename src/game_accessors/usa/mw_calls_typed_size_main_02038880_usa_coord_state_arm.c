@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSelectionPromptLayout main_02038880_usa_coord_state
+/* NAMES END */
 struct Settings {
     unsigned char reserved[0x130];
     short field130;
@@ -20,7 +23,7 @@ struct Settings {
     unsigned char field198;
 };
 
-void main_02038880_usa_coord_state(struct Settings *state,
+void SetSelectionPromptLayout(struct Settings *state,
     short value1, short value2, short value3, unsigned short value4, short value5, short value6, unsigned short value7, unsigned short value8, int value9, int value10, unsigned short value11, int value12, unsigned char value13, int value14, short value15, short value16) {
     state->field130 = value1;
     state->field132 = value2;

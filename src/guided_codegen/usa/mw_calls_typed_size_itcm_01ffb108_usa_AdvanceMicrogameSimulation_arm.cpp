@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceMicrogameSimulation itcm_01ffb108_usa_AdvanceMicrogameSimulation
+/* NAMES END */
 // Runs the microgame for `elapsed` (20.12) ticks: rules, animation, timing,
 // and the end of the game when time runs out.
 #include "wwdiy/microgame.h"
@@ -22,7 +25,7 @@ void RunMicrogameObjectRules(MicrogameRuntime *, int first),
 
 #define TICK 4096
 
-extern "C" void itcm_01ffb108_usa_AdvanceMicrogameSimulation(MicrogameRuntime *s,
+extern "C" void AdvanceMicrogameSimulation(MicrogameRuntime *s,
                                                              int elapsed) {
   s->tickRemainder += elapsed;
   int first = 1;

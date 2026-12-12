@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RecoveredRoutine_0220dbc0 ov030_0220dbc0_usa_RecoveredRoutine
+#define MemCopyAsm target_020956d8
+#define strncmp target_020ab684
+#define SearchAround target_0220e254
+#define SearchDifferentChannel target_0220e340
+#define SearchStealth target_0220e468
+#define RestartSearch target_0220e124
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,37 +46,37 @@ extern M2C_UNK target_0224f1c0;
 extern s32 target_0224bc2c;
 s32 target_02084c60(void *, M2C_UNK *);
 s32 target_020856c0(void);
-s32 target_020ab684(s8 *, M2C_UNK *, s32);
+s32 strncmp(s8 *, M2C_UNK *, s32);
 s32 target_0220eba8(void *);
 u32 target_0220ca70(void);
 u8 target_0220cb6c(u32);
 u8 target_0220dae0(s32);
 u8 target_0220dd0c(void *);
 u8 target_0220e204(void *);
-u8 target_0220e254(void *);
+u8 SearchAround(void *);
 u8 target_0220e2f8(void *);
-u8 target_0220e340(void *);
-u8 target_0220e468(void *);
+u8 SearchDifferentChannel(void *);
+u8 SearchStealth(void *);
 u8 target_0220e64c(void *, u8);
 u8 target_0220e710(void *);
 void * target_0220c9b8(s32);
 void target_0207a9a8(u32 *, u32 *);
 void target_02084f54(M2C_UNK *, s32, s32);
-void target_020956d8(void *, u32, u32);
+void MemCopyAsm(void *, u32, u32);
 void target_0220ca8c(s32);
 void target_0220d1d0(void *);
-void target_0220e124(u8);
+void RestartSearch(u8);
 
 
 typedef struct Entry { u8 a; u8 b; u8 c; u8 d; u8 data[0x20]; } Entry;
-u8 ov030_0220dbc0_usa_RecoveredRoutine(void *arg0) {
+u8 RecoveredRoutine_0220dbc0(void *arg0) {
     Entry *entry = (Entry *)((u8 *)arg0 + 0x300);
     u8 index = target_0220dd0c(arg0);
     u32 mode;
     entry += index;
     mode = (u32)(M2C_FIELD(arg0, u8 *, 0xD0C) << 0x1C) >> 0x1C;
     if (mode == 0 || mode == 6) {
-        target_020956d8(&target_0224bc2c, (u32)entry->data, 8U);
+        MemCopyAsm(&target_0224bc2c, (u32)entry->data, 8U);
         entry->d = 8;
         entry->b = 8;
         index += 1;

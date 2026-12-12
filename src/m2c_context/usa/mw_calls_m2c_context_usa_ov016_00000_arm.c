@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshScenePaletteIfChanged ov016_021e10a0_usa_context
+#define SelectSceneWidgetIfChanged ov016_021e1060_usa_context
+#define SelectScenePaletteIfChanged ov016_021e1020_usa_context
+#define UpdateWidgetAbsoluteYAnimation ov016_021e1868_usa_context
+#define ActivateButtonAndPlaySound target_02037bd4
+#define GetAbsoluteY target_0200eeec
+#define UpdateSceneSelectionPalette target_021e3268
+#define UpdateSceneSelectionWidget target_021e3358
+#define RefreshScenePaletteWidgets target_021e3684
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,54 +29,54 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02037bd4();
- target_021e3268();
- target_021e3358();
- target_021e3684();
+ ActivateButtonAndPlaySound();
+ UpdateSceneSelectionPalette();
+ UpdateSceneSelectionWidget();
+ RefreshScenePaletteWidgets();
 extern M2C_UNK target_020c94f4;
-extern s32 target_0200eeec();
+extern s32 GetAbsoluteY();
 
-void ov016_021e10a0_usa_context(void *arg0, void *arg1) {
+void RefreshScenePaletteIfChanged(void *arg0, void *arg1) {
     u8 temp_r1;
 
     temp_r1 = M2C_FIELD(arg1, u8 *, 0xBC);
     if (M2C_FIELD(arg0, s32 *, 0xC6D0) == temp_r1) {
         return;
     }
-    target_021e3684(arg0, (s32) temp_r1);
-    target_02037bd4((s32) arg0, arg1, 0U, 0, 0);
+    RefreshScenePaletteWidgets(arg0, (s32) temp_r1);
+    ActivateButtonAndPlaySound((s32) arg0, arg1, 0U, 0, 0);
 }
 
-void ov016_021e1060_usa_context(void *arg0, void *arg1) {
+void SelectSceneWidgetIfChanged(void *arg0, void *arg1) {
     u8 temp_r1;
 
     temp_r1 = M2C_FIELD(arg1, u8 *, 0xBC);
     if (M2C_FIELD(arg0, s32 *, 0xC6CC) == temp_r1) {
         return;
     }
-    target_021e3358(arg0, (s32) temp_r1);
-    target_02037bd4((s32) arg0, arg1, 0U, 0, 0);
+    UpdateSceneSelectionWidget(arg0, (s32) temp_r1);
+    ActivateButtonAndPlaySound((s32) arg0, arg1, 0U, 0, 0);
 }
 
-void ov016_021e1020_usa_context(void *arg0, void *arg1) {
+void SelectScenePaletteIfChanged(void *arg0, void *arg1) {
     u8 temp_r1;
 
     temp_r1 = M2C_FIELD(arg1, u8 *, 0xBC);
     if (M2C_FIELD(arg0, s32 *, 0xC6C8) == temp_r1) {
         return;
     }
-    target_021e3268(arg0, (s32) temp_r1);
-    target_02037bd4((s32) arg0, arg1, 0U, 0, 0);
+    UpdateSceneSelectionPalette(arg0, (s32) temp_r1);
+    ActivateButtonAndPlaySound((s32) arg0, arg1, 0U, 0, 0);
 }
 
-void ov016_021e1868_usa_context(s32 arg0, s32 arg1) {
+void UpdateWidgetAbsoluteYAnimation(s32 arg0, s32 arg1) {
     M2C_FIELD(&target_020c94f4, s32 *, 0x138) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x138) | 1);
     M2C_FIELD(&target_020c94f4, s32 *, 0x1DC) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = (s32) (0 - (target_0200eeec((void *) arg1) - 0xC0));
+    M2C_FIELD(&target_020c94f4, s32 *, 0x1E0) = (s32) (0 - (GetAbsoluteY((void *) arg1) - 0xC0));
     M2C_FIELD(&target_020c94f4, s32 *, 0x10) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x10) | 9);
     M2C_FIELD(&target_020c94f4, s32 *, 0xB4) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xB8) = (s32) (0 - (target_0200eeec((void *) arg1) - 0xC0));
+    M2C_FIELD(&target_020c94f4, s32 *, 0xB8) = (s32) (0 - (GetAbsoluteY((void *) arg1) - 0xC0));
     M2C_FIELD(&target_020c94f4, s32 *, 0xCC) = 0;
-    M2C_FIELD(&target_020c94f4, s32 *, 0xD0) = (s32) (0 - target_0200eeec((void *) arg1));
+    M2C_FIELD(&target_020c94f4, s32 *, 0xD0) = (s32) (0 - GetAbsoluteY((void *) arg1));
 }
 

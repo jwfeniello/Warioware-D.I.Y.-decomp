@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetMenuPanelLayout main_0204263c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define UpdateAnimationTimer target_0200d814
+#define ApplyLayerScrollAndClip target_02040d04
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,14 +43,14 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-void target_0200d814(void *);
-void target_02040d04(void *, void *);
+void UpdateAnimationTimer(void *);
+void ApplyLayerScrollAndClip(void *, void *);
 
-void main_0204263c_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
-    target_0200d814(arg0 + 0x24);
+void ResetMenuPanelLayout(void *arg0) {
+    UpdateAnimationTimer(arg0 + 0x24);
     M2C_FIELD(arg0, s16 *, 0x38) = 0x100;
     M2C_FIELD(arg0, s16 *, 0x3A) = 0;
-    target_02040d04(arg0, arg0);
+    ApplyLayerScrollAndClip(arg0, arg0);
     M2C_FIELD(arg0, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg0, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }

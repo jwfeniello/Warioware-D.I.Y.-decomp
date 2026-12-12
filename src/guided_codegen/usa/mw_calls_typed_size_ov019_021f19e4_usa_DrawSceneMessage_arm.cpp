@@ -1,3 +1,18 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawSceneMessage_021f19e4 ov019_021f19e4_usa_DrawSceneMessage
+#define CopyTilesWithDefault target_01ff87cc
+#define NNSi_G2dGetTextDirection target_02037360
+#define SetRect_0203734c target_0203734c
+#define InitTextStringBuffer target_0200c034
+#define FreeTextStringBuffer target_0200c05c
+#define BuildTextPrefix target_0200c184
+#define InitCanvasSurface target_01ff82f0
+#define FillBufferRange target_01ff8398
+#define DrawTextDefaultFont target_0208b098
+#define MeasureMessageGlyph target_0200b7d4
+#define GetMessageString target_0200c3cc
+#define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
+/* NAMES END */
 typedef unsigned char u8;
 #include "src/guided_codegen/usa/prompt_char_canvas.h"
 struct Direction {
@@ -5,9 +20,9 @@ struct Direction {
 };
 extern "C" {
 extern u8 target_021a0a38[];
-Direction target_02037360(void *);
-void target_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
-void target_01ff87cc(u8 *, int, int);
+Direction NNSi_G2dGetTextDirection(void *);
+void SetRect_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
+void CopyTilesWithDefault(u8 *, int, int);
 }
 struct Message {
   unsigned state;
@@ -15,35 +30,35 @@ struct Message {
   u8 buffer[68];
 };
 extern "C" {
-void target_0200c034(Message *), target_0200c05c(Message *),
-    target_0200c184(Message *, const char *, int);
-void target_01ff82f0(u8 *, int, int), target_01ff8398(u8 *, int),
-    target_01ff87cc(u8 *, int, int);
-void target_0208b098(CharCanvas *, u8 *, int, int, int);
-extern u8 target_0200b7d4[], target_021a2760[];
-const char *target_0200c3cc(u8 *, int);
-void target_0208b9cc(TextCanvas *, int, int, int, const char *, u8 *, void *,
+void InitTextStringBuffer(Message *), FreeTextStringBuffer(Message *),
+    BuildTextPrefix(Message *, const char *, int);
+void InitCanvasSurface(u8 *, int, int), FillBufferRange(u8 *, int),
+    CopyTilesWithDefault(u8 *, int, int);
+void DrawTextDefaultFont(CharCanvas *, u8 *, int, int, int);
+extern u8 MeasureMessageGlyph[], target_021a2760[];
+const char *GetMessageString(u8 *, int);
+void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, u8 *, void *,
                      Direction);
 }
 
-extern "C" void ov019_021f19e4_usa_DrawSceneMessage(u8 *scene, int count) {
+extern "C" void DrawSceneMessage_021f19e4(u8 *scene, int count) {
   Message msg;
   CharCanvas chars;
   TextCanvas canvas;
-  target_0200c034(&msg);
-  target_01ff82f0(scene + 10352, 26, 3);
-  target_01ff8398(scene + 10352, 1);
-  target_0208b098(&chars, *(u8 **)(scene + 10356), 26, 3, 4);
-  target_0203734c(&canvas, &chars, target_021a0a38, 0, 0);
+  InitTextStringBuffer(&msg);
+  InitCanvasSurface(scene + 10352, 26, 3);
+  FillBufferRange(scene + 10352, 1);
+  DrawTextDefaultFont(&chars, *(u8 **)(scene + 10356), 26, 3, 4);
+  SetRect_0203734c(&canvas, &chars, target_021a0a38, 0, 0);
   if (count >= 1) {
-    target_0200c184(
+    BuildTextPrefix(
         &msg,
-        target_0200c3cc(target_021a2760, 0x150032 + *(int *)(scene + 0x2b75c)),
+        GetMessageString(target_021a2760, 0x150032 + *(int *)(scene + 0x2b75c)),
         count);
     const char *text = msg.text;
-    target_0208b9cc(&canvas, 2, 1, 2, text, target_0200b7d4, 0,
-                    target_02037360(canvas.font));
+    NNSi_G2dTextCanvasDrawTaggedText(&canvas, 2, 1, 2, text, MeasureMessageGlyph, 0,
+                    NNSi_G2dGetTextDirection(canvas.font));
   }
-  target_01ff87cc(scene + 10352, 39, 12320);
-  target_0200c05c(&msg);
+  CopyTilesWithDefault(scene + 10352, 39, 12320);
+  FreeTextStringBuffer(&msg);
 }

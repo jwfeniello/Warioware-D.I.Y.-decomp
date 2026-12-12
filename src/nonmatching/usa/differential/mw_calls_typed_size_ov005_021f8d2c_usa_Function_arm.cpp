@@ -1,3 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetTransferSlotEnabled target_0220185c
+#define ShowTransferModePanelLayout target_021fa784
+#define SetTransferMenuAction target_021f8598
+#define SetControlVisibility target_0200ea20
+#define GetTransferContext_020263b8 target_020263b8
+#define GetMessageString target_0200c3cc
+#define SetTransferDialogText target_021fc71c
+#define Transfer_Call02021ea0 target_02026614
+#define FormatTransferMessageText target_021decc0
+#define InitTextEditor target_0203b250
+#define ShowTextEditorControls target_02202bcc
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
@@ -5,17 +18,17 @@ typedef unsigned long long u64;
 
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
-extern "C" int target_020263b8(void);
-extern "C" int target_0200c3cc(void *, int);
-extern "C" void target_021fc71c(void *, int, int);
-extern "C" void target_0220185c(void *, int, int, int);
-extern "C" u64 target_02026614(int, int, u8 *, int);
-extern "C" void target_021fa784(void *, int, int, int);
-extern "C" void target_021decc0(u8 *, u32, u32, int);
-extern "C" void target_0203b250(int, int, int, int, int);
-extern "C" void target_02202bcc(void *, u8 *, int, int, int, int, int, int);
-extern "C" void target_021f8598(void *, int);
-extern "C" void target_0200ea20(void *, int);
+extern "C" int GetTransferContext_020263b8(void);
+extern "C" int GetMessageString(void *, int);
+extern "C" void SetTransferDialogText(void *, int, int);
+extern "C" void SetTransferSlotEnabled(void *, int, int, int);
+extern "C" u64 Transfer_Call02021ea0(int, int, u8 *, int);
+extern "C" void ShowTransferModePanelLayout(void *, int, int, int);
+extern "C" void FormatTransferMessageText(u8 *, u32, u32, int);
+extern "C" void InitTextEditor(int, int, int, int, int);
+extern "C" void ShowTextEditorControls(void *, u8 *, int, int, int, int, int, int);
+extern "C" void SetTransferMenuAction(void *, int);
+extern "C" void SetControlVisibility(void *, int);
 extern "C" u8 target_021a2760[];
 extern "C" u8 target_02204fa0[];
 extern "C" u8 target_022053a8[];
@@ -27,15 +40,15 @@ extern "C" void ov005_021f8d2c_usa_Function(u8 *self, int show, int quiet,
                                              int skip) {
   if (skip != 0)
     return;
-  int h = target_020263b8();
+  int h = GetTransferContext_020263b8();
   if (show) {
-    target_021fc71c(self, target_0200c3cc(target_021a2760, 0x70013), 0);
+    SetTransferDialogText(self, GetMessageString(target_021a2760, 0x70013), 0);
     I32(self, 0x28d5c) = I32(target_02204fa0, 0x430);
     I32(self, 0x28d60) = I32(target_02204fa0, 0x434);
-    target_0220185c(self, 1, 1, 0);
+    SetTransferSlotEnabled(self, 1, 1, 0);
     I32(self, 0x28d64) = I32(target_02204fa0, 0x428);
     I32(self, 0x28d68) = I32(target_02204fa0, 0x42c);
-    target_0220185c(self, 2, 1, 0);
+    SetTransferSlotEnabled(self, 2, 1, 0);
     self[0x4c6c] |= 0x80;
     self[0x4ddc] |= 0x80;
     // Several callees save r3 on entry, so its leftover value is compared.
@@ -49,38 +62,38 @@ extern "C" void ov005_021f8d2c_usa_Function(u8 *self, int show, int quiet,
       left = base;
       if (g[off + 0x69a] != 0) {
         // The conversion also sees the scratch registers left by the test.
-        u64 v = target_02026614(h, off, g, base);
+        u64 v = Transfer_Call02021ea0(h, off, g, base);
         I32(target_021a2b90, 0x744) = (u32)v;
         I32(target_021a2b90, 0x748) = (u32)(v >> 32);
       }
     }
-    target_021fa784(self, 0x16, 0, left);
+    ShowTransferModePanelLayout(self, 0x16, 0, left);
     u8 buf[0x28];
     u8 *g = target_021a2b90;
     u32 hi = I32(g, 0x748), lo = I32(g, 0x744);
     if (hi == 0 && lo == 0)
       buf[0] = 0;
     else
-      target_021decc0(buf, lo, hi, 0);
-    target_0203b250(I32(self, 0x22bd8), 1, 0xc, 0x18, 0x50);
+      FormatTransferMessageText(buf, lo, hi, 0);
+    InitTextEditor(I32(self, 0x22bd8), 1, 0xc, 0x18, 0x50);
     g = target_021a2b90;
     hi = I32(g, 0x748);
     lo = I32(g, 0x744);
     int nz = (hi != 0 || lo != 0);
     int z = (hi == 0 && lo == 0);
-    target_02202bcc(self, buf, I32(target_02204fa0, 0xab0),
+    ShowTextEditorControls(self, buf, I32(target_02204fa0, 0xab0),
                     I32(target_02204fa0, 0xab4) - 0x70,
                     I32(target_02204fa0, 0xaa0),
                     I32(target_02204fa0, 0xaa4) - 0x70, nz, z);
-    target_021f8598(self, 1);
+    SetTransferMenuAction(self, 1);
     I32(self, 0x28d44) = I32(target_02204fa0, 0x98);
     I32(self, 0x28d48) = I32(target_02204fa0, 0x9c);
   } else {
-    target_021f8598(self, 0);
+    SetTransferMenuAction(self, 0);
     self[0x4c6c] &= ~0x80;
     self[0x4ddc] &= ~0x80;
     if (!quiet) {
-      target_0200ea20((void *)I32(self, 0x22bd8), 0);
+      SetControlVisibility((void *)I32(self, 0x22bd8), 0);
       int x = I32(self, 0x2544);
       int y = I32(self, 0x2548);
       int differ = 1;
@@ -94,12 +107,12 @@ extern "C" void ov005_021f8d2c_usa_Function(u8 *self, int show, int quiet,
           differ = 0;
       }
       if (!differ) {
-        target_021fa784(self, 0xa, y, 0);
-        target_0220185c(self, 2, 0, 1);
+        ShowTransferModePanelLayout(self, 0xa, y, 0);
+        SetTransferSlotEnabled(self, 2, 0, 1);
       } else {
-        target_0220185c(self, 2, 1, 0);
+        SetTransferSlotEnabled(self, 2, 1, 0);
       }
     }
   }
-  target_0200ea20(self + 0x6e74, show == 0);
+  SetControlVisibility(self + 0x6e74, show == 0);
 }

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WriteEditedTextToControl ov016_021e1220_usa_m2c_sweep_sp2p4_frame_4c
+#define WriteEditedText_0203b3d0 target_0203b3d0
+#define DrawTwoLineTextPreview target_020416b0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,17 +30,17 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0203b3d0();
-M2C_UNK target_020416b0();
+M2C_UNK WriteEditedText_0203b3d0();
+M2C_UNK DrawTwoLineTextPreview();
 
-void ov016_021e1220_usa_m2c_sweep_sp2p4_frame_4c(s32 arg0) {
+void WriteEditedTextToControl(s32 arg0) {
     struct {
         M2C_UNK sp0;
         u8 pad_4[72];
     } frame;
 
 
-    target_0203b3d0(arg0 + 0xC6F4, &frame.sp0);
-    target_020416b0(arg0 + 0x94D8, &frame.sp0, 1);
+    WriteEditedText_0203b3d0(arg0 + 0xC6F4, &frame.sp0);
+    DrawTwoLineTextPreview(arg0 + 0x94D8, &frame.sp0, 1);
 }
 

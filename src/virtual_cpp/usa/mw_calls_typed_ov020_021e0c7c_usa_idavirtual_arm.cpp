@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetSceneTimerAndScroll ov020_021e0c7c_usa_idavirtual
+#define SetSceneTimerFields target_021e089c
+#define ResetConditionalScenePosition target_021e4034
+#define ResetRecordBuffer_021e4e04 target_021e4e04
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -59,11 +65,11 @@ struct VirtualInterface0 {
     virtual void invoke();
 };
 extern "C" u8 target_020c0b70[];
-extern "C" void target_021e089c(...);
-extern "C" void target_021e4034(...);
-extern "C" void target_021e4e04(...);
+extern "C" void SetSceneTimerFields(...);
+extern "C" void ResetConditionalScenePosition(...);
+extern "C" void ResetRecordBuffer_021e4e04(...);
 
-extern "C" void  ov020_021e0c7c_usa_idavirtual(void *a1)
+extern "C" void  ResetSceneTimerAndScroll(void *a1)
 {
   char *v2; 
 
@@ -81,9 +87,9 @@ extern "C" void  ov020_021e0c7c_usa_idavirtual(void *a1)
   *((u32 *)((u8 *)a1) + 66686) = 0;
   *((u32 *)((u8 *)a1) + 66687) = 0;
   (*(u32 *)target_020c0b70) = 120;
-  target_021e4e04((unsigned int)((u8 *)a1) + 264620);
+  ResetRecordBuffer_021e4e04((unsigned int)((u8 *)a1) + 264620);
   *((void **)((u8 *)a1) + 66155) = a1;
-  target_021e089c((unsigned int)((u8 *)a1) + 54848, (*(u32 *)target_020c0b70));
-  target_021e4034(a1);
+  SetSceneTimerFields((unsigned int)((u8 *)a1) + 54848, (*(u32 *)target_020c0b70));
+  ResetConditionalScenePosition(a1);
 }
 

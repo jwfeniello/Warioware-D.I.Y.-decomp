@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemFill32_0209561c target_0209561c
+#define WriteBasicHeader target_02211a28
+/* NAMES END */
 typedef unsigned char u8;
 typedef char *(*Alloc)(const char *, unsigned);
 typedef void (*Free)(const char *, void *, int);
@@ -5,12 +9,12 @@ struct Params {
   int words[7];
 };
 extern "C" char target_0224f4b8[], target_0224f4d0[];
-extern "C" void target_0209561c(void *, int, unsigned);
+extern "C" void MemFill32_0209561c(void *, int, unsigned);
 extern "C" int target_02211d64(void *, void *, int),
-    target_02211ea4(void *, int), target_02211a28(void *);
+    target_02211ea4(void *, int), WriteBasicHeader(void *);
 extern "C" int ov030_022111c0_usa_DWC_Http_Create(u8 *http, Params *params) {
   Alloc alloc = (Alloc)params->words[3];
-  target_0209561c(http, 0, 0x1c14);
+  MemFill32_0209561c(http, 0, 0x1c14);
   *(int *)(http + 0x1a30) = -1;
   *(int *)(http + 0x1a34) = -1;
   *(Params *)(http + 0x1004) = *params;
@@ -30,7 +34,7 @@ extern "C" int ov030_022111c0_usa_DWC_Http_Create(u8 *http, Params *params) {
     *(int *)(http + 0x1020) = 1;
     return 1;
   }
-  if (!(*(int *)(http + 0x1020) = target_02211a28(http)))
+  if (!(*(int *)(http + 0x1020) = WriteBasicHeader(http)))
     http[0x1000] = 255;
   return *(int *)(http + 0x1020);
 }

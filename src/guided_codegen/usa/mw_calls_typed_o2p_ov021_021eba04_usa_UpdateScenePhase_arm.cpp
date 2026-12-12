@@ -1,21 +1,29 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateScenePhase ov021_021eba04_usa_UpdateScenePhase
+#define SetControlVisibility target_0200ea20
+#define ConfigureSceneBackgroundBanks target_021ece94
+#define UpdateStageLayerBlendAndVisibility target_021ed0b4
+#define SetLayerBlendAlpha target_021ed220
+#define LoadPhaseMeterTiles target_021ed160
+/* NAMES END */
 
 typedef unsigned char u8;
 extern "C" {
 extern int target_021ed34c[];
-void target_0200ea20(u8 *, int), target_021ece94(u8 *),
-    target_021ed0b4(u8 *, u8 *, int), target_021ed220(u8 *, int),
-    target_021ed160(u8 *, int);
+void SetControlVisibility(u8 *, int), ConfigureSceneBackgroundBanks(u8 *),
+    UpdateStageLayerBlendAndVisibility(u8 *, u8 *, int), SetLayerBlendAlpha(u8 *, int),
+    LoadPhaseMeterTiles(u8 *, int);
 }
-extern "C" int ov021_021eba04_usa_UpdateScenePhase(u8 *scene, int time) {
+extern "C" int UpdateScenePhase(u8 *scene, int time) {
   int frame = time >> 12;
   if (frame + 660 >= target_021ed34c[(*(int *)(scene + 0x461a4))] &&
       (*(int *)(scene + 0x461a4)) < 6) {
     ++(*(int *)(scene + 0x461a4));
     switch ((*(int *)(scene + 0x461a4))) {
     case 5:
-      target_0200ea20(scene + 0x44c88, 0);
-      target_0200ea20(scene + 0x44df8, 0);
-      target_021ece94(scene);
+      SetControlVisibility(scene + 0x44c88, 0);
+      SetControlVisibility(scene + 0x44df8, 0);
+      ConfigureSceneBackgroundBanks(scene);
       break;
     case 6:
       break;
@@ -27,13 +35,13 @@ extern "C" int ov021_021eba04_usa_UpdateScenePhase(u8 *scene, int time) {
           : frame + 660 - target_021ed34c[(*(int *)(scene + 0x461a4)) - 1];
   switch ((*(int *)(scene + 0x461a4))) {
   case 4:
-    target_021ed0b4(scene, scene + 0x44c88, elapsed);
+    UpdateStageLayerBlendAndVisibility(scene, scene + 0x44c88, elapsed);
     break;
   case 5:
-    target_021ed220(scene, 16 - elapsed / 2);
+    SetLayerBlendAlpha(scene, 16 - elapsed / 2);
     break;
   case 6:
-    target_021ed160(scene, elapsed);
+    LoadPhaseMeterTiles(scene, elapsed);
     break;
   }
   return frame + 660 > 900;

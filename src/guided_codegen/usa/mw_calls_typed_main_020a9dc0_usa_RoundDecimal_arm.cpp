@@ -1,5 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RoundDecimal main_020a9dc0_usa_RoundDecimal
+/* NAMES END */
 struct Decimal {signed char sign,pad;short exponent;unsigned char length;signed char text[36];};
-extern "C" void main_020a9dc0_usa_RoundDecimal(Decimal *dec,int digits){
+extern "C" void RoundDecimal(Decimal *dec,int digits){
  if(digits<0){zero:dec->exponent=0;dec->length=1;dec->text[0]='0';return;}
  int length=dec->length;if(digits>=length)return;
  signed char *text=dec->text; signed char *p=text+digits+1;

@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitStageActorWidget ov023_021ed56c_usa_cppvirtual
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -74,7 +77,7 @@ struct DispatchSlot16 {
 };
 
 
-extern "C" void ov023_021ed56c_usa_cppvirtual(undefined *arg0)
+extern "C" void InitStageActorWidget(undefined *arg0)
 
 {
   ((DispatchSlot16 *)((arg0 + 0x2704)))->method_16(arg0 + 0x45050);

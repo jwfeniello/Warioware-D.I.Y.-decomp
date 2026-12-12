@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTimerDelta main_0201139c_usa_m2c
+#define ConstructSpriteObject main_020119c8_usa_m2c
+#define UpdateEditorAnimationE8 main_02011910_usa_m2c
+#define ConstructWidgetList_02011718 target_02011718
+#define ResetNodeAndUpdate target_02089b3c
+#define MemClear target_020b68d0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,22 +26,22 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02011718();
- target_02089b3c();
- target_020b68d0();
+ ConstructWidgetList_02011718();
+ ResetNodeAndUpdate();
+ MemClear();
 extern M2C_UNK target_020c076c;
 
-void main_0201139c_usa_m2c(void *arg0) {
+void UpdateTimerDelta(void *arg0) {
     M2C_UNK sp0;
     s32 temp_r4;
 
     temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-    target_020b68d0(&sp0, 1);
+    MemClear(&sp0, 1);
     M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) - temp_r4);
 }
 
-void * main_020119c8_usa_m2c(void *arg0) {
-    target_02011718();
+void * ConstructSpriteObject(void *arg0) {
+    ConstructWidgetList_02011718();
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c076c;
     M2C_FIELD(arg0, s32 *, 0x170) = 0;
     M2C_FIELD(arg0, s32 *, 0x174) = 0;
@@ -46,7 +54,7 @@ void * main_020119c8_usa_m2c(void *arg0) {
     return arg0;
 }
 
-void main_02011910_usa_m2c(s32 arg0) {
-    target_02089b3c(arg0 + 0xE8);
+void UpdateEditorAnimationE8(s32 arg0) {
+    ResetNodeAndUpdate(arg0 + 0xE8);
 }
 

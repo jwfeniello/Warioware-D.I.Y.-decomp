@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -21,7 +24,7 @@ typedef struct st_203c7e0_0 {
     s32 field_b4d8;
 } st_203c7e0_0;
 
-extern int target_0200ea20();
+extern int SetControlVisibility();
 
 void main_0203c7e0_usa_angr(st_203c7e0_0 *a0, unsigned short a1, short a2, unsigned int a3)
 {
@@ -32,7 +35,7 @@ void main_0203c7e0_usa_angr(st_203c7e0_0 *a0, unsigned short a1, short a2, unsig
 
     i = 0;
     do {
-        target_0200ea20(&a0->entries[i], 0);
+        SetControlVisibility(&a0->entries[i], 0);
         i++;
     } while (i < 36);
     y = a2;
@@ -51,6 +54,6 @@ void main_0203c7e0_usa_angr(st_203c7e0_0 *a0, unsigned short a1, short a2, unsig
             a0->entries[i].x = a1 + i * 16 + (i / 4) * 16;
             a0->entries[i].y = y;
         }
-        target_0200ea20(&e[i], 1);
+        SetControlVisibility(&e[i], 1);
     }
 }

@@ -1,4 +1,19 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleProfileSliderDrag ov027_021dfb58_usa_variable_lifetimes
+#define _s32_div_f target_020b3f68
+#define GetTouchPosition target_020059b4
+#define PlaySoundEffect target_02005ba4
+#define ResetMusicSceneGlobalsAndInit target_021e145c
+#define ShiftLeft6 target_020346b8
+#define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
+#define GetTempoScaledValue target_02034698
+#define SetEntryAnimation target_02011960
+#define NNS_SndPlayerSetVolume target_0208c368
+#define NNS_SndPlayerSetTrackPitch target_0208c3b0
+#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTempoRatio target_0208c3f0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,11 +44,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_020059b4_arg0 {
+struct Data_GetTouchPosition_arg0 {
     u8 padding_0[2068];
     u32 field_814;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[358];
@@ -74,29 +89,29 @@ struct Data_func_ov027_021e0e3c_arg0 {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_0219f010;
 extern M2C_UNK target_021e1454;
-extern M2C_UNK target_021e145c;
-extern struct Data_func_020059b4_arg0 target_020c97d8;
+extern M2C_UNK ResetMusicSceneGlobalsAndInit;
+extern struct Data_GetTouchPosition_arg0 target_020c97d8;
 extern void *target_021cb850;
-s32 target_020346b8(s32, s32);
-s32 target_0208e9f8(s32, s32, s32, s32, s32, s32);
-s32 target_020b3f68(s32, s32);
-u16 * target_020059b4(struct Data_func_020059b4_arg0 *);
-u16 target_02034698(s32, s32);
-void target_02005ba4(void *, s32);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_0208c368(u32 *, s8);
-void target_0208c3b0(u32 *, s32, s32);
-void target_0208c3d0(u32 *, s32, s8);
-void target_0208c3f0(u32 *, u16);
+s32 ShiftLeft6(s32, s32);
+s32 NNS_SndArcPlayerStartSeqArcEx(s32, s32, s32, s32, s32, s32);
+s32 _s32_div_f(s32, s32);
+u16 * GetTouchPosition(struct Data_GetTouchPosition_arg0 *);
+u16 GetTempoScaledValue(s32, s32);
+void PlaySoundEffect(void *, s32);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void NNS_SndPlayerSetVolume(u32 *, s8);
+void NNS_SndPlayerSetTrackPitch(u32 *, s32, s32);
+void SndPlayerSetTrackPan(u32 *, s32, s8);
+void NNS_SndPlayerSetTempoRatio(u32 *, u16);
 
-void ov027_021dfb58_usa_variable_lifetimes(struct Data_func_ov027_021dfb58_arg0 *arg0, struct Data_func_ov027_021dfb58_arg1 *arg1) {
+void HandleProfileSliderDrag(struct Data_func_ov027_021dfb58_arg0 *arg0, struct Data_func_ov027_021dfb58_arg1 *arg1) {
     s32 var_r1;
     s32 temp_r2;
     s32 var_r4;
     u32 temp_r3;
     u32 temp_r5;
 
-    var_r4 = arg0->field_d18c + (*target_020059b4(&target_020c97d8) - arg0->field_d184);
+    var_r4 = arg0->field_d18c + (*GetTouchPosition(&target_020c97d8) - arg0->field_d184);
     if (var_r4 > 0xEE) {
         var_r4 = 0xEE;
     }
@@ -105,7 +120,7 @@ void ov027_021dfb58_usa_variable_lifetimes(struct Data_func_ov027_021dfb58_arg0 
     }
     arg1->field_14 = (u16) var_r4;
     temp_r5 = arg0->field_d1c0;
-    arg0->field_d1c0 = (u32) target_020b3f68((var_r4 - 0xB2) << 0xC, 0x3C);
+    arg0->field_d1c0 = (u32) _s32_div_f((var_r4 - 0xB2) << 0xC, 0x3C);
     if (var_r4 >= 0xEE) {
         arg0->field_d1c0 = 0x1000;
     }
@@ -120,7 +135,7 @@ void ov027_021dfb58_usa_variable_lifetimes(struct Data_func_ov027_021dfb58_arg0 
     while (var_r1 < 0x18) {
         temp_r2 = var_r1 * 0xAA;
         if ((((s32) temp_r5 < temp_r2) && ((s32) temp_r3 >= temp_r2)) || (((s32) temp_r5 >= temp_r2) && ((s32) temp_r3 < temp_r2))) {
-            target_02005ba4(&arg0->padding_0[0x154] + 0xD000, 0x3A);
+            PlaySoundEffect(&arg0->padding_0[0x154] + 0xD000, 0x3A);
             return;
         }
         var_r1 += 1;

@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CloseTransferModeAndSave ov005_021e44b0_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define ShowTransferIntroMessage ov005_021e506c_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define SetControlVisibility target_0200ea20
+#define GetMessageString target_0200c3cc
+#define CommitSaveWithWorkerSync target_0202c25c
+#define ShowTransferModePanel target_021e4690
+#define SetTransferPromptCallback target_021fc004
+#define SetTransferDialogText target_021fc71c
+#define SetTransferPromptEnabled target_02201bec
+#define StartTransferPromptAnimation target_02202800
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -41,31 +53,31 @@ extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_021cad24;
 extern s32 target_021a2760;
 extern s32 target_021a2d24;
-s8 * target_0200c3cc();
-void target_0200ea20();
-void target_0202c25c();
-void target_021e4690();
-void target_021fc004();
-void target_021fc71c();
-void target_02201bec();
-void target_02202800();
+s8 * GetMessageString();
+void SetControlVisibility();
+void CommitSaveWithWorkerSync();
+void ShowTransferModePanel();
+void SetTransferPromptCallback();
+void SetTransferDialogText();
+void SetTransferPromptEnabled();
+void StartTransferPromptAnimation();
 
-void ov005_021e44b0_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0) {
-    target_0200ea20(arg0 + 0x6E74, 1);
-    target_0200ea20(arg0 + 0x31EC, 0);
+void CloseTransferModeAndSave(void *arg0) {
+    SetControlVisibility(arg0 + 0x6E74, 1);
+    SetControlVisibility(arg0 + 0x31EC, 0);
     M2C_FIELD(arg0, s32 *, 0x255C) = 0;
-    target_021e4690(arg0, 1, 1, 0);
-    target_02202800(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    ShowTransferModePanel(arg0, 1, 1, 0);
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
     if (M2C_FIELD(&target_021cad24, u8 *, 0xB08) == 0) {
         return;
     }
-    target_0202c25c(&target_021a2d24);
+    CommitSaveWithWorkerSync(&target_021a2d24);
 }
 
-void ov005_021e506c_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0) {
-    target_02201bec(arg0, 0, 0);
-    target_021fc004(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+void ShowTransferIntroMessage(void *arg0) {
+    SetTransferPromptEnabled(arg0, 0, 0);
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
     M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) & ~0x80);
-    target_021fc71c(arg0, target_0200c3cc(&target_021a2760, 0x7001D), 0);
+    SetTransferDialogText(arg0, GetMessageString(&target_021a2760, 0x7001D), 0);
 }
 

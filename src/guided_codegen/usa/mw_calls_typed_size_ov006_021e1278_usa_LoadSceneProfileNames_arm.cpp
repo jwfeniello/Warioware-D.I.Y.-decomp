@@ -1,14 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSceneProfileNames ov006_021e1278_usa_LoadSceneProfileNames
+#define ShowControlWithParams target_02012198
+#define SetSoundModeBySetting target_020060b8
+#define StopSoundStreamIfActive target_020183dc
+#define CallResetPitchDetector target_02017b9c
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern MemberCallbackRecord target_021e17a0[];
 extern u8 target_020ca010[], target_021a2d5f[], target_021a2d4c[],
     target_021a4d24[];
-void target_02012198(u8 *, int, int, int, int), target_020060b8(u8 *, int),
-    target_020183dc(u8 *), target_02017b9c(u8 *);
+void ShowControlWithParams(u8 *, int, int, int, int), SetSoundModeBySetting(u8 *, int),
+    StopSoundStreamIfActive(u8 *), CallResetPitchDetector(u8 *);
 }
 extern "C" u8 target_021a2d24[];
 
-extern "C" void ov006_021e1278_usa_LoadSceneProfileNames(u8 *s) {
+extern "C" void LoadSceneProfileNames(u8 *s) {
   {
     u8 *input = target_021a2d24 + 59;
     if (input) {

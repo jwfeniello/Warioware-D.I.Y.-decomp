@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NormalizeTransferModeAndCallback ov005_021fa36c_usa_callback_event
+#define NormalizeTransferMode target_0220247c
+#define LoadTransferRecordArchive target_0202b44c
+#define ResetTransferSelectionPreview_StoredMode target_021f9f98
+/* NAMES END */
 typedef unsigned char u8;
 struct Receiver {};
 struct Pair {
@@ -6,15 +12,15 @@ struct Pair {
 extern "C" Pair target_020bfc00;
 extern "C" void *target_021a2b80;
 extern "C" u8 target_021a2d24[];
-extern "C" int target_0220247c(void *);
-extern "C" void target_0202b44c(void *, int);
-extern "C" void target_021f9f98(void *, int);
+extern "C" int NormalizeTransferMode(void *);
+extern "C" void LoadTransferRecordArchive(void *, int);
+extern "C" void ResetTransferSelectionPreview_StoredMode(void *, int);
 typedef void (Receiver::*Callback)();
-extern "C" void ov005_021fa36c_usa_callback_event(u8 *self) {
-  target_0202b44c(target_021a2d24, target_0220247c(target_021a2b80));
+extern "C" void NormalizeTransferModeAndCallback(u8 *self) {
+  LoadTransferRecordArchive(target_021a2d24, NormalizeTransferMode(target_021a2b80));
   Receiver *obj = (Receiver *)self;
   if ((*(Callback *)(self + 0x2568))) {
     (obj->*(*(Callback *)(self + 0x2568)))();
   } else
-    target_021f9f98(self, 0);
+    ResetTransferSelectionPreview_StoredMode(self, 0);
 }

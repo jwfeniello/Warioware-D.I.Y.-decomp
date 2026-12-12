@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplyLayerScrollAndClip main_02040d04_usa_ApplyLayerScrollAndClip
+#define GetAbsoluteX target_0200eed4
+#define GetAbsoluteY target_0200eeec
+/* NAMES END */
 typedef unsigned char u8;
 struct Rectangle {
   int left, top, right, bottom;
@@ -14,10 +19,10 @@ struct DisplayState {
 };
 extern "C" {
 extern DisplayState target_020c94f4;
-int target_0200eed4(u8 *), target_0200eeec(u8 *);
+int GetAbsoluteX(u8 *), GetAbsoluteY(u8 *);
 }
 
-extern "C" void main_02040d04_usa_ApplyLayerScrollAndClip(u8 *control,
+extern "C" void ApplyLayerScrollAndClip(u8 *control,
                                                           u8 *object) {
   DisplayState *display = &target_020c94f4;
   unsigned config = *(unsigned *)(control + 0xd8);
@@ -26,23 +31,23 @@ extern "C" void main_02040d04_usa_ApplyLayerScrollAndClip(u8 *control,
   switch (config & 3) {
   case 0:
     display->layers |= 1;
-    display->scroll[0].x = -target_0200eed4(object);
-    display->scroll[0].y = -target_0200eeec(object);
+    display->scroll[0].x = -GetAbsoluteX(object);
+    display->scroll[0].y = -GetAbsoluteY(object);
     break;
   case 1:
     display->layers |= 2;
-    display->scroll[1].x = -target_0200eed4(object);
-    display->scroll[1].y = -target_0200eeec(object);
+    display->scroll[1].x = -GetAbsoluteX(object);
+    display->scroll[1].y = -GetAbsoluteY(object);
     break;
   case 2:
     display->layers |= 4;
-    display->scroll[2].x = -target_0200eed4(object);
-    display->scroll[2].y = -target_0200eeec(object);
+    display->scroll[2].x = -GetAbsoluteX(object);
+    display->scroll[2].y = -GetAbsoluteY(object);
     break;
   case 3:
     display->layers |= 8;
-    display->scroll[3].x = -target_0200eed4(object);
-    display->scroll[3].y = -target_0200eeec(object);
+    display->scroll[3].x = -GetAbsoluteX(object);
+    display->scroll[3].y = -GetAbsoluteY(object);
     break;
   }
   int x = *(short *)(object + 0x38);

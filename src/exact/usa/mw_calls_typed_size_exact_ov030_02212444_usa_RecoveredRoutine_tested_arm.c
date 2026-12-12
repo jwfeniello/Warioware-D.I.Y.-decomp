@@ -1,4 +1,27 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RecoveredRoutine_02212444 ov030_02212444_usa_RecoveredRoutine
+#define Strlen_020ab40c target_020ab40c
+#define DecodeBase64 target_022141e4
+#define OS_IsThreadTerminated target_02093410
+#define memcmp target_020a8d1c
+#define strcmp target_020ab570
+#define StrChr target_020ab6b8
+#define StrToLongBase10 target_020ad0a4
+#define ProcessWdsInfo target_0220f920
+#define ParseHttpResponse target_0221214c
+#define SvlParseHttp target_02213e14
+#define ClearQuad_02093bcc target_02093bcc
+#define MemFill32_0209561c target_0209561c
+#define MemCopyAsm target_020956d8
+#define strcpy target_020ab428
+#define strncpy target_020ab4f0
+#define RecvBuddyMessage target_02217e68
+#define FriendProcess target_022191a8
+#define GetReverseBuddiesCallback target_0221a7e4
+#define TransportProcess target_022220b8
+#define DisplaySetupRow target_0222d038
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -68,25 +91,25 @@ extern s32 target_0206a8a0();
 extern s32 target_0206a8c0();
 extern s32 target_0207fe50();
 extern s32 target_02092cfc();
-extern s32 target_02093410();
-extern s32 target_020a8d1c();
-extern s32 target_020ab40c();
-extern s32 target_020ab570();
-extern s32 target_020ab6b8();
+extern s32 OS_IsThreadTerminated();
+extern s32 memcmp();
+extern s32 Strlen_020ab40c();
+extern s32 strcmp();
+extern s32 StrChr();
 extern s32 target_020acf44();
-extern s32 target_020ad0a4();
+extern s32 StrToLongBase10();
 extern s32 target_0220c578();
 extern s32 target_0220c66c();
 extern s32 target_0220f8b0();
-extern s32 target_0220f920();
+extern s32 ProcessWdsInfo();
 extern s32 target_0220fc58();
 extern s32 target_0220fc74();
 extern s32 target_02211d64();
-extern s32 target_0221214c();
+extern s32 ParseHttpResponse();
 extern s32 target_02212444();
 extern s32 target_022137d8();
-extern s32 target_02213e14();
-extern s32 target_022141e4();
+extern s32 SvlParseHttp();
+extern s32 DecodeBase64();
 extern s32 target_02215b50();
 extern s32 target_02215b6c();
 extern s32 target_02215bc8();
@@ -175,21 +198,21 @@ extern void * target_02242dc0();
 extern void * target_022438b4();
 extern void target_0206a830();
 extern void target_020711e4();
-extern void target_02093bcc();
-extern void target_0209561c();
-extern void target_020956d8();
-extern void target_020ab428();
-extern void target_020ab4f0();
+extern void ClearQuad_02093bcc();
+extern void MemFill32_0209561c();
+extern void MemCopyAsm();
+extern void strcpy();
+extern void strncpy();
 extern void target_02211974();
 extern void target_022127f8();
 extern void target_02217b44();
 extern void target_02217b48();
 extern void target_02217e30();
-extern void target_02217e68();
+extern void RecvBuddyMessage();
 extern void target_02218400();
 extern void target_02218438();
 extern void target_0221854c();
-extern void target_022191a8();
+extern void FriendProcess();
 extern void target_02219534();
 extern void target_022195bc();
 extern void target_02219608();
@@ -198,10 +221,10 @@ extern void target_02219854();
 extern void target_022199ac();
 extern void target_02219c7c();
 extern void target_02219cb4();
-extern void target_0221a7e4();
+extern void GetReverseBuddiesCallback();
 extern void target_0221adbc();
 extern void target_0221be18();
-extern void target_022220b8();
+extern void TransportProcess();
 extern void target_02229838();
 extern void target_0222a254();
 extern void target_0222a980();
@@ -211,7 +234,7 @@ extern void target_0222b62c();
 extern void target_0222b8a8();
 extern void target_0222b9f4();
 extern void target_0222c69c();
-extern void target_0222d038();
+extern void DisplaySetupRow();
 extern void target_0224241c();
 extern void target_02242540();
 extern void target_02242630();
@@ -229,7 +252,7 @@ extern void target_02245758();
 extern void target_0224578c();
 
 
-int ov030_02212444_usa_RecoveredRoutine(undefined *arg0,uint arg1,int arg2,int arg3)
+int RecoveredRoutine_02212444(undefined *arg0,uint arg1,int arg2,int arg3)
 
 {
   undefined *arg0_00;
@@ -240,8 +263,8 @@ int ov030_02212444_usa_RecoveredRoutine(undefined *arg0,uint arg1,int arg2,int a
   if (arg0_00 == (undefined *)0x0) {
     return 0;
   }
-  arg1_00 = target_020ab40c(arg0_00);
-  uVar1 = target_022141e4((int)arg0_00,arg1_00,arg2,arg3);
+  arg1_00 = Strlen_020ab40c(arg0_00);
+  uVar1 = DecodeBase64((int)arg0_00,arg1_00,arg2,arg3);
   if (uVar1 == 0xffffffff || uVar1 >= (uint)arg3) {
     return uVar1;
   }

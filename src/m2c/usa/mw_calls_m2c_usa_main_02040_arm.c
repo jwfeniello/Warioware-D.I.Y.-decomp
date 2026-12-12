@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetScriptSceneActionGlobals main_0204c464_usa_m2c
+#define ScriptCmdSetBooleanFlag main_0204bff0_usa_m2c
+#define ReadScriptBoolean target_0204c52c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,7 +23,7 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0204c52c();
+ ReadScriptBoolean();
 extern M2C_UNK target_020c975c;
 extern s32 target_020c0b70;
 extern s32 target_020c0b74;
@@ -32,7 +37,7 @@ extern s32 target_021a2c80;
 extern s32 target_021a2cac;
 extern u32 target_021cc99c;
 
-void main_0204c464_usa_m2c(void) {
+void ResetScriptSceneActionGlobals(void) {
     target_021a2c38 = 0;
     target_021a2c44 = 0;
     target_021a2c54 = 0;
@@ -45,12 +50,12 @@ void main_0204c464_usa_m2c(void) {
     target_021a2cac = 0;
 }
 
-s32 main_0204bff0_usa_m2c(void **arg0) {
+s32 ScriptCmdSetBooleanFlag(void **arg0) {
     u8 sp0;
     s8 var_r2;
 
     sp0 = 0;
-    target_0204c52c(arg0, &sp0, &target_021cc99c);
+    ReadScriptBoolean(arg0, &sp0, &target_021cc99c);
     if (sp0 == 0) {
         var_r2 = 1;
     } else {

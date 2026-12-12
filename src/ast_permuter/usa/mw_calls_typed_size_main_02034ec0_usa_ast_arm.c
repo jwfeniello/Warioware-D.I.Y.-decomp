@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceScriptCommand main_02034ec0_usa_ast
+#define CopyRecord target_02034ca8_a3
+#define IsMenuStateIdle target_02034e88
+#define ResetScriptSceneResources target_02034e08
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,20 +36,20 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-s32 *  target_02034ca8_a3(s32 *, s32 *, s32);
-s32 target_02034e88(void *);
-void target_02034e08(void *);
+s32 *  CopyRecord(s32 *, s32 *, s32);
+s32 IsMenuStateIdle(void *);
+void ResetScriptSceneResources(void *);
 
-void main_02034ec0_usa_ast(void *arg0)
+void AdvanceScriptCommand(void *arg0)
 {
   s32 temp_r2;
-  if (target_02034e88(arg0) != 0)
+  if (IsMenuStateIdle(arg0) != 0)
   {
-    target_02034e08(arg0);
+    ResetScriptSceneResources(arg0);
     return;
   }
   temp_r2 = (*((s32 *) (((u8 *) arg0) + 0xD4)) = (*((s32 *) (((u8 *) arg0) + 0xD4))) + 1);
-  target_02034ca8_a3(arg0 + 8, (s32 *) ((temp_r2 * 0x44) + (*((s32 *) (((u8 *) arg0) + 4)))), temp_r2);
+  CopyRecord(arg0 + 8, (s32 *) ((temp_r2 * 0x44) + (*((s32 *) (((u8 *) arg0) + 4)))), temp_r2);
 }
 
 

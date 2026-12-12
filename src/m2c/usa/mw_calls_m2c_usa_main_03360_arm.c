@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MD5Final main_02087684_usa_m2c
+#define NNSi_FndFinalizeHeap main_02087974_usa_m2c
+#define TailCall_02087974 main_020880d0_usa_m2c
+#define NNS_FndDestroyExpHeap main_02087ebc_usa_m2c
+#define MD5Init main_0208766c_usa_m2c
+#define MD5Update main_02087678_usa_m2c
+#define DGT_Hash1Reset target_0209986c
+#define DGT_Hash1GetDigest_R target_02099974
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,9 +30,9 @@ typedef s64 M2C_UNK64;
 
  target_020877dc();
  target_02087974();
- target_0209986c();
+ DGT_Hash1Reset();
  target_020998ac();
- target_02099974();
+ DGT_Hash1GetDigest_R();
 extern s32 target_02087558();
 extern s32 target_020878d0();
 
@@ -42,27 +52,27 @@ s32 main_020875d8_usa_m2c(void) {
     return var_r1;
 }
 
-void main_02087684_usa_m2c(void) {
-    target_02099974();
+void MD5Final(void) {
+    DGT_Hash1GetDigest_R();
 }
 
-void main_02087974_usa_m2c(s32 arg0) {
+void NNSi_FndFinalizeHeap(s32 arg0) {
     target_020877dc(target_020878d0(), arg0);
 }
 
-void main_020880d0_usa_m2c(void) {
+void TailCall_02087974(void) {
     target_02087974();
 }
 
-void main_02087ebc_usa_m2c(void) {
+void NNS_FndDestroyExpHeap(void) {
     target_02087974();
 }
 
-void main_0208766c_usa_m2c(void) {
-    target_0209986c();
+void MD5Init(void) {
+    DGT_Hash1Reset();
 }
 
-void main_02087678_usa_m2c(void) {
+void MD5Update(void) {
     target_020998ac();
 }
 

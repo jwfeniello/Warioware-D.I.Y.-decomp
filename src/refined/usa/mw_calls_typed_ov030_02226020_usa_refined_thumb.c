@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Copy32 target_02095540
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,7 +34,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 M2C_UNK target_02086d08();
-M2C_UNK target_02095540();
+M2C_UNK Copy32();
 s32 * target_02086d84();
 s32 target_02086cb0();
 
@@ -47,7 +50,7 @@ s32 ov030_02226020_usa_refined(s32 *arg0, s32 arg1) {
         if (temp_r0 > 0) {
 loop_2:
             if (var_r4 < arg1) {
-                target_02095540(target_02086d84((u16) var_r4), var_r5, 0xC0);
+                Copy32(target_02086d84((u16) var_r4), var_r5, 0xC0);
                 var_r4 += 1;
                 var_r5 += 0xC0;
                 if (var_r4 < temp_r0) {

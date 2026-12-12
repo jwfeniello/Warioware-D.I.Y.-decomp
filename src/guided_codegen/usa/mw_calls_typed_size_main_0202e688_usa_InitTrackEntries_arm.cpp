@@ -1,10 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitTrackEntries main_0202e688_usa_InitTrackEntries
+/* NAMES END */
 typedef signed char s8;
 struct Tracks {
   s8 first[4][32], second[4][32], volume[5], pan[5], instrument[5], padding,
       enabled;
 };
 
-extern "C" void main_0202e688_usa_InitTrackEntries(Tracks *data) {
+extern "C" void InitTrackEntries(Tracks *data) {
   int i, j, k;
   for (i = 0; i < 4; i++)
     for (j = 0; j < 32; j++)

@@ -1,4 +1,42 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartTransitionAndSetCursor_021ef888 ov018_021ef888_usa_point_update
+#define RestartControlAnimation target_0200f274
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ReleaseImageBuffer target_01ff8364
+#define FreeHeapLocked target_0200274c
+#define PlaySoundEffect target_02005ba4
+#define ReleaseTileBuffer target_02008dec
+#define SetSpriteAnimationIndex target_0200aa2c
+#define FreeResourceSlot target_0200c390
+#define GetMessageString target_0200c3cc
+#define SeekKeyframeToEnd target_0200d3d8
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define ShowControlWithParams target_02012198
+#define InitTempoTiming target_020346e8
+#define DestroySceneWidgetResources target_02035ad4
+#define AnimatePromptTextFromTable target_02037cf8
+#define ConfigurePromptActions_02038290 target_02038290
+#define SizePromptToText target_020388fc
+#define ConfigurePromptPositions_02038a28 target_02038a28
+#define DrawEditorPromptBackground target_02038ca0
+#define SetPromptTextImmediate target_02039814
+#define HideEditorPanelWithMotion target_02039864
+#define IsSoundPatternInactive_021ed3c8 target_021ed3c8
+#define InitSongArrangementScene target_021ed9a0
+#define SetupSoundPanel target_021f33b0
+#define UpdateTempoIndexDigits target_021f3698
+#define UpdateSongLengthTimeDigits target_021f38f0
+#define HideBgLayers_021f43fc target_021f43fc
+#define SetBgLayersVisibility_021f4430 target_021f4430
+#define GetArrangementBarX target_021f44b0
+#define InitScorePlaybackView target_021f5fec
+#define SelectSoundPattern target_021f6550
+#define SetSoundEditorMode target_021f66a4
+#define SelectArrangementSlot target_021f6df4
+#define IsArrangementBarEditable target_021f7a8c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,47 +75,47 @@ extern M2C_UNK target_021a5d24;
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_0220a244;
 extern M2C_UNK target_0220b5de;
-extern s32 target_01ff8364();
-extern s32 target_0200274c();
-extern s32 target_02005ba4();
-extern s32 target_02008dec();
-extern s32 target_0200aa2c();
-extern s32 target_0200c390();
-extern s32 target_0200c3cc();
-extern s32 target_0200d3d8();
-extern s32 target_0200ea20();
-extern s32 target_0200f274();
-extern s32 target_02011960();
-extern s32 target_02012198();
-extern s32 target_020346e8();
-extern s32 target_02035ad4();
-extern s32 target_02037bd4();
-extern s32 target_02037cf8();
-extern s32 target_02038290();
-extern s32 target_020388fc();
-extern s32 target_02038a28();
-extern s32 target_02038ca0();
-extern s32 target_02039814();
-extern s32 target_02039864();
+extern s32 ReleaseImageBuffer();
+extern s32 FreeHeapLocked();
+extern s32 PlaySoundEffect();
+extern s32 ReleaseTileBuffer();
+extern s32 SetSpriteAnimationIndex();
+extern s32 FreeResourceSlot();
+extern s32 GetMessageString();
+extern s32 SeekKeyframeToEnd();
+extern s32 SetControlVisibility();
+extern s32 RestartControlAnimation();
+extern s32 SetEntryAnimation();
+extern s32 ShowControlWithParams();
+extern s32 InitTempoTiming();
+extern s32 DestroySceneWidgetResources();
+extern s32 ActivateButtonAndPlaySound();
+extern s32 AnimatePromptTextFromTable();
+extern s32 ConfigurePromptActions_02038290();
+extern s32 SizePromptToText();
+extern s32 ConfigurePromptPositions_02038a28();
+extern s32 DrawEditorPromptBackground();
+extern s32 SetPromptTextImmediate();
+extern s32 HideEditorPanelWithMotion();
 extern s32 target_021a2760;
 extern s32 target_021a2bf4;
 extern s32 target_021a2bfc;
 extern s32 target_021a2c0c;
 extern s32 target_021a2c24;
 extern s32 target_021a2c48;
-extern s32 target_021ed3c8();
-extern s32 target_021ed9a0();
-extern s32 target_021f33b0();
-extern s32 target_021f3698();
-extern s32 target_021f38f0();
-extern s32 target_021f43fc();
-extern s32 target_021f4430();
-extern s32 target_021f44b0();
-extern s32 target_021f5fec();
-extern s32 target_021f6550();
-extern s32 target_021f66a4();
-extern s32 target_021f6df4();
-extern s32 target_021f7a8c();
+extern s32 IsSoundPatternInactive_021ed3c8();
+extern s32 InitSongArrangementScene();
+extern s32 SetupSoundPanel();
+extern s32 UpdateTempoIndexDigits();
+extern s32 UpdateSongLengthTimeDigits();
+extern s32 HideBgLayers_021f43fc();
+extern s32 SetBgLayersVisibility_021f4430();
+extern s32 GetArrangementBarX();
+extern s32 InitScorePlaybackView();
+extern s32 SelectSoundPattern();
+extern s32 SetSoundEditorMode();
+extern s32 SelectArrangementSlot();
+extern s32 IsArrangementBarEditable();
 extern u8 *target_021a2bf8;
 extern u8 *target_021a2c1c;
 extern u8 target_021a2b60;
@@ -86,15 +124,15 @@ extern u8 target_021a2b6b;
 extern u8 target_021a2b75;
 extern u8 target_021a5e24;
 
-void ov018_021ef888_usa_point_update(void *arg0, void *arg1) {
+void StartTransitionAndSetCursor_021ef888(void *arg0, void *arg1) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     s32 outgoing_0;
     s32 temp_r1;
 
     outgoing_0 = 0;
-    target_02037bd4((s32) arg0, arg1, 0U, 1, outgoing_0);
-    target_0200f274(arg0 + 0x38, 8U);
+    ActivateButtonAndPlaySound((s32) arg0, arg1, 0U, 1, outgoing_0);
+    RestartControlAnimation(arg0 + 0x38, 8U);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&target_0220a244, s32 *, 0x108);

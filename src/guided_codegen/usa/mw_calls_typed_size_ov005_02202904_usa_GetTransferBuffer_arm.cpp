@@ -1,7 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetTransferBuffer_02202904 ov005_02202904_usa_GetTransferBuffer
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" u8 target_021a2d24[];
 
-extern "C" u8 *ov005_02202904_usa_GetTransferBuffer(void *, int mode,
+extern "C" u8 *GetTransferBuffer_02202904(void *, int mode,
                                                     int *length) {
   u8 *ptr = 0;
   int size = 0;

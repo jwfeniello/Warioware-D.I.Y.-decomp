@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BlitCanvasBrush main_0201308c_usa_BlitCanvasBrush
+#define SetCanvasPixel target_01ff89bc
+/* NAMES END */
 typedef unsigned char u8;
 struct Brush {
   u8 *mask;
@@ -9,9 +13,9 @@ struct Canvas {
   unsigned x, other, y, more;
   Brush *brush;
 };
-extern "C" void target_01ff89bc(Canvas *, int, int, int);
+extern "C" void SetCanvasPixel(Canvas *, int, int, int);
 
-extern "C" void main_0201308c_usa_BlitCanvasBrush(Canvas *c, int x, int y) {
+extern "C" void BlitCanvasBrush(Canvas *c, int x, int y) {
   Brush *p = c->brush;
   if (!p)
     return;
@@ -25,7 +29,7 @@ extern "C" void main_0201308c_usa_BlitCanvasBrush(Canvas *c, int x, int y) {
       for (int i = 0; i < c->brush->width; ++i) {
         int color = *pixels++;
         if (color)
-          target_01ff89bc(c, x + i, y + j, color);
+          SetCanvasPixel(c, x + i, y + j, color);
       }
   } else {
     for (int j = 0; j < c->brush->height; ++j)
@@ -34,7 +38,7 @@ extern "C" void main_0201308c_usa_BlitCanvasBrush(Canvas *c, int x, int y) {
           continue;
         int color = *pixels++;
         if (color)
-          target_01ff89bc(c, x + i, y + j, color);
+          SetCanvasPixel(c, x + i, y + j, color);
       }
   }
 }

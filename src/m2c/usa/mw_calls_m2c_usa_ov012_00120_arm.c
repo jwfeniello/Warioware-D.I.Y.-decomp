@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsSceneModeFlagSet_021e9fb8 ov012_021e9fb8_usa_m2c
+#define CallSceneManagerFunc0202fee4_021ea0ec ov012_021ea0ec_usa_m2c
+#define CallSceneManagerFunc0202fec0 ov012_021ea0a0_usa_m2c
+#define CallSceneManagerFunc0202fe9c ov012_021ea080_usa_m2c
+#define CopyRecordBlockB95A target_0202fe9c
+#define CopyRecordBlockBB89 target_0202fec0
+#define CopyRecordBlockE5B9 target_0202fee4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,15 +27,15 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0202fe9c();
- target_0202fec0();
- target_0202fee4();
+ CopyRecordBlockB95A();
+ CopyRecordBlockBB89();
+ CopyRecordBlockE5B9();
 extern M2C_UNK target_021b5d24;
 extern M2C_UNK target_021cad24;
 extern s32 target_021a2c24;
 extern s32 target_021c5d24;
 
-s32 ov012_021e9fb8_usa_m2c(void) {
+s32 IsSceneModeFlagSet_021e9fb8(void) {
     if (target_021a2c24 == 0) {
         return 0;
     }
@@ -39,15 +48,15 @@ s32 ov012_021e9fb8_usa_m2c(void) {
     return 0;
 }
 
-void ov012_021ea0ec_usa_m2c(void) {
-    target_0202fee4(&target_021b5d24, target_021c5d24);
+void CallSceneManagerFunc0202fee4_021ea0ec(void) {
+    CopyRecordBlockE5B9(&target_021b5d24, target_021c5d24);
 }
 
-void ov012_021ea0a0_usa_m2c(void) {
-    target_0202fec0(&target_021b5d24, target_021c5d24);
+void CallSceneManagerFunc0202fec0(void) {
+    CopyRecordBlockBB89(&target_021b5d24, target_021c5d24);
 }
 
-void ov012_021ea080_usa_m2c(void) {
-    target_0202fe9c(&target_021b5d24, target_021c5d24);
+void CallSceneManagerFunc0202fe9c(void) {
+    CopyRecordBlockB95A(&target_021b5d24, target_021c5d24);
 }
 

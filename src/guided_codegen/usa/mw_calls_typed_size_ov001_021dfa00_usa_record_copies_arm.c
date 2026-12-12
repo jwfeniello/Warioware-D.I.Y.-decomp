@@ -1,4 +1,24 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSceneTilesWithAnimation ov001_021dfa00_usa_record_copies
+#define CopyTilesWithDefault target_01ff87cc
+#define LoadTileResourceAt target_02008fac
+#define SetAnimationCallback target_0200ee5c
+#define ArrangeSoundPreviewBank target_021e037c
+#define FreeSceneResources_021e0f54 target_021e0f54
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadPaletteFile_02007a6c target_02007a6c
+#define LoadTwoResources target_0200136c
+#define ResetMenuSoundState target_02005f8c
+#define LoadCharacterGraphicsFile target_020088e0
+#define LoadScreenTilemap target_02009380
+#define SetSpriteAnimationIndex target_0200aa2c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SetEntryAnimation target_02011960
+#define ShowControlWithParams target_02012198
+#define ActivateButtonAndPlaySound target_02037bd4
+#define DrawBackgroundMessage target_021dfd54
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -28,7 +48,7 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 static inline u32 MULTU_HI(u32 a, u32 b) { return (u32)(((u64)a * b) >> 32); }
 #define CLZ(value) __clz(value)
 
-struct Data_func_01ff87cc_arg0 {
+struct Data_CopyTilesWithDefault_arg0 {
   u8 padding_0[8];
   u32 field_8;
 };
@@ -197,11 +217,11 @@ struct Data_func_02003b50_arg0 {
   u32 field_260;
   u32 field_264;
 };
-struct Data_func_02005f8c_arg0 {
+struct Data_ResetMenuSoundState_arg0 {
   u8 padding_0[872658];
   u8 field_d50d2;
 };
-struct Data_func_02007a6c_arg0 {
+struct Data_LoadPaletteFile_02007a6c_arg0 {
   u8 padding_0[4];
   u32 field_4;
 };
@@ -209,18 +229,18 @@ struct Data_func_02008ddc_arg0 {
   u8 padding_0[14];
   u16 field_e;
 };
-struct Data_func_02008fac_arg2 {
+struct Data_LoadTileResourceAt_arg2 {
   u8 padding_0[4];
   u32 field_4;
   u16 field_8;
 };
-struct Data_func_02009380_arg0 {
+struct Data_LoadScreenTilemap_arg0 {
   u8 padding_0[4];
   u32 field_4;
   u8 padding_8[6];
   u16 field_e;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
   u8 padding_0[28];
   u32 field_1c;
   u8 padding_20[12];
@@ -228,25 +248,25 @@ struct Data_func_0200aa2c_arg0 {
   u8 padding_30[72];
   s16 field_78;
 };
-struct Data_func_0200ee5c_arg0 {
+struct Data_SetAnimationCallback_arg0 {
   u8 padding_0[172];
   u32 field_ac;
   u32 field_b0;
   u32 field_b4;
   u32 field_b8;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
   u8 padding_0[20];
   u16 field_14;
   u16 field_16;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
   u8 padding_0[4];
   u32 field_4;
   u8 padding_8[358];
   s16 field_16e;
 };
-struct Data_func_02012198_arg0 {
+struct Data_ShowControlWithParams_arg0 {
   u8 padding_0[12];
   u32 field_c;
   u8 padding_10[188];
@@ -330,34 +350,34 @@ extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_021a0a6c;
 extern M2C_UNK target_021a5840;
 extern M2C_UNK target_021e035c;
-extern M2C_UNK target_021e037c;
+extern M2C_UNK ArrangeSoundPreviewBank;
 extern M2C_UNK target_021e0580;
 extern M2C_UNK target_021e0650;
 extern M2C_UNK target_021e0664;
 extern M2C_UNK target_021e0678;
 extern s32 target_021a2b88;
-extern s32 target_021e0f54;
+extern s32 FreeSceneResources_021e0f54;
 extern struct Data_func_02003b50_arg0 target_020c94f4;
-extern struct Data_func_02005f8c_arg0 target_020ca010;
+extern struct Data_ResetMenuSoundState_arg0 target_020ca010;
 extern struct Data_func_02008ddc_arg0 target_021a0b34;
-extern struct Data_func_02009380_arg0 target_021a0b48;
-s32 target_02007eb0();
-u32 target_02007a6c();
-void target_01ff87cc();
-void target_0200136c();
-void target_02005f8c();
-void target_020088e0();
-void target_02008fac();
-void target_02009380();
-void target_0200aa2c();
-void target_0200ee5c();
-void target_0200f084();
-void target_02011960();
-void target_02012198();
-void target_02037bd4();
-void target_021dfd54();
+extern struct Data_LoadScreenTilemap_arg0 target_021a0b48;
+s32 GetSpriteShapeSizeIndex();
+u32 LoadPaletteFile_02007a6c();
+void CopyTilesWithDefault();
+void LoadTwoResources();
+void ResetMenuSoundState();
+void LoadCharacterGraphicsFile();
+void LoadTileResourceAt();
+void LoadScreenTilemap();
+void SetSpriteAnimationIndex();
+void SetAnimationCallback();
+void MoveWidgetToAbsolutePositionAlt();
+void SetEntryAnimation();
+void ShowControlWithParams();
+void ActivateButtonAndPlaySound();
+void DrawBackgroundMessage();
 
-void ov001_021dfa00_usa_record_copies(
+void LoadSceneTilesWithAnimation(
     struct Data_func_ov001_021dfa00_arg0 *arg0,
     struct Data_func_ov001_021dfa00_arg1 *arg1) {
   Copy2 local_0_2;
@@ -372,14 +392,14 @@ void ov001_021dfa00_usa_record_copies(
     } else {
       var_r4 = (s32)arg0->field_449c;
     }
-    target_01ff87cc(
-        (struct Data_func_01ff87cc_arg0 *)((var_r4 * 0x28) +
+    CopyTilesWithDefault(
+        (struct Data_CopyTilesWithDefault_arg0 *)((var_r4 * 0x28) +
                                            (s32)(&arg0->padding_0[0xD8] +
                                                  0x2400)),
         0x25, 0);
-    target_02008fac(
+    LoadTileResourceAt(
         &target_021a0b34, 0,
-        (struct Data_func_02008fac_arg2 *)((var_r4 * 0x14) +
+        (struct Data_LoadTileResourceAt_arg2 *)((var_r4 * 0x14) +
                                            (s32)(&arg0->padding_0[0x5A0] +
                                                  0x2000)));
     arg0->field_4484 = 1;
@@ -398,8 +418,8 @@ void ov001_021dfa00_usa_record_copies(
     arg0->field_4498 = -1U;
     local_0_2 = M2C_FIELD(&target_021e0580, const Copy2 *, 0x40);
     local_0_2.word[1] -= 0x70;
-    target_0200ee5c(
-        (struct Data_func_0200ee5c_arg0 *)(&arg0->padding_0[0x32C] + 0x3C00), 0,
+    SetAnimationCallback(
+        (struct Data_SetAnimationCallback_arg0 *)(&arg0->padding_0[0x32C] + 0x3C00), 0,
         local_0_2);
   }
 }

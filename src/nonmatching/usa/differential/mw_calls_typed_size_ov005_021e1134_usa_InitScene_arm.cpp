@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitScene_021e1134 ov005_021e1134_usa_InitScene
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -58,7 +61,7 @@ typedef void (*VFn2)(void *, u32);
 #define T5(o) PW(T(02205fa0), o)
 #define T4(o) PW(T(02204fa0), o)
 
-extern "C" void ov005_021e1134_usa_InitScene(u8 *p) {
+extern "C" void InitScene_021e1134(u8 *p) {
     u8 buf[64];
     u8 color[4];
     int i, j, k;

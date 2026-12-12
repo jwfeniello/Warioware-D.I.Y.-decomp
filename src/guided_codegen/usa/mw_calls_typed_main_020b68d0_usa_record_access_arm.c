@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemClear main_020b68d0_usa_record_access
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -40,7 +43,7 @@ extern M2C_UNK target_020c177c;
 extern M2C_UNK target_020c17bc;
 extern M2C_UNK target_020c17fc;
 
-void * main_020b68d0_usa_record_access(s8 *arg0, s32 arg1) {
+void * MemClear(s8 *arg0, s32 arg1) {
     s32 var_r1;
     s8 *var_r3;
 

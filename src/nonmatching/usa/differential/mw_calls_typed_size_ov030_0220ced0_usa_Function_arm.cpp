@@ -1,10 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define strncmp target_020ab684
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" {
-s32 target_020ab684(void *, void *, u32);
+s32 strncmp(void *, void *, u32);
 s32 target_0220cdc0(u8 *, u8 *);
 }
 
@@ -21,7 +24,7 @@ extern "C" s32 ov030_0220ced0_usa_Function(u8 *a, u8 *b)
     key = *(u16 *)(a + 0xa);
     for (i = 0; i < n; i++) {
         if (key == *(u16 *)(b + i * 0xc0 + 0x47a)) {
-            if (target_020ab684(a + 0xc, b + i * 0xc0 + 0x47c, key) == 0)
+            if (strncmp(a + 0xc, b + i * 0xc0 + 0x47c, key) == 0)
                 return b[0x445 + i * 4];
         }
     }

@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ChooseGeneratedRhythmPatterns ov018_021f9c64_usa_ghidra
+#define ChooseGeneratorPhrase target_021fa498
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,9 +55,9 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern s32 target_021fa498();
+extern s32 ChooseGeneratorPhrase();
 
-void ov018_021f9c64_usa_ghidra(undefined *arg0)
+void ChooseGeneratedRhythmPatterns(undefined *arg0)
 
 {
   int iVar1;
@@ -67,10 +71,10 @@ void ov018_021f9c64_usa_ghidra(undefined *arg0)
     else if (iVar2 == (byte)arg0[0x350f] - 1) {
       iVar1 = 4;
     }
-    iVar1 = target_021fa498(arg0,0,(uint)(byte)arg0[0x350d],iVar1);
+    iVar1 = ChooseGeneratorPhrase(arg0,0,(uint)(byte)arg0[0x350d],iVar1);
     arg0[iVar2 + 0x3511] = (char)iVar1;
   }
-  iVar2 = target_021fa498(arg0,1,(uint)(byte)arg0[0x350d],0);
+  iVar2 = ChooseGeneratorPhrase(arg0,1,(uint)(byte)arg0[0x350d],0);
   arg0[0x3519] = (char)iVar2;
   return;
 }

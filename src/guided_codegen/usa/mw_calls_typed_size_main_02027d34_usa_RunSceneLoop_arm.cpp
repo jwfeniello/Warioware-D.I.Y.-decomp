@@ -1,3 +1,26 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RunSceneLoop main_02027d34_usa_RunSceneLoop
+#define OS_WaitVBlankIntr target_02094be8
+#define MI_StopDma target_0209528c
+#define ApplyDisplaySettings target_02003e9c
+#define GetTransferContext_020263a8 target_020263a8
+#define IsLidOrWorkerIdle target_02007558
+#define ShutdownGameSystems target_02027ed0
+#define InitGameSystems target_02027f3c
+#define Transfer_Call02020fe4_020263c8 target_020263c8
+#define RunPendingDmaFill target_02004d94
+#define ProcessDmaQueue target_020029a0
+#define FreeSceneResourceSlots target_02007e4c
+#define UpdateSubScreenBgBuffers target_02009c10
+#define ApplyOamAndFlushImageUploads target_0200ad84
+#define FlushSpriteImageUploads target_0200aeac
+#define InitializeRecordPairs target_0200afa8
+#define RunSceneLoopStep target_02004e3c
+#define CallUpdateChannelState target_0201dc48
+#define UpdateLidState target_020269c0
+#define UpdateTouchSamples target_02005070
+#define UpdateSoundVolumeFade target_02005ec8
+/* NAMES END */
 typedef unsigned char u8;
 struct SceneLoop;
 struct SceneLoop {
@@ -27,18 +50,18 @@ extern u8 target_020c94f4[], target_020c975c[], target_0219f920[],
     target_020c88a4[], target_021a0a6c[], target_021a0ad0[], target_021a0b70[],
     target_020c97d8[], target_020ca010[];
 extern void *target_021a2b34;
-void target_02094be8(), target_0209528c(int), target_02003e9c(void *),
-    target_02007558(void *), target_02027ed0(SceneLoop *),
-    target_02027f3c(SceneLoop *, int);
-void *target_020263a8();
-void target_020263c8(void *), target_02004d94(void *), target_020029a0(void *),
-    target_02007e4c(void *), target_02009c10(void *), target_0200ad84(void *),
-    target_0200aeac(void *), target_0200afa8(void *), target_02004e3c(void *),
-    target_0201dc48(void *), target_020269c0(void *), target_02005070(void *),
-    target_02005ec8(void *);
+void OS_WaitVBlankIntr(), MI_StopDma(int), ApplyDisplaySettings(void *),
+    IsLidOrWorkerIdle(void *), ShutdownGameSystems(SceneLoop *),
+    InitGameSystems(SceneLoop *, int);
+void *GetTransferContext_020263a8();
+void Transfer_Call02020fe4_020263c8(void *), RunPendingDmaFill(void *), ProcessDmaQueue(void *),
+    FreeSceneResourceSlots(void *), UpdateSubScreenBgBuffers(void *), ApplyOamAndFlushImageUploads(void *),
+    FlushSpriteImageUploads(void *), InitializeRecordPairs(void *), RunSceneLoopStep(void *),
+    CallUpdateChannelState(void *), UpdateLidState(void *), UpdateTouchSamples(void *),
+    UpdateSoundVolumeFade(void *);
 }
 
-extern "C" void main_02027d34_usa_RunSceneLoop(SceneLoop *scene) {
+extern "C" void RunSceneLoop(SceneLoop *scene) {
   enum { ResetButtons = 0x30c, OneFrame = 1 << 12 };
   for (;;) {
     if (target_021a2b3c.reset && !target_021a2b3c.active &&
@@ -47,37 +70,37 @@ extern "C" void main_02027d34_usa_RunSceneLoop(SceneLoop *scene) {
       *(volatile int *)(target_020c94f4 + 0xc) = -16;
       *(int *)(target_020c94f4 + 0x134) = -16;
       // Wait for VBlank before stopping DMA on channels 0 and 1.
-      target_02094be8();
-      target_0209528c(0);
-      target_0209528c(1);
-      target_02003e9c(target_020c94f4);
-      target_02007558(target_0219f920);
-      target_02027ed0(scene);
-      target_02027f3c(scene, 0);
+      OS_WaitVBlankIntr();
+      MI_StopDma(0);
+      MI_StopDma(1);
+      ApplyDisplaySettings(target_020c94f4);
+      IsLidOrWorkerIdle(target_0219f920);
+      ShutdownGameSystems(scene);
+      InitGameSystems(scene, 0);
     }
     if (!target_021a2b3c.active || !target_021a2b3c.paused)
       scene->update(OneFrame);
     // Drawing and frame services also run while scene updates are paused.
     scene->draw();
-    if (target_020263a8()) {
-      target_020263c8(target_020263a8());
+    if (GetTransferContext_020263a8()) {
+      Transfer_Call02020fe4_020263c8(GetTransferContext_020263a8());
     }
     // Synchronize display, palette, background and sprite updates to VBlank.
     scene->needsService = 1;
-    target_02094be8();
-    target_02004d94(target_020c94f4);
-    target_02003e9c(target_020c94f4);
-    target_020029a0(target_020c88a4);
-    target_02007e4c(target_021a0a6c);
-    target_02009c10(target_021a0ad0);
-    target_0200ad84(target_021a0b70);
-    target_0200aeac(target_021a0b70);
-    target_0200afa8(target_021a0b70);
-    target_02004e3c(target_020c975c);
+    OS_WaitVBlankIntr();
+    RunPendingDmaFill(target_020c94f4);
+    ApplyDisplaySettings(target_020c94f4);
+    ProcessDmaQueue(target_020c88a4);
+    FreeSceneResourceSlots(target_021a0a6c);
+    UpdateSubScreenBgBuffers(target_021a0ad0);
+    ApplyOamAndFlushImageUploads(target_021a0b70);
+    FlushSpriteImageUploads(target_021a0b70);
+    InitializeRecordPairs(target_021a0b70);
+    RunSceneLoopStep(target_020c975c);
     if (target_021a2b34)
-      target_0201dc48(target_021a2b34);
-    target_020269c0(&target_021a2b3c);  // Update the lid state.
-    target_02005070(target_020c97d8);
-    target_02005ec8(target_020ca010);  // Advance the sound volume fade.
+      CallUpdateChannelState(target_021a2b34);
+    UpdateLidState(&target_021a2b3c);  // Update the lid state.
+    UpdateTouchSamples(target_020c97d8);
+    UpdateSoundVolumeFade(target_020ca010);  // Advance the sound volume fade.
   }
 }

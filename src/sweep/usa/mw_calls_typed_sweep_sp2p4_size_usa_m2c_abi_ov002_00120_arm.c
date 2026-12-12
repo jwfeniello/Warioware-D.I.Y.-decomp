@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LookupAndDrawResource ov002_021e8b3c_usa_m2c_abi_sweep_sp2p4_natural_s
+#define GetDateTimeFields target_0200131c
+#define DrawMenuEntryNumberSprites target_021e8bb0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,10 +35,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0200131c();
-void target_021e8bb0();
+M2C_UNK GetDateTimeFields();
+void DrawMenuEntryNumberSprites();
 
-void ov002_021e8b3c_usa_m2c_abi_sweep_sp2p4_natural_s(void *arg0, u16 arg1, void *arg2, M2C_UNK *arg3) {
+void LookupAndDrawResource(void *arg0, u16 arg1, void *arg2, M2C_UNK *arg3) {
     void *sp14;
     void *sp10;
     void *spC;
@@ -44,8 +49,8 @@ void ov002_021e8b3c_usa_m2c_abi_sweep_sp2p4_natural_s(void *arg0, u16 arg1, void
         sp8 = 0;
         sp10 = (void *)1;
         spC = (void *)1;
-        target_0200131c(arg1, &sp14, &sp10, &spC, &sp8);
-        target_021e8bb0(arg0, sp14, sp10, spC, arg2, arg3);
+        GetDateTimeFields(arg1, &sp14, &sp10, &spC, &sp8);
+        DrawMenuEntryNumberSprites(arg0, sp14, sp10, spC, arg2, arg3);
     }
 }
 

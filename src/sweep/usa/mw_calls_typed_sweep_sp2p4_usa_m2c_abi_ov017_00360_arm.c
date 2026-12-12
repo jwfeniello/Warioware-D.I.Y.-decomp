@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetObjectCapacitySprite_021ff348 ov017_021ff348_usa_m2c_abi_sweep_sp2p4_natural
+#define SetFrameCopySprite_021ff414 ov017_021ff414_usa_m2c_abi_sweep_sp2p4_natural
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,52 +37,52 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0200aa2c();
-M2C_UNK target_0200ea20();
+M2C_UNK SetSpriteAnimationIndex();
+M2C_UNK SetControlVisibility();
 extern u64 target_020b3f68_pair();
-s32 target_020b3f68();
+s32 _s32_div_f();
 
-void ov017_021ff348_usa_m2c_abi_sweep_sp2p4_natural(s32 arg0, s32 arg1) {
+void SetObjectCapacitySprite_021ff348(s32 arg0, s32 arg1) {
     s32 var_r1;
     s32 var_r1_2;
 
-    target_0200aa2c(arg0 + 0xAC28, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0xA9));
-    target_0200aa2c(arg0 + 0xAD98, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68(arg1, 0xA), 0xA)) + 0xA9));
-    target_0200aa2c(arg0 + 0xAF08, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68(arg1, 0x64), 0xA)) + 0xA9));
-    target_0200ea20(arg0 + 0xAB60, 1);
+    SetSpriteAnimationIndex(arg0 + 0xAC28, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0xA9));
+    SetSpriteAnimationIndex(arg0 + 0xAD98, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0xA), 0xA)) + 0xA9));
+    SetSpriteAnimationIndex(arg0 + 0xAF08, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0x64), 0xA)) + 0xA9));
+    SetControlVisibility(arg0 + 0xAB60, 1);
     if (arg1 >= 0xA) {
         var_r1 = 1;
     } else {
         var_r1 = 0;
     }
-    target_0200ea20(arg0 + 0xACD0, var_r1);
+    SetControlVisibility(arg0 + 0xACD0, var_r1);
     if (arg1 >= 0x64) {
         var_r1_2 = 1;
     } else {
         var_r1_2 = 0;
     }
-    target_0200ea20(arg0 + 0xAE40, var_r1_2);
+    SetControlVisibility(arg0 + 0xAE40, var_r1_2);
 }
 
-void ov017_021ff414_usa_m2c_abi_sweep_sp2p4_natural(s32 arg0, s32 arg1) {
+void SetFrameCopySprite_021ff414(s32 arg0, s32 arg1) {
     s32 var_r1;
     s32 var_r1_2;
 
-    target_0200aa2c(arg0 + 0xAC28, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0xB3));
-    target_0200aa2c(arg0 + 0xAD98, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68(arg1, 0xA), 0xA)) + 0xB3));
-    target_0200aa2c(arg0 + 0xAF08, (s16) (SECOND_REG(target_020b3f68_pair(target_020b3f68(arg1, 0x64), 0xA)) + 0xB3));
-    target_0200ea20(arg0 + 0xAB60, 1);
+    SetSpriteAnimationIndex(arg0 + 0xAC28, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 0xB3));
+    SetSpriteAnimationIndex(arg0 + 0xAD98, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0xA), 0xA)) + 0xB3));
+    SetSpriteAnimationIndex(arg0 + 0xAF08, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0x64), 0xA)) + 0xB3));
+    SetControlVisibility(arg0 + 0xAB60, 1);
     if (arg1 >= 0xA) {
         var_r1 = 1;
     } else {
         var_r1 = 0;
     }
-    target_0200ea20(arg0 + 0xACD0, var_r1);
+    SetControlVisibility(arg0 + 0xACD0, var_r1);
     if (arg1 >= 0x64) {
         var_r1_2 = 1;
     } else {
         var_r1_2 = 0;
     }
-    target_0200ea20(arg0 + 0xAE40, var_r1_2);
+    SetControlVisibility(arg0 + 0xAE40, var_r1_2);
 }
 

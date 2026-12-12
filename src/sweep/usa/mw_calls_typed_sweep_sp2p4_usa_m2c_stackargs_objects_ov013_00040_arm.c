@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartAnimationAndSetFrame_021e1d04 ov013_021e1d04_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetAnimationCallback target_0200ee5c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,11 +43,11 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-void target_0200aa2c();
-void target_0200ee5c();
+void SetSpriteAnimationIndex();
+void SetAnimationCallback();
 
-void ov013_021e1d04_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0) {
-    target_0200ee5c(arg0 + 0x6470, 1, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    target_0200aa2c(arg0 + 0x6538, (s16) (M2C_FIELD(arg0, s32 *, 0x18624) + 0x4A));
+void StartAnimationAndSetFrame_021e1d04(void *arg0) {
+    SetAnimationCallback(arg0 + 0x6470, 1, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetSpriteAnimationIndex(arg0 + 0x6538, (s16) (M2C_FIELD(arg0, s32 *, 0x18624) + 0x4A));
 }
 

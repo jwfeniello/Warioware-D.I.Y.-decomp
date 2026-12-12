@@ -1,3 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RecoveredRoutine_02080ac0 main_02080ac0_usa_RecoveredRoutine
+#define MemCopyAsm target_020956d8
+#define memcmp target_020a8d1c
+#define StoreArrayWord target_02089708
+#define OperatorDelete_02092d24 target_02092d24
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define LockCardBusWithCallback target_02092b04
+#define DC_FlushRange target_02093e28
+#define MemFill32_0209561c target_0209561c
+/* NAMES END */
 
 typedef unsigned int u32;
 typedef int s32;
@@ -40,12 +52,12 @@ extern int target_0207f958();
 extern int target_0207f9f4();
 extern int target_0208080c();
 extern int target_02083ca4();
-extern int target_02089708();
+extern int StoreArrayWord();
 extern int target_02092ce4();
-extern int target_02092d24();
-extern int target_02094b6c();
-extern int target_02094b80();
-extern int target_020a8d1c();
+extern int OperatorDelete_02092d24();
+extern int DisableIrq();
+extern int SetIrqDisableBit();
+extern int memcmp();
 extern short *target_0207ef3c();
 extern signed char *target_0207edb0();
 extern unsigned int target_0207e858();
@@ -57,22 +69,22 @@ extern void target_02091a8c();
 extern void target_020922cc();
 extern void target_02092328();
 extern void target_02092468();
-extern void target_02092b04();
+extern void LockCardBusWithCallback();
 extern void target_02093548();
-extern void target_02093e28();
-extern void target_0209561c();
-extern void target_020956d8();
-void main_02080ac0_usa_RecoveredRoutine(void *a1, void *a2)
+extern void DC_FlushRange();
+extern void MemFill32_0209561c();
+extern void MemCopyAsm();
+void RecoveredRoutine_02080ac0(void *a1, void *a2)
 {
   int v4;
   char v7;
   int v5;
   char *v6;
-  target_020956d8(((char *) a2) + 2, ((unsigned int) a1) + 84, 0x20u);
+  MemCopyAsm(((char *) a2) + 2, ((unsigned int) a1) + 84, 0x20u);
   v4 = *(((unsigned char *) a1) + 48);
   v5 = (((((((*(((unsigned char *) a2) + 34)) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
   v6 = ((char *) a2) + 35;
-  if ((((*(((u8 *) a1) + 48)) != 0) && (v5 == 32)) && (target_020a8d1c(((char *) a1) + 116, v6, 0x20u) == 0))
+  if ((((*(((u8 *) a1) + 48)) != 0) && (v5 == 32)) && (memcmp(((char *) a1) + 116, v6, 0x20u) == 0))
   {
     *(((u8 *) a1) + 49) = 1;
   }
@@ -84,7 +96,7 @@ void main_02080ac0_usa_RecoveredRoutine(void *a1, void *a2)
     }
     if (v5 != 0)
     {
-      target_020956d8(v6, ((unsigned int) a1) + 116, 0x20u);
+      MemCopyAsm(v6, ((unsigned int) a1) + 116, 0x20u);
       v7 = 1;
     }
     else

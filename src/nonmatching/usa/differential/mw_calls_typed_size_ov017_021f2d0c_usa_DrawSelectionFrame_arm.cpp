@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawSelectionFrame ov017_021f2d0c_usa_DrawSelectionFrame
+#define CopyTilemap target_02008fe0
+#define LoadTileResourceAt target_02008fac
+#define DrawTiledWindow target_0200910c
+#define GetTilemapCell target_0200967c
+#define SetTilemapCell target_020094f0
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
@@ -5,26 +13,26 @@ typedef int s32;
 extern "C" {
 extern u8 target_021a0ad0[];
 extern s32 target_021a2c94;
-void target_02008fe0(void *bg, int a, int b, void *src);
-void target_02008fac(void *bg, int a, void *src);
-void target_0200910c(void *bg, u32 x, u32 y, u32 w, u32 h, void *src);
-u32 target_0200967c(void *tiles, int tx, int ty);
-void target_020094f0(void *bg, u32 x, u32 y, u32 tile);
+void CopyTilemap(void *bg, int a, int b, void *src);
+void LoadTileResourceAt(void *bg, int a, void *src);
+void DrawTiledWindow(void *bg, u32 x, u32 y, u32 w, u32 h, void *src);
+u32 GetTilemapCell(void *tiles, int tx, int ty);
+void SetTilemapCell(void *bg, u32 x, u32 y, u32 tile);
 }
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
 #define FLAG(p, off) ((FLD(p, off, u8) >> 3) & 1)
-#define PUT(x, y, tx, ty) target_020094f0(target_021a0ad0, (x), (y), target_0200967c(tiles, (tx), (ty)))
+#define PUT(x, y, tx, ty) SetTilemapCell(target_021a0ad0, (x), (y), GetTilemapCell(tiles, (tx), (ty)))
 
-extern "C" void ov017_021f2d0c_usa_DrawSelectionFrame(u8 *self)
+extern "C" void DrawSelectionFrame(u8 *self)
 {
     u32 w, h, lim, x0, y0, i;
     s32 t;
     u8 *tiles = self + 0x2ad8;
 
-    target_02008fe0(target_021a0ad0, 0, 0, self + 0x2a4c);
+    CopyTilemap(target_021a0ad0, 0, 0, self + 0x2a4c);
     if (FLD(self, 0x1cd9c, u8) == 0 && target_021a2c94 == 1) {
-        target_02008fac(target_021a0ad0, 0, self + 0x2a74);
+        LoadTileResourceAt(target_021a0ad0, 0, self + 0x2a74);
     }
 
     t = FLD(self, 0x1dd5c, s32) * FLD(self, 0x1dd98, s32) / 4096;
@@ -38,7 +46,7 @@ extern "C" void ov017_021f2d0c_usa_DrawSelectionFrame(u8 *self)
 
     x0 = (FLD(self, 0x1dd44, s32) / 8 + 16) - (w >> 1);
     y0 = (FLD(self, 0x1dd48, s32) / 8 + 12) - (h >> 1);
-    target_0200910c(target_021a0ad0, x0, y0, w, h, self + 0x2a9c);
+    DrawTiledWindow(target_021a0ad0, x0, y0, w, h, self + 0x2a9c);
 
     if (FLAG(self, 0xb788)) {
         PUT(x0, y0, 0, 0);

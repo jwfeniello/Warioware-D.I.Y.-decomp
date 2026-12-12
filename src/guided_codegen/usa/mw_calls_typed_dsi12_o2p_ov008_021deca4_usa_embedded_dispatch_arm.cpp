@@ -1,4 +1,64 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTextEditorSceneFrame ov008_021deca4_usa_embedded_dispatch
+#define UpdatePaletteScrollAnimation target_020378f8
+#define UpdateSceneLayerScroll target_02038cf0
+#define UpdateScrollWithSpeedButton target_02038d04
+#define IncrementCounter target_02039d4c
+#define CheckFileExistsWhenIdle target_0200604c
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define IsValidArchiveHeader target_0202da58
+#define IsStorageFlag2Clear target_02039df4
+#define GetMessageString target_0200c3cc
+#define DestructImageBufferC target_02008c44
+#define ReleaseImageBuffer target_01ff8364
+#define LoadTwoResources target_0200136c
+#define FreeHeapLocked target_0200274c
+#define DestructSceneBase target_02003b50
+#define ApplyDisplaySettings target_02003e9c
+#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundEffect target_02005ba4
+#define PlaySoundEffectAlt target_02005bb0
+#define StartScreenFadeOnce target_02005f30
+#define ResetMenuSoundState target_02005f8c
+#define LoadSceneResourceDefault target_02007a58
+#define LoadBgPaletteSlot target_020085c0
+#define LoadCharacterGraphicsFile target_020088e0
+#define ConstructSceneControlBase target_02008c18
+#define ReleaseTileBuffer target_02008dec
+#define FillTilemapRange target_02008e20
+#define CopyTilemap target_02008fe0
+#define LoadScreenTilemap target_02009380
+#define SetSpriteAnimationIndex target_0200aa2c
+#define FreeResourceSlot target_0200c390
+#define UpdateAnimationTimer target_0200d814
+#define PushControlAnimationKeyframe target_0200d840
+#define EnableButtonAndRefresh target_0200e47c
+#define CloseControlIfOpen target_0200e4a4
+#define SetWidgetPosition target_0200e560
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define SetControlPositionAndRefresh target_0200ef44
+#define MoveControlToControl target_0200ef78
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define RestartControlAnimation target_0200f274
+#define SetEntryAnimation target_02011960
+#define ShowControlWithParams target_02012198
+#define LoadSaveRecordToBuffer target_0202be60
+#define CommitSaveWithWorkerSync target_0202c25c
+#define DestroySceneWidgetResources target_02035ad4
+#define ActivateButtonAndPlaySound target_02037bd4
+#define DrawEditorPromptBackground target_02038ca0
+#define InitSceneMessageWindow target_02038de4
+#define ReleaseWidgetBuffers target_0203b2e8
+#define StartRecordPanelSlide target_021e2464
+#define RenderRecordSlotPreviews target_021e2c6c
+#define RefreshSelectedRecordPreview target_021e2d8c
+#define UpdateRecordSlotActions target_021e2f18
+#define FocusSelectedRecordSlot target_021e3118
+#define DrawRecordSlotEntry target_021e3244
+#define LoadRecordSlotArchives target_021e3578
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -69,63 +129,63 @@ extern s32 target_021e64c4;
 extern s32 target_021e64d4;
 extern s32 target_021e6514;
 extern s32 target_021e6524;
-extern "C" s32 target_0200604c(void *, s32);
-extern "C" s32 target_02007eb0(s32);
-extern "C" s32 target_0202da58(void *);
-extern "C" s32 target_02039df4(void);
-extern "C" s8 * target_0200c3cc(M2C_UNK *, s32);
-extern "C" void * target_02008c44(void *);
-extern "C" void target_01ff8364(void *);
-extern "C" void target_0200136c(M2C_UNK *);
-extern "C" void target_0200274c(void);
-extern "C" void target_02003b50(void *);
-extern "C" void target_02003e9c(void);
-extern "C" void target_02005b84(void *, s32);
-extern "C" void target_02005ba4(void *, s32);
-extern "C" void target_02005bb0(void *, s32);
-extern "C" void target_02005f30(void *, s32);
-extern "C" void target_02005f8c(void *, s32);
-extern "C" void target_02007a58(s32, M2C_UNK *, s32);
-extern "C" void target_020085c0(s32, s32);
-extern "C" void target_020088e0(s32, M2C_UNK *, s32, s32);
-extern "C" void target_02008c18(void *);
-extern "C" void target_02008dec(void *);
-extern "C" void target_02008e20(void *, u16);
-extern "C" void target_02008fe0(void *, s32, s32, void *);
-extern "C" void target_02009380(void *, M2C_UNK *, s32, s32);
-extern "C" void target_0200aa2c(void *, s16);
-extern "C" void target_0200c390(M2C_UNK *, s32);
-extern "C" void target_0200d814(void *);
-extern "C" void target_0200d840(void *, s32);
-extern "C" void target_0200e47c(void *);
-extern "C" void target_0200e4a4(void *);
-extern "C" void target_0200e560(void *, s16, s16);
-extern "C" void target_0200ea20(void *, s32);
-extern "C" void target_0200ee2c(void *, s32);
-extern "C" void target_0200ef44(void *, s16, s16);
-extern "C" void target_0200ef78(void *, void *);
-extern "C" void target_0200f084(void *, s16, s32, u16, u8);
-extern "C" void target_0200f274(void *, u16);
-extern "C" void target_02011960(void *, s32, s32);
-extern "C" void target_02012198(void *, s32, s32, s32, u8);
-extern "C" void target_0202be60(M2C_UNK *, s32 *, s32, u32, s32);
-extern "C" void target_0202c25c(M2C_UNK *);
-extern "C" void target_02035ad4(void);
-extern "C" void target_020378f8(void *, s32, s32);
-extern "C" void target_02037bd4(void *, void *, u8, s32, s32);
-extern "C" void target_02038ca0(void *, void *, s32);
-extern "C" void target_02038cf0(void);
-extern "C" void target_02038d04(void *);
-extern "C" void target_02038de4(void *, s32);
-extern "C" void target_02039d4c(void *, s32);
-extern "C" void target_0203b2e8(void *);
-extern "C" void target_021e2464(void *);
-extern "C" void target_021e2c6c(void *);
-extern "C" void target_021e2d8c(void *);
-extern "C" void target_021e2f18(void *);
-extern "C" void target_021e3118(void *);
-extern "C" void target_021e3244(void *);
-extern "C" void target_021e3578(void *);
+extern "C" s32 CheckFileExistsWhenIdle(void *, s32);
+extern "C" s32 GetSpriteShapeSizeIndex(s32);
+extern "C" s32 IsValidArchiveHeader(void *);
+extern "C" s32 IsStorageFlag2Clear(void);
+extern "C" s8 * GetMessageString(M2C_UNK *, s32);
+extern "C" void * DestructImageBufferC(void *);
+extern "C" void ReleaseImageBuffer(void *);
+extern "C" void LoadTwoResources(M2C_UNK *);
+extern "C" void FreeHeapLocked(void);
+extern "C" void DestructSceneBase(void *);
+extern "C" void ApplyDisplaySettings(void);
+extern "C" void ApplySpriteIfEnabled(void *, s32);
+extern "C" void PlaySoundEffect(void *, s32);
+extern "C" void PlaySoundEffectAlt(void *, s32);
+extern "C" void StartScreenFadeOnce(void *, s32);
+extern "C" void ResetMenuSoundState(void *, s32);
+extern "C" void LoadSceneResourceDefault(s32, M2C_UNK *, s32);
+extern "C" void LoadBgPaletteSlot(s32, s32);
+extern "C" void LoadCharacterGraphicsFile(s32, M2C_UNK *, s32, s32);
+extern "C" void ConstructSceneControlBase(void *);
+extern "C" void ReleaseTileBuffer(void *);
+extern "C" void FillTilemapRange(void *, u16);
+extern "C" void CopyTilemap(void *, s32, s32, void *);
+extern "C" void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
+extern "C" void SetSpriteAnimationIndex(void *, s16);
+extern "C" void FreeResourceSlot(M2C_UNK *, s32);
+extern "C" void UpdateAnimationTimer(void *);
+extern "C" void PushControlAnimationKeyframe(void *, s32);
+extern "C" void EnableButtonAndRefresh(void *);
+extern "C" void CloseControlIfOpen(void *);
+extern "C" void SetWidgetPosition(void *, s16, s16);
+extern "C" void SetControlVisibility(void *, s32);
+extern "C" void SetAnimationActive(void *, s32);
+extern "C" void SetControlPositionAndRefresh(void *, s16, s16);
+extern "C" void MoveControlToControl(void *, void *);
+extern "C" void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
+extern "C" void RestartControlAnimation(void *, u16);
+extern "C" void SetEntryAnimation(void *, s32, s32);
+extern "C" void ShowControlWithParams(void *, s32, s32, s32, u8);
+extern "C" void LoadSaveRecordToBuffer(M2C_UNK *, s32 *, s32, u32, s32);
+extern "C" void CommitSaveWithWorkerSync(M2C_UNK *);
+extern "C" void DestroySceneWidgetResources(void);
+extern "C" void UpdatePaletteScrollAnimation(void *, s32, s32);
+extern "C" void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+extern "C" void DrawEditorPromptBackground(void *, void *, s32);
+extern "C" void UpdateSceneLayerScroll(void);
+extern "C" void UpdateScrollWithSpeedButton(void *);
+extern "C" void InitSceneMessageWindow(void *, s32);
+extern "C" void IncrementCounter(void *, s32);
+extern "C" void ReleaseWidgetBuffers(void *);
+extern "C" void StartRecordPanelSlide(void *);
+extern "C" void RenderRecordSlotPreviews(void *);
+extern "C" void RefreshSelectedRecordPreview(void *);
+extern "C" void UpdateRecordSlotActions(void *);
+extern "C" void FocusSelectedRecordSlot(void *);
+extern "C" void DrawRecordSlotEntry(void *);
+extern "C" void LoadRecordSlotArchives(void *);
 
 
 struct MethodTable3 {
@@ -134,13 +194,13 @@ struct MethodTable3 {
     virtual void reserved_2();
     virtual M2C_UNK invoke(...);
 };
-extern "C" void ov008_021deca4_usa_embedded_dispatch(void *arg0) {
-    target_02038cf0();
+extern "C" void UpdateTextEditorSceneFrame(void *arg0) {
+    UpdateSceneLayerScroll();
     ((MethodTable3 *)(((u8 *)(arg0) + 0x38)))->invoke(M2C_FIELD((((u8 *)arg0) + M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, -0xC)), s32 *, 0x1C));
-    target_02038d04(arg0);
-    target_020378f8(arg0, 0x20, M2C_FIELD((((u8 *)arg0) + M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, -0xC)), s32 *, 0x1C));
+    UpdateScrollWithSpeedButton(arg0);
+    UpdatePaletteScrollAnimation(arg0, 0x20, M2C_FIELD((((u8 *)arg0) + M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, -0xC)), s32 *, 0x1C));
     if (((u32) (M2C_FIELD(arg0, u8 *, 0x24ABC) << 0x1C) >> 0x1F) == 0) {
         return;
     }
-    target_02039d4c(arg0, target_021a2c34);
+    IncrementCounter(arg0, target_021a2c34);
 }

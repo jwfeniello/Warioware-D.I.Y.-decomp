@@ -1,4 +1,28 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetTransferWidgetsAndRefresh ov005_021ff318_usa_stack_layout
+#define ResetTransferWidgets10AtE3FC target_021fecd8
+#define UpdateTransferChoiceWidgets target_02201a5c
+#define RegisterChannelItem target_020199fc
+#define RegisterPendingChannelItem target_02019c64
+#define GetTransferChannelChecked target_0201d91c
+#define HasTransferField0C target_0201daf4
+#define GetTransferChannelMode target_0201dc78
+#define RuntimeU32Div target_020b4174
+#define HandleTransferPromptChoiceState target_021fe940
+#define GetActiveChannelMask_0201e1ac target_0201e1ac
+#define CountActiveChannels target_0201e204
+#define GetTransferStateByte target_0201dc54
+#define ReadTransferSelectionAndReply target_021e5a34
+#define PlaySoundEffectAlt target_02005bb0
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define ResetChannelRequest target_020186dc
+#define AssertChannelStateMatches target_02018744
+#define SetChannelRequestParams target_0201896c
+#define SetChannelItemParams target_02018c48
+#define ReleaseTransferChannelItem target_021e6cbc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,30 +60,30 @@ extern s32 target_021a2b84;
 extern s32 target_021a2bc8;
 extern u64 target_020b4174_pair();
 extern void *target_021a2b34;
-s32 target_020199fc(void *, void *);
-s32 target_02019c64(void *, void *);
-s32 target_0201d91c(void *);
-s32 target_0201daf4(void *);
-s32 target_0201dc78(void *);
-s32 target_020b4174(s32, s32);
-s32 target_021fe940(void *, s32, s32, s32);
-u32 target_0201e1ac(void *, s32);
-u32 target_0201e204(void *);
-u8 target_0201dc54(void *);
-u8 target_021e5a34(void *, s32);
-void target_02005bb0(void *, s32);
-void target_0200aa2c(void *, s16);
-void target_0200ea20(void *, s32);
-void target_020186dc(void *);
-void target_02018744(void *, s32);
-void target_0201896c(void *, void *, s32);
-void target_02018c48(void *, void *, s32);
-void target_021e6cbc(void *);
-void target_021fecd8(void *);
+s32 RegisterChannelItem(void *, void *);
+s32 RegisterPendingChannelItem(void *, void *);
+s32 GetTransferChannelChecked(void *);
+s32 HasTransferField0C(void *);
+s32 GetTransferChannelMode(void *);
+s32 RuntimeU32Div(s32, s32);
+s32 HandleTransferPromptChoiceState(void *, s32, s32, s32);
+u32 GetActiveChannelMask_0201e1ac(void *, s32);
+u32 CountActiveChannels(void *);
+u8 GetTransferStateByte(void *);
+u8 ReadTransferSelectionAndReply(void *, s32);
+void PlaySoundEffectAlt(void *, s32);
+void SetSpriteAnimationIndex(void *, s16);
+void SetControlVisibility(void *, s32);
+void ResetChannelRequest(void *);
+void AssertChannelStateMatches(void *, s32);
+void SetChannelRequestParams(void *, void *, s32);
+void SetChannelItemParams(void *, void *, s32);
+void ReleaseTransferChannelItem(void *);
+void ResetTransferWidgets10AtE3FC(void *);
 void target_021fee74(void *, s32);
-void target_02201a5c(void *, void *, s32, s32);
+void UpdateTransferChoiceWidgets(void *, void *, s32, s32);
 
-s32 ov005_021ff318_usa_stack_layout(void *arg0, s32 arg1, s32 arg2) {
+s32 ResetTransferWidgetsAndRefresh(void *arg0, s32 arg1, s32 arg2) {
   s32 var_ip;
   s32 var_r3;
 
@@ -75,8 +99,8 @@ s32 ov005_021ff318_usa_stack_layout(void *arg0, s32 arg1, s32 arg2) {
   }
   target_021a2bc8 = var_r3;
   target_021a2b84 = -1;
-  target_021fecd8(arg0);
-  target_02201a5c(arg0, (void *)arg1, 1, 1);
+  ResetTransferWidgets10AtE3FC(arg0);
+  UpdateTransferChoiceWidgets(arg0, (void *)arg1, 1, 1);
   target_021fee74(arg0, arg2);
   return 1;
 }

@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearCallbackWhenPreviewDone ov002_021e4984_usa_game_callback
+#define UpdatePreviewWorker target_0202c054
+/* NAMES END */
 class Owner;
 typedef void (Owner::*Callback)();
 
@@ -7,9 +11,9 @@ struct Slot {
 };
 extern "C" unsigned char target_021a2d24[];
 extern "C" unsigned char target_021a5d24[];
-extern "C" int target_0202c054(void *, void *);
-extern "C" void ov002_021e4984_usa_game_callback(void *, Slot *slot) {
-    if (target_0202c054(target_021a2d24, target_021a5d24)) {
+extern "C" int UpdatePreviewWorker(void *, void *);
+extern "C" void ClearCallbackWhenPreviewDone(void *, Slot *slot) {
+    if (UpdatePreviewWorker(target_021a2d24, target_021a5d24)) {
         slot->callback = 0;
     }
 }

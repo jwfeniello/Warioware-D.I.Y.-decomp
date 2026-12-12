@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AnimateTrackSliderTowardValue ov018_021e92bc_usa_switch_mode
+#define SetAnimationIfChanged target_0200aa6c
+#define _s32_div_f target_020b3f68
+#define ResetTrackPan target_021ebd6c_a3
+#define DynamicCast target_020b6384
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -35,12 +42,12 @@ extern s32 target_020c0588;
 extern s32 target_021a2bac;
 extern s32 target_021a2c48;
 extern s32 target_021a2c50;
-s32 target_020b3f68(s32, s32);
-s32 target_020b6384(s32 *, M2C_UNK *, M2C_UNK *, s32);
-void  target_021ebd6c_a3(s32, s32, s32);
-void target_0200aa6c(void *, s32);
+s32 _s32_div_f(s32, s32);
+s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+void  ResetTrackPan(s32, s32, s32);
+void SetAnimationIfChanged(void *, s32);
 
-void ov018_021e92bc_usa_switch_mode(s32 arg0, void *arg1) {
+void AnimateTrackSliderTowardValue(s32 arg0, void *arg1) {
     u32 temp_r1;
     s16 temp_r1_2;
     u32 temp_r1_3;
@@ -52,7 +59,7 @@ void ov018_021e92bc_usa_switch_mode(s32 arg0, void *arg1) {
 
     var_r0 = arg1;
     if (arg1 != NULL) {
-        var_r0 = (void *) target_020b6384((s32 *) var_r0, &target_020c0544, &target_020c0588, -1);
+        var_r0 = (void *) DynamicCast((s32 *) var_r0, &target_020c0544, &target_020c0588, -1);
     }
     temp_r2 = M2C_FIELD(arg1, s16 *, 0x14);
     temp_r1 = M2C_FIELD((((M2C_FIELD(((u8 *)((target_021a2c50 + (target_021a2bac * 0x114))) + (s32)(target_021a2c48)), u8 *, 0x10C) + 2) * 0x170) + arg0), s16 *, 0x210A0);
@@ -64,12 +71,12 @@ void ov018_021e92bc_usa_switch_mode(s32 arg0, void *arg1) {
             case 0:
             case 4:
             case 6:
-                target_0200aa6c(var_r0 + 0xC8, 0x7C);
+                SetAnimationIfChanged(var_r0 + 0xC8, 0x7C);
                 return;
             case 1:
             case 5:
             case 7:
-                target_0200aa6c(var_r0 + 0xC8, 0x7D);
+                SetAnimationIfChanged(var_r0 + 0xC8, 0x7D);
                 return;
             }
         } else {
@@ -81,12 +88,12 @@ void ov018_021e92bc_usa_switch_mode(s32 arg0, void *arg1) {
             case 0:
             case 2:
             case 4:
-                target_0200aa6c(var_r0 + 0xC8, 0x7A);
+                SetAnimationIfChanged(var_r0 + 0xC8, 0x7A);
                 return;
             case 1:
             case 3:
             case 5:
-                target_0200aa6c(var_r0 + 0xC8, 0x7B);
+                SetAnimationIfChanged(var_r0 + 0xC8, 0x7B);
                 return;
             }
         }
@@ -95,11 +102,11 @@ void ov018_021e92bc_usa_switch_mode(s32 arg0, void *arg1) {
             M2C_FIELD(arg1, s16 *, 0x14) = (s16) (temp_r2 + 2);
             temp_r0 = var_r0 + 0xC8;
             if (M2C_FIELD(arg0, s32 *, 0x2B740) == 1) {
-                target_0200aa6c(temp_r0, 0x81);
+                SetAnimationIfChanged(temp_r0, 0x81);
             } else {
-                target_0200aa6c(temp_r0, 0x7F);
+                SetAnimationIfChanged(temp_r0, 0x7F);
             }
-            target_021ebd6c_a3(arg0, target_021a2c48, target_020b3f68((M2C_FIELD(arg1, s16 *, 0x14) - 0x80) << 6, 0x30));
+            ResetTrackPan(arg0, target_021a2c48, _s32_div_f((M2C_FIELD(arg1, s16 *, 0x14) - 0x80) << 6, 0x30));
             return;
         }
         if ((s32) temp_r2 <= (s32) temp_r1) {
@@ -108,10 +115,10 @@ void ov018_021e92bc_usa_switch_mode(s32 arg0, void *arg1) {
         M2C_FIELD(arg1, s16 *, 0x14) = (s16) (temp_r2 - 2);
         temp_r0_2 = var_r0 + 0xC8;
         if (M2C_FIELD(arg0, s32 *, 0x2B740) == 1) {
-            target_0200aa6c(temp_r0_2, 0x80);
+            SetAnimationIfChanged(temp_r0_2, 0x80);
         } else {
-            target_0200aa6c(temp_r0_2, 0x7E);
+            SetAnimationIfChanged(temp_r0_2, 0x7E);
         }
-        target_021ebd6c_a3(arg0, target_021a2c48, target_020b3f68((M2C_FIELD(arg1, s16 *, 0x14) - 0x80) << 6, 0x30));
+        ResetTrackPan(arg0, target_021a2c48, _s32_div_f((M2C_FIELD(arg1, s16 *, 0x14) - 0x80) << 6, 0x30));
     }
 }

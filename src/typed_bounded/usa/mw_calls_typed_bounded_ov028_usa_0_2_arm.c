@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetSceneAndApplySprite ov028_021df3c4_usa_typed_bounded
+#define IsSceneEnabled target_02039dbc
+#define ApplySpriteIfEnabled target_02005b84
+#define SetAnimationActive target_0200ee2c
+#define DrawRecordSlotPreview target_021df540
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,18 +52,18 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02039dbc();
+extern int IsSceneEnabled();
 extern u8 target_021df94c[];
-extern void target_02005b84();
-extern void target_0200ee2c();
-extern void target_021df540();
+extern void ApplySpriteIfEnabled();
+extern void SetAnimationActive();
+extern void DrawRecordSlotPreview();
 
-void  ov028_021df3c4_usa_typed_bounded(void *a1)
+void  ResetSceneAndApplySprite(void *a1)
 {
   *((u32 *)a1 + 3216) = 0;
-  target_021df540(a1);
-  target_0200ee2c((char *)a1 + 11976, 0);
-  if ( target_02039dbc() != 0 )
-    target_02005b84((char *)a1 + 12900, ((u16 *)target_021df94c)[*((u32 *)a1 + 3224)]);
+  DrawRecordSlotPreview(a1);
+  SetAnimationActive((char *)a1 + 11976, 0);
+  if ( IsSceneEnabled() != 0 )
+    ApplySpriteIfEnabled((char *)a1 + 12900, ((u16 *)target_021df94c)[*((u32 *)a1 + 3224)]);
 }
 

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FinishTransferSessionCheck ov005_021f64cc_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ValidateTransferArchive target_022013c0
+#define UpdateTransferSessionCheckState target_021effe0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,10 +44,10 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
 extern s8 *target_021a2b90;
-s32 target_022013c0(void *, s32);
-void target_021effe0(void *);
+s32 ValidateTransferArchive(void *, s32);
+void UpdateTransferSessionCheckState(void *);
 
-void ov005_021f64cc_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
+void FinishTransferSessionCheck(void *arg0) {
     s32 temp_r1;
     s32 var_r5;
 
@@ -50,12 +55,12 @@ void ov005_021f64cc_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
     var_r5 = 0;
     if ((temp_r1 == 0) || (temp_r1 != 0x10000)) {
         var_r5 = 1;
-    } else if (target_022013c0(arg0, 0) == 0) {
+    } else if (ValidateTransferArchive(arg0, 0) == 0) {
         var_r5 = 1;
     }
     if (var_r5 != 0) {
         *target_021a2b90 = 1;
-        target_021effe0(arg0);
+        UpdateTransferSessionCheckState(arg0);
     }
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }

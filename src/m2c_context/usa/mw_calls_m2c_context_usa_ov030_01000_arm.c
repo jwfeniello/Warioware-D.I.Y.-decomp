@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSetupWindow target_0223e494
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -19,7 +22,7 @@ typedef s64 M2C_UNK64;
 
 
  target_0222de28();
- target_0223e494();
+ InitSetupWindow();
 extern s32 target_0222c5fc();
 extern s32 target_02234848();
 extern s32 target_02234a04();
@@ -38,11 +41,11 @@ void ov030_022347bc_usa_context(void) {
         return;
     }
     if (temp_r0 == 2) {
-        target_0223e494(6, 3, 1, -1, 0);
+        InitSetupWindow(6, 3, 1, -1, 0);
         target_0222de28((s32 *) target_02234ce0);
         return;
     }
-    target_0223e494(0x47, 2, 1, -1, 0);
+    InitSetupWindow(0x47, 2, 1, -1, 0);
     target_0222de28((s32 *) target_02234a04);
 }
 

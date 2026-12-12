@@ -1,3 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BuildTopFiveMenuEntries ov002_021eba74_usa_BuildTopFiveMenuEntries
+#define GetMenuEntryStatusByKind target_021ebd1c
+#define GetSaveTableEntryEF2OrFA8 target_021ebdd8
+#define CompareScoreRecords target_021ebe98
+#define AllocWithFlags target_02002730
+#define CollectScoredMenuEntries target_021ebc28
+#define QSort target_020ab0b0
+#define CopySelectionEntry target_021eb97c
+#define FreeHeapLocked target_0200274c
+/* NAMES END */
 typedef unsigned char u8;
 struct Entry {
   signed char bank, index;
@@ -6,30 +17,30 @@ struct Entry {
 };
 extern "C" {
 extern u8 target_021a2d24[];
-void target_021ebd1c(), target_021ebdd8(), target_021ebe98();
-Entry *target_02002730(int, int);
-unsigned target_021ebc28(u8 *, u8 *, Entry *, int, void (*)(), void (*)());
-void target_020ab0b0(Entry *, unsigned, int, void (*)()),
-    target_021eb97c(Entry *, Entry *), target_0200274c(Entry *);
+void GetMenuEntryStatusByKind(), GetSaveTableEntryEF2OrFA8(), CompareScoreRecords();
+Entry *AllocWithFlags(int, int);
+unsigned CollectScoredMenuEntries(u8 *, u8 *, Entry *, int, void (*)(), void (*)());
+void QSort(Entry *, unsigned, int, void (*)()),
+    CopySelectionEntry(Entry *, Entry *), FreeHeapLocked(Entry *);
 }
 
 extern "C" void
-ov002_021eba74_usa_BuildTopFiveMenuEntries(u8 *scene, int category, u8 *data) {
+BuildTopFiveMenuEntries(u8 *scene, int category, u8 *data) {
   if (category)
     return;
   if (!data)
     data = target_021a2d24;
-  Entry *entries = target_02002730(0x21c0, 0);
+  Entry *entries = AllocWithFlags(0x21c0, 0);
   for (int i = 0; i < 5; i++)
     *(signed char *)(scene + i * 48 + 0x2dc85) = -1;
-  unsigned count = target_021ebc28(scene, data, entries, category,
-                                   target_021ebd1c, target_021ebdd8);
-  target_020ab0b0(entries, count, 48, target_021ebe98);
+  unsigned count = CollectScoredMenuEntries(scene, data, entries, category,
+                                   GetMenuEntryStatusByKind, GetSaveTableEntryEF2OrFA8);
+  QSort(entries, count, 48, CompareScoreRecords);
   for (int i = 0; i < count && i < 5; i++) {
-    target_021eb97c((Entry *)(scene + 0x2dc84 + i * 48), entries + i);
+    CopySelectionEntry((Entry *)(scene + 0x2dc84 + i * 48), entries + i);
     if (!*(unsigned short *)(scene + i * 48 + 0x2dc86))
       *(signed char *)(scene + i * 48 + 0x2dc85) = -1;
   }
   if (entries)
-    target_0200274c(entries);
+    FreeHeapLocked(entries);
 }

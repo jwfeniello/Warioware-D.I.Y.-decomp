@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartSceneTransitionClearFlag ov014_021e1500_usa_m2c_callsite_sweep_sp2p4_natural
+#define StartSceneTransition target_021e1528_a3
+#define HideTransferPromptControls target_020387d4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,12 +36,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_0219f010;
-void  target_021e1528_a3(void *, s32, s32);
-void target_020387d4(void);
+void  StartSceneTransition(void *, s32, s32);
+void HideTransferPromptControls(void);
 
-void ov014_021e1500_usa_m2c_callsite_sweep_sp2p4_natural(void *arg0) {
-    target_020387d4();
+void StartSceneTransitionClearFlag(void *arg0) {
+    HideTransferPromptControls();
     M2C_FIELD(&target_0219f010, s8 *, 0xD3) = 0;
-    target_021e1528_a3(arg0, 0, (s32) &target_0219f010);
+    StartSceneTransition(arg0, 0, (s32) &target_0219f010);
 }
 

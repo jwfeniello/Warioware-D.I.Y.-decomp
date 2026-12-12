@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowTransferAlternatePromptA ov005_021ee820_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define GetMessageString target_0200c3cc
+#define SelectTransferDialogSprites target_021fc8ec
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define StartAlternateTransferPromptAction target_021fc350
+#define ShowTransferMenuPrompt target_021fcb2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -40,23 +48,23 @@ typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_022058c8;
 extern s32 target_021a2760;
-s8 * target_0200c3cc();
-void * target_021fc8ec();
-void target_020386ec();
-void target_021fc350();
-void target_021fcb2c();
+s8 * GetMessageString();
+void * SelectTransferDialogSprites();
+void ConfigurePromptWindow_020386ec();
+void StartAlternateTransferPromptAction();
+void ShowTransferMenuPrompt();
 
-void ov005_021ee820_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0) {
+void ShowTransferAlternatePromptA(void *arg0) {
     Copy2 local_0_2;
 
 
     void *temp_r4;
 
-    target_021fc350(arg0, M2C_FIELD(&target_022058c8, const Copy2 *, 0x0));
-    temp_r4 = target_021fc8ec(arg0, 0xBU);
-    target_021fcb2c(arg0, target_0200c3cc(&target_021a2760, 0x7003E), temp_r4, arg0 + 0x28B4C);
+    StartAlternateTransferPromptAction(arg0, M2C_FIELD(&target_022058c8, const Copy2 *, 0x0));
+    temp_r4 = SelectTransferDialogSprites(arg0, 0xBU);
+    ShowTransferMenuPrompt(arg0, GetMessageString(&target_021a2760, 0x7003E), temp_r4, arg0 + 0x28B4C);
     (*(s32 *)&local_0_2.word[0]) = M2C_FIELD(&target_02204fa0, s32 *, 0x5C8);
     (*(s32 *)&local_0_2.word[1]) = M2C_FIELD(&target_02204fa0, s32 *, 0x5CC) - 0x70;
-    target_020386ec(arg0, temp_r4, local_0_2);
+    ConfigurePromptWindow_020386ec(arg0, temp_r4, local_0_2);
 }
 

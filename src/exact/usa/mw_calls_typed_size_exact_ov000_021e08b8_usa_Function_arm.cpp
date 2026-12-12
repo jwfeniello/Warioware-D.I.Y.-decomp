@@ -1,37 +1,70 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSceneDisplayResources ov000_021e08b8_usa_Function
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define SetControlVisibility target_0200ea20
+#define LoadTwoResources target_0200136c
+#define LoadAndRegisterPaletteFile target_0200b288
+#define LoadAndRegisterTextureFile target_0200b360
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadSceneResourceDefault target_02007a58
+#define LoadScreenGraphicsByIndex target_021e1d7c
+#define LoadSceneCharResource target_0200aff0
+#define SetSceneLayerParams target_02008ddc
+#define LoadTileResourceAt target_02008fac
+#define AttachSpriteWidgetToVector target_020114b0
+#define SetWidgetSpritePriority target_0200a90c
+#define FreeSceneResources_021e0f54 target_021e0f54
+#define InitializeScenePromptControls target_02035678
+#define LoadFile target_02001304
+#define NNS_G2dFontInitAuto target_02089fc4
+#define LoadMessageBank target_0200c2e0
+#define LoadCanvasCharFileWithFormat target_01ff8540
+#define LoadScreenTilemap target_02009380
+#define DestructSceneBase target_02003b50
+#define ApplyDisplaySettings target_02003e9c
+#define CopyTilesWithDefault target_01ff87cc
+#define ResetBackgroundLayers target_02009b20
+#define ReloadBackgroundPalettes target_02009b8c
+#define SetSpriteAnimParams target_020118bc
+#define SetSpriteAnimationIndex target_0200aa2c
+#define CheckFileExistsWhenIdle target_0200604c
+#define Thunk_DestructOverlay11SceneDeleting_021e3430 target_021e3430
+#define SceneThunk_CallMember38Virtual08_021e3440 target_021e3440
+/* NAMES END */
 typedef unsigned char u8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32;
 struct Pt { u32 v[2]; };
 extern "C" {
-void target_021e0f54(void *);
-void target_02035678(void *);
-void target_0200136c(void *);
-u32 target_02001304(void *, int);
-void target_02089fc4(void *, u32);
-void target_0200c2e0(void *, int);
-void target_01ff8540(void *, u32, int, int);
-void target_02009380(void *, u32, int, int);
-u32 target_0200b288(void *, void *, int);
-u32 target_0200b360(void *, void *, int);
-void target_02003b50(void *);
-void target_02003e9c(void *);
-int target_02007eb0(int);
-void target_02007a58(void *, void *, int);
-void target_021e1d7c(void *, int, int);
-void target_01ff87cc(void *, int, int);
-void target_0200aff0(int, void *, int, int);
-void target_02009b20(void *);
-void target_02009b8c(void *);
-void target_02008ddc(void *, int, int);
-void target_02008fac(void *, int, void *);
-void target_020114b0(void *, void *, void *, int, void *, u32, u32, int);
-void target_020118bc(void *, u32, u32, int);
-void target_0200aa2c(void *, s16);
-void target_0200a90c(void *);
-void target_02010eb0(void *, void *);
-void target_0200ea20(void *, int);
-void target_0200604c(void *, int);
+void FreeSceneResources_021e0f54(void *);
+void InitializeScenePromptControls(void *);
+void LoadTwoResources(void *);
+u32 LoadFile(void *, int);
+void NNS_G2dFontInitAuto(void *, u32);
+void LoadMessageBank(void *, int);
+void LoadCanvasCharFileWithFormat(void *, u32, int, int);
+void LoadScreenTilemap(void *, u32, int, int);
+u32 LoadAndRegisterPaletteFile(void *, void *, int);
+u32 LoadAndRegisterTextureFile(void *, void *, int);
+void DestructSceneBase(void *);
+void ApplyDisplaySettings(void *);
+int GetSpriteShapeSizeIndex(int);
+void LoadSceneResourceDefault(void *, void *, int);
+void LoadScreenGraphicsByIndex(void *, int, int);
+void CopyTilesWithDefault(void *, int, int);
+void LoadSceneCharResource(int, void *, int, int);
+void ResetBackgroundLayers(void *);
+void ReloadBackgroundPalettes(void *);
+void SetSceneLayerParams(void *, int, int);
+void LoadTileResourceAt(void *, int, void *);
+void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, u32, u32, int);
+void SetSpriteAnimParams(void *, u32, u32, int);
+void SetSpriteAnimationIndex(void *, s16);
+void SetWidgetSpritePriority(void *);
+void AttachChildToVector_02010eb0(void *, void *);
+void SetControlVisibility(void *, int);
+void CheckFileExistsWhenIdle(void *, int);
 extern u8 target_021e3408[], target_021e3410[], target_021a2760[], target_021e3424[];
 extern u32 target_021e2fec[], target_021e3158[];
-extern u8 target_021e3430[], target_021e3438[], target_021e3440[], target_021e344c[];
+extern u8 Thunk_DestructOverlay11SceneDeleting_021e3430[], target_021e3438[], SceneThunk_CallMember38Virtual08_021e3440[], target_021e344c[];
 extern u8 target_020c94f4[], target_021a0a6c[], target_021e3458[], target_021e3464[];
 extern u8 target_021a0ad0[], target_021a0b20[], target_021e2a20[], target_021e2110[], target_021e1ea8[], target_020ca010[];
 }
@@ -75,43 +108,43 @@ struct Big : B0, LB {
 #define G(o) (*(u32 *)(target_020c94f4 + (o)))
 #define SETMODE(n, v) S->objs[n].mode = (u16)((S->objs[n].mode & ~0xc00) | (v))
 
-extern "C" void ov000_021e08b8_usa_Function(Big *S)
+extern "C" void InitSceneDisplayResources(Big *S)
 {
-    target_021e0f54(S);
-    target_02035678(S);
-    target_0200136c(target_021e3408);
-    S->r2bdc = target_02001304(target_021e3410, 0);
-    target_02089fc4(S->o2be0, S->r2bdc);
-    target_0200c2e0(target_021a2760, 0x3c);
-    target_0200136c(target_021e3424);
-    for (int i = 0; i < 0x19; i++) target_01ff8540(&S->e28[i], target_021e2fec[i], 0, 1);
-    for (int i = 0; i < 0x27; i++) target_02009380(&S->e14[i], target_021e3158[i], 0, 0);
-    S->r24c8 = target_0200b288(&S->r24d0, target_021e3430, 0);
-    S->r24cc = target_0200b360(&S->r24d4, target_021e3438, 0);
-    S->r24d8 = target_0200b288(&S->r24e0, target_021e3440, 0);
-    S->r24dc = target_0200b360(&S->r24e4, target_021e344c, 0);
-    target_02003b50(target_020c94f4);
+    FreeSceneResources_021e0f54(S);
+    InitializeScenePromptControls(S);
+    LoadTwoResources(target_021e3408);
+    S->r2bdc = LoadFile(target_021e3410, 0);
+    NNS_G2dFontInitAuto(S->o2be0, S->r2bdc);
+    LoadMessageBank(target_021a2760, 0x3c);
+    LoadTwoResources(target_021e3424);
+    for (int i = 0; i < 0x19; i++) LoadCanvasCharFileWithFormat(&S->e28[i], target_021e2fec[i], 0, 1);
+    for (int i = 0; i < 0x27; i++) LoadScreenTilemap(&S->e14[i], target_021e3158[i], 0, 0);
+    S->r24c8 = LoadAndRegisterPaletteFile(&S->r24d0, Thunk_DestructOverlay11SceneDeleting_021e3430, 0);
+    S->r24cc = LoadAndRegisterTextureFile(&S->r24d4, target_021e3438, 0);
+    S->r24d8 = LoadAndRegisterPaletteFile(&S->r24e0, SceneThunk_CallMember38Virtual08_021e3440, 0);
+    S->r24dc = LoadAndRegisterTextureFile(&S->r24e4, target_021e344c, 0);
+    DestructSceneBase(target_020c94f4);
     G(0x130) = 0; G(0x138) = 0x11; G(0x194) = 0; G(0x190) = 2; G(0x198) = 2; G(0x18c) = 3;
     G(0x13c) = 2; G(0x14c) = 0; G(0x15c) = 0; G(0x178) = 1; G(0x148) = 1; G(0x158) = 5;
     G(0x170) = 3; G(0x188) = 7; G(4) = 0; G(0x10) = 0x11; G(0x68) = 2; G(0x70) = 1;
     G(0x6c) = 2; G(0x64) = 3; G(0x14) = 2; G(0x24) = 0; G(0x34) = 0; G(0x4c) = 0;
     G(0x20) = 1; G(0x30) = 6; G(0x48) = 3; G(0x60) = 5;
-    target_02003e9c(target_020c94f4);
-    target_02007a58(target_021a0a6c + target_02007eb0(0x18) * 0xc, target_021e3458, 0);
-    target_02007a58(target_021a0a6c + target_02007eb0(0x28) * 0xc, target_021e3458, 0);
-    target_021e1d7c(S, 0x14, 0);
-    target_021e1d7c(S, 0x24, 0);
-    target_01ff87cc(S->e28, 0x34, 0);
-    target_0200aff0(0x10, target_021e3464, 0, 1);
-    target_0200aff0(0x20, target_021e3464, 0, 1);
-    target_02009b20(target_021a0ad0);
-    target_02009b8c(target_021a0ad0);
+    ApplyDisplaySettings(target_020c94f4);
+    LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e3458, 0);
+    LoadSceneResourceDefault(target_021a0a6c + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e3458, 0);
+    LoadScreenGraphicsByIndex(S, 0x14, 0);
+    LoadScreenGraphicsByIndex(S, 0x24, 0);
+    CopyTilesWithDefault(S->e28, 0x34, 0);
+    LoadSceneCharResource(0x10, target_021e3464, 0, 1);
+    LoadSceneCharResource(0x20, target_021e3464, 0, 1);
+    ResetBackgroundLayers(target_021a0ad0);
+    ReloadBackgroundPalettes(target_021a0ad0);
     target_021a0ad0[0x60] = 1;
     target_021a0ad0[0x10] = 1;
-    target_02008ddc(target_021a0b20, 2, 0);
-    target_02008ddc(target_021a0ad0, 2, 0);
-    target_02008fac(target_021a0b20, 0, &S->e14[0]);
-    target_02008fac(target_021a0ad0, 0, &S->e14[1]);
+    SetSceneLayerParams(target_021a0b20, 2, 0);
+    SetSceneLayerParams(target_021a0ad0, 2, 0);
+    LoadTileResourceAt(target_021a0b20, 0, &S->e14[0]);
+    LoadTileResourceAt(target_021a0ad0, 0, &S->e14[1]);
     target_021a0ad0[0x74] = 1;
     target_021a0ad0[0x24] = 1;
     S->w.p = (u32)(static_cast<LB *>(S));
@@ -120,29 +153,29 @@ extern "C" void ov000_021e08b8_usa_Function(Big *S)
     pt.v[0] = *(u32 *)(target_021e2a20 + 8);
     pt.v[1] = *(u32 *)(target_021e2a20 + 0xc) - 0x70;
     S->w.pos = pt;
-    target_020114b0(S->o2be8, S->objs, target_021e2110, 0x24, static_cast<LB *>(S), S->r24d0, S->r24d4, 0);
+    AttachSpriteWidgetToVector(S->o2be8, S->objs, target_021e2110, 0x24, static_cast<LB *>(S), S->r24d0, S->r24d4, 0);
     for (int i = 0; i < 0x20; i++) {
         Obj *sb = &S->ents[i];
-        target_020118bc(&S->ents[i], S->r24d0, S->r24d4, 0);
-        target_0200aa2c(sb->sub, (s16)(i % 9 + 3));
+        SetSpriteAnimParams(&S->ents[i], S->r24d0, S->r24d4, 0);
+        SetSpriteAnimationIndex(sb->sub, (s16)(i % 9 + 3));
         S->ents[i].h = 0x18;
         S->ents[i].x = -0x20;
         S->ents[i].y = -0x20;
         sb->bits = (sb->bits & ~1) | 1;
-        target_0200a90c(sb->sub);
-        target_02010eb0(S->o6080, sb);
+        SetWidgetSpritePriority(sb->sub);
+        AttachChildToVector_02010eb0(S->o6080, sb);
     }
-    target_020114b0(S->o8f58, &S->o9030, target_021e1ea8, 1, static_cast<LB *>(S), S->r24e0, S->r24e4, 0);
-    target_02010eb0(S->list, S->o2be8);
-    target_02010eb0(S->list, S->o6080);
-    target_02010eb0(S->list, S->o8f58);
-    target_02010eb0(S->list, &S->w);
-    target_02010eb0(S->list, &S->o9644);
-    target_02010eb0(S->list, &S->o9720);
-    target_02010eb0(S->list, &S->v);
-    for (int i = 0; i < 0x24; i++) target_0200ea20(&S->objs[i], 0);
-    target_0200ea20(S->o6080, 0);
-    target_0200ea20(S->o8f58, 0);
+    AttachSpriteWidgetToVector(S->o8f58, &S->o9030, target_021e1ea8, 1, static_cast<LB *>(S), S->r24e0, S->r24e4, 0);
+    AttachChildToVector_02010eb0(S->list, S->o2be8);
+    AttachChildToVector_02010eb0(S->list, S->o6080);
+    AttachChildToVector_02010eb0(S->list, S->o8f58);
+    AttachChildToVector_02010eb0(S->list, &S->w);
+    AttachChildToVector_02010eb0(S->list, &S->o9644);
+    AttachChildToVector_02010eb0(S->list, &S->o9720);
+    AttachChildToVector_02010eb0(S->list, &S->v);
+    for (int i = 0; i < 0x24; i++) SetControlVisibility(&S->objs[i], 0);
+    SetControlVisibility(S->o6080, 0);
+    SetControlVisibility(S->o8f58, 0);
     SETMODE(0, 0xc00);
     SETMODE(29, 0x800);
     SETMODE(27, 0x800);
@@ -150,14 +183,14 @@ extern "C" void ov000_021e08b8_usa_Function(Big *S)
     SETMODE(31, 0x800);
     SETMODE(32, 0x800);
     S->o9030.bits = (S->o9030.bits & ~1) | 1;
-    target_0200a90c(S->o9030.sub);
+    SetWidgetSpritePriority(S->o9030.sub);
     S->o9644.x = 0x80; S->o9644.y = 0xb4;
-    target_0200ea20(&S->o9644, 0);
+    SetControlVisibility(&S->o9644, 0);
     S->o9720.x = 0x80; S->o9720.y = 0xa0;
-    target_0200ea20(&S->o9720, 0);
+    SetControlVisibility(&S->o9720, 0);
     S->v.p = (u32)(static_cast<LB *>(S));
     S->v.bits = (S->v.bits & ~1) | 1;
     S->r9800 = 0;
     S->r9810 = 0;
-    target_0200604c(target_020ca010, 0x3d);
+    CheckFileExistsWhenIdle(target_020ca010, 0x3d);
 }

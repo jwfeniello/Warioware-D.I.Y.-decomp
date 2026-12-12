@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RevertPendingScoreEdit ov018_021e9fbc_usa_m2c_records_members_sweep_sp2p4_byte
+#define GetMessageString target_0200c3cc
+#define PlaySoundEffect target_02005ba4
+#define StopSoundHandle_02005be0 target_02005be0
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetPromptTextImmediate target_02039814
+#define MemCopyAsm target_020956d8
+#define PlaySoundEditorOpenCloseSound target_021e9834
+#define ShowEditorPromptMessage target_021ea080
+#define ClearScoreSelection target_021ea0ec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,11 +41,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02005be0_arg0 {
+struct Data_StopSoundHandle_02005be0_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
     u32 field_1c;
     u8 padding_20[12];
@@ -41,7 +53,7 @@ struct Data_func_0200aa2c_arg0 {
     u8 padding_30[72];
     s16 field_78;
 };
-struct Data_func_02039814_arg0 {
+struct Data_SetPromptTextImmediate_arg0 {
     u8 padding_0[9168];
     u32 field_23d0;
     u32 field_23d4;
@@ -78,28 +90,28 @@ struct Data_func_ov018_021ea0ec_arg0 {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern s32 target_021a2760;
 extern s32 target_021a2c48;
-s8 * target_0200c3cc(M2C_UNK *, s32);
-void target_02005ba4(void *, s32);
-void target_02005be0(struct Data_func_02005be0_arg0 *, s32);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_02039814(struct Data_func_02039814_arg0 *, s32);
-void target_020956d8(u16 *, u32, u32);
-void target_021e9834(struct Data_func_ov018_021e9834_arg0 *);
-void target_021ea080(void *);
-void target_021ea0ec(struct Data_func_ov018_021ea0ec_arg0 *);
+s8 * GetMessageString(M2C_UNK *, s32);
+void PlaySoundEffect(void *, s32);
+void StopSoundHandle_02005be0(struct Data_StopSoundHandle_02005be0_arg0 *, s32);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void SetPromptTextImmediate(struct Data_SetPromptTextImmediate_arg0 *, s32);
+void MemCopyAsm(u16 *, u32, u32);
+void PlaySoundEditorOpenCloseSound(struct Data_func_ov018_021e9834_arg0 *);
+void ShowEditorPromptMessage(void *);
+void ClearScoreSelection(struct Data_func_ov018_021ea0ec_arg0 *);
 
-void ov018_021e9fbc_usa_m2c_records_members_sweep_sp2p4_byte(struct Data_func_ov018_021e9fbc_arg0 *arg0) {
+void RevertPendingScoreEdit(struct Data_func_ov018_021e9fbc_arg0 *arg0) {
     if (arg0->field_2b762 == 0) {
-        target_021ea080(arg0);
+        ShowEditorPromptMessage(arg0);
     } else {
-        target_02005be0((struct Data_func_02005be0_arg0 *) (&arg0->padding_0[0x84] + 0x23400), 0);
-        target_02005ba4(&arg0->padding_0[0x7C] + 0x23400, 8);
-        target_02039814((struct Data_func_02039814_arg0 *) arg0, (s32) target_0200c3cc(&target_021a2760, 0x130065));
-        target_020956d8((u16 *) (&arg0->padding_0[0xE5] + 0x2BC00), (u32) (((void *)arg0) + 0x2B9A9), 0x114U);
+        StopSoundHandle_02005be0((struct Data_StopSoundHandle_02005be0_arg0 *) (&arg0->padding_0[0x84] + 0x23400), 0);
+        PlaySoundEffect(&arg0->padding_0[0x7C] + 0x23400, 8);
+        SetPromptTextImmediate((struct Data_SetPromptTextImmediate_arg0 *) arg0, (s32) GetMessageString(&target_021a2760, 0x130065));
+        MemCopyAsm((u16 *) (&arg0->padding_0[0xE5] + 0x2BC00), (u32) (((void *)arg0) + 0x2B9A9), 0x114U);
         arg0->field_2b762 = 0;
-        target_021e9834((struct Data_func_ov018_021e9834_arg0 *) arg0);
-        target_021ea0ec((struct Data_func_ov018_021ea0ec_arg0 *) arg0);
+        PlaySoundEditorOpenCloseSound((struct Data_func_ov018_021e9834_arg0 *) arg0);
+        ClearScoreSelection((struct Data_func_ov018_021ea0ec_arg0 *) arg0);
     }
-    target_0200aa2c((struct Data_func_0200aa2c_arg0 *) (&arg0->padding_0[0x1F4] + 0x5000), (s16) ((target_021a2c48 * 3) + 0x114));
+    SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0x1F4] + 0x5000), (s16) ((target_021a2c48 * 3) + 0x114));
 }
 

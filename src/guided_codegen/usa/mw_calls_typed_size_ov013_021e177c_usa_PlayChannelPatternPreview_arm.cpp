@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PlayChannelPatternPreview_021e177c ov013_021e177c_usa_PlayChannelPatternPreview
+#define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
+#define NNS_SndPlayerSetVolume target_0208c368
+#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTempoRatio target_0208c3f0
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 struct Track {
@@ -6,12 +14,12 @@ struct Track {
 extern "C" {
 extern u8 target_0219f010[], *target_021cb850, target_021e215c[];
 extern s8 target_021e2164[];
-void target_0208e9f8(u8 *, int, int, int, int, int), target_0208c368(u8 *, int),
-    target_0208c3d0(u8 *, int, int), target_0208c3f0(u8 *, unsigned short);
-int target_020b3f68(int, int);
+void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
+    SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, unsigned short);
+int _s32_div_f(int, int);
 }
 
-extern "C" void ov013_021e177c_usa_PlayChannelPatternPreview(u8 *s, int track,
+extern "C" void PlayChannelPatternPreview_021e177c(u8 *s, int track,
                                                              int bank,
                                                              int channel,
                                                              int note) {
@@ -23,12 +31,12 @@ extern "C" void ov013_021e177c_usa_PlayChannelPatternPreview(u8 *s, int track,
   part = (u8 *)&((Track *)((*game) + 0x107))[track];
   player = s + 0x2550 + 8 * channel;
   int instrument = (part + channel)[0x10a];
-  target_0208e9f8(player, bank, -1, -1, instrument / 8,
+  NNS_SndArcPlayerStartSeqArcEx(player, bank, -1, -1, instrument / 8,
                   (instrument % 8) * 25 + note);
-  target_0208c368(player, target_021e215c[(part + channel)[0x100]]);
+  NNS_SndPlayerSetVolume(player, target_021e215c[(part + channel)[0x100]]);
   int pan = target_021e2164[(part + channel)[0x105]];
-  target_0208c3d0(player, 65535, pan);
+  SndPlayerSetTrackPan(player, 65535, pan);
   int speed = (*game)[0x101];
   int tempo = speed == -1 ? 120 : speed * 10 + 60;
-  target_0208c3f0(player, target_020b3f68(tempo * 256, 120));
+  NNS_SndPlayerSetTempoRatio(player, _s32_div_f(tempo * 256, 120));
 }

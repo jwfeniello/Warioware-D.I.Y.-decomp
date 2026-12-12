@@ -1,3 +1,18 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetControlVisibility target_0200ea20
+#define SetMessageArg target_0200c250
+#define snprintf target_020ab05c
+#define GetTransferRecordInPair target_021ed528
+#define SetSpriteAnimationIndex target_0200aa2c
+#define DrawSceneText_02201974 target_02201974
+#define NormalizeTransferMode target_0220247c
+#define FindTransferRecordSlot target_02202ae0
+#define ExpandTextMarkers target_0200c084
+#define GetMessageString target_0200c3cc
+#define CopyTilesWithDefault target_01ff87cc
+#define ClampKeyboardValues target_0203d36c
+#define RTC_ConvertSecondToDateTime target_0209d000
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
@@ -5,10 +20,10 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef long long s64;
 
-extern "C" s32 target_0220247c(...);
-extern "C" s32 target_02202ae0(...);
-extern "C" s8 *target_0200c084(...);
-extern "C" s8 *target_0200c3cc(...);
+extern "C" s32 NormalizeTransferMode(...);
+extern "C" s32 FindTransferRecordSlot(...);
+extern "C" s8 *ExpandTextMarkers(...);
+extern "C" s8 *GetMessageString(...);
 extern "C" u8 target_021a2760[];
 extern "C" s32 target_021a2b84;
 extern "C" u8 *target_021a2b90;
@@ -17,15 +32,15 @@ extern "C" s32 target_021a2bc8;
 extern "C" s32 target_021a2bd8;
 extern "C" u8 target_022082b0[];
 extern "C" u8 target_02208450[];
-extern "C" u8 *target_021ed528(...);
-extern "C" void target_01ff87cc(...);
-extern "C" void target_0200aa2c(...);
-extern "C" void target_0200c250(...);
-extern "C" void target_0200ea20(...);
-extern "C" void target_0203d36c(...);
-extern "C" void target_0209d000(...);
-extern "C" void target_020ab05c(...);
-extern "C" void target_02201974(...);
+extern "C" u8 *GetTransferRecordInPair(...);
+extern "C" void CopyTilesWithDefault(...);
+extern "C" void SetSpriteAnimationIndex(...);
+extern "C" void SetMessageArg(...);
+extern "C" void SetControlVisibility(...);
+extern "C" void ClampKeyboardValues(...);
+extern "C" void RTC_ConvertSecondToDateTime(...);
+extern "C" void snprintf(...);
+extern "C" void DrawSceneText_02201974(...);
 
 struct Item {
     u8 pad0[0x14];
@@ -68,55 +83,55 @@ extern "C" void ov005_021eda80_usa_field_method_indexed_raw(u8 *arg0, int arg1, 
         (*(void (**)(void *, int))(*(u8 **)(arg0 + 0x28c14) + 4))(arg0 + 0x28c00, 0);
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 2; j++) {
-            p = (Info *)target_021ed528(arg0, i, j);
+            p = (Info *)GetTransferRecordInPair(arg0, i, j);
             idx = i + j * 3;
             show = arg1 != 0 && p->f8 != 0;
             a = &self->items[idx + 0xe];
-            target_0200ea20(a, arg1);
+            SetControlVisibility(a, arg1);
             b = &self->items[idx + 0x14];
-            target_0200ea20(b, show);
-            target_0200aa2c(b->anim, 0x87);
+            SetControlVisibility(b, show);
+            SetSpriteAnimationIndex(b->anim, 0x87);
             if (arg1 != 0 && arg2 != 0)
-                target_0200aa2c(a->anim, target_021a2bd8 == 0 ? 0x89 : 0x8c);
+                SetSpriteAnimationIndex(a->anim, target_021a2bd8 == 0 ? 0x89 : 0x8c);
             if (show) {
                 s64 v = (s32)(p->fc + 0xc7924c00U);
                 if (v < 0)
                     v = 0;
-                target_0209d000(out, tmp, v);
-                target_020ab05c(buf0, 0x10, target_02208450, out[0] + 2000);
+                RTC_ConvertSecondToDateTime(out, tmp, v);
+                snprintf(buf0, 0x10, target_02208450, out[0] + 2000);
                 buf0[15] = 0;
-                target_0200c250(arg0 + 0x28cc8, 0, buf0);
-                target_020ab05c(buf1, 0x10, target_02208450, out[1]);
+                SetMessageArg(arg0 + 0x28cc8, 0, buf0);
+                snprintf(buf1, 0x10, target_02208450, out[1]);
                 buf1[15] = 0;
-                target_0200c250(arg0 + 0x28cc8, 1, buf1);
-                target_020ab05c(buf2, 0x10, target_02208450, out[2]);
+                SetMessageArg(arg0 + 0x28cc8, 1, buf1);
+                snprintf(buf2, 0x10, target_02208450, out[2]);
                 buf2[15] = 0;
-                target_0200c250(arg0 + 0x28cc8, 2, buf2);
-                target_0200c084(arg0 + 0x28cc8, target_0200c3cc(target_021a2760, 0x7009a));
-                target_02201974(arg0, *(u8 **)(arg0 + 0x28ccc), b->x, b->y, 0x12, 1);
+                SetMessageArg(arg0 + 0x28cc8, 2, buf2);
+                ExpandTextMarkers(arg0 + 0x28cc8, GetMessageString(target_021a2760, 0x7009a));
+                DrawSceneText_02201974(arg0, *(u8 **)(arg0 + 0x28ccc), b->x, b->y, 0x12, 1);
             }
         }
     }
     s = target_022082b0;
     if (target_021a2bd8 != 0)
         s = target_021a2b90 + 0x2e4 + (target_021a2b84 + target_021a2bc8 * 5) * 0x13;
-    target_02201974(arg0, s, self->items[13].x, self->items[13].y, 10, 1);
-    target_01ff87cc(arg0 + 0x28bd8, 0x16, 0x20);
+    DrawSceneText_02201974(arg0, s, self->items[13].x, self->items[13].y, 10, 1);
+    CopyTilesWithDefault(arg0 + 0x28bd8, 0x16, 0x20);
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 2; j++) {
-            p = (Info *)target_021ed528(arg0, i, j);
+            p = (Info *)GetTransferRecordInPair(arg0, i, j);
             e = (Item2 *)(arg0 + 0x1099c + i * 0x2e8 + j * 0x174);
-            target_0200ea20(e, arg1 != 0 && p->f8 != 0);
+            SetControlVisibility(e, arg1 != 0 && p->f8 != 0);
             e->flag = 0;
             if (arg1 != 0 && p->f8 != 0) {
                 u8 *q = target_021a2bb8 + i * 0x200 + j * 0x100;
-                target_0203d36c(e, q, target_0220247c(i));
+                ClampKeyboardValues(e, q, NormalizeTransferMode(i));
                 if (target_021a2bd8 != 0) {
-                    r = target_02202ae0(arg0, i, q, 0);
+                    r = FindTransferRecordSlot(arg0, i, q, 0);
                     e->flag = r;
                 }
             }
-            target_0200ea20(arg0 + 0x11254 + i * 0x2e0 + j * 0x170, arg1 != 0 && p->f8 == 0);
+            SetControlVisibility(arg0 + 0x11254 + i * 0x2e0 + j * 0x170, arg1 != 0 && p->f8 == 0);
         }
     }
 }

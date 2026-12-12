@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetEditorDragCursor ov019_022011e0_usa_typed
+#define SetAnimationActive target_0200ee2c
+#define LoadEditorBufferedTilemap target_021f825c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,12 +38,12 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern void target_0200ee2c();
-extern void target_021f825c();
+extern void SetAnimationActive();
+extern void LoadEditorBufferedTilemap();
 
-void  ov019_022011e0_usa_typed(void *a1, int a2)
+void  ResetEditorDragCursor(void *a1, int a2)
 {
-  target_0200ee2c((char *)a1 + 3204, 0);
+  SetAnimationActive((char *)a1 + 3204, 0);
   *((u8 *)a1 + 12100) &= ~1u;
   *((u8 *)a1 + 14308) &= ~1u;
   *((u8 *)a1 + 15044) &= ~1u;
@@ -48,6 +53,6 @@ void  ov019_022011e0_usa_typed(void *a1, int a2)
   *((u8 *)a1 + 14676) &= ~1u;
   *((u16 *)a1 + 64281) = 128;
   *((u16 *)a1 + 64282) = 96;
-  target_021f825c((int)a1, a2);
+  LoadEditorBufferedTilemap((int)a1, a2);
 }
 

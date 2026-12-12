@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemMove target_020a8c64
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,7 +36,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern M2C_UNK target_021d4680;
 s32 target_02082980(void *);
 u32 target_0207e784(s16 *, u32, s16 *, u32);
-void target_020a8c64(u32, u32, s32);
+void MemMove(u32, u32, s32);
 
 void main_0207df64_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
     void *temp_r1;
@@ -84,7 +87,7 @@ u32 main_0207e858_usa_m2c_stackargs_sweep_sp2p4_byte(s16 *arg0, u32 arg1) {
             temp_r1 = M2C_FIELD(temp_r5, u32 *, 0x60);
             if (temp_r0 < temp_r1) {
                 temp_r0_2 = M2C_FIELD(temp_r5, s16 **, 0x5C);
-                target_020a8c64((u32) temp_r0_2, (u32) (((void *)temp_r0_2) + temp_r0), temp_r1 - temp_r0);
+                MemMove((u32) temp_r0_2, (u32) (((void *)temp_r0_2) + temp_r0), temp_r1 - temp_r0);
                 M2C_FIELD(temp_r5, u32 *, 0x60) = (u32) (M2C_FIELD(temp_r5, u32 *, 0x60) - temp_r0);
                 return 0U;
             }

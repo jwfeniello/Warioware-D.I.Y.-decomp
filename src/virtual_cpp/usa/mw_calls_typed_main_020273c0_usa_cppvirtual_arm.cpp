@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleTransferSceneEvent main_020273c0_usa_cppvirtual
+#define ReleaseTransferSceneResources target_021e0aa8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -58,15 +62,15 @@ struct DispatchSlot2 {
     virtual void method_1();
     virtual int method_2(...);
 };
-extern "C" s32 target_021e0aa8(...);
+extern "C" s32 ReleaseTransferSceneResources(...);
 
-extern "C" int main_020273c0_usa_cppvirtual(int arg0,int arg1)
+extern "C" int HandleTransferSceneEvent(int arg0,int arg1)
 
 {
   int iVar1;
   
   if (arg1 == 7) {
-    target_021e0aa8();
+    ReleaseTransferSceneResources();
   }
   iVar1 = ((DispatchSlot2 *)(arg0))->method_2(arg1);
   return iVar1;

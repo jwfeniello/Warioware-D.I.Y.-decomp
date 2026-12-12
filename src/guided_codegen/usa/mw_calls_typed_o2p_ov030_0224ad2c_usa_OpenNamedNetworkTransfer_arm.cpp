@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenNamedNetworkTransfer ov030_0224ad2c_usa_OpenNamedNetworkTransfer
+#define GameDatabasePostCallback target_0224b5dc
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern void *target_022568b0;
@@ -13,13 +17,13 @@ extern "C" {
 int target_02076770(void *, u8 *),
     target_0205a488(int, char *, int, int, char *, int),
     target_022228dc(u8 *, int *, void (*)(), int);
-void target_0224b5dc(), target_022228b8(int *);
+void GameDatabasePostCallback(), target_022228b8(int *);
 extern char target_022523c4[], target_022523e4[], target_02252400[],
     target_02252408[], target_0225242c[];
 }
 
 extern "C" int
-ov030_0224ad2c_usa_OpenNamedNetworkTransfer(int x, int y, char *name, int tag) {
+OpenNamedNetworkTransfer(int x, int y, char *name, int tag) {
   int result;
   u8 tmp[128];
   if (target_0224b160(&result))
@@ -40,7 +44,7 @@ ov030_0224ad2c_usa_OpenNamedNetworkTransfer(int x, int y, char *name, int tag) {
     target_0224b108(564, target_02252408);
     return target_0224b920(6, 2);
   }
-  int handle = target_022228dc(tmp, state, target_0224b5dc, 0);
+  int handle = target_022228dc(tmp, state, GameDatabasePostCallback, 0);
   state[1] = handle;
   if (handle < 0) {
     target_0224b108(571, target_0225242c, handle);

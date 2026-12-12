@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenTrackSettingsPrompt ov018_021e6054_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define IsSoundSlotEnabled target_021ec084
+#define SetControlVisibility target_0200ea20
+#define ActivateButtonAndPlaySound target_02037bd4
+#define AnimatePromptTextFromTable target_02037cf8
+#define MemCopyAsm target_020956d8
+#define SelectInstrumentEditingTab target_021e5240
+#define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
+#define DrawPromptWindowFrame target_021ea640
+#define SetPromptMessageAndShow target_021f8570
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -41,31 +53,31 @@ extern M2C_UNK target_020bfc00;
 extern s32 target_021a2bac;
 extern s32 target_021a2c50;
 extern void *target_021a2c4c;
-s32 target_021ec084(void);
-void target_0200ea20(void *, s32);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_02037cf8(void *, void *, s32, s32);
-void target_020956d8(void *, u32, u32);
-void target_021e5240(void *, void *);
-void target_021e6f48(void *, s32);
-void target_021ea640(void *);
-void target_021f8570(void *, void *, s16, s32);
+s32 IsSoundSlotEnabled(void);
+void SetControlVisibility(void *, s32);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void AnimatePromptTextFromTable(void *, void *, s32, s32);
+void MemCopyAsm(void *, u32, u32);
+void SelectInstrumentEditingTab(void *, void *);
+void SetSoundEditorPanelFlags_021e6f48(void *, s32);
+void DrawPromptWindowFrame(void *);
+void SetPromptMessageAndShow(void *, void *, s16, s32);
 
-void ov018_021e6054_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0, void *arg1) {
-    if (target_021ec084() != 0) {
+void OpenTrackSettingsPrompt(void *arg0, void *arg1) {
+    if (IsSoundSlotEnabled() != 0) {
         return;
     }
     M2C_FIELD(arg0, Copy2 *, 0x94) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    target_02037bd4(arg0, arg1, 0U, 1, 0);
-    target_021e6f48(arg0, 1);
-    target_0200ea20(arg0 + 0x4924, 0);
-    target_020956d8((void *) ((target_021a2bac * 0x114) + (target_021a2c50 + 7)), (u32) (arg0 + 0x2BBD1), 0x114U);
+    ActivateButtonAndPlaySound(arg0, arg1, 0U, 1, 0);
+    SetSoundEditorPanelFlags_021e6f48(arg0, 1);
+    SetControlVisibility(arg0 + 0x4924, 0);
+    MemCopyAsm((void *) ((target_021a2bac * 0x114) + (target_021a2c50 + 7)), (u32) (arg0 + 0x2BBD1), 0x114U);
     if ((u32) (M2C_FIELD(arg0, s32 *, 0x2B740) - 1) <= 1U) {
-        target_021e5240(arg0, arg0 + 0x44D4);
+        SelectInstrumentEditingTab(arg0, arg0 + 0x44D4);
     }
-    target_02037cf8(arg0, arg1, 0, -1);
-    target_021ea640(arg0);
-    target_021f8570(arg0 + 0x2CFB4, arg0 + 0x24E8, 0x300, 0x120002);
+    AnimatePromptTextFromTable(arg0, arg1, 0, -1);
+    DrawPromptWindowFrame(arg0);
+    SetPromptMessageAndShow(arg0 + 0x2CFB4, arg0 + 0x24E8, 0x300, 0x120002);
     M2C_FIELD(arg0, s8 *, 0x2BE68) = 1;
     if (target_021a2c4c != NULL) {
         M2C_FIELD(target_021a2c4c, s16 *, 0x10) = 1;

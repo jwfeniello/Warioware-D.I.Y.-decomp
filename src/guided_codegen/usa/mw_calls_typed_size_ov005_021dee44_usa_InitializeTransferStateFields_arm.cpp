@@ -1,6 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitializeTransferStateFields ov005_021dee44_usa_InitializeTransferStateFields
+/* NAMES END */
 typedef unsigned char u8;
 
-extern "C" void ov005_021dee44_usa_InitializeTransferStateFields(u8 *s) {
+extern "C" void InitializeTransferStateFields(u8 *s) {
   *(int *)(s + 0x0) = 0;
   *(int *)(s + 0x4) = 0;
   *(int *)(s + 0x8) = 0;

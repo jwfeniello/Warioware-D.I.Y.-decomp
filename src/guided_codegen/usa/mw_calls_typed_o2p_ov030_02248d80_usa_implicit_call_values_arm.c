@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HttpCreateRequest target_022464ec
+#define OperatorDelete_02092d24 target_02092d24
+#define UnsignedLongLongDivide target_020b3f00
+#define GetHeaderField target_02246ebc
+#define DownloadDecodeBase64 target_022490c4
+#define FormatDecimalWidth target_0224a764
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,31 +64,31 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern M2C_UNK * target_022464ec();
+extern M2C_UNK * HttpCreateRequest();
 extern s32 target_0205a414();
 extern s32 target_020765b8();
 extern s32 target_0207682c();
 extern s32 target_02092cfc();
-extern s32 target_02092d24();
-extern s32 target_020b3f00();
+extern s32 OperatorDelete_02092d24();
+extern s32 UnsignedLongLongDivide();
 extern s32 target_02214378();
 extern s32 target_022163b8();
 extern s32 target_02245cac();
 extern s32 target_02245cd0();
 extern s32 target_02245d44();
-extern s32 target_02246ebc();
+extern s32 GetHeaderField();
 extern s32 target_02246fc0();
 extern s32 target_02248f04();
 extern s32 target_02248f4c();
 extern s32 target_02248fa4();
 extern s32 target_02248fb0();
 extern s32 target_02248fcc();
-extern s32 target_022490c4();
+extern s32 DownloadDecodeBase64();
 extern s32 target_02249588();
 extern s32 target_02249994();
 extern s32 target_02249d3c();
 extern s32 target_0224a620();
-extern s32 target_0224a764();
+extern s32 FormatDecimalWidth();
 extern s32 target_0224b160();
 extern u32 target_0224b920();
 extern u32 target_0224bb54();

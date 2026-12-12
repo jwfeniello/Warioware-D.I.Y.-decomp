@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadKeyboardScreenResources main_02040ad0_usa_m2cvirtual
+#define InitCanvasSurface target_01ff82f0
+#define LoadCanvasCharFileWithFormat target_01ff8540
+#define LoadTwoResources target_0200136c
+#define LoadScreenTilemap target_02009380
+#define LoadMenuScreenResource target_02040c04
+#define LoadKeyboardTilemap target_02040c48
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -52,26 +61,26 @@ struct MethodTable20 {
     virtual void reserved_19();
     virtual M2C_UNK invoke(...);
 };
-extern "C" M2C_UNK target_01ff82f0(...);
-extern "C" M2C_UNK target_01ff8540(...);
-extern "C" M2C_UNK target_0200136c(...);
-extern "C" M2C_UNK target_02009380(...);
+extern "C" M2C_UNK InitCanvasSurface(...);
+extern "C" M2C_UNK LoadCanvasCharFileWithFormat(...);
+extern "C" M2C_UNK LoadTwoResources(...);
+extern "C" M2C_UNK LoadScreenTilemap(...);
 extern "C" M2C_UNK target_020b803c;
 extern "C" M2C_UNK target_020c20f0;
-extern "C" void target_02040c04(...);
-extern "C" void target_02040c48(...);
+extern "C" void LoadMenuScreenResource(...);
+extern "C" void LoadKeyboardTilemap(...);
 
-extern "C" void main_02040ad0_usa_m2cvirtual(void *arg0) {
+extern "C" void LoadKeyboardScreenResources(void *arg0) {
     ((MethodTable20 *)(arg0))->invoke();
     M2C_FIELD(arg0, void **, 0x58) = arg0;
-    target_0200136c(&target_020c20f0);
-    target_01ff82f0(((u8 *)arg0) + 0xE8, 0x10, 3);
-    target_01ff82f0(((u8 *)arg0) + 0x110, 0xC, 8);
-    target_01ff82f0(((u8 *)arg0) + 0x138, 0x12, 0xA);
-    target_01ff8540(((u8 *)arg0) + 0x160, M2C_FIELD(&target_020b803c, s32 *, 0xC), 0, 0);
-    target_02040c04(arg0);
-    target_02040c48(arg0);
-    target_02009380(((u8 *)arg0) + 0x19C, M2C_FIELD(&target_020b803c, s32 *, 0), 0, 0);
+    LoadTwoResources(&target_020c20f0);
+    InitCanvasSurface(((u8 *)arg0) + 0xE8, 0x10, 3);
+    InitCanvasSurface(((u8 *)arg0) + 0x110, 0xC, 8);
+    InitCanvasSurface(((u8 *)arg0) + 0x138, 0x12, 0xA);
+    LoadCanvasCharFileWithFormat(((u8 *)arg0) + 0x160, M2C_FIELD(&target_020b803c, s32 *, 0xC), 0, 0);
+    LoadMenuScreenResource(arg0);
+    LoadKeyboardTilemap(arg0);
+    LoadScreenTilemap(((u8 *)arg0) + 0x19C, M2C_FIELD(&target_020b803c, s32 *, 0), 0, 0);
     M2C_FIELD(arg0, s8 *, 0x1C4) = 1;
 }
 

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AnimateWidgetModeTransition_Anim8D ov002_021e23e0_usa_point_update
+#define StartAnimationSimple target_0200d730
+#define UpdateAnimationTimer target_0200d814
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +34,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u8 padding_0[36];
     u32 field_24;
 };
@@ -45,10 +50,10 @@ struct Data_func_ov002_021e23e0_arg0 {
 };
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_021ef7c0;
-void target_0200d730(void *, s32, s32);
-void target_0200d814(struct Data_func_0200d814_arg0 *);
+void StartAnimationSimple(void *, s32, s32);
+void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
 
-void ov002_021e23e0_usa_point_update(struct Data_func_ov002_021e23e0_arg0 *arg0, struct Data_func_ov002_021e23e0_arg1 *arg1) {
+void AnimateWidgetModeTransition_Anim8D(struct Data_func_ov002_021e23e0_arg0 *arg0, struct Data_func_ov002_021e23e0_arg1 *arg1) {
     M2C_UNK outgoing_4;
     M2C_UNK outgoing_0;
     u32 temp_r1;
@@ -59,13 +64,13 @@ void ov002_021e23e0_usa_point_update(struct Data_func_ov002_021e23e0_arg0 *arg0,
         struct CopyPair7 { s32 first, second; };
         *(struct CopyPair7 *)&(arg1->field_b4) = *(const struct CopyPair7 *)&(M2C_FIELD(&target_020bfc00, u32 *, 0));
     }
-    target_0200d814((struct Data_func_0200d814_arg0 *) (temp_r4 + 0xB400));
-    target_0200d730(temp_r4 + 0xB400, 0, 0x8B);
-    target_0200d730(temp_r4 + 0xB400, 0x1E, 0x8D);
-    target_0200d730(temp_r4 + 0xB400, 0x2D, 0x8B);
-    target_0200d730(temp_r4 + 0xB400, 0x3C, 0x8D);
-    target_0200d730(temp_r4 + 0xB400, 0x4B, 0x8B);
-    target_0200d730(temp_r4 + 0xB400, 0x5A, 0x8D);
+    UpdateAnimationTimer((struct Data_UpdateAnimationTimer_arg0 *) (temp_r4 + 0xB400));
+    StartAnimationSimple(temp_r4 + 0xB400, 0, 0x8B);
+    StartAnimationSimple(temp_r4 + 0xB400, 0x1E, 0x8D);
+    StartAnimationSimple(temp_r4 + 0xB400, 0x2D, 0x8B);
+    StartAnimationSimple(temp_r4 + 0xB400, 0x3C, 0x8D);
+    StartAnimationSimple(temp_r4 + 0xB400, 0x4B, 0x8B);
+    StartAnimationSimple(temp_r4 + 0xB400, 0x5A, 0x8D);
     {
         struct Point { s32 x, y; } point;
         point.x = M2C_FIELD(&target_021ef7c0, u32 *, 0x390);

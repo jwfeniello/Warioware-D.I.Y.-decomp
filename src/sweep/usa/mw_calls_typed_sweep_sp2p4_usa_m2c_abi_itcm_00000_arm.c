@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadCanvasCharFileWithFormat itcm_01ff8540_usa_m2c_abi_sweep_sp2p4_natural
+#define LoadCanvasCharFile itcm_01ff863c_usa_m2c_abi_sweep_sp2p4_natural
+#define FreeHeapLocked target_0200274c
+#define RegisterGraphicsResourceData target_02095860
+#define LoadFile target_02001304
+#define AllocWithFlags target_02002730
+#define InitCanvasSurface target_01ff82f0
+#define CopyClampedBufferRange target_01ff8488
+#define FindBlockCHARAndInit target_020884bc
+#define FindBlockCHARAndInitAlt target_02088508
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,32 +42,32 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0200274c();
-M2C_UNK target_020884bc();
-M2C_UNK target_02088508();
-M2C_UNK target_02095860();
-u32 * target_02001304();
-u32 * target_02002730();
-void target_01ff82f0();
-void target_01ff8488();
+M2C_UNK FreeHeapLocked();
+M2C_UNK FindBlockCHARAndInit();
+M2C_UNK FindBlockCHARAndInitAlt();
+M2C_UNK RegisterGraphicsResourceData();
+u32 * LoadFile();
+u32 * AllocWithFlags();
+void InitCanvasSurface();
+void CopyClampedBufferRange();
 
-s32 itcm_01ff8540_usa_m2c_abi_sweep_sp2p4_natural(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
+s32 LoadCanvasCharFileWithFormat(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     void *sp4;
     s32 temp_r0_2;
     u32 *temp_r0;
     u32 *var_r4;
 
     sp4 = NULL;
-    var_r4 = target_02001304(arg1, 0);
+    var_r4 = LoadFile(arg1, 0);
     if (arg3 != 0) {
-        temp_r0 = target_02002730((u32) *var_r4 >> 8, 0);
-        target_02095860(var_r4, temp_r0);
+        temp_r0 = AllocWithFlags((u32) *var_r4 >> 8, 0);
+        RegisterGraphicsResourceData(var_r4, temp_r0);
         if (var_r4 != NULL) {
-            target_0200274c(var_r4);
+            FreeHeapLocked(var_r4);
         }
         var_r4 = temp_r0;
     }
-    target_02088508(var_r4, &sp4);
+    FindBlockCHARAndInitAlt(var_r4, &sp4);
     temp_r0_2 = M2C_FIELD(sp4, s32 *, 4);
     switch (temp_r0_2) {
     case 4:
@@ -66,38 +78,38 @@ s32 itcm_01ff8540_usa_m2c_abi_sweep_sp2p4_natural(void *arg0, M2C_UNK arg1, s32 
         break;
     }
     if (M2C_FIELD(arg0, s32 *, 4) == 0) {
-        target_01ff82f0(arg0, (s32) M2C_FIELD(sp4, u16 *, 2), (u32) M2C_FIELD(sp4, u16 *, 0));
+        InitCanvasSurface(arg0, (s32) M2C_FIELD(sp4, u16 *, 2), (u32) M2C_FIELD(sp4, u16 *, 0));
     }
-    target_01ff8488(arg0, arg2, M2C_FIELD(sp4, s32 *, 0x14), 0, M2C_FIELD(sp4, s32 *, 0x10));
+    CopyClampedBufferRange(arg0, arg2, M2C_FIELD(sp4, s32 *, 0x14), 0, M2C_FIELD(sp4, s32 *, 0x10));
     if (var_r4 != NULL) {
-        target_0200274c(var_r4);
+        FreeHeapLocked(var_r4);
     }
     return M2C_FIELD(sp4, s32 *, 0x10);
 }
 
-s32 itcm_01ff863c_usa_m2c_abi_sweep_sp2p4_natural(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
+s32 LoadCanvasCharFile(void *arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     void *sp4;
     u32 *temp_r0;
     u32 *var_r4;
 
     sp4 = NULL;
-    var_r4 = target_02001304(arg1, 0);
+    var_r4 = LoadFile(arg1, 0);
     if (arg3 != 0) {
-        temp_r0 = target_02002730((u32) *var_r4 >> 8, 0);
-        target_02095860(var_r4, temp_r0);
+        temp_r0 = AllocWithFlags((u32) *var_r4 >> 8, 0);
+        RegisterGraphicsResourceData(var_r4, temp_r0);
         if (var_r4 != NULL) {
-            target_0200274c(var_r4);
+            FreeHeapLocked(var_r4);
         }
         var_r4 = temp_r0;
     }
-    target_020884bc(var_r4, &sp4);
+    FindBlockCHARAndInit(var_r4, &sp4);
     M2C_FIELD(arg0, s16 *, 0x14) = 0;
     if (M2C_FIELD(arg0, s32 *, 4) == 0) {
-        target_01ff82f0(arg0, 0x20, (u32) (M2C_FIELD(sp4, s32 *, 0x10) + 0x3FF) >> 0xA);
+        InitCanvasSurface(arg0, 0x20, (u32) (M2C_FIELD(sp4, s32 *, 0x10) + 0x3FF) >> 0xA);
     }
-    target_01ff8488(arg0, arg2, M2C_FIELD(sp4, s32 *, 0x14), 0, M2C_FIELD(sp4, s32 *, 0x10));
+    CopyClampedBufferRange(arg0, arg2, M2C_FIELD(sp4, s32 *, 0x14), 0, M2C_FIELD(sp4, s32 *, 0x10));
     if (var_r4 != NULL) {
-        target_0200274c(var_r4);
+        FreeHeapLocked(var_r4);
     }
     return M2C_FIELD(sp4, s32 *, 0x10);
 }

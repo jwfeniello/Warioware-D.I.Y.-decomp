@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FillWords_02095524 target_02095524
+#define Fill16 target_020954c8
+#define MemFill32_0209561c target_0209561c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -27,9 +32,9 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 s32 target_02216e1c(s32);
 void * target_02221b20(void);
-void target_020954c8(s16, M2C_UNK *, s32);
-void target_02095524(s32, void *, s32);
-void target_0209561c(u32, s32, u32);
+void Fill16(s16, M2C_UNK *, s32);
+void FillWords_02095524(s32, void *, s32);
+void MemFill32_0209561c(u32, s32, u32);
 void target_02217b2c(void);
 void target_02221b30(s32);
 
@@ -71,7 +76,7 @@ void ov030_0221c7b4_usa_m2c_consensus_sweep_sp2p4_natural(s32 arg0) {
     temp_r0_4 = target_02221b20();
     M2C_FIELD(temp_r0_4, s32 *, 0x1F0) = 0;
     M2C_FIELD(temp_r0_4, s32 *, 0x1F4) = 0;
-    target_02095524(0, target_02221b20() + 0x3CC, 0x98);
+    FillWords_02095524(0, target_02221b20() + 0x3CC, 0x98);
     if (arg0 == 2) {
         temp_r4 = target_02221b20();
         M2C_FIELD(temp_r4, u8 *, 0x14) = (u8) M2C_FIELD(target_02221b20(), u8 *, 0xD);
@@ -106,14 +111,14 @@ void ov030_0221c7b4_usa_m2c_consensus_sweep_sp2p4_natural(s32 arg0) {
     M2C_FIELD(target_02221b20(), s32 *, 0x208) = 0;
     M2C_FIELD(target_02221b20(), s32 *, 0x2F0) = 0;
     target_02217b2c();
-    target_02095524(0, target_02221b20() + 0x24, 0x80);
-    target_020954c8(0, target_02221b20() + 0xA4, 0x40);
-    target_02095524(0, target_02221b20() + 0xF4, 0x80);
-    target_02095524(0, target_02221b20() + 0x194, 0xC);
-    target_02095524(0, target_02221b20() + 0x210, 0x80);
-    target_020954c8(0, target_02221b20() + 0x290, 0x40);
-    target_0209561c(target_02221b20() + 0x2D0, 0, 0x20U);
-    target_02095524(0, target_02221b20() + 0x348, 0x84);
+    FillWords_02095524(0, target_02221b20() + 0x24, 0x80);
+    Fill16(0, target_02221b20() + 0xA4, 0x40);
+    FillWords_02095524(0, target_02221b20() + 0xF4, 0x80);
+    FillWords_02095524(0, target_02221b20() + 0x194, 0xC);
+    FillWords_02095524(0, target_02221b20() + 0x210, 0x80);
+    Fill16(0, target_02221b20() + 0x290, 0x40);
+    MemFill32_0209561c(target_02221b20() + 0x2D0, 0, 0x20U);
+    FillWords_02095524(0, target_02221b20() + 0x348, 0x84);
     if (arg0 == 1) {
         if (M2C_FIELD(target_02221b20(), u8 *, 0x15) == 0) {
             target_02221b30(3);

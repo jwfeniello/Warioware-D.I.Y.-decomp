@@ -1,4 +1,23 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetMessageString target_0200c3cc
+#define HasExtendedRuleTime target_02030de4
+#define ConfigurePromptWindow_02038514 target_02038514
+#define SetControlVisibility target_0200ea20
+#define ShowCreationModePanel target_021e3f2c
+#define FillTilemapRange target_02008e20
+#define SizePromptToText target_020388fc
+#define GetObjectTotalCapacity target_02031188
+#define GetFreeObjectTileCount target_0203135c
+#define GetObjectAnimationCapacity target_02031200
+#define PlaySoundEffect target_02005ba4
+#define ShowSelectionPromptMessage target_02038ab8
+#define ActivateButtonAndPlaySound target_02037bd4
+#define RestartControlAnimation target_0200f274
+#define DrawEditorPromptBackground target_02038ca0
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SetAnimationActive target_0200ee2c
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;extern "C"{extern MemberCallbackRecord target_021ecd00[],target_020bfc00;extern u8 *target_021cb850,target_021cad24[],target_021b5d24[],target_021a2760[],target_021a0ad0[];extern int target_021a2ca8,target_021a2c98;int target_02031188(u8*,int),target_0203135c(u8*),target_02031200(u8*,int,int),target_0200c3cc(u8*,int),target_02030de4(u8*);void target_02005ba4(u8*,int),target_02038ab8(u8*,int,u8*,int),target_02038514(u8*,MemberCallbackRecord,MemberCallbackRecord),target_02037bd4(u8*,int,int,int,int),target_0200f274(u8*,int),target_02038ca0(u8*,u8*,int),target_0200ea20(u8*,int),target_0200f084(u8*,int,int,int,int),target_0200ee2c(u8*,int),target_021e3f2c(u8*),target_02008e20(u8*,int),target_020388fc(u8*,u8*,int,int,int,int,int,int);}
+typedef unsigned char u8;extern "C"{extern MemberCallbackRecord target_021ecd00[],target_020bfc00;extern u8 *target_021cb850,target_021cad24[],target_021b5d24[],target_021a2760[],target_021a0ad0[];extern int target_021a2ca8,target_021a2c98;int GetObjectTotalCapacity(u8*,int),GetFreeObjectTileCount(u8*),GetObjectAnimationCapacity(u8*,int,int),GetMessageString(u8*,int),HasExtendedRuleTime(u8*);void PlaySoundEffect(u8*,int),ShowSelectionPromptMessage(u8*,int,u8*,int),ConfigurePromptWindow_02038514(u8*,MemberCallbackRecord,MemberCallbackRecord),ActivateButtonAndPlaySound(u8*,int,int,int,int),RestartControlAnimation(u8*,int),DrawEditorPromptBackground(u8*,u8*,int),SetControlVisibility(u8*,int),MoveWidgetToAbsolutePositionAlt(u8*,int,int,int,int),SetAnimationActive(u8*,int),ShowCreationModePanel(u8*),FillTilemapRange(u8*,int),SizePromptToText(u8*,u8*,int,int,int,int,int,int);}
 
-extern "C" void ov012_021e43a8_usa_ConfirmSelectedCreationMode_v6(u8* scene){u8** owner=&target_021cb850;u8* save=(*owner);scene[88]&=~128;u8* details=save+0xdb89;if(*(int*)(scene+0x1e824)!=0||!details[0xa7c]||!target_02030de4(save))target_021e3f2c(scene);else{target_0200ea20(scene+0x182ec,0);target_02008e20(target_021a0ad0,0);target_020388fc(scene,scene+0x27e4,target_0200c3cc(target_021a2760,0xa0006),0x260,0,11,12,20);MemberCallbackRecord cb=target_021ecd00[118];cb.encodedThisAdjustment-=112;target_02038514(scene,cb,target_020bfc00);}(*owner)[0xe605]=*(int*)(scene+0x1e824);}
+extern "C" void ov012_021e43a8_usa_ConfirmSelectedCreationMode_v6(u8* scene){u8** owner=&target_021cb850;u8* save=(*owner);scene[88]&=~128;u8* details=save+0xdb89;if(*(int*)(scene+0x1e824)!=0||!details[0xa7c]||!HasExtendedRuleTime(save))ShowCreationModePanel(scene);else{SetControlVisibility(scene+0x182ec,0);FillTilemapRange(target_021a0ad0,0);SizePromptToText(scene,scene+0x27e4,GetMessageString(target_021a2760,0xa0006),0x260,0,11,12,20);MemberCallbackRecord cb=target_021ecd00[118];cb.encodedThisAdjustment-=112;ConfigurePromptWindow_02038514(scene,cb,target_020bfc00);}(*owner)[0xe605]=*(int*)(scene+0x1e824);}

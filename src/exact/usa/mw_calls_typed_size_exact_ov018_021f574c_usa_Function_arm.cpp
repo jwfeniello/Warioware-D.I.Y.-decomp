@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateScrollingScoreNotes ov018_021f574c_usa_Function
+#define _s32_div_f target_020b3f68
+#define IsArrangementMode1 target_021f7940
+#define SetControlVisibility target_0200ea20
+#define SetSpriteAnimationIndex target_0200aa2c
+#define UpdateTrackPlayMarker target_021f706c
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -6,11 +14,11 @@ typedef int s32;
 
 struct Big;
 extern "C" {
-int target_020b3f68(int, int);
-int target_021f7940(Big *);
-void target_0200aa2c(void *, int);
-void target_0200ea20(void *, int);
-void target_021f706c(Big *, int, int, int);
+int _s32_div_f(int, int);
+int IsArrangementMode1(Big *);
+void SetSpriteAnimationIndex(void *, int);
+void SetControlVisibility(void *, int);
+void UpdateTrackPlayMarker(Big *, int, int, int);
 extern u8 *target_021a2c1c;
 extern u8 target_020c94f4[];
 extern const s16 target_021fef92[];
@@ -57,7 +65,7 @@ struct Big {
 
 #define WRAP_NEXT(v)                                                           \
   do {                                                                         \
-    if (target_021f7940(S)) {                                                  \
+    if (IsArrangementMode1(S)) {                                                  \
       if (v > total && v >= target_021a2c1c[2])                                \
         v = 0;                                                                 \
     } else if (v >= target_021a2c1c[6]) {                                      \
@@ -65,16 +73,16 @@ struct Big {
     }                                                                          \
   } while (0)
 
-extern "C" void ov018_021f574c_usa_Function(Big *S) {
+extern "C" void UpdateScrollingScoreNotes(Big *S) {
   int pos = S->pos;
-  int page = target_020b3f68(pos, 0xf0000);
-  int total = target_020b3f68(S->length, 0xf0000);
+  int page = _s32_div_f(pos, 0xf0000);
+  int total = _s32_div_f(S->length, 0xf0000);
   int next = page + 1;
   WRAP_NEXT(next);
   int next2 = next + 1;
   WRAP_NEXT(next2);
   int prev = page - 1;
-  if (target_021f7940(S)) {
+  if (IsArrangementMode1(S)) {
     if (prev < 0)
       prev = target_021a2c1c[2] - 1;
     if (prev <= 0)
@@ -83,7 +91,7 @@ extern "C" void ov018_021f574c_usa_Function(Big *S) {
     if (prev < 0)
       prev = target_021a2c1c[6] - 1;
   }
-  int frac = target_020b3f68((pos - page * 0xf0000) * 0xc0, 0xf0000);
+  int frac = _s32_div_f((pos - page * 0xf0000) * 0xc0, 0xf0000);
   int scroll = S->scroll;
   I32(target_020c94f4, 0x1f4) = frac - scroll;
   S->page = page;
@@ -116,7 +124,7 @@ extern "C" void ov018_021f574c_usa_Function(Big *S) {
       idx = j * 11 + i;
       int col = i + base;
       int limit = target_021a2c1c[2];
-      if (target_021f7940(S)) {
+      if (IsArrangementMode1(S)) {
         if (total + 1 > limit)
           limit = total + 1;
       } else {
@@ -133,12 +141,12 @@ extern "C" void ov018_021f574c_usa_Function(Big *S) {
       if (bits) {
         o = idx * 0x170;
         w = (Entry *)((u8 *)S->e + o);
-        target_0200aa2c((u8 *)w + 0xc8, (s16)(bits + target_021fef9c[j]));
-        target_0200ea20(w, 1);
+        SetSpriteAnimationIndex((u8 *)w + 0xc8, (s16)(bits + target_021fef9c[j]));
+        SetControlVisibility(w, 1);
       } else {
         o = idx * 0x170;
         w = (Entry *)((u8 *)S->e + o);
-        target_0200ea20(w, 0);
+        SetControlVisibility(w, 0);
       }
       *(s16 *)((u8 *)S + o + 0x13218) = (s16)rowY;
       *(s16 *)((u8 *)S + o + 0x1321a) = j * 0x14 + 0x46;
@@ -165,5 +173,5 @@ extern "C" void ov018_021f574c_usa_Function(Big *S) {
       any = 1;
   }
   for (int k = 0; k < 5; k++)
-    target_021f706c(S, k, mk.m[k], any);
+    UpdateTrackPlayMarker(S, k, mk.m[k], any);
 }

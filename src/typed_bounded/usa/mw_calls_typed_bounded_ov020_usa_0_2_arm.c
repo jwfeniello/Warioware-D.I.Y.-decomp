@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsSpecialRoundMode ov020_021e4d1c_usa_typed_bounded
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -48,7 +51,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern u8 target_021a2c38[];
 extern u8 target_021a2c80[];
 
-int  ov020_021e4d1c_usa_typed_bounded()
+int  IsSpecialRoundMode()
 {
   int result; 
 

@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StampCanvasBrushLine main_02013704_usa_entries
+#define StampCanvasBrush target_02012e3c_a4
+/* NAMES END */
 struct LineStepper {
     unsigned char unknown_00[0x2c];
     int x;
@@ -11,16 +15,16 @@ struct LineStepper {
     int step_y;
 };
 
-extern void target_02012e3c_a4(void *, int, int, int);
+extern void StampCanvasBrush(void *, int, int, int);
 
 /* Advance at most two points along the line. */
-int main_02013704_usa_entries(struct LineStepper *line)
+int StampCanvasBrushLine(struct LineStepper *line)
 {
     int i;
 
     if (line->delta_x > line->delta_y) {
         for (i = 0; i < 2; ++i) {
-            target_02012e3c_a4(line, line->x, line->y, 0);
+            StampCanvasBrush(line, line->x, line->y, 0);
             line->error -= line->delta_y;
             if (line->error < 0) {
                 line->error += line->delta_x;
@@ -33,7 +37,7 @@ int main_02013704_usa_entries(struct LineStepper *line)
         }
     } else {
         for (i = 0; i < 2; ++i) {
-            target_02012e3c_a4(line, line->x, line->y, 0);
+            StampCanvasBrush(line, line->x, line->y, 0);
             line->error -= line->delta_x;
             if (line->error < 0) {
                 line->error += line->delta_y;

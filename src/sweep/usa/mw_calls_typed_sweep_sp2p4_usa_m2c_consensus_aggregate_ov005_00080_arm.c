@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearCallbackWhenPanelDone ov005_021e5530_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define HandleTransferPromptChoiceState target_021fe940
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,10 +42,10 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-s32 target_021fe940(void *, s32, s32, s32);
+s32 HandleTransferPromptChoiceState(void *, s32, s32, s32);
 
-void ov005_021e5530_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
-    if (target_021fe940(arg0, 0, 1, 1) == 0) {
+void ClearCallbackWhenPanelDone(void *arg0) {
+    if (HandleTransferPromptChoiceState(arg0, 0, 1, 1) == 0) {
         return;
     }
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);

@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartFadeSetCursorAndResetSound_021e161c ov013_021e161c_usa_point_sound
+#define SceneThunk_CallMember38Virtual08_021e3440 target_021e3440
+#define ResetMenuSoundState target_02005f8c
+#define ShowControlWithParams target_02012198
+#define ActivateButtonAndPlaySound target_02037bd4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,14 +39,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
-extern int target_020ca010,target_021e3440;
-extern int target_02005f8c(),target_02012198(),target_02037bd4();
+extern int target_020ca010,SceneThunk_CallMember38Virtual08_021e3440;
+extern int ResetMenuSoundState(),ShowControlWithParams(),ActivateButtonAndPlaySound();
 
-void ov013_021e161c_usa_point_sound(void *arg0,void *arg1) {
+void StartFadeSetCursorAndResetSound_021e161c(void *arg0,void *arg1) {
 struct Point { s32 x,y; } point;
-target_02012198((u8*)arg0+50832,2,16,1,1);
-point.x=M2C_FIELD(&target_021e3440,s32 *,160);
-point.y=M2C_FIELD(&target_021e3440,s32 *,164)-0x70;
+ShowControlWithParams((u8*)arg0+50832,2,16,1,1);
+point.x=M2C_FIELD(&SceneThunk_CallMember38Virtual08_021e3440,s32 *,160);
+point.y=M2C_FIELD(&SceneThunk_CallMember38Virtual08_021e3440,s32 *,164)-0x70;
 *(struct Point*)((u8*)arg0+51012)=point;
-target_02005f8c(&target_020ca010,16);
+ResetMenuSoundState(&target_020ca010,16);
 }

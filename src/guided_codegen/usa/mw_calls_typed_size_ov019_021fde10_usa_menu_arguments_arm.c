@@ -1,4 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenEditorListPanel ov019_021fde10_usa_menu_arguments
+#define SetAnimationActive target_0200ee2c
+#define GetMessageString target_0200c3cc
+#define DrawEditorPromptBackground target_02038ca0
+#define ShowSlidingEditorControl_022033b4 target_022033b4
+#define GetEditorToolbarOffset target_02203634
+#define IsSceneEnabled target_02039dbc
+#define SeekControlAnimationToEnd target_0200e360
+#define ApplySpriteIfEnabled target_02005b84
+#define SetAnimationCallback target_0200ee5c
+#define MoveControlToControl target_0200ef78
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define LoadEditorPanelTiles_Surface25A0 target_021f697c
+#define LoadEditorTimelineTilemapA_021f82e4 target_021f82e4
+#define RefreshEditorRecordButtons target_021fae68
+#define RefreshEditorListEntryButtons target_021fd060
+#define PositionEditorPanel_0220421c target_0220421c
+#define SetEditorInputMode1 target_022043bc
+#define SetEditorInputMode2 target_02204418
+#define CountActiveMicrogameObjects target_020313b4
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_021e389c target_021e389c
+#define SetControlVisibility target_0200ea20
+#define ConfigurePromptActions_02038290 target_02038290
+#define SizePromptToText target_020388fc
+#define NNS_SndPlayerSetVolume target_0208c368
+#define SetEditorPanelInputDisabled target_021e31d0
+#define ResetEditorPanelControlVisibility target_021fc9c0
+#define ShowSlidingEditorControl_022032e4 target_022032e4
+#define PositionEditorList target_02203818
+#define ActivateEditorPanel_02203ea0 target_02203ea0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +62,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200e360_arg0 {
+struct Data_SeekControlAnimationToEnd_arg0 {
     u8 padding_0[60];
     s16 field_3c;
     u8 padding_3e[2];
@@ -46,28 +79,28 @@ struct Data_func_0200e360_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[44];
     u8 field_2c;
 };
-struct Data_func_0200ee5c_arg0 {
+struct Data_SetAnimationCallback_arg0 {
     u8 padding_0[172];
     u32 field_ac;
     u32 field_b0;
     u32 field_b4;
     u32 field_b8;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_02038ca0_arg0 {
+struct Data_DrawEditorPromptBackground_arg0 {
     u8 padding_0[3248];
     u8 field_cb0;
 };
@@ -325,42 +358,42 @@ extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_0220b5e0;
 extern s32 target_021a2760;
-s16 target_02203634();
-s32 target_020313b4();
-s32 target_02039dbc();
+s16 GetEditorToolbarOffset();
+s32 CountActiveMicrogameObjects();
+s32 IsSceneEnabled();
 s32 target_021f1b0c();
-s8 * target_0200c3cc();
-u32 target_0200e360();
-u32 target_0202d690();
-u32 target_021e389c();
-void target_02005b84();
-void target_0200ea20();
-void target_0200ee2c();
-void target_0200ee5c();
-void target_0200ef78();
-void target_0200f084();
-void target_02038290();
-void target_020388fc();
-void target_02038ca0();
-void target_0208c368();
-void target_021e31d0();
+s8 * GetMessageString();
+u32 SeekControlAnimationToEnd();
+u32 ReadRuleBits();
+u32 ClampUnsigned_021e389c();
+void ApplySpriteIfEnabled();
+void SetControlVisibility();
+void SetAnimationActive();
+void SetAnimationCallback();
+void MoveControlToControl();
+void MoveWidgetToAbsolutePositionAlt();
+void ConfigurePromptActions_02038290();
+void SizePromptToText();
+void DrawEditorPromptBackground();
+void NNS_SndPlayerSetVolume();
+void SetEditorPanelInputDisabled();
 void target_021f33e4();
-void target_021f697c();
-void target_021f82e4(void *);
-void target_021fae68();
+void LoadEditorPanelTiles_Surface25A0();
+void LoadEditorTimelineTilemapA_021f82e4(void *);
+void RefreshEditorRecordButtons();
 void target_021fbc8c();
-void target_021fc9c0();
-void target_021fd060();
+void ResetEditorPanelControlVisibility();
+void RefreshEditorListEntryButtons();
 void target_021fe774();
-void target_022032e4();
-void target_022033b4();
-void target_02203818();
-void target_02203ea0();
-void target_0220421c();
-void target_022043bc(void *);
-void target_02204418(void *);
+void ShowSlidingEditorControl_022032e4();
+void ShowSlidingEditorControl_022033b4();
+void PositionEditorList();
+void ActivateEditorPanel_02203ea0();
+void PositionEditorPanel_0220421c();
+void SetEditorInputMode1(void *);
+void SetEditorInputMode2(void *);
 
-void ov019_021fde10_usa_menu_arguments(struct Data_func_ov019_021fde10_arg0 *arg0, s32 arg1) {
+void OpenEditorListPanel(struct Data_func_ov019_021fde10_arg0 *arg0, s32 arg1) {
     u8 outgoing_0;
     s16 temp_r2;
     u32 temp_r0;
@@ -368,29 +401,29 @@ void ov019_021fde10_usa_menu_arguments(struct Data_func_ov019_021fde10_arg0 *arg
     u32 temp_r0_3;
 
     arg0->field_58 |= 0x80;
-    temp_r2 = target_02203634((struct Data_func_ov019_02203634_arg0 *) arg0);
+    temp_r2 = GetEditorToolbarOffset((struct Data_func_ov019_02203634_arg0 *) arg0);
     outgoing_0 = 4;
-    target_0200f084((struct Data_func_0200f084_arg0 *) (&arg0->padding_59[0x877] + 0xD000), 0x100, (s32) temp_r2, 8U, outgoing_0);
-    target_0200ee5c((struct Data_func_0200ee5c_arg0 *) (&arg0->padding_59[0x877] + 0xD000), 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    target_0220421c((struct Data_func_ov019_0220421c_arg0 *) arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    MoveWidgetToAbsolutePositionAlt((struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *) (&arg0->padding_59[0x877] + 0xD000), 0x100, (s32) temp_r2, 8U, outgoing_0);
+    SetAnimationCallback((struct Data_SetAnimationCallback_arg0 *) (&arg0->padding_59[0x877] + 0xD000), 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    PositionEditorPanel_0220421c((struct Data_func_ov019_0220421c_arg0 *) arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
     temp_r0 = arg0->field_2b730;
     switch (temp_r0) {
     case 0xD:
-        target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, &arg0->padding_59[0xCF] + 0x2400, (s32) target_0200c3cc(&target_021a2760, 0x14008C));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, &arg0->padding_59[0xCF] + 0x2400, (s32) GetMessageString(&target_021a2760, 0x14008C));
         break;
     case 0x41:
-        target_02038ca0((struct Data_func_02038ca0_arg0 *) arg0, &arg0->padding_59[0xCF] + 0x2400, (s32) target_0200c3cc(&target_021a2760, 0x14008D));
+        DrawEditorPromptBackground((struct Data_DrawEditorPromptBackground_arg0 *) arg0, &arg0->padding_59[0xCF] + 0x2400, (s32) GetMessageString(&target_021a2760, 0x14008D));
         break;
     }
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x14F] + 0x2C00), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x2BF] + 0x2C00), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x35F] + 0x3400), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x23F] + 0x3800), 1);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->field_58 + 0x4000), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x16F] + 0x4000), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x2DF] + 0x4000), 0);
-    target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_59[0x4F] + 0x4400), 0);
-    target_0200e360((struct Data_func_0200e360_arg0 *) (&arg0->field_58 + 0x4000));
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x14F] + 0x2C00), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x2BF] + 0x2C00), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x35F] + 0x3400), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x23F] + 0x3800), 1);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->field_58 + 0x4000), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x16F] + 0x4000), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x2DF] + 0x4000), 0);
+    SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_59[0x4F] + 0x4400), 0);
+    SeekControlAnimationToEnd((struct Data_SeekControlAnimationToEnd_arg0 *) (&arg0->field_58 + 0x4000));
     temp_r0_2 = arg0->field_2b730;
     switch (temp_r0_2) {
     case 0xD:
@@ -400,34 +433,34 @@ void ov019_021fde10_usa_menu_arguments(struct Data_func_ov019_021fde10_arg0 *arg
         target_021f33e4((struct Data_func_ov019_021f33e4_arg0 *) arg0, 0, 0x11, 1);
         break;
     }
-    target_021f82e4(arg0);
+    LoadEditorTimelineTilemapA_021f82e4(arg0);
     arg0->field_2b858 = arg0->field_2b850;
     arg0->field_2b85c = arg0->field_2b850;
     outgoing_0 = 0x11;
-    target_021f697c((struct Data_func_ov019_021f697c_arg0 *) arg0, 0x17, 1, (s32) arg0->field_2b858, (s32) outgoing_0);
+    LoadEditorPanelTiles_Surface25A0((struct Data_func_ov019_021f697c_arg0 *) arg0, 0x17, 1, (s32) arg0->field_2b858, (s32) outgoing_0);
     if (arg1 != 0) {
-        target_022043bc(arg0);
-        target_022033b4((struct Data_func_ov019_022033b4_arg0 *) arg0, (struct Data_func_ov019_022033b4_arg1 *) (&arg0->padding_0[0x38] + 0x15400), arg1, 1);
+        SetEditorInputMode1(arg0);
+        ShowSlidingEditorControl_022033b4((struct Data_func_ov019_022033b4_arg0 *) arg0, (struct Data_func_ov019_022033b4_arg1 *) (&arg0->padding_0[0x38] + 0x15400), arg1, 1);
     } else {
-        target_02204418(arg0);
-        target_022033b4((struct Data_func_ov019_022033b4_arg0 *) arg0, (struct Data_func_ov019_022033b4_arg1 *) (&arg0->padding_0[0x38] + 0x15400), arg1, 0);
+        SetEditorInputMode2(arg0);
+        ShowSlidingEditorControl_022033b4((struct Data_func_ov019_022033b4_arg0 *) arg0, (struct Data_func_ov019_022033b4_arg1 *) (&arg0->padding_0[0x38] + 0x15400), arg1, 0);
     }
     target_021fbc8c((struct Data_func_ov019_021fbc8c_arg0 *) arg0, 0, 0);
     temp_r0_3 = arg0->field_2b730;
     switch (temp_r0_3) {
     case 0xD:
-        target_021fae68((struct Data_func_ov019_021fae68_arg0 *) arg0);
+        RefreshEditorRecordButtons((struct Data_func_ov019_021fae68_arg0 *) arg0);
         break;
     case 0x41:
-        target_021fd060((struct Data_func_ov019_021fd060_arg0 *) arg0);
+        RefreshEditorListEntryButtons((struct Data_func_ov019_021fd060_arg0 *) arg0);
         break;
     }
-    target_0200ef78(&arg0->padding_59[0x5F7] + 0x16000, (void *) ((arg0->field_2b808 * 0x170) + (s32) (&arg0->padding_59[0x4B7] + 0x15000)));
+    MoveControlToControl(&arg0->padding_59[0x5F7] + 0x16000, (void *) ((arg0->field_2b808 * 0x170) + (s32) (&arg0->padding_59[0x4B7] + 0x15000)));
     if (arg0->field_2b730 != 0xD) {
         return;
     }
-    if (target_02039dbc() == 0) {
+    if (IsSceneEnabled() == 0) {
         return;
     }
-    target_02005b84(&arg0->padding_59[0x18F] + 0x2800, 0x16B);
+    ApplySpriteIfEnabled(&arg0->padding_59[0x18F] + 0x2800, 0x16B);
 }

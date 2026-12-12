@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructSceneTextWidget main_02045d24_usa_ast
+#define ConstructWidget_0200dc94 target_0200dc94
+#define SetControlVisibility target_0200ea20
+#define ClearTextRowBuffer target_0204645c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,12 +35,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_02045d24_arg0 {
+struct Data_ConstructSceneTextWidget_arg0 {
     u32 field_0;
     u8 padding_4[28];
     u8 field_20;
@@ -49,20 +55,20 @@ struct Data_func_02045d24_arg0 {
     u8 padding_d2[2];
     u32 field_d4;
 };
-struct Data_func_0204645c_arg0 {
+struct Data_ClearTextRowBuffer_arg0 {
     u8 padding_0[203];
     u8 field_cb;
 };
-M2C_UNK ** target_0200dc94(void);
+M2C_UNK ** ConstructWidget_0200dc94(void);
 extern M2C_UNK target_020c2244;
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0204645c(struct Data_func_0204645c_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void ClearTextRowBuffer(struct Data_ClearTextRowBuffer_arg0 *);
 
 
-void *main_02045d24_usa_ast(struct Data_func_02045d24_arg0 *arg0)
+void *ConstructSceneTextWidget(struct Data_ConstructSceneTextWidget_arg0 *arg0)
 {
   u16 temp_ip;
-  target_0200dc94();
+  ConstructWidget_0200dc94();
   arg0->field_0 = (u32) (&target_020c2244);
   arg0->field_c9 = 0;
   arg0->field_ca = 4;
@@ -74,9 +80,9 @@ void *main_02045d24_usa_ast(struct Data_func_02045d24_arg0 *arg0)
   arg0->field_d4 = 0;
   arg0->field_ce = 0;
   arg0->field_d0 = 4;
-  target_0200ea20((struct Data_func_0200ea20_arg0 *) arg0, 0);
+  SetControlVisibility((struct Data_SetControlVisibility_arg0 *) arg0, 0);
   arg0->field_20 |= 0x80;
-  target_0204645c((struct Data_func_0204645c_arg0 *) arg0);
+  ClearTextRowBuffer((struct Data_ClearTextRowBuffer_arg0 *) arg0);
   return arg0;
 }
 

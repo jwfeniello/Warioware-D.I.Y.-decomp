@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClampKeyboardValues main_0203d36c_usa_scoped_locals_v0
+#define ClampU8 target_0203d480
+#define ClampU32 target_0203d49c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,11 +35,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-void target_0203d480();
-void target_0203d49c();
+void ClampU8();
+void ClampU32();
 
 typedef struct { u8 low:4; u8 big:1; u8 hi:1; u8 rest:2; } Bits;
-void main_0203d36c_usa_scoped_locals_v0(void *arg0, void *arg1, s32 arg2) {
+void ClampKeyboardValues(void *arg0, void *arg1, s32 arg2) {
     u32 sp4;
     u32 sp0;
     s32 var_r0;
@@ -52,10 +57,10 @@ void main_0203d36c_usa_scoped_locals_v0(void *arg0, void *arg1, s32 arg2) {
         var_r0 = 0;
     }
     M2C_FIELD(arg0, u8 *, 0x172) = (u8) ((M2C_FIELD(arg0, u8 *, 0x172) & ~0x10) | ((u32) (var_r0 << 0x1F) >> 0x1B));
-    target_0203d49c(&sp4, 0U, 7U);
-    target_0203d480(arg0 + 0x170, 0U, 7U);
-    target_0203d49c(&sp0, 0U, 7U);
-    target_0203d480(arg0 + 0x171, 0U, 7U);
+    ClampU32(&sp4, 0U, 7U);
+    ClampU8(arg0 + 0x170, 0U, 7U);
+    ClampU32(&sp0, 0U, 7U);
+    ClampU8(arg0 + 0x171, 0U, 7U);
     if (((Bits *)((u8 *)arg0 + 0x172))->hi) {
         M2C_FIELD(arg0, s16 *, 0xC8) = 0x11A;
         return;

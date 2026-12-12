@@ -1,4 +1,49 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectSoundSlotPromptOption ov018_021f2a60_usa_object_fields
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define PlaySoundEffect target_02005ba4
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define AnimatePromptTextFromTable target_02037cf8
+#define SetSoundSlotParameter target_021f4ca0
+#define GetAbsoluteX target_0200eed4
+#define GetAbsoluteY target_0200eeec
+#define GetArrangementBarX target_021f44b0
+#define DynamicCast target_020b6384
+#define HasActiveSoundPattern target_021f7958
+#define GetMessageString target_0200c3cc
+#define GetTouchPosition target_020059b4
+#define SetAnimationIfChanged target_0200aa6c
+#define EnableButtonAndRefresh target_0200e47c
+#define SetAnimationActive target_0200ee2c
+#define SetControlPositionAndRefresh target_0200ef44
+#define RestartControlAnimation target_0200f274
+#define SetControlOffsetYAndRefresh target_0200f67c
+#define SetEntryAnimation target_02011960
+#define InitTempoTiming target_020346e8
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ConfigurePromptActions_02038290 target_02038290
+#define SizePromptToText target_020388fc
+#define SetPromptTextImmediate target_02039814
+#define HideElementAtD4C target_0203984c
+#define PositionSoundPatternCursor target_021f3460
+#define RefreshArrangementBarImages target_021f3560
+#define UpdatePlaybackTimeDigits target_021f374c
+#define UpdateSongLengthTimeDigits target_021f38f0
+#define SetArrangementStripSpritePosition target_021f4464
+#define UpdateSoundPatternHighlights target_021f4510
+#define SaveSongUndoSnapshot target_021f4584
+#define SaveSongUndoSnapshotFromSource target_021f46b4
+#define SetSoundSlotSelection target_021f4ce0
+#define DoNothing_021f5ba0 target_021f5ba0
+#define SelectSoundPattern target_021f6550
+#define SetSoundEditorMode target_021f66a4
+#define SelectArrangementSlot target_021f6df4
+#define BuildSoundPatternBeatMasks target_021f6f18
+#define CopySoundPattern target_021f719c
+#define MoveSongRecord target_021f7238
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -44,67 +89,67 @@ extern s32 target_021a2760;
 extern s32 target_021a2c0c;
 extern u32 target_021a2bfc;
 extern u8 target_021a2b75;
-s16 target_0200eed4(void *);
-s16 target_0200eeec(void *);
-s16 target_021f44b0(void *);
-s32 target_020b6384(s32 *, M2C_UNK *, M2C_UNK *, s32);
-s32 target_021f7958(void *);
-s8 * target_0200c3cc(M2C_UNK *, s32);
-u16 * target_020059b4(void *);
-void target_02005ba4(void *, s32);
-void target_0200aa2c(void *, s16);
-void target_0200aa6c(void *, s32);
-void target_0200e47c(void *);
-void target_0200ea20(void *, s32);
-void target_0200ee2c(void *, s32);
-void target_0200ef44(void *, s16, s16);
-void target_0200f084(void *, s16, s32, u16, u8);
-void target_0200f274(void *, u16);
-void target_0200f67c(void *, s32);
-void target_02011960(void *, s32, s32);
-void target_020346e8(void *, s32);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_02037cf8(void *, void *, s32, s32);
-void target_02038290(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void target_020388fc(void *, void *, s32, s32, u8, s16, s16, s32);
-void target_02039814(void *, s32);
-void target_0203984c(void *);
-void target_021f3460(void *, s32);
-void target_021f3560(void *);
-void target_021f374c(void *);
-void target_021f38f0(void *);
-void target_021f4464(void *, s32, s16, s16);
-void target_021f4510(void *);
-void target_021f4584(void *);
-void target_021f46b4(void *);
-void target_021f4ca0(s32, u8, u8);
-void target_021f4ce0(s32, s8);
-void target_021f5ba0(void);
-void target_021f6550(void *, u32);
-void target_021f66a4(void *, u32);
-void target_021f6df4(void *, u32, s32);
-void target_021f6f18(void *);
-void target_021f719c(void *, M2C_UNK *);
-void target_021f7238(void *, s32, s32);
+s16 GetAbsoluteX(void *);
+s16 GetAbsoluteY(void *);
+s16 GetArrangementBarX(void *);
+s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+s32 HasActiveSoundPattern(void *);
+s8 * GetMessageString(M2C_UNK *, s32);
+u16 * GetTouchPosition(void *);
+void PlaySoundEffect(void *, s32);
+void SetSpriteAnimationIndex(void *, s16);
+void SetAnimationIfChanged(void *, s32);
+void EnableButtonAndRefresh(void *);
+void SetControlVisibility(void *, s32);
+void SetAnimationActive(void *, s32);
+void SetControlPositionAndRefresh(void *, s16, s16);
+void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
+void RestartControlAnimation(void *, u16);
+void SetControlOffsetYAndRefresh(void *, s32);
+void SetEntryAnimation(void *, s32, s32);
+void InitTempoTiming(void *, s32);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void AnimatePromptTextFromTable(void *, void *, s32, s32);
+void ConfigurePromptActions_02038290(void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void SizePromptToText(void *, void *, s32, s32, u8, s16, s16, s32);
+void SetPromptTextImmediate(void *, s32);
+void HideElementAtD4C(void *);
+void PositionSoundPatternCursor(void *, s32);
+void RefreshArrangementBarImages(void *);
+void UpdatePlaybackTimeDigits(void *);
+void UpdateSongLengthTimeDigits(void *);
+void SetArrangementStripSpritePosition(void *, s32, s16, s16);
+void UpdateSoundPatternHighlights(void *);
+void SaveSongUndoSnapshot(void *);
+void SaveSongUndoSnapshotFromSource(void *);
+void SetSoundSlotParameter(s32, u8, u8);
+void SetSoundSlotSelection(s32, s8);
+void DoNothing_021f5ba0(void);
+void SelectSoundPattern(void *, u32);
+void SetSoundEditorMode(void *, u32);
+void SelectArrangementSlot(void *, u32, s32);
+void BuildSoundPatternBeatMasks(void *);
+void CopySoundPattern(void *, M2C_UNK *);
+void MoveSongRecord(void *, s32, s32);
 
-void ov018_021f2a60_usa_object_fields(void *arg0, void *arg1) {
+void SelectSoundSlotPromptOption(void *arg0, void *arg1) {
     s32 temp_r0;
     u8 temp_r6;
 
     temp_r6 = M2C_FIELD(arg1, u8 *, 0xBC);
     if (M2C_FIELD(arg0, s32 *, 0x209F8) != temp_r6) {
-        target_02037cf8(arg0, arg1, 0, 0);
+        AnimatePromptTextFromTable(arg0, arg1, 0, 0);
         M2C_FIELD(arg0, s32 *, 0x209F8) = (s32) temp_r6;
-        target_0200f084(arg0 + 0x1ABDC, M2C_FIELD(arg1, s16 *, 0x14), (s32) M2C_FIELD(arg1, s16 *, 0x16), 8U, 4U);
-        target_0200aa2c(arg0 + 0x1AE14, (s16) (M2C_FIELD(arg0, s32 *, 0x209F8) + 0x6A));
+        MoveWidgetToAbsolutePositionAlt(arg0 + 0x1ABDC, M2C_FIELD(arg1, s16 *, 0x14), (s32) M2C_FIELD(arg1, s16 *, 0x16), 8U, 4U);
+        SetSpriteAnimationIndex(arg0 + 0x1AE14, (s16) (M2C_FIELD(arg0, s32 *, 0x209F8) + 0x6A));
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x209F8);
         if (temp_r0 != 0) {
-            target_0200aa2c(arg0 + 0x1AF84, (s16) (temp_r0 + 0x6E));
-            target_0200ea20(arg0 + 0x1AEBC, 1);
+            SetSpriteAnimationIndex(arg0 + 0x1AF84, (s16) (temp_r0 + 0x6E));
+            SetControlVisibility(arg0 + 0x1AEBC, 1);
         } else {
-            target_0200ea20(arg0 + 0x1AEBC, 0);
+            SetControlVisibility(arg0 + 0x1AEBC, 0);
         }
-{u8 *base=(u8*)arg0 + 0x20000;u32 x=*(s32 *)(base+(2540));u32 y=*(s32 *)(base+(2552));target_021f4ca0((s32)arg0,x,y);}
-        target_02005ba4(arg0 + 0x25A0, 0xE);
+{u8 *base=(u8*)arg0 + 0x20000;u32 x=*(s32 *)(base+(2540));u32 y=*(s32 *)(base+(2552));SetSoundSlotParameter((s32)arg0,x,y);}
+        PlaySoundEffect(arg0 + 0x25A0, 0xE);
     }
 }

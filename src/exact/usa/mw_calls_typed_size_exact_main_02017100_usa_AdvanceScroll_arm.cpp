@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceScroll main_02017100_usa_AdvanceScroll
+#define ResetScrollState target_02017330
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -6,15 +10,15 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 
-extern "C" void target_02017330(u8 *self);
+extern "C" void ResetScrollState(u8 *self);
 extern "C" u8 target_020c94f4[];
 
 #define REG(off) (*(s32 *)(target_020c94f4 + (off)))
 
-extern "C" void main_02017100_usa_AdvanceScroll(u8 *self, s32 steps) {
+extern "C" void AdvanceScroll(u8 *self, s32 steps) {
     if (self[0x50] == 0 && self[0x51] != 0 && *(u32 *)(self + 0x44) != 0) {
         *(u32 *)(self + 0x40) = *(u32 *)(self + 0x44);
-        target_02017330(self);
+        ResetScrollState(self);
         self[0x50] = 1;
     }
     s32 pos = (*(s32 *)(self + 0x30) + *(s32 *)(self + 0x3c) * steps) & 0x1fffff;

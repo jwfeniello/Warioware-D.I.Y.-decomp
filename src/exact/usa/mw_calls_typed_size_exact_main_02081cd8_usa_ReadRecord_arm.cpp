@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadRecord main_02081cd8_usa_ReadRecord
+#define ProcessRecord target_02081a58
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -11,10 +15,10 @@ extern "C" void target_0207e3b4(int, u8 *);
 extern "C" int target_020819c0(u8 *, u32, u8 *);
 extern "C" void target_02080c30(u8 *, u8 *);
 extern "C" void target_02081a2c(u8 *, u8 *, u32);
-extern "C" void target_02081a58(u8 *, u8 *);
+extern "C" void ProcessRecord(u8 *, u8 *);
 
 #pragma optimize_for_size off
-extern "C" u32 main_02081cd8_usa_ReadRecord(u8 *conn)
+extern "C" u32 ReadRecord(u8 *conn)
 {
     u8 *self = *(u8 **)(conn + 0xc);
     u32 n;
@@ -62,7 +66,7 @@ extern "C" u32 main_02081cd8_usa_ReadRecord(u8 *conn)
             self[0x455] = 9;
             return 9;
         }
-        target_02081a58(self, buf);
+        ProcessRecord(self, buf);
     }
     return self[0x455];
 }

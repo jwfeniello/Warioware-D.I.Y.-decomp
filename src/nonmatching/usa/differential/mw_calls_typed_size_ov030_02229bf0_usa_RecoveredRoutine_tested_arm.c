@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RecoveredRoutine_02229bf0 ov030_02229bf0_usa_RecoveredRoutine
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -79,7 +82,7 @@ extern void target_02242718_a3(s32, s32, void *);
 extern void target_02244c28_a2(s32, void *);
 
 
-void ov030_02229bf0_usa_RecoveredRoutine(int arg0)
+void RecoveredRoutine_02229bf0(int arg0)
 
 {
   byte bVar1;

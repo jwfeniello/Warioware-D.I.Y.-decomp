@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferPanelSlide ov005_021fb390_usa_Function
+#define ClampS16_021fb690 target_021fb690
+#define IsTransferPanelTransitionComplete target_021fafc0
+#define RuntimeU32Div target_020b4174
+#define SetControlVisibility target_0200ea20
+#define PlaySoundEffectAlt target_02005bb0
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
@@ -7,11 +15,11 @@ typedef unsigned int u32;
 extern "C" u8 target_02203c80[];
 extern "C" u8 target_020c94f4[];
 
-extern "C" s32 target_021fafc0(void *p);
-extern "C" void target_021fb690(s16 *v, s32 lo, s32 hi);
-extern "C" s32 target_020b4174(s32 a, s32 b);
-extern "C" void target_0200ea20(void *p, s32 a);
-extern "C" void target_02005bb0(void *p, s32 a);
+extern "C" s32 IsTransferPanelTransitionComplete(void *p);
+extern "C" void ClampS16_021fb690(s16 *v, s32 lo, s32 hi);
+extern "C" s32 RuntimeU32Div(s32 a, s32 b);
+extern "C" void SetControlVisibility(void *p, s32 a);
+extern "C" void PlaySoundEffectAlt(void *p, s32 a);
 
 struct Flags { u8 b0:3, fast:1, rest:4; };
 struct Obj { u8 pad[0x14]; s16 v; u8 pad2[0x20 - 0x16]; Flags flags; };
@@ -33,7 +41,7 @@ struct P {
     u8 snd[4];
 };
 
-extern "C" void ov005_021fb390_usa_Function(P *p, s32 a)
+extern "C" void UpdateTransferPanelSlide(P *p, s32 a)
 {
     u8 *ent = target_02203c80 + p->idx * 16;
     s32 go = p->b2621 == 0;
@@ -42,7 +50,7 @@ extern "C" void ov005_021fb390_usa_Function(P *p, s32 a)
     s32 cap, old, fast;
     Obj *o4;
 
-    if (target_021fafc0(p) != 0)
+    if (IsTransferPanelTransitionComplete(p) != 0)
         go = 0;
     if (go) {
         s32 dir = a ? -1 : 1;
@@ -59,9 +67,9 @@ extern "C" void ov005_021fb390_usa_Function(P *p, s32 a)
             s32 e = *(s16 *)(ent + 0xc);
             v = v - (p->pos / 4096 - pd);
             if (e < 0x80)
-                target_021fb690(&v, (s16)(e - 0x46), e);
+                ClampS16_021fb690(&v, (s16)(e - 0x46), e);
             else
-                target_021fb690(&v, e, (s16)(e + 0x46));
+                ClampS16_021fb690(&v, e, (s16)(e + 0x46));
             o5->v = v;
         }
     }
@@ -73,7 +81,7 @@ extern "C" void ov005_021fb390_usa_Function(P *p, s32 a)
         lim = 0x11c000;
     } else if (p->d2614 != 0) {
         s32 f = p->b261c;
-        lim = (target_020b4174(p->d2618 * 0x90, p->d2614) - 0x10) << 12;
+        lim = (RuntimeU32Div(p->d2618 * 0x90, p->d2614) - 0x10) << 12;
         if (f == 0 && p->speed < 0xa000)
             f = 1;
         if (f != 0 && lim <= p->speed) {
@@ -106,7 +114,7 @@ extern "C" void ov005_021fb390_usa_Function(P *p, s32 a)
         o4->v = v / 4096;
     }
     fast = o4->flags.fast ? 1 : 0;
-    target_0200ea20(o4, p->speed != 0x11c000);
+    SetControlVisibility(o4, p->speed != 0x11c000);
     if (fast != 0 && o4->flags.fast == 0)
-        target_02005bb0(p->snd, 0xf);
+        PlaySoundEffectAlt(p->snd, 0xf);
 }

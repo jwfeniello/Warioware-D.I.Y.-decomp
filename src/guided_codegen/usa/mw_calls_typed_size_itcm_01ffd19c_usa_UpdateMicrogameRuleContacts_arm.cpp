@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateMicrogameRuleContacts itcm_01ffd19c_usa_UpdateMicrogameRuleContacts
+/* NAMES END */
 // Updates the contact state of every contact condition of one rule.
 #include "wwdiy/microgame.h"
 
@@ -13,7 +16,7 @@ void UpdateRuleContactEdge(MicrogameObject *, int rule, int condition, int statu
 
 enum ContactShape { ContactObject, ContactRectangle };
 
-extern "C" void itcm_01ffd19c_usa_UpdateMicrogameRuleContacts(MicrogameRuntime *runtime,
+extern "C" void UpdateMicrogameRuleContacts(MicrogameRuntime *runtime,
                                                               int objectIndex,
                                                               int ruleIndex) {
   MicrogameObject *objects;

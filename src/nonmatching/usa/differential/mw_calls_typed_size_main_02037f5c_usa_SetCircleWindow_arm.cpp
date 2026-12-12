@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetCircleWindow main_02037f5c_usa_SetCircleWindow
+#define ClampInt_02038110 target_02038110
+#define FillTilemapRange target_02008e20
+#define DrawTiledWindow target_0200910c
+/* NAMES END */
 typedef unsigned char u8;
 
 struct WindowState {
@@ -22,15 +28,15 @@ struct WindowState {
 
 extern "C" {
 extern WindowState target_020c94f4;
-void target_02008e20(void *, int);
-void target_02038110(int *, int, int);
-void target_0200910c(void *, int, int, int, int, int);
+void FillTilemapRange(void *, int);
+void ClampInt_02038110(int *, int, int);
+void DrawTiledWindow(void *, int, int, int, int, int);
 }
 
-extern "C" int main_02037f5c_usa_SetCircleWindow(u8 *obj, int r, int cx, int cy, int w, int h, void *bg, int extra) {
+extern "C" int SetCircleWindow(u8 *obj, int r, int cx, int cy, int w, int h, void *bg, int extra) {
     int max = w >= h ? w : h;
     if (r < 0) {
-        target_02008e20(bg, 0);
+        FillTilemapRange(bg, 0);
         return 0;
     }
     int midX = cx + w / 2;
@@ -39,10 +45,10 @@ extern "C" int main_02037f5c_usa_SetCircleWindow(u8 *obj, int r, int cx, int cy,
     int y = midY - r;
     int ww = r * 2;
     int hh = r * 2;
-    target_02038110(&x, cx, midX);
-    target_02038110(&y, cy, midY);
-    target_02038110(&ww, 0, w);
-    target_02038110(&hh, 0, h);
+    ClampInt_02038110(&x, cx, midX);
+    ClampInt_02038110(&y, cy, midY);
+    ClampInt_02038110(&ww, 0, w);
+    ClampInt_02038110(&hh, 0, h);
     if (obj[0x198]) {
         int m = -r;
         if (m < -8)
@@ -61,8 +67,8 @@ extern "C" int main_02037f5c_usa_SetCircleWindow(u8 *obj, int r, int cx, int cy,
         s->f11c = 0x3d;
         s->f12c = m;
     }
-    target_02008e20(bg, 0);
+    FillTilemapRange(bg, 0);
     if (ww != 0 && hh != 0)
-        target_0200910c(bg, x, y, ww, hh, extra);
+        DrawTiledWindow(bg, x, y, ww, hh, extra);
     return r == max / 2;
 }

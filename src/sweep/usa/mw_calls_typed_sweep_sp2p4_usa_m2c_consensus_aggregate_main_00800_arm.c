@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReleaseGlobalTransferObject main_0201d798_usa_m2c_consensus_sweep_sp2p4_this_all
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,7 +42,7 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern s32 **target_021a2b34;
 
-void main_0201d798_usa_m2c_consensus_sweep_sp2p4_this_all(void) {
+void ReleaseGlobalTransferObject(void) {
     if (target_021a2b34 == NULL) {
         return;
     }

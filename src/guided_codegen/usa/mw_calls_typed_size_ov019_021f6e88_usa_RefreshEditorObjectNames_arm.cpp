@@ -1,10 +1,19 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshEditorObjectNames ov019_021f6e88_usa_RefreshEditorObjectNames
+#define GetMessageString target_0200c3cc
+#define GetObjectNameString target_02031018
+#define HasObjectAnimationFrames target_0203099c
+#define DrawSpriteText_020376c4 target_020376c4
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021a2760[], *target_021cb850;
-u8 *target_0200c3cc(u8 *, int), *target_02031018(u8 *, int, int);
-int target_0203099c(u8 *, int, int);
-void target_020376c4(u8 *, u8 *, int), target_0200ea20(u8 *, int),
-    target_02011960(u8 *, int, int);
+u8 *GetMessageString(u8 *, int), *GetObjectNameString(u8 *, int, int);
+int HasObjectAnimationFrames(u8 *, int, int);
+void DrawSpriteText_020376c4(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
+    SetEntryAnimation(u8 *, int, int);
 }
 struct Widget {
   u8 pad[32], flags, rest[335];
@@ -26,13 +35,13 @@ struct Storage {
   u8 *record;
 };
 
-extern "C" void ov019_021f6e88_usa_RefreshEditorObjectNames(u8 *s) {
+extern "C" void RefreshEditorObjectNames(u8 *s) {
   for (int i = 0; i < 4; ++i) {
-    u8 *name = target_0200c3cc(target_021a2760, 36);
-    if (target_0203099c((*(u8 **)(target_021a2d24 + 0x28b2c)),
+    u8 *name = GetMessageString(target_021a2760, 36);
+    if (HasObjectAnimationFrames((*(u8 **)(target_021a2d24 + 0x28b2c)),
                         *(int *)(s + 0x2b768), i))
-      name = target_02031018((*(u8 **)(target_021a2d24 + 0x28b2c)),
+      name = GetObjectNameString((*(u8 **)(target_021a2d24 + 0x28b2c)),
                              *(int *)(s + 0x2b768), i);
-    target_020376c4((u8 *)&((ObjectMenu *)s)->items[i + 28], name, 14);
+    DrawSpriteText_020376c4((u8 *)&((ObjectMenu *)s)->items[i + 28], name, 14);
   }
 }

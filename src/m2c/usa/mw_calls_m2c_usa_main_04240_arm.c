@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallWithZeroFlag3 main_0209ef90_usa_m2c
+#define CallWithZeroFlag main_0209ee5c_usa_m2c
+#define CallWithOneFlag main_0209f218_usa_m2c
+#define ValidateWirelessParams main_0209f16c_usa_m2c
+#define StartWirelessScanRequest target_0209ee6c
+#define SendWirelessCommand04 target_0209efb8
+#define SendWirelessCommand08 target_0209f1bc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,23 +27,23 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0209ee6c();
- target_0209efb8();
- target_0209f1bc();
+ StartWirelessScanRequest();
+ SendWirelessCommand04();
+ SendWirelessCommand08();
 
-void main_0209ef90_usa_m2c(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    target_0209efb8(arg0, arg1, arg2, 0U);
+void CallWithZeroFlag3(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
+    SendWirelessCommand04(arg0, arg1, arg2, 0U);
 }
 
-void main_0209ee5c_usa_m2c(M2C_UNK arg0) {
-    target_0209ee6c(arg0, 0U);
+void CallWithZeroFlag(M2C_UNK arg0) {
+    StartWirelessScanRequest(arg0, 0U);
 }
 
-void main_0209f218_usa_m2c(M2C_UNK arg0) {
-    target_0209f1bc(arg0, (u16 *)1);
+void CallWithOneFlag(M2C_UNK arg0) {
+    SendWirelessCommand08(arg0, (u16 *)1);
 }
 
-s32 main_0209f16c_usa_m2c(u16 *arg0) {
+s32 ValidateWirelessParams(u16 *arg0) {
     u16 temp_r0;
     u16 temp_r1;
 

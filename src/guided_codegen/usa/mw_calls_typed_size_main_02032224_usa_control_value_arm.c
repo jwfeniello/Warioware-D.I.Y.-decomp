@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsPaintLayerNonEmpty main_02032224_usa_control_value
+#define SetSpriteAnimationIndex target_0200aa2c
+#define GetObjectAnimationByte15 target_020310a4
+#define GetObjectAnimationByte16 target_02031458
+#define RuntimeU32Div target_020b4174
+#define UpdateObjectAnimationRecord target_02033140
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,16 +39,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0200aa2c();
+M2C_UNK SetSpriteAnimationIndex();
 extern M2C_UNK target_020b7d60;
 extern u64 target_020b4174_pair();
-s32 target_020310a4();
-s32 target_02031458();
-s32 target_020b4174();
-u32 target_02033140();
-u8 target_020b3f68();
+s32 GetObjectAnimationByte15();
+s32 GetObjectAnimationByte16();
+s32 RuntimeU32Div();
+u32 UpdateObjectAnimationRecord();
+u8 _s32_div_f();
 
-s32 main_02032224_usa_control_value(s32 arg0, s32 arg1) {
+s32 IsPaintLayerNonEmpty(s32 arg0, s32 arg1) {
     u32 var_r1;
     s32 temp_r0;
     s32 *var_r2;

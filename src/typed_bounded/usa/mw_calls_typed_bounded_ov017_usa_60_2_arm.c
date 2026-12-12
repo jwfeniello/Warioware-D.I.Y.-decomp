@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetAnimationSpeedIcon ov017_021f4334_usa_typed_bounded
+#define SetEntryAnimation target_02011960
+#define GetObjectAnimationByte15 target_020310a4
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,35 +51,35 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_020310a4();
-extern int target_020b3f68();
+extern int GetObjectAnimationByte15();
+extern int _s32_div_f();
 extern u8 target_021a2bcc[];
 extern u8 target_021a2c8c[];
 extern u8 target_021cad24[];
 extern u8 target_021ff900[];
-extern void target_02011960();
+extern void SetEntryAnimation();
 
-void  ov017_021f4334_usa_typed_bounded(void *a1)
+void  SetAnimationSpeedIcon(void *a1)
 {
   int v2; 
 
-  v2 = target_020310a4((*(u32 *)(target_021cad24 + 0xb2c)), (*(u32 *)target_021a2bcc), (*(u32 *)target_021a2c8c));
+  v2 = GetObjectAnimationByte15((*(u32 *)(target_021cad24 + 0xb2c)), (*(u32 *)target_021a2bcc), (*(u32 *)target_021a2c8c));
   switch ( v2 )
   {
     case 0:
     case 1:
-      target_02011960((char *)a1 + 84136, 0, 0);
+      SetEntryAnimation((char *)a1 + 84136, 0, 0);
       break;
     case 2:
-      target_02011960((char *)a1 + 84136, 0, 1);
+      SetEntryAnimation((char *)a1 + 84136, 0, 1);
       break;
     case 3:
     case 4:
-      target_02011960((char *)a1 + 84136, 0, 2);
+      SetEntryAnimation((char *)a1 + 84136, 0, 2);
       break;
     default:
       break;
   }
-  *((u32 *)a1 + 21097) = target_020b3f68(251658240, ((u32 *)target_021ff900)[v2]);
+  *((u32 *)a1 + 21097) = _s32_div_f(251658240, ((u32 *)target_021ff900)[v2]);
 }
 

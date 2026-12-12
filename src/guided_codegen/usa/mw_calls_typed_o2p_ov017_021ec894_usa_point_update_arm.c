@@ -1,4 +1,125 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenFramePickerButton ov017_021ec894_usa_point_update
+#define MoveWidgetToAbsolutePositionAlt target_0200f084_a5
+#define SetControlVisibility target_0200ea20_a2
+#define SetAnimationActive target_0200ee2c_a2
+#define RestartControlAnimation target_0200f274_a2
+#define ActivateButtonAndPlaySound target_02037bd4_a5
+#define CopyCanvasLayerBuffer target_02012c1c_a2
+#define LoadCanvasCharFileWithFormat target_01ff8540_a4
+#define GetCanvasPixel target_01ff8a38_a3
+#define GetUtf8SequenceLength target_020011ec_a1
+#define LoadTwoResources target_0200136c_a1
+#define FreeHeapLocked target_0200274c_a1
+#define GetTiledPixelAddress_0200811c target_0200811c_a4
+#define GetTilemapCell target_0200967c_a3
+#define GetSpriteTileNumber target_0200aa84_a1
+#define LoadAndRegisterPaletteFile target_0200b288_a3
+#define LinearInterpolate target_0200c4b8_a5
+#define RemoveObjectAnimationFrame target_02030404_a4
+#define GetObjectAnimationByte target_02030fec_a2
+#define GetObjectAnimationByte15 target_020310a4_a3
+#define GetObjectAnimationByte16 target_02031458_a3
+#define GetObjectFrameTiles_02031498 target_02031498_a4
+#define SumAnimFrameDurations target_0204f2b4_a1
+#define NNSi_G2dFontGetTextWidth target_0208a1cc_a3
+#define MathOp208f764ThenConvert target_0208f6e8_a0
+#define IsSceneModeInRange3To5 target_021e3080_a0
+#define FinishGraphicsToolStep_021f4ea4 target_021f4ea4_a1
+#define GetGraphicsToolPaletteOffset target_021f5de8_a1
+#define GetBrushSizeIndex target_021f5e64_a1
+#define strcpy target_020ab428_a2
+#define GetMessageString target_0200c3cc_a2
+#define GetArrayElement16 target_02088374_a2
+#define GetObjectFrameTileCount target_0203127c_a2
+#define GetFreeObjectTileCount target_0203135c_a0
+#define GetSpriteFrameWidth target_0200ab8c_a1
+#define DrawSelectionFrame target_021f2d0c_a1
+#define RuntimeU32Div target_020b4174_a2
+#define GetTiledPixel4bpp target_0202ccb8_a4
+#define DestructImageBuffer target_01ff81fc_a1
+#define CopyCanvasSurface target_01ff8230_a2
+#define G2_GetBG1CharPtr target_02091228_a0
+#define ConstructImageBuffer target_01ff81c4_a1
+#define InitCanvasSurface target_01ff82f0_a3
+#define ReleaseImageBuffer target_01ff8364_a1
+#define FillBufferRange target_01ff8398_a2
+#define FillTileRect target_01ff842c_a6
+#define CopyClampedBufferRange target_01ff8488_a5
+#define CopyTilesWithDefault target_01ff87cc_a3
+#define SetCanvasPixel target_01ff89bc_a4
+#define ReadPackedTileRegion target_01ff8ab0_a2
+#define WritePackedTileRegion target_01ff8bc4_a2
+#define AllocWithFlags target_02002730_a2
+#define PlaySoundEffect target_02005ba4_a0
+#define ApplySpriteOnce target_02005bbc_a2
+#define StopSoundHandle_02005be0 target_02005be0_a2
+#define FlushCopyGraphicsTiles target_020086d8_a4
+#define FillTilemapRange target_02008e20_a2
+#define LoadTileResourceAt target_02008fac_a3
+#define CopyTilemap target_02008fe0_a4
+#define DrawTiledWindow target_0200910c_a6
+#define LoadScreenTilemap target_02009380_a4
+#define SetTilemapCell target_020094f0_a4
+#define ResetWidgetListFlags target_02009e34_a1
+#define DoNothing_02009ec8 target_02009ec8_a0
+#define SetWidgetSpritePriority target_0200a90c_a1
+#define SetSpriteAnimationIndex target_0200aa2c_a2
+#define StartWidgetMotion target_0200d78c_a7
+#define UpdateAnimationTimer target_0200d814_a1
+#define SetControlPositionAndRefresh target_0200ef44_a3
+#define MoveControlToControl target_0200ef78_a2
+#define SetWidgetPositionX target_0200f5e0_a2
+#define SetEntryAnimation target_02011960_a3
+#define ShowControlWithParams target_02012198_a5
+#define BlitCanvasBrush target_0201308c_a3
+#define DrawCanvasLine target_0201321c_a6
+#define SetSelectionRectBounds target_02013ba0_a6
+#define SetupSpriteTileOffset target_02016860_a1
+#define GetSpriteTileOffsetForEngine target_020168f8_a1
+#define SetObjectAnimationByte target_02031070_a4
+#define InitFramePreviewCanvas target_02035d60_a2
+#define DrawNumber target_02037970_a6
+#define DrawNumberAlt target_02037ad4_a6
+#define SetWidgetTextFromTable target_02037c78_a3
+#define SetPromptTextFromTable target_02037cb4_a3
+#define AnimatePromptTextFromTable target_02037cf8_a4
+#define DrawEditorPromptBackground target_02038ca0_a3
+#define SetPromptTextImmediate target_02039814_a2
+#define DrawTextDefaultFont target_0208b098_a5
+#define NNSi_G2dTextCanvasDrawText target_0208b7c8_a8
+#define Copy32 target_02095540_a3
+#define MemCopy32 target_020955c4_a3
+#define MemClear target_020b68d0_a2
+#define WrapValueToRange target_021e98b0_a3
+#define RefreshGraphicsEditorState target_021eca68_a1
+#define OpenEditorSubPanelForMode target_021eeca0_a2
+#define ClampInt_021f17f0 target_021f17f0_a3
+#define ClampCanvasScrollAndUpdateArrows target_021f180c_a1
+#define SaveCanvasUndoSnapshot target_021f1a80_a1
+#define SwapGraphicsEditorBuffers target_021f1b04_a1
+#define ApplyGraphicsSelection target_021f1dd4_a1
+#define RestoreGraphicsSelectionLayers target_021f1f6c_a1
+#define DrawSelectedObjectName_021f29d0 target_021f29d0_a1
+#define RenderPreviousFrameOnionSkin target_021f2aa4_a1
+#define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0_a1
+#define PlayGraphicsEditorChangeSound target_021f3434_a1
+#define ResetGraphicsFrameAnim target_021f34a4_a1
+#define PositionGraphicsToolCursor_021f35e0 target_021f35e0_a1
+#define PositionGraphicsToolCursor_021f3650 target_021f3650_a1
+#define PositionGraphicsToolCursor_021f36b8 target_021f36b8_a1
+#define UpdateFrameIndicator target_021f3720_a1
+#define UpdateGraphicsToolControls target_021f37f0_a1
+#define UpdateGraphicsToolFrame target_021f388c_a2
+#define UpdateFrameAnimationControls target_021f3944_a1
+#define UpdateGraphicsFrameCountButton target_021f39f8_a1
+#define UpdateGraphicsMenuObjects target_021f3ae8_a2
+#define ResetAnimationTimer target_021f4238_a1
+#define SetAnimationSpeedIcon target_021f4334_a1
+#define RefreshGraphicsSelectionPreviews target_021f45f0_a1
+#define RefreshGraphicsFramePreviews target_021f489c_a2
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,7 +181,7 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_01ff81c4_arg0 {
+struct Data_ConstructImageBuffer_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -73,11 +194,11 @@ struct Data_func_01ff81c4_arg0 {
     u32 field_20;
     u32 field_24;
 };
-struct Data_func_01ff81fc_arg0 {
+struct Data_DestructImageBuffer_arg0 {
     u32 field_0;
     u32 field_4;
 };
-struct Data_func_01ff8230_arg1 {
+struct Data_CopyCanvasSurface_arg1 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -90,7 +211,7 @@ struct Data_func_01ff8230_arg1 {
     u32 field_20;
     u32 field_24;
 };
-struct Data_func_01ff8230_arg0 {
+struct Data_CopyCanvasSurface_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -103,7 +224,7 @@ struct Data_func_01ff8230_arg0 {
     u32 field_20;
     u32 field_24;
 };
-struct Data_func_01ff82f0_arg0 {
+struct Data_InitCanvasSurface_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -116,18 +237,18 @@ struct Data_func_01ff82f0_arg0 {
     u32 field_20;
     u32 field_24;
 };
-struct Data_func_01ff8364_arg0 {
+struct Data_ReleaseImageBuffer_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
     u32 field_c;
     u32 field_10;
 };
-struct Data_func_01ff8398_arg0 {
+struct Data_FillBufferRange_arg0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_01ff842c_arg0 {
+struct Data_FillTileRect_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[4];
@@ -140,12 +261,12 @@ struct Data_func_01ff842c_arg0 {
     s32 field_20;
     s32 field_24;
 };
-struct Data_func_01ff8488_arg0 {
+struct Data_CopyClampedBufferRange_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
 };
-struct Data_func_01ff8540_arg0 {
+struct Data_LoadCanvasCharFileWithFormat_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -158,12 +279,12 @@ struct Data_func_01ff8540_arg0 {
     u32 field_20;
     u32 field_24;
 };
-struct Data_func_01ff87cc_arg0 {
+struct Data_CopyTilesWithDefault_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
 };
-struct Data_func_01ff89bc_arg0 {
+struct Data_SetCanvasPixel_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[4];
@@ -176,7 +297,7 @@ struct Data_func_01ff89bc_arg0 {
     s32 field_20;
     s32 field_24;
 };
-struct Data_func_01ff8a38_arg0 {
+struct Data_GetCanvasPixel_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u8 padding_16[2];
@@ -185,7 +306,7 @@ struct Data_func_01ff8a38_arg0 {
     s32 field_20;
     s32 field_24;
 };
-struct Data_func_01ff8ab0_arg0 {
+struct Data_ReadPackedTileRegion_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[4];
@@ -198,7 +319,7 @@ struct Data_func_01ff8ab0_arg0 {
     s32 field_20;
     s32 field_24;
 };
-struct Data_func_01ff8bc4_arg0 {
+struct Data_WritePackedTileRegion_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[4];
@@ -211,34 +332,34 @@ struct Data_func_01ff8bc4_arg0 {
     s32 field_20;
     s32 field_24;
 };
-struct Data_func_02005bbc_arg0 {
+struct Data_ApplySpriteOnce_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_02005be0_arg0 {
+struct Data_StopSoundHandle_02005be0_arg0 {
     u32 field_0;
     u8 field_4;
 };
-struct Data_func_02008e20_arg0 {
+struct Data_FillTilemapRange_arg0 {
     u8 padding_0[8];
     u16 field_8;
 };
-struct Data_func_02008fac_arg2 {
+struct Data_LoadTileResourceAt_arg2 {
     u8 padding_0[4];
     u32 field_4;
     u16 field_8;
 };
-struct Data_func_02008fac_arg0 {
+struct Data_LoadTileResourceAt_arg0 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_02008fe0_arg3 {
+struct Data_CopyTilemap_arg3 {
     u8 padding_0[10];
     u16 field_a;
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_02008fe0_arg0 {
+struct Data_CopyTilemap_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -246,7 +367,7 @@ struct Data_func_02008fe0_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_0200910c_arg0 {
+struct Data_DrawTiledWindow_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -254,7 +375,7 @@ struct Data_func_0200910c_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_02009380_arg0 {
+struct Data_LoadScreenTilemap_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u16 field_8;
@@ -262,7 +383,7 @@ struct Data_func_02009380_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_020094f0_arg0 {
+struct Data_SetTilemapCell_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -270,13 +391,13 @@ struct Data_func_020094f0_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_0200967c_arg0 {
+struct Data_GetTilemapCell_arg0 {
     u8 padding_0[10];
     u16 field_a;
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_02009e34_arg0 {
+struct Data_ResetWidgetListFlags_arg0 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
@@ -295,7 +416,7 @@ struct Data_func_02009e34_arg0 {
     u16 field_9e;
     u8 field_a0;
 };
-struct Data_func_0200a90c_arg0 {
+struct Data_SetWidgetSpritePriority_arg0 {
     u8 padding_0[12];
     s32 field_c;
     s32 field_10;
@@ -310,44 +431,44 @@ struct Data_func_0200a90c_arg0 {
     u32 field_94;
     u32 field_98;
 };
-struct Data_func_0200aa2c_arg0_field1c {
+struct Data_SetSpriteAnimationIndex_arg0_field1c {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field24 {
+struct Data_SetSpriteAnimationIndex_arg0_field24 {
     u8 padding_0[4];
     u16 field_4;
 };
-struct Data_func_0200aa2c_arg0_field3c {
+struct Data_SetSpriteAnimationIndex_arg0_field3c {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54_fieldc {
+struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54 {
+struct Data_SetSpriteAnimationIndex_arg0_field54 {
     u8 padding_0[12];
-    struct Data_func_0200aa2c_arg0_field54_fieldc * field_c;
+    struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc * field_c;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
-    struct Data_func_0200aa2c_arg0_field1c * field_1c;
+    struct Data_SetSpriteAnimationIndex_arg0_field1c * field_1c;
     u8 padding_20[4];
-    struct Data_func_0200aa2c_arg0_field24 * field_24;
+    struct Data_SetSpriteAnimationIndex_arg0_field24 * field_24;
     u8 padding_28[4];
     u32 field_2c;
     u8 padding_30[12];
-    struct Data_func_0200aa2c_arg0_field3c * field_3c;
+    struct Data_SetSpriteAnimationIndex_arg0_field3c * field_3c;
     u8 padding_40[16];
     u32 field_50;
-    struct Data_func_0200aa2c_arg0_field54 * field_54;
+    struct Data_SetSpriteAnimationIndex_arg0_field54 * field_54;
     u32 field_58;
     u8 padding_5c[28];
     s16 field_78;
 };
-struct Data_func_0200aa84_arg0 {
+struct Data_GetSpriteTileNumber_arg0 {
     u16 field_0;
     u8 padding_2[22];
     u16 * field_18;
@@ -357,7 +478,7 @@ struct Data_func_0200aa84_arg0 {
     u8 padding_54[72];
     u16 field_9c;
 };
-struct Data_func_0200ab8c_arg0 {
+struct Data_GetSpriteFrameWidth_arg0 {
     u16 field_0;
     u8 padding_2[22];
     u16 * field_18;
@@ -365,31 +486,31 @@ struct Data_func_0200ab8c_arg0 {
     u8 padding_20[48];
     u32 field_50;
 };
-struct Data_func_02088374_result {
+struct Data_GetArrayElement16_result {
     u16 field_0;
     u8 padding_2[10];
     u32 field_c;
 };
-struct Data_func_02088374_arg0 {
+struct Data_GetArrayElement16_arg0 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200c3cc_result {
+struct Data_GetMessageString_result {
     u8 padding_0[1];
     s8 field_1;
     s8 field_2;
 };
-struct Data_func_0208a1cc_arg0_field0 {
+struct Data_NNSi_G2dFontGetTextWidth_arg0_field0 {
     u8 padding_0[12];
     u32 field_c;
     u32 field_10;
 };
-struct Data_func_0208a1cc_arg0 {
-    struct Data_func_0208a1cc_arg0_field0 * field_0;
+struct Data_NNSi_G2dFontGetTextWidth_arg0 {
+    struct Data_NNSi_G2dFontGetTextWidth_arg0_field0 * field_0;
     u32 field_4;
 };
-struct Data_func_0200d78c_arg0 {
+struct Data_StartWidgetMotion_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -398,7 +519,7 @@ struct Data_func_0200d78c_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[8];
@@ -410,12 +531,12 @@ struct Data_func_0200d814_arg0 {
     u8 padding_1d[7];
     u32 field_24;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u8 padding_28[4];
@@ -431,7 +552,7 @@ struct Data_func_0200ee2c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ef44_arg0 {
+struct Data_SetControlPositionAndRefresh_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -449,7 +570,7 @@ struct Data_func_0200ef44_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_0200ef78_arg1 {
+struct Data_MoveControlToControl_arg1 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -457,7 +578,7 @@ struct Data_func_0200ef78_arg1 {
     s16 field_38;
     s16 field_3a;
 };
-struct Data_func_0200ef78_arg0 {
+struct Data_MoveControlToControl_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -467,7 +588,7 @@ struct Data_func_0200ef78_arg0 {
     u8 padding_3c[12];
     u32 field_48;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -485,7 +606,7 @@ struct Data_func_0200f084_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_0200f274_arg0 {
+struct Data_RestartControlAnimation_arg0 {
     u8 padding_0[36];
     u32 field_24;
     u32 field_28;
@@ -500,22 +621,22 @@ struct Data_func_0200f274_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_0200f5e0_arg0 {
+struct Data_SetWidgetPositionX_arg0 {
     u8 padding_0[44];
     u8 field_2c;
     u8 padding_2d[27];
     u32 field_48;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -523,7 +644,7 @@ struct Data_func_02011960_arg0 {
     u8 padding_142[44];
     s16 field_16e;
 };
-struct Data_func_02012198_arg0 {
+struct Data_ShowControlWithParams_arg0 {
     u8 padding_0[12];
     u32 field_c;
     u8 padding_10[16];
@@ -535,7 +656,7 @@ struct Data_func_02012198_arg0 {
     u32 field_d4;
     u8 field_d8;
 };
-struct Data_func_02012c1c_arg1 {
+struct Data_CopyCanvasLayerBuffer_arg1 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -549,7 +670,7 @@ struct Data_func_02012c1c_arg1 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_02012c1c_arg0 {
+struct Data_CopyCanvasLayerBuffer_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
@@ -568,13 +689,13 @@ struct Data_func_02012c1c_arg0 {
     u32 field_6c;
     u32 field_70;
 };
-struct Data_func_0201308c_arg0_field28 {
+struct Data_BlitCanvasBrush_arg0_field28 {
     u32 field_0;
     u32 field_4;
     u16 field_8;
     u16 field_a;
 };
-struct Data_func_0201308c_arg0 {
+struct Data_BlitCanvasBrush_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[4];
@@ -586,23 +707,23 @@ struct Data_func_0201308c_arg0 {
     s32 field_1c;
     s32 field_20;
     s32 field_24;
-    struct Data_func_0201308c_arg0_field28 * field_28;
+    struct Data_BlitCanvasBrush_arg0_field28 * field_28;
 };
-struct Data_func_0208b7c8_arg0_field4_field0 {
+struct Data_NNSi_G2dTextCanvasDrawText_arg0_field4_field0 {
     u8 padding_0[1];
     s8 field_1;
 };
-struct Data_func_0208b7c8_arg0_field4 {
-    struct Data_func_0208b7c8_arg0_field4_field0 * field_0;
+struct Data_NNSi_G2dTextCanvasDrawText_arg0_field4 {
+    struct Data_NNSi_G2dTextCanvasDrawText_arg0_field4_field0 * field_0;
     u32 field_4;
 };
-struct Data_func_0208b7c8_arg0 {
+struct Data_NNSi_G2dTextCanvasDrawText_arg0 {
     u32 field_0;
-    struct Data_func_0208b7c8_arg0_field4 * field_4;
+    struct Data_NNSi_G2dTextCanvasDrawText_arg0_field4 * field_4;
     u32 field_8;
     u32 field_c;
 };
-struct Data_func_02013ba0_arg0 {
+struct Data_SetSelectionRectBounds_arg0 {
     u8 padding_0[44];
     u32 field_2c;
     u32 field_30;
@@ -614,29 +735,29 @@ struct Data_func_02013ba0_arg0 {
     u8 padding_48[24];
     u32 field_60;
 };
-struct Data_func_02016860_arg0_field0 {
+struct Data_SetupSpriteTileOffset_arg0_field0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[12];
     u16 field_14;
 };
-struct Data_func_02016860_arg0 {
-    struct Data_func_02016860_arg0_field0 * field_0;
+struct Data_SetupSpriteTileOffset_arg0 {
+    struct Data_SetupSpriteTileOffset_arg0_field0 * field_0;
     u32 field_4;
     u16 field_8;
 };
-struct Data_func_020168f8_arg0_field0 {
+struct Data_GetSpriteTileOffsetForEngine_arg0_field0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[12];
     u16 field_14;
 };
-struct Data_func_020168f8_arg0 {
-    struct Data_func_020168f8_arg0_field0 * field_0;
+struct Data_GetSpriteTileOffsetForEngine_arg0 {
+    struct Data_GetSpriteTileOffsetForEngine_arg0_field0 * field_0;
     u32 field_4;
     u16 field_8;
 };
-struct Data_func_0208b098_arg0 {
+struct Data_DrawTextDefaultFont_arg0 {
     u32 field_0;
     u32 field_4;
     u32 field_8;
@@ -645,11 +766,11 @@ struct Data_func_0208b098_arg0 {
     u32 field_10;
     u32 field_14;
 };
-struct Data_func_02035d60_arg0 {
+struct Data_InitFramePreviewCanvas_arg0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_02037970_arg0 {
+struct Data_DrawNumber_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -657,7 +778,7 @@ struct Data_func_02037970_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_02037ad4_arg0 {
+struct Data_DrawNumberAlt_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -665,19 +786,19 @@ struct Data_func_02037ad4_arg0 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_02037c78_arg1_field4 {
+struct Data_SetWidgetTextFromTable_arg1_field4 {
     u8 padding_0[16];
     u32 field_10;
 };
-struct Data_func_02037c78_arg1 {
+struct Data_SetWidgetTextFromTable_arg1 {
     u8 padding_0[4];
-    struct Data_func_02037c78_arg1_field4 * field_4;
+    struct Data_SetWidgetTextFromTable_arg1_field4 * field_4;
 };
-struct Data_func_02037c78_arg0_field23b4 {
+struct Data_SetWidgetTextFromTable_arg0_field23b4 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_02037c78_arg0 {
+struct Data_SetWidgetTextFromTable_arg0 {
     u8 padding_0[3624];
     u16 field_e28;
     s16 field_e2a;
@@ -688,7 +809,7 @@ struct Data_func_02037c78_arg0 {
     u8 padding_e60[5348];
     u32 field_2344;
     u8 padding_2348[108];
-    struct Data_func_02037c78_arg0_field23b4 * field_23b4;
+    struct Data_SetWidgetTextFromTable_arg0_field23b4 * field_23b4;
     u8 padding_23b8[16];
     u32 field_23c8;
     u32 field_23cc;
@@ -700,19 +821,19 @@ struct Data_func_02037c78_arg0 {
     u8 field_23e4;
     u8 field_23e5;
 };
-struct Data_func_02037cb4_arg1_field4 {
+struct Data_SetPromptTextFromTable_arg1_field4 {
     u8 padding_0[16];
     u32 field_10;
 };
-struct Data_func_02037cb4_arg1 {
+struct Data_SetPromptTextFromTable_arg1 {
     u8 padding_0[4];
-    struct Data_func_02037cb4_arg1_field4 * field_4;
+    struct Data_SetPromptTextFromTable_arg1_field4 * field_4;
 };
-struct Data_func_02037cb4_arg0_field23b4 {
+struct Data_SetPromptTextFromTable_arg0_field23b4 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_02037cb4_arg0 {
+struct Data_SetPromptTextFromTable_arg0 {
     u8 padding_0[3624];
     u16 field_e28;
     s16 field_e2a;
@@ -723,7 +844,7 @@ struct Data_func_02037cb4_arg0 {
     u8 padding_e60[5348];
     u32 field_2344;
     u8 padding_2348[108];
-    struct Data_func_02037cb4_arg0_field23b4 * field_23b4;
+    struct Data_SetPromptTextFromTable_arg0_field23b4 * field_23b4;
     u8 padding_23b8[16];
     u32 field_23c8;
     u32 field_23cc;
@@ -735,15 +856,15 @@ struct Data_func_02037cb4_arg0 {
     u8 field_23e4;
     u8 field_23e5;
 };
-struct Data_func_02037cf8_arg1_field4 {
+struct Data_AnimatePromptTextFromTable_arg1_field4 {
     u8 padding_0[16];
     u32 field_10;
 };
-struct Data_func_02037cf8_arg1 {
+struct Data_AnimatePromptTextFromTable_arg1 {
     u8 padding_0[4];
-    struct Data_func_02037cf8_arg1_field4 * field_4;
+    struct Data_AnimatePromptTextFromTable_arg1_field4 * field_4;
 };
-struct Data_func_02037cf8_arg0 {
+struct Data_AnimatePromptTextFromTable_arg0 {
     u8 padding_0[3624];
     u16 field_e28;
     s16 field_e2a;
@@ -758,15 +879,15 @@ struct Data_func_02037cf8_arg0 {
     u8 padding_ed0[5384];
     u32 field_23d8;
 };
-struct Data_func_02038ca0_arg0 {
+struct Data_DrawEditorPromptBackground_arg0 {
     u8 padding_0[3248];
     u8 field_cb0;
 };
-struct Data_func_02038ca0_arg1 {
+struct Data_DrawEditorPromptBackground_arg1 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_02039814_arg0 {
+struct Data_SetPromptTextImmediate_arg0 {
     u8 padding_0[3624];
     u16 field_e28;
     s16 field_e2a;
@@ -3105,38 +3226,38 @@ struct Data_func_ov017_021f1b04_arg0 {
     u8 padding_1cdac[3988];
     u32 field_1dd40;
 };
-extern M2C_UNK * target_02012c1c_a2(struct Data_func_02012c1c_arg0 *, struct Data_func_02012c1c_arg1 *);
-extern s32 target_01ff8540_a4(struct Data_func_01ff8540_arg0 *, M2C_UNK *, s32, s32);
-extern s32 target_01ff8a38_a3(struct Data_func_01ff8a38_arg0 *, s32, s32);
-extern s32 target_020011ec_a1(u8 *);
-extern s32 target_0200136c_a1(s32);
-extern s32 target_0200274c_a1(s32);
-extern s32 target_0200811c_a4(s32, s32, s32, s32);
-extern s32 target_0200967c_a3(struct Data_func_0200967c_arg0 *, u32, u32);
-extern s32 target_0200aa84_a1(struct Data_func_0200aa84_arg0 *);
-extern s32 target_0200b288_a3(s32, s32, s32);
-extern s32 target_0200c4b8_a5(s32, s32, s32, s32, s32);
-extern s32 target_02030404_a4(s32, s32, s32, s32);
-extern s32 target_02030fec_a2(s32, u32);
-extern s32 target_020310a4_a3(s32, s32, s32);
-extern s32 target_02031458_a3(s32, s32, s32);
-extern s32 target_02031498_a4(s32, u32, u32, s32);
-extern s32 target_0204f2b4_a1(u16 *);
-extern s32 target_0208a1cc_a3(struct Data_func_0208a1cc_arg0 *, s32, s8 *);
-extern s32 target_0208f6e8_a0(void);
-extern s32 target_021e3080_a0(void);
-extern s32 target_021f4ea4_a1(struct Data_func_ov017_021f4ea4_arg0 *);
-extern s32 target_021f5de8_a1(struct Data_func_ov017_021f5de8_arg0 *);
-extern s32 target_021f5e64_a1(struct Data_func_ov017_021f5e64_arg0 *);
-extern s8 * target_020ab428_a2(s8 *, s8 *);
-extern struct Data_func_0200c3cc_result * target_0200c3cc_a2(M2C_UNK *, s32);
-extern struct Data_func_02088374_result * target_02088374_a2(struct Data_func_02088374_arg0 *, u32);
-extern u16 target_0203127c_a2(s32, s32);
-extern u16 target_0203135c_a0(void);
-extern u32 target_0200ab8c_a1(struct Data_func_0200ab8c_arg0 *);
-extern u32 target_021f2d0c_a1(struct Data_func_ov017_021f2d0c_arg0 *);
-extern u64 target_020b4174_a2(u32, u32);
-extern u8 target_0202ccb8_a4(s32, s32, s32, s32);
+extern M2C_UNK * CopyCanvasLayerBuffer(struct Data_CopyCanvasLayerBuffer_arg0 *, struct Data_CopyCanvasLayerBuffer_arg1 *);
+extern s32 LoadCanvasCharFileWithFormat(struct Data_LoadCanvasCharFileWithFormat_arg0 *, M2C_UNK *, s32, s32);
+extern s32 GetCanvasPixel(struct Data_GetCanvasPixel_arg0 *, s32, s32);
+extern s32 GetUtf8SequenceLength(u8 *);
+extern s32 LoadTwoResources(s32);
+extern s32 FreeHeapLocked(s32);
+extern s32 GetTiledPixelAddress_0200811c(s32, s32, s32, s32);
+extern s32 GetTilemapCell(struct Data_GetTilemapCell_arg0 *, u32, u32);
+extern s32 GetSpriteTileNumber(struct Data_GetSpriteTileNumber_arg0 *);
+extern s32 LoadAndRegisterPaletteFile(s32, s32, s32);
+extern s32 LinearInterpolate(s32, s32, s32, s32, s32);
+extern s32 RemoveObjectAnimationFrame(s32, s32, s32, s32);
+extern s32 GetObjectAnimationByte(s32, u32);
+extern s32 GetObjectAnimationByte15(s32, s32, s32);
+extern s32 GetObjectAnimationByte16(s32, s32, s32);
+extern s32 GetObjectFrameTiles_02031498(s32, u32, u32, s32);
+extern s32 SumAnimFrameDurations(u16 *);
+extern s32 NNSi_G2dFontGetTextWidth(struct Data_NNSi_G2dFontGetTextWidth_arg0 *, s32, s8 *);
+extern s32 MathOp208f764ThenConvert(void);
+extern s32 IsSceneModeInRange3To5(void);
+extern s32 FinishGraphicsToolStep_021f4ea4(struct Data_func_ov017_021f4ea4_arg0 *);
+extern s32 GetGraphicsToolPaletteOffset(struct Data_func_ov017_021f5de8_arg0 *);
+extern s32 GetBrushSizeIndex(struct Data_func_ov017_021f5e64_arg0 *);
+extern s8 * strcpy(s8 *, s8 *);
+extern struct Data_GetMessageString_result * GetMessageString(M2C_UNK *, s32);
+extern struct Data_GetArrayElement16_result * GetArrayElement16(struct Data_GetArrayElement16_arg0 *, u32);
+extern u16 GetObjectFrameTileCount(s32, s32);
+extern u16 GetFreeObjectTileCount(void);
+extern u32 GetSpriteFrameWidth(struct Data_GetSpriteFrameWidth_arg0 *);
+extern u32 DrawSelectionFrame(struct Data_func_ov017_021f2d0c_arg0 *);
+extern u64 RuntimeU32Div(u32, u32);
+extern u8 GetTiledPixel4bpp(s32, s32, s32, s32);
 extern u8 target_020c94f4[];
 extern u8 target_021a0ad0[];
 extern u8 target_021a0ae4[];
@@ -3160,105 +3281,105 @@ extern u8 target_02202c10[];
 extern u8 target_02202c44[];
 extern u8 target_02202c94[];
 extern u8 target_022052c4[];
-extern void * target_01ff81fc_a1(struct Data_func_01ff81fc_arg0 *);
-extern void * target_01ff8230_a2(struct Data_func_01ff8230_arg0 *, struct Data_func_01ff8230_arg1 *);
-extern void * target_02091228_a0(void);
-extern void target_01ff81c4_a1(struct Data_func_01ff81c4_arg0 *);
-extern void target_01ff82f0_a3(struct Data_func_01ff82f0_arg0 *, s32, u32);
-extern void target_01ff8364_a1(struct Data_func_01ff8364_arg0 *);
-extern void target_01ff8398_a2(struct Data_func_01ff8398_arg0 *, s32);
-extern void target_01ff842c_a6(struct Data_func_01ff842c_arg0 *, s32, s32, u32, u32, s32);
-extern void target_01ff8488_a5(struct Data_func_01ff8488_arg0 *, s32, s32, s32, s32);
-extern void target_01ff87cc_a3(struct Data_func_01ff87cc_arg0 *, s32, s32);
-extern void target_01ff89bc_a4(struct Data_func_01ff89bc_arg0 *, s32, s32, u8);
-extern void target_01ff8ab0_a2(struct Data_func_01ff8ab0_arg0 *, u8 *);
-extern void target_01ff8bc4_a2(struct Data_func_01ff8bc4_arg0 *, u8 *);
-extern void target_02002730_a2(u32, s32);
-extern void target_02005ba4_a0(void);
-extern void target_02005bbc_a2(struct Data_func_02005bbc_arg0 *, s32);
-extern void target_02005be0_a2(struct Data_func_02005be0_arg0 *, s32);
-extern void target_020086d8_a4(s32, s32, s32, s32);
-extern void target_02008e20_a2(struct Data_func_02008e20_arg0 *, u16);
-extern void target_02008fac_a3(struct Data_func_02008fac_arg0 *, s32, struct Data_func_02008fac_arg2 *);
-extern void target_02008fe0_a4(struct Data_func_02008fe0_arg0 *, s32, s32, struct Data_func_02008fe0_arg3 *);
-extern void target_0200910c_a6(struct Data_func_0200910c_arg0 *, u32, u32, s32, s32, void *);
-extern void target_02009380_a4(struct Data_func_02009380_arg0 *, M2C_UNK *, s32, s32);
-extern void target_020094f0_a4(struct Data_func_020094f0_arg0 *, u16, s32, s32);
-extern void target_02009e34_a1(struct Data_func_02009e34_arg0 *);
-extern void target_02009ec8_a0(void);
-extern void target_0200a90c_a1(struct Data_func_0200a90c_arg0 *);
-extern void target_0200aa2c_a2(struct Data_func_0200aa2c_arg0 *, s16);
-extern void target_0200d78c_a7(struct Data_func_0200d78c_arg0 *, u8, u8, s32, s32, s32, s32);
-extern void target_0200d814_a1(struct Data_func_0200d814_arg0 *);
-extern void target_0200ea20_a2(struct Data_func_0200ea20_arg0 *, s32);
-extern void target_0200ee2c_a2(struct Data_func_0200ee2c_arg0 *, s32);
-extern void target_0200ef44_a3(struct Data_func_0200ef44_arg0 *, s16, s16);
-extern void target_0200ef78_a2(struct Data_func_0200ef78_arg0 *, struct Data_func_0200ef78_arg1 *);
-extern void target_0200f084_a5(struct Data_func_0200f084_arg0 *, s16, s32, u16, u8);
-extern void target_0200f274_a2(struct Data_func_0200f274_arg0 *, u16);
-extern void target_0200f5e0_a2(struct Data_func_0200f5e0_arg0 *, s16);
-extern void target_02011960_a3(struct Data_func_02011960_arg0 *, s32, s32);
-extern void target_02012198_a5(struct Data_func_02012198_arg0 *, s32, s32, s32, u8);
-extern void target_0201308c_a3(struct Data_func_0201308c_arg0 *, s32, s32);
-extern void target_0201321c_a6(void *, s32, s16, s32, s32, s32);
-extern void target_02013ba0_a6(struct Data_func_02013ba0_arg0 *, s32, s32, s32, s32, s32);
-extern void target_02016860_a1(struct Data_func_02016860_arg0 *);
-extern void target_020168f8_a1(struct Data_func_020168f8_arg0 *);
-extern void target_02031070_a4(s32, s32, s32, s32);
-extern void target_02035d60_a2(struct Data_func_02035d60_arg0 *, u32);
-extern void target_02037970_a6(struct Data_func_02037970_arg0 *, s32, s32, s32, s32, s32);
-extern void target_02037ad4_a6(struct Data_func_02037ad4_arg0 *, s32, s32, s32, s32, s32);
-extern void target_02037bd4_a5(s32, void *, u8, s32, s32);
-extern void target_02037c78_a3(struct Data_func_02037c78_arg0 *, struct Data_func_02037c78_arg1 *, s32);
-extern void target_02037cb4_a3(struct Data_func_02037cb4_arg0 *, struct Data_func_02037cb4_arg1 *, s32);
-extern void target_02037cf8_a4(struct Data_func_02037cf8_arg0 *, struct Data_func_02037cf8_arg1 *, s32, s32);
-extern void target_02038ca0_a3(struct Data_func_02038ca0_arg0 *, struct Data_func_02038ca0_arg1 *, s32);
-extern void target_02039814_a2(struct Data_func_02039814_arg0 *, s32);
-extern void target_0208b098_a5(struct Data_func_0208b098_arg0 *, s32, s32, s32, s32);
-extern void target_0208b7c8_a8(struct Data_func_0208b7c8_arg0 *, s32, s32, s32, s32, s8 *, s8, u8);
-extern void target_02095540_a3(s32 *, M2C_UNK *, s32);
-extern void target_020955c4_a3(u32 *, s32, u32);
-extern void target_020b68d0_a2(s8 *, s32);
-extern void target_021e98b0_a3(s32 *, s32, s32);
-extern void target_021eca68_a1(struct Data_func_ov017_021eca68_arg0 *);
-extern void target_021eeca0_a2(struct Data_func_ov017_021eeca0_arg0 *, struct Data_func_ov017_021eeca0_arg1 *);
-extern void target_021f17f0_a3(s32 *, s32, s32);
-extern void target_021f180c_a1(struct Data_func_ov017_021f180c_arg0 *);
-extern void target_021f1a80_a1(struct Data_func_ov017_021f1a80_arg0 *);
-extern void target_021f1b04_a1(struct Data_func_ov017_021f1b04_arg0 *);
-extern void target_021f1dd4_a1(struct Data_func_ov017_021f1dd4_arg0 *);
-extern void target_021f1f6c_a1(struct Data_func_ov017_021f1f6c_arg0 *);
-extern void target_021f29d0_a1(struct Data_func_ov017_021f29d0_arg0 *);
-extern void target_021f2aa4_a1(struct Data_func_ov017_021f2aa4_arg0 *);
-extern void target_021f33b0_a1(struct Data_func_ov017_021f33b0_arg0 *);
-extern void target_021f3434_a1(struct Data_func_ov017_021f3434_arg0 *);
-extern void target_021f34a4_a1(struct Data_func_ov017_021f34a4_arg0 *);
-extern void target_021f35e0_a1(struct Data_func_ov017_021f35e0_arg0 *);
-extern void target_021f3650_a1(struct Data_func_ov017_021f3650_arg0 *);
-extern void target_021f36b8_a1(struct Data_func_ov017_021f36b8_arg0 *);
-extern void target_021f3720_a1(struct Data_func_ov017_021f3720_arg0 *);
-extern void target_021f37f0_a1(struct Data_func_ov017_021f37f0_arg0 *);
-extern void target_021f388c_a2(struct Data_func_ov017_021f388c_arg0 *, s32);
-extern void target_021f3944_a1(struct Data_func_ov017_021f3944_arg0 *);
-extern void target_021f39f8_a1(struct Data_func_ov017_021f39f8_arg0 *);
-extern void target_021f3ae8_a2(struct Data_func_ov017_021f3ae8_arg0 *, s32);
-extern void target_021f4238_a1(struct Data_func_ov017_021f4238_arg0 *);
-extern void target_021f4334_a1(struct Data_func_ov017_021f4334_arg0 *);
-extern void target_021f45f0_a1(struct Data_func_ov017_021f45f0_arg0 *);
-extern void target_021f489c_a2(struct Data_func_ov017_021f489c_arg0 *, s32);
+extern void * DestructImageBuffer(struct Data_DestructImageBuffer_arg0 *);
+extern void * CopyCanvasSurface(struct Data_CopyCanvasSurface_arg0 *, struct Data_CopyCanvasSurface_arg1 *);
+extern void * G2_GetBG1CharPtr(void);
+extern void ConstructImageBuffer(struct Data_ConstructImageBuffer_arg0 *);
+extern void InitCanvasSurface(struct Data_InitCanvasSurface_arg0 *, s32, u32);
+extern void ReleaseImageBuffer(struct Data_ReleaseImageBuffer_arg0 *);
+extern void FillBufferRange(struct Data_FillBufferRange_arg0 *, s32);
+extern void FillTileRect(struct Data_FillTileRect_arg0 *, s32, s32, u32, u32, s32);
+extern void CopyClampedBufferRange(struct Data_CopyClampedBufferRange_arg0 *, s32, s32, s32, s32);
+extern void CopyTilesWithDefault(struct Data_CopyTilesWithDefault_arg0 *, s32, s32);
+extern void SetCanvasPixel(struct Data_SetCanvasPixel_arg0 *, s32, s32, u8);
+extern void ReadPackedTileRegion(struct Data_ReadPackedTileRegion_arg0 *, u8 *);
+extern void WritePackedTileRegion(struct Data_WritePackedTileRegion_arg0 *, u8 *);
+extern void AllocWithFlags(u32, s32);
+extern void PlaySoundEffect(void);
+extern void ApplySpriteOnce(struct Data_ApplySpriteOnce_arg0 *, s32);
+extern void StopSoundHandle_02005be0(struct Data_StopSoundHandle_02005be0_arg0 *, s32);
+extern void FlushCopyGraphicsTiles(s32, s32, s32, s32);
+extern void FillTilemapRange(struct Data_FillTilemapRange_arg0 *, u16);
+extern void LoadTileResourceAt(struct Data_LoadTileResourceAt_arg0 *, s32, struct Data_LoadTileResourceAt_arg2 *);
+extern void CopyTilemap(struct Data_CopyTilemap_arg0 *, s32, s32, struct Data_CopyTilemap_arg3 *);
+extern void DrawTiledWindow(struct Data_DrawTiledWindow_arg0 *, u32, u32, s32, s32, void *);
+extern void LoadScreenTilemap(struct Data_LoadScreenTilemap_arg0 *, M2C_UNK *, s32, s32);
+extern void SetTilemapCell(struct Data_SetTilemapCell_arg0 *, u16, s32, s32);
+extern void ResetWidgetListFlags(struct Data_ResetWidgetListFlags_arg0 *);
+extern void DoNothing_02009ec8(void);
+extern void SetWidgetSpritePriority(struct Data_SetWidgetSpritePriority_arg0 *);
+extern void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+extern void StartWidgetMotion(struct Data_StartWidgetMotion_arg0 *, u8, u8, s32, s32, s32, s32);
+extern void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+extern void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+extern void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+extern void SetControlPositionAndRefresh(struct Data_SetControlPositionAndRefresh_arg0 *, s16, s16);
+extern void MoveControlToControl(struct Data_MoveControlToControl_arg0 *, struct Data_MoveControlToControl_arg1 *);
+extern void MoveWidgetToAbsolutePositionAlt(struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *, s16, s32, u16, u8);
+extern void RestartControlAnimation(struct Data_RestartControlAnimation_arg0 *, u16);
+extern void SetWidgetPositionX(struct Data_SetWidgetPositionX_arg0 *, s16);
+extern void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+extern void ShowControlWithParams(struct Data_ShowControlWithParams_arg0 *, s32, s32, s32, u8);
+extern void BlitCanvasBrush(struct Data_BlitCanvasBrush_arg0 *, s32, s32);
+extern void DrawCanvasLine(void *, s32, s16, s32, s32, s32);
+extern void SetSelectionRectBounds(struct Data_SetSelectionRectBounds_arg0 *, s32, s32, s32, s32, s32);
+extern void SetupSpriteTileOffset(struct Data_SetupSpriteTileOffset_arg0 *);
+extern void GetSpriteTileOffsetForEngine(struct Data_GetSpriteTileOffsetForEngine_arg0 *);
+extern void SetObjectAnimationByte(s32, s32, s32, s32);
+extern void InitFramePreviewCanvas(struct Data_InitFramePreviewCanvas_arg0 *, u32);
+extern void DrawNumber(struct Data_DrawNumber_arg0 *, s32, s32, s32, s32, s32);
+extern void DrawNumberAlt(struct Data_DrawNumberAlt_arg0 *, s32, s32, s32, s32, s32);
+extern void ActivateButtonAndPlaySound(s32, void *, u8, s32, s32);
+extern void SetWidgetTextFromTable(struct Data_SetWidgetTextFromTable_arg0 *, struct Data_SetWidgetTextFromTable_arg1 *, s32);
+extern void SetPromptTextFromTable(struct Data_SetPromptTextFromTable_arg0 *, struct Data_SetPromptTextFromTable_arg1 *, s32);
+extern void AnimatePromptTextFromTable(struct Data_AnimatePromptTextFromTable_arg0 *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
+extern void DrawEditorPromptBackground(struct Data_DrawEditorPromptBackground_arg0 *, struct Data_DrawEditorPromptBackground_arg1 *, s32);
+extern void SetPromptTextImmediate(struct Data_SetPromptTextImmediate_arg0 *, s32);
+extern void DrawTextDefaultFont(struct Data_DrawTextDefaultFont_arg0 *, s32, s32, s32, s32);
+extern void NNSi_G2dTextCanvasDrawText(struct Data_NNSi_G2dTextCanvasDrawText_arg0 *, s32, s32, s32, s32, s8 *, s8, u8);
+extern void Copy32(s32 *, M2C_UNK *, s32);
+extern void MemCopy32(u32 *, s32, u32);
+extern void MemClear(s8 *, s32);
+extern void WrapValueToRange(s32 *, s32, s32);
+extern void RefreshGraphicsEditorState(struct Data_func_ov017_021eca68_arg0 *);
+extern void OpenEditorSubPanelForMode(struct Data_func_ov017_021eeca0_arg0 *, struct Data_func_ov017_021eeca0_arg1 *);
+extern void ClampInt_021f17f0(s32 *, s32, s32);
+extern void ClampCanvasScrollAndUpdateArrows(struct Data_func_ov017_021f180c_arg0 *);
+extern void SaveCanvasUndoSnapshot(struct Data_func_ov017_021f1a80_arg0 *);
+extern void SwapGraphicsEditorBuffers(struct Data_func_ov017_021f1b04_arg0 *);
+extern void ApplyGraphicsSelection(struct Data_func_ov017_021f1dd4_arg0 *);
+extern void RestoreGraphicsSelectionLayers(struct Data_func_ov017_021f1f6c_arg0 *);
+extern void DrawSelectedObjectName_021f29d0(struct Data_func_ov017_021f29d0_arg0 *);
+extern void RenderPreviousFrameOnionSkin(struct Data_func_ov017_021f2aa4_arg0 *);
+extern void DrawGraphicsEditorBrushPanel_021f33b0(struct Data_func_ov017_021f33b0_arg0 *);
+extern void PlayGraphicsEditorChangeSound(struct Data_func_ov017_021f3434_arg0 *);
+extern void ResetGraphicsFrameAnim(struct Data_func_ov017_021f34a4_arg0 *);
+extern void PositionGraphicsToolCursor_021f35e0(struct Data_func_ov017_021f35e0_arg0 *);
+extern void PositionGraphicsToolCursor_021f3650(struct Data_func_ov017_021f3650_arg0 *);
+extern void PositionGraphicsToolCursor_021f36b8(struct Data_func_ov017_021f36b8_arg0 *);
+extern void UpdateFrameIndicator(struct Data_func_ov017_021f3720_arg0 *);
+extern void UpdateGraphicsToolControls(struct Data_func_ov017_021f37f0_arg0 *);
+extern void UpdateGraphicsToolFrame(struct Data_func_ov017_021f388c_arg0 *, s32);
+extern void UpdateFrameAnimationControls(struct Data_func_ov017_021f3944_arg0 *);
+extern void UpdateGraphicsFrameCountButton(struct Data_func_ov017_021f39f8_arg0 *);
+extern void UpdateGraphicsMenuObjects(struct Data_func_ov017_021f3ae8_arg0 *, s32);
+extern void ResetAnimationTimer(struct Data_func_ov017_021f4238_arg0 *);
+extern void SetAnimationSpeedIcon(struct Data_func_ov017_021f4334_arg0 *);
+extern void RefreshGraphicsSelectionPreviews(struct Data_func_ov017_021f45f0_arg0 *);
+extern void RefreshGraphicsFramePreviews(struct Data_func_ov017_021f489c_arg0 *, s32);
 
-void ov017_021ec894_usa_point_update(struct Data_func_ov017_021ec894_arg0 *arg0,uint *arg1)
+void OpenFramePickerButton(struct Data_func_ov017_021ec894_arg0 *arg0,uint *arg1)
 
 {
   int iVar1;
   
-  target_02037bd4_a5((int)arg0,arg1,'\x01',1,0);
-  target_0200ee2c_a2((struct Data_func_0200ee2c_arg0 *)(arg0->padding_f4 + 0xb90),0);
+  ActivateButtonAndPlaySound((int)arg0,arg1,'\x01',1,0);
+  SetAnimationActive((struct Data_SetAnimationActive_arg0 *)(arg0->padding_f4 + 0xb90),0);
   arg0->field_58 = arg0->field_58 | 0x80;
-  target_0200f084_a5((struct Data_func_0200f084_arg0 *)(arg0->padding_17912 + 0x70e),0,0,8,'\x04');
-  target_0200f084_a5((struct Data_func_0200f084_arg0 *)(arg0->padding_1806c + 0x1c5c),-0x16,-0xc0,8,'\x04');
-  target_0200ea20_a2((struct Data_func_0200ea20_arg0 *)(arg0->padding_d40 + 0x16bb0),0);
-  target_0200f274_a2((struct Data_func_0200f274_arg0 *)(arg0->padding_0 + 0x38),8);
+  MoveWidgetToAbsolutePositionAlt((struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *)(arg0->padding_17912 + 0x70e),0,0,8,'\x04');
+  MoveWidgetToAbsolutePositionAlt((struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *)(arg0->padding_1806c + 0x1c5c),-0x16,-0xc0,8,'\x04');
+  SetControlVisibility((struct Data_SetControlVisibility_arg0 *)(arg0->padding_d40 + 0x16bb0),0);
+  RestartControlAnimation((struct Data_RestartControlAnimation_arg0 *)(arg0->padding_0 + 0x38),8);
   {
       struct Point { int x,y; } point;
       point.x = (*(u32 *)(target_02202600+0x230));

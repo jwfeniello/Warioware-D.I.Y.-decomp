@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartPendingConnectionOp main_02023ab0_usa_ast
+#define MarkConnectionStateDone target_02023a14
+#define SetPendingConnectionOp target_020239a8
+#define SetPendingFlagFC6 target_02025320
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,12 +37,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 s32 target_02215a34(s32 *, u32 *);
 s32 target_02215b30(void);
-void target_020239a8(u8 *, s32);
-void target_02023a14(u8 *);
-void target_02025320(void *);
+void SetPendingConnectionOp(u8 *, s32);
+void MarkConnectionStateDone(u8 *);
+void SetPendingFlagFC6(void *);
 
 
-void main_02023ab0_usa_ast(u8 *arg0)
+void StartPendingConnectionOp(u8 *arg0)
 {
   s32 sp4;
   u32 sp0;
@@ -48,7 +54,7 @@ void main_02023ab0_usa_ast(u8 *arg0)
   s32 var_r6;
   if ((*((s32 *) (((u8 *) arg0) + 0xF84))) != 0)
   {
-    target_02023a14(arg0);
+    MarkConnectionStateDone(arg0);
     return;
   }
   var_r4 = 0;
@@ -152,9 +158,9 @@ void main_02023ab0_usa_ast(u8 *arg0)
         var_r2 = 0;
       }
       *((s8 *) (((u8 *) arg0) + 0xF8F)) = var_r2;
-      target_020239a8(arg0, var_r6);
-      target_02023a14(arg0);
-      target_02025320(arg0);
+      SetPendingConnectionOp(arg0, var_r6);
+      MarkConnectionStateDone(arg0);
+      SetPendingFlagFC6(arg0);
       *((s8 *) (((u8 *) arg0) + 0xFC7)) = 0;
     }
   }

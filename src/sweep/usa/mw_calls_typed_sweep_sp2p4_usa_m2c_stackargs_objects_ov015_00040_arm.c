@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawRuleFrameDescription ov015_021e1304_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define StartAnimationAndSetFrame_021e136c ov015_021e136c_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define SetAnimationCallback target_0200ee5c
+#define GetMessageString target_0200c3cc
+#define SetSpriteAnimationIndex target_0200aa2c
+#define DrawSpriteText_020375f0 target_020375f0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -41,18 +49,18 @@ extern M2C_UNK target_020bfc00;
 extern s32 target_020c0b68;
 extern s32 target_021a2760;
 extern s32 target_021a2c30;
-s8 * target_0200c3cc();
-void target_0200aa2c();
-void target_0200ee5c();
-void target_020375f0();
+s8 * GetMessageString();
+void SetSpriteAnimationIndex();
+void SetAnimationCallback();
+void DrawSpriteText_020375f0();
 
-void ov015_021e1304_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0) {
-    target_0200ee5c(arg0 + 0x13A6C, 1, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    target_020375f0(arg0 + 0x13CB4, (s32 *) target_0200c3cc(&target_021a2760, target_020c0b68 + ((M2C_FIELD(arg0, s32 *, 0x21AA0) * 5) + 0x340006)));
+void DrawRuleFrameDescription(void *arg0) {
+    SetAnimationCallback(arg0 + 0x13A6C, 1, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    DrawSpriteText_020375f0(arg0 + 0x13CB4, (s32 *) GetMessageString(&target_021a2760, target_020c0b68 + ((M2C_FIELD(arg0, s32 *, 0x21AA0) * 5) + 0x340006)));
 }
 
-void ov015_021e136c_usa_m2c_stackargs_objects_sweep_sp2p4_args(s32 arg0) {
-    target_0200ee5c(arg0 + 0x133D4, 1, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    target_0200aa2c(arg0 + 0x1349C, (s16) (target_021a2c30 + 0x5E));
+void StartAnimationAndSetFrame_021e136c(s32 arg0) {
+    SetAnimationCallback(arg0 + 0x133D4, 1, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    SetSpriteAnimationIndex(arg0 + 0x1349C, (s16) (target_021a2c30 + 0x5E));
 }
 

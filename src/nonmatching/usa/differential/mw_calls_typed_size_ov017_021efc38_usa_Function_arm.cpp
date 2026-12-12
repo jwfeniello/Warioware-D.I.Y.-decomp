@@ -1,3 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetCanvasPixel target_01ff89bc
+#define FillBufferRange target_01ff8398
+#define FillTileRect target_01ff842c
+#define GetCanvasPixel target_01ff8a38
+#define GetTiledPixel4bpp target_0202ccb8
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -5,11 +12,11 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-void target_01ff8398(u8 *bg, int v);
-void target_01ff842c(u8 *bg, int a, int b, int c, int d, int e);
-void target_01ff89bc(u8 *bg, int x, int y, int v);
-int target_01ff8a38(u8 *bg, int x, int y);
-int target_0202ccb8(u8 *img, int x, int y, int d);
+void FillBufferRange(u8 *bg, int v);
+void FillTileRect(u8 *bg, int a, int b, int c, int d, int e);
+void SetCanvasPixel(u8 *bg, int x, int y, int v);
+int GetCanvasPixel(u8 *bg, int x, int y);
+int GetTiledPixel4bpp(u8 *img, int x, int y, int d);
 
 extern int target_021a2c94;
 extern u32 target_021a2bb4;
@@ -22,19 +29,19 @@ extern s16 target_021a2b78;
 #define LOOP_A(Y, X, SX, SY)                                                   \
     for (Y = 0; Y < 16; Y++) {                                                \
         for (X = 0; X < 16; X++) {                                            \
-            int v = target_0202ccb8(img + 4, (SX), (SY), 2);                  \
+            int v = GetTiledPixel4bpp(img + 4, (SX), (SY), 2);                  \
             CELLS[y * 16 + x] = v;                                            \
-            target_01ff89bc(self + 0x2574, x + 8, y + 8, v);                  \
+            SetCanvasPixel(self + 0x2574, x + 8, y + 8, v);                  \
         }                                                                     \
     }
 
 #define LOOP_B(Y, X, SX, SY)                                                   \
     for (Y = 0; Y < 16; Y++) {                                                \
         for (X = 0; X < 16; X++) {                                            \
-            int v = target_01ff8a38(self + 0x2524, (SX) + row * 16,           \
+            int v = GetCanvasPixel(self + 0x2524, (SX) + row * 16,           \
                                     (SY) + (int)idx * 16) & 0xff;             \
             CELLS[y * 16 + x] = v;                                            \
-            target_01ff89bc(self + 0x2574, x + 8, y + 8, v);                  \
+            SetCanvasPixel(self + 0x2574, x + 8, y + 8, v);                  \
         }                                                                     \
     }
 
@@ -48,8 +55,8 @@ extern "C" void ov017_021efc38_usa_Function(u8 *self, s32 arg)
     *(u16 *)(self + 0x1de50) = 0x10;
     *(u16 *)(self + 0x1de52) = 0x10;
     *(u8 **)(self + 0x1de4c) = self + 0x1de54;
-    target_01ff8398(self + 0x2574, 0);
-    target_01ff842c(self + 0x2574, 6, 6, 0x14, 0x14, 1);
+    FillBufferRange(self + 0x2574, 0);
+    FillTileRect(self + 0x2574, 6, 6, 0x14, 0x14, 1);
 
     k = (target_021a2c94 == 2 || target_021a2c94 == 5) ? 1 : 2;
     half = *(s32 *)(self + 0x2534);

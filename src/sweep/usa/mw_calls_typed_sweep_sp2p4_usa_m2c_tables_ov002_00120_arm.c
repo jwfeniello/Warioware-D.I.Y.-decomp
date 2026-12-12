@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadMenuSlotTilemap ov002_021e74ac_usa_m2c_tables_sweep_sp2p4_array1
+#define LoadTwoResources target_0200136c
+#define ReleaseTileBuffer target_02008dec
+#define LoadScreenTilemap target_02009380
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,18 +36,18 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0200136c();
-M2C_UNK target_02008dec();
-M2C_UNK target_02009380();
+M2C_UNK LoadTwoResources();
+M2C_UNK ReleaseTileBuffer();
+M2C_UNK LoadScreenTilemap();
 extern M2C_UNK target_021ed34c;
 extern M2C_UNK target_021f2414;
 extern s32 target_021a2c04;
 
-void ov002_021e74ac_usa_m2c_tables_sweep_sp2p4_array1(s32 arg0, s32 arg1) {
+void LoadMenuSlotTilemap(s32 arg0, s32 arg1) {
     s32 var_r4;
 
     var_r4 = arg1;
-    target_0200136c(&target_021f2414);
+    LoadTwoResources(&target_021f2414);
     if ((var_r4 == 1) && (target_021a2c04 == 2)) {
         var_r4 = 3;
     }
@@ -51,7 +57,7 @@ void ov002_021e74ac_usa_m2c_tables_sweep_sp2p4_array1(s32 arg0, s32 arg1) {
     if (var_r4 >= 4) {
         return;
     }
-    target_02008dec(arg0 + 0x2714);
-    target_02009380(arg0 + 0x2714, *(u32 *)((u8 *)&target_021ed34c + ((var_r4 * 4))), 0, 0);
+    ReleaseTileBuffer(arg0 + 0x2714);
+    LoadScreenTilemap(arg0 + 0x2714, *(u32 *)((u8 *)&target_021ed34c + ((var_r4 * 4))), 0, 0);
 }
 

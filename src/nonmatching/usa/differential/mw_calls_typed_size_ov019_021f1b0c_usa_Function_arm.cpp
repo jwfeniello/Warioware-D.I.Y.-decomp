@@ -1,26 +1,46 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetControlVisibility target_0200ea20
+#define CountActiveRuleEntries_0202dde8 target_0202dde8
+#define CountActiveRuleEntries target_0202de40
+#define CopyClampedBufferRange target_01ff8488
+#define DrawCommandDescription target_021f4abc
+#define HasTextMarker target_0200b618
+#define IsEditorFeatureUnlocked target_022063dc
+#define WriteRuleBits target_0202d610
+#define CallWriteRuleBits target_0202d684
+#define CopyRuleEntries target_0202f5a8
+#define InitCanvasSurface target_01ff82f0
+#define FillBufferRange target_01ff8398
+#define InitTextStringBuffer target_0200c034
+#define FreeTextStringBuffer target_0200c05c
+#define DrawTextDefaultFont target_0208b098
+#define SetRect_0203734c target_0203734c
+#define GetRuleDescriptionMessage target_021f3ae0
+#define GetMessageString target_0200c3cc
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 
-extern "C" void target_0200ea20(void *, int);
-extern "C" void target_0202d610(void *, int, int, int);
-extern "C" void target_0202d684(void *, int, int, int);
-extern "C" void target_0202f5a8(void *, void *);
-extern "C" int target_0202dde8(void *);
-extern "C" int target_0202de40(void *);
-extern "C" void target_01ff82f0(void *, int, int);
-extern "C" void target_01ff8398(void *, int);
-extern "C" void target_01ff8488(void *, int, int, int, int);
-extern "C" void target_0200c034(void *);
-extern "C" void target_0200c05c(void *);
-extern "C" void target_0208b098(void *, int, int, int, int);
-extern "C" void target_0203734c(void *, void *, void *, int, int);
+extern "C" void SetControlVisibility(void *, int);
+extern "C" void WriteRuleBits(void *, int, int, int);
+extern "C" void CallWriteRuleBits(void *, int, int, int);
+extern "C" void CopyRuleEntries(void *, void *);
+extern "C" int CountActiveRuleEntries_0202dde8(void *);
+extern "C" int CountActiveRuleEntries(void *);
+extern "C" void InitCanvasSurface(void *, int, int);
+extern "C" void FillBufferRange(void *, int);
+extern "C" void CopyClampedBufferRange(void *, int, int, int, int);
+extern "C" void InitTextStringBuffer(void *);
+extern "C" void FreeTextStringBuffer(void *);
+extern "C" void DrawTextDefaultFont(void *, int, int, int, int);
+extern "C" void SetRect_0203734c(void *, void *, void *, int, int);
 extern "C" int target_021f3fd4(void *, int, void *, void *, void *, int, int, int, int, int);
-extern "C" int target_021f4abc(void *, int, void *, int, void *, void *, int, int, int, int);
-extern "C" int target_021f3ae0(void *, void *, int);
-extern "C" int target_0200b618(int, int);
-extern "C" int target_022063dc(void *);
-extern "C" int target_0200c3cc(void *, int);
+extern "C" int DrawCommandDescription(void *, int, void *, int, void *, void *, int, int, int, int);
+extern "C" int GetRuleDescriptionMessage(void *, void *, int);
+extern "C" int HasTextMarker(int, int);
+extern "C" int IsEditorFeatureUnlocked(void *);
+extern "C" int GetMessageString(void *, int);
 extern "C" u8 target_021cad24[];
 extern "C" u8 target_021a0a50[];
 extern "C" u8 target_0220d670[];
@@ -32,12 +52,12 @@ extern "C" u8 target_021a2760[];
   do {                                                                         \
     int n_ = W(0x2b860);                                                       \
     W(0x2b860) = n_ + 1;                                                       \
-    target_01ff8488(self + 0x2578, n_ * 0x380, W(0x2504), (v), 0x380);        \
+    CopyClampedBufferRange(self + 0x2578, n_ * 0x380, W(0x2504), (v), 0x380);        \
   } while (0)
 #define E(k) (buf + 0x30 + (k) * 12)
 #define D(k) (buf + (k) * 8)
-#define F target_0202d610
-#define G target_0202d684
+#define F WriteRuleBits
+#define G CallWriteRuleBits
 #define CLEARHI(p, s)                                                          \
   do {                                                                         \
     (p)[0x20] &= ~0x80;                                                        \
@@ -68,8 +88,8 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
   for (i = 0x78; i != 0; i--)
     *dst++ = *src++;
   flag = 0;
-  target_0200ea20(self + 0x118c8, 0);
-  target_0200ea20(self + 0x11b10, 0);
+  SetControlVisibility(self + 0x118c8, 0);
+  SetControlVisibility(self + 0x11b10, 0);
   switch (W(0x2b730)) {
   case 4:
     F(E(W(0x2b7ec) + 1), 0, 4, 0);
@@ -96,7 +116,7 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
     break;
   case 1:
   case 13:
-    target_0202f5a8(buf, (u8 *)*(int *)(target_021cad24 + 0xb2c) + 0xbb89 +
+    CopyRuleEntries(buf, (u8 *)*(int *)(target_021cad24 + 0xb2c) + 0xbb89 +
                              W(0x2b768) * 0x2d0 + W(0x2b76c) * 0x78);
     break;
   case 14:
@@ -240,8 +260,8 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
   *(s16 *)(self + 0x1182a) = -W(0x2b858) << 3;
   *(s16 *)(self + 0x11a72) = -W(0x2b858) << 3;
 
-  cnt1 = target_0202dde8(buf);
-  cnt2 = target_0202de40(buf);
+  cnt1 = CountActiveRuleEntries_0202dde8(buf);
+  cnt2 = CountActiveRuleEntries(buf);
   total = (cnt1 + cnt2) * 3 + 8;
   if (cnt2 != 0)
     total += 4;
@@ -252,11 +272,11 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
   if (total < W(0x2b864) + W(0x2b868))
     total = W(0x2b864) + W(0x2b868);
 
-  target_01ff82f0(self + 0x2578, 0x1c, total);
-  target_01ff8398(self + 0x2578, 0);
-  target_0200c034(o74);
-  target_0208b098(o5c, W(0x257c), 0x1c, total, 4);
-  target_0203734c(o4c, o5c, target_021a0a50, 0, 6);
+  InitCanvasSurface(self + 0x2578, 0x1c, total);
+  FillBufferRange(self + 0x2578, 0);
+  InitTextStringBuffer(o74);
+  DrawTextDefaultFont(o5c, W(0x257c), 0x1c, total, 4);
+  SetRect_0203734c(o4c, o5c, target_021a0a50, 0, 6);
   ADD(0);
   ADD(0x9c00);
   if (W(0x2b76c)) {
@@ -278,13 +298,13 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
       ADD(v << 10);
       ADD((v + 1) << 10);
     } else {
-      int t = target_021f3ae0(self, p, 0);
+      int t = GetRuleDescriptionMessage(self, p, 0);
       if (self[0x2b7f3] && flag && W(0x2b7e8) == i)
         v = 0x17;
       else if (a3)
-        v = target_0200b618(t, 0) ? 0x23 : 0x25;
+        v = HasTextMarker(t, 0) ? 0x23 : 0x25;
       else
-        v = target_0200b618(t, 0) ? 0x1b : 0x1d;
+        v = HasTextMarker(t, 0) ? 0x1b : 0x1d;
       ADD(v << 10);
       ADD((v + 1) << 10);
     }
@@ -297,7 +317,7 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
   }
   if (W(0x2b76c))
     ADD(0xa000);
-  if (a3 && target_0202dde8(buf) < 6 && target_022063dc(self) == 0 &&
+  if (a3 && CountActiveRuleEntries_0202dde8(buf) < 6 && IsEditorFeatureUnlocked(self) == 0 &&
       target_021a2c24 != 4) {
     ADD(0xb400);
     ADD(0xb800);
@@ -326,7 +346,7 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
       int off = i * 12;
       int pos = (W(0x2b860) + 1) * 8 + 3;
       int v, w;
-      if (target_021f4abc(self, 0, buf + 0x30 + off, W(0x2b76c), o4c,
+      if (DrawCommandDescription(self, 0, buf + 0x30 + off, W(0x2b76c), o4c,
                           self + 0x2578, 8, pos, 0, 0) < 2)
         break;
       v = a3 ? 0x1f : 0x17;
@@ -344,11 +364,11 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
         sl += 0x170;
       }
       y = (s16)(y + 0x10);
-      int c = target_0200c3cc(target_021a2760, 0x1400f3);
-      target_021f4abc(self, 1, buf + 0x30 + off, W(0x2b76c), o4c,
+      int c = GetMessageString(target_021a2760, 0x1400f3);
+      DrawCommandDescription(self, 1, buf + 0x30 + off, W(0x2b76c), o4c,
                       self + 0x2578, 8, pos, 0, c);
     }
-    if (a3 && target_0202de40(buf) <= 5 && target_022063dc(self) == 0 &&
+    if (a3 && CountActiveRuleEntries(buf) <= 5 && IsEditorFeatureUnlocked(self) == 0 &&
         target_021a2c24 != 4) {
       ADD(0xa000);
       ADD(0xbc00);
@@ -358,11 +378,11 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
   }
 
   while (W(0x2b860) < W(0x2b864) + W(0x2b868) - 2) {
-    target_01ff8488(self + 0x2578, W(0x2b860) * 0x380, W(0x2504), 0xa000,
+    CopyClampedBufferRange(self + 0x2578, W(0x2b860) * 0x380, W(0x2504), 0xa000,
                     0x380);
     W(0x2b860) = W(0x2b860) + 1;
   }
   ADD(0xb000);
   ADD(0);
-  target_0200c05c(o74);
+  FreeTextStringBuffer(o74);
 }

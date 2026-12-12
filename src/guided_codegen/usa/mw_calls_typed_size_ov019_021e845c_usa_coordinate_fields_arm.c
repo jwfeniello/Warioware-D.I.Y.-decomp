@@ -1,4 +1,73 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectEditorObjectOnTouch ov019_021e845c_usa_coordinate_fields
+#define GetTouchPosition target_020059b4
+#define PlaySoundEffect target_02005ba4
+#define HideEditorPanelWithMotion target_02039864
+#define ResetEditorIdleTimer target_02039d3c
+#define RefreshEditorObjectToolbar target_021fd5b0
+#define ShowEditorCursorWidget target_02203568
+#define PositionEditorPanel_02204278 target_02204278
+#define GetEditorToolbarOffset target_02203634
+#define CountActiveRuleEntries_0202dde8 target_0202dde8
+#define CountActiveRuleEntries target_0202de40
+#define IsObjectRuleSlotUsed target_02030a34
+#define IsEditorRuleSet target_02030ad8
+#define GetObjectAnimationByte16 target_02031458
+#define IsEditorFeatureUnlocked target_022063dc
+#define IsEditorModeAvailable target_02206698
+#define GetMessageString target_0200c3cc
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_021e389c target_021e389c
+#define ClearEditorActionHighlights target_021fd344
+#define GetEditorModePanel target_022059e8
+#define StopSoundHandle_02005be0 target_02005be0
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define SetAnimationCallback target_0200ee5c
+#define MoveControlToControl target_0200ef78
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveSpriteToObjectPos target_0200f144
+#define RestartControlAnimation target_0200f274
+#define WriteRuleBits target_0202d610
+#define CallWriteRuleBits target_0202d684
+#define RemoveRuleTrigger target_0202dc20
+#define RemoveRuleAction target_0202dd00
+#define ClearObjectRule target_02030520
+#define ClearAllObjectRules target_0203064c
+#define ClearRuleRow target_02030708
+#define ClearObjectRuleEntry target_02030784
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ConfigurePromptActions_02038290 target_02038290
+#define SizePromptToText target_020388fc
+#define ReleaseHandle_0208c230 target_0208c230
+#define SetEditorPanelInputDisabled target_021e31d0
+#define SuspendEditorPanelControls target_021e4714
+#define ClampInt_021e93b8 target_021e93b8
+#define PositionSelectedObjectSlotMarker target_021efec4
+#define LoadEditorPanelTiles_Surface25A0 target_021f697c
+#define DrawMenuRowMessages_021f6a54 target_021f6a54
+#define DrawMenuRowMessages_021f7188 target_021f7188
+#define LoadEditorModePanelTilemapA target_021f7d38
+#define LoadEditorMenuRowsTilemap target_021f84ec
+#define RefreshObjectSlotEditButtons target_021fab54
+#define RefreshEditorRecordButtons target_021fae68
+#define InvalidateEditorListItems target_021fc764
+#define RefreshEditorSlotButtons target_021fccf0
+#define RefreshEditorListEntryButtons target_021fd060
+#define AnimateEditorSlotControlMove target_021fd270
+#define CopyEditorRecordToSlot target_021fd4e8
+#define CopyCurrentEditorCellData target_021fd558
+#define CloseEditorPopupWithSound target_02201864
+#define SetupActionPanelSlide target_02202f80
+#define SetupScrolledPanelSlideA target_02203014
+#define SlideEditorControl_022030bc target_022030bc
+#define SlideEditorControl_02203174 target_02203174
+#define SetupScrolledPanelSlideB target_0220323c
+#define ClearEditorControlsDirtyFlag target_022036c0
+#define PositionEditorPanel_0220421c target_0220421c
+#define SetEditorBlendMode2 target_02204444
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,36 +98,36 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_020059b4_arg0 {
+struct Data_GetTouchPosition_arg0 {
     u8 padding_0[2068];
     u32 field_814;
 };
-struct Data_func_02005be0_arg0 {
+struct Data_StopSoundHandle_02005be0_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[44];
     u8 field_2c;
 };
-struct Data_func_0200ee5c_arg0 {
+struct Data_SetAnimationCallback_arg0 {
     u8 padding_0[172];
     u32 field_ac;
     u32 field_b0;
     u32 field_b4;
     u32 field_b8;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_02039864_arg0 {
+struct Data_HideEditorPanelWithMotion_arg0 {
     u8 padding_0[3624];
     u16 field_e28;
     s16 field_e2a;
@@ -68,7 +137,7 @@ struct Data_func_02039864_arg0 {
     u32 field_ec8;
     u32 field_ecc;
 };
-struct Data_func_02039d3c_arg0 {
+struct Data_ResetEditorIdleTimer_arg0 {
     u8 padding_0[9408];
     u32 field_24c0;
 };
@@ -476,96 +545,96 @@ extern M2C_UNK target_021cad24;
 extern M2C_UNK target_0220b5e0;
 extern s32 target_021a2760;
 extern s32 target_021cb850;
-extern struct Data_func_020059b4_arg0 target_020c97d8;
-s16 target_02203634();
-s32 target_0202dde8();
-s32 target_0202de40();
-s32 target_02030a34();
-s32 target_02030ad8();
-s32 target_02031458();
+extern struct Data_GetTouchPosition_arg0 target_020c97d8;
+s16 GetEditorToolbarOffset();
+s32 CountActiveRuleEntries_0202dde8();
+s32 CountActiveRuleEntries();
+s32 IsObjectRuleSlotUsed();
+s32 IsEditorRuleSet();
+s32 GetObjectAnimationByte16();
 s32 target_021f1b0c();
-s32 target_022063dc();
-s32 target_02206698();
-s8 * target_0200c3cc();
-u16 * target_020059b4();
-u32 target_0202d690();
-u32 target_021e389c();
-u32 target_021fd344();
-void * target_022059e8();
-void target_02005ba4();
-void target_02005be0();
-void target_0200ea20();
-void target_0200ee2c();
-void target_0200ee5c();
-void target_0200ef78();
-void target_0200f084();
-void target_0200f144();
-void target_0200f274();
-void target_0202d610();
-void target_0202d684();
-void target_0202dc20();
-void target_0202dd00();
-void target_02030520();
-void target_0203064c();
-void target_02030708();
-void target_02030784();
-void target_02037bd4();
-void target_02038290();
-void target_020388fc();
-void target_02039864();
-void target_02039d3c();
-void target_0208c230();
-void target_021e31d0();
-void target_021e4714();
-void target_021e93b8();
-void target_021efec4();
+s32 IsEditorFeatureUnlocked();
+s32 IsEditorModeAvailable();
+s8 * GetMessageString();
+u16 * GetTouchPosition();
+u32 ReadRuleBits();
+u32 ClampUnsigned_021e389c();
+u32 ClearEditorActionHighlights();
+void * GetEditorModePanel();
+void PlaySoundEffect();
+void StopSoundHandle_02005be0();
+void SetControlVisibility();
+void SetAnimationActive();
+void SetAnimationCallback();
+void MoveControlToControl();
+void MoveWidgetToAbsolutePositionAlt();
+void MoveSpriteToObjectPos();
+void RestartControlAnimation();
+void WriteRuleBits();
+void CallWriteRuleBits();
+void RemoveRuleTrigger();
+void RemoveRuleAction();
+void ClearObjectRule();
+void ClearAllObjectRules();
+void ClearRuleRow();
+void ClearObjectRuleEntry();
+void ActivateButtonAndPlaySound();
+void ConfigurePromptActions_02038290();
+void SizePromptToText();
+void HideEditorPanelWithMotion();
+void ResetEditorIdleTimer();
+void ReleaseHandle_0208c230();
+void SetEditorPanelInputDisabled();
+void SuspendEditorPanelControls();
+void ClampInt_021e93b8();
+void PositionSelectedObjectSlotMarker();
 void target_021f33e4();
-void target_021f697c();
-void target_021f6a54();
-void target_021f7188();
-void target_021f7d38();
-void target_021f84ec();
-void target_021fab54();
-void target_021fae68();
+void LoadEditorPanelTiles_Surface25A0();
+void DrawMenuRowMessages_021f6a54();
+void DrawMenuRowMessages_021f7188();
+void LoadEditorModePanelTilemapA();
+void LoadEditorMenuRowsTilemap();
+void RefreshObjectSlotEditButtons();
+void RefreshEditorRecordButtons();
 void target_021fbc8c();
-void target_021fc764();
-void target_021fccf0();
-void target_021fd060();
-void target_021fd270();
-void target_021fd4e8();
-void target_021fd558();
-void target_021fd5b0();
-void target_02201864();
-void target_02202f80();
-void target_02203014();
-void target_022030bc();
-void target_02203174();
-void target_0220323c();
-void target_02203568();
-void target_022036c0();
-void target_0220421c();
-void target_02204278();
-void target_02204444();
+void InvalidateEditorListItems();
+void RefreshEditorSlotButtons();
+void RefreshEditorListEntryButtons();
+void AnimateEditorSlotControlMove();
+void CopyEditorRecordToSlot();
+void CopyCurrentEditorCellData();
+void RefreshEditorObjectToolbar();
+void CloseEditorPopupWithSound();
+void SetupActionPanelSlide();
+void SetupScrolledPanelSlideA();
+void SlideEditorControl_022030bc();
+void SlideEditorControl_02203174();
+void SetupScrolledPanelSlideB();
+void ShowEditorCursorWidget();
+void ClearEditorControlsDirtyFlag();
+void PositionEditorPanel_0220421c();
+void PositionEditorPanel_02204278();
+void SetEditorBlendMode2();
 
-void ov019_021e845c_usa_coordinate_fields(struct Data_func_ov019_021e845c_arg0 *arg0, struct Data_func_ov019_021e845c_arg1 *arg1) {
+void SelectEditorObjectOnTouch(struct Data_func_ov019_021e845c_arg0 *arg0, struct Data_func_ov019_021e845c_arg1 *arg1) {
     Copy2 local_0_2;
 
 
     u8 temp_r2;
 
     if ((arg0->field_2b9c1 != 0) && (arg0->field_2b814 != arg1->field_bc)) {
-        if (((u32) *target_020059b4(&target_020c97d8) >= 0x20U) && ((u32) *target_020059b4(&target_020c97d8) < 0xE0U) && ((u32) M2C_FIELD(target_020059b4(&target_020c97d8), u16 *, 2) >= 0x20U) && ((u32) M2C_FIELD(target_020059b4(&target_020c97d8), u16 *, 2) < 0xA0U)) {
+        if (((u32) *GetTouchPosition(&target_020c97d8) >= 0x20U) && ((u32) *GetTouchPosition(&target_020c97d8) < 0xE0U) && ((u32) M2C_FIELD(GetTouchPosition(&target_020c97d8), u16 *, 2) >= 0x20U) && ((u32) M2C_FIELD(GetTouchPosition(&target_020c97d8), u16 *, 2) < 0xA0U)) {
             temp_r2 = arg1->field_bc;
             arg0->field_2b768 = (u32) temp_r2;
             arg0->field_2b814 = (u32) temp_r2;
-            target_02203568((struct Data_func_ov019_02203568_arg0 *) arg0);
+            ShowEditorCursorWidget((struct Data_func_ov019_02203568_arg0 *) arg0);
             local_0_2 = M2C_FIELD(&target_0220b5e0, const Copy2 *, 0x330);
             local_0_2.word[1] -= 0x70;
-            target_02204278((struct Data_func_ov019_02204278_arg0 *) arg0, local_0_2);
-            target_02039864((struct Data_func_02039864_arg0 *) arg0);
-            target_021fd5b0((struct Data_func_ov019_021fd5b0_arg0 *) arg0, 0, 0, 0);
-            target_02005ba4(&arg0->padding_0[0x1D8] + 0x2800, 0xE);
-            target_02039d3c((struct Data_func_02039d3c_arg0 *) arg0);
+            PositionEditorPanel_02204278((struct Data_func_ov019_02204278_arg0 *) arg0, local_0_2);
+            HideEditorPanelWithMotion((struct Data_HideEditorPanelWithMotion_arg0 *) arg0);
+            RefreshEditorObjectToolbar((struct Data_func_ov019_021fd5b0_arg0 *) arg0, 0, 0, 0);
+            PlaySoundEffect(&arg0->padding_0[0x1D8] + 0x2800, 0xE);
+            ResetEditorIdleTimer((struct Data_ResetEditorIdleTimer_arg0 *) arg0);
         }
     }
 }

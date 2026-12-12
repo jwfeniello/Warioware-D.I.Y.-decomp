@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DeletingDestructResourceObject main_020020c0_usa_control
+#define OperatorDelete_02002878 target_02002878
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -57,9 +61,9 @@ typedef int code();
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 extern u8 target_020bfdd0[];
-extern void target_02002878();
+extern void OperatorDelete_02002878();
 
-undefined *main_020020c0_usa_control(undefined *arg0)
+undefined *DeletingDestructResourceObject(undefined *arg0)
 {
   int *piVar1;
   int iVar2;
@@ -96,10 +100,10 @@ undefined *main_020020c0_usa_control(undefined *arg0)
 
   if ((*((undefined **) (arg0 + 0x28))) != ((undefined *) 0x0))
   {
-    target_02002878(*((undefined **) (arg0 + 0x28)));
+    OperatorDelete_02002878(*((undefined **) (arg0 + 0x28)));
     *((undefined4 *) (arg0 + 0x28)) = 0;
   }
-  target_02002878(arg0);
+  OperatorDelete_02002878(arg0);
   return arg0;
 }
 

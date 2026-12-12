@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartFrameEditorAnimation ov017_021fc428_usa_point_update
+#define SetAnimationCallback target_0200ee5c
+#define ShowControlWithParams target_02012198
+#define GetFreeObjectTileCount target_0203135c
+#define SquarePlusOne16 target_02031868
+#define RestartControlAnimation target_0200f274_a3
+#define PlaySoundEffect target_02005ba4
+#define SetAnimationActive target_0200ee2c
+#define DrawNumberAlt target_02037ad4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -42,25 +53,25 @@ extern M2C_UNK target_021cad24;
 extern M2C_UNK target_02205524;
 extern s32 target_021a0ad0;
 extern s32 target_021a2ba0;
-u16 target_0203135c();
-u16 target_02031868();
-void  target_0200f274_a3();
-void target_02005ba4();
-void target_0200ee2c();
-void target_0200ee5c();
-void target_02012198();
-void target_02037ad4();
+u16 GetFreeObjectTileCount();
+u16 SquarePlusOne16();
+void  RestartControlAnimation();
+void PlaySoundEffect();
+void SetAnimationActive();
+void SetAnimationCallback();
+void ShowControlWithParams();
+void DrawNumberAlt();
 
-void ov017_021fc428_usa_point_update(void *arg0) {
+void StartFrameEditorAnimation(void *arg0) {
     extern const Copy2 target_020bfc00_a902;
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     u8 outgoing_0;
     s32 temp_r1;
 
-    target_0200ee5c(arg0 + 0xA280, 0, target_020bfc00_a902);
+    SetAnimationCallback(arg0 + 0xA280, 0, target_020bfc00_a902);
     outgoing_0 = 1;
-    target_02012198(arg0 + 0xF7D8, 2, 0x10, 1, outgoing_0);
+    ShowControlWithParams(arg0 + 0xF7D8, 2, 0x10, 1, outgoing_0);
     {
         struct Point { s32 x, y; } point;
         point.x = M2C_FIELD(&target_02205524, s32 *, 0x78);

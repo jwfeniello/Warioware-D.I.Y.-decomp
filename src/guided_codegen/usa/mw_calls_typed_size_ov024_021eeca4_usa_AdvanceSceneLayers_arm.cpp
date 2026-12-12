@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceSceneLayers ov024_021eeca4_usa_AdvanceSceneLayers
+#define SelectPrimaryResource target_021ef100
+#define SetPrimarySceneVariant target_021ef200
+#define SelectLowerBackgroundLayer target_021ef180
+#define UpdateLowerBackgroundLayer target_021ef2e0
+#define UpdateSceneScrollOffset_021ef5f8 target_021ef5f8
+/* NAMES END */
 
 typedef unsigned char u8;
 struct LayerStep {
@@ -5,19 +13,19 @@ struct LayerStep {
 };
 extern "C" {
 extern LayerStep target_021efe58[];
-void target_021ef100(u8 *, int), target_021ef200(u8 *, int),
-    target_021ef180(u8 *, int), target_021ef2e0(u8 *, int),
-    target_021ef5f8(u8 *, int);
+void SelectPrimaryResource(u8 *, int), SetPrimarySceneVariant(u8 *, int),
+    SelectLowerBackgroundLayer(u8 *, int), UpdateLowerBackgroundLayer(u8 *, int),
+    UpdateSceneScrollOffset_021ef5f8(u8 *, int);
 }
-extern "C" int ov024_021eeca4_usa_AdvanceSceneLayers(u8 *scene, int time) {
+extern "C" int AdvanceSceneLayers(u8 *scene, int time) {
   int frame = time >> 12;
   for (int i = 0; i < 15; i++) {
     if (frame <= target_021efe58[i].end) {
-      target_021ef100(scene, target_021efe58[i].layer1);
-      target_021ef200(scene, target_021efe58[i].layer2);
-      target_021ef180(scene, target_021efe58[i].layer3);
-      target_021ef2e0(scene, target_021efe58[i].layer4);
-      target_021ef5f8(scene, 1);
+      SelectPrimaryResource(scene, target_021efe58[i].layer1);
+      SetPrimarySceneVariant(scene, target_021efe58[i].layer2);
+      SelectLowerBackgroundLayer(scene, target_021efe58[i].layer3);
+      UpdateLowerBackgroundLayer(scene, target_021efe58[i].layer4);
+      UpdateSceneScrollOffset_021ef5f8(scene, 1);
       break;
     }
   }

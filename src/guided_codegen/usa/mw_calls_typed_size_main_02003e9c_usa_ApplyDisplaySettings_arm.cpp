@@ -1,3 +1,24 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplyDisplaySettings main_02003e9c_usa_ApplyDisplaySettings
+#define SetBg0Control target_02004b64
+#define SetBg1Control target_02004b98
+#define SetSubBg0Control target_02004c7c
+#define SetSubBg1Control target_02004cb0
+#define G2x_SetBGyAffine_ target_02091324
+#define SetBg2ControlText target_02004bcc
+#define SetBg3ControlBitmap target_02004c50
+#define SetSubBg2ControlText target_02004ce4
+#define SetSubBg3ControlBitmap target_02004d68
+#define EncodeSignedBrightness target_0208fe4c
+#define SetBg3ControlAffine target_02004bf8
+#define SetBg2ControlAffine target_02004c24
+#define SetSubBg3ControlAffine target_02004d10
+#define SetSubBg2ControlAffine target_02004d3c
+#define BuildWindowControl target_020913d4
+#define SetDisplayBlendParams target_02091418
+#define GX_SetGraphicsMode target_0208fdc8
+#define SetSubBgMode target_0208fe30
+/* NAMES END */
 #pragma always_inline on
 typedef unsigned int u32;
 typedef int s32;
@@ -11,25 +32,25 @@ static inline DisplayControl ReadDisplayControl(unsigned address) {
   return *(volatile DisplayControl *)address;
 }
 extern "C" {
-void target_0208fdc8(unsigned, unsigned, unsigned);
-void target_0208fe30(unsigned);
-void target_0208fe4c(unsigned, unsigned);
-void target_02004b64(unsigned, unsigned, unsigned, unsigned, unsigned);
-void target_02004b98(unsigned, unsigned, unsigned, unsigned, unsigned);
-void target_02004bcc(unsigned, unsigned, unsigned, unsigned);
-void target_02004bf8(unsigned, unsigned, unsigned, unsigned);
-void target_02004c24(unsigned, unsigned, unsigned, unsigned);
-void target_02004c50(unsigned, unsigned, unsigned, unsigned);
-void target_02004c7c(unsigned, unsigned, unsigned, unsigned, unsigned);
-void target_02004cb0(unsigned, unsigned, unsigned, unsigned, unsigned);
-void target_02004ce4(unsigned, unsigned, unsigned, unsigned);
-void target_02004d10(unsigned, unsigned, unsigned, unsigned);
-void target_02004d3c(unsigned, unsigned, unsigned, unsigned);
-void target_02004d68(unsigned, unsigned, unsigned, unsigned);
-void target_02091324(unsigned, unsigned, unsigned, unsigned, unsigned,
+void GX_SetGraphicsMode(unsigned, unsigned, unsigned);
+void SetSubBgMode(unsigned);
+void EncodeSignedBrightness(unsigned, unsigned);
+void SetBg0Control(unsigned, unsigned, unsigned, unsigned, unsigned);
+void SetBg1Control(unsigned, unsigned, unsigned, unsigned, unsigned);
+void SetBg2ControlText(unsigned, unsigned, unsigned, unsigned);
+void SetBg3ControlAffine(unsigned, unsigned, unsigned, unsigned);
+void SetBg2ControlAffine(unsigned, unsigned, unsigned, unsigned);
+void SetBg3ControlBitmap(unsigned, unsigned, unsigned, unsigned);
+void SetSubBg0Control(unsigned, unsigned, unsigned, unsigned, unsigned);
+void SetSubBg1Control(unsigned, unsigned, unsigned, unsigned, unsigned);
+void SetSubBg2ControlText(unsigned, unsigned, unsigned, unsigned);
+void SetSubBg3ControlAffine(unsigned, unsigned, unsigned, unsigned);
+void SetSubBg2ControlAffine(unsigned, unsigned, unsigned, unsigned);
+void SetSubBg3ControlBitmap(unsigned, unsigned, unsigned, unsigned);
+void G2x_SetBGyAffine_(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);
-void target_020913d4(unsigned, unsigned, unsigned, unsigned, unsigned);
-void target_02091418(unsigned, unsigned, unsigned, unsigned, unsigned,
+void BuildWindowControl(unsigned, unsigned, unsigned, unsigned, unsigned);
+void SetDisplayBlendParams(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);
 }
 static inline void SetWindowPlanes0(unsigned v0, unsigned v1) {
@@ -191,12 +212,12 @@ static inline void SetSubAffineBackground(AffineScreenSize size,
             (charBase << 2) | (screenBase << 8) | (over << 13));
 }
 
-extern "C" void main_02003e9c_usa_ApplyDisplaySettings(const u8 *settings) {
-  target_0208fdc8(*(const s32 *)(settings + 0), *(const u32 *)(settings + 4),
+extern "C" void ApplyDisplaySettings(const u8 *settings) {
+  GX_SetGraphicsMode(*(const s32 *)(settings + 0), *(const u32 *)(settings + 4),
                   *(const s32 *)(settings + 8));
-  target_0208fe30(*(const u32 *)(settings + 0x130));
-  target_0208fe4c(0x0400006C, *(const s32 *)(settings + 0xC));
-  target_0208fe4c(0x0400106C, *(const s32 *)(settings + 0x134));
+  SetSubBgMode(*(const u32 *)(settings + 0x130));
+  EncodeSignedBrightness(0x0400006C, *(const s32 *)(settings + 0xC));
+  EncodeSignedBrightness(0x0400106C, *(const s32 *)(settings + 0x134));
   SetDisplayRegister12(*(const s32 *)(settings + 0x10));
   SetDisplayRegister13(*(const s32 *)(settings + 0x138));
   unsigned temp_r0 = *(const u32 *)(settings + 4);
@@ -204,13 +225,13 @@ extern "C" void main_02003e9c_usa_ApplyDisplaySettings(const u8 *settings) {
   default:
     break;
   case 0:
-    target_02004b64(
+    SetBg0Control(
         *(const s32 *)(settings + 0x14), *(const s32 *)(settings + 0x18),
         *(const s32 *)(settings + 0x1C), *(const s32 *)(settings + 0x20), 0);
-    target_02004b98(
+    SetBg1Control(
         *(const s32 *)(settings + 0x24), *(const s32 *)(settings + 0x28),
         *(const s32 *)(settings + 0x2C), *(const s32 *)(settings + 0x30), 0);
-    target_02004bcc(
+    SetBg2ControlText(
         *(const s32 *)(settings + 0x34), *(const s32 *)(settings + 0x40),
         *(const s32 *)(settings + 0x44), *(const s32 *)(settings + 0x48));
     *(volatile u16 *)0x400000e =
@@ -221,73 +242,73 @@ extern "C" void main_02003e9c_usa_ApplyDisplaySettings(const u8 *settings) {
          (*(const unsigned *)(settings + 96) << 2));
     break;
   case 1:
-    target_02004b64(
+    SetBg0Control(
         *(const s32 *)(settings + 0x14), *(const s32 *)(settings + 0x18),
         *(const s32 *)(settings + 0x1C), *(const s32 *)(settings + 0x20), 0);
-    target_02004b98(
+    SetBg1Control(
         *(const s32 *)(settings + 0x24), *(const s32 *)(settings + 0x28),
         *(const s32 *)(settings + 0x2C), *(const s32 *)(settings + 0x30), 0);
-    target_02004bcc(
+    SetBg2ControlText(
         *(const s32 *)(settings + 0x34), *(const s32 *)(settings + 0x40),
         *(const s32 *)(settings + 0x44), *(const s32 *)(settings + 0x48));
-    target_02004bf8(*(const s32 *)(settings + 0x50), 0,
+    SetBg3ControlAffine(*(const s32 *)(settings + 0x50), 0,
                     *(const s32 *)(settings + 0x5C),
                     *(const s32 *)(settings + 0x60));
     break;
   case 2:
-    target_02004b64(
+    SetBg0Control(
         *(const s32 *)(settings + 0x14), *(const s32 *)(settings + 0x18),
         *(const s32 *)(settings + 0x1C), *(const s32 *)(settings + 0x20), 0);
-    target_02004b98(
+    SetBg1Control(
         *(const s32 *)(settings + 0x24), *(const s32 *)(settings + 0x28),
         *(const s32 *)(settings + 0x2C), *(const s32 *)(settings + 0x30), 0);
-    target_02004c24(*(const s32 *)(settings + 0x38), 0,
+    SetBg2ControlAffine(*(const s32 *)(settings + 0x38), 0,
                     *(const s32 *)(settings + 0x44),
                     *(const s32 *)(settings + 0x48));
-    target_02004bf8(*(const s32 *)(settings + 0x50), 0,
+    SetBg3ControlAffine(*(const s32 *)(settings + 0x50), 0,
                     *(const s32 *)(settings + 0x5C),
                     *(const s32 *)(settings + 0x60));
     break;
   case 3:
-    target_02004b64(
+    SetBg0Control(
         *(const s32 *)(settings + 0x14), *(const s32 *)(settings + 0x18),
         *(const s32 *)(settings + 0x1C), *(const s32 *)(settings + 0x20), 0);
-    target_02004b98(
+    SetBg1Control(
         *(const s32 *)(settings + 0x24), *(const s32 *)(settings + 0x28),
         *(const s32 *)(settings + 0x2C), *(const s32 *)(settings + 0x30), 0);
-    target_02004bcc(
+    SetBg2ControlText(
         *(const s32 *)(settings + 0x34), *(const s32 *)(settings + 0x40),
         *(const s32 *)(settings + 0x44), *(const s32 *)(settings + 0x48));
-    target_02004c50(*(const s32 *)(settings + 0x54), 0,
+    SetBg3ControlBitmap(*(const s32 *)(settings + 0x54), 0,
                     *(const s32 *)(settings + 0x5C),
                     *(const s32 *)(settings + 0x60));
     break;
   case 4:
-    target_02004b64(
+    SetBg0Control(
         *(const s32 *)(settings + 0x14), *(const s32 *)(settings + 0x18),
         *(const s32 *)(settings + 0x1C), *(const s32 *)(settings + 0x20), 0);
-    target_02004b98(
+    SetBg1Control(
         *(const s32 *)(settings + 0x24), *(const s32 *)(settings + 0x28),
         *(const s32 *)(settings + 0x2C), *(const s32 *)(settings + 0x30), 0);
-    target_02004c24(*(const s32 *)(settings + 0x38), 0,
+    SetBg2ControlAffine(*(const s32 *)(settings + 0x38), 0,
                     *(const s32 *)(settings + 0x44),
                     *(const s32 *)(settings + 0x48));
-    target_02004c50(*(const s32 *)(settings + 0x54), 0,
+    SetBg3ControlBitmap(*(const s32 *)(settings + 0x54), 0,
                     *(const s32 *)(settings + 0x5C),
                     *(const s32 *)(settings + 0x60));
     break;
   case 5:
-    target_02004b64(
+    SetBg0Control(
         *(const s32 *)(settings + 0x14), *(const s32 *)(settings + 0x18),
         *(const s32 *)(settings + 0x1C), *(const s32 *)(settings + 0x20), 0);
-    target_02004b98(
+    SetBg1Control(
         *(const s32 *)(settings + 0x24), *(const s32 *)(settings + 0x28),
         *(const s32 *)(settings + 0x2C), *(const s32 *)(settings + 0x30), 0);
     SetMainAffineBackground(
         (AffineScreenSize) * (const int *)(settings + 60), (AffineOverflow)0,
         (ScreenBaseBlock) * (const int *)(settings + 68),
         (CharacterBaseBlock) * (const int *)(settings + 72));
-    target_02004c50(*(const s32 *)(settings + 0x54), 0,
+    SetBg3ControlBitmap(*(const s32 *)(settings + 0x54), 0,
                     *(const s32 *)(settings + 0x5C),
                     *(const s32 *)(settings + 0x60));
     break;
@@ -297,13 +318,13 @@ extern "C" void main_02003e9c_usa_ApplyDisplaySettings(const u8 *settings) {
   default:
     break;
   case 0:
-    target_02004c7c(
+    SetSubBg0Control(
         *(const s32 *)(settings + 0x13C), *(const s32 *)(settings + 0x140),
         *(const s32 *)(settings + 0x144), *(const s32 *)(settings + 0x148), 0);
-    target_02004cb0(
+    SetSubBg1Control(
         *(const s32 *)(settings + 0x14C), *(const s32 *)(settings + 0x150),
         *(const s32 *)(settings + 0x154), *(const s32 *)(settings + 0x158), 0);
-    target_02004ce4(
+    SetSubBg2ControlText(
         *(const s32 *)(settings + 0x15C), *(const s32 *)(settings + 0x168),
         *(const s32 *)(settings + 0x16C), *(const s32 *)(settings + 0x170));
     *(volatile u16 *)0x400100e =
@@ -314,73 +335,73 @@ extern "C" void main_02003e9c_usa_ApplyDisplaySettings(const u8 *settings) {
          (*(const unsigned *)(settings + 392) << 2));
     break;
   case 1:
-    target_02004c7c(
+    SetSubBg0Control(
         *(const s32 *)(settings + 0x13C), *(const s32 *)(settings + 0x140),
         *(const s32 *)(settings + 0x144), *(const s32 *)(settings + 0x148), 0);
-    target_02004cb0(
+    SetSubBg1Control(
         *(const s32 *)(settings + 0x14C), *(const s32 *)(settings + 0x150),
         *(const s32 *)(settings + 0x154), *(const s32 *)(settings + 0x158), 0);
-    target_02004ce4(
+    SetSubBg2ControlText(
         *(const s32 *)(settings + 0x15C), *(const s32 *)(settings + 0x168),
         *(const s32 *)(settings + 0x16C), *(const s32 *)(settings + 0x170));
-    target_02004d10(*(const s32 *)(settings + 0x178), 0,
+    SetSubBg3ControlAffine(*(const s32 *)(settings + 0x178), 0,
                     *(const s32 *)(settings + 0x184),
                     *(const s32 *)(settings + 0x188));
     break;
   case 2:
-    target_02004c7c(
+    SetSubBg0Control(
         *(const s32 *)(settings + 0x13C), *(const s32 *)(settings + 0x140),
         *(const s32 *)(settings + 0x144), *(const s32 *)(settings + 0x148), 0);
-    target_02004cb0(
+    SetSubBg1Control(
         *(const s32 *)(settings + 0x14C), *(const s32 *)(settings + 0x150),
         *(const s32 *)(settings + 0x154), *(const s32 *)(settings + 0x158), 0);
-    target_02004d3c(*(const s32 *)(settings + 0x160), 0,
+    SetSubBg2ControlAffine(*(const s32 *)(settings + 0x160), 0,
                     *(const s32 *)(settings + 0x16C),
                     *(const s32 *)(settings + 0x170));
-    target_02004d10(*(const s32 *)(settings + 0x178), 0,
+    SetSubBg3ControlAffine(*(const s32 *)(settings + 0x178), 0,
                     *(const s32 *)(settings + 0x184),
                     *(const s32 *)(settings + 0x188));
     break;
   case 3:
-    target_02004c7c(
+    SetSubBg0Control(
         *(const s32 *)(settings + 0x13C), *(const s32 *)(settings + 0x140),
         *(const s32 *)(settings + 0x144), *(const s32 *)(settings + 0x148), 0);
-    target_02004cb0(
+    SetSubBg1Control(
         *(const s32 *)(settings + 0x14C), *(const s32 *)(settings + 0x150),
         *(const s32 *)(settings + 0x154), *(const s32 *)(settings + 0x158), 0);
-    target_02004ce4(
+    SetSubBg2ControlText(
         *(const s32 *)(settings + 0x15C), *(const s32 *)(settings + 0x168),
         *(const s32 *)(settings + 0x16C), *(const s32 *)(settings + 0x170));
-    target_02004d68(*(const s32 *)(settings + 0x17C), 0,
+    SetSubBg3ControlBitmap(*(const s32 *)(settings + 0x17C), 0,
                     *(const s32 *)(settings + 0x184),
                     *(const s32 *)(settings + 0x188));
     break;
   case 4:
-    target_02004c7c(
+    SetSubBg0Control(
         *(const s32 *)(settings + 0x13C), *(const s32 *)(settings + 0x140),
         *(const s32 *)(settings + 0x144), *(const s32 *)(settings + 0x148), 0);
-    target_02004cb0(
+    SetSubBg1Control(
         *(const s32 *)(settings + 0x14C), *(const s32 *)(settings + 0x150),
         *(const s32 *)(settings + 0x154), *(const s32 *)(settings + 0x158), 0);
-    target_02004d3c(*(const s32 *)(settings + 0x160), 0,
+    SetSubBg2ControlAffine(*(const s32 *)(settings + 0x160), 0,
                     *(const s32 *)(settings + 0x16C),
                     *(const s32 *)(settings + 0x170));
-    target_02004d68(*(const s32 *)(settings + 0x17C), 0,
+    SetSubBg3ControlBitmap(*(const s32 *)(settings + 0x17C), 0,
                     *(const s32 *)(settings + 0x184),
                     *(const s32 *)(settings + 0x188));
     break;
   case 5:
-    target_02004c7c(
+    SetSubBg0Control(
         *(const s32 *)(settings + 0x13C), *(const s32 *)(settings + 0x140),
         *(const s32 *)(settings + 0x144), *(const s32 *)(settings + 0x148), 0);
-    target_02004cb0(
+    SetSubBg1Control(
         *(const s32 *)(settings + 0x14C), *(const s32 *)(settings + 0x150),
         *(const s32 *)(settings + 0x154), *(const s32 *)(settings + 0x158), 0);
     SetSubAffineBackground(
         (AffineScreenSize) * (const int *)(settings + 356), (AffineOverflow)0,
         (ScreenBaseBlock) * (const int *)(settings + 364),
         (CharacterBaseBlock) * (const int *)(settings + 368));
-    target_02004d68(*(const s32 *)(settings + 0x17C), 0,
+    SetSubBg3ControlBitmap(*(const s32 *)(settings + 0x17C), 0,
                     *(const s32 *)(settings + 0x184),
                     *(const s32 *)(settings + 0x188));
     break;
@@ -393,19 +414,19 @@ extern "C" void main_02003e9c_usa_ApplyDisplaySettings(const u8 *settings) {
   SetDisplayRegister23(*(const s32 *)(settings + 0x190));
   SetDisplayRegister24(*(const s32 *)(settings + 0x194));
   SetDisplayRegister25(*(const s32 *)(settings + 0x198));
-  target_02091324(
+  G2x_SetBGyAffine_(
       0x04000020, (unsigned)(settings + 0x74), *(const s32 *)(settings + 0x84),
       *(const s32 *)(settings + 0x88), *(const s32 *)(settings + 0x8C),
       *(const s32 *)(settings + 0x90));
-  target_02091324(
+  G2x_SetBGyAffine_(
       0x04000030, (unsigned)(settings + 0x94), *(const s32 *)(settings + 0xA4),
       *(const s32 *)(settings + 0xA8), *(const s32 *)(settings + 0xAC),
       *(const s32 *)(settings + 0xB0));
-  target_02091324(
+  G2x_SetBGyAffine_(
       0x04001020, (unsigned)(settings + 0x19C),
       *(const s32 *)(settings + 0x1AC), *(const s32 *)(settings + 0x1B0),
       *(const s32 *)(settings + 0x1B4), *(const s32 *)(settings + 0x1B8));
-  target_02091324(
+  G2x_SetBGyAffine_(
       0x04001030, (unsigned)(settings + 0x1BC),
       *(const s32 *)(settings + 0x1CC), *(const s32 *)(settings + 0x1D0),
       *(const s32 *)(settings + 0x1D4), *(const s32 *)(settings + 0x1D8));
@@ -474,13 +495,13 @@ extern "C" void main_02003e9c_usa_ApplyDisplaySettings(const u8 *settings) {
     *(volatile s16 *)0x04000050 = 0;
     break;
   case 1:
-    target_020913d4(0x04000050, *(const s32 *)(settings + 0x11C),
+    BuildWindowControl(0x04000050, *(const s32 *)(settings + 0x11C),
                     *(const s32 *)(settings + 0x120),
                     *(const s32 *)(settings + 0x124),
                     *(const s32 *)(settings + 0x128));
     break;
   case 2:
-    target_02091418(
+    SetDisplayBlendParams(
         0x04000050, *(const s32 *)(settings + 0x11C),
         *(const s32 *)(settings + 0x120), *(const s32 *)(settings + 0x124),
         *(const s32 *)(settings + 0x128), *(const s32 *)(settings + 0x12C));
@@ -492,13 +513,13 @@ extern "C" void main_02003e9c_usa_ApplyDisplaySettings(const u8 *settings) {
     *(volatile s16 *)0x04001050 = 0;
     break;
   case 1:
-    target_020913d4(0x04001050, *(const s32 *)(settings + 0x244),
+    BuildWindowControl(0x04001050, *(const s32 *)(settings + 0x244),
                     *(const s32 *)(settings + 0x248),
                     *(const s32 *)(settings + 0x24C),
                     *(const s32 *)(settings + 0x250));
     break;
   case 2:
-    target_02091418(
+    SetDisplayBlendParams(
         0x04001050, *(const s32 *)(settings + 0x244),
         *(const s32 *)(settings + 0x248), *(const s32 *)(settings + 0x24C),
         *(const s32 *)(settings + 0x250), *(const s32 *)(settings + 0x254));

@@ -1,3 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetScriptSceneState main_02046dc0_usa_ResetScriptSceneState
+#define FreeHeapLocked target_0200274c
+#define ClearField814 target_02005b48
+#define SetScriptSceneSelectedObject target_0204f410
+#define ResetScriptSceneResources target_02034e08
+#define ResetScriptSceneSlots target_0204d1ec
+#define DynamicCast target_020b6384
+/* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 struct Receiver;
 typedef void (Receiver::*ScriptCallback)(u8 *);
@@ -6,12 +15,12 @@ struct StateFlags {
 };
 extern "C" {
 extern u8 target_020c2810[], target_020c97d8[];
-void target_0200274c(void *), target_02005b48(u8 *), target_0204f410(u8 *, int),
-    target_02034e08(u8 *);
-int target_0204d1ec(u8 *);
+void FreeHeapLocked(void *), ClearField814(u8 *), SetScriptSceneSelectedObject(u8 *, int),
+    ResetScriptSceneResources(u8 *);
+int ResetScriptSceneSlots(u8 *);
 }
 
-extern "C" void main_02046dc0_usa_ResetScriptSceneState(u8 *script) {
+extern "C" void ResetScriptSceneState(u8 *script) {
   {
     int i = 0;
     if (i < 5) {
@@ -30,17 +39,17 @@ extern "C" void main_02046dc0_usa_ResetScriptSceneState(u8 *script) {
   ((StateFlags *)(script + 0xe4))->first = 0;
   ((StateFlags *)(script + 0xe4))->second = 0;
   if (*(void **)(script + 0x308)) {
-    target_0200274c(*(void **)(script + 0x308));
+    FreeHeapLocked(*(void **)(script + 0x308));
     *(void **)(script + 0x308) = 0;
   }
-  target_02005b48(target_020c97d8);
+  ClearField814(target_020c97d8);
   target_020c97d8[0x812] = 0;
   u8 *scene = *(u8 **)(script + 8);
   if (scene)
-    scene = target_020b6384(scene, target_020c0544, target_020c2810, -1);
+    scene = DynamicCast(scene, target_020c0544, target_020c2810, -1);
   if (scene)
-    target_0204f410(scene, target_0204d1ec(script));
-  target_02034e08(target_021cc990);
+    SetScriptSceneSelectedObject(scene, ResetScriptSceneSlots(script));
+  ResetScriptSceneResources(target_021cc990);
   if (*(Receiver **)(script + 0x58) && *(ScriptCallback *)(script + 0xb4))
     ((*(Receiver **)(script + 0x58))->*(*(ScriptCallback *)(script + 0xb4)))(
         script);

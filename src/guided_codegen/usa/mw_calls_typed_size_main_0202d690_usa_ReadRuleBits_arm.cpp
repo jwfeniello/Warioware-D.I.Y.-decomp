@@ -1,6 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadRuleBits main_0202d690_usa_ReadRuleBits
+/* NAMES END */
 typedef unsigned char u8;
 
-extern "C" int main_0202d690_usa_ReadRuleBits(const u8 *data, int bit,
+extern "C" int ReadRuleBits(const u8 *data, int bit,
                                               int width) {
   if (width > 32)
     width = 32;

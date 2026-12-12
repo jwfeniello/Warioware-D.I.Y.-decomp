@@ -1,4 +1,37 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshEditorScrollArrows ov019_02204ce8_usa_point_update
+#define SetEntryAnimation target_02011960
+#define GetEditorToolbarOffset target_02203634
+#define GetSpriteTileNumber target_0200aa84
+#define GetObjectAnimationByte16 target_02031458
+#define _s32_div_f target_020b3f68
+#define FillBufferRange target_01ff8398
+#define CopyTilesWithDefault target_01ff87cc
+#define SetCanvasPixel target_01ff89bc
+#define PlaySoundEffect target_02005ba4
+#define StopSoundHandle_02005be0 target_02005be0
+#define StartWidgetMotionDefault target_0200d75c
+#define StartWidgetMotion target_0200d78c
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define SetAnimationCallback target_0200ee5c
+#define SnapWidgetToAbsolutePosition target_0200ef04
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SetEditorListControlsVisibility target_02034430
+#define HideEditorPanelWithMotion target_02039864
+#define ClampInt_021e93b8 target_021e93b8
+#define LoadEditorPanelTiles_Surface25A0 target_021f697c
+#define LoadEditorPanelTiles_Surface25C8 target_021f69e8
+#define LoadEditorListTilemap_021f7bf8 target_021f7bf8
+#define LoadEditorPanelTilemap_021f7c94 target_021f7c94
+#define PositionEditorPanel_0220421c target_0220421c
+#define SetEditorInputMode2 target_02204418
+#define AnimateEditorPanel target_0220484c
+#define TransitionEditorMode target_02204984
+#define AnimateEditorControl target_02204bf0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,16 +62,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_01ff8398_arg0 {
+struct Data_FillBufferRange_arg0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_01ff87cc_arg0 {
+struct Data_CopyTilesWithDefault_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u32 field_8;
 };
-struct Data_func_01ff89bc_arg0 {
+struct Data_SetCanvasPixel_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[4];
@@ -51,11 +84,11 @@ struct Data_func_01ff89bc_arg0 {
     s32 field_20;
     s32 field_24;
 };
-struct Data_func_02005be0_arg0 {
+struct Data_StopSoundHandle_02005be0_arg0 {
     u32 field_0;
     u8 field_4;
 };
-struct Data_func_0200aa84_arg0 {
+struct Data_GetSpriteTileNumber_arg0 {
     u16 field_0;
     u8 padding_2[22];
     u16 * field_18;
@@ -65,7 +98,7 @@ struct Data_func_0200aa84_arg0 {
     u8 padding_54[72];
     u16 field_9c;
 };
-struct Data_func_0200d75c_arg0 {
+struct Data_StartWidgetMotionDefault_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -74,7 +107,7 @@ struct Data_func_0200d75c_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d78c_arg0 {
+struct Data_StartWidgetMotion_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -83,7 +116,7 @@ struct Data_func_0200d78c_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[8];
@@ -95,12 +128,12 @@ struct Data_func_0200d814_arg0 {
     u8 padding_1d[7];
     u32 field_24;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u8 padding_28[4];
@@ -116,7 +149,7 @@ struct Data_func_0200ee2c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ee5c_arg0 {
+struct Data_SetAnimationCallback_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u8 padding_28[4];
@@ -132,7 +165,7 @@ struct Data_func_0200ee5c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ef04_arg0 {
+struct Data_SnapWidgetToAbsolutePosition_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -150,7 +183,7 @@ struct Data_func_0200ef04_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -168,16 +201,16 @@ struct Data_func_0200f084_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -185,7 +218,7 @@ struct Data_func_02011960_arg0 {
     u8 padding_142[44];
     s16 field_16e;
 };
-struct Data_func_02039864_arg0 {
+struct Data_HideEditorPanelWithMotion_arg0 {
     u8 padding_0[3624];
     s16 field_e28;
     s16 field_e2a;
@@ -1301,41 +1334,41 @@ extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c94f4;
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_0220b5e0;
-s16 target_02203634(struct Data_func_ov019_02203634_arg0 *);
-s32 target_0200aa84(struct Data_func_0200aa84_arg0 *);
-s32 target_02031458(s32, s32, s32);
+s16 GetEditorToolbarOffset(struct Data_func_ov019_02203634_arg0 *);
+s32 GetSpriteTileNumber(struct Data_GetSpriteTileNumber_arg0 *);
+s32 GetObjectAnimationByte16(s32, s32, s32);
 s32 target_021f1b0c(struct Data_func_ov019_021f1b0c_arg0 *, s32, s32, s32);
-u8 * target_020b3f68(s32, s32);
-void target_01ff8398(struct Data_func_01ff8398_arg0 *, s32);
-void target_01ff87cc(struct Data_func_01ff87cc_arg0 *, s32, s32);
-void target_01ff89bc(struct Data_func_01ff89bc_arg0 *, s32, s32, u8);
-void target_02005ba4(void *, s32);
-void target_02005be0(struct Data_func_02005be0_arg0 *, s32);
-void target_0200d75c(struct Data_func_0200d75c_arg0 *, u8, s32, s32, s32, s32);
-void target_0200d78c(struct Data_func_0200d78c_arg0 *, u8, u8, s32, s32, s32, s32);
-void target_0200d814(struct Data_func_0200d814_arg0 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200ee2c(struct Data_func_0200ee2c_arg0 *, s32);
-void target_0200ee5c(struct Data_func_0200ee5c_arg0 *, s32, s32, s32);
-void target_0200ef04(struct Data_func_0200ef04_arg0 *);
-void target_0200f084(struct Data_func_0200f084_arg0 *, s16, s32, u16, u8);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_02034430(void *, s32);
-void target_02039864(struct Data_func_02039864_arg0 *);
-void target_021e93b8(s32 *, s32, s32);
+u8 * _s32_div_f(s32, s32);
+void FillBufferRange(struct Data_FillBufferRange_arg0 *, s32);
+void CopyTilesWithDefault(struct Data_CopyTilesWithDefault_arg0 *, s32, s32);
+void SetCanvasPixel(struct Data_SetCanvasPixel_arg0 *, s32, s32, u8);
+void PlaySoundEffect(void *, s32);
+void StopSoundHandle_02005be0(struct Data_StopSoundHandle_02005be0_arg0 *, s32);
+void StartWidgetMotionDefault(struct Data_StartWidgetMotionDefault_arg0 *, u8, s32, s32, s32, s32);
+void StartWidgetMotion(struct Data_StartWidgetMotion_arg0 *, u8, u8, s32, s32, s32, s32);
+void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void SetAnimationCallback(struct Data_SetAnimationCallback_arg0 *, s32, s32, s32);
+void SnapWidgetToAbsolutePosition(struct Data_SnapWidgetToAbsolutePosition_arg0 *);
+void MoveWidgetToAbsolutePositionAlt(struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *, s16, s32, u16, u8);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void SetEditorListControlsVisibility(void *, s32);
+void HideEditorPanelWithMotion(struct Data_HideEditorPanelWithMotion_arg0 *);
+void ClampInt_021e93b8(s32 *, s32, s32);
 void target_021f33e4(struct Data_func_ov019_021f33e4_arg0 *, s32, s32, s32);
-void target_021f697c(struct Data_func_ov019_021f697c_arg0 *, s32, s32, s32, s32);
-void target_021f69e8(struct Data_func_ov019_021f69e8_arg0 *, s32, s32, s32, s32);
-void target_021f7bf8(void *);
-void target_021f7c94(void);
+void LoadEditorPanelTiles_Surface25A0(struct Data_func_ov019_021f697c_arg0 *, s32, s32, s32, s32);
+void LoadEditorPanelTiles_Surface25C8(struct Data_func_ov019_021f69e8_arg0 *, s32, s32, s32, s32);
+void LoadEditorListTilemap_021f7bf8(void *);
+void LoadEditorPanelTilemap_021f7c94(void);
 void target_021fbc8c(struct Data_func_ov019_021fbc8c_arg0 *, s32, s32);
-void target_0220421c(struct Data_func_ov019_0220421c_arg0 *, s32, s32);
-void target_02204418(void);
-void target_0220484c(struct Data_func_ov019_0220484c_arg0 *);
-void target_02204984(struct Data_func_ov019_02204984_arg0 *);
-void target_02204bf0(struct Data_func_ov019_02204bf0_arg0 *);
+void PositionEditorPanel_0220421c(struct Data_func_ov019_0220421c_arg0 *, s32, s32);
+void SetEditorInputMode2(void);
+void AnimateEditorPanel(struct Data_func_ov019_0220484c_arg0 *);
+void TransitionEditorMode(struct Data_func_ov019_02204984_arg0 *);
+void AnimateEditorControl(struct Data_func_ov019_02204bf0_arg0 *);
 
-void ov019_02204ce8_usa_point_update(struct Data_func_ov019_02204ce8_arg0 *arg0) {
+void RefreshEditorScrollArrows(struct Data_func_ov019_02204ce8_arg0 *arg0) {
     M2C_UNK outgoing_4;
     M2C_UNK outgoing_0;
     s32 temp_r5;
@@ -1350,14 +1383,14 @@ void ov019_02204ce8_usa_point_update(struct Data_func_ov019_02204ce8_arg0 *arg0)
     } else {
         var_r2 = 2;
     }
-    target_02011960((struct Data_func_02011960_arg0 *) (&arg0->padding_59[0x4D7] + 0x13000), 0, var_r2);
+    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (&arg0->padding_59[0x4D7] + 0x13000), 0, var_r2);
     if (temp_r5 >= 1) {
         var_r2_2 = 0;
     } else {
         var_r2_2 = 2;
     }
-    target_02011960((struct Data_func_02011960_arg0 *) (&arg0->padding_59[0xD77] + 0x13000), 0, var_r2_2);
-    target_02011960((struct Data_func_02011960_arg0 *) (&arg0->padding_59[0x19F] + 0x12400), 0, 0);
+    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (&arg0->padding_59[0xD77] + 0x13000), 0, var_r2_2);
+    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (&arg0->padding_59[0x19F] + 0x12400), 0, 0);
     arg0->field_119bc = 1;
     arg0->field_11c04 = 1;
     {

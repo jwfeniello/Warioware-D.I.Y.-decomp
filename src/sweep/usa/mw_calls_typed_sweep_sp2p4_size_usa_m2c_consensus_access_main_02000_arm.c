@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ScriptResetVariableSlot main_02049868_usa_m2c_consensus_access_sweep_sp2p4_calls_s
+#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define GetScriptVariableSlot target_02048db8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,17 +38,17 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern s32 target_021a2c48;
 extern s32 target_021cc990;
 extern u32 target_021cc99c;
-u8 target_0204c6d4();
-void * target_02048db8();
+u8 ResolveScriptVariableOperandU8();
+void * GetScriptVariableSlot();
 
-s32 main_02049868_usa_m2c_consensus_access_sweep_sp2p4_calls_s(void *arg0) {
+s32 ScriptResetVariableSlot(void *arg0) {
     u8 sp0;
     void *temp_r0;
 
     sp0 = 0;
-    target_0204c6d4((void **) arg0, &sp0, &target_021cc99c);
+    ResolveScriptVariableOperandU8((void **) arg0, &sp0, &target_021cc99c);
     if ((u32) sp0 < 8U) {
-        temp_r0 = target_02048db8(&target_021cc990, (u32) sp0);
+        temp_r0 = GetScriptVariableSlot(&target_021cc990, (u32) sp0);
         if (temp_r0 != NULL) {
             M2C_FIELD(temp_r0, s32 *, 0) = 0;
             M2C_FIELD(temp_r0, s32 *, 4) = (s32) target_021a2c48;

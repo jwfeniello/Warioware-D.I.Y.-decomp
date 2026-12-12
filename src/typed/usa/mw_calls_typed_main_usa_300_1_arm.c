@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructAudioRecorder main_0201988c_usa_typed
+#define ChannelBaseDestructor_02018698 target_02018698
+#define DestroyArray target_020b6020
+#define ResetChannelManagerSlots target_02019f64
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,18 +39,18 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern void * target_02018698();
-extern void target_02019f64();
-extern void target_020b6020();
+extern void * ChannelBaseDestructor_02018698();
+extern void ResetChannelManagerSlots();
+extern void DestroyArray();
 
-int ** main_0201988c_usa_typed(int **a1)
+int ** ConstructAudioRecorder(int **a1)
 {
   *a1 = (int *)0x20c09b8u;
-  target_02019f64(a1);
-  target_020b6020((int)(a1 + 981), 16, 92, 0x02019878u);
-  target_020b6020((int)(a1 + 613), 16, 92, 0x02019878u);
-  target_02018698(a1 + 593);
-  target_02018698(a1 + 573);
+  ResetChannelManagerSlots(a1);
+  DestroyArray((int)(a1 + 981), 16, 92, 0x02019878u);
+  DestroyArray((int)(a1 + 613), 16, 92, 0x02019878u);
+  ChannelBaseDestructor_02018698(a1 + 593);
+  ChannelBaseDestructor_02018698(a1 + 573);
   return a1;
 }
 

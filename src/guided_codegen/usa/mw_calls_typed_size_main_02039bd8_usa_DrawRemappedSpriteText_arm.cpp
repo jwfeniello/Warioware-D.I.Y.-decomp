@@ -1,10 +1,23 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawRemappedSpriteText main_02039bd8_usa_DrawRemappedSpriteText
+#define GetSpriteTileNumber target_0200aa84
+#define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
+#define SetRect_0203734c target_0203734c
+#define NNSi_G2dGetTextDirection target_02037360
+#define NNSi_G2dTextCanvasDrawText target_0208b7c8
+#define CountUtf8Characters target_02001174
+#define ConstructImageBuffer target_01ff81c4
+#define InitCanvasSurface target_01ff82f0
+#define DestructImageBuffer target_01ff81fc
+#define MemCopy32 target_020955c4
+/* NAMES END */
 #include "src/guided_codegen/usa/text_direction.h"
 extern "C" {
-int target_0200aa84(u8 *);
-void target_0208b0c4(CharCanvas *, u8 *, int, int, int);
-void target_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
-Direction target_02037360(void *);
-void target_0208b7c8(TextCanvas *, int, int, int, int, const char *, Direction);
+int GetSpriteTileNumber(u8 *);
+void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
+void SetRect_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
+Direction NNSi_G2dGetTextDirection(void *);
+void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
 }
 
 struct SpriteBuffer {
@@ -12,37 +25,37 @@ struct SpriteBuffer {
   u8 *pixels;
   u8 reserved[32];
 };
-extern "C" void target_02001174(const char *), target_01ff81c4(SpriteBuffer *),
-    target_01ff82f0(SpriteBuffer *, int, int), target_01ff81fc(SpriteBuffer *),
-    target_020955c4(const u8 *, u8 *, int);
+extern "C" void CountUtf8Characters(const char *), ConstructImageBuffer(SpriteBuffer *),
+    InitCanvasSurface(SpriteBuffer *, int, int), DestructImageBuffer(SpriteBuffer *),
+    MemCopy32(const u8 *, u8 *, int);
 extern "C" u8 target_020b7f0c[];
 
-extern "C" void main_02039bd8_usa_DrawRemappedSpriteText(
+extern "C" void DrawRemappedSpriteText(
     u8 *sprite, void *font, const char *text, SpriteBuffer *destinationBuffer,
     int color, u8 remap) {
   CharCanvas chars;
   TextCanvas canvas;
   SpriteBuffer buffer;
-  target_02001174(text);
-  int tile = target_0200aa84(sprite + 0xc8);
+  CountUtf8Characters(text);
+  int tile = GetSpriteTileNumber(sprite + 0xc8);
   unsigned base = ((*(short *)(sprite + 0x16c) & 0x30) == 0x10)
                       ? 0x6400000 + tile * 128
                       : 0x6600000 + tile * 128;
   u8 *dest = (u8 *)base;
   if (destinationBuffer)
     dest = destinationBuffer->pixels;
-  target_01ff81c4(&buffer);
-  target_01ff82f0(&buffer, 32, 4);
-  target_0208b0c4(&chars, buffer.pixels, 32, 4, 4);
+  ConstructImageBuffer(&buffer);
+  InitCanvasSurface(&buffer, 32, 4);
+  NNS_G2dCharCanvasInitForOBJ1D(&chars, buffer.pixels, 32, 4, 4);
   chars.methods->clear(&chars, 0);
-  target_0203734c(&canvas, &chars, font, 0, 1);
-  target_0208b7c8(&canvas, 128, 16, color, 0x212, text,
-                  target_02037360(canvas.font));
+  SetRect_0203734c(&canvas, &chars, font, 0, 1);
+  NNSi_G2dTextCanvasDrawText(&canvas, 128, 16, color, 0x212, text,
+                  NNSi_G2dGetTextDirection(canvas.font));
   if (remap) {
     u8 *p = buffer.pixels;
     for (int i = 0; i < 4096; i++, p++)
       *p = target_020b7f0c[*p];
   }
-  target_020955c4(buffer.pixels, dest, 4096);
-  target_01ff81fc(&buffer);
+  MemCopy32(buffer.pixels, dest, 4096);
+  DestructImageBuffer(&buffer);
 }

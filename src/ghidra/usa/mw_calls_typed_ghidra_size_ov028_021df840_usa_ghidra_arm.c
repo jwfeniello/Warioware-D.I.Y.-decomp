@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetAllListWidgetsEnabled ov028_021df840_usa_ghidra
+#define GetEntryAt target_0201168c
+#define SetAnimationActive target_0200ee2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,18 +61,18 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern void * target_0201168c();
-extern void target_0200ee2c();
+extern void * GetEntryAt();
+extern void SetAnimationActive();
 
-void ov028_021df840_usa_ghidra(undefined *arg0,int arg1)
+void SetAllListWidgetsEnabled(undefined *arg0,int arg1)
 
 {
   undefined *arg0_00;
   uint arg1_00;
   
   for (arg1_00 = 0; arg1_00 < *(uint *)(arg0 + 0x2834); arg1_00 = arg1_00 + 1) {
-    arg0_00 = target_0201168c(arg0 + 0x2768,arg1_00);
-    target_0200ee2c(arg0_00,arg1);
+    arg0_00 = GetEntryAt(arg0 + 0x2768,arg1_00);
+    SetAnimationActive(arg0_00,arg1);
   }
   return;
 }

@@ -1,4 +1,46 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EditorShowControlButtonHandler_021f9fa8 ov017_021f9fa8_usa_point_update
+#define SetAnimationCallback target_0200ee5c
+#define ShowControlWithParams target_02012198
+#define ActivateButtonAndPlaySound target_02037bd4
+#define CheckEditorLessonObjectives target_02206ca4
+#define ClearObjectAnimationEntry target_0203039c
+#define ClearObjectNameEntry target_02030f94
+#define GetObjectNameString target_02031018
+#define CountObjectAnimations target_02031408
+#define GetObjectAnimationByte16 target_02031458
+#define ExpandTextMarkers target_0200c084
+#define GetMessageString target_0200c3cc
+#define GetObjectAnimationCapacity target_02031200
+#define GetObjectFrameTileCount target_0203127c
+#define GetFreeObjectTileCount target_0203135c
+#define GetObjectAnimationByte target_02030fec
+#define FreeTextStringBuffer target_0200c05c
+#define LoadTwoResources target_0200136c
+#define PlaySoundEffect target_02005ba4
+#define StopSoundHandle_02005be0 target_02005be0
+#define FillTilemapRange target_02008e20
+#define LoadScreenTilemap target_02009380
+#define InitTextStringBuffer target_0200c034
+#define SetMessageArg target_0200c250
+#define CloseControlIfOpen target_0200e4a4
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveSpriteToObjectPos target_0200f144
+#define RestartControlAnimation target_0200f274
+#define ConfigurePromptActions_02038290 target_02038290
+#define OpenObjectFrameCopyPrompt_02038b48 target_02038b48
+#define RenderResizedAnimationFrames target_021fdd2c
+#define RenderResizedFramePreview_021fde64 target_021fde64
+#define RefreshObjectAnimationPreviews target_021fe09c
+#define RefreshObjectAnimationControls target_021fe5a8
+#define ArrangeEditorFramePreviews target_021fe9f0
+#define UpdateEditorCopyCapacity target_021feef0
+#define SetFrameCopySprite_021ff414 target_021ff414
+#define ShowObjectAnimationFrames target_021ff4e0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,60 +71,60 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02005be0_arg0 {
+struct Data_StopSoundHandle_02005be0_arg0 {
     u8 padding_0[4];
     u8 field_4;
 };
-struct Data_func_02008e20_arg0 {
+struct Data_FillTilemapRange_arg0 {
     u8 padding_0[8];
     u16 field_8;
 };
-struct Data_func_02009380_arg0 {
+struct Data_LoadScreenTilemap_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[6];
     u16 field_e;
 };
-struct Data_func_0200c034_arg0 {
+struct Data_InitTextStringBuffer_arg0 {
     u32 field_0;
     u32 field_4;
 };
-struct Data_func_0200c05c_arg0 {
+struct Data_FreeTextStringBuffer_arg0 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200c084_arg0 {
+struct Data_ExpandTextMarkers_arg0 {
     u32 field_0;
     u32 field_4;
 };
-struct Data_func_0200e4a4_arg0 {
+struct Data_CloseControlIfOpen_arg0 {
     u8 padding_0[44];
     u8 field_2c;
     u8 padding_2d[27];
     u32 field_48;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[44];
     u8 field_2c;
 };
-struct Data_func_0200ee5c_arg0 {
+struct Data_SetAnimationCallback_arg0 {
     u8 padding_0[172];
     u32 field_ac;
     u32 field_b0;
     u32 field_b4;
     u32 field_b8;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_02012198_arg0 {
+struct Data_ShowControlWithParams_arg0 {
     u8 padding_0[12];
     u32 field_c;
     u8 padding_10[188];
@@ -266,52 +308,52 @@ extern s32 target_021a2760;
 extern s32 target_021a2ba4;
 extern s32 target_021a2c64;
 extern s32 target_021cb850;
-extern s32 target_02206ca4;
+extern s32 CheckEditorLessonObjectives;
 extern s32 target_02206dac;
-extern struct Data_func_02008e20_arg0 target_021a0b0c;
-extern struct Data_func_02009380_arg0 target_021a0ad0;
+extern struct Data_FillTilemapRange_arg0 target_021a0b0c;
+extern struct Data_LoadScreenTilemap_arg0 target_021a0ad0;
 extern u32 target_021a2ba0;
 s32 target_0202f5e8();
-s32 target_0203039c();
-s32 target_02030f94();
-s32 target_02031018();
-s32 target_02031408();
-s32 target_02031458();
-s8 * target_0200c084();
-s8 * target_0200c3cc();
-u16 target_02031200();
-u16 target_0203127c();
-u16 target_0203135c();
-u8 target_02030fec();
-void * target_0200c05c();
-void target_0200136c();
-void target_02005ba4();
-void target_02005be0();
-void target_02008e20();
-void target_02009380();
-void target_0200c034();
-void target_0200c250();
-void target_0200e4a4();
-void target_0200ea20();
-void target_0200ee2c();
-void target_0200ee5c();
-void target_0200f084();
-void target_0200f144();
-void target_0200f274();
-void target_02012198();
-void target_02037bd4();
-void target_02038290();
-void target_02038b48();
-void target_021fdd2c();
-void target_021fde64();
-void target_021fe09c();
-void target_021fe5a8();
-void target_021fe9f0();
-void target_021feef0();
-void target_021ff414();
-void target_021ff4e0();
+s32 ClearObjectAnimationEntry();
+s32 ClearObjectNameEntry();
+s32 GetObjectNameString();
+s32 CountObjectAnimations();
+s32 GetObjectAnimationByte16();
+s8 * ExpandTextMarkers();
+s8 * GetMessageString();
+u16 GetObjectAnimationCapacity();
+u16 GetObjectFrameTileCount();
+u16 GetFreeObjectTileCount();
+u8 GetObjectAnimationByte();
+void * FreeTextStringBuffer();
+void LoadTwoResources();
+void PlaySoundEffect();
+void StopSoundHandle_02005be0();
+void FillTilemapRange();
+void LoadScreenTilemap();
+void InitTextStringBuffer();
+void SetMessageArg();
+void CloseControlIfOpen();
+void SetControlVisibility();
+void SetAnimationActive();
+void SetAnimationCallback();
+void MoveWidgetToAbsolutePositionAlt();
+void MoveSpriteToObjectPos();
+void RestartControlAnimation();
+void ShowControlWithParams();
+void ActivateButtonAndPlaySound();
+void ConfigurePromptActions_02038290();
+void OpenObjectFrameCopyPrompt_02038b48();
+void RenderResizedAnimationFrames();
+void RenderResizedFramePreview_021fde64();
+void RefreshObjectAnimationPreviews();
+void RefreshObjectAnimationControls();
+void ArrangeEditorFramePreviews();
+void UpdateEditorCopyCapacity();
+void SetFrameCopySprite_021ff414();
+void ShowObjectAnimationFrames();
 
-void ov017_021f9fa8_usa_point_update(struct Data_func_ov017_021f9fa8_arg0 *arg0, s32 arg1) {
+void EditorShowControlButtonHandler_021f9fa8(struct Data_func_ov017_021f9fa8_arg0 *arg0, s32 arg1) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     s32 outgoing_0;
@@ -319,10 +361,10 @@ void ov017_021f9fa8_usa_point_update(struct Data_func_ov017_021f9fa8_arg0 *arg0,
 
     arg0->field_58 |= 0x80;
     outgoing_0 = 0;
-    target_02037bd4(arg0, (void *) arg1, 0U, 1, outgoing_0);
-    target_0200ee5c((struct Data_func_0200ee5c_arg0 *) (&arg0->padding_59[0xAB7] + 0x9000), 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    ActivateButtonAndPlaySound(arg0, (void *) arg1, 0U, 1, outgoing_0);
+    SetAnimationCallback((struct Data_SetAnimationCallback_arg0 *) (&arg0->padding_59[0xAB7] + 0x9000), 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
     outgoing_0 = 1;
-    target_02012198((struct Data_func_02012198_arg0 *) (&arg0->padding_59[0x37F] + 0xF400), 2, 0x10, 1, (u8) outgoing_0);
+    ShowControlWithParams((struct Data_ShowControlWithParams_arg0 *) (&arg0->padding_59[0x37F] + 0xF400), 2, 0x10, 1, (u8) outgoing_0);
     {
         struct Point { s32 x, y; } point;
         point.x = M2C_FIELD(&target_02205524, u32 *, 0x210);

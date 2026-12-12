@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetLayoutScroll ov030_0223eb30_usa_SetLayoutScroll
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -31,7 +34,7 @@ void target_02243484(int, int, int, int, Rect *);
 void target_02243580(int, int, Rect *);
 }
 
-extern "C" void ov030_0223eb30_usa_SetLayoutScroll(int y) {
+extern "C" void SetLayoutScroll(int y) {
     target_02242540(target_022557bc->top, -1, target_0224ef80[target_022557bc->layout].x, y);
     target_02242540(target_022557bc->bottom, -1, target_0224ef80[target_022557bc->layout].x + 8, y + 8);
     target_0223ecd8(target_022557bc->top, y);

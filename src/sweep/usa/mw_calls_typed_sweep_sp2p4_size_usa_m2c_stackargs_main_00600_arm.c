@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetSpriteTileOffsetForEngine main_020168f8_usa_m2c_stackargs_sweep_sp2p4_natural_s
+#define UploadSpriteTilesToVram target_020087c8
+#define GetSpriteTileOffset target_02016d7c
+#define GetMainSpriteTileOffset target_02016e48
+#define GetSubSpriteTileOffset target_02016ef8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,12 +37,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 target_02016d7c(void *);
-s32 target_02016e48(void *);
-s32 target_02016ef8(void *);
-void target_020087c8(s32, s32, s32, s32, u32 *);
+s32 GetSpriteTileOffset(void *);
+s32 GetMainSpriteTileOffset(void *);
+s32 GetSubSpriteTileOffset(void *);
+void UploadSpriteTilesToVram(s32, s32, s32, s32, u32 *);
 
-void main_020168f8_usa_m2c_stackargs_sweep_sp2p4_natural_s(void *arg0) {
+void GetSpriteTileOffsetForEngine(void *arg0) {
     u32 *outgoing_0;
     s32 temp_r0;
     s32 temp_r0_2;
@@ -48,20 +55,20 @@ void main_020168f8_usa_m2c_stackargs_sweep_sp2p4_natural_s(void *arg0) {
     temp_r1 = M2C_FIELD(arg0, void **, 0);
     if ((temp_r1 != NULL) && (M2C_FIELD(temp_r1, s32 *, 4) != 0)) {
         if ((M2C_FIELD(arg0, s32 *, 4) & 0x30) == 0x30) {
-            temp_r6 = target_02016e48(arg0);
-            temp_r0 = target_02016ef8(arg0);
+            temp_r6 = GetMainSpriteTileOffset(arg0);
+            temp_r0 = GetSubSpriteTileOffset(arg0);
             temp_r3 = M2C_FIELD(arg0, void **, 0);
             outgoing_0 = 0;
-            target_020087c8((M2C_FIELD(arg0, s32 *, 4) & ~0x30) | 0x10, M2C_FIELD(temp_r3, s32 *, 4), temp_r6, M2C_FIELD(temp_r3, s32 *, 8), outgoing_0);
+            UploadSpriteTilesToVram((M2C_FIELD(arg0, s32 *, 4) & ~0x30) | 0x10, M2C_FIELD(temp_r3, s32 *, 4), temp_r6, M2C_FIELD(temp_r3, s32 *, 8), outgoing_0);
             temp_r3_2 = M2C_FIELD(arg0, void **, 0);
             outgoing_0 = 0;
-            target_020087c8((M2C_FIELD(arg0, s32 *, 4) & ~0x30) | 0x20, M2C_FIELD(temp_r3_2, s32 *, 4), temp_r0, M2C_FIELD(temp_r3_2, s32 *, 8), outgoing_0);
+            UploadSpriteTilesToVram((M2C_FIELD(arg0, s32 *, 4) & ~0x30) | 0x20, M2C_FIELD(temp_r3_2, s32 *, 4), temp_r0, M2C_FIELD(temp_r3_2, s32 *, 8), outgoing_0);
             return;
         }
-        temp_r0_2 = target_02016d7c(arg0);
+        temp_r0_2 = GetSpriteTileOffset(arg0);
         temp_r3_3 = M2C_FIELD(arg0, void **, 0);
         outgoing_0 = 0;
-        target_020087c8(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(temp_r3_3, s32 *, 4), temp_r0_2, M2C_FIELD(temp_r3_3, s32 *, 8), outgoing_0);
+        UploadSpriteTilesToVram(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(temp_r3_3, s32 *, 4), temp_r0_2, M2C_FIELD(temp_r3_3, s32 *, 8), outgoing_0);
     }
 }
 

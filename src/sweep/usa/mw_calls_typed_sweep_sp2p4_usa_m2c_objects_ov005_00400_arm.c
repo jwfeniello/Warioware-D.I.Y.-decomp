@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartTransferPromptAndHideSlots ov005_021f17b0_usa_m2c_objects_sweep_sp2p4_args
+#define SetTransferPanelCallback target_021fbcd8
+#define DisableAllTransferSlots target_0220193c
+#define StartTransferPromptAnimation target_02202800
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,15 +43,15 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_021fbcd8();
-M2C_UNK target_0220193c();
-M2C_UNK target_02202800();
+M2C_UNK SetTransferPanelCallback();
+M2C_UNK DisableAllTransferSlots();
+M2C_UNK StartTransferPromptAnimation();
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_02205760;
 
-void ov005_021f17b0_usa_m2c_objects_sweep_sp2p4_args(void *arg0) {
-    target_02202800(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
-    target_0220193c(arg0);
-    target_021fbcd8(arg0, M2C_FIELD(&target_02205760, const Copy2 *, 0x0), 0);
+void StartTransferPromptAndHideSlots(void *arg0) {
+    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    DisableAllTransferSlots(arg0);
+    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205760, const Copy2 *, 0x0), 0);
 }
 

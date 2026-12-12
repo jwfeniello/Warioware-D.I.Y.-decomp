@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawRecordSlotEntry ov008_021e3244_usa_field_method_indexed_raw
+#define SetEntryAnimation target_02011960
+#define IsValidArchiveHeader target_0202da58
+#define SetControlVisibility target_0200ea20
+#define GetSpriteTileNumber target_0200aa84
+#define IsRecordTrackInUse target_02032090
+#define GetRecordSlotData target_02032274
+#define DrawGlyphToImageBuffer target_02039a64
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -57,15 +67,15 @@ typedef int code(...);
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern "C" s32 target_0200aa84(void *);
-extern "C" s32 target_0202da58(void *);
-extern "C" s32 target_02032090(void *, int);
-extern "C" u8 *target_02032274(void *, int);
-extern "C" s32 target_02039a64(void *, void *, void *, int);
+extern "C" s32 GetSpriteTileNumber(void *);
+extern "C" s32 IsValidArchiveHeader(void *);
+extern "C" s32 IsRecordTrackInUse(void *, int);
+extern "C" u8 *GetRecordSlotData(void *, int);
+extern "C" s32 DrawGlyphToImageBuffer(void *, void *, void *, int);
 extern "C" s32 target_021a2bec;
 extern "C" s32 target_021a2c34;
-extern "C" void target_0200ea20(void *, int);
-extern "C" void target_02011960(void *, int, int);
+extern "C" void SetControlVisibility(void *, int);
+extern "C" void SetEntryAnimation(void *, int, int);
 
 struct Item {
     u8 pad0[0xc8];
@@ -90,41 +100,41 @@ struct Object_01ff87cc {
 
 #define BANK(a) ((a) + 0x24c8 + (target_021a2bec << 16))
 
-extern "C" void ov008_021e3244_usa_field_method_indexed_raw(u8 *arg0)
+extern "C" void DrawRecordSlotEntry(u8 *arg0)
 {
     switch (target_021a2c34) {
     case 1: {
-        target_0200ea20(arg0 + 0x2eb84, target_0202da58(BANK(arg0)));
-        if (target_0202da58(BANK(arg0)) == 0)
+        SetControlVisibility(arg0 + 0x2eb84, IsValidArchiveHeader(BANK(arg0)));
+        if (IsValidArchiveHeader(BANK(arg0)) == 0)
             return;
         int count = (arg0 + (target_021a2bec << 16))[0x25ca];
         int i = 0;
         do {
-            target_02011960((Item *)(arg0 + 0x2a684) + i, 0, 0);
+            SetEntryAnimation((Item *)(arg0 + 0x2a684) + i, 0, 0);
             Item *it;
-            if (target_02032090(BANK(arg0), i) != 0) {
+            if (IsRecordTrackInUse(BANK(arg0), i) != 0) {
                 it = (Item *)(arg0 + 0x2a684) + (i + 0x18);
-                target_02011960(it, 0, 0);
-                target_02039a64(arg0, &((Bank *)BANK(arg0))->recs[i], it->sub, 0);
+                SetEntryAnimation(it, 0, 0);
+                DrawGlyphToImageBuffer(arg0, &((Bank *)BANK(arg0))->recs[i], it->sub, 0);
             } else {
                 it = (Item *)(arg0 + 0x2a684) + (i + 0x18);
-                target_02011960(it, 1, 0);
+                SetEntryAnimation(it, 1, 0);
             }
             it->state = 2;
             i++;
         } while (i < 0x18);
         for (i = 0; i < count; i++) {
-            target_02011960((Item *)(arg0 + 0x2a684) + i, 0, 1);
+            SetEntryAnimation((Item *)(arg0 + 0x2a684) + i, 0, 1);
             ((Item *)(arg0 + 0x2a684))[i + 0x18].state = 0;
         }
         break;
     }
     case 2: {
-        target_0200ea20(arg0 + 0x2f7dc, target_0202da58(BANK(arg0)));
+        SetControlVisibility(arg0 + 0x2f7dc, IsValidArchiveHeader(BANK(arg0)));
         int i = 0;
         do {
             u8 *dst = *(u8 **)(arg0 + i * 0x28 + 0x22554);
-            u32 src = (u32)target_02032274(BANK(arg0), i);
+            u32 src = (u32)GetRecordSlotData(BANK(arg0), i);
             int y = 0;
             do {
                 int x = 0;
@@ -141,7 +151,7 @@ extern "C" void ov008_021e3244_usa_field_method_indexed_raw(u8 *arg0)
                 } while (x < 0x60);
                 y++;
             } while (y < 0x40);
-            ((Object_01ff87cc *)(arg0 + 0x22550 + i * 0x28))->method_01ff87cc(0x28, target_0200aa84(((Item *)(arg0 + 0x2ec5c))[i + 4].sub) << 7);
+            ((Object_01ff87cc *)(arg0 + 0x22550 + i * 0x28))->method_01ff87cc(0x28, GetSpriteTileNumber(((Item *)(arg0 + 0x2ec5c))[i + 4].sub) << 7);
             i++;
         } while (i < 4);
         break;

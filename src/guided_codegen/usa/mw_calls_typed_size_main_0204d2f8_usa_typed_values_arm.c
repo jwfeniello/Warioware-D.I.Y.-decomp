@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResolveScriptVariableOperandS8 main_0204d2f8_usa_typed_values
+#define GetScriptVariableSlot target_02048db8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,11 +36,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern s32 target_021cc990;
 s8 target_0204d2f8(void **, s8 *, u32 *);
-void * target_02048db8(M2C_UNK *, u32);
+void * GetScriptVariableSlot(M2C_UNK *, u32);
 
 struct TaggedValue { u32 kind; union { s32 word; s16 half; s8 signedByte; u8 unsignedByte; } data; };
 
-s8 main_0204d2f8_usa_typed_values(void **context, s8 *destination, const struct TaggedValue *value) {
+s8 ResolveScriptVariableOperandS8(void **context, s8 *destination, const struct TaggedValue *value) {
     s8 index;
     u32 kind;
 
@@ -65,7 +69,7 @@ s8 main_0204d2f8_usa_typed_values(void **context, s8 *destination, const struct 
     case 6:
         index = (s8) value->data.signedByte;
         if (((s32) index >= 0) && ((s32) index < 8)) {
-            target_0204d2f8(context, destination, target_02048db8(&target_021cc990, (u8) index));
+            target_0204d2f8(context, destination, GetScriptVariableSlot(&target_021cc990, (u8) index));
         }
         break;
     }

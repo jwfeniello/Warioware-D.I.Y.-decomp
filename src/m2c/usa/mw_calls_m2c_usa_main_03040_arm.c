@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define MemCopyAsm target_020956d8
+#define WakeThreadIfNotDone target_020933e0
+#define OS_Sleep target_020936b0
+#define OS_GetProcMode target_02094bd0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,11 +40,11 @@ typedef s64 M2C_UNK64;
  target_0207e1bc();
  target_0207e1f8();
  target_02087264();
- target_020933e0();
- target_020936b0();
- target_02094b6c();
- target_02094b80();
- target_020956d8();
+ WakeThreadIfNotDone();
+ OS_Sleep();
+ DisableIrq();
+ SetIrqDisableBit();
+ MemCopyAsm();
 extern M2C_UNK target_021cdba4;
 extern s32 target_02079ce8();
 extern s32 target_0207a104();
@@ -51,7 +59,7 @@ s32 target_0207a59c();
 s32 target_0207a5d0();
 s32 target_0207b2a8();
 s32 target_0207fa58();
-s32 target_02094bd0();
+s32 OS_GetProcMode();
 
 s32 main_02079cb8_usa_m2c(void *arg0) {
     s32 var_r1;
@@ -104,7 +112,7 @@ s32 main_0207a2d8_usa_m2c(s32 arg0) {
     s32 temp_r6;
     s32 temp_r7;
 
-    temp_r5 = target_02094b6c();
+    temp_r5 = DisableIrq();
     temp_r6 = M2C_FIELD(&target_021cdba4, s32 *, 0);
     temp_r7 = M2C_FIELD(&target_021cdba4, s32 *, 4);
     M2C_FIELD(&target_021cdba4, s32 *, 0) = 0;
@@ -112,7 +120,7 @@ s32 main_0207a2d8_usa_m2c(s32 arg0) {
     temp_r4 = target_0207fa58(arg0);
     M2C_FIELD(&target_021cdba4, s32 *, 0) = temp_r6;
     M2C_FIELD(&target_021cdba4, s32 *, 4) = temp_r7;
-    target_02094b80(temp_r5);
+    SetIrqDisableBit(temp_r5);
     return temp_r4;
 }
 
@@ -125,8 +133,8 @@ s32 main_02079ce8_usa_m2c(s32 arg0) {
 
 s32 main_0207a358_usa_m2c(void) {
     if (target_021cdb94 == 0) {
-        if (((target_021cd94c & 3) == 1) && (target_02094bd0() != 0x12)) {
-            target_020936b0(0xA);
+        if (((target_021cd94c & 3) == 1) && (OS_GetProcMode() != 0x12)) {
+            OS_Sleep(0xA);
         }
     } else if (target_021cd948 == 0) {
         target_021cd948 = target_021cdb94;
@@ -155,7 +163,7 @@ s32 main_02079dec_usa_m2c(void *arg0) {
         var_r1 = 0;
     }
     if (var_r1 != 0) {
-        target_020933e0(M2C_FIELD(temp_r4, s32 *, 0x68) + 0x20);
+        WakeThreadIfNotDone(M2C_FIELD(temp_r4, s32 *, 0x68) + 0x20);
         target_0207e1bc();
         target_0207e1f8();
         target_0207e024();
@@ -168,10 +176,10 @@ s32 main_02079dec_usa_m2c(void *arg0) {
         var_r0 = M2C_FIELD(temp_r4, s32 *, 0x64);
     }
     target_020785c4(var_r0, 0);
-    temp_r5 = target_02094b6c();
+    temp_r5 = DisableIrq();
     target_0207a524(temp_r4);
     target_0207a50c(temp_r4);
-    target_02094b80(temp_r5);
+    SetIrqDisableBit(temp_r5);
     M2C_FIELD(temp_r4, s16 *, 0x70) = (s16) (M2C_FIELD(temp_r4, s16 *, 0x70) | 0x20);
     return 0;
 }
@@ -219,12 +227,12 @@ s32 main_02079b74_usa_m2c(s32 arg0, s32 arg1, void *arg2) {
         }
     }
     if (var_r4 > 0) {
-        target_020956d8(M2C_FIELD(arg2, s32 *, 0x10), arg0, var_r4);
+        MemCopyAsm(M2C_FIELD(arg2, s32 *, 0x10), arg0, var_r4);
         M2C_FIELD(arg2, s32 *, 0x10) = (s32) (M2C_FIELD(arg2, s32 *, 0x10) + var_r4);
         M2C_FIELD(arg2, s32 *, 0x14) = (s32) (M2C_FIELD(arg2, s32 *, 0x14) - var_r4);
     }
     if (var_r5 > 0) {
-        target_020956d8(M2C_FIELD(arg2, s32 *, 0x18), arg0 + var_r4, var_r5);
+        MemCopyAsm(M2C_FIELD(arg2, s32 *, 0x18), arg0 + var_r4, var_r5);
         M2C_FIELD(arg2, s32 *, 0x18) = (s32) (M2C_FIELD(arg2, s32 *, 0x18) + var_r5);
         M2C_FIELD(arg2, s32 *, 0x1C) = (s32) (M2C_FIELD(arg2, s32 *, 0x1C) - var_r5);
     }

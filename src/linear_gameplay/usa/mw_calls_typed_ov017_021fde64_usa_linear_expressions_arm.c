@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RenderResizedFramePreview_021fde64 ov017_021fde64_usa_linear_expressions
+#define RenderResizedAnimationFrames target_021fdd2c
+#define GetObjectAnimationByte target_02030fec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,23 +35,23 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-extern s32 target_02030fec(s32, u32);
+extern s32 GetObjectAnimationByte(s32, u32);
 extern u8 target_021a2ba4[];
 extern u8 target_021cad24[];
-extern void target_021fdd2c(void *, s32, s32, s32);
+extern void RenderResizedAnimationFrames(void *, s32, s32, s32);
 
-void ov017_021fde64_usa_linear_expressions(void * arg0, s32 arg1) {
+void RenderResizedFramePreview_021fde64(void * arg0, s32 arg1) {
     s32 result2;
-    result2 = target_02030fec((*(u32 *)((((u32)target_021cad24) + 0xb2c))), (*(u32 *)(((u32)target_021a2ba4))));
+    result2 = GetObjectAnimationByte((*(u32 *)((((u32)target_021cad24) + 0xb2c))), (*(u32 *)(((u32)target_021a2ba4))));
     if (((u32)(arg1) == (u32)(result2))) {
-        target_021fdd2c((void *)(((u32)arg0)), arg1, 0, 0);
+        RenderResizedAnimationFrames((void *)(((u32)arg0)), arg1, 0, 0);
         return;
     }
     if (((s32)(arg1) < (s32)(result2))) {
-        target_021fdd2c((void *)(((u32)arg0)), arg1, ((0x20u - ((result2 + 0x1) << 3)) - (*(s16 *)((((u32)arg0) + 0x8e18)))), ((0x20u - ((result2 + 0x1) << 3)) - (*(s16 *)((((u32)arg0) + 0x8e1a)))));
+        RenderResizedAnimationFrames((void *)(((u32)arg0)), arg1, ((0x20u - ((result2 + 0x1) << 3)) - (*(s16 *)((((u32)arg0) + 0x8e18)))), ((0x20u - ((result2 + 0x1) << 3)) - (*(s16 *)((((u32)arg0) + 0x8e1a)))));
         return;
     }
-    target_021fdd2c((void *)(((u32)arg0)), arg1, ((0x20u - ((result2 + 0x1) << 3)) + (*(s16 *)((((u32)arg0) + 0x8e18)))), ((0x20u - ((result2 + 0x1) << 3)) + (*(s16 *)((((u32)arg0) + 0x8e1a)))));
+    RenderResizedAnimationFrames((void *)(((u32)arg0)), arg1, ((0x20u - ((result2 + 0x1) << 3)) + (*(s16 *)((((u32)arg0) + 0x8e18)))), ((0x20u - ((result2 + 0x1) << 3)) + (*(s16 *)((((u32)arg0) + 0x8e1a)))));
     return;
 }
 

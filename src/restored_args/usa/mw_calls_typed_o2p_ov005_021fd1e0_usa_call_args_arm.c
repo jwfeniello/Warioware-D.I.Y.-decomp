@@ -1,4 +1,48 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ToggleTransferModeWithTransition ov005_021fd1e0_usa_call_args
+#define NormalizeTransferMode target_0220247c
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ToggleTransferPanelLayout target_021fd248
+#define ClearSaveRecordIfEnabled target_0202878c
+#define IsValidArchiveHeader target_0202da58
+#define IsEntryFlagSet target_020400d8
+#define IsTransferReceiveModeActive target_021ea9f4
+#define IsTransferSendModeActive target_021fa288
+#define HandleTransferPromptChoiceState target_021fe940
+#define CheckTransferChoiceResult target_021fea1c
+#define IsTransferChannelIdle target_021ff5a0
+#define SetTransferChannelByte target_0220137c
+#define GetMessageString target_0200c3cc
+#define PlaySoundEffectAlt target_02005bb0
+#define SetWidgetSpritePriority target_0200a90c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetAnimationTotalDuration target_0200ac00
+#define EnableButtonAndRefresh target_0200e47c
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define SetEntryAnimation target_02011960
+#define RequestChannelClose_0201dd94 target_0201dd94
+#define SetTransferChoiceFlags target_0201de60
+#define RequestChannelTransition target_0201def8
+#define GetScenePromptConfig target_0203a2dc
+#define DrawMenuEntryBarChart target_02041490
+#define LayoutMenuPanelByMode target_02041bbc
+#define StartWidgetFadeOutAnimation target_02042694
+#define SetField2AC target_02042c20
+#define StartTransferPromptAction target_021fc26c
+#define SetTransferDialogText target_021fc71c
+#define ShowTransferChoiceWidgets_021fd478 target_021fd478
+#define UpdateTransferChannelInfo target_021ff8f0
+#define ResetTransferPromptState target_021ff934
+#define ResetTransferPromptFields target_021fff00
+#define SetTransferSlotEnabled target_0220185c
+#define UpdateTransferChoiceWidgets target_02201a5c
+#define RefreshTransferPanelEntrySprites target_02201b00
+#define SetTransferPromptEnabled target_02201bec
+#define QueueOrPlaySoundEffect target_02201d50
+#define SetTransferSelectionPreview target_02201e48
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +73,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200a90c_arg0 {
+struct Data_SetWidgetSpritePriority_arg0 {
     u8 padding_0[12];
     s32 field_c;
     s32 field_10;
@@ -44,99 +88,99 @@ struct Data_func_0200a90c_arg0 {
     u32 field_94;
     u32 field_98;
 };
-struct Data_func_0200aa2c_arg0_field1c {
+struct Data_SetSpriteAnimationIndex_arg0_field1c {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field24 {
+struct Data_SetSpriteAnimationIndex_arg0_field24 {
     u8 padding_0[4];
     u16 field_4;
 };
-struct Data_func_0200aa2c_arg0_field3c {
+struct Data_SetSpriteAnimationIndex_arg0_field3c {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54_fieldc {
+struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54 {
+struct Data_SetSpriteAnimationIndex_arg0_field54 {
     u8 padding_0[12];
-    struct Data_func_0200aa2c_arg0_field54_fieldc * field_c;
+    struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc * field_c;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
-    struct Data_func_0200aa2c_arg0_field1c * field_1c;
+    struct Data_SetSpriteAnimationIndex_arg0_field1c * field_1c;
     u8 padding_20[4];
-    struct Data_func_0200aa2c_arg0_field24 * field_24;
+    struct Data_SetSpriteAnimationIndex_arg0_field24 * field_24;
     u8 padding_28[4];
     u32 field_2c;
     u8 padding_30[12];
-    struct Data_func_0200aa2c_arg0_field3c * field_3c;
+    struct Data_SetSpriteAnimationIndex_arg0_field3c * field_3c;
     u8 padding_40[16];
     u32 field_50;
-    struct Data_func_0200aa2c_arg0_field54 * field_54;
+    struct Data_SetSpriteAnimationIndex_arg0_field54 * field_54;
     u32 field_58;
     u8 padding_5c[28];
     s16 field_78;
 };
-struct Data_func_0200ac00_arg0_field1c {
+struct Data_SetAnimationTotalDuration_arg0_field1c {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200ac00_arg0_field20 {
+struct Data_SetAnimationTotalDuration_arg0_field20 {
     u8 padding_0[4];
     u16 field_4;
 };
-struct Data_func_0200ac00_arg0_field24 {
+struct Data_SetAnimationTotalDuration_arg0_field24 {
     u8 padding_0[4];
     u16 field_4;
 };
-struct Data_func_0200ac00_arg0_field3c {
+struct Data_SetAnimationTotalDuration_arg0_field3c {
     u16 field_0;
     u16 field_2;
     u32 field_4;
     u8 padding_8[4];
     u32 field_c;
 };
-struct Data_func_0200ac00_arg0_field54_fieldc {
+struct Data_SetAnimationTotalDuration_arg0_field54_fieldc {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200ac00_arg0_field54 {
+struct Data_SetAnimationTotalDuration_arg0_field54 {
     u8 padding_0[12];
-    struct Data_func_0200ac00_arg0_field54_fieldc * field_c;
+    struct Data_SetAnimationTotalDuration_arg0_field54_fieldc * field_c;
 };
-struct Data_func_0200ac00_arg0 {
+struct Data_SetAnimationTotalDuration_arg0 {
     u8 padding_0[28];
-    struct Data_func_0200ac00_arg0_field1c * field_1c;
-    struct Data_func_0200ac00_arg0_field20 * field_20;
-    struct Data_func_0200ac00_arg0_field24 * field_24;
+    struct Data_SetAnimationTotalDuration_arg0_field1c * field_1c;
+    struct Data_SetAnimationTotalDuration_arg0_field20 * field_20;
+    struct Data_SetAnimationTotalDuration_arg0_field24 * field_24;
     u32 field_28;
     u32 field_2c;
     s32 field_30;
     s32 field_34;
     u8 padding_38[4];
-    struct Data_func_0200ac00_arg0_field3c * field_3c;
+    struct Data_SetAnimationTotalDuration_arg0_field3c * field_3c;
     u32 field_40;
     u32 field_44;
     u32 field_48;
     u16 field_4c;
     u8 padding_4e[2];
     u32 field_50;
-    struct Data_func_0200ac00_arg0_field54 * field_54;
+    struct Data_SetAnimationTotalDuration_arg0_field54 * field_54;
     u32 field_58;
     u8 padding_5c[28];
     u16 field_78;
 };
-struct Data_func_0200c3cc_result {
+struct Data_GetMessageString_result {
     u8 padding_0[1];
     s8 field_1;
     s8 field_2;
 };
-struct Data_func_0200e47c_arg0 {
+struct Data_EnableButtonAndRefresh_arg0 {
     u8 padding_0[36];
     u32 field_24;
     u8 padding_28[4];
@@ -158,12 +202,12 @@ struct Data_func_0200e47c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[36];
     s32 field_24;
     u8 padding_28[4];
@@ -179,16 +223,16 @@ struct Data_func_0200ee2c_arg0 {
     u32 field_b4;
     s32 field_b8;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -200,7 +244,7 @@ struct Data_func_0201dc78_arg0 {
     u8 padding_0[9164];
     u32 field_23cc;
 };
-struct Data_func_0201dd94_arg0 {
+struct Data_RequestChannelClose_0201dd94_arg0 {
     u8 padding_0[9080];
     u32 field_2378;
     u8 padding_237c[67];
@@ -212,12 +256,12 @@ struct Data_func_0201dd94_arg0 {
     u8 padding_23c6[6];
     u32 field_23cc;
 };
-struct Data_func_0201de60_arg0 {
+struct Data_SetTransferChoiceFlags_arg0 {
     u8 padding_0[6753];
     u8 field_1a61;
     u8 field_1a62;
 };
-struct Data_func_0201def8_arg0 {
+struct Data_RequestChannelTransition_arg0 {
     u8 padding_0[9076];
     u16 field_2374;
     u8 padding_2376[2];
@@ -231,7 +275,7 @@ struct Data_func_0201def8_arg0 {
     u8 padding_23c7[5];
     u32 field_23cc;
 };
-struct Data_func_0202878c_arg1 {
+struct Data_ClearSaveRecordIfEnabled_arg1 {
     u8 padding_0[165];
     u8 field_a5;
     u8 field_a6;
@@ -240,16 +284,16 @@ struct Data_func_0202878c_arg1 {
     u8 padding_e2[2];
     u32 field_e4;
 };
-struct Data_func_0202878c_arg0 {
+struct Data_ClearSaveRecordIfEnabled_arg0 {
     u8 padding_0[80];
     u32 field_50;
     u16 field_54;
 };
-struct Data_func_0202da58_arg0 {
+struct Data_IsValidArchiveHeader_arg0 {
     u16 field_0;
     u16 field_2;
 };
-struct Data_func_0203a2dc_arg0 {
+struct Data_GetScenePromptConfig_arg0 {
     u8 padding_0[12];
     u32 field_c;
     u8 padding_10[352];
@@ -259,12 +303,12 @@ struct Data_func_0203a2dc_arg0 {
     u8 padding_17c[12];
     u8 field_188;
 };
-struct Data_func_02041490_arg0_field220 {
+struct Data_DrawMenuEntryBarChart_arg0_field220 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_02041490_arg0_field294 {
+struct Data_DrawMenuEntryBarChart_arg0_field294 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[24];
@@ -273,7 +317,7 @@ struct Data_func_02041490_arg0_field294 {
     u8 padding_22[332];
     s16 field_16e;
 };
-struct Data_func_02041490_arg0_field298 {
+struct Data_DrawMenuEntryBarChart_arg0_field298 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[24];
@@ -282,7 +326,7 @@ struct Data_func_02041490_arg0_field298 {
     u8 padding_22[332];
     s16 field_16e;
 };
-struct Data_func_02041490_arg0_field29c {
+struct Data_DrawMenuEntryBarChart_arg0_field29c {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[24];
@@ -291,7 +335,7 @@ struct Data_func_02041490_arg0_field29c {
     u8 padding_22[332];
     s16 field_16e;
 };
-struct Data_func_02041490_arg0_field2a0 {
+struct Data_DrawMenuEntryBarChart_arg0_field2a0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[24];
@@ -300,7 +344,7 @@ struct Data_func_02041490_arg0_field2a0 {
     u8 padding_22[332];
     s16 field_16e;
 };
-struct Data_func_02041490_arg0_field2a4 {
+struct Data_DrawMenuEntryBarChart_arg0_field2a4 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[24];
@@ -309,7 +353,7 @@ struct Data_func_02041490_arg0_field2a4 {
     u8 padding_22[332];
     s16 field_16e;
 };
-struct Data_func_02041490_arg0_field2a8 {
+struct Data_DrawMenuEntryBarChart_arg0_field2a8 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[24];
@@ -318,7 +362,7 @@ struct Data_func_02041490_arg0_field2a8 {
     u8 padding_22[332];
     s16 field_16e;
 };
-struct Data_func_02041490_arg0_field2ac {
+struct Data_DrawMenuEntryBarChart_arg0_field2ac {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -330,7 +374,7 @@ struct Data_func_02041490_arg0_field2ac {
     u8 padding_4c[112];
     u8 field_bc;
 };
-struct Data_func_02041490_arg0 {
+struct Data_DrawMenuEntryBarChart_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -350,50 +394,50 @@ struct Data_func_02041490_arg0 {
     u32 field_1c8;
     u32 field_1cc;
     u8 padding_1d0[80];
-    struct Data_func_02041490_arg0_field220 * field_220;
+    struct Data_DrawMenuEntryBarChart_arg0_field220 * field_220;
     u32 field_224;
     u32 field_228;
     u32 field_22c;
     u32 field_230;
     u8 padding_234[96];
-    struct Data_func_02041490_arg0_field294 * field_294;
-    struct Data_func_02041490_arg0_field298 * field_298;
-    struct Data_func_02041490_arg0_field29c * field_29c;
-    struct Data_func_02041490_arg0_field2a0 * field_2a0;
-    struct Data_func_02041490_arg0_field2a4 * field_2a4;
-    struct Data_func_02041490_arg0_field2a8 * field_2a8;
-    struct Data_func_02041490_arg0_field2ac * field_2ac;
+    struct Data_DrawMenuEntryBarChart_arg0_field294 * field_294;
+    struct Data_DrawMenuEntryBarChart_arg0_field298 * field_298;
+    struct Data_DrawMenuEntryBarChart_arg0_field29c * field_29c;
+    struct Data_DrawMenuEntryBarChart_arg0_field2a0 * field_2a0;
+    struct Data_DrawMenuEntryBarChart_arg0_field2a4 * field_2a4;
+    struct Data_DrawMenuEntryBarChart_arg0_field2a8 * field_2a8;
+    struct Data_DrawMenuEntryBarChart_arg0_field2ac * field_2ac;
 };
-struct Data_func_02041490_arg1 {
+struct Data_DrawMenuEntryBarChart_arg1 {
     u8 padding_0[172];
     u16 field_ac;
 };
-struct Data_func_02041bbc_arg0_field220 {
+struct Data_LayoutMenuPanelByMode_arg0_field220 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
 };
-struct Data_func_02041bbc_arg0_field224 {
+struct Data_LayoutMenuPanelByMode_arg0_field224 {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_02041bbc_arg0_field228 {
+struct Data_LayoutMenuPanelByMode_arg0_field228 {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_02041bbc_arg0_field22c {
+struct Data_LayoutMenuPanelByMode_arg0_field22c {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_02041bbc_arg0_field230 {
+struct Data_LayoutMenuPanelByMode_arg0_field230 {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_02041bbc_arg0_field2ac {
+struct Data_LayoutMenuPanelByMode_arg0_field2ac {
     u8 padding_0[72];
     u32 field_48;
 };
-struct Data_func_02041bbc_arg0 {
+struct Data_LayoutMenuPanelByMode_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -412,15 +456,15 @@ struct Data_func_02041bbc_arg0 {
     u8 field_1d2;
     u8 field_1d3;
     u8 padding_1d4[76];
-    struct Data_func_02041bbc_arg0_field220 * field_220;
-    struct Data_func_02041bbc_arg0_field224 * field_224;
-    struct Data_func_02041bbc_arg0_field228 * field_228;
-    struct Data_func_02041bbc_arg0_field22c * field_22c;
-    struct Data_func_02041bbc_arg0_field230 * field_230;
+    struct Data_LayoutMenuPanelByMode_arg0_field220 * field_220;
+    struct Data_LayoutMenuPanelByMode_arg0_field224 * field_224;
+    struct Data_LayoutMenuPanelByMode_arg0_field228 * field_228;
+    struct Data_LayoutMenuPanelByMode_arg0_field22c * field_22c;
+    struct Data_LayoutMenuPanelByMode_arg0_field230 * field_230;
     u8 padding_234[120];
-    struct Data_func_02041bbc_arg0_field2ac * field_2ac;
+    struct Data_LayoutMenuPanelByMode_arg0_field2ac * field_2ac;
 };
-struct Data_func_02042694_arg0 {
+struct Data_StartWidgetFadeOutAnimation_arg0 {
     u8 padding_0[36];
     u32 field_24;
     u32 field_28;
@@ -441,7 +485,7 @@ struct Data_func_02042694_arg0 {
     u32 field_b4;
     u32 field_b8;
 };
-struct Data_func_02042c20_arg0 {
+struct Data_SetField2AC_arg0 {
     u8 padding_0[684];
     u32 field_2ac;
 };
@@ -956,50 +1000,50 @@ extern M2C_UNK target_02205588;
 extern M2C_UNK target_022055f8;
 extern s32 target_021a2760;
 extern struct Data_func_0201dc78_arg0 *target_021a2b34;
-extern struct Data_func_0202da58_arg0 target_021a5d24;
-s32 target_0202878c(struct Data_func_0202878c_arg0 *, struct Data_func_0202878c_arg1 *, s32);
-s32 target_0202da58(struct Data_func_0202da58_arg0 *);
-s32 target_020400d8(s32, s32);
-s32 target_021ea9f4(struct Data_func_ov005_021ea9f4_arg0 *);
-s32 target_021fa288(struct Data_func_ov005_021fa288_arg0 *);
-s32 target_021fe940(struct Data_func_ov005_021fe940_arg0 *, s32, s32, s32);
-s32 target_021fea1c(struct Data_func_ov005_021fea1c_arg0 *, s32, s32, s32);
-s32 target_021ff5a0(void *);
-s32 target_0220137c(struct Data_func_ov005_0220137c_arg0 *);
-s32 target_0220247c(s32);
-struct Data_func_0200c3cc_result * target_0200c3cc(M2C_UNK *, s32);
-void target_02005bb0(void *, s32);
-void target_0200a90c(struct Data_func_0200a90c_arg0 *);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_0200ac00(struct Data_func_0200ac00_arg0 *);
-void target_0200e47c(struct Data_func_0200e47c_arg0 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200ee2c(struct Data_func_0200ee2c_arg0 *, s32);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_0201dd94(struct Data_func_0201dd94_arg0 *);
-void target_0201de60(struct Data_func_0201de60_arg0 *);
-void target_0201def8(struct Data_func_0201def8_arg0 *);
-void target_02037bd4(void *, u32 *, u8, s32, s32);
-void target_0203a2dc(struct Data_func_0203a2dc_arg0 *, u32);
-void target_02041490(struct Data_func_02041490_arg0 *, struct Data_func_02041490_arg1 *, M2C_UNK *, s32);
-void target_02041bbc(struct Data_func_02041bbc_arg0 *, u32);
-void target_02042694(struct Data_func_02042694_arg0 *);
-void target_02042c20(struct Data_func_02042c20_arg0 *, void *);
-void target_021fc26c(struct Data_func_ov005_021fc26c_arg0 *, s32, s32);
-void target_021fc71c(struct Data_func_ov005_021fc71c_arg0 *, s8 *, s32);
-void target_021fd248(struct Data_func_ov005_021fd248_arg0 *, int);
-void target_021fd478(struct Data_func_ov005_021fd478_arg0 *);
-void target_021ff8f0(struct Data_func_ov005_021ff8f0_arg0 *);
-void target_021ff934(struct Data_func_ov005_021ff934_arg0 *);
-void target_021fff00(struct Data_func_ov005_021fff00_arg0 *);
-void target_0220185c(void *, s32, s32, s32);
-void target_02201a5c(struct Data_func_ov005_02201a5c_arg0 *, u32 *, s32, s32);
-void target_02201b00(struct Data_func_ov005_02201b00_arg0 *, struct Data_func_ov005_02201b00_arg1 *, s32, s32);
-void target_02201bec(struct Data_func_ov005_02201bec_arg0 *, s32, s8);
-void target_02201d50(void *, s32, s32, s8);
-void target_02201e48(struct Data_func_ov005_02201e48_arg0 *, s32, s32, u32);
+extern struct Data_IsValidArchiveHeader_arg0 target_021a5d24;
+s32 ClearSaveRecordIfEnabled(struct Data_ClearSaveRecordIfEnabled_arg0 *, struct Data_ClearSaveRecordIfEnabled_arg1 *, s32);
+s32 IsValidArchiveHeader(struct Data_IsValidArchiveHeader_arg0 *);
+s32 IsEntryFlagSet(s32, s32);
+s32 IsTransferReceiveModeActive(struct Data_func_ov005_021ea9f4_arg0 *);
+s32 IsTransferSendModeActive(struct Data_func_ov005_021fa288_arg0 *);
+s32 HandleTransferPromptChoiceState(struct Data_func_ov005_021fe940_arg0 *, s32, s32, s32);
+s32 CheckTransferChoiceResult(struct Data_func_ov005_021fea1c_arg0 *, s32, s32, s32);
+s32 IsTransferChannelIdle(void *);
+s32 SetTransferChannelByte(struct Data_func_ov005_0220137c_arg0 *);
+s32 NormalizeTransferMode(s32);
+struct Data_GetMessageString_result * GetMessageString(M2C_UNK *, s32);
+void PlaySoundEffectAlt(void *, s32);
+void SetWidgetSpritePriority(struct Data_SetWidgetSpritePriority_arg0 *);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void SetAnimationTotalDuration(struct Data_SetAnimationTotalDuration_arg0 *);
+void EnableButtonAndRefresh(struct Data_EnableButtonAndRefresh_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void RequestChannelClose_0201dd94(struct Data_RequestChannelClose_0201dd94_arg0 *);
+void SetTransferChoiceFlags(struct Data_SetTransferChoiceFlags_arg0 *);
+void RequestChannelTransition(struct Data_RequestChannelTransition_arg0 *);
+void ActivateButtonAndPlaySound(void *, u32 *, u8, s32, s32);
+void GetScenePromptConfig(struct Data_GetScenePromptConfig_arg0 *, u32);
+void DrawMenuEntryBarChart(struct Data_DrawMenuEntryBarChart_arg0 *, struct Data_DrawMenuEntryBarChart_arg1 *, M2C_UNK *, s32);
+void LayoutMenuPanelByMode(struct Data_LayoutMenuPanelByMode_arg0 *, u32);
+void StartWidgetFadeOutAnimation(struct Data_StartWidgetFadeOutAnimation_arg0 *);
+void SetField2AC(struct Data_SetField2AC_arg0 *, void *);
+void StartTransferPromptAction(struct Data_func_ov005_021fc26c_arg0 *, s32, s32);
+void SetTransferDialogText(struct Data_func_ov005_021fc71c_arg0 *, s8 *, s32);
+void ToggleTransferPanelLayout(struct Data_func_ov005_021fd248_arg0 *, int);
+void ShowTransferChoiceWidgets_021fd478(struct Data_func_ov005_021fd478_arg0 *);
+void UpdateTransferChannelInfo(struct Data_func_ov005_021ff8f0_arg0 *);
+void ResetTransferPromptState(struct Data_func_ov005_021ff934_arg0 *);
+void ResetTransferPromptFields(struct Data_func_ov005_021fff00_arg0 *);
+void SetTransferSlotEnabled(void *, s32, s32, s32);
+void UpdateTransferChoiceWidgets(struct Data_func_ov005_02201a5c_arg0 *, u32 *, s32, s32);
+void RefreshTransferPanelEntrySprites(struct Data_func_ov005_02201b00_arg0 *, struct Data_func_ov005_02201b00_arg1 *, s32, s32);
+void SetTransferPromptEnabled(struct Data_func_ov005_02201bec_arg0 *, s32, s8);
+void QueueOrPlaySoundEffect(void *, s32, s32, s8);
+void SetTransferSelectionPreview(struct Data_func_ov005_02201e48_arg0 *, s32, s32, u32);
 
-void ov005_021fd1e0_usa_call_args(struct Data_func_ov005_021fd1e0_arg0 *arg0, u32 *arg1) {
+void ToggleTransferModeWithTransition(struct Data_func_ov005_021fd1e0_arg0 *arg0, u32 *arg1) {
     s32 outgoing_0;
     s32 var_r3;
     u8 var_r1;
@@ -1010,13 +1054,13 @@ void ov005_021fd1e0_usa_call_args(struct Data_func_ov005_021fd1e0_arg0 *arg0, u3
         var_r3 = 1;
     }
     outgoing_0 = 0;
-    target_02037bd4(arg0, arg1, 0U, var_r3, outgoing_0);
+    ActivateButtonAndPlaySound(arg0, arg1, 0U, var_r3, outgoing_0);
     if (arg0->field_25f7 == 0) {
         var_r1 = 1;
     } else {
         var_r1 = 0;
     }
     arg0->field_25f7 = var_r1;
-    target_0220247c((s32) arg0->field_25cc);
-    target_021fd248((struct Data_func_ov005_021fd248_arg0 *) arg0, 0);
+    NormalizeTransferMode((s32) arg0->field_25cc);
+    ToggleTransferPanelLayout((struct Data_func_ov005_021fd248_arg0 *) arg0, 0);
 }

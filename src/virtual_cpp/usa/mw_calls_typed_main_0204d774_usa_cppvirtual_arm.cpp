@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallVirtualSlot3OnMember_0204d774 main_0204d774_usa_cppvirtual
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -61,7 +64,7 @@ struct DispatchSlot3 {
 };
 
 
-extern "C" void main_0204d774_usa_cppvirtual(undefined *arg0)
+extern "C" void CallVirtualSlot3OnMember_0204d774(undefined *arg0)
 
 {
   ((DispatchSlot3 *)((arg0 + 0x38)))->method_3(*(undefined4 *)(arg0 + *(int *)(*(int *)arg0 + -0xc) + 0x1c));

@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadCardFileWithRetry main_0202b578_usa_field_widths
+#define RetryCardOperation target_020076b4
+#define FileReadAsync target_02098f04
+#define FileRead target_02098f14
+#define FS_OpenFile target_02098d78
+#define FileResetSeekState target_02098dc0
+#define FS_SeekFile target_02098f24
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,36 +40,36 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 extern s32 target_0219f920;
-s32 target_020076b4(M2C_UNK *);
-s32 target_02098d78(M2C_UNK *, s32);
-s32 target_02098dc0(M2C_UNK *);
-s32 target_02098f24(void *, s32, s32);
-void target_02098f04(M2C_UNK *, s32 *, s32);
-void target_02098f14(M2C_UNK *, s32, s32);
+s32 RetryCardOperation(M2C_UNK *);
+s32 FS_OpenFile(M2C_UNK *, s32);
+s32 FileResetSeekState(M2C_UNK *);
+s32 FS_SeekFile(void *, s32, s32);
+void FileReadAsync(M2C_UNK *, s32 *, s32);
+void FileRead(M2C_UNK *, s32, s32);
 
-void main_0202b578_usa_field_widths(void *arg0, s32 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
-    if (target_02098d78(arg0 + 0x28B58, (s32) arg3) == 0) {
+void ReadCardFileWithRetry(void *arg0, s32 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+    if (FS_OpenFile(arg0 + 0x28B58, (s32) arg3) == 0) {
         return;
     }
     if (arg4 == 0) {
-        target_020076b4(&target_0219f920);
-        target_02098f24(arg0 + 0x28B58, 0x100, 0);
+        RetryCardOperation(&target_0219f920);
+        FS_SeekFile(arg0 + 0x28B58, 0x100, 0);
     }
     if (arg6 != 0) {
-        target_020076b4(&target_0219f920);
+        RetryCardOperation(&target_0219f920);
         if (arg4 != 0) {
-            target_02098f04(arg0 + 0x28B58, arg1, (s32) arg5);
+            FileReadAsync(arg0 + 0x28B58, arg1, (s32) arg5);
         } else {
-            target_02098f04(arg0 + 0x28B58, (u8 *)arg1 + 0x100, (s32) arg5 - 0x100);
+            FileReadAsync(arg0 + 0x28B58, (u8 *)arg1 + 0x100, (s32) arg5 - 0x100);
         }
         M2C_FIELD(arg0, s32 *, 0x28B18) = 1;
         return;
     }
-    target_020076b4(&target_0219f920);
+    RetryCardOperation(&target_0219f920);
     if ((u8) arg4 != 0) {
-        target_02098f14(arg0 + 0x28B58, (s32) arg1, (s32) arg5);
+        FileRead(arg0 + 0x28B58, (s32) arg1, (s32) arg5);
     } else {
-        target_02098f14(arg0 + 0x28B58, (s32) ((u8 *)arg1 + 0x100), (s32) arg5 - 0x100);
+        FileRead(arg0 + 0x28B58, (s32) ((u8 *)arg1 + 0x100), (s32) arg5 - 0x100);
     }
-    target_02098dc0(arg0 + 0x28B58);
+    FileResetSeekState(arg0 + 0x28B58);
 }

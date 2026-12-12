@@ -1,4 +1,54 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawTransferMessageText ov005_021e452c_usa_stack_layout
+#define GetMessageString target_0200c3cc
+#define DrawSceneText_02201974 target_02201974
+#define SetMessageArg target_0200c250
+#define ExpandTextMarkers target_0200c084
+#define FreeTextStringBuffer target_0200c05c
+#define CopyTilesWithDefault target_01ff87cc
+#define InitTextStringBuffer target_0200c034
+#define snprintf target_020ab05c
+#define IsChannelCounterAbove60 target_0201df68
+#define CopyChannelPeerRecord target_0201dffc
+#define SelectMatchingChannelPeer target_0201e050
+#define HandleTransferChannelRefresh target_021e4e54
+#define GetTransferModeIndex target_021ff568
+#define IsTransferIdleFlagClear target_0220286c
+#define RequestChannelClose_0201de8c target_0201de8c
+#define ReleaseImageBuffer target_01ff8364
+#define FreeHeapLocked target_0200274c
+#define ReleaseTileBuffer target_02008dec
+#define FreeResourceSlot target_0200c390
+#define SetControlVisibility target_0200ea20
+#define DestroySceneWidgetResources target_02035ad4
+#define ReleaseTextKeyboardResources target_0203dc58
+#define InitScene_021e1134 target_021e1134
+#define ReplaceOwnedObject_021e3c24 target_021e3c24
+#define ClearSceneSlots target_021e3e18
+#define ShowTransferModePanel target_021e4690
+#define ResetTransferModeWidgets2To4 target_021e4b0c
+#define SetTransferPanelMode target_021e4b50
+#define OpenMenuResultDialog target_021e4ba4
+#define OpenTransferSelectionPanel target_021ea204
+#define LoadTransferScreenAssets target_021ef884
+#define ShowTransferModePanelLayout target_021fa784
+#define DrawTransferModeTilemap target_021fb9c4
+#define SetTransferPanelCallback target_021fbcd8
+#define HideTransferPromptAndRestart target_021fbd50
+#define SetTransferDialogText target_021fc71c
+#define QueueTransferProfileName target_021ff878
+#define ResetTransferPromptFields target_021fff00
+#define SetTransferSlotEnabled target_0220185c
+#define ShowTransferSelectionMarker target_02201c10
+#define HideTransferPanelControls3 target_02201c78
+#define HideTransferPanelControls4 target_02202574
+#define SetTransferWidgetAnimations target_022025a8
+#define StartTransferPromptAnimation target_02202800
+#define LoadTransferRecordData target_02202a90
+#define ReleaseTransferBufferLock target_02203438
+#define ShowTransferModeIndicator target_0220356c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -28,48 +78,48 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 static inline u32 MULTU_HI(u32 a, u32 b) { return (u32)(((u64)a * b) >> 32); }
 #define CLZ(value) __clz(value)
 
-struct Data_func_01ff8364_arg0 {
+struct Data_ReleaseImageBuffer_arg0 {
   u8 padding_0[4];
   u32 field_4;
   u32 field_8;
   u32 field_c;
   u32 field_10;
 };
-struct Data_func_01ff87cc_arg0 {
+struct Data_CopyTilesWithDefault_arg0 {
   u8 padding_0[4];
   u32 field_4;
   u32 field_8;
 };
-struct Data_func_02008dec_arg0 {
+struct Data_ReleaseTileBuffer_arg0 {
   u8 padding_0[4];
   u32 field_4;
   u16 field_8;
   u16 field_a;
   u16 field_c;
 };
-struct Data_func_0200c034_arg0 {
+struct Data_InitTextStringBuffer_arg0 {
   u32 field_0;
   u32 field_4;
 };
-struct Data_func_0200c05c_arg0 {
+struct Data_FreeTextStringBuffer_arg0 {
   u8 padding_0[4];
   u32 field_4;
 };
-struct Data_func_0200c084_arg0 {
+struct Data_ExpandTextMarkers_arg0 {
   u32 field_0;
   u32 field_4;
 };
-struct Data_func_0200c3cc_result {
+struct Data_GetMessageString_result {
   u8 padding_0[1];
   s8 field_1;
   s8 field_2;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
   u8 padding_0[32];
   u8 field_20;
   u8 field_21;
 };
-struct Data_func_0201de8c_arg0 {
+struct Data_RequestChannelClose_0201de8c_arg0 {
   u8 padding_0[5972];
   u32 field_1754;
   u8 padding_1758[3104];
@@ -81,7 +131,7 @@ struct Data_func_0201de8c_arg0 {
   u8 padding_23c5[7];
   u32 field_23cc;
 };
-struct Data_func_0201e050_arg0 {
+struct Data_SelectMatchingChannelPeer_arg0 {
   u8 padding_0[37];
   u8 field_25;
   u8 padding_26[7274];
@@ -100,12 +150,12 @@ struct Data_func_0201e050_arg0 {
   u32 field_23c8;
   u32 field_23cc;
 };
-struct Data_func_0203dc58_arg0_field0 {
+struct Data_ReleaseTextKeyboardResources_arg0_field0 {
   u8 padding_0[36];
   u32 field_24;
 };
-struct Data_func_0203dc58_arg0 {
-  struct Data_func_0203dc58_arg0_field0 *field_0;
+struct Data_ReleaseTextKeyboardResources_arg0 {
+  struct Data_ReleaseTextKeyboardResources_arg0_field0 *field_0;
   u8 padding_4[39388];
   u32 field_99e0;
 };
@@ -2678,101 +2728,101 @@ extern M2C_UNK target_02208454;
 extern s32 target_020c0b78;
 extern s32 target_02208450;
 extern s8 target_022082b0;
-extern struct Data_func_0201de8c_arg0 *target_021a2b34;
+extern struct Data_RequestChannelClose_0201de8c_arg0 *target_021a2b34;
 extern u32 target_021a2760;
-s32 target_0201df68(void *, u32);
-s32 target_0201dffc(void *, u32);
-s32 target_0201e050(struct Data_func_0201e050_arg0 *);
-s32 target_021e4e54(struct Data_func_ov005_021e4e54_arg0 *);
-s32 target_021ff568(struct Data_func_ov005_021ff568_arg0 *);
-s32 target_0220286c(struct Data_func_ov005_0220286c_arg0 *);
-s8 *target_0200c084(struct Data_func_0200c084_arg0 *, s8 *);
-struct Data_func_0200c3cc_result *target_0200c3cc(M2C_UNK *, s32);
-u8 target_0201de8c(struct Data_func_0201de8c_arg0 *, s32);
-void *target_0200c05c(struct Data_func_0200c05c_arg0 *);
-void target_01ff8364(struct Data_func_01ff8364_arg0 *);
-void target_01ff87cc(struct Data_func_01ff87cc_arg0 *, s32, s32);
-void target_0200274c(void);
-void target_02008dec(struct Data_func_02008dec_arg0 *);
-void target_0200c034(struct Data_func_0200c034_arg0 *);
-void target_0200c250(void *, s32, s32);
-void target_0200c390(M2C_UNK *, s32);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_02035ad4(void);
-void target_0203dc58(struct Data_func_0203dc58_arg0 *);
-void target_020ab05c(u8 *, u32, M2C_UNK *, s32);
-void target_021e1134(struct Data_func_ov005_021e1134_arg0 *);
-void target_021e3c24(struct Data_func_ov005_021e3c24_arg0_field0_field0 ***,
+s32 IsChannelCounterAbove60(void *, u32);
+s32 CopyChannelPeerRecord(void *, u32);
+s32 SelectMatchingChannelPeer(struct Data_SelectMatchingChannelPeer_arg0 *);
+s32 HandleTransferChannelRefresh(struct Data_func_ov005_021e4e54_arg0 *);
+s32 GetTransferModeIndex(struct Data_func_ov005_021ff568_arg0 *);
+s32 IsTransferIdleFlagClear(struct Data_func_ov005_0220286c_arg0 *);
+s8 *ExpandTextMarkers(struct Data_ExpandTextMarkers_arg0 *, s8 *);
+struct Data_GetMessageString_result *GetMessageString(M2C_UNK *, s32);
+u8 RequestChannelClose_0201de8c(struct Data_RequestChannelClose_0201de8c_arg0 *, s32);
+void *FreeTextStringBuffer(struct Data_FreeTextStringBuffer_arg0 *);
+void ReleaseImageBuffer(struct Data_ReleaseImageBuffer_arg0 *);
+void CopyTilesWithDefault(struct Data_CopyTilesWithDefault_arg0 *, s32, s32);
+void FreeHeapLocked(void);
+void ReleaseTileBuffer(struct Data_ReleaseTileBuffer_arg0 *);
+void InitTextStringBuffer(struct Data_InitTextStringBuffer_arg0 *);
+void SetMessageArg(void *, s32, s32);
+void FreeResourceSlot(M2C_UNK *, s32);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void DestroySceneWidgetResources(void);
+void ReleaseTextKeyboardResources(struct Data_ReleaseTextKeyboardResources_arg0 *);
+void snprintf(u8 *, u32, M2C_UNK *, s32);
+void InitScene_021e1134(struct Data_func_ov005_021e1134_arg0 *);
+void ReplaceOwnedObject_021e3c24(struct Data_func_ov005_021e3c24_arg0_field0_field0 ***,
                      void **);
-void target_021e3e18(void *);
+void ClearSceneSlots(void *);
 void target_021e452c(struct Data_func_ov005_021e452c_arg0 *, s32, s32);
-void target_021e4690(struct Data_func_ov005_021e4690_arg0 *, s32, s32, s32);
-void target_021e4b0c(struct Data_func_ov005_021e4b0c_arg0 *);
-void target_021e4b50(struct Data_func_ov005_021e4b50_arg0 *, void *, s32, s32);
-void target_021e4ba4(struct Data_func_ov005_021e4ba4_arg0 *);
-void target_021ea204(struct Data_func_ov005_021ea204_arg0 *);
-void target_021ef884(struct Data_func_ov005_021ef884_arg0 *, s32, s32);
-void target_021fa784(struct Data_func_ov005_021fa784_arg0 *, u32);
-void target_021fb9c4(struct Data_func_ov005_021fb9c4_arg0 *);
-void target_021fbcd8(struct Data_func_ov005_021fbcd8_arg0 *, s8, s32, s32);
-void target_021fbd50(struct Data_func_ov005_021fbd50_arg0 *, u32 *, u8, s32,
+void ShowTransferModePanel(struct Data_func_ov005_021e4690_arg0 *, s32, s32, s32);
+void ResetTransferModeWidgets2To4(struct Data_func_ov005_021e4b0c_arg0 *);
+void SetTransferPanelMode(struct Data_func_ov005_021e4b50_arg0 *, void *, s32, s32);
+void OpenMenuResultDialog(struct Data_func_ov005_021e4ba4_arg0 *);
+void OpenTransferSelectionPanel(struct Data_func_ov005_021ea204_arg0 *);
+void LoadTransferScreenAssets(struct Data_func_ov005_021ef884_arg0 *, s32, s32);
+void ShowTransferModePanelLayout(struct Data_func_ov005_021fa784_arg0 *, u32);
+void DrawTransferModeTilemap(struct Data_func_ov005_021fb9c4_arg0 *);
+void SetTransferPanelCallback(struct Data_func_ov005_021fbcd8_arg0 *, s8, s32, s32);
+void HideTransferPromptAndRestart(struct Data_func_ov005_021fbd50_arg0 *, u32 *, u8, s32,
                      s32);
-void target_021fc71c(struct Data_func_ov005_021fc71c_arg0 *, s8 *, s32);
-void target_021ff878(struct Data_func_ov005_021ff878_arg0 *);
-void target_021fff00(struct Data_func_ov005_021fff00_arg0 *);
-void target_0220185c(void *, s32, s32, s32);
-void target_02201974(struct Data_func_ov005_02201974_arg0 *, M2C_UNK *, s32,
+void SetTransferDialogText(struct Data_func_ov005_021fc71c_arg0 *, s8 *, s32);
+void QueueTransferProfileName(struct Data_func_ov005_021ff878_arg0 *);
+void ResetTransferPromptFields(struct Data_func_ov005_021fff00_arg0 *);
+void SetTransferSlotEnabled(void *, s32, s32, s32);
+void DrawSceneText_02201974(struct Data_func_ov005_02201974_arg0 *, M2C_UNK *, s32,
                      s32, s32, u8);
-void target_02201c10(void *, s32, struct Data_func_ov005_02201c10_arg2 *, s32);
-void target_02201c78(void *);
-void target_02202574(void *);
-void target_022025a8(struct Data_func_ov005_022025a8_arg0 *, u32);
-void target_02202800(struct Data_func_ov005_02202800_arg0 *, s32, s32);
-void target_02202a90(struct Data_func_ov005_02202a90_arg0 *, s32, s32);
-void target_02203438(struct Data_func_ov005_02203438_arg0 *);
-void target_0220356c(struct Data_func_ov005_0220356c_arg0 *, s32, s32);
+void ShowTransferSelectionMarker(void *, s32, struct Data_func_ov005_02201c10_arg2 *, s32);
+void HideTransferPanelControls3(void *);
+void HideTransferPanelControls4(void *);
+void SetTransferWidgetAnimations(struct Data_func_ov005_022025a8_arg0 *, u32);
+void StartTransferPromptAnimation(struct Data_func_ov005_02202800_arg0 *, s32, s32);
+void LoadTransferRecordData(struct Data_func_ov005_02202a90_arg0 *, s32, s32);
+void ReleaseTransferBufferLock(struct Data_func_ov005_02203438_arg0 *);
+void ShowTransferModeIndicator(struct Data_func_ov005_0220356c_arg0 *, s32, s32);
 
-void ov005_021e452c_usa_stack_layout(struct Data_func_ov005_021e452c_arg0 *arg0,
+void DrawTransferMessageText(struct Data_func_ov005_021e452c_arg0 *arg0,
                                      s32 arg1, s32 arg2) {
   u8 outgoing_4;
   s32 outgoing_0;
   union {
-    struct Data_func_0200c034_arg0 data;
+    struct Data_InitTextStringBuffer_arg0 data;
     u8 storage[76];
   } object;
   u8 sp8[16];
-  struct Data_func_0200c3cc_result *temp_r1;
-  struct Data_func_0200c3cc_result *temp_r1_2;
+  struct Data_GetMessageString_result *temp_r1;
+  struct Data_GetMessageString_result *temp_r1_2;
   u32 temp_r4;
 
   ((M2C_UNK (*)(void *, M2C_UNK))arg0->field_28c14->field_4)(
       ((void *)arg0) + 0x28C00, 0);
   temp_r4 = arg0->field_28c24;
   arg0->field_28c24 = 0;
-  temp_r1 = target_0200c3cc((s32 *)&target_021a2760, arg1);
+  temp_r1 = GetMessageString((s32 *)&target_021a2760, arg1);
   outgoing_0 = 0x211;
   outgoing_4 = 2;
-  target_02201974((struct Data_func_ov005_02201974_arg0 *)arg0, (s32 *)temp_r1,
+  DrawSceneText_02201974((struct Data_func_ov005_02201974_arg0 *)arg0, (s32 *)temp_r1,
                   0x80, 8, outgoing_0, outgoing_4);
-  temp_r1_2 = target_0200c3cc((s32 *)&target_021a2760, arg2);
+  temp_r1_2 = GetMessageString((s32 *)&target_021a2760, arg2);
   outgoing_0 = 0x209;
   outgoing_4 = 2;
-  target_02201974((struct Data_func_ov005_02201974_arg0 *)arg0,
+  DrawSceneText_02201974((struct Data_func_ov005_02201974_arg0 *)arg0,
                   (s32 *)temp_r1_2, 8, 0x18, outgoing_0, outgoing_4);
-  target_0200c034(&object.data);
-  target_020ab05c(sp8, 0x10U, &target_02208450, arg0->field_25e0 + 1);
-  target_0200c250(&object.data, 6, (s32)sp8);
-  target_0200c250(&object.data, 7, (s32)&target_02208454);
-  target_0200c084((struct Data_func_0200c084_arg0 *)&object.data,
-                  (s8 *)target_0200c3cc((s32 *)&target_021a2760, 0x70099));
+  InitTextStringBuffer(&object.data);
+  snprintf(sp8, 0x10U, &target_02208450, arg0->field_25e0 + 1);
+  SetMessageArg(&object.data, 6, (s32)sp8);
+  SetMessageArg(&object.data, 7, (s32)&target_02208454);
+  ExpandTextMarkers((struct Data_ExpandTextMarkers_arg0 *)&object.data,
+                  (s8 *)GetMessageString((s32 *)&target_021a2760, 0x70099));
   outgoing_0 = 0x411;
   outgoing_4 = 2;
-  target_02201974((struct Data_func_ov005_02201974_arg0 *)arg0,
+  DrawSceneText_02201974((struct Data_func_ov005_02201974_arg0 *)arg0,
                   (s32 *)object.data.field_4, 0x80, 0x96, outgoing_0,
                   outgoing_4);
-  target_0200c05c((struct Data_func_0200c05c_arg0 *)&object.data);
+  FreeTextStringBuffer((struct Data_FreeTextStringBuffer_arg0 *)&object.data);
   arg0->field_28c24 = temp_r4;
-  target_01ff87cc(
-      (struct Data_func_01ff87cc_arg0 *)(&arg0->padding_0[0x3D8] + 0x28800),
+  CopyTilesWithDefault(
+      (struct Data_CopyTilesWithDefault_arg0 *)(&arg0->padding_0[0x3D8] + 0x28800),
       0x16, 0x20);
 }

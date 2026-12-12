@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsifree target_0205122c
+#define FreeEntryListWithCallbacks target_0204f7b8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,8 +34,8 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-extern "C" void target_0204f7b8(s32 *);
-extern "C" void target_0205122c(void *);
+extern "C" void FreeEntryListWithCallbacks(s32 *);
+extern "C" void gsifree(void *);
 extern "C" void target_02067160(void **, void *);
 
 struct Object_02067160 {
@@ -46,34 +50,34 @@ extern "C" s32 main_02062b8c_usa_field_method(void **arg0, void *arg1) {
     temp_r1 = M2C_FIELD(arg1, void **, 8);
     temp_r4 = *arg0;
     if ((temp_r1 != NULL) && (M2C_FIELD(temp_r4, s32 *, 0x104) == 0)) {
-        target_0205122c(M2C_FIELD(temp_r1, void **, 8));
+        gsifree(M2C_FIELD(temp_r1, void **, 8));
         M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 8) = NULL;
-        target_0205122c(M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 0xC));
+        gsifree(M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 0xC));
         M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 0xC) = NULL;
-        target_0205122c(M2C_FIELD(arg1, void **, 8));
+        gsifree(M2C_FIELD(arg1, void **, 8));
         M2C_FIELD(arg1, void **, 8) = NULL;
     }
     temp_r1_2 = M2C_FIELD(arg1, void **, 0xC);
     if ((temp_r1_2 != NULL) && (M2C_FIELD(temp_r4, s32 *, 0x104) == 0)) {
-        target_0205122c(M2C_FIELD(temp_r1_2, void **, 8));
+        gsifree(M2C_FIELD(temp_r1_2, void **, 8));
         M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 8) = NULL;
-        target_0205122c(M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0xC));
+        gsifree(M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0xC));
         M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0xC) = NULL;
-        target_0205122c(M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x10));
+        gsifree(M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x10));
         M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x10) = NULL;
-        target_0205122c(M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x14));
+        gsifree(M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x14));
         M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x14) = NULL;
         temp_r0 = M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), s32 **, 0x38);
         if (temp_r0 != NULL) {
-            target_0204f7b8(temp_r0);
+            FreeEntryListWithCallbacks(temp_r0);
             M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), s32 **, 0x38) = NULL;
         }
-        target_0205122c(M2C_FIELD(arg1, void **, 0xC));
+        gsifree(M2C_FIELD(arg1, void **, 0xC));
         M2C_FIELD(arg1, void **, 0xC) = NULL;
     }
-    target_0205122c(M2C_FIELD(arg1, void **, 0x14));
+    gsifree(M2C_FIELD(arg1, void **, 0x14));
     M2C_FIELD(arg1, void **, 0x14) = NULL;
-    target_0205122c(M2C_FIELD(arg1, void **, 0x1C));
+    gsifree(M2C_FIELD(arg1, void **, 0x1C));
     M2C_FIELD(arg1, void **, 0x1C) = NULL;
     M2C_FIELD(arg1, s32 *, 0x18) = 0;
     if ((M2C_FIELD(arg1, s32 *, 0x10) == 0) || ((M2C_FIELD(temp_r4, s32 *, 0x104) == 1) && (M2C_FIELD(arg1, void **, 8) == NULL) && (M2C_FIELD(arg1, void **, 0xC) == NULL))) {

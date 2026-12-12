@@ -1,4 +1,17 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyGeneratedPatternToSongRecords ov018_021fa2ac_usa_recovered_types
+#define MemCopyAsm target_020956d8_a3
+#define NextMicrogameRandomValue target_01ff8024_a1
+#define FindMatchingGeneratorPhrases target_021fab04_a7
+#define ComputeOctaveShiftTowardPitch target_021fac44_a4
+#define GetScaleNotePitch target_021fad88_a2
+#define GetScaleDegreeForPitch target_021fadf0_a2
+#define ChooseGeneratorChordTone target_021faf94_a3
+#define FitPitchToEditorRange target_021facec_a4
+#define _s32_div_f target_020b3f68_a2
+#define RuntimeU32Div target_020b4174_a2
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,7 +73,7 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_01ff8024_arg0 {
+struct Data_NextMicrogameRandomValue_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[4];
@@ -182,15 +195,15 @@ struct Data_func_ov018_021faf94_arg0 {
     u8 padding_351c[68];
     struct Data_func_ov018_021faf94_arg0_field3560 * field_3560;
 };
-extern s32 target_01ff8024_a1(struct Data_func_01ff8024_arg0 *);
-extern s32 target_021fab04_a7(struct Data_func_ov018_021fab04_arg0 *, void *, s32, u8, u32, s8, u8);
-extern s32 target_021fac44_a4(s32, s32, s32, s32);
-extern s32 target_021fad88_a2(struct Data_func_ov018_021fad88_arg0 *, s32);
-extern s32 target_021fadf0_a2(struct Data_func_ov018_021fadf0_arg0 *, s32);
-extern s32 target_021faf94_a3(struct Data_func_ov018_021faf94_arg0 *, s32, s32);
-extern s8 target_021facec_a4(struct Data_func_ov018_021facec_arg0 *, s32, s32, s32);
-extern u64 target_020b3f68_a2(s32, s32);
-extern u64 target_020b4174_a2(u32, u32);
+extern s32 NextMicrogameRandomValue(struct Data_NextMicrogameRandomValue_arg0 *);
+extern s32 FindMatchingGeneratorPhrases(struct Data_func_ov018_021fab04_arg0 *, void *, s32, u8, u32, s8, u8);
+extern s32 ComputeOctaveShiftTowardPitch(s32, s32, s32, s32);
+extern s32 GetScaleNotePitch(struct Data_func_ov018_021fad88_arg0 *, s32);
+extern s32 GetScaleDegreeForPitch(struct Data_func_ov018_021fadf0_arg0 *, s32);
+extern s32 ChooseGeneratorChordTone(struct Data_func_ov018_021faf94_arg0 *, s32, s32);
+extern s8 FitPitchToEditorRange(struct Data_func_ov018_021facec_arg0 *, s32, s32, s32);
+extern u64 _s32_div_f(s32, s32);
+extern u64 RuntimeU32Div(u32, u32);
 extern u8 target_01ffe200[];
 extern u8 target_02200504[];
 extern u8 target_02207820[];
@@ -219,9 +232,9 @@ extern u8 target_0220c574[];
 extern u8 target_0220c634[];
 extern u8 target_0220c774[];
 extern u8 target_0220c8f4[];
-extern void target_020956d8_a3(void *, u32, u32);
+extern void MemCopyAsm(void *, u32, u32);
 
-void ov018_021fa2ac_usa_recovered_types(struct Data_func_ov018_021fa2ac_arg0 *arg0,int arg1)
+void CopyGeneratedPatternToSongRecords(struct Data_func_ov018_021fa2ac_arg0 *arg0,int arg1)
 
 {
   int iVar1;
@@ -231,7 +244,7 @@ void ov018_021fa2ac_usa_recovered_types(struct Data_func_ov018_021fa2ac_arg0 *ar
     iVar2 = iVar1 * 0x114 + arg1;
     *(uchar *)(iVar2 + 0x104) = arg0->field_358c[arg0->field_3519 * 0x84 + 1];
     *(uchar *)(iVar2 + 0x10e) = arg0->field_358c[arg0->field_3519 * 0x84];
-    target_020956d8_a3(arg0->field_358c + arg0->field_3519 * 0x84 + 4,iVar2 + 0x80,0x80);
+    MemCopyAsm(arg0->field_358c + arg0->field_3519 * 0x84 + 4,iVar2 + 0x80,0x80);
   }
   return;
 }

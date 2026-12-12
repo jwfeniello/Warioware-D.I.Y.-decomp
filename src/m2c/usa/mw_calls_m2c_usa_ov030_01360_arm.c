@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetBlendFadeBrightness target_02091460
+#define HaltIfNotInitializedLocked target_020a4de4
+#define WM_SetParentParameter target_0209f090
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,8 +23,8 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02091460();
- target_020a4de4();
+ SetBlendFadeBrightness();
+ HaltIfNotInitializedLocked();
  target_0223fcd0();
  target_0223fd4c();
  target_0224241c();
@@ -28,7 +33,7 @@ typedef s64 M2C_UNK64;
 extern M2C_UNK target_022557c4;
 extern u16 *target_022557c0;
 extern void *target_022557bc;
-s32 target_0209f090();
+s32 WM_SetParentParameter();
 s32 target_020a0bb0();
 s32 target_0223fe1c();
 s32 target_0223feb8();
@@ -40,7 +45,7 @@ void target_0223fdb0();
 
 void ov030_0223e834_usa_m2c(s32 arg0) {
     M2C_FIELD(target_022557bc, s8 *, 0x1A) = (s8) (M2C_FIELD(target_022557bc, s8 *, 0x1A) - 1);
-    target_02091460(0x04000050, M2C_FIELD(target_022557bc, s8 *, 0x1A));
+    SetBlendFadeBrightness(0x04000050, M2C_FIELD(target_022557bc, s8 *, 0x1A));
     if ((s32) M2C_FIELD(target_022557bc, s8 *, 0x1A) > -0xC) {
         return;
     }
@@ -111,13 +116,13 @@ void ov030_0223ee24_usa_m2c(s32 arg0) {
 
 void ov030_0223f71c_usa_m2c(void) {
     if ((M2C_FIELD(target_022557c0, u16 *, 0) == 4) && (M2C_FIELD(target_022557c0, u16 *, 2) == M2C_FIELD(target_022557c0, u16 *, 0xC))) {
-        target_020a4de4();
+        HaltIfNotInitializedLocked();
     }
 }
 
 void ov030_0223eef0_usa_m2c(s32 arg0) {
     M2C_FIELD(target_022557bc, s8 *, 0x1A) = (s8) (M2C_FIELD(target_022557bc, s8 *, 0x1A) + 1);
-    target_02091460(0x04000050, M2C_FIELD(target_022557bc, s8 *, 0x1A));
+    SetBlendFadeBrightness(0x04000050, M2C_FIELD(target_022557bc, s8 *, 0x1A));
     if ((s32) M2C_FIELD(target_022557bc, s8 *, 0x1A) < 0) {
         return;
     }
@@ -145,7 +150,7 @@ void ov030_0223fdb0_usa_m2c(void *arg0) {
 
 s32 ov030_0223fd6c_usa_m2c(void) {
     target_0223fcd0(3);
-    if (target_0209f090(target_0223fdb0, M2C_FIELD(&target_022557c4, s32 *, 4)) == 2) {
+    if (WM_SetParentParameter(target_0223fdb0, M2C_FIELD(&target_022557c4, s32 *, 4)) == 2) {
         return 1;
     }
     target_0223fd4c();

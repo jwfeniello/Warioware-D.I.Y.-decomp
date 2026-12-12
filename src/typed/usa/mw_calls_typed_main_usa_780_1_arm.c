@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WriteTileRegionIfLoaded main_0203416c_usa_typed
+#define PopScriptCallStack main_0203502c_usa_typed
+#define CopyRecord target_02034ca8
+#define WritePackedTileRegion target_01ff8bc4
+#define LoadScriptTableAndCountEntries target_02034a4c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,20 +40,20 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int * target_02034ca8();
-extern void target_01ff8bc4();
-extern void target_02034a4c();
+extern int * CopyRecord();
+extern void WritePackedTileRegion();
+extern void LoadScriptTableAndCountEntries();
 
-void  main_0203416c_usa_typed(void *a1)
+void  WriteTileRegionIfLoaded(void *a1)
 {
   int v1; 
 
   v1 = *((u32 *)a1 + 1);
   if ( v1 != 0 )
-    target_01ff8bc4((char *)a1 + 4332, (unsigned char *)(v1 + 256));
+    WritePackedTileRegion((char *)a1 + 4332, (unsigned char *)(v1 + 256));
 }
 
-void  main_0203502c_usa_typed(void *a1)
+void  PopScriptCallStack(void *a1)
 {
   int v2; 
   int v3; 
@@ -58,8 +65,8 @@ void  main_0203502c_usa_typed(void *a1)
     *((u32 *)a1 + 51) = v3;
     *((u32 *)a1 + 52) = *((u32 *)a1 + 2 * v3 + 35);
     *((u32 *)a1 + 53) = *((u32 *)a1 + 2 * *((u32 *)a1 + 51) + 36);
-    target_02034a4c(a1);
-    target_02034ca8((int *)a1 + 2, (int *)(*((u32 *)a1 + 1) + 68 * *((u32 *)a1 + 53)));
+    LoadScriptTableAndCountEntries(a1);
+    CopyRecord((int *)a1 + 2, (int *)(*((u32 *)a1 + 1) + 68 * *((u32 *)a1 + 53)));
   }
 }
 

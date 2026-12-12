@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HideOffscreenSoundWidgets ov018_021e9538_usa_ast
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-void target_0200ea20(void *, s32);
+void SetControlVisibility(void *, s32);
 
-void ov018_021e9538_usa_ast(s32 arg0)
+void HideOffscreenSoundWidgets(s32 arg0)
 {
   s32 temp_r0;
   s32 temp_r2;
@@ -48,7 +52,7 @@ void ov018_021e9538_usa_ast(s32 arg0)
 
     if (((s32) (*((s32 *) (((u8 *) ((arg0 + temp_r0) + (var_r7 * 0x18C))) + 0x22360)))) <= (-0x20000))
     {
-      target_0200ea20(((((u8 *) arg0) + 0x221EC) + temp_r0) + (var_r7 * 0x18C), 0);
+      SetControlVisibility(((((u8 *) arg0) + 0x221EC) + temp_r0) + (var_r7 * 0x18C), 0);
     }
     var_r7 += 1;
     if (var_r7 < 3)

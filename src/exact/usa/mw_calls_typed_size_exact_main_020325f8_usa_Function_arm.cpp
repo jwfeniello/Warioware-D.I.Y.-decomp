@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BuildObjectSpriteAttributes main_020325f8_usa_Function
+#define GetObjectFrameTile target_020310dc
+#define SetSpriteAttributes target_02032c98
+#define NNS_G2dEntryOamManExOam target_020892c4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -10,19 +16,19 @@ extern "C" {
 extern u8 target_021a0ba8[];
 struct Cnt { u8 pad[0xb98]; u32 n; };
 extern Cnt target_021a1b70;
-u32 target_020310dc(u32 a, u32 b, u32 c, u32 d);
-void target_02032c98(void *out, s32 x, s32 y, u32 a, u32 s0, u32 s1, u32 attr, u32 shape, u32 s4, u32 tile,
+u32 GetObjectFrameTile(u32 a, u32 b, u32 c, u32 d);
+void SetSpriteAttributes(void *out, s32 x, s32 y, u32 a, u32 s0, u32 s1, u32 attr, u32 shape, u32 s4, u32 tile,
                      u32 pal, u32 s7);
-void target_020892c4(void *list, void *oam, u32 a);
+void NNS_G2dEntryOamManExOam(void *list, void *oam, u32 a);
 }
 
 #define MAKE(buf, x, y, shape, tile) \
-    target_02032c98(buf, x, y, AT(u16, self, 0xd4), 0, 0, attr, shape, 0, tile, AT(u16, self, 0xd8), 0)
-#define SUBMIT(buf) target_020892c4(base + off, buf, AT(u8, self, 0x18))
+    SetSpriteAttributes(buf, x, y, AT(u16, self, 0xd4), 0, 0, attr, shape, 0, tile, AT(u16, self, 0xd8), 0)
+#define SUBMIT(buf) NNS_G2dEntryOamManExOam(base + off, buf, AT(u8, self, 0x18))
 
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 4; };
 
-extern "C" void main_020325f8_usa_Function(u8 *self) {
+extern "C" void BuildObjectSpriteAttributes(u8 *self) {
     u32 oam[4][2];
     s32 off, half, x, y;
     u32 tile, attr;
@@ -51,7 +57,7 @@ extern "C" void main_020325f8_usa_Function(u8 *self) {
     if (-0x40 > x || x >= 0x100 || -0x40 > y || y >= 0xc0) {
         return;
     }
-    tile = AT(u16, self, 0xd6); tile += target_020310dc(AT(u32, self, 0xc8), AT(u32, self, 0xe0), AT(u32, self, 0xe4), AT(u32, self, 0xe8));
+    tile = AT(u16, self, 0xd6); tile += GetObjectFrameTile(AT(u32, self, 0xc8), AT(u32, self, 0xe0), AT(u32, self, 0xe4), AT(u32, self, 0xe8));
 
     f102 = AT(u8, self, 0x102);
     f103 = AT(u8, self, 0x103);

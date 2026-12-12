@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetArrangementBarX ov018_021f44b0_usa_m2c_context_tables_sweep_sp2p4_array0_s
+#define IsArrangementMode5 target_021f7928
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,13 +35,13 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_0220b5e0;
-extern s32 target_021f7928();
+extern s32 IsArrangementMode5();
 
-s16 ov018_021f44b0_usa_m2c_context_tables_sweep_sp2p4_array0_s(s32 arg0, s32 arg1) {
+s16 GetArrangementBarX(s32 arg0, s32 arg1) {
     s16 var_r0;
     s32 temp_r1;
 
-    if (target_021f7928((void *) arg0) != 0) {
+    if (IsArrangementMode5((void *) arg0) != 0) {
         temp_r1 = arg1 + 0x19;
         if (arg1 < 0xC) {
             var_r0 = *(s16 *)((u8 *)&target_0220b5e0 + ((temp_r1 << 6))) + 8;

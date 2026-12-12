@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PickRandomMessageFromBank55 main_0203a7c8_usa_resource_names
+#define NextMicrogameRandomValue target_01ff8024
+#define GetUtf8SequenceLength target_020011ec
+#define RuntimeU32Div target_020b4174
+#define GetMessageString target_0200c3cc
+#define LoadMessageBank target_0200c2e0
+#define FreeResourceSlot target_0200c390
+#define MemCopyBytes target_020a8c44
+#define MemClear target_020b68d0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,19 +56,19 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_01ff8024();
-extern int target_020011ec();
-extern unsigned long long target_020b4174();
-extern signed char * target_0200c3cc();
+extern int NextMicrogameRandomValue();
+extern int GetUtf8SequenceLength();
+extern unsigned long long RuntimeU32Div();
+extern signed char * GetMessageString();
 extern u8 target_01ffe200[];
 extern u8 target_021a2760[];
-extern void target_0200c2e0();
-extern void target_0200c390();
-extern void target_020a8c44();
-extern void target_020b68d0();
+extern void LoadMessageBank();
+extern void FreeResourceSlot();
+extern void MemCopyBytes();
+extern void MemClear();
 
 
-void main_0203a7c8_usa_resource_names(char *destination)
+void PickRandomMessageFromBank55(char *destination)
 {
   int randomValue;
   int entryIndex;
@@ -68,14 +79,14 @@ void main_0203a7c8_usa_resource_names(char *destination)
   char byte;
   char buffer[36];
 
-  target_0200c2e0((void *)target_021a2760, 55);
-  randomValue = target_01ff8024((void *)target_01ffe200);
-  entryIndex = (int)(target_020b4174(randomValue, 100) >> 32);
-  text = (unsigned char *)target_0200c3cc((void *)target_021a2760, entryIndex + 0x370000);
-  target_020b68d0(buffer, 36);
+  LoadMessageBank((void *)target_021a2760, 55);
+  randomValue = NextMicrogameRandomValue((void *)target_01ffe200);
+  entryIndex = (int)(RuntimeU32Div(randomValue, 100) >> 32);
+  text = (unsigned char *)GetMessageString((void *)target_021a2760, entryIndex + 0x370000);
+  MemClear(buffer, 36);
   for (character = 0; character < 12; ++character)
   {
-    characterBytes = target_020011ec(text);
+    characterBytes = GetUtf8SequenceLength(text);
     if (characterBytes == 0)
       break;
     for (offset = 0; offset < characterBytes; ++offset)
@@ -84,6 +95,6 @@ void main_0203a7c8_usa_resource_names(char *destination)
       buffer[3 * character + offset] = byte;
     }
   }
-  target_020a8c44(destination, buffer, 36);
-  target_0200c390((void *)target_021a2760, 55);
+  MemCopyBytes(destination, buffer, 36);
+  FreeResourceSlot((void *)target_021a2760, 55);
 }

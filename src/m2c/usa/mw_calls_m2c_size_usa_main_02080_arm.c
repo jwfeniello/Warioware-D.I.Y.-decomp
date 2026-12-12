@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSceneEntrySlotPosition main_0204f5e0_usa_m2c
+#define SetControlPositionAndRefresh target_0200ef44
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,10 +23,10 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_0200ef44();
- target_0200f084();
+ SetControlPositionAndRefresh();
+ MoveWidgetToAbsolutePositionAlt();
 
-void main_0204f5e0_usa_m2c(s32 arg0, u16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void SetSceneEntrySlotPosition(s32 arg0, u16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 var_r7;
@@ -32,7 +37,7 @@ void main_0204f5e0_usa_m2c(s32 arg0, u16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
         do {
             temp_r0 = M2C_FIELD((arg0 + (var_r7 * 4)), s32 *, 0x10);
             if (temp_r0 != 0) {
-                target_0200ef44(temp_r0, arg2, arg3);
+                SetControlPositionAndRefresh(temp_r0, arg2, arg3);
             }
             var_r7 += 1;
         } while (var_r7 < 3);
@@ -42,7 +47,7 @@ void main_0204f5e0_usa_m2c(s32 arg0, u16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     do {
         temp_r0_2 = M2C_FIELD((arg0 + (var_r8 * 4)), s32 *, 0x10);
         if (temp_r0_2 != 0) {
-            target_0200f084(temp_r0_2, arg2, arg3, arg1, 1);
+            MoveWidgetToAbsolutePositionAlt(temp_r0_2, arg2, arg3, arg1, 1);
         }
         var_r8 += 1;
     } while (var_r8 < 3);

@@ -1,12 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplyLayerScrollAndInvokeCallback main_02040c88_usa_callback_event
+#define ApplyLayerScrollAndClip target_02040d04
+/* NAMES END */
 typedef unsigned char u8;
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 extern "C" Callback target_020bfc00;
-extern "C" void target_02040d04(void *, void *);
+extern "C" void ApplyLayerScrollAndClip(void *, void *);
 
-extern "C" void main_02040c88_usa_callback_event(u8 *self, u8 *other)
+extern "C" void ApplyLayerScrollAndInvokeCallback(u8 *self, u8 *other)
 {
-    target_02040d04(self, other);
+    ApplyLayerScrollAndClip(self, other);
     if (other) {
         *(Callback *)(other + 0x5c) = target_020bfc00;
         *(Callback *)(other + 0xb4) = target_020bfc00;

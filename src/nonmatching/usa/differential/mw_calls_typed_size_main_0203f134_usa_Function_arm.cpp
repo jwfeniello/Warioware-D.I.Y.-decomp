@@ -1,3 +1,43 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetControlVisibility target_0200ea20
+#define GetMenuEntryStatus target_0202a48c
+#define _s32_div_f target_020b3f68
+#define IsValidArchiveHeader target_0202da58
+#define StartWidgetMotionDefault target_0200d75c
+#define ClampKeyboardValues target_0203d36c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define LoadCharacterDataFile target_0200897c
+#define GetSaveRecordTableEntry target_0202a41c
+#define FindRecordSlotIndex target_0202daa4
+#define UpdateAnimationTimer target_0200d814
+#define LoadValidatedArchiveRecord target_0202bd54
+#define LoadTwoResources target_0200136c
+#define AllocWithFlags target_02002730
+#define MemCopy32 target_020955c4
+#define ResetWidgetListFlags target_02009e34
+#define ApplyIndexedResourceFrame target_0200a9fc
+#define GetSpriteTileNumber target_0200aa84
+#define DoNothing_02009ec8 target_02009ec8
+#define MoveControlToControl target_0200ef78
+#define SetControlPositionAndRefresh target_0200ef44
+#define Alloc target_02002840
+#define GetKeyboardKeyXPosition target_02040340
+#define GetMenuItemPositionY target_020402fc
+#define SetWidgetPosition target_0200e560
+#define ClearSaveRecordIfEnabled target_0202878c
+#define OperatorDelete_02002878 target_02002878
+#define UpdateTileCellData target_02028b90
+#define FillTilemapRange target_02008e20
+#define SetTilemapCell target_020094f0
+#define CopyTilemapRowAtPosition target_0203fd00
+#define UpdateKeyboardPageArrows target_0203fe00
+#define UpdateUnlockRowSprites target_0203fe68
+#define SetEntryAnimation target_02011960
+#define PositionKeyboardKeyControl target_0203ff2c
+#define ClearAndInitRecord_0202e7c0 target_0202e7c0
+#define ClearAndInitTrackData target_02031ebc
+#define ClearBuffer3800_020320d0 target_020320d0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -8,44 +48,44 @@ typedef unsigned long long u64;
 
 #define F(base, type, off) (*(type *)((u8 *)(base) + (off)))
 
-extern "C" void target_0200136c(void *);
-extern "C" s32 target_02002730(s32, s32);
-extern "C" void target_020955c4(void *, s32, s32);
-extern "C" void target_02009e34(void *);
-extern "C" void target_0200a9fc(void *);
-extern "C" void target_0200aa2c(void *, s32);
-extern "C" s32 target_0200aa84(void *, s32, s32);
-extern "C" void target_0200897c(s32, void *, s32, s32, s32, s32);
-extern "C" void target_02009ec8(void *);
-extern "C" s16 target_0202a41c(s32, u32, s32);
-extern "C" s32 target_0202a48c(s32, u32, s32);
-extern "C" s32 target_0202da58(void *);
-extern "C" s32 target_0202daa4(void *, void *);
-extern "C" u64 target_020b3f68(s32, s32);
-extern "C" void target_0200ef78(void *, void *);
-extern "C" void target_0200ea20(void *, s32);
-extern "C" void target_0200d814(void *);
-extern "C" void target_0200d75c(void *, s32, s32, s32, s32, s32);
-extern "C" void target_0200ef44(void *, s32, s32);
-extern "C" u8 *target_02002840(s32);
-extern "C" s32 target_0202bd54(void *, void *, u32, s32, s32, s32);
-extern "C" s16 target_02040340(void *, s32, s32);
-extern "C" s16 target_020402fc(void *, s32, s32);
-extern "C" void target_0200e560(void *, s32, s32);
-extern "C" s32 target_0202878c(s32, void *, s32);
-extern "C" void target_0203d36c(void *, void *, u32);
-extern "C" void target_02002878(void *);
-extern "C" void target_02028b90(s32, u32, s32, s32);
-extern "C" void target_02008e20(void *, s32);
-extern "C" void target_020094f0(s32, u32, u32, s32);
-extern "C" void target_0203fd00(void *);
-extern "C" void target_0203fe00(void *);
-extern "C" void target_0203fe68(void *);
-extern "C" void target_02011960(void *, s32, s32);
-extern "C" void target_0203ff2c(void *, s32);
-extern "C" void target_0202e7c0(void *);
-extern "C" void target_02031ebc(void *);
-extern "C" void target_020320d0(void *);
+extern "C" void LoadTwoResources(void *);
+extern "C" s32 AllocWithFlags(s32, s32);
+extern "C" void MemCopy32(void *, s32, s32);
+extern "C" void ResetWidgetListFlags(void *);
+extern "C" void ApplyIndexedResourceFrame(void *);
+extern "C" void SetSpriteAnimationIndex(void *, s32);
+extern "C" s32 GetSpriteTileNumber(void *, s32, s32);
+extern "C" void LoadCharacterDataFile(s32, void *, s32, s32, s32, s32);
+extern "C" void DoNothing_02009ec8(void *);
+extern "C" s16 GetSaveRecordTableEntry(s32, u32, s32);
+extern "C" s32 GetMenuEntryStatus(s32, u32, s32);
+extern "C" s32 IsValidArchiveHeader(void *);
+extern "C" s32 FindRecordSlotIndex(void *, void *);
+extern "C" u64 _s32_div_f(s32, s32);
+extern "C" void MoveControlToControl(void *, void *);
+extern "C" void SetControlVisibility(void *, s32);
+extern "C" void UpdateAnimationTimer(void *);
+extern "C" void StartWidgetMotionDefault(void *, s32, s32, s32, s32, s32);
+extern "C" void SetControlPositionAndRefresh(void *, s32, s32);
+extern "C" u8 *Alloc(s32);
+extern "C" s32 LoadValidatedArchiveRecord(void *, void *, u32, s32, s32, s32);
+extern "C" s16 GetKeyboardKeyXPosition(void *, s32, s32);
+extern "C" s16 GetMenuItemPositionY(void *, s32, s32);
+extern "C" void SetWidgetPosition(void *, s32, s32);
+extern "C" s32 ClearSaveRecordIfEnabled(s32, void *, s32);
+extern "C" void ClampKeyboardValues(void *, void *, u32);
+extern "C" void OperatorDelete_02002878(void *);
+extern "C" void UpdateTileCellData(s32, u32, s32, s32);
+extern "C" void FillTilemapRange(void *, s32);
+extern "C" void SetTilemapCell(s32, u32, u32, s32);
+extern "C" void CopyTilemapRowAtPosition(void *);
+extern "C" void UpdateKeyboardPageArrows(void *);
+extern "C" void UpdateUnlockRowSprites(void *);
+extern "C" void SetEntryAnimation(void *, s32, s32);
+extern "C" void PositionKeyboardKeyControl(void *, s32);
+extern "C" void ClearAndInitRecord_0202e7c0(void *);
+extern "C" void ClearAndInitTrackData(void *);
+extern "C" void ClearBuffer3800_020320d0(void *);
 
 extern "C" u8 target_020c1fbc[];
 extern "C" u8 target_020c1fc8[];
@@ -58,44 +98,44 @@ extern "C" u8 target_020bfc00[];
 extern "C" u8 target_021cad24[];
 extern "C" u8 target_021a0af8[];
 
-#define RESULT_KIND(h, e) (F(e, u8, 0xE8) == 0 ? 0 : (target_0202878c(h, e, 1) != 0 ? 1 : 2))
+#define RESULT_KIND(h, e) (F(e, u8, 0xE8) == 0 ? 0 : (ClearSaveRecordIfEnabled(h, e, 1) != 0 ? 1 : 2))
 #define SET_KIND(o, k) (F(o, u8, 0x172) = (u8)((F(o, u8, 0x172) & ~6) | ((((u32)(u8)(k)) << 30) >> 29)))
 
 extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 flagA, u8 flagB, u8 flagC) {
     u8 buf[0xA4];
     s32 i;
 
-    target_0200136c(target_020c1fbc);
+    LoadTwoResources(target_020c1fbc);
     if (F(self, s32, 0x99E0) == 0) {
-        F(self, s32, 0x99E0) = target_02002730(0x3000, 0);
+        F(self, s32, 0x99E0) = AllocWithFlags(0x3000, 0);
     }
-    target_020955c4(target_021a2d24, F(self, s32, 0x99E0), 0x3000);
+    MemCopy32(target_021a2d24, F(self, s32, 0x99E0), 0x3000);
     F(self, s32, 0x9988) = mode;
     F(self, s32, 0x9990) = sel;
     F(self, s32, 0xE4) = bg;
     F(self, u8, 0x99A0) = flagC;
     if (F(self, s32, 0x9988) == 1) {
         s32 y;
-        target_02009e34(buf);
+        ResetWidgetListFlags(buf);
         F(buf, s32, 0x18) = F(self, s32, 0xD8);
         F(buf, s32, 0x1C) = F(self, s32, 0xDC);
         if (F(buf, s32, 0x1C) != 0) {
-            target_0200a9fc(buf);
-            target_0200aa2c(buf, 0);
+            ApplyIndexedResourceFrame(buf);
+            SetSpriteAnimationIndex(buf, 0);
         }
-        target_0200aa2c(buf, 0x95);
-        y = target_0200aa84(buf, 0, bg);
+        SetSpriteAnimationIndex(buf, 0x95);
+        y = GetSpriteTileNumber(buf, 0, bg);
         y = F(self, u16, 0xE0) + y;
         switch (F(self, u32, 0x9984)) {
         case 0:
         case 1:
-            target_0200897c(0x18, target_020c1fc8, y << 7, 0, 0x280, 0);
+            LoadCharacterDataFile(0x18, target_020c1fc8, y << 7, 0, 0x280, 0);
             break;
         case 2:
-            target_0200897c(0x18, target_020c1fdc, y << 7, 0, 0x280, 0);
+            LoadCharacterDataFile(0x18, target_020c1fdc, y << 7, 0, 0x280, 0);
             break;
         }
-        target_02009ec8(buf);
+        DoNothing_02009ec8(buf);
     }
     if ((u32)F(self, s32, 0x9988) <= 2) {
         F(self, s32, 0x9998) = 5;
@@ -119,14 +159,14 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
         for (i = 0; i < F(self, s32, 0x9998) * 0x12; i++) {
             switch (F(self, s32, 0x9988)) {
             case 0:
-                if (target_0202a41c(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 0) F(self, s32, 0x9990) = i;
+                if (GetSaveRecordTableEntry(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 0) F(self, s32, 0x9990) = i;
                 break;
             case 1:
-                if (target_0202a48c(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 0 &&
-                    target_0202a48c(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 3) F(self, s32, 0x9990) = i;
+                if (GetMenuEntryStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 0 &&
+                    GetMenuEntryStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 3) F(self, s32, 0x9990) = i;
                 break;
             case 2:
-                if (target_0202da58(target_021c5d28 + (i << 8)) != 0) F(self, s32, 0x9990) = i;
+                if (IsValidArchiveHeader(target_021c5d28 + (i << 8)) != 0) F(self, s32, 0x9990) = i;
                 break;
             }
             if (F(self, s32, 0x9990) != -1) break;
@@ -134,48 +174,48 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
         {
             s32 s = F(self, s32, 0x9990);
             if (s >= 0 && s < F(self, s32, 0x9998) * 0x12) {
-                F(self, s32, 0x998C) = (s32)target_020b3f68(s, 0x12);
+                F(self, s32, 0x998C) = (s32)_s32_div_f(s, 0x12);
             }
         }
     }
     if (F(self, s32, 0x998C) == -1) {
-        F(self, s32, 0x998C) = (s32)target_020b3f68(F(self, s32, 0x9990), 0x12);
+        F(self, s32, 0x998C) = (s32)_s32_div_f(F(self, s32, 0x9990), 0x12);
     }
     F(self, s32, 0x8938) = F(target_020c1bf4, s32, 0x70);
     F(self, s32, 0x893C) = F(target_020c1bf4, s32, 0x74);
-    target_0200ef78(self + 0x90E4, self + 0x89B4 + F(self, s32, 0x998C) * 0x170);
-    F(self, s16, 0x999C) = target_0202a41c(F(self, s32, 0x99E0), F(self, u32, 0x9984), 0x5A);
-    target_0200ea20(self + 0x9534, F(self, u8, 0x999E));
+    MoveControlToControl(self + 0x90E4, self + 0x89B4 + F(self, s32, 0x998C) * 0x170);
+    F(self, s16, 0x999C) = GetSaveRecordTableEntry(F(self, s32, 0x99E0), F(self, u32, 0x9984), 0x5A);
+    SetControlVisibility(self + 0x9534, F(self, u8, 0x999E));
     F(self, s16, 0x9548) = -0x20;
     F(self, s16, 0x954A) = 0x22;
-    target_0200d814(self + 0x9558);
-    target_0200d75c(self + 0x9558, 0, -1, 0, 0, 1);
-    target_0200d75c(self + 0x9558, 0x20, -1, 0, 0, 1);
-    target_0200d75c(self + 0x9558, 0x40, -1, 0x40, 0, 1);
+    UpdateAnimationTimer(self + 0x9558);
+    StartWidgetMotionDefault(self + 0x9558, 0, -1, 0, 0, 1);
+    StartWidgetMotionDefault(self + 0x9558, 0x20, -1, 0, 0, 1);
+    StartWidgetMotionDefault(self + 0x9558, 0x40, -1, 0x40, 0, 1);
     F(self, s32, 0x95E8) = F(target_020c1bf4, s32, 0x18);
     F(self, s32, 0x95EC) = F(target_020c1bf4, s32, 0x1C);
     F(self, u8, 0x9560) &= ~2;
-    target_0200ef44(self + 0x8804, (s16)(-F(self, s32, 0x998C) * 0xD8), -2);
+    SetControlPositionAndRefresh(self + 0x8804, (s16)(-F(self, s32, 0x998C) * 0xD8), -2);
 
     u8 *tmp = 0;
     if (F(self, s32, 0x9988) == 2 && F(self, u8, 0x99A0) != 0) {
-        tmp = target_02002840(0x5B00);
+        tmp = Alloc(0x5B00);
         for (i = 0; i < 0x5B; i++) {
-            target_0202bd54(target_021a2d24, tmp + (i << 8), F(self, u32, 0x9984), 0, i, F(self, s32, 0x99E0));
+            LoadValidatedArchiveRecord(target_021a2d24, tmp + (i << 8), F(self, u32, 0x9984), 0, i, F(self, s32, 0x99E0));
         }
     }
-    target_0200ea20(self + 0x8524, 0);
+    SetControlVisibility(self + 0x8524, 0);
     for (s32 n = 0; n < 0x5A; n++) {
         u8 *rec = self + n * 0x174;
         u8 *o = self + 0xE8 + n * 0x174;
-        target_0200ea20(o, 0);
-        s32 q = (s32)target_020b3f68(n, 0x12);
-        s32 r = (s32)(target_020b3f68(n, 0x12) >> 32);
-        s16 b = target_02040340(self, r, q);
-        F(rec, s16, 0xFC) = target_020402fc(self, r, q);
+        SetControlVisibility(o, 0);
+        s32 q = (s32)_s32_div_f(n, 0x12);
+        s32 r = (s32)(_s32_div_f(n, 0x12) >> 32);
+        s16 b = GetKeyboardKeyXPosition(self, r, q);
+        F(rec, s16, 0xFC) = GetMenuItemPositionY(self, r, q);
         F(rec, s16, 0xFE) = b;
-        target_0200d814(o + 0x24);
-        target_0200e560(o, 0, 0);
+        UpdateAnimationTimer(o + 0x24);
+        SetWidgetPosition(o, 0, 0);
         F(rec, u8, 0x1A4) = (u8)n;
         F(o, u8, 0x20) &= ~0x80;
         F(rec, u8 *, 0xF0) = self + 0x8804;
@@ -184,15 +224,15 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
         if (n >= F(self, s32, 0x9998) * 0x12) continue;
         if (F(self, s32, 0x9988) != 2) {
             u8 *e = target_021a5d24;
-            if (target_0202bd54(target_021a2d24, e, F(self, u32, 0x9984), F(self, s32, 0x9988), n, F(self, s32, 0x99E0)) == 0) continue;
-            if (F(self, s32, 0x9990) == n) target_0200ea20(self + 0x8524, 1);
-            target_0200ea20(o, 1);
+            if (LoadValidatedArchiveRecord(target_021a2d24, e, F(self, u32, 0x9984), F(self, s32, 0x9988), n, F(self, s32, 0x99E0)) == 0) continue;
+            if (F(self, s32, 0x9990) == n) SetControlVisibility(self + 0x8524, 1);
+            SetControlVisibility(o, 1);
             F(o, u8, 0x172) &= ~1;
             F(rec, u32, 0x144) = F(target_020bfc00, u32, 0);
             F(rec, u32, 0x148) = F(target_020bfc00, u32, 4);
             if (F(self, s32, 0x9988) == 1) {
-                if (target_0202a48c(F(self, s32, 0x99E0), F(self, u32, 0x9984), n) != 3) {
-                    u32 v = target_0202a48c(F(self, s32, 0x99E0), F(self, u32, 0x9984), n) == 1 ? 1 : 0;
+                if (GetMenuEntryStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), n) != 3) {
+                    u32 v = GetMenuEntryStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), n) == 1 ? 1 : 0;
                     F(o, u8, 0x172) = (u8)(((F(o, u8, 0x172) & ~8) | ((v << 31) >> 28)) & ~6);
                 } else {
                     F(o, u8, 0x172) = (u8)((F(o, u8, 0x172) & ~8 & ~6) | 0x20);
@@ -202,73 +242,73 @@ extern "C" void main_0203f134_usa_Function(u8 *self, s32 mode, s32 sel, s32 page
                 F(o, u8, 0x172) &= ~8;
                 SET_KIND(o, RESULT_KIND(F(self, s32, 0x99E0), e));
             }
-            target_0203d36c(o, e, F(self, u32, 0x9984));
+            ClampKeyboardValues(o, e, F(self, u32, 0x9984));
             if (F(self, u8, 0x99A0) != 0) {
                 for (s32 k = 0; k < 0x5B; k++) {
-                    if (target_0202daa4(e, target_021c5d28 + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
+                    if (FindRecordSlotIndex(e, target_021c5d28 + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
                     if (F(self, u8, 0x99A1) != 0 && F(e, u8, 0xA5) == 3) F(o, u8, 0x172) |= 1;
                 }
             }
         } else {
             u8 *e = target_021c5d28 + (n << 8);
-            if (target_0202da58(e) == 0) continue;
-            if (F(self, s32, 0x9990) == n) target_0200ea20(self + 0x8524, 1);
-            target_0200ea20(o, 1);
+            if (IsValidArchiveHeader(e) == 0) continue;
+            if (F(self, s32, 0x9990) == n) SetControlVisibility(self + 0x8524, 1);
+            SetControlVisibility(o, 1);
             F(o, u8, 0x172) &= ~1;
-            target_0203d36c(o, e, F(self, u32, 0x9984));
+            ClampKeyboardValues(o, e, F(self, u32, 0x9984));
             SET_KIND(o, RESULT_KIND(F(self, s32, 0x99E0), e));
             F(rec, u32, 0x144) = F(target_020bfc00, u32, 0);
             F(rec, u32, 0x148) = F(target_020bfc00, u32, 4);
             if (F(self, u8, 0x99A0) != 0) {
                 for (s32 k = 0; k < 0x5B; k++) {
-                    if (target_0202da58(tmp + (k << 8)) != 0 && target_0202daa4(e, tmp + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
+                    if (IsValidArchiveHeader(tmp + (k << 8)) != 0 && FindRecordSlotIndex(e, tmp + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
                     if (F(self, u8, 0x99A1) != 0 && F(e, u8, 0xA5) == 3) F(o, u8, 0x172) |= 1;
                 }
             }
         }
     }
-    if (tmp != 0) target_02002878(tmp);
+    if (tmp != 0) OperatorDelete_02002878(tmp);
     if (F(self, u8, 0x999E) != 0) {
         u8 *o = self + 0xE8 + F(self, s32, 0x9998) * 0x12 * 0x174;
         F(o, u8, 0x20) |= 0x80;
         F(o, s32, 0x5C) = F(target_020c1bf4, s32, 0x60);
         F(o, s32, 0x60) = F(target_020c1bf4, s32, 0x64);
         F(o, u8, 0xBC) = (u8)(F(self, s32, 0x9998) * 0x12);
-        target_0200ea20(o, 0);
+        SetControlVisibility(o, 0);
         F(o, s32, 8) = 0;
         F(o, u8, 0x172) &= ~0x20;
         u8 *e = F(target_021cad24, u8 *, 0xB2C);
         if (e != 0) {
-            target_0200ea20(o, 1);
+            SetControlVisibility(o, 1);
             F(o, u8, 0x20) &= ~0x80;
-            target_0203d36c(o, e, F(self, u32, 0x9984));
+            ClampKeyboardValues(o, e, F(self, u32, 0x9984));
             SET_KIND(o, RESULT_KIND(F(self, s32, 0x99E0), e));
         }
-        target_0200ea20(self + 0x96A4, 0);
-        target_02028b90(F(self, s32, 0x99E0), F(self, u32, 0x9984), 0x5A, F(self, s32, 0x9998));
+        SetControlVisibility(self + 0x96A4, 0);
+        UpdateTileCellData(F(self, s32, 0x99E0), F(self, u32, 0x9984), 0x5A, F(self, s32, 0x9998));
     } else {
-        target_0200ea20(self + 0xE8 + F(self, s32, 0x9998) * 0x12 * 0x174, 0);
+        SetControlVisibility(self + 0xE8 + F(self, s32, 0x9998) * 0x12 * 0x174, 0);
         if (((F(self, u8, 0x8544) >> 3) & 1) == 0) F(self, s32, 0x9990) = -1;
     }
-    target_02008e20(target_021a0af8, 0);
+    FillTilemapRange(target_021a0af8, 0);
     if (F(self, u32, 0x9984) == 0 && F(self, s32, 0x9988) == 1 && F(self, s32, 0xE4) != 0) {
         for (u32 row = 0; row < 0x12; row++) {
             for (u32 c = F(self, s32, 0x9998) * 0x1B + 2; c < (u32)(F(self, s32, 0x9998) * 0x1B + 5); c++) {
-                target_020094f0(F(self, s32, 0xE4), c & 0x1F, (c >> 5) * 0x12 + row, 0);
+                SetTilemapCell(F(self, s32, 0xE4), c & 0x1F, (c >> 5) * 0x12 + row, 0);
             }
         }
     }
-    target_0203fd00(self);
-    target_0203fe00(self);
-    target_0203fe68(self);
-    target_02011960(self + 0x90E4, 0, F(self, s32, 0x99A4));
-    target_0200ea20(self + 0x8524, 0);
-    target_0203ff2c(self, F(self, s32, 0x9990));
+    CopyTilemapRowAtPosition(self);
+    UpdateKeyboardPageArrows(self);
+    UpdateUnlockRowSprites(self);
+    SetEntryAnimation(self + 0x90E4, 0, F(self, s32, 0x99A4));
+    SetControlVisibility(self + 0x8524, 0);
+    PositionKeyboardKeyControl(self, F(self, s32, 0x9990));
     if (((F(self, u8, 0x8544) >> 3) & 1) == 0) {
         switch (F(self, u32, 0x9984)) {
-        case 0: target_0202e7c0(target_021a5d24); break;
-        case 1: target_02031ebc(target_021a5d24); break;
-        case 2: target_020320d0(target_021a5d24); break;
+        case 0: ClearAndInitRecord_0202e7c0(target_021a5d24); break;
+        case 1: ClearAndInitTrackData(target_021a5d24); break;
+        case 2: ClearBuffer3800_020320d0(target_021a5d24); break;
         }
     }
 }

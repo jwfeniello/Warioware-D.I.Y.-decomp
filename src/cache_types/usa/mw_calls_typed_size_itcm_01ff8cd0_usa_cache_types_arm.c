@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BlitTiled4bppToCanvas itcm_01ff8cd0_usa_cache_types
+#define GetTiledPixelAddress_0200811c target_0200811c
+#define SetCanvasPixel target_01ff89bc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,10 +61,10 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_0200811c();
-extern void target_01ff89bc();
+extern s32 GetTiledPixelAddress_0200811c();
+extern void SetCanvasPixel();
 
-void itcm_01ff8cd0_usa_cache_types(undefined *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
+void BlitTiled4bppToCanvas(undefined *arg0, int arg1, int arg2, int arg3, int arg4, int arg5)
 {
   int arg2_00;
   byte *pbVar1;
@@ -70,13 +75,13 @@ void itcm_01ff8cd0_usa_cache_types(undefined *arg0, int arg1, int arg2, int arg3
     {
       if (!((arg1_00 & 1) == 0))
       {
-        pbVar1 = (byte *) target_0200811c(arg3, arg1_00, arg2_00, arg4);
-        target_01ff89bc(arg0, arg1 + arg1_00, arg2 + arg2_00, ((unsigned int)(*pbVar1)) >> 4);
+        pbVar1 = (byte *) GetTiledPixelAddress_0200811c(arg3, arg1_00, arg2_00, arg4);
+        SetCanvasPixel(arg0, arg1 + arg1_00, arg2 + arg2_00, ((unsigned int)(*pbVar1)) >> 4);
       }
       else
       {
-        pbVar1 = (byte *) target_0200811c(arg3, arg1_00, arg2_00, arg4);
-        target_01ff89bc(arg0, arg1 + arg1_00, arg2 + arg2_00, (*pbVar1) & 0xf);
+        pbVar1 = (byte *) GetTiledPixelAddress_0200811c(arg3, arg1_00, arg2_00, arg4);
+        SetCanvasPixel(arg0, arg1 + arg1_00, arg2 + arg2_00, (*pbVar1) & 0xf);
       }
     }
 

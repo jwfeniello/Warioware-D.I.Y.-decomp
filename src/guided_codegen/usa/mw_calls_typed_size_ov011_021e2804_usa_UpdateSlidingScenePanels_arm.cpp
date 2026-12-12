@@ -1,10 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSlidingScenePanels ov011_021e2804_usa_UpdateSlidingScenePanels
+#define SetControlVisibility target_0200ea20
+#define UpdateSlidingPanelControls target_021e2aa8
+#define SetSpriteAnimationIndex target_0200aa2c
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-void target_021e2aa8(u8 *), target_0200aa2c(u8 *, int),
-    target_0200ea20(u8 *, int);
+void UpdateSlidingPanelControls(u8 *), SetSpriteAnimationIndex(u8 *, int),
+    SetControlVisibility(u8 *, int);
 }
 
-extern "C" void ov011_021e2804_usa_UpdateSlidingScenePanels(u8 *s) {
+extern "C" void UpdateSlidingScenePanels(u8 *s) {
   if (!s[0x150ac])
     return;
   if (s[0x150ad]) {
@@ -21,7 +27,7 @@ extern "C" void ov011_021e2804_usa_UpdateSlidingScenePanels(u8 *s) {
       (*(short *)(s + 0x13268)) = 25;
       s[0x150ad] = 0;
       (*(int *)(s + 0x150b8)) = 3;
-      target_021e2aa8(s);
+      UpdateSlidingPanelControls(s);
     }
     return;
   }
@@ -52,7 +58,7 @@ extern "C" void ov011_021e2804_usa_UpdateSlidingScenePanels(u8 *s) {
     else
       (*(int *)(s + 0x150b4)) = 0;
   } else {
-    target_0200aa2c(s + 0x1331c, 24);
+    SetSpriteAnimationIndex(s + 0x1331c, 24);
     (*(int *)(s + 0x150b4)) += 3;
   }
   (*(short *)(s + 0x12e1a)) = (*(int *)(s + 0x150b4)) + 144;
@@ -68,10 +74,10 @@ extern "C" void ov011_021e2804_usa_UpdateSlidingScenePanels(u8 *s) {
     (*(short *)(s + 0x130fa)) = 144;
     (*(short *)(s + 0x13268)) = -39;
     (*(short *)(s + 0x1326a)) = -48;
-    target_0200ea20(s + 0x12e04, 1);
-    target_0200ea20(s + 0x12f74, 1);
-    target_0200ea20(s + 0x130e4, 0);
-    target_0200ea20(s + 0x13254, 0);
+    SetControlVisibility(s + 0x12e04, 1);
+    SetControlVisibility(s + 0x12f74, 1);
+    SetControlVisibility(s + 0x130e4, 0);
+    SetControlVisibility(s + 0x13254, 0);
     s[0x150ad] = 1;
   }
 }

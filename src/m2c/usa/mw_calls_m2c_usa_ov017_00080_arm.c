@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallResetButtonAndStopSoundA ov017_021eb89c_usa_m2c
+#define EnableGraphicsEditorLayerFlags ov017_021ecac0_usa_m2c
+#define CallResetButtonAndStopSoundB ov017_021eb934_usa_m2c
+#define ShowGraphicsEditorModePrompt ov017_021ecb2c_usa_m2c
+#define SetPromptTextImmediate target_02039814
+#define GetMessageString target_0200c3cc
+#define ResetButtonAndStopSound target_021eb6fc
+#define RefreshGraphicsEditorState target_021eca68
+#define StopGraphicsEditorSoundsAndOpenPanel target_021f4fec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,20 +29,20 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_02039814();
- target_021eb6fc();
- target_021eca68();
- target_021f4fec();
+ SetPromptTextImmediate();
+ ResetButtonAndStopSound();
+ RefreshGraphicsEditorState();
+ StopGraphicsEditorSoundsAndOpenPanel();
 extern M2C_UNK target_021a2760;
 extern s32 target_021a2c94;
-s32 target_0200c3cc();
+s32 GetMessageString();
 
-void ov017_021eb89c_usa_m2c(void) {
-    target_021eb6fc();
+void CallResetButtonAndStopSoundA(void) {
+    ResetButtonAndStopSound();
 }
 
-void ov017_021ecac0_usa_m2c(void *arg0) {
-    target_021f4fec();
+void EnableGraphicsEditorLayerFlags(void *arg0) {
+    StopGraphicsEditorSoundsAndOpenPanel();
     if (target_021a2c94 == 1) {
         M2C_FIELD(arg0, u8 *, 0xBE2C) = (u8) ((M2C_FIELD(arg0, u8 *, 0xBE2C) & ~1) | 1);
         M2C_FIELD(arg0, u8 *, 0xBF9C) = (u8) ((M2C_FIELD(arg0, u8 *, 0xBF9C) & ~1) | 1);
@@ -40,25 +51,25 @@ void ov017_021ecac0_usa_m2c(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0xE98C) = (u8) ((M2C_FIELD(arg0, u8 *, 0xE98C) & ~1) | 1);
 }
 
-void ov017_021eb934_usa_m2c(void) {
-    target_021eb6fc();
+void CallResetButtonAndStopSoundB(void) {
+    ResetButtonAndStopSound();
 }
 
-void ov017_021ecb2c_usa_m2c(void *arg0) {
+void ShowGraphicsEditorModePrompt(void *arg0) {
     s16 temp_r0;
 
     temp_r0 = M2C_FIELD(arg0, s16 *, 0x2C62);
     switch (temp_r0) {
     case 6:
-        target_02039814(arg0, target_0200c3cc(&target_021a2760, 0xF0011));
+        SetPromptTextImmediate(arg0, GetMessageString(&target_021a2760, 0xF0011));
         break;
     case 7:
-        target_02039814(arg0, target_0200c3cc(&target_021a2760, 0xF0012));
+        SetPromptTextImmediate(arg0, GetMessageString(&target_021a2760, 0xF0012));
         break;
     default:
-        target_02039814(arg0, target_0200c3cc(&target_021a2760, 0xF0010));
+        SetPromptTextImmediate(arg0, GetMessageString(&target_021a2760, 0xF0010));
         break;
     }
-    target_021eca68(arg0);
+    RefreshGraphicsEditorState(arg0);
 }
 

@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RegisterPendingChannelItem main_02019c64_usa_RegisterPendingChannelItem
+#define MemCopyWrapper target_0201856c
+#define SetChannelSlotMode target_02018774
+#define SetChannelStateActive target_020187e4
+#define GetActiveChannelMask_0201996c target_0201996c
+#define QueueOpenChannelRecord target_0201bbc4
+/* NAMES END */
 struct Item {
   char pad[4];
   int state;
@@ -10,24 +18,24 @@ struct Manager {
   Item *items[16];
 };
 extern "C" {
-void target_0201856c(int);
-unsigned target_0201996c(Manager *, int);
-void target_02018774(Item *, int);
+void MemCopyWrapper(int);
+unsigned GetActiveChannelMask_0201996c(Manager *, int);
+void SetChannelSlotMode(Item *, int);
 }
 
 extern "C" {
-void target_020187e4(Item *);
-void target_0201bbc4(Manager *, Item *);
+void SetChannelStateActive(Item *);
+void QueueOpenChannelRecord(Manager *, Item *);
 }
 
-extern "C" int main_02019c64_usa_RegisterPendingChannelItem(Manager *s,
+extern "C" int RegisterPendingChannelItem(Manager *s,
                                                             Item *item) {
   if (!item)
-    target_0201856c(1448);
+    MemCopyWrapper(1448);
   if (item->state)
-    target_0201856c(1449);
+    MemCopyWrapper(1449);
   if (item->type > 12)
-    target_0201856c(1452);
+    MemCopyWrapper(1452);
   for (int i = 0; i < 16; ++i)
     if (s->items[i] == item)
       return 0;
@@ -50,21 +58,21 @@ extern "C" int main_02019c64_usa_RegisterPendingChannelItem(Manager *s,
         break;
     }
   }
-  item->mask |= ~target_0201996c(s, 0);
+  item->mask |= ~GetActiveChannelMask_0201996c(s, 0);
   for (int i = 0; i < 16; ++i)
     if (!s->items[i]) {
       if (item->mask & (1u << item->channel)) {
-        target_02018774(item, 1);
-        target_020187e4(item);
-        target_02018774(item, 0);
+        SetChannelSlotMode(item, 1);
+        SetChannelStateActive(item);
+        SetChannelSlotMode(item, 0);
       } else {
-        target_0201bbc4(s, item);
-        target_02018774(item, 1);
-        target_020187e4(item);
+        QueueOpenChannelRecord(s, item);
+        SetChannelSlotMode(item, 1);
+        SetChannelStateActive(item);
         s->items[i] = item;
       }
       return 1;
     }
-  target_0201856c(1524);
+  MemCopyWrapper(1524);
   return 0;
 }

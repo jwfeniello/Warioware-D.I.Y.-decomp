@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplySongSettingAndRefresh_021f8fc0 ov018_021f8fc0_usa_context
+#define ApplySongSettingAndRefresh_021f9294 ov018_021f9294_usa_context
+#define ShowSongGeneratorOptionPrompt2 target_021f8fe4
+#define ShowSongGeneratorOptionPrompt3 target_021f92bc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,16 +24,16 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 
- target_021f8fe4();
- target_021f92bc();
+ ShowSongGeneratorOptionPrompt2();
+ ShowSongGeneratorOptionPrompt3();
 
-void ov018_021f8fc0_usa_context(void *arg0) {
+void ApplySongSettingAndRefresh_021f8fc0(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x350C) = (u8) M2C_FIELD(arg0, u8 *, 0xFC8);
-    target_021f8fe4(arg0);
+    ShowSongGeneratorOptionPrompt2(arg0);
 }
 
-void ov018_021f9294_usa_context(void *arg0) {
+void ApplySongSettingAndRefresh_021f9294(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0x350E) = (u8) M2C_FIELD(arg0, u8 *, 0x1D90);
-    target_021f92bc(arg0);
+    ShowSongGeneratorOptionPrompt3(arg0);
 }
 

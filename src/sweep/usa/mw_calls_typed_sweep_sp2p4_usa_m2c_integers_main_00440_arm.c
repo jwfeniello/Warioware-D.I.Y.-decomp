@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MoveSpriteToObjectPos main_0200f144_usa_m2c_integers_sweep_sp2p4_args_implicit
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define GetAbsoluteX target_0200eed4
+#define GetAbsoluteY target_0200eeec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,14 +36,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern s32 target_0200f084();
-s16 target_0200eed4();
-s16 target_0200eeec();
+extern s32 MoveWidgetToAbsolutePositionAlt();
+s16 GetAbsoluteX();
+s16 GetAbsoluteY();
 
-void main_0200f144_usa_m2c_integers_sweep_sp2p4_args_implicit(void *arg0, void *arg1, u16 arg2, s32 arg3) {
+void MoveSpriteToObjectPos(void *arg0, void *arg1, u16 arg2, s32 arg3) {
     s16 temp_r4;
 
-    temp_r4 = target_0200eed4(arg1);
-    target_0200f084(arg0, temp_r4, target_0200eeec(arg1), arg2, arg3);
+    temp_r4 = GetAbsoluteX(arg1);
+    MoveWidgetToAbsolutePositionAlt(arg0, temp_r4, GetAbsoluteY(arg1), arg2, arg3);
 }
 

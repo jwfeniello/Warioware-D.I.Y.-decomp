@@ -1,3 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Init ov026_021e874c_usa_Init
+#define LoadScreenTilemap target_02009380
+#define CheckFileExistsWhenIdle target_0200604c
+#define sprintf target_020ab084
+#define LoadAndRegisterPaletteFile target_0200b288
+#define LoadAndRegisterTextureFile target_0200b360
+#define SetLayerBlendAlpha target_021ed220
+#define LoadTwoResources target_0200136c
+#define InitCanvasSurface target_01ff82f0
+#define FillBufferRange target_01ff8398
+#define CopyTilesWithDefault target_01ff87cc
+#define FillTilemapRange target_02008e20
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define SetStageLayerBlendLevel target_021ed250
+#define StartSceneMotionTracks target_021ed280
+#define DoNothing_021ed298 target_021ed298
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -5,23 +23,23 @@ typedef unsigned char u8;
 #define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 #define F8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 
-extern "C" void target_0200136c(void *);
-extern "C" void target_020ab084(char *, const char *, ...);
-extern "C" void target_02009380(void *, const void *, s32, s32);
-extern "C" void target_01ff82f0(void *, s32, s32);
-extern "C" void target_01ff8398(void *, s32);
-extern "C" void target_01ff87cc(void *, s32, s32);
-extern "C" void target_02008e20(void *, s32);
-extern "C" s32 target_0200b288(void *, const void *, s32);
-extern "C" s32 target_0200b360(void *, const void *, s32);
-extern "C" void target_0200604c(void *, s32);
-extern "C" void target_02010eb0(void *, void *);
+extern "C" void LoadTwoResources(void *);
+extern "C" void sprintf(char *, const char *, ...);
+extern "C" void LoadScreenTilemap(void *, const void *, s32, s32);
+extern "C" void InitCanvasSurface(void *, s32, s32);
+extern "C" void FillBufferRange(void *, s32);
+extern "C" void CopyTilesWithDefault(void *, s32, s32);
+extern "C" void FillTilemapRange(void *, s32);
+extern "C" s32 LoadAndRegisterPaletteFile(void *, const void *, s32);
+extern "C" s32 LoadAndRegisterTextureFile(void *, const void *, s32);
+extern "C" void CheckFileExistsWhenIdle(void *, s32);
+extern "C" void AttachChildToVector_02010eb0(void *, void *);
 
 extern "C" u8 target_021eda88[];
 extern "C" s32 target_021a2c38;
 extern "C" s32 target_021a2c78;
 extern "C" const char *target_021ed2f8[];
-extern "C" const char *target_021ed220[];
+extern "C" const char *SetLayerBlendAlpha[];
 extern "C" const char *target_021ed314[];
 extern "C" const char *target_021ed384[];
 extern "C" const char *target_021ed1a8[];
@@ -29,9 +47,9 @@ extern "C" const char *target_021ed190[];
 extern "C" const char *target_021ed208[];
 extern "C" const char *target_021ed1f0[];
 extern "C" const char *target_021ed238[];
-extern "C" const char *target_021ed250[];
-extern "C" const char *target_021ed280[];
-extern "C" const char *target_021ed298[];
+extern "C" const char *SetStageLayerBlendLevel[];
+extern "C" const char *StartSceneMotionTracks[];
+extern "C" const char *DoNothing_021ed298[];
 extern "C" u8 target_021a0b5c[];
 extern "C" u8 target_020ca010[];
 
@@ -62,14 +80,14 @@ struct Self {
 #define MODE(t) ((t)->mode)
 #define KIND(t) ((t)->kind)
 
-extern "C" void ov026_021e874c_usa_Init(Self *self)
+extern "C" void Init(Self *self)
 {
     char buf1[0x80];
     char buf2[0x80];
     s32 i;
     s32 sub;
 
-    target_0200136c(target_021eda88);
+    LoadTwoResources(target_021eda88);
     self->f64 = 0;
     self->f65 = 0;
     self->f66 = 1;
@@ -114,34 +132,34 @@ extern "C" void ov026_021e874c_usa_Init(Self *self)
     }
 
     for (i = 0; i < 7; i++) {
-        target_020ab084(buf1, target_021ed2f8[i], target_021ed220[MODE(self)]);
-        target_02009380(&self->a[i], buf1, 0, 0);
+        sprintf(buf1, target_021ed2f8[i], SetLayerBlendAlpha[MODE(self)]);
+        LoadScreenTilemap(&self->a[i], buf1, 0, 0);
     }
     for (i = 0; i < 9; i++) {
-        target_020ab084(buf2, target_021ed314[i], target_021ed220[MODE(self)]);
-        target_02009380(&self->b[i], buf2, 0, 0);
+        sprintf(buf2, target_021ed314[i], SetLayerBlendAlpha[MODE(self)]);
+        LoadScreenTilemap(&self->b[i], buf2, 0, 0);
     }
     for (i = 0; i < 14; i++) {
-        target_02009380(&self->c[i], target_021ed384[i], 0, 0);
+        LoadScreenTilemap(&self->c[i], target_021ed384[i], 0, 0);
     }
-    target_01ff82f0(self->grp, 1, 1);
-    target_01ff8398(self->grp, 0);
-    target_02009380(&self->d0, target_021ed1a8[MODE(self)], 0, 0);
-    target_02009380(&self->d1, target_021ed190[MODE(self)], 0, 0);
-    target_02009380(&self->d2, target_021ed208[MODE(self)], 0, 0);
-    target_02009380(&self->d3, target_021ed1f0[MODE(self)], 0, 0);
-    target_01ff87cc(self->grp, 0x27, 0);
-    target_02008e20(target_021a0b5c, 0);
-    self->h0 = target_0200b288(self->r0, target_021ed238[MODE(self)], 0);
-    self->h1 = target_0200b360(self->r1, target_021ed250[MODE(self)], 0);
-    self->h2 = target_0200b288(self->r2, target_021ed280[MODE(self)], 0);
-    self->h3 = target_0200b360(self->r3, target_021ed298[MODE(self)], 0);
+    InitCanvasSurface(self->grp, 1, 1);
+    FillBufferRange(self->grp, 0);
+    LoadScreenTilemap(&self->d0, target_021ed1a8[MODE(self)], 0, 0);
+    LoadScreenTilemap(&self->d1, target_021ed190[MODE(self)], 0, 0);
+    LoadScreenTilemap(&self->d2, target_021ed208[MODE(self)], 0, 0);
+    LoadScreenTilemap(&self->d3, target_021ed1f0[MODE(self)], 0, 0);
+    CopyTilesWithDefault(self->grp, 0x27, 0);
+    FillTilemapRange(target_021a0b5c, 0);
+    self->h0 = LoadAndRegisterPaletteFile(self->r0, target_021ed238[MODE(self)], 0);
+    self->h1 = LoadAndRegisterTextureFile(self->r1, SetStageLayerBlendLevel[MODE(self)], 0);
+    self->h2 = LoadAndRegisterPaletteFile(self->r2, StartSceneMotionTracks[MODE(self)], 0);
+    self->h3 = LoadAndRegisterTextureFile(self->r3, DoNothing_021ed298[MODE(self)], 0);
     switch (KIND(self)) {
-    case 2: target_0200604c(target_020ca010, 0x39); break;
-    case 0: target_0200604c(target_020ca010, 0x3a); break;
-    case 1: target_0200604c(target_020ca010, 0x3b); break;
-    default: target_0200604c(target_020ca010, 0x39); break;
+    case 2: CheckFileExistsWhenIdle(target_020ca010, 0x39); break;
+    case 0: CheckFileExistsWhenIdle(target_020ca010, 0x3a); break;
+    case 1: CheckFileExistsWhenIdle(target_020ca010, 0x3b); break;
+    default: CheckFileExistsWhenIdle(target_020ca010, 0x39); break;
     }
     if (target_021a2c38 == 7)
-        target_02010eb0(self->obj38, self->obj43ce4);
+        AttachChildToVector_02010eb0(self->obj38, self->obj43ce4);
 }

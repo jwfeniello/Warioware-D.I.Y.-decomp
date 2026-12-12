@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawModeTypeLabelPanel main_02040f98_usa_m2c_abi_sweep_sp2p4_byte_s
+#define SetKeyboardButtonsVisible main_02042388_usa_m2c_abi_sweep_sp2p4_natural_s
+#define SetControlVisibility target_0200ea20
+#define FillCanvasRowWithColor target_01ff83b0
+#define CopyTilesWithDefault target_01ff87cc
+#define DrawMenuSubPageEntry target_02040e78
+#define DrawAlignedSpriteLabel target_02041598
+#define LayoutKeyboardTextControls target_020422a8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,38 +40,38 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_01ff83b0();
-M2C_UNK target_01ff87cc();
-M2C_UNK target_0200ea20();
-extern s32 target_02040e78();
-void target_02041598();
-void target_020422a8();
+M2C_UNK FillCanvasRowWithColor();
+M2C_UNK CopyTilesWithDefault();
+M2C_UNK SetControlVisibility();
+extern s32 DrawMenuSubPageEntry();
+void DrawAlignedSpriteLabel();
+void LayoutKeyboardTextControls();
 
-void main_02040f98_usa_m2c_abi_sweep_sp2p4_byte_s(void *arg0, void *arg1, s32 arg2, u8 arg3) {
+void DrawModeTypeLabelPanel(void *arg0, void *arg1, s32 arg2, u8 arg3) {
     M2C_UNK *temp_r0;
 
     if (arg1 != NULL) {
         M2C_FIELD(arg0, u8 *, 0x1C5) = arg3;
         if (M2C_FIELD(arg0, s32 *, 0x1C8) != 0) {
-            target_020422a8(arg0, 0);
+            LayoutKeyboardTextControls(arg0, 0);
         }
-        target_02040e78(arg0, arg1, arg2);
+        DrawMenuSubPageEntry(arg0, arg1, arg2);
         if (M2C_FIELD(arg0, M2C_UNK **, 0x224) != NULL) {
             M2C_FIELD(arg1, s8 *, 0x5A) = 0;
-            target_02041598(arg0, M2C_FIELD(arg0, M2C_UNK **, 0x224), ((void *)arg1) + 0x48, 8, 2, 1, 0U, 0U, 0U, 0U);
+            DrawAlignedSpriteLabel(arg0, M2C_FIELD(arg0, M2C_UNK **, 0x224), ((void *)arg1) + 0x48, 8, 2, 1, 0U, 0U, 0U, 0U);
         }
         temp_r0 = M2C_FIELD(arg0, M2C_UNK **, 0x228);
         if (temp_r0 != NULL) {
-            target_0200ea20(temp_r0, 0);
+            SetControlVisibility(temp_r0, 0);
         }
         if (M2C_FIELD(arg0, u8 *, 0x1C5) != 0) {
-            target_01ff83b0(((void *)arg0) + 0x110, 0, 1, M2C_FIELD(arg0, s32 *, 0x118));
-            target_01ff87cc(((void *)arg0) + 0x110, M2C_FIELD(arg0, s32 *, 0xD8), 0x5400);
+            FillCanvasRowWithColor(((void *)arg0) + 0x110, 0, 1, M2C_FIELD(arg0, s32 *, 0x118));
+            CopyTilesWithDefault(((void *)arg0) + 0x110, M2C_FIELD(arg0, s32 *, 0xD8), 0x5400);
         }
     }
 }
 
-void main_02042388_usa_m2c_abi_sweep_sp2p4_natural_s(void *arg0, s32 arg1) {
+void SetKeyboardButtonsVisible(void *arg0, s32 arg1) {
     M2C_UNK *temp_r0;
     M2C_UNK var_r5;
     s32 var_r4;
@@ -75,7 +85,7 @@ void main_02042388_usa_m2c_abi_sweep_sp2p4_natural_s(void *arg0, s32 arg1) {
     do {
         temp_r0 = M2C_FIELD((arg0 + (var_r4 * 4)), M2C_UNK **, 0x288);
         if (temp_r0 != NULL) {
-            target_0200ea20(temp_r0, var_r5);
+            SetControlVisibility(temp_r0, var_r5);
         }
         var_r4 += 1;
     } while (var_r4 < 3);

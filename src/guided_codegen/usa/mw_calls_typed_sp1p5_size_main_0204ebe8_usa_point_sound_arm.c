@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FreeSlotAndResetSoundPos_Cursor80 main_0204ebe8_usa_point_sound
+#define ResetMenuSoundState target_02005f8c
+#define ShowControlWithParams target_02012198
+#define FreeResourceSlot target_0200c390
+#define ActivateButtonAndPlaySound target_02037bd4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,18 +40,18 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 extern int target_020ca010,target_020c28d0;
-extern int target_02005f8c(),target_02012198(),target_02037bd4();
+extern int ResetMenuSoundState(),ShowControlWithParams(),ActivateButtonAndPlaySound();
 
 extern int target_021a2760;
 
-extern int target_0200c390();
+extern int FreeResourceSlot();
 
-void main_0204ebe8_usa_point_sound(void *arg0,void *arg1) {
+void FreeSlotAndResetSoundPos_Cursor80(void *arg0,void *arg1) {
 struct Point { s32 x,y; } point;
-target_0200c390(&target_021a2760,25);
-target_02012198((u8*)arg0+48244,2,16,1,1);
+FreeResourceSlot(&target_021a2760,25);
+ShowControlWithParams((u8*)arg0+48244,2,16,1,1);
 point.x=M2C_FIELD(&target_020c28d0,s32 *,128);
 point.y=M2C_FIELD(&target_020c28d0,s32 *,132)-0x70;
 *(struct Point*)((u8*)arg0+48424)=point;
-target_02005f8c(&target_020ca010,16);
+ResetMenuSoundState(&target_020ca010,16);
 }

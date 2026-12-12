@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyChannelDataAndRequestState main_0201f498_usa_m2c_flowtables_sweep_sp2p4_loop0_s
+#define RequestChannelState target_0201ef74
+#define MemCopyWrapper target_0201856c
+#define Wireless_HandleLinkEvent target_0201fea0
+#define WM_Init target_0209dde0
+#define WM_SetPortCallback target_0209e784
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,26 +38,26 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0201856c();
-extern M2C_UNK target_0201fea0;
-s32 target_0209dde0();
-s32 target_0209e784();
-void target_0201ef74();
+M2C_UNK MemCopyWrapper();
+extern M2C_UNK Wireless_HandleLinkEvent;
+s32 WM_Init();
+s32 WM_SetPortCallback();
+void RequestChannelState();
 
-s32 main_0201f498_usa_m2c_flowtables_sweep_sp2p4_loop0_s(void *arg0) {
+s32 CopyChannelDataAndRequestState(void *arg0) {
     u32 var_r6;
 
     if (M2C_FIELD(arg0, s32 *, 0xC) == 0) {
-        target_0201856c(0x1DBA);
+        MemCopyWrapper(0x1DBA);
     }
-    if (target_0209dde0(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, u8 *, 0x35)) != 0) {
-        target_0201ef74(arg0, 1);
+    if (WM_Init(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, u8 *, 0x35)) != 0) {
+        RequestChannelState(arg0, 1);
         return 2;
     }
     var_r6 = 0;
     while (var_r6 < 0x10U) {
-        if ((var_r6 == 0xC) && (target_0209e784((u16) var_r6, &target_0201fea0, 0) != 0)) {
-            target_0201ef74(arg0, 1);
+        if ((var_r6 == 0xC) && (WM_SetPortCallback((u16) var_r6, &Wireless_HandleLinkEvent, 0) != 0)) {
+            RequestChannelState(arg0, 1);
             return 2;
         }
         var_r6 += 1;

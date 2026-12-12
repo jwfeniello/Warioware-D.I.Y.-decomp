@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartMicrogameBoundedMotion itcm_01ffd948_usa_StartMicrogameBoundedMotion
+#define FX_Atan2 target_0208f860
+/* NAMES END */
 // Starts a stopped object moving inside its MoveInArea area: pattern 2 picks
 // a random direction (or heads back into the area if outside it), pattern 3
 // moves left or right at random.
@@ -8,7 +12,7 @@
 #include "wwdiy/microgame.h"
 
 #define GetObjectAnimationByte target_02030fec
-#define Atan2 target_0208f860
+#define Atan2 FX_Atan2
 #define _s32_div_f target_020b3f68
 #define NextMicrogameRandomValue target_01ff8024
 #define SpeedTable target_020b7d28   // 20.12 pixels per tick, by speed setting
@@ -52,7 +56,7 @@ struct ShiftedObjects {
   ShiftedObject object[15];
 };
 
-extern "C" void itcm_01ffd948_usa_StartMicrogameBoundedMotion(MicrogameRuntime *runtime,
+extern "C" void StartMicrogameBoundedMotion(MicrogameRuntime *runtime,
                                                               int id) {
   u8 *s = (u8 *)runtime;
   ShiftedObjects *st = (ShiftedObjects *)s;

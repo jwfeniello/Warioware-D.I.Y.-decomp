@@ -1,26 +1,36 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfirmEditorRecordSlot ov012_021e332c_usa_ConfirmEditorRecordSlot
+#define GetFreeObjectTileCount target_0203135c
+#define GetObjectTotalCapacity target_02031188
+#define IsObjectRuleSlotUsed target_02030a34
+#define ActivateButtonAndPlaySound target_02037bd4
+#define GetMessageString target_0200c3cc
+#define SizePromptToText target_020388fc
+#define ConfigurePromptActions_02038290 target_02038290
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern MemberCallbackRecord target_021ecd00[];
 extern u8 *target_021cb850;
-int target_0203135c(u8 *), target_02031188(u8 *, int),
-    target_02030a34(u8 *, int, int);
+int GetFreeObjectTileCount(u8 *), GetObjectTotalCapacity(u8 *, int),
+    IsObjectRuleSlotUsed(u8 *, int, int);
 }
 
-extern "C" void ov012_021e332c_usa_ConfirmEditorRecordSlot(u8 *s, u8 *widget) {
-  target_02037bd4(s, widget, 0, 1, 0);
+extern "C" void ConfirmEditorRecordSlot(u8 *s, u8 *widget) {
+  ActivateButtonAndPlaySound(s, widget, 0, 1, 0);
   u8 **const model = &target_021cb850;
-  target_0203135c(*model);
-  target_02031188(*model, *(int *)(s + 0x1e800) - 1);
-  if (target_02030a34(*model, *(int *)(s + 0x1e800) - 1, 0)) {
-    target_02037bd4(s, widget, 0, 1, 0);
-    int msg = target_0200c3cc(target_021a2760, 0xa0008);
-    target_020388fc(s, s + 0x27e4, msg, 608, 1, 11, 12, 20);
+  GetFreeObjectTileCount(*model);
+  GetObjectTotalCapacity(*model, *(int *)(s + 0x1e800) - 1);
+  if (IsObjectRuleSlotUsed(*model, *(int *)(s + 0x1e800) - 1, 0)) {
+    ActivateButtonAndPlaySound(s, widget, 0, 1, 0);
+    int msg = GetMessageString(target_021a2760, 0xa0008);
+    SizePromptToText(s, s + 0x27e4, msg, 608, 1, 11, 12, 20);
     MemberCallbackRecord confirm, cancel;
     cancel = target_021ecd00[140];
     cancel.encodedThisAdjustment -= 112;
     confirm = target_021ecd00[64];
     confirm.encodedThisAdjustment -= 112;
-    target_02038290(s, 0, confirm, cancel, target_020bfc00, target_020bfc00,
+    ConfigurePromptActions_02038290(s, 0, confirm, cancel, target_020bfc00, target_020bfc00,
                     target_020bfc00);
   } else {
     s[0x1e818] = 0;

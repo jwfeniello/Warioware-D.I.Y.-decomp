@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetPanelSpriteYPositions ov024_021ef77c_usa_refined
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,7 +35,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 
 
-void ov024_021ef77c_usa_refined(void *arg0, u16 arg1) {
+void SetPanelSpriteYPositions(void *arg0, u16 arg1) {
     s16 temp_r3;
     s16 temp_r3_2;
 

@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitSceneScriptSpriteControl main_02046ca8_usa_ast
+#define LoadCanvasCharFile target_01ff863c
+#define LoadTwoResources target_0200136c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlVisibility target_0200ea20
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define SetSpriteAnimParams target_020118bc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,31 +65,31 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_01ff863c();
-extern s32 target_0200136c();
+extern s32 LoadCanvasCharFile();
+extern s32 LoadTwoResources();
 extern u8 target_020c28ac[];
 extern u8 target_020c28b8[];
-extern void target_0200aa2c();
-extern void target_0200ea20();
-extern void target_02010eb0();
-extern void target_020118bc();
+extern void SetSpriteAnimationIndex();
+extern void SetControlVisibility();
+extern void AttachChildToVector_02010eb0();
+extern void SetSpriteAnimParams();
 
-void main_02046ca8_usa_ast(int param_1, int param_2, int param_3, int param_4, short param_5)
+void InitSceneScriptSpriteControl(int param_1, int param_2, int param_3, int param_4, short param_5)
 {
   short new_var;
   if ((param_2 != 0) && (param_3 != 0))
   {
-    target_020118bc((void *) (param_1 + 0x150), param_2, param_3, param_4);
+    SetSpriteAnimParams((void *) (param_1 + 0x150), param_2, param_3, param_4);
     new_var = *((short *) (param_1 + 0x16));
     *((short *) (param_1 + 0x164)) = 0x80 - (*((short *) (param_1 + 0x14)));
     *((short *) (param_1 + 0x166)) = 0x6c - new_var;
-    target_0200aa2c((void *) (param_1 + 0x218), param_5);
+    SetSpriteAnimationIndex((void *) (param_1 + 0x218), param_5);
     *((int *) (param_1 + 0x1a8)) = param_1;
-    target_0200ea20(param_1 + 0x150, 0);
+    SetControlVisibility(param_1 + 0x150, 0);
   }
-  target_0200136c((u32) target_020c28ac);
-  target_01ff863c((void *) (param_1 + 0xe8), (u32) target_020c28b8, 0, 0);
-  target_02010eb0(param_1, param_1 + 0x150);
+  LoadTwoResources((u32) target_020c28ac);
+  LoadCanvasCharFile((void *) (param_1 + 0xe8), (u32) target_020c28b8, 0, 0);
+  AttachChildToVector_02010eb0(param_1, param_1 + 0x150);
   return;
 }
 

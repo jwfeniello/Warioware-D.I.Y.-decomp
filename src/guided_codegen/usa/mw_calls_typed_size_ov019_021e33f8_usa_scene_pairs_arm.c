@@ -1,4 +1,30 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleEditorPromptButtonWithSelection ov019_021e33f8_usa_scene_pairs
+#define GetMessageString target_0200c3cc_a4
+#define ConfigurePromptPositions_02038a28 target_02038a28
+#define SetEditorPanelInputDisabled target_021e31d0_a4
+#define ActivateButtonAndPlaySound target_02037bd4
+#define GetEditorToolbarOffset target_02203634
+#define IsObjectRuleSlotUsed target_02030a34
+#define StopSoundHandle_02005be0 target_02005be0_a3
+#define SetAnimationCallback target_0200ee5c_a3
+#define SetupSuspendPanelSlide target_02202e2c_a2
+#define PositionEditorPanel_0220421c target_0220421c_a2
+#define SetEditorInputMode1 target_022043bc_a1
+#define SetEditorBlendMode1 target_022043e8_a3
+#define FillTilemapRange target_02008e20
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SetEntryAnimation target_02011960
+#define HideEditorPanelWithMotion target_02039864
+#define ResetEditorIdleTimer target_02039d3c
+#define InitEditorLayout target_021e943c
+#define InvalidateEditorListItems target_021fc764
+#define SlideEditorControl_02202ecc target_02202ecc
+#define PositionEditorPanel_02204278 target_02204278
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,33 +71,33 @@ extern s32 target_021a0ad0;
 extern s32 target_021a2760;
 extern s32 target_021a2c24;
 extern s8 target_021a2b62;
-s16 target_02203634();
-s32 target_02030a34();
+s16 GetEditorToolbarOffset();
+s32 IsObjectRuleSlotUsed();
 s32 target_02206b60();
-s8 *  target_0200c3cc_a4(M2C_UNK *, s32, s32, s32);
-void  target_02005be0_a3(void *, s32, s32);
-void  target_0200ee5c_a3(void *, s32, s32);
-void  target_021e31d0_a4(void *, s32, s32, s32);
-void  target_02202e2c_a2(void *, s32);
-void  target_0220421c_a2(void *, s32);
-void  target_022043bc_a1(s32);
-void  target_022043e8_a3(s32, s32, s32);
-void target_02008e20();
-void target_0200ea20();
-void target_0200ee2c();
-void target_0200f084();
-void target_02011960();
-void target_02037bd4();
-void target_02038a28();
-void target_02039864();
-void target_02039d3c();
+s8 *  GetMessageString(M2C_UNK *, s32, s32, s32);
+void  StopSoundHandle_02005be0(void *, s32, s32);
+void  SetAnimationCallback(void *, s32, s32);
+void  SetEditorPanelInputDisabled(void *, s32, s32, s32);
+void  SetupSuspendPanelSlide(void *, s32);
+void  PositionEditorPanel_0220421c(void *, s32);
+void  SetEditorInputMode1(s32);
+void  SetEditorBlendMode1(s32, s32, s32);
+void FillTilemapRange();
+void SetControlVisibility();
+void SetAnimationActive();
+void MoveWidgetToAbsolutePositionAlt();
+void SetEntryAnimation();
+void ActivateButtonAndPlaySound();
+void ConfigurePromptPositions_02038a28();
+void HideEditorPanelWithMotion();
+void ResetEditorIdleTimer();
 void target_021e31d0();
-void target_021e943c();
-void target_021fc764();
-void target_02202ecc();
-void target_02204278();
+void InitEditorLayout();
+void InvalidateEditorListItems();
+void SlideEditorControl_02202ecc();
+void PositionEditorPanel_02204278();
 
-void ov019_021e33f8_usa_scene_pairs(void *arg0, void *arg1) {
+void HandleEditorPromptButtonWithSelection(void *arg0, void *arg1) {
     Copy2 local_30_2;
     Copy2 local_28_2;
     Copy2 local_20_2;
@@ -100,23 +126,23 @@ void ov019_021e33f8_usa_scene_pairs(void *arg0, void *arg1) {
     temp_r5 = target_02206b60(arg0);
     temp_r2 = temp_r5;
     outgoing_0 = 0;
-    target_02037bd4(arg0, arg1, temp_r2, 1, outgoing_0);
+    ActivateButtonAndPlaySound(arg0, arg1, temp_r2, 1, outgoing_0);
     if (temp_r5 == 0) {
         target_021a2b62 = 2;
-        target_021e31d0_a4(arg0, 1, (s32) &target_021a2b62, 2);
+        SetEditorPanelInputDisabled(arg0, 1, (s32) &target_021a2b62, 2);
         (*(s32 *)&local_28_2.word[0]) = M2C_FIELD(&target_0220b5e0, s32 *, 0x450);
         (*(s32 *)&local_28_2.word[1]) = M2C_FIELD(&target_0220b5e0, s32 *, 0x454) - 0x70;
         (*(s32 *)&local_30_2.word[0]) = M2C_FIELD(&target_0220b5e0, s32 *, 0x4E0);
         temp_r2_2 = M2C_FIELD(&target_0220b5e0, s32 *, 0x4E4) - 0x70;
         (*(s32 *)&local_30_2.word[1]) = temp_r2_2;
-        temp_r2_3 = target_0200c3cc_a4(&target_021a2760, 0x140056, temp_r2_2, M2C_FIELD(&target_0220b5e0, s32 *, 0x4E0));
+        temp_r2_3 = GetMessageString(&target_021a2760, 0x140056, temp_r2_2, M2C_FIELD(&target_0220b5e0, s32 *, 0x4E0));
         outgoing_0 = (*(s32 *)&local_30_2.word[0]);
         outgoing_4 = (*(s32 *)&local_30_2.word[1]);
         outgoing_8 = (*(s32 *)&local_28_2.word[0]);
         outgoing_c = (*(s32 *)&local_28_2.word[1]);
         outgoing_10 = M2C_FIELD(&target_020bfc00, s32 *, 0);
         outgoing_14 = M2C_FIELD(&target_020bfc00, s32 *, 4);
-        target_02038a28(arg0, arg0 + 0x299C, (s32) temp_r2_3, 0x280, local_30_2, local_28_2, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+        ConfigurePromptPositions_02038a28(arg0, arg0 + 0x299C, (s32) temp_r2_3, 0x280, local_30_2, local_28_2, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
         return;
     }
     target_021e31d0(arg0, 1);
@@ -125,12 +151,12 @@ void ov019_021e33f8_usa_scene_pairs(void *arg0, void *arg1) {
     (*(s32 *)&local_20_2.word[0]) = M2C_FIELD(&target_0220b5e0, s32 *, 0x448);
     temp_r2_4 = M2C_FIELD(&target_0220b5e0, s32 *, 0x44C) - 0x70;
     (*(s32 *)&local_20_2.word[1]) = temp_r2_4;
-    temp_r2_5 = target_0200c3cc_a4(&target_021a2760, 0x140057, temp_r2_4, M2C_FIELD(&target_0220b5e0, s32 *, 0x448));
+    temp_r2_5 = GetMessageString(&target_021a2760, 0x140057, temp_r2_4, M2C_FIELD(&target_0220b5e0, s32 *, 0x448));
     outgoing_0 = (*(s32 *)&local_20_2.word[0]);
     outgoing_4 = (*(s32 *)&local_20_2.word[1]);
     outgoing_8 = (*(s32 *)&local_18_2.word[0]);
     outgoing_c = (*(s32 *)&local_18_2.word[1]);
     outgoing_10 = M2C_FIELD(&target_020bfc00, s32 *, 0);
     outgoing_14 = M2C_FIELD(&target_020bfc00, s32 *, 4);
-    target_02038a28(arg0, arg0 + 0x299C, (s32) temp_r2_5, 0x280, local_20_2, local_18_2, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    ConfigurePromptPositions_02038a28(arg0, arg0 + 0x299C, (s32) temp_r2_5, 0x280, local_20_2, local_18_2, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
 }

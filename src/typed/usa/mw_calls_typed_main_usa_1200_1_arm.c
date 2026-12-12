@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define memcmp target_020a8d1c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -34,7 +37,7 @@ typedef s64 M2C_UNK64;
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
 extern int target_020521ac();
-extern int target_020a8d1c();
+extern int memcmp();
 
 void  main_0205218c_usa_typed(unsigned int *a1, unsigned int *a2, void *a3, void *a4)
 {
@@ -43,6 +46,6 @@ void  main_0205218c_usa_typed(unsigned int *a1, unsigned int *a2, void *a3, void
 
 void  main_02053ddc_usa_typed(void *a1, void *a2)
 {
-  target_020a8d1c((unsigned char *)a1 + 16, (unsigned char *)a2 + 16, 16);
+  memcmp((unsigned char *)a1 + 16, (unsigned char *)a2 + 16, 16);
 }
 

@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StepBlendFade ov030_02242ab8_usa_StepBlendFade
+#define SetBlendFadeBrightness target_02091460
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -21,12 +25,12 @@ extern "C" {
 extern FadeTable target_0224efec;
 extern Fade *target_022557e0;
 int target_0208f7e8(int, int);
-void target_02091460(volatile void *, int);
+void SetBlendFadeBrightness(volatile void *, int);
 void target_02244c28(int, int);
 }
 
 #pragma optimize_for_size off
-extern "C" void ov030_02242ab8_usa_StepBlendFade(int owner, Fade *fade) {
+extern "C" void StepBlendFade(int owner, Fade *fade) {
     FadeTable table;
     table.flags[0] = target_0224efec.flags[0];
     table.flags[1] = target_0224efec.flags[1];
@@ -44,15 +48,15 @@ extern "C" void ov030_02242ab8_usa_StepBlendFade(int owner, Fade *fade) {
     if (flags & 0x10)
         level = -level;
     if (fade == target_022557e0)
-        target_02091460((volatile void *)0x4001050, level);
+        SetBlendFadeBrightness((volatile void *)0x4001050, level);
     else
-        target_02091460((volatile void *)0x4000050, level);
+        SetBlendFadeBrightness((volatile void *)0x4000050, level);
     if (fade->frame < fade->duration)
         return;
     if (fade == target_022557e0)
-        target_02091460((volatile void *)0x4001050, table.finalLevel[fade->mode]);
+        SetBlendFadeBrightness((volatile void *)0x4001050, table.finalLevel[fade->mode]);
     else
-        target_02091460((volatile void *)0x4000050, table.finalLevel[fade->mode]);
+        SetBlendFadeBrightness((volatile void *)0x4000050, table.finalLevel[fade->mode]);
     fade->active = 0;
     target_02244c28(1, owner);
 }

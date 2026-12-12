@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FindMatchingGeneratorPhrases ov018_021fab04_usa_FindMatchingGeneratorPhrases
+#define NextMicrogameRandomValue target_01ff8024
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 struct Chord {
@@ -6,7 +10,7 @@ struct Chord {
 };
 extern "C" {
 extern u8 target_01ffe200[];
-unsigned target_01ff8024(void *);
+unsigned NextMicrogameRandomValue(void *);
 }
 
 struct Phrase {
@@ -18,7 +22,7 @@ struct Player {
   Phrase *phrases;
 };
 
-extern "C" int ov018_021fab04_usa_FindMatchingGeneratorPhrases(
+extern "C" int FindMatchingGeneratorPhrases(
     Player *s, int *out, int capacity, int chord, unsigned limit, s8 note,
     u8 flag) {
   u8 flags = flag;

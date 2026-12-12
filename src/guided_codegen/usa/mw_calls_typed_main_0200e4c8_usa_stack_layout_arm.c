@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetWidgetListPosition main_0200e4c8_usa_stack_layout
+#define SetWidgetPosition target_0200e560
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -28,7 +32,7 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 static inline u32 MULTU_HI(u32 a, u32 b) { return (u32)(((u64)a * b) >> 32); }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200e4c8_arg0 {
+struct Data_SetWidgetListPosition_arg0 {
   u8 padding_0[4];
   u32 field_4;
   u8 padding_8[12];
@@ -51,7 +55,7 @@ struct Data_func_0200e4c8_arg0 {
   u32 field_84;
   u32 field_88;
 };
-struct Data_func_0200e4c8_arg1 {
+struct Data_SetWidgetListPosition_arg1 {
   u8 padding_0[2];
   s16 field_2;
   s16 field_4;
@@ -69,18 +73,18 @@ struct Data_func_0200e4c8_arg1 {
   u32 field_38;
   u32 field_3c;
 };
-struct Data_func_0200e560_arg0 {
+struct Data_SetWidgetPosition_arg0 {
   u8 padding_0[56];
   u16 field_38;
   u16 field_3a;
 };
-void target_0200e560(struct Data_func_0200e560_arg0 *, s16, s16);
+void SetWidgetPosition(struct Data_SetWidgetPosition_arg0 *, s16, s16);
 
-void main_0200e4c8_usa_stack_layout(struct Data_func_0200e4c8_arg0 *arg0,
-                                    struct Data_func_0200e4c8_arg1 *arg1,
+void SetWidgetListPosition(struct Data_SetWidgetListPosition_arg0 *arg0,
+                                    struct Data_SetWidgetListPosition_arg1 *arg1,
                                     s32 arg2) {
   arg0->field_4 = (u32)arg1;
-  target_0200e560((struct Data_func_0200e560_arg0 *)arg0, 0, 0);
+  SetWidgetPosition((struct Data_SetWidgetPosition_arg0 *)arg0, 0, 0);
   {
     int y = arg1->field_4, x = arg1->field_2;
     arg0->field_14 = x;

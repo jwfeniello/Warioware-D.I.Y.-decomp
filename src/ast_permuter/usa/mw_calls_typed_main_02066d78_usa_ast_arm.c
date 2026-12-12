@@ -1,4 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CallWithStride4 target_0204fbf4
+#define LoadCanvasCharFileWithFormat target_01ff8540
+#define OS_SleepThread target_02093424
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define InitCanvasSurface target_01ff82f0
+#define AllocDynamicBuffer target_02007994
+#define LoadSceneResourceDefault target_02007a58
+#define LoadScreenTilemap target_02009380
+#define SetControlVisibility target_0200ea20
+#define FreeEntryListWithCallbacks target_0204f7b8
+#define gsifree target_0205122c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,22 +47,22 @@ extern M2C_UNK target_020c975c;
 extern s32 target_021f23cc;
 extern s32 target_021f23dc;
 extern s32 target_021f23f0;
-s32 target_01ff8540(void *, M2C_UNK *, s32, s32);
-s32 target_0204fbf4();
+s32 LoadCanvasCharFileWithFormat(void *, M2C_UNK *, s32, s32);
+s32 CallWithStride4();
 s32 target_02066c40();
 s32 target_02066c54();
-s32 target_02093424(void *);
+s32 OS_SleepThread(void *);
 s32 target_02093548(void);
-s32 target_02094b6c(void);
-s32 target_02094b80(s32);
+s32 DisableIrq(void);
+s32 SetIrqDisableBit(s32);
 void * target_021e1b58(void *, void *);
-void target_01ff82f0(void *, s32, u32);
-void target_02007994(void *, u32);
-void target_02007a58(s32, M2C_UNK *, s32);
-void target_02009380(void *, M2C_UNK *, s32, s32);
-void target_0200ea20(void *, s32);
-void target_0204f7b8(s32 *);
-void target_0205122c(void *);
+void InitCanvasSurface(void *, s32, u32);
+void AllocDynamicBuffer(void *, u32);
+void LoadSceneResourceDefault(s32, M2C_UNK *, s32);
+void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
+void SetControlVisibility(void *, s32);
+void FreeEntryListWithCallbacks(s32 *);
+void gsifree(void *);
 void target_02066c64();
 void target_02067160(void **, void *);
 
@@ -60,7 +74,7 @@ s32 main_02066d78_usa_ast(void **arg0)
   temp_r4 = *arg0;
   *((s32 *) (((u8 *) temp_r4) + 0x5D0)) = 0;
   *((s32 *) (((u8 *) temp_r4) + 0x5CC)) = 0;
-  temp_r0 = (*((s32 *) (((u8 *) temp_r4) + 0x5C8)) = target_0204fbf4(0x20, 4, target_02066c40, target_02066c54, target_02066c64));
+  temp_r0 = (*((s32 *) (((u8 *) temp_r4) + 0x5C8)) = CallWithStride4(0x20, 4, target_02066c40, target_02066c54, target_02066c64));
   if (temp_r0 != 0)
   {
     return 1;

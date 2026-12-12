@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ValidateTransferRecordBuffers ov005_021f007c_usa_ghidra
+#define FindTransferRecordSlot target_02202ae0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,9 +55,9 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern s32 target_02202ae0();
+extern s32 FindTransferRecordSlot();
 
-void ov005_021f007c_usa_ghidra(int arg0,undefined *arg1,undefined *arg2,undefined *arg3,int arg4)
+void ValidateTransferRecordBuffers(int arg0,undefined *arg1,undefined *arg2,undefined *arg3,int arg4)
 
 {
   int iVar1;
@@ -62,7 +66,7 @@ void ov005_021f007c_usa_ghidra(int arg0,undefined *arg1,undefined *arg2,undefine
   for (iVar2 = 0; iVar2 < arg4; iVar2 = iVar2 + 1) {
     arg3[iVar2] = 0;
     if (arg2[iVar2] == '\x01') {
-      iVar1 = target_02202ae0((undefined *)arg0,0,(int)(arg1 + iVar2 * 0x100),(undefined *)0x0);
+      iVar1 = FindTransferRecordSlot((undefined *)arg0,0,(int)(arg1 + iVar2 * 0x100),(undefined *)0x0);
       arg3[iVar2] = (char)iVar1;
     }
   }

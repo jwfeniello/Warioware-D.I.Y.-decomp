@@ -1,3 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BuildGeneratorMelodicPhrase ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase
+#define GetScaleNotePitch target_021fad88
+#define GetScaleDegreeForPitch target_021fadf0
+#define NextMicrogameRandomValue target_01ff8024
+#define ChooseGeneratorChordTone target_021faf94
+#define ComputeOctaveShiftTowardPitch target_021fac44
+#define FindMatchingGeneratorPhrases target_021fab04
+#define FitPitchToEditorRange target_021facec
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
@@ -37,19 +47,19 @@ struct Generator {
 extern "C" {
 extern const s8 target_02200504[][7];
 extern u8 target_01ffe200[];
-u32 target_01ff8024(void *rng);
-s8 target_021faf94(Generator *s, Chord chord, int previous, int last);
-int target_021fadf0(Generator *s, int note);
-int target_021fac44(Generator *s, int note, int target, int range);
-int target_021fab04(Generator *s, int *out, int max, u8 root, u8 remaining, s8 degree, int position);
-s8 target_021fad88(Generator *s, int base, int degree);
-s8 target_021facec(Generator *s, int previous, int note, int range);
+u32 NextMicrogameRandomValue(void *rng);
+s8 ChooseGeneratorChordTone(Generator *s, Chord chord, int previous, int last);
+int GetScaleDegreeForPitch(Generator *s, int note);
+int ComputeOctaveShiftTowardPitch(Generator *s, int note, int target, int range);
+int FindMatchingGeneratorPhrases(Generator *s, int *out, int max, u8 root, u8 remaining, s8 degree, int position);
+s8 GetScaleNotePitch(Generator *s, int base, int degree);
+s8 FitPitchToEditorRange(Generator *s, int previous, int note, int range);
 }
 
 #define FRAG(i) (&s->fragments[(i)])
 #define OCTAVE(f) ((((f)->degrees[0]) - 1) / 7 * -12)
 
-extern "C" int ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase(Generator *s, Chord chord, u32 length, int previous, int position)
+extern "C" int BuildGeneratorMelodicPhrase(Generator *s, Chord chord, u32 length, int previous, int position)
 {
     int melodic = 0;
     if (s->style == 2 || s->style == 3 || s->style == 4)
@@ -57,14 +67,14 @@ extern "C" int ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase(Generator *s, Chor
     int root = chord.notes[0];
     int base = root;
 
-    int first = target_021faf94(s, chord, previous, (position == 4 || length == 1) ? 1 : 0);
+    int first = ChooseGeneratorChordTone(s, chord, previous, (position == 4 || length == 1) ? 1 : 0);
     if (!melodic)
-        first = target_021fad88(s, first, 1);
+        first = GetScaleNotePitch(s, first, 1);
 
     int adjust = 0;
     if (previous != -1) {
         for (int range = 4; range < 12; range += 2) {
-            adjust = target_021facec(s, previous, first, range);
+            adjust = FitPitchToEditorRange(s, previous, first, range);
             if (adjust != -1)
                 break;
         }
@@ -80,7 +90,7 @@ extern "C" int ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase(Generator *s, Chor
     if (melodic)
         base = s->roots->notes[0];
     else
-        scale = target_021fadf0(s, root);
+        scale = GetScaleDegreeForPitch(s, root);
 
     int tonic = root % 12;
 
@@ -92,10 +102,10 @@ extern "C" int ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase(Generator *s, Chor
         int *candidates = lists + 2 + 128;
         lists[1] = -1; /* retail keeps its -1 constant in the slot just below chosen[] */
         int last = s->notes[s->count - 1];
-        int degree = (target_021fadf0(s, last) + 7 - scale) % 7 + 1;
+        int degree = (GetScaleDegreeForPitch(s, last) + 7 - scale) % 7 + 1;
         u8 remaining = (u8)(length - (s->count - 1));
-        int total = target_021fab04(s, candidates, 128, chord.root, remaining, (s8)degree, position);
-        int shift = target_021fac44(s, last, target_021fad88(s, base, degree), 11);
+        int total = FindMatchingGeneratorPhrases(s, candidates, 128, chord.root, remaining, (s8)degree, position);
+        int shift = ComputeOctaveShiftTowardPitch(s, last, GetScaleNotePitch(s, base, degree), 11);
         int found = 0;
 
         for (int i = 0; i < total; i++) {
@@ -107,8 +117,8 @@ extern "C" int ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase(Generator *s, Chor
             int invalid = 0;
             int ends = 0;
             for (int j = 1; j < p->count; j++) {
-                int n = oct + (shift + target_021fad88(s, base, p->degrees[j]));
-                u8 d = (u8)((target_021fadf0(s, (s8)n) - 1) % 7);
+                int n = oct + (shift + GetScaleNotePitch(s, base, p->degrees[j]));
+                u8 d = (u8)((GetScaleDegreeForPitch(s, (s8)n) - 1) % 7);
                 if (n < 0 || n > 24 || n < s->high - 17 || n > s->low + 17 ||
                     target_02200504[s->style][d] == -1) {
                     invalid = 1;
@@ -126,10 +136,10 @@ extern "C" int ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase(Generator *s, Chor
         }
 
         if (found != 0) {
-            int index = chosen[target_01ff8024(target_01ffe200) % (u32)found];
+            int index = chosen[NextMicrogameRandomValue(target_01ffe200) % (u32)found];
             int oct = OCTAVE(FRAG(index));
             for (int j = 1; j < FRAG(index)->count; j++) {
-                int n = oct + (shift + target_021fad88(s, base, FRAG(index)->degrees[j]));
+                int n = oct + (shift + GetScaleNotePitch(s, base, FRAG(index)->degrees[j]));
                 s->notes[s->count++] = (s8)n;
             }
             repeated = 0;

@@ -1,7 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferDisplayBrightness ov005_021fb7d8_usa_UpdateTransferDisplayBrightness
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" u8 target_020c94f4[];
 
-extern "C" void ov005_021fb7d8_usa_UpdateTransferDisplayBrightness(u8 *s) {
+extern "C" void UpdateTransferDisplayBrightness(u8 *s) {
   u8 *display = target_020c94f4;
   if (!s[0x28d2c]) {
     *(int *)(s + 0x28d30) = (*(int *)(display + 0x12c));

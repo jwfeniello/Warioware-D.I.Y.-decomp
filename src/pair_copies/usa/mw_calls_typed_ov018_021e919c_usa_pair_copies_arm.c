@@ -1,4 +1,18 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ScrollScorePageLeft ov018_021e919c_usa_pair_copies
+#define SetControlVisibility target_0200ea20
+#define ClampInt_021de4e0 target_021de4e0
+#define PasteSelectedNotes target_021e9dac
+#define ShowTrackSelectionControls target_021ea1b8
+#define DrawScoreGridTiles target_021ea40c
+#define RefreshScoreNoteSprites target_021ea7ec
+#define SetMusicCursorPosition target_021eaf00
+#define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
+#define UpdatePlayheadSprites target_021eb160
+#define PositionSoundPanelWidget target_021eb3a4
+#define UpdateSoundPanelSelectionFlag target_021eb4fc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +43,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
@@ -184,20 +198,20 @@ extern M2C_UNK target_020bfc00;
 s32 target_021eaa44(struct Data_func_ov018_021eaa44_arg0 *);
 typedef struct { u32 first, second; } RecoveredPair;
 u32 target_021e8754(struct Data_func_ov018_021e8754_arg0 *, struct Data_func_ov018_021e8754_arg1 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_021de4e0(s32 *, s32, s32);
-void target_021e9dac(struct Data_func_ov018_021e9dac_arg0 *);
-void target_021ea1b8(struct Data_func_ov018_021ea1b8_arg0 *);
-void target_021ea40c(struct Data_func_ov018_021ea40c_arg0 *);
-void target_021ea7ec(struct Data_func_ov018_021ea7ec_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void ClampInt_021de4e0(s32 *, s32, s32);
+void PasteSelectedNotes(struct Data_func_ov018_021e9dac_arg0 *);
+void ShowTrackSelectionControls(struct Data_func_ov018_021ea1b8_arg0 *);
+void DrawScoreGridTiles(struct Data_func_ov018_021ea40c_arg0 *);
+void RefreshScoreNoteSprites(struct Data_func_ov018_021ea7ec_arg0 *);
 void target_021eac94(void *);
-void target_021eaf00(struct Data_func_ov018_021eaf00_arg0 *);
-void target_021eaf3c(struct Data_func_ov018_021eaf3c_arg0 *);
-void target_021eb160(struct Data_func_ov018_021eb160_arg0 *);
-void target_021eb3a4(struct Data_func_ov018_021eb3a4_arg0 *);
-void target_021eb4fc(struct Data_func_ov018_021eb4fc_arg0 *);
+void SetMusicCursorPosition(struct Data_func_ov018_021eaf00_arg0 *);
+void UpdateNoteSelectionHighlight_021eaf3c(struct Data_func_ov018_021eaf3c_arg0 *);
+void UpdatePlayheadSprites(struct Data_func_ov018_021eb160_arg0 *);
+void PositionSoundPanelWidget(struct Data_func_ov018_021eb3a4_arg0 *);
+void UpdateSoundPanelSelectionFlag(struct Data_func_ov018_021eb4fc_arg0 *);
 
-void ov018_021e919c_usa_pair_copies(struct Data_func_ov018_021e919c_arg0 *arg0) {
+void ScrollScorePageLeft(struct Data_func_ov018_021e919c_arg0 *arg0) {
     s32 var_r4;
 
     if (arg0->field_2bf1c != arg0->field_2bf20) {
@@ -206,30 +220,30 @@ void ov018_021e919c_usa_pair_copies(struct Data_func_ov018_021e919c_arg0 *arg0) 
         var_r4 = 0;
     }
     if (var_r4 != 0) {
-        target_021ea1b8((struct Data_func_ov018_021ea1b8_arg0 *) arg0);
+        ShowTrackSelectionControls((struct Data_func_ov018_021ea1b8_arg0 *) arg0);
     }
     arg0->field_2b74c -= 1;
-    target_021de4e0((s32 *) (&arg0->padding_9c[0x2B0] + 0x2B400), 0, 0x10);
-    target_021ea40c((struct Data_func_ov018_021ea40c_arg0 *) arg0);
+    ClampInt_021de4e0((s32 *) (&arg0->padding_9c[0x2B0] + 0x2B400), 0, 0x10);
+    DrawScoreGridTiles((struct Data_func_ov018_021ea40c_arg0 *) arg0);
     target_021e8754((struct Data_func_ov018_021e8754_arg0 *) arg0, (struct Data_func_ov018_021e8754_arg1 *) (&arg0->padding_0[0xC] + 0x21C00));
     if ((s32) arg0->field_2b754 >= (s32) (arg0->field_2b74c + 0x10)) {
         arg0->field_2b754 = -1;
-        target_021eb4fc((struct Data_func_ov018_021eb4fc_arg0 *) arg0);
+        UpdateSoundPanelSelectionFlag((struct Data_func_ov018_021eb4fc_arg0 *) arg0);
         arg0->field_2b758 = 0;
-        target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_9c[0x100] + 0x21C00), 0);
+        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_9c[0x100] + 0x21C00), 0);
     }
     if (var_r4 != 0) {
-        target_021e9dac((struct Data_func_ov018_021e9dac_arg0 *) arg0);
+        PasteSelectedNotes((struct Data_func_ov018_021e9dac_arg0 *) arg0);
     }
-    target_021ea7ec((struct Data_func_ov018_021ea7ec_arg0 *) arg0);
+    RefreshScoreNoteSprites((struct Data_func_ov018_021ea7ec_arg0 *) arg0);
     target_021eaa44((struct Data_func_ov018_021eaa44_arg0 *) arg0);
     target_021eac94(arg0);
-    target_021eaf00((struct Data_func_ov018_021eaf00_arg0 *) arg0);
-    target_021eaf3c((struct Data_func_ov018_021eaf3c_arg0 *) arg0);
+    SetMusicCursorPosition((struct Data_func_ov018_021eaf00_arg0 *) arg0);
+    UpdateNoteSelectionHighlight_021eaf3c((struct Data_func_ov018_021eaf3c_arg0 *) arg0);
     if (arg0->field_2b74c == 0) {
-        target_021eb3a4((struct Data_func_ov018_021eb3a4_arg0 *) arg0);
+        PositionSoundPanelWidget((struct Data_func_ov018_021eb3a4_arg0 *) arg0);
         *(RecoveredPair *)&arg0->field_94 = *(const RecoveredPair *)&target_020bfc00;
     }
-    target_021eb160((struct Data_func_ov018_021eb160_arg0 *) arg0);
+    UpdatePlayheadSprites((struct Data_func_ov018_021eb160_arg0 *) arg0);
 }
 

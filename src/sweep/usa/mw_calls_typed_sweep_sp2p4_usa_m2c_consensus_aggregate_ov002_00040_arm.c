@@ -1,4 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RestoreDisplayAndClearCallback ov002_021e2ab0_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SelectMenuCategoryAndLoad ov002_021e3338_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SelectFourOptionMenuEntryVisual ov002_021e3500_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ShowEntryBadgeAndScore ov002_021e3e5c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SeekControlAnimationToEnd target_0200e360
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define RestoreDisplaySettings target_02046a2c
+#define SetUpMenuEntryBadge target_021e5fb0
+#define SetMenuDisplayStateAndZoom target_021e66e0
+#define LoadMenuScreenBackgrounds target_021e69a8
+#define SelectFourOptionMenuEntry target_021e7ba8
+#define SelectMenuCategory target_021e7d4c
+#define SelectSingleMenuOption target_021e7f88
+#define ShowEntryScoreDigits target_021eafa8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -41,56 +58,56 @@ extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c94f4;
 extern s32 target_021a2bdc;
 extern s32 target_021a2c04;
-u32 target_0200e360(void *);
-void target_0200ea20(void *, s32);
-void target_0200ee2c(void *, s32);
-void target_02046a2c(void *);
-void target_021e5fb0(void *);
-void target_021e66e0(void *, u32, s32, s32);
-void target_021e69a8(void *, u32, s32, s32);
-void target_021e7ba8(void *, s32, s32);
-void target_021e7d4c(void *, s32, s32);
-void target_021e7f88(void *, s32, s32);
-void target_021eafa8(void *, s32);
+u32 SeekControlAnimationToEnd(void *);
+void SetControlVisibility(void *, s32);
+void SetAnimationActive(void *, s32);
+void RestoreDisplaySettings(void *);
+void SetUpMenuEntryBadge(void *);
+void SetMenuDisplayStateAndZoom(void *, u32, s32, s32);
+void LoadMenuScreenBackgrounds(void *, u32, s32, s32);
+void SelectFourOptionMenuEntry(void *, s32, s32);
+void SelectMenuCategory(void *, s32, s32);
+void SelectSingleMenuOption(void *, s32, s32);
+void ShowEntryScoreDigits(void *, s32);
 
-void ov002_021e2ab0_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0, void *arg1) {
+void RestoreDisplayAndClearCallback(void *arg0, void *arg1) {
     M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(&target_020c94f4, s32 *, 0x114) = (s32) (M2C_FIELD(&target_020c94f4, s32 *, 0x114) & ~1);
-    target_02046a2c(arg0 + 0x21C9C);
+    RestoreDisplaySettings(arg0 + 0x21C9C);
     M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) & ~0x80);
 }
 
-void ov002_021e3338_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0, void *arg1) {
-    target_021e66e0(arg0, 2U, 0, 1);
-    target_021e69a8(arg0, 2U, 0, 1);
+void SelectMenuCategoryAndLoad(void *arg0, void *arg1) {
+    SetMenuDisplayStateAndZoom(arg0, 2U, 0, 1);
+    LoadMenuScreenBackgrounds(arg0, 2U, 0, 1);
     if (target_021a2bdc != 3) {
         target_021a2c04 = target_021a2bdc;
-        target_021e7d4c(arg0, 0, 1);
+        SelectMenuCategory(arg0, 0, 1);
     } else {
         target_021a2c04 = 0;
-        target_021e7f88(arg0, 0, 1);
+        SelectSingleMenuOption(arg0, 0, 1);
     }
-    target_0200e360(arg0 + 0x1034C);
-    target_0200ee2c(arg0 + 0x104BC, 0);
-    target_0200e360(arg0 + 0x104BC);
-    target_0200ea20(arg0 + 0x104BC, 0);
+    SeekControlAnimationToEnd(arg0 + 0x1034C);
+    SetAnimationActive(arg0 + 0x104BC, 0);
+    SeekControlAnimationToEnd(arg0 + 0x104BC);
+    SetControlVisibility(arg0 + 0x104BC, 0);
     M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }
 
-void ov002_021e3500_usa_m2c_consensus_sweep_sp2p4_aggregate(s32 arg0, void *arg1) {
-    target_021e7ba8((void *) arg0, target_021a2bdc, 1);
-    target_0200ee2c(arg0 + 0x10704, 0);
-    target_0200e360(arg0 + 0x10704);
-    target_0200ea20(arg0 + 0x10704, 0);
-    target_0200e360(arg0 + 0x10874);
+void SelectFourOptionMenuEntryVisual(s32 arg0, void *arg1) {
+    SelectFourOptionMenuEntry((void *) arg0, target_021a2bdc, 1);
+    SetAnimationActive(arg0 + 0x10704, 0);
+    SeekControlAnimationToEnd(arg0 + 0x10704);
+    SetControlVisibility(arg0 + 0x10704, 0);
+    SeekControlAnimationToEnd(arg0 + 0x10874);
     M2C_FIELD(arg1, Copy2 *, 0xac) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }
 
-void ov002_021e3e5c_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0, void *arg1) {
+void ShowEntryBadgeAndScore(void *arg0, void *arg1) {
     M2C_FIELD(arg0, u8 *, 0x2DC52) = (u8) (M2C_FIELD(arg0, u8 *, 0x2DC52) | 0x40);
-    target_021eafa8(arg0, 1);
-    target_021e5fb0(arg0);
+    ShowEntryScoreDigits(arg0, 1);
+    SetUpMenuEntryBadge(arg0);
     M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
 }
 

@@ -1,60 +1,83 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenEditorTextField ov012_021e38e0_usa_OpenEditorTextField
+#define SetControlVisibility target_0200ea20
+#define SetAnimationActive target_0200ee2c
+#define InitializeNameKeyboardLayout target_0203ac8c
+#define OpenTextEditorField target_0203cd4c
+#define OpenTextInputEditor target_0203b350
+#define DrawEditorPromptBackground target_02038ca0
+#define CloseControlIfOpen target_0200e4a4
+#define GetMessageString target_0200c3cc
+#define ClearObjectNameEntry target_02030f94
+#define ClearTextFieldTerminator target_020315e4
+#define ResetTextEditorState target_0203b330
+#define PickRandomMessageFromBank29 target_0203a4c8
+#define LoadEditorTextFieldTilemap target_021e7ae0
+#define IsMicrogameObjectNameTaken target_0203187c
+#define WriteEditedText_0203b55c target_0203b55c
+#define DrawEditorTextFieldSprites target_021e74ec
+#define ApplyTextFieldBuffer target_02037518
+#define DrawCreatorNameText target_021e7594
+#define RestartControlAnimation target_0200f274
+#define PlaySoundEffect target_02005ba4
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern int target_021a2ca8;
 extern u8 target_021cad24[];
 extern MemberCallbackRecord target_021ecd00[];
-int target_0203187c(u8 *, u8 *, int);
-u8 *target_02030f94(u8 *, int), *target_020315e4(u8 *);
-void target_0203b55c(u8 *, u8 *, int), target_021e74ec(u8 *),
-    target_02037518(u8 *), target_021e7594(u8 *), target_0200f274(u8 *, int),
-    target_0200ee2c(u8 *, int), target_02005ba4(u8 *, int),
-    target_0203b330(u8 *);
+int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
+u8 *ClearObjectNameEntry(u8 *, int), *ClearTextFieldTerminator(u8 *);
+void WriteEditedText_0203b55c(u8 *, u8 *, int), DrawEditorTextFieldSprites(u8 *),
+    ApplyTextFieldBuffer(u8 *), DrawCreatorNameText(u8 *), RestartControlAnimation(u8 *, int),
+    SetAnimationActive(u8 *, int), PlaySoundEffect(u8 *, int),
+    ResetTextEditorState(u8 *);
 }
 extern "C" {
-void target_0203ac8c(u8 *, int, int, int, int), target_0203cd4c(u8 *, int),
-    target_0203b350(u8 *, u8 *), target_02038ca0(u8 *, u8 *, int),
-    target_0200ea20(u8 *, int), target_0203a4c8(), target_0200e4a4(u8 *),
-    target_021e7ae0(u8 *);
+void InitializeNameKeyboardLayout(u8 *, int, int, int, int), OpenTextEditorField(u8 *, int),
+    OpenTextInputEditor(u8 *, u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
+    SetControlVisibility(u8 *, int), PickRandomMessageFromBank29(), CloseControlIfOpen(u8 *),
+    LoadEditorTextFieldTilemap(u8 *);
 }
 
-extern "C" void ov012_021e38e0_usa_OpenEditorTextField(u8 *s) {
+extern "C" void OpenEditorTextField(u8 *s) {
   s[0x58] &= ~128;
-  target_0203b330(s + 0x1e854);
+  ResetTextEditorState(s + 0x1e854);
   switch (*(short *)(s + 0x296a)) {
   case 0: {
     s[0x29e80] = 1;
-    target_0203ac8c(s + 0x1e854, 880, 9, 104, 52);
+    InitializeNameKeyboardLayout(s + 0x1e854, 880, 9, 104, 52);
     s[0x29e7a] = 0;
-    target_0203cd4c(s + 0x1e854, 0);
-    target_0203b350(s + 0x1e854,
-                    target_02030f94((*(u8 **)(target_021cad24 + 0xb2c)),
+    OpenTextEditorField(s + 0x1e854, 0);
+    OpenTextInputEditor(s + 0x1e854,
+                    ClearObjectNameEntry((*(u8 **)(target_021cad24 + 0xb2c)),
                                     target_021a2ca8 - 1));
-    target_02038ca0(s, s + 0x2578, target_0200c3cc(target_021a2760, 655387));
+    DrawEditorPromptBackground(s, s + 0x2578, GetMessageString(target_021a2760, 655387));
     break;
   }
   case 2: {
     s[0x29e80] = 0;
-    target_0203ac8c(s + 0x1e854, 880, 12, 104, 52);
+    InitializeNameKeyboardLayout(s + 0x1e854, 880, 12, 104, 52);
     s[0x29e7a] = 1;
-    target_0203cd4c(s + 0x1e854, 0);
-    target_0203b350(s + 0x1e854,
-                    target_020315e4((*(u8 **)(target_021cad24 + 0xb2c))));
-    target_02038ca0(s, s + 0x2578, target_0200c3cc(target_021a2760, 655388));
+    OpenTextEditorField(s + 0x1e854, 0);
+    OpenTextInputEditor(s + 0x1e854,
+                    ClearTextFieldTerminator((*(u8 **)(target_021cad24 + 0xb2c))));
+    DrawEditorPromptBackground(s, s + 0x2578, GetMessageString(target_021a2760, 655388));
     break;
   }
   case 3: {
     s[0x29e80] = 0;
-    target_0203ac8c(s + 0x1e854, 880, 12, 104, 52);
+    InitializeNameKeyboardLayout(s + 0x1e854, 880, 12, 104, 52);
     s[0x29e7a] = 0;
-    target_0203cd4c(s + 0x1e854, 1);
+    OpenTextEditorField(s + 0x1e854, 1);
     u8 *data = (*(u8 **)(target_021cad24 + 0xb2c));
     data[0x34] = 0;
-    target_0203b350(s + 0x1e854, data + 0x1c);
-    target_02038ca0(s, s + 0x2578, target_0200c3cc(target_021a2760, 655386));
+    OpenTextInputEditor(s + 0x1e854, data + 0x1c);
+    DrawEditorPromptBackground(s, s + 0x2578, GetMessageString(target_021a2760, 655386));
     break;
   }
   }
-  target_0200ea20(s + 0x1e854, 1);
+  SetControlVisibility(s + 0x1e854, 1);
   MemberCallbackRecord cb0 = target_021ecd00[60];
   cb0.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)(s + 171652) = cb0;
@@ -64,22 +87,22 @@ extern "C" void ov012_021e38e0_usa_OpenEditorTextField(u8 *s) {
   MemberCallbackRecord cb2 = target_021ecd00[58];
   cb2.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)(s + 171668) = cb2;
-  *(void (**)())(s + 0x29e9c) = target_0203a4c8;
-  target_0200e4a4(s + 169092);
-  target_0200e4a4(s + 169460);
-  target_0200e4a4(s + 169828);
-  target_0200ee2c(s + 169092, 1);
-  target_0200ee2c(s + 169460, 1);
-  target_0200ee2c(s + 169828, 1);
-  target_021e7ae0(s);
-  target_0200ea20(s + 10388, 0);
-  target_0200ea20(s + 39292, 0);
-  target_0200ea20(s + 96412, 0);
-  target_0200ea20(s + 97732, 0);
-  target_0200ea20(s + 99052, 0);
-  target_0200ea20(s + 12108, 0);
-  target_0200ea20(s + 13796, 0);
-  target_0200ea20(s + 14748, 0);
-  target_0200ea20(s + 15700, 0);
+  *(void (**)())(s + 0x29e9c) = PickRandomMessageFromBank29;
+  CloseControlIfOpen(s + 169092);
+  CloseControlIfOpen(s + 169460);
+  CloseControlIfOpen(s + 169828);
+  SetAnimationActive(s + 169092, 1);
+  SetAnimationActive(s + 169460, 1);
+  SetAnimationActive(s + 169828, 1);
+  LoadEditorTextFieldTilemap(s);
+  SetControlVisibility(s + 10388, 0);
+  SetControlVisibility(s + 39292, 0);
+  SetControlVisibility(s + 96412, 0);
+  SetControlVisibility(s + 97732, 0);
+  SetControlVisibility(s + 99052, 0);
+  SetControlVisibility(s + 12108, 0);
+  SetControlVisibility(s + 13796, 0);
+  SetControlVisibility(s + 14748, 0);
+  SetControlVisibility(s + 15700, 0);
   s[0x2f6c] |= 128;
 }

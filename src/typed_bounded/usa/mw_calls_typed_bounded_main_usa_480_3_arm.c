@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructStreamObject main_02027bb8_usa_typed_bounded
+#define ConstructStreamBase target_02027398
+#define ConstructResourceHandle target_0200138c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,16 +50,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02027398();
+extern int ConstructStreamBase();
 extern u8 target_020c0b80[];
 extern u8 target_020c0cbc[];
 extern u8 target_020c0d10[];
-extern void target_0200138c();
+extern void ConstructResourceHandle();
 
-int  main_02027bb8_usa_typed_bounded(int *a1)
+int  ConstructStreamObject(int *a1)
 {
-  target_0200138c(a1 + 8);
-  target_02027398((int)a1, (int)((void *)target_020c0b80));
+  ConstructResourceHandle(a1 + 8);
+  ConstructStreamBase((int)a1, (int)((void *)target_020c0b80));
   *a1 = (int)((u32)target_020c0cbc);
   a1[8] = (int)((u32)target_020c0d10);
   a1[4] = 0;

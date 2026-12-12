@@ -1,7 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CountOccupiedEntries main_02029f0c_usa_CountOccupiedEntries
+/* NAMES END */
 // Counts the first 90 rewards of a group that are obtained but not done.
 #include "wwdiy/save.h"
 
-extern "C" int main_02029f0c_usa_CountOccupiedEntries(SaveRecord *save, int group) {
+extern "C" int CountOccupiedEntries(SaveRecord *save, int group) {
   int count;
   int i;
   u8 *items;

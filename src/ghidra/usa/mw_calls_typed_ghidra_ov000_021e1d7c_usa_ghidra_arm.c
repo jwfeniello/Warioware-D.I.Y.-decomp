@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadScreenGraphicsByIndex ov000_021e1d7c_usa_ghidra
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadPaletteFile_02007a6c target_02007a6c
+#define FinishTimedSceneRound target_021e2020
+#define LoadTwoResources target_0200136c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -51,27 +58,27 @@ typedef int code();
 #define CONCAT11(a,b) (((u16)(u8)(a)<<8)|(u8)(b))
 #define CONCAT22(a,b) (((u32)(u16)(a)<<16)|(u16)(b))
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
-extern s32 target_02007eb0();
-extern u32 target_02007a6c();
+extern s32 GetSpriteShapeSizeIndex();
+extern u32 LoadPaletteFile_02007a6c();
 extern u8 target_021a0a6c[];
-extern u8 target_021e2020[];
+extern u8 FinishTimedSceneRound[];
 extern u8 target_021e2024[];
 extern u8 target_021e2028[];
 extern u8 target_021e2f9c[];
 extern u8 target_021e3424[];
-extern void target_0200136c();
+extern void LoadTwoResources();
 
-void ov000_021e1d7c_usa_ghidra(undefined *arg0,int arg1,int arg2)
+void LoadScreenGraphicsByIndex(undefined *arg0,int arg1,int arg2)
 
 {
   int iVar1;
   int iVar2;
   
-  target_0200136c((undefined *)((u32)target_021e3424));
-  iVar1 = target_02007eb0(arg1);
+  LoadTwoResources((undefined *)((u32)target_021e3424));
+  iVar1 = GetSpriteShapeSizeIndex(arg1);
   iVar2 = arg2 * 0xc;
-  target_02007a6c((undefined *)(iVar1 * 0xc + ((u32)target_021a0a6c)),*(undefined **)(arg2 * 4 + ((u32)target_021e2f9c)),
-                *(int *)(&(*(u8 *)target_021e2020) + iVar2) << 5,*(int *)(&(*(u8 *)target_021e2024) + iVar2) << 5,
+  LoadPaletteFile_02007a6c((undefined *)(iVar1 * 0xc + ((u32)target_021a0a6c)),*(undefined **)(arg2 * 4 + ((u32)target_021e2f9c)),
+                *(int *)(&(*(u8 *)FinishTimedSceneRound) + iVar2) << 5,*(int *)(&(*(u8 *)target_021e2024) + iVar2) << 5,
                 *(int *)(&(*(u8 *)target_021e2028) + iVar2) << 5);
   return;
 }

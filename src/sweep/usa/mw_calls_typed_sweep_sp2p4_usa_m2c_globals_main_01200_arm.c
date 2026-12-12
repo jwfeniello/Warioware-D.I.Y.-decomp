@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetSceneRuntimeGlobalsA main_02028114_usa_m2c_globals_sweep_sp2p4_natural
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,7 +36,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern u8 target_020c0b54;
 extern u8 target_021a2b5c;
 
-void main_02028114_usa_m2c_globals_sweep_sp2p4_natural(void) {
+void ResetSceneRuntimeGlobalsA(void) {
     M2C_FIELD(&target_021a2b5c, s32 *, 0x38) = 0;
     M2C_FIELD(&target_021a2b5c, s32 *, 0x3C) = 0;
     M2C_FIELD(&target_021a2b5c, s32 *, 0x104) = 0;

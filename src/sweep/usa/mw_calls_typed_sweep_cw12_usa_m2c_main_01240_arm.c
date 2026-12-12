@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetSceneRuntimeFieldsA main_020282f0_usa_m2c_sweep_cw12_natural
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -21,7 +24,7 @@ typedef s64 M2C_UNK64;
 extern M2C_UNK target_020c0b54;
 extern M2C_UNK target_021a2b5c;
 
-void main_020282f0_usa_m2c_sweep_cw12_natural(void) {
+void ResetSceneRuntimeFieldsA(void) {
     M2C_FIELD(&target_020c0b54, s32 *, 0x24) = 3;
     M2C_FIELD(&target_021a2b5c, s32 *, 0x7C) = 0;
     M2C_FIELD(&target_021a2b5c, s32 *, 0x24) = 0;

@@ -1,15 +1,20 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AssignScriptVariable main_02049a80_usa_AssignScriptVariable
+#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define GetScriptVariableSlot target_02048db8
+/* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern ScriptValue target_021cc9dc[];
 }
 
-extern "C" int main_02049a80_usa_AssignScriptVariable(u8 *script) {
+extern "C" int AssignScriptVariable(u8 *script) {
   u8 *command = (u8 *)&target_021cc998;
   u8 slot = 0;
-  target_0204c6d4(script, &slot, command + 4);
+  ResolveScriptVariableOperandU8(script, &slot, command + 4);
   if (slot >= 8)
     return 1;
-  ScriptValue *out = target_02048db8(target_021cc990, slot);
+  ScriptValue *out = GetScriptVariableSlot(target_021cc990, slot);
   if (!out)
     return 1;
   ScriptValue &source = *(ScriptValue *)(command + 12);

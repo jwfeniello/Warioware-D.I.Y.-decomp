@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RestartAndShowControlAnimation ov016_021e2094_usa_point_update
+#define SetControlVisibility target_0200ea20
+#define RestartControlAnimation target_0200f274
+#define PlaySoundEffect target_02005ba4
+#define ResetMenuSoundState target_02005f8c
+#define MoveWidgetToAbsolutePosition target_0200efac
+#define ShowControlWithParams target_02012198
+#define HideTransferPromptControls target_020387d4
+#define StartWidgetPulseAnimation target_021e2cb0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -42,27 +53,27 @@ extern M2C_UNK target_020ca010;
 extern M2C_UNK target_0219f010;
 extern M2C_UNK target_021e53f0;
 extern s32 target_021a2c24;
-void target_02005ba4();
-void target_02005f8c();
-void target_0200ea20();
-void target_0200efac();
-void target_0200f274();
-void target_02012198();
-void target_020387d4();
-void target_021e2cb0();
+void PlaySoundEffect();
+void ResetMenuSoundState();
+void SetControlVisibility();
+void MoveWidgetToAbsolutePosition();
+void RestartControlAnimation();
+void ShowControlWithParams();
+void HideTransferPromptControls();
+void StartWidgetPulseAnimation();
 
-void ov016_021e2094_usa_point_update(void *arg0, void *arg1) {
+void RestartAndShowControlAnimation(void *arg0, void *arg1) {
     M2C_UNK outgoing_4;
     M2C_UNK outgoing_0;
     s32 temp_r1;
 
     M2C_FIELD(arg1, Copy2 *, 0x5c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg1, Copy2 *, 0xb4) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    target_0200ea20(arg0 + 0x6700, 0);
-    target_0200ea20(arg0 + 0x6870, 0);
-    target_0200ea20(arg0 + 0x7280, 0);
+    SetControlVisibility(arg0 + 0x6700, 0);
+    SetControlVisibility(arg0 + 0x6870, 0);
+    SetControlVisibility(arg0 + 0x7280, 0);
     M2C_FIELD(arg0, s32 *, 0x8E6C) = 1;
-    target_0200f274(arg0 + 0x8D78, 0x1EU);
+    RestartControlAnimation(arg0 + 0x8D78, 0x1EU);
     {
         struct Point { s32 x, y; } point;
         point.x = M2C_FIELD(&target_021e53f0, s32 *, 0x118);

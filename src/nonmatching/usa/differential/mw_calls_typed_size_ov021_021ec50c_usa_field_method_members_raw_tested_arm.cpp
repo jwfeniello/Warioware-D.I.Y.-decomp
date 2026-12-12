@@ -1,4 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetSpriteAnimParams target_020118bc
+#define SetSpriteAnimationIndex target_0200aa2c
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define FreeHeapLocked target_0200274c
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define RegisterPaletteFromData target_0200b2f4
+#define RegisterTextureFromData target_0200b3cc
+#define SetControlVisibility target_0200ea20
+#define LoadPaletteFromBuffer target_02007b0c
+#define LoadScenePaletteData target_02007bac
+#define SetWidgetSpritePriority target_0200a90c
+#define LoadSceneResourceMemory target_0200b1c0
+#define PlaySoundEffectAlt target_02005bb0
+#define LoadSceneBackgroundCharData target_02008a28
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -57,11 +73,11 @@ typedef int code(...);
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern "C" s32 target_02007eb0(...);
-extern "C" u32 * target_0200b2f4(...);
-extern "C" u32 * target_0200b3cc(...);
-extern "C" u32 target_02007b0c(...);
-extern "C" u32 target_02007bac(...);
+extern "C" s32 GetSpriteShapeSizeIndex(...);
+extern "C" u32 * RegisterPaletteFromData(...);
+extern "C" u32 * RegisterTextureFromData(...);
+extern "C" u32 LoadPaletteFromBuffer(...);
+extern "C" u32 LoadScenePaletteData(...);
 extern "C" u8 target_020c94f4[];
 extern "C" u8 target_021a0a6c[];
 extern "C" u8 target_021a0b70[];
@@ -76,15 +92,15 @@ extern "C" u8 target_0220ddc0[];
 extern "C" u8 target_0220e0b8[];
 extern "C" u8 target_0220e490[];
 extern "C" u8 target_0220ea80[];
-extern "C" void target_0200274c(...);
-extern "C" void target_02005bb0(...);
-extern "C" void target_02008a28(...);
-extern "C" void target_0200a90c(...);
-extern "C" void target_0200aa2c(...);
-extern "C" void target_0200b1c0(...);
-extern "C" void target_0200ea20(...);
-extern "C" void target_02010eb0(...);
-extern "C" void target_020118bc(...);
+extern "C" void FreeHeapLocked(...);
+extern "C" void PlaySoundEffectAlt(...);
+extern "C" void LoadSceneBackgroundCharData(...);
+extern "C" void SetWidgetSpritePriority(...);
+extern "C" void SetSpriteAnimationIndex(...);
+extern "C" void LoadSceneResourceMemory(...);
+extern "C" void SetControlVisibility(...);
+extern "C" void AttachChildToVector_02010eb0(...);
+extern "C" void SetSpriteAnimParams(...);
 
 struct Object_0200ea20 {
     void method_0200ea20(s32);
@@ -158,40 +174,40 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
   (*(u32 *)(target_020c94f4+0x24c)) = 6;
   (*(u32 *)(target_020c94f4+0x250)) = 10;
   (*(u32 *)(target_020c94f4+0x240)) = 1;
-  iVar1 = target_02007eb0(0x18);
-  target_02007b0c((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eee54),0);
-  iVar1 = target_02007eb0(0x28);
-  target_02007b0c((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eee54),0);
-  iVar1 = target_02007eb0(0x14);
-  target_02007bac((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eef14),0x40,0,0x20);
-  iVar1 = target_02007eb0(0x24);
-  target_02007bac((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eef14),0x40,0,0x20);
-  target_0200b1c0((void *)((u32)target_021a0b70),0x10,(uint *)((u32)target_02200440),0,'\x01');
-  target_0200b1c0((void *)((u32)target_021a0b70),0x20,(uint *)((u32)target_02202ce4),0,'\x01');
-  target_02008a28(0x35,(uint *)((u32)target_021ff258),0,1);
+  iVar1 = GetSpriteShapeSizeIndex(0x18);
+  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eee54),0);
+  iVar1 = GetSpriteShapeSizeIndex(0x28);
+  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eee54),0);
+  iVar1 = GetSpriteShapeSizeIndex(0x14);
+  LoadScenePaletteData((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eef14),0x40,0,0x20);
+  iVar1 = GetSpriteShapeSizeIndex(0x24);
+  LoadScenePaletteData((void *)(iVar1 * 0xc + ((u32)target_021a0a6c)),(void *)((u32)target_021eef14),0x40,0,0x20);
+  LoadSceneResourceMemory((void *)((u32)target_021a0b70),0x10,(uint *)((u32)target_02200440),0,'\x01');
+  LoadSceneResourceMemory((void *)((u32)target_021a0b70),0x20,(uint *)((u32)target_02202ce4),0,'\x01');
+  LoadSceneBackgroundCharData(0x35,(uint *)((u32)target_021ff258),0,1);
   if (owner->field_422fc != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)((int)((u8 *)arg0) + 0x422fc) = 0;
   }
   if (owner->field_42300 != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)((int)((u8 *)arg0) + 0x42300) = 0;
   }
-  puVar2 = target_0200b2f4((void *)((int)((u8 *)arg0) + 0x42304),(uint *)((u32)target_0220d828),0);
+  puVar2 = RegisterPaletteFromData((void *)((int)((u8 *)arg0) + 0x42304),(uint *)((u32)target_0220d828),0);
   *(uint **)((int)((u8 *)arg0) + 0x422fc) = puVar2;
-  puVar2 = target_0200b3cc((void *)((int)((u8 *)arg0) + 0x42308),(uint *)((u32)target_0220db08),0);
+  puVar2 = RegisterTextureFromData((void *)((int)((u8 *)arg0) + 0x42308),(uint *)((u32)target_0220db08),0);
   *(uint **)((int)((u8 *)arg0) + 0x42300) = puVar2;
   if (owner->field_4230c != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)((int)((u8 *)arg0) + 0x4230c) = 0;
   }
   if (owner->field_42310 != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)((int)((u8 *)arg0) + 0x42310) = 0;
   }
-  puVar2 = target_0200b2f4((void *)((int)((u8 *)arg0) + 0x42314),(uint *)((u32)target_0220ddc0),0);
+  puVar2 = RegisterPaletteFromData((void *)((int)((u8 *)arg0) + 0x42314),(uint *)((u32)target_0220ddc0),0);
   *(uint **)((int)((u8 *)arg0) + 0x4230c) = puVar2;
-  puVar2 = target_0200b3cc((void *)((int)((u8 *)arg0) + 0x42318),(uint *)((u32)target_0220e0b8),0);
+  puVar2 = RegisterTextureFromData((void *)((int)((u8 *)arg0) + 0x42318),(uint *)((u32)target_0220e0b8),0);
   *(uint **)((int)((u8 *)arg0) + 0x42310) = puVar2;
   (*(u32 *)(target_020c94f4+0x70)) = 3;
   (*(u32 *)(target_020c94f4+0x48)) = 2;
@@ -200,9 +216,9 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
   do {
     iVar3 = iVar1 * 0x170;
     pvVar4 = (void *)((int)((u8 *)arg0) + iVar3 + 0x43138);
-    target_020118bc(pvVar4,owner->field_42314,owner->field_42318,0);
+    SetSpriteAnimParams(pvVar4,owner->field_42314,owner->field_42318,0);
     *(undefined2 *)((int)((u8 *)arg0) + iVar3 + 0x432a4) = 0x28;
-    target_0200aa2c((void *)((int)((u8 *)pvVar4) + 200),1);
+    SetSpriteAnimationIndex((void *)((int)((u8 *)pvVar4) + 200),1);
     *(short *)((int)((u8 *)arg0) + iVar3 + 0x4314c) = (short)iVar1 * 0x17 + 0x6a;
     iVar1 = iVar1 + 1;
     *(undefined2 *)((int)((u8 *)arg0) + iVar3 + 0x4314e) = 0x30;
@@ -210,124 +226,124 @@ extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
   iVar1 = 0;
   do {
     pvVar4 = (void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43588);
-    target_020118bc(pvVar4,owner->field_42314,owner->field_42318,0);
+    SetSpriteAnimParams(pvVar4,owner->field_42314,owner->field_42318,0);
     *(undefined2 *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x436f4) = 0x28;
-    target_0200aa2c((void *)((int)((u8 *)pvVar4) + 200),0xb);
+    SetSpriteAnimationIndex((void *)((int)((u8 *)pvVar4) + 200),0xb);
     iVar1 = iVar1 + 1;
   } while (iVar1 < 4);
   iVar1 = 0;
   do {
     pvVar4 = (void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43b48);
-    target_020118bc(pvVar4,owner->field_42304,owner->field_42308,0);
+    SetSpriteAnimParams(pvVar4,owner->field_42304,owner->field_42308,0);
     *(undefined2 *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43cb4) = 0x18;
-    target_0200aa2c((void *)((int)((u8 *)pvVar4) + 200),0xb);
+    SetSpriteAnimationIndex((void *)((int)((u8 *)pvVar4) + 200),0xb);
     *(byte *)((int)((u8 *)pvVar4) + 0xdf) = *(byte *)((int)((u8 *)pvVar4) + 0xdf) & 0xfe | 1;
-    target_0200a90c((void *)((int)((u8 *)pvVar4) + 200));
+    SetWidgetSpritePriority((void *)((int)((u8 *)pvVar4) + 200));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 4);
   iVar1 = 0;
   do {
     pvVar4 = (void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44108);
-    target_020118bc(pvVar4,owner->field_42304,owner->field_42308,0);
+    SetSpriteAnimParams(pvVar4,owner->field_42304,owner->field_42308,0);
     *(undefined2 *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44274) = 0x18;
-    target_0200aa2c((void *)((int)((u8 *)pvVar4) + 200),5);
-    target_0200ea20(pvVar4,0);
+    SetSpriteAnimationIndex((void *)((int)((u8 *)pvVar4) + 200),5);
+    SetControlVisibility(pvVar4,0);
     *(byte *)((int)((u8 *)pvVar4) + 0xdf) = *(byte *)((int)((u8 *)pvVar4) + 0xdf) & 0xfe | 1;
-    target_0200a90c((void *)((int)((u8 *)pvVar4) + 200));
+    SetWidgetSpritePriority((void *)((int)((u8 *)pvVar4) + 200));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 7);
-  target_020118bc((void *)((int)((u8 *)arg0) + 0x44b18),owner->field_42304,
+  SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x44b18),owner->field_42304,
                 owner->field_42308,0);
   owner->field_44c84 = 0x18;
-  target_0200aa2c((void *)((int)((u8 *)arg0) + 0x44be0),6);
+  SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x44be0),6);
   owner->field_44b2c = 0x80;
   owner->field_44b2e = 0x46;
   owner->member_44b18.method_0200ea20((s32)(0));
   owner->field_44c7c = owner->field_44c7c & 0xf3ff | 0x400;
-  target_020118bc((void *)((int)((u8 *)arg0) + 0x44c88),owner->field_42304,
+  SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x44c88),owner->field_42304,
                 owner->field_42308,0);
   owner->field_44df4 = 0x18;
-  target_0200aa2c((void *)((int)((u8 *)arg0) + 0x44d50),9);
+  SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x44d50),9);
   owner->field_44c9c = 0x80;
   owner->field_44c9e = 0x4d;
   owner->field_44dec = owner->field_44dec & 0xf3ff | 0x400;
-  target_020118bc((void *)((int)((u8 *)arg0) + 0x44df8),owner->field_42314,
+  SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x44df8),owner->field_42314,
                 owner->field_42318,0);
   owner->field_44f64 = 0x28;
-  target_0200aa2c((void *)((int)((u8 *)arg0) + 0x44ec0),0x10);
+  SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x44ec0),0x10);
   iVar1 = 0;
   owner->field_44e0c = 0x80;
   owner->field_44e0e = 0x55;
   do {
-    target_0200ea20((void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44c88),0);
+    SetControlVisibility((void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44c88),0);
     iVar1 = iVar1 + 1;
   } while (iVar1 < 2);
-  target_020118bc((void *)((int)((u8 *)arg0) + 0x4602c),owner->field_42304,
+  SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x4602c),owner->field_42304,
                 owner->field_42308,0);
   owner->field_46198 = 0x18;
-  target_0200aa2c((void *)((int)((u8 *)arg0) + 0x460f4),1);
+  SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x460f4),1);
   owner->member_4602c.method_0200ea20((s32)(0));
   iVar1 = 0;
   do {
-    target_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43138));
+    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43138));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 3);
   iVar1 = 0;
   do {
-    target_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43588));
+    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43588));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 4);
-  target_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44b18));
+  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44b18));
   iVar1 = 0;
   do {
-    target_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43b48));
+    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43b48));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 4);
-  target_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4602c));
+  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4602c));
   iVar1 = 0;
   do {
-    target_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44108));
+    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44108));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 7);
   iVar1 = 0;
   do {
-    target_02010eb0((void *)((int)((u8 *)arg0) + 0x6bac),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44c88));
+    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x6bac),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44c88));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 2);
-  target_020118bc((void *)((int)((u8 *)arg0) + 0x44f68),owner->field_42304,
+  SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x44f68),owner->field_42304,
                 owner->field_42308,0);
   owner->field_450d4 = 0x18;
-  target_0200aa2c((void *)((int)((u8 *)arg0) + 0x45030),10);
+  SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x45030),10);
   owner->member_44f68.method_0200ea20((s32)(0));
   owner->field_450cc = owner->field_450cc & 0xf3ff | 0x400;
-  target_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44f68));
+  AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44f68));
   if (owner->field_4231c != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)((int)((u8 *)arg0) + 0x4231c) = 0;
   }
   if (owner->field_42320 != 0) {
-    target_0200274c();
+    FreeHeapLocked();
     *(undefined4 *)((int)((u8 *)arg0) + 0x42320) = 0;
   }
-  puVar2 = target_0200b2f4((void *)((int)((u8 *)arg0) + 0x42324),(uint *)((u32)target_0220ea80),0);
+  puVar2 = RegisterPaletteFromData((void *)((int)((u8 *)arg0) + 0x42324),(uint *)((u32)target_0220ea80),0);
   *(uint **)((int)((u8 *)arg0) + 0x4231c) = puVar2;
-  puVar2 = target_0200b3cc((void *)((int)((u8 *)arg0) + 0x42328),(uint *)((u32)target_0220e490),0);
+  puVar2 = RegisterTextureFromData((void *)((int)((u8 *)arg0) + 0x42328),(uint *)((u32)target_0220e490),0);
   *(uint **)((int)((u8 *)arg0) + 0x42320) = puVar2;
   iVar1 = 0;
   do {
     iVar3 = iVar1 * 0x170;
-    target_020118bc((void *)((int)((u8 *)arg0) + iVar3 + 0x450d8),owner->field_42324,
+    SetSpriteAnimParams((void *)((int)((u8 *)arg0) + iVar3 + 0x450d8),owner->field_42324,
                   owner->field_42328,0);
     *(undefined2 *)((int)((u8 *)arg0) + iVar3 + 0x45244) = 0x18;
-    target_0200ea20((void *)((int)((u8 *)arg0) + iVar3 + 0x450d8),0);
+    SetControlVisibility((void *)((int)((u8 *)arg0) + iVar3 + 0x450d8),0);
     iVar1 = iVar1 + 1;
   } while (iVar1 < 10);
   iVar1 = 0;
   do {
-    target_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x450d8));
+    AttachChildToVector_02010eb0((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x450d8));
     iVar1 = iVar1 + 1;
   } while (iVar1 < 10);
-  target_02005bb0((void *)((int)((u8 *)arg0) + 0x42890),0);
+  PlaySoundEffectAlt((void *)((int)((u8 *)arg0) + 0x42890),0);
   return;
 }
 

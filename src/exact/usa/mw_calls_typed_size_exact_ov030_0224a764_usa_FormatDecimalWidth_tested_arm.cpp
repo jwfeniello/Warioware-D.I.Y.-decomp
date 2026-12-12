@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FormatDecimalWidth ov030_0224a764_usa_FormatDecimalWidth
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned long long u64;
 
@@ -5,7 +8,7 @@ extern "C" {
 extern u64 target_0224f13c[];
 }
 
-extern "C" int ov030_0224a764_usa_FormatDecimalWidth(char *out, u64 n, int width)
+extern "C" int FormatDecimalWidth(char *out, u64 n, int width)
 {
     int i;
     int size = 0;

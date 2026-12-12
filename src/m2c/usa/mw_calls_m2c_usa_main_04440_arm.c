@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Strlen_020ab40c main_020ab40c_usa_m2c
+#define GetFileStreamPosition main_020a8694_usa_m2c
+#define RandLcg main_020ab214_usa_m2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -21,7 +26,7 @@ typedef s64 M2C_UNK64;
 extern s32 target_021de1a0;
 extern u32 target_020c8370;
 
-s32 main_020ab40c_usa_m2c(u8 *arg0) {
+s32 Strlen_020ab40c(u8 *arg0) {
     s32 var_r2;
     s8 temp_r1;
     u8 *var_r0;
@@ -36,7 +41,7 @@ s32 main_020ab40c_usa_m2c(u8 *arg0) {
     return var_r2;
 }
 
-s32 main_020a8694_usa_m2c(void *arg0) {
+s32 GetFileStreamPosition(void *arg0) {
     s32 var_r0;
     u32 temp_ip;
 
@@ -55,7 +60,7 @@ s32 main_020a8694_usa_m2c(void *arg0) {
     return var_r0;
 }
 
-s32 main_020ab214_usa_m2c(void) {
+s32 RandLcg(void) {
     u32 temp_r0;
 
     temp_r0 = (target_020c8370 * 0x41C64E6D) + 0x3039;

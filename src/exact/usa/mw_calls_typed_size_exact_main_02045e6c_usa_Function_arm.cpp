@@ -1,3 +1,18 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateCircleWindowTransition main_02045e6c_usa_Function
+#define GetAbsoluteX target_0200eed4
+#define GetAbsoluteY target_0200eeec
+#define GetScanlineWindowBounds target_02046298
+#define LinearInterpolate target_0200c4b8
+#define AdvanceComponentTimeIfActive target_0200df2c
+#define SetDisplaySettings target_020468f8
+#define SetupTextRowWindows target_0204656c
+#define DrawCircleScanlineWindow target_02046620
+#define DrawTextRowGradient target_0204668c
+#define SetTextRowWindows target_02046700
+#define SetControlVisibility target_0200ea20
+#define DrawCircleTextRowWindows target_0204647c
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -86,22 +101,22 @@ struct G {
 
 extern "C" {
 extern G target_020c94f4;
-void target_0200df2c(void *);
-int target_0200c4b8(s32, int, int, int, int);
-void target_020468f8(void *, int);
-int target_0200eed4(void *);
-int target_0200eeec(void *);
-void target_0204656c(void *, int, int, u32, u32, u32);
-void target_02046620(void *, int, int, u32);
-void target_0204668c(void *, int, int, u32, u32);
-void target_02046700(void *, int, int, u32, u32);
-void target_0200ea20(void *, int);
-void target_0204647c(void *);
-void target_02046298(void *, s32 *, s32 *, s32 *, s32 *);
+void AdvanceComponentTimeIfActive(void *);
+int LinearInterpolate(s32, int, int, int, int);
+void SetDisplaySettings(void *, int);
+int GetAbsoluteX(void *);
+int GetAbsoluteY(void *);
+void SetupTextRowWindows(void *, int, int, u32, u32, u32);
+void DrawCircleScanlineWindow(void *, int, int, u32);
+void DrawTextRowGradient(void *, int, int, u32, u32);
+void SetTextRowWindows(void *, int, int, u32, u32);
+void SetControlVisibility(void *, int);
+void DrawCircleTextRowWindows(void *);
+void GetScanlineWindowBounds(void *, s32 *, s32 *, s32 *, s32 *);
 
-void main_02045e6c_usa_Function(Obj *obj) {
+void UpdateCircleWindowTransition(Obj *obj) {
   Obj2 *o2 = (Obj2 *)obj;
-  target_0200df2c(obj);
+  AdvanceComponentTimeIfActive(obj);
   target_020c94f4.x258 = 0;
   target_020c94f4.x25c = 0;
   target_020c94f4.x260 = 0;
@@ -121,45 +136,45 @@ void main_02045e6c_usa_Function(Obj *obj) {
     int t = 0x1000;
     switch (o2->mode) {
     case 1:
-      t = target_0200c4b8(obj->time, 0, o2->dur << 12, 0x1000, 0);
+      t = LinearInterpolate(obj->time, 0, o2->dur << 12, 0x1000, 0);
       break;
     case 2:
-      t = target_0200c4b8(obj->time, 0, o2->dur << 12, 0, 0x1000);
+      t = LinearInterpolate(obj->time, 0, o2->dur << 12, 0, 0x1000);
       break;
     }
-    target_020468f8(obj, -((0x1000 - t) * 8) / 4096);
+    SetDisplaySettings(obj, -((0x1000 - t) * 8) / 4096);
     int k = t * -(1 - o2->amp) + 0x1000;
     if (o2->scale) {
       switch (o2->kind) {
       case 0: {
-        int a = target_0200eed4(obj);
-        int b = target_0200eeec(obj);
-        target_0204656c(obj, a, b, SCALE(k, obj->sx), SCALE(k, obj->sy), SCALE(k, o2->sz));
+        int a = GetAbsoluteX(obj);
+        int b = GetAbsoluteY(obj);
+        SetupTextRowWindows(obj, a, b, SCALE(k, obj->sx), SCALE(k, obj->sy), SCALE(k, o2->sz));
         break;
       }
       case 1: {
-        int a = target_0200eed4(obj);
-        int b = target_0200eeec(obj);
-        target_02046620(obj, a, b, SCALE(k, o2->sz));
+        int a = GetAbsoluteX(obj);
+        int b = GetAbsoluteY(obj);
+        DrawCircleScanlineWindow(obj, a, b, SCALE(k, o2->sz));
         break;
       }
       case 2: {
-        int a = target_0200eed4(obj);
-        int b = target_0200eeec(obj);
-        target_0204668c(obj, a, b, SCALE(k, obj->sx), SCALE(k, obj->sy));
+        int a = GetAbsoluteX(obj);
+        int b = GetAbsoluteY(obj);
+        DrawTextRowGradient(obj, a, b, SCALE(k, obj->sx), SCALE(k, obj->sy));
         break;
       }
       case 3: {
-        int a = target_0200eed4(obj);
-        int b = target_0200eeec(obj);
-        target_02046700(obj, a, b, SCALE(k, obj->sx), SCALE(k, obj->sy));
+        int a = GetAbsoluteX(obj);
+        int b = GetAbsoluteY(obj);
+        SetTextRowWindows(obj, a, b, SCALE(k, obj->sx), SCALE(k, obj->sy));
         break;
       }
       }
     }
     if (obj->time >= o2->dur << 12) {
       if (o2->mode == 2)
-        target_0200ea20(obj, 0);
+        SetControlVisibility(obj, 0);
       o2->mode = 0;
       if (o2->target != 0 && o2->cb != 0)
         (o2->target->*o2->cb)(obj);
@@ -169,7 +184,7 @@ void main_02045e6c_usa_Function(Obj *obj) {
     Anim *anim = &obj->anim;
     if (anim != 0 && obj->anim.time > 0) {
       if (anim->time < (anim->frames[anim->count - 1].end << 12))
-        target_0204647c(obj);
+        DrawCircleTextRowWindows(obj);
     }
   }
   if (o2->pos == 0)
@@ -177,14 +192,14 @@ void main_02045e6c_usa_Function(Obj *obj) {
   G *g = &target_020c94f4;
   if (o2->posA) {
     if (o2->posB)
-      target_02046298(obj, &g->p0.a, &g->p0.b, &g->p0.c, &g->p0.d);
+      GetScanlineWindowBounds(obj, &g->p0.a, &g->p0.b, &g->p0.c, &g->p0.d);
     else
-      target_02046298(obj, &g->p1.a, &g->p1.b, &g->p1.c, &g->p1.d);
+      GetScanlineWindowBounds(obj, &g->p1.a, &g->p1.b, &g->p1.c, &g->p1.d);
   } else {
     if (o2->posB)
-      target_02046298(obj, &g->p2.a, &g->p2.b, &g->p2.c, &g->p2.d);
+      GetScanlineWindowBounds(obj, &g->p2.a, &g->p2.b, &g->p2.c, &g->p2.d);
     else
-      target_02046298(obj, &g->p3.a, &g->p3.b, &g->p3.c, &g->p3.d);
+      GetScanlineWindowBounds(obj, &g->p3.a, &g->p3.b, &g->p3.c, &g->p3.d);
   }
 }
 }

@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSceneScriptTilemap main_0204f318_usa_tables
+#define LoadScreenTilemap target_02009380
+#define LoadTwoResources target_0200136c
+#define FillTilemapRange target_02008e20
+#define FillTileGrid target_020095d4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,18 +45,18 @@ extern M2C_UNK target_021a0b34;
 extern s32 target_020c2ce8;
 extern s32 target_021a0ad0;
 extern s32 target_021a0b20;
-void target_0200136c(M2C_UNK *);
-void target_02008e20(void *, u16);
-void target_02009380(void *, M2C_UNK *, s32, s32);
-void target_020095d4(void *, s32);
+void LoadTwoResources(M2C_UNK *);
+void FillTilemapRange(void *, u16);
+void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
+void FillTileGrid(void *, s32);
 
-void main_0204f318_usa_tables(void *arg0, u32 arg1, u8 arg2, u8 arg3) {
+void LoadSceneScriptTilemap(void *arg0, u32 arg1, u8 arg2, u8 arg3) {
     M2C_UNK *var_r4;
     s32 *var_r1;
     s32 *var_r6;
     s32 temp_r6;
 
-    target_0200136c(&target_020c2ce8);
+    LoadTwoResources(&target_020c2ce8);
     if (arg1 != 0) {
         var_r4 = &target_021a0b34;
         var_r6 = &target_021a0b20;
@@ -58,22 +65,22 @@ void main_0204f318_usa_tables(void *arg0, u32 arg1, u8 arg2, u8 arg3) {
         var_r6 = &target_021a0ad0;
     }
     if ((arg2 == 0) || ((u32) arg2 > 2U)) {
-        target_02008e20(var_r4, 0U);
+        FillTilemapRange(var_r4, 0U);
         if (arg1 != 0) {
             var_r1 = M2C_FIELD(&target_020b86a8, s32 **, 8);
         } else {
             var_r1 = M2C_FIELD(&target_020b86a8, s32 **, 0);
         }
-        target_02009380(var_r6, var_r1, 0, 0);
+        LoadScreenTilemap(var_r6, var_r1, 0, 0);
         return;
     }
-    target_02009380(var_r6, M2C_FIELD(&target_020b86a8, s32 **, 4), 0, 0);
-    target_0200136c(&target_020c2ce8);
+    LoadScreenTilemap(var_r6, M2C_FIELD(&target_020b86a8, s32 **, 4), 0, 0);
+    LoadTwoResources(&target_020c2ce8);
     temp_r6 = (arg2 - 1) * 0xC;
-    target_02009380(var_r4, *(u32 *)((u8 *)&target_020b86c4 + (temp_r6)), 0, 0);
+    LoadScreenTilemap(var_r4, *(u32 *)((u8 *)&target_020b86c4 + (temp_r6)), 0, 0);
     if (*(s16 *)((u8 *)&target_020b86c8 + (temp_r6)) != -1) {
         return;
     }
-    target_020095d4(var_r4, (s32) arg3);
+    FillTileGrid(var_r4, (s32) arg3);
 }
 

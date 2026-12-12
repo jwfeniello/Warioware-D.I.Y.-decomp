@@ -1,7 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SubmitMicrogameObjectPosition itcm_01ffdcbc_usa_SubmitMicrogameObjectPosition
+/* NAMES END */
 // Draws an object with the given art and frame at its current position.
 #include "wwdiy/microgame.h"
 
-extern "C" void itcm_01ffdcbc_usa_SubmitMicrogameObjectPosition(MicrogameRuntime *runtime,
+extern "C" void SubmitMicrogameObjectPosition(MicrogameRuntime *runtime,
                                                                 int obj,
                                                                 int art,
                                                                 int frame) {

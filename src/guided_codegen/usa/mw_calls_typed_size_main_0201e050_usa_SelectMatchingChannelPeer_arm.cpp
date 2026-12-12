@@ -1,10 +1,19 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectMatchingChannelPeer main_0201e050_usa_SelectMatchingChannelPeer
+#define QueueChannelTransition target_0201e300
+#define DisableIrq target_02094b6c
+#define SetIrqDisableBit target_02094b80
+#define MemCopyWrapper target_0201856c
+#define RequestChannelState target_0201ef74
+#define memcmp target_020a8d1c
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-unsigned target_02094b6c();
-void target_02094b80(unsigned);
-void target_0201856c(int), target_0201ef74(u8 *, int);
-int target_0201e300(u8 *, int),
-    target_020a8d1c(const void *, const void *, unsigned);
+unsigned DisableIrq();
+void SetIrqDisableBit(unsigned);
+void MemCopyWrapper(int), RequestChannelState(u8 *, int);
+int QueueChannelTransition(u8 *, int),
+    memcmp(const void *, const void *, unsigned);
 }
 struct Peer {
   u8 header[4], address[6], pad[62];
@@ -14,13 +23,13 @@ struct Peer {
 };
 struct InterruptGuard {
   unsigned prior;
-  InterruptGuard() : prior(target_02094b6c()) {}
-  ~InterruptGuard() { target_02094b80(prior); }
+  InterruptGuard() : prior(DisableIrq()) {}
+  ~InterruptGuard() { SetIrqDisableBit(prior); }
 };
 
-extern "C" int main_0201e050_usa_SelectMatchingChannelPeer(u8 *s) {
+extern "C" int SelectMatchingChannelPeer(u8 *s) {
   if (!*(unsigned short *)(s + 0x2374))
-    target_0201856c(0x16e1);
+    MemCopyWrapper(0x16e1);
   if (*(int *)(s + 0x2378) == 4 && *(unsigned short *)(s + 0x2374)) {
     {
       InterruptGuard irq;
@@ -34,22 +43,22 @@ extern "C" int main_0201e050_usa_SelectMatchingChannelPeer(u8 *s) {
       for (i = 0; i < count; ++i) {
         peer = ((Peer *)(s + 0x1c94)) + i;
         if (peer->active &&
-            !target_020a8d1c(peer->address, selected->address, 6) &&
+            !memcmp(peer->address, selected->address, 6) &&
             peer->id == selected->id) {
           found = 1;
           break;
         }
       }
       if (!found) {
-        target_0201ef74(s, 3);
+        RequestChannelState(s, 3);
         return 0;
       }
     }
     s[0x1c90] = 0;
     s[0x1c91] = 0;
     s[0x1c92] = 0;
-    target_0201e300(s, 3);
-    target_0201e300(s, 6);
+    QueueChannelTransition(s, 3);
+    QueueChannelTransition(s, 6);
     return 1;
   }
   return 0;

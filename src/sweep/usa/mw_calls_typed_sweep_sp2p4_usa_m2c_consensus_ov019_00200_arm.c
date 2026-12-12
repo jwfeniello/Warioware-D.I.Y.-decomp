@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdatePopupSideArrows ov019_021fc800_usa_m2c_consensus_sweep_sp2p4_natural
+#define SetAnimationActive target_0200ee2c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,19 +29,19 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_0200ee2c(void *, s32);
+void SetAnimationActive(void *, s32);
 
-void ov019_021fc800_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0) {
-    target_0200ee2c(arg0 + 0x3A98, 0);
-    target_0200ee2c(arg0 + 0x37B8, 0);
-    target_0200ee2c(arg0 + 0x3C08, 0);
-    target_0200ee2c(arg0 + 0x3928, 0);
+void UpdatePopupSideArrows(void *arg0) {
+    SetAnimationActive(arg0 + 0x3A98, 0);
+    SetAnimationActive(arg0 + 0x37B8, 0);
+    SetAnimationActive(arg0 + 0x3C08, 0);
+    SetAnimationActive(arg0 + 0x3928, 0);
     if ((s32) M2C_FIELD(arg0, s16 *, 0x1F326) > 0x60) {
-        target_0200ee2c(arg0 + 0x3C08, 1);
-        target_0200ee2c(arg0 + 0x3928, 1);
+        SetAnimationActive(arg0 + 0x3C08, 1);
+        SetAnimationActive(arg0 + 0x3928, 1);
         return;
     }
-    target_0200ee2c(arg0 + 0x3A98, 1);
-    target_0200ee2c(arg0 + 0x37B8, 1);
+    SetAnimationActive(arg0 + 0x3A98, 1);
+    SetAnimationActive(arg0 + 0x37B8, 1);
 }
 

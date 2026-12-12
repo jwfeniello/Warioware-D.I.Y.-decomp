@@ -1,15 +1,21 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsMicrogameObjectReferenced main_0202df5c_usa_IsMicrogameObjectReferenced
+#define CountActiveRuleEntries target_0202de40
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_0202dcec target_0202dcec
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-int target_0202de40(const u8 *);
-unsigned target_0202d690(const u8 *, int, int),
-    target_0202dcec(unsigned, unsigned, unsigned);
+int CountActiveRuleEntries(const u8 *);
+unsigned ReadRuleBits(const u8 *, int, int),
+    ClampUnsigned_0202dcec(unsigned, unsigned, unsigned);
 }
 static inline unsigned ReadPackedField(const u8 *entry, int offset, int width,
                                        unsigned maximum) {
-  return target_0202dcec(target_0202d690(entry, offset, width), 0, maximum);
+  return ClampUnsigned_0202dcec(ReadRuleBits(entry, offset, width), 0, maximum);
 }
 
-extern "C" int main_0202df5c_usa_IsMicrogameObjectReferenced(const u8 *scripts,
+extern "C" int IsMicrogameObjectReferenced(const u8 *scripts,
                                                              int objectId) {
   if (objectId < 0 || objectId >= 15)
     return 0;
@@ -17,11 +23,11 @@ extern "C" int main_0202df5c_usa_IsMicrogameObjectReferenced(const u8 *scripts,
     if (objectId == id)
       continue;
     const u8 *object = scripts + id * 0x2d0;
-    if (!target_0202de40(object))
+    if (!CountActiveRuleEntries(object))
       continue;
     for (int ruleIndex = 0; ruleIndex < 6; ++ruleIndex) {
       const u8 *rule = object + ruleIndex * 120;
-      if (!target_0202de40(rule))
+      if (!CountActiveRuleEntries(rule))
         continue;
       for (int i = 0; i < 6; ++i) {
         const u8 *entry = rule + i * 8;

@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResizeCanvasBuffer main_02015528_usa_recovered_operand
+#define FreeHeapLocked target_0200274c
+#define FillBufferRange target_01ff8398
+#define MemCopy32 target_020955c4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,11 +35,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_01ff8398_arg0 {
+struct Data_FillBufferRange_arg0 {
     u8 padding_0[8];
     u32 field_8;
 };
-struct Data_func_02015528_arg0 {
+struct Data_ResizeCanvasBuffer_arg0 {
     u8 padding_0[20];
     u16 field_14;
 };
@@ -60,11 +66,11 @@ struct Data_func_0201567c_arg0 {
     u32 field_78;
 };
 s32 target_0201567c(struct Data_func_0201567c_arg0 *, s32, s32);
-void target_01ff8398(struct Data_func_01ff8398_arg0 *, s32);
-void target_0200274c(void);
-void target_020955c4(u32 *, s32, u32);
+void FillBufferRange(struct Data_FillBufferRange_arg0 *, s32);
+void FreeHeapLocked(void);
+void MemCopy32(u32 *, s32, u32);
 
-s32 main_02015528_usa_recovered_operand(struct Data_func_02015528_arg0 *arg0) {
+s32 ResizeCanvasBuffer(struct Data_ResizeCanvasBuffer_arg0 *arg0) {
     s32 temp_r1;
     s32 temp_r1_2;
 
@@ -82,22 +88,22 @@ s32 main_02015528_usa_recovered_operand(struct Data_func_02015528_arg0 *arg0) {
     }
     if (target_0201567c((struct Data_func_0201567c_arg0 *) arg0, M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x58)) != 0) {
         if ((s32) M2C_FIELD(arg0, s32 *, 0x34) >= 0x12D92) {
-            target_01ff8398((struct Data_func_01ff8398_arg0 *) arg0, M2C_FIELD(arg0, s32 *, 0x78));
+            FillBufferRange((struct Data_FillBufferRange_arg0 *) arg0, M2C_FIELD(arg0, s32 *, 0x78));
             if (M2C_FIELD(arg0, s32 *, 0x6C) != 0) {
-                target_0200274c();
+                FreeHeapLocked();
                 M2C_FIELD(arg0, s32 *, 0x6C) = 0;
             }
             if (M2C_FIELD(arg0, u32 **, 0x70) != NULL) {
-                target_0200274c();
+                FreeHeapLocked();
                 M2C_FIELD(arg0, u32 **, 0x70) = NULL;
             }
             if (M2C_FIELD(arg0, s32 *, 0x64) != 0) {
-                target_0200274c();
+                FreeHeapLocked();
                 M2C_FIELD(arg0, s32 *, 0x64) = 0;
             }
             return 1;
         }
-        target_020955c4(M2C_FIELD(arg0, u32 **, 0x70), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, u32 *, 8));
+        MemCopy32(M2C_FIELD(arg0, u32 **, 0x70), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, u32 *, 8));
         M2C_FIELD(arg0, s32 *, 0x60) = (s32) (M2C_FIELD(arg0, s32 *, 0x60) + 1);
         temp_r1 = M2C_FIELD(arg0, s32 *, 0x34) + M2C_FIELD(arg0, s32 *, 0x2C);
         M2C_FIELD(arg0, s32 *, 0x34) = temp_r1;

@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateMicrogameObjectAnimations itcm_01ffc1a8_usa_variable_lifetimes
+#define GetObjectAnimationByte15 target_020310a4
+#define GetObjectAnimationByte16 target_02031458
+#define _s32_div_f target_020b3f68
+#define RuntimeU32Div target_020b4174
+#define FX_Atan2 target_0208f860_a4
+#define NextMicrogameRandomValue target_01ff8024
+#define GetObjectAnimationByte target_02030fec
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -34,15 +44,15 @@ extern M2C_UNK target_020b7d28;
 extern M2C_UNK target_020b7d3c;
 extern M2C_UNK target_020ba9c0;
 extern u64 target_020b4174_pair();
-s16  target_0208f860_a4(s32, s32, s32, s32);
-s32 target_01ff8024(void *);
-s32 target_020310a4(s32, s32, s32);
-s32 target_02031458(s32, s32, s32);
-s32 target_020b3f68(s32, s32);
-s32 target_020b4174(s32, s32);
-u8 target_02030fec(s32, s32);
+s16  FX_Atan2(s32, s32, s32, s32);
+s32 NextMicrogameRandomValue(void *);
+s32 GetObjectAnimationByte15(s32, s32, s32);
+s32 GetObjectAnimationByte16(s32, s32, s32);
+s32 _s32_div_f(s32, s32);
+s32 RuntimeU32Div(s32, s32);
+u8 GetObjectAnimationByte(s32, s32);
 
-void itcm_01ffc1a8_usa_variable_lifetimes(void **arg0, s32 arg1) {
+void UpdateMicrogameObjectAnimations(void **arg0, s32 arg1) {
     s32 var_r6;
     s32 temp_r0_2;
     s32 temp_r0_3;
@@ -60,8 +70,8 @@ void itcm_01ffc1a8_usa_variable_lifetimes(void **arg0, s32 arg1) {
             if ((temp_r0 != 1) && (temp_r0 != 2)) {
 
             } else {
-                temp_r7 = target_02031458((s32) *arg0, var_r6, M2C_FIELD(temp_r8, s32 *, 0xA4));
-                var_r0 = target_020310a4((s32) *arg0, var_r6, M2C_FIELD(temp_r8, s32 *, 0xA4));
+                temp_r7 = GetObjectAnimationByte16((s32) *arg0, var_r6, M2C_FIELD(temp_r8, s32 *, 0xA4));
+                var_r0 = GetObjectAnimationByte15((s32) *arg0, var_r6, M2C_FIELD(temp_r8, s32 *, 0xA4));
                 temp_r1 = M2C_FIELD(temp_r8, s32 *, 0xAC);
                 if (temp_r1 != -1) {
                     var_r0 = temp_r1;
@@ -69,7 +79,7 @@ void itcm_01ffc1a8_usa_variable_lifetimes(void **arg0, s32 arg1) {
                 temp_r1_2 = *(u32 *)((u8 *)&target_020b7d3c + ((var_r0 * 4)));
                 temp_r0_2 = M2C_FIELD(temp_r8, s32 *, 0xB4);
                 if (M2C_FIELD(temp_r8, s32 *, 0xA8) == 1) {
-                    temp_r0_3 = target_020b3f68(temp_r0_2, temp_r1_2);
+                    temp_r0_3 = _s32_div_f(temp_r0_2, temp_r1_2);
                     M2C_FIELD(temp_r8, s32 *, 0xB0) = temp_r0_3;
                     if (temp_r0_3 >= temp_r7) {
                         if ((temp_r7 >= 2) && (M2C_FIELD(temp_r8, u8 *, 0x55) == 0)) {
@@ -79,7 +89,7 @@ void itcm_01ffc1a8_usa_variable_lifetimes(void **arg0, s32 arg1) {
                         M2C_FIELD(temp_r8, s32 *, 0xB0) = (s32) (temp_r7 - 1);
                     }
                 } else {
-                    M2C_FIELD(temp_r8, s32 *, 0xB0) = SECOND_REG(target_020b4174_pair(target_020b4174(temp_r0_2, temp_r1_2), temp_r7));
+                    M2C_FIELD(temp_r8, s32 *, 0xB0) = SECOND_REG(target_020b4174_pair(RuntimeU32Div(temp_r0_2, temp_r1_2), temp_r7));
                 }
                 M2C_FIELD(temp_r8, s32 *, 0xB4) = (s32) (M2C_FIELD(temp_r8, s32 *, 0xB4) + arg1);
             }

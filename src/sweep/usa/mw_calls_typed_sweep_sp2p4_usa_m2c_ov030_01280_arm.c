@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopyAsm target_020956d8
+#define WirelessStartWithCallback target_0209f018
+#define SendWmCommand2 target_0209f050
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,15 +23,15 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_020956d8();
+ MemCopyAsm();
  target_0209e85c();
  target_020a6238();
  target_02214570();
  target_0223d040();
 extern void *target_022557a4;
 extern void *target_022557a8;
-s32 target_0209f018();
-s32 target_0209f050();
+s32 WirelessStartWithCallback();
+s32 SendWmCommand2();
 s32 target_0209f354();
 void * target_022438b4();
 void target_0223c348();
@@ -42,7 +47,7 @@ s32 ov030_0223c250_usa_m2c_sweep_sp2p4_natural(void) {
     M2C_FIELD(target_022557a4, s8 *, 0x1E5C) = 1;
     target_0209e85c(target_022557a4 + 0x168C);
     if (M2C_FIELD(target_022557a4, u16 *, 0x168C) != 2) {
-        if (target_0209f018(target_0223c348) != 2) {
+        if (WirelessStartWithCallback(target_0223c348) != 2) {
             return 0;
         }
         do {
@@ -51,7 +56,7 @@ s32 ov030_0223c250_usa_m2c_sweep_sp2p4_natural(void) {
         goto block_5;
     }
 block_5:
-    if (target_0209f050(target_0223c348) != 2) {
+    if (SendWmCommand2(target_0223c348) != 2) {
         return 0;
     }
     return 1;
@@ -87,6 +92,6 @@ void ov030_0223c854_usa_m2c_sweep_sp2p4_natural(M2C_UNK arg0) {
 }
 
 void ov030_0223c874_usa_m2c_sweep_sp2p4_natural(s32 arg0) {
-    target_020956d8(target_022557a8 + 0x440, arg0, 0x20);
+    MemCopyAsm(target_022557a8 + 0x440, arg0, 0x20);
 }
 

@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenTransferPanelModeZero ov005_021f1474_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define OpenTransferPanelModeOne ov005_021f14b0_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define UpdateTransferButton12Enabled target_021f1550
+#define SetTransferDialogTextForRecords target_021f15f4
+#define RefreshTransferPanelEntrySprites target_02201b00
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,21 +45,21 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_02205238;
-void target_021f1550();
-void target_021f15f4();
-void target_02201b00();
+void UpdateTransferButton12Enabled();
+void SetTransferDialogTextForRecords();
+void RefreshTransferPanelEntrySprites();
 
-void ov005_021f1474_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0, s32 arg1) {
+void OpenTransferPanelModeZero(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x25F0) = 0;
-    target_02201b00(arg0, (void *) arg1, M2C_FIELD(&target_02205238, const Copy2 *, 0x0));
-    target_021f15f4(arg0);
-    target_021f1550(arg0, 0);
+    RefreshTransferPanelEntrySprites(arg0, (void *) arg1, M2C_FIELD(&target_02205238, const Copy2 *, 0x0));
+    SetTransferDialogTextForRecords(arg0);
+    UpdateTransferButton12Enabled(arg0, 0);
 }
 
-void ov005_021f14b0_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0, s32 arg1) {
+void OpenTransferPanelModeOne(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x25F0) = 1;
-    target_02201b00(arg0, (void *) arg1, M2C_FIELD(&target_02205238, const Copy2 *, 0x0));
-    target_021f15f4(arg0);
-    target_021f1550(arg0, 0);
+    RefreshTransferPanelEntrySprites(arg0, (void *) arg1, M2C_FIELD(&target_02205238, const Copy2 *, 0x0));
+    SetTransferDialogTextForRecords(arg0);
+    UpdateTransferButton12Enabled(arg0, 0);
 }
 

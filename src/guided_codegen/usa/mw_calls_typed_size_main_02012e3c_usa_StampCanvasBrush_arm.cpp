@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StampCanvasBrush main_02012e3c_usa_StampCanvasBrush
+#define SetCanvasPixel target_01ff89bc
+/* NAMES END */
 typedef unsigned char u8;
 struct Brush {
   u8 *mask;
@@ -9,9 +13,9 @@ struct Canvas {
   unsigned x, other, y, more;
   Brush *brush;
 };
-extern "C" void target_01ff89bc(Canvas *, int, int, int);
+extern "C" void SetCanvasPixel(Canvas *, int, int, int);
 
-extern "C" void main_02012e3c_usa_StampCanvasBrush(Canvas *c, int x, int y,
+extern "C" void StampCanvasBrush(Canvas *c, int x, int y,
                                                    int color) {
   if (!c->brush)
     return;
@@ -24,7 +28,7 @@ extern "C" void main_02012e3c_usa_StampCanvasBrush(Canvas *c, int x, int y,
         continue;
       u8 *pixels = p->pixels;
       if (!pixels) {
-        target_01ff89bc(c, x + i, y + j, color);
+        SetCanvasPixel(c, x + i, y + j, color);
         continue;
       }
       int cy = y + j;
@@ -35,6 +39,6 @@ extern "C" void main_02012e3c_usa_StampCanvasBrush(Canvas *c, int x, int y,
       unsigned row = (cy + c->y) % p->height;
       int ink = (pixels + col)[w * row];
       if (ink)
-        target_01ff89bc(c, cx, cy, ink);
+        SetCanvasPixel(c, cx, cy, ink);
     }
 }

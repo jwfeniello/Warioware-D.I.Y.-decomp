@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CommitMusicSetting10C ov018_021e7528_usa_ghidra_infer
+#define SetPromptTextImmediate target_02039814
+#define GetMessageString target_0200c3cc
+#define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
+#define ConfigureScoreTouchRegion target_021ea214
+#define SetMusicSettingSpriteFrame10C target_021eaeac
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,17 +64,17 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_02039814();
-extern u8 * target_0200c3cc();
+extern s32 SetPromptTextImmediate();
+extern u8 * GetMessageString();
 extern u8 target_021a2760[];
 extern u8 target_021a2bac[];
 extern u8 target_021a2c48[];
 extern u8 target_021a2c50[];
-extern void target_021e6f48();
-extern void target_021ea214();
-extern void target_021eaeac();
+extern void SetSoundEditorPanelFlags_021e6f48();
+extern void ConfigureScoreTouchRegion();
+extern void SetMusicSettingSpriteFrame10C();
 
-void ov018_021e7528_usa_ghidra_infer(void *param_1)
+void CommitMusicSetting10C(void *param_1)
 
 {
   int iVar1;
@@ -78,11 +86,11 @@ void ov018_021e7528_usa_ghidra_infer(void *param_1)
   iVar3 = (*(s32 *)target_021a2bac) * 0x114 + (*(s32 *)target_021a2c50);
   iVar2 = iVar3 + (*(s32 *)target_021a2c48);
   *(char *)(iVar2 + 0x10c) = (char)*(undefined4 *)((int)param_1 + 0x2b76c);
-  target_021ea214((int)param_1,iVar2,iVar1,iVar3);
-  target_021eaeac(param_1,0);
-  arg1 = target_0200c3cc(((u32)target_021a2760),0x130006);
-  target_02039814((int)param_1,arg1);
-  target_021e6f48((int)param_1,0);
+  ConfigureScoreTouchRegion((int)param_1,iVar2,iVar1,iVar3);
+  SetMusicSettingSpriteFrame10C(param_1,0);
+  arg1 = GetMessageString(((u32)target_021a2760),0x130006);
+  SetPromptTextImmediate((int)param_1,arg1);
+  SetSoundEditorPanelFlags_021e6f48((int)param_1,0);
   return;
 }
 

@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DestructMicrogameScene_021e846c ov025_021e846c_usa_ghidra
+#define DestructImageBufferC target_02008c44
+#define DestructWidget_02012898 target_02012898
+#define DestroyArray target_020b6020
+#define FreeHeapLocked target_0200274c
+#define DestroySoundHandle target_02005b70
+#define DestructMicrogameRuntimeSceneBase target_021deef0
+#define DestructImageBuffer target_01ff81fc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,91 +66,91 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern s32 target_02005b70();
-extern s32 target_02012898();
-extern s32 target_021deef0();
+extern s32 DestroySoundHandle();
+extern s32 DestructWidget_02012898();
+extern s32 DestructMicrogameRuntimeSceneBase();
 extern u8 target_021efe54[];
 extern u8 target_021f0504[];
 extern u8 target_021f0564[];
 extern u8 target_021f0664[];
-extern void * target_01ff81fc();
-extern void * target_02008c44();
-extern void target_0200274c();
-extern void target_020b6020();
+extern void * DestructImageBuffer();
+extern void * DestructImageBufferC();
+extern void FreeHeapLocked();
+extern void DestroyArray();
 
-undefined * ov025_021e846c_usa_ghidra(undefined *arg0)
+undefined * DestructMicrogameScene_021e846c(undefined *arg0)
 
 {
   *(undefined4 *)arg0 = ((u32)target_021f0504);
   *(undefined4 *)(arg0 + 0x44ffc) = ((u32)target_021f0664);
   *(undefined4 *)(arg0 + 0x38) = ((u32)target_021f0564);
   if (*(int *)(arg0 + 0x422ec) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x422ec));
+    FreeHeapLocked(*(int *)(arg0 + 0x422ec));
     *(undefined4 *)(arg0 + 0x422ec) = 0;
   }
   if (*(int *)(arg0 + 0x422f0) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x422f0));
+    FreeHeapLocked(*(int *)(arg0 + 0x422f0));
     *(undefined4 *)(arg0 + 0x422f0) = 0;
   }
   if (*(int *)(arg0 + 0x422fc) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x422fc));
+    FreeHeapLocked(*(int *)(arg0 + 0x422fc));
     *(undefined4 *)(arg0 + 0x422fc) = 0;
   }
   if (*(int *)(arg0 + 0x42300) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x42300));
+    FreeHeapLocked(*(int *)(arg0 + 0x42300));
     *(undefined4 *)(arg0 + 0x42300) = 0;
   }
   if (*(int *)(arg0 + 0x4230c) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x4230c));
+    FreeHeapLocked(*(int *)(arg0 + 0x4230c));
     *(undefined4 *)(arg0 + 0x4230c) = 0;
   }
   if (*(int *)(arg0 + 0x42310) != 0) {
-    target_0200274c(*(int *)(arg0 + 0x42310));
+    FreeHeapLocked(*(int *)(arg0 + 0x42310));
     *(undefined4 *)(arg0 + 0x42310) = 0;
   }
-  target_02005b70((int)(arg0 + 0x44ff0));
-  target_020b6020((int)(arg0 + 0x442ec),9,0x170,target_02012898);
-  target_020b6020((int)(arg0 + 0x43e9c),3,0x170,target_02012898);
-  target_02012898((int)(arg0 + 0x43d2c));
-  target_02012898((int)(arg0 + 0x43bbc));
-  target_02012898((int)(arg0 + 0x43a4c));
-  target_02012898((int)(arg0 + 0x438dc));
-  target_02012898((int)(arg0 + 0x4376c));
-  target_02012898((int)(arg0 + 0x435fc));
-  target_02012898((int)(arg0 + 0x4348c));
-  target_02012898((int)(arg0 + 0x4331c));
-  target_02012898((int)(arg0 + 0x431ac));
-  target_02012898((int)(arg0 + 0x4303c));
-  target_02012898((int)(arg0 + 0x42ecc));
-  target_02012898((int)(arg0 + 0x42d5c));
-  target_020b6020((int)(arg0 + 0x4290c),3,0x170,target_02012898);
-  target_02008c44(arg0 + 0x428f8);
-  target_02008c44(arg0 + 0x428e4);
-  target_02008c44(arg0 + 0x428d0);
-  target_02008c44(arg0 + 0x428bc);
-  target_02008c44(arg0 + 0x428a8);
-  target_02008c44(arg0 + 0x42894);
-  target_02008c44(arg0 + 0x42880);
-  target_02008c44(arg0 + 0x4286c);
-  target_02008c44(arg0 + 0x42858);
-  target_02008c44(arg0 + 0x42844);
-  target_02008c44(arg0 + 0x42830);
-  target_02008c44(arg0 + 0x4281c);
-  target_02008c44(arg0 + 0x42808);
-  target_02008c44(arg0 + 0x427f4);
-  target_02008c44(arg0 + 0x427e0);
-  target_02008c44(arg0 + 0x427cc);
-  target_02008c44(arg0 + 0x427b8);
-  target_02008c44(arg0 + 0x427a4);
-  target_020b6020((int)(arg0 + 0x4272c),6,0x14,target_02008c44);
-  target_020b6020((int)(arg0 + 0x42664),10,0x14,target_02008c44);
-  target_020b6020((int)(arg0 + 0x4259c),10,0x14,target_02008c44);
-  target_020b6020((int)(arg0 + 0x424d4),10,0x14,target_02008c44);
-  target_020b6020((int)(arg0 + 0x4240c),10,0x14,target_02008c44);
-  target_020b6020((int)(arg0 + 0x423a8),5,0x14,target_02008c44);
-  target_020b6020((int)(arg0 + 0x42344),5,0x14,target_02008c44);
-  target_01ff81fc(arg0 + 0x4231c);
-  target_021deef0(arg0,((u32)target_021efe54));
+  DestroySoundHandle((int)(arg0 + 0x44ff0));
+  DestroyArray((int)(arg0 + 0x442ec),9,0x170,DestructWidget_02012898);
+  DestroyArray((int)(arg0 + 0x43e9c),3,0x170,DestructWidget_02012898);
+  DestructWidget_02012898((int)(arg0 + 0x43d2c));
+  DestructWidget_02012898((int)(arg0 + 0x43bbc));
+  DestructWidget_02012898((int)(arg0 + 0x43a4c));
+  DestructWidget_02012898((int)(arg0 + 0x438dc));
+  DestructWidget_02012898((int)(arg0 + 0x4376c));
+  DestructWidget_02012898((int)(arg0 + 0x435fc));
+  DestructWidget_02012898((int)(arg0 + 0x4348c));
+  DestructWidget_02012898((int)(arg0 + 0x4331c));
+  DestructWidget_02012898((int)(arg0 + 0x431ac));
+  DestructWidget_02012898((int)(arg0 + 0x4303c));
+  DestructWidget_02012898((int)(arg0 + 0x42ecc));
+  DestructWidget_02012898((int)(arg0 + 0x42d5c));
+  DestroyArray((int)(arg0 + 0x4290c),3,0x170,DestructWidget_02012898);
+  DestructImageBufferC(arg0 + 0x428f8);
+  DestructImageBufferC(arg0 + 0x428e4);
+  DestructImageBufferC(arg0 + 0x428d0);
+  DestructImageBufferC(arg0 + 0x428bc);
+  DestructImageBufferC(arg0 + 0x428a8);
+  DestructImageBufferC(arg0 + 0x42894);
+  DestructImageBufferC(arg0 + 0x42880);
+  DestructImageBufferC(arg0 + 0x4286c);
+  DestructImageBufferC(arg0 + 0x42858);
+  DestructImageBufferC(arg0 + 0x42844);
+  DestructImageBufferC(arg0 + 0x42830);
+  DestructImageBufferC(arg0 + 0x4281c);
+  DestructImageBufferC(arg0 + 0x42808);
+  DestructImageBufferC(arg0 + 0x427f4);
+  DestructImageBufferC(arg0 + 0x427e0);
+  DestructImageBufferC(arg0 + 0x427cc);
+  DestructImageBufferC(arg0 + 0x427b8);
+  DestructImageBufferC(arg0 + 0x427a4);
+  DestroyArray((int)(arg0 + 0x4272c),6,0x14,DestructImageBufferC);
+  DestroyArray((int)(arg0 + 0x42664),10,0x14,DestructImageBufferC);
+  DestroyArray((int)(arg0 + 0x4259c),10,0x14,DestructImageBufferC);
+  DestroyArray((int)(arg0 + 0x424d4),10,0x14,DestructImageBufferC);
+  DestroyArray((int)(arg0 + 0x4240c),10,0x14,DestructImageBufferC);
+  DestroyArray((int)(arg0 + 0x423a8),5,0x14,DestructImageBufferC);
+  DestroyArray((int)(arg0 + 0x42344),5,0x14,DestructImageBufferC);
+  DestructImageBuffer(arg0 + 0x4231c);
+  DestructMicrogameRuntimeSceneBase(arg0,((u32)target_021efe54));
   return arg0;
 }
 

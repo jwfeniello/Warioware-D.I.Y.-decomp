@@ -1,13 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ScrollGraphicsEditorCursor ov017_021ee58c_usa_ScrollGraphicsEditorCursor
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021cad24[];
 extern int target_021a2bcc, target_021a2c94;
 extern MemberCallbackRecord target_020bfc00;
-void target_0200ea20(u8 *, int);
+void SetControlVisibility(u8 *, int);
 }
 
-extern "C" void ov017_021ee58c_usa_ScrollGraphicsEditorCursor(u8 *s) {
+extern "C" void ScrollGraphicsEditorCursor(u8 *s) {
   if (s[0x1cd9c]) {
     (*(short *)(s + 0x1cc58)) = 0;
     (*(short *)(s + 0x1cc5a)) = 0;
@@ -45,6 +49,6 @@ extern "C" void ov017_021ee58c_usa_ScrollGraphicsEditorCursor(u8 *s) {
       -96)
     return;
   *(MemberCallbackRecord *)(s + 0x1cc7c) = target_020bfc00;
-  target_0200ea20(s + 0x1cab0, 0);
-  target_0200ea20(s + 0x1cc20, 0);
+  SetControlVisibility(s + 0x1cab0, 0);
+  SetControlVisibility(s + 0x1cc20, 0);
 }

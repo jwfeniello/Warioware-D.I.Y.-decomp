@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ComputeMessageScrollPosition main_02045c58_usa_m2c_records_sweep_sp2p4_natural_s
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +32,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02045c58_arg0 {
+struct Data_ComputeMessageScrollPosition_arg0 {
     u8 padding_0[5106];
     u8 field_13f2;
     u8 padding_13f3[2];
@@ -41,7 +44,7 @@ struct Data_func_02045c58_arg0 {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 
-void main_02045c58_usa_m2c_records_sweep_sp2p4_natural_s(struct Data_func_02045c58_arg0 *arg0) {
+void ComputeMessageScrollPosition(struct Data_ComputeMessageScrollPosition_arg0 *arg0) {
     arg0->field_13fa = 2;
     if (arg0->field_13f5 != 0) {
         arg0->field_13fa += (0x18 - arg0->field_13f2) * 8;

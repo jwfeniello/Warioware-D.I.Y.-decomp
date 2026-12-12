@@ -1,4 +1,28 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowSoundEditorPromptWindow ov018_021e4f90_usa_graphics_arguments
+#define GetMessageString target_0200c3cc_a4
+#define SetControlVisibility target_0200ea20
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ConfigurePromptPositions_02038a28 target_02038a28
+#define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
+#define StopPlaybackAndShowControl target_021e7670
+#define DrawPromptWindowFrame target_021ea640
+#define IsAnimationFinished target_02047940
+#define _s32_div_f target_020b3f68
+#define DynamicCast target_020b6384
+#define ToggleSoundSubPanel target_021e68f0
+#define SetMasterVolume target_0200620c
+#define CopyTilemapRectangle target_0200906c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetEntryAnimation target_02011960
+#define StartSoundStreamIfInactive target_020183a4
+#define InitTempoTiming target_020346e8
+#define AnimatePromptTextFromTable target_02037cf8
+#define CopyTrackSettingsFromEditor target_021e973c
+#define PlaySoundEditorOpenCloseSound target_021e9834
+#define UpdatePlayheadSprites target_021eb160
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -48,29 +72,29 @@ extern s32 target_020c0b60;
 extern s32 target_021a2760;
 extern s32 target_021a2c24;
 extern s32 target_021a2c40;
-s32 target_02047940();
-s32 target_020b3f68();
-s32 target_020b6384();
-s8 *  target_0200c3cc_a4(M2C_UNK *, s32, s32, s32);
-void * target_021e68f0();
-void target_0200620c();
-void target_0200906c();
-void target_0200aa2c();
-void target_0200ea20();
-void target_02011960();
-void target_020183a4();
-void target_020346e8();
-void target_02037bd4();
-void target_02037cf8();
-void target_02038a28();
-void target_021e6f48();
-void target_021e7670();
-void target_021e973c();
-void target_021e9834();
-void target_021ea640();
-void target_021eb160();
+s32 IsAnimationFinished();
+s32 _s32_div_f();
+s32 DynamicCast();
+s8 *  GetMessageString(M2C_UNK *, s32, s32, s32);
+void * ToggleSoundSubPanel();
+void SetMasterVolume();
+void CopyTilemapRectangle();
+void SetSpriteAnimationIndex();
+void SetControlVisibility();
+void SetEntryAnimation();
+void StartSoundStreamIfInactive();
+void InitTempoTiming();
+void ActivateButtonAndPlaySound();
+void AnimatePromptTextFromTable();
+void ConfigurePromptPositions_02038a28();
+void SetSoundEditorPanelFlags_021e6f48();
+void StopPlaybackAndShowControl();
+void CopyTrackSettingsFromEditor();
+void PlaySoundEditorOpenCloseSound();
+void DrawPromptWindowFrame();
+void UpdatePlayheadSprites();
 
-void ov018_021e4f90_usa_graphics_arguments(void *arg0, void *arg1) {
+void ShowSoundEditorPromptWindow(void *arg0, void *arg1) {
     Copy2 local_20_2;
     Copy2 local_18_2;
     s32 outgoing_14;
@@ -87,11 +111,11 @@ void ov018_021e4f90_usa_graphics_arguments(void *arg0, void *arg1) {
     s8 *temp_r2_2;
 
     outgoing_0 = 0;
-    target_02037bd4(arg0, arg1, M2C_FIELD(arg0, u8 *, 0x2B778), 1, outgoing_0);
+    ActivateButtonAndPlaySound(arg0, arg1, M2C_FIELD(arg0, u8 *, 0x2B778), 1, outgoing_0);
     M2C_FIELD(arg0, Copy2 *, 0x94) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     if (M2C_FIELD(arg0, u8 *, 0x2B778) == 0) {
         if (target_021a2c24 == 1) {
-            target_021e7670(arg0);
+            StopPlaybackAndShowControl(arg0);
             return;
         }
         (*(s32 *)&local_18_2.word[0]) = M2C_FIELD(&target_02207820, s32 *, 0x370);
@@ -99,18 +123,18 @@ void ov018_021e4f90_usa_graphics_arguments(void *arg0, void *arg1) {
         (*(s32 *)&local_20_2.word[0]) = M2C_FIELD(&target_02207820, s32 *, 0x1B0);
         temp_r2 = M2C_FIELD(&target_02207820, s32 *, 0x1B4) - 0x70;
         (*(s32 *)&local_20_2.word[1]) = temp_r2;
-        temp_r2_2 = target_0200c3cc_a4(&target_021a2760, 0x120008, temp_r2, M2C_FIELD(&target_02207820, s32 *, 0x1B0));
+        temp_r2_2 = GetMessageString(&target_021a2760, 0x120008, temp_r2, M2C_FIELD(&target_02207820, s32 *, 0x1B0));
         outgoing_0 = (*(s32 *)&local_20_2.word[0]);
         outgoing_4 = (*(s32 *)&local_20_2.word[1]);
         outgoing_8 = (*(s32 *)&local_18_2.word[0]);
         outgoing_c = (*(s32 *)&local_18_2.word[1]);
         outgoing_10 = M2C_FIELD(&target_020bfc00, s32 *, 0);
         outgoing_14 = M2C_FIELD(&target_020bfc00, s32 *, 4);
-        target_02038a28(arg0, arg0 + 0x24FC, (s32) temp_r2_2, 0x300, local_20_2, local_18_2, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+        ConfigurePromptPositions_02038a28(arg0, arg0 + 0x24FC, (s32) temp_r2_2, 0x300, local_20_2, local_18_2, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
         if (M2C_FIELD(arg0, s16 *, 0x26C2) != 3) {
-            target_021ea640(arg0);
+            DrawPromptWindowFrame(arg0);
         }
-        target_021e6f48(arg0, 1);
-        target_0200ea20(arg0 + 0x4924, 0);
+        SetSoundEditorPanelFlags_021e6f48(arg0, 1);
+        SetControlVisibility(arg0 + 0x4924, 0);
     }
 }

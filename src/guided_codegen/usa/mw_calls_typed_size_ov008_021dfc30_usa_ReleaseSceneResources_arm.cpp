@@ -1,3 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReleaseSceneResources_021dfc30 ov008_021dfc30_usa_ReleaseSceneResources
+#define ReleaseTileBuffer target_02008dec
+#define ReleaseImageBuffer target_01ff8364
+#define FreeHeapLocked target_0200274c
+#define FreeResourceSlot target_0200c390
+#define DestroySceneWidgetResources target_02035ad4
+#define ReleaseWidgetBuffers target_0203b2e8
+/* NAMES END */
 typedef unsigned char u8;
 struct SceneWidget {
   virtual void slot0();
@@ -13,34 +22,34 @@ struct SceneWidget {
 };
 extern "C" {
 extern u8 target_021a2760[];
-void target_02035ad4(u8 *), target_01ff8364(u8 *), target_02008dec(u8 *),
-    target_0200274c(void *), target_0203b2e8(u8 *), target_0200c390(u8 *, int);
+void DestroySceneWidgetResources(u8 *), ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *),
+    FreeHeapLocked(void *), ReleaseWidgetBuffers(u8 *), FreeResourceSlot(u8 *, int);
 }
 
-extern "C" void ov008_021dfc30_usa_ReleaseSceneResources(u8 *scene) {
-  target_02035ad4(scene);
-  target_01ff8364(scene + 0x22528);
+extern "C" void ReleaseSceneResources_021dfc30(u8 *scene) {
+  DestroySceneWidgetResources(scene);
+  ReleaseImageBuffer(scene + 0x22528);
   for (int i = 0; i < 2; i++)
-    target_01ff8364(scene + 0x224d8 + i * 40);
+    ReleaseImageBuffer(scene + 0x224d8 + i * 40);
   for (int i = 0; i < 4; i++)
-    target_01ff8364(scene + 0x22550 + i * 40);
-  target_02008dec(scene + 0x225f0);
-  target_02008dec(scene + 0x22604);
-  target_02008dec(scene + 0x22618);
-  target_02008dec(scene + 0x2262c);
-  target_02008dec(scene + 0x22640);
+    ReleaseImageBuffer(scene + 0x22550 + i * 40);
+  ReleaseTileBuffer(scene + 0x225f0);
+  ReleaseTileBuffer(scene + 0x22604);
+  ReleaseTileBuffer(scene + 0x22618);
+  ReleaseTileBuffer(scene + 0x2262c);
+  ReleaseTileBuffer(scene + 0x22640);
   ((SceneWidget *)(scene + 0x38))->release();
   if (*(void **)(scene + 0x224c8)) {
-    target_0200274c(*(void **)(scene + 0x224c8));
+    FreeHeapLocked(*(void **)(scene + 0x224c8));
     *(void **)(scene + 0x224c8) = 0;
   }
   if (*(void **)(scene + 0x224cc)) {
-    target_0200274c(*(void **)(scene + 0x224cc));
+    FreeHeapLocked(*(void **)(scene + 0x224cc));
     *(void **)(scene + 0x224cc) = 0;
   }
-  target_0203b2e8(scene + 0x2fb50);
+  ReleaseWidgetBuffers(scene + 0x2fb50);
   for (int i = 0; i < 4; i++)
-    target_01ff8364(scene + 0x22550 + i * 40);
-  target_0200c390(target_021a2760, 3);
-  target_0200c390(target_021a2760, 4);
+    ReleaseImageBuffer(scene + 0x22550 + i * 40);
+  FreeResourceSlot(target_021a2760, 3);
+  FreeResourceSlot(target_021a2760, 4);
 }

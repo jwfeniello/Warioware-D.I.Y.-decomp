@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructMicrogameRuntime_01ff9bc0 itcm_01ff9bc0_usa_m2c_sweep_sp2p4_byte_s
+#define ConstructMicrogameRandom target_01ff8000
+#define ConstructFadeState target_020346c0
+#define ConstructArrayElements target_020b5f70
+#define ResetMicrogameObject target_01ff90cc
+#define DoNothing_01ff90e0 target_01ff90e0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,19 +26,19 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_01ff8000();
- target_020346c0();
- target_020b5f70();
-extern M2C_UNK target_01ff90cc;
-extern M2C_UNK target_01ff90e0;
+ ConstructMicrogameRandom();
+ ConstructFadeState();
+ ConstructArrayElements();
+extern M2C_UNK ResetMicrogameObject;
+extern M2C_UNK DoNothing_01ff90e0;
 
-void * itcm_01ff9bc0_usa_m2c_sweep_sp2p4_byte_s(void *arg0) {
+void * ConstructMicrogameRuntime_01ff9bc0(void *arg0) {
     s32 var_r2;
     void *temp_r0;
 
-    target_020346c0(((void *)arg0) + 8);
-    target_020b5f70(((void *)arg0) + 0x50, 0xF, 0x2A14, &target_01ff90cc, &target_01ff90e0);
-    target_01ff8000(((void *)arg0) + 0x2779C, 0);
+    ConstructFadeState(((void *)arg0) + 8);
+    ConstructArrayElements(((void *)arg0) + 0x50, 0xF, 0x2A14, &ResetMicrogameObject, &DoNothing_01ff90e0);
+    ConstructMicrogameRandom(((void *)arg0) + 0x2779C, 0);
     var_r2 = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;

@@ -1,7 +1,12 @@
-﻿typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
+﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetMenuDisplayStateAndZoom ov002_021e66e0_usa_Function
+#define ApplyDisplaySettings target_02003e9c
+#define StartMenuZoom target_021eb2c8
+/* NAMES END */
+typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 extern "C" {
-void target_02003e9c(void *);
-void target_021eb2c8(void *, int, u32, int);
+void ApplyDisplaySettings(void *);
+void StartMenuZoom(void *, int, u32, int);
 struct Global020c94f4 {
     u32 pad000[1];
     u32 f004;
@@ -56,7 +61,7 @@ struct Global020c94f4 {
 extern Global020c94f4 target_020c94f4;
 }
 
-extern "C" void ov002_021e66e0_usa_Function(void *self, int state, int a, int b)
+extern "C" void SetMenuDisplayStateAndZoom(void *self, int state, int a, int b)
 {
     Global020c94f4 *g = &target_020c94f4;
     if (a) {
@@ -93,7 +98,7 @@ extern "C" void ov002_021e66e0_usa_Function(void *self, int state, int a, int b)
             g->f004 = 2; g->f010 = (g->f010 & ~1) | 0xc; g->f06c = 2; g->f070 = 1; g->f048 = 5; g->f060 = 3;
             g->f08c = 0; g->f090 = 0; g->f0ac = 0; g->f0b0 = 0; g->f0c4 = 0; g->f0c8 = 0; g->f0cc = 0; g->f0d0 = 0;
             u32 v = *(u32 *)((u8 *)self + 0x2dc7c);
-            if (v != 0x1000) target_021eb2c8(self, 0x1000, v, state);
+            if (v != 0x1000) StartMenuZoom(self, 0x1000, v, state);
             break;
         }
         case 4:
@@ -111,7 +116,7 @@ extern "C" void ov002_021e66e0_usa_Function(void *self, int state, int a, int b)
             break;
         }
     }
-    target_02003e9c(g);
+    ApplyDisplaySettings(g);
 }
 
 

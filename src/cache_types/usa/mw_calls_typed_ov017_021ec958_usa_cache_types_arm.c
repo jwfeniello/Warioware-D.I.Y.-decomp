@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetGraphicsEditorControlsFlag ov017_021ec958_usa_cache_types
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +32,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-void ov017_021ec958_usa_cache_types(void * arg0, unsigned int arg1) {
+void SetGraphicsEditorControlsFlag(void * arg0, unsigned int arg1) {
     *(u8 *)((((u32)arg0) + 0x2bac)) = (((*(u8 *)((((u32)arg0) + 0x2bac))) & ~ 0x80u) | ((arg1 << 0x1fu) >> 0x18u));
     *(u8 *)((((u32)arg0) + 0x3b1c)) = (((*(u8 *)((((u32)arg0) + 0x3b1c))) & ~ 0x80u) | ((arg1 << 0x1fu) >> 0x18u));
     *(u8 *)((((u32)arg0) + 0x4918)) = (((*(u8 *)((((u32)arg0) + 0x4918))) & ~ 0x80u) | ((arg1 << 0x1fu) >> 0x18u));

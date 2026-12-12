@@ -1,39 +1,76 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PositionEditorList ov019_02203818_usa_PositionEditorList
+#define SetControlVisibility target_0200ea20
+#define CountActiveRuleEntries_0202dde8 target_0202dde8
+#define IsObjectRuleSlotUsed target_02030a34
+#define LoadEditorRowTilesNext target_021f7370
+#define ClampInt_021e93b8 target_021e93b8
+#define LoadEditorPanelTiles_Surface25C8 target_021f69e8
+#define LoadEditorListTilemap_021f7bf8 target_021f7bf8
+#define SetEditorListControlsVisibility target_02034430
+#define PositionEditorPanel_02204164 target_02204164
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_021e389c target_021e389c
+#define ReadSignedRuleBits target_0202d6f8
+#define GetAbsoluteX target_0200eed4
+#define IsSceneEnabled target_02039dbc
+#define SetEditorInputMode1 target_022043bc
+#define MoveControlToControl target_0200ef78
+#define ShowSlidingEditorControl_02203498 target_02203498
+#define ShowEditorCursorWidget target_02203568
+#define SetAnimationActive target_0200ee2c
+#define SeekControlAnimationToEnd target_0200e360
+#define LoadEditorBackgrounds target_021f168c
+#define ApplySpriteIfEnabled target_02005b84
+#define DrawMenuRowMessages_021f6a54 target_021f6a54
+#define LoadEditorToolbarTilesTop target_021f72fc
+#define LoadEditorModePanelTilemapA target_021f7d38
+#define RefreshObjectSlotEditButtons target_021fab54
+#define RefreshObjectAnimationSlotPreviews target_021f8e24
+#define ShowSlidingEditorControl_022032e4 target_022032e4
+#define RefreshEditorRangeControls target_021fb614
+#define DrawEditorPromptBackground target_02038ca0
+#define ResetEditorPanelControlVisibility target_021fc9c0
+#define LoadEditorFrameTilemap target_021f80b0
+#define GetMessageString target_0200c3cc
+#define SetEditorControlByIndex target_02206510
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 *target_021cb850;
-int target_0202d690(u8 *, int, int), target_021e389c(int, int, int),
-    target_0202d6f8(u8 *, int, int), target_0200eed4(u8 *),
-    target_02030a34(u8 *, int, int), target_02039dbc();
-void target_022043bc(u8 *), target_0200ea20(u8 *, int),
-    target_0200ef78(u8 *, u8 *), target_02203498(u8 *, u8 *, int, int),
-    target_02203568(u8 *), target_0200ee2c(u8 *, int), target_0200e360(u8 *),
-    target_021f168c(u8 *, int), target_02005b84(u8 *, int),
-    target_021f6a54(u8 *), target_021f72fc(u8 *), target_021f7370(u8 *),
-    target_021f7d38(u8 *), target_021fab54(u8 *), target_021f8e24(u8 *);
+int ReadRuleBits(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
+    ReadSignedRuleBits(u8 *, int, int), GetAbsoluteX(u8 *),
+    IsObjectRuleSlotUsed(u8 *, int, int), IsSceneEnabled();
+void SetEditorInputMode1(u8 *), SetControlVisibility(u8 *, int),
+    MoveControlToControl(u8 *, u8 *), ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int),
+    ShowEditorCursorWidget(u8 *), SetAnimationActive(u8 *, int), SeekControlAnimationToEnd(u8 *),
+    LoadEditorBackgrounds(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
+    DrawMenuRowMessages_021f6a54(u8 *), LoadEditorToolbarTilesTop(u8 *), LoadEditorRowTilesNext(u8 *),
+    LoadEditorModePanelTilemapA(u8 *), RefreshObjectSlotEditButtons(u8 *), RefreshObjectAnimationSlotPreviews(u8 *);
 }
 struct Flags {
   unsigned char low : 7, active : 1;
 };
 extern "C" {
 extern u8 target_021cad24[], target_021a2760[];
-void target_022032e4(u8 *, u8 *, int, int), target_021fb614(u8 *),
-    target_02203818(u8 *), target_02038ca0(u8 *, u8 *, int),
-    target_021fc9c0(u8 *), target_021f80b0(u8 *);
-int target_0200c3cc(u8 *, int), target_02206510(u8 *, int, int, int);
+void ShowSlidingEditorControl_022032e4(u8 *, u8 *, int, int), RefreshEditorRangeControls(u8 *),
+    target_02203818(u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
+    ResetEditorPanelControlVisibility(u8 *), LoadEditorFrameTilemap(u8 *);
+int GetMessageString(u8 *, int), SetEditorControlByIndex(u8 *, int, int, int);
 }
 #include "src/guided_codegen/usa/member_callback.h"
 extern "C" {
 extern MemberCallbackRecord target_0220b5e0[], target_020bfc00;
-void target_021f1b0c(u8 *, int, int, int), target_021e93b8(int *, int, int),
-    target_021f69e8(u8 *, int, int, int, int), target_021f7bf8(u8 *),
-    target_02034430(u8 *, int), target_02204164(u8 *, MemberCallbackRecord);
-int target_0202dde8(u8 *);
+void target_021f1b0c(u8 *, int, int, int), ClampInt_021e93b8(int *, int, int),
+    LoadEditorPanelTiles_Surface25C8(u8 *, int, int, int, int), LoadEditorListTilemap_021f7bf8(u8 *),
+    SetEditorListControlsVisibility(u8 *, int), PositionEditorPanel_02204164(u8 *, MemberCallbackRecord);
+int CountActiveRuleEntries_0202dde8(u8 *);
 }
 
-extern "C" void ov019_02203818_usa_PositionEditorList(u8 *s) {
-  target_021f7370(s);
+extern "C" void PositionEditorList(u8 *s) {
+  LoadEditorRowTilesNext(s);
   if (*(int *)(s + 0x2b730) == 1 &&
-      !target_02030a34(*(u8 **)(target_021cad24 + 0xb2c), *(int *)(s + 0x2b768),
+      !IsObjectRuleSlotUsed(*(u8 **)(target_021cad24 + 0xb2c), *(int *)(s + 0x2b768),
                        *(int *)(s + 0x2b76c)))
     return;
   target_021f1b0c(s, *(int *)(s + 0x2b730) == 1 ? 11 : 18, 21, 0);
@@ -41,26 +78,26 @@ extern "C" void ov019_02203818_usa_PositionEditorList(u8 *s) {
   if (*(int *)(s + 0x2b730) != 1) {
     if (s[0x2b7f3])
       row = *(int *)(s + 0x2b7e8) * 3 - 9;
-    else if (!target_0202dde8(s + 0x2b770))
+    else if (!CountActiveRuleEntries_0202dde8(s + 0x2b770))
       row = *(int *)(s + 0x2b7ec) * 3 - 9;
     else
-      row = (*(int *)(s + 0x2b7ec) + target_0202dde8(s + 0x2b770)) * 3 - 4;
-    target_021e93b8(&row, 0, *(int *)(s + 0x2b860) - 18);
+      row = (*(int *)(s + 0x2b7ec) + CountActiveRuleEntries_0202dde8(s + 0x2b770)) * 3 - 4;
+    ClampInt_021e93b8(&row, 0, *(int *)(s + 0x2b860) - 18);
   }
   *(short *)(s + 0x1182a) = -row * 8;
   *(short *)(s + 0x11a72) = -row * 8;
-  target_021f69e8(s, 39, 1, row, 18);
-  target_021f7bf8(s);
-  target_02034430(s + 0x5ed08, 0);
-  target_0200ea20(s + 62320, 0);
-  target_0200ea20(s + 63464, 0);
-  target_0200ea20(s + 65064, 0);
-  target_0200ea20(s + 69608, 0);
-  target_0200ea20(s + 71664, 1);
+  LoadEditorPanelTiles_Surface25C8(s, 39, 1, row, 18);
+  LoadEditorListTilemap_021f7bf8(s);
+  SetEditorListControlsVisibility(s + 0x5ed08, 0);
+  SetControlVisibility(s + 62320, 0);
+  SetControlVisibility(s + 63464, 0);
+  SetControlVisibility(s + 65064, 0);
+  SetControlVisibility(s + 69608, 0);
+  SetControlVisibility(s + 71664, 1);
   MemberCallbackRecord cb = target_0220b5e0[92];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)(s + 0xec5c) = cb;
-  target_02204164(s, target_020bfc00);
+  PositionEditorPanel_02204164(s, target_020bfc00);
   *(int *)(s + 0x119bc) = 1;
   *(int *)(s + 0x11c04) = 1;
 }

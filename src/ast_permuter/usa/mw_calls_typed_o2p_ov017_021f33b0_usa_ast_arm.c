@@ -1,4 +1,48 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawGraphicsEditorBrushPanel_021f33b0 ov017_021f33b0_usa_ast
+#define IsSceneModeInRange3To5 target_021e3080
+#define GetBrushSizeIndex target_021f5e64
+#define LoadTwoResources target_0200136c
+#define FillTilemapRange target_02008e20
+#define LoadScreenTilemap target_02009380
+#define CopyCanvasLayerBuffer target_02012c1c
+#define LoadCanvasCharFileWithFormat target_01ff8540
+#define GetCanvasPixel target_01ff8a38
+#define GetTiledPixelAddress_0200811c target_0200811c
+#define GetSpriteTileNumber target_0200aa84
+#define GetObjectAnimationByte15 target_020310a4
+#define GetObjectAnimationByte16 target_02031458
+#define CheckGraphicsToolRestriction target_021f5f7c
+#define GetMessageString target_0200c3cc
+#define NNS_G2dFontFindGlyphIndex target_0208a018
+#define GetFrameData target_021f1290
+#define DestructImageBuffer target_01ff81fc
+#define NNS_G2dFontGetCharWidthsFromIndex target_0208a060
+#define ConstructImageBuffer target_01ff81c4
+#define InitCanvasSurface target_01ff82f0
+#define ReleaseImageBuffer target_01ff8364
+#define FillBufferRange target_01ff8398
+#define CopyClampedBufferRange target_01ff8488
+#define CopyTilesWithDefault target_01ff87cc
+#define SetCanvasPixel target_01ff89bc
+#define PlaySoundEffect target_02005ba4
+#define StopSoundHandle_02005be0 target_02005be0
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetAnimationIfChanged target_0200aa6c
+#define SetWidgetPosition target_0200e560
+#define SetControlVisibility target_0200ea20
+#define SetControlPositionAndRefresh target_0200ef44
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SetEntryAnimation target_02011960
+#define FreeEditorBuffers target_020167d0
+#define GetSpriteTileOffsetForEngine target_020168f8
+#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteChecksummedSaveBlock target_0202c45c
+#define HideEditorPanelWithMotion target_02039864
+#define PlayGraphicsEditorChangeSound target_021f3434
+#define UpdateGraphicsMenuObjects target_021f3ae8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,19 +100,19 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern M2C_UNK * target_02012c1c();
-extern s32 target_01ff8540();
-extern s32 target_01ff8a38();
-extern s32 target_0200811c();
-extern s32 target_0200aa84();
-extern s32 target_020310a4();
-extern s32 target_02031458();
-extern s32 target_021e3080();
-extern s32 target_021f5e64();
-extern s32 target_021f5f7c();
-extern s8 * target_0200c3cc();
-extern u16 target_0208a018();
-extern u8 * target_021f1290();
+extern M2C_UNK * CopyCanvasLayerBuffer();
+extern s32 LoadCanvasCharFileWithFormat();
+extern s32 GetCanvasPixel();
+extern s32 GetTiledPixelAddress_0200811c();
+extern s32 GetSpriteTileNumber();
+extern s32 GetObjectAnimationByte15();
+extern s32 GetObjectAnimationByte16();
+extern s32 IsSceneModeInRange3To5();
+extern s32 GetBrushSizeIndex();
+extern s32 CheckGraphicsToolRestriction();
+extern s8 * GetMessageString();
+extern u16 NNS_G2dFontFindGlyphIndex();
+extern u8 * GetFrameData();
 extern u8 target_021a0ae4[];
 extern u8 target_021a2760[];
 extern u8 target_021a2bcc[];
@@ -85,53 +129,53 @@ extern u8 target_02202600[];
 extern u8 target_02202c10[];
 extern u8 target_02202c44[];
 extern u8 target_022052c4[];
-extern void * target_01ff81fc();
-extern void * target_0208a060();
-extern void target_01ff81c4();
-extern void target_01ff82f0();
-extern void target_01ff8364();
-extern void target_01ff8398();
-extern void target_01ff8488();
-extern void target_01ff87cc();
-extern void target_01ff89bc();
-extern void target_0200136c();
-extern void target_02005ba4();
-extern void target_02005be0();
-extern void target_02008e20();
-extern void target_02009380();
-extern void target_0200aa2c();
-extern void target_0200aa6c();
-extern void target_0200e560();
-extern void target_0200ea20();
-extern void target_0200ef44();
-extern void target_0200f084();
-extern void target_02011960();
-extern void target_020167d0();
-extern void target_020168f8();
-extern void target_0202c25c();
-extern void target_0202c45c();
-extern void target_02039864();
-extern void target_021f3434();
-extern void target_021f3ae8();
+extern void * DestructImageBuffer();
+extern void * NNS_G2dFontGetCharWidthsFromIndex();
+extern void ConstructImageBuffer();
+extern void InitCanvasSurface();
+extern void ReleaseImageBuffer();
+extern void FillBufferRange();
+extern void CopyClampedBufferRange();
+extern void CopyTilesWithDefault();
+extern void SetCanvasPixel();
+extern void LoadTwoResources();
+extern void PlaySoundEffect();
+extern void StopSoundHandle_02005be0();
+extern void FillTilemapRange();
+extern void LoadScreenTilemap();
+extern void SetSpriteAnimationIndex();
+extern void SetAnimationIfChanged();
+extern void SetWidgetPosition();
+extern void SetControlVisibility();
+extern void SetControlPositionAndRefresh();
+extern void MoveWidgetToAbsolutePositionAlt();
+extern void SetEntryAnimation();
+extern void FreeEditorBuffers();
+extern void GetSpriteTileOffsetForEngine();
+extern void CommitSaveWithWorkerSync();
+extern void WriteChecksummedSaveBlock();
+extern void HideEditorPanelWithMotion();
+extern void PlayGraphicsEditorChangeSound();
+extern void UpdateGraphicsMenuObjects();
 
 
-void ov017_021f33b0_usa_ast(void *arg0)
+void DrawGraphicsEditorBrushPanel_021f33b0(void *arg0)
 {
   int iVar1;
   u32 new_var;
-  target_0200136c((int *) ((u32) target_022052c4));
-  if (((*((u8 *) (((int) arg0) + 0x1cd9c))) == '\0') && ((iVar1 = target_021e3080(arg0), iVar1 != 0)))
+  LoadTwoResources((int *) ((u32) target_022052c4));
+  if (((*((u8 *) (((int) arg0) + 0x1cd9c))) == '\0') && ((iVar1 = IsSceneModeInRange3To5(arg0), iVar1 != 0)))
   {
     return;
   }
   new_var = (u32) target_021a0ae4;
   if ((*((u8 *) (((int) arg0) + 0x1cda5))) == '\0')
   {
-    target_02008e20((void *) ((u32) target_021a0ae4), 0);
+    FillTilemapRange((void *) ((u32) target_021a0ae4), 0);
     return;
   }
-  iVar1 = target_021f5e64(arg0);
-  target_02009380((void *) new_var, *((int **) ((iVar1 * 4) + ((u32) target_02202c10))), 0, 0);
+  iVar1 = GetBrushSizeIndex(arg0);
+  LoadScreenTilemap((void *) new_var, *((int **) ((iVar1 * 4) + ((u32) target_02202c10))), 0, 0);
   return;
 }
 

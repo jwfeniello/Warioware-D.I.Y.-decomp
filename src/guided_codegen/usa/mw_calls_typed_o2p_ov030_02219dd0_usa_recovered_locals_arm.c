@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define memcmp target_020a8d1c
+#define strcmp target_020ab570
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,8 +49,8 @@ extern s32 target_02219cb4();
 extern s32 target_02219dd0();
 s32 target_0205db20();
 s32 target_0205dcb0();
-s32 target_020a8d1c();
-s32 target_020ab570();
+s32 memcmp();
+s32 strcmp();
 s32 target_02218df8();
 s32 target_022196bc();
 s32 target_02219f1c();

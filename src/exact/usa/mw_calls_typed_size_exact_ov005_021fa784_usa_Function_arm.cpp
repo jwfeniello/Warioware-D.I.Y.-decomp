@@ -1,3 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowTransferModePanelLayout ov005_021fa784_usa_Function
+#define ActivateTransferPanelCallbacks target_021fb90c
+#define FillTilemapRange target_02008e20
+#define FillTilemapSequence target_02009770
+#define CopyTransferEntryData target_021fa554
+#define DrawTransferModeTilemap target_021fb9c4
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -5,18 +13,18 @@ typedef int s32;
 
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
-extern "C" void target_021fb90c(void *, int);
-extern "C" void target_02008e20(void *, int);
-extern "C" void target_02009770(void *, int, int, u16, int, int);
-extern "C" void target_021fa554(void *, int, u8 *);
-extern "C" void target_021fb9c4(void *);
+extern "C" void ActivateTransferPanelCallbacks(void *, int);
+extern "C" void FillTilemapRange(void *, int);
+extern "C" void FillTilemapSequence(void *, int, int, u16, int, int);
+extern "C" void CopyTransferEntryData(void *, int, u8 *);
+extern "C" void DrawTransferModeTilemap(void *);
 extern "C" u8 target_020c94f4[];
 extern "C" u8 target_021a0ad0[];
 extern "C" int target_021a2bd8;
 
 #define G(o) I32(g, o)
 
-extern "C" void ov005_021fa784_usa_Function(u8 *self, int kind) {
+extern "C" void ShowTransferModePanelLayout(u8 *self, int kind) {
   u8 *g = target_020c94f4;
   u8 *bg = target_021a0ad0;
   int mask = 0, anim = 0, flash = 0, after = 0, tone = 0xd;
@@ -40,7 +48,7 @@ extern "C" void ov005_021fa784_usa_Function(u8 *self, int kind) {
   G(0x4c) = 2;
   G(0x20) = 1;
   G(0x60) = 1;
-  target_021fb90c(self, 0);
+  ActivateTransferPanelCallbacks(self, 0);
   I32(self, 0x28d20)++;
   I32(self, 0x28d18) = kind;
   shown[1] = 1;
@@ -137,7 +145,7 @@ extern "C" void ov005_021fa784_usa_Function(u8 *self, int kind) {
     slots[3] = target_021a2bd8 == 0 ? b + 0x9e4 : b + 0x9f8;
     anim = 1;
     slots[2] = b + 0xb74;
-    target_021fb90c(self, 1);
+    ActivateTransferPanelCallbacks(self, 1);
     G(0x68) = 0;
     G(0x6c) = 1;
     G(0x70) = 2;
@@ -225,23 +233,23 @@ extern "C" void ov005_021fa784_usa_Function(u8 *self, int kind) {
   if (mask & 8)
     enabled[3] = 1;
   if (mask & 2)
-    target_02008e20(bg + 0x14, 0);
+    FillTilemapRange(bg + 0x14, 0);
   if (anim) {
     b[0xb84] = 1;
-    target_02008e20(b + 0xb74, 0);
-    target_02009770(b + 0xb74, 0, 0, (u16)((tone << 12) | 1), 0x20, 0x14);
+    FillTilemapRange(b + 0xb74, 0);
+    FillTilemapSequence(b + 0xb74, 0, 0, (u16)((tone << 12) | 1), 0x20, 0x14);
   }
   if (flash) {
     slots[3][0x10] = 1;
-    target_02009770(slots[3], 0, 0, 0xd3e0, 0x10, 2);
+    FillTilemapSequence(slots[3], 0, 0, 0xd3e0, 0x10, 2);
   }
   for (int i = 0; i < 4; i++) {
     if (slots[i] != 0)
-      target_021fa554(self, i, slots[i]);
+      CopyTransferEntryData(self, i, slots[i]);
     u8 e = enabled[i];
     target_021a0ad0[i * 0x14 + 0x10] = e;
     b[0xd24 + i] = (e != 0 && shown[i] != 0) ? 1 : 0;
   }
   if (after)
-    target_021fb9c4(self);
+    DrawTransferModeTilemap(self);
 }

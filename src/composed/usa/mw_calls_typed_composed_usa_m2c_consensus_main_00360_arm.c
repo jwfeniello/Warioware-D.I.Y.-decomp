@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MeasureMessageGlyph main_0200b7d4_usa_m2c_consensus_composed
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,7 +41,7 @@ typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 
 
-void main_0200b7d4_usa_m2c_consensus_composed(s8 arg0, void *arg1) {
+void MeasureMessageGlyph(s8 arg0, void *arg1) {
     u8 temp_r0;
     u8 temp_r0_2;
     void *temp_r2;

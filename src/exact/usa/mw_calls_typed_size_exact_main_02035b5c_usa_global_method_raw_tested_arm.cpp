@@ -1,19 +1,32 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadSceneCommonResources main_02035b5c_usa_global_method_raw
+#define DC_FlushRange target_02093e28
+#define GX_BeginLoadBGExtPltt target_02091f04
+#define GX_LoadBGExtPltt target_02091fa4
+#define GX_EndLoadBGExtPltt target_02092014
+#define StoreGlobalValue target_02092154
+#define GXS_LoadBGExtPltt target_0209216c
+#define GXS_EndLoadBGExtPltt target_020921d0
+#define StoreGlobalValue18 target_02092210
+#define GXS_LoadOBJExtPltt target_02092228
+#define GXS_EndLoadOBJExtPltt target_0209228c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" u8 target_020c1ad8[];
-extern "C" void target_02091f04(void);
-extern "C" void target_02091fa4(void *, u32, u32);
-extern "C" void target_02092014(void);
-extern "C" void target_02092154(void);
-extern "C" void target_0209216c(void *, u32, u32);
-extern "C" void target_020921d0(void);
-extern "C" void target_02092210(void);
-extern "C" void target_02092228(void *, u32, u32);
-extern "C" void target_0209228c(void);
-extern "C" void target_02093e28(void *, u32);
+extern "C" void GX_BeginLoadBGExtPltt(void);
+extern "C" void GX_LoadBGExtPltt(void *, u32, u32);
+extern "C" void GX_EndLoadBGExtPltt(void);
+extern "C" void StoreGlobalValue(void);
+extern "C" void GXS_LoadBGExtPltt(void *, u32, u32);
+extern "C" void GXS_EndLoadBGExtPltt(void);
+extern "C" void StoreGlobalValue18(void);
+extern "C" void GXS_LoadOBJExtPltt(void *, u32, u32);
+extern "C" void GXS_EndLoadOBJExtPltt(void);
+extern "C" void DC_FlushRange(void *, u32);
 
 struct Object_020c1acc {
     void method_0200136c();
@@ -33,7 +46,7 @@ struct PaletteSet {
 };
 extern "C" PaletteSet target_021a0a6c;
 
-extern "C" void main_02035b5c_usa_global_method_raw(void)
+extern "C" void LoadSceneCommonResources(void)
 {
     s32 i;
     u16 b;
@@ -66,16 +79,16 @@ extern "C" void main_02035b5c_usa_global_method_raw(void)
         }
         i++;
     } while ((u32)i < 16);
-    target_02093e28(target_021a0a6c.pal[0].data, 0x200);
-    target_02093e28(target_021a0a6c.pal[1].data, 0x200);
-    target_02093e28(target_021a0a6c.pal[2].data, 0x200);
-    target_02091f04();
-    target_02091fa4(target_021a0a6c.pal[0].data, 0x6000, 0x200);
-    target_02092014();
-    target_02092154();
-    target_0209216c(target_021a0a6c.pal[1].data, 0x6000, 0x200);
-    target_020921d0();
-    target_02092210();
-    target_02092228(target_021a0a6c.pal[2].data, 0, 0x200);
-    target_0209228c();
+    DC_FlushRange(target_021a0a6c.pal[0].data, 0x200);
+    DC_FlushRange(target_021a0a6c.pal[1].data, 0x200);
+    DC_FlushRange(target_021a0a6c.pal[2].data, 0x200);
+    GX_BeginLoadBGExtPltt();
+    GX_LoadBGExtPltt(target_021a0a6c.pal[0].data, 0x6000, 0x200);
+    GX_EndLoadBGExtPltt();
+    StoreGlobalValue();
+    GXS_LoadBGExtPltt(target_021a0a6c.pal[1].data, 0x6000, 0x200);
+    GXS_EndLoadBGExtPltt();
+    StoreGlobalValue18();
+    GXS_LoadOBJExtPltt(target_021a0a6c.pal[2].data, 0, 0x200);
+    GXS_EndLoadOBJExtPltt();
 }

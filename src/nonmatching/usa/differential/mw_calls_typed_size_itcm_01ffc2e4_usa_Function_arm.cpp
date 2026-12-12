@@ -1,3 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define Abs_020a7c48 target_020a7c48
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define _s32_div_f target_020b3f68
+#define FindMicrogameObjectContact target_01ffd500
+#define NextMicrogameRandomValue target_01ff8024
+#define FX_Atan2 target_0208f860
+#define ComputeObjectVectorLength target_01ff909c
+#define GetObjectAnimationByte target_02030fec
+#define IsObjectSlotUsed target_02030964
+#define TestMicrogameObjectOverlap target_01ff97f0
+#define WaitDivisionResult target_02032284
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -5,17 +18,17 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern "C" {
-int target_01ff909c(int dx, int dy);
-int target_020b3f68(int num, int den);
-int target_02030fec(u32 a, int idx);
-int target_02030964(u32 a, int idx);
-int target_01ff97f0(u8 *a, u32 b, u8 *c, int d);
-int target_01ff8024(void *rng);
-int target_01ff80b4(void *rng, int lo, int hi);
-int target_0208f860(int y, int x);
-int target_01ffd500(u8 *eng, int idx, int *out);
-int target_020a7c48(int v);
-int target_02032284(void);
+int ComputeObjectVectorLength(int dx, int dy);
+int _s32_div_f(int num, int den);
+int GetObjectAnimationByte(u32 a, int idx);
+int IsObjectSlotUsed(u32 a, int idx);
+int TestMicrogameObjectOverlap(u8 *a, u32 b, u8 *c, int d);
+int NextMicrogameRandomValue(void *rng);
+int RandomRangeInclusive_01ff80b4(void *rng, int lo, int hi);
+int FX_Atan2(int y, int x);
+int FindMicrogameObjectContact(u8 *eng, int idx, int *out);
+int Abs_020a7c48(int v);
+int WaitDivisionResult(void);
 
 extern s32 target_020b7d28[];
 extern s32 target_020b7d18[];
@@ -28,7 +41,7 @@ extern s16 target_020ba9c0[];
 #define P32(p, off) (*(s32 *)((p) + (off)))
 #define RNG (eng + 0x39c + 0x27400)
 #define TO_INT(v) ((v) / 4096)
-#define ANGLE(y, x) ((u16)target_020b3f68(target_0208f860((y), (x)) << 15, 0x3243))
+#define ANGLE(y, x) ((u16)_s32_div_f(FX_Atan2((y), (x)) << 15, 0x3243))
 
 #define SET_VEL(spd)                                                              \
     O32(0x48) = (spd) * target_020ba9c0[(O16(0x44) >> 4) * 2 + 1] / 4096;         \
@@ -41,7 +54,7 @@ extern s16 target_020ba9c0[];
 #define SQRT_DROP(t)                                                              \
     *(volatile u16 *)0x040002b0 = 0;                                              \
     *(volatile u32 *)0x040002b8 = (u32)((t) * spd) >> 3;                          \
-    O32(0x4c) = (-target_02032284() << 6) - 1
+    O32(0x4c) = (-WaitDivisionResult() << 6) - 1
 
 extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
 {
@@ -59,7 +72,7 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
     case 5: {
         int dx = O32(0x24) - (TO_INT(O32(0x8) + 0x10000000) - 0x10000);
         int dy = O32(0x28) - (TO_INT(O32(0xc) + 0x10000000) - 0x10000);
-        int d = target_01ff909c(dx, dy);
+        int d = ComputeObjectVectorLength(dx, dy);
         int spd = target_020b7d28[O32(0x1c)];
         if (spd >= (d << 12)) {
             O32(0x48) = 0;
@@ -68,8 +81,8 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
             O32(0xc) = O32(0x28) << 12;
             O32(0x18) = 0;
         } else {
-            O32(0x48) = target_020b3f68(dx * spd, d);
-            O32(0x4c) = target_020b3f68(dy * spd, d);
+            O32(0x48) = _s32_div_f(dx * spd, d);
+            O32(0x4c) = _s32_div_f(dy * spd, d);
         }
         return;
     }
@@ -82,7 +95,7 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
         int dx = tx - O32(0x8);
         int dy = ty - O32(0xc);
         int spd = target_020b7d28[O32(0x1c)];
-        int ang = target_020b3f68(target_0208f860(dy, dx) << 15, 0x3243);
+        int ang = _s32_div_f(FX_Atan2(dy, dx) << 15, 0x3243);
         long long dist2 = (long long)dy * dy + (long long)dx * dx;
         long long s2 = (s32)(spd * spd);
         O16(0x44) = (u16)ang;
@@ -102,7 +115,7 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
 
     /* state 3: roaming inside a rectangle */
     {
-        int half = ((target_02030fec(*(u32 *)eng, idx) + 1) << 4) / 2;
+        int half = ((GetObjectAnimationByte(*(u32 *)eng, idx) + 1) << 4) / 2;
         u8 *oa = o + O32(0x54) * 4;
         int xhi = O32(0x3c) - half + P32(oa, 0xb0) + 1;
         int xlo = O32(0x34) + half - P32(oa, 0xc0);
@@ -123,12 +136,12 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
                 u8 *p;
                 if (idx == j)
                     continue;
-                if (!target_02030964(*(u32 *)eng, j))
+                if (!IsObjectSlotUsed(*(u32 *)eng, j))
                     continue;
                 p = eng + 0x50 + j * OBJ_SIZE;
                 if (P32(p, 0x8) == 0x10000000 || P32(p, 0xc) == 0x10000000)
                     continue;
-                if (!target_01ff97f0(o, *(u32 *)eng, p, 0))
+                if (!TestMicrogameObjectOverlap(o, *(u32 *)eng, p, 0))
                     continue;
                 {
                     u8 *ob = o + O32(0x54) * 4;
@@ -140,8 +153,8 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
                               (TO_INT(P32(p, 0xc) + 0x10000000) + (P32(pb, 0xd0) - P32(pb, 0xe0)) / 2) +
                               TO_INT(O32(0xc) + 0x10000000);
                     if (ddx == 0 && ddy == 0) {
-                        away += 0xfff - (target_01ff8024(RNG) & 0x1fff);
-                        sumY += 0xfff - (target_01ff8024(RNG) & 0x1fff);
+                        away += 0xfff - (NextMicrogameRandomValue(RNG) & 0x1fff);
+                        sumY += 0xfff - (NextMicrogameRandomValue(RNG) & 0x1fff);
                     } else {
                         away += ddx;
                         sumY += ddy;
@@ -157,23 +170,23 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
             if (outside) {
                 int rx, ry, a;
                 if (xlo <= xhi)
-                    rx = target_01ff80b4(RNG, xlo, xhi);
+                    rx = RandomRangeInclusive_01ff80b4(RNG, xlo, xhi);
                 else
-                    rx = target_01ff80b4(RNG, xhi, xlo);
+                    rx = RandomRangeInclusive_01ff80b4(RNG, xhi, xlo);
                 if (ylo <= yhi)
-                    ry = target_01ff80b4(RNG, ylo, yhi);
+                    ry = RandomRangeInclusive_01ff80b4(RNG, ylo, yhi);
                 else
-                    ry = target_01ff80b4(RNG, yhi, ylo);
+                    ry = RandomRangeInclusive_01ff80b4(RNG, yhi, ylo);
                 a = ANGLE(ry - TO_INT(y), rx - TO_INT(x));
                 O16(0x44) = (u16)(oldAng + (s16)(a - oldAng) / 2);
             } else {
                 int range = spd * target_020b7d18[O32(0x2c)] / 4096;
                 int k;
                 for (k = 0; k < 4; k++) {
-                    O16(0x44) = (u16)(oldAng + (u16)target_01ff80b4(RNG, -range, range));
+                    O16(0x44) = (u16)(oldAng + (u16)RandomRangeInclusive_01ff80b4(RNG, -range, range));
                     if (noColl)
                         break;
-                    if (!target_01ffd500(eng, idx, 0))
+                    if (!FindMicrogameObjectContact(eng, idx, 0))
                         break;
                     range = 0x4000;
                     if (k == 3) {
@@ -243,7 +256,7 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
                         (y > (yhi << 12) && O16(0x44) <= 0x8000))
                         O16(0x44) = (u16)(-O16(0x44));
                 }
-                if (!noColl && target_01ffd500(eng, idx, &hitIdx)) {
+                if (!noColl && FindMicrogameObjectContact(eng, idx, &hitIdx)) {
                     if (!(hitX && hitY)) {
                         if (hitX) {
                             O16(0x44) = (away < 0x8000) ? 0x4000 : 0xc000;
@@ -255,7 +268,7 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
                     }
                 }
             } else {
-                if (!noColl && target_01ffd500(eng, idx, &hitIdx)) {
+                if (!noColl && FindMicrogameObjectContact(eng, idx, &hitIdx)) {
                     O16(0x44) = (u16)away;
                     SET_HIT(hitIdx);
                 }
@@ -281,14 +294,14 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
                     O32(0x8) = cx;
                     O32(0x48) = 0;
                 } else if (x < cx) {
-                    O32(0x48) = target_020a7c48(vx);
+                    O32(0x48) = Abs_020a7c48(vx);
                 } else if (x > cx) {
-                    O32(0x48) = -target_020a7c48(vx);
+                    O32(0x48) = -Abs_020a7c48(vx);
                 }
             } else if (leftOut) {
-                O32(0x48) = target_020a7c48(vx);
+                O32(0x48) = Abs_020a7c48(vx);
             } else if (rightOut) {
-                O32(0x48) = -target_020a7c48(vx);
+                O32(0x48) = -Abs_020a7c48(vx);
             }
 
             if (below) {
@@ -298,14 +311,14 @@ extern "C" void itcm_01ffc2e4_usa_Function(u8 *eng, int idx)
                 SQRT_DROP(t);
                 return;
             }
-            if (!noColl && target_01ffd500(eng, idx, &hitIdx)) {
+            if (!noColl && FindMicrogameObjectContact(eng, idx, &hitIdx)) {
                 SET_HIT(hitIdx);
                 if (away >= 0x6000 && away <= 0xa000) {
-                    O32(0x48) = -target_020a7c48(O32(0x48));
+                    O32(0x48) = -Abs_020a7c48(O32(0x48));
                     return;
                 }
                 if (away >= 0xe000 || away <= 0x2000) {
-                    O32(0x48) = target_020a7c48(O32(0x48));
+                    O32(0x48) = Abs_020a7c48(O32(0x48));
                     return;
                 }
                 if (away >= 0xa000 && away <= 0xe000) {

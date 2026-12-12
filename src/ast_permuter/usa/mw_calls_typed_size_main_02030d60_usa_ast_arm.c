@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ReadMicrogameRuleBits main_02030d60_usa_ast
+#define ReadRuleBits target_0202d690
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,9 +49,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern unsigned int target_0202d690();
+extern unsigned int ReadRuleBits();
 
-int main_02030d60_usa_ast(int a1, int a2)
+int ReadMicrogameRuleBits(int a1, int a2)
 {
   int v2;
   int v4;
@@ -63,8 +67,8 @@ int main_02030d60_usa_ast(int a1, int a2)
     for (i = 0; i < 6; ++i)
     {
       v5 = v4 + (6 * v2);
-      v7 = target_0202d690(v5 + i, 0, 4);
-      v8 = target_0202d690(v5 + i, 4, 4);
+      v7 = ReadRuleBits(v5 + i, 0, 4);
+      v8 = ReadRuleBits(v5 + i, 4, 4);
       if (v7 == 0)
       {
         break;

@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetEditorModePanel ov019_022059e8_usa_m2c_composed
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_021e389c target_021e389c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,10 +41,10 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-s32 target_0202d690();
-s32 target_021e389c();
+s32 ReadRuleBits();
+s32 ClampUnsigned_021e389c();
 
-void * ov019_022059e8_usa_m2c_composed(void *arg0) {
+void * GetEditorModePanel(void *arg0) {
     u32 temp_r0;
     void *var_r0;
 
@@ -75,7 +80,7 @@ void * ov019_022059e8_usa_m2c_composed(void *arg0) {
     case 0x10:
         return arg0 + 0x17868;
     case 0x11:
-        if (target_021e389c(target_0202d690(arg0 + 0x2B770 + (M2C_FIELD(arg0, s32 *, 0x2B7E8) * 8), 4, 8), 0, 1) == 0) {
+        if (ClampUnsigned_021e389c(ReadRuleBits(arg0 + 0x2B770 + (M2C_FIELD(arg0, s32 *, 0x2B7E8) * 8), 4, 8), 0, 1) == 0) {
             var_r0 = arg0 + 0x1C450;
         } else {
             var_r0 = arg0 + 0x1D460;

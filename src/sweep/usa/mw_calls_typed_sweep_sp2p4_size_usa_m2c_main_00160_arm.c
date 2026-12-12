@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RunSceneLoopStep main_02004e3c_usa_m2c_sweep_sp2p4_natural_s
+#define InitColorTableEntries main_02004f60_usa_m2c_sweep_sp2p4_byte_s
+#define CopyHalfwordQuad target_02004fdc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -18,10 +23,10 @@ typedef s64 M2C_UNK64;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_02004fdc();
+ CopyHalfwordQuad();
 extern u16 target_020b7500;
 
-void main_02004e3c_usa_m2c_sweep_sp2p4_natural_s(void *arg0) {
+void RunSceneLoopStep(void *arg0) {
     s32 temp_ip_2;
     s32 temp_ip_3;
     s32 var_r2;
@@ -62,14 +67,14 @@ void main_02004e3c_usa_m2c_sweep_sp2p4_natural_s(void *arg0) {
     } while (var_r3 < 0xC);
 }
 
-void * main_02004f60_usa_m2c_sweep_sp2p4_byte_s(void *arg0) {
+void * InitColorTableEntries(void *arg0) {
     s32 var_r6;
 
     M2C_FIELD(arg0, s32 *, 0) = -1;
-    target_02004fdc(((void *)arg0) + 0x808, &target_020b7500);
+    CopyHalfwordQuad(((void *)arg0) + 0x808, &target_020b7500);
     var_r6 = 0;
     do {
-        target_02004fdc(((void *)arg0) + 8 + (var_r6 * 8), &target_020b7500);
+        CopyHalfwordQuad(((void *)arg0) + 8 + (var_r6 * 8), &target_020b7500);
         var_r6 += 1;
     } while (var_r6 < 0x100);
     M2C_FIELD(arg0, s8 *, 0x810) = 0;

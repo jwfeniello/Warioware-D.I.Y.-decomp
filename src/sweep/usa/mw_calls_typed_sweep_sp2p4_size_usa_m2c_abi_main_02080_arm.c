@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfigureSceneEntry main_0204e9a8_usa_m2c_abi_sweep_sp2p4_byte_s
+#define ConfigureSceneEntrySprites target_0204eee8
+#define DynamicCast target_020b6384
+#define ConfigureSceneEntrySlot target_0204f2e8
+#define LoadSceneScriptTilemap target_0204f318
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -32,12 +39,12 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern M2C_UNK target_020c0544;
 extern M2C_UNK target_020c213c;
-void * target_020b6384();
-void target_0204eee8();
-void target_0204f2e8();
-void target_0204f318();
+void * DynamicCast();
+void ConfigureSceneEntrySprites();
+void ConfigureSceneEntrySlot();
+void LoadSceneScriptTilemap();
 
-void main_0204e9a8_usa_m2c_abi_sweep_sp2p4_byte_s(void *arg0, void *arg1) {
+void ConfigureSceneEntry(void *arg0, void *arg1) {
     s32 temp_r1;
     s32 var_r6;
     u16 temp_r2;
@@ -46,7 +53,7 @@ void main_0204e9a8_usa_m2c_abi_sweep_sp2p4_byte_s(void *arg0, void *arg1) {
 
     var_r1 = arg1;
     if (var_r1 != NULL) {
-        var_r1 = target_020b6384(var_r1, &target_020c0544, &target_020c213c, -1);
+        var_r1 = DynamicCast(var_r1, &target_020c0544, &target_020c213c, -1);
     }
     if (var_r1 != NULL) {
         temp_r2 = M2C_FIELD(var_r1, u16 *, 0x1368);
@@ -58,20 +65,20 @@ void main_0204e9a8_usa_m2c_abi_sweep_sp2p4_byte_s(void *arg0, void *arg1) {
             if (temp_r1 == 0x7F) {
                 var_r6 = 0;
                 do {
-                    target_0204eee8(arg0, var_r6, M2C_FIELD(temp_r4, u32 *, 8), M2C_FIELD(temp_r4, u32 *, 0xC));
+                    ConfigureSceneEntrySprites(arg0, var_r6, M2C_FIELD(temp_r4, u32 *, 8), M2C_FIELD(temp_r4, u32 *, 0xC));
                     var_r6 += 1;
                 } while (var_r6 < 0x5B);
                 return;
             }
-            target_0204eee8(arg0, temp_r1, M2C_FIELD(temp_r4, u32 *, 8), M2C_FIELD(temp_r4, u32 *, 0xC));
+            ConfigureSceneEntrySprites(arg0, temp_r1, M2C_FIELD(temp_r4, u32 *, 8), M2C_FIELD(temp_r4, u32 *, 0xC));
             return;
         case 20:
             M2C_FIELD(var_r1, u16 *, 0x1368) = 0x18U;
-            target_0204f2e8(arg0, M2C_FIELD(temp_r4, s32 *, 4), (s16) M2C_FIELD(temp_r4, u32 *, 8), (s16) M2C_FIELD(temp_r4, u32 *, 0xC), (s32) (u16) M2C_FIELD(temp_r4, s32 *, 0x10));
+            ConfigureSceneEntrySlot(arg0, M2C_FIELD(temp_r4, s32 *, 4), (s16) M2C_FIELD(temp_r4, u32 *, 8), (s16) M2C_FIELD(temp_r4, u32 *, 0xC), (s32) (u16) M2C_FIELD(temp_r4, s32 *, 0x10));
             return;
         case 21:
             M2C_FIELD(var_r1, u16 *, 0x1368) = 0x18U;
-            target_0204f318(arg0, 1U, (u8) M2C_FIELD(temp_r4, s32 *, 4), (u8) M2C_FIELD(temp_r4, u32 *, 8));
+            LoadSceneScriptTilemap(arg0, 1U, (u8) M2C_FIELD(temp_r4, s32 *, 4), (u8) M2C_FIELD(temp_r4, u32 *, 8));
             break;
         }
     }

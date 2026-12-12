@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FillBackgroundLayerDma main_02008e38_usa_operand_width
+#define FlushAndStartDmaFill target_02002b4c_a3951875510
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,8 +37,8 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern s32 target_020c88a4;
 void  target_02002b4c_a5(M2C_UNK *, s32, u16, u8, s32);
 
-void main_02008e38_usa_operand_width(void *arg0, s32 arg1, s32 arg2, u16 arg3) {
-    extern void target_02002b4c_a3951875510(M2C_UNK *, s32, u16, s32, s32);
+void FillBackgroundLayerDma(void *arg0, s32 arg1, s32 arg2, u16 arg3) {
+    extern void FlushAndStartDmaFill(M2C_UNK *, s32, u16, s32, s32);
     extern void target_02002b4c_a1982784188(M2C_UNK *, s32, u16, s32, s32);
     s32 outgoing_0;
     s32 temp_lr;
@@ -59,7 +63,7 @@ void main_02008e38_usa_operand_width(void *arg0, s32 arg1, s32 arg2, u16 arg3) {
         return;
     case 2:
         outgoing_0 = 1;
-        target_02002b4c_a3951875510(&target_020c88a4, temp_lr + arg1, arg2, arg3, outgoing_0);
+        FlushAndStartDmaFill(&target_020c88a4, temp_lr + arg1, arg2, arg3, outgoing_0);
         return;
     }
 }

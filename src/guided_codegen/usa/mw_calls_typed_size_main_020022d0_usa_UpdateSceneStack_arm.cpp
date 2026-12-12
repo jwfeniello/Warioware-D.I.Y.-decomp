@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSceneStack main_020022d0_usa_UpdateSceneStack
+#define CreateChildSceneObject target_02002620
+/* NAMES END */
 #pragma always_inline on
 typedef unsigned char u8;
 struct GameScene {
@@ -32,7 +36,7 @@ struct SceneManager {
   int ids[8], depth, next, previous, root, parameters[8], destination;
   u8 replace, push, pop, unwind, reset, keep;
 };
-extern "C" void target_02002620(SceneManager *, int);
+extern "C" void CreateChildSceneObject(SceneManager *, int);
 
 static inline void transition(SceneManager *m) {
   if (m->active) {
@@ -64,7 +68,7 @@ static inline void transition(SceneManager *m) {
   }
 }
 
-extern "C" void main_020022d0_usa_UpdateSceneStack(SceneManager *m) {
+extern "C" void UpdateSceneStack(SceneManager *m) {
   transition(m);
   if (m->reset) {
     m->reset = 0;
@@ -74,12 +78,12 @@ extern "C" void main_020022d0_usa_UpdateSceneStack(SceneManager *m) {
         --m->depth;
       }
     }
-    target_02002620(m, m->root);
+    CreateChildSceneObject(m, m->root);
     m->active->enter();
   } else if (m->push || m->replace) {
     m->push = 0;
     m->replace = 0;
-    target_02002620(m, m->next);
+    CreateChildSceneObject(m, m->next);
     m->active->enter();
   } else if (m->pop || m->unwind) {
     if (m->unwind) {
@@ -105,7 +109,7 @@ extern "C" void main_020022d0_usa_UpdateSceneStack(SceneManager *m) {
         }
         m->events->resume(m->active->id);
       } else {
-        target_02002620(m, m->ids[m->depth]);
+        CreateChildSceneObject(m, m->ids[m->depth]);
       }
       m->active->resume();
     }

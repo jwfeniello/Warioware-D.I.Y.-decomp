@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TableNew2 target_0204fc1c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,7 +28,7 @@ typedef s64 M2C_UNK64;
  target_02076188();
  target_020762b0();
 extern s8 *target_021cd8b0;
-s32 target_0204fc1c();
+s32 TableNew2();
 s32 target_0204fce4();
 s32 target_020501d8();
 s32 target_02073634();
@@ -52,7 +55,7 @@ void main_020736bc_usa_m2c(void) {
 
 s32 main_02073658_usa_m2c(void) {
     if (M2C_FIELD(&target_021cd8b0, s32 *, 4) == 0) {
-        M2C_FIELD(&target_021cd8b0, s32 *, 4) = target_0204fc1c(8, 0x64, 2, target_02073624, target_02073634, target_02073648);
+        M2C_FIELD(&target_021cd8b0, s32 *, 4) = TableNew2(8, 0x64, 2, target_02073624, target_02073634, target_02073648);
     }
     return M2C_FIELD(&target_021cd8b0, s32 *, 4);
 }

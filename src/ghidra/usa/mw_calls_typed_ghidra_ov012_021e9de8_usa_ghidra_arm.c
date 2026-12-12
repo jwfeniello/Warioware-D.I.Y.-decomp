@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsGlobalMode2Or4_021e9de8 ov012_021e9de8_usa_ghidra
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -53,7 +56,7 @@ typedef int code();
 #define CONCAT44(a,b) (((u64)(u32)(a)<<32)|(u32)(b))
 extern u8 target_021a2c24[];
 
-int ov012_021e9de8_usa_ghidra(void)
+int IsGlobalMode2Or4_021e9de8(void)
 
 {
   if ((*(s32 *)target_021a2c24) == 2) {

@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectTransferGridWidget ov005_021ee064_usa_SelectTransferGridWidget
+#define CopyTilesWithDefault target_01ff87cc
+#define FocusTransferRecordEntry target_021ede64
+/* NAMES END */
 typedef unsigned char u8;
 struct Widget {
   u8 data[368];
@@ -5,10 +10,10 @@ struct Widget {
 typedef void (*Draw)(u8 *, int, int, int, int, int);
 extern "C" {
 extern int target_021a2b80, target_021a2bd0;
-void target_01ff87cc(u8 *, int, int), target_021ede64(u8 *, Widget *);
+void CopyTilesWithDefault(u8 *, int, int), FocusTransferRecordEntry(u8 *, Widget *);
 }
 
-extern "C" void ov005_021ee064_usa_SelectTransferGridWidget(u8 *s,
+extern "C" void SelectTransferGridWidget(u8 *s,
                                                             Widget *selected,
                                                             int column) {
   int row = -1;
@@ -25,8 +30,8 @@ extern "C" void ov005_021ee064_usa_SelectTransferGridWidget(u8 *s,
   if (target_021a2b80 == column && target_021a2bd0 == row)
     return;
   (*(Draw **)(s + 0x28c14))[2](s + 0x28c00, 0, 96, 0, 160, 16);
-  target_01ff87cc(s + 0x28bd8, 22, 32);
+  CopyTilesWithDefault(s + 0x28bd8, 22, 32);
   target_021a2b80 = column;
   target_021a2bd0 = row;
-  target_021ede64(s, selected);
+  FocusTransferRecordEntry(s, selected);
 }

@@ -1,4 +1,77 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DecodeClampedDate ov005_021eff84_usa_range_fields
+#define GetTransferContext_020263b8 target_020263b8
+#define GetTransferMessageBuffer target_02202524
+#define ForwardConnectionCommand target_02026894
+#define ValidateRecordChecksum target_0202d95c
+#define IsValidArchiveHeader target_0202da58
+#define strcmp target_020ab570
+#define DynamicCast target_020b6384
+#define DaysBetweenTransferDates target_021de5a8
+#define GetCurrentTransferEntryName target_021ee154
+#define ReplaceTransferPromptCallback target_021fc664
+#define ClearTransferPromptIfIdle target_021fc6c4
+#define RouteTransferPrompt target_02200620
+#define NormalizeTransferMode target_0220247c
+#define GetTransferRecordPayloadBuffer target_02202954
+#define FindTransferRecordSlot target_02202ae0
+#define ExpandTextMarkers target_0200c084
+#define GetMessageString target_0200c3cc
+#define GetTransferRecordInPair target_021ed528
+#define SelectTransferDialogSprites target_021fc8ec
+#define GetTransferBuffer_0220298c target_0220298c
+#define CopyTilesWithDefault target_01ff87cc
+#define PlaySoundEffect target_02005ba4
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetMessageArg target_0200c250
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define CommitSaveWithWorkerSync target_0202c25c
+#define ActivateButtonAndPlaySound target_02037bd4
+#define ConfigurePromptActions_02038290 target_02038290
+#define ConfigurePromptWindow_02038514 target_02038514
+#define ConfigurePromptWindow_020386ec target_020386ec
+#define ClampKeyboardValues target_0203d36c
+#define MemCopyAsm target_020956d8
+#define RTC_ConvertSecondToDateTime target_0209d000
+#define snprintf target_020ab05c
+#define MemClear target_020b68d0
+#define ParseTransferDate target_021de888
+#define ParseTransferRecordNumber target_021dea28
+#define FormatTransferNumber target_021debec
+#define RestoreTransferState target_021e6ec4
+#define UpdateTransferSlotActions target_021ed7dc
+#define FocusTransferRecordEntry target_021ede64
+#define BeginTransferPromptTransition target_021ee264
+#define ParseDateAndCheckTransferRecord target_021efae8
+#define GetTransferTimeRemaining target_021efc98
+#define ReadTransferDateField target_021efdc0
+#define InitFourSlotsInvalid target_021efe84
+#define ProcessTransferStateTable target_021efea0
+#define ValidateTransferRecordBuffers target_021f007c
+#define RefreshTransferRecordList target_021f43c0
+#define ConfigureTransferSelectionBindings target_021f9d50
+#define ShowTransferSelectionPreview target_021fae40
+#define SetTransferPromptCallback target_021fc004
+#define StartAlternateTransferPromptAction target_021fc350
+#define SetTransferDialogText target_021fc71c
+#define ShowTransferMenuPrompt target_021fcb2c
+#define GetTransferRecordDateAndApply target_02201554
+#define GetTransferRecordDateAndApplyAlt target_02201664
+#define SetTransferSlotEnabled target_0220185c
+#define DrawSceneText_02201974 target_02201974
+#define SetTransferPromptEnabled target_02201bec
+#define SetTransferSelectionPreview target_02201e48
+#define OpenTransferRecordEntryPreview target_022021d4
+#define RequestTransferPreviewRefresh target_022022b0
+#define UpdateTransferEntrySprites target_022026c4
+#define ResetTransferRecordStatistics target_02202a14
+#define SetTransferRecordCount target_02202ec4
+#define UpdateTransferNumberWidgets target_02202f1c
+#define StartTransferPayloadLoad target_022034c8
+#define StartTransferPayloadLoadAlt target_02203508
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -56,23 +129,23 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-extern M2C_UNK * target_020263b8();
-extern M2C_UNK * target_02202524();
-extern s32 target_02026894();
-extern s32 target_0202d95c();
-extern s32 target_0202da58();
-extern s32 target_020ab570();
-extern s32 target_020b6384();
-extern s32 target_021de5a8();
-extern s32 target_021ee154();
-extern s32 target_021fc664();
-extern s32 target_021fc6c4();
-extern s32 target_02200620();
-extern s32 target_0220247c();
-extern s32 target_02202954();
-extern s32 target_02202ae0();
-extern s8 * target_0200c084();
-extern s8 * target_0200c3cc();
+extern M2C_UNK * GetTransferContext_020263b8();
+extern M2C_UNK * GetTransferMessageBuffer();
+extern s32 ForwardConnectionCommand();
+extern s32 ValidateRecordChecksum();
+extern s32 IsValidArchiveHeader();
+extern s32 strcmp();
+extern s32 DynamicCast();
+extern s32 DaysBetweenTransferDates();
+extern s32 GetCurrentTransferEntryName();
+extern s32 ReplaceTransferPromptCallback();
+extern s32 ClearTransferPromptIfIdle();
+extern s32 RouteTransferPrompt();
+extern s32 NormalizeTransferMode();
+extern s32 GetTransferRecordPayloadBuffer();
+extern s32 FindTransferRecordSlot();
+extern s8 * ExpandTextMarkers();
+extern s8 * GetMessageString();
 extern u8 target_020c0544[];
 extern u8 target_020c0588[];
 extern u8 target_021a2760[];
@@ -95,62 +168,62 @@ extern u8 target_022051b0[];
 extern u8 target_022052c8[];
 extern u8 target_02205fa0[];
 extern u8 target_022082b0[];
-extern void * target_021ed528();
-extern void * target_021fc8ec();
-extern void * target_0220298c();
-extern void target_01ff87cc();
-extern void target_02005ba4();
-extern void target_0200aa2c();
-extern void target_0200c250();
-extern void target_0200ea20();
-extern void target_02011960();
-extern void target_0202c25c();
-extern void target_02037bd4();
-extern void target_02038290();
-extern void target_02038514();
-extern void target_020386ec();
-extern void target_0203d36c();
-extern void target_020956d8();
-extern void target_0209d000();
-extern void target_020ab05c();
-extern void target_020b68d0();
-extern void target_021de888();
-extern void target_021dea28();
-extern void target_021debec();
-extern void target_021e6ec4();
-extern void target_021ed7dc();
+extern void * GetTransferRecordInPair();
+extern void * SelectTransferDialogSprites();
+extern void * GetTransferBuffer_0220298c();
+extern void CopyTilesWithDefault();
+extern void PlaySoundEffect();
+extern void SetSpriteAnimationIndex();
+extern void SetMessageArg();
+extern void SetControlVisibility();
+extern void SetEntryAnimation();
+extern void CommitSaveWithWorkerSync();
+extern void ActivateButtonAndPlaySound();
+extern void ConfigurePromptActions_02038290();
+extern void ConfigurePromptWindow_02038514();
+extern void ConfigurePromptWindow_020386ec();
+extern void ClampKeyboardValues();
+extern void MemCopyAsm();
+extern void RTC_ConvertSecondToDateTime();
+extern void snprintf();
+extern void MemClear();
+extern void ParseTransferDate();
+extern void ParseTransferRecordNumber();
+extern void FormatTransferNumber();
+extern void RestoreTransferState();
+extern void UpdateTransferSlotActions();
 extern void target_021eda80();
-extern void target_021ede64();
-extern void target_021ee264();
-extern void target_021efae8();
-extern void target_021efc98();
-extern void target_021efdc0();
-extern void target_021efe84();
-extern void target_021efea0();
-extern void target_021f007c();
-extern void target_021f43c0();
-extern void target_021f9d50();
-extern void target_021fae40();
-extern void target_021fc004();
-extern void target_021fc350();
-extern void target_021fc71c();
-extern void target_021fcb2c();
-extern void target_02201554();
-extern void target_02201664();
-extern void target_0220185c();
-extern void target_02201974();
-extern void target_02201bec();
-extern void target_02201e48();
-extern void target_022021d4();
-extern void target_022022b0();
-extern void target_022026c4();
-extern void target_02202a14();
-extern void target_02202ec4();
-extern void target_02202f1c();
-extern void target_022034c8();
-extern void target_02203508();
+extern void FocusTransferRecordEntry();
+extern void BeginTransferPromptTransition();
+extern void ParseDateAndCheckTransferRecord();
+extern void GetTransferTimeRemaining();
+extern void ReadTransferDateField();
+extern void InitFourSlotsInvalid();
+extern void ProcessTransferStateTable();
+extern void ValidateTransferRecordBuffers();
+extern void RefreshTransferRecordList();
+extern void ConfigureTransferSelectionBindings();
+extern void ShowTransferSelectionPreview();
+extern void SetTransferPromptCallback();
+extern void StartAlternateTransferPromptAction();
+extern void SetTransferDialogText();
+extern void ShowTransferMenuPrompt();
+extern void GetTransferRecordDateAndApply();
+extern void GetTransferRecordDateAndApplyAlt();
+extern void SetTransferSlotEnabled();
+extern void DrawSceneText_02201974();
+extern void SetTransferPromptEnabled();
+extern void SetTransferSelectionPreview();
+extern void OpenTransferRecordEntryPreview();
+extern void RequestTransferPreviewRefresh();
+extern void UpdateTransferEntrySprites();
+extern void ResetTransferRecordStatistics();
+extern void SetTransferRecordCount();
+extern void UpdateTransferNumberWidgets();
+extern void StartTransferPayloadLoad();
+extern void StartTransferPayloadLoadAlt();
 
-void ov005_021eff84_usa_range_fields(undefined *arg0, undefined *arg1, undefined *arg2, undefined *arg3, byte * slot_4)
+void DecodeClampedDate(undefined *arg0, undefined *arg1, undefined *arg2, undefined *arg3, byte * slot_4)
 
 {
   uint uVar1;

@@ -1,3 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetEditorObjectPositionClamped ov019_021fb9cc_usa_Function
+#define ClampS16_021eb858 target_021eb858
+#define SubmitMicrogameObjectPosition target_01ffdcbc
+#define GetObjectAnimationByte target_02030fec
+#define ApplySpriteOnce target_02005bbc
+#define PlaySoundEffect target_02005ba4
+#define StopSoundHandle_02005be0 target_02005be0
+#define MoveControlToControl target_0200ef78
+#define SetMicrogameObjectPosAndUpdateOthers target_01ffd8f4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,18 +48,18 @@ struct Self {
 extern "C" {
 extern u8 target_020c975c[];
 extern u8 target_021cad24[];
-s32 target_02030fec(void *p, s32 idx);
-void target_021eb858(s16 *v, s32 lo, s32 hi);
-void target_02005bbc(void *p, s32 id);
-void target_02005ba4(void *p, s32 id);
-void target_02005be0(void *p, s32 v);
-void target_0200ef78(void *a, void *b);
-void target_01ffd8f4(void *p, s32 idx, s32 x, s32 y);
-void target_01ffdcbc(void *p, s32 idx, s32 v, s32 z);
+s32 GetObjectAnimationByte(void *p, s32 idx);
+void ClampS16_021eb858(s16 *v, s32 lo, s32 hi);
+void ApplySpriteOnce(void *p, s32 id);
+void PlaySoundEffect(void *p, s32 id);
+void StopSoundHandle_02005be0(void *p, s32 v);
+void MoveControlToControl(void *a, void *b);
+void SetMicrogameObjectPosAndUpdateOthers(void *p, s32 idx, s32 x, s32 y);
+void SubmitMicrogameObjectPosition(void *p, s32 idx, s32 v, s32 z);
 
-void ov019_021fb9cc_usa_Function(Self *self, s32 x, s32 y, s32 sound)
+void SetEditorObjectPositionClamped(Self *self, s32 x, s32 y, s32 sound)
 {
-    s32 h = ((target_02030fec(*(void **)(target_021cad24 + 0xb2c), self->cur) + 1) << 4) / 2;
+    s32 h = ((GetObjectAnimationByte(*(void **)(target_021cad24 + 0xb2c), self->cur) + 1) << 4) / 2;
     s32 lox = 0x20 - h;
     s32 loy, hx, hy, px, py;
     if (lox > h)
@@ -64,22 +75,22 @@ void ov019_021fb9cc_usa_Function(Self *self, s32 x, s32 y, s32 sound)
         hy = 0xc0 - h;
     self->posX = x;
     self->posY = y;
-    target_021eb858(&self->posX, (s16)(lox - 0x20), (s16)(hx - 0x20));
-    target_021eb858(&self->posY, (s16)(loy - 0x20), (s16)(hy - 0x20));
+    ClampS16_021eb858(&self->posX, (s16)(lox - 0x20), (s16)(hx - 0x20));
+    ClampS16_021eb858(&self->posY, (s16)(loy - 0x20), (s16)(hy - 0x20));
     px = (s16)(self->posX + 0x20);
     py = (s16)(self->posY + 0x20);
     if (sound) {
         if (px != self->lastX || py != self->lastY || (G_FLAGS() & 0xcf3)) {
-            target_02005bbc(self->sndB, 0x2f);
+            ApplySpriteOnce(self->sndB, 0x2f);
         } else if (!(G_FLAGS() & 0xcf3)) {
             if (self->sndFlag)
-                target_02005ba4(self->sndA, 0x30);
-            target_02005be0(self->sndB, 0);
+                PlaySoundEffect(self->sndA, 0x30);
+            StopSoundHandle_02005be0(self->sndB, 0);
         }
     }
     self->lastX = px;
     self->lastY = py;
-    target_0200ef78(self->objA, self->objB);
+    MoveControlToControl(self->objA, self->objB);
     switch (self->mode) {
     case 0xb:
     case 0x24:
@@ -88,12 +99,12 @@ void ov019_021fb9cc_usa_Function(Self *self, s32 x, s32 y, s32 sound)
         Entry *src = &self->entries[self->srcIndex];
         self->entries[self->cur].x = ((self->posX - 0x60) << 12) + src->x;
         self->entries[self->cur].y = ((self->posY - 0x40) << 12) + src->y;
-        target_01ffdcbc(self->actors, self->cur, self->z, 0);
+        SubmitMicrogameObjectPosition(self->actors, self->cur, self->z, 0);
         break;
     }
     default:
-        target_01ffd8f4(self->actors, self->cur, self->posX << 12, self->posY << 12);
-        target_01ffdcbc(self->actors, self->cur, self->z, 0);
+        SetMicrogameObjectPosAndUpdateOthers(self->actors, self->cur, self->posX << 12, self->posY << 12);
+        SubmitMicrogameObjectPosition(self->actors, self->cur, self->z, 0);
         break;
     }
 }

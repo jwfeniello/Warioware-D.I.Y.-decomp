@@ -1,3 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UnlockFinalMenuEntries ov002_021e26b0_usa_UnlockFinalMenuEntries
+#define SetEntryAnimation target_02011960
+#define SetControlVisibility target_0200ea20
+#define IsMenuUnlockFlagSet target_021e9774
+#define AnimateMenuTileExit target_021e6104
+#define ConfigureRecordMenuActions target_021e97e8
+#define SetBgLayersVisibility_021ecc44 target_021ecc44
+#define RestartControlAnimation target_0200f274
+#define ResetMenuPanelLayout target_0204263c
+#define IsSaveRecordMatch target_02040094
+#define IsValidArchiveHeader target_0202da58
+/* NAMES END */
 typedef unsigned char u8;
 struct Pair {
   int v[2];
@@ -9,20 +22,20 @@ extern "C" {
 extern int target_021a2c60;
 extern u8 target_021a2d24[];
 extern Pair target_021ef7c0[];
-void target_021e97e8(u8 *, int, int), target_02011960(u8 *, int, int),
-    target_021ecc44(u8 *, int), target_0200f274(u8 *, int),
-    target_0204263c(u8 *), target_0200ea20(u8 *, int);
-int target_02040094(u8 *, int), target_0202da58(u8 *);
+void ConfigureRecordMenuActions(u8 *, int, int), SetEntryAnimation(u8 *, int, int),
+    SetBgLayersVisibility_021ecc44(u8 *, int), RestartControlAnimation(u8 *, int),
+    ResetMenuPanelLayout(u8 *), SetControlVisibility(u8 *, int);
+int IsSaveRecordMatch(u8 *, int), IsValidArchiveHeader(u8 *);
 }
 extern "C" {
 extern Pair target_020bfc00;
 extern u8 target_021cad24[];
 extern int target_021a5850;
-int target_021e9774(u8 *, int);
-void target_021e6104(u8 *);
+int IsMenuUnlockFlagSet(u8 *, int);
+void AnimateMenuTileExit(u8 *);
 }
 
-extern "C" void ov002_021e26b0_usa_UnlockFinalMenuEntries(u8 *scene,
+extern "C" void UnlockFinalMenuEntries(u8 *scene,
                                                           u8 *widget) {
   target_021cad24[0xb08] = 1;
   *(Pair *)(widget + 180) = target_020bfc00;
@@ -32,10 +45,10 @@ extern "C" void ov002_021e26b0_usa_UnlockFinalMenuEntries(u8 *scene,
     if (!*saved)
       *(target_021a2d24 + i + 0x2a82) = 1;
     scene[i + 0x2dc54] = (*(target_021a2d24 + i + 0x2a82)) >= 1;
-    int blocked = ((*saved) == 2) && !target_021e9774(scene, i);
-    target_02011960(scene + 0xb044 + i * 368, blocked ? 1 : (*saved), 0);
-    target_0200ea20(scene + 0xd5a4 + i * 368, (*saved) == 1);
+    int blocked = ((*saved) == 2) && !IsMenuUnlockFlagSet(scene, i);
+    SetEntryAnimation(scene + 0xb044 + i * 368, blocked ? 1 : (*saved), 0);
+    SetControlVisibility(scene + 0xd5a4 + i * 368, (*saved) == 1);
   }
   scene[0x2dc53] |= 8;
-  target_021e6104(scene);
+  AnimateMenuTileExit(scene);
 }

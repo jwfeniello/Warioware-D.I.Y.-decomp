@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RunExitHandlersThenExit main_020a79c8_usa_m2c_abi_sweep_sp2p4_natural
+#define RunExitCallbackList target_020b5ed0
+#define ExitProgram target_020a7a14
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,18 +35,18 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_020b5ed0();
+M2C_UNK RunExitCallbackList();
 extern M2C_UNK target_021ddc70;
-void target_020a7a14();
+void ExitProgram();
 
-void main_020a79c8_usa_m2c_abi_sweep_sp2p4_natural(M2C_UNK arg0) {
+void RunExitHandlersThenExit(M2C_UNK arg0) {
     if (M2C_FIELD(&target_021ddc70, s32 *, 0xC) == 0) {
-        target_020b5ed0();
+        RunExitCallbackList();
         if (M2C_FIELD(&target_021ddc70, M2C_UNK (**)(), 4) != NULL) {
             M2C_FIELD(&target_021ddc70, M2C_UNK (**)(), 4)();
             M2C_FIELD(&target_021ddc70, M2C_UNK (**)(), 4) = NULL;
         }
     }
-    target_020a7a14(arg0);
+    ExitProgram(arg0);
 }
 

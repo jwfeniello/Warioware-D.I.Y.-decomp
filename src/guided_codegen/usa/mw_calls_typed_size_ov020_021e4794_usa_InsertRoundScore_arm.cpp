@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InsertRoundScore ov020_021e4794_usa_InsertRoundScore
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern unsigned short *target_021a2c6c;
@@ -8,7 +11,7 @@ struct SaveFlags {
 };
 extern SaveFlags target_021cad24;
 }
-extern "C" void ov020_021e4794_usa_InsertRoundScore(u8 *self) {
+extern "C" void InsertRoundScore(u8 *self) {
   if (!target_021a2c6c)
     return;
   for (int i = 0; i < target_021a2c70; ++i) {

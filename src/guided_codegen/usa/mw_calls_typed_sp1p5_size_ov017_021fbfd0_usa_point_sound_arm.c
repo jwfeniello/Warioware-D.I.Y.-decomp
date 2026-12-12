@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearObjectAndShowControl_021fbfd0 ov017_021fbfd0_usa_point_sound
+#define ResetMenuSoundState target_02005f8c
+#define ShowControlWithParams target_02012198
+#define ClearGameObject target_02030328
+#define ActivateButtonAndPlaySound target_02037bd4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,20 +40,20 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 
 extern int target_020ca010,target_02205524;
-extern int target_02005f8c(),target_02012198(),target_02037bd4();
+extern int ResetMenuSoundState(),ShowControlWithParams(),ActivateButtonAndPlaySound();
 
 extern int target_021a2c64;
 
 extern int target_021cad24;
 
-extern int target_02030328();
+extern int ClearGameObject();
 
-void ov017_021fbfd0_usa_point_sound(void *arg0,void *arg1) {
+void ClearObjectAndShowControl_021fbfd0(void *arg0,void *arg1) {
 struct Point { s32 x,y; } point;
-target_02030328(M2C_FIELD(&target_021cad24,s32 *,0xb2c),*(&target_021a2c64));
-target_02012198((u8*)arg0+63448,2,16,1,1);
+ClearGameObject(M2C_FIELD(&target_021cad24,s32 *,0xb2c),*(&target_021a2c64));
+ShowControlWithParams((u8*)arg0+63448,2,16,1,1);
 point.x=M2C_FIELD(&target_02205524,s32 *,304);
 point.y=M2C_FIELD(&target_02205524,s32 *,308)-0x70;
 *(struct Point*)((u8*)arg0+63628)=point;
-target_02005f8c(&target_020ca010,16);
+ResetMenuSoundState(&target_020ca010,16);
 }

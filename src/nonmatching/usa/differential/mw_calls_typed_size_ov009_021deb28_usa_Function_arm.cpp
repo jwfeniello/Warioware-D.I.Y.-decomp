@@ -1,3 +1,37 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define FillTilemapRange target_02008e20
+#define FillTileRect_02008ec0 target_02008ec0
+#define LoadScreenTilemap target_02009380
+#define LoadCharacterGraphicsFile target_020088e0
+#define LoadSceneCharResource target_0200aff0
+#define SetSceneLayerParams target_02008ddc
+#define LoadAndRegisterPaletteFile target_0200b288
+#define LoadAndRegisterTextureFile target_0200b360
+#define LoadBgPaletteSlot target_020085c0
+#define SetControlVisibility target_0200ea20
+#define DrawTaggedEntryLabel target_021e0dcc
+#define CopyTilemapRectangle target_0200906c
+#define CommitRecordSlotSave target_021e0f7c
+#define DrawRecordListRow target_021e3cb0
+#define AdvanceTileAnimationFrame target_021e1d2c
+#define ReleaseSceneResourceSlots target_021df5ac
+#define InitializeScenePromptControls target_02035678
+#define LoadMessageBank target_0200c2e0
+#define DestructSceneBase target_02003b50
+#define ApplyDisplaySettings target_02003e9c
+#define LoadTwoResources target_0200136c
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadSceneResourceDefault target_02007a58
+#define ResetBackgroundLayers target_02009b20
+#define AttachSpriteWidgetToVector target_020114b0
+#define SizeMenuScrollBar target_021e0098
+#define GetBitmapPixel target_0200962c
+#define AdvanceSequenceCounter target_02001c50
+#define SetWidgetSpritePriority target_0200a90c
+#define ShowControlWithParams target_02012198
+#define ApplySpriteOnce target_02005bbc
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -27,12 +61,12 @@ extern u8 target_021a2d24[];
 extern u8 target_021a5855[];
 extern u32 target_020bfc00[];
 extern s32 target_021e0f60[];
-extern s32 target_021e0f7c[];
+extern s32 CommitRecordSlotSave[];
 extern char target_021e3c6c[];
 extern char target_021e3c7c[];
 extern char target_021e3c8c[];
 extern char target_021e3c9c[];
-extern char target_021e3cb0[];
+extern char DrawRecordListRow[];
 extern char target_021e3cc4[];
 extern char target_021e3cd8[];
 extern char target_021e3cec[];
@@ -44,55 +78,55 @@ extern char target_021e3d4c[];
 extern char target_021e3d5c[];
 extern char target_021e3d6c[];
 extern char target_021e3d7c[];
-extern u8 target_021e1d2c[];
+extern u8 AdvanceTileAnimationFrame[];
 extern u8 target_021e236c[];
 extern u8 target_021e1018[];
 extern u8 target_021e206c[];
 extern u8 target_021e10d8[];
 extern u8 target_021e0f98[];
 
-void target_021df5ac(u8 *);
-void target_02035678(u8 *);
-void target_0200c2e0(void *, int);
-void target_02003b50(void *);
-void target_02003e9c(void *);
-void target_0200136c(const char *);
-int target_02007eb0(int);
-void target_02007a58(void *, const char *, int);
-void target_020088e0(int, const char *, int, int);
-void target_0200aff0(int, const char *, int, int);
-void target_02009b20(void *);
-void target_02008ddc(void *, int, int);
-void target_02008e20(void *, int);
-void target_02009380(void *, const char *, int, int);
-u32 target_0200b288(void *, const char *, int);
-u32 target_0200b360(void *, const char *, int);
-void target_020085c0(int, int);
-void target_020114b0(void *, void *, void *, int, void *, u32, u32, int);
-void target_02010eb0(void *, void *);
-void target_0200ea20(void *, int);
-void target_021e0098(u8 *);
-void target_021e0dcc(u8 *, int);
-int target_0200962c(void *, int);
-void target_02008ec0(void *, int, int, int, int, int);
-void target_0200906c(void *, int, int, int, int, void *, int, int);
-void target_02001c50(void *, int);
-void target_0200a90c(void *);
-void target_02012198(void *, int, int, int, int);
-void target_02005bbc(void *, int);
+void ReleaseSceneResourceSlots(u8 *);
+void InitializeScenePromptControls(u8 *);
+void LoadMessageBank(void *, int);
+void DestructSceneBase(void *);
+void ApplyDisplaySettings(void *);
+void LoadTwoResources(const char *);
+int GetSpriteShapeSizeIndex(int);
+void LoadSceneResourceDefault(void *, const char *, int);
+void LoadCharacterGraphicsFile(int, const char *, int, int);
+void LoadSceneCharResource(int, const char *, int, int);
+void ResetBackgroundLayers(void *);
+void SetSceneLayerParams(void *, int, int);
+void FillTilemapRange(void *, int);
+void LoadScreenTilemap(void *, const char *, int, int);
+u32 LoadAndRegisterPaletteFile(void *, const char *, int);
+u32 LoadAndRegisterTextureFile(void *, const char *, int);
+void LoadBgPaletteSlot(int, int);
+void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, u32, u32, int);
+void AttachChildToVector_02010eb0(void *, void *);
+void SetControlVisibility(void *, int);
+void SizeMenuScrollBar(u8 *);
+void DrawTaggedEntryLabel(u8 *, int);
+int GetBitmapPixel(void *, int);
+void FillTileRect_02008ec0(void *, int, int, int, int, int);
+void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
+void AdvanceSequenceCounter(void *, int);
+void SetWidgetSpritePriority(void *);
+void ShowControlWithParams(void *, int, int, int, int);
+void ApplySpriteOnce(void *, int);
 
 #define LOAD_PAL(slot, name) \
-    target_02007a58(target_021a0a6c + 12 * target_02007eb0(slot), name, 0)
+    LoadSceneResourceDefault(target_021a0a6c + 12 * GetSpriteShapeSizeIndex(slot), name, 0)
 
 #define MAKE_LIST(a0, a1, tbl, n, lo, hi) \
-    target_020114b0(self + (a0), self + (a1), tbl, n, OWNER, U32(lo), U32(hi), 0)
+    AttachSpriteWidgetToVector(self + (a0), self + (a1), tbl, n, OWNER, U32(lo), U32(hi), 0)
 
 #define SET_FLAGS(p) \
     *(u16 *)((p) + 0x164) = (u16)((*(u16 *)((p) + 0x164) & ~0xc00) | 0x800)
 
 #define DRAW_TAIL(r5)                                              \
-    target_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);           \
-    target_02008ec0(target_021a0ae4, 1, 0x2e, 0x1c, 0x12, r5)
+    FillTileRect_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);           \
+    FillTileRect_02008ec0(target_021a0ae4, 1, 0x2e, 0x1c, 0x12, r5)
 
 void ov009_021deb28_usa_Function(u8 *self)
 {
@@ -102,10 +136,10 @@ void ov009_021deb28_usa_Function(u8 *self)
     int r5;
     s32 v;
 
-    target_021df5ac(self);
-    target_02035678(self);
-    target_0200c2e0(target_021a2760, 0x21);
-    target_02003b50(target_020c94f4);
+    ReleaseSceneResourceSlots(self);
+    InitializeScenePromptControls(self);
+    LoadMessageBank(target_021a2760, 0x21);
+    DestructSceneBase(target_020c94f4);
     G32(0x130) = 0;
     G32(0x24) = 2;
     G32(0x64) = 1;
@@ -116,65 +150,65 @@ void ov009_021deb28_usa_Function(u8 *self)
     G32(0x190) = 3;
     G32(0x10) = 0x17;
     G32(0x138) = 0x13;
-    target_02003e9c(target_020c94f4);
-    target_0200136c(target_021e3c6c);
+    ApplyDisplaySettings(target_020c94f4);
+    LoadTwoResources(target_021e3c6c);
 
     LOAD_PAL(0x14, target_021e3c7c);
     LOAD_PAL(0x24, target_021e3c7c);
     LOAD_PAL(0x18, target_021e3c8c);
     LOAD_PAL(0x28, target_021e3c8c);
 
-    target_020088e0(0x14, target_021e3c9c, 0, 1);
-    target_020088e0(0x24, target_021e3cb0, 0, 1);
-    target_0200aff0(0x10, target_021e3cc4, 0, 1);
-    target_0200aff0(0x20, target_021e3cd8, 0, 1);
+    LoadCharacterGraphicsFile(0x14, target_021e3c9c, 0, 1);
+    LoadCharacterGraphicsFile(0x24, DrawRecordListRow, 0, 1);
+    LoadSceneCharResource(0x10, target_021e3cc4, 0, 1);
+    LoadSceneCharResource(0x20, target_021e3cd8, 0, 1);
 
-    target_02009b20(target_021a0ad0);
-    target_02008ddc(target_021a0b20, 2, 0);
-    target_02008ddc(target_021a0ae4, 2, 0);
+    ResetBackgroundLayers(target_021a0ad0);
+    SetSceneLayerParams(target_021a0b20, 2, 0);
+    SetSceneLayerParams(target_021a0ae4, 2, 0);
     for (i = 0; i < 8; i++)
         target_021a0ad0[0x10 + i * 0x14] = 1;
-    target_02008e20(target_021a0ae4, 0);
-    target_02008e20(target_021a0af8, 0);
-    target_02008e20(target_021a0b0c, 0);
-    target_02008e20(target_021a0b20, 0);
-    target_02008e20(target_021a0b34, 0);
-    target_02008e20(target_021a0b48, 0);
+    FillTilemapRange(target_021a0ae4, 0);
+    FillTilemapRange(target_021a0af8, 0);
+    FillTilemapRange(target_021a0b0c, 0);
+    FillTilemapRange(target_021a0b20, 0);
+    FillTilemapRange(target_021a0b34, 0);
+    FillTilemapRange(target_021a0b48, 0);
 
-    target_02009380(target_021a0ad0, target_021e3cec, 0, 0);
-    target_02009380(target_021a0ae4, target_021e3cfc, 0, 0);
-    target_02009380(target_021a0af8, target_021e3d10, 0, 0);
-    target_02009380(target_021a0b20, target_021e3d28, 0, 0);
-    target_02009380(target_021a0b34, target_021e3d3c, 0, 0);
+    LoadScreenTilemap(target_021a0ad0, target_021e3cec, 0, 0);
+    LoadScreenTilemap(target_021a0ae4, target_021e3cfc, 0, 0);
+    LoadScreenTilemap(target_021a0af8, target_021e3d10, 0, 0);
+    LoadScreenTilemap(target_021a0b20, target_021e3d28, 0, 0);
+    LoadScreenTilemap(target_021a0b34, target_021e3d3c, 0, 0);
     target_021a0ad0[0x10] = 1;
     target_021a0ad0[0x24] = 1;
     target_021a0ad0[0x60] = 1;
     target_021a0ad0[0x74] = 1;
 
-    U32(0x24c8) = target_0200b288(self + 0x24d0, target_021e3d4c, 1);
-    U32(0x24cc) = target_0200b360(self + 0x24d4, target_021e3d5c, 1);
-    U32(0x24d8) = target_0200b288(self + 0x24e0, target_021e3d6c, 0);
-    U32(0x24dc) = target_0200b360(self + 0x24e4, target_021e3d7c, 0);
+    U32(0x24c8) = LoadAndRegisterPaletteFile(self + 0x24d0, target_021e3d4c, 1);
+    U32(0x24cc) = LoadAndRegisterTextureFile(self + 0x24d4, target_021e3d5c, 1);
+    U32(0x24d8) = LoadAndRegisterPaletteFile(self + 0x24e0, target_021e3d6c, 0);
+    U32(0x24dc) = LoadAndRegisterTextureFile(self + 0x24e4, target_021e3d7c, 0);
 
     for (i = 0x14; i < 0x18; i++)
-        target_020085c0(i, 0);
+        LoadBgPaletteSlot(i, 0);
     for (i = 0x24; i < 0x28; i++)
-        target_020085c0(i, 0);
+        LoadBgPaletteSlot(i, 0);
 
-    MAKE_LIST(0x3be8, 0x3cc0, target_021e1d2c, 1, 0x24d0, 0x24d4);
+    MAKE_LIST(0x3be8, 0x3cc0, AdvanceTileAnimationFrame, 1, 0x24d0, 0x24d4);
     MAKE_LIST(0x3e30, 0x3f08, target_021e236c, 0x64, 0x24d0, 0x24d4);
     MAKE_LIST(0xcec8, 0xcfa0, target_021e1018, 3, 0x24d0, 0x24d4);
     MAKE_LIST(0xd3f0, 0xd4c8, target_021e206c, 0xc, 0x24d0, 0x24d4);
     MAKE_LIST(0xe608, 0xe6e0, target_021e10d8, 0x1b, 0x24e0, 0x24e4);
     MAKE_LIST(0x10db0, 0x10e88, target_021e0f98, 2, 0x24d0, 0x24d4);
 
-    target_02010eb0(self + 0x38, self + 0x3e30);
-    target_02010eb0(self + 0x38, self + 0xcec8);
-    target_02010eb0(self + 0x38, self + 0xd3f0);
-    target_02010eb0(self + 0x38, self + 0xe608);
-    target_02010eb0(self + 0x38, self + 0x3be8);
-    target_02010eb0(self + 0x38, self + 0x10db0);
-    target_02010eb0(self + 0x38, self + 0x11168);
+    AttachChildToVector_02010eb0(self + 0x38, self + 0x3e30);
+    AttachChildToVector_02010eb0(self + 0x38, self + 0xcec8);
+    AttachChildToVector_02010eb0(self + 0x38, self + 0xd3f0);
+    AttachChildToVector_02010eb0(self + 0x38, self + 0xe608);
+    AttachChildToVector_02010eb0(self + 0x38, self + 0x3be8);
+    AttachChildToVector_02010eb0(self + 0x38, self + 0x10db0);
+    AttachChildToVector_02010eb0(self + 0x38, self + 0x11168);
 
     *(u8 **)(self + 0x111c0) = OWNER;
     U8(0x11189) |= 1;
@@ -204,33 +238,33 @@ void ov009_021deb28_usa_Function(u8 *self)
             U32(0x11258)++;
     }
     if (U32(0x11258) == 0)
-        target_0200ea20(self + 0xcfa0, 0);
+        SetControlVisibility(self + 0xcfa0, 0);
 
-    target_021e0098(self);
+    SizeMenuScrollBar(self);
     idx = target_021a5855[U32(0x1125c)];
     n = S32(0x11258) - 1;
     U32(0x11260) = idx;
     if (U8(0x24e8 + idx) == 0)
-        target_021e0dcc(self, idx);
+        DrawTaggedEntryLabel(self, idx);
 
     U16(0xd296) = (u16)(S16(0x3f1e) + n * 0x13 + 0xf);
-    r5 = target_0200962c(target_021a0ae4, 0);
+    r5 = GetBitmapPixel(target_021a0ae4, 0);
     if (U32(0x11258) == 0) {
-        target_02008ec0(target_021a0ae4, 2, 0, 0x1b, 0x13, r5);
-        target_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);
+        FillTileRect_02008ec0(target_021a0ae4, 2, 0, 0x1b, 0x13, r5);
+        FillTileRect_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);
         DRAW_TAIL(r5);
     } else if (n < 7) {
-        target_02008ec0(target_021a0ae4, 2, target_021e0f60[n], 0x1b, target_021e0f7c[n], r5);
-        target_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);
+        FillTileRect_02008ec0(target_021a0ae4, 2, target_021e0f60[n], 0x1b, CommitRecordSlotSave[n], r5);
+        FillTileRect_02008ec0(target_021a0ae4, 2, 0, 0x1b, 1, r5);
         DRAW_TAIL(r5);
     } else {
-        target_0200906c(target_021a0ae4, 0, 0x13, 0x1c, 0x13, target_021a0ae4, 0, 0);
-        target_0200906c(target_021a0ae4, 0, 0x26, 0x1c, 0x13, target_021a0ae4, 0, 0);
+        CopyTilemapRectangle(target_021a0ae4, 0, 0x13, 0x1c, 0x13, target_021a0ae4, 0, 0);
+        CopyTilemapRectangle(target_021a0ae4, 0, 0x26, 0x1c, 0x13, target_021a0ae4, 0, 0);
         DRAW_TAIL(r5);
     }
 
     U32(0x11248) = 0;
-    target_02001c50(self + 0x11244, 0);
+    AdvanceSequenceCounter(self + 0x11244, 0);
 
     U32(0x112a4) = 0xa0;
     G32(0x1e0) = -0xa0;
@@ -245,19 +279,19 @@ void ov009_021deb28_usa_Function(u8 *self)
     U8(0x3e50) |= 0x80;
     U8(0xd410) |= 0x80;
     U8(0x110d7) |= 1;
-    target_0200a90c(self + 0x110c0);
+    SetWidgetSpritePriority(self + 0x110c0);
 
     if (U32(0x11258) == 0)
-        target_0200ea20(self + 0x3e30, 0);
+        SetControlVisibility(self + 0x3e30, 0);
 
     for (i = 0; i < 0x10; i++) {
         if (U8(0x24e8 + i) == 0)
-            target_021e0dcc(self, i);
+            DrawTaggedEntryLabel(self, i);
     }
 
-    target_02012198(self + 0x11168, 1, 0x10, 1, 1);
+    ShowControlWithParams(self + 0x11168, 1, 0x10, 1, 1);
     U32(0x1121c) = target_020bfc00[0];
     U32(0x11220) = target_020bfc00[1];
-    target_02005bbc(self + 0x128, 0x13a);
+    ApplySpriteOnce(self + 0x128, 0x13a);
 }
 }

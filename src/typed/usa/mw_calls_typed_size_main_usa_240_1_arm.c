@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetMenuEntriesField58 main_020116e0_usa_typed
+#define SetWidgetListVisibility main_020116a4_usa_typed
+#define GetEntryAt target_0201168c
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,26 +39,26 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern void * target_0201168c();
-extern void target_0200ea20();
+extern void * GetEntryAt();
+extern void SetControlVisibility();
 
-void  main_020116e0_usa_typed(void *a1, int a2)
+void  SetMenuEntriesField58(void *a1, int a2)
 {
   unsigned int i; 
 
   for ( i = 0; i < *((u32 *)a1 + 51); ++i )
-    *((u32 *)target_0201168c(a1, i) + 22) = a2;
+    *((u32 *)GetEntryAt(a1, i) + 22) = a2;
 }
 
-void  main_020116a4_usa_typed(void *a1, int a2)
+void  SetWidgetListVisibility(void *a1, int a2)
 {
   unsigned int i; 
   void *v5; 
 
   for ( i = 0; i < *((u32 *)a1 + 51); ++i )
   {
-    v5 = target_0201168c(a1, i);
-    target_0200ea20(v5, a2);
+    v5 = GetEntryAt(a1, i);
+    SetControlVisibility(v5, a2);
   }
 }
 

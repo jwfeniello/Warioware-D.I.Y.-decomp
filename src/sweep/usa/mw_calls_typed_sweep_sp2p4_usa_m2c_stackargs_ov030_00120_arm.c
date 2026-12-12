@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WakeThreadIfNotDone target_020933e0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -35,7 +38,7 @@ extern M2C_UNK target_0224f770;
 extern M2C_UNK target_0224f78c;
 extern M2C_UNK target_0224f7ac;
 extern s8 *target_02252768;
-s32 target_020933e0(void *);
+s32 WakeThreadIfNotDone(void *);
 s32 target_0220ff60(void);
 s32 target_0220ffec(void);
 void target_02211430(void *);
@@ -79,7 +82,7 @@ void ov030_02212738_usa_m2c_stackargs_sweep_sp2p4_natural(void) {
     }
     target_0220ff60();
     if (M2C_FIELD(M2C_FIELD(&target_02252768, s8 **, 0), s32 *, 0x1188) != 0) {
-        target_020933e0(M2C_FIELD(&target_02252768, s8 **, 0) + 0x111C);
+        WakeThreadIfNotDone(M2C_FIELD(&target_02252768, s8 **, 0) + 0x111C);
     }
     M2C_FIELD(M2C_FIELD(&target_02252768, s8 **, 0), s32 *, 0x1004) = -7;
 }

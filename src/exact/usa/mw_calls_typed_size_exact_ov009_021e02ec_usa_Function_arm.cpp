@@ -1,3 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateMenuListScrollAnimation ov009_021e02ec_usa_Function
+#define DrawTaggedEntryLabel target_021e0dcc
+#define SetControlVisibility target_0200ea20
+#define DrawMenuEntrySelection target_021e06fc
+#define AdvanceSequenceCounter target_02001c50
+#define SetWidgetSpritePriority target_0200a90c
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define InterpolateQuadratic target_0200c4e8
+#define StartInterpolationReversed target_0200c558
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -8,31 +19,31 @@ extern u8 target_021a2d24[];
 extern u8 target_021a5855[];
 extern u8 target_021a58d5[];
 struct CAD { u8 pad[0xb08]; u8 f; }; extern CAD target_021cad24;
-void target_02001c50(void *, int);
-void target_021e0dcc(u8 *, int);
-void target_0200ea20(void *, int);
-void target_0200a90c(void *);
-void target_0200f084(void *, int, int, int, int);
-int target_0200c4e8(int, int, int, int, int);
-int target_0200c558(int, int, int, int, int);
-void target_021e06fc(u8 *, int);
+void AdvanceSequenceCounter(void *, int);
+void DrawTaggedEntryLabel(u8 *, int);
+void SetControlVisibility(void *, int);
+void SetWidgetSpritePriority(void *);
+void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+int InterpolateQuadratic(int, int, int, int, int);
+int StartInterpolationReversed(int, int, int, int, int);
+void DrawMenuEntrySelection(u8 *, int);
 }
 
 #define W(o) (*(s32 *)(self + (o)))
 #define H(o) (*(s16 *)(self + (o)))
 #define B(o) (*(u8 *)(self + (o)))
 
-extern "C" void ov009_021e02ec_usa_Function(u8 *self) {
+extern "C" void UpdateMenuListScrollAnimation(u8 *self) {
   int i;
   int r4;
   int r5;
   int vb = *(s32 *)(*(u8 **)self - 0xc);
-  target_02001c50(self + 0x11244, *(s32 *)(self + vb + 0x1c));
+  AdvanceSequenceCounter(self + 0x11244, *(s32 *)(self + vb + 0x1c));
   switch (W(0x11244)) {
   case 0:
     for (i = 0; i < 0x80; i++) {
       if (*(self + i + 0x24e8) == 0) {
-        target_021e0dcc(self, i);
+        DrawTaggedEntryLabel(self, i);
         break;
       }
     }
@@ -42,17 +53,17 @@ extern "C" void ov009_021e02ec_usa_Function(u8 *self) {
   case 1: {
     for (i = 0; i < 0x80; i++) {
       if (*(self + i + 0x24e8) == 0)
-        target_021e0dcc(self, i);
+        DrawTaggedEntryLabel(self, i);
     }
     int v = (12 - W(0x11250) / 4096) * 0x155;
     if (v < 1) {
-      target_0200ea20(self + 0x10ff8, 0);
+      SetControlVisibility(self + 0x10ff8, 0);
       v = 1;
     }
     W(0x110d0) = v;
-    target_0200a90c(self + 0x110c0);
+    SetWidgetSpritePriority(self + 0x110c0);
     if (W(0x11250) > 0x10000) {
-      target_0200ea20(self + 0x10db0, 0);
+      SetControlVisibility(self + 0x10db0, 0);
       *(s32 *)(target_020c94f4 + 0x10) = 0x13;
       W(0x11248) = 2;
       W(0x1125c) = 0;
@@ -62,7 +73,7 @@ extern "C" void ov009_021e02ec_usa_Function(u8 *self) {
           break;
         }
       }
-      target_0200f084(self + 0xcfa0, 0x78, (s16)(W(0x1125c) * 0x13 + 0x18), 0,
+      MoveWidgetToAbsolutePositionAlt(self + 0xcfa0, 0x78, (s16)(W(0x1125c) * 0x13 + 0x18), 0,
                       4);
     }
     break;
@@ -96,7 +107,7 @@ extern "C" void ov009_021e02ec_usa_Function(u8 *self) {
         target_021a58d5[idx] = 2;
         target_021cad24.f = 1;
       }
-      target_021e06fc(self, W(0x11260));
+      DrawMenuEntrySelection(self, W(0x11260));
       B(0x3c08) &= ~0x80;
       B(0x3e50) &= ~0x80;
       B(0xd410) &= ~0x80;
@@ -108,19 +119,19 @@ extern "C" void ov009_021e02ec_usa_Function(u8 *self) {
     if (W(0x11258) != 0 && W(0x11250) > 0x2000 && W(0x112b0) != 0) {
       W(0x112b0)--;
       W(0x112a4) =
-          target_0200c4e8(8 - W(0x112b0), 0, 8, W(0x112ac), W(0x112a8));
+          InterpolateQuadratic(8 - W(0x112b0), 0, 8, W(0x112ac), W(0x112a8));
     }
     break;
   case 4:
     if (W(0x112b0) != 0) {
       W(0x112b0)--;
       W(0x112a4) =
-          target_0200c558(8 - W(0x112b0), 0, 8, W(0x112ac), W(0x112a8));
+          StartInterpolationReversed(8 - W(0x112b0), 0, 8, W(0x112ac), W(0x112a8));
       if (W(0x112b0) == 0 && W(0x112a4) != 0) {
         W(0x112b0) = 8;
         W(0x112ac) = W(0x112a4);
         W(0x112a8) = 0;
-        target_021e06fc(self, W(0x11260));
+        DrawMenuEntrySelection(self, W(0x11260));
         W(0x11248) = 3;
       }
     }

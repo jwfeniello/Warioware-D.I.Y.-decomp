@@ -1,4 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartFadeAndSetCursor_021df664 ov010_021df664_usa_point_update
+#define ShowControlWithParams target_02012198
+#define ActivateButtonAndPlaySound target_02037bd4
+#define FreeHeapLocked target_0200274c
+#define PlaySoundEffect target_02005ba4
+#define ReleaseTileBuffer target_02008dec
+#define SetSpriteAnimationIndex target_0200aa2c
+#define FreeResourceSlot target_0200c390
+#define StartInterpolationReversed target_0200c558
+#define StartWidgetMotionDefault target_0200d75c
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define DestroySceneWidgetResources target_02035ad4
+#define IsSceneEntryTypeSelectable target_021dffe4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,30 +50,30 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern M2C_UNK target_020c94f4;
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_021e1920;
-extern s32 target_0200274c();
-extern s32 target_02005ba4();
-extern s32 target_02008dec();
-extern s32 target_0200aa2c();
-extern s32 target_0200c390();
-extern s32 target_0200c558();
-extern s32 target_0200d75c();
-extern s32 target_0200d814();
-extern s32 target_0200ea20();
-extern s32 target_0200f084();
-extern s32 target_02012198();
-extern s32 target_02035ad4();
-extern s32 target_02037bd4();
+extern s32 FreeHeapLocked();
+extern s32 PlaySoundEffect();
+extern s32 ReleaseTileBuffer();
+extern s32 SetSpriteAnimationIndex();
+extern s32 FreeResourceSlot();
+extern s32 StartInterpolationReversed();
+extern s32 StartWidgetMotionDefault();
+extern s32 UpdateAnimationTimer();
+extern s32 SetControlVisibility();
+extern s32 MoveWidgetToAbsolutePositionAlt();
+extern s32 ShowControlWithParams();
+extern s32 DestroySceneWidgetResources();
+extern s32 ActivateButtonAndPlaySound();
 extern s32 target_021a2760;
-extern s32 target_021dffe4();
+extern s32 IsSceneEntryTypeSelectable();
 extern u8 target_021a5955;
 
-void ov010_021df664_usa_point_update(void *arg0, s32 arg1) {
+void StartFadeAndSetCursor_021df664(void *arg0, s32 arg1) {
     s32 outgoing_0;
 
     outgoing_0 = 0;
-    target_02037bd4((s32) arg0, (void *) arg1, 0U, 1, outgoing_0);
+    ActivateButtonAndPlaySound((s32) arg0, (void *) arg1, 0U, 1, outgoing_0);
     outgoing_0 = 1;
-    target_02012198((s32) (arg0 + 0x27234), 2, 0x10, 1, (s8) outgoing_0);
+    ShowControlWithParams((s32) (arg0 + 0x27234), 2, 0x10, 1, (s8) outgoing_0);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&target_021e1920, s32 *, 0x98);

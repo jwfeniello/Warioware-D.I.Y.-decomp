@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PushAnimationKeyframe main_0200d7bc_usa_m2c_sweep_sp2p4_frame_c
+#define VectorPushBack target_0200d4f0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,9 +29,9 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern s32 target_0200d4f0();
+extern s32 VectorPushBack();
 
-void main_0200d7bc_usa_m2c_sweep_sp2p4_frame_c(void *arg0, u16 arg1, s16 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, s16 arg7) {
+void PushAnimationKeyframe(void *arg0, u16 arg1, s16 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6, s16 arg7) {
     struct {
         u16 sp0;
         s16 sp2;
@@ -56,6 +60,6 @@ void main_0200d7bc_usa_m2c_sweep_sp2p4_frame_c(void *arg0, u16 arg1, s16 arg2, s
         M2C_FIELD(arg0, s16 *, 0x14) = arg3;
         M2C_FIELD(arg0, s16 *, 0x16) = arg4;
     }
-    target_0200d4f0(arg0 + 0x20, &frame.sp0);
+    VectorPushBack(arg0 + 0x20, &frame.sp0);
 }
 

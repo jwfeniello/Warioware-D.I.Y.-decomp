@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SplitNumberIntoDigits ov005_021de7d4_usa_typed
+#define _s32_div_f target_020b3f68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,16 +37,16 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_020b3f68();
+extern int _s32_div_f();
 
-void  ov005_021de7d4_usa_typed(void *a1, unsigned int a2, unsigned int a3)
+void  SplitNumberIntoDigits(void *a1, unsigned int a2, unsigned int a3)
 {
   unsigned int i; 
   unsigned int v7; 
 
   for ( i = 0; i < a2; ++i )
   {
-    v7 = target_020b3f68(a3, 10);
+    v7 = _s32_div_f(a3, 10);
     *((u32 *)a1 + i) = a3 - 10 * v7;
     a3 = v7;
   }

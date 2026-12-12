@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AllocChannelBufferAligned main_0201e23c_usa_m2c_abi_sweep_sp2p4_natural
+#define CallChannelFreeCallback main_0201e2ac_usa_m2c_abi_sweep_sp2p4_natural
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,37 +35,37 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0201856c();
+M2C_UNK MemCopyWrapper();
 
-s32 main_0201e23c_usa_m2c_abi_sweep_sp2p4_natural(void *arg0, s32 arg1) {
+s32 AllocChannelBufferAligned(void *arg0, s32 arg1) {
     s32 (*temp_r1)(s32);
     s32 var_r4;
 
     var_r4 = 0;
     if (M2C_FIELD(arg0, s32 (**)(s32), 4) == NULL) {
-        target_0201856c(0x176A);
+        MemCopyWrapper(0x176A);
     }
     temp_r1 = M2C_FIELD(arg0, s32 (**)(s32), 4);
     if (temp_r1 != NULL) {
         var_r4 = temp_r1(arg1);
     }
     if (var_r4 == 0) {
-        target_0201856c(0x176D);
+        MemCopyWrapper(0x176D);
     }
     if (var_r4 & 0x1F) {
-        target_0201856c(0x176E);
+        MemCopyWrapper(0x176E);
     }
     return var_r4;
 }
 
-void main_0201e2ac_usa_m2c_abi_sweep_sp2p4_natural(void *arg0, s32 arg1) {
+void CallChannelFreeCallback(void *arg0, s32 arg1) {
     M2C_UNK (*temp_r1)(s32);
 
     if (M2C_FIELD(arg0, M2C_UNK (**)(s32), 8) == NULL) {
-        target_0201856c(0x1774);
+        MemCopyWrapper(0x1774);
     }
     if (arg1 == 0) {
-        target_0201856c(0x1775);
+        MemCopyWrapper(0x1775);
     }
     temp_r1 = M2C_FIELD(arg0, M2C_UNK (**)(s32), 8);
     if ((temp_r1 != NULL) && (arg1 != 0)) {

@@ -1,3 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ServiceSendQueue main_0201b56c_usa_ServiceSendQueue
+#define MemCopyWrapper target_0201856c
+#define IsChannelRegistered target_02019c30
+#define UpdateChannelRecordQueue_0201bfc8 target_0201bfc8
+#define ResetChannelRequest target_020186dc
+#define SetRecordAndSize target_0201b79c
+#define GetActiveChannelMask_0201996c target_0201996c
+#define AssertChannelStateMatches target_02018744
+#define RegisterChannelItem target_020199fc
+#define NextSequenceNumber target_0201c338
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -6,19 +18,19 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 
-extern "C" int target_02019c30(u8 *self);
-extern "C" void target_0201bfc8(u8 *self, u8 *msg);
-extern "C" void target_020186dc(u8 *queue);
-extern "C" void target_0201856c(int line);
-extern "C" void target_0201b79c(u8 *queue, u8 *entry);
-extern "C" u32 target_0201996c(u8 *self, int a);
-extern "C" void target_02018744(u8 *queue, int a);
-extern "C" void target_020199fc(u8 *self, u8 *queue);
-extern "C" void target_0201c338(u8 *self, u8 *p);
+extern "C" int IsChannelRegistered(u8 *self);
+extern "C" void UpdateChannelRecordQueue_0201bfc8(u8 *self, u8 *msg);
+extern "C" void ResetChannelRequest(u8 *queue);
+extern "C" void MemCopyWrapper(int line);
+extern "C" void SetRecordAndSize(u8 *queue, u8 *entry);
+extern "C" u32 GetActiveChannelMask_0201996c(u8 *self, int a);
+extern "C" void AssertChannelStateMatches(u8 *queue, int a);
+extern "C" void RegisterChannelItem(u8 *self, u8 *queue);
+extern "C" void NextSequenceNumber(u8 *self, u8 *p);
 
 static inline u32 AidMask(u8 *self, u32 aid) {
     u32 m = 1 << aid;
-    return target_0201996c(self, 0) & m;
+    return GetActiveChannelMask_0201996c(self, 0) & m;
 }
 
 #define U32(p, o) (*(u32 *)((p) + (o)))
@@ -34,8 +46,8 @@ static inline bool IsCtl(u8 *e) {
     return false;
 }
 
-extern "C" void main_0201b56c_usa_ServiceSendQueue(u8 *self, u8 *queue) {
-    if (target_02019c30(self) != 0)
+extern "C" void ServiceSendQueue(u8 *self, u8 *queue) {
+    if (IsChannelRegistered(self) != 0)
         return;
     u8 *msg = *(u8 **)(queue + 0x48);
     if (msg != 0) {
@@ -57,15 +69,15 @@ extern "C" void main_0201b56c_usa_ServiceSendQueue(u8 *self, u8 *queue) {
             break;
         }
         }
-        target_0201bfc8(self, msg);
+        UpdateChannelRecordQueue_0201bfc8(self, msg);
     }
-    target_020186dc(queue);
+    ResetChannelRequest(queue);
     if (U32(self, 0x8ac) == 0)
         return;
     u8 *found = 0;
     for (u32 i = 0; i < U32(self, 0x8ac); i++) {
         if (*(u8 **)(self + i * 4 + 0x7ac) == 0)
-            target_0201856c(0xba4);
+            MemCopyWrapper(0xba4);
         u8 *e = ((u8 **)(self + 0x7ac))[i];
         if (*(u16 *)(e + 0x12) != 0)
             continue;
@@ -83,17 +95,17 @@ extern "C" void main_0201b56c_usa_ServiceSendQueue(u8 *self, u8 *queue) {
         return;
     u32 aid = found[0x10];
     if (aid >= 16 || (self + aid * 12)[0x1520] == 0) {
-        target_0201856c(0xbc5);
+        MemCopyWrapper(0xbc5);
         return;
     }
     *(u16 *)(found + 0x12) = *(u16 *)(found + 0x14);
-    target_0201b79c(queue, found);
+    SetRecordAndSize(queue, found);
     U32(queue, 0x4c) = U32(self, 0x8b0);
     u32 mask = AidMask(self, found[0x10]);
-    target_02018744(queue, 0);
+    AssertChannelStateMatches(queue, 0);
     U32(queue, 0x34) = mask;
     if (mask == 0)
-        target_0201856c(0xbdc);
-    target_020199fc(self, queue);
-    target_0201c338(self, self + 0x8b0);
+        MemCopyWrapper(0xbdc);
+    RegisterChannelItem(self, queue);
+    NextSequenceNumber(self, self + 0x8b0);
 }

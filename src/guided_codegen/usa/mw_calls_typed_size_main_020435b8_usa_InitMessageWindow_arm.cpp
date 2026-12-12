@@ -1,15 +1,22 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitMessageWindow main_020435b8_usa_InitMessageWindow
+#define ConstructImageBuffer target_01ff81c4
+#define ConstructSceneControlBase target_02008c18
+#define InitTextStringBuffer target_0200c034
+#define InitSoundHandle target_02005b54
+/* NAMES END */
 typedef unsigned char u8;
 struct TextFlags {
   u8 a : 1, b : 1, c : 1, d : 1, e : 1, reserved : 3;
 };
-extern "C" void target_01ff81c4(u8 *), target_02008c18(u8 *),
-    target_0200c034(u8 *), target_02005b54(u8 *);
+extern "C" void ConstructImageBuffer(u8 *), ConstructSceneControlBase(u8 *),
+    InitTextStringBuffer(u8 *), InitSoundHandle(u8 *);
 
-extern "C" u8 *main_020435b8_usa_InitMessageWindow(u8 *self) {
-  target_01ff81c4(self);
-  target_02008c18(self + 0x28);
-  target_0200c034(self + 0x64);
-  target_02005b54(self + 0xd0);
+extern "C" u8 *InitMessageWindow(u8 *self) {
+  ConstructImageBuffer(self);
+  ConstructSceneControlBase(self + 0x28);
+  InitTextStringBuffer(self + 0x64);
+  InitSoundHandle(self + 0xd0);
   *(int *)(self + 0xbc) = 0;
   *(int *)(self + 0xc0) = 0;
   self[0xc4] = 0;

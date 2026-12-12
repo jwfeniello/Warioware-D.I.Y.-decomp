@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateStageLayerBlendAndVisibility ov021_021ed0b4_usa_m2c_records_members_sweep_sp2p4_natural
+#define SetControlVisibility target_0200ea20
+#define SetStageLayerBlendLevel target_021ed250
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +34,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
@@ -43,10 +48,10 @@ struct Data_func_ov021_021ed0b4_arg1 {
     s16 field_16;
 };
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_021ed250(void *, s32);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetStageLayerBlendLevel(void *, s32);
 
-void ov021_021ed0b4_usa_m2c_records_members_sweep_sp2p4_natural(struct Data_func_ov021_021ed0b4_arg0 *arg0, struct Data_func_ov021_021ed0b4_arg1 *arg1, s32 arg2) {
+void UpdateStageLayerBlendAndVisibility(struct Data_func_ov021_021ed0b4_arg0 *arg0, struct Data_func_ov021_021ed0b4_arg1 *arg1, s32 arg2) {
     s16 var_r4;
     s32 temp_r1;
     u32 temp_r0;
@@ -61,9 +66,9 @@ void ov021_021ed0b4_usa_m2c_records_members_sweep_sp2p4_natural(struct Data_func
     }
     temp_r0 = arg0->field_461a8;
     if (temp_r0 == 0) {
-        target_0200ea20((struct Data_func_0200ea20_arg0 *) arg1, 1);
+        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) arg1, 1);
     } else if ((s32) (arg2 - temp_r0) >= 8) {
-        target_0200ea20((struct Data_func_0200ea20_arg0 *) arg1, 0);
+        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) arg1, 0);
     }
     temp_r1 = arg2 + 0x294;
     arg1->field_16 = var_r4;
@@ -71,6 +76,6 @@ void ov021_021ed0b4_usa_m2c_records_members_sweep_sp2p4_natural(struct Data_func
         return;
     }
     temp_r0_2 = 0x319 - temp_r1;
-    target_021ed250(arg0, ((s32) (temp_r0_2 + (temp_r0_2 >> 0x1F)) >> 1) - 0x10);
+    SetStageLayerBlendLevel(arg0, ((s32) (temp_r0_2 + (temp_r0_2 >> 0x1F)) >> 1) - 0x10);
 }
 

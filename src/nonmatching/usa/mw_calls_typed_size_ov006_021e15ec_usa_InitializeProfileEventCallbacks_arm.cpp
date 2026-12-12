@@ -1,7 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define __sinit_ov006_021e15ec ov006_021e15ec_usa_InitializeProfileEventCallbacks
+#define GetRuleFrameEntry target_021e1a2c
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef MemberCallbackRecord Callback;
 extern "C" Callback target_021e17a0[];
-extern "C" Callback target_021e1a2c[];
+extern "C" Callback GetRuleFrameEntry[];
 extern "C" Callback target_021e1aec[];
 extern "C" Callback target_021e1da4[];
 extern "C" Callback target_021e1ea4[];
@@ -10,9 +14,9 @@ static inline Callback adjustCallback(Callback cb, int adjustment) {
   return cb;
 }
 
-extern "C" void ov006_021e15ec_usa_InitializeProfileEventCallbacks() {
-  target_021e1a2c[3] = adjustCallback(target_021e17a0[24], -112);
-  target_021e1a2c[11] = adjustCallback(target_021e17a0[14], -112);
+extern "C" void __sinit_ov006_021e15ec() {
+  GetRuleFrameEntry[3] = adjustCallback(target_021e17a0[24], -112);
+  GetRuleFrameEntry[11] = adjustCallback(target_021e17a0[14], -112);
   target_021e1ea4[3] = adjustCallback(target_021e17a0[16], -112);
   target_021e1ea4[11] = adjustCallback(target_021e17a0[7], -112);
   target_021e1ea4[19] = adjustCallback(target_021e17a0[19], -112);

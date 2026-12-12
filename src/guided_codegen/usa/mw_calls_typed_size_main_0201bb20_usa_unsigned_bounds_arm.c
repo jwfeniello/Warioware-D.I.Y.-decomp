@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateChannelRecordQueue_0201bb20 main_0201bb20_usa_unsigned_bounds
+#define EnqueueChannelRecord target_0201b9c4
+#define GetChannelSlotValue target_0201a64c
+#define GetActiveChannelMask_0201996c target_0201996c
+#define ClearChannelRecord target_0201b554
+#define SetRecordBlockField30 target_02018c00
+#define ContainsMessage target_0201b97c
+#define CountActiveChannelSlots target_020199c0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,16 +35,16 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_02018c00();
-extern s32 target_0201b97c();
-extern s32 target_0201b9c4();
-s16 target_0201a64c();
-s32 target_0201996c();
-u32 target_020199c0();
-void target_0201b554();
+M2C_UNK SetRecordBlockField30();
+extern s32 ContainsMessage();
+extern s32 EnqueueChannelRecord();
+s16 GetChannelSlotValue();
+s32 GetActiveChannelMask_0201996c();
+u32 CountActiveChannelSlots();
+void ClearChannelRecord();
 void target_0201bb20();
 
-void main_0201bb20_usa_unsigned_bounds(s32 *arg0, u8 arg1, s8 arg2) {
+void UpdateChannelRecordQueue_0201bb20(s32 *arg0, u8 arg1, s8 arg2) {
     struct {
         u8 sp0;
         u8 pad_1[3];
@@ -54,11 +64,11 @@ void main_0201bb20_usa_unsigned_bounds(s32 *arg0, u8 arg1, s8 arg2) {
     s32 var_r8;
     u8 var_r7;
 
-    target_0201b554(arg0, (s32) &frame.sp0);
+    ClearChannelRecord(arg0, (s32) &frame.sp0);
     frame.sp0 = 3;
     frame.sp4 = arg1;
     frame.sp5 = arg2;
-    frame.sp6 = target_0201a64c(arg0, arg1);
+    frame.sp6 = GetChannelSlotValue(arg0, arg1);
     if (M2C_FIELD(arg0, u8 *, 4) == 0) {
         var_r0 = 1;
     } else {
@@ -67,13 +77,13 @@ void main_0201bb20_usa_unsigned_bounds(s32 *arg0, u8 arg1, s8 arg2) {
     if (var_r0 <= 0U) {
         var_r8 = 1;
     } else {
-        var_r8 = target_0201996c(arg0, 0);
+        var_r8 = GetActiveChannelMask_0201996c(arg0, 0);
     }
     var_r7 = 0;
     do {
         if (var_r8 & (1 << var_r7)) {
             frame.sp10 = var_r7;
-            target_0201b9c4((s32) arg0, &frame.sp0);
+            EnqueueChannelRecord((s32) arg0, &frame.sp0);
         }
         var_r7 += 1;
     } while ((u32) var_r7 < 0x10U);

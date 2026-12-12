@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitializeReverseResourceCursor main_0200ffb8_usa_InitializeReverseResourceCursor
+#define GetVectorElementPtr target_0200ffe0
+/* NAMES END */
 struct Cursor {
   void **position;
 };
@@ -6,13 +10,13 @@ struct ReverseCursor {
   Cursor base;
 };
 struct Sequence;
-extern "C" void target_0200ffe0(Cursor *, Sequence *);
+extern "C" void GetVectorElementPtr(Cursor *, Sequence *);
 
 extern "C" void
-main_0200ffb8_usa_InitializeReverseResourceCursor(ReverseCursor *self,
+InitializeReverseResourceCursor(ReverseCursor *self,
                                                   Sequence *seq) {
   Cursor end;
-  target_0200ffe0(&end, seq);
+  GetVectorElementPtr(&end, seq);
   Cursor copy = end;
   self->base.position = copy.position;
 }

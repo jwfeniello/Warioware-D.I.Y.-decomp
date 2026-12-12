@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MemCopyBytes target_020a8c44
+#define Strlen_020ab40c target_020ab40c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -63,8 +67,8 @@ extern char target_021cd45d;
 extern char target_021cd45e;
 extern char target_021cd45f;
 extern int target_0206fbc4();
-extern int target_020a8c44();
-extern int target_020ab40c();
+extern int MemCopyBytes();
+extern int Strlen_020ab40c();
 extern unsigned int target_021cd47c;
 
 void main_0206fcb0_usa_angr(st_206fcb0_0 *a0)
@@ -127,8 +131,8 @@ LABEL_206fd6a:
     v16 = target_021cd45d;
     v17 = target_021cd45e;
     v18 = target_021cd45f;
-    if (target_020ab40c(&target_021ccaf8))
-        target_020a8c44(v19, &target_021ccaf8, 50);
+    if (Strlen_020ab40c(&target_021ccaf8))
+        MemCopyBytes(v19, &target_021ccaf8, 50);
     target_0206fbc4(a0->field_0, target_021cd47c, 27901, &v0, 73);
     return;
 }

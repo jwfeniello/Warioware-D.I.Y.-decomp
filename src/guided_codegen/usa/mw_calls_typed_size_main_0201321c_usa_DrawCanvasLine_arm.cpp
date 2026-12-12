@@ -1,12 +1,17 @@
-extern "C" int target_020a7c54(int);
-extern "C" void target_01ff89bc(void *, int, int, int);
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawCanvasLine main_0201321c_usa_DrawCanvasLine
+#define Abs_020a7c54 target_020a7c54
+#define SetCanvasPixel target_01ff89bc
+/* NAMES END */
+extern "C" int Abs_020a7c54(int);
+extern "C" void SetCanvasPixel(void *, int, int, int);
 
-extern "C" void main_0201321c_usa_DrawCanvasLine(void *canvas, int x, int y,
+extern "C" void DrawCanvasLine(void *canvas, int x, int y,
                                                  int endX, int endY,
                                                  int color) {
   int error;
-  int dx = target_020a7c54(endX - x);
-  int dy = target_020a7c54(endY - y);
+  int dx = Abs_020a7c54(endX - x);
+  int dy = Abs_020a7c54(endY - y);
   int step = (x < endX && y < endY) ? 1 : -1;
   if (dx > dy) {
     if (x > endX) {
@@ -19,7 +24,7 @@ extern "C" void main_0201321c_usa_DrawCanvasLine(void *canvas, int x, int y,
     }
     error = dx / 2;
     for (; x <= endX; ++x) {
-      target_01ff89bc(canvas, x, y, color);
+      SetCanvasPixel(canvas, x, y, color);
       error -= dy;
       if (error < 0) {
         error += dx;
@@ -37,7 +42,7 @@ extern "C" void main_0201321c_usa_DrawCanvasLine(void *canvas, int x, int y,
     }
     error = dy / 2;
     for (; y <= endY; ++y) {
-      target_01ff89bc(canvas, x, y, color);
+      SetCanvasPixel(canvas, x, y, color);
       error -= dx;
       if (error < 0) {
         error += dy;

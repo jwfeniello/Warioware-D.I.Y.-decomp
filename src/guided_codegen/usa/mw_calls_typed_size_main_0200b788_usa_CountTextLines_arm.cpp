@@ -1,10 +1,14 @@
-extern "C" int target_0200b678(const void *, int, const char *, const char **);
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CountTextLines main_0200b788_usa_CountTextLines
+#define MeasureTextLine target_0200b678
+/* NAMES END */
+extern "C" int MeasureTextLine(const void *, int, const char *, const char **);
 
-extern "C" int main_0200b788_usa_CountTextLines(const void *font, int spacing,
+extern "C" int CountTextLines(const void *font, int spacing,
                                                 const char *text) {
   int lines = 0;
   while (text) {
-    target_0200b678(font, spacing, text, &text);
+    MeasureTextLine(font, spacing, text, &text);
     ++lines;
   }
   return lines;

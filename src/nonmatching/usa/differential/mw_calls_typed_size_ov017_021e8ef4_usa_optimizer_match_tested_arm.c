@@ -1,4 +1,30 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartScreenFadeOnce target_02005f30
+#define SetControlVisibility target_0200ea20
+#define IsSceneEnabled target_02039dbc
+#define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
+#define GetFrameTileDataPtr target_021f5f54
+#define LoadTwoResources target_0200136c
+#define ResetMenuSoundState target_02005f8c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetAnimationActive target_0200ee2c
+#define SetEntryAnimation target_02011960
+#define SelectNodeEntry target_02011cc8
+#define ActivateButtonAndPlaySound target_02037bd4
+#define AnimatePromptTextFromTable target_02037cf8
+#define UpdateWidgetMotionAnimation target_02037d88
+#define SetWidgetValueAndAnimate target_02039324
+#define ResetGraphicsCanvasForAssetType target_021e4ff0
+#define ApplyGraphicsEditorToolMode target_021e6d18
+#define ApplyGraphicsSelection target_021f1dd4
+#define RenderStampListIcons target_021f20c4
+#define LoadImageResourceToSprite target_021f293c
+#define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0
+#define ResetGraphicsFrameAnim target_021f34a4
+#define UpdateToggleButtonFrame1DDFC target_021f4250
+#define WriteCanvasToEditTarget target_021f51f4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,17 +55,17 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02005f30_arg0 {
+struct Data_StartScreenFadeOnce_arg0 {
     u8 padding_0[872658];
     u8 field_d50d2;
     u8 padding_d50d3[1];
     u32 field_d50d4;
 };
-struct Data_func_02005f8c_arg0 {
+struct Data_ResetMenuSoundState_arg0 {
     u8 padding_0[872658];
     u8 field_d50d2;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
     u32 field_1c;
     u8 padding_20[12];
@@ -47,53 +73,53 @@ struct Data_func_0200aa2c_arg0 {
     u8 padding_30[72];
     s16 field_78;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee2c_arg0 {
+struct Data_SetAnimationActive_arg0 {
     u8 padding_0[44];
     u8 field_2c;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[358];
     s16 field_16e;
 };
-struct Data_func_02011cc8_arg0 {
+struct Data_SelectNodeEntry_arg0 {
     u8 padding_0[214];
     s16 field_d6;
     u16 field_d8;
 };
-struct Data_func_02037cf8_arg1_field4 {
+struct Data_AnimatePromptTextFromTable_arg1_field4 {
     u8 padding_0[16];
     u32 field_10;
 };
-struct Data_func_02037cf8_arg1 {
+struct Data_AnimatePromptTextFromTable_arg1 {
     u8 padding_0[4];
-    struct Data_func_02037cf8_arg1_field4 * field_4;
+    struct Data_AnimatePromptTextFromTable_arg1_field4 * field_4;
 };
-struct Data_func_02037d88_arg0 {
+struct Data_UpdateWidgetMotionAnimation_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
     u8 padding_18[332];
     u16 field_164;
 };
-struct Data_func_02039324_arg0_field23b4 {
+struct Data_SetWidgetValueAndAnimate_arg0_field23b4 {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_02039324_arg0 {
+struct Data_SetWidgetValueAndAnimate_arg0 {
     u8 padding_0[3624];
     u16 field_e28;
     s16 field_e2a;
     u8 padding_e2c[34];
     u16 field_e4e;
     u8 padding_e50[5476];
-    struct Data_func_02039324_arg0_field23b4 * field_23b4;
+    struct Data_SetWidgetValueAndAnimate_arg0_field23b4 * field_23b4;
     u8 padding_23b8[16];
     u32 field_23c8;
     u32 field_23cc;
@@ -283,34 +309,34 @@ extern s16 target_021a2b78;
 extern s32 target_021a2c88;
 extern s32 target_022052c4;
 extern s32 target_022054fc;
-extern struct Data_func_02005f8c_arg0 target_020ca010;
+extern struct Data_ResetMenuSoundState_arg0 target_020ca010;
 extern u32 target_021a2bb4;
 extern u32 target_021a2c94;
-s32 target_02039dbc(void);
-s32 target_021f4ea4(struct Data_func_ov017_021f4ea4_arg0 *);
-s32 target_021f5f54(struct Data_func_ov017_021f5f54_arg0 *, s32);
-void target_0200136c(M2C_UNK *);
-void target_02005f30(struct Data_func_02005f30_arg0 *, s32);
-void target_02005f8c(struct Data_func_02005f8c_arg0 *, s32);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200ee2c(struct Data_func_0200ee2c_arg0 *, s32);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_02011cc8(struct Data_func_02011cc8_arg0 *, s16);
-void target_02037bd4(void *, void *, u8, s32, s32);
-void target_02037cf8(void *, struct Data_func_02037cf8_arg1 *, s32, s32);
-void target_02037d88(struct Data_func_02037d88_arg0 *, s16, s16, s16, s16, s16);
-void target_02039324(struct Data_func_02039324_arg0 *, s32);
-void target_021e4ff0(struct Data_func_ov017_021e4ff0_arg0 *, s32, s32);
-void target_021e6d18(struct Data_func_ov017_021e6d18_arg0 *);
+s32 IsSceneEnabled(void);
+s32 FinishGraphicsToolStep_021f4ea4(struct Data_func_ov017_021f4ea4_arg0 *);
+s32 GetFrameTileDataPtr(struct Data_func_ov017_021f5f54_arg0 *, s32);
+void LoadTwoResources(M2C_UNK *);
+void StartScreenFadeOnce(struct Data_StartScreenFadeOnce_arg0 *, s32);
+void ResetMenuSoundState(struct Data_ResetMenuSoundState_arg0 *, s32);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SetAnimationActive(struct Data_SetAnimationActive_arg0 *, s32);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void SelectNodeEntry(struct Data_SelectNodeEntry_arg0 *, s16);
+void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void AnimatePromptTextFromTable(void *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
+void UpdateWidgetMotionAnimation(struct Data_UpdateWidgetMotionAnimation_arg0 *, s16, s16, s16, s16, s16);
+void SetWidgetValueAndAnimate(struct Data_SetWidgetValueAndAnimate_arg0 *, s32);
+void ResetGraphicsCanvasForAssetType(struct Data_func_ov017_021e4ff0_arg0 *, s32, s32);
+void ApplyGraphicsEditorToolMode(struct Data_func_ov017_021e6d18_arg0 *);
 void target_021efc38(struct Data_func_ov017_021efc38_arg0 *, s32);
-void target_021f1dd4(struct Data_func_ov017_021f1dd4_arg0 *);
-void target_021f20c4(struct Data_func_ov017_021f20c4_arg0 *);
-void target_021f293c(struct Data_func_ov017_021f293c_arg0 *, M2C_UNK *);
-void target_021f33b0(struct Data_func_ov017_021f33b0_arg0 *);
-void target_021f34a4(struct Data_func_ov017_021f34a4_arg0 *);
-void target_021f4250(struct Data_func_ov017_021f4250_arg0 *);
-void target_021f51f4(void *);
+void ApplyGraphicsSelection(struct Data_func_ov017_021f1dd4_arg0 *);
+void RenderStampListIcons(struct Data_func_ov017_021f20c4_arg0 *);
+void LoadImageResourceToSprite(struct Data_func_ov017_021f293c_arg0 *, M2C_UNK *);
+void DrawGraphicsEditorBrushPanel_021f33b0(struct Data_func_ov017_021f33b0_arg0 *);
+void ResetGraphicsFrameAnim(struct Data_func_ov017_021f34a4_arg0 *);
+void UpdateToggleButtonFrame1DDFC(struct Data_func_ov017_021f4250_arg0 *);
+void WriteCanvasToEditTarget(void *);
 
 void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *arg0, struct Data_func_ov017_021e8ef4_arg1 *arg1) {
     s16 outgoing_4;
@@ -332,8 +358,8 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
         var_r2 = 0;
     }
     arg0->field_1cd9d = var_r2;
-    target_021f1dd4((struct Data_func_ov017_021f1dd4_arg0 *) arg0);
-    target_021f4ea4((struct Data_func_ov017_021f4ea4_arg0 *) arg0);
+    ApplyGraphicsSelection((struct Data_func_ov017_021f1dd4_arg0 *) arg0);
+    FinishGraphicsToolStep_021f4ea4((struct Data_func_ov017_021f4ea4_arg0 *) arg0);
     arg0->field_1cd94 = 0;
     if (arg0->field_1cd9d == 0) {
         var_r6 = 1;
@@ -354,7 +380,7 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
         arg0->field_1cdcd = 1;
         arg0->field_1de04 = (arg0->field_1de0c * 0xB) + M2C_FIELD(arg0, s16 *, 0x1DE08);
     }
-    target_021f51f4(arg0);
+    WriteCanvasToEditTarget(arg0);
     var_r3_2 = 1;
     arg0->field_1cd9c = 1;
     arg0->field_1dd44 = 0;
@@ -366,21 +392,21 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
     arg0->field_1dd88 = arg0->field_1dd84;
     arg0->field_1dd6c = arg0->field_1dd4c;
     arg0->field_1dd70 = arg0->field_1dd50;
-    target_021e4ff0((struct Data_func_ov017_021e4ff0_arg0 *) arg0, target_021a2c88, target_021f5f54((struct Data_func_ov017_021f5f54_arg0 *) arg0, (s32) arg0->field_1de04));
+    ResetGraphicsCanvasForAssetType((struct Data_func_ov017_021e4ff0_arg0 *) arg0, target_021a2c88, GetFrameTileDataPtr((struct Data_func_ov017_021f5f54_arg0 *) arg0, (s32) arg0->field_1de04));
     arg0->field_1ddf4 = 0;
     if (target_021a2bb4 != 0) {
         target_021a2bb4 = 0;
         target_021a2b78 = 0;
     }
     if (arg0->field_1cd9d != 0) {
-        target_0200aa2c((struct Data_func_0200aa2c_arg0 *) (&arg0->padding_0[0xE20] + 0xA000), 0xF0);
-        target_0200136c(&target_022052c4);
-        target_021f293c((struct Data_func_ov017_021f293c_arg0 *) arg0, &target_022054fc);
-        target_021f4250((struct Data_func_ov017_021f4250_arg0 *) arg0);
-        target_0200ee2c((struct Data_func_0200ee2c_arg0 *) (&arg0->padding_0[0x278] + 0xDC00), 0);
+        SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0xE20] + 0xA000), 0xF0);
+        LoadTwoResources(&target_022052c4);
+        LoadImageResourceToSprite((struct Data_func_ov017_021f293c_arg0 *) arg0, &target_022054fc);
+        UpdateToggleButtonFrame1DDFC((struct Data_func_ov017_021f4250_arg0 *) arg0);
+        SetAnimationActive((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_0[0x278] + 0xDC00), 0);
     }
     target_021efc38((struct Data_func_ov017_021efc38_arg0 *) arg0, 0x38);
-    target_021f20c4((struct Data_func_ov017_021f20c4_arg0 *) arg0);
+    RenderStampListIcons((struct Data_func_ov017_021f20c4_arg0 *) arg0);
     target_020c0b5c = arg0->field_2c62;
     M2C_FIELD(arg0, s16 *, 0x1CD9A) = (s16) M2C_FIELD(arg0, s16 *, 0x1CD98);
     if (arg0->field_1cd9d != 0) {
@@ -388,8 +414,8 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
     } else {
         var_r1 = 0;
     }
-    target_02011cc8((struct Data_func_02011cc8_arg0 *) (&arg0->padding_0[0x38C] + 0x2800), var_r1);
-    target_021e6d18((struct Data_func_ov017_021e6d18_arg0 *) arg0);
+    SelectNodeEntry((struct Data_SelectNodeEntry_arg0 *) (&arg0->padding_0[0x38C] + 0x2800), var_r1);
+    ApplyGraphicsEditorToolMode((struct Data_func_ov017_021e6d18_arg0 *) arg0);
     outgoing_0 = (s32) M2C_FIELD(&target_02200628, s16 *, 2);
     outgoing_4 = (s32) M2C_FIELD(&target_02200628, s16 *, 4);
     if (arg0->field_1cd9d != 0) {
@@ -397,8 +423,8 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
     } else {
         var_r6_2 = 0;
     }
-    target_02037d88((struct Data_func_02037d88_arg0 *) (&arg0->padding_0[0x940] + 0x1C000), (s16) (M2C_FIELD(&target_022042c4, s16 *, 8) + 1 + var_r6_2), M2C_FIELD(&target_022042c4, s16 *, 2), (s16) (M2C_FIELD(&target_022042c4, s16 *, 4) + 0xC0), outgoing_0, outgoing_4);
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) arg1, 0);
+    UpdateWidgetMotionAnimation((struct Data_UpdateWidgetMotionAnimation_arg0 *) (&arg0->padding_0[0x940] + 0x1C000), (s16) (M2C_FIELD(&target_022042c4, s16 *, 8) + 1 + var_r6_2), M2C_FIELD(&target_022042c4, s16 *, 2), (s16) (M2C_FIELD(&target_022042c4, s16 *, 4) + 0xC0), outgoing_0, outgoing_4);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) arg1, 0);
     arg1->field_20 |= 0x80;
     if (arg0->field_1cd9d != 0) {
         var_r3_3 = 3;
@@ -406,23 +432,23 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
         var_r3_3 = 1;
     }
     outgoing_0 = 0;
-    target_02037bd4(arg0, arg1, 0U, var_r3_3, (s32) outgoing_0);
-    target_02039324((struct Data_func_02039324_arg0 *) arg0, 0);
-    target_02037cf8(arg0, (struct Data_func_02037cf8_arg1 *) arg1, (s32) arg0->field_1cd9d, 0);
-    target_021f34a4((struct Data_func_ov017_021f34a4_arg0 *) arg0);
+    ActivateButtonAndPlaySound(arg0, arg1, 0U, var_r3_3, (s32) outgoing_0);
+    SetWidgetValueAndAnimate((struct Data_SetWidgetValueAndAnimate_arg0 *) arg0, 0);
+    AnimatePromptTextFromTable(arg0, (struct Data_AnimatePromptTextFromTable_arg1 *) arg1, (s32) arg0->field_1cd9d, 0);
+    ResetGraphicsFrameAnim((struct Data_func_ov017_021f34a4_arg0 *) arg0);
     arg0->field_b344 = (arg0->field_b344 & ~1) | 1;
-    target_02011960((struct Data_func_02011960_arg0 *) (&arg0->padding_0[0x378] + 0x9000), 0, 0);
+    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (&arg0->padding_0[0x378] + 0x9000), 0, 0);
     arg0->field_da54 = (arg0->field_da54 & ~1) | 1;
     M2C_FIELD(arg0, s16 *, 0x1C394) = 0x80;
     M2C_FIELD(arg0, s16 *, 0x1C396) = 0x60;
-    target_021f33b0((struct Data_func_ov017_021f33b0_arg0 *) arg0);
+    DrawGraphicsEditorBrushPanel_021f33b0((struct Data_func_ov017_021f33b0_arg0 *) arg0);
     M2C_FIELD(&target_020c94f4, s32 *, 0x198) = 1;
-    if (target_02039dbc() != 0) {
-        target_02005f8c(&target_020ca010, 0x10);
+    if (IsSceneEnabled() != 0) {
+        ResetMenuSoundState(&target_020ca010, 0x10);
         if (arg0->field_1cdc4 == 0) {
-            target_02005f30((struct Data_func_02005f30_arg0 *) &target_020ca010, 0x166);
+            StartScreenFadeOnce((struct Data_StartScreenFadeOnce_arg0 *) &target_020ca010, 0x166);
         } else {
-            target_02005f30((struct Data_func_02005f30_arg0 *) &target_020ca010, 0x14C);
+            StartScreenFadeOnce((struct Data_StartScreenFadeOnce_arg0 *) &target_020ca010, 0x14C);
         }
     }
     var_r1_2 = 1;
@@ -432,7 +458,7 @@ void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *ar
     if ((var_r1_2 != 0) && (arg0->field_1cd9d == 0)) {
         var_r7 = 2;
         do {
-            target_0200ea20((struct Data_func_0200ea20_arg0 *) ((var_r7 * 0x174) + (s32) (&arg0->padding_0[0x234] + 0x6400)), 0);
+            SetControlVisibility((struct Data_SetControlVisibility_arg0 *) ((var_r7 * 0x174) + (s32) (&arg0->padding_0[0x234] + 0x6400)), 0);
             var_r7 += 1;
         } while (var_r7 < 0xE);
     }

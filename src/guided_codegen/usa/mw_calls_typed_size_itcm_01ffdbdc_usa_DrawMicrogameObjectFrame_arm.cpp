@@ -1,8 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawMicrogameObjectFrame itcm_01ffdbdc_usa_DrawMicrogameObjectFrame
+/* NAMES END */
 // Sends one object's current frame and screen position to the display, or
 // hides it if the object is inactive.
 #include "wwdiy/microgame.h"
 
-extern "C" void itcm_01ffdbdc_usa_DrawMicrogameObjectFrame(MicrogameRuntime *s, int obj) {
+extern "C" void DrawMicrogameObjectFrame(MicrogameRuntime *s, int obj) {
   if (s->objects[obj].active) {
     int anim, frame, sw, y, x, px, py;
     anim = s->objects[obj].art;

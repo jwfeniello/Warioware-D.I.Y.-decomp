@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StepCanvasPatternLineRow main_02013b30_usa_branches
+#define DrawCanvasPatternLine target_02013320
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-extern s32 target_02013320();
+extern s32 DrawCanvasPatternLine();
 
-s32 main_02013b30_usa_branches(void *arg0) {
+s32 StepCanvasPatternLineRow(void *arg0) {
     s32 temp_r1;
     s32 temp_r1_2;
     s32 temp_r2;
@@ -43,11 +47,11 @@ s32 main_02013b30_usa_branches(void *arg0) {
     if (temp_r2 <= (s32) M2C_FIELD(arg0, s32 *, 0x38)) {
         temp_r1 = M2C_FIELD(arg0, s32 *, 0x3C);
         temp_r2_2 = temp_r2 + temp_r1;
-        target_02013320(arg0, M2C_FIELD(arg0, s32 *, 0x2C), temp_r2_2, M2C_FIELD(arg0, s32 *, 0x34), temp_r2_2);
+        DrawCanvasPatternLine(arg0, M2C_FIELD(arg0, s32 *, 0x2C), temp_r2_2, M2C_FIELD(arg0, s32 *, 0x34), temp_r2_2);
     } else {
         temp_r1 = M2C_FIELD(arg0, s32 *, 0x3C);
         temp_r2_3 = temp_r2 - temp_r1;
-        target_02013320(arg0, M2C_FIELD(arg0, s32 *, 0x2C), temp_r2_3, M2C_FIELD(arg0, s32 *, 0x34), temp_r2_3);
+        DrawCanvasPatternLine(arg0, M2C_FIELD(arg0, s32 *, 0x2C), temp_r2_3, M2C_FIELD(arg0, s32 *, 0x34), temp_r2_3);
     }
     temp_r1_2 = M2C_FIELD(arg0, s32 *, 0x3C);
     if (temp_r1_2 == M2C_FIELD(arg0, s32 *, 0x44)) {

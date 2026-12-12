@@ -1,3 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AnimateStageTokens ov023_021eaa00_usa_AnimateStageTokens
+#define SetAnimationIfChanged target_0200aa6c
+#define ApplySceneLayerStep_021ed7c4 target_021ed7c4
+#define ApplySceneLayerStep_021ed69c target_021ed69c
+#define PlaySoundEffect target_02005ba4
+#define SetTrackTempoAndPitch target_021e42ec
+#define SetControlVisibility target_0200ea20
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetSpritePosition_021e920c target_021e920c
+#define PlaySoundEffectAlt target_02005bb0
+#define ApplySpriteIfEnabled target_02005b84
+#define SetSceneTrackPitch target_021e41c4
+/* NAMES END */
 typedef unsigned char u8;
 struct Widget {
   u8 padding[20];
@@ -12,12 +26,12 @@ struct Motion {
 extern "C" {
 extern int target_021a2c44, target_020c0b70;
 extern u8 target_020c94f4[], target_021ee920[], target_021ee5e8[];
-void target_0200ea20(void *, int), target_0200aa2c(void *, short),
-    target_0200aa6c(void *, int), target_021e920c(Widget *, short, short),
-    target_02005bb0(u8 *, int), target_02005b84(u8 *, int),
-    target_021e41c4(u8 *), target_021ed7c4(u8 *, int, u8 *, int),
-    target_021ed69c(u8 *, int, u8 *, int), target_02005ba4(u8 *, int),
-    target_021e42ec(u8 *, u8 *);
+void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
+    SetAnimationIfChanged(void *, int), SetSpritePosition_021e920c(Widget *, short, short),
+    PlaySoundEffectAlt(u8 *, int), ApplySpriteIfEnabled(u8 *, int),
+    SetSceneTrackPitch(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
+    ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), PlaySoundEffect(u8 *, int),
+    SetTrackTempoAndPitch(u8 *, u8 *);
 }
 struct Layout {
   u8 padding[0x45020];
@@ -32,10 +46,10 @@ static inline void position(Widget *w, short x, short y) {
   w->y = y;
 }
 
-extern "C" void ov023_021eaa00_usa_AnimateStageTokens(u8 *s, int timer) {
+extern "C" void AnimateStageTokens(u8 *s, int timer) {
   int t = timer >> 12;
-  target_021ed7c4(s, t, target_021ee920, 19);
-  target_021ed69c(s, t, target_021ee5e8, 12);
+  ApplySceneLayerStep_021ed7c4(s, t, target_021ee920, 19);
+  ApplySceneLayerStep_021ed69c(s, t, target_021ee5e8, 12);
   if (t > 30) {
     int i = 0;
     do {
@@ -49,14 +63,14 @@ extern "C" void ov023_021eaa00_usa_AnimateStageTokens(u8 *s, int timer) {
       ++i;
     } while (i < 3);
     if (!s[0x46068]) {
-      target_02005ba4(s + 0x46060, 291);
-      target_021e42ec(s, s + 0x46060);
+      PlaySoundEffect(s + 0x46060, 291);
+      SetTrackTempoAndPitch(s, s + 0x46060);
       s[0x46068] = 1;
     }
   }
   if (t > 34) {
     *(short *)(s + 0x44ea8) = 177;
     *(short *)(s + 0x44eaa) = 137;
-    target_0200aa6c(s + 0x44f5c, 11);
+    SetAnimationIfChanged(s + 0x44f5c, 11);
   }
 }

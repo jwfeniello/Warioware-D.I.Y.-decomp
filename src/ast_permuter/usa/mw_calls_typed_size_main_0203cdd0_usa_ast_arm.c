@@ -1,4 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ValidateTextEditorBackupLines main_0203cdd0_usa_ast
+#define GetUtf8SequenceLength target_020011ec
+#define IsCharNull3 target_0203ce38
+#define IsBlankChar target_0203ce5c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,11 +36,11 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-s32 target_020011ec();
-s32 target_0203ce38();
-s32 target_0203ce5c();
+s32 GetUtf8SequenceLength();
+s32 IsCharNull3();
+s32 IsBlankChar();
 
-s32 main_0203cdd0_usa_ast(void *arg0)
+s32 ValidateTextEditorBackupLines(void *arg0)
 {
   s32 temp_r4;
   s32 temp_r5;
@@ -44,12 +50,12 @@ s32 main_0203cdd0_usa_ast(void *arg0)
   for (; var_r6 < 0x24; var_r6 += 1)
   {
     temp_r4 = var_r6 * 3;
-    target_020011ec((arg0 + 0xB54C) + temp_r4);
-    if (target_0203ce38(arg0, (arg0 + 0xB54C) + temp_r4) != 0)
+    GetUtf8SequenceLength((arg0 + 0xB54C) + temp_r4);
+    if (IsCharNull3(arg0, (arg0 + 0xB54C) + temp_r4) != 0)
     {
       return 1;
     }
-    if (target_0203ce5c(arg0, (arg0 + 0xB54C) + temp_r4) == 0)
+    if (IsBlankChar(arg0, (arg0 + 0xB54C) + temp_r4) == 0)
     {
       return 0;
     }

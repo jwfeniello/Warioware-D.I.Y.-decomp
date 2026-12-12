@@ -1,4 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadImageResourceToSprite ov017_021f293c_usa_m2c_sweep_sp2p4_frame_174_s
+#define LoadTwoResources target_0200136c
+#define DestroySoundHandle target_02005b70
+#define DoNothing_02009ec8 target_02009ec8
+#define SetSpriteAnimationIndex target_0200aa2c
+#define LoadSceneResourceFile target_0200b0d8
+#define DestroyMemberAt20 target_0200cd04
+#define ConstructWidgetList_02011758 target_02011758
+#define SetSpriteAnimParams target_020118bc
+#define GetSpriteTileNumber target_0200aa84
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,19 +37,19 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0200136c();
-M2C_UNK target_02005b70();
-M2C_UNK target_02009ec8();
-M2C_UNK target_0200aa2c();
-M2C_UNK target_0200b0d8();
-M2C_UNK target_0200cd04();
-M2C_UNK target_02011758();
-M2C_UNK target_020118bc();
+M2C_UNK LoadTwoResources();
+M2C_UNK DestroySoundHandle();
+M2C_UNK DoNothing_02009ec8();
+M2C_UNK SetSpriteAnimationIndex();
+M2C_UNK LoadSceneResourceFile();
+M2C_UNK DestroyMemberAt20();
+M2C_UNK ConstructWidgetList_02011758();
+M2C_UNK SetSpriteAnimParams();
 extern M2C_UNK target_021a0b70;
 extern M2C_UNK target_022052c4;
-s32 target_0200aa84();
+s32 GetSpriteTileNumber();
 
-void ov017_021f293c_usa_m2c_sweep_sp2p4_frame_174_s(void *arg0, s32 arg1) {
+void LoadImageResourceToSprite(void *arg0, s32 arg1) {
     struct {
         M2C_UNK sp4;
         u8 pad_8[32];
@@ -54,14 +66,14 @@ void ov017_021f293c_usa_m2c_sweep_sp2p4_frame_174_s(void *arg0, s32 arg1) {
 
 
     if (arg1 != 0) {
-        target_0200136c(&target_022052c4);
-        target_02011758(&frame.sp4);
-        target_020118bc(&frame.sp4, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-        target_0200aa2c(&frame.spCC, 0x47);
-        target_0200b0d8(&target_021a0b70, 0x30, arg1, target_0200aa84(&frame.spCC) << 7, 0);
-        target_02009ec8(&frame.spCC);
-        target_02005b70(&frame.spC4);
-        target_0200cd04(&frame.sp28);
+        LoadTwoResources(&target_022052c4);
+        ConstructWidgetList_02011758(&frame.sp4);
+        SetSpriteAnimParams(&frame.sp4, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
+        SetSpriteAnimationIndex(&frame.spCC, 0x47);
+        LoadSceneResourceFile(&target_021a0b70, 0x30, arg1, GetSpriteTileNumber(&frame.spCC) << 7, 0);
+        DoNothing_02009ec8(&frame.spCC);
+        DestroySoundHandle(&frame.spC4);
+        DestroyMemberAt20(&frame.sp28);
     }
 }
 

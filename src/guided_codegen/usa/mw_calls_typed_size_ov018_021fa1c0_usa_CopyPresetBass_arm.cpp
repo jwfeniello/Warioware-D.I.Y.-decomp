@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopyPresetBass ov018_021fa1c0_usa_CopyPresetBass
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 struct Preset {
@@ -17,7 +20,7 @@ struct Scene {
 inline s8 minNote(s8 a, s8 b) { return a < b ? a : b; }
 inline s8 maxNote(s8 a, s8 b) { return a >= b ? a : b; }
 
-extern "C" void ov018_021fa1c0_usa_CopyPresetBass(Scene *s, Bar *out) {
+extern "C" void CopyPresetBass(Scene *s, Bar *out) {
   for (int bar = 0; bar < (int(unsigned(s->count) >> 2)); ++bar) {
     out[bar].volume[1] = s->basses[s->bass].volume;
     out[bar].inst[1] = s->basses[s->bass].inst;

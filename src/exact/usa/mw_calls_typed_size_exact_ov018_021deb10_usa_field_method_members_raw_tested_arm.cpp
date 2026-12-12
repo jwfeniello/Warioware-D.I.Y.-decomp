@@ -1,16 +1,26 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ResetInstrumentPickerSprites ov018_021deb10_usa_field_method_members_raw
+#define UpdateAnimationTimer target_0200d814
+#define SetWidgetPosition target_0200e560
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define CopySoundTrackIcon target_021dee6c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define RefreshSongEditorTileStrip target_021dfe80
+/* NAMES END */
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 
-extern "C" void target_0200aa2c(void *, s16);
-extern "C" void target_0200d814(void *);
-extern "C" void target_0200e560(void *, s32, s32);
-extern "C" void target_0200ea20(void *, s32);
-extern "C" void target_02011960(void *, s32, s32);
-extern "C" void target_021dee6c(void *, void *);
-extern "C" void target_021dfe80(void *);
+extern "C" void SetSpriteAnimationIndex(void *, s16);
+extern "C" void UpdateAnimationTimer(void *);
+extern "C" void SetWidgetPosition(void *, s32, s32);
+extern "C" void SetControlVisibility(void *, s32);
+extern "C" void SetEntryAnimation(void *, s32, s32);
+extern "C" void CopySoundTrackIcon(void *, void *);
+extern "C" void RefreshSongEditorTileStrip(void *);
 
 struct Object_0200ea20 {
   void method_0200ea20(s32);
@@ -54,16 +64,16 @@ struct Screen {
   u32 state;
 };
 
-extern "C" void ov018_021deb10_usa_field_method_members_raw(Screen *s) {
+extern "C" void ResetInstrumentPickerSprites(Screen *s) {
   s->panelA.method_0200ea20(s->mode != 4);
   s->panelB.method_0200ea20(s->mode == 4);
   if (s->mode != 4) {
     int i = 0;
     do {
       Sprite *sp = &s->sprites[i];
-      target_02011960(sp, 0, 0);
-      target_0200ea20(sp, 1);
-      target_0200d814(&sp->anim);
+      SetEntryAnimation(sp, 0, 0);
+      SetControlVisibility(sp, 1);
+      UpdateAnimationTimer(&sp->anim);
       i++;
       sp->visible = 1;
     } while (i < 40);
@@ -73,7 +83,7 @@ extern "C" void ov018_021deb10_usa_field_method_members_raw(Screen *s) {
     Sprite *col = &s->sprites[sel % 8 + 10];
     s->sprites[8].x = 0;
     s->sprites[8].anim.x = row->x;
-    target_0200aa2c(s->sprites[8].label, row->labelValue);
+    SetSpriteAnimationIndex(s->sprites[8].label, row->labelValue);
     Anim *a = &s->sprites[9].anim;
     a->x = 0;
     a->y = 0;
@@ -84,23 +94,23 @@ extern "C" void ov018_021deb10_usa_field_method_members_raw(Screen *s) {
     s->sprites[35].anim.x = col->x;
     s->sprites[35].anim.y = col->y;
     s->sprites[7].visible = 0;
-    target_0200d814(&s->sprites[38].anim);
+    UpdateAnimationTimer(&s->sprites[38].anim);
     s->sprites[38].visible = 0;
     s->sprites[18].visible = 0;
     s->sprites[18].x = 0x29;
     s->sprites[18].y = 0x78;
     s->sprites[19].x = 0x40;
     s->sprites[19].y = 0x48;
-    target_0200e560(&s->sprites[19], -0x17, 0x30);
+    SetWidgetPosition(&s->sprites[19], -0x17, 0x30);
     s->active = 0;
   } else {
     int i = 0;
     do {
       Sprite *sp = &s->altSprites[i];
-      target_02011960(sp, 0, 0);
-      target_0200ea20(sp, 1);
+      SetEntryAnimation(sp, 0, 0);
+      SetControlVisibility(sp, 1);
       sp->visible = 1;
-      target_0200d814(&sp->anim);
+      UpdateAnimationTimer(&sp->anim);
       i++;
     } while (i < 47);
     Sprite *col = &s->altSprites[s->selection % 8 + 1];
@@ -108,18 +118,18 @@ extern "C" void ov018_021deb10_usa_field_method_members_raw(Screen *s) {
     s->altSprites[42].y = 0;
     s->altSprites[42].anim.x = col->x;
     s->altSprites[42].anim.y = col->y;
-    target_0200d814(&s->altSprites[45].anim);
+    UpdateAnimationTimer(&s->altSprites[45].anim);
     s->altSprites[45].visible = 0;
     s->altSprites[9].visible = 0;
     s->altSprites[9].x = 0x29;
     s->altSprites[9].y = 0x68;
     s->altSprites[10].x = 0x40;
     s->altSprites[10].y = 0x38;
-    target_0200e560(&s->altSprites[10], -0x17, 0x30);
+    SetWidgetPosition(&s->altSprites[10], -0x17, 0x30);
     s->active = 0;
   }
-  target_021dfe80(s);
-  target_021dee6c(s, s->mode != 4 ? &s->sprites[18] : &s->altSprites[9]);
-  target_021dee6c(s, s->mode != 4 ? &s->sprites[19] : &s->altSprites[10]);
+  RefreshSongEditorTileStrip(s);
+  CopySoundTrackIcon(s, s->mode != 4 ? &s->sprites[18] : &s->altSprites[9]);
+  CopySoundTrackIcon(s, s->mode != 4 ? &s->sprites[19] : &s->altSprites[10]);
   s->state = 0x10;
 }

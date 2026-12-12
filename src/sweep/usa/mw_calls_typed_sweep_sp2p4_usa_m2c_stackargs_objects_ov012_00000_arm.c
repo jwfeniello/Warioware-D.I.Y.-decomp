@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartSceneExitAnimation_021e0050 ov012_021e0050_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define SetAnimationCallback target_0200ee5c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,10 +42,10 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-void target_0200ee5c();
+void SetAnimationCallback();
 
-void ov012_021e0050_usa_m2c_stackargs_objects_sweep_sp2p4_args(void *arg0) {
-    target_0200ee5c(arg0 + 0x9734, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+void StartSceneExitAnimation_021e0050(void *arg0) {
+    SetAnimationCallback(arg0 + 0x9734, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
     M2C_FIELD(arg0, s8 *, 0x24C5) = 1;
 }
 

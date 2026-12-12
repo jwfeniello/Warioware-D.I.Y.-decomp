@@ -1,4 +1,19 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowCreationObjectPreviewPrompt ov012_021e45a8_usa_m2c_consensus_control_sweep_sp2p4_indexed_0_0_do_s
+#define SetControlVisibility target_0200ea20
+#define GetMessageString target_0200c3cc
+#define SetAnimationActive target_0200ee2c
+#define GetFreeObjectTileCount target_0203135c
+#define LoadTwoResources target_0200136c
+#define LoadScreenTilemap target_02009380
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SetModeIfChanged target_020176c4
+#define DrawEditorPromptBackground target_02038ca0
+#define LoadObjectPreviewFrames target_021e7208
+#define SetCreationCapacitySprite target_021e87d4
+#define UpdateObjectCapacityIndicator target_021e9488
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,51 +51,51 @@ extern s32 target_021a2760;
 extern s32 target_021a2c98;
 extern s32 target_021ef1d0;
 extern s32 target_021ef34c;
-s8 * target_0200c3cc(M2C_UNK *, s32);
-u16 target_0203135c(s32);
-void target_0200136c(M2C_UNK *);
-void target_02009380(void *, M2C_UNK *, s32, s32);
-void target_0200ea20(void *, s32);
-void target_0200ee2c(void *, s32);
-void target_0200f084(void *, s16, s32, u16, u8);
-void target_020176c4(void *, s32);
-void target_02038ca0(void *, void *, s32);
-void target_021e7208(void *);
+s8 * GetMessageString(M2C_UNK *, s32);
+u16 GetFreeObjectTileCount(s32);
+void LoadTwoResources(M2C_UNK *);
+void LoadScreenTilemap(void *, M2C_UNK *, s32, s32);
+void SetControlVisibility(void *, s32);
+void SetAnimationActive(void *, s32);
+void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
+void SetModeIfChanged(void *, s32);
+void DrawEditorPromptBackground(void *, void *, s32);
+void LoadObjectPreviewFrames(void *);
 void target_021e7318(void *);
-void target_021e87d4(void *, u32);
+void SetCreationCapacitySprite(void *, u32);
 void target_021e896c(void *, s32, s32);
-void target_021e9488(void *);
+void UpdateObjectCapacityIndicator(void *);
 
-void ov012_021e45a8_usa_m2c_consensus_control_sweep_sp2p4_indexed_0_0_do_s(void *arg0) {
+void ShowCreationObjectPreviewPrompt(void *arg0) {
     s32 var_r2;
     void *temp_r0;
 
-    target_02038ca0(arg0, arg0 + 0x2578, (s32) target_0200c3cc(&target_021a2760, 0xA0018));
+    DrawEditorPromptBackground(arg0, arg0 + 0x2578, (s32) GetMessageString(&target_021a2760, 0xA0018));
     target_021e7318(arg0);
-    target_0200136c(&target_021ef1d0);
-    target_02009380(&target_021a0ad0, &target_021ef34c, 0, 0);
-    target_021e87d4(arg0, (u32) target_0203135c((s32) &target_021b5d24));
-    target_0200ea20(arg0 + 0x2894, 0);
-    target_0200ea20(arg0 + 0x997C, 0);
-    target_0200ea20(arg0 + 0x17DC4, 0);
-    target_0200ea20(arg0 + 0x182EC, 0);
-    target_0200ea20(arg0 + 0x2F4C, 0);
-    target_0200ea20(arg0 + 0x35E4, 0);
-    target_0200ea20(arg0 + 0x399C, 0);
-    target_0200ea20(arg0 + 0x3D54, 0);
+    LoadTwoResources(&target_021ef1d0);
+    LoadScreenTilemap(&target_021a0ad0, &target_021ef34c, 0, 0);
+    SetCreationCapacitySprite(arg0, (u32) GetFreeObjectTileCount((s32) &target_021b5d24));
+    SetControlVisibility(arg0 + 0x2894, 0);
+    SetControlVisibility(arg0 + 0x997C, 0);
+    SetControlVisibility(arg0 + 0x17DC4, 0);
+    SetControlVisibility(arg0 + 0x182EC, 0);
+    SetControlVisibility(arg0 + 0x2F4C, 0);
+    SetControlVisibility(arg0 + 0x35E4, 0);
+    SetControlVisibility(arg0 + 0x399C, 0);
+    SetControlVisibility(arg0 + 0x3D54, 0);
     M2C_FIELD(arg0, u8 *, 0x2F6C) = (u8) (M2C_FIELD(arg0, u8 *, 0x2F6C) | 0x80);
-    target_0200ea20(arg0 + 0x47A4, 1);
-    target_0200f084(arg0 + 0xD6F4, 0, 0, 8U, 4U);
-    target_0200ee2c(arg0 + 0xD6F4, 0);
+    SetControlVisibility(arg0 + 0x47A4, 1);
+    MoveWidgetToAbsolutePositionAlt(arg0 + 0xD6F4, 0, 0, 8U, 4U);
+    SetAnimationActive(arg0 + 0xD6F4, 0);
     var_r2 = 0;
     do {
         *(s8 *)((u8 *)arg0 + 0x1e828 + var_r2) = 1;
         ++var_r2;
     } while (var_r2 < 4);
-    target_021e7208(arg0);
+    LoadObjectPreviewFrames(arg0);
     target_021e896c(arg0, target_021a2c98, 0);
-    target_0200ee2c(arg0 + 0xD05C, 0);
-    target_021e9488(arg0);
-    target_020176c4(arg0 + 0x22E4, (s32) target_0200c3cc(&target_021a2760, 0xB0004));
+    SetAnimationActive(arg0 + 0xD05C, 0);
+    UpdateObjectCapacityIndicator(arg0);
+    SetModeIfChanged(arg0 + 0x22E4, (s32) GetMessageString(&target_021a2760, 0xB0004));
 }
 

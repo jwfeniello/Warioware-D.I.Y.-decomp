@@ -1,3 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleTextEditorInput main_0203bc80_usa_Function
+#define PlaySoundEffect target_02005ba4
+#define IsBlankChar target_0203ce5c
+#define DynamicCast target_020b6384
+#define SetSpriteAnimationIndex target_0200aa2c
+#define ValidateTextEditorLines target_0203cd60
+#define ValidateTextEditorBackupLines target_0203cdd0
+#define RenderTextInputCanvas target_0203c5c4
+/* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -38,21 +48,21 @@ struct Self {
   TextFn textFn;            /* 0xb648 */
 };
 
-extern "C" u8 *target_020b6384(u8 *, void *, void *, int);
-extern "C" void target_0200aa2c(u8 *, int);
-extern "C" int target_0203cd60(Self *);
-extern "C" int target_0203cdd0(Self *);
-extern "C" void target_0203c5c4(Self *, u8 *);
-extern "C" void target_02005ba4(u8 *, int);
-extern "C" int target_0203ce5c(Self *, u8 *);
+extern "C" u8 *DynamicCast(u8 *, void *, void *, int);
+extern "C" void SetSpriteAnimationIndex(u8 *, int);
+extern "C" int ValidateTextEditorLines(Self *);
+extern "C" int ValidateTextEditorBackupLines(Self *);
+extern "C" void RenderTextInputCanvas(Self *, u8 *);
+extern "C" void PlaySoundEffect(u8 *, int);
+extern "C" int IsBlankChar(Self *, u8 *);
 extern "C" u8 target_020c0544[];
 extern "C" u8 target_020c0588[];
 extern "C" u8 target_021a0a38[];
 
-extern "C" void main_0203bc80_usa_Function(Self *self, u8 *obj) {
+extern "C" void HandleTextEditorInput(Self *self, u8 *obj) {
   if (obj != 0)
-    obj = target_020b6384(obj, target_020c0544, target_020c0588, -1);
-  target_0200aa2c(obj + 0xc8, (s16)(self->id + 1));
+    obj = DynamicCast(obj, target_020c0544, target_020c0588, -1);
+  SetSpriteAnimationIndex(obj + 0xc8, (s16)(self->id + 1));
 
   for (int i = 0; i < self->count; i++) {
     if (self->text[i][0] == 0) {
@@ -62,16 +72,16 @@ extern "C" void main_0203bc80_usa_Function(Self *self, u8 *obj) {
     }
   }
 
-  if (self->busy == 0 && target_0203cd60(self)) {
-    if (target_0203cdd0(self) && self->bit3 && self->textFn != 0) {
+  if (self->busy == 0 && ValidateTextEditorLines(self)) {
+    if (ValidateTextEditorBackupLines(self) && self->bit3 && self->textFn != 0) {
       self->textFn(self->text[0]);
     } else {
       for (int i = 0; i < 0x24; i++)
         for (int j = 0; j < 3; j++)
           self->text[i][j] = self->orig[i][j];
     }
-    target_0203c5c4(self, target_021a0a38);
-    target_02005ba4(self->sound, 7);
+    RenderTextInputCanvas(self, target_021a0a38);
+    PlaySoundEffect(self->sound, 7);
     if (self->obj != 0 && self->onCancel != 0)
       (self->obj->*self->onCancel)(self);
     return;
@@ -82,11 +92,11 @@ extern "C" void main_0203bc80_usa_Function(Self *self, u8 *obj) {
       self->saved[i][j] = self->text[i][j];
   self->done = 1;
   self->flags |= 0x80;
-  target_02005ba4(self->sound, 7);
+  PlaySoundEffect(self->sound, 7);
 
   int k;
   for (k = 0; k < self->count; k++) {
-    if (!target_0203ce5c(self, self->saved[k]))
+    if (!IsBlankChar(self, self->saved[k]))
       break;
   }
   if (self->mode == 0 && k != self->count) {
@@ -99,7 +109,7 @@ extern "C" void main_0203bc80_usa_Function(Self *self, u8 *obj) {
           self->saved[i][j] = 0;
     }
     for (int i = self->count - 1; i >= 0; i--) {
-      if (!target_0203ce5c(self, self->saved[i]))
+      if (!IsBlankChar(self, self->saved[i]))
         break;
       for (int j = 0; j < 3; j++)
         self->saved[i][j] = 0;

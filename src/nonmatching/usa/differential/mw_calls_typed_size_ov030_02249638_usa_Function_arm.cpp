@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetHeaderField target_02246ebc
+#define DownloadDecodeBase64 target_022490c4
+#define DownloadResponseList target_0224a32c
+/* NAMES END */
 typedef unsigned char u8;
 
 #define I32(p, o) (*(int *)((u8 *)(p) + (o)))
@@ -6,13 +11,13 @@ typedef void (*DoneCallback)(int, int, int);
 typedef void (*FreeFunc)(void *);
 
 extern "C" {
-int target_02246ebc(void *, const char *, char **);
+int GetHeaderField(void *, const char *, char **);
 int target_0224a74c(const char *, int);
 int target_02246fc0(void *, char **);
 int target_0224a714(const char *, const char *, int);
-int target_022490c4(char *, const char *, int);
+int DownloadDecodeBase64(char *, const char *, int);
 int target_0224a2ac(void *, u8 *);
-int target_0224a32c(void *, u8 *);
+int DownloadResponseList(void *, u8 *);
 int target_0224a300(void *, u8 *);
 void target_0224a5cc(void);
 void target_0224a5e0(void);
@@ -45,7 +50,7 @@ extern "C" void ov030_02249638_usa_Function(int status, void *conn, u8 *req) {
     f.value = -1;
     switch (status) {
     case 0: {
-        if (target_02246ebc(conn, target_0225210c, &f.header) != 3) {
+        if (GetHeaderField(conn, target_0225210c, &f.header) != 3) {
             result = 3;
             break;
         }
@@ -73,7 +78,7 @@ extern "C" void ov030_02249638_usa_Function(int status, void *conn, u8 *req) {
                 i++;
                 if (found) {
                     if (valueLen == 4) {
-                        int n = target_022490c4(f.text, f.body + start, valueLen);
+                        int n = DownloadDecodeBase64(f.text, f.body + start, valueLen);
                         f.text[n] = 0;
                         f.value = target_0224a74c(f.text, n);
                     }
@@ -92,7 +97,7 @@ extern "C" void ov030_02249638_usa_Function(int status, void *conn, u8 *req) {
             result = target_0224a2ac(conn, req) ? 0 : 3;
             break;
         case 2:
-            result = target_0224a32c(conn, req) ? 0 : 3;
+            result = DownloadResponseList(conn, req) ? 0 : 3;
             break;
         case 3:
             result = target_0224a300(conn, req) ? 0 : 3;

@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetReverseBuddiesCallback ov030_0221a7e4_usa_GetReverseBuddiesCallback
+/* NAMES END */
 typedef unsigned char u8;
 struct Buddy {
   int id;
@@ -22,7 +25,7 @@ void target_02244f70(Friend *, int);
 int target_02244e10(Friend *);
 void target_02244fa0(Friend *, int);
 }
-extern "C" void ov030_0221a7e4_usa_GetReverseBuddiesCallback(void *conn,
+extern "C" void GetReverseBuddiesCallback(void *conn,
                                                              Result *r) {
   if (*(void **)((*(u8 **)(target_02252a08 + 12)) + 0x5c)) {
     target_02215c0c(4, *(void **)((*(u8 **)(target_02252a08 + 12)) + 0x5c), 0);

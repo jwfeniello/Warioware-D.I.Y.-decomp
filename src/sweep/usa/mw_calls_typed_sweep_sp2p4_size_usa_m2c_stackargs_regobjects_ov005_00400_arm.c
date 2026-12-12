@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenTransferPromptForMode ov005_021f14ec_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open_s
+#define SetTransferPromptCallback target_021fc004_a1051944562
+#define ConfigureTransferTransition target_0220276c_a1051944562
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -42,9 +47,9 @@ extern M2C_UNK target_02205790;
 void target_021fc004(void *, s32, s32, s32);
 void target_0220276c(void *, s32, u8, u8, s32);
 
-void ov005_021f14ec_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open_s(void *arg0) {
-    extern void target_021fc004_a1051944562();
-    extern void target_0220276c_a1051944562();
+void OpenTransferPromptForMode(void *arg0) {
+    extern void SetTransferPromptCallback();
+    extern void ConfigureTransferTransition();
     M2C_UNK outgoing_4;
     s32 outgoing_0;
     s32 temp_r0;
@@ -55,7 +60,7 @@ void ov005_021f14ec_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open_s(vo
     }
     outgoing_0 = 0;
     outgoing_4 = 1;
-    target_0220276c_a1051944562(arg0, M2C_FIELD(&target_02205790, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    target_021fc004_a1051944562(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205790, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
 }
 

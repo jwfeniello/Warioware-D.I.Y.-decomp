@@ -1,7 +1,11 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetEncodedRecordSize main_0201bebc_usa_GetEncodedRecordSize
+#define MemCopyWrapper target_0201856c
+/* NAMES END */
 typedef unsigned char u8;
-extern "C" void target_0201856c(int);
+extern "C" void MemCopyWrapper(int);
 
-extern "C" int main_0201bebc_usa_GetEncodedRecordSize(void *,
+extern "C" int GetEncodedRecordSize(void *,
                                                       const u8 *record) {
   unsigned size = 0;
   size += 1;
@@ -36,7 +40,7 @@ extern "C" int main_0201bebc_usa_GetEncodedRecordSize(void *,
     size += 9;
     break;
   default:
-    target_0201856c(3464);
+    MemCopyWrapper(3464);
     break;
   }
   return size;

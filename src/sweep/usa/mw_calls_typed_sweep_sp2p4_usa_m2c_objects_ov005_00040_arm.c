@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowTransferPromptWithCallback ov005_021e3e84_usa_m2c_objects_sweep_sp2p4_both
+#define ResetMenuSoundState target_02005f8c
+#define SetTransferPromptCallback target_021fc004
+#define UpdateTransferChoiceWidgets target_02201a5c
+#define ConfigureTransferTransition target_0220276c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,24 +44,24 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_02005f8c();
+M2C_UNK ResetMenuSoundState();
 M2C_UNK target_0204020c();
-M2C_UNK target_021fc004();
-M2C_UNK target_02201a5c();
-M2C_UNK target_0220276c();
+M2C_UNK SetTransferPromptCallback();
+M2C_UNK UpdateTransferChoiceWidgets();
+M2C_UNK ConfigureTransferTransition();
 extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020ca010;
 extern M2C_UNK target_022061b8;
 
-void ov005_021e3e84_usa_m2c_objects_sweep_sp2p4_both(void *arg0, s32 arg1) {
+void ShowTransferPromptWithCallback(void *arg0, s32 arg1) {
     target_0204020c(arg0 + 0x191F4);
     if (arg1 != 0) {
-        target_02201a5c(arg0, arg1, 1, 1);
+        UpdateTransferChoiceWidgets(arg0, arg1, 1, 1);
     }
-    target_0220276c(arg0, M2C_FIELD(&target_022061b8, const Copy2 *, 0x0), 0, 1, 1);
-    target_021fc004(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
+    ConfigureTransferTransition(arg0, M2C_FIELD(&target_022061b8, const Copy2 *, 0x0), 0, 1, 1);
+    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0));
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
     M2C_FIELD(arg0, u8 *, 0x58) = (u8) (M2C_FIELD(arg0, u8 *, 0x58) | 0x80);
-    target_02005f8c(&target_020ca010, 0x10);
+    ResetMenuSoundState(&target_020ca010, 0x10);
 }
 

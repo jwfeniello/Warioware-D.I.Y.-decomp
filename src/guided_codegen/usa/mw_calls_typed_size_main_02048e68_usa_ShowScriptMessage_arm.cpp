@@ -1,67 +1,80 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowScriptMessage main_02048e68_usa_ShowScriptMessage
+#define DynamicCast target_020b6384
+#define DrawPromptWindowFrame target_021ea640
+#define OpenScriptTextWindow target_021ebde8
+#define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
+#define ConfigureScoreTouchRegion target_021ea214
+#define GetMessageString target_0200c3cc
+#define SizePromptToText target_020388fc
+#define ConfigurePromptWindow_02038514 target_02038514
+#define ScriptCmdCastObject target_02049064
+#define ResolveScriptVariableOperandS32 target_0204ce94
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 #include "src/guided_codegen/usa/script_command.h"
 extern "C" {
 extern u8 target_021cc99c[], target_020c27c8[], target_020c2840[],
     target_020c165c[], target_021a2760[];
-void target_021ea640(u8 *), target_021ebde8(u8 *, int),
-    target_021e6f48(u8 *, int), target_021ea214(u8 *);
-const char *target_0200c3cc(u8 *, int);
-void target_020388fc(u8 *, u8 *, const char *, int, int, int, int, int);
-void target_02038514(u8 *, MemberCallbackRecord, MemberCallbackRecord);
+void DrawPromptWindowFrame(u8 *), OpenScriptTextWindow(u8 *, int),
+    SetSoundEditorPanelFlags_021e6f48(u8 *, int), ConfigureScoreTouchRegion(u8 *);
+const char *GetMessageString(u8 *, int);
+void SizePromptToText(u8 *, u8 *, const char *, int, int, int, int, int);
+void ConfigurePromptWindow_02038514(u8 *, MemberCallbackRecord, MemberCallbackRecord);
 extern MemberCallbackRecord target_020bfc00;
-void target_02049064(u8 *);
+void ScriptCmdCastObject(u8 *);
 }
 
-extern "C" int main_02048e68_usa_ShowScriptMessage(u8 *script) {
+extern "C" int ShowScriptMessage(u8 *script) {
   if (!script[0xd5]) {
     script[0xd5] = 1;
     int message = 0;
-    target_0204ce94(script, &message, target_021cc99c);
+    ResolveScriptVariableOperandS32(script, &message, target_021cc99c);
     {
       u8 *object = *(u8 **)(script + 8);
       if (object)
-        object = target_020b6384(object, target_020c0544, target_020c27c8, -1);
+        object = DynamicCast(object, target_020c0544, target_020c27c8, -1);
       if (object) {
-        target_021ea640(object);
-        target_021ebde8(object, 0);
-        target_021e6f48(object, 1);
+        DrawPromptWindowFrame(object);
+        OpenScriptTextWindow(object, 0);
+        SetSoundEditorPanelFlags_021e6f48(object, 1);
       }
     }
     {
       u8 *object = *(u8 **)(script + 8);
       if (object)
-        object = target_020b6384(object, target_020c0544, target_020c2840, -1);
+        object = DynamicCast(object, target_020c0544, target_020c2840, -1);
       if (object)
         object[0x22458] = 0;
     }
     {
       u8 *object = *(u8 **)(script + 8);
       if (object)
-        object = target_020b6384(object, target_020c0544, target_020c165c, -1);
+        object = DynamicCast(object, target_020c0544, target_020c165c, -1);
       if (object) {
-        const char *text = target_0200c3cc(target_021a2760, message);
-        target_020388fc(object, *(u8 **)(script + 0x110), text,
+        const char *text = GetMessageString(target_021a2760, message);
+        SizePromptToText(object, *(u8 **)(script + 0x110), text,
                         *(unsigned short *)(script + 0xd8), 1, 11, 12, 20);
-        target_02038514(object, target_020bfc00, target_020bfc00);
+        ConfigurePromptWindow_02038514(object, target_020bfc00, target_020bfc00);
       }
     }
   }
-  target_02049064(script);
+  ScriptCmdCastObject(script);
   if (!script[0xd5]) {
     {
       u8 *object = *(u8 **)(script + 8);
       if (object)
-        object = target_020b6384(object, target_020c0544, target_020c27c8, -1);
+        object = DynamicCast(object, target_020c0544, target_020c27c8, -1);
       if (object) {
-        target_021ea214(object);
-        target_021ea640(object);
-        target_021ebde8(object, 1);
+        ConfigureScoreTouchRegion(object);
+        DrawPromptWindowFrame(object);
+        OpenScriptTextWindow(object, 1);
       }
     }
     {
       u8 *object = *(u8 **)(script + 8);
       if (object)
-        object = target_020b6384(object, target_020c0544, target_020c2840, -1);
+        object = DynamicCast(object, target_020c0544, target_020c2840, -1);
       if (object)
         object[0x22458] = 1;
     }

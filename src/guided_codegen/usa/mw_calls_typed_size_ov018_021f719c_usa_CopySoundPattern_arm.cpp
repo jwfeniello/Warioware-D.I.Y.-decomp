@@ -1,10 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CopySoundPattern ov018_021f719c_usa_CopySoundPattern
+/* NAMES END */
 
 typedef unsigned char u8;
 struct SoundPattern {
   signed char notes[4][32], effects[4][32];
   u8 channels[5], settings[5], values[5], padding, flags;
 };
-extern "C" void ov018_021f719c_usa_CopySoundPattern(u8 *editor,
+extern "C" void CopySoundPattern(u8 *editor,
                                                     SoundPattern *source,
                                                     SoundPattern *dest) {
   for (int beat = 0; beat < 32; ++beat) {

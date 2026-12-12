@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenAnimationSourceSelectorAndRefresh ov017_021f9d1c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SeekControlAnimationToEnd target_0200e360
+#define OpenAnimationSourceSelector target_021f9a68
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -38,12 +43,12 @@ typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
 extern M2C_UNK target_020bfc00;
-u32 target_0200e360(void *);
-void target_021f9a68(void *);
+u32 SeekControlAnimationToEnd(void *);
+void OpenAnimationSourceSelector(void *);
 
-void ov017_021f9d1c_usa_m2c_consensus_sweep_sp2p4_aggregate(void *arg0) {
+void OpenAnimationSourceSelectorAndRefresh(void *arg0) {
     M2C_FIELD(arg0, Copy2 *, 0xf88c) = M2C_FIELD(&target_020bfc00, const Copy2 *, 0x0);
-    target_021f9a68(arg0);
-    target_0200e360(arg0 + 0x32D0);
+    OpenAnimationSourceSelector(arg0);
+    SeekControlAnimationToEnd(arg0 + 0x32D0);
 }
 

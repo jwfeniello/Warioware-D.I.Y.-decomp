@@ -1,6 +1,16 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AnimatePromptText main_0203956c_usa_AnimatePromptText
+#define StartWidgetMotion target_0200d78c
+#define CountTextCharacters target_0200b4f0
+#define SaveWidgetPositionAndReset target_0200ee98
+#define UpdateAnimationTimer target_0200d814
+#define CopyTilemapRectangle target_0200906c
+#define FillTilemapSequence target_02009770
+#define FillTileRectRange target_02009578
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
-typedef unsigned char u8;typedef unsigned short u16;extern "C"{extern u8 target_021a0b48[];extern MemberCallbackRecord target_020bfc00,target_020c1478[];int target_0200b4f0(u8*);void target_0200ee98(u8*),target_0200d814(u8*),target_0200d78c(u8*,int,int,int,int,int,int),target_0200906c(u8*,int,int,int,int,u8*,int,int),target_02009770(u8*,int,int,int,int,int),target_02009578(u8*,int,int,int,int,int);}
+typedef unsigned char u8;typedef unsigned short u16;extern "C"{extern u8 target_021a0b48[];extern MemberCallbackRecord target_020bfc00,target_020c1478[];int CountTextCharacters(u8*);void SaveWidgetPositionAndReset(u8*),UpdateAnimationTimer(u8*),StartWidgetMotion(u8*,int,int,int,int,int,int),CopyTilemapRectangle(u8*,int,int,int,int,u8*,int,int),FillTilemapSequence(u8*,int,int,int,int,int),FillTileRectRange(u8*,int,int,int,int,int);}
 
 
 
-extern "C" void main_0203956c_usa_AnimatePromptText(u8* s,u8* text,int hold){if(!text || !s[0x23e6])return;target_0200ee98(s+0xe14);*(u8**)(s+0x23d8)=text;int y=*(short*)(s+0xe2a);u16 enter=((32-y)/4)/2;if(enter<1)enter=1;int length=target_0200b4f0(text);u16 begin=enter+16;u16 time=begin+length*6+(hold>=0?hold:0);u16 end=time;time=time+16;u16 leave=time;time=time+1;int finish=(u16)(time);*(short*)(s+0xe28)=2;*(short*)(s+0xe2a)=0;target_0200d814(s+0xe38);target_0200d78c(s+0xe38,0,-1,0,y,1,1);target_0200d78c(s+0xe38,enter,-1,0,31,1,9);target_0200d78c(s+0xe38,begin,-1,0,0,1,9);if(hold<0){*(MemberCallbackRecord*)(s+0xec8)=target_020bfc00;}else{target_0200d78c(s+0xe38,end,-1,0,0,1,1);target_0200d78c(s+0xe38,leave,-1,0,31,0,1);target_0200d78c(s+0xe38,finish,-1,0,32,0,1);MemberCallbackRecord cb=target_020c1478[51];cb.encodedThisAdjustment-=112;*(MemberCallbackRecord*)(s+0xec8)=cb;}MemberCallbackRecord cb=target_020c1478[23];cb.encodedThisAdjustment-=112;*(MemberCallbackRecord*)(s+0xeb8)=cb;target_0200906c(target_021a0b48,0,20,32,4,s+0x238c,0,0);target_02009770(target_021a0b48,4,21,0xe010,27,3);target_02009578(target_021a0b48,3,20,29,4,14);}
+extern "C" void AnimatePromptText(u8* s,u8* text,int hold){if(!text || !s[0x23e6])return;SaveWidgetPositionAndReset(s+0xe14);*(u8**)(s+0x23d8)=text;int y=*(short*)(s+0xe2a);u16 enter=((32-y)/4)/2;if(enter<1)enter=1;int length=CountTextCharacters(text);u16 begin=enter+16;u16 time=begin+length*6+(hold>=0?hold:0);u16 end=time;time=time+16;u16 leave=time;time=time+1;int finish=(u16)(time);*(short*)(s+0xe28)=2;*(short*)(s+0xe2a)=0;UpdateAnimationTimer(s+0xe38);StartWidgetMotion(s+0xe38,0,-1,0,y,1,1);StartWidgetMotion(s+0xe38,enter,-1,0,31,1,9);StartWidgetMotion(s+0xe38,begin,-1,0,0,1,9);if(hold<0){*(MemberCallbackRecord*)(s+0xec8)=target_020bfc00;}else{StartWidgetMotion(s+0xe38,end,-1,0,0,1,1);StartWidgetMotion(s+0xe38,leave,-1,0,31,0,1);StartWidgetMotion(s+0xe38,finish,-1,0,32,0,1);MemberCallbackRecord cb=target_020c1478[51];cb.encodedThisAdjustment-=112;*(MemberCallbackRecord*)(s+0xec8)=cb;}MemberCallbackRecord cb=target_020c1478[23];cb.encodedThisAdjustment-=112;*(MemberCallbackRecord*)(s+0xeb8)=cb;CopyTilemapRectangle(target_021a0b48,0,20,32,4,s+0x238c,0,0);FillTilemapSequence(target_021a0b48,4,21,0xe010,27,3);FillTileRectRange(target_021a0b48,3,20,29,4,14);}

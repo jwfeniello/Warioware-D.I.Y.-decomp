@@ -1,4 +1,64 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ActivateButtonAndResetCursorJ ov020_021e0c08_usa_point_update
+#define RestartControlAnimation target_0200f274
+#define ActivateButtonAndPlaySound target_02037bd4
+#define CopyTilesWithDefault target_01ff87cc
+#define CopyBufferRange target_01ff87e8
+#define CallChildVirtual24 target_01ffae74
+#define SetSceneDirtyFlag target_020022b0
+#define FreeHeapLocked target_0200274c
+#define ApplySpriteIfEnabled target_02005b84
+#define PlaySoundEffectAlt target_02005bb0
+#define LoadSoundDataWhenIdle target_02005fb0
+#define ReloadSlotSound target_02006014
+#define LoadPaletteResourceAt target_02007a24
+#define SetupSpriteWithResource target_02007a40
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadObjPaletteSlot target_020086c4
+#define SetSceneLayerParams target_02008ddc
+#define FillTilemapRange target_02008e20
+#define LoadTileResourceAt target_02008fac
+#define SetupBgWithResource target_02008fc8
+#define SetWidgetSpritePriority target_0200a90c
+#define SetSpriteAnimationIndex target_0200aa2c
+#define GetMessageString target_0200c3cc
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+#define AttachChildToVector_02010eb0 target_02010eb0
+#define AttachSpriteWidgetToVector target_020114b0
+#define SetWidgetListVisibility target_020116a4
+#define SetSpriteAnimParams target_020118bc
+#define ShowControlWithParams target_02012198
+#define BuildTextGlyphs target_020123a0
+#define SetMenuEntryStatus target_0202a478
+#define GetMenuEntryStatus target_0202a48c
+#define SetDailyRecordEntry target_0202a688
+#define CommitSaveWithWorkerSync target_0202c25c
+#define ProcessField116C target_020343f4
+#define LoadSceneGraphicsData target_02034408
+#define ReleaseHandle_0208c230 target_0208c230
+#define OS_CreateThread target_02093140
+#define WakeThreadIfNotDone target_020933e0
+#define OS_IsThreadTerminated target_02093410
+#define WakeThreadLocked target_020934dc
+#define sprintf target_020ab084
+#define _s32_div_f target_020b3f68
+#define MemClear target_020b68d0
+#define SetSceneTimerFields target_021e089c
+#define HasCurrentRoundEntryValue target_021e1980
+#define ResetScenePosition target_021e32a8
+#define SetupSceneObjects target_021e32fc
+#define StartSceneRound target_021e3cc0
+#define ResetConditionalScenePosition target_021e4034
+#define SetSceneTrackPitch target_021e41c4
+#define ReadSceneScrollInput target_021e4870
+#define LoadRoundSceneData target_021e490c
+#define GetSceneRoundValue target_021e4c80
+#define ResetRecordBuffer_021e4e04 target_021e4e04
+#define SelectNextRoundEntry target_021e4e28
+#define CallWithStoredByte_021e7a94 target_021e7a94
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -50,68 +110,68 @@ extern M2C_UNK target_021a5d24;
 extern M2C_UNK target_021cad24;
 extern M2C_UNK target_021e77e0;
 extern M2C_UNK target_021e8074;
-extern s32 target_01ff87cc();
-extern s32 target_01ff87e8();
-extern s32 target_01ffae74();
-extern s32 target_020022b0();
-extern s32 target_0200274c();
-extern s32 target_02005b84();
-extern s32 target_02005bb0();
-extern s32 target_02005fb0();
-extern s32 target_02006014();
-extern s32 target_02007a24();
-extern s32 target_02007a40();
-extern s32 target_02007eb0();
-extern s32 target_020086c4();
-extern s32 target_02008ddc();
-extern s32 target_02008e20();
-extern s32 target_02008fac();
-extern s32 target_02008fc8();
-extern s32 target_0200a90c();
-extern s32 target_0200aa2c();
-extern s32 target_0200c3cc();
-extern s32 target_0200d814();
-extern s32 target_0200ea20();
-extern s32 target_0200f274();
-extern s32 target_02010eb0();
-extern s32 target_020114b0();
-extern s32 target_020116a4();
-extern s32 target_020118bc();
-extern s32 target_02012198();
-extern s32 target_020123a0();
-extern s32 target_0202a478();
-extern s32 target_0202a48c();
-extern s32 target_0202a688();
-extern s32 target_0202c25c();
-extern s32 target_020343f4();
-extern s32 target_02034408();
-extern s32 target_02037bd4();
-extern s32 target_0208c230();
-extern s32 target_02093140();
-extern s32 target_020933e0();
-extern s32 target_02093410();
-extern s32 target_020934dc();
-extern s32 target_020ab084();
-extern s32 target_020b3f68();
-extern s32 target_020b68d0();
+extern s32 CopyTilesWithDefault();
+extern s32 CopyBufferRange();
+extern s32 CallChildVirtual24();
+extern s32 SetSceneDirtyFlag();
+extern s32 FreeHeapLocked();
+extern s32 ApplySpriteIfEnabled();
+extern s32 PlaySoundEffectAlt();
+extern s32 LoadSoundDataWhenIdle();
+extern s32 ReloadSlotSound();
+extern s32 LoadPaletteResourceAt();
+extern s32 SetupSpriteWithResource();
+extern s32 GetSpriteShapeSizeIndex();
+extern s32 LoadObjPaletteSlot();
+extern s32 SetSceneLayerParams();
+extern s32 FillTilemapRange();
+extern s32 LoadTileResourceAt();
+extern s32 SetupBgWithResource();
+extern s32 SetWidgetSpritePriority();
+extern s32 SetSpriteAnimationIndex();
+extern s32 GetMessageString();
+extern s32 UpdateAnimationTimer();
+extern s32 SetControlVisibility();
+extern s32 RestartControlAnimation();
+extern s32 AttachChildToVector_02010eb0();
+extern s32 AttachSpriteWidgetToVector();
+extern s32 SetWidgetListVisibility();
+extern s32 SetSpriteAnimParams();
+extern s32 ShowControlWithParams();
+extern s32 BuildTextGlyphs();
+extern s32 SetMenuEntryStatus();
+extern s32 GetMenuEntryStatus();
+extern s32 SetDailyRecordEntry();
+extern s32 CommitSaveWithWorkerSync();
+extern s32 ProcessField116C();
+extern s32 LoadSceneGraphicsData();
+extern s32 ActivateButtonAndPlaySound();
+extern s32 ReleaseHandle_0208c230();
+extern s32 OS_CreateThread();
+extern s32 WakeThreadIfNotDone();
+extern s32 OS_IsThreadTerminated();
+extern s32 WakeThreadLocked();
+extern s32 sprintf();
+extern s32 _s32_div_f();
+extern s32 MemClear();
 extern s32 target_020c97d8;
 extern s32 target_021a0ad0;
 extern s32 target_021a2c44;
 extern s32 target_021a2d24;
-extern s32 target_021e089c();
-extern s32 target_021e1980();
-extern s32 target_021e32a8();
-extern s32 target_021e32fc();
-extern s32 target_021e3cc0();
-extern s32 target_021e4034();
-extern s32 target_021e41c4();
-extern s32 target_021e4870();
-extern s32 target_021e490c();
-extern s32 target_021e4c80();
-extern s32 target_021e4e04();
-extern s32 target_021e4e28();
+extern s32 SetSceneTimerFields();
+extern s32 HasCurrentRoundEntryValue();
+extern s32 ResetScenePosition();
+extern s32 SetupSceneObjects();
+extern s32 StartSceneRound();
+extern s32 ResetConditionalScenePosition();
+extern s32 SetSceneTrackPitch();
+extern s32 ReadSceneScrollInput();
+extern s32 LoadRoundSceneData();
+extern s32 GetSceneRoundValue();
+extern s32 ResetRecordBuffer_021e4e04();
+extern s32 SelectNextRoundEntry();
 extern s32 target_021e790c;
-extern s32 target_021e7a94;
+extern s32 CallWithStoredByte_021e7a94;
 extern u32 target_020c0b70;
 extern u32 target_021a2c38;
 extern u32 target_021a2c78;
@@ -119,7 +179,7 @@ extern u32 target_021a2c80;
 extern u64 target_020b3f68_pair();
 extern void *target_021a2c6c;
 
-void ov020_021e0c08_usa_point_update(void *arg0, void *arg1) {
+void ActivateButtonAndResetCursorJ(void *arg0, void *arg1) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     s32 outgoing_0;
@@ -127,9 +187,9 @@ void ov020_021e0c08_usa_point_update(void *arg0, void *arg1) {
 
     VOL_FIELD(arg0, u8 *, 0x58) = (u8) (VOL_FIELD(arg0, u8 *, 0x58) | 0x80);
     outgoing_0 = 0;
-    target_02037bd4((s32) arg0, arg1, 0U, 1, outgoing_0);
+    ActivateButtonAndPlaySound((s32) arg0, arg1, 0U, 1, outgoing_0);
     VOL_FIELD(arg0, s32 *, 0x6C90) = 0;
-    target_0200f274(arg0 + 0x6C84, 8U);
+    RestartControlAnimation(arg0 + 0x6C84, 8U);
     {
         struct Point { s32 x, y; } point;
         point.x = VOL_FIELD(&target_021e77e0, s32 *, 0x28);

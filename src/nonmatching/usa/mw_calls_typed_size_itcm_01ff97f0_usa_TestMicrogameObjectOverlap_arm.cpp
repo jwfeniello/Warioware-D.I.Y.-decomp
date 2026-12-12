@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TestMicrogameObjectOverlap itcm_01ff97f0_usa_TestMicrogameObjectOverlap
+#define GetObjectAnimationByte target_02030fec
+/* NAMES END */
 // Pixel-exact collision test between two microgame objects.
 //
 // Every object keeps a 1-bit contact mask per art and frame (built when the
@@ -8,8 +12,8 @@
 #include "wwdiy/microgame.h"
 
 // Size class of an object (0 = 16x16 ... 3 = 64x64), from the microgame data.
-extern "C" int target_02030fec(u8 *game, int objectIndex);
-#define GetObjectSizeClass target_02030fec
+extern "C" int GetObjectAnimationByte(u8 *game, int objectIndex);
+#define GetObjectSizeClass GetObjectAnimationByte
 
 // Converts a 20.12 fixed-point position to whole pixels.
 static inline int pixel(int position) {
@@ -18,7 +22,7 @@ static inline int pixel(int position) {
 
 // Returns 1 if a and b share an opaque pixel. With allFrames set, the union of
 // every animation frame is used instead of the current frame.
-extern "C" int itcm_01ff97f0_usa_TestMicrogameObjectOverlap(u8 *aBytes, u8 *game,
+extern "C" int TestMicrogameObjectOverlap(u8 *aBytes, u8 *game,
                                                             u8 *bBytes,
                                                             int allFrames) {
     MicrogameObject *a = (MicrogameObject *)aBytes;

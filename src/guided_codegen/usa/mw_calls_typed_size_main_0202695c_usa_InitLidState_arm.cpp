@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitLidState main_0202695c_usa_InitLidState
+/* NAMES END */
 typedef unsigned char u8;
 struct Lid {
   int delay;
@@ -7,7 +10,7 @@ struct Lid {
   u8 mainScreen, subScreen;
 };
 
-extern "C" void main_0202695c_usa_InitLidState(Lid *s) {
+extern "C" void InitLidState(Lid *s) {
   s->delay = 1;
   s->state = 0;
   s->awake = 1;

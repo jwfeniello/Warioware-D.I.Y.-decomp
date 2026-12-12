@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshEditedTextLabels ov006_021e03f4_usa_m2c_sweep_sp2p4_frame_14_s
+#define WriteEditedText_0203b3d0 target_0203b3d0
+#define DrawThreeSpriteLabels target_021e1110
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,10 +30,10 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_0203b3d0();
-M2C_UNK target_021e1110();
+M2C_UNK WriteEditedText_0203b3d0();
+M2C_UNK DrawThreeSpriteLabels();
 
-void ov006_021e03f4_usa_m2c_sweep_sp2p4_frame_14_s(void *arg0) {
+void RefreshEditedTextLabels(void *arg0) {
     struct {
         M2C_UNK sp0;
         u8 pad_4[16];
@@ -37,9 +42,9 @@ void ov006_021e03f4_usa_m2c_sweep_sp2p4_frame_14_s(void *arg0) {
 
     if (M2C_FIELD(arg0, s32 *, 0x11BE4) == 1) {
         M2C_FIELD(arg0, s8 *, 0x10B3A) = 1;
-        target_0203b3d0(arg0 + 0x5514, &frame.sp0);
+        WriteEditedText_0203b3d0(arg0 + 0x5514, &frame.sp0);
         M2C_FIELD(arg0, s8 *, 0x10B3A) = 0;
-        target_021e1110(arg0, &frame.sp0);
+        DrawThreeSpriteLabels(arg0, &frame.sp0);
     }
 }
 

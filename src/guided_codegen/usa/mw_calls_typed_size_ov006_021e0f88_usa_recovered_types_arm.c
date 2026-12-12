@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowProfileSettingsEntry ov006_021e0f88_usa_recovered_types
+#define SetSoundModeBySetting target_020060b8
+#define SetControlVisibility target_0200ea20
+#define MoveSpriteToObjectPos target_0200f144
+#define SetEntryAnimation target_02011960
+#define SetMenuMessageTextExpanded target_02043ae4
+#define GetMessageString target_0200c3cc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,16 +39,16 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-M2C_UNK target_020060b8();
-M2C_UNK target_0200ea20();
-M2C_UNK target_0200f144();
-M2C_UNK target_02011960();
-M2C_UNK target_02043ae4();
+M2C_UNK SetSoundModeBySetting();
+M2C_UNK SetControlVisibility();
+M2C_UNK MoveSpriteToObjectPos();
+M2C_UNK SetEntryAnimation();
+M2C_UNK SetMenuMessageTextExpanded();
 extern M2C_UNK target_020ca010;
 extern M2C_UNK target_021a2760;
-s32 target_0200c3cc();
+s32 GetMessageString();
 
-void ov006_021e0f88_usa_recovered_types(void *arg0, s32 arg1) {
+void ShowProfileSettingsEntry(void *arg0, s32 arg1) {
     s32 temp_r0;
     s32 var_r1;
     s32 var_r2;
@@ -59,12 +68,12 @@ void ov006_021e0f88_usa_recovered_types(void *arg0, s32 arg1) {
         } else {
             var_r2 = 0;
         }
-        target_02011960(temp_r0, 0, var_r2);
+        SetEntryAnimation(temp_r0, 0, var_r2);
         var_r8 += 1;
     } while (var_r8 <= 1);
     M2C_FIELD(arg0, s32 *, 0x11BE8) = arg1;
-    target_020060b8(&target_020ca010, arg1);
-    target_02043ae4(arg0 + 0x23E8, target_0200c3cc(&target_021a2760, M2C_FIELD(arg0, s32 *, 0x11BE8) + 0x180009));
-    target_0200ea20(arg0 + 0x3D40, 1);
-    target_0200f144(arg0 + 0x3D40, (M2C_FIELD(arg0, s32 *, 0x11BE8) * 0x170) + (s32) (arg0 + 0x3A60), 8, 4);
+    SetSoundModeBySetting(&target_020ca010, arg1);
+    SetMenuMessageTextExpanded(arg0 + 0x23E8, GetMessageString(&target_021a2760, M2C_FIELD(arg0, s32 *, 0x11BE8) + 0x180009));
+    SetControlVisibility(arg0 + 0x3D40, 1);
+    MoveSpriteToObjectPos(arg0 + 0x3D40, (M2C_FIELD(arg0, s32 *, 0x11BE8) * 0x170) + (s32) (arg0 + 0x3A60), 8, 4);
 }

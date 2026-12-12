@@ -1,4 +1,29 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowSaveRecordWidget main_0203e9f4_usa_field_access
+#define StartWidgetMotionDefault target_0200d75c
+#define GetSaveRecordTableEntry target_0202a41c
+#define UpdateAnimationTimer target_0200d814
+#define SetControlVisibility target_0200ea20
+#define SaveWidgetPositionAndReset target_0200ee98
+#define GetMenuItemPositionY target_020402fc
+#define GetKeyboardKeyXPosition target_02040340
+#define IsUnlockRowComplete target_02029620
+#define GetTouchHistoryEntry target_02005950
+#define GetTouchPosition target_020059b4
+#define _s32_div_f target_020b3f68
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetControlPositionAndRefresh target_0200ef44
+#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define SetBgScrollFromWidgetC4 target_0200fba4
+#define SetEntryAnimation target_02011960
+#define CancelPendingSaveOperation target_0202c010
+#define UpdateKeyboardDragSprite target_0203e504
+#define UpdateSliderControlDrag target_0203e670
+#define NextPage target_0203e838
+#define CopyTilemapRowAtPosition target_0203fd00
+#define UpdateKeyboardPageArrows target_0203fe00
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,13 +54,13 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_02005950_result {
+struct Data_GetTouchHistoryEntry_result {
     s16 field_0;
     s16 field_2;
     u16 field_4;
     u16 field_6;
 };
-struct Data_func_02005950_arg0 {
+struct Data_GetTouchHistoryEntry_arg0 {
     u32 field_0;
     u8 padding_4[2064];
     u32 field_814;
@@ -43,53 +68,53 @@ struct Data_func_02005950_arg0 {
     u32 field_81c;
     u32 field_820;
 };
-struct Data_func_020059b4_arg0 {
+struct Data_GetTouchPosition_arg0 {
     u8 padding_0[2068];
     u32 field_814;
 };
-struct Data_func_020059b4_result {
+struct Data_GetTouchPosition_result {
     s16 field_0;
     s16 field_2;
     u16 field_4;
 };
-struct Data_func_0200aa2c_arg0_field1c {
+struct Data_SetSpriteAnimationIndex_arg0_field1c {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field24 {
+struct Data_SetSpriteAnimationIndex_arg0_field24 {
     u8 padding_0[4];
     u16 field_4;
 };
-struct Data_func_0200aa2c_arg0_field3c {
+struct Data_SetSpriteAnimationIndex_arg0_field3c {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54_fieldc {
+struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc {
     u8 padding_0[4];
     u32 field_4;
 };
-struct Data_func_0200aa2c_arg0_field54 {
+struct Data_SetSpriteAnimationIndex_arg0_field54 {
     u8 padding_0[12];
-    struct Data_func_0200aa2c_arg0_field54_fieldc * field_c;
+    struct Data_SetSpriteAnimationIndex_arg0_field54_fieldc * field_c;
 };
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
-    struct Data_func_0200aa2c_arg0_field1c * field_1c;
+    struct Data_SetSpriteAnimationIndex_arg0_field1c * field_1c;
     u8 padding_20[4];
-    struct Data_func_0200aa2c_arg0_field24 * field_24;
+    struct Data_SetSpriteAnimationIndex_arg0_field24 * field_24;
     u8 padding_28[4];
     u32 field_2c;
     u8 padding_30[12];
-    struct Data_func_0200aa2c_arg0_field3c * field_3c;
+    struct Data_SetSpriteAnimationIndex_arg0_field3c * field_3c;
     u8 padding_40[16];
     u32 field_50;
-    struct Data_func_0200aa2c_arg0_field54 * field_54;
+    struct Data_SetSpriteAnimationIndex_arg0_field54 * field_54;
     u32 field_58;
     u8 padding_5c[28];
     s16 field_78;
 };
-struct Data_func_0200d75c_arg0 {
+struct Data_StartWidgetMotionDefault_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -98,7 +123,7 @@ struct Data_func_0200d75c_arg0 {
     u32 field_24;
     u32 field_28;
 };
-struct Data_func_0200d814_arg0 {
+struct Data_UpdateAnimationTimer_arg0 {
     u32 field_0;
     u32 field_4;
     u8 padding_8[8];
@@ -110,12 +135,12 @@ struct Data_func_0200d814_arg0 {
     u8 padding_1d[7];
     u32 field_24;
 };
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_0200ee98_arg0 {
+struct Data_SaveWidgetPositionAndReset_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -133,7 +158,7 @@ struct Data_func_0200ee98_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_0200ef44_arg0 {
+struct Data_SetControlPositionAndRefresh_arg0 {
     u8 padding_0[20];
     u16 field_14;
     u16 field_16;
@@ -151,7 +176,7 @@ struct Data_func_0200ef44_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_0200f084_arg0 {
+struct Data_MoveWidgetToAbsolutePositionAlt_arg0 {
     u8 padding_0[20];
     s16 field_14;
     s16 field_16;
@@ -169,16 +194,16 @@ struct Data_func_0200f084_arg0 {
     u8 padding_41[7];
     u32 field_48;
 };
-struct Data_func_02011960_arg0_fielde4 {
+struct Data_SetEntryAnimation_arg0_fielde4 {
     u16 field_0;
     u8 padding_2[2];
     u32 field_4;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[220];
-    struct Data_func_02011960_arg0_fielde4 * field_e4;
+    struct Data_SetEntryAnimation_arg0_fielde4 * field_e4;
     u8 padding_e8[12];
     u32 field_f4;
     u8 padding_f8[72];
@@ -186,15 +211,15 @@ struct Data_func_02011960_arg0 {
     u8 padding_142[44];
     s16 field_16e;
 };
-struct Data_func_0202c010_arg0_field28b60 {
+struct Data_CancelPendingSaveOperation_arg0_field28b60 {
     u8 padding_0[28];
     u32 field_1c;
 };
-struct Data_func_0202c010_arg0 {
+struct Data_CancelPendingSaveOperation_arg0 {
     u8 padding_0[166680];
     u32 field_28b18;
     u8 padding_28b1c[68];
-    struct Data_func_0202c010_arg0_field28b60 * field_28b60;
+    struct Data_CancelPendingSaveOperation_arg0_field28b60 * field_28b60;
     u32 field_28b64;
 };
 struct Data_func_0203e2dc_arg0_field89b4 {
@@ -270,13 +295,13 @@ struct Data_func_0203e2dc_arg1 {
     u8 padding_4c[112];
     u8 field_bc;
 };
-struct Data_func_0203e504_arg1_field4 {
+struct Data_UpdateKeyboardDragSprite_arg1_field4 {
     u8 padding_0[20];
     s16 field_14;
 };
-struct Data_func_0203e504_arg1 {
+struct Data_UpdateKeyboardDragSprite_arg1 {
     u8 padding_0[4];
-    struct Data_func_0203e504_arg1_field4 * field_4;
+    struct Data_UpdateKeyboardDragSprite_arg1_field4 * field_4;
     u8 padding_8[12];
     s16 field_14;
     s16 field_16;
@@ -286,7 +311,7 @@ struct Data_func_0203e504_arg1 {
     u8 padding_3c[128];
     u8 field_bc;
 };
-struct Data_func_0203e504_arg0 {
+struct Data_UpdateKeyboardDragSprite_arg0 {
     u8 padding_0[88];
     u32 field_58;
     u8 padding_5c[34748];
@@ -310,7 +335,7 @@ struct Data_func_0203e504_arg0 {
     u32 field_99c8;
     s32 field_99cc;
 };
-struct Data_func_0203e670_arg0 {
+struct Data_UpdateSliderControlDrag_arg0 {
     u8 padding_0[88];
     u32 field_58;
     u8 padding_5c[34748];
@@ -334,7 +359,7 @@ struct Data_func_0203e670_arg0 {
     u32 field_99c8;
     s32 field_99cc;
 };
-struct Data_func_0203e838_arg0 {
+struct Data_NextPage_arg0 {
     u8 padding_0[88];
     u32 field_58;
     u8 padding_5c[34748];
@@ -358,7 +383,7 @@ struct Data_func_0203e838_arg0 {
     u32 field_99c8;
     s32 field_99cc;
 };
-struct Data_func_0203e9f4_arg0 {
+struct Data_ShowSaveRecordWidget_arg0 {
     u8 padding_0[38216];
     s16 field_9548;
     s16 field_954a;
@@ -502,7 +527,7 @@ struct Data_func_0203eaec_arg0 {
     u32 field_99c8;
     s32 field_99cc;
 };
-struct Data_func_0203fd00_arg0_fielde4 {
+struct Data_CopyTilemapRowAtPosition_arg0_fielde4 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[2];
@@ -510,15 +535,15 @@ struct Data_func_0203fd00_arg0_fielde4 {
     u16 field_c;
     u16 field_e;
 };
-struct Data_func_0203fd00_arg0 {
+struct Data_CopyTilemapRowAtPosition_arg0 {
     u8 padding_0[228];
-    struct Data_func_0203fd00_arg0_fielde4 * field_e4;
+    struct Data_CopyTilemapRowAtPosition_arg0_fielde4 * field_e4;
     u8 padding_e8[34608];
     s16 field_8818;
     u8 padding_881a[34];
     s16 field_883c;
 };
-struct Data_func_0203fe00_arg0 {
+struct Data_UpdateKeyboardPageArrows_arg0 {
     u8 padding_0[34840];
     s16 field_8818;
     u8 padding_881a[34];
@@ -565,11 +590,11 @@ struct Data_func_0204020c_arg0 {
     u32 field_8938;
     u32 field_893c;
 };
-struct Data_func_020402fc_arg0 {
+struct Data_GetMenuItemPositionY_arg0 {
     u8 padding_0[39320];
     s32 field_9998;
 };
-struct Data_func_02040340_arg0 {
+struct Data_GetKeyboardKeyXPosition_arg0 {
     u8 padding_0[39320];
     s32 field_9998;
 };
@@ -591,57 +616,57 @@ extern M2C_UNK target_020bfc00;
 extern M2C_UNK target_020c1bf4;
 extern M2C_UNK target_020c1c1c;
 extern M2C_UNK target_020c975c;
-extern struct Data_func_02005950_arg0 target_020c97d8;
-extern struct Data_func_0202c010_arg0 target_021a2d24;
+extern struct Data_GetTouchHistoryEntry_arg0 target_020c97d8;
+extern struct Data_CancelPendingSaveOperation_arg0 target_021a2d24;
 extern u64 target_020b3f68_pair();
-s16 target_020402fc(struct Data_func_020402fc_arg0 *, u8, s32);
-s16 target_02040340(struct Data_func_02040340_arg0 *, u8, s32);
-s32 target_02029620(void *, s32, s32);
-struct Data_func_02005950_result * target_02005950(struct Data_func_02005950_arg0 *, s32);
-struct Data_func_020059b4_result * target_020059b4(struct Data_func_020059b4_arg0 *);
-u16 target_0202a41c(M2C_UNK *, s32, s32);
-u8 * target_020b3f68(s32, s32);
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_0200d75c(struct Data_func_0200d75c_arg0 *, u8, s32, s32, s32, s32);
-void target_0200d814(struct Data_func_0200d814_arg0 *);
-void target_0200ea20(struct Data_func_0200ea20_arg0 *, s32);
-void target_0200ee98(struct Data_func_0200ee98_arg0 *);
-void target_0200ef44(struct Data_func_0200ef44_arg0 *, s16, s16);
-void target_0200f084(struct Data_func_0200f084_arg0 *, s16, s32, u16, u8);
-void target_0200fba4(void *);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_0202c010(struct Data_func_0202c010_arg0 *);
-void target_0203e504(struct Data_func_0203e504_arg0 *, struct Data_func_0203e504_arg1 *);
-void target_0203e670(struct Data_func_0203e670_arg0 *, u32 *);
-void target_0203e838(struct Data_func_0203e838_arg0 *, u32 *);
-void target_0203fd00(struct Data_func_0203fd00_arg0 *);
-void target_0203fe00(struct Data_func_0203fe00_arg0 *);
+s16 GetMenuItemPositionY(struct Data_GetMenuItemPositionY_arg0 *, u8, s32);
+s16 GetKeyboardKeyXPosition(struct Data_GetKeyboardKeyXPosition_arg0 *, u8, s32);
+s32 IsUnlockRowComplete(void *, s32, s32);
+struct Data_GetTouchHistoryEntry_result * GetTouchHistoryEntry(struct Data_GetTouchHistoryEntry_arg0 *, s32);
+struct Data_GetTouchPosition_result * GetTouchPosition(struct Data_GetTouchPosition_arg0 *);
+u16 GetSaveRecordTableEntry(M2C_UNK *, s32, s32);
+u8 * _s32_div_f(s32, s32);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void StartWidgetMotionDefault(struct Data_StartWidgetMotionDefault_arg0 *, u8, s32, s32, s32, s32);
+void UpdateAnimationTimer(struct Data_UpdateAnimationTimer_arg0 *);
+void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+void SaveWidgetPositionAndReset(struct Data_SaveWidgetPositionAndReset_arg0 *);
+void SetControlPositionAndRefresh(struct Data_SetControlPositionAndRefresh_arg0 *, s16, s16);
+void MoveWidgetToAbsolutePositionAlt(struct Data_MoveWidgetToAbsolutePositionAlt_arg0 *, s16, s32, u16, u8);
+void SetBgScrollFromWidgetC4(void *);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void CancelPendingSaveOperation(struct Data_CancelPendingSaveOperation_arg0 *);
+void UpdateKeyboardDragSprite(struct Data_UpdateKeyboardDragSprite_arg0 *, struct Data_UpdateKeyboardDragSprite_arg1 *);
+void UpdateSliderControlDrag(struct Data_UpdateSliderControlDrag_arg0 *, u32 *);
+void NextPage(struct Data_NextPage_arg0 *, u32 *);
+void CopyTilemapRowAtPosition(struct Data_CopyTilemapRowAtPosition_arg0 *);
+void UpdateKeyboardPageArrows(struct Data_UpdateKeyboardPageArrows_arg0 *);
 
 
 struct WordPair {u32 first,second;};
 
-void main_0203e9f4_usa_field_access(struct Data_func_0203e9f4_arg0 *arg0) {
+void ShowSaveRecordWidget(struct Data_ShowSaveRecordWidget_arg0 *arg0) {
     s32 outgoing_4;
     s32 outgoing_0;
     s32 var_r1;
 
-    target_0200ee98((struct Data_func_0200ee98_arg0 *) (&arg0->padding_0[0x134] + 0x9400));
-    target_0200d814((struct Data_func_0200d814_arg0 *) (&arg0->padding_0[0x158] + 0x9400));
+    SaveWidgetPositionAndReset((struct Data_SaveWidgetPositionAndReset_arg0 *) (&arg0->padding_0[0x134] + 0x9400));
+    UpdateAnimationTimer((struct Data_UpdateAnimationTimer_arg0 *) (&arg0->padding_0[0x158] + 0x9400));
     outgoing_0 = 0;
     outgoing_4 = 1;
-    target_0200d75c((struct Data_func_0200d75c_arg0 *) (&arg0->padding_0[0x158] + 0x9400), 0U, -1, 0, outgoing_0, outgoing_4);
+    StartWidgetMotionDefault((struct Data_StartWidgetMotionDefault_arg0 *) (&arg0->padding_0[0x158] + 0x9400), 0U, -1, 0, outgoing_0, outgoing_4);
     outgoing_0 = 0;
     outgoing_4 = 1;
-    target_0200d75c((struct Data_func_0200d75c_arg0 *) (&arg0->padding_0[0x158] + 0x9400), 0x10U, -1, -2, outgoing_0, outgoing_4);
+    StartWidgetMotionDefault((struct Data_StartWidgetMotionDefault_arg0 *) (&arg0->padding_0[0x158] + 0x9400), 0x10U, -1, -2, outgoing_0, outgoing_4);
     outgoing_0 = 0;
     outgoing_4 = 1;
-    target_0200d75c((struct Data_func_0200d75c_arg0 *) (&arg0->padding_0[0x158] + 0x9400), 0x20U, -1, 0, outgoing_0, outgoing_4);
+    StartWidgetMotionDefault((struct Data_StartWidgetMotionDefault_arg0 *) (&arg0->padding_0[0x158] + 0x9400), 0x20U, -1, 0, outgoing_0, outgoing_4);
     arg0->field_9560 |= 2;
     {*(struct WordPair *)&arg0->field_95e8 = *(const struct WordPair *)&target_020bfc00;}
-    if ((arg0->field_999e != 0) && (target_0202a41c((s32 *) arg0->field_99e0, (s32) arg0->field_9984, 0x5A) != 0)) {
+    if ((arg0->field_999e != 0) && (GetSaveRecordTableEntry((s32 *) arg0->field_99e0, (s32) arg0->field_9984, 0x5A) != 0)) {
         var_r1 = 1;
     } else {
         var_r1 = 0;
     }
-    target_0200ea20((struct Data_func_0200ea20_arg0 *) (&arg0->padding_0[0x2A4] + 0x9400), var_r1);
+    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) (&arg0->padding_0[0x2A4] + 0x9400), var_r1);
 }

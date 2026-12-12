@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ShowDescriptionBalloon ov019_021f8fe4_usa_loadtypes
+#define SetControlVisibility target_0200ea20_a2
+#define SetEntryAnimation target_02011960_a3
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -60,12 +65,12 @@ typedef int code();
 #define CONCAT13(a,b) (((u32)(u8)(a)<<24)|((u32)(b)&0xffffff))
 #define CONCAT14(a,b) (((u64)(u8)(a)<<32)|(u32)(b))
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
-struct Data_func_0200ea20_arg0 {
+struct Data_SetControlVisibility_arg0 {
     u8 padding_0[32];
     u8 field_20;
     u8 field_21;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[358];
@@ -81,21 +86,21 @@ struct Data_func_ov019_021f8fe4_arg0 {
     u32 field_11c04;
 };
 extern u8 target_022089d0[];
-extern void target_0200ea20_a2(struct Data_func_0200ea20_arg0 *, s32);
-extern void target_02011960_a3(struct Data_func_02011960_arg0 *, s32, s32);
+extern void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
+extern void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
 
-void ov019_021f8fe4_usa_loadtypes(struct Data_func_ov019_021f8fe4_arg0 *arg0,short arg1,short arg2,int arg3)
+void ShowDescriptionBalloon(struct Data_func_ov019_021f8fe4_arg0 *arg0,short arg1,short arg2,int arg3)
 
 {
   s32 uVar1;
   
-  target_0200ea20_a2((struct Data_func_0200ea20_arg0 *)(arg0->padding_0 + 0x118c8),1);
-  target_02011960_a3((struct Data_func_02011960_arg0 *)(arg0->padding_0 + 0x118c8),0,arg3);
+  SetControlVisibility((struct Data_SetControlVisibility_arg0 *)(arg0->padding_0 + 0x118c8),1);
+  SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *)(arg0->padding_0 + 0x118c8),0,arg3);
   uVar1 = arg1 + (*(int *)(&(*(u8 *)target_022089d0) + arg3 * 4) / 2);
   arg0->field_118dc = uVar1;
   arg0->field_118de = arg2;
-  target_0200ea20_a2((struct Data_func_0200ea20_arg0 *)(arg0->padding_119c0 + 0x150),1);
-  target_02011960_a3((struct Data_func_02011960_arg0 *)(arg0->padding_119c0 + 0x150),0,arg3);
+  SetControlVisibility((struct Data_SetControlVisibility_arg0 *)(arg0->padding_119c0 + 0x150),1);
+  SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *)(arg0->padding_119c0 + 0x150),0,arg3);
   *(ushort *)(arg0->padding_119c0 + 0x164) = uVar1;
   *(short *)(arg0->padding_119c0 + 0x166) = arg2 + -0xc0;
   arg0->field_119bc = 0;

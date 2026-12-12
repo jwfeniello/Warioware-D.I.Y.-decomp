@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GenerateMelodyPhraseNotes ov018_021f9d40_usa_Function
+#define BuildGeneratorMelodicPhrase target_021fa5a8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ struct Entry10 {
     s8 vals[8];
 };
 
-extern "C" void target_021fa5a8(void *, Bytes7, s32, s32, s32);
+extern "C" void BuildGeneratorMelodicPhrase(void *, Bytes7, s32, s32, s32);
 
-extern "C" void ov018_021f9d40_usa_Function(u8 *a, s8 *out, s32 k)
+extern "C" void GenerateMelodyPhraseNotes(u8 *a, s8 *out, s32 k)
 {
     Entry4 ent[4];
     Entry10 tmp[4];
@@ -52,7 +56,7 @@ extern "C" void ov018_021f9d40_usa_Function(u8 *a, s8 *out, s32 k)
         ent[i].b1 = e[1];
         ent[i].b2 = e[2];
         ent[i].mask = e[3];
-        target_021fa5a8(a, *(Bytes7 *)(a + idx * 7 + 0x351c), ent[i].count, last, mode);
+        BuildGeneratorMelodicPhrase(a, *(Bytes7 *)(a + idx * 7 + 0x351c), ent[i].count, last, mode);
         tmp[i].b0 = F8(a, 0x3554);
         tmp[i].b1 = F8(a, 0x3555);
         *(Bytes8 *)tmp[i].vals = *(Bytes8 *)(a + 0x3556);

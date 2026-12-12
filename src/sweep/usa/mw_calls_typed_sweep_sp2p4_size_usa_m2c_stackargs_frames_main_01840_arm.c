@@ -1,4 +1,13 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawMenuSubPageEntry main_02040e78_usa_m2c_stackargs_sweep_sp2p4_frame_118_s
+#define DrawAlignedSpriteLabel target_02041598
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define ConfigureSceneControlText target_0204128c
+#define DrawTwoLineTextPreview target_020416b0
+#define FormatRecordLabelText target_02042e48
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,14 +39,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_0200ea20(void *, s32);
-void target_02011960(void *, s32, s32);
-void target_0204128c(void *, void *);
-void target_02041598(void *, M2C_UNK *, M2C_UNK *, s32, s32, u8, u8, u8, u8, u8);
-void target_020416b0(void *, void *, s32);
-void target_02042e48(M2C_UNK *, void *, s32);
+void SetControlVisibility(void *, s32);
+void SetEntryAnimation(void *, s32, s32);
+void ConfigureSceneControlText(void *, void *);
+void DrawAlignedSpriteLabel(void *, M2C_UNK *, M2C_UNK *, s32, s32, u8, u8, u8, u8, u8);
+void DrawTwoLineTextPreview(void *, void *, s32);
+void FormatRecordLabelText(M2C_UNK *, void *, s32);
 
-void main_02040e78_usa_m2c_stackargs_sweep_sp2p4_frame_118_s(void *arg0, void *arg1, s32 arg2) {
+void DrawMenuSubPageEntry(void *arg0, void *arg1, s32 arg2) {
     struct {
         s32 sp18;
         u8 pad_1c[252];
@@ -62,7 +71,7 @@ void main_02040e78_usa_m2c_stackargs_sweep_sp2p4_frame_118_s(void *arg0, void *a
             outgoing_c = 0;
             outgoing_10 = 0;
             outgoing_14 = 0;
-            target_02041598(arg0, M2C_FIELD(arg0, s32 **, 0x220), arg1 + 0x1C, 0xC, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14);
+            DrawAlignedSpriteLabel(arg0, M2C_FIELD(arg0, s32 **, 0x220), arg1 + 0x1C, 0xC, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14);
         }
         temp_r0 = M2C_FIELD(arg0, s32 **, 0x22C);
         if (temp_r0 != NULL) {
@@ -71,25 +80,25 @@ void main_02040e78_usa_m2c_stackargs_sweep_sp2p4_frame_118_s(void *arg0, void *a
             } else {
                 var_r1 = 0;
             }
-            target_0200ea20(temp_r0, var_r1);
+            SetControlVisibility(temp_r0, var_r1);
             M2C_FIELD(arg1, s8 *, 0x47) = 0;
-            target_02042e48(&frame.sp18, arg1 + 0x35, M2C_FIELD(arg0, s32 *, 0x1C8));
+            FormatRecordLabelText(&frame.sp18, arg1 + 0x35, M2C_FIELD(arg0, s32 *, 0x1C8));
             outgoing_0 = 4;
             outgoing_4 = 0xE;
             outgoing_8 = 0;
             outgoing_c = 0;
             outgoing_10 = 0;
             outgoing_14 = 1;
-            target_02041598(arg0, M2C_FIELD(arg0, s32 **, 0x22C), &frame.sp18, 8, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14);
+            DrawAlignedSpriteLabel(arg0, M2C_FIELD(arg0, s32 **, 0x22C), &frame.sp18, 8, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14);
         }
         temp_r0_2 = M2C_FIELD(arg0, void **, 0x230);
         if (temp_r0_2 != NULL) {
-            target_02011960(temp_r0_2, 0, M2C_FIELD(arg0, s32 *, 0x1C8) + (M2C_FIELD(arg1, u8 *, 0xA5) * 3));
+            SetEntryAnimation(temp_r0_2, 0, M2C_FIELD(arg0, s32 *, 0x1C8) + (M2C_FIELD(arg1, u8 *, 0xA5) * 3));
         }
         M2C_FIELD(arg1, s8 *, 0xA3) = 0;
-        target_020416b0(arg0, arg1 + 0x5B, 1);
+        DrawTwoLineTextPreview(arg0, arg1 + 0x5B, 1);
         M2C_FIELD(arg0, s32 *, 0x1CC) = arg2;
-        target_0204128c(arg0, arg1);
+        ConfigureSceneControlText(arg0, arg1);
     }
 }
 

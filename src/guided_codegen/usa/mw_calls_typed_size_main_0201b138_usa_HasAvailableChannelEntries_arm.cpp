@@ -1,14 +1,19 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HasAvailableChannelEntries main_0201b138_usa_HasAvailableChannelEntries
+#define ComputeChannelMask target_0201c684
+#define EnqueueClaimRecord target_0201bcfc
+/* NAMES END */
 #include "src/guided_codegen/usa/channel_entries.h"
 extern "C" {
-unsigned target_0201c684(ChannelList *, unsigned, unsigned);
+unsigned ComputeChannelMask(ChannelList *, unsigned, unsigned);
 int target_0201b138(ChannelList *, ChannelOwner *);
-void target_0201bcfc(ChannelList *, ChannelEntry *);
+void EnqueueClaimRecord(ChannelList *, ChannelEntry *);
 }
 
 extern "C" int
-main_0201b138_usa_HasAvailableChannelEntries(ChannelList *s,
+HasAvailableChannelEntries(ChannelList *s,
                                              ChannelOwner *owner) {
-  unsigned mask = target_0201c684(s, owner->group, owner->mask);
+  unsigned mask = ComputeChannelMask(s, owner->group, owner->mask);
   unsigned type = owner->type;
   unsigned found = 0;
   for (unsigned i = 0; i < s->count; ++i) {

@@ -1,3 +1,26 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PlaySoundEffect target_02005ba4
+#define ConfigurePromptWindow_02038514 target_02038514
+#define GetMessageString target_0200c3cc
+#define IsUnlockedFlagE616 target_021e9f64
+#define IsSceneModeFlagSet_021e9fb8 target_021e9fb8
+#define IsUnlockedFlagE618 target_021e9ffc
+#define SetAnimationCallback target_0200ee5c
+#define IsObjectSlotUsed target_02030964
+#define GetFreeObjectTileCount target_0203135c
+#define CountUsedObjectSlots target_0203137c
+#define ShowSelectionPromptMessage target_02038ab8
+#define SizePromptToText target_020388fc
+#define IsUnlockedFlag3100 target_021e9e10
+#define IsObjectSlotEnabled target_021e9e64
+#define IsUnlockedFlagBa70 target_021e9ebc
+#define IsUnlockedFlagE615 target_021e9f10
+#define ActivateButtonAndPlaySound target_02037bd4
+#define RestartControlAnimation target_0200f274
+#define DrawEditorPromptBackground target_02038ca0
+#define ShowControlWithParams target_02012198
+#define ResetMenuSoundState target_02005f8c
+/* NAMES END */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -11,27 +34,27 @@ struct Pair {
 };
 
 extern "C" {
-int target_02030964(void *, int);
-int target_0203135c(void *);
-int target_0203137c(void *);
-void target_02005ba4(void *, int);
-void target_02038ab8(void *, int, void *, int);
-void target_02038514(void *, u32, u32, s32, s32);
-int target_0200c3cc(void *, int);
-void target_020388fc(void *, void *, int, int, int, int, int, int);
-int target_021e9f64(void *);
-int target_021e9fb8(void *);
-int target_021e9ffc(void *);
-int target_021e9e10(void *);
-int target_021e9e64(void *, int);
-int target_021e9ebc(void *);
-int target_021e9f10(void *);
-void target_02037bd4(void *, int, int, int, int);
-void target_0200f274(void *, int);
-void target_02038ca0(void *, void *, int);
-void target_02012198(void *, int, int, int, int);
-void target_02005f8c(void *, int);
-void target_0200ee5c(void *, int, u32, u32);
+int IsObjectSlotUsed(void *, int);
+int GetFreeObjectTileCount(void *);
+int CountUsedObjectSlots(void *);
+void PlaySoundEffect(void *, int);
+void ShowSelectionPromptMessage(void *, int, void *, int);
+void ConfigurePromptWindow_02038514(void *, u32, u32, s32, s32);
+int GetMessageString(void *, int);
+void SizePromptToText(void *, void *, int, int, int, int, int, int);
+int IsUnlockedFlagE616(void *);
+int IsSceneModeFlagSet_021e9fb8(void *);
+int IsUnlockedFlagE618(void *);
+int IsUnlockedFlag3100(void *);
+int IsObjectSlotEnabled(void *, int);
+int IsUnlockedFlagBa70(void *);
+int IsUnlockedFlagE615(void *);
+void ActivateButtonAndPlaySound(void *, int, int, int, int);
+void RestartControlAnimation(void *, int);
+void DrawEditorPromptBackground(void *, void *, int);
+void ShowControlWithParams(void *, int, int, int, int);
+void ResetMenuSoundState(void *, int);
+void SetAnimationCallback(void *, int, u32, u32);
 
 extern s32 target_021a2ca8;
 extern s32 target_021a2ca4;
@@ -47,12 +70,12 @@ extern Pair target_020bfc00;
 #define W(o) (*(s32 *)(self + (o)))
 #define E(o) (*(s32 *)(target_021ecd00 + (o)))
 #define STATE (*(s16 *)(self + 0x296a))
-#define SHOW(r) target_02037bd4(self, arg, 0, (r) != 0 ? 3 : 1, 0)
+#define SHOW(r) ActivateButtonAndPlaySound(self, arg, 0, (r) != 0 ? 3 : 1, 0)
 #define OPEN(r, o)                                                             \
   do {                                                                         \
     SHOW(r);                                                                   \
     self[0x58] |= 0x80;                                                        \
-    target_0200f274(self + 0x38, 8);                                           \
+    RestartControlAnimation(self + 0x38, 8);                                           \
     W(0xec) = E(o);                                                            \
     W(0xf0) = E((o) + 4) - 0x70;                                               \
   } while (0)
@@ -61,37 +84,37 @@ extern "C" void ov012_021e1d58_usa_Function(u8 *self, int arg) {
   switch (STATE) {
   case 0: {
     int n = target_021a2ca8 - 1;
-    if (n >= 0 && target_02030964(target_021cb850, n) == 0 &&
-        target_0203135c(target_021cb850) == 0) {
-      target_02005ba4(self + 0x285c, 3);
-      target_02038ab8(self, 0xa000a, self + 0x27f8, 0x260);
-      target_02038514(self, target_020bfc00.a, target_020bfc00.b, E(0x388), E(0x38c) - 0x70);
+    if (n >= 0 && IsObjectSlotUsed(target_021cb850, n) == 0 &&
+        GetFreeObjectTileCount(target_021cb850) == 0) {
+      PlaySoundEffect(self + 0x285c, 3);
+      ShowSelectionPromptMessage(self, 0xa000a, self + 0x27f8, 0x260);
+      ConfigurePromptWindow_02038514(self, target_020bfc00.a, target_020bfc00.b, E(0x388), E(0x38c) - 0x70);
       return;
     }
     break;
   }
   case 2:
     if (target_021a2ca4 == 0) {
-      if (target_0203137c(*(u8 **)(target_021cad24 + 0xb2c)) == 0) {
-        target_02005ba4(self + 0x285c, 3);
-        int s = target_0200c3cc(target_021a2760, 0xa0009);
-        target_020388fc(self, self + 0x27f8, s, 0x260, 1, 0xb, 0xc, 0x14);
-        target_02038514(self, target_020bfc00.a, target_020bfc00.b, target_020bfc00.a,
+      if (CountUsedObjectSlots(*(u8 **)(target_021cad24 + 0xb2c)) == 0) {
+        PlaySoundEffect(self + 0x285c, 3);
+        int s = GetMessageString(target_021a2760, 0xa0009);
+        SizePromptToText(self, self + 0x27f8, s, 0x260, 1, 0xb, 0xc, 0x14);
+        ConfigurePromptWindow_02038514(self, target_020bfc00.a, target_020bfc00.b, target_020bfc00.a,
                         target_020bfc00.b);
         return;
       }
     } else if (target_021a2ca4 == 1) {
-      OPEN(target_021e9f64(self), 0x120);
+      OPEN(IsUnlockedFlagE616(self), 0x120);
       return;
     }
     break;
   case 3:
     if (target_021a2bd4 == 0) {
-      OPEN(target_021e9fb8(self), 0x1c0);
+      OPEN(IsSceneModeFlagSet_021e9fb8(self), 0x1c0);
       return;
     } else if (target_021a2bd4 == 1) {
-      OPEN(target_021e9ffc(self), 0x2a0);
-      target_02038ca0(self, self + 0x2578, target_0200c3cc(target_021a2760, 0xa001d));
+      OPEN(IsUnlockedFlagE618(self), 0x2a0);
+      DrawEditorPromptBackground(self, self + 0x2578, GetMessageString(target_021a2760, 0xa001d));
       return;
     }
     break;
@@ -100,35 +123,35 @@ extern "C" void ov012_021e1d58_usa_Function(u8 *self, int arg) {
   switch (STATE) {
   case 0:
     if (target_021a2ca8 == 0) {
-      SHOW(target_021e9e10(self));
+      SHOW(IsUnlockedFlag3100(self));
     } else {
-      SHOW(target_021e9e64(self, target_021a2ca8 - 1));
+      SHOW(IsObjectSlotEnabled(self, target_021a2ca8 - 1));
     }
     break;
   case 1:
-    SHOW(target_021e9ebc(self));
+    SHOW(IsUnlockedFlagBa70(self));
     break;
   case 2:
     if (target_021a2ca4 == 0) {
-      SHOW(target_021e9f10(self));
+      SHOW(IsUnlockedFlagE615(self));
     } else {
-      SHOW(target_021e9f64(self));
+      SHOW(IsUnlockedFlagE616(self));
     }
     break;
   case 3:
     if (target_021a2bd4 == 0) {
-      SHOW(target_021e9fb8(self));
+      SHOW(IsSceneModeFlagSet_021e9fb8(self));
     } else {
-      SHOW(target_021e9ffc(self));
+      SHOW(IsUnlockedFlagE618(self));
     }
     break;
   }
-  target_02012198(self + 0x1e414, 2, 0x10, 1, 1);
+  ShowControlWithParams(self + 0x1e414, 2, 0x10, 1, 1);
   W(0x1e4c8) = E(0x390);
   W(0x1e4cc) = E(0x394) - 0x70;
-  target_02005f8c(target_020ca010, 0x10);
+  ResetMenuSoundState(target_020ca010, 0x10);
   if (STATE == 0 && target_021a2ca8 != 0) {
-    target_0200ee5c(self + 0xcca4, 0, target_020bfc00.a, target_020bfc00.b);
-    target_0200ee5c(self + 0xd05c, 0, target_020bfc00.a, target_020bfc00.b);
+    SetAnimationCallback(self + 0xcca4, 0, target_020bfc00.a, target_020bfc00.b);
+    SetAnimationCallback(self + 0xd05c, 0, target_020bfc00.a, target_020bfc00.b);
   }
 }

@@ -1,3 +1,7 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitAnimationTrack main_0200cd1c_usa_InitAnimationTrack
+#define UpdateAnimationTimer target_0200d814
+/* NAMES END */
 typedef unsigned char u8;
 struct Flags {
   u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, rest : 2;
@@ -11,9 +15,9 @@ struct Tween {
   short track, field12, field14, field16, field18, field1a;
   Flags extra;
 };
-extern "C" void target_0200d814(Tween *);
+extern "C" void UpdateAnimationTimer(Tween *);
 
-extern "C" void main_0200cd1c_usa_InitAnimationTrack(Tween *t) {
+extern "C" void InitAnimationTrack(Tween *t) {
   t->x = 0;
   t->y = 0;
   t->flags.a = 0;
@@ -33,5 +37,5 @@ extern "C" void main_0200cd1c_usa_InitAnimationTrack(Tween *t) {
   t->extra.d = 0;
   t->extra.e = 0;
   t->extra.f = 0;
-  target_0200d814(t);
+  UpdateAnimationTimer(t);
 }

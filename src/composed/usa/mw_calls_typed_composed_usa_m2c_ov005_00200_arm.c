@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define QueueTransferBufferSend ov005_021e8d68_usa_m2c_composed
+#define QueueTransferChannelItem target_021ff694
+#define GetTransferBuffer_02202904 target_02202904
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -36,18 +41,18 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK target_021ff694();
+M2C_UNK QueueTransferChannelItem();
 extern M2C_UNK target_02205fa0;
-s32 target_02202904();
+s32 GetTransferBuffer_02202904();
 
-void ov005_021e8d68_usa_m2c_composed(void *arg0) {
+void QueueTransferBufferSend(void *arg0) {
     struct {
         s32 sp0;
     } frame;
 
 
     frame.sp0 = 0;
-    target_021ff694(arg0, 0, target_02202904(arg0, M2C_FIELD(arg0, s32 *, 0x25B8), &frame.sp0), frame.sp0);
+    QueueTransferChannelItem(arg0, 0, GetTransferBuffer_02202904(arg0, M2C_FIELD(arg0, s32 *, 0x25B8), &frame.sp0), frame.sp0);
     M2C_FIELD(arg0, s32 *, 0x2614) = frame.sp0;
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x3f8);
 }

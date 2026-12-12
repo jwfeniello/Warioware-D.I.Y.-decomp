@@ -1,21 +1,27 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetupPanelState_021e0200 ov014_021e0200_usa_SetupPanelState
+#define SizePromptToText target_020388fc
+#define GetMessageString target_0200c3cc
+#define ConfigurePromptActions_02038290 target_02038290
+/* NAMES END */
 #include "src/guided_codegen/usa/prompt_positions.h"
 extern "C" {
 extern MemberCallbackRecord target_021e2c00[];
 }
-extern "C" void ov014_021e0200_usa_SetupPanelState(u8 *editor) {
+extern "C" void SetupPanelState_021e0200(u8 *editor) {
   {
     MemberCallbackRecord selected = target_021e2c00[40];
     selected.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(editor + 0x68e8) = selected;
   }
-  target_020388fc(editor, editor + 0x2604,
-                  target_0200c3cc(target_021a2760, 1703942), 640, 1, 11, 12,
+  SizePromptToText(editor, editor + 0x2604,
+                  GetMessageString(target_021a2760, 1703942), 640, 1, 11, 12,
                   20);
   MemberCallbackRecord pos0, pos1;
   pos1 = target_021e2c00[13];
   pos1.encodedThisAdjustment -= 112;
   pos0 = target_021e2c00[17];
   pos0.encodedThisAdjustment -= 112;
-  target_02038290(editor, 0, pos0, pos1, target_020bfc00, target_020bfc00,
+  ConfigurePromptActions_02038290(editor, 0, pos0, pos1, target_020bfc00, target_020bfc00,
                   target_020bfc00);
 }

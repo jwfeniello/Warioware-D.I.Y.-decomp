@@ -1,17 +1,23 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetControlVisibility target_0200ea20
+#define SetSpriteAnimationIndex target_0200aa2c
+#define GetObjectAnimationByte15 target_020310a4
+#define GetObjectAnimationByte16 target_02031458
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern "C" u32 target_02031458(s32, s32, s32);
-extern "C" s32 target_020310a4(s32, s32, s32);
+extern "C" u32 GetObjectAnimationByte16(s32, s32, s32);
+extern "C" s32 GetObjectAnimationByte15(s32, s32, s32);
 extern "C" s32 target_021cb850[];
 extern "C" s32 target_021a2bcc;
 extern "C" s32 target_021a2c8c;
 extern "C" s32 target_021a2c88;
 extern "C" u32 target_021ff900[];
-extern "C" void target_0200aa2c(void *, s16);
-extern "C" void target_0200ea20(void *, s32);
+extern "C" void SetSpriteAnimationIndex(void *, s16);
+extern "C" void SetControlVisibility(void *, s32);
 
 struct Panel {
     u8 pad00[0x38];
@@ -52,19 +58,19 @@ extern "C" void ov017_021ee86c_usa_field_method_indexed_raw(Scene *self)
 
     if ((s32)cur < 0 && (s32)cur >= -0x8000)
         return;
-    n = target_02031458(*g, target_021a2bcc, target_021a2c8c);
-    d = target_021ff900[target_020310a4(*g, target_021a2bcc, target_021a2c8c)];
+    n = GetObjectAnimationByte16(*g, target_021a2bcc, target_021a2c8c);
+    d = target_021ff900[GetObjectAnimationByte15(*g, target_021a2bcc, target_021a2c8c)];
     v = cur % (d * n);
     self->counter = v;
-    target_0200aa2c(self->slots[4].b,
-                    (s16)(target_020310a4(*g, target_021a2bcc, target_021a2c8c) + 0xc5));
+    SetSpriteAnimationIndex(self->slots[4].b,
+                    (s16)(GetObjectAnimationByte15(*g, target_021a2bcc, target_021a2c8c) + 0xc5));
     self->slots[4].b2c = 0;
-    target_0200ea20(self->slots[4].a, self->da9 == 0);
-    target_0200ea20(self->slots[5].a, self->da8 != 0 && self->da9 == 0);
+    SetControlVisibility(self->slots[4].a, self->da9 == 0);
+    SetControlVisibility(self->slots[5].a, self->da8 != 0 && self->da9 == 0);
     for (i = 0; i < 4; i++) {
         Slot *s = &self->slots[i];
-        target_0200ea20(s->a, self->da9 == 0);
-        target_0200aa2c(s->b, (s16)(i < (s32)n ? i + 0x3b : i + 0x43));
+        SetControlVisibility(s->a, self->da9 == 0);
+        SetSpriteAnimationIndex(s->b, (s16)(i < (s32)n ? i + 0x3b : i + 0x43));
     }
     {
         Panel *p = self->panels;
@@ -76,14 +82,14 @@ extern "C" void ov017_021ee86c_usa_field_method_indexed_raw(Scene *self)
         }
     }
     for (i = 0; i < 4; i++)
-        target_0200ea20(&self->panels[i], same == 0);
+        SetControlVisibility(&self->panels[i], same == 0);
     if (self->da8 != 0 || self->da9 == 0) {
         Slot *s;
         k = (v / d) % n;
-        target_0200ea20(&self->panels[k], 1);
+        SetControlVisibility(&self->panels[k], 1);
         s = &self->slots[k];
-        target_0200aa2c(s->b, (s16)(k + 0x3f));
+        SetSpriteAnimationIndex(s->b, (s16)(k + 0x3f));
         return;
     }
-    target_0200ea20(&self->panels[target_021a2c88], 1);
+    SetControlVisibility(&self->panels[target_021a2c88], 1);
 }

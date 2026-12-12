@@ -1,5 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ThrowCatchCompare main_020b64bc_usa_ThrowCatchCompare
+/* NAMES END */
 typedef unsigned char u8;
-extern "C" int main_020b64bc_usa_ThrowCatchCompare(const u8 *type,const u8 *spec,int *offset){
+extern "C" int ThrowCatchCompare(const u8 *type,const u8 *spec,int *offset){
  const u8 *p=spec;
  *offset=0;if(!spec)return 1;
  if(*p=='P'){

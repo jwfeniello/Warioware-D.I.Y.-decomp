@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdatePlaybackTimeDigits ov018_021f374c_usa_recovered_operand
+#define SetSpriteAnimationIndex target_0200aa2c
+#define _s32_div_f target_020b3f68
+#define ComputeTempoScaledTime target_021f7588_a2525204430
+#define ComputeRecordTempoValue target_02031e90_a2
+#define GetCurrentSoundSelectionByte target_021f78a0_a2
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,15 +41,15 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 extern u64 target_020b3f68_pair();
 extern void *target_021a2c1c;
 s32  target_020b3f68_a3(s32, s32, s32);
-s32 target_020b3f68(s32, s32);
-s32 target_021f7588_a2525204430(void *);
-u8  target_02031e90_a2(void *, s32);
-u8  target_021f78a0_a2(void *, s32);
+s32 _s32_div_f(s32, s32);
+s32 ComputeTempoScaledTime(void *);
+u8  ComputeRecordTempoValue(void *, s32);
+u8  GetCurrentSoundSelectionByte(void *, s32);
 u8 target_02031e90(void *);
 u8 target_021f78a0(void *);
-void target_0200aa2c(void *, s16);
+void SetSpriteAnimationIndex(void *, s16);
 
-void ov018_021f374c_usa_recovered_operand(void *arg0) {
+void UpdatePlaybackTimeDigits(void *arg0) {
     s32 var_r4;
     s32 temp_r1;
     s32 temp_r5;
@@ -53,15 +61,15 @@ void ov018_021f374c_usa_recovered_operand(void *arg0) {
     u8 temp_r0_2;
     u8 temp_r2;
 
-    var_r4 = target_021f7588_a2525204430(arg0);
+    var_r4 = ComputeTempoScaledTime(arg0);
     temp_r0 = target_021f78a0(arg0);
     if (temp_r0 == -1U) {
         var_r1 = 0x78;
     } else {
         var_r1 = (temp_r0 * 0xA) + 0x3C;
     }
-    temp_r5 = target_020b3f68(M2C_FIELD(arg0, s32 *, 0x1C5F8), var_r1) * 0x78;
-    temp_r0_2 = target_021f78a0_a2(arg0, 0x78);
+    temp_r5 = _s32_div_f(M2C_FIELD(arg0, s32 *, 0x1C5F8), var_r1) * 0x78;
+    temp_r0_2 = GetCurrentSoundSelectionByte(arg0, 0x78);
     temp_r2 = M2C_FIELD(target_021a2c1c, u8 *, 2);
     if (temp_r0_2 == -1U) {
         var_r1_2 = 0x78;
@@ -73,17 +81,17 @@ void ov018_021f374c_usa_recovered_operand(void *arg0) {
     if (temp_r5 >= temp_r1) {
         var_r6 = 1;
     }
-    if (var_r4 > (s32) target_02031e90_a2(target_021a2c1c, temp_r1)) {
+    if (var_r4 > (s32) ComputeRecordTempoValue(target_021a2c1c, temp_r1)) {
         var_r4 = (s32) target_02031e90(target_021a2c1c);
     }
     if ((M2C_FIELD(target_021a2c1c, u8 *, 2) == 0) || (var_r6 != 0)) {
-        target_0200aa2c(arg0 + 0x18874, 0x18F);
-        target_0200aa2c(arg0 + 0x189E4, 0x18F);
-        target_0200aa2c(arg0 + 0x18B54, 0x18F);
+        SetSpriteAnimationIndex(arg0 + 0x18874, 0x18F);
+        SetSpriteAnimationIndex(arg0 + 0x189E4, 0x18F);
+        SetSpriteAnimationIndex(arg0 + 0x18B54, 0x18F);
         return;
     }
-    target_0200aa2c(arg0 + 0x18874, (s16) ((s16) target_020b3f68(var_r4, 0x3C) + 0x185));
+    SetSpriteAnimationIndex(arg0 + 0x18874, (s16) ((s16) _s32_div_f(var_r4, 0x3C) + 0x185));
     temp_r4 = (s16) SECOND_REG(target_020b3f68_pair(var_r4, 0x3C));
-    target_0200aa2c(arg0 + 0x189E4, (s16) (target_020b3f68((s32) temp_r4, 0xA) + 0x185));
-    target_0200aa2c(arg0 + 0x18B54, (s16) (SECOND_REG(target_020b3f68_pair((s32) temp_r4, 0xA)) + 0x185));
+    SetSpriteAnimationIndex(arg0 + 0x189E4, (s16) (_s32_div_f((s32) temp_r4, 0xA) + 0x185));
+    SetSpriteAnimationIndex(arg0 + 0x18B54, (s16) (SECOND_REG(target_020b3f68_pair((s32) temp_r4, 0xA)) + 0x185));
 }

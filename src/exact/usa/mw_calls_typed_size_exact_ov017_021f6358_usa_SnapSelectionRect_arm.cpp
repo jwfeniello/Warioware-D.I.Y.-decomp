@@ -1,3 +1,8 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SnapSelectionRect ov017_021f6358_usa_SnapSelectionRect
+#define ClampGraphicsSelectionX target_021f5d68
+#define ClampGraphicsSelectionY target_021f5da8
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
@@ -20,8 +25,8 @@ struct Editor {
 
 extern "C" {
 extern Input target_020c975c;
-s32 target_021f5d68(Editor *self, s32 x);
-s32 target_021f5da8(Editor *self, s32 y);
+s32 ClampGraphicsSelectionX(Editor *self, s32 x);
+s32 ClampGraphicsSelectionY(Editor *self, s32 y);
 }
 
 #define SNAP(v) (((v) + 4) & ~7)
@@ -43,7 +48,7 @@ s32 target_021f5da8(Editor *self, s32 y);
         (b) = SNAP(b);               \
     }
 
-extern "C" void ov017_021f6358_usa_SnapSelectionRect(Editor *self)
+extern "C" void SnapSelectionRect(Editor *self)
 {
     u32 keys = target_020c975c.valid != 0 ? target_020c975c.keys : 0;
     if (!(keys & 0x300)) return;
@@ -79,9 +84,9 @@ extern "C" void ov017_021f6358_usa_SnapSelectionRect(Editor *self)
     }
 
     if (self->state == 8 || self->state == 9 || (s32)self->state == 10) {
-        self->x0 = target_021f5d68(self, self->x0);
-        self->y0 = target_021f5da8(self, self->y0);
-        self->x1 = target_021f5d68(self, self->x1);
-        self->y1 = target_021f5da8(self, self->y1);
+        self->x0 = ClampGraphicsSelectionX(self, self->x0);
+        self->y0 = ClampGraphicsSelectionY(self, self->y0);
+        self->x1 = ClampGraphicsSelectionX(self, self->x1);
+        self->y1 = ClampGraphicsSelectionY(self, self->y1);
     }
 }

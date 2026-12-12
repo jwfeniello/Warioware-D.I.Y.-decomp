@@ -1,3 +1,15 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadEditorObjectPreview ov019_021f944c_usa_LoadEditorObjectPreview
+#define ReadRuleBits target_0202d690
+#define ClampUnsigned_021e389c target_021e389c
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define UpdateEditorObjectAnimationRecord target_02032fd8
+#define GetObjectAnimationByte target_02030fec
+#define UpdateEditorAnimationE8 target_02011910
+#define SetWidgetPosition target_0200e560
+#define CheckObjectOrder target_02031b7c
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 typedef signed char s8;
@@ -8,17 +20,17 @@ typedef unsigned u32;
 extern "C" {
 extern u8 *target_021cb850;
 extern MemberCallbackRecord target_0220b5e0[];
-void target_02011910(u8 *), target_02032fd8(u8 *, u8 *, int),
-    target_0200e560(u8 *, short, short), target_0200ea20(u8 *, int);
-int target_02031b7c(u8 *, int, int), target_021e389c(int, int, int),
-    target_0202d690(int, int, int);
+void UpdateEditorAnimationE8(u8 *), UpdateEditorObjectAnimationRecord(u8 *, u8 *, int),
+    SetWidgetPosition(u8 *, short, short), SetControlVisibility(u8 *, int);
+int CheckObjectOrder(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
+    ReadRuleBits(int, int, int);
 }
 extern "C" {
-void target_02011960(u8 *, int, int);
-int target_02030fec(u8 *, int);
+void SetEntryAnimation(u8 *, int, int);
+int GetObjectAnimationByte(u8 *, int);
 }
 
-extern "C" void ov019_021f944c_usa_LoadEditorObjectPreview(u8 *editor) {
+extern "C" void LoadEditorObjectPreview(u8 *editor) {
 
   s32 choice;
   s32 mode;
@@ -40,8 +52,8 @@ extern "C" void ov019_021f944c_usa_LoadEditorObjectPreview(u8 *editor) {
       showSelection = 0;
     }
     M2C_FIELD(editor, u8 *, 0xFE11) = showSelection;
-    objectIndex = target_021e389c(
-        target_0202d690(
+    objectIndex = ClampUnsigned_021e389c(
+        ReadRuleBits(
             (s32)(editor + 0x2B770 + (M2C_FIELD(editor, s32 *, 0x2B7E8) * 8)),
             0xC, 4),
         0U, 0xEU);
@@ -62,27 +74,27 @@ extern "C" void ov019_021f944c_usa_LoadEditorObjectPreview(u8 *editor) {
       showOption = 0;
     }
     M2C_FIELD(editor, u8 *, 0xFE11) = showOption;
-    objectIndex = target_0202d690(
+    objectIndex = ReadRuleBits(
         (s32)(editor + 0x2B848 + M2C_FIELD(editor, s32 *, 0x2B7E8)), 4, 4);
     break;
   }
   if (objectIndex != -1U) {
-    target_0200ea20(editor + 0xF7E8, 1);
-    target_0200ea20(editor + 0xFD10, 1);
+    SetControlVisibility(editor + 0xF7E8, 1);
+    SetControlVisibility(editor + 0xFD10, 1);
     u8 **const model = &target_021cb850;
-    target_02032fd8(editor + 0xfd10, (*model), objectIndex);
+    UpdateEditorObjectAnimationRecord(editor + 0xfd10, (*model), objectIndex);
     objectRecord = (objectIndex * 0x2D0) + (s32)((*model) + 0xBB89);
     M2C_FIELD(editor, u32 *, 0xFE00) =
-        target_021e389c(target_0202d690(objectRecord + 0x30, 0x14, 8), 0U, 2U);
+        ClampUnsigned_021e389c(ReadRuleBits(objectRecord + 0x30, 0x14, 8), 0U, 2U);
     M2C_FIELD(editor, u32 *, 0xFE04) =
-        target_021e389c(target_0202d690(objectRecord + 0x30, 0x1C, 8), 0U, 4U);
-    target_02011960(editor + 0xF8C0, 0, target_02030fec((*model), objectIndex));
+        ClampUnsigned_021e389c(ReadRuleBits(objectRecord + 0x30, 0x1C, 8), 0U, 4U);
+    SetEntryAnimation(editor + 0xF8C0, 0, GetObjectAnimationByte((*model), objectIndex));
     if (M2C_FIELD(editor, u8 *, 0xFE11) == 0) {
       useAlternateFrame = 1;
     } else {
       useAlternateFrame = 0;
     }
-    target_02011960(editor + 0xFBA0, 0, useAlternateFrame);
+    SetEntryAnimation(editor + 0xFBA0, 0, useAlternateFrame);
     M2C_FIELD(editor, s32 *, 0xFC94) = 0;
     M2C_FIELD(editor, s32 *, 0xF7F4) = 0;
     MemberCallbackRecord c = target_0220b5e0[75];

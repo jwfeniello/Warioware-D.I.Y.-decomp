@@ -1,19 +1,23 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AuthParseHttp ov030_02210514_usa_AuthParseHttp
+#define ParseHttpResponse target_0221214c
+/* NAMES END */
 typedef unsigned char u8;
 typedef u8 *(*Alloc)(char *, unsigned);
 typedef void (*Free)(char *, u8 *, int);
 extern "C" {
 extern u8 target_02252744[], target_02252750[];
 extern char target_0224f2dc[], target_0224f2ec[];
-int target_0221214c(void *, int);
+int ParseHttpResponse(void *, int);
 int target_022106ec();
 int target_02215780(u8 *, u8 *);
 void target_022157d0(u8 *);
 void target_0221573c(u8 *);
 }
-extern "C" int ov030_02210514_usa_AuthParseHttp() {
+extern "C" int AuthParseHttp() {
   Alloc alloc = *(Alloc *)((*(u8 **)(target_02252744 + 8)) + 0x120c);
   Free release = *(Free *)((*(u8 **)(target_02252744 + 8)) + 0x1210);
-  if (target_0221214c(*(void **)((*(u8 **)(target_02252744 + 8)) + 0x1314),
+  if (ParseHttpResponse(*(void **)((*(u8 **)(target_02252744 + 8)) + 0x1314),
                       0) != 1) {
     (*(int *)((*(u8 **)(target_02252744 + 8)) + 0x1008)) = 0x4e84;
     return 14;

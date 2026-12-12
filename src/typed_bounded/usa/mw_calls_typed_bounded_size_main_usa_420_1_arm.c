@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AddPendingWorkerEntry main_02023d6c_usa_typed_bounded
+#define SetConnectionState target_020239dc
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -45,9 +49,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern void target_020239dc();
+extern void SetConnectionState();
 
-void  main_02023d6c_usa_typed_bounded(unsigned char *a1, int a2, int a3)
+void  AddPendingWorkerEntry(unsigned char *a1, int a2, int a3)
 {
   int i; 
   unsigned char *v4; 
@@ -62,6 +66,6 @@ void  main_02023d6c_usa_typed_bounded(unsigned char *a1, int a2, int a3)
       return;
     }
   }
-  target_020239dc(a1, 5, 4815);
+  SetConnectionState(a1, 5, 4815);
 }
 

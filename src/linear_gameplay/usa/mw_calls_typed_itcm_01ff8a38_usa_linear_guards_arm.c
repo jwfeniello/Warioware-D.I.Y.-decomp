@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetCanvasPixel itcm_01ff8a38_usa_linear_guards
+#define GetTilePixelAddress target_020080c8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,9 +34,9 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 
-extern s32 target_020080c8(void *, s32, s32);
+extern s32 GetTilePixelAddress(void *, s32, s32);
 
-s32 itcm_01ff8a38_usa_linear_guards(void * arg0, s32 arg1, s32 arg2) {
+s32 GetCanvasPixel(void * arg0, s32 arg1, s32 arg2) {
     u32 value0;
     u32 value1;
     u32 value2;
@@ -57,7 +61,7 @@ s32 itcm_01ff8a38_usa_linear_guards(void * arg0, s32 arg1, s32 arg2) {
     if (((s32)(arg2) >= (s32)(value3))) {
         return 0;
     }
-    result4 = target_020080c8((void *)(((u32)arg0)), arg1, arg2);
+    result4 = GetTilePixelAddress((void *)(((u32)arg0)), arg1, arg2);
     value5 = *(u16 *)((((u32)arg0) + 0x14));
     if (((u32)(value5) == (u32)(0))) {
         value6 = *(u8 *)(result4);

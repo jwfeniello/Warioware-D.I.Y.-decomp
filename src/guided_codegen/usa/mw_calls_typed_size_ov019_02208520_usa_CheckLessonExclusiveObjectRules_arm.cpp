@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CheckLessonWinOneEachOn ov019_02208520_usa_CheckLessonExclusiveObjectRules
+/* NAMES END */
 // Lesson check: three win-condition groups each need exactly one of
 // objects 1, 2 and 3 switched on (one group per object).
 #include "wwdiy/microgame.h"
@@ -11,7 +14,7 @@ unsigned ReadRuleBits(u8 *record, int bit, int width);
 // The microgame being edited.
 #define EDITED_GAME (*(u8 **)(AppState + 0xb2c))
 
-extern "C" int ov019_02208520_usa_CheckLessonExclusiveObjectRules() {
+extern "C" int CheckLessonWinOneEachOn() {
   u8 on[15], seen[15];
   int row = 0;
   int i = 0;

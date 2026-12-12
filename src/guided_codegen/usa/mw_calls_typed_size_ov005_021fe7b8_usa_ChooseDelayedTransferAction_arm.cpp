@@ -1,10 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ChooseDelayedTransferAction ov005_021fe7b8_usa_ChooseDelayedTransferAction
+/* NAMES END */
 #include "src/guided_codegen/usa/member_callback.h"
 typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord target_02204fa0[], target_020bfc00;
 }
 
-extern "C" void ov005_021fe7b8_usa_ChooseDelayedTransferAction(u8 *s) {
+extern "C" void ChooseDelayedTransferAction(u8 *s) {
   if (*(int *)(s + 0x2534) >= 60) {
     MemberCallbackRecord next;
     if (*(int *)(s + 0x28e58) >= 0)

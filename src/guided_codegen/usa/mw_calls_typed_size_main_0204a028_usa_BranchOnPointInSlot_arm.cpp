@@ -1,3 +1,10 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define BranchOnPointInSlot main_0204a028_usa_BranchOnPointInSlot
+#define ResolveScriptVariableOperandS32 target_0204ce94
+#define ReadScriptBoolean target_0204c52c
+#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define JumpToScriptLabel target_02034f04
+/* NAMES END */
 #include "src/guided_codegen/usa/script_command.h"
 
 class HitRegion {
@@ -17,18 +24,18 @@ public:
   short x, y;
 };
 
-extern "C" int main_0204a028_usa_BranchOnPointInSlot(u8 *script) {
+extern "C" int BranchOnPointInSlot(u8 *script) {
   u8 *command = (u8 *)&target_021cc998;
   int slot = 0;
   int x = 0;
   int y = 0;
   u8 expected = 0;
   u8 label = 0;
-  target_0204ce94(script, &slot, command + 4);
-  target_0204ce94(script, &x, command + 12);
-  target_0204ce94(script, &y, command + 20);
-  target_0204c52c(script, &expected, command + 28);
-  target_0204c6d4(script, &label, command + 36);
+  ResolveScriptVariableOperandS32(script, &slot, command + 4);
+  ResolveScriptVariableOperandS32(script, &x, command + 12);
+  ResolveScriptVariableOperandS32(script, &y, command + 20);
+  ReadScriptBoolean(script, &expected, command + 28);
+  ResolveScriptVariableOperandU8(script, &label, command + 36);
   // The cartridge checks both bounds with a conjunction here.
   if (slot < 0 && slot >= 5)
     return 0;
@@ -41,7 +48,7 @@ extern "C" int main_0204a028_usa_BranchOnPointInSlot(u8 *script) {
         hit = true;
     }
     if (expected == hit) {
-      target_02034f04(target_021cc990, label, 0);
+      JumpToScriptLabel(target_021cc990, label, 0);
       return 0;
     }
   }

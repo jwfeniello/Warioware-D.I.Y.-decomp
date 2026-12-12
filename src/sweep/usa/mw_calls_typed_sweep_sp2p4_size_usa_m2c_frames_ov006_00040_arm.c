@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawThreeSpriteLabels ov006_021e1110_usa_m2c_sweep_sp2p4_frame_100_s
+#define FormatRecordLabelText target_02042e48
+#define DrawSpriteLabel_021e116c target_021e116c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,10 +30,10 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_02042e48();
-void target_021e116c();
+M2C_UNK FormatRecordLabelText();
+void DrawSpriteLabel_021e116c();
 
-void ov006_021e1110_usa_m2c_sweep_sp2p4_frame_100_s(s32 arg0, M2C_UNK arg1) {
+void DrawThreeSpriteLabels(s32 arg0, M2C_UNK arg1) {
     struct {
         M2C_UNK sp0;
         u8 pad_4[252];
@@ -38,8 +43,8 @@ void ov006_021e1110_usa_m2c_sweep_sp2p4_frame_100_s(s32 arg0, M2C_UNK arg1) {
 
     var_r4 = 0;
     do {
-        target_02042e48(&frame.sp0, arg1, var_r4);
-        target_021e116c(arg0, ((var_r4 + 3) * 0x170) + (arg0 + 0x30E8), &frame.sp0);
+        FormatRecordLabelText(&frame.sp0, arg1, var_r4);
+        DrawSpriteLabel_021e116c(arg0, ((var_r4 + 3) * 0x170) + (arg0 + 0x30E8), &frame.sp0);
         var_r4 += 1;
     } while (var_r4 < 3);
 }

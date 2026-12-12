@@ -1,4 +1,12 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectNodeEntry main_02011cc8_usa_m2c_abi_sweep_sp2p4_byte
+#define ResetAllNodeEntries target_02011d3c
+#define ResetNodeAndUpdate target_02089b3c
+#define SetEntryAnimation target_02011960
+#define GetEntryAt target_0201168c
+#define DynamicCast target_020b6384
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -30,30 +38,30 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK target_02011d3c();
-M2C_UNK target_02089b3c();
+M2C_UNK ResetAllNodeEntries();
+M2C_UNK ResetNodeAndUpdate();
 extern M2C_UNK target_020c0544;
 extern M2C_UNK target_020c0594;
-extern s32 target_02011960();
-void * target_0201168c();
-void * target_020b6384();
+extern s32 SetEntryAnimation();
+void * GetEntryAt();
+void * DynamicCast();
 
-void main_02011cc8_usa_m2c_abi_sweep_sp2p4_byte(void *arg0, s16 arg1) {
+void SelectNodeEntry(void *arg0, s16 arg1) {
     void *temp_r0;
     void *var_r4;
 
-    target_02011d3c();
+    ResetAllNodeEntries();
     M2C_FIELD(arg0, s16 *, 0xD8) = (s16) M2C_FIELD(arg0, s16 *, 0xD6);
     M2C_FIELD(arg0, s16 *, 0xD6) = arg1;
     if ((s32) M2C_FIELD(arg0, s16 *, 0xD6) < 0) {
         return;
     }
-    temp_r0 = target_0201168c(arg0, (u32) arg1);
+    temp_r0 = GetEntryAt(arg0, (u32) arg1);
     var_r4 = temp_r0;
     if (var_r4 != NULL) {
-        var_r4 = target_020b6384(temp_r0, &target_020c0544, &target_020c0594, -1);
+        var_r4 = DynamicCast(temp_r0, &target_020c0544, &target_020c0594, -1);
     }
-    target_02011960(var_r4, 0, 0);
-    target_02089b3c(((void *)var_r4) + 0xE8);
+    SetEntryAnimation(var_r4, 0, 0);
+    ResetNodeAndUpdate(((void *)var_r4) + 0xE8);
 }
 

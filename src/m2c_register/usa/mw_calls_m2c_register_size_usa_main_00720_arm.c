@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CountActiveChannelSlots main_020199c0_usa_m2c_register
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -20,7 +23,7 @@ typedef s64 M2C_UNK64;
 
 
 
-u32 main_020199c0_usa_m2c_register(s32 arg0) {
+u32 CountActiveChannelSlots(s32 arg0) {
     u32 var_r3;
     u32 var_ip;
 

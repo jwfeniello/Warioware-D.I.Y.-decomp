@@ -1,10 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitializeSaveData main_0202862c_usa_InitializeSaveData
+#define OS_GetMacAddress target_02094c8c
+/* NAMES END */
 // Resets the save record to a new game, keeping the write sequence and the
 // lifetime counters.
 #include "wwdiy/save.h"
 
 #define MemFill32 target_02095568
 #define MemCopyBytes target_020a8c44
-#define ReadMacAddress target_02094c8c
+#define ReadMacAddress OS_GetMacAddress
 #define GetLatestDate target_0202d3c4
 #define GetCurrentDayNumber target_0202d37c
 #define NextMicrogameRandomValue target_01ff8024
@@ -20,7 +24,7 @@ extern u8 SaveMagic[], SaveRandom[];
 extern volatile int MenuEntryCounts[];  // [1], [2]: secondary, primary row widths
 }
 
-extern "C" void main_0202862c_usa_InitializeSaveData(SaveRecord *save) {
+extern "C" void InitializeSaveData(SaveRecord *save) {
   unsigned retained = save->sequence,
            first = save->lifetimeCounters.words[0],
            second = save->lifetimeCounters.words[1],

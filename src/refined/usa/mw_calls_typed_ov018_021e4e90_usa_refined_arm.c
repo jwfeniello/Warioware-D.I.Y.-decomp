@@ -1,4 +1,15 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define HandleSoundEditorPasteAction_021e4e90 ov018_021e4e90_usa_refined
+#define GetEntryAt target_0201168c
+#define PlaySoundEffect target_02005ba4
+#define SetPromptTextFromTable target_02037cb4
+#define ResetEditorIdleTimer target_02039d3c
+#define PasteSelectedNotes target_021e9dac
+#define DrawScoreGridTiles target_021ea40c
+#define RefreshScoreNoteSprites target_021ea7ec
+#define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,23 +40,23 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0201168c_arg0 {
+struct Data_GetEntryAt_arg0 {
     u8 padding_0[204];
     u32 field_cc;
 };
-struct Data_func_02037cb4_arg0 {
+struct Data_SetPromptTextFromTable_arg0 {
     u8 padding_0[9168];
     u32 field_23d0;
 };
-struct Data_func_02037cb4_arg1_field4 {
+struct Data_SetPromptTextFromTable_arg1_field4 {
     u8 padding_0[16];
     u32 field_10;
 };
-struct Data_func_02037cb4_arg1 {
+struct Data_SetPromptTextFromTable_arg1 {
     u8 padding_0[4];
-    struct Data_func_02037cb4_arg1_field4 * field_4;
+    struct Data_SetPromptTextFromTable_arg1_field4 * field_4;
 };
-struct Data_func_02039d3c_arg0 {
+struct Data_ResetEditorIdleTimer_arg0 {
     u8 padding_0[9408];
     u32 field_24c0;
 };
@@ -108,28 +119,28 @@ struct Data_func_ov018_021eaf3c_arg0 {
     u32 field_2bf18;
 };
 extern M2C_UNK target_020c94f4;
-void * target_0201168c(struct Data_func_0201168c_arg0 *, u32);
-void target_02005ba4(void *, s32);
-void target_02037cb4(struct Data_func_02037cb4_arg0 *, struct Data_func_02037cb4_arg1 *, s32);
-void target_02039d3c(struct Data_func_02039d3c_arg0 *);
-void target_021e9dac(struct Data_func_ov018_021e9dac_arg0 *);
-void target_021ea40c(struct Data_func_ov018_021ea40c_arg0 *);
-void target_021ea7ec(struct Data_func_ov018_021ea7ec_arg0 *);
+void * GetEntryAt(struct Data_GetEntryAt_arg0 *, u32);
+void PlaySoundEffect(void *, s32);
+void SetPromptTextFromTable(struct Data_SetPromptTextFromTable_arg0 *, struct Data_SetPromptTextFromTable_arg1 *, s32);
+void ResetEditorIdleTimer(struct Data_ResetEditorIdleTimer_arg0 *);
+void PasteSelectedNotes(struct Data_func_ov018_021e9dac_arg0 *);
+void DrawScoreGridTiles(struct Data_func_ov018_021ea40c_arg0 *);
+void RefreshScoreNoteSprites(struct Data_func_ov018_021ea7ec_arg0 *);
 void target_021eac94(void *);
-void target_021eaf3c(struct Data_func_ov018_021eaf3c_arg0 *);
+void UpdateNoteSelectionHighlight_021eaf3c(struct Data_func_ov018_021eaf3c_arg0 *);
 
-void ov018_021e4e90_usa_refined(struct Data_func_ov018_021e4e90_arg0 *arg0) {
+void HandleSoundEditorPasteAction_021e4e90(struct Data_func_ov018_021e4e90_arg0 *arg0) {
     s32 var_r1;
     s32 var_r2;
     u32 temp_r0;
 
-    target_02037cb4((struct Data_func_02037cb4_arg0 *) arg0, target_0201168c((struct Data_func_0201168c_arg0 *) (&arg0->padding_0[0xA4] + 0x2C00), (u32) arg0->field_2d7a), 0);
-    target_02005ba4(&arg0->padding_0[0x7C] + 0x23400, 5);
-    target_021e9dac((struct Data_func_ov018_021e9dac_arg0 *) arg0);
-    target_021ea7ec((struct Data_func_ov018_021ea7ec_arg0 *) arg0);
+    SetPromptTextFromTable((struct Data_SetPromptTextFromTable_arg0 *) arg0, GetEntryAt((struct Data_GetEntryAt_arg0 *) (&arg0->padding_0[0xA4] + 0x2C00), (u32) arg0->field_2d7a), 0);
+    PlaySoundEffect(&arg0->padding_0[0x7C] + 0x23400, 5);
+    PasteSelectedNotes((struct Data_func_ov018_021e9dac_arg0 *) arg0);
+    RefreshScoreNoteSprites((struct Data_func_ov018_021ea7ec_arg0 *) arg0);
     target_021eac94(arg0);
-    target_021eaf3c((struct Data_func_ov018_021eaf3c_arg0 *) arg0);
-    target_021ea40c((struct Data_func_ov018_021ea40c_arg0 *) arg0);
+    UpdateNoteSelectionHighlight_021eaf3c((struct Data_func_ov018_021eaf3c_arg0 *) arg0);
+    DrawScoreGridTiles((struct Data_func_ov018_021ea40c_arg0 *) arg0);
     var_r1 = 0;
     var_r2 = 0;
     temp_r0 = arg0->field_2b744;
@@ -144,6 +155,6 @@ void ov018_021e4e90_usa_refined(struct Data_func_ov018_021e4e90_arg0 *arg0) {
     if ((s32) M2C_FIELD(&target_020c94f4, s32 *, 0x254) < 0) {
         M2C_FIELD(&target_020c94f4, s32 *, 0x254) = (s32) (0 - M2C_FIELD(&target_020c94f4, s32 *, 0x254));
     }
-    target_02039d3c((struct Data_func_02039d3c_arg0 *) arg0);
+    ResetEditorIdleTimer((struct Data_ResetEditorIdleTimer_arg0 *) arg0);
 }
 

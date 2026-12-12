@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define memcmp target_020a8d1c
+#define strcmp target_020ab570
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -39,8 +43,8 @@ M2C_UNK target_02245758();
 M2C_UNK target_0224578c();
 extern M2C_UNK target_02250840;
 extern M2C_UNK target_02252a08;
-s32 target_020a8d1c();
-unsigned short target_020ab570();
+s32 memcmp();
+unsigned short strcmp();
 s32 target_02219f1c();
 s32 target_02244e10();
 s32 target_02244edc();
@@ -68,7 +72,7 @@ void ov030_0221a324_usa_optimizer_match(M2C_UNK arg0, void *arg1) {
         do {
             if (target_02244edc(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7) == 1) {
                 target_0224578c(target_02218530(), M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7, &sp11);
-                if (target_020ab570(&sp11, arg1 + 0x8E) == 0) {
+                if (strcmp(&sp11, arg1 + 0x8E) == 0) {
                     target_0205d9e0(arg0, M2C_FIELD(arg1, s32 *, 4));
                     target_02245758(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7, M2C_FIELD(arg1, s32 *, 4));
                     target_02244f70(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7, 1);
@@ -83,7 +87,7 @@ void ov030_0221a324_usa_optimizer_match(M2C_UNK arg0, void *arg1) {
                 s32 field_value_33;
                 field_value_33 = M2C_FIELD(arg1, s32 *, 4);
                 temp_r8 = field_value_33;
-                if ((temp_r8 == target_02245634(target_02218530(), M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7)) && (target_020a8d1c(&spC, arg1 + 0x97, 4) == 0)) {
+                if ((temp_r8 == target_02245634(target_02218530(), M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7)) && (memcmp(&spC, arg1 + 0x97, 4) == 0)) {
                     target_0205d9e0(arg0, temp_r8);
                     target_02244f70(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7, 1);
                     if (target_02244e10(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7) != 0) {

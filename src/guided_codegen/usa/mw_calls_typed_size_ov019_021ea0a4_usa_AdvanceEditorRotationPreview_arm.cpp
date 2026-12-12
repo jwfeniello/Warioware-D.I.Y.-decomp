@@ -1,3 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AdvanceEditorRotationPreview ov019_021ea0a4_usa_AdvanceEditorRotationPreview
+#define ClampUnsigned_021e389c target_021e389c
+#define ReadRuleBits target_0202d690
+#define RandomRangeInclusive_01ff80b4 target_01ff80b4
+#define UpdateEditorObjectAnimationRecord target_02032fd8
+#define FillTileRect_02008ec0 target_02008ec0
+#define SetEntryAnimation target_02011960
+#define SetControlVisibility target_0200ea20
+/* NAMES END */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -21,14 +31,14 @@ struct View {
 extern "C" {
 extern Action target_0220b5e0[];
 extern u8 target_021cad24[], target_021a0b20[], target_01ffe200[];
-int target_021e389c(int, int, int), target_0202d690(u8 *, int, int),
-    target_01ff80b4(u8 *, int, int);
-void target_02032fd8(u8 *, u8 *, int),
-    target_02008ec0(u8 *, int, int, int, int, int),
-    target_02011960(u8 *, int, int), target_0200ea20(u8 *, int);
+int ClampUnsigned_021e389c(int, int, int), ReadRuleBits(u8 *, int, int),
+    RandomRangeInclusive_01ff80b4(u8 *, int, int);
+void UpdateEditorObjectAnimationRecord(u8 *, u8 *, int),
+    FillTileRect_02008ec0(u8 *, int, int, int, int, int),
+    SetEntryAnimation(u8 *, int, int), SetControlVisibility(u8 *, int);
 }
 
-extern "C" void ov019_021ea0a4_usa_AdvanceEditorRotationPreview(u8 *s) {
+extern "C" void AdvanceEditorRotationPreview(u8 *s) {
   s32 operation;
   u32 mode;
 
@@ -42,8 +52,8 @@ extern "C" void ov019_021ea0a4_usa_AdvanceEditorRotationPreview(u8 *s) {
       *(s32 *)(s + 0xF7C8) = 0;
       break;
     case 0x28:
-      mode = target_021e389c(
-          target_0202d690((*(s32 *)(s + 0x2B7EC) * 0xC) + (s + 0x2B7A0), 0x24,
+      mode = ClampUnsigned_021e389c(
+          ReadRuleBits((*(s32 *)(s + 0x2B7EC) * 0xC) + (s + 0x2B7A0), 0x24,
                           2),
           0U, 2U);
       switch (mode) {
@@ -52,8 +62,8 @@ extern "C" void ov019_021ea0a4_usa_AdvanceEditorRotationPreview(u8 *s) {
         break;
       case 0:
         *(s32 *)(s + 0x2B81C) =
-            (u16)((target_021e389c(
-                       target_0202d690((*(s32 *)(s + 0x2B7EC) * 0xC) +
+            (u16)((ClampUnsigned_021e389c(
+                       ReadRuleBits((*(s32 *)(s + 0x2B7EC) * 0xC) +
                                            (s + 0x2B7A0),
                                        0x3A, 4),
                        0U, 7U)
@@ -62,7 +72,7 @@ extern "C" void ov019_021ea0a4_usa_AdvanceEditorRotationPreview(u8 *s) {
         break;
       case 1:
         *(s32 *)(s + 0x2B81C) =
-            (u16)((target_01ff80b4(target_01ffe200, 0, 7) << 0xD) + 0xC000);
+            (u16)((RandomRangeInclusive_01ff80b4(target_01ffe200, 0, 7) << 0xD) + 0xC000);
         break;
       }
       break;

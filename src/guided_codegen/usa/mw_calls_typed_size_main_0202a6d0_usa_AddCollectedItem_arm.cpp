@@ -1,9 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AddCollectedItem main_0202a6d0_usa_AddCollectedItem
+/* NAMES END */
 // Adds item `item` (1-based) to the collection. Fails if it is already
 // owned, the collection is full, or ten items were already collected today
 // (unless `ignoreLimit`).
 #include "wwdiy/save.h"
 
-extern "C" int main_0202a6d0_usa_AddCollectedItem(SaveRecord *save, int item,
+extern "C" int AddCollectedItem(SaveRecord *save, int item,
                                                   int ignoreLimit) {
   if (item - 1 < 0)
     return 0;

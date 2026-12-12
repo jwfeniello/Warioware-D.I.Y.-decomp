@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PMi_SetLCDPower main_0209c01c_usa_width
+#define SVC_WaitByLoop target_02094bdc
+#define FsSyncCall_b9f0 target_0209ba54
+#define PMi_SetAmp target_0209bc38
+#define OS_WaitVBlankIntr target_02094be8
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -46,14 +53,14 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern int target_02094bdc();
-extern int target_0209ba54();
+extern int SVC_WaitByLoop();
+extern int FsSyncCall_b9f0();
 extern u8 target_021d66cc[];
 extern unsigned int target_0209b9f0();
-extern unsigned int target_0209bc38();
-extern void target_02094be8();
+extern unsigned int PMi_SetAmp();
+extern void OS_WaitVBlankIntr();
 
-int  main_0209c01c_usa_width(int a1, int a2, int a3, int a4)
+int  PMi_SetLCDPower(int a1, int a2, int a3, int a4)
 {
   if ( a1 != 0 )
   {
@@ -65,28 +72,28 @@ int  main_0209c01c_usa_width(int a1, int a2, int a3, int a4)
       {
         if ( a4 != 0 )
         {
-          while ( target_0209ba54(a2) != 0 )
-            target_02094bdc(670279);
+          while ( FsSyncCall_b9f0(a2) != 0 )
+            SVC_WaitByLoop(670279);
         }
         else
         {
           while ( target_0209b9f0(a2, 0, 0) != 0 )
-            target_02094bdc(670279);
+            SVC_WaitByLoop(670279);
         }
       }
       (*(volatile u16 *)0x4000304u) |= 1u;
-      while ( target_0209bc38((*(u32 *)(target_021d66cc + 0x10))) != 0 )
-        target_02094bdc(670279);
+      while ( PMi_SetAmp((*(u32 *)(target_021d66cc + 0x10))) != 0 )
+        SVC_WaitByLoop(670279);
     }
   }
   else
   {
-    while ( target_0209bc38(0) != 0 )
-      target_02094bdc(670279);
+    while ( PMi_SetAmp(0) != 0 )
+      SVC_WaitByLoop(670279);
     if ( (unsigned int)((*(volatile u32 *)0x27FFC3Cu) - (*(u32 *)(target_021d66cc + 0x8))) <= 2 )
     {
-      target_02094be8();
-      target_02094be8();
+      OS_WaitVBlankIntr();
+      OS_WaitVBlankIntr();
     }
     (*(volatile u16 *)0x4000304u) &= ~1u;
     (*(u32 *)(target_021d66cc + 0x4)) = (*(volatile u32 *)0x27FFC3Cu);
@@ -94,13 +101,13 @@ int  main_0209c01c_usa_width(int a1, int a2, int a3, int a4)
     {
       if ( a4 != 0 )
       {
-        while ( target_0209ba54(a2) != 0 )
-          target_02094bdc(670279);
+        while ( FsSyncCall_b9f0(a2) != 0 )
+          SVC_WaitByLoop(670279);
       }
       else
       {
         while ( target_0209b9f0(a2, 0, 0) != 0 )
-          target_02094bdc(670279);
+          SVC_WaitByLoop(670279);
       }
     }
   }

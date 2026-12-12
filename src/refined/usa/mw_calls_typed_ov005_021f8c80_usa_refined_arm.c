@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateTransferEntryScrollAnimation ov005_021f8c80_usa_refined
+#define SetSpriteAnimationIndex target_0200aa2c
+#define SetEntryAnimation target_02011960
+#define SetScrollValueTop target_021e3bb0
+#define SetScrollValueBottom_021e3bd0 target_021e3bd0
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -29,7 +36,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 }
 #define CLZ(value) __clz(value)
 
-struct Data_func_0200aa2c_arg0 {
+struct Data_SetSpriteAnimationIndex_arg0 {
     u8 padding_0[28];
     u32 field_1c;
     u8 padding_20[12];
@@ -37,7 +44,7 @@ struct Data_func_0200aa2c_arg0 {
     u8 padding_30[72];
     s16 field_78;
 };
-struct Data_func_02011960_arg0 {
+struct Data_SetEntryAnimation_arg0 {
     u8 padding_0[4];
     u32 field_4;
     u8 padding_8[358];
@@ -55,12 +62,12 @@ struct Data_func_ov005_021f8c80_arg0 {
     u8 padding_0[142296];
     u32 field_22bd8;
 };
-void target_0200aa2c(struct Data_func_0200aa2c_arg0 *, s16);
-void target_02011960(struct Data_func_02011960_arg0 *, s32, s32);
-void target_021e3bb0(struct Data_func_ov005_021e3bb0_arg0 *, s16);
-void target_021e3bd0(struct Data_func_ov005_021e3bd0_arg0 *, s16);
+void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
+void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
+void SetScrollValueTop(struct Data_func_ov005_021e3bb0_arg0 *, s16);
+void SetScrollValueBottom_021e3bd0(struct Data_func_ov005_021e3bd0_arg0 *, s16);
 
-void ov005_021f8c80_usa_refined(struct Data_func_ov005_021f8c80_arg0 *arg0, s32 arg1) {
+void UpdateTransferEntryScrollAnimation(struct Data_func_ov005_021f8c80_arg0 *arg0, s32 arg1) {
     u16 var_r1;
     u16 var_r1_2;
     u8 *temp_r0;
@@ -71,24 +78,24 @@ void ov005_021f8c80_usa_refined(struct Data_func_ov005_021f8c80_arg0 *arg0, s32 
     } else {
         var_r1 = 0xAA;
     }
-    target_021e3bd0((struct Data_func_ov005_021e3bd0_arg0 *) arg0->field_22bd8, var_r1);
+    SetScrollValueBottom_021e3bd0((struct Data_func_ov005_021e3bd0_arg0 *) arg0->field_22bd8, var_r1);
     temp_r0 = &arg0->padding_0[0x2DC] + 0x4800;
     if (arg1 != 0) {
-        target_0200aa2c((struct Data_func_0200aa2c_arg0 *) (temp_r0 + 0x238), 0xAA);
+        SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (temp_r0 + 0x238), 0xAA);
     } else {
-        target_02011960((struct Data_func_02011960_arg0 *) (temp_r0 + 0x170), 0, 0);
+        SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (temp_r0 + 0x170), 0, 0);
     }
     if (arg1 != 0) {
         var_r1_2 = 0x3B;
     } else {
         var_r1_2 = 0xAA;
     }
-    target_021e3bb0((struct Data_func_ov005_021e3bb0_arg0 *) arg0->field_22bd8, var_r1_2);
+    SetScrollValueTop((struct Data_func_ov005_021e3bb0_arg0 *) arg0->field_22bd8, var_r1_2);
     temp_r0_2 = &arg0->padding_0[0x2DC] + 0x4800;
     if (arg1 != 0) {
-        target_0200aa2c((struct Data_func_0200aa2c_arg0 *) (temp_r0_2 + 0x3A8), 0xAA);
+        SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (temp_r0_2 + 0x3A8), 0xAA);
         return;
     }
-    target_02011960((struct Data_func_02011960_arg0 *) (temp_r0_2 + 0x2E0), 0, 0);
+    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (temp_r0_2 + 0x2E0), 0, 0);
 }
 

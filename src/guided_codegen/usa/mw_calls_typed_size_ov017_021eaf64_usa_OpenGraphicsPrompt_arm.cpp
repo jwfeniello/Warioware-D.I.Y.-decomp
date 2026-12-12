@@ -1,34 +1,51 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenGraphicsPrompt_021eaf64 ov017_021eaf64_usa_OpenGraphicsPrompt
+#define GetObjectAnimationByte15 target_020310a4
+#define GetMessageString target_0200c3cc
+#define SetWidgetTextFromTable target_02037c78
+#define PlaySoundEffect target_02005ba4
+#define SetSelectionPromptLayout target_02038880
+#define ConfigurePromptWindow_0203812c target_0203812c
+#define SetControlPositionAndRefresh target_0200ef44
+#define SetAnimationSpeedIcon target_021f4334
+#define StopSoundHandle_02005be0 target_02005be0
+#define ApplySpriteOnce target_02005bbc
+#define ClosePromptAndRestoreState target_021eca38
+#define CheckGraphicsToolRestriction target_021f5f7c
+#define AnimatePromptTextFromTable target_02037cf8
+#define ActivateButtonAndPlaySound target_02037bd4
+/* NAMES END */
 
 #include "src/guided_codegen/usa/ov017_graphics_tool.h"
 extern "C" {
 extern MemberCallbackRecord target_020bfc00;
 extern u8 target_021a2760[], target_021cad24[];
 extern int target_021a2bcc, target_021a2c8c;
-int target_020310a4(u8 *, int, int), target_0200c3cc(u8 *, int);
-void target_02037c78(u8 *, u8 *, int), target_02005ba4(u8 *, int),
-    target_02038880(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
+int GetObjectAnimationByte15(u8 *, int, int), GetMessageString(u8 *, int);
+void SetWidgetTextFromTable(u8 *, u8 *, int), PlaySoundEffect(u8 *, int),
+    SetSelectionPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
                     int, int, int, int, int, int),
-    target_0203812c(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
+    ConfigurePromptWindow_0203812c(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord),
-    target_0200ef44(u8 *, short, short), target_021f4334(u8 *),
-    target_02005be0(u8 *, int), target_02005bbc(u8 *, short),
-    target_021eca38(u8 *);
+    SetControlPositionAndRefresh(u8 *, short, short), SetAnimationSpeedIcon(u8 *),
+    StopSoundHandle_02005be0(u8 *, int), ApplySpriteOnce(u8 *, short),
+    ClosePromptAndRestoreState(u8 *);
 }
-extern "C" void ov017_021eaf64_usa_OpenGraphicsPrompt(u8 *editor, u8 *control) {
-  if (target_021f5f7c(editor))
+extern "C" void OpenGraphicsPrompt_021eaf64(u8 *editor, u8 *control) {
+  if (CheckGraphicsToolRestriction(editor))
     return;
   if (!editor[0x1cda8]) {
-    target_02037cf8(editor, control, 0, 0);
-    target_02005ba4(editor + 0x2b64, 3);
+    AnimatePromptTextFromTable(editor, control, 0, 0);
+    PlaySoundEffect(editor + 0x2b64, 3);
     return;
   }
-  int selection = target_020310a4(*(u8 **)(target_021cad24 + 0xb2c),
+  int selection = GetObjectAnimationByte15(*(u8 **)(target_021cad24 + 0xb2c),
                                   target_021a2bcc, target_021a2c8c);
-  target_02037bd4(editor, control, 0, selection * 3 + 1, 0);
-  target_02037c78(editor, editor + 0x14008 + selection * 0x170, 0);
+  ActivateButtonAndPlaySound(editor, control, 0, selection * 3 + 1, 0);
+  SetWidgetTextFromTable(editor, editor + 0x14008 + selection * 0x170, 0);
   *(int *)(editor + 0x1cdb4) = selection;
-  target_02038880(editor, 6, 4, 20, 16, 7, 6, 18, 2, editor + 0x2b00,
-                  target_0200c3cc(target_021a2760, 0xe0013), 512, 0, 1, 2, 11,
+  SetSelectionPromptLayout(editor, 6, 4, 20, 16, 7, 6, 18, 2, editor + 0x2b00,
+                  GetMessageString(target_021a2760, 0xe0013), 512, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord p43, p42, p41;
   p41 = target_02202600[41];
@@ -37,13 +54,13 @@ extern "C" void ov017_021eaf64_usa_OpenGraphicsPrompt(u8 *editor, u8 *control) {
   p42.encodedThisAdjustment -= 112;
   p43 = target_02202600[43];
   p43.encodedThisAdjustment -= 112;
-  target_0203812c(editor, editor + 0x13f30, p43, p42, target_020bfc00, p41);
-  target_021eca38(editor);
-  target_0200ef44(editor + 0x14738,
+  ConfigurePromptWindow_0203812c(editor, editor + 0x13f30, p43, p42, target_020bfc00, p41);
+  ClosePromptAndRestoreState(editor);
+  SetControlPositionAndRefresh(editor + 0x14738,
                   *(short *)(editor + selection * 0x170 + 0x1401c),
                   *(short *)(editor + selection * 0x170 + 0x1401e));
-  target_021f4334(editor);
+  SetAnimationSpeedIcon(editor);
   u8 *item = *(u8 **)(editor + 0x1400c + selection * 0x170);
-  target_02005be0(editor + 0x2b6c, 0);
-  target_02005bbc(editor + 0x2b6c, *(short *)(item + 20));
+  StopSoundHandle_02005be0(editor + 0x2b6c, 0);
+  ApplySpriteOnce(editor + 0x2b6c, *(short *)(item + 20));
 }

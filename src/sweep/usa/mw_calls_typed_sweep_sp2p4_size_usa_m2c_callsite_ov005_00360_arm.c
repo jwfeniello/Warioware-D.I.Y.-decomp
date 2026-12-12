@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define IsTransferTimeExpired ov005_021f0800_usa_m2c_callsite_sweep_sp2p4_natural_s
+#define GetActiveTransferEntry target_021f0910_a2
+#define GetTransferTimeRemaining target_021efc98
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,10 +36,10 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern void *target_021a2b90;
-void *  target_021f0910_a2(s32, s32);
-void target_021efc98(u32, s32 *, s32 *, s32 *, s32 *);
+void *  GetActiveTransferEntry(s32, s32);
+void GetTransferTimeRemaining(u32, s32 *, s32 *, s32 *, s32 *);
 
-s32 ov005_021f0800_usa_m2c_callsite_sweep_sp2p4_natural_s(u32 arg0) {
+s32 IsTransferTimeExpired(u32 arg0) {
     s32 *outgoing_0;
     s32 spC;
     s32 sp8;
@@ -46,8 +51,8 @@ s32 ov005_021f0800_usa_m2c_callsite_sweep_sp2p4_natural_s(u32 arg0) {
     spC = 0;
     sp8 = 0;
     sp4 = 0;
-    outgoing_0 = target_021f0910_a2((s32) arg0, 0);
-    target_021efc98(arg0, &spC, &sp8, &sp4, outgoing_0);
+    outgoing_0 = GetActiveTransferEntry((s32) arg0, 0);
+    GetTransferTimeRemaining(arg0, &spC, &sp8, &sp4, outgoing_0);
     if ((spC <= 0) && (sp8 <= 0) && (sp4 <= 0)) {
         return 1;
     }

@@ -1,4 +1,21 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DestructScene_ov028 ov028_021de67c_usa_m2c_consensus_sweep_sp2p4_byte
+#define DestructSceneDeleting_ov028 ov028_021de7a8_usa_m2c_consensus_sweep_sp2p4_byte
+#define DestructWidget_02012898 target_02012898
+#define DestructWidgetList_02012908 target_02012908
+#define DestroySoundHandle target_02005b70
+#define DestructControlWithVirtualCleanup target_02012838
+#define DestroyMemberAt20 target_0200cd04
+#define DestroyArray target_020b6020
+#define ConstructResource target_0200794c
+#define HandleTouchButtonPress_Field53644 target_021dfaac
+#define DestructImageBuffer target_01ff81fc
+#define DestructImageBufferC target_02008c44
+#define DestructSceneControlBaseMembers target_0203553c
+#define ReleaseSceneBuffers target_021df180
+#define OperatorDelete_02002878 target_02002878
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,73 +42,73 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-M2C_UNK ** target_0200794c(M2C_UNK **);
-M2C_UNK ** target_02012838(M2C_UNK **);
-M2C_UNK ** target_02012908(M2C_UNK **);
-extern M2C_UNK target_021dfaac;
+M2C_UNK ** ConstructResource(M2C_UNK **);
+M2C_UNK ** DestructControlWithVirtualCleanup(M2C_UNK **);
+M2C_UNK ** DestructWidgetList_02012908(M2C_UNK **);
+extern M2C_UNK HandleTouchButtonPress_Field53644;
 extern M2C_UNK target_021dfcb4;
 extern M2C_UNK target_021dfd14;
 extern M2C_UNK target_021dfd84;
-s32 target_02005b70(void *);
-s32 target_0200cd04(void *);
-s32 target_02012898(void *);
-void * target_01ff81fc(void *);
-void * target_02008c44(void *);
-void * target_0203553c(void *, void *);
-void target_02002878(void *);
-void target_020b6020(void *, s32, s32, void *);
-void target_021df180(void *);
+s32 DestroySoundHandle(void *);
+s32 DestroyMemberAt20(void *);
+s32 DestructWidget_02012898(void *);
+void * DestructImageBuffer(void *);
+void * DestructImageBufferC(void *);
+void * DestructSceneControlBaseMembers(void *, void *);
+void OperatorDelete_02002878(void *);
+void DestroyArray(void *, s32, s32, void *);
+void ReleaseSceneBuffers(void *);
 
-void * ov028_021de67c_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0) {
+void * DestructScene_ov028(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021dfcb4;
     M2C_FIELD(arg0, M2C_UNK **, 0x326C) = &target_021dfd84;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021dfd14;
-    target_021df180(arg0);
-    target_02005b70(((void *)arg0) + 0x3264);
-    target_02005b70(((void *)arg0) + 0x3218);
-    target_0200cd04(((void *)arg0) + 0x317C);
-    target_02012838(((void *)arg0) + 0x307C);
-    target_02012838(((void *)arg0) + 0x2FA0);
-    target_02012908(((void *)arg0) + 0x2EC8);
-    target_02012898(((void *)arg0) + 0x2D58);
-    target_02012898(((void *)arg0) + 0x2BE8);
-    target_02005b70(((void *)arg0) + 0x2BE0);
-    target_0200cd04(((void *)arg0) + 0x2B44);
-    target_020b6020(((void *)arg0) + 0x2840, 2, 0x170, target_02012898);
-    target_02012908(((void *)arg0) + 0x2768);
-    target_020b6020(((void *)arg0) + 0x25F8, 1, 0x170, target_02012898);
-    target_02012908(((void *)arg0) + 0x2520);
-    target_0200794c(((void *)arg0) + 0x2514);
-    target_02008c44(((void *)arg0) + 0x2500);
-    target_01ff81fc(((void *)arg0) + 0x24D8);
-    target_0203553c(arg0, &target_021dfaac);
+    ReleaseSceneBuffers(arg0);
+    DestroySoundHandle(((void *)arg0) + 0x3264);
+    DestroySoundHandle(((void *)arg0) + 0x3218);
+    DestroyMemberAt20(((void *)arg0) + 0x317C);
+    DestructControlWithVirtualCleanup(((void *)arg0) + 0x307C);
+    DestructControlWithVirtualCleanup(((void *)arg0) + 0x2FA0);
+    DestructWidgetList_02012908(((void *)arg0) + 0x2EC8);
+    DestructWidget_02012898(((void *)arg0) + 0x2D58);
+    DestructWidget_02012898(((void *)arg0) + 0x2BE8);
+    DestroySoundHandle(((void *)arg0) + 0x2BE0);
+    DestroyMemberAt20(((void *)arg0) + 0x2B44);
+    DestroyArray(((void *)arg0) + 0x2840, 2, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(((void *)arg0) + 0x2768);
+    DestroyArray(((void *)arg0) + 0x25F8, 1, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(((void *)arg0) + 0x2520);
+    ConstructResource(((void *)arg0) + 0x2514);
+    DestructImageBufferC(((void *)arg0) + 0x2500);
+    DestructImageBuffer(((void *)arg0) + 0x24D8);
+    DestructSceneControlBaseMembers(arg0, &HandleTouchButtonPress_Field53644);
     return arg0;
 }
 
-void * ov028_021de7a8_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0) {
+void * DestructSceneDeleting_ov028(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021dfcb4;
     M2C_FIELD(arg0, M2C_UNK **, 0x326C) = &target_021dfd84;
     M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021dfd14;
-    target_021df180(arg0);
-    target_02005b70(((void *)arg0) + 0x3264);
-    target_02005b70(((void *)arg0) + 0x3218);
-    target_0200cd04(((void *)arg0) + 0x317C);
-    target_02012838(((void *)arg0) + 0x307C);
-    target_02012838(((void *)arg0) + 0x2FA0);
-    target_02012908(((void *)arg0) + 0x2EC8);
-    target_02012898(((void *)arg0) + 0x2D58);
-    target_02012898(((void *)arg0) + 0x2BE8);
-    target_02005b70(((void *)arg0) + 0x2BE0);
-    target_0200cd04(((void *)arg0) + 0x2B44);
-    target_020b6020(((void *)arg0) + 0x2840, 2, 0x170, target_02012898);
-    target_02012908(((void *)arg0) + 0x2768);
-    target_020b6020(((void *)arg0) + 0x25F8, 1, 0x170, target_02012898);
-    target_02012908(((void *)arg0) + 0x2520);
-    target_0200794c(((void *)arg0) + 0x2514);
-    target_02008c44(((void *)arg0) + 0x2500);
-    target_01ff81fc(((void *)arg0) + 0x24D8);
-    target_0203553c(arg0, &target_021dfaac);
-    target_02002878(arg0);
+    ReleaseSceneBuffers(arg0);
+    DestroySoundHandle(((void *)arg0) + 0x3264);
+    DestroySoundHandle(((void *)arg0) + 0x3218);
+    DestroyMemberAt20(((void *)arg0) + 0x317C);
+    DestructControlWithVirtualCleanup(((void *)arg0) + 0x307C);
+    DestructControlWithVirtualCleanup(((void *)arg0) + 0x2FA0);
+    DestructWidgetList_02012908(((void *)arg0) + 0x2EC8);
+    DestructWidget_02012898(((void *)arg0) + 0x2D58);
+    DestructWidget_02012898(((void *)arg0) + 0x2BE8);
+    DestroySoundHandle(((void *)arg0) + 0x2BE0);
+    DestroyMemberAt20(((void *)arg0) + 0x2B44);
+    DestroyArray(((void *)arg0) + 0x2840, 2, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(((void *)arg0) + 0x2768);
+    DestroyArray(((void *)arg0) + 0x25F8, 1, 0x170, DestructWidget_02012898);
+    DestructWidgetList_02012908(((void *)arg0) + 0x2520);
+    ConstructResource(((void *)arg0) + 0x2514);
+    DestructImageBufferC(((void *)arg0) + 0x2500);
+    DestructImageBuffer(((void *)arg0) + 0x24D8);
+    DestructSceneControlBaseMembers(arg0, &HandleTouchButtonPress_Field53644);
+    OperatorDelete_02002878(arg0);
     return arg0;
 }
 

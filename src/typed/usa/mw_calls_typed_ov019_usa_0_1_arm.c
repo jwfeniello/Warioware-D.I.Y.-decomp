@@ -1,4 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearFlagAndResetControl ov019_021e7d88_usa_typed
+#define CloseControlIfOpen target_0200e4a4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -33,11 +37,11 @@ typedef s64 M2C_UNK64;
 #define __PAIR64__(hi,lo) (((u64)(u32)(hi)<<32)|(u32)(lo))
 #define __SPAIR64__(hi,lo) ((s64)__PAIR64__(hi,lo))
 #define __PAIR32__(hi,lo) (((u32)(u16)(hi)<<16)|(u16)(lo))
-extern void target_0200e4a4();
+extern void CloseControlIfOpen();
 
-void  ov019_021e7d88_usa_typed(void *a1)
+void  ClearFlagAndResetControl(void *a1)
 {
   *((u8 *)a1 + 88) &= ~0x80u;
-  target_0200e4a4((char *)a1 + 15736);
+  CloseControlIfOpen((char *)a1 + 15736);
 }
 

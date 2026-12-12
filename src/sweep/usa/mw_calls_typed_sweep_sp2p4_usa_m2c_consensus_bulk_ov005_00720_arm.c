@@ -1,4 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenTransferStateDialog ov005_02201084_usa_m2c_consensus_bulk_sweep_sp2p4_value_0
+#define GetTransferContext_020263b8 target_020263b8
+#define IsTransferStateBReady target_020264d8
+#define ShowMenuStatusDetails target_02200164
+#define OpenMenuActionDialog target_02200344
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -37,18 +44,18 @@ typedef struct { u32 word[5]; } Copy5;
 typedef struct { u32 word[6]; } Copy6;
 typedef struct { u32 word[7]; } Copy7;
 typedef struct { u32 word[8]; } Copy8;
-M2C_UNK * target_020263b8();
-s32 target_020264d8();
-void target_02200164();
-void target_02200344();
+M2C_UNK * GetTransferContext_020263b8();
+s32 IsTransferStateBReady();
+void ShowMenuStatusDetails();
+void OpenMenuActionDialog();
 
-void ov005_02201084_usa_m2c_consensus_bulk_sweep_sp2p4_value_0(void *arg0) {
+void OpenTransferStateDialog(void *arg0) {
     extern const Copy2 target_02205198_a902;
     extern const Copy2 target_022058e0_a902;
-    if (target_020264d8((void **) target_020263b8()) != 0) {
-        target_02200164(arg0, target_02205198_a902);
+    if (IsTransferStateBReady((void **) GetTransferContext_020263b8()) != 0) {
+        ShowMenuStatusDetails(arg0, target_02205198_a902);
         return;
     }
-    target_02200344(arg0, target_022058e0_a902);
+    OpenMenuActionDialog(arg0, target_022058e0_a902);
 }
 

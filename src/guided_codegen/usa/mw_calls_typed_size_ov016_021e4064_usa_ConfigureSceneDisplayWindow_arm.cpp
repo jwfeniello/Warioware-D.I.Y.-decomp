@@ -1,10 +1,14 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConfigureSceneDisplayWindow ov016_021e4064_usa_ConfigureSceneDisplayWindow
+#define SetWindowRect target_02042ad8
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern int target_020c94f4[];
-void target_02042ad8(u8 *, int, int, int, int);
+void SetWindowRect(u8 *, int, int, int, int);
 }
 
-extern "C" void ov016_021e4064_usa_ConfigureSceneDisplayWindow(u8 *scene,
+extern "C" void ConfigureSceneDisplayWindow(u8 *scene,
                                                                int mode) {
   int *window = target_020c94f4;
   switch (mode) {
@@ -28,7 +32,7 @@ extern "C" void ov016_021e4064_usa_ConfigureSceneDisplayWindow(u8 *scene,
     window[129] = 224;
     window[128] = 24;
     window[130] = 168;
-    target_02042ad8(scene + 0x94d8, 32, 224, 24, 168);
+    SetWindowRect(scene + 0x94d8, 32, 224, 24, 168);
     break;
   default:
     window[143] = 0;

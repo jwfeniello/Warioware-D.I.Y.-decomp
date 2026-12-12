@@ -1,4 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ComputeOctaveShiftTowardPitch ov018_021fac44_usa_relations
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -62,7 +65,7 @@ typedef int code();
 #define SUB42(a,n) ((u16)((u32)(a)>>(8*(n))))
 
 
-int ov018_021fac44_usa_relations(int arg0, int arg1, int arg2, int slot_3)
+int ComputeOctaveShiftTowardPitch(int arg0, int arg1, int arg2, int slot_3)
 
 {
   int iVar1;

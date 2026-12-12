@@ -1,4 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateSoundEditorPanelAnimation main_02047bac_usa_m2c_consensus_control_sweep_sp2p4_default_last_11_s
+#define SetControlVisibility target_0200ea20
+#define SetEntryAnimation target_02011960
+#define LoadSpriteTilesToVram target_0204d1b0
+#define StartAnimationSimple target_0200d730
+#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define UpdateAnimationTimer target_0200d814
+#define SaveWidgetPositionAndReset target_0200ee98
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -31,15 +41,15 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
 extern u32 target_021cc99c;
-u8 target_0204c6d4(void **, u8 *, u32 *);
-void target_0200d730(void *, s32, s32);
-void target_0200d814(void *);
-void target_0200ea20(void *, s32);
-void target_0200ee98(void *);
-void target_02011960(void *, s32, s32);
-void target_0204d1b0(void *, s32);
+u8 ResolveScriptVariableOperandU8(void **, u8 *, u32 *);
+void StartAnimationSimple(void *, s32, s32);
+void UpdateAnimationTimer(void *);
+void SetControlVisibility(void *, s32);
+void SaveWidgetPositionAndReset(void *);
+void SetEntryAnimation(void *, s32, s32);
+void LoadSpriteTilesToVram(void *, s32);
 
-u8 main_02047bac_usa_m2c_consensus_control_sweep_sp2p4_default_last_11_s(void *arg0) {
+u8 UpdateSoundEditorPanelAnimation(void *arg0) {
     u8 sp0;
     void *temp_r0;
     void *temp_r0_2;
@@ -49,27 +59,27 @@ u8 main_02047bac_usa_m2c_consensus_control_sweep_sp2p4_default_last_11_s(void *a
         return 1U;
     }
     sp0 = 0;
-    target_0204c6d4((void **) arg0, &sp0, &target_021cc99c);
+    ResolveScriptVariableOperandU8((void **) arg0, &sp0, &target_021cc99c);
     switch (sp0) {
     case 0:
-        target_0200ea20(M2C_FIELD(arg0, void **, 0x120), 1);
+        SetControlVisibility(M2C_FIELD(arg0, void **, 0x120), 1);
         return 1U;
     case 1:
-        target_0200ea20(M2C_FIELD(arg0, void **, 0x120), 0);
+        SetControlVisibility(M2C_FIELD(arg0, void **, 0x120), 0);
         return 1U;
     case 2:
-        target_02011960(M2C_FIELD(arg0, void **, 0x120), 0, 0);
+        SetEntryAnimation(M2C_FIELD(arg0, void **, 0x120), 0, 0);
         return 1U;
     case 3:
-        target_02011960(M2C_FIELD(arg0, void **, 0x120), 0, 1);
+        SetEntryAnimation(M2C_FIELD(arg0, void **, 0x120), 0, 1);
         return 1U;
     case 4:
-        target_0200ee98(M2C_FIELD(arg0, void **, 0x120));
-        target_0200d814(M2C_FIELD(arg0, void **, 0x120) + 0x24);
+        SaveWidgetPositionAndReset(M2C_FIELD(arg0, void **, 0x120));
+        UpdateAnimationTimer(M2C_FIELD(arg0, void **, 0x120) + 0x24);
         temp_r0 = M2C_FIELD(arg0, void **, 0x120);
-        target_0200d730(temp_r0 + 0x24, 0, (s32) (s16) (M2C_FIELD(M2C_FIELD(temp_r0, void **, 4), s16 *, 8) + 1));
+        StartAnimationSimple(temp_r0 + 0x24, 0, (s32) (s16) (M2C_FIELD(M2C_FIELD(temp_r0, void **, 4), s16 *, 8) + 1));
         temp_r0_2 = M2C_FIELD(arg0, void **, 0x120);
-        target_0200d730(temp_r0_2 + 0x24, 8, (s32) M2C_FIELD(M2C_FIELD(temp_r0_2, void **, 4), s16 *, 8));
+        StartAnimationSimple(temp_r0_2 + 0x24, 8, (s32) M2C_FIELD(M2C_FIELD(temp_r0_2, void **, 4), s16 *, 8));
         temp_r2 = M2C_FIELD(arg0, void **, 0x120);
         M2C_FIELD(temp_r2, u8 *, 0x2C) = (u8) (M2C_FIELD(temp_r2, u8 *, 0x2C) & ~2);
         return 0U;
@@ -83,19 +93,19 @@ u8 main_02047bac_usa_m2c_consensus_control_sweep_sp2p4_default_last_11_s(void *a
         M2C_FIELD(arg0, u8 *, 0xE4) = (u8) (M2C_FIELD(arg0, u8 *, 0xE4) & ~2);
         return 1U;
     case 8:
-        target_0200ea20(M2C_FIELD(arg0, void **, 0x120), 1);
-        target_02011960(M2C_FIELD(arg0, void **, 0x120), 0, 0);
-        target_0204d1b0(arg0, 0);
+        SetControlVisibility(M2C_FIELD(arg0, void **, 0x120), 1);
+        SetEntryAnimation(M2C_FIELD(arg0, void **, 0x120), 0, 0);
+        LoadSpriteTilesToVram(arg0, 0);
         return 1U;
     case 9:
-        target_0200ea20(M2C_FIELD(arg0, void **, 0x120), 1);
-        target_02011960(M2C_FIELD(arg0, void **, 0x120), 0, 0);
-        target_0204d1b0(arg0, 1);
+        SetControlVisibility(M2C_FIELD(arg0, void **, 0x120), 1);
+        SetEntryAnimation(M2C_FIELD(arg0, void **, 0x120), 0, 0);
+        LoadSpriteTilesToVram(arg0, 1);
         return 1U;
     case 10:
-        target_0200ea20(M2C_FIELD(arg0, void **, 0x120), 1);
-        target_02011960(M2C_FIELD(arg0, void **, 0x120), 0, 2);
-        target_0204d1b0(arg0, 2);
+        SetControlVisibility(M2C_FIELD(arg0, void **, 0x120), 1);
+        SetEntryAnimation(M2C_FIELD(arg0, void **, 0x120), 0, 2);
+        LoadSpriteTilesToVram(arg0, 2);
         return 1U;
     default:
         return 0U;

@@ -1,15 +1,24 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetWidgetValueAndAnimate main_02039324_usa_Function
+#define StartWidgetMotionDefault target_0200d75c
+#define UpdateAnimationTimer target_0200d814
+#define CopyTilesWithDefault target_01ff87cc
+#define SaveWidgetPositionAndReset target_0200ee98
+#define CopyTilemapRectangle target_0200906c
+#define FillTilemapSequence target_02009770
+/* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 
 extern "C" {
 extern u8 target_021a0b48[];
-void target_01ff87cc(void *, int, int);
-void target_0200ee98(void *);
-void target_0200d814(void *);
-void target_0200d75c(void *, int, int, int, int, int);
-void target_0200906c(void *, int, int, int, int, void *, int, int);
-void target_02009770(void *, int, int, int, int, int);
+void CopyTilesWithDefault(void *, int, int);
+void SaveWidgetPositionAndReset(void *);
+void UpdateAnimationTimer(void *);
+void StartWidgetMotionDefault(void *, int, int, int, int, int);
+void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
+void FillTilemapSequence(void *, int, int, int, int, int);
 }
 
 typedef void (*Method)(void *, int);
@@ -33,14 +42,14 @@ struct Obj {
     u8 e4, e5;          /* 0x23e4 */
 };
 
-extern "C" void main_02039324_usa_Function(Obj *obj, int value) {
+extern "C" void SetWidgetValueAndAnimate(Obj *obj, int value) {
     u16 a;
     u16 b;
     int cur;
     int flag;
     obj->e4 = 2;
     (*(Method *)(obj->vtbl + 4))(obj->timer, 1);
-    target_01ff87cc(obj->sound, 0x26, 0x200);
+    CopyTilesWithDefault(obj->sound, 0x26, 0x200);
     if (value == 0) {
         if (obj->d4 == 0)
             obj->d4 = obj->c8;
@@ -50,18 +59,18 @@ extern "C" void main_02039324_usa_Function(Obj *obj, int value) {
     }
     obj->dc = 2;
     obj->e0 = 1;
-    target_0200ee98(obj->anim);
+    SaveWidgetPositionAndReset(obj->anim);
     cur = obj->cur;
     if (cur == 0x20) {
         obj->c8 = value;
         obj->cc = value;
-        target_0200d814(obj->track);
+        UpdateAnimationTimer(obj->track);
             if (obj->e5 && obj->cc == obj->d0)
             flag = 1;
         else
             flag = 0;
-        target_0200906c(target_021a0b48, 0, 0x14, 0x20, 4, obj->slot, 0, flag << 2);
-        target_02009770(target_021a0b48, 4, 0x15, 0xd010, 0x1b, 3);
+        CopyTilemapRectangle(target_021a0b48, 0, 0x14, 0x20, 4, obj->slot, 0, flag << 2);
+        FillTilemapSequence(target_021a0b48, 4, 0x15, 0xd010, 0x1b, 3);
         return;
     }
     a = (u16)((0x20 - cur) / 4);
@@ -72,8 +81,8 @@ extern "C" void main_02039324_usa_Function(Obj *obj, int value) {
     obj->mode = 2;
     obj->cur = 0;
     obj->start = cur;
-    target_0200d814(obj->track);
-    target_0200d75c(obj->track, 0, -1, 0, cur, 1);
-    target_0200d75c(obj->track, a, -1, 0, 0x1f, 0);
-    target_0200d75c(obj->track, b, -1, 0, 0x20, 0);
+    UpdateAnimationTimer(obj->track);
+    StartWidgetMotionDefault(obj->track, 0, -1, 0, cur, 1);
+    StartWidgetMotionDefault(obj->track, a, -1, 0, 0x1f, 0);
+    StartWidgetMotionDefault(obj->track, b, -1, 0, 0x20, 0);
 }

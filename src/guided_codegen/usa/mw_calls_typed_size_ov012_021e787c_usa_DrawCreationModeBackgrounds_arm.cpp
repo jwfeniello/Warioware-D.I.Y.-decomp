@@ -1,3 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawCreationModeBackgrounds ov012_021e787c_usa_DrawCreationModeBackgrounds
+#define FillTilemapRange target_02008e20
+#define LoadScreenTilemap target_02009380
+#define DrawTileGraphicToLayers target_020169b0
+#define DrawTiledWindow target_0200910c
+#define HasBackgroundPixels target_02030914
+#define IsGameTrackInUse target_020309f4
+#define LoadTileResourceAt target_02008fac
+#define LoadTwoResources target_0200136c
+#define ConstructSceneControlBase target_02008c18
+#define CopyTilemap target_02008fe0
+#define DestructImageBufferC target_02008c44
+/* NAMES END */
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_021a0ad0[], target_021a0ae4[], target_021a0af8[],
@@ -5,51 +19,51 @@ extern u8 target_021a0ad0[], target_021a0ae4[], target_021a0af8[],
     target_021ef1d0[], target_021ef35c[], target_021ef21c[], target_021ef22c[],
     target_021cad24[];
 extern int target_021a2ca8, target_021a2ca4, target_021a2bd4;
-int target_02030914(u8 *), target_020309f4(u8 *, int);
-void target_02008e20(u8 *, int), target_02008fac(u8 *, int, u8 *),
-    target_0200136c(u8 *), target_020169b0(u8 *, int, int, int, int, int, int),
-    target_0200910c(u8 *, int, int, int, int, u8 *),
-    target_02009380(u8 *, u8 *, int, int), target_02008c18(u8 *),
-    target_02008fe0(u8 *, int, int, u8 *), target_02008c44(u8 *);
+int HasBackgroundPixels(u8 *), IsGameTrackInUse(u8 *, int);
+void FillTilemapRange(u8 *, int), LoadTileResourceAt(u8 *, int, u8 *),
+    LoadTwoResources(u8 *), DrawTileGraphicToLayers(u8 *, int, int, int, int, int, int),
+    DrawTiledWindow(u8 *, int, int, int, int, u8 *),
+    LoadScreenTilemap(u8 *, u8 *, int, int), ConstructSceneControlBase(u8 *),
+    CopyTilemap(u8 *, int, int, u8 *), DestructImageBufferC(u8 *);
 }
 
-extern "C" void ov012_021e787c_usa_DrawCreationModeBackgrounds(u8 *scene) {
-  target_02008e20(target_021a0af8, 0);
-  target_02008e20(target_021a0b0c, 0);
+extern "C" void DrawCreationModeBackgrounds(u8 *scene) {
+  FillTilemapRange(target_021a0af8, 0);
+  FillTilemapRange(target_021a0b0c, 0);
   u8 *layer = target_021a0ad0 + 80;
-  target_02008e20(target_021a0ae4, 0);
-  target_02008e20(layer, 0);
-  target_02008e20(target_021a0b48, 0);
-  target_02008e20(target_021a0b5c, 0);
-  target_02008fac(target_021a0ad0, 0,
+  FillTilemapRange(target_021a0ae4, 0);
+  FillTilemapRange(layer, 0);
+  FillTilemapRange(target_021a0b48, 0);
+  FillTilemapRange(target_021a0b5c, 0);
+  LoadTileResourceAt(target_021a0ad0, 0,
                   scene + 0x2780 + *(short *)(scene + 0x296a) * 20);
-  target_0200136c(target_021ef1d0);
+  LoadTwoResources(target_021ef1d0);
   switch (*(short *)(scene + 0x296a)) {
   case 0:
     if (!target_021a2ca8 &&
-        target_02030914(*(u8 **)(target_021cad24 + 0xb2c))) {
-      target_020169b0(scene + 0x1e82c, 4, 4, 0, 1, 0, 0);
-      target_0200910c(layer, 3, 3, 26, 18, scene + 0x2730);
+        HasBackgroundPixels(*(u8 **)(target_021cad24 + 0xb2c))) {
+      DrawTileGraphicToLayers(scene + 0x1e82c, 4, 4, 0, 1, 0, 0);
+      DrawTiledWindow(layer, 3, 3, 26, 18, scene + 0x2730);
     }
     break;
   case 1:
-    if (!target_020309f4(*(u8 **)(target_021cad24 + 0xb2c), 0))
-      target_02008e20(layer, 0);
+    if (!IsGameTrackInUse(*(u8 **)(target_021cad24 + 0xb2c), 0))
+      FillTilemapRange(layer, 0);
     else
-      target_02009380(layer, target_021ef35c, 0, 0);
+      LoadScreenTilemap(layer, target_021ef35c, 0, 0);
     break;
   case 2:
-    target_020169b0(scene + 0x1e82c, 4, 4, target_021a2ca4 != 0, 1, 0, 0);
-    target_0200910c(layer, 3, 3, 26, 18, scene + 0x2730);
+    DrawTileGraphicToLayers(scene + 0x1e82c, 4, 4, target_021a2ca4 != 0, 1, 0, 0);
+    DrawTiledWindow(layer, 3, 3, 26, 18, scene + 0x2730);
     break;
   case 3:
     if (target_021a2bd4 == 1) {
-      target_02009380(layer, target_021ef21c, 0, 0);
+      LoadScreenTilemap(layer, target_021ef21c, 0, 0);
       u8 map[20];
-      target_02008c18(map);
-      target_02009380(map, target_021ef22c, 0, 0);
-      target_02008fe0(target_021a0b48, 4, 4, map);
-      target_02008c44(map);
+      ConstructSceneControlBase(map);
+      LoadScreenTilemap(map, target_021ef22c, 0, 0);
+      CopyTilemap(target_021a0b48, 4, 4, map);
+      DestructImageBufferC(map);
     }
     break;
   }

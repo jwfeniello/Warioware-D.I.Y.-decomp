@@ -1,4 +1,7 @@
-extern "C" int main_02009c9c_usa_GetBackgroundLayerIndex(unsigned flags) {
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetBackgroundLayerIndex main_02009c9c_usa_GetBackgroundLayerIndex
+/* NAMES END */
+extern "C" int GetBackgroundLayerIndex(unsigned flags) {
   switch (flags & 48) {
   case 16: {
     if ((flags & 12) == 4) {

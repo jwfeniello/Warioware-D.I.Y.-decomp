@@ -1,4 +1,9 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PlaySoundEffectFromField1180 main_0203411c_usa_m2c_consensus_sweep_sp2p4_byte
+#define PlaySoundEffectFromField1182 main_02034144_usa_m2c_consensus_sweep_sp2p4_byte
+#define PlaySoundEffect target_02005ba4
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -25,25 +30,25 @@ static inline s32 MULT_HI(s32 a, s32 b) {
 #define CLZ(value) __clz(value)
 
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void target_02005ba4(void *, s32);
+void PlaySoundEffect(void *, s32);
 
-void main_0203411c_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0) {
+void PlaySoundEffectFromField1180(void *arg0) {
     s16 temp_r1;
 
     temp_r1 = M2C_FIELD(arg0, s16 *, 0x1180);
     if (temp_r1 == -1) {
         return;
     }
-    target_02005ba4(((void *)arg0) + 0x10D0, (s32) temp_r1);
+    PlaySoundEffect(((void *)arg0) + 0x10D0, (s32) temp_r1);
 }
 
-void main_02034144_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0) {
+void PlaySoundEffectFromField1182(void *arg0) {
     s16 temp_r1;
 
     temp_r1 = M2C_FIELD(arg0, s16 *, 0x1182);
     if (temp_r1 == -1) {
         return;
     }
-    target_02005ba4(((void *)arg0) + 0x10D0, (s32) temp_r1);
+    PlaySoundEffect(((void *)arg0) + 0x10D0, (s32) temp_r1);
 }
 
