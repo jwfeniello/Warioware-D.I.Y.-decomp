@@ -45,7 +45,7 @@ def discover():
         if code != part.data[entry-part.base:entry-part.base+n]:
             raise ValueError("Secondary destructor differs from the ROM")
         rows.append(("usa","main",sym,hex(entry),mode,n,name))
-    path = ROOT/"adjusting_destructors_usa_matches.tsv"
+    path = ROOT/"data/matches"/"adjusting_destructors_usa_matches.tsv"
     with path.with_suffix(".tmp").open("w",newline="") as stream:
         w=csv.writer(stream,delimiter="\t");w.writerow(COLUMNS);w.writerows(rows)
     path.with_suffix(".tmp").replace(path)

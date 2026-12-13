@@ -133,7 +133,7 @@ def main():
                 if list(score_batch(path,doc["structs"],item,"arm")) != [(ident,0)]:continue
                 if ("usa",mod,a) in other_claims(""):break
                 (dest/path.name).write_text(emit(doc["structs"],item)[0])
-                manifest=ROOT/"switch_constants_usa_matches.tsv";new=not manifest.exists()
+                manifest=ROOT/"data/matches"/"switch_constants_usa_matches.tsv";new=not manifest.exists()
                 with manifest.open("a",newline="") as stream:
                     w=csv.writer(stream,delimiter="\t",lineterminator="\n")
                     if new:w.writerow(COLUMNS)

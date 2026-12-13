@@ -8,6 +8,7 @@ from unicorn.arm_const import UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC
 from modules import ROOT, modules
 from verify import compile_c, address_functions, resolve_at
 from runtime_calls import bind_runtime
+from src_layout import find, nonmatching
 
 BASE = 0x02000000
 STACK = 0x03000000
@@ -49,8 +50,7 @@ def run(code, address, image):
 
 def main():
     mods = {m.name: m for m in modules("usa")}
-    folder = ROOT / "src/nonmatching/usa"
-    sources = sorted(folder.glob("mw_calls_typed_size_ov*_usa_*_arm.cpp"))
+    sources = nonmatching("usa", "mw_calls_typed_size_ov*_usa_*_arm.cpp")
     for source in sources:
         symbol = source.stem.removeprefix("mw_calls_typed_size_").removesuffix("_arm")
         if not symbol.endswith(

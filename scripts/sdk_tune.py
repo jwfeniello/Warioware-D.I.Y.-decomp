@@ -6,7 +6,7 @@ from sdk_objects import build,prepare
 
 def main():
     prepare()
-    infos=json.loads((ROOT/"sdk_sources.json").read_text()).values()
+    infos=json.loads((ROOT/"data/sdk_sources.json").read_text()).values()
     paths={ROOT/i["source"] for i in infos if i["mode"]=="arm" and "/aletheia/" not in i["source"]}
     for lib in ("NitroDWC","NitroWiFi"):
         paths.update((ROOT/"tools"/lib/"libraries").rglob("*.c"))

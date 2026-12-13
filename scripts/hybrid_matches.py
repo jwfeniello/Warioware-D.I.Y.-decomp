@@ -68,7 +68,7 @@ def main():
     known=other_claims("");parts={m.name:m for m in modules(region)}
     work=ROOT/"build/hybrid"/region;dest=ROOT/"src/hybrid"/region
     work.mkdir(parents=True,exist_ok=True);dest.mkdir(parents=True,exist_ok=True)
-    manifest=ROOT/f"hybrid_{region}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"hybrid_{region}_matches.tsv"
     rows=list(csv.reader(manifest.open(),delimiter="\t"))[1:] if manifest.exists() else []
     pool={}
     for path in (ROOT/"build/refine"/region).glob("*/*.json"):

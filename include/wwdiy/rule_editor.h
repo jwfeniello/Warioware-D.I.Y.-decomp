@@ -10,7 +10,7 @@
 #define WWDIY_RULE_EDITOR_H
 #include "wwdiy/microgame.h"
 #include "wwdiy/microgame_editor.h"
-#include "src/guided_codegen/usa/prompt_positions.h"
+#include "generated/prompt_positions.h"
 
 #define CurrentGame target_021cb850               // loaded microgame data
 #define EditorCallbacks target_0220b5e0           // member callback table

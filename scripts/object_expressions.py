@@ -200,7 +200,7 @@ def main():
     names["pointees"]="pointee_arithmetic"
     names["embedded"]="embedded_receivers"
     names["boundedarrays"]="bounded_arrays"
-    manifest=ROOT/f"{names[method]}_{region}_matches.tsv";known=other_claims("")
+    manifest=ROOT/"data/matches"/f"{names[method]}_{region}_matches.tsv";known=other_claims("")
     rows=[]
     if manifest.exists():
         with manifest.open() as f:rows=list(csv.reader(f,delimiter="\t"))[1:]

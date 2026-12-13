@@ -56,7 +56,7 @@ def main():
     tables=json.loads((ROOT/"build"/f"classes-{reg}.json").read_text())
     virtual={m:{a&~1 for t in data["tables"] for a in t["methods"][1:]} for m,data in tables.items()}
     family="record_definitions" if args.records else "virtual_definitions"
-    mf=ROOT/f"{family}_{reg}_matches.tsv";known=other_claims("")
+    mf=ROOT/"data/matches"/f"{family}_{reg}_matches.tsv";known=other_claims("")
     rows=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.exists() else []
     candidates=defaultdict(dict);work=ROOT/"build/virtual-definitions"/reg;dest=ROOT/"src/virtual_definitions"/reg
     for p in (work,dest):p.mkdir(parents=True,exist_ok=True)

@@ -189,7 +189,7 @@ def recover(task):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("region");p.add_argument("--jobs",type=int,default=4);p.add_argument("--all",action="store_true");p.add_argument("--ida",action="store_true");p.add_argument("--m2c",action="store_true");a=p.parse_args()
-    reg=a.region;man=ROOT/(("m2cvirtual_" if a.m2c else "idavirtual_" if a.ida else "cppvirtual_")+reg+"_matches.tsv");known=other_claims("")
+    reg=a.region;man=ROOT/"data/matches"/(("m2cvirtual_" if a.m2c else "idavirtual_" if a.ida else "cppvirtual_")+reg+"_matches.tsv");known=other_claims("")
     mods={m.name:m for m in modules(reg)};groups=defaultdict(dict)
     if a.ida:ida_groups(reg,mods,known,groups)
     listing="m2c*/*.json" if a.m2c else "m2c-ghidra*/*.json"

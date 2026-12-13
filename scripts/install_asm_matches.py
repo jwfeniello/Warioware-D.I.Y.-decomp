@@ -10,6 +10,7 @@ import re
 from modules import ROOT, modules
 from runtime_calls import HELPERS
 import differential
+from src_layout import find, nonmatching
 
 FIELDS = ["region", "module", "symbol", "address", "mode", "size", "implementation"]
 
@@ -17,7 +18,7 @@ FIELDS = ["region", "module", "symbol", "address", "mode", "size", "implementati
 def main():
     names = {usa: n for n, (usa, eur) in HELPERS.items()}
     symbols = {(m.name, a): (n, mode, size) for m in modules("usa") for n, mode, size, a in m.symbols}
-    manifest = ROOT / "asm_usa_matches.tsv"
+    manifest = ROOT / "data/matches" / "asm_usa_matches.tsv"
     rows = list(csv.DictReader(manifest.open(encoding="utf-8"), delimiter="\t")) if manifest.exists() else []
     have = {(r["module"], int(r["address"], 16)) for r in rows}
     out = ROOT / "src/asm/usa"
@@ -56,7 +57,7 @@ def main():
 
 def drop_fuzzy(exact):
     """Remove fuzzy sources for functions that are now byte-matched."""
-    path = ROOT / "differential_usa.tsv"
+    path = ROOT / "data/differential_usa.tsv"
     fuzzy = list(csv.DictReader(path.open(encoding="utf-8"), delimiter="\t"))
     kept = []
     for row in fuzzy:
@@ -72,7 +73,7 @@ def drop_fuzzy(exact):
         writer.writeheader()
         writer.writerows(kept)
     for module, address in exact:
-        for other in (ROOT / "src/nonmatching/usa").rglob(f"mw_calls_typed_size_{module}_{address:08x}_usa_*"):
+        for other in nonmatching("usa", f"mw_calls_typed_size_{module}_{address:08x}_usa_*"):
             other.unlink()
             print("dropped fuzzy", other.name)
 

@@ -68,7 +68,7 @@ def main():
             obj2=address_functions(compile_c(file,mode,file.with_suffix(".o"),True))[ident]
             if resolve_at(obj2,a)!=wanted:continue
             (dest/file.name).write_text(final)
-            mf=ROOT/f"callback_order_{mod}_{region}_matches.tsv"
+            mf=ROOT/"data/matches"/f"callback_order_{mod}_{region}_matches.tsv"
             if (region,mod,a) not in other_claims(mf.name):
                 with mf.with_suffix(".tmp").open("w",newline="") as fh:
                     w=csv.writer(fh,delimiter="\t");w.writerow(COLUMNS);w.writerow((region,mod,sym,hex(a),mode,n,ident))

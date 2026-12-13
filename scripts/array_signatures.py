@@ -84,7 +84,7 @@ def main():
            for (mod,a,size),seeds in batches.items()]
     print(len(tasks),"functions",sum(map(len,batches.values())),"source candidates",flush=True)
     dest=ROOT/"src/array_runtime/usa";dest.mkdir(parents=True,exist_ok=True)
-    manifest=ROOT/"array_calls_usa_matches.tsv"
+    manifest=ROOT/"data/matches"/"array_calls_usa_matches.tsv"
     with ThreadPoolExecutor(2) as pool:
         for task,res in zip(tasks,pool.map(work,tasks)):
             rec,name,text,count,best=res

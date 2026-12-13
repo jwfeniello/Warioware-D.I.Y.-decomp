@@ -118,7 +118,7 @@ def main():
     work=ROOT/"build/member-arrays"/region
     out=ROOT/"src/member_arrays"/region
     for d in (work,out):d.mkdir(parents=True,exist_ok=True)
-    manifest=ROOT/f"member_arrays_{region}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"member_arrays_{region}_matches.tsv"
     claimed={(r["region"],r["module"],int(r["address"],16)) for r in match_rows()}
     tasks=[]
     for f in sorted((ROOT/"build/m2c"/region).glob("*.s")):

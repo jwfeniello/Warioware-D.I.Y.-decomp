@@ -69,7 +69,7 @@ def functions():
 def candidates(region,sources,old):
     rows=match_rows()
     known={(r["region"],r["module"],int(r["address"],16)):r["implementation"] for r in rows}
-    aliases=json.loads((ROOT/"transfer_sources.json").read_text())
+    aliases=json.loads((ROOT/"data/transfer_sources.json").read_text())
     donors=defaultdict(list)
     targets=[]
     for reg in (region,"eur" if region=="usa" else "usa"):
@@ -206,14 +206,14 @@ def main():
     workdir=ROOT/"build/families"/region
     for folder in (out,workdir):
         folder.mkdir(exist_ok=True,parents=True)
-    manifest=ROOT/f"families_{region}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"families_{region}_matches.tsv"
     rows=[]
     if manifest.is_file():
         with manifest.open() as f:
             rows=[tuple(r[k] for k in COLUMNS) for r in csv.DictReader(f,delimiter="\t")]
     def save():
         others=set()
-        for p in ROOT.glob("*_matches.tsv"):
+        for p in (ROOT / "data/matches").glob("*_matches.tsv"):
             if p!=manifest:
                 with p.open() as f:
                     others.update((r["region"],r["module"],int(r["address"],16)) for r in csv.DictReader(f,delimiter="\t"))

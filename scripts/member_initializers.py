@@ -184,7 +184,7 @@ def main():
     region=args.region
     mods={m.name:m for m in modules(region)}
     known={(r["region"],r["module"],int(r["address"],16)) for r in match_rows()}
-    manifest=ROOT/f"member_init_{region}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"member_init_{region}_matches.tsv"
     rows=[]
     if manifest.is_file():
         with manifest.open() as f:

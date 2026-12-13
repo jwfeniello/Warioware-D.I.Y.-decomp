@@ -59,7 +59,7 @@ def attempt(job):
                 if key in claimed:return
                 if ("usa",*key) not in other_claims(""):
                     (ROOT/"src/guided_codegen/usa"/filename).write_text(path.read_text())
-                    with (ROOT/"guided_codegen_usa_matches.tsv").open("a",newline="") as f:
+                    with (ROOT/"data/matches"/"guided_codegen_usa_matches.tsv").open("a",newline="") as f:
                         csv.writer(f,delimiter="\t",lineterminator="\n").writerow(("usa",m.name,sym,hex(a),mode,size,ident))
                     print("matched",m.name,hex(a),size,profile,flush=True)
                 claimed.add(key)

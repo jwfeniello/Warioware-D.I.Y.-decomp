@@ -29,7 +29,7 @@ def main():
            for m in mods.values() for sym,mode,size,a in m.symbols if (reg,m.name,a) not in claimed}
     work=ROOT/"build/cpp-options"/reg;dest=ROOT/"src/cpp_options"/reg
     for d in (work,dest):d.mkdir(parents=True,exist_ok=True)
-    manifest=ROOT/f"cpp_options_{reg}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"cpp_options_{reg}_matches.tsv"
     rows=list(csv.reader(manifest.open(),delimiter="\t"))[1:] if manifest.is_file() else []
     groups=defaultdict(dict)
     for p in (ROOT/"build/virtual-near"/reg).glob("*.json"):

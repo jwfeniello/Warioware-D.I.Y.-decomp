@@ -21,6 +21,7 @@ sys.path.append(str(ROOT / 'port'))
 _argv, sys.argv = sys.argv, sys.argv[:1]
 from modules import modules
 from source_names import link_view
+from src_layout import nonmatching as nonmatching_sources, is_asm
 import importlib.util
 _spec = importlib.util.spec_from_file_location('player_build', ROOT / 'player/build.py')
 player_build = importlib.util.module_from_spec(_spec)
@@ -62,10 +63,10 @@ def gather():
     parts = {m.name: m for m in modules('usa') if m.name not in SKIP_MODULES}
     PARTS.update(parts)
     index = {(r['module'], int(r['address'], 16)): r
-             for r in csv.DictReader(open(ROOT / 'functions.tsv'), delimiter='\t') if r['region'] == 'usa'}
-    sdk = {k: v for k, v in json.loads((ROOT / 'sdk_sources.json').read_text()).items() if '_usa_' in k}
+             for r in csv.DictReader(open(ROOT / 'data/functions.tsv'), delimiter='\t') if r['region'] == 'usa'}
+    sdk = {k: v for k, v in json.loads((ROOT / 'data/sdk_sources.json').read_text()).items() if '_usa_' in k}
     nonmatching = {}
-    for p in (ROOT / 'src/nonmatching/usa').rglob('*_usa_*'):
+    for p in (q for q in nonmatching_sources('usa', '*_usa_*') if q.suffix in ('.c', '.cpp')):
         m = re.search(r'_(main|itcm|ov\d{3})_([0-9a-f]{8})_usa_', p.name)
         if m:
             nonmatching.setdefault((m.group(1), int(m.group(2), 16)), p)
@@ -84,7 +85,7 @@ def gather():
                 m = re.search(rf'({part.name}_{addr:08x}_usa_\w+)\s*\(', link_view(p.read_text(errors='replace')))
                 if m:
                     f.kind, f.impl, f.path = 'function', m.group(1), p
-            if f.kind == 'function' and (f.path.parts[-3:-1] == ('asm', 'usa') or
+            if f.kind == 'function' and (is_asm(f.path) or
                                          re.search(r'\basm\s+\w[\w\s*]*\b' + re.escape(f.impl) + r'\s*\(', link_view(f.path.read_text(errors='replace')))):
                 f.kind = 'asm'
             if f.kind is None:

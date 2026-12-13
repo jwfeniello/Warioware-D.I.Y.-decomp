@@ -263,7 +263,7 @@ def recover(task):
 def main():
     p=argparse.ArgumentParser();p.add_argument("region",choices=("usa","eur"));p.add_argument("--jobs",type=int,default=3)
     p.add_argument("--only",nargs="+");p.add_argument("--flat",action="store_true");p.add_argument("--forms",action="store_true");p.add_argument("--qualifiers",action="store_true");p.add_argument("--toolchains",action="store_true");args=p.parse_args();region=args.region
-    manifest=ROOT/("static_tables_"+("build_" if args.toolchains else "qual_" if args.qualifiers else "forms_" if args.forms else "flat_" if args.flat else "")+region+"_matches.tsv");known=other_claims("");tasks=[]
+    manifest=ROOT/"data/matches"/("static_tables_"+("build_" if args.toolchains else "qual_" if args.qualifiers else "forms_" if args.forms else "flat_" if args.flat else "")+region+"_matches.tsv");known=other_claims("");tasks=[]
     mods={m.name:m for m in modules(region)}
     for file in sorted((ROOT/"build/m2c"/region).glob("*.s")):
         mod=mods[file.stem.split("-")[0]]

@@ -3,18 +3,19 @@
 import csv
 import re
 from modules import modules, ROOT
+from src_layout import find, nonmatching
 
 
 def main():
     sizes = {(m.name, a): size for m in modules("usa") for _, _, size, a in m.symbols}
-    with (ROOT / "functions.tsv").open(encoding="utf-8") as stream:
+    with (ROOT / "data/functions.tsv").open(encoding="utf-8") as stream:
         exact = [
             (row[1], int(row[2], 16))
             for row in csv.reader(stream, delimiter="\t")
             if row and row[0] == "usa"
         ]
     fuzzy = []
-    for path in sorted((ROOT / "src/nonmatching/usa").rglob("*.c*")):
+    for path in nonmatching("usa", "*.c*"):
         match = re.fullmatch(
             r"mw_calls_typed_size_(main|itcm|ov\d+)_(\w{8})_usa_(\w+)_(?:arm|thumb)", path.stem
         )

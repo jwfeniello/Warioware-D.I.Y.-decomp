@@ -19,6 +19,7 @@ from unicorn.arm_const import (
 from modules import ROOT, modules
 from verify import compile_c, address_functions, resolve_at
 from runtime_calls import bind_runtime
+from src_layout import find, nonmatching
 
 BASE = 0x1FF0000
 SCENE = 0x2400000
@@ -391,7 +392,39 @@ def check(source, mods):
     return size
 
 
+SCENE_DRAFTS = (
+    "mw_calls_typed_size_itcm_01ff90e4_usa_ResetMicrogameObjectState_arm.cpp",
+    "mw_calls_typed_size_main_02011a18_usa_AdvanceWidgetMotion_arm.cpp",
+    "mw_calls_typed_size_main_02015bb4_usa_InitCanvasDisplacementField_arm.cpp",
+    "mw_calls_typed_size_main_0201a870_usa_AllocateAlignedBuffers_arm.cpp",
+    "mw_calls_typed_size_main_02028050_usa_InitializeSceneRuntime_arm.cpp",
+    "mw_calls_typed_size_main_020388fc_usa_SizePromptToText_arm.cpp",
+    "mw_calls_typed_size_main_0203ac8c_usa_InitializeNameKeyboardLayout_arm.cpp",
+    "mw_calls_typed_size_main_02045a08_usa_UploadSpriteFrame_arm.cpp",
+    "mw_calls_typed_size_ov002_021e26b0_usa_UnlockFinalMenuEntries_arm.cpp",
+    "mw_calls_typed_size_ov002_021e5b10_usa_InitializeMenuSlotDisplay_arm.cpp",
+    "mw_calls_typed_size_ov005_021e6edc_usa_StartTransferSlotRead_arm.cpp",
+    "mw_calls_typed_size_ov005_021f8634_usa_IncrementTransferCounter_arm.cpp",
+    "mw_calls_typed_size_ov005_021fed60_usa_DisplayTransferEntryNumber_arm.cpp",
+    "mw_calls_typed_size_ov005_02202d18_usa_OpenTransferredItemScene_arm.cpp",
+    "mw_calls_typed_size_ov009_021e01c4_usa_PositionMenuScrollBar_arm.cpp",
+    "mw_calls_typed_size_ov012_021e5d78_usa_AnimateEntryCapacityRefund_arm.cpp",
+    "mw_calls_typed_size_ov016_021e2ffc_usa_OpenRecordSelectionScreen_arm.cpp",
+    "mw_calls_typed_size_ov016_021e3470_usa_OpenScenePaletteScreen_arm.cpp",
+    "mw_calls_typed_size_ov017_021de4e0_usa_ConstructSceneWidgetArrays_arm.cpp",
+    "mw_calls_typed_size_ov017_021edb4c_usa_AnimateGraphicsFrameCreation_arm.cpp",
+    "mw_calls_typed_size_ov017_021fb2b0_usa_SelectAnimationCopyDestination_arm.cpp",
+    "mw_calls_typed_size_ov021_021ebbb4_usa_InitializeAffineSceneIntro_arm.cpp",
+    "mw_calls_typed_size_ov021_021ece94_usa_ConfigureSceneBackgroundBanks_arm.cpp",
+    "mw_calls_typed_size_ov023_021e9844_usa_InitializeStageActorWidgets_arm.cpp",
+    "mw_calls_typed_size_ov023_021ea3b4_usa_InitializeEndingSpriteMotion_arm.cpp",
+    "mw_calls_typed_size_ov025_021ec908_usa_StartSceneSpriteTracks_arm.cpp",
+    "mw_calls_typed_size_ov025_021eeacc_usa_StartScoreDisplayTracks_arm.cpp",
+)
+
+
 if __name__ == "__main__":
     mods = {m.name: m for m in modules("usa")}
-    for p in sorted((ROOT / "src/nonmatching/usa/scene").rglob("*.cpp")):
+    # The drafts that used to sit in src/nonmatching/usa/scene.
+    for p in [find(name) for name in SCENE_DRAFTS]:
         print(p.name, check(p, mods), flush=True)

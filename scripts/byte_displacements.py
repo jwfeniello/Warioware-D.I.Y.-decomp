@@ -70,7 +70,7 @@ def main():
             hit=attempt(ent,parts[key[0]],region)
             if hit:return hit
     output=ROOT/"src/guided_codegen"/region;output.mkdir(parents=True,exist_ok=True)
-    manifest=ROOT/f"guided_codegen_{region}_matches.tsv";matched=0
+    manifest=ROOT/"data/matches"/f"guided_codegen_{region}_matches.tsv";matched=0
     with ThreadPoolExecutor(args.jobs) as pool:
         jobs={pool.submit(work,key):key for key in entries}
         for i,job in enumerate(as_completed(jobs),1):

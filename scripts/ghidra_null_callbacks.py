@@ -153,7 +153,7 @@ def main():
                                 candidates[key].append((row,src,part.data[a-part.base:a-part.base+n]))
     print(len(offsets),"known callback clear sites,",len(candidates),"unmatched functions,",sum(map(len,candidates.values())),"source forms",flush=True)
     stage="ghidra_callback_arguments" if args.calls else "ghidra_callback_null"
-    mf=ROOT/f"{stage}_{reg}_matches.tsv"
+    mf=ROOT/"data/matches"/f"{stage}_{reg}_matches.tsv"
     rows=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.is_file() else []
     dest=ROOT/"src/null_callbacks"/reg;tmp=ROOT/"build"/stage/reg
     for d in (dest,tmp):d.mkdir(parents=True,exist_ok=True)

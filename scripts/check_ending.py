@@ -4,6 +4,7 @@ from struct import pack_into
 from check_scene_routines import SCENE, BASE, arities, execute, check_paths
 from check_microgame_actions import compile_routine
 from modules import ROOT, modules
+from src_layout import find, nonmatching
 
 
 def main():
@@ -12,7 +13,7 @@ def main():
     symbol = "ov023_021ecfd4_usa_UpdateStageFinalScene"
     compiled = compile_routine(symbol, a, "nonmatching")
     text = (
-        ROOT / "src/nonmatching/usa" / ("mw_calls_typed_size_" + symbol + "_arm.cpp")
+        find("mw_calls_typed_size_" + symbol + "_arm.cpp")
     ).read_text()
     calls = arities(text.split(symbol)[0])
     n = next(n for _, _, n, pc in mod.symbols if pc == a)
@@ -62,7 +63,7 @@ def main():
     symbol = "ov023_021ebbac_usa_AnimateEndingCharacterSequence"
     compiled = compile_routine(symbol, a, "nonmatching")
     source = (
-        ROOT / "src/nonmatching/usa" / ("mw_calls_typed_size_" + symbol + "_arm.cpp")
+        find("mw_calls_typed_size_" + symbol + "_arm.cpp")
     )
     calls = arities(source.read_text().split(symbol)[0])
     size = next(n for _, _, n, pc in mod.symbols if pc == a)

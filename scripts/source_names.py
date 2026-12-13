@@ -141,7 +141,7 @@ def candidates(paths, module):
         return [Path(p) for p in paths]
     out = []
     for p in sorted((ROOT / "src").rglob("*")):
-        if p.suffix not in (".c", ".cpp") or "_usa_" not in p.name or p.parts[-3:-1] == ("asm", "usa"):
+        if p.suffix not in (".c", ".cpp") or "_usa_" not in p.name or p.name.startswith("mw_calls_asm_"):
             continue
         if module and f"_{module}_" not in p.name:
             continue

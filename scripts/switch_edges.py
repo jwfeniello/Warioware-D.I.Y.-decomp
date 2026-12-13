@@ -75,7 +75,7 @@ def main():
             if result and ("usa",*key) not in other_claims(""):
                 (ident,text,filename),e=result;mod,a=key;sym=next(t for t,_,_,v in parts[mod].symbols if v==a)
                 (dest/filename).write_text(text)
-                manifest=ROOT/"switch_edges_usa_matches.tsv";new=not manifest.exists()
+                manifest=ROOT/"data/matches"/"switch_edges_usa_matches.tsv";new=not manifest.exists()
                 with manifest.open("a",newline="") as stream:
                     w=csv.writer(stream,delimiter="\t",lineterminator="\n")
                     if new:w.writerow(COLUMNS)

@@ -107,7 +107,7 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument("region");ap.add_argument("--jobs",type=int,default=3)
     ap.add_argument("--only",nargs="+",help="compile listings for the selected modules")
     args=ap.parse_args();reg=args.region;claimed=other_claims("")
-    mf=ROOT/f"angr_{reg}_matches.tsv"
+    mf=ROOT/"data/matches"/f"angr_{reg}_matches.tsv"
     rows=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.is_file() else []
     ms={m.name:m for m in modules(reg)};tasks=[]
     common={a:mode for k in ("main","itcm","dtcm") for _,mode,_,a in ms[k].symbols}

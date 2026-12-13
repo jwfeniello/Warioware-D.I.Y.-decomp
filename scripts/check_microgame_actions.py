@@ -11,24 +11,18 @@ from verify import compile_c, address_functions, resolve_at
 from runtime_calls import bind_runtime
 from modules import ROOT
 from modules import modules
+from src_layout import find, nonmatching
 
 SYMBOL = "itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions"
 a = 0x01FFB8AC
 
 
 def compile_routine(symbol, address, directory):
-    source = (
-        ROOT
-        / "src"
-        / directory
-        / "usa"
-        / ("mw_calls_typed_size_" + symbol + "_arm.cpp")
-    )
-    if not source.exists():
-        # Routines later tuned to the exact retail bytes move to src/exact.
-        exact = ROOT / "src/exact/usa" / ("mw_calls_typed_size_exact_" + symbol + "_arm.cpp")
-        if exact.exists():
-            source = exact
+    # `directory` named the old src/<method> folder; sources are now found by
+    # name (scripts/src_layout.py). Routines later tuned to the exact retail
+    # bytes carry an "exact" name.
+    source = find("mw_calls_typed_size_" + symbol + "_arm.cpp") or find(
+        "mw_calls_typed_size_exact_" + symbol + "_arm.cpp")
     with TemporaryDirectory() as folder:
         obj = compile_c(source, "arm", Path(folder) / "dispatcher.o", True)
         return resolve_at(bind_runtime(symbol, address_functions(obj)[symbol]), address)

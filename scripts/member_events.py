@@ -92,7 +92,7 @@ def main(extended):
                 if resolve_at(obj,addr)!=want:
                     continue
                 destination.write_text(source)
-                with (ROOT/"member_events_usa_matches.tsv").open("w",newline="") as f:
+                with (ROOT/"data/matches"/"member_events_usa_matches.tsv").open("w",newline="") as f:
                     w=csv.writer(f,delimiter="\t");w.writerow(COLUMNS);w.writerow((region,module.name,symbol,hex(addr),mode,size,ident))
                 print("Exact match",symbol,size,flush=True)
                 return

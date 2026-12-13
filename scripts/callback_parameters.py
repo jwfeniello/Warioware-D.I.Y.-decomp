@@ -116,7 +116,7 @@ def main():
                     seen[key].add(source)
                     tasks[key].append((finalrow,source,wanted))
     print(len(tasks),"functions with typed member-pointer arguments,",sum(map(len,tasks.values())),"source forms",flush=True)
-    mf=ROOT/f"native_callback_parameters_{reg}_matches.tsv"
+    mf=ROOT/"data/matches"/f"native_callback_parameters_{reg}_matches.tsv"
     rows=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.is_file() else []
     tmp=ROOT/"build/callback-parameters"/reg;dest=ROOT/"src/null_callbacks"/reg
     for d in (tmp,dest):d.mkdir(parents=True,exist_ok=True)

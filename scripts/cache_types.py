@@ -284,7 +284,7 @@ def main():
             hit=seek(ent,want,refs[mod],region,args.trials,args.aligned)
             if hit:return hit
     dest=ROOT/"src/cache_types"/region;dest.mkdir(parents=True,exist_ok=True)
-    manifest=ROOT/f"cache_types_{region}_matches.tsv";matched=0
+    manifest=ROOT/"data/matches"/f"cache_types_{region}_matches.tsv";matched=0
     with ThreadPoolExecutor(args.jobs) as pool:
         jobs={pool.submit(worker,key):key for key in keys}
         for i,future in enumerate(as_completed(jobs),1):

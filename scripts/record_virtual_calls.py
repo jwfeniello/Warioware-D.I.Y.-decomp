@@ -100,7 +100,7 @@ def run(seeds):
             if key not in other_claims(""):
                 (ROOT/"src/guided_codegen/usa"/path.name).write_text(built[1])
                 sym=next(s[0] for s in m.symbols if s[3]==a)
-                with (ROOT/"guided_codegen_usa_matches.tsv").open("a",newline="") as f:
+                with (ROOT/"data/matches"/"guided_codegen_usa_matches.tsv").open("a",newline="") as f:
                     csv.writer(f,delimiter="\t",lineterminator="\n").writerow(("usa",mod,sym,hex(a),"arm",len(raw),name))
                 print("match",mod,hex(a),len(raw),flush=True)
             known.add(key);break

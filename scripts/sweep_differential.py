@@ -19,9 +19,9 @@ from multiprocessing import Pool
 from pathlib import Path
 from modules import ROOT, modules
 import differential
+from src_layout import destination, nonmatching
 
-OUT = ROOT / "src/nonmatching/usa/differential"
-MANIFEST = ROOT / "differential_usa.tsv"
+MANIFEST = ROOT / "data/differential_usa.tsv"
 FIELDS = ["module", "address", "size", "source", "cases", "pass", "partial", "skip", "coverage", "fill", "snapshot"]
 SCREEN = 10
 CASES = 80
@@ -30,11 +30,11 @@ MIN_COVERAGE = 0.6
 
 def counted():
     keys = set()
-    with (ROOT / "functions.tsv").open(encoding="utf-8") as stream:
+    with (ROOT / "data/functions.tsv").open(encoding="utf-8") as stream:
         for row in csv.reader(stream, delimiter="\t"):
             if row and row[0] == "usa":
                 keys.add((row[1], int(row[2], 16)))
-    for path in (ROOT / "src/nonmatching/usa").rglob("*"):
+    for path in nonmatching("usa"):
         match = re.fullmatch(
             r"mw_calls_typed_size_(main|itcm|ov\d+)_(\w{8})_usa_\w+_(?:arm|thumb)", path.stem
         )
@@ -58,7 +58,7 @@ def candidates():
     pattern = re.compile(r"(main|itcm|ov\d{3})_([0-9a-f]{8})_usa")
     for top in ("src", "build"):
         for folder, _, files in os.walk(ROOT / top):
-            if {"nonmatching", "asm_transcriptions", "handwork", "asm"} & set(Path(folder).parts):
+            if {"nonmatching", "_nonmatching", "_older", "asm_transcriptions", "handwork", "asm"} & set(Path(folder).parts):
                 continue
             for name in files:
                 if not name.endswith((".c", ".cpp")):
@@ -109,13 +109,15 @@ def test_function(job):
             if full["coverage"] < MIN_COVERAGE:
                 log.append((path.name, f"coverage {full['coverage']:.2f}"))
                 continue
-            OUT.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(staged, OUT / name)
+            # Passing drafts go to their area's _nonmatching folder.
+            out = destination(Path("src/usa/nonmatching") / name)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(staged, out)
             return {
                 "module": module,
                 "address": f"0x{address:08x}",
                 "size": size,
-                "source": f"src/nonmatching/usa/differential/{name}",
+                "source": out.relative_to(ROOT).as_posix(),
                 "cases": CASES,
                 "pass": full["pass"],
                 "partial": full["partial"],

@@ -53,7 +53,7 @@ def run():
                 out=ROOT/"src"/"source_corrections"/region
                 out.mkdir(exist_ok=True,parents=True)
                 (out/path.name).write_text(head+"\n"+body+"\n")
-                manifest=ROOT/f"source_corrections_{region}_matches.tsv"
+                manifest=ROOT/"data/matches"/f"source_corrections_{region}_matches.tsv"
                 new=not manifest.exists()
                 with manifest.open("a",newline="") as f:
                     wr=csv.writer(f,delimiter="\t",lineterminator="\n")

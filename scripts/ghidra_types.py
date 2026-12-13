@@ -30,7 +30,7 @@ def verified_signatures(region):
     protos={}
     cache=ROOT/"build/sdk-debug-signatures.json"
     compiled=json.loads(cache.read_text()) if cache.is_file() else {}
-    with (ROOT/"functions.tsv").open() as f:
+    with (ROOT/"data/functions.tsv").open() as f:
         for row in csv.DictReader(f,delimiter="\t"):
             if row["region"]!=region:continue
             file,anchor=row["source"].split("#");path=ROOT/file;sym=row["symbol"]

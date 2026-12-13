@@ -78,7 +78,7 @@ def recover(item):
 
 def main():
     known=set()
-    for f in ROOT.glob("*_matches.tsv"):
+    for f in (ROOT / "data/matches").glob("*_matches.tsv"):
         with f.open() as stream:
             for row in csv.DictReader(stream,delimiter="\t"):
                 if row["region"]=="usa":known.add((row["module"],int(row["address"],16)))

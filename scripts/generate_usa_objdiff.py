@@ -61,7 +61,7 @@ def main():
     (plain,reloc), records = verify(False, regions=["usa"])
     write_index(records)
     assert sha((ROOT/"orig/usa/game.nds").read_bytes()) == HASHES["usa"]
-    index = checkout/"functions.tsv"
+    index = checkout/"data/functions.tsv"
     with index.open(newline="", encoding="utf8") as stream:
         rows = {(r["module"],int(r["address"],16)):r for r in csv.DictReader(stream,delimiter="\t") if r["region"]=="usa"}
     groups = defaultdict(list)

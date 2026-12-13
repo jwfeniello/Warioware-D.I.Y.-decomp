@@ -11,6 +11,7 @@ import re
 from concurrent.futures import ProcessPoolExecutor
 from modules import ROOT, modules
 import differential
+from src_layout import find, nonmatching
 
 
 def score(row):
@@ -36,8 +37,8 @@ def score(row):
 
 
 def main():
-    rows = list(csv.DictReader((ROOT / "differential_usa.tsv").open(encoding="utf-8"), delimiter="\t"))
-    for path in sorted((ROOT / "src/nonmatching/usa").glob("*.c*")):
+    rows = list(csv.DictReader((ROOT / "data/differential_usa.tsv").open(encoding="utf-8"), delimiter="\t"))
+    for path in nonmatching("usa", "*.c*"):
         match = re.fullmatch(r"mw_calls_typed_size_(main|itcm|ov\d+)_([0-9a-f]{8})_usa_\w+_(arm|thumb)", path.stem)
         if match:
             sizes = {(m.name, a): s for m in modules("usa") for _, _, s, a in m.symbols}

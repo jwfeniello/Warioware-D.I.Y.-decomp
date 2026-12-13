@@ -8,9 +8,9 @@ from sdk_matches import references
 from verify import address_functions,compile_c,resolve_at
 
 def main():
-    manifest=ROOT/"virtual_thunk_matches.tsv"
+    manifest=ROOT/"data/matches"/"virtual_thunk_matches.tsv"
     known=set()
-    for p in ROOT.glob("*_matches.tsv"):
+    for p in (ROOT / "data/matches").glob("*_matches.tsv"):
         if p!=manifest:
             for r in csv.DictReader(p.open(),delimiter="\t"):
                 known.add((r["region"],r["module"],int(r["address"],16)))

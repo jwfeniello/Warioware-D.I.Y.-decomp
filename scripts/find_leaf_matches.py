@@ -151,7 +151,7 @@ def main():
     for mode, bodies in defs.items():
         path = ROOT / "src" / ("leaf_" + mode + ".c")
         path.write_text(HEADER + "\n\n".join(b.replace("NAME", n) for b,n in bodies.items() if n in accepted) + "\n")
-    with (ROOT / "leaf_matches.tsv").open("w", newline="") as f:
+    with (ROOT / "data/matches" / "leaf_matches.tsv").open("w", newline="") as f:
         out = csv.writer(f, delimiter="\t")
         out.writerow(("region","module","symbol","address","mode","size","implementation"))
         out.writerows(rows)

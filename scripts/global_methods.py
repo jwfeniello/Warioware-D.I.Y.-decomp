@@ -173,7 +173,7 @@ def main():
     if args.indexed:args.fields="indexed"
     wanted={f"{int(v,16):08x}" for v in args.call} if args.call else None
     reg=args.region;tag=("indexed_methods" if args.indexed else "subobject_methods" if args.members else "field_methods" if args.fields else "global_methods")+("_result" if args.returning else "")+("_raw" if args.raw else "")
-    mf=ROOT/f"{tag}_{reg}_matches.tsv";k=other_claims("")
+    mf=ROOT/"data/matches"/f"{tag}_{reg}_matches.tsv";k=other_claims("")
     rows=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.is_file() else []
     for path in ("build/global-methods","src/global_methods"):(ROOT/path/reg).mkdir(parents=True,exist_ok=True)
     groups=defaultdict(dict);parts={m.name:m for m in modules(reg)}

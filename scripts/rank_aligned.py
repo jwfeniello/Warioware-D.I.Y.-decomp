@@ -14,6 +14,7 @@ from modules import ROOT, modules
 import differential
 from promote_exact import exact_bytes
 from diff_exact import disassemble
+from src_layout import find, nonmatching
 
 
 def score(path):
@@ -40,7 +41,7 @@ def score(path):
 
 
 def main():
-    paths = sorted((ROOT / "src/nonmatching/usa").rglob("*.c*"))
+    paths = nonmatching("usa", "*.c*")
     paths = [p for p in paths if "setups" not in p.parts and p.suffix in (".c", ".cpp")]
     with ProcessPoolExecutor(3) as pool:
         rows = [r for r in pool.map(score, paths) if r]

@@ -160,7 +160,7 @@ def main():
     ap.add_argument("--jobs",type=int,default=4)
     args=ap.parse_args();reg=args.region
     parts={m.name:m for m in modules(reg)}
-    manifest=ROOT/f"native_null_{reg}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"native_null_{reg}_matches.tsv"
     rows=list(csv.reader(manifest.open(),delimiter="\t"))[1:] if manifest.is_file() else []
     styles=("m2c-stackargs","m2c-callsite","m2c","m2c-context","m2c-records","m2c-records-members","m2c-verified","m2c-arity-frames")
     candidates=sources(reg,parts,other_claims(""),styles)

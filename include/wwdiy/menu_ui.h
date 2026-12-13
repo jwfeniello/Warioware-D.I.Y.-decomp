@@ -907,7 +907,7 @@ MENU_UI_FIELD(CreationCase, onScroll, 0x2B4);
 #define MESSAGE_NEWLINE 10
 
 /* The decoded tag (0x28 bytes; MessageCommand in
- * src/guided_codegen/usa/message_command.h). */
+ * generated/message_command.h). */
 typedef struct MenuMessageCommand {
     unsigned short kind;           /* MESSAGE_NO_COMMAND when no tag was read */
     unsigned char pad2[2];

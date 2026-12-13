@@ -56,7 +56,7 @@ def main(max_bytes=int(sys.argv[1]) if len(sys.argv) > 1 else 47):
     only = set(sys.argv[3].split(',')) if len(sys.argv) > 3 and sys.argv[3] != '-' else None
     include_named = len(sys.argv) > 4 and sys.argv[4] == 'all'
     if include_named: MAX_LINES = 400
-    rows = list(csv.DictReader(open(ROOT / 'functions.tsv'), delimiter='\t'))
+    rows = list(csv.DictReader(open(ROOT / 'data/functions.tsv'), delimiter='\t'))
     usa = [r for r in rows if r['region'] == 'usa']
     parts = list(modules('usa'))
     names = {}

@@ -133,7 +133,7 @@ def main():
     p.add_argument("--jobs",type=int,default=4)
     args=p.parse_args()
     region=args.region
-    manifest=ROOT/f"composed_{region}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"composed_{region}_matches.tsv"
     known={(r["region"],r["module"],int(r["address"],16)) for r in match_rows()}
     parts={m.name:m for m in modules(region)}
     origin=ROOT/"build/refine"/region
@@ -165,7 +165,7 @@ def main():
             rows=[tuple(r[k] for k in COLUMNS) for r in csv.DictReader(f,delimiter="\t")]
     def save():
         others=set()
-        for file in ROOT.glob("*_matches.tsv"):
+        for file in (ROOT / "data/matches").glob("*_matches.tsv"):
             if file!=manifest:
                 with file.open() as f:
                     others.update((r["region"],r["module"],int(r["address"],16)) for r in csv.DictReader(f,delimiter="\t"))

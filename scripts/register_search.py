@@ -67,7 +67,7 @@ def attempt(task):
                     with lock:
                         if ("usa",mod,addr) not in other_claims(""):
                             (ROOT/"src/guided_codegen/usa"/path.name).write_text(path.read_text())
-                            with (ROOT/"guided_codegen_usa_matches.tsv").open("a",newline="") as fp:
+                            with (ROOT/"data/matches"/"guided_codegen_usa_matches.tsv").open("a",newline="") as fp:
                                 csv.writer(fp,delimiter="\t",lineterminator="\n").writerow(("usa",mod,sym,hex(addr),mode,size,ident))
                             print("match",mod,hex(addr),size,flush=True)
                     return

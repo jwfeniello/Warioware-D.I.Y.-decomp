@@ -18,7 +18,7 @@ def named_targets(region):
     claimed={(r["module"],int(r["address"],16)) for r in match_rows() if r["region"]==region}
     out=defaultdict(set)
     for tag in ("sdk","gamespy"):
-        p=ROOT/(tag+"_sources.json")
+        p=ROOT/"data"/(tag+"_sources.json")
         if not p.exists():continue
         for k,v in json.loads(p.read_text()).items():
             if "_"+region+"_" not in k:continue

@@ -102,7 +102,7 @@ def definitions_in_text(source):
 
 def other_claims(exclude="sdk_matches.tsv"):
     known=set()
-    for p in ROOT.glob("*_matches.tsv"):
+    for p in (ROOT / "data/matches").glob("*_matches.tsv"):
         if p.name==exclude:
             continue
         with p.open() as f:
@@ -125,7 +125,7 @@ def named_callees():
     bounds={region:{(m.name,a) for m in modules(region) for _,_,_,a in m.symbols}
             for region in ("usa","eur")}
     for tag in ("sdk","gamespy"):
-        path=ROOT/f"{tag}_sources.json"
+        path=ROOT/"data"/f"{tag}_sources.json"
         if not path.exists():
             continue
         for ident,record in json.loads(path.read_text()).items():
@@ -195,10 +195,10 @@ def identical_aliases(matches):
 
 def discover(library=None,profile=None,provider=None,refresh=False,includes=False):
     tag=library.lower() if library else "sdk"
-    manifest=ROOT/f"{tag}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"{tag}_matches.tsv"
     known,targets=target_sets(manifest.name)
     named_functions=named_callees()
-    catalog_path=ROOT/f"{tag}_sources.json"
+    catalog_path=ROOT/"data"/f"{tag}_sources.json"
     previous=json.loads(catalog_path.read_text()) if catalog_path.exists() else {}
     modules_by_key={(region,m.name):m for region in ("usa","eur") for m in modules(region)} if refresh else {}
     candidates=defaultdict(list)
@@ -308,11 +308,11 @@ def discover(library=None,profile=None,provider=None,refresh=False,includes=Fals
         print(region,len(sub),"unique C library functions",sum(r[5] for r in sub),"bytes")
 
 def compile_matched():
-    path=ROOT/"sdk_sources.json"
+    path=ROOT/"data/sdk_sources.json"
     if not path.exists():
         return {}
     records=json.loads(path.read_text())
-    extra=ROOT/"gamespy_sources.json"
+    extra=ROOT/"data/gamespy_sources.json"
     if extra.is_file():
         records.update(json.loads(extra.read_text()))
     prepare()

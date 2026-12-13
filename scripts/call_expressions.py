@@ -126,7 +126,7 @@ def recover(task):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("region");p.add_argument("--jobs",type=int,default=3);p.add_argument("--threshold",type=float,default=.26);p.add_argument("--limit",type=int,default=96);args=p.parse_args()
-    reg=args.region;manifest=ROOT/f"call_expressions_{reg}_matches.tsv";known=other_claims("")
+    reg=args.region;manifest=ROOT/"data/matches"/f"call_expressions_{reg}_matches.tsv";known=other_claims("")
     rows=list(csv.reader(manifest.open(),delimiter="\t"))[1:] if manifest.is_file() else []
     parts={m.name:m for m in modules(reg)};groups=defaultdict(dict)
     for f in (ROOT/"build/refine"/reg).glob("m2c*/*.json"):

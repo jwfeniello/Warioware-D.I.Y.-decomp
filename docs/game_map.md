@@ -19,14 +19,16 @@ Corrections are welcome.
 
 ## Names in the source
 
-Each function's current source is the file named in the `source` column of
-`functions.tsv`; the ROM build and the port use only those. Superseded
-versions are kept in `src/_older/`, which no build reads. A few files under
-`src/sweep/` hold several functions, and some of those functions were later
-matched in another file; each such copy is marked with a comment starting
-`/* Older version, not used by the build` that names the current file.
-`src/nonmatching/` holds drafts of functions that are not matched yet; the
-port compiles them, but they do not produce the retail code.
+Sources are grouped by game area: `src/usa/<area>/` (see
+[src/README.md](../src/README.md)). Each function's current source is the
+file named in the `source` column of [data/functions.tsv](../data/functions.tsv);
+the ROM build and the port use only those. Superseded versions are kept in
+`src/_older/`, which no build reads. A few multi-function `sweep` files hold
+functions that were later matched in another file; each such copy is marked
+with a comment starting `/* Older version, not used by the build` that names
+the current file. Each area's `_nonmatching/` folder holds drafts of
+functions that are not matched yet; the port compiles them, but they do not
+produce the retail code.
 
 The C and C++ files use the names from the symbol files. Each file starts
 with a block that maps every readable name to the link name the build uses:
@@ -75,7 +77,7 @@ matched function still compiles to the same code:
 Some expressions have to stay in an unusual shape because the compiler
 produces different instructions for the obvious form. Keep those and say so in
 a comment, as in
-[RemoveDuplicateDrumNotes](../src/exact/usa/mw_calls_typed_size_exact_ov018_021eb550_usa_RemoveDuplicateDrumNotes_arm.cpp).
+[RemoveDuplicateDrumNotes](../src/usa/ov018_music_editor/mw_calls_typed_size_exact_ov018_021eb550_usa_RemoveDuplicateDrumNotes_arm.cpp).
 
 `scripts/trim_prelude.py` removed the declarations each generated file did not
 use (types, macros and prototypes shared by every generated file), checking

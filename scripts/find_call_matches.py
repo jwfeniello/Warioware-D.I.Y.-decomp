@@ -19,7 +19,7 @@ def main():
     extended = "--extended" in sys.argv or size_opt
     known = set()
     for file in ["leaf_matches.tsv","structured_matches.tsv"] + (["call_matches.tsv"] if extended else []) + (["extended_matches.tsv"] if size_opt else []):
-        with (ROOT/file).open() as f:
+        with (ROOT/"data/matches"/file).open() as f:
             known.update((r["region"],r["module"],int(r["address"],16)) for r in csv.DictReader(f,delimiter="\t"))
     defs,targets = {},defaultdict(list)
     for region in ("usa","eur"):
@@ -81,7 +81,7 @@ def main():
                     rows.append((region,module,sym,hex(addr),"arm",len(expected),impl))
         print(i,"batch done",len(rows),"exact matches",flush=True)
     out.write_text(declarations(defs[n] for n in accepted)+"\n\n".join(defs[n].replace("NAME",impl) for n,impl in accepted.items())+"\n")
-    with (ROOT/("size_matches.tsv" if size_opt else "extended_matches.tsv" if extended else "call_matches.tsv")).open("w",newline="") as f:
+    with (ROOT/"data/matches"/("size_matches.tsv" if size_opt else "extended_matches.tsv" if extended else "call_matches.tsv")).open("w",newline="") as f:
         w=csv.writer(f,delimiter="\t")
         w.writerow(("region","module","symbol","address","mode","size","implementation"))
         w.writerows(rows)

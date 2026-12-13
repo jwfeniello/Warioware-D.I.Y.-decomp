@@ -17,6 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from modules import ROOT, modules
 from verify import rom_offsets
 import differential
+from src_layout import find, nonmatching
 
 
 def main():
@@ -25,7 +26,7 @@ def main():
     offsets = rom_offsets(rom, parts)
     sizes = {(m.name, a): s for m in parts.values() for _, _, s, a in m.symbols}
     jobs = {}
-    for path in sorted((ROOT / "src/nonmatching/usa").rglob("*.c*")):
+    for path in nonmatching("usa", "*.c*"):
         match = re.fullmatch(r"mw_calls_typed_size_(main|itcm|ov\d+)_([0-9a-f]{8})_usa_\w+_(arm|thumb)", path.stem)
         if match:
             jobs.setdefault((match[1], int(match[2], 16)), (path, match[3]))

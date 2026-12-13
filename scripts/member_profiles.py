@@ -14,7 +14,7 @@ def main(region,jobs):
     work.mkdir(parents=True,exist_ok=True)
     out=ROOT/"src/member_initializers"/region
     out.mkdir(parents=True,exist_ok=True)
-    manifest=ROOT/f"member_profiles_{region}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"member_profiles_{region}_matches.tsv"
     mods={m.name:m for m in modules(region)}
     claimed={(r["region"],r["module"],int(r["address"],16)) for r in match_rows()}
     groups=defaultdict(list)

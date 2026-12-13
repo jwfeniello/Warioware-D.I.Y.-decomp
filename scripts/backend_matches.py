@@ -21,7 +21,7 @@ def main():
     kind="compiler_levels" if args.levels else "compiler_versions" if args.versions else "backend"
     profiles={marker:[] for marker in ("sp1p5","dsi12","cw12")} if args.versions else BACKEND_PROFILES
     if args.levels:profiles={marker:[] for marker in ("o2p","o3p","o2s","o1p")}
-    manifest=ROOT/f"{kind}_{reg}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"{kind}_{reg}_matches.tsv"
     dest=ROOT/"src/backend"/reg;work=ROOT/"build/backend"/reg
     for folder in (dest,work):folder.mkdir(parents=True,exist_ok=True)
     claimed={(r["module"],int(r["address"],16)) for r in match_rows() if r["region"]==reg}

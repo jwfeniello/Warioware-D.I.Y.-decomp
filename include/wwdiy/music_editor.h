@@ -24,7 +24,7 @@
 /* A member-function callback as stored in widgets: 8 bytes, copied whole
  * from tables such as the empty callback at 020bfc00. word[0] is the
  * function address, word[1] the encoded `this` adjustment (the layout of
- * MemberCallbackRecord in src/guided_codegen/usa/member_callback.h). The
+ * MemberCallbackRecord in generated/member_callback.h). The
  * note editor's handlers are copied from the table at 02207820 (the
  * arrangement scene's from 0220a244) with 112 (0x70) subtracted from
  * word[1]; the C++ sources get the same value with static_cast from a

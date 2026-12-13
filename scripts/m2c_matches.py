@@ -227,9 +227,9 @@ def main():
     region=args.region
     directory=ROOT/"build"/("m2c-register" if args.registers else "m2c-context" if args.context else "m2c")/region
     variant=directory.parent.name.replace("-","_")
-    out=ROOT/f"{variant}_{region}_matches.tsv"
+    out=ROOT/"data/matches"/f"{variant}_{region}_matches.tsv"
     known=set()
-    for path in ROOT.glob("*_matches.tsv"):
+    for path in (ROOT / "data/matches").glob("*_matches.tsv"):
         if path==out:
             continue
         with path.open() as f:

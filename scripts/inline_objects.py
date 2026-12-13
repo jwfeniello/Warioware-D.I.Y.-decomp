@@ -74,7 +74,7 @@ def recover(task):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument("region");parser.add_argument("--jobs",type=int,default=2);parser.add_argument("--min-size",type=int,default=512);args=parser.parse_args()
     region=args.region;known=other_claims("");parts={p.name:p for p in modules(region)}
-    mf=ROOT/f"inline_objects_{region}_matches.tsv";existing=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.is_file() else []
+    mf=ROOT/"data/matches"/f"inline_objects_{region}_matches.tsv";existing=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.is_file() else []
     options=defaultdict(dict)
     for path in (ROOT/"build/refine"/region).glob("m2c*/*.json"):
         doc=json.loads(path.read_text())

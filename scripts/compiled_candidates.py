@@ -104,7 +104,7 @@ def publish(file, obj, source_name, row, wanted, opts, refmap, written):
         if not fresh or resolve_at(bind_runtime(ident,fresh),addr)!=wanted:continue
         if key in other_claims(""):return False
         (out/trial.name).write_text(updated)
-        manifest=ROOT/f"compiled_candidates_{region}_matches.tsv";new=not manifest.exists()
+        manifest=ROOT/"data/matches"/f"compiled_candidates_{region}_matches.tsv";new=not manifest.exists()
         with manifest.open("a",newline="") as stream:
             w=csv.writer(stream,delimiter="\t",lineterminator="\n")
             if new:w.writerow(COLUMNS)

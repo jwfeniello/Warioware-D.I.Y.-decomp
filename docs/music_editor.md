@@ -497,4 +497,4 @@ files). The main ones:
   by `altScale`, `widgets21FC` / `widgets2724` and the four callbacks.
 - `BuildGeneratorMelodicPhrase`, `BuildSoundPatternBeatMasks`, the note
   editor's frame update (`021e14a4`) and several drag handlers are not
-  matched yet; their sources in `src/nonmatching` include these headers.
+  matched yet; their sources in `src/usa/ov018_music_editor/_nonmatching` include these headers.

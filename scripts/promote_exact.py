@@ -19,11 +19,12 @@ from modules import ROOT, modules
 from verify import compile_c, address_functions, resolve_at, module_memory
 from runtime_calls import bind_runtime
 import differential
+from src_layout import find, nonmatching
 
 FIELDS = ["region", "module", "symbol", "address", "mode", "size", "implementation"]
 EXACT = ROOT / "src/exact/usa"
-MANIFEST = ROOT / "exact_usa_matches.tsv"
-FUZZY = ROOT / "differential_usa.tsv"
+MANIFEST = ROOT / "data/matches" / "exact_usa_matches.tsv"
+FUZZY = ROOT / "data/differential_usa.tsv"
 
 
 def exact_bytes(path, module, address, mode):
@@ -77,7 +78,7 @@ def main():
                 continue
             kept.append(row)
         fuzzy = kept
-        for other in (ROOT / "src/nonmatching/usa").rglob(f"mw_calls_typed_size_{module}_{address:08x}_usa_*"):
+        for other in nonmatching("usa", f"mw_calls_typed_size_{module}_{address:08x}_usa_*"):
             other.unlink()
         print("exact:", destination.relative_to(ROOT).as_posix(), relative or "")
     with MANIFEST.open("w", newline="", encoding="utf-8") as stream:

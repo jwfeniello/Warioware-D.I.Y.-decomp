@@ -8,7 +8,7 @@ from sdk_matches import bind, references, COLUMNS
 from verify import compile_catalog, resolve_at
 
 def aliases(plain,relocated):
-    path=ROOT/"transfer_sources.json"
+    path=ROOT/"data/transfer_sources.json"
     result={}
     if path.exists():
         for name,info in json.loads(path.read_text()).items():
@@ -20,7 +20,7 @@ def aliases(plain,relocated):
 
 def canonical_records():
     rows=[]
-    for path in ROOT.glob("*_matches.tsv"):
+    for path in (ROOT / "data/matches").glob("*_matches.tsv"):
         if path.name=="transfer_matches.tsv":
             continue
         with path.open() as f:
@@ -75,10 +75,10 @@ def discover(catalog=None,records=None):
     claimed={(r["region"],r["module"],int(r["address"],16)) for r in canonical_records()}
     rows=[r for r in rows if (r[0],r[1],int(r[3],16)) not in claimed]
     sources={r[-1]:sources[r[-1]] for r in rows}
-    catalog=ROOT/"transfer_sources.json"
+    catalog=ROOT/"data/transfer_sources.json"
     catalog.with_suffix(".tmp").write_text(json.dumps(sources,indent=2)+"\n")
     catalog.with_suffix(".tmp").replace(catalog)
-    manifest=ROOT/"transfer_matches.tsv"
+    manifest=ROOT/"data/matches"/"transfer_matches.tsv"
     with manifest.with_suffix(".tmp").open("w",newline="") as f:
         w=csv.writer(f,delimiter="\t")
         w.writerow(COLUMNS)

@@ -48,7 +48,7 @@ def main():
     entries.sort(key=lambda e:-e["size"])
     dest=ROOT/"src/aligned_compilers/usa"
     dest.mkdir(parents=True,exist_ok=True)
-    manifest=ROOT/"aligned_compilers_usa_matches.tsv"
+    manifest=ROOT/"data/matches"/"aligned_compilers_usa_matches.tsv"
     with ThreadPoolExecutor(3) as pool:
         for index, result in enumerate(pool.map(lambda e:compare(e,parts[e["mod"]]), entries),1):
             if result:

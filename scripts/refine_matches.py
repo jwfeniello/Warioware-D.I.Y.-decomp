@@ -172,7 +172,7 @@ def main():
     p.add_argument("--size",action="store_true")
     args=p.parse_args()
     region=args.region
-    manifest=ROOT/f"refined_{region}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"refined_{region}_matches.tsv"
     known={(r["region"],r["module"],int(r["address"],16)) for r in match_rows()}
     parts={m.name:m for m in modules(region)}
     syms={a:mode for key in ("main","itcm","dtcm") for _,mode,_,a in parts[key].symbols}
@@ -224,7 +224,7 @@ def main():
             if i%100==0 or i==len(tasks):
                 print(i,"/",len(tasks),"matched",len(rows)-old,"new bytes",sum(int(r[5]) for r in rows[old:]),flush=True)
     others=set()
-    for file in ROOT.glob("*_matches.tsv"):
+    for file in (ROOT / "data/matches").glob("*_matches.tsv"):
         if file!=manifest:
             with file.open() as f:
                 others.update((r["region"],r["module"],int(r["address"],16)) for r in csv.DictReader(f,delimiter="\t"))

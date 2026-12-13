@@ -1535,7 +1535,7 @@ Shapes that recur in these files; each is commented where it occurs.
   tests written with masks compile differently. Functions that m2c gave a
   return value (the stored flag byte left in `r0`) compile the same as
   void functions.
-- **Old headers removed.** `src/guided_codegen/usa/channel_entries.h` and
+- **Old headers removed.** `generated/channel_entries.h` and
   `pending_records.h` are gone; all Mp sources use multiplayer.h.
   `widget_children.h` is still used by 0x0200fef8 and ov005 0x0220374c.
 - **Scripted writes.** Write files with LF endings (Python on Windows:

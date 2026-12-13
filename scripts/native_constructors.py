@@ -91,7 +91,7 @@ def main():
             if not old or s["score"]<old[0]["score"]:candidates[key][canonical]=(s,d["structs"])
     work=ROOT/"build/native-constructors"/reg;dest=ROOT/"src/native_constructors"/reg
     for p in (work,dest):p.mkdir(exist_ok=True,parents=True)
-    mf=ROOT/f"native_constructors_{reg}_matches.tsv";rows=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.is_file() else []
+    mf=ROOT/"data/matches"/f"native_constructors_{reg}_matches.tsv";rows=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.is_file() else []
     print(len(candidates),"candidate constructors and destructors",flush=True)
     def recover(item):
         (mod,a,kind),opts=item;label=f"{mod}_{a:08x}_{reg}_scene";seen=set()

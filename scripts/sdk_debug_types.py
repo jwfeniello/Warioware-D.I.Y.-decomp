@@ -58,7 +58,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument("--jobs",type=int,default=3);args=parser.parse_args()
     units=defaultdict(set)
     for index in ("sdk_sources.json","gamespy_sources.json"):
-        for record in json.loads((ROOT/index).read_text()).values():
+        for record in json.loads((ROOT/"data"/index).read_text()).values():
             units[record["source"],record["mode"],record["version"]].add(record["function"])
     ordering=sorted(units,key=lambda k:(0 if "os_tick.c" in k[0] else 1,-len(units[k])))
     dest=ROOT/"build/sdk-debug-signatures.json";catalog=json.loads(dest.read_text()) if dest.exists() else {}

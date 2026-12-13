@@ -15,9 +15,9 @@ The denominator is 2,192,410 original function bytes. These percentages measure 
 What each category means:
 
 - **Byte-matched** sources compile to the retail bytes. `scripts/verify.py` splices them into the original ROM and checks the SHA-256.
-  - 120 of them are assembly, listed in `asm_usa_matches.tsv`. They are NitroSDK routines that are `asm` in the SDK sources, the CodeWarrior floating-point and exception runtime, and a linker veneer.
+  - 120 of them are assembly, listed in `data/matches/asm_usa_matches.tsv`. They are NitroSDK routines that are `asm` in the SDK sources, the CodeWarrior floating-point and exception runtime, and a linker veneer.
   - Five more are compiler-emitted fragments: four epilogue tails and one exception landing pad that the symbol list splits off as separate entries. They are transcribed and labeled as not real functions.
-  - Fuzzy sources later tuned to identical bytes are in `src/exact/usa` and `exact_usa_matches.tsv`.
+  - Fuzzy sources later tuned to identical bytes are the `*_exact_*` sources, listed in `data/matches/exact_usa_matches.tsv`.
 - **Fuzzy-only** sources are C or C++ that behaves like retail but compiles differently. They are not used in the ROM build, and several compile larger than their retail slot. `differential_usa.tsv` records each one's case count, retail code coverage and comparison strength.
   - One function, `main 0x020B5A2C`, is accepted below the 0.6 coverage gate. Most of it is a catch landing pad that only exception unwinding reaches; the reason is recorded in `differential_exceptions_usa.tsv`.
 
@@ -63,4 +63,4 @@ Limits worth knowing:
 - **Gameplay confidence.** The earlier suggestion still applies: run a full microgame frame from `AdvanceMicrogameSimulation` (ITCM `0x01FFB108`) on retail and rebuilt code and compare per-object state after each frame.
 - **Europe.** Most code is shared, so many USA sources should transfer to the Europe build.
 
-Working files under `build/` (`handwork`, `matching`, `asm_transcriptions`) are exploratory and may be absent in a fresh clone. The promoted sources and manifests under `src/` and the repository root are the durable record.
+Working files under `build/` (`handwork`, `matching`, `asm_transcriptions`) are exploratory and may be absent in a fresh clone. The promoted sources under `src/` and the manifests under `data/` are the durable record.

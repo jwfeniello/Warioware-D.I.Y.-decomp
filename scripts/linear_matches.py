@@ -52,7 +52,7 @@ def main():
     parser.add_argument("--compound",action="store_true",help="recover short-circuit conditions from predicated comparisons")
     opts=parser.parse_args();reg=opts.region
     stage="linear_compound" if opts.compound else "linear_exits" if opts.exits else "linear_loops" if opts.loops else "linear_expressions" if opts.expressions else "linear_guards" if opts.guards else "linear_locals" if opts.locals else "linear_blocks" if opts.blocks else "linear"
-    mf=ROOT/(("linear_gameplay" if stage=="linear" else stage)+f"_{reg}_matches.tsv");known=other_claims("")
+    mf=ROOT/"data/matches"/(("linear_gameplay" if stage=="linear" else stage)+f"_{reg}_matches.tsv");known=other_claims("")
     rows=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.exists() else []
     work=ROOT/"build/linear-gameplay"/reg;out=ROOT/"src/linear_gameplay"/reg
     for p in (work,out):p.mkdir(parents=True,exist_ok=True)

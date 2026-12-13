@@ -27,14 +27,14 @@ def recover(reg):
     types=json.loads((ROOT/"build"/f"classes-{reg}.json").read_text())
     parts={m.name:m for m in modules(reg)}
     ext={(m.name,a):(sym,mode,size) for m in parts.values() for sym,mode,size,a in m.symbols}
-    good={(r["module"],int(r["address"],16)):r for r in csv.DictReader((ROOT/"functions.tsv").open(),delimiter="\t") if r["region"]==reg}
+    good={(r["module"],int(r["address"],16)):r for r in csv.DictReader((ROOT/"data/functions.tsv").open(),delimiter="\t") if r["region"]==reg}
     pairs=set()
     for mod,v in types.items():
         for t in v["tables"]:
             if t["top_offset"]!=0 or len(t["methods"])<2:continue
             pair=tuple(next(((k,p&~1) for k in dict.fromkeys((mod,"main","itcm","dtcm")) if (k,p&~1) in ext),None) for p in t["methods"][:2])
             if all(pair) and pair[0] in good and pair[1] not in good:pairs.add(pair)
-    man=ROOT/f"destructor_pairs_{reg}_matches.tsv";known=other_claims("")
+    man=ROOT/"data/matches"/f"destructor_pairs_{reg}_matches.tsv";known=other_claims("")
     rows=list(csv.reader(man.open(),delimiter="\t"))[1:] if man.is_file() else []
     work=ROOT/"build/destructor-pairs"/reg;dest=ROOT/"src/destructor_pairs"/reg
     for d in (work,dest):d.mkdir(parents=True,exist_ok=True)

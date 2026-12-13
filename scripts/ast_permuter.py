@@ -166,7 +166,7 @@ def write_match(row, result):
     dest = ROOT / "src/ast_permuter" / row[0]
     dest.mkdir(parents=True, exist_ok=True)
     (dest / name).write_text(source)
-    manifest = ROOT / f"ast_permuter_{row[0]}_matches.tsv"
+    manifest = ROOT / "data/matches" / f"ast_permuter_{row[0]}_matches.tsv"
     new = not manifest.exists()
     with manifest.open("a", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")

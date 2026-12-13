@@ -140,7 +140,7 @@ def main():
             if key not in candidates or seed["score"]<candidates[key][0]["score"]:
                 want=mod.data[a-mod.base:a-mod.base+row[5]]
                 candidates[key]=seed,data["structs"],want,region,dest,work,tag
-    manifest=ROOT/f"{tag}_{region}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"{tag}_{region}_matches.tsv"
     rows=[]
     if manifest.exists():
         with manifest.open() as f:rows=list(csv.reader(f,delimiter="\t"))[1:]

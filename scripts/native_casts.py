@@ -82,7 +82,7 @@ def main():
                 o,source=built;fn=address_functions(o).get(ident)
                 if fn and resolve_at(bind_runtime(ident,fn),a)==want:
                     (dest/path.name).write_text(source);return row[:-1]+(ident,)
-    mf=ROOT/f"native_casts_{reg}_matches.tsv";rows=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.is_file() else []
+    mf=ROOT/"data/matches"/f"native_casts_{reg}_matches.tsv";rows=list(csv.reader(mf.open(),delimiter="\t"))[1:] if mf.is_file() else []
     print(len(groups),"functions with runtime casts",flush=True)
     with ThreadPoolExecutor(args.jobs) as pool:
         for row in pool.map(recover,groups.items()):

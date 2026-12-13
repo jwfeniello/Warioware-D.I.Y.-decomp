@@ -266,7 +266,7 @@ def main():
                 best[key]=seed,data["structs"],mod.data[off:off+row[5]],region,dest,work,args.budget,args.semantic
     tasks=sorted(best.values(),key=lambda t:(t[0]["score"],-t[0]["row"][5]))
     if args.limit is not None:tasks=tasks[:args.limit]
-    manifest=ROOT/(("semantic_lines" if args.semantic else "line")+f"_{region}_matches.tsv")
+    manifest=ROOT/"data/matches"/(("semantic_lines" if args.semantic else "line")+f"_{region}_matches.tsv")
     rows=[]
     if manifest.is_file():
         with manifest.open() as file:rows=list(csv.reader(file,delimiter="\t"))[1:]

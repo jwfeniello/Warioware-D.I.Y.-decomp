@@ -22,7 +22,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=7)
     args = parser.parse_args()
-    with (ROOT / "differential_usa.tsv").open(encoding="utf-8") as stream:
+    with (ROOT / "data/differential_usa.tsv").open(encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
     sizes = {(m.name, a): s for m in modules("usa") for _, _, s, a in m.symbols}
     for row in rows:

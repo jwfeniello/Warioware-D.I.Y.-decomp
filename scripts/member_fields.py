@@ -120,7 +120,7 @@ static inline {dst_type} converted_member({src_type} from) {{ return static_cast
         if new[:2]<=best[:2]:break
         best=new
     if result:
-        manifest=ROOT/f"member_field_{module}_{region}_matches.tsv"
+        manifest=ROOT/"data/matches"/f"member_field_{module}_{region}_matches.tsv"
         if not any(r["region"]==region and r["module"]==module and int(r["address"],16)==address for r in match_rows()):
             with manifest.open("w",newline="") as f:
                 w=csv.writer(f,delimiter="\t");w.writerow(COLUMNS);w.writerow(result)

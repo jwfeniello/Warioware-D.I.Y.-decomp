@@ -72,7 +72,7 @@ def main():
             _,mod,_,a,_,_,_=s["row"];key=mod,int(a,16)
             if ("usa",*key) not in known and re.search(pattern,s["body"]):groups[key].append((doc["structs"],s))
     print(len(groups),"targets",sum(map(len,groups.values())),"source candidates",flush=True)
-    dest=ROOT/"src/cached_bases/usa";dest.mkdir(parents=True,exist_ok=True);manifest=ROOT/"cached_bases_usa_matches.tsv"
+    dest=ROOT/"src/cached_bases/usa";dest.mkdir(parents=True,exist_ok=True);manifest=ROOT/"data/matches"/"cached_bases_usa_matches.tsv"
     with ThreadPoolExecutor(2) as pool:
         jobs={pool.submit(solve,key,items,parts[key[0]]):key for key,items in groups.items()}
         for i,job in enumerate(as_completed(jobs),1):

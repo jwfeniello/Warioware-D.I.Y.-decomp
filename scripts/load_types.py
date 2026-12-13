@@ -151,7 +151,7 @@ def main():
         if ("usa",p.name,addr) in claimed: continue
         targets.append((e,p.data[addr-p.base:addr-p.base+e["size"]],args.budget))
         if len(targets)==args.limit: break
-    manifest=ROOT/"load_types_usa_matches.tsv"
+    manifest=ROOT/"data/matches"/"load_types_usa_matches.tsv"
     dest=ROOT/"src/load_types/usa";dest.mkdir(parents=True,exist_ok=True)
     matches=0
     with ThreadPoolExecutor(args.jobs) as pool:

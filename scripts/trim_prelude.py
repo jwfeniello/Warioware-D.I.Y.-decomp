@@ -243,7 +243,7 @@ def main():
         files = [Path(p) for p in args.paths]
     else:
         files = [p for p in sorted((ROOT / "src").rglob("*")) if p.suffix in (".c", ".cpp") and "_usa_" in p.name
-                 and p.parts[-3:-1] != ("asm", "usa") and (not args.module or f"_{args.module}_" in p.name)]
+                 and not p.name.startswith("mw_calls_asm_") and (not args.module or f"_{args.module}_" in p.name)]
     if args.dry_run:
         for p in files:
             t = p.read_text(errors="replace").replace("\r\n", "\n")

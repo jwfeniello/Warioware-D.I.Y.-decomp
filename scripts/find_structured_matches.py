@@ -81,7 +81,7 @@ def compile_candidates(defs, mode, mw, tmp, header=HEADER, reader=functions_in_o
             path.write_text(HEADER+"\n".join(f'#line 1 "{n}"\n'+b.replace("NAME",n) for n,b in viable.items()))
 
 def main():
-    with (ROOT / "leaf_matches.tsv").open() as f:
+    with (ROOT / "data/matches" / "leaf_matches.tsv").open() as f:
         existing = {(r["region"],r["module"],int(r["address"],16)) for r in csv.DictReader(f,delimiter="\t")}
     defs = defaultdict(dict)
     targets = defaultdict(list)
@@ -121,7 +121,7 @@ def main():
             out = ROOT/"src"/(("mw_" if mw else "")+"structured_"+mode+".c")
             out.write_text(HEADER+"\n\n".join(bodies[n].replace("NAME",impl) for n,impl in accepted.items())+"\n")
             print("accepted",len(accepted),flush=True)
-    with (ROOT/"structured_matches.tsv").open("w",newline="") as f:
+    with (ROOT/"data/matches"/"structured_matches.tsv").open("w",newline="") as f:
         w=csv.writer(f,delimiter="\t")
         w.writerow(("region","module","symbol","address","mode","size","implementation"))
         w.writerows(rows)

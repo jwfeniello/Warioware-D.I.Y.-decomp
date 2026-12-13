@@ -35,7 +35,7 @@ def index(records=None):
                     locations[link]=str(path.relative_to(ROOT).as_posix())+"#L"+str(line_num)
                     break
     rows=[]
-    for sdk in (ROOT/"sdk_sources.json",ROOT/"gamespy_sources.json"):
+    for sdk in (ROOT/"data/sdk_sources.json",ROOT/"data/gamespy_sources.json"):
         if sdk.exists():
             for name,info in json.loads(sdk.read_text()).items():
                 source=info["source"]
@@ -46,7 +46,7 @@ def index(records=None):
                 if info["version"].endswith("+ds-source"):
                     source=source.replace("tools/","sdk_layouts/ds-source/",1)
                 locations[name]=source+"#"+info["function"]
-    transfers=ROOT/"transfer_sources.json"
+    transfers=ROOT/"data/transfer_sources.json"
     if transfers.exists():
         for name,info in json.loads(transfers.read_text()).items():
             locations[name]=locations[info["source"]]
@@ -60,7 +60,7 @@ def index(records=None):
         row = dict(row, symbol=current.get((row["region"], row["module"], int(row["address"], 16)), row["symbol"]))
         rows.append([row[k] for k in ("region","module","address","mode","size","symbol","implementation")]+[locations[row["implementation"]]])
     rows.sort(key=lambda row:(row[0],-int(row[4]),row[1],row[2]))
-    with (ROOT/"functions.tsv").open("w",newline="") as f:
+    with (ROOT/"data/functions.tsv").open("w",newline="") as f:
         w=csv.writer(f,delimiter="\t")
         w.writerow(("region","module","address","mode","bytes","symbol","implementation","source"))
         w.writerows(rows)

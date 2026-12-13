@@ -247,7 +247,7 @@ def main():
     if args.form:flavor+="_"+args.form
     if args.syntax:flavor+="_syntax"
     if args.relocated:flavor+="_relocated"
-    manifest=ROOT/f"{flavor}_{region}_matches.tsv"
+    manifest=ROOT/"data/matches"/f"{flavor}_{region}_matches.tsv"
     parts={m.name:m for m in modules(region)}
     common={a:mode for n in ("main","itcm","dtcm") for _,mode,_,a in parts[n].symbols}
     known=other_claims(manifest.name)

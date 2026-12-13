@@ -167,9 +167,9 @@ def main():
     args=p.parse_args()
     region=args.region
     directory=ROOT/"build"/args.listing/region
-    manifest=ROOT/("sweep_"+args.listing.replace("-","_")+("_"+args.search if args.search else "")+"_"+region+"_matches.tsv")
+    manifest=ROOT/"data/matches"/("sweep_"+args.listing.replace("-","_")+("_"+args.search if args.search else "")+"_"+region+"_matches.tsv")
     known=set()
-    for path in ROOT.glob("*_matches.tsv"):
+    for path in (ROOT / "data/matches").glob("*_matches.tsv"):
         if path!=manifest:
             with path.open() as f:
                 known.update((r["region"],r["module"],int(r["address"],16)) for r in csv.DictReader(f,delimiter="\t"))
@@ -183,7 +183,7 @@ def main():
             if i%20==0:
                 print(i,"/",len(tasks),len(result),"matches",sum(r[5] for r in result),"bytes",flush=True)
     # Other independent passes may have accepted a function during the sweep.
-    for path in ROOT.glob("*_matches.tsv"):
+    for path in (ROOT / "data/matches").glob("*_matches.tsv"):
         if path!=manifest:
             with path.open() as f:
                 known.update((r["region"],r["module"],int(r["address"],16)) for r in csv.DictReader(f,delimiter="\t"))

@@ -388,7 +388,7 @@ conditions (`CheckLessonWinAllThreeOn`, `CheckLessonWinOneEachOn`,
 - `images`, `images2848`, `canvas2B878`/`canvas2B8F8`, `widget7CA0` and
   `listControl` stay byte arrays because the constructor's source passes
   them as arrays.
-- Sources that include `src/guided_codegen/usa/ov019_editor_panel.h` cannot
+- Sources that include `generated/ov019_editor_panel.h` cannot
   include the header: that file declares its own `EditorControl` class.
   Sources that needed it only for `MemberCallbackRecord` and the callback
   table include `member_callback.h` and the header instead.

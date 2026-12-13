@@ -79,7 +79,7 @@ def main():
             }
         )
     if result["coverage"] < MIN_COVERAGE:
-        exceptions = ROOT / "differential_exceptions_usa.tsv"
+        exceptions = ROOT / "data/differential_exceptions_usa.tsv"
         new = not exceptions.exists()
         with exceptions.open("a", encoding="utf-8") as stream:
             if new:

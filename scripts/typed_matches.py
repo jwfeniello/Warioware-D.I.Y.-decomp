@@ -185,8 +185,8 @@ def main(region,bounded=False,optlevels=False,dwarf=False,seeds=False,names=Fals
     elif seeds:flavor+="_seeds"
     if optlevels:
         flavor+="_optlevels"
-    manifest=ROOT/f"{flavor}_{region}_matches.tsv"
-    for p in ROOT.glob("*_matches.tsv"):
+    manifest=ROOT/"data/matches"/f"{flavor}_{region}_matches.tsv"
+    for p in (ROOT / "data/matches").glob("*_matches.tsv"):
         if p!=manifest:
             with p.open() as f:
                 known.update((r["region"],r["module"],int(r["address"],16)) for r in csv.DictReader(f,delimiter="\t"))
@@ -219,7 +219,7 @@ def main(region,bounded=False,optlevels=False,dwarf=False,seeds=False,names=Fals
             tasks.append((m,region,items[i:i+60],syms,returns,known,i,flavor,seeds,table,definitions))
     with ThreadPoolExecutor(5) as pool:
         results=[row for chunk in pool.map(worker,tasks) for row in chunk]
-    for path in ROOT.glob("*_matches.tsv"):
+    for path in (ROOT / "data/matches").glob("*_matches.tsv"):
         if path!=manifest:
             with path.open() as f:
                 known.update((r["region"],r["module"],int(r["address"],16)) for r in csv.DictReader(f,delimiter="\t"))

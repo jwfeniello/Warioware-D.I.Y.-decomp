@@ -26,7 +26,7 @@ def main():
             name = f"{mod}_{int(addr,16):08x}"
             check(name not in original, f"Duplicate symbol {name}")
             original[name] = int(size, 16)
-    with (ROOT / "functions.tsv").open(newline="", encoding="utf8") as stream:
+    with (ROOT / "data/functions.tsv").open(newline="", encoding="utf8") as stream:
         rows = {f"{r['module']}_{int(r['address'],16):08x}":r for r in csv.DictReader(stream,delimiter="\t") if r["region"]=="usa"}
     sources, seen = set(), set()
     matched = 0

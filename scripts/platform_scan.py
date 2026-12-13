@@ -91,7 +91,7 @@ def main():
         for n, mode, size, a in m.symbols:
             names[(m.name, a)] = n; sizes[(m.name, a)] = size; modes[(m.name, a)] = mode
     library = {}
-    for r in csv.DictReader(open(ROOT / 'functions.tsv'), delimiter='\t'):
+    for r in csv.DictReader(open(ROOT / 'data/functions.tsv'), delimiter='\t'):
         if r['region'] != 'usa':
             continue
         text = r['implementation'] + ' ' + r['source']

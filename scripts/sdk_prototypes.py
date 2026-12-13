@@ -37,8 +37,8 @@ def signatures(path):
     return result
 
 def sdk_prototypes(region):
-    records=json.loads((ROOT/"sdk_sources.json").read_text())
-    with (ROOT/"sdk_matches.tsv").open() as f:
+    records=json.loads((ROOT/"data/sdk_sources.json").read_text())
+    with (ROOT/"data/matches"/"sdk_matches.tsv").open() as f:
         rows=list(csv.DictReader(f,delimiter="\t"))
     out={}
     for row in rows:

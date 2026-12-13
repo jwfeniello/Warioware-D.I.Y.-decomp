@@ -327,7 +327,7 @@ def compile_catalog(out,include_transfers=True):
 
 def match_rows():
     rows = []
-    for path in sorted(ROOT.glob("*_matches.tsv")):
+    for path in sorted((ROOT / "data/matches").glob("*_matches.tsv")):
         with path.open(newline="") as f:
             rows.extend(csv.DictReader(f, delimiter="\t"))
     return rows

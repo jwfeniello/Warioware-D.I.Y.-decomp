@@ -78,7 +78,7 @@ def retail_sequence(module, address, size, thumb):
 def main():
     sdk = sdk_functions()
     print(len(sdk), "asm functions in the SDK sources")
-    rows = list(csv.DictReader((ROOT / "differential_usa.tsv").open(encoding="utf-8"), delimiter="\t"))
+    rows = list(csv.DictReader((ROOT / "data/differential_usa.tsv").open(encoding="utf-8"), delimiter="\t"))
     found = []
     for row in rows:
         module, address, size = row["module"], int(row["address"], 16), int(row["size"])

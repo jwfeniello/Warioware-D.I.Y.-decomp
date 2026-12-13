@@ -10,6 +10,7 @@ from modules import ROOT
 from verify import compile_c, address_functions, resolve_at
 from runtime_calls import bind_runtime
 from modules import modules
+from src_layout import find, nonmatching
 
 a = 0x1FF9A30
 helper = 0x2030FEC
@@ -20,7 +21,7 @@ stop = sp + 0x100
 m = next(m for m in modules("usa") if m.name == "itcm")
 original = bytes(m.data[a - m.base : a - m.base + 400])
 symbol = "itcm_01ff9a30_usa_TestMicrogameObjectInRectangle"
-source = ROOT / "src/nonmatching/usa" / f"mw_calls_typed_size_{symbol}_arm.cpp"
+source = find(f"mw_calls_typed_size_{symbol}_arm.cpp")
 with TemporaryDirectory() as folder:
     artifact = compile_c(source, "arm", Path(folder) / "rectangle.o", True)
     compiled = resolve_at(bind_runtime(symbol, address_functions(artifact)[symbol]), a)
