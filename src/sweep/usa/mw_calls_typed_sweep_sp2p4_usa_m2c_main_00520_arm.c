@@ -27,6 +27,7 @@ typedef s32 M2C_UNK;
  SetAnimationIfChanged();
  ApplyDisplayLayout();
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_240_1_arm.c. */
 void SwapPointerVectors(M2C_UNK *arg0, u32 *arg1) {
     SwapWords_02001c0c(((void *)arg0) + 8, ((void *)arg1) + 8);
     SwapWords_02001c20(arg0, arg1);

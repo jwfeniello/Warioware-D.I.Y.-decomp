@@ -35,6 +35,7 @@ TouchSample *GetTouchHistoryEntry();
 
 /* True when the stylus is down: the latest sample's `touching`, or that of
  * history entry 0 when the panel reads from its history. */
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov020_usa_0_1_arm.c. */
 int IsTouchPanelTouched(TouchPanel *panel) {
     TouchSample *sample;
 

@@ -31,6 +31,7 @@ extern M2C_UNK target_021a2d7a;
 s32 CountRuleActions();
 s32 IsObjectSlotUsed();
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_720_1_arm.c. */
 s32 CopyMicrogameObjectNames(s32 arg0, s32 arg1) {
     s32 var_ip;
     s8 temp_r3;

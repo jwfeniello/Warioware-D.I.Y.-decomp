@@ -19,6 +19,15 @@ Corrections are welcome.
 
 ## Names in the source
 
+Each function's current source is the file named in the `source` column of
+`functions.tsv`; the ROM build and the port use only those. Superseded
+versions are kept in `src/_older/`, which no build reads. A few files under
+`src/sweep/` hold several functions, and some of those functions were later
+matched in another file; each such copy is marked with a comment starting
+`/* Older version, not used by the build` that names the current file.
+`src/nonmatching/` holds drafts of functions that are not matched yet; the
+port compiles them, but they do not produce the retail code.
+
 The C and C++ files use the names from the symbol files. Each file starts
 with a block that maps every readable name to the link name the build uses:
 

@@ -65,6 +65,7 @@ extern M2C_UNK gSaveManagerHigh;
 s32 IsLidOrWorkerIdle();
 s32 SetGroupAndFindUnused();
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_840_1_arm.c. */
 void InitSceneScriptControls(void *arg0) {
     SetUpTutorialBalloon(((void *)arg0) + 0xEDC, M2C_FIELD(arg0, s32 *, 0x118), M2C_FIELD(arg0, s32 *, 0x11C), 0);
 }
@@ -257,6 +258,7 @@ void UpdatePreviewPageWidget(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x178) = (s32) (M2C_FIELD(arg0, u32 *, 0x174) + 1);
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_840_1_arm.c. */
 M2C_UNK ** DestructMenuWidget(M2C_UNK **arg0) {
     *arg0 = &target_020c1b7c;
     ReleaseKeyboardSprites();

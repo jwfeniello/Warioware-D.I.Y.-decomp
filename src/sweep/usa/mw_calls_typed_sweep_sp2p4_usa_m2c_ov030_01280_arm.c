@@ -25,6 +25,7 @@ s32 target_0209f354();
 void * target_022438b4();
 void target_0223c348();
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_480_1_arm.c. */
 s32 ov030_0223c21c_usa_m2c_sweep_sp2p4_natural(void) {
     if (target_0209f354(target_0223c348, target_022557a4 + 0x1648) == 2) {
         return 1;
@@ -51,6 +52,7 @@ block_5:
     return 1;
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_480_1_arm.c. */
 void ov030_0223c580_usa_m2c_sweep_sp2p4_byte(void) {
     void *temp_r0;
 
@@ -60,22 +62,27 @@ void ov030_0223c580_usa_m2c_sweep_sp2p4_byte(void) {
     target_02214570(target_022557a8);
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_480_1_arm.c. */
 void ov030_0223c7dc_usa_m2c_sweep_sp2p4_natural(M2C_UNK arg0) {
     target_0223d040(arg0, target_022557a8 + 0x4C0);
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_480_1_arm.c. */
 void ov030_0223c7f8_usa_m2c_sweep_sp2p4_natural(M2C_UNK arg0) {
     target_0223d040(arg0, target_022557a8 + 0x4F0);
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_480_1_arm.c. */
 void ov030_0223c814_usa_m2c_sweep_sp2p4_natural(M2C_UNK arg0) {
     target_0223d040(arg0, target_022557a8 + 0x4C4);
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_480_1_arm.c. */
 void ov030_0223c834_usa_m2c_sweep_sp2p4_natural(M2C_UNK arg0) {
     target_0223d040(arg0, target_022557a8 + 0x4C8);
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_480_1_arm.c. */
 void ov030_0223c854_usa_m2c_sweep_sp2p4_natural(M2C_UNK arg0) {
     target_0223d040(arg0, target_022557a8 + 0x4CC);
 }

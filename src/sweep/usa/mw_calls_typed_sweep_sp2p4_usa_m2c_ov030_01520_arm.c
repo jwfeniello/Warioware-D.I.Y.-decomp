@@ -11,6 +11,7 @@ extern s32 target_022438b4();
 extern void *target_0225580c;
 extern void *target_02255810;
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_600_1_arm.c. */
 void ov030_022441c0_usa_m2c_sweep_sp2p4_byte(void) {
     void *temp_r0;
 
@@ -21,6 +22,7 @@ void ov030_022441c0_usa_m2c_sweep_sp2p4_byte(void) {
     M2C_FIELD(temp_r0, s32 *, 0xC) = 0;
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_600_1_arm.c. */
 void ov030_022443a0_usa_m2c_sweep_sp2p4_natural(s32 arg0) {
     target_02242908(M2C_FIELD((target_0225580c + (arg0 * 4)), s32 *, 0x800));
 }

@@ -35,6 +35,7 @@ void DrawMicrogameDisplayObject(void *arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s1
     M2C_FIELD(temp_r3, u8 *, 0x11B) = (u8) M2C_FIELD(arg0, u8 *, 9);
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_780_1_arm.c. */
 void WriteTileRegionIfLoaded(void *arg0) {
     s32 temp_r1;
 

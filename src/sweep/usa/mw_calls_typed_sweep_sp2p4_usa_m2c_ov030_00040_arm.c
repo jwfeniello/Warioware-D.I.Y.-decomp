@@ -175,6 +175,7 @@ u8 ov030_0220ea38_usa_m2c_sweep_sp2p4_natural(void *arg0) {
     return 0xEU;
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_0_1_arm.c. */
 void ov030_0220eae8_usa_m2c_sweep_sp2p4_byte(void *arg0, void *arg1, void *arg2) {
     void *temp_r5;
 

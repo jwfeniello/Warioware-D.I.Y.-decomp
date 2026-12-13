@@ -25,6 +25,7 @@ s32 main_0206e270_usa_m2c_sweep_sp2p4_byte(void *arg0, M2C_UNK *arg1, M2C_UNK *a
     return 0;
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_1500_1_arm.c. */
 s32 main_0206e358_usa_m2c_sweep_sp2p4_byte(void *arg0, M2C_UNK *arg1, s32 arg2) {
     s32 sp0;
 

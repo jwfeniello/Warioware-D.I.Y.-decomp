@@ -62,6 +62,7 @@ void main_02077540_usa_m2c_consensus_access_sweep_sp2p4_deref_s32_s(void *arg0, 
     target_02055e84(M2C_FIELD(arg0, u8 **, 0x18), &target_020c77c0, &target_020c77e4);
 }
 
+/* Older version, not used by the build: the current source of this function is src/sweep/usa/mw_calls_typed_sweep_sp2p4_size_usa_m2c_consensus_abi_main_02960_arm.c. */
 void main_02077b48_usa_m2c_consensus_access_sweep_sp2p4_calls_s(s32 arg0, s32 arg1, s32 *arg2) {
     s32 var_r5;
     s32 var_r6;

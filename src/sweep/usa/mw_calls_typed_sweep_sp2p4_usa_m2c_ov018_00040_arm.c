@@ -72,6 +72,7 @@ void HandleSoundEditorPasteNotes_021e6724(NoteEditor *editor, MusicWidget *butto
 
 /* Button handler: reverts the pending score edit, animates widgets314C[11]
  * and clears bit 0 of its motionFlags. */
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov018_usa_0_1_arm.c. */
 void ActivateSoundPanelControl(NoteEditor *editor, MusicWidget *button) {
     ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
     RevertPendingScoreEdit(editor);

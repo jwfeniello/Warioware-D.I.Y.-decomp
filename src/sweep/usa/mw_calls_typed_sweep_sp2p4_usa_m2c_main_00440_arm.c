@@ -22,6 +22,7 @@ typedef unsigned char u8;
 s16 GetAbsoluteX();
 s16 GetAbsoluteY();
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_180_1_arm.c. */
 void SaveWidgetPositionAndReset(void *arg0) {
     s16 temp_r4;
 
@@ -32,6 +33,7 @@ void SaveWidgetPositionAndReset(void *arg0) {
     ClearMotion(((void *)arg0) + 0x24);
 }
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_180_1_arm.c. */
 void SnapWidgetToAbsolutePosition(void *arg0) {
     s16 temp_r4;
 

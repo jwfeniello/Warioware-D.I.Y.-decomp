@@ -27,6 +27,7 @@ typedef s32 M2C_UNK;
  * 3 and 9-14, sets halfWidth/halfHeight of areaControl to (128, 96), then
  * reloads the buffered tilemap (LoadEditorBufferedTilemap(editor,
  * drawGraphic): with tile graphic 0 when `drawGraphic` is set). */
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov019_usa_180_1_arm.c. */
 void ResetEditorStageControls(MicrogameEditor *editor, M2C_UNK drawGraphic) {
     SetMotionReverse(&editor->sceneControlC84, 0);
     DISABLE(editor->controls2AC8[3]);

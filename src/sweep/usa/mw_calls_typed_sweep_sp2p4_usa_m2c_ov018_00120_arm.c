@@ -120,6 +120,7 @@ void UpdatePlayheadSprites(NoteEditor *editor) {
  * group and widgets314C[9], [6] and [7], sets frame 1 on widgets314C[3] and
  * on the volume and pan sprites, clears imageF4 of widgets314C[3]-[5],
  * clears the sprite of overview[52] and hides overview[53]. */
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov018_usa_60_1_arm.c. */
 void HideScoreControlsWhileBusy(NoteEditor *editor) {
     if (IsEditedPatternLocked() == 0) {
         return;

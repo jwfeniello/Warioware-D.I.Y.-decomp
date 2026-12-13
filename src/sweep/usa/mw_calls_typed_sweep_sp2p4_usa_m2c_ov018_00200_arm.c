@@ -86,6 +86,7 @@ void RefreshSoundPatternArrangement_021efb48(ArrangementScene *scene) {
 
 /* Button handler: lays out a selection prompt with message 0x160009 and
  * restores the sound control grid. */
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov018_usa_120_1_arm.c. */
 void OpenSoundControlSelectionPrompt_021f1c64(ArrangementScene *scene, M2C_UNK button) {
     ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
     SetPromptLayout(scene, 1, 0, 0x1E, 0x15, 9, 2, 0xC, 2, &scene->images[0],

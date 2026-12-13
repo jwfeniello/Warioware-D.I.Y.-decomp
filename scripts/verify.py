@@ -267,7 +267,9 @@ def rom_offsets(rom, parts):
 def compile_catalog(out,include_transfers=True):
     functions = {}
     addressed = {}
-    paths = sorted(path for path in (ROOT / "src").rglob("*") if path.suffix in (".c", ".cpp"))
+    # src/_older holds superseded versions that no build uses.
+    paths = sorted(path for path in (ROOT / "src").rglob("*") if path.suffix in (".c", ".cpp")
+                   and "_older" not in path.relative_to(ROOT / "src").parts)
     assert len(paths)==len({p.stem for p in paths})
     # Generated CodeWarrior translation units are self-contained. Hash both
     # the build inputs and the resulting ELF before reusing a previous object.

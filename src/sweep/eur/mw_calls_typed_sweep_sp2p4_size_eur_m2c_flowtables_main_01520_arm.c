@@ -33,6 +33,7 @@ static inline u32 MULTU_HI(u32 a, u32 b) {
 s32 target_020314bc();
 s32 target_020ac194();
 
+/* Older version, not used by the build: the current source of this function is src/object_expressions/usa/mw_calls_typed_size_main_020318e8_usa_flowtables_arm.c. */
 s32 main_02032408_eur_m2c_flowtables_sweep_sp2p4_loop0_s(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     s32 var_r7;
 

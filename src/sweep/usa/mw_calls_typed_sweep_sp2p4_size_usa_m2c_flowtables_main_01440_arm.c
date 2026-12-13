@@ -11,6 +11,7 @@ typedef unsigned char u8;
 
 s32 CountRuleActions();
 
+/* Older version, not used by the build: the current source of this function is src/object_expressions/usa/mw_calls_typed_size_main_020308d8_usa_flowtables_arm.c. */
 s32 AreGamesEqual(u8 *arg0, u8 *arg1) {
     s32 var_ip;
     u8 *var_r0;

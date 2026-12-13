@@ -53,6 +53,7 @@ extern u8 target_021a2b68;
 /* Button step (HandleMenuSlotZoomButton): hides the category and option
  * lists, starts the slot transition, shows the controls of view
  * 5 + gShopOption and zooms the main screen from 2.0 to 1.0. */
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov002_usa_0_1_arm.c. */
 void HandleMenuSlotZoomButton(ShopScene *scene, M2C_UNK button) {
     scene->flags = (u8) (scene->flags | SHOP_FLAG_04);
     scene->flags2 = (u8) (scene->flags2 & ~SHOP_FLAG2_PANEL_PAGE);

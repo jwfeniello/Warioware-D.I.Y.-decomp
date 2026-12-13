@@ -32,6 +32,7 @@ s32 GetSaveRecordSize();
 void ComputeRecordChecksum();
 void ComputeSaveRecordChecksum();
 
+/* Older version, not used by the build: the current source of this function is src/sweep/usa/mw_calls_typed_sweep_sp2p4_o2p_usa_m2c_stackargs_optlevels_main_01360_arm.c. */
 void WriteSaveRecordToCard(void *arg0, u8 arg1, s32 arg2) {
     s32 temp_r7;
     void *temp_r8;

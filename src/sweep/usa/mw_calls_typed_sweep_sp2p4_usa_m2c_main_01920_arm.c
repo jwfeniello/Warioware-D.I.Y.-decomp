@@ -25,6 +25,7 @@ typedef s32 M2C_UNK;
  DestroyArray();
 extern M2C_UNK target_020c2164;
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_960_1_arm.c. */
 M2C_UNK ** DestructTutorialBalloon(M2C_UNK **arg0) {
     *arg0 = &target_020c2164;
     ReleaseTutorialBalloon();

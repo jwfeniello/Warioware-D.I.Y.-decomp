@@ -25,6 +25,7 @@ typedef s32 M2C_UNK;
 M2C_UNK DestructShelfMedia();
 extern M2C_UNK target_020c1d70;
 
+/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_900_1_arm.c. */
 M2C_UNK ** DestructShelf(M2C_UNK **arg0) {
     *arg0 = &target_020c1d70;
     ReleaseShelf();
